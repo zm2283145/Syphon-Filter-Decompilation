@@ -1,6 +1,11 @@
-# Syphon Filter PS1 decompilation research
+# Syphon Filter Decompilation
 
-This is [zm2283145's fork](https://github.com/zm2283145/SyphonFilter-xport)
+[![ByteMatch](https://bytematch.dev/zm2283145/Syphon-Filter-Decompilation.svg?label=Matched%20code&measure=matched_code_percent)](https://bytematch.dev/zm2283145/Syphon-Filter-Decompilation)
+
+ByteMatch is registered; its live percentage awaits the first genuine PS1
+objdiff report. See [tracker setup](docs/BYTEMATCH.md).
+
+This is [zm2283145's fork](https://github.com/zm2283145/Syphon-Filter-Decompilation)
 of [psxports/SyphonFilter-xport](https://github.com/psxports/SyphonFilter-xport).
 The upstream Git history is preserved, with our changes committed on top.
 
@@ -15,13 +20,13 @@ not every regional release or disc bearing the same version label.
 
 ## Current work
 
-- 527 existing function addresses renamed with prototype-derived identities.
+- 542 existing function addresses renamed with prototype-derived identities.
 - 162 retail data addresses represented by named constants.
 - 68 existing definitions moved into 12 recovered source modules.
 - All 34 confirmed original relative source paths represented; unassigned paths
   are explicitly labeled, uncompiled placeholders.
-- Seven camera/texture functions newly reconstructed and tested against the
-  original MIPS code in all three builds, including the xport adapters.
+- Twelve camera, animation, frame and texture routines reconstructed and tested
+  against original MIPS code in all three builds, including adapters and dispatch.
 
 Automatic relocation-based names remain candidates until reviewed. File
 attribution records distinguish direct compiled-path references from name-prefix
@@ -103,7 +108,7 @@ Host tests need MSVC on Windows or a C compiler on Linux. The leaf functions can
 be built without the Windows SDK. Differential tests use hash-checked local
 executables and skip when those inputs are absent; no game fixtures are fetched
 or bundled. The small test interpreter models branch and load delay slots and
-fails on unsupported instructions. Its scope is these seven leaf routines.
+fails on unsupported instructions. Its scope is these twelve leaf routines.
 
 The full imported Windows project is in `src/xport/platform/win/SF.sln`.
 It expects the separate xport runtime at ignored `local/xport/src/`, plus the

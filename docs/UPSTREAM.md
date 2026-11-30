@@ -9,7 +9,7 @@ notice for Timur Gagiev are preserved in the root `LICENSE` file. Upstream's
 icon and other non-source artwork are excluded. The original checkout remains
 local and ignored under `reference/`.
 
-The working repository is a GitHub fork under `zm2283145/SyphonFilter-xport`.
+The working repository is a GitHub fork under `zm2283145/Syphon-Filter-Decompilation`.
 Its history descends directly from the four original upstream commits; the
 earlier independent local import history was not published. Existing upstream
 source was moved from `src/` to `src/xport/` before applying our source cleanup.

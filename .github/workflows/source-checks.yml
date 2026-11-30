@@ -12,3 +12,15 @@ jobs:
       - run: python tools/check_repo.py --staged
       - run: python tools/build_host.py
       - run: python -m pytest -q
+      - name: Prepare genuine ByteMatch progress metadata
+        id: bytematch
+        run: python tools/bytematch.py --ci
+      - name: Upload objdiff report for ByteMatch
+        if: steps.bytematch.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: SCUS_942.40_report
+          path: |
+            local/build/bytematch/SCUS_942.40/report.json
+            local/build/bytematch/SCUS_942.40/functional.json
+          if-no-files-found: error

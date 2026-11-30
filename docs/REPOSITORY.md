@@ -1,7 +1,7 @@
 # Fork workflow
 
 The GitHub repository is
-[zm2283145/SyphonFilter-xport](https://github.com/zm2283145/SyphonFilter-xport),
+[zm2283145/Syphon-Filter-Decompilation](https://github.com/zm2283145/Syphon-Filter-Decompilation),
 forked from
 [psxports/SyphonFilter-xport](https://github.com/psxports/SyphonFilter-xport).
 
