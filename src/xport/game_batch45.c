@@ -614,7 +614,7 @@ void sub_80016834(sint32 a1, sint32 a2, sint32 a3)
             *v11 = a1;
             v11[1] = a2;
             v11[2] = a3;
-            sub_800DE5E0(0x80116990u, (sint32)sf_draft_guest_address(v11));
+            sf_EGSListAdd(0x80116990u, (sint32)sf_draft_guest_address(v11));
         }
     }
 }

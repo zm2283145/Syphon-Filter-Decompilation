@@ -456,7 +456,7 @@ sint32 sf_EGSDisplayAddPoly(sint32 a1, uint32 a2)
     if (*SF_DRAFT_PTR(int, (a1 + 20)) > 0)
         *a2_view = 0;
     else
-        *a2_view = sub_800DE5E0(a1 + 152);
+        *a2_view = sf_EGSListAdd(a1 + 152);
     return 0;
 }
 
@@ -845,7 +845,7 @@ sint32 sf_ShadowRequestDraw(void)
 {
     FUNCTION_MARKER(0x80094DC0u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    return sub_800DE5E0(sf_draft_guest_address((*SF_DRAFT_PTR(uint32, SF_ADDR_mShadowRequestList))));
+    return sf_EGSListAdd(sf_draft_guest_address((*SF_DRAFT_PTR(uint32, SF_ADDR_mShadowRequestList))));
 }
 
 /* sf_PlayerRightFootCASAnimCB moved to s/player.c. */

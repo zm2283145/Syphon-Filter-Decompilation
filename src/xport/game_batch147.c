@@ -1378,7 +1378,7 @@ uint32 sf_EGSDisplayInitTextureAnimation(uint32 first_field, uint32 second_field
     w_u16(object + 6u, priority < 0 ? 0u : (uint16)priority);
     w_u8(object + 5u, kind);
     w_u32(object + 12u, 0u);
-    node = (uint32)sub_800DE5E0(SF_ADDR_gTextureAnimationList, (sint32)object);
+    node = (uint32)sf_EGSListAdd(SF_ADDR_gTextureAnimationList, (sint32)object);
     w_u32(object, node);
     return object;
 }

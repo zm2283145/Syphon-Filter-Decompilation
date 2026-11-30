@@ -668,36 +668,3 @@ sint32 sub_80029E70(void)
 
 // FUNCTION_MARKER 0x800398A8u 0x800398a8
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_800398A8(sint32 a1, sint16 a2, sint16 a3)
-{
-    FUNCTION_MARKER(0x800398A8u, "SCUS_942.40");
-    int v4;
-    __int16 v5;
-    int result;
-    __int16 v7;
-    int v8;
-    int v9;
-    __int16 v10;
-
-    v4 = 0;
-    v5 = a2 - *SF_DRAFT_PTR(_WORD, a1);
-    result = *SF_DRAFT_PTR(__int16, (a1 + 2));
-    v7 = a3 - result;
-    if (*SF_DRAFT_PTR(int, (a1 + 4)) > 0)
-    {
-        v8 = 0;
-        do
-        {
-            ++v4;
-            v9 = *SF_DRAFT_PTR(_DWORD, (a1 + 8)) + v8;
-            v10 = *SF_DRAFT_PTR(_WORD, (v9 + 6)) + v7;
-            *SF_DRAFT_PTR(_WORD, (v9 + 4)) += v5;
-            *SF_DRAFT_PTR(_WORD, (v9 + 6)) = v10;
-            result = v4 < *SF_DRAFT_PTR(sint32, (a1 + 4));
-            v8 += 44;
-        } while (v4 < *SF_DRAFT_PTR(sint32, (a1 + 4)));
-    }
-    *SF_DRAFT_PTR(_WORD, a1) = a2;
-    *SF_DRAFT_PTR(_WORD, (a1 + 2)) = a3;
-    return result;
-}

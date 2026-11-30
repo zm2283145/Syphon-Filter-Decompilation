@@ -20,3 +20,32 @@ int32_t EGSListFind(const SfAddress *head, const SfListNode *wanted_node, uint32
     }
     return 0;
 }
+
+
+
+uint32_t EGSListAdd(uint32_t *head,uint32_t data)
+{
+#ifdef SF_PROTOTYPE_19981111
+    static const char filename[12]="s/egsmisc.c";
+#endif
+    uint32_t node=sf_list_state.free_head;
+#ifdef SF_PROTOTYPE_19981111
+    if (node==0)
+        sf_list_add_assert(1,NULL,filename,71);
+#else
+    if (node==0)
+        return 0;
+#endif
+    sf_list_state.free_head=SF_LIST_NODE(node)->next;
+    SF_LIST_NODE(sf_list_state.free_head)->previous=0;
+    SF_LIST_NODE(node)->value=data;
+    SF_LIST_NODE(node)->next=*SF_LIST_HEAD(head);
+    SF_LIST_NODE(node)->previous=0;
+#ifndef SF_PROTOTYPE_19981111
+    if (*SF_LIST_HEAD(head)!=0)
+#endif
+        SF_LIST_NODE(*SF_LIST_HEAD(head))->previous=node;
+    *SF_LIST_HEAD(head)=node;
+    ++sf_list_state.count;
+    return *SF_LIST_HEAD(head);
+}

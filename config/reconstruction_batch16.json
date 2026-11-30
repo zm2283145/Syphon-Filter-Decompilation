@@ -1,0 +1,141 @@
+{
+  "status": "Six exact retail C reconstructions with six exact prototype counterparts; native, guest32 and dispatch comparisons.",
+  "added_matched_code_bytes": 972,
+  "cumulative_matched_code_bytes": 10952,
+  "cumulative_exact_routines": 83,
+  "functions": [
+    {
+      "name": "SpriteGet",
+      "retail": "0x80039F60",
+      "prototype": "0x8003A638",
+      "size": 36,
+      "prototype_size": 36,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "sprite_helpers",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "retail_exact_sha256": "a25c48649d61932f07b53bead46a2c36a4cccb98ea90a771e7ff5e8db92f7a3f",
+      "prototype_exact_sha256": "631f25a402338217ad074adeebdfed3ae78434aefcb43cadf17dc94afc9f5c78"
+    },
+    {
+      "name": "SpriteGetTemporary",
+      "retail": "0x8003A090",
+      "prototype": "0x8003A768",
+      "size": 280,
+      "prototype_size": 280,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "sprite_helpers",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "retail_exact_sha256": "253ef995d682adad4b68fb811137e1d0e61d49ce894e880b59a9a1e8f853e429",
+      "prototype_exact_sha256": "1ac5f1888bd9ed949f79d0848bee03529d1533f8ad0ac16dcd4f52af4ab184ce"
+    },
+    {
+      "name": "SpriteCreateMulti",
+      "retail": "0x80039778",
+      "prototype": "0x80039e4c",
+      "size": 296,
+      "prototype_size": 364,
+      "returns_value": false,
+      "argument_count": 3,
+      "test_kind": "multi_sprite",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "retail_exact_sha256": "8f89944a9d742503a1ea52eb91e6b362f00e60031de964fd01394616fe6551f3",
+      "prototype_exact_sha256": "0df14d23a811b7743db692c7da0994d94a7658418bac18df936e0f96f7facd57"
+    },
+    {
+      "name": "SpriteSetMultiXY",
+      "retail": "0x800398a8",
+      "prototype": "0x8003a008",
+      "size": 120,
+      "prototype_size": 88,
+      "returns_value": false,
+      "argument_count": 3,
+      "test_kind": "multi_sprite",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "retail_exact_sha256": "ac06d75713e59b4e5a0e7740563b0e558b571c8cf9c2c75d1a887baf3740e5c6",
+      "prototype_exact_sha256": "582815d48cbf947418df3de01c2d5815c8a1e8e1aaf6a3af32d4e9d11660b5a5"
+    },
+    {
+      "name": "SpriteShowMulti",
+      "retail": "0x80039920",
+      "prototype": "0x8003a060",
+      "size": 140,
+      "prototype_size": 100,
+      "returns_value": false,
+      "argument_count": 2,
+      "test_kind": "multi_sprite",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "retail_exact_sha256": "924d1ef396516b00cabbdfee822a295e7e8d3622e966b771880f5445cd09fbbd",
+      "prototype_exact_sha256": "d806c2ec73a577f03b0c6bcc0a178dd501efc4490336610f76ccdd36a58baa4b"
+    },
+    {
+      "name": "EGSListAdd",
+      "prototype": "0x800D8200",
+      "retail": "0x800DE5E0",
+      "size": 100,
+      "prototype_size": 156,
+      "returns_value": true,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "retail_exact_sha256": "0011284ef7ce195fc5843ce31e4d0986bd4a52500f98bffa48f1a94d5b0b9353",
+      "prototype_exact_sha256": "1020eb2e9e1a2d8107d7952667118ce9085f896ffe6794965b3b69e018bc328b",
+      "test_kind": "list_add",
+      "argument_count": 2
+    }
+  ],
+  "source_attribution": "Sprite ownership unknown. EGSListAdd is directly attributed to s/egsmisc.c:71 in the prototype; retail placement is a verified-counterpart inference. This does not change the35 known relative paths or certify neighboring routine ownership.",
+  "names": "Prototype function identities transferred through complete counterparts and behavior; local/member/type names remain authored.",
+  "behavior": {
+    "sprite_lookup_and_allocator": 27648,
+    "multi_sprite_normal": 13824,
+    "multi_sprite_BREAK7_prefixes": 48,
+    "list_add": 18432,
+    "added_original_comparisons": 59952,
+    "cumulative_original_comparisons": 822318,
+    "count_scope": "Counts original-vs-C cases across builds and native/guest/dispatch paths once. Repeated hosts/reruns and bounded original/model-only malformed-state checks are excluded. Trap-prefix comparisons certify state up to the exception, not successful continuation."
+  },
+  "assembler": {
+    "adapter": "tools/maspsx_adapter.py",
+    "pinned_checkout_unchanged": true,
+    "purpose": "Supply declared .extern sizes to pinned maspsx GP decisions; correct demonstrated omission of load-delay NOP before GP-relative store.",
+    "eligible": "Actual nonzero G threshold, --dont-force-G0, processor gp_allow, positive declared size <= threshold.",
+    "operands": "Bare symbol, symbol+decimal and symbol+-decimal; unsupported GP-eligible spellings and conflicting/ambiguous declarations fail closed.",
+    "independent_regressions": 24,
+    "limitations": "Metadata adaptation only; no target-specific instruction edits or original instruction fixtures. Stock ListAdd compiles96/152B and is semantically wrong on tested eligible load/store states; adapted100/156B is exact."
+  },
+  "abi": {
+    "sprite_record_bytes": 44,
+    "multi_retail_bytes": 12,
+    "multi_prototype_bytes": 8,
+    "list_node_bytes": 12,
+    "list_state_bytes": 8,
+    "list_counter_bits": 16,
+    "multi_returns": "Selected void APIs/dispatch0; incidental original v0 is not a defined return contract.",
+    "ram_aliases": "ListAdd locally normalizes verified physical RAM0..0x1fffff accesses to KSEG0; sentinel comparisons retain raw zero words. No global null remapping.",
+    "unverified_dependencies": [
+      "GetSpriteXY",
+      "assertion/exception implementation",
+      "UI caller contracts; real full chains are not implied by isolated helper comparisons"
+    ]
+  },
+  "verification": {
+    "fresh_ps1_exact": 83,
+    "new_prototype_exact": 6,
+    "full_host_suites": "Recorded after final integration checks; see commit validation."
+  }
+}

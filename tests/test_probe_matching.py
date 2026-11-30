@@ -375,12 +375,15 @@ def test_compiler_archive_and_binary_pin_checks_are_readonly(authored,monkeypatc
     archive=folder/'gcc-2.7.2-cdk.tar.gz'
     with tarfile.open(archive,'w:gz') as tar:
         member=tarfile.TarInfo('cc1');member.size=len(data);tar.addfile(member,io.BytesIO(data))
+    (root/'tools').mkdir()
+    (root/'tools/maspsx_adapter.py').write_text('# Authored adapter fixture\n')
     toolchain=dict(gcc=dict(version='gcc-2.7.2-cdk',sha256=p.file_sha(archive)),maspsx=dict(commit='a'*40))
     (root/'config/matching_toolchain.json').write_text(json.dumps(toolchain))
     monkeypatch.setattr(p.subprocess,'check_output',lambda command,**kwargs:'a'*40 if command[-1]=='HEAD' else '')
     monkeypatch.setattr(p.shutil,'which',lambda name:'/authored/'+name)
     verified=p.verify_pinned_tools(root,['gcc-2.7.2-cdk'])
     assert verified['compilers']['gcc-2.7.2-cdk']['cc1_sha256']==p.sha(data)
+    assert verified['maspsx_adapter_sha256']==p.file_sha(root/'tools/maspsx_adapter.py')
     binary.write_bytes(b'changed')
     with pytest.raises(ValueError,match='differs'):p.verify_pinned_tools(root,['gcc-2.7.2-cdk'])
     binary.write_bytes(data)

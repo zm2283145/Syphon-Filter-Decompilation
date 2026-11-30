@@ -71,7 +71,7 @@ sint32 sf_CASRequestAction(sint32 a1, sint32 a2)
             {
                 result = (uint8)sf_EGSListFind(sf_draft_guest_address(&(*SF_DRAFT_PTR(uint32, 0x80115E40u))), 0, v3);
                 if (!result)
-                    return sub_800DE5E0(0x80115E40u, v3);
+                    return sf_EGSListAdd(0x80115E40u, v3);
             }
         }
     }

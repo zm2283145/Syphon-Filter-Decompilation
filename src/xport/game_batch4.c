@@ -172,13 +172,13 @@ uint32 sub_80041830(uint32 a1)
         }
         if (!v5)
         {
-            v28 = SF_DRAFT_PTR(int, sub_80039F60(45));
+            v28 = SF_DRAFT_PTR(int, sf_SpriteGet(45));
             v29 = 0;
             v31 = *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3376));
             v32 = &(*SF_DRAFT_PTR(uint32, 0x8011C4A0u));
             *((_WORD *)v28 + 3) = 0;
             *((_WORD *)v28 + 2) = 0;
-            v28[10] = sub_800DE5E0((uint32)v31 + 144u, sf_draft_guest_address(v28));
+            v28[10] = sf_EGSListAdd((uint32)v31 + 144u, sf_draft_guest_address(v28));
             sub_80040FDC((sint32)0x8011C138u, 26, 4259648, 1);
             do
             {
@@ -225,7 +225,7 @@ uint32 sub_80041830(uint32 a1)
                 ++v9;
                 sf_EGSDisplayDeletePoly((*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3376))), sf_draft_guest_address(v11));
             } while (v9 < 2);
-            v12 = SF_DRAFT_PTR(int, sub_80039F60(45));
+            v12 = SF_DRAFT_PTR(int, sf_SpriteGet(45));
             v14 = SF_DRAFT_PTR(int, 0x8011C138u);
             v16 = 0;
             sf_EGSDisplayDeleteSprite((*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3376))), sf_draft_guest_address(v12));
@@ -248,7 +248,7 @@ uint32 sub_80041830(uint32 a1)
             return 0;
         }
     }
-    v39 = SF_DRAFT_PTR(int, sub_80039F60(45));
+    v39 = SF_DRAFT_PTR(int, sf_SpriteGet(45));
     v41 = (sint32)((uint32)(sint32)v40[354] * (uint32)v5);
     v42 = (sint32)((uint32)(sint32)v40[355] * (uint32)v5);
     v43 = (sint32)((uint32)(sint32)v40[356] * (uint32)v5);

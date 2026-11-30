@@ -432,7 +432,7 @@ sint32 sub_800410D0(uint32 a1)
     v45 = 404 - 271 * v5 / 12;
     do
     {
-        sub_800398A8(sf_draft_guest_address(v44), v45, 91);
+        sf_SpriteSetMultiXY(sf_draft_guest_address(v44), v45, 91);
         ++v43;
         v44 += 3;
     } while (v43 < 23);

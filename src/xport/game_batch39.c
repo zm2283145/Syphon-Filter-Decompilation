@@ -568,7 +568,7 @@ uint32 sub_800CB7B0(sint32 a1, sint32 a2, sint32 a3, sint32 a4, sint16 a9)
     payload = sub_800CB61C();
     if (!payload)
         return 0u;
-    w_u32(payload, sub_800DE5E0(object + 32u, (sint32)payload));
+    w_u32(payload, sf_EGSListAdd(object + 32u, (sint32)payload));
     w_u32(payload + 8u, 0x40000000u);
     if (a3)
         w_u32(payload + 8u, 0x50000000u);

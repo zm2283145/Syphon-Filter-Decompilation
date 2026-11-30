@@ -124,6 +124,7 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
     sources += ['tools/host_compat/'+name for name in ['setter_math_calls.c', 'setter_math_guest_calls.c', 'angle_math_calls.c', 'angle_math_guest_calls.c']]
     sources += ['tools/host_compat/'+name for name in ['sdk_get_position_calls.c', 'sdk_rotation_calls.c', 'sdk_math_guest_calls.c', 'sdk_contract_support.c']]
     sources.append('tools/host_compat/interface_calls.c')
+    sources += ['tools/host_compat/sprite_globals.c', 'tools/host_compat/multi_calls.c', 'tools/host_compat/list_calls.c']
     sources.append('tools/host_compat/transform_calls.c')
     sources.append('tools/host_compat/scalar_trap_calls.c' if scalar_traps else 'tools/host_compat/scalar_abort.c')
     if stub_modulus:

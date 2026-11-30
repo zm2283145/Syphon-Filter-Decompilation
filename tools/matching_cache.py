@@ -32,7 +32,7 @@ def tool_fingerprints(root, compiler_names):
     tools['maspsx'] = modules
     tools['python'] = dict(version=sys.version, executable=fingerprint(Path(sys.executable).resolve()))
     tools['worker'] = {name: fingerprint(root / 'tools' / name)
-                       for name in ['matching.py', 'matching_cache.py', 'elf32.py']}
+                       for name in ['matching.py', 'matching_cache.py', 'elf32.py', 'maspsx_adapter.py']}
     tools['compilers'] = {name: fingerprint(root / 'local/toolchain' / name / 'cc1')
                           for name in sorted(compiler_names)}
     return tools

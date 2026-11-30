@@ -667,7 +667,7 @@ sint32 sub_80085E04(uint32 a1, sint32 a2, sint16 a3, sint16 a4)
     {
         sub_800834D8();
         v5 = sub_80083584(v6);
-        sub_800DE5E0(0x801160D8u, v5);
+        sf_EGSListAdd(0x801160D8u, v5);
         v7 = SF_DRAFT_PTR(int, sub_80083584(v6));
         *((_BYTE *)v7 + 20) &= ~0x80u;
         return v6;

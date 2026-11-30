@@ -128,10 +128,10 @@ sint32 sub_8003B320(void)
     *SF_DRAFT_PTR(_WORD, (*SF_DRAFT_PTR(_DWORD, (v2 + 3376)) + 6)) |= 1u;
     do
     {
-        v5 = SF_DRAFT_PTR(int, sub_80039F60(*(SF_DRAFT_PTR(uint8, 0x80011B38u) + v4)));
+        v5 = SF_DRAFT_PTR(int, sf_SpriteGet(*(SF_DRAFT_PTR(uint8, 0x80011B38u) + v4)));
         v6 = *(SF_DRAFT_PTR(uint8, 0x80011B38u) + v4 + 1);
         sf_SpriteSuperSetXY(sf_draft_guest_address(v5), v6, 400, 400);
-        sub_80039778(0x8011B38Cu + 4u * (uint32)v3, v6, sf_draft_guest_address(v5));
+        sf_SpriteCreateMulti(0x8011B38Cu + 4u * (uint32)v3, v6, sf_draft_guest_address(v5));
         v7 = 0;
         if (v6)
         {
@@ -148,7 +148,7 @@ sint32 sub_8003B320(void)
         ++v1;
         v4 += 2;
     } while (v1 < 23);
-    v9 = SF_DRAFT_PTR(int, sub_80039F60(0));
+    v9 = SF_DRAFT_PTR(int, sf_SpriteGet(0));
     v10 = SF_DRAFT_PTR(int, 0x8011B360u);
     v11 = v9;
     do
@@ -364,8 +364,8 @@ sint32 sub_8003B320(void)
     v72 = 45;
     do
     {
-        v74 = SF_DRAFT_PTR(int, sub_80039F60(v72));
-        v73 = SF_DRAFT_PTR(int, sub_80039F60(v72));
+        v74 = SF_DRAFT_PTR(int, sf_SpriteGet(v72));
+        v73 = SF_DRAFT_PTR(int, sf_SpriteGet(v72));
         sf_EGSTextureSetSpriteTransparency(sf_draft_guest_address(v73), 1);
         ++v72;
         *((_BYTE *)v74 + 22) = 64;
@@ -374,7 +374,7 @@ sint32 sub_8003B320(void)
         v74[10] = 0;
     } while (v72 < 59);
     *SF_DRAFT_PTR(_DWORD, (v75 + 736)) = 0;
-    v76 = SF_DRAFT_PTR(int, sub_80039F60(51));
+    v76 = SF_DRAFT_PTR(int, sf_SpriteGet(51));
     *SF_DRAFT_PTR(_DWORD, (v77 + 740)) = sf_draft_guest_address(v76);
     sub_80044848(0);
     v78 = 7;

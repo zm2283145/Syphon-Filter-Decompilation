@@ -473,7 +473,7 @@ void sf_GameCameraShakeStart(uint32 slot, sint32 priority, sint32 type, uint32 p
     result = (uint32)sf_EGSListFind(0x80119238u, 0, (sint32)selected);
     if (!(uint8)result)
     {
-        result = (uint32)sub_800DE5E0(0x80119238u, (sint32)selected);
+        result = (uint32)sf_EGSListAdd(0x80119238u, (sint32)selected);
         w_u32(0x80119238u, result);
     }
 }
@@ -4722,7 +4722,7 @@ sint32 sub_80085EB0(uint16 a1, uint32 a2, sint32 a3, sint32 a4)
         return item;
     object = sub_80083584(item);
     sub_800834D8();
-    sub_800DE5E0(0x801160D8u, (sint32)object);
+    sf_EGSListAdd(0x801160D8u, (sint32)object);
     flags = r_u8(object + 20u);
     w_u8(object + 20u, (flags & 127u) | 2u);
     sub_800835C8((sint32)object);

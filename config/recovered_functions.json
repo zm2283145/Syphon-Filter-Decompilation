@@ -669,6 +669,66 @@
       "test_kind": "transform",
       "original_name": null,
       "prototype_status": "no same-wrapper counterpart established; prototype reset calls four-argument SDK transform"
+    },
+    {
+      "name": "SpriteGet",
+      "retail": "0x80039F60",
+      "prototype": "0x8003A638",
+      "size": 36,
+      "prototype_size": 36,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "sprite_helpers"
+    },
+    {
+      "name": "SpriteGetTemporary",
+      "retail": "0x8003A090",
+      "prototype": "0x8003A768",
+      "size": 280,
+      "prototype_size": 280,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "sprite_helpers"
+    },
+    {
+      "name": "SpriteCreateMulti",
+      "retail": "0x80039778",
+      "prototype": "0x80039e4c",
+      "size": 296,
+      "prototype_size": 364,
+      "returns_value": false,
+      "argument_count": 3,
+      "test_kind": "multi_sprite"
+    },
+    {
+      "name": "SpriteSetMultiXY",
+      "retail": "0x800398a8",
+      "prototype": "0x8003a008",
+      "size": 120,
+      "prototype_size": 88,
+      "returns_value": false,
+      "argument_count": 3,
+      "test_kind": "multi_sprite"
+    },
+    {
+      "name": "SpriteShowMulti",
+      "retail": "0x80039920",
+      "prototype": "0x8003a060",
+      "size": 140,
+      "prototype_size": 100,
+      "returns_value": false,
+      "argument_count": 2,
+      "test_kind": "multi_sprite"
+    },
+    {
+      "name": "EGSListAdd",
+      "prototype": "0x800D8200",
+      "retail": "0x800DE5E0",
+      "size": 100,
+      "prototype_size": 156,
+      "returns_value": true,
+      "test_kind": "list_add",
+      "argument_count": 2
     }
   ]
 }

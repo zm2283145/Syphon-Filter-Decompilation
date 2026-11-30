@@ -128,51 +128,7 @@ uint32 sub_8004D134(uint32 entity, uint32 output)
     return result;
 }
 
-uint32 sub_8003A090(sint32 count)
-{
-    uint32 index = 0u, scan, limit, slot, end;
-    sint32 value;
-    FUNCTION_MARKER(0x8003A090u, "SCUS_942.40");
-    if (count < 42)
-    {
-        do
-        {
-            value = r_s32(0x8011B260u + 4u * index);
-            if (value <= 0)
-            {
-                scan = index;
-                if (value < 0)
-                {
-                    limit = index + (uint32)count;
-                    slot = 0x8011B260u + 4u * index;
-                    while ((sint32)scan < (sint32)limit)
-                    {
-                        slot += 4u;
-                        value = r_s32(slot);
-                        ++scan;
-                        if (value >= 0)
-                            break;
-                    }
-                }
-                if (scan == index + (uint32)count)
-                    break;
-                index = scan;
-            }
-            index += r_u32(0x8011B260u + 4u * index);
-        } while ((sint32)(index + (uint32)count) < 42);
-    }
-    end = index + (uint32)count;
-    if ((sint32)end >= 43)
-        return 0u;
-    w_u32(0x8011B260u + 4u * index, (uint32)count);
-    scan = index + 1u;
-    while ((sint32)scan < (sint32)end)
-    {
-        w_u32(0x8011B260u + 4u * scan, 0u);
-        ++scan;
-    }
-    return 0x8011AB28u + 44u * index;
-}
+
 
 uint32 sub_8003A1A8(uint32 block)
 {
@@ -383,7 +339,7 @@ uint32 sub_80020A8C(uint32 kind, uint32 coordinates, uint32 payload)
     w_u32(slot + 8u, second);
     w_u32(slot + 12u, third);
     w_u32(slot + 16u, fourth);
-    node = (uint32)sub_800DE5E0(0x80119398u, (sint32)slot);
+    node = (uint32)sf_EGSListAdd(0x80119398u, (sint32)slot);
     w_u32(0x80119398u, node);
     return 1u;
 }
@@ -1237,7 +1193,7 @@ uint32 sf_EGSDisplayPointSourceOn(uint32 slot)
         return 0u;
     if (!sf_character_event_read(slot + 4u, 4u))
         return 0u;
-    node = (uint32)sub_800DE5E0(0x80116478u, (sint32)slot);
+    node = (uint32)sf_EGSListAdd(0x80116478u, (sint32)slot);
     sf_character_event_write(slot, node, 4u);
     return 1u;
 }

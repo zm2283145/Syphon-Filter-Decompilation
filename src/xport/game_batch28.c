@@ -342,40 +342,7 @@ sint32 sf_iInterfaceRadarAdd(void)
     return result;
 }
 
-sint32 sub_80039778(uint32 a1, sint32 a2, sint32 a3)
-{
-    FUNCTION_MARKER(0x80039778u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    __int16 *a1_view = SF_DRAFT_PTR(__int16, a1);
-    int v5;
-    int v6;
-    int v7;
-    int result;
-    __int16 v9[8];
 
-    v5 = a3;
-    v6 = a2 - 1;
-    a1_view[1] = 0;
-    *a1_view = 0;
-    *((_DWORD *)a1_view + 2) = a3;
-    *((_DWORD *)a1_view + 1) = a2;
-    if (a2)
-    {
-        do
-        {
-            v7 = v5;
-            v5 += 44;
-            sf_EGSTextureGetSpriteXY(v7, sf_draft_guest_address(v9));
-            --v6;
-            *a1_view += v9[0] - (*SF_DRAFT_PTR(uint16, SF_ADDR_POSITION));
-            a1_view[1] += v9[1] - (*SF_DRAFT_PTR(uint16, 0x8012C7B2u));
-        } while (v6 != -1);
-    }
-    result = a1_view[1] / a2;
-    *a1_view /= a2;
-    a1_view[1] = result;
-    return result;
-}
 
 sint32 sf_SoundRegisterMIDI(sint32 a1)
 {

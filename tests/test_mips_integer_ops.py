@@ -38,3 +38,10 @@ def test_blez_consumes_preceding_loads_old_register(previous,loaded,expected):
     registers=[]
     actual,_=execute(program,0x80010000,[previous,0x10000000],bytearray(struct.pack('<I',loaded)),0x10000000,registers_out=registers)
     assert actual==expected and registers[4]==loaded
+
+
+@pytest.mark.parametrize('value,expected', [(0,8),(1,9),(0x7fffffff,9),(0x80000000,8),(0xffffffff,8)])
+def test_bgtz_signed_condition_and_delay_slots(value,expected):
+    program=code([(7<<26)|(4<<21)|3,0x24020007,0x03e00008,0x24420001,0x03e00008,0x24420002])
+    actual,_=execute(program,0x80010000,[value],bytearray(4),0x10000000)
+    assert actual==expected

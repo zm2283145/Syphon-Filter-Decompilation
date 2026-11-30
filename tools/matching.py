@@ -200,7 +200,7 @@ def compile_slots(config, use_cache=True):
         if not hit:
             subprocess.run(['local/toolchain/' + compiler + '/cc1', *compiler_flags, relative(pp), '-o', relative(asm)], cwd=ROOT, check=True)
             with asm.open('rb') as input_file:
-                subprocess.run(['python3', 'local/toolchain/maspsx/maspsx.py', '--aspsx-version=' + config['assembler_version'], '--run-assembler', *assembler_flags, '-o', relative(obj)], cwd=ROOT, stdin=input_file, check=True)
+                subprocess.run(['python3', 'tools/maspsx_adapter.py', '--aspsx-version=' + config['assembler_version'], '--run-assembler', *assembler_flags, '-o', relative(obj)], cwd=ROOT, stdin=input_file, check=True)
             subprocess.run(['mipsel-linux-gnu-ld', '-T', relative(script), '-e', name, '-o', relative(elf), relative(obj)], cwd=ROOT, check=True)
             rebuilt += 1
         else:

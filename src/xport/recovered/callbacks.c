@@ -5,6 +5,31 @@ sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const uint32 *args, ui
 {
     switch (target)
     {
+    case 0x80039F60u:
+        if (argc < 1u || args == NULL) return -1;
+        *result = sf_SpriteGet(args[0]);
+        return 1;
+    case 0x8003A090u:
+        if (argc < 1u || args == NULL) return -1;
+        *result = sf_SpriteGetTemporary((sint32)args[0]);
+        return 1;
+
+    case 0x80039778u:
+        if (argc<3u || args==NULL) return -3;
+        sf_SpriteCreateMulti(args[0],(sint32)args[1],args[2]);
+        *result=0;
+        return 1;
+    case 0x800398A8u:
+        if (argc<3u || args==NULL) return -3;
+        sf_SpriteSetMultiXY(args[0],(sint32)args[1],(sint32)args[2]);
+        *result=0;
+        return 1;
+    case 0x80039920u:
+        if (argc<2u || args==NULL) return -2;
+        sf_SpriteShowMulti(args[0],args[1]);
+        *result=0;
+        return 1;
+
 #ifndef SF_PROTOTYPE_19981111
     case 0x80019B94u:
         if (argc < 3u || args == NULL) return -3;
@@ -329,6 +354,10 @@ case 0x800D92F0u:
     case 0x800DE31Cu:
         if (argc < 2u || args == NULL) return -2;
         *result = (uint32)sf_EGSTextureSetSpriteTransparency((uint32)args[0], (sint32)args[1]);
+        return 1;
+    case 0x800DE5E0u:
+        if (argc<2u || args==NULL) return -2;
+        *result=sf_EGSListAdd(args[0],args[1]);
         return 1;
     default:
         return 0;

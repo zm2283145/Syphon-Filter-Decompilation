@@ -115,6 +115,38 @@
       "original_name_status": "confirmed prototype name; inferred retail transfer",
       "prototype_identity_evidence": "Independently matched counterpart and original-code behavior; no direct prototype main-text callers located",
       "reconstruction_batch": "config/reconstruction_batch15.json"
+    },
+    {
+      "guest_name": "sf_EGSListAdd",
+      "original_function_name": "EGSListAdd",
+      "prototype_address": "0x800D8200",
+      "retail_address": "0x800DE5E0",
+      "source_path": "s/egsmisc.c",
+      "source_attribution": "inferred_from_verified_prototype_counterpart",
+      "evidence_kind": "prototype_assertion_filename_and_line_argument",
+      "prototype_exe_sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85",
+      "prototype_assertion": {
+        "filename_address": "0x80013854",
+        "filename_file_offset": "0x4054",
+        "callsite": "0x800D8234",
+        "callee": "0x800D7854",
+        "filename_argument": "a2",
+        "line_argument": "a3",
+        "source_line": 71
+      },
+      "retail_embedded_filename": false,
+      "current_guest": {
+        "identifier": "sf_EGSListAdd",
+        "definitions": [
+          {
+            "path": "src/xport/s/egsmisc.c",
+            "line": 18
+          }
+        ]
+      },
+      "matching_verification": "Exact100B retail and156B prototype C; exact12B prototype filename data",
+      "propagate_to_neighboring_functions": false,
+      "reconstruction_batch": "config/reconstruction_batch16.json"
     }
   ],
   "prototype_only_attributions": [

@@ -490,4 +490,79 @@ _Static_assert(sizeof(SfTransformMatrix)==32 && offsetof(SfTransformMatrix,t)==2
 _Static_assert(sizeof(SfTransformVector4)==16,"transform vector view");
 #endif
 
+typedef struct SfSpriteRecord44 { uint32_t word[11]; } SfSpriteRecord44;
+extern SfSpriteRecord44 sf_sprite_templates[];
+extern SfSpriteRecord44 sf_sprite_temporary[];
+extern int32_t sf_sprite_temporary_lengths[42];
+SF_API SfSpriteRecord44 *SpriteGet(uint32_t sprite);
+SF_API SfSpriteRecord44 *SpriteGetTemporary(int32_t count);
+
+typedef struct SfMultiXY { int16_t x,y; } SfMultiXY;
+typedef union SfMultiRecord44 {
+    uint32_t word[11];
+    struct { uint32_t opaque_00; int16_t x,y; uint32_t opaque_08[8],link; } field;
+} SfMultiRecord44;
+typedef struct SfMultiNode32 { uint32_t data,previous,next; } SfMultiNode32;
+typedef struct SfSpriteMulti {
+    int16_t x,y;
+#ifdef SF_PROTOTYPE_19981111
+    uint32_t head;
+#else
+    int32_t count;
+    uint32_t sprites;
+#endif
+} SfSpriteMulti;
+extern SfMultiXY sf_multi_origin;
+uint32_t sf_multi_get_xy(SfMultiRecord44 *sprite,SfMultiXY *output);
+uint32_t sf_multi_list_add(uint32_t *head,SfMultiRecord44 *sprite);
+void sf_multi_zero_count_trap(void);
+SF_API void SpriteCreateMulti(SfSpriteMulti *multi,int32_t count,SfMultiRecord44 *sprites);
+SF_API void SpriteSetMultiXY(SfSpriteMulti *multi,int32_t x,int32_t y);
+SF_API void SpriteShowMulti(uint32_t window,SfSpriteMulti *multi);
+#ifdef SF_PS1_MATCHING
+typedef int32_t SfMultiDelta;
+typedef int32_t SfMultiCounter;
+#define SF_MULTI_ACCESS(pointer) (pointer)
+#define SF_MULTI_SPRITE(pointer) (pointer)
+#define SF_MULTI_NODE(pointer) (pointer)
+#else
+typedef uint32_t SfMultiDelta;
+typedef uint32_t SfMultiCounter;
+#define SF_MULTI_ACCESS(pointer) ((volatile SfSpriteMulti *)(pointer))
+#define SF_MULTI_SPRITE(pointer) ((volatile SfMultiRecord44 *)(pointer))
+#define SF_MULTI_NODE(pointer) ((volatile SfMultiNode32 *)(pointer))
+#endif
+
+#ifndef SF_PS1_MATCHING
+_Static_assert(sizeof(SfSpriteRecord44)==44,"sprite record view");
+_Static_assert(sizeof(SfMultiRecord44)==44 && offsetof(SfMultiRecord44,field.link)==40,"multi packet link");
+#ifdef SF_PROTOTYPE_19981111
+_Static_assert(sizeof(SfSpriteMulti)==8,"prototype multi view");
+#else
+_Static_assert(sizeof(SfSpriteMulti)==12,"retail multi view");
+#endif
+#endif
+
+typedef struct SfListAddNode32 { uint32_t value,previous,next; } SfListAddNode32;
+typedef struct SfListAddState { uint32_t free_head; uint16_t count,padding; } SfListAddState;
+void sf_list_add_assert(uint8_t failed,const char *message,const char *filename,int32_t line);
+#ifdef SF_PS1_MATCHING
+extern SfListAddState sf_list_state;
+#define SF_LIST_NODE(address) ((SfListAddNode32 *)(uintptr_t)(address))
+#define SF_LIST_HEAD(pointer) (pointer)
+#else
+/* Explicit host views preserve PS1 word layout and aliases into state/RAM0. */
+extern uint8_t sf_list_native_state_storage[0x100];
+void *sf_list_native_pointer(uintptr_t address);
+#define sf_list_state (*(volatile SfListAddState *)(void *)(sf_list_native_state_storage+0x40))
+#define SF_LIST_NODE(address) ((volatile SfListAddNode32 *)sf_list_native_pointer((uint32_t)(address)))
+#define SF_LIST_HEAD(pointer) ((volatile uint32_t *)sf_list_native_pointer((uintptr_t)(pointer)))
+#endif
+SF_API uint32_t EGSListAdd(uint32_t *head,uint32_t data);
+
+#ifndef SF_PS1_MATCHING
+_Static_assert(sizeof(SfListAddNode32)==12 && offsetof(SfListAddNode32,next)==8,"list-add node view");
+_Static_assert(sizeof(SfListAddState)==8 && offsetof(SfListAddState,count)==4,"list-add state view");
+#endif
+
 #endif

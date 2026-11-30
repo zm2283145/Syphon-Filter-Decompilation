@@ -281,11 +281,7 @@ sint32 sf_SsUtReverbOn(void)
 
 // FUNCTION_MARKER 0x80039F60u 0x80039f60
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-uint32 sub_80039F60(sint32 a1)
-{
-    FUNCTION_MARKER(0x80039F60u, "SCUS_942.40");
-    return 0x801195D8u + 44u * (uint32)a1;
-}
+
 
 // FUNCTION_MARKER 0x800DB9C0u 0x800db9c0
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */

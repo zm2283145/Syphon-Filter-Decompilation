@@ -197,7 +197,6 @@ sint32 sf_EGSDisplayGetSectorBox(sint32 a1, uint32 a2);
 sint32 sub_800DB41C(uint32 a1);
 sint32 sf_EGSDisplayHASetCurrentFrame(sint32 a1, sint32 a2, sint32 a3);
 sint32 sf_iInterfaceRadarAdd(void);
-sint32 sub_80039778(uint32 a1, sint32 a2, sint32 a3);
 sint32 sf_SoundRegisterMIDI(sint32 a1);
 sint32 sub_800CAED0(sint32 a1, sint32 a2);
 sint32 sub_800D5680(uint32 record_base);
@@ -259,7 +258,6 @@ uint32 sf_InterfaceCountdownUpdate(void);
 sint32 sf_EGSDeviceCounterUnsetPeriodicCallback(sint32 a1);
 sint32 sub_80067448(uint32 a1, sint32 a2, uint32 a3);
 uint32 sub_800D3CB4(uint32 packed_color, uint32 increment, uint32 channel_mask);
-sint32 sub_80039920(sint32 a1, sint32 a2);
 
 sint32 sub_800463D0(sint32 a1);
 sint32 sf_LevelGetGameObjectMatrix(sint32 a1, uint32 a2);
@@ -298,7 +296,6 @@ sint32 sf_LevelGetPathInfo(sint32 a1, uint32 a2, uint32 a3);
 sint32 sf_NPCRegPCSound(uint32 a1);
 sint32 sub_80086104(uint32 a1);
 
-sint32 sub_800DE5E0(uint32 a1, sint32 a2);
 uint32 sub_80034810(void);
 uint32 sub_80082DE0(void);
 sint32 sf_EGSGeometryINT_GetDistancePointToPoint(uint32 a1, uint32 a2, uint32 a3);
@@ -625,7 +622,6 @@ uint32 sub_80020990(uint32 enabled, uint32 kind, uint32 coordinates, uint32 payl
 uint32 sub_80066848(sint16 identity);
 uint32 sub_8005C470(uint32 entity);
 uint32 sub_8002E13C(uint32 entity);
-uint32 sub_8003A090(sint32 count);
 uint32 sub_8003A1A8(uint32 block);
 void sub_8002E230(uint32 entity);
 uint32 sub_8001D29C(uint32 index, uint32 value, uint32 optional_a, uint32 optional_b, uint32 first, uint32 second, uint8 flag);
@@ -953,7 +949,6 @@ sint32 sf_EGSFileRewind(uint32 a1);
 sint32 sf_EGSHogOpen(uint32 a1, sint32 a2, uint32 a3);
 uint32 sub_800DED2C(void);
 sint32 sub_80029E70(void);
-sint32 sub_800398A8(sint32 a1, sint16 a2, sint16 a3);
 sint32 sf_WeaponAdd(sint32 a1, sint32 a2);
 sint32 sub_8002C378(sint32 a1);
 sint32 sf_PrepareXA(void);
@@ -1042,7 +1037,6 @@ sint32 sub_800BED04(sint32 a1, sint32 a2);
 sint32 sf_SysSetMusicExciteLevel(unsigned __int8 a1);
 sint32 sf_CdGetSector(uint32 destination, uint32 words);
 sint32 sf_SsUtReverbOn(void);
-uint32 sub_80039F60(sint32 a1);
 sint32 sub_800DB9C0(uint32 a1);
 sint32 sf_CobjRemoveCollisionBoxGobj(sint32 a1);
 sint32 sub_800CB5F8(void);
@@ -1508,6 +1502,19 @@ sint32 sf_EGSMath_ValueModulus(sint32 value,sint32 period,uint32 output);
 sint32 sf_sub_80019B94(sint32 point, sint32 frame, uint32 output);
 uint32 sf_transform_normalize_guest(uint32 input, uint32 output);
 uint32 sf_transform_apply_matrix_guest(uint32 matrix, uint32 point, uint32 output);
+
+uint32 sf_SpriteGet(uint32 sprite);
+uint32 sf_SpriteGetTemporary(sint32 count);
+
+void sf_SpriteCreateMulti(uint32 multi,sint32 count,uint32 sprites);
+void sf_SpriteSetMultiXY(uint32 multi,sint32 x,sint32 y);
+void sf_SpriteShowMulti(uint32 window,uint32 multi);
+uint32 sf_multi_get_xy_guest(uint32 sprite,uint32 output);
+uint32 sf_multi_list_add_guest(uint32 head,uint32 sprite);
+void sf_multi_arithmetic_trap_guest(uint32 owner,uint32 site);
+
+uint32 sf_EGSListAdd(uint32 head,uint32 data);
+void sf_list_add_assert_guest(uint32 failed,uint32 message,uint32 filename,sint32 line);
 
 #endif
 sint32 sub_8014EE38(uint32 record, sint32 kind);

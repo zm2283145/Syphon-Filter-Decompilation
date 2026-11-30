@@ -736,32 +736,7 @@ uint32 sub_800D3CB4(uint32 packed_color, uint32 increment, uint32 channel_mask)
     return color | sf_gte_read_data(25u);
 }
 
-sint32 sub_80039920(sint32 a1, sint32 a2)
-{
-    FUNCTION_MARKER(0x80039920u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
 
-    int result;
-    int v5;
-    int v6;
-    int v7;
-
-    result = *SF_DRAFT_PTR(_DWORD, (a2 + 4));
-    v5 = 0;
-    if (result > 0)
-    {
-        v6 = 0;
-        do
-        {
-            ++v5;
-            v7 = *SF_DRAFT_PTR(_DWORD, (a2 + 8)) + v6;
-            *SF_DRAFT_PTR(_DWORD, (v7 + 40)) = sub_800DE5E0(a1 + 144, v7);
-            result = v5 < (sint32)r_u32(a2 + 4);
-            v6 += 44;
-        } while (v5 < (sint32)r_u32(a2 + 4));
-    }
-    return result;
-}
 
 
 
@@ -894,7 +869,7 @@ sint32 sf_EGSDisplayAddAnim(sint32 a1, sint32 a2)
     model = r_u32(object + 16u);
     if ((r_u32(model + 40u) & 0x02400000u) == 0x00400000u)
         w_u8(object + 8u, r_u8(object + 8u) | 0x10u);
-    w_u32(object, (uint32)sub_800DE5E0(context + 140u, a2));
+    w_u32(object, (uint32)sf_EGSListAdd(context + 140u, a2));
     return 0;
 }
 
@@ -1038,7 +1013,7 @@ sint32 sub_80040294(void)
     sub_800399AC((*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3376))), sf_draft_guest_address(&SF_DRAFT_PTR(uint32, 0x8011B38Cu)[3 * (uint8)SF_DRAFT_PTR(uint8, 0x8010C38Cu)[32 * *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2592))]]));
     v1 = (*SF_DRAFT_PTR(uint32, SF_ADDR_gCurrentWeapon));
     *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2592)) = (*SF_DRAFT_PTR(uint32, SF_ADDR_gCurrentWeapon));
-    sub_80039920((*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3376))), sf_draft_guest_address(&SF_DRAFT_PTR(uint32, 0x8011B38Cu)[3 * (uint8)SF_DRAFT_PTR(uint8, 0x8010C3ACu)[32 * v1 - 32]]));
+    sf_SpriteShowMulti((*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3376))), sf_draft_guest_address(&SF_DRAFT_PTR(uint32, 0x8011B38Cu)[3 * (uint8)SF_DRAFT_PTR(uint8, 0x8010C3ACu)[32 * v1 - 32]]));
     return sub_8003FDD0();
 }
 
@@ -1583,33 +1558,4 @@ sint32 sub_80086104(uint32 a1)
             return 0;
     }
     return v4;
-}
-
-
-
-sint32 sub_800DE5E0(uint32 a1, sint32 a2)
-{
-    FUNCTION_MARKER(0x800DE5E0u, "SCUS_942.40");
-    uint32 node = r_u32(SF_DRAFT_GP + 0x990u);
-    uint32 next;
-    uint32 previous_head;
-    uint32 *head;
-
-    if (node == 0)
-        return 0;
-    next = r_u32(node + 8u);
-    w_u32(SF_DRAFT_GP + 0x990u, next);
-    /* The original also clears guest RAM address 4 when next is zero */
-    w_u32(next + 4u, 0);
-    w_u32(node, (uint32)a2);
-    head = SF_DRAFT_PTR(uint32, a1);
-    previous_head = *head;
-    w_u32(node + 4u, 0);
-    w_u32(node + 8u, previous_head);
-    previous_head = *head;
-    if (previous_head != 0)
-        w_u32(previous_head + 4u, node);
-    *head = node;
-    w_u16(SF_DRAFT_GP + 0x994u, (uint16)(r_u16(SF_DRAFT_GP + 0x994u) + 1u));
-    return (sint32)*head;
 }

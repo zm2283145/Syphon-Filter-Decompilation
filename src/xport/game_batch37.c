@@ -977,7 +977,7 @@ uint32 sub_80086EA0(uint32 a1, uint32 a2)
         {
             v19 = *SF_DRAFT_PTR(_DWORD, v4) + 44 * (uint16)v18;
             if (!*SF_DRAFT_PTR(_DWORD, (v19 + 40)))
-                *SF_DRAFT_PTR(_DWORD, (v19 + 40)) = sub_800DE5E0(r_u32(SF_DRAFT_GP + 3324u) + 144u, v19);
+                *SF_DRAFT_PTR(_DWORD, (v19 + 40)) = sf_EGSListAdd(r_u32(SF_DRAFT_GP + 3324u) + 144u, v19);
             if (*SF_DRAFT_PTR(_WORD, (v4 + 12)))
             {
                 v20 = *SF_DRAFT_PTR(_BYTE, (v19 - 23));

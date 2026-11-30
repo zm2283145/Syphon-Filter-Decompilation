@@ -1228,7 +1228,7 @@ sint32 sub_8008507C(sint32 a1, uint32 a2, sint32 a3, sint32 a4, uint32 a9, uint3
                     *((_WORD *)v37 - 14) = 13;
                     *((_WORD *)v37 - 17) = v44;
                     if (!v43)
-                        *v37 = sub_800DE5E0(*SF_DRAFT_PTR(uint32, SF_DRAFT_GP + 3324) + 144u, v35);
+                        *v37 = sf_EGSListAdd(*SF_DRAFT_PTR(uint32, SF_DRAFT_GP + 3324) + 144u, v35);
                     v45 = (uint8)*v12;
                     if (v45 == 37)
                     {

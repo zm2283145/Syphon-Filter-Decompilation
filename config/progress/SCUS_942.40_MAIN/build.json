@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "fc13f90116263e678dd94e419e15ea6d24e6ff736fdc61c6efd1fbf10dad932a",
+  "source_digest": "90da00356c890983c0a6fe6e26b3c5029e117d8a47288139ee73b758787e41f2",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -976,6 +976,87 @@
         "compiled_sha256": "babe6c808271fe64a7dfbbbace8ad2af8d06bc89875c721edee6af2831802c4a",
         "exact": true
       }
+    },
+    {
+      "name": "SpriteGet",
+      "source_path": "src/recovered/sprite_helpers.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80039F60",
+      "target_size": 36,
+      "compiled_size": 36,
+      "compiled_sha256": "a25c48649d61932f07b53bead46a2c36a4cccb98ea90a771e7ff5e8db92f7a3f",
+      "exact": true
+    },
+    {
+      "name": "SpriteGetTemporary",
+      "source_path": "src/recovered/sprite_helpers.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x8003A090",
+      "target_size": 280,
+      "compiled_size": 280,
+      "compiled_sha256": "253ef995d682adad4b68fb811137e1d0e61d49ce894e880b59a9a1e8f853e429",
+      "exact": true
+    },
+    {
+      "name": "SpriteCreateMulti",
+      "source_path": "src/recovered/multi_sprite.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "address": "0x80039778",
+      "target_size": 296,
+      "compiled_size": 296,
+      "compiled_sha256": "8f89944a9d742503a1ea52eb91e6b362f00e60031de964fd01394616fe6551f3",
+      "exact": true
+    },
+    {
+      "name": "SpriteSetMultiXY",
+      "source_path": "src/recovered/multi_sprite.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "address": "0x800398a8",
+      "target_size": 120,
+      "compiled_size": 120,
+      "compiled_sha256": "ac06d75713e59b4e5a0e7740563b0e558b571c8cf9c2c75d1a887baf3740e5c6",
+      "exact": true
+    },
+    {
+      "name": "SpriteShowMulti",
+      "source_path": "src/recovered/multi_sprite.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "address": "0x80039920",
+      "target_size": 140,
+      "compiled_size": 140,
+      "compiled_sha256": "924d1ef396516b00cabbdfee822a295e7e8d3622e966b771880f5445cd09fbbd",
+      "exact": true
+    },
+    {
+      "name": "EGSListAdd",
+      "source_path": "src/recovered/list.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800DE5E0",
+      "target_size": 100,
+      "compiled_size": 100,
+      "compiled_sha256": "0011284ef7ce195fc5843ce31e4d0986bd4a52500f98bffa48f1a94d5b0b9353",
+      "exact": true
     }
   ]
 }

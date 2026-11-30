@@ -170,3 +170,15 @@ settings/inheritance, pin checks, named/global/GP/prototype bindings, immutable
 inputs/progress/index, output confinement, raw word scores, staged failures,
 strict rodata handling and formatting. They require no game binaries or compiler
 installations. A Windows symlink-permission test may skip; Linux exercises it.
+
+Probes use the same `tools/maspsx_adapter.py` as the matching worker and record
+its SHA256 alongside the unchanged pinned maspsx commit. The adapter supplies
+eligible external-symbol sizes for GP/load-delay decisions; it never patches
+target instructions. Its independent real-tool regressions run with:
+
+```sh
+python -m pytest tests/test_maspsx_adapter.py -q
+```
+
+These tests require the bootstrapped Linux MIPS tools, but no game inputs. They
+skip before bootstrap; CI explicitly runs them again after matching verification.

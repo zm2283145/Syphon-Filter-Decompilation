@@ -602,3 +602,45 @@ stubs, and accepted exact/relocation candidates in the local comparison CSV.
 Prototype candidates are evidence for provisional entries, not newly proven C
 matches. Alias addresses are deduplicated; overlays, comments, unaligned entries
 and conflicting/unresolved candidate rows do not become core entries.
+
+## Sprite and list integration (batch 16)
+
+Six more routines add 972 exact bytes: SpriteGet, SpriteGetTemporary,
+SpriteCreateMulti, SpriteSetMultiXY, SpriteShowMulti and EGSListAdd. The scoped
+total is **83 routines / 10,952 bytes (1.1225%)**. All six also compile to the
+complete prototype counterparts with the shared header; ListAdd's prototype
+filename data is checked independently. The report contains 1,961 provisional
+code spans and 121 build groups. Those groups are not original source-file or
+task counts. See `config/reconstruction_batch16.json`.
+
+Prototype multi-sprites use an 8-byte list view; retail uses a 12-byte counted
+array. The implementations preserve observed callback reloads, aliases and
+zero-count BREAK7 prefixes. Their selected void APIs use dispatch0. The temporary
+allocator retains the original strict search boundary and permissive final
+boundary; malformed maps can overwrite boundary entries or fail to terminate.
+Bounded malformed-state interpreter checks do not certify native termination.
+
+ListAdd preserves the 16-bit counter, post-store head reload and writes through
+raw zero links into physical PS1 RAM. Only this routine's verified RAM accesses
+are normalized for host/guest views; zero sentinels remain raw words. The
+prototype directly identifies `s/egsmisc.c:71`; its verified retail counterpart
+is placed there by inference. Sprite ownership and neighboring routine ownership
+remain unresolved. Local, member and partial type names are authored.
+
+The pinned maspsx omitted external-symbol size declarations from its GP decision
+metadata, which could drop a required load-delay NOP. The shared
+`tools/maspsx_adapter.py` supplies that metadata while importing the pinned
+checkout unchanged. It performs no target-specific instruction rewriting.
+The adapter applies only when GP addressing is enabled and GNU G0 is not forced;
+unsupported eligible operand spellings and ambiguous declarations fail closed.
+Both regular builds and compiler probes use it, and their fingerprints include
+its source. CI runs 24 independent compiler/assembler regressions after tool
+bootstrap, including actual stale-load failures, signed relocations and unchanged
+G0/large/unknown-size/older-version controls. ListAdd is exact at 100/156 bytes;
+the stock wrapper's 96/152-byte outputs are retained only as local failed proofs.
+
+The batch adds 59,952 original-versus-C comparisons, including 48 multi-sprite
+exception prefixes, for 822,318 cumulative comparisons. Repeated hosts/reruns,
+standalone ISA tests and original/model-only malformed cases are excluded.
+The helpers' isolated dependency contracts do not imply that every UI or sprite
+caller now executes a fully reconstructed call chain.

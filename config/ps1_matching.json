@@ -583,6 +583,74 @@
         "target_sha256": "babe6c808271fe64a7dfbbbace8ad2af8d06bc89875c721edee6af2831802c4a"
       },
       "target_sha256": "8550c9c9a9d9a74513c6c6efa2326b5590ecb77994114d2529de20b6d00f6ef1"
+    },
+    {
+      "name": "SpriteGet",
+      "address": "0x80039F60",
+      "size": 36,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "a25c48649d61932f07b53bead46a2c36a4cccb98ea90a771e7ff5e8db92f7a3f",
+      "prototype_target_sha256": "631f25a402338217ad074adeebdfed3ae78434aefcb43cadf17dc94afc9f5c78"
+    },
+    {
+      "name": "SpriteGetTemporary",
+      "address": "0x8003A090",
+      "size": 280,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "253ef995d682adad4b68fb811137e1d0e61d49ce894e880b59a9a1e8f853e429",
+      "prototype_target_sha256": "1ac5f1888bd9ed949f79d0848bee03529d1533f8ad0ac16dcd4f52af4ab184ce"
+    },
+    {
+      "name": "SpriteCreateMulti",
+      "address": "0x80039778",
+      "size": 296,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "target_sha256": "8f89944a9d742503a1ea52eb91e6b362f00e60031de964fd01394616fe6551f3",
+      "prototype_target_sha256": "0df14d23a811b7743db692c7da0994d94a7658418bac18df936e0f96f7facd57"
+    },
+    {
+      "name": "SpriteSetMultiXY",
+      "address": "0x800398a8",
+      "size": 120,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "target_sha256": "ac06d75713e59b4e5a0e7740563b0e558b571c8cf9c2c75d1a887baf3740e5c6",
+      "prototype_target_sha256": "582815d48cbf947418df3de01c2d5815c8a1e8e1aaf6a3af32d4e9d11660b5a5"
+    },
+    {
+      "name": "SpriteShowMulti",
+      "address": "0x80039920",
+      "size": 140,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "target_sha256": "924d1ef396516b00cabbdfee822a295e7e8d3622e966b771880f5445cd09fbbd",
+      "prototype_target_sha256": "d806c2ec73a577f03b0c6bcc0a178dd501efc4490336610f76ccdd36a58baa4b"
+    },
+    {
+      "name": "EGSListAdd",
+      "address": "0x800DE5E0",
+      "size": 100,
+      "prototype": "0x800D8200",
+      "prototype_size": 156,
+      "target_sha256": "0011284ef7ce195fc5843ce31e4d0986bd4a52500f98bffa48f1a94d5b0b9353",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "prototype_rodata": {
+        "address": "0x80013854",
+        "size": 12,
+        "target_sha256": "45d83e6df99470b25ff25b7a03ade336342647bca4a42b85fcd78f4baffc8539"
+      },
+      "prototype_target_sha256": "1020eb2e9e1a2d8107d7952667118ce9085f896ffe6794965b3b69e018bc328b"
     }
   ],
   "external_functions": [
@@ -719,7 +787,7 @@
       "name": "sf_ui_list_add",
       "address": "0x800DE5E0",
       "prototype": "0x800D8200",
-      "status": "unverified UI dependency contract",
+      "status": "Alias of exact recovered EGSListAdd; isolated host caller contracts remain separately tested",
       "identity_evidence": "reviewed paired UI call targets; authored adapter name"
     },
     {
@@ -731,6 +799,27 @@
       "name": "sf_transform_apply_matrix",
       "address": "0x800EADF4",
       "status": "unverified GTE dependency; authored alias of existing ApplyMatrixLV binding"
+    },
+    {
+      "name": "sf_multi_get_xy",
+      "address": "0x800DE2DC",
+      "prototype": "0x800D7EFC",
+      "identity_evidence": "reviewed paired original accesses/calls; authored binding name and partial view; full original declarations unavailable",
+      "status": "unverified SDK dependency; authored alias"
+    },
+    {
+      "name": "sf_multi_list_add",
+      "address": "0x800DE5E0",
+      "prototype": "0x800D8200",
+      "identity_evidence": "reviewed paired original accesses/calls; authored binding name and partial view; full original declarations unavailable",
+      "status": "Alias of exact recovered EGSListAdd; isolated host caller contracts remain separately tested"
+    },
+    {
+      "name": "sf_list_add_assert",
+      "address": "0x800DDC34",
+      "prototype": "0x800D7854",
+      "argument_count": 4,
+      "identity_evidence": "Prototype assertion argument setup inside EGSListAdd; retail counterpart is established separately."
     }
   ],
   "global_pointer": "0x80115C68",
@@ -843,6 +932,41 @@
       "prototype": "0x8010F8BC",
       "prototype_view_size": 4,
       "identity_evidence": "reviewed paired UI accesses; authored name/view, full original table/allocation extent unknown"
+    },
+    {
+      "name": "sf_sprite_templates",
+      "address": "0x801195D8",
+      "size": 44,
+      "prototype": "0x80115760",
+      "identity_evidence": "reviewed paired original accesses/calls; authored binding name and partial view; full original declarations unavailable"
+    },
+    {
+      "name": "sf_sprite_temporary",
+      "address": "0x8011AB28",
+      "size": 1848,
+      "prototype": "0x80116CB0",
+      "identity_evidence": "reviewed paired original accesses/calls; authored binding name and partial view; full original declarations unavailable"
+    },
+    {
+      "name": "sf_sprite_temporary_lengths",
+      "address": "0x8011B260",
+      "size": 168,
+      "prototype": "0x801173E8",
+      "identity_evidence": "reviewed paired original accesses/calls; authored binding name and partial view; full original declarations unavailable"
+    },
+    {
+      "name": "sf_multi_origin",
+      "address": "0x8012C7B0",
+      "size": 4,
+      "prototype": "0x8012C7F8",
+      "identity_evidence": "reviewed paired original accesses/calls; authored binding name and partial view; full original declarations unavailable"
+    },
+    {
+      "name": "sf_list_state",
+      "address": "0x801165F8",
+      "prototype": "0x8010FF38",
+      "size": 8,
+      "identity_evidence": "Paired global loads/stores; 8-byte authored state view, not a full original declaration."
     }
   ]
 }

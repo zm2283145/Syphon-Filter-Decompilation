@@ -286,7 +286,8 @@ def verify_pinned_tools(root, compilers):
     """Read-only pin checks; never bootstrap/download/chmod or update a checkout."""
     config = json.loads((root / 'config/matching_toolchain.json').read_text())
     pins = {p['version']: p for p in [config['gcc'], *config.get('additional_compilers', [])]}
-    result = dict(compilers={}, maspsx_commit=config['maspsx']['commit'])
+    result = dict(compilers={}, maspsx_commit=config['maspsx']['commit'],
+                  maspsx_adapter_sha256=file_sha(root / 'tools/maspsx_adapter.py'))
     for name in sorted(set(compilers)):
         if name not in PINNED_COMPILERS or name not in pins:
             raise ValueError('Missing pinned compiler metadata')
@@ -428,7 +429,7 @@ def probe(request, *, runner=run_command, verifier=verify_pinned_tools, artifact
         try:
             commands = [
                 ('compile', [str(root/'local/toolchain'/trial['compiler']/'cc1'), *request['baseline'], *trial['compiler_extra_flags'], str(preprocessed), '-o', str(assembly)], None),
-                ('assemble', [sys.executable, str(root/'local/toolchain/maspsx/maspsx.py'), '--aspsx-version='+request['assembler_version'], '--run-assembler', *trial['assembler_flags'], '-o', str(obj)], assembly),
+                ('assemble', [sys.executable, str(root/'tools/maspsx_adapter.py'), '--aspsx-version='+request['assembler_version'], '--run-assembler', *trial['assembler_flags'], '-o', str(obj)], assembly),
                 ('link', ['mipsel-linux-gnu-ld', '-T', str(script), '-e', request['name'], '-o', str(elf), str(obj)], None),
             ]
             for stage, command, input_path in commands:

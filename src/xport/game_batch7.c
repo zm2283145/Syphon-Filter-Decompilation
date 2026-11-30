@@ -127,7 +127,7 @@ sint32 sub_800426A0(uint32 a1)
     int v95;
     int v96;
 
-    v2 = SF_DRAFT_PTR(int, sub_80039F60(46));
+    v2 = SF_DRAFT_PTR(int, sf_SpriteGet(46));
     if ((*SF_DRAFT_PTR(uint32, 0x8010C370u)) >= 0)
     {
     LABEL_12:
@@ -323,7 +323,7 @@ sint32 sub_800426A0(uint32 a1)
             *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 700)) = 5;
             do
             {
-                v27 = SF_DRAFT_PTR(int, sub_80039F60(v25++));
+                v27 = SF_DRAFT_PTR(int, sf_SpriteGet(v25++));
                 *((_BYTE *)v27 + 22) = 0x80;
                 *((_BYTE *)v27 + 21) = 0x80;
                 *((_BYTE *)v27 + 20) = 0x80;
@@ -364,7 +364,7 @@ sint32 sub_800426A0(uint32 a1)
                 ++v32;
                 *((_WORD *)v36 + 3) = 0;
                 *((_WORD *)v36 + 2) = 0;
-                v36[10] = sub_800DE5E0(v39 + 144, sf_draft_guest_address(v36));
+                v36[10] = sf_EGSListAdd(v39 + 144, sf_draft_guest_address(v36));
                 v36 += 11;
             } while (v32 < 5);
             v40 = 0;
@@ -403,7 +403,7 @@ sint32 sub_800426A0(uint32 a1)
             *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 700)) = 5;
             do
             {
-                v52 = SF_DRAFT_PTR(int, sub_80039F60(v50++));
+                v52 = SF_DRAFT_PTR(int, sf_SpriteGet(v50++));
                 *((_BYTE *)v52 + 22) = 32;
                 *((_BYTE *)v52 + 20) = 32;
                 *((_BYTE *)v52 + 21) = -96;

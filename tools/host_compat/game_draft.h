@@ -172,4 +172,27 @@ SF_TEST_EXPORT void sf_test_transform_set_hook(SfTransformHook hook);
 SF_TEST_EXPORT uint32_t sf_test_transform_errors(void);
 SF_TEST_EXPORT uintptr_t sf_test_transform_window_buffer(void);
 
+SF_TEST_EXPORT uint32 sf_SpriteGet(uint32 sprite);
+SF_TEST_EXPORT uint32 sf_SpriteGetTemporary(sint32 count);
+SF_TEST_EXPORT uintptr_t sf_test_sprite_global(uint32 index);
+
+SF_TEST_EXPORT void sf_SpriteCreateMulti(uint32 multi,sint32 count,uint32 sprites);
+SF_TEST_EXPORT void sf_SpriteSetMultiXY(uint32 multi,sint32 x,sint32 y);
+SF_TEST_EXPORT void sf_SpriteShowMulti(uint32 window,uint32 multi);
+uint32 sf_multi_get_xy_guest(uint32 sprite,uint32 output);
+uint32 sf_multi_list_add_guest(uint32 head,uint32 sprite);
+void sf_multi_arithmetic_trap_guest(uint32 owner,uint32 site);
+typedef uint32_t (*SfMultiHook)(uint32_t kind,uintptr_t a,uintptr_t b);
+SF_TEST_EXPORT void sf_test_multi_set_hook(SfMultiHook hook);
+SF_TEST_EXPORT uint32_t sf_test_multi_errors(void);
+SF_TEST_EXPORT uintptr_t sf_test_multi_origin_address(void);
+
+SF_TEST_EXPORT uint32 sf_EGSListAdd(uint32 head,uint32 data);
+void sf_list_add_assert_guest(uint32 failed,uint32 message,uint32 filename,sint32 line);
+
+typedef void (*SfListAssertHook)(uint32_t,uintptr_t,uintptr_t,int32_t);
+SF_TEST_EXPORT uintptr_t sf_test_list_state_address(void);
+SF_TEST_EXPORT uint32_t sf_test_list_assert_errors(void);
+SF_TEST_EXPORT void sf_test_list_set_assert_hook(SfListAssertHook hook);
+
 #endif

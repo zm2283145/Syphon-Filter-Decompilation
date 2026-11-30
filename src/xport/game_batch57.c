@@ -207,7 +207,7 @@ sint32 sf_EGSDisplayAddSprite(sint32 a1, sint32 a2)
     if (*SF_DRAFT_PTR(int, (a1 + 20)) > 0)
         *SF_DRAFT_PTR(_DWORD, (a2 + 40)) = 0;
     else
-        *SF_DRAFT_PTR(_DWORD, (a2 + 40)) = sub_800DE5E0(a1 + 144, a2);
+        *SF_DRAFT_PTR(_DWORD, (a2 + 40)) = sf_EGSListAdd(a1 + 144, a2);
     return 0;
 }
 
