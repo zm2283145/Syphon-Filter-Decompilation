@@ -183,6 +183,28 @@ and vector overlap including INT_MIN negation. A small authored host-only
 `memset` helper supports compiler-generated fills in the CRT-free MSVC tests.
 Original game code and compiler outputs remain local.
 
+## Fifth reconstruction batch: calls and ABI checks
+
+CameraActivateAndDisplay now has an exact 92-byte PS1 reconstruction using the
+pinned PSX GCC 2.7.2 variant. There are 26 reconstructed routines, 25 exact,
+with 1,336 matching bytes (0.1369% of scoped main-core code). The original
+caller and display instructions are compared with native C, the production
+guest adapter and callback dispatch in all three images. This adds 1,152
+caller comparisons for 17,280 total behavior comparisons.
+
+The activation dependency is explicitly stubbed on both sides rather than
+claimed as decompiled. Its supplied result and pointer mutations vary across
+cases; caller-saved registers are clobbered. Tests check low-byte argument and
+result handling, conditional call order, display side effects, restored saved
+registers and restored stack pointer. Authored ISA fixtures independently cover
+call delay slots, loaded callee execution, hook isolation and rejection of
+unmodeled load-in-call-delay cases without requiring game inputs in CI.
+
+The linker resolves named external calls at recorded original addresses and
+rejects conflicting bindings. The ELF reader rejects absolute function symbols
+as rebuilt code. Function matching remains a direct comparison of linked bytes;
+the dependency stub contributes no progress and no original code enters Git.
+
 Detailed per-match CSVs, original strings, maps and extracted code stay local
 under `analysis/`. The tracked comparison and migration tools can regenerate
 them from user-supplied inputs.

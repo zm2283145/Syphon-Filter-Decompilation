@@ -39,7 +39,7 @@ def build():
     out = ROOT / 'local/build'
     out.mkdir(parents=True, exist_ok=True)
     bridge = selected_bridge_source(out)
-    sources = [str(p.relative_to(ROOT)) for p in sorted((ROOT / 'src/recovered').glob('*.c'))] + [str(bridge)]
+    sources = [str(p.relative_to(ROOT)) for p in sorted((ROOT / 'src/recovered').glob('*.c'))] + [str(bridge), 'tools/host_compat/calls.c']
     if os.name == 'nt':
         sources.append('tools/host_compat/memory.c')
         vswhere = Path(os.environ.get('ProgramFiles(x86)', r'C:\Program Files (x86)')) / 'Microsoft Visual Studio/Installer/vswhere.exe'
@@ -52,8 +52,8 @@ def build():
         compiler = versions[-1] / 'bin/Hostx64/x64/cl.exe'
         env = dict(os.environ)
         env['PATH'] = str(compiler.parent) + os.pathsep + env.get('PATH', '')
-        # These leaf routines need no CRT. A tiny authored test-only header
-        # set lets verification run even if the Windows SDK is not installed.
+        # Authored test headers/runtime helpers let these selected routines
+        # run without the CRT or Windows SDK. Unknown callees stay explicit.
         objects = []
         for index, source in enumerate(sources):
             obj = out / f'verified_{index}.obj'

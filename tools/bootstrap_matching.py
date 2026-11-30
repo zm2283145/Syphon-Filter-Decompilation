@@ -33,23 +33,23 @@ def bootstrap():
     config = json.loads((ROOT / 'config/matching_toolchain.json').read_text())
     out = ROOT / 'local/toolchain'
     out.mkdir(parents=True, exist_ok=True)
-    gcc = config['gcc']
-    archive = out / (gcc['version'] + '.tar.gz')
-    download(archive, gcc['url'], gcc['sha256'])
-    destination = out / gcc['version']
-    if not (destination / 'cc1').exists():
-        destination.mkdir(exist_ok=True)
+    for gcc in [config['gcc'], *config.get('additional_compilers', [])]:
+        archive = out / (gcc['version'] + '.tar.gz')
+        download(archive, gcc['url'], gcc['sha256'])
+        destination = out / gcc['version']
+        if not (destination / 'cc1').exists():
+            destination.mkdir(exist_ok=True)
+            with tarfile.open(archive) as tar:
+                tar.extractall(destination, filter='data')
+        # Reject local compiler modifications as well as corrupted downloads.
         with tarfile.open(archive) as tar:
-            tar.extractall(destination, filter='data')
-    # Reject local compiler modifications as well as corrupted downloads.
-    with tarfile.open(archive) as tar:
-        member = next(m for m in tar.getmembers() if m.name.removeprefix('./') == 'cc1')
-        if hashlib.sha256((destination / 'cc1').read_bytes()).digest() != hashlib.sha256(tar.extractfile(member).read()).digest():
-            raise ValueError('GCC cc1 differs from its pinned archive')
-    if os.name != 'nt':
-        for path in destination.iterdir():
-            if path.is_file():
-                path.chmod(path.stat().st_mode | 0o111)
+            member = next(m for m in tar.getmembers() if m.name.removeprefix('./') == 'cc1')
+            if hashlib.sha256((destination / 'cc1').read_bytes()).digest() != hashlib.sha256(tar.extractfile(member).read()).digest():
+                raise ValueError('GCC cc1 differs from its pinned archive')
+        if os.name != 'nt':
+            for path in destination.iterdir():
+                if path.is_file():
+                    path.chmod(path.stat().st_mode | 0o111)
     maspsx = out / 'maspsx'
     pinned = config['maspsx']
     if not maspsx.exists():

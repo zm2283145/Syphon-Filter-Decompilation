@@ -186,5 +186,10 @@ SF_API int32_t EGSFileGetFileSize(const SfFile *file, uint32_t *size);
 SF_API int32_t EGSFileGetBufferSize(const SfFile *file, uint32_t *size);
 SF_API uint32_t EGSHogGetBlockCount(const SfHog *hog);
 SF_API int32_t EGSMath_VectorNegate(const SfVector3 *source, SfVector3 *output);
+SF_API uint32_t CameraActivateAndDisplay(SfCamera *camera, uint8_t enabled);
+
+/* Identified dependency; its implementation has not yet been reconstructed.
+ * Matching links the original address. Host checks use a labeled test stub. */
+int32_t CameraActivate(SfCamera *camera, uint8_t enabled);
 
 #endif

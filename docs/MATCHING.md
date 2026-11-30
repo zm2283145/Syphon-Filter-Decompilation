@@ -19,7 +19,8 @@ sudo apt-get install cpp binutils-mipsel-linux-gnu
 `tools/bootstrap_matching.py` downloads tools into ignored `local/toolchain/`:
 
 - [old-gcc](https://github.com/decompals/old-gcc) release 0.17,
-  `gcc-2.7.2-cdk` (Cygnus 2.7.2 / SN32.3.7.0004).
+  `gcc-2.7.2-cdk` (Cygnus 2.7.2 / SN32.3.7.0004) by default, plus the pinned
+  `gcc-2.7.2-psx` variant for CameraActivateAndDisplay.
 - [maspsx](https://github.com/mkst/maspsx) at the pinned commit, modeling
   ASPSX 2.77 through GNU MIPS binutils.
 - [objdiff CLI](https://github.com/encounter/objdiff) 3.8.3.
@@ -48,6 +49,11 @@ and compiles with `-O2 -G8 -mips1 -mcpu=3000 -msoft-float`. Modern `cpp` avoids
 the old preprocessor's filesystem limitations under WSL. Per-function linking
 uses `SUBALIGN(4)` to preserve original starts that are not 16-byte aligned.
 The linker must resolve all references; unresolved symbols fail the build.
+Named reconstructed functions and explicitly identified external functions
+receive their original addresses through validated linker bindings. The current
+function retains its real `.text` symbol rather than becoming an absolute
+symbol. No external implementation is counted as recovered merely because its
+address has been identified. Each build-ledger row records its pinned compiler.
 
 Objects, assembly, linker scripts, linked functions and local target objects
 are under `local/build/ps1/`. The generated, ignored root `objdiff.json` can be
@@ -134,6 +140,29 @@ words with all ones, leaving trailing bytes untouched. File buffer sizing
 tests preserve 32-bit rounding overflow and distinguish the sign of field
 0x08; that field's original type and role remain unresolved. Vector negation
 uses unsigned word arithmetic to preserve wraparound without signed C overflow.
+
+## First call-based reconstruction
+
+CameraActivateAndDisplay at `0x800183D4` adds **92 exact bytes**, for 1,336 total
+across 25 exact routines. The PSX GCC 2.7.2 variant reproduces its original
+saved-register allocation; the CDK variant produced different bytes from the
+same authored C. This is a matching build choice, not proof of the complete
+original toolchain history.
+
+The caller masks activation results to a byte and calls CameraDisplay only
+when that byte equals 1. Its original MIPS instructions execute with the real
+display routine in the behavior checks. The still-unverified CameraActivate
+callee is replaced by an explicit test-only stub on both sides, with identical
+results and display-pointer mutations. The MIPS hook clobbers caller-saved
+registers; checks verify restored saved registers and stack pointer, call
+arguments, return values and object memory. Dedicated scratch-stack bytes are
+excluded from host-object comparison because native C uses its own host stack.
+
+The test helper is under `tools/host_compat/`; it is not part of the production
+port, PS1 build or matched byte count. Original code is never replaced by a hook
+when a loaded code region exists. Unsupported hooked load-delay cases fail.
+The shared test session builds/loads the native library once, avoiding Windows
+DLL replacement while it is in use. Details are in `config/reconstruction_batch5.json`.
 
 These names come from the prototype map. Structure/type/variable names in our
 C are reconstructed descriptions, not claimed original source identifiers.

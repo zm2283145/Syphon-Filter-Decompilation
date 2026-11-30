@@ -5,6 +5,10 @@ sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const uint32 *args, ui
 {
     switch (target)
     {
+    case 0x800183D4u:
+        if (argc < 2u || args == NULL) return -2;
+        *result = sf_CameraActivateAndDisplay(args[0], (uint8)args[1]);
+        return 1;
     case 0x80018388u:
         if (argc < 2u || args == NULL) return -2;
         *result = (uint32)sf_CameraDisplay(args[0], args[1]);

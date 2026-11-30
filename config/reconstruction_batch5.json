@@ -1,0 +1,23 @@
+{
+  "status": "exact linked caller bytes; original caller/display code checked with an explicitly stubbed activation dependency",
+  "variable_names": "Authored descriptive names; original local and parameter names are unavailable.",
+  "functions": [
+    {
+      "name": "CameraActivateAndDisplay",
+      "prototype": "0x80018014",
+      "retail": "0x800183D4",
+      "size": 92,
+      "source": "src/xport/recovered/camera.c",
+      "native_source": "src/recovered/camera_calls.c",
+      "source_attribution": "original translation-unit ownership unresolved",
+      "identity_evidence": "prototype relocation_edge_corroborated_candidate with corresponding activation/display callees",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_reason": "This pinned variant reproduces the original saved-register allocation; it is not proof of the original compiler history.",
+      "behavior": "Calls activation with the low mode byte, truncates its return to a byte, and calls display only when the byte equals 1.",
+      "verification": "Original caller and display instructions across prototype and both retail inputs; native C, guest adapter and dispatch; 128 cases per build/path.",
+      "unverified_dependency": "CameraActivate is a named address binding and a labeled host/MIPS test stub. Its implementation is not claimed as recovered.",
+      "abi_checks": ["arguments after call delay slot", "return-byte truncation", "conditional call sequence", "display-pointer mutations", "caller-saved register clobbering", "saved-register restoration", "stack-pointer restoration"],
+      "stack_comparison": "Dedicated MIPS scratch stack is excluded from host-object memory equality; objects and return values remain compared."
+    }
+  ]
+}

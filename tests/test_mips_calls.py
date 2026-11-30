@@ -1,0 +1,67 @@
+"""Authored instruction fixtures for call/delay behavior; no game code."""
+import struct
+
+import pytest
+
+from mips_leaf import execute
+
+
+def immediate(op, rs, rt, value):
+    return (op << 26) | (rs << 21) | (rt << 16) | (value & 0xffff)
+
+
+def register(fn, rs, rt, rd):
+    return (rs << 21) | (rt << 16) | (rd << 11) | fn
+
+
+def packed(*words):
+    return struct.pack('<' + 'I' * len(words), *words)
+
+
+def caller_fixture(target):
+    return packed(
+        immediate(9, 29, 29, -16),       # Allocate scratch stack.
+        immediate(0x2b, 29, 31, 12),    # Save original ra.
+        immediate(9, 4, 16, 1),         # s0 = argument + 1.
+        (3 << 26) | ((target >> 2) & 0x3ffffff),
+        register(0x21, 16, 0, 4),       # Set a0 in the call delay slot.
+        register(0x21, 2, 16, 2),       # Use callee result and preserved s0.
+        immediate(0x23, 29, 31, 12),
+        immediate(9, 29, 29, 16),       # Covers the ra load delay.
+        register(8, 31, 0, 0),
+        0)
+
+
+def test_jal_hook_observes_delay_slot_and_preserves_callee_saved_state():
+    base, entry, callee = 0x10000000, 0x80010000, 0x80011000
+    trace, calls = [], []
+    def hook(arguments, memory, memory_base):
+        calls.append(arguments[0])
+        return 10
+    value, _ = execute(caller_fixture(callee), entry, [1], bytearray(256), base,
+                       stack_pointer=base+256, hooks={callee: hook}, call_trace=trace)
+    assert value == 12
+    assert calls == [2]
+    assert [(target, arguments[0]) for target, arguments in trace] == [(callee, 2)]
+
+
+def test_loaded_callee_executes_real_instructions_and_returns_to_caller():
+    base, entry, callee = 0x10000000, 0x80010000, 0x80011000
+    code = packed(immediate(9, 4, 2, 9), register(8, 31, 0, 0), 0)
+    value, _ = execute(caller_fixture(callee), entry, [1], bytearray(256), base,
+                       stack_pointer=base+256, code_regions={callee: code})
+    assert value == 13
+
+
+def test_hooks_cannot_replace_loaded_original_code():
+    with pytest.raises(ValueError, match='must not replace'):
+        execute(packed(0), 0x80010000, [], bytearray(16), 0x10000000,
+                hooks={0x80010000: lambda *args: 0})
+
+
+def test_hook_rejects_unsupported_load_in_call_delay_slot():
+    entry, target, base = 0x80010000, 0x80011000, 0x10000000
+    code = packed((3 << 26) | ((target >> 2) & 0x3ffffff), immediate(0x23, 29, 4, 0))
+    with pytest.raises(ValueError, match='pending load'):
+        execute(code, entry, [], bytearray(16), base, stack_pointer=base,
+                hooks={target: lambda *args: 0})

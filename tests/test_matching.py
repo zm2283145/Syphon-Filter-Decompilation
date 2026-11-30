@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 from bytematch import source_digest
 from elf32 import function_bytes, read_elf, write_text_elf
 from inventory_functions import imported_entries
-from matching import check_report, coverage, function_spans
+from matching import check_report, coverage, function_spans, linker_script
 
 
 def test_linked_elf_preserves_non_16_byte_aligned_function_start(tmp_path):
@@ -24,6 +24,31 @@ def test_linked_elf_preserves_non_16_byte_aligned_function_start(tmp_path):
     assert function_bytes(path, 'Fixture') == code
     with pytest.raises(ValueError, match='one ELF function'):
         function_bytes(path, 'Absent')
+
+
+def test_linker_rejects_conflicting_callees_and_keeps_own_entry_section():
+    config = dict(text_start='0x80010000', text_end_exclusive='0x80020000',
+                  functions=[dict(name='Caller', address='0x80010100')],
+                  external_functions=[dict(name='Callee', address='0x80010200')])
+    script = linker_script(config, 0x80010100)
+    assert 'PROVIDE(Caller' not in script
+    assert 'PROVIDE(Callee = 0x80010200)' in script
+    config['external_functions'].append(dict(name='Callee', address='0x80010300'))
+    with pytest.raises(ValueError, match='Conflicting'):
+        linker_script(config, 0x80010100)
+
+
+def test_absolute_function_symbol_cannot_be_treated_as_rebuilt_code(tmp_path):
+    import struct
+    path = tmp_path / 'absolute.elf'
+    write_text_elf(path, b'authored!', 0x80010000, 'Fixture')
+    data = bytearray(path.read_bytes())
+    header = struct.unpack_from('<HHIIIIIHHHHHH', data, 16)
+    symtab = struct.unpack_from('<10I', data, header[5] + 2 * 40)
+    struct.pack_into('<H', data, symtab[4] + 2 * 16 + 14, 0xfff1)
+    path.write_bytes(data)
+    with pytest.raises(ValueError, match='absolute/undefined'):
+        function_bytes(path, 'Fixture')
 
 
 def test_core_partition_includes_all_unknown_bytes_and_rejects_overlaps():

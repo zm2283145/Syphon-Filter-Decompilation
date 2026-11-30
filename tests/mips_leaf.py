@@ -1,4 +1,4 @@
-"""Small independent R3000 interpreter for the reconstructed leaf routines.
+"""Independent R3000 subset for recovered routines and selected call sequences.
 
 This is test support, not a general emulator. Unsupported instructions fail.
 It models branch delay slots and one-instruction load delays.
@@ -6,12 +6,36 @@ It models branch delay slots and one-instruction load delays.
 import struct
 
 
-def execute(code, entry, arguments, memory, memory_base, max_steps=256):
+def execute(code, entry, arguments, memory, memory_base, max_steps=256,
+            code_regions=None, hooks=None, stack_pointer=0, call_trace=None, registers_out=None):
+    """Execute original instructions; hooks model explicitly unverified callees.
+
+    Loaded callees execute their real bytes. A hook represents a whole ABI call,
+    clobbers caller-saved registers and returns via ra. Loads in a hooked call's
+    delay slot are rejected rather than approximated. Scratch stack memory is
+    supplied by the caller and remains visible in the returned memory.
+    """
+    if len(arguments) > 4:
+        raise NotImplementedError('MIPS test argument setup supports up to four register arguments')
+    regions = dict(code_regions or {})
+    if entry in regions and regions[entry] != code:
+        raise ValueError('Conflicting entry code region')
+    regions[entry] = code
+    ranges = sorted(regions.items())
+    previous_end = -1
+    for address, data in ranges:
+        if address % 4 or len(data) % 4 or address < previous_end:
+            raise ValueError('Invalid or overlapping code regions')
+        previous_end = address + len(data)
+    hooks = hooks or {}
+    if any(any(start <= target < start + len(data) for start, data in ranges) for target in hooks):
+        raise ValueError('Hooks must not replace loaded original code')
     registers = [0] * 32
     registers[4:4 + len(arguments)] = arguments
+    registers[29] = stack_pointer
     sentinel = 0x7fff0000
     registers[31] = sentinel
-    pc, pending_branch, pending_load = entry, None, None
+    pc, pending_branch, pending_load, pending_call = entry, None, None, None
 
     def read(address, width):
         offset = address - memory_base
@@ -27,11 +51,28 @@ def execute(code, entry, arguments, memory, memory_base, max_steps=256):
 
     for step in range(max_steps):
         if pc == sentinel:
+            if registers_out is not None:
+                registers_out[:] = registers
             return registers[2], memory
-        offset = pc - entry
-        if offset < 0 or offset + 4 > len(code) or offset % 4:
-            raise ValueError(f'MIPS test PC outside function: {pc:08X}')
-        instruction = struct.unpack_from('<I', code, offset)[0]
+        if pending_call == pc:
+            if call_trace is not None:
+                call_trace.append((pc, tuple(registers[4:8])))
+            pending_call = None
+        if pc in hooks:
+            if pending_load or pending_branch is not None:
+                raise ValueError('A callee hook cannot model a pending load or branch')
+            result = hooks[pc](tuple(registers[4:8]), memory, memory_base)
+            # O32 call-clobbered registers. Callee-saved state and ra survive.
+            for register in [2, 3, *range(4, 16), 24, 25]:
+                registers[register] = (0xa5a50000 + register) & 0xffffffff
+            registers[2] = result & 0xffffffff
+            pc = registers[31]
+            continue
+        region = next(((start, data) for start, data in ranges if start <= pc and pc + 4 <= start + len(data)), None)
+        if region is None or pc % 4:
+            raise ValueError(f'MIPS test PC outside loaded code: {pc:08X}')
+        start, data = region
+        instruction = struct.unpack_from('<I', data, pc - start)[0]
         op, rs, rt, rd = instruction >> 26, (instruction >> 21) & 31, (instruction >> 16) & 31, (instruction >> 11) & 31
         immediate = instruction & 0xffff
         signed = (immediate & 0x7fff) - (immediate & 0x8000)
@@ -57,8 +98,11 @@ def execute(code, entry, arguments, memory, memory_base, max_steps=256):
         elif op == 1 and rt == 1:
             if registers[rs] & 0x80000000 == 0:
                 branch = pc + 4 + signed * 4
-        elif op == 2:
+        elif op in (2, 3):
             branch = ((pc + 4) & 0xf0000000) | ((instruction & 0x3ffffff) << 2)
+            if op == 3:
+                writes[31] = pc + 8
+                pending_call = branch
         elif op in (4, 5):
             equal = registers[rs] == registers[rt]
             if equal == (op == 4):

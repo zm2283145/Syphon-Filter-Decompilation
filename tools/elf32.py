@@ -45,8 +45,12 @@ def function_bytes(path, name):
     if len(matches) != 1:
         raise ValueError(f'Expected one ELF function {name}')
     symbol = matches[0]
+    if not 0 < symbol['section'] < len(elf['sections']):
+        raise ValueError(f'{name}: function must belong to a code section, not an absolute/undefined symbol')
     section = elf['sections'][symbol['section']]
     offset = symbol['value'] - section['address'] if elf['type'] == 2 else symbol['value']
+    if not section['flags'] & 4 or offset < 0 or symbol['size'] <= 0 or offset + symbol['size'] > section['size']:
+        raise ValueError(f'{name}: function bytes lie outside its code section')
     return section['data'][offset:offset + symbol['size']]
 
 

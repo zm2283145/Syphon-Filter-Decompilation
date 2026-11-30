@@ -174,6 +174,23 @@
       "address": "0x800DFCD0",
       "size": 36,
       "target_sha256": "43a70a8fa6ffdd36e5cbbb8e123f05c33416a2c3d0153521b0b47400075ca9c6"
+    },
+    {
+      "name": "CameraActivateAndDisplay",
+      "address": "0x800183D4",
+      "size": 92,
+      "target_sha256": "e2c9ef0c40d30ba4b13e8df8a94227d4e58b843ad4104b9980af16d54d2688fb",
+      "compiler": "gcc-2.7.2-psx"
+    }
+  ],
+  "external_functions": [
+    {
+      "name": "CameraActivate",
+      "address": "0x800182C0",
+      "prototype": "0x80017F00",
+      "size": 200,
+      "identity_evidence": "relocation_unique_candidate",
+      "status": "identified dependency; implementation not yet verified"
     }
   ]
 }

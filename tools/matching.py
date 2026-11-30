@@ -8,6 +8,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 
@@ -91,23 +92,45 @@ def function_spans(config):
     return spans
 
 
+def linker_script(config, address):
+    """Bind named original callees without replacing code with assembly/data."""
+    bindings = {}
+    start, end = int(config['text_start'], 16), int(config['text_end_exclusive'], 16)
+    for fn in config['functions'] + config.get('external_functions', []):
+        name, target = fn['name'], int(fn['address'], 16)
+        if not re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]*', name) or target % 4 or not start <= target < end:
+            raise ValueError('Invalid original function binding')
+        if name in bindings and bindings[name] != target:
+            raise ValueError('Conflicting original function bindings')
+        bindings[name] = target
+    # Never provide the function being linked: GNU ld may otherwise turn its
+    # entry symbol into SHN_ABS instead of retaining its .text ownership.
+    assignments = '\n'.join(f'PROVIDE({name} = 0x{target:08X});' for name, target in sorted(bindings.items()) if target != address)
+    return assignments + f'\nSECTIONS {{ .text 0x{address:08X} : SUBALIGN(4) {{ *(.text) }} /DISCARD/ : {{ *(.reginfo) *(.MIPS.abiflags) *(.pdr) *(.comment) *(.gnu.attributes) }} }}\n'
+
+
 def compile_slots(config):
     """Linux worker: compile the tracked body verbatim with shared type headers."""
     bodies = source_bodies()
+    toolchain = json.loads((ROOT / 'config/matching_toolchain.json').read_text())
+    compilers = {c['version'] for c in [toolchain['gcc'], *toolchain.get('additional_compilers', [])]}
     rows = []
     for fn in config['functions']:
         name, address = fn['name'], int(fn['address'], 16)
+        compiler = fn.get('compiler', config['compiler'])
+        if compiler not in compilers:
+            raise ValueError('Matching compiler must identify a pinned toolchain')
         source_path, body = bodies[name]
         directory = BUILD / name
         directory.mkdir(parents=True, exist_ok=True)
         source, pp, asm, obj, elf, script = [directory / ('function.' + suffix) for suffix in ['c', 'i', 's', 'o', 'elf', 'ld']]
         source.write_text('#include "sf/recovered.h"\n' + body + '\n')
         subprocess.run(['cpp', '-P', '-DSF_PS1_MATCHING', '-nostdinc', '-Itools/ps1_compat', '-Iinclude', relative(source), '-o', relative(pp)], cwd=ROOT, check=True)
-        subprocess.run(['local/toolchain/' + config['compiler'] + '/cc1', *config['compiler_flags'], relative(pp), '-o', relative(asm)], cwd=ROOT, check=True)
+        subprocess.run(['local/toolchain/' + compiler + '/cc1', *config['compiler_flags'], relative(pp), '-o', relative(asm)], cwd=ROOT, check=True)
         with asm.open('rb') as input_file:
             subprocess.run(['python3', 'local/toolchain/maspsx/maspsx.py', '--aspsx-version=' + config['assembler_version'], '--run-assembler', '-o', relative(obj)], cwd=ROOT, stdin=input_file, check=True)
         # SUBALIGN is essential: original function starts need only 4-byte alignment.
-        script.write_text(f'SECTIONS {{ .text 0x{address:08X} : SUBALIGN(4) {{ *(.text) }} /DISCARD/ : {{ *(.reginfo) *(.MIPS.abiflags) *(.pdr) *(.comment) *(.gnu.attributes) }} }}\n')
+        script.write_text(linker_script(config, address))
         subprocess.run(['mipsel-linux-gnu-ld', '-T', relative(script), '-e', name, '-o', relative(elf), relative(obj)], cwd=ROOT, check=True)
         symbols = [s for s in read_elf(elf)['symbols'] if s['name'] == name and s['type'] == 2]
         if len(symbols) != 1 or symbols[0]['value'] != address:
@@ -117,7 +140,7 @@ def compile_slots(config):
             raise ValueError(f'{name}: empty compiled function')
         compiled_sha = sha(code)
         exact = len(code) == fn['size'] and compiled_sha == fn['target_sha256']
-        rows.append(dict(name=name, source_path=source_path, address=fn['address'], target_size=fn['size'], compiled_size=len(code), compiled_sha256=compiled_sha, exact=exact))
+        rows.append(dict(name=name, source_path=source_path, compiler=compiler, address=fn['address'], target_size=fn['size'], compiled_size=len(code), compiled_sha256=compiled_sha, exact=exact))
         # Objdiff sees the full function symbol, without alignment padding.
         write_text_elf(directory / 'base.elf', code, address, name)
         print(f'{name}: {len(code)} bytes, {"EXACT" if exact else "nonmatching"}', flush=True)

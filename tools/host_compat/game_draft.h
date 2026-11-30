@@ -40,4 +40,10 @@ SF_TEST_EXPORT sint32 sf_EGSFileGetFileSize(uint32 file, uint32 size);
 SF_TEST_EXPORT sint32 sf_EGSFileGetBufferSize(sint32 file, uint32 size);
 SF_TEST_EXPORT sint32 sf_EGSHogGetBlockCount(uint32 hog);
 SF_TEST_EXPORT sint32 sf_EGSMath_VectorNegate(uint32 source, uint32 output);
+SF_TEST_EXPORT uint32 sf_CameraActivateAndDisplay(uint32 camera, uint8 enabled);
+sint32 sf_CameraActivate(sint32 camera, uint8 enabled);
+SF_TEST_EXPORT void sf_test_configure_activation(uint32 result, uint32 replace_display, uint32 display);
+SF_TEST_EXPORT uint32 sf_test_activation_calls(void);
+SF_TEST_EXPORT uint32 sf_test_activation_camera(void);
+SF_TEST_EXPORT uint32 sf_test_activation_mode(void);
 #endif

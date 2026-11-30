@@ -1,5 +1,15 @@
 #include "game_draft.h"
 
+uint32 sf_CameraActivateAndDisplay(uint32 camera, uint8 enabled)
+{
+    uint32 result;
+    FUNCTION_MARKER(0x800183D4u, "SCUS_942.40");
+    result = (uint8)sf_CameraActivate((sint32)camera, enabled);
+    if (result == 1u)
+        result = (uint8)sf_CameraDisplay(camera, enabled);
+    return result;
+}
+
 sint32 sf_CameraDisplay(uint32 camera, uint32 enabled)
 {
     uint32 display;

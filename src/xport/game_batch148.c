@@ -1226,15 +1226,8 @@ uint32 sf_EGSMathINT_SolveLinear3VectorEquationForParameters(uint32 input, uint3
     return (uint32)sub_800DA628(sf_draft_guest_address(transposed), output);
 }
 
-uint32 sf_CameraActivateAndDisplay(uint32 context, uint8 mode)
-{
-    uint32 result;
-    FUNCTION_MARKER(0x800183D4u, "SCUS_942.40");
-    result = (uint8)sf_CameraActivate((sint32)context, mode);
-    if (result == 1u)
-        result = (uint8)sf_CameraDisplay(context, mode);
-    return result;
-}
+/* sf_CameraActivateAndDisplay verified in recovered/camera.c. */
+
 
 uint32 sf_EGSDisplayPointSourceOn(uint32 slot)
 {
