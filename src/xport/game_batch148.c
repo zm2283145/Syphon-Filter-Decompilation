@@ -1584,15 +1584,7 @@ uint32 sf_EGSDisplayBuildPoly3FT(uint32 packet, uint32 colour, uint32 xy0, uint3
     return 0x24000000u;
 }
 
-uint32 sub_80019550(uint32 object, uint32 output)
-{
-    uint32 value, displacement;
-    FUNCTION_MARKER(0x80019550u, "SCUS_942.40");
-    value = sf_character_event_read(output + 8u, 4u);
-    displacement = r_u32(object + 60u);
-    sf_character_event_write(output + 8u, value + displacement, 4u);
-    return (uint8)sub_80018FB8(object, (sint32)output);
-}
+
 
 uint32 sub_80017EA4(void)
 {

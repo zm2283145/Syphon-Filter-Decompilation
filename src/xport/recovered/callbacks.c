@@ -5,6 +5,43 @@ sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const uint32 *args, ui
 {
     switch (target)
     {
+    case 0x80018C6Cu:
+        if (argc < 3u || args == NULL) return -3;
+        *result = (uint32)sf_sub_80018C6C((sint32)args[0], (sint32)args[1], (sint32)args[2]);
+        return 1;
+    case 0x80018E78u:
+        if (argc < 2u || args == NULL) return -2;
+        *result = (uint32)sf_sub_80018E78(args[0], args[1]);
+        return 1;
+    case 0x80018EF4u:
+        if (argc < 2u || args == NULL) return -2;
+        *result = (uint32)sf_sub_80018EF4(args[0], args[1]);
+        return 1;
+    case 0x80018F3Cu:
+        if (argc < 2u || args == NULL) return -2;
+        *result = (uint32)sf_sub_80018F3C(args[0], args[1]);
+        return 1;
+    case 0x80018FB8u:
+        if (argc < 2u || args == NULL) return -2;
+        *result = (uint32)sf_sub_80018FB8(args[0], args[1]);
+        return 1;
+    case 0x80019550u:
+        if (argc < 2u || args == NULL) return -2;
+        *result = (uint32)sf_sub_80019550(args[0], args[1]);
+        return 1;
+    case 0x80019580u:
+        if (argc < 2u || args == NULL) return -2;
+        *result = (uint32)sf_sub_80019580(args[0], args[1]);
+        return 1;
+    case 0x800195D8u:
+        if (argc < 2u || args == NULL) return -2;
+        *result = (uint32)sf_sub_800195D8(args[0], args[1]);
+        return 1;
+    case 0x800196E4u:
+        if (argc < 2u || args == NULL) return -2;
+        *result = (uint32)sf_sub_800196E4(args[0], args[1]);
+        return 1;
+
     case 0x80018CFCu:
         if (argc < 4u || args == NULL) return -4;
         *result = (uint32)sf_sub_80018CFC(args[0], (sint32)args[1], args[2], args[3]);

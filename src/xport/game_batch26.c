@@ -512,7 +512,7 @@ sint32 sf_CollisionDetectorInitParams(uint32 a1, uint32 a2, sint32 a3)
     return result;
 }
 
-sint32 sub_8001902C(uint32 a1, sint32 a2)
+sint32 sf_sub_8001902C(uint32 a1, sint32 a2)
 {
     FUNCTION_MARKER(0x8001902Cu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -581,7 +581,7 @@ sint32 sub_8001902C(uint32 a1, sint32 a2)
     }
     result = 1;
     if (*SF_DRAFT_PTR(_BYTE, (a2 + 44)) == 1)
-        return (uint8)sub_800196E4(sf_draft_guest_address(a1_view), a2 + 28);
+        return (uint8)sf_sub_800196E4(sf_draft_guest_address(a1_view), a2 + 28);
     return result;
 }
 

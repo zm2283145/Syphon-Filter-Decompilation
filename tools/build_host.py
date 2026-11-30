@@ -43,7 +43,7 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False, stub_
     helpers can supply arbitrary ABI responses and mutations. Prototype mode
     selects the observed older priority limit; retail remains the default.
     stub_move_leaves isolates the dispatcher by replacing the two recovered
-    read/write leaves; the remaining orientation dependency is still a stub.
+    read/write leaves and orientation dispatcher; normal builds retain them.
     Retained production bodies are unchanged. Its output is kept separate from
     the normal library, including on Windows where loaded DLLs cannot be relinked.
     """
@@ -52,7 +52,7 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False, stub_
         stub_default_mode = True
     stubbed = ({'CameraActivate'} if stub_activation else set()) | ({'GameCameraSetModeDefault'} if stub_default_mode else set()) | ({'sub_8001C838'} if stub_finish_mode else set())
     if stub_move_leaves:
-        stubbed |= {'sub_80018CFC', 'sub_80018D68'}
+        stubbed |= {'sub_80018CFC', 'sub_80018D68', 'sub_80018C6C'}
     variant = '_'.join(part for part in ['prototype' if prototype else '', 'caller_contract' if stub_activation else 'default_mode_contract' if stub_default_mode else '', 'finish_contract' if stub_finish_mode else '', 'move_contract' if stub_move_leaves else ''] if part)
     if prototype and (stub_activation or stub_default_mode):
         raise ValueError('Prototype contract builds currently support only the finish dependency')
@@ -74,7 +74,7 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False, stub_
             sources.append(str(path.relative_to(ROOT)))
     if sorted(removed) != sorted(stubbed):
         raise ValueError('Contract build must replace exactly the selected recovered bodies')
-    sources += [str(bridge), 'tools/host_compat/calls.c', 'tools/host_compat/camera_move_calls.c']
+    sources += [str(bridge), 'tools/host_compat/calls.c', 'tools/host_compat/camera_move_calls.c', 'tools/host_compat/camera_orientation_calls.c']
     defines = (['SF_CALLER_CONTRACT_TEST'] if stub_activation else []) + (['SF_DEFAULT_MODE_CONTRACT_TEST'] if stub_default_mode else []) + (['SF_PROTOTYPE_19981111'] if prototype else []) + (['SF_FINISH_MODE_CONTRACT_TEST'] if stub_finish_mode else [])
     if stub_move_leaves:
         defines.append('SF_MOVE_CONTRACT_TEST')

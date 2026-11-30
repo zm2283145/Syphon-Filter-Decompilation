@@ -1,0 +1,209 @@
+{
+  "status": "Nine movement routines reconstructed and verified through real native/guest call chains with three explicit unverified setter hooks.",
+  "added_matched_code_bytes": 936,
+  "cumulative_matched_code_bytes": 4544,
+  "cumulative_exact_routines": 52,
+  "source_attribution": "Descriptive recovered/camera_orientation.c native and recovered/camera_move.c guest modules; original translation-unit ownership unavailable.",
+  "variable_names": "Address-based internal function identifiers and authored descriptions/offset fields, not original locals or complete declarations.",
+  "functions": [
+    {
+      "name": "sub_80018C6C",
+      "original_name": null,
+      "retail": "0x80018C6C",
+      "prototype": "0x800188AC",
+      "size": 144,
+      "returns_value": true,
+      "test_kind": "orientation_chain",
+      "argument_count": 3,
+      "compiler": "gcc-2.7.2-psx",
+      "prototype_exact_sha256": "65984e6dbf4522323aae01a771f2b2dfc22e57b85a174a47323953a16746e0f9",
+      "behavior": "Commands 0/1/2/3 select read/set/alternate-set/add. Invalid unsigned commands return zero; selected result is byte truncated."
+    },
+    {
+      "name": "sub_80018E78",
+      "original_name": null,
+      "retail": "0x80018E78",
+      "prototype": "0x80018AB8",
+      "size": 124,
+      "returns_value": true,
+      "test_kind": "orientation_chain",
+      "argument_count": 2,
+      "compiler": "gcc-2.7.2-cdk",
+      "prototype_exact_sha256": "7658c3ad3952a1639eb35e82500f5f90ef5521089dd0c27bec423fb84919b289",
+      "behavior": "Dispatches formats 0/1/2 to scalar/vector/angular setters and returns one regardless of their return; unsupported formats return zero."
+    },
+    {
+      "name": "sub_80018EF4",
+      "original_name": null,
+      "retail": "0x80018EF4",
+      "prototype": "0x80018B34",
+      "size": 72,
+      "returns_value": true,
+      "test_kind": "orientation_chain",
+      "argument_count": 2,
+      "compiler": "gcc-2.7.2-cdk",
+      "prototype_exact_sha256": "1e95fe856bbbe0d165d3f90f0a604368163899331817fdb09397fb913228254d",
+      "behavior": "Calls the alternate angular setter only for format 2, ignoring its result; other formats return zero."
+    },
+    {
+      "name": "sub_80018F3C",
+      "original_name": null,
+      "retail": "0x80018F3C",
+      "prototype": "0x80018B7C",
+      "size": 124,
+      "returns_value": true,
+      "test_kind": "orientation_chain",
+      "argument_count": 2,
+      "compiler": "gcc-2.7.2-cdk",
+      "prototype_exact_sha256": "6c81b9cba7e066ebbd096676b234189da76ee3f3e0075323a5ae097c5a8637c4",
+      "behavior": "Dispatches format 0/1/2 to corresponding addition wrapper, ignoring its result; other formats return zero."
+    },
+    {
+      "name": "sub_80018FB8",
+      "original_name": null,
+      "retail": "0x80018FB8",
+      "prototype": "0x80018BF8",
+      "size": 116,
+      "returns_value": true,
+      "test_kind": "orientation_chain",
+      "argument_count": 2,
+      "compiler": "gcc-2.7.2-psx",
+      "prototype_exact_sha256": "3fa0394cea6726f25e5661ab5c481eae64f11d526b933cf79ad6cf6eea94293a",
+      "behavior": "Clamps signed input X against lower then upper bounds, marks value_8c.X and optionally copies scalar state when enabled byte equals one. Inverted bounds retain original branch behavior."
+    },
+    {
+      "name": "sub_80019550",
+      "original_name": null,
+      "retail": "0x80019550",
+      "prototype": "0x80019190",
+      "size": 48,
+      "returns_value": true,
+      "test_kind": "orientation_chain",
+      "argument_count": 2,
+      "compiler": "gcc-2.7.2-cdk",
+      "prototype_exact_sha256": "b63b1c9fc6dcb2941c2190e8a82a25454760938d3faa265a344bc548de7376d5",
+      "behavior": "Adds scalar current X into packet X with 32-bit wrap and forwards to scalar clamp, byte truncating the result."
+    },
+    {
+      "name": "sub_80019580",
+      "original_name": null,
+      "retail": "0x80019580",
+      "prototype": "0x800191C0",
+      "size": 88,
+      "returns_value": true,
+      "test_kind": "orientation_chain",
+      "argument_count": 2,
+      "compiler": "gcc-2.7.2-cdk",
+      "prototype_exact_sha256": "79338366a36b7e38f5535bf64bd43a55d89f91b1f04a76ece933c4761a276bfa",
+      "behavior": "Sequentially adds current XYZ into packet XYZ and forwards to vector setter, byte truncating the result."
+    },
+    {
+      "name": "sub_800195D8",
+      "original_name": null,
+      "retail": "0x800195D8",
+      "prototype": "0x80019218",
+      "size": 88,
+      "returns_value": true,
+      "test_kind": "orientation_chain",
+      "argument_count": 2,
+      "compiler": "gcc-2.7.2-cdk",
+      "prototype_exact_sha256": "b76b82e54e10b19c4a9f5ab3d08cd55e1f13a9f238abf81d44e79861ef56a68a",
+      "behavior": "Sequentially adds current XYZ into packet XYZ and forwards to angular setter, byte truncating the result."
+    },
+    {
+      "name": "sub_800196E4",
+      "original_name": null,
+      "retail": "0x800196E4",
+      "prototype": "0x80019324",
+      "size": 132,
+      "returns_value": true,
+      "test_kind": "orientation_chain",
+      "argument_count": 2,
+      "compiler": "gcc-2.7.2-psx",
+      "prototype_exact_sha256": "d231bd79106e07d3d89cb1c07cbb0632a11605595f97219b19b4f6ca59003031",
+      "behavior": "Scalar format copies X regardless of masks. Other formats require nonnull components and copy only words whose current component mask equals one. W is retained."
+    }
+  ],
+  "definition_consolidations": [
+    {
+      "name": "sf_sub_800195D8",
+      "before": 2,
+      "after": 1,
+      "reason": "Competing legacy bodies at one entry replaced with the single verified two-argument addition wrapper."
+    }
+  ],
+  "removed_boundaries": [
+    "sub_80018EF4",
+    "sub_80019580"
+  ],
+  "retained_boundary": {
+    "name": "sub_800193EC",
+    "status": "Newly exposed command-2 path has explicit unverified production boundary; host comparisons hook it and matching excludes it.",
+    "address": "0x800193EC",
+    "prototype": "0x8001902C"
+  },
+  "inventory": {
+    "provisional_spans": 1958,
+    "source_entries": 1433,
+    "prototype_only_candidates": 522,
+    "unidentified_boundaries": 3,
+    "explanation": "Reviewing the alternate-setter call exposes a previously absent source entry; this does not establish a final function census."
+  },
+  "verification": {
+    "builds": [
+      "prototype-1998-11-11",
+      "retail-1.0",
+      "retail-1.1"
+    ],
+    "paths": [
+      "native_layout",
+      "xport_bridge",
+      "xport_dispatch"
+    ],
+    "added_behavior_comparisons": 166140,
+    "cumulative_behavior_comparisons": 288252,
+    "real_callees": [
+      "sub_80018C6C",
+      "sub_80018E78",
+      "sub_80018EF4",
+      "sub_80018F3C",
+      "sub_80018FB8",
+      "sub_80019550",
+      "sub_80019580",
+      "sub_800195D8",
+      "sub_800196E4",
+      "sub_80018CFC"
+    ],
+    "unverified_setters": [
+      "sub_8001902C",
+      "sub_800191F0",
+      "sub_800193EC"
+    ],
+    "checks": [
+      "commands and formats, including signed extremes",
+      "signed clamp bounds and inverted limits",
+      "wrapping additions",
+      "exact enabled and component masks",
+      "null component pointer",
+      "packet/channel/mask aliases",
+      "real reconstructed child calls",
+      "unverified setter ABI and mutation traces",
+      "return-byte truncation and ignored setter returns",
+      "full non-stack memory",
+      "saved registers and gp/sp/fp"
+    ],
+    "caller_contract": "Earlier movement dispatcher tests explicitly select the separate move_contract build, replacing read/write leaves and orientation dispatcher. Default builds execute all reconstructed functions.",
+    "scope_limit": "Transform and angle setter algorithms remain unverified in this batch. Inactive XYZ can affect transforms before masking; ambient caller-stack words are unresolved. Full native game playability is not claimed.",
+    "additional_targeted_cases_per_function_build_path": 256,
+    "host_alias_repairs": [
+      "EGSAnimGetBox",
+      "EGSAnimSetBox",
+      "EGSFrameLinkParent",
+      "PhysicsGobjBasicInit",
+      "EGSMath_VectorNegate",
+      "sub_80019580",
+      "sub_800195D8"
+    ],
+    "host_alias_evidence": "Linux GCC exposed reordered struct-view loads and combined vector additions on partial overlaps. Host-only volatile accesses preserve original grouping/reloads/sequential adds. Existing PS1 matching expressions are retained behind SF_PS1_MATCHING."
+  }
+}

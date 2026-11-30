@@ -27,8 +27,8 @@ extern uint32 sf_CdRead();
 
 #include "game_draft.h"
 /* TODO Resolve exact missing SDK declarations and adapters */
-extern uint32 sub_80019550(uint32 object, uint32 output);
-extern uint32 sub_80019580();
+
+
 extern uint32 sub_8004AC64();
 
 /* TODO Integrate guest pointer and missing SDK adapters before use */
@@ -60,7 +60,7 @@ void sf_draft_missing_gte_800D1898_2(sint32 *output1);
 void sf_draft_missing_gte_800D3CB4_1(sint32 input1, sint32 *output2);
 /* TODO Resolve external dependency signatures */
 void sub_80016DA0(uint32 entity);
-uint32 sub_80018EF4();
+
 uint32 sf_InterfaceCountdownAbort();
 uint32 sub_8004027C();
 uint32 sf_ChangeClearRCnt();

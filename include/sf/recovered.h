@@ -207,9 +207,20 @@ SF_API int32_t CameraAccessMoveInfo(SfCamera *camera, int32_t command, int32_t i
 SF_API int32_t sub_80018A70(int32_t command, SfCameraMoveChannel *channel, int32_t operation, SfCameraMoveScratch *scratch);
 SF_API int32_t sub_80018BCC(int32_t command, SfOffset4 *value, SfOffset4 *auxiliary, uint32_t word, SfCameraMoveScratch *scratch);
 SF_API int32_t sub_80018C0C(int32_t command, SfOffset4 *value, SfOffset4 *auxiliary, uint32_t word, SfCameraMoveScratch *scratch);
-/* Address-based internal names; original identifiers are unavailable.
- * sub_80018C6C remains an explicit unverified dependency. */
-int32_t sub_80018C6C(int32_t command, SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
+/* Address-based internal names; original identifiers are unavailable. */
+SF_API int32_t sub_80018C6C(int32_t command, SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
+SF_API int32_t sub_80018E78(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
+SF_API int32_t sub_80018EF4(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
+SF_API int32_t sub_80018F3C(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
+SF_API int32_t sub_80018FB8(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
+SF_API int32_t sub_80019550(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
+SF_API int32_t sub_80019580(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
+SF_API int32_t sub_800195D8(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
+SF_API int32_t sub_800196E4(SfCameraMoveChannel *channel, SfOffset4 *components);
+/* Explicit unverified setters, not counted as reconstructed code. */
+int32_t sub_8001902C(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
+int32_t sub_800191F0(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
+int32_t sub_800193EC(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
 SF_API int32_t sub_80018CFC(SfOffset4 *value, SfOffset4 *auxiliary, uint32_t word, SfCameraMoveScratch *scratch);
 SF_API int32_t sub_80018D68(SfOffset4 *value, SfOffset4 *auxiliary, uint32_t word, SfCameraMoveScratch *scratch);
 SF_API int32_t EGSTextureSetSpriteDimensions(SfSprite *sprite, uint32_t width, uint32_t height);

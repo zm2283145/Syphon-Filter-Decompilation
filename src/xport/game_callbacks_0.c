@@ -1,5 +1,6 @@
 #include "symbol_addresses.h"
 #include "game_draft.h"
+
 void sf_callback_arity_error(uint32 target, uint32 expected, uint32 received);
 void sf_callback_image_error(uint32 target, const char *image);
 uint32 sf_main(void);
@@ -74,18 +75,9 @@ sint32 sf_CameraAccessMoveInfo(sint32 a1, sint32 a2, sint32 a3, sint32 a4);
 sint32 sub_800189FC(sint32 a1, sint32 a2, sint32 a3, sint32 a4);
 sint32 sf_sub_80018A70(sint32 command, uint32 channel, sint32 operation, uint32 scratch);
 sint32 sf_sub_80018C0C(sint32 command, uint32 value, uint32 auxiliary, uint32 word, uint32 scratch);
-sint32 sf_sub_80018C6C(sint32 a1, sint32 a2, sint32 a3);
 sint32 sf_sub_80018D68(uint32 a1, uint32 a2, uint32 a3, sint32 a4);
-sint32 sub_80018E78(sint32 a1, uint32 output);
-sint32 sub_80018F3C(sint32 a1, uint32 output);
-sint32 sub_80018FB8(uint32 a1, sint32 a2);
-sint32 sub_8001902C(uint32 a1, sint32 a2);
-sint32 sub_800191F0(uint32 a1, sint32 a2);
-uint32 sub_80019550(uint32 object, uint32 output);
-sint32 sub_800195D8(uint32 a1, uint32 a2);
 sint32 sub_80019630(sint32 angle, uint32 output);
 sint32 sub_800196AC(sint32 a1, sint32 a2, uint32 a3);
-sint32 sub_800196E4(uint32 a1, uint32 a2);
 sint32 sub_80019768(sint32 a1, uint32 a2, sint32 a3, uint32 a4);
 sint32 sub_8001987C(sint32 a1, uint32 a2, sint8 a3, uint32 a4);
 sint32 sub_800198CC(sint32 a1, uint32 a2, sint8 a3, uint32 a4);
@@ -497,31 +489,31 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80018E78u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_80018E78((sint32)args[0], (uint32)args[1]);
+        *result = (uint32)sf_sub_80018E78((sint32)args[0], (uint32)args[1]);
         return 1;
     case 0x80018F3Cu:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_80018F3C((sint32)args[0], (uint32)args[1]);
+        *result = (uint32)sf_sub_80018F3C((sint32)args[0], (uint32)args[1]);
         return 1;
     case 0x80018FB8u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_80018FB8((uint32)args[0], (sint32)args[1]);
+        *result = (uint32)sf_sub_80018FB8((uint32)args[0], (sint32)args[1]);
         return 1;
     case 0x8001902Cu:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_8001902C((uint32)args[0], (sint32)args[1]);
+        *result = (uint32)sf_sub_8001902C((uint32)args[0], (sint32)args[1]);
         return 1;
     case 0x800191F0u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_800191F0((uint32)args[0], (sint32)args[1]);
+        *result = (uint32)sf_sub_800191F0((uint32)args[0], (sint32)args[1]);
         return 1;
     case 0x80019550u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_80019550((uint32)args[0], (uint32)args[1]);
+        *result = (uint32)sf_sub_80019550((uint32)args[0], (uint32)args[1]);
         return 1;
     case 0x800195D8u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_800195D8((uint32)args[0], (uint32)args[1]);
+        *result = (uint32)sf_sub_800195D8((uint32)args[0], (uint32)args[1]);
         return 1;
     case 0x80019630u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
@@ -533,7 +525,7 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800196E4u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_800196E4((uint32)args[0], (uint32)args[1]);
+        *result = (uint32)sf_sub_800196E4((uint32)args[0], (uint32)args[1]);
         return 1;
     case 0x80019768u:
         if (argc < 4u) sf_callback_arity_error(target, 4u, argc);

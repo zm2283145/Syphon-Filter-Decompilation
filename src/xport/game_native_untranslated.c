@@ -14,6 +14,18 @@ sint32 sub_800818D8(void);
 
 /* Reconstructed and behavior-tested in the recovered source modules. */
 
+/* Newly exposed command-2 path; an implementation has not been verified.
+ * Keep the boundary explicit until its transform/angle dependencies are
+ * reconstructed. This boundary is excluded from matching progress. */
+sint32 sf_sub_800193EC(uint32 channel, uint32 scratch)
+{
+    FUNCTION_MARKER(0x800193ECu, "SCUS_942.40");
+    (void)channel;
+    (void)scratch;
+    fprintf(stderr, "Untranslated native boundary sub_800193EC (SCUS_942.40)\n");
+    abort();
+}
+
 uint32 sub_80016D34(uint32 entity)
 {
     uint16 count;
@@ -341,17 +353,9 @@ uint32 sub_80017FF0(void)
 
 
 
-uint32 sub_80018EF4(void)
-{
-    fprintf(stderr, "Untranslated native boundary sub_80018EF4 (SCUS_942.40)\n");
-    abort();
-}
 
-uint32 sub_80019580(void)
-{
-    fprintf(stderr, "Untranslated native boundary sub_80019580 (SCUS_942.40)\n");
-    abort();
-}
+
+
 
 sint32 sf_GameCameraSetModeGetBehind(uint8 a1, sint32 a2, sint8 a3)
 {

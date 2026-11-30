@@ -81,8 +81,22 @@ SF_TEST_EXPORT sint32 sf_sub_80018BCC(sint32 command, uint32 value, uint32 auxil
 SF_TEST_EXPORT sint32 sf_sub_80018C0C(sint32 command, uint32 value, uint32 auxiliary, uint32 word, uint32 scratch);
 SF_TEST_EXPORT sint32 sf_sub_80018CFC(uint32 value, sint32 auxiliary, uint32 word, uint32 scratch);
 SF_TEST_EXPORT sint32 sf_sub_80018D68(uint32 value, uint32 auxiliary, uint32 word, sint32 scratch);
-sint32 sf_sub_80018C6C(sint32 command, sint32 channel, sint32 scratch);
+SF_TEST_EXPORT sint32 sf_sub_80018C6C(sint32 command, sint32 channel, sint32 scratch);
 SF_TEST_EXPORT void sf_test_configure_move_callees(uint32 read_result, uint32 write_result, uint32 other_result, uint32 mutation_seed, uint32 mutate);
 SF_TEST_EXPORT uint32 sf_test_move_event_count(void);
 SF_TEST_EXPORT uint32 sf_test_move_event_arg(uint32 index, uint32 field);
+SF_TEST_EXPORT sint32 sf_sub_80018E78(uint32 channel, uint32 scratch);
+SF_TEST_EXPORT sint32 sf_sub_80018EF4(uint32 channel, uint32 scratch);
+SF_TEST_EXPORT sint32 sf_sub_80018F3C(uint32 channel, uint32 scratch);
+SF_TEST_EXPORT sint32 sf_sub_80018FB8(uint32 channel, uint32 scratch);
+SF_TEST_EXPORT sint32 sf_sub_80019550(uint32 channel, uint32 scratch);
+SF_TEST_EXPORT sint32 sf_sub_80019580(uint32 channel, uint32 scratch);
+SF_TEST_EXPORT sint32 sf_sub_800195D8(uint32 channel, uint32 scratch);
+SF_TEST_EXPORT sint32 sf_sub_800196E4(uint32 channel, uint32 scratch);
+SF_TEST_EXPORT sint32 sf_sub_8001902C(uint32 channel, sint32 scratch);
+SF_TEST_EXPORT sint32 sf_sub_800191F0(uint32 channel, sint32 scratch);
+SF_TEST_EXPORT sint32 sf_sub_800193EC(uint32 channel, uint32 scratch);
+SF_TEST_EXPORT void sf_test_orientation_configure(uint32 result);
+SF_TEST_EXPORT uint32 sf_test_orientation_count(void);
+SF_TEST_EXPORT uint32 sf_test_orientation_event(uint32 index, uint32 field);
 #endif

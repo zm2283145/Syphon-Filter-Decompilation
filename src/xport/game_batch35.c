@@ -257,17 +257,7 @@ sint32 sf_iCollisionPhysicsFaceGetFrictionForceValue(sint32 a1, uint32 a2)
     return 1;
 }
 
-sint32 sub_800195D8(uint32 a1, uint32 a2)
-{
-    FUNCTION_MARKER(0x800195D8u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    _DWORD *a1_view = SF_DRAFT_PTR(_DWORD, a1);
-    _DWORD *a2_view = SF_DRAFT_PTR(_DWORD, a2);
-    a2_view[2] += a1_view[15];
-    a2_view[3] += a1_view[16];
-    a2_view[4] += a1_view[17];
-    return (uint8)sub_800191F0(sf_draft_guest_address(a1_view), sf_draft_guest_address(a2_view));
-}
+
 
 sint32 sub_80085024(uint32 a1)
 {

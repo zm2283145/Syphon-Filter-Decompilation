@@ -447,6 +447,34 @@ The earlier dispatcher tests explicitly use a separate contract build with
 read/write stubs. Normal builds use the reconstructed leaves. See
 `config/reconstruction_batch11.json` for the evidence boundary.
 
+## Movement handlers, clamp and add wrappers (batch 12)
+
+Nine more internal functions match exactly, adding 936 bytes for **52 routines
+and 4,544 / 975,656 main-core bytes (0.4657%)**. The scalar setter preserves
+signed clamping, inverted-bound behavior and exact enabled-byte tests. Add
+wrappers preserve 32-bit wrap and sequential reads; state copies preserve W
+and re-read masks when aliased stores can change them. Original internal names,
+local names and translation-unit ownership remain unknown.
+
+The added 166,140 original-code comparisons exercise native C, guest adapters
+and address dispatch. Reconstructed children run their real original bytes;
+only three larger setters remain explicit ABI/mutation hooks. Cumulative
+comparisons total 288,252. The earlier dispatcher contract suite now explicitly
+replaces all three of its dependencies in a separate host build.
+
+Targeted partial overlaps additionally make component masks alias destination
+words and make state stores overwrite enabled flags. Linux GCC exposed host
+reordering in two addition wrappers and five older animation, frame, physics
+and negate reconstructions. Host-only volatile accesses now preserve the
+original grouping, pointer reloads and sequential stores. The PS1 expressions
+remain separately verified against original bytes.
+
+The newly exposed alternate angular setter at `0x800193EC` remains an explicit
+unverified production boundary and is excluded from matching. Its reviewed
+entry brings the provisional inventory to 1,958 spans, including 1,906 unmatched
+spans. This is a research inventory rather than a final game function census.
+See `config/reconstruction_batch12.json` for per-function evidence and limits.
+
 ## Verify without game inputs
 
 ```sh

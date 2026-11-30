@@ -1204,36 +1204,7 @@ sint32 sub_80025B90(sint16 a1, sint32 a2)
 
 /* sf_CASReset moved to s/cas.c. */
 
-sint32 sub_800196E4(uint32 a1, uint32 a2)
-{
-    FUNCTION_MARKER(0x800196E4u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    _DWORD *a1_view = SF_DRAFT_PTR(_DWORD, a1);
-    _DWORD *a2_view = SF_DRAFT_PTR(_DWORD, a2);
-    int v2;
-    v2 = 1;
-    if (a1_view[1])
-    {
-        if (a2_view)
-        {
-            if (*a2_view == 1)
-                a1_view[19] = a1_view[15];
-            if (a2_view[1] == 1)
-                a1_view[20] = a1_view[16];
-            if (a2_view[2] == 1)
-                a1_view[21] = a1_view[17];
-        }
-        else
-        {
-            return 0;
-        }
-    }
-    else
-    {
-        a1_view[19] = a1_view[15];
-    }
-    return v2;
-}
+
 
 sint32 sub_8008BB2C(void)
 {
@@ -1328,35 +1299,7 @@ sint32 sub_8003E908(sint32 a1)
     return *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2572));
 }
 
-sint32 sub_80018E78(sint32 a1, uint32 output)
-{
-    FUNCTION_MARKER(0x80018E78u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    int v1;
-    v1 = *SF_DRAFT_PTR(_DWORD, (a1 + 4));
-    if (v1 == 1)
-    {
-        sub_8001902C((uint32)a1, (sint32)output);
-        return 1;
-    }
-    else if (v1)
-    {
-        if (v1 == 2)
-        {
-            sub_800191F0((uint32)a1, (sint32)output);
-            return 1;
-        }
-        else
-        {
-            return 0;
-        }
-    }
-    else
-    {
-        sub_80018FB8((uint32)a1, (sint32)output);
-        return 1;
-    }
-}
+
 
 sint32 sub_8006E0D8(sint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 a9, sint32 a10)
 {
@@ -1479,29 +1422,7 @@ uint32 sub_800489F8(sint32 a1)
     return result;
 }
 
-sint32 sub_80018FB8(uint32 a1, sint32 a2)
-{
-    FUNCTION_MARKER(0x80018FB8u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    _DWORD *a1_view = SF_DRAFT_PTR(_DWORD, a1);
-    int v2;
-    int v3;
-    uint8 v4;
-    v2 = *SF_DRAFT_PTR(_DWORD, (a2 + 8));
-    v3 = a1_view[39];
-    v4 = 1;
-    if (v2 >= v3)
-    {
-        v3 = a1_view[43];
-        if (v3 >= v2)
-            v3 = *SF_DRAFT_PTR(_DWORD, (a2 + 8));
-    }
-    a1_view[15] = v3;
-    a1_view[35] = 1;
-    if (*SF_DRAFT_PTR(_BYTE, (a2 + 44)) == 1)
-        return (uint8)sub_800196E4(sf_draft_guest_address(a1_view), 0);
-    return v4;
-}
+
 
 void sf_native_cd_set_stream_owner(uint32 enabled);
 

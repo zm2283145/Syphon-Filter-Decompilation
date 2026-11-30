@@ -50,8 +50,8 @@ extern uint32 sf_CdRead();
 
 #include "game_draft.h"
 /* TODO Resolve exact missing SDK declarations and adapters */
-extern uint32 sub_80019550(uint32 object, uint32 output);
-extern uint32 sub_80019580();
+
+
 extern uint32 sub_8004AC64();
 
 /* TODO Integrate guest pointer and missing SDK adapters before use */

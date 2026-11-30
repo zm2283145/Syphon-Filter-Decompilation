@@ -1,8 +1,8 @@
 #include "symbol_addresses.h"
 #include "game_draft.h"
 /* TODO Resolve exact missing SDK declarations and adapters */
-extern uint32 sub_80019550(uint32 object, uint32 output);
-extern uint32 sub_80019580();
+
+
 extern uint32 sub_8004AC64();
 
 /* TODO Integrate guest pointer and missing SDK adapters before use */
@@ -614,35 +614,7 @@ sint32 sub_800C610C(uint32 a1)
 
 // FUNCTION_MARKER 0x80018F3Cu 0x80018f3c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_80018F3C(sint32 a1, uint32 output)
-{
-    FUNCTION_MARKER(0x80018F3Cu, "SCUS_942.40");
-    int v1;
 
-    v1 = *SF_DRAFT_PTR(_DWORD, (a1 + 4));
-    if (v1 == 1)
-    {
-        sub_80019580((uint32)a1, output);
-        return 1;
-    }
-    else if (v1)
-    {
-        if (v1 == 2)
-        {
-            sub_800195D8((uint32)a1, output);
-            return 1;
-        }
-        else
-        {
-            return 0;
-        }
-    }
-    else
-    {
-        sub_80019550((uint32)a1, output);
-        return 1;
-    }
-}
 
 // FUNCTION_MARKER 0x800DFB74u 0x800dfb74
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */

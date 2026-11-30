@@ -9,7 +9,7 @@ void sf_draft_missing_gte_800D1898_2(sint32 *output1);
 void sf_draft_missing_gte_800D3CB4_1(sint32 input1, sint32 *output2);
 /* TODO Resolve external dependency signatures */
 void sub_80016DA0(uint32 entity);
-uint32 sub_80018EF4();
+
 uint32 sf_InterfaceCountdownAbort();
 uint32 sub_8004027C();
 uint32 sf_ChangeClearRCnt();
@@ -803,38 +803,7 @@ void sf_CameraSetLeadFrame(uint32 a1, sint32 a2, uint32 a3)
     return;
 }
 
-sint32 sf_sub_80018C6C(sint32 a1, sint32 a2, sint32 a3)
-{
-    FUNCTION_MARKER(0x80018C6Cu, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
 
-    int result;
-
-    if (a1 == 1)
-    {
-        LOBYTE(result) = sub_80018E78(a2, a3);
-    }
-    else if (a1)
-    {
-        if (a1 == 2)
-        {
-            LOBYTE(result) = sub_80018EF4(a2, a3);
-        }
-        else if (a1 == 3)
-        {
-            LOBYTE(result) = sub_80018F3C(a2, a3);
-        }
-        else
-        {
-            LOBYTE(result) = 0;
-        }
-    }
-    else
-    {
-        LOBYTE(result) = sf_sub_80018CFC(a2 + 60, 0, *SF_DRAFT_PTR(_DWORD, (a2 + 4)), a3);
-    }
-    return (uint8)result;
-}
 
 sint32 sub_800463D0(sint32 a1)
 {

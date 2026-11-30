@@ -127,3 +127,117 @@ sint32 sf_sub_80018D68(uint32 value, uint32 auxiliary, uint32 word, sint32 scrat
         result = 0u;
     return result;
 }
+
+sint32 sf_sub_80018C6C(sint32 command, sint32 channel_argument, sint32 scratch_argument)
+{
+    uint32 channel = (uint32)channel_argument, scratch = (uint32)scratch_argument;
+    uint8 result;
+    FUNCTION_MARKER(0x80018C6Cu, "SCUS_942.40");
+    switch ((uint32)command) {
+    case 0:
+        result = (uint8)sf_sub_80018CFC(channel + 0x3cu, 0, *SF_DRAFT_PTR(uint32, channel + 4u), scratch);
+        break;
+    case 1: result = (uint8)sf_sub_80018E78(channel, scratch); break;
+    case 2: result = (uint8)sf_sub_80018EF4(channel, scratch); break;
+    case 3: result = (uint8)sf_sub_80018F3C(channel, scratch); break;
+    default: result = 0u; break;
+    }
+    return result;
+}
+
+sint32 sf_sub_80018E78(uint32 channel, uint32 scratch)
+{
+    uint8 result = 1;
+    FUNCTION_MARKER(0x80018E78u, "SCUS_942.40");
+    switch (*SF_DRAFT_PTR(uint32, channel + 4u)) {
+    case 0: sf_sub_80018FB8(channel, scratch); break;
+    case 1: sf_sub_8001902C(channel, scratch); break;
+    case 2: sf_sub_800191F0(channel, scratch); break;
+    default: result = 0u; break;
+    }
+    return result;
+}
+
+sint32 sf_sub_80018EF4(uint32 channel, uint32 scratch)
+{
+    uint8 result = 1;
+    FUNCTION_MARKER(0x80018EF4u, "SCUS_942.40");
+    if (*SF_DRAFT_PTR(uint32, channel + 4u) == 2u)
+        sf_sub_800193EC(channel, scratch);
+    else
+        result = 0u;
+    return result;
+}
+
+sint32 sf_sub_80018F3C(uint32 channel, uint32 scratch)
+{
+    uint8 result = 1;
+    FUNCTION_MARKER(0x80018F3Cu, "SCUS_942.40");
+    switch (*SF_DRAFT_PTR(uint32, channel + 4u)) {
+    case 0: sf_sub_80019550(channel, scratch); break;
+    case 1: sf_sub_80019580(channel, scratch); break;
+    case 2: sf_sub_800195D8(channel, scratch); break;
+    default: result = 0u; break;
+    }
+    return result;
+}
+
+sint32 sf_sub_80018FB8(uint32 channel, uint32 scratch)
+{
+    sint32 input = *SF_DRAFT_PTR(sint32, scratch + 8u), value, result = 1;
+    FUNCTION_MARKER(0x80018FB8u, "SCUS_942.40");
+    if (input < *SF_DRAFT_PTR(sint32, channel + 0x9cu))
+        value = *SF_DRAFT_PTR(sint32, channel + 0x9cu);
+    else if (*SF_DRAFT_PTR(sint32, channel + 0xacu) >= input)
+        value = input;
+    else
+        value = *SF_DRAFT_PTR(sint32, channel + 0xacu);
+    *SF_DRAFT_PTR(sint32, channel + 0x3cu) = value;
+    *SF_DRAFT_PTR(uint32, channel + 0x8cu) = 1u;
+    if (*SF_DRAFT_PTR(uint8, scratch + 0x2cu) == 1u)
+        result = sf_sub_800196E4(channel, 0u);
+    return (uint8)result;
+}
+
+sint32 sf_sub_80019550(uint32 channel, uint32 scratch)
+{
+    FUNCTION_MARKER(0x80019550u, "SCUS_942.40");
+    *SF_DRAFT_PTR(uint32, scratch + 8u) += *SF_DRAFT_PTR(uint32, channel + 0x3cu);
+    return (uint8)sf_sub_80018FB8(channel, scratch);
+}
+
+sint32 sf_sub_80019580(uint32 channel, uint32 scratch)
+{
+    FUNCTION_MARKER(0x80019580u, "SCUS_942.40");
+    *SF_DRAFT_PTR(uint32, scratch + 8u) += *SF_DRAFT_PTR(uint32, channel + 0x3cu);
+    *SF_DRAFT_PTR(uint32, scratch + 12u) += *SF_DRAFT_PTR(uint32, channel + 0x40u);
+    *SF_DRAFT_PTR(uint32, scratch + 16u) += *SF_DRAFT_PTR(uint32, channel + 0x44u);
+    return (uint8)sf_sub_8001902C(channel, scratch);
+}
+
+sint32 sf_sub_800195D8(uint32 channel, uint32 scratch)
+{
+    FUNCTION_MARKER(0x800195D8u, "SCUS_942.40");
+    *SF_DRAFT_PTR(uint32, scratch + 8u) += *SF_DRAFT_PTR(uint32, channel + 0x3cu);
+    *SF_DRAFT_PTR(uint32, scratch + 12u) += *SF_DRAFT_PTR(uint32, channel + 0x40u);
+    *SF_DRAFT_PTR(uint32, scratch + 16u) += *SF_DRAFT_PTR(uint32, channel + 0x44u);
+    return (uint8)sf_sub_800191F0(channel, scratch);
+}
+
+sint32 sf_sub_800196E4(uint32 channel, uint32 components)
+{
+    uint8 result = 1;
+    FUNCTION_MARKER(0x800196E4u, "SCUS_942.40");
+    if (*SF_DRAFT_PTR(uint32, channel + 4u) == 0u)
+        *SF_DRAFT_PTR(uint32, channel + 0x4cu) = *SF_DRAFT_PTR(uint32, channel + 0x3cu);
+    else if (components != 0u) {
+        if (*SF_DRAFT_PTR(uint32, components) == 1u)
+            *SF_DRAFT_PTR(uint32, channel + 0x4cu) = *SF_DRAFT_PTR(uint32, channel + 0x3cu);
+        if (*SF_DRAFT_PTR(uint32, components + 4u) == 1u)
+            *SF_DRAFT_PTR(uint32, channel + 0x50u) = *SF_DRAFT_PTR(uint32, channel + 0x40u);
+        if (*SF_DRAFT_PTR(uint32, components + 8u) == 1u)
+            *SF_DRAFT_PTR(uint32, channel + 0x54u) = *SF_DRAFT_PTR(uint32, channel + 0x44u);
+    } else
+        result = 0u;
+    return result;
+}

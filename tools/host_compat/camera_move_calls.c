@@ -3,6 +3,7 @@
 #include "game_draft.h"
 #include "sf/recovered.h"
 
+#ifdef SF_MOVE_CONTRACT_TEST
 static uint32 results[3], seed, mutation_enabled, event_count;
 static uint32 events[4][5];
 
@@ -48,7 +49,6 @@ static void mutate_words(uint32 value, uint32 auxiliary, uint32 scratch)
     }
 }
 
-#ifdef SF_MOVE_CONTRACT_TEST
 int32_t sub_80018CFC(SfOffset4 *value, SfOffset4 *auxiliary, uint32_t word, SfCameraMoveScratch *scratch)
 {
     record(1, (uint32)(uintptr_t)value, (uint32)(uintptr_t)auxiliary, word, (uint32)(uintptr_t)scratch);
@@ -63,7 +63,6 @@ int32_t sub_80018D68(SfOffset4 *value, SfOffset4 *auxiliary, uint32_t word, SfCa
     return (int32_t)results[1];
 }
 
-#endif
 
 int32_t sub_80018C6C(int32_t command, SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
 {
@@ -72,7 +71,6 @@ int32_t sub_80018C6C(int32_t command, SfCameraMoveChannel *channel, SfCameraMove
     return (int32_t)results[2];
 }
 
-#ifdef SF_MOVE_CONTRACT_TEST
 sint32 sf_sub_80018CFC(uint32 value, sint32 auxiliary, uint32 word, uint32 scratch)
 {
     return sub_80018CFC((SfOffset4 *)(uintptr_t)value, (SfOffset4 *)(uintptr_t)(uint32)auxiliary, word,
@@ -85,10 +83,11 @@ sint32 sf_sub_80018D68(uint32 value, uint32 auxiliary, uint32 word, sint32 scrat
                       (SfCameraMoveScratch *)(uintptr_t)(uint32)scratch);
 }
 
-#endif
 
 sint32 sf_sub_80018C6C(sint32 command, sint32 channel, sint32 scratch)
 {
     return sub_80018C6C(command, (SfCameraMoveChannel *)(uintptr_t)(uint32)channel,
                       (SfCameraMoveScratch *)(uintptr_t)(uint32)scratch);
 }
+
+#endif
