@@ -18,8 +18,18 @@ def native():
 
 @pytest.fixture(scope='session')
 def caller_contract_native():
-    """Explicitly stub activation only in isolated caller-contract comparisons."""
+    """Explicitly stub activation/default mode in isolated caller comparisons."""
     return ctypes.CDLL(str(build(stub_activation=True)))
+
+
+@pytest.fixture(scope='session')
+def default_mode_contract_native():
+    return ctypes.CDLL(str(build(stub_default_mode=True)))
+
+
+@pytest.fixture(scope='session')
+def prototype_native():
+    return ctypes.CDLL(str(build(prototype=True)))
 
 
 @pytest.fixture(scope='session')

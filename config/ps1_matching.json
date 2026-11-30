@@ -220,16 +220,42 @@
       "size": 200,
       "target_sha256": "95e6ac82e5ea31b8a9a3ac9d97be697faaf036485c168770c2902da9088467c3",
       "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "GameCameraSetModeDefault",
+      "address": "0x8001C9F0",
+      "size": 148,
+      "target_sha256": "6e15ff40a8169af626731a6ed2e36df8009c9d615be1c5ccb5c6632ca7d93b74",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "sub_8001C780",
+      "address": "0x8001C780",
+      "size": 184,
+      "target_sha256": "13246520e31ccbbdf9ba29221fe222443089654cf71021bca494dfcb1a14158a",
+      "compiler": "gcc-2.7.2-psx"
     }
   ],
   "external_functions": [
     {
-      "name": "GameCameraSetModeDefault",
-      "address": "0x8001C9F0",
-      "prototype": "0x8001C53C",
-      "size": 148,
-      "identity_evidence": "relocation_unique_candidate",
-      "status": "identified dependency; implementation not yet verified"
+      "name": "sub_8001B584",
+      "address": "0x8001B584",
+      "prototype": "0x8001B000",
+      "size": 4604,
+      "identity_evidence": "paired original call sites; original name unavailable",
+      "status": "unverified dependency",
+      "original_name": null,
+      "size_evidence": "provisional retail next-entry span; implementation not verified"
+    },
+    {
+      "name": "sub_8001C838",
+      "address": "0x8001C838",
+      "prototype": "0x8001C3AC",
+      "size": 280,
+      "identity_evidence": "paired original call sites; original name unavailable",
+      "status": "unverified dependency",
+      "original_name": null,
+      "size_evidence": "provisional retail next-entry span; implementation not verified"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -249,9 +275,9 @@
       "original_name": null,
       "address": "0x80119194",
       "prototype": "0x80113B2C",
-      "size": 92,
-      "identity_evidence": "partial authored view from paired activation-field references; original global name and full layout unavailable",
-      "inferred_type": "partial camera-control view; mode field at offset 0x58"
+      "size": 124,
+      "identity_evidence": "authored partial view from paired activation and requested-mode references; original global name and full object boundaries unavailable",
+      "inferred_type": "authored partial camera-control view through context-table field at offset 0x78; original name and full layout unavailable"
     },
     {
       "name": "gCameraList",

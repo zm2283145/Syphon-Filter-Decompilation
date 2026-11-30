@@ -34,7 +34,7 @@ The inventory is provisional; it is **not the final whole-game function census**
 Overlays are excluded. Unknown spans are grouped into local target objects,
 without collapsing their separate function symbols. Unit totals still describe
 build/report groupings rather than original compilation units.
-The current report has 49 units covering 1,956 provisional spans. An unknown
+The current report has 53 units covering 1,956 provisional spans. An unknown
 range unit can contain many functions. The unit count changes as functions are
 split out for compilation and does not estimate remaining tasks or source files.
 Use `matched_code_percent` for progress. No data is in scope;

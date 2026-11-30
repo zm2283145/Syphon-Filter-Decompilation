@@ -9,7 +9,7 @@ typedef uint16_t uint16;
 typedef uint32_t uint32;
 typedef int32_t sint32;
 typedef int8_t sint8;
-#define SF_DRAFT_PTR(type, address) ((type *)(uintptr_t)(uint32)(address))
+#define SF_DRAFT_PTR(type, address) ((type *)sf_draft_guest_ptr((uint32)(address)))
 #define FUNCTION_MARKER(address, binary) ((void)0)
 #if defined(_WIN32)
 #define SF_TEST_EXPORT __declspec(dllexport)
@@ -58,5 +58,13 @@ SF_TEST_EXPORT uint32 sf_test_default_mode_calls(void);
 SF_TEST_EXPORT uint32 sf_test_default_mode_argument(uint32 index);
 SF_TEST_EXPORT sint32 sf_GameCameraActivate(uint8 enabled, sint32 object);
 SF_TEST_EXPORT sint32 sf_GameCameraActivateAndDisplay(sint8 enabled, sint32 object);
-sint32 sf_GameCameraSetModeDefault(uint8 enabled, sint32 object, sint8 option);
+SF_TEST_EXPORT sint32 sf_GameCameraSetModeDefault(uint8 enabled, sint32 object, sint8 option);
+SF_TEST_EXPORT sint32 sf_sub_8001C780(sint32 mode, sint8 enabled, sint32 unused_option, uint32 context);
+SF_TEST_EXPORT void *sf_draft_guest_ptr(uint32 address);
+SF_TEST_EXPORT uint32 sf_draft_guest_address(const void *pointer);
+sint32 sf_sub_8001B584(sint32 context, sint32 enabled, sint8 option);
+sint32 sf_sub_8001C838(sint32 mode, sint8 enabled);
+SF_TEST_EXPORT void sf_test_configure_mode_dependencies(uint32 mutation_flags, uint32 camera, sint32 mode, uint32 apply_result, uint32 finish_result);
+SF_TEST_EXPORT uint32 sf_test_mode_event_count(void);
+SF_TEST_EXPORT uint32 sf_test_mode_event_field(uint32 index, uint32 field);
 #endif

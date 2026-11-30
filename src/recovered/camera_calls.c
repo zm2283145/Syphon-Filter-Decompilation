@@ -1,5 +1,39 @@
 #include "sf/recovered.h"
 
+int32_t sub_8001C780(int32_t mode, uint8_t enabled, uint8_t *unused_option, uint32_t *context)
+{
+    int32_t highest;
+    (void)unused_option;
+    if (enabled == 0) {
+        if ((sf_game_camera_control.requested_modes_64 & SF_CAMERA_MODE_BIT(mode)) == 0)
+            return 0;
+        sf_game_camera_control.requested_modes_64 &= ~SF_CAMERA_MODE_BIT(mode);
+    } else
+        sf_game_camera_control.requested_modes_64 |= SF_CAMERA_MODE_BIT(mode);
+    for (highest = SF_CAMERA_MAX_REQUESTED_MODE; highest >= 0; --highest) {
+        if ((sf_game_camera_control.requested_modes_64 & (1u << highest)) != 0) {
+            if (mode < highest)
+                return 0;
+            *context = ((uint32_t *)(uintptr_t)sf_game_camera_control.mode_contexts_78)[highest];
+            return 1;
+        }
+    }
+    return 0;
+}
+
+int32_t GameCameraSetModeDefault(uint8_t enabled, SfAddress object, int8_t option)
+{
+    uint8_t checked_option = (uint8_t)option;
+    uint32_t context;
+    if ((uint8_t)sub_8001C780(0, enabled, &checked_option, &context) == 1) {
+        if (object != 0)
+            sf_game_camera_control.activation_object = object;
+        sub_8001B584(context, enabled, checked_option);
+    }
+    sub_8001C838(0, enabled);
+    return 1;
+}
+
 int32_t CameraActivate(SfCamera *camera, uint8_t enabled)
 {
     uint8_t result = 1;

@@ -35,6 +35,7 @@ uint32 sf_test_default_mode_argument(uint32 index)
     return index < 3u ? default_mode_arguments[index] : 0u;
 }
 
+#ifdef SF_DEFAULT_MODE_CONTRACT_TEST
 static void record_default_mode(uint8 enabled, uint32 object, sint8 option)
 {
     ++default_mode_calls;
@@ -61,6 +62,110 @@ sint32 sf_GameCameraSetModeDefault(uint8 enabled, sint32 object, sint8 option)
         *SF_DRAFT_PTR(sint32, SF_RECOVERED_CAMERA_CONTROL_ADDR + 0x58u) = default_mode_value;
     }
     return 0x13579bdf;
+}
+#endif
+
+/* Minimal host-only pointer tokens for the existing guest-address API. These
+ * resolve live C locals used as callee outputs, without truncating host pointers.
+ * This is test support, not a replacement for the port's memory-bus runtime. */
+static const void *local_pointers[64];
+static uint32 local_pointer_count;
+
+uint32 sf_draft_guest_address(const void *pointer)
+{
+    uint32 index;
+    uintptr_t address = (uintptr_t)pointer;
+    if (address <= 0xffffffffu)
+        return (uint32)address;
+    for (index = 0; index < local_pointer_count; ++index)
+        if (local_pointers[index] == pointer)
+            return 0xf0000000u + index * 16u;
+    if (local_pointer_count >= 64u)
+        return 0u;
+    local_pointers[local_pointer_count] = pointer;
+    return 0xf0000000u + local_pointer_count++ * 16u;
+}
+
+void *sf_draft_guest_ptr(uint32 address)
+{
+    if (address >= 0xf0000000u && address < 0xf0000400u) {
+        uint32 offset = address - 0xf0000000u;
+        uint32 index = offset / 16u;
+        if (index >= local_pointer_count)
+            return NULL;
+        return (uint8 *)local_pointers[index] + offset % 16u;
+    }
+    return (void *)(uintptr_t)address;
+}
+
+/* Unknown internal callees: their original names/implementations are not
+ * asserted by these shared, explicit response and side-effect test helpers. */
+static uint32 mode_mutation_flags, mode_camera, mode_apply_result, mode_finish_result;
+static sint32 mode_after_call;
+static uint32 mode_event_count;
+static uint32 mode_events[4][6];
+
+void sf_test_configure_mode_dependencies(uint32 mutation_flags, uint32 camera, sint32 mode, uint32 apply_result, uint32 finish_result)
+{
+    mode_mutation_flags = mutation_flags;
+    mode_camera = camera;
+    mode_after_call = mode;
+    mode_apply_result = apply_result;
+    mode_finish_result = finish_result;
+    mode_event_count = 0;
+}
+
+uint32 sf_test_mode_event_count(void) { return mode_event_count; }
+uint32 sf_test_mode_event_field(uint32 index, uint32 field)
+{
+    return index < mode_event_count && index < 4u && field < 6u ? mode_events[index][field] : 0u;
+}
+
+static void record_mode_dependency(uint32 event, uint32 first, uint8 enabled, uint8 option, uint32 guest)
+{
+    if (mode_event_count < 4u) {
+        uint32 *entry = mode_events[mode_event_count];
+        entry[0] = event;
+        entry[1] = first;
+        entry[2] = enabled;
+        entry[3] = option;
+        entry[4] = guest ? *SF_DRAFT_PTR(uint32, SF_RECOVERED_CAMERA_CONTROL_ADDR) : sf_game_camera_control.activation_object;
+        entry[5] = guest ? *SF_DRAFT_PTR(uint32, SF_RECOVERED_CAMERA_CONTROL_ADDR + 0x64u) : sf_game_camera_control.requested_modes_64;
+    }
+    ++mode_event_count;
+    if ((mode_mutation_flags & event) != 0u) {
+        if (guest != 0u) {
+            *SF_DRAFT_PTR(uint32, SF_ADDR_gCamera) = mode_camera;
+            *SF_DRAFT_PTR(sint32, SF_RECOVERED_CAMERA_CONTROL_ADDR + 0x58u) = mode_after_call;
+        } else {
+            gCamera = (SfCamera *)(uintptr_t)mode_camera;
+            sf_game_camera_control.mode_58 = mode_after_call;
+        }
+    }
+}
+
+int32_t sub_8001B584(uint32_t context, uint8_t enabled, uint8_t option)
+{
+    record_mode_dependency(1, context, enabled, option, 0);
+    return (int32_t)mode_apply_result;
+}
+
+sint32 sf_sub_8001B584(sint32 context, sint32 enabled, sint8 option)
+{
+    record_mode_dependency(1, (uint32)context, (uint8)enabled, (uint8)option, 1);
+    return (sint32)mode_apply_result;
+}
+
+int32_t sub_8001C838(int32_t mode, uint8_t enabled)
+{
+    record_mode_dependency(2, (uint32)mode, enabled, 0, 0);
+    return (int32_t)mode_finish_result;
+}
+
+sint32 sf_sub_8001C838(sint32 mode, sint8 enabled)
+{
+    record_mode_dependency(2, (uint32)mode, (uint8)enabled, 0, 1);
+    return (sint32)mode_finish_result;
 }
 
 void sf_test_set_camera(uint32 camera)

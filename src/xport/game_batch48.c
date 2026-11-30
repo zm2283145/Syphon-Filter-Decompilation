@@ -625,52 +625,19 @@ sint32 sub_8001CB20(unsigned __int8 a1, sint32 a2, sint32 a3, sint8 a4)
     int v9;
 
     v8[0] = a4;
-    if ((uint8)sub_8001C780(2, a1, sf_draft_guest_address(v8), sf_draft_guest_address(&v9)) == 1)
+    if ((uint8)sf_sub_8001C780(2, a1, sf_draft_guest_address(v8), sf_draft_guest_address(&v9)) == 1)
     {
         if (a2)
             (*SF_DRAFT_PTR(uint32, 0x80119194u)) = a2;
         if (a3)
             (*SF_DRAFT_PTR(uint32, 0x80119198u)) = a3;
-        sub_8001B584(v9, a1, v8[0]);
+        sf_sub_8001B584(v9, a1, v8[0]);
     }
-    sub_8001C838(2, a1);
+    sf_sub_8001C838(2, a1);
     return 1;
 }
 
-// FUNCTION_MARKER 0x8001C780u 0x8001c780
-/* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_8001C780(sint32 a1, sint8 a2, sint32 a3, uint32 a4)
-{
-    _DWORD *native_a4 = SF_DRAFT_PTR(_DWORD, a4);
-    FUNCTION_MARKER(0x8001C780u, "SCUS_942.40");
-    int v5;
-    int result;
-
-    if (a2)
-    {
-        (*SF_DRAFT_PTR(uint32, 0x801191F8u)) |= 1 << a1;
-    }
-    else
-    {
-        if (((*SF_DRAFT_PTR(uint32, 0x801191F8u)) & (1 << a1)) == 0)
-            return 0;
-        (*SF_DRAFT_PTR(uint32, 0x801191F8u)) &= ~(1 << a1);
-    }
-    v5 = 12;
-    while (((*SF_DRAFT_PTR(uint32, 0x801191F8u)) & (1 << v5)) == 0)
-    {
-        if (--v5 < 0)
-            return 0;
-    }
-    if (a1 >= v5)
-    {
-        result = 1;
-        *native_a4 = *SF_DRAFT_PTR(_DWORD, (4 * v5 + (*SF_DRAFT_PTR(uint32, 0x8011920Cu))));
-        return result;
-    }
-    return 0;
-}
-
+/* sf_sub_8001C780 moved to recovered/camera.c; original name unavailable. */
 /* Geometry operation preserves canonical SDK state */
 extern void sf_draft_geometry_8004C654_stage1(sint32 input1, sint32 *output2);
 
@@ -916,13 +883,13 @@ sint32 sf_GameCameraSetModeFixedDirection(unsigned __int8 a1, sint32 a2, sint8 a
     int v7;
 
     v6[0] = a3;
-    if ((uint8)sub_8001C780(1, a1, sf_draft_guest_address(v6), sf_draft_guest_address(&v7)) == 1)
+    if ((uint8)sf_sub_8001C780(1, a1, sf_draft_guest_address(v6), sf_draft_guest_address(&v7)) == 1)
     {
         if (a2)
             (*SF_DRAFT_PTR(uint32, 0x80119194u)) = a2;
-        sub_8001B584(v7, a1, v6[0]);
+        sf_sub_8001B584(v7, a1, v6[0]);
     }
-    sub_8001C838(1, a1);
+    sf_sub_8001C838(1, a1);
     return 1;
 }
 

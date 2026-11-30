@@ -95,6 +95,8 @@ def execute(code, entry, arguments, memory, memory_base, max_steps=256,
                 writes[rd] = registers[rt] << ((instruction >> 6) & 31)
             elif fn == 2:
                 writes[rd] = registers[rt] >> ((instruction >> 6) & 31)
+            elif fn == 4:
+                writes[rd] = registers[rt] << (registers[rs] & 31)
             elif fn == 8:
                 branch = registers[rs]
             elif fn == 0x21:
@@ -105,6 +107,12 @@ def execute(code, entry, arguments, memory, memory_base, max_steps=256,
                 writes[rd] = registers[rs] | registers[rt]
             elif fn == 0x24:
                 writes[rd] = registers[rs] & registers[rt]
+            elif fn == 0x27:
+                writes[rd] = ~(registers[rs] | registers[rt])
+            elif fn == 0x2a:
+                left = registers[rs] if registers[rs] < 0x80000000 else registers[rs] - 0x100000000
+                right = registers[rt] if registers[rt] < 0x80000000 else registers[rt] - 0x100000000
+                writes[rd] = int(left < right)
             else:
                 raise NotImplementedError(f'R instruction {instruction:08X}')
         elif op == 1 and rt == 1:

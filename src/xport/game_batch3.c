@@ -809,7 +809,7 @@ LABEL_201:
 
 // FUNCTION_MARKER 0x8001B584u 0x8001b584
 /* Camera requests use native input adapters for words without a producer */
-sint32 sub_8001B584(sint32 a1, sint32 a2, sint8 a3)
+sint32 sf_sub_8001B584(sint32 a1, sint32 a2, sint8 a3)
 {
     sint32 camera_position[4];
     bool packet_fourth_ready = false;

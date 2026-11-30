@@ -24,10 +24,10 @@ uint32 sub_8001D0AC(uint8 enabled, uint32 property, uint32 position, uint32 payl
     }
     sf_EGSFrameSetPosition(0x801191C8u, 0, (sint32)position);
     w_u32(0x801191A0u, 0x801191C8u);
-    result = (uint32)sub_8001C780(10, (sint8)active, (sint32)sf_draft_guest_address(&local_flag), sf_draft_guest_address(&selected));
+    result = (uint32)sf_sub_8001C780(10, (sint8)active, (sint32)sf_draft_guest_address(&local_flag), sf_draft_guest_address(&selected));
     if ((uint8)result == 1u)
-        sub_8001B584((sint32)selected, active, (sint8)local_flag);
-    return (uint32)sub_8001C838(10, (sint8)active);
+        sf_sub_8001B584((sint32)selected, active, (sint8)local_flag);
+    return (uint32)sf_sub_8001C838(10, (sint8)active);
 }
 
 uint32 sub_800CDBC8(uint32 primitive, sint32 depth)
@@ -804,15 +804,15 @@ sint32 sub_8001CDAC(uint8 enabled, uint32 entity, uint32 other, uint8 flag)
 {
     uint32 payload;
     FUNCTION_MARKER(0x8001CDACu, "SCUS_942.40");
-    if ((uint8)sub_8001C780(5, (sint8)enabled, (sint32)sf_draft_guest_address(&flag), sf_draft_guest_address(&payload)) == 1u)
+    if ((uint8)sf_sub_8001C780(5, (sint8)enabled, (sint32)sf_draft_guest_address(&flag), sf_draft_guest_address(&payload)) == 1u)
     {
         if (entity)
             w_u32(0x80119194u, entity);
         if (other)
             w_u32(0x80119198u, other);
-        sub_8001B584((sint32)payload, enabled, (sint8)flag);
+        sf_sub_8001B584((sint32)payload, enabled, (sint8)flag);
     }
-    sub_8001C838(5, (sint8)enabled);
+    sf_sub_8001C838(5, (sint8)enabled);
     return 1;
 }
 
@@ -844,13 +844,13 @@ sint32 sf_GameCameraSetModeHead(uint8 enabled, uint32 context, uint8 mode)
 {
     uint32 payload;
     FUNCTION_MARKER(0x8001CEF0u, "SCUS_942.40");
-    if ((uint8)sub_8001C780(7, (sint8)enabled, (sint32)sf_draft_guest_address(&mode), sf_draft_guest_address(&payload)) == 1u)
+    if ((uint8)sf_sub_8001C780(7, (sint8)enabled, (sint32)sf_draft_guest_address(&mode), sf_draft_guest_address(&payload)) == 1u)
     {
         if (context)
             w_u32(0x80119194u, context);
-        sub_8001B584((sint32)payload, enabled, (sint8)mode);
+        sf_sub_8001B584((sint32)payload, enabled, (sint8)mode);
     }
-    sub_8001C838(7, (sint8)enabled);
+    sf_sub_8001C838(7, (sint8)enabled);
     return 1;
 }
 
@@ -858,13 +858,13 @@ sint32 sf_GameCameraSetModeStrafe(uint8 enabled, uint32 context, uint8 mode)
 {
     uint32 payload;
     FUNCTION_MARKER(0x8001CF84u, "SCUS_942.40");
-    if ((uint8)sub_8001C780(8, (sint8)enabled, (sint32)sf_draft_guest_address(&mode), sf_draft_guest_address(&payload)) == 1u)
+    if ((uint8)sf_sub_8001C780(8, (sint8)enabled, (sint32)sf_draft_guest_address(&mode), sf_draft_guest_address(&payload)) == 1u)
     {
         if (context)
             w_u32(0x80119194u, context);
-        sub_8001B584((sint32)payload, enabled, (sint8)mode);
+        sf_sub_8001B584((sint32)payload, enabled, (sint8)mode);
     }
-    sub_8001C838(8, (sint8)enabled);
+    sf_sub_8001C838(8, (sint8)enabled);
     return 1;
 }
 

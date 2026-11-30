@@ -97,3 +97,24 @@ def test_slti_uses_signed_word_and_signed_immediate(value, bound, expected):
     code = packed(immediate(10, 4, 2, bound), register(8, 31, 0, 0), 0)
     actual, _ = execute(code, 0x80010000, [value], bytearray(16), 0x10000000)
     assert actual == expected
+
+
+@pytest.mark.parametrize('count,expected', [(0, 3), (31, 0x80000000), (32, 3), (63, 0x80000000), (0xffffffff, 0x80000000)])
+def test_sllv_masks_shift_count_to_five_bits(count, expected):
+    code = packed(register(4, 5, 4, 2), register(8, 31, 0, 0), 0)
+    actual, _ = execute(code, 0x80010000, [3, count], bytearray(16), 0x10000000)
+    assert actual == expected
+
+
+@pytest.mark.parametrize('left,right,expected', [(0xffffffff, 0, 1), (0, 0xffffffff, 0), (0x80000000, 0x7fffffff, 1), (7, 7, 0)])
+def test_slt_compares_signed_words(left, right, expected):
+    code = packed(register(0x2a, 4, 5, 2), register(8, 31, 0, 0), 0)
+    actual, _ = execute(code, 0x80010000, [left, right], bytearray(16), 0x10000000)
+    assert actual == expected
+
+
+@pytest.mark.parametrize('left,right,expected', [(0, 0, 0xffffffff), (0xffffffff, 0, 0), (0x12345678, 0x80000001, 0x6dcba986)])
+def test_nor_complements_full_word_union(left, right, expected):
+    code = packed(register(0x27, 4, 5, 2), register(8, 31, 0, 0), 0)
+    actual, _ = execute(code, 0x80010000, [left, right], bytearray(16), 0x10000000)
+    assert actual == expected

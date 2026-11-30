@@ -2,6 +2,53 @@
 #include "symbol_addresses.h"
 #include "recovered_addresses.h"
 
+sint32 sf_sub_8001C780(sint32 mode, sint8 enabled, sint32 unused_option, uint32 context)
+{
+    sint32 highest;
+    uint32 mask, table;
+    uint32 bit = 1u << ((uint32)mode & 31u);
+    FUNCTION_MARKER(0x8001C780u, "SCUS_942.40");
+    (void)unused_option;
+    mask = *SF_DRAFT_PTR(uint32, SF_RECOVERED_CAMERA_CONTROL_ADDR + 0x64u);
+    if ((uint8)enabled == 0u) {
+        if ((mask & bit) == 0u)
+            return 0;
+        mask &= ~bit;
+    } else
+        mask |= bit;
+    *SF_DRAFT_PTR(uint32, SF_RECOVERED_CAMERA_CONTROL_ADDR + 0x64u) = mask;
+#ifdef SF_PROTOTYPE_19981111
+    highest = 20;
+#else
+    highest = 12;
+#endif
+    for (; highest >= 0; --highest) {
+        if ((mask & (1u << highest)) != 0u) {
+            if (mode < highest)
+                return 0;
+            table = *SF_DRAFT_PTR(uint32, SF_RECOVERED_CAMERA_CONTROL_ADDR + 0x78u);
+            *SF_DRAFT_PTR(uint32, context) = *SF_DRAFT_PTR(uint32, table + 4u * (uint32)highest);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+sint32 sf_GameCameraSetModeDefault(uint8 enabled, sint32 object, sint8 option)
+{
+    uint8 checked_option = (uint8)option;
+    uint32 context = 0u;
+    FUNCTION_MARKER(0x8001C9F0u, "SCUS_942.40");
+    if ((uint8)sf_sub_8001C780(0, (sint8)enabled, (sint32)sf_draft_guest_address(&checked_option),
+                              sf_draft_guest_address(&context)) == 1u) {
+        if (object != 0)
+            *SF_DRAFT_PTR(uint32, SF_RECOVERED_CAMERA_CONTROL_ADDR) = (uint32)object;
+        sf_sub_8001B584((sint32)context, enabled, (sint8)checked_option);
+    }
+    sf_sub_8001C838(0, (sint8)enabled);
+    return 1;
+}
+
 sint32 sf_CameraActivate(sint32 camera, uint8 enabled)
 {
     uint32 slot, value;

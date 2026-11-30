@@ -21,7 +21,8 @@ sudo apt-get install cpp binutils-mipsel-linux-gnu
 - [old-gcc](https://github.com/decompals/old-gcc) release 0.17,
   `gcc-2.7.2-cdk` (Cygnus 2.7.2 / SN32.3.7.0004) by default, plus the pinned
   `gcc-2.7.2-psx` variant for CameraActivate, CameraDisplay,
-  CameraActivateAndDisplay and GameCameraActivate.
+  CameraActivateAndDisplay, GameCameraActivate, GameCameraSetModeDefault and
+  the address-named internal selector sub_8001C780.
 - [maspsx](https://github.com/mkst/maspsx) at the pinned commit, modeling
   ASPSX 2.77 through GNU MIPS binutils.
 - [objdiff CLI](https://github.com/encounter/objdiff) 3.8.3.
@@ -248,6 +249,62 @@ routines, three supplied builds and native/guest/dispatch paths. The cumulative
 suite has 29,952 behavior comparisons and 336 passing tests. It checks both list
 slots, global/control state, return values, object memory, saved registers, GP
 and stack preservation. See `config/reconstruction_batch7.json`.
+
+## Requested-mode selection and default mode
+
+Two routines add **332 exact bytes**:
+
+| Routine | Retail address | Exact bytes |
+| --- | --- | ---: |
+| sub_8001C780 (original name unavailable) | 0x8001C780 | 184 |
+| GameCameraSetModeDefault | 0x8001C9F0 | 148 |
+
+All 32 reconstructed routines now match, totaling **2,164 bytes (0.2218%)** of
+the main core. The report still has 1,956 provisional spans, now grouped into
+53 build units. Both additions use the pinned PSX compiler.
+
+The internal selector sets or clears the requested mode's bit, then searches
+the request mask from the highest supported position downward. It writes a
+context word through the output pointer only when the requesting mode has
+sufficient priority. The third argument is unused. Original names and types
+for this helper and its fields remain unavailable; its identifier is an address.
+Guest identifiers for it and the two remaining dependencies use the `sf_`
+prefix to distinguish them from native test/PS1 entry points. Prefixing those
+unverified dependencies does not claim their implementations as recovered.
+
+The prototype starts that search at **20**, while retail starts at **12**.
+No mode enumeration or meaning for the additional prototype bits is asserted.
+`SF_PROTOTYPE_19981111` selects the older limit in a separate behavior-test
+library; the published PS1 matching version remains retail. Local probes also
+link both reconstructed routines to the prototype addresses and match their
+original bytes exactly. The host shift form explicitly masks variable counts
+to preserve R3000 behavior for arbitrary word inputs; exact PS1 builds retain
+the original shift expression and are verified by complete machine-code hashes.
+
+The authored control view now extends through offset 0x78: a request mask at
+0x64 and a pointer to context words at 0x78. Its size of 124 bytes is the extent
+of this partial view, not an asserted original object boundary or declaration.
+Default-mode code conditionally stores the supplied object before the apply
+call, always calls the finish helper, ignores both dependency results and returns
+1. Only those two still-unverified internal dependencies are stubbed in the new
+full call-chain comparisons. Their hooks record call order and observed state,
+and provide identical configured returns and global mutations on both sides.
+
+The normal host library contains all recovered routines. Separate contract
+variants replace activation/default mode or default mode alone; a prototype
+variant changes the priority limit. Guest output locals use the existing
+guest-address API with a minimal host-only pointer-token implementation in the
+test helper. This avoids truncating host stack addresses; it does not replace
+or certify the Windows port's full memory runtime.
+
+The 9,216 added original-code comparisons cover four entry routines across all
+three builds and native/guest/dispatch paths. Cases include aliased outputs,
+unchanged outputs on failure, unused invalid pointers, wrapped shift counts,
+signed mode comparisons, competing priorities and dependency side effects.
+The cumulative suite has **39,168 behavior comparisons and 386 passing tests**.
+Independent authored fixtures check SLLV, NOR and signed SLT; a ROM-free test
+preserves the prototype/retail priority-limit difference. See
+`config/reconstruction_batch8.json`.
 
 ## Verify without game inputs
 

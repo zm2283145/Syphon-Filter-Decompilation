@@ -768,22 +768,7 @@ sint32 sub_8006B868(void)
     return result;
 }
 
-sint32 sf_GameCameraSetModeDefault(uint8 a1, sint32 a2, sint8 a3)
-{
-    FUNCTION_MARKER(0x8001C9F0u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    char v6[4];
-    int v7;
-    v6[0] = a3;
-    if ((uint8)sub_8001C780(0, a1, sf_draft_guest_address(v6), sf_draft_guest_address(&v7)) == 1)
-    {
-        if (a2)
-            (*SF_DRAFT_PTR(uint32, 0x80119194u)) = a2;
-        sub_8001B584(v7, a1, v6[0]);
-    }
-    sub_8001C838(0, a1);
-    return 1;
-}
+/* sf_GameCameraSetModeDefault moved to recovered/camera.c. */
 
 /* sf_NPCLosToPCProcess moved to s/npc.c. */
 

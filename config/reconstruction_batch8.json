@@ -1,0 +1,60 @@
+{
+  "status": "Requested-mode selector and default-mode wrapper reconstructed, behavior-verified and exact in retail. Local probes also match their prototype bytes with its observed priority limit.",
+  "added_matched_bytes": 332,
+  "cumulative_matched_bytes": 2164,
+  "cumulative_exact_routines": 32,
+  "source_attribution": "Original translation-unit ownership unresolved; guest implementations remain in src/xport/recovered/camera.c.",
+  "native_source": "src/recovered/camera_calls.c",
+  "variable_names": "Authored descriptions and offset-based fields; original local names and full types remain unavailable.",
+  "functions": [
+    {
+      "name": "sub_8001C780",
+      "original_name": null,
+      "prototype": "0x8001C2F4",
+      "retail": "0x8001C780",
+      "size": 184,
+      "compiler": "gcc-2.7.2-psx",
+      "identity_evidence": "Paired call sites in the verified, prototype-named default-mode wrapper; reviewed instruction sequences differ only in the initial highest search index after address normalization.",
+      "behavior": "Sets or clears a requested-mode bit. Scans the mask from the highest supported index downward; writes the selected context word only when the requesting mode has sufficient signed priority. Returns zero otherwise and leaves the output unchanged. Third argument unused.",
+      "version_difference": {"prototype_highest_scanned_index": 20, "retail_highest_scanned_index": 12, "meaning_of_mode_bits": "Original enumeration unavailable; no semantics claimed for the additional prototype positions."},
+      "prototype_exact_sha256": "63989860304c6cfc37dcc2332cd6e980cea691d6e9ee5ee13c90356299049d20"
+    },
+    {
+      "name": "GameCameraSetModeDefault",
+      "prototype": "0x8001C53C",
+      "retail": "0x8001C9F0",
+      "size": 148,
+      "compiler": "gcc-2.7.2-psx",
+      "identity_evidence": "Original prototype map name and reviewed paired callers/callees.",
+      "behavior": "Selects requested mode zero. On selection success, conditionally stores the supplied object before calling the apply dependency with the selected context word and unchanged option byte. Always calls the finish dependency, ignores dependency returns and returns one.",
+      "prototype_exact_sha256": "3666f44f0624792828bc2c16b5f3fc5adfb24e2fa312770c7752bf7dbfe3269f"
+    }
+  ],
+  "partial_control_view": {
+    "name": "sf_game_camera_control",
+    "original_name": null,
+    "size": 124,
+    "added_fields": [{"offset": "0x64", "name": "requested_modes_64", "type": "32-bit mask"}, {"offset": "0x78", "name": "mode_contexts_78", "type": "pointer to context words; entries not asserted to be pointers"}],
+    "evidence": "Reviewed paired selector references; partial native offsets checked statically and behavior-checked.",
+    "limitations": "Original global name, complete object boundaries, full layout and declarations are unknown. This is an authored partial view."
+  },
+  "guest_identifier_changes": [
+    {"before": "sub_8001C780", "after": "sf_sub_8001C780", "status": "reconstructed and verified; original name unknown"},
+    {"before": "sub_8001B584", "after": "sf_sub_8001B584", "status": "unverified dependency; original name unknown"},
+    {"before": "sub_8001C838", "after": "sf_sub_8001C838", "status": "unverified dependency; original name unknown"}
+  ],
+  "verification": {
+    "entry_routines": ["sub_8001C780", "GameCameraSetModeDefault", "GameCameraActivate", "GameCameraActivateAndDisplay"],
+    "builds": ["prototype-1998-11-11", "retail-1.0", "retail-1.1"],
+    "paths": ["native_layout", "xport_bridge", "xport_dispatch"],
+    "cases_per_entry_build_path": 256,
+    "added_behavior_comparisons": 9216,
+    "cumulative_behavior_comparisons": 39168,
+    "unverified_dependencies": ["sub_8001B584", "sub_8001C838"],
+    "checks": ["actual selector/default/activation/display code", "prototype limit 20 versus retail 12", "signed priorities", "R3000 variable-shift count wrapping", "aliased output/control fields", "unused invalid option pointer", "unchanged output on failure", "conditional cached-object writes before apply", "unconditional finish call", "ignored dependency results", "callee mutations and global reload", "full object/control/list memory", "saved registers", "GP", "stack pointer"],
+    "prototype_scope": "Dedicated behavior-test variant and local exact linked probes for these two routines. No additional ByteMatch version or complete prototype PS1 build is claimed.",
+    "host_variants": "Default uses all recovered routines. Separate libraries explicitly stub activation/default mode or default mode only to preserve isolated caller contracts. Prototype variant selects the observed older scan limit.",
+    "guest_pointer_support": "Minimal host-only tokens round-trip live output-local pointers through the existing guest-address API. This helper is excluded from the production port and PS1 build; it does not certify the full port memory runtime.",
+    "interpreter_support": "Independent authored SLLV, NOR and signed SLT fixtures; no original instruction fixtures committed."
+  }
+}

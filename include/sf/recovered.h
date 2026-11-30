@@ -202,14 +202,39 @@ typedef struct SfGameCameraControl {
     SfAddress activation_object;
     uint8_t unknown_04[0x54];
     int32_t mode_58;
+    uint8_t unknown_5c[8];
+    uint32_t requested_modes_64;
+    uint8_t unknown_68[0x10];
+    SfAddress mode_contexts_78;
 } SfGameCameraControl;
 #ifndef SF_PS1_MATCHING
 _Static_assert(offsetof(SfGameCameraControl, mode_58) == 0x58, "camera control mode offset");
-_Static_assert(sizeof(SfGameCameraControl) == 0x5c, "partial camera control size");
+_Static_assert(offsetof(SfGameCameraControl, requested_modes_64) == 0x64, "requested mode mask offset");
+_Static_assert(offsetof(SfGameCameraControl, mode_contexts_78) == 0x78, "mode context table offset");
+_Static_assert(sizeof(SfGameCameraControl) == 0x7c, "partial camera control size");
 #endif
 extern SfGameCameraControl sf_game_camera_control;
 SF_API int32_t GameCameraActivate(uint8_t enabled, SfAddress object);
 SF_API int32_t GameCameraActivateAndDisplay(uint8_t enabled, SfAddress object);
-int32_t GameCameraSetModeDefault(uint8_t enabled, SfAddress object, int8_t option);
+SF_API int32_t GameCameraSetModeDefault(uint8_t enabled, SfAddress object, int8_t option);
+/* Original name unavailable. Address-based name retained for this internal
+ * requested-mode selector; the third argument is unused in both known builds. */
+SF_API int32_t sub_8001C780(int32_t mode, uint8_t enabled, uint8_t *unused_option, uint32_t *context);
+int32_t sub_8001B584(uint32_t context, uint8_t enabled, uint8_t option);
+int32_t sub_8001C838(int32_t mode, uint8_t enabled);
+
+/* R3000 variable shifts use the low five bits. The PS1 source retains the
+ * original shift expression; the host form makes out-of-range shifts defined.
+ * Exact linked bytes verify the PS1 machine behavior independently. */
+#ifdef SF_PS1_MATCHING
+#define SF_CAMERA_MODE_BIT(mode) (1u << (mode))
+#else
+#define SF_CAMERA_MODE_BIT(mode) (1u << ((uint32_t)(mode) & 31u))
+#endif
+#ifdef SF_PROTOTYPE_19981111
+#define SF_CAMERA_MAX_REQUESTED_MODE 20
+#else
+#define SF_CAMERA_MAX_REQUESTED_MODE 12
+#endif
 
 #endif

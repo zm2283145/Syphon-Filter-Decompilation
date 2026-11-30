@@ -26,7 +26,8 @@ NAMES = ['CameraActivate', 'CameraActivateAndDisplay', 'GameCameraActivate', 'Ga
 @pytest.mark.parametrize('build_name', ['prototype-1998-11-11', 'retail-1.0', 'retail-1.1'])
 @pytest.mark.parametrize('implementation', ['native_layout', 'xport_bridge', 'xport_dispatch'])
 @pytest.mark.parametrize('name', NAMES)
-def test_activation_and_real_callee_chains(native, sandbox, psx_globals, build_name, implementation, name):
+def test_activation_and_real_callee_chains(default_mode_contract_native, sandbox, psx_globals, build_name, implementation, name):
+    native = default_mode_contract_native
     path = ROOT / 'analysis' / build_name / 'extracted/SCUS_942.40'
     if not path.exists():
         pytest.skip('Local original executable not supplied')
@@ -40,8 +41,7 @@ def test_activation_and_real_callee_chains(native, sandbox, psx_globals, build_n
     symbols = {s['name']: s for s in MATCHING['global_symbols']}
     caller = FUNCTIONS[name]
     entry = int(caller[key], 16)
-    default = next(f for f in MATCHING['external_functions'] if f['name'] == 'GameCameraSetModeDefault')
-    default_entry = int(default[symbol_key], 16)
+    default_entry = int(FUNCTIONS['GameCameraSetModeDefault'][key], 16)
 
     def original(fn):
         offset = int(fn[key], 16) - image['load']

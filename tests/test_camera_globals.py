@@ -111,7 +111,7 @@ def test_global_camera_activation(caller_contract_native, sandbox, psx_globals, 
     state_size = symbols['sf_game_camera_control']['size']
     externals = {f['name']: f for f in MATCHING['external_functions']}
     activation_entry = int(FUNCTIONS['CameraActivate'][key], 16)
-    default_entry = int(externals['GameCameraSetModeDefault'][symbol_key], 16)
+    default_entry = int(FUNCTIONS['GameCameraSetModeDefault'][key], 16)
     entry = int(caller[key], 16)
 
     def original(fn):

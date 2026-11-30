@@ -389,10 +389,10 @@ sint32 sub_8001CC64(uint8 a1, sint32 a2, uint32 a3, sint32 a4, sint8 a9)
     }
     sf_EGSFrameSetPosition(0x801191C8u, 0, (sint32)a3);
     w_u32(0x801191A0u, 0x801191C8u);
-    result = (uint32)sub_8001C780(4, (sint8)active, (sint32)sf_draft_guest_address(&flag), sf_draft_guest_address(&selected));
+    result = (uint32)sf_sub_8001C780(4, (sint8)active, (sint32)sf_draft_guest_address(&flag), sf_draft_guest_address(&selected));
     if ((uint8)result == 1u)
-        sub_8001B584((sint32)selected, active, (sint8)flag);
-    sub_8001C838(4, (sint8)active);
+        sf_sub_8001B584((sint32)selected, active, (sint8)flag);
+    sf_sub_8001C838(4, (sint8)active);
     return 1;
 }
 
@@ -400,15 +400,15 @@ uint32 sub_8001D1F0(uint8 enabled, uint32 entity, uint32 other, uint8 flag)
 {
     sint32 camera_mode;
     FUNCTION_MARKER(0x8001D1F0u, "SCUS_942.40");
-    if ((uint8)sub_8001C780(11, (sint8)enabled, (sint32)sf_draft_guest_address(&flag), sf_draft_guest_address(&camera_mode)) == 1u)
+    if ((uint8)sf_sub_8001C780(11, (sint8)enabled, (sint32)sf_draft_guest_address(&flag), sf_draft_guest_address(&camera_mode)) == 1u)
     {
         if (entity)
             w_u32(0x80119194u, entity);
         if (other)
             w_u32(0x80119198u, other);
-        sub_8001B584(camera_mode, enabled, (sint8)flag);
+        sf_sub_8001B584(camera_mode, enabled, (sint8)flag);
     }
-    return (uint32)sub_8001C838(11, (sint8)enabled);
+    return (uint32)sf_sub_8001C838(11, (sint8)enabled);
 }
 
 sint32 sub_80020210(void)
@@ -5867,10 +5867,10 @@ sint32 sf_GameCameraSetMode(sint32 kind, sint32 a1, sint32 a2, sint32 a3, sint32
     }
     index = r_u32(r_u32(0x8011920Cu) + 4u * (uint32)kind);
     sub_8001D29C(index, (uint32)a1, (uint32)a2, (uint32)a3, (uint32)extra16, (uint32)extra20, flags[1]);
-    result = (uint32)sub_8001C780(kind, (sint8)flags[0], (sint32)sf_draft_guest_address(flags + 1), sf_draft_guest_address(&selected));
+    result = (uint32)sf_sub_8001C780(kind, (sint8)flags[0], (sint32)sf_draft_guest_address(flags + 1), sf_draft_guest_address(&selected));
     if ((uint8)result == 1u)
-        sub_8001B584((sint32)selected, flags[0], (sint8)flags[1]);
-    return sub_8001C838(kind, (sint8)flags[0]);
+        sf_sub_8001B584((sint32)selected, flags[0], (sint8)flags[1]);
+    return sf_sub_8001C838(kind, (sint8)flags[0]);
 }
 
 uint32 sub_800C9714(void)

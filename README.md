@@ -3,7 +3,7 @@
 [![ByteMatch](https://bytematch.dev/zm2283145/Syphon-Filter-Decompilation.svg?version=SCUS_942.40_MAIN&label=Main%20core%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/Syphon-Filter-Decompilation/SCUS_942.40_MAIN)
 
 The PS1 matching build produces a genuine objdiff report for ByteMatch.
-Current main-core coverage: **1,832 / 975,656 bytes (0.1878%)**, from 30
+Current main-core coverage: **2,164 / 975,656 bytes (0.2218%)**, from 32
 exactly matching C routines. Overlays and data are outside this scope.
 See [matching build](docs/MATCHING.md) and [tracker setup](docs/BYTEMATCH.md).
 
@@ -27,16 +27,16 @@ not every regional release or disc bearing the same version label.
 - 68 existing definitions moved into 12 recovered source modules.
 - All 34 confirmed original relative source paths represented; unassigned paths
   are explicitly labeled, uncompiled placeholders.
-- Thirty camera, animation, frame, texture, text, pickup, target, physics,
+- Thirty-two camera, animation, frame, texture, text, pickup, target, physics,
   file, archive, list, memory and math routines reconstructed and tested
   against original MIPS code in all three builds, including adapters and dispatch.
-- All thirty compile and link to the exact supplied retail bytes at their
+- All thirty-two compile and link to the exact supplied retail bytes at their
   original addresses using the pinned PS1 toolchain.
-- The report lists 1,956 provisional main-core code spans: 30 matched
-  and 1,926 unmatched. Two spans begin at explicitly unidentified boundaries
+- The report lists 1,956 provisional main-core code spans: 32 matched
+  and 1,924 unmatched. Two spans begin at explicitly unidentified boundaries
   after reconstructed functions. This is not the final game function count.
 - Report units are build groups, not a count of original source files or tasks.
-  The current 49 groups include unknown ranges containing many function spans.
+  The current 53 groups include unknown ranges containing many function spans.
 
 Automatic relocation-based names remain candidates until reviewed. File
 attribution records distinguish direct compiled-path references from name-prefix
@@ -135,12 +135,13 @@ executables and skip when those inputs are absent; no game fixtures are fetched
 or bundled. The small test interpreter models branch and load delay slots and
 fails on unsupported instructions. Its scope is the selected reconstructed
 routines and explicitly recorded call sequences.
-Camera callers are checked with the real recursive activation and display code;
-only GameCameraSetModeDefault remains an unverified dependency stub. A separate
-test library retains explicit activation stubs to check caller contracts with
-arbitrary return values and pointer side effects. These two forms of evidence
-remain distinct. Tests also check global state and saved-register/stack
-preservation. They do not certify the default-mode implementation.
+Camera callers are checked with the real recursive activation, display,
+requested-mode selector and default-mode code. Two internal apply/finish
+dependencies remain explicit stubs. Separate test libraries retain activation
+and default-mode stubs for isolated caller contracts. The prototype selector
+scans through mode 20, while retail scans through mode 12; a dedicated test build
+preserves that observed difference. Tests also check global state, output aliases
+and saved-register/stack preservation. Stubbed implementations are not certified.
 
 The full imported Windows project is in `src/xport/platform/win/SF.sln`.
 It expects the separate xport runtime at ignored `local/xport/src/`, plus the

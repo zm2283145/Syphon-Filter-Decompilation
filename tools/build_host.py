@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def selected_bridge_source(out, stub_activation=False):
+def selected_bridge_source(out, stubbed=()):
     """Compile the actual verified production bodies without unfinished drafts.
 
     Selection is by function name; bodies are copied verbatim from tracked C.
@@ -17,8 +17,7 @@ def selected_bridge_source(out, stub_activation=False):
     from organize_xport import functions
     manifest = json.loads((ROOT / 'config/recovered_functions.json').read_text())
     requested = {'sf_' + f['name'] for f in manifest['functions']}
-    if stub_activation:
-        requested.discard('sf_CameraActivate')
+    requested -= {'sf_' + name for name in stubbed}
     requested.add('sf_recovered_callbacks')
     selected = {}
     for path in sorted((ROOT / 'src/xport').rglob('*.c')):
@@ -37,34 +36,42 @@ def selected_bridge_source(out, stub_activation=False):
     return target
 
 
-def build(stub_activation=False):
+def build(stub_activation=False, stub_default_mode=False, prototype=False):
     """Default uses real recovered callees; optional DLL isolates caller contracts.
 
-    The optional variant removes only CameraActivate's native/guest definitions
-    so the explicit helper can supply arbitrary ABI responses and mutations.
+    Optional variants remove explicitly selected native/guest definitions so
+    helpers can supply arbitrary ABI responses and mutations. Prototype mode
+    selects the observed older priority limit; retail remains the default.
     Retained production bodies are unchanged. Its output is kept separate from
     the normal library, including on Windows where loaded DLLs cannot be relinked.
     """
     from organize_xport import functions
-    out = ROOT / ('local/build/caller_contract' if stub_activation else 'local/build')
+    if stub_activation:
+        stub_default_mode = True
+    stubbed = ({'CameraActivate'} if stub_activation else set()) | ({'GameCameraSetModeDefault'} if stub_default_mode else set())
+    variant = 'caller_contract' if stub_activation else 'default_mode_contract' if stub_default_mode else 'prototype' if prototype else ''
+    if prototype and stubbed:
+        raise ValueError('Prototype mode is a real-callee build, not a contract variant')
+    out = ROOT / 'local/build' / variant
     out.mkdir(parents=True, exist_ok=True)
-    bridge = selected_bridge_source(out, stub_activation)
-    sources, removed = [], 0
+    bridge = selected_bridge_source(out, stubbed)
+    sources, removed = [], []
     for path in sorted((ROOT / 'src/recovered').glob('*.c')):
         text = path.read_text()
-        excluded = [f for f in functions(text) if stub_activation and f['name'] == 'CameraActivate']
+        excluded = [f for f in functions(text) if f['name'] in stubbed]
         if excluded:
             for fn in reversed(excluded):
                 text = text[:fn['start']] + text[fn['end']:]
-                removed += 1
+                removed.append(fn['name'])
             target = out / path.name
             target.write_text(text, newline='\n')
             sources.append(str(target))
         else:
             sources.append(str(path.relative_to(ROOT)))
-    if stub_activation and removed != 1:
-        raise ValueError('Caller-contract build must replace exactly one recovered activation body')
+    if sorted(removed) != sorted(stubbed):
+        raise ValueError('Contract build must replace exactly the selected recovered bodies')
     sources += [str(bridge), 'tools/host_compat/calls.c']
+    defines = (['SF_CALLER_CONTRACT_TEST'] if stub_activation else []) + (['SF_DEFAULT_MODE_CONTRACT_TEST'] if stub_default_mode else []) + (['SF_PROTOTYPE_19981111'] if prototype else [])
     if os.name == 'nt':
         sources.append('tools/host_compat/memory.c')
         vswhere = Path(os.environ.get('ProgramFiles(x86)', r'C:\Program Files (x86)')) / 'Microsoft Visual Studio/Installer/vswhere.exe'
@@ -83,7 +90,7 @@ def build(stub_activation=False):
         for index, source in enumerate(sources):
             obj = out / f'verified_{index}.obj'
             subprocess.run([str(compiler), '/nologo', '/c', '/TC', '/std:c11', '/W4', '/WX', '/O2', '/GS-', '/Zl', '/DSF_HOST_TEST',
-                            *(['/DSF_CALLER_CONTRACT_TEST'] if stub_activation else []),
+                            *['/D' + name for name in defines],
                             '/Itools/host_compat', '/Iinclude', source, '/Fo:' + str(obj)], cwd=ROOT, env=env, check=True)
             objects.append(str(obj))
         subprocess.run([str(compiler.parent / 'link.exe'), '/nologo', '/DLL', '/INCREMENTAL:NO', '/NODEFAULTLIB', '/NOENTRY',
@@ -94,7 +101,7 @@ def build(stub_activation=False):
         raise RuntimeError('A C compiler is required for host tests')
     target = out / 'libsf_recovered.so'
     subprocess.run([compiler, '-std=c11', '-Wall', '-Wextra', '-Werror', '-O2', '-fPIC', '-shared', '-Iinclude', '-Itools/host_compat',
-                    *(['-DSF_CALLER_CONTRACT_TEST'] if stub_activation else []), *sources, '-o', str(target)], cwd=ROOT, check=True)
+                    *['-D' + name for name in defines], *sources, '-o', str(target)], cwd=ROOT, check=True)
     return target
 
 

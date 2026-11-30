@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 0.1877711,
+    "fuzzy_match_percent": 0.2217995,
     "total_code": "975656",
-    "matched_code": "1832",
-    "matched_code_percent": 0.1877711,
+    "matched_code": "2164",
+    "matched_code_percent": 0.22179948,
     "matched_data_percent": 100.0,
     "total_functions": 1956,
-    "matched_functions": 30,
-    "matched_functions_percent": 1.5337423,
+    "matched_functions": 32,
+    "matched_functions_percent": 1.6359918,
     "complete_data_percent": 100.0,
-    "total_units": 49
+    "total_units": 53
   },
   "units": [
     {
@@ -829,16 +829,16 @@
     {
       "name": "core/__unrecovered_range_80018994",
       "measures": {
-        "total_code": "30572",
+        "total_code": "15852",
         "matched_data_percent": 100.0,
-        "total_functions": 74,
+        "total_functions": 40,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "30572",
+          "size": "15852",
           "metadata": {}
         }
       ],
@@ -1082,210 +1082,316 @@
           "size": "4604",
           "metadata": {},
           "address": "11248"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport"
+      }
+    },
+    {
+      "name": "core/sub_8001C780",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "184",
+        "matched_code": "184",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "184",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_8001C780",
           "size": "184",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "15852"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/camera_calls.c"
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_8001C838",
+      "measures": {
+        "total_code": "440",
+        "matched_data_percent": 100.0,
+        "total_functions": 7,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "440",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_8001C838",
           "size": "280",
           "metadata": {},
-          "address": "16036"
+          "address": "0"
         },
         {
           "name": "sub_8001C950",
           "size": "16",
           "metadata": {},
-          "address": "16316"
+          "address": "280"
         },
         {
           "name": "sub_8001C960",
           "size": "24",
           "metadata": {},
-          "address": "16332"
+          "address": "296"
         },
         {
           "name": "sub_8001C978",
           "size": "40",
           "metadata": {},
-          "address": "16356"
+          "address": "320"
         },
         {
           "name": "sub_8001C9A0",
           "size": "40",
           "metadata": {},
-          "address": "16396"
+          "address": "360"
         },
         {
           "name": "sub_8001C9C8",
           "size": "16",
           "metadata": {},
-          "address": "16436"
+          "address": "400"
         },
         {
           "name": "sub_8001C9D8",
           "size": "24",
           "metadata": {},
-          "address": "16452"
-        },
+          "address": "416"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport"
+      }
+    },
+    {
+      "name": "core/GameCameraSetModeDefault",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "148",
+        "matched_code": "148",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "148",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "GameCameraSetModeDefault",
           "size": "148",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "16476"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/camera_calls.c"
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_8001CA84",
+      "measures": {
+        "total_code": "13948",
+        "matched_data_percent": 100.0,
+        "total_functions": 25,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "13948",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "GameCameraSetModeFixedDirection",
           "size": "156",
           "metadata": {},
-          "address": "16624"
+          "address": "0"
         },
         {
           "name": "sub_8001CB20",
           "size": "176",
           "metadata": {},
-          "address": "16780"
+          "address": "156"
         },
         {
           "name": "GameCameraSetModeGetBehind",
           "size": "148",
           "metadata": {},
-          "address": "16956"
+          "address": "332"
         },
         {
           "name": "sub_8001CC64",
           "size": "328",
           "metadata": {},
-          "address": "17104"
+          "address": "480"
         },
         {
           "name": "sub_8001CDAC",
           "size": "176",
           "metadata": {},
-          "address": "17432"
+          "address": "808"
         },
         {
           "name": "sub_8001CE5C",
           "size": "148",
           "metadata": {},
-          "address": "17608"
+          "address": "984"
         },
         {
           "name": "GameCameraSetModeHead",
           "size": "148",
           "metadata": {},
-          "address": "17756"
+          "address": "1132"
         },
         {
           "name": "GameCameraSetModeStrafe",
           "size": "296",
           "metadata": {},
-          "address": "17904"
+          "address": "1280"
         },
         {
           "name": "sub_8001D0AC",
           "size": "324",
           "metadata": {},
-          "address": "18200"
+          "address": "1576"
         },
         {
           "name": "sub_8001D1F0",
           "size": "172",
           "metadata": {},
-          "address": "18524"
+          "address": "1900"
         },
         {
           "name": "sub_8001D29C",
           "size": "232",
           "metadata": {},
-          "address": "18696"
+          "address": "2072"
         },
         {
           "name": "GameCameraSetMode",
           "size": "272",
           "metadata": {},
-          "address": "18928"
+          "address": "2304"
         },
         {
           "name": "sub_8001D494",
           "size": "272",
           "metadata": {},
-          "address": "19200"
+          "address": "2576"
         },
         {
           "name": "sub_8001D5A4",
           "size": "8",
           "metadata": {},
-          "address": "19472"
+          "address": "2848"
         },
         {
           "name": "sub_8001D5AC",
           "size": "888",
           "metadata": {},
-          "address": "19480"
+          "address": "2856"
         },
         {
           "name": "sub_8001D924",
           "size": "128",
           "metadata": {},
-          "address": "20368"
+          "address": "3744"
         },
         {
           "name": "sub_8001D9A4",
           "size": "2416",
           "metadata": {},
-          "address": "20496"
+          "address": "3872"
         },
         {
           "name": "sub_8001E314",
           "size": "60",
           "metadata": {},
-          "address": "22912"
+          "address": "6288"
         },
         {
           "name": "sub_8001E350",
           "size": "960",
           "metadata": {},
-          "address": "22972"
+          "address": "6348"
         },
         {
           "name": "sub_8001E710",
           "size": "404",
           "metadata": {},
-          "address": "23932"
+          "address": "7308"
         },
         {
           "name": "sub_8001E8A4",
           "size": "1372",
           "metadata": {},
-          "address": "24336"
+          "address": "7712"
         },
         {
           "name": "sub_8001EE00",
           "size": "952",
           "metadata": {},
-          "address": "25708"
+          "address": "9084"
         },
         {
           "name": "sub_8001F1B8",
           "size": "2388",
           "metadata": {},
-          "address": "26660"
+          "address": "10036"
         },
         {
           "name": "sub_8001FB0C",
           "size": "440",
           "metadata": {},
-          "address": "29048"
+          "address": "12424"
         },
         {
           "name": "sub_8001FCC4",
           "size": "1084",
           "metadata": {},
-          "address": "29488"
+          "address": "12864"
         }
       ],
       "metadata": {

@@ -703,7 +703,7 @@ sint32 sf_EGSGeometry_RotationMatrixToAngleYXZ(uint32 a1, uint32 a2)
 
 // FUNCTION_MARKER 0x8001C838u 0x8001c838
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_8001C838(sint32 a1, sint8 a2)
+sint32 sf_sub_8001C838(sint32 a1, sint8 a2)
 {
     FUNCTION_MARKER(0x8001C838u, "SCUS_942.40");
     int v2;
