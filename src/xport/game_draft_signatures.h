@@ -315,7 +315,6 @@ sint32 sub_8006E4FC(sint32 a1, sint32 a2);
 sint32 sf_EGSFrameGetLocalZ(uint32 a1, uint32 a2, uint32 a3);
 sint32 sf_GetVoiceFromField(sint32 a1, uint32 a2);
 uint32 sub_80086208(uint32 a1, uint32 a2, uint32 a3);
-uint32 sub_80039F84(uint32 a1);
 sint32 sub_80073B28(sint32 a1, uint32 a2);
 sint32 sf_CameraDisplay(uint32 a1, uint32 a2);
 sint32 sf_EGSDisplayDeletePoly(sint32 a1, uint32 a2);
@@ -335,7 +334,6 @@ sint32 sub_80076990(uint32 a1);
 sint32 sub_8006C0E8(sint32 a1, uint32 a2, uint32 a3, uint32 a4);
 uint32 sf_a_prim(uint32 a1, uint32 a2);
 sint32 sf_EGSTextureGetSpriteXY(sint32 a1, uint32 a2);
-uint32 sub_8003A050(void);
 uint32 sub_80086018(uint32 a1);
 sint32 sf_EGSDisplayFlashlightInit(uint32 a1);
 sint32 sub_800F2B84(void);
@@ -622,7 +620,6 @@ uint32 sub_80020990(uint32 enabled, uint32 kind, uint32 coordinates, uint32 payl
 uint32 sub_80066848(sint16 identity);
 uint32 sub_8005C470(uint32 entity);
 uint32 sub_8002E13C(uint32 entity);
-uint32 sub_8003A1A8(uint32 block);
 void sub_8002E230(uint32 entity);
 uint32 sub_8001D29C(uint32 index, uint32 value, uint32 optional_a, uint32 optional_b, uint32 first, uint32 second, uint8 flag);
 uint32 sub_8004D134(uint32 entity, uint32 output);
@@ -928,7 +925,6 @@ sint32 sf_MovementUpdateAfterDisplay(void);
 sint32 sf_MovementGobjMoveCAS(sint16 a1);
 void sub_80087660(sint32 a1);
 void sub_80049D20(void);
-sint32 sub_800DE644(uint32 a1, sint32 i, sint32 a3);
 void sf_EGSDisplaySetupTransformWorldToScreen(sint32 a1);
 sint32 sf_EGSGeometry_GetFuzzyDistancePoint2Point(uint32 a1, uint32 a2, uint32 a3);
 sint32 sf_EGSAnimInitBox(uint32 a1, uint32 a2);
@@ -1105,7 +1101,6 @@ uint32 sf_SniperGetCam(void);
 sint32 sub_800354E8(void);
 void sub_800354FC(void);
 void sub_8003558C(sint8 a1);
-uint32 sub_8003A02C(sint32 a1);
 sint32 sf_InterfacePlaceQuad(uint32 a1, sint32 a2, sint16 a3, sint32 a4);
 sint32 sub_80044968(sint32 a1, sint32 a2, sint32 a3);
 void sub_80046A74(sint32 a1, sint8 a2);
@@ -1490,7 +1485,6 @@ sint32 sf_EGSGeometry_VectorGetXZAngleFromZAxis(uint32 input, uint32 output);
 void sf_sub_80019630(sint32 value, uint32 output);
 void sf_sub_800196AC(sint32 position, sint32 orientation, uint32 output);
 uint32 sf_ApplyTransposeMatrixLV(uint32 matrix, uint32 input, uint32 output);
-sint32 sf_EGSMathFIX_VectorGetXZComponent(uint32 input,uint32 output);
 sint32 sf_ratan2(sint32 first,sint32 second);
 void sf_GameCameraRequestCut(void);
 void sf_GameCameraRequestCutToBehind(void);
@@ -1515,6 +1509,24 @@ void sf_multi_arithmetic_trap_guest(uint32 owner,uint32 site);
 
 uint32 sf_EGSListAdd(uint32 head,uint32 data);
 void sf_list_add_assert_guest(uint32 failed,uint32 message,uint32 filename,sint32 line);
+
+uint32 sf_EGSListAddToEnd(uint32 head,uint32 after,uint32 data);
+void sf_EGSListFlush(uint32 head);
+void sf_list_remove_guest(uint32 head,uint32 node);
+
+sint32 sf_EGSMathFIX_VectorGetXZComponent(uint32 input,uint32 output);
+sint32 sf_EGSMathINT_VectorGetXZComponent(uint32 input,uint32 output);
+sint32 sf_EGSMathFIX_VectorGetXYComponent(uint32 input,uint32 output);
+sint32 sf_EGSMathFIX_VectorGetYZComponent(uint32 input,uint32 output);
+sint32 sf_EGSMathINT_VectorGetXYComponent(uint32 input,uint32 output);
+sint32 sf_EGSMathINT_VectorGetYZComponent(uint32 input,uint32 output);
+sint32 sf_SquareRoot0(sint32 value);
+sint32 sf_SquareRoot12(sint32 value);
+
+uint32 sf_BulletTextureGet(uint32 type);
+uint32 sf_SpriteFootFxTextureGet(uint32 index);
+void sf_SpriteInitTemporary(void);
+sint32 sf_SpriteDisposeTemporary(uint32 sprite);
 
 #endif
 sint32 sub_8014EE38(uint32 record, sint32 kind);

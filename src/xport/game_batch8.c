@@ -209,7 +209,7 @@ sint32 sub_8003352C(sint32 a1, uint8 a2)
         else
         {
             v37 = *SF_DRAFT_PTR(__int16, (a1 + 2));
-            v38 = sub_80039F84(v8);
+            v38 = sf_BulletTextureGet(v8);
             if (v38)
                 sf_EGSDisplayRegisterDamage(sf_draft_guest_address(v5 + 58), sf_draft_guest_address(v5 + 74), sf_draft_guest_address(&v76), v38, 0);
             v39 = v37;
@@ -353,7 +353,7 @@ sint32 sub_8003352C(sint32 a1, uint8 a2)
         if (!v47)
         {
             v53 = *SF_DRAFT_PTR(__int16, (a1 + 2));
-            v54 = sub_80039F84((*SF_DRAFT_PTR(uint16, 0x80116A20u)));
+            v54 = sf_BulletTextureGet((*SF_DRAFT_PTR(uint16, 0x80116A20u)));
             if (v54)
                 sf_EGSDisplayRegisterDamage(sf_draft_guest_address(&v68), sf_draft_guest_address(&v83), sf_draft_guest_address(&v83), v54, 0);
             sf_DamageTerrain(v53, sf_draft_guest_address(&v68), sf_draft_guest_address(&v83), sf_draft_guest_address(&v83), *SF_DRAFT_PTR(sint16, 0x80116A20u));

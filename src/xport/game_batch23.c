@@ -1689,7 +1689,7 @@ sint32 sub_800243FC(sint16 a1, sint32 a2, sint32 a3, uint8 a4)
         else
             v17 = SF_DRAFT_PTR(int, (v16 + 4));
         v18 = *v17;
-        v19 = sub_8003A02C(a4 == 0);
+        v19 = sf_SpriteFootFxTextureGet(a4 == 0);
         v20 = SF_DRAFT_PTR(_DWORD, *SF_DRAFT_PTR(uint32, (v5 + 12)));
         v21 = v20[85];
         v22 = v20[86];

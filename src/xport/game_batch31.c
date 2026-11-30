@@ -1439,20 +1439,7 @@ uint32 sub_80055D14(uint32 a1)
     return result;
 }
 
-sint32 sf_EGSMathFIX_VectorGetXZComponent(uint32 a1, uint32 a2)
-{
-    FUNCTION_MARKER(0x800DA15Cu, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    int *a1_view = SF_DRAFT_PTR(int, a1);
-    _DWORD *a2_view = SF_DRAFT_PTR(_DWORD, a2);
-    int v5;
-    int v6;
 
-    v5 = sf_EGSMathFIXMul((*a1_view), (*a1_view));
-    v6 = sf_EGSMathFIXMul((a1_view[2]), (a1_view[2]));
-    *a2_view = sub_800EAC44(v5 + v6);
-    return 0;
-}
 
 
 

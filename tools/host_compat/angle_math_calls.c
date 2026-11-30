@@ -16,6 +16,7 @@ static uintptr_t *record(uint32 kind,uintptr_t a,uintptr_t b)
     for(i=0;i<8u;++i)row[i]=0;
     row[0]=kind;row[1]=a;row[2]=b;++count;return row;
 }
+#ifdef SF_MAGNITUDE_CONTRACT_TEST
 int32_t EGSMathFIX_VectorGetXZComponent(SfOffset4 *input,int32_t *output)
 {
     const volatile uint32_t *p=input->word;
@@ -29,6 +30,7 @@ int32_t EGSMathFIX_VectorGetXZComponent(SfOffset4 *input,int32_t *output)
     *(volatile int32_t *)output=(int32_t)magnitude_word;
     return (int32_t)magnitude_result;
 }
+#endif
 int32_t ratan2(int32_t first,int32_t second)
 {
     record(2,(uint32)first,(uint32)second);

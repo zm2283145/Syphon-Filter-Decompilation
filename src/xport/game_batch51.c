@@ -169,44 +169,7 @@ sint32 sf_EGSFrameTransformPoint(sint32 a1, uint32 a2, uint32 a3, uint32 a4)
 
 // FUNCTION_MARKER 0x800DE644u 0x800de644
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_800DE644(uint32 a1, sint32 i, sint32 a3)
-{
-    int *native_a1 = SF_DRAFT_PTR(int, a1);
-    FUNCTION_MARKER(0x800DE644u, "SCUS_942.40");
-    int v3 = SF_DRAFT_GP;
-    _DWORD *v4;
-    int result;
-    int v6;
 
-    v4 = SF_DRAFT_PTR(_DWORD, r_u32((v3 + 2448)));
-    result = 0;
-    if (v4)
-    {
-        v6 = v4[2];
-        *SF_DRAFT_PTR(_DWORD, (v3 + 2448)) = v6;
-        *SF_DRAFT_PTR(_DWORD, (v6 + 4)) = 0;
-        *v4 = a3;
-        v4[2] = 0;
-        v4[1] = 0;
-        if (*native_a1)
-        {
-            if (!i)
-            {
-                for (i = *native_a1; *SF_DRAFT_PTR(_DWORD, (i + 8)); i = *SF_DRAFT_PTR(_DWORD, (i + 8)))
-                    ;
-            }
-            *SF_DRAFT_PTR(_DWORD, (i + 8)) = sf_draft_guest_address(v4);
-            v4[1] = i;
-        }
-        else
-        {
-            *native_a1 = sf_draft_guest_address(v4);
-        }
-        ++*SF_DRAFT_PTR(_WORD, (v3 + 2452));
-        return *native_a1;
-    }
-    return result;
-}
 
 // FUNCTION_MARKER 0x800C8D98u 0x800c8d98
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */

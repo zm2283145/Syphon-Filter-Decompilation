@@ -430,7 +430,7 @@ SF_API void sub_800196AC(int32_t position, int32_t orientation, uint32_t *output
 SfOffset4 *ApplyTransposeMatrixLV(uint32_t *matrix, SfOffset4 *input, SfOffset4 *output);
 SF_API int32_t EGSGeometryFIX_VectorGetAngleFromXZPlane(SfOffset4 *input,uint32_t *output);
 SF_API int32_t EGSGeometry_VectorGetXZAngleFromZAxis(SfOffset4 *input,uint32_t *output);
-int32_t EGSMathFIX_VectorGetXZComponent(SfOffset4 *input,int32_t *output);
+SF_API int32_t EGSMathFIX_VectorGetXZComponent(SfOffset4 *input,int32_t *output);
 int32_t ratan2(int32_t first,int32_t second);
 SF_API void GameCameraRequestCut(void);
 SF_API void GameCameraRequestCutToBehind(void);
@@ -493,7 +493,12 @@ _Static_assert(sizeof(SfTransformVector4)==16,"transform vector view");
 typedef struct SfSpriteRecord44 { uint32_t word[11]; } SfSpriteRecord44;
 extern SfSpriteRecord44 sf_sprite_templates[];
 extern SfSpriteRecord44 sf_sprite_temporary[];
+#ifdef SF_PS1_MATCHING
 extern int32_t sf_sprite_temporary_lengths[42];
+#else
+/* Logical capacity42; word42 is an unknown external boundary read. */
+extern int32_t sf_sprite_temporary_lengths[43];
+#endif
 SF_API SfSpriteRecord44 *SpriteGet(uint32_t sprite);
 SF_API SfSpriteRecord44 *SpriteGetTemporary(int32_t count);
 
@@ -564,5 +569,40 @@ SF_API uint32_t EGSListAdd(uint32_t *head,uint32_t data);
 _Static_assert(sizeof(SfListAddNode32)==12 && offsetof(SfListAddNode32,next)==8,"list-add node view");
 _Static_assert(sizeof(SfListAddState)==8 && offsetof(SfListAddState,count)==4,"list-add state view");
 #endif
+
+SF_API uint32_t EGSListAddToEnd(uint32_t *head,uint32_t after,uint32_t data);
+SF_API void EGSListFlush(uint32_t *head);
+void sf_list_remove(uint32_t *head,uint32_t node);
+
+typedef signed long long SfVectorProduct64;
+typedef signed long long SfNumericInt64;
+typedef unsigned long long SfNumericUInt64;
+SF_API int32_t EGSMathINT_VectorGetXZComponent(SfOffset4 *input,int32_t *output);
+SF_API int32_t EGSMathFIX_VectorGetXYComponent(SfOffset4 *input,int32_t *output);
+SF_API int32_t EGSMathFIX_VectorGetYZComponent(SfOffset4 *input,int32_t *output);
+SF_API int32_t EGSMathFIXMul(int32_t first,int32_t second);
+SF_API int32_t SquareRoot12(int32_t value);
+int32_t SquareRoot0(int32_t value);
+int16_t sf_numeric_square_root12_view(int32_t index);
+SF_API int32_t EGSMathINT_VectorGetXYComponent(SfOffset4 *input,int32_t *output);
+SF_API int32_t EGSMathINT_VectorGetYZComponent(SfOffset4 *input,int32_t *output);
+#if defined(_MSC_VER)
+__declspec(noreturn) void sf_numeric_arithmetic_overflow(void);
+__declspec(noreturn) void sf_numeric_view_unavailable(void);
+#elif defined(__GNUC__)
+void sf_numeric_arithmetic_overflow(void) __attribute__((noreturn));
+void sf_numeric_view_unavailable(void) __attribute__((noreturn));
+#else
+_Noreturn void sf_numeric_arithmetic_overflow(void);
+_Noreturn void sf_numeric_view_unavailable(void);
+#endif
+
+extern uint32_t sf_bullet_texture_ids[26];
+extern SfSpriteRecord44 sf_bullet_textures[];
+extern SfSpriteRecord44 sf_footfx_textures[];
+SF_API SfSpriteRecord44 *BulletTextureGet(uint32_t type);
+SF_API SfSpriteRecord44 *SpriteFootFxTextureGet(uint32_t index);
+SF_API void SpriteInitTemporary(void);
+SF_API int32_t SpriteDisposeTemporary(SfSpriteRecord44 *sprite);
 
 #endif

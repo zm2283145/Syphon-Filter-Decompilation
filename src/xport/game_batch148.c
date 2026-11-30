@@ -130,38 +130,7 @@ uint32 sub_8004D134(uint32 entity, uint32 output)
 
 
 
-uint32 sub_8003A1A8(uint32 block)
-{
-    uint32 index, entry, count = 1u, next, result = 0u;
-    FUNCTION_MARKER(0x8003A1A8u, "SCUS_942.40");
-    index = (uint32)((sint32)((uint32)-1171354717 * (block - 0x8011AB28u)) >> 2);
-    if (index >= 42u)
-        return 2u;
-    entry = 0x8011B260u + 4u * index;
-    if (r_s32(entry) <= 0)
-        return 3u;
-    next = index + 1u;
-    if (r_s32(entry) > 1)
-    {
-        do
-        {
-            uint32 slot = 0x8011B260u + 4u * next;
-            if (r_u32(slot))
-            {
-                result = 3u;
-                goto released;
-            }
-            ++count;
-            w_u32(slot, 0xFFFFFFFFu);
-            next = index + count;
-        } while ((sint32)count < r_s32(entry));
-    }
-    if (r_u32(0x8011B260u + 4u * next))
-        result = 3u;
-released:
-    w_u32(entry, 0xFFFFFFFFu);
-    return result;
-}
+
 
 void sub_8002E230(uint32 entity)
 {

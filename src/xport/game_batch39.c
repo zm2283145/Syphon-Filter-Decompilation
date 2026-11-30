@@ -1168,7 +1168,7 @@ sint32 sub_8008582C(unsigned __int8 a1, uint32 a2, sint32 a3, sint32 a4)
         return item;
     object = sub_80083584(item);
     w_u32(object + 24u, 0u);
-    sub_800DE644(window + 16u, 0, object);
+    sf_EGSListAddToEnd(window + 16u, 0, object);
     flags = r_u32(window);
     if (flags & 4u)
     {

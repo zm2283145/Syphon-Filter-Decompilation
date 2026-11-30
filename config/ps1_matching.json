@@ -651,6 +651,139 @@
         "target_sha256": "45d83e6df99470b25ff25b7a03ade336342647bca4a42b85fcd78f4baffc8539"
       },
       "prototype_target_sha256": "1020eb2e9e1a2d8107d7952667118ce9085f896ffe6794965b3b69e018bc328b"
+    },
+    {
+      "name": "EGSListAddToEnd",
+      "address": "0x800de644",
+      "size": 156,
+      "prototype": "0x800d829c",
+      "prototype_size": 232,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "6b0b21ff585c32e23bf3231f99001b950a420fff6b313c60d05f020679eb1bae",
+      "prototype_target_sha256": "4c907bf3a540f80e6e54538351caa759e6aedf4d0601a807125ad69db324815b",
+      "prototype_rodata": {
+        "address": "0x80013854",
+        "size": 12,
+        "target_sha256": "45d83e6df99470b25ff25b7a03ade336342647bca4a42b85fcd78f4baffc8539"
+      }
+    },
+    {
+      "name": "EGSListFlush",
+      "address": "0x800de784",
+      "size": 88,
+      "prototype": "0x800d83f4",
+      "prototype_size": 88,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "7f1cdd380173a462247e7931a5aec59d7cccc833da3e883d8026f3860eb27274",
+      "prototype_target_sha256": "d568babe3cd376679fedbc5a3ef8e90fff9ccc8d09a7ef51fb224f66900bb100"
+    },
+    {
+      "name": "EGSMathFIX_VectorGetXZComponent",
+      "address": "0x800da15c",
+      "prototype": "0x800d3d40",
+      "size": 100,
+      "prototype_size": 100,
+      "target_sha256": "8a95460b57f3a292f9839c9571f13480bc1fb55dc18ce90362fe95d516e2bf44",
+      "prototype_target_sha256": "ec6f3b5e1f1c1f224e4a2b533257fcd27b5376b5ae1fbb73613654d34ef90f56",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "EGSMathINT_VectorGetXZComponent",
+      "address": "0x800da108",
+      "prototype": "0x800d3cec",
+      "size": 84,
+      "prototype_size": 84,
+      "target_sha256": "4a33b73b99dc5c67c439e18b665f1c1fc7563fff4a149a45b3788494d189ab27",
+      "prototype_target_sha256": "225379c4d90f510b784ba47d6201500523b2188574b7a78899d8c2fedd13bf6a",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "EGSMathFIX_VectorGetXYComponent",
+      "address": "0x800da214",
+      "prototype": "0x800d3df8",
+      "size": 100,
+      "prototype_size": 100,
+      "target_sha256": "5c926449c02221aab1e883e9667a9568b971e37b63e91ee81c18de6abb253c09",
+      "prototype_target_sha256": "5df40b0a348e88bd9f8d34b39412bd6870e9becd25e3ac5e53cfffd1da0f4c8c",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "EGSMathFIX_VectorGetYZComponent",
+      "address": "0x800da2cc",
+      "prototype": "0x800d3eb0",
+      "size": 100,
+      "prototype_size": 100,
+      "target_sha256": "eaf8b50f421390f6786ddba3fc2842483f28c7a48b0f318e93960402333b1c29",
+      "prototype_target_sha256": "9662e217c3ef73db22efff2612b6f528a25d9b470d909f3dec161dd0b610908e",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "EGSMathINT_VectorGetXYComponent",
+      "address": "0x800da1c0",
+      "prototype": "0x800d3da4",
+      "size": 84,
+      "prototype_size": 84,
+      "target_sha256": "73fb5f36663f339083815df84525ed24dca9c0883cff39cb729c9b21b45379ff",
+      "prototype_target_sha256": "c6f5b3271c512dd909230d2bcd32f5afb54f1a5ab6960299fd856e851190da80",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "EGSMathINT_VectorGetYZComponent",
+      "address": "0x800da278",
+      "prototype": "0x800d3e5c",
+      "size": 84,
+      "prototype_size": 84,
+      "target_sha256": "5fbc26292663afa416c5f8df6ebe1d84592288dfa3d0e7954cf0d475288df93b",
+      "prototype_target_sha256": "02253e9fc9b9f779e51fc3390af01e89a1ecffa67ea72622a517470dd2750184",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "BulletTextureGet",
+      "address": "0x80039f84",
+      "size": 88,
+      "prototype": "0x8003a65c",
+      "prototype_size": 88,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "a8244352e35243cddf9577e0d3e3a10bfac8834152ce11c410a4cb081bd89964",
+      "prototype_target_sha256": "18cdb31f07eec6d34e40d841f019fdf7f1c4ddeda411b65d57c6c4b2a8a9de1b"
+    },
+    {
+      "name": "SpriteFootFxTextureGet",
+      "address": "0x8003a02c",
+      "size": 36,
+      "prototype": "0x8003a704",
+      "prototype_size": 36,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "bccabaa4fa10ce4e2f89d81aa93e44ece90c8aea2409bf47f0f1a930b1338fc0",
+      "prototype_target_sha256": "e977a9e56b450fe2f148420f7e8e14d5799d5e0470dd45ef834f09c2eb4c38c8"
+    },
+    {
+      "name": "SpriteInitTemporary",
+      "address": "0x8003a050",
+      "size": 64,
+      "prototype": "0x8003a728",
+      "prototype_size": 64,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "dc51b76bc2301523a0f13cc159190a5034849263edd547758538ff1d1286ea6e",
+      "prototype_target_sha256": "7a58e3f691b040380b9a60d4afc6a7e6070d085033901d8ecf4b6296dd4878d1"
+    },
+    {
+      "name": "SpriteDisposeTemporary",
+      "address": "0x8003a1a8",
+      "size": 256,
+      "prototype": "0x8003a880",
+      "prototype_size": 256,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "710c5a933d6e67e6fe9b10658a62f9d625bf6a298f42b3c70229936926d12233",
+      "prototype_target_sha256": "d73dbbe5df2b4fc37404327d0651179382729069d02bfad7efecce498d0394d5"
     }
   ],
   "external_functions": [
@@ -710,13 +843,6 @@
       "name": "ApplyTransposeMatrixLV",
       "address": "0x800EC68C",
       "prototype": "0x800E62DC",
-      "status": "unverified math dependency",
-      "identity_evidence": "prototype MAP name and independently reviewed paired call sites"
-    },
-    {
-      "name": "EGSMathFIX_VectorGetXZComponent",
-      "address": "0x800DA15C",
-      "prototype": "0x800D3D40",
       "status": "unverified math dependency",
       "identity_evidence": "prototype MAP name and independently reviewed paired call sites"
     },
@@ -820,6 +946,31 @@
       "prototype": "0x800D7854",
       "argument_count": 4,
       "identity_evidence": "Prototype assertion argument setup inside EGSListAdd; retail counterpart is established separately."
+    },
+    {
+      "name": "sf_list_remove",
+      "address": "0x800DE6E0",
+      "prototype": "0x800D8384",
+      "argument_count": 2,
+      "status": "unverified observed caller contract"
+    },
+    {
+      "name": "EGSMathFIXMul",
+      "address": "0x800c6d4c",
+      "prototype": "0x800c1e10",
+      "status": "External original SDK binding for exact wrapper slots; scalar behavior candidates are separate and NONMATCHING"
+    },
+    {
+      "name": "SquareRoot0",
+      "address": "0x800ea904",
+      "prototype": "0x800e4554",
+      "status": "External original SDK binding for exact wrapper slots; scalar behavior candidates are separate and NONMATCHING"
+    },
+    {
+      "name": "SquareRoot12",
+      "address": "0x800eac44",
+      "prototype": "0x800e4894",
+      "status": "External original SDK binding for exact wrapper slots; scalar behavior candidates are separate and NONMATCHING"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -952,7 +1103,9 @@
       "address": "0x8011B260",
       "size": 168,
       "prototype": "0x801173E8",
-      "identity_evidence": "reviewed paired original accesses/calls; authored binding name and partial view; full original declarations unavailable"
+      "identity_evidence": "reviewed paired original accesses/calls; authored binding name and partial view; full original declarations unavailable",
+      "host_view_size": 172,
+      "extent": "Logicalcapacity42. Matching declaration remains42; host minimal43-word view exposes unknown boundaryword42. Original total extent unknown; no guessed sentinel."
     },
     {
       "name": "sf_multi_origin",
@@ -967,6 +1120,27 @@
       "prototype": "0x8010FF38",
       "size": 8,
       "identity_evidence": "Paired global loads/stores; 8-byte authored state view, not a full original declaration."
+    },
+    {
+      "name": "sf_bullet_texture_ids",
+      "address": "0x8010C27C",
+      "prototype": "0x80105E44",
+      "size": 104,
+      "extent": "Observed26 lookup words; actual content externally supplied"
+    },
+    {
+      "name": "sf_bullet_textures",
+      "address": "0x8011A9C8",
+      "prototype": "0x80116B50",
+      "size": 44,
+      "extent": "Authored one-record base view only; no dereference or actual asset extent proven"
+    },
+    {
+      "name": "sf_footfx_textures",
+      "address": "0x8011AAD0",
+      "prototype": "0x80116C58",
+      "size": 44,
+      "extent": "Authored one-record base view only; no dereference or actual asset extent proven"
     }
   ]
 }

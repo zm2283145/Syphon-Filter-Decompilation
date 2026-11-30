@@ -332,22 +332,7 @@ uint32 sub_80086208(uint32 a1, uint32 a2, uint32 a3)
     return sf_draft_guest_address(result);
 }
 
-uint32 sub_80039F84(uint32 a1)
-{
-    FUNCTION_MARKER(0x80039F84u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
 
-    int v1;
-
-    if (a1 >= 0x1A)
-        v1 = 2;
-    else
-        v1 = SF_DRAFT_PTR(uint32, 0x8010C27Cu)[a1];
-    if (v1)
-        return 0x8011A9C8u + 44u * v1;
-    else
-        return 0;
-}
 
 sint32 sub_80073B28(sint32 a1, uint32 a2)
 {
@@ -582,28 +567,7 @@ uint32 sf_a_prim(uint32 a1, uint32 a2)
 
 /* sf_EGSTextureGetSpriteXY moved to s/egstex.c. */
 
-uint32 sub_8003A050(void)
-{
-    FUNCTION_MARKER(0x8003A050u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
 
-    int v0;
-    int *v1;
-    int v2;
-    sint32 result;
-
-    v0 = 0;
-    v1 = &(*SF_DRAFT_PTR(uint32, 0x8011B260u));
-    v2 = 0;
-    do
-    {
-        SF_DRAFT_PTR(uint32, 0x8011AB50u)[v2] = 0;
-        *v1++ = -1;
-        result = ++v0 < 42;
-        v2 += 11;
-    } while (v0 < 42);
-    return result;
-}
 
 sint32 sf_EGSDisplayFlashlightInit(uint32 a1)
 {

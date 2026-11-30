@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "90da00356c890983c0a6fe6e26b3c5029e117d8a47288139ee73b758787e41f2",
+  "source_digest": "6eef5accdf366767e4fc4c827c0a6095eb25800cbee5b20289c3dce2a31b9408",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -1056,6 +1056,156 @@
       "target_size": 100,
       "compiled_size": 100,
       "compiled_sha256": "0011284ef7ce195fc5843ce31e4d0986bd4a52500f98bffa48f1a94d5b0b9353",
+      "exact": true
+    },
+    {
+      "name": "EGSListAddToEnd",
+      "source_path": "src/recovered/list.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800de644",
+      "target_size": 156,
+      "compiled_size": 156,
+      "compiled_sha256": "6b0b21ff585c32e23bf3231f99001b950a420fff6b313c60d05f020679eb1bae",
+      "exact": true
+    },
+    {
+      "name": "EGSListFlush",
+      "source_path": "src/recovered/list.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800de784",
+      "target_size": 88,
+      "compiled_size": 88,
+      "compiled_sha256": "7f1cdd380173a462247e7931a5aec59d7cccc833da3e883d8026f3860eb27274",
+      "exact": true
+    },
+    {
+      "name": "EGSMathFIX_VectorGetXZComponent",
+      "source_path": "src/recovered/vector_components.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800da15c",
+      "target_size": 100,
+      "compiled_size": 100,
+      "compiled_sha256": "8a95460b57f3a292f9839c9571f13480bc1fb55dc18ce90362fe95d516e2bf44",
+      "exact": true
+    },
+    {
+      "name": "EGSMathINT_VectorGetXZComponent",
+      "source_path": "src/recovered/vector_components.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800da108",
+      "target_size": 84,
+      "compiled_size": 84,
+      "compiled_sha256": "4a33b73b99dc5c67c439e18b665f1c1fc7563fff4a149a45b3788494d189ab27",
+      "exact": true
+    },
+    {
+      "name": "EGSMathFIX_VectorGetXYComponent",
+      "source_path": "src/recovered/vector_components.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800da214",
+      "target_size": 100,
+      "compiled_size": 100,
+      "compiled_sha256": "5c926449c02221aab1e883e9667a9568b971e37b63e91ee81c18de6abb253c09",
+      "exact": true
+    },
+    {
+      "name": "EGSMathFIX_VectorGetYZComponent",
+      "source_path": "src/recovered/vector_components.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800da2cc",
+      "target_size": 100,
+      "compiled_size": 100,
+      "compiled_sha256": "eaf8b50f421390f6786ddba3fc2842483f28c7a48b0f318e93960402333b1c29",
+      "exact": true
+    },
+    {
+      "name": "EGSMathINT_VectorGetXYComponent",
+      "source_path": "src/recovered/vector_components.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800da1c0",
+      "target_size": 84,
+      "compiled_size": 84,
+      "compiled_sha256": "73fb5f36663f339083815df84525ed24dca9c0883cff39cb729c9b21b45379ff",
+      "exact": true
+    },
+    {
+      "name": "EGSMathINT_VectorGetYZComponent",
+      "source_path": "src/recovered/vector_components.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800da278",
+      "target_size": 84,
+      "compiled_size": 84,
+      "compiled_sha256": "5fbc26292663afa416c5f8df6ebe1d84592288dfa3d0e7954cf0d475288df93b",
+      "exact": true
+    },
+    {
+      "name": "BulletTextureGet",
+      "source_path": "src/recovered/sprite_helpers.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80039f84",
+      "target_size": 88,
+      "compiled_size": 88,
+      "compiled_sha256": "a8244352e35243cddf9577e0d3e3a10bfac8834152ce11c410a4cb081bd89964",
+      "exact": true
+    },
+    {
+      "name": "SpriteFootFxTextureGet",
+      "source_path": "src/recovered/sprite_helpers.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x8003a02c",
+      "target_size": 36,
+      "compiled_size": 36,
+      "compiled_sha256": "bccabaa4fa10ce4e2f89d81aa93e44ece90c8aea2409bf47f0f1a930b1338fc0",
+      "exact": true
+    },
+    {
+      "name": "SpriteInitTemporary",
+      "source_path": "src/recovered/sprite_helpers.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x8003a050",
+      "target_size": 64,
+      "compiled_size": 64,
+      "compiled_sha256": "dc51b76bc2301523a0f13cc159190a5034849263edd547758538ff1d1286ea6e",
+      "exact": true
+    },
+    {
+      "name": "SpriteDisposeTemporary",
+      "source_path": "src/recovered/sprite_helpers.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x8003a1a8",
+      "target_size": 256,
+      "compiled_size": 256,
+      "compiled_sha256": "710c5a933d6e67e6fe9b10658a62f9d625bf6a298f42b3c70229936926d12233",
       "exact": true
     }
   ]

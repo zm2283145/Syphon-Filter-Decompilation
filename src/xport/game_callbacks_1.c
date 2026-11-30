@@ -111,10 +111,7 @@ sint32 sub_800399AC(sint32 a1, sint32 a2);
 sint32 sf_SpriteSuperSetXY(uint32 a1, sint32 a2, sint32 a3, sint16 a4);
 uint32 sub_80039CF4(sint32 a1);
 sint32 sf_SetupMultiTextures(sint32 a1, sint32 a2, uint32 a3);
-uint32 sub_80039F84(uint32 a1);
 BOOL sf_SpriteCreateFootFx(sint32 a1);
-uint32 sub_8003A050(void);
-uint32 sub_8003A1A8(uint32 block);
 sint32 sf_LOSGetGobjLOSTestPoint(sint32 a1, uint32 a2);
 sint32 sub_8003A3C8(sint32 a1);
 sint32 sf_LOSPointAlongDirection(sint32 a1);
@@ -659,14 +656,15 @@ sint32 sf_callbacks_page_1(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80039F84u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_80039F84((uint32)args[0]);
+        *result = (uint32)sf_BulletTextureGet((uint32)args[0]);
         return 1;
     case 0x80039FDCu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
         *result = (uint32)sf_SpriteCreateFootFx((sint32)args[0]);
         return 1;
     case 0x8003A050u:
-        *result = (uint32)sub_8003A050();
+        sf_SpriteInitTemporary();
+        *result = 0u;
         return 1;
     case 0x8003A090u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
@@ -674,7 +672,7 @@ sint32 sf_callbacks_page_1(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x8003A1A8u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_8003A1A8((uint32)args[0]);
+        *result = (uint32)sf_SpriteDisposeTemporary((uint32)args[0]);
         return 1;
     case 0x8003A2A8u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);

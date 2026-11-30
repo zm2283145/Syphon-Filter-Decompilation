@@ -1,0 +1,233 @@
+{
+  "status": "Twelve exact retail C routines and their12 exact prototype counterparts; two additional portable numerical candidates have scoped host-only behavior tests and remain NONMATCHING.",
+  "functions": [
+    {
+      "name": "EGSListAddToEnd",
+      "retail": "0x800de644",
+      "prototype": "0x800d829c",
+      "size": 156,
+      "prototype_size": 232,
+      "returns_value": true,
+      "argument_count": 3,
+      "test_kind": "list_followups",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "retail_exact_sha256": "6b0b21ff585c32e23bf3231f99001b950a420fff6b313c60d05f020679eb1bae",
+      "prototype_exact_sha256": "4c907bf3a540f80e6e54538351caa759e6aedf4d0601a807125ad69db324815b"
+    },
+    {
+      "name": "EGSListFlush",
+      "retail": "0x800de784",
+      "prototype": "0x800d83f4",
+      "size": 88,
+      "prototype_size": 88,
+      "returns_value": false,
+      "argument_count": 1,
+      "test_kind": "list_followups",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "retail_exact_sha256": "7f1cdd380173a462247e7931a5aec59d7cccc833da3e883d8026f3860eb27274",
+      "prototype_exact_sha256": "d568babe3cd376679fedbc5a3ef8e90fff9ccc8d09a7ef51fb224f66900bb100"
+    },
+    {
+      "name": "EGSMathFIX_VectorGetXZComponent",
+      "retail": "0x800da15c",
+      "prototype": "0x800d3d40",
+      "size": 100,
+      "returns_value": true,
+      "argument_count": 2,
+      "test_kind": "vector_components",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "retail_exact_sha256": "8a95460b57f3a292f9839c9571f13480bc1fb55dc18ce90362fe95d516e2bf44",
+      "prototype_exact_sha256": "ec6f3b5e1f1c1f224e4a2b533257fcd27b5376b5ae1fbb73613654d34ef90f56"
+    },
+    {
+      "name": "EGSMathINT_VectorGetXZComponent",
+      "retail": "0x800da108",
+      "prototype": "0x800d3cec",
+      "size": 84,
+      "returns_value": true,
+      "argument_count": 2,
+      "test_kind": "vector_components",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "retail_exact_sha256": "4a33b73b99dc5c67c439e18b665f1c1fc7563fff4a149a45b3788494d189ab27",
+      "prototype_exact_sha256": "225379c4d90f510b784ba47d6201500523b2188574b7a78899d8c2fedd13bf6a"
+    },
+    {
+      "name": "EGSMathFIX_VectorGetXYComponent",
+      "retail": "0x800da214",
+      "prototype": "0x800d3df8",
+      "size": 100,
+      "returns_value": true,
+      "argument_count": 2,
+      "test_kind": "vector_components",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "retail_exact_sha256": "5c926449c02221aab1e883e9667a9568b971e37b63e91ee81c18de6abb253c09",
+      "prototype_exact_sha256": "5df40b0a348e88bd9f8d34b39412bd6870e9becd25e3ac5e53cfffd1da0f4c8c"
+    },
+    {
+      "name": "EGSMathFIX_VectorGetYZComponent",
+      "retail": "0x800da2cc",
+      "prototype": "0x800d3eb0",
+      "size": 100,
+      "returns_value": true,
+      "argument_count": 2,
+      "test_kind": "vector_components",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "retail_exact_sha256": "eaf8b50f421390f6786ddba3fc2842483f28c7a48b0f318e93960402333b1c29",
+      "prototype_exact_sha256": "9662e217c3ef73db22efff2612b6f528a25d9b470d909f3dec161dd0b610908e"
+    },
+    {
+      "name": "EGSMathINT_VectorGetXYComponent",
+      "retail": "0x800da1c0",
+      "prototype": "0x800d3da4",
+      "size": 84,
+      "returns_value": true,
+      "argument_count": 2,
+      "test_kind": "vector_components",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "retail_exact_sha256": "73fb5f36663f339083815df84525ed24dca9c0883cff39cb729c9b21b45379ff",
+      "prototype_exact_sha256": "c6f5b3271c512dd909230d2bcd32f5afb54f1a5ab6960299fd856e851190da80"
+    },
+    {
+      "name": "EGSMathINT_VectorGetYZComponent",
+      "retail": "0x800da278",
+      "prototype": "0x800d3e5c",
+      "size": 84,
+      "returns_value": true,
+      "argument_count": 2,
+      "test_kind": "vector_components",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "retail_exact_sha256": "5fbc26292663afa416c5f8df6ebe1d84592288dfa3d0e7954cf0d475288df93b",
+      "prototype_exact_sha256": "02253e9fc9b9f779e51fc3390af01e89a1ecffa67ea72622a517470dd2750184"
+    },
+    {
+      "name": "BulletTextureGet",
+      "retail": "0x80039f84",
+      "prototype": "0x8003a65c",
+      "size": 88,
+      "prototype_size": 88,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "sprite_followups",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "retail_exact_sha256": "a8244352e35243cddf9577e0d3e3a10bfac8834152ce11c410a4cb081bd89964",
+      "prototype_exact_sha256": "18cdb31f07eec6d34e40d841f019fdf7f1c4ddeda411b65d57c6c4b2a8a9de1b"
+    },
+    {
+      "name": "SpriteFootFxTextureGet",
+      "retail": "0x8003a02c",
+      "prototype": "0x8003a704",
+      "size": 36,
+      "prototype_size": 36,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "sprite_followups",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "retail_exact_sha256": "bccabaa4fa10ce4e2f89d81aa93e44ece90c8aea2409bf47f0f1a930b1338fc0",
+      "prototype_exact_sha256": "e977a9e56b450fe2f148420f7e8e14d5799d5e0470dd45ef834f09c2eb4c38c8"
+    },
+    {
+      "name": "SpriteInitTemporary",
+      "retail": "0x8003a050",
+      "prototype": "0x8003a728",
+      "size": 64,
+      "prototype_size": 64,
+      "returns_value": false,
+      "argument_count": 0,
+      "test_kind": "sprite_followups",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "retail_exact_sha256": "dc51b76bc2301523a0f13cc159190a5034849263edd547758538ff1d1286ea6e",
+      "prototype_exact_sha256": "7a58e3f691b040380b9a60d4afc6a7e6070d085033901d8ecf4b6296dd4878d1"
+    },
+    {
+      "name": "SpriteDisposeTemporary",
+      "retail": "0x8003a1a8",
+      "prototype": "0x8003a880",
+      "size": 256,
+      "prototype_size": 256,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "sprite_followups",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "retail_exact_sha256": "710c5a933d6e67e6fe9b10658a62f9d625bf6a298f42b3c70229936926d12233",
+      "prototype_exact_sha256": "d73dbbe5df2b4fc37404327d0651179382729069d02bfad7efecce498d0394d5"
+    }
+  ],
+  "added_matched_code_bytes": 1240,
+  "cumulative_matched_code_bytes": 12192,
+  "cumulative_exact_routines": 95,
+  "behavior_candidates": {
+    "manifest": "config/behavior_recovered_functions.json",
+    "count": 2,
+    "added_exact_bytes": 0,
+    "production_guest_enabled": false,
+    "limitations": [
+      "full observable persistent HI/LO or GTE state semantics",
+      "real port GTE backend effects",
+      "hardware cache/pipeline/cycle timing",
+      "COP0 exception service and EPC/BD handling",
+      "whole-game compatibility"
+    ]
+  },
+  "source_attribution": "AddToEnd directly references s/egsmisc.c:91 in prototype; retail placement transfers a verified counterpart. Flush, six math wrappers and four sprite helpers have unknown original file ownership.35 original relative paths remain known.",
+  "names": "Function names retain MAP identities after full counterpart verification. Types, fields, variable names and descriptive module groups are authored, not original declarations.",
+  "abi": {
+    "list_add_to_end": "Three words: head address, optional after-node and data word; returns head reloaded after count16 increment.",
+    "list_flush": "Void; captures next before unverified Remove contract, then clears head; dispatch0 without inventing ambient v0.",
+    "math_wrappers": "Two pointer words, one scalar output write and integer0 return; selected axis and callback reload sequencing preserved.",
+    "sprite_init": "Void and dispatch0;42 interleaved record-link/length stores.",
+    "sprite_dispose": "Status0/2/3; logical capacity42, unknown boundaryword42 read, bounded host view43words. Malformed further accesses remain guest/original-model evidence only.",
+    "numeric_failures": "Typed independent numeric overflow/view failure boundary; only explicit numeric_traps profile catches it. Normal host fails fast independently of scalar BREAK6/abort."
+  },
+  "globals": {
+    "sprite_length_logical_capacity": 42,
+    "sprite_length_matching_view_bytes": 168,
+    "sprite_length_host_view_bytes": 172,
+    "original_length_total_extent": "Unknown; extra word exposes an observed boundary read without guessing its value.",
+    "data_policy": "External lookup/base/table views contain no original payloads. Positive sqrt samples are independently generated/checked; negative prefix remains locally hash-checked external input."
+  },
+  "behavior_comparisons": {
+    "exact_math_contracts": 73728,
+    "list_followups": 18432,
+    "sprite_followups": 18432,
+    "direct_numeric_candidates": 98703,
+    "host_real_numeric_chains": 27648,
+    "added_original_comparisons": 236943,
+    "cumulative_original_comparisons": 1059261,
+    "excluded_retained_angle_regressions": 18432,
+    "count_scope": "Counts original-vs-C cases across build and implementation routes once. Repeated hosts/reruns, independent arithmetic/ISA fixtures, bounded original/model-only malformed cases and retained old angle tests are excluded. Numerical candidate cases verify scoped return/trap/data reads, not exact code or persistent GTE/backend state."
+  },
+  "validation": {
+    "fresh_retail_ps1_slots": 95,
+    "new_shared_header_prototype_slots": 12,
+    "windows_focused_math": 179,
+    "windows_sprite_list_tools": 118,
+    "linux_combined_new_and_retained": 286,
+    "cache_audit": "Root default/vector-contract warm builds reused identical path/hash/mtime with compile/link hard-rejected on both hosts. Trap-only source stays outside normal keys.",
+    "full_host_suites": "See final commit validation; full suites and final ROM-free report gate run after source integration."
+  },
+  "profiles": {
+    "default": "Real recovered magnitude and native/host-only scalar candidates; explicit SDK SquareRoot0/ratan2 boundaries remain.",
+    "magnitude_contract": "Old angle tests keep arbitrary-output XZ stub; other wrappers/numeric candidates remain real.",
+    "vector_contract": "One unified numeric contract provider; real FIXMul/SquareRoot12 candidates omitted.",
+    "numeric_traps": "Distinct typed numeric catcher only; scalar catcher remains independently selected.",
+    "production": "Six real guest wrappers use existing FIXMul and typed SquareRoot0/rawSquareRoot12 SDK adapters; raw GTE routes/callbacks preserved. No candidate-only software numerical replacement in project."
+  }
+}

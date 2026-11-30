@@ -720,10 +720,10 @@ uint32 sub_80024284(sint16 identity)
     }
     if (r_u32(SF_DRAFT_GP + 3480u) != 2u)
         return 2u;
-    block = sub_8003A02C(0);
+    block = sf_SpriteFootFxTextureGet(0);
     model = r_u32(r_u32(r_u32(entity + 8u) + 24u) + 28u);
     sf_EGSDisplayRegisterFootprint((sint32)model, block, (sint32)sf_draft_guest_address(vector));
-    block = sub_8003A02C(1);
+    block = sf_SpriteFootFxTextureGet(1);
     model = r_u32(r_u32(r_u32(entity + 8u) + 24u) + 4u);
     return (uint32)sf_EGSDisplayRegisterFootprint((sint32)model, block, (sint32)sf_draft_guest_address(vector));
 }
@@ -1119,7 +1119,7 @@ uint32 sub_80030684(void)
         mode = (sint32)r_u32(SF_DRAFT_GP + 2544u);
         identity = (sint32)r_u32(SF_ADDR_gPlayerOffset);
         w_u16(r_u32(root + 20u) + 96u, (uint16)mode);
-        value = sub_80039F84((uint32)mode);
+        value = sf_BulletTextureGet((uint32)mode);
         if (value)
             sf_EGSDisplayRegisterDamage((sint32)0x80119550u, (sint32)0x80119560u,
                 (sint32)sf_draft_guest_address(delta), value, 0);
@@ -1226,11 +1226,7 @@ sint32 sub_800354E8(void)
     abort();
 }
 
-uint32 sub_8003A02C(sint32 a1)
-{
-    fprintf(stderr, "Untranslated native boundary sub_8003A02C (SCUS_942.40)\n");
-    abort();
-}
+
 
 sint32 sf_InterfacePlaceQuad(uint32 a1, sint32 a2, sint16 a3, sint32 a4)
 {

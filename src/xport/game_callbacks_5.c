@@ -61,7 +61,6 @@ sint32 sf_EGSMath_VectorModulus(uint32 a1, uint32 a2);
 sint32 sub_800D9738(uint32 a1, uint32 a2);
 sint32 sf_EGSMathINT_VectorScaleToLength(uint32 a1, sint32 a2, uint32 a3);
 sint32 sf_EGSMath_VectorApplyReverseMatrix(sint32 a1, sint32 a2, uint32 a3);
-sint32 sf_EGSMathFIX_VectorGetXZComponent(uint32 a1, uint32 a2);
 sint32 sf_EGSMath_MatrixInvert(uint32 a1, uint32 a2);
 BOOL sf_EGSMathINT_Solve2LinearEquationsIn2Unknowns(uint32 a1, uint32 a2);
 sint32 sf_EGSMathINT_ValueGetScaleForMultiplication(sint32 value, uint32 output);
@@ -103,7 +102,6 @@ void sf_EGSMemFree(sint32 a1);
 void sub_800DE4EC(sint32 a1);
 sint32 sub_800DE4F8(void);
 uint32 sub_800DE504(void);
-sint32 sub_800DE644(uint32 a1, sint32 i, sint32 a3);
 uint32 sub_800DE6E0(uint32 head, uint32 node);
 uint32 sf_EGSCollideGetUntransformedBox(uint32 object, uint32 output);
 sint32 sub_800DE958(uint32 bounds, uint32 matrix, uint32 output);
@@ -648,7 +646,7 @@ sint32 sf_callbacks_page_5(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800DE644u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        *result = (uint32)sub_800DE644((uint32)args[0], (sint32)args[1], (sint32)args[2]);
+        *result = (uint32)sf_EGSListAddToEnd((uint32)args[0], (sint32)args[1], (sint32)args[2]);
         return 1;
     case 0x800DE6E0u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);

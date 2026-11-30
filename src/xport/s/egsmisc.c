@@ -55,3 +55,49 @@ uint32 sf_EGSListAdd(uint32 head,uint32 data)
 #undef SF_LIST_RAM_ADDR
     return old;
 }
+
+/* Direct prototype egsmisc.c:91; retail placement is a counterpart transfer. */
+uint32 sf_EGSListAddToEnd(uint32 head,uint32 after,uint32 data)
+{
+    FUNCTION_MARKER(0x800DE644u,"SCUS_942.40");
+#define SF_END_RAM(a) ((uint32)(a)<0x00200000u ? ((uint32)(a)|0x80000000u) : (uint32)(a))
+#define SF_END_WORD(a) (*SF_DRAFT_PTR(uint32,SF_END_RAM(a)))
+#define SF_END_HALF(a) (*SF_DRAFT_PTR(uint16,SF_END_RAM(a)))
+#ifdef SF_PROTOTYPE_19981111
+    const uint32 state=0x8010FF38u;
+#else
+    const uint32 state=0x801165F8u;
+#endif
+    uint32 node=SF_END_WORD(state),next,old;
+#ifdef SF_PROTOTYPE_19981111
+    if (node==0)
+        sf_list_add_assert_guest(1,0,0x80013854u,91);
+#else
+    if (node==0)
+        return 0;
+#endif
+    next=SF_END_WORD(node+8u);
+    SF_END_WORD(state)=next;
+    SF_END_WORD(next+4u)=0;
+    SF_END_WORD(node)=data;
+    SF_END_WORD(node+8u)=0;
+    SF_END_WORD(node+4u)=0;
+    old=SF_END_WORD(head);
+    if (old==0) {
+        SF_END_WORD(head)=node;
+    } else {
+        if (after==0) {
+            after=old;
+            while (SF_END_WORD(after+8u)!=0)
+                after=SF_END_WORD(after+8u);
+        }
+        SF_END_WORD(after+8u)=node;
+        SF_END_WORD(node+4u)=after;
+    }
+    SF_END_HALF(state+4u)=(uint16)(SF_END_HALF(state+4u)+1u);
+    old=SF_END_WORD(head);
+#undef SF_END_HALF
+#undef SF_END_WORD
+#undef SF_END_RAM
+    return old;
+}

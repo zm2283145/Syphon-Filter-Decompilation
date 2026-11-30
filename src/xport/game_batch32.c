@@ -393,7 +393,7 @@ sint32 sf_DamageShowObjectBulletHole(sint16 a1, sint32 a2, sint32 a3)
     result = *SF_DRAFT_PTR(_BYTE, (v3 + 32)) & 0x80;
     if ((*SF_DRAFT_PTR(_BYTE, (v3 + 32)) & 0x80) != 0)
     {
-        v7 = SF_DRAFT_PTR(int, sub_80039F84((*SF_DRAFT_PTR(__int16, (*SF_DRAFT_PTR(_DWORD, (v3 + 24)) + 2)))));
+        v7 = SF_DRAFT_PTR(int, sf_BulletTextureGet((*SF_DRAFT_PTR(__int16, (*SF_DRAFT_PTR(_DWORD, (v3 + 24)) + 2)))));
         result = 2;
         if (v7)
         {

@@ -195,4 +195,53 @@ SF_TEST_EXPORT uintptr_t sf_test_list_state_address(void);
 SF_TEST_EXPORT uint32_t sf_test_list_assert_errors(void);
 SF_TEST_EXPORT void sf_test_list_set_assert_hook(SfListAssertHook hook);
 
+SF_TEST_EXPORT uint32 sf_EGSListAddToEnd(uint32 head,uint32 after,uint32 data);
+SF_TEST_EXPORT void sf_EGSListFlush(uint32 head);
+void sf_list_remove_guest(uint32 head,uint32 node);
+typedef void (*SfListRemoveHook)(uintptr_t,uint32_t);
+SF_TEST_EXPORT void sf_test_list_set_remove_hook(SfListRemoveHook hook);
+SF_TEST_EXPORT uint32_t sf_test_list_remove_errors(void);
+
+SF_TEST_EXPORT sint32 sf_EGSMathINT_VectorGetXZComponent(uint32 input,uint32 output);
+SF_TEST_EXPORT sint32 sf_EGSMathFIX_VectorGetXYComponent(uint32 input,uint32 output);
+SF_TEST_EXPORT sint32 sf_EGSMathFIX_VectorGetYZComponent(uint32 input,uint32 output);
+SF_TEST_EXPORT sint32 sf_EGSMathINT_VectorGetXYComponent(uint32 input,uint32 output);
+SF_TEST_EXPORT sint32 sf_EGSMathINT_VectorGetYZComponent(uint32 input,uint32 output);
+SF_TEST_EXPORT sint32 sf_SquareRoot0(sint32 value);
+SF_TEST_EXPORT sint32 sf_SquareRoot12(sint32 value);
+typedef signed long long SfGuestNumericInt64;
+typedef unsigned long long SfGuestNumericUInt64;
+SF_TEST_EXPORT sint32 sf_EGSMathFIXMul(sint32 first,sint32 second);
+sint16 sf_numeric_guest_square_root12_view(sint32 index);
+SF_TEST_EXPORT uint32 sf_numeric_bind_square_root12_view(const void *data,sint32 first,uint32 count);
+SF_TEST_EXPORT void sf_numeric_unbind_square_root12_view(void);
+SF_TEST_EXPORT void sf_test_numeric_bind_view(const void *data,sint32 first,uint32 count);
+SF_TEST_EXPORT void sf_test_numeric_reset_trace(void);
+SF_TEST_EXPORT uint32 sf_test_numeric_lookup_count(void);
+SF_TEST_EXPORT sint32 sf_test_numeric_lookup_index(void);
+SF_TEST_EXPORT uint32 sf_test_numeric_invoke(uint32 which,uint32 implementation,sint32 first,sint32 second,uint32 *result);
+SF_TEST_EXPORT uint32 sf_test_combined_vector_invoke(uint32 which,uint32 implementation,uint32 input,uint32 output,uint32 *result);
+SF_TEST_EXPORT void sf_test_vector_math_configure(uint32 which,uint32 input,uint32 output,uint32 first,uint32 second,uint32 root0,uint32 root12,uint32 seed,uint32 flags);
+SF_TEST_EXPORT uint32 sf_test_vector_math_event_count(void);
+SF_TEST_EXPORT uint32 sf_test_vector_math_event(uint32 index,uint32 field);
+SF_TEST_EXPORT void sf_test_xz_configure(uint32 input,uint32 output,uint32 first,uint32 second,uint32 root,uint32 seed,uint32 flags);
+SF_TEST_EXPORT uint32 sf_test_xz_event_count(void);
+SF_TEST_EXPORT uint32 sf_test_xz_event(uint32 index,uint32 field);
+#if defined(_MSC_VER)
+__declspec(noreturn) void sf_numeric_arithmetic_overflow(void);
+__declspec(noreturn) void sf_numeric_view_unavailable(void);
+#elif defined(__GNUC__)
+void sf_numeric_arithmetic_overflow(void) __attribute__((noreturn));
+void sf_numeric_view_unavailable(void) __attribute__((noreturn));
+#else
+_Noreturn void sf_numeric_arithmetic_overflow(void);
+_Noreturn void sf_numeric_view_unavailable(void);
+#endif
+
+SF_TEST_EXPORT uint32 sf_BulletTextureGet(uint32 type);
+SF_TEST_EXPORT uint32 sf_SpriteFootFxTextureGet(uint32 index);
+SF_TEST_EXPORT void sf_SpriteInitTemporary(void);
+SF_TEST_EXPORT sint32 sf_SpriteDisposeTemporary(uint32 sprite);
+SF_TEST_EXPORT uintptr_t sf_test_sprite_followup_global(uint32 index);
+
 #endif

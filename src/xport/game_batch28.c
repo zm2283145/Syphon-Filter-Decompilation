@@ -102,7 +102,7 @@ uint32 sub_800823B0(sint32 a1, sint32 a2, sint32 a3, uint32 a4, sint32 a9, sint3
         sf_EGSDebugAssert(1, 0, 0x8001236Cu, 108);
     {
         uint32 head = r_u32(SF_ADDR_gSystemState) != 0u ? SF_ADDR_gStreamReqListPause : SF_ADDR_gStreamReqListRun;
-        sub_800DE644(head, predecessor, request);
+        sf_EGSListAddToEnd(head, predecessor, request);
     }
     if (r_u8(request + 12u) != 0u)
         sub_8008294C(0);

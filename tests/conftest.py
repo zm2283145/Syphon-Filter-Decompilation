@@ -47,8 +47,8 @@ def orientation_contract_native():
 
 
 @pytest.fixture(scope='session')
-def angle_contract_native(native):
-    return native
+def angle_contract_native():
+    return ctypes.CDLL(str(build(stub_magnitude=True)))
 
 
 @pytest.fixture(scope='session')
@@ -178,3 +178,16 @@ def frame_copy_contract_native():
 @pytest.fixture(scope="session")
 def prototype_frame_copy_contract_native():
     return ctypes.CDLL(str(build(prototype=True, stub_frame_copy=True)))
+
+@pytest.fixture(scope='session')
+def numeric_native():return ctypes.CDLL(str(build(numeric_traps=True)))
+@pytest.fixture(scope='session')
+def vector_math_contract_native():return ctypes.CDLL(str(build(numeric_contract=True)))
+@pytest.fixture(scope='session')
+def xz_contract_native(vector_math_contract_native):return vector_math_contract_native
+@pytest.fixture(scope='session')
+def numeric_mips():
+    import mips_leaf
+    return mips_leaf
+@pytest.fixture(scope='session')
+def vector_math_mips(numeric_mips):return numeric_mips

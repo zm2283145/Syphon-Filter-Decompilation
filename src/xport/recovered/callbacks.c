@@ -359,6 +359,64 @@ case 0x800D92F0u:
         if (argc<2u || args==NULL) return -2;
         *result=sf_EGSListAdd(args[0],args[1]);
         return 1;
+    case 0x800DE644u:
+        if (argc<3u || args==NULL) return -3;
+        *result=sf_EGSListAddToEnd(args[0],args[1],args[2]);
+        return 1;
+    case 0x800DE784u:
+        if (argc<1u || args==NULL) return -1;
+        sf_EGSListFlush(args[0]);
+        *result=0;
+        return 1;
+    case 0x800DA15Cu:
+        if(argc<2u || args==NULL)return -2;
+        *result=(uint32)sf_EGSMathFIX_VectorGetXZComponent(args[0],args[1]);
+        return 1;
+    case 0x800DA108u:
+        if(argc<2u || args==NULL)return -2;
+        *result=(uint32)sf_EGSMathINT_VectorGetXZComponent(args[0],args[1]);
+        return 1;
+    case 0x800DA214u:
+        if(argc<2u || args==NULL)return -2;
+        *result=(uint32)sf_EGSMathFIX_VectorGetXYComponent(args[0],args[1]);
+        return 1;
+    case 0x800DA2CCu:
+        if(argc<2u || args==NULL)return -2;
+        *result=(uint32)sf_EGSMathFIX_VectorGetYZComponent(args[0],args[1]);
+        return 1;
+    case 0x800DA1C0u:
+        if(argc<2u || args==NULL)return -2;
+        *result=(uint32)sf_EGSMathINT_VectorGetXYComponent(args[0],args[1]);
+        return 1;
+    case 0x800DA278u:
+        if(argc<2u || args==NULL)return -2;
+        *result=(uint32)sf_EGSMathINT_VectorGetYZComponent(args[0],args[1]);
+        return 1;
+#ifdef SF_HOST_TEST
+    /* Scoped scalar behavior candidates; production keeps legacy SDK routes. */
+    case 0x800C6D4Cu:
+        if(argc<2u || args==NULL)return -2;
+        *result=(uint32)sf_EGSMathFIXMul((sint32)args[0],(sint32)args[1]);return 1;
+    case 0x800EAC44u:
+        if(argc<1u || args==NULL)return -1;
+        *result=(uint32)sf_SquareRoot12((sint32)args[0]);return 1;
+#endif
+    case 0x80039F84u:
+        if (argc<1u || args==NULL) return -1;
+        *result=sf_BulletTextureGet(args[0]);
+        return 1;
+    case 0x8003A02Cu:
+        if (argc<1u || args==NULL) return -1;
+        *result=sf_SpriteFootFxTextureGet(args[0]);
+        return 1;
+    case 0x8003A050u:
+        sf_SpriteInitTemporary();
+        *result=0;
+        return 1;
+    case 0x8003A1A8u:
+        if (argc<1u || args==NULL) return -1;
+        *result=(uint32)sf_SpriteDisposeTemporary(args[0]);
+        return 1;
     default:
         return 0;
     }

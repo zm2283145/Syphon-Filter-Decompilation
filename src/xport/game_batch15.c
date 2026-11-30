@@ -275,7 +275,7 @@ sint32 sub_8003B320(void)
     (*SF_DRAFT_PTR(uint32, 0x8011B33Cu)) = 0;
     *SF_DRAFT_PTR(_DWORD, (v44 + 2572)) = 0;
     sub_8002F568();
-    sub_8003A050();
+    sf_SpriteInitTemporary();
     v45[650] = 0x7FFFFFFF;
     v45[651] = 0x7FFFFFFF;
     v45[648] = 0;

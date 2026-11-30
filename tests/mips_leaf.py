@@ -6,6 +6,12 @@ It models branch delay slots and one-instruction load delays.
 import struct
 
 
+class MipsArithmeticOverflow(RuntimeError):
+    def __init__(self,pc):
+        self.pc=pc
+        super().__init__(f"MIPS signed arithmetic overflow at {pc:08X}")
+
+
 class MipsBreak(RuntimeError):
     def __init__(self, raw_code, pc):
         self.raw_code, self.pc = raw_code, pc
@@ -57,6 +63,7 @@ def execute(code, entry, arguments, memory, memory_base, max_steps=256,
     registers[31] = sentinel
     pc, pending_branch, pending_load, pending_call = entry, None, None, None
     hi = lo = None
+    gte_lzc_count = gte_lzc_ready_step = None
 
     def storage(address, width):
         for start, data in buffers:
@@ -104,6 +111,7 @@ def execute(code, entry, arguments, memory, memory_base, max_steps=256,
                 registers[register] = (0xa5a50000 + register) & 0xffffffff
             registers[2] = result & 0xffffffff
             hi = lo = None  # HI/LO are caller-clobbered across ABI hooks.
+            gte_lzc_count = gte_lzc_ready_step = None
             pc = registers[31]
             continue
         region = next(((start, data) for start, data in ranges if start <= pc and pc + 4 <= start + len(data)), None)
@@ -127,6 +135,11 @@ def execute(code, entry, arguments, memory, memory_base, max_steps=256,
                 writes[rd] = signed_value >> ((instruction >> 6) & 31)
             elif fn == 4:
                 writes[rd] = registers[rt] << (registers[rs] & 31)
+            elif fn in (6, 7):
+                value = registers[rt]
+                if fn == 7 and value & 0x80000000:
+                    value -= 0x100000000
+                writes[rd] = value >> (registers[rs] & 31)
             elif fn == 8:
                 branch = registers[rs]
             elif fn == 0x0d:
@@ -136,6 +149,11 @@ def execute(code, entry, arguments, memory, memory_base, max_steps=256,
                 if value is None:
                     raise ValueError('HI/LO result unavailable before DIV or after invalid DIV/callee hook')
                 writes[rd] = value
+            elif fn == 0x18:
+                left = registers[rs] if registers[rs] < 0x80000000 else registers[rs] - 0x100000000
+                right = registers[rt] if registers[rt] < 0x80000000 else registers[rt] - 0x100000000
+                product = left * right
+                hi, lo = (product >> 32) & 0xffffffff, product & 0xffffffff
             elif fn == 0x1a:
                 numerator = registers[rs] if registers[rs] < 0x80000000 else registers[rs] - 0x100000000
                 divisor = registers[rt] if registers[rt] < 0x80000000 else registers[rt] - 0x100000000
@@ -150,6 +168,13 @@ def execute(code, entry, arguments, memory, memory_base, max_steps=256,
                     hi = (numerator - quotient * divisor) & 0xffffffff
             elif fn == 0x21:
                 writes[rd] = registers[rs] + registers[rt]
+            elif fn == 0x22:
+                left = registers[rs] if registers[rs] < 0x80000000 else registers[rs] - 0x100000000
+                right = registers[rt] if registers[rt] < 0x80000000 else registers[rt] - 0x100000000
+                value = left - right
+                if not -0x80000000 <= value <= 0x7fffffff:
+                    raise MipsArithmeticOverflow(pc)
+                writes[rd] = value
             elif fn == 0x23:
                 writes[rd] = registers[rs] - registers[rt]
             elif fn == 0x25:
@@ -185,6 +210,12 @@ def execute(code, entry, arguments, memory, memory_base, max_steps=256,
         elif op == 7:
             if 0 < registers[rs] < 0x80000000:
                 branch = pc + 4 + signed * 4
+        elif op == 8:
+            value = registers[rs] if registers[rs] < 0x80000000 else registers[rs] - 0x100000000
+            value += signed
+            if not -0x80000000 <= value <= 0x7fffffff:
+                raise MipsArithmeticOverflow(pc)
+            writes[rt] = value
         elif op == 9:
             writes[rt] = registers[rs] + signed
         elif op == 10:
@@ -199,6 +230,22 @@ def execute(code, entry, arguments, memory, memory_base, max_steps=256,
             writes[rt] = registers[rs] | immediate
         elif op == 15:
             writes[rt] = immediate << 16
+        elif op == 0x12:
+            if instruction & 0x7ff:
+                raise NotImplementedError('Unsupported COP2 transfer encoding')
+            if rs == 4 and rd == 30:
+                value = registers[rt]
+                scan = (~value & 0xffffffff) if value & 0x80000000 else value
+                gte_lzc_count = 32 - scan.bit_length()
+                gte_lzc_ready_step = step + 3
+            elif rs == 0 and rd == 31:
+                if gte_lzc_count is None:
+                    raise ValueError('GTE LZCR unavailable before LZCS write or after ABI hook')
+                if step < gte_lzc_ready_step:
+                    raise ValueError('GTE LZCS/LZCR requires two intervening opcodes')
+                load = (rt, gte_lzc_count)
+            else:
+                raise NotImplementedError('Unsupported COP2 register or command')
         elif op == 0x21:
             value = read((registers[rs] + signed) & 0xffffffff, 2)
             load = (rt, ((value & 0x7fff) - (value & 0x8000)) & 0xffffffff)

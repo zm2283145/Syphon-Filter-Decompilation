@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "status": "behavior-only proposal; scalar return/trap/data-read recovery, explicitly NONMATCHING",
+  "exact_matching_code_bytes_added": 0,
+  "production_guest_enabled_by_default": false,
+  "functions": [
+    {
+      "name": "EGSMathFIXMul",
+      "retail": "0x800C6D4C",
+      "prototype": "0x800C1E10",
+      "size": 68,
+      "returns_value": true,
+      "argument_count": 2,
+      "test_kind": "numeric_behavior",
+      "matching": false,
+      "matching_slot_eligible": false,
+      "native_source": "src/recovered/numeric_behavior.c",
+      "guest_candidate_source": "tools/host_compat/numeric_guest_candidates.c",
+      "portable_compiler_sizes": {
+        "gcc-2.7.2-cdk": 112,
+        "gcc-2.7.2-psx": 112
+      }
+    },
+    {
+      "name": "SquareRoot12",
+      "retail": "0x800EAC44",
+      "prototype": "0x800E4894",
+      "size": 148,
+      "map_span": 160,
+      "following_alignment_bytes": 12,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "numeric_behavior",
+      "matching": false,
+      "matching_slot_eligible": false,
+      "native_source": "src/recovered/numeric_behavior.c",
+      "guest_candidate_source": "tools/host_compat/numeric_guest_candidates.c",
+      "portable_compiler_sizes": {
+        "gcc-2.7.2-cdk": 224,
+        "gcc-2.7.2-psx": 228
+      }
+    }
+  ],
+  "verified_contract": [
+    "32bit scalar return bits",
+    "FIXMul truncation and signed-overflow fail-fast boundary",
+    "SquareRoot12 signed normalization and one read-only halfword view selection",
+    "native/candidate-guest/explicit-host-behavior-dispatch parity with original under scoped CPU/GTE functional subset"
+  ],
+  "not_verified": [
+    "full observable persistent HI/LO or GTE state semantics",
+    "real port GTE backend effects",
+    "hardware cache/pipeline/cycle timing",
+    "COP0 exception service and EPC/BD handling",
+    "whole-game compatibility"
+  ],
+  "SquareRoot12_scope": "Scalar return and data-read contract ONLY. The software-count candidate does NOT preserve or certify full observable GTE30/31 state effects. Preserve existing raw sub_800EAC44 and its production callback route until a stateful port contract is independently reviewed.",
+  "external_view": {
+    "positive_indices": [
+      0,
+      191
+    ],
+    "negative_indices": [
+      -320,
+      -129
+    ],
+    "negative_data_policy": "local/external/hash checked; no embedded payload or zero substitute",
+    "positive_formula": "isqrt(n << 18), n64..255",
+    "positive_sha256": "45ca1b7b619b33961c03c82243b8baf59fc50c49b4d7eefc94b76edbd417a5c8",
+    "negative_used_view_sha256": "6e12893b6be93a3988bf34b977970336f1af9793d10544678e17ad4eb6eb6954",
+    "full_bounding_view_sha256": "3f0083063d639f1fb35536144f32f71552279bce752e8eef5e6bf88425b39516",
+    "binding_policy": "caller owns lifetime and verifies original EXE/view hashes before binding; binding validates shape/alignment and unbinds on failure"
+  },
+  "slot_policy": "Do not append these2 bodies to config/ps1_matching.json.functions. Retain original SDK addresses as external bindings for exact wrapper probes. Never fabricate addresses for the authored overflow/view runtime helpers.",
+  "host_selection_proposal": "Optional config/behavior_recovered_functions.json can supply extra requested guest names to build_host.selected_bridge_source; exact matching/report logic continues reading its existing config only. Alternative is an explicit caller-supplied extra_guest_names list for numeric profiles.",
+  "production_selection": "Default exact wrappers use existing sf_EGSMathFIXMul and typed sf_SquareRoot12->sub_800EAC44 adapter. Candidate guest_behavior.c is selected only in explicit numeric rehearsal profiles until GTE effects are covered. Never compile the candidate and production_legacy_square_root12.c together."
+}

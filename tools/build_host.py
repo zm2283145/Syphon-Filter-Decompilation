@@ -21,26 +21,32 @@ def write_generated(path, text):
 
 
 def selected_bridge_source(out, stubbed=()):
-    """Compile the actual verified production bodies without unfinished drafts.
+    """Select exact guest bodies and explicit host-only numeric candidates.
 
-    Selection is by function name; bodies are copied verbatim from tracked C.
-    The generated test translation unit stays in ignored local/build/.
+    Behavior candidates override only their named legacy implementations in
+    this host library. Production project and exact matching slots are separate.
     """
     from organize_xport import functions
     manifest = json.loads((ROOT / 'config/recovered_functions.json').read_text())
-    requested = {'sf_' + f['name'] for f in manifest['functions']}
+    behavior = json.loads((ROOT / 'config/behavior_recovered_functions.json').read_text())
+    overrides = {'sf_' + f['name']: (ROOT / f['guest_candidate_source']).resolve()
+                 for f in behavior['functions']}
+    requested = {'sf_' + f['name'] for f in manifest['functions']} | overrides.keys()
     requested -= {'sf_' + name for name in stubbed}
     requested.add('sf_recovered_callbacks')
     selected = {}
-    for path in sorted((ROOT / 'src/xport').rglob('*.c')):
+    paths = sorted((ROOT / 'src/xport').rglob('*.c')) + sorted(set(overrides.values()))
+    for path in paths:
         text = path.read_text()
-        for function in functions(text):
-            name = function['name']
+        for fn in functions(text):
+            name = fn['name']
+            if name in overrides and path.resolve() != overrides[name]:
+                continue
             if name not in requested:
                 continue
             if name in selected:
                 raise ValueError(f'Duplicate verified implementation: {name}')
-            selected[name] = text[function['start']:function['end']]
+            selected[name] = text[fn['start']:fn['end']]
     if requested != selected.keys():
         raise ValueError(f'Missing verified implementations: {requested - selected.keys()}')
     target = out / 'selected_bridge.c'
@@ -51,7 +57,8 @@ def selected_bridge_source(out, stubbed=()):
 def build(stub_activation=False, stub_default_mode=False, prototype=False,
           stub_finish_mode=False, stub_move_leaves=False, stub_frame_copy=False,
           use_cache=True, stub_frame_sdk=False, stub_setter_math=False,
-          stub_orientation_setters=False, scalar_traps=False, stub_modulus=False):
+          stub_orientation_setters=False, scalar_traps=False, stub_modulus=False,
+          stub_magnitude=False, numeric_contract=False, numeric_traps=False):
     """Default uses real recovered callees; optional DLL isolates caller contracts.
 
     Optional variants remove explicitly selected native/guest definitions so
@@ -87,7 +94,14 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
     if stub_modulus:
         stubbed.add('EGSMath_ValueModulus')
         scalar_traps = True
+    if stub_magnitude:
+        stubbed.add('EGSMathFIX_VectorGetXZComponent')
+    if numeric_contract:
+        stubbed |= {'EGSMathFIXMul', 'SquareRoot12'}
     variant = '_'.join(part for part in [
+        'magnitude_contract' if stub_magnitude else '',
+        'vector_contract' if numeric_contract else '',
+        'numeric_traps' if numeric_traps else '',
         'prototype' if prototype else '',
         'caller_contract' if stub_activation else 'default_mode_contract' if stub_default_mode else '',
         'finish_contract' if stub_finish_mode else '',
@@ -124,8 +138,12 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
     sources += ['tools/host_compat/'+name for name in ['setter_math_calls.c', 'setter_math_guest_calls.c', 'angle_math_calls.c', 'angle_math_guest_calls.c']]
     sources += ['tools/host_compat/'+name for name in ['sdk_get_position_calls.c', 'sdk_rotation_calls.c', 'sdk_math_guest_calls.c', 'sdk_contract_support.c']]
     sources.append('tools/host_compat/interface_calls.c')
-    sources += ['tools/host_compat/sprite_globals.c', 'tools/host_compat/multi_calls.c', 'tools/host_compat/list_calls.c']
+    sources += ['tools/host_compat/sprite_globals.c', 'tools/host_compat/multi_calls.c', 'tools/host_compat/list_calls.c', 'tools/host_compat/list_followup_calls.c']
     sources.append('tools/host_compat/transform_calls.c')
+    sources += ['src/xport/recovered/vector_dependencies.c', 'tools/host_compat/numeric_view.c',
+                'tools/host_compat/numeric_trace.c', 'tools/host_compat/vector_math_calls.c',
+                'tools/host_compat/vector_math_guest_calls.c']
+    sources.append('tools/host_compat/numeric_catcher.c' if numeric_traps else 'tools/host_compat/numeric_abort.c')
     sources.append('tools/host_compat/scalar_trap_calls.c' if scalar_traps else 'tools/host_compat/scalar_abort.c')
     if stub_modulus:
         sources.append('tools/host_compat/modulus_contract_calls.c')
@@ -133,6 +151,12 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
         sources.append('tools/host_compat/sdk_set_position_calls.c')
     defines = (['SF_CALLER_CONTRACT_TEST'] if stub_activation else []) + (['SF_DEFAULT_MODE_CONTRACT_TEST'] if stub_default_mode else []) + (['SF_PROTOTYPE_19981111'] if prototype else []) + (['SF_FINISH_MODE_CONTRACT_TEST'] if stub_finish_mode else [])
     defines.append('abort=sf_scalar_test_abort')
+    if os.name != 'nt':
+        defines.append('SF_HOST_TEST')
+    if stub_magnitude:
+        defines.append('SF_MAGNITUDE_CONTRACT_TEST')
+    if numeric_contract:
+        defines.append('SF_VECTOR_MATH_CONTRACT_TEST')
     if stub_move_leaves:
         defines.append('SF_MOVE_CONTRACT_TEST')
     if stub_frame_copy:
@@ -157,7 +181,7 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
         link_options = ['/nologo', '/DLL', '/INCREMENTAL:NO', '/NODEFAULTLIB', '/NOENTRY']
         tool_files = [compiler, compiler.parent / 'link.exe', compiler.parent / 'c1.dll', compiler.parent / 'c2.dll']
         runtime = versions[-1] / 'lib/x64/vcruntime.lib'
-        if scalar_traps:
+        if scalar_traps or numeric_traps:
             tool_files += [compiler.parent / 'lib.exe', runtime]
         key = input_key(ROOT, sources, defines, tool_files, dict(compile=compile_options, link=link_options), env)
         cache = LibraryCache(out, key, 'sf_recovered.dll', use_cache)
@@ -174,7 +198,7 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
                                 '/Itools/host_compat', '/Iinclude', source, '/Fo:' + str(obj)], cwd=ROOT, env=env, check=True)
                 objects.append(str(obj))
             libraries = []
-            if scalar_traps:
+            if scalar_traps or numeric_traps:
                 # Only the explicit scalar trap test profile needs SEH. The
                 # declaration/import library is authored; no SDK is required.
                 definition = cache.directory / 'kernel32_test.def'

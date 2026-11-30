@@ -644,3 +644,62 @@ exception prefixes, for 822,318 cumulative comparisons. Repeated hosts/reruns,
 standalone ISA tests and original/model-only malformed cases are excluded.
 The helpers' isolated dependency contracts do not imply that every UI or sprite
 caller now executes a fully reconstructed call chain.
+
+## List, vector and temporary-sprite integration (batch 17)
+
+Twelve more routines add 1,240 exact bytes, bringing the scoped total to
+**95 routines / 12,192 bytes (1.2496%)**. All twelve also reproduce their complete
+prototype counterparts with the final shared header. The report retains 1,961
+provisional code spans, including 1,866 unmatched spans, in 134 build groups.
+These groups do not count original files or remaining tasks. See
+`config/reconstruction_batch17.json`.
+
+The batch adds AddToEnd/Flush, all six selected integer/fixed vector-component
+wrappers, BulletTextureGet, SpriteFootFxTextureGet and temporary-sprite Init/
+Dispose. AddToEnd's prototype assertion directly identifies `s/egsmisc.c:91`;
+its retail placement is a counterpart transfer. Flush, math and sprite file
+ownership remain unknown. Local names, partial types and descriptive modules
+remain authored.
+
+The list implementations preserve raw zero-sentinel tests, observed physical-RAM
+writes, captured-next traversal and post-counter head reloads. Flush's Remove
+call remains an explicit unverified contract; its numeric consumers elsewhere
+are unchanged. Bounded cyclic-list checks certify original/model prefixes only.
+
+Integer vector wrappers preserve the low32 bits of signed MULT products and
+wrapped sums. Fixed wrappers reload the second component after multiplication.
+Both forms write one output word and return0, including zero vectors. Earlier
+angle tests retain their separate arbitrary-output magnitude profile. A unified
+numeric contract provider avoids duplicate SDK definitions.
+
+Temporary-sprite initialization resets42 interleaved link/map entries. Disposal
+also reads the word immediately beyond a released run. A run ending at logical
+capacity42 therefore reads unknown external word42. The matching declaration
+and code binding remain42 words/168 bytes; only the host backing view grows to
+43 words/172 bytes. This neither establishes the original array extent nor
+guesses a sentinel. Malformed headers can go farther; those out-of-view states
+are checked only with bounded original/model execution.
+
+Two additional portable candidates, FIXMul and SquareRoot12, have scoped
+scalar-return, trapping-overflow and data-read comparisons. **They remain
+nonmatching and add zero exact bytes.** Their host-only guest implementations
+live outside `src/xport` and are selected through
+`config/behavior_recovered_functions.json`. Production retains the existing
+FIXMul and raw SquareRoot12 GTE routes through explicit typed adapters. Persistent
+GTE/backend state, hardware timing and real exception service are not certified
+by the software candidates. Original negative lookup data remains local and
+hash checked; no payload or guessed replacement is embedded.
+
+The typed numeric exception catcher is compiled only in `numeric_traps` builds;
+normal builds use an independent fail-fast boundary and cacheable trace support.
+The existing scalar/BREAK6 catcher remains separate. Actual root default/vector
+profiles reused unchanged libraries on both hosts with compilation and linking
+hard-rejected during the warm checks. Shared ISA tests cover signed MULT,
+trapping SUB/ADDI, variable shifts and the narrow LZCS/LZCR functional subset;
+unsupported GTE operations still fail closed.
+
+The batch adds 236,943 original-versus-C comparisons, for 1,059,261 cumulative
+comparisons. The added total includes scoped nonmatching numeric candidates and
+host call chains; it excludes 18,432 retained angle regressions, repeated hosts/
+reruns, independent arithmetic/ISA cases and original/model-only malformed
+states. It is a verification ledger, not a matching-progress measure.
