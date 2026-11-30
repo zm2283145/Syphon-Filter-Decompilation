@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "926a58e9b9c2a70314dc8d32bf0820efbe0749888ad83e8b8fcdcab658a5d2a8",
+  "source_digest": "06a0dca8e3fec14775832ccbcd406cf92f370a31bc96fa12043ec5de1b5359fb",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -1257,6 +1257,162 @@
       "target_size": 164,
       "compiled_size": 164,
       "compiled_sha256": "248d02dd61b52b182202f9a1ebc6a9c690ce567208c72801951407e01e515466",
+      "exact": true
+    },
+    {
+      "name": "EGSFrameGetLocalX",
+      "source_path": "src/recovered/frame_axes.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800dcacc",
+      "target_size": 80,
+      "compiled_size": 80,
+      "compiled_sha256": "74101206d8bb82a464e671126b87fad6857514107c2732e2506497f4552e54b3",
+      "exact": true
+    },
+    {
+      "name": "EGSFrameGetLocalY",
+      "source_path": "src/recovered/frame_axes.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800dcb1c",
+      "target_size": 80,
+      "compiled_size": 80,
+      "compiled_sha256": "c76d25fe58a2708b35b47aa2ab9094796c5a2db4b619b4cad6b59b4d76a88d95",
+      "exact": true
+    },
+    {
+      "name": "EGSFrameGetLocalZ",
+      "source_path": "src/recovered/frame_axes.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800dcb6c",
+      "target_size": 80,
+      "compiled_size": 80,
+      "compiled_sha256": "6e3ee7c2f0430c763b0a93085ef285a88290720417a1d265203a228e1b683b7e",
+      "exact": true
+    },
+    {
+      "name": "FlushStreamReqList",
+      "source_path": "src/recovered/stream.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800828a4",
+      "target_size": 84,
+      "compiled_size": 84,
+      "compiled_sha256": "a10ee983b1db053d87d5bc8ba6b484e14849965e5b718c060dadbf8bf2b76692",
+      "exact": true
+    },
+    {
+      "name": "FlushAllStreamRequests",
+      "source_path": "src/recovered/stream.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800828f8",
+      "target_size": 84,
+      "compiled_size": 84,
+      "compiled_sha256": "e1208bb01d0cc4dced24f5e4ab34427cd8379ed3d570337b47c89f1bf6ad07ef",
+      "exact": true
+    },
+    {
+      "name": "FlushStreamRequests",
+      "source_path": "src/recovered/stream.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80082ed4",
+      "target_size": 260,
+      "compiled_size": 260,
+      "compiled_sha256": "aa48c89398d7e91b8b9287495dec60b8e5f884de475fda0d1c8a3dc39e0cf17a",
+      "exact": true
+    },
+    {
+      "name": "EGSFrameSetPositionLocal",
+      "source_path": "src/recovered/frame_move.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800dc978",
+      "target_size": 36,
+      "compiled_size": 36,
+      "compiled_sha256": "9a432e5368dd291907cce0eccc87de8af6c2cca5aa9adff887ad2e6f00e1c2da",
+      "exact": true
+    },
+    {
+      "name": "EGSFrameMove",
+      "source_path": "src/recovered/frame_move.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800dc9d8",
+      "target_size": 148,
+      "compiled_size": 148,
+      "compiled_sha256": "8b106919445185ff685b5e0789217a9783a6db010cc75bfaee2739ff8aeadfe1",
+      "exact": true
+    },
+    {
+      "name": "EGSFrameMoveLocal",
+      "source_path": "src/recovered/frame_move.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800dca6c",
+      "target_size": 36,
+      "compiled_size": 36,
+      "compiled_sha256": "11dba1f6d326ee62838eba26d136d11c932f706b55df5b5da188d690ae9d3489",
+      "exact": true
+    },
+    {
+      "name": "EGSDisplayGetDefaultCamera",
+      "source_path": "src/recovered/display_reference.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800CB544",
+      "target_size": 16,
+      "compiled_size": 16,
+      "compiled_sha256": "84ef4efd37217af43582df048c1a4ce68b48414bfecdf94a704c22cca674f946",
+      "exact": true
+    },
+    {
+      "name": "EGSAnimSetReferenceAnim",
+      "source_path": "src/recovered/display_reference.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800CB554",
+      "target_size": 16,
+      "compiled_size": 16,
+      "compiled_sha256": "d6b040a4d75de5294e95ea31aa83a5197a1ed7b7adad0b058497a94994813dda",
+      "exact": true
+    },
+    {
+      "name": "EGSDisplayRegisterScrimModel",
+      "source_path": "src/recovered/display_reference.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800CB564",
+      "target_size": 12,
+      "compiled_size": 12,
+      "compiled_sha256": "12bf35d431c1686ad7aad4cfcf24c4bf6681befd0e761b9bdf67dc3a909f345f",
       "exact": true
     }
   ]

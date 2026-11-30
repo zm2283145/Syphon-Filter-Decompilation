@@ -643,4 +643,102 @@ SF_API void EGSListRemove(uint32_t *head,uint32_t node);
 #define SF_REMOVE_FREE sf_list_state.free_head
 #define SF_REMOVE_COUNT sf_list_state.count
 
+SF_API int32_t EGSFrameGetLocalX(SfMatrix32*,SfMatrix32*,SfVector3*);
+SF_API int32_t EGSFrameGetLocalY(SfMatrix32*,SfMatrix32*,SfVector3*);
+SF_API int32_t EGSFrameGetLocalZ(SfMatrix32*,SfMatrix32*,SfVector3*);
+#ifdef SF_PS1_MATCHING
+#define SF_AXIS_MATRIX(pointer) (pointer)
+#define SF_AXIS_VECTOR(pointer) (pointer)
+#else
+/* Original loads and stores are sequential, including overlapping outputs. */
+#define SF_AXIS_MATRIX(pointer) ((volatile SfMatrix32 *)(pointer))
+#define SF_AXIS_VECTOR(pointer) ((volatile SfVector3 *)(pointer))
+#endif
+
+#ifdef SF_PS1_MATCHING
+#define SF_STREAM_VOLATILE
+#else
+#define SF_STREAM_VOLATILE volatile
+#endif
+typedef struct SfStreamRequestView32 {
+    uint32_t opaque00[4];
+    SF_STREAM_VOLATILE uint32_t callback_10,opaque14,owner_18,status_1c;
+} SfStreamRequestView32;
+typedef struct SfStreamActiveView8 {
+    uint32_t node;
+    uint8_t terrain_pause,opaque05[3];
+} SfStreamActiveView8;
+#ifdef SF_PS1_MATCHING
+extern uint32_t sf_stream_system_state[];
+extern uint32_t sf_stream_run,sf_stream_pause;
+extern uint32_t sf_stream_run_address[],sf_stream_pause_address[];
+extern uint8_t sf_stream_protected_callback[],sf_stream_flushed_callback[];
+extern SfStreamActiveView8 sf_stream_active;
+#define SF_STREAM_HEAD(p) (p)
+#define SF_STREAM_NODE(p) ((SfListAddNode32 *)(uintptr_t)(p))
+#define SF_STREAM_REQ(p) ((SfStreamRequestView32 *)(uintptr_t)(p))
+#define SF_STREAM_PROTECTED_CALLBACK ((uint32_t)(uintptr_t)sf_stream_protected_callback)
+#define SF_STREAM_FLUSHED_CALLBACK ((uint32_t)(uintptr_t)sf_stream_flushed_callback)
+#else
+void *sf_stream_native_pointer(uintptr_t address);
+#define SF_STREAM_HEAD(p) ((volatile uint32_t *)sf_stream_native_pointer((uintptr_t)(p)))
+#define SF_STREAM_NODE(p) ((volatile SfListAddNode32 *)sf_stream_native_pointer((uintptr_t)(p)))
+#define SF_STREAM_REQ(p) ((SfStreamRequestView32 *)sf_stream_native_pointer((uintptr_t)(p)))
+#ifdef SF_PROTOTYPE_19981111
+#define SF_STREAM_STATE_ADDRESS 0x8010f610u
+#define SF_STREAM_RUN_ADDRESS 0x80110338u
+#define SF_STREAM_PAUSE_ADDRESS 0x80110448u
+#define SF_STREAM_ACTIVE_ADDRESS 0x8010fa0cu
+#define SF_STREAM_PROTECTED_CALLBACK 0x8007efc8u
+#define SF_STREAM_FLUSHED_CALLBACK 0x8007fed0u
+#else
+#define SF_STREAM_STATE_ADDRESS 0x80115c78u
+#define SF_STREAM_RUN_ADDRESS 0x80116a08u
+#define SF_STREAM_PAUSE_ADDRESS 0x80116b3cu
+#define SF_STREAM_ACTIVE_ADDRESS 0x8011609cu
+#define SF_STREAM_PROTECTED_CALLBACK 0x80152d58u
+#define SF_STREAM_FLUSHED_CALLBACK 0x80080750u
+#endif
+#define sf_stream_system_state SF_STREAM_HEAD(SF_STREAM_STATE_ADDRESS)
+#define sf_stream_run (*SF_STREAM_HEAD(SF_STREAM_RUN_ADDRESS))
+#define sf_stream_pause (*SF_STREAM_HEAD(SF_STREAM_PAUSE_ADDRESS))
+#define sf_stream_active (*(volatile SfStreamActiveView8 *)sf_stream_native_pointer(SF_STREAM_ACTIVE_ADDRESS))
+#define sf_stream_run_address ((uint32_t *)sf_stream_native_pointer(SF_STREAM_RUN_ADDRESS))
+#define sf_stream_pause_address ((uint32_t *)sf_stream_native_pointer(SF_STREAM_PAUSE_ADDRESS))
+#endif
+SF_API void FlushStreamReqList(uint32_t *head);
+SF_API void FlushAllStreamRequests(void);
+SF_API void FlushStreamRequests(uint32_t owner);
+void sf_stream_list_remove(uint32_t *head,uint32_t node);
+int32_t sf_stream_cd_control(uint32_t command,uint32_t parameter);
+
+#ifndef SF_PS1_MATCHING
+_Static_assert(sizeof(SfStreamRequestView32)==32 && offsetof(SfStreamRequestView32,owner_18)==24,"stream request view");
+_Static_assert(sizeof(SfStreamActiveView8)==8 && offsetof(SfStreamActiveView8,terrain_pause)==4,"stream active view");
+#endif
+
+SF_API int32_t EGSFrameSetPositionLocal(SfFrame*,const SfVector3*);
+SF_API int32_t EGSFrameMove(SfFrame*,SfAddress,const SfVector3*);
+SF_API int32_t EGSFrameMoveLocal(SfFrame*,const SfVector3*);
+#ifdef SF_PS1_MATCHING
+#define SF_MOVE_ACCESS(type,pointer) ((type *)(pointer))
+#else
+#define SF_MOVE_ACCESS(type,pointer) ((volatile type *)(pointer))
+#endif
+
+/* Authored160-byte prefix view of named gCameraArray, not its full extent or
+ * original camera type. Only reference_animation_9c is interpreted here. */
+typedef struct SfDefaultCameraPrefix {
+    uint8_t opaque_00[0x9c];
+    uint32_t reference_animation_9c;
+} SfDefaultCameraPrefix;
+extern SfDefaultCameraPrefix gCameraArray;
+extern uint32_t gScrimModel;
+SF_API void EGSAnimSetReferenceAnim(uint32_t reference_animation);
+SF_API SfDefaultCameraPrefix *EGSDisplayGetDefaultCamera(void);
+SF_API void EGSDisplayRegisterScrimModel(uint32_t model);
+#ifndef SF_PS1_MATCHING
+_Static_assert(sizeof(SfDefaultCameraPrefix)==0xa0 && offsetof(SfDefaultCameraPrefix,reference_animation_9c)==0x9c,"bounded camera-array prefix view");
+#endif
+
 #endif

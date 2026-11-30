@@ -317,17 +317,7 @@ sint32 sub_80022940(sint32 a1)
     return v3;
 }
 
-void sf_FlushStreamReqList(uint32 a1)
-{
-    FUNCTION_MARKER(0x800828A4u, "SCUS_942.40");
-    uint32 node = r_u32(a1);
-    while (node != 0u)
-    {
-        uint32 next = r_u32(node + 8u);
-        sf_EGSListRemove(a1, node);
-        node = next;
-    }
-}
+
 
 BOOL sf_SpriteCreateFootFx(sint32 a1)
 {

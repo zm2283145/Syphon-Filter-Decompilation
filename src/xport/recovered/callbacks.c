@@ -442,6 +442,52 @@ case 0x800D92F0u:
         sf_EGSListRemove(args[0],args[1]);
         *result=0;
         return 1;
+case 0x800DCACCu:
+    if(argc<3u || args==NULL)return -3;
+    *result=(uint32)sf_EGSFrameGetLocalX(args[0],args[1],args[2]);return 1;
+case 0x800DCB1Cu:
+    if(argc<3u || args==NULL)return -3;
+    *result=(uint32)sf_EGSFrameGetLocalY(args[0],args[1],args[2]);return 1;
+case 0x800DCB6Cu:
+    if(argc<3u || args==NULL)return -3;
+    *result=(uint32)sf_EGSFrameGetLocalZ(args[0],args[1],args[2]);return 1;
+    case 0x800828A4u:
+        if (argc<1u || args==NULL) return -1;
+        sf_FlushStreamReqList(args[0]);
+        *result=0;
+        return 1;
+    case 0x800828F8u:
+        sf_FlushAllStreamRequests();
+        *result=0;
+        return 1;
+    case 0x80082ED4u:
+        if (argc<1u || args==NULL) return -1;
+        sf_FlushStreamRequests(args[0]);
+        *result=0;
+        return 1;
+case 0x800DC978u:
+    if(argc<2u || args==NULL)return -2;
+    *result=(uint32)sf_EGSFrameSetPositionLocal(args[0],args[1]);return 1;
+case 0x800DC9D8u:
+    if(argc<3u || args==NULL)return -3;
+    *result=(uint32)sf_EGSFrameMove(args[0],args[1],args[2]);return 1;
+case 0x800DCA6Cu:
+    if(argc<2u || args==NULL)return -2;
+    *result=(uint32)sf_EGSFrameMoveLocal(args[0],args[1]);return 1;
+/* Merge into existing sf_recovered_callbacks, not a second dispatcher. */
+    case 0x800CB544u:
+        *result=sf_EGSDisplayGetDefaultCamera();
+        return 1;
+    case 0x800CB554u:
+        if(argc<1u || args==NULL)return -1;
+        sf_EGSAnimSetReferenceAnim(args[0]);
+        *result=0;
+        return 1;
+    case 0x800CB564u:
+        if(argc<1u || args==NULL)return -1;
+        sf_EGSDisplayRegisterScrimModel(args[0]);
+        *result=0;
+        return 1;
     default:
         return 0;
     }

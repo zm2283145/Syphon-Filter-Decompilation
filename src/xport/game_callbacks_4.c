@@ -147,7 +147,6 @@ sint32 sub_800CB118(sint32 a1);
 void sf_EGSDisplayPacketAreaFree(void);
 sint32 sf_EGSCameraCreate(sint32 a1, uint32 a2, sint16 a3, sint32 a4, sint8 a9, sint8 a10, sint32 a11, uint32 a12);
 sint32 sf_EGSDisplayTransformWorldPointToScreen(sint32 a1, sint32 a2, uint32 a3);
-void sub_800CB554(uint32 object);
 sint32 sub_800CB570(sint32 a1);
 sint32 sf_EGSDisplaySetFogColor(uint32 a1, uint32 a2);
 void sub_800CB5B8(sint16 depth, sint32 config);
@@ -775,7 +774,7 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800CB554u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        sub_800CB554((uint32)args[0]); *result = 0;
+        sf_EGSAnimSetReferenceAnim((uint32)args[0]); *result = 0;
         return 1;
     case 0x800CB570u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);

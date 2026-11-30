@@ -279,22 +279,7 @@ sint32 sub_8006E4FC(sint32 a1, sint32 a2)
     return result;
 }
 
-sint32 sf_EGSFrameGetLocalZ(uint32 a1, uint32 a2, uint32 a3)
-{
-    FUNCTION_MARKER(0x800DCB6Cu, "SCUS_942.40");
 
-    union
-    {
-        uint8 bytes[32];
-        sint16 halves[16];
-    } matrix;
-
-    sf_EGSFrameGetRotationMatrix(a1, a2, sf_draft_guest_address(&matrix));
-    w_u32(a3, (uint32)(sint32)matrix.halves[2]);
-    w_u32(a3 + 4u, (uint32)(sint32)matrix.halves[5]);
-    w_u32(a3 + 8u, (uint32)(sint32)matrix.halves[8]);
-    return 0;
-}
 
 
 

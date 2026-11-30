@@ -90,21 +90,7 @@ void sf_EGSDisplayPacketAreaFree(void)
 
 // FUNCTION_MARKER 0x800DCB1Cu 0x800dcb1c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sf_EGSFrameGetLocalY(uint32 a1, uint32 a2, uint32 a3)
-{
-    _WORD *native_a1 = SF_DRAFT_PTR(_WORD, a1);
-    _DWORD *native_a2 = SF_DRAFT_PTR(_DWORD, a2);
-    _DWORD *native_a3 = SF_DRAFT_PTR(_DWORD, a3);
-    FUNCTION_MARKER(0x800DCB1Cu, "SCUS_942.40");
-    int result;
-    uint32 matrix[8];
-    sf_EGSFrameGetRotationMatrix(sf_draft_guest_address(native_a1), sf_draft_guest_address(native_a2), sf_draft_guest_address(matrix));
-    *native_a3 = (sint32)((sint16 *)matrix)[1];
-    native_a3[1] = (sint32)((sint16 *)matrix)[4];
-    result = 0;
-    native_a3[2] = (sint32)((sint16 *)matrix)[7];
-    return result;
-}
+
 
 // FUNCTION_MARKER 0x80049DCCu 0x80049dcc
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */

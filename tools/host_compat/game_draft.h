@@ -278,4 +278,27 @@ SF_TEST_EXPORT uint32_t sf_test_remove_ambient_calls(void);
 SF_TEST_EXPORT uint32_t sf_test_remove_ambient_errors(void);
 uint32 sf_native_list_release_noop_result(uint32 head);
 
+SF_TEST_EXPORT sint32 sf_EGSFrameGetLocalX(uint32 frame,uint32 relative,uint32 output);
+SF_TEST_EXPORT sint32 sf_EGSFrameGetLocalY(uint32 frame,uint32 relative,uint32 output);
+SF_TEST_EXPORT sint32 sf_EGSFrameGetLocalZ(uint32 frame,uint32 relative,uint32 output);
+
+SF_TEST_EXPORT void sf_FlushStreamReqList(uint32 head);
+SF_TEST_EXPORT void sf_FlushAllStreamRequests(void);
+SF_TEST_EXPORT void sf_FlushStreamRequests(uint32 owner);
+void sf_stream_list_remove_guest(uint32 head,uint32 node);
+sint32 sf_stream_cd_control(uint32 command,uint32 parameter);
+typedef uint32 (*SfStreamHook)(uint32,uint32);
+SF_TEST_EXPORT void sf_test_stream_hooks(SfStreamHook remove,SfStreamHook cd);
+SF_TEST_EXPORT uint32 sf_test_stream_errors(void);
+
+SF_TEST_EXPORT sint32 sf_EGSFrameSetPositionLocal(uint32 frame,uint32 position);
+SF_TEST_EXPORT sint32 sf_EGSFrameMove(uint32 frame,uint32 relative,uint32 delta);
+SF_TEST_EXPORT sint32 sf_EGSFrameMoveLocal(uint32 frame,uint32 delta);
+
+/* Merge into production game_draft_signatures.h and host game_draft.h.
+ * Host declarations additionally use existing SF_TEST_EXPORT. */
+SF_TEST_EXPORT void sf_EGSAnimSetReferenceAnim(uint32 reference_animation);
+SF_TEST_EXPORT uint32 sf_EGSDisplayGetDefaultCamera(void);
+SF_TEST_EXPORT void sf_EGSDisplayRegisterScrimModel(uint32 model);
+
 #endif

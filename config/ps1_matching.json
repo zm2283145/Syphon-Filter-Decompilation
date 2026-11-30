@@ -828,6 +828,136 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "EGSFrameGetLocalX",
+      "address": "0x800dcacc",
+      "size": 80,
+      "prototype": "0x800d66ec",
+      "prototype_size": 80,
+      "target_sha256": "74101206d8bb82a464e671126b87fad6857514107c2732e2506497f4552e54b3",
+      "prototype_target_sha256": "9d973de5736f739b18699675247a22f5a764867f767af2336f39d0e46d4b223c"
+    },
+    {
+      "name": "EGSFrameGetLocalY",
+      "address": "0x800dcb1c",
+      "size": 80,
+      "prototype": "0x800d673c",
+      "prototype_size": 80,
+      "target_sha256": "c76d25fe58a2708b35b47aa2ab9094796c5a2db4b619b4cad6b59b4d76a88d95",
+      "prototype_target_sha256": "3bf0995ade49c15ccae31cb63a88567c71b57e15775e9ff469fae0be0e2f2423"
+    },
+    {
+      "name": "EGSFrameGetLocalZ",
+      "address": "0x800dcb6c",
+      "size": 80,
+      "prototype": "0x800d678c",
+      "prototype_size": 80,
+      "target_sha256": "6e3ee7c2f0430c763b0a93085ef285a88290720417a1d265203a228e1b683b7e",
+      "prototype_target_sha256": "6819bc9b6a3f428b9ae8a6f6cfa9beec64b49dbf9e4f25fe1e3108fd5a128de6"
+    },
+    {
+      "name": "FlushStreamReqList",
+      "address": "0x800828a4",
+      "size": 84,
+      "prototype": "0x800820f8",
+      "prototype_size": 84,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "a10ee983b1db053d87d5bc8ba6b484e14849965e5b718c060dadbf8bf2b76692",
+      "prototype_target_sha256": "5fff1d34e9b478867091ad09ffe0a2c999bcede1bf6525f54e8b8d4438aa9132"
+    },
+    {
+      "name": "FlushAllStreamRequests",
+      "address": "0x800828f8",
+      "size": 84,
+      "prototype": "0x8008214c",
+      "prototype_size": 84,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "e1208bb01d0cc4dced24f5e4ab34427cd8379ed3d570337b47c89f1bf6ad07ef",
+      "prototype_target_sha256": "e7c63e49c75fee3559c51e91e274983c183c5c67053eb3337e7bad11218c03c1"
+    },
+    {
+      "name": "FlushStreamRequests",
+      "address": "0x80082ed4",
+      "size": 260,
+      "prototype": "0x80082658",
+      "prototype_size": 260,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "aa48c89398d7e91b8b9287495dec60b8e5f884de475fda0d1c8a3dc39e0cf17a",
+      "prototype_target_sha256": "5980cbfb32eec499e43fab3afcfbce136494bd487cecf9f06ec45e9892582c8b"
+    },
+    {
+      "name": "EGSFrameSetPositionLocal",
+      "address": "0x800dc978",
+      "size": 36,
+      "prototype": "0x800d6598",
+      "prototype_size": 36,
+      "target_sha256": "9a432e5368dd291907cce0eccc87de8af6c2cca5aa9adff887ad2e6f00e1c2da",
+      "prototype_target_sha256": "06b95c7d5189011392d4e410de10eca817930870cfc260f1ef0b98624e380252"
+    },
+    {
+      "name": "EGSFrameMove",
+      "address": "0x800dc9d8",
+      "size": 148,
+      "prototype": "0x800d65f8",
+      "prototype_size": 148,
+      "target_sha256": "8b106919445185ff685b5e0789217a9783a6db010cc75bfaee2739ff8aeadfe1",
+      "prototype_target_sha256": "65bcbc4cf653cf9147b70443b6632dc34bc0e2cd70c4eacd6c85b688c0b01967"
+    },
+    {
+      "name": "EGSFrameMoveLocal",
+      "address": "0x800dca6c",
+      "size": 36,
+      "prototype": "0x800d668c",
+      "prototype_size": 36,
+      "target_sha256": "11dba1f6d326ee62838eba26d136d11c932f706b55df5b5da188d690ae9d3489",
+      "prototype_target_sha256": "b587f916752f1a5d101e9cb72119fe4a28576f8ea611ba528d7b538e944d408e"
+    },
+    {
+      "name": "EGSDisplayGetDefaultCamera",
+      "address": "0x800CB544",
+      "size": 16,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "84ef4efd37217af43582df048c1a4ce68b48414bfecdf94a704c22cca674f946",
+      "prototype": "0x800C5D28",
+      "prototype_size": 16,
+      "prototype_target_sha256": "c76ad40241c6fdd2b5ba42cf6fe19fc77ce47f6be56bb1664c4894d910fcd553"
+    },
+    {
+      "name": "EGSAnimSetReferenceAnim",
+      "address": "0x800CB554",
+      "size": 16,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "d6b040a4d75de5294e95ea31aa83a5197a1ed7b7adad0b058497a94994813dda",
+      "prototype": "0x800C5D38",
+      "prototype_size": 16,
+      "prototype_target_sha256": "0970219eb72b3d0d17f39fc127791d8f185d1ce3406033f71220b854d5916210"
+    },
+    {
+      "name": "EGSDisplayRegisterScrimModel",
+      "address": "0x800CB564",
+      "size": 12,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "12bf35d431c1686ad7aad4cfcf24c4bf6681befd0e761b9bdf67dc3a909f345f",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "prototype": "0x800C5D48",
+      "prototype_size": 12,
+      "prototype_target_sha256": "f8078bfcbf0c65c1535ba682e5ad10bfb0ed5e0506d1f02951afdbeb5fedb107"
     }
   ],
   "external_functions": [
@@ -1029,6 +1159,16 @@
       "prototype": "0x800C2AC4",
       "argument_count": 2,
       "status": "unverified observed void caller boundary"
+    },
+    {
+      "name": "sf_stream_list_remove",
+      "address": "0x800DE6E0",
+      "prototype": "0x800D8384"
+    },
+    {
+      "name": "sf_stream_cd_control",
+      "address": "0x800ED6FC",
+      "prototype": "0x800E72EC"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -1202,6 +1342,79 @@
       "prototype": "0x80116C58",
       "size": 44,
       "extent": "Authored one-record base view only; no dereference or actual asset extent proven"
+    },
+    {
+      "name": "sf_stream_system_state",
+      "address": "0x80115c78",
+      "prototype": "0x8010f610",
+      "size": 4,
+      "status": "Alias of existing canonical guest RAM state; no independent host storage"
+    },
+    {
+      "name": "sf_stream_run",
+      "address": "0x80116a08",
+      "prototype": "0x80110338",
+      "size": 4,
+      "status": "Alias of existing canonical guest RAM state; no independent host storage"
+    },
+    {
+      "name": "sf_stream_pause",
+      "address": "0x80116b3c",
+      "prototype": "0x80110448",
+      "size": 4,
+      "status": "Alias of existing canonical guest RAM state; no independent host storage"
+    },
+    {
+      "name": "sf_stream_active",
+      "address": "0x8011609c",
+      "prototype": "0x8010fa0c",
+      "size": 8,
+      "status": "Alias of existing canonical guest RAM state; no independent host storage"
+    },
+    {
+      "name": "sf_stream_run_address",
+      "address": "0x80116a08",
+      "prototype": "0x80110338",
+      "size": 4,
+      "status": "Alias of existing canonical guest RAM state; no independent host storage",
+      "extent": "Address-only unsized linker identity; size field is a binding view, not original object extent or implementation evidence"
+    },
+    {
+      "name": "sf_stream_pause_address",
+      "address": "0x80116b3c",
+      "prototype": "0x80110448",
+      "size": 4,
+      "status": "Alias of existing canonical guest RAM state; no independent host storage",
+      "extent": "Address-only unsized linker identity; size field is a binding view, not original object extent or implementation evidence"
+    },
+    {
+      "name": "sf_stream_protected_callback",
+      "address": "0x80152d58",
+      "prototype": "0x8007efc8",
+      "size": 4,
+      "status": "Alias of existing canonical guest RAM state; no independent host storage",
+      "extent": "Address-only unsized linker identity; size field is a binding view, not original object extent or implementation evidence"
+    },
+    {
+      "name": "sf_stream_flushed_callback",
+      "address": "0x80080750",
+      "prototype": "0x8007fed0",
+      "size": 4,
+      "status": "Alias of existing canonical guest RAM state; no independent host storage",
+      "extent": "Address-only unsized linker identity; size field is a binding view, not original object extent or implementation evidence"
+    },
+    {
+      "name": "gCameraArray",
+      "address": "0x8012D698",
+      "prototype": "0x8012D840",
+      "size": 160,
+      "extent": "Authored bounded prefix only; original full array extent/type unknown"
+    },
+    {
+      "name": "gScrimModel",
+      "address": "0x801164DC",
+      "prototype": "0x8010FE30",
+      "size": 4
     }
   ]
 }

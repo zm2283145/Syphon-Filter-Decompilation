@@ -872,42 +872,7 @@ sint32 sub_80040FDC(sint32 a1, sint32 a2, sint32 a3, sint32 a4)
     return a1;
 }
 
-sint32 sf_FlushStreamRequests(sint32 a1)
-{
-    FUNCTION_MARKER(0x80082ED4u, "SCUS_942.40");
-    uint32 node = r_u32(0x80115C68u + (r_u32(SF_ADDR_gSystemState) ? 0xED4u : 0xDA0u));
-    uint32 result = r_u32(0x80115C68u + 0x434u);
-    if (result)
-    {
-        uint32 object = r_u32(result);
-        result = r_u32(object + 24u);
-        if (result == (uint32)a1)
-        {
-            result = 0x80152D58u;
-            if (r_u32(object + 16u) != result)
-            {
-                w_u32(object + 16u, 0x80080750u);
-                result = 0xFFFFFFFFu;
-                w_u32(object + 28u, result);
-                w_u32(0x80115C68u + 0x434u, 0);
-            }
-        }
-    }
-    while (node)
-    {
-        uint32 object = r_u32(node);
-        uint32 next = r_u32(node + 8u);
-        result = r_u32(object + 24u);
-        if (result == (uint32)a1)
-        {
-            uint32 head = r_u32(SF_ADDR_gSystemState) ? SF_ADDR_gStreamReqListPause : SF_ADDR_gStreamReqListRun;
-            result = sf_list_remove_legacy_result(head, node);
-            w_u32(object + 28u, 0xFFFFFFFFu);
-        }
-        node = next;
-    }
-    return (sint32)result;
-}
+
 
 sint32 sub_80059108(sint32 a1)
 {

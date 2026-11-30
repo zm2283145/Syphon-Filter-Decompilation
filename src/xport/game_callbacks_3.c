@@ -99,12 +99,10 @@ uint32 sub_80082358(void);
 uint32 sub_800823B0(sint32 a1, sint32 a2, sint32 a3, uint32 a4, sint32 a9, sint32 a10);
 sint32 sf_StreamLock(void);
 uint32 sub_80082724(void);
-void sf_FlushStreamReqList(uint32 a1);
 uint32 sub_8008294C(unsigned __int8 a1);
 uint32 sub_80082DE0(void);
 void sub_80082E40(void);
 void sub_80082EC0(void);
-sint32 sf_FlushStreamRequests(sint32 a1);
 uint32 sf_HotboxInit(sint32 a1);
 sint32 sub_800830AC(uint32 a1);
 uint32 sub_800834D8(void);
@@ -620,7 +618,8 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80082ED4u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sf_FlushStreamRequests((sint32)args[0]);
+        sf_FlushStreamRequests((sint32)args[0]);
+        *result = 0;
         return 1;
     case 0x80082FD8u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);

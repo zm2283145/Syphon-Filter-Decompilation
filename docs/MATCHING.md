@@ -758,3 +758,67 @@ comparisons. Root0 contributes 121,920 unique cases from 146,304 raw cases after
 excluding 24,384 repeated native routes across its two profiles. Repeated hosts
 and reruns, retained tests, independent ISA/auditor cases and original/model-only
 checks are excluded. These counts describe verification, not matching progress.
+
+## Frame axes, movement and stream callers (batch 19)
+
+Twelve routines add 932 exact bytes, bringing the main-core total to
+**111 routines / 13,484 bytes (1.3820%)**. Each also reproduces its complete
+prototype counterpart. See `config/reconstruction_batch19.json`.
+
+| Routine | Retail address | Exact bytes |
+| --- | --- | ---: |
+| EGSFrameGetLocalX | 0x800DCACC | 80 |
+| EGSFrameGetLocalY | 0x800DCB1C | 80 |
+| EGSFrameGetLocalZ | 0x800DCB6C | 80 |
+| FlushStreamReqList | 0x800828A4 | 84 |
+| FlushAllStreamRequests | 0x800828F8 | 84 |
+| FlushStreamRequests | 0x80082ED4 | 260 |
+| EGSFrameSetPositionLocal | 0x800DC978 | 36 |
+| EGSFrameMove | 0x800DC9D8 | 148 |
+| EGSFrameMoveLocal | 0x800DCA6C | 36 |
+| EGSDisplayGetDefaultCamera | 0x800CB544 | 16 |
+| EGSAnimSetReferenceAnim | 0x800CB554 | 16 |
+| EGSDisplayRegisterScrimModel | 0x800CB564 | 12 |
+
+The report has 1,964 provisional spans, including 1,853 unmatched spans, in
+152 build groups. DefaultCamera and RegisterScrimModel provide two newly
+evidenced starts. No original source-file ownership is established for this
+batch. MAP names, paired callers, helper relationships and the ordered tiny
+function cluster support the identities; tiny fingerprints alone are ambiguous.
+
+Axis getters call the real rotation routine, then sign-extend three column
+halfwords into sequential XYZ stores. They return 0 and leave output+12 alone.
+Their direct adversarial rotation-contract tests remain a separate profile.
+Move always consumes and adds all three delta words after GetPosition, even on
+a getter error; only getter success invokes SetPosition. The local wrappers pass
+the frame itself as relative. Wrapped additions, callback reloads and forwarded
+results are preserved. The native stored-relative ABI retains its verified
+32-bit frame-address domain.
+
+Separate chain tests execute original and recovered Move/MoveLocal with the real
+GetPosition and SetPosition bodies. Only MatrixInvert, ApplyMatrixLV and
+TransformPoint remain explicit contracts. Their configured external mutation
+probe is distinct from Move's high native local output; event relationships
+check the actual local data flow without inventing ambient stack values.
+
+Stream routines reuse canonical guest RAM and the recovered ListRemove rather
+than allocating another native global owner. An isolated profile replaces only
+the stream dependency adapters for mutation testing. Captured request/next
+pointers, queue selection after callbacks and post-call status writes remain
+observable. CdControlF retains the existing byte command boundary and remains
+an unverified driver dependency. Prototype AckVram identifies its protected
+callback word; the corresponding retail word stays opaque. Located callers
+support selected void APIs, without asserting that incidental original v0 is 0.
+
+The named camera global exposes an authored 160-byte prefix with its reference
+word at +0x9C. This does not establish a camera array extent or the original full
+type, and does not substitute the app-level SfCamera view. Native test backing
+and production guest memory stay explicit. Full opaque setter words are retained;
+the getter preserves full native pointer identity in host tests.
+
+The batch adds 132,666 original-versus-C comparisons, for 1,356,855 cumulative
+comparisons. This includes real rotation/position/ListRemove chains and six
+true 64-bit head-window cases. It excludes 4,608 C-only reference sequences,
+original-only stack-alias/read observations, repeated hosts and reruns. Lower
+SDK contracts, driver internals, GTE backend behavior and hardware timing remain
+outside these proofs.

@@ -213,7 +213,6 @@ void sub_80017ED8(uint32 a1, uint32 a2);
 sint32 sub_80085D04(uint32 a1, sint32 a2);
 uint32 sub_8003BD80(void);
 sint32 sub_80040FDC(sint32 a1, sint32 a2, sint32 a3, sint32 a4);
-sint32 sf_FlushStreamRequests(sint32 a1);
 sint32 sub_80059108(sint32 a1);
 sint32 sub_80025C04(void);
 sint32 sub_800937DC(sint32 a1, uint32 a2);
@@ -311,7 +310,6 @@ sint32 sf_JoystickIsDirInputDeactivated(void);
 sint32 sub_80049ACC(void);
 sint32 sub_80040B50(uint32 a1, uint32 a2);
 sint32 sub_8006E4FC(sint32 a1, sint32 a2);
-sint32 sf_EGSFrameGetLocalZ(uint32 a1, uint32 a2, uint32 a3);
 sint32 sf_GetVoiceFromField(sint32 a1, uint32 a2);
 uint32 sub_80086208(uint32 a1, uint32 a2, uint32 a3);
 sint32 sub_80073B28(sint32 a1, uint32 a2);
@@ -650,7 +648,6 @@ sint32 sf_iCollisionPhysicsFaceGetFrictionForceValue(sint32 a1, uint32 a2);
 sint32 sub_80085024(uint32 a1);
 sint32 sf_SysUpdateMusicExciteLevel(sint32 a1);
 sint32 sub_80022940(sint32 a1);
-void sf_FlushStreamReqList(uint32 a1);
 sint32 sf_SpriteCreateFootFx(sint32 a1);
 sint32 sub_8001987C(sint32 a1, uint32 a2, sint8 a3, uint32 a4);
 uint32 sf_SpuWrite(uint32 a1, uint32 a2);
@@ -979,7 +976,6 @@ sint32 sub_8006C12C(unsigned __int8 a1);
 void sf_EGSDisplayTransformWorldToScreen(uint32 A0, uint32 a2);
 sint32 sub_800C64C0(unsigned __int8 a1, sint32 a2);
 void sf_EGSDisplayPacketAreaFree(void);
-sint32 sf_EGSFrameGetLocalY(uint32 a1, uint32 a2, uint32 a3);
 sint32 sub_80049DCC(void);
 sint32 sf_EGSGeometry_VectorToRotationMatrix(uint32 a1, sint32 a2, uint32 a3);
 sint32 sf_FriendlyRevertPlayerAndCameraFaceListsAfterUse(void);
@@ -1536,10 +1532,29 @@ void sf_EGSListRemove(uint32 head,uint32 node);
 uint32 sf_list_remove_legacy_result(uint32 head,uint32 node);
 uint32 sf_list_remove_check_stream_requests(uint32 head,uint32 node);
 
+sint32 sf_EGSFrameGetLocalX(uint32 frame,uint32 relative,uint32 output);
+sint32 sf_EGSFrameGetLocalY(uint32 frame,uint32 relative,uint32 output);
+sint32 sf_EGSFrameGetLocalZ(uint32 frame,uint32 relative,uint32 output);
+
+void sf_FlushStreamReqList(uint32 head);
+void sf_FlushAllStreamRequests(void);
+void sf_FlushStreamRequests(uint32 owner);
+void sf_stream_list_remove_guest(uint32 head,uint32 node);
+sint32 sf_stream_cd_control(uint32 command,uint32 parameter);
+
+sint32 sf_EGSFrameSetPositionLocal(uint32 frame,uint32 position);
+sint32 sf_EGSFrameMove(uint32 frame,uint32 relative,uint32 delta);
+sint32 sf_EGSFrameMoveLocal(uint32 frame,uint32 delta);
+
+/* Merge into production game_draft_signatures.h and host game_draft.h.
+ * Host declarations additionally use existing SF_TEST_EXPORT. */
+void sf_EGSAnimSetReferenceAnim(uint32 reference_animation);
+uint32 sf_EGSDisplayGetDefaultCamera(void);
+void sf_EGSDisplayRegisterScrimModel(uint32 model);
+
 #endif
 sint32 sub_8014EE38(uint32 record, sint32 kind);
 sint32 sub_80153D88(uint32 record, uint32 output);
-void sub_800CB554(uint32 object);
 uint32 sub_800EAC44(sint32 input);
 
 

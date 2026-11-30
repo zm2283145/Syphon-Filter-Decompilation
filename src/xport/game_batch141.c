@@ -1,11 +1,7 @@
 #include "symbol_addresses.h"
 #include "game_draft.h"
 
-void sub_800CB554(uint32 object)
-{
-    FUNCTION_MARKER(0x800CB554u, "SCUS_942.40");
-    w_u32(0x8012D734u, object);
-}
+
 
 sint32 sub_80153D88(uint32 record, uint32 output)
 {

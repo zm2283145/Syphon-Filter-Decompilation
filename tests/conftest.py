@@ -211,3 +211,35 @@ def root0_original():
     import mips_leaf
     from root0_mips_observer import build_observer
     return build_observer((ROOT/'tests/mips_leaf.py').read_text(),mips_leaf.MipsArithmeticOverflow)
+
+@pytest.fixture(scope='session')
+def axes_contract_native():
+    return ctypes.CDLL(str(build(stub_axes_rotation=True)))
+
+@pytest.fixture(scope='session')
+def prototype_axes_contract_native():
+    return ctypes.CDLL(str(build(prototype=True,stub_axes_rotation=True)))
+
+@pytest.fixture(scope='session')
+def stream_contract_native():
+    return ctypes.CDLL(str(build(stub_stream_remove=True)))
+
+@pytest.fixture(scope='session')
+def prototype_stream_contract_native():
+    return ctypes.CDLL(str(build(prototype=True,stub_stream_remove=True)))
+
+@pytest.fixture(scope='session')
+def real_stream_native(native):
+    return native
+
+@pytest.fixture(scope='session')
+def prototype_real_stream_native(prototype_native):
+    return prototype_native
+
+@pytest.fixture(scope='session')
+def frame_positions_contract_native():
+    return ctypes.CDLL(str(build(stub_frame_positions=True)))
+
+@pytest.fixture(scope='session')
+def prototype_frame_positions_contract_native():
+    return ctypes.CDLL(str(build(prototype=True,stub_frame_positions=True)))

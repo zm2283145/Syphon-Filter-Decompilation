@@ -313,26 +313,7 @@ sint32 sub_80022940(sint32 a1)
     return v3;
 }
 
-sint32 sf_FlushStreamReqList(uint32 a1)
-{
-    FUNCTION_MARKER(0x800828A4u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    int *a1_view = SF_DRAFT_PTR(int, a1);
-    int v2;
-    int v3;
-    int result;
-    v2 = *a1_view;
-    if (*a1_view)
-    {
-        do
-        {
-            v3 = *SF_DRAFT_PTR(_DWORD, (v2 + 8));
-            result = sub_800DE6E0(sf_draft_guest_address(a1_view));
-            v2 = v3;
-        } while (v3);
-    }
-    return result;
-}
+
 
 BOOL sf_SpriteCreateFootFx(sint32 a1)
 {

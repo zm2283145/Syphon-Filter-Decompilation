@@ -883,6 +883,123 @@
       "returns_value": false,
       "argument_count": 2,
       "test_kind": "list_remove"
+    },
+    {
+      "name": "EGSFrameGetLocalX",
+      "retail": "0x800dcacc",
+      "prototype": "0x800d66ec",
+      "size": 80,
+      "prototype_size": 80,
+      "returns_value": true,
+      "argument_count": 3,
+      "test_kind": "axes"
+    },
+    {
+      "name": "EGSFrameGetLocalY",
+      "retail": "0x800dcb1c",
+      "prototype": "0x800d673c",
+      "size": 80,
+      "prototype_size": 80,
+      "returns_value": true,
+      "argument_count": 3,
+      "test_kind": "axes"
+    },
+    {
+      "name": "EGSFrameGetLocalZ",
+      "retail": "0x800dcb6c",
+      "prototype": "0x800d678c",
+      "size": 80,
+      "prototype_size": 80,
+      "returns_value": true,
+      "argument_count": 3,
+      "test_kind": "axes"
+    },
+    {
+      "name": "FlushStreamReqList",
+      "retail": "0x800828a4",
+      "prototype": "0x800820f8",
+      "size": 84,
+      "prototype_size": 84,
+      "returns_value": false,
+      "argument_count": 1,
+      "test_kind": "stream"
+    },
+    {
+      "name": "FlushAllStreamRequests",
+      "retail": "0x800828f8",
+      "prototype": "0x8008214c",
+      "size": 84,
+      "prototype_size": 84,
+      "returns_value": false,
+      "argument_count": 0,
+      "test_kind": "stream"
+    },
+    {
+      "name": "FlushStreamRequests",
+      "retail": "0x80082ed4",
+      "prototype": "0x80082658",
+      "size": 260,
+      "prototype_size": 260,
+      "returns_value": false,
+      "argument_count": 1,
+      "test_kind": "stream"
+    },
+    {
+      "name": "EGSFrameSetPositionLocal",
+      "retail": "0x800dc978",
+      "prototype": "0x800d6598",
+      "size": 36,
+      "prototype_size": 36,
+      "returns_value": true,
+      "argument_count": 2,
+      "test_kind": "move"
+    },
+    {
+      "name": "EGSFrameMove",
+      "retail": "0x800dc9d8",
+      "prototype": "0x800d65f8",
+      "size": 148,
+      "prototype_size": 148,
+      "returns_value": true,
+      "argument_count": 3,
+      "test_kind": "move"
+    },
+    {
+      "name": "EGSFrameMoveLocal",
+      "retail": "0x800dca6c",
+      "prototype": "0x800d668c",
+      "size": 36,
+      "prototype_size": 36,
+      "returns_value": true,
+      "argument_count": 2,
+      "test_kind": "move"
+    },
+    {
+      "name": "EGSDisplayGetDefaultCamera",
+      "prototype": "0x800C5D28",
+      "retail": "0x800CB544",
+      "size": 16,
+      "returns_value": true,
+      "argument_count": 0,
+      "test_kind": "display_reference"
+    },
+    {
+      "name": "EGSAnimSetReferenceAnim",
+      "prototype": "0x800C5D38",
+      "retail": "0x800CB554",
+      "size": 16,
+      "returns_value": false,
+      "argument_count": 1,
+      "test_kind": "display_reference"
+    },
+    {
+      "name": "EGSDisplayRegisterScrimModel",
+      "prototype": "0x800C5D48",
+      "retail": "0x800CB564",
+      "size": 12,
+      "returns_value": false,
+      "argument_count": 1,
+      "test_kind": "display_reference"
     }
   ]
 }

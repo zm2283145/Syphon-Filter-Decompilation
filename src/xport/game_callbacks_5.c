@@ -82,8 +82,6 @@ sint32 sf_EGSFrameSetRotationMatrix(sint32 a1, uint32 a2, uint32 a3);
 sint32 sf_EGSFrameSetMatrixParent(sint32 a1, sint32 a2);
 sint32 sf_EGSFrameSetMatrix(uint32 a1, uint32 a2, sint32 a3);
 sint32 sf_EGSFrameSetPositionParent(uint32 object, uint32 vector);
-sint32 sf_EGSFrameGetLocalY(uint32 a1, uint32 a2, uint32 a3);
-sint32 sf_EGSFrameGetLocalZ(uint32 a1, uint32 a2, uint32 a3);
 sint32 sf_EGSFrameGetLocalAxes(uint32 a1, uint32 a2, uint32 a3, uint32 a4, uint32 a9);
 sint32 sf_EGSFrameSetLocalAxes(sint32 a1, uint32 a2, uint32 a3, uint32 a4, uint32 a9);
 sint32 sf_EGSFrameSetOrientation(sint32 a1, uint32 a2, uint32 a3, sint32 a4);

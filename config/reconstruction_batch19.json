@@ -1,0 +1,259 @@
+{
+  "status": "Twelve ordinary-C routines reproduce the complete retail and prototype functions. Final shared full-suite and ROM-free validation are recorded in the batch commit.",
+  "functions": [
+    {
+      "name": "EGSFrameGetLocalX",
+      "retail": "0x800dcacc",
+      "prototype": "0x800d66ec",
+      "size": 80,
+      "prototype_size": 80,
+      "returns_value": true,
+      "argument_count": 3,
+      "test_kind": "axes",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "retail_exact_sha256": "74101206d8bb82a464e671126b87fad6857514107c2732e2506497f4552e54b3",
+      "prototype_exact_sha256": "9d973de5736f739b18699675247a22f5a764867f767af2336f39d0e46d4b223c"
+    },
+    {
+      "name": "EGSFrameGetLocalY",
+      "retail": "0x800dcb1c",
+      "prototype": "0x800d673c",
+      "size": 80,
+      "prototype_size": 80,
+      "returns_value": true,
+      "argument_count": 3,
+      "test_kind": "axes",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "retail_exact_sha256": "c76d25fe58a2708b35b47aa2ab9094796c5a2db4b619b4cad6b59b4d76a88d95",
+      "prototype_exact_sha256": "3bf0995ade49c15ccae31cb63a88567c71b57e15775e9ff469fae0be0e2f2423"
+    },
+    {
+      "name": "EGSFrameGetLocalZ",
+      "retail": "0x800dcb6c",
+      "prototype": "0x800d678c",
+      "size": 80,
+      "prototype_size": 80,
+      "returns_value": true,
+      "argument_count": 3,
+      "test_kind": "axes",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "retail_exact_sha256": "6e3ee7c2f0430c763b0a93085ef285a88290720417a1d265203a228e1b683b7e",
+      "prototype_exact_sha256": "6819bc9b6a3f428b9ae8a6f6cfa9beec64b49dbf9e4f25fe1e3108fd5a128de6"
+    },
+    {
+      "name": "FlushStreamReqList",
+      "retail": "0x800828a4",
+      "prototype": "0x800820f8",
+      "size": 84,
+      "prototype_size": 84,
+      "returns_value": false,
+      "argument_count": 1,
+      "test_kind": "stream",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "retail_exact_sha256": "a10ee983b1db053d87d5bc8ba6b484e14849965e5b718c060dadbf8bf2b76692",
+      "prototype_exact_sha256": "5fff1d34e9b478867091ad09ffe0a2c999bcede1bf6525f54e8b8d4438aa9132"
+    },
+    {
+      "name": "FlushAllStreamRequests",
+      "retail": "0x800828f8",
+      "prototype": "0x8008214c",
+      "size": 84,
+      "prototype_size": 84,
+      "returns_value": false,
+      "argument_count": 0,
+      "test_kind": "stream",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "retail_exact_sha256": "e1208bb01d0cc4dced24f5e4ab34427cd8379ed3d570337b47c89f1bf6ad07ef",
+      "prototype_exact_sha256": "e7c63e49c75fee3559c51e91e274983c183c5c67053eb3337e7bad11218c03c1"
+    },
+    {
+      "name": "FlushStreamRequests",
+      "retail": "0x80082ed4",
+      "prototype": "0x80082658",
+      "size": 260,
+      "prototype_size": 260,
+      "returns_value": false,
+      "argument_count": 1,
+      "test_kind": "stream",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "retail_exact_sha256": "aa48c89398d7e91b8b9287495dec60b8e5f884de475fda0d1c8a3dc39e0cf17a",
+      "prototype_exact_sha256": "5980cbfb32eec499e43fab3afcfbce136494bd487cecf9f06ec45e9892582c8b"
+    },
+    {
+      "name": "EGSFrameSetPositionLocal",
+      "retail": "0x800dc978",
+      "prototype": "0x800d6598",
+      "size": 36,
+      "prototype_size": 36,
+      "returns_value": true,
+      "argument_count": 2,
+      "test_kind": "move",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "retail_exact_sha256": "9a432e5368dd291907cce0eccc87de8af6c2cca5aa9adff887ad2e6f00e1c2da",
+      "prototype_exact_sha256": "06b95c7d5189011392d4e410de10eca817930870cfc260f1ef0b98624e380252"
+    },
+    {
+      "name": "EGSFrameMove",
+      "retail": "0x800dc9d8",
+      "prototype": "0x800d65f8",
+      "size": 148,
+      "prototype_size": 148,
+      "returns_value": true,
+      "argument_count": 3,
+      "test_kind": "move",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "retail_exact_sha256": "8b106919445185ff685b5e0789217a9783a6db010cc75bfaee2739ff8aeadfe1",
+      "prototype_exact_sha256": "65bcbc4cf653cf9147b70443b6632dc34bc0e2cd70c4eacd6c85b688c0b01967"
+    },
+    {
+      "name": "EGSFrameMoveLocal",
+      "retail": "0x800dca6c",
+      "prototype": "0x800d668c",
+      "size": 36,
+      "prototype_size": 36,
+      "returns_value": true,
+      "argument_count": 2,
+      "test_kind": "move",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "retail_exact_sha256": "11dba1f6d326ee62838eba26d136d11c932f706b55df5b5da188d690ae9d3489",
+      "prototype_exact_sha256": "b587f916752f1a5d101e9cb72119fe4a28576f8ea611ba528d7b538e944d408e"
+    },
+    {
+      "name": "EGSDisplayGetDefaultCamera",
+      "prototype": "0x800C5D28",
+      "retail": "0x800CB544",
+      "size": 16,
+      "returns_value": true,
+      "argument_count": 0,
+      "test_kind": "display_reference",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "retail_exact_sha256": "84ef4efd37217af43582df048c1a4ce68b48414bfecdf94a704c22cca674f946",
+      "prototype_exact_sha256": "c76ad40241c6fdd2b5ba42cf6fe19fc77ce47f6be56bb1664c4894d910fcd553"
+    },
+    {
+      "name": "EGSAnimSetReferenceAnim",
+      "prototype": "0x800C5D38",
+      "retail": "0x800CB554",
+      "size": 16,
+      "returns_value": false,
+      "argument_count": 1,
+      "test_kind": "display_reference",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "retail_exact_sha256": "d6b040a4d75de5294e95ea31aa83a5197a1ed7b7adad0b058497a94994813dda",
+      "prototype_exact_sha256": "0970219eb72b3d0d17f39fc127791d8f185d1ce3406033f71220b854d5916210"
+    },
+    {
+      "name": "EGSDisplayRegisterScrimModel",
+      "prototype": "0x800C5D48",
+      "retail": "0x800CB564",
+      "size": 12,
+      "returns_value": false,
+      "argument_count": 1,
+      "test_kind": "display_reference",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "retail_exact_sha256": "12bf35d431c1686ad7aad4cfcf24c4bf6681befd0e761b9bdf67dc3a909f345f",
+      "prototype_exact_sha256": "f8078bfcbf0c65c1535ba682e5ad10bfb0ed5e0506d1f02951afdbeb5fedb107"
+    }
+  ],
+  "added_matched_code_bytes": 932,
+  "cumulative_matched_code_bytes": 13484,
+  "cumulative_exact_routines": 111,
+  "definition_consolidations": [
+    {
+      "name": "sf_FlushStreamReqList",
+      "before": 2,
+      "after": 1
+    }
+  ],
+  "scope": {
+    "main_core_bytes": 975656,
+    "overlays_included": false,
+    "provisional_code_spans": 1964,
+    "unmatched_code_spans": 1853,
+    "source_entries": 1447,
+    "prototype_only_candidates": 511,
+    "unidentified_boundaries": 6,
+    "report_build_groups": 152,
+    "original_relative_source_paths": 35,
+    "newly_evidenced_entries": [
+      "0x800CB544",
+      "0x800CB564"
+    ]
+  },
+  "source_attribution": "All12 prototype names are direct MAP identities. Retail identities use complete paired code, SDK/helper relationships and corroborated layout/callers. Original source-file ownership is unknown for this batch. Descriptive modules, variables, field and partial-type names remain authored. No new direct filename attribution or original folder layout is claimed.",
+  "identity": {
+    "axes": "Y/Z are independently paired through the268-byte updater at retail19E18/prototype19894. X has no direct main JAL; its transfer uses the ordered XYZ cluster, distinct columns and independently identified rotation helper.",
+    "reference": "Tiny fingerprints alone are ambiguous. Ordered prototype MAP entries, the independently paired288-byte TransformWorldPointToScreen predecessor and camera/scrim globals corroborate the cluster.",
+    "stream": "Located callers discard or overwrite selected void results. FlushAll internally forwards incidentalv0; located MENU.OVL consumers overwrite it or reach another call. Dynamic/indirect/unloaded callers remain outside this evidence.",
+    "inventory": "DefaultCamera and RegisterScrimModel are two new source-evidenced starts. Known entry spans and unknown boundaries remain provisional; unit count is not source-file/task count."
+  },
+  "abi": {
+    "axes": "GetRotationMatrix called once, then three sequential signed-halfword loads and word stores. Constant0 return, output+12 unchanged. Rotation helper result is ignored.",
+    "move": "GetPosition first; all three wrapped unsigned32 additions run even on a nonzero getter result. Delta loads follow the call and interleave stores. Only getter0 invokes SetPosition; selected result is forwarded.",
+    "local_wrappers": "Pass the input frame itself as relative, not null or its parent. Native stored-relative ABI remains SfAddress/32bit; low-address frames are required in the verified wrapper domain.",
+    "stream": "Void canonical APIs with dispatch0; captured next/request and post-call status writes preserved. State and queue selection reload after relevant callbacks. Original incidental scalar values are not asserted universally zero.",
+    "reference": "Getter returns native uintptr_t identity or canonical guest32 camera address. Opaque setter words retain all32 bits; setters are void and dispatch0. Original full camera type/array extent unknown."
+  },
+  "ownership": {
+    "stream": "Existing canonical guest RAM owns system/run/pause/current/terrain-pause state. No independent host stream globals; native and guest real Remove adapters use the same recovered guest implementation.",
+    "address_only_labels": "Unsized queue-head and callback linker identities preserve address formation. The binding size field is a view, not original object extent or implementation proof.",
+    "protected_callback": "Prototype8007EFC8 is MAP AckVram; retail80152D58 remains opaque and is not claimed as a retail AckVram implementation.",
+    "camera": "Named gCameraArray is exposed as authored160-byte prefix only, reference word+0x9C. Native test backing and guest production memory are explicitly separate; existing app-level SfCamera is not substituted.",
+    "scrim": "Named gScrimModel uses a4-byte word view; original model semantics remain opaque."
+  },
+  "profiles": {
+    "default": "Real recovered rotation, position, Move and guest ListRemove retained. Lower numerical helpers and CD driver remain explicit contracts.",
+    "axes_rotation_contract": "Removes exactly native/guest GetRotationMatrix; one explicit axes provider supplies mutations and arbitrary scalar results.",
+    "frame_positions_contract": "Removes exactly native/guest GetPosition and SetPosition. Real MoveLocal-to-Move remains composed; default position implementations are unchanged.",
+    "stream_remove_contract": "Replaces only stream Remove dependency adapters. Canonical EGSListRemove remains available; arbitrary isolated list/sprite contracts remain separate.",
+    "production": "Project selects only recovered guest modules and thin stream forwarding, with existing CdControlF uint8 command boundary. Host/native providers, runtimes and test hooks are excluded."
+  },
+  "behavior_comparisons": {
+    "axis_direct_contracts": 20736,
+    "axis_real_rotation_chains": 10368,
+    "stream_contract_and_real_remove": 6912,
+    "stream_true64bit_head_windows": 6,
+    "move_direct_contracts": 27648,
+    "move_real_position_chains": 27648,
+    "reference_original": 39348,
+    "added_original_comparisons": 132666,
+    "cumulative_original_comparisons": 1356855,
+    "excluded_reference_C_only_sequences": 4608,
+    "excluded_axis_MIPS_only_stack_cases": 27,
+    "excluded_move_MIPS_only_stack_cases": 30,
+    "excluded_move_original_only_read_observers": 4,
+    "count_scope": "Counts original-versus-C cases across build and implementation routes once. Repeated hosts/reruns, C-only reference sequences, independent ISA/model-only cases and original-only observers are excluded. Numerical/driver contracts do not certify backend or hardware timing."
+  },
+  "validation": {
+    "new_shared_header_prototype_slots": 12,
+    "fresh_retail_ps1_slots": 111,
+    "windows_new_and_tools_focused": 234,
+    "read_only_audit": "Reference/axes/Move selection, declarations, default owners and repeatable dependency keys reviewed across10 profiles. Independent stream review found no actionable issue. This is not a warm compile benchmark.",
+    "full_host_suites": "See final batch commit and GitHub CI results.",
+    "source_only": "Full next-commit index guard, genuine objdiff report and fresh ROM-free rebuild required. Original inputs, maps, data payloads and compiler artifacts remain ignored."
+  }
+}
