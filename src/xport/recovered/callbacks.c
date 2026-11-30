@@ -611,6 +611,65 @@ case 0x800172B4u:
     if(argc<1u || args==NULL)return -1;
     *result=sf_LevelGameObjectIsInvisibleClass((sint16)args[0]);return 1;
 
+case 0x8001704Cu:
+    if(argc<2u || args==NULL)return -2;
+    *result=(uint32)sf_LevelGetGameObjectMatrix((sint32)args[0],args[1]);return 1;
+
+case 0x80017270u:
+    if(argc<2u || args==NULL)return -2;
+    *result=(uint32)sf_LevelGetModel((sint32)args[0],args[1]);return 1;
+
+case 0x800DA52Cu:
+    {
+        uint32 a,b,value;
+        if(argc<2u || args==NULL)return -2;
+        a=args[0];b=args[1];
+        value=(uint32)sf_EGSMathINT_Solve2LinearEquationsIn2Unknowns(a,b);
+        if(result)*result=value;
+        return 1;
+    }
+case 0x800DA5C0u:
+    {
+        uint32 a,b,value;
+        if(argc<2u || args==NULL)return -2;
+        a=args[0];b=args[1];
+        value=(uint32)sf_EGSMathINT_ValueGetScaleForMultiplication((sint32)a,b);
+        if(result)*result=value;
+        return 1;
+    }
+
+case 0x80017244u:
+    if(argc<2u || args==NULL)return -2;
+    *result=(uint32)sf_LevelGetHMDModel((sint32)args[0],(sint32)args[1]);return 1;
+
+case 0x800E42D8u:
+    *result=sf_CheckCallback();return 1;
+case 0x800ED414u:
+    *result=sf_CdStatus();return 1;
+
+case 0x800ED598u:
+    if(argc<1u || args==NULL)return -1;
+    *result=sf_CdSyncCallback(args[0]);return 1;
+
+case 0x800D9500u:
+    {
+        uint32 input,output,value;
+        if(argc<2u || args==NULL)return -2;
+        input=args[0];output=args[1];
+        value=(uint32)sf_EGSMath_VectorFIXtoINT(input,output);
+        if(result)*result=value;
+        return 1;
+    }
+case 0x800D9DE4u:
+    {
+        uint32 input,output,value;
+        if(argc<2u || args==NULL)return -2;
+        input=args[0];output=args[1];
+        value=(uint32)sf_EGSMath_VectorHalf(input,output);
+        if(result)*result=value;
+        return 1;
+    }
+
     default:
         return 0;
     }

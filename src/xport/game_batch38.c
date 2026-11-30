@@ -774,12 +774,7 @@ sint32 sf_EGSDisplayBuildLineG(uint32 a1, sint32 a2, sint32 a3, sint32 a4, sint3
     return result;
 }
 
-sint32 sf_LevelGetHMDModel(sint32 a1, sint32 a2)
-{
-    FUNCTION_MARKER(0x80017244u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    return sf_EGSHogGetBlockByName(sf_draft_guest_address(*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3424))), a1, a2);
-}
+/* Verified HMD wrapper moved to recovered/level_resources.c. */
 
 sint32 sf_SsSepStop(sint16 a1, sint16 a2)
 {

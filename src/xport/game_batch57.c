@@ -2,7 +2,6 @@
 #include "game_draft.h"
 /* TODO Resolve exact missing SDK declarations and adapters */
 
-extern uint32 sf_CdSyncCallback();
 extern uint32 sf_CdControlF();
 extern uint32 sub_800FDB74();
 

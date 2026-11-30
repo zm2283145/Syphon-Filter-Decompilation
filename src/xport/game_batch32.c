@@ -1036,40 +1036,7 @@ sint32 sub_8007FFD0(uint32 a1, uint32 a2)
     return v2 + ((v5 + v8) >> 2);
 }
 
-BOOL sf_EGSMathINT_Solve2LinearEquationsIn2Unknowns(uint32 a1, uint32 a2)
-{
-    FUNCTION_MARKER(0x800DA52Cu, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    int *a1_view = SF_DRAFT_PTR(int, a1);
-    _DWORD *a2_view = SF_DRAFT_PTR(_DWORD, a2);
-    int v2;
-    int v3;
-    int v4;
-    int v5;
-    int v6;
-    int v7;
-    int v8;
-    int v9;
-    int v10;
-    int v11;
-    sint32 result;
-    v2 = a1_view[1];
-    v3 = a1_view[3];
-    v4 = *a1_view;
-    v5 = v2 * v3;
-    v6 = a1_view[4];
-    v7 = v6 * *a1_view;
-    v8 = a1_view[5];
-    v9 = v8 * v2;
-    v10 = a1_view[2];
-    v11 = v10 * v3;
-    a2_view[2] = v5 - v7;
-    *a2_view = v5 - v7;
-    a2_view[1] = v9 - v10 * v6;
-    result = *a2_view == 0;
-    a2_view[3] = v11 - v8 * v4;
-    return result;
-}
+/* Reconstructed in recovered/; sole implementation moved. */
 
 sint32 sub_80025B90(sint16 a1, sint32 a2)
 {

@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "c20bc9033efd965bf23b02c58fc681782b1c9ae9cea1c270fb17cdf510daba83",
+  "source_digest": "2114779f5e5f23f461f30f0bfb0eebea0640d271b549f7304bea883e3ffd23c8",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -1908,6 +1908,141 @@
       "target_size": 220,
       "compiled_size": 220,
       "compiled_sha256": "1e9e2b6c6736cb0b4bbae0ecceb3552d1a4f0a2bff09697d2f60497c0f2ab08d",
+      "exact": true
+    },
+    {
+      "name": "LevelGetGameObjectMatrix",
+      "source_path": "src/recovered/level_object_matrix.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8001704C",
+      "target_size": 140,
+      "compiled_size": 140,
+      "compiled_sha256": "33bbbccd8808bfbb1a550a0bc8207fd730a8c630d2a8ac385120d35995d087b3",
+      "exact": true
+    },
+    {
+      "name": "LevelGetModel",
+      "source_path": "src/recovered/level_resources.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80017270",
+      "target_size": 68,
+      "compiled_size": 68,
+      "compiled_sha256": "a520f0a372b12a8fb4b7f8ae989950815022fa7e8e93d48d8d7678850c1b8cb4",
+      "exact": true
+    },
+    {
+      "name": "EGSMathINT_ValueGetScaleForMultiplication",
+      "source_path": "src/recovered/integer_linear.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800da5c0",
+      "target_size": 104,
+      "compiled_size": 104,
+      "compiled_sha256": "cc10bb1f6caf334b84fcb6d3c91f676faa7e12dc5e96ebe2ac7193b1e29f8217",
+      "exact": true
+    },
+    {
+      "name": "EGSMathINT_Solve2LinearEquationsIn2Unknowns",
+      "source_path": "src/recovered/integer_linear.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800da52c",
+      "target_size": 148,
+      "compiled_size": 148,
+      "compiled_sha256": "261a1d1abe3c956a66732ab3ae8757f1d1d3e16b8fd2c63e6094d3747bff3854",
+      "exact": true
+    },
+    {
+      "name": "LevelGetHMDModel",
+      "source_path": "src/recovered/level_resources.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80017244",
+      "target_size": 44,
+      "compiled_size": 44,
+      "compiled_sha256": "10a29bead65ea7738c0b33c554c70854ba51c7fbf259708f3768bc10980a5627",
+      "exact": true
+    },
+    {
+      "name": "CheckCallback",
+      "source_path": "src/recovered/sdk_scalar_getters.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800e42d8",
+      "target_size": 16,
+      "compiled_size": 16,
+      "compiled_sha256": "d4be3027531057ff9a5e418495482c5f3a171f97d51a23d535a8d768a40f0aa3",
+      "exact": true
+    },
+    {
+      "name": "CdStatus",
+      "source_path": "src/recovered/sdk_scalar_getters.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800ed414",
+      "target_size": 16,
+      "compiled_size": 16,
+      "compiled_sha256": "14e976eadba32bf6f9d0906d048c3685c31c0c02d7a478b03471bbc1cb9255c4",
+      "exact": true
+    },
+    {
+      "name": "EGSMath_VectorFIXtoINT",
+      "source_path": "src/recovered/vector_reductions.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800d9500",
+      "target_size": 128,
+      "compiled_size": 128,
+      "compiled_sha256": "ec32e13f51ab8dc76e4a44970cfce9a6b36333cbaadc36147db0fc7c278dbdc5",
+      "exact": true
+    },
+    {
+      "name": "EGSMath_VectorHalf",
+      "source_path": "src/recovered/vector_reductions.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800d9de4",
+      "target_size": 128,
+      "compiled_size": 128,
+      "compiled_sha256": "68f157f805df377163d2eed8c242dd0fbb477d6dec1961a4a2ce54e8fc934a37",
       "exact": true
     }
   ]

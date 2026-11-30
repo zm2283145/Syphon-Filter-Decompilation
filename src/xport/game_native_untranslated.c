@@ -5807,11 +5807,7 @@ uint32 sf_ApplyRotMatrix(uint32 input, uint32 output)
     return output;
 }
 
-uint32 sf_CdSyncCallback(void)
-{
-    fprintf(stderr, "Untranslated native boundary sub_800ED598 (SCUS_942.40)\n");
-    abort();
-}
+/* Opaque callback exchange reconstructed in recovered/cd_sync_callback.c. */
 
 uint32 sf_CdControlB(uint8 command, uint32 parameter, uint32 result)
 {

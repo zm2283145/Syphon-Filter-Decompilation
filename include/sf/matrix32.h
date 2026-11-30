@@ -17,7 +17,7 @@ typedef struct SfMatrix32 {
 #ifndef SF_PS1_MATCHING
 /* Legal object-representation accesses preserve original load groups for
  * partially overlapping caller buffers. No memcpy/restrict/full snapshot. */
-static inline uint32_t sf_get_matrix_read_word(const void *pointer)
+static inline uint32_t sf_get_matrix_read_word(const volatile void *pointer)
 {
     const volatile uint8_t *p=(const volatile uint8_t *)pointer;
     uint32_t a=p[0],b=p[1],c=p[2],d=p[3];
@@ -28,7 +28,7 @@ static inline void sf_get_matrix_write_word(void *pointer,uint32_t word)
     volatile uint8_t *p=(volatile uint8_t *)pointer;
     p[0]=(uint8_t)word;p[1]=(uint8_t)(word>>8);p[2]=(uint8_t)(word>>16);p[3]=(uint8_t)(word>>24);
 }
-static inline uint16_t sf_get_matrix_read_half(const void *pointer)
+static inline uint16_t sf_get_matrix_read_half(const volatile void *pointer)
 {
     const volatile uint8_t *p=(const volatile uint8_t *)pointer;
     uint32_t a=p[0],b=p[1];return(uint16_t)(a|(b<<8));
@@ -46,13 +46,13 @@ static inline void sf_get_matrix_adjust(void *pointer)
     sf_get_matrix_write_half(p+14,0u-sf_get_matrix_read_half(p+14));
     sf_get_matrix_write_word(p+24,0u-sf_get_matrix_read_word(p+24));
 }
-static inline void sf_get_matrix_copy(void *destination,const void *source,uint32_t group)
+static inline void sf_get_matrix_copy(void *destination,const volatile void *source,uint32_t group)
 {
     uint32_t offset=0;
     while(offset<8){
         uint32_t words[4],i,count=8-offset;
         if(count>group)count=group;
-        for(i=0;i<count;++i)words[i]=sf_get_matrix_read_word((const uint8_t *)source+4u*(offset+i));
+        for(i=0;i<count;++i)words[i]=sf_get_matrix_read_word((const volatile uint8_t *)source+4u*(offset+i));
         for(i=0;i<count;++i)sf_get_matrix_write_word((uint8_t *)destination+4u*(offset+i),words[i]);
         offset+=count;
     }

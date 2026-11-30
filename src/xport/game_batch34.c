@@ -378,19 +378,7 @@ sint32 sf_EGSDisplayDeletePoly(sint32 a1, uint32 a2)
 
 /* sf_EGSMemRegisterVariableOverlayEnd moved to s/egsmem.c. */
 
-sint32 sf_LevelGetModel(sint32 a1, uint32 a2)
-{
-    FUNCTION_MARKER(0x80017270u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    _DWORD *a2_view = SF_DRAFT_PTR(_DWORD, a2);
-
-    int result;
-
-    result = sf_EGSHogGetBlockByName((*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3424))), a1, sf_draft_guest_address(a2_view));
-    if (result)
-        *a2_view = 0;
-    return result;
-}
+/* Reconstructed in recovered/; sole implementation moved. */
 
 sint32 sub_80100F64(sint32 a1)
 {

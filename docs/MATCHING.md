@@ -1010,3 +1010,63 @@ Repeated hosts/reruns, the reused3,456-case SDK-provider corpus, C-only ABI/arit
 checks and the previously credited text/face tests are excluded. Fresh source
 and ROM-free gates remain required before publication; exact wrapper code does
 not award matching credit to its unverified dependencies.
+
+## Integer helpers, level resources and SDK state (batch 23)
+
+Nine routines add 792 exact bytes: **153 routines / 17,156 main-core bytes
+(1.7584%)**. All nine have complete prototype counterparts. The regenerated
+inventory contains 1,969 provisional spans, including 1,457 source entries,
+501 prototype-only candidates and 11 unidentified post-function boundaries.
+There are 1,816 unmatched spans and 215 report build groups. Two added span
+boundaries preserve unknown remaining code; they are not invented original
+functions. Overlays/data remain outside the 975,656-byte denominator.
+
+| Routine | Bytes | Preserved observations |
+| --- | ---: | --- |
+| EGSMathINT_ValueGetScaleForMultiplication | 104 | Thresholds, signed extrema, result0 |
+| EGSMathINT_Solve2LinearEquationsIn2Unknowns | 148 | Six captured coefficients, wrapped low products, determinant result |
+| EGSMath_VectorFIXtoINT | 128 | Sequential XYZ stores, original signed-minimum edge |
+| EGSMath_VectorHalf | 128 | Sequential XYZ stores, original signed-minimum edge |
+| LevelGetGameObjectMatrix | 140 | Signed index/count, wrapped stride, grouped matrix copy |
+| LevelGetModel | 68 | Real Hog lookup, output clear on error |
+| LevelGetHMDModel | 44 | Real Hog lookup, full unchanged return, no extra clear |
+| CheckCallback | 16 | Unsigned halfword, exact two-byte observation |
+| CdStatus | 16 | Unsigned CD_status byte |
+
+The integer helpers contain complete CPU arithmetic without numerical SDK
+contracts. Signed64 products fit the coefficient range and reduce to low32
+bits before unsigned subtraction. Solver captures all six inputs before its
+stores. The vector helpers retain the original positive result for INT32_MIN
+after wrapped negation and arithmetic shifting; ordinary signed division is
+different. Native unsigned-byte representation accesses preserve bounded
+overlap, with small production-safe arithmetic headers shared by guest code.
+
+The existing76-byte object view exposes only the observed32-byte matrix at+4,
+while retaining definition0 and an unknown40-byte tail. These are authored
+fields, not recovered original member declarations. gLevelGameObjCount and
+gPermHogFile keep original MAP identities and reuse canonical guest RAM.
+Both resource wrappers execute the existing332-byte archive helper; its bytes
+receive no new credit and its transitive strcmp contract remains explicit.
+The duplicate legacy HMD definitions are removed in favor of one owner.
+
+CheckCallback uses an aligned containing4B binding with the observed halfword
+at+2. Its original global name and preceding bytes remain unknown. Bare backend
+IRQ/vblank CheckCallback behavior is separate and unchanged. CD_status is an
+original name with a minimum1B view. No original data payload is committed.
+
+CdSyncCallback is separately behavior-reviewed production code. It exchanges
+the opaque32-bit CD_cbsync word and returns the complete previous word, without
+native function-pointer conversion or invocation. Its typed one-argument ABI
+replaces an abort stub and two unspecified extern declarations. All six shared
+compiler trials remain nonmatching: CDK16B or PSX20B with different code.
+It receives no exact slot or bytes. CdReadyCallback's backend/stream adapter
+remains unchanged and unpromoted; scalar state tests do not certify async CD
+hardware behavior.
+
+The new instruction-interpreter support and its221 shared regression checks
+are documented in [partial word instructions](MIPS_PARTIAL_WORDS.md). They add
+zero matching credit. The batch adds311,886 original/C comparisons, bringing
+the cumulative count to2,211,402, excluding repeated hosts/reruns, compiler
+trials, reused helper matching bytes, prior classifier revalidation and C-only
+controls. Source ownership/local names remain unknown where not directly
+evidenced; the confirmed original relative path count stays35.

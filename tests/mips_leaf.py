@@ -251,6 +251,34 @@ def execute(code, entry, arguments, memory, memory_base, max_steps=256,
         elif op == 0x21:
             value = read((registers[rs] + signed) & 0xffffffff, 2)
             load = (rt, ((value & 0x7fff) - (value & 0x8000)) & 0xffffffff)
+        elif op in (0x22, 0x26):
+            # Little-endian partial word loads. Base uses the ordinary GPR;
+            # only the merge operand bypasses a pending load to this same rt.
+            address = (registers[rs] + signed) & 0xffffffff
+            word = read(address & ~3, 4)
+            lane = address & 3
+            old = registers[rt]
+            if rt != 0 and pending_load and pending_load[0] == rt:
+                old = pending_load[1]
+                # The earlier delayed value is consumed by this merge, not
+                # exposed as an intermediate architectural register write.
+                pending_load = None
+            if op == 0x22:
+                shift = (3 - lane) * 8
+                value = (old & ((1 << shift) - 1)) | ((word << shift) & 0xffffffff)
+            else:
+                bits = (4 - lane) * 8
+                value = (old & (0xffffffff ^ ((1 << bits) - 1))) | (word >> (lane * 8))
+            load = (rt, value)
+        elif op in (0x2a, 0x2e):
+            # Selected RAM bytes only. No read/modify/write of untouched
+            # neighbors and no forwarding to a normal store source/base.
+            address = (registers[rs] + signed) & 0xffffffff
+            lane = address & 3
+            if op == 0x2a:
+                write(address & ~3, registers[rt] >> ((3 - lane) * 8), lane + 1)
+            else:
+                write(address, registers[rt], 4 - lane)
         elif op == 0x23:
             load = (rt, read((registers[rs] + signed) & 0xffffffff, 4))
         elif op in (0x24, 0x25):

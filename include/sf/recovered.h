@@ -1037,7 +1037,14 @@ SF_API uint32_t EGSHogClose(uint32_t *output);
 
 void sf_hog_close_free(uint32_t word);
 /* Authored minimum stride views; original record types/members unknown. */
-typedef struct SfLevelObjectRecord76 {uint32_t definition_00;uint8_t opaque04[72];} SfLevelObjectRecord76;
+/* Replace the existing descriptive minimum-view declaration only.
+ * This keeps definition_00 offset0 and total size76 unchanged. */
+typedef struct SfLevelObjectRecord76 {
+    uint32_t definition_00;
+    SfMatrix32 matrix_04;
+    uint8_t opaque24[40];
+} SfLevelObjectRecord76;
+
 typedef struct SfLevelModelRecord20 {int16_t class_00;uint8_t opaque02[18];} SfLevelModelRecord20;
 SF_API uint32_t LevelGameObjectIsInvisibleClass(int16_t index);
 #ifdef SF_PS1_MATCHING
@@ -1062,5 +1069,104 @@ static __inline uint32_t sf_level_invisible_ram(uint32_t address)
 _Static_assert(sizeof(SfLevelObjectRecord76)==76 && offsetof(SfLevelObjectRecord76,definition_00)==0,"observed object stride/word");
 _Static_assert(sizeof(SfLevelModelRecord20)==20 && offsetof(SfLevelModelRecord20,class_00)==0,"observed model stride/halfword");
 #endif
+
+/* Authored ABI/context; original source declarations and field names unknown. */
+#include "integer_math.h"
+SF_API int32_t EGSMathINT_Solve2LinearEquationsIn2Unknowns(const int32_t *input,uint32_t *output);
+SF_API int32_t EGSMathINT_ValueGetScaleForMultiplication(int32_t value,uint32_t *output);
+#ifdef SF_PS1_MATCHING
+#define SF_LINEAR_READ(p,i) ((p)[i])
+#define SF_LINEAR_WRITE(p,i,v) ((p)[i]=(v))
+#else
+#define SF_LINEAR_READ(p,i) ((int32_t)sf_get_matrix_read_word((const uint8_t *)(p)+4u*(i)))
+#define SF_LINEAR_WRITE(p,i,v) sf_get_matrix_write_word((uint8_t *)(p)+4u*(i),(v))
+#endif
+
+
+
+/* Extend the existing SfLevelObjectRecord76 type before this block as noted
+ * in INTEGRATION.md; do not declare a second gameObjectsInfo pointer type. */
+SF_API int32_t LevelGetGameObjectMatrix(int32_t index,SfMatrix32 *output);
+#ifdef SF_PS1_MATCHING
+extern int32_t gLevelGameObjCount;
+#define SF_LEVEL_MATRIX_COUNT gLevelGameObjCount
+#define SF_LEVEL_MATRIX_RECORD(index) (&gameObjectsInfo[(index)])
+#else
+#ifdef SF_PROTOTYPE_19981111
+#define SF_LEVEL_MATRIX_COUNT_ADDR 0x80110388u
+#else
+#define SF_LEVEL_MATRIX_COUNT_ADDR 0x80116a5cu
+#endif
+#define SF_LEVEL_MATRIX_COUNT (*(volatile int32_t *)sf_draft_guest_ptr(SF_LEVEL_MATRIX_COUNT_ADDR))
+#define SF_LEVEL_MATRIX_RECORD(index) SF_LEVEL_INVISIBLE_POINTER(SfLevelObjectRecord76, *SF_LEVEL_INVISIBLE_POINTER(uint32_t,SF_LEVEL_OBJECT_WORD_ADDRESS)+76u*(uint32_t)(index))
+_Static_assert(sizeof(SfLevelObjectRecord76)==76 && offsetof(SfLevelObjectRecord76,matrix_04)==4,"observed object matrix offset/stride");
+#endif
+
+
+SF_API uint32_t LevelGetModel(const char *name,uint32_t *output);
+#ifdef SF_PS1_MATCHING
+extern SfHogHandleView4 *gPermHogFile;
+#define SF_LEVEL_PERM_HOG gPermHogFile
+#else
+#ifdef SF_PROTOTYPE_19981111
+#define SF_LEVEL_PERM_HOG_ADDR 0x801102fcu
+#else
+#define SF_LEVEL_PERM_HOG_ADDR 0x801169c8u
+#endif
+#define SF_LEVEL_PERM_HOG ((SfHogHandleView4 *)(uintptr_t)(*(volatile uint32_t *)sf_draft_guest_ptr(SF_LEVEL_PERM_HOG_ADDR)))
+#endif
+
+
+SF_API uint32_t LevelGetHMDModel(const char *name,uint32_t *output);
+
+/* Authored minimum views, not recovered original full declarations. */
+SF_API uint32_t CheckCallback(void);
+SF_API uint32_t CdStatus(void);
+#ifdef SF_PS1_MATCHING
+extern uint16_t sf_sdk_callback_state_word_view[];
+extern uint8_t CD_status[];
+#define SF_SDK_CALLBACK_HALF sf_sdk_callback_state_word_view[1]
+#define SF_SDK_CD_STATUS CD_status[0]
+#else
+#ifdef SF_PROTOTYPE_19981111
+#define SF_SDK_CALLBACK_HALF_ADDR 0x80107c4au
+#define SF_SDK_CD_STATUS_ADDR 0x8010e664u
+#else
+#define SF_SDK_CALLBACK_HALF_ADDR 0x8010e2b2u
+#define SF_SDK_CD_STATUS_ADDR 0x80114cccu
+#endif
+#define SF_SDK_CALLBACK_HALF (*(volatile uint16_t *)sf_draft_guest_ptr(SF_SDK_CALLBACK_HALF_ADDR))
+#define SF_SDK_CD_STATUS (*(volatile uint8_t *)sf_draft_guest_ptr(SF_SDK_CD_STATUS_ADDR))
+#endif
+
+/* Opaque guest callback word; no native function-pointer conversion. */
+SF_API uint32_t CdSyncCallback(uint32_t callback_word);
+#ifdef SF_PS1_MATCHING
+extern uint32_t CD_cbsync[];
+#define SF_SDK_CD_SYNC CD_cbsync[0]
+#else
+#ifdef SF_PROTOTYPE_19981111
+#define SF_SDK_CD_SYNC_ADDR 0x8010e658u
+#else
+#define SF_SDK_CD_SYNC_ADDR 0x80114cc0u
+#endif
+#define SF_SDK_CD_SYNC (*(volatile uint32_t *)sf_draft_guest_ptr(SF_SDK_CD_SYNC_ADDR))
+#endif
+
+
+/* Include the standalone stdint-only arithmetic context from recovered.h.
+ * Host selected_bridge also includes recovered.h, retaining its guest macro.
+ * Production guest includes this small header directly, never recovered.h. */
+#include "sf/vector_reduce_ops.h"
+SF_API int32_t EGSMath_VectorFIXtoINT(const SfVector3 *input,SfVector3 *output);
+SF_API int32_t EGSMath_VectorHalf(const SfVector3 *input,SfVector3 *output);
+#ifdef SF_PS1_MATCHING
+#define SF_REDUCE_READ(p,i) ((p)->word[i])
+#define SF_REDUCE_WRITE(p,i,v) ((p)->word[i]=(v))
+#else
+#define SF_REDUCE_READ(p,i) sf_get_matrix_read_word((const uint8_t *)(p)+4u*(i))
+#define SF_REDUCE_WRITE(p,i,v) sf_get_matrix_write_word((uint8_t *)(p)+4u*(i),(v))
+#endif
+
 
 #endif

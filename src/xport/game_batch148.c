@@ -1231,27 +1231,7 @@ sint32 sf_EGSCollideGetTransformedBox(sint32 object, sint32 unused, uint32 outpu
     return 0;
 }
 
-sint32 sf_EGSMathINT_ValueGetScaleForMultiplication(sint32 value, uint32 output)
-{
-    uint32 magnitude = (uint32)value, scale;
-    FUNCTION_MARKER(0x800DA5C0u, "SCUS_942.40");
-    if (value < 0)
-        magnitude = 0u - magnitude;
-    if ((sint32)magnitude < 16385)
-        scale = 0u;
-    else
-    {
-        scale = 4u;
-        if (magnitude > 0x40000u)
-        {
-            scale = 8u;
-            if (magnitude > 0x400000u)
-                scale = magnitude > 0x4000000u ? 17u : 12u;
-        }
-    }
-    sf_character_event_write(output, scale, 4u);
-    return 0;
-}
+/* Reconstructed in recovered/; sole implementation moved. */
 
 /* sf_NPCShoot moved to s/npc.c. */
 

@@ -776,43 +776,7 @@ sint32 sub_800463D0(sint32 a1)
     return 1;
 }
 
-sint32 sf_LevelGetGameObjectMatrix(sint32 a1, uint32 a2)
-{
-    FUNCTION_MARKER(0x8001704Cu, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    _DWORD *a2_view = SF_DRAFT_PTR(_DWORD, a2);
-
-    int result;
-    _DWORD *v5;
-    int v6;
-    int v7;
-    int v8;
-    int v9;
-    int v10;
-    int v11;
-
-    if (a1 >= (sint32)r_u32(SF_DRAFT_GP + 3572))
-        return 0;
-    result = 1;
-    if (a1 < 0)
-        return 0;
-    v5 = SF_DRAFT_PTR(_DWORD, (76 * a1 + *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 100))));
-    v6 = v5[2];
-    v7 = v5[3];
-    v8 = v5[4];
-    *a2_view = v5[1];
-    a2_view[1] = v6;
-    a2_view[2] = v7;
-    a2_view[3] = v8;
-    v9 = v5[6];
-    v10 = v5[7];
-    v11 = v5[8];
-    a2_view[4] = v5[5];
-    a2_view[5] = v9;
-    a2_view[6] = v10;
-    a2_view[7] = v11;
-    return result;
-}
+/* Reconstructed in recovered/; sole implementation moved. */
 
 sint32 sf_EGSMath_VectorApplyReverseMatrix(sint32 a1, sint32 a2, uint32 a3)
 {

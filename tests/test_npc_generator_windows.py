@@ -14,6 +14,7 @@ def test_npc_host_record_window(request,sandbox,psx_globals,version,name,impleme
  if host<=0xffffffff:pytest.skip('Requires a64-bit host mapping')
  _owners.append((backing,buffer));lib.sf_draft_guest_address.argtypes=[ctypes.c_void_p];lib.sf_draft_guest_address.restype=ctypes.c_uint32
  token=lib.sf_draft_guest_address(host);assert 0xf0000000<=token<0xf0400000
+ assert(token&0xffff)+0x122<=0x10000,'Authored generator record must fit the existing guest window'
  region=enabled&~0xff;control=bytearray(0x500);record=bytearray(0x10000);base,length=sandbox
  def write(a,v,width=4):control[a-region:a-region+width]=(v&((1<<(width*8))-1)).to_bytes(width,'little')
  index=0x90000003;write(table,(token-16*(index&0x0fffffff)+0x120)&0xffffffff);write(initialized,0xffff,2);write(enabled,0x7fffffff)

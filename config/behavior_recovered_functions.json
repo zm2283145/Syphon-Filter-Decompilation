@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "Three scoped numeric candidates retain existing host-only/opt-in SDK profiles. SetVideoMode is behavior-verified production code, explicitly NONMATCHING and outside exact slots.",
+  "status": "Three scoped numeric candidates retain host-only/opt-in SDK profiles. SetVideoMode and CdSyncCallback have behavior-verified production source; both remain NONMATCHING and outside exact slots.",
   "exact_matching_code_bytes_added": 0,
   "production_guest_selection": "Per-function production_guest_enabled; absent/false retains host-only override or its explicit opt-in profile.",
   "functions": [
@@ -80,6 +80,28 @@
         "gcc-2.7.2-psx": 20
       },
       "scalar_scope": "Previous full32-bit word returned, full input word stored in canonical guest RAM. Original20B differs from clean C. No async/MMIO/hardware timing claim."
+    },
+    {
+      "name": "CdSyncCallback",
+      "retail": "0x800ed598",
+      "prototype": "0x800e7188",
+      "size": 20,
+      "prototype_size": 20,
+      "target_sha256": "32f9c333f7b7d644f13330b2f7571c0abf642db08dea5f61cb88d08f575b26d8",
+      "prototype_target_sha256": "d46cba870483989e2852b08c6360ee6878f1aea29b41d953817a9c15e965dc5f",
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "sdk_scalar_callbacks",
+      "matching": false,
+      "matching_slot_eligible": false,
+      "native_source": "src/recovered/cd_sync_callback.c",
+      "guest_candidate_source": "src/xport/recovered/cd_sync_callback.c",
+      "production_guest_enabled": true,
+      "portable_compiler_sizes": {
+        "gcc-2.7.2-cdk": 16,
+        "gcc-2.7.2-psx": 20
+      },
+      "scalar_scope": "Full old callback word returned, full new opaque word stored in canonical RAM, no native function-pointer conversion/callback invocation/hardware timing claim."
     }
   ],
   "verified_contract": [

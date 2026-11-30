@@ -4,10 +4,10 @@
   "text_start": "0x8001457c",
   "text_end_exclusive": "0x801028a4",
   "status": "Provisional main-core code spans; includes evidenced entries and explicitly unidentified boundaries after reconstructed functions. Overlays excluded.",
-  "source_entry_count": 1452,
-  "prototype_candidate_only_count": 506,
+  "source_entry_count": 1457,
+  "prototype_candidate_only_count": 501,
   "reconstructed_only_count": 0,
-  "unidentified_boundary_count": 9,
+  "unidentified_boundary_count": 11,
   "entries": [
     {
       "address": "0x8001457C",
@@ -10130,9 +10130,10 @@
     },
     {
       "address": "0x800D9500",
-      "name": "sub_800D9500",
+      "name": "EGSMath_VectorFIXtoINT",
       "evidence": [
-        "prototype_relocation_unique_candidate"
+        "prototype_relocation_unique_candidate",
+        "source_definition"
       ]
     },
     {
@@ -10189,9 +10190,10 @@
     },
     {
       "address": "0x800D9DE4",
-      "name": "sub_800D9DE4",
+      "name": "EGSMath_VectorHalf",
       "evidence": [
-        "prototype_relocation_unique_candidate"
+        "prototype_relocation_unique_candidate",
+        "source_definition"
       ]
     },
     {
@@ -11728,9 +11730,17 @@
     },
     {
       "address": "0x800E42D8",
-      "name": "sub_800E42D8",
+      "name": "CheckCallback",
       "evidence": [
-        "prototype_short_span_multi_caller_candidate"
+        "prototype_short_span_multi_caller_candidate",
+        "source_definition"
+      ]
+    },
+    {
+      "address": "0x800E42E8",
+      "name": "unidentified_code_800E42E8",
+      "evidence": [
+        "unidentified_code_after_reconstructed_function"
       ]
     },
     {
@@ -12695,9 +12705,17 @@
     },
     {
       "address": "0x800ED414",
-      "name": "sub_800ED414",
+      "name": "CdStatus",
       "evidence": [
-        "prototype_short_span_multi_caller_candidate"
+        "prototype_short_span_multi_caller_candidate",
+        "source_definition"
+      ]
+    },
+    {
+      "address": "0x800ED424",
+      "name": "unidentified_code_800ED424",
+      "evidence": [
+        "unidentified_code_after_reconstructed_function"
       ]
     },
     {
@@ -12731,9 +12749,10 @@
     },
     {
       "address": "0x800ED598",
-      "name": "sub_800ED598",
+      "name": "CdSyncCallback",
       "evidence": [
-        "prototype_short_span_multi_caller_candidate"
+        "prototype_short_span_multi_caller_candidate",
+        "source_definition"
       ]
     },
     {

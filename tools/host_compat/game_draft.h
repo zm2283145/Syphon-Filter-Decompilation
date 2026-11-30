@@ -365,4 +365,24 @@ SF_TEST_EXPORT uint32 sf_test_hog_open_errors(void);
 SF_TEST_EXPORT sint32 sf_EGSHogClose(uint32 output);
 SF_TEST_EXPORT uint32 sf_LevelGameObjectIsInvisibleClass(sint16 index);
 
+/* Authoritative scalar guest ABIs; place after host aliases/export macro. */
+SF_TEST_EXPORT sint32 sf_EGSMathINT_Solve2LinearEquationsIn2Unknowns(uint32 input,uint32 output);
+SF_TEST_EXPORT sint32 sf_EGSMathINT_ValueGetScaleForMultiplication(sint32 value,uint32 output);
+
+SF_TEST_EXPORT sint32 sf_LevelGetGameObjectMatrix(sint32 index,uint32 output);
+
+SF_TEST_EXPORT sint32 sf_LevelGetModel(sint32 name,uint32 output);
+
+
+SF_TEST_EXPORT sint32 sf_LevelGetHMDModel(sint32 name,sint32 output);
+
+SF_TEST_EXPORT uint32 sf_CheckCallback(void);
+SF_TEST_EXPORT uint32 sf_CdStatus(void);
+SF_TEST_EXPORT uint32 sf_CdSyncCallback(uint32 callback_word);
+
+
+SF_TEST_EXPORT sint32 sf_EGSMath_VectorFIXtoINT(uint32 input,uint32 output);
+SF_TEST_EXPORT sint32 sf_EGSMath_VectorHalf(uint32 input,uint32 output);
+
+
 #endif

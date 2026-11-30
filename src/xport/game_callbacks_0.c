@@ -38,12 +38,9 @@ sint32 sf_GameSysProcessMoveRequests(void);
 sint32 sub_80016EDC(void);
 void sub_80016F88(void);
 sint32 sf_GameSysSetLetterBoxMode(sint32 a1);
-sint32 sf_LevelGetGameObjectMatrix(sint32 a1, uint32 a2);
 uint32 sf_LevelGetGameObjectStartPosition(sint32 index, uint32 output);
 sint32 sf_LevelGetPathInfo(sint32 a1, uint32 a2, uint32 a3);
 sint32 sf_LevelLoadHMD(uint32 a1, sint32 a2, sint32 a3);
-sint32 sf_LevelGetHMDModel(sint32 a1, sint32 a2);
-sint32 sf_LevelGetModel(sint32 a1, uint32 a2);
 uint32 sf_LevelGameObjectIsInvisibleClass(sint16 index);
 sint32 sf_LevelSetupLights(void);
 void sub_800173A0(uint32 flag_address, uint32 context_slot);
@@ -315,10 +312,6 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
         *result = (uint32)sf_GameSysSetLetterBoxMode((sint32)args[0]);
         return 1;
-    case 0x8001704Cu:
-        if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sf_LevelGetGameObjectMatrix((sint32)args[0], (uint32)args[1]);
-        return 1;
     case 0x800170D8u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
         *result = (uint32)sf_LevelGetGameObjectStartPosition((sint32)args[0], (uint32)args[1]);
@@ -330,14 +323,6 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
     case 0x800171A8u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
         *result = (uint32)sf_LevelLoadHMD((uint32)args[0], (sint32)args[1], (sint32)args[2]);
-        return 1;
-    case 0x80017244u:
-        if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sf_LevelGetHMDModel((sint32)args[0], (sint32)args[1]);
-        return 1;
-    case 0x80017270u:
-        if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sf_LevelGetModel((sint32)args[0], (uint32)args[1]);
         return 1;
     case 0x80017390u:
         *result = (uint32)sf_LevelSetupLights();
