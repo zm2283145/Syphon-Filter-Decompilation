@@ -36,7 +36,7 @@ def selected_bridge_source(out, stubbed=()):
     return target
 
 
-def build(stub_activation=False, stub_default_mode=False, prototype=False):
+def build(stub_activation=False, stub_default_mode=False, prototype=False, stub_finish_mode=False):
     """Default uses real recovered callees; optional DLL isolates caller contracts.
 
     Optional variants remove explicitly selected native/guest definitions so
@@ -48,10 +48,10 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False):
     from organize_xport import functions
     if stub_activation:
         stub_default_mode = True
-    stubbed = ({'CameraActivate'} if stub_activation else set()) | ({'GameCameraSetModeDefault'} if stub_default_mode else set())
-    variant = 'caller_contract' if stub_activation else 'default_mode_contract' if stub_default_mode else 'prototype' if prototype else ''
-    if prototype and stubbed:
-        raise ValueError('Prototype mode is a real-callee build, not a contract variant')
+    stubbed = ({'CameraActivate'} if stub_activation else set()) | ({'GameCameraSetModeDefault'} if stub_default_mode else set()) | ({'sub_8001C838'} if stub_finish_mode else set())
+    variant = '_'.join(part for part in ['prototype' if prototype else '', 'caller_contract' if stub_activation else 'default_mode_contract' if stub_default_mode else '', 'finish_contract' if stub_finish_mode else ''] if part)
+    if prototype and (stub_activation or stub_default_mode):
+        raise ValueError('Prototype contract builds currently support only the finish dependency')
     out = ROOT / 'local/build' / variant
     out.mkdir(parents=True, exist_ok=True)
     bridge = selected_bridge_source(out, stubbed)
@@ -71,7 +71,7 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False):
     if sorted(removed) != sorted(stubbed):
         raise ValueError('Contract build must replace exactly the selected recovered bodies')
     sources += [str(bridge), 'tools/host_compat/calls.c']
-    defines = (['SF_CALLER_CONTRACT_TEST'] if stub_activation else []) + (['SF_DEFAULT_MODE_CONTRACT_TEST'] if stub_default_mode else []) + (['SF_PROTOTYPE_19981111'] if prototype else [])
+    defines = (['SF_CALLER_CONTRACT_TEST'] if stub_activation else []) + (['SF_DEFAULT_MODE_CONTRACT_TEST'] if stub_default_mode else []) + (['SF_PROTOTYPE_19981111'] if prototype else []) + (['SF_FINISH_MODE_CONTRACT_TEST'] if stub_finish_mode else [])
     if os.name == 'nt':
         sources.append('tools/host_compat/memory.c')
         vswhere = Path(os.environ.get('ProgramFiles(x86)', r'C:\Program Files (x86)')) / 'Microsoft Visual Studio/Installer/vswhere.exe'

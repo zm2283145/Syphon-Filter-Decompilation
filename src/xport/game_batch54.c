@@ -160,26 +160,7 @@ sint32 sf_StringObjectiveObjectsRemaining2(uint32 output, uint32 format, uint32 
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
 /* sf_CASGetAnimSequence moved to s/cas.c. */
 
-// FUNCTION_MARKER 0x8003545Cu 0x8003545c
-sint32 sub_8003545C(sint32 mode)
-{
-    FUNCTION_MARKER(0x8003545Cu, "SCUS_942.40");
-    uint32 previous = r_u32(0x8010BB40u);
-    uint32 source = 384u * previous;
-    uint32 offset = 0u;
-    uint32 index;
-    w_u32(0x8010BB40u, (uint32)mode);
-    w_u32(0x8010BB48u, 0x80128E90u + 384u * (uint32)mode);
-    for (index = 0u; index < 16u; ++index)
-    {
-        uint32 counter = r_u32(0x80128EA0u + source);
-        source += 24u;
-        w_u32(r_u32(0x8010BB48u) + offset + 16u, counter);
-        offset += 24u;
-    }
-    return (sint32)previous;
-}
-
+/* sf_GameSysJoystickSetMode moved to recovered/joystick.c. */
 // FUNCTION_MARKER 0x8001B51Cu 0x8001b51c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
 sint32 sub_8001B51C(void)

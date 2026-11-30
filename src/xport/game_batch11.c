@@ -324,7 +324,7 @@ sint32 sub_80034C30(sint32 entity_index)
         }
         return (sint32)result;
     }
-    if (r_u32(0x8010BB40u) == 5u && sub_8001C950() == 11 && !r_u8(0x80116944u))
+    if (r_u32(0x8010BB40u) == 5u && sf_GameCameraGetMode() == 11 && !r_u8(0x80116944u))
     {
         timer = r_u16(0x80115EDCu);
         w_u16(0x80115EDCu, (uint16)(timer + 1u));

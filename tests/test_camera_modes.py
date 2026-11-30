@@ -31,7 +31,7 @@ def test_requested_modes_and_real_default_chains(request, sandbox, psx_globals, 
     if not path.exists():
         pytest.skip('Local original executable not supplied')
     prototype = build_name.startswith('prototype')
-    native = request.getfixturevalue('prototype_native' if prototype else 'native')
+    native = request.getfixturevalue('prototype_finish_contract_native' if prototype else 'finish_contract_native')
     image = exe_info(path)
     expected_hash = MANIFEST['prototype_exe_sha256'] if prototype else MANIFEST['retail_exe_sha256']
     assert image['sha256'] == expected_hash
@@ -42,7 +42,7 @@ def test_requested_modes_and_real_default_chains(request, sandbox, psx_globals, 
     guest_addresses = {n: int(s['address'], 16) for n, s in symbols.items()}
     externals = {f['name']: f for f in MATCHING['external_functions']}
     apply_entry = int(externals['sub_8001B584'][symbol_key], 16)
-    finish_entry = int(externals['sub_8001C838'][symbol_key], 16)
+    finish_entry = int(FUNCTIONS['sub_8001C838'][key], 16)
     caller, entry = FUNCTIONS[name], int(FUNCTIONS[name][key], 16)
 
     def original(fn):

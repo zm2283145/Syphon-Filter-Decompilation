@@ -1630,7 +1630,7 @@ uint32 sub_80035C04(uint32 a1)
     sint32 result;
 
     v2 = (_DWORD *)a1_view[24];
-    switch (sub_8001C950())
+    switch (sf_GameCameraGetMode())
     {
         case 1:
         case 4:

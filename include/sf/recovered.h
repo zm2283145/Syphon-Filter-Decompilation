@@ -202,16 +202,24 @@ typedef struct SfGameCameraControl {
     SfAddress activation_object;
     uint8_t unknown_04[0x54];
     int32_t mode_58;
-    uint8_t unknown_5c[8];
+    uint8_t unknown_5c[4];
+    int32_t action_60;
     uint32_t requested_modes_64;
-    uint8_t unknown_68[0x10];
+    int32_t joystick_mode_68;
+    uint32_t joystick_requests_6c;
+    uint8_t unknown_70[8];
     SfAddress mode_contexts_78;
+    SfAddress joystick_priorities_7c;
+    SfAddress joystick_modes_80;
 } SfGameCameraControl;
 #ifndef SF_PS1_MATCHING
 _Static_assert(offsetof(SfGameCameraControl, mode_58) == 0x58, "camera control mode offset");
 _Static_assert(offsetof(SfGameCameraControl, requested_modes_64) == 0x64, "requested mode mask offset");
 _Static_assert(offsetof(SfGameCameraControl, mode_contexts_78) == 0x78, "mode context table offset");
-_Static_assert(sizeof(SfGameCameraControl) == 0x7c, "partial camera control size");
+_Static_assert(offsetof(SfGameCameraControl, action_60) == 0x60, "camera action offset");
+_Static_assert(offsetof(SfGameCameraControl, joystick_requests_6c) == 0x6c, "joystick request mask offset");
+_Static_assert(offsetof(SfGameCameraControl, joystick_modes_80) == 0x80, "joystick mode table offset");
+_Static_assert(sizeof(SfGameCameraControl) == 0x84, "partial camera control size");
 #endif
 extern SfGameCameraControl sf_game_camera_control;
 SF_API int32_t GameCameraActivate(uint8_t enabled, SfAddress object);
@@ -221,7 +229,44 @@ SF_API int32_t GameCameraSetModeDefault(uint8_t enabled, SfAddress object, int8_
  * requested-mode selector; the third argument is unused in both known builds. */
 SF_API int32_t sub_8001C780(int32_t mode, uint8_t enabled, uint8_t *unused_option, uint32_t *context);
 int32_t sub_8001B584(uint32_t context, uint8_t enabled, uint8_t option);
-int32_t sub_8001C838(int32_t mode, uint8_t enabled);
+SF_API int32_t sub_8001C838(int32_t mode, uint8_t enabled);
+SF_API int32_t GameCameraGetMode(void);
+SF_API int32_t GameCameraGetAction(void);
+
+/* Partial authored joystick views. Only the transferred table name is original;
+ * record/type/field names and the control-view name are reconstructed. */
+typedef struct SfJoystickBinding {
+#ifdef SF_PROTOTYPE_19981111
+    uint8_t unknown_00[0x14];
+#else
+    uint8_t unknown_00[0x10];
+#endif
+    uint32_t state_word;
+    uint8_t unknown_tail[4];
+} SfJoystickBinding;
+typedef struct SfJoystickControl {
+    int32_t mode;
+    uint32_t unknown_04;
+    SfAddress bindings;
+} SfJoystickControl;
+#ifndef SF_PS1_MATCHING
+_Static_assert(sizeof(SfJoystickControl) == 12, "partial joystick control size");
+#ifdef SF_PROTOTYPE_19981111
+_Static_assert(sizeof(SfJoystickBinding) == 28 && offsetof(SfJoystickBinding, state_word) == 0x14, "prototype joystick record");
+#else
+_Static_assert(sizeof(SfJoystickBinding) == 24 && offsetof(SfJoystickBinding, state_word) == 0x10, "retail joystick record");
+#endif
+#endif
+extern SfJoystickControl sf_joystick_control;
+#ifdef SF_PS1_MATCHING
+extern SfJoystickBinding mJoyBtnInfo[][16];
+#else
+/* Host tests bind the table to low-address authored memory so stored PS1
+ * pointers stay 32-bit. The PS1 build binds the actual array symbol above. */
+extern SfJoystickBinding (*mJoyBtnInfo)[16];
+#endif
+SF_API int32_t GameSysJoystickSetMode(int32_t mode);
+SF_API int32_t GameSysJoystickGetMode(void);
 
 /* R3000 variable shifts use the low five bits. The PS1 source retains the
  * original shift expression; the host form makes out-of-range shifts defined.

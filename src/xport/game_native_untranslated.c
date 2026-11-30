@@ -162,7 +162,7 @@ sint32 sub_8001625C(void)
     result = r_u8(0x80116944u);
     if (!result)
     {
-        result = sub_8001C950();
+        result = sf_GameCameraGetMode();
         if (result != 11)
             return sf_GameSysSetLetterBoxMode(0);
     }

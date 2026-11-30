@@ -1,0 +1,39 @@
+{
+  "status": "Five additional exact retail C routines; local prototype probes also exact. Full camera/joystick chains execute real callees with only the large camera apply routine stubbed.",
+  "added_matched_bytes": 452,
+  "cumulative_matched_bytes": 2616,
+  "cumulative_exact_routines": 37,
+  "source_attribution": "Original translation-unit ownership unresolved. Descriptive recovered/camera.c and recovered/joystick.c guest modules are not asserted original paths.",
+  "variable_names": "Original function names and mJoyBtnInfo table name are preserved where supported. Other type, field and local names are authored descriptions.",
+  "functions": [
+    {"name": "GameSysJoystickSetMode", "prototype": "0x80036028", "retail": "0x8003545C", "size": 124, "compiler": "gcc-2.7.2-psx", "native_source": "src/recovered/joystick.c", "identity_evidence": "Paired calls in the reviewed camera finish helper identify the original prototype map symbol despite changed record-layout instructions.", "prototype_exact_sha256": "e5c22eded9c048257a24745e5cb5fee68a9db4b6ef3d60c638b78ad813c6e37a", "behavior": "Returns previous mode; stores new mode/configuration pointer and copies one state word from each of 16 old binding records to its new counterpart."},
+    {"name": "sub_8001C838", "original_name": null, "prototype": "0x8001C3AC", "retail": "0x8001C838", "size": 280, "compiler": "gcc-2.7.2-psx", "native_source": "src/recovered/camera_calls.c", "identity_evidence": "Paired named default-mode call sites and reviewed instructions; normalized shape differs only at the initial scan index.", "prototype_exact_sha256": "a58fe8ab109712e95a073b90b0ac42cbea82eef856c67a9e0f466c64ef467e14", "behavior": "Maps mode to joystick priority, sets/clears its request bit, selects highest scanned request or fallback mode 5, calls the joystick setter, reloads the selected entry after the call and stores the resulting joystick mode. Disable of a missing bit returns zero."},
+    {"name": "GameSysJoystickGetMode", "prototype": "0x800360A4", "retail": "0x800354D8", "size": 16, "compiler": "gcc-2.7.2-cdk", "identity_evidence": "Original prototype map name; unique candidate reading the current-mode word corroborated by the paired verified setter.", "prototype_exact_sha256": "c7eda47b37fd75d86d619f5a672e28f573cbfb4dfa92fb7e6491489ef59d2eaa"},
+    {"name": "GameCameraGetMode", "prototype": "0x8001C4C4", "retail": "0x8001C950", "size": 16, "compiler": "gcc-2.7.2-cdk", "identity_evidence": "Original prototype map name; unique candidate reading corroborated camera-control offset 0x58.", "prototype_exact_sha256": "7ed9628570f3919cc76d932b3422fba9b81152ea6d93dd2f0c93a00e8f6a5091"},
+    {"name": "GameCameraGetAction", "prototype": "0x8001C4EC", "retail": "0x8001C9A0", "size": 16, "compiler": "gcc-2.7.2-cdk", "identity_evidence": "Original prototype map name; unique candidate reading corroborated camera-control offset 0x60.", "prototype_exact_sha256": "c87f62dca7099372d11120f02a20801d6959b30a13875fd62d43ac15580f2635"}
+  ],
+  "symbol_name_updates": [
+    {"before": "sub_8003545C", "after": "sf_GameSysJoystickSetMode"},
+    {"before": "sub_800354D8", "after": "sf_GameSysJoystickGetMode"},
+    {"before": "sub_8001C950", "after": "sf_GameCameraGetMode"},
+    {"before": "sub_8001C9A0", "after": "sf_GameCameraGetAction"}
+  ],
+  "globals": [
+    {"name": "mJoyBtnInfo", "prototype": "0x80128A38", "retail": "0x80128E90", "original_name": "mJoyBtnInfo", "evidence": "Original map table symbol and paired setter references.", "record_layout": {"prototype_stride": 28, "prototype_state_word_offset": 20, "retail_stride": 24, "retail_state_word_offset": 16, "records_per_configuration": 16}, "limitations": "Original record type and field meaning unavailable. One-stride binding metadata and eight-configuration test storage do not claim the original full array declaration."},
+    {"name": "sf_joystick_control", "original_name": null, "prototype": "0x801056CC", "retail": "0x8010BB40", "view_size": 12, "fields": [{"offset": 0, "meaning": "mode word"}, {"offset": 4, "meaning": "opaque intervening word"}, {"offset": 8, "meaning": "current binding configuration pointer"}], "limitations": "Authored partial view, not an original global name, declaration or object boundary."},
+    {"name": "sf_game_camera_control", "original_name": null, "view_size": 132, "fields_refined": [{"offset": "0x60", "name": "action_60"}, {"offset": "0x68", "name": "joystick_mode_68"}, {"offset": "0x6C", "name": "joystick_requests_6c"}, {"offset": "0x7C", "name": "joystick_priorities_7c"}, {"offset": "0x80", "name": "joystick_modes_80"}], "limitations": "Descriptive inferred fields; original type, full layout and boundaries unavailable."}
+  ],
+  "verification": {
+    "builds": ["prototype-1998-11-11", "retail-1.0", "retail-1.1"],
+    "paths": ["native_layout", "xport_bridge", "xport_dispatch"],
+    "entry_routines": ["GameSysJoystickSetMode", "sub_8001C838", "GameCameraSetModeDefault", "GameCameraActivate", "GameCameraActivateAndDisplay", "GameSysJoystickGetMode", "GameCameraGetMode", "GameCameraGetAction"],
+    "cases_per_entry_build_path": 256,
+    "added_behavior_comparisons": 18432,
+    "cumulative_behavior_comparisons": 57600,
+    "remaining_unverified_dependency": "sub_8001B584; explicit host/MIPS apply stub with identical configured return and global mutations.",
+    "checks": ["all 64 old/new configuration pairs", "prototype stride 28/state offset 0x14 versus retail stride 24/offset 0x10", "only state words changed", "full binding-table memory", "alias overwriting selected table entry during the real setter", "reload after callee", "request bits and fallback 5", "prototype/retail scan limits", "original getter names and words", "zero-argument dispatch", "global/control/list/object memory", "saved registers", "GP", "stack pointer"],
+    "contract_variants": "Earlier activation/default contracts remain isolated. New retail/prototype finish-contract libraries deliberately replace the now-recovered finish helper for existing arbitrary-response caller tests; normal/prototype real libraries execute it and the joystick setter.",
+    "rom_free_regression": "Both versioned binding layouts copy only the state word in 16 records, preserving surrounding bytes and control padding.",
+    "inventory_change": "New getter ends at 0x800354E8; subsequent 20 bytes remain an explicitly unidentified span. Inventory now has 1957 provisional spans including three unidentified boundaries; no final function census claimed."
+  }
+}

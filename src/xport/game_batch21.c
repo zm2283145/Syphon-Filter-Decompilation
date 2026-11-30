@@ -667,14 +667,14 @@ sint32 sub_800405F4(unsigned __int8 a1, sint32 a2)
     {
         if (*SF_DRAFT_PTR(_DWORD, (v2 + 744)) == -5)
         {
-            v5 = sub_8003545C(6);
+            v5 = sf_GameSysJoystickSetMode(6);
             *SF_DRAFT_PTR(_DWORD, (v2 + 784)) = v5;
         }
-        else if (sub_800354D8() != 6)
+        else if (sf_GameSysJoystickGetMode() != 6)
         {
-            v6 = sub_800354D8();
+            v6 = sf_GameSysJoystickGetMode();
             *SF_DRAFT_PTR(_DWORD, (v7 + 784)) = v6;
-            sub_8003545C(6);
+            sf_GameSysJoystickSetMode(6);
         }
     }
     v8 = a1;
@@ -829,7 +829,7 @@ LABEL_47:
 LABEL_48:
     if (v12 != 6)
     {
-        result = sub_8003545C(v12);
+        result = sf_GameSysJoystickSetMode(v12);
         *SF_DRAFT_PTR(_DWORD, (v43 + 784)) = result;
     }
     return result;

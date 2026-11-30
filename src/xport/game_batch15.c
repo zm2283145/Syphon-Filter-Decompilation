@@ -446,7 +446,7 @@ void sub_800382B0(uint32 a1)
     if (!state)
         return;
     active = (uint8)sub_8001C960(0);
-    selection = sub_8001C9A0();
+    selection = sf_GameCameraGetAction();
     camera = r_u32(SF_ADDR_gCamera);
     value = r_u32(camera + 0x94Cu);
     r_u32(camera + 0x984u);

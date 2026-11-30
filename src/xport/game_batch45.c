@@ -701,47 +701,7 @@ sint32 sf_EGSGeometry_RotationMatrixToAngleYXZ(uint32 a1, uint32 a2)
     return 0;
 }
 
-// FUNCTION_MARKER 0x8001C838u 0x8001c838
-/* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sf_sub_8001C838(sint32 a1, sint8 a2)
-{
-    FUNCTION_MARKER(0x8001C838u, "SCUS_942.40");
-    int v2;
-    int result;
-    int v4;
-    int v5;
-    int v6;
-
-    v2 = *SF_DRAFT_PTR(_DWORD, (4 * a1 + (*SF_DRAFT_PTR(uint32, 0x80119210u))));
-    if (a2)
-    {
-        (*SF_DRAFT_PTR(uint32, 0x80119200u)) |= 1 << v2;
-    }
-    else
-    {
-        if (((*SF_DRAFT_PTR(uint32, 0x80119200u)) & (1 << v2)) == 0)
-            return 0;
-        (*SF_DRAFT_PTR(uint32, 0x80119200u)) &= ~(1 << v2);
-    }
-    v5 = 12;
-    v6 = 4096;
-    do
-    {
-        if (((*SF_DRAFT_PTR(uint32, 0x80119200u)) & v6) != 0)
-        {
-            v4 = 4 * v5;
-            sub_8003545C(*SF_DRAFT_PTR(_DWORD, (v4 + (*SF_DRAFT_PTR(uint32, 0x80119214u)))));
-            result = 1;
-            (*SF_DRAFT_PTR(uint32, 0x801191FCu)) = *SF_DRAFT_PTR(_DWORD, (v4 + (*SF_DRAFT_PTR(uint32, 0x80119214u))));
-            return result;
-        }
-        v6 = 1 << --v5;
-    } while (v5 >= 0);
-    sub_8003545C(5);
-    (*SF_DRAFT_PTR(uint32, 0x801191FCu)) = 5;
-    return 1;
-}
-
+/* sf_sub_8001C838 moved to recovered/camera.c; original name unavailable. */
 // FUNCTION_MARKER 0x800E0A8Cu 0x800e0a8c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
 sint32 sf_EGSGeometry_VectorReverseRotateYXZ(uint32 a1, sint32 a2, uint32 a3)
@@ -986,7 +946,7 @@ sint32 sub_8004BAA8(sint32 a1, sint32 a2)
             v8 = 11;
             return sf_CASRequestAction(v7, v8);
         }
-        result = sub_800354D8();
+        result = sf_GameSysJoystickGetMode();
         if (result != 6)
         {
             result = (uint8)sub_8008B164(v4, 3, 1);

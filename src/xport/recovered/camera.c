@@ -2,6 +2,52 @@
 #include "symbol_addresses.h"
 #include "recovered_addresses.h"
 
+sint32 sf_sub_8001C838(sint32 mode, sint8 enabled)
+{
+    sint32 highest;
+    uint32 priorities, priority, mask, table;
+    FUNCTION_MARKER(0x8001C838u, "SCUS_942.40");
+    priorities = *SF_DRAFT_PTR(uint32, SF_RECOVERED_CAMERA_CONTROL_ADDR + 0x7cu);
+    priority = *SF_DRAFT_PTR(uint32, priorities + 4u * (uint32)mode);
+    mask = *SF_DRAFT_PTR(uint32, SF_RECOVERED_CAMERA_CONTROL_ADDR + 0x6cu);
+    if ((uint8)enabled == 0u) {
+        if ((mask & (1u << (priority & 31u))) == 0u)
+            return 0;
+        mask &= ~(1u << (priority & 31u));
+    } else
+        mask |= 1u << (priority & 31u);
+    *SF_DRAFT_PTR(uint32, SF_RECOVERED_CAMERA_CONTROL_ADDR + 0x6cu) = mask;
+#ifdef SF_PROTOTYPE_19981111
+    highest = 20;
+#else
+    highest = 12;
+#endif
+    for (; highest >= 0; --highest) {
+        if ((mask & (1u << highest)) != 0u) {
+            table = *SF_DRAFT_PTR(uint32, SF_RECOVERED_CAMERA_CONTROL_ADDR + 0x80u);
+            sf_GameSysJoystickSetMode(*SF_DRAFT_PTR(sint32, table + 4u * (uint32)highest));
+            table = *SF_DRAFT_PTR(uint32, SF_RECOVERED_CAMERA_CONTROL_ADDR + 0x80u);
+            *SF_DRAFT_PTR(uint32, SF_RECOVERED_CAMERA_CONTROL_ADDR + 0x68u) = *SF_DRAFT_PTR(uint32, table + 4u * (uint32)highest);
+            return 1;
+        }
+    }
+    sf_GameSysJoystickSetMode(5);
+    *SF_DRAFT_PTR(uint32, SF_RECOVERED_CAMERA_CONTROL_ADDR + 0x68u) = 5u;
+    return 1;
+}
+
+sint32 sf_GameCameraGetMode(void)
+{
+    FUNCTION_MARKER(0x8001C950u, "SCUS_942.40");
+    return *SF_DRAFT_PTR(sint32, SF_RECOVERED_CAMERA_CONTROL_ADDR + 0x58u);
+}
+
+sint32 sf_GameCameraGetAction(void)
+{
+    FUNCTION_MARKER(0x8001C9A0u, "SCUS_942.40");
+    return *SF_DRAFT_PTR(sint32, SF_RECOVERED_CAMERA_CONTROL_ADDR + 0x60u);
+}
+
 sint32 sf_sub_8001C780(sint32 mode, sint8 enabled, sint32 unused_option, uint32 context)
 {
     sint32 highest;

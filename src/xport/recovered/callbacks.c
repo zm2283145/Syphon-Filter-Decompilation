@@ -5,6 +5,23 @@ sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const uint32 *args, ui
 {
     switch (target)
     {
+    case 0x8003545Cu:
+        if (argc < 1u || args == NULL) return -1;
+        *result = (uint32)sf_GameSysJoystickSetMode((sint32)args[0]);
+        return 1;
+    case 0x8001C838u:
+        if (argc < 2u || args == NULL) return -2;
+        *result = (uint32)sf_sub_8001C838((sint32)args[0], (sint8)args[1]);
+        return 1;
+    case 0x800354D8u:
+        *result = (uint32)sf_GameSysJoystickGetMode();
+        return 1;
+    case 0x8001C950u:
+        *result = (uint32)sf_GameCameraGetMode();
+        return 1;
+    case 0x8001C9A0u:
+        *result = (uint32)sf_GameCameraGetAction();
+        return 1;
     case 0x8001C780u:
         if (argc < 4u || args == NULL) return -4;
         *result = (uint32)sf_sub_8001C780((sint32)args[0], (sint8)args[1], (sint32)args[2], args[3]);

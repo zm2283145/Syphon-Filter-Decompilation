@@ -1,5 +1,37 @@
 #include "sf/recovered.h"
 
+int32_t sub_8001C838(int32_t mode, uint8_t enabled)
+{
+    int32_t priority = ((int32_t *)(uintptr_t)sf_game_camera_control.joystick_priorities_7c)[mode];
+    int32_t highest;
+    if (enabled == 0) {
+        if ((sf_game_camera_control.joystick_requests_6c & SF_CAMERA_MODE_BIT(priority)) == 0)
+            return 0;
+        sf_game_camera_control.joystick_requests_6c &= ~SF_CAMERA_MODE_BIT(priority);
+    } else
+        sf_game_camera_control.joystick_requests_6c |= SF_CAMERA_MODE_BIT(priority);
+    for (highest = SF_CAMERA_MAX_REQUESTED_MODE; highest >= 0; --highest) {
+        if ((sf_game_camera_control.joystick_requests_6c & (1u << highest)) != 0) {
+            GameSysJoystickSetMode(((int32_t *)(uintptr_t)sf_game_camera_control.joystick_modes_80)[highest]);
+            sf_game_camera_control.joystick_mode_68 = ((int32_t *)(uintptr_t)sf_game_camera_control.joystick_modes_80)[highest];
+            return 1;
+        }
+    }
+    GameSysJoystickSetMode(5);
+    sf_game_camera_control.joystick_mode_68 = 5;
+    return 1;
+}
+
+int32_t GameCameraGetMode(void)
+{
+    return sf_game_camera_control.mode_58;
+}
+
+int32_t GameCameraGetAction(void)
+{
+    return sf_game_camera_control.action_60;
+}
+
 int32_t sub_8001C780(int32_t mode, uint8_t enabled, uint8_t *unused_option, uint32_t *context)
 {
     int32_t highest;

@@ -1117,7 +1117,7 @@ sint32 sub_8004A55C(sint32 a1, sint32 a2)
     }
     v9 = *SF_DRAFT_PTR(_DWORD, (a1 + 16));
 LABEL_10:
-    if (((*SF_DRAFT_PTR(_DWORD, v9) & 0x10000) == 0 || *SF_DRAFT_PTR(int, (*SF_DRAFT_PTR(_DWORD, (a1 + 12)) + 36)) <= -73626) && *SF_DRAFT_PTR(_BYTE, (v9 + 8)) != 8 && sub_800354D8() != 6 && (*SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, (a1 + 12)) + 404)) & 0x40000) == 0)
+    if (((*SF_DRAFT_PTR(_DWORD, v9) & 0x10000) == 0 || *SF_DRAFT_PTR(int, (*SF_DRAFT_PTR(_DWORD, (a1 + 12)) + 36)) <= -73626) && *SF_DRAFT_PTR(_BYTE, (v9 + 8)) != 8 && sf_GameSysJoystickGetMode() != 6 && (*SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, (a1 + 12)) + 404)) & 0x40000) == 0)
     {
         if ((uint8)sub_8008B164(a1, 6, 0))
         {
@@ -1197,7 +1197,7 @@ LABEL_46:
     if (*SF_DRAFT_PTR(__int16, (a1 + 2)) == (*SF_DRAFT_PTR(uint32, 0x801169D4u)))
     {
         v20 = *SF_DRAFT_PTR(_DWORD, (a1 + 16));
-        if (*SF_DRAFT_PTR(_BYTE, (v20 + 8)) == 2 && (*SF_DRAFT_PTR(_DWORD, v20) & 0xC) != 0 && sub_800354D8() != 6 && (uint8)sub_8008B164(a1, 3, 1))
+        if (*SF_DRAFT_PTR(_BYTE, (v20 + 8)) == 2 && (*SF_DRAFT_PTR(_DWORD, v20) & 0xC) != 0 && sf_GameSysJoystickGetMode() != 6 && (uint8)sub_8008B164(a1, 3, 1))
         {
             sf_CASRequestAction((*SF_DRAFT_PTR(__int16, (a1 + 2))), 94);
         }

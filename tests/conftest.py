@@ -33,6 +33,16 @@ def prototype_native():
 
 
 @pytest.fixture(scope='session')
+def finish_contract_native():
+    return ctypes.CDLL(str(build(stub_finish_mode=True)))
+
+
+@pytest.fixture(scope='session')
+def prototype_finish_contract_native():
+    return ctypes.CDLL(str(build(prototype=True, stub_finish_mode=True)))
+
+
+@pytest.fixture(scope='session')
 def sandbox():
     size = 0x4000
     if os.name == 'nt':

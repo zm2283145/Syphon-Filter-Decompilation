@@ -1133,12 +1133,7 @@ sint32 sub_80020714(void)
     return (*SF_DRAFT_PTR(uint32, 0x80119194u));
 }
 
-sint32 sub_8001C9A0(void)
-{
-    FUNCTION_MARKER(0x8001C9A0u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    return (*SF_DRAFT_PTR(uint32, 0x801191F4u));
-}
+
 
 void sub_80039708(sint8 a1)
 {

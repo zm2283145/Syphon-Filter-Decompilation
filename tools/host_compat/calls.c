@@ -7,6 +7,8 @@
 SfCamera *gCamera;
 SfAddress gCameraList[2];
 SfGameCameraControl sf_game_camera_control;
+SfJoystickControl sf_joystick_control;
+SfJoystickBinding (*mJoyBtnInfo)[16];
 
 static uint32 default_mode_replace;
 static uint32 default_mode_camera;
@@ -17,6 +19,10 @@ static uint32 default_mode_arguments[3];
 uint32 sf_test_get_camera(void) { return (uint32)(uintptr_t)gCamera; }
 uintptr_t sf_test_camera_control_address(void) { return (uintptr_t)&sf_game_camera_control; }
 uintptr_t sf_test_camera_list_address(void) { return (uintptr_t)gCameraList; }
+uintptr_t sf_test_joystick_control_address(void) { return (uintptr_t)&sf_joystick_control; }
+void sf_test_set_joystick_table(uint32 address) { mJoyBtnInfo = (SfJoystickBinding (*)[16])(uintptr_t)address; }
+uint32 sf_test_joystick_record_stride(void) { return (uint32)sizeof(SfJoystickBinding); }
+uint32 sf_test_joystick_state_offset(void) { return (uint32)offsetof(SfJoystickBinding, state_word); }
 
 void sf_test_configure_default_mode(uint32 replace, uint32 camera, sint32 mode)
 {
@@ -156,6 +162,7 @@ sint32 sf_sub_8001B584(sint32 context, sint32 enabled, sint8 option)
     return (sint32)mode_apply_result;
 }
 
+#ifdef SF_FINISH_MODE_CONTRACT_TEST
 int32_t sub_8001C838(int32_t mode, uint8_t enabled)
 {
     record_mode_dependency(2, (uint32)mode, enabled, 0, 0);
@@ -167,6 +174,7 @@ sint32 sf_sub_8001C838(sint32 mode, sint8 enabled)
     record_mode_dependency(2, (uint32)mode, (uint8)enabled, 0, 1);
     return (sint32)mode_finish_result;
 }
+#endif
 
 void sf_test_set_camera(uint32 camera)
 {

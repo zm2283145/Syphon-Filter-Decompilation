@@ -234,6 +234,38 @@
       "size": 184,
       "target_sha256": "13246520e31ccbbdf9ba29221fe222443089654cf71021bca494dfcb1a14158a",
       "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "GameSysJoystickSetMode",
+      "address": "0x8003545C",
+      "size": 124,
+      "target_sha256": "e240dccd01be94e365739937be34b0885dea5aba307a2c0807c6c287f00f509c",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "sub_8001C838",
+      "address": "0x8001C838",
+      "size": 280,
+      "target_sha256": "f1f71b6d897f0bc535525a36394b5eb52424df5af0d76fc40075316423332cc3",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "GameSysJoystickGetMode",
+      "address": "0x800354D8",
+      "size": 16,
+      "target_sha256": "af459bdebf5613acc646a870d66cb15831ca2270dc52b93008ae39f7f23739e5"
+    },
+    {
+      "name": "GameCameraGetMode",
+      "address": "0x8001C950",
+      "size": 16,
+      "target_sha256": "4f28826ced42108413415779d20ca69ca31137e6754f09a4be9889b82f788275"
+    },
+    {
+      "name": "GameCameraGetAction",
+      "address": "0x8001C9A0",
+      "size": 16,
+      "target_sha256": "0923bd1d13d1df60d58335b4ded5ef3571ba917048eec7c4b9f35ec74ce26c9a"
     }
   ],
   "external_functions": [
@@ -242,16 +274,6 @@
       "address": "0x8001B584",
       "prototype": "0x8001B000",
       "size": 4604,
-      "identity_evidence": "paired original call sites; original name unavailable",
-      "status": "unverified dependency",
-      "original_name": null,
-      "size_evidence": "provisional retail next-entry span; implementation not verified"
-    },
-    {
-      "name": "sub_8001C838",
-      "address": "0x8001C838",
-      "prototype": "0x8001C3AC",
-      "size": 280,
       "identity_evidence": "paired original call sites; original name unavailable",
       "status": "unverified dependency",
       "original_name": null,
@@ -275,9 +297,9 @@
       "original_name": null,
       "address": "0x80119194",
       "prototype": "0x80113B2C",
-      "size": 124,
+      "size": 132,
       "identity_evidence": "authored partial view from paired activation and requested-mode references; original global name and full object boundaries unavailable",
-      "inferred_type": "authored partial camera-control view through context-table field at offset 0x78; original name and full layout unavailable"
+      "inferred_type": "authored partial view through joystick-mode table pointer at 0x80; original object boundaries unavailable"
     },
     {
       "name": "gCameraList",
@@ -286,6 +308,24 @@
       "size": 8,
       "identity_evidence": "manual review of paired CameraActivate references, then exact linked C and original-code behavior checks",
       "inferred_type": "two stored PS1 camera pointers; complete original declaration unavailable"
+    },
+    {
+      "name": "sf_joystick_control",
+      "original_name": null,
+      "address": "0x8010BB40",
+      "prototype": "0x801056CC",
+      "size": 12,
+      "identity_evidence": "reviewed paired mode setter/getter references; authored partial view with unknown original global name",
+      "inferred_type": "mode word, opaque word, current binding pointer"
+    },
+    {
+      "name": "mJoyBtnInfo",
+      "address": "0x80128E90",
+      "prototype": "0x80128A38",
+      "size": 384,
+      "prototype_view_size": 448,
+      "identity_evidence": "original prototype table symbol; reviewed paired named joystick setter references",
+      "inferred_type": "binding records in groups of 16; view size describes one configuration stride, not full original table extent"
     }
   ]
 }

@@ -5,6 +5,8 @@
  * Addresses are for the shared supplied retail executable only. */
 /* Reviewed CameraActivate references in both builds; original prototype name. */
 #define SF_ADDR_gCameraList 0x80115D74u
+/* Reviewed paired joystick setter references; original prototype array name. */
+#define SF_ADDR_mJoyBtnInfo 0x80128E90u
 #define SF_ADDR___ctors_obj 0x80010000u
 #define SF_ADDR_tcOverlay 0x80102ACCu
 #define SF_ADDR_gUseMsgs 0x8010DE20u

@@ -108,10 +108,10 @@ sint32 sub_8001B51C(void);
 sint32 sf_sub_8001B584(sint32 a1, sint32 a2, sint8 a3);
 sint32 sf_sub_8001C780(sint32 a1, sint8 a2, sint32 a3, uint32 a4);
 sint32 sf_sub_8001C838(sint32 a1, sint8 a2);
-sint32 sub_8001C950(void);
+sint32 sf_GameCameraGetMode(void);
 sint32 sub_8001C960(sint32 a1);
 sint32 sub_8001C978(void);
-sint32 sub_8001C9A0(void);
+sint32 sf_GameCameraGetAction(void);
 void sub_8001C9C8(sint32 a1);
 BOOL sub_8001C9D8(sint32 a1);
 sint32 sf_GameCameraSetModeDefault(uint8 a1, sint32 a2, sint8 a3);
@@ -621,7 +621,7 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         *result = (uint32)sf_sub_8001C838((sint32)args[0], (sint8)args[1]);
         return 1;
     case 0x8001C950u:
-        *result = (uint32)sub_8001C950();
+        *result = (uint32)sf_GameCameraGetMode();
         return 1;
     case 0x8001C960u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
@@ -631,7 +631,7 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         *result = (uint32)sub_8001C978();
         return 1;
     case 0x8001C9A0u:
-        *result = (uint32)sub_8001C9A0();
+        *result = (uint32)sf_GameCameraGetAction();
         return 1;
     case 0x8001C9C8u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);

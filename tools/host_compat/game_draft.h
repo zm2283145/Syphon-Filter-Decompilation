@@ -63,7 +63,15 @@ SF_TEST_EXPORT sint32 sf_sub_8001C780(sint32 mode, sint8 enabled, sint32 unused_
 SF_TEST_EXPORT void *sf_draft_guest_ptr(uint32 address);
 SF_TEST_EXPORT uint32 sf_draft_guest_address(const void *pointer);
 sint32 sf_sub_8001B584(sint32 context, sint32 enabled, sint8 option);
-sint32 sf_sub_8001C838(sint32 mode, sint8 enabled);
+SF_TEST_EXPORT sint32 sf_sub_8001C838(sint32 mode, sint8 enabled);
+SF_TEST_EXPORT sint32 sf_GameSysJoystickSetMode(sint32 mode);
+SF_TEST_EXPORT sint32 sf_GameSysJoystickGetMode(void);
+SF_TEST_EXPORT sint32 sf_GameCameraGetMode(void);
+SF_TEST_EXPORT sint32 sf_GameCameraGetAction(void);
+SF_TEST_EXPORT uintptr_t sf_test_joystick_control_address(void);
+SF_TEST_EXPORT void sf_test_set_joystick_table(uint32 address);
+SF_TEST_EXPORT uint32 sf_test_joystick_record_stride(void);
+SF_TEST_EXPORT uint32 sf_test_joystick_state_offset(void);
 SF_TEST_EXPORT void sf_test_configure_mode_dependencies(uint32 mutation_flags, uint32 camera, sint32 mode, uint32 apply_result, uint32 finish_result);
 SF_TEST_EXPORT uint32 sf_test_mode_event_count(void);
 SF_TEST_EXPORT uint32 sf_test_mode_event_field(uint32 index, uint32 field);

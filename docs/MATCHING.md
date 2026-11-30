@@ -22,7 +22,8 @@ sudo apt-get install cpp binutils-mipsel-linux-gnu
   `gcc-2.7.2-cdk` (Cygnus 2.7.2 / SN32.3.7.0004) by default, plus the pinned
   `gcc-2.7.2-psx` variant for CameraActivate, CameraDisplay,
   CameraActivateAndDisplay, GameCameraActivate, GameCameraSetModeDefault and
-  the address-named internal selector sub_8001C780.
+  GameSysJoystickSetMode and the address-named internal helpers sub_8001C780
+  and sub_8001C838.
 - [maspsx](https://github.com/mkst/maspsx) at the pinned commit, modeling
   ASPSX 2.77 through GNU MIPS binutils.
 - [objdiff CLI](https://github.com/encounter/objdiff) 3.8.3.
@@ -305,6 +306,68 @@ The cumulative suite has **39,168 behavior comparisons and 386 passing tests**.
 Independent authored fixtures check SLLV, NOR and signed SLT; a ROM-free test
 preserves the prototype/retail priority-limit difference. See
 `config/reconstruction_batch8.json`.
+
+## Joystick layouts and full mode call chains
+
+Five routines add **452 exact bytes**:
+
+| Routine | Retail address | Exact bytes |
+| --- | --- | ---: |
+| GameSysJoystickSetMode | 0x8003545C | 124 |
+| sub_8001C838 (original name unavailable) | 0x8001C838 | 280 |
+| GameSysJoystickGetMode | 0x800354D8 | 16 |
+| GameCameraGetMode | 0x8001C950 | 16 |
+| GameCameraGetAction | 0x8001C9A0 | 16 |
+
+All 37 reconstructions match, totaling **2,616 bytes (0.2681%)** of the main
+core. Local prototype probes match these five routines as well. The two larger
+functions use PSX GCC; the getters use the default CDK variant.
+
+Paired calls in the reviewed camera helper identify the retail joystick setter
+with the prototype's `GameSysJoystickSetMode` symbol. The preserved table name is
+`mJoyBtnInfo`. Its record stride changes from 28 bytes in the prototype to 24 in
+retail, and the preserved word moves from offset 0x14 to 0x10. Sixteen records
+form a configuration. The setter returns the old mode, stores the new mode and
+configuration pointer, and copies only that word from each old record into its
+new counterpart. Its original field name and meaning remain unknown.
+
+The binding table is an actual array symbol in PS1 builds. Host tests bind the
+same typed view to authored low-address memory so stored pointers remain 32-bit.
+Tests supply eight configurations; neither that fixture size nor the one-stride
+global binding metadata is asserted as the original complete array declaration.
+The joystick-control view covers two observed words and the opaque word between
+them. Its original global name and object boundaries remain unknown.
+
+The camera helper updates a joystick-priority mask, scans it from index 20 in
+the prototype or 12 in retail, and selects the corresponding joystick mode. If
+no scanned bit remains it requests mode 5. A missing disabled bit returns zero
+without a call. It reloads the mode-table entry after calling the setter, then
+stores that reloaded value in the camera control view. Aliasing cases make the
+real setter overwrite this entry and verify that the reload is preserved.
+
+The camera control view now extends through offset 0x80. Prototype getter
+references corroborate `mode_58` and `action_60` and disambiguate their retail
+getter identities; the joystick getter reads the same word as the verified
+setter. These four newly transferred function names are original map names.
+The internal helper retains an address-based name, and original source-file
+ownership remains unresolved. Guest joystick code stays in the descriptive
+`src/xport/recovered/joystick.c` module, included in the Windows project.
+
+The 16-byte joystick getter leaves 20 subsequent bytes unidentified. A third
+explicit unknown boundary preserves those bytes rather than inflating the
+getter, giving **1,957 provisional spans and 60 build groups**. Zero-argument
+getters legitimately accept a null argument array; missing-argument rejection
+remains checked for routines requiring arguments.
+
+There are **18,432 additional original-code comparisons**, including full mode
+call chains with only the unverified camera apply routine stubbed. They cover
+all 64 old/new configuration pairs, versioned record layouts, unchanged record
+bytes, full tables, aliased reloads, getters, global/control state and ABI
+preservation across all three builds and native/guest/dispatch paths. Separate
+finish-contract variants preserve earlier isolated caller tests. The cumulative
+suite has **57,600 behavior comparisons and 459 passing tests**, including a
+ROM-free preservation check for both record layouts. See
+`config/reconstruction_batch9.json`.
 
 ## Verify without game inputs
 

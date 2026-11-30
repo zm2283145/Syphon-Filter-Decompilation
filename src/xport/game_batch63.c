@@ -206,14 +206,7 @@ sint32 sub_8001C978(void)
     return (*SF_DRAFT_PTR(uint32, 0x801191F0u));
 }
 
-// FUNCTION_MARKER 0x800354D8u 0x800354d8
-/* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_800354D8(void)
-{
-    FUNCTION_MARKER(0x800354D8u, "SCUS_942.40");
-    return (*SF_DRAFT_PTR(uint32, 0x8010BB40u));
-}
-
+/* sf_GameSysJoystickGetMode moved to recovered/joystick.c. */
 // FUNCTION_MARKER 0x800489ECu 0x800489ec
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
 void sub_800489EC(void)

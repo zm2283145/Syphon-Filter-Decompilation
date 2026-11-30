@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "1a2c9c5c94758aa7e8a62b1e540bd73fdb405ca373c9343b8e831c4dca2e017c",
+  "source_digest": "7023235d6f220898f34dfdd0c01d8d2d88f111b063a9a86ca88f5b27b4135ad1",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -361,6 +361,61 @@
       "target_size": 184,
       "compiled_size": 184,
       "compiled_sha256": "13246520e31ccbbdf9ba29221fe222443089654cf71021bca494dfcb1a14158a",
+      "exact": true
+    },
+    {
+      "name": "GameSysJoystickSetMode",
+      "source_path": "src/recovered/joystick.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "address": "0x8003545C",
+      "target_size": 124,
+      "compiled_size": 124,
+      "compiled_sha256": "e240dccd01be94e365739937be34b0885dea5aba307a2c0807c6c287f00f509c",
+      "exact": true
+    },
+    {
+      "name": "sub_8001C838",
+      "source_path": "src/recovered/camera_calls.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "address": "0x8001C838",
+      "target_size": 280,
+      "compiled_size": 280,
+      "compiled_sha256": "f1f71b6d897f0bc535525a36394b5eb52424df5af0d76fc40075316423332cc3",
+      "exact": true
+    },
+    {
+      "name": "GameSysJoystickGetMode",
+      "source_path": "src/recovered/joystick.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "address": "0x800354D8",
+      "target_size": 16,
+      "compiled_size": 16,
+      "compiled_sha256": "af459bdebf5613acc646a870d66cb15831ca2270dc52b93008ae39f7f23739e5",
+      "exact": true
+    },
+    {
+      "name": "GameCameraGetMode",
+      "source_path": "src/recovered/camera_calls.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "address": "0x8001C950",
+      "target_size": 16,
+      "compiled_size": 16,
+      "compiled_sha256": "4f28826ced42108413415779d20ca69ca31137e6754f09a4be9889b82f788275",
+      "exact": true
+    },
+    {
+      "name": "GameCameraGetAction",
+      "source_path": "src/recovered/camera_calls.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "address": "0x8001C9A0",
+      "target_size": 16,
+      "compiled_size": 16,
+      "compiled_sha256": "0923bd1d13d1df60d58335b4ded5ef3571ba917048eec7c4b9f35ec74ce26c9a",
       "exact": true
     }
   ]

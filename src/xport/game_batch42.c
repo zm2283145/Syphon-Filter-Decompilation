@@ -215,7 +215,7 @@ uint32 sub_80034A58(void)
     sub_800348D0();
     sub_80034964();
     sub_800349F8();
-    sub_8003545C(0);
+    sf_GameSysJoystickSetMode(0);
     w_u32(0x8010BB48u, 0x80128E90u);
     for (index = 0; index < 9u; ++index)
         w_u32(0x8010BB58u + 4u * r_u32(0x8010BAF4u + 4u * index), index);

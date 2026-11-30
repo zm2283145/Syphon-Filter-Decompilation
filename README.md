@@ -3,7 +3,7 @@
 [![ByteMatch](https://bytematch.dev/zm2283145/Syphon-Filter-Decompilation.svg?version=SCUS_942.40_MAIN&label=Main%20core%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/Syphon-Filter-Decompilation/SCUS_942.40_MAIN)
 
 The PS1 matching build produces a genuine objdiff report for ByteMatch.
-Current main-core coverage: **2,164 / 975,656 bytes (0.2218%)**, from 32
+Current main-core coverage: **2,616 / 975,656 bytes (0.2681%)**, from 37
 exactly matching C routines. Overlays and data are outside this scope.
 See [matching build](docs/MATCHING.md) and [tracker setup](docs/BYTEMATCH.md).
 
@@ -22,21 +22,21 @@ not every regional release or disc bearing the same version label.
 
 ## Current work
 
-- 542 existing function addresses renamed with prototype-derived identities.
-- 163 retail data addresses represented by named constants.
-- 68 existing definitions moved into 12 recovered source modules.
+- 546 existing function addresses renamed with prototype-derived identities.
+- 164 retail data addresses represented by named constants.
+- The initial layout migration moved 68 existing definitions into 12 modules.
 - All 34 confirmed original relative source paths represented; unassigned paths
   are explicitly labeled, uncompiled placeholders.
-- Thirty-two camera, animation, frame, texture, text, pickup, target, physics,
+- Thirty-seven camera, joystick, animation, frame, texture, text, pickup, target, physics,
   file, archive, list, memory and math routines reconstructed and tested
   against original MIPS code in all three builds, including adapters and dispatch.
-- All thirty-two compile and link to the exact supplied retail bytes at their
+- All thirty-seven compile and link to the exact supplied retail bytes at their
   original addresses using the pinned PS1 toolchain.
-- The report lists 1,956 provisional main-core code spans: 32 matched
-  and 1,924 unmatched. Two spans begin at explicitly unidentified boundaries
+- The report lists 1,957 provisional main-core code spans: 37 matched
+  and 1,920 unmatched. Three spans begin at explicitly unidentified boundaries
   after reconstructed functions. This is not the final game function count.
 - Report units are build groups, not a count of original source files or tasks.
-  The current 53 groups include unknown ranges containing many function spans.
+  The current 60 groups include unknown ranges containing many function spans.
 
 Automatic relocation-based names remain candidates until reviewed. File
 attribution records distinguish direct compiled-path references from name-prefix
@@ -135,13 +135,14 @@ executables and skip when those inputs are absent; no game fixtures are fetched
 or bundled. The small test interpreter models branch and load delay slots and
 fails on unsupported instructions. Its scope is the selected reconstructed
 routines and explicitly recorded call sequences.
-Camera callers are checked with the real recursive activation, display,
-requested-mode selector and default-mode code. Two internal apply/finish
-dependencies remain explicit stubs. Separate test libraries retain activation
-and default-mode stubs for isolated caller contracts. The prototype selector
-scans through mode 20, while retail scans through mode 12; a dedicated test build
-preserves that observed difference. Tests also check global state, output aliases
-and saved-register/stack preservation. Stubbed implementations are not certified.
+Camera callers are checked with real activation, display, mode selection,
+default-mode and joystick code. Only the large camera apply dependency remains
+stubbed in these full chains. Separate libraries retain labeled stubs for earlier
+caller contracts. The prototype scans through mode 20 and uses 28-byte joystick
+records; retail scans through mode 12 and uses 24-byte records. Dedicated test
+builds preserve those differences. Checks include whole binding tables, global
+state, output aliases, reloads after calls and saved-register/stack preservation.
+The stubbed apply implementation is not certified.
 
 The full imported Windows project is in `src/xport/platform/win/SF.sln`.
 It expects the separate xport runtime at ignored `local/xport/src/`, plus the

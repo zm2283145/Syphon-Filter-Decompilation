@@ -857,7 +857,7 @@ sint32 sub_80031E7C(void)
     int v3;
     int result;
 
-    v0 = sub_800354D8();
+    v0 = sf_GameSysJoystickGetMode();
     if ((*SF_DRAFT_PTR(uint8, 0x80116B7Cu)) && (v1 = *SF_DRAFT_PTR(__int16, r_u32(((*SF_DRAFT_PTR(uint32, SF_ADDR_gObjPlayer)) + 20))), v2 = 1, v1 >= 0))
     {
         v3 = *SF_DRAFT_PTR(_DWORD, (76 * v1 + (*SF_DRAFT_PTR(uint32, SF_ADDR_gameObjectsInfo)) + 52));
@@ -870,7 +870,7 @@ sint32 sub_80031E7C(void)
     sub_8001CB20(v2, 0, v3, 0);
     result = 6;
     if (v0 == 6)
-        return sub_8003545C(6);
+        return sf_GameSysJoystickSetMode(6);
     return result;
 }
 

@@ -340,7 +340,7 @@ sint32 sub_80063B5C(void)
                 }
                 else if ((sint16)r_u16(r_u32((uint32)v22 + 24u) + 8u) > 0)
                 {
-                    if (sub_8001C950() != 11)
+                    if (sf_GameCameraGetMode() != 11)
                         sub_8005AD04(v22, 1);
                     goto LABEL_73;
                 }
@@ -471,7 +471,7 @@ sint32 sub_80063B5C(void)
                     alternate_endpoint[3] = 0;
                     sub_8003A3C8((sint32)sf_draft_guest_address(result_request));
                     v1 = 1;
-                    if ((r_u32(r_u32((uint32)v40 + 20u) + 4u) & 8u) == 0u && (uint8)v138 && (r_u8(r_u32((uint32)v40 + 8u) + 8u) & 0x40u) != 0u && sub_8001C950() != 11)
+                    if ((r_u32(r_u32((uint32)v40 + 20u) + 4u) & 8u) == 0u && (uint8)v138 && (r_u8(r_u32((uint32)v40 + 8u) + 8u) & 0x40u) != 0u && sf_GameCameraGetMode() != 11)
                     {
                         sub_8005AD04(v40, 1);
                     }

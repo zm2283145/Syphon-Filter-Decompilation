@@ -631,7 +631,7 @@ void sub_8002337C(uint32 a1)
                         v30 = v31 == 0x2000 ? 0x280 : 0;
                 }
             }
-            if (((r_u32(0x8010C390u + (uint32)v30) >> 3) & 7) == 2 && sub_8001C950())
+            if (((r_u32(0x8010C390u + (uint32)v30) >> 3) & 7) == 2 && sf_GameCameraGetMode())
             {
             LABEL_47:
                 v32 = sub_800456AC(v4);
@@ -789,7 +789,7 @@ void sub_8002337C(uint32 a1)
         case 43:
             if (!(*SF_DRAFT_PTR(uint8, 0x801169C0u)))
             {
-                if (sub_8001C950() != 11)
+                if (sf_GameCameraGetMode() != 11)
                 {
                     if ((*SF_DRAFT_PTR(uint32, SF_ADDR_gSniperMode)))
                         sf_CASRequestAction((*SF_DRAFT_PTR(__int16, (v4 + 2))), 13);
@@ -828,7 +828,7 @@ void sub_8002337C(uint32 a1)
             }
             return;
         case 44:
-            if (sub_8001C950() == 11)
+            if (sf_GameCameraGetMode() == 11)
             {
                 v60 = sub_80020714();
                 sub_80015364(0x13u, 4u, (*SF_DRAFT_PTR(__int16, (v60 + 2))), (*SF_DRAFT_PTR(__int16, (v60 + 2))), 0, 0, 0, 0);
@@ -939,7 +939,7 @@ sint32 sub_800959EC(uint32 a1, uint32 a2, uint32 a3, uint32 a4)
     v105 = a1_view;
     v106 = 0;
     v7 = sub_80020714();
-    v107 = sub_8001C950();
+    v107 = sf_GameCameraGetMode();
     v108 = sub_8001C978();
     sub_800C720C(sf_draft_guest_address(a2_view), sf_draft_guest_address(&normalized_direction[0]));
     for (i = 0; i < 2; ++i)

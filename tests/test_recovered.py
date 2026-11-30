@@ -187,6 +187,8 @@ def test_dispatcher_rejects_short_arguments(native):
     dispatcher.restype = ctypes.c_int32
     result = ctypes.c_uint32(0xdeadbeef)
     for function in MANIFEST['functions']:
+        if function.get('argument_count') == 0:
+            continue  # Getters legitimately accept argc=0 and a null args pointer.
         assert dispatcher(int(function['retail'], 16), 0, None, ctypes.byref(result)) < 0
         assert result.value == 0xdeadbeef
     assert dispatcher(0, 0, None, ctypes.byref(result)) == 0
