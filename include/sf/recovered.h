@@ -517,7 +517,12 @@ typedef struct SfSpriteMulti {
     uint32_t sprites;
 #endif
 } SfSpriteMulti;
+#ifdef SF_PS1_MATCHING
 extern SfMultiXY sf_multi_origin;
+#else
+extern uint8_t sf_multi_origin_storage[0x80];
+#define sf_multi_origin (*(SfMultiXY *)(void *)(sf_multi_origin_storage+0x40))
+#endif
 uint32_t sf_multi_get_xy(SfMultiRecord44 *sprite,SfMultiXY *output);
 uint32_t sf_multi_list_add(uint32_t *head,SfMultiRecord44 *sprite);
 void sf_multi_zero_count_trap(void);
@@ -582,7 +587,7 @@ SF_API int32_t EGSMathFIX_VectorGetXYComponent(SfOffset4 *input,int32_t *output)
 SF_API int32_t EGSMathFIX_VectorGetYZComponent(SfOffset4 *input,int32_t *output);
 SF_API int32_t EGSMathFIXMul(int32_t first,int32_t second);
 SF_API int32_t SquareRoot12(int32_t value);
-int32_t SquareRoot0(int32_t value);
+SF_API int32_t SquareRoot0(int32_t value);
 int16_t sf_numeric_square_root12_view(int32_t index);
 SF_API int32_t EGSMathINT_VectorGetXYComponent(SfOffset4 *input,int32_t *output);
 SF_API int32_t EGSMathINT_VectorGetYZComponent(SfOffset4 *input,int32_t *output);
@@ -604,5 +609,38 @@ SF_API SfSpriteRecord44 *BulletTextureGet(uint32_t type);
 SF_API SfSpriteRecord44 *SpriteFootFxTextureGet(uint32_t index);
 SF_API void SpriteInitTemporary(void);
 SF_API int32_t SpriteDisposeTemporary(SfSpriteRecord44 *sprite);
+
+SF_API uint32_t EGSTextureGetSpriteXY(SfMultiRecord44 *sprite,SfMultiXY *output);
+SF_API void SpriteDestroyMulti(SfSpriteMulti *multi);
+SF_API void SpriteHideMulti(uint32_t window,SfSpriteMulti *multi);
+void sf_texture_list_remove(uint32_t *head,uint32_t node);
+void sf_texture_delete_sprite(uint32_t window,SfMultiRecord44 *sprite);
+#ifdef SF_PS1_MATCHING
+#define SF_TEXTURE_OUTPUT(pointer) (pointer)
+#define SF_TEXTURE_SPRITE(pointer) (pointer)
+#define SF_TEXTURE_MULTI(pointer) (pointer)
+#define SF_TEXTURE_NODE(pointer) (pointer)
+#define SF_TEXTURE_OFFSET(pointer,offset) ((uintptr_t)(pointer)+(offset))
+#define SF_TEXTURE_ELEMENT(address,index) ((SfMultiRecord44 *)(uintptr_t)(address)+(index))
+#define SF_TEXTURE_ORIGIN sf_multi_origin
+#else
+/* Host-only: existing4B origin view inside authored neighboring bytes. */
+void *sf_texture_pointer(uintptr_t address);
+#define SF_TEXTURE_OUTPUT(pointer) ((volatile SfMultiXY *)sf_texture_pointer((uintptr_t)(pointer)))
+#define SF_TEXTURE_SPRITE(pointer) ((volatile SfMultiRecord44 *)sf_texture_pointer((uintptr_t)(pointer)))
+#define SF_TEXTURE_MULTI(pointer) ((volatile SfSpriteMulti *)sf_texture_pointer((uintptr_t)(pointer)))
+#define SF_TEXTURE_NODE(pointer) ((volatile SfMultiNode32 *)sf_texture_pointer((uintptr_t)(pointer)))
+#define SF_TEXTURE_OFFSET(pointer,offset) ((uintptr_t)(pointer)>0xffffffffu ? (uintptr_t)(pointer)+(offset) : (uintptr_t)(uint32_t)((uint32_t)(uintptr_t)(pointer)+(offset)))
+#define SF_TEXTURE_ELEMENT(address,index) ((SfMultiRecord44 *)(uintptr_t)((uint32_t)(address)+44u*(uint32_t)(index)))
+#define SF_TEXTURE_ORIGIN (*(volatile SfMultiXY *)(void *)&sf_multi_origin)
+#endif
+
+#ifndef SF_PS1_MATCHING
+_Static_assert(sizeof(SfMultiXY)==4,"origin view stays4B");
+#endif
+
+SF_API void EGSListRemove(uint32_t *head,uint32_t node);
+#define SF_REMOVE_FREE sf_list_state.free_head
+#define SF_REMOVE_COUNT sf_list_state.count
 
 #endif

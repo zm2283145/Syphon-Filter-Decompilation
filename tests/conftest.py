@@ -191,3 +191,23 @@ def numeric_mips():
     return mips_leaf
 @pytest.fixture(scope='session')
 def vector_math_mips(numeric_mips):return numeric_mips
+
+@pytest.fixture(scope='session')
+def real_sprite_xy_native():return ctypes.CDLL(str(build(real_sprite_xy=True)))
+
+@pytest.fixture(scope='session')
+def prototype_real_sprite_xy_native():return ctypes.CDLL(str(build(prototype=True,real_sprite_xy=True)))
+
+# Snippet: root builder flags must be integrated first; existing fixtures stay.
+@pytest.fixture(scope='session',params=['software','gte_contract'])
+def root0_native(request):
+    return request.param,ctypes.CDLL(str(build(real_root0=True,numeric_traps=True,
+        root0_gte_contract=request.param=='gte_contract')))
+@pytest.fixture(scope='session')
+def root0_gte_native():
+    return ctypes.CDLL(str(build(real_root0=True,numeric_traps=True,root0_gte_contract=True)))
+@pytest.fixture(scope='session')
+def root0_original():
+    import mips_leaf
+    from root0_mips_observer import build_observer
+    return build_observer((ROOT/'tests/mips_leaf.py').read_text(),mips_leaf.MipsArithmeticOverflow)

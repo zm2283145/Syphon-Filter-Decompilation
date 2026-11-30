@@ -1092,7 +1092,7 @@ uint32 sub_8008294C(unsigned __int8 a1)
                     *SF_DRAFT_PTR(_DWORD, (v13 + 28)) = -1;
                     if (!v17)
                         v16 = SF_DRAFT_PTR(uint32, SF_ADDR_gStreamReqListRun);
-                    result = sub_800DE6E0(sf_draft_guest_address(v16), r_u32(SF_DRAFT_GP + 1076u));
+                    result = sf_list_remove_check_stream_requests(sf_draft_guest_address(v16), r_u32(SF_DRAFT_GP + 1076u));
                     goto LABEL_8;
                 }
                 callback = r_u32((uint32)v13 + 16u);
@@ -1104,7 +1104,7 @@ uint32 sub_8008294C(unsigned __int8 a1)
                 v18 = SF_DRAFT_PTR(int, SF_ADDR_gStreamReqListPause);
                 if (!(*SF_DRAFT_PTR(uint32, SF_ADDR_gSystemState)))
                     v18 = SF_DRAFT_PTR(uint32, SF_ADDR_gStreamReqListRun);
-                sub_800DE6E0(sf_draft_guest_address(v18), r_u32(SF_DRAFT_GP + 1076u));
+                sf_EGSListRemove(sf_draft_guest_address(v18), r_u32(SF_DRAFT_GP + 1076u));
                 *SF_DRAFT_PTR(_DWORD, (v1 + 1076)) = 0;
                 *SF_DRAFT_PTR(_DWORD, (v13 + 28)) = -1;
                 *SF_DRAFT_PTR(_BYTE, (v13 + 12)) = 0;

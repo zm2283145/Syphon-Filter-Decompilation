@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "6eef5accdf366767e4fc4c827c0a6095eb25800cbee5b20289c3dce2a31b9408",
+  "source_digest": "926a58e9b9c2a70314dc8d32bf0820efbe0749888ad83e8b8fcdcab658a5d2a8",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -1206,6 +1206,57 @@
       "target_size": 256,
       "compiled_size": 256,
       "compiled_sha256": "710c5a933d6e67e6fe9b10658a62f9d625bf6a298f42b3c70229936926d12233",
+      "exact": true
+    },
+    {
+      "name": "EGSTextureGetSpriteXY",
+      "source_path": "src/recovered/texture.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800de2dc",
+      "target_size": 64,
+      "compiled_size": 64,
+      "compiled_sha256": "19d85115464815a3e723fbe295bcab26d74bbb48ab2170b838273ff97068788f",
+      "exact": true
+    },
+    {
+      "name": "SpriteDestroyMulti",
+      "source_path": "src/recovered/multi_sprite.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800398a0",
+      "target_size": 8,
+      "compiled_size": 8,
+      "compiled_sha256": "00a401d7322de8bde409413190a478e8ae8e5dd9cd0a091b841da38b685b7b27",
+      "exact": true
+    },
+    {
+      "name": "SpriteHideMulti",
+      "source_path": "src/recovered/multi_sprite.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800399ac",
+      "target_size": 124,
+      "compiled_size": 124,
+      "compiled_sha256": "3ff0f619e779967f0fdc92c55fb1b1581786aaefa19ec165ddf9bc5509139eb7",
+      "exact": true
+    },
+    {
+      "name": "EGSListRemove",
+      "source_path": "src/recovered/list.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800de6e0",
+      "target_size": 164,
+      "compiled_size": 164,
+      "compiled_sha256": "248d02dd61b52b182202f9a1ebc6a9c690ce567208c72801951407e01e515466",
       "exact": true
     }
   ]

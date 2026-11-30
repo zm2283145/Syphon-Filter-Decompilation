@@ -703,3 +703,58 @@ comparisons. The added total includes scoped nonmatching numeric candidates and
 host call chains; it excludes 18,432 retained angle regressions, repeated hosts/
 reruns, independent arithmetic/ISA cases and original/model-only malformed
 states. It is a verification ledger, not a matching-progress measure.
+
+## Sprite coordinates, list removal and scoped Root0 recovery (batch 18)
+
+Four routines add 360 exact bytes: EGSTextureGetSpriteXY (64),
+SpriteDestroyMulti (8), SpriteHideMulti (124) and EGSListRemove (164).
+The scoped total is **99 routines / 12,552 bytes (1.2865%)**. All four also
+reproduce their complete prototype counterparts with the final shared header.
+The report contains 1,962 provisional spans, of which 1,863 remain unmatched,
+in 135 build groups. See `config/reconstruction_batch18.json`.
+
+GetSpriteXY returns 22 for a raw null sprite without accessing memory or
+initializing the output. Its sequential X/Y stores preserve input/output and
+origin aliases. A separate host profile checks the real MultiCreate/GetSpriteXY
+chain for readable nonnull sprites and positive counts. The earlier arbitrary
+output contract remains separate; no coordinates are invented for unwritten
+original stack values. GetSpriteXY retains the existing `s/egstex.c` prefix
+inference. No new direct original-file attribution is claimed.
+
+DestroyMulti is an eight-byte count reset in retail, but repeatedly removes
+list nodes in the prototype. HideMulti preserves the versions' different list
+and array traversal and callback reloads. DeleteSprite remains an explicit
+dependency contract. The matching origin view stays four bytes; authored
+128-byte host backing permits scoped alias tests without establishing the
+original global's full extent or neighboring contents.
+
+ListRemove preserves raw zero tests, pointer guards, previous-field reloads,
+captured free head/count, physical RAM writes and the final 16-bit counter store.
+The canonical API is void with dispatch returning 0. Existing result-valued draft consumers
+use a compatibility adapter rather than receiving a fabricated universal
+return. One CheckStreamRequests mismatch callsite has independently verified
+incoming v0=-1, including an execution of the whole original caller and callee
+under explicit CD contracts. Generic null-node legacy users retain the existing
+unbound ambient-result boundary. The compatibility adapter's extra counter read
+is scoped to normal mapped RAM, without MMIO or concurrency equivalence claims.
+
+The local audit found 25 retail and 26 prototype direct JAL callers. None locally
+reads outgoing v0 before an overwrite, later call or return; return propagation
+does not prove a whole-program void signature. Indirect/dynamic and compressed
+or unloaded references remain unresolved. The authored first-use analyzer has
+independent synthetic cases for load delays, merge loads, exception boundaries
+and unsupported link branches, and fails closed outside its reviewed subset.
+
+SquareRoot0 adds a third portable numerical candidate and **zero exact bytes**.
+Its opt-in software and GTE-API contract test profiles preserve the default SDK
+boundary and production callbacks. Tests cover signed normalization, the external
+halfword view, a wrapped left shift before the final logical shift, and real
+integer-vector callers in all three planes. The optional guest GTE contract
+consumes the value returned by read31. Real backend behavior, persistent state
+and hardware timing remain unverified. Original lookup payloads stay local.
+
+This batch adds 164,928 original-versus-C comparisons, for 1,224,189 cumulative
+comparisons. Root0 contributes 121,920 unique cases from 146,304 raw cases after
+excluding 24,384 repeated native routes across its two profiles. Repeated hosts
+and reruns, retained tests, independent ISA/auditor cases and original/model-only
+checks are excluded. These counts describe verification, not matching progress.

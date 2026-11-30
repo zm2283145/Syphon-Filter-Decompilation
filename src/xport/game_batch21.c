@@ -742,7 +742,7 @@ sint32 sub_800405F4(unsigned __int8 a1, sint32 a2)
         sf_EGSDisplayAddPoly(*SF_DRAFT_PTR(_DWORD, (v19 + 3376)), (*SF_DRAFT_PTR(uint32, 0x8011C8C0u)));
         sf_EGSDisplayAddPoly(*SF_DRAFT_PTR(_DWORD, (v20 + 3376)), (*SF_DRAFT_PTR(uint32, 0x8011C8D8u)));
         v21 = (*SF_DRAFT_PTR(uint32, SF_ADDR_gCurrentWeapon));
-        sub_800399AC(*SF_DRAFT_PTR(_DWORD, (v22 + 3376)), (int)SF_DRAFT_PTR(uint32, 0x8011B38Cu)[3 * (uint8)SF_DRAFT_PTR(uint8, 0x8010C38Cu)[32 * (*SF_DRAFT_PTR(uint32, SF_ADDR_gCurrentWeapon))]]);
+        sf_SpriteHideMulti(*SF_DRAFT_PTR(_DWORD, (v22 + 3376)), (int)SF_DRAFT_PTR(uint32, 0x8011B38Cu)[3 * (uint8)SF_DRAFT_PTR(uint8, 0x8010C38Cu)[32 * (*SF_DRAFT_PTR(uint32, SF_ADDR_gCurrentWeapon))]]);
         sf_sub_80040328(v21);
         v24 = sub_80086EA0(*SF_DRAFT_PTR(uint16, (v23 + 696)), (*SF_DRAFT_PTR(uint8, 0x80115F7Cu)));
         *SF_DRAFT_PTR(_WORD, (v2 + 696)) = v24;

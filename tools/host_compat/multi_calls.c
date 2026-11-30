@@ -1,7 +1,8 @@
 /* Isolated host contracts, not production algorithms or exception handlers. */
 #include "game_draft.h"
 #include "sf/recovered.h"
-SfMultiXY sf_multi_origin;
+/* Authored backing only: original global extent and neighboring values unknown. */
+_Alignas(4) uint8_t sf_multi_origin_storage[0x80];
 typedef uint32_t (*SfMultiHook)(uint32_t,uintptr_t,uintptr_t);
 static SfMultiHook multi_hook;
 static uint32_t multi_errors;
@@ -14,7 +15,13 @@ static uint32_t invoke(uint32_t kind,uintptr_t a,uintptr_t b)
     return multi_hook(kind,a,b);
 }
 uint32_t sf_multi_get_xy(SfMultiRecord44 *sprite,SfMultiXY *output)
-{return invoke(1,(uintptr_t)sprite,(uintptr_t)output);}
+{
+#ifdef SF_REAL_SPRITE_XY_TEST
+    return EGSTextureGetSpriteXY(sprite,output);
+#else
+    return invoke(1,(uintptr_t)sprite,(uintptr_t)output);
+#endif
+}
 uint32_t sf_multi_list_add(uint32_t *head,SfMultiRecord44 *sprite)
 {return invoke(2,(uintptr_t)head,(uintptr_t)sprite);}
 void sf_multi_zero_count_trap(void)
@@ -26,7 +33,13 @@ void sf_multi_zero_count_trap(void)
 #endif
 }
 uint32 sf_multi_get_xy_guest(uint32 sprite,uint32 output)
-{return invoke(0x101u,(uintptr_t)SF_DRAFT_PTR(void,sprite),(uintptr_t)SF_DRAFT_PTR(void,output));}
+{
+#ifdef SF_REAL_SPRITE_XY_TEST
+    return sf_EGSTextureGetSpriteXY(sprite,output);
+#else
+    return invoke(0x101u,(uintptr_t)SF_DRAFT_PTR(void,sprite),(uintptr_t)SF_DRAFT_PTR(void,output));
+#endif
+}
 uint32 sf_multi_list_add_guest(uint32 head,uint32 sprite)
 {return invoke(0x102u,(uintptr_t)SF_DRAFT_PTR(void,head),(uintptr_t)SF_DRAFT_PTR(void,sprite));}
 void sf_multi_arithmetic_trap_guest(uint32 owner,uint32 site)

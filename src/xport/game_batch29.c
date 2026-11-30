@@ -1132,7 +1132,7 @@ sint32 sub_800C8A9C(sint32 a1, sint32 a2, sint32 a3)
         }
         else
         {
-            result = (sint32)sub_800DE6E0(0x801164CCu, (uint32)v6);
+            result = (sint32)sf_list_remove_legacy_result(0x801164CCu, (uint32)v6);
             *v8 = 0;
         }
     }

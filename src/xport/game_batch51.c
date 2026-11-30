@@ -298,7 +298,7 @@ uint32 sub_80084C30(unsigned __int8 a1)
             break;
         sub_80087660(r_u32(node));
         node = r_u32(channel + 16u);
-        sub_800DE6E0(channel + 16u, node);
+        sf_EGSListRemove(channel + 16u, node);
     }
     w_u32(channel, 0u);
     sub_800834D8();
@@ -504,7 +504,7 @@ void sub_80016994(void)
             uint32 callback = r_u32(timer);
             uint32 argument;
             w_u32(timer, 0);
-            sub_800DE6E0(0x80116990u, node);
+            sf_EGSListRemove(0x80116990u, node);
             argument = r_u32(timer + 8u);
             sf_draft_call(callback, 1, &argument);
         }

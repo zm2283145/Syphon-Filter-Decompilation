@@ -572,42 +572,11 @@ sint32 sub_80091AF0(sint16 a1, sint32 status)
     return result;
 }
 
-uint32 sub_800DE6E0(uint32 head, uint32 node)
+/* Authored legacy scalar bridge, not another original routine. The exact
+ * canonical memory implementation is sf_EGSListRemove in recovered/list_remove.c. */
+uint32 sub_800DE6E0(uint32 head,uint32 node)
 {
-    FUNCTION_MARKER(0x800DE6E0u, "SCUS_942.40");
-    uint32 previous;
-    uint32 next;
-    uint32 free_head;
-    uint32 result;
-    if (!node)
-        return sf_native_list_release_noop_result(head);
-    if (!r_u32(head))
-        return 0;
-    if ((node >> 24) != 0x80u)
-        return 0x00FF0000u;
-    result = node & 3u;
-    if (((node & 0x00FFFFFFu) - 0x10000u) > 0x1F0000u || result)
-        return result;
-    previous = r_u32(node + 4u);
-    next = r_u32(node + 8u);
-    if (previous)
-        w_u32(previous + 8u, next);
-    else
-        w_u32(head, next);
-    if (next)
-    {
-        previous = r_u32(node + 4u);
-        w_u32(next + 4u, previous);
-    }
-    free_head = r_u32(SF_DRAFT_GP + 0x990u);
-    result = r_u16(SF_DRAFT_GP + 0x994u);
-    w_u32(SF_DRAFT_GP + 0x990u, node);
-    result -= 1u;
-    w_u32(free_head + 4u, node);
-    w_u32(node + 4u, 0u);
-    w_u32(node + 8u, free_head);
-    w_u16(SF_DRAFT_GP + 0x994u, (uint16)result);
-    return result;
+    return sf_list_remove_legacy_result(head,node);
 }
 
 BOOL sub_800D3050(sint32 a1)

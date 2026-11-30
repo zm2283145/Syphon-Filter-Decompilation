@@ -801,13 +801,13 @@ uint32 sub_800869EC(sint32 a1)
                     if (a1)
                     {
                         *SF_DRAFT_PTR(_BYTE, (a1 + 7)) -= v14 * v16;
-                        sub_800DE6E0(a1 + 16, original_node);
+                        sf_EGSListRemove(a1 + 16, original_node);
                         if (!*SF_DRAFT_PTR(_DWORD, (a1 + 16)))
                             sub_80084B58(sf_draft_guest_address(SF_DRAFT_PTR(int, a1)));
                     }
                     else
                     {
-                        sub_800DE6E0(0x801160D8u, original_node);
+                        sf_EGSListRemove(0x801160D8u, original_node);
                     }
                     continue;
                 }

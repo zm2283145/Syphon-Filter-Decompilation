@@ -324,7 +324,7 @@ void sf_FlushStreamReqList(uint32 a1)
     while (node != 0u)
     {
         uint32 next = r_u32(node + 8u);
-        sub_800DE6E0(a1, node);
+        sf_EGSListRemove(a1, node);
         node = next;
     }
 }
@@ -436,7 +436,7 @@ sint32 sf_EGSDisplayDeleteSprite(sint32 a1, sint32 a2)
         uint32 node = r_u32(object + 40u);
         if (!node)
             return 0;
-        sub_800DE6E0((uint32)a1 + 144u, node);
+        sf_EGSListRemove((uint32)a1 + 144u, node);
         w_u32(object + 40u, 0u);
     }
     return 0;

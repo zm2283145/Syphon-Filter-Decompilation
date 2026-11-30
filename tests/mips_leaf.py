@@ -187,6 +187,8 @@ def execute(code, entry, arguments, memory, memory_base, max_steps=256,
                 left = registers[rs] if registers[rs] < 0x80000000 else registers[rs] - 0x100000000
                 right = registers[rt] if registers[rt] < 0x80000000 else registers[rt] - 0x100000000
                 writes[rd] = int(left < right)
+            elif fn == 0x2b:
+                writes[rd] = int(registers[rs] < registers[rt])
             else:
                 raise NotImplementedError(f'R instruction {instruction:08X}')
         elif op == 1 and rt in (0, 1):

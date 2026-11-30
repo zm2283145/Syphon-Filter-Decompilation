@@ -118,24 +118,10 @@ sint32 sf_EGSTextureSetSpriteTransparency(uint32 sprite, sint32 mode)
     return 0;
 }
 
-/* EGSTextureGetSpriteXY: relocation_unique_candidate; file: name_prefix_inference.
- * Moved from game_batch34.c; upstream implementation remains unverified. */
-sint32 sf_EGSTextureGetSpriteXY(sint32 a1, uint32 a2)
-{
-    FUNCTION_MARKER(0x800DE2DCu, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    _WORD *a2_view = SF_DRAFT_PTR(_WORD, a2);
-    int result;
+/* Historical EGSTextureGetSpriteXY placement moved from game_batch34.c by
+ * prefix inference. Its verified reconstruction appears below; the original
+ * filename remains unresolved. */
 
-    result = 22;
-    if (a1)
-    {
-        *a2_view = *SF_DRAFT_PTR(_WORD, (a1 + 4)) + (*SF_DRAFT_PTR(uint16, SF_ADDR_POSITION));
-        result = 0;
-        a2_view[1] = *SF_DRAFT_PTR(_WORD, (a1 + 6)) + (*SF_DRAFT_PTR(uint16, 0x8012C7B2u));
-    }
-    return result;
-}
 
 /* EGSTextureCreateSprite: relocation_unique_candidate; file: name_prefix_inference.
  * Moved from game_batch39.c; upstream implementation remains unverified. */
@@ -211,4 +197,24 @@ sint32 sf_EGSTextureCreate(sint32 a1)
     *SF_DRAFT_PTR(_BYTE, (a1 + 9)) = 0;
     *SF_DRAFT_PTR(_BYTE, (a1 + 8)) = 0;
     return result;
+}
+
+/* Existing egstex.c placement is prefix inference, not a direct filename proof. */
+uint32 sf_EGSTextureGetSpriteXY(uint32 sprite,uint32 output)
+{
+    FUNCTION_MARKER(0x800DE2DCu,"SCUS_942.40");
+#define SF_XY_RAM(a) ((uint32)(a)<0x00200000u ? ((uint32)(a)|0x80000000u) : (uint32)(a))
+#define SF_XY_HALF(a) (*SF_DRAFT_PTR(uint16,SF_XY_RAM(a)))
+#ifdef SF_PROTOTYPE_19981111
+    const uint32 origin=0x8012C7F8u;
+#else
+    const uint32 origin=0x8012C7B0u;
+#endif
+    if (sprite==0)
+        return 22;
+    SF_XY_HALF(output)=(uint16)(SF_XY_HALF(sprite+4u)+SF_XY_HALF(origin));
+    SF_XY_HALF(output+2u)=(uint16)(SF_XY_HALF(sprite+6u)+SF_XY_HALF(origin+2u));
+#undef SF_XY_HALF
+#undef SF_XY_RAM
+    return 0;
 }

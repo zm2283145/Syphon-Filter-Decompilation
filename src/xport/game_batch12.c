@@ -1648,7 +1648,7 @@ sint32 sub_8001F1B8(void)
             if (!*SF_DRAFT_PTR(_DWORD, (v5 + 4)) && !*SF_DRAFT_PTR(_DWORD, (v5 + 12)) && !*SF_DRAFT_PTR(_DWORD, (v5 + 16)) && !*SF_DRAFT_PTR(_DWORD, (v5 + 20)))
             {
                 *SF_DRAFT_PTR(_BYTE, v5) = 0;
-                sub_800DE6E0(0x80119238u, v3);
+                sf_EGSListRemove(0x80119238u, v3);
             }
             v3 = v6;
         } while (v6);

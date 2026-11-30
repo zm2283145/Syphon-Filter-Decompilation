@@ -107,7 +107,6 @@ uint32 sub_80038E1C(uint32 a1);
 sint32 sub_80039410(sint32 a1);
 void sub_80039708(sint8 a1);
 BOOL sf_SpriteInitTextureRam(sint32 a1, sint32 a2, sint32 a3);
-sint32 sub_800399AC(sint32 a1, sint32 a2);
 sint32 sf_SpriteSuperSetXY(uint32 a1, sint32 a2, sint32 a3, sint16 a4);
 uint32 sub_80039CF4(sint32 a1);
 sint32 sf_SetupMultiTextures(sint32 a1, sint32 a2, uint32 a3);
@@ -636,7 +635,8 @@ sint32 sf_callbacks_page_1(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800399ACu:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_800399AC((sint32)args[0], (sint32)args[1]);
+        sf_SpriteHideMulti((sint32)args[0], (sint32)args[1]);
+        *result = 0u;
         return 1;
     case 0x80039B44u:
         if (argc < 4u) sf_callback_arity_error(target, 4u, argc);

@@ -383,7 +383,7 @@ sint32 sf_EGSDisplayDeletePoly(sint32 a1, uint32 a2)
         result = 0;
         if (!*a2_view)
             return result;
-        sub_800DE6E0(a1 + 152, *a2_view);
+        sf_EGSListRemove(a1 + 152, *a2_view);
         *a2_view = 0;
     }
     return 0;

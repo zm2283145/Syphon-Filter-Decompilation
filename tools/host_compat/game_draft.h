@@ -244,4 +244,38 @@ SF_TEST_EXPORT void sf_SpriteInitTemporary(void);
 SF_TEST_EXPORT sint32 sf_SpriteDisposeTemporary(uint32 sprite);
 SF_TEST_EXPORT uintptr_t sf_test_sprite_followup_global(uint32 index);
 
+SF_TEST_EXPORT uint32 sf_EGSTextureGetSpriteXY(uint32 sprite,uint32 output);
+SF_TEST_EXPORT void sf_SpriteDestroyMulti(uint32 multi);
+SF_TEST_EXPORT void sf_SpriteHideMulti(uint32 window,uint32 multi);
+void sf_texture_list_remove_guest(uint32 head,uint32 node);
+void sf_texture_delete_sprite_guest(uint32 window,uint32 sprite);
+typedef uint32_t (*SfTextureHook)(uint32_t,uintptr_t,uintptr_t);
+SF_TEST_EXPORT void sf_test_texture_set_hook(SfTextureHook hook);
+SF_TEST_EXPORT uint32_t sf_test_texture_errors(void);
+
+void sf_gte_write_data(uint32 index,uint32 value);
+uint32 sf_gte_read_data(uint32 index);
+SF_TEST_EXPORT void sf_test_root0_configure(uint32 seed,uint32 force,uint32 count);
+SF_TEST_EXPORT uint32 sf_test_root0_register(uint32 index);
+SF_TEST_EXPORT uint32 sf_test_root0_event_count(void);
+SF_TEST_EXPORT uint32 sf_test_root0_event(uint32 index,uint32 field);
+SF_TEST_EXPORT uint32 sf_test_root0_guest_address(const void *pointer);
+SF_TEST_EXPORT uint32 sf_test_root0_invoke(uint32 kind,uint32 implementation,uint32 input,uint32 output,uint32 *result);
+#if defined(_MSC_VER)
+__declspec(noreturn) void sf_numeric_gte_contract_failure(void);
+#elif defined(__GNUC__)
+void sf_numeric_gte_contract_failure(void) __attribute__((noreturn));
+#else
+_Noreturn void sf_numeric_gte_contract_failure(void);
+#endif
+
+SF_TEST_EXPORT void sf_EGSListRemove(uint32 head,uint32 node);
+SF_TEST_EXPORT uint32 sf_list_remove_legacy_result(uint32 head,uint32 node);
+SF_TEST_EXPORT uint32 sf_list_remove_check_stream_requests(uint32 head,uint32 node);
+typedef uint32_t (*SfRemoveAmbientHook)(uint32_t);
+SF_TEST_EXPORT void sf_test_remove_set_ambient_hook(SfRemoveAmbientHook hook);
+SF_TEST_EXPORT uint32_t sf_test_remove_ambient_calls(void);
+SF_TEST_EXPORT uint32_t sf_test_remove_ambient_errors(void);
+uint32 sf_native_list_release_noop_result(uint32 head);
+
 #endif

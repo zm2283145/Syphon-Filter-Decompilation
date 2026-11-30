@@ -417,6 +417,31 @@ case 0x800D92F0u:
         if (argc<1u || args==NULL) return -1;
         *result=(uint32)sf_SpriteDisposeTemporary(args[0]);
         return 1;
+    case 0x800DE2DCu:
+        if (argc<2u || args==NULL) return -2;
+        *result=sf_EGSTextureGetSpriteXY(args[0],args[1]);
+        return 1;
+    case 0x800398A0u:
+        if (argc<1u || args==NULL) return -1;
+        sf_SpriteDestroyMulti(args[0]);
+        *result=0;
+        return 1;
+    case 0x800399ACu:
+        if (argc<2u || args==NULL) return -2;
+        sf_SpriteHideMulti(args[0],args[1]);
+        *result=0;
+        return 1;
+#ifdef SF_ROOT0_CONTRACT_TEST
+    /* Host-only behavior profile. Production retains its raw SDK callback. */
+    case 0x800EA904u:
+        if(argc<1u || args==NULL)return -1;
+        *result=(uint32)sf_SquareRoot0((sint32)args[0]);return 1;
+#endif
+    case 0x800DE6E0u:
+        if (argc<2u || args==NULL) return -2;
+        sf_EGSListRemove(args[0],args[1]);
+        *result=0;
+        return 1;
     default:
         return 0;
     }

@@ -186,7 +186,7 @@ void sub_800C8BB0(uint8 a1)
                 goto LABEL_9;
             callback = r_u32((uint32)v5);
             *SF_DRAFT_PTR(_DWORD, v5) = 0;
-            sub_800DE6E0(0x801164CCu, sf_draft_guest_address(v2));
+            sf_EGSListRemove(0x801164CCu, sf_draft_guest_address(v2));
             result = (*SF_DRAFT_PTR(uint32, 0x8012D734u));
             v2 = v6;
             if ((*SF_DRAFT_PTR(uint32, 0x8012D734u)) == v3)
@@ -913,7 +913,7 @@ sint32 sf_EGSDisplayHAStop(sint32 a1, sint32 a2)
             if (v5)
                 sf_draft_call(v5, 3u, (const uint32[]){(uint32)a1, 0x80000000u, r_u32((uint32)v3 + 36u)});
         }
-        sub_800DE6E0(a1 + 32u, r_u32((uint32)v3));
+        sf_EGSListRemove(a1 + 32u, r_u32((uint32)v3));
         result = 0;
         *SF_DRAFT_PTR(_WORD, (v3 + 4)) = -1;
         v6 = *SF_DRAFT_PTR(_DWORD, (v3 + 8));

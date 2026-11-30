@@ -268,7 +268,6 @@ uint32 sub_80034964(void);
 sint32 sf_EGSMathFIXDiv(sint32 a1, uint32 a2);
 uint32 sub_80086254(uint32 a1, sint32 a2);
 void sf_StreamVramPage(sint32 a1, sint32 a2);
-sint32 sub_800399AC(sint32 a1, sint32 a2);
 sint32 sub_80040294(void);
 sint32 sub_80059F4C(uint32 a1);
 sint32 sub_800CA780(uint32 a1, uint32 a2, sint32 a3);
@@ -333,7 +332,6 @@ sint32 sf_EGSDisplayBuildPoly4F(uint32 a1, sint32 a2, sint32 a3, sint32 a4, sint
 sint32 sub_80076990(uint32 a1);
 sint32 sub_8006C0E8(sint32 a1, uint32 a2, uint32 a3, uint32 a4);
 uint32 sf_a_prim(uint32 a1, uint32 a2);
-sint32 sf_EGSTextureGetSpriteXY(sint32 a1, uint32 a2);
 uint32 sub_80086018(uint32 a1);
 sint32 sf_EGSDisplayFlashlightInit(uint32 a1);
 sint32 sub_800F2B84(void);
@@ -1527,6 +1525,16 @@ uint32 sf_BulletTextureGet(uint32 type);
 uint32 sf_SpriteFootFxTextureGet(uint32 index);
 void sf_SpriteInitTemporary(void);
 sint32 sf_SpriteDisposeTemporary(uint32 sprite);
+
+uint32 sf_EGSTextureGetSpriteXY(uint32 sprite,uint32 output);
+void sf_SpriteDestroyMulti(uint32 multi);
+void sf_SpriteHideMulti(uint32 window,uint32 multi);
+void sf_texture_list_remove_guest(uint32 head,uint32 node);
+void sf_texture_delete_sprite_guest(uint32 window,uint32 sprite);
+
+void sf_EGSListRemove(uint32 head,uint32 node);
+uint32 sf_list_remove_legacy_result(uint32 head,uint32 node);
+uint32 sf_list_remove_check_stream_requests(uint32 head,uint32 node);
 
 #endif
 sint32 sub_8014EE38(uint32 record, sint32 kind);

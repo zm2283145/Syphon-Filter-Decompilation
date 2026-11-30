@@ -76,3 +76,41 @@ SF_TEST_EXPORT uint32 sf_test_combined_vector_invoke(uint32 which,uint32 impleme
 #endif
     active=0u;return 0u;
 }
+
+#ifdef SF_ROOT0_CONTRACT_TEST
+static void invoke_root0(uint32 kind,uint32 implementation,uint32 input,uint32 output,uint32 *result)
+{
+    uint32 args[2],target;
+    if(implementation==0u){
+        if(kind==0u)*result=(uint32)SquareRoot0((sint32)input);
+        else if(kind==1u)*result=(uint32)EGSMathINT_VectorGetXZComponent(SF_DRAFT_PTR(SfOffset4,input),SF_DRAFT_PTR(sint32,output));
+        else if(kind==2u)*result=(uint32)EGSMathINT_VectorGetXYComponent(SF_DRAFT_PTR(SfOffset4,input),SF_DRAFT_PTR(sint32,output));
+        else if(kind==3u)*result=(uint32)EGSMathINT_VectorGetYZComponent(SF_DRAFT_PTR(SfOffset4,input),SF_DRAFT_PTR(sint32,output));
+        else fail(0x200u);
+    }else if(implementation==1u){
+        if(kind==0u)*result=(uint32)sf_SquareRoot0((sint32)input);
+        else if(kind==1u)*result=(uint32)sf_EGSMathINT_VectorGetXZComponent(input,output);
+        else if(kind==2u)*result=(uint32)sf_EGSMathINT_VectorGetXYComponent(input,output);
+        else if(kind==3u)*result=(uint32)sf_EGSMathINT_VectorGetYZComponent(input,output);
+        else fail(0x200u);
+    }else if(implementation==2u){
+        target=kind==0u?0x800EA904u:kind==1u?0x800DA108u:kind==2u?0x800DA1C0u:0x800DA278u;
+        args[0]=input;args[1]=output;sf_recovered_callbacks(target,kind==0u?1u:2u,args,result);
+    }else fail(0x200u);
+}
+SF_TEST_EXPORT uint32 sf_test_root0_invoke(uint32 kind,uint32 implementation,uint32 input,uint32 output,uint32 *result)
+{
+    active=1u;trap_pending=0u;
+#ifdef _MSC_VER
+    __try{invoke_root0(kind,implementation,input,output,result);}
+    __except(trap_pending && _exception_code()==SF_NUMERIC_EXCEPTION?1:0){active=0u;return trap_pending;}
+#else
+    if(setjmp(trap_context)){active=0u;return trap_pending;}
+    invoke_root0(kind,implementation,input,output,result);
+#endif
+    active=0u;return 0u;
+}
+
+void sf_numeric_gte_contract_failure(void){fail(0x200u);}
+
+#endif

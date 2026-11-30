@@ -584,7 +584,7 @@ void sub_80016834(sint32 a1, sint32 a2, sint32 a3)
         }
         else
         {
-            sub_800DE6E0(0x80116990u, (uint32)v5);
+            sf_EGSListRemove(0x80116990u, (uint32)v5);
             *v8 = 0;
         }
     }

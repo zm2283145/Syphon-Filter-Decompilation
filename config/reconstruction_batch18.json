@@ -1,0 +1,257 @@
+{
+  "status": "Four exact retail C routines and their complete prototype counterparts; an additional SquareRoot0 portable candidate remains explicitly NONMATCHING and opt-in host-only.",
+  "functions": [
+    {
+      "name": "EGSTextureGetSpriteXY",
+      "retail": "0x800de2dc",
+      "prototype": "0x800d7efc",
+      "size": 64,
+      "prototype_size": 64,
+      "returns_value": true,
+      "argument_count": 2,
+      "test_kind": "texture_accessors",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "retail_exact_sha256": "19d85115464815a3e723fbe295bcab26d74bbb48ab2170b838273ff97068788f",
+      "prototype_exact_sha256": "f37de37f5ac7f17e0510458391744c1aa61a80be2622a9b9b2d0e14b2e8e1d9a"
+    },
+    {
+      "name": "SpriteDestroyMulti",
+      "retail": "0x800398a0",
+      "prototype": "0x80039fb8",
+      "size": 8,
+      "prototype_size": 80,
+      "returns_value": false,
+      "argument_count": 1,
+      "test_kind": "texture_accessors",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "retail_exact_sha256": "00a401d7322de8bde409413190a478e8ae8e5dd9cd0a091b841da38b685b7b27",
+      "prototype_exact_sha256": "b26ed3b468d84c76f3dc14520192463d4eb6a1003dee18392b45121e2290abfd"
+    },
+    {
+      "name": "SpriteHideMulti",
+      "retail": "0x800399ac",
+      "prototype": "0x8003a0c4",
+      "size": 124,
+      "prototype_size": 84,
+      "returns_value": false,
+      "argument_count": 2,
+      "test_kind": "texture_accessors",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "retail_exact_sha256": "3ff0f619e779967f0fdc92c55fb1b1581786aaefa19ec165ddf9bc5509139eb7",
+      "prototype_exact_sha256": "890ca97eaeb423e243b6b468b66c2b20c1dee7c009effbf567770cc4f4442b02"
+    },
+    {
+      "name": "EGSListRemove",
+      "retail": "0x800de6e0",
+      "prototype": "0x800d8384",
+      "size": 164,
+      "prototype_size": 112,
+      "returns_value": false,
+      "argument_count": 2,
+      "test_kind": "list_remove",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "retail_exact_sha256": "248d02dd61b52b182202f9a1ebc6a9c690ce567208c72801951407e01e515466",
+      "prototype_exact_sha256": "c08e87b1fcd1c2521cea75eb2d85d77b82e6ccaf3fb87b5941d0a4e6235cea82"
+    }
+  ],
+  "added_matched_code_bytes": 360,
+  "cumulative_matched_code_bytes": 12552,
+  "cumulative_exact_routines": 99,
+  "scope": {
+    "main_core_bytes": 975656,
+    "overlays_included": false,
+    "provisional_code_spans": 1962,
+    "unmatched_code_spans": 1863,
+    "source_entries": 1440,
+    "prototype_only_candidates": 516,
+    "unidentified_boundaries": 6,
+    "report_build_groups": 135,
+    "original_relative_source_paths": 35
+  },
+  "source_attribution": "GetSpriteXY retains existing s/egstex.c prefix inference; there is no new direct compiled filename proof. ListRemove, multi-sprite helpers and SquareRoot0 original file ownership remain unknown. Descriptive module names, variables and partial types are authored.",
+  "abi": {
+    "get_sprite_xy": "Two words; status22 for raw sprite0 with no memory access or output initialization, otherwise sequential wrapped halfword X/Y writes and return0. The Y inputs are reloaded after the X write.",
+    "destroy_multi": "Void/dispatch0. Retail clears only count; prototype repeatedly reloads head and calls Remove.",
+    "hide_multi": "Void/dispatch0. Retail reloads signed count and array after each DeleteSprite contract; prototype captures first head and reloads next after each callback.",
+    "list_remove": "Two words and selected void API/dispatch0. Raw node0 returns before head read. Exact original scalar v0 is not a new public result contract.",
+    "legacy_result": "Authored compatibility bridge preserves observed guard/counter results. Null-node legacy users retain the existing unbound ambient fail-fast boundary. Only the proved CheckStreamRequests mismatch callsite supplies its observed incoming-1 result; no global fallback or third argument.",
+    "normal_ram_limit": "Legacy post-counter read and RAM normalization are scoped to mapped normal PS1 RAM. No MMIO, concurrency, fault-equivalence or arbitrary out-of-view native access claim."
+  },
+  "caller_audit": {
+    "direct_jal_sites_retail": 25,
+    "direct_jal_sites_prototype": 26,
+    "local_outcome": "No direct caller locally reads outgoing v0 before overwrite, later call or return; return propagation is not whole-program void proof.",
+    "scan_scope": "Supplied executable and extracted local overlays; no overlay/J/address-word/recognized constructed-address reference found. Dynamic, indirect and compressed/unloaded references remain unresolved.",
+    "pending_load_review": "All315 prior caller/context rows re-evaluated with the final generic analyzer: zero changed outcomes, including complete paths. None of129 return-preserves-v0 outcomes loads v0 in its JR delay slot. Synthetic merge-load, trap and REGIMM controls also fail conservatively.",
+    "scoped_sites": [
+      {
+        "variant": "prototype-1998-11-11",
+        "caller": "CheckStreamRequests",
+        "entry": "0x800821a0",
+        "end_exclusive": "0x800825e4",
+        "caller_sha256": "d1f23d5a4ecaac6c19106fbc8a89a0ba93954746de31138c1bfbcfc63b82bd57",
+        "callsite": "0x8008237c",
+        "taken_branch": "0x80082328",
+        "constant_delay": "0x8008232c",
+        "taken_block": "0x80082350",
+        "head_word": "selected streamlist address",
+        "node_load": "0x80082378",
+        "node_gp_offset": 1036,
+        "incoming_v0": "0xffffffff",
+        "proof": "Taken mismatch branch executes li v0,-1 delay; every normal path through selected block has no v0write/callee beforeRemove. Entire originalcaller+originalRemove alsoexecuted under authoredCD contracts.",
+        "limits": [
+          "ONLYthis mismatch-removal callsite; not other CheckStreamRequests Remove call or othercallers.",
+          "Does not infer purity ofCD calls: active maychange after earliernonnulltest.",
+          "Normalcall/return control only, no arbitrary indirect jumps into middle ofblock."
+        ]
+      },
+      {
+        "variant": "retail-1.0",
+        "caller": "CheckStreamRequests",
+        "entry": "0x8008294c",
+        "end_exclusive": "0x80082de0",
+        "caller_sha256": "6e6241281126b55259096a0ef12fe753658b1c9f1517734dd996c960c682e422",
+        "callsite": "0x80082bac",
+        "taken_branch": "0x80082b58",
+        "constant_delay": "0x80082b5c",
+        "taken_block": "0x80082b80",
+        "head_word": "selected streamlist address",
+        "node_load": "0x80082ba8",
+        "node_gp_offset": 1076,
+        "incoming_v0": "0xffffffff",
+        "proof": "Taken mismatch branch executes li v0,-1 delay; every normal path through selected block has no v0write/callee beforeRemove. Entire originalcaller+originalRemove alsoexecuted under authoredCD contracts.",
+        "limits": [
+          "ONLYthis mismatch-removal callsite; not other CheckStreamRequests Remove call or othercallers.",
+          "Does not infer purity ofCD calls: active maychange after earliernonnulltest.",
+          "Normalcall/return control only, no arbitrary indirect jumps into middle ofblock."
+        ]
+      },
+      {
+        "variant": "retail-1.0",
+        "caller": "FlushStreamRequests",
+        "entry": "0x80082ED4",
+        "callsite": "0x80082FA0",
+        "node_nonzero_guards": [
+          "0x80082F60",
+          "0x80082FB0"
+        ],
+        "argument": "captured loopcursor a1; no a1write/callee between guarded loopbody andRemove",
+        "result_use": "Onlypass-through callerreturn onfinaliteration; lateriteration overwrites. No localnumericuse.",
+        "adapter": "Preserve draftnumeric result through legacy shim; node0 ambient contract is unreachable onthis proven callpath."
+      },
+      {
+        "variant": "retail-1.0",
+        "caller": "EGSDisplayQueueInterrupt",
+        "entry": "0x800C8A9C",
+        "callsite": "0x800C8B1C",
+        "node_nonzero_guards": [
+          "0x800C8ADC",
+          "0x800C8B3C"
+        ],
+        "argument": "Captured matched cursor a1; no a1write/callee between guarded search body andRemove",
+        "result_use": "Caller clears matched event thenreturns; no localnumericuse.",
+        "adapter": "Preserve draftnumeric result through legacy shim; node0 ambient contract is unreachable onthis proven callpath."
+      },
+      {
+        "variant": "retail-1.1",
+        "caller": "CheckStreamRequests",
+        "entry": "0x8008294c",
+        "end_exclusive": "0x80082de0",
+        "caller_sha256": "6e6241281126b55259096a0ef12fe753658b1c9f1517734dd996c960c682e422",
+        "callsite": "0x80082bac",
+        "taken_branch": "0x80082b58",
+        "constant_delay": "0x80082b5c",
+        "taken_block": "0x80082b80",
+        "head_word": "selected streamlist address",
+        "node_load": "0x80082ba8",
+        "node_gp_offset": 1076,
+        "incoming_v0": "0xffffffff",
+        "proof": "Taken mismatch branch executes li v0,-1 delay; every normal path through selected block has no v0write/callee beforeRemove. Entire originalcaller+originalRemove alsoexecuted under authoredCD contracts.",
+        "limits": [
+          "ONLYthis mismatch-removal callsite; not other CheckStreamRequests Remove call or othercallers.",
+          "Does not infer purity ofCD calls: active maychange after earliernonnulltest.",
+          "Normalcall/return control only, no arbitrary indirect jumps into middle ofblock."
+        ]
+      },
+      {
+        "variant": "retail-1.1",
+        "caller": "FlushStreamRequests",
+        "entry": "0x80082ED4",
+        "callsite": "0x80082FA0",
+        "node_nonzero_guards": [
+          "0x80082F60",
+          "0x80082FB0"
+        ],
+        "argument": "captured loopcursor a1; no a1write/callee between guarded loopbody andRemove",
+        "result_use": "Onlypass-through callerreturn onfinaliteration; lateriteration overwrites. No localnumericuse.",
+        "adapter": "Preserve draftnumeric result through legacy shim; node0 ambient contract is unreachable onthis proven callpath."
+      },
+      {
+        "variant": "retail-1.1",
+        "caller": "EGSDisplayQueueInterrupt",
+        "entry": "0x800C8A9C",
+        "callsite": "0x800C8B1C",
+        "node_nonzero_guards": [
+          "0x800C8ADC",
+          "0x800C8B3C"
+        ],
+        "argument": "Captured matched cursor a1; no a1write/callee between guarded search body andRemove",
+        "result_use": "Caller clears matched event thenreturns; no localnumericuse.",
+        "adapter": "Preserve draftnumeric result through legacy shim; node0 ambient contract is unreachable onthis proven callpath."
+      }
+    ]
+  },
+  "globals": {
+    "origin_matching_view_bytes": 4,
+    "origin_host_backing_bytes": 128,
+    "origin_host_view_offset": 64,
+    "original_extent": "Unknown; authored backing exposes tested aliases without inventing original neighboring values.",
+    "list_state": "Existing8-byte matching view reused; no duplicate state owner.",
+    "lookup_policy": "SquareRoot0 reuses the external hash-checked SquareRoot12 bounding view. No original table payloads or invented runtime-helper addresses are tracked."
+  },
+  "behavior_candidates": {
+    "manifest": "config/behavior_recovered_functions.json",
+    "new_name": "SquareRoot0",
+    "total_candidates": 3,
+    "added_exact_bytes": 0,
+    "production_guest_enabled": false,
+    "original_code_bytes": 132,
+    "following_alignment_bytes": 12,
+    "portable_compiler_sizes": {
+      "gcc-2.7.2-cdk": 192,
+      "gcc-2.7.2-psx": 196
+    },
+    "scope": "Leading-sign normalization, signed external halfword lookup, wrapped left shift before logical right shift; return/data-read and real integer-vector caller chains. No persistent GTE state or hardware timing claim."
+  },
+  "profiles": {
+    "default": "Existing arbitrary-response SquareRoot0 SDK boundary and isolated MultiCreate output-initialization contracts retained.",
+    "real_sprite_xy": "Opt-in test profile composes real MultiCreate and GetSpriteXY for readable nonnull sprites and positive counts. Prototype ListAdd remains an explicit contract. No coordinates invented for null sprites/unwritten original stack.",
+    "real_root0": "Opt-in nonmatching software-count native/guest candidate plus typed numeric catcher; production project and raw SDK callbacks unchanged.",
+    "root0_gte_contract": "Separate optional guest write30/read31 forwarding contract; consumes returned count. Real backend/hardware/timing unverified. Cannot be selected without real_root0.",
+    "numeric_contract": "Arbitrary vector-math outputs remain separate; incompatible with real_root0."
+  },
+  "behavior_comparisons": {
+    "texture_accessors": 18432,
+    "real_multi_coordinate_chains": 9216,
+    "list_remove_and_compatibility": 15360,
+    "root0_raw": 146304,
+    "root0_excluded_repeated_native_routes": 24384,
+    "root0_unique": 121920,
+    "added_original_comparisons": 164928,
+    "cumulative_original_comparisons": 1224189,
+    "count_scope": "Original-versus-C cases counted once across build and implementation routes. Repeated hosts/reruns/native routes, retained tests, independent ISA/auditor/model-only cases and3 original-only whole CheckStreamRequests runs are excluded. Behavior-candidate coverage adds zero exact progress."
+  },
+  "validation": {
+    "new_shared_header_prototype_slots": 4,
+    "fresh_retail_ps1_slots": 99,
+    "full_host_suites": "Run after final shared integration; final commit records actual results.",
+    "source_only": "Full next-commit index guard and ROM-free fresh rebuild required before publish. No game input, map, object or compiler output tracked."
+  }
+}

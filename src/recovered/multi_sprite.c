@@ -74,3 +74,28 @@ void SpriteShowMulti(uint32_t window,SfSpriteMulti *multi)
     }
 #endif
 }
+
+void SpriteDestroyMulti(SfSpriteMulti *multi)
+{
+#ifdef SF_PROTOTYPE_19981111
+    while (SF_TEXTURE_MULTI(multi)->head!=0)
+        sf_texture_list_remove((uint32_t *)SF_TEXTURE_OFFSET(multi,4u),SF_TEXTURE_MULTI(multi)->head);
+#else
+    SF_TEXTURE_MULTI(multi)->count=0;
+#endif
+}
+
+void SpriteHideMulti(uint32_t window,SfSpriteMulti *multi)
+{
+#ifdef SF_PROTOTYPE_19981111
+    SfMultiNode32 *node=(SfMultiNode32 *)(uintptr_t)SF_TEXTURE_MULTI(multi)->head;
+    while (node!=NULL) {
+        sf_texture_delete_sprite(window,(SfMultiRecord44 *)(uintptr_t)SF_TEXTURE_NODE(node)->data);
+        node=(SfMultiNode32 *)(uintptr_t)SF_TEXTURE_NODE(node)->next;
+    }
+#else
+    int32_t i;
+    for (i=0;i<SF_TEXTURE_MULTI(multi)->count;++i)
+        sf_texture_delete_sprite(window,SF_TEXTURE_ELEMENT(SF_TEXTURE_MULTI(multi)->sprites,i));
+#endif
+}

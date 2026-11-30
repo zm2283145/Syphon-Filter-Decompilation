@@ -525,7 +525,7 @@ sint32 sub_800C8218(sint32 a1, uint32 a2)
                     v5 = (_DWORD *)(a2_view);
                 }
             }
-            sub_800DE6E0(a1 + 140, *a2_view);
+            sf_EGSListRemove(a1 + 140, *a2_view);
             *a2_view = 0;
         }
     }
@@ -978,30 +978,7 @@ void sf_StreamVramPage(sint32 a1, sint32 a2)
     sf_SysLoadTextureCacheOverlay(0, 0);
 }
 
-sint32 sub_800399AC(sint32 a1, sint32 a2)
-{
-    FUNCTION_MARKER(0x800399ACu, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
 
-    int result;
-    int v5;
-    int v6;
-
-    result = *SF_DRAFT_PTR(_DWORD, (a2 + 4));
-    v5 = 0;
-    if (result > 0)
-    {
-        v6 = 0;
-        do
-        {
-            ++v5;
-            sf_EGSDisplayDeleteSprite(a1, (*SF_DRAFT_PTR(_DWORD, (a2 + 8)) + v6));
-            result = v5 < (sint32)r_u32(a2 + 4);
-            v6 += 44;
-        } while (v5 < (sint32)r_u32(a2 + 4));
-    }
-    return result;
-}
 
 sint32 sub_80040294(void)
 {
@@ -1010,7 +987,7 @@ sint32 sub_80040294(void)
 
     int v1;
 
-    sub_800399AC((*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3376))), sf_draft_guest_address(&SF_DRAFT_PTR(uint32, 0x8011B38Cu)[3 * (uint8)SF_DRAFT_PTR(uint8, 0x8010C38Cu)[32 * *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2592))]]));
+    sf_SpriteHideMulti((*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3376))), sf_draft_guest_address(&SF_DRAFT_PTR(uint32, 0x8011B38Cu)[3 * (uint8)SF_DRAFT_PTR(uint8, 0x8010C38Cu)[32 * *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2592))]]));
     v1 = (*SF_DRAFT_PTR(uint32, SF_ADDR_gCurrentWeapon));
     *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2592)) = (*SF_DRAFT_PTR(uint32, SF_ADDR_gCurrentWeapon));
     sf_SpriteShowMulti((*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3376))), sf_draft_guest_address(&SF_DRAFT_PTR(uint32, 0x8011B38Cu)[3 * (uint8)SF_DRAFT_PTR(uint8, 0x8010C3ACu)[32 * v1 - 32]]));

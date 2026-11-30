@@ -1291,7 +1291,7 @@ uint32 sub_800CD68C(uint32 slot)
     node = sf_character_event_read(slot, 4u);
     if (!node)
         return 0u;
-    sub_800DE6E0(0x80116478u, node);
+    sf_EGSListRemove(0x80116478u, node);
     sf_character_event_write(slot, 0u, 4u);
     return 1u;
 }
@@ -1321,7 +1321,7 @@ sint32 sub_80020B70(uint32 first, uint32 second, uint32 third)
     node = sub_800208F4(first, second, third);
     if (!node)
         return 0;
-    sub_800DE6E0(0x80119398u, node);
+    sf_EGSListRemove(0x80119398u, node);
     w_u32(r_u32(node), 0xFFFFFFFFu);
     return 1;
 }

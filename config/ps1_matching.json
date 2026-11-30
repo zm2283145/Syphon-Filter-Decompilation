@@ -784,6 +784,50 @@
       "compiler": "gcc-2.7.2-psx",
       "target_sha256": "710c5a933d6e67e6fe9b10658a62f9d625bf6a298f42b3c70229936926d12233",
       "prototype_target_sha256": "d73dbbe5df2b4fc37404327d0651179382729069d02bfad7efecce498d0394d5"
+    },
+    {
+      "name": "EGSTextureGetSpriteXY",
+      "address": "0x800de2dc",
+      "size": 64,
+      "prototype": "0x800d7efc",
+      "prototype_size": 64,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "19d85115464815a3e723fbe295bcab26d74bbb48ab2170b838273ff97068788f",
+      "prototype_target_sha256": "f37de37f5ac7f17e0510458391744c1aa61a80be2622a9b9b2d0e14b2e8e1d9a"
+    },
+    {
+      "name": "SpriteDestroyMulti",
+      "address": "0x800398a0",
+      "size": 8,
+      "prototype": "0x80039fb8",
+      "prototype_size": 80,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "00a401d7322de8bde409413190a478e8ae8e5dd9cd0a091b841da38b685b7b27",
+      "prototype_target_sha256": "b26ed3b468d84c76f3dc14520192463d4eb6a1003dee18392b45121e2290abfd"
+    },
+    {
+      "name": "SpriteHideMulti",
+      "address": "0x800399ac",
+      "size": 124,
+      "prototype": "0x8003a0c4",
+      "prototype_size": 84,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "3ff0f619e779967f0fdc92c55fb1b1581786aaefa19ec165ddf9bc5509139eb7",
+      "prototype_target_sha256": "890ca97eaeb423e243b6b468b66c2b20c1dee7c009effbf567770cc4f4442b02"
+    },
+    {
+      "name": "EGSListRemove",
+      "address": "0x800de6e0",
+      "size": 164,
+      "prototype": "0x800d8384",
+      "prototype_size": 112,
+      "target_sha256": "248d02dd61b52b182202f9a1ebc6a9c690ce567208c72801951407e01e515466",
+      "prototype_target_sha256": "c08e87b1fcd1c2521cea75eb2d85d77b82e6ccaf3fb87b5941d0a4e6235cea82",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -931,7 +975,7 @@
       "address": "0x800DE2DC",
       "prototype": "0x800D7EFC",
       "identity_evidence": "reviewed paired original accesses/calls; authored binding name and partial view; full original declarations unavailable",
-      "status": "unverified SDK dependency; authored alias"
+      "status": "Alias of exact recovered EGSTextureGetSpriteXY; isolated MultiCreate output-initialization contract remains explicit"
     },
     {
       "name": "sf_multi_list_add",
@@ -952,7 +996,7 @@
       "address": "0x800DE6E0",
       "prototype": "0x800D8384",
       "argument_count": 2,
-      "status": "unverified observed caller contract"
+      "status": "Alias of exact canonical void EGSListRemove; old isolated caller contracts remain separately tested"
     },
     {
       "name": "EGSMathFIXMul",
@@ -971,6 +1015,20 @@
       "address": "0x800eac44",
       "prototype": "0x800e4894",
       "status": "External original SDK binding for exact wrapper slots; scalar behavior candidates are separate and NONMATCHING"
+    },
+    {
+      "name": "sf_texture_list_remove",
+      "address": "0x800DE6E0",
+      "prototype": "0x800D8384",
+      "argument_count": 2,
+      "status": "Alias of exact canonical void EGSListRemove; old isolated caller contracts remain separately tested"
+    },
+    {
+      "name": "sf_texture_delete_sprite",
+      "address": "0x800C7B68",
+      "prototype": "0x800C2AC4",
+      "argument_count": 2,
+      "status": "unverified observed void caller boundary"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -1112,7 +1170,10 @@
       "address": "0x8012C7B0",
       "size": 4,
       "prototype": "0x8012C7F8",
-      "identity_evidence": "reviewed paired original accesses/calls; authored binding name and partial view; full original declarations unavailable"
+      "identity_evidence": "reviewed paired original accesses/calls; authored binding name and partial view; full original declarations unavailable",
+      "host_backing_size": 128,
+      "host_view_offset": 64,
+      "extent": "4-byte matching view within authored128B host backing; original global extent and neighboring contents unknown"
     },
     {
       "name": "sf_list_state",

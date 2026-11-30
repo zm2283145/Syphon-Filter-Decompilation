@@ -20,7 +20,7 @@ def write_generated(path, text):
     temporary.replace(path)
 
 
-def selected_bridge_source(out, stubbed=()):
+def selected_bridge_source(out, stubbed=(), real_root0=False, root0_gte_contract=False):
     """Select exact guest bodies and explicit host-only numeric candidates.
 
     Behavior candidates override only their named legacy implementations in
@@ -29,8 +29,16 @@ def selected_bridge_source(out, stubbed=()):
     from organize_xport import functions
     manifest = json.loads((ROOT / 'config/recovered_functions.json').read_text())
     behavior = json.loads((ROOT / 'config/behavior_recovered_functions.json').read_text())
-    overrides = {'sf_' + f['name']: (ROOT / f['guest_candidate_source']).resolve()
-                 for f in behavior['functions']}
+    overrides = {}
+    for entry in behavior['functions']:
+        required = entry.get('host_profile_required')
+        if required not in (None, 'real_root0'):
+            raise ValueError('Unknown host behavior profile: ' + str(required))
+        if required and not real_root0:
+            continue
+        path = (entry['optional_gte_contract_candidate']
+                if required and root0_gte_contract else entry['guest_candidate_source'])
+        overrides['sf_' + entry['name']] = (ROOT / path).resolve()
     requested = {'sf_' + f['name'] for f in manifest['functions']} | overrides.keys()
     requested -= {'sf_' + name for name in stubbed}
     requested.add('sf_recovered_callbacks')
@@ -58,7 +66,8 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
           stub_finish_mode=False, stub_move_leaves=False, stub_frame_copy=False,
           use_cache=True, stub_frame_sdk=False, stub_setter_math=False,
           stub_orientation_setters=False, scalar_traps=False, stub_modulus=False,
-          stub_magnitude=False, numeric_contract=False, numeric_traps=False):
+          stub_magnitude=False, numeric_contract=False, numeric_traps=False,
+          real_sprite_xy=False, real_root0=False, root0_gte_contract=False):
     """Default uses real recovered callees; optional DLL isolates caller contracts.
 
     Optional variants remove explicitly selected native/guest definitions so
@@ -73,10 +82,20 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
     scalar_traps alone installs an armed, non-returning abort interception;
     normal profiles fail fast on unexpected arithmetic traps. stub_modulus
     retains the separate scalar caller's arbitrary-output dependency contract.
+    real_sprite_xy composes MultiCreate with the recovered coordinate helper;
+    normal profiles retain the independent arbitrary-output caller contract.
+    real_root0 opts into the separate nonmatching numerical candidate and its
+    armed test boundary; root0_gte_contract selects its observed port-API variant.
     Retained production bodies are unchanged. Its output is kept separate from
     the normal library, including on Windows where loaded DLLs cannot be relinked.
     """
     from organize_xport import functions
+    if root0_gte_contract and not real_root0:
+        raise ValueError('GTE Root0 contract requires real_root0')
+    if real_root0 and numeric_contract:
+        raise ValueError('Real Root0 and arbitrary vector contracts are separate profiles')
+    if real_root0:
+        numeric_traps = True
     if stub_activation:
         stub_default_mode = True
     stubbed = ({'CameraActivate'} if stub_activation else set()) | ({'GameCameraSetModeDefault'} if stub_default_mode else set()) | ({'sub_8001C838'} if stub_finish_mode else set())
@@ -94,14 +113,18 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
     if stub_modulus:
         stubbed.add('EGSMath_ValueModulus')
         scalar_traps = True
+    if not real_root0:
+        stubbed.add('SquareRoot0')
     if stub_magnitude:
         stubbed.add('EGSMathFIX_VectorGetXZComponent')
     if numeric_contract:
         stubbed |= {'EGSMathFIXMul', 'SquareRoot12'}
     variant = '_'.join(part for part in [
+        'real_root0_gte' if root0_gte_contract else 'real_root0' if real_root0 else '',
         'magnitude_contract' if stub_magnitude else '',
         'vector_contract' if numeric_contract else '',
         'numeric_traps' if numeric_traps else '',
+        'real_sprite_xy' if real_sprite_xy else '',
         'prototype' if prototype else '',
         'caller_contract' if stub_activation else 'default_mode_contract' if stub_default_mode else '',
         'finish_contract' if stub_finish_mode else '',
@@ -116,7 +139,7 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
         raise ValueError('Prototype activation/default-mode contract builds are unsupported')
     out = ROOT / 'local/build' / variant
     out.mkdir(parents=True, exist_ok=True)
-    bridge = selected_bridge_source(out, stubbed)
+    bridge = selected_bridge_source(out, stubbed, real_root0, root0_gte_contract)
     sources, removed = [], []
     for path in sorted((ROOT / 'src/recovered').glob('*.c')):
         text = path.read_text()
@@ -138,9 +161,13 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
     sources += ['tools/host_compat/'+name for name in ['setter_math_calls.c', 'setter_math_guest_calls.c', 'angle_math_calls.c', 'angle_math_guest_calls.c']]
     sources += ['tools/host_compat/'+name for name in ['sdk_get_position_calls.c', 'sdk_rotation_calls.c', 'sdk_math_guest_calls.c', 'sdk_contract_support.c']]
     sources.append('tools/host_compat/interface_calls.c')
-    sources += ['tools/host_compat/sprite_globals.c', 'tools/host_compat/multi_calls.c', 'tools/host_compat/list_calls.c', 'tools/host_compat/list_followup_calls.c']
+    sources += ['tools/host_compat/sprite_globals.c', 'tools/host_compat/multi_calls.c', 'tools/host_compat/list_calls.c', 'tools/host_compat/list_followup_calls.c', 'tools/host_compat/texture_calls.c', 'tools/host_compat/list_remove_calls.c', 'src/xport/recovered/list_remove_compat.c']
     sources.append('tools/host_compat/transform_calls.c')
-    sources += ['src/xport/recovered/vector_dependencies.c', 'tools/host_compat/numeric_view.c',
+    if not real_root0:
+        sources.append('src/xport/recovered/vector_dependencies.c')
+    else:
+        sources.append('tools/host_compat/root0_trace.c')
+    sources += ['tools/host_compat/numeric_view.c',
                 'tools/host_compat/numeric_trace.c', 'tools/host_compat/vector_math_calls.c',
                 'tools/host_compat/vector_math_guest_calls.c']
     sources.append('tools/host_compat/numeric_catcher.c' if numeric_traps else 'tools/host_compat/numeric_abort.c')
@@ -157,6 +184,10 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
         defines.append('SF_MAGNITUDE_CONTRACT_TEST')
     if numeric_contract:
         defines.append('SF_VECTOR_MATH_CONTRACT_TEST')
+    if real_sprite_xy:
+        defines.append('SF_REAL_SPRITE_XY_TEST')
+    if real_root0:
+        defines.append('SF_ROOT0_CONTRACT_TEST')
     if stub_move_leaves:
         defines.append('SF_MOVE_CONTRACT_TEST')
     if stub_frame_copy:

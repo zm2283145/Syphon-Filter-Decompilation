@@ -705,7 +705,7 @@ sint32 sf_ShadowProcess(void)
                 ++count;
             }
         }
-        sub_800DE6E0(SF_ADDR_mShadowRequestList, node);
+        sf_EGSListRemove(SF_ADDR_mShadowRequestList, node);
         node = next;
     }
     if (count >= 6u)
@@ -901,7 +901,7 @@ sint32 sf_FlushStreamRequests(sint32 a1)
         if (result == (uint32)a1)
         {
             uint32 head = r_u32(SF_ADDR_gSystemState) ? SF_ADDR_gStreamReqListPause : SF_ADDR_gStreamReqListRun;
-            result = sub_800DE6E0(head, node);
+            result = sf_list_remove_legacy_result(head, node);
             w_u32(object + 28u, 0xFFFFFFFFu);
         }
         node = next;

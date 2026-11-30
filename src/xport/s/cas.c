@@ -92,7 +92,7 @@ void sf_CASProcess(void)
         uint32 payload;
         node = r_u32(original_node + 8u);
         payload = r_u32(state + 12u);
-        sub_800DE6E0(0x80115E40u, original_node);
+        sf_EGSListRemove(0x80115E40u, original_node);
         if (r_s16(entity + 2u) != r_s32(SF_ADDR_gPlayerOffset))
         {
             uint32 flags = r_u32(r_u32(entity + 28u) + 32u);

@@ -98,3 +98,38 @@ void sf_SpriteShowMulti(uint32 window,uint32 multi)
     }
 #endif
 }
+
+void sf_SpriteDestroyMulti(uint32 multi)
+{
+    FUNCTION_MARKER(0x800398A0u,"SCUS_942.40");
+#define SF_DESTROY_RAM(a) ((uint32)(a)<0x00200000u ? ((uint32)(a)|0x80000000u) : (uint32)(a))
+#define SF_DESTROY_WORD(a) (*SF_DRAFT_PTR(uint32,SF_DESTROY_RAM(a)))
+#ifdef SF_PROTOTYPE_19981111
+    while (SF_DESTROY_WORD(multi+4u)!=0)
+        sf_texture_list_remove_guest(multi+4u,SF_DESTROY_WORD(multi+4u));
+#else
+    SF_DESTROY_WORD(multi+4u)=0;
+#endif
+#undef SF_DESTROY_WORD
+#undef SF_DESTROY_RAM
+}
+
+void sf_SpriteHideMulti(uint32 window,uint32 multi)
+{
+    FUNCTION_MARKER(0x800399ACu,"SCUS_942.40");
+#define SF_HIDE_RAM(a) ((uint32)(a)<0x00200000u ? ((uint32)(a)|0x80000000u) : (uint32)(a))
+#define SF_HIDE_WORD(a) (*SF_DRAFT_PTR(uint32,SF_HIDE_RAM(a)))
+#ifdef SF_PROTOTYPE_19981111
+    uint32 node=SF_HIDE_WORD(multi+4u);
+    while (node!=0) {
+        sf_texture_delete_sprite_guest(window,SF_HIDE_WORD(node));
+        node=SF_HIDE_WORD(node+8u);
+    }
+#else
+    uint32 i;
+    for (i=0;(sint32)i<(sint32)SF_HIDE_WORD(multi+4u);++i)
+        sf_texture_delete_sprite_guest(window,SF_HIDE_WORD(multi+8u)+44u*i);
+#endif
+#undef SF_HIDE_WORD
+#undef SF_HIDE_RAM
+}

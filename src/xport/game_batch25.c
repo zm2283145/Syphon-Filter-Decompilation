@@ -384,7 +384,7 @@ sint32 sf_TextAddWindow(uint32 a1, uint32 a2, uint32 a3, uint32 a4)
                 {
                     v8 = (_DWORD *)v7[2];
                     sub_80087660(*v7);
-                    sub_800DE6E0(sf_draft_guest_address(v4 + 4), sf_draft_guest_address(v7));
+                    sf_EGSListRemove(sf_draft_guest_address(v4 + 4), sf_draft_guest_address(v7));
                     v7 = v8;
                 }
             }

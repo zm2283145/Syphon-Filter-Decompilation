@@ -22,3 +22,12 @@ int32_t EGSTextureSetSpriteTransparency(SfSprite *sprite, uint32_t mode)
     }
     return 0;
 }
+
+uint32_t EGSTextureGetSpriteXY(SfMultiRecord44 *sprite,SfMultiXY *output)
+{
+    if (sprite==NULL)
+        return 22;
+    SF_TEXTURE_OUTPUT(output)->x=(int16_t)((uint16_t)SF_TEXTURE_SPRITE(sprite)->field.x+(uint16_t)SF_TEXTURE_ORIGIN.x);
+    SF_TEXTURE_OUTPUT(output)->y=(int16_t)((uint16_t)SF_TEXTURE_SPRITE(sprite)->field.y+(uint16_t)SF_TEXTURE_ORIGIN.y);
+    return 0;
+}

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "behavior-only proposal; scalar return/trap/data-read recovery, explicitly NONMATCHING",
+  "status": "Host-only scoped scalar return/trap/data-read recovery; all three candidates explicitly NONMATCHING. SquareRoot0 requires an additional opt-in real_root0 test profile.",
   "exact_matching_code_bytes_added": 0,
   "production_guest_enabled_by_default": false,
   "functions": [
@@ -39,13 +39,33 @@
         "gcc-2.7.2-cdk": 224,
         "gcc-2.7.2-psx": 228
       }
+    },
+    {
+      "name": "SquareRoot0",
+      "retail": "0x800EA904",
+      "prototype": "0x800E4554",
+      "size": 132,
+      "map_span": 144,
+      "following_alignment_bytes": 12,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "numeric_behavior",
+      "matching": false,
+      "matching_slot_eligible": false,
+      "native_source": "src/recovered/square_root0_behavior.c",
+      "guest_candidate_source": "tools/host_compat/root0_guest_software.c",
+      "optional_gte_contract_candidate": "tools/host_compat/root0_guest_gte_contract.c",
+      "host_profile_required": "real_root0",
+      "production_guest_enabled": false,
+      "scalar_scope": "Return bits and external data reads only; no software-count GTE side effects. Optional guest contracts test forwarding through write30/read31 separately; real backend/hardware/timing remain unverified."
     }
   ],
   "verified_contract": [
     "32bit scalar return bits",
     "FIXMul truncation and signed-overflow fail-fast boundary",
     "SquareRoot12 signed normalization and one read-only halfword view selection",
-    "native/candidate-guest/explicit-host-behavior-dispatch parity with original under scoped CPU/GTE functional subset"
+    "native/candidate-guest/explicit-host-behavior-dispatch parity with original under scoped CPU/GTE functional subset",
+    "SquareRoot0 scoped scalar/data-read behavior and real three-plane integer-vector chains in explicit real_root0 profiles"
   ],
   "not_verified": [
     "full observable persistent HI/LO or GTE state semantics",
@@ -71,7 +91,8 @@
     "full_bounding_view_sha256": "3f0083063d639f1fb35536144f32f71552279bce752e8eef5e6bf88425b39516",
     "binding_policy": "caller owns lifetime and verifies original EXE/view hashes before binding; binding validates shape/alignment and unbinds on failure"
   },
-  "slot_policy": "Do not append these2 bodies to config/ps1_matching.json.functions. Retain original SDK addresses as external bindings for exact wrapper probes. Never fabricate addresses for the authored overflow/view runtime helpers.",
-  "host_selection_proposal": "Optional config/behavior_recovered_functions.json can supply extra requested guest names to build_host.selected_bridge_source; exact matching/report logic continues reading its existing config only. Alternative is an explicit caller-supplied extra_guest_names list for numeric profiles.",
-  "production_selection": "Default exact wrappers use existing sf_EGSMathFIXMul and typed sf_SquareRoot12->sub_800EAC44 adapter. Candidate guest_behavior.c is selected only in explicit numeric rehearsal profiles until GTE effects are covered. Never compile the candidate and production_legacy_square_root12.c together."
+  "slot_policy": "Do not append behavior-only bodies to config/ps1_matching.json.functions. Keep original SDK addresses as external bindings for exact wrapper probes. Never invent addresses for authored runtime/failure helpers.",
+  "host_selection_proposal": "The host builder selects explicit guest candidate paths from this manifest. SquareRoot0 requires real_root0; exact matching and production project selections remain separate.",
+  "production_selection": "Production exact wrappers retain existing FIXMul and typed SquareRoot0/rawSquareRoot12 adapters. Host-only numeric candidates do not replace raw production GTE routes or their callbacks.",
+  "optional_real_root0_scope": "Separate software-count and GTE-API contract guest variants; neither changes production. Old arbitrary-response Root0 tests remain the default. Root0 adds no matching bytes."
 }

@@ -9,11 +9,13 @@ SF_TEST_EXPORT void sf_test_vector_math_configure(uint32 kind,uint32 input,uint3
 SF_TEST_EXPORT uint32 sf_test_vector_math_event_count(void){return count;}
 SF_TEST_EXPORT uint32 sf_test_vector_math_event(uint32 index,uint32 field)
 {return index<count && index<3u && field<4u?events[index][field]:0u;}
+#ifndef SF_ROOT0_CONTRACT_TEST
 static void record(uint32 kind,uint32 first,uint32 second)
 {
     uint32 *row=events[count<3u?count:2u];
     row[0]=kind;row[1]=first;row[2]=second;row[3]=0;++count;
 }
+#endif
 #ifdef SF_VECTOR_MATH_CONTRACT_TEST
 int32_t EGSMathFIXMul(int32_t first,int32_t second)
 {
@@ -31,6 +33,7 @@ int32_t EGSMathFIXMul(int32_t first,int32_t second)
     ++mul_count;return (int32_t)value;
 }
 #endif
+#ifndef SF_ROOT0_CONTRACT_TEST
 static void mutate_root(void)
 {
     if(which>=4u){
@@ -38,8 +41,11 @@ static void mutate_root(void)
         if(flags&2u)G32(output_address)=seed^0x66778899u;
     }else if(flags&8u){G32(input_address+(which==3u?8u:0u))^=seed;G32(output_address)=seed^0x66778899u;}
 }
+#endif
+#ifndef SF_ROOT0_CONTRACT_TEST
 int32_t SquareRoot0(int32_t value)
 {record(2,(uint32)value,0);mutate_root();return (int32_t)root0_result;}
+#endif
 #ifdef SF_VECTOR_MATH_CONTRACT_TEST
 int32_t SquareRoot12(int32_t value)
 {record(3,(uint32)value,0);mutate_root();return (int32_t)root12_result;}
@@ -55,4 +61,6 @@ SF_TEST_EXPORT uint32 sf_test_xz_event(uint32 index,uint32 field)
 }
 /* Existing production SDK name; the typed sf_SquareRoot0 adapter is compiled
  * from the actual production_dependencies.c in every rehearsal profile. */
+#ifndef SF_ROOT0_CONTRACT_TEST
 SF_TEST_EXPORT uint32 sub_800EA904(sint32 value){return (uint32)SquareRoot0(value);}
+#endif
