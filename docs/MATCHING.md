@@ -475,6 +475,29 @@ entry brings the provisional inventory to 1,958 spans, including 1,906 unmatched
 spans. This is a research inventory rather than a final game function census.
 See `config/reconstruction_batch12.json` for per-function evidence and limits.
 
+## Lead/watch frame setters and resets (batch 13)
+
+Four frame routines add 456 exact bytes, bringing main-core coverage to
+**56 routines and 5,000 / 975,656 bytes (0.5125%)**. The prototype confirms
+`CameraSetLeadFrame` and `CameraSetWatchFrame`; internal reset names and
+original file ownership remain unknown. Header fields are authored views with
+checked offsets, preserving the existing camera channel and scratch layout.
+
+Setters store their frame before reading an optional offset, snapshot four
+words, run the reset and clear twelve XYZ state words while retaining padding.
+Reset callers reload the frame after position updates before obtaining its
+orientation. Prototype resets use the direct four-argument SDK transform;
+retail uses a separate three-argument wrapper. Their spans are 96 versus 92
+bytes. No prototype counterpart for that wrapper is inferred.
+
+The shared native, guest32 and address-dispatch paths pass 18,432 new original
+instruction comparisons, bringing the cumulative total to 306,684. Setters
+execute actual original reset instructions. Each image uses three explicit
+dependency hooks; their adversarial four-word writes and state mutations
+validate caller behavior without claiming SDK math. High host temporary
+addresses are resolved through the existing guest-pointer API and checked for
+identity across calls. See `config/reconstruction_batch13.json` for limits.
+
 ## Verify without game inputs
 
 ```sh

@@ -763,45 +763,7 @@ sint32 sub_80039920(sint32 a1, sint32 a2)
     return result;
 }
 
-void sf_CameraSetLeadFrame(uint32 a1, sint32 a2, uint32 a3)
-{
-    FUNCTION_MARKER(0x80018804u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    _DWORD *a1_view = SF_DRAFT_PTR(_DWORD, a1);
-    _DWORD *a3_view = SF_DRAFT_PTR(_DWORD, a3);
-    int v4;
-    int v5;
-    int v6;
 
-    if (a1_view)
-    {
-        a1_view[38] = a2;
-        if (a3_view)
-        {
-            v4 = a3_view[1];
-            v5 = a3_view[2];
-            v6 = a3_view[3];
-            a1_view[67] = *a3_view;
-            a1_view[68] = v4;
-            a1_view[69] = v5;
-            a1_view[70] = v6;
-        }
-        sub_80019D60(sf_draft_guest_address(a1_view));
-        a1_view[43] = 0;
-        a1_view[44] = 0;
-        a1_view[45] = 0;
-        a1_view[47] = 0;
-        a1_view[48] = 0;
-        a1_view[49] = 0;
-        a1_view[55] = 0;
-        a1_view[56] = 0;
-        a1_view[57] = 0;
-        a1_view[59] = 0;
-        a1_view[60] = 0;
-        a1_view[61] = 0;
-    }
-    return;
-}
 
 
 
@@ -1623,25 +1585,7 @@ sint32 sub_80086104(uint32 a1)
     return v4;
 }
 
-void sub_80019DBC(sint32 a1)
-{
-    FUNCTION_MARKER(0x80019DBCu, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
 
-    int v2;
-    int v3;
-    int v5[4];
-
-    v2 = *SF_DRAFT_PTR(_DWORD, (a1 + 292));
-    v3 = a1 + 408;
-    if (v2)
-    {
-        sub_80019B94(v3, v2, sf_draft_guest_address(v5));
-        sub_80019A3C(sf_draft_guest_address(SF_DRAFT_PTR(int, (a1 + 296))), sf_draft_guest_address(v5), 1);
-        sf_EGSFrameGetOrientation(r_u32((uint32)a1 + 292u), 0, (uint32)a1 + 392u);
-    }
-    return;
-}
 
 sint32 sub_800DE5E0(uint32 a1, sint32 a2)
 {

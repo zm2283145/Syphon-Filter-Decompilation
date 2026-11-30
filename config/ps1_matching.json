@@ -368,6 +368,30 @@
       "size": 132,
       "target_sha256": "9c63792a32bbeb4559af22c8526a6b939505e31b3ed690d8ddb9dc5f870f1db9",
       "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "CameraSetLeadFrame",
+      "address": "0x80018804",
+      "size": 136,
+      "target_sha256": "8dd0e0499c6bc6004b8d8e17f67b1b42f6a6c38985fce6286e767a733a6931cd"
+    },
+    {
+      "name": "CameraSetWatchFrame",
+      "address": "0x8001888C",
+      "size": 136,
+      "target_sha256": "068e5996f06b79ae901d83b6065a39c0dcff36275f22f66a4b7103a41d18af36"
+    },
+    {
+      "name": "sub_80019D60",
+      "address": "0x80019D60",
+      "size": 92,
+      "target_sha256": "bb3c8eff286b9e80502b42eaff1f657ea54d0ce64b0873c29c2cbea54c5c48fc"
+    },
+    {
+      "name": "sub_80019DBC",
+      "address": "0x80019DBC",
+      "size": 92,
+      "target_sha256": "4d3704ae156a37758d192168f421c48913efca8510275810e2039240abbe0580"
     }
   ],
   "external_functions": [
@@ -407,6 +431,38 @@
       "size": 356,
       "status": "unverified movement setter",
       "identity_evidence": "reviewed paired dispatcher and wrapper calls; entry span provisional"
+    },
+    {
+      "name": "sub_80019B94",
+      "address": "0x80019B94",
+      "size": 460,
+      "original_name": null,
+      "status": "dependency not integrated in this batch",
+      "identity_evidence": "reviewed retail reset calls; prototype resets use a different direct SDK path"
+    },
+    {
+      "name": "sub_80019A3C",
+      "address": "0x80019A3C",
+      "prototype": "0x8001967C",
+      "size": 344,
+      "original_name": null,
+      "status": "dependency not integrated in this batch",
+      "identity_evidence": "reviewed paired reset calls"
+    },
+    {
+      "name": "EGSFrameGetOrientation",
+      "address": "0x800DC730",
+      "prototype": "0x800D6350",
+      "size": 80,
+      "status": "dependency not integrated in this batch",
+      "identity_evidence": "original prototype MAP name and reviewed paired reset calls"
+    },
+    {
+      "name": "EGSFrameTransformPoint",
+      "address": "0x800DD8C0",
+      "prototype": "0x800D74E0",
+      "status": "dependency not integrated in this batch",
+      "identity_evidence": "original prototype MAP name; direct prototype reset and paired frame position calls; full span not asserted here"
     }
   ],
   "global_pointer": "0x80115C68",

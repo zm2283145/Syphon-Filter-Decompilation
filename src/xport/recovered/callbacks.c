@@ -5,6 +5,27 @@ sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const uint32 *args, ui
 {
     switch (target)
     {
+    case 0x80018804u:
+        if (argc < 3u || args == NULL) return -3;
+        sf_CameraSetLeadFrame(args[0], args[1], args[2]);
+        *result = 0u;
+        return 1;
+    case 0x8001888cu:
+        if (argc < 3u || args == NULL) return -3;
+        sf_CameraSetWatchFrame(args[0], args[1], args[2]);
+        *result = 0u;
+        return 1;
+    case 0x80019d60u:
+        if (argc < 1u || args == NULL) return -1;
+        sf_sub_80019D60(args[0]);
+        *result = 0u;
+        return 1;
+    case 0x80019dbcu:
+        if (argc < 1u || args == NULL) return -1;
+        sf_sub_80019DBC(args[0]);
+        *result = 0u;
+        return 1;
+
     case 0x80018C6Cu:
         if (argc < 3u || args == NULL) return -3;
         *result = (uint32)sf_sub_80018C6C((sint32)args[0], (sint32)args[1], (sint32)args[2]);

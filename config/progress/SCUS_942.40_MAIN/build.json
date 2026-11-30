@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "2a39486232fcd868d4346872f11330ecbc48cd7c9fb288f1ba0cf4efdec91b8c",
+  "source_digest": "bcdc722d041be9f3f9b3620ffe5094c08c932d3e3833081d8c294b5348e19218",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -589,6 +589,50 @@
       "target_size": 132,
       "compiled_size": 132,
       "compiled_sha256": "9c63792a32bbeb4559af22c8526a6b939505e31b3ed690d8ddb9dc5f870f1db9",
+      "exact": true
+    },
+    {
+      "name": "CameraSetLeadFrame",
+      "source_path": "src/recovered/camera_frame.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "address": "0x80018804",
+      "target_size": 136,
+      "compiled_size": 136,
+      "compiled_sha256": "8dd0e0499c6bc6004b8d8e17f67b1b42f6a6c38985fce6286e767a733a6931cd",
+      "exact": true
+    },
+    {
+      "name": "CameraSetWatchFrame",
+      "source_path": "src/recovered/camera_frame.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "address": "0x8001888C",
+      "target_size": 136,
+      "compiled_size": 136,
+      "compiled_sha256": "068e5996f06b79ae901d83b6065a39c0dcff36275f22f66a4b7103a41d18af36",
+      "exact": true
+    },
+    {
+      "name": "sub_80019D60",
+      "source_path": "src/recovered/camera_frame.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "address": "0x80019D60",
+      "target_size": 92,
+      "compiled_size": 92,
+      "compiled_sha256": "bb3c8eff286b9e80502b42eaff1f657ea54d0ce64b0873c29c2cbea54c5c48fc",
+      "exact": true
+    },
+    {
+      "name": "sub_80019DBC",
+      "source_path": "src/recovered/camera_frame.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "address": "0x80019DBC",
+      "target_size": 92,
+      "compiled_size": 92,
+      "compiled_sha256": "4d3704ae156a37758d192168f421c48913efca8510275810e2039240abbe0580",
       "exact": true
     }
   ]

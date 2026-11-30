@@ -762,7 +762,7 @@ sint32 sf_EGSCameraCreate(sint32 a1, uint32 a2, sint16 a3, sint32 a4, sint8 a9, 
 
 // FUNCTION_MARKER 0x80019B94u 0x80019b94
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_80019B94(sint32 a1, sint32 a2, uint32 a3)
+sint32 sf_sub_80019B94(sint32 a1, sint32 a2, uint32 a3)
 {
     _DWORD *native_a3 = SF_DRAFT_PTR(_DWORD, a3);
     FUNCTION_MARKER(0x80019B94u, "SCUS_942.40");

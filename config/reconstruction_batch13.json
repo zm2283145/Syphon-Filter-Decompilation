@@ -1,0 +1,117 @@
+{
+  "status": "Four lead/watch frame setters and reset callers reconstructed, verified through shared native/guest/dispatch paths and exactly matching the retail PS1 build.",
+  "added_matched_code_bytes": 456,
+  "cumulative_matched_code_bytes": 5000,
+  "cumulative_exact_routines": 56,
+  "source_attribution": "Descriptive recovered/camera_frame.c modules; original translation-unit ownership unresolved.",
+  "variable_names": "Public setter names come from prototype symbols. Internal reset names, locals, partial type and member names are authored; complete original declarations unavailable.",
+  "functions": [
+    {
+      "name": "CameraSetLeadFrame",
+      "retail": "0x80018804",
+      "prototype": "0x80018444",
+      "size": 136,
+      "returns_value": false,
+      "test_kind": "camera_frame",
+      "argument_count": 3,
+      "compiler": "gcc-2.7.2-cdk",
+      "prototype_exact_sha256": "4390c30613f6134655898f7db7714dd62500470b46b2d6f33aeae6b2c21759e6",
+      "behavior": "If camera is nonnull, stores lead frame before reading optional offset, snapshots all four offset words, resets lead position/orientation, then clears XYZ of four lead state blocks while preserving their fourth words."
+    },
+    {
+      "name": "CameraSetWatchFrame",
+      "retail": "0x8001888C",
+      "prototype": "0x800184CC",
+      "size": 136,
+      "returns_value": false,
+      "test_kind": "camera_frame",
+      "argument_count": 3,
+      "compiler": "gcc-2.7.2-cdk",
+      "prototype_exact_sha256": "85adc7c3abeda92c6b728c228e6512ffcad64d15efed47f3469269d30016022e",
+      "behavior": "If camera is nonnull, stores watch frame before reading optional offset, snapshots all four offset words, resets watch position/orientation, then clears XYZ of four watch state blocks while preserving their fourth words."
+    },
+    {
+      "name": "sub_80019D60",
+      "retail": "0x80019D60",
+      "prototype": "0x800197D4",
+      "size": 92,
+      "returns_value": false,
+      "test_kind": "camera_frame",
+      "argument_count": 1,
+      "prototype_size": 96,
+      "original_name": null,
+      "compiler": "gcc-2.7.2-cdk",
+      "prototype_exact_sha256": "792a0d4e503825cb5daea8dc2b78e5dcc440cad02e640ee5a8ef1f6b7d3f022b",
+      "behavior": "For a nonzero lead frame, transforms lead offset into a local temporary, updates position state, then reloads frame before obtaining orientation. No null camera guard."
+    },
+    {
+      "name": "sub_80019DBC",
+      "retail": "0x80019DBC",
+      "prototype": "0x80019834",
+      "size": 92,
+      "returns_value": false,
+      "test_kind": "camera_frame",
+      "argument_count": 1,
+      "prototype_size": 96,
+      "original_name": null,
+      "compiler": "gcc-2.7.2-cdk",
+      "prototype_exact_sha256": "57fbdc57e020a34868cd9ca22c64b908fb6047e8decf6b3963c762fe7290d968",
+      "behavior": "For a nonzero watch frame, transforms watch offset into a local temporary, updates position state, then reloads frame before obtaining orientation. No null camera guard."
+    }
+  ],
+  "version_difference": "Retail reset callers use three-argument sub_80019B94; prototype reset callers use four-argument EGSFrameTransformPoint(offset,frame,0,temporary), adding four bytes to each reset. No prototype counterpart for the retail wrapper is asserted.",
+  "partial_view": {
+    "lead_frame_offset": "0x98",
+    "lead_position_offset": "0x9C",
+    "lead_orientation_offset": "0xFC",
+    "watch_frame_offset": "0x124",
+    "watch_position_offset": "0x128",
+    "watch_orientation_offset": "0x188",
+    "camera_channel_offset": "0x1B0",
+    "camera_scratch_offset": "0xD14",
+    "status": "Observed offsets and authored names; original type extents unknown."
+  },
+  "verification": {
+    "builds": [
+      "prototype-1998-11-11",
+      "retail-1.0",
+      "retail-1.1"
+    ],
+    "paths": [
+      "native_layout",
+      "xport_bridge",
+      "xport_dispatch"
+    ],
+    "cases_per_function_build_path": 512,
+    "added_behavior_comparisons": 18432,
+    "cumulative_behavior_comparisons": 306684,
+    "checks": [
+      "null setter cameras",
+      "zero and present initial frames",
+      "null, distinct, identical and partially overlapping offsets",
+      "frame store before offset loads",
+      "four-word snapshots",
+      "dependency call order and memory snapshots",
+      "frame mutation during transform/copy",
+      "frame reload before orientation even when changed to zero",
+      "reset before XYZ clears",
+      "fourth state words retained",
+      "64-bit host local pointer identity through guest tokens",
+      "full non-stack memory",
+      "saved registers and gp/sp/fp",
+      "short/null dispatch argument guards"
+    ],
+    "real_original_children": [
+      "sub_80019D60",
+      "sub_80019DBC"
+    ],
+    "explicit_unintegrated_dependencies": [
+      "sub_80019B94",
+      "sub_80019A3C",
+      "EGSFrameGetOrientation",
+      "EGSFrameTransformPoint"
+    ],
+    "helper_contract": "Each image uses three dependency hooks. Test helpers deliberately write four temporary/orientation words and poison state/padding; these are adversarial caller contracts, not claimed SDK implementations. Actual EGSFrameGetOrientation writes XYZ only, established separately but not integrated here.",
+    "scope_limit": "This verifies the four caller bodies, not dependency algorithms or full-game playability. Unwritten original temporary padding requires separate treatment before claiming a real complete callee chain."
+  }
+}

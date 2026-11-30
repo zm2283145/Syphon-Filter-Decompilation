@@ -340,22 +340,7 @@ uint32 sub_80086E44(unsigned __int16 a1, sint8 a2, sint8 a3, sint8 a4)
 
 // FUNCTION_MARKER 0x80019D60u 0x80019d60
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-void sub_80019D60(uint32 a1)
-{
-    FUNCTION_MARKER(0x80019D60u, "SCUS_942.40");
-    int v2;
-    int v3;
-    int v5[4];
 
-    v2 = *SF_DRAFT_PTR(_DWORD, (a1 + 152));
-    v3 = a1 + 268;
-    if (v2)
-    {
-        sub_80019B94(v3, v2, sf_draft_guest_address(v5));
-        sub_80019A3C(sf_draft_guest_address(SF_DRAFT_PTR(int, (a1 + 156))), sf_draft_guest_address(v5), 1);
-        sf_EGSFrameGetOrientation(*SF_DRAFT_PTR(_DWORD, (a1 + 152)), 0, a1 + 252);
-    }
-}
 
 // FUNCTION_MARKER 0x80034870u 0x80034870
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */

@@ -821,43 +821,7 @@ sint32 sub_80016184(sint8 a1)
     return result;
 }
 
-void sf_CameraSetWatchFrame(uint32 a1, sint32 a2, uint32 a3)
-{
-    FUNCTION_MARKER(0x8001888Cu, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    _DWORD *a1_view = SF_DRAFT_PTR(_DWORD, a1);
-    _DWORD *a3_view = SF_DRAFT_PTR(_DWORD, a3);
-    int v4;
-    int v5;
-    int v6;
-    if (a1_view)
-    {
-        a1_view[73] = a2;
-        if (a3_view)
-        {
-            v4 = a3_view[1];
-            v5 = a3_view[2];
-            v6 = a3_view[3];
-            a1_view[102] = *a3_view;
-            a1_view[103] = v4;
-            a1_view[104] = v5;
-            a1_view[105] = v6;
-        }
-        sub_80019DBC(sf_draft_guest_address(a1_view));
-        a1_view[78] = 0;
-        a1_view[79] = 0;
-        a1_view[80] = 0;
-        a1_view[82] = 0;
-        a1_view[83] = 0;
-        a1_view[84] = 0;
-        a1_view[90] = 0;
-        a1_view[91] = 0;
-        a1_view[92] = 0;
-        a1_view[94] = 0;
-        a1_view[95] = 0;
-        a1_view[96] = 0;
-    }
-}
+
 
 /* sf_EGSMemMalloc moved to s/egsmem.c. */
 

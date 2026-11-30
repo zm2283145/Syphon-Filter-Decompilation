@@ -854,7 +854,7 @@ sint32 sub_80019F24(sint32 a1)
         if (a1 + v3 && *SF_DRAFT_PTR(_BYTE, v4) == 1)
         {
             v5 = *SF_DRAFT_PTR(_DWORD, (v4 + 4)) != 0;
-            sub_80019A3C(sf_draft_guest_address(SF_DRAFT_PTR(int, (v4 + 92))), sf_draft_guest_address(SF_DRAFT_PTR(int, (v4 + 60))), *SF_DRAFT_PTR(_DWORD, (v4 + 4)) != 0);
+            sf_sub_80019A3C(sf_draft_guest_address(SF_DRAFT_PTR(int, (v4 + 92))), sf_draft_guest_address(SF_DRAFT_PTR(int, (v4 + 60))), *SF_DRAFT_PTR(_DWORD, (v4 + 4)) != 0);
             sub_8001A0A4(a1 + v3);
             if (v5)
             {
@@ -1361,7 +1361,7 @@ uint32 sub_80015A00(const char *filename, uint32 destination, uint32 buffered)
 
 // FUNCTION_MARKER 0x80019A3Cu 0x80019a3c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_80019A3C(uint32 a1, uint32 a2, sint8 a3)
+sint32 sf_sub_80019A3C(uint32 a1, uint32 a2, sint8 a3)
 {
     int *native_a1 = SF_DRAFT_PTR(int, a1);
     int *native_a2 = SF_DRAFT_PTR(int, a2);

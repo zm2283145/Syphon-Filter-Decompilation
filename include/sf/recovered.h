@@ -62,10 +62,26 @@ typedef struct SfCamera {
     SfAddress display;
     uint8_t unknown_04[0x8c];
     SfAddress parent_frame;
-    uint8_t unknown_94[0x78];
-    SfOffset4 lead_offset;
-    uint8_t unknown_11c[0x7c];
-    SfOffset4 watch_offset;
+    uint8_t unknown_94[4];
+    SfAddress lead_frame;                    /* 0x098 */
+    SfOffset4 lead_position_9c;
+    SfOffset4 lead_state_ac;
+    SfOffset4 lead_state_bc;
+    SfOffset4 lead_state_cc;
+    SfOffset4 lead_state_dc;
+    SfOffset4 lead_state_ec;
+    SfOffset4 lead_orientation_fc;
+    SfOffset4 lead_offset;                   /* 0x10c */
+    uint8_t unknown_11c[8];
+    SfAddress watch_frame;                   /* 0x124 */
+    SfOffset4 watch_position_128;
+    SfOffset4 watch_state_138;
+    SfOffset4 watch_state_148;
+    SfOffset4 watch_state_158;
+    SfOffset4 watch_state_168;
+    SfOffset4 watch_state_178;
+    SfOffset4 watch_orientation_188;
+    SfOffset4 watch_offset;                  /* 0x198 */
     uint8_t unknown_1a8[8];
     SfCameraMoveChannel move_channels[9];
     SfCameraMoveScratch move_scratch;
@@ -182,6 +198,12 @@ _Static_assert(sizeof(SfCameraMoveScratch) == 48, "camera move scratch view");
 _Static_assert(offsetof(SfCameraMoveScratch, source_18) == 0x18, "camera scratch source pointer");
 _Static_assert(offsetof(SfCamera, move_channels) == 0x1b0, "camera channel block offset");
 _Static_assert(offsetof(SfCamera, move_scratch) == 0xd14, "camera command scratch offset");
+_Static_assert(offsetof(SfCamera, lead_frame) == 0x98, "camera lead_frame offset");
+_Static_assert(offsetof(SfCamera, lead_position_9c) == 0x9c, "camera lead_position_9c offset");
+_Static_assert(offsetof(SfCamera, lead_orientation_fc) == 0xfc, "camera lead_orientation_fc offset");
+_Static_assert(offsetof(SfCamera, watch_frame) == 0x124, "camera watch_frame offset");
+_Static_assert(offsetof(SfCamera, watch_position_128) == 0x128, "camera watch_position_128 offset");
+_Static_assert(offsetof(SfCamera, watch_orientation_188) == 0x188, "camera watch_orientation_188 offset");
 _Static_assert(offsetof(SfDisplay, region) == 0x0c, "display region offset");
 _Static_assert(offsetof(SfSprite, width) == 8, "sprite width offset");
 _Static_assert(offsetof(SfAnim, bounds) == 0x10, "animation bounds offset");
@@ -200,6 +222,15 @@ _Static_assert(offsetof(SfHogHeader, block_count) == 4, "archive count offset");
 SF_API int32_t CameraGetDisplay(const SfCamera *camera, SfAddress *display);
 SF_API int32_t CameraSetDisplayRegion(const SfCamera *camera, SfAddress region);
 SF_API int32_t CameraSetDisplayPriority(const SfCamera *camera, uint32_t priority);
+/* Authored call ABI; unnamed dependencies remain unintegrated. */
+SF_API void CameraSetLeadFrame(SfCamera *camera, SfAddress frame, const SfOffset4 *offset);
+SF_API void CameraSetWatchFrame(SfCamera *camera, SfAddress frame, const SfOffset4 *offset);
+SF_API void sub_80019D60(SfCamera *camera);
+SF_API void sub_80019DBC(SfCamera *camera);
+SF_API void sub_80019B94(const SfOffset4 *offset, SfAddress frame, SfOffset4 *position);
+SF_API void sub_80019A3C(SfOffset4 *position, const SfOffset4 *input, uint32_t enabled);
+SF_API int32_t EGSFrameGetOrientation(SfAddress frame, SfAddress relative, SfOffset4 *orientation);
+SF_API int32_t EGSFrameTransformPoint(const SfOffset4 *offset, SfAddress frame, SfAddress relative, SfOffset4 *position);
 SF_API void CameraSetLeadFrameOffset(SfCamera *camera, const SfOffset4 *offset);
 SF_API void CameraSetWatchFrameOffset(SfCamera *camera, const SfOffset4 *offset);
 SF_API int32_t CameraSetParent(SfCamera *camera, const SfParentLink *parent);

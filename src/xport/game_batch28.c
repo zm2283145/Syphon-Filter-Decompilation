@@ -518,7 +518,7 @@ sint32 sub_80019E18(uint32 a1)
     position[0] = r_u32(r_u32(a1 + 12u) + 20u);
     position[1] = 0u - r_u32(r_u32(a1 + 12u) + 24u);
     position[2] = r_u32(r_u32(a1 + 12u) + 28u);
-    sub_80019A3C(a1 + 16u, sf_draft_guest_address(position), 1);
+    sf_sub_80019A3C(a1 + 16u, sf_draft_guest_address(position), 1);
     sf_EGSFrameGetLocalZ(r_u32(a1 + 12u), 0, a1 + 112u);
     sf_EGSGeometryFIX_VectorGetAngleFromXZPlane(a1 + 112u, sf_draft_guest_address(angles));
     sub_800E0D14(a1 + 112u, sf_draft_guest_address(angles + 1));
@@ -529,7 +529,7 @@ sint32 sub_80019E18(uint32 a1)
         angles[0] = (sint32)((uint32)(angles[0] < 0 ? -2048 : 2048) - (uint32)angles[0]);
         angles[1] = (sint32)((uint32)angles[1] + (angles[1] < 0 ? 2048u : (uint32)-2048));
     }
-    return sub_80019A3C(a1 + 64u, sf_draft_guest_address(angles), 1);
+    return sf_sub_80019A3C(a1 + 64u, sf_draft_guest_address(angles), 1);
 }
 
 void sf_native_cancel_request(void);

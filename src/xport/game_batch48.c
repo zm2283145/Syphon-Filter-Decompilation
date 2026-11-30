@@ -604,8 +604,8 @@ sint32 sub_80019954(sint32 a1)
     FUNCTION_MARKER(0x80019954u, "SCUS_942.40");
     uint32 context = (uint32)a1;
     uint32 args[1], target;
-    sub_80019D60(a1);
-    sub_80019DBC(a1);
+    sf_sub_80019D60(a1);
+    sf_sub_80019DBC(a1);
     target = r_u32(r_u32(context + 8u) + 4u);
     args[0] = context;
     sf_draft_call(target, 1u, args);

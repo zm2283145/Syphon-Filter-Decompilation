@@ -68,8 +68,8 @@ sint32 sf_CameraDisplay(uint32 a1, uint32 a2);
 uint32 sf_CameraActivateAndDisplay(uint32 context, uint8 mode);
 sint32 sf_CameraGetDisplay(uint32 a1, uint32 a2);
 BOOL sf_CameraSetMode(sint32 a1, sint32 a2, sint32 a3);
-void sf_CameraSetLeadFrame(uint32 a1, sint32 a2, uint32 a3);
-void sf_CameraSetWatchFrame(uint32 a1, sint32 a2, uint32 a3);
+
+
 sint32 sf_CameraSetParent(sint32 a1, sint32 a2);
 sint32 sf_CameraAccessMoveInfo(sint32 a1, sint32 a2, sint32 a3, sint32 a4);
 sint32 sub_800189FC(sint32 a1, sint32 a2, sint32 a3, sint32 a4);
@@ -82,10 +82,10 @@ sint32 sub_80019768(sint32 a1, uint32 a2, sint32 a3, uint32 a4);
 sint32 sub_8001987C(sint32 a1, uint32 a2, sint8 a3, uint32 a4);
 sint32 sub_800198CC(sint32 a1, uint32 a2, sint8 a3, uint32 a4);
 sint32 sub_80019954(sint32 a1);
-sint32 sub_80019A3C(uint32 a1, uint32 a2, sint8 a3);
-sint32 sub_80019B94(sint32 a1, sint32 a2, uint32 a3);
-void sub_80019D60(uint32 a1);
-void sub_80019DBC(sint32 a1);
+sint32 sf_sub_80019A3C(uint32 a1, uint32 a2, sint8 a3);
+sint32 sf_sub_80019B94(sint32 a1, sint32 a2, uint32 a3);
+
+
 sint32 sub_80019E18(uint32 a1);
 sint32 sub_80019F24(sint32 a1);
 sint32 sub_8001A0A4(sint32 a1);
@@ -545,19 +545,19 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80019A3Cu:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        *result = (uint32)sub_80019A3C((uint32)args[0], (uint32)args[1], (sint8)args[2]);
+        *result = (uint32)sf_sub_80019A3C((uint32)args[0], (uint32)args[1], (sint8)args[2]);
         return 1;
     case 0x80019B94u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        *result = (uint32)sub_80019B94((sint32)args[0], (sint32)args[1], (uint32)args[2]);
+        *result = (uint32)sf_sub_80019B94((sint32)args[0], (sint32)args[1], (uint32)args[2]);
         return 1;
     case 0x80019D60u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        sub_80019D60((uint32)args[0]); *result = 0;
+        sf_sub_80019D60((uint32)args[0]); *result = 0;
         return 1;
     case 0x80019DBCu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        sub_80019DBC((sint32)args[0]); *result = 0;
+        sf_sub_80019DBC((sint32)args[0]); *result = 0;
         return 1;
     case 0x80019E18u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
