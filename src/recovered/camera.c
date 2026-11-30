@@ -1,7 +1,7 @@
 #include "sf/recovered.h"
 
 /* Authored reconstruction from the supplied prototype and retail binaries.
- * Semantics are tested against MIPS execution; compiler matching is pending.
+ * Semantics are tested against MIPS execution; matching status is in the ledger.
  * Original names are supplied by the prototype linker map. */
 
 int32_t CameraGetDisplay(const SfCamera *camera, SfAddress *display)
@@ -14,30 +14,37 @@ int32_t CameraGetDisplay(const SfCamera *camera, SfAddress *display)
 
 int32_t CameraSetDisplayRegion(const SfCamera *camera, SfAddress region)
 {
-    SfDisplay *display;
-    if (camera == NULL || region == 0)
-        return 0;
-    display = (SfDisplay *)(uintptr_t)camera->display;
-    if (display == NULL)
-        return 0;
-    display->region = region;
-    return 1;
+    int32_t result = 0;
+    if (camera != NULL && region != 0) {
+        SfDisplay *display = (SfDisplay *)(uintptr_t)camera->display;
+        result = 1;
+        if (display != NULL)
+            display->region = region;
+        else
+            return 0;
+    }
+    return result;
 }
 
 int32_t CameraSetDisplayPriority(const SfCamera *camera, uint32_t priority)
 {
-    SfDisplay *display;
-    if (camera == NULL)
-        return 0;
-    display = (SfDisplay *)(uintptr_t)camera->display;
-    if (display == NULL)
-        return 0;
-    display->priority = (uint8_t)priority;
-    return 1;
+    int32_t result = 0;
+    if (camera != NULL) {
+        SfDisplay *display = (SfDisplay *)(uintptr_t)camera->display;
+        result = 1;
+        if (display != NULL)
+            display->priority = (uint8_t)priority;
+        else
+            return 0;
+    }
+    return result;
 }
 
 void CameraSetLeadFrameOffset(SfCamera *camera, const SfOffset4 *offset)
 {
+#ifdef SF_PS1_MATCHING
+    camera->lead_offset = *offset;
+#else
     /* All four reads precede stores in the original, including aliased input. */
     uint32_t a = offset->word[0];
     uint32_t b = offset->word[1];
@@ -47,10 +54,14 @@ void CameraSetLeadFrameOffset(SfCamera *camera, const SfOffset4 *offset)
     camera->lead_offset.word[1] = b;
     camera->lead_offset.word[2] = c;
     camera->lead_offset.word[3] = d;
+#endif
 }
 
 void CameraSetWatchFrameOffset(SfCamera *camera, const SfOffset4 *offset)
 {
+#ifdef SF_PS1_MATCHING
+    camera->watch_offset = *offset;
+#else
     uint32_t a = offset->word[0];
     uint32_t b = offset->word[1];
     uint32_t c = offset->word[2];
@@ -59,12 +70,18 @@ void CameraSetWatchFrameOffset(SfCamera *camera, const SfOffset4 *offset)
     camera->watch_offset.word[1] = b;
     camera->watch_offset.word[2] = c;
     camera->watch_offset.word[3] = d;
+#endif
 }
 
 int32_t CameraSetParent(SfCamera *camera, const SfParentLink *parent)
 {
-    if (camera == NULL)
-        return 0;
-    camera->parent_frame = parent == NULL ? 0 : parent->frame;
-    return 1;
+    int32_t result = 0;
+    if (camera != NULL) {
+        if (parent == NULL)
+            camera->parent_frame = 0;
+        else
+            camera->parent_frame = parent->frame;
+        result = 1;
+    }
+    return result;
 }

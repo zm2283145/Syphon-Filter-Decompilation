@@ -134,8 +134,18 @@ been certified by this rename.
 4. Recover argument meaning and structure fields from reads, writes and callers.
 5. Replace draft implementations incrementally, adding original-code behavior
    comparisons where practical.
-6. Establish a PS1 compiler/linker setup and measure actual matching bytes
-   separately from the native port and symbol identification work.
+6. Extend the incremental PS1 compiler/linker setup beyond the first twelve
+   exactly matching leaf functions, adding external symbols as needed.
+
+## First compiler-matching batch
+
+The twelve reconstructed routines now compile and link to **648 exact retail
+bytes** with GCC 2.7.2 CDK, maspsx modeling ASPSX 2.77, and fixed-address GNU
+linking. The independently checked objdiff report counts all 975,656 bytes in
+the main core, including unrecovered ranges: **0.0664%**. This scope excludes
+overlays and data. It is separate from symbol-transfer confidence and the host
+port's playability. See [the build instructions](MATCHING.md) for exact addresses,
+tool pins, overlap handling, coverage boundaries and ROM-free CI verification.
 
 Detailed per-match CSVs, original strings, maps and extracted code stay local
 under `analysis/`. The tracked comparison and migration tools can regenerate

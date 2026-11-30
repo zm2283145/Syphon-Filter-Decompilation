@@ -1,0 +1,105 @@
+# Incremental PS1 matching build
+
+This builds authored C into real MIPS-I code and links each routine at its
+original retail address. It is a foundation for matching, not yet a bootable
+whole-game relink. The Windows xport project and the host behavior build remain
+separate targets.
+
+## Prerequisites
+
+Use Python 3.12+, Git, and x86-64 Linux. On this Windows PC the scripts use the
+existing **Ubuntu-24.04** WSL distribution. Override its name with
+`SF_WSL_DISTRO` if needed. Install the Linux distribution packages:
+
+```sh
+sudo apt-get update
+sudo apt-get install cpp binutils-mipsel-linux-gnu
+```
+
+`tools/bootstrap_matching.py` downloads tools into ignored `local/toolchain/`:
+
+- [old-gcc](https://github.com/decompals/old-gcc) release 0.17,
+  `gcc-2.7.2-cdk` (Cygnus 2.7.2 / SN32.3.7.0004).
+- [maspsx](https://github.com/mkst/maspsx) at the pinned commit, modeling
+  ASPSX 2.77 through GNU MIPS binutils.
+- [objdiff CLI](https://github.com/encounter/objdiff) 3.8.3.
+
+Download hashes and the maspsx commit are in `config/matching_toolchain.json`.
+No Sony SDK, game images or executable inputs are downloaded or distributed.
+Compiler choice is supported by the observed exact matches; it is not proof
+of the precise toolchain used for every original module.
+
+## Build and inspect
+
+Put the supplied retail PS-X executable at
+`analysis/retail-1.0/extracted/SCUS_942.40`, or supply a different local path:
+
+```sh
+python tools/matching.py --exe path/to/SCUS_942.40
+```
+
+Both supplied retail executables have the required canonical SHA-256. Other
+releases need separately researched addresses and fingerprints; the script
+rejects an unrecognized input.
+
+The pipeline extracts each reconstructed function's tracked C body verbatim,
+preprocesses it with the shared partial-structure header and minimal C types,
+and compiles with `-O2 -G8 -mips1 -mcpu=3000 -msoft-float`. Modern `cpp` avoids
+the old preprocessor's filesystem limitations under WSL. Per-function linking
+uses `SUBALIGN(4)` to preserve original starts that are not 16-byte aligned.
+The linker must resolve all references; unresolved symbols fail the build.
+
+Objects, assembly, linker scripts, linked functions and local target objects
+are under `local/build/ps1/`. The generated, ignored root `objdiff.json` can be
+opened in the objdiff GUI/VS Code extension. Automatic builds are disabled;
+rerun the command after C edits, then refresh objdiff. The CLI is installed
+locally and generates the report during every local build.
+
+The four 16-byte copy routines use aggregate assignments in the PS1 build.
+The old compiler expands these after scheduling, reproducing the original
+register choices and delay slots. Their host forms use explicit snapshots
+to preserve defined behavior for partial overlap in the differential tests.
+The PS1 forms are verified independently by exact linked-byte fingerprints.
+
+The report covers **all** scoped main-core code, with target-only symbols for
+unrecovered ranges. It must count 975,656 bytes. Symbol-sized function bytes
+are compared directly with target SHA-256 hashes. There is no instruction
+masking, assembly fallback, `incbin`, or copied original code in tracked C.
+Alignment padding outside a function symbol is excluded from its slot.
+
+## First exact batch
+
+| Routine | Retail address | Exact bytes |
+| --- | --- | ---: |
+| CameraGetDisplay | 0x80018430 | 44 |
+| CameraSetDisplayRegion | 0x8001845C | 52 |
+| CameraSetDisplayPriority | 0x80018490 | 44 |
+| CameraSetLeadFrameOffset | 0x80018914 | 40 |
+| CameraSetWatchFrameOffset | 0x8001893C | 40 |
+| CameraSetParent | 0x80018964 | 48 |
+| EGSFrameLinkParent | 0x800CBF10 | 52 |
+| EGSAnimGetBox | 0x800D8E60 | 80 |
+| EGSAnimGetFrame | 0x800D8EB0 | 32 |
+| EGSAnimSetBox | 0x800D9008 | 76 |
+| EGSTextureSetSpriteDimensions | 0x800DE2BC | 32 |
+| EGSTextureSetSpriteTransparency | 0x800DE31C | 108 |
+| **Total** | | **648** |
+
+These names come from the prototype map. Structure/type/variable names in our
+C are reconstructed descriptions, not claimed original source identifiers.
+
+## Verify without game inputs
+
+```sh
+python tools/matching.py --verify
+```
+
+This recompiles the PS1 functions and verifies the committed build ledger,
+source digest, original slot fingerprints, report coverage and matching totals.
+It does not read any executable or original object. GitHub Actions uses this
+route before producing the [ByteMatch artifact](BYTEMATCH.md).
+
+New routines need reviewed original spans and target fingerprints in
+`config/ps1_matching.json`, authored C under `src/recovered/`, and local report
+regeneration. Additional external references and globals will require extending
+the linker configuration as matching moves beyond these leaf functions.

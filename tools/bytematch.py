@@ -16,8 +16,10 @@ ROOT = Path(__file__).resolve().parents[1]
 def source_digest(root=ROOT):
     digest = hashlib.sha256()
     paths = []
-    for folder in ['src', 'include', 'config']:
-        paths.extend(p for p in (root / folder).rglob('*') if p.is_file() and 'progress' not in p.relative_to(root).parts)
+    for folder in ['src', 'include', 'config', 'tools']:
+        paths.extend(p for p in (root / folder).rglob('*') if p.is_file()
+                     and not {'progress', '__pycache__'} & set(p.relative_to(root).parts)
+                     and p.suffix != '.pyc')
     for path in sorted(paths):
         relative = path.relative_to(root).as_posix()
         data = path.read_bytes().replace(b'\r\n', b'\n')
@@ -100,7 +102,7 @@ def prepare(version, root=ROOT):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--ci', action='store_true')
-    parser.add_argument('--version', default='SCUS_942.40')
+    parser.add_argument('--version', default='SCUS_942.40_MAIN')
     parser.add_argument('--stage-report', type=Path)
     parser.add_argument('--functional-out', type=Path)
     args = parser.parse_args()

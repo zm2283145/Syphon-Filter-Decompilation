@@ -1,0 +1,100 @@
+{
+  "version": "SCUS_942.40_MAIN",
+  "scope": "Main executable core .text only; excludes overlays and data",
+  "original_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+  "text_start": "0x8001457c",
+  "text_end_exclusive": "0x801028a4",
+  "text_size": 975656,
+  "text_sha256": "b3cfde39be7be21b69311f587b0839ad8e26f9b2858fed751cf8899f4f5faea7",
+  "boundary_evidence": {
+    "start": "main reached from the executable startup entry; matched prototype main code",
+    "end": "final mapped SDK function _remove_ChgclrPAD has the full expected 112-byte shape; followed by the corresponding object-dispatch pointer table",
+    "tail_address": "0x80102834",
+    "tail_size": 112,
+    "following_data_sha256": "7aff896da2f55d29c2e76d3972eae6f2e4527e659e1029ea681677c7398f1005"
+  },
+  "compiler": "gcc-2.7.2-cdk",
+  "compiler_flags": [
+    "-quiet",
+    "-O2",
+    "-G8",
+    "-mips1",
+    "-mcpu=3000",
+    "-msoft-float"
+  ],
+  "assembler_version": "2.77",
+  "functions": [
+    {
+      "name": "CameraGetDisplay",
+      "address": "0x80018430",
+      "size": 44,
+      "target_sha256": "7f98f4515545405409a72da2cff3540d44a06744902731750fdf3251f9156de5"
+    },
+    {
+      "name": "CameraSetDisplayRegion",
+      "address": "0x8001845C",
+      "size": 52,
+      "target_sha256": "bf5142507ca3022ec201a42fb77f448eafab19e50ebe0f38f3a9baa4b50acca3"
+    },
+    {
+      "name": "CameraSetDisplayPriority",
+      "address": "0x80018490",
+      "size": 44,
+      "target_sha256": "99cd41be69f7ade23b931b08b980f33536aca6563db4364f33097f460ac8e550"
+    },
+    {
+      "name": "CameraSetLeadFrameOffset",
+      "address": "0x80018914",
+      "size": 40,
+      "target_sha256": "657aadfb468d45fb183182525d5be70310b704b9e1836f3056aa3561eefef1e5"
+    },
+    {
+      "name": "CameraSetWatchFrameOffset",
+      "address": "0x8001893C",
+      "size": 40,
+      "target_sha256": "caa185a92544f3477e220f4e80582b9df8846f618bb21982fd29145d4c736046"
+    },
+    {
+      "name": "CameraSetParent",
+      "address": "0x80018964",
+      "size": 48,
+      "target_sha256": "4b43cbfee9c46626fe1322837812aebf263801614af662bd589ca520b1e4516f"
+    },
+    {
+      "name": "EGSTextureSetSpriteDimensions",
+      "address": "0x800DE2BC",
+      "size": 32,
+      "target_sha256": "849edf1d2022209109d518851ad5e8f36d10346a0abe9674d4e3a2a7e1b086e1"
+    },
+    {
+      "name": "EGSAnimGetBox",
+      "address": "0x800D8E60",
+      "size": 80,
+      "target_sha256": "e21860019330052a01827916c8d3768f2d060a0aa56e2a94194bdad92110f4f5"
+    },
+    {
+      "name": "EGSAnimSetBox",
+      "address": "0x800D9008",
+      "size": 76,
+      "target_sha256": "cfc6a121100be76f736e9426c0212705b34841429d7c568e72ff5ffea62b2386"
+    },
+    {
+      "name": "EGSAnimGetFrame",
+      "address": "0x800D8EB0",
+      "size": 32,
+      "target_sha256": "44aa9cda3b013acbcd03a2e2bd54f1afbde33cbd68626beac22ff5f4ae58c6a9"
+    },
+    {
+      "name": "EGSFrameLinkParent",
+      "address": "0x800CBF10",
+      "size": 52,
+      "target_sha256": "d352d1f844590e6da8f90a4bde64a2233f96a158ce6941198a0671851c65d9e7"
+    },
+    {
+      "name": "EGSTextureSetSpriteTransparency",
+      "address": "0x800DE31C",
+      "size": 108,
+      "target_sha256": "0d75c956e0888831c9d604d1cf4cb75b1efb08e2805af2c3a98b24b80e050e2b"
+    }
+  ]
+}

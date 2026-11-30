@@ -2,7 +2,7 @@ name: Source checks
 on: [push, pull_request]
 jobs:
   source-and-tools:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -12,15 +12,17 @@ jobs:
       - run: python tools/check_repo.py --staged
       - run: python tools/build_host.py
       - run: python -m pytest -q
-      - name: Prepare genuine ByteMatch progress metadata
+      - name: Install PS1 assembler and linker
+        run: sudo apt-get update -qq && sudo apt-get install -y cpp binutils-mipsel-linux-gnu
+      - name: Rebuild PS1 C and verify genuine ByteMatch metadata
         id: bytematch
-        run: python tools/bytematch.py --ci
+        run: python tools/matching.py --verify
       - name: Upload objdiff report for ByteMatch
         if: steps.bytematch.outputs.ready == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: SCUS_942.40_report
+          name: SCUS_942.40_MAIN_report
           path: |
-            local/build/bytematch/SCUS_942.40/report.json
-            local/build/bytematch/SCUS_942.40/functional.json
+            local/build/bytematch/SCUS_942.40_MAIN/report.json
+            local/build/bytematch/SCUS_942.40_MAIN/functional.json
           if-no-files-found: error

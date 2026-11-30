@@ -1,9 +1,11 @@
 # Syphon Filter Decompilation
 
-[![ByteMatch](https://bytematch.dev/zm2283145/Syphon-Filter-Decompilation.svg?label=Matched%20code&measure=matched_code_percent)](https://bytematch.dev/zm2283145/Syphon-Filter-Decompilation)
+[![ByteMatch](https://bytematch.dev/zm2283145/Syphon-Filter-Decompilation.svg?version=SCUS_942.40_MAIN&label=Main%20core%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/Syphon-Filter-Decompilation/SCUS_942.40_MAIN)
 
-ByteMatch is registered; its live percentage awaits the first genuine PS1
-objdiff report. See [tracker setup](docs/BYTEMATCH.md).
+The PS1 matching build produces a genuine objdiff report for ByteMatch.
+Current main-core coverage: **648 / 975,656 bytes (0.0664%)**, from twelve
+exactly matching C routines. Overlays and data are outside this scope.
+See [matching build](docs/MATCHING.md) and [tracker setup](docs/BYTEMATCH.md).
 
 This is [zm2283145's fork](https://github.com/zm2283145/Syphon-Filter-Decompilation)
 of [psxports/SyphonFilter-xport](https://github.com/psxports/SyphonFilter-xport).
@@ -27,6 +29,8 @@ not every regional release or disc bearing the same version label.
   are explicitly labeled, uncompiled placeholders.
 - Twelve camera, animation, frame and texture routines reconstructed and tested
   against original MIPS code in all three builds, including adapters and dispatch.
+- All twelve compile and link to the exact supplied retail bytes at their
+  original addresses using the pinned PS1 toolchain.
 
 Automatic relocation-based names remain candidates until reviewed. File
 attribution records distinguish direct compiled-path references from name-prefix
@@ -34,8 +38,8 @@ inference. Original local variable names and complete structure definitions are
 not present in the flat linker map and must be reconstructed.
 
 This is an early research project. The full port has not been built or tested
-for playability here. These C reconstructions are behavior-tested; a compiler
-and linker configuration reproducing the original PS1 bytes is still pending.
+for playability here. The incremental PS1 build links reconstructed functions
+into their original address slots; it does not yet build a bootable whole game.
 Symbol coverage is not a decompilation completion percentage.
 
 ## Layout
@@ -93,6 +97,21 @@ python tools/compare_builds.py --prototype analysis/prototype-1998-11-11 --retai
 The one-time import/migration tools document how the upstream baseline was
 created. Do not rerun migration over an edited source tree. Its provenance is
 retained in `config/source_migration.json`.
+
+## PS1 matching build
+
+Supply your own retail executable locally, install WSL Ubuntu with `cpp` and
+`binutils-mipsel-linux-gnu` (or use native Linux), then run:
+
+```sh
+python tools/matching.py
+python tools/matching.py --verify
+```
+
+The first command downloads pinned open-source tools, compiles C, links at the
+original addresses, and runs objdiff. It generates an ignored `objdiff.json` for
+the objdiff UI and stages metadata under `config/progress/SCUS_942.40_MAIN/`.
+The second rebuilds and verifies that report without needing game inputs.
 
 ## Validate the new C
 

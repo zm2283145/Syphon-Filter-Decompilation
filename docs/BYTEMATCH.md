@@ -1,63 +1,63 @@
 # ByteMatch connection
 
 Project: [Syphon Filter Decompilation](https://bytematch.dev/zm2283145/Syphon-Filter-Decompilation).
-The repository owner registered it on ByteMatch. Repository metadata and the
-progress badge use the renamed GitHub fork.
+The owner registered it. CI publishes **SCUS_942.40_MAIN_report**, containing
+`report.json` and the optional `functional.json`. Only successful default-branch
+push runs become history, per the [official guide](https://bytematch.dev/docs/getting-started).
 
-ByteMatch reads objdiff progress reports from successful default-branch push
-workflows, in artifacts named `<VERSION>_report`. Its optional `functional.json`
-describes working non-matching C separately. See the official
-[setup guide](https://bytematch.dev/docs/getting-started) and
-[functional list format](https://bytematch.dev/docs/api#functional-list).
+## Coverage
 
-## Current state
+`SCUS_942.40_MAIN` covers the shared supplied retail executable's main core
+`.text`, from `0x8001457C` to `0x801028A4` exclusive: 975,656 bytes. Unknown
+code ranges remain in the denominator. Overlays, startup before this core,
+and data are outside the version's scope. This is not whole-game completion.
+Boundary evidence and hashes are in `config/ps1_matching.json`.
 
-The host test build and symbol comparison do not produce original PS1 matching
-objects. There is therefore no genuine objdiff report yet. The integration
-deliberately publishes no placeholder report, inferred completion percentage or
-symbol-transfer count. A live matching percentage awaits the PS1 matching build.
+The first matching batch is twelve routines, **648 exact bytes (0.0664%)**.
+No relocation masks, instruction substitutions, or fuzzy matches count as
+exact. Objdiff's matching total must equal independent comparisons of
+symbol-sized linked function bytes against original fingerprints.
 
-The workflow calls `tools/bytematch.py --ci`. It uploads `report.json` and the
-verified functional-C list as `SCUS_942.40_report` only when an actual report is
-present and passes validation. Missing reports produce an explicit workflow
-summary, not a fabricated zero-percent report. Once ingested, the badge reflects
-the report's matching measure. Finite behavior tests are not counted as matches.
+Unrecovered ranges have synthetic `__unrecovered_range_*` function symbols so
+objdiff includes every scoped code byte. Function and unit totals therefore
+count coverage ranges as well as real functions; they are **not a game function
+census**. Use `matched_code_percent` for progress. No data is in scope;
+objdiff's empty-data percentages do not represent data reconstruction.
+Units remain incomplete because this is a partial build. Reconstructed source
+paths point into `src/recovered/`; unknown ranges point at `src/xport/`.
 
-v1.0 and v1.1 share the supplied executable, so they use one code version,
-`SCUS_942.40`. Prototype code and overlay attribution require separate handling.
+## Regenerate and publish
 
-## When the matching build is ready
-
-1. Generate the original objdiff `report.json` locally from target and rebuilt
-   PS1 objects. Keep game inputs and original objects local and ignored.
-2. Give every unit a repository-relative `metadata.source_path`. Mark a unit
-   complete only when the matching build links it from source.
-3. Stage only the metadata:
-
-   ```sh
-   python tools/bytematch.py --stage-report path/to/objdiff/report.json
-   python tools/bytematch.py --ci
-   ```
-
-4. Commit the source and `config/progress/SCUS_942.40/` metadata, run source-only
-   checks, and push to main. CI prepares the artifact without game images or
-   object files. ByteMatch reads it on its next poll; its manage page can poll now.
-
-The staging tool records the report hash and a normalized source/config digest.
-CI rejects stale reports after code changes, missing provenance, external source
-paths and embedded binary/instruction payloads. This is a metadata guard, not a
-replacement for objdiff or proof that a supplied report was honestly generated.
-
-The generated functional list includes only the routines in the verified
-reconstruction manifest, and only names actually present in the report. It
-handles the project's `sf_` names, original map names and address-based aliases.
-
-An optional local preview requires no report:
+See [matching instructions](MATCHING.md) for prerequisites. After source edits:
 
 ```sh
-python tools/bytematch.py --functional-out local/build/functional.json
+python tools/matching.py
+python tools/matching.py --verify
+python tools/check_repo.py --staged
 ```
 
-Do not create upload tokens or GitHub App permissions just to prepare this
-configuration. Public GitHub Actions artifact ingestion is the initial route;
-the site's manage page explains any missing artifact access if ingestion fails.
+Commit authored source/tools/configuration and the three metadata files under
+`config/progress/SCUS_942.40_MAIN/`. Extracted game code, ELF objects, compiler
+downloads and local objdiff configuration stay ignored.
+
+The local build runs pinned **objdiff CLI** and stages its actual report.
+`build.json` records sizes/hashes and exact statuses; `provenance.json` binds
+the report hash to normalized source, headers, configuration and build tools.
+Changes invalidate the report until it is regenerated.
+
+CI independently recompiles/links with the same pinned tools and checks those
+fingerprints against the committed ledger and target hashes. It verifies full
+scoped coverage and exact totals before uploading metadata only. It never
+needs or fetches game inputs. This ROM-free check cannot independently recreate
+a new original target or validate newly researched boundaries; those require
+local game inputs and review of the scope manifest.
+
+ByteMatch's documented default polling interval is 15 minutes; its GitHub App
+can trigger immediate ingestion. The manage page can request a poll. Artifact
+success alone does not prove the site's latest ingestion: inspect its displayed
+commit and byte total. If access fails, the official guide explains artifact
+download authentication. This workflow requires no upload token.
+
+The functional list contains behavior-tested names present in the report.
+Already matched routines do not add extra progress. See the
+[functional list format](https://bytematch.dev/docs/api#functional-list).

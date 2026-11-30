@@ -19,6 +19,11 @@ typedef struct SfOffset4 {
     uint32_t word[4];
 } SfOffset4;
 
+/* SF_PS1_MATCHING uses aggregate assignments for 16-byte copies: this GCC
+ * expands them after scheduling, reproducing the retail delay slots. Host
+ * reconstructions use explicit snapshots instead so partial overlap remains
+ * defined there. Exact target bytes verify the PS1 path independently. */
+
 typedef struct SfDisplay {
     uint8_t unknown_00[8];
     uint8_t priority;
@@ -70,6 +75,7 @@ typedef struct SfFrameNode {
     SfAddress first_child;
 } SfFrameNode;
 
+#ifndef SF_PS1_MATCHING
 _Static_assert(offsetof(SfCamera, parent_frame) == 0x90, "camera parent offset");
 _Static_assert(offsetof(SfCamera, lead_offset) == 0x10c, "camera lead offset");
 _Static_assert(offsetof(SfCamera, watch_offset) == 0x198, "camera watch offset");
@@ -77,6 +83,7 @@ _Static_assert(offsetof(SfDisplay, region) == 0x0c, "display region offset");
 _Static_assert(offsetof(SfSprite, width) == 8, "sprite width offset");
 _Static_assert(offsetof(SfAnim, bounds) == 0x10, "animation bounds offset");
 _Static_assert(offsetof(SfFrameNode, first_child) == 0x28, "node child-list offset");
+#endif
 
 SF_API int32_t CameraGetDisplay(const SfCamera *camera, SfAddress *display);
 SF_API int32_t CameraSetDisplayRegion(const SfCamera *camera, SfAddress region);
