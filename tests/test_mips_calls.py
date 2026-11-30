@@ -65,3 +65,27 @@ def test_hook_rejects_unsupported_load_in_call_delay_slot():
     with pytest.raises(ValueError, match='pending load'):
         execute(code, entry, [], bytearray(16), base, stack_pointer=base,
                 hooks={target: lambda *args: 0})
+
+
+def test_gp_load_reads_sparse_global_and_preserves_load_delay():
+    base, entry, gp = 0x10000000, 0x80010000, 0x80100000
+    code = packed(immediate(0x23, 28, 2, 0x34), register(8, 31, 0, 0), 0)
+    value, _ = execute(code, entry, [], bytearray(16), base, global_pointer=gp,
+                       data_regions={gp+0x34: bytearray(struct.pack('<I', 42))})
+    assert value == 42
+
+
+def test_gp_store_updates_only_the_named_sparse_region():
+    base, entry, gp = 0x10000000, 0x80010000, 0x80100000
+    code = packed(immediate(9, 0, 2, 7), immediate(0x2b, 28, 2, 0x34), register(8, 31, 0, 0), 0)
+    global_word = bytearray(4)
+    value, memory = execute(code, entry, [], bytearray(16), base, global_pointer=gp,
+                            data_regions={gp+0x34: global_word})
+    assert value == 7 and global_word == struct.pack('<I', 7)
+    assert memory == bytes(16)
+
+
+def test_overlapping_data_regions_cannot_hide_memory_changes():
+    with pytest.raises(ValueError, match='overlapping data'):
+        execute(packed(0), 0x80010000, [], bytearray(16), 0x10000000,
+                data_regions={0x10000004: bytearray(8)})

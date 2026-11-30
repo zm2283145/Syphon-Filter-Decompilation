@@ -192,4 +192,24 @@ SF_API uint32_t CameraActivateAndDisplay(SfCamera *camera, uint8_t enabled);
  * Matching links the original address. Host checks use a labeled test stub. */
 int32_t CameraActivate(SfCamera *camera, uint8_t enabled);
 
+/* Original name from the prototype map; pointer type inferred from its uses. */
+extern SfCamera *gCamera;
+SF_API int32_t GameCameraDisplay(uint8_t enabled);
+
+/* View from the first observed control word, not an original declaration.
+ * The original global/type/field names are unavailable for this state block. */
+typedef struct SfGameCameraControl {
+    SfAddress activation_object;
+    uint8_t unknown_04[0x54];
+    int32_t mode_58;
+} SfGameCameraControl;
+#ifndef SF_PS1_MATCHING
+_Static_assert(offsetof(SfGameCameraControl, mode_58) == 0x58, "camera control mode offset");
+_Static_assert(sizeof(SfGameCameraControl) == 0x5c, "partial camera control size");
+#endif
+extern SfGameCameraControl sf_game_camera_control;
+SF_API int32_t GameCameraActivate(uint8_t enabled, SfAddress object);
+SF_API int32_t GameCameraActivateAndDisplay(uint8_t enabled, SfAddress object);
+int32_t GameCameraSetModeDefault(uint8_t enabled, SfAddress object, int8_t option);
+
 #endif

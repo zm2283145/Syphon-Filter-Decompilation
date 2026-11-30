@@ -7,16 +7,25 @@ import struct
 
 
 def execute(code, entry, arguments, memory, memory_base, max_steps=256,
-            code_regions=None, hooks=None, stack_pointer=0, call_trace=None, registers_out=None):
+            code_regions=None, hooks=None, stack_pointer=0, call_trace=None, registers_out=None,
+            data_regions=None, global_pointer=0):
     """Execute original instructions; hooks model explicitly unverified callees.
 
     Loaded callees execute their real bytes. A hook represents a whole ABI call,
     clobbers caller-saved registers and returns via ra. Loads in a hooked call's
     delay slot are rejected rather than approximated. Scratch stack memory is
     supplied by the caller and remains visible in the returned memory.
+    Disjoint data regions supply authored global state; gp is initialized from
+    the executable's recorded context. These buffers remain mutable in place.
     """
     if len(arguments) > 4:
         raise NotImplementedError('MIPS test argument setup supports up to four register arguments')
+    buffers = sorted([(memory_base, memory), *(data_regions or {}).items()])
+    previous_end = -1
+    for address, data in buffers:
+        if address < previous_end or address < 0 or address + len(data) > 0x100000000:
+            raise ValueError('Invalid or overlapping data regions')
+        previous_end = address + len(data)
     regions = dict(code_regions or {})
     if entry in regions and regions[entry] != code:
         raise ValueError('Conflicting entry code region')
@@ -31,23 +40,26 @@ def execute(code, entry, arguments, memory, memory_base, max_steps=256,
     if any(any(start <= target < start + len(data) for start, data in ranges) for target in hooks):
         raise ValueError('Hooks must not replace loaded original code')
     registers = [0] * 32
-    registers[4:4 + len(arguments)] = arguments
+    registers[4:4 + len(arguments)] = [value & 0xffffffff for value in arguments]
+    registers[28] = global_pointer & 0xffffffff
     registers[29] = stack_pointer
     sentinel = 0x7fff0000
     registers[31] = sentinel
     pc, pending_branch, pending_load, pending_call = entry, None, None, None
 
+    def storage(address, width):
+        for start, data in buffers:
+            if start <= address and address + width <= start + len(data):
+                return data, address - start
+        raise ValueError(f'MIPS test access outside mapped data: {address:08X}')
+
     def read(address, width):
-        offset = address - memory_base
-        if offset < 0 or offset + width > len(memory):
-            raise ValueError(f'MIPS test read outside sandbox: {address:08X}')
-        return int.from_bytes(memory[offset:offset + width], 'little')
+        data, offset = storage(address, width)
+        return int.from_bytes(data[offset:offset + width], 'little')
 
     def write(address, value, width):
-        offset = address - memory_base
-        if offset < 0 or offset + width > len(memory):
-            raise ValueError(f'MIPS test write outside sandbox: {address:08X}')
-        memory[offset:offset + width] = (value & ((1 << (width * 8)) - 1)).to_bytes(width, 'little')
+        data, offset = storage(address, width)
+        data[offset:offset + width] = (value & ((1 << (width * 8)) - 1)).to_bytes(width, 'little')
 
     for step in range(max_steps):
         if pc == sentinel:

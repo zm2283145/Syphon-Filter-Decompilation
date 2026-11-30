@@ -181,6 +181,37 @@
       "size": 92,
       "target_sha256": "e2c9ef0c40d30ba4b13e8df8a94227d4e58b843ad4104b9980af16d54d2688fb",
       "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "GameCameraDisplay",
+      "address": "0x80020180",
+      "size": 40,
+      "target_sha256": "f7a617d74e6d29a1496e6569aac82dc64daf9752376cf4d1d7bee0cbfcb3b7af",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "GameCameraActivate",
+      "address": "0x80020100",
+      "size": 128,
+      "target_sha256": "6dc4b8105cb0ba2331f2f0158be3074cd5d070aa4ef5547713a795d388d3e2dd",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "GameCameraActivateAndDisplay",
+      "address": "0x800201A8",
+      "size": 52,
+      "target_sha256": "ad1ca133bc806bd94d8a603092f02feea23256f8dcddc8eb48e4c5e7cb71e94b",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -191,6 +222,36 @@
       "size": 200,
       "identity_evidence": "relocation_unique_candidate",
       "status": "identified dependency; implementation not yet verified"
+    },
+    {
+      "name": "GameCameraSetModeDefault",
+      "address": "0x8001C9F0",
+      "prototype": "0x8001C53C",
+      "size": 148,
+      "identity_evidence": "relocation_unique_candidate",
+      "status": "identified dependency; implementation not yet verified"
+    }
+  ],
+  "global_pointer": "0x80115C68",
+  "prototype_global_pointer": "0x8010F600",
+  "global_symbols": [
+    {
+      "name": "gCamera",
+      "address": "0x80115D84",
+      "prototype": "0x8010F710",
+      "size": 4,
+      "identity_evidence": "multi_function_reference_candidate",
+      "independent_span_votes": 7,
+      "inferred_type": "pointer to camera"
+    },
+    {
+      "name": "sf_game_camera_control",
+      "original_name": null,
+      "address": "0x80119194",
+      "prototype": "0x80113B2C",
+      "size": 92,
+      "identity_evidence": "partial authored view from paired activation-field references; original global name and full layout unavailable",
+      "inferred_type": "partial camera-control view; mode field at offset 0x58"
     }
   ]
 }

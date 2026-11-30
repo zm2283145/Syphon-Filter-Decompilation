@@ -23,12 +23,8 @@ uint32 sub_800CA718(void)
 
 // FUNCTION_MARKER 0x800201A8u 0x800201a8
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sf_GameCameraActivateAndDisplay(sint8 a1, sint32 a2)
-{
-    FUNCTION_MARKER(0x800201A8u, "SCUS_942.40");
-    sf_GameCameraActivate(a1, a2);
-    return sf_GameCameraDisplay(a1);
-}
+/* sf_GameCameraActivateAndDisplay verified in recovered/camera.c. */
+
 
 /* Geometry operation preserves canonical SDK state */
 extern void sf_draft_geometry_80077B48_stage1(sint32 input1, sint32 input2, sint32 *output3);
@@ -193,15 +189,8 @@ uint32 sub_800C6264(void)
     return sf_draft_guest_address(result);
 }
 
-// FUNCTION_MARKER 0x80020180u 0x80020180
-/* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sf_GameCameraDisplay(sint8 a1)
-{
-    FUNCTION_MARKER(0x80020180u, "SCUS_942.40");
-    int v1 = SF_DRAFT_GP;
+/* sf_GameCameraDisplay verified in recovered/camera.c. */
 
-    return sf_CameraDisplay(sf_draft_guest_address(SF_DRAFT_PTR(int, r_u32((v1 + 284)))), a1);
-}
 
 // FUNCTION_MARKER 0x8002462Cu 0x8002462c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */

@@ -14,6 +14,7 @@ import sys
 
 from bootstrap_matching import ROOT, bootstrap, linux_run
 from bytematch import source_digest, validate_report
+from compare_builds import exe_info
 from elf32 import function_bytes, read_elf, write_text_elf
 from organize_xport import functions
 
@@ -106,6 +107,19 @@ def linker_script(config, address):
     # Never provide the function being linked: GNU ld may otherwise turn its
     # entry symbol into SHN_ABS instead of retaining its .text ownership.
     assignments = '\n'.join(f'PROVIDE({name} = 0x{target:08X});' for name, target in sorted(bindings.items()) if target != address)
+    for symbol in config.get('global_symbols', []):
+        name, target, size = symbol['name'], int(symbol['address'], 16), symbol['size']
+        if not re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]*', name) or name == '_gp' or name in bindings:
+            raise ValueError('Conflicting or invalid original global binding')
+        if target % 4 or size <= 0 or not 0x80000000 <= target < target + size <= 0x80200000:
+            raise ValueError('Original global binding lies outside PS1 RAM')
+        bindings[name] = target
+        assignments += f'\nPROVIDE({name} = 0x{target:08X});'
+    if config.get('global_pointer'):
+        gp = int(config['global_pointer'], 16)
+        if gp % 4 or not 0x80000000 <= gp < 0x80200000:
+            raise ValueError('Invalid original global pointer')
+        assignments += f'\n_gp = 0x{gp:08X};'
     return assignments + f'\nSECTIONS {{ .text 0x{address:08X} : SUBALIGN(4) {{ *(.text) }} /DISCARD/ : {{ *(.reginfo) *(.MIPS.abiflags) *(.pdr) *(.comment) *(.gnu.attributes) }} }}\n'
 
 
@@ -120,6 +134,9 @@ def compile_slots(config):
         compiler = fn.get('compiler', config['compiler'])
         if compiler not in compilers:
             raise ValueError('Matching compiler must identify a pinned toolchain')
+        assembler_flags = fn.get('assembler_flags', [])
+        if any(flag not in {'-G0', '-G8', '--dont-force-G0'} for flag in assembler_flags):
+            raise ValueError('Unsupported matching assembler flag')
         source_path, body = bodies[name]
         directory = BUILD / name
         directory.mkdir(parents=True, exist_ok=True)
@@ -128,7 +145,7 @@ def compile_slots(config):
         subprocess.run(['cpp', '-P', '-DSF_PS1_MATCHING', '-nostdinc', '-Itools/ps1_compat', '-Iinclude', relative(source), '-o', relative(pp)], cwd=ROOT, check=True)
         subprocess.run(['local/toolchain/' + compiler + '/cc1', *config['compiler_flags'], relative(pp), '-o', relative(asm)], cwd=ROOT, check=True)
         with asm.open('rb') as input_file:
-            subprocess.run(['python3', 'local/toolchain/maspsx/maspsx.py', '--aspsx-version=' + config['assembler_version'], '--run-assembler', '-o', relative(obj)], cwd=ROOT, stdin=input_file, check=True)
+            subprocess.run(['python3', 'local/toolchain/maspsx/maspsx.py', '--aspsx-version=' + config['assembler_version'], '--run-assembler', *assembler_flags, '-o', relative(obj)], cwd=ROOT, stdin=input_file, check=True)
         # SUBALIGN is essential: original function starts need only 4-byte alignment.
         script.write_text(linker_script(config, address))
         subprocess.run(['mipsel-linux-gnu-ld', '-T', relative(script), '-e', name, '-o', relative(elf), relative(obj)], cwd=ROOT, check=True)
@@ -140,7 +157,7 @@ def compile_slots(config):
             raise ValueError(f'{name}: empty compiled function')
         compiled_sha = sha(code)
         exact = len(code) == fn['size'] and compiled_sha == fn['target_sha256']
-        rows.append(dict(name=name, source_path=source_path, compiler=compiler, address=fn['address'], target_size=fn['size'], compiled_size=len(code), compiled_sha256=compiled_sha, exact=exact))
+        rows.append(dict(name=name, source_path=source_path, compiler=compiler, assembler_flags=assembler_flags, address=fn['address'], target_size=fn['size'], compiled_size=len(code), compiled_sha256=compiled_sha, exact=exact))
         # Objdiff sees the full function symbol, without alignment padding.
         write_text_elf(directory / 'base.elf', code, address, name)
         print(f'{name}: {len(code)} bytes, {"EXACT" if exact else "nonmatching"}', flush=True)
@@ -176,6 +193,8 @@ def generate(config, ledger, objdiff, executable):
     image = executable.read_bytes()
     if sha(image) != config['original_executable_sha256'] or image[:8] != b'PS-X EXE':
         raise ValueError('Supply the hash-checked retail PS-X executable')
+    if config.get('global_pointer') and exe_info(executable)['gp'] != int(config['global_pointer'], 16):
+        raise ValueError('Matching global pointer differs from executable startup')
     load = int.from_bytes(image[0x18:0x1c], 'little')
     def extract(address, size):
         offset = 0x800 + address - load

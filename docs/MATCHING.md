@@ -20,7 +20,7 @@ sudo apt-get install cpp binutils-mipsel-linux-gnu
 
 - [old-gcc](https://github.com/decompals/old-gcc) release 0.17,
   `gcc-2.7.2-cdk` (Cygnus 2.7.2 / SN32.3.7.0004) by default, plus the pinned
-  `gcc-2.7.2-psx` variant for CameraActivateAndDisplay.
+  `gcc-2.7.2-psx` variant for CameraActivateAndDisplay and GameCameraActivate.
 - [maspsx](https://github.com/mkst/maspsx) at the pinned commit, modeling
   ASPSX 2.77 through GNU MIPS binutils.
 - [objdiff CLI](https://github.com/encounter/objdiff) 3.8.3.
@@ -53,7 +53,9 @@ Named reconstructed functions and explicitly identified external functions
 receive their original addresses through validated linker bindings. The current
 function retains its real `.text` symbol rather than becoming an absolute
 symbol. No external implementation is counted as recovered merely because its
-address has been identified. Each build-ledger row records its pinned compiler.
+address has been identified. Each build-ledger row records its pinned compiler
+and assembler flags. Validated globals receive address bindings as well; the
+retail `_gp` value is checked against executable startup code.
 
 Objects, assembly, linker scripts, linked functions and local target objects
 are under `local/build/ps1/`. The generated, ignored root `objdiff.json` can be
@@ -167,6 +169,47 @@ DLL replacement while it is in use. Details are in `config/reconstruction_batch5
 These names come from the prototype map. Structure/type/variable names in our
 C are reconstructed descriptions, not claimed original source identifiers.
 
+## Global camera callers
+
+Three game-camera routines add **220 exact bytes**, bringing the total to
+1,556 bytes across 28 exact routines:
+
+| Routine | Retail address | Exact bytes |
+| --- | --- | ---: |
+| GameCameraActivate | 0x80020100 | 128 |
+| GameCameraDisplay | 0x80020180 | 40 |
+| GameCameraActivateAndDisplay | 0x800201A8 | 52 |
+
+`gCamera` retains its prototype symbol name; its retail address is corroborated
+by references in seven independent transferred function spans. The second
+global, `sf_game_camera_control`, is an authored 92-byte partial view covering
+an activation-object word and the observed mode field at offset 0x58. Its
+original name, type, object boundaries and full layout remain unknown. Padding
+names and field descriptions do not claim original source declarations.
+
+These routines use the startup global pointer with assembler options
+`-G8 --dont-force-G0`. This allows the assembler to emit the original GP-relative
+reference for the four-byte `gCamera` external while the larger partial control
+view uses absolute references. GameCameraActivate needs the pinned PSX compiler
+variant; the other two use CDK. Address bindings and compiler selection alone
+are not progress: each function's complete linked bytes must match its target.
+
+GameCameraActivate returns the activation result as a full word. When enabling,
+it records a supplied object or checks that a previously recorded object exists,
+and requests the default mode when the observed mode field is -1.
+GameCameraActivateAndDisplay always calls display after activation, even when
+activation fails. This differs from the lower-level CameraActivateAndDisplay,
+which masks the result to a byte and displays only when that byte equals 1.
+
+Original caller and available callee instructions execute in the tests, with
+sparse global memory and the prototype or retail startup GP. CameraActivate
+and GameCameraSetModeDefault remain explicit unverified test stubs. Cases cover
+pointer replacement by callees, cached-object state, mode changes, byte arguments,
+full-word results and unconditional display calls. Native C, guest adapters and
+dispatch are compared across all three supplied builds. The cumulative suite
+contains 20,736 original-code behavior comparisons and 295 passing tests.
+See `config/reconstruction_batch6.json` for evidence and limitations.
+
 ## Verify without game inputs
 
 ```sh
@@ -180,8 +223,8 @@ route before producing the [ByteMatch artifact](BYTEMATCH.md).
 
 New routines need reviewed original spans and target fingerprints in
 `config/ps1_matching.json`, authored C under `src/recovered/`, and local report
-regeneration. Additional external references and globals will require extending
-the linker configuration as matching moves beyond these leaf functions.
+regeneration. Additional external references and globals need independently
+reviewed bindings in the linker configuration.
 
 After new entry research, regenerate the provisional inventory before the
 matching report:

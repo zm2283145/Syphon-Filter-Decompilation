@@ -1,4 +1,33 @@
 #include "game_draft.h"
+#include "symbol_addresses.h"
+#include "recovered_addresses.h"
+
+sint32 sf_GameCameraActivate(uint8 enabled, sint32 object)
+{
+    FUNCTION_MARKER(0x80020100u, "SCUS_942.40");
+    if (enabled != 0u) {
+        if (object != 0)
+            *SF_DRAFT_PTR(uint32, SF_RECOVERED_CAMERA_CONTROL_ADDR) = (uint32)object;
+        else if (*SF_DRAFT_PTR(uint32, SF_RECOVERED_CAMERA_CONTROL_ADDR) == 0u)
+            return 0;
+        if (*SF_DRAFT_PTR(sint32, SF_RECOVERED_CAMERA_CONTROL_ADDR + 0x58u) == -1)
+            sf_GameCameraSetModeDefault(1, object, 1);
+    }
+    return sf_CameraActivate((sint32)*SF_DRAFT_PTR(uint32, SF_ADDR_gCamera), enabled);
+}
+
+sint32 sf_GameCameraActivateAndDisplay(sint8 enabled, sint32 object)
+{
+    FUNCTION_MARKER(0x800201A8u, "SCUS_942.40");
+    sf_GameCameraActivate((uint8)enabled, object);
+    return sf_GameCameraDisplay(enabled);
+}
+
+sint32 sf_GameCameraDisplay(sint8 enabled)
+{
+    FUNCTION_MARKER(0x80020180u, "SCUS_942.40");
+    return sf_CameraDisplay(*SF_DRAFT_PTR(uint32, SF_ADDR_gCamera), (uint8)enabled);
+}
 
 uint32 sf_CameraActivateAndDisplay(uint32 camera, uint8 enabled)
 {

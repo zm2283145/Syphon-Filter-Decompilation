@@ -1462,28 +1462,8 @@ uint32 sub_800DE504(void)
     return 0x80122A88u;
 }
 
-sint32 sf_GameCameraActivate(uint8 a1, sint32 a2)
-{
-    FUNCTION_MARKER(0x80020100u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    int result;
-    if (a1)
-    {
-        if (a2)
-        {
-            (*SF_DRAFT_PTR(uint32, 0x80119194u)) = a2;
-        }
-        else
-        {
-            result = (*SF_DRAFT_PTR(uint32, 0x80119194u));
-            if (!(*SF_DRAFT_PTR(uint32, 0x80119194u)))
-                return result;
-        }
-        if ((*SF_DRAFT_PTR(uint32, 0x801191ECu)) == -1)
-            sf_GameCameraSetModeDefault(1u, a2, 1);
-    }
-    return sf_CameraActivate(*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 284)), a1);
-}
+/* sf_GameCameraActivate verified in recovered/camera.c. */
+
 
 sint32 sf_StringTakeObjectMsg(sint32 a1, sint32 a2, sint32 a3)
 {

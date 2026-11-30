@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 0.14238626,
+    "fuzzy_match_percent": 0.16493519,
     "total_code": "975656",
-    "matched_code": "1336",
-    "matched_code_percent": 0.1369335,
+    "matched_code": "1556",
+    "matched_code_percent": 0.15948243,
     "matched_data_percent": 100.0,
     "total_functions": 1956,
-    "matched_functions": 25,
-    "matched_functions_percent": 1.2781186,
+    "matched_functions": 28,
+    "matched_functions_percent": 1.4314928,
     "complete_data_percent": 100.0,
-    "total_units": 44
+    "total_units": 48
   },
   "units": [
     {
@@ -795,16 +795,16 @@
     {
       "name": "core/__unrecovered_range_80018994",
       "measures": {
-        "total_code": "32528",
+        "total_code": "30572",
         "matched_data_percent": 100.0,
-        "total_functions": 87,
+        "total_functions": 74,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "32528",
+          "size": "30572",
           "metadata": {}
         }
       ],
@@ -1252,84 +1252,197 @@
           "size": "1084",
           "metadata": {},
           "address": "29488"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport"
+      }
+    },
+    {
+      "name": "core/GameCameraActivate",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "128",
+        "matched_code": "128",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "128",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "GameCameraActivate",
           "size": "128",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "30572"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/camera_calls.c"
+      }
+    },
+    {
+      "name": "core/GameCameraDisplay",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "40",
+        "matched_code": "40",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "40",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "GameCameraDisplay",
           "size": "40",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "30700"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/camera_calls.c"
+      }
+    },
+    {
+      "name": "core/GameCameraActivateAndDisplay",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "52",
+        "matched_code": "52",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "52",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "GameCameraActivateAndDisplay",
           "size": "52",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "30740"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/camera_calls.c"
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_800201DC",
+      "measures": {
+        "total_code": "1736",
+        "matched_data_percent": 100.0,
+        "total_functions": 10,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1736",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_800201DC",
           "size": "20",
           "metadata": {},
-          "address": "30792"
+          "address": "0"
         },
         {
           "name": "GameCameraRequestCutToBehind",
           "size": "32",
           "metadata": {},
-          "address": "30812"
+          "address": "20"
         },
         {
           "name": "sub_80020210",
           "size": "20",
           "metadata": {},
-          "address": "30844"
+          "address": "52"
         },
         {
           "name": "sub_80020224",
           "size": "52",
           "metadata": {},
-          "address": "30864"
+          "address": "72"
         },
         {
           "name": "sub_80020258",
           "size": "700",
           "metadata": {},
-          "address": "30916"
+          "address": "124"
         },
         {
           "name": "sub_80020514",
           "size": "100",
           "metadata": {},
-          "address": "31616"
+          "address": "824"
         },
         {
           "name": "sub_80020578",
           "size": "180",
           "metadata": {},
-          "address": "31716"
+          "address": "924"
         },
         {
           "name": "sub_8002062C",
           "size": "232",
           "metadata": {},
-          "address": "31896"
+          "address": "1104"
         },
         {
           "name": "sub_80020714",
           "size": "16",
           "metadata": {},
-          "address": "32128"
+          "address": "1336"
         },
         {
           "name": "GameCameraShakeStart",
           "size": "384",
           "metadata": {},
-          "address": "32144"
+          "address": "1352"
         }
       ],
       "metadata": {

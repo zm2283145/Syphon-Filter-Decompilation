@@ -3,6 +3,69 @@
 #include "game_draft.h"
 #include "sf/recovered.h"
 
+/* Host storage for a named PS1 global. Guest memory is initialized separately. */
+SfCamera *gCamera;
+SfGameCameraControl sf_game_camera_control;
+
+static uint32 default_mode_replace;
+static uint32 default_mode_camera;
+static sint32 default_mode_value;
+static uint32 default_mode_calls;
+static uint32 default_mode_arguments[3];
+
+uint32 sf_test_get_camera(void) { return (uint32)(uintptr_t)gCamera; }
+uintptr_t sf_test_camera_control_address(void) { return (uintptr_t)&sf_game_camera_control; }
+
+void sf_test_configure_default_mode(uint32 replace, uint32 camera, sint32 mode)
+{
+    default_mode_replace = replace;
+    default_mode_camera = camera;
+    default_mode_value = mode;
+    default_mode_calls = 0;
+    default_mode_arguments[0] = 0;
+    default_mode_arguments[1] = 0;
+    default_mode_arguments[2] = 0;
+}
+
+uint32 sf_test_default_mode_calls(void) { return default_mode_calls; }
+uint32 sf_test_default_mode_argument(uint32 index)
+{
+    return index < 3u ? default_mode_arguments[index] : 0u;
+}
+
+static void record_default_mode(uint8 enabled, uint32 object, sint8 option)
+{
+    ++default_mode_calls;
+    default_mode_arguments[0] = enabled;
+    default_mode_arguments[1] = object;
+    default_mode_arguments[2] = (uint8)option;
+}
+
+int32_t GameCameraSetModeDefault(uint8_t enabled, SfAddress object, int8_t option)
+{
+    record_default_mode(enabled, object, option);
+    if (default_mode_replace != 0u) {
+        gCamera = (SfCamera *)(uintptr_t)default_mode_camera;
+        sf_game_camera_control.mode_58 = default_mode_value;
+    }
+    return 0x13579bdf;
+}
+
+sint32 sf_GameCameraSetModeDefault(uint8 enabled, sint32 object, sint8 option)
+{
+    record_default_mode(enabled, (uint32)object, option);
+    if (default_mode_replace != 0u) {
+        *SF_DRAFT_PTR(uint32, SF_ADDR_gCamera) = default_mode_camera;
+        *SF_DRAFT_PTR(sint32, SF_RECOVERED_CAMERA_CONTROL_ADDR + 0x58u) = default_mode_value;
+    }
+    return 0x13579bdf;
+}
+
+void sf_test_set_camera(uint32 camera)
+{
+    gCamera = (SfCamera *)(uintptr_t)camera;
+}
+
 static uint32 activation_result;
 static uint32 replace_display;
 static uint32 replacement_display;

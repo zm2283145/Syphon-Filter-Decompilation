@@ -1,0 +1,64 @@
+{
+  "status": "Three exact linked C routines; original caller and available callee instructions behavior-checked with two explicitly stubbed dependencies.",
+  "variable_names": "Authored descriptions; original local and parameter names are unavailable.",
+  "source_attribution": "Original translation-unit ownership unresolved; guest implementations remain in src/xport/recovered/camera.c.",
+  "native_source": "src/recovered/camera_calls.c",
+  "functions": [
+    {
+      "name": "GameCameraActivate",
+      "prototype": "0x8001FDB0",
+      "retail": "0x80020100",
+      "size": 128,
+      "compiler": "gcc-2.7.2-psx",
+      "behavior": "With a nonzero low enable byte, records a supplied object or returns zero if no cached object exists; requests default mode when mode_58 is -1. Calls CameraActivate using the current gCamera and returns its full result word."
+    },
+    {
+      "name": "GameCameraDisplay",
+      "prototype": "0x8001FE30",
+      "retail": "0x80020180",
+      "size": 40,
+      "compiler": "gcc-2.7.2-cdk",
+      "behavior": "Calls CameraDisplay using gCamera and the low enable byte, returning its result."
+    },
+    {
+      "name": "GameCameraActivateAndDisplay",
+      "prototype": "0x8001FE58",
+      "retail": "0x800201A8",
+      "size": 52,
+      "compiler": "gcc-2.7.2-cdk",
+      "behavior": "Calls GameCameraActivate, then unconditionally calls and returns GameCameraDisplay, regardless of the activation result."
+    }
+  ],
+  "assembler_flags": ["-G8", "--dont-force-G0"],
+  "global_pointer": {"prototype": "0x8010F600", "retail": "0x80115C68", "evidence": "Executable startup sequences in hash-checked local inputs."},
+  "globals": [
+    {
+      "name": "gCamera",
+      "prototype": "0x8010F710",
+      "retail": "0x80115D84",
+      "size": 4,
+      "evidence": "Original prototype symbol name; seven independent transferred code spans corroborate the retail address.",
+      "inferred_type": "Camera pointer; original declaration unavailable."
+    },
+    {
+      "name": "sf_game_camera_control",
+      "original_name": null,
+      "prototype": "0x80113B2C",
+      "retail": "0x80119194",
+      "size": 92,
+      "evidence": "Paired references in original activation code; authored partial view beginning at the first observed word and extending through mode field at 0x58.",
+      "limitations": "Original global name, type, complete layout and object boundaries are unavailable. This view is not an asserted original structure declaration."
+    }
+  ],
+  "unverified_dependencies": ["CameraActivate", "GameCameraSetModeDefault"],
+  "verification": {
+    "builds": ["prototype-1998-11-11", "retail-1.0", "retail-1.1"],
+    "paths": ["native_layout", "xport_bridge", "xport_dispatch"],
+    "cases_per_function_build_path": 128,
+    "added_behavior_comparisons": 3456,
+    "cumulative_behavior_comparisons": 20736,
+    "checks": ["low-byte arguments", "full-word activation results", "unconditional display sequence", "global reload after callee mutation", "cached object and mode state", "object memory", "entire partial control view including padding", "saved registers", "stack pointer", "global pointer"],
+    "stubs": "Host and MIPS helpers model the same configured responses and mutations for unverified dependencies. Helpers are test-only, excluded from production and PS1 code, and never counted as decompiled functions.",
+    "memory": "Authored randomized state in isolated sparse regions; guest tests reserve host PS1-address memory without replacing existing mappings. Dedicated MIPS scratch stack is excluded from host-object equality. No original RAM image or code fixture is committed."
+  }
+}

@@ -2,6 +2,8 @@
 #define SF_TEST_GAME_DRAFT_H
 #include <stdint.h>
 #include <stddef.h>
+#include "../../src/xport/symbol_addresses.h"
+#include "../../src/xport/recovered_addresses.h"
 typedef uint8_t uint8;
 typedef uint16_t uint16;
 typedef uint32_t uint32;
@@ -46,4 +48,14 @@ SF_TEST_EXPORT void sf_test_configure_activation(uint32 result, uint32 replace_d
 SF_TEST_EXPORT uint32 sf_test_activation_calls(void);
 SF_TEST_EXPORT uint32 sf_test_activation_camera(void);
 SF_TEST_EXPORT uint32 sf_test_activation_mode(void);
+SF_TEST_EXPORT sint32 sf_GameCameraDisplay(sint8 enabled);
+SF_TEST_EXPORT void sf_test_set_camera(uint32 camera);
+SF_TEST_EXPORT uint32 sf_test_get_camera(void);
+SF_TEST_EXPORT uintptr_t sf_test_camera_control_address(void);
+SF_TEST_EXPORT void sf_test_configure_default_mode(uint32 replace, uint32 camera, sint32 mode);
+SF_TEST_EXPORT uint32 sf_test_default_mode_calls(void);
+SF_TEST_EXPORT uint32 sf_test_default_mode_argument(uint32 index);
+SF_TEST_EXPORT sint32 sf_GameCameraActivate(uint8 enabled, sint32 object);
+SF_TEST_EXPORT sint32 sf_GameCameraActivateAndDisplay(sint8 enabled, sint32 object);
+sint32 sf_GameCameraSetModeDefault(uint8 enabled, sint32 object, sint8 option);
 #endif

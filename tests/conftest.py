@@ -44,3 +44,43 @@ def sandbox():
             pytest.skip('Host requires a low-address mmap implementation for PS1 pointer tests')
         yield address, size
         assert api.munmap(address, size) == 0
+
+
+@pytest.fixture(scope='session')
+def psx_globals():
+    """Own a fresh, non-replacing host mapping for guest-addressed test globals.
+
+    This contains authored test state only, never original game RAM/data.
+    Native C globals use normal host storage; guest adapters use this mapping.
+    """
+    if not any((ROOT / 'analysis' / name / 'extracted/SCUS_942.40').exists()
+               for name in ['prototype-1998-11-11', 'retail-1.0', 'retail-1.1']):
+        pytest.skip('Local original inputs not supplied for global-memory comparisons')
+    base, size = 0x80000000, 0x200000
+    if os.name == 'nt':
+        api = ctypes.WinDLL('kernel32', use_last_error=True)
+        api.VirtualAlloc.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_ulong, ctypes.c_ulong]
+        api.VirtualAlloc.restype = ctypes.c_void_p
+        api.VirtualFree.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_ulong]
+        api.VirtualFree.restype = ctypes.c_int
+        address = api.VirtualAlloc(base, size, 0x3000, 4)
+        if address != base:
+            pytest.fail('Could not reserve fresh guest test RAM without replacing another mapping')
+        yield base, size
+        assert api.VirtualFree(address, 0, 0x8000)
+    elif sys.platform.startswith('linux'):
+        import mmap
+        api = ctypes.CDLL(None)
+        api.mmap.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_long]
+        api.mmap.restype = ctypes.c_void_p
+        api.munmap.argtypes = [ctypes.c_void_p, ctypes.c_size_t]
+        api.munmap.restype = ctypes.c_int
+        address = api.mmap(base, size, 3, mmap.MAP_PRIVATE | mmap.MAP_ANONYMOUS | 0x100000, -1, 0)
+        if address != base:
+            if address and address != ctypes.c_void_p(-1).value:
+                api.munmap(address, size)
+            pytest.fail('MAP_FIXED_NOREPLACE could not reserve fresh guest test RAM')
+        yield base, size
+        assert api.munmap(address, size) == 0
+    else:
+        pytest.skip('Guest-addressed globals currently require Windows or Linux')

@@ -38,6 +38,22 @@ def test_linker_rejects_conflicting_callees_and_keeps_own_entry_section():
         linker_script(config, 0x80010100)
 
 
+def test_global_bindings_cannot_replace_functions_or_leave_ps1_ram():
+    config = dict(text_start='0x80010000', text_end_exclusive='0x80020000',
+                  functions=[dict(name='Caller', address='0x80010100')], global_pointer='0x80100000',
+                  global_symbols=[dict(name='gFixture', address='0x80100034', size=4)])
+    script = linker_script(config, 0x80010100)
+    assert 'PROVIDE(gFixture = 0x80100034)' in script
+    assert '_gp = 0x80100000' in script
+    config['global_symbols'][0]['name'] = 'Caller'
+    with pytest.raises(ValueError, match='Conflicting'):
+        linker_script(config, 0x80010100)
+    config['global_symbols'][0]['name'] = 'gFixture'
+    config['global_symbols'][0]['address'] = '0x80200000'
+    with pytest.raises(ValueError, match='outside PS1 RAM'):
+        linker_script(config, 0x80010100)
+
+
 def test_absolute_function_symbol_cannot_be_treated_as_rebuilt_code(tmp_path):
     import struct
     path = tmp_path / 'absolute.elf'
