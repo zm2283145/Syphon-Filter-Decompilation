@@ -11,12 +11,14 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import time
 
 from bootstrap_matching import ROOT, bootstrap, linux_run
 from bytematch import source_digest, validate_report
 from compare_builds import exe_info
 from elf32 import function_bytes, read_elf, write_text_elf
 from organize_xport import functions
+from matching_cache import cache_key, remember, reusable, tool_fingerprints
 
 BUILD = ROOT / 'local/build/ps1'
 
@@ -156,32 +158,53 @@ def rodata_status(function, sections):
                 compiled_sha256=fingerprint, exact=exact)
 
 
-def compile_slots(config):
+def compiler_flags_for(config, function):
+    extra = function.get('compiler_extra_flags', [])
+    if (not isinstance(extra, list) or any(not isinstance(flag, str) or flag not in {'-mmips-as'} for flag in extra)
+            or len(extra) != len(set(extra))):
+        raise ValueError('Unsupported matching compiler flag')
+    return [*config['compiler_flags'], *extra]
+
+
+def compile_slots(config, use_cache=True):
     """Linux worker: compile the tracked body verbatim with shared type headers."""
     bodies = source_bodies()
     toolchain = json.loads((ROOT / 'config/matching_toolchain.json').read_text())
     compilers = {c['version'] for c in [toolchain['gcc'], *toolchain.get('additional_compilers', [])]}
-    rows = []
+    requested = {fn.get('compiler', config['compiler']) for fn in config['functions']}
+    if requested - compilers:
+        raise ValueError('Matching compiler must identify a pinned toolchain')
+    tools = tool_fingerprints(ROOT, requested)
+    rows, rebuilt, reused = [], 0, 0
+    started = time.perf_counter()
     for fn in config['functions']:
         name, address = fn['name'], int(fn['address'], 16)
         compiler = fn.get('compiler', config['compiler'])
         if compiler not in compilers:
             raise ValueError('Matching compiler must identify a pinned toolchain')
         assembler_flags = fn.get('assembler_flags', [])
-        if any(flag not in {'-G0', '-G8', '--dont-force-G0'} for flag in assembler_flags):
+        if (not isinstance(assembler_flags, list) or any(not isinstance(flag, str) or flag not in {'-G0', '-G8', '--dont-force-G0', '--expand-div'} for flag in assembler_flags)):
             raise ValueError('Unsupported matching assembler flag')
+        compiler_flags = compiler_flags_for(config, fn)
         source_path, body = bodies[name]
         directory = BUILD / name
         directory.mkdir(parents=True, exist_ok=True)
         source, pp, asm, obj, elf, script = [directory / ('function.' + suffix) for suffix in ['c', 'i', 's', 'o', 'elf', 'ld']]
         source.write_text('#include "sf/recovered.h"\n' + body + '\n')
         subprocess.run(['cpp', '-P', '-DSF_PS1_MATCHING', '-nostdinc', '-Itools/ps1_compat', '-Iinclude', relative(source), '-o', relative(pp)], cwd=ROOT, check=True)
-        subprocess.run(['local/toolchain/' + compiler + '/cc1', *config['compiler_flags'], relative(pp), '-o', relative(asm)], cwd=ROOT, check=True)
-        with asm.open('rb') as input_file:
-            subprocess.run(['python3', 'local/toolchain/maspsx/maspsx.py', '--aspsx-version=' + config['assembler_version'], '--run-assembler', *assembler_flags, '-o', relative(obj)], cwd=ROOT, stdin=input_file, check=True)
         # SUBALIGN is essential: original function starts need only 4-byte alignment.
-        script.write_text(linker_script(config, address))
-        subprocess.run(['mipsel-linux-gnu-ld', '-T', relative(script), '-e', name, '-o', relative(elf), relative(obj)], cwd=ROOT, check=True)
+        script.write_text(linker_script(config, address), newline='\n')
+        key = cache_key(name, pp.read_bytes(), script.read_text(), compiler, compiler_flags,
+                        config['assembler_version'], assembler_flags, tools)
+        hit = use_cache and reusable(directory, key)
+        if not hit:
+            subprocess.run(['local/toolchain/' + compiler + '/cc1', *compiler_flags, relative(pp), '-o', relative(asm)], cwd=ROOT, check=True)
+            with asm.open('rb') as input_file:
+                subprocess.run(['python3', 'local/toolchain/maspsx/maspsx.py', '--aspsx-version=' + config['assembler_version'], '--run-assembler', *assembler_flags, '-o', relative(obj)], cwd=ROOT, stdin=input_file, check=True)
+            subprocess.run(['mipsel-linux-gnu-ld', '-T', relative(script), '-e', name, '-o', relative(elf), relative(obj)], cwd=ROOT, check=True)
+            rebuilt += 1
+        else:
+            reused += 1
         linked = read_elf(elf)
         symbols = [s for s in linked['symbols'] if s['name'] == name and s['type'] == 2]
         if len(symbols) != 1 or symbols[0]['value'] != address:
@@ -194,15 +217,18 @@ def compile_slots(config):
         rodata = rodata_status(fn, linked['sections'])
         if exact and rodata and not rodata['exact']:
             raise ValueError(f'{name}: code matches but compiler-generated read-only data differs')
-        row = dict(name=name, source_path=source_path, compiler=compiler, assembler_flags=assembler_flags, address=fn['address'], target_size=fn['size'], compiled_size=len(code), compiled_sha256=compiled_sha, exact=exact)
+        if not hit:
+            remember(directory, key)
+        row = dict(name=name, source_path=source_path, compiler=compiler, compiler_extra_flags=fn.get('compiler_extra_flags', []), assembler_flags=assembler_flags, address=fn['address'], target_size=fn['size'], compiled_size=len(code), compiled_sha256=compiled_sha, exact=exact)
         if rodata:
             row['rodata'] = rodata
         rows.append(row)
         # Objdiff sees the full function symbol, without alignment padding.
         write_text_elf(directory / 'base.elf', code, address, name)
-        print(f'{name}: {len(code)} bytes, {"EXACT" if exact else "nonmatching"}', flush=True)
+        print(f'{name}: {len(code)} bytes, {"EXACT" if exact else "nonmatching"}{" (cached)" if hit else ""}', flush=True)
     ledger = dict(version=config['version'], source_digest=source_digest(), functions=rows)
     write_json(BUILD / 'build.json', ledger)
+    print(f'PS1 build: {rebuilt} rebuilt, {reused} cached, {time.perf_counter()-started:.2f}s.', flush=True)
     return ledger
 
 
@@ -292,14 +318,18 @@ def main():
     parser.add_argument('--exe', type=Path, default=ROOT / 'analysis/retail-1.0/extracted/SCUS_942.40')
     parser.add_argument('--verify', action='store_true', help='Rebuild C and verify committed fingerprints/report without game inputs')
     parser.add_argument('--compile-only', action='store_true', help=argparse.SUPPRESS)
+    parser.add_argument('--no-cache', action='store_true', help='Force a fresh compile; verification always uses this mode')
     args = parser.parse_args()
     config = json.loads((ROOT / 'config/ps1_matching.json').read_text())
     coverage(config)
     if args.compile_only:
-        compile_slots(config)
+        compile_slots(config, use_cache=not (args.no_cache or args.verify))
         return
     objdiff = bootstrap()
-    linux_run(['python3', 'tools/matching.py', '--compile-only'])
+    worker = ['python3', 'tools/matching.py', '--compile-only']
+    if args.no_cache or args.verify:
+        worker.append('--no-cache')
+    linux_run(worker)
     ledger = json.loads((BUILD / 'build.json').read_text())
     if args.verify:
         directory = ROOT / 'config/progress' / config['version']

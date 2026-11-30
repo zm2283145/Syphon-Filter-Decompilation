@@ -1,5 +1,6 @@
 """Enforce a source-only Git index, including files added with git add -f."""
 import argparse
+import io
 from pathlib import PurePosixPath
 import subprocess
 
@@ -8,7 +9,7 @@ DIRECTORIES = {'src', 'include', 'tools', 'tests', 'docs', 'config', '.github', 
 EXTENSIONS = {'.c', '.h', '.py', '.md', '.toml', '.json', '.yml', '.yaml', '.sln', '.vcxproj', '.sh'}
 
 
-def validate(path, content):
+def validate_path(path):
     p = PurePosixPath(path)
     if path not in ROOT_FILES:
         if not p.parts or p.parts[0] not in DIRECTORIES:
@@ -17,6 +18,12 @@ def validate(path, content):
             return 'extension is not permitted for source-only commits'
     if any(part in {'__pycache__', '.pytest_cache', 'extracted', 'iso', 'orig', 'analysis', 'local', 'reference'} for part in p.parts):
         return 'local inputs or generated game analysis cannot be committed'
+    return None
+
+
+def validate(path, content):
+    if error := validate_path(path):
+        return error
     if len(content) > 1024 * 1024:
         return 'unexpectedly large source file (limit: 1 MiB)'
     if b'\0' in content:
@@ -32,7 +39,7 @@ def validate(path, content):
 
 def check(cwd=None):
     result = subprocess.run(['git', 'ls-files', '--stage', '-z'], cwd=cwd, check=True, capture_output=True)
-    failures = []
+    entries = []
     for record in result.stdout.split(b'\0'):
         if not record:
             continue
@@ -40,10 +47,48 @@ def check(cwd=None):
         mode, oid, stage = meta.decode().split()
         path = raw_path.decode('utf-8')
         if mode not in {'100644', '100755'} or stage != '0':
-            failures.append((path, 'symlink, submodule or unmerged index entry is not allowed'))
-            continue
-        content = subprocess.check_output(['git', 'cat-file', 'blob', oid], cwd=cwd)
-        error = validate(path, content)
+            error = 'symlink, submodule or unmerged index entry is not allowed'
+        else:
+            error = validate_path(path)
+        entries.append((path, oid, error))
+    # One Git metadata request, rather than a new Git process for each file.
+    # Reject forbidden paths/large blobs before requesting any file contents.
+    oids = list(dict.fromkeys(oid for _, oid, error in entries if error is None))
+    info = {}
+    if oids:
+        result = subprocess.run(['git', 'cat-file', '--batch-check'], cwd=cwd, check=True,
+                                input=''.join(oid+'\n' for oid in oids).encode(), capture_output=True)
+        for expected, line in zip(oids, result.stdout.splitlines(), strict=True):
+            fields = line.decode().split()
+            if len(fields) != 3 or fields[0] != expected or fields[1] != 'blob':
+                info[expected] = 'indexed object is missing or is not a blob'
+            elif int(fields[2]) > 1024 * 1024:
+                info[expected] = 'unexpectedly large source file (limit: 1 MiB)'
+            else:
+                info[expected] = None
+    requested = [oid for oid in oids if info[oid] is None]
+    errors = {}
+    paths = {oid: path for path, oid, error in entries if error is None}
+    # Bound each response to at most 64 MiB after the size checks above.
+    for start in range(0, len(requested), 64):
+        group = requested[start:start+64]
+        result = subprocess.run(['git', 'cat-file', '--batch'], cwd=cwd, check=True,
+                                input=''.join(oid+'\n' for oid in group).encode(), capture_output=True)
+        stream = io.BytesIO(result.stdout)
+        for oid in group:
+            header = stream.readline().decode().split()
+            if len(header) != 3 or header[:2] != [oid, 'blob']:
+                raise ValueError('Invalid Git batch blob response')
+            size = int(header[2])
+            content = stream.read(size)
+            if size > 1024*1024 or len(content) != size or stream.read(1) != b'\n':
+                raise ValueError('Invalid Git batch blob size')
+            errors[oid] = validate(paths[oid], content)
+        if stream.read():
+            raise ValueError('Unexpected trailing Git batch data')
+    failures = []
+    for path, oid, path_error in entries:
+        error = path_error or info.get(oid) or errors.get(oid)
         if error:
             failures.append((path, error))
     return failures

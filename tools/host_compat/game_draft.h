@@ -104,10 +104,11 @@ SF_TEST_EXPORT void sf_CameraSetWatchFrame(uint32 camera, uint32 frame, uint32 o
 SF_TEST_EXPORT void sf_sub_80019D60(uint32 camera);
 SF_TEST_EXPORT void sf_sub_80019DBC(uint32 camera);
 SF_TEST_EXPORT sint32 sf_sub_80019B94(sint32 offset, sint32 frame, uint32 position);
-SF_TEST_EXPORT sint32 sf_sub_80019A3C(uint32 position, uint32 input, sint8 enabled);
 SF_TEST_EXPORT sint32 sf_EGSFrameTransformPoint(sint32 offset, uint32 frame, uint32 relative, uint32 position);
 SF_TEST_EXPORT sint32 sf_EGSFrameGetOrientation(uint32 frame, uint32 relative, uint32 orientation);
 SF_TEST_EXPORT void sf_test_frame_configure(uint32 camera,uint32 frame_offset,uint32 after_transform,uint32 after_copy,uint32 seed,uint32 mutation_flags);
 SF_TEST_EXPORT uint32 sf_test_frame_event_count(void);
 SF_TEST_EXPORT uintptr_t sf_test_frame_event(uint32 index,uint32 field);
+SF_TEST_EXPORT sint32 sf_sub_80019A3C(uint32 state, uint32 input, uint32 vector);
+SF_TEST_EXPORT sint32 sf_EGSMath_VectorINTtoFIX(uint32 input, uint32 output);
 #endif

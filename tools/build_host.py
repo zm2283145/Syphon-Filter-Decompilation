@@ -1,11 +1,23 @@
 """Compile the authored C for differential tests; not a PS1 game build."""
 import os
+import argparse
 import json
 import shutil
 import subprocess
 from pathlib import Path
+from host_build_cache import LibraryCache, input_key
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def write_generated(path, text):
+    # Avoid truncating identical generated inputs while another process reads
+    # them, and keep warm builds from rewriting every selected translation unit.
+    if path.exists() and path.read_text() == text:
+        return
+    temporary = path.with_name(path.name + f'.{os.getpid()}.tmp')
+    temporary.write_text(text, newline='\n')
+    temporary.replace(path)
 
 
 def selected_bridge_source(out, stubbed=()):
@@ -32,11 +44,11 @@ def selected_bridge_source(out, stubbed=()):
     if requested != selected.keys():
         raise ValueError(f'Missing verified implementations: {requested - selected.keys()}')
     target = out / 'selected_bridge.c'
-    target.write_text('#include "game_draft.h"\n\n' + '\n\n'.join(selected.values()) + '\n', newline='\n')
+    write_generated(target, '#include "game_draft.h"\n\n' + '\n\n'.join(selected.values()) + '\n')
     return target
 
 
-def build(stub_activation=False, stub_default_mode=False, prototype=False, stub_finish_mode=False, stub_move_leaves=False):
+def build(stub_activation=False, stub_default_mode=False, prototype=False, stub_finish_mode=False, stub_move_leaves=False, stub_frame_copy=False, use_cache=True):
     """Default uses real recovered callees; optional DLL isolates caller contracts.
 
     Optional variants remove explicitly selected native/guest definitions so
@@ -44,6 +56,8 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False, stub_
     selects the observed older priority limit; retail remains the default.
     stub_move_leaves isolates the dispatcher by replacing the two recovered
     read/write leaves and orientation dispatcher; normal builds retain them.
+    stub_frame_copy preserves the separate adversarial frame caller contract;
+    the normal library executes the recovered position-state update.
     Retained production bodies are unchanged. Its output is kept separate from
     the normal library, including on Windows where loaded DLLs cannot be relinked.
     """
@@ -53,9 +67,11 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False, stub_
     stubbed = ({'CameraActivate'} if stub_activation else set()) | ({'GameCameraSetModeDefault'} if stub_default_mode else set()) | ({'sub_8001C838'} if stub_finish_mode else set())
     if stub_move_leaves:
         stubbed |= {'sub_80018CFC', 'sub_80018D68', 'sub_80018C6C'}
-    variant = '_'.join(part for part in ['prototype' if prototype else '', 'caller_contract' if stub_activation else 'default_mode_contract' if stub_default_mode else '', 'finish_contract' if stub_finish_mode else '', 'move_contract' if stub_move_leaves else ''] if part)
+    if stub_frame_copy:
+        stubbed.add('sub_80019A3C')
+    variant = '_'.join(part for part in ['prototype' if prototype else '', 'caller_contract' if stub_activation else 'default_mode_contract' if stub_default_mode else '', 'finish_contract' if stub_finish_mode else '', 'move_contract' if stub_move_leaves else '', 'frame_copy_contract' if stub_frame_copy else ''] if part)
     if prototype and (stub_activation or stub_default_mode):
-        raise ValueError('Prototype contract builds currently support only the finish dependency')
+        raise ValueError('Prototype activation/default-mode contract builds are unsupported')
     out = ROOT / 'local/build' / variant
     out.mkdir(parents=True, exist_ok=True)
     bridge = selected_bridge_source(out, stubbed)
@@ -68,7 +84,7 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False, stub_
                 text = text[:fn['start']] + text[fn['end']:]
                 removed.append(fn['name'])
             target = out / path.name
-            target.write_text(text, newline='\n')
+            write_generated(target, text)
             sources.append(str(target))
         else:
             sources.append(str(path.relative_to(ROOT)))
@@ -78,6 +94,8 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False, stub_
     defines = (['SF_CALLER_CONTRACT_TEST'] if stub_activation else []) + (['SF_DEFAULT_MODE_CONTRACT_TEST'] if stub_default_mode else []) + (['SF_PROTOTYPE_19981111'] if prototype else []) + (['SF_FINISH_MODE_CONTRACT_TEST'] if stub_finish_mode else [])
     if stub_move_leaves:
         defines.append('SF_MOVE_CONTRACT_TEST')
+    if stub_frame_copy:
+        defines.append('SF_FRAME_COPY_CONTRACT_TEST')
     if os.name == 'nt':
         sources.append('tools/host_compat/memory.c')
         vswhere = Path(os.environ.get('ProgramFiles(x86)', r'C:\Program Files (x86)')) / 'Microsoft Visual Studio/Installer/vswhere.exe'
@@ -90,26 +108,50 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False, stub_
         compiler = versions[-1] / 'bin/Hostx64/x64/cl.exe'
         env = dict(os.environ)
         env['PATH'] = str(compiler.parent) + os.pathsep + env.get('PATH', '')
-        # Authored test headers/runtime helpers let these selected routines
-        # run without the CRT or Windows SDK. Unknown callees stay explicit.
-        objects = []
-        for index, source in enumerate(sources):
-            obj = out / f'verified_{index}.obj'
-            subprocess.run([str(compiler), '/nologo', '/c', '/TC', '/std:c11', '/W4', '/WX', '/O2', '/GS-', '/Zl', '/DSF_HOST_TEST',
-                            *['/D' + name for name in defines],
-                            '/Itools/host_compat', '/Iinclude', source, '/Fo:' + str(obj)], cwd=ROOT, env=env, check=True)
-            objects.append(str(obj))
-        subprocess.run([str(compiler.parent / 'link.exe'), '/nologo', '/DLL', '/INCREMENTAL:NO', '/NODEFAULTLIB', '/NOENTRY',
-                        '/OUT:' + str(out / 'sf_recovered.dll'), *objects], cwd=ROOT, env=env, check=True)
-        return out / 'sf_recovered.dll'
+        compile_options = ['/nologo', '/c', '/TC', '/std:c11', '/W4', '/WX', '/O2', '/GS-', '/Zl', '/DSF_HOST_TEST']
+        link_options = ['/nologo', '/DLL', '/INCREMENTAL:NO', '/NODEFAULTLIB', '/NOENTRY']
+        tool_files = [compiler, compiler.parent / 'link.exe', compiler.parent / 'c1.dll', compiler.parent / 'c2.dll']
+        key = input_key(ROOT, sources, defines, tool_files, dict(compile=compile_options, link=link_options), env)
+        cache = LibraryCache(out, key, 'sf_recovered.dll', use_cache)
+        with cache.locked():
+            if cache.reusable():
+                return cache.target
+            # Authored test headers/runtime helpers let these selected routines
+            # run without the CRT or Windows SDK. Unknown callees stay explicit.
+            objects = []
+            for index, source in enumerate(sources):
+                obj = cache.directory / f'verified_{index}.obj'
+                subprocess.run([str(compiler), *compile_options,
+                                *['/D' + name for name in defines],
+                                '/Itools/host_compat', '/Iinclude', source, '/Fo:' + str(obj)], cwd=ROOT, env=env, check=True)
+                objects.append(str(obj))
+            subprocess.run([str(compiler.parent / 'link.exe'), *link_options,
+                            '/OUT:' + str(cache.target), *objects], cwd=ROOT, env=env, check=True)
+            cache.remember()
+        return cache.target
     compiler = shutil.which('cc') or shutil.which('clang') or shutil.which('gcc')
     if compiler is None:
         raise RuntimeError('A C compiler is required for host tests')
-    target = out / 'libsf_recovered.so'
-    subprocess.run([compiler, '-std=c11', '-Wall', '-Wextra', '-Werror', '-O2', '-fPIC', '-shared', '-Iinclude', '-Itools/host_compat',
-                    *['-D' + name for name in defines], *sources, '-o', str(target)], cwd=ROOT, check=True)
-    return target
+    options = ['-std=c11', '-Wall', '-Wextra', '-Werror', '-O2', '-fPIC', '-shared', '-Iinclude', '-Itools/host_compat']
+    tool_files = [Path(compiler).resolve()]
+    # GCC's driver and actual frontend/linker can be updated independently.
+    for name in ['cc1', 'as', 'collect2', 'ld']:
+        found = subprocess.check_output([compiler, '-print-prog-name='+name], text=True).strip()
+        path = Path(found) if Path(found).is_absolute() else Path(shutil.which(found) or found)
+        if path.is_file():
+            tool_files.append(path.resolve())
+    key = input_key(ROOT, sources, defines, tool_files, options)
+    cache = LibraryCache(out, key, 'libsf_recovered.so', use_cache)
+    with cache.locked():
+        if cache.reusable():
+            return cache.target
+        subprocess.run([compiler, *options, *['-D' + name for name in defines], *sources, '-o', str(cache.target)], cwd=ROOT, check=True)
+        cache.remember()
+    return cache.target
 
 
 if __name__ == '__main__':
-    print(build())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--no-cache', action='store_true', help='Build a fresh isolated host test library')
+    args = parser.parse_args()
+    print(build(use_cache=not args.no_cache))

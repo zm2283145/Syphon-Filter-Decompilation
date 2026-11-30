@@ -82,7 +82,6 @@ sint32 sub_80019768(sint32 a1, uint32 a2, sint32 a3, uint32 a4);
 sint32 sub_8001987C(sint32 a1, uint32 a2, sint8 a3, uint32 a4);
 sint32 sub_800198CC(sint32 a1, uint32 a2, sint8 a3, uint32 a4);
 sint32 sub_80019954(sint32 a1);
-sint32 sf_sub_80019A3C(uint32 a1, uint32 a2, sint8 a3);
 sint32 sf_sub_80019B94(sint32 a1, sint32 a2, uint32 a3);
 
 

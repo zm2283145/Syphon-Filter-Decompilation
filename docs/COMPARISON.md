@@ -72,9 +72,14 @@ the definition multiset rather than silently deleting duplicates.
 68 definitions moved into 12 modules under the recovered `s/` paths. For
 renamed identities, six file assignments have direct compiled-path-reference
 evidence and 72 use documented prefix inference; other assignments remain
-unresolved. All 34 retained paths are represented, with unpopulated files marked
+unresolved. The initial 34 retained paths are represented, with unpopulated files marked
 as uncompiled placeholders. These paths do not establish a complete original
-tree. No original source contents or local-variable names were recovered.
+tree. No original source contents or local-variable names were recovered. A subsequent
+retail review confirmed `s/intrface.c` through two assertion filename/line call
+sites, bringing the confirmed relative-path lower bound to 35. Its uncompiled
+placeholder and `config/source_layout.json` record the evidence; the associated
+function bodies remain unverified in their existing files. This does not add
+matching code or establish camera module filenames.
 
 The first seven functions received new implementations under `src/xport/recovered/`, plus
 independent structure-based equivalents under `src/recovered/`:

@@ -1,0 +1,87 @@
+{
+  "status": "Position state update and integer-to-fixed vector helper reconstructed, original-code behavior verified through native and guest paths, and exactly matching the retail PS1 build.",
+  "added_matched_code_bytes": 400,
+  "cumulative_matched_code_bytes": 5400,
+  "cumulative_exact_routines": 58,
+  "source_attribution": "Descriptive recovered/position.c modules; original translation-unit ownership unresolved.",
+  "variable_names": "Helper name comes from prototype MAP; internal update name, partial type/field names and locals are authored descriptions.",
+  "functions": [
+    {
+      "name": "sub_80019A3C",
+      "retail": "0x80019A3C",
+      "prototype": "0x8001967C",
+      "size": 344,
+      "returns_value": false,
+      "test_kind": "position",
+      "argument_count": 3,
+      "original_name": null,
+      "guest_returns_value": true,
+      "guest_return_contract": "Original v0 bits: final accelerationX for low-byte-zero mode, accelerationZ otherwise",
+      "compiler": "gcc-2.7.2-cdk",
+      "prototype_exact_sha256": "7c097fc5e3b15313360678c747497adfcd294a303db1ba48047b06c62ff38627"
+    },
+    {
+      "name": "EGSMath_VectorINTtoFIX",
+      "retail": "0x800D94C8",
+      "prototype": "0x800D3084",
+      "size": 56,
+      "returns_value": true,
+      "test_kind": "position",
+      "argument_count": 2,
+      "compiler": "gcc-2.7.2-cdk",
+      "prototype_exact_sha256": "2e7c4a28ada541a0d3f7656513eefdaea31952b8fdf4ea3f71242be333395803"
+    }
+  ],
+  "behavior": {
+    "sub_80019A3C": "Low flag byte zero selects scalar X, otherwise vector. Snapshots old value/velocity before input copy. Updates fixed-point velocity as wrapped delta<<12 and acceleration as new minus old velocity. Vector value copies W but derivative W fields remain unchanged.",
+    "EGSMath_VectorINTtoFIX": "Sequentially shifts three unsigned words left12 with low32-bit wrapping. Original partial-overlap propagation is preserved; returns zero."
+  },
+  "return_contract": "Native position update is void to reproduce exact register scheduling. Guest adapter preserves observed final v0 bits (acceleration X in scalar mode, Z in vector mode) for existing callers. No original formal return typedef is asserted.",
+  "definition_consolidations": [
+    {
+      "name": "sf_EGSMath_VectorINTtoFIX",
+      "before": 2,
+      "after": 1,
+      "reason": "Competing legacy drafts at one verified entry replaced with a single two-argument sequential helper."
+    }
+  ],
+  "verification": {
+    "builds": [
+      "prototype-1998-11-11",
+      "retail-1.0",
+      "retail-1.1"
+    ],
+    "paths": [
+      "native_layout",
+      "xport_bridge",
+      "xport_dispatch"
+    ],
+    "cases_per_function_build_path": 3072,
+    "added_behavior_comparisons": 73728,
+    "cumulative_behavior_comparisons": 380412,
+    "real_original_children": [
+      "EGSMath_VectorINTtoFIX"
+    ],
+    "unverified_dependencies": [],
+    "checks": [
+      "full data memory and appropriate return contract",
+      "low-byte flag modes including high-word-only bits",
+      "partial input/value/velocity/acceleration aliases",
+      "pre-store snapshots",
+      "signed arithmetic boundaries with unsigned wrapping",
+      "sequential helper overlap propagation",
+      "original data-access sequence against independent model",
+      "saved registers and gp/sp/fp",
+      "dispatch argument guards"
+    ],
+    "earlier_frame_caller_tests": "The frame suite runs both isolated frame_copy_contract profiles and real default/native chains. Real chains execute original setters, resets, position update and fixed-point helper; only transform/orientation remain explicit hooks.",
+    "scope_limit": "No hooks are used by the new position/helper comparisons. Frame transform and orientation math remain outside this batch; complete frame/game behavior is not claimed.",
+    "real_frame_chain_comparisons": 18432
+  },
+  "original_source_tree": {
+    "confirmed_relative_path_lower_bound": 35,
+    "new_path": "s/intrface.c",
+    "evidence": "Two reviewed retail assertion filename/line call sites; separate authored config/source_layout.json",
+    "matching_code_added_by_attribution": 0
+  }
+}

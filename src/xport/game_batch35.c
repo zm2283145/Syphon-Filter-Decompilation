@@ -714,17 +714,7 @@ sint32 sub_8006C824(void)
     return result;
 }
 
-sint32 sf_EGSMath_VectorINTtoFIX(uint32 a1, uint32 a2)
-{
-    FUNCTION_MARKER(0x800D94C8u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    _DWORD *a1_view = SF_DRAFT_PTR(_DWORD, a1);
-    _DWORD *a2_view = SF_DRAFT_PTR(_DWORD, a2);
-    *a2_view = *a1_view << 12;
-    a2_view[1] = a1_view[1] << 12;
-    a2_view[2] = a1_view[2] << 12;
-    return 0;
-}
+
 
 sint32 sub_800C2FF4(void)
 {

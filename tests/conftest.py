@@ -116,3 +116,14 @@ def psx_globals():
 def move_contract_native():
     """Three explicitly stubbed movement leaves isolate dispatcher contracts."""
     return ctypes.CDLL(str(build(stub_move_leaves=True)))
+
+
+@pytest.fixture(scope="session")
+def frame_copy_contract_native():
+    """Explicit position-copy stub retains frame caller mutation contracts."""
+    return ctypes.CDLL(str(build(stub_frame_copy=True)))
+
+
+@pytest.fixture(scope="session")
+def prototype_frame_copy_contract_native():
+    return ctypes.CDLL(str(build(prototype=True, stub_frame_copy=True)))

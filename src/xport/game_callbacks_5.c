@@ -60,7 +60,6 @@ sint32 sub_800D9110(uint32 a1, sint32 a2, sint32 a3, uint32 a4, uint32 a9, sint3
 sint32 sf_EGSAnimHMDLinkModel(uint32 a1, uint32 a2);
 sint32 sf_EGSMath_ValueModulus(sint32 value, sint32 period, uint32 output);
 sint32 sf_EGSMath_ValueTan(sint32 a1, uint32 a2);
-sint32 sf_EGSMath_VectorINTtoFIX(uint32 a1, uint32 a2);
 sint32 sf_EGSMath_VectorModulus(uint32 a1, uint32 a2);
 sint32 sub_800D9738(uint32 a1, uint32 a2);
 sint32 sf_EGSMathINT_VectorScaleToLength(uint32 a1, sint32 a2, uint32 a3);

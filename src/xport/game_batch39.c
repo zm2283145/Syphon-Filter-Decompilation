@@ -1361,61 +1361,7 @@ uint32 sub_80015A00(const char *filename, uint32 destination, uint32 buffered)
 
 // FUNCTION_MARKER 0x80019A3Cu 0x80019a3c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sf_sub_80019A3C(uint32 a1, uint32 a2, sint8 a3)
-{
-    int *native_a1 = SF_DRAFT_PTR(int, a1);
-    int *native_a2 = SF_DRAFT_PTR(int, a2);
-    FUNCTION_MARKER(0x80019A3Cu, "SCUS_942.40");
-    int v5;
-    int v6;
-    int result;
-    int v8;
-    int v9;
-    int v10;
-    int v11;
-    int v12;
-    int v13;
-    int v14;
-    int v15;
-    int v16;
-    int v17;
 
-    v11 = *native_a1;
-    if (a3)
-    {
-        v12 = native_a1[1];
-        v13 = native_a1[2];
-        v15 = native_a1[4];
-        v16 = native_a1[5];
-        v17 = native_a1[6];
-        v8 = native_a2[1];
-        v9 = native_a2[2];
-        v10 = native_a2[3];
-        *native_a1 = *native_a2;
-        native_a1[1] = v8;
-        native_a1[2] = v9;
-        native_a1[3] = v10;
-        native_a1[4] = *native_a1 - v11;
-        native_a1[5] = native_a1[1] - v12;
-        native_a1[6] = native_a1[2] - v13;
-        sf_EGSMath_VectorINTtoFIX(sf_draft_guest_address(native_a1 + 4), sf_draft_guest_address(native_a1 + 4));
-        native_a1[8] = native_a1[4] - v15;
-        native_a1[9] = native_a1[5] - v16;
-        result = native_a1[6] - v17;
-        native_a1[10] = result;
-    }
-    else
-    {
-        v14 = native_a1[4];
-        v5 = *native_a2;
-        *native_a1 = *native_a2;
-        v6 = (v5 - v11) << 12;
-        native_a1[4] = v6;
-        result = v6 - v14;
-        native_a1[8] = result;
-    }
-    return result;
-}
 
 // FUNCTION_MARKER 0x80058E58u 0x80058e58
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */

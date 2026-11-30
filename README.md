@@ -3,9 +3,11 @@
 [![ByteMatch](https://bytematch.dev/zm2283145/Syphon-Filter-Decompilation.svg?version=SCUS_942.40_MAIN&label=Main%20core%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/Syphon-Filter-Decompilation/SCUS_942.40_MAIN)
 
 The PS1 matching build produces a genuine objdiff report for ByteMatch.
-Current main-core coverage: **5,000 / 975,656 bytes (0.5125%)**, from 56
+Current main-core coverage: **5,400 / 975,656 bytes (0.5535%)**, from 58
 exactly matching C routines. Overlays and data are outside this scope.
 See [matching build](docs/MATCHING.md) and [tracker setup](docs/BYTEMATCH.md).
+The [matching workflow](docs/MATCHING_WORKFLOW.md) documents cached development
+builds, focused checks, compiler trials and batch integration.
 
 This is [zm2283145's fork](https://github.com/zm2283145/Syphon-Filter-Decompilation)
 of [psxports/SyphonFilter-xport](https://github.com/psxports/SyphonFilter-xport).
@@ -25,15 +27,15 @@ not every regional release or disc bearing the same version label.
 - 546 existing function addresses renamed with prototype-derived identities.
 - 164 retail data addresses represented by named constants.
 - The initial layout migration moved 68 existing definitions into 12 modules.
-- All 34 confirmed original relative source paths represented; unassigned paths
+- All 35 confirmed original relative source paths represented; unassigned paths
   are explicitly labeled, uncompiled placeholders.
-- Fifty-six camera, joystick, animation, frame, texture, text, pickup, target, physics,
+- Fifty-eight camera, joystick, animation, frame, texture, text, pickup, target, physics,
   file, archive, list, memory and math routines reconstructed and tested
   against original MIPS code in all three builds, including adapters and dispatch.
-- All fifty-six compile and link to the exact supplied retail bytes at their
+- All fifty-eight compile and link to the exact supplied retail bytes at their
   original addresses using the pinned PS1 toolchain.
-- The report lists 1,958 provisional main-core code spans: 56 matched
-  and 1,902 unmatched. Three spans begin at explicitly unidentified boundaries
+- The report lists 1,958 provisional main-core code spans: 58 matched
+  and 1,900 unmatched. Three spans begin at explicitly unidentified boundaries
   after reconstructed functions. This is not the final game function count.
 - Report units are build groups, not a count of original source files or tasks.
   The current 65 groups include unknown ranges containing many function spans.

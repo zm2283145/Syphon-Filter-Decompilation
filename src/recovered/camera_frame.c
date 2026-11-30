@@ -71,7 +71,7 @@ void sub_80019D60(SfCamera *camera)
 #else
         sub_80019B94(&camera->lead_offset, camera->lead_frame, &position);
 #endif
-        sub_80019A3C(&camera->lead_position_9c, &position, 1);
+        sub_80019A3C((SfPositionState *)&camera->lead_position_9c, &position, 1);
         EGSFrameGetOrientation(camera->lead_frame, 0, &camera->lead_orientation_fc);
     }
 }
@@ -85,7 +85,7 @@ void sub_80019DBC(SfCamera *camera)
 #else
         sub_80019B94(&camera->watch_offset, camera->watch_frame, &position);
 #endif
-        sub_80019A3C(&camera->watch_position_128, &position, 1);
+        sub_80019A3C((SfPositionState *)&camera->watch_position_128, &position, 1);
         EGSFrameGetOrientation(camera->watch_frame, 0, &camera->watch_orientation_188);
     }
 }

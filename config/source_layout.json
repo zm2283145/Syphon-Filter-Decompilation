@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "path_catalog": "config/source_migration.json#/confirmed_original_paths",
+  "authored_provenance_only": true,
+  "path_evidence": [
+    {
+      "path": "s/intrface.c",
+      "evidence_kind": "retail_embedded_source_path",
+      "binary": "SCUS_942.40",
+      "retail_versions": [
+        "retail-1.0",
+        "retail-1.1"
+      ],
+      "retail_exe_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "address": "0x80011CC4",
+      "file_offset": "0x24C4",
+      "prototype_seen": false
+    }
+  ],
+  "function_attributions": [
+    {
+      "guest_name": "sub_80040328",
+      "original_function_name": null,
+      "prototype_address": null,
+      "retail_address": "0x80040328",
+      "source_path": "s/intrface.c",
+      "source_attribution": "direct_compiled_path_reference",
+      "evidence_kind": "assertion_filename_and_line_argument",
+      "retail_exe_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "enclosing_range": {
+        "start": "0x80040328",
+        "end_exclusive": "0x800404d0",
+        "size": 424,
+        "sha256": "d718ab32f10f4ec58d036edec9d669f484d9f4d2e3d8f9bf08c169071eb83090",
+        "boundary_evidence": "Entry stack prologue, enclosing saved-register epilogue and jrra/nop; next inventory entry immediately follows"
+      },
+      "assertion": {
+        "filename_address": "0x80011cc4",
+        "filename_file_offset": "0x24c4",
+        "filename_load_start": "0x800403ac",
+        "filename_load_file_offset": "0x30bac",
+        "callsite": "0x800403b4",
+        "callsite_file_offset": "0x30bb4",
+        "callee": "0x800ddc34",
+        "filename_argument": "a2",
+        "line_argument": "a3",
+        "source_line": 2847
+      },
+      "current_guest": {
+        "identifier": "sub_80040328",
+        "sf_prefixed_adapter_exists": false,
+        "definitions": [
+          {
+            "path": "src/xport/game_native_untranslated.c",
+            "line": 1464,
+            "declaration": "uint32 sub_80040328(void)",
+            "status": "aborting untranslated boundary"
+          }
+        ],
+        "fallback_macros": [
+          {
+            "path": "src/xport/game_link_stubs.c",
+            "line": 101
+          }
+        ]
+      },
+      "implementation_verification": "unverified",
+      "matching_verification": "unverified",
+      "count_toward_matching": false
+    },
+    {
+      "guest_name": "sub_80040BA8",
+      "original_function_name": null,
+      "prototype_address": null,
+      "retail_address": "0x80040ba8",
+      "source_path": "s/intrface.c",
+      "source_attribution": "direct_compiled_path_reference",
+      "evidence_kind": "assertion_filename_and_line_argument",
+      "retail_exe_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "enclosing_range": {
+        "start": "0x80040ba8",
+        "end_exclusive": "0x80040e7c",
+        "size": 724,
+        "sha256": "b0914a25d9c769e18bf99a1d69bb8540dfd308f546a5d2bd86fb02f437c1676f",
+        "boundary_evidence": "Entry stack prologue, enclosing saved-register epilogue and jrra/nop; next inventory entry immediately follows"
+      },
+      "assertion": {
+        "filename_address": "0x80011cc4",
+        "filename_file_offset": "0x24c4",
+        "filename_load_start": "0x80040c18",
+        "filename_load_file_offset": "0x31418",
+        "callsite": "0x80040c20",
+        "callsite_file_offset": "0x31420",
+        "callee": "0x800ddc34",
+        "filename_argument": "a2",
+        "line_argument": "a3",
+        "source_line": 3149
+      },
+      "current_guest": {
+        "identifier": "sub_80040BA8",
+        "sf_prefixed_adapter_exists": false,
+        "definitions": [
+          {
+            "path": "src/xport/game_native_untranslated.c",
+            "line": 1506,
+            "declaration": "uint32 sub_80040BA8(sint32 mode)",
+            "status": "unverified guest draft"
+          }
+        ],
+        "fallback_macros": [
+          {
+            "path": "src/xport/game_link_stubs.c",
+            "line": 104
+          }
+        ]
+      },
+      "implementation_verification": "unverified",
+      "matching_verification": "unverified",
+      "count_toward_matching": false
+    }
+  ],
+  "prototype_only_attributions": [
+    {
+      "original_function_name": "LevelGetMenuHogHeader",
+      "prototype_address": "0x80017BEC",
+      "prototype_end_exclusive": "0x80017C48",
+      "retail_address": null,
+      "source_path": "s/level.c",
+      "source_attribution": "direct_compiled_path_reference",
+      "prototype_exe_sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85",
+      "filename_address": "0x80010180",
+      "filename_file_offset": "0x980",
+      "filename_load_start": "0x80017C10",
+      "filename_load_file_offset": "0x8410",
+      "assert_callsite": "0x80017C18",
+      "assert_callsite_file_offset": "0x8418",
+      "assert_callee": "0x800D7854",
+      "source_line": 2385,
+      "propagate_to_following_function": false
+    }
+  ],
+  "unresolved_original_ownership": [
+    {
+      "modules": [
+        "src/recovered/camera.c",
+        "src/recovered/camera_calls.c",
+        "src/recovered/camera_frame.c",
+        "src/recovered/camera_move.c",
+        "src/recovered/camera_orientation.c"
+      ],
+      "source_path": null,
+      "reviewed_function_count": 37,
+      "finding": "No direct filename/assertion ownership evidence; module names are descriptive authored groupings"
+    }
+  ],
+  "assertion_abi_proof": [
+    {
+      "build": "prototype-1998-11-11",
+      "entry": "0x800d7854",
+      "filename_argument": "a2",
+      "line_argument": "a3",
+      "filename_save": "0x800d7864",
+      "line_save": "0x800d786c",
+      "formatter_filename_argument_move": "0x800d788c",
+      "formatter_line_argument_move": "0x800d7894",
+      "formatter_callsite": "0x800d7890",
+      "assertion_format_address": "0x800137fc",
+      "format_has_assertion_diagnostic_and_string_integer_slots": true
+    },
+    {
+      "build": "retail-1.0",
+      "entry": "0x800ddc34",
+      "filename_argument": "a2",
+      "line_argument": "a3",
+      "filename_save": "0x800ddc44",
+      "line_save": "0x800ddc4c",
+      "formatter_filename_argument_move": "0x800ddc6c",
+      "formatter_line_argument_move": "0x800ddc74",
+      "formatter_callsite": "0x800ddc70",
+      "assertion_format_address": "0x8001397c",
+      "format_has_assertion_diagnostic_and_string_integer_slots": true
+    }
+  ],
+  "reviewed_source_commit": "89c7c7aa74acd2d2cc2d39a5369e96de58229a71",
+  "scope": "Authored manual additions to source provenance. Historical migration counts are unchanged; new path attribution adds no matching code."
+}

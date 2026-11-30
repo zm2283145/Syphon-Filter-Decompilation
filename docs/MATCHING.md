@@ -498,7 +498,36 @@ validate caller behavior without claiming SDK math. High host temporary
 addresses are resolved through the existing guest-pointer API and checked for
 identity across calls. See `config/reconstruction_batch13.json` for limits.
 
+## Position-state update and fixed-point helper (batch 14)
+
+Two more routines add 400 exact bytes, bringing coverage to **58 routines and
+5,400 / 975,656 main-core bytes (0.5535%)**. The unnamed 344-byte update computes
+fixed-point velocity and acceleration while preserving snapshots and derivative
+padding. Its flag tests the low byte for zero, rather than equality to one.
+The 56-byte `EGSMath_VectorINTtoFIX` shifts XYZ sequentially with 32-bit wrap,
+retaining partial-overlap propagation. Original local/type names are unknown.
+
+The new position/helper tests add 55,296 original-code comparisons without
+callee hooks. Another 18,432 comparisons execute real setter/reset/position/
+fixed-point chains, bringing cumulative comparisons to 380,412. Native update C is
+void for exact compilation; its guest adapter preserves original incidental v0
+bits for existing callers. Earlier frame caller tests now explicitly use the
+isolated frame_copy_contract profile as well as the real default chains; only
+transform and orientation math stay hooked in those real-chain cases.
+See `config/reconstruction_batch14.json`.
+
+Separate retail assertion evidence confirms original path `s/intrface.c`. An
+uncompiled placeholder extends the known relative-path lower bound to 35, with
+two directly supported function attributions in `config/source_layout.json`.
+Those drafts remain unverified and add no matching code. Camera file ownership
+remains unknown; a preceding `s/level.c` reference does not establish it.
+
 ## Verify without game inputs
+
+For editing iterations, see the [matching workflow](MATCHING_WORKFLOW.md),
+[one-function compiler probes](MATCHING_PROBES.md) and
+[agent handoff format](MATCHING_HANDOFF.md). Normal builds reuse validated local
+compilation artifacts; the verification command below always compiles afresh.
 
 ```sh
 python tools/matching.py --verify

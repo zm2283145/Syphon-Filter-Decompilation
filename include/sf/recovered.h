@@ -19,6 +19,12 @@ typedef struct SfOffset4 {
     uint32_t word[4];
 } SfOffset4;
 
+/* Authored layout; original type/field names unavailable. */
+typedef struct SfPositionState {
+    SfOffset4 value_00;
+    SfOffset4 velocity_10;
+    SfOffset4 acceleration_20;
+} SfPositionState;
 /* SF_PS1_MATCHING uses aggregate assignments for 16-byte copies: this GCC
  * expands them after scheduling, reproducing the retail delay slots. Host
  * reconstructions use explicit snapshots instead so partial overlap remains
@@ -204,6 +210,7 @@ _Static_assert(offsetof(SfCamera, lead_orientation_fc) == 0xfc, "camera lead_ori
 _Static_assert(offsetof(SfCamera, watch_frame) == 0x124, "camera watch_frame offset");
 _Static_assert(offsetof(SfCamera, watch_position_128) == 0x128, "camera watch_position_128 offset");
 _Static_assert(offsetof(SfCamera, watch_orientation_188) == 0x188, "camera watch_orientation_188 offset");
+_Static_assert(sizeof(SfPositionState) == 48 && offsetof(SfPositionState, velocity_10) == 16 && offsetof(SfPositionState, acceleration_20) == 32, "partial position-state view");
 _Static_assert(offsetof(SfDisplay, region) == 0x0c, "display region offset");
 _Static_assert(offsetof(SfSprite, width) == 8, "sprite width offset");
 _Static_assert(offsetof(SfAnim, bounds) == 0x10, "animation bounds offset");
@@ -228,7 +235,7 @@ SF_API void CameraSetWatchFrame(SfCamera *camera, SfAddress frame, const SfOffse
 SF_API void sub_80019D60(SfCamera *camera);
 SF_API void sub_80019DBC(SfCamera *camera);
 SF_API void sub_80019B94(const SfOffset4 *offset, SfAddress frame, SfOffset4 *position);
-SF_API void sub_80019A3C(SfOffset4 *position, const SfOffset4 *input, uint32_t enabled);
+SF_API void sub_80019A3C(SfPositionState *state, const SfOffset4 *input, uint8_t vector);
 SF_API int32_t EGSFrameGetOrientation(SfAddress frame, SfAddress relative, SfOffset4 *orientation);
 SF_API int32_t EGSFrameTransformPoint(const SfOffset4 *offset, SfAddress frame, SfAddress relative, SfOffset4 *position);
 SF_API void CameraSetLeadFrameOffset(SfCamera *camera, const SfOffset4 *offset);
@@ -272,6 +279,7 @@ SF_API void EGSMiscMemset(uint32_t *destination, uint32_t reserved, uint32_t byt
 SF_API int32_t EGSFileGetFileSize(const SfFile *file, uint32_t *size);
 SF_API int32_t EGSFileGetBufferSize(const SfFile *file, uint32_t *size);
 SF_API uint32_t EGSHogGetBlockCount(const SfHog *hog);
+SF_API uint32_t EGSMath_VectorINTtoFIX(const uint32_t *input, uint32_t *output);
 SF_API int32_t EGSMath_VectorNegate(const SfVector3 *source, SfVector3 *output);
 SF_API uint32_t CameraActivateAndDisplay(SfCamera *camera, uint8_t enabled);
 

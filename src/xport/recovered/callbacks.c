@@ -5,6 +5,15 @@ sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const uint32 *args, ui
 {
     switch (target)
     {
+    case 0x80019A3Cu:
+        if (argc < 3u || args == NULL) return -3;
+        *result = (uint32)sf_sub_80019A3C(args[0], args[1], args[2]);
+        return 1;
+    case 0x800D94C8u:
+        if (argc < 2u || args == NULL) return -2;
+        *result = (uint32)sf_EGSMath_VectorINTtoFIX(args[0], args[1]);
+        return 1;
+
     case 0x80018804u:
         if (argc < 3u || args == NULL) return -3;
         sf_CameraSetLeadFrame(args[0], args[1], args[2]);
