@@ -61,8 +61,11 @@ register choices and delay slots. Their host forms use explicit snapshots
 to preserve defined behavior for partial overlap in the differential tests.
 The PS1 forms are verified independently by exact linked-byte fingerprints.
 
-The report covers **all** scoped main-core code, with target-only symbols for
-unrecovered ranges. It must count 975,656 bytes. Symbol-sized function bytes
+The report covers **all** scoped main-core code, with separate target-only
+symbols for the evidenced unmatched entry spans. It lists 1,954 provisional
+entries, including twelve matches; this is not a final whole-game function
+count. Unmatched endpoints may contain padding or undiscovered entries.
+It must count 975,656 bytes. Symbol-sized reconstructed function bytes
 are compared directly with target SHA-256 hashes. There is no instruction
 masking, assembly fallback, `incbin`, or copied original code in tracked C.
 Alignment padding outside a function symbol is excluded from its slot.
@@ -103,3 +106,17 @@ New routines need reviewed original spans and target fingerprints in
 `config/ps1_matching.json`, authored C under `src/recovered/`, and local report
 regeneration. Additional external references and globals will require extending
 the linker configuration as matching moves beyond these leaf functions.
+
+After new entry research, regenerate the provisional inventory before the
+matching report:
+
+```sh
+python tools/inventory_functions.py
+python tools/matching.py
+```
+
+This uses canonical local retail inputs, the upstream function markers/link
+stubs, and accepted exact/relocation candidates in the local comparison CSV.
+Prototype candidates are evidence for provisional entries, not newly proven C
+matches. Alias addresses are deduplicated; overlays, comments, unaligned entries
+and conflicting/unresolved candidate rows do not become core entries.

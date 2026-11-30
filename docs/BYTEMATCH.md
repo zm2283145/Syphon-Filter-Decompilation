@@ -18,13 +18,29 @@ No relocation masks, instruction substitutions, or fuzzy matches count as
 exact. Objdiff's matching total must equal independent comparisons of
 symbol-sized linked function bytes against original fingerprints.
 
-Unrecovered ranges have synthetic `__unrecovered_range_*` function symbols so
-objdiff includes every scoped code byte. Function and unit totals therefore
-count coverage ranges as well as real functions; they are **not a game function
-census**. Use `matched_code_percent` for progress. No data is in scope;
+The report lists **1,954 provisional main-core entry spans**, with twelve
+matched and 1,942 unmatched. There are 1,426 entry addresses from upstream
+definitions/link stubs and 528 additional prototype-transfer candidates.
+`config/retail_function_inventory.json` records the evidence for each entry;
+`tools/inventory_functions.py` regenerates it from source and local research.
+Names not already established in our C retain address-based identifiers.
+
+Unmatched spans run from each evidenced entry to the next entry. Their ends
+may include padding or functions whose entries have not yet been identified.
+The inventory is provisional; it is **not the final whole-game function census**.
+Overlays are excluded. Unknown spans are grouped into local target objects,
+without collapsing their separate function symbols. Unit totals still describe
+build/report groupings rather than original compilation units.
+Use `matched_code_percent` for progress. No data is in scope;
 objdiff's empty-data percentages do not represent data reconstruction.
 Units remain incomplete because this is a partial build. Reconstructed source
 paths point into `src/recovered/`; unknown ranges point at `src/xport/`.
+
+The initial report in commit `92f5af1` used twelve real functions and eight
+coarse placeholder ranges, producing a misleading 20-function total and 60%
+function-match measure. Those function metrics were unusable as a census.
+The entry inventory corrects that representation; exact matched bytes and
+the main-core byte denominator remain unchanged.
 
 ## Regenerate and publish
 

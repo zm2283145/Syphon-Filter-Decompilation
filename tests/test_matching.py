@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from bytematch import source_digest
 from elf32 import function_bytes, read_elf, write_text_elf
+from inventory_functions import imported_entries
 from matching import check_report, coverage
 
 
@@ -36,6 +37,33 @@ def test_core_partition_includes_all_unknown_bytes_and_rejects_overlaps():
         coverage(config)
 
 
+def test_multiple_elf_symbols_preserve_unmatched_entry_offsets(tmp_path):
+    path = tmp_path / 'entries.elf'
+    code = b'first123second45'
+    write_text_elf(path, code, 0x8001000c, functions=[('First', 0, 8), ('Second', 8, 8)])
+    assert function_bytes(path, 'First') == code[:8]
+    assert function_bytes(path, 'Second') == code[8:]
+    with pytest.raises(ValueError, match='overlapping'):
+        write_text_elf(path, code, 0x8001000c, functions=[('First', 0, 12), ('Second', 8, 8)])
+
+
+def test_inventory_deduplicates_entries_and_excludes_overlays_and_comments(tmp_path):
+    folder = tmp_path / 'src/xport'
+    folder.mkdir(parents=True)
+    (folder / 'example.c').write_text('''
+int sf_Example(void) { FUNCTION_MARKER(0x80010010u, "SCUS_942.40"); return 0; }
+int Alias(void) { FUNCTION_MARKER(0x80010010u, "SCUS_942.40"); return 0; }
+int Overlay(void) { FUNCTION_MARKER(0x80010020u, "INIT.OVL"); return 0; }
+int Comment(void) { /* FUNCTION_MARKER(0x80010030u, "SCUS_942.40"); */ return 0; }
+XPORT_LINK_STUB(sub_80010040, 0x80010040u, "SCUS_942.40")
+// XPORT_LINK_STUB(sub_80010050, 0x80010050u, "SCUS_942.40")
+''')
+    entries = imported_entries(tmp_path, 0x80010000, 0x80010100)
+    assert set(entries) == {0x80010010, 0x80010040}
+    assert entries[0x80010010]['names'] == {'Example', 'Alias'}
+    assert entries[0x80010040]['evidence'] == {'upstream_link_stub'}
+
+
 def test_actual_report_cannot_promote_unknown_code_or_drop_denominator():
     directory = ROOT / 'config/progress/SCUS_942.40_MAIN'
     report = json.loads((directory / 'report.json').read_text())
@@ -54,6 +82,10 @@ def test_actual_report_cannot_promote_unknown_code_or_drop_denominator():
     hidden['units'] = [u for u in hidden['units'] if not u['name'].startswith('core/__unrecovered')]
     with pytest.raises(ValueError, match='coverage'):
         check_report(hidden, config, ledger)
+    wrong_census = copy.deepcopy(report)
+    wrong_census['measures']['total_functions'] = 12
+    with pytest.raises(ValueError, match='counters'):
+        check_report(wrong_census, config, ledger)
 
 
 def test_build_tool_edits_invalidate_report_but_python_cache_does_not(tmp_path):

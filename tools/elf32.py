@@ -50,13 +50,22 @@ def function_bytes(path, name):
     return section['data'][offset:offset + symbol['size']]
 
 
-def write_text_elf(path, code, address, function=None):
-    """Wrap a local code range as a linked MIPS ELF, with optional function name."""
+def write_text_elf(path, code, address, function=None, functions=None):
+    """Wrap local code with one function or multiple (name, offset, size) entries."""
+    if function is not None and functions is not None:
+        raise ValueError('Choose one function or a symbol inventory')
+    entries = [(function, 0, len(code))] if function else (functions or [])
     names = b'\0.text\0.symtab\0.strtab\0.shstrtab\0'
-    strings = b'\0' + (function.encode('ascii') + b'\0' if function else b'')
+    strings = b'\0'
     symbols = bytes(16) + struct.pack('<IIIBBH', 0, address, 0, 3, 0, 1)
-    if function:
-        symbols += struct.pack('<IIIBBH', 1, address, len(code), 0x12, 0, 1)
+    seen, previous_end = set(), 0
+    for name, offset, size in entries:
+        if name in seen or offset < previous_end or size <= 0 or offset + size > len(code):
+            raise ValueError('Duplicate, overlapping or out-of-range ELF symbols')
+        symbols += struct.pack('<IIIBBH', len(strings), address + offset, size, 0x12, 0, 1)
+        strings += name.encode('ascii') + b'\0'
+        seen.add(name)
+        previous_end = offset + size
     payloads = [bytes(), code, symbols, strings, names]
     offsets, data = [0], bytearray(bytes(52))
     for payload in payloads[1:]:

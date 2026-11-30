@@ -31,6 +31,8 @@ not every regional release or disc bearing the same version label.
   against original MIPS code in all three builds, including adapters and dispatch.
 - All twelve compile and link to the exact supplied retail bytes at their
   original addresses using the pinned PS1 toolchain.
+- The report lists 1,954 provisional main-core entry spans: twelve matched and
+  1,942 unmatched. This inventory is not the final whole-game function count.
 
 Automatic relocation-based names remain candidates until reviewed. File
 attribution records distinguish direct compiled-path references from name-prefix

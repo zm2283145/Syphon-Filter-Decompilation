@@ -63,6 +63,34 @@ def source_bodies():
     return result
 
 
+def function_spans(config):
+    """Use evidenced entries, with provisional next-entry ends for unknown C."""
+    inventory = json.loads((ROOT / config['function_inventory']).read_text())
+    for key in ['version', 'original_executable_sha256', 'text_start', 'text_end_exclusive']:
+        if inventory[key] != config[key]:
+            raise ValueError('Function inventory belongs to a different code scope')
+    entries = inventory['entries']
+    addresses = [int(e['address'], 16) for e in entries]
+    start, end = int(config['text_start'], 16), int(config['text_end_exclusive'], 16)
+    if not addresses or addresses[0] != start or addresses != sorted(set(addresses)) or any(a % 4 or not start <= a < end for a in addresses):
+        raise ValueError('Function inventory must start at the core boundary and have unique aligned entries')
+    recovered = {int(f['address'], 16): f for f in config['functions']}
+    if recovered.keys() - set(addresses):
+        raise ValueError('Function inventory omitted reconstructed entries')
+    spans, names = [], set()
+    for entry, address, following in zip(entries, addresses, addresses[1:] + [end]):
+        size = following - address
+        fn = recovered.get(address)
+        if fn and fn['size'] != size:
+            raise ValueError('Provisional entry boundaries conflict with a reconstructed function')
+        name = fn['name'] if fn else entry['name']
+        if name in names:
+            raise ValueError('Function inventory contains duplicate names')
+        names.add(name)
+        spans.append(dict(name=name, address=address, size=size, recovered=fn is not None))
+    return spans
+
+
 def compile_slots(config):
     """Linux worker: compile the tracked body verbatim with shared type headers."""
     bodies = source_bodies()
@@ -107,10 +135,12 @@ def check_report(report, config, ledger):
         raise ValueError('Objdiff matching totals differ from independent raw-byte hashes')
     all_functions = [f for u in report['units'] for f in u.get('functions', [])]
     by_name = {f['name']: f for f in all_functions}
-    slots = coverage(config)
+    slots = function_spans(config)
     if len(all_functions) != len(slots) or set(by_name) != {s['name'] for s in slots}:
         raise ValueError('Objdiff function/range coverage differs from the scope manifest')
     exact_names = {f['name'] for f in ledger['functions'] if f['exact']}
+    if report['measures'].get('total_functions') != len(slots) or report['measures'].get('matched_functions', 0) != len(exact_names):
+        raise ValueError('Objdiff function counters differ from the entry inventory')
     for slot in slots:
         fn = by_name[slot['name']]
         if int(fn['size']) != slot['size']:
@@ -132,13 +162,18 @@ def generate(config, ledger, objdiff, executable):
     if sha(extract(int(config['text_start'], 16), config['text_size'])) != config['text_sha256']:
         raise ValueError('Main code hash mismatch')
     units, rows = [], {f['name']: f for f in ledger['functions']}
+    spans = function_spans(config)
     for slot in coverage(config):
         name, address = slot['name'], slot['address']
         code = extract(address, slot['size'])
         if slot['recovered'] and sha(code) != slot['target_sha256']:
             raise ValueError(f'Target fingerprint mismatch: {name}')
         target = BUILD / name / 'target.elf'
-        write_text_elf(target, code, address, name)
+        entries = [(s['name'], s['address'] - address, s['size']) for s in spans
+                   if address <= s['address'] < address + slot['size']]
+        if sum(size for _, _, size in entries) != slot['size']:
+            raise ValueError('Function inventory left a hole in the scoped code')
+        write_text_elf(target, code, address, functions=entries)
         unit = dict(name='core/' + name, target_path=relative(target),
                     metadata=dict(source_path=rows[name]['source_path'] if slot['recovered'] else 'src/xport', complete=False))
         if slot['recovered']:
