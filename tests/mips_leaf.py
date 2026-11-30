@@ -121,6 +121,10 @@ def execute(code, entry, arguments, memory, memory_base, max_steps=256,
                 branch = pc + 4 + signed * 4
         elif op == 9:
             writes[rt] = registers[rs] + signed
+        elif op == 10:
+            value = registers[rs]
+            signed_value = value if value < 0x80000000 else value - 0x100000000
+            writes[rt] = int(signed_value < signed)
         elif op == 11:
             writes[rt] = int(registers[rs] < (signed & 0xffffffff))
         elif op == 12:

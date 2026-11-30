@@ -1,30 +1,30 @@
 {
   "measures": {
-    "fuzzy_match_percent": 0.16493519,
+    "fuzzy_match_percent": 0.1877711,
     "total_code": "975656",
-    "matched_code": "1556",
-    "matched_code_percent": 0.15948243,
+    "matched_code": "1832",
+    "matched_code_percent": 0.1877711,
     "matched_data_percent": 100.0,
     "total_functions": 1956,
-    "matched_functions": 28,
-    "matched_functions_percent": 1.4314928,
+    "matched_functions": 30,
+    "matched_functions_percent": 1.5337423,
     "complete_data_percent": 100.0,
-    "total_units": 48
+    "total_units": 49
   },
   "units": [
     {
       "name": "core/__unrecovered_range_8001457C",
       "measures": {
-        "total_code": "15884",
+        "total_code": "15684",
         "matched_data_percent": 100.0,
-        "total_functions": 72,
+        "total_functions": 71,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "15884",
+          "size": "15684",
           "metadata": {}
         }
       ],
@@ -454,12 +454,6 @@
           "size": "684",
           "metadata": {},
           "address": "15000"
-        },
-        {
-          "name": "CameraActivate",
-          "size": "200",
-          "metadata": {},
-          "address": "15684"
         }
       ],
       "metadata": {
@@ -468,12 +462,52 @@
       }
     },
     {
-      "name": "core/CameraDisplay",
+      "name": "core/CameraActivate",
       "measures": {
-        "fuzzy_match_percent": 70.0,
-        "total_code": "76",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "200",
+        "matched_code": "200",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "200",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "CameraActivate",
+          "size": "200",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/camera_calls.c"
+      }
+    },
+    {
+      "name": "core/CameraDisplay",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "76",
+        "matched_code": "76",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -481,7 +515,7 @@
         {
           "name": ".text",
           "size": "76",
-          "fuzzy_match_percent": 70.0,
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -489,7 +523,7 @@
         {
           "name": "CameraDisplay",
           "size": "76",
-          "fuzzy_match_percent": 70.0,
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }

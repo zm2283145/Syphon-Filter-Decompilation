@@ -1,8 +1,9 @@
 """Execute the original caller/display code with one explicit activation stub.
 
-CameraActivate is not claimed as recovered here. Both sides receive the same
-activation result and display-pointer side effect. Real display instructions
-execute on the MIPS side; native and guest C execute the verified adapter.
+This module isolates caller contracts despite the callee now being recovered.
+Both sides receive the same arbitrary activation result and pointer side effect.
+Real display instructions execute on the MIPS side; native and guest C execute
+the verified adapter. test_camera_activation checks the actual activation chain.
 """
 import ctypes
 import json
@@ -25,7 +26,8 @@ MATCHING = json.loads((ROOT / 'config/ps1_matching.json').read_text())
 
 @pytest.mark.parametrize('build_name', ['prototype-1998-11-11', 'retail-1.0', 'retail-1.1'])
 @pytest.mark.parametrize('implementation', ['native_layout', 'xport_bridge', 'xport_dispatch'])
-def test_activation_then_display_against_original_calls(native, sandbox, build_name, implementation):
+def test_activation_then_display_against_original_calls(caller_contract_native, sandbox, build_name, implementation):
+    native = caller_contract_native
     path = ROOT / 'analysis' / build_name / 'extracted/SCUS_942.40'
     if not path.exists():
         pytest.skip('Local original executable not supplied')
@@ -36,7 +38,8 @@ def test_activation_then_display_against_original_calls(native, sandbox, build_n
     address_key = 'prototype' if prototype else 'retail'
     caller = FUNCTIONS['CameraActivateAndDisplay']
     display_fn = FUNCTIONS['CameraDisplay']
-    activation = next(f for f in MATCHING['external_functions'] if f['name'] == 'CameraActivate')
+    activation = next(f for f in MATCHING['functions'] if f['name'] == 'CameraActivate')
+    activation = dict(activation, prototype=FUNCTIONS['CameraActivate']['prototype'])
     entry = int(caller[address_key], 16)
     display_entry = int(display_fn[address_key], 16)
     activation_entry = int(activation['prototype' if prototype else 'address'], 16)

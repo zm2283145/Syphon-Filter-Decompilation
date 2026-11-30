@@ -1,5 +1,31 @@
 #include "sf/recovered.h"
 
+int32_t CameraActivate(SfCamera *camera, uint8_t enabled)
+{
+    uint8_t result = 1;
+    int32_t slot;
+    if (enabled == 1)
+        CameraActivate(camera, 0);
+    if (camera == NULL)
+        result = 0;
+    else {
+        for (slot = 0; slot < 2; ++slot) {
+            if (enabled == 1) {
+                if (gCameraList[slot] == 0) {
+                    gCameraList[slot] = (SfAddress)(uintptr_t)camera;
+                    break;
+                }
+            } else if (gCameraList[slot] == (SfAddress)(uintptr_t)camera) {
+                gCameraList[slot] = 0;
+                break;
+            }
+        }
+        if (slot >= 2)
+            result = 0;
+    }
+    return result;
+}
+
 int32_t GameCameraActivate(uint8_t enabled, SfAddress object)
 {
     int32_t result;

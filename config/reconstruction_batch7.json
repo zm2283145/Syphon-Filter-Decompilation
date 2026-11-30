@@ -1,0 +1,52 @@
+{
+  "status": "CameraActivate reconstructed and exact; previously verified CameraDisplay now exact. All 30 reconstructed routines have exact linked retail bytes.",
+  "added_matched_bytes": 276,
+  "cumulative_matched_bytes": 1832,
+  "cumulative_exact_routines": 30,
+  "variable_names": "Authored descriptions and inferred types; original parameters and local names remain unavailable.",
+  "source_attribution": "Original translation-unit ownership unresolved; guest routines remain in src/xport/recovered/camera.c.",
+  "functions": [
+    {
+      "name": "CameraActivate",
+      "prototype": "0x80017F00",
+      "retail": "0x800182C0",
+      "size": 200,
+      "compiler": "gcc-2.7.2-psx",
+      "native_source": "src/recovered/camera_calls.c",
+      "behavior": "Low mode byte 1 recursively removes one prior entry, then inserts in the first empty slot of gCameraList. Other modes remove the first matching entry. Null cameras and unavailable slots return zero; successful operations return one. It does not dereference the camera or clear every duplicate.",
+      "matching_evidence": "Complete linked function hash equals the canonical retail target; prototype and both retail instruction sequences are behavior-checked. A byte-sized local result reproduces the observed initial comparison and return flow; this is not proof of the original declaration."
+    },
+    {
+      "name": "CameraDisplay",
+      "prototype": "0x80017FC8",
+      "retail": "0x80018388",
+      "size": 76,
+      "compiler": "gcc-2.7.2-psx",
+      "native_source": "src/recovered/camera.c",
+      "change": "Express the null/failure block before the flags update and use the pinned PSX compiler; existing verified behavior is preserved.",
+      "previous_status": "Behavior-verified in batch4; compiled bytes were nonmatching until this batch."
+    }
+  ],
+  "globals": [
+    {
+      "name": "gCameraList",
+      "prototype": "0x8010F700",
+      "retail": "0x80115D74",
+      "size": 8,
+      "evidence": "Original prototype map name. Manual review of corresponding absolute-address references in the paired activation functions; exact linked C and original-code behavior comparisons corroborate the retail binding.",
+      "inferred_type": "Two stored 32-bit camera pointers; complete original declaration unavailable."
+    }
+  ],
+  "verification": {
+    "entry_routines": ["CameraActivate", "CameraActivateAndDisplay", "GameCameraActivate", "GameCameraActivateAndDisplay"],
+    "builds": ["prototype-1998-11-11", "retail-1.0", "retail-1.1"],
+    "paths": ["native_layout", "xport_bridge", "xport_dispatch"],
+    "cases_per_entry_build_path": 256,
+    "added_behavior_comparisons": 9216,
+    "cumulative_behavior_comparisons": 29952,
+    "checks": ["recursive activation", "full lists", "first and second slots", "duplicate entries", "null cameras", "non-boolean modes", "low-byte argument truncation", "activation failure followed by display", "global and control-state mutations", "object memory", "saved registers", "GP", "stack pointer"],
+    "remaining_unverified_dependency": "GameCameraSetModeDefault is an explicit host/MIPS stub with the same configured responses and mutations on both sides.",
+    "caller_contract_tests": "A separate host library removes exactly the recovered native/guest CameraActivate definitions and provides a labeled activation stub. It preserves prior arbitrary-result and pointer-side-effect tests. The default library and new real-callee comparisons use the recovered implementation. Test stubs never contribute progress or enter the PS1/production build.",
+    "test_support": "R3000 interpreter adds signed SLTI with independent authored sign/boundary fixtures. No original instruction fixtures or RAM data are tracked."
+  }
+}

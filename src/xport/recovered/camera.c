@@ -2,6 +2,29 @@
 #include "symbol_addresses.h"
 #include "recovered_addresses.h"
 
+sint32 sf_CameraActivate(sint32 camera, uint8 enabled)
+{
+    uint32 slot, value;
+    FUNCTION_MARKER(0x800182C0u, "SCUS_942.40");
+    if (enabled == 1u)
+        sf_CameraActivate(camera, 0u);
+    if (camera == 0)
+        return 0;
+    for (slot = 0u; slot < 2u; ++slot) {
+        value = *SF_DRAFT_PTR(uint32, SF_ADDR_gCameraList + 4u * slot);
+        if (enabled == 1u) {
+            if (value == 0u) {
+                *SF_DRAFT_PTR(uint32, SF_ADDR_gCameraList + 4u * slot) = (uint32)camera;
+                return 1;
+            }
+        } else if (value == (uint32)camera) {
+            *SF_DRAFT_PTR(uint32, SF_ADDR_gCameraList + 4u * slot) = 0u;
+            return 1;
+        }
+    }
+    return 0;
+}
+
 sint32 sf_GameCameraActivate(uint8 enabled, sint32 object)
 {
     FUNCTION_MARKER(0x80020100u, "SCUS_942.40");

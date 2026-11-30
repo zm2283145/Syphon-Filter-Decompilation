@@ -90,7 +90,8 @@ def test_global_camera_display(native, sandbox, psx_globals, build_name, impleme
 @pytest.mark.parametrize('build_name', ['prototype-1998-11-11', 'retail-1.0', 'retail-1.1'])
 @pytest.mark.parametrize('implementation', ['native_layout', 'xport_bridge', 'xport_dispatch'])
 @pytest.mark.parametrize('name', ['GameCameraActivate', 'GameCameraActivateAndDisplay'])
-def test_global_camera_activation(native, sandbox, psx_globals, build_name, implementation, name):
+def test_global_camera_activation(caller_contract_native, sandbox, psx_globals, build_name, implementation, name):
+    native = caller_contract_native
     path = ROOT / 'analysis' / build_name / 'extracted/SCUS_942.40'
     if not path.exists():
         pytest.skip('Local original executable not supplied')
@@ -109,7 +110,7 @@ def test_global_camera_activation(native, sandbox, psx_globals, build_name, impl
     guest_state = int(symbols['sf_game_camera_control']['address'], 16)
     state_size = symbols['sf_game_camera_control']['size']
     externals = {f['name']: f for f in MATCHING['external_functions']}
-    activation_entry = int(externals['CameraActivate'][symbol_key], 16)
+    activation_entry = int(FUNCTIONS['CameraActivate'][key], 16)
     default_entry = int(externals['GameCameraSetModeDefault'][symbol_key], 16)
     entry = int(caller[key], 16)
 

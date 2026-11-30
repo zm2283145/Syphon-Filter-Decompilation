@@ -191,34 +191,6 @@ sint32 sub_80027C54(sint32 a1)
     return result;
 }
 
-sint32 sf_CameraActivate(sint32 a1, uint8 a2)
-{
-    uint32 slot, value;
-    FUNCTION_MARKER(0x800182C0u, "SCUS_942.40");
-    if (a2 == 1u)
-        sf_CameraActivate(a1, 0u);
-    if (!a1)
-        return 0;
-    for (slot = 0u; slot < 2u; ++slot)
-    {
-        value = r_u32(0x80115D74u + 4u * slot);
-        if (a2 == 1u)
-        {
-            if (!value)
-            {
-                w_u32(0x80115D74u + 4u * slot, (uint32)a1);
-                return 1;
-            }
-        }
-        else if (value == (uint32)a1)
-        {
-            w_u32(0x80115D74u + 4u * slot, 0u);
-            return 1;
-        }
-    }
-    return 0;
-}
-
 static uint32 sf_73b78_request_read(uint32 address)
 {
     XportMemoryRegion region;

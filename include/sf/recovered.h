@@ -188,9 +188,9 @@ SF_API uint32_t EGSHogGetBlockCount(const SfHog *hog);
 SF_API int32_t EGSMath_VectorNegate(const SfVector3 *source, SfVector3 *output);
 SF_API uint32_t CameraActivateAndDisplay(SfCamera *camera, uint8_t enabled);
 
-/* Identified dependency; its implementation has not yet been reconstructed.
- * Matching links the original address. Host checks use a labeled test stub. */
-int32_t CameraActivate(SfCamera *camera, uint8_t enabled);
+SF_API int32_t CameraActivate(SfCamera *camera, uint8_t enabled);
+/* Original symbol name; two stored PS1 pointers inferred from its accesses. */
+extern SfAddress gCameraList[2];
 
 /* Original name from the prototype map; pointer type inferred from its uses. */
 extern SfCamera *gCamera;

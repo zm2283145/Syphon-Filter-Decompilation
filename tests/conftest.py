@@ -17,6 +17,12 @@ def native():
 
 
 @pytest.fixture(scope='session')
+def caller_contract_native():
+    """Explicitly stub activation only in isolated caller-contract comparisons."""
+    return ctypes.CDLL(str(build(stub_activation=True)))
+
+
+@pytest.fixture(scope='session')
 def sandbox():
     size = 0x4000
     if os.name == 'nt':

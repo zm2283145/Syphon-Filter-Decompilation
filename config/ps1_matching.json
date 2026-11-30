@@ -131,7 +131,8 @@
       "name": "CameraDisplay",
       "address": "0x80018388",
       "size": 76,
-      "target_sha256": "e58c5df98cee96c0f7b5dcca8d308a87cf823095e19971395ae86133937e7241"
+      "target_sha256": "e58c5df98cee96c0f7b5dcca8d308a87cf823095e19971395ae86133937e7241",
+      "compiler": "gcc-2.7.2-psx"
     },
     {
       "name": "EGSMath_VectorNegate",
@@ -212,17 +213,16 @@
         "-G8",
         "--dont-force-G0"
       ]
-    }
-  ],
-  "external_functions": [
+    },
     {
       "name": "CameraActivate",
       "address": "0x800182C0",
-      "prototype": "0x80017F00",
       "size": 200,
-      "identity_evidence": "relocation_unique_candidate",
-      "status": "identified dependency; implementation not yet verified"
-    },
+      "target_sha256": "95e6ac82e5ea31b8a9a3ac9d97be697faaf036485c168770c2902da9088467c3",
+      "compiler": "gcc-2.7.2-psx"
+    }
+  ],
+  "external_functions": [
     {
       "name": "GameCameraSetModeDefault",
       "address": "0x8001C9F0",
@@ -252,6 +252,14 @@
       "size": 92,
       "identity_evidence": "partial authored view from paired activation-field references; original global name and full layout unavailable",
       "inferred_type": "partial camera-control view; mode field at offset 0x58"
+    },
+    {
+      "name": "gCameraList",
+      "address": "0x80115D74",
+      "prototype": "0x8010F700",
+      "size": 8,
+      "identity_evidence": "manual review of paired CameraActivate references, then exact linked C and original-code behavior checks",
+      "inferred_type": "two stored PS1 camera pointers; complete original declaration unavailable"
     }
   ]
 }

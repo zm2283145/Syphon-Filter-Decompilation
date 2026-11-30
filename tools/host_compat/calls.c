@@ -1,10 +1,11 @@
-/* Explicit host-only dependency stub, never part of the PS1/production build.
- * It verifies caller behavior without claiming to reconstruct CameraActivate. */
+/* Host-only state and explicit dependency stubs; never in the PS1/port build.
+ * CameraActivate is stubbed only in the separate caller-contract test library. */
 #include "game_draft.h"
 #include "sf/recovered.h"
 
 /* Host storage for a named PS1 global. Guest memory is initialized separately. */
 SfCamera *gCamera;
+SfAddress gCameraList[2];
 SfGameCameraControl sf_game_camera_control;
 
 static uint32 default_mode_replace;
@@ -15,6 +16,7 @@ static uint32 default_mode_arguments[3];
 
 uint32 sf_test_get_camera(void) { return (uint32)(uintptr_t)gCamera; }
 uintptr_t sf_test_camera_control_address(void) { return (uintptr_t)&sf_game_camera_control; }
+uintptr_t sf_test_camera_list_address(void) { return (uintptr_t)gCameraList; }
 
 void sf_test_configure_default_mode(uint32 replace, uint32 camera, sint32 mode)
 {
@@ -87,6 +89,7 @@ uint32 sf_test_activation_calls(void) { return activation_calls; }
 uint32 sf_test_activation_camera(void) { return activation_camera; }
 uint32 sf_test_activation_mode(void) { return activation_mode; }
 
+#ifdef SF_CALLER_CONTRACT_TEST
 int32_t CameraActivate(SfCamera *camera, uint8_t enabled)
 {
     ++activation_calls;
@@ -101,3 +104,4 @@ sint32 sf_CameraActivate(sint32 camera, uint8 enabled)
 {
     return CameraActivate((SfCamera *)(uintptr_t)(uint32)camera, enabled);
 }
+#endif

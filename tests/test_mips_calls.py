@@ -89,3 +89,11 @@ def test_overlapping_data_regions_cannot_hide_memory_changes():
     with pytest.raises(ValueError, match='overlapping data'):
         execute(packed(0), 0x80010000, [], bytearray(16), 0x10000000,
                 data_regions={0x10000004: bytearray(8)})
+
+
+@pytest.mark.parametrize('value,bound,expected', [
+    (0xffffffff, 2, 1), (0x80000000, -1, 1), (0, -1, 0), (1, 2, 1), (2, 2, 0)])
+def test_slti_uses_signed_word_and_signed_immediate(value, bound, expected):
+    code = packed(immediate(10, 4, 2, bound), register(8, 31, 0, 0), 0)
+    actual, _ = execute(code, 0x80010000, [value], bytearray(16), 0x10000000)
+    assert actual == expected

@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "e9873fa251860511296d5795106066b87b55537b6f2b94fba03a748214d22d6e",
+  "source_digest": "7e6584358e8b48136ae78e03c10a0f17c2d2ce10d5798e3d601be8999d4566ac",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -192,13 +192,13 @@
     {
       "name": "CameraDisplay",
       "source_path": "src/recovered/camera.c",
-      "compiler": "gcc-2.7.2-cdk",
+      "compiler": "gcc-2.7.2-psx",
       "assembler_flags": [],
       "address": "0x80018388",
       "target_size": 76,
-      "compiled_size": 80,
-      "compiled_sha256": "4f1c27cd4d3cd95bff6c69fdd1d007288bc4b4c34d74f6a511a6625564fef823",
-      "exact": false
+      "compiled_size": 76,
+      "compiled_sha256": "e58c5df98cee96c0f7b5dcca8d308a87cf823095e19971395ae86133937e7241",
+      "exact": true
     },
     {
       "name": "EGSMath_VectorNegate",
@@ -328,6 +328,17 @@
       "target_size": 52,
       "compiled_size": 52,
       "compiled_sha256": "ad1ca133bc806bd94d8a603092f02feea23256f8dcddc8eb48e4c5e7cb71e94b",
+      "exact": true
+    },
+    {
+      "name": "CameraActivate",
+      "source_path": "src/recovered/camera_calls.c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "address": "0x800182C0",
+      "target_size": 200,
+      "compiled_size": 200,
+      "compiled_sha256": "95e6ac82e5ea31b8a9a3ac9d97be697faaf036485c168770c2902da9088467c3",
       "exact": true
     }
   ]

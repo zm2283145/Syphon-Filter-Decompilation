@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def selected_bridge_source(out):
+def selected_bridge_source(out, stub_activation=False):
     """Compile the actual verified production bodies without unfinished drafts.
 
     Selection is by function name; bodies are copied verbatim from tracked C.
@@ -17,6 +17,8 @@ def selected_bridge_source(out):
     from organize_xport import functions
     manifest = json.loads((ROOT / 'config/recovered_functions.json').read_text())
     requested = {'sf_' + f['name'] for f in manifest['functions']}
+    if stub_activation:
+        requested.discard('sf_CameraActivate')
     requested.add('sf_recovered_callbacks')
     selected = {}
     for path in sorted((ROOT / 'src/xport').rglob('*.c')):
@@ -35,11 +37,34 @@ def selected_bridge_source(out):
     return target
 
 
-def build():
-    out = ROOT / 'local/build'
+def build(stub_activation=False):
+    """Default uses real recovered callees; optional DLL isolates caller contracts.
+
+    The optional variant removes only CameraActivate's native/guest definitions
+    so the explicit helper can supply arbitrary ABI responses and mutations.
+    Retained production bodies are unchanged. Its output is kept separate from
+    the normal library, including on Windows where loaded DLLs cannot be relinked.
+    """
+    from organize_xport import functions
+    out = ROOT / ('local/build/caller_contract' if stub_activation else 'local/build')
     out.mkdir(parents=True, exist_ok=True)
-    bridge = selected_bridge_source(out)
-    sources = [str(p.relative_to(ROOT)) for p in sorted((ROOT / 'src/recovered').glob('*.c'))] + [str(bridge), 'tools/host_compat/calls.c']
+    bridge = selected_bridge_source(out, stub_activation)
+    sources, removed = [], 0
+    for path in sorted((ROOT / 'src/recovered').glob('*.c')):
+        text = path.read_text()
+        excluded = [f for f in functions(text) if stub_activation and f['name'] == 'CameraActivate']
+        if excluded:
+            for fn in reversed(excluded):
+                text = text[:fn['start']] + text[fn['end']:]
+                removed += 1
+            target = out / path.name
+            target.write_text(text, newline='\n')
+            sources.append(str(target))
+        else:
+            sources.append(str(path.relative_to(ROOT)))
+    if stub_activation and removed != 1:
+        raise ValueError('Caller-contract build must replace exactly one recovered activation body')
+    sources += [str(bridge), 'tools/host_compat/calls.c']
     if os.name == 'nt':
         sources.append('tools/host_compat/memory.c')
         vswhere = Path(os.environ.get('ProgramFiles(x86)', r'C:\Program Files (x86)')) / 'Microsoft Visual Studio/Installer/vswhere.exe'
@@ -58,6 +83,7 @@ def build():
         for index, source in enumerate(sources):
             obj = out / f'verified_{index}.obj'
             subprocess.run([str(compiler), '/nologo', '/c', '/TC', '/std:c11', '/W4', '/WX', '/O2', '/GS-', '/Zl', '/DSF_HOST_TEST',
+                            *(['/DSF_CALLER_CONTRACT_TEST'] if stub_activation else []),
                             '/Itools/host_compat', '/Iinclude', source, '/Fo:' + str(obj)], cwd=ROOT, env=env, check=True)
             objects.append(str(obj))
         subprocess.run([str(compiler.parent / 'link.exe'), '/nologo', '/DLL', '/INCREMENTAL:NO', '/NODEFAULTLIB', '/NOENTRY',
@@ -67,7 +93,8 @@ def build():
     if compiler is None:
         raise RuntimeError('A C compiler is required for host tests')
     target = out / 'libsf_recovered.so'
-    subprocess.run([compiler, '-std=c11', '-Wall', '-Wextra', '-Werror', '-O2', '-fPIC', '-shared', '-Iinclude', '-Itools/host_compat', *sources, '-o', str(target)], cwd=ROOT, check=True)
+    subprocess.run([compiler, '-std=c11', '-Wall', '-Wextra', '-Werror', '-O2', '-fPIC', '-shared', '-Iinclude', '-Itools/host_compat',
+                    *(['-DSF_CALLER_CONTRACT_TEST'] if stub_activation else []), *sources, '-o', str(target)], cwd=ROOT, check=True)
     return target
 
 
