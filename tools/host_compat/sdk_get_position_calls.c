@@ -15,6 +15,7 @@ static void mutate_frame(uint32_t address,uint32_t value)
     uint32_t i;
     if(address!=0)for(i=0;i<3;++i)((volatile uint32_t *)(uintptr_t)(address+0x14u))[i]^=value+i;
 }
+#ifdef SF_SDK_GET_POSITION_CONTRACT_TEST
 int32_t EGSMath_MatrixInvert(const SfFrame *input,SfMatrix32 *output)
 {
     uint32_t i,values[8],before[3];
@@ -36,6 +37,8 @@ int32_t EGSMath_MatrixInvert(const SfFrame *input,SfMatrix32 *output)
     for(i=0;i<3;++i)output->translation[i]=values[5+i]^seed^(0x11110000u+i);
     return (int32_t)invert_result;
 }
+#endif
+
 int32_t ApplyMatrixLV(SfMatrix32 *matrix,const SfVector3 *input,SfVector3 *output)
 {
     uint32_t i,values[3];

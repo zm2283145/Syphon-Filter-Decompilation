@@ -123,14 +123,17 @@ sint32 sf_EGSDeviceGraphicsSetColorMode(uint32 a1)
     return sub_800D7854((*SF_DRAFT_PTR(__int16, (SF_DRAFT_GP + 3112))), (*SF_DRAFT_PTR(__int16, (SF_DRAFT_GP + 3116))), a1);
 }
 
-/* EGSDeviceGraphicsGetResolution: relocation_unique_candidate; file: name_prefix_inference.
- * Moved from game_batch34.c; upstream implementation remains unverified. */
-uint32 sf_EGSDeviceGraphicsGetResolution(uint16 *screen_x, uint16 *screen_y)
+/* Reconstructed ordered halfword getter; see reconstruction_batch22.json.
+ * Existing egsdev.c ownership remains name-prefix inference. */
+uint32 sf_EGSDeviceGraphicsGetResolution(uint16 *width_output,uint16 *height_output)
 {
-    FUNCTION_MARKER(0x800D7A4Cu, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-
-    *screen_x = *SF_DRAFT_PTR(_WORD, (SF_DRAFT_GP + 3112));
-    *screen_y = *SF_DRAFT_PTR(_WORD, (SF_DRAFT_GP + 3116));
+    FUNCTION_MARKER(0x800D7A4Cu,"SCUS_942.40");
+#ifdef SF_PROTOTYPE_19981111
+    const uint32 width=0x80110208u,height=0x8011020cu;
+#else
+    const uint32 width=0x80116890u,height=0x80116894u;
+#endif
+    *(volatile uint16 *)width_output=*SF_DRAFT_PTR(volatile uint16,width);
+    *(volatile uint16 *)height_output=*SF_DRAFT_PTR(volatile uint16,height);
     return 0;
 }

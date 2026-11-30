@@ -107,7 +107,7 @@ def analyze(code,gp,text_range=None):
     for effect in effects:
         if effect[0]=='load':
             _,identifier,ref=effect
-            statements.append('    uint32_t value_'+str(identifier)+' = (uint32_t)'+mem_c(ref)+';')
+            statements.append('    value_'+str(identifier)+' = (uint32_t)'+mem_c(ref)+';')
         else:
             _,ref,value=effect;statements.append('    '+mem_c(ref)+' = ('+ctype(ref['width'])+')('+expression(value)+');');arg_ids|=arguments(value)
         if ref['kind']=='object':arg_ids|=arguments(ref['base'])
@@ -121,14 +121,16 @@ def analyze(code,gp,text_range=None):
         name=f"leaf_g_{ref['address']:08X}_{ref['width']}";declarations.append('extern '+ctype(ref['width'],ref['signed'])+' '+name+('[]'if ref['kind']=='absolute'else'')+';');bindings[name]=ref['address']
     if result is not None:statements.append('    return '+expression(result)+';')
     return dict(family=family,score=score,arity=max(arg_ids)+1 if arg_ids else 0,return_type='uint32_t'if result is not None else'void',
-                declarations=declarations,statements=statements,bindings=bindings,loads=len(loads),stores=len(stores),
+                declarations=declarations,local_declarations=['    uint32_t value_'+str(i)+';'for i in range(len(loads))],
+                statements=statements,bindings=bindings,loads=len(loads),stores=len(stores),
                 abi_status='machine-word draft only; original C signature/types/locals unknown')
 def generate(name,analysis):
     if not re.fullmatch(r'[A-Za-z_]\w*',name):raise ValueError('Unsafe C identifier')
     parameters=', '.join('uint32_t arg'+str(i)for i in range(analysis['arity']))or'void'
     return('/* UNREVIEWED DRAFT: authored machine-word/offset labels, not original types or locals.\n'
             ' * Raw equality is not identity/ABI/native/guest validation or progress credit. */\n#include <stdint.h>\n'+
-            '\n'.join(analysis['declarations'])+'\n'+analysis['return_type']+' '+name+'('+parameters+')\n{\n'+'\n'.join(analysis['statements'])+'\n}\n')
+            '\n'.join(analysis['declarations'])+'\n'+analysis['return_type']+' '+name+'('+parameters+')\n{\n'+
+            '\n'.join(analysis['local_declarations']+analysis['statements'])+'\n}\n')
 
 REG=['zero','at','v0','v1','a0','a1','a2','a3',*[f't{i}'for i in range(8)],*[f's{i}'for i in range(8)],'t8','t9','k0','k1','gp','sp','fp','ra']
 def assembly(name,code,entry,gp):

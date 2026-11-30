@@ -1310,6 +1310,111 @@
       ],
       "target_sha256": "7d94a9deb185bd064d1aa6ec46dff568eb08b237340eb5b508d1b544d6071c5d",
       "prototype_target_sha256": "35548b678fdbfd3e723aaaf3e7888d3b386259d1342579a58ca73a4992a965bf"
+    },
+    {
+      "name": "EGSDeviceGraphicsGetResolution",
+      "address": "0x800D7A4C",
+      "prototype": "0x800D129C",
+      "size": 32,
+      "prototype_size": 32,
+      "target_sha256": "28e9b90f8edb78a869ae234526fee7869ebc04316e795d064e4453addc95b0f5",
+      "prototype_target_sha256": "7736cd786ba77fceafcfe24bb6ca26c7d8ce8fff7d86d298e5c31df795b5093a",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSFrameGetMatrix",
+      "address": "0x800DBBD4",
+      "prototype": "0x800D57F4",
+      "size": 324,
+      "prototype_size": 324,
+      "target_sha256": "6f5d48de3a3157441d4c2cacbab3fc4330ff9e681b5d4653eb0c4472562eda81",
+      "prototype_target_sha256": "91590f82bc68725011bd81a208d7a9dca103dea9e6fcfbbd5ec4c85e16dbede2",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSHogOpen_Common",
+      "address": "0x800df83c",
+      "size": 352,
+      "prototype": "0x800d94c8",
+      "prototype_size": 352,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "0d83db028b0d4766ea5ce4989550d24c0df9c97877a94582dfa7e03b4805d0ef",
+      "prototype_target_sha256": "a22ec580e68bee7173114a60ddc1751386420d842a0e3b99c39793c242f204ad",
+      "rodata": {
+        "address": "0x800139e0",
+        "size": 12,
+        "target_sha256": "596f2178dfa1d323e3d36c731c6ab542ab579c6b8f6c27415a02c4a040dde561",
+        "prototype_address": "0x8001386c",
+        "prototype_target_sha256": "596f2178dfa1d323e3d36c731c6ab542ab579c6b8f6c27415a02c4a040dde561"
+      }
+    },
+    {
+      "name": "EGSHogOpenWithBuffer",
+      "address": "0x800dfae4",
+      "size": 144,
+      "prototype": "0x800d9770",
+      "prototype_size": 144,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "92578ac113ed7bc7cf22251fdb22581ea63abb61fb6630dc57ac2a08ca01100e",
+      "prototype_target_sha256": "5d8bf83594dd7f939d04049555b5993caa8ed2189223d801a7fc841a91f7c141"
+    },
+    {
+      "name": "EGSHogOpen",
+      "address": "0x800dfb74",
+      "size": 120,
+      "prototype": "0x800d9800",
+      "prototype_size": 120,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "b3101a5c3f501090b3eaba6b049b945e2004df32fffc992f1e33aadc5ce8b4e4",
+      "prototype_target_sha256": "459d89a1ee5fabb70340bdc0ddebbdbb1f1c87bbf835c98b46b21daacaa13626"
+    },
+    {
+      "name": "EGSHogClose",
+      "address": "0x800dfc64",
+      "size": 108,
+      "prototype": "0x800d98f0",
+      "prototype_size": 108,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "465f096e4cdcce682a8bdd7de4726a04cdd2bb9f38a4118f6b8bb81661a7280e",
+      "prototype_target_sha256": "a4a581840c1107cdf4ed3325823e13c988df3427741eea4ea19e756477a5f83f"
+    },
+    {
+      "name": "LevelGameObjectIsInvisibleClass",
+      "address": "0x800172B4",
+      "prototype": "0x80016F84",
+      "size": 220,
+      "prototype_size": 220,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "1e9e2b6c6736cb0b4bbae0ecceb3552d1a4f0a2bff09697d2f60497c0f2ab08d",
+      "prototype_target_sha256": "0b2adb8a30c9a694f94d0d8aaeea206547d558dd23383d512dd7114f20d07a87"
     }
   ],
   "external_functions": [
@@ -1357,13 +1462,6 @@
       "prototype": "0x800E4934",
       "status": "unverified SDK math dependency",
       "identity_evidence": "original prototype MAP identity and independently reviewed paired caller references"
-    },
-    {
-      "name": "EGSFrameGetMatrix",
-      "address": "0x800DBBD4",
-      "prototype": "0x800D57F4",
-      "status": "unverified math dependency",
-      "identity_evidence": "prototype MAP name and independently reviewed paired call sites"
     },
     {
       "name": "ApplyTransposeMatrixLV",
@@ -1549,6 +1647,60 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "CompMatrixLV",
+      "address": "0x800EB0D4",
+      "prototype": "0x800E4D24",
+      "status": "unverified numerical dependency; no byte credit"
+    },
+    {
+      "name": "sf_hog_open_malloc",
+      "address": "0x800de414",
+      "prototype": "0x800d8034",
+      "original_prototype_name": "EGSMemMalloc"
+    },
+    {
+      "name": "sf_hog_open_free",
+      "address": "0x800de4a4",
+      "prototype": "0x800d80c4",
+      "original_prototype_name": "EGSMemFree"
+    },
+    {
+      "name": "sf_hog_open_file_size",
+      "address": "0x800df148",
+      "prototype": "0x800d8dd4",
+      "original_prototype_name": "EGSFileGetBufferSize"
+    },
+    {
+      "name": "sf_hog_open_file_read",
+      "address": "0x800df198",
+      "prototype": "0x800d8e24",
+      "original_prototype_name": "EGSFileRead"
+    },
+    {
+      "name": "sf_hog_open_file_close",
+      "address": "0x800df3b0",
+      "prototype": "0x800d903c",
+      "original_prototype_name": "EGSFileClose"
+    },
+    {
+      "name": "sf_hog_open_file_open",
+      "address": "0x800deef4",
+      "prototype": "0x800d8b80",
+      "original_prototype_name": "EGSFileOpen"
+    },
+    {
+      "name": "sf_hog_open_assert",
+      "address": "0x800ddc34",
+      "prototype": "0x800d7854",
+      "original_prototype_name": "EGSDebugAssert"
+    },
+    {
+      "name": "sf_hog_close_free",
+      "address": "0x800de4a4",
+      "prototype": "0x800d80c4",
+      "original_prototype_name": "EGSMemFree"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -1604,7 +1756,7 @@
       "prototype": "0x80107B84",
       "size": 32,
       "proven_read_bytes": 18,
-      "identity_evidence": "original prototype MAP name and paired rotation-matrix references;32-byte authored view, only18 bytes read here"
+      "identity_evidence": "Direct prototype MAP name with independently corroborated retail address; complete32B read by recovered GetMatrix. Authored partial matrix view, original allocation/declaration/source extent unknown; no data payload provided."
     },
     {
       "name": "sf_ui_weapon_view",
@@ -1951,32 +2103,65 @@
       "note": "Observed32-bit state word also accessed by paired preceding SetVideoMode. Unsized matching extern preserves absolute load; no full original extent/content/name claim. Reuse canonical guestRAM."
     },
     {
-      "name": "sf_msg_next_tick_word",
+      "name": "gNextTickAllowMsgLongText",
       "address": "0x801168c8",
       "prototype": "0x8011023c",
       "size": 4,
-      "identity_evidence": "Observed word view from independent original instruction references; original identifier/type/full allocation/source ownership unknown; canonical guest RAM."
+      "identity_evidence": "Direct original prototype MAP name, independently corroborated retail word address and complete batch21 routine. Authored uint32 linker view; original full declaration/allocation/source ownership unknown."
     },
     {
-      "name": "sf_face_collision_enable_word",
+      "name": "gPointSourceCount",
       "address": "0x801164c4",
       "prototype": "0x8010fe18",
       "size": 4,
-      "identity_evidence": "Observed word view from independent original instruction references; original identifier/type/full allocation/source ownership unknown; canonical guest RAM."
+      "identity_evidence": "Direct original prototype MAP name, independently corroborated retail word address and complete batch21 routine. Authored uint32 linker view; original full declaration/allocation/source ownership unknown."
     },
     {
       "name": "sf_face_collision_animation_a",
       "address": "0x8012fa40",
       "prototype": "0x8012fbc8",
       "size": 4,
-      "identity_evidence": "Observed word view from independent original instruction references; original identifier/type/full allocation/source ownership unknown; canonical guest RAM."
+      "identity_evidence": "Authored4B word view at original gPointSourceArray+0x08 or+0x28, independently corroborated in original routines. These are field aliases, not separately named original globals; full array declaration/allocation/source ownership unknown."
     },
     {
       "name": "sf_face_collision_animation_b",
       "address": "0x8012fa60",
       "prototype": "0x8012fbe8",
       "size": 4,
-      "identity_evidence": "Observed word view from independent original instruction references; original identifier/type/full allocation/source ownership unknown; canonical guest RAM."
+      "identity_evidence": "Authored4B word view at original gPointSourceArray+0x08 or+0x28, independently corroborated in original routines. These are field aliases, not separately named original globals; full array declaration/allocation/source ownership unknown."
+    },
+    {
+      "name": "sf_device_resolution_width",
+      "address": "0x80116890",
+      "prototype": "0x80110208",
+      "size": 2
+    },
+    {
+      "name": "sf_device_resolution_height",
+      "address": "0x80116894",
+      "prototype": "0x8011020c",
+      "size": 2
+    },
+    {
+      "name": "sf_hog_open_invalid_name",
+      "address": "0x80116624",
+      "prototype": "0x8010ff64",
+      "size": 1,
+      "note": "Address-only identity used in raw pointer equality; no observed content/object extent/initializer or original identifier. One byte is the minimum authored linker-binding extent, not an original allocation-size or content claim."
+    },
+    {
+      "name": "gameObjectsInfo",
+      "address": "0x80115CCC",
+      "prototype": "0x8010F660",
+      "size": 4,
+      "identity_evidence": "Direct original prototype MAP pointer-word name and independently paired original GP load. Partial typed stride views do not establish original full declaration/allocation."
+    },
+    {
+      "name": "gameObjectsModelInfo",
+      "address": "0x80116B98",
+      "prototype": "0x80110490",
+      "size": 4,
+      "identity_evidence": "Direct original prototype MAP pointer-word name and independently paired original GP load. Partial typed stride views do not establish original full declaration/allocation."
     }
   ]
 }

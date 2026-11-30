@@ -1,5 +1,7 @@
 #ifndef SF_TEST_GAME_DRAFT_H
 #define SF_TEST_GAME_DRAFT_H
+#include "frame_matrix_dependencies.h"
+#include "hog_sdk_dependencies.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <stdlib.h>
@@ -343,4 +345,24 @@ SF_TEST_EXPORT uint32 sf_EGSDeviceSetVideoType(uint32 value);
 SF_TEST_EXPORT sint32 sf_EGSDeviceGetVideoType(void);
 SF_TEST_EXPORT uint32 sf_SetNextTickAllowMsgLongText(uint32 tick_word);
 SF_TEST_EXPORT uint32 sf_EGSDisplayRegisterFaceCollisionAnim(uint32 animation_word);
+SF_TEST_EXPORT uint32 sf_EGSDeviceGraphicsGetResolution(uint16 *width_output,uint16 *height_output);
+
+SF_TEST_EXPORT sint32 sf_EGSHogOpen_Common(sint32 file,sint32 unused_word,uint32 output,sint32 buffer_word,sint32 capacity);
+SF_TEST_EXPORT sint32 sf_EGSHogOpenWithBuffer(sint32 name,sint32 passthrough_word,uint32 output,sint32 buffer_word,sint32 capacity);
+SF_TEST_EXPORT sint32 sf_EGSHogOpen(uint32 name,sint32 passthrough_word,uint32 output);
+
+SF_TEST_EXPORT uint32 sf_hog_open_malloc_guest(uint32 bytes);
+SF_TEST_EXPORT void sf_hog_open_free_guest(uint32 address_word);
+SF_TEST_EXPORT uint32 sf_hog_open_file_size_guest(uint32 file,uint32 size_output);
+SF_TEST_EXPORT uint32 sf_hog_open_file_read_guest(uint32 file,uint32 buffer_word,uint32 bytes,uint32 read_output);
+SF_TEST_EXPORT uint32 sf_hog_open_file_close_guest(uint32 file_pointer);
+SF_TEST_EXPORT uint32 sf_hog_open_file_open_guest(uint32 name,uint32 file_output);
+SF_TEST_EXPORT void sf_hog_open_assert_guest(uint32 first,uint32 zero,uint32 filename,uint32 line);
+SF_TEST_EXPORT void sf_hog_close_free_guest(uint32 word);
+typedef uint32 (*SfHogOpenHook)(uint32,uint32,uint32,uint32,uint32);
+SF_TEST_EXPORT void sf_test_hog_open_hook(SfHogOpenHook hook);
+SF_TEST_EXPORT uint32 sf_test_hog_open_errors(void);
+SF_TEST_EXPORT sint32 sf_EGSHogClose(uint32 output);
+SF_TEST_EXPORT uint32 sf_LevelGameObjectIsInvisibleClass(sint16 index);
+
 #endif

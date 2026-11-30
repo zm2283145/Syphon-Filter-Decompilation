@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "29fc275f53fc628e94a4f4f6d5f7c102a47004e315bfc09563b6a7251647b0a1",
+  "source_digest": "c20bc9033efd965bf23b02c58fc681782b1c9ae9cea1c270fb17cdf510daba83",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -1795,6 +1795,119 @@
       "target_size": 36,
       "compiled_size": 36,
       "compiled_sha256": "7d94a9deb185bd064d1aa6ec46dff568eb08b237340eb5b508d1b544d6071c5d",
+      "exact": true
+    },
+    {
+      "name": "EGSDeviceGraphicsGetResolution",
+      "source_path": "src/recovered/device_resolution.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800D7A4C",
+      "target_size": 32,
+      "compiled_size": 32,
+      "compiled_sha256": "28e9b90f8edb78a869ae234526fee7869ebc04316e795d064e4453addc95b0f5",
+      "exact": true
+    },
+    {
+      "name": "EGSFrameGetMatrix",
+      "source_path": "src/recovered/frame_get_matrix.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800DBBD4",
+      "target_size": 324,
+      "compiled_size": 324,
+      "compiled_sha256": "6f5d48de3a3157441d4c2cacbab3fc4330ff9e681b5d4653eb0c4472562eda81",
+      "exact": true
+    },
+    {
+      "name": "EGSHogOpen_Common",
+      "source_path": "src/recovered/hog_open.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800df83c",
+      "target_size": 352,
+      "compiled_size": 352,
+      "compiled_sha256": "0d83db028b0d4766ea5ce4989550d24c0df9c97877a94582dfa7e03b4805d0ef",
+      "exact": true,
+      "rodata": {
+        "address": "0x800139e0",
+        "target_size": 12,
+        "compiled_address": "0x800139E0",
+        "compiled_size": 12,
+        "compiled_sha256": "596f2178dfa1d323e3d36c731c6ab542ab579c6b8f6c27415a02c4a040dde561",
+        "exact": true
+      }
+    },
+    {
+      "name": "EGSHogOpenWithBuffer",
+      "source_path": "src/recovered/hog_open.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800dfae4",
+      "target_size": 144,
+      "compiled_size": 144,
+      "compiled_sha256": "92578ac113ed7bc7cf22251fdb22581ea63abb61fb6630dc57ac2a08ca01100e",
+      "exact": true
+    },
+    {
+      "name": "EGSHogOpen",
+      "source_path": "src/recovered/hog_open.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800dfb74",
+      "target_size": 120,
+      "compiled_size": 120,
+      "compiled_sha256": "b3101a5c3f501090b3eaba6b049b945e2004df32fffc992f1e33aadc5ce8b4e4",
+      "exact": true
+    },
+    {
+      "name": "EGSHogClose",
+      "source_path": "src/recovered/hog_close.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800dfc64",
+      "target_size": 108,
+      "compiled_size": 108,
+      "compiled_sha256": "465f096e4cdcce682a8bdd7de4726a04cdd2bb9f38a4118f6b8bb81661a7280e",
+      "exact": true
+    },
+    {
+      "name": "LevelGameObjectIsInvisibleClass",
+      "source_path": "src/recovered/level_object_class.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800172B4",
+      "target_size": 220,
+      "compiled_size": 220,
+      "compiled_sha256": "1e9e2b6c6736cb0b4bbae0ecceb3552d1a4f0a2bff09697d2f60497c0f2ab08d",
       "exact": true
     }
   ]

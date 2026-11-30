@@ -130,11 +130,7 @@ typedef struct SfFrameNode {
     uint8_t dirty_2c, unknown_2d[3];
 } SfFrameNode;
 
-typedef struct SfMatrix32 {
-    uint16_t rotation[9];
-    uint16_t padding_12;
-    uint32_t translation[3];
-} SfMatrix32;
+#include "sf/matrix32.h"
 
 
 typedef struct SfCameraShake {
@@ -263,7 +259,7 @@ SF_API int32_t EGSFrameSetPosition(SfFrame *frame,SfAddress relative,const SfVec
 SF_API int32_t EGSFrameGetOrientation(SfAddress frame,SfAddress relative,SfVector3 *orientation);
 SF_API int32_t EGSFrameGetRotationMatrix(SfMatrix32 *frame,SfMatrix32 *relative,SfMatrix32 *output);
 int32_t EGSFrameTransformPoint(const SfVector3 *input,SfAddress from,SfAddress to,SfVector3 *output);
-int32_t EGSMath_MatrixInvert(const SfFrame *input,SfMatrix32 *output);
+SF_API int32_t EGSMath_MatrixInvert(const SfFrame *input,SfMatrix32 *output);
 int32_t ApplyMatrixLV(SfMatrix32 *matrix,const SfVector3 *input,SfVector3 *output);
 int32_t TransposeMatrix(SfMatrix32 *input,SfMatrix32 *output);
 int32_t MulMatrix0(SfMatrix32 *left,SfMatrix32 *right,SfMatrix32 *output);
@@ -421,7 +417,7 @@ SF_API int32_t GameSysJoystickGetMode(void);
 SF_API int32_t sub_8001902C(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
 SF_API int32_t sub_800191F0(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
 SF_API int32_t sub_800193EC(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
-int32_t EGSFrameGetMatrix(SfAddress frame, SfAddress relative, uint32_t *matrix);
+SF_API int32_t EGSFrameGetMatrix(SfAddress frame, SfAddress relative, uint32_t *matrix);
 SF_API int32_t EGSGeometry_ReverseTransformVector(SfOffset4 *input, uint32_t *matrix, SfOffset4 *output);
 SF_API int32_t EGSGeometryFIX_VectorGetAngleFromXZPlane(SfOffset4 *input, uint32_t *output);
 SF_API int32_t EGSGeometry_VectorGetXZAngleFromZAxis(SfOffset4 *input, uint32_t *output);
@@ -982,13 +978,89 @@ SF_API uint32_t EGSDisplayRegisterFaceCollisionAnim(uint32_t animation_word);
 #define SF_FACE_COLLISION_B_ADDR 0x8012fa60u
 #endif
 #ifdef SF_PS1_MATCHING
-extern uint32_t sf_msg_next_tick_word,sf_face_collision_enable_word;
+extern uint32_t gNextTickAllowMsgLongText,gPointSourceCount;
 extern uint32_t sf_face_collision_animation_a[],sf_face_collision_animation_b[];
 #else
-#define sf_msg_next_tick_word (*(volatile uint32_t *)sf_draft_guest_ptr(SF_MSG_NEXT_TICK_ADDR))
-#define sf_face_collision_enable_word (*(volatile uint32_t *)sf_draft_guest_ptr(SF_FACE_COLLISION_ENABLE_ADDR))
+#define gNextTickAllowMsgLongText (*(volatile uint32_t *)sf_draft_guest_ptr(SF_MSG_NEXT_TICK_ADDR))
+#define gPointSourceCount (*(volatile uint32_t *)sf_draft_guest_ptr(SF_FACE_COLLISION_ENABLE_ADDR))
 #define sf_face_collision_animation_a ((volatile uint32_t *)sf_draft_guest_ptr(SF_FACE_COLLISION_A_ADDR))
 #define sf_face_collision_animation_b ((volatile uint32_t *)sf_draft_guest_ptr(SF_FACE_COLLISION_B_ADDR))
+#endif
+
+/* Authored halfword views; original global names/full declarations unknown. */
+SF_API uint32_t EGSDeviceGraphicsGetResolution(uint16_t *width_output,uint16_t *height_output);
+#ifdef SF_PS1_MATCHING
+extern uint16_t sf_device_resolution_width,sf_device_resolution_height;
+#else
+#ifdef SF_PROTOTYPE_19981111
+#define SF_RES_WIDTH_ADDR 0x80110208u
+#define SF_RES_HEIGHT_ADDR 0x8011020cu
+#else
+#define SF_RES_WIDTH_ADDR 0x80116890u
+#define SF_RES_HEIGHT_ADDR 0x80116894u
+#endif
+#define sf_device_resolution_width (*(volatile uint16_t *)sf_draft_guest_ptr(SF_RES_WIDTH_ADDR))
+#define sf_device_resolution_height (*(volatile uint16_t *)sf_draft_guest_ptr(SF_RES_HEIGHT_ADDR))
+#endif
+
+SF_API int32_t CompMatrixLV(SfMatrix32 *left,const SfFrame *right,SfMatrix32 *output);
+#ifdef SF_PS1_MATCHING
+#define SF_MATRIX_ACCESS(pointer) (pointer)
+#define SF_MATRIX_FRAME(address) ((const SfFrame *)(uintptr_t)(address))
+#else
+#define SF_MATRIX_ACCESS(pointer) ((volatile SfMatrix32 *)(pointer))
+#define SF_MATRIX_FRAME(address) ((const SfFrame *)sf_draft_guest_ptr(address))
+#endif
+
+
+SF_API uint32_t EGSHogOpen_Common(uint32_t file,uint32_t unused_word,uint32_t *output,uint32_t buffer_word,uint32_t capacity);
+SF_API uint32_t EGSHogOpenWithBuffer(const char *name,uint32_t passthrough_word,uint32_t *output,uint32_t buffer_word,uint32_t capacity);
+SF_API uint32_t EGSHogOpen(const char *name,uint32_t passthrough_word,uint32_t *output);
+uint32_t sf_hog_open_malloc(uint32_t bytes);
+void sf_hog_open_free(uint32_t address_word);
+uint32_t sf_hog_open_file_size(uint32_t file,uint32_t *size_output);
+uint32_t sf_hog_open_file_read(uint32_t file,uint32_t buffer_word,uint32_t bytes,uint32_t *read_output);
+uint32_t sf_hog_open_file_close(uint32_t *file);
+uint32_t sf_hog_open_file_open(const char *name,uint32_t *file_output);
+void sf_hog_open_assert(uint32_t first,uint32_t zero,const char *filename,uint32_t line);
+#ifdef SF_PS1_MATCHING
+extern const char sf_hog_open_invalid_name[];
+#else
+#ifdef SF_PROTOTYPE_19981111
+#define sf_hog_open_invalid_name ((const char *)(uintptr_t)0x8010ff64u)
+#else
+#define sf_hog_open_invalid_name ((const char *)(uintptr_t)0x80116624u)
+#endif
+#endif
+
+SF_API uint32_t EGSHogClose(uint32_t *output);
+
+void sf_hog_close_free(uint32_t word);
+/* Authored minimum stride views; original record types/members unknown. */
+typedef struct SfLevelObjectRecord76 {uint32_t definition_00;uint8_t opaque04[72];} SfLevelObjectRecord76;
+typedef struct SfLevelModelRecord20 {int16_t class_00;uint8_t opaque02[18];} SfLevelModelRecord20;
+SF_API uint32_t LevelGameObjectIsInvisibleClass(int16_t index);
+#ifdef SF_PS1_MATCHING
+extern SfLevelObjectRecord76 *gameObjectsInfo;
+extern SfLevelModelRecord20 *gameObjectsModelInfo;
+#define SF_LEVEL_INVISIBLE_OBJECT(index) (&gameObjectsInfo[(int32_t)(index)])
+#define SF_LEVEL_INVISIBLE_MODEL(index) (&gameObjectsModelInfo[(uint32_t)(index)])
+#else
+#ifdef SF_PROTOTYPE_19981111
+#define SF_LEVEL_OBJECT_WORD_ADDRESS 0x8010f660u
+#define SF_LEVEL_MODEL_WORD_ADDRESS 0x80110490u
+#else
+#define SF_LEVEL_OBJECT_WORD_ADDRESS 0x80115cccu
+#define SF_LEVEL_MODEL_WORD_ADDRESS 0x80116b98u
+#endif
+static __inline uint32_t sf_level_invisible_ram(uint32_t address)
+{return address<0x200000u?(address|0x80000000u):address;}
+#define SF_LEVEL_INVISIBLE_RAM(a) sf_level_invisible_ram((uint32_t)(a))
+#define SF_LEVEL_INVISIBLE_POINTER(type,a) ((volatile type *)sf_draft_guest_ptr(SF_LEVEL_INVISIBLE_RAM(a)))
+#define SF_LEVEL_INVISIBLE_OBJECT(index) SF_LEVEL_INVISIBLE_POINTER(SfLevelObjectRecord76,*SF_LEVEL_INVISIBLE_POINTER(uint32_t,SF_LEVEL_OBJECT_WORD_ADDRESS)+76u*(uint32_t)(int32_t)(index))
+#define SF_LEVEL_INVISIBLE_MODEL(index) SF_LEVEL_INVISIBLE_POINTER(SfLevelModelRecord20,*SF_LEVEL_INVISIBLE_POINTER(uint32_t,SF_LEVEL_MODEL_WORD_ADDRESS)+20u*(uint32_t)(index))
+_Static_assert(sizeof(SfLevelObjectRecord76)==76 && offsetof(SfLevelObjectRecord76,definition_00)==0,"observed object stride/word");
+_Static_assert(sizeof(SfLevelModelRecord20)==20 && offsetof(SfLevelModelRecord20,class_00)==0,"observed model stride/halfword");
 #endif
 
 #endif

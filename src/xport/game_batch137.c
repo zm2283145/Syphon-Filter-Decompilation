@@ -52,31 +52,4 @@ sint32 sub_8014D118(void)
     return 0;
 }
 
-uint32 sf_LevelGameObjectIsInvisibleClass(sint16 index)
-{
-    sint32 kind;
-    uint32 row, definition;
-    FUNCTION_MARKER(0x800172B4u, "SCUS_942.40.DEP");
-    if (index == 666)
-        kind = 666;
-    else
-    {
-        row = r_u32(SF_ADDR_gameObjectsInfo) + 76u * (uint32)(sint32)index;
-        definition = r_u32(row);
-        kind = r_s16(r_u32(SF_ADDR_gameObjectsModelInfo) + 20u * definition);
-    }
-    switch (kind)
-    {
-        case 14:
-        case 24:
-        case 34:
-        case 93:
-        case 95:
-        case 115:
-        case 116:
-        case 119:
-            return 1u;
-        default:
-            return 0u;
-    }
-}
+/* Class predicate reconstructed in recovered/level_object_class.c. */

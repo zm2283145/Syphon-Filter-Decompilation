@@ -339,10 +339,6 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
         *result = (uint32)sf_LevelGetModel((sint32)args[0], (uint32)args[1]);
         return 1;
-    case 0x800172B4u:
-        if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sf_LevelGameObjectIsInvisibleClass((sint16)args[0]);
-        return 1;
     case 0x80017390u:
         *result = (uint32)sf_LevelSetupLights();
         return 1;

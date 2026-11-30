@@ -38,7 +38,7 @@ def test_move_real_position_chain(request,sandbox,build_name,implementation,name
     if name=='EGSFrameMoveLocal':
         address=META['EGSFrameMove'][1 if proto else 0]
         regions[address]=image['data'][address-image['load']:address-image['load']+148]
-    library=request.getfixturevalue('prototype_native'if proto else'native')
+    library=request.getfixturevalue('prototype_sdk_contract_native'if proto else'sdk_contract_native')
     get_configure=api(library,'sf_test_sdk_get_position_configure',[ctypes.c_uint32]*7,None)
     get_count=api(library,'sf_test_sdk_get_position_count',[],ctypes.c_uint32)
     get_event=api(library,'sf_test_sdk_get_position_event',[ctypes.c_uint32]*2,ctypes.c_size_t)

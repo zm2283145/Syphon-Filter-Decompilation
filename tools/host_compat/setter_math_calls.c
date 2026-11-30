@@ -23,6 +23,7 @@ static uintptr_t *record(uint32 kind,uintptr_t a,uintptr_t b,uintptr_t c)
     row[0]=kind;row[1]=a;row[2]=b;row[3]=c;++count;
     return row;
 }
+#ifdef SF_GET_MATRIX_CALLER_CONTRACT_TEST
 int32_t EGSFrameGetMatrix(SfAddress frame,SfAddress relative,uint32_t *matrix)
 {
     uint32 i;
@@ -31,6 +32,8 @@ int32_t EGSFrameGetMatrix(SfAddress frame,SfAddress relative,uint32_t *matrix)
     if(flags&1u)G32(packet+0x20u)+=1u;
     return (int32_t)response;
 }
+#endif
+
 SfOffset4 *ApplyTransposeMatrixLV(uint32_t *matrix,SfOffset4 *input,SfOffset4 *output)
 {
     uint32 i,x,y,z,m[8],v[3];

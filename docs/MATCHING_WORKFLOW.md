@@ -43,6 +43,12 @@ alternative preprocessor tokens or non-ASCII encoding inputs disable reuse.
 Library contents are hashed before reuse and concurrent builds share a lock.
 Unchanged generated bridge files retain their timestamps.
 
+Keep ordinary shared macros on one line when possible. A continued macro
+activates the conservative line-splicing safeguard for the whole scanned
+header and disables host reuse. Batch22 folded two such macros into equivalent
+single lines; actual consecutive builds then reused the same verified library
+path, hash and timestamp on Windows and Linux. The safeguard remains intact.
+
 PS1 builds preprocess every function, then reuse compilation/assembly/linking only
 when the preprocessed bytes, complete linker script, selected tool contents and
 settings agree. Every hit still passes ELF ownership, raw code and read-only-data

@@ -574,6 +574,43 @@ case 0x8004C758u:
     case 0x800cc72cu:
         if(argc<1u || args==NULL)return -1;
         *result=sf_EGSDisplayRegisterFaceCollisionAnim(args[0]);return 1;
+    case 0x800D7A4Cu:
+    {
+        uint32 a,b;
+        if(argc<2u || args==NULL)return -2;
+        a=args[0];b=args[1];
+        if(a<0x00200000u)a|=0x80000000u;
+        if(b<0x00200000u)b|=0x80000000u;
+        *result=sf_EGSDeviceGraphicsGetResolution(SF_DRAFT_PTR(uint16,a),SF_DRAFT_PTR(uint16,b));
+        return 1;
+    }
+case 0x800DBBD4u:
+    if(argc<3||!args)return -3;
+    if(result)*result=(uint32)sf_EGSFrameGetMatrix(args[0],args[1],(sint32)args[2]);
+    else(void)sf_EGSFrameGetMatrix(args[0],args[1],(sint32)args[2]);
+    return 1;
+
+    case 0x800DF83Cu:
+        if(argc<5u || args==NULL)return -5;
+        *result=(uint32)sf_EGSHogOpen_Common((sint32)args[0],(sint32)args[1],args[2],(sint32)args[3],(sint32)args[4]);return 1;
+    case 0x800DFAE4u:
+        if(argc<5u || args==NULL)return -5;
+        *result=(uint32)sf_EGSHogOpenWithBuffer((sint32)args[0],(sint32)args[1],args[2],(sint32)args[3],(sint32)args[4]);return 1;
+    case 0x800DFB74u:
+        if(argc<3u || args==NULL)return -3;
+        *result=(uint32)sf_EGSHogOpen(args[0],(sint32)args[1],args[2]);return 1;
+
+    case 0x800DFC64u:
+    {
+        if(argc<1 || args==0)return -1;
+        *result=(uint32)sf_EGSHogClose(args[0]);
+        return 1;
+    }
+
+case 0x800172B4u:
+    if(argc<1u || args==NULL)return -1;
+    *result=sf_LevelGameObjectIsInvisibleClass((sint16)args[0]);return 1;
+
     default:
         return 0;
     }

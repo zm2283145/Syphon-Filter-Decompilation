@@ -1,0 +1,236 @@
+{
+  "status": "Seven authored C routines reproduce complete supplied retail/prototype functions, with integrated original comparisons and full Windows/Linux host validation. Exact status is independently enforced by the fresh PS1/report publication gates.",
+  "functions": [
+    {
+      "name": "EGSDeviceGraphicsGetResolution",
+      "address": "0x800D7A4C",
+      "prototype": "0x800D129C",
+      "size": 32,
+      "prototype_size": 32,
+      "target_sha256": "28e9b90f8edb78a869ae234526fee7869ebc04316e795d064e4453addc95b0f5",
+      "prototype_target_sha256": "7736cd786ba77fceafcfe24bb6ca26c7d8ce8fff7d86d298e5c31df795b5093a",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSFrameGetMatrix",
+      "address": "0x800DBBD4",
+      "prototype": "0x800D57F4",
+      "size": 324,
+      "prototype_size": 324,
+      "target_sha256": "6f5d48de3a3157441d4c2cacbab3fc4330ff9e681b5d4653eb0c4472562eda81",
+      "prototype_target_sha256": "91590f82bc68725011bd81a208d7a9dca103dea9e6fcfbbd5ec4c85e16dbede2",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSHogOpen_Common",
+      "address": "0x800df83c",
+      "size": 352,
+      "prototype": "0x800d94c8",
+      "prototype_size": 352,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "0d83db028b0d4766ea5ce4989550d24c0df9c97877a94582dfa7e03b4805d0ef",
+      "prototype_target_sha256": "a22ec580e68bee7173114a60ddc1751386420d842a0e3b99c39793c242f204ad",
+      "rodata": {
+        "address": "0x800139e0",
+        "size": 12,
+        "target_sha256": "596f2178dfa1d323e3d36c731c6ab542ab579c6b8f6c27415a02c4a040dde561",
+        "prototype_address": "0x8001386c",
+        "prototype_target_sha256": "596f2178dfa1d323e3d36c731c6ab542ab579c6b8f6c27415a02c4a040dde561"
+      }
+    },
+    {
+      "name": "EGSHogOpenWithBuffer",
+      "address": "0x800dfae4",
+      "size": 144,
+      "prototype": "0x800d9770",
+      "prototype_size": 144,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "92578ac113ed7bc7cf22251fdb22581ea63abb61fb6630dc57ac2a08ca01100e",
+      "prototype_target_sha256": "5d8bf83594dd7f939d04049555b5993caa8ed2189223d801a7fc841a91f7c141"
+    },
+    {
+      "name": "EGSHogOpen",
+      "address": "0x800dfb74",
+      "size": 120,
+      "prototype": "0x800d9800",
+      "prototype_size": 120,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "b3101a5c3f501090b3eaba6b049b945e2004df32fffc992f1e33aadc5ce8b4e4",
+      "prototype_target_sha256": "459d89a1ee5fabb70340bdc0ddebbdbb1f1c87bbf835c98b46b21daacaa13626"
+    },
+    {
+      "name": "EGSHogClose",
+      "address": "0x800dfc64",
+      "size": 108,
+      "prototype": "0x800d98f0",
+      "prototype_size": 108,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "465f096e4cdcce682a8bdd7de4726a04cdd2bb9f38a4118f6b8bb81661a7280e",
+      "prototype_target_sha256": "a4a581840c1107cdf4ed3325823e13c988df3427741eea4ea19e756477a5f83f"
+    },
+    {
+      "name": "LevelGameObjectIsInvisibleClass",
+      "address": "0x800172B4",
+      "prototype": "0x80016F84",
+      "size": 220,
+      "prototype_size": 220,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "1e9e2b6c6736cb0b4bbae0ecceb3552d1a4f0a2bff09697d2f60497c0f2ab08d",
+      "prototype_target_sha256": "0b2adb8a30c9a694f94d0d8aaeea206547d558dd23383d512dd7114f20d07a87"
+    }
+  ],
+  "added_matched_code_bytes": 1300,
+  "cumulative_matched_code_bytes": 16364,
+  "cumulative_exact_routines": 144,
+  "scope": {
+    "main_core_bytes": 975656,
+    "overlays_included": false,
+    "provisional_code_spans": 1967,
+    "unmatched_code_spans": 1823,
+    "source_entries": 1452,
+    "prototype_only_candidates": 506,
+    "unidentified_boundaries": 9,
+    "report_build_groups": 202,
+    "original_relative_source_paths": 35
+  },
+  "source_attribution": "Common directly passes s/egshog.c and line216 to the assertion ABI. That evidence does not establish wrapper or Close ownership. Other new descriptive modules/local names and partial types are authored. No new original relative path is added.",
+  "original_data_names": {
+    "renamed_bindings": [
+      {
+        "before": "sf_msg_next_tick_word",
+        "after": "gNextTickAllowMsgLongText",
+        "prototype": "0x8011023C",
+        "retail": "0x801168C8"
+      },
+      {
+        "before": "sf_face_collision_enable_word",
+        "after": "gPointSourceCount",
+        "prototype": "0x8010FE18",
+        "retail": "0x801164C4"
+      }
+    ],
+    "new_pointer_views": [
+      "gameObjectsInfo",
+      "gameObjectsModelInfo"
+    ],
+    "array_fields": "The existing authored4B aliases remain original gPointSourceArray+0x08/+0x28; no complete original array declaration or data payload is added."
+  },
+  "abi": {
+    "resolution": "Existing full native uint16 output pointer interface, sequential width-read/store then height-read/store, result0. An output can alias the next global read; only2B at each global is observed.",
+    "matrix": "Existing32-bit frame/relative words and full native output pointer retained. Copies use3+3+2 identity or4+4 frame-word groups, followed by four halfword and Yword negations. Result0; helper results ignored. Entire32B identity observation extends the existing view, with the same sole host-test identity owner.",
+    "hog_open": "Five-word Common ABI, wrappers3/5. Allocate8 and publish result before zero check; stage image result before reloading output. Returning short-capacity assertion, unclosed image-allocation failure, cleanup of supplied buffers on error and late output/handle reloads are preserved. Successful Open/Size services must initialize their output words; prior automatic-local contents are never observed by host hooks.",
+    "hog_close": "One mutable4B handle-output address. Zero output/handle/image returns1 without cleanup; otherwise image-free, reload output, handle-free, clear original output, return0. No original direct main JAL caller was found; Open/Close/Close is an authored composition of real original bodies.",
+    "invisible_class": "Signed low16 index,666 returns0 without table reads. Wrapped76B object and20B model strides, signed class halfword; exactly14,24,34,93,95,115,116,119 return1. Original INIT callsite consumes low8, which does not establish the original C return declaration."
+  },
+  "dependencies": {
+    "matrix": "Default real getter uses registered unverified MatrixInvert/CompMatrixLV callbacks, which fail fast when unbound. No math or output fabrication. Explicit SDK/getter/caller contract profiles retain their separate owners. Local inverse padding remains indeterminate; portable contracts do not inspect it. No GTE numerical/hardware credit.",
+    "hog": "Six canonical host SDK callback forwarders preserve scalar ABI and fail fast when unbound; allocation,free,open,read,close/assert internals remain unverified. FileGetBufferSize remains the existing real owner, not a seventh fake service. Default production family aliases call the canonical port SDK; contract profiles substitute only family aliases.",
+    "assertions": "HOG,UI and list assertion aliases have the same original target identity, not independent SDK implementations or production data owners.",
+    "credit": "SDK/host adapters and reused lookup/file-size routines add zero matching bytes and zero extra original-comparison credit."
+  },
+  "ownership": {
+    "state": "New views reuse canonical guest RAM. No new production data owner or original data payload. Native/guest minimum views and observed pointer words do not establish full original allocations.",
+    "matrix_header": "Existing32B matrix type and legal byte object-representation helpers share include/sf/matrix32.h. Production guest code includes this header rather than the native test API. Same field layout and static checks retained.",
+    "hog": "Production project selects only the two guest alias TUs plus canonical guest implementations. Native transport,SDK callback registry and scoped providers remain host-only; private runtime/support copies are not linked.",
+    "lifetimes": "Valid lifecycle chains keep the output container outside freed storage. Adversarial alias tests use noninvalidating heap contracts; they do not certify real allocator use-after-free behavior, unsupported mirrors, asynchronous or MMIO effects."
+  },
+  "behavior_comparisons": {
+    "resolution": 4608,
+    "matrix_getter": 9216,
+    "hog_open_family": 38304,
+    "hog_close_and_lifecycle": 32448,
+    "invisible_class": 205917,
+    "added_original_comparisons": 290493,
+    "cumulative_original_comparisons": 1899516,
+    "count_scope": "Per-version/per-route original-versus-C cases counted once. Repeated hosts/reruns, reused original HOG SDK-provider corpus3456, C-only6144 ABI vectors/arity/owner checks, source searches and the previously credited text/face routines are excluded."
+  },
+  "tooling": {
+    "c89": "Strict templates declare temporaries first and retain memory reads at their original effect positions. Nine synthetic regressions plus prior73 cases pass; actual repaired Resolution template matched both compilers. Generated drafts themselves add no credit.",
+    "cache": "Two continued host macros were formatted as single lines to avoid the existing conservative dynamic-header nonce path. No cache-policy relaxation. Both actual shared default builds subsequently reused identical path/hash/mtime on consecutive invocations.",
+    "provider_tests": "Shared profile builds are memoized within the fixed-source provider test process, avoiding full cache-key preprocessing per test case. Source changes still require a new process; publication uses full checks and a fresh PS1 rebuild."
+  },
+  "validation": {
+    "new_family_focused_per_host": 304,
+    "new_family_seconds": {
+      "windows": 264.77,
+      "linux": 266.64
+    },
+    "matrix_provider_and_prior_callers_per_host": 161,
+    "matrix_prior_seconds": {
+      "windows": 355.54,
+      "linux": 538.09
+    },
+    "selected_shared_proofs": 27,
+    "new_shared_routines": 7,
+    "original_name_update_routines": 2,
+    "c89": {
+      "windows_passed": 80,
+      "windows_skipped": 2,
+      "linux_passed": 82
+    },
+    "warm_default_cache": {
+      "win32": {
+        "status": "passed",
+        "first_seconds": 8.251,
+        "warm_seconds": 4.875,
+        "same_verified_path_hash_mtime": true,
+        "header_sha256": "5bd565078608e09f63b97ab60a5c7e35392636bab57b8706b3c627660c36e246"
+      },
+      "linux": {
+        "status": "passed",
+        "first_seconds": 20.56,
+        "warm_seconds": 11.495,
+        "same_verified_path_hash_mtime": true,
+        "header_sha256": "5bd565078608e09f63b97ab60a5c7e35392636bab57b8706b3c627660c36e246"
+      }
+    },
+    "full_host_suites": {
+      "windows": {
+        "collected": 2874,
+        "passed": 2842,
+        "skipped": 32,
+        "failures": 0,
+        "errors": 0,
+        "seconds": 1758.86
+      },
+      "linux": {
+        "collected": 2874,
+        "passed": 2872,
+        "skipped": 2,
+        "failures": 0,
+        "errors": 0,
+        "seconds": 1531.79
+      }
+    },
+    "source_only": "All144 PS1 functions rebuilt fresh with no cache when generating the genuine current-scope report. Final report regeneration, ROM-free fresh verification and complete staged source guard are publication gates; CI independently repeats these checks."
+  },
+  "inventory_limits": "Counts are provisional source-marker/transfer spans, not a complete function census or original compilation-unit count. A separately documented possible interior entry around LevelSetupLights remains under review; no unverified HasModel retail counterpart or overlay load address is invented."
+}

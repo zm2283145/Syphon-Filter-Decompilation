@@ -6,6 +6,7 @@ import shutil
 import subprocess
 from pathlib import Path
 from host_build_cache import LibraryCache, input_key
+from frame_matrix_profiles import frame_matrix_profile
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -76,7 +77,7 @@ def selected_bridge_source(out, stubbed=(), real_root0=False, root0_gte_contract
     if requested != selected.keys():
         raise ValueError(f'Missing verified implementations: {requested - selected.keys()}')
     target = out / 'selected_bridge.c'
-    write_generated(target, '#include "game_draft.h"\n\n' + '\n\n'.join(selected.values()) + '\n')
+    write_generated(target, '#include "game_draft.h"\n#include "sf/recovered.h"\n\n' + '\n\n'.join(selected.values()) + '\n')
     return target
 
 
@@ -87,7 +88,9 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
           stub_magnitude=False, numeric_contract=False, numeric_traps=False,
           real_sprite_xy=False, real_root0=False, root0_gte_contract=False,
           stub_axes_rotation=False, stub_stream_remove=False,
-          stub_frame_positions=False, stub_texture_hog=False):
+          stub_frame_positions=False, stub_texture_hog=False,
+          stub_get_matrix=False, sdk_math_contract=False, get_matrix_contract=False,
+          hog_open_contract=False, hog_open_real_size=False):
     """Default uses real recovered callees; optional DLL isolates caller contracts.
 
     Optional variants remove explicitly selected native/guest definitions so
@@ -117,6 +120,11 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
     the normal library, including on Windows where loaded DLLs cannot be relinked.
     """
     from organize_xport import functions
+    if hog_open_real_size and not hog_open_contract:
+        raise ValueError('Real-size Hog contract requires hog_open_contract')
+    if stub_setter_math:
+        stub_get_matrix = True
+    matrix_profile = frame_matrix_profile(caller_contract=stub_get_matrix, sdk_math_contract=sdk_math_contract, getter_math_contract=get_matrix_contract)
     if root0_gte_contract and not real_root0:
         raise ValueError('GTE Root0 contract requires real_root0')
     if real_root0 and numeric_contract:
@@ -126,6 +134,7 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
     if stub_activation:
         stub_default_mode = True
     stubbed = ({'CameraActivate'} if stub_activation else set()) | ({'GameCameraSetModeDefault'} if stub_default_mode else set()) | ({'sub_8001C838'} if stub_finish_mode else set())
+    stubbed |= set(matrix_profile['stubbed'])
     if stub_move_leaves:
         stubbed |= {'sub_80018CFC', 'sub_80018D68', 'sub_80018C6C'}
     if stub_frame_copy:
@@ -151,6 +160,8 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
     if numeric_contract:
         stubbed |= {'EGSMathFIXMul', 'SquareRoot12'}
     variant = '_'.join(part for part in [
+        'hog_open_real_size' if hog_open_real_size else 'hog_open_contract' if hog_open_contract else '',
+        matrix_profile['suffix'],
         'real_root0_gte' if root0_gte_contract else 'real_root0' if real_root0 else '',
         'magnitude_contract' if stub_magnitude else '',
         'vector_contract' if numeric_contract else '',
@@ -195,12 +206,22 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
         sources.append('tools/host_compat/camera_orientation_calls.c')
     sources += ['tools/host_compat/'+name for name in ['setter_math_calls.c', 'setter_math_guest_calls.c', 'angle_math_calls.c', 'angle_math_guest_calls.c']]
     sources += ['tools/host_compat/'+name for name in ['sdk_get_position_calls.c', 'sdk_rotation_calls.c', 'sdk_math_guest_calls.c', 'sdk_contract_support.c']]
+    sources += matrix_profile['sources']
     sources.append('tools/host_compat/interface_calls.c')
     sources.append('tools/host_compat/reference_calls.c')
     sources.append('tools/host_compat/collision_box_calls.c')
     sources.append('tools/host_compat/particle_state.c')
     sources.append('tools/host_compat/npc_pointer.c')
     sources += ['tools/host_compat/hog_calls.c','src/xport/recovered/hog_dependencies.c']
+    sources += ['tools/host_compat/hog_sdk_dependencies.c',
+                'tools/host_compat/hog_open_forwarding.c',
+                'tools/host_compat/hog_close_forwarding.c']
+    if hog_open_contract:
+        sources += ['tools/host_compat/hog_open_contract.c',
+                    'tools/host_compat/hog_close_contract.c']
+    else:
+        sources += ['src/xport/recovered/hog_open_dependencies.c',
+                    'src/xport/recovered/hog_close_dependencies.c']
     sources += ['tools/host_compat/creation_calls.c','tools/host_compat/creation_forwarding.c','src/xport/recovered/creation_dependencies.c']
     sources += ['tools/host_compat/stream_calls.c', 'src/xport/recovered/stream_dependencies.c']
     if stub_axes_rotation:
@@ -223,6 +244,9 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
     if not stub_frame_sdk:
         sources.append('tools/host_compat/sdk_set_position_calls.c')
     defines = (['SF_CALLER_CONTRACT_TEST'] if stub_activation else []) + (['SF_DEFAULT_MODE_CONTRACT_TEST'] if stub_default_mode else []) + (['SF_PROTOTYPE_19981111'] if prototype else []) + (['SF_FINISH_MODE_CONTRACT_TEST'] if stub_finish_mode else [])
+    defines += matrix_profile['defines']
+    if hog_open_real_size:
+        defines.append('SF_HOG_OPEN_REAL_SIZE')
     defines.append('abort=sf_scalar_test_abort')
     if os.name != 'nt':
         defines.append('SF_HOST_TEST')

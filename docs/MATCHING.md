@@ -947,3 +947,66 @@ This batch adds 151,314 original-versus-C comparisons, bringing the cumulative
 count to 1,609,023. It conservatively excludes 9,216 reused getter routes,
 exploratory source-search trials, C-only boundary/owner tests, repeated hosts
 and reruns. Correct behavior and a lower heuristic score do not award exact bytes.
+
+## Matrix, archive lifecycle and object classification (batch 22)
+
+Seven routines add 1,300 exact code bytes: **144 routines / 16,364 main-core
+bytes (1.6772%)**. All seven have complete prototype counterparts. The current
+inventory remains 1,967 provisional spans, with 1,452 source-marker entries,
+506 prototype-transfer candidates and nine unidentified boundaries. There are
+1,823 unmatched spans and 202 report build groups. These are provisional code
+spans and build groups, not a complete original function/source-file census.
+Overlays and data remain outside the 975,656-byte denominator.
+
+| Routine | Bytes | Preserved observations |
+| --- | ---: | --- |
+| EGSDeviceGraphicsGetResolution | 32 | Ordered halfword reads/stores; overlapping outputs |
+| EGSFrameGetMatrix | 324 | Four branches, grouped copies, wrap negation, result0 |
+| EGSHogOpen_Common | 352 | Allocation/publication order and original failure cleanup |
+| EGSHogOpenWithBuffer | 144 | Raw guards and five-word Common call |
+| EGSHogOpen | 120 | Raw guards and actual Common call |
+| EGSHogClose | 108 | Image free, reloaded handle free, output clear |
+| LevelGameObjectIsInvisibleClass | 220 | Signed index, sentinel666 and eight class values |
+
+The matrix getter uses the existing32-byte view and identity owner. Native
+byte object-representation helpers preserve original3+3+2 or4+4 copy groups,
+including bounded partial overlap. Its two numerical callees remain unverified;
+the default host boundary forwards registered callbacks and fails fast when
+unbound. Explicit SDK, getter and transform caller contracts retain separate
+owners. The local inverse padding remains indeterminate. Portable providers
+observe initialized rotation/translation fields; they do not inspect that pad.
+The original composition code reads a wholeword containing it, with documented
+RT33 truncation supporting only the previously stated inference, not a full
+GTE numerical/hardware proof.
+
+The shared matrix view/header is safe for production guest inclusion and does
+not import the native test API. The existing frame/output API is retained.
+The source now also uses directly confirmed original names
+gNextTickAllowMsgLongText and gPointSourceCount; the array-word aliases remain
+explicit gPointSourceArray+0x08/+0x28 views. Classifier pointer words retain the
+original gameObjectsInfo/gameObjectsModelInfo names, with authored76/20-byte
+stride views and unknown full declarations/allocations.
+
+HOG Common publishes its8-byte allocation before checking zero, stages image
+allocation before reloading output, and retains allocation-failure leaks and
+cleanup of supplied buffers. Successful Open/Size services must initialize their
+output words. Hooks never observe prior automatic-local contents; read_count is
+not consumed. Close rejects zero output/handle/image, otherwise reloads output
+between frees and clears it last. The valid lifecycle corpus keeps its output
+container outside freed storage. Adversarial aliases use noninvalidating heap
+contracts, not a claim about real allocator use-after-free behavior.
+
+Six canonical SDK host callbacks remain explicit unverified boundaries, with
+no algorithms or fabricated outputs. FileGetBufferSize retains its real existing
+owner. Production aliases and host-only transport/providers are separate;
+original assertion-target aliases do not establish extra SDK/data owners.
+Open/Close/Close is an authored composition of real original functions, not a
+newly discovered original game caller. Common's literal s/egshog.c/line216
+establishes its direct path evidence only. Wrapper/Close ownership stays open,
+and original path knowledge remains35 relative paths.
+
+This batch adds 290,493 original-versus-C comparisons, for 1,899,516 cumulative.
+Repeated hosts/reruns, the reused3,456-case SDK-provider corpus, C-only ABI/arity
+checks and the previously credited text/face tests are excluded. Fresh source
+and ROM-free gates remain required before publication; exact wrapper code does
+not award matching credit to its unverified dependencies.

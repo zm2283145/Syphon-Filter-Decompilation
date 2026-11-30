@@ -17,13 +17,13 @@ def native():
 
 
 @pytest.fixture(scope='session')
-def sdk_contract_native(native):
-    return native
+def sdk_contract_native():
+    return ctypes.CDLL(str(build(sdk_math_contract=True)))
 
 
 @pytest.fixture(scope='session')
-def prototype_sdk_contract_native(prototype_native):
-    return prototype_native
+def prototype_sdk_contract_native():
+    return ctypes.CDLL(str(build(prototype=True, sdk_math_contract=True)))
 
 
 @pytest.fixture(scope='session')
@@ -257,3 +257,42 @@ def texture_hog_contract_native():
 @pytest.fixture(scope='session')
 def prototype_texture_hog_contract_native():
     return ctypes.CDLL(str(build(prototype=True,stub_texture_hog=True)))
+
+
+@pytest.fixture(scope="session")
+def get_matrix_contract_native():
+    return ctypes.CDLL(str(build(get_matrix_contract=True)))
+
+@pytest.fixture(scope="session")
+def prototype_get_matrix_contract_native():
+    return ctypes.CDLL(str(build(prototype=True, get_matrix_contract=True)))
+
+
+@pytest.fixture(scope='session')
+def hog_open_contract_native():
+    return ctypes.CDLL(str(build(hog_open_contract=True)))
+
+
+@pytest.fixture(scope='session')
+def prototype_hog_open_contract_native():
+    return ctypes.CDLL(str(build(prototype=True, hog_open_contract=True)))
+
+
+@pytest.fixture(scope='session')
+def hog_open_real_size_native():
+    return ctypes.CDLL(str(build(hog_open_contract=True, hog_open_real_size=True)))
+
+
+@pytest.fixture(scope='session')
+def prototype_hog_open_real_size_native():
+    return ctypes.CDLL(str(build(prototype=True, hog_open_contract=True, hog_open_real_size=True)))
+
+
+@pytest.fixture(scope='session')
+def hog_close_contract_native(hog_open_contract_native):
+    return hog_open_contract_native
+
+
+@pytest.fixture(scope='session')
+def prototype_hog_close_contract_native(prototype_hog_open_contract_native):
+    return prototype_hog_open_contract_native

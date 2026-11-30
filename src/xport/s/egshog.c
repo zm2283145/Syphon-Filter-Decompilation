@@ -1,6 +1,15 @@
 /* Recovered source layout; see config/source_migration.json for evidence. */
 #include "symbol_addresses.h"
 #include "game_draft.h"
+uint32 sf_hog_open_malloc_guest(uint32 bytes);
+void sf_hog_open_free_guest(uint32 address_word);
+uint32 sf_hog_open_file_size_guest(uint32 file,uint32 size_output);
+uint32 sf_hog_open_file_read_guest(uint32 file,uint32 buffer_word,uint32 bytes,uint32 read_output);
+uint32 sf_hog_open_file_close_guest(uint32 file_pointer);
+uint32 sf_hog_open_file_open_guest(uint32 name,uint32 file_output);
+void sf_hog_open_assert_guest(uint32 first,uint32 zero,uint32 filename,uint32 line);
+void sf_hog_close_free_guest(uint32 word);
+
 
 uint32 sf_native_clear_sequence(uint32 initial_result);
 void sub_8005FCC8(void);
@@ -146,58 +155,55 @@ sint32 sf_EGSHogOpenDirectoryOnly(sint32 a1, sint32 a2, uint32 a3)
     return result;
 }
 
-/* EGSHogOpen_Common: relocation_edge_corroborated_candidate; file: direct_compiled_path_reference.
- * Moved from game_batch29.c; upstream implementation remains unverified. */
-sint32 sf_EGSHogOpen_Common(sint32 a1, sint32 a2, uint32 a3, sint32 a4, sint32 a5)
+/* Reconstructed EGSHogOpen_Common. Direct compiled s/egshog.c filename/line216 evidence. */
+sint32 sf_EGSHogOpen_Common(sint32 file_word,sint32 unused_word,uint32 output,sint32 buffer_input,sint32 capacity_input)
 {
-    FUNCTION_MARKER(0x800DF83Cu, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    uint32 *a3_view = SF_DRAFT_PTR(uint32, a3);
-    unsigned int v9;
-    unsigned int v12;
-    int v13;
-    int result;
-    unsigned int v15;
-    unsigned int v16;
-    sint32 native_handle = a1;
-    v9 = (uint32)a5;
-    v12 = sf_EGSMemMalloc(8);
-    *a3_view = sf_draft_guest_address(SF_DRAFT_PTR(int, v12));
-    if (!v12)
+    FUNCTION_MARKER(0x800DF83Cu,"SCUS_942.40");
+#define SF_HOC_RAM(a) ((uint32)(a)<0x00200000u?((uint32)(a)|0x80000000u):(uint32)(a))
+#define SF_HOC_WORD(a) (*SF_DRAFT_PTR(volatile uint32,SF_HOC_RAM(a)))
+#ifdef SF_PROTOTYPE_19981111
+    const uint32 filename=0x8001386cu;
+#else
+    const uint32 filename=0x800139e0u;
+#endif
+    uint32 file=(uint32)file_word,buffer_word=(uint32)buffer_input,capacity=(uint32)capacity_input;
+    uint32 size,read_count,status,handle;
+    (void)unused_word;
+    handle=sf_hog_open_malloc_guest(8);
+    SF_HOC_WORD(output)=handle;
+    if (handle==0)
         return 3;
-    v13 = sf_EGSFileGetBufferSize(native_handle, sf_draft_guest_address(&v15));
-    if (v13)
-    {
-        sf_EGSFileClose(sf_draft_guest_address(&native_handle));
-        goto LABEL_14;
+    status=sf_hog_open_file_size_guest(file,sf_draft_guest_address(&size));
+    if (status!=0) {
+        sf_hog_open_file_close_guest(sf_draft_guest_address(&file));
+        goto free_handle;
     }
-    if (a4)
-    {
-        if (v9 < v15)
-            sf_EGSDebugAssert(1, 0, sf_draft_guest_address(SF_DRAFT_PTR(char, 0x800139E0u)), 216);
-        *SF_DRAFT_PTR(int, *a3_view) = a4;
-        goto LABEL_10;
+    if (buffer_word!=0) {
+        if (capacity<size)
+            sf_hog_open_assert_guest(1,0,filename,216);
+        SF_HOC_WORD(SF_HOC_WORD(output))=buffer_word;
+    } else {
+        uint32 image_word=sf_hog_open_malloc_guest(size);
+        SF_HOC_WORD(SF_HOC_WORD(output))=image_word;
+        if (SF_HOC_WORD(SF_HOC_WORD(output))==0)
+            return 3;
     }
-    *SF_DRAFT_PTR(int, *a3_view) = sf_EGSMemMalloc(v15);
-    if (!*SF_DRAFT_PTR(int, *a3_view))
-        return 3;
-LABEL_10:
-    v13 = sf_EGSFileRead(native_handle, *SF_DRAFT_PTR(int, *a3_view), v15, sf_draft_guest_address(&v16));
-    if (v13)
-    {
-        sf_EGSFileClose(sf_draft_guest_address(&native_handle));
+    status=sf_hog_open_file_read_guest(file,SF_HOC_WORD(SF_HOC_WORD(output)),size,sf_draft_guest_address(&read_count));
+    if (status!=0) {
+        sf_hog_open_file_close_guest(sf_draft_guest_address(&file));
+        sf_hog_open_free_guest(SF_HOC_WORD(SF_HOC_WORD(output)));
+        sf_hog_open_free_guest(SF_HOC_WORD(output));
+        return (sint32)status;
     }
-    else
-    {
-        v13 = sf_EGSFileClose(sf_draft_guest_address(&native_handle));
-        result = 0;
-        if (!v13)
-            return result;
-    }
-    sf_EGSMemFree(*SF_DRAFT_PTR(int, *a3_view));
-LABEL_14:
-    sf_EGSMemFree((int)*a3_view);
-    return v13;
+    status=sf_hog_open_file_close_guest(sf_draft_guest_address(&file));
+    if (status==0)
+        return 0;
+    sf_hog_open_free_guest(SF_HOC_WORD(SF_HOC_WORD(output)));
+free_handle:
+    sf_hog_open_free_guest(SF_HOC_WORD(output));
+#undef SF_HOC_WORD
+#undef SF_HOC_RAM
+    return (sint32)status;
 }
 
 /* EGSHogGetBlockByName: MAP identity and complete counterpart verified.
@@ -273,28 +279,30 @@ sint32 sf_EGSHogGetBlock(uint32 handle,sint32 index,uint32 output)
     return 0;
 }
 
-/* EGSHogClose: relocation_edge_corroborated_candidate; file: name_prefix_inference.
- * Moved from game_batch32.c; upstream implementation remains unverified. */
-sint32 sf_EGSHogClose(uint32 a1)
+/* Reconstructed EGSHogClose. Original source ownership unresolved; existing descriptive placement. */
+sint32 sf_EGSHogClose(uint32 output)
 {
-    FUNCTION_MARKER(0x800DFC64u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    uint32 *a1_view = SF_DRAFT_PTR(uint32, a1);
-    int result;
-    int v3;
-    if (!a1_view)
+#define SF_HC_RAM(a) ((uint32)(a)<0x00200000u?((uint32)(a)|0x80000000u):(uint32)(a))
+#define SF_HC_WORD(a) (*SF_DRAFT_PTR(volatile uint32,SF_HC_RAM(a)))
+    uint32 image,result;
+    FUNCTION_MARKER(0x800DFC64u,"SCUS_942.40");
+    if (output==0)
+        goto invalid;
+    result=1;
+    if (SF_HC_WORD(output)==0)
+        return (sint32)result;
+    image=SF_HC_WORD(SF_HC_WORD(output));
+    if (image==0) {
+invalid:
         return 1;
-    result = 1;
-    if (!*a1_view)
-        return result;
-    v3 = *SF_DRAFT_PTR(int, *a1_view);
-    if (!v3)
-        return 1;
-    sf_EGSMemFree(v3);
-    sf_EGSMemFree((int)*a1_view);
-    result = 0;
-    *a1_view = 0;
-    return result;
+    }
+    sf_hog_close_free_guest(image);
+    sf_hog_close_free_guest(SF_HC_WORD(output));
+    result=0;
+    SF_HC_WORD(output)=0;
+#undef SF_HC_WORD
+#undef SF_HC_RAM
+    return (sint32)result;
 }
 
 /* EGSHogGetBlockName: relocation_unique_candidate; file: name_prefix_inference.
@@ -359,22 +367,22 @@ sint32 sf_EGSHogGetBlockName(uint32 a1, sint32 a2, uint32 a3)
     return result;
 }
 
-/* EGSHogOpen: relocation_edge_corroborated_candidate; file: name_prefix_inference.
- * Moved from game_batch51.c; upstream implementation remains unverified. */
-sint32 sf_EGSHogOpen(uint32 a1, sint32 a2, uint32 a3)
+/* Reconstructed EGSHogOpen. Original source ownership unresolved; existing prefix placement. */
+sint32 sf_EGSHogOpen(uint32 name,sint32 passthrough_word,uint32 output)
 {
-    int *native_a1 = SF_DRAFT_PTR(int, a1);
-    uint32 *native_a3 = SF_DRAFT_PTR(uint32, a3);
-    FUNCTION_MARKER(0x800DFB74u, "SCUS_942.40");
-    int result;
-    int var8[3];
-
-    if (!native_a1 || native_a1 == SF_DRAFT_PTR(uint32, 0x80116624u) || !native_a3)
+    FUNCTION_MARKER(0x800DFB74u,"SCUS_942.40");
+#ifdef SF_PROTOTYPE_19981111
+    const uint32 invalid_name=0x8010ff64u;
+#else
+    const uint32 invalid_name=0x80116624u;
+#endif
+    uint32 file,status;
+    if (name==0 || name==invalid_name || output==0)
         return 1;
-    result = sf_EGSFileOpen(sf_draft_guest_address(native_a1), sf_draft_guest_address(var8));
-    if (!result)
-        return sf_EGSHogOpen_Common(var8[0], a2, sf_draft_guest_address(native_a3), 0, 0);
-    return result;
+    status=sf_hog_open_file_open_guest(name,sf_draft_guest_address(&file));
+    if (status!=0)
+        return (sint32)status;
+    return sf_EGSHogOpen_Common((sint32)file,passthrough_word,output,0,0);
 }
 
 /* Original block-count draft from game_batch60.c replaced by the verified body below. */
@@ -388,4 +396,22 @@ sint32 sf_EGSHogGetBlockCount(uint32 hog)
     header = *SF_DRAFT_PTR(uint32, hog);
     if (header == 0u) return 1;
     return (sint32)*SF_DRAFT_PTR(uint32, header + 4u);
+}
+
+/* Wrapper ownership unresolved; descriptive HOG placement. */
+sint32 sf_EGSHogOpenWithBuffer(sint32 name_word,sint32 passthrough_word,uint32 output,sint32 buffer_word,sint32 capacity)
+{
+    FUNCTION_MARKER(0x800DFAE4u,"SCUS_942.40");
+#ifdef SF_PROTOTYPE_19981111
+    const uint32 invalid_name=0x8010ff64u;
+#else
+    const uint32 invalid_name=0x80116624u;
+#endif
+    uint32 name=(uint32)name_word,file,status;
+    if (name==0 || name==invalid_name || output==0)
+        return 1;
+    status=sf_hog_open_file_open_guest(name,sf_draft_guest_address(&file));
+    if (status!=0)
+        return (sint32)status;
+    return sf_EGSHogOpen_Common((sint32)file,passthrough_word,output,buffer_word,capacity);
 }
