@@ -1,0 +1,77 @@
+#include "game_draft.h"
+
+/* New reconstructions using the upstream guest-memory bridge. Source-file
+ * ownership is unresolved; these functions are not assigned to s/level.c.
+ * Names and addresses are checked against the local prototype and retail. */
+
+sint32 sf_CameraGetDisplay(uint32 camera, uint32 output)
+{
+    FUNCTION_MARKER(0x80018430u, "SCUS_942.40");
+    if (camera == 0u || output == 0u)
+        return 0;
+    *SF_DRAFT_PTR(uint32, output) = *SF_DRAFT_PTR(uint32, camera);
+    return 1;
+}
+
+sint32 sf_CameraSetDisplayRegion(uint32 camera, uint32 region)
+{
+    uint32 display;
+    FUNCTION_MARKER(0x8001845Cu, "SCUS_942.40");
+    if (camera == 0u || region == 0u)
+        return 0;
+    display = *SF_DRAFT_PTR(uint32, camera);
+    if (display == 0u)
+        return 0;
+    *SF_DRAFT_PTR(uint32, display + 0x0cu) = region;
+    return 1;
+}
+
+sint32 sf_CameraSetDisplayPriority(uint32 camera, uint32 priority)
+{
+    uint32 display;
+    FUNCTION_MARKER(0x80018490u, "SCUS_942.40");
+    if (camera == 0u)
+        return 0;
+    display = *SF_DRAFT_PTR(uint32, camera);
+    if (display == 0u)
+        return 0;
+    *SF_DRAFT_PTR(uint8, display + 8u) = (uint8)priority;
+    return 1;
+}
+
+void sf_CameraSetLeadFrameOffset(uint32 camera, uint32 offset)
+{
+    uint32 a, b, c, d;
+    FUNCTION_MARKER(0x80018914u, "SCUS_942.40");
+    a = *SF_DRAFT_PTR(uint32, offset);
+    b = *SF_DRAFT_PTR(uint32, offset + 4u);
+    c = *SF_DRAFT_PTR(uint32, offset + 8u);
+    d = *SF_DRAFT_PTR(uint32, offset + 12u);
+    *SF_DRAFT_PTR(uint32, camera + 0x10cu) = a;
+    *SF_DRAFT_PTR(uint32, camera + 0x110u) = b;
+    *SF_DRAFT_PTR(uint32, camera + 0x114u) = c;
+    *SF_DRAFT_PTR(uint32, camera + 0x118u) = d;
+}
+
+void sf_CameraSetWatchFrameOffset(uint32 camera, uint32 offset)
+{
+    uint32 a, b, c, d;
+    FUNCTION_MARKER(0x8001893Cu, "SCUS_942.40");
+    a = *SF_DRAFT_PTR(uint32, offset);
+    b = *SF_DRAFT_PTR(uint32, offset + 4u);
+    c = *SF_DRAFT_PTR(uint32, offset + 8u);
+    d = *SF_DRAFT_PTR(uint32, offset + 12u);
+    *SF_DRAFT_PTR(uint32, camera + 0x198u) = a;
+    *SF_DRAFT_PTR(uint32, camera + 0x19cu) = b;
+    *SF_DRAFT_PTR(uint32, camera + 0x1a0u) = c;
+    *SF_DRAFT_PTR(uint32, camera + 0x1a4u) = d;
+}
+
+sint32 sf_CameraSetParent(sint32 camera, sint32 parent)
+{
+    FUNCTION_MARKER(0x80018964u, "SCUS_942.40");
+    if (camera == 0)
+        return 0;
+    *SF_DRAFT_PTR(uint32, (uint32)camera + 0x90u) = parent == 0 ? 0u : *SF_DRAFT_PTR(uint32, (uint32)parent + 12u);
+    return 1;
+}

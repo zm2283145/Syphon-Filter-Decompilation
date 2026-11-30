@@ -1,0 +1,13 @@
+[project]
+name = "syphon-filter-decomp-research"
+version = "0.1.0"
+description = "Symbol-assisted Syphon Filter PS1 decompilation research"
+requires-python = ">=3.11"
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+disassembly = ["capstone>=5,<6"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

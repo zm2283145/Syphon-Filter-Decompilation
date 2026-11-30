@@ -1,0 +1,4 @@
+/* Confirmed original relative source path: s/game.c.
+ * No functions have been assigned to this translation unit yet.
+ * Source contents have not been recovered; existing drafts remain in their
+ * current files until attribution is supported. This file is not compiled. */

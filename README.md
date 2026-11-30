@@ -1,25 +1,111 @@
-<p align="center">
-  <a href="cover.png">
-    <img src="cover.png" alt="cover">
-  </a>
-</p>
+# Syphon Filter PS1 decompilation research
 
-<h1 align="center">SyphonFilter-xport</h1>
+This is [zm2283145's fork](https://github.com/zm2283145/SyphonFilter-xport)
+of [psxports/SyphonFilter-xport](https://github.com/psxports/SyphonFilter-xport).
+The upstream Git history is preserved, with our changes committed on top.
 
-<p align="center">
-  Syphon Filter (PSX) decompilation port via Codex
-</p>
+A symbol-assisted continuation of [SyphonFilter-xport](https://github.com/psxports/SyphonFilter-xport),
+using a locally supplied November 11, 1998 prototype to identify retail code.
+The imported source retains its original MIT license and attribution.
 
-<p align="center">
-  <!-- <a href="https://psxports.to/SF/"><strong>Play Game</strong></a> -->
-</p>
+The supplied retail v1.0 and v1.1 executables are byte-identical. All 101 files
+common to those two disc images are identical; differences in their file sets
+are dummy padding and backup logs. These results identify these supplied images,
+not every regional release or disc bearing the same version label.
 
-## Project Status
+## Current work
 
-| Stage | Progress |
-| ---: | :---: |
-| **decomp:** | [![Decompilation progress](https://psxports.pages.dev/progress?repo=SyphonFilter-xport&label=decomp)](https://github.com/psxports/SyphonFilter-xport/issues?q=is%3Aissue%20label%3Adecomp) |
-| **refactor:** | [![Refactoring progress](https://psxports.pages.dev/progress?repo=SyphonFilter-xport&label=refactor)](https://github.com/psxports/SyphonFilter-xport/issues?q=is%3Aissue%20label%3Arefactor) |
-| **enhance:** | [![Enhancement progress](https://psxports.pages.dev/progress?repo=SyphonFilter-xport&label=enhance)](https://github.com/psxports/SyphonFilter-xport/issues?q=is%3Aissue%20label%3Aenhance) |
-| **remaster:** | [![Remaster progress](https://psxports.pages.dev/progress?repo=SyphonFilter-xport&label=remaster)](https://github.com/psxports/SyphonFilter-xport/issues?q=is%3Aissue%20label%3Aremaster) |
+- 527 existing function addresses renamed with prototype-derived identities.
+- 162 retail data addresses represented by named constants.
+- 68 existing definitions moved into 12 recovered source modules.
+- All 34 confirmed original relative source paths represented; unassigned paths
+  are explicitly labeled, uncompiled placeholders.
+- Seven camera/texture functions newly reconstructed and tested against the
+  original MIPS code in all three builds, including the xport adapters.
 
+Automatic relocation-based names remain candidates until reviewed. File
+attribution records distinguish direct compiled-path references from name-prefix
+inference. Original local variable names and complete structure definitions are
+not present in the flat linker map and must be reconstructed.
+
+This is an early research project. The full port has not been built or tested
+for playability here. These C reconstructions are behavior-tested; a compiler
+and linker configuration reproducing the original PS1 bytes is still pending.
+Symbol coverage is not a decompilation completion percentage.
+
+## Layout
+
+```text
+src/xport/             Imported port, with symbol-assisted cleanup
+  s/                   Recovered original core source paths
+  bin/                 Recovered original overlay source paths
+  recovered/           New guest-memory implementations; file ownership unresolved
+  game_batch*.c        Remaining drafts awaiting attribution and verification
+src/recovered/         Independent C reconstructions for differential testing
+include/sf/            Partial structures with checked field offsets
+config/                Authored provenance and migration metadata
+tools/                 Disc triage, symbol comparison, migration and Git checks
+tests/                 Tool tests and C-versus-MIPS behavior comparisons
+docs/                  Findings, evidence levels and next steps
+```
+
+Read [the comparison report](docs/COMPARISON.md) and
+[upstream attribution](docs/UPSTREAM.md). The complete original map, extracted
+assets, string dumps and per-match research outputs remain local under
+`analysis/` and are not tracked.
+
+## Source-only Git policy
+
+The root `.gitignore` starts by ignoring everything, then permits source,
+configuration, tests and authored documentation. Disc images, archives, game
+executables, assets, original maps and generated analysis remain excluded.
+No Git LFS pointers to game data are used.
+
+Enable the repository's additional index check after cloning:
+
+```sh
+git config core.hooksPath .githooks
+python tools/check_repo.py --staged
+```
+
+The hook checks the complete next-commit index and rejects inputs and binary
+files even if force-added. CI repeats this check. Keep game inputs in ignored
+`local/` and generated extraction/comparison output in ignored `analysis/`.
+
+## Reproduce local research
+
+Python tools use the standard library; Capstone is optional for disassembly.
+Supply your own disc images and retain the extracted files locally. For example:
+
+```sh
+python tools/inspect_psx_disc.py "path/to/prototype.bin" --out analysis/prototype-1998-11-11
+python tools/analyze_prototype_map.py analysis/prototype-1998-11-11
+python tools/inspect_psx_disc.py "path/to/retail-1.0.bin" --out analysis/retail-1.0
+python tools/inspect_psx_disc.py "path/to/retail-1.1.bin" --out analysis/retail-1.1
+python tools/compare_builds.py --prototype analysis/prototype-1998-11-11 --retail analysis/retail-1.0 --other-retail analysis/retail-1.1 --out analysis/comparison
+```
+
+The one-time import/migration tools document how the upstream baseline was
+created. Do not rerun migration over an edited source tree. Its provenance is
+retained in `config/source_migration.json`.
+
+## Validate the new C
+
+Install pytest, then run:
+
+```sh
+python -m pip install "pytest>=8,<10"
+python tools/build_host.py
+python -m pytest -q
+```
+
+Host tests need MSVC on Windows or a C compiler on Linux. The leaf functions can
+be built without the Windows SDK. Differential tests use hash-checked local
+executables and skip when those inputs are absent; no game fixtures are fetched
+or bundled. The small test interpreter models branch and load delay slots and
+fails on unsupported instructions. Its scope is these seven leaf routines.
+
+The full imported Windows project is in `src/xport/platform/win/SF.sln`.
+It expects the separate xport runtime at ignored `local/xport/src/`, plus the
+Windows SDK and original upstream build prerequisites. Those dependencies are
+not bundled. A host test DLL is not a runnable game or PS1 executable.

@@ -1,0 +1,106 @@
+"""Compare compiled authored C against actual local MIPS bytes; no ROM fixtures."""
+import ctypes
+import json
+import os
+from pathlib import Path
+import random
+import struct
+import sys
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tools'))
+from build_host import build
+from compare_builds import exe_info
+from mips_leaf import execute
+
+MANIFEST = json.loads((ROOT / 'config/recovered_functions.json').read_text())
+
+
+@pytest.fixture(scope='module')
+def native():
+    return ctypes.CDLL(str(build()))
+
+
+@pytest.fixture(scope='module')
+def sandbox():
+    size = 0x4000
+    if os.name == 'nt':
+        api = ctypes.WinDLL('kernel32', use_last_error=True)
+        api.VirtualAlloc.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_ulong, ctypes.c_ulong]
+        api.VirtualAlloc.restype = ctypes.c_void_p
+        api.VirtualFree.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_ulong]
+        address = None
+        for base in range(0x10000000, 0x20000000, 0x1000000):
+            address = api.VirtualAlloc(base, size, 0x3000, 4)
+            if address:
+                break
+        if not address:
+            pytest.fail('Could not allocate a 32-bit-addressable test buffer')
+        yield address, size
+        assert api.VirtualFree(address, 0, 0x8000)
+    else:
+        import mmap
+        api = ctypes.CDLL(None)
+        api.mmap.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_long]
+        api.mmap.restype = ctypes.c_void_p
+        api.munmap.argtypes = [ctypes.c_void_p, ctypes.c_size_t]
+        address = api.mmap(None, size, 3, mmap.MAP_PRIVATE | mmap.MAP_ANONYMOUS | 0x40, -1, 0)
+        if not address or address >= 0x100000000:
+            pytest.skip('Host requires a low-address mmap implementation for PS1 pointer tests')
+        yield address, size
+        assert api.munmap(address, size) == 0
+
+
+@pytest.mark.parametrize('build_name', ['prototype-1998-11-11', 'retail-1.0', 'retail-1.1'])
+@pytest.mark.parametrize('function', MANIFEST['functions'], ids=lambda f: f['name'])
+@pytest.mark.parametrize('implementation', ['native_layout', 'xport_bridge'])
+def test_against_mips(native, sandbox, build_name, function, implementation):
+    path = ROOT / 'analysis' / build_name / 'extracted/SCUS_942.40'
+    if not path.exists():
+        pytest.skip('Local game executable not supplied; see README')
+    executable = exe_info(path)
+    expected_hash = MANIFEST['prototype_exe_sha256'] if build_name.startswith('prototype') else MANIFEST['retail_exe_sha256']
+    assert executable['sha256'] == expected_hash, 'Unrecognized build: do not test against guessed addresses'
+    entry = int(function['prototype' if build_name.startswith('prototype') else 'retail'], 16)
+    offset = entry - executable['load']
+    code = executable['data'][offset:offset + function['size']]
+    address, size = sandbox
+    camera, display, output, vector, parent = [address + v for v in (0x100, 0x800, 0xc00, 0x1000, 0x1400)]
+    c_function = getattr(native, ('sf_' if implementation == 'xport_bridge' else '') + function['name'])
+    c_function.restype = ctypes.c_int32 if function['returns_value'] else None
+    rng = random.Random(function['name'])
+    for case in range(64):
+        data = bytearray(rng.randbytes(size))
+        struct.pack_into('<I', data, camera - address, display if case % 4 else 0)
+        name = function['name']
+        if name == 'CameraGetDisplay':
+            args = [camera if case % 3 else 0, output if case % 5 else 0]
+            c_function.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+        elif name == 'CameraSetDisplayRegion':
+            args = [camera if case % 3 else 0, rng.getrandbits(32) if case % 5 else 0]
+            c_function.argtypes = [ctypes.c_void_p, ctypes.c_uint32]
+        elif name == 'CameraSetDisplayPriority':
+            args = [camera if case % 3 else 0, rng.getrandbits(32)]
+            c_function.argtypes = [ctypes.c_void_p, ctypes.c_uint32]
+        elif name.endswith('FrameOffset'):
+            field = 0x10c if 'Lead' in name else 0x198
+            # Exercise normal, identical and partially overlapping source data.
+            source = vector if case % 3 == 0 else camera + field if case % 3 == 1 else camera + field - 4
+            args = [camera, source]
+            c_function.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+        elif name == 'CameraSetParent':
+            args = [camera if case % 3 else 0, parent if case % 5 else 0]
+            c_function.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+        elif name == 'EGSTextureSetSpriteDimensions':
+            args = [camera if case % 3 else 0, rng.getrandbits(32), rng.getrandbits(32)]
+            c_function.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_uint32]
+        else:
+            raise AssertionError(name)
+        result, expected_memory = execute(code, entry, args, data.copy(), address)
+        ctypes.memmove(address, bytes(data), size)
+        actual = c_function(*args)
+        if function['returns_value']:
+            assert actual & 0xffffffff == result
+        assert ctypes.string_at(address, size) == expected_memory, (name, build_name, case)
