@@ -1321,7 +1321,7 @@ sint32 sub_80031F2C(sint32 a1, sint32 a2, uint8 mode)
         direction[1] = -direction[1];
     }
     direction[1] = 0;
-    sub_800E0D14(sf_draft_guest_address(&direction[0]), sf_draft_guest_address(v28));
+    sf_EGSGeometry_VectorGetXZAngleFromZAxis(sf_draft_guest_address(&direction[0]), sf_draft_guest_address(v28));
     result = 0;
     if (*SF_DRAFT_PTR(__int16, (a1 + 2)) == (*SF_DRAFT_PTR(uint32, SF_ADDR_gPlayerOffset)))
     {

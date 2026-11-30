@@ -48,7 +48,10 @@ def selected_bridge_source(out, stubbed=()):
     return target
 
 
-def build(stub_activation=False, stub_default_mode=False, prototype=False, stub_finish_mode=False, stub_move_leaves=False, stub_frame_copy=False, use_cache=True):
+def build(stub_activation=False, stub_default_mode=False, prototype=False,
+          stub_finish_mode=False, stub_move_leaves=False, stub_frame_copy=False,
+          use_cache=True, stub_frame_sdk=False, stub_setter_math=False,
+          stub_orientation_setters=False, scalar_traps=False, stub_modulus=False):
     """Default uses real recovered callees; optional DLL isolates caller contracts.
 
     Optional variants remove explicitly selected native/guest definitions so
@@ -56,8 +59,13 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False, stub_
     selects the observed older priority limit; retail remains the default.
     stub_move_leaves isolates the dispatcher by replacing the two recovered
     read/write leaves and orientation dispatcher; normal builds retain them.
-    stub_frame_copy preserves the separate adversarial frame caller contract;
-    the normal library executes the recovered position-state update.
+    stub_frame_sdk isolates old frame caller contracts from real SDK matrix
+    dereferences; stub_frame_copy additionally replaces the position update.
+    stub_orientation_setters retains the earlier movement-caller contracts;
+    stub_setter_math isolates the new setters from scalar/angle numerics.
+    scalar_traps alone installs an armed, non-returning abort interception;
+    normal profiles fail fast on unexpected arithmetic traps. stub_modulus
+    retains the separate scalar caller's arbitrary-output dependency contract.
     Retained production bodies are unchanged. Its output is kept separate from
     the normal library, including on Windows where loaded DLLs cannot be relinked.
     """
@@ -69,7 +77,27 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False, stub_
         stubbed |= {'sub_80018CFC', 'sub_80018D68', 'sub_80018C6C'}
     if stub_frame_copy:
         stubbed.add('sub_80019A3C')
-    variant = '_'.join(part for part in ['prototype' if prototype else '', 'caller_contract' if stub_activation else 'default_mode_contract' if stub_default_mode else '', 'finish_contract' if stub_finish_mode else '', 'move_contract' if stub_move_leaves else '', 'frame_copy_contract' if stub_frame_copy else ''] if part)
+        stub_frame_sdk = True
+    if stub_frame_sdk:
+        stubbed |= {'EGSFrameGetOrientation', 'sub_80019B94'}
+    if stub_setter_math:
+        stubbed |= {'sub_80019630', 'sub_800196AC', 'EGSGeometryFIX_VectorGetAngleFromXZPlane', 'EGSGeometry_VectorGetXZAngleFromZAxis'}
+    if stub_orientation_setters:
+        stubbed |= {'sub_8001902C', 'sub_800191F0', 'sub_800193EC'}
+    if stub_modulus:
+        stubbed.add('EGSMath_ValueModulus')
+        scalar_traps = True
+    variant = '_'.join(part for part in [
+        'prototype' if prototype else '',
+        'caller_contract' if stub_activation else 'default_mode_contract' if stub_default_mode else '',
+        'finish_contract' if stub_finish_mode else '',
+        'move_contract' if stub_move_leaves else '',
+        'frame_copy_contract' if stub_frame_copy else 'frame_contract' if stub_frame_sdk else '',
+        'setters_math_contract' if stub_setter_math else '',
+        'orientation_contract' if stub_orientation_setters else '',
+        'scalar_traps' if scalar_traps else '',
+        'modulus_contract' if stub_modulus else '',
+    ] if part)
     if prototype and (stub_activation or stub_default_mode):
         raise ValueError('Prototype activation/default-mode contract builds are unsupported')
     out = ROOT / 'local/build' / variant
@@ -90,12 +118,28 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False, stub_
             sources.append(str(path.relative_to(ROOT)))
     if sorted(removed) != sorted(stubbed):
         raise ValueError('Contract build must replace exactly the selected recovered bodies')
-    sources += [str(bridge), 'tools/host_compat/calls.c', 'tools/host_compat/camera_move_calls.c', 'tools/host_compat/camera_orientation_calls.c', 'tools/host_compat/camera_frame_calls.c']
+    sources += [str(bridge), 'tools/host_compat/calls.c', 'tools/host_compat/camera_move_calls.c', 'tools/host_compat/camera_frame_calls.c']
+    if stub_orientation_setters:
+        sources.append('tools/host_compat/camera_orientation_calls.c')
+    sources += ['tools/host_compat/'+name for name in ['setter_math_calls.c', 'setter_math_guest_calls.c', 'angle_math_calls.c', 'angle_math_guest_calls.c']]
+    sources += ['tools/host_compat/'+name for name in ['sdk_get_position_calls.c', 'sdk_rotation_calls.c', 'sdk_math_guest_calls.c', 'sdk_contract_support.c']]
+    sources.append('tools/host_compat/interface_calls.c')
+    sources.append('tools/host_compat/transform_calls.c')
+    sources.append('tools/host_compat/scalar_trap_calls.c' if scalar_traps else 'tools/host_compat/scalar_abort.c')
+    if stub_modulus:
+        sources.append('tools/host_compat/modulus_contract_calls.c')
+    if not stub_frame_sdk:
+        sources.append('tools/host_compat/sdk_set_position_calls.c')
     defines = (['SF_CALLER_CONTRACT_TEST'] if stub_activation else []) + (['SF_DEFAULT_MODE_CONTRACT_TEST'] if stub_default_mode else []) + (['SF_PROTOTYPE_19981111'] if prototype else []) + (['SF_FINISH_MODE_CONTRACT_TEST'] if stub_finish_mode else [])
+    defines.append('abort=sf_scalar_test_abort')
     if stub_move_leaves:
         defines.append('SF_MOVE_CONTRACT_TEST')
     if stub_frame_copy:
         defines.append('SF_FRAME_COPY_CONTRACT_TEST')
+    if stub_frame_sdk:
+        defines.append('SF_FRAME_SDK_CONTRACT_TEST')
+    if stub_setter_math:
+        defines.append('SF_SETTER_MATH_CONTRACT_TEST')
     if os.name == 'nt':
         sources.append('tools/host_compat/memory.c')
         vswhere = Path(os.environ.get('ProgramFiles(x86)', r'C:\Program Files (x86)')) / 'Microsoft Visual Studio/Installer/vswhere.exe'
@@ -111,6 +155,9 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False, stub_
         compile_options = ['/nologo', '/c', '/TC', '/std:c11', '/W4', '/WX', '/O2', '/GS-', '/Zl', '/DSF_HOST_TEST']
         link_options = ['/nologo', '/DLL', '/INCREMENTAL:NO', '/NODEFAULTLIB', '/NOENTRY']
         tool_files = [compiler, compiler.parent / 'link.exe', compiler.parent / 'c1.dll', compiler.parent / 'c2.dll']
+        runtime = versions[-1] / 'lib/x64/vcruntime.lib'
+        if scalar_traps:
+            tool_files += [compiler.parent / 'lib.exe', runtime]
         key = input_key(ROOT, sources, defines, tool_files, dict(compile=compile_options, link=link_options), env)
         cache = LibraryCache(out, key, 'sf_recovered.dll', use_cache)
         with cache.locked():
@@ -125,8 +172,18 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False, stub_
                                 *['/D' + name for name in defines],
                                 '/Itools/host_compat', '/Iinclude', source, '/Fo:' + str(obj)], cwd=ROOT, env=env, check=True)
                 objects.append(str(obj))
+            libraries = []
+            if scalar_traps:
+                # Only the explicit scalar trap test profile needs SEH. The
+                # declaration/import library is authored; no SDK is required.
+                definition = cache.directory / 'kernel32_test.def'
+                write_generated(definition, 'LIBRARY KERNEL32.dll\nEXPORTS\nRaiseException\n')
+                imports = cache.directory / 'kernel32_test.lib'
+                subprocess.run([str(compiler.parent / 'lib.exe'), '/nologo', '/machine:x64',
+                                '/def:'+str(definition), '/out:'+str(imports)], cwd=ROOT, env=env, check=True)
+                libraries = [str(runtime), str(imports)]
             subprocess.run([str(compiler.parent / 'link.exe'), *link_options,
-                            '/OUT:' + str(cache.target), *objects], cwd=ROOT, env=env, check=True)
+                            '/OUT:' + str(cache.target), *objects, *libraries], cwd=ROOT, env=env, check=True)
             cache.remember()
         return cache.target
     compiler = shutil.which('cc') or shutil.which('clang') or shutil.which('gcc')

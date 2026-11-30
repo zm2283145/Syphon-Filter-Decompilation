@@ -2,6 +2,7 @@
 #define SF_TEST_GAME_DRAFT_H
 #include <stdint.h>
 #include <stddef.h>
+#include <stdlib.h>
 #include "../../src/xport/symbol_addresses.h"
 #include "../../src/xport/recovered_addresses.h"
 typedef uint8_t uint8;
@@ -61,7 +62,6 @@ SF_TEST_EXPORT sint32 sf_GameCameraActivateAndDisplay(sint8 enabled, sint32 obje
 SF_TEST_EXPORT sint32 sf_GameCameraSetModeDefault(uint8 enabled, sint32 object, sint8 option);
 SF_TEST_EXPORT sint32 sf_sub_8001C780(sint32 mode, sint8 enabled, sint32 unused_option, uint32 context);
 SF_TEST_EXPORT void *sf_draft_guest_ptr(uint32 address);
-SF_TEST_EXPORT uint32 sf_draft_guest_address(const void *pointer);
 sint32 sf_sub_8001B584(sint32 context, sint32 enabled, sint8 option);
 SF_TEST_EXPORT sint32 sf_sub_8001C838(sint32 mode, sint8 enabled);
 SF_TEST_EXPORT sint32 sf_GameSysJoystickSetMode(sint32 mode);
@@ -93,9 +93,6 @@ SF_TEST_EXPORT sint32 sf_sub_80019550(uint32 channel, uint32 scratch);
 SF_TEST_EXPORT sint32 sf_sub_80019580(uint32 channel, uint32 scratch);
 SF_TEST_EXPORT sint32 sf_sub_800195D8(uint32 channel, uint32 scratch);
 SF_TEST_EXPORT sint32 sf_sub_800196E4(uint32 channel, uint32 scratch);
-SF_TEST_EXPORT sint32 sf_sub_8001902C(uint32 channel, sint32 scratch);
-SF_TEST_EXPORT sint32 sf_sub_800191F0(uint32 channel, sint32 scratch);
-SF_TEST_EXPORT sint32 sf_sub_800193EC(uint32 channel, uint32 scratch);
 SF_TEST_EXPORT void sf_test_orientation_configure(uint32 result);
 SF_TEST_EXPORT uint32 sf_test_orientation_count(void);
 SF_TEST_EXPORT uint32 sf_test_orientation_event(uint32 index, uint32 field);
@@ -103,12 +100,76 @@ SF_TEST_EXPORT void sf_CameraSetLeadFrame(uint32 camera, uint32 frame, uint32 of
 SF_TEST_EXPORT void sf_CameraSetWatchFrame(uint32 camera, uint32 frame, uint32 offset);
 SF_TEST_EXPORT void sf_sub_80019D60(uint32 camera);
 SF_TEST_EXPORT void sf_sub_80019DBC(uint32 camera);
-SF_TEST_EXPORT sint32 sf_sub_80019B94(sint32 offset, sint32 frame, uint32 position);
-SF_TEST_EXPORT sint32 sf_EGSFrameTransformPoint(sint32 offset, uint32 frame, uint32 relative, uint32 position);
-SF_TEST_EXPORT sint32 sf_EGSFrameGetOrientation(uint32 frame, uint32 relative, uint32 orientation);
 SF_TEST_EXPORT void sf_test_frame_configure(uint32 camera,uint32 frame_offset,uint32 after_transform,uint32 after_copy,uint32 seed,uint32 mutation_flags);
 SF_TEST_EXPORT uint32 sf_test_frame_event_count(void);
 SF_TEST_EXPORT uintptr_t sf_test_frame_event(uint32 index,uint32 field);
 SF_TEST_EXPORT sint32 sf_sub_80019A3C(uint32 state, uint32 input, uint32 vector);
 SF_TEST_EXPORT sint32 sf_EGSMath_VectorINTtoFIX(uint32 input, uint32 output);
+SF_TEST_EXPORT sint32 sf_EGSFrameGetPosition(uint32 frame,uint32 relative,uint32 position);
+SF_TEST_EXPORT sint32 sf_EGSFrameSetPosition(uint32 frame,uint32 relative,uint32 position);
+SF_TEST_EXPORT sint32 sf_EGSFrameGetOrientation(uint32 frame,uint32 relative,uint32 orientation);
+SF_TEST_EXPORT sint32 sf_EGSFrameGetRotationMatrix(uint32 frame,uint32 relative,uint32 output);
+SF_TEST_EXPORT sint32 sf_EGSFrameTransformPoint(sint32 input,uint32 from,uint32 to,uint32 output);
+SF_TEST_EXPORT sint32 sf_EGSMath_MatrixInvert(uint32 input,uint32 output);
+SF_TEST_EXPORT uint32 sf_ApplyMatrixLV(uint32 matrix,uint32 input,uint32 output);
+SF_TEST_EXPORT sint32 sf_TransposeMatrix(uint32 input,sint32 output);
+SF_TEST_EXPORT uint32 sf_MulMatrix0(uint32 left,uint32 right,uint32 output);
+/* Host-only declarations after the SDK types/profiles have been integrated. */
+SF_TEST_EXPORT void sf_test_sdk_set_position_configure(const uint32_t *values);
+SF_TEST_EXPORT uint32_t sf_test_sdk_set_position_count(void);
+SF_TEST_EXPORT uintptr_t sf_test_sdk_set_position_event(uint32_t field);
+SF_TEST_EXPORT void sf_test_sdk_get_position_configure(uint32_t frame,uint32_t relative,uint32_t output,uint32_t seed,uint32_t mutations,uint32_t inverse_return,uint32_t apply_return);
+SF_TEST_EXPORT uint32_t sf_test_sdk_get_position_count(void);
+SF_TEST_EXPORT uintptr_t sf_test_sdk_get_position_event(uint32_t index,uint32_t field);
+SF_TEST_EXPORT uintptr_t sf_test_sdk_rotation_identity_address(void);
+SF_TEST_EXPORT void sf_test_sdk_rotation_configure(void *frame,void *relative,void *output,uint32_t seed,uint32_t mutations,uint32_t transpose_return,uint32_t multiply_return);
+SF_TEST_EXPORT uint32_t sf_test_sdk_rotation_count(void);
+SF_TEST_EXPORT uintptr_t sf_test_sdk_rotation_event(uint32_t index,uint32_t field);
+SF_TEST_EXPORT uintptr_t sf_test_sdk_window_buffer_address(void);
+
+/* Host pointer registration reads address bits, not the pointed-to object.
+ * This prevents a false GCC diagnostic for deliberately uninitialized SDK
+ * output scratch while retaining its unspecified padding. Runtime unchanged. */
+SF_TEST_EXPORT sint32 sf_sub_8001902C(uint32 channel, sint32 scratch);
+SF_TEST_EXPORT sint32 sf_sub_800191F0(uint32 channel, sint32 scratch);
+SF_TEST_EXPORT sint32 sf_sub_800193EC(uint32 channel, uint32 scratch);
+SF_TEST_EXPORT sint32 sf_EGSFrameGetMatrix(uint32 frame, uint32 relative, sint32 matrix);
+SF_TEST_EXPORT sint32 sf_EGSGeometry_ReverseTransformVector(sint32 input, sint32 matrix, uint32 output);
+SF_TEST_EXPORT sint32 sf_EGSGeometryFIX_VectorGetAngleFromXZPlane(uint32 input, uint32 output);
+SF_TEST_EXPORT sint32 sf_EGSGeometry_VectorGetXZAngleFromZAxis(uint32 input, uint32 output);
+SF_TEST_EXPORT void sf_sub_80019630(sint32 value, uint32 output);
+SF_TEST_EXPORT void sf_sub_800196AC(sint32 position, sint32 orientation, uint32 output);
+SF_TEST_EXPORT uint32 sf_ApplyTransposeMatrixLV(uint32 matrix, uint32 input, uint32 output);
+SF_TEST_EXPORT sint32 sf_EGSMathFIX_VectorGetXZComponent(uint32 input,uint32 output);
+SF_TEST_EXPORT sint32 sf_ratan2(sint32 first,sint32 second);
+SF_TEST_EXPORT void sf_GameCameraRequestCut(void);
+SF_TEST_EXPORT void sf_GameCameraRequestCutToBehind(void);
+SF_TEST_EXPORT void sf_GameCameraRequestGetBehind(void);
+#if defined(__GNUC__) && __GNUC__ >= 10
+SF_TEST_EXPORT uint32 sf_draft_guest_address(const void *pointer) __attribute__((access(none,1)));
+#else
+SF_TEST_EXPORT uint32 sf_draft_guest_address(const void *pointer);
+#endif
+SF_TEST_EXPORT sint32 sf_sub_80040328(uint32 weapon);
+uint32 sf_draft_call(uint32 target, uint32 argc, const uint32 *args);
+typedef uintptr_t (*SfInterfaceTestHook)(uint32, uintptr_t, uintptr_t, uintptr_t, uintptr_t);
+SF_TEST_EXPORT void sf_test_interface_set_hook(SfInterfaceTestHook hook);
+SF_TEST_EXPORT uintptr_t sf_test_interface_global(uint32 index);
+SF_TEST_EXPORT uint32 sf_test_interface_errors(void);
+
+/* Add sint16 only if the host header still lacks it. Production already has it. */
+typedef int16_t sint16;
+SF_TEST_EXPORT sint32 sf_iSetupDirectionSprites(sint32 mode);
+SF_TEST_EXPORT uintptr_t sf_test_direction_global(uint32 index);
+/* Retain the previous bundle's sf_test_interface_* hook/export declarations. */
+
+SF_TEST_EXPORT sint32 sf_EGSMath_ValueModulus(sint32 value,sint32 period,uint32 output);
+SF_TEST_EXPORT sint32 sf_sub_80019B94(sint32 point, sint32 frame, uint32 output);
+uint32 sf_transform_normalize_guest(uint32 input, uint32 output);
+uint32 sf_transform_apply_matrix_guest(uint32 matrix, uint32 point, uint32 output);
+typedef uint32_t (*SfTransformHook)(uint32_t kind, uintptr_t a, uintptr_t b, uintptr_t c);
+SF_TEST_EXPORT void sf_test_transform_set_hook(SfTransformHook hook);
+SF_TEST_EXPORT uint32_t sf_test_transform_errors(void);
+SF_TEST_EXPORT uintptr_t sf_test_transform_window_buffer(void);
+
 #endif

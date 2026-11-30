@@ -1684,7 +1684,7 @@ sint32 sf_sub_8001B584(sint32 a1, sint32 a2, sint8 a3)
             w_u8((r_u32((SF_ADDR_gCamera)) + 3392), (uint32)(1));
             sf_CameraAccessMoveInfo(r_u32((SF_ADDR_gCamera)), 1, 2, 4);
             if (a3 == 1)
-                sub_800201DC();
+                sf_GameCameraRequestCut();
             w_u32(entry_body + 64u, (uint32)v9);
             return 1;
     }

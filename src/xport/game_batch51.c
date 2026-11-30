@@ -517,20 +517,7 @@ uint32 sub_8003E87C(void)
 
 // FUNCTION_MARKER 0x80019630u 0x80019630
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_80019630(sint32 angle, uint32 output)
-{
-    sint32 magnitude = angle < 0 ? (sint32)(0u - (uint32)angle) : angle;
-    sint32 remainder = angle;
-    FUNCTION_MARKER(0x80019630u, "SCUS_942.40");
-    if (magnitude >= 4097)
-        sf_EGSMath_ValueModulus(angle, 4096, sf_draft_guest_address(&remainder));
-    if (remainder >= 2049)
-        remainder = (sint32)((uint32)remainder - 4096u);
-    else if (remainder < -2048)
-        remainder = (sint32)((uint32)remainder + 4096u);
-    *SF_DRAFT_PTR(sint32, output) = remainder;
-    return remainder;
-}
+
 
 // FUNCTION_MARKER 0x800DF3B0u 0x800df3b0
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */

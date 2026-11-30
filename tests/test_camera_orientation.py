@@ -20,7 +20,6 @@ from mips_leaf import execute
 
 MANIFEST = json.loads((ROOT / 'config/recovered_functions.json').read_text())
 FUNCTIONS = {f['name']: f for f in MANIFEST['functions']}
-MATCHING = json.loads((ROOT / 'config/ps1_matching.json').read_text())
 NAMES = ['sub_80018C6C', 'sub_80018E78', 'sub_80018EF4', 'sub_80018F3C',
          'sub_80018FB8', 'sub_80019550', 'sub_80019580', 'sub_800195D8', 'sub_800196E4']
 VALUES = [0, 1, 2, 0x7fffffff, 0x80000000, 0xffffffff, 0x12345678]
@@ -29,7 +28,8 @@ VALUES = [0, 1, 2, 0x7fffffff, 0x80000000, 0xffffffff, 0x12345678]
 @pytest.mark.parametrize('build_name', ['prototype-1998-11-11', 'retail-1.0', 'retail-1.1'])
 @pytest.mark.parametrize('implementation', ['native_layout', 'xport_bridge', 'xport_dispatch'])
 @pytest.mark.parametrize('name', NAMES)
-def test_orientation_chain_against_original(native, sandbox, build_name, implementation, name):
+def test_orientation_chain_against_original(orientation_contract_native, sandbox, build_name, implementation, name):
+    native = orientation_contract_native
     path = ROOT / 'analysis' / build_name / 'extracted/SCUS_942.40'
     if not path.exists():
         pytest.skip('Local original executable not supplied')
@@ -44,8 +44,9 @@ def test_orientation_chain_against_original(native, sandbox, build_name, impleme
         return entry, image['data'][offset:offset+metadata.get('prototype_size', metadata['size'])]
     entry, code = original(name)
     regions = dict(original(n) for n in [*NAMES, 'sub_80018CFC'])
-    bindings = {f['name']: int(f['prototype' if prototype else 'address'], 16)
-                for f in MATCHING['external_functions'] if f['name'] in
+    # These setters are now reconstructed, while this separate caller profile
+    # deliberately replaces them with arbitrary response/mutation contracts.
+    bindings = {symbol: int(FUNCTIONS[symbol][key], 16) for symbol in
                 ['sub_8001902C', 'sub_800191F0', 'sub_800193EC']}
     base, size = sandbox
     channel = base+0x100

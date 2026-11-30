@@ -836,7 +836,7 @@ void sub_8002337C(uint32 a1)
             else
             {
                 sub_8001D494(0, 9, v4, 0, 0, 0, 0, 1);
-                sub_80020210();
+                sf_GameCameraRequestGetBehind();
                 sf_GameSysSetLetterBoxMode(0);
                 sub_800354FC();
             }

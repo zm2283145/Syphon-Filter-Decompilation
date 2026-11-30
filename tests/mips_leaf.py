@@ -6,6 +6,13 @@ It models branch delay slots and one-instruction load delays.
 import struct
 
 
+class MipsBreak(RuntimeError):
+    def __init__(self, raw_code, pc):
+        self.raw_code, self.pc = raw_code, pc
+        self.code, self.subcode = raw_code >> 10, raw_code & 0x3ff
+        super().__init__(f'MIPS BREAK {self.code},{self.subcode} at {pc:08X}')
+
+
 def execute(code, entry, arguments, memory, memory_base, max_steps=256,
             code_regions=None, hooks=None, stack_pointer=0, call_trace=None, registers_out=None,
             data_regions=None, global_pointer=0, hook_arg_counts=None, access_log=None):
@@ -49,6 +56,7 @@ def execute(code, entry, arguments, memory, memory_base, max_steps=256,
     sentinel = 0x7fff0000
     registers[31] = sentinel
     pc, pending_branch, pending_load, pending_call = entry, None, None, None
+    hi = lo = None
 
     def storage(address, width):
         for start, data in buffers:
@@ -95,6 +103,7 @@ def execute(code, entry, arguments, memory, memory_base, max_steps=256,
             for register in [2, 3, *range(4, 16), 24, 25]:
                 registers[register] = (0xa5a50000 + register) & 0xffffffff
             registers[2] = result & 0xffffffff
+            hi = lo = None  # HI/LO are caller-clobbered across ABI hooks.
             pc = registers[31]
             continue
         region = next(((start, data) for start, data in ranges if start <= pc and pc + 4 <= start + len(data)), None)
@@ -112,10 +121,33 @@ def execute(code, entry, arguments, memory, memory_base, max_steps=256,
                 writes[rd] = registers[rt] << ((instruction >> 6) & 31)
             elif fn == 2:
                 writes[rd] = registers[rt] >> ((instruction >> 6) & 31)
+            elif fn == 3:
+                value = registers[rt]
+                signed_value = value if value < 0x80000000 else value - 0x100000000
+                writes[rd] = signed_value >> ((instruction >> 6) & 31)
             elif fn == 4:
                 writes[rd] = registers[rt] << (registers[rs] & 31)
             elif fn == 8:
                 branch = registers[rs]
+            elif fn == 0x0d:
+                raise MipsBreak((instruction >> 6) & 0xfffff, pc)
+            elif fn in (0x10, 0x12):
+                value = hi if fn == 0x10 else lo
+                if value is None:
+                    raise ValueError('HI/LO result unavailable before DIV or after invalid DIV/callee hook')
+                writes[rd] = value
+            elif fn == 0x1a:
+                numerator = registers[rs] if registers[rs] < 0x80000000 else registers[rs] - 0x100000000
+                divisor = registers[rt] if registers[rt] < 0x80000000 else registers[rt] - 0x100000000
+                if divisor == 0 or numerator == -0x80000000 and divisor == -1:
+                    # Leave guard instructions to raise their explicit BREAK.
+                    hi = lo = None
+                else:
+                    quotient = abs(numerator) // abs(divisor)
+                    if (numerator < 0) != (divisor < 0):
+                        quotient = -quotient
+                    lo = quotient & 0xffffffff
+                    hi = (numerator - quotient * divisor) & 0xffffffff
             elif fn == 0x21:
                 writes[rd] = registers[rs] + registers[rt]
             elif fn == 0x23:
@@ -132,8 +164,9 @@ def execute(code, entry, arguments, memory, memory_base, max_steps=256,
                 writes[rd] = int(left < right)
             else:
                 raise NotImplementedError(f'R instruction {instruction:08X}')
-        elif op == 1 and rt == 1:
-            if registers[rs] & 0x80000000 == 0:
+        elif op == 1 and rt in (0, 1):
+            negative = bool(registers[rs] & 0x80000000)
+            if negative == (rt == 0):
                 branch = pc + 4 + signed * 4
         elif op in (2, 3):
             branch = ((pc + 4) & 0xf0000000) | ((instruction & 0x3ffffff) << 2)
@@ -143,6 +176,11 @@ def execute(code, entry, arguments, memory, memory_base, max_steps=256,
         elif op in (4, 5):
             equal = registers[rs] == registers[rt]
             if equal == (op == 4):
+                branch = pc + 4 + signed * 4
+        elif op == 6:
+            value = registers[rs]
+            signed_value = value if value < 0x80000000 else value - 0x100000000
+            if signed_value <= 0:
                 branch = pc + 4 + signed * 4
         elif op == 9:
             writes[rt] = registers[rs] + signed
@@ -158,6 +196,9 @@ def execute(code, entry, arguments, memory, memory_base, max_steps=256,
             writes[rt] = registers[rs] | immediate
         elif op == 15:
             writes[rt] = immediate << 16
+        elif op == 0x21:
+            value = read((registers[rs] + signed) & 0xffffffff, 2)
+            load = (rt, ((value & 0x7fff) - (value & 0x8000)) & 0xffffffff)
         elif op == 0x23:
             load = (rt, read((registers[rs] + signed) & 0xffffffff, 4))
         elif op in (0x24, 0x25):

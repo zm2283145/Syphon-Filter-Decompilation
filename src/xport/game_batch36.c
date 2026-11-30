@@ -4,7 +4,6 @@ __declspec(noreturn) void sf_draft_unbound_stack_field(uint32 function, uint32 o
 #include "game_draft.h"
 /* TODO Resolve exact missing SDK declarations and adapters */
 
-extern uint32 sf_EGSAnimGetBox(uint32 object, uint32 reserved, uint32 output);
 extern uint32 sf_EGSGeometry_GetBoxPoints();
 extern uint32 sf_VSyncCallback();
 
@@ -762,83 +761,7 @@ sint32 sf_EGSCameraCreate(sint32 a1, uint32 a2, sint16 a3, sint32 a4, sint8 a9, 
 
 // FUNCTION_MARKER 0x80019B94u 0x80019b94
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sf_sub_80019B94(sint32 a1, sint32 a2, uint32 a3)
-{
-    _DWORD *native_a3 = SF_DRAFT_PTR(_DWORD, a3);
-    FUNCTION_MARKER(0x80019B94u, "SCUS_942.40");
-    int v6;
-    __int16 v7;
-    int v8;
-    int result;
-    __int16 v10;
-    __int16 v11;
-    __int16 v12;
-    int v13;
-    int v14;
-    int v15;
-    int v16;
-    int v17;
-    int v18;
-    __int16 v19[10];
-    int v20;
-    int v21;
-    int v22;
-    __int16 v23;
-    __int16 v24;
-    __int16 v25;
-    __int16 v26;
-    __int16 v27;
-    __int16 v28;
-    __int16 v29;
-    __int16 v30;
-    __int16 v31;
 
-    v10 = (*SF_DRAFT_PTR(uint32, 0x80010168u));
-    v11 = (*SF_DRAFT_PTR(uint32, 0x8001016Cu));
-    v12 = (*SF_DRAFT_PTR(uint32, 0x80010170u));
-    v23 = *SF_DRAFT_PTR(_WORD, a2);
-    v24 = (0u - *SF_DRAFT_PTR(_WORD, (a2 + 2)));
-    v25 = *SF_DRAFT_PTR(_WORD, (a2 + 4));
-    v26 = (0u - *SF_DRAFT_PTR(_WORD, (a2 + 6)));
-    v27 = *SF_DRAFT_PTR(_WORD, (a2 + 8));
-    v6 = (0u - *SF_DRAFT_PTR(uint16, (a2 + 10)));
-    v28 = (0u - *SF_DRAFT_PTR(_WORD, (a2 + 10)));
-    v29 = *SF_DRAFT_PTR(_WORD, (a2 + 12));
-    v30 = (0u - *SF_DRAFT_PTR(_WORD, (a2 + 14)));
-    v7 = *SF_DRAFT_PTR(_WORD, (a2 + 16));
-    v13 = v25;
-    v14 = (__int16)v6;
-    v31 = v7;
-    v15 = v7;
-    if ((_WORD)v6)
-    {
-        v14 = 0;
-        sub_800C720C(sf_draft_guest_address(&v13), sf_draft_guest_address(&v13));
-    }
-    v19[3] = 0;
-    v19[0] = v15;
-    v19[6] = -(__int16)v13;
-    v19[1] = v10;
-    v19[4] = v11;
-    v19[7] = v12;
-    v19[2] = v13;
-    v19[5] = v14;
-    v19[8] = v15;
-    v16 = *SF_DRAFT_PTR(_DWORD, (a2 + 20));
-    v17 = *SF_DRAFT_PTR(_DWORD, (a2 + 24));
-    v8 = *SF_DRAFT_PTR(_DWORD, (a2 + 28));
-    v20 = v16;
-    v17 = -v17;
-    v21 = v17;
-    v18 = v8;
-    v22 = v8;
-    sf_ApplyMatrixLV(sf_draft_guest_address(v19), a1, sf_draft_guest_address(native_a3));
-    *native_a3 += v20;
-    native_a3[1] += v21;
-    result = native_a3[2] + v22;
-    native_a3[2] = result;
-    return result;
-}
 
 // FUNCTION_MARKER 0x800CC47Cu 0x800cc47c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */

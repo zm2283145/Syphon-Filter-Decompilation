@@ -375,76 +375,7 @@ sint32 sub_8001FB0C(uint32 a1)
     return 1;
 }
 
-sint32 sf_EGSFrameGetRotationMatrix(uint32 a1, uint32 a2, sint32 a3)
-{
-    FUNCTION_MARKER(0x800DB9E0u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    _WORD *a1_view = SF_DRAFT_PTR(_WORD, a1);
-    _DWORD *a2_view = SF_DRAFT_PTR(_DWORD, a2);
-    __int16 v6;
-    __int16 v7;
-    int result;
-    __int16 v9;
-    int v10;
-    __int16 v11;
-    char v12[20];
-    int v13;
-    int v14;
-    int v15;
-    if (a2_view == (_DWORD *)a1_view)
-    {
-        *SF_DRAFT_PTR(_DWORD, a3) = (*SF_DRAFT_PTR(uint32, SF_ADDR_gEGSIdentityMatrix));
-        *SF_DRAFT_PTR(_DWORD, (a3 + 4)) = (*SF_DRAFT_PTR(uint32, 0x8010E1F0u));
-        *SF_DRAFT_PTR(_DWORD, (a3 + 8)) = (*SF_DRAFT_PTR(uint32, 0x8010E1F4u));
-        *SF_DRAFT_PTR(_DWORD, (a3 + 12)) = (*SF_DRAFT_PTR(uint32, 0x8010E1F8u));
-        *SF_DRAFT_PTR(_WORD, (a3 + 16)) = (*SF_DRAFT_PTR(uint32, 0x8010E1FCu));
-    }
-    else if (a2_view)
-    {
-        if (a1_view)
-        {
-            sf_TransposeMatrix(sf_draft_guest_address(a2_view), sf_draft_guest_address(v12));
-            v13 = a2_view[5];
-            v14 = a2_view[6];
-            v15 = a2_view[7];
-            sf_MulMatrix0(sf_draft_guest_address(v12), sf_draft_guest_address(a1_view), a3);
-        }
-        else
-        {
-            sf_TransposeMatrix(sf_draft_guest_address(a2_view), a3);
-            *SF_DRAFT_PTR(_DWORD, (a3 + 20)) = a2_view[5];
-            *SF_DRAFT_PTR(_DWORD, (a3 + 24)) = a2_view[6];
-            *SF_DRAFT_PTR(_DWORD, (a3 + 28)) = a2_view[7];
-        }
-    }
-    else
-    {
-        *SF_DRAFT_PTR(_WORD, a3) = *a1_view;
-        *SF_DRAFT_PTR(_WORD, (a3 + 2)) = a1_view[1];
-        *SF_DRAFT_PTR(_WORD, (a3 + 4)) = a1_view[2];
-        *SF_DRAFT_PTR(_WORD, (a3 + 6)) = a1_view[3];
-        *SF_DRAFT_PTR(_WORD, (a3 + 8)) = a1_view[4];
-        *SF_DRAFT_PTR(_WORD, (a3 + 10)) = a1_view[5];
-        *SF_DRAFT_PTR(_WORD, (a3 + 12)) = a1_view[6];
-        *SF_DRAFT_PTR(_WORD, (a3 + 14)) = a1_view[7];
-        *SF_DRAFT_PTR(_WORD, (a3 + 16)) = a1_view[8];
-    }
-    v6 = *SF_DRAFT_PTR(_WORD, (a3 + 2));
-    v7 = *SF_DRAFT_PTR(_WORD, (a3 + 10));
-    result = 0;
-    *SF_DRAFT_PTR(_DWORD, (a3 + 20)) = 0;
-    *SF_DRAFT_PTR(_DWORD, (a3 + 24)) = 0;
-    *SF_DRAFT_PTR(_DWORD, (a3 + 28)) = 0;
-    *SF_DRAFT_PTR(_WORD, (a3 + 2)) = -v6;
-    v9 = *SF_DRAFT_PTR(_WORD, (a3 + 6));
-    *SF_DRAFT_PTR(_WORD, (a3 + 10)) = -v7;
-    v10 = *SF_DRAFT_PTR(_DWORD, (a3 + 24));
-    *SF_DRAFT_PTR(_WORD, (a3 + 6)) = -v9;
-    v11 = *SF_DRAFT_PTR(_WORD, (a3 + 14));
-    *SF_DRAFT_PTR(_DWORD, (a3 + 24)) = -v10;
-    *SF_DRAFT_PTR(_WORD, (a3 + 14)) = -v11;
-    return result;
-}
+
 
 sint32 sf_CollisionDetectorInitParams(uint32 a1, uint32 a2, sint32 a3)
 {
@@ -512,78 +443,7 @@ sint32 sf_CollisionDetectorInitParams(uint32 a1, uint32 a2, sint32 a3)
     return result;
 }
 
-sint32 sf_sub_8001902C(uint32 a1, sint32 a2)
-{
-    FUNCTION_MARKER(0x8001902Cu, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    _DWORD *a1_view = SF_DRAFT_PTR(_DWORD, a1);
-    _DWORD *v4;
-    int v5;
-    int v6;
-    int v7;
-    int v8;
-    int v9;
-    int v10;
-    _DWORD *v11;
-    int result;
-    char v13[32];
-    v4 = SF_DRAFT_PTR(_DWORD, a1_view[80]);
-    if (v4)
-    {
-        sf_EGSFrameGetMatrix((*v4), 0, sf_draft_guest_address(v13));
-        sf_EGSGeometry_ReverseTransformVector(a2 + 8, sf_draft_guest_address(v13), a2 + 8);
-    }
-    if (*SF_DRAFT_PTR(_DWORD, (a2 + 28)) == 1)
-    {
-        v5 = *SF_DRAFT_PTR(_DWORD, (a2 + 8));
-        v6 = a1_view[39];
-        if (v5 >= v6)
-        {
-            v6 = a1_view[43];
-            if (v6 >= v5)
-                v6 = *SF_DRAFT_PTR(_DWORD, (a2 + 8));
-        }
-        a1_view[15] = v6;
-        a1_view[35] = 1;
-    }
-    if (*SF_DRAFT_PTR(_DWORD, (a2 + 32)) == 1)
-    {
-        v7 = *SF_DRAFT_PTR(_DWORD, (a2 + 12));
-        v8 = a1_view[40];
-        if (v7 >= v8)
-        {
-            v8 = a1_view[44];
-            if (v8 >= v7)
-                v8 = *SF_DRAFT_PTR(_DWORD, (a2 + 12));
-        }
-        a1_view[16] = v8;
-        a1_view[36] = 1;
-    }
-    if (*SF_DRAFT_PTR(_DWORD, (a2 + 36)) == 1)
-    {
-        v9 = *SF_DRAFT_PTR(_DWORD, (a2 + 16));
-        v10 = a1_view[41];
-        if (v9 >= v10)
-        {
-            v10 = a1_view[45];
-            if (v10 >= v9)
-                v10 = *SF_DRAFT_PTR(_DWORD, (a2 + 16));
-        }
-        a1_view[17] = v10;
-        a1_view[37] = 1;
-    }
-    v11 = SF_DRAFT_PTR(_DWORD, a1_view[79]);
-    if (v11)
-    {
-        *SF_DRAFT_PTR(_DWORD, (a2 + 8)) -= *v11;
-        *SF_DRAFT_PTR(_DWORD, (a2 + 12)) -= *SF_DRAFT_PTR(_DWORD, (a1_view[79] + 4));
-        *SF_DRAFT_PTR(_DWORD, (a2 + 16)) -= *SF_DRAFT_PTR(_DWORD, (a1_view[79] + 8));
-    }
-    result = 1;
-    if (*SF_DRAFT_PTR(_BYTE, (a2 + 44)) == 1)
-        return (uint8)sf_sub_800196E4(sf_draft_guest_address(a1_view), a2 + 28);
-    return result;
-}
+
 
 sint32 sub_800952A4(uint32 a1, uint32 a2, sint32 a3)
 {

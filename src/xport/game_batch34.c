@@ -296,22 +296,7 @@ sint32 sf_EGSFrameGetLocalZ(uint32 a1, uint32 a2, uint32 a3)
     return 0;
 }
 
-sint32 sf_EGSFrameGetOrientation(uint32 a1, uint32 a2, uint32 a3)
-{
-    FUNCTION_MARKER(0x800DC730u, "SCUS_942.40");
 
-    union
-    {
-        uint8 bytes[32];
-        sint16 halves[16];
-    } matrix;
-
-    sint32 result = sf_EGSFrameGetRotationMatrix(a1, a2, sf_draft_guest_address(&matrix));
-    w_u32(a3, (uint32)(sint32)matrix.halves[2]);
-    w_u32(a3 + 4u, (uint32)(sint32)matrix.halves[5]);
-    w_u32(a3 + 8u, (uint32)(sint32)matrix.halves[8]);
-    return result;
-}
 
 sint32 sf_GetVoiceFromField(sint32 a1, uint32 a2)
 {
@@ -580,28 +565,7 @@ sint32 sub_8006C0E8(sint32 a1, uint32 a2, uint32 a3, uint32 a4)
     return sub_800BFC68((SF_DRAFT_PTR(uint32, 0x8011E8A0u)[a1]), a2, a3, a4);
 }
 
-sint32 sub_800196AC(sint32 a1, sint32 a2, uint32 a3)
-{
-    FUNCTION_MARKER(0x800196ACu, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    _DWORD *a3_view = SF_DRAFT_PTR(_DWORD, a3);
-    int result;
 
-    if (a1 - a2 < 2049)
-    {
-        result = a1 + 4096;
-        if (a1 - a2 >= -2048)
-            *a3_view = a1;
-        else
-            *a3_view = result;
-    }
-    else
-    {
-        result = a1 - 4096;
-        *a3_view = a1 - 4096;
-    }
-    return result;
-}
 
 uint32 sf_a_prim(uint32 a1, uint32 a2)
 {
@@ -993,18 +957,7 @@ sint32 sub_80055530(sint32 a1)
     return i - 1;
 }
 
-sint32 sf_GameCameraRequestCutToBehind(void)
-{
-    FUNCTION_MARKER(0x800201F0u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
 
-    int result;
-
-    (*SF_DRAFT_PTR(uint8, 0x8011921Au)) = 1;
-    result = 5;
-    (*SF_DRAFT_PTR(uint32, 0x801191F4u)) = 5;
-    return result;
-}
 
 sint32 sub_800C7A8C(sint32 a1)
 {

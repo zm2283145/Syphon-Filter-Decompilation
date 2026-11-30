@@ -162,7 +162,6 @@ sint32 sub_800CBA34(uint32 a1, sint32 a2);
 sint32 sf_EGSDisplayRegisterHMD(uint32 a1);
 sint32 sub_800CBC7C(void);
 sint32 sub_800CBCB8(sint32 a1, sint32 a2, sint32 a3, uint32 a4, sint8 a9);
-sint32 sf_EGSFrameLinkParent(sint32 a1, sint32 a2);
 sint32 sf_EGSAnimHMDLink(uint32 a1, uint32 a2, sint32 a3, sint32 a4);
 sint32 sub_800CC214(sint32 a1);
 void sub_800CC47C(void);

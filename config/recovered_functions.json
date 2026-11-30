@@ -489,6 +489,186 @@
       "returns_value": true,
       "test_kind": "position",
       "argument_count": 2
+    },
+    {
+      "name": "EGSFrameGetPosition",
+      "retail": "0x800DC780",
+      "prototype": "0x800D63A0",
+      "size": 300,
+      "returns_value": true,
+      "test_kind": "sdk_frame",
+      "argument_count": 3
+    },
+    {
+      "name": "EGSFrameSetPosition",
+      "retail": "0x800DC8AC",
+      "prototype": "0x800D64CC",
+      "size": 204,
+      "returns_value": true,
+      "test_kind": "sdk_frame",
+      "argument_count": 3
+    },
+    {
+      "name": "EGSFrameGetOrientation",
+      "retail": "0x800DC730",
+      "prototype": "0x800D6350",
+      "size": 80,
+      "returns_value": true,
+      "test_kind": "sdk_frame",
+      "argument_count": 3
+    },
+    {
+      "name": "EGSFrameGetRotationMatrix",
+      "retail": "0x800DB9E0",
+      "prototype": "0x800D5600",
+      "size": 500,
+      "returns_value": true,
+      "test_kind": "sdk_frame",
+      "argument_count": 3
+    },
+    {
+      "name": "sub_8001902C",
+      "retail": "0x8001902C",
+      "prototype": "0x80018C6C",
+      "size": 452,
+      "argument_count": 2,
+      "returns_value": true,
+      "test_kind": "camera_setter"
+    },
+    {
+      "name": "sub_800191F0",
+      "retail": "0x800191F0",
+      "prototype": "0x80018E30",
+      "size": 508,
+      "argument_count": 2,
+      "returns_value": true,
+      "test_kind": "camera_setter"
+    },
+    {
+      "name": "sub_800193EC",
+      "retail": "0x800193EC",
+      "prototype": "0x8001902C",
+      "size": 356,
+      "argument_count": 2,
+      "returns_value": true,
+      "test_kind": "camera_setter"
+    },
+    {
+      "name": "EGSGeometry_ReverseTransformVector",
+      "retail": "0x800E2338",
+      "prototype": "0x800DBEC0",
+      "size": 40,
+      "argument_count": 3,
+      "returns_value": true,
+      "test_kind": "geometry"
+    },
+    {
+      "name": "EGSGeometryFIX_VectorGetAngleFromXZPlane",
+      "retail": "0x800E0C00",
+      "prototype": "0x800DA88C",
+      "size": 84,
+      "argument_count": 2,
+      "returns_value": true,
+      "test_kind": "angle"
+    },
+    {
+      "name": "EGSGeometry_VectorGetXZAngleFromZAxis",
+      "retail": "0x800E0D14",
+      "prototype": "0x800DA9A0",
+      "size": 64,
+      "argument_count": 2,
+      "returns_value": true,
+      "test_kind": "angle"
+    },
+    {
+      "name": "GameCameraRequestCut",
+      "retail": "0x800201DC",
+      "prototype": "0x8001FE8C",
+      "size": 20,
+      "argument_count": 0,
+      "returns_value": false,
+      "test_kind": "camera_cut"
+    },
+    {
+      "name": "GameCameraRequestCutToBehind",
+      "retail": "0x800201F0",
+      "prototype": "0x8001FEA0",
+      "size": 32,
+      "argument_count": 0,
+      "returns_value": false,
+      "test_kind": "camera_cut"
+    },
+    {
+      "name": "GameCameraRequestGetBehind",
+      "retail": "0x80020210",
+      "prototype": "0x8001FEC0",
+      "size": 20,
+      "argument_count": 0,
+      "returns_value": false,
+      "test_kind": "camera_cut"
+    },
+    {
+      "name": "sub_80040328",
+      "retail": "0x80040328",
+      "prototype": "0x8004072C",
+      "size": 424,
+      "prototype_size": 380,
+      "returns_value": false,
+      "guest_returns_value": true,
+      "argument_count": 1,
+      "test_kind": "interface",
+      "original_name": null
+    },
+    {
+      "name": "iSetupDirectionSprites",
+      "retail": "0x80040BA8",
+      "prototype": "0x80040F60",
+      "size": 724,
+      "prototype_size": 696,
+      "returns_value": false,
+      "guest_returns_value": true,
+      "argument_count": 1,
+      "test_kind": "interface",
+      "original_name_status": "inferred retail transfer",
+      "identity_evidence": "Direct prototype MAP name; independently matched counterpart, behavior and retail source assertions; no direct prototype main-text callers located"
+    },
+    {
+      "name": "EGSMath_ValueModulus",
+      "retail": "0x800D92F0",
+      "prototype": "0x800D2E08",
+      "size": 132,
+      "returns_value": true,
+      "argument_count": 3,
+      "test_kind": "scalar_math"
+    },
+    {
+      "name": "sub_80019630",
+      "retail": "0x80019630",
+      "prototype": "0x80019270",
+      "size": 124,
+      "returns_value": false,
+      "argument_count": 2,
+      "test_kind": "scalar_math"
+    },
+    {
+      "name": "sub_800196AC",
+      "retail": "0x800196AC",
+      "prototype": "0x800192EC",
+      "size": 56,
+      "returns_value": false,
+      "argument_count": 3,
+      "test_kind": "scalar_math"
+    },
+    {
+      "name": "sub_80019B94",
+      "retail": "0x80019B94",
+      "prototype": null,
+      "size": 460,
+      "returns_value": true,
+      "argument_count": 3,
+      "test_kind": "transform",
+      "original_name": null,
+      "prototype_status": "no same-wrapper counterpart established; prototype reset calls four-argument SDK transform"
     }
   ]
 }

@@ -1,0 +1,373 @@
+{
+  "status": "Nineteen reconstructed routines integrated with native, guest32 and dispatch comparisons; exact retail PS1 C with18 exact prototype counterparts and1 retail-only transform wrapper.",
+  "added_matched_code_bytes": 4580,
+  "cumulative_matched_code_bytes": 9980,
+  "cumulative_exact_routines": 77,
+  "source_attribution": "Two UI functions directly attributed to original s/intrface.c; other recovered modules are descriptive authored groups with original ownership unknown.",
+  "variable_names": "Prototype MAP names are retained where independently transferred; local, member and partial type names are authored, not recovered original declarations.",
+  "functions": [
+    {
+      "name": "EGSFrameGetPosition",
+      "retail": "0x800DC780",
+      "prototype": "0x800D63A0",
+      "size": 300,
+      "returns_value": true,
+      "test_kind": "sdk_frame",
+      "argument_count": 3,
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "retail_exact_sha256": "e8ffb683cfdbbbe2675ee46019febb030b8d074352499d0db739c76299b85bff",
+      "prototype_exact_sha256": "510fc400f0ed999b74f7695543ecbea0b7d93e7687bc30cdc8c0192296835eba"
+    },
+    {
+      "name": "EGSFrameSetPosition",
+      "retail": "0x800DC8AC",
+      "prototype": "0x800D64CC",
+      "size": 204,
+      "returns_value": true,
+      "test_kind": "sdk_frame",
+      "argument_count": 3,
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "retail_exact_sha256": "b2fab22088dbeba5c534dd4006c238ca83b14ea6be198863d3566e623e976191",
+      "prototype_exact_sha256": "2acc8fed828a09d36f6343a18da8757f5202a2e74bd3f106b7fdf46dc7e4742a"
+    },
+    {
+      "name": "EGSFrameGetOrientation",
+      "retail": "0x800DC730",
+      "prototype": "0x800D6350",
+      "size": 80,
+      "returns_value": true,
+      "test_kind": "sdk_frame",
+      "argument_count": 3,
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "retail_exact_sha256": "87e660051105c224f235113725a0bbe1c8ad616deda7f1837e2ce8c72dad815f",
+      "prototype_exact_sha256": "76e04e967d999ebc018453cea9303b3f093f3cb8637d1b0e4316520cebd3bbed"
+    },
+    {
+      "name": "EGSFrameGetRotationMatrix",
+      "retail": "0x800DB9E0",
+      "prototype": "0x800D5600",
+      "size": 500,
+      "returns_value": true,
+      "test_kind": "sdk_frame",
+      "argument_count": 3,
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "retail_exact_sha256": "4f0f6b71334b553ebb9cb2debe537731be2204caec645c90e3591170305c8bf3",
+      "prototype_exact_sha256": "9e7e7af4acf2f367af1fdba3963ed4ce9e16c99123bfc82e3464761aae9123f8"
+    },
+    {
+      "name": "sub_8001902C",
+      "retail": "0x8001902C",
+      "prototype": "0x80018C6C",
+      "size": 452,
+      "argument_count": 2,
+      "returns_value": true,
+      "test_kind": "camera_setter",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "retail_exact_sha256": "321a4b137c9bff76046a225ee1e1e2c9d16c155e5cb36fdb2268f54e08c132ba",
+      "prototype_exact_sha256": "d71089f3a6d8f14309a751a32c88f9dda0be9df19c47e8b76d01aee172640792"
+    },
+    {
+      "name": "sub_800191F0",
+      "retail": "0x800191F0",
+      "prototype": "0x80018E30",
+      "size": 508,
+      "argument_count": 2,
+      "returns_value": true,
+      "test_kind": "camera_setter",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "retail_exact_sha256": "0a0856f5667397119f6e4e00952e196195cac17a53cd89f11933621812e982ab",
+      "prototype_exact_sha256": "2fbfd53439d2bff1ed6e210317e075812a34687578868a87138110e42b9882f7"
+    },
+    {
+      "name": "sub_800193EC",
+      "retail": "0x800193EC",
+      "prototype": "0x8001902C",
+      "size": 356,
+      "argument_count": 2,
+      "returns_value": true,
+      "test_kind": "camera_setter",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "retail_exact_sha256": "7baca258e193d2eb59923d163d10cc752c29a217ab6318c29af632c6501c3935",
+      "prototype_exact_sha256": "ba7a26949fd0115c5452a69e6e09506e49669437619afdd16a62bcc4fac6e86b"
+    },
+    {
+      "name": "EGSGeometry_ReverseTransformVector",
+      "retail": "0x800E2338",
+      "prototype": "0x800DBEC0",
+      "size": 40,
+      "argument_count": 3,
+      "returns_value": true,
+      "test_kind": "geometry",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "retail_exact_sha256": "862d80cf1a488f9688fe7acafc8782c1599826c833ce76ee39c24458c6ac852a",
+      "prototype_exact_sha256": "e2c3c7d56c460f32f412b4000a4c6c09f8a9421f2ea648e05b627848c7cdfcef"
+    },
+    {
+      "name": "EGSGeometryFIX_VectorGetAngleFromXZPlane",
+      "retail": "0x800E0C00",
+      "prototype": "0x800DA88C",
+      "size": 84,
+      "argument_count": 2,
+      "returns_value": true,
+      "test_kind": "angle",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "retail_exact_sha256": "3b45cfb45aeda29a15fc445678ec6fb665e0d73932eff8774b983550252e3bcc",
+      "prototype_exact_sha256": "2244b8b956faa7efcb6b657683613b02fefae6577c00296fb738925c8defa091"
+    },
+    {
+      "name": "EGSGeometry_VectorGetXZAngleFromZAxis",
+      "retail": "0x800E0D14",
+      "prototype": "0x800DA9A0",
+      "size": 64,
+      "argument_count": 2,
+      "returns_value": true,
+      "test_kind": "angle",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "retail_exact_sha256": "bc7f0d78c9cc786ff84b7a7f50d204500a01d1b6e7a8dba64d96fab08859edd2",
+      "prototype_exact_sha256": "e684c1455a3dab8067851b9b752f973d0561bd6ca2326ed94876a41b3443f768"
+    },
+    {
+      "name": "GameCameraRequestCut",
+      "retail": "0x800201DC",
+      "prototype": "0x8001FE8C",
+      "size": 20,
+      "argument_count": 0,
+      "returns_value": false,
+      "test_kind": "camera_cut",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "retail_exact_sha256": "526b905867d6c5df9a542666f62a6a1285c198e3bbabaa98c7c62465e40cb3ce",
+      "prototype_exact_sha256": "c03b32f439433977fc9a9039156f622f9cd3aa13a8460d9df6344f17c13a6889"
+    },
+    {
+      "name": "GameCameraRequestCutToBehind",
+      "retail": "0x800201F0",
+      "prototype": "0x8001FEA0",
+      "size": 32,
+      "argument_count": 0,
+      "returns_value": false,
+      "test_kind": "camera_cut",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "retail_exact_sha256": "6ec72b584848edf3c4286c97765e70efc411ba070c801c294ffa9fe07f3cb125",
+      "prototype_exact_sha256": "8bfdad25957633ccb435c4f28a1d12992cde8293801f918c4505644ac728d91c"
+    },
+    {
+      "name": "GameCameraRequestGetBehind",
+      "retail": "0x80020210",
+      "prototype": "0x8001FEC0",
+      "size": 20,
+      "argument_count": 0,
+      "returns_value": false,
+      "test_kind": "camera_cut",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "retail_exact_sha256": "3c1edc849337238e21a55ae447039a858fcbaa9f96a34799602489f059fb04f4",
+      "prototype_exact_sha256": "3830bc7e33357c5550476e6c66b968f00fada5d4c479bbde2d869afde8f96dc4"
+    },
+    {
+      "name": "sub_80040328",
+      "retail": "0x80040328",
+      "prototype": "0x8004072C",
+      "size": 424,
+      "prototype_size": 380,
+      "returns_value": false,
+      "guest_returns_value": true,
+      "argument_count": 1,
+      "test_kind": "interface",
+      "original_name": null,
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "retail_exact_sha256": "d718ab32f10f4ec58d036edec9d669f484d9f4d2e3d8f9bf08c169071eb83090",
+      "prototype_exact_sha256": "5cd07adde51229b8e487b0b9fd79c0c1045769e1a485303a66adb2ae55e646fc"
+    },
+    {
+      "name": "iSetupDirectionSprites",
+      "retail": "0x80040BA8",
+      "prototype": "0x80040F60",
+      "size": 724,
+      "prototype_size": 696,
+      "returns_value": false,
+      "guest_returns_value": true,
+      "argument_count": 1,
+      "test_kind": "interface",
+      "original_name_status": "inferred retail transfer",
+      "identity_evidence": "Direct prototype MAP name; independently matched counterpart, behavior and retail source assertions; no direct prototype main-text callers located",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "retail_exact_sha256": "b0914a25d9c769e18bf99a1d69bb8540dfd308f546a5d2bd86fb02f437c1676f",
+      "prototype_exact_sha256": "d4bc96af00c16277d4bdb17beb65234c877f1f80e745fc30395ffac7cb8507a1"
+    },
+    {
+      "name": "EGSMath_ValueModulus",
+      "retail": "0x800D92F0",
+      "prototype": "0x800D2E08",
+      "size": 132,
+      "returns_value": true,
+      "argument_count": 3,
+      "test_kind": "scalar_math",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "retail_exact_sha256": "1623287ac45cd537195d29a9fa831260c40d33dd9b7a51736aef827ebe317057",
+      "prototype_exact_sha256": "a59e1efd57888de0083e2518d29e307e644da27d320716e89951da531877de84"
+    },
+    {
+      "name": "sub_80019630",
+      "retail": "0x80019630",
+      "prototype": "0x80019270",
+      "size": 124,
+      "returns_value": false,
+      "argument_count": 2,
+      "test_kind": "scalar_math",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "retail_exact_sha256": "082b93f6eca25ee3027e133ac0decea420b3e2691b36c900a63e456cae55be02",
+      "prototype_exact_sha256": "55ec9b3c8fab253664dd77bcfbece948477c3be11ba301a785b524230922ba6f"
+    },
+    {
+      "name": "sub_800196AC",
+      "retail": "0x800196AC",
+      "prototype": "0x800192EC",
+      "size": 56,
+      "returns_value": false,
+      "argument_count": 3,
+      "test_kind": "scalar_math",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "retail_exact_sha256": "86d9b86e0a61eb8f29ad5c47b2b0dd05921255d26980a35ed669c10a79bd45c3",
+      "prototype_exact_sha256": "3b3bf9ad1b69bf3c6e2f65e71930c2add052d6e29402544109a0631bc075e6d7"
+    },
+    {
+      "name": "sub_80019B94",
+      "retail": "0x80019B94",
+      "prototype": null,
+      "size": 460,
+      "returns_value": true,
+      "argument_count": 3,
+      "test_kind": "transform",
+      "original_name": null,
+      "prototype_status": "no same-wrapper counterpart established; prototype reset calls four-argument SDK transform",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [
+        "-mmips-as"
+      ],
+      "assembler_flags": [],
+      "retail_exact_sha256": "8550c9c9a9d9a74513c6c6efa2326b5590ecb77994114d2529de20b6d00f6ef1",
+      "prototype_exact_sha256": null
+    }
+  ],
+  "verification": {
+    "builds": [
+      "prototype-1998-11-11",
+      "retail-1.0",
+      "retail-1.1"
+    ],
+    "retail_only_functions": [
+      "sub_80019B94"
+    ],
+    "paths": [
+      "native_layout",
+      "xport_bridge",
+      "xport_dispatch"
+    ],
+    "new_prototype_exact_bodies": 18,
+    "prototype_header_sha256": "9044948f441c20a8cca6cb139300e9d74dfa8e124c8d8654b8dfafdbe20e4525",
+    "behavior_comparisons": {
+      "sdk_frames": 73728,
+      "camera_setters": 27243,
+      "scalar_arithmetic_and_retained_contract": 136620,
+      "reverse_wrapper": 72171,
+      "angle_wrappers": 18432,
+      "cut_requests": 13824,
+      "ui_callers": 9216,
+      "retail_transform": 30720
+    },
+    "added_behavior_comparisons": 381954,
+    "cumulative_behavior_comparisons": 762366,
+    "counts_scope": "Comparisons count original-vs-C cases across build and implementation paths once; repeated hosts/regression reruns and independent arithmetic/ISA fixtures are excluded. Setter unmapped/unaligned original states are rejected before native execution, not counted as passing comparisons.",
+    "original_BREAK6_comparisons": 144,
+    "independent_scalar_arithmetic_examples": 78,
+    "independent_div_isa_cases": 22,
+    "real_callee_chains": [
+      "EGSFrameGetOrientation -> EGSFrameGetRotationMatrix",
+      "sub_80019630 -> EGSMath_ValueModulus",
+      "movement setters -> reverse-vector wrapper / sub_800196E4"
+    ],
+    "unverified_dependencies": [
+      "frame transform/inversion/matrix math",
+      "ApplyTransposeMatrixLV",
+      "XZ magnitude/ratan2",
+      "GTE normalization/ApplyMatrixLV",
+      "UI ID/allocator/sprite/list/window/assertion helpers"
+    ],
+    "camera_setter_compared_cases_by_function": {
+      "sub_800193EC": 8955,
+      "sub_8001902C": 9072,
+      "sub_800191F0": 9216
+    },
+    "camera_setter_rejected_cases_by_function": {
+      "sub_800193EC": 261,
+      "sub_8001902C": 144,
+      "sub_800191F0": 0
+    }
+  },
+  "abi": {
+    "frame_view_bytes": 36,
+    "node_view_bytes": 48,
+    "matrix_view_bytes": 32,
+    "control_view_bytes": 136,
+    "padding": "Unwritten fourth vector words and matrix/stack padding remain unspecified; hooks initialize only the fields whose contracts require them.",
+    "return_contracts": "Void guest scalar/cut APIs use deterministic dispatch0 without interpreting incidental original v0. Native-void iSetupDirectionSprites deliberately preserves guest/dispatch3 for unsupported full-word modes and0 otherwise. The retail transform returns final outputZ. Scalar overflow invokes an explicit non-returning trap boundary; no successful return is invented.",
+    "prototype_variants": "UI packets use8-byte prototype vs12-byte retail multi views, prototype lacks both filename assertions, and no three-argument transform counterpart is established."
+  },
+  "profiles": {
+    "frame_contract": "Orientation and retail transform stubbed; real position update",
+    "frame_copy_contract": "Same plus explicit position-copy stub",
+    "orientation_contract": "Earlier movement callers retain three adversarial setter responses",
+    "setters_math_contract": "Actual setters/reverse/sync with scalar and angle boundary responses",
+    "scalar_traps": "Actual scalar arithmetic with an armed exception boundary preserving state at BREAK6",
+    "modulus_contract": "Actual normalization caller with arbitrary-output modulus dependency"
+  },
+  "scope_limits": [
+    "Exact matches are77 routines in the fixed975656-byte main-core scope; no overlays or bootable whole-game relink claimed.",
+    "Conditional caller tests do not establish GTE, renderer, allocator or unverified numerical algorithms.",
+    "Native UI pointer globals have host width; direct32-bit slot aliases are covered through guest/dispatch paths.",
+    "Original full type declarations, most source ownership and all original local/parameter names remain unknown."
+  ]
+}

@@ -67,12 +67,12 @@ void sub_80019D60(SfCamera *camera)
     SfOffset4 position;
     if (camera->lead_frame != 0) {
 #ifdef SF_PROTOTYPE_19981111
-        EGSFrameTransformPoint(&camera->lead_offset, camera->lead_frame, 0, &position);
+        EGSFrameTransformPoint((const SfVector3 *)&camera->lead_offset, camera->lead_frame, 0, (SfVector3 *)&position);
 #else
         sub_80019B94(&camera->lead_offset, camera->lead_frame, &position);
 #endif
         sub_80019A3C((SfPositionState *)&camera->lead_position_9c, &position, 1);
-        EGSFrameGetOrientation(camera->lead_frame, 0, &camera->lead_orientation_fc);
+        EGSFrameGetOrientation(camera->lead_frame, 0, (SfVector3 *)&camera->lead_orientation_fc);
     }
 }
 
@@ -81,11 +81,11 @@ void sub_80019DBC(SfCamera *camera)
     SfOffset4 position;
     if (camera->watch_frame != 0) {
 #ifdef SF_PROTOTYPE_19981111
-        EGSFrameTransformPoint(&camera->watch_offset, camera->watch_frame, 0, &position);
+        EGSFrameTransformPoint((const SfVector3 *)&camera->watch_offset, camera->watch_frame, 0, (SfVector3 *)&position);
 #else
         sub_80019B94(&camera->watch_offset, camera->watch_frame, &position);
 #endif
         sub_80019A3C((SfPositionState *)&camera->watch_position_128, &position, 1);
-        EGSFrameGetOrientation(camera->watch_frame, 0, &camera->watch_orientation_188);
+        EGSFrameGetOrientation(camera->watch_frame, 0, (SfVector3 *)&camera->watch_orientation_188);
     }
 }

@@ -521,7 +521,7 @@ sint32 sub_80019E18(uint32 a1)
     sf_sub_80019A3C(a1 + 16u, sf_draft_guest_address(position), 1);
     sf_EGSFrameGetLocalZ(r_u32(a1 + 12u), 0, a1 + 112u);
     sf_EGSGeometryFIX_VectorGetAngleFromXZPlane(a1 + 112u, sf_draft_guest_address(angles));
-    sub_800E0D14(a1 + 112u, sf_draft_guest_address(angles + 1));
+    sf_EGSGeometry_VectorGetXZAngleFromZAxis(a1 + 112u, sf_draft_guest_address(angles + 1));
     angles[2] = 0;
     sf_EGSFrameGetLocalY(r_u32(a1 + 12u), 0, sf_draft_guest_address(side));
     if (side[1] < 0)

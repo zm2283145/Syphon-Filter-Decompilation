@@ -37,7 +37,7 @@ def test_camera_frame_against_original(request, sandbox, build_name, implementat
     if not path.exists():
         pytest.skip('Local original executable not supplied')
     prototype = build_name.startswith('prototype')
-    fixture = ('prototype_' if prototype else '') + ('frame_copy_contract_native' if position_callee == 'contract' else 'native')
+    fixture = ('prototype_' if prototype else '') + ('frame_copy_contract_native' if position_callee == 'contract' else 'frame_contract_native')
     library = request.getfixturevalue(fixture)
     image = exe_info(path)
     assert image['sha256'] == MANIFEST['prototype_exe_sha256' if prototype else 'retail_exe_sha256']

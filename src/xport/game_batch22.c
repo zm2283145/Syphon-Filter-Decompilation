@@ -8,7 +8,6 @@ uint32 sub_8006D3C8();
 /* TODO Resolve external dependency signatures */
 uint32 sub_800224AC();
 uint32 sub_80070F74(uint32 entity);
-uint32 sf_EGSAnimGetBox(uint32 object, uint32 reserved, uint32 output);
 uint32 sf_EGSGeometry_GetBoxPoints();
 
 sint32 sub_800769CC(sint32 a1, uint32 a2, uint32 a3)
@@ -1206,81 +1205,7 @@ LABEL_5:
     return result;
 }
 
-sint32 sf_sub_800191F0(uint32 a1, sint32 a2)
-{
-    FUNCTION_MARKER(0x800191F0u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    _DWORD *a1_view = SF_DRAFT_PTR(_DWORD, a1);
-    int v4;
-    int v5;
-    int v6;
-    int v7;
-    int v8;
-    int v9;
-    int result;
 
-    if (*SF_DRAFT_PTR(_DWORD, (a2 + 28)) == 1)
-    {
-        v4 = *SF_DRAFT_PTR(_DWORD, (a2 + 8));
-        v5 = a1_view[39];
-        if (v4 >= v5)
-        {
-            v5 = a1_view[43];
-            if (v5 >= v4)
-                v5 = *SF_DRAFT_PTR(_DWORD, (a2 + 8));
-        }
-        *SF_DRAFT_PTR(_DWORD, (a2 + 8)) = v5;
-        if (v5 != a1_view[15])
-        {
-            sub_80019630(v5, sf_draft_guest_address(a1_view + 15));
-            sub_80019630((a1_view[3]), sf_draft_guest_address(a1_view + 3));
-            sub_800196AC((a1_view[3]), (a1_view[15]), sf_draft_guest_address(a1_view + 3));
-        }
-        a1_view[35] = 1;
-    }
-    if (*SF_DRAFT_PTR(_DWORD, (a2 + 32)) == 1)
-    {
-        v6 = *SF_DRAFT_PTR(_DWORD, (a2 + 12));
-        v7 = a1_view[40];
-        if (v6 >= v7)
-        {
-            v7 = a1_view[44];
-            if (v7 >= v6)
-                v7 = *SF_DRAFT_PTR(_DWORD, (a2 + 12));
-        }
-        *SF_DRAFT_PTR(_DWORD, (a2 + 12)) = v7;
-        if (v7 != a1_view[16])
-        {
-            sub_80019630(v7, sf_draft_guest_address(a1_view + 16));
-            sub_80019630((a1_view[4]), sf_draft_guest_address(a1_view + 4));
-            sub_800196AC((a1_view[4]), (a1_view[16]), sf_draft_guest_address(a1_view + 4));
-        }
-        a1_view[36] = 1;
-    }
-    if (*SF_DRAFT_PTR(_DWORD, (a2 + 36)) == 1)
-    {
-        v8 = *SF_DRAFT_PTR(_DWORD, (a2 + 16));
-        v9 = a1_view[41];
-        if (v8 >= v9)
-        {
-            v9 = a1_view[45];
-            if (v9 >= v8)
-                v9 = *SF_DRAFT_PTR(_DWORD, (a2 + 16));
-        }
-        *SF_DRAFT_PTR(_DWORD, (a2 + 16)) = v9;
-        if (v9 != a1_view[17])
-        {
-            sub_80019630(v9, sf_draft_guest_address(a1_view + 17));
-            sub_80019630((a1_view[5]), sf_draft_guest_address(a1_view + 5));
-            sub_800196AC((a1_view[5]), (a1_view[17]), sf_draft_guest_address(a1_view + 5));
-        }
-        a1_view[37] = 1;
-    }
-    result = 1;
-    if (*SF_DRAFT_PTR(_BYTE, (a2 + 44)) == 1)
-        return (uint8)sf_sub_800196E4(sf_draft_guest_address(a1_view), a2 + 28);
-    return result;
-}
 
 sint32 sub_800950C4(uint32 a1)
 {

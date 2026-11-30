@@ -11,7 +11,6 @@ uint32 sub_80020F48(uint32 source, uint32 follower);
 uint32 sub_80023130(uint32 entity, uint32 request, uint32 mode, uint32 complete_output, uint32 changed_output);
 uint32 sub_8002CFAC();
 uint32 sf_ObjectDoQuip(sint32 entity);
-uint32 sub_80040BA8(sint32 mode);
 uint32 sf_iDestroyDirectionSprites(void);
 uint32 sub_80040F04(uint32 phase);
 uint32 sub_8006C9D4(sint32 mode, sint32 entity_index);
@@ -345,7 +344,7 @@ sint32 sub_800426A0(uint32 a1)
         v32 = 0;
         if (!(*SF_DRAFT_PTR(uint32, 0x8010C370u)))
         {
-            sub_80040BA8(*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 724)));
+            sf_iSetupDirectionSprites(*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 724)));
             *((_WORD *)v2 + 34) = -1;
             v34 = (*((_WORD *)v2 + 70) >> 1) - 1;
             v35 = *((_WORD *)v2 + 48);
@@ -998,7 +997,7 @@ void sub_8002D58C(sint32 a1)
                 v41[1] = v28[7];
                 v41[2] = v28[8];
                 if (sub_8001C960(4))
-                    sub_80020210();
+                    sf_GameCameraRequestGetBehind();
                 sub_8001CC64(0, 0, sf_draft_guest_address(v41), 0, 1);
             }
             else if (v4 == 127)
@@ -1261,7 +1260,7 @@ finish_camera_comparison:
     if (entity_flags)
         final_mode = 1u;
     sub_8001D1F0(0, fresh_entity, fresh_entity, final_mode);
-    sub_80020210();
+    sf_GameCameraRequestGetBehind();
     sf_GameSysSetLetterBoxMode(0);
     w_u32(0x801169E0u, 0u);
     sub_8008C6A4();

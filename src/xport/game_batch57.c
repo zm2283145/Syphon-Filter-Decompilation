@@ -353,14 +353,7 @@ uint32 sf_FindSoundBlockByID(sint32 a1)
 
 // FUNCTION_MARKER 0x800E0D14u 0x800e0d14
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_800E0D14(uint32 a1, uint32 a2)
-{
-    _DWORD *native_a1 = SF_DRAFT_PTR(_DWORD, a1);
-    _DWORD *native_a2 = SF_DRAFT_PTR(_DWORD, a2);
-    FUNCTION_MARKER(0x800E0D14u, "SCUS_942.40");
-    *native_a2 = sub_800EC124(*native_a1, native_a1[2]);
-    return 0;
-}
+
 
 // FUNCTION_MARKER 0x8004C70Cu 0x8004c70c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */

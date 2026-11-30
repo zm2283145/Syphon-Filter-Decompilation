@@ -19,9 +19,9 @@
   ],
   "function_attributions": [
     {
-      "guest_name": "sub_80040328",
+      "guest_name": "sf_sub_80040328",
       "original_function_name": null,
-      "prototype_address": null,
+      "prototype_address": "0x8004072C",
       "retail_address": "0x80040328",
       "source_path": "s/intrface.c",
       "source_attribution": "direct_compiled_path_reference",
@@ -47,31 +47,30 @@
         "source_line": 2847
       },
       "current_guest": {
-        "identifier": "sub_80040328",
-        "sf_prefixed_adapter_exists": false,
+        "identifier": "sf_sub_80040328",
+        "sf_prefixed_adapter_exists": true,
         "definitions": [
           {
-            "path": "src/xport/game_native_untranslated.c",
-            "line": 1464,
-            "declaration": "uint32 sub_80040328(void)",
-            "status": "aborting untranslated boundary"
+            "path": "src/xport/s/intrface.c",
+            "line": 8,
+            "status": "authored native/guest/dispatch reconstruction",
+            "declaration": "sint32 sf_sub_80040328(uint32 weapon)"
           }
         ],
-        "fallback_macros": [
-          {
-            "path": "src/xport/game_link_stubs.c",
-            "line": 101
-          }
-        ]
+        "fallback_macros": []
       },
-      "implementation_verification": "unverified",
-      "matching_verification": "unverified",
-      "count_toward_matching": false
+      "implementation_verification": "native, guest32 and production dispatch against original instructions under explicit dependency contracts",
+      "matching_verification": "exact retail PS1 C and compiler-generated filename data; exact prototype C without filename data",
+      "count_toward_matching": true,
+      "previous_guest_name": "sub_80040328",
+      "original_name_status": "unknown",
+      "prototype_identity_evidence": "Paired original code and ABI; original name unavailable",
+      "reconstruction_batch": "config/reconstruction_batch15.json"
     },
     {
-      "guest_name": "sub_80040BA8",
-      "original_function_name": null,
-      "prototype_address": null,
+      "guest_name": "sf_iSetupDirectionSprites",
+      "original_function_name": "iSetupDirectionSprites",
+      "prototype_address": "0x80040F60",
       "retail_address": "0x80040ba8",
       "source_path": "s/intrface.c",
       "source_attribution": "direct_compiled_path_reference",
@@ -97,26 +96,25 @@
         "source_line": 3149
       },
       "current_guest": {
-        "identifier": "sub_80040BA8",
-        "sf_prefixed_adapter_exists": false,
+        "identifier": "sf_iSetupDirectionSprites",
+        "sf_prefixed_adapter_exists": true,
         "definitions": [
           {
-            "path": "src/xport/game_native_untranslated.c",
-            "line": 1506,
-            "declaration": "uint32 sub_80040BA8(sint32 mode)",
-            "status": "unverified guest draft"
+            "path": "src/xport/s/intrface.c",
+            "line": 94,
+            "status": "authored native/guest/dispatch reconstruction",
+            "declaration": "sint32 sf_iSetupDirectionSprites(sint32 mode)"
           }
         ],
-        "fallback_macros": [
-          {
-            "path": "src/xport/game_link_stubs.c",
-            "line": 104
-          }
-        ]
+        "fallback_macros": []
       },
-      "implementation_verification": "unverified",
-      "matching_verification": "unverified",
-      "count_toward_matching": false
+      "implementation_verification": "native, guest32 and production dispatch against original instructions under explicit dependency contracts",
+      "matching_verification": "exact retail PS1 C and compiler-generated filename data; exact prototype C without filename data",
+      "count_toward_matching": true,
+      "previous_guest_name": "sub_80040BA8",
+      "original_name_status": "confirmed prototype name; inferred retail transfer",
+      "prototype_identity_evidence": "Independently matched counterpart and original-code behavior; no direct prototype main-text callers located",
+      "reconstruction_batch": "config/reconstruction_batch15.json"
     }
   ],
   "prototype_only_attributions": [
@@ -181,6 +179,6 @@
       "format_has_assertion_diagnostic_and_string_integer_slots": true
     }
   ],
-  "reviewed_source_commit": "89c7c7aa74acd2d2cc2d39a5369e96de58229a71",
-  "scope": "Authored manual additions to source provenance. Historical migration counts are unchanged; new path attribution adds no matching code."
+  "reviewed_source_commit": "10bd16a6e395a4a168cc5d88db981b83bb1ec772",
+  "scope": "Authored source provenance. Historical migration counts remain historical; direct path attribution is separate from independently checked code matching."
 }

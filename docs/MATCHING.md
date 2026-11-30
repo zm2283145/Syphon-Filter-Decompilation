@@ -522,6 +522,52 @@ two directly supported function attributions in `config/source_layout.json`.
 Those drafts remain unverified and add no matching code. Camera file ownership
 remains unknown; a preceding `s/level.c` reference does not establish it.
 
+## Frame, movement, math and interface integration (batch 15)
+
+Nineteen more routines add 4,580 exact bytes, bringing the scoped total to
+**77 routines / 9,980 bytes (1.0229%)**. The batch includes four frame SDK
+functions, three movement setters, three scalar helpers, three angle/vector
+wrappers, three cut/behind requests, two interface callers and the retail
+transform wrapper. Eighteen new prototype counterparts also compile exactly
+with the final shared header. No same-wrapper prototype entry is established
+for the three-argument retail transform.
+
+The UI implementations now occupy directly evidenced original path
+`src/xport/s/intrface.c`. `iSetupDirectionSprites` retains its directly named
+prototype identity as an explicitly inferred retail transfer, supported by
+the independently matched counterpart, behavior and retail assertion. No direct
+prototype main-text caller was located. The first UI routine remains unnamed.
+Types, fields and local names remain authored descriptions.
+
+Frame orientation executes real recovered rotation-matrix code. Scalar
+normalization executes the real recovered modulus helper, including its
+adjust-before-remainder behavior and explicit BREAK6 overflow case. Modulus
+requires the reviewed `--expand-div` assembler setting; the retail transform
+uses `-mmips-as` and independently checked compiler-generated up-vector data.
+Both retail UI callers require their own checked filename-data slot at the
+same original address. Their prototype variants emit no filename data.
+
+The new suites add 381,954 original-code comparisons, bringing the cumulative
+total to 762,366. Repeated platforms/reruns are not counted again, and 405
+unmapped or unaligned setter cases are excluded before native execution.
+
+The shared frame view stays 36 bytes; its separate node view extends to 48.
+Unwritten matrix/vector padding is preserved. Separate frame, orientation,
+setter-math and modulus caller profiles retain earlier adversarial contracts.
+Only the scalar trap profiles install armed host exception interception;
+normal host profiles fail fast on unexpected arithmetic traps. Windows uses
+the installed MSVC runtime import library for those tests, with an authored
+single-symbol `RaiseException` import definition. No game/compiler binaries
+or generated libraries are tracked.
+
+Matching bytes and conditional caller behavior do not establish GTE numerics,
+rendering, allocator or still-hooked math algorithms. Native UI pointer globals
+have host width; full guest-slot alias tests run on the guest/dispatch paths.
+See `config/reconstruction_batch15.json` for evidence scope and comparison
+counts. Original instruction execution now includes independently tested signed
+halfword loads, shifts, signed branches, DIV/HI/LO and explicit software BREAKs;
+unsupported CPU/GTE behavior still fails closed.
+
 ## Verify without game inputs
 
 For editing iterations, see the [matching workflow](MATCHING_WORKFLOW.md),

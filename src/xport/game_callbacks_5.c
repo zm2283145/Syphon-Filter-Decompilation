@@ -51,14 +51,11 @@ uint32 sf_EGSDeviceCdInit(void);
 uint32 sf_FindMasterAnim(uint32 a1, sint32 a2, sint32 a3);
 sint32 sub_800D8CDC(uint32 a1, sint32 a2, sint32 a3, sint32 a4);
 uint32 sf_EGSAnimCreateMasterAnim(uint32 a1, sint32 a2);
-uint32 sf_EGSAnimGetBox(uint32 object, uint32 reserved, uint32 output);
-uint32 sf_EGSAnimGetFrame(uint32 object, uint32 output);
 sint32 sf_EGSAnimInitBox(uint32 a1, uint32 a2);
 sint32 sf_EGSAnimShowDetailDef(sint32 object);
 sint32 sf_InitMasters(void);
 sint32 sub_800D9110(uint32 a1, sint32 a2, sint32 a3, uint32 a4, uint32 a9, sint32 a10);
 sint32 sf_EGSAnimHMDLinkModel(uint32 a1, uint32 a2);
-sint32 sf_EGSMath_ValueModulus(sint32 value, sint32 period, uint32 output);
 sint32 sf_EGSMath_ValueTan(sint32 a1, uint32 a2);
 sint32 sf_EGSMath_VectorModulus(uint32 a1, uint32 a2);
 sint32 sub_800D9738(uint32 a1, uint32 a2);
@@ -78,7 +75,6 @@ sint32 sf_EGSFrameCreateNode(sint32 a1, sint32 a2);
 sint32 sf_EGSFrameAddNode(sint32 a1, sint32 a2);
 sint32 sf_EGSFrameRemoveNode(sint32 a1);
 sint32 sub_800DB9C0(uint32 a1);
-sint32 sf_EGSFrameGetRotationMatrix(uint32 a1, uint32 a2, sint32 a3);
 sint32 sf_EGSFrameGetMatrix(uint32 a1, uint32 a2, sint32 a3);
 sint32 sf_EGSFrameSetRotationParentYXZ(sint32 a1, sint32 a2);
 sint32 sf_EGSFrameSetRotationYXZ(sint32 a1, sint32 a2, sint32 a3);
@@ -86,9 +82,6 @@ sint32 sf_EGSFrameSetRotationMatrixParent(sint32 object, uint32 vector);
 sint32 sf_EGSFrameSetRotationMatrix(sint32 a1, uint32 a2, uint32 a3);
 sint32 sf_EGSFrameSetMatrixParent(sint32 a1, sint32 a2);
 sint32 sf_EGSFrameSetMatrix(uint32 a1, uint32 a2, sint32 a3);
-sint32 sf_EGSFrameGetOrientation(uint32 a1, uint32 a2, uint32 a3);
-sint32 sf_EGSFrameGetPosition(uint32 a1, uint32 a2, uint32 a3);
-sint32 sf_EGSFrameSetPosition(uint32 a1, sint32 a2, sint32 a3);
 sint32 sf_EGSFrameSetPositionParent(uint32 object, uint32 vector);
 sint32 sf_EGSFrameGetLocalY(uint32 a1, uint32 a2, uint32 a3);
 sint32 sf_EGSFrameGetLocalZ(uint32 a1, uint32 a2, uint32 a3);
@@ -102,7 +95,6 @@ sint32 sf_EGSTextureCreate(sint32 a1);
 sint32 sf_EGSTextureLoad(sint32 a1);
 sint32 sf_EGSTextureCreateSprite(sint32 a1, sint32 a2, sint16 a3, sint16 a4, sint32 a9, sint16 a10);
 sint32 sf_EGSTextureGetSpriteXY(sint32 a1, uint32 a2);
-sint32 sf_EGSTextureSetSpriteTransparency(uint32 a1, sint32 a2);
 uint32 sf_EGSMemInit(uint32 address);
 void sf_EGSMemRegisterVariableOverlayEnd(sint32 a1);
 uint32 sub_800DE3FC(void);
@@ -111,7 +103,6 @@ void sf_EGSMemFree(sint32 a1);
 void sub_800DE4EC(sint32 a1);
 sint32 sub_800DE4F8(void);
 uint32 sub_800DE504(void);
-sint32 sf_EGSListFind(uint32 a1, uint32 a2, sint32 a3);
 sint32 sub_800DE5E0(uint32 a1, sint32 a2);
 sint32 sub_800DE644(uint32 a1, sint32 i, sint32 a3);
 uint32 sub_800DE6E0(uint32 head, uint32 node);
@@ -124,7 +115,6 @@ sint32 sub_800DEC7C(sint32 a1);
 uint32 sub_800DED2C(void);
 sint32 sub_800DEDB4(sint32 a1);
 sint32 sf_EGSFileOpen(sint32 a1, uint32 a2);
-sint32 sf_EGSFileGetBufferSize(sint32 a1, uint32 a2);
 sint32 sf_EGSFileRead(sint32 a1, sint32 a2, uint32 a3, uint32 a4);
 sint32 sf_EGSFileRewind(uint32 a1);
 sint32 sf_EGSFileClose(sint32 a1);
@@ -136,7 +126,6 @@ sint32 sf_EGSHogOpen_Common(sint32 a1, sint32 a2, uint32 a3, sint32 a4, sint32 a
 sint32 sf_EGSHogOpenDirectoryOnly(sint32 a1, sint32 a2, uint32 a3);
 sint32 sf_EGSHogOpen(uint32 a1, sint32 a2, uint32 a3);
 sint32 sf_EGSHogClose(uint32 a1);
-sint32 sf_EGSHogGetBlockCount(uint32 a1);
 sint32 sf_EGSHogGetBlock(uint32 a1, sint32 a2, uint32 a3);
 sint32 sf_EGSHogGetBlockByName(sint32 a1, sint32 a2, uint32 a3);
 sint32 sf_EGSHogGetBlockName(uint32 a1, sint32 a2, uint32 a3);
@@ -147,8 +136,6 @@ sint32 sf_EGSGeometry_GetFuzzyDistancePoint2Point(uint32 a1, uint32 a2, uint32 a
 sint32 sf_EGSGeometry_VectorRotateYXZ(uint32 a1, sint32 a2, uint32 a3);
 sint32 sf_EGSGeometry_VectorReverseRotateYXZ(uint32 a1, sint32 a2, uint32 a3);
 sint32 sf_EGSGeometryINT_VectorGetAngleFromXZPlane(uint32 a1, uint32 a2);
-sint32 sf_EGSGeometryFIX_VectorGetAngleFromXZPlane(uint32 a1, uint32 a2);
-sint32 sub_800E0D14(uint32 a1, uint32 a2);
 sint32 sf_EGSGeometry_RotationMatrixToAngleYXZ(uint32 a1, uint32 a2);
 sint32 sf_EGSGeometry_AngleToVectorYX(sint32 a1, uint32 a2);
 sint32 sf_EGSGeometry_UnitVectorToRotationMatrix(uint32 a1, sint32 a2, uint32 a3);
@@ -442,7 +429,6 @@ sint32 sf_callbacks_page_5(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800D92F0u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        *result = (uint32)sf_EGSMath_ValueModulus((sint32)args[0], (sint32)args[1], (uint32)args[2]);
         return 1;
     case 0x800D9464u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
@@ -796,11 +782,9 @@ sint32 sf_callbacks_page_5(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800E0C00u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sf_EGSGeometryFIX_VectorGetAngleFromXZPlane((uint32)args[0], (uint32)args[1]);
         return 1;
     case 0x800E0D14u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_800E0D14((uint32)args[0], (uint32)args[1]);
         return 1;
     case 0x800E0E88u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);

@@ -116,16 +116,26 @@ typedef struct SfBounds {
 } SfBounds;
 
 typedef struct SfFrame {
-    uint8_t unknown_00[0x20];
+    uint8_t unknown_00[0x14];
+    uint32_t x_14, y_18, z_1c;
     SfAddress node;
 } SfFrame;
 
 typedef struct SfFrameNode {
-    uint8_t unknown_00[0x20];
+    uint8_t unknown_00[0x14];
+    uint32_t x_14, y_18, z_1c;
     SfAddress parent;
     SfAddress next_sibling;
     SfAddress first_child;
+    uint8_t dirty_2c, unknown_2d[3];
 } SfFrameNode;
+
+typedef struct SfMatrix32 {
+    uint16_t rotation[9];
+    uint16_t padding_12;
+    uint32_t translation[3];
+} SfMatrix32;
+
 
 typedef struct SfCameraShake {
     uint8_t unknown_00[0x0c];
@@ -226,6 +236,38 @@ _Static_assert(offsetof(SfFile, storage_08) == 8, "file storage field offset");
 _Static_assert(offsetof(SfHogHeader, block_count) == 4, "archive count offset");
 #endif
 
+extern SfMatrix32 gEGSIdentityMatrix;
+#ifdef SF_PS1_MATCHING
+#define SF_GET_POSITION_ACCESS(type,pointer) ((type *)(pointer))
+#define SF_POSITION_PTR(address) ((SfFrameNode *)(uintptr_t)(address))
+#define SF_POSITION_NODE(frame) ((frame)->node)
+#define SF_ROTATION_ACCESS(pointer) (pointer)
+#define SF_ROTATION_FINAL_ACCESS(pointer) (pointer)
+#else
+#define SF_GET_POSITION_ACCESS(type,pointer) ((volatile type *)(pointer))
+#define SF_POSITION_PTR(address) ((volatile SfFrameNode *)(uintptr_t)(address))
+#define SF_POSITION_NODE(frame) (((volatile SfFrame *)(frame))->node)
+#define SF_ROTATION_ACCESS(pointer) ((volatile SfMatrix32 *)(pointer))
+#define SF_ROTATION_FINAL_ACCESS(pointer) ((volatile SfMatrix32 *)(pointer))
+_Static_assert(sizeof(SfFrame)==0x24,"existing frame extent");
+_Static_assert(offsetof(SfFrame,node)==0x20,"existing frame node offset");
+_Static_assert(sizeof(SfFrameNode)==0x30,"node view extent");
+_Static_assert(offsetof(SfFrameNode,parent)==0x20,"existing node parent offset");
+_Static_assert(offsetof(SfFrameNode,dirty_2c)==0x2c,"node dirty offset");
+_Static_assert(sizeof(SfMatrix32)==32 && offsetof(SfMatrix32,translation)==20,"matrix layout");
+_Static_assert(sizeof(SfVector3)==12,"XYZ extent");
+#endif
+
+SF_API int32_t EGSFrameGetPosition(const SfFrame *frame,const SfFrame *relative,SfVector3 *position);
+SF_API int32_t EGSFrameSetPosition(SfFrame *frame,SfAddress relative,const SfVector3 *position);
+SF_API int32_t EGSFrameGetOrientation(SfAddress frame,SfAddress relative,SfVector3 *orientation);
+SF_API int32_t EGSFrameGetRotationMatrix(SfMatrix32 *frame,SfMatrix32 *relative,SfMatrix32 *output);
+int32_t EGSFrameTransformPoint(const SfVector3 *input,SfAddress from,SfAddress to,SfVector3 *output);
+int32_t EGSMath_MatrixInvert(const SfFrame *input,SfMatrix32 *output);
+int32_t ApplyMatrixLV(SfMatrix32 *matrix,const SfVector3 *input,SfVector3 *output);
+int32_t TransposeMatrix(SfMatrix32 *input,SfMatrix32 *output);
+int32_t MulMatrix0(SfMatrix32 *left,SfMatrix32 *right,SfMatrix32 *output);
+
 SF_API int32_t CameraGetDisplay(const SfCamera *camera, SfAddress *display);
 SF_API int32_t CameraSetDisplayRegion(const SfCamera *camera, SfAddress region);
 SF_API int32_t CameraSetDisplayPriority(const SfCamera *camera, uint32_t priority);
@@ -234,10 +276,7 @@ SF_API void CameraSetLeadFrame(SfCamera *camera, SfAddress frame, const SfOffset
 SF_API void CameraSetWatchFrame(SfCamera *camera, SfAddress frame, const SfOffset4 *offset);
 SF_API void sub_80019D60(SfCamera *camera);
 SF_API void sub_80019DBC(SfCamera *camera);
-SF_API void sub_80019B94(const SfOffset4 *offset, SfAddress frame, SfOffset4 *position);
 SF_API void sub_80019A3C(SfPositionState *state, const SfOffset4 *input, uint8_t vector);
-SF_API int32_t EGSFrameGetOrientation(SfAddress frame, SfAddress relative, SfOffset4 *orientation);
-SF_API int32_t EGSFrameTransformPoint(const SfOffset4 *offset, SfAddress frame, SfAddress relative, SfOffset4 *position);
 SF_API void CameraSetLeadFrameOffset(SfCamera *camera, const SfOffset4 *offset);
 SF_API void CameraSetWatchFrameOffset(SfCamera *camera, const SfOffset4 *offset);
 SF_API int32_t CameraSetParent(SfCamera *camera, const SfParentLink *parent);
@@ -256,9 +295,6 @@ SF_API int32_t sub_80019580(SfCameraMoveChannel *channel, SfCameraMoveScratch *s
 SF_API int32_t sub_800195D8(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
 SF_API int32_t sub_800196E4(SfCameraMoveChannel *channel, SfOffset4 *components);
 /* Explicit unverified setters, not counted as reconstructed code. */
-int32_t sub_8001902C(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
-int32_t sub_800191F0(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
-int32_t sub_800193EC(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
 SF_API int32_t sub_80018CFC(SfOffset4 *value, SfOffset4 *auxiliary, uint32_t word, SfCameraMoveScratch *scratch);
 SF_API int32_t sub_80018D68(SfOffset4 *value, SfOffset4 *auxiliary, uint32_t word, SfCameraMoveScratch *scratch);
 SF_API int32_t EGSTextureSetSpriteDimensions(SfSprite *sprite, uint32_t width, uint32_t height);
@@ -306,6 +342,9 @@ typedef struct SfGameCameraControl {
     SfAddress mode_contexts_78;
     SfAddress joystick_priorities_7c;
     SfAddress joystick_modes_80;
+    uint8_t unknown_84[2];
+    uint8_t requested_cut_86;
+    uint8_t unknown_87;
 } SfGameCameraControl;
 #ifndef SF_PS1_MATCHING
 _Static_assert(offsetof(SfGameCameraControl, mode_58) == 0x58, "camera control mode offset");
@@ -314,7 +353,8 @@ _Static_assert(offsetof(SfGameCameraControl, mode_contexts_78) == 0x78, "mode co
 _Static_assert(offsetof(SfGameCameraControl, action_60) == 0x60, "camera action offset");
 _Static_assert(offsetof(SfGameCameraControl, joystick_requests_6c) == 0x6c, "joystick request mask offset");
 _Static_assert(offsetof(SfGameCameraControl, joystick_modes_80) == 0x80, "joystick mode table offset");
-_Static_assert(sizeof(SfGameCameraControl) == 0x84, "partial camera control size");
+_Static_assert(offsetof(SfGameCameraControl, requested_cut_86) == 0x86, "cut request offset");
+_Static_assert(sizeof(SfGameCameraControl) == 0x88, "partial camera control size");
 #endif
 extern SfGameCameraControl sf_game_camera_control;
 SF_API int32_t GameCameraActivate(uint8_t enabled, SfAddress object);
@@ -375,6 +415,79 @@ SF_API int32_t GameSysJoystickGetMode(void);
 #define SF_CAMERA_MAX_REQUESTED_MODE 20
 #else
 #define SF_CAMERA_MAX_REQUESTED_MODE 12
+#endif
+
+
+SF_API int32_t sub_8001902C(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
+SF_API int32_t sub_800191F0(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
+SF_API int32_t sub_800193EC(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
+int32_t EGSFrameGetMatrix(SfAddress frame, SfAddress relative, uint32_t *matrix);
+SF_API int32_t EGSGeometry_ReverseTransformVector(SfOffset4 *input, uint32_t *matrix, SfOffset4 *output);
+SF_API int32_t EGSGeometryFIX_VectorGetAngleFromXZPlane(SfOffset4 *input, uint32_t *output);
+SF_API int32_t EGSGeometry_VectorGetXZAngleFromZAxis(SfOffset4 *input, uint32_t *output);
+SF_API void sub_80019630(int32_t value, uint32_t *output);
+SF_API void sub_800196AC(int32_t position, int32_t orientation, uint32_t *output);
+SfOffset4 *ApplyTransposeMatrixLV(uint32_t *matrix, SfOffset4 *input, SfOffset4 *output);
+SF_API int32_t EGSGeometryFIX_VectorGetAngleFromXZPlane(SfOffset4 *input,uint32_t *output);
+SF_API int32_t EGSGeometry_VectorGetXZAngleFromZAxis(SfOffset4 *input,uint32_t *output);
+int32_t EGSMathFIX_VectorGetXZComponent(SfOffset4 *input,int32_t *output);
+int32_t ratan2(int32_t first,int32_t second);
+SF_API void GameCameraRequestCut(void);
+SF_API void GameCameraRequestCutToBehind(void);
+SF_API void GameCameraRequestGetBehind(void);
+typedef struct SfUiSprite44 { uint32_t word[11]; } SfUiSprite44;
+typedef struct SfUiDescription { uint8_t sprite_id, count; } SfUiDescription;
+#ifdef SF_PROTOTYPE_19981111
+typedef struct SfUiMulti { uint32_t word[2]; } SfUiMulti;
+#else
+typedef struct SfUiMulti { uint32_t word[3]; } SfUiMulti;
+#endif
+extern uint8_t sf_ui_weapon_view[];
+extern SfUiDescription sf_ui_descriptions[];
+extern SfUiMulti sf_ui_groups[7];
+extern uint32_t sf_ui_window;
+uint32_t sf_ui_previous_id(uint32_t weapon);
+uint32_t sf_ui_next_id(uint32_t weapon);
+uint32_t *sf_ui_allocate(int32_t count);
+uint32_t *sf_ui_sprite_get(uint32_t sprite);
+void sf_ui_assert(uint8_t failed, const char *message, const char *filename, int32_t line);
+int32_t sf_ui_multi_create(SfUiMulti *multi, int32_t count, uint32_t *sprites);
+int32_t sf_ui_multi_show(uint32_t window, SfUiMulti *multi);
+int32_t sf_ui_multi_set_xy(SfUiMulti *multi, int32_t x, int32_t y);
+SF_API void sub_80040328(uint32_t weapon);
+
+typedef union SfUiDirectionSprite {
+    uint32_t word[11];
+    struct {
+        uint32_t opaque_00;
+        int16_t x, y;
+        uint32_t opaque_08[8];
+        uint32_t link;
+    } field;
+} SfUiDirectionSprite;
+typedef struct SfUiDirectionView {
+    int16_t x, y, width, height;
+} SfUiDirectionView;
+extern SfUiDirectionView sf_ui_direction_view;
+extern SfUiDirectionSprite *sf_ui_direction_first;
+extern SfUiDirectionSprite *sf_ui_direction_second;
+uint32_t sf_ui_list_add(uint32_t list, SfUiDirectionSprite *sprite);
+SF_API void iSetupDirectionSprites(int32_t mode);
+
+SF_API int32_t EGSMath_ValueModulus(int32_t value, int32_t period, int32_t *output);
+#ifdef SF_PS1_MATCHING
+int abs(int value);
+#endif
+typedef struct SfTransformVector4 { int32_t x, y, z, pad; } SfTransformVector4;
+typedef struct SfTransformMatrix { int16_t m[3][3]; int16_t pad; uint32_t t[3]; } SfTransformMatrix;
+uint32_t sf_transform_normalize(SfTransformVector4 *input, SfTransformVector4 *output);
+uint32_t sf_transform_apply_matrix(const SfTransformMatrix *matrix, const SfOffset4 *point, SfOffset4 *output);
+/* Replace the previous void/SfAddress contract declaration, do not duplicate it. */
+SF_API uint32_t sub_80019B94(const SfOffset4 *point, uintptr_t frame_address, SfOffset4 *output);
+
+#ifndef SF_PS1_MATCHING
+_Static_assert(sizeof(SfTransformMatrix)==32 && offsetof(SfTransformMatrix,t)==20,"transform matrix view");
+_Static_assert(sizeof(SfTransformVector4)==16,"transform vector view");
 #endif
 
 #endif

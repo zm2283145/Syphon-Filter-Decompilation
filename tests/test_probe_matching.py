@@ -285,6 +285,45 @@ def test_wrong_entry_and_writable_allocated_data_are_invalid(authored,monkeypatc
     with pytest.raises(ValueError,match='writable'):p.inspect_artifact(path,'Fixture',authored['address'])
 
 
+@pytest.mark.parametrize('generated_data',[False,True])
+def test_reviewed_prototype_rodata_absence_rejects_unexpected_constants(authored,generated_data):
+    spec=authored['config']['functions'][0]
+    spec['rodata']=dict(address='0x80010080',size=16,target_sha256=p.sha(authored['readonly']))
+    spec['prototype_rodata']=None
+    (authored['root']/'config/ps1_matching.json').write_text(json.dumps(authored['config']))
+    request=p.prepare(arguments('--build','prototype-1998-11-11'),authored['root'])
+    assert request['rodata'] is None
+    def reader(path,name,address):
+        compiled,sections=p.inspect_artifact(path,name,address)
+        if generated_data:
+            sections.append(dict(name='.rodata',flags=2,address=0x80010080,size=16,data=authored['readonly']))
+        return compiled,sections
+    report=p.probe(request,runner=MockPipeline(authored['target']),verifier=fake_pins,artifact_reader=reader)
+    assert all(t['exact']==(not generated_data) for t in report['trials'])
+    if generated_data:assert all(t['status']=='invalid' for t in report['trials'])
+
+
+@pytest.mark.parametrize('value',[False,[], 'unreviewed'])
+def test_prototype_rodata_requires_explicit_slot_or_null(authored,value):
+    authored['config']['functions'][0]['prototype_rodata']=value
+    (authored['root']/'config/ps1_matching.json').write_text(json.dumps(authored['config']))
+    with pytest.raises(ValueError,match='object or explicit null'):
+        p.prepare(arguments('--build','prototype-1998-11-11'),authored['root'])
+
+
+def test_separate_prototype_slot_is_reviewed_and_legacy_conflicts_rejected(authored):
+    spec=authored['config']['functions'][0]
+    spec['prototype_rodata']=dict(address='0x80010080',size=16,target_sha256=p.sha(authored['readonly']))
+    config=authored['root']/'config/ps1_matching.json'
+    config.write_text(json.dumps(authored['config']))
+    request=p.prepare(arguments('--build','prototype-1998-11-11'),authored['root'])
+    assert request['rodata']==spec['prototype_rodata']
+    spec['rodata']=dict(spec['prototype_rodata'],prototype_address='0x80010080')
+    config.write_text(json.dumps(authored['config']))
+    with pytest.raises(ValueError,match='Conflicting'):
+        p.prepare(arguments('--build','prototype-1998-11-11'),authored['root'])
+
+
 def test_malformed_link_artifact_fails_closed(authored):
     path=authored['root']/'truncated.elf'
     path.write_bytes(b'\x7fELF\x01\x01')

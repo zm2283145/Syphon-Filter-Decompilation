@@ -42,36 +42,7 @@ sint32 sub_80088290(uint32 a1, uint32 a2, uint32 a3)
     }
 }
 
-sint32 sf_EGSFrameSetPosition(uint32 a1, sint32 a2, sint32 a3)
-{
-    uint32 vector[3];
-    uint32 child = *SF_DRAFT_PTR(uint32, a1 + 32);
-    uint32 destination;
-    sint32 result;
-    FUNCTION_MARKER(0x800DC8ACu, "SCUS_942.40");
-    if (child)
-    {
-        result = sf_EGSFrameTransformPoint(a3, a2, *SF_DRAFT_PTR(uint32, child + 32), sf_draft_guest_address(vector));
-        vector[1] = 0u - vector[1];
-        destination = *SF_DRAFT_PTR(uint32, a1 + 32);
-        *SF_DRAFT_PTR(uint32, destination + 20) = vector[0];
-        destination = *SF_DRAFT_PTR(uint32, a1 + 32);
-        *SF_DRAFT_PTR(uint32, destination + 24) = vector[1];
-        destination = *SF_DRAFT_PTR(uint32, a1 + 32);
-        *SF_DRAFT_PTR(uint32, destination + 28) = vector[2];
-        destination = *SF_DRAFT_PTR(uint32, a1 + 32);
-        *SF_DRAFT_PTR(uint8, destination + 44) = 1;
-    }
-    else
-    {
-        result = sf_EGSFrameTransformPoint(a3, a2, 0, sf_draft_guest_address(vector));
-        vector[1] = 0u - vector[1];
-        *SF_DRAFT_PTR(uint32, a1 + 20) = vector[0];
-        *SF_DRAFT_PTR(uint32, a1 + 24) = vector[1];
-        *SF_DRAFT_PTR(uint32, a1 + 28) = vector[2];
-    }
-    return result;
-}
+
 
 sint32 sub_8001B040(void)
 {

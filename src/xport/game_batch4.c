@@ -4,7 +4,6 @@
 #include <stdlib.h>
 
 /* TODO Resolve external dependency signatures */
-uint32 sub_80040BA8(sint32 mode);
 uint32 sf_iDestroyDirectionSprites(void);
 uint32 sub_80040F04(uint32 phase);
 uint32 sf_DamageShowFlakJacketMsg();
@@ -203,7 +202,7 @@ uint32 sub_80041830(uint32 a1)
                 ++v36;
                 sf_EGSDisplayAddPoly((*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3376))), sf_draft_guest_address(v38));
             } while (v36 < 2);
-            sub_80040BA8(*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 724)));
+            sf_iSetupDirectionSprites(*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 724)));
         }
     }
     else

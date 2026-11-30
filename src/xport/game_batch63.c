@@ -171,15 +171,7 @@ sint32 sub_8002D2E8(sint32 a1)
 
 // FUNCTION_MARKER 0x800201DCu 0x800201dc
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_800201DC(void)
-{
-    FUNCTION_MARKER(0x800201DCu, "SCUS_942.40");
-    int result;
 
-    result = 1;
-    (*SF_DRAFT_PTR(uint8, 0x8011921Au)) = 1;
-    return result;
-}
 
 // FUNCTION_MARKER 0x800CD624u 0x800cd624
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */

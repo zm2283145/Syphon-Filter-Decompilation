@@ -5,6 +5,90 @@ sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const uint32 *args, ui
 {
     switch (target)
     {
+#ifndef SF_PROTOTYPE_19981111
+    case 0x80019B94u:
+        if (argc < 3u || args == NULL) return -3;
+        *result = (uint32)sf_sub_80019B94((sint32)args[0], (sint32)args[1], args[2]);
+        return 1;
+#endif
+
+case 0x80019630u:
+    if(argc<2u || args==NULL)return -2;
+    sf_sub_80019630((sint32)args[0],args[1]);*result=0u;return 1;
+case 0x800196ACu:
+    if(argc<3u || args==NULL)return -3;
+    sf_sub_800196AC((sint32)args[0],(sint32)args[1],args[2]);*result=0u;return 1;
+case 0x800D92F0u:
+    if(argc<3u || args==NULL)return -3;
+    *result=(uint32)sf_EGSMath_ValueModulus((sint32)args[0],(sint32)args[1],args[2]);return 1;
+
+    case 0x80040328u:
+        if (argc < 1u || args == NULL) return -1;
+        *result = (uint32)sf_sub_80040328(args[0]);
+        return 1;
+
+    case 0x80040BA8u:
+        if (argc < 1u || args == NULL) return -1;
+        *result = (uint32)sf_iSetupDirectionSprites((sint32)args[0]);
+        return 1;
+
+    case 0x8001902Cu:
+        if (argc < 2u || args == NULL) return -2;
+        *result = (uint32)sf_sub_8001902C(args[0], (sint32)args[1]);
+        return 1;
+    case 0x800191F0u:
+        if (argc < 2u || args == NULL) return -2;
+        *result = (uint32)sf_sub_800191F0(args[0], (sint32)args[1]);
+        return 1;
+    case 0x800193ECu:
+        if (argc < 2u || args == NULL) return -2;
+        *result = (uint32)sf_sub_800193EC(args[0], args[1]);
+        return 1;
+
+    case 0x800E0C00u:
+        if(argc<2u || args==NULL)return -2;
+        *result=(uint32)sf_EGSGeometryFIX_VectorGetAngleFromXZPlane(args[0],args[1]);
+        return 1;
+    case 0x800E0D14u:
+        if(argc<2u || args==NULL)return -2;
+        *result=(uint32)sf_EGSGeometry_VectorGetXZAngleFromZAxis(args[0],args[1]);
+        return 1;
+
+    case 0x800201dcu:
+        sf_GameCameraRequestCut();
+        *result = 0u;
+        return 1;
+    case 0x800201f0u:
+        sf_GameCameraRequestCutToBehind();
+        *result = 0u;
+        return 1;
+    case 0x80020210u:
+        sf_GameCameraRequestGetBehind();
+        *result = 0u;
+        return 1;
+
+    case 0x800E2338u:
+        if(argc<3u || args==NULL)return -3;
+        *result=(uint32)sf_EGSGeometry_ReverseTransformVector((sint32)args[0],(sint32)args[1],args[2]);
+        return 1;
+
+    case 0x800dc780u:
+        if(argc<3u || args==NULL)return -3;
+        *result=(uint32)sf_EGSFrameGetPosition(args[0],args[1],args[2]);
+        return 1;
+    case 0x800dc8acu:
+        if(argc<3u || args==NULL)return -3;
+        *result=(uint32)sf_EGSFrameSetPosition(args[0],args[1],args[2]);
+        return 1;
+    case 0x800dc730u:
+        if(argc<3u || args==NULL)return -3;
+        *result=(uint32)sf_EGSFrameGetOrientation(args[0],args[1],args[2]);
+        return 1;
+    case 0x800db9e0u:
+        if(argc<3u || args==NULL)return -3;
+        *result=(uint32)sf_EGSFrameGetRotationMatrix(args[0],args[1],args[2]);
+        return 1;
+
     case 0x80019A3Cu:
         if (argc < 3u || args == NULL) return -3;
         *result = (uint32)sf_sub_80019A3C(args[0], args[1], args[2]);

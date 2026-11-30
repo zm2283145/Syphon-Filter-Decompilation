@@ -18,6 +18,13 @@ are metadata, not independent proof of compilation dates.
 
 These supplied images can therefore share verified code symbol addresses.
 
+The current reconstruction reaches 77 exact retail routines and 9,980 matched
+main-core bytes. Seventy-six have reviewed prototype counterparts, including
+18 newly compiled with the final shared header in batch15. The three-argument
+retail transform has no established prototype counterpart; the prototype reset
+uses a different four-argument SDK call. Version-specific UI data layouts and
+assertions also remain explicit. See [matching evidence](MATCHING.md).
+
 ## Prototype to retail symbol coverage
 
 There are 2,039 named intervals in the prototype core text section after

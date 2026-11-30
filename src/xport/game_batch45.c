@@ -1,7 +1,6 @@
 #include "symbol_addresses.h"
 #include "game_draft.h"
 /* TODO Resolve exact missing SDK declarations and adapters */
-extern uint32 sf_CameraActivateAndDisplay(uint32 context, uint8 mode);
 extern uint32 sub_8002FF6C(sint32 actor);
 
 sint32 sf_GsInitGraph2(uint16 width, uint16 height, uint32 flags, uint8 dither, uint16 rgb24);
@@ -196,53 +195,7 @@ sint32 sf_SetupMultiTextures(sint32 a1, sint32 a2, uint32 a3)
 
 // FUNCTION_MARKER 0x800DC780u 0x800dc780
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sf_EGSFrameGetPosition(uint32 a1, uint32 a2, uint32 a3)
-{
-    _DWORD *native_a1 = SF_DRAFT_PTR(_DWORD, a1);
-    _DWORD *native_a2 = SF_DRAFT_PTR(_DWORD, a2);
-    _DWORD *native_a3 = SF_DRAFT_PTR(_DWORD, a3);
-    FUNCTION_MARKER(0x800DC780u, "SCUS_942.40");
-    int result;
-    _DWORD v5[8];
-    _DWORD v6[8];
 
-    if (native_a2 == native_a1)
-    {
-        *native_a3 = 0;
-        native_a3[1] = 0;
-        native_a3[2] = 0;
-    }
-    else if (native_a2)
-    {
-        if (native_a1)
-        {
-            *native_a3 = native_a1[5];
-            native_a3[1] = native_a1[6];
-            native_a3[2] = native_a1[7];
-            sf_EGSMath_MatrixInvert(sf_draft_guest_address(native_a2), sf_draft_guest_address(v6));
-            sf_ApplyMatrixLV(sf_draft_guest_address(v6), sf_draft_guest_address(native_a3), sf_draft_guest_address(native_a3));
-            *native_a3 += v6[5];
-            native_a3[1] += v6[6];
-            native_a3[2] += v6[7];
-        }
-        else
-        {
-            sf_EGSMath_MatrixInvert(sf_draft_guest_address(native_a2), sf_draft_guest_address(v5));
-            *native_a3 = v5[5];
-            native_a3[1] = v5[6];
-            native_a3[2] = v5[7];
-        }
-    }
-    else
-    {
-        *native_a3 = native_a1[5];
-        native_a3[1] = native_a1[6];
-        native_a3[2] = native_a1[7];
-    }
-    result = 0;
-    native_a3[1] = (0u - native_a3[1]);
-    return result;
-}
 
 // FUNCTION_MARKER 0x80019768u 0x80019768
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */

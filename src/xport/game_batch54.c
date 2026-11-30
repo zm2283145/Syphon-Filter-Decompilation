@@ -560,21 +560,7 @@ void sf_EGSFaceListInit(sint32 a1, sint16 a2)
 
 // FUNCTION_MARKER 0x800E0C00u 0x800e0c00
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sf_EGSGeometryFIX_VectorGetAngleFromXZPlane(uint32 a1, uint32 a2)
-{
-    int *native_a1 = SF_DRAFT_PTR(int, a1);
-    int *native_a2 = SF_DRAFT_PTR(int, a2);
-    FUNCTION_MARKER(0x800E0C00u, "SCUS_942.40");
-    int v4;
-    int result;
-    int v6;
 
-    sf_EGSMathFIX_VectorGetXZComponent(sf_draft_guest_address(native_a1), sf_draft_guest_address(&v6));
-    v4 = -sub_800EC124(native_a1[1], v6);
-    result = 0;
-    *native_a2 = v4;
-    return result;
-}
 
 // FUNCTION_MARKER 0x800BF02Cu 0x800bf02c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */

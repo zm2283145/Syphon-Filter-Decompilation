@@ -116,27 +116,7 @@ sint32 sub_8014D4F4(sint16 offset)
     return 0;
 }
 
-sint32 sf_EGSMath_ValueModulus(sint32 value, sint32 period, uint32 output)
-{
-    sint32 *remainder = SF_DRAFT_PTR(sint32, output);
-    sint32 current;
-    FUNCTION_MARKER(0x800D92F0u, "SCUS_942.40");
-    *remainder = value;
-    if (!period)
-        return 1;
-    if (value < 0)
-        *remainder = (sint32)((uint32)value + (uint32)period);
-    else if (value >= period)
-        *remainder = (sint32)((uint32)value - (uint32)period);
-    current = *remainder;
-    if (current < 0 || current >= period)
-    {
-        if (period == -1 && current == (sint32)0x80000000u)
-            abort();
-        *remainder = current % period;
-    }
-    return 0;
-}
+
 
 sint32 sf_native_get_table(sint32 *address, sint32 *count, uint32 *flags)
 {

@@ -2310,7 +2310,7 @@ end_target:
     }
     sub_8003550C(0u, 0);
     if ((uint8)sub_8001C960(4))
-        sub_80020210();
+        sf_GameCameraRequestGetBehind();
     sub_8001CC64(0u, 0, 0u, (sint32)0x801193F0u, 1);
 }
 

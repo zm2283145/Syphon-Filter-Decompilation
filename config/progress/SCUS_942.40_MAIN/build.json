@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "07d70f838826236341146371974f85e670cc1317e326e3a0a38f5ef57abc66f7",
+  "source_digest": "fc13f90116263e678dd94e419e15ea6d24e6ff736fdc61c6efd1fbf10dad932a",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -714,6 +714,268 @@
       "compiled_size": 56,
       "compiled_sha256": "2e7c4a28ada541a0d3f7656513eefdaea31952b8fdf4ea3f71242be333395803",
       "exact": true
+    },
+    {
+      "name": "EGSFrameGetPosition",
+      "source_path": "src/recovered/sdk_frame.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800DC780",
+      "target_size": 300,
+      "compiled_size": 300,
+      "compiled_sha256": "e8ffb683cfdbbbe2675ee46019febb030b8d074352499d0db739c76299b85bff",
+      "exact": true
+    },
+    {
+      "name": "EGSFrameSetPosition",
+      "source_path": "src/recovered/sdk_frame.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800DC8AC",
+      "target_size": 204,
+      "compiled_size": 204,
+      "compiled_sha256": "b2fab22088dbeba5c534dd4006c238ca83b14ea6be198863d3566e623e976191",
+      "exact": true
+    },
+    {
+      "name": "EGSFrameGetOrientation",
+      "source_path": "src/recovered/sdk_frame.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800DC730",
+      "target_size": 80,
+      "compiled_size": 80,
+      "compiled_sha256": "87e660051105c224f235113725a0bbe1c8ad616deda7f1837e2ce8c72dad815f",
+      "exact": true
+    },
+    {
+      "name": "EGSFrameGetRotationMatrix",
+      "source_path": "src/recovered/sdk_frame.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800DB9E0",
+      "target_size": 500,
+      "compiled_size": 500,
+      "compiled_sha256": "4f0f6b71334b553ebb9cb2debe537731be2204caec645c90e3591170305c8bf3",
+      "exact": true
+    },
+    {
+      "name": "sub_8001902C",
+      "source_path": "src/recovered/camera_setters.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x8001902C",
+      "target_size": 452,
+      "compiled_size": 452,
+      "compiled_sha256": "321a4b137c9bff76046a225ee1e1e2c9d16c155e5cb36fdb2268f54e08c132ba",
+      "exact": true
+    },
+    {
+      "name": "sub_800191F0",
+      "source_path": "src/recovered/camera_setters.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800191F0",
+      "target_size": 508,
+      "compiled_size": 508,
+      "compiled_sha256": "0a0856f5667397119f6e4e00952e196195cac17a53cd89f11933621812e982ab",
+      "exact": true
+    },
+    {
+      "name": "sub_800193EC",
+      "source_path": "src/recovered/camera_setters.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800193EC",
+      "target_size": 356,
+      "compiled_size": 356,
+      "compiled_sha256": "7baca258e193d2eb59923d163d10cc752c29a217ab6318c29af632c6501c3935",
+      "exact": true
+    },
+    {
+      "name": "EGSGeometry_ReverseTransformVector",
+      "source_path": "src/recovered/geometry.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800E2338",
+      "target_size": 40,
+      "compiled_size": 40,
+      "compiled_sha256": "862d80cf1a488f9688fe7acafc8782c1599826c833ce76ee39c24458c6ac852a",
+      "exact": true
+    },
+    {
+      "name": "EGSGeometryFIX_VectorGetAngleFromXZPlane",
+      "source_path": "src/recovered/geometry.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800E0C00",
+      "target_size": 84,
+      "compiled_size": 84,
+      "compiled_sha256": "3b45cfb45aeda29a15fc445678ec6fb665e0d73932eff8774b983550252e3bcc",
+      "exact": true
+    },
+    {
+      "name": "EGSGeometry_VectorGetXZAngleFromZAxis",
+      "source_path": "src/recovered/geometry.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800E0D14",
+      "target_size": 64,
+      "compiled_size": 64,
+      "compiled_sha256": "bc7f0d78c9cc786ff84b7a7f50d204500a01d1b6e7a8dba64d96fab08859edd2",
+      "exact": true
+    },
+    {
+      "name": "GameCameraRequestCut",
+      "source_path": "src/recovered/camera_cut.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800201DC",
+      "target_size": 20,
+      "compiled_size": 20,
+      "compiled_sha256": "526b905867d6c5df9a542666f62a6a1285c198e3bbabaa98c7c62465e40cb3ce",
+      "exact": true
+    },
+    {
+      "name": "GameCameraRequestCutToBehind",
+      "source_path": "src/recovered/camera_cut.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800201F0",
+      "target_size": 32,
+      "compiled_size": 32,
+      "compiled_sha256": "6ec72b584848edf3c4286c97765e70efc411ba070c801c294ffa9fe07f3cb125",
+      "exact": true
+    },
+    {
+      "name": "GameCameraRequestGetBehind",
+      "source_path": "src/recovered/camera_cut.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80020210",
+      "target_size": 20,
+      "compiled_size": 20,
+      "compiled_sha256": "3c1edc849337238e21a55ae447039a858fcbaa9f96a34799602489f059fb04f4",
+      "exact": true
+    },
+    {
+      "name": "sub_80040328",
+      "source_path": "src/recovered/interface.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80040328",
+      "target_size": 424,
+      "compiled_size": 424,
+      "compiled_sha256": "d718ab32f10f4ec58d036edec9d669f484d9f4d2e3d8f9bf08c169071eb83090",
+      "exact": true,
+      "rodata": {
+        "address": "0x80011CC4",
+        "target_size": 16,
+        "compiled_address": "0x80011CC4",
+        "compiled_size": 16,
+        "compiled_sha256": "24786c5f3854450be6f44a62a2372f9e3f3d539d16b5ec44f77b891573b3e09d",
+        "exact": true
+      }
+    },
+    {
+      "name": "iSetupDirectionSprites",
+      "source_path": "src/recovered/interface_update.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80040BA8",
+      "target_size": 724,
+      "compiled_size": 724,
+      "compiled_sha256": "b0914a25d9c769e18bf99a1d69bb8540dfd308f546a5d2bd86fb02f437c1676f",
+      "exact": true,
+      "rodata": {
+        "address": "0x80011CC4",
+        "target_size": 16,
+        "compiled_address": "0x80011CC4",
+        "compiled_size": 16,
+        "compiled_sha256": "24786c5f3854450be6f44a62a2372f9e3f3d539d16b5ec44f77b891573b3e09d",
+        "exact": true
+      }
+    },
+    {
+      "name": "EGSMath_ValueModulus",
+      "source_path": "src/recovered/camera_scalar.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "address": "0x800D92F0",
+      "target_size": 132,
+      "compiled_size": 132,
+      "compiled_sha256": "1623287ac45cd537195d29a9fa831260c40d33dd9b7a51736aef827ebe317057",
+      "exact": true
+    },
+    {
+      "name": "sub_80019630",
+      "source_path": "src/recovered/camera_scalar.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80019630",
+      "target_size": 124,
+      "compiled_size": 124,
+      "compiled_sha256": "082b93f6eca25ee3027e133ac0decea420b3e2691b36c900a63e456cae55be02",
+      "exact": true
+    },
+    {
+      "name": "sub_800196AC",
+      "source_path": "src/recovered/camera_scalar.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800196AC",
+      "target_size": 56,
+      "compiled_size": 56,
+      "compiled_sha256": "86d9b86e0a61eb8f29ad5c47b2b0dd05921255d26980a35ed669c10a79bd45c3",
+      "exact": true
+    },
+    {
+      "name": "sub_80019B94",
+      "source_path": "src/recovered/transform.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [
+        "-mmips-as"
+      ],
+      "assembler_flags": [],
+      "address": "0x80019B94",
+      "target_size": 460,
+      "compiled_size": 460,
+      "compiled_sha256": "8550c9c9a9d9a74513c6c6efa2326b5590ecb77994114d2529de20b6d00f6ef1",
+      "exact": true,
+      "rodata": {
+        "address": "0x80010168",
+        "target_size": 16,
+        "compiled_address": "0x80010168",
+        "compiled_size": 16,
+        "compiled_sha256": "babe6c808271fe64a7dfbbbace8ad2af8d06bc89875c721edee6af2831802c4a",
+        "exact": true
+      }
     }
   ]
 }

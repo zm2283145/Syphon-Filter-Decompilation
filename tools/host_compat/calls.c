@@ -80,26 +80,24 @@ static uint32 local_pointer_count;
 uint32 sf_draft_guest_address(const void *pointer)
 {
     uint32 index;
-    uintptr_t address = (uintptr_t)pointer;
-    if (address <= 0xffffffffu)
-        return (uint32)address;
-    for (index = 0; index < local_pointer_count; ++index)
-        if (local_pointers[index] == pointer)
-            return 0xf0000000u + index * 16u;
-    if (local_pointer_count >= 64u)
-        return 0u;
-    local_pointers[local_pointer_count] = pointer;
-    return 0xf0000000u + local_pointer_count++ * 16u;
+    uintptr_t address=(uintptr_t)pointer,base;
+    if(address<=0xffffffffu)return (uint32)address;
+    for(index=0;index<local_pointer_count;++index){
+        base=(uintptr_t)local_pointers[index];
+        if(address>=base && address-base<0x10000u)
+            return 0xf0000000u+index*0x10000u+(uint32)(address-base);
+    }
+    if(local_pointer_count>=64u)return 0u;
+    local_pointers[local_pointer_count]=pointer;
+    return 0xf0000000u+local_pointer_count++*0x10000u;
 }
 
 void *sf_draft_guest_ptr(uint32 address)
 {
-    if (address >= 0xf0000000u && address < 0xf0000400u) {
-        uint32 offset = address - 0xf0000000u;
-        uint32 index = offset / 16u;
-        if (index >= local_pointer_count)
-            return NULL;
-        return (uint8 *)local_pointers[index] + offset % 16u;
+    if(address>=0xf0000000u && address<0xf0400000u){
+        uint32 offset=address-0xf0000000u,index=offset/0x10000u;
+        if(index>=local_pointer_count)return NULL;
+        return (uint8 *)local_pointers[index]+offset%0x10000u;
     }
     return (void *)(uintptr_t)address;
 }

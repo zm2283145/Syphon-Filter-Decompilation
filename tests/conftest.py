@@ -17,6 +17,57 @@ def native():
 
 
 @pytest.fixture(scope='session')
+def sdk_contract_native(native):
+    return native
+
+
+@pytest.fixture(scope='session')
+def prototype_sdk_contract_native(prototype_native):
+    return prototype_native
+
+
+@pytest.fixture(scope='session')
+def frame_contract_native():
+    return ctypes.CDLL(str(build(stub_frame_sdk=True)))
+
+
+@pytest.fixture(scope='session')
+def prototype_frame_contract_native():
+    return ctypes.CDLL(str(build(prototype=True, stub_frame_sdk=True)))
+
+
+@pytest.fixture(scope='session')
+def setters_math_contract_native():
+    return ctypes.CDLL(str(build(stub_setter_math=True)))
+
+
+@pytest.fixture(scope='session')
+def orientation_contract_native():
+    return ctypes.CDLL(str(build(stub_orientation_setters=True)))
+
+
+@pytest.fixture(scope='session')
+def angle_contract_native(native):
+    return native
+
+
+@pytest.fixture(scope='session')
+def scalar_native():
+    return ctypes.CDLL(str(build(scalar_traps=True)))
+
+
+@pytest.fixture(scope='session')
+def scalar_modulus_contract_native():
+    return ctypes.CDLL(str(build(stub_modulus=True)))
+
+
+@pytest.fixture(scope='session')
+def scalar_mips():
+    import mips_leaf
+    return mips_leaf
+
+
+@pytest.fixture(scope='session')
 def caller_contract_native():
     """Explicitly stub activation/default mode in isolated caller comparisons."""
     return ctypes.CDLL(str(build(stub_activation=True)))

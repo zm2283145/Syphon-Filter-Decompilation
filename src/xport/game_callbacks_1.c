@@ -83,8 +83,6 @@ BOOL sub_800349F8(void);
 uint32 sub_80034A58(void);
 sint32 sub_80034C28(void);
 sint32 sub_80034C30(sint32 entity_index);
-sint32 sf_GameSysJoystickSetMode(sint32 mode);
-sint32 sf_GameSysJoystickGetMode(void);
 void sub_800354FC(void);
 void sub_8003550C(uint32 value, sint8 flag);
 sint32 sf_JoystickIsDirInputDeactivated(void);
@@ -167,7 +165,6 @@ uint32 sf_InterfaceStartCountdown(sint16 start, sint16 limit, uint32 callback);
 sint32 sub_80040294(void);
 sint32 sub_800405F4(unsigned __int8 a1, sint32 a2);
 sint32 sub_80040B50(uint32 a1, uint32 a2);
-uint32 sub_80040BA8(sint32 mode);
 uint32 sf_iDestroyDirectionSprites(void);
 uint32 sub_80040F04(uint32 phase);
 sint32 sub_80040FDC(sint32 a1, sint32 a2, sint32 a3, sint32 a4);
@@ -845,7 +842,6 @@ sint32 sf_callbacks_page_1(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80040BA8u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_80040BA8((sint32)args[0]);
         return 1;
     case 0x80040E7Cu:
         *result = (uint32)sf_iDestroyDirectionSprites();

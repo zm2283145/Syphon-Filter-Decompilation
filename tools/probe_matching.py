@@ -225,7 +225,13 @@ def prepare(args, root=ROOT):
         rodata = dict(address=f'0x{integer(args.rodata_address):08X}', size=integer(args.rodata_size), target_sha256=checked_hash(args.rodata_sha256, 'Read-only slot'))
     else:
         rodata = copy.deepcopy(specification.get('rodata'))
-        if prototype and rodata:
+        if prototype and 'prototype_rodata' in specification:
+            if rodata and any(key in rodata for key in ['prototype_address', 'prototype_target_sha256']):
+                raise ValueError('Conflicting prototype read-only metadata')
+            rodata = copy.deepcopy(specification['prototype_rodata'])
+            if rodata is not None and not isinstance(rodata, dict):
+                raise ValueError('Prototype read-only slot must be an object or explicit null')
+        elif prototype and rodata:
             if not rodata.get('prototype_address') or not rodata.get('prototype_target_sha256'):
                 raise ValueError('Prototype read-only slot requires explicit reviewed metadata')
             rodata['address'], rodata['target_sha256'] = rodata['prototype_address'], rodata['prototype_target_sha256']

@@ -17,14 +17,7 @@ sint32 sub_800818D8(void);
 /* Newly exposed command-2 path; an implementation has not been verified.
  * Keep the boundary explicit until its transform/angle dependencies are
  * reconstructed. This boundary is excluded from matching progress. */
-sint32 sf_sub_800193EC(uint32 channel, uint32 scratch)
-{
-    FUNCTION_MARKER(0x800193ECu, "SCUS_942.40");
-    (void)channel;
-    (void)scratch;
-    fprintf(stderr, "Untranslated native boundary sub_800193EC (SCUS_942.40)\n");
-    abort();
-}
+
 
 uint32 sub_80016D34(uint32 entity)
 {
@@ -407,12 +400,7 @@ uint32 sub_8001D1F0(uint8 enabled, uint32 entity, uint32 other, uint8 flag)
     return (uint32)sf_sub_8001C838(11, (sint8)enabled);
 }
 
-sint32 sub_80020210(void)
-{
-    FUNCTION_MARKER(0x80020210u, "SCUS_942.40");
-    w_u32(0x801191F4u, 5u);
-    return 5;
-}
+
 
 uint32 sub_80020224(void)
 {
@@ -1461,11 +1449,7 @@ uint32 sub_8004027C(void)
     abort();
 }
 
-uint32 sub_80040328(void)
-{
-    fprintf(stderr, "Untranslated native boundary sub_80040328 (SCUS_942.40)\n");
-    abort();
-}
+
 
 uint32 sub_800404D0(void)
 {
@@ -1479,85 +1463,9 @@ uint32 sub_80040548(void)
     abort();
 }
 
-static void sf_native_interface_copy44(uint32 destination, uint32 source)
-{
-    uint32 index, first, second, third, fourth;
-    for (index = 0u; index < 2u; ++index)
-    {
-        first = r_u32(source);
-        second = r_u32(source + 4u);
-        third = r_u32(source + 8u);
-        fourth = r_u32(source + 12u);
-        w_u32(destination, first);
-        w_u32(destination + 4u, second);
-        w_u32(destination + 8u, third);
-        w_u32(destination + 12u, fourth);
-        source += 16u;
-        destination += 16u;
-    }
-    first = r_u32(source);
-    second = r_u32(source + 4u);
-    third = r_u32(source + 8u);
-    w_u32(destination, first);
-    w_u32(destination + 4u, second);
-    w_u32(destination + 8u, third);
-}
 
-uint32 sub_80040BA8(sint32 mode)
-{
-    uint32 y, x, first, second, base, source, record, index, result;
-    FUNCTION_MARKER(0x80040BA8u, "SCUS_942.40");
-    if (mode == 2)
-    {
-        first = (uint32)(sint32)r_s16(SF_DRAFT_GP + 710u);
-        second = (uint32)(sint32)r_s16(SF_DRAFT_GP + 714u);
-        x = (uint32)(sint32)r_s16(SF_DRAFT_GP + 708u) - 27u;
-        y = first + second + 25u;
-    }
-    else if (mode == 3)
-    {
-        y = 0u - 60u;
-        x = 150u;
-    }
-    else
-        return 3u;
-    base = sub_8003A090(5);
-    w_u32(SF_DRAFT_GP + 736u, base);
-    if (!base)
-        sf_EGSDebugAssert(1, 0u, 0x80011CC4u, 3149);
-    source = sub_80039F60(53);
-    base = r_u32(SF_DRAFT_GP + 736u);
-    sf_native_interface_copy44(base + 176u, source);
-    sf_native_interface_copy44(base, base + 176u);
-    source = sub_80039F60(52);
-    base = r_u32(SF_DRAFT_GP + 736u);
-    sf_native_interface_copy44(base + 132u, source);
-    sf_native_interface_copy44(base + 44u, base + 132u);
-    source = sub_80039F60(51);
-    base = r_u32(SF_DRAFT_GP + 736u);
-    sf_native_interface_copy44(base + 88u, source);
-    for (index = 0u; index < 5u; ++index)
-    {
-        source = r_u32(SF_DRAFT_GP + 3376u);
-        base = r_u32(SF_DRAFT_GP + 736u);
-        result = (uint32)sub_800DE5E0(source + 144u, (sint32)(base + 44u * index));
-        base = r_u32(SF_DRAFT_GP + 736u);
-        record = base + 44u * index;
-        w_u32(record + 40u, result);
-        w_u16(record + 4u, (uint16)x);
-    }
-    for (index = 0u; index < 8u; ++index)
-    {
-        source = r_u32(SF_DRAFT_GP + 3376u);
-        base = r_u32(SF_DRAFT_GP + 740u);
-        result = (uint32)sub_800DE5E0(source + 144u, (sint32)(base + 44u * index));
-        base = r_u32(SF_DRAFT_GP + 740u);
-        record = base + 44u * index;
-        w_u32(record + 40u, result);
-        w_u16(record + 6u, (uint16)y);
-    }
-    return 0u;
-}
+
+
 
 uint32 sub_80040F04(uint32 phase)
 {
@@ -2037,7 +1945,7 @@ release_target:
             sub_8001D0AC(0u, actor, 0u, 0x8011C968u, 1u);
             sub_8001CDAC(0u, actor, 0u, 1u);
             if (camera_active)
-                sub_80020210();
+                sf_GameCameraRequestGetBehind();
             w_u16(0x8012D69Eu, r_u16(0x8012D69Eu) & 0xFFBFu);
         }
         sub_8004D0CC();
@@ -5661,11 +5569,7 @@ uint32 sf_EGSGeometry_GetFuzzyXZDistancePoint2Point(uint32 first, uint32 second,
     return 0u;
 }
 
-sint32 sf_EGSGeometry_ReverseTransformVector(sint32 a1, sint32 a2, uint32 output)
-{
-    fprintf(stderr, "Untranslated native boundary sub_800E2338 (SCUS_942.40)\n");
-    abort();
-}
+
 
 sint32 sf_EGSGeometry_GetBoundingBox(uint32 a1, sint32 a2, uint32 a3)
 {
