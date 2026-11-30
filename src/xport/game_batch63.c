@@ -93,29 +93,11 @@ sint32 sub_8003B020(sint32 a1)
 
 // FUNCTION_MARKER 0x80066F40u 0x80066f40
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_80066F40(sint32 a1)
-{
-    FUNCTION_MARKER(0x80066F40u, "SCUS_942.40");
-    int v1 = SF_DRAFT_GP;
-    int result;
 
-    result = *SF_DRAFT_PTR(_DWORD, (v1 + 888));
-    *SF_DRAFT_PTR(_DWORD, (v1 + 888)) = a1;
-    return result;
-}
 
 // FUNCTION_MARKER 0x80066F70u 0x80066f70
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_80066F70(sint32 a1)
-{
-    FUNCTION_MARKER(0x80066F70u, "SCUS_942.40");
-    int v1 = SF_DRAFT_GP;
-    int result;
 
-    result = *SF_DRAFT_PTR(_DWORD, (v1 + 2844));
-    *SF_DRAFT_PTR(_DWORD, (v1 + 2844)) = a1;
-    return result;
-}
 
 // FUNCTION_MARKER 0x8008BE90u 0x8008be90
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */

@@ -150,11 +150,11 @@ uint32 sub_80065FA0(sint32 identity);
 uint32 sub_80066848(sint16 identity);
 void sub_80066B10(sint32 identity, sint16 partner, sint32 entity_index, sint32 first_flag, sint16 second_flag, sint32 selector);
 sint32 sub_80066D74(sint32 a1);
-sint32 sub_80066F40(sint32 a1);
-sint32 sub_80066F50(sint32 a1);
-sint32 sub_80066F60(sint32 a1);
-sint32 sub_80066F70(sint32 a1);
-sint32 sub_80066F80(sint32 a1);
+sint32 sf_NPCCombatModeCallback(sint32 a1);
+sint32 sf_NPCSetCopDeactivateCallback(sint32 a1);
+sint32 sf_NPCSetInteractEnteredRangeCallback(sint32 a1);
+sint32 sf_NPCSetInteractExitedRangeCallback(sint32 a1);
+sint32 sf_NPCSetInteractOtherCallback(sint32 a1);
 uint32 sub_800671AC(void);
 sint32 sub_8006725C(sint32 a1, sint32 a2);
 void sf_DamagePacketUpdate(void);
@@ -487,9 +487,6 @@ sint32 sf_callbacks_page_2(uint32 target, uint32 argc, const uint32 *args, uint3
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
         *result = (uint32)sub_80055F60((uint32)args[0]);
         return 1;
-    case 0x80056548u:
-        *result = (uint32)sf_NPCInitData();
-        return 1;
     case 0x80056588u:
         *result = (uint32)sub_80056588();
         return 1;
@@ -695,20 +692,8 @@ sint32 sf_callbacks_page_2(uint32 target, uint32 argc, const uint32 *args, uint3
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
         *result = (uint32)sub_8005FBCC((uint32)args[0]);
         return 1;
-    case 0x8005FC80u:
-        if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sf_NPCInitTerrainGenerator((uint32)args[0]);
-        return 1;
     case 0x8005FCC8u:
         sub_8005FCC8(); *result = 0;
-        return 1;
-    case 0x8005FCD0u:
-        if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sf_NPCDisableGenerator((sint32)args[0]);
-        return 1;
-    case 0x8005FD04u:
-        if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sf_NPCEnableGenerator((sint32)args[0]);
         return 1;
     case 0x80060334u:
         *result = (uint32)sub_80060334();
@@ -806,26 +791,6 @@ sint32 sf_callbacks_page_2(uint32 target, uint32 argc, const uint32 *args, uint3
     case 0x80066D74u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
         *result = (uint32)sub_80066D74((sint32)args[0]);
-        return 1;
-    case 0x80066F40u:
-        if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_80066F40((sint32)args[0]);
-        return 1;
-    case 0x80066F50u:
-        if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_80066F50((sint32)args[0]);
-        return 1;
-    case 0x80066F60u:
-        if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_80066F60((sint32)args[0]);
-        return 1;
-    case 0x80066F70u:
-        if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_80066F70((sint32)args[0]);
-        return 1;
-    case 0x80066F80u:
-        if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_80066F80((sint32)args[0]);
         return 1;
     case 0x800671ACu:
         *result = (uint32)sub_800671AC();

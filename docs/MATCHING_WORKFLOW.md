@@ -83,15 +83,20 @@ Before publication:
 
 1. Review each handoff and merge the ABI, globals, structures, guest dispatch and
    test profiles. Run focused tests while resolving integration issues.
-2. Run the full host suite on Windows and Linux. Force fresh host builds for the
+2. Regenerate the provisional entry inventory when entries or function bounds
+   change (`python tools/inventory_functions.py` with local research inputs).
+   Regenerate the genuine report from the frozen code/configuration with
+   `python tools/matching.py --no-cache` before the full tests: the suite validates
+   that report against the current entry scope and rejects stale reports.
+3. Run the full host suite on Windows and Linux. Force fresh host builds for the
    profiles touched by the batch; cached unchanged profiles may be reused during
    development. Keep original-code comparison results separate from hooked
    dependency contracts.
-3. Regenerate the genuine objdiff report after the source, tools and configuration
-   are final (`python tools/matching.py --no-cache`). Then run
+4. After recording validation metadata, refresh the report if its source digest
+   changed (normal cached compilation still revalidates linked bytes). Then run
    `python tools/matching.py --verify` for the clean ROM-free gate. Review exact
    byte totals, generated rodata and the unchanged coverage denominator.
-4. Stage authored sources, tools, metadata and documentation. Run
+5. Stage authored sources, tools, metadata and documentation. Run
    `python tools/check_repo.py --staged`, review the staged diff, commit and push.
    Original inputs and generated libraries/objects remain ignored locally.
 
@@ -135,7 +140,8 @@ matching configuration. It does not establish that a proposed header, API or
 behavior fix has already been merged; review such updates separately.
 
 The output includes focused-check commands for after shared integration and one
-set of publication gates for each batch. Run the full host suite on Windows and
+set of publication gates for each batch, with report generation before the tests
+that validate its current scope. Run the full host suite on Windows and
 Linux once the batch sources are frozen. During editing, use focused checks and
 compiler probes; their selection still needs review for indirect callees and
 fixture dependencies. This avoids repeatedly running the full suites or updating
@@ -164,8 +170,9 @@ behavior before choosing source changes.
 Work related routines together using independently established call relationships
 and shared layouts. One exact function can guide compiler recipes and types for
 its neighbors, without establishing their original file ownership or flags.
-The current reviewed NPC queue combines two whole packages: nine functions and
-340 target bytes. These are integration candidates, not tracker credit.
+The reviewed NPC queue demonstrated two whole packages containing nine functions
+and340 target bytes. Those functions were subsequently integrated in batch21;
+new queue entries remain candidates until reviewed and verified.
 
 After a draft passes identity, bounds, ABI and behavior review, prepare a normal
 handoff and use the batch planner above. Freeze each integrated batch, run its

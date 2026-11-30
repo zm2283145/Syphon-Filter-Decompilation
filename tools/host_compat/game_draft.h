@@ -327,4 +327,20 @@ SF_TEST_EXPORT void sf_ParticleInitLifeColorNoInfrared(uint32 life,uint32 color)
 SF_TEST_EXPORT sint32 sf_ParticleInitDirection(uint32 direction,sint32 spread,sint32 mode);
 SF_TEST_EXPORT sint32 sf_ParticleInitNegativeDirection(uint32 direction,sint32 spread,sint32 mode);
 
+SF_TEST_EXPORT uint32 sf_NPCInitTerrainGenerator(uint32 index);
+SF_TEST_EXPORT sint32 sf_NPCDisableGenerator(sint32 index_word);
+SF_TEST_EXPORT sint32 sf_NPCEnableGenerator(sint32 index_word);
+SF_TEST_EXPORT sint32 sf_NPCCombatModeCallback(sint32 callback_word);
+SF_TEST_EXPORT sint32 sf_NPCSetCopDeactivateCallback(sint32 callback_word);
+SF_TEST_EXPORT sint32 sf_NPCSetInteractEnteredRangeCallback(sint32 callback_word);
+SF_TEST_EXPORT sint32 sf_NPCSetInteractExitedRangeCallback(sint32 callback_word);
+SF_TEST_EXPORT sint32 sf_NPCSetInteractOtherCallback(sint32 callback_word);
+SF_TEST_EXPORT sint32 sf_NPCInitData(void);
+SF_TEST_EXPORT void sf_SetMIDIVolPan(uint32 volume_word,uint32 pan_word);
+SF_TEST_EXPORT uint32 sf_GetVideoMode(void);
+SF_TEST_EXPORT uint32 sf_SetVideoMode(uint32 value);
+SF_TEST_EXPORT uint32 sf_EGSDeviceSetVideoType(uint32 value);
+SF_TEST_EXPORT sint32 sf_EGSDeviceGetVideoType(void);
+SF_TEST_EXPORT uint32 sf_SetNextTickAllowMsgLongText(uint32 tick_word);
+SF_TEST_EXPORT uint32 sf_EGSDisplayRegisterFaceCollisionAnim(uint32 animation_word);
 #endif

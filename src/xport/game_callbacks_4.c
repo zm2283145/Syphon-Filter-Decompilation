@@ -492,10 +492,6 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
     case 0x800C5D34u:
         *result = (uint32)sf_ClearMIDIMuteStatus();
         return 1;
-    case 0x800C5D58u:
-        if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        sf_SetMIDIVolPan((uint32)args[0], (uint32)args[1]); *result = 0;
-        return 1;
     case 0x800C5D68u:
         *result = (uint32)sf_ResetMIDICallback();
         return 1;

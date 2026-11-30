@@ -953,26 +953,9 @@ void sub_80082EC0(void)
     LOBYTE((*SF_DRAFT_PTR(uint32, 0x8010D024u))) = 0;
 }
 
-void sf_SetMIDIVolPan(uint32 a1, uint32 a2)
-{
-    FUNCTION_MARKER(0x800C5D58u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
 
-    *SF_DRAFT_PTR(_WORD, (SF_DRAFT_GP + 1972)) = a1;
-    *SF_DRAFT_PTR(_WORD, (SF_DRAFT_GP + 1974)) = a2;
-}
 
-sint32 sub_80066F60(sint32 a1)
-{
-    FUNCTION_MARKER(0x80066F60u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
 
-    int result;
-
-    result = *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2840));
-    *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2840)) = a1;
-    return result;
-}
 
 sint32 sub_8008BE80(sint32 a1)
 {

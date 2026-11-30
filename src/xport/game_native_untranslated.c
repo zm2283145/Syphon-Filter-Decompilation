@@ -3666,43 +3666,9 @@ uint32 sub_8005FBCC(uint32 actor)
     return 1u;
 }
 
-sint32 sf_NPCDisableGenerator(sint32 a1)
-{
-    uint32 record, flags, result;
-    sint32 count;
-    FUNCTION_MARKER(0x8005FCD0u, "SCUS_942.40");
-    record = r_u32(SF_ADDR_generatorInfo) + ((uint32)a1 << 4);
-    flags = r_u16(record);
-    count = r_s32(SF_DRAFT_GP + 0xB64u);
-    result = flags & 0xBFFFu;
-    w_u16(record, (uint16)result);
-    if (count > 0)
-    {
-        result = (uint32)count - 1u;
-        w_u32(SF_DRAFT_GP + 0xB64u, result);
-    }
-    return (sint32)result;
-}
 
-sint32 sf_NPCEnableGenerator(sint32 a1)
-{
-    uint32 record, flags, result, uses;
-    FUNCTION_MARKER(0x8005FD04u, "SCUS_942.40");
-    record = r_u32(SF_ADDR_generatorInfo) + ((uint32)a1 << 4);
-    flags = r_u16(record);
-    result = flags & 0x7ffu;
-    if (flags & 0x4000u)
-        return (sint32)result;
-    result = flags & 0xc7ffu;
-    if (flags & 0x7ffu)
-    {
-        uses = r_u32(SF_DRAFT_GP + 0xB64u);
-        result |= 0x4000u;
-        w_u16(record, (uint16)result);
-        w_u32(SF_DRAFT_GP + 0xB64u, uses + 1u);
-    }
-    return (sint32)result;
-}
+
+
 
 sint32 sub_8005FD4C(sint32 a1, sint32 a2)
 {

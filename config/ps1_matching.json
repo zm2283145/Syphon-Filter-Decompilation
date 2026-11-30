@@ -1100,6 +1100,216 @@
       "compiler_extra_flags": [
         "-fno-schedule-insns"
       ]
+    },
+    {
+      "name": "NPCInitTerrainGenerator",
+      "address": "0x8005fc80",
+      "size": 72,
+      "prototype": "0x800609f4",
+      "prototype_size": 72,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "6525a223c61da1752592bfeee5b1b5a6d0e4549239fc932086702ddd8ea4e91a",
+      "prototype_target_sha256": "4ccaf2038b8db19906214ebd7987d0f715f04554bc7bb811647af846835b888b"
+    },
+    {
+      "name": "NPCDisableGenerator",
+      "address": "0x8005fcd0",
+      "size": 52,
+      "prototype": "0x80060a44",
+      "prototype_size": 52,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "17d00d74623d83a9d119280a57fe472010fb98c68aaefcb0e986fae5ce8c50a3",
+      "prototype_target_sha256": "ed46e930a22680a4b365375299ca3d816ea94a6bae95f4ef5bd993b2e3d8d7f7"
+    },
+    {
+      "name": "NPCEnableGenerator",
+      "address": "0x8005fd04",
+      "size": 72,
+      "prototype": "0x80060a78",
+      "prototype_size": 72,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "dad0217b72cf332f2941c48f0265046b34e2bb205c51f1473a739afde9697b1a",
+      "prototype_target_sha256": "9afc26b80b0e2c453bd1a75dd27f9a091ed1f551d64df2b8d6f79e9b516f2273"
+    },
+    {
+      "name": "NPCCombatModeCallback",
+      "address": "0x80066f40",
+      "size": 16,
+      "prototype": "0x800664a8",
+      "prototype_size": 16,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "107cb83220a2cf925d64401b3ce9fb0fbf58f08ef99af93c91aa7bb50d7b81a3",
+      "prototype_target_sha256": "ae3d32e7cc52521c4d3e625ac85c724717b357f8435c014ac6f8b91c17addd58"
+    },
+    {
+      "name": "NPCSetCopDeactivateCallback",
+      "address": "0x80066f50",
+      "size": 16,
+      "prototype": "0x800664b8",
+      "prototype_size": 16,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "c5bdb194d3225023cdc1b480a6dc5b69048e89741a983e10abe5d8f3fd6d487e",
+      "prototype_target_sha256": "44deca9568448d2d73fbd01ca2705b7026306409fe37c9cfab9f7ac6ceaa3c1f"
+    },
+    {
+      "name": "NPCSetInteractEnteredRangeCallback",
+      "address": "0x80066f60",
+      "size": 16,
+      "prototype": "0x800664c8",
+      "prototype_size": 16,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "f9d4b3b4eaaab58cd54d72ed0f6d394b390cf26965f474209909e4b6f1eccc60",
+      "prototype_target_sha256": "c25e6c5f0eaa68662579656a848b8e6503c58fee31552aeed038f7525f923752"
+    },
+    {
+      "name": "NPCSetInteractExitedRangeCallback",
+      "address": "0x80066f70",
+      "size": 16,
+      "prototype": "0x800664d8",
+      "prototype_size": 16,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "c25e6c5f0eaa68662579656a848b8e6503c58fee31552aeed038f7525f923752",
+      "prototype_target_sha256": "9eab3635dbfe3bec675211d00254436be53e94934b932b9ba879f674ecfa379e"
+    },
+    {
+      "name": "NPCSetInteractOtherCallback",
+      "address": "0x80066f80",
+      "size": 16,
+      "prototype": "0x800664e8",
+      "prototype_size": 16,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "9eab3635dbfe3bec675211d00254436be53e94934b932b9ba879f674ecfa379e",
+      "prototype_target_sha256": "483e04fcc38c97449949d5c3b5b2cd037a51b1aa668388abbd27ba23126ffd2b"
+    },
+    {
+      "name": "NPCInitData",
+      "address": "0x80056548",
+      "size": 64,
+      "prototype": "0x80057ff0",
+      "prototype_size": 64,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "379f1d40c2f96c7a59b144bbe0f1fee9c28ed90d478a37759a63c5317373d3cd",
+      "prototype_target_sha256": "b0f820db017a74e8f841d33db477f556f878619b768705ce8ac81824cc5659de"
+    },
+    {
+      "name": "SetMIDIVolPan",
+      "address": "0x800c5d58",
+      "size": 16,
+      "prototype": "0x800c0ea8",
+      "prototype_size": 16,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "adbf971a2cf5041b534362966d683171d1a97ca2294a534766912a542722892b",
+      "prototype_target_sha256": "ee03aa56085768afd254819d0dce1054d613a5ccb9c0cb68a198b52c7cf31b0f"
+    },
+    {
+      "name": "GetVideoMode",
+      "address": "0x800e4c68",
+      "size": 16,
+      "prototype": "0x800de878",
+      "prototype_size": 16,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "e983872397a0168d81f2fcef467dece3156b2b894f829043d7a8d2541a4f18f7",
+      "prototype_target_sha256": "c8f3fd84caf320983dbdcf449a7078d08fae35773d3391006b55052513b54941"
+    },
+    {
+      "name": "SetNextTickAllowMsgLongText",
+      "address": "0x8008be60",
+      "size": 32,
+      "prototype": "0x8008a4a0",
+      "prototype_size": 32,
+      "target_sha256": "c6bec7ed5d33aeab90406507a65a7f0431cb4caaf74100e22fae3e693bf0ff89",
+      "prototype_target_sha256": "9b1fe9aa6e05fd219d3da6faa72cf61474ce3900a85d208791b48502a25099d6",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDisplayRegisterFaceCollisionAnim",
+      "address": "0x800cc72c",
+      "size": 32,
+      "prototype": "0x800c6ec8",
+      "prototype_size": 32,
+      "target_sha256": "77148f27a8b9ef1f3cb1bac152ffd750e0070ea11ae732a982f2a66956f8ef3d",
+      "prototype_target_sha256": "23fe42bab189703d26e2c0f12b6c5395be9061d5a53fa3a0036f2db5a3f75542",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDeviceSetVideoType",
+      "address": "0x800d7758",
+      "size": 36,
+      "prototype": "0x800d0fb8",
+      "prototype_size": 36,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "af34ad4b9aa2477965c7094a71184fe18f0281102036f2f4dddd0b3d01c13348",
+      "prototype_target_sha256": "cf15ae7256d42d75560fbf754d4de7da59618269cc37e65d42326e8392c1424d"
+    },
+    {
+      "name": "EGSDeviceGetVideoType",
+      "address": "0x800d777c",
+      "size": 36,
+      "prototype": "0x800d0fdc",
+      "prototype_size": 36,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "7d94a9deb185bd064d1aa6ec46dff568eb08b237340eb5b508d1b544d6071c5d",
+      "prototype_target_sha256": "35548b678fdbfd3e723aaaf3e7888d3b386259d1342579a58ca73a4992a965bf"
     }
   ],
   "external_functions": [
@@ -1327,6 +1537,18 @@
       "name": "sf_create_tim_info",
       "address": "0x800E9DB4",
       "prototype": "0x800E3A04"
+    },
+    {
+      "name": "SetVideoMode",
+      "address": "0x800e4c54",
+      "prototype": "0x800de864",
+      "size": 20,
+      "status": "Behavior-proven source; clean pinned C remains nonmatching, no exact matching credit",
+      "identity_evidence": "Paired original main/wrapper callers, SDK getter/state and complete original routine.",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "global_pointer": "0x80115C68",
@@ -1650,6 +1872,111 @@
       "size": 4,
       "status": "Authored label from original GP/absolute references; original symbol/type/ownership unknown",
       "extent": "Observed minimum word/vector view only; sparse host backing does not establish original common allocation"
+    },
+    {
+      "name": "generatorInfo",
+      "address": "0x80116adc",
+      "prototype": "0x801103f4",
+      "size": 4,
+      "extent": "Authored minimal view only; reuse canonical guestRAM, no new host owner or original allocation-size claim",
+      "original_prototype_symbol": "generatorInfo",
+      "note": "Observed pointer word, not the original generator array extent; unsized matching declaration preserves absolute load"
+    },
+    {
+      "name": "sf_npc_initialized_view",
+      "address": "0x801169b8",
+      "prototype": "0x801102f4",
+      "size": 4,
+      "extent": "Authored minimal view only; reuse canonical guestRAM, no new host owner or original allocation-size claim",
+      "observed_byte_offset": 2,
+      "observed_byte_count": 2,
+      "original_symbol_at_observed_offset": "npcNumGenerators",
+      "note": "Word-aligned4B linker view; preceding2B unknown/not accessed by these routines"
+    },
+    {
+      "name": "sf_npc_enabled_count",
+      "address": "0x801167cc",
+      "prototype": "0x80110168",
+      "size": 4,
+      "extent": "Authored minimal view only; reuse canonical guestRAM, no new host owner or original allocation-size claim",
+      "note": "Original identifier unknown; do not confuse with MAP gNPCGeneratorCount at another address"
+    },
+    {
+      "name": "sf_npc_combat_callback_word",
+      "address": "0x80115fe0",
+      "prototype": "0x8010f94c",
+      "size": 4,
+      "note": "Observed32-bit callback-token word; original identifier/type/extent/content unknown. Reuse canonical guestRAM, no duplicate host owner."
+    },
+    {
+      "name": "sf_npc_cop_deactivate_callback_word",
+      "address": "0x80115fe4",
+      "prototype": "0x8010f950",
+      "size": 4,
+      "note": "Observed32-bit callback-token word; original identifier/type/extent/content unknown. Reuse canonical guestRAM, no duplicate host owner."
+    },
+    {
+      "name": "sf_npc_entered_callback_word",
+      "address": "0x80116780",
+      "prototype": "0x8011011c",
+      "size": 4,
+      "note": "Observed32-bit callback-token word; original identifier/type/extent/content unknown. Reuse canonical guestRAM, no duplicate host owner."
+    },
+    {
+      "name": "sf_npc_exited_callback_word",
+      "address": "0x80116784",
+      "prototype": "0x80110120",
+      "size": 4,
+      "note": "Observed32-bit callback-token word; original identifier/type/extent/content unknown. Reuse canonical guestRAM, no duplicate host owner."
+    },
+    {
+      "name": "sf_npc_other_callback_word",
+      "address": "0x80116788",
+      "prototype": "0x80110124",
+      "size": 4,
+      "note": "Observed32-bit callback-token word; original identifier/type/extent/content unknown. Reuse canonical guestRAM, no duplicate host owner."
+    },
+    {
+      "name": "sf_midi_volume_pan_view",
+      "address": "0x8011641c",
+      "prototype": "0x8010fd7c",
+      "size": 4,
+      "note": "Two independently observed ordered16-bit stores at+0/+2; authored aggregate/fields, original identifier/declaration/extent/content unknown. Reuse canonical guestRAM."
+    },
+    {
+      "name": "sf_video_mode_word",
+      "address": "0x8010f3b8",
+      "prototype": "0x80108d50",
+      "size": 4,
+      "note": "Observed32-bit state word also accessed by paired preceding SetVideoMode. Unsized matching extern preserves absolute load; no full original extent/content/name claim. Reuse canonical guestRAM."
+    },
+    {
+      "name": "sf_msg_next_tick_word",
+      "address": "0x801168c8",
+      "prototype": "0x8011023c",
+      "size": 4,
+      "identity_evidence": "Observed word view from independent original instruction references; original identifier/type/full allocation/source ownership unknown; canonical guest RAM."
+    },
+    {
+      "name": "sf_face_collision_enable_word",
+      "address": "0x801164c4",
+      "prototype": "0x8010fe18",
+      "size": 4,
+      "identity_evidence": "Observed word view from independent original instruction references; original identifier/type/full allocation/source ownership unknown; canonical guest RAM."
+    },
+    {
+      "name": "sf_face_collision_animation_a",
+      "address": "0x8012fa40",
+      "prototype": "0x8012fbc8",
+      "size": 4,
+      "identity_evidence": "Observed word view from independent original instruction references; original identifier/type/full allocation/source ownership unknown; canonical guest RAM."
+    },
+    {
+      "name": "sf_face_collision_animation_b",
+      "address": "0x8012fa60",
+      "prototype": "0x8012fbe8",
+      "size": 4,
+      "identity_evidence": "Observed word view from independent original instruction references; original identifier/type/full allocation/source ownership unknown; canonical guest RAM."
     }
   ]
 }

@@ -123,13 +123,19 @@ def test_callee_matching_keeps_competing_identities_unresolved():
 
 
 def test_incremental_symbol_updates_preserve_definitions():
-    path = ROOT / 'config/symbol_updates_batch2.json'
-    if not path.exists():
+    paths = sorted((ROOT / 'config').glob('symbol_updates_batch*.json'))
+    if not paths:
         import pytest
         pytest.skip('Incremental batch not yet applied')
-    batch = json.loads(path.read_text())
     from collections import Counter
     names = Counter(f['name'] for p in (ROOT / 'src/xport').rglob('*.c') for f in functions(p.read_text()))
-    for entry in batch['entries']:
-        assert names[entry['old_name']] == 0
-        assert names[entry['new_name']] == len(entry['origin_files'])
+    consolidated = {change['name']: change for path in (ROOT / 'config').glob('reconstruction_batch*.json')
+                    for change in json.loads(path.read_text()).get('definition_consolidations', [])}
+    for path in paths:
+        for entry in json.loads(path.read_text())['entries']:
+            assert names[entry['old_name']] == 0
+            expected = len(entry['origin_files'])
+            if change := consolidated.get(entry['new_name']):
+                assert change['before'] == expected
+                expected = change['after']
+            assert names[entry['new_name']] == expected

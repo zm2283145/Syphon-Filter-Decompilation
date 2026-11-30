@@ -1,0 +1,94 @@
+{
+  "renamed_unique_addresses": 7,
+  "renamed_definition_count": 9,
+  "final_definition_count": 7,
+  "definition_consolidations_recorded_in": "config/reconstruction_batch21.json",
+  "entries": [
+    {
+      "old_name": "sub_80066F40",
+      "new_name": "sf_NPCCombatModeCallback",
+      "original_symbol": "NPCCombatModeCallback",
+      "prototype_address": "0x800664a8",
+      "retail_address": "0x80066f40",
+      "origin_files": [
+        "game_batch63.c"
+      ],
+      "identity_evidence": "Direct prototype MAP; paired complete NPCInitData caller and ordered five-setter callee relationships.",
+      "implementation_status": "Native/guest reconstruction; shared final gates pending."
+    },
+    {
+      "old_name": "sub_80066F50",
+      "new_name": "sf_NPCSetCopDeactivateCallback",
+      "original_symbol": "NPCSetCopDeactivateCallback",
+      "prototype_address": "0x800664b8",
+      "retail_address": "0x80066f50",
+      "origin_files": [
+        "game_batch35.c",
+        "game_batch38.c"
+      ],
+      "identity_evidence": "Direct prototype MAP; paired complete NPCInitData caller and ordered five-setter callee relationships.",
+      "implementation_status": "Native/guest reconstruction; shared final gates pending."
+    },
+    {
+      "old_name": "sub_80066F60",
+      "new_name": "sf_NPCSetInteractEnteredRangeCallback",
+      "original_symbol": "NPCSetInteractEnteredRangeCallback",
+      "prototype_address": "0x800664c8",
+      "retail_address": "0x80066f60",
+      "origin_files": [
+        "game_batch34.c"
+      ],
+      "identity_evidence": "Direct prototype MAP; paired complete NPCInitData caller and ordered five-setter callee relationships.",
+      "implementation_status": "Native/guest reconstruction; shared final gates pending."
+    },
+    {
+      "old_name": "sub_80066F70",
+      "new_name": "sf_NPCSetInteractExitedRangeCallback",
+      "original_symbol": "NPCSetInteractExitedRangeCallback",
+      "prototype_address": "0x800664d8",
+      "retail_address": "0x80066f70",
+      "origin_files": [
+        "game_batch63.c"
+      ],
+      "identity_evidence": "Direct prototype MAP; paired complete NPCInitData caller and ordered five-setter callee relationships.",
+      "implementation_status": "Native/guest reconstruction; shared final gates pending."
+    },
+    {
+      "old_name": "sub_80066F80",
+      "new_name": "sf_NPCSetInteractOtherCallback",
+      "original_symbol": "NPCSetInteractOtherCallback",
+      "prototype_address": "0x800664e8",
+      "retail_address": "0x80066f80",
+      "origin_files": [
+        "game_batch35.c",
+        "game_batch38.c"
+      ],
+      "identity_evidence": "Direct prototype MAP; paired complete NPCInitData caller and ordered five-setter callee relationships.",
+      "implementation_status": "Native/guest reconstruction; shared final gates pending."
+    },
+    {
+      "old_name": "sub_800D7758",
+      "new_name": "sf_EGSDeviceSetVideoType",
+      "original_symbol": "EGSDeviceSetVideoType",
+      "prototype_address": "0x800d0fb8",
+      "retail_address": "0x800d7758",
+      "origin_files": [
+        "game_main.c"
+      ],
+      "identity_evidence": "Independent paired original callers, SDK state and complete routine/wrapper relationships.",
+      "implementation_status": "Behavior verified; SetVideoMode explicitly nonmatching, wrapper exact; shared final gates pending."
+    },
+    {
+      "old_name": "sub_800E4C54",
+      "new_name": "sf_SetVideoMode",
+      "original_symbol": "SetVideoMode",
+      "prototype_address": "0x800de864",
+      "retail_address": "0x800e4c54",
+      "origin_files": [
+        "game_main.c"
+      ],
+      "identity_evidence": "Independent paired original callers, SDK state and complete routine/wrapper relationships.",
+      "implementation_status": "Behavior verified; SetVideoMode explicitly nonmatching, wrapper exact; shared final gates pending."
+    }
+  ]
+}

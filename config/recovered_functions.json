@@ -1116,6 +1116,156 @@
       "argument_count": 3,
       "test_kind": "particles",
       "abi_note": "Native selected void initializer; guest/dispatch preserve observed raw W/final-Z where applicable, not an original source return declaration."
+    },
+    {
+      "name": "NPCInitTerrainGenerator",
+      "retail": "0x8005fc80",
+      "prototype": "0x800609f4",
+      "size": 72,
+      "prototype_size": 72,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "npc_generators"
+    },
+    {
+      "name": "NPCDisableGenerator",
+      "retail": "0x8005fcd0",
+      "prototype": "0x80060a44",
+      "size": 52,
+      "prototype_size": 52,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "npc_generators"
+    },
+    {
+      "name": "NPCEnableGenerator",
+      "retail": "0x8005fd04",
+      "prototype": "0x80060a78",
+      "size": 72,
+      "prototype_size": 72,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "npc_generators"
+    },
+    {
+      "name": "NPCCombatModeCallback",
+      "retail": "0x80066f40",
+      "prototype": "0x800664a8",
+      "size": 16,
+      "prototype_size": 16,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "npc_generators"
+    },
+    {
+      "name": "NPCSetCopDeactivateCallback",
+      "retail": "0x80066f50",
+      "prototype": "0x800664b8",
+      "size": 16,
+      "prototype_size": 16,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "npc_generators"
+    },
+    {
+      "name": "NPCSetInteractEnteredRangeCallback",
+      "retail": "0x80066f60",
+      "prototype": "0x800664c8",
+      "size": 16,
+      "prototype_size": 16,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "npc_generators"
+    },
+    {
+      "name": "NPCSetInteractExitedRangeCallback",
+      "retail": "0x80066f70",
+      "prototype": "0x800664d8",
+      "size": 16,
+      "prototype_size": 16,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "npc_generators"
+    },
+    {
+      "name": "NPCSetInteractOtherCallback",
+      "retail": "0x80066f80",
+      "prototype": "0x800664e8",
+      "size": 16,
+      "prototype_size": 16,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "npc_generators"
+    },
+    {
+      "name": "NPCInitData",
+      "retail": "0x80056548",
+      "prototype": "0x80057ff0",
+      "size": 64,
+      "prototype_size": 64,
+      "returns_value": true,
+      "argument_count": 0,
+      "test_kind": "npc_generators"
+    },
+    {
+      "name": "SetMIDIVolPan",
+      "retail": "0x800c5d58",
+      "prototype": "0x800c0ea8",
+      "size": 16,
+      "prototype_size": 16,
+      "returns_value": false,
+      "argument_count": 2,
+      "test_kind": "audio_video_scalars"
+    },
+    {
+      "name": "GetVideoMode",
+      "retail": "0x800e4c68",
+      "prototype": "0x800de878",
+      "size": 16,
+      "prototype_size": 16,
+      "returns_value": true,
+      "argument_count": 0,
+      "test_kind": "audio_video_scalars"
+    },
+    {
+      "name": "SetNextTickAllowMsgLongText",
+      "retail": "0x8008be60",
+      "prototype": "0x8008a4a0",
+      "size": 32,
+      "prototype_size": 32,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "text_display_state"
+    },
+    {
+      "name": "EGSDisplayRegisterFaceCollisionAnim",
+      "retail": "0x800cc72c",
+      "prototype": "0x800c6ec8",
+      "size": 32,
+      "prototype_size": 32,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "text_display_state"
+    },
+    {
+      "name": "EGSDeviceSetVideoType",
+      "retail": "0x800d7758",
+      "prototype": "0x800d0fb8",
+      "size": 36,
+      "prototype_size": 36,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "video_callers"
+    },
+    {
+      "name": "EGSDeviceGetVideoType",
+      "retail": "0x800d777c",
+      "prototype": "0x800d0fdc",
+      "size": 36,
+      "prototype_size": 36,
+      "returns_value": true,
+      "argument_count": 0,
+      "test_kind": "video_callers"
     }
   ]
 }

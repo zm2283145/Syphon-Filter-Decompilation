@@ -524,6 +524,56 @@ case 0x8004C70Cu:
 case 0x8004C758u:
     if(argc<3u || args==NULL)return -3;
     *result=(uint32)sf_ParticleInitNegativeDirection(args[0],(sint32)args[1],(sint32)args[2]);return 1;
+    case 0x8005FC80u:
+        if(argc<1u || args==NULL)return -1;
+        *result=sf_NPCInitTerrainGenerator(args[0]);return 1;
+    case 0x8005FCD0u:
+        if(argc<1u || args==NULL)return -1;
+        *result=(uint32)sf_NPCDisableGenerator((sint32)args[0]);return 1;
+    case 0x8005FD04u:
+        if(argc<1u || args==NULL)return -1;
+        *result=(uint32)sf_NPCEnableGenerator((sint32)args[0]);return 1;
+
+    case 0x80066f40u:
+        if(argc<1u || args==NULL)return -1;
+        *result=(uint32)sf_NPCCombatModeCallback((sint32)args[0]);return 1;
+    case 0x80066f50u:
+        if(argc<1u || args==NULL)return -1;
+        *result=(uint32)sf_NPCSetCopDeactivateCallback((sint32)args[0]);return 1;
+    case 0x80066f60u:
+        if(argc<1u || args==NULL)return -1;
+        *result=(uint32)sf_NPCSetInteractEnteredRangeCallback((sint32)args[0]);return 1;
+    case 0x80066f70u:
+        if(argc<1u || args==NULL)return -1;
+        *result=(uint32)sf_NPCSetInteractExitedRangeCallback((sint32)args[0]);return 1;
+    case 0x80066f80u:
+        if(argc<1u || args==NULL)return -1;
+        *result=(uint32)sf_NPCSetInteractOtherCallback((sint32)args[0]);return 1;
+    case 0x80056548u:
+        (void)argc;(void)args;
+        *result=(uint32)sf_NPCInitData();return 1;
+
+    case 0x800C5D58u:
+        if(argc<2u || args==NULL)return -2;
+        sf_SetMIDIVolPan(args[0],args[1]);*result=0;return 1;
+    case 0x800E4C68u:
+        (void)argc;(void)args;
+        *result=sf_GetVideoMode();return 1;
+    case 0x800E4C54u:
+        if(argc<1u || args==NULL)return -1;
+        *result=sf_SetVideoMode(args[0]);return 1;
+    case 0x800D7758u:
+        if(argc<1u || args==NULL)return -1;
+        *result=sf_EGSDeviceSetVideoType(args[0]);return 1;
+    case 0x800D777Cu:
+        (void)argc;(void)args;
+        *result=(uint32)sf_EGSDeviceGetVideoType();return 1;
+    case 0x8008be60u:
+        if(argc<1u || args==NULL)return -1;
+        *result=sf_SetNextTickAllowMsgLongText(args[0]);return 1;
+    case 0x800cc72cu:
+        if(argc<1u || args==NULL)return -1;
+        *result=sf_EGSDisplayRegisterFaceCollisionAnim(args[0]);return 1;
     default:
         return 0;
     }

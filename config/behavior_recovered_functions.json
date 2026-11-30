@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "status": "Host-only scoped scalar return/trap/data-read recovery; all three candidates explicitly NONMATCHING. SquareRoot0 requires an additional opt-in real_root0 test profile.",
+  "status": "Three scoped numeric candidates retain existing host-only/opt-in SDK profiles. SetVideoMode is behavior-verified production code, explicitly NONMATCHING and outside exact slots.",
   "exact_matching_code_bytes_added": 0,
-  "production_guest_enabled_by_default": false,
+  "production_guest_selection": "Per-function production_guest_enabled; absent/false retains host-only override or its explicit opt-in profile.",
   "functions": [
     {
       "name": "EGSMathFIXMul",
@@ -58,6 +58,28 @@
       "host_profile_required": "real_root0",
       "production_guest_enabled": false,
       "scalar_scope": "Return bits and external data reads only; no software-count GTE side effects. Optional guest contracts test forwarding through write30/read31 separately; real backend/hardware/timing remain unverified."
+    },
+    {
+      "name": "SetVideoMode",
+      "retail": "0x800e4c54",
+      "prototype": "0x800de864",
+      "size": 20,
+      "prototype_size": 20,
+      "target_sha256": "b2404c5bfeaaec47160b68ff189e1a31e63ddfd977661fce6cb373a00a3e756c",
+      "prototype_target_sha256": "03a410ae1dbc102eee19c883b334dfaf086b48db00701accd753a8577fd447af",
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "video_callers",
+      "matching": false,
+      "matching_slot_eligible": false,
+      "native_source": "src/recovered/video_mode.c",
+      "guest_candidate_source": "src/xport/recovered/video_mode.c",
+      "production_guest_enabled": true,
+      "portable_compiler_sizes": {
+        "gcc-2.7.2-cdk": 16,
+        "gcc-2.7.2-psx": 20
+      },
+      "scalar_scope": "Previous full32-bit word returned, full input word stored in canonical guest RAM. Original20B differs from clean C. No async/MMIO/hardware timing claim."
     }
   ],
   "verified_contract": [

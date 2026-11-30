@@ -143,8 +143,8 @@ def make_plan(packages, config, variant='retail-1.0', unit=None, max_functions=2
         for name in batch['functions']:batch['focused_after_merge']+=['--function',name]
         batch['focused_after_merge'].append('--run')
         batch['publication_gates_once_per_batch']=[
-            ['python','-m','pytest','-q'],
             ['python','tools/matching.py','--no-cache'],
+            ['python','-m','pytest','-q'],
             ['python','tools/matching.py','--verify'],
             ['python','tools/check_repo.py','--staged']]
     return dict(schema_version=1,variant=variant,unit=unit,packages=result,batches=batches,

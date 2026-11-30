@@ -28,7 +28,7 @@ sint32 sf_EGSDisplaySortFog(uint32 a1, sint32 a2);
 void sub_800D7110(uint32 polygon, uint32 *cursor, uint32 ordering_table, uint32 depth_flags);
 uint32 sub_800D7614(void);
 uint32 sub_800D769C(void);
-uint32 sub_800D7758(uint32 value);
+uint32 sf_EGSDeviceSetVideoType(uint32 value);
 uint32 sf_EGSDeviceGraphicsInit(uint32 width, uint32 height, uint32 mode);
 sint32 sub_800D7854(sint32 a1, sint32 a2, uint32 a3);
 uint32 sf_EGSDeviceGraphicsClearScreen(uint32 color);
@@ -148,7 +148,7 @@ uint32 sf_DMACallback(uint32 channel, uint32 callback);
 uint32 sf_VSyncCallbacks(uint32 slot, uint32 callback);
 uint32 sub_800E4250(uint32 callback_table, uint32 slot, uint32 callback);
 uint32 sub_800E4958(uint32 slot, uint32 callback);
-uint32 sub_800E4C54(uint32 value);
+uint32 sf_SetVideoMode(uint32 value);
 uint32 sf_GetVideoMode(void);
 sint32 sub_800E4C84(sint32 mode);
 void sf_SetDispMask(sint32 enabled);
@@ -305,10 +305,6 @@ sint32 sf_callbacks_page_5(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800D769Cu:
         *result = (uint32)sub_800D769C();
-        return 1;
-    case 0x800D7758u:
-        if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_800D7758((uint32)args[0]);
         return 1;
     case 0x800D77A0u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
@@ -851,13 +847,6 @@ sint32 sf_callbacks_page_5(uint32 target, uint32 argc, const uint32 *args, uint3
     case 0x800E4958u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
         *result = (uint32)sub_800E4958((uint32)args[0], (uint32)args[1]);
-        return 1;
-    case 0x800E4C54u:
-        if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_800E4C54((uint32)args[0]);
-        return 1;
-    case 0x800E4C68u:
-        *result = (uint32)sf_GetVideoMode();
         return 1;
     case 0x800E4C84u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);

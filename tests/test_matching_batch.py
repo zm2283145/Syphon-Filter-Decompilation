@@ -113,6 +113,15 @@ def test_dynamic_fixture_name_fails_closed(tmp_path):
     with pytest.raises(ValueError,match='dynamic fixture name'):tool.check_fixture_names(path)
 
 
+def test_real_report_precedes_tests_that_validate_its_scope():
+    plan=tool.make_plan([package()],config())
+    commands=plan['batches'][0]['publication_gates_once_per_batch']
+    report=commands.index(['python','tools/matching.py','--no-cache'])
+    tests=commands.index(['python','-m','pytest','-q'])
+    verify=commands.index(['python','tools/matching.py','--verify'])
+    assert report<tests<verify
+
+
 @pytest.mark.parametrize('unit',['SCUS_942.40_MAIN','SCUS_942_40_MAIN'])
 def test_configured_unit_and_legacy_spelling_are_consistent(unit):
     value=package();value[1]['package']['unit']=unit

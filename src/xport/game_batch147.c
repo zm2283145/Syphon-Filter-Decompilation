@@ -1190,7 +1190,7 @@ uint32 sf_subway_80148ED0(void)
     if (saved && (r_u32(saved + 24u) & 10u))
         value = 0u;
     sub_8001747C(value);
-    sub_80066F50((sint32)0x80066848u);
+    sf_NPCSetCopDeactivateCallback((sint32)0x80066848u);
     sub_80091CF8((sint32)0x801485B8u);
     sub_80091220((sint32)0x8014860Cu);
     sub_8002D2C8((sint32)0x801487C4u);

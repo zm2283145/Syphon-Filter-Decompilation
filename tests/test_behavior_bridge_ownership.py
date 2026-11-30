@@ -1,0 +1,70 @@
+"""Production behavior source ownership without original inputs or a compiler."""
+import json
+from pathlib import Path
+import sys
+import pytest
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
+import build_host
+
+
+@pytest.fixture
+def bridge_case(tmp_path,monkeypatch):
+    (tmp_path/'config').mkdir();(tmp_path/'src/xport/recovered').mkdir(parents=True)
+    (tmp_path/'src/xport/recovered/callbacks.c').write_text('int sf_recovered_callbacks(void){return 0;}\n')
+    source=tmp_path/'src/xport/recovered/state.c';source.write_text('int sf_state(void){return 7;}\n')
+    (tmp_path/'config/recovered_functions.json').write_text(json.dumps(dict(functions=[])))
+    record=dict(name='state',guest_candidate_source='src/xport/recovered/state.c',matching=False,
+                matching_slot_eligible=False,production_guest_enabled=True)
+    monkeypatch.setattr(build_host,'ROOT',tmp_path)
+    out=tmp_path/'out';out.mkdir()
+    def run():
+        (tmp_path/'config/behavior_recovered_functions.json').write_text(json.dumps(dict(functions=[record])))
+        return build_host.selected_bridge_source(out).read_text()
+    return tmp_path,record,run
+
+
+def test_production_behavior_selects_the_canonical_body_once(bridge_case):
+    _,_,run=bridge_case;source=run()
+    assert source.count('int sf_state(void)')==1 and 'return 7;' in source
+
+
+def test_another_definition_cannot_silently_override_the_owner(bridge_case):
+    root,_,run=bridge_case
+    (root/'src/xport/other.c').write_text('int sf_state(void){return 9;}\n')
+    with pytest.raises(ValueError,match='Unexpected production behavior owner'):run()
+
+
+def test_missing_body_fails_selection(bridge_case):
+    root,_,run=bridge_case
+    (root/'src/xport/recovered/state.c').write_text('/* no implementation */\n')
+    with pytest.raises(ValueError,match='Missing verified implementations'):run()
+
+
+def test_test_only_source_cannot_claim_production_ownership(bridge_case):
+    root,record,run=bridge_case
+    (root/'test_only.c').write_text('int sf_state(void){return 7;}\n');record['guest_candidate_source']='test_only.c'
+    with pytest.raises(ValueError,match='existing port source'):run()
+
+
+@pytest.mark.parametrize('field,value',[('matching',True),('matching_slot_eligible',True),('production_guest_enabled','yes')])
+def test_ambiguous_classification_fails_closed(bridge_case,field,value):
+    _,record,run=bridge_case;record[field]=value
+    with pytest.raises(ValueError):run()
+
+
+def test_same_name_cannot_be_both_exact_and_behavior_only(bridge_case):
+    root,_,run=bridge_case
+    (root/'config/recovered_functions.json').write_text(json.dumps(dict(functions=[dict(name='state')])))
+    with pytest.raises(ValueError,match='classifications overlap'):run()
+
+
+@pytest.mark.parametrize('enabled',[True,'yes'])
+def test_inactive_profile_cannot_hide_invalid_production_metadata(bridge_case,enabled):
+    _,record,run=bridge_case;record.update(host_profile_required='real_root0',production_guest_enabled=enabled)
+    with pytest.raises(ValueError):run()
+
+
+def test_valid_host_only_root0_record_stays_opt_in(bridge_case):
+    _,record,run=bridge_case;record.update(host_profile_required='real_root0',production_guest_enabled=False)
+    assert 'sf_state' not in run()

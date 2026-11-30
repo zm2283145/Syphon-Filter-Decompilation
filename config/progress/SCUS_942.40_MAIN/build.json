@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "6edd84671a3152cbb04ff1ab655f49307071c753ba344b0690d2039b0e6382d2",
+  "source_digest": "29fc275f53fc628e94a4f4f6d5f7c102a47004e315bfc09563b6a7251647b0a1",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -1570,6 +1570,231 @@
       "target_size": 88,
       "compiled_size": 88,
       "compiled_sha256": "b42f0b0ddc58a5db0e99549de3f90ef2ef55ce6c90f93402be45ba4955a7e3ff",
+      "exact": true
+    },
+    {
+      "name": "NPCInitTerrainGenerator",
+      "source_path": "src/recovered/npc_generators.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8005fc80",
+      "target_size": 72,
+      "compiled_size": 72,
+      "compiled_sha256": "6525a223c61da1752592bfeee5b1b5a6d0e4549239fc932086702ddd8ea4e91a",
+      "exact": true
+    },
+    {
+      "name": "NPCDisableGenerator",
+      "source_path": "src/recovered/npc_generators.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8005fcd0",
+      "target_size": 52,
+      "compiled_size": 52,
+      "compiled_sha256": "17d00d74623d83a9d119280a57fe472010fb98c68aaefcb0e986fae5ce8c50a3",
+      "exact": true
+    },
+    {
+      "name": "NPCEnableGenerator",
+      "source_path": "src/recovered/npc_generators.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8005fd04",
+      "target_size": 72,
+      "compiled_size": 72,
+      "compiled_sha256": "dad0217b72cf332f2941c48f0265046b34e2bb205c51f1473a739afde9697b1a",
+      "exact": true
+    },
+    {
+      "name": "NPCCombatModeCallback",
+      "source_path": "src/recovered/npc_callbacks.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80066f40",
+      "target_size": 16,
+      "compiled_size": 16,
+      "compiled_sha256": "107cb83220a2cf925d64401b3ce9fb0fbf58f08ef99af93c91aa7bb50d7b81a3",
+      "exact": true
+    },
+    {
+      "name": "NPCSetCopDeactivateCallback",
+      "source_path": "src/recovered/npc_callbacks.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80066f50",
+      "target_size": 16,
+      "compiled_size": 16,
+      "compiled_sha256": "c5bdb194d3225023cdc1b480a6dc5b69048e89741a983e10abe5d8f3fd6d487e",
+      "exact": true
+    },
+    {
+      "name": "NPCSetInteractEnteredRangeCallback",
+      "source_path": "src/recovered/npc_callbacks.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80066f60",
+      "target_size": 16,
+      "compiled_size": 16,
+      "compiled_sha256": "f9d4b3b4eaaab58cd54d72ed0f6d394b390cf26965f474209909e4b6f1eccc60",
+      "exact": true
+    },
+    {
+      "name": "NPCSetInteractExitedRangeCallback",
+      "source_path": "src/recovered/npc_callbacks.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80066f70",
+      "target_size": 16,
+      "compiled_size": 16,
+      "compiled_sha256": "c25e6c5f0eaa68662579656a848b8e6503c58fee31552aeed038f7525f923752",
+      "exact": true
+    },
+    {
+      "name": "NPCSetInteractOtherCallback",
+      "source_path": "src/recovered/npc_callbacks.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80066f80",
+      "target_size": 16,
+      "compiled_size": 16,
+      "compiled_sha256": "9eab3635dbfe3bec675211d00254436be53e94934b932b9ba879f674ecfa379e",
+      "exact": true
+    },
+    {
+      "name": "NPCInitData",
+      "source_path": "src/recovered/npc_callbacks.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80056548",
+      "target_size": 64,
+      "compiled_size": 64,
+      "compiled_sha256": "379f1d40c2f96c7a59b144bbe0f1fee9c28ed90d478a37759a63c5317373d3cd",
+      "exact": true
+    },
+    {
+      "name": "SetMIDIVolPan",
+      "source_path": "src/recovered/audio_video_scalars.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800c5d58",
+      "target_size": 16,
+      "compiled_size": 16,
+      "compiled_sha256": "adbf971a2cf5041b534362966d683171d1a97ca2294a534766912a542722892b",
+      "exact": true
+    },
+    {
+      "name": "GetVideoMode",
+      "source_path": "src/recovered/audio_video_scalars.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800e4c68",
+      "target_size": 16,
+      "compiled_size": 16,
+      "compiled_sha256": "e983872397a0168d81f2fcef467dece3156b2b894f829043d7a8d2541a4f18f7",
+      "exact": true
+    },
+    {
+      "name": "SetNextTickAllowMsgLongText",
+      "source_path": "src/recovered/text_display_state.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8008be60",
+      "target_size": 32,
+      "compiled_size": 32,
+      "compiled_sha256": "c6bec7ed5d33aeab90406507a65a7f0431cb4caaf74100e22fae3e693bf0ff89",
+      "exact": true
+    },
+    {
+      "name": "EGSDisplayRegisterFaceCollisionAnim",
+      "source_path": "src/recovered/text_display_state.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800cc72c",
+      "target_size": 32,
+      "compiled_size": 32,
+      "compiled_sha256": "77148f27a8b9ef1f3cb1bac152ffd750e0070ea11ae732a982f2a66956f8ef3d",
+      "exact": true
+    },
+    {
+      "name": "EGSDeviceSetVideoType",
+      "source_path": "src/recovered/video_mode.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800d7758",
+      "target_size": 36,
+      "compiled_size": 36,
+      "compiled_sha256": "af34ad4b9aa2477965c7094a71184fe18f0281102036f2f4dddd0b3d01c13348",
+      "exact": true
+    },
+    {
+      "name": "EGSDeviceGetVideoType",
+      "source_path": "src/recovered/video_mode.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800d777c",
+      "target_size": 36,
+      "compiled_size": 36,
+      "compiled_sha256": "7d94a9deb185bd064d1aa6ec46dff568eb08b237340eb5b508d1b544d6071c5d",
       "exact": true
     }
   ]

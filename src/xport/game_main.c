@@ -38,10 +38,10 @@ void xport_main(void)
 }
 
 __declspec(noreturn) void __cdecl abort(void);
-uint32 sub_800E4C54(uint32 value);
+uint32 sf_SetVideoMode(uint32 value);
 uint32 sf_EGSMemInit(uint32 address);
 void sf_SetGeomOffset(uint32 x, uint32 y);
-uint32 sub_800D7758(uint32 value);
+uint32 sf_EGSDeviceSetVideoType(uint32 value);
 uint32 sf_GetVideoMode(void);
 uint32 sub_800DDB88(uint32 value);
 uint32 sf_EGSDeviceGraphicsInit(uint32 width, uint32 height, uint32 mode);
@@ -117,7 +117,7 @@ uint32 sf_main(void)
     if (r_u32(0x8010E20Cu) == 0u)
         w_u32(0x8010E20Cu, 1u);
     sf_native_reset_callbacks();
-    sub_800D7758(0u);
+    sf_EGSDeviceSetVideoType(0u);
     sub_800145B4();
     return 0u;
 }
@@ -128,19 +128,9 @@ void sf_ExitCriticalSection(void)
     xport_bios_exit_critical();
 }
 
-uint32 sub_800D7758(uint32 value)
-{
-    FUNCTION_MARKER(0x800D7758u, "SCUS_942.40");
-    return sub_800E4C54((uint32)(sint32)(sint16)value);
-}
 
-uint32 sub_800E4C54(uint32 value)
-{
-    FUNCTION_MARKER(0x800E4C54u, "SCUS_942.40");
-    uint32 previous = r_u32(0x8010F3B8u);
-    w_u32(0x8010F3B8u, value);
-    return previous;
-}
+
+
 
 void sub_800145B4(void)
 {
@@ -422,11 +412,7 @@ uint32 sf_EGSDeviceGraphicsInit(uint32 width, uint32 height, uint32 mode)
     return 0u;
 }
 
-uint32 sf_GetVideoMode(void)
-{
-    FUNCTION_MARKER(0x800E4C68u, "SCUS_942.40");
-    return r_u32(0x8010F3B8u);
-}
+
 
 uint32 sf_EnterCriticalSection(void)
 {

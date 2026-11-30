@@ -873,4 +873,122 @@ SF_API void ParticleInitLifeColorNoInfrared(uint32_t life,uint32_t color);
 SF_API void ParticleInitDirection(const SfVector3 *direction,int32_t spread,uint32_t mode);
 SF_API void ParticleInitNegativeDirection(const SfVector3 *direction,int32_t spread,uint32_t mode);
 
+typedef struct SfNpcGeneratorRecord16 {uint16_t flags;uint8_t opaque02[14];} SfNpcGeneratorRecord16;
+typedef struct SfNpcInitializedCounterView4 {uint16_t opaque00,count02;} SfNpcInitializedCounterView4;
+SF_API uint32_t NPCInitTerrainGenerator(uint32_t index);
+SF_API uint32_t NPCDisableGenerator(uint32_t index);
+SF_API uint32_t NPCEnableGenerator(uint32_t index);
+#ifdef SF_PS1_MATCHING
+extern uint32_t generatorInfo[];
+extern SfNpcInitializedCounterView4 sf_npc_initialized_view;
+#define npcNumGenerators sf_npc_initialized_view.count02
+extern uint32_t sf_npc_enabled_count;
+#define SF_NPC_RECORD(a) ((SfNpcGeneratorRecord16 *)(uintptr_t)(a))
+#else
+void *sf_npc_pointer(uintptr_t address);
+#define SF_NPC_RECORD(a) ((volatile SfNpcGeneratorRecord16 *)sf_npc_pointer((uintptr_t)(a)))
+#ifdef SF_PROTOTYPE_19981111
+#define SF_NPC_TABLE_ADDRESS 0x801103f4u
+#define SF_NPC_INITIALIZED_ADDRESS 0x801102f6u
+#define SF_NPC_ENABLED_ADDRESS 0x80110168u
+#else
+#define SF_NPC_TABLE_ADDRESS 0x80116adcu
+#define SF_NPC_INITIALIZED_ADDRESS 0x801169bau
+#define SF_NPC_ENABLED_ADDRESS 0x801167ccu
+#endif
+#define generatorInfo ((volatile uint32_t *)sf_npc_pointer(SF_NPC_TABLE_ADDRESS))
+#define npcNumGenerators (*(volatile uint16_t *)sf_npc_pointer(SF_NPC_INITIALIZED_ADDRESS))
+#define sf_npc_enabled_count (*(volatile uint32_t *)sf_npc_pointer(SF_NPC_ENABLED_ADDRESS))
+#endif
+
+#ifndef SF_PS1_MATCHING
+_Static_assert(sizeof(SfNpcGeneratorRecord16)==16,"authored generator stride view");
+_Static_assert(sizeof(SfNpcInitializedCounterView4)==4 && offsetof(SfNpcInitializedCounterView4,count02)==2,"counter subview");
+#endif
+
+
+SF_API uint32_t NPCCombatModeCallback(uint32_t callback_word);
+SF_API uint32_t NPCSetCopDeactivateCallback(uint32_t callback_word);
+SF_API uint32_t NPCSetInteractEnteredRangeCallback(uint32_t callback_word);
+SF_API uint32_t NPCSetInteractExitedRangeCallback(uint32_t callback_word);
+SF_API uint32_t NPCSetInteractOtherCallback(uint32_t callback_word);
+SF_API uint32_t NPCInitData(void);
+
+#ifdef SF_PS1_MATCHING
+extern uint32_t sf_npc_combat_callback_word;
+extern uint32_t sf_npc_cop_deactivate_callback_word;
+extern uint32_t sf_npc_entered_callback_word;
+extern uint32_t sf_npc_exited_callback_word;
+extern uint32_t sf_npc_other_callback_word;
+#else
+#ifdef SF_PROTOTYPE_19981111
+#define sf_npc_combat_callback_word (*(volatile uint32_t *)sf_draft_guest_ptr(0x8010f94cu))
+#define sf_npc_cop_deactivate_callback_word (*(volatile uint32_t *)sf_draft_guest_ptr(0x8010f950u))
+#define sf_npc_entered_callback_word (*(volatile uint32_t *)sf_draft_guest_ptr(0x8011011cu))
+#define sf_npc_exited_callback_word (*(volatile uint32_t *)sf_draft_guest_ptr(0x80110120u))
+#define sf_npc_other_callback_word (*(volatile uint32_t *)sf_draft_guest_ptr(0x80110124u))
+#else
+#define sf_npc_combat_callback_word (*(volatile uint32_t *)sf_draft_guest_ptr(0x80115fe0u))
+#define sf_npc_cop_deactivate_callback_word (*(volatile uint32_t *)sf_draft_guest_ptr(0x80115fe4u))
+#define sf_npc_entered_callback_word (*(volatile uint32_t *)sf_draft_guest_ptr(0x80116780u))
+#define sf_npc_exited_callback_word (*(volatile uint32_t *)sf_draft_guest_ptr(0x80116784u))
+#define sf_npc_other_callback_word (*(volatile uint32_t *)sf_draft_guest_ptr(0x80116788u))
+#endif
+#endif
+
+#ifndef SF_PS1_MATCHING
+#endif
+
+
+/* Authored partial view and field labels; original declaration unknown. */
+typedef struct SfMidiVolPanView4 {uint16_t volume_word,pan_word;} SfMidiVolPanView4;
+SF_API void SetMIDIVolPan(uint32_t volume_word,uint32_t pan_word);
+SF_API uint32_t GetVideoMode(void);
+#ifdef SF_PS1_MATCHING
+extern SfMidiVolPanView4 sf_midi_volume_pan_view;
+extern uint32_t sf_video_mode_word[];
+#else
+#ifdef SF_PROTOTYPE_19981111
+#define sf_midi_volume_pan_view (*(volatile SfMidiVolPanView4 *)sf_draft_guest_ptr(0x8010fd7cu))
+#define sf_video_mode_word ((volatile uint32_t *)sf_draft_guest_ptr(0x80108d50u))
+#else
+#define sf_midi_volume_pan_view (*(volatile SfMidiVolPanView4 *)sf_draft_guest_ptr(0x8011641cu))
+#define sf_video_mode_word ((volatile uint32_t *)sf_draft_guest_ptr(0x8010f3b8u))
+#endif
+#endif
+
+#ifndef SF_PS1_MATCHING
+SF_API void *sf_draft_guest_ptr(uint32_t address);
+_Static_assert(sizeof(SfMidiVolPanView4)==4 && offsetof(SfMidiVolPanView4,pan_word)==2,"MIDI halfword subviews");
+#endif
+
+SF_API uint32_t SetVideoMode(uint32_t value);
+SF_API uint32_t EGSDeviceSetVideoType(uint32_t value);
+SF_API int32_t EGSDeviceGetVideoType(void);
+/* Authored word views; confirmed original text/point-source data names are
+ * recorded in reconstruction_batch21.json. Full declarations, local names and
+ * source ownership remain unknown. Helpers receive/return whole machine words. */
+SF_API uint32_t SetNextTickAllowMsgLongText(uint32_t tick_word);
+SF_API uint32_t EGSDisplayRegisterFaceCollisionAnim(uint32_t animation_word);
+#ifdef SF_PROTOTYPE_19981111
+#define SF_MSG_NEXT_TICK_ADDR 0x8011023cu
+#define SF_FACE_COLLISION_ENABLE_ADDR 0x8010fe18u
+#define SF_FACE_COLLISION_A_ADDR 0x8012fbc8u
+#define SF_FACE_COLLISION_B_ADDR 0x8012fbe8u
+#else
+#define SF_MSG_NEXT_TICK_ADDR 0x801168c8u
+#define SF_FACE_COLLISION_ENABLE_ADDR 0x801164c4u
+#define SF_FACE_COLLISION_A_ADDR 0x8012fa40u
+#define SF_FACE_COLLISION_B_ADDR 0x8012fa60u
+#endif
+#ifdef SF_PS1_MATCHING
+extern uint32_t sf_msg_next_tick_word,sf_face_collision_enable_word;
+extern uint32_t sf_face_collision_animation_a[],sf_face_collision_animation_b[];
+#else
+#define sf_msg_next_tick_word (*(volatile uint32_t *)sf_draft_guest_ptr(SF_MSG_NEXT_TICK_ADDR))
+#define sf_face_collision_enable_word (*(volatile uint32_t *)sf_draft_guest_ptr(SF_FACE_COLLISION_ENABLE_ADDR))
+#define sf_face_collision_animation_a ((volatile uint32_t *)sf_draft_guest_ptr(SF_FACE_COLLISION_A_ADDR))
+#define sf_face_collision_animation_b ((volatile uint32_t *)sf_draft_guest_ptr(SF_FACE_COLLISION_B_ADDR))
+#endif
+
 #endif

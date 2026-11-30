@@ -23,23 +23,39 @@ def write_generated(path, text):
 def selected_bridge_source(out, stubbed=(), real_root0=False, root0_gte_contract=False):
     """Select exact guest bodies and explicit host-only numeric candidates.
 
-    Behavior candidates override only their named legacy implementations in
-    this host library. Production project and exact matching slots are separate.
+    Host-only candidates override only their named legacy implementations.
+    Explicit production-enabled behavior entries select their one canonical
+    port body; this does not make them eligible for exact matching slots.
     """
     from organize_xport import functions
     manifest = json.loads((ROOT / 'config/recovered_functions.json').read_text())
     behavior = json.loads((ROOT / 'config/behavior_recovered_functions.json').read_text())
     overrides = {}
+    production_behavior = {}
     for entry in behavior['functions']:
         required = entry.get('host_profile_required')
         if required not in (None, 'real_root0'):
             raise ValueError('Unknown host behavior profile: ' + str(required))
+        enabled = entry.get('production_guest_enabled', False)
+        if type(enabled) is not bool:
+            raise ValueError('Production behavior flag must be a boolean')
+        if enabled and (required or entry.get('matching') is not False or entry.get('matching_slot_eligible') is not False):
+            raise ValueError('Production behavior requires an explicit nonmatching default-profile entry')
         if required and not real_root0:
+            continue
+        if enabled:
+            path = (ROOT / entry['guest_candidate_source']).resolve()
+            if not path.is_relative_to((ROOT / 'src/xport').resolve()) or not path.is_file():
+                raise ValueError('Production behavior source must be an existing port source')
+            production_behavior['sf_' + entry['name']] = path
             continue
         path = (entry['optional_gte_contract_candidate']
                 if required and root0_gte_contract else entry['guest_candidate_source'])
         overrides['sf_' + entry['name']] = (ROOT / path).resolve()
-    requested = {'sf_' + f['name'] for f in manifest['functions']} | overrides.keys()
+    exact_names = {'sf_' + f['name'] for f in manifest['functions']}
+    if exact_names & (overrides.keys() | production_behavior.keys()):
+        raise ValueError('Exact and nonmatching classifications overlap')
+    requested = exact_names | overrides.keys() | production_behavior.keys()
     requested -= {'sf_' + name for name in stubbed}
     requested.add('sf_recovered_callbacks')
     selected = {}
@@ -52,6 +68,8 @@ def selected_bridge_source(out, stubbed=(), real_root0=False, root0_gte_contract
                 continue
             if name not in requested:
                 continue
+            if name in production_behavior and path.resolve() != production_behavior[name]:
+                raise ValueError('Unexpected production behavior owner: ' + name)
             if name in selected:
                 raise ValueError(f'Duplicate verified implementation: {name}')
             selected[name] = text[fn['start']:fn['end']]
@@ -181,6 +199,7 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
     sources.append('tools/host_compat/reference_calls.c')
     sources.append('tools/host_compat/collision_box_calls.c')
     sources.append('tools/host_compat/particle_state.c')
+    sources.append('tools/host_compat/npc_pointer.c')
     sources += ['tools/host_compat/hog_calls.c','src/xport/recovered/hog_dependencies.c']
     sources += ['tools/host_compat/creation_calls.c','tools/host_compat/creation_forwarding.c','src/xport/recovered/creation_dependencies.c']
     sources += ['tools/host_compat/stream_calls.c', 'src/xport/recovered/stream_dependencies.c']

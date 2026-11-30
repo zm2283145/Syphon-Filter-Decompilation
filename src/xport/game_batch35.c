@@ -983,25 +983,9 @@ sint32 sub_800CB570(sint32 a1)
     return 0;
 }
 
-sint32 sub_80066F50(sint32 a1)
-{
-    FUNCTION_MARKER(0x80066F50u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    int result;
-    result = *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 892));
-    *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 892)) = a1;
-    return result;
-}
 
-sint32 sub_80066F80(sint32 a1)
-{
-    FUNCTION_MARKER(0x80066F80u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    int result;
-    result = *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2848));
-    *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2848)) = a1;
-    return result;
-}
+
+
 
 sint32 sub_8008D624(sint32 a1)
 {

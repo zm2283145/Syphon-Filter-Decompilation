@@ -1,0 +1,385 @@
+{
+  "status": "Fifteen authored C routines reproduce complete retail/prototype functions. SetVideoMode is separately behavior-reviewed and remains nonmatching.",
+  "functions": [
+    {
+      "name": "NPCInitTerrainGenerator",
+      "retail": "0x8005fc80",
+      "prototype": "0x800609f4",
+      "size": 72,
+      "prototype_size": 72,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "npc_generators",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "retail_exact_sha256": "6525a223c61da1752592bfeee5b1b5a6d0e4549239fc932086702ddd8ea4e91a",
+      "prototype_exact_sha256": "4ccaf2038b8db19906214ebd7987d0f715f04554bc7bb811647af846835b888b"
+    },
+    {
+      "name": "NPCDisableGenerator",
+      "retail": "0x8005fcd0",
+      "prototype": "0x80060a44",
+      "size": 52,
+      "prototype_size": 52,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "npc_generators",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "retail_exact_sha256": "17d00d74623d83a9d119280a57fe472010fb98c68aaefcb0e986fae5ce8c50a3",
+      "prototype_exact_sha256": "ed46e930a22680a4b365375299ca3d816ea94a6bae95f4ef5bd993b2e3d8d7f7"
+    },
+    {
+      "name": "NPCEnableGenerator",
+      "retail": "0x8005fd04",
+      "prototype": "0x80060a78",
+      "size": 72,
+      "prototype_size": 72,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "npc_generators",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "retail_exact_sha256": "dad0217b72cf332f2941c48f0265046b34e2bb205c51f1473a739afde9697b1a",
+      "prototype_exact_sha256": "9afc26b80b0e2c453bd1a75dd27f9a091ed1f551d64df2b8d6f79e9b516f2273"
+    },
+    {
+      "name": "NPCCombatModeCallback",
+      "retail": "0x80066f40",
+      "prototype": "0x800664a8",
+      "size": 16,
+      "prototype_size": 16,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "npc_generators",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "retail_exact_sha256": "107cb83220a2cf925d64401b3ce9fb0fbf58f08ef99af93c91aa7bb50d7b81a3",
+      "prototype_exact_sha256": "ae3d32e7cc52521c4d3e625ac85c724717b357f8435c014ac6f8b91c17addd58"
+    },
+    {
+      "name": "NPCSetCopDeactivateCallback",
+      "retail": "0x80066f50",
+      "prototype": "0x800664b8",
+      "size": 16,
+      "prototype_size": 16,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "npc_generators",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "retail_exact_sha256": "c5bdb194d3225023cdc1b480a6dc5b69048e89741a983e10abe5d8f3fd6d487e",
+      "prototype_exact_sha256": "44deca9568448d2d73fbd01ca2705b7026306409fe37c9cfab9f7ac6ceaa3c1f"
+    },
+    {
+      "name": "NPCSetInteractEnteredRangeCallback",
+      "retail": "0x80066f60",
+      "prototype": "0x800664c8",
+      "size": 16,
+      "prototype_size": 16,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "npc_generators",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "retail_exact_sha256": "f9d4b3b4eaaab58cd54d72ed0f6d394b390cf26965f474209909e4b6f1eccc60",
+      "prototype_exact_sha256": "c25e6c5f0eaa68662579656a848b8e6503c58fee31552aeed038f7525f923752"
+    },
+    {
+      "name": "NPCSetInteractExitedRangeCallback",
+      "retail": "0x80066f70",
+      "prototype": "0x800664d8",
+      "size": 16,
+      "prototype_size": 16,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "npc_generators",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "retail_exact_sha256": "c25e6c5f0eaa68662579656a848b8e6503c58fee31552aeed038f7525f923752",
+      "prototype_exact_sha256": "9eab3635dbfe3bec675211d00254436be53e94934b932b9ba879f674ecfa379e"
+    },
+    {
+      "name": "NPCSetInteractOtherCallback",
+      "retail": "0x80066f80",
+      "prototype": "0x800664e8",
+      "size": 16,
+      "prototype_size": 16,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "npc_generators",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "retail_exact_sha256": "9eab3635dbfe3bec675211d00254436be53e94934b932b9ba879f674ecfa379e",
+      "prototype_exact_sha256": "483e04fcc38c97449949d5c3b5b2cd037a51b1aa668388abbd27ba23126ffd2b"
+    },
+    {
+      "name": "NPCInitData",
+      "retail": "0x80056548",
+      "prototype": "0x80057ff0",
+      "size": 64,
+      "prototype_size": 64,
+      "returns_value": true,
+      "argument_count": 0,
+      "test_kind": "npc_generators",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "retail_exact_sha256": "379f1d40c2f96c7a59b144bbe0f1fee9c28ed90d478a37759a63c5317373d3cd",
+      "prototype_exact_sha256": "b0f820db017a74e8f841d33db477f556f878619b768705ce8ac81824cc5659de"
+    },
+    {
+      "name": "SetMIDIVolPan",
+      "retail": "0x800c5d58",
+      "prototype": "0x800c0ea8",
+      "size": 16,
+      "prototype_size": 16,
+      "returns_value": false,
+      "argument_count": 2,
+      "test_kind": "audio_video_scalars",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "retail_exact_sha256": "adbf971a2cf5041b534362966d683171d1a97ca2294a534766912a542722892b",
+      "prototype_exact_sha256": "ee03aa56085768afd254819d0dce1054d613a5ccb9c0cb68a198b52c7cf31b0f"
+    },
+    {
+      "name": "GetVideoMode",
+      "retail": "0x800e4c68",
+      "prototype": "0x800de878",
+      "size": 16,
+      "prototype_size": 16,
+      "returns_value": true,
+      "argument_count": 0,
+      "test_kind": "audio_video_scalars",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "retail_exact_sha256": "e983872397a0168d81f2fcef467dece3156b2b894f829043d7a8d2541a4f18f7",
+      "prototype_exact_sha256": "c8f3fd84caf320983dbdcf449a7078d08fae35773d3391006b55052513b54941"
+    },
+    {
+      "name": "SetNextTickAllowMsgLongText",
+      "retail": "0x8008be60",
+      "prototype": "0x8008a4a0",
+      "size": 32,
+      "prototype_size": 32,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "text_display_state",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "retail_exact_sha256": "c6bec7ed5d33aeab90406507a65a7f0431cb4caaf74100e22fae3e693bf0ff89",
+      "prototype_exact_sha256": "9b1fe9aa6e05fd219d3da6faa72cf61474ce3900a85d208791b48502a25099d6"
+    },
+    {
+      "name": "EGSDisplayRegisterFaceCollisionAnim",
+      "retail": "0x800cc72c",
+      "prototype": "0x800c6ec8",
+      "size": 32,
+      "prototype_size": 32,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "text_display_state",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "retail_exact_sha256": "77148f27a8b9ef1f3cb1bac152ffd750e0070ea11ae732a982f2a66956f8ef3d",
+      "prototype_exact_sha256": "23fe42bab189703d26e2c0f12b6c5395be9061d5a53fa3a0036f2db5a3f75542"
+    },
+    {
+      "name": "EGSDeviceSetVideoType",
+      "retail": "0x800d7758",
+      "prototype": "0x800d0fb8",
+      "size": 36,
+      "prototype_size": 36,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "video_callers",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "retail_exact_sha256": "af34ad4b9aa2477965c7094a71184fe18f0281102036f2f4dddd0b3d01c13348",
+      "prototype_exact_sha256": "cf15ae7256d42d75560fbf754d4de7da59618269cc37e65d42326e8392c1424d"
+    },
+    {
+      "name": "EGSDeviceGetVideoType",
+      "retail": "0x800d777c",
+      "prototype": "0x800d0fdc",
+      "size": 36,
+      "prototype_size": 36,
+      "returns_value": true,
+      "argument_count": 0,
+      "test_kind": "video_callers",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "retail_exact_sha256": "7d94a9deb185bd064d1aa6ec46dff568eb08b237340eb5b508d1b544d6071c5d",
+      "prototype_exact_sha256": "35548b678fdbfd3e723aaaf3e7888d3b386259d1342579a58ca73a4992a965bf"
+    }
+  ],
+  "added_matched_code_bytes": 508,
+  "cumulative_matched_code_bytes": 15064,
+  "cumulative_exact_routines": 137,
+  "definition_consolidations": [
+    {
+      "name": "sf_NPCSetCopDeactivateCallback",
+      "before": 2,
+      "after": 1
+    },
+    {
+      "name": "sf_NPCSetInteractOtherCallback",
+      "before": 2,
+      "after": 1
+    }
+  ],
+  "behavior_only": [
+    {
+      "name": "SetVideoMode",
+      "retail": "0x800E4C54",
+      "prototype": "0x800DE864",
+      "target_size": 20,
+      "selected_compiled_size": 16,
+      "compiler": "gcc-2.7.2-cdk",
+      "matching": false,
+      "added_matching_bytes": 0,
+      "production_guest_enabled": true
+    }
+  ],
+  "scope": {
+    "main_core_bytes": 975656,
+    "overlays_included": false,
+    "provisional_code_spans": 1967,
+    "unmatched_code_spans": 1830,
+    "source_entries": 1450,
+    "prototype_only_candidates": 508,
+    "unidentified_boundaries": 9,
+    "report_build_groups": 191,
+    "original_relative_source_paths": 35
+  },
+  "source_attribution": "Original prototype function names and five data names are direct MAP identities; retail transfer uses complete paired routines, SDK/caller relationships and corroborated blocks. Authored binding labels and partial field views are distinct from original declarations. No new direct original filename evidence. npc.c placement stays prefix inference; full types/allocations, most data names, local identifiers and source ownership remain unknown.",
+  "identity": {
+    "callbacks": "Five ordered setters independently paired through complete original NPCInitData; fifth MAP span contains an unnamed following routine and is not used as the setter size.",
+    "scalars": "MIDI/video identities corroborated through four complete normalized paired caller spans. Video getter16B excludes12B zero padding in the MAP span.",
+    "text": "Paired120B LevelObjectivesIncomplete caller plus other original sites. Prototype LevelMissionFailed passes observed v0 through its epilogue; full uint32 result retained. Snapshot/repeated comparison C preserves one state read and matches both pinned compilers without new flags.",
+    "face": "Contiguous280B/six-symbol SDK block has one normalized hit per supplied retail. State references independently decoded in original display/point-source routines. No direct registration JAL was found; indirect/overlay reachability remains unknown."
+  },
+  "abi": {
+    "generators": "Wrapped16-byte record indexing, ordered halfword flags, count snapshots/reloads and signed-positive disable guard preserved. Initialized16-bit count can overlap flags; return can differ from final stored state.",
+    "callbacks": "Opaque full32-bit words exchanged, never invoked or translated as host function pointers. InitData calls the real five setters and forwards the last old word. Its original C return declaration remains unknown; no supported static caller was found.",
+    "midi": "Ordered low16 stores; native/guest selected void APIs. Original incidental v0 is ambient, not numeric0; located callers do not consume it. Dispatch0 is an authored convention.",
+    "video": "Getter and setter retain full32 bits. Setter-wrapper sign-extends only the input low16; getter-wrapper sign-extends only the returned low16. Setter remains nonmatching despite scoped behavioral equivalence.",
+    "text_face": "Text unsigned comparison, conditional fullword update and0/1 result; face enable1 plus two fullword stores32bytes apart and return1. Input words are opaque values, never dereferenced."
+  },
+  "ownership": {
+    "original_names": "generatorInfo (prototype801103F4) and npcNumGenerators (801102F6) are direct MAP identities. The counter uses an authored aligned4B view at801102F4+2; preceding2B unknown/unaccessed. gNextTickAllowMsgLongText (8011023C), gPointSourceCount (8010FE18) and gPointSourceArray (8012FBC0) are also direct MAP names with corroborated retail transfer. Other binding labels are authored. Enabled-count original identifier unknown, not gNPCGeneratorCount.",
+    "canonical": "All new state reuses canonical guest RAM. NPC record16B, MIDI4B and other word views are bounded observations, not original full types/allocations. Only NPC native pointer translation is host-only; it is excluded from the production project.",
+    "behavior_selector": "Explicit production-enabled nonmatching entry selects exactly its declared existing port source. Wrong/duplicate/missing ownership or exact/nonmatching overlap is rejected. Inactive profiles cannot hide invalid flags; three numerical candidate profiles remain unchanged."
+  },
+  "behavior_comparisons": {
+    "npc_generators": 27666,
+    "npc_callback_individual_and_real_chains": 55296,
+    "reviewed_midi_and_video_getter": 18432,
+    "text_and_face": 9216,
+    "new_video_routes_excluding_reused_getter": 34560,
+    "compiled_video_setter_and_exact_caller": 6144,
+    "excluded_reused_video_getter": 9216,
+    "added_original_comparisons": 151314,
+    "cumulative_original_comparisons": 1609023,
+    "count_scope": "Original-versus-C cases across supplied versions/implementation routes once. Repeated hosts/reruns, reused getter routes, exploratory compiler searches, original/model-only controls and C-only dispatcher/ownership/arity cases excluded. Compiled video checks preserve memory/access/call/result observations but permit differing caller-clobbered AT/V1; no matching credit for setter."
+  },
+  "validation": {
+    "initial11_focused_per_host": 134,
+    "state_helpers_and_tools_per_host": 92,
+    "compiled_hog_and_video_per_host": 12,
+    "fresh_retail_ps1_slots": 137,
+    "new_prototype_slots": 15,
+    "full_host_suites": {
+      "windows": {
+        "passed": 2496,
+        "skipped": 32,
+        "collected": 2528,
+        "seconds": 502.55
+      },
+      "linux": {
+        "passed": 2526,
+        "skipped": 2,
+        "collected": 2528,
+        "seconds": 725.9
+      }
+    },
+    "source_only": "Genuine objdiff report, fresh ROM-free rebuild, full staged source-only guard and successful GitHub CI required for publication. Original inputs, maps, assembly, artifacts and dependencies remain ignored.",
+    "report_order_regression": "Planner generates the genuine current-scope report before full tests that validate it. The first full runs rejected the stale122-function report; corrected report plus final full reruns passed. No report consistency check was weakened.",
+    "final_comment_review": "After the full executable-code suites, only this authored evidence, documentation and a header comment were corrected for directly confirmed original data names. Optional compiled-proof inputs are explicitly refreshed for the comment header hash and their12tests rerun; publication also requires a fresh137-function ROM-free PS1 verification."
+  },
+  "original_data_bindings": {
+    "gNextTickAllowMsgLongText": {
+      "prototype": "0x8011023C",
+      "retail": "0x801168C8",
+      "authored_view": "sf_msg_next_tick_word",
+      "observed_bytes": 4
+    },
+    "gPointSourceCount": {
+      "prototype": "0x8010FE18",
+      "retail": "0x801164C4",
+      "authored_view": "sf_face_collision_enable_word",
+      "observed_bytes": 4
+    },
+    "gPointSourceArray": {
+      "prototype": "0x8012FBC0",
+      "retail": "0x8012FA38",
+      "authored_views": [
+        {
+          "name": "sf_face_collision_animation_a",
+          "offset": 8,
+          "observed_bytes": 4
+        },
+        {
+          "name": "sf_face_collision_animation_b",
+          "offset": 40,
+          "observed_bytes": 4
+        }
+      ],
+      "full_allocation_size": "unknown"
+    }
+  }
+}

@@ -71,20 +71,7 @@ uint32 sf_SysDeqIntRP();
 
 /* NPCInitTerrainGenerator: relocation_unique_candidate; file: name_prefix_inference.
  * Moved from game_batch132.c; upstream implementation remains unverified. */
-uint32 sf_NPCInitTerrainGenerator(uint32 index)
-{
-    uint32 row, flags, counter;
-    FUNCTION_MARKER(0x8005FC80u, "SCUS_942.40");
-    row = r_u32(SF_ADDR_generatorInfo) + 16u * index;
-    flags = r_u16(row);
-    if ((flags & 0x7FFu) == 0u)
-        w_u16(row, (uint16)(flags | 0x7FFu));
-    counter = r_u16(0x801169BAu);
-    flags = r_u16(row) & 0xBFFFu;
-    w_u16(row, (uint16)flags);
-    w_u16(0x801169BAu, (uint16)(counter + 1u));
-    return flags;
-}
+
 
 /* NPCShoot: relocation_unique_candidate; file: name_prefix_inference.
  * Moved from game_batch148.c; upstream implementation remains unverified. */
@@ -186,17 +173,7 @@ sint32 sf_NPCLosToPCProcess(sint32 a1, sint32 a2)
 
 /* NPCInitData: relocation_unique_candidate; file: name_prefix_inference.
  * Moved from game_batch34.c; upstream implementation remains unverified. */
-sint32 sf_NPCInitData(void)
-{
-    FUNCTION_MARKER(0x80056548u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
 
-    sub_80066F40(0);
-    sub_80066F50(0);
-    sub_80066F60(0);
-    sub_80066F70(0);
-    return sub_80066F80(0);
-}
 
 /* NPCDeadContactTheLiving: relocation_unique_candidate; file: name_prefix_inference.
  * Moved from game_batch39.c; upstream implementation remains unverified. */
@@ -309,4 +286,161 @@ sint32 sf_NPCRethinkNextPoint(sint32 a1, sint32 a2)
         }
     }
     return result;
+}
+
+/* Verified MAP-assisted reconstructions; npc.c ownership remains prefix inference. */
+uint32 sf_NPCInitTerrainGenerator(uint32 index)
+{
+    FUNCTION_MARKER(0x8005FC80u,"SCUS_942.40");
+#define SF_NI_RAM(a) ((uint32)(a)<0x00200000u?((uint32)(a)|0x80000000u):(uint32)(a))
+#define SF_NI_WORD(a) (*SF_DRAFT_PTR(volatile uint32,SF_NI_RAM(a)))
+#define SF_NI_HALF(a) (*SF_DRAFT_PTR(volatile uint16,SF_NI_RAM(a)))
+#ifdef SF_PROTOTYPE_19981111
+    const uint32 table=0x801103F4u,counter=0x801102F6u;
+#else
+    const uint32 table=0x80116ADCu,counter=0x801169BAu;
+#endif
+    uint32 record=SF_NI_WORD(table)+16u*index;
+    uint32 flags=SF_NI_HALF(record),count;
+    if ((flags&0x7ffu)==0)
+        SF_NI_HALF(record)=(uint16)(flags|0x7ffu);
+    count=SF_NI_HALF(counter);
+    flags=SF_NI_HALF(record);
+    ++count;
+    flags&=0xbfffu;
+    SF_NI_HALF(record)=(uint16)flags;
+    SF_NI_HALF(counter)=(uint16)count;
+#undef SF_NI_HALF
+#undef SF_NI_WORD
+#undef SF_NI_RAM
+    return flags;
+}
+
+sint32 sf_NPCDisableGenerator(sint32 index_word)
+{
+    FUNCTION_MARKER(0x8005FCD0u,"SCUS_942.40");
+#define SF_ND_RAM(a) ((uint32)(a)<0x00200000u?((uint32)(a)|0x80000000u):(uint32)(a))
+#define SF_ND_WORD(a) (*SF_DRAFT_PTR(volatile uint32,SF_ND_RAM(a)))
+#define SF_ND_HALF(a) (*SF_DRAFT_PTR(volatile uint16,SF_ND_RAM(a)))
+#ifdef SF_PROTOTYPE_19981111
+    const uint32 table=0x801103F4u,counter=0x80110168u;
+#else
+    const uint32 table=0x80116ADCu,counter=0x801167CCu;
+#endif
+    uint32 record=16u*(uint32)index_word+SF_ND_WORD(table);
+    uint32 flags=SF_ND_HALF(record),count=SF_ND_WORD(counter);
+    uint32 result=flags&0xbfffu;
+    SF_ND_HALF(record)=(uint16)result;
+    if ((sint32)count>0) {
+        result=count-1u;
+        SF_ND_WORD(counter)=result;
+    }
+#undef SF_ND_HALF
+#undef SF_ND_WORD
+#undef SF_ND_RAM
+    return (sint32)result;
+}
+
+sint32 sf_NPCEnableGenerator(sint32 index_word)
+{
+    FUNCTION_MARKER(0x8005FD04u,"SCUS_942.40");
+#define SF_NE_RAM(a) ((uint32)(a)<0x00200000u?((uint32)(a)|0x80000000u):(uint32)(a))
+#define SF_NE_WORD(a) (*SF_DRAFT_PTR(volatile uint32,SF_NE_RAM(a)))
+#define SF_NE_HALF(a) (*SF_DRAFT_PTR(volatile uint16,SF_NE_RAM(a)))
+#ifdef SF_PROTOTYPE_19981111
+    const uint32 table=0x801103F4u,counter=0x80110168u;
+#else
+    const uint32 table=0x80116ADCu,counter=0x801167CCu;
+#endif
+    uint32 record=SF_NE_WORD(table)+16u*(uint32)index_word;
+    uint32 flags=SF_NE_HALF(record),result;
+    if (flags&0x4000u)
+        return (sint32)(flags&0x7ffu);
+    result=flags&0xc7ffu;
+    if (flags&0x7ffu) {
+        uint32 count=SF_NE_WORD(counter);
+        result|=0x4000u;
+        SF_NE_HALF(record)=(uint16)result;
+        SF_NE_WORD(counter)=count+1u;
+    }
+#undef SF_NE_HALF
+#undef SF_NE_WORD
+#undef SF_NE_RAM
+    return (sint32)result;
+}
+
+/* Verified MAP-assisted reconstructions; npc.c ownership remains prefix inference. */
+sint32 sf_NPCCombatModeCallback(sint32 callback_word)
+{
+    FUNCTION_MARKER(0x80066f40u,"SCUS_942.40");
+#ifdef SF_PROTOTYPE_19981111
+    const uint32 address=0x8010f94cu;
+#else
+    const uint32 address=0x80115fe0u;
+#endif
+    uint32 previous=*SF_DRAFT_PTR(volatile uint32,address);
+    *SF_DRAFT_PTR(volatile uint32,address)=(uint32)callback_word;
+    return (sint32)previous;
+}
+
+sint32 sf_NPCSetCopDeactivateCallback(sint32 callback_word)
+{
+    FUNCTION_MARKER(0x80066f50u,"SCUS_942.40");
+#ifdef SF_PROTOTYPE_19981111
+    const uint32 address=0x8010f950u;
+#else
+    const uint32 address=0x80115fe4u;
+#endif
+    uint32 previous=*SF_DRAFT_PTR(volatile uint32,address);
+    *SF_DRAFT_PTR(volatile uint32,address)=(uint32)callback_word;
+    return (sint32)previous;
+}
+
+sint32 sf_NPCSetInteractEnteredRangeCallback(sint32 callback_word)
+{
+    FUNCTION_MARKER(0x80066f60u,"SCUS_942.40");
+#ifdef SF_PROTOTYPE_19981111
+    const uint32 address=0x8011011cu;
+#else
+    const uint32 address=0x80116780u;
+#endif
+    uint32 previous=*SF_DRAFT_PTR(volatile uint32,address);
+    *SF_DRAFT_PTR(volatile uint32,address)=(uint32)callback_word;
+    return (sint32)previous;
+}
+
+sint32 sf_NPCSetInteractExitedRangeCallback(sint32 callback_word)
+{
+    FUNCTION_MARKER(0x80066f70u,"SCUS_942.40");
+#ifdef SF_PROTOTYPE_19981111
+    const uint32 address=0x80110120u;
+#else
+    const uint32 address=0x80116784u;
+#endif
+    uint32 previous=*SF_DRAFT_PTR(volatile uint32,address);
+    *SF_DRAFT_PTR(volatile uint32,address)=(uint32)callback_word;
+    return (sint32)previous;
+}
+
+sint32 sf_NPCSetInteractOtherCallback(sint32 callback_word)
+{
+    FUNCTION_MARKER(0x80066f80u,"SCUS_942.40");
+#ifdef SF_PROTOTYPE_19981111
+    const uint32 address=0x80110124u;
+#else
+    const uint32 address=0x80116788u;
+#endif
+    uint32 previous=*SF_DRAFT_PTR(volatile uint32,address);
+    *SF_DRAFT_PTR(volatile uint32,address)=(uint32)callback_word;
+    return (sint32)previous;
+}
+
+sint32 sf_NPCInitData(void)
+{
+    FUNCTION_MARKER(0x80056548u,"SCUS_942.40");
+    sf_NPCCombatModeCallback(0);
+    sf_NPCSetCopDeactivateCallback(0);
+    sf_NPCSetInteractEnteredRangeCallback(0);
+    sf_NPCSetInteractExitedRangeCallback(0);
+    return sf_NPCSetInteractOtherCallback(0);
 }

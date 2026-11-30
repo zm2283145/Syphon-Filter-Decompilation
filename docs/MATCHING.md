@@ -870,3 +870,80 @@ remain labeled as prefix inference; local names and bounded structure views are
 authored. This batch adds 100,854 original-versus-C comparisons, bringing the
 cumulative count to 1,457,709. Repeated hosts/reruns, 2,304 duplicated guarded Hog
 cases, C-only checks and original/model-only controls are excluded.
+
+## NPC state, scalar SDK calls and display timing (batch 21)
+
+Fifteen routines add 508 exact bytes: **137 routines / 15,064 main-core bytes
+(1.5440%)**. All fifteen also reproduce complete prototype counterparts. A
+sixteenth, SetVideoMode, is behavior-verified but remains nonmatching and adds
+zero exact bytes. See `config/reconstruction_batch21.json`.
+
+The inventory now contains 1,967 provisional spans: 1,450 source entries, 508
+prototype-transfer candidates and nine explicitly unidentified boundaries. There
+are 1,830 unmatched spans and 191 report build groups. New boundaries preserve
+remaining code/padding after the actual function sizes. Neither spans nor build
+groups are a final whole-game function/source-file census. Overlays/data stay
+outside the 975,656-byte denominator; original-path knowledge remains 35 paths.
+
+NPC helpers preserve 16-byte record indexing, flag/count alias order, signed
+disable predicates and wrapped halfword/word increments. Five callback setters
+exchange full opaque tokens; InitData reaches their real implementations. Its
+numeric interface preserves an observed result without asserting an original C
+return declaration. Static analysis found no supported original InitData caller;
+indirect and overlay callers remain unresolved.
+
+Five original data names are directly confirmed in the prototype MAP:
+generatorInfo, npcNumGenerators, gNextTickAllowMsgLongText, gPointSourceCount
+and gPointSourceArray. Retail transfer is corroborated by complete routines and
+block/data relationships. The two face-animation views address array offsets
+0x08 and0x28; they are not separately named globals. Authored linker-view labels
+are retained, with their original-name mapping in the batch metadata.
+npcNumGenerators is a halfword inside an authored aligned linker view; no
+preceding-byte contents or complete allocation/type are inferred. The enabled
+counter's name remains authored. Local names and descriptive file layouts are
+also authored; existing npc.c ownership remains prefix inference.
+
+The MIDI API performs two ordered halfword stores and stays void. Original
+ambient v0 is not asserted zero; dispatch0 is a separate adapter convention.
+The video getter reads a full word. Setter/getter wrappers perform exactly their
+signed-low16 conversions, with real canonical shared state and callees.
+
+| Video routine | Exact bytes | Observed behavior |
+| --- | ---: | --- |
+| GetVideoMode | 16 | Return full state word |
+| EGSDeviceSetVideoType | 36 | Sign-extend low16 input, forward full old state |
+| EGSDeviceGetVideoType | 36 | Sign-extend low16 of getter result |
+| SetVideoMode | 0 | Return old full word, store new full word |
+
+SetVideoMode's clean CDK body is 16 bytes versus the original 20, with different
+AT/V1 results. Its source is used in the production guest tree and native tests,
+but remains outside exact slots. Tests compare original/compiled setter and
+caller memory, access order, call arguments and results; caller-clobbered AT/V1
+differences are explicit. No async/MMIO/hardware timing equivalence is claimed.
+The source selector validates production-enabled behavior ownership separately
+from host-only numeric overrides. Existing numeric SDK profiles remain intact.
+
+Text timing retains its meaningful full-word result. A prototype caller forwards
+it through an epilogue, so a void diagnostic was rejected. Capturing the old word,
+conditionally updating it and returning the same unsigned comparison matches both
+pinned compilers without new flags. Face registration has corroborated block/data
+identity despite no direct main JAL. It stores enable1 and mirrors the full input
+word to two observed locations, then returns1. Reachability and original source
+ownership remain unknown.
+
+Refresh optional local compiled evidence after header/source/binding changes:
+
+```sh
+python tests/prepare_hog_frame.py
+python tests/prepare_video_state.py
+python -m pytest -q tests/test_hog_frame.py tests/test_compiled_video_state.py
+```
+
+Preparation explicitly requires supplied originals and installed pinned tools.
+Ordinary tests skip missing local evidence and never download these inputs;
+present stale evidence fails validation. Original-derived objects stay ignored.
+
+This batch adds 151,314 original-versus-C comparisons, bringing the cumulative
+count to 1,609,023. It conservatively excludes 9,216 reused getter routes,
+exploratory source-search trials, C-only boundary/owner tests, repeated hosts
+and reruns. Correct behavior and a lower heuristic score do not award exact bytes.
