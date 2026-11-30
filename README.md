@@ -3,7 +3,7 @@
 [![ByteMatch](https://bytematch.dev/zm2283145/Syphon-Filter-Decompilation.svg?version=SCUS_942.40_MAIN&label=Main%20core%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/Syphon-Filter-Decompilation/SCUS_942.40_MAIN)
 
 The PS1 matching build produces a genuine objdiff report for ByteMatch.
-Current main-core coverage: **2,616 / 975,656 bytes (0.2681%)**, from 37
+Current main-core coverage: **3,228 / 975,656 bytes (0.3309%)**, from 41
 exactly matching C routines. Overlays and data are outside this scope.
 See [matching build](docs/MATCHING.md) and [tracker setup](docs/BYTEMATCH.md).
 
@@ -27,16 +27,16 @@ not every regional release or disc bearing the same version label.
 - The initial layout migration moved 68 existing definitions into 12 modules.
 - All 34 confirmed original relative source paths represented; unassigned paths
   are explicitly labeled, uncompiled placeholders.
-- Thirty-seven camera, joystick, animation, frame, texture, text, pickup, target, physics,
+- Forty-one camera, joystick, animation, frame, texture, text, pickup, target, physics,
   file, archive, list, memory and math routines reconstructed and tested
   against original MIPS code in all three builds, including adapters and dispatch.
-- All thirty-seven compile and link to the exact supplied retail bytes at their
+- All forty-one compile and link to the exact supplied retail bytes at their
   original addresses using the pinned PS1 toolchain.
-- The report lists 1,957 provisional main-core code spans: 37 matched
-  and 1,920 unmatched. Three spans begin at explicitly unidentified boundaries
+- The report lists 1,957 provisional main-core code spans: 41 matched
+  and 1,916 unmatched. Three spans begin at explicitly unidentified boundaries
   after reconstructed functions. This is not the final game function count.
 - Report units are build groups, not a count of original source files or tasks.
-  The current 60 groups include unknown ranges containing many function spans.
+  The current 65 groups include unknown ranges containing many function spans.
 
 Automatic relocation-based names remain candidates until reviewed. File
 attribution records distinguish direct compiled-path references from name-prefix
@@ -118,6 +118,8 @@ The first command downloads pinned open-source tools, compiles C, links at the
 original addresses, and runs objdiff. It generates an ignored `objdiff.json` for
 the objdiff UI and stages metadata under `config/progress/SCUS_942.40_MAIN/`.
 The second rebuilds and verifies that report without needing game inputs.
+Compiler-generated switch tables also need exact, independently checked data
+fingerprints. Their bytes stay outside the main-core code progress measure.
 
 ## Validate the new C
 
@@ -143,6 +145,10 @@ records; retail scans through mode 12 and uses 24-byte records. Dedicated test
 builds preserve those differences. Checks include whole binding tables, global
 state, output aliases, reloads after calls and saved-register/stack preservation.
 The stubbed apply implementation is not certified.
+The movement-command caller, dispatcher and five-argument wrappers are checked
+with three explicit leaf stubs. Their command routing, selected fields, state
+resets, pointer side effects and O32 stack argument are verified; those leaf
+implementations and the larger apply routine remain work in progress.
 
 The full imported Windows project is in `src/xport/platform/win/SF.sln`.
 It expects the separate xport runtime at ignored `local/xport/src/`, plus the

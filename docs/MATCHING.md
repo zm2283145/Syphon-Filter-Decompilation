@@ -23,7 +23,8 @@ sudo apt-get install cpp binutils-mipsel-linux-gnu
   `gcc-2.7.2-psx` variant for CameraActivate, CameraDisplay,
   CameraActivateAndDisplay, GameCameraActivate, GameCameraSetModeDefault and
   GameSysJoystickSetMode and the address-named internal helpers sub_8001C780
-  and sub_8001C838.
+  and sub_8001C838, plus CameraAccessMoveInfo and the movement dispatcher
+  sub_80018A70.
 - [maspsx](https://github.com/mkst/maspsx) at the pinned commit, modeling
   ASPSX 2.77 through GNU MIPS binutils.
 - [objdiff CLI](https://github.com/encounter/objdiff) 3.8.3.
@@ -368,6 +369,64 @@ finish-contract variants preserve earlier isolated caller tests. The cumulative
 suite has **57,600 behavior comparisons and 459 passing tests**, including a
 ROM-free preservation check for both record layouts. See
 `config/reconstruction_batch9.json`.
+
+## Movement commands, generated tables and stack arguments
+
+Four routines add **612 exact code bytes**:
+
+| Routine | Retail address | Exact bytes |
+| --- | --- | ---: |
+| CameraAccessMoveInfo | 0x80018994 | 104 |
+| sub_80018A70 (command dispatcher) | 0x80018A70 | 348 |
+| sub_80018BCC (read-only wrapper) | 0x80018BCC | 64 |
+| sub_80018C0C (read/write wrapper) | 0x80018C0C | 96 |
+
+The latter three original names remain unavailable. These are descriptive
+roles and address-based identifiers. The first two match with the PSX compiler;
+the wrappers match with the default CDK compiler. Local probes also match all
+four prototype routines. The total is **3,228 main-core bytes (0.3309%) across
+41 exact routines**. The inventory remains 1,957 provisional spans, grouped
+into 65 build units.
+
+The dispatcher is authored as a C switch. Its compiler-generated 32-byte jump
+table must occupy the reviewed original data slot and match an independent
+target hash, as must its code. Retail uses `0x80010178`; prototype uses
+`0x8001019C`. No original table bytes are supplied to the assembler or linker.
+An undeclared generated table fails the build, and matching text with different
+generated data cannot be published as an exact function. CI recreates and checks
+that data from C without game inputs. These 32 data bytes are outside the code
+denominator and add no ByteMatch code progress.
+
+The camera view now covers nine observed 324-byte movement-channel slots from
+offset 0x1B0 and a 48-byte command scratch view at 0xD14. These are authored
+partial layouts with offset assertions, not recovered original declarations or
+complete object boundaries. The host address calculation preserves 32-bit wrap
+and the original computed-channel null check. Only an active byte equal to 1
+enters command processing. The dispatcher routes eight selectors to the observed
+value/auxiliary fields. Command 1 on selector 0 clears six state words after
+the callee returns, preserving the other words, even if that callee returns zero.
+
+Both wrappers take five arguments. The first four use O32 registers; the fifth
+is the caller stack word at `sp+0x10`. Two competing upstream read/write drafts
+with five and nine parameters are replaced by one verified five-argument body.
+The read-only abort boundary/link stub is replaced by real C. Dispatch rejects
+four-argument calls to either five-argument wrapper. The interpreter now sets up
+stack arguments and can inspect them in explicitly declared callee hooks;
+independent authored fixtures check fifth-argument reads and delay-slot stores.
+
+The tests execute original caller, dispatcher and wrapper instructions with
+their local original jump tables. Three leaf handlers remain explicit stubs
+with matching configured returns and mutations on both sides. The added 9,216
+comparisons cover all selectors, invalid commands/selectors, active-byte modes,
+computed-null channel addresses, aliased scratch/state, post-call clearing,
+return-byte truncation, five-argument forwarding and saved-register/stack state.
+There are **66,816 cumulative original-code comparisons and 502 passing tests**.
+See `config/reconstruction_batch10.json`.
+
+The larger camera apply routine remains unreconstructed. Its original code
+reads some unwritten stack words. Tracing the downstream component handling is
+necessary before replacing the draft's aborting guessed-input helpers; this
+batch does not claim to resolve those inputs or the remaining leaf handlers.
 
 ## Verify without game inputs
 

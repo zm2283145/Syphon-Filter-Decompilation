@@ -2,7 +2,7 @@
 #include "game_draft.h"
 /* TODO Resolve exact missing SDK declarations and adapters */
 
-extern uint32 sub_80018BCC();
+sint32 sf_sub_80018BCC(sint32 command, uint32 value, uint32 auxiliary, uint32 word, uint32 scratch);
 
 extern uint32 sub_800CCABC();
 extern uint32 sub_800CDB80();
@@ -1149,71 +1149,7 @@ sint32 sf_LOSVerifyHits(sint32 a1)
     return result;
 }
 
-// FUNCTION_MARKER 0x80018A70u 0x80018a70
-/* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_80018A70(sint32 a1, uint32 a2, sint32 a3, sint32 a4)
-{
-    _DWORD *native_a2 = SF_DRAFT_PTR(_DWORD, a2);
-    FUNCTION_MARKER(0x80018A70u, "SCUS_942.40");
-    int result;
-    uint8 v7;
-    _DWORD *v8;
-    int v9;
-    _DWORD *v10;
-
-    switch (a3)
-    {
-        case 0:
-            result = (uint8)sub_80018C0C(a1, (sint32)(a2 + 12u), 0, native_a2[1], a4);
-            if (a1 == 1)
-            {
-                native_a2[7] = 0;
-                native_a2[8] = 0;
-                native_a2[9] = 0;
-                native_a2[11] = 0;
-                native_a2[12] = 0;
-                native_a2[13] = 0;
-            }
-            return result;
-        case 1:
-            return (uint8)sub_80018C6C(a1, sf_draft_guest_address(native_a2), a4);
-        case 2:
-            v8 = native_a2 + 39;
-            v9 = native_a2[1];
-            v10 = native_a2 + 47;
-            goto LABEL_10;
-        case 3:
-            v8 = native_a2 + 43;
-            v9 = native_a2[1];
-            v10 = native_a2 + 51;
-            goto LABEL_10;
-        case 4:
-            v8 = native_a2 + 55;
-            v9 = native_a2[1];
-            v10 = native_a2 + 67;
-            goto LABEL_10;
-        case 5:
-            v8 = native_a2 + 59;
-            v9 = native_a2[1];
-            v10 = native_a2 + 71;
-            goto LABEL_10;
-        case 6:
-            v8 = native_a2 + 63;
-            v9 = native_a2[1];
-            v10 = native_a2 + 75;
-        LABEL_10:
-            v7 = sub_80018C0C(a1, (sint32)sf_draft_guest_address(v8), (sint32)sf_draft_guest_address(v10), v9, a4);
-            break;
-        case 7:
-            v7 = sub_80018BCC(a1, native_a2 + 35, 0, native_a2[1]);
-            break;
-        default:
-            v7 = 0;
-            break;
-    }
-    return v7;
-}
-
+/* sf_sub_80018A70 moved to recovered/camera_move.c. */
 // FUNCTION_MARKER 0x8008582Cu 0x8008582c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
 sint32 sub_8008582C(unsigned __int8 a1, uint32 a2, sint32 a3, sint32 a4)

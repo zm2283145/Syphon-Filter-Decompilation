@@ -118,3 +118,35 @@ def test_nor_complements_full_word_union(left, right, expected):
     code = packed(register(0x27, 4, 5, 2), register(8, 31, 0, 0), 0)
     actual, _ = execute(code, 0x80010000, [left, right], bytearray(16), 0x10000000)
     assert actual == expected
+
+
+def test_initial_fifth_argument_uses_o32_caller_stack_word():
+    base, entry = 0x10000000, 0x80010000
+    code = packed(immediate(0x23, 29, 2, 16), register(8, 31, 0, 0), 0)
+    actual, _ = execute(code, entry, [1, 2, 3, 4, 0xffffffff], bytearray(256), base,
+                        stack_pointer=base+192)
+    assert actual == 0xffffffff
+
+
+def test_hook_fifth_argument_observes_store_in_call_delay_slot():
+    base, entry, target = 0x10000000, 0x80010000, 0x80011000
+    code = packed(immediate(9, 29, 29, -32), immediate(0x2b, 29, 31, 28),
+                  immediate(9, 0, 8, 77), (3 << 26) | ((target >> 2) & 0x3ffffff),
+                  immediate(0x2b, 29, 8, 16), immediate(0x23, 29, 31, 28),
+                  immediate(9, 29, 29, 32), register(8, 31, 0, 0), 0)
+    observed, trace = [], []
+    def hook(arguments, memory, memory_base):
+        observed.append(arguments)
+        return arguments[4]
+    actual, _ = execute(code, entry, [11, 22, 33, 44], bytearray(256), base,
+                        stack_pointer=base+192, hooks={target: hook},
+                        hook_arg_counts={target: 5}, call_trace=trace)
+    assert actual == 77 and observed == [(11, 22, 33, 44, 77)]
+    assert trace == [(target, observed[0])]
+
+
+def test_stack_arguments_require_mapped_caller_space():
+    with pytest.raises(ValueError, match='mapped caller stack'):
+        execute(packed(0), 0x80010000, [1]*5, bytearray(16), 0x10000000)
+    with pytest.raises(ValueError, match='outside mapped data'):
+        execute(packed(0), 0x80010000, [1]*5, bytearray(16), 0x10000000, stack_pointer=0x10000000)

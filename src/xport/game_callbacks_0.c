@@ -72,10 +72,10 @@ void sf_CameraSetWatchFrame(uint32 a1, sint32 a2, uint32 a3);
 sint32 sf_CameraSetParent(sint32 a1, sint32 a2);
 sint32 sf_CameraAccessMoveInfo(sint32 a1, sint32 a2, sint32 a3, sint32 a4);
 sint32 sub_800189FC(sint32 a1, sint32 a2, sint32 a3, sint32 a4);
-sint32 sub_80018A70(sint32 a1, uint32 a2, sint32 a3, sint32 a4);
-sint32 sub_80018C0C(sint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 a9);
-sint32 sub_80018C6C(sint32 a1, sint32 a2, sint32 a3);
-sint32 sub_80018D68(uint32 a1, uint32 a2, uint32 a3, sint32 a4);
+sint32 sf_sub_80018A70(sint32 command, uint32 channel, sint32 operation, uint32 scratch);
+sint32 sf_sub_80018C0C(sint32 command, uint32 value, uint32 auxiliary, uint32 word, uint32 scratch);
+sint32 sf_sub_80018C6C(sint32 a1, sint32 a2, sint32 a3);
+sint32 sf_sub_80018D68(uint32 a1, uint32 a2, uint32 a3, sint32 a4);
 sint32 sub_80018E78(sint32 a1, uint32 output);
 sint32 sub_80018F3C(sint32 a1, uint32 output);
 sint32 sub_80018FB8(uint32 a1, sint32 a2);
@@ -481,19 +481,19 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80018A70u:
         if (argc < 4u) sf_callback_arity_error(target, 4u, argc);
-        *result = (uint32)sub_80018A70((sint32)args[0], (uint32)args[1], (sint32)args[2], (sint32)args[3]);
+        *result = (uint32)sf_sub_80018A70((sint32)args[0], (uint32)args[1], (sint32)args[2], (sint32)args[3]);
         return 1;
     case 0x80018C0Cu:
         if (argc < 5u) sf_callback_arity_error(target, 5u, argc);
-        *result = (uint32)sub_80018C0C((sint32)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3], (sint32)args[4]);
+        *result = (uint32)sf_sub_80018C0C((sint32)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3], (sint32)args[4]);
         return 1;
     case 0x80018C6Cu:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        *result = (uint32)sub_80018C6C((sint32)args[0], (sint32)args[1], (sint32)args[2]);
+        *result = (uint32)sf_sub_80018C6C((sint32)args[0], (sint32)args[1], (sint32)args[2]);
         return 1;
     case 0x80018D68u:
         if (argc < 4u) sf_callback_arity_error(target, 4u, argc);
-        *result = (uint32)sub_80018D68((uint32)args[0], (uint32)args[1], (uint32)args[2], (sint32)args[3]);
+        *result = (uint32)sf_sub_80018D68((uint32)args[0], (uint32)args[1], (uint32)args[2], (sint32)args[3]);
         return 1;
     case 0x80018E78u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);

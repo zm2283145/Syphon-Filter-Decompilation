@@ -75,4 +75,14 @@ SF_TEST_EXPORT uint32 sf_test_joystick_state_offset(void);
 SF_TEST_EXPORT void sf_test_configure_mode_dependencies(uint32 mutation_flags, uint32 camera, sint32 mode, uint32 apply_result, uint32 finish_result);
 SF_TEST_EXPORT uint32 sf_test_mode_event_count(void);
 SF_TEST_EXPORT uint32 sf_test_mode_event_field(uint32 index, uint32 field);
+SF_TEST_EXPORT sint32 sf_CameraAccessMoveInfo(sint32 camera, sint32 command, sint32 index, sint32 operation);
+SF_TEST_EXPORT sint32 sf_sub_80018A70(sint32 command, uint32 channel, sint32 operation, uint32 scratch);
+SF_TEST_EXPORT sint32 sf_sub_80018BCC(sint32 command, uint32 value, uint32 auxiliary, uint32 word, uint32 scratch);
+SF_TEST_EXPORT sint32 sf_sub_80018C0C(sint32 command, uint32 value, uint32 auxiliary, uint32 word, uint32 scratch);
+sint32 sf_sub_80018C6C(sint32 command, sint32 channel, sint32 scratch);
+sint32 sf_sub_80018CFC(uint32 value, sint32 auxiliary, uint32 word, uint32 scratch);
+sint32 sf_sub_80018D68(uint32 value, uint32 auxiliary, uint32 word, sint32 scratch);
+SF_TEST_EXPORT void sf_test_configure_move_callees(uint32 read_result, uint32 write_result, uint32 other_result, uint32 mutation_seed, uint32 mutate);
+SF_TEST_EXPORT uint32 sf_test_move_event_count(void);
+SF_TEST_EXPORT uint32 sf_test_move_event_arg(uint32 index, uint32 field);
 #endif

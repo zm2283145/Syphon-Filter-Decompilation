@@ -803,7 +803,7 @@ void sf_CameraSetLeadFrame(uint32 a1, sint32 a2, uint32 a3)
     return;
 }
 
-sint32 sub_80018C6C(sint32 a1, sint32 a2, sint32 a3)
+sint32 sf_sub_80018C6C(sint32 a1, sint32 a2, sint32 a3)
 {
     FUNCTION_MARKER(0x80018C6Cu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -831,7 +831,7 @@ sint32 sub_80018C6C(sint32 a1, sint32 a2, sint32 a3)
     }
     else
     {
-        LOBYTE(result) = sub_80018CFC(a2 + 60, 0, *SF_DRAFT_PTR(_DWORD, (a2 + 4)), a3);
+        LOBYTE(result) = sf_sub_80018CFC(a2 + 60, 0, *SF_DRAFT_PTR(_DWORD, (a2 + 4)), a3);
     }
     return (uint8)result;
 }
@@ -1548,14 +1548,7 @@ sint32 sf_EGSMathFIX_VectorGetXZComponent(uint32 a1, uint32 a2)
     return 0;
 }
 
-sint32 sf_CameraAccessMoveInfo(sint32 a1, sint32 a2, sint32 a3, sint32 a4)
-{
-    FUNCTION_MARKER(0x80018994u, "SCUS_942.40");
-    uint32 channel = (uint32)a1 + 324u * (uint32)a3 + 432u;
-    if (!channel || r_u8(channel) != 1u)
-        return 0;
-    return (uint8)sub_80018A70(a2, channel, a4, (sint32)((uint32)a1 + 3348u));
-}
+
 
 uint32 sub_80094820(uint32 a1)
 {

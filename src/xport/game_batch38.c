@@ -30,24 +30,7 @@ sint32 sub_80096A30(sint32 a1)
     return result;
 }
 
-sint32 sub_80018C0C(sint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 a5, sint32 a6, sint32 a7, sint32 a8, sint32 a9)
-{
-    FUNCTION_MARKER(0x80018C0Cu, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    int result;
-    if (a1)
-    {
-        if (a1 == 1)
-            LOBYTE(result) = sub_80018D68(a2, a3, a4, a9);
-        else
-            LOBYTE(result) = 0;
-    }
-    else
-    {
-        LOBYTE(result) = sub_80018CFC(a2, a3, a4, a9);
-    }
-    return (uint8)result;
-}
+
 
 sint32 sub_8006590C(sint32 a1)
 {

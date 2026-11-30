@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 from bytematch import source_digest
 from elf32 import function_bytes, read_elf, write_text_elf
 from inventory_functions import imported_entries
-from matching import check_report, coverage, function_spans, linker_script
+from matching import check_report, coverage, function_spans, linker_script, rodata_status, sha
 
 
 def test_linked_elf_preserves_non_16_byte_aligned_function_start(tmp_path):
@@ -160,3 +160,41 @@ def test_build_tool_edits_invalidate_report_but_python_cache_does_not(tmp_path):
     assert source_digest(tmp_path) == before
     script.write_text('flags = ["-O0"]\n')
     assert source_digest(tmp_path) != before
+
+
+def test_generated_rodata_needs_its_own_verified_slot():
+    data = b'authored-table!!\0'
+    spec = dict(address='0x80008000', size=len(data), target_sha256=sha(data))
+    section = dict(name='.rodata', address=0x80008000, size=len(data), data=data, flags=2)
+    with pytest.raises(ValueError, match='explicit original slot'):
+        rodata_status({}, [section])
+    assert rodata_status(dict(rodata=spec), [section])['exact']
+    for changed in [dict(section, address=0x80008004), dict(section, size=len(data)+4),
+                    dict(section, data=b'x' + data[1:])]:
+        assert not rodata_status(dict(rodata=spec), [changed])['exact']
+    assert not rodata_status(dict(rodata=spec), [])['exact']
+    with pytest.raises(ValueError, match='Unsupported allocated read-only'):
+        rodata_status({}, [dict(section, name='.other_constants')])
+
+
+def test_readonly_linker_slot_cannot_replace_scoped_code():
+    config = dict(text_start='0x80010000', text_end_exclusive='0x80020000',
+                  functions=[dict(name='Switch', address='0x80010100',
+                                  rodata=dict(address='0x80008000', size=16, target_sha256='a'*64))])
+    script = linker_script(config, 0x80010100)
+    assert '.rodata 0x80008000' in script and '*(.rodata.*)' in script
+    config['functions'][0]['rodata']['address'] = '0x80010000'
+    with pytest.raises(ValueError, match='overlaps scoped code'):
+        linker_script(config, 0x80010100)
+
+
+def test_matching_text_without_matching_generated_table_is_rejected():
+    directory = ROOT / 'config/progress/SCUS_942.40_MAIN'
+    report = json.loads((directory / 'report.json').read_text())
+    ledger = json.loads((directory / 'build.json').read_text())
+    config = json.loads((ROOT / 'config/ps1_matching.json').read_text())
+    # Add a required table to a genuinely matching slot without supplying
+    # a verified compiler-produced table in the ledger. Text cannot promote it.
+    config['functions'][0]['rodata'] = dict(address='0x80008000', size=16, target_sha256='a'*64)
+    with pytest.raises(ValueError, match='compiler-generated read-only data'):
+        check_report(report, config, ledger)

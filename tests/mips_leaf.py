@@ -8,18 +8,21 @@ import struct
 
 def execute(code, entry, arguments, memory, memory_base, max_steps=256,
             code_regions=None, hooks=None, stack_pointer=0, call_trace=None, registers_out=None,
-            data_regions=None, global_pointer=0):
+            data_regions=None, global_pointer=0, hook_arg_counts=None):
     """Execute original instructions; hooks model explicitly unverified callees.
 
     Loaded callees execute their real bytes. A hook represents a whole ABI call,
     clobbers caller-saved registers and returns via ra. Loads in a hooked call's
     delay slot are rejected rather than approximated. Scratch stack memory is
     supplied by the caller and remains visible in the returned memory.
-    Disjoint data regions supply authored global state; gp is initialized from
-    the executable's recorded context. These buffers remain mutable in place.
+    Disjoint data regions supply authored state or locally loaded original jump
+    tables; gp is initialized from the executable's recorded context. Mutable
+    buffers remain mutable in place; original tables can be immutable bytes.
+    Extra O32 arguments occupy caller stack words beginning at sp+0x10.
+    hook_arg_counts declares callees whose hooks inspect those argument words.
     """
-    if len(arguments) > 4:
-        raise NotImplementedError('MIPS test argument setup supports up to four register arguments')
+    if len(arguments) > 16 or len(arguments) > 4 and not stack_pointer:
+        raise ValueError('Stack arguments require mapped caller stack space; at most 16 arguments supported')
     buffers = sorted([(memory_base, memory), *(data_regions or {}).items()])
     previous_end = -1
     for address, data in buffers:
@@ -40,7 +43,7 @@ def execute(code, entry, arguments, memory, memory_base, max_steps=256,
     if any(any(start <= target < start + len(data) for start, data in ranges) for target in hooks):
         raise ValueError('Hooks must not replace loaded original code')
     registers = [0] * 32
-    registers[4:4 + len(arguments)] = [value & 0xffffffff for value in arguments]
+    registers[4:4 + min(len(arguments), 4)] = [value & 0xffffffff for value in arguments[:4]]
     registers[28] = global_pointer & 0xffffffff
     registers[29] = stack_pointer
     sentinel = 0x7fff0000
@@ -61,6 +64,16 @@ def execute(code, entry, arguments, memory, memory_base, max_steps=256,
         data, offset = storage(address, width)
         data[offset:offset + width] = (value & ((1 << (width * 8)) - 1)).to_bytes(width, 'little')
 
+    for i, value in enumerate(arguments[4:]):
+        write(stack_pointer + 0x10 + i*4, value, 4)
+    hook_arg_counts = hook_arg_counts or {}
+    if any(target not in hooks or not isinstance(count, int) or not 4 <= count <= 16 for target, count in hook_arg_counts.items()):
+        raise ValueError('Hook stack-argument counts must identify hooked callees and range from 4 to 16')
+
+    def call_arguments(target):
+        count = hook_arg_counts.get(target, 4)
+        return tuple(registers[4:8]) + tuple(read(registers[29] + 0x10 + i*4, 4) for i in range(count-4))
+
     for step in range(max_steps):
         if pc == sentinel:
             if registers_out is not None:
@@ -68,12 +81,12 @@ def execute(code, entry, arguments, memory, memory_base, max_steps=256,
             return registers[2], memory
         if pending_call == pc:
             if call_trace is not None:
-                call_trace.append((pc, tuple(registers[4:8])))
+                call_trace.append((pc, call_arguments(pc)))
             pending_call = None
         if pc in hooks:
             if pending_load or pending_branch is not None:
                 raise ValueError('A callee hook cannot model a pending load or branch')
-            result = hooks[pc](tuple(registers[4:8]), memory, memory_base)
+            result = hooks[pc](call_arguments(pc), memory, memory_base)
             # O32 call-clobbered registers. Callee-saved state and ra survive.
             for register in [2, 3, *range(4, 16), 24, 25]:
                 registers[register] = (0xa5a50000 + register) & 0xffffffff

@@ -70,7 +70,7 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False, stub_
             sources.append(str(path.relative_to(ROOT)))
     if sorted(removed) != sorted(stubbed):
         raise ValueError('Contract build must replace exactly the selected recovered bodies')
-    sources += [str(bridge), 'tools/host_compat/calls.c']
+    sources += [str(bridge), 'tools/host_compat/calls.c', 'tools/host_compat/camera_move_calls.c']
     defines = (['SF_CALLER_CONTRACT_TEST'] if stub_activation else []) + (['SF_DEFAULT_MODE_CONTRACT_TEST'] if stub_default_mode else []) + (['SF_PROTOTYPE_19981111'] if prototype else []) + (['SF_FINISH_MODE_CONTRACT_TEST'] if stub_finish_mode else [])
     if os.name == 'nt':
         sources.append('tools/host_compat/memory.c')

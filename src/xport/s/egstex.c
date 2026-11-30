@@ -7,7 +7,7 @@
 #include "game_draft.h"
 /* TODO Resolve exact missing SDK declarations and adapters */
 
-extern uint32 sub_80018BCC();
+sint32 sf_sub_80018BCC(sint32 command, uint32 value, uint32 auxiliary, uint32 word, uint32 scratch);
 
 extern uint32 sub_800CCABC();
 extern uint32 sub_800CDB80();

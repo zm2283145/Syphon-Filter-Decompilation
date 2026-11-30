@@ -337,13 +337,9 @@ uint32 sub_80017FF0(void)
     abort();
 }
 
-uint32 sub_80018BCC(void)
-{
-    fprintf(stderr, "Untranslated native boundary sub_80018BCC (SCUS_942.40)\n");
-    abort();
-}
 
-sint32 sub_80018CFC(uint32 a1, sint32 a2, uint32 a3, uint32 a4)
+
+sint32 sf_sub_80018CFC(uint32 a1, sint32 a2, uint32 a3, uint32 a4)
 {
     fprintf(stderr, "Untranslated native boundary sub_80018CFC (SCUS_942.40)\n");
     abort();

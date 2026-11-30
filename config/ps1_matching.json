@@ -266,6 +266,39 @@
       "address": "0x8001C9A0",
       "size": 16,
       "target_sha256": "0923bd1d13d1df60d58335b4ded5ef3571ba917048eec7c4b9f35ec74ce26c9a"
+    },
+    {
+      "name": "CameraAccessMoveInfo",
+      "address": "0x80018994",
+      "size": 104,
+      "target_sha256": "18b31fd0be23a07a9a01019862e2e6adb5a06b3ce46563cb9e063c4fc722f47b",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "sub_80018A70",
+      "address": "0x80018A70",
+      "size": 348,
+      "target_sha256": "c89d155720fd322687ad0c48eb770e91412edd91b0689a76803751c0f75dd4f9",
+      "compiler": "gcc-2.7.2-psx",
+      "rodata": {
+        "address": "0x80010178",
+        "size": 32,
+        "target_sha256": "a7de066d3ca2597783269a9b6c53d3b1d8b87080d1d717d4a25996d79292872a",
+        "prototype_address": "0x8001019C",
+        "prototype_target_sha256": "a7733b94f04fa050f82f386f091dbe50c900f4af901a1d15f4927aace90a9af3"
+      }
+    },
+    {
+      "name": "sub_80018BCC",
+      "address": "0x80018BCC",
+      "size": 64,
+      "target_sha256": "2a37525fbae6c859c76985e258585db075ac72620c3dfee62531608dc4d08f44"
+    },
+    {
+      "name": "sub_80018C0C",
+      "address": "0x80018C0C",
+      "size": 96,
+      "target_sha256": "80f56bbfc50c05395932e83d805bbfbf8d2f141ed23aab5e752326f14e3e0ca1"
     }
   ],
   "external_functions": [
@@ -278,6 +311,30 @@
       "status": "unverified dependency",
       "original_name": null,
       "size_evidence": "provisional retail next-entry span; implementation not verified"
+    },
+    {
+      "name": "sub_80018C6C",
+      "address": "0x80018C6C",
+      "prototype": "0x800188AC",
+      "size": 144,
+      "original_name": null,
+      "status": "unverified movement callee"
+    },
+    {
+      "name": "sub_80018CFC",
+      "address": "0x80018CFC",
+      "prototype": "0x8001893C",
+      "size": 108,
+      "original_name": null,
+      "status": "unverified movement callee"
+    },
+    {
+      "name": "sub_80018D68",
+      "address": "0x80018D68",
+      "prototype": "0x800189A8",
+      "size": 272,
+      "original_name": null,
+      "status": "unverified movement callee"
     }
   ],
   "global_pointer": "0x80115C68",

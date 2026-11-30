@@ -120,7 +120,40 @@ def linker_script(config, address):
         if gp % 4 or not 0x80000000 <= gp < 0x80200000:
             raise ValueError('Invalid original global pointer')
         assignments += f'\n_gp = 0x{gp:08X};'
-    return assignments + f'\nSECTIONS {{ .text 0x{address:08X} : SUBALIGN(4) {{ *(.text) }} /DISCARD/ : {{ *(.reginfo) *(.MIPS.abiflags) *(.pdr) *(.comment) *(.gnu.attributes) }} }}\n'
+    function = next((fn for fn in config['functions'] if int(fn['address'], 16) == address), {})
+    rodata = function.get('rodata')
+    section = ''
+    if rodata:
+        target, size = int(rodata['address'], 16), rodata['size']
+        if target % 4 or size <= 0 or size % 4 or not 0x80000000 <= target < target + size <= 0x80200000:
+            raise ValueError('Invalid original read-only data slot')
+        if target < end and start < target + size:
+            raise ValueError('Original read-only data slot overlaps scoped code')
+        if not re.fullmatch(r'[0-9a-f]{64}', rodata['target_sha256']):
+            raise ValueError('Read-only data slot needs an original fingerprint')
+        section = f'.rodata 0x{target:08X} : SUBALIGN(4) {{ *(.rodata) *(.rodata.*) *(.rdata) *(.rdata.*) }} '
+    return assignments + f'\nSECTIONS {{ {section}.text 0x{address:08X} : SUBALIGN(4) {{ *(.text) }} /DISCARD/ : {{ *(.reginfo) *(.MIPS.abiflags) *(.pdr) *(.comment) *(.gnu.attributes) }} }}\n'
+
+
+def rodata_status(function, sections):
+    """Check compiler-generated constants/tables, never supplied original bytes."""
+    actual = [s for s in sections if s['name'].startswith(('.rodata', '.rdata')) and s['size']]
+    if any(s['size'] and s.get('flags', 0) & 2 and not s['flags'] & 5 and s not in actual for s in sections):
+        raise ValueError('Unsupported allocated read-only section in matching function')
+    expected = function.get('rodata')
+    if not expected:
+        if actual:
+            raise ValueError('Generated read-only data requires an explicit original slot and fingerprint')
+        return None
+    if len(actual) > 1:
+        raise ValueError('Generated read-only data must occupy one declared output section')
+    section = actual[0] if actual else dict(address=0, size=0, data=b'')
+    fingerprint = sha(section['data'])
+    exact = (section['address'] == int(expected['address'], 16) and section['size'] == expected['size'] == len(section['data'])
+             and fingerprint == expected['target_sha256'])
+    return dict(address=expected['address'], target_size=expected['size'],
+                compiled_address=f'0x{section["address"]:08X}', compiled_size=section['size'],
+                compiled_sha256=fingerprint, exact=exact)
 
 
 def compile_slots(config):
@@ -149,7 +182,8 @@ def compile_slots(config):
         # SUBALIGN is essential: original function starts need only 4-byte alignment.
         script.write_text(linker_script(config, address))
         subprocess.run(['mipsel-linux-gnu-ld', '-T', relative(script), '-e', name, '-o', relative(elf), relative(obj)], cwd=ROOT, check=True)
-        symbols = [s for s in read_elf(elf)['symbols'] if s['name'] == name and s['type'] == 2]
+        linked = read_elf(elf)
+        symbols = [s for s in linked['symbols'] if s['name'] == name and s['type'] == 2]
         if len(symbols) != 1 or symbols[0]['value'] != address:
             raise ValueError(f'{name}: linker moved the function from its original address')
         code = function_bytes(elf, name)
@@ -157,7 +191,13 @@ def compile_slots(config):
             raise ValueError(f'{name}: empty compiled function')
         compiled_sha = sha(code)
         exact = len(code) == fn['size'] and compiled_sha == fn['target_sha256']
-        rows.append(dict(name=name, source_path=source_path, compiler=compiler, assembler_flags=assembler_flags, address=fn['address'], target_size=fn['size'], compiled_size=len(code), compiled_sha256=compiled_sha, exact=exact))
+        rodata = rodata_status(fn, linked['sections'])
+        if exact and rodata and not rodata['exact']:
+            raise ValueError(f'{name}: code matches but compiler-generated read-only data differs')
+        row = dict(name=name, source_path=source_path, compiler=compiler, assembler_flags=assembler_flags, address=fn['address'], target_size=fn['size'], compiled_size=len(code), compiled_sha256=compiled_sha, exact=exact)
+        if rodata:
+            row['rodata'] = rodata
+        rows.append(row)
         # Objdiff sees the full function symbol, without alignment padding.
         write_text_elf(directory / 'base.elf', code, address, name)
         print(f'{name}: {len(code)} bytes, {"EXACT" if exact else "nonmatching"}', flush=True)
@@ -168,6 +208,15 @@ def compile_slots(config):
 
 def check_report(report, config, ledger):
     validate_report(report)
+    functions = {f['name']: f for f in config['functions']}
+    for row in ledger['functions']:
+        spec = functions[row['name']].get('rodata')
+        if spec and row['exact']:
+            data = row.get('rodata', {})
+            if (not data.get('exact') or data.get('compiled_size') != spec['size']
+                    or data.get('compiled_sha256') != spec['target_sha256']
+                    or int(data.get('compiled_address', '0'), 16) != int(spec['address'], 16)):
+                raise ValueError('Matching code lacks verified compiler-generated read-only data')
     expected = sum(f['target_size'] for f in ledger['functions'] if f['exact'])
     if int(report['measures']['total_code']) != config['text_size']:
         raise ValueError('Objdiff omitted scoped code from the denominator')
@@ -203,6 +252,10 @@ def generate(config, ledger, objdiff, executable):
         return image[offset:offset+size]
     if sha(extract(int(config['text_start'], 16), config['text_size'])) != config['text_sha256']:
         raise ValueError('Main code hash mismatch')
+    for fn in config['functions']:
+        if spec := fn.get('rodata'):
+            if sha(extract(int(spec['address'], 16), spec['size'])) != spec['target_sha256']:
+                raise ValueError(f'Original read-only data fingerprint mismatch: {fn["name"]}')
     units, rows = [], {f['name']: f for f in ledger['functions']}
     spans = function_spans(config)
     for slot in coverage(config):
