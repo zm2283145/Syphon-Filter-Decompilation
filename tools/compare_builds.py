@@ -100,6 +100,58 @@ def read_json(path):
     return json.loads(path.read_text())
 
 
+def corroborate_short_spans(rows, source_refs, target_refs, target_load):
+    """Resolve short shapes only with a unique, consistent known callee edge.
+
+    Already claimed targets and incomplete/truncated candidate lists are never
+    reused. Competing new identities for one target are all left unresolved.
+    """
+    promoted = 0
+    for _ in range(3):
+        mappings = {int(r['prototype_address'], 16): int(r['retail_address'], 16)
+                    for r in rows if r['retail_address'] and 'review' not in r['status']}
+        claimed = set(mappings.values())
+        proposals = collections.defaultdict(list)
+        for row in rows:
+            if row['status'] != 'short_or_ambiguous':
+                continue
+            candidates = [int(a, 16) for a in row['candidate_addresses'].split(';') if a]
+            if len(candidates) != row['normalized_hit_count']:
+                continue
+            viable = []
+            for candidate in candidates:
+                if candidate in claimed:
+                    continue
+                good, bad = 0, 0
+                offset = candidate - target_load
+                for delta in range(0, row['span_bytes'], 4):
+                    sr = source_refs.get((row['source_offset'] + delta) // 4)
+                    tr = target_refs.get((offset + delta) // 4)
+                    if sr and tr and sr[0] == tr[0] == 'jump' and sr[1] in mappings:
+                        if mappings[sr[1]] == tr[1]:
+                            good += 1
+                        else:
+                            bad += 1
+                if good >= 1 and not bad:
+                    viable.append((candidate, offset))
+            if len(viable) == 1:
+                candidate, offset = viable[0]
+                proposals[candidate].append((row, offset))
+        changed = 0
+        for candidate, choices in proposals.items():
+            if len(choices) != 1:
+                continue
+            row, offset = choices[0]
+            row['status'] = 'short_span_callee_corroborated_candidate'
+            row['retail_address'] = f'0x{candidate:08X}'
+            row['target_offset'] = offset
+            changed += 1
+        promoted += changed
+        if not changed:
+            break
+    return promoted
+
+
 def compare_inventories(a, b):
     left = {r['path']: r for r in read_json(a / 'inventory.json') if not r['is_directory'] and r.get('sha256')}
     right = {r['path']: r for r in read_json(b / 'inventory.json') if not r['is_directory'] and r.get('sha256')}
@@ -246,6 +298,7 @@ def main():
             row['status'] = 'target_collision_review'
             row['retail_address'] = ''
             row['target_offset'] = None
+    corroborate_short_spans(rows, source_refs, target_refs, target['load'])
     # Recompute edges and data votes after rejecting target-name collisions.
     mappings = {int(r['prototype_address'], 16): int(r['retail_address'], 16) for r in rows if r['retail_address'] and 'conflict' not in r['status']}
     reference_votes = collections.defaultdict(lambda: collections.defaultdict(set))

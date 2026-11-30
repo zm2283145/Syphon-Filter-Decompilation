@@ -29,8 +29,14 @@ void sf_callback_image_error(uint32 target, const char *image)
 uint32 sf_draft_call(uint32 target, uint32 argc, const uint32 *args)
 {
     uint32 result;
+    sint32 recovered;
     if (argc && !args)
         abort();
+    recovered = sf_recovered_callbacks(target, argc, args, &result);
+    if (recovered > 0)
+        return result;
+    if (recovered < 0)
+        sf_callback_arity_error(target, (uint32)(-recovered), argc);
     if (sf_callbacks_page_0(target, argc, args, &result))
         return result;
     if (sf_callbacks_page_1(target, argc, args, &result))

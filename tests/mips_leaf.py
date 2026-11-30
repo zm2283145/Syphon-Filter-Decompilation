@@ -46,6 +46,8 @@ def execute(code, entry, arguments, memory, memory_base, max_steps=256):
                 writes[rd] = registers[rs] + registers[rt]
             elif fn == 0x25:
                 writes[rd] = registers[rs] | registers[rt]
+            elif fn == 0x24:
+                writes[rd] = registers[rs] & registers[rt]
             else:
                 raise NotImplementedError(f'R instruction {instruction:08X}')
         elif op == 2:
@@ -56,6 +58,12 @@ def execute(code, entry, arguments, memory, memory_base, max_steps=256):
                 branch = pc + 4 + signed * 4
         elif op == 9:
             writes[rt] = registers[rs] + signed
+        elif op == 12:
+            writes[rt] = registers[rs] & immediate
+        elif op == 13:
+            writes[rt] = registers[rs] | immediate
+        elif op == 15:
+            writes[rt] = immediate << 16
         elif op == 0x23:
             load = (rt, read((registers[rs] + signed) & 0xffffffff, 4))
         elif op in (0x28, 0x29, 0x2b):

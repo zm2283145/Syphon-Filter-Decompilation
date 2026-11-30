@@ -8,7 +8,7 @@ uint32 sub_8006D3C8();
 /* TODO Resolve external dependency signatures */
 uint32 sub_800224AC();
 uint32 sub_80070F74(uint32 entity);
-uint32 sf_EGSAnimGetBox(uint32 object, uint32 output);
+uint32 sf_EGSAnimGetBox(uint32 object, uint32 reserved, uint32 output);
 uint32 sf_EGSGeometry_GetBoxPoints();
 
 sint32 sub_800769CC(sint32 a1, uint32 a2, uint32 a3)
@@ -1442,7 +1442,7 @@ sint32 sub_80048D58(sint32 a1)
     matrix.words[5] = r_u32(source + 20u);
     matrix.words[6] = 0u - r_u32(source + 24u);
     matrix.words[7] = r_u32(source + 28u);
-    sf_EGSAnimGetBox(r_u32(object + 8u), sf_draft_guest_address(bounds));
+    sf_EGSAnimGetBox(r_u32(object + 8u), 0u, sf_draft_guest_address(bounds));
     maximum_y = (sint32)(0u - (uint32)bounds[5]);
     minimum_y = (sint32)(0u - (uint32)bounds[1]);
     bounds[1] = maximum_y;

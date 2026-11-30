@@ -583,7 +583,7 @@ uint32 sub_8007ED18(uint32 object, uint32 input, uint32 output)
     if (equal && (uint16)matrix[4] != (uint16)sf_character_event_read(input + 16u, 2))
         equal = 0u;
     if (equal)
-        sub_800DC07C((sint32)object, output);
+        sf_EGSFrameSetRotationMatrixParent((sint32)object, output);
     else
     {
         for (index = 0u; index < 8u; ++index)
@@ -606,7 +606,7 @@ uint32 sub_8007ED18(uint32 object, uint32 input, uint32 output)
         translation[1] = destination[1];
     if (translation[2] == prior[2])
         translation[2] = destination[2];
-    sub_800DC99C(object, sf_draft_guest_address(translation));
+    sf_EGSFrameSetPositionParent(object, sf_draft_guest_address(translation));
 write_translation:
     sf_character_event_write(output + 20u, translation[0], 4);
     sf_character_event_write(output + 24u, translation[1], 4);

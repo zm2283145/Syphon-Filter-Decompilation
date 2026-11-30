@@ -4,7 +4,7 @@ __declspec(noreturn) void sf_draft_unbound_stack_field(uint32 function, uint32 o
 #include "game_draft.h"
 /* TODO Resolve exact missing SDK declarations and adapters */
 
-extern uint32 sf_EGSAnimGetBox(uint32 object, uint32 output);
+extern uint32 sf_EGSAnimGetBox(uint32 object, uint32 reserved, uint32 output);
 extern uint32 sf_EGSGeometry_GetBoxPoints();
 extern uint32 sf_VSyncCallback();
 
@@ -12,8 +12,8 @@ extern uint32 sf_GsInitCoordinate2(uint32 parent, uint32 output);
 
 extern uint32 sf_CdControlF();
 extern uint32 sub_800F2C24();
-extern uint32 sub_800F58E8();
-extern uint32 sub_800F5B18();
+extern uint32 sf_SsSepPause();
+extern uint32 sf_SsSepReplay();
 
 /* TODO Integrate guest pointer and missing SDK adapters before use */
 
@@ -345,7 +345,7 @@ sint32 sub_800498B4(void)
                 matrix.words[5] = r_u32(transform + 20u);
                 matrix.words[6] = 0u - r_u32(transform + 24u);
                 matrix.words[7] = r_u32(transform + 28u);
-                sf_EGSAnimGetBox(r_u32(node + 8u), sf_draft_guest_address(bounds));
+                sf_EGSAnimGetBox(r_u32(node + 8u), 0u, sf_draft_guest_address(bounds));
                 maximum_y = (sint32)(0u - (uint32)bounds[5]);
                 minimum_y = (sint32)(0u - (uint32)bounds[1]);
                 bounds[1] = maximum_y;
@@ -511,7 +511,7 @@ uint32 sub_800C6298(sint32 event)
             if (!result)
             {
                 w_u32(SF_DRAFT_GP + 1996u, 1u);
-                sub_800ED99C(0x80122388u, 16u);
+                sf_CdGetSector(0x80122388u, 16u);
                 /* The original returns a signed table value, never a native pointer */
                 result = (uint32)(sint32)r_s16(0x80122388u + (r_u32(SF_DRAFT_GP + 3096u) << 1));
                 w_u32(SF_DRAFT_GP + 3092u, result);
@@ -987,7 +987,7 @@ void sub_800C0A78(sint32 a1)
                             SF_DRAFT_PTR(uint8, 0x80130D08u)[v8] = v5;
                             v9 = *SF_DRAFT_PTR(__int16, (v7 + 1892));
                             ++*SF_DRAFT_PTR(_DWORD, (v7 + 1900));
-                            sub_800F58E8(*SF_DRAFT_PTR(uint8, (24 * v9 + *SF_DRAFT_PTR(_DWORD, (v7 + 1884)) + 3)), (__int16)v5);
+                            sf_SsSepPause(*SF_DRAFT_PTR(uint8, (24 * v9 + *SF_DRAFT_PTR(_DWORD, (v7 + 1884)) + 3)), (__int16)v5);
                         }
                         ++v5;
                     } while (v5 < *SF_DRAFT_PTR(__int16, (*v6 + 6)));
@@ -1006,7 +1006,7 @@ void sub_800C0A78(sint32 a1)
                         do
                         {
                             v13 = (uint8)SF_DRAFT_PTR(uint8, 0x80130D08u)[v12++];
-                            sub_800F5B18(*SF_DRAFT_PTR(uint8, (24 * *SF_DRAFT_PTR(__int16, (v11 + 1892)) + *SF_DRAFT_PTR(_DWORD, (v11 + 1884)) + 3)), v13);
+                            sf_SsSepReplay(*SF_DRAFT_PTR(uint8, (24 * *SF_DRAFT_PTR(__int16, (v11 + 1892)) + *SF_DRAFT_PTR(_DWORD, (v11 + 1884)) + 3)), v13);
                         } while (v12 < *SF_DRAFT_PTR(sint32, (v11 + 1900)));
                     }
                     *SF_DRAFT_PTR(_DWORD, (v11 + 1900)) = 0;

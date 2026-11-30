@@ -1576,7 +1576,7 @@ void sf_StUnSetRing(void)
     if (r_u32(0x80114CE0u) == 1u)
     {
         /* TODO Alternate callback services retain their explicit native boundaries */
-        sub_800FF410(0u);
+        sf_DsDataCallback(0u);
         sub_800FF3E8(0);
     }
     else

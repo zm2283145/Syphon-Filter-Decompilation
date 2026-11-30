@@ -281,7 +281,7 @@ uint32 sf_StGetNext(uint32 *payload, uint32 *header)
     return status;
 }
 
-sint32 sub_800ED558(sint32 mode, uint32 result)
+sint32 sf_CdSync(sint32 mode, uint32 result)
 {
     FUNCTION_MARKER(0x800ED558u, "SCUS_942.40");
     /* TODO Canonical CdSync supplies byte zero; original copies eight response bytes */

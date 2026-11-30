@@ -697,7 +697,7 @@ sint32 sf_EGSDisplayTransformWorldPointToScreen(sint32 a1, sint32 a2, uint32 a3)
     FUNCTION_MARKER(0x800CB424u, "SCUS_942.40");
     sf_EGSDeviceGraphicsGetResolution(&screen_x, &screen_y);
     sf_EGSFrameGetMatrix(r_u32((uint32)a2), 0u, (sint32)sf_draft_guest_address(matrix));
-    sub_800E22F0(a1, (sint32)sf_draft_guest_address(matrix), a3);
+    sf_EGSGeometry_ReverseTransformPoint(a1, (sint32)sf_draft_guest_address(matrix), a3);
     if ((sint16)screen_x == 0)
         return 7;
     divisor = output[2];

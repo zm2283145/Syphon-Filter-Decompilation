@@ -1412,7 +1412,7 @@ uint32 sf_EGSCollideGetUntransformedBox(uint32 object, uint32 output)
 {
     uint32 result, maximum_y, minimum_y;
     FUNCTION_MARKER(0x800DE824u, "SCUS_942.40");
-    result = sf_EGSAnimGetBox(object, output);
+    result = sf_EGSAnimGetBox(object, 0u, output);
     if (!result)
     {
         maximum_y = sf_character_event_read(output + 20u, 4u);
@@ -1449,7 +1449,7 @@ sint32 sub_80052448(sint32 value)
     return 0x7FFFFFFF;
 }
 
-sint32 sub_800DC07C(sint32 object, uint32 vector)
+sint32 sf_EGSFrameSetRotationMatrixParent(sint32 object, uint32 vector)
 {
     uint32 parent, transform = 0u;
     FUNCTION_MARKER(0x800DC07Cu, "SCUS_942.40");
@@ -1459,7 +1459,7 @@ sint32 sub_800DC07C(sint32 object, uint32 vector)
     return sf_EGSFrameSetRotationMatrix(object, transform, vector);
 }
 
-sint32 sub_800DC99C(uint32 object, uint32 vector)
+sint32 sf_EGSFrameSetPositionParent(uint32 object, uint32 vector)
 {
     uint32 parent, transform = 0u;
     FUNCTION_MARKER(0x800DC99Cu, "SCUS_942.40");
@@ -1766,26 +1766,4 @@ sint32 sub_80027DCC(void)
     return sub_8006BC98(0, 2u, 0, 0u);
 }
 
-uint32 sf_EGSAnimGetBox(uint32 object, uint32 output)
-{
-    uint32 source, first, second, third, fourth;
-    FUNCTION_MARKER(0x800D8E60u, "SCUS_942.40");
-    source = r_u32(object + 16u);
-    first = r_u32(source);
-    second = r_u32(source + 4u);
-    third = r_u32(source + 8u);
-    fourth = r_u32(source + 12u);
-    sf_character_event_write(output, first, 4u);
-    sf_character_event_write(output + 4u, second, 4u);
-    sf_character_event_write(output + 8u, third, 4u);
-    sf_character_event_write(output + 12u, fourth, 4u);
-    first = r_u32(source + 16u);
-    second = r_u32(source + 20u);
-    third = r_u32(source + 24u);
-    fourth = r_u32(source + 28u);
-    sf_character_event_write(output + 16u, first, 4u);
-    sf_character_event_write(output + 20u, second, 4u);
-    sf_character_event_write(output + 24u, third, 4u);
-    sf_character_event_write(output + 28u, fourth, 4u);
-    return 0u;
-}
+/* Reconstructed and behavior-tested in the recovered source modules. */

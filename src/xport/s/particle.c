@@ -34,7 +34,7 @@ __declspec(noreturn) void sf_draft_unbound_stack_field(uint32 function, uint32 o
 #include "game_draft.h"
 /* TODO Resolve exact missing SDK declarations and adapters */
 
-extern uint32 sf_EGSAnimGetBox(uint32 object, uint32 output);
+extern uint32 sf_EGSAnimGetBox(uint32 object, uint32 reserved, uint32 output);
 extern uint32 sf_EGSGeometry_GetBoxPoints();
 extern uint32 sf_VSyncCallback();
 
@@ -42,8 +42,8 @@ extern uint32 sf_GsInitCoordinate2(uint32 parent, uint32 output);
 
 extern uint32 sf_CdControlF();
 extern uint32 sub_800F2C24();
-extern uint32 sub_800F58E8();
-extern uint32 sub_800F5B18();
+extern uint32 sf_SsSepPause();
+extern uint32 sf_SsSepReplay();
 
 /* TODO Integrate guest pointer and missing SDK adapters before use */
 

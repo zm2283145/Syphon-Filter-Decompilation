@@ -9,10 +9,10 @@ extern uint32 sub_800E8D4C();
 void sf_GsDefDispBuff(sint16 x0, sint16 y0, sint16 x1, sint16 y1);
 
 uint32 sf_ApplyTransposeMatrixLV(uint32 matrix, uint32 input, uint32 output);
-sint32 sub_800ED558(sint32 mode, uint32 result);
+sint32 sf_CdSync(sint32 mode, uint32 result);
 
 sint32 sf_CdRead2(uint32 mode);
-extern uint32 sub_800F7494();
+extern uint32 sf_SsSeqStop();
 
 /* TODO Integrate guest pointer and missing SDK adapters before use */
 
@@ -353,7 +353,7 @@ sint32 sub_800C2900(sint32 a1, sint16 a2)
                         {
                             v8 = *SF_DRAFT_PTR(char, (v5 + 4));
                             if (v8 == -1)
-                                return sub_800F7494(v7);
+                                return sf_SsSeqStop(v7);
                             else
                                 return sf_SsSepStop(v7, v8);
                         }
@@ -461,7 +461,7 @@ sint32 sub_800DF464(void)
     char v6[8];
 
     v0 = 0;
-    sub_800ED558(1, sf_draft_guest_address(v6));
+    sf_CdSync(1, sf_draft_guest_address(v6));
     result = 2;
     if (v6[0] == 2)
     {
@@ -696,7 +696,7 @@ sint32 sf_EGSGeometry_RotationMatrixToAngleYXZ(uint32 a1, uint32 a2)
     angles[2] = 0;
     /* Spare native word is only self-copied and never observed */
     first_column[3] = 0;
-    sub_800E0A8C(sf_draft_guest_address(first_column), sf_draft_guest_address(angles), sf_draft_guest_address(first_column));
+    sf_EGSGeometry_VectorReverseRotateYXZ(sf_draft_guest_address(first_column), sf_draft_guest_address(angles), sf_draft_guest_address(first_column));
     output[2] = sub_800EC124(first_column[1], first_column[0]);
     return 0;
 }
@@ -744,7 +744,7 @@ sint32 sub_8001C838(sint32 a1, sint8 a2)
 
 // FUNCTION_MARKER 0x800E0A8Cu 0x800e0a8c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_800E0A8C(uint32 a1, sint32 a2, uint32 a3)
+sint32 sf_EGSGeometry_VectorReverseRotateYXZ(uint32 a1, sint32 a2, uint32 a3)
 {
     _DWORD *native_a1 = SF_DRAFT_PTR(_DWORD, a1);
     _DWORD *native_a3 = SF_DRAFT_PTR(_DWORD, a3);

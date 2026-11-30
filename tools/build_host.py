@@ -1,5 +1,6 @@
 """Compile the authored C for differential tests; not a PS1 game build."""
 import os
+import json
 import shutil
 import subprocess
 from pathlib import Path
@@ -7,9 +8,38 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def selected_bridge_source(out):
+    """Compile the actual verified production bodies without unfinished drafts.
+
+    Selection is by function name; bodies are copied verbatim from tracked C.
+    The generated test translation unit stays in ignored local/build/.
+    """
+    from organize_xport import functions
+    manifest = json.loads((ROOT / 'config/recovered_functions.json').read_text())
+    requested = {'sf_' + f['name'] for f in manifest['functions']}
+    requested.add('sf_recovered_callbacks')
+    selected = {}
+    for path in sorted((ROOT / 'src/xport').rglob('*.c')):
+        text = path.read_text()
+        for function in functions(text):
+            name = function['name']
+            if name not in requested:
+                continue
+            if name in selected:
+                raise ValueError(f'Duplicate verified implementation: {name}')
+            selected[name] = text[function['start']:function['end']]
+    if requested != selected.keys():
+        raise ValueError(f'Missing verified implementations: {requested - selected.keys()}')
+    target = out / 'selected_bridge.c'
+    target.write_text('#include "game_draft.h"\n\n' + '\n\n'.join(selected.values()) + '\n', newline='\n')
+    return target
+
+
 def build():
     out = ROOT / 'local/build'
     out.mkdir(parents=True, exist_ok=True)
+    bridge = selected_bridge_source(out)
+    sources = [str(p.relative_to(ROOT)) for p in sorted((ROOT / 'src/recovered').glob('*.c'))] + [str(bridge)]
     if os.name == 'nt':
         vswhere = Path(os.environ.get('ProgramFiles(x86)', r'C:\Program Files (x86)')) / 'Microsoft Visual Studio/Installer/vswhere.exe'
         if not vswhere.exists():
@@ -24,8 +54,8 @@ def build():
         # These leaf routines need no CRT. A tiny authored test-only header
         # set lets verification run even if the Windows SDK is not installed.
         objects = []
-        for source in ['src/recovered/camera.c', 'src/recovered/texture.c', 'src/xport/recovered/camera.c', 'src/xport/recovered/texture.c']:
-            obj = out / (source.replace('/', '_').replace('.c', '.obj'))
+        for index, source in enumerate(sources):
+            obj = out / f'verified_{index}.obj'
             subprocess.run([str(compiler), '/nologo', '/c', '/TC', '/std:c11', '/W4', '/WX', '/O2', '/GS-', '/Zl', '/DSF_HOST_TEST',
                             '/Itools/host_compat', '/Iinclude', source, '/Fo:' + str(obj)], cwd=ROOT, env=env, check=True)
             objects.append(str(obj))
@@ -36,7 +66,7 @@ def build():
     if compiler is None:
         raise RuntimeError('A C compiler is required for host tests')
     target = out / 'libsf_recovered.so'
-    subprocess.run([compiler, '-std=c11', '-Wall', '-Wextra', '-Werror', '-O2', '-fPIC', '-shared', '-Iinclude', '-Itools/host_compat', 'src/recovered/camera.c', 'src/recovered/texture.c', 'src/xport/recovered/camera.c', 'src/xport/recovered/texture.c', '-o', str(target)], cwd=ROOT, check=True)
+    subprocess.run([compiler, '-std=c11', '-Wall', '-Wextra', '-Werror', '-O2', '-fPIC', '-shared', '-Iinclude', '-Itools/host_compat', *sources, '-o', str(target)], cwd=ROOT, check=True)
     return target
 
 

@@ -623,7 +623,7 @@ sint32 sf_EGSAnimHMDLink(uint32 a1, uint32 a2, sint32 a3, sint32 a4)
                     w_u32(chunk + 60u, r_u32(slot));
                     linked = r_u32(slot);
                     slot += 4u;
-                    sub_800DC3D0((sint32)linked, (sint32)sf_draft_guest_address(&matrix));
+                    sf_EGSFrameSetMatrixParent((sint32)linked, (sint32)sf_draft_guest_address(&matrix));
                     chunk += r_u32(chunk);
                 } while ((sint32)index < r_s32(a2 + 4u));
             }

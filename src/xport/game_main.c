@@ -102,7 +102,7 @@ uint32 sub_80093540();
 uint32 sub_800C973C(uint32 a1, sint32 a2);
 uint32 sub_800CB000(sint32 a1);
 uint32 sub_800CCB40();
-uint32 sub_800CDB60();
+uint32 sf_EGSDisplayNoSort();
 uint32 sub_800D769C();
 uint32 sub_800D7AAC();
 uint32 sub_800D837C();
@@ -286,7 +286,7 @@ initialize:
         }
         else
         {
-            sub_800CDB60();
+            sf_EGSDisplayNoSort();
             phase = r_u32(SF_ADDR_gSystemState);
             if (phase == 6u)
                 sub_80016094();

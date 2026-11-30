@@ -531,7 +531,7 @@ sint32 sub_8001902C(uint32 a1, sint32 a2)
     if (v4)
     {
         sf_EGSFrameGetMatrix((*v4), 0, sf_draft_guest_address(v13));
-        sub_800E2338(a2 + 8, sf_draft_guest_address(v13), a2 + 8);
+        sf_EGSGeometry_ReverseTransformVector(a2 + 8, sf_draft_guest_address(v13), a2 + 8);
     }
     if (*SF_DRAFT_PTR(_DWORD, (a2 + 28)) == 1)
     {

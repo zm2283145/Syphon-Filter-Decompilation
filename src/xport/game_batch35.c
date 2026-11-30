@@ -611,7 +611,7 @@ uint32 sub_800D7AAC()
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
     sf_draft_call(0x8013F4E0u, 1, (const uint32[]){0});
     sf_PadInitDirect(sf_draft_guest_address(&(*SF_DRAFT_PTR(uint8, 0x80122658u))), sf_draft_guest_address(&(*SF_DRAFT_PTR(uint16, 0x8012267Au))));
-    sub_800FF454();
+    sf_PadStartCom();
     *SF_DRAFT_PTR(_BYTE, (SF_DRAFT_GP + 3108)) = 1;
     return 0;
 }
@@ -655,7 +655,7 @@ void sf_LOSOverride(uint32 a1)
         w_u32(0x8012F144u, 0);
 }
 
-sint32 sub_800DBF98(sint32 a1, sint32 a2)
+sint32 sf_EGSFrameSetRotationParentYXZ(sint32 a1, sint32 a2)
 {
     FUNCTION_MARKER(0x800DBF98u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -940,7 +940,7 @@ void sub_800F2BC4(void)
     sf_SpuInit(0);
 }
 
-uint32 sub_800CDB60()
+uint32 sf_EGSDisplayNoSort()
 {
     FUNCTION_MARKER(0x800CDB60u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */

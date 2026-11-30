@@ -23,7 +23,7 @@ void sf_GsSortBoxFill(uint32 box, uint32 ordering_table, uint16 depth);
 
 extern uint32 sub_800EC8E4();
 
-sint32 sub_800ED558(sint32 mode, uint32 result);
+sint32 sf_CdSync(sint32 mode, uint32 result);
 
 extern uint32 sf_CdControlF();
 extern uint32 sf_CdIntToPos();
@@ -1130,7 +1130,7 @@ uint32 sub_8008294C(unsigned __int8 a1)
             }
             if (result)
                 return result;
-            v20 = sub_800ED558(1, 0x80116AB8u);
+            v20 = sf_CdSync(1, 0x80116AB8u);
             LOBYTE((*SF_DRAFT_PTR(uint32, 0x8010D024u))) = 0;
             if (!v20)
             {

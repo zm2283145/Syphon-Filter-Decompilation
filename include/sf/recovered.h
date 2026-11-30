@@ -42,16 +42,41 @@ typedef struct SfParentLink {
 } SfParentLink;
 
 typedef struct SfSprite {
-    uint8_t unknown_00[8];
+    uint32_t flags;
+    uint8_t unknown_04[4];
     uint16_t width;
     uint16_t height;
 } SfSprite;
+
+typedef struct SfAnim {
+    uint8_t unknown_00[0x0c];
+    SfAddress frame;
+    SfAddress bounds;
+} SfAnim;
+
+typedef struct SfBounds {
+    uint32_t word[8];
+} SfBounds;
+
+typedef struct SfFrame {
+    uint8_t unknown_00[0x20];
+    SfAddress node;
+} SfFrame;
+
+typedef struct SfFrameNode {
+    uint8_t unknown_00[0x20];
+    SfAddress parent;
+    SfAddress next_sibling;
+    SfAddress first_child;
+} SfFrameNode;
 
 _Static_assert(offsetof(SfCamera, parent_frame) == 0x90, "camera parent offset");
 _Static_assert(offsetof(SfCamera, lead_offset) == 0x10c, "camera lead offset");
 _Static_assert(offsetof(SfCamera, watch_offset) == 0x198, "camera watch offset");
 _Static_assert(offsetof(SfDisplay, region) == 0x0c, "display region offset");
 _Static_assert(offsetof(SfSprite, width) == 8, "sprite width offset");
+_Static_assert(offsetof(SfAnim, bounds) == 0x10, "animation bounds offset");
+_Static_assert(offsetof(SfFrameNode, first_child) == 0x28, "node child-list offset");
 
 SF_API int32_t CameraGetDisplay(const SfCamera *camera, SfAddress *display);
 SF_API int32_t CameraSetDisplayRegion(const SfCamera *camera, SfAddress region);
@@ -60,5 +85,10 @@ SF_API void CameraSetLeadFrameOffset(SfCamera *camera, const SfOffset4 *offset);
 SF_API void CameraSetWatchFrameOffset(SfCamera *camera, const SfOffset4 *offset);
 SF_API int32_t CameraSetParent(SfCamera *camera, const SfParentLink *parent);
 SF_API int32_t EGSTextureSetSpriteDimensions(SfSprite *sprite, uint32_t width, uint32_t height);
+SF_API int32_t EGSTextureSetSpriteTransparency(SfSprite *sprite, uint32_t mode);
+SF_API int32_t EGSAnimGetFrame(const SfAnim *animation, SfAddress *frame);
+SF_API int32_t EGSAnimGetBox(const SfAnim *animation, uint32_t reserved, SfBounds *output);
+SF_API int32_t EGSAnimSetBox(const SfAnim *animation, uint32_t reserved, const SfBounds *input);
+SF_API int32_t EGSFrameLinkParent(SfFrame *frame, SfFrame *parent);
 
 #endif

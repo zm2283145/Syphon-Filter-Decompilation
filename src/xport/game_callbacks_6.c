@@ -28,13 +28,13 @@ uint32 sub_800EC8E4(uint32 destination, uint32 value, uint32 size);
 uint32 sf_rand(void);
 void sub_800EC904(uint32 seed);
 void sf_StSetRing(uint32 source, uint32 sectors);
-sint32 sub_800ED558(sint32 mode, uint32 result);
+sint32 sf_CdSync(sint32 mode, uint32 result);
 sint32 sf_CdReady(sint32 mode, uint32 result);
 uint32 sf_CdReadyCallback(uint32 callback);
 sint32 sf_CdControl(uint8 command, sint32 parameter, sint32 result);
 uint32 sf_CdControlF(uint8 command, uint32 parameter);
 uint32 sf_CdControlB(uint8 command, uint32 parameter, uint32 result);
-sint32 sub_800ED99C(uint32 destination, uint32 words);
+sint32 sf_CdGetSector(uint32 destination, uint32 words);
 uint32 sf_CdDataCallback(uint32 callback);
 uint32 sf_CdIntToPos(sint32 sector, uint32 position);
 sint32 sub_800EDB24(uint32 a1);
@@ -125,7 +125,7 @@ sint32 sub_800FED54(uint32 voice, sint32 bank_program, sint16 note);
 sint32 sub_800FEDD4(uint32 low1, uint32 high1, uint32 low2, uint32 high2);
 uint64 sf_floatsidf(sint32 value);
 sint32 sf_gtdf2(uint32 left_low, uint32 left_high, uint32 right_low, uint32 right_high);
-sint32 sub_800FF454(void);
+sint32 sf_PadStartCom(void);
 sint32 sf_PadGetState(uint32 port);
 sint32 sf_PadInfoMode(sint32 port, sint32 term, sint32 offset);
 sint32 sf_padStartCom(void);
@@ -329,7 +329,7 @@ sint32 sf_callbacks_page_6(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800ED558u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_800ED558((sint32)args[0], (uint32)args[1]);
+        *result = (uint32)sf_CdSync((sint32)args[0], (uint32)args[1]);
         return 1;
     case 0x800ED578u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
@@ -353,7 +353,7 @@ sint32 sf_callbacks_page_6(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800ED99Cu:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_800ED99C((uint32)args[0], (uint32)args[1]);
+        *result = (uint32)sf_CdGetSector((uint32)args[0], (uint32)args[1]);
         return 1;
     case 0x800ED9DCu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
@@ -700,7 +700,7 @@ sint32 sf_callbacks_page_6(uint32 target, uint32 argc, const uint32 *args, uint3
         *result = (uint32)sf_gtdf2((uint32)args[0], (uint32)args[1], (uint32)args[2], (uint32)args[3]);
         return 1;
     case 0x800FF454u:
-        *result = (uint32)sub_800FF454();
+        *result = (uint32)sf_PadStartCom();
         return 1;
     case 0x800FF4E0u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);

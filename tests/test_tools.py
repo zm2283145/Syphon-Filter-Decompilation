@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from check_repo import check, validate
 from compare_builds import normalize
+from compare_builds import corroborate_short_spans
 from organize_xport import functions, replace_identifiers
 
 
@@ -86,3 +87,37 @@ def test_comparison_outputs_have_no_unresolved_target_collisions():
     rows = list(csv.DictReader(path.open()))
     usable = [r for r in rows if r['retail_address'] and 'review' not in r['status']]
     assert len(usable) == len({r['retail_address'] for r in usable})
+
+
+def test_callee_edges_disambiguate_short_shapes():
+    seed = dict(prototype_address='0x80011000', retail_address='0x80012000', status='exact_unique')
+    short = dict(prototype_address='0x80013000', retail_address='', status='short_or_ambiguous',
+                 candidate_addresses='0x80014000;0x80015000', normalized_hit_count=2,
+                 source_offset=0, span_bytes=4)
+    assert corroborate_short_spans([seed, short], {0: ('jump', 0x80011000)},
+                                   {0x4000 // 4: ('jump', 0x80012000), 0x5000 // 4: ('jump', 0x80016000)}, 0x80010000) == 1
+    assert short['retail_address'] == '0x80014000'
+
+
+def test_callee_matching_keeps_competing_identities_unresolved():
+    seed = dict(prototype_address='0x80011000', retail_address='0x80012000', status='exact_unique')
+    template = dict(retail_address='', status='short_or_ambiguous', candidate_addresses='0x80014000',
+                    normalized_hit_count=1, span_bytes=4)
+    a = dict(template, prototype_address='0x80013000', source_offset=0)
+    b = dict(template, prototype_address='0x80013100', source_offset=4)
+    assert corroborate_short_spans([seed, a, b], {0: ('jump', 0x80011000), 1: ('jump', 0x80011000)},
+                                   {0x4000 // 4: ('jump', 0x80012000)}, 0x80010000) == 0
+    assert a['retail_address'] == b['retail_address'] == ''
+
+
+def test_incremental_symbol_updates_preserve_definitions():
+    path = ROOT / 'config/symbol_updates_batch2.json'
+    if not path.exists():
+        import pytest
+        pytest.skip('Incremental batch not yet applied')
+    batch = json.loads(path.read_text())
+    from collections import Counter
+    names = Counter(f['name'] for p in (ROOT / 'src/xport').rglob('*.c') for f in functions(p.read_text()))
+    for entry in batch['entries']:
+        assert names[entry['old_name']] == 0
+        assert names[entry['new_name']] == len(entry['origin_files'])

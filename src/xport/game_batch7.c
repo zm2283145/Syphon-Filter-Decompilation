@@ -553,14 +553,14 @@ sint32 sub_8007F650(uint32 a1)
             point[0] = (sint32)(first[0] - (uint32)(sint32)r_s16(r_u32(r_u32(actor + 8u) + 36u) + 104u));
             point[1] = (sint32)(first[1] + (uint32)(sint32)r_s16(r_u32(r_u32(actor + 8u) + 36u) + 106u));
             point[2] = (sint32)(first[2] - (uint32)(sint32)r_s16(r_u32(r_u32(actor + 8u) + 36u) + 108u));
-            sub_800DBF98((sint32)r_u32(r_u32(r_u32(actor + 8u) + 24u) + 52u), (sint32)sf_draft_guest_address(point));
+            sf_EGSFrameSetRotationParentYXZ((sint32)r_u32(r_u32(r_u32(actor + 8u) + 24u) + 52u), (sint32)sf_draft_guest_address(point));
         }
         if (second[0] || second[1] || second[2] || (enabled && mode == 1u))
         {
             point[0] = (sint32)(second[0] + 113u);
             point[1] = (sint32)second[1];
             point[2] = (sint32)second[2];
-            return sub_800DBF98((sint32)r_u32(r_u32(r_u32(actor + 8u) + 24u) + 36u), (sint32)sf_draft_guest_address(point));
+            return sf_EGSFrameSetRotationParentYXZ((sint32)r_u32(r_u32(r_u32(actor + 8u) + 24u) + 36u), (sint32)sf_draft_guest_address(point));
         }
         return enabled ? 113 : 1;
     }

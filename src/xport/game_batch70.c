@@ -459,7 +459,7 @@ sint32 sub_8007A49C(sint32 a1)
                 otherAngles.w[1] = sub_800EC124(resultMatrix.h[2], resultMatrix.h[8]);
                 sf_EGSGeometryINT_VectorGetAngleFromXZPlane(sf_draft_guest_address(&scratchMatrixA.w[4]), sf_draft_guest_address(&otherAngles.w[0]));
                 otherAngles.w[2] = 0;
-                sub_800E0A8C(sf_draft_guest_address(&scratchMatrixA.w[0]), sf_draft_guest_address(&otherAngles.w[0]), sf_draft_guest_address(&scratchMatrixA.w[0]));
+                sf_EGSGeometry_VectorReverseRotateYXZ(sf_draft_guest_address(&scratchMatrixA.w[0]), sf_draft_guest_address(&otherAngles.w[0]), sf_draft_guest_address(&scratchMatrixA.w[0]));
                 otherAngles.w[2] = sub_800EC124(scratchMatrixA.w[1], scratchMatrixA.w[0]);
                 position.w[0] = *((_DWORD *)sf_draft_guest_ptr((uint32)((uint32)((sint32)((uint32)(v15) + (uint32)(20))))));
                 position.w[1] = *((_DWORD *)sf_draft_guest_ptr((uint32)((uint32)((sint32)((uint32)(v15) + (uint32)(24))))));
@@ -2035,15 +2035,15 @@ sint32 sub_8007A49C(sint32 a1)
                                         rotationVector.w[0] = (sint32)(0u - (uint32)(*((sint16 *)sf_draft_guest_ptr((uint32)((uint32)((sint32)((uint32)(*((_DWORD *)sf_draft_guest_ptr((uint32)((uint32)((sint32)((uint32)(*((uint32 *)sf_draft_guest_ptr((uint32)((sint32)((uint32)(v2) + (uint32)((sint32)((uint32)(4u) * (uint32)((uint32)2)))))))) + (uint32)(36))))))) + (uint32)(88))))))));
                                         rotationVector.w[1] = *((sint16 *)sf_draft_guest_ptr((uint32)((uint32)((sint32)((uint32)(*((_DWORD *)sf_draft_guest_ptr((uint32)((uint32)((sint32)((uint32)(*((uint32 *)sf_draft_guest_ptr((uint32)((sint32)((uint32)(v2) + (uint32)((sint32)((uint32)(4u) * (uint32)((uint32)2)))))))) + (uint32)(36))))))) + (uint32)(90))))));
                                         rotationVector.w[2] = (sint32)(0u - (uint32)(*((sint16 *)sf_draft_guest_ptr((uint32)((uint32)((sint32)((uint32)(*((_DWORD *)sf_draft_guest_ptr((uint32)((uint32)((sint32)((uint32)(*((uint32 *)sf_draft_guest_ptr((uint32)((sint32)((uint32)(v2) + (uint32)((sint32)((uint32)(4u) * (uint32)((uint32)2)))))))) + (uint32)(36))))))) + (uint32)(92))))))));
-                                        sub_800DBF98(v15, sf_draft_guest_address(&rotationVector.w[0]));
+                                        sf_EGSFrameSetRotationParentYXZ(v15, sf_draft_guest_address(&rotationVector.w[0]));
                                         rotationVector.w[0] = (sint32)(0u - (uint32)(*((sint16 *)sf_draft_guest_ptr((uint32)((uint32)((sint32)((uint32)(*((_DWORD *)sf_draft_guest_ptr((uint32)((uint32)((sint32)((uint32)(*((uint32 *)sf_draft_guest_ptr((uint32)((sint32)((uint32)(v2) + (uint32)((sint32)((uint32)(4u) * (uint32)((uint32)2)))))))) + (uint32)(36))))))) + (uint32)(72))))))));
                                         rotationVector.w[1] = *((sint16 *)sf_draft_guest_ptr((uint32)((uint32)((sint32)((uint32)(*((_DWORD *)sf_draft_guest_ptr((uint32)((uint32)((sint32)((uint32)(*((uint32 *)sf_draft_guest_ptr((uint32)((sint32)((uint32)(v2) + (uint32)((sint32)((uint32)(4u) * (uint32)((uint32)2)))))))) + (uint32)(36))))))) + (uint32)(74))))));
                                         rotationVector.w[2] = (sint32)(0u - (uint32)(*((sint16 *)sf_draft_guest_ptr((uint32)((uint32)((sint32)((uint32)(*((_DWORD *)sf_draft_guest_ptr((uint32)((uint32)((sint32)((uint32)(*((uint32 *)sf_draft_guest_ptr((uint32)((sint32)((uint32)(v2) + (uint32)((sint32)((uint32)(4u) * (uint32)((uint32)2)))))))) + (uint32)(36))))))) + (uint32)(76))))))));
-                                        sub_800DBF98(v429, sf_draft_guest_address(&rotationVector.w[0]));
+                                        sf_EGSFrameSetRotationParentYXZ(v429, sf_draft_guest_address(&rotationVector.w[0]));
                                         rotationVector.w[0] = (sint32)(0u - (uint32)(*((sint16 *)sf_draft_guest_ptr((uint32)((uint32)((sint32)((uint32)(*((_DWORD *)sf_draft_guest_ptr((uint32)((uint32)((sint32)((uint32)(*((uint32 *)sf_draft_guest_ptr((uint32)((sint32)((uint32)(v2) + (uint32)((sint32)((uint32)(4u) * (uint32)((uint32)2)))))))) + (uint32)(36))))))) + (uint32)(64))))))));
                                         rotationVector.w[1] = *((sint16 *)sf_draft_guest_ptr((uint32)((uint32)((sint32)((uint32)(*((_DWORD *)sf_draft_guest_ptr((uint32)((uint32)((sint32)((uint32)(*((uint32 *)sf_draft_guest_ptr((uint32)((sint32)((uint32)(v2) + (uint32)((sint32)((uint32)(4u) * (uint32)((uint32)2)))))))) + (uint32)(36))))))) + (uint32)(66))))));
                                         rotationVector.w[2] = (sint32)(0u - (uint32)(*((sint16 *)sf_draft_guest_ptr((uint32)((uint32)((sint32)((uint32)(*((_DWORD *)sf_draft_guest_ptr((uint32)((uint32)((sint32)((uint32)(*((uint32 *)sf_draft_guest_ptr((uint32)((sint32)((uint32)(v2) + (uint32)((sint32)((uint32)(4u) * (uint32)((uint32)2)))))))) + (uint32)(36))))))) + (uint32)(68))))))));
-                                        sub_800DBF98(v430, sf_draft_guest_address(&rotationVector.w[0]));
+                                        sf_EGSFrameSetRotationParentYXZ(v430, sf_draft_guest_address(&rotationVector.w[0]));
                                         goto LABEL_483;
                                     }
                                     v203 = v430;

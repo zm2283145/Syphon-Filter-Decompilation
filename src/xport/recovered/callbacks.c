@@ -1,0 +1,61 @@
+#include "game_draft.h"
+
+/* Return 1 for handled, 0 for unknown, or negative required arity. */
+sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const uint32 *args, uint32 *result)
+{
+    switch (target)
+    {
+    case 0x80018430u:
+        if (argc < 2u || args == NULL) return -2;
+        *result = (uint32)sf_CameraGetDisplay((uint32)args[0], (uint32)args[1]);
+        return 1;
+    case 0x8001845Cu:
+        if (argc < 2u || args == NULL) return -2;
+        *result = (uint32)sf_CameraSetDisplayRegion((uint32)args[0], (uint32)args[1]);
+        return 1;
+    case 0x80018490u:
+        if (argc < 2u || args == NULL) return -2;
+        *result = (uint32)sf_CameraSetDisplayPriority((uint32)args[0], (uint32)args[1]);
+        return 1;
+    case 0x80018914u:
+        if (argc < 2u || args == NULL) return -2;
+        sf_CameraSetLeadFrameOffset((uint32)args[0], (uint32)args[1]);
+        *result = 0u;
+        return 1;
+    case 0x8001893Cu:
+        if (argc < 2u || args == NULL) return -2;
+        sf_CameraSetWatchFrameOffset((uint32)args[0], (uint32)args[1]);
+        *result = 0u;
+        return 1;
+    case 0x80018964u:
+        if (argc < 2u || args == NULL) return -2;
+        *result = (uint32)sf_CameraSetParent((sint32)args[0], (sint32)args[1]);
+        return 1;
+    case 0x800DE2BCu:
+        if (argc < 3u || args == NULL) return -3;
+        *result = (uint32)sf_EGSTextureSetSpriteDimensions((uint32)args[0], (uint32)args[1], (uint32)args[2]);
+        return 1;
+    case 0x800D8E60u:
+        if (argc < 3u || args == NULL) return -3;
+        *result = (uint32)sf_EGSAnimGetBox((uint32)args[0], (uint32)args[1], (uint32)args[2]);
+        return 1;
+    case 0x800D9008u:
+        if (argc < 3u || args == NULL) return -3;
+        *result = (uint32)sf_EGSAnimSetBox((uint32)args[0], (uint32)args[1], (uint32)args[2]);
+        return 1;
+    case 0x800D8EB0u:
+        if (argc < 2u || args == NULL) return -2;
+        *result = (uint32)sf_EGSAnimGetFrame((uint32)args[0], (uint32)args[1]);
+        return 1;
+    case 0x800CBF10u:
+        if (argc < 2u || args == NULL) return -2;
+        *result = (uint32)sf_EGSFrameLinkParent((sint32)args[0], (sint32)args[1]);
+        return 1;
+    case 0x800DE31Cu:
+        if (argc < 2u || args == NULL) return -2;
+        *result = (uint32)sf_EGSTextureSetSpriteTransparency((uint32)args[0], (sint32)args[1]);
+        return 1;
+    default:
+        return 0;
+    }
+}

@@ -613,7 +613,7 @@ uint32 sub_800D7AAC()
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
     ((void (*)(_DWORD))loc_8013F4E0)(0);
     sf_PadInitDirect(&(*SF_DRAFT_PTR(uint8, 0x80122658u)), &(*SF_DRAFT_PTR(uint16, 0x8012267Au)));
-    sub_800FF454();
+    sf_PadStartCom();
     *SF_DRAFT_PTR(_BYTE, (SF_DRAFT_GP + 3108)) = 1;
     return 0;
 }
@@ -663,7 +663,7 @@ sint32 sf_LOSOverride(uint32 a1)
     return result;
 }
 
-sint32 sub_800DBF98(sint32 a1, sint32 a2)
+sint32 sf_EGSFrameSetRotationParentYXZ(sint32 a1, sint32 a2)
 {
     FUNCTION_MARKER(0x800DBF98u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */

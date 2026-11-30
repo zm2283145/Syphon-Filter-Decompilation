@@ -197,7 +197,7 @@ sint32 sub_800CDA34(uint32 arg0);
 sint32 sf_EGSDisplayTextOverMovies(sint8 a1);
 sint32 sf_EGSDisplayGetFuzzyFoggedOutDistance(void);
 uint32 sub_800CDB34(uint32 callback);
-uint32 sub_800CDB60(void);
+uint32 sf_EGSDisplayNoSort(void);
 uint32 sub_800CDBC8(uint32 primitive, sint32 depth);
 sint32 sub_800CDE88(sint32 a1, uint32 a2, sint32 a3);
 void sub_800CEDA4(uint32 A0);
@@ -967,7 +967,7 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         *result = (uint32)sub_800CDB34((uint32)args[0]);
         return 1;
     case 0x800CDB60u:
-        *result = (uint32)sub_800CDB60();
+        *result = (uint32)sf_EGSDisplayNoSort();
         return 1;
     case 0x800CDBC8u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);

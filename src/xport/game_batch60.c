@@ -51,14 +51,7 @@ sint32 sub_80077B48(unsigned __int16 a1, sint32 a2, sint32 A2)
 
 // FUNCTION_MARKER 0x800CBF10u 0x800cbf10
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sf_EGSFrameLinkParent(sint32 a1, sint32 a2)
-{
-    FUNCTION_MARKER(0x800CBF10u, "SCUS_942.40");
-    *SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, (a1 + 32)) + 32)) = a2;
-    *SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, (a1 + 32)) + 36)) = *SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, (a2 + 32)) + 40));
-    *SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, (a2 + 32)) + 40)) = a1;
-    return 0;
-}
+/* Reconstructed and behavior-tested in the recovered source modules. */
 
 // FUNCTION_MARKER 0x8006E084u 0x8006e084
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
@@ -283,7 +276,7 @@ sint32 sf_SysSetMusicExciteLevel(unsigned __int8 a1)
 
 // FUNCTION_MARKER 0x800ED99Cu 0x800ed99c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_800ED99C(uint32 destination, uint32 words)
+sint32 sf_CdGetSector(uint32 destination, uint32 words)
 {
     FUNCTION_MARKER(0x800ED99Cu, "SCUS_942.40");
     return sf_native_cd_get_sector(destination, words);

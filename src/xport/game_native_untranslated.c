@@ -12,14 +12,7 @@ uint32 sub_800861AC(uint16 item, uint8 enabled);
 void sf_StopAllSoundsInBlock(uint32 resource);
 sint32 sub_800818D8(void);
 
-uint32 sf_EGSAnimGetFrame(uint32 object, uint32 output)
-{
-    FUNCTION_MARKER(0x800D8EB0u, "SCUS_942.40");
-    if (!object)
-        return 1u;
-    *SF_DRAFT_PTR(uint32, output) = r_u32(object + 12u);
-    return 0u;
-}
+/* Reconstructed and behavior-tested in the recovered source modules. */
 
 uint32 sub_80016D34(uint32 entity)
 {
@@ -4549,7 +4542,7 @@ uint32 sub_8007EFD0(uint32 entity)
         angles[1] += random[1];
         angles[0] += random[0];
         angles[2] = random[2] - value;
-        sub_800DBF98((sint32)node, (sint32)sf_draft_guest_address(angles));
+        sf_EGSFrameSetRotationParentYXZ((sint32)node, (sint32)sf_draft_guest_address(angles));
     }
     sf_EGSFrameUpdateHierarchy(r_u32(r_u32(entity + 8u) + 12u));
     node = r_u32(r_u32(r_u32(entity + 8u) + 24u) + 24u);
@@ -5672,7 +5665,7 @@ uint32 sf_EGSGeometry_GetFuzzyXZDistancePoint2Point(uint32 first, uint32 second,
     return 0u;
 }
 
-sint32 sub_800E2338(sint32 a1, sint32 a2, uint32 output)
+sint32 sf_EGSGeometry_ReverseTransformVector(sint32 a1, sint32 a2, uint32 output)
 {
     fprintf(stderr, "Untranslated native boundary sub_800E2338 (SCUS_942.40)\n");
     abort();
@@ -5722,13 +5715,13 @@ uint32 sf_EGSGeometry_GetBoxPoints(void)
     abort();
 }
 
-uint32 sub_800F58E8(void)
+uint32 sf_SsSepPause(void)
 {
     fprintf(stderr, "Untranslated native boundary sub_800F58E8 (SCUS_942.40)\n");
     abort();
 }
 
-uint32 sub_800F5B18(void)
+uint32 sf_SsSepReplay(void)
 {
     fprintf(stderr, "Untranslated native boundary sub_800F5B18 (SCUS_942.40)\n");
     abort();
@@ -6042,7 +6035,7 @@ uint32 xport_libsnd_sequence_call(uint32 target, uint32 argc, const uint32 *argu
     return sf_draft_call(target, argc, arguments);
 }
 
-uint32 sub_800F7494(void)
+uint32 sf_SsSeqStop(void)
 {
     fprintf(stderr, "Untranslated native boundary sub_800F7494 (SCUS_942.40)\n");
     abort();
@@ -6179,7 +6172,7 @@ uint32 sf_SsSepSetCrescendo(sint16 a1, sint16 a2, sint16 a3, uint32 a4)
     abort();
 }
 
-sint32 sub_800FF410(uint32 value)
+sint32 sf_DsDataCallback(uint32 value)
 {
     fprintf(stderr, "Missing native SDK adapter sub_800FF410\n");
     abort();

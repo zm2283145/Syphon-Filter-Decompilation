@@ -55,7 +55,7 @@ def sandbox():
 
 @pytest.mark.parametrize('build_name', ['prototype-1998-11-11', 'retail-1.0', 'retail-1.1'])
 @pytest.mark.parametrize('function', MANIFEST['functions'], ids=lambda f: f['name'])
-@pytest.mark.parametrize('implementation', ['native_layout', 'xport_bridge'])
+@pytest.mark.parametrize('implementation', ['native_layout', 'xport_bridge', 'xport_dispatch'])
 def test_against_mips(native, sandbox, build_name, function, implementation):
     path = ROOT / 'analysis' / build_name / 'extracted/SCUS_942.40'
     if not path.exists():
@@ -68,7 +68,7 @@ def test_against_mips(native, sandbox, build_name, function, implementation):
     code = executable['data'][offset:offset + function['size']]
     address, size = sandbox
     camera, display, output, vector, parent = [address + v for v in (0x100, 0x800, 0xc00, 0x1000, 0x1400)]
-    c_function = getattr(native, ('sf_' if implementation == 'xport_bridge' else '') + function['name'])
+    c_function = getattr(native, ('sf_' if implementation != 'native_layout' else '') + function['name'])
     c_function.restype = ctypes.c_int32 if function['returns_value'] else None
     rng = random.Random(function['name'])
     for case in range(64):
@@ -96,11 +96,59 @@ def test_against_mips(native, sandbox, build_name, function, implementation):
         elif name == 'EGSTextureSetSpriteDimensions':
             args = [camera if case % 3 else 0, rng.getrandbits(32), rng.getrandbits(32)]
             c_function.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_uint32]
+        elif name == 'EGSTextureSetSpriteTransparency':
+            modes = [0, 1, 2, 3, 4, 5, 0xffffffff, 0x80000004]
+            args = [camera if case % 3 else 0, modes[case % len(modes)] if case < 16 else rng.getrandbits(32)]
+            c_function.argtypes = [ctypes.c_void_p, ctypes.c_uint32]
+        elif name == 'EGSAnimGetFrame':
+            args = [camera if case % 3 else 0, output]
+            c_function.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+        elif name in ['EGSAnimGetBox', 'EGSAnimSetBox']:
+            struct.pack_into('<I', data, camera - address + 0x10, display)
+            other = vector if case % 4 == 0 else display + [0, -4, 4, 16][case % 4]
+            args = [camera, rng.getrandbits(32), other]
+            c_function.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_void_p]
+        elif name == 'EGSFrameLinkParent':
+            child, owner = camera, parent
+            child_node, owner_node = display, vector
+            if case % 5 == 1:
+                owner = child
+                owner_node = child_node
+            elif case % 5 == 2:
+                owner_node = child_node
+            elif case % 5 == 3:
+                child_node = owner
+            elif case % 5 == 4:
+                owner_node = child
+            struct.pack_into('<I', data, child - address + 0x20, child_node)
+            struct.pack_into('<I', data, owner - address + 0x20, owner_node)
+            args = [child, owner]
+            c_function.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
         else:
             raise AssertionError(name)
         result, expected_memory = execute(code, entry, args, data.copy(), address)
         ctypes.memmove(address, bytes(data), size)
-        actual = c_function(*args)
+        if implementation == 'xport_dispatch':
+            dispatcher = native.sf_recovered_callbacks
+            dispatcher.argtypes = [ctypes.c_uint32, ctypes.c_uint32, ctypes.POINTER(ctypes.c_uint32), ctypes.POINTER(ctypes.c_uint32)]
+            dispatcher.restype = ctypes.c_int32
+            argument_array = (ctypes.c_uint32 * len(args))(*args)
+            return_value = ctypes.c_uint32(0xdeadbeef)
+            assert dispatcher(int(function['retail'], 16), len(args), argument_array, ctypes.byref(return_value)) == 1
+            actual = return_value.value
+        else:
+            actual = c_function(*args)
         if function['returns_value']:
             assert actual & 0xffffffff == result
         assert ctypes.string_at(address, size) == expected_memory, (name, build_name, case)
+
+
+def test_dispatcher_rejects_short_arguments(native):
+    dispatcher = native.sf_recovered_callbacks
+    dispatcher.argtypes = [ctypes.c_uint32, ctypes.c_uint32, ctypes.POINTER(ctypes.c_uint32), ctypes.POINTER(ctypes.c_uint32)]
+    dispatcher.restype = ctypes.c_int32
+    result = ctypes.c_uint32(0xdeadbeef)
+    for function in MANIFEST['functions']:
+        assert dispatcher(int(function['retail'], 16), 0, None, ctypes.byref(result)) < 0
+        assert result.value == 0xdeadbeef
+    assert dispatcher(0, 0, None, ctypes.byref(result)) == 0

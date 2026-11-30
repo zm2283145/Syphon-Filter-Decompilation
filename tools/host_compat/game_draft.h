@@ -1,6 +1,7 @@
 #ifndef SF_TEST_GAME_DRAFT_H
 #define SF_TEST_GAME_DRAFT_H
 #include <stdint.h>
+#include <stddef.h>
 typedef uint8_t uint8;
 typedef uint16_t uint16;
 typedef uint32_t uint32;
@@ -19,4 +20,10 @@ SF_TEST_EXPORT void sf_CameraSetLeadFrameOffset(uint32 camera, uint32 offset);
 SF_TEST_EXPORT void sf_CameraSetWatchFrameOffset(uint32 camera, uint32 offset);
 SF_TEST_EXPORT sint32 sf_CameraSetParent(sint32 camera, sint32 parent);
 SF_TEST_EXPORT sint32 sf_EGSTextureSetSpriteDimensions(uint32 sprite, uint32 width, uint32 height);
+SF_TEST_EXPORT sint32 sf_EGSTextureSetSpriteTransparency(uint32 sprite, sint32 mode);
+SF_TEST_EXPORT uint32 sf_EGSAnimGetFrame(uint32 animation, uint32 output);
+SF_TEST_EXPORT uint32 sf_EGSAnimGetBox(uint32 animation, uint32 reserved, uint32 output);
+SF_TEST_EXPORT uint32 sf_EGSAnimSetBox(uint32 animation, uint32 reserved, uint32 input);
+SF_TEST_EXPORT sint32 sf_EGSFrameLinkParent(sint32 frame, sint32 parent);
+SF_TEST_EXPORT sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const uint32 *args, uint32 *result);
 #endif

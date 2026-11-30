@@ -8,5 +8,8 @@ void sf_CameraSetLeadFrameOffset(uint32 camera, uint32 offset);
 void sf_CameraSetWatchFrameOffset(uint32 camera, uint32 offset);
 sint32 sf_CameraSetParent(sint32 camera, sint32 parent);
 sint32 sf_EGSTextureSetSpriteDimensions(uint32 sprite, uint32 width, uint32 height);
+uint32 sf_EGSAnimGetBox(uint32 animation, uint32 reserved, uint32 output);
+uint32 sf_EGSAnimSetBox(uint32 animation, uint32 reserved, uint32 input);
 
+sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const uint32 *args, uint32 *result);
 #endif

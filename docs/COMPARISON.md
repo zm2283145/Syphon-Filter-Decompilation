@@ -29,13 +29,14 @@ span; that is not a proof of an original function boundary.
 | Unique exact bytes | 97 | Strong direct evidence for the same code span |
 | Unique normalized body | 796 | Candidates after masking calls and RAM address relocations |
 | Short span with multiple corresponding callers | 29 | Candidates supported by at least two caller spans |
-| Short or ambiguous | 357 | Names not automatically assigned |
+| Short span with a disambiguating known callee | 58 | Additional candidates with one-to-one targets |
+| Short or ambiguous | 299 | Names not automatically assigned |
 | Target identity collision | 1 | Name rejected pending review |
 | No full-span match | 759 | May have changed; not evidence of removal |
 
-The first three groups total 922 intervals, about 45.2% of this named core-code
+The first four groups total 980 intervals, about 48.1% of this named core-code
 interval set. This is candidate symbol coverage, **not whole-game similarity or
-decompilation progress**. Among the 796 relocation candidates, 242 have at least
+decompilation progress**. Among the 796 relocation candidates, 243 have at least
 two consistent known outgoing edges. No whole-game completion claim follows.
 
 Matched exact spans cover 10,528 bytes of the prototype's 951,516-byte core text
@@ -50,8 +51,8 @@ both matched one retail address. Only the camera identity had corroborating
 callee matches, and the sound identity was rejected. Migration now requires
 one identity per retail target.
 
-There are also 173 named data-reference candidates supported by multiple
-independent matching spans. These produce 162 distinct named address constants
+There are also 175 named data-reference candidates supported by multiple
+independent matching spans. The first batch produced 162 distinct named address constants
 after aliases are consolidated. They remain reference-based candidates.
 
 Overlay comparison found 202 unique normalized span candidates, reported only
@@ -61,7 +62,7 @@ automatically renamed in the imported source.
 
 ## Applied source cleanup
 
-The existing upstream code contains definitions at 527 of the selected unique
+The initial migration found definitions at 527 of the selected unique
 retail addresses. Those identifiers are now named `sf_<OriginalSymbol>`, avoiding
 SDK/libc collisions. References and declarations were renamed consistently.
 There are 565 definition occurrences at those addresses, including pre-existing
@@ -75,7 +76,7 @@ unresolved. All 34 retained paths are represented, with unpopulated files marked
 as uncompiled placeholders. These paths do not establish a complete original
 tree. No original source contents or local-variable names were recovered.
 
-Seven functions have new implementations under `src/xport/recovered/`, plus
+The first seven functions received new implementations under `src/xport/recovered/`, plus
 independent structure-based equivalents under `src/recovered/`:
 
 - `CameraGetDisplay`
@@ -88,12 +89,42 @@ independent structure-based equivalents under `src/recovered/`:
 
 The existing display getter and parent setter were replaced with clearer
 implementations using the upstream guest-memory bridge. Five implementations
-are additions. Each version is compared with the actual original MIPS bytes
-from all three supplied executables: 42 function/build/implementation tests,
-each with 64 cases, for 2,688 behavior comparisons. Tests check return values
+are additions. The current twelve-routine set is compared with actual original MIPS bytes
+from all three supplied executables, through both direct C forms and the
+retail dispatcher: 108 function/build/implementation tests, each with 64 cases,
+for 6,912 behavior comparisons. Tests check return values
 where meaningful and all sandbox memory, including null handling, truncation
 and overlapping input. These are finite behavior tests, not formal proof or
 compiler byte-matching results.
+
+
+## Second reconstruction and matching batch
+
+Five further routines are now behavior-verified: `EGSAnimGetBox`,
+`EGSAnimSetBox`, `EGSAnimGetFrame`, `EGSFrameLinkParent`, and
+`EGSTextureSetSpriteTransparency`. The animation routines live in the recovered
+`s/egsanim.c` module; frame ownership remains unresolved.
+
+The original box routines read their box pointer from a2. The previous native
+getter and callback dispatcher used a two-argument interface. The getter now
+preserves the reserved a1 slot, uses a2 for the box pointer, and updates existing
+C callers and callback arity. Its duplicate aborting link stub was removed.
+The new setter is implemented and dispatched as well. The box copies preserve
+sequential 16-byte groups rather than substituting a whole-buffer copy.
+
+A dedicated dispatcher routes the twelve verified retail routines and rejects
+insufficient arguments before reading them. The tests exercise dispatch as well
+as direct calls. Texture tests cover mode 4, all low-bit modes, negative bit
+patterns and arbitrary high bits. Frame tests cover shared and overlapping node
+headers so pointer reload order remains observable.
+
+Callee-constrained matching resolved another 58 prototype name candidates. It
+keeps ordinary constants and branches, rejects conflicting known targets, skips
+truncated candidate sets, and leaves competing new identities unresolved. This
+adds 15 unique renamed addresses (16 definition occurrences) to the port, for
+542 named addresses across the two cleanup batches. The new names and evidence
+are in `config/symbol_updates_batch2.json`; their draft implementations have not
+been certified by this rename.
 
 ## Next work
 

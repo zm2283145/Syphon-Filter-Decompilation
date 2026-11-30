@@ -106,18 +106,16 @@ sint32 sf_EGSTextureLoad(sint32 a1)
 
 /* EGSTextureSetSpriteTransparency: relocation_unique_candidate; file: name_prefix_inference.
  * Moved from game_batch32.c; upstream implementation remains unverified. */
-sint32 sf_EGSTextureSetSpriteTransparency(uint32 a1, sint32 a2)
+sint32 sf_EGSTextureSetSpriteTransparency(uint32 sprite, sint32 mode)
 {
+    uint32 flags;
     FUNCTION_MARKER(0x800DE31Cu, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    unsigned int *a1_view = SF_DRAFT_PTR(unsigned int, a1);
-    unsigned int v4;
-    if (!a1_view)
-        return 22;
-    v4 = *a1_view & 0x8FFFFFFF;
-    *a1_view = v4;
-    if (a2 != 4)
-        *a1_view = v4 | 0x40000000 | ((a2 & 3) << 28);
+    if (sprite == 0u)
+        return 0x16;
+    flags = *SF_DRAFT_PTR(uint32, sprite) & 0x8fffffffu;
+    *SF_DRAFT_PTR(uint32, sprite) = flags;
+    if (mode != 4)
+        *SF_DRAFT_PTR(uint32, sprite) = flags | 0x40000000u | (((uint32)mode & 3u) << 28);
     return 0;
 }
 

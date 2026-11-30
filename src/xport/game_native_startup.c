@@ -16,7 +16,7 @@ sint32 sf_PadInitDirect(sint32 first_packet, sint32 second_packet)
     return 1;
 }
 
-sint32 sub_800FF454(void)
+sint32 sf_PadStartCom(void)
 {
     return (sint32)StartPAD();
 }

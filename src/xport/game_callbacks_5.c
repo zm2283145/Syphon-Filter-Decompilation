@@ -51,7 +51,7 @@ uint32 sf_EGSDeviceCdInit(void);
 uint32 sf_FindMasterAnim(uint32 a1, sint32 a2, sint32 a3);
 sint32 sub_800D8CDC(uint32 a1, sint32 a2, sint32 a3, sint32 a4);
 uint32 sf_EGSAnimCreateMasterAnim(uint32 a1, sint32 a2);
-uint32 sf_EGSAnimGetBox(uint32 object, uint32 output);
+uint32 sf_EGSAnimGetBox(uint32 object, uint32 reserved, uint32 output);
 uint32 sf_EGSAnimGetFrame(uint32 object, uint32 output);
 sint32 sf_EGSAnimInitBox(uint32 a1, uint32 a2);
 sint32 sf_EGSAnimShowDetailDef(sint32 object);
@@ -81,16 +81,16 @@ sint32 sf_EGSFrameRemoveNode(sint32 a1);
 sint32 sub_800DB9C0(uint32 a1);
 sint32 sf_EGSFrameGetRotationMatrix(uint32 a1, uint32 a2, sint32 a3);
 sint32 sf_EGSFrameGetMatrix(uint32 a1, uint32 a2, sint32 a3);
-sint32 sub_800DBF98(sint32 a1, sint32 a2);
+sint32 sf_EGSFrameSetRotationParentYXZ(sint32 a1, sint32 a2);
 sint32 sf_EGSFrameSetRotationYXZ(sint32 a1, sint32 a2, sint32 a3);
-sint32 sub_800DC07C(sint32 object, uint32 vector);
+sint32 sf_EGSFrameSetRotationMatrixParent(sint32 object, uint32 vector);
 sint32 sf_EGSFrameSetRotationMatrix(sint32 a1, uint32 a2, uint32 a3);
-sint32 sub_800DC3D0(sint32 a1, sint32 a2);
+sint32 sf_EGSFrameSetMatrixParent(sint32 a1, sint32 a2);
 sint32 sf_EGSFrameSetMatrix(uint32 a1, uint32 a2, sint32 a3);
 sint32 sf_EGSFrameGetOrientation(uint32 a1, uint32 a2, uint32 a3);
 sint32 sf_EGSFrameGetPosition(uint32 a1, uint32 a2, uint32 a3);
 sint32 sf_EGSFrameSetPosition(uint32 a1, sint32 a2, sint32 a3);
-sint32 sub_800DC99C(uint32 object, uint32 vector);
+sint32 sf_EGSFrameSetPositionParent(uint32 object, uint32 vector);
 sint32 sf_EGSFrameGetLocalY(uint32 a1, uint32 a2, uint32 a3);
 sint32 sf_EGSFrameGetLocalZ(uint32 a1, uint32 a2, uint32 a3);
 sint32 sf_EGSFrameGetLocalAxes(uint32 a1, uint32 a2, uint32 a3, uint32 a4, uint32 a9);
@@ -146,7 +146,7 @@ sint32 sf_EGSGeometryINT_GetXZDistancePoint2Point(uint32 first, uint32 second, u
 uint32 sf_EGSGeometry_GetFuzzyXZDistancePoint2Point(uint32 first, uint32 second, uint32 output);
 sint32 sf_EGSGeometry_GetFuzzyDistancePoint2Point(uint32 a1, uint32 a2, uint32 a3);
 sint32 sf_EGSGeometry_VectorRotateYXZ(uint32 a1, sint32 a2, uint32 a3);
-sint32 sub_800E0A8C(uint32 a1, sint32 a2, uint32 a3);
+sint32 sf_EGSGeometry_VectorReverseRotateYXZ(uint32 a1, sint32 a2, uint32 a3);
 sint32 sf_EGSGeometryINT_VectorGetAngleFromXZPlane(uint32 a1, uint32 a2);
 sint32 sf_EGSGeometryFIX_VectorGetAngleFromXZPlane(uint32 a1, uint32 a2);
 sint32 sub_800E0D14(uint32 a1, uint32 a2);
@@ -158,7 +158,7 @@ sint32 sf_EGSGeometry_AngleInterpolate(sint32 a1, sint32 a2, sint32 a3, uint32 a
 sint32 sf_EGSGeometryINT_PointProjectOnFacePlaneAlongY(uint32 a1, uint32 a2, uint32 a3, uint32 a4);
 sint32 sf_EGSGeometryINT_PointProjectOnPlaneAlongY(uint32 a1, uint32 a2, uint32 a3, uint32 a4);
 sint32 sub_800E2274(uint32 vector, uint32 matrix, uint32 output);
-sint32 sub_800E22F0(sint32 a1, sint32 a2, uint32 a3);
+sint32 sf_EGSGeometry_ReverseTransformPoint(sint32 a1, sint32 a2, uint32 a3);
 sint32 sf_EGSGeometry_GetBoundingBox(uint32 a1, sint32 a2, uint32 a3);
 uint32 sf_EnterCriticalSection(void);
 void sf_ExitCriticalSection(void);
@@ -415,8 +415,8 @@ sint32 sf_callbacks_page_5(uint32 target, uint32 argc, const uint32 *args, uint3
         *result = (uint32)sf_EGSAnimCreateMasterAnim((uint32)args[0], (sint32)args[1]);
         return 1;
     case 0x800D8E60u:
-        if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sf_EGSAnimGetBox((uint32)args[0], (uint32)args[1]);
+        if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
+        *result = (uint32)sf_EGSAnimGetBox((uint32)args[0], (uint32)args[1], (uint32)args[2]);
         return 1;
     case 0x800D8EB0u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
@@ -535,7 +535,7 @@ sint32 sf_callbacks_page_5(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800DBF98u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_800DBF98((sint32)args[0], (sint32)args[1]);
+        *result = (uint32)sf_EGSFrameSetRotationParentYXZ((sint32)args[0], (sint32)args[1]);
         return 1;
     case 0x800DBFD4u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
@@ -543,7 +543,7 @@ sint32 sf_callbacks_page_5(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800DC07Cu:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_800DC07C((sint32)args[0], (uint32)args[1]);
+        *result = (uint32)sf_EGSFrameSetRotationMatrixParent((sint32)args[0], (uint32)args[1]);
         return 1;
     case 0x800DC0B8u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
@@ -551,7 +551,7 @@ sint32 sf_callbacks_page_5(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800DC3D0u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_800DC3D0((sint32)args[0], (sint32)args[1]);
+        *result = (uint32)sf_EGSFrameSetMatrixParent((sint32)args[0], (sint32)args[1]);
         return 1;
     case 0x800DC40Cu:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
@@ -571,7 +571,7 @@ sint32 sf_callbacks_page_5(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800DC99Cu:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_800DC99C((uint32)args[0], (uint32)args[1]);
+        *result = (uint32)sf_EGSFrameSetPositionParent((uint32)args[0], (uint32)args[1]);
         return 1;
     case 0x800DCB1Cu:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
@@ -789,7 +789,7 @@ sint32 sf_callbacks_page_5(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800E0A8Cu:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        *result = (uint32)sub_800E0A8C((uint32)args[0], (sint32)args[1], (uint32)args[2]);
+        *result = (uint32)sf_EGSGeometry_VectorReverseRotateYXZ((uint32)args[0], (sint32)args[1], (uint32)args[2]);
         return 1;
     case 0x800E0B8Cu:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
@@ -837,7 +837,7 @@ sint32 sf_callbacks_page_5(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800E22F0u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        *result = (uint32)sub_800E22F0((sint32)args[0], (sint32)args[1], (uint32)args[2]);
+        *result = (uint32)sf_EGSGeometry_ReverseTransformPoint((sint32)args[0], (sint32)args[1], (uint32)args[2]);
         return 1;
     case 0x800E2814u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);

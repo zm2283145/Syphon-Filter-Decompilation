@@ -420,7 +420,7 @@ sint32 sub_800CDA34(uint32 arg0)
 
 // FUNCTION_MARKER 0x800DC3D0u 0x800dc3d0
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_800DC3D0(sint32 a1, sint32 a2)
+sint32 sf_EGSFrameSetMatrixParent(sint32 a1, sint32 a2)
 {
     FUNCTION_MARKER(0x800DC3D0u, "SCUS_942.40");
     int v2;

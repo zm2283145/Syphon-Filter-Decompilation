@@ -966,7 +966,7 @@ sint32 sf_SsUtReverbOff(void)
     return sf_SpuSetReverb(0);
 }
 
-sint32 sub_800E22F0(sint32 a1, sint32 a2, uint32 a3)
+sint32 sf_EGSGeometry_ReverseTransformPoint(sint32 a1, sint32 a2, uint32 a3)
 {
     FUNCTION_MARKER(0x800E22F0u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
