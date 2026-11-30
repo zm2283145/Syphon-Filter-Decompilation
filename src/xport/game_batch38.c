@@ -1,16 +1,7 @@
 #include "symbol_addresses.h"
 #include "game_draft.h"
 
-BOOL sf_SpriteInitTextureRam(sint32 a1, sint32 a2, sint32 a3)
-{
-    FUNCTION_MARKER(0x80039718u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    sint32 result;
-    result = sf_EGSHogGetBlockByName(a1, a2, a3) == 0;
-    if (result)
-        return sf_EGSTextureCreate(a3) == 0;
-    return result;
-}
+
 
 sint32 sub_80096A30(sint32 a1)
 {
@@ -315,13 +306,7 @@ sint32 sub_80022940(sint32 a1)
 
 
 
-BOOL sf_SpriteCreateFootFx(sint32 a1)
-{
-    FUNCTION_MARKER(0x80039FDCu, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    sf_SpriteInitTextureRam(a1, sf_draft_guest_address(*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 652))), sf_draft_guest_address((int)(*SF_DRAFT_PTR(uint32, 0x8011AAD0u))));
-    return sf_SpriteInitTextureRam(a1, sf_draft_guest_address(*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 656))), sf_draft_guest_address((int)(*SF_DRAFT_PTR(uint32, 0x8011AAFCu))));
-}
+
 
 sint32 sub_8001987C(sint32 a1, uint32 a2, sint8 a3, uint32 a4)
 {

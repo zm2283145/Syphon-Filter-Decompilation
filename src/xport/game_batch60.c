@@ -294,9 +294,3 @@ sint32 sub_800DB9C0(uint32 a1)
 
 // FUNCTION_MARKER 0x80073DD8u 0x80073dd8
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sf_CobjRemoveCollisionBoxGobj(sint32 a1)
-{
-    FUNCTION_MARKER(0x80073DD8u, "SCUS_942.40");
-    *SF_DRAFT_PTR(_BYTE, (*SF_DRAFT_PTR(_DWORD, (a1 + 8)) + 11)) &= 0xF9u;
-    return 1;
-}

@@ -243,3 +243,17 @@ def frame_positions_contract_native():
 @pytest.fixture(scope='session')
 def prototype_frame_positions_contract_native():
     return ctypes.CDLL(str(build(prototype=True,stub_frame_positions=True)))
+
+@pytest.fixture(scope='session')
+def real_texture_hog_native(native):return native
+
+@pytest.fixture(scope='session')
+def prototype_real_texture_hog_native(prototype_native):return prototype_native
+
+@pytest.fixture(scope='session')
+def texture_hog_contract_native():
+    return ctypes.CDLL(str(build(stub_texture_hog=True)))
+
+@pytest.fixture(scope='session')
+def prototype_texture_hog_contract_native():
+    return ctypes.CDLL(str(build(prototype=True,stub_texture_hog=True)))

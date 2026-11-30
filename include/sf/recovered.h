@@ -741,4 +741,136 @@ SF_API void EGSDisplayRegisterScrimModel(uint32_t model);
 _Static_assert(sizeof(SfDefaultCameraPrefix)==0xa0 && offsetof(SfDefaultCameraPrefix,reference_animation_9c)==0x9c,"bounded camera-array prefix view");
 #endif
 
+/* Authored bounded offset views, not original game object/type names. */
+typedef struct SfCollisionBoxOwner12 {
+    uint32_t opaque_00[2];
+    uint32_t pointer_08;
+} SfCollisionBoxOwner12;
+typedef struct SfCollisionBoxFlags12 {
+    uint8_t opaque_00[11];
+    uint8_t flags_0b;
+} SfCollisionBoxFlags12;
+SF_API int32_t CobjAddCollisionBoxGobj(SfCollisionBoxOwner12 *owner,uint32_t unused_1,uint32_t unused_2,uint8_t enable_bit_1,uint8_t enable_bit_2);
+SF_API int32_t CobjRemoveCollisionBoxGobj(SfCollisionBoxOwner12 *owner);
+#ifdef SF_PS1_MATCHING
+#define SF_COBJ_FLAGS(owner) ((SfCollisionBoxFlags12 *)(uintptr_t)((owner)->pointer_08))
+#else
+void *sf_collision_box_pointer(uint32_t address);
+#define SF_COBJ_FLAGS(owner) ((volatile SfCollisionBoxFlags12 *)sf_collision_box_pointer(((volatile SfCollisionBoxOwner12 *)(owner))->pointer_08))
+_Static_assert(sizeof(SfCollisionBoxOwner12)==12 && offsetof(SfCollisionBoxOwner12,pointer_08)==8,"collision owner prefix");
+_Static_assert(sizeof(SfCollisionBoxFlags12)==12 && offsetof(SfCollisionBoxFlags12,flags_0b)==11,"collision flags prefix");
+#endif
+
+typedef struct SfHogHandleView4 {uint32_t image;} SfHogHandleView4;
+typedef struct SfHogHeaderView20 {
+    uint32_t opaque00;
+    int32_t count;
+    uint32_t entries,names,payload;
+} SfHogHeaderView20;
+SF_API uint32_t EGSHogGetBlock(SfHogHandleView4 *handle,int32_t index,uint32_t *output);
+SF_API uint32_t EGSHogGetBlockByName(SfHogHandleView4 *handle,const char *name,uint32_t *output);
+int32_t sf_hog_compare(const char *name,const char *entry);
+#ifdef SF_PS1_MATCHING
+#define SF_HOG_HANDLE(p) (p)
+#define SF_HOG_HEADER(a) ((SfHogHeaderView20 *)(uintptr_t)(a))
+#define SF_HOG_WORD(a) ((uint32_t *)(uintptr_t)(a))
+#define SF_HOG_BYTE(a) ((uint8_t *)(uintptr_t)(a))
+#define SF_HOG_OUTPUT(p) (p)
+#else
+void *sf_hog_pointer(uintptr_t address);
+#define SF_HOG_HANDLE(p) ((volatile SfHogHandleView4 *)sf_hog_pointer((uintptr_t)(p)))
+#define SF_HOG_HEADER(a) ((volatile SfHogHeaderView20 *)sf_hog_pointer((uintptr_t)(a)))
+#define SF_HOG_WORD(a) ((volatile uint32_t *)sf_hog_pointer((uintptr_t)(a)))
+#define SF_HOG_BYTE(a) ((volatile uint8_t *)sf_hog_pointer((uintptr_t)(a)))
+#define SF_HOG_OUTPUT(p) ((volatile uint32_t *)sf_hog_pointer((uintptr_t)(p)))
+#endif
+
+#ifndef SF_PS1_MATCHING
+_Static_assert(sizeof(SfHogHandleView4)==4,"archive handle prefix");
+_Static_assert(sizeof(SfHogHeaderView20)==20 && offsetof(SfHogHeaderView20,count)==4,"archive header prefix");
+#endif
+
+SF_API uint32_t SpriteInitTextureRam(uint32_t archive,uint32_t name,SfSpriteRecord44 *output);
+SF_API uint32_t SpriteCreateFootFx(uint32_t archive);
+SF_API uint32_t EGSTextureCreate(SfSpriteRecord44 *texture);
+uint32_t sf_create_hog_block(uint32_t archive,uint32_t name,SfSpriteRecord44 *output);
+void sf_create_tim_info(uint32_t *data,uint32_t *output);
+#ifdef SF_PS1_MATCHING
+extern uint32_t sf_footfx_first_name,sf_footfx_second_name;
+#define SF_CREATE_RECORD(p) (p)
+#define SF_CREATE_WORD(p) ((uint32_t *)(uintptr_t)(p))
+#define SF_CREATE_BYTE(p) ((uint8_t *)(p))
+#define SF_CREATE_INFO(p) (&(p)->word[3])
+#define SF_CREATE_DATA_NEXT(p) ((p)+1)
+#else
+void *sf_create_pointer(uintptr_t address);
+#define SF_CREATE_RECORD(p) ((volatile SfSpriteRecord44 *)sf_create_pointer((uintptr_t)(p)))
+#define SF_CREATE_WORD(p) ((volatile uint32_t *)sf_create_pointer((uintptr_t)(p)))
+#define SF_CREATE_BYTE(p) ((volatile uint8_t *)sf_create_pointer((uintptr_t)(p)))
+#define SF_CREATE_INFO(p) ((uint32_t *)((uintptr_t)(p)+12u))
+#define SF_CREATE_DATA_NEXT(p) ((uint32_t *)(uintptr_t)((uint32_t)(uintptr_t)(p)+4u))
+#ifdef SF_PROTOTYPE_19981111
+#define SF_CREATE_NAMES_ADDRESS 0x8010f864u
+#else
+#define SF_CREATE_NAMES_ADDRESS 0x80115ef4u
+#endif
+#define sf_footfx_first_name (*SF_CREATE_WORD(SF_CREATE_NAMES_ADDRESS))
+#define sf_footfx_second_name (*SF_CREATE_WORD(SF_CREATE_NAMES_ADDRESS+4u))
+#endif
+
+#ifdef SF_PROTOTYPE_19981111
+#define SF_PARTICLE_POINT_ADDR 0x8011d150u
+#define SF_PARTICLE_DIRECTION_ADDR 0x8011d180u
+#define SF_PARTICLE_KIND_ADDR 0x801100a4u
+#define SF_PARTICLE_LIFE_ADDR 0x801100b8u
+#define SF_PARTICLE_COLOR_ADDR 0x801100bcu
+#define SF_PARTICLE_FADE_ADDR 0x801100c0u
+#define SF_PARTICLE_SPREAD_ADDR 0x801100c4u
+#define SF_PARTICLE_MODE_ADDR 0x801100c8u
+#else
+#define SF_PARTICLE_POINT_ADDR 0x8011ce48u
+#define SF_PARTICLE_DIRECTION_ADDR 0x8011ce78u
+#define SF_PARTICLE_KIND_ADDR 0x80116714u
+#define SF_PARTICLE_LIFE_ADDR 0x801166d0u
+#define SF_PARTICLE_COLOR_ADDR 0x801166d4u
+#define SF_PARTICLE_FADE_ADDR 0x801166d8u
+#define SF_PARTICLE_SPREAD_ADDR 0x80116724u
+#define SF_PARTICLE_MODE_ADDR 0x80116728u
+#endif
+/* Authored global names and word views; original data symbols/types unknown. */
+#ifdef SF_PS1_MATCHING
+extern SfOffset4 sf_particle_emitter_point;
+extern SfVector3 sf_particle_direction;
+extern uint32_t sf_particle_emitter_kind;
+extern uint32_t sf_particle_life_word,sf_particle_color_word,sf_particle_fade_word;
+extern uint32_t sf_particle_spread_word,sf_particle_direction_mode;
+#define PARTICLE_POINT(i) sf_particle_emitter_point.word[i]
+#define PARTICLE_DIRECTION(i) sf_particle_direction.word[i]
+#define PARTICLE_INPUT(type,pointer) ((type *)(pointer))
+#define PARTICLE_SRA(value,bits) ((uint32_t)((int32_t)(value)>>(bits)))
+#else
+/* One authored host address backing preserves sparse original aliases. This
+ * arena is compatibility storage, not an original allocation/ownership claim. */
+extern uint32_t sf_particle_host_words[0x8000];
+#define PARTICLE_HOST_WORD(address) (((volatile uint32_t *)sf_particle_host_words)[((address)-0x80100000u)/4u])
+#define PARTICLE_POINT(i) PARTICLE_HOST_WORD(SF_PARTICLE_POINT_ADDR+4u*(i))
+#define PARTICLE_DIRECTION(i) PARTICLE_HOST_WORD(SF_PARTICLE_DIRECTION_ADDR+4u*(i))
+#define sf_particle_emitter_kind PARTICLE_HOST_WORD(SF_PARTICLE_KIND_ADDR)
+#define sf_particle_life_word PARTICLE_HOST_WORD(SF_PARTICLE_LIFE_ADDR)
+#define sf_particle_color_word PARTICLE_HOST_WORD(SF_PARTICLE_COLOR_ADDR)
+#define sf_particle_fade_word PARTICLE_HOST_WORD(SF_PARTICLE_FADE_ADDR)
+#define sf_particle_spread_word PARTICLE_HOST_WORD(SF_PARTICLE_SPREAD_ADDR)
+#define sf_particle_direction_mode PARTICLE_HOST_WORD(SF_PARTICLE_MODE_ADDR)
+#define PARTICLE_INPUT(type,pointer) ((volatile type *)(pointer))
+static inline uint32_t sf_particle_sra(uint32_t word,uint32_t bits)
+{
+    return(word>>bits)|((0u-(word>>31))<<(32u-bits));
+}
+#define PARTICLE_SRA(value,bits) sf_particle_sra((uint32_t)(value),(bits))
+#endif
+SF_API void ParticleInitEmitterPoint(const SfOffset4 *point);
+SF_API void ParticleInitLifeColorNoInfrared(uint32_t life,uint32_t color);
+SF_API void ParticleInitDirection(const SfVector3 *direction,int32_t spread,uint32_t mode);
+SF_API void ParticleInitNegativeDirection(const SfVector3 *direction,int32_t spread,uint32_t mode);
+
 #endif

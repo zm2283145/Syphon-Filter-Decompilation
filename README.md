@@ -3,7 +3,7 @@
 [![ByteMatch](https://bytematch.dev/zm2283145/Syphon-Filter-Decompilation.svg?version=SCUS_942.40_MAIN&label=Main%20core%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/Syphon-Filter-Decompilation/SCUS_942.40_MAIN)
 
 The PS1 matching build produces a genuine objdiff report for ByteMatch.
-Current main-core coverage: **13,484 / 975,656 bytes (1.3820%)**, from 111
+Current main-core coverage: **14,556 / 975,656 bytes (1.4919%)**, from 122
 exactly matching C routines. Overlays and data are outside this scope.
 See [matching build](docs/MATCHING.md) and [tracker setup](docs/BYTEMATCH.md).
 The [matching workflow](docs/MATCHING_WORKFLOW.md) documents cached development
@@ -29,18 +29,18 @@ not every regional release or disc bearing the same version label.
 - The initial layout migration moved 68 existing definitions into 12 modules.
 - All 35 confirmed original relative source paths represented; unassigned paths
   are explicitly labeled, uncompiled placeholders.
-- 111 camera, joystick, animation, frame, interface, texture, text,
+- 122 camera, joystick, animation, frame, interface, texture, text,
   pickup, target, physics, file, archive, list, memory and math routines
   reconstructed and compared with original MIPS code, including adapters and
-  dispatch. 110 have prototype counterparts; one transform wrapper
+  dispatch. 121 have prototype counterparts; one transform wrapper
   is verified only in the supplied retail builds.
-- All 111 compile and link to the exact supplied retail bytes at their
+- All 122 compile and link to the exact supplied retail bytes at their
   original addresses using the pinned PS1 toolchain.
-- The report lists 1,964 provisional main-core code spans: 111 matched
-  and 1,853 unmatched. Six spans begin at explicitly unidentified boundaries
+- The report lists 1,964 provisional main-core code spans: 122 matched
+  and 1,842 unmatched. Six spans begin at explicitly unidentified boundaries
   after reconstructed functions. This is not the final game function count.
 - Report units are build groups, not a count of original source files or tasks.
-  The current 152 groups include unknown ranges containing many function spans.
+  The current 167 groups include unknown ranges containing many function spans.
 
 Three additional portable numeric candidates have scoped scalar behavior tests.
 They remain nonmatching and host-only; the production SDK routes are preserved.

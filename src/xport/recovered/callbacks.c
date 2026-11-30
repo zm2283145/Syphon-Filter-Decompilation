@@ -488,6 +488,42 @@ case 0x800DCA6Cu:
         sf_EGSDisplayRegisterScrimModel(args[0]);
         *result=0;
         return 1;
+/* Merge into existing sf_recovered_callbacks; retain five-word ABI. */
+    case 0x80073D88u:
+        if(argc<5u || args==NULL)return -5;
+        *result=(uint32)sf_CobjAddCollisionBoxGobj((sint32)args[0],(sint32)args[1],(sint32)args[2],(sint8)args[3],(sint8)args[4]);
+        return 1;
+    case 0x80073DD8u:
+        if(argc<1u || args==NULL)return -1;
+        *result=(uint32)sf_CobjRemoveCollisionBoxGobj((sint32)args[0]);
+        return 1;
+    case 0x800DFCF4u:
+        if (argc<3u || args==NULL) return -3;
+        *result=(uint32)sf_EGSHogGetBlock(args[0],(sint32)args[1],args[2]);return 1;
+    case 0x800DFD64u:
+        if (argc<3u || args==NULL) return -3;
+        *result=(uint32)sf_EGSHogGetBlockByName((sint32)args[0],(sint32)args[1],args[2]);return 1;
+    case 0x80039718u:
+        if (argc<3u || args==NULL) return -3;
+        *result=sf_SpriteInitTextureRam(args[0],args[1],args[2]);return 1;
+    case 0x80039FDCu:
+        if (argc<1u || args==NULL) return -1;
+        *result=sf_SpriteCreateFootFx(args[0]);return 1;
+    case 0x800DDD24u:
+        if (argc<1u || args==NULL) return -1;
+        *result=sf_EGSTextureCreate(args[0]);return 1;
+case 0x8004C354u:
+    if(argc<1u || args==NULL)return -1;
+    *result=(uint32)sf_ParticleInitEmitterPoint(args[0]);return 1;
+case 0x8004C5DCu:
+    if(argc<2u || args==NULL)return -2;
+    sf_ParticleInitLifeColorNoInfrared(args[0],args[1]);*result=0;return 1;
+case 0x8004C70Cu:
+    if(argc<3u || args==NULL)return -3;
+    *result=(uint32)sf_ParticleInitDirection(args[0],(sint32)args[1],(sint32)args[2]);return 1;
+case 0x8004C758u:
+    if(argc<3u || args==NULL)return -3;
+    *result=(uint32)sf_ParticleInitNegativeDirection(args[0],(sint32)args[1],(sint32)args[2]);return 1;
     default:
         return 0;
     }

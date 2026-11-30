@@ -180,24 +180,9 @@ sint32 sf_EGSTextureCreateSprite(sint32 a1, sint32 a2, sint16 a3, sint16 a4, sin
     return result;
 }
 
-/* EGSTextureCreate: relocation_unique_candidate; file: name_prefix_inference.
- * Moved from game_batch54.c; upstream implementation remains unverified. */
-sint32 sf_EGSTextureCreate(sint32 a1)
-{
-    FUNCTION_MARKER(0x800DDD24u, "SCUS_942.40");
-    _DWORD *v2;
-    int result;
+/* EGSTextureCreate reconstruction appears below; existing placement remains
+ * prefix inference, with no direct original filename ownership proof. */
 
-    v2 = SF_DRAFT_PTR(_DWORD, *SF_DRAFT_PTR(uint32, (uint32)a1));
-    if (!v2 || *v2 != 16)
-        return 19;
-    sf_GsGetTimInfo(sf_draft_guest_address(v2 + 1), (uint32)a1 + 12u);
-    result = 0;
-    *SF_DRAFT_PTR(_DWORD, (a1 + 40)) = 0;
-    *SF_DRAFT_PTR(_BYTE, (a1 + 9)) = 0;
-    *SF_DRAFT_PTR(_BYTE, (a1 + 8)) = 0;
-    return result;
-}
 
 /* Existing egstex.c placement is prefix inference, not a direct filename proof. */
 uint32 sf_EGSTextureGetSpriteXY(uint32 sprite,uint32 output)
@@ -216,5 +201,24 @@ uint32 sf_EGSTextureGetSpriteXY(uint32 sprite,uint32 output)
     SF_XY_HALF(output+2u)=(uint16)(SF_XY_HALF(sprite+6u)+SF_XY_HALF(origin+2u));
 #undef SF_XY_HALF
 #undef SF_XY_RAM
+    return 0;
+}
+
+uint32 sf_EGSTextureCreate(uint32 texture)
+{
+    FUNCTION_MARKER(0x800DDD24u,"SCUS_942.40");
+#define SF_CT_RAM(a) ((uint32)(a)<0x00200000u?((uint32)(a)|0x80000000u):(uint32)(a))
+#define SF_CT_WORD(a) (*SF_DRAFT_PTR(volatile uint32,SF_CT_RAM(a)))
+#define SF_CT_BYTE(a) (*SF_DRAFT_PTR(volatile uint8,SF_CT_RAM(a)))
+    uint32 data=SF_CT_WORD(texture);
+    if (data==0 || SF_CT_WORD(data)!=16u)
+        return 19;
+    sf_GsGetTimInfo(data+4u,texture+12u);
+    SF_CT_WORD(texture+40u)=0;
+    SF_CT_BYTE(texture+9u)=0;
+    SF_CT_BYTE(texture+8u)=0;
+#undef SF_CT_BYTE
+#undef SF_CT_WORD
+#undef SF_CT_RAM
     return 0;
 }

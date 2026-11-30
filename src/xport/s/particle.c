@@ -559,24 +559,9 @@ sint32 sf_ParticleInitLifeColor(sint32 a1, uint32 a2)
     return result;
 }
 
-/* ParticleInitNegativeDirection: relocation_unique_candidate; file: name_prefix_inference.
- * Moved from game_batch35.c; upstream implementation remains unverified. */
-sint32 sf_ParticleInitNegativeDirection(uint32 a1, sint32 a2, sint32 a3)
-{
-    FUNCTION_MARKER(0x8004C758u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    _DWORD *a1_view = SF_DRAFT_PTR(_DWORD, a1);
-    int v4;
-    int result;
-    (*SF_DRAFT_PTR(uint32, 0x8011CE78u)) = (sint32)(0u - (*a1_view)) - (a2 >> 1);
-    (*SF_DRAFT_PTR(uint32, 0x8011CE7Cu)) = (sint32)(0u - (a1_view[1])) - (a2 >> 1);
-    v4 = a1_view[2];
-    *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2748)) = a2 >> 8;
-    *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2752)) = a3;
-    result = -v4 - (a2 >> 1);
-    (*SF_DRAFT_PTR(uint32, 0x8011CE80u)) = result;
-    return result;
-}
+/* ParticleInitNegativeDirection: verified reconstruction below; existing particle.c
+ * placement remains prefix inference, not direct filename ownership. */
+
 
 /* ParticleUpdateTracer: relocation_edge_corroborated_candidate; file: name_prefix_inference.
  * Moved from game_batch36.c; upstream implementation remains unverified. */
@@ -667,24 +652,9 @@ sint32 sf_ParticleUpdateTracer(sint32 a1)
     return result;
 }
 
-/* ParticleInitNegativeDirection: relocation_unique_candidate; file: name_prefix_inference.
- * Moved from game_batch38.c; upstream implementation remains unverified. */
-sint32 sf_ParticleInitNegativeDirection(uint32 a1, sint32 a2, sint32 a3)
-{
-    FUNCTION_MARKER(0x8004C758u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    _DWORD *a1_view = SF_DRAFT_PTR(_DWORD, a1);
-    int v4;
-    int result;
-    (*SF_DRAFT_PTR(uint32, 0x8011CE78u)) = -*a1_view - (a2 >> 1);
-    (*SF_DRAFT_PTR(uint32, 0x8011CE7Cu)) = -a1_view[1] - (a2 >> 1);
-    v4 = a1_view[2];
-    *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2748)) = a2 >> 8;
-    *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2752)) = a3;
-    result = -v4 - (a2 >> 1);
-    (*SF_DRAFT_PTR(uint32, 0x8011CE80u)) = result;
-    return result;
-}
+/* ParticleInitNegativeDirection: verified reconstruction below; existing particle.c
+ * placement remains prefix inference, not direct filename ownership. */
+
 
 /* ParticleInitLifeColorFade: relocation_unique_candidate; file: name_prefix_inference.
  * Moved from game_batch48.c; upstream implementation remains unverified. */
@@ -709,44 +679,102 @@ sint32 sf_ParticleInitLifeColorFade(sint32 A0, sint32 a2)
     return result;
 }
 
-/* ParticleInitDirection: relocation_unique_candidate; file: name_prefix_inference.
- * Moved from game_batch57.c; upstream implementation remains unverified. */
-sint32 sf_ParticleInitDirection(uint32 a1, sint32 a2, sint32 a3)
-{
-    _DWORD *native_a1 = SF_DRAFT_PTR(_DWORD, a1);
-    FUNCTION_MARKER(0x8004C70Cu, "SCUS_942.40");
-    int v3 = SF_DRAFT_GP;
-    int v4;
-    int result;
+/* ParticleInitDirection: verified reconstruction below; existing particle.c
+ * placement remains prefix inference, not direct filename ownership. */
 
-    (*SF_DRAFT_PTR(uint32, 0x8011CE78u)) = *native_a1 - (a2 >> 1);
-    (*SF_DRAFT_PTR(uint32, 0x8011CE7Cu)) = native_a1[1] - (a2 >> 1);
-    v4 = native_a1[2];
-    *SF_DRAFT_PTR(_DWORD, (v3 + 2748)) = a2 >> 8;
-    *SF_DRAFT_PTR(_DWORD, (v3 + 2752)) = a3;
-    result = v4 - (a2 >> 1);
-    (*SF_DRAFT_PTR(uint32, 0x8011CE80u)) = result;
-    return result;
+
+/* ParticleInitEmitterPoint: verified reconstruction below; existing particle.c
+ * placement remains prefix inference, not direct filename ownership. */
+
+
+/* MAP identities verified; no new direct source-file ownership claim. */
+sint32 sf_ParticleInitEmitterPoint(uint32 point)
+{
+#define PG_WORD(address) (*SF_DRAFT_PTR(volatile uint32,(address)))
+#define PG_SRA(word,bits) (((uint32)(word)>>(bits))|((0u-((uint32)(word)>>31))<<(32u-(bits))))
+#ifdef SF_PROTOTYPE_19981111
+    const uint32 sf_particle_point_addr=0x8011d150u;
+    const uint32 sf_particle_kind_addr=0x801100a4u;
+#else
+    const uint32 sf_particle_point_addr=0x8011ce48u;
+    const uint32 sf_particle_kind_addr=0x80116714u;
+#endif
+
+    uint32 x,y,z,fourth;
+    FUNCTION_MARKER(0x8004C354u,"SCUS_942.40");
+    PG_WORD(sf_particle_kind_addr)=0;
+    x=PG_WORD(point);y=PG_WORD(point+4u);z=PG_WORD(point+8u);
+    PG_WORD(sf_particle_point_addr)=x;PG_WORD(sf_particle_point_addr+4u)=y;PG_WORD(sf_particle_point_addr+8u)=z;
+    fourth=PG_WORD(point+12u);PG_WORD(sf_particle_point_addr+12u)=fourth;
+    return(sint32)fourth;
+#undef PG_WORD
+#undef PG_SRA
 }
 
-/* ParticleInitEmitterPoint: relocation_unique_candidate; file: name_prefix_inference.
- * Moved from game_batch57.c; upstream implementation remains unverified. */
-sint32 sf_ParticleInitEmitterPoint(uint32 a1)
+void sf_ParticleInitLifeColorNoInfrared(uint32 life,uint32 color)
 {
-    int *native_a1 = SF_DRAFT_PTR(int, a1);
-    FUNCTION_MARKER(0x8004C354u, "SCUS_942.40");
-    int v1 = SF_DRAFT_GP;
-    int v2;
-    int v3;
-    int result;
+#define PG_WORD(address) (*SF_DRAFT_PTR(volatile uint32,(address)))
+#define PG_SRA(word,bits) (((uint32)(word)>>(bits))|((0u-((uint32)(word)>>31))<<(32u-(bits))))
+#ifdef SF_PROTOTYPE_19981111
+    const uint32 sf_particle_life_addr=0x801100b8u;
+    const uint32 sf_particle_color_addr=0x801100bcu;
+    const uint32 sf_particle_fade_addr=0x801100c0u;
+#else
+    const uint32 sf_particle_life_addr=0x801166d0u;
+    const uint32 sf_particle_color_addr=0x801166d4u;
+    const uint32 sf_particle_fade_addr=0x801166d8u;
+#endif
 
-    *SF_DRAFT_PTR(_DWORD, (v1 + 2732)) = 0;
-    v2 = native_a1[1];
-    v3 = native_a1[2];
-    (*SF_DRAFT_PTR(uint32, 0x8011CE48u)) = *native_a1;
-    (*SF_DRAFT_PTR(uint32, 0x8011CE4Cu)) = v2;
-    (*SF_DRAFT_PTR(uint32, 0x8011CE50u)) = v3;
-    result = native_a1[3];
-    (*SF_DRAFT_PTR(uint32, 0x8011CE54u)) = result;
-    return result;
+    FUNCTION_MARKER(0x8004C5DCu,"SCUS_942.40");
+    PG_WORD(sf_particle_life_addr)=life;PG_WORD(sf_particle_color_addr)=color;PG_WORD(sf_particle_fade_addr)=0;
+#undef PG_WORD
+#undef PG_SRA
+}
+
+sint32 sf_ParticleInitDirection(uint32 direction,sint32 spread,sint32 mode)
+{
+#define PG_WORD(address) (*SF_DRAFT_PTR(volatile uint32,(address)))
+#define PG_SRA(word,bits) (((uint32)(word)>>(bits))|((0u-((uint32)(word)>>31))<<(32u-(bits))))
+#ifdef SF_PROTOTYPE_19981111
+    const uint32 sf_particle_direction_addr=0x8011d180u;
+    const uint32 sf_particle_spread_addr=0x801100c4u;
+    const uint32 sf_particle_mode_addr=0x801100c8u;
+#else
+    const uint32 sf_particle_direction_addr=0x8011ce78u;
+    const uint32 sf_particle_spread_addr=0x80116724u;
+    const uint32 sf_particle_mode_addr=0x80116728u;
+#endif
+
+    uint32 z,result;
+    FUNCTION_MARKER(0x8004C70Cu,"SCUS_942.40");
+    PG_WORD(sf_particle_direction_addr)=PG_WORD(direction)-PG_SRA(spread,1);
+    PG_WORD(sf_particle_direction_addr+4u)=PG_WORD(direction+4u)-PG_SRA(spread,1);
+    z=PG_WORD(direction+8u);PG_WORD(sf_particle_spread_addr)=PG_SRA(spread,8);PG_WORD(sf_particle_mode_addr)=(uint32)mode;
+    result=z-PG_SRA(spread,1);PG_WORD(sf_particle_direction_addr+8u)=result;return(sint32)result;
+#undef PG_WORD
+#undef PG_SRA
+}
+
+sint32 sf_ParticleInitNegativeDirection(uint32 direction,sint32 spread,sint32 mode)
+{
+#define PG_WORD(address) (*SF_DRAFT_PTR(volatile uint32,(address)))
+#define PG_SRA(word,bits) (((uint32)(word)>>(bits))|((0u-((uint32)(word)>>31))<<(32u-(bits))))
+#ifdef SF_PROTOTYPE_19981111
+    const uint32 sf_particle_direction_addr=0x8011d180u;
+    const uint32 sf_particle_spread_addr=0x801100c4u;
+    const uint32 sf_particle_mode_addr=0x801100c8u;
+#else
+    const uint32 sf_particle_direction_addr=0x8011ce78u;
+    const uint32 sf_particle_spread_addr=0x80116724u;
+    const uint32 sf_particle_mode_addr=0x80116728u;
+#endif
+
+    uint32 z,result;
+    FUNCTION_MARKER(0x8004C758u,"SCUS_942.40");
+    PG_WORD(sf_particle_direction_addr)=(0u-PG_WORD(direction))-PG_SRA(spread,1);
+    PG_WORD(sf_particle_direction_addr+4u)=(0u-PG_WORD(direction+4u))-PG_SRA(spread,1);
+    z=PG_WORD(direction+8u);PG_WORD(sf_particle_spread_addr)=PG_SRA(spread,8);PG_WORD(sf_particle_mode_addr)=(uint32)mode;
+    result=(0u-z)-PG_SRA(spread,1);PG_WORD(sf_particle_direction_addr+8u)=result;return(sint32)result;
+#undef PG_WORD
+#undef PG_SRA
 }

@@ -958,6 +958,148 @@
       "prototype": "0x800C5D48",
       "prototype_size": 12,
       "prototype_target_sha256": "f8078bfcbf0c65c1535ba682e5ad10bfb0ed5e0506d1f02951afdbeb5fedb107"
+    },
+    {
+      "name": "CobjAddCollisionBoxGobj",
+      "address": "0x80073D88",
+      "size": 80,
+      "target_sha256": "38bca0f4721cadf780c6f4d179f4bcb5422fd5b83076528240e8eeeb0e9251ce",
+      "prototype": "0x800738FC",
+      "prototype_size": 80,
+      "prototype_target_sha256": "38bca0f4721cadf780c6f4d179f4bcb5422fd5b83076528240e8eeeb0e9251ce"
+    },
+    {
+      "name": "CobjRemoveCollisionBoxGobj",
+      "address": "0x80073DD8",
+      "size": 32,
+      "target_sha256": "949c4943a7b5b3ca885e7544aee65a5c7dbf763e33d47bd2b1ff94a993f1f3b7",
+      "prototype": "0x8007394C",
+      "prototype_size": 32,
+      "prototype_target_sha256": "949c4943a7b5b3ca885e7544aee65a5c7dbf763e33d47bd2b1ff94a993f1f3b7"
+    },
+    {
+      "name": "EGSHogGetBlock",
+      "address": "0x800dfcf4",
+      "size": 112,
+      "prototype": "0x800d9980",
+      "prototype_size": 112,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "f0f02b3d084296f85f38ac50bb90a59c69ad2328af11fedc444dd974c45854f8",
+      "prototype_target_sha256": "03e0e22319dc88d02f1c1e8d9200a65b0f84f2f11d8f5861f0d4644e047dd79f"
+    },
+    {
+      "name": "EGSHogGetBlockByName",
+      "address": "0x800dfd64",
+      "size": 332,
+      "prototype": "0x800d99f0",
+      "prototype_size": 332,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "404548c9973c07ed469119e4e8dfad451b349550679ade271952a7b5c7d0f2f4",
+      "prototype_target_sha256": "ef4632369da5026d1cf0bb05ddc57adbb75e704047064222d728ae5bd2bdd652"
+    },
+    {
+      "name": "SpriteInitTextureRam",
+      "address": "0x80039718",
+      "size": 96,
+      "prototype": "0x80039dec",
+      "prototype_size": 96,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "dec5edef665d4325f4de84a5bfa9351003b525f05e39bbeb2a9bb28d8e814c0a",
+      "prototype_target_sha256": "45e0f429d5ef2cb914d5c7bf5cfc5701de74ed0e4ec39cb44423192b1aba5b49"
+    },
+    {
+      "name": "SpriteCreateFootFx",
+      "address": "0x80039fdc",
+      "size": 80,
+      "prototype": "0x8003a6b4",
+      "prototype_size": 80,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "35c5f25efcecbcefc5a0d9e7a8a42d447a746405ee39df83f90fc51a2b63908a",
+      "prototype_target_sha256": "517cdd1892e192868accc996cbd5857f45bd198ab2e461bae79ec4279342229f"
+    },
+    {
+      "name": "EGSTextureCreate",
+      "address": "0x800ddd24",
+      "size": 100,
+      "prototype": "0x800d7944",
+      "prototype_size": 100,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "1aaa9f13e9662924068c0926fbd521b22fd762125c819e46c86781ff31ff43c7",
+      "prototype_target_sha256": "116bceef6a66f330e403fe5270edb16e99b9bbbd5e6e1dec74460650a40706fb"
+    },
+    {
+      "name": "ParticleInitEmitterPoint",
+      "address": "0x8004c354",
+      "size": 56,
+      "prototype": "0x8004cc28",
+      "prototype_size": 56,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "2b01e8a198735a5306d4fb6641d054938a72050a17964672686b19833d91ce6d",
+      "prototype_target_sha256": "2ff6e64555053abecc89cb4edfa24b78698b4c89555ffedab7d0b3503c325d51"
+    },
+    {
+      "name": "ParticleInitLifeColorNoInfrared",
+      "address": "0x8004c5dc",
+      "size": 20,
+      "prototype": "0x8004ceb0",
+      "prototype_size": 20,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "7b31fee0eae597544e27be3eefdae43250505dced6c1d9899f2ee571d2eb41a9",
+      "prototype_target_sha256": "0040a38f3f5a4b71179be8f11b9e3cd704a31269face41686c9ed9298a9a17d9"
+    },
+    {
+      "name": "ParticleInitDirection",
+      "address": "0x8004c70c",
+      "size": 76,
+      "prototype": "0x8004cfe0",
+      "prototype_size": 76,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "9ca9ff9a37fbfa877e12c995c10cc210a88bc917b5d7927e387d0b259873552f",
+      "prototype_target_sha256": "6c6f01f358e12a28347a8ffc53c480f2eba11e1bcf74b2681dd419296901a981",
+      "compiler_extra_flags": [
+        "-fno-schedule-insns"
+      ]
+    },
+    {
+      "name": "ParticleInitNegativeDirection",
+      "address": "0x8004c758",
+      "size": 88,
+      "prototype": "0x8004d02c",
+      "prototype_size": 88,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "b42f0b0ddc58a5db0e99549de3f90ef2ef55ce6c90f93402be45ba4955a7e3ff",
+      "prototype_target_sha256": "694440af1f99cbc958282b73c1acd5e028f85489d0c9e7364ef409e3115fdb5a",
+      "compiler_extra_flags": [
+        "-fno-schedule-insns"
+      ]
     }
   ],
   "external_functions": [
@@ -1169,6 +1311,22 @@
       "name": "sf_stream_cd_control",
       "address": "0x800ED6FC",
       "prototype": "0x800E72EC"
+    },
+    {
+      "name": "sf_hog_compare",
+      "address": "0x800EC884",
+      "prototype": "0x800E64D4",
+      "status": "Verified strcmp BIOS A0/17 trampoline address; comparison implementation remains an explicit unverified boundary"
+    },
+    {
+      "name": "sf_create_hog_block",
+      "address": "0x800DFD64",
+      "prototype": "0x800D99F0"
+    },
+    {
+      "name": "sf_create_tim_info",
+      "address": "0x800E9DB4",
+      "prototype": "0x800E3A04"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -1341,7 +1499,8 @@
       "address": "0x8011AAD0",
       "prototype": "0x80116C58",
       "size": 44,
-      "extent": "Authored one-record base view only; no dereference or actual asset extent proven"
+      "extent": "Reuse existing owner/getter; minimum authored two-record backing. Original total object extent/content unknown; matching unsized extern remains unchanged.",
+      "host_view_size": 88
     },
     {
       "name": "sf_stream_system_state",
@@ -1415,6 +1574,82 @@
       "address": "0x801164DC",
       "prototype": "0x8010FE30",
       "size": 4
+    },
+    {
+      "name": "sf_footfx_first_name",
+      "address": "0x80115ef4",
+      "prototype": "0x8010f864",
+      "size": 4
+    },
+    {
+      "name": "sf_footfx_second_name",
+      "address": "0x80115ef8",
+      "prototype": "0x8010f868",
+      "size": 4
+    },
+    {
+      "name": "sf_particle_emitter_point",
+      "address": "0x8011ce48",
+      "prototype": "0x8011d150",
+      "size": 16,
+      "status": "Authored label from original GP/absolute references; original symbol/type/ownership unknown",
+      "extent": "Observed minimum word/vector view only; sparse host backing does not establish original common allocation"
+    },
+    {
+      "name": "sf_particle_direction",
+      "address": "0x8011ce78",
+      "prototype": "0x8011d180",
+      "size": 12,
+      "status": "Authored label from original GP/absolute references; original symbol/type/ownership unknown",
+      "extent": "Observed minimum word/vector view only; sparse host backing does not establish original common allocation"
+    },
+    {
+      "name": "sf_particle_emitter_kind",
+      "address": "0x80116714",
+      "prototype": "0x801100a4",
+      "size": 4,
+      "status": "Authored label from original GP/absolute references; original symbol/type/ownership unknown",
+      "extent": "Observed minimum word/vector view only; sparse host backing does not establish original common allocation"
+    },
+    {
+      "name": "sf_particle_life_word",
+      "address": "0x801166d0",
+      "prototype": "0x801100b8",
+      "size": 4,
+      "status": "Authored label from original GP/absolute references; original symbol/type/ownership unknown",
+      "extent": "Observed minimum word/vector view only; sparse host backing does not establish original common allocation"
+    },
+    {
+      "name": "sf_particle_color_word",
+      "address": "0x801166d4",
+      "prototype": "0x801100bc",
+      "size": 4,
+      "status": "Authored label from original GP/absolute references; original symbol/type/ownership unknown",
+      "extent": "Observed minimum word/vector view only; sparse host backing does not establish original common allocation"
+    },
+    {
+      "name": "sf_particle_fade_word",
+      "address": "0x801166d8",
+      "prototype": "0x801100c0",
+      "size": 4,
+      "status": "Authored label from original GP/absolute references; original symbol/type/ownership unknown",
+      "extent": "Observed minimum word/vector view only; sparse host backing does not establish original common allocation"
+    },
+    {
+      "name": "sf_particle_spread_word",
+      "address": "0x80116724",
+      "prototype": "0x801100c4",
+      "size": 4,
+      "status": "Authored label from original GP/absolute references; original symbol/type/ownership unknown",
+      "extent": "Observed minimum word/vector view only; sparse host backing does not establish original common allocation"
+    },
+    {
+      "name": "sf_particle_direction_mode",
+      "address": "0x80116728",
+      "prototype": "0x801100c8",
+      "size": 4,
+      "status": "Authored label from original GP/absolute references; original symbol/type/ownership unknown",
+      "extent": "Observed minimum word/vector view only; sparse host backing does not establish original common allocation"
     }
   ]
 }

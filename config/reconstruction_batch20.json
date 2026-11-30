@@ -1,0 +1,298 @@
+{
+  "status": "Eleven ordinary-C routines reproduce complete retail and prototype functions. Shared validation is recorded below; genuine report and fresh ROM-free verification are required for publication.",
+  "functions": [
+    {
+      "name": "CobjAddCollisionBoxGobj",
+      "prototype": "0x800738FC",
+      "retail": "0x80073D88",
+      "size": 80,
+      "returns_value": true,
+      "argument_count": 5,
+      "test_kind": "collision_box_flags",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "compiler_extra_flags": [],
+      "retail_exact_sha256": "38bca0f4721cadf780c6f4d179f4bcb5422fd5b83076528240e8eeeb0e9251ce",
+      "prototype_exact_sha256": "38bca0f4721cadf780c6f4d179f4bcb5422fd5b83076528240e8eeeb0e9251ce"
+    },
+    {
+      "name": "CobjRemoveCollisionBoxGobj",
+      "prototype": "0x8007394C",
+      "retail": "0x80073DD8",
+      "size": 32,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "collision_box_flags",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "compiler_extra_flags": [],
+      "retail_exact_sha256": "949c4943a7b5b3ca885e7544aee65a5c7dbf763e33d47bd2b1ff94a993f1f3b7",
+      "prototype_exact_sha256": "949c4943a7b5b3ca885e7544aee65a5c7dbf763e33d47bd2b1ff94a993f1f3b7"
+    },
+    {
+      "name": "EGSHogGetBlock",
+      "retail": "0x800dfcf4",
+      "prototype": "0x800d9980",
+      "size": 112,
+      "prototype_size": 112,
+      "returns_value": true,
+      "argument_count": 3,
+      "test_kind": "hog",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "compiler_extra_flags": [],
+      "retail_exact_sha256": "f0f02b3d084296f85f38ac50bb90a59c69ad2328af11fedc444dd974c45854f8",
+      "prototype_exact_sha256": "03e0e22319dc88d02f1c1e8d9200a65b0f84f2f11d8f5861f0d4644e047dd79f"
+    },
+    {
+      "name": "EGSHogGetBlockByName",
+      "retail": "0x800dfd64",
+      "prototype": "0x800d99f0",
+      "size": 332,
+      "prototype_size": 332,
+      "returns_value": true,
+      "argument_count": 3,
+      "test_kind": "hog",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "compiler_extra_flags": [],
+      "retail_exact_sha256": "404548c9973c07ed469119e4e8dfad451b349550679ade271952a7b5c7d0f2f4",
+      "prototype_exact_sha256": "ef4632369da5026d1cf0bb05ddc57adbb75e704047064222d728ae5bd2bdd652"
+    },
+    {
+      "name": "SpriteInitTextureRam",
+      "retail": "0x80039718",
+      "prototype": "0x80039dec",
+      "size": 96,
+      "prototype_size": 96,
+      "returns_value": true,
+      "argument_count": 3,
+      "test_kind": "texture_contract_regression",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "compiler_extra_flags": [],
+      "retail_exact_sha256": "dec5edef665d4325f4de84a5bfa9351003b525f05e39bbeb2a9bb28d8e814c0a",
+      "prototype_exact_sha256": "45e0f429d5ef2cb914d5c7bf5cfc5701de74ed0e4ec39cb44423192b1aba5b49"
+    },
+    {
+      "name": "SpriteCreateFootFx",
+      "retail": "0x80039fdc",
+      "prototype": "0x8003a6b4",
+      "size": 80,
+      "prototype_size": 80,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "texture_contract_regression",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "compiler_extra_flags": [],
+      "retail_exact_sha256": "35c5f25efcecbcefc5a0d9e7a8a42d447a746405ee39df83f90fc51a2b63908a",
+      "prototype_exact_sha256": "517cdd1892e192868accc996cbd5857f45bd198ab2e461bae79ec4279342229f"
+    },
+    {
+      "name": "EGSTextureCreate",
+      "retail": "0x800ddd24",
+      "prototype": "0x800d7944",
+      "size": 100,
+      "prototype_size": 100,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "texture_contract_regression",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "compiler_extra_flags": [],
+      "retail_exact_sha256": "1aaa9f13e9662924068c0926fbd521b22fd762125c819e46c86781ff31ff43c7",
+      "prototype_exact_sha256": "116bceef6a66f330e403fe5270edb16e99b9bbbd5e6e1dec74460650a40706fb"
+    },
+    {
+      "name": "ParticleInitEmitterPoint",
+      "retail": "0x8004c354",
+      "prototype": "0x8004cc28",
+      "size": 56,
+      "prototype_size": 56,
+      "returns_value": false,
+      "guest_returns_value": true,
+      "argument_count": 1,
+      "test_kind": "particles",
+      "abi_note": "Native selected void initializer; guest/dispatch preserve observed raw W/final-Z where applicable, not an original source return declaration.",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "compiler_extra_flags": [],
+      "retail_exact_sha256": "2b01e8a198735a5306d4fb6641d054938a72050a17964672686b19833d91ce6d",
+      "prototype_exact_sha256": "2ff6e64555053abecc89cb4edfa24b78698b4c89555ffedab7d0b3503c325d51"
+    },
+    {
+      "name": "ParticleInitLifeColorNoInfrared",
+      "retail": "0x8004c5dc",
+      "prototype": "0x8004ceb0",
+      "size": 20,
+      "prototype_size": 20,
+      "returns_value": false,
+      "guest_returns_value": false,
+      "argument_count": 2,
+      "test_kind": "particles",
+      "abi_note": "Native selected void initializer; guest/dispatch preserve observed raw W/final-Z where applicable, not an original source return declaration.",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "compiler_extra_flags": [],
+      "retail_exact_sha256": "7b31fee0eae597544e27be3eefdae43250505dced6c1d9899f2ee571d2eb41a9",
+      "prototype_exact_sha256": "0040a38f3f5a4b71179be8f11b9e3cd704a31269face41686c9ed9298a9a17d9"
+    },
+    {
+      "name": "ParticleInitDirection",
+      "retail": "0x8004c70c",
+      "prototype": "0x8004cfe0",
+      "size": 76,
+      "prototype_size": 76,
+      "returns_value": false,
+      "guest_returns_value": true,
+      "argument_count": 3,
+      "test_kind": "particles",
+      "abi_note": "Native selected void initializer; guest/dispatch preserve observed raw W/final-Z where applicable, not an original source return declaration.",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "compiler_extra_flags": [
+        "-fno-schedule-insns"
+      ],
+      "retail_exact_sha256": "9ca9ff9a37fbfa877e12c995c10cc210a88bc917b5d7927e387d0b259873552f",
+      "prototype_exact_sha256": "6c6f01f358e12a28347a8ffc53c480f2eba11e1bcf74b2681dd419296901a981"
+    },
+    {
+      "name": "ParticleInitNegativeDirection",
+      "retail": "0x8004c758",
+      "prototype": "0x8004d02c",
+      "size": 88,
+      "prototype_size": 88,
+      "returns_value": false,
+      "guest_returns_value": true,
+      "argument_count": 3,
+      "test_kind": "particles",
+      "abi_note": "Native selected void initializer; guest/dispatch preserve observed raw W/final-Z where applicable, not an original source return declaration.",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "compiler_extra_flags": [
+        "-fno-schedule-insns"
+      ],
+      "retail_exact_sha256": "b42f0b0ddc58a5db0e99549de3f90ef2ef55ce6c90f93402be45ba4955a7e3ff",
+      "prototype_exact_sha256": "694440af1f99cbc958282b73c1acd5e028f85489d0c9e7364ef409e3115fdb5a"
+    }
+  ],
+  "added_matched_code_bytes": 1072,
+  "cumulative_matched_code_bytes": 14556,
+  "cumulative_exact_routines": 122,
+  "definition_consolidations": [
+    {
+      "name": "sf_SpriteInitTextureRam",
+      "before": 2,
+      "after": 1
+    },
+    {
+      "name": "sf_SpriteCreateFootFx",
+      "before": 2,
+      "after": 1
+    },
+    {
+      "name": "sf_ParticleInitNegativeDirection",
+      "before": 2,
+      "after": 1
+    }
+  ],
+  "scope": {
+    "main_core_bytes": 975656,
+    "overlays_included": false,
+    "provisional_code_spans": 1964,
+    "unmatched_code_spans": 1842,
+    "source_entries": 1447,
+    "prototype_only_candidates": 511,
+    "unidentified_boundaries": 6,
+    "report_build_groups": 167,
+    "original_relative_source_paths": 35
+  },
+  "source_attribution": "All eleven prototype names are MAP identities. No new direct filename evidence: descriptive modules, local variables and partial types are authored. Existing egshog.c, egstex.c and particle.c placements remain prefix inference. Original source ownership and complete types remain unresolved.",
+  "abi": {
+    "collision": "Add sets flags bits 2/4 at the referenced object +0x0B according to low bytes of arguments four/five; remove clears both bits. Neither performs list insertion/removal. The add fifth argument is captured before writes, and owner pointers reload for enabled branches.",
+    "hog": "Signed count/index, wrapped 32-bit offsets, complete right-hand side before output aliasing, packed NUL names including empty names, and image/name/count reloads after strcmp preserved.",
+    "creation": "Init returns boolean success, FootFx always performs both calls and returns only the second result, reloading its name after the first. TextureCreate validates word 16, ignores TIM-helper result, then clears word +40 and bytes +9/+8.",
+    "particles": "Native initializers select void APIs; guest/dispatch retain legacy raw W/final-Z results where observed. Point uses XYZ snapshot followed by late W load; direction uses sequential wrapped arithmetic, arithmetic shifts and full mode stores. Original return declarations are unknown."
+  },
+  "compiler_evidence": {
+    "hog": "An authored uninitialized/unaccessed 8-byte SF_PS1_MATCHING frame area reproduces the original 48-byte frame. Its original declaration and purpose are unknown. A clean 40-byte diagnostic differs at a hypothetical callee SP+16/+20 observer; no claim is made that BIOS reads extra arguments.",
+    "particles": "Point uses pinned PSX GCC, NoInfrared uses CDK, direction pair uses PSX with only -fno-schedule-insns. This is an observed matching recipe, not proof of original flags. No assembler instruction substitutions or output patches."
+  },
+  "ownership": {
+    "hog": "Native views are 4-byte handle and 20-byte header prefixes. Canonical guest lookups remain real in every host profile; strcmp is an explicit dependency contract, not a verified BIOS implementation.",
+    "footfx": "Existing owner retained with 88-byte minimum host backing for two 44-byte descriptors. Original array extent unknown. Both name words use canonical guest RAM.",
+    "particles": "Eight bounded linker views; full original data names/types/extent unknown. Native sparse host backing is test-only and separate from production guest RAM."
+  },
+  "profiles": {
+    "default": "Real texture-to-Hog chain; only BIOS comparison and TIM helper remain explicit contracts. Hidden SDK state, asynchronous lifetimes and hardware timing are outside these proofs.",
+    "texture_hog_contract": "Intercepts only a dedicated texture-facing adapter. Does not replace either canonical Hog lookup.",
+    "production": "Only guest reconstructions and thin forwarding adapters are added to the xport project. Host state/providers and native test implementations are excluded."
+  },
+  "behavior_comparisons": {
+    "collision": 48810,
+    "hog_core_and_true64_windows": 6924,
+    "hog_compiled_frame_variants": 768,
+    "isolated_texture": 6912,
+    "real_texture_hog_chain": 576,
+    "particles": 36864,
+    "added_original_comparisons": 100854,
+    "cumulative_original_comparisons": 1457709,
+    "excluded_duplicate_guarded_hog": 2304,
+    "count_scope": "Unique original-versus-C cases across versions and implementation routes once. Repeated hosts/reruns, C-only pointer/arity/isolation tests, original/model-only controls and compiler-only trials excluded."
+  },
+  "validation": {
+    "shared_prototype_slots": 11,
+    "fresh_retail_ps1_slots": 122,
+    "windows_new_and_retained_sprite_tools_focused": 254,
+    "linux_new_and_retained_sprite_tools_focused": 254,
+    "frame_and_matching_tool_tests_per_host": 27,
+    "full_host_suites": {
+      "windows": {
+        "passed": 2144,
+        "skipped": 29,
+        "seconds": 585.008
+      },
+      "linux": {
+        "passed": 2171,
+        "skipped": 2,
+        "seconds": 976.547
+      }
+    },
+    "source_only": "Original inputs, map, assets, compiler artifacts and diagnostic target objects remain ignored. Genuine objdiff report and fresh ROM-free rebuild required before publication.",
+    "final_forwarding_split_focused": {
+      "windows": {
+        "passed": 254,
+        "skipped": 0,
+        "seconds": 116.476
+      },
+      "linux": {
+        "passed": 254,
+        "skipped": 0,
+        "seconds": 154.404
+      }
+    },
+    "forwarding_split_scope": "After full suites, native forwarding was relocated verbatim from the production dependency TU to tools/host_compat/creation_forwarding.c. The production TU retains only the texture-facing canonical guest alias; final affected 254-test suites recompiled and passed on both hosts."
+  }
+}

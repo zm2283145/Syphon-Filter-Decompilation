@@ -69,7 +69,7 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
           stub_magnitude=False, numeric_contract=False, numeric_traps=False,
           real_sprite_xy=False, real_root0=False, root0_gte_contract=False,
           stub_axes_rotation=False, stub_stream_remove=False,
-          stub_frame_positions=False):
+          stub_frame_positions=False, stub_texture_hog=False):
     """Default uses real recovered callees; optional DLL isolates caller contracts.
 
     Optional variants remove explicitly selected native/guest definitions so
@@ -93,6 +93,8 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
     caller tests; normal builds retain the recovered position implementations.
     stub_stream_remove replaces only stream dependency adapters with explicit
     mutation contracts; the canonical list implementation remains available.
+    stub_texture_hog intercepts only the texture-facing archive adapter; both
+    canonical archive lookups remain real in every profile.
     Retained production bodies are unchanged. Its output is kept separate from
     the normal library, including on Windows where loaded DLLs cannot be relinked.
     """
@@ -139,6 +141,7 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
         'axes_rotation_contract' if stub_axes_rotation else '',
         'stream_remove_contract' if stub_stream_remove else '',
         'frame_positions_contract' if stub_frame_positions else '',
+        'texture_hog_contract' if stub_texture_hog else '',
         'prototype' if prototype else '',
         'caller_contract' if stub_activation else 'default_mode_contract' if stub_default_mode else '',
         'finish_contract' if stub_finish_mode else '',
@@ -176,6 +179,10 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
     sources += ['tools/host_compat/'+name for name in ['sdk_get_position_calls.c', 'sdk_rotation_calls.c', 'sdk_math_guest_calls.c', 'sdk_contract_support.c']]
     sources.append('tools/host_compat/interface_calls.c')
     sources.append('tools/host_compat/reference_calls.c')
+    sources.append('tools/host_compat/collision_box_calls.c')
+    sources.append('tools/host_compat/particle_state.c')
+    sources += ['tools/host_compat/hog_calls.c','src/xport/recovered/hog_dependencies.c']
+    sources += ['tools/host_compat/creation_calls.c','tools/host_compat/creation_forwarding.c','src/xport/recovered/creation_dependencies.c']
     sources += ['tools/host_compat/stream_calls.c', 'src/xport/recovered/stream_dependencies.c']
     if stub_axes_rotation:
         sources.append('tools/host_compat/axes_contract.c')
@@ -204,6 +211,8 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
         defines.append('SF_MAGNITUDE_CONTRACT_TEST')
     if numeric_contract:
         defines.append('SF_VECTOR_MATH_CONTRACT_TEST')
+    if stub_texture_hog:
+        defines.append('SF_TEXTURE_HOG_CONTRACT_TEST')
     if stub_stream_remove:
         defines.append('SF_STREAM_REMOVE_CONTRACT_TEST')
     if real_sprite_xy:

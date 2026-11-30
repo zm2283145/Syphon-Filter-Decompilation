@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "06a0dca8e3fec14775832ccbcd406cf92f370a31bc96fa12043ec5de1b5359fb",
+  "source_digest": "48bf852e54efcd0339fd5c2cae691aff146e853e6c8e5fd4f827e9ff110ba599",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -1413,6 +1413,163 @@
       "target_size": 12,
       "compiled_size": 12,
       "compiled_sha256": "12bf35d431c1686ad7aad4cfcf24c4bf6681befd0e761b9bdf67dc3a909f345f",
+      "exact": true
+    },
+    {
+      "name": "CobjAddCollisionBoxGobj",
+      "source_path": "src/recovered/collision_box_flags.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80073D88",
+      "target_size": 80,
+      "compiled_size": 80,
+      "compiled_sha256": "38bca0f4721cadf780c6f4d179f4bcb5422fd5b83076528240e8eeeb0e9251ce",
+      "exact": true
+    },
+    {
+      "name": "CobjRemoveCollisionBoxGobj",
+      "source_path": "src/recovered/collision_box_flags.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80073DD8",
+      "target_size": 32,
+      "compiled_size": 32,
+      "compiled_sha256": "949c4943a7b5b3ca885e7544aee65a5c7dbf763e33d47bd2b1ff94a993f1f3b7",
+      "exact": true
+    },
+    {
+      "name": "EGSHogGetBlock",
+      "source_path": "src/recovered/hog.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800dfcf4",
+      "target_size": 112,
+      "compiled_size": 112,
+      "compiled_sha256": "f0f02b3d084296f85f38ac50bb90a59c69ad2328af11fedc444dd974c45854f8",
+      "exact": true
+    },
+    {
+      "name": "EGSHogGetBlockByName",
+      "source_path": "src/recovered/hog.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800dfd64",
+      "target_size": 332,
+      "compiled_size": 332,
+      "compiled_sha256": "404548c9973c07ed469119e4e8dfad451b349550679ade271952a7b5c7d0f2f4",
+      "exact": true
+    },
+    {
+      "name": "SpriteInitTextureRam",
+      "source_path": "src/recovered/sprite_creation.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80039718",
+      "target_size": 96,
+      "compiled_size": 96,
+      "compiled_sha256": "dec5edef665d4325f4de84a5bfa9351003b525f05e39bbeb2a9bb28d8e814c0a",
+      "exact": true
+    },
+    {
+      "name": "SpriteCreateFootFx",
+      "source_path": "src/recovered/sprite_creation.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80039fdc",
+      "target_size": 80,
+      "compiled_size": 80,
+      "compiled_sha256": "35c5f25efcecbcefc5a0d9e7a8a42d447a746405ee39df83f90fc51a2b63908a",
+      "exact": true
+    },
+    {
+      "name": "EGSTextureCreate",
+      "source_path": "src/recovered/sprite_creation.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800ddd24",
+      "target_size": 100,
+      "compiled_size": 100,
+      "compiled_sha256": "1aaa9f13e9662924068c0926fbd521b22fd762125c819e46c86781ff31ff43c7",
+      "exact": true
+    },
+    {
+      "name": "ParticleInitEmitterPoint",
+      "source_path": "src/recovered/particle_initializers.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8004c354",
+      "target_size": 56,
+      "compiled_size": 56,
+      "compiled_sha256": "2b01e8a198735a5306d4fb6641d054938a72050a17964672686b19833d91ce6d",
+      "exact": true
+    },
+    {
+      "name": "ParticleInitLifeColorNoInfrared",
+      "source_path": "src/recovered/particle_initializers.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8004c5dc",
+      "target_size": 20,
+      "compiled_size": 20,
+      "compiled_sha256": "7b31fee0eae597544e27be3eefdae43250505dced6c1d9899f2ee571d2eb41a9",
+      "exact": true
+    },
+    {
+      "name": "ParticleInitDirection",
+      "source_path": "src/recovered/particle_initializers.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [
+        "-fno-schedule-insns"
+      ],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8004c70c",
+      "target_size": 76,
+      "compiled_size": 76,
+      "compiled_sha256": "9ca9ff9a37fbfa877e12c995c10cc210a88bc917b5d7927e387d0b259873552f",
+      "exact": true
+    },
+    {
+      "name": "ParticleInitNegativeDirection",
+      "source_path": "src/recovered/particle_initializers.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [
+        "-fno-schedule-insns"
+      ],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8004c758",
+      "target_size": 88,
+      "compiled_size": 88,
+      "compiled_sha256": "b42f0b0ddc58a5db0e99549de3f90ef2ef55ce6c90f93402be45ba4955a7e3ff",
       "exact": true
     }
   ]

@@ -1000,6 +1000,122 @@
       "returns_value": false,
       "argument_count": 1,
       "test_kind": "display_reference"
+    },
+    {
+      "name": "CobjAddCollisionBoxGobj",
+      "prototype": "0x800738FC",
+      "retail": "0x80073D88",
+      "size": 80,
+      "returns_value": true,
+      "argument_count": 5,
+      "test_kind": "collision_box_flags"
+    },
+    {
+      "name": "CobjRemoveCollisionBoxGobj",
+      "prototype": "0x8007394C",
+      "retail": "0x80073DD8",
+      "size": 32,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "collision_box_flags"
+    },
+    {
+      "name": "EGSHogGetBlock",
+      "retail": "0x800dfcf4",
+      "prototype": "0x800d9980",
+      "size": 112,
+      "prototype_size": 112,
+      "returns_value": true,
+      "argument_count": 3,
+      "test_kind": "hog"
+    },
+    {
+      "name": "EGSHogGetBlockByName",
+      "retail": "0x800dfd64",
+      "prototype": "0x800d99f0",
+      "size": 332,
+      "prototype_size": 332,
+      "returns_value": true,
+      "argument_count": 3,
+      "test_kind": "hog"
+    },
+    {
+      "name": "SpriteInitTextureRam",
+      "retail": "0x80039718",
+      "prototype": "0x80039dec",
+      "size": 96,
+      "prototype_size": 96,
+      "returns_value": true,
+      "argument_count": 3,
+      "test_kind": "texture_contract_regression"
+    },
+    {
+      "name": "SpriteCreateFootFx",
+      "retail": "0x80039fdc",
+      "prototype": "0x8003a6b4",
+      "size": 80,
+      "prototype_size": 80,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "texture_contract_regression"
+    },
+    {
+      "name": "EGSTextureCreate",
+      "retail": "0x800ddd24",
+      "prototype": "0x800d7944",
+      "size": 100,
+      "prototype_size": 100,
+      "returns_value": true,
+      "argument_count": 1,
+      "test_kind": "texture_contract_regression"
+    },
+    {
+      "name": "ParticleInitEmitterPoint",
+      "retail": "0x8004c354",
+      "prototype": "0x8004cc28",
+      "size": 56,
+      "prototype_size": 56,
+      "returns_value": false,
+      "guest_returns_value": true,
+      "argument_count": 1,
+      "test_kind": "particles",
+      "abi_note": "Native selected void initializer; guest/dispatch preserve observed raw W/final-Z where applicable, not an original source return declaration."
+    },
+    {
+      "name": "ParticleInitLifeColorNoInfrared",
+      "retail": "0x8004c5dc",
+      "prototype": "0x8004ceb0",
+      "size": 20,
+      "prototype_size": 20,
+      "returns_value": false,
+      "guest_returns_value": false,
+      "argument_count": 2,
+      "test_kind": "particles",
+      "abi_note": "Native selected void initializer; guest/dispatch preserve observed raw W/final-Z where applicable, not an original source return declaration."
+    },
+    {
+      "name": "ParticleInitDirection",
+      "retail": "0x8004c70c",
+      "prototype": "0x8004cfe0",
+      "size": 76,
+      "prototype_size": 76,
+      "returns_value": false,
+      "guest_returns_value": true,
+      "argument_count": 3,
+      "test_kind": "particles",
+      "abi_note": "Native selected void initializer; guest/dispatch preserve observed raw W/final-Z where applicable, not an original source return declaration."
+    },
+    {
+      "name": "ParticleInitNegativeDirection",
+      "retail": "0x8004c758",
+      "prototype": "0x8004d02c",
+      "size": 88,
+      "prototype_size": 88,
+      "returns_value": false,
+      "guest_returns_value": true,
+      "argument_count": 3,
+      "test_kind": "particles",
+      "abi_note": "Native selected void initializer; guest/dispatch preserve observed raw W/final-Z where applicable, not an original source return declaration."
     }
   ]
 }

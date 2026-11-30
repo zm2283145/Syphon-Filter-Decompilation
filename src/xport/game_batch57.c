@@ -175,15 +175,7 @@ void sub_800173A0(uint32 flag_address, uint32 context_slot)
 
 // FUNCTION_MARKER 0x80073D88u 0x80073d88
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sf_CobjAddCollisionBoxGobj(sint32 a1, sint32 a2, sint32 a3, sint8 a4, sint8 a9)
-{
-    FUNCTION_MARKER(0x80073D88u, "SCUS_942.40");
-    if (a4)
-        *SF_DRAFT_PTR(_BYTE, (*SF_DRAFT_PTR(_DWORD, (a1 + 8)) + 11)) |= 2u;
-    if (a9)
-        *SF_DRAFT_PTR(_BYTE, (*SF_DRAFT_PTR(_DWORD, (a1 + 8)) + 11)) |= 4u;
-    return 1;
-}
+
 
 // FUNCTION_MARKER 0x800C7B20u 0x800c7b20
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */

@@ -822,3 +822,51 @@ true 64-bit head-window cases. It excludes 4,608 C-only reference sequences,
 original-only stack-alias/read observations, repeated hosts and reruns. Lower
 SDK contracts, driver internals, GTE backend behavior and hardware timing remain
 outside these proofs.
+
+## Archive, texture creation, collision flags and particles (batch 20)
+
+Eleven routines add 1,072 exact bytes, bringing the main-core total to
+**122 routines / 14,556 bytes (1.4919%)**. All eleven also reproduce the complete
+prototype functions. The report has 1,964 provisional spans, 1,842 unmatched
+spans and 167 build groups. See `config/reconstruction_batch20.json`.
+
+Collision add/remove manipulate two flag bits through an owner pointer; their
+names do not imply linked-list operations. Low-byte flag arguments, the fifth
+argument captured before stores, and pointer reloads preserve aliased inputs.
+
+Hog lookups preserve signed counts/indices, packed NUL names, wrapped offsets
+and reloads after the comparison callback. An authored eight-byte frame area
+in the PS1-only source reproduces the observed stack allocation. Its original
+declaration and purpose remain unknown. Tests compare original, exact and clean
+compiler variants, including complete stack memory and a hypothetical callee
+observer. This does not establish BIOS behavior or an original local name.
+Prepare the ignored evidence explicitly after source/header changes:
+
+```sh
+python tests/prepare_hog_frame.py
+python -m pytest -q tests/test_hog_frame.py
+```
+
+Preparation requires local original executables and the pinned matching tools.
+Ordinary tests skip when these inputs/proofs are absent; stale supplied evidence
+fails validation. Generated original objects and diagnostic variants stay local.
+
+Texture creation now composes with the real recovered Hog lookup by default.
+Only its dedicated adapter can be intercepted by the isolated contract profile;
+canonical archive lookups remain real. The FootFx pair reloads its second name
+after the first call and returns the second result. Existing descriptor ownership
+is retained with an 88-byte minimum host backing, without claiming the original
+array extent. BIOS comparison and TIM decoding remain explicit dependencies.
+
+Particle initializers preserve sequential accesses, arithmetic shifts, wrapped
+negation, late fourth-component loading and full mode words. Native APIs select
+void initializers; guest dispatch preserves legacy raw results. Two direction
+routines use the narrowly allowed `-fno-schedule-insns` compiler option, leaving
+the later scheduling pass enabled. This reproduces the target, without proving
+the original build flags. Native sparse state backing is test-only.
+
+No new original filename ownership is established. Existing path placements
+remain labeled as prefix inference; local names and bounded structure views are
+authored. This batch adds 100,854 original-versus-C comparisons, bringing the
+cumulative count to 1,457,709. Repeated hosts/reruns, 2,304 duplicated guarded Hog
+cases, C-only checks and original/model-only controls are excluded.

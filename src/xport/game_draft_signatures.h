@@ -630,7 +630,6 @@ uint32 sub_8002E55C(uint32 entity, sint16 type);
 sint32 sf_ParticleInitEmitterXZPlane(uint32 first, uint32 second, uint32 extent);
 uint32 sf_iInterfaceRadarRemove(void);
 uint32 sub_800861AC(uint16 item, uint8 enabled);
-sint32 sf_SpriteInitTextureRam(sint32 a1, sint32 a2, sint32 a3);
 sint32 sub_80096A30(sint32 a1);
 sint32 sf_sub_80018C0C(sint32 command, uint32 value, uint32 auxiliary, uint32 word, uint32 scratch);
 sint32 sub_8006590C(sint32 a1);
@@ -648,13 +647,11 @@ sint32 sf_iCollisionPhysicsFaceGetFrictionForceValue(sint32 a1, uint32 a2);
 sint32 sub_80085024(uint32 a1);
 sint32 sf_SysUpdateMusicExciteLevel(sint32 a1);
 sint32 sub_80022940(sint32 a1);
-sint32 sf_SpriteCreateFootFx(sint32 a1);
 sint32 sub_8001987C(sint32 a1, uint32 a2, sint8 a3, uint32 a4);
 uint32 sf_SpuWrite(uint32 a1, uint32 a2);
 sint32 sub_8007EC08(sint32 a1, sint8 a2, sint8 a3);
 uint32 sf_EGSDisplayHAGetHipMotionArray(sint32 a1);
 sint32 sf_EGSFileGetBufferSize(sint32 a1, uint32 a2);
-sint32 sf_ParticleInitNegativeDirection(uint32 a1, sint32 a2, sint32 a3);
 sint32 sf_EGSDisplayDeleteSprite(sint32 a1, sint32 a2);
 sint32 sf_EGSDisplayAddPoly(sint32 a1, uint32 a2);
 uint32 sf_FindMIDIDesc(sint32 a1);
@@ -952,7 +949,6 @@ sint32 sf_GameSysJoystickSetMode(sint32 a1);
 sint32 sub_8001B51C(void);
 sint32 sub_800BF09C(sint32 a1);
 sint32 sf_FindSectorInNewMap(sint16 a1, uint32 a2, sint8 a3);
-sint32 sf_EGSTextureCreate(sint32 a1);
 sint32 sub_800447E4(unsigned __int8 a1);
 sint32 sf_EGSMiscMemcpy(uint32 a1, uint32 a2, sint32 a3);
 sint32 sf_RemoveSoundEvent(sint32 a1);
@@ -991,11 +987,9 @@ uint32 sf_TextSetWindowColor(unsigned __int8 a1, sint8 a2, sint8 a3, sint8 a4);
 sint32 sf_EGSDisplayGetHA(sint32 a1, sint32 a2);
 sint32 sf_SetStereoMode(sint16 a1);
 uint32 sf_FindSoundBlockByID(sint32 a1);
-sint32 sf_ParticleInitDirection(uint32 a1, sint32 a2, sint32 a3);
 sint32 sub_80016A14(sint32 a1);
 sint32 sf_EGSListFind(uint32 a1, uint32 a2, sint32 a3);
 sint32 sub_800CDA34(uint32 arg0);
-sint32 sf_ParticleInitEmitterPoint(uint32 a1);
 sint32 sf_EGSFrameSetMatrixParent(sint32 a1, sint32 a2);
 sint32 sub_800EFC84(void);
 sint32 sub_80028F04(uint32 a1, sint32 a2);
@@ -1552,6 +1546,16 @@ void sf_EGSAnimSetReferenceAnim(uint32 reference_animation);
 uint32 sf_EGSDisplayGetDefaultCamera(void);
 void sf_EGSDisplayRegisterScrimModel(uint32 model);
 
+uint32 sf_SpriteInitTextureRam(uint32 archive,uint32 name,uint32 output);
+uint32 sf_SpriteCreateFootFx(uint32 archive);
+uint32 sf_EGSTextureCreate(uint32 texture);
+sint32 sf_texture_hog_get_block_by_name_guest(sint32 archive,sint32 name,uint32 output);
+
+sint32 sf_ParticleInitEmitterPoint(uint32 point);
+void sf_ParticleInitLifeColorNoInfrared(uint32 life,uint32 color);
+sint32 sf_ParticleInitDirection(uint32 direction,sint32 spread,sint32 mode);
+sint32 sf_ParticleInitNegativeDirection(uint32 direction,sint32 spread,sint32 mode);
+
 #endif
 sint32 sub_8014EE38(uint32 record, sint32 kind);
 sint32 sub_80153D88(uint32 record, uint32 output);
@@ -1624,7 +1628,6 @@ uint32 sf_ApplyRotMatrix(uint32 input, uint32 output);
 
 uint32 sub_8004FD20(sint16 identity, uint32 position, sint32 magnitude, sint32 mode);
 
-void sf_ParticleInitLifeColorNoInfrared(uint32 first, uint32 second);
 uint32 sub_8004F378(sint32 unused, uint32 position, sint32 kind, sint32 mode, sint32 identity, sint32 magnitude, sint32 spread);
 
 void sub_80029F74(uint32 queue, uint32 channel, uint32 event, uint32 entity);

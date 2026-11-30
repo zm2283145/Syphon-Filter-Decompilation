@@ -11,7 +11,24 @@ sys.path.insert(0, str(ROOT / 'tools'))
 from bytematch import source_digest
 from elf32 import function_bytes, read_elf, write_text_elf
 from inventory_functions import imported_entries
-from matching import check_report, coverage, function_spans, linker_script, rodata_status, sha
+from matching import check_report, compiler_flags_for, coverage, function_spans, linker_script, rodata_status, sha
+
+
+def test_reviewed_matching_scheduler_flag_is_per_function_and_keeps_baseline():
+    config = dict(compiler_flags=['-quiet','-O2','-G8','-mips1'])
+    assert compiler_flags_for(config,{}) == config['compiler_flags']
+    assert compiler_flags_for(config,dict(compiler_extra_flags=['-fno-schedule-insns'])) == [*config['compiler_flags'],'-fno-schedule-insns']
+    assert config['compiler_flags'] == ['-quiet','-O2','-G8','-mips1']
+
+
+@pytest.mark.parametrize('extra',[
+    ['-fno-schedule-insns','-fno-schedule-insns'],
+    ['-fno-schedule-insns2'], ['-O0'], ['-DSF_FAKE_TARGET'], ['-fno-schedule-insns',None],
+    '-fno-schedule-insns', None,
+])
+def test_unreviewed_or_ambiguous_matching_compiler_flags_still_fail_closed(extra):
+    with pytest.raises(ValueError,match='Unsupported matching compiler flag'):
+        compiler_flags_for(dict(compiler_flags=['-O2']),dict(compiler_extra_flags=extra))
 
 
 def test_linked_elf_preserves_non_16_byte_aligned_function_start(tmp_path):

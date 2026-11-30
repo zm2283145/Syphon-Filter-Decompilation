@@ -200,86 +200,77 @@ LABEL_14:
     return v13;
 }
 
-/* EGSHogGetBlockByName: relocation_unique_candidate; file: name_prefix_inference.
- * Moved from game_batch29.c; upstream implementation remains unverified. */
-sint32 sf_EGSHogGetBlockByName(sint32 a1, sint32 a2, uint32 a3)
+/* EGSHogGetBlockByName: MAP identity and complete counterpart verified.
+ * Existing egshog.c placement remains prefix inference; original ownership unknown. */
+sint32 sf_EGSHogGetBlockByName(sint32 handle_word,sint32 name_word,uint32 output)
 {
-    FUNCTION_MARKER(0x800DFD64u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    _DWORD *a3_view = SF_DRAFT_PTR(_DWORD, a3);
-    int v6;
-    int result;
-    int v8;
-    int v9;
-    uint8 *v11;
-    int v12;
-    if (!a1)
+    FUNCTION_MARKER(0x800DFD64u,"SCUS_942.40");
+#define SF_HN_RAM(a) ((uint32)(a)<0x00200000u?((uint32)(a)|0x80000000u):(uint32)(a))
+#define SF_HN_WORD(a) (*SF_DRAFT_PTR(volatile uint32,SF_HN_RAM(a)))
+#define SF_HN_BYTE(a) (*SF_DRAFT_PTR(volatile uint8,SF_HN_RAM(a)))
+    uint32 handle=(uint32)handle_word,name=(uint32)name_word,image,names,offset=0,index=0;
+    if (handle==0 || (image=SF_HN_WORD(handle))==0 || name==0 || output==0)
         return 1;
-    if (!*SF_DRAFT_PTR(_DWORD, a1))
-        return 1;
-    if (!a2)
-        return 1;
-    v6 = 0;
-    if (!a3_view)
-        return 1;
-    v8 = 0;
-    if (*SF_DRAFT_PTR(int, (*SF_DRAFT_PTR(_DWORD, a1) + 4)) <= 0)
+    if ((sint32)SF_HN_WORD(image+4u)<=0)
         return 5;
-    do
-    {
-        if (!sf_strcmp(a2, *SF_DRAFT_PTR(_DWORD, a1) + *SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, a1) + 12)) + v6))
+    do {
+        image=SF_HN_WORD(handle);
+        if (sf_strcmp(name,image+SF_HN_WORD(image+12u)+offset)==0)
             break;
-        v9 = *SF_DRAFT_PTR(_DWORD, a1) + *SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, a1) + 12));
-        if (*SF_DRAFT_PTR(uint8, (v9 + v6++)))
+        image=SF_HN_WORD(handle);
+        names=image+SF_HN_WORD(image+12u);
         {
-            v11 = SF_DRAFT_PTR(uint8, (v6 + v9));
-            do
-            {
-                v12 = *v11++;
-                ++v6;
-            } while (v12);
+            uint8 first=SF_HN_BYTE(names+offset);
+            ++offset;
+        if (first!=0) {
+            uint32 cursor=names+offset;
+            uint8 byte;
+            do {
+                byte=SF_HN_BYTE(cursor);
+                ++cursor;
+                ++offset;
+            } while (byte!=0);
         }
-        ++v8;
-    } while (v8 < *SF_DRAFT_PTR(sint32, (*SF_DRAFT_PTR(_DWORD, a1) + 4)));
-    result = 0;
-    if (v8 >= *SF_DRAFT_PTR(sint32, (*SF_DRAFT_PTR(_DWORD, a1) + 4)))
+        }
+        ++index;
+        image=SF_HN_WORD(handle);
+    } while ((sint32)index<(sint32)SF_HN_WORD(image+4u));
+    image=SF_HN_WORD(handle);
+    if ((sint32)index>=(sint32)SF_HN_WORD(image+4u))
         return 5;
-    *a3_view = *SF_DRAFT_PTR(_DWORD, a1) + *SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, a1) + 16)) + *SF_DRAFT_PTR(_DWORD, (4 * v8 + *SF_DRAFT_PTR(_DWORD, a1) + *SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, a1) + 8))));
-    return result;
+    {
+        uint32 entry_address=image+SF_HN_WORD(image+8u)+4u*index;
+        uint32 payload=image+SF_HN_WORD(image+16u);
+        uint32 entry=SF_HN_WORD(entry_address);
+        SF_HN_WORD(output)=payload+entry;
+    }
+#undef SF_HN_BYTE
+#undef SF_HN_WORD
+#undef SF_HN_RAM
+    return 0;
 }
 
-/* EGSHogGetBlock: relocation_unique_candidate; file: name_prefix_inference.
- * Moved from game_batch31.c; upstream implementation remains unverified. */
-sint32 sf_EGSHogGetBlock(uint32 a1, sint32 a2, uint32 a3)
+/* EGSHogGetBlock: MAP identity and complete counterpart verified.
+ * Existing egshog.c placement remains prefix inference; original ownership unknown. */
+sint32 sf_EGSHogGetBlock(uint32 handle,sint32 index,uint32 output)
 {
-    FUNCTION_MARKER(0x800DFCF4u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    _DWORD *a1_view = SF_DRAFT_PTR(_DWORD, a1);
-    _DWORD *a3_view = SF_DRAFT_PTR(_DWORD, a3);
-    int result;
-    _DWORD *v4;
-
-    result = 1;
-    if (a1_view)
+    FUNCTION_MARKER(0x800DFCF4u,"SCUS_942.40");
+#define SF_HI_RAM(a) ((uint32)(a)<0x00200000u?((uint32)(a)|0x80000000u):(uint32)(a))
+#define SF_HI_WORD(a) (*SF_DRAFT_PTR(volatile uint32,SF_HI_RAM(a)))
+    uint32 image;
+    if (handle==0 || (image=SF_HI_WORD(handle))==0 || output==0)
+        return 1;
+    if (index<0 || index>=(sint32)SF_HI_WORD(image+4u))
+        return 14;
     {
-        v4 = SF_DRAFT_PTR(_DWORD, *a1_view);
-        if (*a1_view)
-        {
-            if (a3_view)
-            {
-                result = 14;
-                if (a2 >= 0)
-                {
-                    result = 0;
-                    if (a2 < (sint32)v4[1])
-                        *a3_view = sf_draft_guest_address((char *)v4 + v4[4] + *(_DWORD *)((char *)&v4[a2] + v4[2]));
-                    else
-                        return 14;
-                }
-            }
-        }
+        uint32 entry_address=image+SF_HI_WORD(image+8u)+4u*(uint32)index;
+        uint32 payload=image+SF_HI_WORD(image+16u);
+        uint32 entry=SF_HI_WORD(entry_address);
+        SF_HI_WORD(output)=payload+entry;
     }
-    return result;
+#undef SF_HI_WORD
+#undef SF_HI_RAM
+    return 0;
 }
 
 /* EGSHogClose: relocation_edge_corroborated_candidate; file: name_prefix_inference.

@@ -88,7 +88,6 @@ sint32 sf_EGSFrameSetOrientation(sint32 a1, uint32 a2, uint32 a3, sint32 a4);
 sint32 sf_EGSFrameTransformPoint(sint32 a1, uint32 a2, uint32 a3, uint32 a4);
 sint32 sf_EGSFrameTransformVector(sint32 a1, uint32 a2, uint32 a3, sint32 a4);
 uint32 sub_800DDB88(uint32 value);
-sint32 sf_EGSTextureCreate(sint32 a1);
 sint32 sf_EGSTextureLoad(sint32 a1);
 sint32 sf_EGSTextureCreateSprite(sint32 a1, sint32 a2, sint16 a3, sint16 a4, sint32 a9, sint16 a10);
 uint32 sf_EGSMemInit(uint32 address);

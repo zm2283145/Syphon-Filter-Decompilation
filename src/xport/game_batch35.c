@@ -3,16 +3,7 @@
 #include "psx_stream.h"
 uint32 sf_draft_call(uint32 target, uint32 argc, const uint32 *args);
 
-BOOL sf_SpriteInitTextureRam(sint32 a1, sint32 a2, sint32 a3)
-{
-    FUNCTION_MARKER(0x80039718u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    sint32 result;
-    result = sf_EGSHogGetBlockByName(a1, a2, a3) == 0;
-    if (result)
-        return sf_EGSTextureCreate(a3) == 0;
-    return result;
-}
+
 
 sint32 sub_80096A30(sint32 a1)
 {
@@ -319,13 +310,7 @@ sint32 sub_80022940(sint32 a1)
 
 
 
-BOOL sf_SpriteCreateFootFx(sint32 a1)
-{
-    FUNCTION_MARKER(0x80039FDCu, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    sf_SpriteInitTextureRam(a1, *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 652)), (sint32)0x8011AAD0u);
-    return sf_SpriteInitTextureRam(a1, *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 656)), (sint32)0x8011AAFCu);
-}
+
 
 sint32 sub_8001987C(sint32 a1, uint32 a2, sint8 a3, uint32 a4)
 {

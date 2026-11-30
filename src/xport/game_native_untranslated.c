@@ -6165,13 +6165,7 @@ uint32 sub_8004FD20(sint16 identity, uint32 position, sint32 magnitude, sint32 m
     return result;
 }
 
-void sf_ParticleInitLifeColorNoInfrared(uint32 first, uint32 second)
-{
-    FUNCTION_MARKER(0x8004C5DCu, "SCUS_942.40");
-    w_u32(SF_DRAFT_GP + 0xA68u, first);
-    w_u32(SF_DRAFT_GP + 0xA6Cu, second);
-    w_u32(SF_DRAFT_GP + 0xA70u, 0u);
-}
+
 
 uint32 sub_8004F378(sint32 unused, uint32 position, sint32 kind, sint32 mode, sint32 identity, sint32 magnitude, sint32 spread)
 {

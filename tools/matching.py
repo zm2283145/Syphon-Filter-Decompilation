@@ -160,7 +160,7 @@ def rodata_status(function, sections):
 
 def compiler_flags_for(config, function):
     extra = function.get('compiler_extra_flags', [])
-    if (not isinstance(extra, list) or any(not isinstance(flag, str) or flag not in {'-mmips-as'} for flag in extra)
+    if (not isinstance(extra, list) or any(not isinstance(flag, str) or flag not in {'-mmips-as', '-fno-schedule-insns'} for flag in extra)
             or len(extra) != len(set(extra))):
         raise ValueError('Unsupported matching compiler flag')
     return [*config['compiler_flags'], *extra]

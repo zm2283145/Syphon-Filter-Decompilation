@@ -301,4 +301,30 @@ SF_TEST_EXPORT void sf_EGSAnimSetReferenceAnim(uint32 reference_animation);
 SF_TEST_EXPORT uint32 sf_EGSDisplayGetDefaultCamera(void);
 SF_TEST_EXPORT void sf_EGSDisplayRegisterScrimModel(uint32 model);
 
+/* Production declarations already exist with this exact word/byte ABI.
+ * Add these to the host game_draft.h with existing SF_TEST_EXPORT prefix. */
+SF_TEST_EXPORT sint32 sf_CobjAddCollisionBoxGobj(sint32 owner,sint32 unused_1,sint32 unused_2,sint8 enable_bit_1,sint8 enable_bit_2);
+SF_TEST_EXPORT sint32 sf_CobjRemoveCollisionBoxGobj(sint32 owner);
+
+SF_TEST_EXPORT sint32 sf_EGSHogGetBlock(uint32 handle,sint32 index,uint32 output);
+SF_TEST_EXPORT sint32 sf_EGSHogGetBlockByName(sint32 handle,sint32 name,uint32 output);
+typedef uint32_t (*SfHogHook)(uint32_t,uint32_t);
+SF_TEST_EXPORT void sf_test_hog_hook(SfHogHook value);
+SF_TEST_EXPORT uint32_t sf_test_hog_errors(void);
+sint32 sf_strcmp(uint32 left,uint32 right);
+
+SF_TEST_EXPORT uint32 sf_SpriteInitTextureRam(uint32 archive,uint32 name,uint32 output);
+SF_TEST_EXPORT uint32 sf_SpriteCreateFootFx(uint32 archive);
+SF_TEST_EXPORT uint32 sf_EGSTextureCreate(uint32 texture);
+sint32 sf_texture_hog_get_block_by_name_guest(sint32 archive,sint32 name,uint32 output);
+typedef uint32_t (*SfCreationHook)(uint32_t,uint32_t,uint32_t,uint32_t);
+SF_TEST_EXPORT void sf_test_creation_hook(SfCreationHook value);
+SF_TEST_EXPORT uint32_t sf_test_creation_errors(void);
+uint32 sf_GsGetTimInfo(uint32 data,uint32 descriptor);
+
+SF_TEST_EXPORT sint32 sf_ParticleInitEmitterPoint(uint32 point);
+SF_TEST_EXPORT void sf_ParticleInitLifeColorNoInfrared(uint32 life,uint32 color);
+SF_TEST_EXPORT sint32 sf_ParticleInitDirection(uint32 direction,sint32 spread,sint32 mode);
+SF_TEST_EXPORT sint32 sf_ParticleInitNegativeDirection(uint32 direction,sint32 spread,sint32 mode);
+
 #endif
