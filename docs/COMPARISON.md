@@ -166,6 +166,23 @@ paths, not a new direct assertion-path attribution. Two newly known routine
 ends require explicit unidentified coverage boundaries in the provisional
 inventory; those boundaries are not promoted to proven function entries.
 
+## Fourth reconstruction batch
+
+Eight more routines bring the behavior-verified total to 25, with 16,128
+original-MIPS comparisons across the three inputs and three implementation
+paths. Seven of this batch match exactly, adding 352 bytes for 1,244 total
+(0.1275% of scoped main-core code). `CameraDisplay` is working nonmatching C;
+it does not increase exact progress. It now masks its mode to a byte before
+checking equality with 1, correcting the upstream draft's full-word comparison.
+
+The remaining additions cover list count/find, file and buffer sizes, archive
+block count, word filling and vector negation. Tests cover empty/missing and
+present lists; node-address versus payload matches; file sizes near sector
+boundaries and unsigned overflow; null descriptors; unchanged partial words;
+and vector overlap including INT_MIN negation. A small authored host-only
+`memset` helper supports compiler-generated fills in the CRT-free MSVC tests.
+Original game code and compiler outputs remain local.
+
 Detailed per-match CSVs, original strings, maps and extracted code stay local
 under `analysis/`. The tracked comparison and migration tools can regenerate
 them from user-supplied inputs.

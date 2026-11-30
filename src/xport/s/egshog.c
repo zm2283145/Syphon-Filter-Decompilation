@@ -386,21 +386,15 @@ sint32 sf_EGSHogOpen(uint32 a1, sint32 a2, uint32 a3)
     return result;
 }
 
-/* EGSHogGetBlockCount: exact_unique; file: name_prefix_inference.
- * Moved from game_batch60.c; upstream implementation remains unverified. */
-sint32 sf_EGSHogGetBlockCount(uint32 a1)
-{
-    int *native_a1 = SF_DRAFT_PTR(int, a1);
-    FUNCTION_MARKER(0x800DFCD0u, "SCUS_942.40");
-    int result;
-    int v2;
+/* Original block-count draft from game_batch60.c replaced by the verified body below. */
 
-    result = 1;
-    if (native_a1)
-    {
-        v2 = *native_a1;
-        if (v2)
-            return *SF_DRAFT_PTR(_DWORD, (v2 + 4));
-    }
-    return result;
+
+sint32 sf_EGSHogGetBlockCount(uint32 hog)
+{
+    uint32 header;
+    FUNCTION_MARKER(0x800DFCD0u, "SCUS_942.40");
+    if (hog == 0u) return 1;
+    header = *SF_DRAFT_PTR(uint32, hog);
+    if (header == 0u) return 1;
+    return (sint32)*SF_DRAFT_PTR(uint32, header + 4u);
 }

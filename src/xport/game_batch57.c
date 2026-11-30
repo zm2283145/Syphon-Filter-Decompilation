@@ -381,29 +381,8 @@ sint32 sub_80016A14(sint32 a1)
     return v2;
 }
 
-// FUNCTION_MARKER 0x800DE5A0u 0x800de5a0
-/* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sf_EGSListFind(uint32 a1, uint32 a2, sint32 a3)
-{
-    uint32 *native_a1 = SF_DRAFT_PTR(uint32, a1);
-    _DWORD *native_a2 = SF_DRAFT_PTR(_DWORD, a2);
-    FUNCTION_MARKER(0x800DE5A0u, "SCUS_942.40");
-    _DWORD *v3;
-    int result;
+/* sf_EGSListFind verified in recovered/list.c. */
 
-    v3 = SF_DRAFT_PTR(uint32, *native_a1);
-    for (result = 0; v3; result = 0)
-    {
-        result = 1;
-        if (v3 == native_a2)
-            break;
-        result = 1;
-        if (*v3 == a3)
-            break;
-        v3 = SF_DRAFT_PTR(_DWORD, v3[2]);
-    }
-    return result;
-}
 
 // FUNCTION_MARKER 0x800CDA34u 0x800cda34
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */

@@ -1,4 +1,13 @@
-/* Confirmed original relative source path: s/egsmisc.c.
- * No functions have been assigned to this translation unit yet.
- * Source contents have not been recovered; existing drafts remain in their
- * current files until attribution is supported. This file is not compiled. */
+/* Confirmed path s/egsmisc.c; placement of this routine is prefix inference. */
+#include "game_draft.h"
+
+void sf_EGSMiscMemset(uint32 destination, uint32 reserved, uint32 byte_count)
+{
+    FUNCTION_MARKER(0x800DE7FCu, "SCUS_942.40");
+    (void)reserved;
+    while (byte_count >= 4u) {
+        *SF_DRAFT_PTR(uint32, destination) = 0xffffffffu;
+        byte_count -= 4u;
+        destination += 4u;
+    }
+}

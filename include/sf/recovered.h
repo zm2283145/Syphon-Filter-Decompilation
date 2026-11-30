@@ -25,7 +25,8 @@ typedef struct SfOffset4 {
  * defined there. Exact target bytes verify the PS1 path independently. */
 
 typedef struct SfDisplay {
-    uint8_t unknown_00[8];
+    uint8_t unknown_00[6];
+    uint16_t flags;
     uint8_t priority;
     uint8_t unknown_09[3];
     SfAddress region;
@@ -116,6 +117,31 @@ typedef struct SfTargetState {
     uint32_t counter_d4;
 } SfTargetState;
 
+typedef struct SfListNode {
+    uint32_t value;
+    uint8_t unknown_04[4];
+    SfAddress next;
+} SfListNode;
+
+typedef struct SfFile {
+    uint8_t unknown_00[4];
+    uint32_t size;
+    int32_t storage_08;
+} SfFile;
+
+typedef struct SfHog {
+    SfAddress header;
+} SfHog;
+
+typedef struct SfHogHeader {
+    uint8_t unknown_00[4];
+    uint32_t block_count;
+} SfHogHeader;
+
+typedef struct SfVector3 {
+    uint32_t word[3];
+} SfVector3;
+
 #ifndef SF_PS1_MATCHING
 _Static_assert(offsetof(SfCamera, parent_frame) == 0x90, "camera parent offset");
 _Static_assert(offsetof(SfCamera, lead_offset) == 0x10c, "camera lead offset");
@@ -128,6 +154,11 @@ _Static_assert(offsetof(SfPhysicsState, parameter_104) == 0x104, "physics parame
 _Static_assert(offsetof(SfTargetState, id_5e) == 0x5e, "target second ID offset");
 _Static_assert(offsetof(SfTargetState, value_ac) == 0xac, "target value offset");
 _Static_assert(offsetof(SfTargetState, counter_d4) == 0xd4, "target final counter offset");
+_Static_assert(offsetof(SfDisplay, flags) == 6, "display flags offset");
+_Static_assert(offsetof(SfListNode, next) == 8, "list next offset");
+_Static_assert(offsetof(SfFile, size) == 4, "file size offset");
+_Static_assert(offsetof(SfFile, storage_08) == 8, "file storage field offset");
+_Static_assert(offsetof(SfHogHeader, block_count) == 4, "archive count offset");
 #endif
 
 SF_API int32_t CameraGetDisplay(const SfCamera *camera, SfAddress *display);
@@ -147,5 +178,13 @@ SF_API uint32_t PickupSetDataIDs(uint32_t packed_id, uint16_t *category_id, uint
 SF_API void GameCameraShakeModifyMagnitude(SfCameraShake *shake, const SfOffset4 *magnitude);
 SF_API int32_t PhysicsGobjBasicInit(const SfPhysicsGobj *object, uint32_t parameter, uint32_t mode);
 SF_API void TargetClear(const SfTargetOwner *owner);
+SF_API int32_t CameraDisplay(const SfCamera *camera, uint32_t enabled);
+SF_API uint32_t EGSListCount(const SfListNode *node);
+SF_API int32_t EGSListFind(const SfAddress *head, const SfListNode *wanted_node, uint32_t value);
+SF_API void EGSMiscMemset(uint32_t *destination, uint32_t reserved, uint32_t byte_count);
+SF_API int32_t EGSFileGetFileSize(const SfFile *file, uint32_t *size);
+SF_API int32_t EGSFileGetBufferSize(const SfFile *file, uint32_t *size);
+SF_API uint32_t EGSHogGetBlockCount(const SfHog *hog);
+SF_API int32_t EGSMath_VectorNegate(const SfVector3 *source, SfVector3 *output);
 
 #endif

@@ -32,4 +32,12 @@ SF_TEST_EXPORT sint32 sf_PickupSetDataIDs(uint32 packed_id, uint32 category_id, 
 SF_TEST_EXPORT sint32 sf_PhysicsGobjBasicInit(sint32 object, sint32 parameter, sint8 mode);
 SF_TEST_EXPORT void sf_TargetClear(uint32 owner);
 SF_TEST_EXPORT void sf_GameCameraShakeModifyMagnitude(uint32 shake, uint32 magnitude);
+SF_TEST_EXPORT sint32 sf_CameraDisplay(uint32 camera, uint32 enabled);
+SF_TEST_EXPORT uint32 sf_EGSListCount(uint32 node);
+SF_TEST_EXPORT sint32 sf_EGSListFind(uint32 head, uint32 wanted_node, sint32 value);
+SF_TEST_EXPORT void sf_EGSMiscMemset(uint32 destination, uint32 reserved, uint32 byte_count);
+SF_TEST_EXPORT sint32 sf_EGSFileGetFileSize(uint32 file, uint32 size);
+SF_TEST_EXPORT sint32 sf_EGSFileGetBufferSize(sint32 file, uint32 size);
+SF_TEST_EXPORT sint32 sf_EGSHogGetBlockCount(uint32 hog);
+SF_TEST_EXPORT sint32 sf_EGSMath_VectorNegate(uint32 source, uint32 output);
 #endif

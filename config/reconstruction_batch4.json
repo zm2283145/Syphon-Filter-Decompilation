@@ -1,0 +1,22 @@
+{
+  "status": "authored and behavior-verified; matching ledger distinguishes exact routines from nonmatching CameraDisplay",
+  "variable_names": "Authored descriptive or offset-based names; original local names are unavailable.",
+  "definition_consolidations": [
+    {
+      "name": "sf_EGSFileGetBufferSize",
+      "before": 2,
+      "after": 1,
+      "reason": "The two identical upstream drafts represented the same retail address. Replace both with one MIPS-verified production adapter."
+    }
+  ],
+  "functions": [
+    {"name": "CameraDisplay", "source": "src/xport/recovered/camera.c", "source_attribution": "unresolved", "behavior": "Sets display flag bit 0 only when the low byte of the mode equals 1; otherwise clears it."},
+    {"name": "EGSListCount", "source": "src/xport/recovered/list.c", "source_attribution": "unresolved", "behavior": "Counts nodes linked through offset 8; null head has count 0."},
+    {"name": "EGSListFind", "source": "src/xport/recovered/list.c", "source_attribution": "unresolved", "behavior": "Succeeds on either node-address equality or equality of the node's first word."},
+    {"name": "EGSMiscMemset", "source": "src/xport/s/egsmisc.c", "source_attribution": "name_prefix_inference", "behavior": "Ignores a1; writes 0xFFFFFFFF to complete words only, leaving trailing bytes intact.", "return_contract": "Modeled void; residual loop-condition v0 is not claimed as an intentional return."},
+    {"name": "EGSFileGetFileSize", "source": "src/xport/s/egsfile.c", "source_attribution": "name_prefix_inference", "behavior": "Returns 1 for a null file or output; otherwise copies size and returns 0."},
+    {"name": "EGSFileGetBufferSize", "source": "src/xport/s/egsfile.c", "source_attribution": "name_prefix_inference", "behavior": "Copies exact size when field 0x08 has bit 31 set; otherwise rounds up to 2048 with 32-bit wraparound.", "uncertain_fields": ["storage_08 original type and semantic role"]},
+    {"name": "EGSHogGetBlockCount", "source": "src/xport/s/egshog.c", "source_attribution": "name_prefix_inference", "behavior": "Returns header word at offset 4; returns 1 if either descriptor or header is null."},
+    {"name": "EGSMath_VectorNegate", "source": "src/xport/recovered/math.c", "source_attribution": "unresolved", "behavior": "Negates three words with 32-bit wraparound, preserving sequential reads/stores for overlap."}
+  ]
+}

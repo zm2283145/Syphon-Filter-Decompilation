@@ -14,4 +14,8 @@ uint32 sf_EGSAnimSetBox(uint32 animation, uint32 reserved, uint32 input);
 sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const uint32 *args, uint32 *result);
 void sf_TargetClear(uint32 owner);
 void sf_GameCameraShakeModifyMagnitude(uint32 shake, uint32 magnitude);
+sint32 sf_EGSFileGetFileSize(uint32 file, uint32 size);
+uint32 sf_EGSListCount(uint32 node);
+void sf_EGSMiscMemset(uint32 destination, uint32 reserved, uint32 byte_count);
+sint32 sf_EGSMath_VectorNegate(uint32 source, uint32 output);
 #endif

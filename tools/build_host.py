@@ -41,6 +41,7 @@ def build():
     bridge = selected_bridge_source(out)
     sources = [str(p.relative_to(ROOT)) for p in sorted((ROOT / 'src/recovered').glob('*.c'))] + [str(bridge)]
     if os.name == 'nt':
+        sources.append('tools/host_compat/memory.c')
         vswhere = Path(os.environ.get('ProgramFiles(x86)', r'C:\Program Files (x86)')) / 'Microsoft Visual Studio/Installer/vswhere.exe'
         if not vswhere.exists():
             raise RuntimeError('MSVC Build Tools with C compiler are required for Windows host tests')

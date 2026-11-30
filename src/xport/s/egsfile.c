@@ -2,6 +2,29 @@
 #include "symbol_addresses.h"
 #include "game_draft.h"
 
+sint32 sf_EGSFileGetFileSize(uint32 file, uint32 size)
+{
+    FUNCTION_MARKER(0x800DF11Cu, "SCUS_942.40");
+    if (file == 0u || size == 0u)
+        return 1;
+    *SF_DRAFT_PTR(uint32, size) = *SF_DRAFT_PTR(uint32, file + 4u);
+    return 0;
+}
+
+/* One verified implementation replaces the two duplicate upstream drafts. */
+sint32 sf_EGSFileGetBufferSize(sint32 file, uint32 size)
+{
+    uint32 file_size;
+    FUNCTION_MARKER(0x800DF148u, "SCUS_942.40");
+    if (file == 0 || size == 0u)
+        return 1;
+    file_size = *SF_DRAFT_PTR(uint32, (uint32)file + 4u);
+    if ((*SF_DRAFT_PTR(uint32, (uint32)file + 8u) & 0x80000000u) == 0u)
+        file_size = ((file_size + 0x7ffu) >> 11) << 11;
+    *SF_DRAFT_PTR(uint32, size) = file_size;
+    return 0;
+}
+
 #include "game_draft.h"
 #include "psx_stream.h"
 uint32 sf_draft_call(uint32 target, uint32 argc, const uint32 *args);
@@ -168,49 +191,11 @@ sint32 sf_EGSFileSearchCD(sint32 a1, sint32 a2)
     return a1;
 }
 
-/* EGSFileGetBufferSize: relocation_unique_candidate; file: name_prefix_inference.
- * Moved from game_batch35.c; upstream implementation remains unverified. */
-sint32 sf_EGSFileGetBufferSize(sint32 a1, uint32 a2)
-{
-    FUNCTION_MARKER(0x800DF148u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    unsigned int *a2_view = SF_DRAFT_PTR(unsigned int, a2);
-    int result;
-    unsigned int v3;
-    result = 1;
-    if (a1 && a2_view)
-    {
-        if (*SF_DRAFT_PTR(int, (a1 + 8)) >= 0)
-            v3 = (unsigned int)(*SF_DRAFT_PTR(_DWORD, (a1 + 4)) + 2047) >> 11 << 11;
-        else
-            v3 = *SF_DRAFT_PTR(_DWORD, (a1 + 4));
-        *a2_view = v3;
-        return 0;
-    }
-    return result;
-}
+/* Duplicate draft from game_batch35.c consolidated into the verified body above. */
 
-/* EGSFileGetBufferSize: relocation_unique_candidate; file: name_prefix_inference.
- * Moved from game_batch38.c; upstream implementation remains unverified. */
-sint32 sf_EGSFileGetBufferSize(sint32 a1, uint32 a2)
-{
-    FUNCTION_MARKER(0x800DF148u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    unsigned int *a2_view = SF_DRAFT_PTR(unsigned int, a2);
-    int result;
-    unsigned int v3;
-    result = 1;
-    if (a1 && a2_view)
-    {
-        if (*SF_DRAFT_PTR(int, (a1 + 8)) >= 0)
-            v3 = (unsigned int)(*SF_DRAFT_PTR(_DWORD, (a1 + 4)) + 2047) >> 11 << 11;
-        else
-            v3 = *SF_DRAFT_PTR(_DWORD, (a1 + 4));
-        *a2_view = v3;
-        return 0;
-    }
-    return result;
-}
+
+/* Duplicate draft from game_batch38.c consolidated into the verified body above. */
+
 
 /* EGSFileRead: relocation_edge_corroborated_candidate; file: name_prefix_inference.
  * Moved from game_batch39.c; upstream implementation remains unverified. */

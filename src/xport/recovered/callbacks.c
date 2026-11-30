@@ -5,6 +5,39 @@ sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const uint32 *args, ui
 {
     switch (target)
     {
+    case 0x80018388u:
+        if (argc < 2u || args == NULL) return -2;
+        *result = (uint32)sf_CameraDisplay(args[0], args[1]);
+        return 1;
+    case 0x800D9E64u:
+        if (argc < 2u || args == NULL) return -2;
+        *result = (uint32)sf_EGSMath_VectorNegate(args[0], args[1]);
+        return 1;
+    case 0x800DE5A0u:
+        if (argc < 3u || args == NULL) return -3;
+        *result = (uint32)sf_EGSListFind(args[0], args[1], (sint32)args[2]);
+        return 1;
+    case 0x800DE7DCu:
+        if (argc < 1u || args == NULL) return -1;
+        *result = sf_EGSListCount(args[0]);
+        return 1;
+    case 0x800DE7FCu:
+        if (argc < 3u || args == NULL) return -3;
+        sf_EGSMiscMemset(args[0], args[1], args[2]);
+        *result = 0u;
+        return 1;
+    case 0x800DF11Cu:
+        if (argc < 2u || args == NULL) return -2;
+        *result = (uint32)sf_EGSFileGetFileSize(args[0], args[1]);
+        return 1;
+    case 0x800DF148u:
+        if (argc < 2u || args == NULL) return -2;
+        *result = (uint32)sf_EGSFileGetBufferSize((sint32)args[0], args[1]);
+        return 1;
+    case 0x800DFCD0u:
+        if (argc < 1u || args == NULL) return -1;
+        *result = (uint32)sf_EGSHogGetBlockCount(args[0]);
+        return 1;
     case 0x800208A4u:
         if (argc < 2u || args == NULL) return -2;
         sf_GameCameraShakeModifyMagnitude(args[0], args[1]);

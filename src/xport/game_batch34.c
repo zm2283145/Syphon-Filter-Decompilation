@@ -398,28 +398,8 @@ sint32 sub_80073B28(sint32 a1, uint32 a2)
     return 0;
 }
 
-sint32 sf_CameraDisplay(uint32 a1, uint32 a2)
-{
-    FUNCTION_MARKER(0x80018388u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    int *a1_view = SF_DRAFT_PTR(int, a1);
-    int v2;
-    int v3;
-    __int16 v4;
+/* sf_CameraDisplay verified in recovered/camera.c. */
 
-    v2 = 1;
-    if (!a1_view)
-        return 0;
-    v3 = *a1_view;
-    if (!v3)
-        return 0;
-    if (a2 == 1)
-        v4 = *SF_DRAFT_PTR(_WORD, (v3 + 6)) | 1;
-    else
-        v4 = *SF_DRAFT_PTR(_WORD, (v3 + 6)) & 0xFFFE;
-    *SF_DRAFT_PTR(_WORD, (v3 + 6)) = v4;
-    return v2;
-}
 
 sint32 sf_EGSDisplayDeletePoly(sint32 a1, uint32 a2)
 {

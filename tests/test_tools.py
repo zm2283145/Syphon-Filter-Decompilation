@@ -73,8 +73,20 @@ def test_all_renamed_definitions_are_present_and_old_identifiers_are_absent():
     from collections import Counter
     counts = Counter(definitions)
     old_names = {e['old_name'] for e in manifest['entries']}
+    verified = {'sf_' + f['name'] for f in json.loads((ROOT / 'config/recovered_functions.json').read_text())['functions']}
+    consolidations = {}
+    for path in (ROOT / 'config').glob('reconstruction_batch*.json'):
+        for change in json.loads(path.read_text()).get('definition_consolidations', []):
+            assert change['name'] in verified
+            assert change['name'] not in consolidations
+            assert 0 < change['after'] < change['before']
+            consolidations[change['name']] = change
     for entry in manifest['entries']:
-        assert counts[entry['new_name']] == len(entry['origin_files'])
+        expected = len(entry['origin_files'])
+        if change := consolidations.get(entry['new_name']):
+            assert change['before'] == expected
+            expected = change['after']
+        assert counts[entry['new_name']] == expected
     assert not old_names.intersection(definitions)
 
 

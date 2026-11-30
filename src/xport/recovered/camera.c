@@ -1,5 +1,24 @@
 #include "game_draft.h"
 
+sint32 sf_CameraDisplay(uint32 camera, uint32 enabled)
+{
+    uint32 display;
+    uint16 flags;
+    FUNCTION_MARKER(0x80018388u, "SCUS_942.40");
+    if (camera == 0u)
+        return 0;
+    display = *SF_DRAFT_PTR(uint32, camera);
+    if (display == 0u)
+        return 0;
+    flags = *SF_DRAFT_PTR(uint16, display + 6u);
+    if ((uint8)enabled == 1u)
+        flags = (uint16)(flags | 1u);
+    else
+        flags = (uint16)(flags & 0xfffeu);
+    *SF_DRAFT_PTR(uint16, display + 6u) = flags;
+    return 1;
+}
+
 void sf_GameCameraShakeModifyMagnitude(uint32 shake, uint32 magnitude)
 {
     uint32 x, y, z, fourth_word;

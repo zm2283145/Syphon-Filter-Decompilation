@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "220ffc5362b7842e558f1e6fb46fb312cc9500ea13cda38e5d14b4f9dd700614",
+  "source_digest": "e5e78e7e696b9643f9983058e1ee40ab059f9ffed0ad8e7aa40ef469eeac9e7d",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -153,6 +153,78 @@
       "target_size": 40,
       "compiled_size": 40,
       "compiled_sha256": "d498f7bd316fd75df73f8f66b1c2170d2982b371f8acb9e0e069c76d4feed8fa",
+      "exact": true
+    },
+    {
+      "name": "CameraDisplay",
+      "source_path": "src/recovered/camera.c",
+      "address": "0x80018388",
+      "target_size": 76,
+      "compiled_size": 80,
+      "compiled_sha256": "4f1c27cd4d3cd95bff6c69fdd1d007288bc4b4c34d74f6a511a6625564fef823",
+      "exact": false
+    },
+    {
+      "name": "EGSMath_VectorNegate",
+      "source_path": "src/recovered/math.c",
+      "address": "0x800D9E64",
+      "target_size": 56,
+      "compiled_size": 56,
+      "compiled_sha256": "36189328d5b9620381b24bbadcf2baf128cbde7bd4641898960d914de357ba15",
+      "exact": true
+    },
+    {
+      "name": "EGSListFind",
+      "source_path": "src/recovered/list.c",
+      "address": "0x800DE5A0",
+      "target_size": 64,
+      "compiled_size": 64,
+      "compiled_sha256": "d599f4587ed538c73b4de0d1f09b309d108ff0adef35d3a40c3c5957ee42c60d",
+      "exact": true
+    },
+    {
+      "name": "EGSListCount",
+      "source_path": "src/recovered/list.c",
+      "address": "0x800DE7DC",
+      "target_size": 32,
+      "compiled_size": 32,
+      "compiled_sha256": "1d77d93a79b13e77ebeb6a6854abee40f36248741bfad2471f564e6e2401ca61",
+      "exact": true
+    },
+    {
+      "name": "EGSMiscMemset",
+      "source_path": "src/recovered/misc.c",
+      "address": "0x800DE7FC",
+      "target_size": 40,
+      "compiled_size": 40,
+      "compiled_sha256": "38b602269ca0754bfcd254c6039b2f585b106ad5dbba22dd2bf8b95e4618ceb2",
+      "exact": true
+    },
+    {
+      "name": "EGSFileGetFileSize",
+      "source_path": "src/recovered/file.c",
+      "address": "0x800DF11C",
+      "target_size": 44,
+      "compiled_size": 44,
+      "compiled_sha256": "dd545d06d6ac99d199c2de96f9202d89a4c7b02ead0498748ed59aafbb37248f",
+      "exact": true
+    },
+    {
+      "name": "EGSFileGetBufferSize",
+      "source_path": "src/recovered/file.c",
+      "address": "0x800DF148",
+      "target_size": 80,
+      "compiled_size": 80,
+      "compiled_sha256": "54af0ccbf1ea8639639bda45b046266f42fa4886ad4b99a057279003ed829eae",
+      "exact": true
+    },
+    {
+      "name": "EGSHogGetBlockCount",
+      "source_path": "src/recovered/file.c",
+      "address": "0x800DFCD0",
+      "target_size": 36,
+      "compiled_size": 36,
+      "compiled_sha256": "43a70a8fa6ffdd36e5cbbb8e123f05c33416a2c3d0153521b0b47400075ca9c6",
       "exact": true
     }
   ]

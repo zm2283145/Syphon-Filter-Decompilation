@@ -1,5 +1,22 @@
 #include "sf/recovered.h"
 
+int32_t CameraDisplay(const SfCamera *camera, uint32_t enabled)
+{
+    int32_t result = 1;
+    SfDisplay *display;
+    if (camera != NULL && (display = (SfDisplay *)(uintptr_t)camera->display) != NULL) {
+        uint16_t flags;
+        if ((uint8_t)enabled == 1)
+            flags = (uint16_t)(display->flags | 1u);
+        else
+            flags = (uint16_t)(display->flags & 0xfffeu);
+        display->flags = flags;
+    } else {
+        result = 0;
+    }
+    return result;
+}
+
 /* Authored reconstruction from the supplied prototype and retail binaries.
  * Semantics are tested against MIPS execution; matching status is in the ledger.
  * Original names are supplied by the prototype linker map. */

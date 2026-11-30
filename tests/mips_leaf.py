@@ -40,16 +40,23 @@ def execute(code, entry, arguments, memory, memory_base, max_steps=256):
             fn = instruction & 63
             if fn == 0:
                 writes[rd] = registers[rt] << ((instruction >> 6) & 31)
+            elif fn == 2:
+                writes[rd] = registers[rt] >> ((instruction >> 6) & 31)
             elif fn == 8:
                 branch = registers[rs]
             elif fn == 0x21:
                 writes[rd] = registers[rs] + registers[rt]
+            elif fn == 0x23:
+                writes[rd] = registers[rs] - registers[rt]
             elif fn == 0x25:
                 writes[rd] = registers[rs] | registers[rt]
             elif fn == 0x24:
                 writes[rd] = registers[rs] & registers[rt]
             else:
                 raise NotImplementedError(f'R instruction {instruction:08X}')
+        elif op == 1 and rt == 1:
+            if registers[rs] & 0x80000000 == 0:
+                branch = pc + 4 + signed * 4
         elif op == 2:
             branch = ((pc + 4) & 0xf0000000) | ((instruction & 0x3ffffff) << 2)
         elif op in (4, 5):
@@ -58,6 +65,8 @@ def execute(code, entry, arguments, memory, memory_base, max_steps=256):
                 branch = pc + 4 + signed * 4
         elif op == 9:
             writes[rt] = registers[rs] + signed
+        elif op == 11:
+            writes[rt] = int(registers[rs] < (signed & 0xffffffff))
         elif op == 12:
             writes[rt] = registers[rs] & immediate
         elif op == 13:
@@ -66,8 +75,8 @@ def execute(code, entry, arguments, memory, memory_base, max_steps=256):
             writes[rt] = immediate << 16
         elif op == 0x23:
             load = (rt, read((registers[rs] + signed) & 0xffffffff, 4))
-        elif op == 0x24:
-            load = (rt, read((registers[rs] + signed) & 0xffffffff, 1))
+        elif op in (0x24, 0x25):
+            load = (rt, read((registers[rs] + signed) & 0xffffffff, 1 if op == 0x24 else 2))
         elif op in (0x28, 0x29, 0x2b):
             write((registers[rs] + signed) & 0xffffffff, registers[rt], {0x28: 1, 0x29: 2, 0x2b: 4}[op])
         else:

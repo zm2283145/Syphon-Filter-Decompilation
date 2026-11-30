@@ -75,7 +75,11 @@ def test_against_mips(native, sandbox, build_name, function, implementation):
         data = bytearray(rng.randbytes(size))
         struct.pack_into('<I', data, camera - address, display if case % 4 else 0)
         name = function['name']
-        if name == 'CameraGetDisplay':
+        if name == 'CameraDisplay':
+            modes = [0, 1, 2, 0xff, 0x100, 0x101, 0xffffffff, 0x80000001]
+            args = [camera if case % 3 else 0, modes[case % len(modes)] if case < 32 else rng.getrandbits(32)]
+            c_function.argtypes = [ctypes.c_void_p, ctypes.c_uint32]
+        elif name == 'CameraGetDisplay':
             args = [camera if case % 3 else 0, output if case % 5 else 0]
             c_function.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
         elif name == 'CameraSetDisplayRegion':
@@ -154,10 +158,50 @@ def test_against_mips(native, sandbox, build_name, function, implementation):
             struct.pack_into('<I', data, owner-address+0x14, display)
             args = [owner]
             c_function.argtypes = [ctypes.c_void_p]
+        elif name in ['EGSListCount', 'EGSListFind']:
+            count = case % 9
+            nodes = [display + i * 16 for i in range(count)]
+            for i, node in enumerate(nodes):
+                struct.pack_into('<I', data, node-address, 0x100 + i)
+                struct.pack_into('<I', data, node-address+8, nodes[i+1] if i+1 < count else 0)
+            head = nodes[0] if nodes else 0
+            if name == 'EGSListCount':
+                args = [head]
+                c_function.argtypes = [ctypes.c_void_p]
+            else:
+                struct.pack_into('<I', data, output-address, head)
+                wanted = nodes[-1] if nodes and case % 3 == 0 else 0
+                value = 0x100 + count - 1 if nodes and case % 3 == 1 else 0xdeadbeef
+                args = [output, wanted, value]
+                c_function.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint32]
+        elif name == 'EGSMiscMemset':
+            lengths = [0, 1, 2, 3, 4, 7, 8, 255, 256, 259]
+            length = lengths[case % len(lengths)] if case < 32 else rng.randrange(260)
+            args = [0 if case % 3 == 0 and length < 4 else vector, rng.getrandbits(32), length]
+            c_function.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_uint32]
+        elif name in ['EGSFileGetFileSize', 'EGSFileGetBufferSize']:
+            lengths = [0, 1, 2047, 2048, 2049, 0x7fffffff, 0xfffff801, 0xffffffff]
+            length = lengths[case % len(lengths)] if case < 32 else rng.getrandbits(32)
+            flags = rng.getrandbits(31) | (0x80000000 if case % 2 else 0)
+            struct.pack_into('<II', data, camera-address+4, length, flags)
+            destination = [output, camera, camera+4, camera+8][case % 4]
+            args = [camera if case % 5 else 0, destination if case % 7 else 0]
+            c_function.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+        elif name == 'EGSHogGetBlockCount':
+            struct.pack_into('<I', data, camera-address, display if case % 3 else 0)
+            struct.pack_into('<I', data, display-address+4, rng.getrandbits(32))
+            args = [camera if case % 5 else 0]
+            c_function.argtypes = [ctypes.c_void_p]
+        elif name == 'EGSMath_VectorNegate':
+            edges = [0, 1, 0xffffffff, 0x80000000, 0x7fffffff]
+            for i in range(3):
+                struct.pack_into('<I', data, vector-address+i*4, edges[(case+i) % len(edges)] if case < 32 else rng.getrandbits(32))
+            args = [vector, [output, vector, vector+4, vector-4][case % 4]]
+            c_function.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
         else:
             raise AssertionError(name)
         result, expected_memory = execute(code, entry, args, data.copy(), address,
-                                          max_steps=4096 if name == 'TextComputeChecksum' else 256)
+                                          max_steps=4096 if name in ['TextComputeChecksum', 'EGSMiscMemset'] else 256)
         ctypes.memmove(address, bytes(data), size)
         if implementation == 'xport_dispatch':
             dispatcher = native.sf_recovered_callbacks

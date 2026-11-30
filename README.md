@@ -3,8 +3,9 @@
 [![ByteMatch](https://bytematch.dev/zm2283145/Syphon-Filter-Decompilation.svg?version=SCUS_942.40_MAIN&label=Main%20core%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/Syphon-Filter-Decompilation/SCUS_942.40_MAIN)
 
 The PS1 matching build produces a genuine objdiff report for ByteMatch.
-Current main-core coverage: **892 / 975,656 bytes (0.0914%)**, from seventeen
-exactly matching C routines. Overlays and data are outside this scope.
+Current main-core coverage: **1,244 / 975,656 bytes (0.1275%)**, from 24
+exactly matching C routines. A further routine has behavior-verified,
+nonmatching C. Overlays and data are outside this scope.
 See [matching build](docs/MATCHING.md) and [tracker setup](docs/BYTEMATCH.md).
 
 This is [zm2283145's fork](https://github.com/zm2283145/Syphon-Filter-Decompilation)
@@ -27,12 +28,14 @@ not every regional release or disc bearing the same version label.
 - 68 existing definitions moved into 12 recovered source modules.
 - All 34 confirmed original relative source paths represented; unassigned paths
   are explicitly labeled, uncompiled placeholders.
-- Seventeen camera, animation, frame, texture, text, pickup, target and physics routines reconstructed and tested
+- Twenty-five camera, animation, frame, texture, text, pickup, target, physics,
+  file, archive, list, memory and math routines reconstructed and tested
   against original MIPS code in all three builds, including adapters and dispatch.
-- All seventeen compile and link to the exact supplied retail bytes at their
-  original addresses using the pinned PS1 toolchain.
-- The report lists 1,956 provisional main-core code spans: seventeen matched
-  and 1,939 unmatched. Two spans begin at explicitly unidentified boundaries
+- Twenty-four compile and link to the exact supplied retail bytes at their
+  original addresses using the pinned PS1 toolchain; CameraDisplay remains
+  behavior-verified but nonmatching.
+- The report lists 1,956 provisional main-core code spans: 24 matched
+  and 1,932 unmatched. Two spans begin at explicitly unidentified boundaries
   after reconstructed functions. This is not the final game function count.
 
 Automatic relocation-based names remain candidates until reviewed. File
