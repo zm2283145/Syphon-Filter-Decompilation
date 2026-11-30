@@ -840,47 +840,7 @@ sint32 sub_80088154(sint32 a1)
 
 // FUNCTION_MARKER 0x80018D68u 0x80018d68
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sf_sub_80018D68(uint32 a1, uint32 a2, uint32 a3, sint32 a4)
-{
-    _DWORD *native_a1 = SF_DRAFT_PTR(_DWORD, a1);
-    _DWORD *native_a2 = SF_DRAFT_PTR(_DWORD, a2);
-    FUNCTION_MARKER(0x80018D68u, "SCUS_942.40");
-    int v4;
 
-    v4 = 1;
-    if (a3)
-    {
-        if (a3 >= 3)
-        {
-            return 0;
-        }
-        else
-        {
-            if (*SF_DRAFT_PTR(_DWORD, (a4 + 28)) == 1)
-                *native_a1 = *SF_DRAFT_PTR(_DWORD, (a4 + 8));
-            if (*SF_DRAFT_PTR(_DWORD, (a4 + 32)) == 1)
-                native_a1[1] = *SF_DRAFT_PTR(_DWORD, (a4 + 12));
-            if (*SF_DRAFT_PTR(_DWORD, (a4 + 36)) == 1)
-                native_a1[2] = *SF_DRAFT_PTR(_DWORD, (a4 + 16));
-            if (*SF_DRAFT_PTR(_BYTE, (a4 + 44)) == 1 && native_a2)
-            {
-                if (*SF_DRAFT_PTR(_DWORD, (a4 + 28)) == 1)
-                    *native_a2 = *SF_DRAFT_PTR(_DWORD, (a4 + 8));
-                if (*SF_DRAFT_PTR(_DWORD, (a4 + 32)) == 1)
-                    native_a2[1] = *SF_DRAFT_PTR(_DWORD, (a4 + 12));
-                if (*SF_DRAFT_PTR(_DWORD, (a4 + 36)) == 1)
-                    native_a2[2] = *SF_DRAFT_PTR(_DWORD, (a4 + 16));
-            }
-        }
-    }
-    else
-    {
-        *native_a1 = *SF_DRAFT_PTR(_DWORD, (a4 + 8));
-        if (*SF_DRAFT_PTR(_BYTE, (a4 + 44)) == 1 && native_a2)
-            *native_a2 = *SF_DRAFT_PTR(_DWORD, (a4 + 8));
-    }
-    return v4;
-}
 
 // FUNCTION_MARKER 0x80030574u 0x80030574
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */

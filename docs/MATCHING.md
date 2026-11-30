@@ -428,6 +428,25 @@ reads some unwritten stack words. Tracing the downstream component handling is
 necessary before replacing the draft's aborting guessed-input helpers; this
 batch does not claim to resolve those inputs or the remaining leaf handlers.
 
+## Movement read/write leaves (batch 11)
+
+Two additional internal routines now match exactly: `sub_80018CFC` (108 bytes)
+and `sub_80018D68` (272 bytes). This brings coverage to **43 routines and
+3,608 / 975,656 bytes (0.3698%)**. Their names, fields and locals are authored
+descriptions; original internal names and source-file ownership remain unknown.
+
+There are 55,296 new original-code comparisons across native C, guest adapters
+and address dispatch, bringing the cumulative total to 122,112. Overlapping
+buffers exercise changes to component masks and enabled flags during writes.
+An independent sequential model also checks every original data access. The
+reader snapshots all four words for vector formats; the writer preserves W
+and reloads controls after stores. These leaf findings do not justify dropping
+unwritten XYZ in deeper transformation paths.
+
+The earlier dispatcher tests explicitly use a separate contract build with
+read/write stubs. Normal builds use the reconstructed leaves. See
+`config/reconstruction_batch11.json` for the evidence boundary.
+
 ## Verify without game inputs
 
 ```sh

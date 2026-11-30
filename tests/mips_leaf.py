@@ -8,7 +8,7 @@ import struct
 
 def execute(code, entry, arguments, memory, memory_base, max_steps=256,
             code_regions=None, hooks=None, stack_pointer=0, call_trace=None, registers_out=None,
-            data_regions=None, global_pointer=0, hook_arg_counts=None):
+            data_regions=None, global_pointer=0, hook_arg_counts=None, access_log=None):
     """Execute original instructions; hooks model explicitly unverified callees.
 
     Loaded callees execute their real bytes. A hook represents a whole ABI call,
@@ -57,10 +57,14 @@ def execute(code, entry, arguments, memory, memory_base, max_steps=256,
         raise ValueError(f'MIPS test access outside mapped data: {address:08X}')
 
     def read(address, width):
+        if access_log is not None:
+            access_log.append(("read", address, width))
         data, offset = storage(address, width)
         return int.from_bytes(data[offset:offset + width], 'little')
 
     def write(address, value, width):
+        if access_log is not None:
+            access_log.append(("write", address, width))
         data, offset = storage(address, width)
         data[offset:offset + width] = (value & ((1 << (width * 8)) - 1)).to_bytes(width, 'little')
 

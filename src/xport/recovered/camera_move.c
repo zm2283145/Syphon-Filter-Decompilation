@@ -75,3 +75,55 @@ sint32 sf_sub_80018C0C(sint32 command, uint32 value, uint32 auxiliary, uint32 wo
         return 0;
     }
 }
+
+sint32 sf_sub_80018CFC(uint32 value, sint32 auxiliary, uint32 word, uint32 scratch)
+{
+    uint8 result = 1;
+    FUNCTION_MARKER(0x80018CFCu, "SCUS_942.40");
+    (void)auxiliary;
+    if (word == 0u)
+        *SF_DRAFT_PTR(uint32, scratch + 8u) = *SF_DRAFT_PTR(uint32, value);
+    else if (word < 3u) {
+        uint32 x = *SF_DRAFT_PTR(uint32, value);
+        uint32 y = *SF_DRAFT_PTR(uint32, value + 4u);
+        uint32 z = *SF_DRAFT_PTR(uint32, value + 8u);
+        uint32 fourth = *SF_DRAFT_PTR(uint32, value + 12u);
+        *SF_DRAFT_PTR(uint32, scratch + 8u) = x;
+        *SF_DRAFT_PTR(uint32, scratch + 12u) = y;
+        *SF_DRAFT_PTR(uint32, scratch + 16u) = z;
+        *SF_DRAFT_PTR(uint32, scratch + 20u) = fourth;
+    } else
+        result = 0u;
+    if (result == 1u)
+        *SF_DRAFT_PTR(uint32, scratch + 0x18u) = value;
+    return result;
+}
+
+sint32 sf_sub_80018D68(uint32 value, uint32 auxiliary, uint32 word, sint32 scratch_argument)
+{
+    uint32 scratch = (uint32)scratch_argument;
+    uint8 result = 1;
+    FUNCTION_MARKER(0x80018D68u, "SCUS_942.40");
+    if (word == 0u) {
+        *SF_DRAFT_PTR(uint32, value) = *SF_DRAFT_PTR(uint32, scratch + 8u);
+        if (*SF_DRAFT_PTR(uint8, scratch + 0x2cu) == 1u && auxiliary != 0u)
+            *SF_DRAFT_PTR(uint32, auxiliary) = *SF_DRAFT_PTR(uint32, scratch + 8u);
+    } else if (word < 3u) {
+        if (*SF_DRAFT_PTR(uint32, scratch + 0x1cu) == 1u)
+            *SF_DRAFT_PTR(uint32, value) = *SF_DRAFT_PTR(uint32, scratch + 8u);
+        if (*SF_DRAFT_PTR(uint32, scratch + 0x20u) == 1u)
+            *SF_DRAFT_PTR(uint32, value + 4u) = *SF_DRAFT_PTR(uint32, scratch + 12u);
+        if (*SF_DRAFT_PTR(uint32, scratch + 0x24u) == 1u)
+            *SF_DRAFT_PTR(uint32, value + 8u) = *SF_DRAFT_PTR(uint32, scratch + 16u);
+        if (*SF_DRAFT_PTR(uint8, scratch + 0x2cu) == 1u && auxiliary != 0u) {
+            if (*SF_DRAFT_PTR(uint32, scratch + 0x1cu) == 1u)
+                *SF_DRAFT_PTR(uint32, auxiliary) = *SF_DRAFT_PTR(uint32, scratch + 8u);
+            if (*SF_DRAFT_PTR(uint32, scratch + 0x20u) == 1u)
+                *SF_DRAFT_PTR(uint32, auxiliary + 4u) = *SF_DRAFT_PTR(uint32, scratch + 12u);
+            if (*SF_DRAFT_PTR(uint32, scratch + 0x24u) == 1u)
+                *SF_DRAFT_PTR(uint32, auxiliary + 8u) = *SF_DRAFT_PTR(uint32, scratch + 16u);
+        }
+    } else
+        result = 0u;
+    return result;
+}

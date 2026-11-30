@@ -207,11 +207,11 @@ SF_API int32_t CameraAccessMoveInfo(SfCamera *camera, int32_t command, int32_t i
 SF_API int32_t sub_80018A70(int32_t command, SfCameraMoveChannel *channel, int32_t operation, SfCameraMoveScratch *scratch);
 SF_API int32_t sub_80018BCC(int32_t command, SfOffset4 *value, SfOffset4 *auxiliary, uint32_t word, SfCameraMoveScratch *scratch);
 SF_API int32_t sub_80018C0C(int32_t command, SfOffset4 *value, SfOffset4 *auxiliary, uint32_t word, SfCameraMoveScratch *scratch);
-/* Internal address-based names; these remaining movement callees are not
- * reconstructed or counted as matches by supplying their address bindings. */
+/* Address-based internal names; original identifiers are unavailable.
+ * sub_80018C6C remains an explicit unverified dependency. */
 int32_t sub_80018C6C(int32_t command, SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
-int32_t sub_80018CFC(SfOffset4 *value, SfOffset4 *auxiliary, uint32_t word, SfCameraMoveScratch *scratch);
-int32_t sub_80018D68(SfOffset4 *value, SfOffset4 *auxiliary, uint32_t word, SfCameraMoveScratch *scratch);
+SF_API int32_t sub_80018CFC(SfOffset4 *value, SfOffset4 *auxiliary, uint32_t word, SfCameraMoveScratch *scratch);
+SF_API int32_t sub_80018D68(SfOffset4 *value, SfOffset4 *auxiliary, uint32_t word, SfCameraMoveScratch *scratch);
 SF_API int32_t EGSTextureSetSpriteDimensions(SfSprite *sprite, uint32_t width, uint32_t height);
 SF_API int32_t EGSTextureSetSpriteTransparency(SfSprite *sprite, uint32_t mode);
 SF_API int32_t EGSAnimGetFrame(const SfAnim *animation, SfAddress *frame);

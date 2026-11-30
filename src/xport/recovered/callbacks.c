@@ -5,6 +5,14 @@ sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const uint32 *args, ui
 {
     switch (target)
     {
+    case 0x80018CFCu:
+        if (argc < 4u || args == NULL) return -4;
+        *result = (uint32)sf_sub_80018CFC(args[0], (sint32)args[1], args[2], args[3]);
+        return 1;
+    case 0x80018D68u:
+        if (argc < 4u || args == NULL) return -4;
+        *result = (uint32)sf_sub_80018D68(args[0], args[1], args[2], (sint32)args[3]);
+        return 1;
     case 0x80018994u:
         if (argc < 4u || args == NULL) return -4;
         *result = (uint32)sf_CameraAccessMoveInfo((sint32)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3]);

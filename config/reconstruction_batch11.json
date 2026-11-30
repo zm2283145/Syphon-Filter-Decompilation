@@ -1,0 +1,22 @@
+{
+  "status": "Two movement read/write leaves reconstructed, behavior verified through native and guest paths, and exactly matching the pinned PS1 build.",
+  "added_matched_code_bytes": 380,
+  "cumulative_matched_code_bytes": 3608,
+  "cumulative_exact_routines": 43,
+  "source_attribution": "Descriptive recovered/camera_move.c modules; original translation-unit ownership and internal function names unavailable.",
+  "variable_names": "Authored descriptions and offset names; no claim of original local names or complete types.",
+  "functions": [
+    {"name": "sub_80018CFC", "original_name": null, "retail": "0x80018CFC", "prototype": "0x8001893C", "size": 108, "compiler": "gcc-2.7.2-cdk", "prototype_exact_sha256": "5534dc50677ece5dc665c1c3aca714d5b9b4ad0d39f54670229b94fcafb5d3ab", "behavior": "Format 0 copies only X; formats 1/2 snapshot four input words before stores. Successful reads save the source pointer; auxiliary is unused. Unsupported formats perform no data accesses."},
+    {"name": "sub_80018D68", "original_name": null, "retail": "0x80018D68", "prototype": "0x800189A8", "size": 272, "compiler": "gcc-2.7.2-cdk", "prototype_exact_sha256": "511811e76b78bef66b91e21aeb8f6bee03adaf068a129f38d1993be6c17f8e33", "behavior": "Format 0 writes X; formats 1/2 write components whose current mask equals 1. Optional auxiliary writes require enabled byte equal to 1 and reload masks/packet after primary stores. Never reads packet W or writes destination W."}
+  ],
+  "verification": {
+    "builds": ["prototype-1998-11-11", "retail-1.0", "retail-1.1"],
+    "paths": ["native_layout", "xport_bridge", "xport_dispatch"],
+    "cases_per_function_build_path": 3072,
+    "added_behavior_comparisons": 55296,
+    "cumulative_behavior_comparisons": 122112,
+    "checks": ["full memory and returns", "overlapping source/destination/auxiliary/scratch", "mask and enabled-byte aliasing", "exact equality flags", "invalid formats", "all four read words snapshotted", "unused fourth write word", "saved registers", "original access sequence against independent sequential model"],
+    "caller_contract": "The earlier dispatcher suite now explicitly selects an isolated move_contract host build; the normal build executes these real leaves. The orientation dependency remains unverified.",
+    "scope_limit": "Leaf access findings do not establish that masked-off XYZ are irrelevant in deeper transform paths, or resolve the larger apply routine's ambient stack inputs."
+  }
+}

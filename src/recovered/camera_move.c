@@ -90,3 +90,55 @@ int32_t sub_80018C0C(int32_t command, SfOffset4 *value, SfOffset4 *auxiliary, ui
     }
     return result;
 }
+
+
+int32_t sub_80018CFC(SfOffset4 *value, SfOffset4 *auxiliary, uint32_t word, SfCameraMoveScratch *scratch)
+{
+    uint8_t result = 1;
+    (void)auxiliary;
+    if (word == 0)
+        scratch->packet_08.word[0] = value->word[0];
+    else if (word < 3) {
+#ifdef SF_PS1_MATCHING
+        scratch->packet_08 = *value;
+#else
+        uint32_t x = value->word[0], y = value->word[1];
+        uint32_t z = value->word[2], fourth = value->word[3];
+        scratch->packet_08.word[0] = x;
+        scratch->packet_08.word[1] = y;
+        scratch->packet_08.word[2] = z;
+        scratch->packet_08.word[3] = fourth;
+#endif
+    } else
+        result = 0;
+    if (result == 1)
+        scratch->source_18 = (SfAddress)(uintptr_t)value;
+    return result;
+}
+
+int32_t sub_80018D68(SfOffset4 *value, SfOffset4 *auxiliary, uint32_t word, SfCameraMoveScratch *scratch)
+{
+    uint8_t result = 1;
+    if (word == 0) {
+        value->word[0] = scratch->packet_08.word[0];
+        if (scratch->enabled_2c == 1 && auxiliary != NULL)
+            auxiliary->word[0] = scratch->packet_08.word[0];
+    } else if (word < 3) {
+        if (scratch->components_1c.word[0] == 1)
+            value->word[0] = scratch->packet_08.word[0];
+        if (scratch->components_1c.word[1] == 1)
+            value->word[1] = scratch->packet_08.word[1];
+        if (scratch->components_1c.word[2] == 1)
+            value->word[2] = scratch->packet_08.word[2];
+        if (scratch->enabled_2c == 1 && auxiliary != NULL) {
+            if (scratch->components_1c.word[0] == 1)
+                auxiliary->word[0] = scratch->packet_08.word[0];
+            if (scratch->components_1c.word[1] == 1)
+                auxiliary->word[1] = scratch->packet_08.word[1];
+            if (scratch->components_1c.word[2] == 1)
+                auxiliary->word[2] = scratch->packet_08.word[2];
+        }
+    } else
+        result = 0;
+    return result;
+}

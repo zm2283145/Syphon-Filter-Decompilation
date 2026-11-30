@@ -110,3 +110,9 @@ def psx_globals():
         assert api.munmap(address, size) == 0
     else:
         pytest.skip('Guest-addressed globals currently require Windows or Linux')
+
+
+@pytest.fixture(scope="session")
+def move_contract_native():
+    """Three explicitly stubbed movement leaves isolate dispatcher contracts."""
+    return ctypes.CDLL(str(build(stub_move_leaves=True)))
