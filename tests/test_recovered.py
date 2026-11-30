@@ -71,7 +71,7 @@ def test_against_mips(native, sandbox, build_name, function, implementation):
     c_function = getattr(native, ('sf_' if implementation != 'native_layout' else '') + function['name'])
     c_function.restype = ctypes.c_int32 if function['returns_value'] else None
     rng = random.Random(function['name'])
-    for case in range(64):
+    for case in range(256 if function['name'] == 'PickupSetDataIDs' else 64):
         data = bytearray(rng.randbytes(size))
         struct.pack_into('<I', data, camera - address, display if case % 4 else 0)
         name = function['name']
@@ -124,9 +124,40 @@ def test_against_mips(native, sandbox, build_name, function, implementation):
             struct.pack_into('<I', data, owner - address + 0x20, owner_node)
             args = [child, owner]
             c_function.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+        elif name == 'TextComputeChecksum':
+            length = case if case < 32 else 255
+            text = bytes(rng.randrange(1, 256) for _ in range(length)) + b'\0'
+            data[vector-address:vector-address+len(text)] = text
+            args = [vector]
+            c_function.argtypes = [ctypes.c_void_p]
+        elif name == 'PickupSetDataIDs':
+            args = [(rng.getrandbits(24) << 8) | case, output, output if case % 3 == 0 else output + 2]
+            c_function.argtypes = [ctypes.c_uint32, ctypes.c_void_p, ctypes.c_void_p]
+        elif name == 'GameCameraShakeModifyMagnitude':
+            source = vector if case % 4 == 0 else camera + [0, 8, 12, 16][case % 4]
+            args = [camera, source]
+            c_function.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+        elif name == 'PhysicsGobjBasicInit':
+            physics = display
+            parameter = rng.getrandbits(32)
+            if case % 4 == 1:
+                physics = 0
+            elif case % 4 == 2:
+                physics = camera + 0x0c - 0x104
+                parameter = parent
+            struct.pack_into('<I', data, camera-address+0x0c, physics)
+            args = [camera if case % 5 else 0, parameter, rng.getrandbits(32)]
+            c_function.argtypes = [ctypes.c_void_p, ctypes.c_uint32,
+                                   ctypes.c_uint32 if implementation == 'native_layout' else ctypes.c_int8]
+        elif name == 'TargetClear':
+            owner = camera if case % 3 == 0 else display if case % 3 == 1 else display - 0x10
+            struct.pack_into('<I', data, owner-address+0x14, display)
+            args = [owner]
+            c_function.argtypes = [ctypes.c_void_p]
         else:
             raise AssertionError(name)
-        result, expected_memory = execute(code, entry, args, data.copy(), address)
+        result, expected_memory = execute(code, entry, args, data.copy(), address,
+                                          max_steps=4096 if name == 'TextComputeChecksum' else 256)
         ctypes.memmove(address, bytes(data), size)
         if implementation == 'xport_dispatch':
             dispatcher = native.sf_recovered_callbacks

@@ -18,14 +18,17 @@ No relocation masks, instruction substitutions, or fuzzy matches count as
 exact. Objdiff's matching total must equal independent comparisons of
 symbol-sized linked function bytes against original fingerprints.
 
-The report lists **1,954 provisional main-core entry spans**, with twelve
-matched and 1,942 unmatched. There are 1,426 entry addresses from upstream
-definitions/link stubs and 528 additional prototype-transfer candidates.
+The report lists provisional main-core code spans; current counts are in the
+[README](../README.md) and report. Entries come from current port definitions
+and link stubs, prototype-transfer candidates, and explicitly unidentified
+boundaries after reconstructed functions. These last boundaries keep remaining
+code outside a newly reconstructed function rather than inflating its size.
+They are not claimed to be original function entries.
 `config/retail_function_inventory.json` records the evidence for each entry;
 `tools/inventory_functions.py` regenerates it from source and local research.
 Names not already established in our C retain address-based identifiers.
 
-Unmatched spans run from each evidenced entry to the next entry. Their ends
+Unmatched spans run between evidenced entries or explicit boundaries. Their ends
 may include padding or functions whose entries have not yet been identified.
 The inventory is provisional; it is **not the final whole-game function census**.
 Overlays are excluded. Unknown spans are grouped into local target objects,

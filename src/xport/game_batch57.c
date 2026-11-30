@@ -465,28 +465,4 @@ sint32 sub_80028F04(uint32 a1, sint32 a2)
     return 1;
 }
 
-// FUNCTION_MARKER 0x800223E0u 0x800223e0
-/* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sf_PhysicsGobjBasicInit(sint32 a1, sint32 a2, sint8 a3)
-{
-    FUNCTION_MARKER(0x800223E0u, "SCUS_942.40");
-    int result;
-    int v4;
-
-    result = 0;
-    if (a1)
-    {
-        v4 = *SF_DRAFT_PTR(_DWORD, (a1 + 12));
-        if (v4)
-        {
-            *SF_DRAFT_PTR(_DWORD, (v4 + 260)) = a2;
-            result = 1;
-            *SF_DRAFT_PTR(_BYTE, (*SF_DRAFT_PTR(_DWORD, (a1 + 12)) + 257)) = a3;
-        }
-        else
-        {
-            return 0;
-        }
-    }
-    return result;
-}
+/* sf_PhysicsGobjBasicInit reconstructed in recovered/physics.c. */

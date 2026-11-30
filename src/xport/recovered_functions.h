@@ -12,4 +12,6 @@ uint32 sf_EGSAnimGetBox(uint32 animation, uint32 reserved, uint32 output);
 uint32 sf_EGSAnimSetBox(uint32 animation, uint32 reserved, uint32 input);
 
 sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const uint32 *args, uint32 *result);
+void sf_TargetClear(uint32 owner);
+void sf_GameCameraShakeModifyMagnitude(uint32 shake, uint32 magnitude);
 #endif

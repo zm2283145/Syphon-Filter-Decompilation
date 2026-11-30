@@ -5,6 +5,28 @@ sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const uint32 *args, ui
 {
     switch (target)
     {
+    case 0x800208A4u:
+        if (argc < 2u || args == NULL) return -2;
+        sf_GameCameraShakeModifyMagnitude(args[0], args[1]);
+        *result = 0u;
+        return 1;
+    case 0x800223E0u:
+        if (argc < 3u || args == NULL) return -3;
+        *result = (uint32)sf_PhysicsGobjBasicInit((sint32)args[0], (sint32)args[1], (sint8)args[2]);
+        return 1;
+    case 0x800334F0u:
+        if (argc < 1u || args == NULL) return -1;
+        sf_TargetClear(args[0]);
+        *result = 0u;
+        return 1;
+    case 0x800865BCu:
+        if (argc < 1u || args == NULL) return -1;
+        *result = (uint32)sf_TextComputeChecksum(args[0]);
+        return 1;
+    case 0x8008C900u:
+        if (argc < 3u || args == NULL) return -3;
+        *result = (uint32)sf_PickupSetDataIDs(args[0], args[1], args[2]);
+        return 1;
     case 0x80018430u:
         if (argc < 2u || args == NULL) return -2;
         *result = (uint32)sf_CameraGetDisplay((uint32)args[0], (uint32)args[1]);

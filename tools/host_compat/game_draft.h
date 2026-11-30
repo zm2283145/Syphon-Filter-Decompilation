@@ -6,6 +6,7 @@ typedef uint8_t uint8;
 typedef uint16_t uint16;
 typedef uint32_t uint32;
 typedef int32_t sint32;
+typedef int8_t sint8;
 #define SF_DRAFT_PTR(type, address) ((type *)(uintptr_t)(uint32)(address))
 #define FUNCTION_MARKER(address, binary) ((void)0)
 #if defined(_WIN32)
@@ -26,4 +27,9 @@ SF_TEST_EXPORT uint32 sf_EGSAnimGetBox(uint32 animation, uint32 reserved, uint32
 SF_TEST_EXPORT uint32 sf_EGSAnimSetBox(uint32 animation, uint32 reserved, uint32 input);
 SF_TEST_EXPORT sint32 sf_EGSFrameLinkParent(sint32 frame, sint32 parent);
 SF_TEST_EXPORT sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const uint32 *args, uint32 *result);
+SF_TEST_EXPORT sint32 sf_TextComputeChecksum(uint32 text);
+SF_TEST_EXPORT sint32 sf_PickupSetDataIDs(uint32 packed_id, uint32 category_id, uint32 item_id);
+SF_TEST_EXPORT sint32 sf_PhysicsGobjBasicInit(sint32 object, sint32 parameter, sint8 mode);
+SF_TEST_EXPORT void sf_TargetClear(uint32 owner);
+SF_TEST_EXPORT void sf_GameCameraShakeModifyMagnitude(uint32 shake, uint32 magnitude);
 #endif

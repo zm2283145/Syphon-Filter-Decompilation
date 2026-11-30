@@ -786,22 +786,8 @@ sint32 sf_MovementUpdateBeforeDisplay(void)
     return 1;
 }
 
-sint32 sf_TextComputeChecksum(uint32 a1)
-{
-    FUNCTION_MARKER(0x800865BCu, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    char *a1_view = SF_DRAFT_PTR(char, a1);
-    char v1;
-    int result;
+/* sf_TextComputeChecksum reconstructed in s/text.c. */
 
-    v1 = *a1_view;
-    for (LOBYTE(result) = 0; *a1_view; v1 = *a1_view)
-    {
-        LOBYTE(result) = v1 + result;
-        ++a1_view;
-    }
-    return (uint8)result;
-}
 
 sint32 sf_EGSDisplayBuildPoly3F(uint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 a9)
 {
@@ -859,19 +845,8 @@ sint32 sub_8006B824(sint32 a1, uint32 a2)
     return sub_800C3814(a1, a2);
 }
 
-sint32 sf_PickupSetDataIDs(uint32 a1, uint32 a2, uint32 a3)
-{
-    FUNCTION_MARKER(0x8008C900u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    _WORD *a2_view = SF_DRAFT_PTR(_WORD, a2);
-    _WORD *a3_view = SF_DRAFT_PTR(_WORD, a3);
-    int result;
+/* sf_PickupSetDataIDs reconstructed in s/pickup.c. */
 
-    *a2_view = (a1 & 0x80) != 0;
-    result = a1 & 0x3F;
-    *a3_view = a1 & 0x3F;
-    return result;
-}
 
 sint32 sub_80029E48(sint32 a1)
 {

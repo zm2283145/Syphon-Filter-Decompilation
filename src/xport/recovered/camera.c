@@ -1,5 +1,19 @@
 #include "game_draft.h"
 
+void sf_GameCameraShakeModifyMagnitude(uint32 shake, uint32 magnitude)
+{
+    uint32 x, y, z, fourth_word;
+    FUNCTION_MARKER(0x800208A4u, "SCUS_942.40");
+    x = *SF_DRAFT_PTR(uint32, magnitude);
+    y = *SF_DRAFT_PTR(uint32, magnitude + 4u);
+    z = *SF_DRAFT_PTR(uint32, magnitude + 8u);
+    fourth_word = *SF_DRAFT_PTR(uint32, magnitude + 12u);
+    *SF_DRAFT_PTR(uint32, shake + 0x0cu) = x;
+    *SF_DRAFT_PTR(uint32, shake + 0x10u) = y;
+    *SF_DRAFT_PTR(uint32, shake + 0x14u) = z;
+    *SF_DRAFT_PTR(uint32, shake + 0x18u) = fourth_word;
+}
+
 /* New reconstructions using the upstream guest-memory bridge. Source-file
  * ownership is unresolved; these functions are not assigned to s/level.c.
  * Names and addresses are checked against the local prototype and retail. */

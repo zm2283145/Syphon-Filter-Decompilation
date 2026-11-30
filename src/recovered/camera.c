@@ -85,3 +85,19 @@ int32_t CameraSetParent(SfCamera *camera, const SfParentLink *parent)
     }
     return result;
 }
+
+void GameCameraShakeModifyMagnitude(SfCameraShake *shake, const SfOffset4 *magnitude)
+{
+#ifdef SF_PS1_MATCHING
+    shake->magnitude = *magnitude;
+#else
+    uint32_t x = magnitude->word[0];
+    uint32_t y = magnitude->word[1];
+    uint32_t z = magnitude->word[2];
+    uint32_t fourth_word = magnitude->word[3];
+    shake->magnitude.word[0] = x;
+    shake->magnitude.word[1] = y;
+    shake->magnitude.word[2] = z;
+    shake->magnitude.word[3] = fourth_word;
+#endif
+}

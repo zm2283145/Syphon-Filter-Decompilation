@@ -89,7 +89,7 @@ independent structure-based equivalents under `src/recovered/`:
 
 The existing display getter and parent setter were replaced with clearer
 implementations using the upstream guest-memory bridge. Five implementations
-are additions. The current twelve-routine set is compared with actual original MIPS bytes
+are additions. That first twelve-routine set was compared with actual original MIPS bytes
 from all three supplied executables, through both direct C forms and the
 retail dispatcher: 108 function/build/implementation tests, each with 64 cases,
 for 6,912 behavior comparisons. Tests check return values
@@ -134,8 +134,8 @@ been certified by this rename.
 4. Recover argument meaning and structure fields from reads, writes and callers.
 5. Replace draft implementations incrementally, adding original-code behavior
    comparisons where practical.
-6. Extend the incremental PS1 compiler/linker setup beyond the first twelve
-   exactly matching leaf functions, adding external symbols as needed.
+6. Extend the incremental PS1 compiler/linker setup beyond leaf functions,
+   adding external symbols and call verification as needed.
 
 ## First compiler-matching batch
 
@@ -146,6 +146,25 @@ the main core, including unrecovered ranges: **0.0664%**. This scope excludes
 overlays and data. It is separate from symbol-transfer confidence and the host
 port's playability. See [the build instructions](MATCHING.md) for exact addresses,
 tool pins, overlap handling, coverage boundaries and ROM-free CI verification.
+
+## Third reconstruction batch
+
+`GameCameraShakeModifyMagnitude`, `PhysicsGobjBasicInit`, `TargetClear`,
+`TextComputeChecksum` and `PickupSetDataIDs` add 244 exactly matching bytes.
+All seventeen reconstructed routines now total 892 matching bytes, or 0.0914%
+of scoped main-core code. The behavior suite performs 11,520 original-MIPS
+comparisons across the prototype and both retail inputs, native layouts,
+production guest adapters and retail callback dispatch. Pickup tests exercise
+all 256 low-byte inputs with randomized high bits and overlapping outputs;
+checksum tests include empty, high-bit and 255-byte strings. New target and
+physics tests exercise header/state aliasing, null handling and byte truncation.
+
+Physics field 0x104 and several target-state fields remain named by offset;
+their roles and original type/local-variable names have not been established.
+Text, pickup and target source placement is prefix inference within confirmed
+paths, not a new direct assertion-path attribution. Two newly known routine
+ends require explicit unidentified coverage boundaries in the provisional
+inventory; those boundaries are not promoted to proven function entries.
 
 Detailed per-match CSVs, original strings, maps and extracted code stay local
 under `analysis/`. The tracked comparison and migration tools can regenerate

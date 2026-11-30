@@ -1,0 +1,45 @@
+{
+  "status": "authored reconstructions; verified against original MIPS and exact linked PS1 bytes",
+  "variable_names": "Descriptive or offset-based names are authored; original parameter/local names are unavailable.",
+  "functions": [
+    {
+      "name": "GameCameraShakeModifyMagnitude",
+      "source": "src/xport/recovered/camera.c",
+      "source_attribution": "unresolved original file",
+      "identity_evidence": "prototype exact_unique span at 0x8002222C maps to retail 0x800208A4",
+      "behavior": "Copies four magnitude words to offset 0x0C; all reads precede stores."
+    },
+    {
+      "name": "PhysicsGobjBasicInit",
+      "source": "src/xport/recovered/physics.c",
+      "source_attribution": "unresolved original file",
+      "identity_evidence": "prototype relocation_unique_candidate at 0x80023FD8 maps to retail 0x800223E0; behavior verified",
+      "behavior": "Checks owner and state pointers; writes parameter at 0x104, reloads state, writes mode byte at 0x101; returns success.",
+      "uncertain_fields": ["parameter_104 semantic role", "mode byte semantic role"]
+    },
+    {
+      "name": "TargetClear",
+      "source": "src/xport/s/target.c",
+      "source_attribution": "name_prefix_inference within confirmed original path s/target.c",
+      "identity_evidence": "prototype exact_unique span at 0x800341E4 maps to retail 0x800334F0",
+      "behavior": "Resets three halfword sentinels and three words, clears flag bit 1, copies value at 0xAC to 0xB0.",
+      "return_contract": "Modeled void; residual scratch v0 is not claimed as an intentional return.",
+      "uncertain_fields": ["individual ID roles", "individual counter roles", "value_ac semantic role"]
+    },
+    {
+      "name": "TextComputeChecksum",
+      "source": "src/xport/s/text.c",
+      "source_attribution": "name_prefix_inference within confirmed original path s/text.c",
+      "identity_evidence": "prototype exact_unique span at 0x80085564 maps to retail 0x800865BC",
+      "behavior": "Returns unsigned byte sum modulo 256 over a zero-terminated byte string."
+    },
+    {
+      "name": "PickupSetDataIDs",
+      "source": "src/xport/s/pickup.c",
+      "source_attribution": "name_prefix_inference within confirmed original path s/pickup.c",
+      "identity_evidence": "prototype relocation_unique_candidate at 0x8008AD74 maps to retail 0x8008C900; behavior verified",
+      "behavior": "Writes bit 7 as a boolean halfword and low six bits as an ID halfword; leaves low-six-bit result in v0.",
+      "uncertain_fields": ["original category and item terminology"]
+    }
+  ]
+}

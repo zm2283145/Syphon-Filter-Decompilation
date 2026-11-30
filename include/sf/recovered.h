@@ -75,6 +75,47 @@ typedef struct SfFrameNode {
     SfAddress first_child;
 } SfFrameNode;
 
+typedef struct SfCameraShake {
+    uint8_t unknown_00[0x0c];
+    SfOffset4 magnitude;
+} SfCameraShake;
+
+typedef struct SfPhysicsGobj {
+    uint8_t unknown_00[0x0c];
+    SfAddress physics;
+} SfPhysicsGobj;
+
+typedef struct SfPhysicsState {
+    uint8_t unknown_00[0x101];
+    uint8_t mode;
+    uint8_t unknown_102[2];
+    uint32_t parameter_104;
+} SfPhysicsState;
+
+typedef struct SfTargetOwner {
+    uint8_t unknown_00[0x14];
+    SfAddress target_state;
+} SfTargetOwner;
+
+/* Offsets are known; the individual IDs/counters' original meanings are not. */
+typedef struct SfTargetState {
+    int16_t id_00;
+    uint8_t unknown_02[2];
+    uint32_t flags;
+    uint8_t unknown_08[0x56];
+    int16_t id_5e;
+    uint8_t unknown_60[0x4c];
+    uint32_t value_ac;
+    uint32_t saved_value_b0;
+    uint8_t unknown_b4[4];
+    uint32_t counter_b8;
+    int16_t id_bc;
+    uint8_t unknown_be[2];
+    uint32_t counter_c0;
+    uint8_t unknown_c4[0x10];
+    uint32_t counter_d4;
+} SfTargetState;
+
 #ifndef SF_PS1_MATCHING
 _Static_assert(offsetof(SfCamera, parent_frame) == 0x90, "camera parent offset");
 _Static_assert(offsetof(SfCamera, lead_offset) == 0x10c, "camera lead offset");
@@ -83,6 +124,10 @@ _Static_assert(offsetof(SfDisplay, region) == 0x0c, "display region offset");
 _Static_assert(offsetof(SfSprite, width) == 8, "sprite width offset");
 _Static_assert(offsetof(SfAnim, bounds) == 0x10, "animation bounds offset");
 _Static_assert(offsetof(SfFrameNode, first_child) == 0x28, "node child-list offset");
+_Static_assert(offsetof(SfPhysicsState, parameter_104) == 0x104, "physics parameter offset");
+_Static_assert(offsetof(SfTargetState, id_5e) == 0x5e, "target second ID offset");
+_Static_assert(offsetof(SfTargetState, value_ac) == 0xac, "target value offset");
+_Static_assert(offsetof(SfTargetState, counter_d4) == 0xd4, "target final counter offset");
 #endif
 
 SF_API int32_t CameraGetDisplay(const SfCamera *camera, SfAddress *display);
@@ -97,5 +142,10 @@ SF_API int32_t EGSAnimGetFrame(const SfAnim *animation, SfAddress *frame);
 SF_API int32_t EGSAnimGetBox(const SfAnim *animation, uint32_t reserved, SfBounds *output);
 SF_API int32_t EGSAnimSetBox(const SfAnim *animation, uint32_t reserved, const SfBounds *input);
 SF_API int32_t EGSFrameLinkParent(SfFrame *frame, SfFrame *parent);
+SF_API uint32_t TextComputeChecksum(const uint8_t *text);
+SF_API uint32_t PickupSetDataIDs(uint32_t packed_id, uint16_t *category_id, uint16_t *item_id);
+SF_API void GameCameraShakeModifyMagnitude(SfCameraShake *shake, const SfOffset4 *magnitude);
+SF_API int32_t PhysicsGobjBasicInit(const SfPhysicsGobj *object, uint32_t parameter, uint32_t mode);
+SF_API void TargetClear(const SfTargetOwner *owner);
 
 #endif

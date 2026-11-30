@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 from bytematch import source_digest
 from elf32 import function_bytes, read_elf, write_text_elf
 from inventory_functions import imported_entries
-from matching import check_report, coverage
+from matching import check_report, coverage, function_spans
 
 
 def test_linked_elf_preserves_non_16_byte_aligned_function_start(tmp_path):
@@ -61,7 +61,26 @@ XPORT_LINK_STUB(sub_80010040, 0x80010040u, "SCUS_942.40")
     entries = imported_entries(tmp_path, 0x80010000, 0x80010100)
     assert set(entries) == {0x80010010, 0x80010040}
     assert entries[0x80010010]['names'] == {'Example', 'Alias'}
-    assert entries[0x80010040]['evidence'] == {'upstream_link_stub'}
+    assert entries[0x80010040]['evidence'] == {'source_link_stub'}
+
+
+def test_new_function_end_preserves_unidentified_code_instead_of_growing_match(tmp_path):
+    path = tmp_path / 'entries.json'
+    config = dict(version='Fixture', original_executable_sha256='fixture', text_start='0x80010000',
+                  text_end_exclusive='0x80010100', function_inventory=str(path),
+                  functions=[dict(name='Reconstructed', address='0x80010010', size=16)])
+    inventory = {k: config[k] for k in ['version', 'original_executable_sha256', 'text_start', 'text_end_exclusive']}
+    inventory['entries'] = [dict(name=name, address=address) for name, address in [
+        ('Unmatched', '0x80010000'), ('Reconstructed', '0x80010010'),
+        ('unidentified_code_80010020', '0x80010020'), ('Another', '0x80010080')]]
+    path.write_text(json.dumps(inventory))
+    spans = function_spans(config)
+    assert sum(s['size'] for s in spans) == 256
+    assert sum(s['size'] for s in spans if s['recovered']) == 16
+    inventory['entries'].pop(2)
+    path.write_text(json.dumps(inventory))
+    with pytest.raises(ValueError, match='boundaries conflict'):
+        function_spans(config)
 
 
 def test_actual_report_cannot_promote_unknown_code_or_drop_denominator():
@@ -71,7 +90,7 @@ def test_actual_report_cannot_promote_unknown_code_or_drop_denominator():
     config = json.loads((ROOT / 'config/ps1_matching.json').read_text())
     check_report(report, config, ledger)
     reduced = copy.deepcopy(report)
-    reduced['measures']['total_code'] = '648'
+    reduced['measures']['total_code'] = str(int(report['measures']['matched_code']) + 4)
     with pytest.raises(ValueError, match='denominator'):
         check_report(reduced, config, ledger)
     promoted = copy.deepcopy(report)

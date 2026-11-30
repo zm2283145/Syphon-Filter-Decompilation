@@ -66,6 +66,8 @@ def execute(code, entry, arguments, memory, memory_base, max_steps=256):
             writes[rt] = immediate << 16
         elif op == 0x23:
             load = (rt, read((registers[rs] + signed) & 0xffffffff, 4))
+        elif op == 0x24:
+            load = (rt, read((registers[rs] + signed) & 0xffffffff, 1))
         elif op in (0x28, 0x29, 0x2b):
             write((registers[rs] + signed) & 0xffffffff, registers[rt], {0x28: 1, 0x29: 2, 0x2b: 4}[op])
         else:

@@ -55,16 +55,17 @@ opened in the objdiff GUI/VS Code extension. Automatic builds are disabled;
 rerun the command after C edits, then refresh objdiff. The CLI is installed
 locally and generates the report during every local build.
 
-The four 16-byte copy routines use aggregate assignments in the PS1 build.
+The 16-byte copy routines use aggregate assignments in the PS1 build.
 The old compiler expands these after scheduling, reproducing the original
 register choices and delay slots. Their host forms use explicit snapshots
 to preserve defined behavior for partial overlap in the differential tests.
 The PS1 forms are verified independently by exact linked-byte fingerprints.
 
 The report covers **all** scoped main-core code, with separate target-only
-symbols for the evidenced unmatched entry spans. It lists 1,954 provisional
-entries, including twelve matches; this is not a final whole-game function
-count. Unmatched endpoints may contain padding or undiscovered entries.
+symbols for the evidenced unmatched code spans. Current byte and span counts
+are in the [README](../README.md); this is not a final whole-game function count.
+Unmatched endpoints may contain padding or undiscovered entries. Explicitly
+unidentified boundaries preserve code following a newly reconstructed function.
 It must count 975,656 bytes. Symbol-sized reconstructed function bytes
 are compared directly with target SHA-256 hashes. There is no instruction
 masking, assembly fallback, `incbin`, or copied original code in tracked C.
@@ -87,6 +88,24 @@ Alignment padding outside a function symbol is excluded from its slot.
 | EGSTextureSetSpriteDimensions | 0x800DE2BC | 32 |
 | EGSTextureSetSpriteTransparency | 0x800DE31C | 108 |
 | **Total** | | **648** |
+
+## Further exact reconstruction batch
+
+| Routine | Retail address | Exact bytes |
+| --- | --- | ---: |
+| GameCameraShakeModifyMagnitude | 0x800208A4 | 40 |
+| PhysicsGobjBasicInit | 0x800223E0 | 56 |
+| TargetClear | 0x800334F0 | 60 |
+| TextComputeChecksum | 0x800865BC | 48 |
+| PickupSetDataIDs | 0x8008C900 | 40 |
+| **Added** | | **244** |
+
+This brings the exact total to 892 bytes across seventeen routines. Text,
+pickup and target adapters now populate their confirmed original relative
+paths, using documented prefix inference for individual function ownership.
+The physics initializer uses a common failure return and initialization label
+to retain the original branch layout. Its pointer is reloaded after the first
+store to preserve aliased-memory behavior. See `config/reconstruction_batch3.json`.
 
 These names come from the prototype map. Structure/type/variable names in our
 C are reconstructed descriptions, not claimed original source identifiers.

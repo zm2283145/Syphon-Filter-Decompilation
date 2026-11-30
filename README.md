@@ -3,7 +3,7 @@
 [![ByteMatch](https://bytematch.dev/zm2283145/Syphon-Filter-Decompilation.svg?version=SCUS_942.40_MAIN&label=Main%20core%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/Syphon-Filter-Decompilation/SCUS_942.40_MAIN)
 
 The PS1 matching build produces a genuine objdiff report for ByteMatch.
-Current main-core coverage: **648 / 975,656 bytes (0.0664%)**, from twelve
+Current main-core coverage: **892 / 975,656 bytes (0.0914%)**, from seventeen
 exactly matching C routines. Overlays and data are outside this scope.
 See [matching build](docs/MATCHING.md) and [tracker setup](docs/BYTEMATCH.md).
 
@@ -27,12 +27,13 @@ not every regional release or disc bearing the same version label.
 - 68 existing definitions moved into 12 recovered source modules.
 - All 34 confirmed original relative source paths represented; unassigned paths
   are explicitly labeled, uncompiled placeholders.
-- Twelve camera, animation, frame and texture routines reconstructed and tested
+- Seventeen camera, animation, frame, texture, text, pickup, target and physics routines reconstructed and tested
   against original MIPS code in all three builds, including adapters and dispatch.
-- All twelve compile and link to the exact supplied retail bytes at their
+- All seventeen compile and link to the exact supplied retail bytes at their
   original addresses using the pinned PS1 toolchain.
-- The report lists 1,954 provisional main-core entry spans: twelve matched and
-  1,942 unmatched. This inventory is not the final whole-game function count.
+- The report lists 1,956 provisional main-core code spans: seventeen matched
+  and 1,939 unmatched. Two spans begin at explicitly unidentified boundaries
+  after reconstructed functions. This is not the final game function count.
 
 Automatic relocation-based names remain candidates until reviewed. File
 attribution records distinguish direct compiled-path references from name-prefix
@@ -129,7 +130,7 @@ Host tests need MSVC on Windows or a C compiler on Linux. The leaf functions can
 be built without the Windows SDK. Differential tests use hash-checked local
 executables and skip when those inputs are absent; no game fixtures are fetched
 or bundled. The small test interpreter models branch and load delay slots and
-fails on unsupported instructions. Its scope is these twelve leaf routines.
+fails on unsupported instructions. Its scope is the reconstructed leaf routines.
 
 The full imported Windows project is in `src/xport/platform/win/SF.sln`.
 It expects the separate xport runtime at ignored `local/xport/src/`, plus the

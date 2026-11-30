@@ -28,8 +28,8 @@ def imported_entries(root, start, end):
         for fn in functions(text):
             marker = MARKER.search(clean[fn['start']:fn['end']])
             if marker:
-                found.append((int(marker[1], 16), fn['name'], 'upstream_definition'))
-        found.extend((int(m[2], 16), m[1], 'upstream_link_stub') for m in STUB.finditer(clean))
+                found.append((int(marker[1], 16), fn['name'], 'source_definition'))
+        found.extend((int(m[2], 16), m[1], 'source_link_stub') for m in STUB.finditer(clean))
         for address, name, evidence in found:
             if start <= address < end:
                 row = entries.setdefault(address, dict(names=set(), evidence=set()))
@@ -61,6 +61,22 @@ def main():
             raise ValueError('Research entry lies outside main-core code')
         entry = entries.setdefault(address, dict(names=set(), evidence=set()))
         entry['evidence'].add('prototype_' + row['status'])
+    # A newly reconstructed function can end before the next known entry.
+    # Preserve the remaining code separately rather than inflating that
+    # function's size. Such a boundary is not claimed to be a proven entry.
+    reconstructed_only = set()
+    for fn in config['functions']:
+        address = int(fn['address'], 16)
+        if address not in entries:
+            entries[address] = dict(names={fn['name']}, evidence={'reconstructed_function_start'})
+            reconstructed_only.add(address)
+    boundaries = set()
+    for fn in config['functions']:
+        address = int(fn['address'], 16)
+        after = address + fn['size']
+        if after < end and after not in entries:
+            entries[after] = dict(names={f'unidentified_code_{after:08X}'}, evidence={'unidentified_code_after_reconstructed_function'})
+            boundaries.add(after)
     result, names = [], set()
     for address, row in sorted(entries.items()):
         name = sorted(row['names'], key=lambda n: (n.startswith('sub_'), n))[0] if row['names'] else f'sub_{address:08X}'
@@ -70,12 +86,14 @@ def main():
         result.append(dict(address=f'0x{address:08X}', name=name, evidence=sorted(row['evidence'])))
     out = dict(version=config['version'], original_executable_sha256=canonical,
                text_start=config['text_start'], text_end_exclusive=config['text_end_exclusive'],
-               status='Provisional main-core entry spans; endpoints are not fully recovered function boundaries. Overlays excluded.',
-               imported_entry_count=imported_count, prototype_candidate_only_count=len(entries)-imported_count,
+               status='Provisional main-core code spans; includes evidenced entries and explicitly unidentified boundaries after reconstructed functions. Overlays excluded.',
+               source_entry_count=imported_count, prototype_candidate_only_count=len(entries)-imported_count-len(boundaries)-len(reconstructed_only),
+               reconstructed_only_count=len(reconstructed_only),
+               unidentified_boundary_count=len(boundaries),
                entries=result)
     target = ROOT / config['function_inventory']
     target.write_text(json.dumps(out, indent=2) + '\n', newline='\n')
-    print(f'Wrote {len(entries)} provisional entries: {imported_count} upstream entries plus {len(entries)-imported_count} prototype-only candidates.')
+    print(f'Wrote {len(entries)} provisional code spans: {imported_count} source entries, {out["prototype_candidate_only_count"]} prototype-only candidates, {len(reconstructed_only)} reconstructed-only entries, {len(boundaries)} unidentified boundaries.')
 
 
 if __name__ == '__main__':
