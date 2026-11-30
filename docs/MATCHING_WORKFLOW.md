@@ -98,3 +98,76 @@ Before publication:
 GitHub Actions repeats the source policy, host tests and fresh PS1 verification
 before publishing the ByteMatch report artifact. A probe score, a cache hit or a
 valid handoff alone never increases reported progress.
+
+## Plan integration batches
+
+Run the read-only planner on explicit worker handoffs:
+
+```sh
+python tools/matching_batch.py local/agents/worker/one/handoff.json local/agents/worker/two/handoff.json > local/batch-plan.json
+```
+
+It validates source/proof artifact hashes with the existing handoff checker,
+excludes already configured functions and blocks overlapping/name-conflicting
+claims across workers. Pending behavior/dispatch or nonmatching PS1 work remains
+outside the review batches. Whole related packages stay together, with at most
+20 new functions per batch by default. Larger packages need an explicit limit
+or a reviewed smaller handoff. Known explicit dependency contracts remain visible.
+
+Planning targets the retail-1.0 report only. The unit comes from config.version;
+the historical dot-to-underscore spelling in some handoffs is accepted as an
+explicit alias. Prototype proof records are validated by the handoff checker but
+are not compared against retail addresses by this planner.
+
+Data/dependency symbol disagreements across packages or the current configuration
+block batching, as do bindings into another function identity. Compatible data
+view overlaps and differing view extents remain explicit `binding_reviews`:
+resolve shared ownership, aliasing and backing extent during review before merging.
+
+The shared conftest namespace also gets a static duplicate-fixture check. Repeat
+`--fixtures path/to/conftest.py` to check other explicit namespaces. This checks
+top-level `@pytest.fixture` declarations and explicit literal `name=` aliases;
+it does not resolve plugins, imported aliases or conditional/dynamic definitions.
+Ordinary pytest collection still remains required.
+
+`configured` means the target name, span and fingerprint are already in the
+matching configuration. It does not establish that a proposed header, API or
+behavior fix has already been merged; review such updates separately.
+
+The output includes focused-check commands for after shared integration and one
+set of publication gates for each batch. Run the full host suite on Windows and
+Linux once the batch sources are frozen. During editing, use focused checks and
+compiler probes; their selection still needs review for indirect callees and
+fixture dependencies. This avoids repeatedly running the full suites or updating
+ByteMatch for every source variation.
+
+This planner does not execute handoff commands, merge source, certify a handoff's
+semantic claims or award matching bytes. Private inputs, drafts and generated
+objects remain ignored. Review dependency composition and original behavior,
+then regenerate the genuine report and pass the fresh ROM-free gate.
+
+## Automated drafting and bounded compiler search
+
+[Leaf drafting](LEAF_DRAFTS.md) ranks local return-bounded discovery hints, emits
+strict-template or m2c C drafts and optionally probes them with the pinned PS1
+toolchain. Explicitly exclude functions claimed by other workers. Generated
+assembly, C, compiler outputs and original inputs stay under ignored local paths.
+The optional m2c dependency needs explicit pinned bootstrap; pure templates and
+ordinary tests do not download it.
+
+[Bounded permutation searches](permuter-matching.md) try ordinary C variations
+with explicit trial/time limits. Every compiled result has a raw code/rodata
+comparison separate from its heuristic score. A measured 64-mutation experiment
+took 48.45 seconds; the lowest-score candidate failed an overlap case. Review
+behavior before choosing source changes.
+
+Work related routines together using independently established call relationships
+and shared layouts. One exact function can guide compiler recipes and types for
+its neighbors, without establishing their original file ownership or flags.
+The current reviewed NPC queue combines two whole packages: nine functions and
+340 target bytes. These are integration candidates, not tracker credit.
+
+After a draft passes identity, bounds, ABI and behavior review, prepare a normal
+handoff and use the batch planner above. Freeze each integrated batch, run its
+full host gates once, regenerate the genuine report and verify a fresh PS1 build.
+No drafting or search command edits matching progress, stages files or pushes Git.

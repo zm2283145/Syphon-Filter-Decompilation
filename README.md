@@ -8,6 +8,8 @@ exactly matching C routines. Overlays and data are outside this scope.
 See [matching build](docs/MATCHING.md) and [tracker setup](docs/BYTEMATCH.md).
 The [matching workflow](docs/MATCHING_WORKFLOW.md) documents cached development
 builds, focused checks, compiler trials and batch integration.
+It also covers [automated C drafts](docs/LEAF_DRAFTS.md) and
+[bounded compiler searches](docs/permuter-matching.md).
 
 This is [zm2283145's fork](https://github.com/zm2283145/Syphon-Filter-Decompilation)
 of [psxports/SyphonFilter-xport](https://github.com/psxports/SyphonFilter-xport).
