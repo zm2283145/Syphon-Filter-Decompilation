@@ -1070,3 +1070,58 @@ the cumulative count to2,211,402, excluding repeated hosts/reruns, compiler
 trials, reused helper matching bytes, prior classifier revalidation and C-only
 controls. Source ownership/local names remain unknown where not directly
 evidenced; the confirmed original relative path count stays35.
+
+## Batch24: verify existing upstream implementations first
+
+Thirteen existing upstream algorithms add 736 exact bytes, bringing the scoped
+total to **166 functions / 17,892 bytes (1.8338%)**. All thirteen have complete
+prototype counterparts. They include display packet builders, fog/flashlight
+state, a joystick predicate, two linked-object helpers and save-state clearing.
+[Implementation lineage](../config/upstream_named_reuse.json) records the
+original upstream bodies, compatibility changes, complete code fingerprints and
+declared address-word interfaces. Original local names, complete types and
+source-file ownership remain unknown.
+
+Native, selected guest and production guest bodies share dedicated ordinary-RAM
+word accessors through the existing guest-pointer owner. This is an explicit
+RAM adaptation; it does not certify generic bus/MMIO or invalid-pointer behavior.
+The native API retains the upstream 32-bit address arguments. Packet destinations
+exclude the active original O32 home/argument area. Pointer graphs are bounded
+and initialized. Save clearing retains its void API; dispatch result zero is an
+authored policy, not a claim about incidental original v0.
+
+Three unlisted duplicates are consolidated into the compiled owners. The unused
+line-builder copy incorrectly declared nine arguments; the verified canonical
+function takes five. Fifth through ninth argument words in the other packet
+builders retain their actual positional ABI and full values.
+
+The source cleanup separately preserves significant symbol underscores, names
+two public wrappers and adds nineteen corroborated inferred identities. There
+are now 570 recorded address-to-name mappings. It replaces 173 equivalent GP
+address terms with existing aliases and adds two independently supported data
+names without creating storage. Twenty-one complete existing bodies move into
+directly evidenced files. Earlier prefix-based placements remain inferred.
+The source census and compiler audit preserve the distinction between source
+presence, raw compiler candidates and verified implementations; neither tool
+awards matching progress. See [upstream evidence](UPSTREAM.md).
+
+The inventory contains 1,970 provisional spans: 166 matched and 1,804 unmatched,
+with twelve explicitly unidentified boundaries. The 64 bytes after the complete
+56-byte fog-color function remain unrecovered. The 239 report groups partition
+the same 975,656-byte main-core scope; overlays and data remain outside it.
+
+Shared focused checks pass 311 tests on each host (Windows 82.28 seconds,
+Linux 96.43 seconds). All 39 selected compiler/version probes are exact, and a
+fresh retail build reproduces all 166 functions without cache reuse in 142.54
+seconds. The new tests perform 127,296 original-versus-C comparisons, counted
+once across host reruns, bringing the cumulative count to 2,338,698. Interpreter
+support, dispatch guards, compiler trials and reused helper bytes add no such
+credit. Full-suite and publication results are recorded in the
+[batch manifest](../config/reconstruction_batch24.json).
+
+The full shared suites pass 3,573 tests with 32 expected skips on Windows
+(1,721.30 seconds), and 3,603 tests with two skips on Linux (1,893.03 seconds).
+A subsequent isolated audit-output path guard passes 35 focused tests on Linux;
+Windows passes 34 and skips directory-symlink creation for this account. That
+change does not alter native or PS1 C. Final report/ROM-free verification and CI
+are publication gates, separate from the measured host behavior results.

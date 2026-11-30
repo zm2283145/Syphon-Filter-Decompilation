@@ -43,11 +43,11 @@ void sf_draft_missing_gte_800D1910_1(sint32 input1, sint32 input2, sint32 input3
 uint32 sf_ResetCallback(void);
 uint32 sf_CdControlF();
 sint32 sf_SpuClearReverbWorkArea(sint32 mode);
-uint32 sf_SsInit();
+uint32 sf__SsInit();
 uint32 sub_800F6AC4(sint16 sequence, sint16 separation);
 sint32 sf_SsUtSetReverbDepth(sint16 left, sint16 right);
 sint32 sf_SpuSetReverb(sint32 enabled);
-uint32 sf_padSioRW();
+uint32 sf__padSioRW();
 
 #include "game_draft.h"
 void sf_gte_write_data(uint32 index, uint32 value);
@@ -443,4 +443,60 @@ sint32 sf_NPCInitData(void)
     sf_NPCSetInteractEnteredRangeCallback(0);
     sf_NPCSetInteractExitedRangeCallback(0);
     return sf_NPCSetInteractOtherCallback(0);
+}
+
+/* sub_8005EC90: direct original assertion filename/line ownership of
+ * s/npc.c; moved unchanged from game_batch26.c.
+ * Original function/local/type names remain unknown; C behavior is unverified. */
+sint32 sub_8005EC90(sint32 a1)
+{
+    sint32 result;
+    uint32 identity, spawn, offset, row, actor, state, first, second, third;
+    uint8 flags;
+    FUNCTION_MARKER(0x8005EC90u, "SCUS_942.40");
+    result = r_s16(SF_DRAFT_GP + 3164u);
+    identity = SF_DRAFT_PTR(uint32, (uint32)a1)[2];
+    if (result < 0)
+        w_u16(SF_DRAFT_GP + 3164u, (uint16)identity);
+    spawn = r_u32(SF_ADDR_generatorInfo);
+    if (spawn)
+    {
+        offset = 76u * identity;
+        row = r_u32(SF_ADDR_gameObjectsInfo) + offset;
+        w_u32(row + 44u, 0u);
+        first = r_u8(r_u32(spawn + 12u));
+        w_u32(row, first);
+        first = r_u32(0x8001390Cu);
+        second = r_u32(0x80013910u);
+        third = r_u32(0x80013914u);
+        w_u32(row + 4u, first);
+        w_u32(row + 8u, second);
+        w_u32(row + 12u, third);
+        first = r_u32(0x80013918u);
+        second = r_u32(0x8001391Cu);
+        third = r_u32(0x80013920u);
+        w_u32(row + 16u, first);
+        w_u32(row + 20u, second);
+        w_u32(row + 24u, third);
+        first = r_u32(0x80013924u);
+        second = r_u32(0x80013928u);
+        w_u32(row + 28u, first);
+        w_u32(row + 32u, second);
+        sf_draft_call(0x8014C94Cu, 2u, (const uint32[]){(uint32)(sint32)(sint16)identity, 0x80127DC0u});
+        actor = r_u32(r_u32(SF_ADDR_gameObjectsInfo) + offset + 52u);
+        if (!r_u32(actor + 8u))
+            sf_EGSDebugAssert(1, 0, 0x80116000u, 4443);
+        state = sf_EGSMemMalloc(88);
+        if (!state)
+            sf_EGSDebugAssert(1, 0, 0x80116000u, 4445);
+        flags = r_u8(actor + 32u);
+        w_u8(actor + 33u, 0u);
+        w_u32(actor + 28u, state);
+        w_u8(actor + 32u, flags | 0x40u);
+        sf_PlayerCASInit((sint32)actor, 0);
+        result = 32;
+        w_u32(state + 32u, 32u);
+    }
+    w_u32(SF_DRAFT_GP + 2916u, 0u);
+    return result;
 }

@@ -167,7 +167,7 @@ void sub_800173A0(uint32 flag_address, uint32 context_slot)
     uint32 context = r_u32(context_slot);
     if (flag)
     {
-        sub_800CB570(context);
+        sf_EGSDisplayFogOn(context);
         sf_EGSDisplaySetFogColor(context, r_u32(SF_ADDR_gLevData) + 4u);
     }
 }
@@ -197,7 +197,7 @@ sint32 sub_8006C7CC(void)
 
     sub_800C6058();
     sub_800C5ED4();
-    sub_80082EC0();
+    sf_UnpauseTerrainStream();
     (*SF_DRAFT_PTR(uint32, 0x80128DA0u)) = -1;
     result = -1;
     (*SF_DRAFT_PTR(uint16, 0x80128DA8u)) = -1;

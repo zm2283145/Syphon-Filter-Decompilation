@@ -847,7 +847,7 @@ void sub_8008EDEC(uint32 event_address)
             }
             else if (flags & 1u)
             {
-                sub_800EC8E4(sf_draft_guest_address(other_position), 0u, 16u);
+                sf_memset(sf_draft_guest_address(other_position), 0u, 16u);
                 other_position[0] = 0u;
                 other_position[1] = (r_u8(entity) & 2u) ? 1024u : (uint32)-1024;
                 other_position[2] = 0u;
@@ -1883,13 +1883,13 @@ uint32 sub_80060334(void)
     uint32 selected = 0u, table = 0u, entity, state, flags, result;
     sint32 index = 0, identity = -1, best = 0, score;
     FUNCTION_MARKER(0x80060334u, "SCUS_942.40");
-    w_u16(SF_DRAFT_GP + 3238u, 0u);
+    w_u16(SF_ADDR_getNPCIndex, 0u);
     do
     {
         identity = r_s32(SF_ADDR_npcList + 4u * (uint32)index);
         if (identity >= 0)
         {
-            w_u16(SF_DRAFT_GP + 3238u, (uint16)(index + 1));
+            w_u16(SF_ADDR_getNPCIndex, (uint16)(index + 1));
             break;
         }
         ++index;
@@ -1914,14 +1914,14 @@ uint32 sub_80060334(void)
                     selected = entity;
                 }
             }
-            index = r_s16(SF_DRAFT_GP + 3238u);
+            index = r_s16(SF_ADDR_getNPCIndex);
             identity = -1;
             while (index < 6)
             {
                 identity = r_s32(SF_ADDR_npcList + 4u * (uint32)index);
                 if (identity >= 0)
                 {
-                    w_u16(SF_DRAFT_GP + 3238u, (uint16)(index + 1));
+                    w_u16(SF_ADDR_getNPCIndex, (uint16)(index + 1));
                     break;
                 }
                 ++index;

@@ -58,96 +58,7 @@ sint32 sub_80045C04(sint32 a1)
     return sub_800C8218((sint32)context, object);
 }
 
-sint32 sub_80032784(sint32 a1, sint32 a2, sint32 a3, uint8 a4)
-{
-    FUNCTION_MARKER(0x80032784u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    int v5;
-    int v8;
-    int v9;
-    int v10;
-    int v11;
-    int v12;
-    int v13;
-    int result;
-    v5 = a2;
-    if (!a2)
-    {
-        v5 = sf_EGSMemMalloc(216);
-        if (!v5)
-            sf_EGSDebugAssert(1, 0, sf_draft_guest_address(SF_DRAFT_PTR(char, 0x80011434u)), 1345);
-    }
-    *SF_DRAFT_PTR(_DWORD, (a1 + 20)) = v5;
-    v8 = 14;
-    v9 = v5 + 28;
-    do
-    {
-        *SF_DRAFT_PTR(_WORD, (v9 + 52)) = 0;
-        --v8;
-        v9 -= 2;
-    } while (v8 >= 0);
-    *SF_DRAFT_PTR(_DWORD, (v5 + 48)) = sf_draft_guest_address(&SF_DRAFT_PTR(uint16, 0x8010BA1Au)[27 * a3]);
-    switch (a3)
-    {
-        case 1:
-            *SF_DRAFT_PTR(_DWORD, (v5 + 8)) = 0x80030DA8u;
-            *SF_DRAFT_PTR(_DWORD, (v5 + 12)) = 0x80030EECu;
-            *SF_DRAFT_PTR(_DWORD, (v5 + 16)) = 0x80030FA4u;
-            *SF_DRAFT_PTR(_DWORD, (v5 + 20)) = 0x8003129Cu;
-            *SF_DRAFT_PTR(_DWORD, (v5 + 24)) = 0x80031488u;
-        LABEL_12:
-            *SF_DRAFT_PTR(_DWORD, (v5 + 28)) = 0;
-        LABEL_15:
-            v10 = a4;
-            goto LABEL_16;
-        case 2:
-            *SF_DRAFT_PTR(_DWORD, (v5 + 8)) = 0x80030DA8u;
-            *SF_DRAFT_PTR(_DWORD, (v5 + 12)) = 0x80030EECu;
-            *SF_DRAFT_PTR(_DWORD, (v5 + 16)) = 0x80030FA4u;
-            *SF_DRAFT_PTR(_DWORD, (v5 + 20)) = 0x8003129Cu;
-            *SF_DRAFT_PTR(_DWORD, (v5 + 24)) = 0x80031488u;
-            goto LABEL_12;
-        case 3:
-            *SF_DRAFT_PTR(_DWORD, (v5 + 8)) = 0x80030DA8u;
-            *SF_DRAFT_PTR(_DWORD, (v5 + 12)) = 0x80030FA4u;
-            *SF_DRAFT_PTR(_DWORD, (v5 + 16)) = 0x8003129Cu;
-            *SF_DRAFT_PTR(_DWORD, (v5 + 20)) = 0x80031488u;
-            *SF_DRAFT_PTR(_DWORD, (v5 + 24)) = 0x80031858u;
-            goto LABEL_12;
-    }
-    v10 = a4;
-    if (!a3)
-    {
-        *SF_DRAFT_PTR(_DWORD, (v5 + 8)) = 0;
-        goto LABEL_15;
-    }
-LABEL_16:
-    *SF_DRAFT_PTR(_DWORD, (v5 + 172)) = v10;
-    *SF_DRAFT_PTR(_DWORD, (v5 + 176)) = v10;
-    *SF_DRAFT_PTR(_DWORD, (v5 + 168)) = 0x80000000;
-    v11 = *SF_DRAFT_PTR(_DWORD, (v5 + 4));
-    v12 = (*SF_DRAFT_PTR(uint32, SF_ADDR_gExeTick));
-    *SF_DRAFT_PTR(_WORD, (v5 + 82)) = 0;
-    *SF_DRAFT_PTR(_WORD, (v5 + 84)) = 0;
-    *SF_DRAFT_PTR(_WORD, (v5 + 86)) = 0;
-    *SF_DRAFT_PTR(_DWORD, (v5 + 164)) = 0;
-    *SF_DRAFT_PTR(_WORD, (v5 + 96)) = 0;
-    *SF_DRAFT_PTR(_WORD, (v5 + 2)) = 0;
-    *SF_DRAFT_PTR(_DWORD, (v5 + 212)) = 0;
-    *SF_DRAFT_PTR(_DWORD, (v5 + 192)) = 0;
-    *SF_DRAFT_PTR(_DWORD, (v5 + 4)) = v11 & 0xFFFFFFF5;
-    v13 = *SF_DRAFT_PTR(_DWORD, (v5 + 4));
-    result = -1;
-    *SF_DRAFT_PTR(_WORD, v5) = -1;
-    *SF_DRAFT_PTR(_WORD, (v5 + 188)) = -1;
-    *SF_DRAFT_PTR(_WORD, (v5 + 90)) = -1;
-    *SF_DRAFT_PTR(_WORD, (v5 + 94)) = -1;
-    *SF_DRAFT_PTR(_WORD, (v5 + 92)) = -1;
-    *SF_DRAFT_PTR(_DWORD, (v5 + 204)) = v12;
-    *SF_DRAFT_PTR(_DWORD, (v5 + 208)) = v12;
-    *SF_DRAFT_PTR(_DWORD, (v5 + 4)) = v13 | 1;
-    return result;
-}
+/* sub_80032784 moved unchanged to s/target.c; direct compiled assertion path. */
 
 sint32 sub_80039410(sint32 a1)
 {
@@ -882,71 +793,7 @@ void sub_800D3EF4(sint32 record_count, sint32 vertical_radius, uint32 packed_xy0
     } while (index != (uint32)record_count);
 }
 
-sint32 sub_800CBA34(uint32 a1, sint32 a2)
-{
-    uint32 queue, index, offset, slot, occupant, binding, target;
-    sint32 count;
-    FUNCTION_MARKER(0x800CBA34u, "SCUS_942.40");
-    queue = r_u32(r_u32(r_u32(a1 + 16u) + 32u) + 16u);
-    if (queue == 0u)
-        sf_EGSDebugAssert(1, 0, 0x800138A4u, 2485);
-    count = r_s32(queue);
-    if (count > 0)
-    {
-        index = 0u;
-        offset = 0u;
-        do
-        {
-            occupant = r_u32(r_u32(queue + 4u) + offset);
-            if (occupant != 0u)
-            {
-                uint32 identity = r_u16(occupant + 20u) & 0x3ffu;
-                if (((uint32)sub_80016A14(identity) & 0xffu) == 0u)
-                    w_u32(r_u32(queue + 4u) + offset, 0u);
-            }
-            ++index;
-            count = r_s32(queue);
-            offset += 60u;
-        } while ((sint32)index < count);
-        count = r_s32(queue);
-    }
-    if (count > 0)
-    {
-        index = 0u;
-        offset = 0u;
-        do
-        {
-            slot = r_u32(queue + 4u) + offset;
-            occupant = r_u32(slot);
-            if (a2 != 0)
-            {
-                if (occupant == 0u)
-                {
-                    binding = r_u32(slot + 4u);
-                    w_u32(slot, a1);
-                    w_u32(a1 + 24u, binding);
-                    target = r_u32(slot + 8u);
-                    w_u32(a1 + 36u, target);
-                    binding = r_u32(slot + 4u);
-                    w_u32(slot + 12u, 0u);
-                    target = r_u32(a1 + 12u);
-                    return sf_EGSFrameAddNode((sint32)r_u32(binding + 56u), (sint32)target);
-                }
-            }
-            else if (occupant == a1)
-            {
-                w_u32(slot, 0u);
-                w_u32(a1 + 24u, 0u);
-                w_u32(a1 + 36u, 0u);
-                return (sint32)occupant;
-            }
-            count = r_s32(queue);
-            ++index;
-            offset += 60u;
-        } while ((sint32)index < count);
-    }
-    return (sint32)sf_native_assertion_result(1, 0u, 0x800138A4u, 2518);
-}
+/* sub_800CBA34 moved unchanged to s/egsdisp.c; direct compiled assertion path. */
 
 uint32 sub_80086830()
 {
@@ -1482,58 +1329,7 @@ sint32 sub_80048884(sint32 a1, sint32 a2, sint32 a3, sint32 a4, sint8 a9)
     return 1;
 }
 
-sint32 sub_8005EC90(sint32 a1)
-{
-    sint32 result;
-    uint32 identity, spawn, offset, row, actor, state, first, second, third;
-    uint8 flags;
-    FUNCTION_MARKER(0x8005EC90u, "SCUS_942.40");
-    result = r_s16(SF_DRAFT_GP + 3164u);
-    identity = SF_DRAFT_PTR(uint32, (uint32)a1)[2];
-    if (result < 0)
-        w_u16(SF_DRAFT_GP + 3164u, (uint16)identity);
-    spawn = r_u32(SF_ADDR_generatorInfo);
-    if (spawn)
-    {
-        offset = 76u * identity;
-        row = r_u32(SF_ADDR_gameObjectsInfo) + offset;
-        w_u32(row + 44u, 0u);
-        first = r_u8(r_u32(spawn + 12u));
-        w_u32(row, first);
-        first = r_u32(0x8001390Cu);
-        second = r_u32(0x80013910u);
-        third = r_u32(0x80013914u);
-        w_u32(row + 4u, first);
-        w_u32(row + 8u, second);
-        w_u32(row + 12u, third);
-        first = r_u32(0x80013918u);
-        second = r_u32(0x8001391Cu);
-        third = r_u32(0x80013920u);
-        w_u32(row + 16u, first);
-        w_u32(row + 20u, second);
-        w_u32(row + 24u, third);
-        first = r_u32(0x80013924u);
-        second = r_u32(0x80013928u);
-        w_u32(row + 28u, first);
-        w_u32(row + 32u, second);
-        sf_draft_call(0x8014C94Cu, 2u, (const uint32[]){(uint32)(sint32)(sint16)identity, 0x80127DC0u});
-        actor = r_u32(r_u32(SF_ADDR_gameObjectsInfo) + offset + 52u);
-        if (!r_u32(actor + 8u))
-            sf_EGSDebugAssert(1, 0, 0x80116000u, 4443);
-        state = sf_EGSMemMalloc(88);
-        if (!state)
-            sf_EGSDebugAssert(1, 0, 0x80116000u, 4445);
-        flags = r_u8(actor + 32u);
-        w_u8(actor + 33u, 0u);
-        w_u32(actor + 28u, state);
-        w_u8(actor + 32u, flags | 0x40u);
-        sf_PlayerCASInit((sint32)actor, 0);
-        result = 32;
-        w_u32(state + 32u, 32u);
-    }
-    w_u32(SF_DRAFT_GP + 2916u, 0u);
-    return result;
-}
+/* sub_8005EC90 moved unchanged to s/npc.c; direct compiled assertion path. */
 
 sint32 sub_800638E4(void)
 {

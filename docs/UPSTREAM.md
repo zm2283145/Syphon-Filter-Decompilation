@@ -22,6 +22,45 @@ unfinished code. Importing or renaming a function does not establish that its
 existing C implementation matches the game. New changes distinguish symbol
 identity, source-file attribution and implementation verification.
 
+The upstream-first cleanup records 570 address-to-name mappings. Fifteen earlier
+names now retain their original leading underscores, and the separate public
+`SsInit`/`SpuInit` wrappers have their own identities. The historical migration
+names remain in provenance; `current_name` identifies corrected spellings.
+See [the cleanup manifest](../config/upstream_cleanup_batch1.json).
+Nineteen additional inferred names have independent caller or global-reference
+corroboration, or distinctive complete-body evidence. Their confidence and
+unchanged backend/ABI status are recorded in
+[the subsequent name review](../config/symbol_updates_batch5.json).
+
+Existing global aliases replace 173 equivalent GP address expressions in 67
+functions. Two additional address names, `gCASJoystickGobjID` and
+`pEGSMathIdentityMatrix`, have paired prototype/retail reference evidence.
+These aliases introduce no storage and do not establish original C declarations.
+The linker map supplies no original local variable names.
+
+Source layout is recorded separately from function naming. Of the first 68
+definition moves, six had direct path evidence and 62 followed name prefixes.
+The later cleanup moves 21 complete existing bodies into 13 modules using
+filename and line arguments in reachable assertions within reviewed original
+function bounds. Those bodies remain unverified upstream C. Thirty-five known
+relative paths are a lower bound on the original tree.
+
+The cleanup also repairs two existing cross-file helper calls by exposing their
+sole definitions and adding exact declarations. It retains both helper bodies
+and their owners. The entire C function-body multiset is preserved under the
+explicit identifier, equivalent-address and linkage changes. These edits add no
+matching bytes; exact compiler and behavior verification is recorded separately.
+
+The subsequent reuse batch verifies 13 existing upstream algorithms against
+complete prototype and retail functions, adding 736 exact bytes. Dedicated
+ordinary-RAM accessors use the existing guest-pointer owner. Three unlisted
+duplicate definitions were removed after retaining the compiled canonical
+owners, including the corrected five-argument line-builder interface.
+See [implementation lineage](../config/upstream_named_reuse.json),
+[compiler audit](UPSTREAM_COMPILER_AUDIT.md) and
+[source census](UPSTREAM_SOURCE_CENSUS.md). The other raw compiler candidates
+remain separate from verified matching progress.
+
 `src/recovered/` contains newly authored small C reconstructions that can be
 tested independently against locally supplied executables. The full port still
 requires upstream's separate xport runtime and an appropriate Windows SDK.

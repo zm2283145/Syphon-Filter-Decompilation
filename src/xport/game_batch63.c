@@ -34,7 +34,7 @@ sint32 sub_800658F4(uint32 a1)
 
 // FUNCTION_MARKER 0x80016AE0u 0x80016ae0
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_80016AE0(sint32 a1, uint32 a2)
+sint32 sf_GameSysIsTime(sint32 a1, uint32 a2)
 {
     FUNCTION_MARKER(0x80016AE0u, "SCUS_942.40");
     return (*SF_DRAFT_PTR(uint32, SF_ADDR_gExeTick)) - a1 >= a2;
@@ -62,7 +62,7 @@ sint32 sub_8001C960(sint32 a1)
 
 // FUNCTION_MARKER 0x800DE3FCu 0x800de3fc
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-uint32 sub_800DE3FC(void)
+uint32 sf_EGSMemAvail(void)
 {
     FUNCTION_MARKER(0x800DE3FCu, "SCUS_942.40");
     int v0 = SF_DRAFT_GP;
@@ -157,7 +157,7 @@ sint32 sub_8002D2E8(sint32 a1)
 
 // FUNCTION_MARKER 0x800CD624u 0x800cd624
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-void sub_800CD624(sint32 a1, sint16 a2, sint32 a3)
+void sf_EGSDisplayPointSourceParams(sint32 a1, sint16 a2, sint32 a3)
 {
     FUNCTION_MARKER(0x800CD624u, "SCUS_942.40");
     *SF_DRAFT_PTR(_WORD, (a1 + 22)) = a2;
@@ -216,7 +216,7 @@ extern void sf_draft_geometry_800EB8D4_stage1(sint32 *output1);
 
 // FUNCTION_MARKER 0x800EB8D4u 0x800eb8d4
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_800EB8D4(void)
+sint32 sf_ReadGeomScreen(void)
 {
     FUNCTION_MARKER(0x800EB8D4u, "SCUS_942.40");
     int result;

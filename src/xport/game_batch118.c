@@ -37,10 +37,10 @@ sint32 sub_80141468(void)
         mask = first + (fourth << 3);
     } while (mask == 0u);
 
-    sub_800FE894(r_u32(0x80142AF4u));
-    sub_800FE894(r_u32(0x80142AF8u));
-    sub_800FE894(r_u32(0x80142AFCu));
-    sub_800FE894(r_u32(0x80142B00u));
+    sf_TestEvent(r_u32(0x80142AF4u));
+    sf_TestEvent(r_u32(0x80142AF8u));
+    sf_TestEvent(r_u32(0x80142AFCu));
+    sf_TestEvent(r_u32(0x80142B00u));
     w_u32(0x80142B10u, 0u);
     value = r_u32(0x80142B10u);
     w_u32(0x80142B0Cu, value);

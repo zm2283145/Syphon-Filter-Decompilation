@@ -19,19 +19,7 @@ sint32 sub_800818D8(void);
  * reconstructed. This boundary is excluded from matching progress. */
 
 
-uint32 sub_80016D34(uint32 entity)
-{
-    uint16 count;
-    uint32 offset;
-    FUNCTION_MARKER(0x80016D34u, "SCUS_942.40");
-    if (r_s16(0x80115CB2u) >= 30)
-        sf_EGSDebugAssert(1, 0u, 0x800100FCu, 415);
-    count = r_u16(0x80115CB2u);
-    offset = (uint32)(sint32)(sint16)count * 4u;
-    w_u16(0x80115CB2u, (uint16)(count + 1u));
-    w_u32(0x80118330u + offset, entity);
-    return offset;
-}
+/* sub_80016D34 moved unchanged to s/game.c; direct compiled assertion path. */
 
 uint32 sub_80022D10(uint32 entity, uint32 request, uint32 mode, uint8 pingpong, sint16 first, sint16 last, uint32 changed_output)
 {
@@ -316,7 +304,7 @@ void sub_80017890(void)
     w_u8(0x80115CC9u, 1u);
     if (!active)
     {
-        uint32 length = (uint32)sub_800EC8A4(r_u32(0x801162DCu));
+        uint32 length = (uint32)sf_strlen(r_u32(0x801162DCu));
         sub_80017530(r_u32(0x801162DCu), (sint32)((length << 1) + 224u));
     }
     sub_80017844();
@@ -491,7 +479,7 @@ uint32 sub_80020BC0(uint32 entity)
     uint32 x, y, z;
     uint16 *halves = (uint16 *)matrix;
     FUNCTION_MARKER(0x80020BC0u, "SCUS_942.40");
-    index = r_s32(0x801169D4u);
+    index = r_s32(SF_ADDR_gCASJoystickGobjID);
     result = r_u32(SF_ADDR_gameObjectsInfo);
     owner = r_u32(result + 76u * (uint32)index + 52u);
     if (!owner)
@@ -866,7 +854,7 @@ uint32 sub_8002FF6C(sint32 actor)
     uint32 mode, kind, camera, active_first, active_second, source, hit, sound, index, count, destination;
     sint32 previous;
     FUNCTION_MARKER(0x8002FF6Cu, "SCUS_942.40");
-    mode = r_u32(SF_DRAFT_GP + 536u);
+    mode = r_u32(SF_ADDR_gSniperMode);
     kind = r_u32(SF_ADDR_gCurrentWeapon);
     if (mode - 2u < 2u || mode == 4u)
     {
@@ -894,7 +882,7 @@ uint32 sub_8002FF6C(sint32 actor)
         request[10] = 0u;
         request[11] = 0x80116660u;
         request[12] = 0x801195C0u;
-        sf_LOSPointAlongDirection((sint32)sf_draft_guest_address(request));
+        sf__LOSPointAlongDirection((sint32)sf_draft_guest_address(request));
     }
     else
     {
@@ -957,7 +945,7 @@ uint32 sub_8002FF6C(sint32 actor)
         request[10] = 0u;
         request[11] = 0x80116660u;
         request[12] = 0x801195C0u;
-        sf_LOSPointAlongAngleDirectionYXZ((sint32)sf_draft_guest_address(request));
+        sf__LOSPointAlongAngleDirectionYXZ((sint32)sf_draft_guest_address(request));
         sub_8007E848(actor, 0x80119550u, 0u, 0u);
     }
     sub_8002FD18((sint32)kind);
@@ -1239,31 +1227,31 @@ uint32 sf_iInterfaceRadarRemove(void)
     uint32 i;
     uint32 packet;
     FUNCTION_MARKER(0x8003C718u, "SCUS_942.40");
-    sf_EGSDisplayDeletePoly(r_u32(SF_DRAFT_GP + 3376u), 0x8011BB44u);
-    sf_EGSDisplayDeletePoly(r_u32(SF_DRAFT_GP + 3376u), 0x8011BB68u);
-    sf_EGSDisplayDeletePoly(r_u32(SF_DRAFT_GP + 3376u), 0x8011BBD4u);
+    sf_EGSDisplayDeletePoly(r_u32(SF_ADDR_gInterfaceWindow), 0x8011BB44u);
+    sf_EGSDisplayDeletePoly(r_u32(SF_ADDR_gInterfaceWindow), 0x8011BB68u);
+    sf_EGSDisplayDeletePoly(r_u32(SF_ADDR_gInterfaceWindow), 0x8011BBD4u);
     for (i = 0; i < 5u; ++i)
-        sf_EGSDisplayDeletePoly(r_u32(SF_DRAFT_GP + 3376u), 0x8011BBF8u + 24u * i);
+        sf_EGSDisplayDeletePoly(r_u32(SF_ADDR_gInterfaceWindow), 0x8011BBF8u + 24u * i);
     for (i = 0; i < 6u; ++i)
     {
         packet = 0x8011B904u + 36u * i;
         if (r_u32(packet))
-            sf_EGSDisplayDeletePoly(r_u32(SF_DRAFT_GP + 3376u), packet);
+            sf_EGSDisplayDeletePoly(r_u32(SF_ADDR_gInterfaceWindow), packet);
         packet = 0x8011BA0Cu + 48u * i;
         if (r_u32(packet))
-            sf_EGSDisplayDeletePoly(r_u32(SF_DRAFT_GP + 3376u), packet);
+            sf_EGSDisplayDeletePoly(r_u32(SF_ADDR_gInterfaceWindow), packet);
     }
     for (i = 0; i < 2u; ++i)
     {
         packet = 0x8011BB8Cu + 36u * i;
         if (r_u32(packet))
-            sf_EGSDisplayDeletePoly(r_u32(SF_DRAFT_GP + 3376u), packet);
+            sf_EGSDisplayDeletePoly(r_u32(SF_ADDR_gInterfaceWindow), packet);
     }
     if (r_u32(0x8011B9DCu))
-        sf_EGSDisplayDeletePoly(r_u32(SF_DRAFT_GP + 3376u), 0x8011B9DCu);
-    sf_EGSDisplayDeletePoly(r_u32(SF_DRAFT_GP + 3376u), 0x8011B318u);
+        sf_EGSDisplayDeletePoly(r_u32(SF_ADDR_gInterfaceWindow), 0x8011B9DCu);
+    sf_EGSDisplayDeletePoly(r_u32(SF_ADDR_gInterfaceWindow), 0x8011B318u);
     if (r_u32(0x8011B33Cu))
-        sf_EGSDisplayDeletePoly(r_u32(SF_DRAFT_GP + 3376u), 0x8011B33Cu);
+        sf_EGSDisplayDeletePoly(r_u32(SF_ADDR_gInterfaceWindow), 0x8011B33Cu);
     w_u32(0x80135E08u, 0x04000400u);
     w_u32(0x80135E0Cu, 0x04000400u);
     w_u32(0x80135E10u, 0x04000400u);
@@ -1718,7 +1706,7 @@ void sub_80046A74(sint32 a1, sint8 a2)
         if (flags && r_s16(SF_DRAFT_GP + 3384u) == -1)
         {
             point = sf_SniperGetTarget(sf_draft_guest_address(&candidate));
-            sub_8003550C(-1, 0);
+            sf_JoystickDirInputDeactivate(-1, 0);
             if (candidate >= 0)
                 target = sf_46a74_entity(candidate);
             if (!target)
@@ -1846,7 +1834,7 @@ candidate_hits:
         goto finish_update;
     }
     if (r_u32(SF_ADDR_gSniperMode))
-        sub_8003550C(-1, 0);
+        sf_JoystickDirInputDeactivate(-1, 0);
     else
     {
         identity = r_s16(SF_DRAFT_GP + 3384u);
@@ -1902,11 +1890,11 @@ candidate_hits:
     }
     counter = r_u32(SF_DRAFT_GP + 864u);
     next_counter = counter + 1u;
-    converted = sf_floatsidf((sint32)counter);
+    converted = sf___floatsidf((sint32)counter);
     w_u32(SF_DRAFT_GP + 864u, next_counter);
     if (sub_800FEDD4((uint32)converted, (uint32)(converted >> 32), 0u, 0x403E0000u))
     {
-        converted = sf_floatsidf((sint32)next_counter);
+        converted = sf___floatsidf((sint32)next_counter);
         if (!sub_800FEDD4((uint32)converted, (uint32)(converted >> 32), 0u, 0x40468000u))
             sub_8004D044();
     }
@@ -1929,7 +1917,7 @@ request_release:
     release = 1u;
 finish_update:
     if (r_u8(SF_DRAFT_GP + 3596u))
-        sub_8003550C(-1, 0);
+        sf_JoystickDirInputDeactivate(-1, 0);
 release_target:
     if (!release)
         return;
@@ -1950,7 +1938,7 @@ release_target:
         {
             if (r_s16(r_u32(sf_46a74_entity(identity) + 24u) + 8u) > 0)
             {
-                converted = sf_floatsidf(r_s32(SF_DRAFT_GP + 864u));
+                converted = sf___floatsidf(r_s32(SF_DRAFT_GP + 864u));
                 /* TODO Link the unrecorded four-word floating comparison */
                 if ((sint32)sf_draft_call(0x800FF1A4u, 4u, (const uint32[]){(uint32)converted, (uint32)(converted >> 32), 0u, 0x403E0000u}) < 0)
                     sf_CASRequestAction(identity, 83);
@@ -1962,7 +1950,7 @@ release_target:
             }
             w_u16(SF_DRAFT_GP + 3384u, 0xFFFFu);
         }
-        sub_8003550C(0, 0);
+        sf_JoystickDirInputDeactivate(0, 0);
         w_u32(SF_DRAFT_GP + 864u, 0xFFFFFFFFu);
     }
     identity = r_s16(SF_DRAFT_GP + 860u);
@@ -2063,7 +2051,7 @@ uint32 sub_8004D278(uint32 position)
         w_u16(SF_DRAFT_GP + 3710u, 1);
         w_u32(SF_DRAFT_GP + 2772u, effect);
         sf_EGSFrameSetPosition(actor, 0, (sint32)0x8011CE88u);
-        sub_800CD624((sint32)0x8011CDD8u, 100, 0xFF0000);
+        sf_EGSDisplayPointSourceParams((sint32)0x8011CDD8u, 100, 0xFF0000);
         if (!r_u32(0x8011CDD8u))
             sf_EGSDisplayPointSourceOn(0x8011CDD8u);
     }
@@ -2878,7 +2866,7 @@ static sint32 sf_target_slot_80056F8C(sint32 cursor)
         candidate = r_s32(SF_ADDR_npcList + ((uint32)cursor << 2));
         if (candidate >= 0)
         {
-            w_u16(SF_DRAFT_GP + 0xCA6u, (uint16)((uint32)cursor + 1u));
+            w_u16(SF_ADDR_getNPCIndex, (uint16)((uint32)cursor + 1u));
             break;
         }
         ++cursor;
@@ -2923,7 +2911,7 @@ uint32 sub_80056F8C(sint32 identity)
         else
         {
             sf_target_position_80056F8C(r_u32(actor + 12u), position);
-            w_u16(SF_DRAFT_GP + 0xCA6u, 0u);
+            w_u16(SF_ADDR_getNPCIndex, 0u);
             candidate = sf_target_slot_80056F8C(0);
             w_u8(SF_DRAFT_GP + 0xB50u, 0u);
             w_u8(SF_DRAFT_GP + 0xB54u, 0u);
@@ -2958,7 +2946,7 @@ uint32 sub_80056F8C(sint32 identity)
                         }
                     }
                 }
-                candidate = sf_target_slot_80056F8C(r_s16(SF_DRAFT_GP + 0xCA6u));
+                candidate = sf_target_slot_80056F8C(r_s16(SF_ADDR_getNPCIndex));
             }
             if (target < 0 && !(r_u32(r_u32(r_u32(SF_ADDR_gObjPlayer) + 16u)) & 0x200000u))
                 target = r_s32(SF_ADDR_gPlayerOffset);
@@ -3000,7 +2988,7 @@ uint32 sub_80056F8C(sint32 identity)
         other = r_u32(actor + 12u);
         w_u16(SF_DRAFT_GP + 0xB34u, (uint16)value);
         sf_target_position_80056F8C(other, position);
-        w_u16(SF_DRAFT_GP + 0xCA6u, 0u);
+        w_u16(SF_ADDR_getNPCIndex, 0u);
         candidate = sf_target_slot_80056F8C(0);
         while (candidate >= 0)
         {
@@ -3029,7 +3017,7 @@ uint32 sub_80056F8C(sint32 identity)
                     }
                 }
             }
-            candidate = sf_target_slot_80056F8C(r_s16(SF_DRAFT_GP + 0xCA6u));
+            candidate = sf_target_slot_80056F8C(r_s16(SF_ADDR_getNPCIndex));
         }
         w_u8(state + 75u, 0u);
         if (target < 0 && r_u8(state + 65u))
@@ -3062,7 +3050,7 @@ uint32 sub_80056F8C(sint32 identity)
             return (uint32)previous;
     }
     sf_target_position_80056F8C(r_u32(actor + 12u), position);
-    w_u16(SF_DRAFT_GP + 0xCA6u, 0u);
+    w_u16(SF_ADDR_getNPCIndex, 0u);
     candidate = sf_target_slot_80056F8C(0);
     value = r_u32(actor + 28u);
     w_u8(SF_DRAFT_GP + 0xB50u, 0u);
@@ -3127,7 +3115,7 @@ uint32 sub_80056F8C(sint32 identity)
                 }
             }
         }
-        candidate = sf_target_slot_80056F8C(r_s16(SF_DRAFT_GP + 0xCA6u));
+        candidate = sf_target_slot_80056F8C(r_s16(SF_ADDR_getNPCIndex));
     }
     if (target >= 0)
         return (uint32)target;
@@ -4659,41 +4647,7 @@ uint32 sub_800861AC(uint16 item, uint8 enabled)
     return result;
 }
 
-sint32 sub_80085EB0(uint16 a1, uint32 a2, sint32 a3, sint32 a4)
-{
-    uint32 node, object, flags;
-    uint16 bounds[2] = {0u, 300u}, item;
-    FUNCTION_MARKER(0x80085EB0u, "SCUS_942.40");
-    node = r_u32(SF_DRAFT_GP + 1136u);
-    while (node)
-    {
-        object = r_u32(node);
-        if (r_u8(object + 20u) & 2u)
-        {
-            if (r_u16(object + 22u) == a1)
-                return 65535;
-            bounds[0] = (uint16)(bounds[0] + 1u);
-        }
-        node = r_u32(node + 8u);
-    }
-    if ((sint16)bounds[0] >= 5)
-        sf_EGSDebugAssert(1, 0u, 0x800124ECu, 2087);
-    bounds[0] = 0u;
-    item = (uint16)sub_8008507C(0, a2, a3, a4, sf_draft_guest_address(bounds), sf_draft_guest_address(bounds + 1));
-    if (item == 65535u)
-        return item;
-    object = sub_80083584(item);
-    sub_800834D8();
-    sf_EGSListAdd(0x801160D8u, (sint32)object);
-    flags = r_u8(object + 20u);
-    w_u8(object + 20u, (flags & 127u) | 2u);
-    sub_800835C8((sint32)object);
-    w_u16(object + 22u, a1);
-    w_u8(object + 16u, 224u);
-    w_u8(object + 17u, 224u);
-    w_u8(object + 18u, 224u);
-    return item;
-}
+/* sub_80085EB0 moved unchanged to s/text.c; direct compiled assertion path. */
 
 uint32 sub_80087E74(void)
 {
@@ -5050,22 +5004,22 @@ void sf_AdjustRunningMusicVol(void)
     sint32 sequence_id, selected, count;
     sint16 pan, left, right;
     FUNCTION_MARKER(0x800C0D4Cu, "SCUS_942.40");
-    sequence = r_u32(SF_DRAFT_GP + 1884u);
+    sequence = r_u32(SF_ADDR_gPlayingMIDIUnderscore);
     if (!sequence)
         return;
-    record = sequence + 24u * (uint32)(sint32)r_s16(SF_DRAFT_GP + 1892u);
+    record = sequence + 24u * (uint32)(sint32)r_s16(SF_ADDR_gUnderscoreID);
     volume = r_u8(record + 9u);
     pan = r_s16(record + 10u);
     sf_SetMIDIVolPan(volume, (uint32)(sint32)pan);
-    selected = r_s16(SF_DRAFT_GP + 1892u);
-    sequence = r_u32(SF_DRAFT_GP + 1884u);
+    selected = r_s16(SF_ADDR_gUnderscoreID);
+    sequence = r_u32(SF_ADDR_gPlayingMIDIUnderscore);
     record = sequence + 24u * (uint32)selected;
     volume = r_u8(record + 9u);
     pan = r_s16(record + 10u);
     bank = r_u8(record + 18u);
     sub_800C34C0((sint16)volume, pan, sf_draft_guest_address(&left), sf_draft_guest_address(&right), (sint16)bank);
-    selected = r_s16(SF_DRAFT_GP + 1892u);
-    sequence = r_u32(SF_DRAFT_GP + 1884u);
+    selected = r_s16(SF_ADDR_gUnderscoreID);
+    sequence = r_u32(SF_ADDR_gPlayingMIDIUnderscore);
     record = sequence + 24u * (uint32)selected;
     sequence_id = sf_FindMIDIByID((sint16)r_u8(record + 3u));
     if (sequence_id != -1)
@@ -5077,8 +5031,8 @@ void sf_AdjustRunningMusicVol(void)
         {
             do
             {
-                selected = r_s16(SF_DRAFT_GP + 1892u);
-                sequence = r_u32(SF_DRAFT_GP + 1884u);
+                selected = r_s16(SF_ADDR_gUnderscoreID);
+                sequence = r_u32(SF_ADDR_gPlayingMIDIUnderscore);
                 record = sequence + 24u * (uint32)selected;
                 volume = r_u8(record + 3u);
                 sub_800F7AFC((sint32)volume, (sint16)index, (uint16)left, (uint16)right);
@@ -5255,7 +5209,7 @@ void sf_EGSDisplayRunTextureAnimations(void)
 {
     uint32 node;
     FUNCTION_MARKER(0x800C83C4u, "SCUS_942.40");
-    node = r_u32(SF_DRAFT_GP + 2068u);
+    node = r_u32(SF_ADDR_gTextureAnimationList);
     while (node)
     {
         uint32 animation = r_u32(node), period, timer, index, frame, destination;
@@ -5268,7 +5222,7 @@ void sf_EGSDisplayRunTextureAnimations(void)
         if (!period)
             return;
         frame = r_u32(animation + 12u);
-        timer = r_u32(SF_DRAFT_GP + 2080u);
+        timer = r_u32(SF_ADDR_dTicks);
         if ((sint32)timer < (sint32)(frame + period))
             return;
         index = r_u16(animation + 6u);
@@ -5606,9 +5560,9 @@ uint32 sf_FixupTerrain(void)
     sint32 i = 0;
     uint32 offset = 0;
     FUNCTION_MARKER(0x80080580u, "SCUS_942.40.DEP");
-    while (i < r_s32(SF_DRAFT_GP + 3304u))
+    while (i < r_s32(SF_ADDR_gNumTerrainDataBlocks))
     {
-        uint32 record = r_u32(SF_DRAFT_GP + 3620u) + offset;
+        uint32 record = r_u32(SF_ADDR_gTerrainCache) + offset;
         uint32 object = r_u32(record + 4u);
         sint32 kind = r_s32(record + 16u);
         sint32 index = r_s32(record + 12u);
@@ -5618,7 +5572,7 @@ uint32 sf_FixupTerrain(void)
         {
             uint32 state = r_u32(object + 16u);
             if (!r_u32(state + 32u))
-                w_u32(state + 32u, r_u32(r_u32(SF_DRAFT_GP + 3372u) + 60u * (uint32)index + 4u) & 0x7FFFFFFFu);
+                w_u32(state + 32u, r_u32(r_u32(SF_ADDR_gTerrSector) + 60u * (uint32)index + 4u) & 0x7FFFFFFFu);
         }
         ++i;
         offset += 20u;
@@ -5940,19 +5894,19 @@ sint32 sub_800FED54(uint32 voice, sint32 bank_program, sint16 note)
     return SsVoiceCheck(voice, bank_program, note);
 }
 
-uint64 sf_floatsidf(sint32 value)
+uint64 sf___floatsidf(sint32 value)
 {
     fprintf(stderr, "Missing PsyQ __floatsidf boundary sub_800FEFE4 (SCUS_942.40)\n");
     abort();
 }
 
-sint32 sf_gtdf2(uint32 left_low, uint32 left_high, uint32 right_low, uint32 right_high)
+sint32 sf___gtdf2(uint32 left_low, uint32 left_high, uint32 right_low, uint32 right_high)
 {
     fprintf(stderr, "Missing PsyQ __gtdf2 boundary sub_800FF284 (SCUS_942.40)\n");
     abort();
 }
 
-uint32 sf_padSioRW(void)
+uint32 sf__padSioRW(void)
 {
     fprintf(stderr, "Untranslated native boundary sub_8010011C (SCUS_942.40)\n");
     abort();
@@ -5976,7 +5930,7 @@ sint32 sub_800F67E4(sint32 sequence, sint16 track)
     abort();
 }
 
-uint32 sf_SsSndPause(sint32 sequence, sint16 track)
+uint32 sf__SsSndPause(sint32 sequence, sint16 track)
 {
     fprintf(stderr, "Untranslated native boundary sub_800F69F4 (SCUS_942.40)\n");
     abort();

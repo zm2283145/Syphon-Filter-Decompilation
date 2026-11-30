@@ -21,7 +21,7 @@ extern uint32 sf_SetDrawArea(uint32 packet, uint32 rectangle);
 extern uint32 sf_AddPrim();
 void sf_GsSortBoxFill(uint32 box, uint32 ordering_table, uint16 depth);
 
-extern uint32 sub_800EC8E4();
+extern uint32 sf_memset();
 
 sint32 sf_CdSync(sint32 mode, uint32 result);
 
@@ -1006,212 +1006,7 @@ void sub_800D2424(uint32 a1, sint32 a2, sint32 a3, sint32 a4)
 
 // FUNCTION_MARKER 0x8008294Cu 0x8008294c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-uint32 sub_8008294C(unsigned __int8 a1)
-{
-    FUNCTION_MARKER(0x8008294Cu, "SCUS_942.40");
-    int v1 = SF_DRAFT_GP;
-    int v2;
-    uint8 v4;
-    int result;
-    int *v6;
-    int v7 = SF_DRAFT_GP;
-    int v8 = SF_DRAFT_GP;
-    int v9;
-    int v10 = SF_DRAFT_GP;
-    __int16 v11;
-    char v12;
-    int v13;
-    int v14 = SF_DRAFT_GP;
-    uint32 callback;
-    int *v16;
-    bool v17;
-    int *v18;
-    int v19;
-    int v20;
-    int v21 = SF_DRAFT_GP;
-    unsigned int v22;
-    __int16 v23;
-    int v24;
-    int v25;
-    int *v26;
-    int v27;
-    char v28[8];
-
-    v2 = (*SF_DRAFT_PTR(uint32, SF_ADDR_gSystemState));
-    v4 = 1;
-    result = (*SF_DRAFT_PTR(uint16, 0x8012D97Au)) & 1;
-    if (((*SF_DRAFT_PTR(uint16, 0x8012D97Au)) & 1) != 0)
-        return result;
-    if ((*SF_DRAFT_PTR(uint32, SF_ADDR_gSystemState)) != *SF_DRAFT_PTR(_DWORD, (v1 + 1092)))
-    {
-        sf_CdControlF(9, 0);
-        if (!v2)
-            sf_FlushStreamReqList(SF_ADDR_gStreamReqListPause);
-        *SF_DRAFT_PTR(_DWORD, (v1 + 1076)) = 0;
-        *SF_DRAFT_PTR(_BYTE, (v1 + 1080)) = 0;
-        *SF_DRAFT_PTR(_DWORD, (v1 + 1092)) = (*SF_DRAFT_PTR(uint32, SF_ADDR_gSystemState));
-    }
-    v6 = SF_DRAFT_PTR(int, r_u32((v1 + 1076)));
-    if (v6)
-    {
-        result = *v6;
-        if (!result)
-        {
-        LABEL_8:
-            *SF_DRAFT_PTR(_DWORD, (v1 + 1076)) = 0;
-            return result;
-        }
-    }
-    if (!*SF_DRAFT_PTR(_BYTE, (v1 + 1080)) && (*SF_DRAFT_PTR(uint32, SF_ADDR_gSniperMode)) != 2)
-    {
-        *SF_DRAFT_PTR(_DWORD, (v1 + 1088)) = 0;
-        while (1)
-        {
-            if (*SF_DRAFT_PTR(_DWORD, (v1 + 1076)))
-            {
-                result = sf_CdReadSync(1, 0x80116AB8u);
-                v13 = *SF_DRAFT_PTR(_DWORD, r_u32((v1 + 1076)));
-                if (!v13)
-                    goto LABEL_8;
-                if (result)
-                {
-                    if (result < 0)
-                        goto LABEL_8;
-                    result = v4;
-                    if (!*SF_DRAFT_PTR(_BYTE, (v13 + 12)))
-                        return result;
-                    goto LABEL_55;
-                }
-                LOBYTE((*SF_DRAFT_PTR(uint32, 0x8010D024u))) = 0;
-                sf_CdControlF(9, 0);
-                if (*SF_DRAFT_PTR(_DWORD, (v13 + 4)) != *SF_DRAFT_PTR(_DWORD, (v14 + 1084)))
-                {
-                    v16 = SF_DRAFT_PTR(int, SF_ADDR_gStreamReqListPause);
-                    *SF_DRAFT_PTR(_BYTE, (v13 + 12)) = 0;
-                    v17 = (*SF_DRAFT_PTR(uint32, SF_ADDR_gSystemState)) != 0;
-                    *SF_DRAFT_PTR(_DWORD, (v13 + 28)) = -1;
-                    if (!v17)
-                        v16 = SF_DRAFT_PTR(uint32, SF_ADDR_gStreamReqListRun);
-                    result = sf_list_remove_check_stream_requests(sf_draft_guest_address(v16), r_u32(SF_DRAFT_GP + 1076u));
-                    goto LABEL_8;
-                }
-                callback = r_u32((uint32)v13 + 16u);
-                if (callback != 0u)
-                {
-                    uint32 argument = (uint32)v13;
-                    sf_draft_call(callback, 1u, &argument);
-                }
-                v18 = SF_DRAFT_PTR(int, SF_ADDR_gStreamReqListPause);
-                if (!(*SF_DRAFT_PTR(uint32, SF_ADDR_gSystemState)))
-                    v18 = SF_DRAFT_PTR(uint32, SF_ADDR_gStreamReqListRun);
-                sf_EGSListRemove(sf_draft_guest_address(v18), r_u32(SF_DRAFT_GP + 1076u));
-                *SF_DRAFT_PTR(_DWORD, (v1 + 1076)) = 0;
-                *SF_DRAFT_PTR(_DWORD, (v13 + 28)) = -1;
-                *SF_DRAFT_PTR(_BYTE, (v13 + 12)) = 0;
-                v19 = *SF_DRAFT_PTR(_DWORD, (v1 + 1076));
-                if (v19)
-                {
-                    result = r_u8(r_u32((uint32)v19) + 12u);
-                    if (!result)
-                        return result;
-                }
-            }
-            if ((*SF_DRAFT_PTR(uint32, SF_ADDR_gSystemState)))
-            {
-                result = a1;
-                if (!*SF_DRAFT_PTR(_DWORD, (v1 + 3796)))
-                    return result;
-            }
-            else
-            {
-                result = a1;
-                if (!*SF_DRAFT_PTR(_DWORD, (v1 + 3488)))
-                    return result;
-            }
-            if (result)
-                return result;
-            v20 = sf_CdSync(1, 0x80116AB8u);
-            LOBYTE((*SF_DRAFT_PTR(uint32, 0x8010D024u))) = 0;
-            if (!v20)
-            {
-                if (!*SF_DRAFT_PTR(_DWORD, (v21 + 1072)))
-                {
-                    v9 = sf_VSync(-1);
-                    *SF_DRAFT_PTR(_DWORD, (v10 + 1072)) = (uint32)v9 + 120u;
-                    result = *SF_DRAFT_PTR(_DWORD, (v10 + 1104));
-                    v11 = *SF_DRAFT_PTR(_WORD, (v10 + 1108));
-                    v12 = *SF_DRAFT_PTR(_BYTE, (v10 + 1110));
-                    (*SF_DRAFT_PTR(uint32, 0x8010D024u)) = result;
-                    (*SF_DRAFT_PTR(uint16, 0x8010D028u)) = v11;
-                    (*SF_DRAFT_PTR(uint8, 0x8010D02Au)) = v12;
-                    return result;
-                }
-                v22 = sf_VSync(-1);
-                result = v22 < *SF_DRAFT_PTR(_DWORD, (v21 + 1072));
-                v20 = 5;
-                if (result)
-                    return result;
-            }
-            if (v20 == 5)
-            {
-                uint32 message = r_u32(SF_DRAFT_GP + 1112u);
-                v23 = *SF_DRAFT_PTR(_WORD, (v21 + 1116));
-                (*SF_DRAFT_PTR(uint32, 0x8010D024u)) = message;
-                (*SF_DRAFT_PTR(uint16, 0x8010D028u)) = v23;
-                sf_CdControlF(9, 0);
-            }
-            v24 = *SF_DRAFT_PTR(_DWORD, (v21 + 1076));
-            *SF_DRAFT_PTR(_DWORD, (v21 + 1072)) = 0;
-            if (!v24)
-            {
-                v25 = (*SF_DRAFT_PTR(uint32, SF_ADDR_gSystemState)) ? *SF_DRAFT_PTR(_DWORD, (v21 + 3796)) : *SF_DRAFT_PTR(_DWORD, (v21 + 3488));
-                *SF_DRAFT_PTR(_DWORD, (v21 + 1076)) = v25;
-                if (!v25)
-                    sf_EGSDebugAssert(1, 0, 0x8001236Cu, 489);
-            }
-            v26 = SF_DRAFT_PTR(int, r_u32((v21 + 1076)));
-            v27 = *v26;
-            sf_CdIntToPos(*SF_DRAFT_PTR(_DWORD, (*v26 + 4)), sf_draft_guest_address(v28));
-            sf_CdControl(2, sf_draft_guest_address(v28), 0);
-            sf_CdRead(*SF_DRAFT_PTR(_DWORD, (v27 + 8)), *SF_DRAFT_PTR(_DWORD, v27), 128);
-            *SF_DRAFT_PTR(_DWORD, (v1 + 1084)) = *SF_DRAFT_PTR(_DWORD, (v27 + 4));
-            result = v4;
-            if (!*SF_DRAFT_PTR(_BYTE, (v27 + 12)))
-            {
-                v4 = 0;
-                result = 0;
-            }
-        LABEL_55:
-            if (!result)
-                return result;
-        }
-    }
-    if ((*SF_DRAFT_PTR(uint32, SF_ADDR_gSystemState)))
-    {
-        result = *SF_DRAFT_PTR(_DWORD, (v1 + 3796));
-        if (!result)
-            return result;
-    }
-    else
-    {
-        result = *SF_DRAFT_PTR(_DWORD, (v1 + 3488));
-        if (!result)
-            return result;
-    }
-    result = (uint8)(*SF_DRAFT_PTR(uint8, 0x80116944u));
-    if (!(*SF_DRAFT_PTR(uint8, 0x80116944u)))
-    {
-        sub_800EC924(sf_draft_guest_address(SF_DRAFT_PTR(uint32, 0x8010D024u)), sf_draft_guest_address("WAIT %d"), (*SF_DRAFT_PTR(int, (v1 + 1088)) >> 3) + 1);
-        result = (sint32)(r_u32(SF_DRAFT_GP + 1088u) + 1u);
-        *SF_DRAFT_PTR(_DWORD, (v7 + 1088)) = result;
-        if (result == 61)
-        {
-            result = sub_8006C7CC();
-            *SF_DRAFT_PTR(_DWORD, (v8 + 1088)) = 0;
-        }
-    }
-    return result;
-}
+/* sub_8008294C moved unchanged to s/stream.c; direct compiled assertion path. */
 
 // FUNCTION_MARKER 0x8008AD30u 0x8008ad30
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
@@ -1500,7 +1295,7 @@ sint32 sub_8001FCC4(void)
     if (v1 == -1 && (uint32)v3 * 192u == 0x80000000u)
         _break(6u, 0);
     sf_CameraInit(r_u32(v2 + 284), 0, sf_draft_guest_address(camera_position), sf_draft_guest_address(v19), (sint32)((uint32)v3 * 192u) / v1, (sint32)0x80115D88u, 0, 2400, (sint32)0x80103B78u, 0x80103C80u, 0, 0);
-    sub_800EC8E4(sf_draft_guest_address(SF_DRAFT_PTR(uint32, 0x80119194u)), 0, 600);
+    sf_memset(sf_draft_guest_address(SF_DRAFT_PTR(uint32, 0x80119194u)), 0, 600);
     (*SF_DRAFT_PTR(uint32, 0x801191A4u)) = (*SF_DRAFT_PTR(uint32, SF_ADDR_gEGSIdentityMatrix));
     (*SF_DRAFT_PTR(uint32, 0x801191A8u)) = (*SF_DRAFT_PTR(uint32, 0x8010E1F0u));
     (*SF_DRAFT_PTR(uint32, 0x801191ACu)) = (*SF_DRAFT_PTR(uint32, 0x8010E1F4u));

@@ -442,7 +442,7 @@ sint32 sub_80076C58(uint32 a1, sint8 a2, uint8 a3)
     (*SF_DRAFT_PTR(uint32, 0x8012C164u)) = a1_view[44] + a1_view[48];
     (*SF_DRAFT_PTR(uint32, 0x8012C168u)) = a1_view[45] + a1_view[49];
     v14 = sub_800C6F08((__int16)((uint32)v11 + (uint32)v12), ((__int16)(*SF_DRAFT_PTR(uint32, 0x8012C164u))), ((__int16)(*SF_DRAFT_PTR(uint32, 0x8012C168u))));
-    *SF_DRAFT_PTR(_WORD, (SF_DRAFT_GP + 3484)) = v14;
+    *SF_DRAFT_PTR(_WORD, (SF_ADDR_losEndPointZ)) = v14;
     v16 = normalized_vector[1];
     *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3396)) = 0;
     *SF_DRAFT_PTR(_WORD, (SF_DRAFT_GP + 3792)) = 0;
@@ -462,11 +462,11 @@ sint32 sub_80076C58(uint32 a1, sint8 a2, uint8 a3)
     *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3208)) = 0;
     if (v16 < 0)
         v16 = (sint32)(0u - (uint32)v16);
-    if (v16 >= 2601 || !v6 && *SF_DRAFT_PTR(__int16, (SF_DRAFT_GP + 3484)) < 192)
+    if (v16 >= 2601 || !v6 && *SF_DRAFT_PTR(__int16, (SF_ADDR_losEndPointZ)) < 192)
         v38 = 1;
-    result = *SF_DRAFT_PTR(__int16, (SF_DRAFT_GP + 3484));
+    result = *SF_DRAFT_PTR(__int16, (SF_ADDR_losEndPointZ));
     v23 = -1;
-    if (*SF_DRAFT_PTR(_WORD, (SF_DRAFT_GP + 3484)))
+    if (*SF_DRAFT_PTR(_WORD, (SF_ADDR_losEndPointZ)))
     {
         v24 = (__int16)*v8;
         v25 = (__int16)a1_view[45];
@@ -490,7 +490,7 @@ sint32 sub_80076C58(uint32 a1, sint8 a2, uint8 a3)
             v29 = SF_DRAFT_PTR(_DWORD, resource_row);
             if (*v29)
             {
-                if ((v30 = SF_DRAFT_PTR(sint32, v29[4]), *v30 < v24) && v24 < v30[4] && v30[2] < v25 && v25 < v30[6] || *v30 < v40 && v40 < v30[4] && v30[2] < v39 && v39 < v30[6] || (v31 = &SF_DRAFT_PTR(uint32, 0x8012C170u)[20 * *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3396))], v31[18] = (sint32)resource_row, sub_80077278((v29[4] + 48), (*SF_DRAFT_PTR(__int16, (SF_DRAFT_GP + 3484))), sf_draft_guest_address(v31), sf_draft_guest_address(a1_view + 43))))
+                if ((v30 = SF_DRAFT_PTR(sint32, v29[4]), *v30 < v24) && v24 < v30[4] && v30[2] < v25 && v25 < v30[6] || *v30 < v40 && v40 < v30[4] && v30[2] < v39 && v39 < v30[6] || (v31 = &SF_DRAFT_PTR(uint32, 0x8012C170u)[20 * *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3396))], v31[18] = (sint32)resource_row, sub_80077278((v29[4] + 48), (*SF_DRAFT_PTR(__int16, (SF_ADDR_losEndPointZ))), sf_draft_guest_address(v31), sf_draft_guest_address(a1_view + 43))))
                 {
                     sub_800D6C14(*SF_DRAFT_PTR(_DWORD, (v29[4] + 32)), v38, v37);
                 }
@@ -1379,29 +1379,29 @@ uint32 sub_80046584(sint32 a1)
     v3 = *SF_DRAFT_PTR(__int16, (a1 + 2));
     if (v3 == (*SF_DRAFT_PTR(uint32, SF_ADDR_gPlayerOffset)))
     {
-        v13 = *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 848));
+        v13 = *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gCurrentWeapon));
         v14 = &SF_DRAFT_PTR(uint16, 0x8012F0B0u)[2 * v13];
         if (v14[1])
         {
             if (v13 != 14)
                 --v14[1];
-            v15 = SBYTE2(SF_DRAFT_PTR(uint32, 0x8010C390u)[8 * *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 848))]);
+            v15 = SBYTE2(SF_DRAFT_PTR(uint32, 0x8010C390u)[8 * *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gCurrentWeapon))]);
             if (v15 >= 0)
             {
                 sub_8006BC98(1, v15, a1, 0);
-                v16 = *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 848));
+                v16 = *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gCurrentWeapon));
                 if ((unsigned int)(v16 - 19) >= 2)
                 {
                     sub_80057EF0(0, (*SF_DRAFT_PTR(uint32, SF_ADDR_gPlayerOffset)), 0, (SF_DRAFT_PTR(uint16, 0x8010C394u)[16 * v16]));
                     v17 = *SF_DRAFT_PTR(uint32, SF_DRAFT_GP + 808);
                     if (v17)
-                        sf_draft_call(v17, 2, (const uint32[]){(uint32)(sint16)*SF_DRAFT_PTR(uint32, SF_ADDR_gPlayerOffset), (uint32)(sint16)*SF_DRAFT_PTR(uint32, SF_DRAFT_GP + 848)});
+                        sf_draft_call(v17, 2, (const uint32[]){(uint32)(sint16)*SF_DRAFT_PTR(uint32, SF_ADDR_gPlayerOffset), (uint32)(sint16)*SF_DRAFT_PTR(uint32, SF_ADDR_gCurrentWeapon)});
                 }
             }
         }
         if (*SF_DRAFT_PTR(_BYTE, (*SF_DRAFT_PTR(_DWORD, (a1 + 16)) + 8)) != 8)
         {
-            v18 = *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 848));
+            v18 = *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gCurrentWeapon));
             v19 = v18 - 6;
             if ((SF_DRAFT_PTR(uint32, 0x8010C390u)[8 * v18] & 7) == 0 || !v14[1] && (v19 = v18 - 6, *v14))
             {
@@ -1409,7 +1409,7 @@ uint32 sub_80046584(sint32 a1)
                 {
                     if ((*SF_DRAFT_PTR(_DWORD, *SF_DRAFT_PTR(uint32, (a1 + 16))) & 0xC) != 0)
                     {
-                        if (*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 848)) != 16)
+                        if (*SF_DRAFT_PTR(_DWORD, (SF_ADDR_gCurrentWeapon)) != 16)
                             sf_WeaponPlayReloadSndCASAnimCB(*SF_DRAFT_PTR(_WORD, (a1 + 2)), 85, 0);
                     }
                     else

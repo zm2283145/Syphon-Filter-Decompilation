@@ -123,18 +123,18 @@ sint32 sub_8008005C(void)
     v1 = 0;
     result = 15 * (*SF_DRAFT_PTR(uint16, 0x80116946u)) + 144;
     v3 = (*SF_DRAFT_PTR(uint32, SF_ADDR_gLevData)) + result;
-    if (*SF_DRAFT_PTR(int, (SF_DRAFT_GP + 3304)) > 0)
+    if (*SF_DRAFT_PTR(int, (SF_ADDR_gNumTerrainDataBlocks)) > 0)
     {
         v4 = 0;
         do
         {
-            v5 = *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3620)) + v4;
+            v5 = *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gTerrainCache)) + v4;
             v6 = *SF_DRAFT_PTR(_DWORD, (v5 + 12));
             if (*SF_DRAFT_PTR(int, (v5 + 16)) <= 0 && v6 != (*SF_DRAFT_PTR(uint16, 0x80116946u)) && !(uint8)sf_FindSectorInNewMap((__int16)v6, v3, 1))
                 sf_DeactivateSector(v6);
-            result = ++v1 < *SF_DRAFT_PTR(sint32, (SF_DRAFT_GP + 3304));
+            result = ++v1 < *SF_DRAFT_PTR(sint32, (SF_ADDR_gNumTerrainDataBlocks));
             v4 += 20;
-        } while (v1 < *SF_DRAFT_PTR(sint32, (SF_DRAFT_GP + 3304)));
+        } while (v1 < *SF_DRAFT_PTR(sint32, (SF_ADDR_gNumTerrainDataBlocks)));
     }
     return result;
 }
@@ -1046,8 +1046,8 @@ sint32 sub_80025B90(sint16 a1, sint32 a2)
     uint8 v3;
     if (a1 >= 0)
     {
-        result = (*SF_DRAFT_PTR(uint32, 0x801169D4u));
-        if (a1 == (*SF_DRAFT_PTR(uint32, 0x801169D4u)))
+        result = (*SF_DRAFT_PTR(uint32, SF_ADDR_gCASJoystickGobjID));
+        if (a1 == (*SF_DRAFT_PTR(uint32, SF_ADDR_gCASJoystickGobjID)))
         {
             switch (a2)
             {
@@ -1386,7 +1386,7 @@ uint32 sub_80082724()
         goto LABEL_4;
     while (1)
     {
-        result = *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3796));
+        result = *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gStreamReqListPause));
         if (!result)
             break;
         while (1)
@@ -1396,7 +1396,7 @@ uint32 sub_80082724()
             if ((*SF_DRAFT_PTR(uint32, SF_ADDR_gSystemState)))
                 break;
         LABEL_4:
-            result = *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3488));
+            result = *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gStreamReqListRun));
             if (!result)
                 return result;
         }
@@ -1404,18 +1404,7 @@ uint32 sub_80082724()
     return result;
 }
 
-void sub_80016020(uint32 a1)
-{
-    FUNCTION_MARKER(0x80016020u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    int v3;
-    if (*SF_DRAFT_PTR(int, (SF_DRAFT_GP + 12)) >= 10)
-        sf_EGSDebugAssert(1, 0, sf_draft_guest_address(SF_DRAFT_PTR(char, 0x8001009Cu)), 1530);
-    v3 = *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 12)) + 1;
-    *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 12)) = v3;
-    SF_DRAFT_PTR(uint32, 0x80102AA4u)[v3] = a1;
-    sub_80015E80(a1, 1);
-}
+/* sub_80016020 moved unchanged to s/system.c; direct compiled assertion path. */
 
 /* sf_EGSHogClose moved to s/egshog.c. */
 

@@ -525,10 +525,10 @@ sint32 sub_800C3814(sint32 a1, sint16 a2)
     w_u16(slot, (uint16)a2);
     if (a2 >= 128)
         w_u16(slot, 127u);
-    active = r_u32(SF_DRAFT_GP + 0x75Cu);
+    active = r_u32(SF_ADDR_gPlayingMIDIUnderscore);
     if (active != 0u)
     {
-        sint16 index = (sint16)r_u16(SF_DRAFT_GP + 0x764u);
+        sint16 index = (sint16)r_u16(SF_ADDR_gUnderscoreID);
         if (a1 == (sint32)r_u8(active + (uint32)((sint32)index * 24) + 18u))
             sf_AdjustRunningMusicVol();
     }
@@ -672,7 +672,7 @@ uint32 sub_80016568(uint32 a1)
         else
         {
             sub_80082DE0();
-            sub_80082EC0();
+            sf_UnpauseTerrainStream();
             sf_StreamLock();
         }
     }
@@ -717,15 +717,15 @@ uint32 sub_80016568(uint32 a1)
     }
     if (status != 0)
     {
-        uint32 mode = r_u32(SF_DRAFT_GP + 16u);
+        uint32 mode = r_u32(SF_ADDR_gSystemState);
         w_u8(0x8013D558u, 0u);
         if (mode != 4u)
             sub_800CA718();
-        if (r_u32(SF_DRAFT_GP + 16u) == 3u)
+        if (r_u32(SF_ADDR_gSystemState) == 3u)
             sub_80016094();
         return sub_8001629C();
     }
-    if (r_u32(SF_DRAFT_GP + 16u) != 4u)
+    if (r_u32(SF_ADDR_gSystemState) != 4u)
         sub_800CA718();
     return (uint32)sub_800164AC();
 }
@@ -1211,7 +1211,7 @@ sint32 sub_8004B57C(sint16 a1)
     }
     mode = r_u32(route + 60u);
     actor_id = r_s16(actor + 2u);
-    if ((mode == 5u || mode - 8u < 2u) && (uint32)actor_id != r_u32(0x801169D4u))
+    if ((mode == 5u || mode - 8u < 2u) && (uint32)actor_id != r_u32(SF_ADDR_gCASJoystickGobjID))
         sf_CASRequestAction(actor_id, 5);
     else
         sf_CASRequestAction(actor_id, (sint32)r_u32(route + 60u));
@@ -1381,7 +1381,7 @@ sint32 sub_80022120(void)
     int v17;
     if ((uint8)((*SF_DRAFT_PTR(uint8, 0x80119234u)) + 1) >= 2u)
     {
-        v1 = *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 284));
+        v1 = *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gCamera));
         v11 = *SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, *SF_DRAFT_PTR(uint32, v1)) + 20));
         v12 = *SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, *SF_DRAFT_PTR(uint32, v1)) + 24));
         v2 = *SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, *SF_DRAFT_PTR(uint32, v1)) + 28));
@@ -1404,7 +1404,7 @@ sint32 sub_80022120(void)
     result = (*SF_DRAFT_PTR(uint32, 0x80119230u));
     if ((*SF_DRAFT_PTR(uint32, 0x80119230u)))
     {
-        sf_CameraGetDisplay(sf_draft_guest_address(SF_DRAFT_PTR(_DWORD, *SF_DRAFT_PTR(uint32, (SF_DRAFT_GP + 284)))), sf_draft_guest_address(&v17));
+        sf_CameraGetDisplay(sf_draft_guest_address(SF_DRAFT_PTR(_DWORD, *SF_DRAFT_PTR(uint32, (SF_ADDR_gCamera)))), sf_draft_guest_address(&v17));
         result = (*SF_DRAFT_PTR(uint32, 0x80119230u));
         v6 = 0;
         if ((*SF_DRAFT_PTR(uint32, 0x80119230u)) >= 0)

@@ -3,7 +3,7 @@
 [![ByteMatch](https://bytematch.dev/zm2283145/Syphon-Filter-Decompilation.svg?version=SCUS_942.40_MAIN&label=Main%20core%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/Syphon-Filter-Decompilation/SCUS_942.40_MAIN)
 
 The PS1 matching build produces a genuine objdiff report for ByteMatch.
-Current main-core coverage: **17,156 / 975,656 bytes (1.7584%)**, from 153
+Current main-core coverage: **17,892 / 975,656 bytes (1.8338%)**, from 166
 exactly matching C routines. Overlays and data are outside this scope.
 See [matching build](docs/MATCHING.md) and [tracker setup](docs/BYTEMATCH.md).
 The [matching workflow](docs/MATCHING_WORKFLOW.md) documents cached development
@@ -26,23 +26,33 @@ not every regional release or disc bearing the same version label.
 
 ## Current work
 
-- The initial cleanup renamed 546 existing addresses with prototype identities.
-- The initial data cleanup named 164 retail data addresses.
-- The initial layout migration moved 68 existing definitions into 12 modules.
+- Existing upstream source has 570 address-to-name mappings recorded, including
+  two newly named public SDK wrappers. Significant leading underscores are
+  preserved; automatic counterpart mappings retain their stated confidence.
+- Address aliases name 166 retail data addresses. Another 173 constant address
+  expressions now use existing aliases, without adding data allocations.
+- The initial layout migration moved 68 definitions into 12 modules; six moves
+  had direct path evidence and 62 used name-prefix inference. A further 21
+  existing functions now occupy files identified by bounded original assertions.
 - All 35 confirmed original relative source paths represented; unassigned paths
   are explicitly labeled, uncompiled placeholders.
-- 153 camera, joystick, animation, frame, interface, texture, text,
-  pickup, target, physics, file, archive, list, memory and math routines
-  reconstructed and compared with original MIPS code, including adapters and
-  dispatch. 152 have prototype counterparts; one transform wrapper
+- 166 camera, joystick, animation, frame, interface, texture, text,
+  pickup, target, physics, file, archive, list, memory, math, display and save
+  routines reconstructed or reused and compared with original MIPS code,
+  including adapters and dispatch. 165 have prototype counterparts; one transform wrapper
   is verified only in the supplied retail builds.
-- All 153 compile and link to the exact supplied retail bytes at their
+- All 166 compile and link to the exact supplied retail bytes at their
   original addresses using the pinned PS1 toolchain.
-- The report lists 1,969 provisional main-core code spans: 153 matched
-  and 1,816 unmatched. Eleven spans begin at explicitly unidentified boundaries
+- The report lists 1,970 provisional main-core code spans: 166 matched
+  and 1,804 unmatched. Twelve spans begin at explicitly unidentified boundaries
   after reconstructed functions. This is not the final game function count.
 - Report units are build groups, not a count of original source files or tasks.
-  The current 215 groups include unknown ranges containing many function spans.
+  The current 239 groups include unknown ranges containing many function spans.
+
+The upstream-first audit has verified 13 existing implementations, adding 736
+exact bytes. The [source census](docs/UPSTREAM_SOURCE_CENSUS.md) separately
+records source presence, duplicates, placeholders and remaining work. Its counts
+do not certify additional matching code.
 
 Three additional portable numeric candidates have scoped scalar behavior tests.
 They remain nonmatching and host-only; the production SDK routes are preserved.
@@ -69,8 +79,8 @@ Symbol coverage is not a decompilation completion percentage.
 
 ```text
 src/xport/             Imported port, with symbol-assisted cleanup
-  s/                   Recovered original core source paths
-  bin/                 Recovered original overlay source paths
+  s/                   Known core paths; per-function attribution is recorded
+  bin/                 Known secondary paths; ownership remains evidence-based
   recovered/           New guest-memory implementations; file ownership unresolved
   game_batch*.c        Remaining drafts awaiting attribution and verification
 src/recovered/         Independent C reconstructions for differential testing

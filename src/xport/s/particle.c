@@ -56,11 +56,11 @@ void sf_draft_missing_gte_800D1910_1(sint32 input1, sint32 input2, sint32 input3
 uint32 sf_ResetCallback(void);
 uint32 sf_CdControlF();
 sint32 sf_SpuClearReverbWorkArea(sint32 mode);
-uint32 sf_SsInit();
+uint32 sf__SsInit();
 uint32 sub_800F6AC4(sint16 sequence, sint16 separation);
 sint32 sf_SsUtSetReverbDepth(sint16 left, sint16 right);
 sint32 sf_SpuSetReverb(sint32 enabled);
-uint32 sf_padSioRW();
+uint32 sf__padSioRW();
 
 #include "game_draft.h"
 uint32 sf_draft_call(uint32 target, uint32 argc, const uint32 *args);
@@ -776,4 +776,117 @@ sint32 sf_ParticleInitNegativeDirection(uint32 direction,sint32 spread,sint32 mo
     result=(0u-z)-PG_SRA(spread,1);PG_WORD(sf_particle_direction_addr+8u)=result;return(sint32)result;
 #undef PG_WORD
 #undef PG_SRA
+}
+
+/* sub_8004BBB0: direct original assertion filename/line ownership of
+ * s/particle.c; moved unchanged from game_batch33.c.
+ * Original function/local/type names remain unknown; C behavior is unverified. */
+void sub_8004BBB0(void)
+{
+    FUNCTION_MARKER(0x8004BBB0u, "SCUS_942.40");
+    int v0 = SF_DRAFT_GP;
+    int v1;
+    int v2;
+    int v3;
+    int v4 = SF_DRAFT_GP;
+    int v5;
+    int v6 = SF_DRAFT_GP;
+    int v7;
+    int v8;
+    int v9;
+    int v10;
+    int v11;
+    int v12;
+    int v13;
+    int v14;
+    int v15;
+    int v16;
+    int *v17;
+    int *v18;
+    int v19;
+
+    v1 = (*SF_DRAFT_PTR(uint16, SF_ADDR_gSysInfo));
+    *SF_DRAFT_PTR(_DWORD, (v0 + 2676)) = 40;
+    if (v1 == 16)
+    {
+        v2 = 80;
+    }
+    else
+    {
+        v2 = 88;
+        if (v1 != 1)
+            goto LABEL_5;
+    }
+    *SF_DRAFT_PTR(_DWORD, (v0 + 2676)) = v2;
+LABEL_5:
+    v3 = sf_EGSMemMalloc(52 * *SF_DRAFT_PTR(_DWORD, (v0 + 2676)));
+    *SF_DRAFT_PTR(_DWORD, (v4 + 3256)) = v3;
+    if (!v3)
+        sf_EGSDebugAssert(1, 0, 0x80011F50u, 242);
+    v5 = sf_EGSMemMalloc(*SF_DRAFT_PTR(_DWORD, (v4 + 2676)) + 1);
+    *SF_DRAFT_PTR(_DWORD, (v6 + 3272)) = v5;
+    if (!v5)
+        sf_EGSDebugAssert(1, 0, 0x80011F50u, 244);
+    v7 = 0;
+    if (*SF_DRAFT_PTR(int, (v6 + 2676)) > 0)
+    {
+        v8 = 0;
+        do
+        {
+            v9 = v8 + *SF_DRAFT_PTR(_DWORD, (v6 + 3256));
+            *SF_DRAFT_PTR(_BYTE, (v9 + 36)) = -1;
+            v10 = *SF_DRAFT_PTR(_DWORD, (v6 + 3256));
+            *SF_DRAFT_PTR(_WORD, (v9 + 30)) = -1;
+            *SF_DRAFT_PTR(_BYTE, (v8 + v10 + 39)) = 0;
+            *SF_DRAFT_PTR(_BYTE, (v8 + *SF_DRAFT_PTR(_DWORD, (v6 + 3256)) + 37)) = 0;
+            *SF_DRAFT_PTR(_BYTE, (v8 + *SF_DRAFT_PTR(_DWORD, (v6 + 3256)) + 38)) = 0;
+            v11 = v8 + *SF_DRAFT_PTR(_DWORD, (v6 + 3256));
+            *SF_DRAFT_PTR(_BYTE, (v11 + 40)) = v7;
+            v12 = *SF_DRAFT_PTR(_DWORD, (v6 + 3272));
+            *SF_DRAFT_PTR(_WORD, (v11 + 32)) = -1;
+            *SF_DRAFT_PTR(_WORD, (v11 + 22)) = 0;
+            *SF_DRAFT_PTR(_BYTE, (v12 + v7++)) = -1;
+            v8 += 52;
+        } while (v7 < *SF_DRAFT_PTR(sint32, (v6 + 2676)));
+    }
+    v13 = -32768;
+    v14 = 8268;
+    *SF_DRAFT_PTR(_BYTE, (*SF_DRAFT_PTR(_DWORD, (v6 + 3272)) + *SF_DRAFT_PTR(_DWORD, (v6 + 2676)))) = -1;
+    *SF_DRAFT_PTR(_WORD, (v6 + 2688)) = 0;
+    *SF_DRAFT_PTR(_WORD, (v6 + 2692)) = 0;
+    do
+    {
+        SF_DRAFT_PTR(uint16, 0x80137764u)[v14] = 0x8000;
+        v14 -= 52;
+        v15 = 0;
+    } while (v14 >= 0);
+    v16 = 0;
+    v17 = SF_DRAFT_PTR(int, 0x8011CE04u);
+    v18 = SF_DRAFT_PTR(uint32, 0x8011CDD8u);
+    *SF_DRAFT_PTR(_WORD, (v6 + 2708)) = 0;
+    *SF_DRAFT_PTR(_WORD, (v6 + 2696)) = 0;
+    *SF_DRAFT_PTR(_WORD, (v6 + 3708)) = 0;
+    *SF_DRAFT_PTR(_WORD, (v6 + 3824)) = 0;
+    *SF_DRAFT_PTR(_WORD, (v6 + 3636)) = 0;
+    *SF_DRAFT_PTR(_BYTE, (v6 + 3896)) = 0;
+    *SF_DRAFT_PTR(_DWORD, (v6 + 2712)) = 0;
+    *SF_DRAFT_PTR(_DWORD, (v6 + 2716)) = 0;
+    *SF_DRAFT_PTR(_WORD, (v6 + 3710)) = 0;
+    *SF_DRAFT_PTR(_DWORD, (v6 + 2684)) = 0;
+    *SF_DRAFT_PTR(_DWORD, (v6 + 2680)) = 0;
+    *SF_DRAFT_PTR(_DWORD, (v6 + 3864)) = 0;
+    *SF_DRAFT_PTR(_BYTE, (v6 + 3686)) = 0;
+    do
+    {
+        sub_800CD608(sf_draft_guest_address(v18));
+        sf_EGSFrameCreate(sf_draft_guest_address(v17));
+        v19 = SF_DRAFT_PTR(uint32, 0x8011CE04u)[v15];
+        v17 += 12;
+        v15 += 12;
+        ++v16;
+        sub_800CD61C(sf_draft_guest_address(v18), v19);
+        sf_EGSDisplayPointSourceParams(sf_draft_guest_address(v18), 100, 553648127);
+        v18 += 12;
+    } while (v16 < 2);
+    sub_80015364(0x10u, 4u, 65534, 65534, 0, 0, 0, 0);
 }

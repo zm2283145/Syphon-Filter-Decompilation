@@ -1,0 +1,2306 @@
+{
+  "schema_version": 1,
+  "scope": "Existing upstream C attribution and unchanged body movement only; no new C, renames, ABI edits, matching or whole-tree source recovery claims.",
+  "base_order": "Apply frozen identifier_cleanup.patch first; this proposal is based on that virtual C tree. Later GP/global patches must be merged by token/value and may need rebasing across these moves.",
+  "original_exe_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+  "confirmed_relative_path_catalog_lower_bound": 35,
+  "historical_initial_migration": {
+    "moved_definitions": 68,
+    "distinct_moved_addresses": 65,
+    "direct_path_definitions": 6,
+    "prefix_inferred_definitions": 62,
+    "prefix_inferred_entries": 72,
+    "scope": "Historical facts; prefix-derived placements are not confirmed original per-function ownership."
+  },
+  "new_direct_entries": 21,
+  "physical_moves_proposed": 21,
+  "body_multiset_preserved": true,
+  "project_new_compile_includes": [
+    "..\\..\\s\\egsdisp.c",
+    "..\\..\\s\\game.c",
+    "..\\..\\s\\sound.c",
+    "..\\..\\s\\stream.c",
+    "..\\..\\s\\system.c",
+    "..\\..\\s\\terrain.c"
+  ],
+  "entries": [
+    {
+      "retail_entry": "0x80016020",
+      "source_path": "s/system.c",
+      "source_attribution": "direct_compiled_assertion_filename_argument",
+      "functions": [
+        {
+          "name": "sub_80016020",
+          "path": "src/xport/game_batch32.c",
+          "line": 1407,
+          "body_sha256": "2594865be3457502a9e0ba40e4ee9e2c579d3d406e8387ac3e7c79e5b36ab1d3",
+          "same_filename_literal_in_current_C_body": true
+        }
+      ],
+      "bounds": {
+        "entry": "0x80016020",
+        "end_exclusive": "0x80016094",
+        "size": 116,
+        "reachable_instructions": 29,
+        "coverage_bytes": 116,
+        "code_sha256": "e061f14bd3fdade00b2c989bc659cba8346ad7f55632f3e72d0ce2c7e0f20e44",
+        "unknown_exits": [],
+        "outside_edges": [],
+        "control_in_delay_slots": [],
+        "frame_prologue": [
+          {
+            "site": "0x80016024",
+            "frame_bytes": 24
+          }
+        ],
+        "ra_save_sites": [
+          {
+            "site": "0x80016038",
+            "offset": 20
+          }
+        ],
+        "return_epilogues": [
+          {
+            "jr_ra": "0x8001608c",
+            "saved_ra_reloads": [
+              {
+                "site": "0x80016080",
+                "offset": 20
+              }
+            ],
+            "stack_restores": [
+              {
+                "site": "0x80016088",
+                "bytes": 24
+              }
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "site": "0x8001604c",
+            "target": "0x800ddc34"
+          },
+          {
+            "site": "0x80016078",
+            "target": "0x80015e80"
+          }
+        ],
+        "bounded_cfg_and_frame_review": true
+      },
+      "assertions": [
+        {
+          "filename_address": "0x8001009c",
+          "filename_reference": "0x80016048",
+          "assert_callsite": "0x8001604c",
+          "assert_callee": "0x800ddc34",
+          "source_line": 1530,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "implementation_status": "Existing upstream C remains unverified; ownership evidence is independent of C correctness or matching.",
+      "old_location": {
+        "path": "src/xport/game_batch32.c",
+        "line": 1407
+      },
+      "new_location": "src/xport/s/system.c",
+      "body_sha256": "2594865be3457502a9e0ba40e4ee9e2c579d3d406e8387ac3e7c79e5b36ab1d3",
+      "physical_move_review": {
+        "file_local_static_dependencies": [],
+        "file_local_macro_dependencies": [],
+        "enclosing_conditionals": [],
+        "shared_declarations": "Existing game_draft.h/game_draft_signatures.h retain helper declarations; no shared helper is moved or duplicated.",
+        "syntax_review": "Isolated body and complete destination pass limited syntax checks with the separate context repairs; actual SDK/UCRT production build remains untested."
+      },
+      "current_body_sha256": "2594865be3457502a9e0ba40e4ee9e2c579d3d406e8387ac3e7c79e5b36ab1d3"
+    },
+    {
+      "retail_entry": "0x80016094",
+      "source_path": "s/system.c",
+      "source_attribution": "direct_compiled_assertion_filename_argument",
+      "functions": [
+        {
+          "name": "sub_80016094",
+          "path": "src/xport/game_batch34.c",
+          "line": 183,
+          "body_sha256": "73575909e9ea32df7d14ad7ca279d1cea1b38a393aab8ec3e66ff40948ae44e7",
+          "same_filename_literal_in_current_C_body": true
+        }
+      ],
+      "bounds": {
+        "entry": "0x80016094",
+        "end_exclusive": "0x800160f4",
+        "size": 96,
+        "reachable_instructions": 24,
+        "coverage_bytes": 96,
+        "code_sha256": "1540dcc25eee07406409f5226256ae27821f2462250e58073143991305c29fa1",
+        "unknown_exits": [],
+        "outside_edges": [],
+        "control_in_delay_slots": [],
+        "frame_prologue": [
+          {
+            "site": "0x80016098",
+            "frame_bytes": 24
+          }
+        ],
+        "ra_save_sites": [
+          {
+            "site": "0x800160a0",
+            "offset": 16
+          }
+        ],
+        "return_epilogues": [
+          {
+            "jr_ra": "0x800160ec",
+            "saved_ra_reloads": [
+              {
+                "site": "0x800160e4",
+                "offset": 16
+              }
+            ],
+            "stack_restores": [
+              {
+                "site": "0x800160e8",
+                "bytes": 24
+              }
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "site": "0x800160b4",
+            "target": "0x800ddc34"
+          },
+          {
+            "site": "0x800160dc",
+            "target": "0x80015e80"
+          }
+        ],
+        "bounded_cfg_and_frame_review": true
+      },
+      "assertions": [
+        {
+          "filename_address": "0x8001009c",
+          "filename_reference": "0x800160b0",
+          "assert_callsite": "0x800160b4",
+          "assert_callee": "0x800ddc34",
+          "source_line": 1547,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "implementation_status": "Existing upstream C remains unverified; ownership evidence is independent of C correctness or matching.",
+      "old_location": {
+        "path": "src/xport/game_batch34.c",
+        "line": 183
+      },
+      "new_location": "src/xport/s/system.c",
+      "body_sha256": "73575909e9ea32df7d14ad7ca279d1cea1b38a393aab8ec3e66ff40948ae44e7",
+      "physical_move_review": {
+        "file_local_static_dependencies": [],
+        "file_local_macro_dependencies": [],
+        "enclosing_conditionals": [],
+        "shared_declarations": "Existing game_draft.h/game_draft_signatures.h retain helper declarations; no shared helper is moved or duplicated.",
+        "syntax_review": "Isolated body and complete destination pass limited syntax checks with the separate context repairs; actual SDK/UCRT production build remains untested."
+      },
+      "current_body_sha256": "73575909e9ea32df7d14ad7ca279d1cea1b38a393aab8ec3e66ff40948ae44e7"
+    },
+    {
+      "retail_entry": "0x80016834",
+      "source_path": "s/system.c",
+      "source_attribution": "direct_compiled_assertion_filename_argument",
+      "functions": [
+        {
+          "name": "sub_80016834",
+          "path": "src/xport/game_batch45.c",
+          "line": 558,
+          "body_sha256": "31926954d9de9b182a0153910e7a5b8703f753438e33f583c41c3501f700a483",
+          "same_filename_literal_in_current_C_body": true
+        }
+      ],
+      "bounds": {
+        "entry": "0x80016834",
+        "end_exclusive": "0x80016950",
+        "size": 284,
+        "reachable_instructions": 71,
+        "coverage_bytes": 284,
+        "code_sha256": "db34799dd1f40ba1711705ef0e25c6e3ac0aba73958b56e733919a9f6b350734",
+        "unknown_exits": [],
+        "outside_edges": [],
+        "control_in_delay_slots": [],
+        "frame_prologue": [
+          {
+            "site": "0x80016834",
+            "frame_bytes": 40
+          }
+        ],
+        "ra_save_sites": [
+          {
+            "site": "0x80016854",
+            "offset": 32
+          }
+        ],
+        "return_epilogues": [
+          {
+            "jr_ra": "0x80016948",
+            "saved_ra_reloads": [
+              {
+                "site": "0x80016930",
+                "offset": 32
+              }
+            ],
+            "stack_restores": [
+              {
+                "site": "0x80016944",
+                "bytes": 40
+              }
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "site": "0x80016898",
+            "target": "0x800de6e0"
+          },
+          {
+            "site": "0x8001690c",
+            "target": "0x800ddc34"
+          },
+          {
+            "site": "0x80016928",
+            "target": "0x800de5e0"
+          }
+        ],
+        "bounded_cfg_and_frame_review": true
+      },
+      "assertions": [
+        {
+          "filename_address": "0x8001009c",
+          "filename_reference": "0x80016908",
+          "assert_callsite": "0x8001690c",
+          "assert_callee": "0x800ddc34",
+          "source_line": 1967,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "implementation_status": "Existing upstream C remains unverified; ownership evidence is independent of C correctness or matching.",
+      "old_location": {
+        "path": "src/xport/game_batch45.c",
+        "line": 558
+      },
+      "new_location": "src/xport/s/system.c",
+      "body_sha256": "31926954d9de9b182a0153910e7a5b8703f753438e33f583c41c3501f700a483",
+      "physical_move_review": {
+        "file_local_static_dependencies": [],
+        "file_local_macro_dependencies": [],
+        "enclosing_conditionals": [],
+        "shared_declarations": "Existing game_draft.h/game_draft_signatures.h retain helper declarations; no shared helper is moved or duplicated.",
+        "syntax_review": "Isolated body and complete destination pass limited syntax checks with the separate context repairs; actual SDK/UCRT production build remains untested."
+      },
+      "current_body_sha256": "31926954d9de9b182a0153910e7a5b8703f753438e33f583c41c3501f700a483"
+    },
+    {
+      "retail_entry": "0x80016d34",
+      "source_path": "s/game.c",
+      "source_attribution": "direct_compiled_assertion_filename_argument",
+      "functions": [
+        {
+          "name": "sub_80016D34",
+          "path": "src/xport/game_native_untranslated.c",
+          "line": 22,
+          "body_sha256": "3dfd649ae295d7e0c574f5ea2704b86b77a5993418e089e2d69cffd41cda172c",
+          "same_filename_literal_in_current_C_body": true
+        }
+      ],
+      "bounds": {
+        "entry": "0x80016d34",
+        "end_exclusive": "0x80016da0",
+        "size": 108,
+        "reachable_instructions": 27,
+        "coverage_bytes": 108,
+        "code_sha256": "1957f38fe488840e7f8f37a6549311c3d397072a249d98f9999785303415d539",
+        "unknown_exits": [],
+        "outside_edges": [],
+        "control_in_delay_slots": [],
+        "frame_prologue": [
+          {
+            "site": "0x80016d38",
+            "frame_bytes": 24
+          }
+        ],
+        "ra_save_sites": [
+          {
+            "site": "0x80016d4c",
+            "offset": 20
+          }
+        ],
+        "return_epilogues": [
+          {
+            "jr_ra": "0x80016d98",
+            "saved_ra_reloads": [
+              {
+                "site": "0x80016d8c",
+                "offset": 20
+              }
+            ],
+            "stack_restores": [
+              {
+                "site": "0x80016d94",
+                "bytes": 24
+              }
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "site": "0x80016d60",
+            "target": "0x800ddc34"
+          }
+        ],
+        "bounded_cfg_and_frame_review": true
+      },
+      "assertions": [
+        {
+          "filename_address": "0x800100fc",
+          "filename_reference": "0x80016d5c",
+          "assert_callsite": "0x80016d60",
+          "assert_callee": "0x800ddc34",
+          "source_line": 415,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "implementation_status": "Existing upstream C remains unverified; ownership evidence is independent of C correctness or matching.",
+      "old_location": {
+        "path": "src/xport/game_native_untranslated.c",
+        "line": 22
+      },
+      "new_location": "src/xport/s/game.c",
+      "body_sha256": "3dfd649ae295d7e0c574f5ea2704b86b77a5993418e089e2d69cffd41cda172c",
+      "physical_move_review": {
+        "file_local_static_dependencies": [],
+        "file_local_macro_dependencies": [],
+        "enclosing_conditionals": [],
+        "shared_declarations": "Existing game_draft.h/game_draft_signatures.h retain helper declarations; no shared helper is moved or duplicated.",
+        "syntax_review": "Isolated body and complete destination pass limited syntax checks with the separate context repairs; actual SDK/UCRT production build remains untested."
+      },
+      "current_body_sha256": "3dfd649ae295d7e0c574f5ea2704b86b77a5993418e089e2d69cffd41cda172c"
+    },
+    {
+      "retail_entry": "0x80022994",
+      "source_path": "s/path.c",
+      "source_attribution": "direct_compiled_assertion_filename_argument",
+      "functions": [
+        {
+          "name": "sub_80022994",
+          "path": "src/xport/game_batch146.c",
+          "line": 28,
+          "body_sha256": "feff2b86b568dee1127b5435fc6f61b3d1de58216e11c96c8eb7ef3980ccc0cc",
+          "same_filename_literal_in_current_C_body": true
+        }
+      ],
+      "bounds": {
+        "entry": "0x80022994",
+        "end_exclusive": "0x800229f0",
+        "size": 92,
+        "reachable_instructions": 23,
+        "coverage_bytes": 92,
+        "code_sha256": "98f3dc98a80380d189baaef1c92e7bc092b4c98a9a79c315cbf51bb064d09096",
+        "unknown_exits": [],
+        "outside_edges": [],
+        "control_in_delay_slots": [],
+        "frame_prologue": [
+          {
+            "site": "0x80022994",
+            "frame_bytes": 32
+          }
+        ],
+        "ra_save_sites": [
+          {
+            "site": "0x8002299c",
+            "offset": 24
+          }
+        ],
+        "return_epilogues": [
+          {
+            "jr_ra": "0x800229e8",
+            "saved_ra_reloads": [
+              {
+                "site": "0x800229e0",
+                "offset": 24
+              }
+            ],
+            "stack_restores": [
+              {
+                "site": "0x800229e4",
+                "bytes": 32
+              }
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "site": "0x800229a8",
+            "target": "0x80017140"
+          },
+          {
+            "site": "0x800229cc",
+            "target": "0x800ddc34"
+          }
+        ],
+        "bounded_cfg_and_frame_review": true
+      },
+      "assertions": [
+        {
+          "filename_address": "0x8001026c",
+          "filename_reference": "0x800229c8",
+          "assert_callsite": "0x800229cc",
+          "assert_callee": "0x800ddc34",
+          "source_line": 307,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "implementation_status": "Existing upstream C remains unverified; ownership evidence is independent of C correctness or matching.",
+      "old_location": {
+        "path": "src/xport/game_batch146.c",
+        "line": 28
+      },
+      "new_location": "src/xport/s/path.c",
+      "body_sha256": "feff2b86b568dee1127b5435fc6f61b3d1de58216e11c96c8eb7ef3980ccc0cc",
+      "physical_move_review": {
+        "file_local_static_dependencies": [],
+        "file_local_macro_dependencies": [],
+        "enclosing_conditionals": [],
+        "shared_declarations": "Existing game_draft.h/game_draft_signatures.h retain helper declarations; no shared helper is moved or duplicated.",
+        "syntax_review": "Isolated body and complete destination pass limited syntax checks with the separate context repairs; actual SDK/UCRT production build remains untested."
+      },
+      "current_body_sha256": "feff2b86b568dee1127b5435fc6f61b3d1de58216e11c96c8eb7ef3980ccc0cc"
+    },
+    {
+      "retail_entry": "0x800229f0",
+      "source_path": "s/path.c",
+      "source_attribution": "direct_compiled_assertion_filename_argument",
+      "functions": [
+        {
+          "name": "sub_800229F0",
+          "path": "src/xport/game_batch146.c",
+          "line": 37,
+          "body_sha256": "51cb38d03a5a8417deb43bc372f73928d6be8d13b4bda4d43b6df6536a66268c",
+          "same_filename_literal_in_current_C_body": true
+        }
+      ],
+      "bounds": {
+        "entry": "0x800229f0",
+        "end_exclusive": "0x80022aa8",
+        "size": 184,
+        "reachable_instructions": 46,
+        "coverage_bytes": 184,
+        "code_sha256": "8afcbbe7bd31d2dfcc5543ceacc9f48a4a653dcc237390524a4760baa3292d7d",
+        "unknown_exits": [],
+        "outside_edges": [],
+        "control_in_delay_slots": [],
+        "frame_prologue": [
+          {
+            "site": "0x800229f0",
+            "frame_bytes": 40
+          }
+        ],
+        "ra_save_sites": [
+          {
+            "site": "0x80022a08",
+            "offset": 32
+          }
+        ],
+        "return_epilogues": [
+          {
+            "jr_ra": "0x80022aa0",
+            "saved_ra_reloads": [
+              {
+                "site": "0x80022a90",
+                "offset": 32
+              }
+            ],
+            "stack_restores": [
+              {
+                "site": "0x80022a9c",
+                "bytes": 40
+              }
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "site": "0x80022a14",
+            "target": "0x80017140"
+          },
+          {
+            "site": "0x80022a38",
+            "target": "0x800ddc34"
+          }
+        ],
+        "bounded_cfg_and_frame_review": true
+      },
+      "assertions": [
+        {
+          "filename_address": "0x8001026c",
+          "filename_reference": "0x80022a34",
+          "assert_callsite": "0x80022a38",
+          "assert_callee": "0x800ddc34",
+          "source_line": 329,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "implementation_status": "Existing upstream C remains unverified; ownership evidence is independent of C correctness or matching.",
+      "old_location": {
+        "path": "src/xport/game_batch146.c",
+        "line": 37
+      },
+      "new_location": "src/xport/s/path.c",
+      "body_sha256": "51cb38d03a5a8417deb43bc372f73928d6be8d13b4bda4d43b6df6536a66268c",
+      "physical_move_review": {
+        "file_local_static_dependencies": [],
+        "file_local_macro_dependencies": [],
+        "enclosing_conditionals": [],
+        "shared_declarations": "Existing game_draft.h/game_draft_signatures.h retain helper declarations; no shared helper is moved or duplicated.",
+        "syntax_review": "Isolated body and complete destination pass limited syntax checks with the separate context repairs; actual SDK/UCRT production build remains untested."
+      },
+      "current_body_sha256": "51cb38d03a5a8417deb43bc372f73928d6be8d13b4bda4d43b6df6536a66268c"
+    },
+    {
+      "retail_entry": "0x800288bc",
+      "source_path": "s/cas.c",
+      "source_attribution": "direct_compiled_assertion_filename_argument",
+      "functions": [
+        {
+          "name": "sub_800288BC",
+          "path": "src/xport/game_batch25.c",
+          "line": 35,
+          "body_sha256": "d9937412108ccbfeb69c87e19e052b615106a3f6d743005ae6d814fa9298be6f",
+          "same_filename_literal_in_current_C_body": true
+        }
+      ],
+      "bounds": {
+        "entry": "0x800288bc",
+        "end_exclusive": "0x80028a98",
+        "size": 476,
+        "reachable_instructions": 119,
+        "coverage_bytes": 476,
+        "code_sha256": "de56f851a8c8fa9691c9826231e5c842565496f3ce9c3147602545ae7747ba6e",
+        "unknown_exits": [],
+        "outside_edges": [],
+        "control_in_delay_slots": [],
+        "frame_prologue": [
+          {
+            "site": "0x800288bc",
+            "frame_bytes": 48
+          }
+        ],
+        "ra_save_sites": [
+          {
+            "site": "0x800288f8",
+            "offset": 40
+          }
+        ],
+        "return_epilogues": [
+          {
+            "jr_ra": "0x80028a90",
+            "saved_ra_reloads": [
+              {
+                "site": "0x80028a70",
+                "offset": 40
+              }
+            ],
+            "stack_restores": [
+              {
+                "site": "0x80028a8c",
+                "bytes": 48
+              }
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "site": "0x80028948",
+            "target": "0x800de414"
+          },
+          {
+            "site": "0x80028968",
+            "target": "0x800ddc34"
+          },
+          {
+            "site": "0x80028970",
+            "target": "0x800de414"
+          },
+          {
+            "site": "0x80028990",
+            "target": "0x800ddc34"
+          },
+          {
+            "site": "0x80028998",
+            "target": "0x800de414"
+          },
+          {
+            "site": "0x800289b8",
+            "target": "0x800ddc34"
+          },
+          {
+            "site": "0x80028a48",
+            "target": "0x800de414"
+          },
+          {
+            "site": "0x80028a68",
+            "target": "0x800ddc34"
+          }
+        ],
+        "bounded_cfg_and_frame_review": true
+      },
+      "assertions": [
+        {
+          "filename_address": "0x80115e44",
+          "filename_reference": "0x80028964",
+          "assert_callsite": "0x80028968",
+          "assert_callee": "0x800ddc34",
+          "source_line": 615,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        },
+        {
+          "filename_address": "0x80115e44",
+          "filename_reference": "0x8002898c",
+          "assert_callsite": "0x80028990",
+          "assert_callee": "0x800ddc34",
+          "source_line": 619,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        },
+        {
+          "filename_address": "0x80115e44",
+          "filename_reference": "0x800289b4",
+          "assert_callsite": "0x800289b8",
+          "assert_callee": "0x800ddc34",
+          "source_line": 622,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        },
+        {
+          "filename_address": "0x80115e44",
+          "filename_reference": "0x80028a64",
+          "assert_callsite": "0x80028a68",
+          "assert_callee": "0x800ddc34",
+          "source_line": 663,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "implementation_status": "Existing upstream C remains unverified; ownership evidence is independent of C correctness or matching.",
+      "old_location": {
+        "path": "src/xport/game_batch25.c",
+        "line": 35
+      },
+      "new_location": "src/xport/s/cas.c",
+      "body_sha256": "d9937412108ccbfeb69c87e19e052b615106a3f6d743005ae6d814fa9298be6f",
+      "physical_move_review": {
+        "file_local_static_dependencies": [],
+        "file_local_macro_dependencies": [],
+        "enclosing_conditionals": [],
+        "shared_declarations": "Existing game_draft.h/game_draft_signatures.h retain helper declarations; no shared helper is moved or duplicated.",
+        "syntax_review": "Isolated body and complete destination pass limited syntax checks with the separate context repairs; actual SDK/UCRT production build remains untested."
+      },
+      "current_body_sha256": "d9937412108ccbfeb69c87e19e052b615106a3f6d743005ae6d814fa9298be6f"
+    },
+    {
+      "retail_entry": "0x80032784",
+      "source_path": "s/target.c",
+      "source_attribution": "direct_compiled_assertion_filename_argument",
+      "functions": [
+        {
+          "name": "sub_80032784",
+          "path": "src/xport/game_batch26.c",
+          "line": 61,
+          "body_sha256": "087bd82557a6de8aa599892fccd29e864d3b7dc5b2b9a7d3ad22b2f9aea6772e",
+          "same_filename_literal_in_current_C_body": true
+        }
+      ],
+      "bounds": {
+        "entry": "0x80032784",
+        "end_exclusive": "0x800329a4",
+        "size": 544,
+        "reachable_instructions": 136,
+        "coverage_bytes": 544,
+        "code_sha256": "c69dfd40c2d7f56756461bf119d6d46ab91cfdd758efae3ee70d606cce0a4c6d",
+        "unknown_exits": [],
+        "outside_edges": [],
+        "control_in_delay_slots": [],
+        "frame_prologue": [
+          {
+            "site": "0x80032784",
+            "frame_bytes": 40
+          }
+        ],
+        "ra_save_sites": [
+          {
+            "site": "0x800327ac",
+            "offset": 32
+          }
+        ],
+        "return_epilogues": [
+          {
+            "jr_ra": "0x8003299c",
+            "saved_ra_reloads": [
+              {
+                "site": "0x80032984",
+                "offset": 32
+              }
+            ],
+            "stack_restores": [
+              {
+                "site": "0x80032998",
+                "bytes": 40
+              }
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "site": "0x800327b0",
+            "target": "0x800de414"
+          },
+          {
+            "site": "0x800327d0",
+            "target": "0x800ddc34"
+          }
+        ],
+        "bounded_cfg_and_frame_review": true
+      },
+      "assertions": [
+        {
+          "filename_address": "0x80011434",
+          "filename_reference": "0x800327cc",
+          "assert_callsite": "0x800327d0",
+          "assert_callee": "0x800ddc34",
+          "source_line": 1345,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "implementation_status": "Existing upstream C remains unverified; ownership evidence is independent of C correctness or matching.",
+      "old_location": {
+        "path": "src/xport/game_batch26.c",
+        "line": 61
+      },
+      "new_location": "src/xport/s/target.c",
+      "body_sha256": "087bd82557a6de8aa599892fccd29e864d3b7dc5b2b9a7d3ad22b2f9aea6772e",
+      "physical_move_review": {
+        "file_local_static_dependencies": [],
+        "file_local_macro_dependencies": [],
+        "enclosing_conditionals": [],
+        "shared_declarations": "Existing game_draft.h/game_draft_signatures.h retain helper declarations; no shared helper is moved or duplicated.",
+        "syntax_review": "Isolated body and complete destination pass limited syntax checks with the separate context repairs; actual SDK/UCRT production build remains untested."
+      },
+      "current_body_sha256": "087bd82557a6de8aa599892fccd29e864d3b7dc5b2b9a7d3ad22b2f9aea6772e"
+    },
+    {
+      "retail_entry": "0x8004bbb0",
+      "source_path": "s/particle.c",
+      "source_attribution": "direct_compiled_assertion_filename_argument",
+      "functions": [
+        {
+          "name": "sub_8004BBB0",
+          "path": "src/xport/game_batch33.c",
+          "line": 1035,
+          "body_sha256": "9fca03856e324137ae2a427bd75a353dff248dd019af655c97380082309ba04f",
+          "same_filename_literal_in_current_C_body": true
+        }
+      ],
+      "bounds": {
+        "entry": "0x8004bbb0",
+        "end_exclusive": "0x8004be10",
+        "size": 608,
+        "reachable_instructions": 152,
+        "coverage_bytes": 608,
+        "code_sha256": "6ba781f66200b28a1672da603ddb7d82ba6ff6b7b61401fcd2c04fc31d20ff90",
+        "unknown_exits": [],
+        "outside_edges": [],
+        "control_in_delay_slots": [],
+        "frame_prologue": [
+          {
+            "site": "0x8004bbb0",
+            "frame_bytes": 64
+          }
+        ],
+        "ra_save_sites": [
+          {
+            "site": "0x8004bbc8",
+            "offset": 56
+          }
+        ],
+        "return_epilogues": [
+          {
+            "jr_ra": "0x8004be08",
+            "saved_ra_reloads": [
+              {
+                "site": "0x8004bdf0",
+                "offset": 56
+              }
+            ],
+            "stack_restores": [
+              {
+                "site": "0x8004be04",
+                "bytes": 64
+              }
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "site": "0x8004bc10",
+            "target": "0x800de414"
+          },
+          {
+            "site": "0x8004bc30",
+            "target": "0x800ddc34"
+          },
+          {
+            "site": "0x8004bc3c",
+            "target": "0x800de414"
+          },
+          {
+            "site": "0x8004bc5c",
+            "target": "0x800ddc34"
+          },
+          {
+            "site": "0x8004bd7c",
+            "target": "0x800cd608"
+          },
+          {
+            "site": "0x8004bd84",
+            "target": "0x800db558"
+          },
+          {
+            "site": "0x8004bda4",
+            "target": "0x800cd61c"
+          },
+          {
+            "site": "0x8004bdb8",
+            "target": "0x800cd624"
+          },
+          {
+            "site": "0x8004bde8",
+            "target": "0x80015364"
+          }
+        ],
+        "bounded_cfg_and_frame_review": true
+      },
+      "assertions": [
+        {
+          "filename_address": "0x80011f50",
+          "filename_reference": "0x8004bc2c",
+          "assert_callsite": "0x8004bc30",
+          "assert_callee": "0x800ddc34",
+          "source_line": 242,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        },
+        {
+          "filename_address": "0x80011f50",
+          "filename_reference": "0x8004bc58",
+          "assert_callsite": "0x8004bc5c",
+          "assert_callee": "0x800ddc34",
+          "source_line": 244,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "implementation_status": "Existing upstream C remains unverified; ownership evidence is independent of C correctness or matching.",
+      "old_location": {
+        "path": "src/xport/game_batch33.c",
+        "line": 1035
+      },
+      "new_location": "src/xport/s/particle.c",
+      "body_sha256": "9fca03856e324137ae2a427bd75a353dff248dd019af655c97380082309ba04f",
+      "physical_move_review": {
+        "file_local_static_dependencies": [],
+        "file_local_macro_dependencies": [],
+        "enclosing_conditionals": [],
+        "shared_declarations": "Existing game_draft.h/game_draft_signatures.h retain helper declarations; no shared helper is moved or duplicated.",
+        "syntax_review": "Isolated body and complete destination pass limited syntax checks with the separate context repairs; actual SDK/UCRT production build remains untested."
+      },
+      "current_body_sha256": "aac5571ac4a488e5a8ff40791af9c7184ca7d1a1735d8bb569640a0532d08ba6",
+      "before_batch5_body_sha256": "9fca03856e324137ae2a427bd75a353dff248dd019af655c97380082309ba04f"
+    },
+    {
+      "retail_entry": "0x8005ec90",
+      "source_path": "s/npc.c",
+      "source_attribution": "direct_compiled_assertion_filename_argument",
+      "functions": [
+        {
+          "name": "sub_8005EC90",
+          "path": "src/xport/game_batch26.c",
+          "line": 1485,
+          "body_sha256": "566f1b333fca68e7a28d91dbed965797d71b245930af69fca646f73c55b0f60e",
+          "same_filename_literal_in_current_C_body": true
+        }
+      ],
+      "bounds": {
+        "entry": "0x8005ec90",
+        "end_exclusive": "0x8005ee00",
+        "size": 368,
+        "reachable_instructions": 92,
+        "coverage_bytes": 368,
+        "code_sha256": "f3a5b47af832b2070ee8379678a8287e2768f5beb39dc9ad3db3c38cbd1591e3",
+        "unknown_exits": [],
+        "outside_edges": [],
+        "control_in_delay_slots": [],
+        "frame_prologue": [
+          {
+            "site": "0x8005ec94",
+            "frame_bytes": 32
+          }
+        ],
+        "ra_save_sites": [
+          {
+            "site": "0x8005ec98",
+            "offset": 24
+          }
+        ],
+        "return_epilogues": [
+          {
+            "jr_ra": "0x8005edf8",
+            "saved_ra_reloads": [
+              {
+                "site": "0x8005ede8",
+                "offset": 24
+              }
+            ],
+            "stack_restores": [
+              {
+                "site": "0x8005edf4",
+                "bytes": 32
+              }
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "site": "0x8005ed4c",
+            "target": "0x8014c94c"
+          },
+          {
+            "site": "0x8005ed88",
+            "target": "0x800ddc34"
+          },
+          {
+            "site": "0x8005ed90",
+            "target": "0x800de414"
+          },
+          {
+            "site": "0x8005edb4",
+            "target": "0x800ddc34"
+          },
+          {
+            "site": "0x8005edd4",
+            "target": "0x80023214"
+          }
+        ],
+        "bounded_cfg_and_frame_review": true
+      },
+      "assertions": [
+        {
+          "filename_address": "0x80116000",
+          "filename_reference": "0x8005ed84",
+          "assert_callsite": "0x8005ed88",
+          "assert_callee": "0x800ddc34",
+          "source_line": 4443,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        },
+        {
+          "filename_address": "0x80116000",
+          "filename_reference": "0x8005edb0",
+          "assert_callsite": "0x8005edb4",
+          "assert_callee": "0x800ddc34",
+          "source_line": 4445,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "implementation_status": "Existing upstream C remains unverified; ownership evidence is independent of C correctness or matching.",
+      "old_location": {
+        "path": "src/xport/game_batch26.c",
+        "line": 1485
+      },
+      "new_location": "src/xport/s/npc.c",
+      "body_sha256": "566f1b333fca68e7a28d91dbed965797d71b245930af69fca646f73c55b0f60e",
+      "physical_move_review": {
+        "file_local_static_dependencies": [],
+        "file_local_macro_dependencies": [],
+        "enclosing_conditionals": [],
+        "shared_declarations": "Existing game_draft.h/game_draft_signatures.h retain helper declarations; no shared helper is moved or duplicated.",
+        "syntax_review": "Isolated body and complete destination pass limited syntax checks with the separate context repairs; actual SDK/UCRT production build remains untested."
+      },
+      "current_body_sha256": "566f1b333fca68e7a28d91dbed965797d71b245930af69fca646f73c55b0f60e"
+    },
+    {
+      "retail_entry": "0x8006b2d4",
+      "source_path": "s/sound.c",
+      "source_attribution": "direct_compiled_assertion_filename_argument",
+      "functions": [
+        {
+          "name": "sub_8006B2D4",
+          "path": "src/xport/game_batch19.c",
+          "line": 147,
+          "body_sha256": "9f4d473cdb6c51917485e8b84660281fa5e4fdd6a99d70708bc79fe44d84c12d",
+          "same_filename_literal_in_current_C_body": true
+        }
+      ],
+      "bounds": {
+        "entry": "0x8006b2d4",
+        "end_exclusive": "0x8006b618",
+        "size": 836,
+        "reachable_instructions": 209,
+        "coverage_bytes": 836,
+        "code_sha256": "2881b61f55e0cf005c206add66b640afcb9e4374bb9b529393fdfb2e821f2cd0",
+        "unknown_exits": [],
+        "outside_edges": [],
+        "control_in_delay_slots": [],
+        "frame_prologue": [
+          {
+            "site": "0x8006b2d4",
+            "frame_bytes": 104
+          }
+        ],
+        "ra_save_sites": [
+          {
+            "site": "0x8006b2f0",
+            "offset": 96
+          }
+        ],
+        "return_epilogues": [
+          {
+            "jr_ra": "0x8006b610",
+            "saved_ra_reloads": [
+              {
+                "site": "0x8006b5f0",
+                "offset": 96
+              }
+            ],
+            "stack_restores": [
+              {
+                "site": "0x8006b60c",
+                "bytes": 104
+              }
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "site": "0x8006b30c",
+            "target": "0x800dfb74"
+          },
+          {
+            "site": "0x8006b358",
+            "target": "0x800dfcd0"
+          },
+          {
+            "site": "0x8006b37c",
+            "target": "0x800ddc34"
+          },
+          {
+            "site": "0x8006b394",
+            "target": "0x800dfcf4"
+          },
+          {
+            "site": "0x8006b3a4",
+            "target": "0x800dff9c"
+          },
+          {
+            "site": "0x8006b3b0",
+            "target": "0x800ec894"
+          },
+          {
+            "site": "0x8006b3b8",
+            "target": "0x800ec8a4"
+          },
+          {
+            "site": "0x8006b3dc",
+            "target": "0x800dfd64"
+          },
+          {
+            "site": "0x8006b3f0",
+            "target": "0x800ec884"
+          },
+          {
+            "site": "0x8006b478",
+            "target": "0x800bed04"
+          },
+          {
+            "site": "0x8006b490",
+            "target": "0x800bf02c"
+          },
+          {
+            "site": "0x8006b4cc",
+            "target": "0x800de4a4"
+          },
+          {
+            "site": "0x8006b4e8",
+            "target": "0x800dfd64"
+          },
+          {
+            "site": "0x8006b4fc",
+            "target": "0x800bf158"
+          },
+          {
+            "site": "0x8006b524",
+            "target": "0x800bf158"
+          },
+          {
+            "site": "0x8006b53c",
+            "target": "0x800bf2a0"
+          },
+          {
+            "site": "0x8006b544",
+            "target": "0x800c2c38"
+          },
+          {
+            "site": "0x8006b5a8",
+            "target": "0x8006afd8"
+          },
+          {
+            "site": "0x8006b5b4",
+            "target": "0x800c3814"
+          },
+          {
+            "site": "0x8006b5c0",
+            "target": "0x800c3814"
+          },
+          {
+            "site": "0x8006b5cc",
+            "target": "0x800c3814"
+          },
+          {
+            "site": "0x8006b5d8",
+            "target": "0x800c3a8c"
+          },
+          {
+            "site": "0x8006b5e0",
+            "target": "0x8006cf48"
+          },
+          {
+            "site": "0x8006b5e8",
+            "target": "0x8006c824"
+          },
+          {
+            "site": "0x8006b414",
+            "target": "0x800ec884"
+          },
+          {
+            "site": "0x8006b438",
+            "target": "0x800ec884"
+          },
+          {
+            "site": "0x8006b45c",
+            "target": "0x800ec884"
+          }
+        ],
+        "bounded_cfg_and_frame_review": true
+      },
+      "assertions": [
+        {
+          "filename_address": "0x80012174",
+          "filename_reference": "0x8006b378",
+          "assert_callsite": "0x8006b37c",
+          "assert_callee": "0x800ddc34",
+          "source_line": 449,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "implementation_status": "Existing upstream C remains unverified; ownership evidence is independent of C correctness or matching.",
+      "old_location": {
+        "path": "src/xport/game_batch19.c",
+        "line": 147
+      },
+      "new_location": "src/xport/s/sound.c",
+      "body_sha256": "9f4d473cdb6c51917485e8b84660281fa5e4fdd6a99d70708bc79fe44d84c12d",
+      "physical_move_review": {
+        "file_local_static_dependencies": [],
+        "file_local_macro_dependencies": [],
+        "enclosing_conditionals": [],
+        "shared_declarations": "Existing game_draft.h/game_draft_signatures.h retain helper declarations; no shared helper is moved or duplicated.",
+        "syntax_review": "Isolated body and complete destination pass limited syntax checks with the separate context repairs; actual SDK/UCRT production build remains untested."
+      },
+      "current_body_sha256": "72783f1d5589ff8b594731649b8f4ce46a5f5baddcdcddbb609d8270fee01223",
+      "before_batch5_body_sha256": "9f4d473cdb6c51917485e8b84660281fa5e4fdd6a99d70708bc79fe44d84c12d"
+    },
+    {
+      "retail_entry": "0x80080494",
+      "source_path": "s/terrain.c",
+      "source_attribution": "direct_compiled_assertion_filename_argument",
+      "functions": [
+        {
+          "name": "sub_80080494",
+          "path": "src/xport/game_batch45.c",
+          "line": 1038,
+          "body_sha256": "5241670febee48d6ba21eb92faa88d0ace01fe798f662f5b1ee717a2013da6ff",
+          "same_filename_literal_in_current_C_body": true
+        }
+      ],
+      "bounds": {
+        "entry": "0x80080494",
+        "end_exclusive": "0x80080580",
+        "size": 236,
+        "reachable_instructions": 59,
+        "coverage_bytes": 236,
+        "code_sha256": "8bdcb7e74266c2b024425ecff407347d6d6bf835dbdd665fcb1c6bb029ac8aa8",
+        "unknown_exits": [],
+        "outside_edges": [],
+        "control_in_delay_slots": [],
+        "frame_prologue": [
+          {
+            "site": "0x80080494",
+            "frame_bytes": 40
+          }
+        ],
+        "ra_save_sites": [
+          {
+            "site": "0x800804a8",
+            "offset": 36
+          }
+        ],
+        "return_epilogues": [
+          {
+            "jr_ra": "0x80080578",
+            "saved_ra_reloads": [
+              {
+                "site": "0x8008055c",
+                "offset": 36
+              }
+            ],
+            "stack_restores": [
+              {
+                "site": "0x80080574",
+                "bytes": 40
+              }
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "site": "0x80080500",
+            "target": "0x800ddc34"
+          },
+          {
+            "site": "0x80080538",
+            "target": "0x8008040c"
+          },
+          {
+            "site": "0x80080554",
+            "target": "0x80081dbc"
+          }
+        ],
+        "bounded_cfg_and_frame_review": true
+      },
+      "assertions": [
+        {
+          "filename_address": "0x80012350",
+          "filename_reference": "0x800804fc",
+          "assert_callsite": "0x80080500",
+          "assert_callee": "0x800ddc34",
+          "source_line": 345,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "implementation_status": "Existing upstream C remains unverified; ownership evidence is independent of C correctness or matching.",
+      "old_location": {
+        "path": "src/xport/game_batch45.c",
+        "line": 1038
+      },
+      "new_location": "src/xport/s/terrain.c",
+      "body_sha256": "5241670febee48d6ba21eb92faa88d0ace01fe798f662f5b1ee717a2013da6ff",
+      "physical_move_review": {
+        "file_local_static_dependencies": [],
+        "file_local_macro_dependencies": [],
+        "enclosing_conditionals": [],
+        "shared_declarations": "Existing game_draft.h/game_draft_signatures.h retain helper declarations; no shared helper is moved or duplicated.",
+        "syntax_review": "Isolated body and complete destination pass limited syntax checks with the separate context repairs; actual SDK/UCRT production build remains untested."
+      },
+      "current_body_sha256": "5241670febee48d6ba21eb92faa88d0ace01fe798f662f5b1ee717a2013da6ff"
+    },
+    {
+      "retail_entry": "0x80080674",
+      "source_path": "s/terrain.c",
+      "source_attribution": "direct_compiled_assertion_filename_argument",
+      "functions": [
+        {
+          "name": "sub_80080674",
+          "path": "src/xport/game_batch48.c",
+          "line": 211,
+          "body_sha256": "8ef9d22aa9eff1ea7100c0341f2c154f823508c1a215f9998976d7149fd7c0fd",
+          "same_filename_literal_in_current_C_body": true
+        }
+      ],
+      "bounds": {
+        "entry": "0x80080674",
+        "end_exclusive": "0x80080748",
+        "size": 212,
+        "reachable_instructions": 53,
+        "coverage_bytes": 212,
+        "code_sha256": "faf436eb972d8a07f40455e6d2533fe1b09d0d6514e4e3e538d26ac8bdb32d1a",
+        "unknown_exits": [],
+        "outside_edges": [],
+        "control_in_delay_slots": [],
+        "frame_prologue": [
+          {
+            "site": "0x80080678",
+            "frame_bytes": 48
+          }
+        ],
+        "ra_save_sites": [
+          {
+            "site": "0x8008068c",
+            "offset": 40
+          }
+        ],
+        "return_epilogues": [
+          {
+            "jr_ra": "0x80080740",
+            "saved_ra_reloads": [
+              {
+                "site": "0x80080728",
+                "offset": 40
+              }
+            ],
+            "stack_restores": [
+              {
+                "site": "0x8008073c",
+                "bytes": 48
+              }
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "site": "0x800806dc",
+            "target": "0x800ddc34"
+          }
+        ],
+        "bounded_cfg_and_frame_review": true
+      },
+      "assertions": [
+        {
+          "filename_address": "0x80012350",
+          "filename_reference": "0x800806d8",
+          "assert_callsite": "0x800806dc",
+          "assert_callee": "0x800ddc34",
+          "source_line": 387,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "implementation_status": "Existing upstream C remains unverified; ownership evidence is independent of C correctness or matching.",
+      "old_location": {
+        "path": "src/xport/game_batch48.c",
+        "line": 211
+      },
+      "new_location": "src/xport/s/terrain.c",
+      "body_sha256": "8ef9d22aa9eff1ea7100c0341f2c154f823508c1a215f9998976d7149fd7c0fd",
+      "physical_move_review": {
+        "file_local_static_dependencies": [],
+        "file_local_macro_dependencies": [],
+        "enclosing_conditionals": [],
+        "shared_declarations": "Existing game_draft.h/game_draft_signatures.h retain helper declarations; no shared helper is moved or duplicated.",
+        "syntax_review": "Isolated body and complete destination pass limited syntax checks with the separate context repairs; actual SDK/UCRT production build remains untested."
+      },
+      "current_body_sha256": "8ef9d22aa9eff1ea7100c0341f2c154f823508c1a215f9998976d7149fd7c0fd"
+    },
+    {
+      "retail_entry": "0x80081790",
+      "source_path": "s/terrain.c",
+      "source_attribution": "direct_compiled_assertion_filename_argument",
+      "functions": [
+        {
+          "name": "sub_80081790",
+          "path": "src/xport/game_batch29.c",
+          "line": 1550,
+          "body_sha256": "f0c16ebd02a129b079ef696e64bfea60f6e3119606c604aedc6f71e4fc47b54e",
+          "same_filename_literal_in_current_C_body": true
+        }
+      ],
+      "bounds": {
+        "entry": "0x80081790",
+        "end_exclusive": "0x8008187c",
+        "size": 236,
+        "reachable_instructions": 59,
+        "coverage_bytes": 236,
+        "code_sha256": "698bc7ae25490cd88748ad311ba09848b9fa154ee103a4f40a6f71a07dc869df",
+        "unknown_exits": [],
+        "outside_edges": [],
+        "control_in_delay_slots": [],
+        "frame_prologue": [
+          {
+            "site": "0x80081790",
+            "frame_bytes": 32
+          }
+        ],
+        "ra_save_sites": [
+          {
+            "site": "0x800817b0",
+            "offset": 24
+          }
+        ],
+        "return_epilogues": [
+          {
+            "jr_ra": "0x80081874",
+            "saved_ra_reloads": [
+              {
+                "site": "0x8008186c",
+                "offset": 24
+              }
+            ],
+            "stack_restores": [
+              {
+                "site": "0x80081870",
+                "bytes": 32
+              }
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "site": "0x80081864",
+            "target": "0x800ddc34"
+          }
+        ],
+        "bounded_cfg_and_frame_review": true
+      },
+      "assertions": [
+        {
+          "filename_address": "0x80012350",
+          "filename_reference": "0x80081860",
+          "assert_callsite": "0x80081864",
+          "assert_callee": "0x800ddc34",
+          "source_line": 919,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "implementation_status": "Existing upstream C remains unverified; ownership evidence is independent of C correctness or matching.",
+      "old_location": {
+        "path": "src/xport/game_batch29.c",
+        "line": 1550
+      },
+      "new_location": "src/xport/s/terrain.c",
+      "body_sha256": "f0c16ebd02a129b079ef696e64bfea60f6e3119606c604aedc6f71e4fc47b54e",
+      "physical_move_review": {
+        "file_local_static_dependencies": [],
+        "file_local_macro_dependencies": [],
+        "enclosing_conditionals": [],
+        "shared_declarations": "Existing game_draft.h/game_draft_signatures.h retain helper declarations; no shared helper is moved or duplicated.",
+        "syntax_review": "Isolated body and complete destination pass limited syntax checks with the separate context repairs; actual SDK/UCRT production build remains untested."
+      },
+      "current_body_sha256": "f0c16ebd02a129b079ef696e64bfea60f6e3119606c604aedc6f71e4fc47b54e"
+    },
+    {
+      "retail_entry": "0x800823b0",
+      "source_path": "s/stream.c",
+      "source_attribution": "direct_compiled_assertion_filename_argument",
+      "functions": [
+        {
+          "name": "sub_800823B0",
+          "path": "src/xport/game_batch28.c",
+          "line": 69,
+          "body_sha256": "817ab9e95980ecc99455ffd45b33d45f254be59b7124d48cdeae34db5662a846",
+          "same_filename_literal_in_current_C_body": true
+        }
+      ],
+      "bounds": {
+        "entry": "0x800823b0",
+        "end_exclusive": "0x8008250c",
+        "size": 348,
+        "reachable_instructions": 87,
+        "coverage_bytes": 348,
+        "code_sha256": "7bcba88a767e8bda435df4a48a2523889b2983290d2b32e3801a4db099352d50",
+        "unknown_exits": [],
+        "outside_edges": [],
+        "control_in_delay_slots": [],
+        "frame_prologue": [
+          {
+            "site": "0x800823b0",
+            "frame_bytes": 32
+          }
+        ],
+        "ra_save_sites": [
+          {
+            "site": "0x800823c4",
+            "offset": 24
+          }
+        ],
+        "return_epilogues": [
+          {
+            "jr_ra": "0x80082504",
+            "saved_ra_reloads": [
+              {
+                "site": "0x800824f4",
+                "offset": 24
+              }
+            ],
+            "stack_restores": [
+              {
+                "site": "0x80082500",
+                "bytes": 32
+              }
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "site": "0x8008249c",
+            "target": "0x800ddc34"
+          },
+          {
+            "site": "0x800824d0",
+            "target": "0x800de644"
+          },
+          {
+            "site": "0x800824e8",
+            "target": "0x8008294c"
+          }
+        ],
+        "bounded_cfg_and_frame_review": true
+      },
+      "assertions": [
+        {
+          "filename_address": "0x8001236c",
+          "filename_reference": "0x80082498",
+          "assert_callsite": "0x8008249c",
+          "assert_callee": "0x800ddc34",
+          "source_line": 108,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "implementation_status": "Existing upstream C remains unverified; ownership evidence is independent of C correctness or matching.",
+      "old_location": {
+        "path": "src/xport/game_batch28.c",
+        "line": 69
+      },
+      "new_location": "src/xport/s/stream.c",
+      "body_sha256": "817ab9e95980ecc99455ffd45b33d45f254be59b7124d48cdeae34db5662a846",
+      "physical_move_review": {
+        "file_local_static_dependencies": [],
+        "file_local_macro_dependencies": [],
+        "enclosing_conditionals": [],
+        "shared_declarations": "Existing game_draft.h/game_draft_signatures.h retain helper declarations; no shared helper is moved or duplicated.",
+        "syntax_review": "Isolated body and complete destination pass limited syntax checks with the separate context repairs; actual SDK/UCRT production build remains untested."
+      },
+      "current_body_sha256": "817ab9e95980ecc99455ffd45b33d45f254be59b7124d48cdeae34db5662a846"
+    },
+    {
+      "retail_entry": "0x8008294c",
+      "source_path": "s/stream.c",
+      "source_attribution": "direct_compiled_assertion_filename_argument",
+      "functions": [
+        {
+          "name": "sub_8008294C",
+          "path": "src/xport/game_batch24.c",
+          "line": 1009,
+          "body_sha256": "bf43796ac446e2269cd725920686c9314c673f204c640a483f0da3641f994ead",
+          "same_filename_literal_in_current_C_body": true
+        }
+      ],
+      "bounds": {
+        "entry": "0x8008294c",
+        "end_exclusive": "0x80082de0",
+        "size": 1172,
+        "reachable_instructions": 293,
+        "coverage_bytes": 1172,
+        "code_sha256": "6e6241281126b55259096a0ef12fe753658b1c9f1517734dd996c960c682e422",
+        "unknown_exits": [],
+        "outside_edges": [],
+        "control_in_delay_slots": [],
+        "frame_prologue": [
+          {
+            "site": "0x80082954",
+            "frame_bytes": 48
+          }
+        ],
+        "ra_save_sites": [
+          {
+            "site": "0x80082974",
+            "offset": 40
+          }
+        ],
+        "return_epilogues": [
+          {
+            "jr_ra": "0x80082dd8",
+            "saved_ra_reloads": [
+              {
+                "site": "0x80082dc0",
+                "offset": 40
+              }
+            ],
+            "stack_restores": [
+              {
+                "site": "0x80082dd4",
+                "bytes": 48
+              }
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "site": "0x80082994",
+            "target": "0x800ed6fc"
+          },
+          {
+            "site": "0x800829ac",
+            "target": "0x800828a4"
+          },
+          {
+            "site": "0x80082a84",
+            "target": "0x800ec924"
+          },
+          {
+            "site": "0x80082aa4",
+            "target": "0x8006c7cc"
+          },
+          {
+            "site": "0x80082b14",
+            "target": "0x800f0520"
+          },
+          {
+            "site": "0x80082b44",
+            "target": "0x800ed6fc"
+          },
+          {
+            "site": "0x80082b70",
+            "target": "register2"
+          },
+          {
+            "site": "0x80082be0",
+            "target": "0x800de6e0"
+          },
+          {
+            "site": "0x80082c90",
+            "target": "0x800ed558"
+          },
+          {
+            "site": "0x80082cb4",
+            "target": "0x800e3f54"
+          },
+          {
+            "site": "0x80082cf8",
+            "target": "0x800ed6fc"
+          },
+          {
+            "site": "0x80082d50",
+            "target": "0x800ddc34"
+          },
+          {
+            "site": "0x80082d6c",
+            "target": "0x800eda20"
+          },
+          {
+            "site": "0x80082d7c",
+            "target": "0x800ed5c0"
+          },
+          {
+            "site": "0x80082d8c",
+            "target": "0x800f0384"
+          },
+          {
+            "site": "0x80082ab8",
+            "target": "0x800e3f54"
+          },
+          {
+            "site": "0x80082bac",
+            "target": "0x800de6e0"
+          }
+        ],
+        "bounded_cfg_and_frame_review": true
+      },
+      "assertions": [
+        {
+          "filename_address": "0x8001236c",
+          "filename_reference": "0x80082d4c",
+          "assert_callsite": "0x80082d50",
+          "assert_callee": "0x800ddc34",
+          "source_line": 489,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "implementation_status": "Existing upstream C remains unverified; ownership evidence is independent of C correctness or matching.",
+      "old_location": {
+        "path": "src/xport/game_batch24.c",
+        "line": 1009
+      },
+      "new_location": "src/xport/s/stream.c",
+      "body_sha256": "bf43796ac446e2269cd725920686c9314c673f204c640a483f0da3641f994ead",
+      "physical_move_review": {
+        "file_local_static_dependencies": [],
+        "file_local_macro_dependencies": [],
+        "enclosing_conditionals": [],
+        "shared_declarations": "Existing game_draft.h/game_draft_signatures.h retain helper declarations; no shared helper is moved or duplicated.",
+        "syntax_review": "Isolated body and complete destination pass limited syntax checks with the separate context repairs; actual SDK/UCRT production build remains untested."
+      },
+      "current_body_sha256": "bf43796ac446e2269cd725920686c9314c673f204c640a483f0da3641f994ead"
+    },
+    {
+      "retail_entry": "0x80085eb0",
+      "source_path": "s/text.c",
+      "source_attribution": "direct_compiled_assertion_filename_argument",
+      "functions": [
+        {
+          "name": "sub_80085EB0",
+          "path": "src/xport/game_native_untranslated.c",
+          "line": 4662,
+          "body_sha256": "1f60316f593340a1e8208a01f4502c4b47a5ea9ad60aa15e713bff9d3f3fd216",
+          "same_filename_literal_in_current_C_body": true
+        }
+      ],
+      "bounds": {
+        "entry": "0x80085eb0",
+        "end_exclusive": "0x80086018",
+        "size": 360,
+        "reachable_instructions": 90,
+        "coverage_bytes": 360,
+        "code_sha256": "8266605abbd2d57680462e83d6971061e8593492a8725fb8508363440ad9cd08",
+        "unknown_exits": [],
+        "outside_edges": [],
+        "control_in_delay_slots": [],
+        "frame_prologue": [
+          {
+            "site": "0x80085eb0",
+            "frame_bytes": 56
+          }
+        ],
+        "ra_save_sites": [
+          {
+            "site": "0x80085edc",
+            "offset": 52
+          }
+        ],
+        "return_epilogues": [
+          {
+            "jr_ra": "0x80086010",
+            "saved_ra_reloads": [
+              {
+                "site": "0x80085ff4",
+                "offset": 52
+              }
+            ],
+            "stack_restores": [
+              {
+                "site": "0x8008600c",
+                "bytes": 56
+              }
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "site": "0x80085f64",
+            "target": "0x800ddc34"
+          },
+          {
+            "site": "0x80085f8c",
+            "target": "0x8008507c"
+          },
+          {
+            "site": "0x80085fa4",
+            "target": "0x80083584"
+          },
+          {
+            "site": "0x80085fac",
+            "target": "0x800834d8"
+          },
+          {
+            "site": "0x80085fbc",
+            "target": "0x800de5e0"
+          },
+          {
+            "site": "0x80085fd4",
+            "target": "0x800835c8"
+          }
+        ],
+        "bounded_cfg_and_frame_review": true
+      },
+      "assertions": [
+        {
+          "filename_address": "0x800124ec",
+          "filename_reference": "0x80085f60",
+          "assert_callsite": "0x80085f64",
+          "assert_callee": "0x800ddc34",
+          "source_line": 2087,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "implementation_status": "Existing upstream C remains unverified; ownership evidence is independent of C correctness or matching.",
+      "old_location": {
+        "path": "src/xport/game_native_untranslated.c",
+        "line": 4662
+      },
+      "new_location": "src/xport/s/text.c",
+      "body_sha256": "1f60316f593340a1e8208a01f4502c4b47a5ea9ad60aa15e713bff9d3f3fd216",
+      "physical_move_review": {
+        "file_local_static_dependencies": [],
+        "file_local_macro_dependencies": [],
+        "enclosing_conditionals": [],
+        "shared_declarations": "Existing game_draft.h/game_draft_signatures.h retain helper declarations; no shared helper is moved or duplicated.",
+        "syntax_review": "Isolated body and complete destination pass limited syntax checks with the separate context repairs; actual SDK/UCRT production build remains untested."
+      },
+      "current_body_sha256": "1f60316f593340a1e8208a01f4502c4b47a5ea9ad60aa15e713bff9d3f3fd216"
+    },
+    {
+      "retail_entry": "0x800cb118",
+      "source_path": "s/egsdisp.c",
+      "source_attribution": "direct_compiled_assertion_filename_argument",
+      "functions": [
+        {
+          "name": "sub_800CB118",
+          "path": "src/xport/game_batch45.c",
+          "line": 1276,
+          "body_sha256": "04f23f2a3d35d4eb0db6443f888356de40a9d276ba22aa01453434babb01186a",
+          "same_filename_literal_in_current_C_body": true
+        }
+      ],
+      "bounds": {
+        "entry": "0x800cb118",
+        "end_exclusive": "0x800cb1fc",
+        "size": 228,
+        "reachable_instructions": 57,
+        "coverage_bytes": 228,
+        "code_sha256": "ae11464439975864f4bd71a81e4c081b0a5b9c16b39c06e9ae217a01990cd34e",
+        "unknown_exits": [],
+        "outside_edges": [],
+        "control_in_delay_slots": [],
+        "frame_prologue": [
+          {
+            "site": "0x800cb118",
+            "frame_bytes": 40
+          }
+        ],
+        "ra_save_sites": [
+          {
+            "site": "0x800cb128",
+            "offset": 32
+          }
+        ],
+        "return_epilogues": [
+          {
+            "jr_ra": "0x800cb1f4",
+            "saved_ra_reloads": [
+              {
+                "site": "0x800cb1e4",
+                "offset": 32
+              }
+            ],
+            "stack_restores": [
+              {
+                "site": "0x800cb1f0",
+                "bytes": 40
+              }
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "site": "0x800cb12c",
+            "target": "0x800e5000"
+          },
+          {
+            "site": "0x800cb160",
+            "target": "0x800ddc34"
+          },
+          {
+            "site": "0x800cb184",
+            "target": "0x800ddc34"
+          }
+        ],
+        "bounded_cfg_and_frame_review": true
+      },
+      "assertions": [
+        {
+          "filename_address": "0x800138a4",
+          "filename_reference": "0x800cb15c",
+          "assert_callsite": "0x800cb160",
+          "assert_callee": "0x800ddc34",
+          "source_line": 2107,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        },
+        {
+          "filename_address": "0x800138a4",
+          "filename_reference": "0x800cb180",
+          "assert_callsite": "0x800cb184",
+          "assert_callee": "0x800ddc34",
+          "source_line": 2108,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "implementation_status": "Existing upstream C remains unverified; ownership evidence is independent of C correctness or matching.",
+      "old_location": {
+        "path": "src/xport/game_batch45.c",
+        "line": 1276
+      },
+      "new_location": "src/xport/s/egsdisp.c",
+      "body_sha256": "04f23f2a3d35d4eb0db6443f888356de40a9d276ba22aa01453434babb01186a",
+      "physical_move_review": {
+        "file_local_static_dependencies": [],
+        "file_local_macro_dependencies": [],
+        "enclosing_conditionals": [],
+        "shared_declarations": "Existing game_draft.h/game_draft_signatures.h retain helper declarations; no shared helper is moved or duplicated.",
+        "syntax_review": "Isolated body and complete destination pass limited syntax checks with the separate context repairs; actual SDK/UCRT production build remains untested."
+      },
+      "current_body_sha256": "04f23f2a3d35d4eb0db6443f888356de40a9d276ba22aa01453434babb01186a"
+    },
+    {
+      "retail_entry": "0x800cba34",
+      "source_path": "s/egsdisp.c",
+      "source_attribution": "direct_compiled_assertion_filename_argument",
+      "functions": [
+        {
+          "name": "sub_800CBA34",
+          "path": "src/xport/game_batch26.c",
+          "line": 885,
+          "body_sha256": "09eded79c6e8d95e70a3168a21852d5825b87e5e31c8769d1aee9dd675985628",
+          "same_filename_literal_in_current_C_body": true
+        }
+      ],
+      "bounds": {
+        "entry": "0x800cba34",
+        "end_exclusive": "0x800cbbd8",
+        "size": 420,
+        "reachable_instructions": 105,
+        "coverage_bytes": 420,
+        "code_sha256": "f19e8b6ef2bd4d7cc76163f742abce0979d11c0fe3372e2cbad6103178047cb8",
+        "unknown_exits": [],
+        "outside_edges": [],
+        "control_in_delay_slots": [],
+        "frame_prologue": [
+          {
+            "site": "0x800cba34",
+            "frame_bytes": 64
+          }
+        ],
+        "ra_save_sites": [
+          {
+            "site": "0x800cba40",
+            "offset": 56
+          }
+        ],
+        "return_epilogues": [
+          {
+            "jr_ra": "0x800cbbd0",
+            "saved_ra_reloads": [
+              {
+                "site": "0x800cbbb0",
+                "offset": 56
+              }
+            ],
+            "stack_restores": [
+              {
+                "site": "0x800cbbcc",
+                "bytes": 64
+              }
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "site": "0x800cba88",
+            "target": "0x800ddc34"
+          },
+          {
+            "site": "0x800cbac4",
+            "target": "0x80016a14"
+          },
+          {
+            "site": "0x800cbb54",
+            "target": "0x800db730"
+          },
+          {
+            "site": "0x800cbba8",
+            "target": "0x800ddc34"
+          }
+        ],
+        "bounded_cfg_and_frame_review": true
+      },
+      "assertions": [
+        {
+          "filename_address": "0x800138a4",
+          "filename_reference": "0x800cba84",
+          "assert_callsite": "0x800cba88",
+          "assert_callee": "0x800ddc34",
+          "source_line": 2485,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        },
+        {
+          "filename_address": "0x800138a4",
+          "filename_reference": "0x800cbba4",
+          "assert_callsite": "0x800cbba8",
+          "assert_callee": "0x800ddc34",
+          "source_line": 2518,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "implementation_status": "Existing upstream C remains unverified; ownership evidence is independent of C correctness or matching.",
+      "old_location": {
+        "path": "src/xport/game_batch26.c",
+        "line": 885
+      },
+      "new_location": "src/xport/s/egsdisp.c",
+      "body_sha256": "09eded79c6e8d95e70a3168a21852d5825b87e5e31c8769d1aee9dd675985628",
+      "physical_move_review": {
+        "file_local_static_dependencies": [],
+        "file_local_macro_dependencies": [],
+        "enclosing_conditionals": [],
+        "shared_declarations": "Existing game_draft.h/game_draft_signatures.h retain helper declarations; no shared helper is moved or duplicated.",
+        "syntax_review": "Isolated body and complete destination pass limited syntax checks with the separate context repairs; actual SDK/UCRT production build remains untested."
+      },
+      "current_body_sha256": "09eded79c6e8d95e70a3168a21852d5825b87e5e31c8769d1aee9dd675985628"
+    },
+    {
+      "retail_entry": "0x800dec7c",
+      "source_path": "s/egsfile.c",
+      "source_attribution": "direct_compiled_assertion_filename_argument",
+      "functions": [
+        {
+          "name": "sub_800DEC7C",
+          "path": "src/xport/game_batch31.c",
+          "line": 343,
+          "body_sha256": "7b33dd0dc68d13eff4fa9de0146b88e1ba3df100d25eba7e17eaefd6e09e2fd6",
+          "same_filename_literal_in_current_C_body": true
+        }
+      ],
+      "bounds": {
+        "entry": "0x800dec7c",
+        "end_exclusive": "0x800ded2c",
+        "size": 176,
+        "reachable_instructions": 44,
+        "coverage_bytes": 176,
+        "code_sha256": "a56d6b76b6a413fb6f66bcc87e2e7737a921bc5a4dc55e7a64c2c47c3e087972",
+        "unknown_exits": [],
+        "outside_edges": [],
+        "control_in_delay_slots": [],
+        "frame_prologue": [
+          {
+            "site": "0x800dec7c",
+            "frame_bytes": 2080
+          }
+        ],
+        "ra_save_sites": [
+          {
+            "site": "0x800dec84",
+            "offset": 2076
+          }
+        ],
+        "return_epilogues": [
+          {
+            "jr_ra": "0x800ded24",
+            "saved_ra_reloads": [
+              {
+                "site": "0x800ded18",
+                "offset": 2076
+              }
+            ],
+            "stack_restores": [
+              {
+                "site": "0x800ded20",
+                "bytes": 2080
+              }
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "site": "0x800dec88",
+            "target": "0x800dec48"
+          },
+          {
+            "site": "0x800dec98",
+            "target": "0x800deef4"
+          },
+          {
+            "site": "0x800decb4",
+            "target": "0x800df198"
+          },
+          {
+            "site": "0x800decd8",
+            "target": "0x800ddc34"
+          },
+          {
+            "site": "0x800decf0",
+            "target": "0x800c6e48"
+          },
+          {
+            "site": "0x800ded00",
+            "target": "0x800edb24"
+          }
+        ],
+        "bounded_cfg_and_frame_review": true
+      },
+      "assertions": [
+        {
+          "filename_address": "0x800139d4",
+          "filename_reference": "0x800decd4",
+          "assert_callsite": "0x800decd8",
+          "assert_callee": "0x800ddc34",
+          "source_line": 132,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "implementation_status": "Existing upstream C remains unverified; ownership evidence is independent of C correctness or matching.",
+      "old_location": {
+        "path": "src/xport/game_batch31.c",
+        "line": 343
+      },
+      "new_location": "src/xport/s/egsfile.c",
+      "body_sha256": "7b33dd0dc68d13eff4fa9de0146b88e1ba3df100d25eba7e17eaefd6e09e2fd6",
+      "physical_move_review": {
+        "file_local_static_dependencies": [],
+        "file_local_macro_dependencies": [],
+        "enclosing_conditionals": [],
+        "shared_declarations": "Existing game_draft.h/game_draft_signatures.h retain helper declarations; no shared helper is moved or duplicated.",
+        "syntax_review": "Isolated body and complete destination pass limited syntax checks with the separate context repairs; actual SDK/UCRT production build remains untested."
+      },
+      "current_body_sha256": "20c2b14e28dde228c5aa920e897112a88ab7c86f669fa3863f2c622735e44b94"
+    },
+    {
+      "retail_entry": "0x800df600",
+      "source_path": "s/egsfile.c",
+      "source_attribution": "direct_compiled_assertion_filename_argument",
+      "functions": [
+        {
+          "name": "sub_800DF600",
+          "path": "src/xport/game_batch45.c",
+          "line": 1247,
+          "body_sha256": "420e649dd396ee841048ea28f937ea16f15761770192c22ba39db5010d49bb6b",
+          "same_filename_literal_in_current_C_body": true
+        }
+      ],
+      "bounds": {
+        "entry": "0x800df600",
+        "end_exclusive": "0x800df6ec",
+        "size": 236,
+        "reachable_instructions": 59,
+        "coverage_bytes": 236,
+        "code_sha256": "925fa443255ab87d1182aa1a2a6d8c98bd639ad4c7d990acf349fbb84859d4cb",
+        "unknown_exits": [],
+        "outside_edges": [],
+        "control_in_delay_slots": [],
+        "frame_prologue": [
+          {
+            "site": "0x800df600",
+            "frame_bytes": 32
+          }
+        ],
+        "ra_save_sites": [
+          {
+            "site": "0x800df620",
+            "offset": 28
+          }
+        ],
+        "return_epilogues": [
+          {
+            "jr_ra": "0x800df6e4",
+            "saved_ra_reloads": [
+              {
+                "site": "0x800df6d0",
+                "offset": 28
+              }
+            ],
+            "stack_restores": [
+              {
+                "site": "0x800df6e0",
+                "bytes": 32
+              }
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "site": "0x800df648",
+            "target": "0x800ddc34"
+          },
+          {
+            "site": "0x800df660",
+            "target": "0x800df6ec"
+          },
+          {
+            "site": "0x800df6a0",
+            "target": "0x800ddc34"
+          },
+          {
+            "site": "0x800df6b8",
+            "target": "0x800d8930"
+          }
+        ],
+        "bounded_cfg_and_frame_review": true
+      },
+      "assertions": [
+        {
+          "filename_address": "0x800139d4",
+          "filename_reference": "0x800df644",
+          "assert_callsite": "0x800df648",
+          "assert_callee": "0x800ddc34",
+          "source_line": 540,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        },
+        {
+          "filename_address": "0x800139d4",
+          "filename_reference": "0x800df69c",
+          "assert_callsite": "0x800df6a0",
+          "assert_callee": "0x800ddc34",
+          "source_line": 555,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "implementation_status": "Existing upstream C remains unverified; ownership evidence is independent of C correctness or matching.",
+      "old_location": {
+        "path": "src/xport/game_batch45.c",
+        "line": 1247
+      },
+      "new_location": "src/xport/s/egsfile.c",
+      "body_sha256": "420e649dd396ee841048ea28f937ea16f15761770192c22ba39db5010d49bb6b",
+      "physical_move_review": {
+        "file_local_static_dependencies": [],
+        "file_local_macro_dependencies": [],
+        "enclosing_conditionals": [],
+        "shared_declarations": "Existing game_draft.h/game_draft_signatures.h retain helper declarations; no shared helper is moved or duplicated.",
+        "syntax_review": "Isolated body and complete destination pass limited syntax checks with the separate context repairs; actual SDK/UCRT production build remains untested."
+      },
+      "current_body_sha256": "31f262eed4b556e374047f195e92819054279f8575c0377927d7d5d0cad4fe47"
+    }
+  ],
+  "retained_uncertainty": "No inferred placement is promoted through a neighbor/callee/prefix. Original function names remain address labels unless independently known; no original local names or complete folder tree are available.",
+  "hash_stage": "After frozen identifier cleanup, before separate GP/global-address aliases. Root must preserve original hashes and record/recompute merged current hashes when composing value-equivalent alias edits.",
+  "limited_syntax_validation": {
+    "actual_production_attempt": "Blocked before bodies: Windows SDK/UCRT stddef.h unavailable; no installation or environment change.",
+    "standard_surface": "Private authored standard-C declarations with actual game/runtime headers and project macros, MSVC Win32 /TC/W3/WX/wd4100 syntax only.",
+    "isolated_bodies_passed": 21,
+    "destinations_before_context_repairs": {
+      "passed": 11,
+      "failed": 2
+    },
+    "destinations_after_context_repairs": {
+      "passed": 13,
+      "failed": 0
+    },
+    "full_game_build_claim": false
+  },
+  "composition_note": "Current hashes include independently reviewed constant-equivalent SF_ADDR naming; full function multiset preserved through these moves. Original pre-composition evidence hashes are retained."
+}

@@ -3,7 +3,7 @@
 
 sint32 sub_80034C28(void)
 {
-    return sub_80034C30((sint32)r_u32(0x801169D4u));
+    return sub_80034C30((sint32)r_u32(SF_ADDR_gCASJoystickGobjID));
 }
 
 sint32 sub_80091AEC(sint16 entity)

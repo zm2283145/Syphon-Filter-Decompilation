@@ -22,7 +22,7 @@ sint32 sub_800FD36C(sint16 sequence_track)
     return result;
 }
 
-sint32 sf_SsSndStop(sint32 sequence, sint16 track)
+sint32 sf__SsSndStop(sint32 sequence, sint16 track)
 {
     uint32 slot, offset, record, current, delta, restart, cursor, saved_cursor;
     uint32 address, channel;

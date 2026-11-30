@@ -628,7 +628,7 @@ sint32 sub_8005554C(sint32 a1)
     v8 = projected_initial[1] - v7;
     if (*SF_DRAFT_PTR(uint8, (a1 + 36)) < v8)
         v8 = *SF_DRAFT_PTR(uint8, (a1 + 36));
-    result = sub_80055530(v8);
+    result = sf_getShift(v8);
     *SF_DRAFT_PTR(_DWORD, (v10 + 2652)) = result;
     if (v2 >= 0)
     {
@@ -975,7 +975,7 @@ uint32 sub_8004B20C(sint32 a1, uint32 a2)
     uint32 delta, destination;
     if ((r_u32(body + 404u) & 0x104u) != 4u)
         return result;
-    if (actor == r_u32(r_u32(SF_ADDR_gameObjectsInfo) + 76u * r_u32(0x801169D4u) + 52u))
+    if (actor == r_u32(r_u32(SF_ADDR_gameObjectsInfo) + 76u * r_u32(SF_ADDR_gCASJoystickGobjID) + 52u))
         return sub_80038E1C(a2);
     result = r_u32(route + 24u);
     {

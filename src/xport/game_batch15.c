@@ -434,7 +434,7 @@ void sub_800382B0(uint32 a1)
     sint32 selection, axis, distance, half_distance;
     uint32 active;
     FUNCTION_MARKER(0x800382B0u, "SCUS_942.40");
-    owner_index = r_u32(0x801169D4u);
+    owner_index = r_u32(SF_ADDR_gCASJoystickGobjID);
     owner_root = r_u32(SF_ADDR_gameObjectsInfo);
     entity = r_u32(owner_root + 76u * owner_index + 52u);
     if (!entity)
@@ -530,7 +530,7 @@ void sub_800382B0(uint32 a1)
     if ((uint8)sub_8001C9D8(1))
         goto copy_or_keep;
     value = sub_80020714();
-    owner_index = r_u32(0x801169D4u);
+    owner_index = r_u32(SF_ADDR_gCASJoystickGobjID);
     owner_root = r_u32(SF_ADDR_gameObjectsInfo);
     if (value != r_u32(owner_root + 76u * owner_index + 52u))
         goto copy_or_keep;
@@ -906,7 +906,7 @@ sint32 sub_800362C4(uint32 a1)
     } matrix;
 
     FUNCTION_MARKER(0x800362C4u, "SCUS_942.40");
-    owner_index = r_u32(0x801169D4u);
+    owner_index = r_u32(SF_ADDR_gCASJoystickGobjID);
     for (index = 0u; index < 4u; ++index)
         direction[index] = (sint32)r_u32(0x80011450u + 4u * index);
     entity = r_u32(r_u32(SF_ADDR_gameObjectsInfo) + 76u * owner_index + 52u);
@@ -1299,7 +1299,7 @@ void sub_80025DFC(sint32 a1, sint32 a2, sint32 a3)
         goto LABEL_48;
     }
 LABEL_50:
-    if (sub_80016AE0((*SF_DRAFT_PTR(uint32, 0x80127DA0u)), ((unsigned int)SF_DRAFT_PTR(uint32, 0x8010C398u)[v22] >> 26) & 0x1F))
+    if (sf_GameSysIsTime((*SF_DRAFT_PTR(uint32, 0x80127DA0u)), ((unsigned int)SF_DRAFT_PTR(uint32, 0x8010C398u)[v22] >> 26) & 0x1F))
     {
         if ((v23 = ((unsigned int)SF_DRAFT_PTR(uint32, 0x8010C390u)[v22] >> 8) & 7, v24 = v23 - 1, !v23) && (v24 = -1, (*SF_DRAFT_PTR(uint8, 0x80127D98u))) || v24 < 2)
         {

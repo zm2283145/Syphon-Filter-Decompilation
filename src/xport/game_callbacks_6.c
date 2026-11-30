@@ -5,12 +5,12 @@ void sf_callback_image_error(uint32 target, const char *image);
 uint32 sf_TransMatrix(uint32 a1, uint32 a2);
 void sf_SetRotMatrix(uint32 matrix);
 void sf_SetTransMatrix(uint32 matrix);
-void sub_800EB8BC(sint32 dqa);
-void sub_800EB8C8(uint32 dqb);
-sint32 sub_800EB8D4(void);
+void sf_SetDQA(sint32 dqa);
+void sf_SetDQB(uint32 dqb);
+sint32 sf_ReadGeomScreen(void);
 void sf_SetFarColor(uint32 red, uint32 green, uint32 blue);
 void sf_SetGeomOffset(uint32 x, uint32 y);
-void sub_800EB924(sint32 projection_distance);
+void sf_SetGeomScreen(sint32 projection_distance);
 void sf_OuterProduct12(uint32 left, uint32 right, uint32 output);
 void sf_OuterProduct0(uint32 left, uint32 right, uint32 output);
 sint32 sf_TransposeMatrix(uint32 source, sint32 destination);
@@ -20,11 +20,11 @@ uint32 sf_ApplyTransposeMatrixLV(uint32 matrix, uint32 input, uint32 output);
 uint32 sub_800EC874(uint32 destination, uint32 source);
 sint32 sf_strcmp(uint32 left, uint32 right);
 uint32 sf_strcpy(uint32 destination, uint32 source);
-sint32 sub_800EC8A4(uint32 string);
-uint32 sub_800EC8B4(uint32 string, sint32 character);
-uint32 sub_800EC8C4(uint32 string, sint32 character);
+sint32 sf_strlen(uint32 string);
+uint32 sf_strchr(uint32 string, sint32 character);
+uint32 sf_strrchr(uint32 string, sint32 character);
 uint32 sf_memcpy(uint32 destination, uint32 source, uint32 size);
-uint32 sub_800EC8E4(uint32 destination, uint32 value, uint32 size);
+uint32 sf_memset(uint32 destination, uint32 value, uint32 size);
 uint32 sf_rand(void);
 void sub_800EC904(uint32 seed);
 void sf_StSetRing(uint32 source, uint32 sectors);
@@ -51,15 +51,15 @@ uint32 sf_StFreeRing(uint32 payload);
 uint32 sf_StGetNext(uint32 *payload, uint32 *header);
 void sf_StSetMask(sint32 a1, sint32 a2, sint32 a3);
 sint32 sf_SpuClearReverbWorkArea(sint32 mode);
-uint32 sf_spu_Fw(uint32 source, uint32 bytes);
-uint32 sf_spu_FsetRXXa(sint32 selector, uint32 address);
-void sf_SpuInit(sint32 mode);
-sint32 sub_800F2474(uint32 event_class, uint32 specification, uint32 mode, uint32 guest_callback);
-sint32 sub_800F2484(uint32 handle);
+uint32 sf__spu_Fw(uint32 source, uint32 bytes);
+uint32 sf__spu_FsetRXXa(sint32 selector, uint32 address);
+void sf__SpuInit(sint32 mode);
+sint32 sf_OpenEvent(uint32 event_class, uint32 specification, uint32 mode, uint32 guest_callback);
+sint32 sf_EnableEvent(uint32 handle);
 uint32 sub_800F27A4(sint32 sequence, sint32 track, uint32 mask);
-uint32 sf_SsInit(void);
-sint32 sub_800F2B84(void);
-void sub_800F2BC4(void);
+uint32 sf__SsInit(void);
+sint32 sf_SsInit(void);
+void sf_SpuInit(void);
 uint32 sf_SsSetMarkCallback(sint32 sequence, sint32 track, uint32 callback);
 uint32 sf_SsSepOpen(uint32 data, sint32 bank, sint32 tracks);
 uint32 sub_800F3774(sint16 sequence, sint16 separation, uint8 value);
@@ -81,15 +81,15 @@ sint32 sf_ResetRCnt(uint32 counter);
 sint32 sf_SsSeqCalledTbyT(void);
 sint32 sub_800F6A94(uint32 a1, uint32 a2);
 uint32 sub_800F6AC4(sint16 sequence, sint16 separation);
-sint32 sf_SsSndReplay(sint32 sequence, sint16 track);
-sint32 sf_SsSndStop(sint32 sequence, sint16 track);
+sint32 sf__SsSndReplay(sint32 sequence, sint16 track);
+sint32 sf__SsSndStop(sint32 sequence, sint16 track);
 sint32 sf_SsSepStop(sint16 a1, sint16 a2);
 sint32 sf_SsSetSerialVol(sint32 selector, sint16 left, sint16 right);
 void sf_SsSetTableSize(uint32 table, sint16 sequences, sint16 tracks);
 void sub_800F7824(sint32 tick_mode);
 uint32 sf_SsVoKeyOn(uint32 bank_program, uint32 note_fine, uint32 left, uint32 right);
 uint32 sub_800F7AFC(sint32 sequence, sint16 track, uint16 left, uint16 right);
-uint32 sf_SsSndTempo(sint32 sequence, sint16 track);
+uint32 sf__SsSndTempo(sint32 sequence, sint16 track);
 void sub_800F7F94(uint32 attributes);
 sint32 sf_SsUtSetReverbDepth(sint16 left, sint16 right);
 sint32 sf_SsUtSetReverbType(sint16 mode);
@@ -101,8 +101,8 @@ void sub_800FA304(void);
 uint32 sub_800FA324(void);
 void sub_800FACB4(sint32 voice_count);
 uint32 sf_SpuInitMalloc(sint32 count, uint32 table);
-sint32 sf_spu_setInTransfer(sint32 a1);
-uint32 sub_800FB08C(void);
+sint32 sf__spu_setInTransfer(sint32 a1);
+uint32 sf__spu_getInTransfer(void);
 void sub_800FC2F4(void);
 uint32 sub_800FCCF4(sint16 sequence_track, sint16 left_input, sint16 right_input);
 sint32 sub_800FD36C(sint16 sequence_track);
@@ -120,15 +120,15 @@ sint32 sub_800FE594(uint32 source, uint32 bytes, sint16 bank);
 uint32 sf_SpuWritePartly(uint32 source, uint32 bytes);
 sint32 sf_SsVabTransCompleted(sint16 mode);
 sint32 sf_SpuIsTransferCompleted(sint32 mode);
-sint32 sub_800FE894(uint32 handle);
+sint32 sf_TestEvent(uint32 handle);
 sint32 sub_800FED54(uint32 voice, sint32 bank_program, sint16 note);
 sint32 sub_800FEDD4(uint32 low1, uint32 high1, uint32 low2, uint32 high2);
-uint64 sf_floatsidf(sint32 value);
-sint32 sf_gtdf2(uint32 left_low, uint32 left_high, uint32 right_low, uint32 right_high);
+uint64 sf___floatsidf(sint32 value);
+sint32 sf___gtdf2(uint32 left_low, uint32 left_high, uint32 right_low, uint32 right_high);
 sint32 sf_PadStartCom(void);
 sint32 sf_PadGetState(uint32 port);
 sint32 sf_PadInfoMode(sint32 port, sint32 term, sint32 offset);
-sint32 sf_padStartCom(void);
+sint32 sf__padStartCom(void);
 sint32 sub_80100F64(sint32 a1);
 sint32 sf_PadInitDirect(sint32 first_packet, sint32 second_packet);
 sint32 sub_8013D830(void);
@@ -239,14 +239,14 @@ sint32 sf_callbacks_page_6(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800EB8BCu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        sub_800EB8BC((sint32)args[0]); *result = 0;
+        sf_SetDQA((sint32)args[0]); *result = 0;
         return 1;
     case 0x800EB8C8u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        sub_800EB8C8((uint32)args[0]); *result = 0;
+        sf_SetDQB((uint32)args[0]); *result = 0;
         return 1;
     case 0x800EB8D4u:
-        *result = (uint32)sub_800EB8D4();
+        *result = (uint32)sf_ReadGeomScreen();
         return 1;
     case 0x800EB8E4u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
@@ -258,7 +258,7 @@ sint32 sf_callbacks_page_6(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800EB924u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        sub_800EB924((sint32)args[0]); *result = 0;
+        sf_SetGeomScreen((sint32)args[0]); *result = 0;
         return 1;
     case 0x800EBA78u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
@@ -298,15 +298,15 @@ sint32 sf_callbacks_page_6(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800EC8A4u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_800EC8A4((uint32)args[0]);
+        *result = (uint32)sf_strlen((uint32)args[0]);
         return 1;
     case 0x800EC8B4u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_800EC8B4((uint32)args[0], (sint32)args[1]);
+        *result = (uint32)sf_strchr((uint32)args[0], (sint32)args[1]);
         return 1;
     case 0x800EC8C4u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_800EC8C4((uint32)args[0], (sint32)args[1]);
+        *result = (uint32)sf_strrchr((uint32)args[0], (sint32)args[1]);
         return 1;
     case 0x800EC8D4u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
@@ -314,7 +314,7 @@ sint32 sf_callbacks_page_6(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800EC8E4u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        *result = (uint32)sub_800EC8E4((uint32)args[0], (uint32)args[1], (uint32)args[2]);
+        *result = (uint32)sf_memset((uint32)args[0], (uint32)args[1], (uint32)args[2]);
         return 1;
     case 0x800EC8F4u:
         *result = (uint32)sf_rand();
@@ -417,36 +417,36 @@ sint32 sf_callbacks_page_6(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800F1FF8u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sf_spu_Fw((uint32)args[0], (uint32)args[1]);
+        *result = (uint32)sf__spu_Fw((uint32)args[0], (uint32)args[1]);
         return 1;
     case 0x800F2124u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sf_spu_FsetRXXa((sint32)args[0], (uint32)args[1]);
+        *result = (uint32)sf__spu_FsetRXXa((sint32)args[0], (uint32)args[1]);
         return 1;
     case 0x800F2314u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        sf_SpuInit((sint32)args[0]); *result = 0;
+        sf__SpuInit((sint32)args[0]); *result = 0;
         return 1;
     case 0x800F2474u:
         if (argc < 4u) sf_callback_arity_error(target, 4u, argc);
-        *result = (uint32)sub_800F2474((uint32)args[0], (uint32)args[1], (uint32)args[2], (uint32)args[3]);
+        *result = (uint32)sf_OpenEvent((uint32)args[0], (uint32)args[1], (uint32)args[2], (uint32)args[3]);
         return 1;
     case 0x800F2484u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_800F2484((uint32)args[0]);
+        *result = (uint32)sf_EnableEvent((uint32)args[0]);
         return 1;
     case 0x800F27A4u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
         *result = (uint32)sub_800F27A4((sint32)args[0], (sint32)args[1], (uint32)args[2]);
         return 1;
     case 0x800F2A94u:
-        *result = (uint32)sf_SsInit();
+        *result = (uint32)sf__SsInit();
         return 1;
     case 0x800F2B84u:
-        *result = (uint32)sub_800F2B84();
+        *result = (uint32)sf_SsInit();
         return 1;
     case 0x800F2BC4u:
-        sub_800F2BC4(); *result = 0;
+        sf_SpuInit(); *result = 0;
         return 1;
     case 0x800F2C64u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
@@ -532,11 +532,11 @@ sint32 sf_callbacks_page_6(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800F72B4u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sf_SsSndReplay((sint32)args[0], (sint16)args[1]);
+        *result = (uint32)sf__SsSndReplay((sint32)args[0], (sint16)args[1]);
         return 1;
     case 0x800F7314u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sf_SsSndStop((sint32)args[0], (sint16)args[1]);
+        *result = (uint32)sf__SsSndStop((sint32)args[0], (sint16)args[1]);
         return 1;
     case 0x800F74BCu:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
@@ -564,7 +564,7 @@ sint32 sf_callbacks_page_6(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800F7BC4u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sf_SsSndTempo((sint32)args[0], (sint16)args[1]);
+        *result = (uint32)sf__SsSndTempo((sint32)args[0], (sint16)args[1]);
         return 1;
     case 0x800F7F94u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
@@ -608,10 +608,10 @@ sint32 sf_callbacks_page_6(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800FB064u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sf_spu_setInTransfer((sint32)args[0]);
+        *result = (uint32)sf__spu_setInTransfer((sint32)args[0]);
         return 1;
     case 0x800FB08Cu:
-        *result = (uint32)sub_800FB08C();
+        *result = (uint32)sf__spu_getInTransfer();
         return 1;
     case 0x800FC2F4u:
         sub_800FC2F4(); *result = 0;
@@ -681,7 +681,7 @@ sint32 sf_callbacks_page_6(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800FE894u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_800FE894((uint32)args[0]);
+        *result = (uint32)sf_TestEvent((uint32)args[0]);
         return 1;
     case 0x800FED54u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
@@ -693,11 +693,11 @@ sint32 sf_callbacks_page_6(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800FEFE4u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sf_floatsidf((sint32)args[0]);
+        *result = (uint32)sf___floatsidf((sint32)args[0]);
         return 1;
     case 0x800FF284u:
         if (argc < 4u) sf_callback_arity_error(target, 4u, argc);
-        *result = (uint32)sf_gtdf2((uint32)args[0], (uint32)args[1], (uint32)args[2], (uint32)args[3]);
+        *result = (uint32)sf___gtdf2((uint32)args[0], (uint32)args[1], (uint32)args[2], (uint32)args[3]);
         return 1;
     case 0x800FF454u:
         *result = (uint32)sf_PadStartCom();
@@ -711,7 +711,7 @@ sint32 sf_callbacks_page_6(uint32 target, uint32 argc, const uint32 *args, uint3
         *result = (uint32)sf_PadInfoMode((sint32)args[0], (sint32)args[1], (sint32)args[2]);
         return 1;
     case 0x800FFC10u:
-        *result = (uint32)sf_padStartCom();
+        *result = (uint32)sf__padStartCom();
         return 1;
     case 0x80100F64u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);

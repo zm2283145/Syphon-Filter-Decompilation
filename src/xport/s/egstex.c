@@ -49,11 +49,11 @@ void sf_draft_missing_gte_800D1910_1(sint32 input1, sint32 input2, sint32 input3
 uint32 sf_ResetCallback(void);
 uint32 sf_CdControlF();
 sint32 sf_SpuClearReverbWorkArea(sint32 mode);
-uint32 sf_SsInit();
+uint32 sf__SsInit();
 uint32 sub_800F6AC4(sint16 sequence, sint16 separation);
 sint32 sf_SsUtSetReverbDepth(sint16 left, sint16 right);
 sint32 sf_SpuSetReverb(sint32 enabled);
-uint32 sf_padSioRW();
+uint32 sf__padSioRW();
 
 #include "game_draft.h"
 uint32 sf_draft_call(uint32 target, uint32 argc, const uint32 *args);

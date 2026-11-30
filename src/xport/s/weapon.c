@@ -149,7 +149,7 @@ sint32 sf_WeaponPlayReloadSndCASAnimCB(uint32 a1, sint32 a2, sint32 a3)
     v6 = *SF_DRAFT_PTR(__int16, (v5 + 2));
     if (v6 == (*SF_DRAFT_PTR(uint32, SF_ADDR_gPlayerOffset)))
     {
-        v12 = *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 848));
+        v12 = *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gCurrentWeapon));
     }
     else
     {

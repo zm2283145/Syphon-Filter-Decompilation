@@ -170,4 +170,13 @@
 #define SF_ADDR_gSniperCam 0x8013C730u
 #define SF_ADDR_StRingSize 0x8013D4B8u
 
+/* MAP names paired by complete original code/reference contexts; address views
+ * only. No storage definition, original C type or object extent is claimed. */
+#ifdef SF_PROTOTYPE_19981111
+#define SF_ADDR_gCASJoystickGobjID 0x80110304u
+#else
+#define SF_ADDR_gCASJoystickGobjID 0x801169D4u
+#endif
+#define SF_ADDR_pEGSMathIdentityMatrix 0x801165CCu
+
 #endif

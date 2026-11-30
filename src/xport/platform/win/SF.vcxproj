@@ -52,7 +52,7 @@
       <DisableSpecificWarnings>4100;%(DisableSpecificWarnings)</DisableSpecificWarnings>
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>MDEC_CUSTOM=1;_CRT_SECURE_NO_WARNINGS;FULL_NAME="Syphon Filter";WND_TITLE="Syphon Filter (xport)";WND_WIDTH=960;WND_HEIGHT=720;FIELD_RATE=60;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>$(ProjectDir)..\..;$(ProjectDir)..\..\..\..\local\xport\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..;$(ProjectDir)..\..\..\..\include;$(ProjectDir)..\..\..\..\local\xport\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <CompileAs>CompileAsC</CompileAs>
       <Optimization>Disabled</Optimization>
       <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
@@ -75,7 +75,7 @@
       <DisableSpecificWarnings>4100;%(DisableSpecificWarnings)</DisableSpecificWarnings>
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>MDEC_CUSTOM=1;_CRT_SECURE_NO_WARNINGS;FULL_NAME="Syphon Filter";WND_TITLE="Syphon Filter (xport)";WND_WIDTH=960;WND_HEIGHT=720;FIELD_RATE=60;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>$(ProjectDir)..\..;$(ProjectDir)..\..\..\..\local\xport\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..;$(ProjectDir)..\..\..\..\include;$(ProjectDir)..\..\..\..\local\xport\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <CompileAs>CompileAsC</CompileAs>
       <Optimization>MaxSpeed</Optimization>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
@@ -584,6 +584,12 @@
     <ClCompile Include="..\..\recovered\transform.c" />
     <ClCompile Include="..\..\recovered\transform_dependencies.c" />
     <ClCompile Include="..\..\s\intrface.c" />
+    <ClCompile Include="..\..\s\egsdisp.c" />
+    <ClCompile Include="..\..\s\game.c" />
+    <ClCompile Include="..\..\s\sound.c" />
+    <ClCompile Include="..\..\s\stream.c" />
+    <ClCompile Include="..\..\s\system.c" />
+    <ClCompile Include="..\..\s\terrain.c" />
     <ClCompile Include="..\..\recovered\joystick.c" />
     <ClCompile Include="..\..\recovered\texture.c" />
   </ItemGroup>

@@ -101,7 +101,7 @@ sint32 sub_80087FE4(sint32 a1, sint8 a2)
 
 // FUNCTION_MARKER 0x800DF6ECu 0x800df6ec
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-static sint32 sf_file_cancel_core(sint8 a1, uint32 reset_handle, uint32 disposing)
+sint32 sf_file_cancel_core(sint8 a1, uint32 reset_handle, uint32 disposing)
 {
     uint8 parameter = 0x80u;
     uint32 handle;
@@ -110,7 +110,7 @@ static sint32 sf_file_cancel_core(sint8 a1, uint32 reset_handle, uint32 disposin
     uint32 attempt;
     uint32 timers_removed = 1u;
     sint32 status = 0;
-    if (!r_u8(SF_DRAFT_GP + 0x99Cu))
+    if (!r_u8(SF_ADDR_gIsStreamingFlag))
         return 0;
     handle = r_u32(SF_DRAFT_GP + 0x9A8u);
     if (handle)
@@ -127,12 +127,12 @@ static sint32 sf_file_cancel_core(sint8 a1, uint32 reset_handle, uint32 disposin
         if (removed)
             timers_removed = 0u;
     }
-    active = r_u8(SF_DRAFT_GP + 0x99Cu);
+    active = r_u8(SF_ADDR_gIsStreamingFlag);
     w_u32(SF_DRAFT_GP + 0x9A4u, 0u);
     if (!active)
         return 0;
     callback = r_u32(SF_DRAFT_GP + 0x9A0u);
-    w_u8(SF_DRAFT_GP + 0x99Cu, 0u);
+    w_u8(SF_ADDR_gIsStreamingFlag, 0u);
     if (callback)
         sf_draft_call(callback, 0u, NULL);
     w_u32(SF_DRAFT_GP + 0x9A0u, 0u);
@@ -166,7 +166,7 @@ static sint32 sf_file_cancel_core(sint8 a1, uint32 reset_handle, uint32 disposin
         if (disposing)
         {
             /* Omit dead location stores only inside the reviewed movie disposal */
-            if (pending < 0x80125260u || pending >= 0x801252C4u || (pending - 0x80125260u) % 20u || r_u32(pending + 4u) == 0xCACACACAu || r_u32(0x801419E0u) != pending || !timers_removed || !r_u16(0x8010E2B0u) || r_u32(0x80142A7Cu) || r_u32(SF_DRAFT_GP + 0x9A4u) || r_u32(SF_DRAFT_GP + 0x9A8u) || r_u8(SF_DRAFT_GP + 0x99Cu))
+            if (pending < 0x80125260u || pending >= 0x801252C4u || (pending - 0x80125260u) % 20u || r_u32(pending + 4u) == 0xCACACACAu || r_u32(0x801419E0u) != pending || !timers_removed || !r_u16(0x8010E2B0u) || r_u32(0x80142A7Cu) || r_u32(SF_DRAFT_GP + 0x9A4u) || r_u32(SF_DRAFT_GP + 0x9A8u) || r_u8(SF_ADDR_gIsStreamingFlag))
                 sf_draft_df6ec_unbound_stack_location(pending);
             w_u32(SF_DRAFT_GP + 0x998u, 0u);
             return 0;

@@ -1,0 +1,17 @@
+#ifndef SF_UPSTREAM_NAMED_NATIVE_API_H
+#define SF_UPSTREAM_NAMED_NATIVE_API_H
+#include <stdint.h>
+SF_API int32_t EndFlash(int32_t a1);
+SF_API int32_t EGSDisplayBuildLineF(uint32_t a1, int32_t a2, int32_t a3, int32_t a4);
+SF_API int32_t EGSDisplayBuildPoly3F(uint32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a9);
+SF_API int32_t EGSDisplayBuildLineG(uint32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a9);
+SF_API int32_t JoystickGobjIsInFullRetreat(int32_t a1);
+SF_API int32_t EGSDisplaySetFogColor(uint32_t a1, uint32_t a2);
+SF_API int32_t EGSDisplayFlashlightInit(uint32_t a1);
+SF_API int32_t EGSDisplayBuildPoly3G(uint32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a9, int32_t a10, int32_t a11);
+SF_API int32_t EGSDisplayBuildPoly4F(uint32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a9, int32_t a10);
+SF_API int32_t AddFaceToFaceList(uint32_t object, uint32_t node);
+SF_API int32_t EGSDisplayGetHAWithType(int32_t a1, int32_t a2);
+SF_API void SaveObjectivesNTimersClear(void);
+SF_API int32_t EGSDisplayBuildPoly4G(uint32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a9, int32_t a10, int32_t a11, int32_t a12, int32_t a13);
+#endif

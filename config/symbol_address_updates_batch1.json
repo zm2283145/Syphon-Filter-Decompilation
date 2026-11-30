@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "scope": "Two existing canonical guest-RAM addresses gain prototype MAP names. Address macros only, no storage/type/initializer/ABI changes.",
+  "base_order": "After frozen identifier_cleanup.patch; root may merge with separate existing-GP aliases and direct body moves.",
+  "original_exe_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+  "entries": [
+    {
+      "name": "gCASJoystickGobjID",
+      "macro": "SF_ADDR_gCASJoystickGobjID",
+      "prototype": "0x80110304",
+      "retail": "0x801169d4",
+      "map_in_both_sections": true,
+      "typed_owner_proposed": false,
+      "evidence": [
+        {
+          "prototype_entry": "0x80036278",
+          "retail_entry": "0x80035638",
+          "names": "JoystickGobjIsInFullRetreat",
+          "size": 52,
+          "full_normalized_equal": true,
+          "prototype_code_sha256": "8a436908ae2d3826bf5f748f442d17fc53cba3e69fdbd8cd518d57112bca55c2",
+          "retail_code_sha256": "7710243d0ff00d26063ed2f68cdbb66357da2c5e75218a2552b189deb7bd30af",
+          "references": [
+            {
+              "offset": "0x8",
+              "prototype_reference": "0x80036280",
+              "retail_reference": "0x80035640",
+              "kind": "absolute"
+            }
+          ]
+        },
+        {
+          "prototype_entry": "0x80039d40",
+          "retail_entry": "0x8003966c",
+          "names": "JoystickGobjTeleport_ByXZLookAtPoint",
+          "size": 108,
+          "full_normalized_equal": true,
+          "prototype_code_sha256": "301710b438abdb0bd2d6d3d4bd8c1ad79fbfecad853d174994dd4e8617cb0f5b",
+          "retail_code_sha256": "5e32465502a83e8e92e628bcf5011e9345ca834d55ed4a41bf809002c9911a06",
+          "references": [
+            {
+              "offset": "0x4",
+              "prototype_reference": "0x80039d44",
+              "retail_reference": "0x80039670",
+              "kind": "absolute"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pEGSMathIdentityMatrix",
+      "macro": "SF_ADDR_pEGSMathIdentityMatrix",
+      "prototype": "0x8010ff0c",
+      "retail": "0x801165cc",
+      "map_in_both_sections": true,
+      "typed_owner_proposed": false,
+      "evidence": [
+        {
+          "prototype_entry": "0x800d3a80",
+          "retail_entry": "0x800d9e9c",
+          "names": "EGSMath_VectorApplyRotationMatrix",
+          "size": 180,
+          "full_normalized_equal": true,
+          "prototype_code_sha256": "67af1ec5c9baac9d2ed91f38344e59e5419b0d6df582dd5d88615ea0266662d8",
+          "retail_code_sha256": "a3c55bac4e9a90116ca19c1cbfbc904cca89450374b17cb89b0c3f8130237d52",
+          "references": [
+            {
+              "offset": "0x8",
+              "prototype_reference": "0x800d3a88",
+              "retail_reference": "0x800d9ea4",
+              "kind": "gp"
+            }
+          ]
+        },
+        {
+          "prototype_entry": "0x800d3b34",
+          "retail_entry": "0x800d9f50",
+          "names": "EGSMath_VectorApplyReverseRotationMatrix",
+          "size": 180,
+          "full_normalized_equal": true,
+          "prototype_code_sha256": "2420baf52fad96f29ca068baab82d0b83ef40ee8ad1dc62c2331480a96ad1b88",
+          "retail_code_sha256": "d35504622a30734063dd0d4c41602bc82c6486eb66a53e23282295ca57893700",
+          "references": [
+            {
+              "offset": "0x8",
+              "prototype_reference": "0x800d3b3c",
+              "retail_reference": "0x800d9f58",
+              "kind": "gp"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "literal_source_files": 18,
+  "literal_replacements": 27,
+  "files": [
+    {
+      "path": "src/xport/game_batch10.c",
+      "literal_replacements": 1,
+      "before_sha256": "aaa259f2f083c6a819b530152c29415be2e75af446e29bd72292b979844d176d",
+      "after_sha256": "3c6a05b1c113f834a07d1686cf52d64e31aec32e67b67d576912b615c0a5a947",
+      "composed_before_sha256": "aaa259f2f083c6a819b530152c29415be2e75af446e29bd72292b979844d176d",
+      "composed_after_sha256": "3c6a05b1c113f834a07d1686cf52d64e31aec32e67b67d576912b615c0a5a947"
+    },
+    {
+      "path": "src/xport/game_batch13.c",
+      "literal_replacements": 1,
+      "before_sha256": "2cbfa807dfff07a9c3bcb5a037310c93de7ccfa0d3df2f1e5ee0e1cf8406e4da",
+      "after_sha256": "9118a171f8fa1e983959c553046f7c0014de699a0d8b716c1ff2d871076951bd",
+      "composed_before_sha256": "2cbfa807dfff07a9c3bcb5a037310c93de7ccfa0d3df2f1e5ee0e1cf8406e4da",
+      "composed_after_sha256": "9118a171f8fa1e983959c553046f7c0014de699a0d8b716c1ff2d871076951bd"
+    },
+    {
+      "path": "src/xport/game_batch14.c",
+      "literal_replacements": 2,
+      "before_sha256": "075d8e5bb66b1c0859ad7a7055283a6bd804035d8e96a02f5a3f68fc1d223d2b",
+      "after_sha256": "6333bba9896ff7d7bc4d8d16702330ad87eb7a18c4db23298fefb24ddbfe883f",
+      "composed_before_sha256": "075d8e5bb66b1c0859ad7a7055283a6bd804035d8e96a02f5a3f68fc1d223d2b",
+      "composed_after_sha256": "6333bba9896ff7d7bc4d8d16702330ad87eb7a18c4db23298fefb24ddbfe883f"
+    },
+    {
+      "path": "src/xport/game_batch149.c",
+      "literal_replacements": 1,
+      "before_sha256": "c5a0c5d851b3d2ff035e48bcdaa868915be27f23c0a55d719c28f45e280ced52",
+      "after_sha256": "3bfd877ad037bf834d006bd7af05050fde0d16874e4b99658aa44bdc7423b51f",
+      "composed_before_sha256": "2a209de450111c87f2a559a6acc4a6b5b79ef1833d17dd6aa71624c61aa5bb28",
+      "composed_after_sha256": "48150a3f450bdace450cf576d2207bb2280ec336b2f6072b5969b8c8d34ca3bf"
+    },
+    {
+      "path": "src/xport/game_batch15.c",
+      "literal_replacements": 3,
+      "before_sha256": "a0998f4e87a09afdad5404a8c40a3bf40fac5c29309611e4ac6265c78983d892",
+      "after_sha256": "4c88f743d236963f02ef781a3974bc2241e9dcfd2f15ded8283c87b4c477058d",
+      "composed_before_sha256": "a0998f4e87a09afdad5404a8c40a3bf40fac5c29309611e4ac6265c78983d892",
+      "composed_after_sha256": "4c88f743d236963f02ef781a3974bc2241e9dcfd2f15ded8283c87b4c477058d"
+    },
+    {
+      "path": "src/xport/game_batch2.c",
+      "literal_replacements": 1,
+      "before_sha256": "b4ca6e3252947031a68ee21f522d4062d391db4ac80bf32720bd128daa4e9d07",
+      "after_sha256": "0bfc6490ae052c4f1db0ff726699cee25b0fcad1d1bb4f7390494bc855b0ccaf",
+      "composed_before_sha256": "d73e3a2f20d5c00de9ca93dd303d6d15928be0943725012d80f940c1b7df128a",
+      "composed_after_sha256": "c7fbc8d12769fda6018b6bc478efefe9d707985e2b04843dfb84eb6cdec4d501"
+    },
+    {
+      "path": "src/xport/game_batch22.c",
+      "literal_replacements": 1,
+      "before_sha256": "ec7ba75e3a32ad5014274bc262392f5bf60a7acd72ec587a90ffac92a9ae17f6",
+      "after_sha256": "2c4b67ef01d79a689c2a80c029dd0ef7d28b6c18a5b509fa0916ebb792774ef4",
+      "composed_before_sha256": "6ff7717f35af2070c7be0964cf2331fc2e984d2244b64545f831b33206d2c825",
+      "composed_after_sha256": "b36ddf6a3d99133c1d08c06ff8830ca51282703eefffd135c4eb8171b88cfa45"
+    },
+    {
+      "path": "src/xport/game_batch23.c",
+      "literal_replacements": 1,
+      "before_sha256": "69c6bb9f3ef0acdb2c78cf05d4d625c46cbaea8c29d134e1cd9e411543651e78",
+      "after_sha256": "9c05e9b4efe3e3c6d06b65b9b4eccc592773480099f641692298f605253d7ac4",
+      "composed_before_sha256": "e2c7a40f59d9e7eb21463735791cff813581320b3b149ad15f79179d7c1bb885",
+      "composed_after_sha256": "1c221efc912c90d880eed5d4620737c2ed7b1bb1de56f32c7f9c24929356900d"
+    },
+    {
+      "path": "src/xport/game_batch27.c",
+      "literal_replacements": 1,
+      "before_sha256": "311fbf448439cf879c40061d7dd3a8622859d6eac8c0e6b41ac14a008515edc8",
+      "after_sha256": "e6daa88f3dbfe0ea0bd55c773baf4781eb50b9d4b32f905b16e0439bbde5d856",
+      "composed_before_sha256": "311fbf448439cf879c40061d7dd3a8622859d6eac8c0e6b41ac14a008515edc8",
+      "composed_after_sha256": "e6daa88f3dbfe0ea0bd55c773baf4781eb50b9d4b32f905b16e0439bbde5d856"
+    },
+    {
+      "path": "src/xport/game_batch29.c",
+      "literal_replacements": 1,
+      "before_sha256": "35f3d30aa04a683767f05b5d3591aaae70321176973a34098674e478b9093771",
+      "after_sha256": "266db668399715d65543e80b0f89940abb4c9e25b1d08b040a71483add8886ef",
+      "composed_before_sha256": "2aaae94b91043eb5f0d3de4e8163b09f9edc7b1ad189d04a31f4b7056f22a928",
+      "composed_after_sha256": "21b9cc2bf591779bbd771e7671c623440fd582fc4c22041fe19ed553fd32a835"
+    },
+    {
+      "path": "src/xport/game_batch32.c",
+      "literal_replacements": 2,
+      "before_sha256": "6996809e235d628e02b0debf9d6bfb1b9efe3ba214b030a13cb9fd22491870d9",
+      "after_sha256": "f5e82b94c38e506e286bd4229087d9404ecea05d72578ff87f102444cb7dc0db",
+      "composed_before_sha256": "ead018e873181c1d191de10b340a3166a5940d8625ad5e248bb5a4c67fcf4756",
+      "composed_after_sha256": "78b8606bea4116003cdce81e0332701c6043f81ae0b52661ecbda6c9b36027ec"
+    },
+    {
+      "path": "src/xport/game_batch35.c",
+      "literal_replacements": 3,
+      "before_sha256": "03a68adc7170bdd2786f6dcc7e33150d25d763e48bc7c8f23199a69c19583696",
+      "after_sha256": "6cc07fe2ebffa2135c7e6ffa4c21d44b8ef5da4755ad63ec368cb3875e8667b0",
+      "composed_before_sha256": "ab0372bc2c148f8b6f7a322a106c45feb1e476d3da9a36c1f70c8e77b2b9ecde",
+      "composed_after_sha256": "064f2d8735f91b4dcabaf298c52462edb33cf941ba8b286f6d0a382a921e31e8"
+    },
+    {
+      "path": "src/xport/game_batch36.c",
+      "literal_replacements": 1,
+      "before_sha256": "24ac70dd83f4805e116e4207ed623da8056b1c484bea53508635f14a883639ff",
+      "after_sha256": "db5f712bfc2ed6e4878fe4a457f3c71a958fe6d51cc1aff63dbddcbd1ca9f1b0",
+      "composed_before_sha256": "24ac70dd83f4805e116e4207ed623da8056b1c484bea53508635f14a883639ff",
+      "composed_after_sha256": "db5f712bfc2ed6e4878fe4a457f3c71a958fe6d51cc1aff63dbddcbd1ca9f1b0"
+    },
+    {
+      "path": "src/xport/game_batch38.c",
+      "literal_replacements": 3,
+      "before_sha256": "470daeb615eb8c40d950e0ca2acaaec8cd1e29507521e6419ffc471f341f86cb",
+      "after_sha256": "d77b4e7e272e01eb5648a42c4c5857d5747cf817319172a1da1be27cce726e37",
+      "composed_before_sha256": "0ed00f701e12b9e5c3443d17d7bba6d51a853757a517af5913b34fc261e9ef94",
+      "composed_after_sha256": "145d93a9f482b7faed35de9e54798f0c4bb914e49da3abe4379a08fe540e0a7f"
+    },
+    {
+      "path": "src/xport/game_batch5.c",
+      "literal_replacements": 2,
+      "before_sha256": "0cb3fcb1f4792ca18ae131608addec4b3addc555f028f5646e9cb036a807aac6",
+      "after_sha256": "1bee2b6b956189dd3a9f9435ec158fd45656196dff345c4e7202d0511af7728a",
+      "composed_before_sha256": "0cb3fcb1f4792ca18ae131608addec4b3addc555f028f5646e9cb036a807aac6",
+      "composed_after_sha256": "1bee2b6b956189dd3a9f9435ec158fd45656196dff345c4e7202d0511af7728a"
+    },
+    {
+      "path": "src/xport/game_batch66.c",
+      "literal_replacements": 1,
+      "before_sha256": "4b58a363c5277a0b11e91c72042caacd219967d256fb0e701c77f5659f4b9d9c",
+      "after_sha256": "7148764676777245bba0d3aa328a0778109be32e4e38d35677c7fd52401541f5",
+      "composed_before_sha256": "4b58a363c5277a0b11e91c72042caacd219967d256fb0e701c77f5659f4b9d9c",
+      "composed_after_sha256": "7148764676777245bba0d3aa328a0778109be32e4e38d35677c7fd52401541f5"
+    },
+    {
+      "path": "src/xport/game_batch7.c",
+      "literal_replacements": 1,
+      "before_sha256": "fd91587ffa69f70c42302376b89cd59ab8794a4f911c7ba5ed42ce2113335376",
+      "after_sha256": "983cc205be5606f157964017cd4d62c3382b55bb71b012c38800d66fb0280fd1",
+      "composed_before_sha256": "41b5a5abcba184557daba4c8f1f89f462d8b40474a21ab47a1d904780ce75b58",
+      "composed_after_sha256": "1bdfa402d4b1dd8e80fd7b1f24ef8a8907d9fd43e95224506f5a2677e560bbcb"
+    },
+    {
+      "path": "src/xport/game_native_untranslated.c",
+      "literal_replacements": 1,
+      "before_sha256": "ec4177441e7264206e986bc39fc04b437c7b97ecd0ce35bb801ca25ab7aeb790",
+      "after_sha256": "221786cefd832347d0a4f313f96d6d2437388ae4a18f664ce6303075facea986",
+      "composed_before_sha256": "4b07d0ce60cbbffca0ae09439a01feeeeff3987200fc0aff901947af4716de6e",
+      "composed_after_sha256": "c227702815688feeed15656eafea2e726221459904990bfa8f47d8b9f6b32562"
+    }
+  ],
+  "linker_alias_scope": "Twelve MAP linker-boundary names share80010000; existing SF_ADDR___ctors_obj remains canonical and no extra C allocations are introduced."
+}

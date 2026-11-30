@@ -208,39 +208,7 @@ void sub_800C8BB0(uint8 a1)
 
 // FUNCTION_MARKER 0x80080674u 0x80080674
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_80080674(sint32 a1)
-{
-    FUNCTION_MARKER(0x80080674u, "SCUS_942.40");
-    _DWORD *v1 = SF_DRAFT_PTR(_DWORD, SF_DRAFT_GP);
-    int result;
-    int v4;
-    int v5;
-    int v6;
-    int v7;
-
-    result = v1[826];
-    v4 = 0;
-    if (result > 0)
-    {
-        v5 = 0;
-        do
-        {
-            v6 = v5 + v1[905];
-            if (*SF_DRAFT_PTR(_DWORD, (v6 + 12)) == a1)
-            {
-                if (*SF_DRAFT_PTR(int, (v6 + 16)) >= 0)
-                    sf_EGSDebugAssert(1, 0, 0x80012350u, 387);
-                v7 = v5 + v1[905];
-                if (*SF_DRAFT_PTR(_DWORD, (v7 + 16)) == 1)
-                    --v1[890];
-                *SF_DRAFT_PTR(_DWORD, (v7 + 16)) = 0;
-            }
-            result = ++v4 < (sint32)v1[826];
-            v5 += 20;
-        } while (v4 < (sint32)v1[826]);
-    }
-    return result;
-}
+/* sub_80080674 moved unchanged to s/terrain.c; direct compiled assertion path. */
 
 // FUNCTION_MARKER 0x80048354u 0x80048354
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
@@ -322,7 +290,7 @@ sint32 sub_8008CD00(uint32 a1, sint32 a2)
     {
         if ((uint8)SF_DRAFT_PTR(uint8, 0x8012179Cu)[a2] == (uint8)sf_TextComputeChecksum(sf_draft_guest_address(native_a1)))
         {
-            v7 = sub_800EC8A4(sf_draft_guest_address(native_a1));
+            v7 = sf_strlen(sf_draft_guest_address(native_a1));
             sub_80086540(*v4, 2 * v7 + 24);
             LOBYTE(result) = 0;
         }

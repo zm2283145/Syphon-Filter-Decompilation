@@ -1,0 +1,517 @@
+{
+  "status": "Existing upstream algorithms integrated with prototype identities and scoped RAM accessors; exact and behavior gates recorded separately.",
+  "functions": [
+    {
+      "name": "EndFlash",
+      "upstream_name": "sub_800CCBE8",
+      "upstream_file": "src/game_batch34.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "d14e44ac3c304986282304bc699f39715f0515cc184d40cd1b385c6aaa338b39",
+      "native_definition_sha256": "ed19033b5d5561660fed86d24aa40174750b751c9e676b17d2774544ba1efebc",
+      "guest_definition_sha256": "a1996741b93ad2ddbe2539d1c25b6dddfa177380507c128893bfd74c52b083ae",
+      "retail": "0x800ccbe8",
+      "prototype": "0x800C7368",
+      "size": 32,
+      "argument_count": 1,
+      "returns_value": true,
+      "declared_native_signature": "sint32 EndFlash(sint32 a1)",
+      "declared_guest_signature": "sint32 sf_EndFlash(sint32 a1)",
+      "body_transformations": [
+        {
+          "kind": "explicit_existing_byte_store_conversion",
+          "original": "*SF_DRAFT_PTR(_BYTE, (a1 + 10)) = result;",
+          "replacement": "*SF_DRAFT_PTR(_BYTE, (a1 + 10)) = (uint8)result;",
+          "occurrences": 1
+        },
+        {
+          "kind": "scoped_RAM_accessor_identifier_adaptation",
+          "original": "r_u32",
+          "replacement": "SF_UPSTREAM_R32",
+          "occurrences": 1
+        },
+        {
+          "kind": "scoped_RAM_accessor_identifier_adaptation",
+          "original": "w_u32",
+          "replacement": "SF_UPSTREAM_W32",
+          "occurrences": 1
+        }
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "ab1b149a244511fbbbeae543971d3c42bdf8ab62ef95fcda479c283456585b49",
+      "prototype_target_sha256": "ab1b149a244511fbbbeae543971d3c42bdf8ab62ef95fcda479c283456585b49",
+      "private_native_definition_sha256": "f5bacdacf4a08fed3055ddac4de61106c30712f0bd6e5821a94cf1aad6c33458",
+      "private_guest_definition_sha256": "9ca7f769781f1e562fddd933e74636204043d8671dd0b09d671bf443e7e809a1"
+    },
+    {
+      "name": "EGSDisplayBuildLineF",
+      "upstream_name": "sub_800C8148",
+      "upstream_file": "src/game_batch60.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "2bd792ba784dde1224121c8d801e5bc6e5d1f7db6ef008e013d262e963992d21",
+      "native_definition_sha256": "d94db58bc6e4fda186cb3806bb2cc8447a1a281f7177e0e2f148c0fcb0ce303b",
+      "guest_definition_sha256": "136663b3d8131ab6dce7f6c786ff4a7afe5cb12debb46f9f54497d9a139983b4",
+      "retail": "0x800c8148",
+      "prototype": "0x800C30A4",
+      "size": 36,
+      "argument_count": 4,
+      "returns_value": true,
+      "declared_native_signature": "sint32 EGSDisplayBuildLineF(uint32 a1, sint32 a2, sint32 a3, sint32 a4)",
+      "declared_guest_signature": "sint32 sf_EGSDisplayBuildLineF(uint32 a1, sint32 a2, sint32 a3, sint32 a4)",
+      "body_transformations": [],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "fb2590a25e000627a58ccc5099ab26c5473cbdd24c110a65ec8d5848314a5dda",
+      "prototype_target_sha256": "fb2590a25e000627a58ccc5099ab26c5473cbdd24c110a65ec8d5848314a5dda",
+      "private_native_definition_sha256": "a6481f9f6398621d1afce9fb20181ca3517d03b43720086ac443a60231b56e8a",
+      "private_guest_definition_sha256": "b1bc4a43a4f47f1b15a452adf714bd8b0d199ec0a5da88849766918f29faa527"
+    },
+    {
+      "name": "EGSDisplayBuildPoly3F",
+      "upstream_name": "sub_800C7C40",
+      "upstream_file": "src/game_batch34.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "6ef9f8c025b488bd1e75bc567c1ecf9d60dcda5c52c249ce38f989511cd5e421",
+      "native_definition_sha256": "bd23e3ec82b8e8566cf352315e70742bfff331460d3749590d0ebcb1cf6b982d",
+      "guest_definition_sha256": "860f5315f91b8a13eaae60b419042eb4d5c8ecc04951b3fd9c35d4397c5f03e0",
+      "retail": "0x800c7c40",
+      "prototype": "0x800C2B9C",
+      "size": 44,
+      "argument_count": 5,
+      "returns_value": true,
+      "declared_native_signature": "sint32 EGSDisplayBuildPoly3F(uint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 a9)",
+      "declared_guest_signature": "sint32 sf_EGSDisplayBuildPoly3F(uint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 a9)",
+      "body_transformations": [],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "1d45eb7d456d967ba4e90cc6166e0c1e476e7caf001a63a793bbb851927fbcba",
+      "prototype_target_sha256": "1d45eb7d456d967ba4e90cc6166e0c1e476e7caf001a63a793bbb851927fbcba",
+      "private_native_definition_sha256": "8bccfde7678cd3b5d76a449f2be2e781254747e08af46836feba044039094111",
+      "private_guest_definition_sha256": "5cd8b9fac48ac1a652fb11d564fdd9f6e97622055bd2c50ce07753c8fab5a5ae"
+    },
+    {
+      "name": "EGSDisplayBuildLineG",
+      "upstream_name": "sub_800C811C",
+      "upstream_file": "src/game_batch35.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "b0f8520037c1e630748eb9b0783c9916714bc2588c872a4a3ce6ac09c5859ec9",
+      "native_definition_sha256": "596d833528dd00750f88cbc63effb08604dee53d11e9519cfde8e7276e627c60",
+      "guest_definition_sha256": "a8c197064e37daf9a3771cc0d958d636c1f020bbfee1ed4c2e8cb6566c337f92",
+      "retail": "0x800c811c",
+      "prototype": "0x800C3078",
+      "size": 44,
+      "argument_count": 5,
+      "returns_value": true,
+      "declared_native_signature": "sint32 EGSDisplayBuildLineG(uint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 a9)",
+      "declared_guest_signature": "sint32 sf_EGSDisplayBuildLineG(uint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 a9)",
+      "body_transformations": [],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "34cecb4e28be8b645f6110be76efe2e29fdb1b725ff69c2610fccb763dfeab2c",
+      "prototype_target_sha256": "34cecb4e28be8b645f6110be76efe2e29fdb1b725ff69c2610fccb763dfeab2c",
+      "private_native_definition_sha256": "d2c18bf431dfedd9303c5dded9793d94d133eca4e761015256847e150e644f38",
+      "private_guest_definition_sha256": "292f87013d2f6b48605884e9460bacacdd86fb65177b618f3712c636f2e78489"
+    },
+    {
+      "name": "JoystickGobjIsInFullRetreat",
+      "upstream_name": "sub_80035638",
+      "upstream_file": "src/game_batch35.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "cd97f9d85db1162ebb81373e52cf4daa48e398153d6885491498d4a14193761d",
+      "native_definition_sha256": "2928fd9bde4db478df8f6f8e2ad666e9c0dc282cacb001c5b7419735af691b14",
+      "guest_definition_sha256": "82630eb8a50c2466bcac0719529b8d9bcba4665a1a1da70417a7ca311ed45af5",
+      "retail": "0x80035638",
+      "prototype": "0x80036278",
+      "size": 52,
+      "argument_count": 1,
+      "returns_value": true,
+      "declared_native_signature": "BOOL JoystickGobjIsInFullRetreat(sint32 a1)",
+      "declared_guest_signature": "BOOL sf_JoystickGobjIsInFullRetreat(sint32 a1)",
+      "body_transformations": [
+        {
+          "kind": "proved_version_address_alias",
+          "original": "0x801169D4u",
+          "replacement": "SF_ADDR_gCASJoystickGobjID",
+          "occurrences": 1
+        },
+        {
+          "kind": "proved_version_address_alias",
+          "original": "0x8010BC98u",
+          "replacement": "SF_UPSTREAM_RETREAT_STATE_ADDR",
+          "occurrences": 1
+        },
+        {
+          "kind": "explicit_existing_usual_unsigned_comparison_promotion",
+          "original": "*SF_DRAFT_PTR(__int16, (a1 + 2)) ==",
+          "replacement": "(uint32)*SF_DRAFT_PTR(__int16, (a1 + 2)) ==",
+          "occurrences": 1
+        }
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "7710243d0ff00d26063ed2f68cdbb66357da2c5e75218a2552b189deb7bd30af",
+      "prototype_target_sha256": "8a436908ae2d3826bf5f748f442d17fc53cba3e69fdbd8cd518d57112bca55c2",
+      "private_native_definition_sha256": "db2e1e696fff4917afae0f385131499928dd3bba697c287d70986ffef5d94ad3",
+      "private_guest_definition_sha256": "d40bbd2d9e84f5f22fd9f147c67f00d782453a32073aa5026c0de87e4acdafe3"
+    },
+    {
+      "name": "EGSDisplaySetFogColor",
+      "upstream_name": "sub_800CB580",
+      "upstream_file": "src/game_batch35.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "aada45c3c0e3e5e59ed462a1b37da1bfe66b388c929a5b754b3ec3d6b9123d35",
+      "native_definition_sha256": "22764c148f58048b34414d56d89cdb625519b6fdbc799b07f582491c49bdffef",
+      "guest_definition_sha256": "7a002005f625d4859b0a39a64bcc7a02cc55d5fbf25c768770a5fbb6556c9d8c",
+      "retail": "0x800cb580",
+      "prototype": "0x800C5D64",
+      "size": 56,
+      "argument_count": 2,
+      "returns_value": true,
+      "declared_native_signature": "sint32 EGSDisplaySetFogColor(uint32 a1, uint32 a2)",
+      "declared_guest_signature": "sint32 sf_EGSDisplaySetFogColor(uint32 a1, uint32 a2)",
+      "body_transformations": [],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "bdf68a0162bcb312c6095ffbfe28a1056826f7d83d94b8ed2bfe10efa02ec380",
+      "prototype_target_sha256": "bdf68a0162bcb312c6095ffbfe28a1056826f7d83d94b8ed2bfe10efa02ec380",
+      "private_native_definition_sha256": "0fba7ad666793df9c54e15457b9a4f733118cf4dd19f36ff5b2e8e1aea0e1226",
+      "private_guest_definition_sha256": "0cbebe04c3f0bc277669146bb756f2848d6b7871fcd174a655243fd1f6ecbf2d"
+    },
+    {
+      "name": "EGSDisplayFlashlightInit",
+      "upstream_name": "sub_800CD6D8",
+      "upstream_file": "src/game_batch34.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "52004fbd3ec06d82b424e8a6bb415d8db250b289ebc0d432dedbecb0fe828872",
+      "native_definition_sha256": "04322a7a9e304a2d2fa84b75059c4385f511895860048127edd27ef54ca8bc1d",
+      "guest_definition_sha256": "f0044551d77f8718ee58321227bdfe0cd8a588c262165ed159311edd55340a77",
+      "retail": "0x800cd6d8",
+      "prototype": "0x800C7E48",
+      "size": 56,
+      "argument_count": 1,
+      "returns_value": true,
+      "declared_native_signature": "sint32 EGSDisplayFlashlightInit(uint32 a1)",
+      "declared_guest_signature": "sint32 sf_EGSDisplayFlashlightInit(uint32 a1)",
+      "body_transformations": [],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "59967b8a990a1a0b1db0f55e4e852f916e62979b9dde98e0d2d55a4eecc75e82",
+      "prototype_target_sha256": "59967b8a990a1a0b1db0f55e4e852f916e62979b9dde98e0d2d55a4eecc75e82",
+      "private_native_definition_sha256": "45fcf2f84975d1b914169a2f4869985be10514f1b17e1103f2003b720cf6f16f",
+      "private_guest_definition_sha256": "62b49fcab2d36528e8809ea04ed866ded3214104732a0da29ceed98f58cb07c7"
+    },
+    {
+      "name": "EGSDisplayBuildPoly3G",
+      "upstream_name": "sub_800C7CB0",
+      "upstream_file": "src/game_batch34.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "e48d8bc23fa87701c86b398d6703f1f765e37d1aa753b395a3408bc647c07fb3",
+      "native_definition_sha256": "5b6cbf7999c7e70d30e30f24de2974d2e33dae7c4a15187354c78ae75986f691",
+      "guest_definition_sha256": "41640aa78efada7f0bd1148ca84869506cf2814ee3d97a05e7c035f84f50898a",
+      "retail": "0x800c7cb0",
+      "prototype": "0x800C2C0C",
+      "size": 60,
+      "argument_count": 7,
+      "returns_value": true,
+      "declared_native_signature": "sint32 EGSDisplayBuildPoly3G(uint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 a9, sint32 a10, sint32 a11)",
+      "declared_guest_signature": "sint32 sf_EGSDisplayBuildPoly3G(uint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 a9, sint32 a10, sint32 a11)",
+      "body_transformations": [],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "623537ea3e0ccda6ee2ba67b372342ce2de92f1c486704687d503686932947e6",
+      "prototype_target_sha256": "623537ea3e0ccda6ee2ba67b372342ce2de92f1c486704687d503686932947e6",
+      "private_native_definition_sha256": "20364f5b959b14e2baca18d90ec10e50c45a67bd7cd90b5d8482124a0561a7f0",
+      "private_guest_definition_sha256": "494ee900d5555166b65bc8090c4cedbb632cabf256467710b8dadb90fed6f665"
+    },
+    {
+      "name": "EGSDisplayBuildPoly4F",
+      "upstream_name": "sub_800C7CEC",
+      "upstream_file": "src/game_batch34.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "87818e6b085801452dfb718946835db6ba6c9673bbe9f927486fc69498203e4c",
+      "native_definition_sha256": "803151ca87ba5292b44e418c4eb6feda0e01368032fb13657a95ff1dae9186b4",
+      "guest_definition_sha256": "7c75943f8e4b35b1bc47f85db0e704b35a89000920b05fea050044f911e791ea",
+      "retail": "0x800c7cec",
+      "prototype": "0x800C2C48",
+      "size": 60,
+      "argument_count": 6,
+      "returns_value": true,
+      "declared_native_signature": "sint32 EGSDisplayBuildPoly4F(uint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 a9, sint32 a10)",
+      "declared_guest_signature": "sint32 sf_EGSDisplayBuildPoly4F(uint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 a9, sint32 a10)",
+      "body_transformations": [],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "fca5332c8a3b9c0bcd8994d835e606c20f1e9ddd40bf7927e59c221ab3baf861",
+      "prototype_target_sha256": "fca5332c8a3b9c0bcd8994d835e606c20f1e9ddd40bf7927e59c221ab3baf861",
+      "private_native_definition_sha256": "076ca250e27ac505f612a4e7097dcb39a89d2d05b78160061694366a1cf75ac4",
+      "private_guest_definition_sha256": "dfaca1af8a47cb52bb46281982105a2843a02868546d8e87aa290288decae9c1"
+    },
+    {
+      "name": "AddFaceToFaceList",
+      "upstream_name": "sub_800791E8",
+      "upstream_file": "src/game_batch148.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "56a2702ee312d759da4b009242d0a3d5ca1a9afb63284daee9867ce3cd4ca3e8",
+      "native_definition_sha256": "6bd464f5648dc59895d181f21b0d48c5fb117905cd43912d6b6c8f958f85d240",
+      "guest_definition_sha256": "e1eb6e105136ebf59b2559e7f0abd93d7238804336ca12cd167e9485b2d4c27a",
+      "retail": "0x800791e8",
+      "prototype": "0x80078A40",
+      "size": 64,
+      "argument_count": 2,
+      "returns_value": true,
+      "declared_native_signature": "sint32 AddFaceToFaceList(uint32 object, uint32 node)",
+      "declared_guest_signature": "sint32 sf_AddFaceToFaceList(uint32 object, uint32 node)",
+      "body_transformations": [
+        {
+          "kind": "scoped_RAM_accessor_identifier_adaptation",
+          "original": "r_u32",
+          "replacement": "SF_UPSTREAM_R32",
+          "occurrences": 4
+        },
+        {
+          "kind": "scoped_RAM_accessor_identifier_adaptation",
+          "original": "w_u32",
+          "replacement": "SF_UPSTREAM_W32",
+          "occurrences": 4
+        }
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "420c0ab9096ff03588cadda7ed12a98cba7321ab690d7068dce98f3d6cc9d02b",
+      "prototype_target_sha256": "420c0ab9096ff03588cadda7ed12a98cba7321ab690d7068dce98f3d6cc9d02b",
+      "private_native_definition_sha256": "c566c965d26d699b598f5c465b91890cd866c5eb8e7e8cf619a07af86c0e8339",
+      "private_guest_definition_sha256": "63cd4d297823696791b98b907def66359b6397c94b8e4108fddc324ee9cf4794"
+    },
+    {
+      "name": "EGSDisplayGetHAWithType",
+      "upstream_name": "sub_800CB720",
+      "upstream_file": "src/game_batch34.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "a087ea758b7e872d1705f8b4e814ac2fa35b53c09c3ddb25000419b783cbb94c",
+      "native_definition_sha256": "d18b86adb26519ce9dcb219ebeaa9f0695682b835fe41b9aa482769cc3fe79d5",
+      "guest_definition_sha256": "44fd99c44e727bc64dddfbfff7d4d8069dc38adcd31329221a3cb2aeae6af41d",
+      "retail": "0x800cb720",
+      "prototype": "0x800C5F04",
+      "size": 68,
+      "argument_count": 2,
+      "returns_value": true,
+      "declared_native_signature": "sint32 EGSDisplayGetHAWithType(sint32 a1, sint32 a2)",
+      "declared_guest_signature": "sint32 sf_EGSDisplayGetHAWithType(sint32 a1, sint32 a2)",
+      "body_transformations": [
+        {
+          "kind": "scoped_RAM_accessor_identifier_adaptation",
+          "original": "r_u32",
+          "replacement": "SF_UPSTREAM_R32",
+          "occurrences": 4
+        }
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "7c160ea917dc2f1c6ab418420a7aac83083591887aef003cf017af0158cd894e",
+      "prototype_target_sha256": "7c160ea917dc2f1c6ab418420a7aac83083591887aef003cf017af0158cd894e",
+      "private_native_definition_sha256": "ba0d3ddc2abcbec2c68a6d28e397615fe9312bb9d11dc76ebb0f249172bcae0d",
+      "private_guest_definition_sha256": "9955540769a2f6ab20e448e53788797e464fc2de479de6364c90027d0825dd70"
+    },
+    {
+      "name": "SaveObjectivesNTimersClear",
+      "upstream_name": "sub_800922B8",
+      "upstream_file": "src/game_batch146.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "02f31ee381b02185b46e6732e81ecaf1b8c666bf64067004aeeaa470a07aae49",
+      "native_definition_sha256": "fd48b56f03828595a584fb691cec03fbeef602cad78450e416823a50a0f79493",
+      "guest_definition_sha256": "5682140e55c00610628b513c2e202d4366b1a2ef8a125547ffb2d035ca99e7bf",
+      "retail": "0x800922b8",
+      "prototype": "0x80090254",
+      "size": 80,
+      "argument_count": 0,
+      "returns_value": false,
+      "declared_native_signature": "void SaveObjectivesNTimersClear(void)",
+      "declared_guest_signature": "void sf_SaveObjectivesNTimersClear(void)",
+      "body_transformations": [
+        {
+          "kind": "proved_version_address_alias",
+          "original": "0x80121930u",
+          "replacement": "(SF_UPSTREAM_SAVE_STATE_ADDR + 0u)",
+          "occurrences": 1
+        },
+        {
+          "kind": "proved_version_address_alias",
+          "original": "0x80121934u",
+          "replacement": "(SF_UPSTREAM_SAVE_STATE_ADDR + 4u)",
+          "occurrences": 1
+        },
+        {
+          "kind": "proved_version_address_alias",
+          "original": "0x80121938u",
+          "replacement": "(SF_UPSTREAM_SAVE_STATE_ADDR + 8u)",
+          "occurrences": 1
+        },
+        {
+          "kind": "proved_version_address_alias",
+          "original": "0x8012193Cu",
+          "replacement": "(SF_UPSTREAM_SAVE_STATE_ADDR + 12u)",
+          "occurrences": 1
+        },
+        {
+          "kind": "proved_version_address_alias",
+          "original": "0x80121940u",
+          "replacement": "(SF_UPSTREAM_SAVE_STATE_ADDR + 16u)",
+          "occurrences": 1
+        },
+        {
+          "kind": "proved_version_address_alias",
+          "original": "0x80121944u",
+          "replacement": "(SF_UPSTREAM_SAVE_STATE_ADDR + 20u)",
+          "occurrences": 1
+        },
+        {
+          "kind": "proved_version_address_alias",
+          "original": "0x80121948u",
+          "replacement": "(SF_UPSTREAM_SAVE_STATE_ADDR + 24u)",
+          "occurrences": 1
+        },
+        {
+          "kind": "proved_version_address_alias",
+          "original": "0x8012194Cu",
+          "replacement": "(SF_UPSTREAM_SAVE_STATE_ADDR + 28u)",
+          "occurrences": 1
+        },
+        {
+          "kind": "scoped_RAM_accessor_identifier_adaptation",
+          "original": "w_u32",
+          "replacement": "SF_UPSTREAM_W32",
+          "occurrences": 8
+        }
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "92038d82f6dcf2a3b028d999c20498b1774ce96e509eae97203ec27c5c8e1c08",
+      "prototype_target_sha256": "3383582f3528aed277b87aada9b43456f8553980579861cd0e04198bb3ccdf72",
+      "private_native_definition_sha256": "8bda5b718271bf3a23829ecb96c0af25d8ab20e01f948ed56ca881f454b0593c",
+      "private_guest_definition_sha256": "f7f8fc4bb3d988b4fd72c434c3c51a4b75f337fcedbf5d0ed290431720d02202"
+    },
+    {
+      "name": "EGSDisplayBuildPoly4G",
+      "upstream_name": "sub_800C7EE0",
+      "upstream_file": "src/game_batch34.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "78251c71d2dc2410d35f595293b6f490215c106545f2498642479a3fce3ca07b",
+      "native_definition_sha256": "c817c483e25ed794b5c8da90030d6fedaa40680b05c6f859caf4d730494e8b2c",
+      "guest_definition_sha256": "6b1d07200aa5f0b2a53439acaf518f291320ab6647d7af5b19d3a81cd35eb038",
+      "retail": "0x800c7ee0",
+      "prototype": "0x800C2E3C",
+      "size": 84,
+      "argument_count": 9,
+      "returns_value": true,
+      "declared_native_signature": "sint32 EGSDisplayBuildPoly4G(uint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 a9, sint32 a10, sint32 a11, sint32 a12, sint32 a13)",
+      "declared_guest_signature": "sint32 sf_EGSDisplayBuildPoly4G(uint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 a9, sint32 a10, sint32 a11, sint32 a12, sint32 a13)",
+      "body_transformations": [],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "8be91c9264b06114f22413ef1b095d508ce1272673a3d141a6f99e1e6f3f1807",
+      "prototype_target_sha256": "8be91c9264b06114f22413ef1b095d508ce1272673a3d141a6f99e1e6f3f1807",
+      "private_native_definition_sha256": "5c9b26469b4fbb446cffb4b6bba5d1d5e87f777efdb3642d970ab8d4ec182ca3",
+      "private_guest_definition_sha256": "d363c04f59ccf0e88baaff8fd0fb63c69f53661dbb2b20e9ba7b30f06892fec5"
+    }
+  ],
+  "notes": [
+    "Function definition identifiers renamed to direct prototype MAP names; executable statement order/local names retained.",
+    "Only explicit version-address bindings and one equivalent unsigned comparison promotion added; no new implementation/numeric dependency.",
+    "Original variable/type/folder declarations remain unknown; upstream decompiler identifiers are not original names."
+  ],
+  "original_source_ownership": "Unknown for all13; current authored placement is not original source-file evidence.",
+  "integration_context": "The tested SF_UPSTREAM_R32/W32 macros are shared by native, selected guest and production guest bodies; they use the existing sf_draft_guest_ptr owner through SF_DRAFT_PTR. This is a scoped ordinary-RAM adaptation, not bus/MMIO equivalence.",
+  "current_guest_definitions": [
+    {
+      "name": "SaveObjectivesNTimersClear",
+      "path": "src/xport/game_batch146.c",
+      "function": "sf_SaveObjectivesNTimersClear"
+    },
+    {
+      "name": "AddFaceToFaceList",
+      "path": "src/xport/game_batch148.c",
+      "function": "sf_AddFaceToFaceList"
+    },
+    {
+      "name": "EGSDisplayBuildPoly4G",
+      "path": "src/xport/game_batch34.c",
+      "function": "sf_EGSDisplayBuildPoly4G"
+    },
+    {
+      "name": "EGSDisplayGetHAWithType",
+      "path": "src/xport/game_batch34.c",
+      "function": "sf_EGSDisplayGetHAWithType"
+    },
+    {
+      "name": "EGSDisplayBuildPoly3G",
+      "path": "src/xport/game_batch34.c",
+      "function": "sf_EGSDisplayBuildPoly3G"
+    },
+    {
+      "name": "EGSDisplayBuildPoly4F",
+      "path": "src/xport/game_batch34.c",
+      "function": "sf_EGSDisplayBuildPoly4F"
+    },
+    {
+      "name": "EGSDisplayFlashlightInit",
+      "path": "src/xport/game_batch34.c",
+      "function": "sf_EGSDisplayFlashlightInit"
+    },
+    {
+      "name": "EGSDisplayBuildPoly3F",
+      "path": "src/xport/game_batch34.c",
+      "function": "sf_EGSDisplayBuildPoly3F"
+    },
+    {
+      "name": "EndFlash",
+      "path": "src/xport/game_batch34.c",
+      "function": "sf_EndFlash"
+    },
+    {
+      "name": "EGSDisplaySetFogColor",
+      "path": "src/xport/game_batch35.c",
+      "function": "sf_EGSDisplaySetFogColor"
+    },
+    {
+      "name": "EGSDisplayBuildLineG",
+      "path": "src/xport/game_batch35.c",
+      "function": "sf_EGSDisplayBuildLineG"
+    },
+    {
+      "name": "JoystickGobjIsInFullRetreat",
+      "path": "src/xport/game_batch35.c",
+      "function": "sf_JoystickGobjIsInFullRetreat"
+    },
+    {
+      "name": "EGSDisplayBuildLineF",
+      "path": "src/xport/game_batch60.c",
+      "function": "sf_EGSDisplayBuildLineF"
+    }
+  ],
+  "definition_consolidations": [
+    {
+      "name": "sf_EGSDisplaySetFogColor",
+      "before": 2,
+      "after": 1,
+      "retained_owner": "src/xport/game_batch35.c",
+      "removed_owner": "src/xport/game_batch38.c",
+      "previous_declarations": [
+        "sint32 sf_EGSDisplaySetFogColor(uint32 a1, uint32 a2)",
+        "sint32 sf_EGSDisplaySetFogColor(uint32 a1, uint32 a2)"
+      ],
+      "reason": "Unlisted duplicate statement body; production project compiles game_batch35.c only. LineG unlisted declaration incorrectly listed9 arguments; independently verified canonical ABI has5."
+    },
+    {
+      "name": "sf_EGSDisplayBuildLineG",
+      "before": 2,
+      "after": 1,
+      "retained_owner": "src/xport/game_batch35.c",
+      "removed_owner": "src/xport/game_batch38.c",
+      "previous_declarations": [
+        "sint32 sf_EGSDisplayBuildLineG(uint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 a9)",
+        "sint32 sf_EGSDisplayBuildLineG(uint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 a5, sint32 a6, sint32 a7, sint32 a8, sint32 a9)"
+      ],
+      "reason": "Unlisted duplicate statement body; production project compiles game_batch35.c only. LineG unlisted declaration incorrectly listed9 arguments; independently verified canonical ABI has5."
+    },
+    {
+      "name": "sf_JoystickGobjIsInFullRetreat",
+      "before": 2,
+      "after": 1,
+      "retained_owner": "src/xport/game_batch35.c",
+      "removed_owner": "src/xport/game_batch38.c",
+      "previous_declarations": [
+        "BOOL sf_JoystickGobjIsInFullRetreat(sint32 a1)",
+        "BOOL sf_JoystickGobjIsInFullRetreat(sint32 a1)"
+      ],
+      "reason": "Unlisted duplicate statement body; production project compiles game_batch35.c only. LineG unlisted declaration incorrectly listed9 arguments; independently verified canonical ABI has5."
+    }
+  ],
+  "definition_hash_stage": "Integrated UTF-8/LF function definitions; private mixed-line-ending receipts retained with private_ prefix. Upstream definition hashes retain the original Git source representation."
+}

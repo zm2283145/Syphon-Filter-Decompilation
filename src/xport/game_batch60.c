@@ -1,3 +1,5 @@
+#include "sf/upstream_reuse_addresses.h"
+#include "sf/upstream_reuse_ram.h"
 #include "symbol_addresses.h"
 #include "game_draft.h"
 sint32 sf_native_cd_get_sector(uint32 destination, uint32 words);

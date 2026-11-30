@@ -77,7 +77,7 @@ def selected_bridge_source(out, stubbed=(), real_root0=False, root0_gte_contract
     if requested != selected.keys():
         raise ValueError(f'Missing verified implementations: {requested - selected.keys()}')
     target = out / 'selected_bridge.c'
-    write_generated(target, '#include "game_draft.h"\n#include "sf/recovered.h"\n\n' + '\n\n'.join(selected.values()) + '\n')
+    write_generated(target, '#include "game_draft.h"\n#include "sf/recovered.h"\n#include "sf/upstream_reuse_context.h"\n\n' + '\n\n'.join(selected.values()) + '\n')
     return target
 
 

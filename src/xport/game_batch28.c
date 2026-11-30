@@ -66,48 +66,7 @@ uint32 sub_80039CF4(sint32 a1)
     return v5;
 }
 
-uint32 sub_800823B0(sint32 a1, sint32 a2, sint32 a3, uint32 a4, sint32 a9, sint32 a10)
-{
-    uint32 node;
-    uint32 predecessor = 0u;
-    uint32 request = 0u;
-    uint32 index;
-    FUNCTION_MARKER(0x800823B0u, "SCUS_942.40");
-    node = r_u32(SF_DRAFT_GP + (r_u32(SF_ADDR_gSystemState) != 0u ? 3796u : 3488u));
-    while (node != 0u)
-    {
-        uint32 payload = r_u32(node);
-        predecessor = node;
-        if (r_u32(payload) == (uint32)a1 && r_u32(payload + 24u) == (uint32)a10)
-            return 0u;
-        node = r_u32(predecessor + 8u);
-    }
-    for (index = 0u; index < 30u; ++index)
-    {
-        if (r_u32(0x8012BD44u + 36u * index) != 0u)
-        {
-            request = 0x8012BD28u + 36u * index;
-            w_u32(request, (uint32)a1);
-            w_u32(request + 4u, (uint32)a2);
-            w_u32(request + 8u, (uint32)a3);
-            w_u32(request + 24u, (uint32)a10);
-            w_u32(request + 16u, (uint32)a9);
-            w_u32(request + 20u, 0u);
-            w_u32(request + 28u, 0u);
-            w_u8(request + 12u, (uint8)a4);
-            break;
-        }
-    }
-    if (request == 0u)
-        sf_EGSDebugAssert(1, 0, 0x8001236Cu, 108);
-    {
-        uint32 head = r_u32(SF_ADDR_gSystemState) != 0u ? SF_ADDR_gStreamReqListPause : SF_ADDR_gStreamReqListRun;
-        sf_EGSListAddToEnd(head, predecessor, request);
-    }
-    if (r_u8(request + 12u) != 0u)
-        sub_8008294C(0);
-    return request;
-}
+/* sub_800823B0 moved unchanged to s/stream.c; direct compiled assertion path. */
 
 sint32 sf_EGSDisplayGetSectorBox(sint32 a1, uint32 a2)
 {
@@ -312,24 +271,24 @@ sint32 sf_iInterfaceRadarAdd(void)
 
     v1 = SF_DRAFT_PTR(int, 0x8011BBF8u);
     v2 = 0;
-    sf_EGSDisplayAddPoly((*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3376))), 0x8011BB44u);
-    sf_EGSDisplayAddPoly((*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3376))), 0x8011BB68u);
-    sf_EGSDisplayAddPoly((*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3376))), sf_draft_guest_address(&(*SF_DRAFT_PTR(uint32, 0x8011BBD4u))));
+    sf_EGSDisplayAddPoly((*SF_DRAFT_PTR(_DWORD, (SF_ADDR_gInterfaceWindow))), 0x8011BB44u);
+    sf_EGSDisplayAddPoly((*SF_DRAFT_PTR(_DWORD, (SF_ADDR_gInterfaceWindow))), 0x8011BB68u);
+    sf_EGSDisplayAddPoly((*SF_DRAFT_PTR(_DWORD, (SF_ADDR_gInterfaceWindow))), sf_draft_guest_address(&(*SF_DRAFT_PTR(uint32, 0x8011BBD4u))));
     do
     {
         v6 = v1;
         v1 += 6;
         ++v2;
-        sf_EGSDisplayAddPoly((*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3376))), sf_draft_guest_address(v6));
+        sf_EGSDisplayAddPoly((*SF_DRAFT_PTR(_DWORD, (SF_ADDR_gInterfaceWindow))), sf_draft_guest_address(v6));
     } while (v2 < 5);
     v7 = 0;
     if (!(*SF_DRAFT_PTR(uint32, 0x8011B318u)))
-        sf_EGSDisplayAddPoly((*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3376))), sf_draft_guest_address(&(*SF_DRAFT_PTR(uint32, 0x8011B318u))));
+        sf_EGSDisplayAddPoly((*SF_DRAFT_PTR(_DWORD, (SF_ADDR_gInterfaceWindow))), sf_draft_guest_address(&(*SF_DRAFT_PTR(uint32, 0x8011B318u))));
     v8 = SF_DRAFT_PTR(int, 0x8011BB8Cu);
     do
     {
         if (!*v8)
-            sf_EGSDisplayAddPoly((*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3376))), sf_draft_guest_address(v8));
+            sf_EGSDisplayAddPoly((*SF_DRAFT_PTR(_DWORD, (SF_ADDR_gInterfaceWindow))), sf_draft_guest_address(v8));
         ++v7;
         v8 += 9;
     } while (v7 < 2);
@@ -337,7 +296,7 @@ sint32 sf_iInterfaceRadarAdd(void)
     {
         result = (*SF_DRAFT_PTR(uint32, 0x8011B33Cu));
         if (!(*SF_DRAFT_PTR(uint32, 0x8011B33Cu)))
-            return sf_EGSDisplayAddPoly((*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3376))), sf_draft_guest_address(&(*SF_DRAFT_PTR(uint32, 0x8011B33Cu))));
+            return sf_EGSDisplayAddPoly((*SF_DRAFT_PTR(_DWORD, (SF_ADDR_gInterfaceWindow))), sf_draft_guest_address(&(*SF_DRAFT_PTR(uint32, 0x8011B33Cu))));
     }
     return result;
 }
@@ -818,7 +777,7 @@ uint32 sub_8003BD80(void)
         {
             if (!*v4)
             {
-                sf_EGSDisplayAddPoly((*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3376))), sf_draft_guest_address(v4));
+                sf_EGSDisplayAddPoly((*SF_DRAFT_PTR(_DWORD, (SF_ADDR_gInterfaceWindow))), sf_draft_guest_address(v4));
                 v4 += 12;
                 goto LABEL_12;
             }
@@ -826,7 +785,7 @@ uint32 sub_8003BD80(void)
         else if (v3 != v1)
         {
             if (*v4)
-                sf_EGSDisplayDeletePoly((*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3376))), sf_draft_guest_address(v4));
+                sf_EGSDisplayDeletePoly((*SF_DRAFT_PTR(_DWORD, (SF_ADDR_gInterfaceWindow))), sf_draft_guest_address(v4));
         }
         v4 += 12;
     LABEL_12:
@@ -863,7 +822,7 @@ sint32 sub_80040FDC(sint32 a1, sint32 a2, sint32 a3, sint32 a4)
                 v12 = *v10 & 0xFD;
             *v10 = (v12);
             if (!*v6)
-                sf_EGSDisplayAddPoly((*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3376))), sf_draft_guest_address(v6));
+                sf_EGSDisplayAddPoly((*SF_DRAFT_PTR(_DWORD, (SF_ADDR_gInterfaceWindow))), sf_draft_guest_address(v6));
             ++v7;
             v10 += 24;
             v6 += 6;
@@ -1346,7 +1305,7 @@ static uint32 sf_3a7fc_read32(uint32 address)
     return *SF_DRAFT_PTR(uint32, address);
 }
 
-sint32 sf_LOSPointAlongDirection(sint32 a1)
+sint32 sf__LOSPointAlongDirection(sint32 a1)
 {
     uint32 request = (uint32)a1, direction, scale, coordinate, origin;
     uint32 scaled[3], endpoint[4];

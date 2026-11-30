@@ -184,6 +184,918 @@
       "matching_verification": "Exact156B retail and232B prototype C; exact12B prototype filename data",
       "propagate_to_neighboring_functions": false,
       "reconstruction_batch": "config/reconstruction_batch17.json"
+    },
+    {
+      "guest_name": "sub_80016020",
+      "original_function_name": null,
+      "retail_address": "0x80016020",
+      "source_path": "s/system.c",
+      "source_attribution": "direct_compiled_path_reference",
+      "evidence_kind": "bounded_original_assertion_filename_and_line_argument",
+      "retail_exe_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "enclosing_range": {
+        "entry": "0x80016020",
+        "end_exclusive": "0x80016094",
+        "size": 116,
+        "code_sha256": "e061f14bd3fdade00b2c989bc659cba8346ad7f55632f3e72d0ce2c7e0f20e44"
+      },
+      "assertions": [
+        {
+          "filename_address": "0x8001009c",
+          "filename_reference": "0x80016048",
+          "assert_callsite": "0x8001604c",
+          "assert_callee": "0x800ddc34",
+          "source_line": 1530,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "current_guest": {
+        "definitions": [
+          {
+            "path": "src/xport/s/system.c",
+            "previous_path": "src/xport/game_batch32.c",
+            "body_sha256": "2594865be3457502a9e0ba40e4ee9e2c579d3d406e8387ac3e7c79e5b36ab1d3",
+            "current_body_sha256": "2594865be3457502a9e0ba40e4ee9e2c579d3d406e8387ac3e7c79e5b36ab1d3"
+          }
+        ]
+      },
+      "implementation_verification": "Unverified existing upstream-authored C; body preserved unchanged by this source-layout cleanup.",
+      "matching_verification": "Not a matching claim; no new source reconstruction or progress credit.",
+      "count_toward_matching": false,
+      "original_name_status": "unknown"
+    },
+    {
+      "guest_name": "sub_80016094",
+      "original_function_name": null,
+      "retail_address": "0x80016094",
+      "source_path": "s/system.c",
+      "source_attribution": "direct_compiled_path_reference",
+      "evidence_kind": "bounded_original_assertion_filename_and_line_argument",
+      "retail_exe_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "enclosing_range": {
+        "entry": "0x80016094",
+        "end_exclusive": "0x800160f4",
+        "size": 96,
+        "code_sha256": "1540dcc25eee07406409f5226256ae27821f2462250e58073143991305c29fa1"
+      },
+      "assertions": [
+        {
+          "filename_address": "0x8001009c",
+          "filename_reference": "0x800160b0",
+          "assert_callsite": "0x800160b4",
+          "assert_callee": "0x800ddc34",
+          "source_line": 1547,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "current_guest": {
+        "definitions": [
+          {
+            "path": "src/xport/s/system.c",
+            "previous_path": "src/xport/game_batch34.c",
+            "body_sha256": "73575909e9ea32df7d14ad7ca279d1cea1b38a393aab8ec3e66ff40948ae44e7",
+            "current_body_sha256": "73575909e9ea32df7d14ad7ca279d1cea1b38a393aab8ec3e66ff40948ae44e7"
+          }
+        ]
+      },
+      "implementation_verification": "Unverified existing upstream-authored C; body preserved unchanged by this source-layout cleanup.",
+      "matching_verification": "Not a matching claim; no new source reconstruction or progress credit.",
+      "count_toward_matching": false,
+      "original_name_status": "unknown"
+    },
+    {
+      "guest_name": "sub_80016834",
+      "original_function_name": null,
+      "retail_address": "0x80016834",
+      "source_path": "s/system.c",
+      "source_attribution": "direct_compiled_path_reference",
+      "evidence_kind": "bounded_original_assertion_filename_and_line_argument",
+      "retail_exe_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "enclosing_range": {
+        "entry": "0x80016834",
+        "end_exclusive": "0x80016950",
+        "size": 284,
+        "code_sha256": "db34799dd1f40ba1711705ef0e25c6e3ac0aba73958b56e733919a9f6b350734"
+      },
+      "assertions": [
+        {
+          "filename_address": "0x8001009c",
+          "filename_reference": "0x80016908",
+          "assert_callsite": "0x8001690c",
+          "assert_callee": "0x800ddc34",
+          "source_line": 1967,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "current_guest": {
+        "definitions": [
+          {
+            "path": "src/xport/s/system.c",
+            "previous_path": "src/xport/game_batch45.c",
+            "body_sha256": "31926954d9de9b182a0153910e7a5b8703f753438e33f583c41c3501f700a483",
+            "current_body_sha256": "31926954d9de9b182a0153910e7a5b8703f753438e33f583c41c3501f700a483"
+          }
+        ]
+      },
+      "implementation_verification": "Unverified existing upstream-authored C; body preserved unchanged by this source-layout cleanup.",
+      "matching_verification": "Not a matching claim; no new source reconstruction or progress credit.",
+      "count_toward_matching": false,
+      "original_name_status": "unknown"
+    },
+    {
+      "guest_name": "sub_80016D34",
+      "original_function_name": null,
+      "retail_address": "0x80016d34",
+      "source_path": "s/game.c",
+      "source_attribution": "direct_compiled_path_reference",
+      "evidence_kind": "bounded_original_assertion_filename_and_line_argument",
+      "retail_exe_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "enclosing_range": {
+        "entry": "0x80016d34",
+        "end_exclusive": "0x80016da0",
+        "size": 108,
+        "code_sha256": "1957f38fe488840e7f8f37a6549311c3d397072a249d98f9999785303415d539"
+      },
+      "assertions": [
+        {
+          "filename_address": "0x800100fc",
+          "filename_reference": "0x80016d5c",
+          "assert_callsite": "0x80016d60",
+          "assert_callee": "0x800ddc34",
+          "source_line": 415,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "current_guest": {
+        "definitions": [
+          {
+            "path": "src/xport/s/game.c",
+            "previous_path": "src/xport/game_native_untranslated.c",
+            "body_sha256": "3dfd649ae295d7e0c574f5ea2704b86b77a5993418e089e2d69cffd41cda172c",
+            "current_body_sha256": "3dfd649ae295d7e0c574f5ea2704b86b77a5993418e089e2d69cffd41cda172c"
+          }
+        ]
+      },
+      "implementation_verification": "Unverified existing upstream-authored C; body preserved unchanged by this source-layout cleanup.",
+      "matching_verification": "Not a matching claim; no new source reconstruction or progress credit.",
+      "count_toward_matching": false,
+      "original_name_status": "unknown"
+    },
+    {
+      "guest_name": "sub_80022994",
+      "original_function_name": null,
+      "retail_address": "0x80022994",
+      "source_path": "s/path.c",
+      "source_attribution": "direct_compiled_path_reference",
+      "evidence_kind": "bounded_original_assertion_filename_and_line_argument",
+      "retail_exe_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "enclosing_range": {
+        "entry": "0x80022994",
+        "end_exclusive": "0x800229f0",
+        "size": 92,
+        "code_sha256": "98f3dc98a80380d189baaef1c92e7bc092b4c98a9a79c315cbf51bb064d09096"
+      },
+      "assertions": [
+        {
+          "filename_address": "0x8001026c",
+          "filename_reference": "0x800229c8",
+          "assert_callsite": "0x800229cc",
+          "assert_callee": "0x800ddc34",
+          "source_line": 307,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "current_guest": {
+        "definitions": [
+          {
+            "path": "src/xport/s/path.c",
+            "previous_path": "src/xport/game_batch146.c",
+            "body_sha256": "feff2b86b568dee1127b5435fc6f61b3d1de58216e11c96c8eb7ef3980ccc0cc",
+            "current_body_sha256": "feff2b86b568dee1127b5435fc6f61b3d1de58216e11c96c8eb7ef3980ccc0cc"
+          }
+        ]
+      },
+      "implementation_verification": "Unverified existing upstream-authored C; body preserved unchanged by this source-layout cleanup.",
+      "matching_verification": "Not a matching claim; no new source reconstruction or progress credit.",
+      "count_toward_matching": false,
+      "original_name_status": "unknown"
+    },
+    {
+      "guest_name": "sub_800229F0",
+      "original_function_name": null,
+      "retail_address": "0x800229f0",
+      "source_path": "s/path.c",
+      "source_attribution": "direct_compiled_path_reference",
+      "evidence_kind": "bounded_original_assertion_filename_and_line_argument",
+      "retail_exe_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "enclosing_range": {
+        "entry": "0x800229f0",
+        "end_exclusive": "0x80022aa8",
+        "size": 184,
+        "code_sha256": "8afcbbe7bd31d2dfcc5543ceacc9f48a4a653dcc237390524a4760baa3292d7d"
+      },
+      "assertions": [
+        {
+          "filename_address": "0x8001026c",
+          "filename_reference": "0x80022a34",
+          "assert_callsite": "0x80022a38",
+          "assert_callee": "0x800ddc34",
+          "source_line": 329,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "current_guest": {
+        "definitions": [
+          {
+            "path": "src/xport/s/path.c",
+            "previous_path": "src/xport/game_batch146.c",
+            "body_sha256": "51cb38d03a5a8417deb43bc372f73928d6be8d13b4bda4d43b6df6536a66268c",
+            "current_body_sha256": "51cb38d03a5a8417deb43bc372f73928d6be8d13b4bda4d43b6df6536a66268c"
+          }
+        ]
+      },
+      "implementation_verification": "Unverified existing upstream-authored C; body preserved unchanged by this source-layout cleanup.",
+      "matching_verification": "Not a matching claim; no new source reconstruction or progress credit.",
+      "count_toward_matching": false,
+      "original_name_status": "unknown"
+    },
+    {
+      "guest_name": "sub_800288BC",
+      "original_function_name": null,
+      "retail_address": "0x800288bc",
+      "source_path": "s/cas.c",
+      "source_attribution": "direct_compiled_path_reference",
+      "evidence_kind": "bounded_original_assertion_filename_and_line_argument",
+      "retail_exe_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "enclosing_range": {
+        "entry": "0x800288bc",
+        "end_exclusive": "0x80028a98",
+        "size": 476,
+        "code_sha256": "de56f851a8c8fa9691c9826231e5c842565496f3ce9c3147602545ae7747ba6e"
+      },
+      "assertions": [
+        {
+          "filename_address": "0x80115e44",
+          "filename_reference": "0x80028964",
+          "assert_callsite": "0x80028968",
+          "assert_callee": "0x800ddc34",
+          "source_line": 615,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        },
+        {
+          "filename_address": "0x80115e44",
+          "filename_reference": "0x8002898c",
+          "assert_callsite": "0x80028990",
+          "assert_callee": "0x800ddc34",
+          "source_line": 619,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        },
+        {
+          "filename_address": "0x80115e44",
+          "filename_reference": "0x800289b4",
+          "assert_callsite": "0x800289b8",
+          "assert_callee": "0x800ddc34",
+          "source_line": 622,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        },
+        {
+          "filename_address": "0x80115e44",
+          "filename_reference": "0x80028a64",
+          "assert_callsite": "0x80028a68",
+          "assert_callee": "0x800ddc34",
+          "source_line": 663,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "current_guest": {
+        "definitions": [
+          {
+            "path": "src/xport/s/cas.c",
+            "previous_path": "src/xport/game_batch25.c",
+            "body_sha256": "d9937412108ccbfeb69c87e19e052b615106a3f6d743005ae6d814fa9298be6f",
+            "current_body_sha256": "d9937412108ccbfeb69c87e19e052b615106a3f6d743005ae6d814fa9298be6f"
+          }
+        ]
+      },
+      "implementation_verification": "Unverified existing upstream-authored C; body preserved unchanged by this source-layout cleanup.",
+      "matching_verification": "Not a matching claim; no new source reconstruction or progress credit.",
+      "count_toward_matching": false,
+      "original_name_status": "unknown"
+    },
+    {
+      "guest_name": "sub_80032784",
+      "original_function_name": null,
+      "retail_address": "0x80032784",
+      "source_path": "s/target.c",
+      "source_attribution": "direct_compiled_path_reference",
+      "evidence_kind": "bounded_original_assertion_filename_and_line_argument",
+      "retail_exe_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "enclosing_range": {
+        "entry": "0x80032784",
+        "end_exclusive": "0x800329a4",
+        "size": 544,
+        "code_sha256": "c69dfd40c2d7f56756461bf119d6d46ab91cfdd758efae3ee70d606cce0a4c6d"
+      },
+      "assertions": [
+        {
+          "filename_address": "0x80011434",
+          "filename_reference": "0x800327cc",
+          "assert_callsite": "0x800327d0",
+          "assert_callee": "0x800ddc34",
+          "source_line": 1345,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "current_guest": {
+        "definitions": [
+          {
+            "path": "src/xport/s/target.c",
+            "previous_path": "src/xport/game_batch26.c",
+            "body_sha256": "087bd82557a6de8aa599892fccd29e864d3b7dc5b2b9a7d3ad22b2f9aea6772e",
+            "current_body_sha256": "087bd82557a6de8aa599892fccd29e864d3b7dc5b2b9a7d3ad22b2f9aea6772e"
+          }
+        ]
+      },
+      "implementation_verification": "Unverified existing upstream-authored C; body preserved unchanged by this source-layout cleanup.",
+      "matching_verification": "Not a matching claim; no new source reconstruction or progress credit.",
+      "count_toward_matching": false,
+      "original_name_status": "unknown"
+    },
+    {
+      "guest_name": "sub_8004BBB0",
+      "original_function_name": null,
+      "retail_address": "0x8004bbb0",
+      "source_path": "s/particle.c",
+      "source_attribution": "direct_compiled_path_reference",
+      "evidence_kind": "bounded_original_assertion_filename_and_line_argument",
+      "retail_exe_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "enclosing_range": {
+        "entry": "0x8004bbb0",
+        "end_exclusive": "0x8004be10",
+        "size": 608,
+        "code_sha256": "6ba781f66200b28a1672da603ddb7d82ba6ff6b7b61401fcd2c04fc31d20ff90"
+      },
+      "assertions": [
+        {
+          "filename_address": "0x80011f50",
+          "filename_reference": "0x8004bc2c",
+          "assert_callsite": "0x8004bc30",
+          "assert_callee": "0x800ddc34",
+          "source_line": 242,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        },
+        {
+          "filename_address": "0x80011f50",
+          "filename_reference": "0x8004bc58",
+          "assert_callsite": "0x8004bc5c",
+          "assert_callee": "0x800ddc34",
+          "source_line": 244,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "current_guest": {
+        "definitions": [
+          {
+            "path": "src/xport/s/particle.c",
+            "previous_path": "src/xport/game_batch33.c",
+            "body_sha256": "9fca03856e324137ae2a427bd75a353dff248dd019af655c97380082309ba04f",
+            "current_body_sha256": "aac5571ac4a488e5a8ff40791af9c7184ca7d1a1735d8bb569640a0532d08ba6"
+          }
+        ]
+      },
+      "implementation_verification": "Unverified existing upstream-authored C; body preserved unchanged by this source-layout cleanup.",
+      "matching_verification": "Not a matching claim; no new source reconstruction or progress credit.",
+      "count_toward_matching": false,
+      "original_name_status": "unknown"
+    },
+    {
+      "guest_name": "sub_8005EC90",
+      "original_function_name": null,
+      "retail_address": "0x8005ec90",
+      "source_path": "s/npc.c",
+      "source_attribution": "direct_compiled_path_reference",
+      "evidence_kind": "bounded_original_assertion_filename_and_line_argument",
+      "retail_exe_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "enclosing_range": {
+        "entry": "0x8005ec90",
+        "end_exclusive": "0x8005ee00",
+        "size": 368,
+        "code_sha256": "f3a5b47af832b2070ee8379678a8287e2768f5beb39dc9ad3db3c38cbd1591e3"
+      },
+      "assertions": [
+        {
+          "filename_address": "0x80116000",
+          "filename_reference": "0x8005ed84",
+          "assert_callsite": "0x8005ed88",
+          "assert_callee": "0x800ddc34",
+          "source_line": 4443,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        },
+        {
+          "filename_address": "0x80116000",
+          "filename_reference": "0x8005edb0",
+          "assert_callsite": "0x8005edb4",
+          "assert_callee": "0x800ddc34",
+          "source_line": 4445,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "current_guest": {
+        "definitions": [
+          {
+            "path": "src/xport/s/npc.c",
+            "previous_path": "src/xport/game_batch26.c",
+            "body_sha256": "566f1b333fca68e7a28d91dbed965797d71b245930af69fca646f73c55b0f60e",
+            "current_body_sha256": "566f1b333fca68e7a28d91dbed965797d71b245930af69fca646f73c55b0f60e"
+          }
+        ]
+      },
+      "implementation_verification": "Unverified existing upstream-authored C; body preserved unchanged by this source-layout cleanup.",
+      "matching_verification": "Not a matching claim; no new source reconstruction or progress credit.",
+      "count_toward_matching": false,
+      "original_name_status": "unknown"
+    },
+    {
+      "guest_name": "sub_8006B2D4",
+      "original_function_name": null,
+      "retail_address": "0x8006b2d4",
+      "source_path": "s/sound.c",
+      "source_attribution": "direct_compiled_path_reference",
+      "evidence_kind": "bounded_original_assertion_filename_and_line_argument",
+      "retail_exe_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "enclosing_range": {
+        "entry": "0x8006b2d4",
+        "end_exclusive": "0x8006b618",
+        "size": 836,
+        "code_sha256": "2881b61f55e0cf005c206add66b640afcb9e4374bb9b529393fdfb2e821f2cd0"
+      },
+      "assertions": [
+        {
+          "filename_address": "0x80012174",
+          "filename_reference": "0x8006b378",
+          "assert_callsite": "0x8006b37c",
+          "assert_callee": "0x800ddc34",
+          "source_line": 449,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "current_guest": {
+        "definitions": [
+          {
+            "path": "src/xport/s/sound.c",
+            "previous_path": "src/xport/game_batch19.c",
+            "body_sha256": "9f4d473cdb6c51917485e8b84660281fa5e4fdd6a99d70708bc79fe44d84c12d",
+            "current_body_sha256": "72783f1d5589ff8b594731649b8f4ce46a5f5baddcdcddbb609d8270fee01223"
+          }
+        ]
+      },
+      "implementation_verification": "Unverified existing upstream-authored C; body preserved unchanged by this source-layout cleanup.",
+      "matching_verification": "Not a matching claim; no new source reconstruction or progress credit.",
+      "count_toward_matching": false,
+      "original_name_status": "unknown"
+    },
+    {
+      "guest_name": "sub_80080494",
+      "original_function_name": null,
+      "retail_address": "0x80080494",
+      "source_path": "s/terrain.c",
+      "source_attribution": "direct_compiled_path_reference",
+      "evidence_kind": "bounded_original_assertion_filename_and_line_argument",
+      "retail_exe_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "enclosing_range": {
+        "entry": "0x80080494",
+        "end_exclusive": "0x80080580",
+        "size": 236,
+        "code_sha256": "8bdcb7e74266c2b024425ecff407347d6d6bf835dbdd665fcb1c6bb029ac8aa8"
+      },
+      "assertions": [
+        {
+          "filename_address": "0x80012350",
+          "filename_reference": "0x800804fc",
+          "assert_callsite": "0x80080500",
+          "assert_callee": "0x800ddc34",
+          "source_line": 345,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "current_guest": {
+        "definitions": [
+          {
+            "path": "src/xport/s/terrain.c",
+            "previous_path": "src/xport/game_batch45.c",
+            "body_sha256": "5241670febee48d6ba21eb92faa88d0ace01fe798f662f5b1ee717a2013da6ff",
+            "current_body_sha256": "5241670febee48d6ba21eb92faa88d0ace01fe798f662f5b1ee717a2013da6ff"
+          }
+        ]
+      },
+      "implementation_verification": "Unverified existing upstream-authored C; body preserved unchanged by this source-layout cleanup.",
+      "matching_verification": "Not a matching claim; no new source reconstruction or progress credit.",
+      "count_toward_matching": false,
+      "original_name_status": "unknown"
+    },
+    {
+      "guest_name": "sub_80080674",
+      "original_function_name": null,
+      "retail_address": "0x80080674",
+      "source_path": "s/terrain.c",
+      "source_attribution": "direct_compiled_path_reference",
+      "evidence_kind": "bounded_original_assertion_filename_and_line_argument",
+      "retail_exe_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "enclosing_range": {
+        "entry": "0x80080674",
+        "end_exclusive": "0x80080748",
+        "size": 212,
+        "code_sha256": "faf436eb972d8a07f40455e6d2533fe1b09d0d6514e4e3e538d26ac8bdb32d1a"
+      },
+      "assertions": [
+        {
+          "filename_address": "0x80012350",
+          "filename_reference": "0x800806d8",
+          "assert_callsite": "0x800806dc",
+          "assert_callee": "0x800ddc34",
+          "source_line": 387,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "current_guest": {
+        "definitions": [
+          {
+            "path": "src/xport/s/terrain.c",
+            "previous_path": "src/xport/game_batch48.c",
+            "body_sha256": "8ef9d22aa9eff1ea7100c0341f2c154f823508c1a215f9998976d7149fd7c0fd",
+            "current_body_sha256": "8ef9d22aa9eff1ea7100c0341f2c154f823508c1a215f9998976d7149fd7c0fd"
+          }
+        ]
+      },
+      "implementation_verification": "Unverified existing upstream-authored C; body preserved unchanged by this source-layout cleanup.",
+      "matching_verification": "Not a matching claim; no new source reconstruction or progress credit.",
+      "count_toward_matching": false,
+      "original_name_status": "unknown"
+    },
+    {
+      "guest_name": "sub_80081790",
+      "original_function_name": null,
+      "retail_address": "0x80081790",
+      "source_path": "s/terrain.c",
+      "source_attribution": "direct_compiled_path_reference",
+      "evidence_kind": "bounded_original_assertion_filename_and_line_argument",
+      "retail_exe_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "enclosing_range": {
+        "entry": "0x80081790",
+        "end_exclusive": "0x8008187c",
+        "size": 236,
+        "code_sha256": "698bc7ae25490cd88748ad311ba09848b9fa154ee103a4f40a6f71a07dc869df"
+      },
+      "assertions": [
+        {
+          "filename_address": "0x80012350",
+          "filename_reference": "0x80081860",
+          "assert_callsite": "0x80081864",
+          "assert_callee": "0x800ddc34",
+          "source_line": 919,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "current_guest": {
+        "definitions": [
+          {
+            "path": "src/xport/s/terrain.c",
+            "previous_path": "src/xport/game_batch29.c",
+            "body_sha256": "f0c16ebd02a129b079ef696e64bfea60f6e3119606c604aedc6f71e4fc47b54e",
+            "current_body_sha256": "f0c16ebd02a129b079ef696e64bfea60f6e3119606c604aedc6f71e4fc47b54e"
+          }
+        ]
+      },
+      "implementation_verification": "Unverified existing upstream-authored C; body preserved unchanged by this source-layout cleanup.",
+      "matching_verification": "Not a matching claim; no new source reconstruction or progress credit.",
+      "count_toward_matching": false,
+      "original_name_status": "unknown"
+    },
+    {
+      "guest_name": "sub_800823B0",
+      "original_function_name": null,
+      "retail_address": "0x800823b0",
+      "source_path": "s/stream.c",
+      "source_attribution": "direct_compiled_path_reference",
+      "evidence_kind": "bounded_original_assertion_filename_and_line_argument",
+      "retail_exe_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "enclosing_range": {
+        "entry": "0x800823b0",
+        "end_exclusive": "0x8008250c",
+        "size": 348,
+        "code_sha256": "7bcba88a767e8bda435df4a48a2523889b2983290d2b32e3801a4db099352d50"
+      },
+      "assertions": [
+        {
+          "filename_address": "0x8001236c",
+          "filename_reference": "0x80082498",
+          "assert_callsite": "0x8008249c",
+          "assert_callee": "0x800ddc34",
+          "source_line": 108,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "current_guest": {
+        "definitions": [
+          {
+            "path": "src/xport/s/stream.c",
+            "previous_path": "src/xport/game_batch28.c",
+            "body_sha256": "817ab9e95980ecc99455ffd45b33d45f254be59b7124d48cdeae34db5662a846",
+            "current_body_sha256": "817ab9e95980ecc99455ffd45b33d45f254be59b7124d48cdeae34db5662a846"
+          }
+        ]
+      },
+      "implementation_verification": "Unverified existing upstream-authored C; body preserved unchanged by this source-layout cleanup.",
+      "matching_verification": "Not a matching claim; no new source reconstruction or progress credit.",
+      "count_toward_matching": false,
+      "original_name_status": "unknown"
+    },
+    {
+      "guest_name": "sub_8008294C",
+      "original_function_name": null,
+      "retail_address": "0x8008294c",
+      "source_path": "s/stream.c",
+      "source_attribution": "direct_compiled_path_reference",
+      "evidence_kind": "bounded_original_assertion_filename_and_line_argument",
+      "retail_exe_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "enclosing_range": {
+        "entry": "0x8008294c",
+        "end_exclusive": "0x80082de0",
+        "size": 1172,
+        "code_sha256": "6e6241281126b55259096a0ef12fe753658b1c9f1517734dd996c960c682e422"
+      },
+      "assertions": [
+        {
+          "filename_address": "0x8001236c",
+          "filename_reference": "0x80082d4c",
+          "assert_callsite": "0x80082d50",
+          "assert_callee": "0x800ddc34",
+          "source_line": 489,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "current_guest": {
+        "definitions": [
+          {
+            "path": "src/xport/s/stream.c",
+            "previous_path": "src/xport/game_batch24.c",
+            "body_sha256": "bf43796ac446e2269cd725920686c9314c673f204c640a483f0da3641f994ead",
+            "current_body_sha256": "bf43796ac446e2269cd725920686c9314c673f204c640a483f0da3641f994ead"
+          }
+        ]
+      },
+      "implementation_verification": "Unverified existing upstream-authored C; body preserved unchanged by this source-layout cleanup.",
+      "matching_verification": "Not a matching claim; no new source reconstruction or progress credit.",
+      "count_toward_matching": false,
+      "original_name_status": "unknown"
+    },
+    {
+      "guest_name": "sub_80085EB0",
+      "original_function_name": null,
+      "retail_address": "0x80085eb0",
+      "source_path": "s/text.c",
+      "source_attribution": "direct_compiled_path_reference",
+      "evidence_kind": "bounded_original_assertion_filename_and_line_argument",
+      "retail_exe_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "enclosing_range": {
+        "entry": "0x80085eb0",
+        "end_exclusive": "0x80086018",
+        "size": 360,
+        "code_sha256": "8266605abbd2d57680462e83d6971061e8593492a8725fb8508363440ad9cd08"
+      },
+      "assertions": [
+        {
+          "filename_address": "0x800124ec",
+          "filename_reference": "0x80085f60",
+          "assert_callsite": "0x80085f64",
+          "assert_callee": "0x800ddc34",
+          "source_line": 2087,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "current_guest": {
+        "definitions": [
+          {
+            "path": "src/xport/s/text.c",
+            "previous_path": "src/xport/game_native_untranslated.c",
+            "body_sha256": "1f60316f593340a1e8208a01f4502c4b47a5ea9ad60aa15e713bff9d3f3fd216",
+            "current_body_sha256": "1f60316f593340a1e8208a01f4502c4b47a5ea9ad60aa15e713bff9d3f3fd216"
+          }
+        ]
+      },
+      "implementation_verification": "Unverified existing upstream-authored C; body preserved unchanged by this source-layout cleanup.",
+      "matching_verification": "Not a matching claim; no new source reconstruction or progress credit.",
+      "count_toward_matching": false,
+      "original_name_status": "unknown"
+    },
+    {
+      "guest_name": "sub_800CB118",
+      "original_function_name": null,
+      "retail_address": "0x800cb118",
+      "source_path": "s/egsdisp.c",
+      "source_attribution": "direct_compiled_path_reference",
+      "evidence_kind": "bounded_original_assertion_filename_and_line_argument",
+      "retail_exe_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "enclosing_range": {
+        "entry": "0x800cb118",
+        "end_exclusive": "0x800cb1fc",
+        "size": 228,
+        "code_sha256": "ae11464439975864f4bd71a81e4c081b0a5b9c16b39c06e9ae217a01990cd34e"
+      },
+      "assertions": [
+        {
+          "filename_address": "0x800138a4",
+          "filename_reference": "0x800cb15c",
+          "assert_callsite": "0x800cb160",
+          "assert_callee": "0x800ddc34",
+          "source_line": 2107,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        },
+        {
+          "filename_address": "0x800138a4",
+          "filename_reference": "0x800cb180",
+          "assert_callsite": "0x800cb184",
+          "assert_callee": "0x800ddc34",
+          "source_line": 2108,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "current_guest": {
+        "definitions": [
+          {
+            "path": "src/xport/s/egsdisp.c",
+            "previous_path": "src/xport/game_batch45.c",
+            "body_sha256": "04f23f2a3d35d4eb0db6443f888356de40a9d276ba22aa01453434babb01186a",
+            "current_body_sha256": "04f23f2a3d35d4eb0db6443f888356de40a9d276ba22aa01453434babb01186a"
+          }
+        ]
+      },
+      "implementation_verification": "Unverified existing upstream-authored C; body preserved unchanged by this source-layout cleanup.",
+      "matching_verification": "Not a matching claim; no new source reconstruction or progress credit.",
+      "count_toward_matching": false,
+      "original_name_status": "unknown"
+    },
+    {
+      "guest_name": "sub_800CBA34",
+      "original_function_name": null,
+      "retail_address": "0x800cba34",
+      "source_path": "s/egsdisp.c",
+      "source_attribution": "direct_compiled_path_reference",
+      "evidence_kind": "bounded_original_assertion_filename_and_line_argument",
+      "retail_exe_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "enclosing_range": {
+        "entry": "0x800cba34",
+        "end_exclusive": "0x800cbbd8",
+        "size": 420,
+        "code_sha256": "f19e8b6ef2bd4d7cc76163f742abce0979d11c0fe3372e2cbad6103178047cb8"
+      },
+      "assertions": [
+        {
+          "filename_address": "0x800138a4",
+          "filename_reference": "0x800cba84",
+          "assert_callsite": "0x800cba88",
+          "assert_callee": "0x800ddc34",
+          "source_line": 2485,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        },
+        {
+          "filename_address": "0x800138a4",
+          "filename_reference": "0x800cbba4",
+          "assert_callsite": "0x800cbba8",
+          "assert_callee": "0x800ddc34",
+          "source_line": 2518,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "current_guest": {
+        "definitions": [
+          {
+            "path": "src/xport/s/egsdisp.c",
+            "previous_path": "src/xport/game_batch26.c",
+            "body_sha256": "09eded79c6e8d95e70a3168a21852d5825b87e5e31c8769d1aee9dd675985628",
+            "current_body_sha256": "09eded79c6e8d95e70a3168a21852d5825b87e5e31c8769d1aee9dd675985628"
+          }
+        ]
+      },
+      "implementation_verification": "Unverified existing upstream-authored C; body preserved unchanged by this source-layout cleanup.",
+      "matching_verification": "Not a matching claim; no new source reconstruction or progress credit.",
+      "count_toward_matching": false,
+      "original_name_status": "unknown"
+    },
+    {
+      "guest_name": "sub_800DEC7C",
+      "original_function_name": null,
+      "retail_address": "0x800dec7c",
+      "source_path": "s/egsfile.c",
+      "source_attribution": "direct_compiled_path_reference",
+      "evidence_kind": "bounded_original_assertion_filename_and_line_argument",
+      "retail_exe_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "enclosing_range": {
+        "entry": "0x800dec7c",
+        "end_exclusive": "0x800ded2c",
+        "size": 176,
+        "code_sha256": "a56d6b76b6a413fb6f66bcc87e2e7737a921bc5a4dc55e7a64c2c47c3e087972"
+      },
+      "assertions": [
+        {
+          "filename_address": "0x800139d4",
+          "filename_reference": "0x800decd4",
+          "assert_callsite": "0x800decd8",
+          "assert_callee": "0x800ddc34",
+          "source_line": 132,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "current_guest": {
+        "definitions": [
+          {
+            "path": "src/xport/s/egsfile.c",
+            "previous_path": "src/xport/game_batch31.c",
+            "body_sha256": "7b33dd0dc68d13eff4fa9de0146b88e1ba3df100d25eba7e17eaefd6e09e2fd6",
+            "current_body_sha256": "20c2b14e28dde228c5aa920e897112a88ab7c86f669fa3863f2c622735e44b94"
+          }
+        ]
+      },
+      "implementation_verification": "Unverified existing upstream-authored C; body preserved unchanged by this source-layout cleanup.",
+      "matching_verification": "Not a matching claim; no new source reconstruction or progress credit.",
+      "count_toward_matching": false,
+      "original_name_status": "unknown"
+    },
+    {
+      "guest_name": "sub_800DF600",
+      "original_function_name": null,
+      "retail_address": "0x800df600",
+      "source_path": "s/egsfile.c",
+      "source_attribution": "direct_compiled_path_reference",
+      "evidence_kind": "bounded_original_assertion_filename_and_line_argument",
+      "retail_exe_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "enclosing_range": {
+        "entry": "0x800df600",
+        "end_exclusive": "0x800df6ec",
+        "size": 236,
+        "code_sha256": "925fa443255ab87d1182aa1a2a6d8c98bd639ad4c7d990acf349fbb84859d4cb"
+      },
+      "assertions": [
+        {
+          "filename_address": "0x800139d4",
+          "filename_reference": "0x800df644",
+          "assert_callsite": "0x800df648",
+          "assert_callee": "0x800ddc34",
+          "source_line": 540,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        },
+        {
+          "filename_address": "0x800139d4",
+          "filename_reference": "0x800df69c",
+          "assert_callsite": "0x800df6a0",
+          "assert_callee": "0x800ddc34",
+          "source_line": 555,
+          "filename_argument": "a2",
+          "filename_argument_flow_checked": true
+        }
+      ],
+      "current_guest": {
+        "definitions": [
+          {
+            "path": "src/xport/s/egsfile.c",
+            "previous_path": "src/xport/game_batch45.c",
+            "body_sha256": "420e649dd396ee841048ea28f937ea16f15761770192c22ba39db5010d49bb6b",
+            "current_body_sha256": "31f262eed4b556e374047f195e92819054279f8575c0377927d7d5d0cad4fe47"
+          }
+        ]
+      },
+      "implementation_verification": "Unverified existing upstream-authored C; body preserved unchanged by this source-layout cleanup.",
+      "matching_verification": "Not a matching claim; no new source reconstruction or progress credit.",
+      "count_toward_matching": false,
+      "original_name_status": "unknown"
     }
   ],
   "prototype_only_attributions": [
@@ -249,5 +1161,12 @@
     }
   ],
   "reviewed_source_commit": "10bd16a6e395a4a168cc5d88db981b83bb1ec772",
-  "scope": "Authored source provenance. Historical migration counts remain historical; direct path attribution is separate from independently checked code matching."
+  "scope": "Authored source provenance. Historical migration counts remain historical; direct path attribution is separate from independently checked code matching.",
+  "upstream_cleanup_review": {
+    "manifest": "config/source_layout_upstream_cleanup.json",
+    "new_direct_entries": 21,
+    "physical_moves_proposed": 21,
+    "confirmed_relative_path_catalog_lower_bound": 35,
+    "original_local_and_full_type_names_available": false
+  }
 }

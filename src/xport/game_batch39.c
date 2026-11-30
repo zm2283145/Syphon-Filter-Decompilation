@@ -696,7 +696,7 @@ sint32 sub_8006C440(void)
             if ((*SF_DRAFT_PTR(sint16, 0x80128DA4u)) != -1 && (*SF_DRAFT_PTR(sint16, 0x80128DA6u)) != -1)
                 sub_80015364((*SF_DRAFT_PTR(sint16, 0x80128DA4u)), 4u, 0xFFFF, (*SF_DRAFT_PTR(sint16, 0x80128DA6u)), 0, 0, 0, 0);
             sub_800C5ED4();
-            sub_80082EC0();
+            sf_UnpauseTerrainStream();
             result = -1;
             (*SF_DRAFT_PTR(sint16, 0x80128DA4u)) = -1;
             (*SF_DRAFT_PTR(sint16, 0x80128DA6u)) = -1;
@@ -994,7 +994,7 @@ void sub_80015E80(uint32 a1, sint32 a2)
     {
         case 0u:
             sub_8006C12C(0);
-            sub_80082EC0();
+            sf_UnpauseTerrainStream();
             break;
         case 1u:
         case 2u:
@@ -1027,7 +1027,7 @@ void sub_80015E80(uint32 a1, sint32 a2)
                     sub_800CA618();
                     sub_800DE4EC((*SF_DRAFT_PTR(uint32, 0x80115CD4u)));
                     sub_800CDB80();
-                    v5 = sub_800DE3FC();
+                    v5 = sf_EGSMemAvail();
                     sub_800CB000(v5);
                 }
             }

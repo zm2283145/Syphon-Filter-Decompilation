@@ -3,9 +3,9 @@
 #include "psx_spu.h"
 
 sint32 sub_800F67E4(sint32 sequence, sint16 track);
-uint32 sf_SsSndPause(sint32 sequence, sint16 track);
-uint32 sf_SsSndTempo(sint32 sequence, sint16 track);
-sint32 sf_SsSndReplay(sint32 sequence, sint16 track);
+uint32 sf__SsSndPause(sint32 sequence, sint16 track);
+uint32 sf__SsSndTempo(sint32 sequence, sint16 track);
+sint32 sf__SsSndReplay(sint32 sequence, sint16 track);
 
 static uint32 sf_audio_fresh_cold;
 
@@ -19,7 +19,7 @@ static void sf_audio_bind_transfer(void)
     }
 }
 
-void sf_SpuInit(sint32 mode)
+void sf__SpuInit(sint32 mode)
 {
     if (mode)
         SpuInitHot();
@@ -83,7 +83,7 @@ uint32 sf_SpuSetTransferStartAddr(uint32 address)
     return result;
 }
 
-uint32 sf_SsInit(void)
+uint32 sf__SsInit(void)
 {
     uint32 voice, i, block;
     SpuVoiceAttr attr;
@@ -321,7 +321,7 @@ void sub_800FACB4(sint32 voice_count)
     sint32 count = (sint8)voice_count;
     SpuVoiceAttr attr;
     static const uint8 zero_halfwords[] = {4, 6, 8, 12, 18, 20, 30, 32, 34, 36, 38, 42, 44, 46, 48, 50};
-    sf_spu_setInTransfer(0);
+    sf__spu_setInTransfer(0);
     w_u16(0x8012CA48u, 0u);
     sf_SpuInitMalloc(32, 0x801278A0u);
     for (i = 0; i < 192u; ++i)
@@ -511,7 +511,7 @@ void sub_800F7824(sint32 tick_mode)
 sint32 sub_800BEB64(sint32 enabled)
 {
     uint32 i;
-    sub_800F2B84();
+    sf_SsInit();
     w_u32(SF_DRAFT_GP + 1948u, (uint32)enabled);
     sf_SsSetTableSize(0x80132BE0u, 2, 16);
     for (i = 0; i < 8u; ++i)
@@ -525,7 +525,7 @@ sint32 sub_800BEB64(sint32 enabled)
     sf_SsSetMVol(127, 127);
     sf_SsSetSerialAttr(0, 0, 1);
     sf_SsSetSerialVol(0, 127, 127);
-    w_u16(SF_DRAFT_GP + 1936u, 0u);
+    w_u16(SF_ADDR_gReverbOn, 0u);
     sf_SsUtReverbOff();
     sf_SsUtSetReverbType(0);
     sf_SsUtSetReverbDepth(0, 0);
@@ -707,17 +707,17 @@ sint32 sf_SsSeqCalledTbyT(void)
                             if (r_u32(r_u32(slot) + offset) & 0x20u)
                                 sub_800F67E4(seq, index);
                             if (r_u32(r_u32(slot) + offset) & 0x40u)
-                                sf_SsSndTempo(seq, index);
+                                sf__SsSndTempo(seq, index);
                             if (r_u32(r_u32(slot) + offset) & 0x80u)
-                                sf_SsSndTempo(seq, index);
+                                sf__SsSndTempo(seq, index);
                         }
                         if (r_u32(r_u32(slot) + offset) & 2u)
-                            sf_SsSndPause(seq, index);
+                            sf__SsSndPause(seq, index);
                         if (r_u32(r_u32(slot) + offset) & 8u)
-                            sf_SsSndReplay(seq, index);
+                            sf__SsSndReplay(seq, index);
                         if (r_u32(r_u32(slot) + offset) & 4u)
                         {
-                            sf_SsSndStop(seq, index);
+                            sf__SsSndStop(seq, index);
                             w_u32(r_u32(slot) + offset, 0u);
                         }
                         ++track;
@@ -733,7 +733,7 @@ sint32 sf_SsSeqCalledTbyT(void)
 }
 
 /* FUNCTION_MARKER: 800F72B4 */
-sint32 sf_SsSndReplay(sint32 sequence, sint16 track)
+sint32 sf__SsSndReplay(sint32 sequence, sint16 track)
 {
     uint32 slot = SF_ADDR__ss_score + (uint32)((sint32)(sint16)sequence * 4);
     uint32 offset = (uint32)((sint32)track * 176);
@@ -756,7 +756,7 @@ static uint32 sf_audio_clear_tempo_flags(uint32 slot, uint32 offset)
 }
 
 /* FUNCTION_MARKER: 800F7BC4 */
-uint32 sf_SsSndTempo(sint32 sequence, sint16 track)
+uint32 sf__SsSndTempo(sint32 sequence, sint16 track)
 {
     uint32 slot = SF_ADDR__ss_score + (uint32)((sint32)(sint16)sequence * 4);
     uint32 offset = (uint32)((sint32)track * 176);
@@ -878,9 +878,9 @@ sint32 sub_800FE004(uint32 header, sint32 requested_bank, uint32 allocator, uint
     uint32 base;
     uint32 i;
     uint32 arguments[4];
-    if (sub_800FB08C() == 1u)
+    if (sf__spu_getInTransfer() == 1u)
         return -1;
-    sf_spu_setInTransfer(1);
+    sf__spu_setInTransfer(1);
     if (requested >= 16)
         goto no_bank;
     if (requested == -1)
@@ -957,11 +957,11 @@ sint32 sub_800FE004(uint32 header, sint32 requested_bank, uint32 allocator, uint
     return bank;
 bad_header:
     w_u8(0x80130FF8u + (uint32)bank, 0u);
-    sf_spu_setInTransfer(0);
+    sf__spu_setInTransfer(0);
     w_u16(0x8013C6A8u, (uint16)(r_u16(0x8013C6A8u) - 1u));
     return -1;
 no_bank:
-    sf_spu_setInTransfer(0);
+    sf__spu_setInTransfer(0);
     return -1;
 }
 
@@ -974,7 +974,7 @@ sint32 sub_800FDF94(uint32 header, sint16 bank, uint32 spu_base)
 /* FUNCTION_MARKER: 800C2C68 */
 sint32 sf_ReverbOff(void)
 {
-    w_u16(SF_DRAFT_GP + 0x790u, 0u);
-    w_u16(SF_DRAFT_GP + 0x798u, 0u);
+    w_u16(SF_ADDR_gReverbOn, 0u);
+    w_u16(SF_ADDR_gReverbWaiting, 0u);
     return sf_SsUtSetReverbDepth(0, 0);
 }

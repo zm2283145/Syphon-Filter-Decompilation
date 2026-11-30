@@ -1,3 +1,5 @@
+#include "sf/upstream_reuse_addresses.h"
+#include "sf/upstream_reuse_ram.h"
 #include "symbol_addresses.h"
 #include "game_draft.h"
 
@@ -113,12 +115,12 @@ sint32 sf_StreamLock(void)
     int v1;
     bool v2; // dc
     int result;
-    if (*SF_DRAFT_PTR(_BYTE, (SF_DRAFT_GP + 1080)))
+    if (*SF_DRAFT_PTR(_BYTE, (SF_ADDR_gTerrainStreamPause)))
         return 0;
     if ((*SF_DRAFT_PTR(uint32, SF_ADDR_gSystemState)))
-        v1 = *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3796));
+        v1 = *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gStreamReqListPause));
     else
-        v1 = *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3488));
+        v1 = *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gStreamReqListRun));
     v2 = v1 != 0;
     result = 0;
     if (!v2)
@@ -183,7 +185,7 @@ BOOL sub_8003566C(sint32 a1)
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
     sint32 result;
     result = 0;
-    if (*SF_DRAFT_PTR(__int16, (a1 + 2)) == (*SF_DRAFT_PTR(uint32, 0x801169D4u)))
+    if (*SF_DRAFT_PTR(__int16, (a1 + 2)) == (*SF_DRAFT_PTR(uint32, SF_ADDR_gCASJoystickGobjID)))
     {
         result = 0;
         if (*SF_DRAFT_PTR(_BYTE, (*(_DWORD *))(a1 + 16) + 8) == 1)
@@ -350,7 +352,7 @@ uint32 sf_SpuWrite(uint32 a1, uint32 a2, uint32 a3)
     v3 = a2;
     if (a2 > 0x7EFF0)
         v3 = 520176;
-    sf_spu_Fw(a1_view, v3, a3);
+    sf__spu_Fw(a1_view, v3, a3);
     result = v3;
     if (!(*SF_DRAFT_PTR(uint32, SF_ADDR__spu_transferCallback)))
         (*SF_DRAFT_PTR(uint32, SF_ADDR__spu_inTransfer)) = 0;
@@ -491,7 +493,7 @@ BOOL sub_8003559C(sint32 a1)
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
     sint32 result;
     result = 0;
-    if (*SF_DRAFT_PTR(__int16, (a1 + 2)) == (*SF_DRAFT_PTR(uint32, 0x801169D4u)))
+    if (*SF_DRAFT_PTR(__int16, (a1 + 2)) == (*SF_DRAFT_PTR(uint32, SF_ADDR_gCASJoystickGobjID)))
         return (*SF_DRAFT_PTR(uint32, 0x8010BB40u)) != 5 && (unsigned int)((*SF_DRAFT_PTR(uint32, 0x8010BCA0u)) - 2) < 2;
     return result;
 }
@@ -650,26 +652,7 @@ BOOL sf_EGSDisplayHMDInActiveSector(sint32 a1)
     return result;
 }
 
-sint32 sf_EGSDisplaySetFogColor(uint32 a1, uint32 a2)
-{
-    FUNCTION_MARKER(0x800CB580u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    _BYTE *a1_view = SF_DRAFT_PTR(_BYTE, a1);
-    char *a2_view = SF_DRAFT_PTR(char, a2);
-    char v2;
-    char v3;
-    char v4;
-    v2 = *a2_view;
-    a1_view[16] = *a2_view;
-    a1_view[236] = v2;
-    v3 = a2_view[1];
-    a1_view[17] = v3;
-    a1_view[237] = v3;
-    v4 = a2_view[2];
-    a1_view[18] = v4;
-    a1_view[238] = v4;
-    return 0;
-}
+/* Verified canonical sf_EGSDisplaySetFogColor is retained in game_batch35.c. */
 
 sint32 sub_8006C824(void)
 {
@@ -720,7 +703,7 @@ sint32 sub_8002F568(void)
     *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2528)) = 0;
     *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2536)) = 0;
     *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2540)) = 0;
-    *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 536)) = 0;
+    *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gSniperMode)) = 0;
     *SF_DRAFT_PTR(_BYTE, (SF_DRAFT_GP + 3261)) = 1;
     return result;
 }
@@ -730,11 +713,11 @@ sint32 sf_FileCloseFog(void)
     FUNCTION_MARKER(0x800DEC48u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
     int result;
-    result = *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2484));
+    result = *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gFogHeader));
     if (result)
     {
         result = sf_EGSFileClose(sf_draft_guest_address((*SF_DRAFT_PTR(uint32, 0x80116618u))));
-        *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2484)) = 0;
+        *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gFogHeader)) = 0;
     }
     return result;
 }
@@ -758,21 +741,7 @@ sint32 sub_8008B410(uint32 a1)
     return sub_8008A41C(sf_draft_guest_address(a1_view));
 }
 
-sint32 sf_EGSDisplayBuildLineG(uint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 a5, sint32 a6, sint32 a7, sint32 a8, sint32 a9)
-{
-    FUNCTION_MARKER(0x800C811Cu, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    _DWORD *a1_view = SF_DRAFT_PTR(_DWORD, a1);
-    int result;
-    a1_view[2] = 0x4000000;
-    result = 1342177280;
-    a1_view[1] = 0;
-    a1_view[3] = a2 | 0x50000000;
-    a1_view[4] = a3;
-    a1_view[6] = a4;
-    a1_view[5] = a9;
-    return result;
-}
+/* Verified canonical sf_EGSDisplayBuildLineG is retained in game_batch35.c. */
 
 /* Verified HMD wrapper moved to recovered/level_resources.c. */
 
@@ -780,19 +749,10 @@ sint32 sf_SsSepStop(sint16 a1, sint16 a2)
 {
     FUNCTION_MARKER(0x800F74BCu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    return sf_SsSndStop(a1, a2);
+    return sf__SsSndStop(a1, a2);
 }
 
-BOOL sf_JoystickGobjIsInFullRetreat(sint32 a1)
-{
-    FUNCTION_MARKER(0x80035638u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    sint32 result;
-    result = 0;
-    if (*SF_DRAFT_PTR(__int16, (a1 + 2)) == (*SF_DRAFT_PTR(uint32, 0x801169D4u)))
-        return (unsigned int)(*SF_DRAFT_PTR(uint32, 0x8010BC98u)) >= 2;
-    return result;
-}
+/* Verified canonical sf_JoystickGobjIsInFullRetreat is retained in game_batch35.c. */
 
 void sf_EGSFastInitFaceList(void)
 {
@@ -954,7 +914,7 @@ uint32 sub_80016AFC()
     return sf_draft_guest_address(result);
 }
 
-sint32 sub_800CB570(sint32 a1)
+sint32 sf_EGSDisplayFogOn(sint32 a1)
 {
     FUNCTION_MARKER(0x800CB570u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -1038,7 +998,7 @@ void sub_800DE4EC(sint32 a1)
 {
     FUNCTION_MARKER(0x800DE4ECu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2436)) = a1;
+    *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gStaticChunkCurrent)) = a1;
 }
 
 sint32 sub_800C5D28(void)

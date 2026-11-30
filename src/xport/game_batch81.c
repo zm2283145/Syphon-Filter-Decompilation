@@ -6,7 +6,7 @@ void sub_80149154(void)
     FUNCTION_MARKER(0x80149154u, "TITLE.OVL");
     if (r_u32(0x8014A8F0u) == 0u)
     {
-        sub_80082EC0();
+        sf_UnpauseTerrainStream();
         sub_80016568(0x8014A4F8u);
         w_u32(0x8014A80Cu, r_u32(SF_ADDR_gSystemTick) + 40u);
     }

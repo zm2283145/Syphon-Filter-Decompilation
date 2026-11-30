@@ -7,7 +7,7 @@
   "source_entry_count": 1457,
   "prototype_candidate_only_count": 501,
   "reconstructed_only_count": 0,
-  "unidentified_boundary_count": 11,
+  "unidentified_boundary_count": 12,
   "entries": [
     {
       "address": "0x8001457C",
@@ -237,7 +237,7 @@
     },
     {
       "address": "0x80016AE0",
-      "name": "sub_80016AE0",
+      "name": "GameSysIsTime",
       "evidence": [
         "source_definition"
       ]
@@ -2559,7 +2559,7 @@
     },
     {
       "address": "0x8003550C",
-      "name": "sub_8003550C",
+      "name": "JoystickDirInputDeactivate",
       "evidence": [
         "source_definition"
       ]
@@ -2876,7 +2876,7 @@
     },
     {
       "address": "0x8003A7FC",
-      "name": "LOSPointAlongDirection",
+      "name": "_LOSPointAlongDirection",
       "evidence": [
         "prototype_relocation_edge_corroborated_candidate",
         "source_definition"
@@ -2884,7 +2884,7 @@
     },
     {
       "address": "0x8003A8BC",
-      "name": "LOSPointAlongAngleDirectionYXZ",
+      "name": "_LOSPointAlongAngleDirectionYXZ",
       "evidence": [
         "prototype_relocation_edge_corroborated_candidate",
         "source_definition"
@@ -4398,7 +4398,7 @@
     },
     {
       "address": "0x80055530",
-      "name": "sub_80055530",
+      "name": "getShift",
       "evidence": [
         "source_definition"
       ]
@@ -6540,7 +6540,7 @@
     },
     {
       "address": "0x80082EC0",
-      "name": "sub_80082EC0",
+      "name": "UnpauseTerrainStream",
       "evidence": [
         "source_definition"
       ]
@@ -8888,7 +8888,7 @@
     },
     {
       "address": "0x800CB570",
-      "name": "sub_800CB570",
+      "name": "EGSDisplayFogOn",
       "evidence": [
         "source_definition"
       ]
@@ -8899,6 +8899,13 @@
       "evidence": [
         "prototype_exact_unique",
         "source_definition"
+      ]
+    },
+    {
+      "address": "0x800CB5B8",
+      "name": "unidentified_code_800CB5B8",
+      "evidence": [
+        "unidentified_code_after_reconstructed_function"
       ]
     },
     {
@@ -9237,7 +9244,7 @@
     },
     {
       "address": "0x800CD624",
-      "name": "sub_800CD624",
+      "name": "EGSDisplayPointSourceParams",
       "evidence": [
         "source_definition"
       ]
@@ -10815,7 +10822,7 @@
     },
     {
       "address": "0x800DE3FC",
-      "name": "sub_800DE3FC",
+      "name": "EGSMemAvail",
       "evidence": [
         "source_definition"
       ]
@@ -11651,8 +11658,9 @@
     },
     {
       "address": "0x800E3F54",
-      "name": "sub_800E3F54",
+      "name": "VSync",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_edge_corroborated_candidate"
       ]
     },
@@ -11665,22 +11673,25 @@
     },
     {
       "address": "0x800E4174",
-      "name": "sub_800E4174",
+      "name": "ChangeClearRCnt",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_short_span_multi_caller_candidate"
       ]
     },
     {
       "address": "0x800E4184",
-      "name": "sub_800E4184",
+      "name": "ResetCallback",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
     {
       "address": "0x800E41B4",
-      "name": "sub_800E41B4",
+      "name": "InterruptCallback",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
@@ -11694,8 +11705,9 @@
     },
     {
       "address": "0x800E4214",
-      "name": "sub_800E4214",
+      "name": "VSyncCallback",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
@@ -11816,15 +11828,17 @@
     },
     {
       "address": "0x800E4F68",
-      "name": "sub_800E4F68",
+      "name": "SetDispMask",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
     {
       "address": "0x800E5000",
-      "name": "sub_800E5000",
+      "name": "DrawSync",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
@@ -11845,8 +11859,9 @@
     },
     {
       "address": "0x800E52AC",
-      "name": "sub_800E52AC",
+      "name": "LoadImage",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
@@ -11887,15 +11902,17 @@
     },
     {
       "address": "0x800E55F4",
-      "name": "sub_800E55F4",
+      "name": "DrawOTag",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
     {
       "address": "0x800E5664",
-      "name": "sub_800E5664",
+      "name": "PutDrawEnv",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
@@ -11915,8 +11932,9 @@
     },
     {
       "address": "0x800E5D28",
-      "name": "sub_800E5D28",
+      "name": "GetDispEnv",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
@@ -11965,8 +11983,9 @@
     },
     {
       "address": "0x800E5ED4",
-      "name": "sub_800E5ED4",
+      "name": "SetDrawMode",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
@@ -12014,8 +12033,9 @@
     },
     {
       "address": "0x800E7CA4",
-      "name": "sub_800E7CA4",
+      "name": "BreakDraw",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
@@ -12035,22 +12055,25 @@
     },
     {
       "address": "0x800E7F14",
-      "name": "sub_800E7F14",
+      "name": "GetTPage",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_exact_unique"
       ]
     },
     {
       "address": "0x800E7F54",
-      "name": "sub_800E7F54",
+      "name": "AddPrim",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_exact_unique"
       ]
     },
     {
       "address": "0x800E7F94",
-      "name": "sub_800E7F94",
+      "name": "SetDrawTPage",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_exact_unique"
       ]
     },
@@ -12063,8 +12086,9 @@
     },
     {
       "address": "0x800E8024",
-      "name": "sub_800E8024",
+      "name": "GsSortGLine",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
@@ -12077,22 +12101,25 @@
     },
     {
       "address": "0x800E81D4",
-      "name": "sub_800E81D4",
+      "name": "GsSortBoxFill",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
     {
       "address": "0x800E82B4",
-      "name": "sub_800E82B4",
+      "name": "GsSortSprite",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_edge_corroborated_candidate"
       ]
     },
     {
       "address": "0x800E87B4",
-      "name": "sub_800E87B4",
+      "name": "GsSortFastSprite",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
@@ -12120,8 +12147,9 @@
     },
     {
       "address": "0x800E90D4",
-      "name": "sub_800E90D4",
+      "name": "GsInitCoordinate2",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
@@ -12162,8 +12190,9 @@
     },
     {
       "address": "0x800E92F0",
-      "name": "sub_800E92F0",
+      "name": "GsMulCoord2",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_edge_corroborated_candidate"
       ]
     },
@@ -12205,15 +12234,17 @@
     },
     {
       "address": "0x800E95B4",
-      "name": "sub_800E95B4",
+      "name": "GsSetProjection",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_short_span_multi_caller_candidate"
       ]
     },
     {
       "address": "0x800E95D4",
-      "name": "sub_800E95D4",
+      "name": "GsSetFlatLight",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
@@ -12243,15 +12274,17 @@
     },
     {
       "address": "0x800E9C44",
-      "name": "sub_800E9C44",
+      "name": "GsClearOt",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
     {
       "address": "0x800E9CA4",
-      "name": "sub_800E9CA4",
+      "name": "GsSortOt",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_exact_unique"
       ]
     },
@@ -12264,8 +12297,9 @@
     },
     {
       "address": "0x800E9DB4",
-      "name": "sub_800E9DB4",
+      "name": "GsGetTimInfo",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
@@ -12286,22 +12320,25 @@
     },
     {
       "address": "0x800EA0E4",
-      "name": "sub_800EA0E4",
+      "name": "GsGetLw",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
     {
       "address": "0x800EA3A4",
-      "name": "sub_800EA3A4",
+      "name": "rsin",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
     {
       "address": "0x800EA514",
-      "name": "sub_800EA514",
+      "name": "MatrixNormal_0",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_edge_corroborated_candidate"
       ]
     },
@@ -12349,15 +12386,17 @@
     },
     {
       "address": "0x800EACE4",
-      "name": "sub_800EACE4",
+      "name": "MulMatrix0",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_exact_unique"
       ]
     },
     {
       "address": "0x800EADF4",
-      "name": "sub_800EADF4",
+      "name": "ApplyMatrixLV",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_exact_unique"
       ]
     },
@@ -12385,8 +12424,9 @@
     },
     {
       "address": "0x800EB0D4",
-      "name": "sub_800EB0D4",
+      "name": "CompMatrixLV",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_exact_unique"
       ]
     },
@@ -12428,8 +12468,9 @@
     },
     {
       "address": "0x800EB714",
-      "name": "sub_800EB714",
+      "name": "SetRotMatrix",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_exact_unique"
       ]
     },
@@ -12449,8 +12490,9 @@
     },
     {
       "address": "0x800EB7A4",
-      "name": "sub_800EB7A4",
+      "name": "SetTransMatrix",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_exact_unique"
       ]
     },
@@ -12463,21 +12505,21 @@
     },
     {
       "address": "0x800EB8BC",
-      "name": "sub_800EB8BC",
+      "name": "SetDQA",
       "evidence": [
         "source_definition"
       ]
     },
     {
       "address": "0x800EB8C8",
-      "name": "sub_800EB8C8",
+      "name": "SetDQB",
       "evidence": [
         "source_definition"
       ]
     },
     {
       "address": "0x800EB8D4",
-      "name": "sub_800EB8D4",
+      "name": "ReadGeomScreen",
       "evidence": [
         "source_definition"
       ]
@@ -12500,7 +12542,7 @@
     },
     {
       "address": "0x800EB924",
-      "name": "sub_800EB924",
+      "name": "SetGeomScreen",
       "evidence": [
         "source_definition"
       ]
@@ -12563,15 +12605,17 @@
     },
     {
       "address": "0x800EBA78",
-      "name": "sub_800EBA78",
+      "name": "OuterProduct12",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_exact_unique"
       ]
     },
     {
       "address": "0x800EBAD0",
-      "name": "sub_800EBAD0",
+      "name": "OuterProduct0",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_exact_unique"
       ]
     },
@@ -12584,8 +12628,9 @@
     },
     {
       "address": "0x800EBBC4",
-      "name": "sub_800EBBC4",
+      "name": "TransposeMatrix",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_exact_unique"
       ]
     },
@@ -12641,36 +12686,41 @@
     },
     {
       "address": "0x800EC884",
-      "name": "sub_800EC884",
+      "name": "strcmp",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_short_span_multi_caller_candidate"
       ]
     },
     {
       "address": "0x800EC894",
-      "name": "sub_800EC894",
+      "name": "strcpy",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_short_span_multi_caller_candidate"
       ]
     },
     {
       "address": "0x800EC8D4",
-      "name": "sub_800EC8D4",
+      "name": "memcpy",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_short_span_multi_caller_candidate"
       ]
     },
     {
       "address": "0x800EC8F4",
-      "name": "sub_800EC8F4",
+      "name": "rand",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_short_span_multi_caller_candidate"
       ]
     },
     {
       "address": "0x800EC914",
-      "name": "sub_800EC914",
+      "name": "printf",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_short_span_multi_caller_candidate"
       ]
     },
@@ -12742,8 +12792,9 @@
     },
     {
       "address": "0x800ED578",
-      "name": "sub_800ED578",
+      "name": "CdReady",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_short_span_multi_caller_candidate"
       ]
     },
@@ -12757,29 +12808,33 @@
     },
     {
       "address": "0x800ED5AC",
-      "name": "sub_800ED5AC",
+      "name": "CdReadyCallback",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_short_span_multi_caller_candidate"
       ]
     },
     {
       "address": "0x800ED5C0",
-      "name": "sub_800ED5C0",
+      "name": "CdControl",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
     {
       "address": "0x800ED6FC",
-      "name": "sub_800ED6FC",
+      "name": "CdControlF",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
     {
       "address": "0x800ED830",
-      "name": "sub_800ED830",
+      "name": "CdControlB",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
@@ -12807,8 +12862,9 @@
     },
     {
       "address": "0x800ED9DC",
-      "name": "sub_800ED9DC",
+      "name": "CdDataCallback",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_short_span_multi_caller_candidate"
       ]
     },
@@ -12821,8 +12877,9 @@
     },
     {
       "address": "0x800EDA20",
-      "name": "sub_800EDA20",
+      "name": "CdIntToPos",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_exact_unique"
       ]
     },
@@ -12898,8 +12955,9 @@
     },
     {
       "address": "0x800EF034",
-      "name": "sub_800EF034",
+      "name": "CD_getsector",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
@@ -12940,15 +12998,17 @@
     },
     {
       "address": "0x800F0384",
-      "name": "sub_800F0384",
+      "name": "CdRead",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_edge_corroborated_candidate"
       ]
     },
     {
       "address": "0x800F0520",
-      "name": "sub_800F0520",
+      "name": "CdReadSync",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_edge_corroborated_candidate"
       ]
     },
@@ -13038,8 +13098,9 @@
     },
     {
       "address": "0x800F1624",
-      "name": "sub_800F1624",
+      "name": "SpuClearReverbWorkArea",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_edge_corroborated_candidate"
       ]
     },
@@ -13073,7 +13134,7 @@
     },
     {
       "address": "0x800F1FF8",
-      "name": "spu_Fw",
+      "name": "_spu_Fw",
       "evidence": [
         "prototype_relocation_edge_corroborated_candidate",
         "source_definition"
@@ -13095,7 +13156,7 @@
     },
     {
       "address": "0x800F2124",
-      "name": "spu_FsetRXXa",
+      "name": "_spu_FsetRXXa",
       "evidence": [
         "prototype_relocation_unique_candidate",
         "source_definition"
@@ -13124,8 +13185,9 @@
     },
     {
       "address": "0x800F2314",
-      "name": "sub_800F2314",
+      "name": "_SpuInit",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_edge_corroborated_candidate"
       ]
     },
@@ -13138,14 +13200,14 @@
     },
     {
       "address": "0x800F2474",
-      "name": "sub_800F2474",
+      "name": "OpenEvent",
       "evidence": [
         "source_definition"
       ]
     },
     {
       "address": "0x800F2484",
-      "name": "sub_800F2484",
+      "name": "EnableEvent",
       "evidence": [
         "source_definition"
       ]
@@ -13180,15 +13242,17 @@
     },
     {
       "address": "0x800F28C4",
-      "name": "sub_800F28C4",
+      "name": "SsSeqSetCrescendo",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
     {
       "address": "0x800F2940",
-      "name": "sub_800F2940",
+      "name": "SsSepSetCrescendo",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
@@ -13201,14 +13265,15 @@
     },
     {
       "address": "0x800F2A94",
-      "name": "sub_800F2A94",
+      "name": "_SsInit",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
     {
       "address": "0x800F2B84",
-      "name": "sub_800F2B84",
+      "name": "SsInit",
       "evidence": [
         "prototype_relocation_edge_corroborated_candidate",
         "source_definition"
@@ -13216,7 +13281,7 @@
     },
     {
       "address": "0x800F2BC4",
-      "name": "sub_800F2BC4",
+      "name": "SpuInit",
       "evidence": [
         "prototype_short_span_callee_corroborated_candidate",
         "source_definition"
@@ -13429,8 +13494,9 @@
     },
     {
       "address": "0x800F5204",
-      "name": "sub_800F5204",
+      "name": "SsSeqOpen",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
@@ -13458,8 +13524,9 @@
     },
     {
       "address": "0x800F5914",
-      "name": "sub_800F5914",
+      "name": "SsSeqPlay",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
@@ -13517,15 +13584,17 @@
     },
     {
       "address": "0x800F5C64",
-      "name": "sub_800F5C64",
+      "name": "SsSetSerialAttr",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
     {
       "address": "0x800F60A4",
-      "name": "sub_800F60A4",
+      "name": "SsSetMVol",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_edge_corroborated_candidate"
       ]
     },
@@ -13552,8 +13621,9 @@
     },
     {
       "address": "0x800F6404",
-      "name": "sub_800F6404",
+      "name": "SetRCnt",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
@@ -13566,22 +13636,25 @@
     },
     {
       "address": "0x800F653C",
-      "name": "sub_800F653C",
+      "name": "ResetRCnt",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
     {
       "address": "0x800F6574",
-      "name": "sub_800F6574",
+      "name": "SsSeqCalledTbyT",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_edge_corroborated_candidate"
       ]
     },
     {
       "address": "0x800F69F4",
-      "name": "sub_800F69F4",
+      "name": "_SsSndPause",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
@@ -13615,14 +13688,15 @@
     },
     {
       "address": "0x800F72B4",
-      "name": "sub_800F72B4",
+      "name": "_SsSndReplay",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
     {
       "address": "0x800F7314",
-      "name": "SsSndStop",
+      "name": "_SsSndStop",
       "evidence": [
         "prototype_relocation_unique_candidate",
         "source_definition"
@@ -13630,8 +13704,9 @@
     },
     {
       "address": "0x800F7494",
-      "name": "sub_800F7494",
+      "name": "SsSeqStop",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_short_span_callee_corroborated_candidate"
       ]
     },
@@ -13645,29 +13720,33 @@
     },
     {
       "address": "0x800F74F4",
-      "name": "sub_800F74F4",
+      "name": "SsSetSerialVol",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
     {
       "address": "0x800F7604",
-      "name": "sub_800F7604",
+      "name": "SsSetTableSize",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
     {
       "address": "0x800F7974",
-      "name": "sub_800F7974",
+      "name": "SsVoKeyOff",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
     {
       "address": "0x800F79B4",
-      "name": "sub_800F79B4",
+      "name": "SsVoKeyOn",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
@@ -13687,15 +13766,17 @@
     },
     {
       "address": "0x800F7BC4",
-      "name": "sub_800F7BC4",
+      "name": "_SsSndTempo",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
     {
       "address": "0x800F903C",
-      "name": "sub_800F903C",
+      "name": "SsUtKeyOffV",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
@@ -13715,22 +13796,25 @@
     },
     {
       "address": "0x800F9AA4",
-      "name": "sub_800F9AA4",
+      "name": "SsUtSetReverbDepth",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
     {
       "address": "0x800F9B34",
-      "name": "sub_800F9B34",
+      "name": "SsUtSetReverbType",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
     {
       "address": "0x800F9BE4",
-      "name": "sub_800F9BE4",
+      "name": "SpuSetReverb",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
@@ -13822,14 +13906,15 @@
     },
     {
       "address": "0x800FB004",
-      "name": "sub_800FB004",
+      "name": "SpuInitMalloc",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
     {
       "address": "0x800FB064",
-      "name": "spu_setInTransfer",
+      "name": "_spu_setInTransfer",
       "evidence": [
         "prototype_relocation_unique_candidate",
         "source_definition"
@@ -13837,7 +13922,7 @@
     },
     {
       "address": "0x800FB08C",
-      "name": "sub_800FB08C",
+      "name": "_spu_getInTransfer",
       "evidence": [
         "source_definition"
       ]
@@ -13956,8 +14041,9 @@
     },
     {
       "address": "0x800FDC14",
-      "name": "sub_800FDC14",
+      "name": "SpuFree",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
@@ -13992,15 +14078,17 @@
     },
     {
       "address": "0x800FE504",
-      "name": "sub_800FE504",
+      "name": "SpuSetTransferStartAddr",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
     {
       "address": "0x800FE564",
-      "name": "sub_800FE564",
+      "name": "SpuSetTransferMode",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
@@ -14029,14 +14117,15 @@
     },
     {
       "address": "0x800FE7E4",
-      "name": "sub_800FE7E4",
+      "name": "SpuIsTransferCompleted",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
     {
       "address": "0x800FE894",
-      "name": "sub_800FE894",
+      "name": "TestEvent",
       "evidence": [
         "source_definition"
       ]
@@ -14078,8 +14167,9 @@
     },
     {
       "address": "0x800FEFE4",
-      "name": "sub_800FEFE4",
+      "name": "__floatsidf",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
@@ -14099,8 +14189,9 @@
     },
     {
       "address": "0x800FF284",
-      "name": "sub_800FF284",
+      "name": "__gtdf2",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
@@ -14120,15 +14211,17 @@
     },
     {
       "address": "0x800FF410",
-      "name": "sub_800FF410",
+      "name": "DsDataCallback",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_short_span_callee_corroborated_candidate"
       ]
     },
     {
       "address": "0x800FF454",
-      "name": "sub_800FF454",
+      "name": "PadStartCom",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_short_span_callee_corroborated_candidate"
       ]
     },
@@ -14148,8 +14241,9 @@
     },
     {
       "address": "0x800FF4E0",
-      "name": "sub_800FF4E0",
+      "name": "PadGetState",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
@@ -14170,8 +14264,9 @@
     },
     {
       "address": "0x800FF814",
-      "name": "sub_800FF814",
+      "name": "PadSetActAlign",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
@@ -14184,8 +14279,9 @@
     },
     {
       "address": "0x800FF894",
-      "name": "sub_800FF894",
+      "name": "PadSetAct",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_unique_candidate"
       ]
     },
@@ -14205,7 +14301,7 @@
     },
     {
       "address": "0x800FFC10",
-      "name": "padStartCom",
+      "name": "_padStartCom",
       "evidence": [
         "prototype_relocation_edge_corroborated_candidate",
         "source_definition"
@@ -14220,8 +14316,9 @@
     },
     {
       "address": "0x8010011C",
-      "name": "sub_8010011C",
+      "name": "_padSioRW",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_edge_corroborated_candidate"
       ]
     },
@@ -14248,15 +14345,17 @@
     },
     {
       "address": "0x801005E4",
-      "name": "sub_801005E4",
+      "name": "SysEnqIntRP",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_short_span_multi_caller_candidate"
       ]
     },
     {
       "address": "0x801005F4",
-      "name": "sub_801005F4",
+      "name": "SysDeqIntRP",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_short_span_multi_caller_candidate"
       ]
     },
@@ -14318,8 +14417,9 @@
     },
     {
       "address": "0x80101554",
-      "name": "sub_80101554",
+      "name": "PadInitDirect",
       "evidence": [
+        "defined_function_name_from_manifest",
         "prototype_relocation_edge_corroborated_candidate"
       ]
     },

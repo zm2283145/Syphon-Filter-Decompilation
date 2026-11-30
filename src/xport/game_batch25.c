@@ -32,90 +32,7 @@ uint32 sub_800C6AC0();
 uint32 sf_EGSDisplayPointSourceOn(uint32 slot);
 uint32 sub_800CD68C();
 
-sint32 sub_800288BC(sint32 a1, sint32 a2, sint32 a3, sint32 a4)
-{
-    FUNCTION_MARKER(0x800288BCu, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-
-    int v4;
-    int v7;
-    int v8;
-    uint32 v9;
-    uint32 v10;
-    int v11;
-    int v12;
-    int v13;
-    int v14;
-    int v15;
-    int v16;
-    int result;
-
-    v4 = a2;
-    v7 = 0;
-    v8 = *SF_DRAFT_PTR(_DWORD, (76u * (uint32)a1 + r_u32(SF_ADDR_gameObjectsInfo) + 52u));
-    do
-    {
-        v9 = 0;
-        v10 = r_u32((uint32)a2 + 24u);
-        while (1)
-        {
-            v11 = r_s16(v10);
-            v10 += 24u;
-            if (v11 < 0)
-                break;
-            ++v9;
-        }
-        *SF_DRAFT_PTR(_WORD, (a2 + 42)) = v9;
-        ++v7;
-        a2 = (sint32)((uint32)a2 + 44u);
-    } while (v7 < 108);
-    v12 = sf_EGSMemMalloc(24);
-    if (!v12)
-        sf_EGSDebugAssert(1, 0, 0x80115E44u, 615);
-    v13 = sf_EGSMemMalloc(172);
-    if (!v13)
-        sf_EGSDebugAssert(1, 0, 0x80115E44u, 619);
-    v14 = sf_EGSMemMalloc((uint32)a4 * 4u);
-    *SF_DRAFT_PTR(_DWORD, (v13 + 4)) = v14;
-    if (!v14)
-        sf_EGSDebugAssert(1, 0, 0x80115E44u, 622);
-    v15 = 0;
-    v16 = v13;
-    *SF_DRAFT_PTR(_BYTE, v13) = 0;
-    *SF_DRAFT_PTR(_BYTE, (v13 + 1)) = a4;
-    *SF_DRAFT_PTR(_DWORD, (v13 + 8)) = -1;
-    *SF_DRAFT_PTR(_WORD, (v13 + 108)) = 0;
-    do
-    {
-        *SF_DRAFT_PTR(_DWORD, (v16 + 12)) = 255;
-        *SF_DRAFT_PTR(_DWORD, (v16 + 24)) = 0;
-        ++v15;
-        v16 += 4;
-    } while (v15 < 3);
-    *SF_DRAFT_PTR(_BYTE, (v12 + 8)) = 1;
-    *SF_DRAFT_PTR(_BYTE, (v12 + 9)) = 1;
-    *SF_DRAFT_PTR(_DWORD, (v12 + 12)) = v13;
-    *SF_DRAFT_PTR(_DWORD, (v12 + 16)) = v4;
-    *SF_DRAFT_PTR(_DWORD, (v12 + 20)) = a3;
-    *SF_DRAFT_PTR(_DWORD, (v8 + 16)) = v12;
-    *SF_DRAFT_PTR(_DWORD, v12) = 0;
-    *SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, (v8 + 16)) + 4)) = 0;
-    result = 20;
-    if (!(*SF_DRAFT_PTR(uint32, 0x8010B5D4u)))
-    {
-        (*SF_DRAFT_PTR(uint8, 0x8010B5D0u)) = 0;
-        (*SF_DRAFT_PTR(uint8, 0x8010B5D1u)) = 20;
-        result = sf_EGSMemMalloc(172);
-        (*SF_DRAFT_PTR(uint32, 0x8010B5D4u)) = result;
-        if (!result)
-        {
-            sf_EGSDebugAssert(1, 0, 0x80115E44u, 663);
-            /* TODO Resolve incidental return if the fatal handler returns */
-            abort();
-        }
-    }
-    return result;
-}
+/* sub_800288BC moved unchanged to s/cas.c; direct compiled assertion path. */
 
 uint32 sub_8003129C(sint32 a1)
 {
@@ -470,7 +387,7 @@ sint32 sub_80055D90(void)
             w_u8(0x801166CCu, 1);
         }
         parameter = 2u * (uint32)(sint32)r_s16(0x80116708u) + 100u;
-        sub_800CD624((sint32)0x8011CE08u, (sint16)parameter, (sint32)packed);
+        sf_EGSDisplayPointSourceParams((sint32)0x8011CE08u, (sint16)parameter, (sint32)packed);
         return sf_EGSFrameSetPosition(r_u32(0x8011CE34u), 0, 0x8011CE38u);
     }
     result = r_u8(0x801166C8u);
@@ -480,7 +397,7 @@ sint32 sub_80055D90(void)
         uint32 packed = ((amplitude >> 1) << 8) + amplitude;
         uint32 parameter = 2u * (uint32)(sint32)r_s16(0x80116708u) + 100u;
         w_u8(0x801166C8u, result - 1u);
-        sub_800CD624((sint32)0x8011CE08u, (sint16)parameter, (sint32)packed);
+        sf_EGSDisplayPointSourceParams((sint32)0x8011CE08u, (sint16)parameter, (sint32)packed);
         result = r_u8(0x801166C8u);
         if (result)
             return (sint32)result;

@@ -179,7 +179,7 @@ sint32 sub_800232E0(uint32 a1, sint32 a2)
     return result;
 }
 
-sint32 sf_padStartCom(void)
+sint32 sf__padStartCom(void)
 {
     FUNCTION_MARKER(0x800FFC10u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -340,24 +340,7 @@ sint32 sub_80029CC4(uint32 a1)
     return result;
 }
 
-sint32 sub_800DEC7C(sint32 a1)
-{
-    FUNCTION_MARKER(0x800DEC7Cu, "SCUS_942.40");
-    uint32 header[512], transferred, handle, sector;
-    sf_FileCloseFog();
-    if (sf_EGSFileOpen(a1, 0x80116618u) != 0)
-        return 0;
-    handle = r_u32(SF_DRAFT_GP + 2480u);
-    sf_EGSFileRead((sint32)handle, sf_draft_guest_address(header), 2048u, sf_draft_guest_address(&transferred));
-    if (transferred != 2048u)
-        sf_EGSDebugAssert(1, 0, 0x800139D4u, 132);
-    sf_EGSMiscMemcpy(0x80135BE8u, sf_draft_guest_address(header), 100);
-    handle = r_u32(SF_DRAFT_GP + 2480u);
-    w_u32(SF_DRAFT_GP + 2484u, 0x80135BE8u);
-    sector = (uint32)sub_800EDB24((sint32)handle);
-    w_u32(r_u32(SF_DRAFT_GP + 2484u) + 8u, sector);
-    return 1;
-}
+/* sub_800DEC7C moved unchanged to s/egsfile.c; direct compiled assertion path. */
 
 sint32 sf_EGSGeometry_AngleToVectorYX(sint32 a1, uint32 a2)
 {
@@ -672,7 +655,7 @@ uint32 sub_800CCB40()
     *SF_DRAFT_PTR(_WORD, (SF_DRAFT_GP + 2020)) = 0;
     *SF_DRAFT_PTR(_WORD, (SF_DRAFT_GP + 3290)) = 0;
     *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2148)) = 0;
-    *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2068)) = 0;
+    *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gTextureAnimationList)) = 0;
     *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2044)) = 0;
     *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2048)) = 0;
     *SF_DRAFT_PTR(_BYTE, (SF_DRAFT_GP + 2052)) = 1;
@@ -1060,7 +1043,7 @@ sint32 sf_InitMasters(void)
     result = sf_EGSMemMalloc(4 * v3);
     v6 = *SF_DRAFT_PTR(__int16, (SF_DRAFT_GP + 2400));
     *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3140)) = result;
-    *SF_DRAFT_PTR(_WORD, (SF_DRAFT_GP + 2402)) = 0;
+    *SF_DRAFT_PTR(_WORD, (SF_ADDR_masterAnimCount)) = 0;
     v7 = 0;
     if (v6 > 0)
     {
@@ -1084,7 +1067,7 @@ sint32 sub_80045A84(sint32 a1)
     int *v3;
     int v4;
 
-    for (i = (uint8)SF_DRAFT_PTR(uint8, 0x8010C6C4u)[a1]; i != *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 848)); i = (uint8)SF_DRAFT_PTR(uint8, 0x8010C6C4u)[i])
+    for (i = (uint8)SF_DRAFT_PTR(uint8, 0x8010C6C4u)[a1]; i != *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gCurrentWeapon)); i = (uint8)SF_DRAFT_PTR(uint8, 0x8010C6C4u)[i])
     {
         v3 = &(*SF_DRAFT_PTR(uint32, SF_ADDR_gWeaponsAvailable));
         v4 = i;
@@ -1348,7 +1331,7 @@ sint32 sf_InterfaceViralRadarInit(void)
     int result;
 
     sf_EGSDisplayBuildPoly4F(0x80135DF8u, 0, 67109888, 67109888, 67109888, 67109888);
-    v1 = *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3376));
+    v1 = *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gInterfaceWindow));
     (*SF_DRAFT_PTR(uint32, 0x80135DF8u)) = 0;
     (*SF_DRAFT_PTR(uint32, 0x80135DFCu)) = 2;
     sf_EGSDisplayAddPoly(v1, sf_draft_guest_address(&(*SF_DRAFT_PTR(uint32, 0x80135DF8u))));
@@ -1449,13 +1432,13 @@ sint32 sf_LevelGetPathInfo(sint32 a1, uint32 a2, uint32 a3)
 {
     FUNCTION_MARKER(0x80017140u, "SCUS_942.40");
     uint32 offset, base, value;
-    if (a1 >= (sint32)r_u32(SF_DRAFT_GP + 3572u) || a1 < 0)
+    if (a1 >= (sint32)r_u32(SF_ADDR_gLevelGameObjCount) || a1 < 0)
         return 0;
     offset = 76u * (uint32)a1;
-    base = r_u32(SF_DRAFT_GP + 100u);
+    base = r_u32(SF_ADDR_gameObjectsInfo);
     value = r_u32(base + offset + 44u);
     sf_17140_write_output(a3, value);
-    base = r_u32(SF_DRAFT_GP + 100u);
+    base = r_u32(SF_ADDR_gameObjectsInfo);
     value = r_u32(base + offset + 40u);
     sf_17140_write_output(a2, value);
     return 1;

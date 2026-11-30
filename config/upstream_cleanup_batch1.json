@@ -1,0 +1,1874 @@
+{
+  "schema_version": 1,
+  "scope": "Existing upstream naming and source attribution first; no function reconstruction or matching credit from this cleanup.",
+  "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+  "base_commit": "179a45a02017f904ae8ce159f1c681fe4226aa0a",
+  "function_identifiers": {
+    "manifest": "config/symbol_updates_batch4.json",
+    "changed_entries": 17,
+    "corrected_existing_spellings": 15,
+    "newly_named_existing_public_wrappers": 2,
+    "historical_distinct_address_mappings": 549,
+    "current_distinct_address_mappings": 551,
+    "original_local_variable_names_recovered": false
+  },
+  "gp_address_naming": {
+    "gp": "0x80115C68",
+    "replacements": 173,
+    "functions": 67,
+    "files_before_moves": 26,
+    "aliases": [
+      {
+        "macro": "SF_ADDR_dTicks",
+        "address": "0x80116488",
+        "provenance": "existing_cross_build_reference_candidate_alias",
+        "identity_status": "existing_alias_evidence_only_no_new_original_global_proof",
+        "identity_research": [
+          {
+            "name": "dTicks",
+            "prototype_address": "0x8010FDE0",
+            "retail_address": "0x80116488",
+            "status": "multi_function_reference_candidate",
+            "independent_span_votes": "2",
+            "competing_targets": "1",
+            "evidence_spans": "0x800C3330;0x800C8320"
+          }
+        ]
+      },
+      {
+        "macro": "SF_ADDR_gCamera",
+        "address": "0x80115D84",
+        "provenance": "existing_cross_build_reference_candidate_alias",
+        "identity_status": "existing_alias_evidence_only_no_new_original_global_proof",
+        "identity_research": [
+          {
+            "name": "gCamera",
+            "prototype_address": "0x8010F710",
+            "retail_address": "0x80115D84",
+            "status": "multi_function_reference_candidate",
+            "independent_span_votes": "7",
+            "competing_targets": "1",
+            "evidence_spans": "0x800170AC;0x8001FDB0;0x8001FE30;0x80023C14;0x8002C468;0x800309AC;0x80081664"
+          }
+        ]
+      },
+      {
+        "macro": "SF_ADDR_gCurrentStreamReq",
+        "address": "0x8011609C",
+        "provenance": "existing_cross_build_reference_candidate_alias",
+        "identity_status": "existing_alias_evidence_only_no_new_original_global_proof",
+        "identity_research": [
+          {
+            "name": "gCurrentStreamReq",
+            "prototype_address": "0x8010FA0C",
+            "retail_address": "0x8011609C",
+            "status": "multi_function_reference_candidate",
+            "independent_span_votes": "2",
+            "competing_targets": "1",
+            "evidence_spans": "0x8008214C;0x80082658"
+          }
+        ]
+      },
+      {
+        "macro": "SF_ADDR_gCurrentWeapon",
+        "address": "0x80115FB8",
+        "provenance": "existing_cross_build_reference_candidate_alias",
+        "identity_status": "existing_alias_evidence_only_no_new_original_global_proof",
+        "identity_research": [
+          {
+            "name": "gCurrentWeapon",
+            "prototype_address": "0x8010F920",
+            "retail_address": "0x80115FB8",
+            "status": "multi_function_reference_candidate",
+            "independent_span_votes": "5",
+            "competing_targets": "1",
+            "evidence_spans": "0x8004633C;0x80047438;0x8004CEC4;0x8004CF28;0x80068C44"
+          }
+        ]
+      },
+      {
+        "macro": "SF_ADDR_gFogHeader",
+        "address": "0x8011661C",
+        "provenance": "existing_cross_build_reference_candidate_alias",
+        "identity_status": "existing_alias_evidence_only_no_new_original_global_proof",
+        "identity_research": [
+          {
+            "name": "gFogHeader",
+            "prototype_address": "0x8010FF5C",
+            "retail_address": "0x8011661C",
+            "status": "multi_function_reference_candidate",
+            "independent_span_votes": "2",
+            "competing_targets": "1",
+            "evidence_spans": "0x800D87C0;0x800D88B8"
+          }
+        ]
+      },
+      {
+        "macro": "SF_ADDR_gInterfaceCurrentMode",
+        "address": "0x80116984",
+        "provenance": "existing_cross_build_reference_candidate_alias",
+        "identity_status": "existing_alias_evidence_only_no_new_original_global_proof",
+        "identity_research": [
+          {
+            "name": "gInterfaceCurrentMode",
+            "prototype_address": "0x801102C8",
+            "retail_address": "0x80116984",
+            "status": "multi_function_reference_candidate",
+            "independent_span_votes": "3",
+            "competing_targets": "1",
+            "evidence_spans": "0x80016C60;0x80022C6C;0x8003B90C"
+          }
+        ]
+      },
+      {
+        "macro": "SF_ADDR_gInterfaceWindow",
+        "address": "0x80116998",
+        "provenance": "existing_cross_build_reference_candidate_alias",
+        "identity_status": "existing_alias_evidence_only_no_new_original_global_proof",
+        "identity_research": [
+          {
+            "name": "gInterfaceWindow",
+            "prototype_address": "0x801102DC",
+            "retail_address": "0x80116998",
+            "status": "multi_function_reference_candidate",
+            "independent_span_votes": "7",
+            "competing_targets": "1",
+            "evidence_spans": "0x8003B848;0x8003CD8C;0x8003CF64;0x8003D3BC;0x80040048;0x800400D8;0x80041218"
+          }
+        ]
+      },
+      {
+        "macro": "SF_ADDR_gIsStreamingFlag",
+        "address": "0x80116604",
+        "provenance": "existing_cross_build_reference_candidate_alias",
+        "identity_status": "existing_alias_evidence_only_no_new_original_global_proof",
+        "identity_research": [
+          {
+            "name": "gIsStreamingFlag",
+            "prototype_address": "0x8010FF44",
+            "retail_address": "0x80116604",
+            "status": "multi_function_reference_candidate",
+            "independent_span_votes": "5",
+            "competing_targets": "1",
+            "evidence_spans": "0x800D8B80;0x800D8E24;0x800D8FB8;0x800D903C;0x800D9378"
+          }
+        ]
+      },
+      {
+        "macro": "SF_ADDR_gLevelGameObjCount",
+        "address": "0x80116A5C",
+        "provenance": "existing_cross_build_reference_candidate_alias",
+        "identity_status": "existing_alias_evidence_only_no_new_original_global_proof",
+        "identity_research": [
+          {
+            "name": "gLevelGameObjCount",
+            "prototype_address": "0x80110388",
+            "retail_address": "0x80116A5C",
+            "status": "multi_function_reference_candidate",
+            "independent_span_votes": "12",
+            "competing_targets": "1",
+            "evidence_spans": "0x80016D1C;0x80016DA8;0x80016E10;0x8002B55C;0x8002B7A4;0x8002BEFC;0x8002C2B4;0x8002C468;0x8002C82C;0x8002C92C;0x800309F0;0x80069328"
+          }
+        ]
+      },
+      {
+        "macro": "SF_ADDR_gNumTerrainDataBlocks",
+        "address": "0x80116950",
+        "provenance": "existing_cross_build_reference_candidate_alias",
+        "identity_status": "existing_alias_evidence_only_no_new_original_global_proof",
+        "identity_research": [
+          {
+            "name": "gNumTerrainDataBlocks",
+            "prototype_address": "0x801102A0",
+            "retail_address": "0x80116950",
+            "status": "multi_function_reference_candidate",
+            "independent_span_votes": "2",
+            "competing_targets": "1",
+            "evidence_spans": "0x8007FD00;0x8008155C"
+          }
+        ]
+      },
+      {
+        "macro": "SF_ADDR_gPlayingMIDIUnderscore",
+        "address": "0x801163C4",
+        "provenance": "existing_cross_build_reference_candidate_alias",
+        "identity_status": "existing_alias_evidence_only_no_new_original_global_proof",
+        "identity_research": [
+          {
+            "name": "gPlayingMIDIUnderscore",
+            "prototype_address": "0x8010FD28",
+            "retail_address": "0x801163C4",
+            "status": "multi_function_reference_candidate",
+            "independent_span_votes": "4",
+            "competing_targets": "1",
+            "evidence_spans": "0x800BBF40;0x800BC338;0x800BC410;0x800BC574"
+          }
+        ]
+      },
+      {
+        "macro": "SF_ADDR_gRevDepth",
+        "address": "0x801163F6",
+        "provenance": "existing_cross_build_reference_candidate_alias",
+        "identity_status": "existing_alias_evidence_only_no_new_original_global_proof",
+        "identity_research": [
+          {
+            "name": "gRevDepth",
+            "prototype_address": "0x8010FD5A",
+            "retail_address": "0x801163F6",
+            "status": "multi_function_reference_candidate",
+            "independent_span_votes": "3",
+            "competing_targets": "1",
+            "evidence_spans": "0x800BB384;0x800BE150;0x800BE1AC"
+          }
+        ]
+      },
+      {
+        "macro": "SF_ADDR_gReverbOn",
+        "address": "0x801163F8",
+        "provenance": "existing_cross_build_reference_candidate_alias",
+        "identity_status": "existing_alias_evidence_only_no_new_original_global_proof",
+        "identity_research": [
+          {
+            "name": "gReverbOn",
+            "prototype_address": "0x8010FD5C",
+            "retail_address": "0x801163F8",
+            "status": "multi_function_reference_candidate",
+            "independent_span_votes": "3",
+            "competing_targets": "1",
+            "evidence_spans": "0x800BB384;0x800BE150;0x800BE180"
+          }
+        ]
+      },
+      {
+        "macro": "SF_ADDR_gReverbWaiting",
+        "address": "0x80116400",
+        "provenance": "existing_cross_build_reference_candidate_alias",
+        "identity_status": "existing_alias_evidence_only_no_new_original_global_proof",
+        "identity_research": [
+          {
+            "name": "gReverbWaiting",
+            "prototype_address": "0x8010FD64",
+            "retail_address": "0x80116400",
+            "status": "multi_function_reference_candidate",
+            "independent_span_votes": "3",
+            "competing_targets": "1",
+            "evidence_spans": "0x800BE150;0x800BE180;0x800BE1AC"
+          }
+        ]
+      },
+      {
+        "macro": "SF_ADDR_gSniperMode",
+        "address": "0x80115E80",
+        "provenance": "existing_cross_build_reference_candidate_alias",
+        "identity_status": "existing_alias_evidence_only_no_new_original_global_proof",
+        "identity_research": [
+          {
+            "name": "gSniperMode",
+            "prototype_address": "0x8010F7F8",
+            "retail_address": "0x80115E80",
+            "status": "multi_function_reference_candidate",
+            "independent_span_votes": "6",
+            "competing_targets": "1",
+            "evidence_spans": "0x8003088C;0x800309AC;0x800311F4;0x8004CEC4;0x8004CF28;0x80081664"
+          }
+        ]
+      },
+      {
+        "macro": "SF_ADDR_gStaticChunk",
+        "address": "0x801165E8",
+        "provenance": "existing_cross_build_reference_candidate_alias",
+        "identity_status": "existing_alias_evidence_only_no_new_original_global_proof",
+        "identity_research": [
+          {
+            "name": "gStaticChunk",
+            "prototype_address": "0x8010FF28",
+            "retail_address": "0x801165E8",
+            "status": "multi_function_reference_candidate",
+            "independent_span_votes": "3",
+            "competing_targets": "1",
+            "evidence_spans": "0x800D7FA8;0x800D7FD4;0x800D8034"
+          }
+        ]
+      },
+      {
+        "macro": "SF_ADDR_gStaticChunkCurrent",
+        "address": "0x801165EC",
+        "provenance": "existing_cross_build_reference_candidate_alias",
+        "identity_status": "existing_alias_evidence_only_no_new_original_global_proof",
+        "identity_research": [
+          {
+            "name": "gStaticChunkCurrent",
+            "prototype_address": "0x8010FF2C",
+            "retail_address": "0x801165EC",
+            "status": "multi_function_reference_candidate",
+            "independent_span_votes": "3",
+            "competing_targets": "1",
+            "evidence_spans": "0x800D7FA8;0x800D8034;0x800D80C4"
+          }
+        ]
+      },
+      {
+        "macro": "SF_ADDR_gStreamReqListPause",
+        "address": "0x80116B3C",
+        "provenance": "existing_cross_build_reference_candidate_alias",
+        "identity_status": "existing_alias_evidence_only_no_new_original_global_proof",
+        "identity_research": [
+          {
+            "name": "gStreamReqListPause",
+            "prototype_address": "0x80110448",
+            "retail_address": "0x80116B3C",
+            "status": "multi_function_reference_candidate",
+            "independent_span_votes": "3",
+            "competing_targets": "1",
+            "evidence_spans": "0x80081F2C;0x8008214C;0x80082658"
+          }
+        ]
+      },
+      {
+        "macro": "SF_ADDR_gStreamReqListRun",
+        "address": "0x80116A08",
+        "provenance": "existing_cross_build_reference_candidate_alias",
+        "identity_status": "existing_alias_evidence_only_no_new_original_global_proof",
+        "identity_research": [
+          {
+            "name": "gStreamReqListRun",
+            "prototype_address": "0x80110338",
+            "retail_address": "0x80116A08",
+            "status": "multi_function_reference_candidate",
+            "independent_span_votes": "3",
+            "competing_targets": "1",
+            "evidence_spans": "0x80081F2C;0x8008214C;0x80082658"
+          }
+        ]
+      },
+      {
+        "macro": "SF_ADDR_gSystemState",
+        "address": "0x80115C78",
+        "provenance": "existing_cross_build_reference_candidate_alias",
+        "identity_status": "existing_alias_evidence_only_no_new_original_global_proof",
+        "identity_research": [
+          {
+            "name": "gSystemState",
+            "prototype_address": "0x8010F610",
+            "retail_address": "0x80115C78",
+            "status": "multi_function_reference_candidate",
+            "independent_span_votes": "3",
+            "competing_targets": "1",
+            "evidence_spans": "0x80081F2C;0x8008214C;0x80082658"
+          }
+        ]
+      },
+      {
+        "macro": "SF_ADDR_gTerrSector",
+        "address": "0x80116994",
+        "provenance": "existing_cross_build_reference_candidate_alias",
+        "identity_status": "existing_alias_evidence_only_no_new_original_global_proof",
+        "identity_research": [
+          {
+            "name": "gTerrSector",
+            "prototype_address": "0x801102D8",
+            "retail_address": "0x80116994",
+            "status": "multi_function_reference_candidate",
+            "independent_span_votes": "4",
+            "competing_targets": "1",
+            "evidence_spans": "0x8002C2B4;0x8007FD00;0x800812D8;0x8008155C"
+          }
+        ]
+      },
+      {
+        "macro": "SF_ADDR_gTerrainCache",
+        "address": "0x80116A8C",
+        "provenance": "existing_cross_build_reference_candidate_alias",
+        "identity_status": "existing_alias_evidence_only_no_new_original_global_proof",
+        "identity_research": [
+          {
+            "name": "gTerrainCache",
+            "prototype_address": "0x801103B4",
+            "retail_address": "0x80116A8C",
+            "status": "multi_function_reference_candidate",
+            "independent_span_votes": "2",
+            "competing_targets": "1",
+            "evidence_spans": "0x8007FD00;0x8008155C"
+          }
+        ]
+      },
+      {
+        "macro": "SF_ADDR_gTerrainStreamPause",
+        "address": "0x801160A0",
+        "provenance": "existing_cross_build_reference_candidate_alias",
+        "identity_status": "existing_alias_evidence_only_no_new_original_global_proof",
+        "identity_research": [
+          {
+            "name": "gTerrainStreamPause",
+            "prototype_address": "0x8010FA10",
+            "retail_address": "0x801160A0",
+            "status": "multi_function_reference_candidate",
+            "independent_span_votes": "2",
+            "competing_targets": "1",
+            "evidence_spans": "0x80081F2C;0x8008214C"
+          }
+        ]
+      },
+      {
+        "macro": "SF_ADDR_gTextureAnimationList",
+        "address": "0x8011647C",
+        "provenance": "existing_cross_build_reference_candidate_alias",
+        "identity_status": "existing_alias_evidence_only_no_new_original_global_proof",
+        "identity_research": [
+          {
+            "name": "gTextureAnimationList",
+            "prototype_address": "0x8010FDD4",
+            "retail_address": "0x8011647C",
+            "status": "multi_function_reference_candidate",
+            "independent_span_votes": "4",
+            "competing_targets": "1",
+            "evidence_spans": "0x800C3330;0x800C6F60;0x800C7014;0x800C705C"
+          }
+        ]
+      },
+      {
+        "macro": "SF_ADDR_gUnderscoreID",
+        "address": "0x801163CC",
+        "provenance": "existing_cross_build_reference_candidate_alias",
+        "identity_status": "existing_alias_evidence_only_no_new_original_global_proof",
+        "identity_research": [
+          {
+            "name": "gUnderscoreID",
+            "prototype_address": "0x8010FD30",
+            "retail_address": "0x801163CC",
+            "status": "multi_function_reference_candidate",
+            "independent_span_votes": "3",
+            "competing_targets": "1",
+            "evidence_spans": "0x800BBF40;0x800BC338;0x800BC410"
+          }
+        ]
+      },
+      {
+        "macro": "SF_ADDR_gameObjectsInfo",
+        "address": "0x80115CCC",
+        "provenance": "existing_cross_build_reference_candidate_alias",
+        "identity_status": "existing_alias_evidence_only_no_new_original_global_proof",
+        "identity_research": [
+          {
+            "name": "gameObjectsInfo",
+            "prototype_address": "0x8010F660",
+            "retail_address": "0x80115CCC",
+            "status": "multi_function_reference_candidate",
+            "independent_span_votes": "50",
+            "competing_targets": "1",
+            "evidence_spans": "0x80016D1C;0x80016DA8;0x80016E10;0x80016F84;0x80026898;0x80026A0C;0x80026B1C;0x80027738;0x80028F80;0x80029EF0;0x80029F78;0x80029FF0;0x8002A394;0x8002B55C;0x8002B7A4;0x8002BB20;0x8002BC38;0x8002BEFC;0x8002C2B4;0x8002C468;0x8002C758;0x8002C82C;0x8002C92C;0x8002D7D8;0x8002E03C;0x800309F0;0x800311F4;0x80039D40;0x8003D438;0x800466D0;0x80047438;0x8004C19C;0x80056A20;0x80056CFC;0x80059F70;0x8005A288;0x8005BDF8;0x8005C6C0;0x8005C80C;0x8005C8E4;0x800667FC;0x80068C44;0x80068DFC;0x80069238;0x80069328;0x80069470;0x80075BF4;0x8008ACB8;0x8008BA48;0x8008BC50"
+          }
+        ]
+      },
+      {
+        "macro": "SF_ADDR_getNPCIndex",
+        "address": "0x8011690E",
+        "provenance": "existing_cross_build_reference_candidate_alias",
+        "identity_status": "existing_alias_evidence_only_no_new_original_global_proof",
+        "identity_research": [
+          {
+            "name": "getNPCIndex",
+            "prototype_address": "0x8011026C",
+            "retail_address": "0x8011690E",
+            "status": "multi_function_reference_candidate",
+            "independent_span_votes": "2",
+            "competing_targets": "1",
+            "evidence_spans": "0x8005A288;0x8005BDF8"
+          }
+        ]
+      },
+      {
+        "macro": "SF_ADDR_losEndPointZ",
+        "address": "0x80116A04",
+        "provenance": "existing_cross_build_reference_candidate_alias",
+        "identity_status": "existing_alias_evidence_only_no_new_original_global_proof",
+        "identity_research": [
+          {
+            "name": "losEndPointZ",
+            "prototype_address": "0x80110334",
+            "retail_address": "0x80116A04",
+            "status": "multi_function_reference_candidate",
+            "independent_span_votes": "2",
+            "competing_targets": "1",
+            "evidence_spans": "0x80075BF4;0x80078894"
+          }
+        ]
+      },
+      {
+        "macro": "SF_ADDR_mShadowRequestList",
+        "address": "0x80116AE8",
+        "provenance": "existing_cross_build_reference_candidate_alias",
+        "identity_status": "existing_alias_evidence_only_no_new_original_global_proof",
+        "identity_research": [
+          {
+            "name": "mShadowRequestList",
+            "prototype_address": "0x80110400",
+            "retail_address": "0x80116AE8",
+            "status": "multi_function_reference_candidate",
+            "independent_span_votes": "2",
+            "competing_targets": "1",
+            "evidence_spans": "0x80092688;0x80092BC0"
+          }
+        ]
+      },
+      {
+        "macro": "SF_ADDR_masterAnimCount",
+        "address": "0x801165CA",
+        "provenance": "existing_cross_build_reference_candidate_alias",
+        "identity_status": "existing_alias_evidence_only_no_new_original_global_proof",
+        "identity_research": [
+          {
+            "name": "masterAnimCount",
+            "prototype_address": "0x8010FF0A",
+            "retail_address": "0x801165CA",
+            "status": "multi_function_reference_candidate",
+            "independent_span_votes": "2",
+            "competing_targets": "1",
+            "evidence_spans": "0x800D26AC;0x800D2B64"
+          }
+        ]
+      }
+    ],
+    "entries": [
+      {
+        "function": "sub_80060334",
+        "previous_identifier": "sub_80060334",
+        "previous_path": "src/xport/game_batch147.c",
+        "current_owners": [
+          "src/xport/game_batch147.c"
+        ],
+        "replacements": 4,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_getNPCIndex",
+            "occurrences": 4
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sf_SniperGetCam",
+        "previous_identifier": "sf_SniperGetCam",
+        "previous_path": "src/xport/game_batch148.c",
+        "current_owners": [
+          "src/xport/game_batch148.c"
+        ],
+        "replacements": 1,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gSniperMode",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sf_iDestroyDirectionSprites",
+        "previous_identifier": "sf_iDestroyDirectionSprites",
+        "previous_path": "src/xport/game_batch148.c",
+        "current_owners": [
+          "src/xport/game_batch148.c"
+        ],
+        "replacements": 2,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gInterfaceWindow",
+            "occurrences": 2
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_8002FA48",
+        "previous_identifier": "sub_8002FA48",
+        "previous_path": "src/xport/game_batch148.c",
+        "current_owners": [
+          "src/xport/game_batch148.c"
+        ],
+        "replacements": 1,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gSniperMode",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_80082E40",
+        "previous_identifier": "sub_80082E40",
+        "previous_path": "src/xport/game_batch148.c",
+        "current_owners": [
+          "src/xport/game_batch148.c"
+        ],
+        "replacements": 4,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gCurrentStreamReq",
+            "occurrences": 3
+          },
+          {
+            "macro": "SF_ADDR_gTerrainStreamPause",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_8002F5D8",
+        "previous_identifier": "sub_8002F5D8",
+        "previous_path": "src/xport/game_batch149.c",
+        "current_owners": [
+          "src/xport/game_batch149.c"
+        ],
+        "replacements": 5,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gSniperMode",
+            "occurrences": 5
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_8002F804",
+        "previous_identifier": "sub_8002F804",
+        "previous_path": "src/xport/game_batch149.c",
+        "current_owners": [
+          "src/xport/game_batch149.c"
+        ],
+        "replacements": 1,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gSniperMode",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_8002FD18",
+        "previous_identifier": "sub_8002FD18",
+        "previous_path": "src/xport/game_batch149.c",
+        "current_owners": [
+          "src/xport/game_batch149.c"
+        ],
+        "replacements": 1,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gSniperMode",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_80080584",
+        "previous_identifier": "sub_80080584",
+        "previous_path": "src/xport/game_batch149.c",
+        "current_owners": [
+          "src/xport/game_batch149.c"
+        ],
+        "replacements": 3,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gNumTerrainDataBlocks",
+            "occurrences": 1
+          },
+          {
+            "macro": "SF_ADDR_gTerrSector",
+            "occurrences": 1
+          },
+          {
+            "macro": "SF_ADDR_gTerrainCache",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_80046584",
+        "previous_identifier": "sub_80046584",
+        "previous_path": "src/xport/game_batch17.c",
+        "current_owners": [
+          "src/xport/game_batch17.c"
+        ],
+        "replacements": 6,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gCurrentWeapon",
+            "occurrences": 6
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_80076C58",
+        "previous_identifier": "sub_80076C58",
+        "previous_path": "src/xport/game_batch17.c",
+        "current_owners": [
+          "src/xport/game_batch17.c"
+        ],
+        "replacements": 5,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_losEndPointZ",
+            "occurrences": 5
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_80093540",
+        "previous_identifier": "sub_80093540",
+        "previous_path": "src/xport/game_batch19.c",
+        "current_owners": [
+          "src/xport/game_batch19.c"
+        ],
+        "replacements": 1,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_mShadowRequestList",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_8004308C",
+        "previous_identifier": "sub_8004308C",
+        "previous_path": "src/xport/game_batch2.c",
+        "current_owners": [
+          "src/xport/game_batch2.c"
+        ],
+        "replacements": 6,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gInterfaceWindow",
+            "occurrences": 6
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_80057BB4",
+        "previous_identifier": "sub_80057BB4",
+        "previous_path": "src/xport/game_batch22.c",
+        "current_owners": [
+          "src/xport/game_batch22.c"
+        ],
+        "replacements": 6,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_getNPCIndex",
+            "occurrences": 6
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_800C04A4",
+        "previous_identifier": "sub_800C04A4",
+        "previous_path": "src/xport/game_batch22.c",
+        "current_owners": [
+          "src/xport/game_batch22.c"
+        ],
+        "replacements": 1,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gReverbWaiting",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_80016568",
+        "previous_identifier": "sub_80016568",
+        "previous_path": "src/xport/game_batch23.c",
+        "current_owners": [
+          "src/xport/game_batch23.c"
+        ],
+        "replacements": 3,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gSystemState",
+            "occurrences": 3
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_80022120",
+        "previous_identifier": "sub_80022120",
+        "previous_path": "src/xport/game_batch23.c",
+        "current_owners": [
+          "src/xport/game_batch23.c"
+        ],
+        "replacements": 2,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gCamera",
+            "occurrences": 2
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_800C3814",
+        "previous_identifier": "sub_800C3814",
+        "previous_path": "src/xport/game_batch23.c",
+        "current_owners": [
+          "src/xport/game_batch23.c"
+        ],
+        "replacements": 2,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gPlayingMIDIUnderscore",
+            "occurrences": 1
+          },
+          {
+            "macro": "SF_ADDR_gUnderscoreID",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sf_iInterfaceRadarAdd",
+        "previous_identifier": "sf_iInterfaceRadarAdd",
+        "previous_path": "src/xport/game_batch28.c",
+        "current_owners": [
+          "src/xport/game_batch28.c"
+        ],
+        "replacements": 7,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gInterfaceWindow",
+            "occurrences": 7
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_8003BD80",
+        "previous_identifier": "sub_8003BD80",
+        "previous_path": "src/xport/game_batch28.c",
+        "current_owners": [
+          "src/xport/game_batch28.c"
+        ],
+        "replacements": 2,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gInterfaceWindow",
+            "occurrences": 2
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_80040FDC",
+        "previous_identifier": "sub_80040FDC",
+        "previous_path": "src/xport/game_batch28.c",
+        "current_owners": [
+          "src/xport/game_batch28.c"
+        ],
+        "replacements": 1,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gInterfaceWindow",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sf_FindMasterAnim",
+        "previous_identifier": "sf_FindMasterAnim",
+        "previous_path": "src/xport/game_batch29.c",
+        "current_owners": [
+          "src/xport/game_batch29.c"
+        ],
+        "replacements": 4,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_masterAnimCount",
+            "occurrences": 4
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_80045554",
+        "previous_identifier": "sub_80045554",
+        "previous_path": "src/xport/game_batch29.c",
+        "current_owners": [
+          "src/xport/game_batch29.c"
+        ],
+        "replacements": 1,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gCurrentWeapon",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_8005F090",
+        "previous_identifier": "sub_8005F090",
+        "previous_path": "src/xport/game_batch29.c",
+        "current_owners": [
+          "src/xport/game_batch29.c"
+        ],
+        "replacements": 4,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_getNPCIndex",
+            "occurrences": 4
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sf_InitMasters",
+        "previous_identifier": "sf_InitMasters",
+        "previous_path": "src/xport/game_batch31.c",
+        "current_owners": [
+          "src/xport/game_batch31.c"
+        ],
+        "replacements": 1,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_masterAnimCount",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sf_InterfaceViralRadarInit",
+        "previous_identifier": "sf_InterfaceViralRadarInit",
+        "previous_path": "src/xport/game_batch31.c",
+        "current_owners": [
+          "src/xport/game_batch31.c"
+        ],
+        "replacements": 1,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gInterfaceWindow",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sf_LevelGetPathInfo",
+        "previous_identifier": "sf_LevelGetPathInfo",
+        "previous_path": "src/xport/game_batch31.c",
+        "current_owners": [
+          "src/xport/game_batch31.c"
+        ],
+        "replacements": 3,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gLevelGameObjCount",
+            "occurrences": 1
+          },
+          {
+            "macro": "SF_ADDR_gameObjectsInfo",
+            "occurrences": 2
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_80045A84",
+        "previous_identifier": "sub_80045A84",
+        "previous_path": "src/xport/game_batch31.c",
+        "current_owners": [
+          "src/xport/game_batch31.c"
+        ],
+        "replacements": 1,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gCurrentWeapon",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_800CCB40",
+        "previous_identifier": "sub_800CCB40",
+        "previous_path": "src/xport/game_batch31.c",
+        "current_owners": [
+          "src/xport/game_batch31.c"
+        ],
+        "replacements": 1,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gTextureAnimationList",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_800DEC7C",
+        "previous_identifier": "sub_800DEC7C",
+        "previous_path": "src/xport/game_batch31.c",
+        "current_owners": [
+          "src/xport/s/egsfile.c"
+        ],
+        "replacements": 2,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gFogHeader",
+            "occurrences": 2
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_8008005C",
+        "previous_identifier": "sub_8008005C",
+        "previous_path": "src/xport/game_batch32.c",
+        "current_owners": [
+          "src/xport/game_batch32.c"
+        ],
+        "replacements": 4,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gNumTerrainDataBlocks",
+            "occurrences": 3
+          },
+          {
+            "macro": "SF_ADDR_gTerrainCache",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_80082724",
+        "previous_identifier": "sub_80082724",
+        "previous_path": "src/xport/game_batch32.c",
+        "current_owners": [
+          "src/xport/game_batch32.c"
+        ],
+        "replacements": 2,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gStreamReqListPause",
+            "occurrences": 1
+          },
+          {
+            "macro": "SF_ADDR_gStreamReqListRun",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sf_ActivateSector",
+        "previous_identifier": "sf_ActivateSector",
+        "previous_path": "src/xport/game_batch33.c",
+        "current_owners": [
+          "src/xport/game_batch33.c"
+        ],
+        "replacements": 1,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gTerrSector",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sf_ReverbOn",
+        "previous_identifier": "sf_ReverbOn",
+        "previous_path": "src/xport/game_batch34.c",
+        "current_owners": [
+          "src/xport/game_batch34.c"
+        ],
+        "replacements": 3,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gRevDepth",
+            "occurrences": 1
+          },
+          {
+            "macro": "SF_ADDR_gReverbOn",
+            "occurrences": 1
+          },
+          {
+            "macro": "SF_ADDR_gReverbWaiting",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_80016160",
+        "previous_identifier": "sub_80016160",
+        "previous_path": "src/xport/game_batch34.c",
+        "current_owners": [
+          "src/xport/game_batch34.c"
+        ],
+        "replacements": 1,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gSystemState",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_80044848",
+        "previous_identifier": "sub_80044848",
+        "previous_path": "src/xport/game_batch34.c",
+        "current_owners": [
+          "src/xport/game_batch34.c"
+        ],
+        "replacements": 1,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gInterfaceCurrentMode",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_80082DE0",
+        "previous_identifier": "sub_80082DE0",
+        "previous_path": "src/xport/game_batch34.c",
+        "current_owners": [
+          "src/xport/game_batch34.c"
+        ],
+        "replacements": 4,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gCurrentStreamReq",
+            "occurrences": 2
+          },
+          {
+            "macro": "SF_ADDR_gTerrainStreamPause",
+            "occurrences": 2
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sf_UnpauseTerrainStream",
+        "previous_identifier": "sub_80082EC0",
+        "previous_path": "src/xport/game_batch34.c",
+        "current_owners": [
+          "src/xport/game_batch34.c"
+        ],
+        "replacements": 1,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gTerrainStreamPause",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ],
+        "before_batch5_identifier": "sub_80082EC0"
+      },
+      {
+        "function": "sf_FileCloseFog",
+        "previous_identifier": "sf_FileCloseFog",
+        "previous_path": "src/xport/game_batch35.c",
+        "current_owners": [
+          "src/xport/game_batch35.c",
+          "src/xport/game_batch38.c"
+        ],
+        "replacements": 2,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gFogHeader",
+            "occurrences": 2
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sf_StreamLock",
+        "previous_identifier": "sf_StreamLock",
+        "previous_path": "src/xport/game_batch35.c",
+        "current_owners": [
+          "src/xport/game_batch35.c",
+          "src/xport/game_batch38.c"
+        ],
+        "replacements": 3,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gStreamReqListPause",
+            "occurrences": 1
+          },
+          {
+            "macro": "SF_ADDR_gStreamReqListRun",
+            "occurrences": 1
+          },
+          {
+            "macro": "SF_ADDR_gTerrainStreamPause",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_8002F568",
+        "previous_identifier": "sub_8002F568",
+        "previous_path": "src/xport/game_batch35.c",
+        "current_owners": [
+          "src/xport/game_batch35.c",
+          "src/xport/game_batch38.c"
+        ],
+        "replacements": 1,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gSniperMode",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_800DE4EC",
+        "previous_identifier": "sub_800DE4EC",
+        "previous_path": "src/xport/game_batch35.c",
+        "current_owners": [
+          "src/xport/game_batch35.c",
+          "src/xport/game_batch38.c"
+        ],
+        "replacements": 1,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gStaticChunkCurrent",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_800C973C",
+        "previous_identifier": "sub_800C973C",
+        "previous_path": "src/xport/game_batch37.c",
+        "current_owners": [
+          "src/xport/game_batch37.c"
+        ],
+        "replacements": 2,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_dTicks",
+            "occurrences": 1
+          },
+          {
+            "macro": "SF_ADDR_gTextureAnimationList",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sf_FileCloseFog",
+        "previous_identifier": "sf_FileCloseFog",
+        "previous_path": "src/xport/game_batch38.c",
+        "current_owners": [
+          "src/xport/game_batch35.c",
+          "src/xport/game_batch38.c"
+        ],
+        "replacements": 2,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gFogHeader",
+            "occurrences": 2
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sf_StreamLock",
+        "previous_identifier": "sf_StreamLock",
+        "previous_path": "src/xport/game_batch38.c",
+        "current_owners": [
+          "src/xport/game_batch35.c",
+          "src/xport/game_batch38.c"
+        ],
+        "replacements": 3,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gStreamReqListPause",
+            "occurrences": 1
+          },
+          {
+            "macro": "SF_ADDR_gStreamReqListRun",
+            "occurrences": 1
+          },
+          {
+            "macro": "SF_ADDR_gTerrainStreamPause",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_8002F568",
+        "previous_identifier": "sub_8002F568",
+        "previous_path": "src/xport/game_batch38.c",
+        "current_owners": [
+          "src/xport/game_batch35.c",
+          "src/xport/game_batch38.c"
+        ],
+        "replacements": 1,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gSniperMode",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_800DE4EC",
+        "previous_identifier": "sub_800DE4EC",
+        "previous_path": "src/xport/game_batch38.c",
+        "current_owners": [
+          "src/xport/game_batch35.c",
+          "src/xport/game_batch38.c"
+        ],
+        "replacements": 1,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gStaticChunkCurrent",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sf_file_cancel_core",
+        "previous_identifier": "sf_file_cancel_core",
+        "previous_path": "src/xport/game_batch42.c",
+        "current_owners": [
+          "src/xport/game_batch42.c"
+        ],
+        "replacements": 4,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gIsStreamingFlag",
+            "occurrences": 4
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_800DF600",
+        "previous_identifier": "sub_800DF600",
+        "previous_path": "src/xport/game_batch45.c",
+        "current_owners": [
+          "src/xport/s/egsfile.c"
+        ],
+        "replacements": 2,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gIsStreamingFlag",
+            "occurrences": 2
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sf_native_clear_sequence",
+        "previous_identifier": "sf_native_clear_sequence",
+        "previous_path": "src/xport/game_batch68.c",
+        "current_owners": [
+          "src/xport/game_batch68.c"
+        ],
+        "replacements": 5,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gPlayingMIDIUnderscore",
+            "occurrences": 3
+          },
+          {
+            "macro": "SF_ADDR_gUnderscoreID",
+            "occurrences": 2
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_800BFC68",
+        "previous_identifier": "sub_800BFC68",
+        "previous_path": "src/xport/game_batch7.c",
+        "current_owners": [
+          "src/xport/game_batch7.c"
+        ],
+        "replacements": 1,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gReverbWaiting",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sf_ReverbOff",
+        "previous_identifier": "sf_ReverbOff",
+        "previous_path": "src/xport/game_native_audio.c",
+        "current_owners": [
+          "src/xport/game_native_audio.c"
+        ],
+        "replacements": 2,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gReverbOn",
+            "occurrences": 1
+          },
+          {
+            "macro": "SF_ADDR_gReverbWaiting",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_800BEB64",
+        "previous_identifier": "sub_800BEB64",
+        "previous_path": "src/xport/game_native_audio.c",
+        "current_owners": [
+          "src/xport/game_native_audio.c"
+        ],
+        "replacements": 1,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gReverbOn",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sf_AdjustRunningMusicVol",
+        "previous_identifier": "sf_AdjustRunningMusicVol",
+        "previous_path": "src/xport/game_native_untranslated.c",
+        "current_owners": [
+          "src/xport/game_native_untranslated.c"
+        ],
+        "replacements": 8,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gPlayingMIDIUnderscore",
+            "occurrences": 4
+          },
+          {
+            "macro": "SF_ADDR_gUnderscoreID",
+            "occurrences": 4
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sf_EGSDisplayRunTextureAnimations",
+        "previous_identifier": "sf_EGSDisplayRunTextureAnimations",
+        "previous_path": "src/xport/game_native_untranslated.c",
+        "current_owners": [
+          "src/xport/game_native_untranslated.c"
+        ],
+        "replacements": 2,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_dTicks",
+            "occurrences": 1
+          },
+          {
+            "macro": "SF_ADDR_gTextureAnimationList",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sf_FixupTerrain",
+        "previous_identifier": "sf_FixupTerrain",
+        "previous_path": "src/xport/game_native_untranslated.c",
+        "current_owners": [
+          "src/xport/game_native_untranslated.c"
+        ],
+        "replacements": 3,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gNumTerrainDataBlocks",
+            "occurrences": 1
+          },
+          {
+            "macro": "SF_ADDR_gTerrSector",
+            "occurrences": 1
+          },
+          {
+            "macro": "SF_ADDR_gTerrainCache",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sf_iInterfaceRadarRemove",
+        "previous_identifier": "sf_iInterfaceRadarRemove",
+        "previous_path": "src/xport/game_native_untranslated.c",
+        "current_owners": [
+          "src/xport/game_native_untranslated.c"
+        ],
+        "replacements": 10,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gInterfaceWindow",
+            "occurrences": 10
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sf_target_slot_80056F8C",
+        "previous_identifier": "sf_target_slot_80056F8C",
+        "previous_path": "src/xport/game_native_untranslated.c",
+        "current_owners": [
+          "src/xport/game_native_untranslated.c"
+        ],
+        "replacements": 1,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_getNPCIndex",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_8002FF6C",
+        "previous_identifier": "sub_8002FF6C",
+        "previous_path": "src/xport/game_native_untranslated.c",
+        "current_owners": [
+          "src/xport/game_native_untranslated.c"
+        ],
+        "replacements": 1,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gSniperMode",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sub_80056F8C",
+        "previous_identifier": "sub_80056F8C",
+        "previous_path": "src/xport/game_native_untranslated.c",
+        "current_owners": [
+          "src/xport/game_native_untranslated.c"
+        ],
+        "replacements": 6,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_getNPCIndex",
+            "occurrences": 6
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sf_EGSFileOpen",
+        "previous_identifier": "sf_EGSFileOpen",
+        "previous_path": "src/xport/s/egsfile.c",
+        "current_owners": [
+          "src/xport/s/egsfile.c"
+        ],
+        "replacements": 1,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gIsStreamingFlag",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sf_EGSFileRewind",
+        "previous_identifier": "sf_EGSFileRewind",
+        "previous_path": "src/xport/s/egsfile.c",
+        "current_owners": [
+          "src/xport/s/egsfile.c"
+        ],
+        "replacements": 1,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gIsStreamingFlag",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sf_EGSFileSearchCD",
+        "previous_identifier": "sf_EGSFileSearchCD",
+        "previous_path": "src/xport/s/egsfile.c",
+        "current_owners": [
+          "src/xport/s/egsfile.c"
+        ],
+        "replacements": 3,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gFogHeader",
+            "occurrences": 3
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sf_EGSMemFree",
+        "previous_identifier": "sf_EGSMemFree",
+        "previous_path": "src/xport/s/egsmem.c",
+        "current_owners": [
+          "src/xport/s/egsmem.c"
+        ],
+        "replacements": 2,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gStaticChunkCurrent",
+            "occurrences": 2
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sf_EGSMemMalloc",
+        "previous_identifier": "sf_EGSMemMalloc",
+        "previous_path": "src/xport/s/egsmem.c",
+        "current_owners": [
+          "src/xport/s/egsmem.c"
+        ],
+        "replacements": 3,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gStaticChunk",
+            "occurrences": 1
+          },
+          {
+            "macro": "SF_ADDR_gStaticChunkCurrent",
+            "occurrences": 2
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sf_EGSMemRegisterVariableOverlayEnd",
+        "previous_identifier": "sf_EGSMemRegisterVariableOverlayEnd",
+        "previous_path": "src/xport/s/egsmem.c",
+        "current_owners": [
+          "src/xport/s/egsmem.c"
+        ],
+        "replacements": 1,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gStaticChunk",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      },
+      {
+        "function": "sf_WeaponPlayReloadSndCASAnimCB",
+        "previous_identifier": "sf_WeaponPlayReloadSndCASAnimCB",
+        "previous_path": "src/xport/s/weapon.c",
+        "current_owners": [
+          "src/xport/s/weapon.c"
+        ],
+        "replacements": 1,
+        "aliases": [
+          {
+            "macro": "SF_ADDR_gCurrentWeapon",
+            "occurrences": 1
+          }
+        ],
+        "upstream_lineage": [
+          "identifier_literal_normalized_equal"
+        ]
+      }
+    ],
+    "equivalence": "Only bounded unsigned-32 constant address terms change; dereference widths, casts, stores, calls and evaluation order are preserved.",
+    "identity_limit": "Naming reuses existing alias evidence; arithmetic equality does not strengthen prototype identity, declare original data types, or recover storage extents/initializers.",
+    "withheld_changed_body_occurrences": 24,
+    "unnamed_gp_occurrences": 1251
+  },
+  "new_global_address_names": {
+    "manifest": "config/symbol_address_updates_batch1.json",
+    "names": 2,
+    "literal_replacements": 27,
+    "allocations_added": 0,
+    "original_types_claimed": false
+  },
+  "source_layout": {
+    "manifest": "config/source_layout_upstream_cleanup.json",
+    "new_direct_function_attributions": 21,
+    "destination_modules": 13,
+    "new_project_compile_includes": 6,
+    "full_function_body_multiset_preserved": true,
+    "definitions_before": 2272,
+    "definitions_after": 2272,
+    "confirmed_relative_paths_lower_bound": 35,
+    "complete_original_tree_recovered": false
+  },
+  "context_repairs": {
+    "manifest": "config/source_layout_context_repairs.json",
+    "helper_linkage_changes": 2,
+    "exact_existing_source_declarations_added": 3,
+    "new_helper_bodies": 0
+  },
+  "validation_limit": "Selected host builds and scoped PS1 exact checks do not establish whole-game port playability. Full Windows production build requires the separate runtime and Windows SDK.",
+  "subsequent_inferred_name_review": {
+    "manifest": "config/symbol_updates_batch5.json",
+    "additional_existing_address_names": 19,
+    "additional_existing_definition_names": 20,
+    "current_distinct_address_mappings": 570,
+    "matching_bytes_added": 0
+  }
+}

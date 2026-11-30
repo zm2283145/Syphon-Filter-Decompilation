@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "scope": "Existing upstream identifiers only; no new recovered C or matching credit.",
+  "identifier_policy": "sf_ + complete original symbol; leading underscores are significant.",
+  "renamed_unique_addresses": 17,
+  "renamed_definition_count": 17,
+  "function_definitions_preserved": true,
+  "atomic_application_required": true,
+  "why_atomic": "Old internal sf_SsInit/sf_SpuInit names become the names of different public wrappers. Replace C tokens once using the whole map, never sequential global text replacements.",
+  "historical_manifest": "config/source_migration.json",
+  "entries": [
+    {
+      "old_name": "sf_LOSPointAlongDirection",
+      "new_name": "sf__LOSPointAlongDirection",
+      "original_symbol": "_LOSPointAlongDirection",
+      "prototype_address": "0x8003AF34",
+      "retail_address": "0x8003A7FC",
+      "origin_files": [
+        "game_batch28.c"
+      ],
+      "identity_evidence": "relocation_edge_corroborated_candidate",
+      "implementation_status": "Identifier-only cleanup; existing backend, ABI and verification status unchanged."
+    },
+    {
+      "old_name": "sf_LOSPointAlongAngleDirectionYXZ",
+      "new_name": "sf__LOSPointAlongAngleDirectionYXZ",
+      "original_symbol": "_LOSPointAlongAngleDirectionYXZ",
+      "prototype_address": "0x8003AFF4",
+      "retail_address": "0x8003A8BC",
+      "origin_files": [
+        "game_batch149.c"
+      ],
+      "identity_evidence": "relocation_edge_corroborated_candidate",
+      "implementation_status": "Identifier-only cleanup; existing backend, ABI and verification status unchanged."
+    },
+    {
+      "old_name": "sf_spu_Fw",
+      "new_name": "sf__spu_Fw",
+      "original_symbol": "_spu_Fw",
+      "prototype_address": "0x800EBBE8",
+      "retail_address": "0x800F1FF8",
+      "origin_files": [
+        "game_native_spu_transfer.c"
+      ],
+      "identity_evidence": "relocation_edge_corroborated_candidate",
+      "implementation_status": "Identifier-only cleanup; existing backend, ABI and verification status unchanged."
+    },
+    {
+      "old_name": "sf_spu_FsetRXXa",
+      "new_name": "sf__spu_FsetRXXa",
+      "original_symbol": "_spu_FsetRXXa",
+      "prototype_address": "0x800EBD14",
+      "retail_address": "0x800F2124",
+      "origin_files": [
+        "game_native_spu_transfer.c"
+      ],
+      "identity_evidence": "relocation_unique_candidate",
+      "implementation_status": "Identifier-only cleanup; existing backend, ABI and verification status unchanged."
+    },
+    {
+      "old_name": "sf_SpuInit",
+      "new_name": "sf__SpuInit",
+      "original_symbol": "_SpuInit",
+      "prototype_address": "0x800EBF04",
+      "retail_address": "0x800F2314",
+      "origin_files": [
+        "game_native_audio.c"
+      ],
+      "identity_evidence": "relocation_edge_corroborated_candidate",
+      "implementation_status": "Identifier-only cleanup; existing backend, ABI and verification status unchanged.",
+      "old_name_reused_by": {
+        "name": "sf_SpuInit",
+        "retail_address": "0x800F2BC4",
+        "original_symbol": "SpuInit"
+      }
+    },
+    {
+      "old_name": "sf_SsInit",
+      "new_name": "sf__SsInit",
+      "original_symbol": "_SsInit",
+      "prototype_address": "0x800EC684",
+      "retail_address": "0x800F2A94",
+      "origin_files": [
+        "game_native_audio.c"
+      ],
+      "identity_evidence": "relocation_unique_candidate",
+      "implementation_status": "Identifier-only cleanup; existing backend, ABI and verification status unchanged.",
+      "old_name_reused_by": {
+        "name": "sf_SsInit",
+        "retail_address": "0x800F2B84",
+        "original_symbol": "SsInit"
+      }
+    },
+    {
+      "old_name": "sf_SsSndPause",
+      "new_name": "sf__SsSndPause",
+      "original_symbol": "_SsSndPause",
+      "prototype_address": "0x800F05E4",
+      "retail_address": "0x800F69F4",
+      "origin_files": [
+        "game_native_untranslated.c"
+      ],
+      "identity_evidence": "relocation_unique_candidate",
+      "implementation_status": "Identifier-only cleanup; existing backend, ABI and verification status unchanged."
+    },
+    {
+      "old_name": "sf_SsSndReplay",
+      "new_name": "sf__SsSndReplay",
+      "original_symbol": "_SsSndReplay",
+      "prototype_address": "0x800F0EA4",
+      "retail_address": "0x800F72B4",
+      "origin_files": [
+        "game_native_audio.c"
+      ],
+      "identity_evidence": "relocation_unique_candidate",
+      "implementation_status": "Identifier-only cleanup; existing backend, ABI and verification status unchanged."
+    },
+    {
+      "old_name": "sf_SsSndStop",
+      "new_name": "sf__SsSndStop",
+      "original_symbol": "_SsSndStop",
+      "prototype_address": "0x800F0F04",
+      "retail_address": "0x800F7314",
+      "origin_files": [
+        "game_batch128.c"
+      ],
+      "identity_evidence": "relocation_unique_candidate",
+      "implementation_status": "Identifier-only cleanup; existing backend, ABI and verification status unchanged."
+    },
+    {
+      "old_name": "sf_SsSndTempo",
+      "new_name": "sf__SsSndTempo",
+      "original_symbol": "_SsSndTempo",
+      "prototype_address": "0x800F17B4",
+      "retail_address": "0x800F7BC4",
+      "origin_files": [
+        "game_native_audio.c"
+      ],
+      "identity_evidence": "relocation_unique_candidate",
+      "implementation_status": "Identifier-only cleanup; existing backend, ABI and verification status unchanged."
+    },
+    {
+      "old_name": "sf_spu_setInTransfer",
+      "new_name": "sf__spu_setInTransfer",
+      "original_symbol": "_spu_setInTransfer",
+      "prototype_address": "0x800F4C54",
+      "retail_address": "0x800FB064",
+      "origin_files": [
+        "game_batch34.c"
+      ],
+      "identity_evidence": "relocation_unique_candidate",
+      "implementation_status": "Identifier-only cleanup; existing backend, ABI and verification status unchanged."
+    },
+    {
+      "old_name": "sf_floatsidf",
+      "new_name": "sf___floatsidf",
+      "original_symbol": "__floatsidf",
+      "prototype_address": "0x800F8FB4",
+      "retail_address": "0x800FEFE4",
+      "origin_files": [
+        "game_native_untranslated.c"
+      ],
+      "identity_evidence": "relocation_unique_candidate",
+      "implementation_status": "Identifier-only cleanup; existing backend, ABI and verification status unchanged."
+    },
+    {
+      "old_name": "sf_gtdf2",
+      "new_name": "sf___gtdf2",
+      "original_symbol": "__gtdf2",
+      "prototype_address": "0x800F9254",
+      "retail_address": "0x800FF284",
+      "origin_files": [
+        "game_native_untranslated.c"
+      ],
+      "identity_evidence": "relocation_unique_candidate",
+      "implementation_status": "Identifier-only cleanup; existing backend, ABI and verification status unchanged."
+    },
+    {
+      "old_name": "sf_padStartCom",
+      "new_name": "sf__padStartCom",
+      "original_symbol": "_padStartCom",
+      "prototype_address": "0x800F9C50",
+      "retail_address": "0x800FFC10",
+      "origin_files": [
+        "game_batch31.c"
+      ],
+      "identity_evidence": "relocation_edge_corroborated_candidate",
+      "implementation_status": "Identifier-only cleanup; existing backend, ABI and verification status unchanged."
+    },
+    {
+      "old_name": "sf_padSioRW",
+      "new_name": "sf__padSioRW",
+      "original_symbol": "_padSioRW",
+      "prototype_address": "0x800FA15C",
+      "retail_address": "0x8010011C",
+      "origin_files": [
+        "game_native_untranslated.c"
+      ],
+      "identity_evidence": "relocation_edge_corroborated_candidate",
+      "implementation_status": "Identifier-only cleanup; existing backend, ABI and verification status unchanged."
+    },
+    {
+      "old_name": "sub_800F2B84",
+      "new_name": "sf_SsInit",
+      "original_symbol": "SsInit",
+      "prototype_address": "0x800EC774",
+      "retail_address": "0x800F2B84",
+      "origin_files": [
+        "game_batch34.c"
+      ],
+      "identity_evidence": "Existing unique complete normalized counterpart and paired callee relationships; directly checked MAP spelling.",
+      "implementation_status": "Identifier-only cleanup; existing backend, ABI and verification status unchanged."
+    },
+    {
+      "old_name": "sub_800F2BC4",
+      "new_name": "sf_SpuInit",
+      "original_symbol": "SpuInit",
+      "prototype_address": "0x800EC7B4",
+      "retail_address": "0x800F2BC4",
+      "origin_files": [
+        "game_batch35.c"
+      ],
+      "identity_evidence": "Existing unique complete normalized counterpart and paired callee relationships; directly checked MAP spelling.",
+      "implementation_status": "Identifier-only cleanup; existing backend, ABI and verification status unchanged."
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+  "source": {
+    "c_files": 164,
+    "c_and_header_files": 166,
+    "parsed_definitions": 2218,
+    "macro_templates": 1,
+    "c_definitions": 2217,
+    "marker_definitions": 1554,
+    "unique_image_address_keys": 1469,
+    "unique_numeric_marker_addresses": 1467,
+    "marker_keys_by_image": {
+      "INIT.DEP.OVL": 15,
+      "INIT.MAIN.OVL": 15,
+      "INIT.OVL": 13,
+      "MOVIE.DEP.OVL": 10,
+      "MOVIE.EXTRA.OVL": 1,
+      "MOVIE.OVL": 35,
+      "PARK.OVL": 4,
+      "SCUS_942.40": 1326,
+      "SCUS_942.40.DEP": 19,
+      "SUBWAY.OVL": 9,
+      "TITLE.DEP.OVL": 11,
+      "TITLE.OVL": 11
+    },
+    "duplicate_image_address_keys": 85,
+    "duplicate_definition_excess": 85,
+    "repeated_identifiers": 86,
+    "marker_free_identifier_hints": 241,
+    "other_marker_free_definitions": 422
+  },
+  "placeholders": {
+    "link_stub_macros": 284,
+    "link_stubs_by_image": {
+      "INIT.DEP.OVL": 14,
+      "INIT.MAIN.OVL": 7,
+      "MENU.MAIN.OVL": 1,
+      "MOVIE.DEP.OVL": 11,
+      "MOVIE.EXTRA.OVL": 1,
+      "PARK.OVL": 1,
+      "SCUS_942.40": 217,
+      "SCUS_942.40.DEP": 16,
+      "TITLE.DEP.OVL": 15,
+      "TITLE.MAIN.OVL": 1
+    },
+    "explicit_abort_boundaries": 123,
+    "contains_abort_calls": 273,
+    "constant_return_only": 5,
+    "empty_bodies": 4,
+    "policy": "Constant returns/empty bodies/ordinary abort guards are not automatically stubs; link macros and strict diagnostic-abort-only bodies are explicit placeholders."
+  },
+  "main_core_source_worklist": {
+    "text_start": "0x8001457c",
+    "text_end_exclusive": "0x801028a4",
+    "marker_addresses": 1324,
+    "identifier_hints_inside_numeric_bounds": 233,
+    "identifier_hint_scope": "No image proof; kept separate from explicit main markers.",
+    "unique_marker_or_hint_addresses": 1556,
+    "configured_spans": 166,
+    "excluded_existing_addresses": 130,
+    "remaining_addresses": 1426,
+    "remaining_explicit_abort_only": 109,
+    "remaining_non_abort_source_addresses": 1317,
+    "remaining_marked_main_addresses": 1201,
+    "remaining_hint_only_addresses": 116,
+    "separate_DEP_context_addresses": 19,
+    "remaining_DEP_context_addresses": 18,
+    "current_manifest_named_worklist_addresses": 443,
+    "worklist_without_current_manifest_name": 874
+  },
+  "verification": {
+    "source_presence_only": true,
+    "unchanged_upstream_compiled_count": null,
+    "behavior_verified_upstream_count": null,
+    "new_matching_credit": 0,
+    "policy": "Compiler/behavior results are separate measured artifacts. Unknown is not zero; this census never updates matching progress."
+  },
+  "limits": [
+    "Source preprocessor alternatives, unused files, native runtime/BIOS/SDK port replacements and overlays are source definitions, not linked PS1 functions.",
+    "Images remain distinct. A source marker or numeric identifier hint does not prove original entry/bounds/ABI/types/locals/source ownership.",
+    "No MAP gaps, source lengths or function counts are converted into verified bytes or a game completion percentage.",
+    "No original game binaries, maps, assets, initialization tables, compiler or network access are read here.",
+    "Current manifest naming associations are metadata only, not original-local-variable or original-folder recovery."
+  ],
+  "upstream_project": {
+    "available": true,
+    "path": "src/platform/win/SF.vcxproj",
+    "sha256": "b2655a65a1769de00cfec372e1c52d9161f69de32a42321ad0fd0c10b3e70103",
+    "compile_entries": 174,
+    "snapshot_C_files_listed": 162,
+    "unlisted_C_paths": [
+      "src/game_batch38.c",
+      "src/game_link_stubs.c"
+    ],
+    "scope": "XML list only; no MSBuild condition/property/preprocessor/link/reachability evaluation or game behavior verification."
+  },
+  "configured_spans_sha256": "e5da3f30a223c96009635e2aed4245ae0b4685c868dfe937a0cf3b5b6f1a427b"
+}

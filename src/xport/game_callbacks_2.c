@@ -60,7 +60,7 @@ uint32 sub_800546F0(uint32 effect);
 void sub_800549DC(uint32 effect);
 sint32 sf_ParticleUpdateMovement(sint32 a1, sint32 a2);
 void sf_ParticleUpdateLineMeter(sint32 a1);
-sint32 sub_80055530(sint32 a1);
+sint32 sf_getShift(sint32 a1);
 sint32 sub_8005554C(sint32 a1);
 sint32 sf_ParticleUpdateTracer(sint32 a1);
 uint32 sub_80055D14(uint32 a1);
@@ -463,7 +463,7 @@ sint32 sf_callbacks_page_2(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80055530u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_80055530((sint32)args[0]);
+        *result = (uint32)sf_getShift((sint32)args[0]);
         return 1;
     case 0x8005554Cu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);

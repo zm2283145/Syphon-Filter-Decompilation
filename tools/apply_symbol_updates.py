@@ -6,7 +6,7 @@ import json
 import re
 from pathlib import Path
 
-from organize_xport import functions, replace_identifiers
+from organize_xport import functions, guest_symbol_name, replace_identifiers
 
 
 def main():
@@ -39,7 +39,9 @@ def main():
         if old not in locations:
             continue
         original = row['names']
-        new = 'sf_' + original.lstrip('_')
+        if not re.fullmatch(r'[A-Za-z_]\w*', original):
+            continue
+        new = guest_symbol_name(original)
         if not re.fullmatch(r'[A-Za-z_]\w*', new) or new in locations or new in mapping.values():
             continue
         mapping[old] = new

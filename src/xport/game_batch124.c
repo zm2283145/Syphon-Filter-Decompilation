@@ -30,7 +30,7 @@ uint32 sub_8014D5A0(void)
         descriptor = r_u32(0x801168D4u);
         first = r_u32(descriptor + 16u);
         first = r_u32(first + 4u * index);
-        total += (uint32)sub_800EC8A4(first);
+        total += (uint32)sf_strlen(first);
     }
     cursor = r_u32(0x801164B0u);
     result = (uint32)sf_TextSpriteInitialize(cursor, (sint32)total);

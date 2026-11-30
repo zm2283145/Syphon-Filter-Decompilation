@@ -92,7 +92,7 @@ uint32 sub_80080930(uint8 a1);
 uint32 sub_80082724();
 uint32 sub_8008294C(unsigned __int8 a1);
 uint32 sub_80082DE0();
-void sub_80082EC0(void);
+void sf_UnpauseTerrainStream(void);
 uint32 sub_80084C30(unsigned __int8 a1);
 uint32 sub_80086018(uint32 a1);
 uint32 sub_80086830();
@@ -106,7 +106,7 @@ uint32 sf_EGSDisplayNoSort();
 uint32 sub_800D769C();
 uint32 sub_800D7AAC();
 uint32 sub_800D837C();
-uint32 sub_800DE3FC();
+uint32 sf_EGSMemAvail();
 uint32 sf_VSync();
 uint32 sf_BreakDraw();
 uint32 sub_80145ACC();
@@ -215,7 +215,7 @@ initialize:
                         sub_8003B030();
                         w_u16(0x8015469Cu, 0xFFFFu);
                         w_u8(0x80115F16u, 0xFFu);
-                        sub_800CB000(sub_800DE3FC());
+                        sub_800CB000(sf_EGSMemAvail());
                         uint32 demo = r_u8(0x80116AF0u);
                         w_u32(0x801169C4u, 0u);
                         if (demo != 0u)
@@ -355,7 +355,7 @@ uint32 sub_80014D6C(uint32 requested_phase)
         sub_800D769C();
         sub_800D769C();
         sub_80082DE0();
-        sub_80082EC0();
+        sf_UnpauseTerrainStream();
         sf_BreakDraw();
     }
     sub_80015A00((const char *)psx_addr(0x8001005Cu, 1u), 0x8014C0A8u, 0u);

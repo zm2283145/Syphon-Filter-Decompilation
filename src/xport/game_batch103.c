@@ -22,7 +22,7 @@ uint32 sub_80148B1C(void)
     w_u32(0x8014A8F0u, selection);
     if (selection >= 3u)
         return (uint32)sub_8014775C(0u);
-    sub_80082EC0();
+    sf_UnpauseTerrainStream();
     selection = r_u32(0x8014A8F0u);
     sub_80016568(0x8014A4F8u + 156u * selection);
     result = r_u32(SF_ADDR_gSystemTick) + 40u;

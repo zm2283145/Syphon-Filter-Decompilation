@@ -18,12 +18,13 @@ are metadata, not independent proof of compilation dates.
 
 These supplied images can therefore share verified code symbol addresses.
 
-The current reconstruction reaches 77 exact retail routines and 9,980 matched
+At the batch15 checkpoint, reconstruction reached 77 exact retail routines and 9,980 matched
 main-core bytes. Seventy-six have reviewed prototype counterparts, including
 18 newly compiled with the final shared header in batch15. The three-argument
 retail transform has no established prototype counterpart; the prototype reset
 uses a different four-argument SDK call. Version-specific UI data layouts and
-assertions also remain explicit. See [matching evidence](MATCHING.md).
+assertions also remain explicit. See [matching evidence](MATCHING.md) and the
+[current totals](../README.md).
 
 ## Prototype to retail symbol coverage
 
@@ -76,17 +77,35 @@ There are 565 definition occurrences at those addresses, including pre-existing
 duplicate/stub implementations in upstream. The initial migration preserved
 the definition multiset rather than silently deleting duplicates.
 
-68 definitions moved into 12 modules under the recovered `s/` paths. For
-renamed identities, six file assignments have direct compiled-path-reference
-evidence and 72 use documented prefix inference; other assignments remain
-unresolved. The initial 34 retained paths are represented, with unpopulated files marked
-as uncompiled placeholders. These paths do not establish a complete original
-tree. No original source contents or local-variable names were recovered. A subsequent
-retail review confirmed `s/intrface.c` through two assertion filename/line call
-sites, bringing the confirmed relative-path lower bound to 35. Its uncompiled
-placeholder and `config/source_layout.json` record the evidence; the associated
-function bodies remain unverified in their existing files. This does not add
-matching code or establish camera module filenames.
+The initial layout migration moved 68 definitions at 65 distinct addresses
+into 12 modules under `s/`. Six moved definitions had direct compiled filename
+evidence; 62 used documented name-prefix inference. The historical manifest
+contains 72 prefix-attributed entries overall, including functions that were
+not moved. Those assignments remain inferred; a matching prefix, neighboring
+function or called helper does not establish original file ownership.
+
+A later upstream cleanup moved 21 complete existing bodies into 13 modules
+using filename and line arguments in reachable assertions within reviewed
+original function bounds. Their implementations remain unverified upstream C;
+the moves preserve their bodies and add no matching bytes. Per-function evidence
+is recorded in `config/source_layout.json` and
+`config/source_layout_upstream_cleanup.json`.
+
+The prototype retained 34 distinct relative paths. Two retail assertion sites
+later confirmed `s/intrface.c`, making 35 a lower bound on the known original
+paths. This catalogs filenames, not a complete source tree or blanket function
+ownership. The interface module now contains two separately reconstructed,
+verified functions under their documented dependency contracts; it is no longer
+an uncompiled placeholder. Original source text, local variable names and the
+complete folder hierarchy have not been recovered.
+
+`EGSListAdd` and `EGSListAddToEnd` retain their separate
+`inferred_from_verified_prototype_counterpart` attribution to `s/egsmisc.c`.
+Their prototype assertions supply direct filename evidence, while the retail
+bodies do not retain those filename strings. That evidence is not propagated
+to neighboring list functions or relabeled as direct retail filename proof.
+Camera module filenames remain unresolved where no direct ownership evidence
+exists.
 
 The first seven functions received new implementations under `src/xport/recovered/`, plus
 independent structure-based equivalents under `src/recovered/`:
@@ -142,7 +161,7 @@ been certified by this rename.
 
 1. Review relocation candidates using call graphs and data/string references.
 2. Resolve overlay load bases and symbol ownership separately for each overlay.
-3. Assign more routines to files using assertion paths and surrounding evidence.
+3. Assign routines using bounded assertion filename/line evidence; keep inferred placements explicit.
 4. Recover argument meaning and structure fields from reads, writes and callers.
 5. Replace draft implementations incrementally, adding original-code behavior
    comparisons where practical.

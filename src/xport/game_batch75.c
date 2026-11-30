@@ -21,19 +21,19 @@ sint32 sf_ClearImage(uint32 rectangle, uint8 red, uint8 green, uint8 blue)
     return ClearImage(SF_DRAFT_PTR(PSX_RECT, rectangle), red, green, blue);
 }
 
-sint32 sub_800F2474(uint32 event_class, uint32 specification, uint32 mode, uint32 guest_callback)
+sint32 sf_OpenEvent(uint32 event_class, uint32 specification, uint32 mode, uint32 guest_callback)
 {
     FUNCTION_MARKER(0x800F2474u, "SCUS_942.40");
     return OpenEventPSX(event_class, specification, mode, guest_callback);
 }
 
-sint32 sub_800F2484(uint32 handle)
+sint32 sf_EnableEvent(uint32 handle)
 {
     FUNCTION_MARKER(0x800F2484u, "SCUS_942.40");
     return EnableEventPSX(handle);
 }
 
-sint32 sub_800FE894(uint32 handle)
+sint32 sf_TestEvent(uint32 handle)
 {
     FUNCTION_MARKER(0x800FE894u, "SCUS_942.40");
     return TestEvent(handle);

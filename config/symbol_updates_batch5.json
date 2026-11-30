@@ -1,0 +1,1720 @@
+{
+  "schema_version": 1,
+  "scope": "Corroborated inferred prototype identities for existing upstream functions only; no new functions, algorithms, ABI/backend changes, original local names, source ownership or matching bytes.",
+  "renamed_unique_addresses": 19,
+  "renamed_definition_count": 20,
+  "function_definitions_preserved": true,
+  "entries": [
+    {
+      "old_name": "sub_80016AE0",
+      "new_name": "sf_GameSysIsTime",
+      "original_symbol": "GameSysIsTime",
+      "retail_address": "0x80016ae0",
+      "prototype_address": "0x800165d8",
+      "origin_files": [
+        "game_batch63.c"
+      ],
+      "identity_evidence": "complete_entry_with_independent_existing_paired_named_global_references",
+      "implementation_status": "Existing upstream body; identifier-only inferred counterpart name, no new algorithm/byte/behavior/hardware verification.",
+      "code_bytes_added": 0,
+      "original_name_status": "inferred_retail_transfer_direct_prototype_MAP",
+      "source_ownership": "unknown",
+      "original_local_names_and_C_declarations": "unknown_unchanged",
+      "reviewed_identity": {
+        "bounded_entry_extent_bytes": 28,
+        "research_span_bytes": 28,
+        "research_window_trailing_bytes": 0,
+        "trailing_bytes_are_zero_alignment_only": true,
+        "prototype_bounded_entry_sha256": "c6f68b2efb2f965adc0beeb6cb54bfb516cabeeacee2d172b163096431091f58",
+        "retail_bounded_entry_sha256": "481a5a9cdbc872979945a2ae3f7143cafb6922ec2bf78f0cf38299fdec18ec2f",
+        "prototype_sha256": "c6f68b2efb2f965adc0beeb6cb54bfb516cabeeacee2d172b163096431091f58",
+        "retail_sha256": "481a5a9cdbc872979945a2ae3f7143cafb6922ec2bf78f0cf38299fdec18ec2f",
+        "raw_equal": false,
+        "full_normalized_equal": true,
+        "retail_previous_jrra": true,
+        "prototype_previous_jrra": true,
+        "retail_direct_refs": [
+          {
+            "pc": "0x80026148",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x80063228",
+            "kind": "jal"
+          }
+        ],
+        "prototype_direct_refs": [
+          {
+            "pc": "0x80027b54",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x8006337c",
+            "kind": "jal"
+          }
+        ],
+        "paired_relocation_refs": [
+          {
+            "relative_pc": "0x4",
+            "prototype": {
+              "kind": "absolute",
+              "address": "0x801103b0"
+            },
+            "retail": {
+              "kind": "absolute",
+              "address": "0x80116a88"
+            }
+          }
+        ],
+        "independent_existing_global_anchors": [
+          {
+            "name": "gExeTick",
+            "prototype": "0x801103B0",
+            "retail": "0x80116A88",
+            "status": "multi_function_reference_candidate",
+            "independent_span_votes": 2,
+            "relative_pc": "0x4",
+            "scope": "Existingmulti-functionreferencecandidateanchor;notneworiginalobject/typeproof."
+          }
+        ],
+        "independent_paired_named_caller_anchors": [],
+        "corroboration": "complete_entry_with_independent_existing_paired_named_global_references",
+        "direct_prototype_MAP_name": [
+          "GameSysIsTime"
+        ],
+        "reviewed_terminal_transfer_site": "0x80016af4",
+        "source_presence_is_not_implementation_verification": true
+      }
+    },
+    {
+      "old_name": "sub_8003550C",
+      "new_name": "sf_JoystickDirInputDeactivate",
+      "original_symbol": "JoystickDirInputDeactivate",
+      "retail_address": "0x8003550c",
+      "prototype_address": "0x800360d8",
+      "origin_files": [
+        "game_batch148.c"
+      ],
+      "identity_evidence": "paired_CFG_reachable_callsite_in_existing_named_caller",
+      "implementation_status": "Existing upstream body; identifier-only inferred counterpart name, no new algorithm/byte/behavior/hardware verification.",
+      "code_bytes_added": 0,
+      "original_name_status": "inferred_retail_transfer_direct_prototype_MAP",
+      "source_ownership": "unknown",
+      "original_local_names_and_C_declarations": "unknown_unchanged",
+      "reviewed_identity": {
+        "bounded_entry_extent_bytes": 24,
+        "research_span_bytes": 24,
+        "research_window_trailing_bytes": 0,
+        "trailing_bytes_are_zero_alignment_only": true,
+        "prototype_bounded_entry_sha256": "b82b6d185a127913b5419697ce2a7256dcdbb4bc3fc3c9ef98997f3adc4daedc",
+        "retail_bounded_entry_sha256": "f95a40fdde09d1358e0dea2b1811ce649d16ff383281573b067e9fac3335b11c",
+        "prototype_sha256": "b82b6d185a127913b5419697ce2a7256dcdbb4bc3fc3c9ef98997f3adc4daedc",
+        "retail_sha256": "f95a40fdde09d1358e0dea2b1811ce649d16ff383281573b067e9fac3335b11c",
+        "raw_equal": false,
+        "full_normalized_equal": true,
+        "retail_previous_jrra": true,
+        "prototype_previous_jrra": true,
+        "retail_direct_refs": [
+          {
+            "pc": "0x80025838",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x8002584c",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x80039654",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x800396c0",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x80046afc",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x8004759c",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x800476f0",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x8004787c",
+            "kind": "jal"
+          }
+        ],
+        "prototype_direct_refs": [
+          {
+            "pc": "0x800272b4",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x800272c8",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x80039d28",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x80039d94",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x8004824c",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x8004833c",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x8004835c",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x8004846c",
+            "kind": "jal"
+          }
+        ],
+        "paired_relocation_refs": [
+          {
+            "relative_pc": "0x4",
+            "prototype": {
+              "kind": "absolute",
+              "address": "0x80105804"
+            },
+            "retail": {
+              "kind": "absolute",
+              "address": "0x8010bca8"
+            }
+          },
+          {
+            "relative_pc": "0xc",
+            "prototype": {
+              "kind": "absolute",
+              "address": "0x80105808"
+            },
+            "retail": {
+              "kind": "absolute",
+              "address": "0x8010bcac"
+            }
+          }
+        ],
+        "independent_existing_global_anchors": [],
+        "independent_paired_named_caller_anchors": [
+          {
+            "caller": "JoystickGobjTeleport_ByXZLookAtPoint",
+            "prototype": "0x80039D40",
+            "retail": "0x8003966C",
+            "research_window": 108,
+            "caller_original_mapping_status": "short_span_callee_corroborated_candidate",
+            "prototype_callsite": "0x80039d94",
+            "retail_callsite": "0x800396c0",
+            "relative_callsite": "0x54",
+            "whole_window_normalized_equal": true,
+            "callsite_CFG_reachable_from_named_entry_both": true,
+            "scope": "CFG-reachablecallsitewithinalreadyacceptednamedcaller;researchwindowisnotclaimedawholeverifiedfunction/allbytes. Callsassumedpossiblyreturning,noCPUexception/hardwaretimingclaim.",
+            "prototype_window_sha256": "301710b438abdb0bd2d6d3d4bd8c1ad79fbfecad853d174994dd4e8617cb0f5b",
+            "prototype_normalized_window_sha256": "ef3eaa0c2cf16705752c588d3cd1d7573dc33524f22234499844c83e4df33ebe",
+            "retail_window_sha256": "5e32465502a83e8e92e628bcf5011e9345ca834d55ed4a41bf809002c9911a06",
+            "retail_normalized_window_sha256": "ef3eaa0c2cf16705752c588d3cd1d7573dc33524f22234499844c83e4df33ebe"
+          }
+        ],
+        "corroboration": "paired_CFG_reachable_callsite_in_existing_named_caller",
+        "direct_prototype_MAP_name": [
+          "JoystickDirInputDeactivate"
+        ],
+        "reviewed_terminal_transfer_site": "0x8003551c",
+        "source_presence_is_not_implementation_verification": true
+      }
+    },
+    {
+      "old_name": "sub_80055530",
+      "new_name": "sf_getShift",
+      "original_symbol": "getShift",
+      "retail_address": "0x80055530",
+      "prototype_address": "0x80056f94",
+      "origin_files": [
+        "game_batch34.c"
+      ],
+      "identity_evidence": "distinctive_complete_raw_equal_signed_loop_plus_direct_call_and_both_entry_boundaries",
+      "implementation_status": "Existing upstream body; identifier-only inferred counterpart name, no new algorithm/byte/behavior/hardware verification.",
+      "code_bytes_added": 0,
+      "original_name_status": "inferred_retail_transfer_direct_prototype_MAP",
+      "source_ownership": "unknown",
+      "original_local_names_and_C_declarations": "unknown_unchanged",
+      "reviewed_identity": {
+        "bounded_entry_extent_bytes": 28,
+        "research_span_bytes": 28,
+        "research_window_trailing_bytes": 0,
+        "trailing_bytes_are_zero_alignment_only": true,
+        "prototype_bounded_entry_sha256": "a78e0b598409ee3c8c860f3690afd22d42d89101faee721bb97d674acc70b317",
+        "retail_bounded_entry_sha256": "a78e0b598409ee3c8c860f3690afd22d42d89101faee721bb97d674acc70b317",
+        "prototype_sha256": "a78e0b598409ee3c8c860f3690afd22d42d89101faee721bb97d674acc70b317",
+        "retail_sha256": "a78e0b598409ee3c8c860f3690afd22d42d89101faee721bb97d674acc70b317",
+        "raw_equal": true,
+        "full_normalized_equal": true,
+        "retail_previous_jrra": true,
+        "prototype_previous_jrra": true,
+        "retail_direct_refs": [
+          {
+            "pc": "0x80055604",
+            "kind": "jal"
+          }
+        ],
+        "prototype_direct_refs": [
+          {
+            "pc": "0x80057068",
+            "kind": "jal"
+          }
+        ],
+        "paired_relocation_refs": [],
+        "independent_existing_global_anchors": [],
+        "independent_paired_named_caller_anchors": [],
+        "corroboration": "distinctive_complete_raw_equal_signed_loop_plus_direct_call_and_both_entry_boundaries",
+        "direct_prototype_MAP_name": [
+          "getShift"
+        ],
+        "reviewed_terminal_transfer_site": "0x80055544",
+        "source_presence_is_not_implementation_verification": true
+      }
+    },
+    {
+      "old_name": "sub_80082EC0",
+      "new_name": "sf_UnpauseTerrainStream",
+      "original_symbol": "UnpauseTerrainStream",
+      "retail_address": "0x80082ec0",
+      "prototype_address": "0x80082644",
+      "origin_files": [
+        "game_batch34.c"
+      ],
+      "identity_evidence": "paired_CFG_reachable_callsite_in_existing_named_caller",
+      "implementation_status": "Existing upstream body; identifier-only inferred counterpart name, no new algorithm/byte/behavior/hardware verification.",
+      "code_bytes_added": 0,
+      "original_name_status": "inferred_retail_transfer_direct_prototype_MAP",
+      "source_ownership": "unknown",
+      "original_local_names_and_C_declarations": "unknown_unchanged",
+      "reviewed_identity": {
+        "bounded_entry_extent_bytes": 20,
+        "research_span_bytes": 20,
+        "research_window_trailing_bytes": 0,
+        "trailing_bytes_are_zero_alignment_only": true,
+        "prototype_bounded_entry_sha256": "2ef6f60d722e35ead2f4033cdaba630efbf6f5b9613a4bddb9ad104fe2aab073",
+        "retail_bounded_entry_sha256": "35c696ce72f9c8627f5cc36e9d77d30fd88fbb73f3a6e554fe5a5eb1ca556d0a",
+        "prototype_sha256": "2ef6f60d722e35ead2f4033cdaba630efbf6f5b9613a4bddb9ad104fe2aab073",
+        "retail_sha256": "35c696ce72f9c8627f5cc36e9d77d30fd88fbb73f3a6e554fe5a5eb1ca556d0a",
+        "raw_equal": false,
+        "full_normalized_equal": true,
+        "retail_previous_jrra": true,
+        "prototype_previous_jrra": true,
+        "retail_direct_refs": [
+          {
+            "pc": "0x80014ecc",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x80015eb8",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x80016228",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x80016310",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x80016318",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x800165e4",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x8006c4c4",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x8006c7e4",
+            "kind": "jal"
+          }
+        ],
+        "prototype_direct_refs": [
+          {
+            "pc": "0x80014a5c",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x80015a9c",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x80015da8",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x80015e9c",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x80015ea4",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x80016120",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x8006abc0",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x8006ada0",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x800819fc",
+            "kind": "jal"
+          }
+        ],
+        "paired_relocation_refs": [
+          {
+            "relative_pc": "0x0",
+            "prototype": {
+              "kind": "gp",
+              "address": "0x8010fa10"
+            },
+            "retail": {
+              "kind": "gp",
+              "address": "0x801160a0"
+            }
+          },
+          {
+            "relative_pc": "0x8",
+            "prototype": {
+              "kind": "absolute",
+              "address": "0x80106ad8"
+            },
+            "retail": {
+              "kind": "absolute",
+              "address": "0x8010d024"
+            }
+          }
+        ],
+        "independent_existing_global_anchors": [
+          {
+            "name": "gTerrainStreamPause",
+            "prototype": "0x8010FA10",
+            "retail": "0x801160A0",
+            "status": "multi_function_reference_candidate",
+            "independent_span_votes": 2,
+            "relative_pc": "0x0",
+            "scope": "Existingmulti-functionreferencecandidateanchor;notneworiginalobject/typeproof."
+          }
+        ],
+        "independent_paired_named_caller_anchors": [
+          {
+            "caller": "SysUnhalt",
+            "prototype": "0x80015DA0",
+            "retail": "0x80016220",
+            "research_window": 44,
+            "caller_original_mapping_status": "relocation_unique_candidate",
+            "prototype_callsite": "0x80015da8",
+            "retail_callsite": "0x80016228",
+            "relative_callsite": "0x8",
+            "whole_window_normalized_equal": true,
+            "callsite_CFG_reachable_from_named_entry_both": true,
+            "scope": "CFG-reachablecallsitewithinalreadyacceptednamedcaller;researchwindowisnotclaimedawholeverifiedfunction/allbytes. Callsassumedpossiblyreturning,noCPUexception/hardwaretimingclaim.",
+            "prototype_window_sha256": "66169077ae67e52a93083b066558f3aa1ddbecd1fa3a5e3a3b2af13fbb0eb727",
+            "prototype_normalized_window_sha256": "32e1129eb2ebef39f1532937a16b804a7180844898e9ace58b1609af6980acbc",
+            "retail_window_sha256": "4bc887e950b508e9fb04012b16152a2e45e9628df0ad9a84bf82932365449314",
+            "retail_normalized_window_sha256": "32e1129eb2ebef39f1532937a16b804a7180844898e9ace58b1609af6980acbc"
+          }
+        ],
+        "corroboration": "paired_CFG_reachable_callsite_in_existing_named_caller",
+        "direct_prototype_MAP_name": [
+          "UnpauseTerrainStream"
+        ],
+        "reviewed_terminal_transfer_site": "0x80082ecc",
+        "source_presence_is_not_implementation_verification": true
+      }
+    },
+    {
+      "old_name": "sub_800CB570",
+      "new_name": "sf_EGSDisplayFogOn",
+      "original_symbol": "EGSDisplayFogOn",
+      "retail_address": "0x800cb570",
+      "prototype_address": "0x800c5d54",
+      "origin_files": [
+        "game_batch35.c",
+        "game_batch38.c"
+      ],
+      "identity_evidence": "paired_CFG_reachable_callsite_in_existing_named_caller",
+      "implementation_status": "Existing upstream body; identifier-only inferred counterpart name, no new algorithm/byte/behavior/hardware verification.",
+      "code_bytes_added": 0,
+      "original_name_status": "inferred_retail_transfer_direct_prototype_MAP",
+      "source_ownership": "unknown",
+      "original_local_names_and_C_declarations": "unknown_unchanged",
+      "reviewed_identity": {
+        "bounded_entry_extent_bytes": 16,
+        "research_span_bytes": 16,
+        "research_window_trailing_bytes": 0,
+        "trailing_bytes_are_zero_alignment_only": true,
+        "prototype_bounded_entry_sha256": "5c568777368c26b5a5613323f310d7930d29f17825893cf9b63a4137bc63e7d4",
+        "retail_bounded_entry_sha256": "5c568777368c26b5a5613323f310d7930d29f17825893cf9b63a4137bc63e7d4",
+        "prototype_sha256": "5c568777368c26b5a5613323f310d7930d29f17825893cf9b63a4137bc63e7d4",
+        "retail_sha256": "5c568777368c26b5a5613323f310d7930d29f17825893cf9b63a4137bc63e7d4",
+        "raw_equal": true,
+        "full_normalized_equal": true,
+        "retail_previous_jrra": true,
+        "prototype_previous_jrra": true,
+        "retail_direct_refs": [
+          {
+            "pc": "0x800173bc",
+            "kind": "jal"
+          }
+        ],
+        "prototype_direct_refs": [
+          {
+            "pc": "0x800170d8",
+            "kind": "jal"
+          }
+        ],
+        "paired_relocation_refs": [],
+        "independent_existing_global_anchors": [],
+        "independent_paired_named_caller_anchors": [
+          {
+            "caller": "LevelSetupLights",
+            "prototype": "0x800170AC",
+            "retail": "0x80017390",
+            "research_window": 92,
+            "caller_original_mapping_status": "relocation_unique_candidate",
+            "prototype_callsite": "0x800170d8",
+            "retail_callsite": "0x800173bc",
+            "relative_callsite": "0x2c",
+            "whole_window_normalized_equal": true,
+            "callsite_CFG_reachable_from_named_entry_both": true,
+            "scope": "CFG-reachablecallsitewithinalreadyacceptednamedcaller;researchwindowisnotclaimedawholeverifiedfunction/allbytes. Callsassumedpossiblyreturning,noCPUexception/hardwaretimingclaim.",
+            "prototype_window_sha256": "aeb53baf711d5651ef9362fe73fe8c99da2a28ff909c4e47d77208de761f544e",
+            "prototype_normalized_window_sha256": "752daf80ec4a5b746e4fee4ad90a9c1bbc1b22b47ab256df6793e8414ec5bf26",
+            "retail_window_sha256": "98d154516bdfb889c2483585f040ae8f5c424daca0dfc5db485585235726c5f8",
+            "retail_normalized_window_sha256": "752daf80ec4a5b746e4fee4ad90a9c1bbc1b22b47ab256df6793e8414ec5bf26"
+          }
+        ],
+        "corroboration": "paired_CFG_reachable_callsite_in_existing_named_caller",
+        "direct_prototype_MAP_name": [
+          "EGSDisplayFogOn"
+        ],
+        "reviewed_terminal_transfer_site": "0x800cb578",
+        "source_presence_is_not_implementation_verification": true
+      }
+    },
+    {
+      "old_name": "sub_800CD624",
+      "new_name": "sf_EGSDisplayPointSourceParams",
+      "original_symbol": "EGSDisplayPointSourceParams",
+      "retail_address": "0x800cd624",
+      "prototype_address": "0x800c7d94",
+      "origin_files": [
+        "game_batch63.c"
+      ],
+      "identity_evidence": "paired_CFG_reachable_callsite_in_existing_named_caller",
+      "implementation_status": "Existing upstream body; identifier-only inferred counterpart name, no new algorithm/byte/behavior/hardware verification.",
+      "code_bytes_added": 0,
+      "original_name_status": "inferred_retail_transfer_direct_prototype_MAP",
+      "source_ownership": "unknown",
+      "original_local_names_and_C_declarations": "unknown_unchanged",
+      "reviewed_identity": {
+        "bounded_entry_extent_bytes": 12,
+        "research_span_bytes": 12,
+        "research_window_trailing_bytes": 0,
+        "trailing_bytes_are_zero_alignment_only": true,
+        "prototype_bounded_entry_sha256": "7bdb11009a325054a69e084eb418022653d0a10902883b178ba63ce9eef3eb0b",
+        "retail_bounded_entry_sha256": "7bdb11009a325054a69e084eb418022653d0a10902883b178ba63ce9eef3eb0b",
+        "prototype_sha256": "7bdb11009a325054a69e084eb418022653d0a10902883b178ba63ce9eef3eb0b",
+        "retail_sha256": "7bdb11009a325054a69e084eb418022653d0a10902883b178ba63ce9eef3eb0b",
+        "raw_equal": true,
+        "full_normalized_equal": true,
+        "retail_previous_jrra": true,
+        "prototype_previous_jrra": true,
+        "retail_direct_refs": [
+          {
+            "pc": "0x8004bdb8",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x8004d56c",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x8004d754",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x800508f4",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x80050a7c",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x80055ea8",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x80055f0c",
+            "kind": "jal"
+          }
+        ],
+        "prototype_direct_refs": [
+          {
+            "pc": "0x80025b90",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x8004c6ac",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x8004e004",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x8004e1cc",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x80051348",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x800514d0",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x800579ac",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x80057a40",
+            "kind": "jal"
+          }
+        ],
+        "paired_relocation_refs": [],
+        "independent_existing_global_anchors": [],
+        "independent_paired_named_caller_anchors": [
+          {
+            "caller": "ParticleUpdateGrenadeLauncher",
+            "prototype": "0x800513D4",
+            "retail": "0x80050980",
+            "research_window": 304,
+            "caller_original_mapping_status": "relocation_edge_corroborated_candidate",
+            "prototype_callsite": "0x800514d0",
+            "retail_callsite": "0x80050a7c",
+            "relative_callsite": "0xfc",
+            "whole_window_normalized_equal": true,
+            "callsite_CFG_reachable_from_named_entry_both": true,
+            "scope": "CFG-reachablecallsitewithinalreadyacceptednamedcaller;researchwindowisnotclaimedawholeverifiedfunction/allbytes. Callsassumedpossiblyreturning,noCPUexception/hardwaretimingclaim.",
+            "prototype_window_sha256": "aaa9980f4eb3b5962a8723f410cb6dfcc5c7ebc5260e7487ae39d73a39c17739",
+            "prototype_normalized_window_sha256": "a5853c56fff685b438f66f163026850fb543229d441ea1e80f9a2e4a1adbcd29",
+            "retail_window_sha256": "2d1fbfbf28fbcb3cadddd8745aac7e5d27360251ae5cc65e121d1f281d4e66b2",
+            "retail_normalized_window_sha256": "a5853c56fff685b438f66f163026850fb543229d441ea1e80f9a2e4a1adbcd29"
+          }
+        ],
+        "corroboration": "paired_CFG_reachable_callsite_in_existing_named_caller",
+        "direct_prototype_MAP_name": [
+          "EGSDisplayPointSourceParams"
+        ],
+        "reviewed_terminal_transfer_site": "0x800cd628",
+        "source_presence_is_not_implementation_verification": true
+      }
+    },
+    {
+      "old_name": "sub_800DE3FC",
+      "new_name": "sf_EGSMemAvail",
+      "original_symbol": "EGSMemAvail",
+      "retail_address": "0x800de3fc",
+      "prototype_address": "0x800d801c",
+      "origin_files": [
+        "game_batch63.c"
+      ],
+      "identity_evidence": "complete_entry_with_independent_existing_paired_named_global_references",
+      "implementation_status": "Existing upstream body; identifier-only inferred counterpart name, no new algorithm/byte/behavior/hardware verification.",
+      "code_bytes_added": 0,
+      "original_name_status": "inferred_retail_transfer_direct_prototype_MAP",
+      "source_ownership": "unknown",
+      "original_local_names_and_C_declarations": "unknown_unchanged",
+      "reviewed_identity": {
+        "bounded_entry_extent_bytes": 16,
+        "research_span_bytes": 16,
+        "research_window_trailing_bytes": 0,
+        "trailing_bytes_are_zero_alignment_only": true,
+        "prototype_bounded_entry_sha256": "450d73009068799406c872e7e26aabb12c301468274f48df54ed430560a9b806",
+        "retail_bounded_entry_sha256": "7a9ca9dcca56b77de0b8a8ede752166ba2e19a7343c8672a37457d1678f5dd7b",
+        "prototype_sha256": "450d73009068799406c872e7e26aabb12c301468274f48df54ed430560a9b806",
+        "retail_sha256": "7a9ca9dcca56b77de0b8a8ede752166ba2e19a7343c8672a37457d1678f5dd7b",
+        "raw_equal": false,
+        "full_normalized_equal": true,
+        "retail_previous_jrra": true,
+        "prototype_previous_jrra": true,
+        "retail_direct_refs": [
+          {
+            "pc": "0x8001487c",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x80015f80",
+            "kind": "jal"
+          }
+        ],
+        "prototype_direct_refs": [
+          {
+            "pc": "0x80014700",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x80015b3c",
+            "kind": "jal"
+          }
+        ],
+        "paired_relocation_refs": [
+          {
+            "relative_pc": "0x0",
+            "prototype": {
+              "kind": "gp",
+              "address": "0x8010ff2c"
+            },
+            "retail": {
+              "kind": "gp",
+              "address": "0x801165ec"
+            }
+          },
+          {
+            "relative_pc": "0x4",
+            "prototype": {
+              "kind": "gp",
+              "address": "0x8010ff28"
+            },
+            "retail": {
+              "kind": "gp",
+              "address": "0x801165e8"
+            }
+          }
+        ],
+        "independent_existing_global_anchors": [
+          {
+            "name": "gStaticChunkCurrent",
+            "prototype": "0x8010FF2C",
+            "retail": "0x801165EC",
+            "status": "multi_function_reference_candidate",
+            "independent_span_votes": 3,
+            "relative_pc": "0x0",
+            "scope": "Existingmulti-functionreferencecandidateanchor;notneworiginalobject/typeproof."
+          },
+          {
+            "name": "gStaticChunk",
+            "prototype": "0x8010FF28",
+            "retail": "0x801165E8",
+            "status": "multi_function_reference_candidate",
+            "independent_span_votes": 3,
+            "relative_pc": "0x4",
+            "scope": "Existingmulti-functionreferencecandidateanchor;notneworiginalobject/typeproof."
+          }
+        ],
+        "independent_paired_named_caller_anchors": [],
+        "corroboration": "complete_entry_with_independent_existing_paired_named_global_references",
+        "direct_prototype_MAP_name": [
+          "EGSMemAvail"
+        ],
+        "reviewed_terminal_transfer_site": "0x800de404",
+        "source_presence_is_not_implementation_verification": true
+      }
+    },
+    {
+      "old_name": "sub_800EB8BC",
+      "new_name": "sf_SetDQA",
+      "original_symbol": "SetDQA",
+      "retail_address": "0x800eb8bc",
+      "prototype_address": "0x800e550c",
+      "origin_files": [
+        "game_batch106.c"
+      ],
+      "identity_evidence": "paired_CFG_reachable_callsite_in_existing_named_caller",
+      "implementation_status": "Existing upstream body; identifier-only inferred counterpart name, no new algorithm/byte/behavior/hardware verification.",
+      "code_bytes_added": 0,
+      "original_name_status": "inferred_retail_transfer_direct_prototype_MAP",
+      "source_ownership": "unknown",
+      "original_local_names_and_C_declarations": "unknown_unchanged",
+      "reviewed_identity": {
+        "bounded_entry_extent_bytes": 12,
+        "research_span_bytes": 12,
+        "research_window_trailing_bytes": 0,
+        "trailing_bytes_are_zero_alignment_only": true,
+        "prototype_bounded_entry_sha256": "137430d515cfca2b9014536398a80cdb7341660e9b7ae4b91b8ffbe4fe866406",
+        "retail_bounded_entry_sha256": "137430d515cfca2b9014536398a80cdb7341660e9b7ae4b91b8ffbe4fe866406",
+        "prototype_sha256": "137430d515cfca2b9014536398a80cdb7341660e9b7ae4b91b8ffbe4fe866406",
+        "retail_sha256": "137430d515cfca2b9014536398a80cdb7341660e9b7ae4b91b8ffbe4fe866406",
+        "raw_equal": true,
+        "full_normalized_equal": true,
+        "retail_previous_jrra": true,
+        "prototype_previous_jrra": true,
+        "retail_direct_refs": [
+          {
+            "pc": "0x800e9bd8",
+            "kind": "jal"
+          }
+        ],
+        "prototype_direct_refs": [
+          {
+            "pc": "0x800e3828",
+            "kind": "jal"
+          }
+        ],
+        "paired_relocation_refs": [],
+        "independent_existing_global_anchors": [],
+        "independent_paired_named_caller_anchors": [
+          {
+            "caller": "GsSetFogParam",
+            "prototype": "0x800E3814",
+            "retail": "0x800E9BC4",
+            "research_window": 80,
+            "caller_original_mapping_status": "relocation_unique_candidate",
+            "prototype_callsite": "0x800e3828",
+            "retail_callsite": "0x800e9bd8",
+            "relative_callsite": "0x14",
+            "whole_window_normalized_equal": true,
+            "callsite_CFG_reachable_from_named_entry_both": true,
+            "scope": "CFG-reachablecallsitewithinalreadyacceptednamedcaller;researchwindowisnotclaimedawholeverifiedfunction/allbytes. Callsassumedpossiblyreturning,noCPUexception/hardwaretimingclaim.",
+            "prototype_window_sha256": "89ae3f0b48a28bc3300515d4b92efeef3a1677d026b0d431060cf6fb7843ee03",
+            "prototype_normalized_window_sha256": "7379a550779b8c09586d84208ca50a2b3567991722614a29bd0f1fa713212498",
+            "retail_window_sha256": "0c1c37550ff8797d45dc010377d8d84a17e2d7783ed8222080e10549500adb74",
+            "retail_normalized_window_sha256": "7379a550779b8c09586d84208ca50a2b3567991722614a29bd0f1fa713212498"
+          }
+        ],
+        "corroboration": "paired_CFG_reachable_callsite_in_existing_named_caller",
+        "direct_prototype_MAP_name": [
+          "SetDQA"
+        ],
+        "source_presence_is_not_implementation_verification": true
+      }
+    },
+    {
+      "old_name": "sub_800EB8C8",
+      "new_name": "sf_SetDQB",
+      "original_symbol": "SetDQB",
+      "retail_address": "0x800eb8c8",
+      "prototype_address": "0x800e5518",
+      "origin_files": [
+        "game_batch106.c"
+      ],
+      "identity_evidence": "paired_CFG_reachable_callsite_in_existing_named_caller",
+      "implementation_status": "Existing upstream body; identifier-only inferred counterpart name, no new algorithm/byte/behavior/hardware verification.",
+      "code_bytes_added": 0,
+      "original_name_status": "inferred_retail_transfer_direct_prototype_MAP",
+      "source_ownership": "unknown",
+      "original_local_names_and_C_declarations": "unknown_unchanged",
+      "reviewed_identity": {
+        "bounded_entry_extent_bytes": 12,
+        "research_span_bytes": 12,
+        "research_window_trailing_bytes": 0,
+        "trailing_bytes_are_zero_alignment_only": true,
+        "prototype_bounded_entry_sha256": "82fe222ec657dc8d11063c998d2a78c33a8c451f20b4c3e8f96d693f9a091070",
+        "retail_bounded_entry_sha256": "82fe222ec657dc8d11063c998d2a78c33a8c451f20b4c3e8f96d693f9a091070",
+        "prototype_sha256": "82fe222ec657dc8d11063c998d2a78c33a8c451f20b4c3e8f96d693f9a091070",
+        "retail_sha256": "82fe222ec657dc8d11063c998d2a78c33a8c451f20b4c3e8f96d693f9a091070",
+        "raw_equal": true,
+        "full_normalized_equal": true,
+        "retail_previous_jrra": true,
+        "prototype_previous_jrra": true,
+        "retail_direct_refs": [
+          {
+            "pc": "0x800e9be4",
+            "kind": "jal"
+          }
+        ],
+        "prototype_direct_refs": [
+          {
+            "pc": "0x800e3834",
+            "kind": "jal"
+          }
+        ],
+        "paired_relocation_refs": [],
+        "independent_existing_global_anchors": [],
+        "independent_paired_named_caller_anchors": [
+          {
+            "caller": "GsSetFogParam",
+            "prototype": "0x800E3814",
+            "retail": "0x800E9BC4",
+            "research_window": 80,
+            "caller_original_mapping_status": "relocation_unique_candidate",
+            "prototype_callsite": "0x800e3834",
+            "retail_callsite": "0x800e9be4",
+            "relative_callsite": "0x20",
+            "whole_window_normalized_equal": true,
+            "callsite_CFG_reachable_from_named_entry_both": true,
+            "scope": "CFG-reachablecallsitewithinalreadyacceptednamedcaller;researchwindowisnotclaimedawholeverifiedfunction/allbytes. Callsassumedpossiblyreturning,noCPUexception/hardwaretimingclaim.",
+            "prototype_window_sha256": "89ae3f0b48a28bc3300515d4b92efeef3a1677d026b0d431060cf6fb7843ee03",
+            "prototype_normalized_window_sha256": "7379a550779b8c09586d84208ca50a2b3567991722614a29bd0f1fa713212498",
+            "retail_window_sha256": "0c1c37550ff8797d45dc010377d8d84a17e2d7783ed8222080e10549500adb74",
+            "retail_normalized_window_sha256": "7379a550779b8c09586d84208ca50a2b3567991722614a29bd0f1fa713212498"
+          }
+        ],
+        "corroboration": "paired_CFG_reachable_callsite_in_existing_named_caller",
+        "direct_prototype_MAP_name": [
+          "SetDQB"
+        ],
+        "source_presence_is_not_implementation_verification": true
+      }
+    },
+    {
+      "old_name": "sub_800EB8D4",
+      "new_name": "sf_ReadGeomScreen",
+      "original_symbol": "ReadGeomScreen",
+      "retail_address": "0x800eb8d4",
+      "prototype_address": "0x800e5524",
+      "origin_files": [
+        "game_batch63.c"
+      ],
+      "identity_evidence": "paired_CFG_reachable_callsite_in_existing_named_caller",
+      "implementation_status": "Existing upstream body; identifier-only inferred counterpart name, no new algorithm/byte/behavior/hardware verification.",
+      "code_bytes_added": 0,
+      "original_name_status": "inferred_retail_transfer_direct_prototype_MAP",
+      "source_ownership": "unknown",
+      "original_local_names_and_C_declarations": "unknown_unchanged",
+      "reviewed_identity": {
+        "bounded_entry_extent_bytes": 12,
+        "research_span_bytes": 16,
+        "research_window_trailing_bytes": 4,
+        "trailing_bytes_are_zero_alignment_only": true,
+        "prototype_bounded_entry_sha256": "4ecf2f5bbdb450de400e5eeafac260aaf27c3f5d36b3f67ef8ceb47855a2e800",
+        "retail_bounded_entry_sha256": "4ecf2f5bbdb450de400e5eeafac260aaf27c3f5d36b3f67ef8ceb47855a2e800",
+        "prototype_sha256": "b3356f0421db089d59eebe1202c02ccafca4bd5b4725444814c37178a2e3d866",
+        "retail_sha256": "b3356f0421db089d59eebe1202c02ccafca4bd5b4725444814c37178a2e3d866",
+        "raw_equal": true,
+        "full_normalized_equal": true,
+        "retail_previous_jrra": true,
+        "prototype_previous_jrra": true,
+        "retail_direct_refs": [
+          {
+            "pc": "0x800e8530",
+            "kind": "jal"
+          }
+        ],
+        "prototype_direct_refs": [
+          {
+            "pc": "0x800e2180",
+            "kind": "jal"
+          }
+        ],
+        "paired_relocation_refs": [],
+        "independent_existing_global_anchors": [],
+        "independent_paired_named_caller_anchors": [
+          {
+            "caller": "GsSortSprite",
+            "prototype": "0x800E1F04",
+            "retail": "0x800E82B4",
+            "research_window": 1280,
+            "caller_original_mapping_status": "relocation_edge_corroborated_candidate",
+            "prototype_callsite": "0x800e2180",
+            "retail_callsite": "0x800e8530",
+            "relative_callsite": "0x27c",
+            "whole_window_normalized_equal": true,
+            "callsite_CFG_reachable_from_named_entry_both": true,
+            "scope": "CFG-reachablecallsitewithinalreadyacceptednamedcaller;researchwindowisnotclaimedawholeverifiedfunction/allbytes. Callsassumedpossiblyreturning,noCPUexception/hardwaretimingclaim.",
+            "prototype_window_sha256": "4efcee702237f099eccd41f45371eb1cd1d827b46ac8ea1cdeafd8f12297f97a",
+            "prototype_normalized_window_sha256": "46e6ee7a853d53fa3541afadd4349d871ffe92a0a4ea9fe72994cefaf62d5b20",
+            "retail_window_sha256": "42e00a59558fe7a85d41f8b0e77bbf8fffe2fc76cb181ee336fdfa251d179142",
+            "retail_normalized_window_sha256": "46e6ee7a853d53fa3541afadd4349d871ffe92a0a4ea9fe72994cefaf62d5b20"
+          }
+        ],
+        "corroboration": "paired_CFG_reachable_callsite_in_existing_named_caller",
+        "direct_prototype_MAP_name": [
+          "ReadGeomScreen"
+        ],
+        "source_presence_is_not_implementation_verification": true
+      }
+    },
+    {
+      "old_name": "sub_800EB924",
+      "new_name": "sf_SetGeomScreen",
+      "original_symbol": "SetGeomScreen",
+      "retail_address": "0x800eb924",
+      "prototype_address": "0x800e5574",
+      "origin_files": [
+        "game_batch72.c"
+      ],
+      "identity_evidence": "paired_CFG_reachable_callsite_in_existing_named_caller",
+      "implementation_status": "Existing upstream body; identifier-only inferred counterpart name, no new algorithm/byte/behavior/hardware verification.",
+      "code_bytes_added": 0,
+      "original_name_status": "inferred_retail_transfer_direct_prototype_MAP",
+      "source_ownership": "unknown",
+      "original_local_names_and_C_declarations": "unknown_unchanged",
+      "reviewed_identity": {
+        "bounded_entry_extent_bytes": 12,
+        "research_span_bytes": 16,
+        "research_window_trailing_bytes": 4,
+        "trailing_bytes_are_zero_alignment_only": true,
+        "prototype_bounded_entry_sha256": "d8c79a8c2661cba5b0c79fdf925407b5a4945c383bb0c8c293287878a693cac2",
+        "retail_bounded_entry_sha256": "d8c79a8c2661cba5b0c79fdf925407b5a4945c383bb0c8c293287878a693cac2",
+        "prototype_sha256": "05167a2e53143880036b5e3fcdcc28b55b50d5149904a3779121cbe420cd8e20",
+        "retail_sha256": "05167a2e53143880036b5e3fcdcc28b55b50d5149904a3779121cbe420cd8e20",
+        "raw_equal": true,
+        "full_normalized_equal": true,
+        "retail_previous_jrra": false,
+        "prototype_previous_jrra": false,
+        "retail_direct_refs": [
+          {
+            "pc": "0x800e95bc",
+            "kind": "jal"
+          }
+        ],
+        "prototype_direct_refs": [
+          {
+            "pc": "0x800e320c",
+            "kind": "jal"
+          }
+        ],
+        "paired_relocation_refs": [],
+        "independent_existing_global_anchors": [],
+        "independent_paired_named_caller_anchors": [
+          {
+            "caller": "GsSetProjection",
+            "prototype": "0x800E3204",
+            "retail": "0x800E95B4",
+            "research_window": 32,
+            "caller_original_mapping_status": "short_span_multi_caller_candidate",
+            "prototype_callsite": "0x800e320c",
+            "retail_callsite": "0x800e95bc",
+            "relative_callsite": "0x8",
+            "whole_window_normalized_equal": true,
+            "callsite_CFG_reachable_from_named_entry_both": true,
+            "scope": "CFG-reachablecallsitewithinalreadyacceptednamedcaller;researchwindowisnotclaimedawholeverifiedfunction/allbytes. Callsassumedpossiblyreturning,noCPUexception/hardwaretimingclaim.",
+            "prototype_window_sha256": "c453369a03703a4f9d15cfbd6516e1bf0015745db589a49b91dea88882691b5a",
+            "prototype_normalized_window_sha256": "20c3a8daad2ca1ef691428fa27cad0dd0e0113eeae8224c3066e369cf4b7a5f1",
+            "retail_window_sha256": "773d2d6e14683859f38b85f2755b448292e8350f47b53e403f093d379d64aa7e",
+            "retail_normalized_window_sha256": "20c3a8daad2ca1ef691428fa27cad0dd0e0113eeae8224c3066e369cf4b7a5f1"
+          }
+        ],
+        "corroboration": "paired_CFG_reachable_callsite_in_existing_named_caller",
+        "direct_prototype_MAP_name": [
+          "SetGeomScreen"
+        ],
+        "source_presence_is_not_implementation_verification": true
+      }
+    },
+    {
+      "old_name": "sub_800EC8A4",
+      "new_name": "sf_strlen",
+      "original_symbol": "strlen",
+      "retail_address": "0x800ec8a4",
+      "prototype_address": "0x800e64f4",
+      "origin_files": [
+        "game_native_startup.c"
+      ],
+      "identity_evidence": "paired_CFG_reachable_callsite_in_existing_named_caller",
+      "implementation_status": "Existing upstream body; identifier-only inferred counterpart name, no new algorithm/byte/behavior/hardware verification.",
+      "code_bytes_added": 0,
+      "original_name_status": "inferred_retail_transfer_direct_prototype_MAP",
+      "source_ownership": "unknown",
+      "original_local_names_and_C_declarations": "unknown_unchanged",
+      "reviewed_identity": {
+        "bounded_entry_extent_bytes": 12,
+        "research_span_bytes": 16,
+        "research_window_trailing_bytes": 4,
+        "trailing_bytes_are_zero_alignment_only": true,
+        "prototype_bounded_entry_sha256": "9b43b77c5973b779161d6023dd1eb3e629d2aa60aa1efeaf828361bb1cf3c862",
+        "retail_bounded_entry_sha256": "9b43b77c5973b779161d6023dd1eb3e629d2aa60aa1efeaf828361bb1cf3c862",
+        "prototype_sha256": "7d701a6c38df07874933366d84a7b3237a2cf2743de3c3a1c93e5731fa36d484",
+        "retail_sha256": "7d701a6c38df07874933366d84a7b3237a2cf2743de3c3a1c93e5731fa36d484",
+        "raw_equal": true,
+        "full_normalized_equal": true,
+        "retail_previous_jrra": false,
+        "prototype_previous_jrra": false,
+        "retail_direct_refs": [
+          {
+            "pc": "0x800178bc",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x80017b60",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x80017cb8",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x80017d3c",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x8002d7ec",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x8006b3b8",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x80086f2c",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x8008c300",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x8008cd60",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x800ed048",
+            "kind": "jal"
+          }
+        ],
+        "prototype_direct_refs": [
+          {
+            "pc": "0x8001727c",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x80017804",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x8001789c",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x8006a1a8",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x8007f354",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x80084044",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x80085cb8",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x8008a9b8",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x8008b18c",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x8008ed8c",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x80090088",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x800e6c88",
+            "kind": "jal"
+          }
+        ],
+        "paired_relocation_refs": [],
+        "independent_existing_global_anchors": [],
+        "independent_paired_named_caller_anchors": [
+          {
+            "caller": "LevelObjectivesIncomplete",
+            "prototype": "0x80017874",
+            "retail": "0x80017B38",
+            "research_window": 120,
+            "caller_original_mapping_status": "relocation_unique_candidate",
+            "prototype_callsite": "0x8001789c",
+            "retail_callsite": "0x80017b60",
+            "relative_callsite": "0x28",
+            "whole_window_normalized_equal": true,
+            "callsite_CFG_reachable_from_named_entry_both": true,
+            "scope": "CFG-reachablecallsitewithinalreadyacceptednamedcaller;researchwindowisnotclaimedawholeverifiedfunction/allbytes. Callsassumedpossiblyreturning,noCPUexception/hardwaretimingclaim.",
+            "prototype_window_sha256": "8a6880ae8ec07efdfa038afe39d522a1e7dbc1795d3f1042119f5f711bba046f",
+            "prototype_normalized_window_sha256": "56fcb3aa7e1a025349efb6268fe3f53295a04668163139336ec7b7ff53508ae5",
+            "retail_window_sha256": "1766d1d3ec406b473fbb76c464eac9358c8e0bd836f27def6ea4c6e348178aaa",
+            "retail_normalized_window_sha256": "56fcb3aa7e1a025349efb6268fe3f53295a04668163139336ec7b7ff53508ae5"
+          }
+        ],
+        "corroboration": "paired_CFG_reachable_callsite_in_existing_named_caller",
+        "direct_prototype_MAP_name": [
+          "strlen"
+        ],
+        "reviewed_terminal_transfer_site": "0x800ec8ac",
+        "source_presence_is_not_implementation_verification": true
+      }
+    },
+    {
+      "old_name": "sub_800EC8B4",
+      "new_name": "sf_strchr",
+      "original_symbol": "strchr",
+      "retail_address": "0x800ec8b4",
+      "prototype_address": "0x800e6504",
+      "origin_files": [
+        "game_native_startup.c"
+      ],
+      "identity_evidence": "paired_CFG_reachable_callsite_in_existing_named_caller",
+      "implementation_status": "Existing upstream body; identifier-only inferred counterpart name, no new algorithm/byte/behavior/hardware verification.",
+      "code_bytes_added": 0,
+      "original_name_status": "inferred_retail_transfer_direct_prototype_MAP",
+      "source_ownership": "unknown",
+      "original_local_names_and_C_declarations": "unknown_unchanged",
+      "reviewed_identity": {
+        "bounded_entry_extent_bytes": 12,
+        "research_span_bytes": 16,
+        "research_window_trailing_bytes": 4,
+        "trailing_bytes_are_zero_alignment_only": true,
+        "prototype_bounded_entry_sha256": "45199c6cd00f00cd3a9304fabd30e00c33c4eaf25647c67aa0a6f28227b6ded6",
+        "retail_bounded_entry_sha256": "45199c6cd00f00cd3a9304fabd30e00c33c4eaf25647c67aa0a6f28227b6ded6",
+        "prototype_sha256": "6f69cbe6599e19e3853059faa973b937e9373d138a3cf0512604aad6027d000f",
+        "retail_sha256": "6f69cbe6599e19e3853059faa973b937e9373d138a3cf0512604aad6027d000f",
+        "raw_equal": true,
+        "full_normalized_equal": true,
+        "retail_previous_jrra": false,
+        "prototype_previous_jrra": false,
+        "retail_direct_refs": [
+          {
+            "pc": "0x800deb9c",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x800df0bc",
+            "kind": "jal"
+          }
+        ],
+        "prototype_direct_refs": [
+          {
+            "pc": "0x8007f368",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x800d880c",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x800d8d48",
+            "kind": "jal"
+          }
+        ],
+        "paired_relocation_refs": [],
+        "independent_existing_global_anchors": [],
+        "independent_paired_named_caller_anchors": [
+          {
+            "caller": "EGSFileSearchCD",
+            "prototype": "0x800D87C0",
+            "retail": "0x800DEB50",
+            "research_window": 248,
+            "caller_original_mapping_status": "relocation_edge_corroborated_candidate",
+            "prototype_callsite": "0x800d880c",
+            "retail_callsite": "0x800deb9c",
+            "relative_callsite": "0x4c",
+            "whole_window_normalized_equal": true,
+            "callsite_CFG_reachable_from_named_entry_both": true,
+            "scope": "CFG-reachablecallsitewithinalreadyacceptednamedcaller;researchwindowisnotclaimedawholeverifiedfunction/allbytes. Callsassumedpossiblyreturning,noCPUexception/hardwaretimingclaim.",
+            "prototype_window_sha256": "2913ec86da7e3366a500c431812eaadbd0d1be0782ec87fea321ecf38c5c46ec",
+            "prototype_normalized_window_sha256": "bb84530daa5e16100eedd5ff79da6ac06ece1f64ad829f662960f37821e07433",
+            "retail_window_sha256": "9fc1f99c1b9ff1f795d6a09c9cd9dccd51d533cb874cb35580df72b3b1988c39",
+            "retail_normalized_window_sha256": "bb84530daa5e16100eedd5ff79da6ac06ece1f64ad829f662960f37821e07433"
+          }
+        ],
+        "corroboration": "paired_CFG_reachable_callsite_in_existing_named_caller",
+        "direct_prototype_MAP_name": [
+          "strchr"
+        ],
+        "reviewed_terminal_transfer_site": "0x800ec8bc",
+        "source_presence_is_not_implementation_verification": true
+      }
+    },
+    {
+      "old_name": "sub_800EC8C4",
+      "new_name": "sf_strrchr",
+      "original_symbol": "strrchr",
+      "retail_address": "0x800ec8c4",
+      "prototype_address": "0x800e6514",
+      "origin_files": [
+        "game_native_startup.c"
+      ],
+      "identity_evidence": "paired_CFG_reachable_callsite_in_existing_named_caller",
+      "implementation_status": "Existing upstream body; identifier-only inferred counterpart name, no new algorithm/byte/behavior/hardware verification.",
+      "code_bytes_added": 0,
+      "original_name_status": "inferred_retail_transfer_direct_prototype_MAP",
+      "source_ownership": "unknown",
+      "original_local_names_and_C_declarations": "unknown_unchanged",
+      "reviewed_identity": {
+        "bounded_entry_extent_bytes": 12,
+        "research_span_bytes": 16,
+        "research_window_trailing_bytes": 4,
+        "trailing_bytes_are_zero_alignment_only": true,
+        "prototype_bounded_entry_sha256": "f67b5b90802b5f904a23edd8b73c9d27bb89dd8de7587332f701c9b96c327611",
+        "retail_bounded_entry_sha256": "f67b5b90802b5f904a23edd8b73c9d27bb89dd8de7587332f701c9b96c327611",
+        "prototype_sha256": "0164d297d907a08c301c118c43b6ac5872163f6821751e97fdc6b2d7de3183aa",
+        "retail_sha256": "0164d297d907a08c301c118c43b6ac5872163f6821751e97fdc6b2d7de3183aa",
+        "raw_equal": true,
+        "full_normalized_equal": true,
+        "retail_previous_jrra": false,
+        "prototype_previous_jrra": false,
+        "retail_direct_refs": [
+          {
+            "pc": "0x800deb80",
+            "kind": "jal"
+          }
+        ],
+        "prototype_direct_refs": [
+          {
+            "pc": "0x800d87f0",
+            "kind": "jal"
+          }
+        ],
+        "paired_relocation_refs": [],
+        "independent_existing_global_anchors": [],
+        "independent_paired_named_caller_anchors": [
+          {
+            "caller": "EGSFileSearchCD",
+            "prototype": "0x800D87C0",
+            "retail": "0x800DEB50",
+            "research_window": 248,
+            "caller_original_mapping_status": "relocation_edge_corroborated_candidate",
+            "prototype_callsite": "0x800d87f0",
+            "retail_callsite": "0x800deb80",
+            "relative_callsite": "0x30",
+            "whole_window_normalized_equal": true,
+            "callsite_CFG_reachable_from_named_entry_both": true,
+            "scope": "CFG-reachablecallsitewithinalreadyacceptednamedcaller;researchwindowisnotclaimedawholeverifiedfunction/allbytes. Callsassumedpossiblyreturning,noCPUexception/hardwaretimingclaim.",
+            "prototype_window_sha256": "2913ec86da7e3366a500c431812eaadbd0d1be0782ec87fea321ecf38c5c46ec",
+            "prototype_normalized_window_sha256": "bb84530daa5e16100eedd5ff79da6ac06ece1f64ad829f662960f37821e07433",
+            "retail_window_sha256": "9fc1f99c1b9ff1f795d6a09c9cd9dccd51d533cb874cb35580df72b3b1988c39",
+            "retail_normalized_window_sha256": "bb84530daa5e16100eedd5ff79da6ac06ece1f64ad829f662960f37821e07433"
+          }
+        ],
+        "corroboration": "paired_CFG_reachable_callsite_in_existing_named_caller",
+        "direct_prototype_MAP_name": [
+          "strrchr"
+        ],
+        "reviewed_terminal_transfer_site": "0x800ec8cc",
+        "source_presence_is_not_implementation_verification": true
+      }
+    },
+    {
+      "old_name": "sub_800EC8E4",
+      "new_name": "sf_memset",
+      "original_symbol": "memset",
+      "retail_address": "0x800ec8e4",
+      "prototype_address": "0x800e6534",
+      "origin_files": [
+        "game_native_startup.c"
+      ],
+      "identity_evidence": "paired_CFG_reachable_callsite_in_existing_named_caller",
+      "implementation_status": "Existing upstream body; identifier-only inferred counterpart name, no new algorithm/byte/behavior/hardware verification.",
+      "code_bytes_added": 0,
+      "original_name_status": "inferred_retail_transfer_direct_prototype_MAP",
+      "source_ownership": "unknown",
+      "original_local_names_and_C_declarations": "unknown_unchanged",
+      "reviewed_identity": {
+        "bounded_entry_extent_bytes": 12,
+        "research_span_bytes": 16,
+        "research_window_trailing_bytes": 4,
+        "trailing_bytes_are_zero_alignment_only": true,
+        "prototype_bounded_entry_sha256": "f04ff290d8053868357d3a75a3a8b859334ae5afe7b4d68d46515a313cd462da",
+        "retail_bounded_entry_sha256": "f04ff290d8053868357d3a75a3a8b859334ae5afe7b4d68d46515a313cd462da",
+        "prototype_sha256": "b37fa2b9db10059f918f356ec2d8e6130006a52a972c8c07b335c8ac9cc07f58",
+        "retail_sha256": "b37fa2b9db10059f918f356ec2d8e6130006a52a972c8c07b335c8ac9cc07f58",
+        "raw_equal": true,
+        "full_normalized_equal": true,
+        "retail_previous_jrra": false,
+        "prototype_previous_jrra": false,
+        "retail_direct_refs": [
+          {
+            "pc": "0x80018094",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x8001fdd4",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x8008e8cc",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x8008f77c",
+            "kind": "jal"
+          }
+        ],
+        "prototype_direct_refs": [
+          {
+            "pc": "0x80017cd4",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x8001fb2c",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x8008d654",
+            "kind": "jal"
+          }
+        ],
+        "paired_relocation_refs": [],
+        "independent_existing_global_anchors": [],
+        "independent_paired_named_caller_anchors": [
+          {
+            "caller": "CameraInit",
+            "prototype": "0x80017C54",
+            "retail": "0x80018014",
+            "research_window": 684,
+            "caller_original_mapping_status": "relocation_edge_corroborated_candidate",
+            "prototype_callsite": "0x80017cd4",
+            "retail_callsite": "0x80018094",
+            "relative_callsite": "0x80",
+            "whole_window_normalized_equal": true,
+            "callsite_CFG_reachable_from_named_entry_both": true,
+            "scope": "CFG-reachablecallsitewithinalreadyacceptednamedcaller;researchwindowisnotclaimedawholeverifiedfunction/allbytes. Callsassumedpossiblyreturning,noCPUexception/hardwaretimingclaim.",
+            "prototype_window_sha256": "d3905f9b8419d387046ab27491c29da0b6e46cce3e51eda64cc77321c0c87d10",
+            "prototype_normalized_window_sha256": "c8dc503a8fd2cbe02526a183beb47ea56263843ac215cbf330e60a472ee3dcd8",
+            "retail_window_sha256": "9e8b3b285ec4ae6605ac4380f57088caf11e988c93d7cddbc3d5f4f3dcf917a2",
+            "retail_normalized_window_sha256": "c8dc503a8fd2cbe02526a183beb47ea56263843ac215cbf330e60a472ee3dcd8"
+          }
+        ],
+        "corroboration": "paired_CFG_reachable_callsite_in_existing_named_caller",
+        "direct_prototype_MAP_name": [
+          "memset"
+        ],
+        "reviewed_terminal_transfer_site": "0x800ec8ec",
+        "source_presence_is_not_implementation_verification": true
+      }
+    },
+    {
+      "old_name": "sub_800F2474",
+      "new_name": "sf_OpenEvent",
+      "original_symbol": "OpenEvent",
+      "retail_address": "0x800f2474",
+      "prototype_address": "0x800ec064",
+      "origin_files": [
+        "game_batch75.c"
+      ],
+      "identity_evidence": "paired_CFG_reachable_callsite_in_existing_named_caller",
+      "implementation_status": "Existing upstream body; identifier-only inferred counterpart name, no new algorithm/byte/behavior/hardware verification.",
+      "code_bytes_added": 0,
+      "original_name_status": "inferred_retail_transfer_direct_prototype_MAP",
+      "source_ownership": "unknown",
+      "original_local_names_and_C_declarations": "unknown_unchanged",
+      "reviewed_identity": {
+        "bounded_entry_extent_bytes": 12,
+        "research_span_bytes": 16,
+        "research_window_trailing_bytes": 4,
+        "trailing_bytes_are_zero_alignment_only": true,
+        "prototype_bounded_entry_sha256": "836f0e0a8413aabe596d01d3caa02911d25cb8381476610f35490ee31acee142",
+        "retail_bounded_entry_sha256": "836f0e0a8413aabe596d01d3caa02911d25cb8381476610f35490ee31acee142",
+        "prototype_sha256": "aa2854c7ca7498981559c2cfb0cf50c38dc043d106fa21e86877f5e27aa9139e",
+        "retail_sha256": "aa2854c7ca7498981559c2cfb0cf50c38dc043d106fa21e86877f5e27aa9139e",
+        "raw_equal": true,
+        "full_normalized_equal": true,
+        "retail_previous_jrra": false,
+        "prototype_previous_jrra": false,
+        "retail_direct_refs": [
+          {
+            "pc": "0x800f243c",
+            "kind": "jal"
+          }
+        ],
+        "prototype_direct_refs": [
+          {
+            "pc": "0x800ec02c",
+            "kind": "jal"
+          }
+        ],
+        "paired_relocation_refs": [],
+        "independent_existing_global_anchors": [],
+        "independent_paired_named_caller_anchors": [
+          {
+            "caller": "SpuStart",
+            "prototype": "0x800EBFEC",
+            "retail": "0x800F23FC",
+            "research_window": 120,
+            "caller_original_mapping_status": "relocation_edge_corroborated_candidate",
+            "prototype_callsite": "0x800ec02c",
+            "retail_callsite": "0x800f243c",
+            "relative_callsite": "0x40",
+            "whole_window_normalized_equal": true,
+            "callsite_CFG_reachable_from_named_entry_both": true,
+            "scope": "CFG-reachablecallsitewithinalreadyacceptednamedcaller;researchwindowisnotclaimedawholeverifiedfunction/allbytes. Callsassumedpossiblyreturning,noCPUexception/hardwaretimingclaim.",
+            "prototype_window_sha256": "23a95907b45d5857ce3161aa6916dd6ad5351b63c2b51db44d91d0662377797a",
+            "prototype_normalized_window_sha256": "f55b577a46da352b22f3d149a23b256df05f1af480f53cde7f1ade39eac9345c",
+            "retail_window_sha256": "d53bba123ec7fef6a6593c7e4dd0a56d3162a01880206e366d505a76ccbea1ef",
+            "retail_normalized_window_sha256": "f55b577a46da352b22f3d149a23b256df05f1af480f53cde7f1ade39eac9345c"
+          }
+        ],
+        "corroboration": "paired_CFG_reachable_callsite_in_existing_named_caller",
+        "direct_prototype_MAP_name": [
+          "OpenEvent"
+        ],
+        "reviewed_terminal_transfer_site": "0x800f247c",
+        "source_presence_is_not_implementation_verification": true
+      }
+    },
+    {
+      "old_name": "sub_800F2484",
+      "new_name": "sf_EnableEvent",
+      "original_symbol": "EnableEvent",
+      "retail_address": "0x800f2484",
+      "prototype_address": "0x800ec074",
+      "origin_files": [
+        "game_batch75.c"
+      ],
+      "identity_evidence": "paired_CFG_reachable_callsite_in_existing_named_caller",
+      "implementation_status": "Existing upstream body; identifier-only inferred counterpart name, no new algorithm/byte/behavior/hardware verification.",
+      "code_bytes_added": 0,
+      "original_name_status": "inferred_retail_transfer_direct_prototype_MAP",
+      "source_ownership": "unknown",
+      "original_local_names_and_C_declarations": "unknown_unchanged",
+      "reviewed_identity": {
+        "bounded_entry_extent_bytes": 12,
+        "research_span_bytes": 16,
+        "research_window_trailing_bytes": 4,
+        "trailing_bytes_are_zero_alignment_only": true,
+        "prototype_bounded_entry_sha256": "bb630b11b300ca136ec849b32f013e682b1df95abbe8a39ee561b3751d68c1d1",
+        "retail_bounded_entry_sha256": "bb630b11b300ca136ec849b32f013e682b1df95abbe8a39ee561b3751d68c1d1",
+        "prototype_sha256": "9aa900f79f4f3f07620ef5ea343fd0cde1e29aed0a802b106c3efed374300412",
+        "retail_sha256": "9aa900f79f4f3f07620ef5ea343fd0cde1e29aed0a802b106c3efed374300412",
+        "raw_equal": true,
+        "full_normalized_equal": true,
+        "retail_previous_jrra": false,
+        "prototype_previous_jrra": false,
+        "retail_direct_refs": [
+          {
+            "pc": "0x800f244c",
+            "kind": "jal"
+          }
+        ],
+        "prototype_direct_refs": [
+          {
+            "pc": "0x800ec03c",
+            "kind": "jal"
+          }
+        ],
+        "paired_relocation_refs": [],
+        "independent_existing_global_anchors": [],
+        "independent_paired_named_caller_anchors": [
+          {
+            "caller": "SpuStart",
+            "prototype": "0x800EBFEC",
+            "retail": "0x800F23FC",
+            "research_window": 120,
+            "caller_original_mapping_status": "relocation_edge_corroborated_candidate",
+            "prototype_callsite": "0x800ec03c",
+            "retail_callsite": "0x800f244c",
+            "relative_callsite": "0x50",
+            "whole_window_normalized_equal": true,
+            "callsite_CFG_reachable_from_named_entry_both": true,
+            "scope": "CFG-reachablecallsitewithinalreadyacceptednamedcaller;researchwindowisnotclaimedawholeverifiedfunction/allbytes. Callsassumedpossiblyreturning,noCPUexception/hardwaretimingclaim.",
+            "prototype_window_sha256": "23a95907b45d5857ce3161aa6916dd6ad5351b63c2b51db44d91d0662377797a",
+            "prototype_normalized_window_sha256": "f55b577a46da352b22f3d149a23b256df05f1af480f53cde7f1ade39eac9345c",
+            "retail_window_sha256": "d53bba123ec7fef6a6593c7e4dd0a56d3162a01880206e366d505a76ccbea1ef",
+            "retail_normalized_window_sha256": "f55b577a46da352b22f3d149a23b256df05f1af480f53cde7f1ade39eac9345c"
+          }
+        ],
+        "corroboration": "paired_CFG_reachable_callsite_in_existing_named_caller",
+        "direct_prototype_MAP_name": [
+          "EnableEvent"
+        ],
+        "reviewed_terminal_transfer_site": "0x800f248c",
+        "source_presence_is_not_implementation_verification": true
+      }
+    },
+    {
+      "old_name": "sub_800FB08C",
+      "new_name": "sf__spu_getInTransfer",
+      "original_symbol": "_spu_getInTransfer",
+      "retail_address": "0x800fb08c",
+      "prototype_address": "0x800f4c7c",
+      "origin_files": [
+        "game_batch34.c"
+      ],
+      "identity_evidence": "complete_entry_with_independent_existing_paired_named_global_references",
+      "implementation_status": "Existing upstream body; identifier-only inferred counterpart name, no new algorithm/byte/behavior/hardware verification.",
+      "code_bytes_added": 0,
+      "original_name_status": "inferred_retail_transfer_direct_prototype_MAP",
+      "source_ownership": "unknown",
+      "original_local_names_and_C_declarations": "unknown_unchanged",
+      "reviewed_identity": {
+        "bounded_entry_extent_bytes": 24,
+        "research_span_bytes": 24,
+        "research_window_trailing_bytes": 0,
+        "trailing_bytes_are_zero_alignment_only": true,
+        "prototype_bounded_entry_sha256": "f547337fac7a98f18a1f66df54fd5458da3cb9d167864bd10632e6bb8ed8cfba",
+        "retail_bounded_entry_sha256": "8194f6711b91d49191f3ecdb4fb7efc9a322b99d475fdda769bb735b222a5058",
+        "prototype_sha256": "f547337fac7a98f18a1f66df54fd5458da3cb9d167864bd10632e6bb8ed8cfba",
+        "retail_sha256": "8194f6711b91d49191f3ecdb4fb7efc9a322b99d475fdda769bb735b222a5058",
+        "raw_equal": false,
+        "full_normalized_equal": true,
+        "retail_previous_jrra": true,
+        "prototype_previous_jrra": true,
+        "retail_direct_refs": [
+          {
+            "pc": "0x800fe038",
+            "kind": "jal"
+          }
+        ],
+        "prototype_direct_refs": [
+          {
+            "pc": "0x800f7c28",
+            "kind": "jal"
+          }
+        ],
+        "paired_relocation_refs": [
+          {
+            "relative_pc": "0x4",
+            "prototype": {
+              "kind": "absolute",
+              "address": "0x8010eac4"
+            },
+            "retail": {
+              "kind": "absolute",
+              "address": "0x8011512c"
+            }
+          }
+        ],
+        "independent_existing_global_anchors": [
+          {
+            "name": "_spu_inTransfer",
+            "prototype": "0x8010EAC4",
+            "retail": "0x8011512C",
+            "status": "multi_function_reference_candidate",
+            "independent_span_votes": 5,
+            "relative_pc": "0x4",
+            "scope": "Existingmulti-functionreferencecandidateanchor;notneworiginalobject/typeproof."
+          }
+        ],
+        "independent_paired_named_caller_anchors": [],
+        "corroboration": "complete_entry_with_independent_existing_paired_named_global_references",
+        "direct_prototype_MAP_name": [
+          "_spu_getInTransfer"
+        ],
+        "reviewed_terminal_transfer_site": "0x800fb09c",
+        "source_presence_is_not_implementation_verification": true
+      }
+    },
+    {
+      "old_name": "sub_800FE894",
+      "new_name": "sf_TestEvent",
+      "original_symbol": "TestEvent",
+      "retail_address": "0x800fe894",
+      "prototype_address": "0x800f8484",
+      "origin_files": [
+        "game_batch75.c"
+      ],
+      "identity_evidence": "paired_CFG_reachable_callsite_in_existing_named_caller",
+      "implementation_status": "Existing upstream body; identifier-only inferred counterpart name, no new algorithm/byte/behavior/hardware verification.",
+      "code_bytes_added": 0,
+      "original_name_status": "inferred_retail_transfer_direct_prototype_MAP",
+      "source_ownership": "unknown",
+      "original_local_names_and_C_declarations": "unknown_unchanged",
+      "reviewed_identity": {
+        "bounded_entry_extent_bytes": 12,
+        "research_span_bytes": 16,
+        "research_window_trailing_bytes": 4,
+        "trailing_bytes_are_zero_alignment_only": true,
+        "prototype_bounded_entry_sha256": "5d756c5ef10f08bb8b4ef9304c79b2a3924ce3bea546c70a70a457bd6de497aa",
+        "retail_bounded_entry_sha256": "5d756c5ef10f08bb8b4ef9304c79b2a3924ce3bea546c70a70a457bd6de497aa",
+        "prototype_sha256": "310222cdbb94b7d9048f6ddb2026f00bb8c20b4a9745d4c20b85f4f421dbcad6",
+        "retail_sha256": "310222cdbb94b7d9048f6ddb2026f00bb8c20b4a9745d4c20b85f4f421dbcad6",
+        "raw_equal": true,
+        "full_normalized_equal": true,
+        "retail_previous_jrra": false,
+        "prototype_previous_jrra": false,
+        "retail_direct_refs": [
+          {
+            "pc": "0x800fe82c",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x800fe84c",
+            "kind": "jal"
+          }
+        ],
+        "prototype_direct_refs": [
+          {
+            "pc": "0x800f841c",
+            "kind": "jal"
+          },
+          {
+            "pc": "0x800f843c",
+            "kind": "jal"
+          }
+        ],
+        "paired_relocation_refs": [],
+        "independent_existing_global_anchors": [],
+        "independent_paired_named_caller_anchors": [
+          {
+            "caller": "SpuIsTransferCompleted",
+            "prototype": "0x800F83D4",
+            "retail": "0x800FE7E4",
+            "research_window": 176,
+            "caller_original_mapping_status": "relocation_unique_candidate",
+            "prototype_callsite": "0x800f841c",
+            "retail_callsite": "0x800fe82c",
+            "relative_callsite": "0x48",
+            "whole_window_normalized_equal": true,
+            "callsite_CFG_reachable_from_named_entry_both": true,
+            "scope": "CFG-reachablecallsitewithinalreadyacceptednamedcaller;researchwindowisnotclaimedawholeverifiedfunction/allbytes. Callsassumedpossiblyreturning,noCPUexception/hardwaretimingclaim.",
+            "prototype_window_sha256": "9f14722188d978681aa0e3f1030fa72295ca0b51d7ab1e38745d53097bf252c2",
+            "prototype_normalized_window_sha256": "8edcb3aebafed1a5b751f0d43dad8aae8ee428509564369346621dd1008780ce",
+            "retail_window_sha256": "bed53c2e40f7eb6444a5a7ab2242e60f09ac33ae6e75e12da81530aef77492c7",
+            "retail_normalized_window_sha256": "8edcb3aebafed1a5b751f0d43dad8aae8ee428509564369346621dd1008780ce"
+          },
+          {
+            "caller": "SpuIsTransferCompleted",
+            "prototype": "0x800F83D4",
+            "retail": "0x800FE7E4",
+            "research_window": 176,
+            "caller_original_mapping_status": "relocation_unique_candidate",
+            "prototype_callsite": "0x800f843c",
+            "retail_callsite": "0x800fe84c",
+            "relative_callsite": "0x68",
+            "whole_window_normalized_equal": true,
+            "callsite_CFG_reachable_from_named_entry_both": true,
+            "scope": "CFG-reachablecallsitewithinalreadyacceptednamedcaller;researchwindowisnotclaimedawholeverifiedfunction/allbytes. Callsassumedpossiblyreturning,noCPUexception/hardwaretimingclaim.",
+            "prototype_window_sha256": "9f14722188d978681aa0e3f1030fa72295ca0b51d7ab1e38745d53097bf252c2",
+            "prototype_normalized_window_sha256": "8edcb3aebafed1a5b751f0d43dad8aae8ee428509564369346621dd1008780ce",
+            "retail_window_sha256": "bed53c2e40f7eb6444a5a7ab2242e60f09ac33ae6e75e12da81530aef77492c7",
+            "retail_normalized_window_sha256": "8edcb3aebafed1a5b751f0d43dad8aae8ee428509564369346621dd1008780ce"
+          }
+        ],
+        "corroboration": "paired_CFG_reachable_callsite_in_existing_named_caller",
+        "direct_prototype_MAP_name": [
+          "TestEvent"
+        ],
+        "reviewed_terminal_transfer_site": "0x800fe89c",
+        "source_presence_is_not_implementation_verification": true
+      }
+    }
+  ],
+  "historical_manifests_unchanged": true,
+  "atomic_application_required": true,
+  "source_base": "Existing upstream bodies, signatures and backend retained by checked simultaneous C identifier substitution; no new source implementation.",
+  "evidence": "Authored address, boundary, hash and corroborating reference metadata in each reviewed_identity; no original bytes, assembly or linker-map payload.",
+  "matching_code_bytes_added": 0,
+  "evidence_inputs": {
+    "prototype_exe_sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85",
+    "retail_10_11_exe_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+    "map_sha256": "b9a37cd5c91c29698b4f7fc35dd3bc712b360125f5c804678f53601b988eb85f",
+    "comparison_core_csv_sha256": "ade024b531ba385ef17f8b9e78105583c9f4dfef60617e6b17a3596692572b86",
+    "comparison_data_csv_sha256": "8a3a034b1ed2e78860491290f2d80c156edc8f647a5ba643f3d77fd8c05637af"
+  }
+}

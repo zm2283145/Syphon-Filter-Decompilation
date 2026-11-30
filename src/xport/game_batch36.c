@@ -1050,8 +1050,8 @@ uint32 sub_8001629C(void)
     sf_EGSDeviceGraphicsSetColorMode(0);
     sub_800CADE4(0, 0);
     sub_8013E8F4();
-    sub_80082EC0();
-    sub_80082EC0();
+    sf_UnpauseTerrainStream();
+    sf_UnpauseTerrainStream();
     if (*SF_DRAFT_PTR(_DWORD, (v2 + 16)) == 3)
         sub_80016094();
     if ((*SF_DRAFT_PTR(uint8, 0x8013D558u)))
@@ -1119,7 +1119,7 @@ sint32 sub_80035D58(uint32 a1)
     int v14;
 
     v2 = (*SF_DRAFT_PTR(uint32, 0x8010BB9Cu));
-    v3 = *SF_DRAFT_PTR(_DWORD, (76 * (*SF_DRAFT_PTR(uint32, 0x801169D4u)) + (*SF_DRAFT_PTR(uint32, SF_ADDR_gameObjectsInfo)) + 52));
+    v3 = *SF_DRAFT_PTR(_DWORD, (76 * (*SF_DRAFT_PTR(uint32, SF_ADDR_gCASJoystickGobjID)) + (*SF_DRAFT_PTR(uint32, SF_ADDR_gameObjectsInfo)) + 52));
     native_a1[88] = native_a1[89];
     result = 8;
     v5 = 0;

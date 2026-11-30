@@ -273,7 +273,7 @@ uint32 sub_800C973C(uint32 a1, sint32 a2)
                 v22 = (uint16)v22;
             SF_DRAFT_PTR(uint32, 0x8012FD14u)[v24] = v22;
         }
-        if (*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2068)) && v123)
+        if (*SF_DRAFT_PTR(_DWORD, (SF_ADDR_gTextureAnimationList)) && v123)
             sf_EGSDisplayRunTextureAnimations();
         if (*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2192)))
         {
@@ -596,7 +596,7 @@ uint32 sub_800C973C(uint32 a1, sint32 a2)
             sub_800D769C();
         }
         result = 0;
-        ++*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2080));
+        ++*SF_DRAFT_PTR(_DWORD, (SF_ADDR_dTicks));
     }
     return result;
 }
@@ -908,7 +908,7 @@ uint32 sub_80086EA0(uint32 a1, uint32 a2)
         return 0xFFFF;
     v8 = *SF_DRAFT_PTR(__int16, (v6 + 4));
     v9 = *SF_DRAFT_PTR(_WORD, (v6 + 6));
-    v12 = sub_800EC8A4(a2);
+    v12 = sf_strlen(a2);
     v24 = v8;
     if (v12 > 0)
     {

@@ -555,69 +555,7 @@ sint32 sub_8001B120(uint32 a1)
 
 // FUNCTION_MARKER 0x80016834u 0x80016834
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-void sub_80016834(sint32 a1, sint32 a2, sint32 a3)
-{
-    FUNCTION_MARKER(0x80016834u, "SCUS_942.40");
-    int v3 = SF_DRAFT_GP;
-    int v5;
-    _DWORD *v8;
-    int v9;
-    int *v10;
-    int *v11;
-    BOOL v12;
-
-    v5 = *SF_DRAFT_PTR(_DWORD, (v3 + 3368));
-    if (v5)
-    {
-        while (1)
-        {
-            v8 = SF_DRAFT_PTR(_DWORD, r_u32(v5));
-            if (*SF_DRAFT_PTR(_DWORD, r_u32(v5)) == a1 && v8[2] == a3)
-                break;
-            v5 = *SF_DRAFT_PTR(_DWORD, (v5 + 8));
-            if (!v5)
-                goto LABEL_8;
-        }
-        if (a2)
-        {
-            v8[1] = a2;
-        }
-        else
-        {
-            sf_EGSListRemove(0x80116990u, (uint32)v5);
-            *v8 = 0;
-        }
-    }
-    else
-    {
-    LABEL_8:
-        v9 = 0;
-        if (a2)
-        {
-            v10 = SF_DRAFT_PTR(uint32, 0x80116BA8u);
-            while (1)
-            {
-                v11 = v10;
-                v12 = v9 < 16;
-                if (!*v10)
-                    break;
-                ++v9;
-                v10 += 3;
-                if (v9 >= 16)
-                {
-                    v12 = v9 < 16;
-                    break;
-                }
-            }
-            if (!v12)
-                sf_EGSDebugAssert(1, 0, 0x8001009Cu, 1967);
-            *v11 = a1;
-            v11[1] = a2;
-            v11[2] = a3;
-            sf_EGSListAdd(0x80116990u, (sint32)sf_draft_guest_address(v11));
-        }
-    }
-}
+/* sub_80016834 moved unchanged to s/system.c; direct compiled assertion path. */
 
 // FUNCTION_MARKER 0x800E0E88u 0x800e0e88
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
@@ -1035,41 +973,7 @@ uint32 sub_800C794C(void)
 
 // FUNCTION_MARKER 0x80080494u 0x80080494
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_80080494(sint32 a1)
-{
-    FUNCTION_MARKER(0x80080494u, "SCUS_942.40");
-    int v1 = SF_DRAFT_GP;
-    _DWORD *v2;
-    int v3;
-    uint8 *v4;
-    unsigned int v5;
-    int v6;
-    bool v7;
-    int v8;
-    char *v9;
-
-    v2 = SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, (v1 + 3372)) + 60 * a1));
-    v3 = *v2;
-    v4 = SF_DRAFT_PTR(uint8, v2[1]);
-    v5 = *((_DWORD *)v4 + 34);
-    *SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, (*v2 + 16)) + 32)) = sf_draft_guest_address(v4);
-    v6 = *v4 >> 4;
-    v7 = v6 < *SF_DRAFT_PTR(__int16, (v1 + 1026));
-    *((_WORD *)v4 + 1) = a1;
-    if (!v7)
-        sf_EGSDebugAssert(1, 0, 0x80012350u, 345);
-    v8 = 0;
-    v9 = SF_DRAFT_PTR(char, 0x80127CA8u + 32u * (uint32)v6);
-    do
-    {
-        if ((v5 & 1) != 0 && !*v9)
-            sf_StreamVramPage(v8, v6);
-        ++v9;
-        ++v8;
-        v5 >>= 1;
-    } while (v8 < 32);
-    return sf_GSAddAnim((uint32)v3);
-}
+/* sub_80080494 moved unchanged to s/terrain.c; direct compiled assertion path. */
 
 // FUNCTION_MARKER 0x800D0DA8u 0x800d0da8
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
@@ -1244,73 +1148,11 @@ sint32 sf_EGSFrameRemoveNode(sint32 a1)
 
 // FUNCTION_MARKER 0x800DF600u 0x800df600
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_800DF600(sint32 a1, sint8 a2, sint32 a3)
-{
-    FUNCTION_MARKER(0x800DF600u, "SCUS_942.40");
-    uint32 descriptor = (uint32)a1;
-    sint32 result;
-    uint32 pending;
-
-    if (descriptor == 0u)
-        return 1;
-    if (*SF_DRAFT_PTR(sint32, descriptor + 8u) < 0)
-        sf_EGSDebugAssert(1, 0u, 0x800139D4u, 540);
-    if (r_u8(SF_DRAFT_GP + 0x99Cu) == 1u)
-    {
-        result = sf_EGSFileStreamPause(0);
-        if (result != 0)
-            return result;
-    }
-    pending = r_u32(SF_DRAFT_GP + 0x9A8u);
-    w_u32(SF_DRAFT_GP + 0x998u, descriptor);
-    w_u32(SF_DRAFT_GP + 0x9A0u, (uint32)a3);
-    w_u8(SF_DRAFT_GP + 0x99Du, (uint8)a2);
-    w_u8(SF_DRAFT_GP + 0x99Cu, 1u);
-    if (pending != 0u)
-        sf_EGSDebugAssert(1, 0u, 0x800139D4u, 555);
-    return sf_EGSDeviceCounterSetPeriodicCallback((sint32)0x800DF464u, 1, 0x80116610u);
-}
+/* sub_800DF600 moved unchanged to s/egsfile.c; direct compiled assertion path. */
 
 // FUNCTION_MARKER 0x800CB118u 0x800cb118
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_800CB118(sint32 a1)
-{
-    FUNCTION_MARKER(0x800CB118u, "SCUS_942.40");
-    _DWORD *v2 = SF_DRAFT_PTR(_DWORD, SF_DRAFT_GP);
-    signed int v3;
-    int v4;
-    int v5;
-    int v6;
-    int v7;
-    int v8;
-    int v9;
-    int v10;
-    _DWORD *i;
-
-    sf_DrawSync(0);
-    v3 = (a1 + 8) & 0xFFFFFFF8;
-    v4 = v3 >> 1;
-    if ((sint32)v2[527] < v3 >> 1)
-        sf_EGSDebugAssert(1, 0, 0x800138A4u, 2107);
-    if (v2[529])
-        sf_EGSDebugAssert(1, 0, 0x800138A4u, 2108);
-    v5 = v2[527];
-    v6 = v2[788];
-    v7 = v2[528];
-    v8 = 0;
-    v2[529] = v4;
-    v9 = v5 - v4;
-    v10 = v6 + v9;
-    v2[528] = v7 - v4;
-    v2[527] = v9;
-    (*SF_DRAFT_PTR(uint32, 0x801168BCu)) = v10;
-    for (i = SF_DRAFT_PTR(_DWORD, (v10 + v9)); v8 < v3 >> 2; ++i)
-    {
-        *i = 0;
-        ++v8;
-    }
-    return v10 + v9;
-}
+/* sub_800CB118 moved unchanged to s/egsdisp.c; direct compiled assertion path. */
 
 // FUNCTION_MARKER 0x800D7854u 0x800d7854
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */

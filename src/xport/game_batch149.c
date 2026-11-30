@@ -304,7 +304,7 @@ uint32 sub_80080584(sint32 initial_count)
     {
         do
         {
-            record = r_u32(SF_DRAFT_GP + 3620u) + offset;
+            record = r_u32(SF_ADDR_gTerrainCache) + offset;
             object = r_u32(record + 4u);
             kind = r_u32(record + 16u);
             index = r_u32(record + 12u);
@@ -319,12 +319,12 @@ uint32 sub_80080584(sint32 initial_count)
                 state = r_u32(object + 16u);
                 if (!r_u32(state + 32u))
                 {
-                    table = r_u32(SF_DRAFT_GP + 3372u);
+                    table = r_u32(SF_ADDR_gTerrSector);
                     value = r_u32(table + 60u * index + 4u);
                     w_u32(state + 32u, value & 0x7FFFFFFFu);
                 }
             }
-            count = r_u32(SF_DRAFT_GP + 3304u);
+            count = r_u32(SF_ADDR_gNumTerrainDataBlocks);
             iteration += 1u;
             offset += 20u;
         } while ((sint32)iteration < (sint32)count);
@@ -536,7 +536,7 @@ static uint32 sf_native_motion_integer(uint32 value)
     return (uint32)((sint32)value >> 12);
 }
 
-sint32 sf_LOSPointAlongAngleDirectionYXZ(sint32 request)
+sint32 sf__LOSPointAlongAngleDirectionYXZ(sint32 request)
 {
     uint32 object = (uint32)request, direction[4], endpoint[4], index, rotation, scale, origin;
     FUNCTION_MARKER(0x8003A8BCu, "SCUS_942.40");
@@ -1113,7 +1113,7 @@ uint32 sub_8002FD18(sint32 phase)
                 {
                     state = r_u32(entity + 24u);
                     health = r_s16(state + 8u);
-                    if (health > 0 && r_u32(SF_DRAFT_GP + 536u) == 1u &&
+                    if (health > 0 && r_u32(SF_ADDR_gSniperMode) == 1u &&
                         r_u8(0x8010C38Du + ((uint32)phase << 5)) && health != 32767)
                     {
                         message = r_u16(SF_DRAFT_GP + 560u);
@@ -1156,7 +1156,7 @@ uint32 sub_8002F5D8(sint32 mode)
         {
             /* TODO Link the unrecorded state-reset handler */
             sf_draft_call(0x8001D018u, 3u, args);
-            w_u32(SF_DRAFT_GP + 536u, 1u);
+            w_u32(SF_ADDR_gSniperMode, 1u);
         }
         else
         {
@@ -1171,7 +1171,7 @@ uint32 sub_8002F5D8(sint32 mode)
                 state = r_u32(SF_ADDR_gObjPlayer);
                 first = r_u32(camera);
                 second = r_u32(state + 8u);
-                w_u32(SF_DRAFT_GP + 536u, setting);
+                w_u32(SF_ADDR_gSniperMode, setting);
             }
             else if (mode == 2)
             {
@@ -1179,7 +1179,7 @@ uint32 sub_8002F5D8(sint32 mode)
                 phase = r_u32(SF_ADDR_gCurrentWeapon);
                 if (phase == 12u)
                 {
-                    w_u32(SF_DRAFT_GP + 536u, 3u);
+                    w_u32(SF_ADDR_gSniperMode, 3u);
                     sub_80044848(3);
                     camera = r_u32(SF_ADDR_gCamera);
                     saved = r_u32(SF_DRAFT_GP + 568u);
@@ -1190,7 +1190,7 @@ uint32 sub_8002F5D8(sint32 mode)
                 }
                 else if (phase == 13u)
                 {
-                    w_u32(SF_DRAFT_GP + 536u, 2u);
+                    w_u32(SF_ADDR_gSniperMode, 2u);
                     sf_SysLoadTextureCacheOverlay(0, 0);
                     sub_80044848(2);
                     saved = r_u32(SF_DRAFT_GP + 564u);
@@ -1200,7 +1200,7 @@ uint32 sub_8002F5D8(sint32 mode)
                 }
                 else if (phase == 18u)
                 {
-                    w_u32(SF_DRAFT_GP + 536u, 4u);
+                    w_u32(SF_ADDR_gSniperMode, 4u);
                     sub_80044848(5);
                 }
                 camera = r_u32(SF_ADDR_gCamera);
@@ -1296,7 +1296,7 @@ sint32 sub_8002F804(void)
     state = r_u32(SF_ADDR_gObjPlayer);
     first = r_u32(camera);
     model = r_u32(state + 8u);
-    w_u32(SF_DRAFT_GP + 536u, 0);
+    w_u32(SF_ADDR_gSniperMode, 0);
     sf_EGSDisplayAddAnim((sint32)first, (sint32)model);
     state = r_u32(SF_ADDR_gObjPlayer);
     position = r_u32(state + 8u);
@@ -1425,7 +1425,7 @@ uint32 sub_8008C10C(sint32 identity, sint16 message, sint32 slot)
     if (!text)
         text = sub_8008B5BC(message);
     result = 65535u;
-    if (sub_800EC8A4(text))
+    if (sf_strlen(text))
         result = sub_80085EB0((uint16)identity, text, -1, 0);
     w_u16(0x80121758u + 6u * (uint32)slot, (uint16)result);
     return result;
@@ -1704,7 +1704,7 @@ uint32 sub_8002E55C(uint32 entity, sint16 type)
     return result;
 }
 
-static uint32 sf_native_clip_quotient(uint32 product, uint32 divisor)
+uint32 sf_native_clip_quotient(uint32 product, uint32 divisor)
 {
     if (!divisor)
         _break(7u, 0u);
@@ -2263,7 +2263,7 @@ void sub_80025204(sint32 actor, sint32 event)
         sf_CASRequestAction(identity, 35);
         break;
     }
-    if (!finish || identity < 0 || identity != (sint32)r_u32(0x801169D4u))
+    if (!finish || identity < 0 || identity != (sint32)r_u32(SF_ADDR_gCASJoystickGobjID))
         return;
     if (event == 34)
     {
@@ -2304,11 +2304,11 @@ void sub_80025204(sint32 actor, sint32 event)
             args[3] = (uint32)linked;
             sf_draft_call(0x80024FFCu, 4u, args);
 end_target:
-            sub_8003550C(0xFFFFFFFFu, 0);
+            sf_JoystickDirInputDeactivate(0xFFFFFFFFu, 0);
             return;
         }
     }
-    sub_8003550C(0u, 0);
+    sf_JoystickDirInputDeactivate(0u, 0);
     if ((uint8)sub_8001C960(4))
         sf_GameCameraRequestGetBehind();
     sub_8001CC64(0u, 0, 0u, (sint32)0x801193F0u, 1);
@@ -2670,7 +2670,7 @@ sint32 sub_8004D5C4(void)
         w_u32(0x8011CEA8u + 4u * axis, (uint32)((sint32)(0u - direction[axis]) >> 4));
     scale = sf_rand() % 64 + 90;
     value = (uint32)sf_rand();
-    sub_800CD624((sint32)0x8011CDD8u, (sint16)scale, (sint32)(((value & 127u) + 127u) << 16));
+    sf_EGSDisplayPointSourceParams((sint32)0x8011CDD8u, (sint16)scale, (sint32)(((value & 127u) + 127u) << 16));
     current = r_s16(r_u32(SF_DRAFT_GP + 2772u) + 30u);
     remaining = r_s16(SF_DRAFT_GP + 2760u);
     for (axis = 0u; axis < 4u; ++axis) point[axis] = r_u32(0x8011CE88u + 4u * axis);

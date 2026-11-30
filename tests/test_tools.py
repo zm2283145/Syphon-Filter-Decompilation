@@ -83,10 +83,11 @@ def test_all_renamed_definitions_are_present_and_old_identifiers_are_absent():
             consolidations[change['name']] = change
     for entry in manifest['entries']:
         expected = len(entry['origin_files'])
-        if change := consolidations.get(entry['new_name']):
+        current_name = entry.get('current_name', entry['new_name'])
+        if change := consolidations.get(current_name):
             assert change['before'] == expected
             expected = change['after']
-        assert counts[entry['new_name']] == expected
+        assert counts[current_name] == expected
     assert not old_names.intersection(definitions)
 
 
@@ -133,7 +134,22 @@ def test_incremental_symbol_updates_preserve_definitions():
                     for change in json.loads(path.read_text()).get('definition_consolidations', [])}
     for path in paths:
         for entry in json.loads(path.read_text())['entries']:
-            assert names[entry['old_name']] == 0
+            reused = entry.get('old_name_reused_by')
+            if reused:
+                assert reused['name'] == entry['old_name']
+                owners = []
+                for source in (ROOT / 'src/xport').rglob('*.c'):
+                    text = source.read_text()
+                    for function in functions(text):
+                        if function['name'] == reused['name']:
+                            body = text[function['start']:function['end']]
+                            import re
+                            marker = re.search(r'FUNCTION_MARKER\(\s*(0x[0-9A-Fa-f]+)[uU]?', body)
+                            assert marker is not None
+                            owners.append(int(marker[1], 16))
+                assert owners == [int(reused['retail_address'], 16)]
+            else:
+                assert names[entry['old_name']] == 0
             expected = len(entry['origin_files'])
             if change := consolidated.get(entry['new_name']):
                 assert change['before'] == expected

@@ -385,4 +385,19 @@ SF_TEST_EXPORT sint32 sf_EGSMath_VectorFIXtoINT(uint32 input,uint32 output);
 SF_TEST_EXPORT sint32 sf_EGSMath_VectorHalf(uint32 input,uint32 output);
 
 
+/* Existing upstream reuse bodies with declared machine-word address ABI. */
+SF_TEST_EXPORT sint32 sf_EndFlash(sint32 a1);
+SF_TEST_EXPORT sint32 sf_EGSDisplayBuildLineF(uint32 a1, sint32 a2, sint32 a3, sint32 a4);
+SF_TEST_EXPORT sint32 sf_EGSDisplayBuildPoly3F(uint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 a9);
+SF_TEST_EXPORT sint32 sf_EGSDisplayBuildLineG(uint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 a9);
+SF_TEST_EXPORT sint32 sf_JoystickGobjIsInFullRetreat(sint32 a1);
+SF_TEST_EXPORT sint32 sf_EGSDisplaySetFogColor(uint32 a1, uint32 a2);
+SF_TEST_EXPORT sint32 sf_EGSDisplayFlashlightInit(uint32 a1);
+SF_TEST_EXPORT sint32 sf_EGSDisplayBuildPoly3G(uint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 a9, sint32 a10, sint32 a11);
+SF_TEST_EXPORT sint32 sf_EGSDisplayBuildPoly4F(uint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 a9, sint32 a10);
+SF_TEST_EXPORT sint32 sf_AddFaceToFaceList(uint32 object, uint32 node);
+SF_TEST_EXPORT sint32 sf_EGSDisplayGetHAWithType(sint32 a1, sint32 a2);
+SF_TEST_EXPORT void sf_SaveObjectivesNTimersClear(void);
+SF_TEST_EXPORT sint32 sf_EGSDisplayBuildPoly4G(uint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 a9, sint32 a10, sint32 a11, sint32 a12, sint32 a13);
+
 #endif

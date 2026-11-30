@@ -58,6 +58,13 @@ def replace_identifiers(text, mapping):
     return TOKEN.sub(lambda m: mapping.get(m.group(), m.group()), text)
 
 
+def guest_symbol_name(original_name):
+    """Prefix a complete MAP identifier; leading underscores distinguish entries."""
+    if not isinstance(original_name, str) or not re.fullmatch(r'[A-Za-z_]\w*', original_name):
+        raise ValueError('Expected one valid original C identifier')
+    return 'sf_' + original_name
+
+
 def inferred_source(name):
     rules = [
         (r'^(?:Player|PLAYERObj)', 's/player.c'),
@@ -101,7 +108,9 @@ def main():
         names = row['names'].split(';')
         original_name = next((n for n in names if re.fullmatch(r'[A-Za-z_]\w*', n) and not n.startswith('_')), names[0])
         # A project prefix avoids collisions with SDK/libc and independent C tests.
-        renamed = 'sf_' + original_name.lstrip('_')
+        if not re.fullmatch(r'[A-Za-z_]\w*', original_name):
+            continue
+        renamed = guest_symbol_name(original_name)
         if not re.fullmatch(r'[A-Za-z_]\w*', renamed) or renamed in definition_counts or renamed in mapping.values():
             continue
         mapping[original] = renamed

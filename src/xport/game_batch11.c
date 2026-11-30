@@ -505,7 +505,7 @@ sint32 sub_800630C0(sint32 a1, sint32 a2)
         {
             if (!(*SF_DRAFT_PTR(uint8, 0x80116B32u)) && (result = 32 * v8, !(*SF_DRAFT_PTR(uint8, 0x80116944u))) || (result = 32 * v8, *SF_DRAFT_PTR(__int16, *SF_DRAFT_PTR(uint32, (a1 + 20))) != (*SF_DRAFT_PTR(uint32, SF_ADDR_gPlayerOffset))))
             {
-                result = sub_80016AE0(*SF_DRAFT_PTR(_DWORD, (v5 + 36)), ((*SF_DRAFT_PTR(unsigned int, (SF_DRAFT_PTR(char, (*SF_DRAFT_PTR(uint32, 0x8010C398u))) + result)) >> 26) & 0x1F));
+                result = sf_GameSysIsTime(*SF_DRAFT_PTR(_DWORD, (v5 + 36)), ((*SF_DRAFT_PTR(unsigned int, (SF_DRAFT_PTR(char, (*SF_DRAFT_PTR(uint32, 0x8010C398u))) + result)) >> 26) & 0x1F));
                 if (result)
                 {
                     v13 = SF_DRAFT_PTR(_DWORD, *SF_DRAFT_PTR(uint32, (a1 + 16)));

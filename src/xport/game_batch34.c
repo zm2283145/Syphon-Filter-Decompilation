@@ -1,3 +1,5 @@
+#include "sf/upstream_reuse_addresses.h"
+#include "sf/upstream_reuse_ram.h"
 #include "symbol_addresses.h"
 #include "game_draft.h"
 uint32 sf_draft_call(uint32 target, uint32 argc, const uint32 *args);
@@ -7,17 +9,17 @@ void sf_draft_missing_gte_800D1910_1(sint32 input1, sint32 input2, sint32 input3
 uint32 sf_ResetCallback(void);
 uint32 sf_CdControlF();
 sint32 sf_SpuClearReverbWorkArea(sint32 mode);
-uint32 sf_SsInit();
+uint32 sf__SsInit();
 uint32 sub_800F6AC4(sint16 sequence, sint16 separation);
 sint32 sf_SsUtSetReverbDepth(sint16 left, sint16 right);
 sint32 sf_SpuSetReverb(sint32 enabled);
-uint32 sf_padSioRW();
+uint32 sf__padSioRW();
 
 uint32 sub_80082DE0(void)
 {
     FUNCTION_MARKER(0x80082DE0u, "SCUS_942.40");
-    uint32 result = r_u8(SF_DRAFT_GP + 0x438u);
-    uint32 initial = r_u32(SF_DRAFT_GP + 0x434u);
+    uint32 result = r_u8(SF_ADDR_gTerrainStreamPause);
+    uint32 initial = r_u32(SF_ADDR_gCurrentStreamReq);
     if (!result)
     {
         result = 0xCACACACAu;
@@ -30,9 +32,9 @@ uint32 sub_80082DE0(void)
                 {
                     sub_8008294C(1u);
                     result = 1u;
-                } while (r_u32(SF_DRAFT_GP + 0x434u) == initial);
+                } while (r_u32(SF_ADDR_gCurrentStreamReq) == initial);
             }
-            w_u8(SF_DRAFT_GP + 0x438u, (uint8)result);
+            w_u8(SF_ADDR_gTerrainStreamPause, (uint8)result);
         }
     }
     return result;
@@ -180,21 +182,7 @@ sint32 sf_EGSDisplayBuildPoly4G(uint32 a1, sint32 a2, sint32 a3, sint32 a4, sint
     return result;
 }
 
-void sub_80016094(void)
-{
-    FUNCTION_MARKER(0x80016094u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-
-    int v1;
-    unsigned int v2;
-
-    if (*SF_DRAFT_PTR(int, (SF_DRAFT_GP + 12)) <= 0)
-        sf_EGSDebugAssert(1, 0, 0x8001009Cu, 1547);
-    v1 = *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 12)) - 1;
-    v2 = SF_DRAFT_PTR(uint32, 0x80102AA4u)[v1];
-    *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 12)) = v1;
-    sub_80015E80(v2, 0);
-}
+/* sub_80016094 moved unchanged to s/system.c; direct compiled assertion path. */
 
 sint32 sf_JoystickIsDirInputDeactivated(void)
 {
@@ -392,7 +380,7 @@ sint32 sub_80100F64(sint32 a1)
     v3 = SF_DRAFT_PTR(_BYTE, *(_BYTE **)(a1 + 60));
     (*SF_DRAFT_PTR(uint32, 0x80115C30u)) = v1;
     *v3 = 0;
-    return sf_padSioRW(a1, -2);
+    return sf__padSioRW(a1, -2);
 }
 
 sint32 sub_80014D24(uint32 a1)
@@ -416,13 +404,13 @@ sint32 sf_EGSDisplayGetHAWithType(sint32 a1, sint32 a2)
 {
     uint32 node, payload;
     FUNCTION_MARKER(0x800CB720u, "SCUS_942.40");
-    node = r_u32((uint32)a1 + 32u);
+    node = SF_UPSTREAM_R32((uint32)a1 + 32u);
     while (node)
     {
-        payload = r_u32(node);
-        if (a2 < 0 || r_u32(payload + 40u) == (uint32)a2)
+        payload = SF_UPSTREAM_R32(node);
+        if (a2 < 0 || SF_UPSTREAM_R32(payload + 40u) == (uint32)a2)
             return (sint32)payload;
-        node = r_u32(node + 8u);
+        node = SF_UPSTREAM_R32(node + 8u);
     }
     return 0;
 }
@@ -561,15 +549,15 @@ sint32 sf_EGSDisplayFlashlightInit(uint32 a1)
     return result;
 }
 
-sint32 sub_800F2B84(void)
+sint32 sf_SsInit(void)
 {
     FUNCTION_MARKER(0x800F2B84u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
 
     sf_ResetCallback();
-    sub_800F2BC4();
+    sf_SpuInit();
     sf_SpuClearReverbWorkArea(7u);
-    return sf_SsInit();
+    return sf__SsInit();
 }
 
 uint32 sub_80031918(sint32 a1)
@@ -631,9 +619,9 @@ sint32 sub_800329E8(void)
 sint32 sf_ReverbOn(void)
 {
     FUNCTION_MARKER(0x800C2C38u, "SCUS_942.40");
-    sint32 voice = r_s16(SF_DRAFT_GP + 0x78Eu);
-    w_u16(SF_DRAFT_GP + 0x790u, 1);
-    w_u16(SF_DRAFT_GP + 0x798u, 0);
+    sint32 voice = r_s16(SF_ADDR_gRevDepth);
+    w_u16(SF_ADDR_gReverbOn, 1);
+    w_u16(SF_ADDR_gReverbWaiting, 0);
     return sf_SsUtSetReverbDepth(voice, voice);
 }
 
@@ -761,12 +749,12 @@ sint32 sub_80044848(sint32 a1)
     {
         *SF_DRAFT_PTR(_BYTE, (SF_DRAFT_GP + 2624)) = 1;
         *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 724)) = a1;
-        *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3356)) = 9;
+        *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gInterfaceCurrentMode)) = 9;
     }
     return result;
 }
 
-sint32 sf_spu_setInTransfer(sint32 a1)
+sint32 sf__spu_setInTransfer(sint32 a1)
 {
     FUNCTION_MARKER(0x800FB064u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -794,7 +782,7 @@ uint32 sub_80016160()
     int v1;
     sint32 result;
 
-    v1 = *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 16));
+    v1 = *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gSystemState));
     result = 0;
     if (v1)
         return (unsigned int)(v1 - 5) >= 2;
@@ -876,13 +864,13 @@ sint32 sf_EndFlash(sint32 a1)
 
     int result;
 
-    w_u32(r_u32((uint32)a1 + 28u), 0u);
+    SF_UPSTREAM_W32(SF_UPSTREAM_R32((uint32)a1 + 28u), 0u);
     result = *SF_DRAFT_PTR(_BYTE, (a1 + 10)) & 0xEF;
-    *SF_DRAFT_PTR(_BYTE, (a1 + 10)) = result;
+    *SF_DRAFT_PTR(_BYTE, (a1 + 10)) = (uint8)result;
     return result;
 }
 
-sint32 sub_80055530(sint32 a1)
+sint32 sf_getShift(sint32 a1)
 {
     FUNCTION_MARKER(0x80055530u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -916,7 +904,7 @@ void sub_800CD608(sint32 a1)
     *SF_DRAFT_PTR(_WORD, (a1 + 22)) = 0;
 }
 
-uint32 sub_800FB08C(void)
+uint32 sf__spu_getInTransfer(void)
 {
     FUNCTION_MARKER(0x800FB08Cu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -932,12 +920,12 @@ void sub_800D1910(sint32 A0, sint32 A1, sint32 A2)
     xport_gte_write_control(15u, (uint32)A2);
 }
 
-void sub_80082EC0(void)
+void sf_UnpauseTerrainStream(void)
 {
     FUNCTION_MARKER(0x80082EC0u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
 
-    *SF_DRAFT_PTR(_BYTE, (SF_DRAFT_GP + 1080)) = 0;
+    *SF_DRAFT_PTR(_BYTE, (SF_ADDR_gTerrainStreamPause)) = 0;
     LOBYTE((*SF_DRAFT_PTR(uint32, 0x8010D024u))) = 0;
 }
 

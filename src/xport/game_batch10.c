@@ -1305,7 +1305,7 @@ uint32 sub_80038E1C(uint32 a1)
     int v52;
 
     result = r_u32(SF_ADDR_gameObjectsInfo);
-    v2 = *SF_DRAFT_PTR(_DWORD, (76 * (*SF_DRAFT_PTR(uint32, 0x801169D4u)) + (*SF_DRAFT_PTR(uint32, SF_ADDR_gameObjectsInfo)) + 52));
+    v2 = *SF_DRAFT_PTR(_DWORD, (76 * (*SF_DRAFT_PTR(uint32, SF_ADDR_gCASJoystickGobjID)) + (*SF_DRAFT_PTR(uint32, SF_ADDR_gameObjectsInfo)) + 52));
     if (!v2)
         return result;
     result = r_u32(v2 + 12);

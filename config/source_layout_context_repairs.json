@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "scope": "Existing upstream migration linkage/declaration repair only; two deliberate helper linkage changes plus three existing-source declarations, no new function bodies or progress credit.",
+  "entries": [
+    {
+      "name": "sf_file_cancel_core",
+      "owner": "src/xport/game_batch42.c",
+      "change": "Remove static from the sole existing authored helper definition, retaining body/signature and owner; existing cross-TU caller now resolves the intended symbol.",
+      "body_logic_changed": false,
+      "sole_definition": {
+        "path": "src/xport/game_batch42.c",
+        "line": 104,
+        "body_sha256": "6782cf8bc56f8e185a3b44f3a9bf723195f395178bbfce566abf0972e41e2526",
+        "declaration_before": "static sint32 sf_file_cancel_core(sint8 a1, uint32 reset_handle, uint32 disposing)",
+        "declaration_after": "sint32 sf_file_cancel_core(sint8 a1, uint32 reset_handle, uint32 disposing)",
+        "unchanged_body": true,
+        "current_body_sha256": "26e3857ebfbff9cb968a0343357b56f01bb8c5a95dbcf5747e8283534960223e",
+        "composition_note": "Independent constant-equivalent global address naming was applied before this linkage-only repair."
+      },
+      "existing_callers": [
+        {
+          "function": "sf_file_cancel_before_location_reset",
+          "path": "src/xport/game_batch42.c",
+          "line": 191
+        },
+        {
+          "function": "sf_file_cancel_before_movie_dispose",
+          "path": "src/xport/game_batch42.c",
+          "line": 196
+        },
+        {
+          "function": "sf_EGSFileStreamPause",
+          "path": "src/xport/s/egsfile.c",
+          "line": 288
+        }
+      ],
+      "external_name_collision_count": 0
+    },
+    {
+      "name": "sf_native_clip_quotient",
+      "owner": "src/xport/game_batch149.c",
+      "change": "Remove static from the sole existing authored helper definition, retaining body/signature and owner; existing cross-TU caller now resolves the intended symbol.",
+      "body_logic_changed": false,
+      "sole_definition": {
+        "path": "src/xport/game_batch149.c",
+        "line": 1707,
+        "body_sha256": "14363d1aad5ed9399c2090ae72c3d05efe6ec38a315745d6fb4d96bb91200294",
+        "declaration_before": "static uint32 sf_native_clip_quotient(uint32 product, uint32 divisor)",
+        "declaration_after": "uint32 sf_native_clip_quotient(uint32 product, uint32 divisor)",
+        "unchanged_body": true
+      },
+      "existing_callers": [
+        {
+          "function": "sub_80083800",
+          "path": "src/xport/game_batch149.c",
+          "line": 1718
+        },
+        {
+          "function": "sub_8008398C",
+          "path": "src/xport/game_batch149.c",
+          "line": 1767
+        },
+        {
+          "function": "sf_ParticleInitEmitterXZPlane",
+          "path": "src/xport/s/particle.c",
+          "line": 256
+        }
+      ],
+      "external_name_collision_count": 0
+    },
+    {
+      "name": "sf_draft_geometry_8004C654_stage1",
+      "owner": "src/xport/game_draft_runtime.c",
+      "change": "Expose the existing exact void(sint32,sint32*) declaration through the common header; definition and body remain unchanged.",
+      "body_logic_changed": false,
+      "sole_definition": {
+        "path": "src/xport/game_draft_runtime.c",
+        "line": 830,
+        "body_sha256": "07f68107c79a4258e94edc39b400233c149198a6509f2c073a766040688484e8",
+        "declaration_before": "void sf_draft_geometry_8004C654_stage1(sint32 input1, sint32 *output2)",
+        "declaration_after": "void sf_draft_geometry_8004C654_stage1(sint32 input1, sint32 *output2)",
+        "unchanged_body": true
+      },
+      "existing_callers": [
+        {
+          "function": "sf_ParticleInitLifeColorFade",
+          "path": "src/xport/s/particle.c",
+          "line": 660
+        }
+      ],
+      "external_name_collision_count": 0
+    }
+  ],
+  "old_callers": {
+    "sf_file_cancel_core": "src/xport/s/egsfile.c:sf_EGSFileStreamPause",
+    "sf_native_clip_quotient": "src/xport/s/particle.c:sf_ParticleInitEmitterXZPlane",
+    "sf_draft_geometry_8004C654_stage1": "src/xport/s/particle.c:sf_ParticleInitLifeColorFade"
+  },
+  "checks": "Current static-owner and exact signature evidence; private full destination syntax checks below remain limited by authored standard-C headers, not a full production build."
+}

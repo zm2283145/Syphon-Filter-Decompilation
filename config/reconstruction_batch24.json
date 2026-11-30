@@ -1,0 +1,232 @@
+{
+  "status": "Thirteen existing upstream implementations verified against complete prototype/retail bytes, shared native/guest/dispatch behavior and full Windows/Linux suites. Publication additionally requires fresh ROM-free verification and CI.",
+  "implementation_origin": "Existing upstream algorithms, not newly reconstructed algorithms.",
+  "functions": [
+    {
+      "name": "EndFlash",
+      "address": "0x800ccbe8",
+      "prototype": "0x800C7368",
+      "size": 32,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "ab1b149a244511fbbbeae543971d3c42bdf8ab62ef95fcda479c283456585b49",
+      "prototype_target_sha256": "ab1b149a244511fbbbeae543971d3c42bdf8ab62ef95fcda479c283456585b49"
+    },
+    {
+      "name": "EGSDisplayBuildLineF",
+      "address": "0x800c8148",
+      "prototype": "0x800C30A4",
+      "size": 36,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "fb2590a25e000627a58ccc5099ab26c5473cbdd24c110a65ec8d5848314a5dda",
+      "prototype_target_sha256": "fb2590a25e000627a58ccc5099ab26c5473cbdd24c110a65ec8d5848314a5dda"
+    },
+    {
+      "name": "EGSDisplayBuildPoly3F",
+      "address": "0x800c7c40",
+      "prototype": "0x800C2B9C",
+      "size": 44,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "1d45eb7d456d967ba4e90cc6166e0c1e476e7caf001a63a793bbb851927fbcba",
+      "prototype_target_sha256": "1d45eb7d456d967ba4e90cc6166e0c1e476e7caf001a63a793bbb851927fbcba"
+    },
+    {
+      "name": "EGSDisplayBuildLineG",
+      "address": "0x800c811c",
+      "prototype": "0x800C3078",
+      "size": 44,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "34cecb4e28be8b645f6110be76efe2e29fdb1b725ff69c2610fccb763dfeab2c",
+      "prototype_target_sha256": "34cecb4e28be8b645f6110be76efe2e29fdb1b725ff69c2610fccb763dfeab2c"
+    },
+    {
+      "name": "JoystickGobjIsInFullRetreat",
+      "address": "0x80035638",
+      "prototype": "0x80036278",
+      "size": 52,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "7710243d0ff00d26063ed2f68cdbb66357da2c5e75218a2552b189deb7bd30af",
+      "prototype_target_sha256": "8a436908ae2d3826bf5f748f442d17fc53cba3e69fdbd8cd518d57112bca55c2"
+    },
+    {
+      "name": "EGSDisplaySetFogColor",
+      "address": "0x800cb580",
+      "prototype": "0x800C5D64",
+      "size": 56,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "bdf68a0162bcb312c6095ffbfe28a1056826f7d83d94b8ed2bfe10efa02ec380",
+      "prototype_target_sha256": "bdf68a0162bcb312c6095ffbfe28a1056826f7d83d94b8ed2bfe10efa02ec380"
+    },
+    {
+      "name": "EGSDisplayFlashlightInit",
+      "address": "0x800cd6d8",
+      "prototype": "0x800C7E48",
+      "size": 56,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "59967b8a990a1a0b1db0f55e4e852f916e62979b9dde98e0d2d55a4eecc75e82",
+      "prototype_target_sha256": "59967b8a990a1a0b1db0f55e4e852f916e62979b9dde98e0d2d55a4eecc75e82"
+    },
+    {
+      "name": "EGSDisplayBuildPoly3G",
+      "address": "0x800c7cb0",
+      "prototype": "0x800C2C0C",
+      "size": 60,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "623537ea3e0ccda6ee2ba67b372342ce2de92f1c486704687d503686932947e6",
+      "prototype_target_sha256": "623537ea3e0ccda6ee2ba67b372342ce2de92f1c486704687d503686932947e6"
+    },
+    {
+      "name": "EGSDisplayBuildPoly4F",
+      "address": "0x800c7cec",
+      "prototype": "0x800C2C48",
+      "size": 60,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "fca5332c8a3b9c0bcd8994d835e606c20f1e9ddd40bf7927e59c221ab3baf861",
+      "prototype_target_sha256": "fca5332c8a3b9c0bcd8994d835e606c20f1e9ddd40bf7927e59c221ab3baf861"
+    },
+    {
+      "name": "AddFaceToFaceList",
+      "address": "0x800791e8",
+      "prototype": "0x80078A40",
+      "size": 64,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "420c0ab9096ff03588cadda7ed12a98cba7321ab690d7068dce98f3d6cc9d02b",
+      "prototype_target_sha256": "420c0ab9096ff03588cadda7ed12a98cba7321ab690d7068dce98f3d6cc9d02b"
+    },
+    {
+      "name": "EGSDisplayGetHAWithType",
+      "address": "0x800cb720",
+      "prototype": "0x800C5F04",
+      "size": 68,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "7c160ea917dc2f1c6ab418420a7aac83083591887aef003cf017af0158cd894e",
+      "prototype_target_sha256": "7c160ea917dc2f1c6ab418420a7aac83083591887aef003cf017af0158cd894e"
+    },
+    {
+      "name": "SaveObjectivesNTimersClear",
+      "address": "0x800922b8",
+      "prototype": "0x80090254",
+      "size": 80,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "92038d82f6dcf2a3b028d999c20498b1774ce96e509eae97203ec27c5c8e1c08",
+      "prototype_target_sha256": "3383582f3528aed277b87aada9b43456f8553980579861cd0e04198bb3ccdf72"
+    },
+    {
+      "name": "EGSDisplayBuildPoly4G",
+      "address": "0x800c7ee0",
+      "prototype": "0x800C2E3C",
+      "size": 84,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "8be91c9264b06114f22413ef1b095d508ce1272673a3d141a6f99e1e6f3f1807",
+      "prototype_target_sha256": "8be91c9264b06114f22413ef1b095d508ce1272673a3d141a6f99e1e6f3f1807"
+    }
+  ],
+  "new_exact_functions": 13,
+  "new_exact_bytes": 736,
+  "configured_exact_functions": 166,
+  "configured_exact_bytes": 17892,
+  "source_lineage": "config/upstream_named_reuse.json",
+  "definition_consolidations": [
+    {
+      "name": "sf_EGSDisplaySetFogColor",
+      "before": 2,
+      "after": 1,
+      "retained_owner": "src/xport/game_batch35.c",
+      "removed_owner": "src/xport/game_batch38.c",
+      "previous_declarations": [
+        "sint32 sf_EGSDisplaySetFogColor(uint32 a1, uint32 a2)",
+        "sint32 sf_EGSDisplaySetFogColor(uint32 a1, uint32 a2)"
+      ],
+      "reason": "Unlisted duplicate statement body; production project compiles game_batch35.c only. LineG unlisted declaration incorrectly listed9 arguments; independently verified canonical ABI has5."
+    },
+    {
+      "name": "sf_EGSDisplayBuildLineG",
+      "before": 2,
+      "after": 1,
+      "retained_owner": "src/xport/game_batch35.c",
+      "removed_owner": "src/xport/game_batch38.c",
+      "previous_declarations": [
+        "sint32 sf_EGSDisplayBuildLineG(uint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 a9)",
+        "sint32 sf_EGSDisplayBuildLineG(uint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 a5, sint32 a6, sint32 a7, sint32 a8, sint32 a9)"
+      ],
+      "reason": "Unlisted duplicate statement body; production project compiles game_batch35.c only. LineG unlisted declaration incorrectly listed9 arguments; independently verified canonical ABI has5."
+    },
+    {
+      "name": "sf_JoystickGobjIsInFullRetreat",
+      "before": 2,
+      "after": 1,
+      "retained_owner": "src/xport/game_batch35.c",
+      "removed_owner": "src/xport/game_batch38.c",
+      "previous_declarations": [
+        "BOOL sf_JoystickGobjIsInFullRetreat(sint32 a1)",
+        "BOOL sf_JoystickGobjIsInFullRetreat(sint32 a1)"
+      ],
+      "reason": "Unlisted duplicate statement body; production project compiles game_batch35.c only. LineG unlisted declaration incorrectly listed9 arguments; independently verified canonical ABI has5."
+    }
+  ],
+  "verified_original_comparisons": 127296,
+  "cumulative_original_comparisons": 2338698,
+  "comparison_accounting": "13 functions x3 versions x3 paths x(1024 ordinary+64 retained high-window cases), counted once across host reruns; ISA support and dispatch guards excluded.",
+  "source_ownership": "Unknown for all13; no original file attribution or original local-variable names invented.",
+  "scoped_RAM_adaptation": "Dedicated word accessors retain one canonical sf_draft_guest_ptr owner. Ordinary RAM domain only; no bus/MMIO/invalid-pointer equivalence claimed.",
+  "boundaries": "Fog color is56B; its remaining64B inventory interval is preserved as unidentified code, not matching bytes.",
+  "validation": {
+    "focused_windows": {
+      "passed": 311,
+      "seconds": 82.28
+    },
+    "focused_linux": {
+      "passed": 311,
+      "seconds": 96.43
+    },
+    "source_census_tests_each_host": 12,
+    "shared_selected_profile_checks": 39,
+    "shared_selected_profile_exact": 39,
+    "fresh_ps1": {
+      "rebuilt": 166,
+      "cached": 0,
+      "seconds": 142.54,
+      "exact_code_bytes": 17892
+    },
+    "canonical_interpreter_sha256": "8dd834a5cabdec798398b9b14cc5b5c145dcaa361e65f7f1cc4f3539ba8f5a3a",
+    "compiler_audit_tool_tests_each_host": 34,
+    "full_windows": {
+      "tests": 3605,
+      "passed": 3573,
+      "skipped": 32,
+      "seconds": 1721.3
+    },
+    "full_linux": {
+      "tests": 3605,
+      "passed": 3603,
+      "skipped": 2,
+      "seconds": 1893.03
+    },
+    "post_full_tool_guard": {
+      "scope": "Isolated audit output-root redirection guard; native/guest/PS1 C, headers, registry and compiler context unchanged.",
+      "windows": {
+        "passed": 34,
+        "skipped": 1,
+        "seconds": 0.17
+      },
+      "linux": {
+        "passed": 35,
+        "skipped": 0
+      },
+      "windows_skip": "Directory symlink creation unavailable for this host account.",
+      "full_suite_source_digest": "6cc67ae1e4ff778335d20bf10f4c9fd88d7c8d7a8613390c0cad7dc20c6f1e8d"
+    }
+  },
+  "inventory": {
+    "provisional_code_spans": 1970,
+    "source_entries": 1457,
+    "prototype_only_candidates": 501,
+    "unidentified_boundaries": 12,
+    "unmatched_spans": 1804,
+    "report_build_groups": 239,
+    "scope_bytes": 975656
+  },
+  "source_cleanup": "config/upstream_cleanup_batch1.json",
+  "source_census": "config/upstream_source_census.json",
+  "production_project_headers": "Debug and Release now resolve repository include/ for shared sf headers; full production SDK/runtime build remains outside the verified host/PS1 gates.",
+  "publication_gate": "python tools/matching.py --verify; GitHub Actions repeats source policy, host suite and fresh PS1 verification before uploading the ByteMatch artifact."
+}

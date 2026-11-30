@@ -67,8 +67,8 @@ void sub_80152EEC(uint32 sectors_per_block, uint8 preload)
                 break;
             }
         } while ((sint32)scan < (sint32)(fixed_models + 16u));
-        names += (uint32)sub_800EC8A4(names) + 1u;
-        dot = sub_800EC8B4(r_u32(descriptor), 46);
+        names += (uint32)sf_strlen(names) + 1u;
+        dot = sf_strchr(r_u32(descriptor), 46);
         if (dot != 0u)
             w_u8(dot, 0u);
         model_offset = 60u * index;

@@ -960,7 +960,7 @@ void sub_8002D58C(sint32 a1)
                 {
                     if (!(*SF_DRAFT_PTR(uint8, 0x80116B24u)) && *SF_DRAFT_PTR(__int16, (*SF_DRAFT_PTR(_DWORD, ((*SF_DRAFT_PTR(uint32, SF_ADDR_gObjPlayer)) + 24)) + 8)) > 0 && *SF_DRAFT_PTR(_BYTE, (*SF_DRAFT_PTR(_DWORD, ((*SF_DRAFT_PTR(uint32, SF_ADDR_gObjPlayer)) + 16)) + 8)) != 6)
                     {
-                        v11 = sub_800EC8A4(SF_DRAFT_PTR(uint32, 0x801162E0u)[0]);
+                        v11 = sf_strlen(SF_DRAFT_PTR(uint32, 0x801162E0u)[0]);
                         sub_80017530((int)SF_DRAFT_PTR(uint32, 0x801162E0u)[0], 2 * v11 + 24);
                         sub_80092808();
                     }
@@ -1253,7 +1253,7 @@ finish_camera_comparison:
         sub_80015364(10u, 4u, id, id, 0, 0, 0, 0);
         return;
     }
-    index = r_u32(0x801169D4u);
+    index = r_u32(SF_ADDR_gCASJoystickGobjID);
     owner_root = r_u32(SF_ADDR_gameObjectsInfo);
     entity_flags = r_u8(entity);
     fresh_entity = r_u32(owner_root + 76u * index + 52u);
@@ -1378,7 +1378,7 @@ sint32 sub_800BFC68(sint32 a1, sint32 a2, uint32 a3, uint32 a4)
             *SF_DRAFT_PTR(_WORD, (24 * (__int16)a2 + v9 + 10)) = a4;
     }
     v22 = (sint32)((uint32)a2 << 16);
-    if (*SF_DRAFT_PTR(_WORD, (SF_DRAFT_GP + 1944)))
+    if (*SF_DRAFT_PTR(_WORD, (SF_ADDR_gReverbWaiting)))
     {
         sf_ReverbOn();
         v22 = (sint32)((uint32)a2 << 16);

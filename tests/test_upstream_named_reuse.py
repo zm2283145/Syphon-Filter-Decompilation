@@ -1,0 +1,100 @@
+"""Actual upstream algorithms under original/address-ABI host/guest/dispatch."""
+from pathlib import Path
+from functools import lru_cache
+import ctypes,json,mmap,random,struct,sys
+import pytest
+OUT=Path(__file__).resolve().parent;ROOT=next(p for p in OUT.parents if(p/'config/ps1_matching.json').exists());sys.path[:0]=[str(OUT),str(ROOT/'tools'),str(ROOT/'tests')]
+from compare_builds import exe_info
+from mips_leaf import execute
+META={r['name']:r for r in json.loads((ROOT/'config/upstream_named_reuse.json').read_text())['functions']};NAMES=list(META);VERSIONS=['prototype-1998-11-11','retail-1.0','retail-1.1'];PATHS=['native','guest','dispatch'];U32=ctypes.c_uint32;MASK=0xffffffff
+def api(lib,name,args=(),result=U32):
+    fn=getattr(lib,name);fn.argtypes=list(args);fn.restype=result;return fn
+_high_windows={}
+def high_storage(lib):
+    key=lib._handle
+    if key not in _high_windows:
+        backing=mmap.mmap(-1,0x20000);view=(ctypes.c_uint8*0x20000).from_buffer(backing);base=ctypes.addressof(view);assert base>MASK
+        translate=api(lib,'sf_draft_guest_address',[ctypes.c_void_p]);resolve=api(lib,'sf_draft_guest_ptr',[U32],ctypes.c_void_p)
+        for offset in range(0,0x10001,0x1000):
+            physical=base+offset;token=translate(physical)
+            if 0xf0000000<=token<0xf0400000 and(token&0xffff)+0x4000<=0x10000:
+                assert resolve(token)==physical and resolve(token+0x3fff)==physical+0x3fff
+                _high_windows[key]=(backing,view,physical,token);break
+        else:pytest.fail('Could not represent complete16KiB authored arena in one retained native-pointer window')
+    return _high_windows[key]
+@lru_cache(maxsize=None)
+def original(version,name):
+    row=META[name];proto=version.startswith('prototype');path=ROOT/'analysis'/version/'extracted/SCUS_942.40'
+    if not path.is_file():pytest.skip('Original executable not supplied locally')
+    im=exe_info(path);manifest=json.loads((ROOT/'config/recovered_functions.json').read_text());assert im['sha256']==manifest['prototype_exe_sha256'if proto else'retail_exe_sha256'];entry=int(row['prototype'if proto else'retail'],0);code=im['data'][entry-im['load']:entry-im['load']+row['size']]
+    assert __import__('hashlib').sha256(code).hexdigest()==row['prototype_target_sha256'if proto else'target_sha256']
+    addresses=(0x80110304,0x801057fc,0x80121b80)if proto else(0x801169d4,0x8010bc98,0x80121930)
+    return code,entry,im['gp'],addresses
+def invoke(lib,name,path,args):
+    row=META[name];result=ctypes.c_int32 if row['returns_value']else None
+    if path!='dispatch':
+        answer=api(lib,('sf_'if path=='guest'else'')+name,[U32]*len(args),result)(*args)
+        return(answer&MASK)if row['returns_value']else None
+    arguments=(U32*len(args))(*args);returned=U32(0xdeadbeef)
+    assert api(lib,'sf_recovered_callbacks',[U32,U32,ctypes.POINTER(U32),ctypes.POINTER(U32)],ctypes.c_int32)(int(row['retail'],0),len(args),arguments,ctypes.byref(returned))==1
+    if row['returns_value']:return returned.value
+    assert returned.value==0 # authored void-dispatch policy, not original v0
+    return None
+def setup(name,case,heap,base,rng,addresses):
+    row=META[name];args=[rng.getrandbits(32)for _ in range(row['argument_count'])];obj=base+0x100
+    def write(a,v):struct.pack_into('<I',heap,a-base,v&MASK)
+    globals={addresses[0]:bytearray(rng.randbytes(4)),addresses[1]:bytearray(rng.randbytes(4)),addresses[2]:bytearray(rng.randbytes(32))}
+    if args:args[0]=obj
+    if name=='EndFlash':write(obj+28,obj+[8,12,28,0x400][case%4])
+    elif name=='EGSDisplaySetFogColor':args[1]=obj+[-2,-1,0,1,15,16,17,18,235,236,237,238,239,0x400][case%14]
+    elif name=='JoystickGobjIsInFullRetreat':
+        actor=[-32768,-1,0,1,32767][case%5];struct.pack_into('<h',heap,obj-base+2,actor);match=case%3==0;index=(actor&MASK)if match else rng.getrandbits(32);state=[0,1,2,0x7fffffff,0x80000000,MASK][case//5%6];globals[addresses[0]][:]=struct.pack('<I',index);globals[addresses[1]][:]=struct.pack('<I',state)
+    elif name=='AddFaceToFaceList':
+        visual=base+0x300;node=[base+0x600,obj,visual+36,visual+40][case%4];head=[0,base+0x700,node][case//4%3];args[1]=node;write(obj+8,visual);write(visual+40,head)
+    elif name=='EGSDisplayGetHAWithType':
+        count=case%7;desired=[0,1,MASK,0x80000000,0x7fffffff][case//7%5];args[1]=desired;write(obj+32,base+0x300 if count else 0)
+        for i in range(count):
+            node=base+0x300+i*16;payload=base+0x600+i*64;write(node,payload);write(node+8,node+16 if i+1<count else 0);write(payload+40,desired if i==case//35%7 else rng.getrandbits(32))
+    return args,globals
+def exercise(lib,version,name,path,base,size,physical,cases):
+    code,entry,gp,addresses=original(version,name);stack=base+size-256;stop=size-256;rng=random.Random(name+version)
+    for case in range(cases):
+        initial=bytearray(rng.randbytes(size));args,globals=setup(name,case,initial,base,rng,addresses);expected=initial.copy();expected_globals={a:b.copy()for a,b in globals.items()};registers=[]
+        returned,_=execute(code,entry,args,expected,base,data_regions=expected_globals,global_pointer=gp,stack_pointer=stack,registers_out=registers,max_steps=160)
+        assert registers[16:24]==[0]*8 and registers[28]==gp and registers[29]==stack,(version,name,path,case)
+        ctypes.memmove(physical,bytes(initial),size)
+        for address,data in globals.items():ctypes.memmove(address,bytes(data),len(data))
+        actual=invoke(lib,name,path,args);detail=(version,name,path,case)
+        if META[name]['returns_value']:assert actual==returned,detail
+        assert ctypes.string_at(physical,stop)==bytes(expected[:stop]),detail
+        for address,data in expected_globals.items():assert ctypes.string_at(address,len(data))==bytes(data),detail
+@pytest.mark.parametrize('name',NAMES)
+@pytest.mark.parametrize('version',VERSIONS)
+@pytest.mark.parametrize('path',PATHS)
+def test_upstream_original(request,sandbox,psx_globals,name,version,path):
+    lib=request.getfixturevalue('prototype_native'if version.startswith('prototype')else'native');base,size=sandbox
+    exercise(lib,version,name,path,base,size,base,1024)
+@pytest.mark.parametrize('name',NAMES)
+@pytest.mark.parametrize('version',VERSIONS)
+@pytest.mark.parametrize('path',PATHS)
+def test_upstream_high_address_window(request,psx_globals,name,version,path):
+    lib=request.getfixturevalue('prototype_native'if version.startswith('prototype')else'native');backing,view,physical,token=high_storage(lib)
+    exercise(lib,version,name,path,token,0x4000,physical,64)
+@pytest.mark.parametrize('name',NAMES)
+@pytest.mark.parametrize('prototype',[False,True])
+def test_dispatch_guards(request,psx_globals,name,prototype):
+    lib=request.getfixturevalue('prototype_native'if prototype else'native');row=META[name];fn=api(lib,'sf_recovered_callbacks',[U32,U32,ctypes.POINTER(U32),ctypes.POINTER(U32)],ctypes.c_int32);args=(U32*max(1,row['argument_count']))();result=U32(0xdeadbeef)
+    if row['argument_count']:
+        for count,pointer in[(row['argument_count']-1,args),(row['argument_count'],None)]:assert fn(int(row['retail'],0),count,pointer,ctypes.byref(result))==-row['argument_count'] and result.value==0xdeadbeef
+    assert fn(0xdeadbeef,row['argument_count'],args,ctypes.byref(result))==0 and result.value==0xdeadbeef
+    if not row['argument_count']:
+        address=0x80121b80 if prototype else 0x80121930
+        for result_pointer in[None,ctypes.byref(result)]:
+            ctypes.memset(address,0xa5,32);result.value=0xdeadbeef
+            assert fn(int(row['retail'],0),0,None,result_pointer)==1
+            assert ctypes.string_at(address,32)==struct.pack('<8I',0,0,0,0,0,0,0x7fffffff,0)
+            if result_pointer is not None:assert result.value==0
+
+
+# Public dispatcher guard semantics are covered in the ordinary parameterized
+# test above. Its zero-argument path intentionally accepts a null args vector.

@@ -11,11 +11,12 @@ import json
 from pathlib import Path
 import re
 
-from organize_xport import TOKEN, functions
+from organize_xport import TOKEN, functions, masked_c
 
 ROOT = Path(__file__).resolve().parents[1]
 MARKER = re.compile(r'FUNCTION_MARKER\(0x([0-9A-Fa-f]+)u?,\s*"SCUS_942\.40"\)')
 STUB = re.compile(r'^XPORT_LINK_STUB\((\w+),\s*0x([0-9A-Fa-f]+)u?,\s*"SCUS_942\.40"\)', re.M)
+ALL_MARKERS = re.compile(r'FUNCTION_MARKER\s*\(\s*0x([0-9A-Fa-f]+)[uU]?\s*,\s*"([^"\r\n]+)"\s*\)')
 
 
 def imported_entries(root, start, end):
@@ -36,6 +37,47 @@ def imported_entries(root, start, end):
                 row['names'].add(name.removeprefix('sf_'))
                 row['evidence'].add(evidence)
     return entries
+
+
+def add_defined_manifest_names(root, entries):
+    """Name existing entries only; no marker/source-entry or matching credit."""
+    paths = [root / 'config/source_migration.json']
+    paths += sorted((p for p in (root / 'config').glob('symbol_updates_batch*.json')
+                     if re.fullmatch(r'symbol_updates_batch\d+\.json', p.name)),
+                    key=lambda p: int(re.fullmatch(r'symbol_updates_batch(\d+)\.json', p.name)[1]))
+    latest = {}
+    for path in paths:
+        if not path.is_file():
+            continue
+        for row in json.loads(path.read_text()).get('entries', []):
+            address = int(row['retail_address'], 16)
+            name = row.get('current_name', row['new_name'])
+            if address in entries and re.fullmatch(r'[A-Za-z_]\w*', name):
+                latest[address] = name
+    definitions = {}
+    for path in sorted((root / 'src/xport').rglob('*.c')):
+        text = path.read_text()
+        clean = TOKEN.sub(lambda m: ''.join('\n' if c == '\n' else ' ' for c in m.group())
+                          if m.group().startswith(('//', '/*')) else m.group(), text)
+        for fn in functions(text):
+            body = clean[fn['start']:fn['end']]
+            parsed = list(ALL_MARKERS.finditer(body))
+            markers = {(int(m[1], 16), m[2]) for m in parsed}
+            if len(re.findall(r'\bFUNCTION_MARKER\s*\(', masked_c(body))) != len(parsed):
+                markers.add((None, 'unparsed_marker_context'))
+            definitions.setdefault(fn['name'], []).append(markers)
+    changed = []
+    for address, name in sorted(latest.items()):
+        owners = definitions.get(name, [])
+        # Metadata alone cannot create or name a missing/currently different body.
+        if not owners or any(markers and markers != {(address, 'SCUS_942.40')} for markers in owners):
+            continue
+        label = name.removeprefix('sf_')
+        if label not in entries[address]['names']:
+            entries[address]['names'].add(label)
+            entries[address]['evidence'].add('defined_function_name_from_manifest')
+            changed.append(address)
+    return changed
 
 
 def main():
@@ -61,6 +103,9 @@ def main():
             raise ValueError('Research entry lies outside main-core code')
         entry = entries.setdefault(address, dict(names=set(), evidence=set()))
         entry['evidence'].add('prototype_' + row['status'])
+    # Native/runtime definitions can lack a FUNCTION_MARKER. Reviewed naming
+    # manifests may label an already inventoried address, but never create one.
+    add_defined_manifest_names(ROOT, entries)
     # A newly reconstructed function can end before the next known entry.
     # Preserve the remaining code separately rather than inflating that
     # function's size. Such a boundary is not claimed to be a proven entry.

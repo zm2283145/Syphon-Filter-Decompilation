@@ -409,7 +409,7 @@ sint32 sub_800C04A4(sint32 a1, sint16 a2, sint16 a3, sint16 a4, sint16 a9, sint3
     sf_SsSetSerialVol(0, v27, v28[0]);
     sf_PrepareXA();
     sub_800C5F18(v15, v14, (*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 1960))), a10);
-    v25 = *SF_DRAFT_PTR(__int16, (SF_DRAFT_GP + 1944));
+    v25 = *SF_DRAFT_PTR(__int16, (SF_ADDR_gReverbWaiting));
     *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 1960)) = a9;
     result = 1;
     if (v25)
@@ -860,7 +860,7 @@ sint32 sub_80084698(sint32 a1)
 sint32 sub_80038098(uint32 a1)
 {
     FUNCTION_MARKER(0x80038098u, "SCUS_942.40");
-    uint32 index = r_u32(0x801169D4u);
+    uint32 index = r_u32(SF_ADDR_gCASJoystickGobjID);
     uint32 old_mode = r_u32(a1 + 0x15Cu);
     uint32 actor = r_u32(r_u32(SF_ADDR_gameObjectsInfo) + 76u * index + 52u);
     sint32 vector[4];
@@ -910,8 +910,8 @@ sint32 sub_80038098(uint32 a1)
         else if (old_mode == 2u)
         {
             sint32 countdown = (sint32)r_u32(a1 + 0x14Cu);
-            uint64 encoded = sf_floatsidf(countdown);
-            sint32 greater = sf_gtdf2((uint32)encoded, (uint32)(encoded >> 32), 0, 0xC0080000u);
+            uint64 encoded = sf___floatsidf(countdown);
+            sint32 greater = sf___gtdf2((uint32)encoded, (uint32)(encoded >> 32), 0, 0xC0080000u);
             result = (sint32)((uint32)countdown - 1u);
             if (greater > 0)
             {
@@ -1110,7 +1110,7 @@ sint32 sub_80057BB4(sint32 a1, sint32 a2, sint32 a3, sint32 a4)
 
     v9 = 0;
     v10 = SF_DRAFT_PTR(int, SF_ADDR_npcList);
-    *SF_DRAFT_PTR(_WORD, (SF_DRAFT_GP + 3238)) = 0;
+    *SF_DRAFT_PTR(_WORD, (SF_ADDR_getNPCIndex)) = 0;
     while (1)
     {
         v11 = *v10;
@@ -1124,7 +1124,7 @@ sint32 sub_80057BB4(sint32 a1, sint32 a2, sint32 a3, sint32 a4)
             goto LABEL_5;
         }
     }
-    *SF_DRAFT_PTR(_WORD, (SF_DRAFT_GP + 3238)) = v9 + 1;
+    *SF_DRAFT_PTR(_WORD, (SF_ADDR_getNPCIndex)) = v9 + 1;
     result = a3 < 3200;
 LABEL_5:
     if (result && a1)
@@ -1148,7 +1148,7 @@ LABEL_5:
                     }
                 }
             }
-            v18 = *SF_DRAFT_PTR(__int16, (SF_DRAFT_GP + 3238));
+            v18 = *SF_DRAFT_PTR(__int16, (SF_ADDR_getNPCIndex));
             result = v18 < 6;
             v11 = -1;
             if (v18 < 6)
@@ -1165,7 +1165,7 @@ LABEL_5:
                     if (v18 >= 6)
                         goto LABEL_29;
                 }
-                *SF_DRAFT_PTR(_WORD, (SF_DRAFT_GP + 3238)) = result;
+                *SF_DRAFT_PTR(_WORD, (SF_ADDR_getNPCIndex)) = result;
             }
         LABEL_29:;
         }
@@ -1180,7 +1180,7 @@ LABEL_5:
                 *SF_DRAFT_PTR(_WORD, (v13 + 54)) = a3;
                 *SF_DRAFT_PTR(_BYTE, (v13 + 64)) = a1;
             }
-            v14 = *SF_DRAFT_PTR(__int16, (SF_DRAFT_GP + 3238));
+            v14 = *SF_DRAFT_PTR(__int16, (SF_ADDR_getNPCIndex));
             result = v14 < 6;
             v11 = -1;
             if (v14 < 6)
@@ -1197,7 +1197,7 @@ LABEL_5:
                     if (v14 >= 6)
                         goto LABEL_15;
                 }
-                *SF_DRAFT_PTR(_WORD, (SF_DRAFT_GP + 3238)) = result;
+                *SF_DRAFT_PTR(_WORD, (SF_ADDR_getNPCIndex)) = result;
             }
         LABEL_15:;
         }

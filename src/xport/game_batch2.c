@@ -217,7 +217,7 @@ sint32 sub_80036A1C(sint32 a1)
     int v152;
     int v153;
     int v154;
-    entry_index = r_u32(0x801169D4u);
+    entry_index = r_u32(SF_ADDR_gCASJoystickGobjID);
     entry_table = r_u32(SF_ADDR_gameObjectsInfo);
     v2 = r_u32(entry_table + 76u * entry_index + 52u);
     entry_literal[0] = r_u32(0x80011450u);
@@ -896,7 +896,7 @@ sint32 sub_8004308C(uint8 a1)
                 result = a1;
                 if (SF_DRAFT_PTR(uint32, 0x8011C138u)[0])
                     return result;
-                sf_EGSDisplayAddPoly(*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3376)), (*SF_DRAFT_PTR(uint32, 0x8011C138u)));
+                sf_EGSDisplayAddPoly(*SF_DRAFT_PTR(_DWORD, (SF_ADDR_gInterfaceWindow)), (*SF_DRAFT_PTR(uint32, 0x8011C138u)));
                 return a1;
             }
             if ((*SF_DRAFT_PTR(uint32, 0x8010C374u)) < 0)
@@ -966,17 +966,17 @@ sint32 sub_8004308C(uint8 a1)
             {
                 v30 = v17[3];
                 sf_EGSDisplayBuildPoly4F(sf_draft_guest_address(v19), 16757880, *v17, v17[1], v17[2], v30);
-                v32 = *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3376));
+                v32 = *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gInterfaceWindow));
                 v19[1] = 6;
                 sf_EGSDisplayAddPoly(v32, sf_draft_guest_address(v19));
                 sf_EGSDisplayBuildLineF(sf_draft_guest_address(v20), 16757880, v17[1], v30);
                 v33 = v20;
-                v35 = *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3376));
+                v35 = *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gInterfaceWindow));
                 v20[1] = 5;
                 v36 = v20 + 6;
                 sf_EGSDisplayAddPoly(v35, sf_draft_guest_address(v33));
                 sf_EGSDisplayBuildLineF(sf_draft_guest_address(v36), 16757880, v17[1], v30);
-                v38 = *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3376));
+                v38 = *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gInterfaceWindow));
                 v36[1] = 5;
                 sf_EGSDisplayAddPoly(v38, sf_draft_guest_address(v36));
             }
@@ -1097,7 +1097,7 @@ sint32 sub_8004308C(uint8 a1)
                         if (v86 < 26)
                         {
                             sf_EGSDisplayBuildLineF(sf_draft_guest_address(v41), 15774840, v47 | (v45 << 16), v46 | (v45 << 16));
-                            v49 = *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3376));
+                            v49 = *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gInterfaceWindow));
                             v50 = v41;
                             *v44 = 5;
                         LABEL_83:
@@ -1192,7 +1192,7 @@ sint32 sub_8004308C(uint8 a1)
                         {
                             sf_EGSDisplayBuildLineF(sf_draft_guest_address(v53), 15774840, v57 | (v58 << 16), v57 | (v59 << 16));
                             v60 = v53;
-                            v62 = *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3376));
+                            v62 = *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gInterfaceWindow));
                             *v56 = 5;
                         LABEL_110:
                             sf_EGSDisplayAddPoly(v62, sf_draft_guest_address(v60));

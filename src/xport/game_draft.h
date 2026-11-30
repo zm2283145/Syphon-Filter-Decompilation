@@ -77,6 +77,10 @@ uint32 sf_character_event_read(uint32 address, uint32 width);
 uint32 sf_native_paired_particle_extent_input(sint32 identity, uint32 first, uint32 second);
 uint32 sf_native_textured_particle_extent_input(sint32 entity, uint32 first, uint32 second);
 void sf_character_event_write(uint32 address, uint32 value, uint32 width);
+/* Authored shared port helpers; no original source-file/type/name claim. */
+sint32 sf_file_cancel_core(sint8 mode, uint32 reset_handle, uint32 disposing);
+uint32 sf_native_clip_quotient(uint32 product, uint32 divisor);
+void sf_draft_geometry_8004C654_stage1(sint32 input1, sint32 *output2);
 void sf_gte_write_data(uint32 index, uint32 value);
 uint32 sf_gte_read_data(uint32 index);
 uint32 sf_gte_color_02(void);

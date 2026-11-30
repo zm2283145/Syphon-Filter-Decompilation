@@ -1,3 +1,5 @@
+#include "sf/upstream_reuse_addresses.h"
+#include "sf/upstream_reuse_ram.h"
 #include "symbol_addresses.h"
 #include "game_draft.h"
 #include "psx_stream.h"
@@ -104,12 +106,12 @@ sint32 sf_StreamLock(void)
     int v1;
     bool v2; // dc
     int result;
-    if (*SF_DRAFT_PTR(_BYTE, (SF_DRAFT_GP + 1080)))
+    if (*SF_DRAFT_PTR(_BYTE, (SF_ADDR_gTerrainStreamPause)))
         return 0;
     if ((*SF_DRAFT_PTR(uint32, SF_ADDR_gSystemState)))
-        v1 = *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3796));
+        v1 = *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gStreamReqListPause));
     else
-        v1 = *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3488));
+        v1 = *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gStreamReqListRun));
     v2 = v1 != 0;
     result = 0;
     if (!v2)
@@ -187,7 +189,7 @@ BOOL sub_8003566C(sint32 a1)
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
     sint32 result;
     result = 0;
-    if (*SF_DRAFT_PTR(__int16, (a1 + 2)) == (*SF_DRAFT_PTR(uint32, 0x801169D4u)))
+    if (*SF_DRAFT_PTR(__int16, (a1 + 2)) == (*SF_DRAFT_PTR(uint32, SF_ADDR_gCASJoystickGobjID)))
     {
         result = 0;
         if (*SF_DRAFT_PTR(_BYTE, (*SF_DRAFT_PTR(_DWORD, (a1 + 16)) + 8)) == 1)
@@ -354,7 +356,7 @@ uint32 sf_SpuWrite(uint32 a1, uint32 a2)
     v3 = a2;
     if (a2 > 0x7EFF0)
         v3 = 520176;
-    sf_spu_Fw(sf_draft_guest_address(a1_view), v3);
+    sf__spu_Fw(sf_draft_guest_address(a1_view), v3);
     result = v3;
     if (!(*SF_DRAFT_PTR(uint32, SF_ADDR__spu_transferCallback)))
         (*SF_DRAFT_PTR(uint32, SF_ADDR__spu_inTransfer)) = 0;
@@ -491,7 +493,7 @@ BOOL sub_8003559C(sint32 a1)
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
     sint32 result;
     result = 0;
-    if (*SF_DRAFT_PTR(__int16, (a1 + 2)) == (*SF_DRAFT_PTR(uint32, 0x801169D4u)))
+    if (*SF_DRAFT_PTR(__int16, (a1 + 2)) == (*SF_DRAFT_PTR(uint32, SF_ADDR_gCASJoystickGobjID)))
         return (*SF_DRAFT_PTR(uint32, 0x8010BB40u)) != 5 && (unsigned int)((*SF_DRAFT_PTR(uint32, 0x8010BCA0u)) - 2) < 2;
     return result;
 }
@@ -721,7 +723,7 @@ sint32 sub_8002F568(void)
     *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2528)) = 0;
     *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2536)) = 0;
     *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2540)) = 0;
-    *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 536)) = 0;
+    *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gSniperMode)) = 0;
     *SF_DRAFT_PTR(_BYTE, (SF_DRAFT_GP + 3261)) = 1;
     return result;
 }
@@ -729,11 +731,11 @@ sint32 sub_8002F568(void)
 sint32 sf_FileCloseFog(void)
 {
     FUNCTION_MARKER(0x800DEC48u, "SCUS_942.40");
-    sint32 result = (sint32)r_u32(SF_DRAFT_GP + 2484u);
+    sint32 result = (sint32)r_u32(SF_ADDR_gFogHeader);
     if (result != 0)
     {
         result = sf_EGSFileClose(0x80116618u);
-        w_u32(SF_DRAFT_GP + 2484u, 0u);
+        w_u32(SF_ADDR_gFogHeader, 0u);
     }
     return result;
 }
@@ -779,7 +781,7 @@ sint32 sf_SsSepStop(sint16 a1, sint16 a2)
 {
     FUNCTION_MARKER(0x800F74BCu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    return sf_SsSndStop(a1, a2);
+    return sf__SsSndStop(a1, a2);
 }
 
 BOOL sf_JoystickGobjIsInFullRetreat(sint32 a1)
@@ -788,8 +790,8 @@ BOOL sf_JoystickGobjIsInFullRetreat(sint32 a1)
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
     sint32 result;
     result = 0;
-    if (*SF_DRAFT_PTR(__int16, (a1 + 2)) == (*SF_DRAFT_PTR(uint32, 0x801169D4u)))
-        return (unsigned int)(*SF_DRAFT_PTR(uint32, 0x8010BC98u)) >= 2;
+    if ((uint32)*SF_DRAFT_PTR(__int16, (a1 + 2)) == (*SF_DRAFT_PTR(uint32, SF_ADDR_gCASJoystickGobjID)))
+        return (unsigned int)(*SF_DRAFT_PTR(uint32, SF_UPSTREAM_RETREAT_STATE_ADDR)) >= 2;
     return result;
 }
 
@@ -866,11 +868,11 @@ sint32 sub_8008A3DC(sint32 a1, uint32 a2)
     return sub_80089684(a1, sf_draft_guest_address(a2_view), sf_draft_guest_address(a2_view + 81));
 }
 
-void sub_800F2BC4(void)
+void sf_SpuInit(void)
 {
     FUNCTION_MARKER(0x800F2BC4u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    sf_SpuInit(0);
+    sf__SpuInit(0);
 }
 
 uint32 sf_EGSDisplayNoSort()
@@ -970,7 +972,7 @@ uint32 sub_80016AFC(void)
     return 0x80102AF4u;
 }
 
-sint32 sub_800CB570(sint32 a1)
+sint32 sf_EGSDisplayFogOn(sint32 a1)
 {
     FUNCTION_MARKER(0x800CB570u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -1070,7 +1072,7 @@ void sub_800DE4EC(sint32 a1)
 {
     FUNCTION_MARKER(0x800DE4ECu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2436)) = a1;
+    *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gStaticChunkCurrent)) = a1;
 }
 
 sint32 sub_800C5D28(void)

@@ -525,7 +525,7 @@ void sub_8002337C(uint32 a1)
                 }
             }
             sf_PlayerCASInit(v4, ((r_u32(0x8010C390u + (uint32)v14) >> 3) & 7));
-            (*SF_DRAFT_PTR(uint32, 0x801169D4u)) = *SF_DRAFT_PTR(__int16, (v4 + 2));
+            (*SF_DRAFT_PTR(uint32, SF_ADDR_gCASJoystickGobjID)) = *SF_DRAFT_PTR(__int16, (v4 + 2));
             sub_8002FB1C();
             sf_CASRequestAction((*SF_DRAFT_PTR(__int16, (v4 + 2))), 1);
             sub_80015364(0xAu, 4u, (*SF_DRAFT_PTR(__int16, (v4 + 2))), (*SF_DRAFT_PTR(__int16, (v4 + 2))), 0, 0, 0, 0);
@@ -1047,7 +1047,7 @@ sint32 sub_800959EC(uint32 a1, uint32 a2, uint32 a3, uint32 a4)
             if (v26)
             {
                 v27 = 0;
-                if (v7 && *SF_DRAFT_PTR(__int16, (v7 + 2)) == (*SF_DRAFT_PTR(uint32, 0x801169D4u)))
+                if (v7 && *SF_DRAFT_PTR(__int16, (v7 + 2)) == (*SF_DRAFT_PTR(uint32, SF_ADDR_gCASJoystickGobjID)))
                     v27 = *SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, (v7 + 8)) + 40));
             }
             else

@@ -1194,7 +1194,7 @@ LABEL_39:
         sf_CASRequestAction(v8, v7);
     }
 LABEL_46:
-    if (*SF_DRAFT_PTR(__int16, (a1 + 2)) == (*SF_DRAFT_PTR(uint32, 0x801169D4u)))
+    if (*SF_DRAFT_PTR(__int16, (a1 + 2)) == (*SF_DRAFT_PTR(uint32, SF_ADDR_gCASJoystickGobjID)))
     {
         v20 = *SF_DRAFT_PTR(_DWORD, (a1 + 16));
         if (*SF_DRAFT_PTR(_BYTE, (v20 + 8)) == 2 && (*SF_DRAFT_PTR(_DWORD, v20) & 0xC) != 0 && sf_GameSysJoystickGetMode() != 6 && (uint8)sub_8008B164(a1, 3, 1))
@@ -1203,7 +1203,7 @@ LABEL_46:
         }
     }
     sub_8004AE84(a1);
-    if (*SF_DRAFT_PTR(__int16, (a1 + 2)) == (*SF_DRAFT_PTR(uint32, 0x801169D4u)))
+    if (*SF_DRAFT_PTR(__int16, (a1 + 2)) == (*SF_DRAFT_PTR(uint32, SF_ADDR_gCASJoystickGobjID)))
     {
         v21 = *SF_DRAFT_PTR(_DWORD, (a1 + 16));
         if ((*SF_DRAFT_PTR(_DWORD, v21) & 0x1000) != 0 || *SF_DRAFT_PTR(_BYTE, (v21 + 8)) == 4 || a1 && (v22 = *SF_DRAFT_PTR(_DWORD, (a1 + 12))) != 0 && (v23 = SF_DRAFT_PTR(_DWORD, *SF_DRAFT_PTR(uint32, (v22 + 416)))) != 0 && *v23 == 1)

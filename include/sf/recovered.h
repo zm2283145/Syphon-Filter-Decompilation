@@ -1169,4 +1169,10 @@ SF_API int32_t EGSMath_VectorHalf(const SfVector3 *input,SfVector3 *output);
 #endif
 
 
+/* Existing upstream algorithms; address-word ABI and scoped RAM views. */
+#include "sf/upstream_named_native_api.h"
+#ifdef SF_PS1_MATCHING
+#include "sf/upstream_reuse_context.h"
+#endif
+
 #endif

@@ -160,7 +160,7 @@ sint32 sub_8005F090(void)
         v4 = 0;
         v5 = SF_DRAFT_PTR(int, SF_ADDR_npcList);
         *SF_DRAFT_PTR(_BYTE, (SF_DRAFT_GP + 3196)) = 0;
-        *SF_DRAFT_PTR(_WORD, (SF_DRAFT_GP + 3238)) = 0;
+        *SF_DRAFT_PTR(_WORD, (SF_ADDR_getNPCIndex)) = 0;
         while (1)
         {
             v6 = *v5;
@@ -171,7 +171,7 @@ sint32 sub_8005F090(void)
             if (v4 >= 6)
                 goto LABEL_9;
         }
-        *SF_DRAFT_PTR(_WORD, (SF_DRAFT_GP + 3238)) = v4 + 1;
+        *SF_DRAFT_PTR(_WORD, (SF_ADDR_getNPCIndex)) = v4 + 1;
     LABEL_9:
         v7 = 4u * (uint32)v6;
         if (v6 >= 0)
@@ -185,7 +185,7 @@ sint32 sub_8005F090(void)
                 ++*SF_DRAFT_PTR(_BYTE, (SF_DRAFT_GP + 3360));
                 if (v11 > 0 && *SF_DRAFT_PTR(__int16, *SF_DRAFT_PTR(uint32, (v10 + 20))) == v9)
                     ++*SF_DRAFT_PTR(_BYTE, (SF_DRAFT_GP + 3196));
-                v12 = *SF_DRAFT_PTR(__int16, (SF_DRAFT_GP + 3238));
+                v12 = *SF_DRAFT_PTR(__int16, (SF_ADDR_getNPCIndex));
                 v6 = -1;
                 if (v12 < 6)
                 {
@@ -200,7 +200,7 @@ sint32 sub_8005F090(void)
                         if (v12 >= 6)
                             goto LABEL_19;
                     }
-                    *SF_DRAFT_PTR(_WORD, (SF_DRAFT_GP + 3238)) = v12 + 1;
+                    *SF_DRAFT_PTR(_WORD, (SF_ADDR_getNPCIndex)) = v12 + 1;
                 }
             LABEL_19:
                 v7 = 4u * (uint32)v6;
@@ -225,7 +225,7 @@ uint32 sf_FindMasterAnim(uint32 a1, sint32 a2, sint32 a3)
     int v12;
     _DWORD *v13;
     v7 = -1;
-    if (*SF_DRAFT_PTR(__int16, (SF_DRAFT_GP + 2402)) == -1)
+    if (*SF_DRAFT_PTR(__int16, (SF_ADDR_masterAnimCount)) == -1)
         sf_InitMasters();
     if (a1 != 0xFFFFFFFFu)
     {
@@ -249,12 +249,12 @@ uint32 sf_FindMasterAnim(uint32 a1, sint32 a2, sint32 a3)
     }
     if (v7 == -1)
     {
-        v7 = *SF_DRAFT_PTR(__int16, (SF_DRAFT_GP + 2402));
+        v7 = *SF_DRAFT_PTR(__int16, (SF_ADDR_masterAnimCount));
         v10 = sf_EGSMemMalloc(120);
-        v11 = *SF_DRAFT_PTR(__int16, (SF_DRAFT_GP + 2402));
+        v11 = *SF_DRAFT_PTR(__int16, (SF_ADDR_masterAnimCount));
         *SF_DRAFT_PTR(_DWORD, (4 * v11 + *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3140)))) = v10;
         v12 = *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3136));
-        *SF_DRAFT_PTR(_WORD, (SF_DRAFT_GP + 2402)) = v11 + 1;
+        *SF_DRAFT_PTR(_WORD, (SF_ADDR_masterAnimCount)) = v11 + 1;
         *SF_DRAFT_PTR(_DWORD, (4 * v11 + v12)) = a1;
         *SF_DRAFT_PTR(_DWORD, (v10 + 40)) = a3;
         *SF_DRAFT_PTR(_DWORD, (v10 + 116)) = -1;
@@ -343,7 +343,7 @@ sint32 sub_80045554(sint32 a1, sint32 a2)
         v7[1] += a2;
     }
     result = a2;
-    if (a1 == *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 848)))
+    if (a1 == *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gCurrentWeapon)))
     {
         sub_8003FDD0();
         return a2;
@@ -980,7 +980,7 @@ sint32 sub_800356CC(sint32 a1)
     int v8;
     int v9;
     result = 0;
-    if (*SF_DRAFT_PTR(__int16, (a1 + 2)) == (*SF_DRAFT_PTR(uint32, 0x801169D4u)))
+    if (*SF_DRAFT_PTR(__int16, (a1 + 2)) == (*SF_DRAFT_PTR(uint32, SF_ADDR_gCASJoystickGobjID)))
     {
         v3 = SF_DRAFT_PTR(int, *SF_DRAFT_PTR(uint32, (a1 + 16)));
         v4 = *((uint8 *)v3 + 8);
@@ -1547,42 +1547,7 @@ void sub_80049774(void)
     }
 }
 
-sint32 sub_80081790(sint32 a1, sint8 a2)
-{
-    uint32 object, slot, count, index, fresh_count;
-    sint32 stored_index;
-    FUNCTION_MARKER(0x80081790u, "SCUS_942.40");
-    object = r_u32(r_u32(SF_ADDR_gameObjectsInfo) + 76u * (uint32)a1 + 52u);
-    if ((uint8)a2 == 0u && (r_u8(object + 35u) & 1u) != 0u)
-        return 1;
-    count = r_u32(0x8011606Cu);
-    if ((sint32)count > 0)
-    {
-        index = 0u;
-        do
-        {
-            slot = 0x8012FD70u + 4u * index;
-            stored_index = r_s16(slot);
-            ++index;
-            if (stored_index == a1)
-            {
-                w_u8(slot + 2u, (uint8)a2);
-                return stored_index;
-            }
-        } while ((sint32)index < r_s32(0x8011606Cu));
-        count = r_u32(0x8011606Cu);
-    }
-    slot = 0x8012FD70u + 4u * count;
-    w_u32(0x8011606Cu, count + 1u);
-    w_u8(slot + 2u, (uint8)a2);
-    fresh_count = r_u32(0x8011606Cu);
-    w_u16(slot, (uint16)a1);
-    if (fresh_count == 125u)
-    {
-        return (sint32)sf_native_assertion_result(1, 0u, 0x80012350u, 919);
-    }
-    return 125;
-}
+/* sub_80081790 moved unchanged to s/terrain.c; direct compiled assertion path. */
 
 sint32 sub_80045B10(sint32 a1, uint32 a2)
 {

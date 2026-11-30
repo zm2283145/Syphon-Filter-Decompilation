@@ -26,7 +26,7 @@ sint32 sf_PadGetState(uint32 port)
     return PadGetState((sint32)port);
 }
 
-uint32 sub_800EC8E4(uint32 destination, uint32 value, uint32 size)
+uint32 sf_memset(uint32 destination, uint32 value, uint32 size)
 {
     memset(sf_draft_guest_ptr(destination), (int)(value & 0xFFu), size);
     return destination;
@@ -749,19 +749,19 @@ sint32 sf_SetDrawMode(sint32 packet, sint32 dfe, sint32 dtd, uint16 page, sint32
     return (sint32)texture;
 }
 
-uint32 sub_800EC8B4(uint32 string, sint32 character)
+uint32 sf_strchr(uint32 string, sint32 character)
 {
     char *result = strchr(SF_DRAFT_PTR(char, string), character);
     return result ? sf_draft_guest_address(result) : 0u;
 }
 
-uint32 sub_800EC8C4(uint32 string, sint32 character)
+uint32 sf_strrchr(uint32 string, sint32 character)
 {
     char *result = strrchr(SF_DRAFT_PTR(char, string), character);
     return result ? sf_draft_guest_address(result) : 0u;
 }
 
-sint32 sub_800EC8A4(uint32 string)
+sint32 sf_strlen(uint32 string)
 {
     return string ? (sint32)strlen((const char *)sf_draft_guest_ptr(string)) : 0;
 }

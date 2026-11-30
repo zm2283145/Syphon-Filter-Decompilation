@@ -54,7 +54,7 @@ uint32 sub_8014C94C(sint16 index, uint32 animation)
     alternate = r_u32(definition + 16u);
     if (resource != 0u)
     {
-        length = (uint32)sub_800EC8A4(name);
+        length = (uint32)sf_strlen(name);
         extension = r_u8(r_u32(definition + 4u) + length - 3u);
         if (extension == 'H')
         {
@@ -65,7 +65,7 @@ uint32 sub_8014C94C(sint16 index, uint32 animation)
             else
             {
                 definition = r_u32(SF_ADDR_gameObjectsModelInfo) + definition_offset;
-                length = (uint32)sub_800EC8A4(r_u32(definition + 4u));
+                length = (uint32)sf_strlen(r_u32(definition + 4u));
                 w_u8(r_u32(definition + 4u) + length - 4u, 0u);
                 definition = r_u32(SF_ADDR_gameObjectsModelInfo) + definition_offset;
                 sub_800EC874(r_u32(definition + 4u), 0x8014C234u);

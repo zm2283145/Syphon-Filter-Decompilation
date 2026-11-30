@@ -35,3 +35,11 @@ Run:
 ```sh
 python -m pytest -q tests/test_mips_lr.py tests/test_mips_integer_ops.py tests/test_mips_mult.py tests/test_mips_div.py tests/test_mips_calls.py
 ```
+
+The upstream reuse audit also required XORI. Its generic implementation uses a
+zero-extended 16-bit immediate, preserves register zero and uses the existing
+delay-slot machinery. Sixty-one additional ROM-free tests cover full-word
+operands, in-place writes, discarded writes, delay slots and randomized inputs.
+The combined arithmetic/call/partial-word/XORI run passes 282 tests on each
+host. Add `tests/test_mips_xori.py` to the command above. No original game
+instructions are rewritten to accommodate the test interpreter.

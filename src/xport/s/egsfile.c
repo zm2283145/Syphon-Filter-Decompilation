@@ -113,7 +113,7 @@ sint32 sf_EGSFileOpen(sint32 a1, uint32 a2)
     if (!a1 || !a2)
         return 1;
     output_slot = SF_DRAFT_PTR(uint32, a2);
-    if (r_u8(SF_DRAFT_GP + 0x99Cu) == 1)
+    if (r_u8(SF_ADDR_gIsStreamingFlag) == 1)
     {
         result = sf_EGSFileStreamPause(0);
         if (result)
@@ -163,24 +163,24 @@ sint32 sf_EGSFileSearchCD(sint32 a1, sint32 a2)
     int v13;
     char v15[16];
 
-    if (!*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2484)))
+    if (!*SF_DRAFT_PTR(_DWORD, (SF_ADDR_gFogHeader)))
         return sub_800EF304(a1, a2);
-    v5 = sub_800EC8C4(a2, 92);
+    v5 = sf_strrchr(a2, 92);
     if (v5)
         sf_strcpy(sf_draft_guest_address(v15), v5 + 1);
-    v6 = SF_DRAFT_PTR(uint8, sub_800EC8B4(sf_draft_guest_address(v15), 59));
+    v6 = SF_DRAFT_PTR(uint8, sf_strchr(sf_draft_guest_address(v15), 59));
     v8 = 0;
     if (v6)
         *v6 = 0;
     for (i = 16;; i += 24)
     {
-        v10 = *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2484)) + i;
+        v10 = *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gFogHeader)) + i;
         if (!sf_strcmp(v10, sf_draft_guest_address(v15)))
             break;
         if (++v8 >= 16)
             return sub_800EF304(a1, a2);
     }
-    sf_CdIntToPos(*SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2484)) + 8)) + *SF_DRAFT_PTR(_DWORD, (v10 + 16)), a1);
+    sf_CdIntToPos(*SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, (SF_ADDR_gFogHeader)) + 8)) + *SF_DRAFT_PTR(_DWORD, (v10 + 16)), a1);
     v11 = *SF_DRAFT_PTR(_DWORD, (v10 + 20));
     v12 = v11 != 0;
     v13 = v11 << 11;
@@ -319,7 +319,7 @@ sint32 sf_EGSFileRewind(uint32 a1)
         return 1;
     if ((sint32)r_u32(a1 + 8u) < 0)
         return 4;
-    if (r_u8(SF_DRAFT_GP + 0x99Cu) == 1u)
+    if (r_u8(SF_ADDR_gIsStreamingFlag) == 1u)
         (void)sf_file_cancel_before_location_reset(0, a1);
     /* Snapshot the original unaligned word before overwriting the location */
     location = (uint32)r_u8(a1) | ((uint32)r_u8(a1 + 1u) << 8) | ((uint32)r_u8(a1 + 2u) << 16) | ((uint32)r_u8(a1 + 3u) << 24);
@@ -330,4 +330,56 @@ sint32 sf_EGSFileRewind(uint32 a1)
     location = r_u32(a1 + 4u);
     w_u32(a1 + 16u, location);
     return sub_800DEDB4(a1);
+}
+
+/* sub_800DEC7C: direct original assertion filename/line ownership of
+ * s/egsfile.c; moved unchanged from game_batch31.c.
+ * Original function/local/type names remain unknown; C behavior is unverified. */
+sint32 sub_800DEC7C(sint32 a1)
+{
+    FUNCTION_MARKER(0x800DEC7Cu, "SCUS_942.40");
+    uint32 header[512], transferred, handle, sector;
+    sf_FileCloseFog();
+    if (sf_EGSFileOpen(a1, 0x80116618u) != 0)
+        return 0;
+    handle = r_u32(SF_DRAFT_GP + 2480u);
+    sf_EGSFileRead((sint32)handle, sf_draft_guest_address(header), 2048u, sf_draft_guest_address(&transferred));
+    if (transferred != 2048u)
+        sf_EGSDebugAssert(1, 0, 0x800139D4u, 132);
+    sf_EGSMiscMemcpy(0x80135BE8u, sf_draft_guest_address(header), 100);
+    handle = r_u32(SF_DRAFT_GP + 2480u);
+    w_u32(SF_ADDR_gFogHeader, 0x80135BE8u);
+    sector = (uint32)sub_800EDB24((sint32)handle);
+    w_u32(r_u32(SF_ADDR_gFogHeader) + 8u, sector);
+    return 1;
+}
+
+/* sub_800DF600: direct original assertion filename/line ownership of
+ * s/egsfile.c; moved unchanged from game_batch45.c.
+ * Original function/local/type names remain unknown; C behavior is unverified. */
+sint32 sub_800DF600(sint32 a1, sint8 a2, sint32 a3)
+{
+    FUNCTION_MARKER(0x800DF600u, "SCUS_942.40");
+    uint32 descriptor = (uint32)a1;
+    sint32 result;
+    uint32 pending;
+
+    if (descriptor == 0u)
+        return 1;
+    if (*SF_DRAFT_PTR(sint32, descriptor + 8u) < 0)
+        sf_EGSDebugAssert(1, 0u, 0x800139D4u, 540);
+    if (r_u8(SF_ADDR_gIsStreamingFlag) == 1u)
+    {
+        result = sf_EGSFileStreamPause(0);
+        if (result != 0)
+            return result;
+    }
+    pending = r_u32(SF_DRAFT_GP + 0x9A8u);
+    w_u32(SF_DRAFT_GP + 0x998u, descriptor);
+    w_u32(SF_DRAFT_GP + 0x9A0u, (uint32)a3);
+    w_u8(SF_DRAFT_GP + 0x99Du, (uint8)a2);
+    w_u8(SF_ADDR_gIsStreamingFlag, 1u);
+    if (pending != 0u)
+        sf_EGSDebugAssert(1, 0u, 0x800139D4u, 555);
+    return sf_EGSDeviceCounterSetPeriodicCallback((sint32)0x800DF464u, 1, 0x80116610u);
 }

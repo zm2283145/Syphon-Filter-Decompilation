@@ -102,7 +102,7 @@ uint32 sub_80082724(void);
 uint32 sub_8008294C(unsigned __int8 a1);
 uint32 sub_80082DE0(void);
 void sub_80082E40(void);
-void sub_80082EC0(void);
+void sf_UnpauseTerrainStream(void);
 uint32 sf_HotboxInit(sint32 a1);
 sint32 sub_800830AC(uint32 a1);
 uint32 sub_800834D8(void);
@@ -614,7 +614,7 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         sub_80082E40(); *result = 0;
         return 1;
     case 0x80082EC0u:
-        sub_80082EC0(); *result = 0;
+        sf_UnpauseTerrainStream(); *result = 0;
         return 1;
     case 0x80082ED4u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);

@@ -12,7 +12,7 @@ static void sf_init_load_model_variant(uint32 offset, uint32 name_field)
     for (attempt = 0u; attempt < 3u; ++attempt)
     {
         row = r_u32(SF_ADDR_gameObjectsModelInfo) + offset;
-        length = (uint32)sub_800EC8A4(r_u32(row + name_field));
+        length = (uint32)sf_strlen(r_u32(row + name_field));
         w_u8(r_u32(row + name_field) + length - 4u, 0u);
         row = r_u32(SF_ADDR_gameObjectsModelInfo) + offset;
         name = r_u32(row + name_field);
@@ -77,7 +77,7 @@ uint32 sub_800EC874(uint32 destination, uint32 source)
 {
     uint32 end;
     FUNCTION_MARKER(0x800EC874u, "SCUS_942.40.DEP");
-    end = destination + (uint32)sub_800EC8A4(destination);
+    end = destination + (uint32)sf_strlen(destination);
     sf_strcpy(end, source);
     return destination;
 }

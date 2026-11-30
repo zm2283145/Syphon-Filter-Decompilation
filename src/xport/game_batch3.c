@@ -424,7 +424,7 @@ sint32 sub_80063B5C(void)
                 result_request[12] = 0u;
                 position_vector[3] = 0;
                 relative_vector[3] = 0;
-                sf_LOSPointAlongDirection((sint32)sf_draft_guest_address(result_request));
+                sf__LOSPointAlongDirection((sint32)sf_draft_guest_address(result_request));
                 if (!(uint8)v126[0])
                     v126[0] = (uint8)sf_NPCLosToPCProcess(v5, r_u32(SF_ADDR_gPlayerOffset));
                 if ((r_u32(v41 + 4u) & 8u) == 0u && (uint8)v126[0] && (uint32)v5 != r_u32(SF_ADDR_gPlayerOffset) && (r_u8(r_u32((uint32)v40 + 8u) + 8u) & 0x40u) != 0u && (sint16)r_u16(r_u32((uint32)v40 + 24u) + 8u) > 0)
@@ -605,7 +605,7 @@ sint32 sub_80063B5C(void)
             /* The wrapper writes word1 and both consumers ignore word5 */
             position_vector[3] = 0;
             relative_vector[3] = 0;
-            sf_LOSPointAlongDirection((sint32)sf_draft_guest_address(result_request));
+            sf__LOSPointAlongDirection((sint32)sf_draft_guest_address(result_request));
             v62 = 0;
             if (!r_u32(SF_ADDR_losSortedCount))
                 goto LABEL_162;

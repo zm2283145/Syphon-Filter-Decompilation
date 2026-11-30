@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-void sub_800EB924(sint32 projection_distance)
+void sf_SetGeomScreen(sint32 projection_distance)
 {
     FUNCTION_MARKER(0x800EB924u, "SCUS_942.40");
     xport_gte_write_control(26u, (uint32)projection_distance);

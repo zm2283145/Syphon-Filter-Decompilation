@@ -670,6 +670,58 @@ case 0x800D9DE4u:
         return 1;
     }
 
+    case 0x800ccbe8u:
+        if(argc<1u||args==0)return -1;
+        if(result)*result=(uint32)sf_EndFlash(args[0]);else(void)sf_EndFlash(args[0]);
+        return 1;
+    case 0x800c8148u:
+        if(argc<4u||args==0)return -4;
+        if(result)*result=(uint32)sf_EGSDisplayBuildLineF(args[0], args[1], args[2], args[3]);else(void)sf_EGSDisplayBuildLineF(args[0], args[1], args[2], args[3]);
+        return 1;
+    case 0x800c7c40u:
+        if(argc<5u||args==0)return -5;
+        if(result)*result=(uint32)sf_EGSDisplayBuildPoly3F(args[0], args[1], args[2], args[3], args[4]);else(void)sf_EGSDisplayBuildPoly3F(args[0], args[1], args[2], args[3], args[4]);
+        return 1;
+    case 0x800c811cu:
+        if(argc<5u||args==0)return -5;
+        if(result)*result=(uint32)sf_EGSDisplayBuildLineG(args[0], args[1], args[2], args[3], args[4]);else(void)sf_EGSDisplayBuildLineG(args[0], args[1], args[2], args[3], args[4]);
+        return 1;
+    case 0x80035638u:
+        if(argc<1u||args==0)return -1;
+        if(result)*result=(uint32)sf_JoystickGobjIsInFullRetreat(args[0]);else(void)sf_JoystickGobjIsInFullRetreat(args[0]);
+        return 1;
+    case 0x800cb580u:
+        if(argc<2u||args==0)return -2;
+        if(result)*result=(uint32)sf_EGSDisplaySetFogColor(args[0], args[1]);else(void)sf_EGSDisplaySetFogColor(args[0], args[1]);
+        return 1;
+    case 0x800cd6d8u:
+        if(argc<1u||args==0)return -1;
+        if(result)*result=(uint32)sf_EGSDisplayFlashlightInit(args[0]);else(void)sf_EGSDisplayFlashlightInit(args[0]);
+        return 1;
+    case 0x800c7cb0u:
+        if(argc<7u||args==0)return -7;
+        if(result)*result=(uint32)sf_EGSDisplayBuildPoly3G(args[0], args[1], args[2], args[3], args[4], args[5], args[6]);else(void)sf_EGSDisplayBuildPoly3G(args[0], args[1], args[2], args[3], args[4], args[5], args[6]);
+        return 1;
+    case 0x800c7cecu:
+        if(argc<6u||args==0)return -6;
+        if(result)*result=(uint32)sf_EGSDisplayBuildPoly4F(args[0], args[1], args[2], args[3], args[4], args[5]);else(void)sf_EGSDisplayBuildPoly4F(args[0], args[1], args[2], args[3], args[4], args[5]);
+        return 1;
+    case 0x800791e8u:
+        if(argc<2u||args==0)return -2;
+        if(result)*result=(uint32)sf_AddFaceToFaceList(args[0], args[1]);else(void)sf_AddFaceToFaceList(args[0], args[1]);
+        return 1;
+    case 0x800cb720u:
+        if(argc<2u||args==0)return -2;
+        if(result)*result=(uint32)sf_EGSDisplayGetHAWithType(args[0], args[1]);else(void)sf_EGSDisplayGetHAWithType(args[0], args[1]);
+        return 1;
+    case 0x800922b8u:
+        sf_SaveObjectivesNTimersClear();if(result)*result=0;
+        return 1;
+    case 0x800c7ee0u:
+        if(argc<9u||args==0)return -9;
+        if(result)*result=(uint32)sf_EGSDisplayBuildPoly4G(args[0], args[1], args[2], args[3], args[4], args[5], args[6], args[7], args[8]);else(void)sf_EGSDisplayBuildPoly4G(args[0], args[1], args[2], args[3], args[4], args[5], args[6], args[7], args[8]);
+        return 1;
+
     default:
         return 0;
     }

@@ -29,7 +29,7 @@ void sub_80016994(void);
 sint32 sub_80016A14(sint32 a1);
 void sub_80016A58(void);
 sint32 sub_80016A64(sint32 a1);
-sint32 sub_80016AE0(sint32 a1, uint32 a2);
+sint32 sf_GameSysIsTime(sint32 a1, uint32 a2);
 uint32 sub_80016AFC(void);
 uint32 sub_80016B98(void);
 uint32 sub_80016D34(uint32 entity);
@@ -283,7 +283,7 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80016AE0u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_80016AE0((sint32)args[0], (uint32)args[1]);
+        *result = (uint32)sf_GameSysIsTime((sint32)args[0], (uint32)args[1]);
         return 1;
     case 0x80016AFCu:
         *result = (uint32)sub_80016AFC();

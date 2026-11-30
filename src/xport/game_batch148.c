@@ -1,3 +1,5 @@
+#include "sf/upstream_reuse_addresses.h"
+#include "sf/upstream_reuse_ram.h"
 #include "symbol_addresses.h"
 #include "game_draft.h"
 
@@ -1003,8 +1005,8 @@ void sub_80082E40(void)
 {
     uint32 blocked, node, descriptor;
     FUNCTION_MARKER(0x80082E40u, "SCUS_942.40");
-    blocked = r_u8(SF_DRAFT_GP + 1080u);
-    node = r_u32(SF_DRAFT_GP + 1076u);
+    blocked = r_u8(SF_ADDR_gTerrainStreamPause);
+    node = r_u32(SF_ADDR_gCurrentStreamReq);
     if (blocked)
         return;
     sub_80016020(6u);
@@ -1013,11 +1015,11 @@ void sub_80082E40(void)
     descriptor = r_u32(node);
     if (r_u32(descriptor + 16u) != 0x8007FEC8u)
         return;
-    if (r_u32(SF_DRAFT_GP + 1076u) != node)
+    if (r_u32(SF_ADDR_gCurrentStreamReq) != node)
         return;
     do
         sub_8008294C(1u);
-    while (r_u32(SF_DRAFT_GP + 1076u) == node);
+    while (r_u32(SF_ADDR_gCurrentStreamReq) == node);
 }
 
 sint32 sub_80084B58(uint32 record)
@@ -1069,13 +1071,13 @@ uint32 sf_iDestroyDirectionSprites(void)
     for (index = 0u; index < 5u; ++index)
     {
         packet = r_u32(SF_DRAFT_GP + 736u);
-        ordering = r_u32(SF_DRAFT_GP + 3376u);
+        ordering = r_u32(SF_ADDR_gInterfaceWindow);
         sf_EGSDisplayDeleteSprite((sint32)ordering, (sint32)(packet + 44u * index));
     }
     for (index = 0u; index < 8u; ++index)
     {
         packet = r_u32(SF_DRAFT_GP + 740u);
-        ordering = r_u32(SF_DRAFT_GP + 3376u);
+        ordering = r_u32(SF_ADDR_gInterfaceWindow);
         sf_EGSDisplayDeleteSprite((sint32)ordering, (sint32)(packet + 44u * index));
     }
     packet = r_u32(SF_DRAFT_GP + 736u);
@@ -1130,7 +1132,7 @@ sint32 sub_8002FA48(sint8 mode)
     }
     else
         sf_draft_call(0x8002F804u, 0u, NULL);
-    return r_u32(SF_DRAFT_GP + 536u) != 0u;
+    return r_u32(SF_ADDR_gSniperMode) != 0u;
 }
 
 /* sf_ParticleFindGroup moved to s/particle.c. */
@@ -1413,13 +1415,13 @@ sint32 sf_AddFaceToFaceList(uint32 object, uint32 node)
 {
     uint32 head;
     FUNCTION_MARKER(0x800791E8u, "SCUS_942.40");
-    w_u32(node, 0u);
-    head = r_u32(r_u32(object + 8u) + 40u);
-    w_u32(node + 4u, head);
-    w_u32(r_u32(object + 8u) + 40u, node);
-    head = r_u32(node + 4u);
+    SF_UPSTREAM_W32(node, 0u);
+    head = SF_UPSTREAM_R32(SF_UPSTREAM_R32(object + 8u) + 40u);
+    SF_UPSTREAM_W32(node + 4u, head);
+    SF_UPSTREAM_W32(SF_UPSTREAM_R32(object + 8u) + 40u, node);
+    head = SF_UPSTREAM_R32(node + 4u);
     if (head)
-        w_u32(head, node);
+        SF_UPSTREAM_W32(head, node);
     return 1;
 }
 
@@ -1452,7 +1454,7 @@ uint32 sf_SniperGetCam(void)
 {
     uint32 mode;
     FUNCTION_MARKER(0x8002FC18u, "SCUS_942.40");
-    mode = r_u32(SF_DRAFT_GP + 536u);
+    mode = r_u32(SF_ADDR_gSniperMode);
     if (mode == 2u)
         return SF_ADDR_gSniperCam;
     if (mode >= 2u && mode < 5u)
@@ -1581,7 +1583,7 @@ void sub_800D85A8(uint32 index)
     w_u8(0x80116888u + index, 0u);
 }
 
-void sub_8003550C(uint32 value, sint8 flag)
+void sf_JoystickDirInputDeactivate(uint32 value, sint8 flag)
 {
     FUNCTION_MARKER(0x8003550Cu, "SCUS_942.40");
     w_u32(0x8010BCA8u, value);

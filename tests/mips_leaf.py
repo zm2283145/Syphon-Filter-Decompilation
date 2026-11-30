@@ -230,6 +230,8 @@ def execute(code, entry, arguments, memory, memory_base, max_steps=256,
             writes[rt] = registers[rs] & immediate
         elif op == 13:
             writes[rt] = registers[rs] | immediate
+        elif op == 14:
+            writes[rt] = registers[rs] ^ immediate
         elif op == 15:
             writes[rt] = immediate << 16
         elif op == 0x12:

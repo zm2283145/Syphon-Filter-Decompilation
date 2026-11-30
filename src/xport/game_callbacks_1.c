@@ -84,7 +84,7 @@ uint32 sub_80034A58(void);
 sint32 sub_80034C28(void);
 sint32 sub_80034C30(sint32 entity_index);
 void sub_800354FC(void);
-void sub_8003550C(uint32 value, sint8 flag);
+void sf_JoystickDirInputDeactivate(uint32 value, sint8 flag);
 sint32 sf_JoystickIsDirInputDeactivated(void);
 void sub_8003558C(sint8 value);
 BOOL sub_8003559C(sint32 a1);
@@ -111,8 +111,8 @@ uint32 sub_80039CF4(sint32 a1);
 sint32 sf_SetupMultiTextures(sint32 a1, sint32 a2, uint32 a3);
 sint32 sf_LOSGetGobjLOSTestPoint(sint32 a1, uint32 a2);
 sint32 sub_8003A3C8(sint32 a1);
-sint32 sf_LOSPointAlongDirection(sint32 a1);
-sint32 sf_LOSPointAlongAngleDirectionYXZ(sint32 request);
+sint32 sf__LOSPointAlongDirection(sint32 a1);
+sint32 sf__LOSPointAlongAngleDirectionYXZ(sint32 request);
 sint32 sub_8003B020(sint32 a1);
 uint32 sub_8003B030(void);
 sint32 sf_InterfaceAnimate(void);
@@ -527,7 +527,7 @@ sint32 sf_callbacks_page_1(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x8003550Cu:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        sub_8003550C((uint32)args[0], (sint8)args[1]); *result = 0;
+        sf_JoystickDirInputDeactivate((uint32)args[0], (sint8)args[1]); *result = 0;
         return 1;
     case 0x80035524u:
         *result = (uint32)sf_JoystickIsDirInputDeactivated();
@@ -682,11 +682,11 @@ sint32 sf_callbacks_page_1(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x8003A7FCu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sf_LOSPointAlongDirection((sint32)args[0]);
+        *result = (uint32)sf__LOSPointAlongDirection((sint32)args[0]);
         return 1;
     case 0x8003A8BCu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sf_LOSPointAlongAngleDirectionYXZ((sint32)args[0]);
+        *result = (uint32)sf__LOSPointAlongAngleDirectionYXZ((sint32)args[0]);
         return 1;
     case 0x8003B020u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
