@@ -1916,6 +1916,16 @@
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": [],
       "prototype_target_sha256": "6e2625fcc72909c68ad0d85ccf2eb391334eed6db419ca6812bbc83ab2eacd02"
+    },
+    {
+      "name": "TextSetWindowColor",
+      "address": "0x80084dd0",
+      "prototype": "0x80083ce8",
+      "size": 72,
+      "target_sha256": "c5172fa1d8c16ce85c0a645c687657ede47daa6fc8a4bef1021ec486e9b4b4e3",
+      "prototype_target_sha256": "ddca83c77980fa1d1ba80bda3febb5bd2b146a4b0974f7af73e0303742616e8d",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
     }
   ],
   "external_functions": [
@@ -2784,6 +2794,13 @@
       "prototype": "0x8010fff4",
       "size": 2,
       "status": "Authored minimum halfword view; original name/type/ownership unknown"
+    },
+    {
+      "name": "sf_upstream_text_windows",
+      "address": "0x80120ef8",
+      "prototype": "0x80121158",
+      "size": 4,
+      "status": "Authored incomplete ordinary-RAM root through existing owner, not a new allocation. Both full original routines prove low-byte index<7,20-byte stride and RGB bytes4/5/6. Original static name/type/extent/source file unknown."
     }
   ],
   "identity_alias_of": "SCUS_942.40_MAIN",

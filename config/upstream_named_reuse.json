@@ -1459,6 +1459,34 @@
       "prototype_target_sha256": "6e2625fcc72909c68ad0d85ccf2eb391334eed6db419ca6812bbc83ab2eacd02",
       "source_ownership": "unknown",
       "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "TextSetWindowColor",
+      "upstream_name": "sub_80084DD0",
+      "upstream_file": "src/game_batch57.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "4501ff340113a6ff549ecfa4c2ed4d76d43892a0e0b3018f227b92188f96edcb",
+      "native_definition_sha256": "5ff3a2b781911b5d67f8f72cdbe54bcc2c9f6c84766eb0adfb7a672eb37b70f3",
+      "guest_definition_sha256": "62f2caea5ad33d6cdc20d1ad70e1fd4c82ea13c4aa1d7e564f5a1aa2a38de191",
+      "retail": "0x80084dd0",
+      "prototype": "0x80083ce8",
+      "size": 72,
+      "argument_count": 4,
+      "returns_value": true,
+      "declared_native_signature": "uint32 TextSetWindowColor(uint8 index, sint8 red, sint8 green, sint8 blue)",
+      "declared_guest_signature": "uint32 sf_TextSetWindowColor(uint8 index, sint8 red, sint8 green, sint8 blue)",
+      "body_transformations": [
+        "Preserve the existing low-byte index, seven selectable20-byte slots, three low-byte RGB writes and selected-address/zero return.",
+        "Replace the literal-address ternary and byte-write spelling with a shared guard-first typed lookup through the existing guest RAM owner; zero maps back to zero. No storage or alternate runtime owner.",
+        "The20-byte record and incomplete linked array root are authored access views. Original static name, types, allocation and physical source file remain unknown.",
+        "No assembly, constraints, fixed registers, hints, dummy operations, artificial frame or toolchain/matcher change."
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "target_sha256": "c5172fa1d8c16ce85c0a645c687657ede47daa6fc8a4bef1021ec486e9b4b4e3",
+      "prototype_target_sha256": "ddca83c77980fa1d1ba80bda3febb5bd2b146a4b0974f7af73e0303742616e8d",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
     }
   ],
   "notes": [
@@ -1713,6 +1741,11 @@
       "name": "EGSDisplayHAStop",
       "path": "src/xport/game_batch48.c",
       "function": "sf_EGSDisplayHAStop"
+    },
+    {
+      "name": "TextSetWindowColor",
+      "path": "src/xport/game_batch57.c",
+      "function": "sf_TextSetWindowColor"
     }
   ],
   "definition_consolidations": [

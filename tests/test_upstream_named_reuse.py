@@ -35,11 +35,13 @@ def original(version,name):
     addresses+=(0x801317c8,)if proto else(0x801311b0,)
     addresses+=(0x80130150,)if proto else(0x8012ff98,)
     addresses+=(0x8010fff0,)if proto else(0x80116678,)
+    addresses+=(0x80121158,)if proto else(0x80120ef8,)
     return code,entry,im['gp'],addresses
 def invoke(lib,name,path,args):
     row=META[name];result=ctypes.c_int32 if row['returns_value']else None
     if path!='dispatch':
         types=[ctypes.c_int16]if name=='FindMIDIByID'else[U32]*len(args)
+        if name=='TextSetWindowColor':types=[ctypes.c_uint8,*([ctypes.c_int8]*3)]
         answer=api(lib,('sf_'if path=='guest'else'')+name,types,result)(*args)
         return(answer&MASK)if row['returns_value']else None
     arguments=(U32*len(args))(*args);returned=U32(0xdeadbeef)
@@ -93,7 +95,12 @@ def setup(name,case,heap,base,rng,addresses):
     globals[addresses[16]]=bytearray(rng.randbytes(72))
     globals[addresses[17]]=bytearray(rng.randbytes(48))
     if args:args[0]=obj
-    if name=='EGSDisplayHAGetHipMotionArray':
+    if name=='TextSetWindowColor':
+        args[0]=(case%256)|[0,0x100,0x80000000,0xffffff00][case//256%4]
+        values=[0,1,127,128,255,256,MASK,0x80000000,rng.getrandbits(32)]
+        args[1:]=[values[(case+index*3)%len(values)]for index in range(3)]
+        globals[addresses[19]-4]=bytearray(rng.randbytes(152))
+    elif name=='EGSDisplayHAGetHipMotionArray':
         offset=[0,1,4,0x100,0x102,0x1234,0x1afc][case//8%7]
         # The byte header may be unaligned; the actual tag LW must remain aligned.
         header=base+0x1000+(-offset&3)
@@ -454,7 +461,7 @@ def test_dispatch_guards(request,psx_globals,sandbox,name,prototype):
             assert fn(int(row['retail'],0),1,args,result_pointer)==1
             assert ctypes.string_at(base,size)==bytes(expected)
             if result_pointer is not None:assert result.value==1
-    elif name in['EGSDisplayGetHA','InterfaceSetRadarWorldRadius','EGSDisplayHAGetHipMotionArray','EGSDisplayHAStop']:
+    elif name in['EGSDisplayGetHA','InterfaceSetRadarWorldRadius','EGSDisplayHAGetHipMotionArray','EGSDisplayHAStop','TextSetWindowColor']:
         base,size=sandbox
         _,_,_,addresses=original('prototype-1998-11-11'if prototype else'retail-1.0',name)
         initial=bytearray(b'\xa5'*size)

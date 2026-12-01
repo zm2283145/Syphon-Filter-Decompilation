@@ -16,9 +16,9 @@ At the pinned commit the upstream supplies164 C files,2,217 parsed C definitions
 Image names remain significant. `SCUS_942.40`, `SCUS_942.40.DEP` and overlays are separate marker contexts. A bare `sub_XXXXXXXX` identifier supplies only an address hint, not an image or original-function proof. Source preprocessor alternatives, unused files and native SDK/BIOS/runtime replacements remain source definitions; the project XML list does not establish final linkage, reachability or game behavior. In the pinned project, game_batch38.c and game_link_stubs.c are unlisted; most same-image duplicates are batch35 versus batch38.
 
 The report excludes source entries inside configured matching spans, including
-interior addresses. The current 202-slot snapshot leaves 1,281 non-abort source
-work items: 1,165 marked main addresses and 116 identifier hints. Of these,
-416 have naming-manifest associations and 865 remain unnamed. Another 109
+interior addresses. The current 203-slot snapshot leaves 1,280 non-abort source
+work items: 1,164 marked main addresses and 116 identifier hints. Of these,
+415 have naming-manifest associations and 865 remain unnamed. Another 109
 explicit abort-only addresses are separate. The 19 DEP-context addresses also
 remain separate; 18 lie outside configured spans. These work items are not a
 proven game function census. The earlier 153-slot snapshot had 1,330 remaining
@@ -86,6 +86,15 @@ Only the callback is an explicitly unverified boundary. No callee receives
 additional C credit. This resolves one bounded prior nonmatch; the calling
 stop routine lies outside that leaf audit. HMD164, CAS136 and the conflicting
 TransMatrix36/48 interval remain private and uncredited.
+Batch38 verifies the existing72B window-color setter from batch57, preserving
+its low-byte index, seven selectable20B slots, RGB-byte writes and full
+selected-address/zero return. A shared guard-first access view uses the existing
+RAM owner; the incomplete root and record spelling are authored, not recovered
+original declarations or allocation extents. Both complete original routines
+and native/retained guest/dispatcher paths are independently checked. This
+routine was outside the bounded audit, so none of its categories changes.
+Adjacent mini96 and sprite196 compiler residuals remain uncredited, as do
+replay96 and the callback40/prototype48 physical-interval disagreement.
 The remaining 25 raw-equal candidates still
 require entry, ABI and behavior review; 117 compiled nonmatches and 19 context
 blockers remain. None gains matching credit from the audit alone.

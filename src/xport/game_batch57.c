@@ -264,18 +264,16 @@ sint32 sub_80034734(sint32 a1)
 }
 
 // FUNCTION_MARKER 0x80084DD0u 0x80084dd0
-/* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-uint32 sf_TextSetWindowColor(uint8 a1, sint8 a2, sint8 a3, sint8 a4)
+uint32 sf_TextSetWindowColor(uint8 index, sint8 red, sint8 green, sint8 blue)
 {
-    FUNCTION_MARKER(0x80084DD0u, "SCUS_942.40");
-    uint32 result = a1 < 7u ? 0x80120EF8u + 20u * (uint32)a1 : 0u;
-    if (result)
+    SfTextWindowView20 *window = sf_upstream_window_for_index(index);
+    if (window)
     {
-        w_u8(result + 4u, (uint8)a2);
-        w_u8(result + 5u, (uint8)a3);
-        w_u8(result + 6u, (uint8)a4);
+        window->color[0] = (uint8)red;
+        window->color[1] = (uint8)green;
+        window->color[2] = (uint8)blue;
     }
-    return result;
+    return SF_UPSTREAM_GUEST_ADDRESS(window);
 }
 
 // FUNCTION_MARKER 0x800CB6DCu 0x800cb6dc

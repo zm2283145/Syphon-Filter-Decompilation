@@ -402,6 +402,7 @@ SF_TEST_EXPORT sint32 sf_MovementBasicInfoUpdateCurrent(uint32 a1);
 SF_TEST_EXPORT sint32 sf_EGSDisplayGetHA(sint32 a1, sint32 a2);
 SF_TEST_EXPORT uint32 sf_EGSDisplayHAGetHipMotionArray(sint32 a1);
 SF_TEST_EXPORT sint32 sf_EGSDisplayHAStop(sint32 a1, sint32 a2);
+SF_TEST_EXPORT uint32 sf_TextSetWindowColor(uint8 index,sint8 red,sint8 green,sint8 blue);
 SF_TEST_EXPORT sint32 sf_InterfaceSetRadarWorldRadius(sint32 a1);
 SF_TEST_EXPORT sint32 sf_JoystickIsDirInputDeactivated(void);
 SF_TEST_EXPORT void sf_UnpauseTerrainStream(void);

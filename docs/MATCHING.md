@@ -1851,3 +1851,56 @@ HMD164 and CAS136 natural compiler residuals remain nonmatches, and the
 TransMatrix36/48 boundary disagreement is unresolved. No peer import,
 unverified callback or private trial increases these totals.
 See [batch evidence](../config/reconstruction_batch37.json).
+
+## Existing-source window-color setter (batch38)
+
+The retained `src/game_batch57.c` color setter adds72 exact bytes, bringing
+the US main core to **203 routines /20,216 bytes (2.0720%)**. Its complete
+natural `gcc-2.7.2-psx` body independently matches actual retail
+`0x80084DD0` and prototype `0x80083CE8`, with default assembler settings.
+No assembly, constraints, fixed registers, dummy operations, artificial frame
+or matcher/toolchain change is used.
+
+`TextSetWindowColor` narrows its index to low8 and selects only indices0..6
+with a20-byte stride. It writes the three low RGB bytes at slot+4/+5/+6,
+returning the full selected guest address or zero. Invalid indices write
+nothing. All branches and its direct jump remain inside the complete72B
+routine; its sole return is at+64 with a NOP delay slot. Two aligned direct
+call references are recorded per original image.
+
+The linked roots `0x80120EF8` retail and `0x80121158` prototype use the
+existing ordinary-RAM owner. Their incomplete array and typed20B record are
+authored access views, not original names, declarations, storage allocations
+or physical source attribution. Native and retained guest definitions agree
+after recorded function-name substitution. The pinned upstream body hash
+preserves source lineage. This seven-slot SF1 implementation is not the peer
+games' eight24B/68B implementation.
+
+All1,011 focused checks pass per host on Windows and Linux. The original,
+native, retained guest and guarded dispatcher paths cover all256 narrowed
+indices, high input bits, RGB truncation/boundaries, invalid no-write/zero
+returns, all140 slot bytes and surrounding guards. Existing optional-result
+and argument guards remain covered, without changing the interpreter or its
+instruction budget. This adds9,792 original comparisons once, for2,701,002
+cumulative; host reruns, guards and private trials are not counted again.
+
+The upstream subset is50 implementations /3,060B;1,280 non-abort source
+work items remain. The provisional inventory has1,973 spans, including15
+explicitly unidentified boundaries; `0x80084E18` is only a boundary after
+the verified color body, not a newly identified function. The denominator,
+regional scope and169 numeric aliases are unchanged. The bounded remainder
+stays25 raw-equal candidates,117 nonmatches and19 context blockers, since
+this setter was outside that audit.
+
+All eight genuine actual reports and fresh cache-disabled ROM-free rebuilds
+pass. The final81 accounting/source/version/naming checks pass per host on
+Windows and Linux. The completed US report measures295 build groups, not203
+original source files. The staged source-only gate is required for publication.
+
+The mini96 source has compiler residuals; sprite196 still has register/frame
+differences and an unestablished zero-count return contract. Replay96 compiles
+to100B, and the callback's reachable40B versus prototype48B physical interval
+does not establish the trailing bytes' role. None is promoted. The SF1
+initializer500 also remains distinct from the peers'336B/8-window/64-string
+body; a failed shape search is not an absence claim.
+See [batch evidence](../config/reconstruction_batch38.json).

@@ -708,6 +708,18 @@ sint32 EGSDisplayGetHA(sint32 a1, sint32 a2)
     return 0;
 }
 
+uint32 TextSetWindowColor(uint8 index, sint8 red, sint8 green, sint8 blue)
+{
+    SfTextWindowView20 *window = sf_upstream_window_for_index(index);
+    if (window)
+    {
+        window->color[0] = (uint8)red;
+        window->color[1] = (uint8)green;
+        window->color[2] = (uint8)blue;
+    }
+    return SF_UPSTREAM_GUEST_ADDRESS(window);
+}
+
 sint32 InterfaceSetRadarWorldRadius(sint32 a1)
 {
     FUNCTION_MARKER(0x8003B2A4u, "SCUS_942.40");

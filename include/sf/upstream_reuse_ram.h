@@ -7,6 +7,30 @@
 #define SF_UPSTREAM_RS32(address) (*SF_DRAFT_PTR(sint32,(address)))
 #define SF_UPSTREAM_W8(address,value) (*SF_DRAFT_PTR(uint8,(address))=(uint8)(value))
 #define SF_UPSTREAM_W32(address,value) (*SF_DRAFT_PTR(uint32,(address))=(uint32)(value))
+typedef struct SfTextWindowView20 {
+    unsigned int flags;
+    unsigned char color[3];
+    unsigned char unknown_07;
+    unsigned short unknown_08[4];
+    unsigned int strings;
+} SfTextWindowView20;
+#ifdef SF_PS1_MATCHING
+extern SfTextWindowView20 sf_upstream_text_windows[];
+#else
+void *sf_draft_guest_ptr(unsigned int address);
+#endif
+static __inline SfTextWindowView20 *sf_upstream_window_for_index(unsigned char index)
+{
+    if (index >= 7u)
+        return 0;
+#ifdef SF_PS1_MATCHING
+    return sf_upstream_text_windows + index;
+#elif defined(SF_PROTOTYPE_19981111)
+    return (SfTextWindowView20 *)sf_draft_guest_ptr(0x80121158u) + index;
+#else
+    return (SfTextWindowView20 *)sf_draft_guest_ptr(0x80120ef8u) + index;
+#endif
+}
 #ifdef SF_PS1_MATCHING
 #define SF_UPSTREAM_GUEST_ADDRESS(pointer) ((uint32)(pointer))
 signed int EGSDisplayGetHA(signed int root, signed int selector);

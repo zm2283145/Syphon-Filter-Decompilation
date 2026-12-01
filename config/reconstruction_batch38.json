@@ -1,0 +1,209 @@
+{
+  "status": "Existing SF1 window-color source verified by complete integrated actual C and dual-host original/native/canonical guest/dispatcher comparisons; publication gates separately required.",
+  "implementation_origin": "Own pinned SF1 game_batch57 source. Peer text-family examples are leads, not cross-game byte equivalence.",
+  "functions": [
+    {
+      "name": "TextSetWindowColor",
+      "upstream_name": "sub_80084DD0",
+      "upstream_file": "src/game_batch57.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "4501ff340113a6ff549ecfa4c2ed4d76d43892a0e0b3018f227b92188f96edcb",
+      "native_definition_sha256": "5ff3a2b781911b5d67f8f72cdbe54bcc2c9f6c84766eb0adfb7a672eb37b70f3",
+      "guest_definition_sha256": "62f2caea5ad33d6cdc20d1ad70e1fd4c82ea13c4aa1d7e564f5a1aa2a38de191",
+      "retail": "0x80084dd0",
+      "prototype": "0x80083ce8",
+      "size": 72,
+      "argument_count": 4,
+      "returns_value": true,
+      "declared_native_signature": "uint32 TextSetWindowColor(uint8 index, sint8 red, sint8 green, sint8 blue)",
+      "declared_guest_signature": "uint32 sf_TextSetWindowColor(uint8 index, sint8 red, sint8 green, sint8 blue)",
+      "body_transformations": [
+        "Preserve the existing low-byte index, seven selectable20-byte slots, three low-byte RGB writes and selected-address/zero return.",
+        "Replace the literal-address ternary and byte-write spelling with a shared guard-first typed lookup through the existing guest RAM owner; zero maps back to zero. No storage or alternate runtime owner.",
+        "The20-byte record and incomplete linked array root are authored access views. Original static name, types, allocation and physical source file remain unknown.",
+        "No assembly, constraints, fixed registers, hints, dummy operations, artificial frame or toolchain/matcher change."
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "target_sha256": "c5172fa1d8c16ce85c0a645c687657ede47daa6fc8a4bef1021ec486e9b4b4e3",
+      "prototype_target_sha256": "ddca83c77980fa1d1ba80bda3febb5bd2b146a4b0974f7af73e0303742616e8d",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    }
+  ],
+  "new_exact_functions": 1,
+  "new_exact_bytes": 72,
+  "configured_exact_functions": 203,
+  "configured_exact_bytes": 20216,
+  "entry_evidence": {
+    "TextSetWindowColor": {
+      "retail-1.0": {
+        "address": "0x80084dd0",
+        "size": 72,
+        "target_sha256": "c5172fa1d8c16ce85c0a645c687657ede47daa6fc8a4bef1021ec486e9b4b4e3",
+        "full_byte_hits": [
+          "0x80084dd0"
+        ],
+        "aligned_direct_jal_reference_sites": [
+          "0x800419ec",
+          "0x80044108"
+        ],
+        "return_offsets": [
+          64
+        ],
+        "prototype_next_named_entry": "0x80083d30",
+        "original_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+        "cfg": "Index narrowed to low8, unsigned index<7; all direct jumps/branches internal, sole JR ra at+64 with NOP delay+68; no calls.",
+        "accesses": "Three byte writes to selected20-byte slot+4/+5/+6 only; invalid index writes nothing. Return full selected guest address or zero."
+      },
+      "prototype-1998-11-11": {
+        "address": "0x80083ce8",
+        "size": 72,
+        "target_sha256": "ddca83c77980fa1d1ba80bda3febb5bd2b146a4b0974f7af73e0303742616e8d",
+        "full_byte_hits": [
+          "0x80083ce8"
+        ],
+        "aligned_direct_jal_reference_sites": [
+          "0x80041de0",
+          "0x80044b78"
+        ],
+        "return_offsets": [
+          64
+        ],
+        "prototype_next_named_entry": "0x80083d30",
+        "original_executable_sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85",
+        "cfg": "Index narrowed to low8, unsigned index<7; all direct jumps/branches internal, sole JR ra at+64 with NOP delay+68; no calls.",
+        "accesses": "Three byte writes to selected20-byte slot+4/+5/+6 only; invalid index writes nothing. Return full selected guest address or zero."
+      }
+    }
+  },
+  "ordinary_ram_bindings": [
+    {
+      "name": "sf_upstream_text_windows",
+      "address": "0x80120ef8",
+      "prototype": "0x80121158",
+      "size": 4,
+      "status": "Authored incomplete ordinary-RAM root through existing owner, not a new allocation. Both full original routines prove low-byte index<7,20-byte stride and RGB bytes4/5/6. Original static name/type/extent/source file unknown."
+    }
+  ],
+  "definition_consolidations": [],
+  "validation": {
+    "focused_windows": {
+      "passed": 1011,
+      "seconds": 92.63
+    },
+    "focused_linux": {
+      "passed": 1011,
+      "seconds": 196.81
+    },
+    "selected_production_probes": 2,
+    "selected_production_exact": 2,
+    "compiler": "gcc-2.7.2-psx",
+    "scope": "All50 reused implementations and existing layout checks per host. For color, execute the entire authenticated original routine versus native, canonical retained guest and guarded dispatcher for each actual input; ordinary1024 and retained high-window64 cases per input/path.",
+    "regression": "All256 narrowed indices, four high-word variants, RGB byte boundaries/truncation, invalid no-write/null-address return, complete140B slot region and surrounding guards. Existing optional-result and dispatch-argument guards retained. No interpreter or instruction budget changes.",
+    "publication_gates": "Require all8 actual reports, fresh cache-disabled ROM-free verification, final accounting/source/version checks and staged source-only inspection before personal-main publication."
+  },
+  "source_ownership": "Retained batch57 is not an original physical source attribution; original local/type/declaration/allocation claims remain unknown.",
+  "exclusions": "Unpromoted private callback40/prototype48 physical interval, replay96/compiled100, sprite196/frame40vs48 and mini96 compiler residuals remain zero credit. No copied peer68/92 or SF1 initializer500 credit.",
+  "remaining_upstream": {
+    "non_abort_source_work_items": 1280,
+    "raw_equal_unpromoted": 25,
+    "compiled_nonmatches": 117,
+    "context_blockers": 19,
+    "bounded_consumed": [],
+    "scope": "New color72 was outside the old bounded audit, so its161 remaining entries do not change."
+  },
+  "compiler_probe_summary": [
+    {
+      "name": "TextSetWindowColor",
+      "build": "retail-1.0",
+      "exact": true,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "c5172fa1d8c16ce85c0a645c687657ede47daa6fc8a4bef1021ec486e9b4b4e3",
+      "compiled_sha256": "c5172fa1d8c16ce85c0a645c687657ede47daa6fc8a4bef1021ec486e9b4b4e3",
+      "evidence": "local/probes/round38-integrated-retail-1.0-TextSetWindowColor/results.json"
+    },
+    {
+      "name": "TextSetWindowColor",
+      "build": "prototype-1998-11-11",
+      "exact": true,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "ddca83c77980fa1d1ba80bda3febb5bd2b146a4b0974f7af73e0303742616e8d",
+      "compiled_sha256": "ddca83c77980fa1d1ba80bda3febb5bd2b146a4b0974f7af73e0303742616e8d",
+      "evidence": "local/probes/round38-integrated-prototype-1998-11-11-TextSetWindowColor/results.json"
+    }
+  ],
+  "independently_decoded_accesses": {
+    "retail-1.0": {
+      "closed_branches": [
+        {
+          "offset": 8,
+          "target_offset": 24
+        },
+        {
+          "offset": 44,
+          "target_offset": 64
+        }
+      ],
+      "closed_jumps": [
+        {
+          "offset": 16,
+          "target_offset": 44
+        }
+      ],
+      "argument_widths": "Low8 index and low8 RGB; unsigned narrowed index<7.",
+      "slot_layout": "Seven selectable20B slots; write only bytes4/5/6. Flags, opaque bytes, head and guards remain untouched.",
+      "return_word": "Full selected guest slot address or zero, including invalid-index no-write paths.",
+      "data_owner": "Existing ordinary guest RAM mapping; incomplete linked root is an authored view, not an allocation or recovered declaration.",
+      "direct_calls": [],
+      "indirect_call_offsets": [],
+      "return_offsets": [
+        64
+      ]
+    },
+    "prototype-1998-11-11": {
+      "closed_branches": [
+        {
+          "offset": 8,
+          "target_offset": 24
+        },
+        {
+          "offset": 44,
+          "target_offset": 64
+        }
+      ],
+      "closed_jumps": [
+        {
+          "offset": 16,
+          "target_offset": 44
+        }
+      ],
+      "argument_widths": "Low8 index and low8 RGB; unsigned narrowed index<7.",
+      "slot_layout": "Seven selectable20B slots; write only bytes4/5/6. Flags, opaque bytes, head and guards remain untouched.",
+      "return_word": "Full selected guest slot address or zero, including invalid-index no-write paths.",
+      "data_owner": "Existing ordinary guest RAM mapping; incomplete linked root is an authored view, not an allocation or recovered declaration.",
+      "direct_calls": [],
+      "indirect_call_offsets": [],
+      "return_offsets": [
+        64
+      ]
+    }
+  },
+  "caller_abi_review": [
+    "Two aligned direct retail JAL references and two prototype references are recorded. Complete callee narrows its index and preserves full selected-address/zero return; RGB stores consume only low bytes.",
+    "SF1's seven20B slots are independently grounded, not imported from the peer games' eight24B/68B implementation.",
+    "Observed-word signatures and view names are authored; prototype symbols name entries, not original types, declarations or physical source folders."
+  ],
+  "behavior_notes": [
+    "Native and retained batch57 definitions agree after recorded name substitution. Pinned upstream hash preserves original-source lineage; the shared guard-first view replaces literal-address spelling without a new runtime or data owner.",
+    "Both invalid-index original/native paths return guest zero; the existing reverse-address mapper handles null without a fabricated guest pointer.",
+    "Private mini96, sprite196, replay96 and callback40/prototype48 physical-interval trials remain excluded. No original padding, source layout or cross-game byte equivalence is inferred."
+  ],
+  "original_comparisons": {
+    "new": 9792,
+    "cumulative": 2701002,
+    "input_instances": 3,
+    "distinct_executable_hashes": 2,
+    "scope": "One new function, prototype/supplied retail base/explicitly identical US alias, three paths and ordinary1024+high64 cases. Host reruns, guards, earlier routines and exploration are not counted again."
+  }
+}

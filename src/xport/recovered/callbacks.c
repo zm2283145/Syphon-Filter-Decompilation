@@ -858,6 +858,10 @@ case 0x800D9DE4u:
         if(argc<1u||args==0)return -1;
         if(result)*result=(uint32)sf_InterfaceSetRadarWorldRadius((sint32)args[0]);else(void)sf_InterfaceSetRadarWorldRadius((sint32)args[0]);
         return 1;
+    case 0x80084dd0u:
+        if(argc<4u||args==0)return -4;
+        if(result)*result=sf_TextSetWindowColor((uint8)args[0],(sint8)args[1],(sint8)args[2],(sint8)args[3]);else(void)sf_TextSetWindowColor((uint8)args[0],(sint8)args[1],(sint8)args[2],(sint8)args[3]);
+        return 1;
     default:
         return 0;
     }
