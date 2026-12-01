@@ -1,5 +1,6 @@
 #include "symbol_addresses.h"
 #include "game_draft.h"
+#include "sf/upstream_reuse_ram.h"
 /* TODO Resolve exact missing SDK declarations and adapters */
 
 
@@ -205,40 +206,34 @@ void sf_EGSDisplaySetupTransformWorldToScreen(sint32 a1)
     sf_EGSDisplaySetupGTE(sf_draft_guest_address((uint16 *)SF_DRAFT_PTR(uint32, SF_ADDR_gEGSIdentityMatrix)));
 }
 
-// FUNCTION_MARKER 0x800E0364u 0x800e0364
-/* TODO Unverified semantic draft; resolve SDK and guest object adapters */
 sint32 sf_EGSGeometry_GetFuzzyDistancePoint2Point(uint32 a1, uint32 a2, uint32 a3)
 {
-    _DWORD *native_a1 = SF_DRAFT_PTR(_DWORD, a1);
-    _DWORD *native_a2 = SF_DRAFT_PTR(_DWORD, a2);
-    _DWORD *native_a3 = SF_DRAFT_PTR(_DWORD, a3);
     FUNCTION_MARKER(0x800E0364u, "SCUS_942.40");
-    int v3;
-    int v4;
-    int v5;
-    int v6;
-    int v7;
-    int v8;
-    int v9;
-    int v10;
-    int v11;
-
-    v3 = *native_a1 - *native_a2;
+    sint32 v3;
+    sint32 v4;
+    sint32 v5;
+    sint32 v6;
+    sint32 v7;
+    sint32 v8;
+    sint32 v9;
+    sint32 v10;
+    sint32 v11;
+    v3 = (sint32)(SF_UPSTREAM_R32(a1) - SF_UPSTREAM_R32(a2));
     if (v3 < 0)
-        v3 = *native_a2 - *native_a1;
-    v4 = native_a1[1];
-    v5 = native_a2[1];
-    v6 = v4 - v5;
-    if (v4 - v5 < 0)
-        v6 = v5 - v4;
-    v7 = native_a1[2];
-    v8 = native_a2[2];
-    v9 = v7 - v8;
-    if (v7 - v8 < 0)
-        v9 = v8 - v7;
-    v10 = v3;
+        v3 = (sint32)(SF_UPSTREAM_R32(a2) - SF_UPSTREAM_R32(a1));
+    v4 = (sint32)SF_UPSTREAM_R32(a1 + 4u);
+    v5 = (sint32)SF_UPSTREAM_R32(a2 + 4u);
+    v6 = (sint32)((uint32)v4 - (uint32)v5);
+    if (v6 < 0)
+        v6 = (sint32)((uint32)v5 - (uint32)v4);
+    v7 = (sint32)SF_UPSTREAM_R32(a1 + 8u);
+    v8 = (sint32)SF_UPSTREAM_R32(a2 + 8u);
+    v9 = (sint32)((uint32)v7 - (uint32)v8);
+    if (v9 < 0)
+        v9 = (sint32)((uint32)v8 - (uint32)v7);
     if (v3 < v6)
     {
+        v10 = v3;
         v3 = v6;
         v6 = v10;
     }
@@ -248,7 +243,8 @@ sint32 sf_EGSGeometry_GetFuzzyDistancePoint2Point(uint32 a1, uint32 a2, uint32 a
         v3 = v9;
         v9 = v11;
     }
-    *native_a3 = v3 + ((v6 + v9) >> 2);
+    SF_UPSTREAM_W32(a3, (uint32)v3 +
+        (uint32)((sint32)((uint32)v6 + (uint32)v9) >> 2));
     return 0;
 }
 

@@ -1264,6 +1264,60 @@
       "prototype_target_sha256": "23ef155a0f4e5287433037b034abf4b0a350e7737842eb6c250225f1c3a62ade",
       "source_ownership": "unknown",
       "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "EGSGeometry_GetFuzzyDistancePoint2Point",
+      "upstream_name": "sub_800E0364",
+      "upstream_file": "src/game_batch51.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "bad5a21c4c6255db06aed52e481e709fea9ee89381511a54e008745724a75e30",
+      "native_definition_sha256": "546772aab6ea351045003b1ada56465d4c42c875065891859f8863f55b819f5c",
+      "guest_definition_sha256": "85916cc59b3a8964dec8431a616fbcbb287b10f1ee0f39e1e439845c5ae1e2b6",
+      "retail": "0x800e0364",
+      "prototype": "0x800d9ff0",
+      "size": 148,
+      "argument_count": 3,
+      "returns_value": true,
+      "declared_native_signature": "sint32 EGSGeometry_GetFuzzyDistancePoint2Point(uint32 a1, uint32 a2, uint32 a3)",
+      "declared_guest_signature": "sint32 sf_EGSGeometry_GetFuzzyDistancePoint2Point(uint32 a1, uint32 a2, uint32 a3)",
+      "body_transformations": [
+        "Reuse the pinned SF1 three-word fuzzy-distance algorithm through canonical ordinary RAM; preserve all input reads before the output store, unsigned32 subtraction/addition wrap and signed comparisons/arithmetic shift.",
+        "Normalize the first swap temporary's lifetime inside its conditional block; no asm, constraints, fixed registers, barriers, copied data or extra storage.",
+        "Store the fuzzy approximation through arg3 and preserve observed full-v0 zero; the routine does not return the distance. Three-word views are minimum12B, output minimum4B, not original structure/declaration/allocation claims."
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "target_sha256": "19d2325db192c73a62a944ca19b5a2c4d077c48f4f808e3599fe0f69255596b2",
+      "prototype_target_sha256": "19d2325db192c73a62a944ca19b5a2c4d077c48f4f808e3599fe0f69255596b2",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "MovementGobjUpdateMovement",
+      "upstream_name": "sub_80049690",
+      "upstream_file": "src/game_batch29.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "63e30ca36cc7d165cef959be2b0ddb309a69e704746c3f5cddca2418b32c3354",
+      "native_definition_sha256": "37c0c0b1ead8e4e0076084190d09239b07fb5ec7ff7a03780ff5ab966063dc1f",
+      "guest_definition_sha256": "8166987a2af0443032822d07ab11c2f783bc55d21b1190c7ddbce0a64f91804a",
+      "retail": "0x80049690",
+      "prototype": "0x8004a1dc",
+      "size": 228,
+      "argument_count": 3,
+      "returns_value": true,
+      "declared_native_signature": "sint32 MovementGobjUpdateMovement(sint32 a1, uint32 a2, uint32 a3)",
+      "declared_guest_signature": "sint32 sf_MovementGobjUpdateMovement(sint32 a1, uint32 a2, uint32 a3)",
+      "body_transformations": [
+        "Reuse the pinned SF1 algorithm and canonical guest-word pointer at object+12; update only the two independently low-byte-gated three-word groups, preserving two addition passes, reloads, modulo32 arithmetic and observed full-v0 one.",
+        "Use explicit32-bit flag carriers with uint8 predicates, grounded by actual entry/body low-byte masks. The previous narrow draft declarations are not original ABI declarations. Remove the redundant across-block flag temporary and move each first-axis store before independent adjacent-field preloads.",
+        "Minimum root16B and referenced252B ordinary-RAM views only; no full movement/Gobj structure or original field/local/type/source-folder claim, null guard, native-pointer truncation, extra runtime owner, asm or register constraint."
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "target_sha256": "e3d7e605a90311bf5b7198d3de5ca499e2e188cba63533d262fa27bc73e175e1",
+      "prototype_target_sha256": "e3d7e605a90311bf5b7198d3de5ca499e2e188cba63533d262fa27bc73e175e1",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
     }
   ],
   "notes": [
@@ -1483,6 +1537,16 @@
       "name": "FindMIDIDesc",
       "path": "src/xport/game_batch35.c",
       "function": "sf_FindMIDIDesc"
+    },
+    {
+      "name": "EGSGeometry_GetFuzzyDistancePoint2Point",
+      "path": "src/xport/game_batch51.c",
+      "function": "sf_EGSGeometry_GetFuzzyDistancePoint2Point"
+    },
+    {
+      "name": "MovementGobjUpdateMovement",
+      "path": "src/xport/game_batch29.c",
+      "function": "sf_MovementGobjUpdateMovement"
     }
   ],
   "definition_consolidations": [

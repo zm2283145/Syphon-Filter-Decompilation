@@ -58,7 +58,29 @@ def setup(name,case,heap,base,rng,addresses):
     globals[addresses[16]]=bytearray(rng.randbytes(72))
     globals[addresses[17]]=bytearray(rng.randbytes(48))
     if args:args[0]=obj
-    if name=='FindMIDIByID':
+    if name=='EGSGeometry_GetFuzzyDistancePoint2Point':
+        pairs=[
+            ((0,0,0),(0,0,0)),((0,0,0),(4,8,12)),
+            ((1,1,1),(4,4,4)),((0,0,0),(0x7fffffff,)*3),
+            ((0x80000000,0,0),(0,0,0)),
+            ((0x80000000,0x7fffffff,MASK),(1,0x80000000,0x80000000)),
+            (tuple(rng.getrandbits(32)for _ in range(3)),tuple(rng.getrandbits(32)for _ in range(3)))]
+        left,right=pairs[case%len(pairs)]
+        order=[(0,1,2),(0,2,1),(1,0,2),(1,2,0),(2,0,1),(2,1,0)][case//7%6]
+        second=obj+[0,4,8,12,-4,-8,0x80][case//42%7]
+        for axis,index in enumerate(order):write(obj+axis*4,left[index])
+        for axis,index in enumerate(order):write(second+axis*4,right[index])
+        output=[obj,obj+4,obj+8,second,second+4,second+8,obj-4,base+0x800][case//7%8]
+        args[:]=[obj,second,output]
+    elif name=='MovementGobjUpdateMovement':
+        child=[obj-196,obj-68,obj,obj+0x100,base+0x800][case%5]
+        flags=[0,1,0x80,0xff,0x100,0x10000,0x80000000,0xffffff00,0x101,0x80000001,MASK,rng.getrandbits(32)]
+        args[1:]=[flags[case%12],flags[case//12%12]]
+        values=[0,1,0x7fffffff,0x80000000,MASK,rng.getrandbits(32)]
+        for group in[20,24,28,52,56,60]:
+            for axis in range(3):write(child+(group+axis)*4,values[(case+group+axis)%len(values)])
+        write(obj+12,child if args[1]&255 or args[2]&255 else 0)
+    elif name=='FindMIDIByID':
         scenario,chosen=case%8,case//8%7
         wanted=[0,1,0x7fff,0x8000,0xffff,0x10000,0x80000000,0xffff0001,rng.getrandbits(32)][case//56%9]
         args[0]=wanted
@@ -239,12 +261,38 @@ def test_upstream_high_address_window(request,psx_globals,name,version,path):
     exercise(lib,version,name,path,token,0x4000,physical,64)
 @pytest.mark.parametrize('name',NAMES)
 @pytest.mark.parametrize('prototype',[False,True])
-def test_dispatch_guards(request,psx_globals,name,prototype):
+def test_dispatch_guards(request,psx_globals,sandbox,name,prototype):
     lib=request.getfixturevalue('prototype_native'if prototype else'native');row=META[name];fn=api(lib,'sf_recovered_callbacks',[U32,U32,ctypes.POINTER(U32),ctypes.POINTER(U32)],ctypes.c_int32);args=(U32*max(1,row['argument_count']))();result=U32(0xdeadbeef)
     if row['argument_count']:
         for count,pointer in[(row['argument_count']-1,args),(row['argument_count'],None)]:assert fn(int(row['retail'],0),count,pointer,ctypes.byref(result))==-row['argument_count'] and result.value==0xdeadbeef
     assert fn(0xdeadbeef,row['argument_count'],args,ctypes.byref(result))==0 and result.value==0xdeadbeef
-    if name in['FindMIDIByID','FindMIDIDesc']:
+    if name in['EGSGeometry_GetFuzzyDistancePoint2Point','MovementGobjUpdateMovement']:
+        base,size=sandbox
+        obj,second,output=base+0x100,base+0x300,base+0x500
+        flags=[(0,0),(1,0),(0,1),(0xff,0xff),(0x100,0x10000),(0x80000000,0x1000001)]
+        for first,last in flags:
+            initial=bytearray(b'\xa5'*size)
+            if name=='EGSGeometry_GetFuzzyDistancePoint2Point':
+                struct.pack_into('<3I',initial,obj-base,0,0,0)
+                struct.pack_into('<3I',initial,second-base,4,8,12)
+                expected=initial.copy();struct.pack_into('<I',expected,output-base,15)
+                args[:]=[obj,second,output];answer=0
+            else:
+                struct.pack_into('<I',initial,obj-base+12,second)
+                expected=initial.copy()
+                for enabled,index in[(first&255,20),(last&255,52)]:
+                    if enabled:
+                        for axis in range(3):
+                            offset=second-base+(index+axis)*4
+                            values=[struct.unpack_from('<I',initial,offset+delta)[0]for delta in[0,16,32]]
+                            struct.pack_into('<I',expected,offset,sum(values)&MASK)
+                args[:]=[obj,first,last];answer=1
+            for result_pointer in[None,ctypes.byref(result)]:
+                ctypes.memmove(base,bytes(initial),size);result.value=0xdeadbeef
+                assert fn(int(row['retail'],0),3,args,result_pointer)==1
+                assert ctypes.string_at(base,size)==bytes(expected)
+                if result_pointer is not None:assert result.value==answer
+    elif name in['FindMIDIByID','FindMIDIDesc']:
         address=0x80130150 if prototype else 0x8012ff98
         record=address+0x100
         for match in[False,True]:

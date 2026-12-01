@@ -528,7 +528,7 @@ sint32 sf_ObjectMatchToRefIDByCatID(sint16 a1, sint16 a2);
 sint32 sf_ObjectInvisibleMatchToRefID(sint16 a1, sint16 a2);
 sint32 sub_8007FEC8(sint32 a1);
 sint32 sub_8006BE10(sint32 a1, sint32 a2);
-sint32 sf_MovementGobjUpdateMovement(sint32 a1, sint8 a2, unsigned __int8 a3);
+sint32 sf_MovementGobjUpdateMovement(sint32 a1, uint32 a2, uint32 a3);
 uint32 sf_KillAllEventsForSound(sint32 a1, sint16 a2);
 sint32 sub_800283E0(sint32 a1, uint32 a2, uint32 a3);
 sint32 sub_800CADE4(sint32 a1, sint32 a2);

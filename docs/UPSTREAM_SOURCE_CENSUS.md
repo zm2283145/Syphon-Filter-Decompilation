@@ -16,9 +16,9 @@ At the pinned commit the upstream supplies164 C files,2,217 parsed C definitions
 Image names remain significant. `SCUS_942.40`, `SCUS_942.40.DEP` and overlays are separate marker contexts. A bare `sub_XXXXXXXX` identifier supplies only an address hint, not an image or original-function proof. Source preprocessor alternatives, unused files and native SDK/BIOS/runtime replacements remain source definitions; the project XML list does not establish final linkage, reachability or game behavior. In the pinned project, game_batch38.c and game_link_stubs.c are unlisted; most same-image duplicates are batch35 versus batch38.
 
 The report excludes source entries inside configured matching spans, including
-interior addresses. The current 195-slot snapshot leaves 1,288 non-abort source
-work items: 1,172 marked main addresses and 116 identifier hints. Of these,
-423 have naming-manifest associations and 865 remain unnamed. Another 109
+interior addresses. The current 197-slot snapshot leaves 1,286 non-abort source
+work items: 1,170 marked main addresses and 116 identifier hints. Of these,
+421 have naming-manifest associations and 865 remain unnamed. Another 109
 explicit abort-only addresses are separate. The 19 DEP-context addresses also
 remain separate; 18 lie outside configured spans. These work items are not a
 proven game function census. The earlier 153-slot snapshot had 1,330 remaining
@@ -55,8 +55,14 @@ view does not impose a six-entry bound on the sentinel scan. Both retain their
 different key widths, result meanings and null-entry behavior. A second unlisted
 batch38 duplicate is consolidated with hashes and Git lineage; its unresolved
 draft indirection is not claimed equivalent. These resolve two prior nonmatches.
+Batch34 verifies the existing 148-byte fuzzy-distance and 228-byte Gobj movement
+algorithms. Explicit unsigned wrap preserves the observed32-bit arithmetic;
+the movement flag carriers retain independent low-byte predicates. Both use
+canonical RAM and preserve output/pointer alias behavior. Their original types
+and physical source folders remain unknown. These resolve two prior nonmatches;
+the private coordinate initializer and basic-info updater remain excluded.
 The remaining 25 raw-equal candidates still
-require entry, ABI and behavior review; 123 compiled nonmatches and 19 context
+require entry, ABI and behavior review; 121 compiled nonmatches and 19 context
 blockers remain. None gains matching credit from the audit alone.
 Omitted larger, calling, GTE and complex-control-flow bodies
 remain in the upstream backlog rather than being classified as absent.

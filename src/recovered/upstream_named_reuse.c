@@ -542,3 +542,107 @@ uint32 FindMIDIDesc(sint32 a1)
     }
     return 0u;
 }
+
+sint32 EGSGeometry_GetFuzzyDistancePoint2Point(uint32 a1, uint32 a2, uint32 a3)
+{
+    FUNCTION_MARKER(0x800E0364u, "SCUS_942.40");
+    sint32 v3;
+    sint32 v4;
+    sint32 v5;
+    sint32 v6;
+    sint32 v7;
+    sint32 v8;
+    sint32 v9;
+    sint32 v10;
+    sint32 v11;
+    v3 = (sint32)(SF_UPSTREAM_R32(a1) - SF_UPSTREAM_R32(a2));
+    if (v3 < 0)
+        v3 = (sint32)(SF_UPSTREAM_R32(a2) - SF_UPSTREAM_R32(a1));
+    v4 = (sint32)SF_UPSTREAM_R32(a1 + 4u);
+    v5 = (sint32)SF_UPSTREAM_R32(a2 + 4u);
+    v6 = (sint32)((uint32)v4 - (uint32)v5);
+    if (v6 < 0)
+        v6 = (sint32)((uint32)v5 - (uint32)v4);
+    v7 = (sint32)SF_UPSTREAM_R32(a1 + 8u);
+    v8 = (sint32)SF_UPSTREAM_R32(a2 + 8u);
+    v9 = (sint32)((uint32)v7 - (uint32)v8);
+    if (v9 < 0)
+        v9 = (sint32)((uint32)v8 - (uint32)v7);
+    if (v3 < v6)
+    {
+        v10 = v3;
+        v3 = v6;
+        v6 = v10;
+    }
+    if (v3 < v9)
+    {
+        v11 = v3;
+        v3 = v9;
+        v9 = v11;
+    }
+    SF_UPSTREAM_W32(a3, (uint32)v3 +
+        (uint32)((sint32)((uint32)v6 + (uint32)v9) >> 2));
+    return 0;
+}
+
+sint32 MovementGobjUpdateMovement(sint32 a1, uint32 a2, uint32 a3)
+{
+    FUNCTION_MARKER(0x80049690u, "SCUS_942.40");
+    uint32 *v3;
+    uint32 v5;
+    uint32 v6;
+    uint32 v7;
+    uint32 v8;
+    uint32 v9;
+    uint32 v10;
+    uint32 v11;
+    uint32 v12;
+    uint32 v13;
+    uint32 v14;
+    uint32 v15;
+    uint32 v16;
+    uint32 v17;
+    uint32 v18;
+    uint32 v19;
+    uint32 v20;
+    uint32 v21;
+    uint32 v22;
+    v3 = SF_DRAFT_PTR(uint32, SF_UPSTREAM_R32((uint32)a1 + 12u));
+    if ((uint8)a2)
+    {
+        v3[20] += v3[24];
+        v5 = v3[21];
+        v6 = v3[25];
+        v7 = v3[22];
+        v8 = v3[26];
+        v3[21] = v5 + v6;
+        v9 = v3[20];
+        v10 = v3[28];
+        v3[22] = v7 + v8;
+        v11 = v3[21];
+        v12 = v3[29];
+        v3[20] = v9 + v10;
+        v13 = v3[22] + v3[30];
+        v3[21] = v11 + v12;
+        v3[22] = v13;
+    }
+    if ((uint8)a3)
+    {
+        v3[52] += v3[56];
+        v14 = v3[53];
+        v15 = v3[57];
+        v16 = v3[54];
+        v17 = v3[58];
+        v3[53] = v14 + v15;
+        v18 = v3[52];
+        v19 = v3[60];
+        v3[54] = v16 + v17;
+        v20 = v3[53];
+        v21 = v3[61];
+        v3[52] = v18 + v19;
+        v22 = v3[54] + v3[62];
+        v3[53] = v20 + v21;
+        v3[54] = v22;
+    }
+    return 1;
+}

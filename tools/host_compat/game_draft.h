@@ -396,6 +396,8 @@ SF_TEST_EXPORT uint32 sf_FindSoundBlockByID(sint32 key);
 SF_TEST_EXPORT sint32 sf_FindSoundBlockByNum(sint32 key);
 SF_TEST_EXPORT sint32 sf_FindMIDIByID(sint16 sequence_id);
 SF_TEST_EXPORT uint32 sf_FindMIDIDesc(sint32 key);
+SF_TEST_EXPORT sint32 sf_EGSGeometry_GetFuzzyDistancePoint2Point(uint32 a1, uint32 a2, uint32 a3);
+SF_TEST_EXPORT sint32 sf_MovementGobjUpdateMovement(sint32 a1, uint32 a2, uint32 a3);
 SF_TEST_EXPORT sint32 sf_JoystickIsDirInputDeactivated(void);
 SF_TEST_EXPORT void sf_UnpauseTerrainStream(void);
 SF_TEST_EXPORT uint32 sf_ClearMIDIMuteStatus(void);

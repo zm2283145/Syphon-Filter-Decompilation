@@ -201,7 +201,7 @@ sint32 sub_80048B0C(sint32 a1);
 sint32 sub_80048D58(sint32 a1);
 sint32 sf_MovementGobjUpdatePosition(sint32 a1, sint8 a2, sint8 a3);
 sint32 sf_MovementGobjUpdateVelocity(sint32 a1, sint8 a2, uint8 a3);
-sint32 sf_MovementGobjUpdateMovement(sint32 a1, sint8 a2, uint8 a3);
+sint32 sf_MovementGobjUpdateMovement(sint32 a1, uint32 a2, uint32 a3);
 void sub_80049774(void);
 sint32 sub_80049854(void);
 sint32 sub_800498B4(void);
@@ -1023,7 +1023,7 @@ sint32 sf_callbacks_page_1(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80049690u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        *result = (uint32)sf_MovementGobjUpdateMovement((sint32)args[0], (sint8)args[1], (uint8)args[2]);
+        *result = (uint32)sf_MovementGobjUpdateMovement((sint32)args[0], (uint32)args[1], (uint32)args[2]);
         return 1;
     case 0x80049774u:
         sub_80049774(); *result = 0;

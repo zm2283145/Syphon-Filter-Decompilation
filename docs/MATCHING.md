@@ -1619,3 +1619,62 @@ The related private 196B `FindSoundEvent` remains nonmatching and excluded.
 Peer linked-list MIDI variants do not establish an SF1 array match. No
 neighboring code, original data or source-folder discovery gains credit.
 See [batch evidence](../config/reconstruction_batch33.json).
+
+## Upstream reuse batch 34: fuzzy distance and movement vectors
+
+Two existing SF1 algorithms add 376 exact bytes: **197 routines / 19,580
+main-core bytes (2.0069%)**. Each complete interval has a unique full-byte hit,
+a named prototype boundary, reviewed callers and closed internal control flow.
+Both bodies are independently byte-identical across the two SF1 executables.
+
+| Routine | Retail | Prototype | Exact bytes |
+| --- | --- | --- | ---: |
+| EGSGeometry_GetFuzzyDistancePoint2Point | 0x800E0364 | 0x800D9FF0 | 148 |
+| MovementGobjUpdateMovement | 0x80049690 | 0x8004A1DC | 228 |
+
+The fuzzy routine reads three32-bit coordinates from each input, forms wrapped
+signed absolute differences, selects the signed largest and stores that value
+plus the arithmetic-right-shift-by-two of the wrapped secondary sum. It stores
+the approximation through arg3 and leaves full `v0` zero; it does not return the
+distance. The minimum views are12B per input and4B for the output. Signed-min,
+wrapped sums, axis order/ties and overlapping inputs/output are covered without
+inventing null guards, saturating arithmetic or complete vector declarations.
+
+Movement captures the guest pointer at object+12 once. Independently nonzero
+low bytes of arg2/arg3 enable the groups at offsets80/84/88 and208/212/216.
+Each group receives two modulo32 addition passes, using its corresponding
+vectors16 and32 bytes later. Other words are untouched and full `v0` is one.
+The minimum views are16B for the root and252B for the referenced record, not full
+Gobj/movement layouts. Explicit word flag carriers and byte predicates preserve
+upper-word lookalikes and the actual masks; the old draft's narrow declarations
+are not treated as original ABI evidence. Root/child alias cases verify that
+overwriting object+12 does not cause an invented later pointer reload.
+
+The native and listed retained batch51/batch29 owners remain canonical after
+name normalization. Natural PSX-default C matches all four integrated complete
+retail/prototype bodies, without assembly, constraints, fixed registers,
+barriers, copied data, new storage or toolchain changes. All885 focused checks
+pass per host on Windows and Linux across44 reused algorithms, including
+original/native/retained/dispatcher, high-window, optional-result and arity
+checks. Both new routines keep the160-step original-code interpreter limit.
+
+All eight genuine actual-input reports and fresh ROM-free cache-disabled
+rebuilds pass, with285 measured US build groups. All81 final
+accounting/version/source checks pass per host on Windows and Linux; the
+complete-index source-only gate is also required before publication.
+The denominator, regional coverage,
+1,972 provisional spans,14 unidentified boundaries and169 numeric aliases
+are unchanged. This batch adds19,584 original-code comparisons once, for
+2,642,250 cumulative; host reruns and compiler trials add no duplicate credit.
+The upstream subset is44 implementations /2,424B;1,286 non-abort source work
+items remain, with25 raw-equal,121 nonmatching and19 context-blocked candidates
+in the bounded audit.
+
+The private112B coordinate initializer remains nonmatching132B PSX/108B CDK,
+with copy/observed-return context unresolved. The private204B basic-info updater
+also remains excluded: its scalar form is200B, while a direct aggregate204B
+near-match is not accepted as a defined-overlap scalar port and an explicit
+snapshot grows to280B. The older event-list candidate and peer-only HOG,
+streaming and linked-MIDI routines receive no additional SF1 credit. Original
+locals/types, allocation extents and physical source folders remain unknown.
+See [batch evidence](../config/reconstruction_batch34.json).

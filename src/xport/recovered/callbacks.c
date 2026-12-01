@@ -830,6 +830,14 @@ case 0x800D9DE4u:
         if(argc<1u||args==0)return -1;
         if(result)*result=sf_FindMIDIDesc((sint32)args[0]);else(void)sf_FindMIDIDesc((sint32)args[0]);
         return 1;
+    case 0x800e0364u:
+        if(argc<3u||args==0)return -3;
+        if(result)*result=(uint32)sf_EGSGeometry_GetFuzzyDistancePoint2Point(args[0],args[1],args[2]);else(void)sf_EGSGeometry_GetFuzzyDistancePoint2Point(args[0],args[1],args[2]);
+        return 1;
+    case 0x80049690u:
+        if(argc<3u||args==0)return -3;
+        if(result)*result=(uint32)sf_MovementGobjUpdateMovement((sint32)args[0],args[1],args[2]);else(void)sf_MovementGobjUpdateMovement((sint32)args[0],args[1],args[2]);
+        return 1;
     default:
         return 0;
     }

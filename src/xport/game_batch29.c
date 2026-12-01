@@ -1,5 +1,6 @@
 #include "symbol_addresses.h"
 #include "game_draft.h"
+#include "sf/upstream_reuse_ram.h"
 
 uint32 sf_native_clear_sequence(uint32 initial_result);
 void sub_8005FCC8(void);
@@ -1285,37 +1286,34 @@ sint32 sub_8006BE10(sint32 a1, sint32 a2)
     return result;
 }
 
-sint32 sf_MovementGobjUpdateMovement(sint32 a1, sint8 a2, uint8 a3)
+sint32 sf_MovementGobjUpdateMovement(sint32 a1, uint32 a2, uint32 a3)
 {
     FUNCTION_MARKER(0x80049690u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    _DWORD *v3;
-    int v4;
-    int v5;
-    int v6;
-    int v7;
-    int v8;
-    int v9;
-    int v10;
-    int v11;
-    int v12;
-    int v13;
-    int v14;
-    int v15;
-    int v16;
-    int v17;
-    int v18;
-    int v19;
-    int v20;
-    int v21;
-    int v22;
-    v3 = SF_DRAFT_PTR(_DWORD, *SF_DRAFT_PTR(uint32, (a1 + 12)));
-    v4 = a3;
-    if (a2)
+    uint32 *v3;
+    uint32 v5;
+    uint32 v6;
+    uint32 v7;
+    uint32 v8;
+    uint32 v9;
+    uint32 v10;
+    uint32 v11;
+    uint32 v12;
+    uint32 v13;
+    uint32 v14;
+    uint32 v15;
+    uint32 v16;
+    uint32 v17;
+    uint32 v18;
+    uint32 v19;
+    uint32 v20;
+    uint32 v21;
+    uint32 v22;
+    v3 = SF_DRAFT_PTR(uint32, SF_UPSTREAM_R32((uint32)a1 + 12u));
+    if ((uint8)a2)
     {
+        v3[20] += v3[24];
         v5 = v3[21];
         v6 = v3[25];
-        v3[20] += v3[24];
         v7 = v3[22];
         v8 = v3[26];
         v3[21] = v5 + v6;
@@ -1328,13 +1326,12 @@ sint32 sf_MovementGobjUpdateMovement(sint32 a1, sint8 a2, uint8 a3)
         v13 = v3[22] + v3[30];
         v3[21] = v11 + v12;
         v3[22] = v13;
-        v4 = a3;
     }
-    if (v4)
+    if ((uint8)a3)
     {
+        v3[52] += v3[56];
         v14 = v3[53];
         v15 = v3[57];
-        v3[52] += v3[56];
         v16 = v3[54];
         v17 = v3[58];
         v3[53] = v14 + v15;

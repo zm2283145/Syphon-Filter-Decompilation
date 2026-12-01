@@ -1,0 +1,558 @@
+{
+  "status": "Two existing SF1 vector algorithms verified by actual integrated complete selected retail/prototype C and original/native/retained-source/dispatcher comparisons; publication gates remain separately required.",
+  "implementation_origin": "Two pinned existing SF1 algorithms; own executable/ABI verification, no peer C import.",
+  "functions": [
+    {
+      "name": "EGSGeometry_GetFuzzyDistancePoint2Point",
+      "upstream_name": "sub_800E0364",
+      "upstream_file": "src/game_batch51.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "bad5a21c4c6255db06aed52e481e709fea9ee89381511a54e008745724a75e30",
+      "native_definition_sha256": "546772aab6ea351045003b1ada56465d4c42c875065891859f8863f55b819f5c",
+      "guest_definition_sha256": "85916cc59b3a8964dec8431a616fbcbb287b10f1ee0f39e1e439845c5ae1e2b6",
+      "retail": "0x800e0364",
+      "prototype": "0x800d9ff0",
+      "size": 148,
+      "argument_count": 3,
+      "returns_value": true,
+      "declared_native_signature": "sint32 EGSGeometry_GetFuzzyDistancePoint2Point(uint32 a1, uint32 a2, uint32 a3)",
+      "declared_guest_signature": "sint32 sf_EGSGeometry_GetFuzzyDistancePoint2Point(uint32 a1, uint32 a2, uint32 a3)",
+      "body_transformations": [
+        "Reuse the pinned SF1 three-word fuzzy-distance algorithm through canonical ordinary RAM; preserve all input reads before the output store, unsigned32 subtraction/addition wrap and signed comparisons/arithmetic shift.",
+        "Normalize the first swap temporary's lifetime inside its conditional block; no asm, constraints, fixed registers, barriers, copied data or extra storage.",
+        "Store the fuzzy approximation through arg3 and preserve observed full-v0 zero; the routine does not return the distance. Three-word views are minimum12B, output minimum4B, not original structure/declaration/allocation claims."
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "target_sha256": "19d2325db192c73a62a944ca19b5a2c4d077c48f4f808e3599fe0f69255596b2",
+      "prototype_target_sha256": "19d2325db192c73a62a944ca19b5a2c4d077c48f4f808e3599fe0f69255596b2",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "MovementGobjUpdateMovement",
+      "upstream_name": "sub_80049690",
+      "upstream_file": "src/game_batch29.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "63e30ca36cc7d165cef959be2b0ddb309a69e704746c3f5cddca2418b32c3354",
+      "native_definition_sha256": "37c0c0b1ead8e4e0076084190d09239b07fb5ec7ff7a03780ff5ab966063dc1f",
+      "guest_definition_sha256": "8166987a2af0443032822d07ab11c2f783bc55d21b1190c7ddbce0a64f91804a",
+      "retail": "0x80049690",
+      "prototype": "0x8004a1dc",
+      "size": 228,
+      "argument_count": 3,
+      "returns_value": true,
+      "declared_native_signature": "sint32 MovementGobjUpdateMovement(sint32 a1, uint32 a2, uint32 a3)",
+      "declared_guest_signature": "sint32 sf_MovementGobjUpdateMovement(sint32 a1, uint32 a2, uint32 a3)",
+      "body_transformations": [
+        "Reuse the pinned SF1 algorithm and canonical guest-word pointer at object+12; update only the two independently low-byte-gated three-word groups, preserving two addition passes, reloads, modulo32 arithmetic and observed full-v0 one.",
+        "Use explicit32-bit flag carriers with uint8 predicates, grounded by actual entry/body low-byte masks. The previous narrow draft declarations are not original ABI declarations. Remove the redundant across-block flag temporary and move each first-axis store before independent adjacent-field preloads.",
+        "Minimum root16B and referenced252B ordinary-RAM views only; no full movement/Gobj structure or original field/local/type/source-folder claim, null guard, native-pointer truncation, extra runtime owner, asm or register constraint."
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "target_sha256": "e3d7e605a90311bf5b7198d3de5ca499e2e188cba63533d262fa27bc73e175e1",
+      "prototype_target_sha256": "e3d7e605a90311bf5b7198d3de5ca499e2e188cba63533d262fa27bc73e175e1",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    }
+  ],
+  "new_exact_functions": 2,
+  "new_exact_bytes": 376,
+  "configured_exact_functions": 197,
+  "configured_exact_bytes": 19580,
+  "entry_evidence": {
+    "EGSGeometry_GetFuzzyDistancePoint2Point": {
+      "retail-1.0": {
+        "address": "0x800e0364",
+        "size": 148,
+        "target_sha256": "19d2325db192c73a62a944ca19b5a2c4d077c48f4f808e3599fe0f69255596b2",
+        "full_byte_hits": [
+          "0x800e0364"
+        ],
+        "prototype_next_named_entry": "0x800da084",
+        "aligned_direct_jal_reference_sites": [
+          "0x80026304",
+          "0x8002c0f0",
+          "0x8002c200",
+          "0x8002c6f0",
+          "0x80030ab0",
+          "0x80033a08",
+          "0x80033f98",
+          "0x8003449c",
+          "0x8004522c",
+          "0x8004cf8c",
+          "0x8004d3ec",
+          "0x8004e4d8",
+          "0x800507c0",
+          "0x80057134",
+          "0x8005723c",
+          "0x800573f8",
+          "0x8005787c",
+          "0x80057964",
+          "0x800579d0",
+          "0x80057ab0",
+          "0x80057d38",
+          "0x80058f14",
+          "0x800592ec",
+          "0x800595e8",
+          "0x80059638",
+          "0x80059690",
+          "0x80059860",
+          "0x80059924",
+          "0x800599b4",
+          "0x8005a770",
+          "0x8005b098",
+          "0x8005bb18",
+          "0x8005d9d0",
+          "0x8005ef48",
+          "0x8005f6a0",
+          "0x80060fec",
+          "0x80062e34",
+          "0x80062e4c",
+          "0x80062f70",
+          "0x80063444",
+          "0x8006522c",
+          "0x8006703c",
+          "0x8006a798",
+          "0x8006d118",
+          "0x80070110",
+          "0x80070120",
+          "0x8007cf90",
+          "0x8007dc54",
+          "0x8008da94",
+          "0x800d964c"
+        ],
+        "return_offsets": [
+          140
+        ],
+        "gp_word_reads": [],
+        "branches": [
+          {
+            "offset": "0x54",
+            "target": "0x800e03c8",
+            "internal": true
+          },
+          {
+            "offset": "0x68",
+            "target": "0x800e03e0",
+            "internal": true
+          }
+        ],
+        "reference_scan_start": "0x8001457c",
+        "reference_scan_end_exclusive": "0x801028a4"
+      },
+      "prototype-1998-11-11": {
+        "address": "0x800d9ff0",
+        "size": 148,
+        "target_sha256": "19d2325db192c73a62a944ca19b5a2c4d077c48f4f808e3599fe0f69255596b2",
+        "full_byte_hits": [
+          "0x800d9ff0"
+        ],
+        "prototype_next_named_entry": "0x800da084",
+        "aligned_direct_jal_reference_sites": [
+          "0x80027d28",
+          "0x8002c5e4",
+          "0x8002c6f4",
+          "0x8002eae0",
+          "0x80031728",
+          "0x80031898",
+          "0x800346b0",
+          "0x80034c14",
+          "0x800350f4",
+          "0x800461c4",
+          "0x80048178",
+          "0x8004dae8",
+          "0x8004de88",
+          "0x8004ecdc",
+          "0x80051214",
+          "0x80058a88",
+          "0x80058c08",
+          "0x80058ea0",
+          "0x80058f88",
+          "0x80058ff4",
+          "0x800592fc",
+          "0x8005a344",
+          "0x8005a6c4",
+          "0x8005a894",
+          "0x8005a8e4",
+          "0x8005a93c",
+          "0x8005ab0c",
+          "0x8005abd0",
+          "0x8005ac60",
+          "0x8005b9d8",
+          "0x8005c30c",
+          "0x8005cae8",
+          "0x800603ec",
+          "0x80062f6c",
+          "0x80062f84",
+          "0x80063110",
+          "0x800635b4",
+          "0x80063e6c",
+          "0x80064c9c",
+          "0x800665a4",
+          "0x800698cc",
+          "0x8006a6a8",
+          "0x8006b398",
+          "0x8006fcdc",
+          "0x8006fcec",
+          "0x8007c1e4",
+          "0x8007cde0",
+          "0x8008c904",
+          "0x800d3208"
+        ],
+        "return_offsets": [
+          140
+        ],
+        "gp_word_reads": [],
+        "branches": [
+          {
+            "offset": "0x54",
+            "target": "0x800da054",
+            "internal": true
+          },
+          {
+            "offset": "0x68",
+            "target": "0x800da06c",
+            "internal": true
+          }
+        ],
+        "reference_scan_start": "0x80014408",
+        "reference_scan_end_exclusive": "0x800fc8e4"
+      },
+      "cross_build_differing_word_offsets": []
+    },
+    "MovementGobjUpdateMovement": {
+      "retail-1.0": {
+        "address": "0x80049690",
+        "size": 228,
+        "target_sha256": "e3d7e605a90311bf5b7198d3de5ca499e2e188cba63533d262fa27bc73e175e1",
+        "full_byte_hits": [
+          "0x80049690"
+        ],
+        "prototype_next_named_entry": "0x8004a2c0",
+        "aligned_direct_jal_reference_sites": [
+          "0x80049814",
+          "0x80049c28",
+          "0x8006d7f4",
+          "0x80070764",
+          "0x80071358"
+        ],
+        "return_offsets": [
+          220
+        ],
+        "gp_word_reads": [],
+        "branches": [
+          {
+            "offset": "0x8",
+            "target": "0x80049704",
+            "internal": true
+          },
+          {
+            "offset": "0x74",
+            "target": "0x8004976c",
+            "internal": true
+          }
+        ],
+        "reference_scan_start": "0x8001457c",
+        "reference_scan_end_exclusive": "0x801028a4"
+      },
+      "prototype-1998-11-11": {
+        "address": "0x8004a1dc",
+        "size": 228,
+        "target_sha256": "e3d7e605a90311bf5b7198d3de5ca499e2e188cba63533d262fa27bc73e175e1",
+        "full_byte_hits": [
+          "0x8004a1dc"
+        ],
+        "prototype_next_named_entry": "0x8004a2c0",
+        "aligned_direct_jal_reference_sites": [
+          "0x8004a360",
+          "0x8004a774",
+          "0x8006dac8",
+          "0x80070330",
+          "0x80070f24"
+        ],
+        "return_offsets": [
+          220
+        ],
+        "gp_word_reads": [],
+        "branches": [
+          {
+            "offset": "0x8",
+            "target": "0x8004a250",
+            "internal": true
+          },
+          {
+            "offset": "0x74",
+            "target": "0x8004a2b8",
+            "internal": true
+          }
+        ],
+        "reference_scan_start": "0x80014408",
+        "reference_scan_end_exclusive": "0x800fc8e4"
+      },
+      "cross_build_differing_word_offsets": []
+    }
+  },
+  "ordinary_ram_bindings": [],
+  "definition_consolidations": [],
+  "validation": {
+    "focused_windows": {
+      "passed": 885,
+      "seconds": 63.62
+    },
+    "focused_linux": {
+      "passed": 885,
+      "seconds": 131.05
+    },
+    "selected_production_probes": 4,
+    "selected_production_exact": 4,
+    "compiler": "gcc-2.7.2-psx",
+    "assembler_flags": [],
+    "scope": "All44 reused algorithms through hash-authenticated original/native/retained-source/dispatcher in ordinary and retained high-window contexts. New vector cases include signed-min/max, wrapped differences/sums/shifts, axis permutations/ties, input/output overlap, whole/partial input overlap, low-byte flags with upper-word lookalikes, disabled-null child, root/child alias overwriting the captured pointer, unchanged fields/neighbors, optional results and arity guards. Both new routines retain the160-step interpreter cap.",
+    "publication_gates": "All eight genuine objdiff reports must be regenerated and freshly ROM-free rebuilt cache-disabled; full completed-report/accounting/version/naming/source gates and actual personal-main push verification remain required before publication."
+  },
+  "source_ownership": "Retained batch owners are not original physical source attribution. Original locals/types/declarations and full structure/allocation extents remain unknown.",
+  "exclusions": "GsInitCoordinate2 remains nonmatching132B PSX/108B CDK versus112B, with copy/observed-return context unresolved. MovementBasicInfoUpdate remains nonmatching200B scalar; direct aggregate204B differs three words and is not accepted as an alias-preserving scalar port; explicit snapshot280B. Prior FindSoundEvent196 and all peer-only routines remain excluded.",
+  "remaining_upstream": {
+    "non_abort_source_work_items": 1286,
+    "raw_equal_unpromoted": 25,
+    "compiled_nonmatches": 121,
+    "context_blockers": 19,
+    "scope": "Two prior nonmatches consume two entries of the bounded194 audit, leaving165; not the full upstream queue."
+  },
+  "compiler_probe_summary": [
+    {
+      "name": "EGSGeometry_GetFuzzyDistancePoint2Point",
+      "build": "retail-1.0",
+      "exact": true,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "19d2325db192c73a62a944ca19b5a2c4d077c48f4f808e3599fe0f69255596b2",
+      "compiled_sha256": "19d2325db192c73a62a944ca19b5a2c4d077c48f4f808e3599fe0f69255596b2",
+      "evidence": "local/probes/round34-integrated-retail-1.0-EGSGeometry_GetFuzzyDistancePoint2Point/results.json"
+    },
+    {
+      "name": "EGSGeometry_GetFuzzyDistancePoint2Point",
+      "build": "prototype-1998-11-11",
+      "exact": true,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "19d2325db192c73a62a944ca19b5a2c4d077c48f4f808e3599fe0f69255596b2",
+      "compiled_sha256": "19d2325db192c73a62a944ca19b5a2c4d077c48f4f808e3599fe0f69255596b2",
+      "evidence": "local/probes/round34-integrated-prototype-1998-11-11-EGSGeometry_GetFuzzyDistancePoint2Point/results.json"
+    },
+    {
+      "name": "MovementGobjUpdateMovement",
+      "build": "retail-1.0",
+      "exact": true,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "e3d7e605a90311bf5b7198d3de5ca499e2e188cba63533d262fa27bc73e175e1",
+      "compiled_sha256": "e3d7e605a90311bf5b7198d3de5ca499e2e188cba63533d262fa27bc73e175e1",
+      "evidence": "local/probes/round34-integrated-retail-1.0-MovementGobjUpdateMovement/results.json"
+    },
+    {
+      "name": "MovementGobjUpdateMovement",
+      "build": "prototype-1998-11-11",
+      "exact": true,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "e3d7e605a90311bf5b7198d3de5ca499e2e188cba63533d262fa27bc73e175e1",
+      "compiled_sha256": "e3d7e605a90311bf5b7198d3de5ca499e2e188cba63533d262fa27bc73e175e1",
+      "evidence": "local/probes/round34-integrated-prototype-1998-11-11-MovementGobjUpdateMovement/results.json"
+    }
+  ],
+  "independently_decoded_accesses": {
+    "retail-1.0": {
+      "EGSGeometry_GetFuzzyDistancePoint2Point": {
+        "inputs": "minimum12B each, three32-bit coordinate words",
+        "output": "one final word store through arg3",
+        "arithmetic": "wrapped signed differences/negations; signed largest selection; wrapped secondary sum then arithmetic shift2; modulo32 final sum",
+        "return_word": "zero, not distance",
+        "guards": "none"
+      },
+      "MovementGobjUpdateMovement": {
+        "root_pointer_load": "+0, object+12; captured once",
+        "minimum_root_bytes": 16,
+        "minimum_referenced_bytes": 252,
+        "first_group": {
+          "predicate": "LOWBYTE(arg2)!=0",
+          "updated_offsets": [
+            80,
+            84,
+            88
+          ],
+          "first_addend_offsets": [
+            96,
+            100,
+            104
+          ],
+          "second_addend_offsets": [
+            112,
+            116,
+            120
+          ]
+        },
+        "second_group": {
+          "predicate": "LOWBYTE(arg3)!=0",
+          "updated_offsets": [
+            208,
+            212,
+            216
+          ],
+          "first_addend_offsets": [
+            224,
+            228,
+            232
+          ],
+          "second_addend_offsets": [
+            240,
+            244,
+            248
+          ]
+        },
+        "arithmetic": "two ordinary-RAM addition passes per group, uint32 wrap; other words untouched",
+        "return_word": "one",
+        "guards": "none; root word still read when both groups disabled"
+      }
+    },
+    "prototype-1998-11-11": {
+      "EGSGeometry_GetFuzzyDistancePoint2Point": {
+        "inputs": "minimum12B each, three32-bit coordinate words",
+        "output": "one final word store through arg3",
+        "arithmetic": "wrapped signed differences/negations; signed largest selection; wrapped secondary sum then arithmetic shift2; modulo32 final sum",
+        "return_word": "zero, not distance",
+        "guards": "none"
+      },
+      "MovementGobjUpdateMovement": {
+        "root_pointer_load": "+0, object+12; captured once",
+        "minimum_root_bytes": 16,
+        "minimum_referenced_bytes": 252,
+        "first_group": {
+          "predicate": "LOWBYTE(arg2)!=0",
+          "updated_offsets": [
+            80,
+            84,
+            88
+          ],
+          "first_addend_offsets": [
+            96,
+            100,
+            104
+          ],
+          "second_addend_offsets": [
+            112,
+            116,
+            120
+          ]
+        },
+        "second_group": {
+          "predicate": "LOWBYTE(arg3)!=0",
+          "updated_offsets": [
+            208,
+            212,
+            216
+          ],
+          "first_addend_offsets": [
+            224,
+            228,
+            232
+          ],
+          "second_addend_offsets": [
+            240,
+            244,
+            248
+          ]
+        },
+        "arithmetic": "two ordinary-RAM addition passes per group, uint32 wrap; other words untouched",
+        "return_word": "one",
+        "guards": "none; root word still read when both groups disabled"
+      }
+    }
+  },
+  "original_caller_context_receipts": {
+    "EGSGeometry_GetFuzzyDistancePoint2Point": {
+      "retail-1.0": [
+        {
+          "jal": "0x80026304",
+          "context_start": "0x800262c4",
+          "context_bytes": 100,
+          "context_sha256": "44893a6e79654bbdf5ad327930a6e920c2ca74f3097a0ae9ba5001c94c47dd97",
+          "original_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e"
+        },
+        {
+          "jal": "0x8002c0f0",
+          "context_start": "0x8002c0b0",
+          "context_bytes": 100,
+          "context_sha256": "8b1999ab55c2c50854161b639b49898349e499e9bc9d2ebff7eeb469ddc48e4f",
+          "original_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e"
+        }
+      ],
+      "prototype-1998-11-11": [
+        {
+          "jal": "0x80027d28",
+          "context_start": "0x80027ce8",
+          "context_bytes": 100,
+          "context_sha256": "a23325736a30ef85b78ae9c39ff32e000ae224bb65cbc08fb1c9aad8ab1e83ed",
+          "original_executable_sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85"
+        },
+        {
+          "jal": "0x8002c5e4",
+          "context_start": "0x8002c5a4",
+          "context_bytes": 100,
+          "context_sha256": "79dbd268554fe608064fdecdf9b76ba482a7bbca0a654ef6f672edf97db3c23d",
+          "original_executable_sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85"
+        }
+      ]
+    },
+    "MovementGobjUpdateMovement": {
+      "retail-1.0": [
+        {
+          "jal": "0x80049814",
+          "context_start": "0x800497d4",
+          "context_bytes": 100,
+          "context_sha256": "a6f8e79fe998f44fb39fecc03521ab6ac15150cd8010949c014ee18604114973",
+          "original_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e"
+        },
+        {
+          "jal": "0x80049c28",
+          "context_start": "0x80049be8",
+          "context_bytes": 100,
+          "context_sha256": "4e9c9ffe7f26c58bfc90df86f9d95a2ba6c4dedd38fc1c55ed83defcebe8c94b",
+          "original_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e"
+        }
+      ],
+      "prototype-1998-11-11": [
+        {
+          "jal": "0x8004a360",
+          "context_start": "0x8004a320",
+          "context_bytes": 100,
+          "context_sha256": "8dc2ad648a952c3acf84e3a8bb88413b39c3406ba0916e51b82be855a4e1fac4",
+          "original_executable_sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85"
+        },
+        {
+          "jal": "0x8004a774",
+          "context_start": "0x8004a734",
+          "context_bytes": 100,
+          "context_sha256": "166261f55748fcc5108c475bcd1c97977934bdf8a48ea169a9304db6fafca5e8",
+          "original_executable_sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85"
+        }
+      ]
+    }
+  },
+  "caller_abi_review": [
+    "Two reviewed actual callers per image pass guest coordinate words and a third-argument output slot to FuzzyDistance, then consume the stored distance word rather than a returned distance.",
+    "Two reviewed actual callers per image pass the Gobj in arg1 and independent1/0 or0/1 flags. Complete callee masks prove only the low byte of each word carrier is tested. The observed one-word return remains preserved; original C declarations are not inferred."
+  ],
+  "behavior_notes": [
+    "Natural pinned PSX-default C, no emitted assembly, register constraints/fixed registers/barriers, global data, extra runtime owner or toolchain change. Both bodies are complete byte-identical across the two independently authenticated SF1 executables.",
+    "Fuzzy reuses its scalar algorithm with explicit unsigned wrap and a scoped swap temporary; it stores the approximation and returns observed zero, not the distance.",
+    "Movement retains its single captured guest pointer and canonical contiguous word-array view, explicit low-byte conditions, modulo32 additions and untouched gaps. Root/child alias tests ensure later writes do not trigger an invented pointer reload.",
+    "The listed retained owners and native bodies are canonical after name normalization. Original vector/Gobj types, locals, allocation extents and physical source folders remain unknown.",
+    "Private GsInitCoordinate2 and MovementBasicInfoUpdate remain nonmatching and excluded, as does the older FindSoundEvent candidate. Peer-only HOG/streaming/linked-MIDI C is discovery evidence only, not additional SF1 credit."
+  ],
+  "original_comparisons": {
+    "new": 19584,
+    "cumulative": 2642250,
+    "input_instances": 3,
+    "distinct_executable_hashes": 2,
+    "scope": "Prototype, supplied retail base and explicitly byte-identical supplied US alias. Host reruns, compiler exploration, prior routines and routing guards add no duplicate credit."
+  }
+}
