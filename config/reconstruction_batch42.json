@@ -1,0 +1,433 @@
+{
+  "status": "Complete retained clock52 native/guest/original behavior verified; combined publication gates separately required.",
+  "functions": [
+    {
+      "name": "EGSDeviceCounterInitSystemClock",
+      "address": "0x800d88fc",
+      "prototype": "0x800d2380",
+      "size": 52,
+      "prototype_size": 52,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "de9b9194335cbf342772f4ed04e0f3dafea583354894d839d64e4cba7f57f4f1",
+      "prototype_target_sha256": "498c957abda8827bdccae2486efdeb24cb06726e7a1e4a8c878098e910427c2b",
+      "argument_count": 0,
+      "returns_value": true,
+      "test_kind": "device_clock"
+    }
+  ],
+  "prior_published_head": "f73e24ba3d7d40a185c73f9f52c70c3079045483",
+  "new_exact_functions": 1,
+  "new_exact_bytes": 52,
+  "configured_exact_functions": 207,
+  "configured_exact_bytes": 20404,
+  "implementation_origin": "Complete pinned SF1 upstream body, adapted only to explicit actual bindings and existing native registration provider. SF2 269ab3 initialization report was a lead; its C/header were not read or imported.",
+  "upstream_reuse": {
+    "new_functions": 1,
+    "new_bytes": 52,
+    "total_functions": 52,
+    "total_bytes": 3124,
+    "evidence": {
+      "name": "EGSDeviceCounterInitSystemClock",
+      "upstream_name": "sub_800D88FC",
+      "upstream_file": "src/game_main.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "c741f2034caad64570ff74b4b9200fc9bf9baca0b9902d696eb32de2ceae8306",
+      "upstream_marker_image": "SCUS_942.40",
+      "native_definition_sha256": "6015c43f29beec744ba232978c751a97c0b510cce36df8de2e607649459d0c4a",
+      "guest_definition_sha256": "9f828ad8f9a338dc809d13728dd182ef80a2db7182b5066dd4dfc155d91b743d",
+      "retail": "0x800d88fc",
+      "prototype": "0x800d2380",
+      "size": 52,
+      "argument_count": 0,
+      "returns_value": true,
+      "declared_native_signature": "uint32_t EGSDeviceCounterInitSystemClock(void)",
+      "declared_guest_signature": "uint32 sf_EGSDeviceCounterInitSystemClock(void)",
+      "body_transformations": [
+        "Preserve the complete pinned zero-argument/fullword-result source: clear two full words and one byte, call the existing fullword sf_native_set_vsync provider once, then return0.",
+        "Replace absolute RAM helper arguments with three independently bound minimum4/4/1B views and the fixed callback literal with an address-only symbol/per-image word. No new algorithm, narrowing, new owner, source payload or grouped allocation is introduced.",
+        "The prototype guest uses its actual three addresses and callback word. The default guest and existing production registration provider keep their ABI; verified dispatch adds only a result-pointer guard and forwards the fullword result.",
+        "Both MAP orders and independently unique complete52B entries establish function and dependency identities. sf_native_set_vsync binds the original VSyncCallback call, and sf_clock_service_address is only the named ServiceCallbacks address.",
+        "Neither SDK registration nor ServiceCallbacks is reconstructed, counted or assigned a formal callback interface. Original variables/types/local names, time units and physical source placement remain unknown.",
+        "No assembly, constraints, fixed registers, hints, dummy operations, artificial frame, toolchain or matcher changes."
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "de9b9194335cbf342772f4ed04e0f3dafea583354894d839d64e4cba7f57f4f1",
+      "prototype_target_sha256": "498c957abda8827bdccae2486efdeb24cb06726e7a1e4a8c878098e910427c2b",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    }
+  },
+  "current_definitions": {
+    "src/recovered/device_counter.c": {
+      "function": "EGSDeviceCounterInitSystemClock",
+      "definition_sha256": "6015c43f29beec744ba232978c751a97c0b510cce36df8de2e607649459d0c4a"
+    },
+    "src/xport/game_main.c": {
+      "function": "sf_EGSDeviceCounterInitSystemClock",
+      "definition_sha256": "9f828ad8f9a338dc809d13728dd182ef80a2db7182b5066dd4dfc155d91b743d"
+    }
+  },
+  "ordinary_ram_bindings": [
+    {
+      "name": "sf_clock_opaque_word0",
+      "address": "0x8011689c",
+      "prototype": "0x80110214",
+      "size": 4,
+      "status": "Authored observed minimum4/4/1B ordinary-RAM access view only. Original names/types/allocation, shared object and clock units unknown."
+    },
+    {
+      "name": "sf_clock_opaque_word1",
+      "address": "0x801168a0",
+      "prototype": "0x80110218",
+      "size": 4,
+      "status": "Authored observed minimum4/4/1B ordinary-RAM access view only. Original names/types/allocation, shared object and clock units unknown."
+    },
+    {
+      "name": "sf_clock_opaque_byte8",
+      "address": "0x801168a4",
+      "prototype": "0x8011021c",
+      "size": 1,
+      "status": "Authored observed minimum4/4/1B ordinary-RAM access view only. Original names/types/allocation, shared object and clock units unknown."
+    }
+  ],
+  "address_only_dependencies": [
+    {
+      "name": "sf_native_set_vsync",
+      "address": "0x800e4214",
+      "prototype": "0x800dde24",
+      "original_prototype_name": "VSyncCallback"
+    },
+    {
+      "name": "sf_clock_service_address",
+      "address": "0x800d87e0",
+      "prototype": "0x800d2028",
+      "original_prototype_name": "ServiceCallbacks",
+      "status": "Address-only code label; no callable signature or callee C claim."
+    }
+  ],
+  "entry_evidence": [
+    {
+      "build": "retail-1.0",
+      "address": "0x800d88fc",
+      "size": 52,
+      "target_sha256": "de9b9194335cbf342772f4ed04e0f3dafea583354894d839d64e4cba7f57f4f1",
+      "exe_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "core_start": "0x8001457c",
+      "core_end": "0x801028a4",
+      "core_sha256": "b3cfde39be7be21b69311f587b0839ad8e26f9b2858fed751cf8899f4f5faea7",
+      "startup": {
+        "value": "0x80115c68",
+        "producer_sites": [
+          "0x800e3e20",
+          "0x800e3e24"
+        ],
+        "reachable": true,
+        "header_gp": "0x0",
+        "startup_entry": "0x800e3da4",
+        "startup_extent": 168,
+        "startup_sha256": "29bb4a72611a81451f76f2cf6553286b0cc931ed271f08e07db2a94ffc4b5e21",
+        "normalized_equal_known_startup": true,
+        "call_before_terminal_break": [
+          {
+            "site": "0x800e3e40",
+            "target": "0x8001457c"
+          }
+        ],
+        "other_unknown_edges": []
+      },
+      "complete_normalized_unique_hits": [
+        "0x800d88fc"
+      ],
+      "references": {
+        "8": [
+          "absolute",
+          "0x800d87e0"
+        ],
+        "16": [
+          "gp",
+          "0x8011689c"
+        ],
+        "20": [
+          "gp",
+          "0x801168a0"
+        ],
+        "24": [
+          "gp",
+          "0x801168a4"
+        ],
+        "28": [
+          "jump",
+          "0x800e4214"
+        ]
+      }
+    },
+    {
+      "build": "prototype-1998-11-11",
+      "address": "0x800d2380",
+      "size": 52,
+      "target_sha256": "498c957abda8827bdccae2486efdeb24cb06726e7a1e4a8c878098e910427c2b",
+      "exe_sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85",
+      "core_start": "0x80014408",
+      "core_end": "0x800fc8e4",
+      "core_sha256": "18059b70637109c01f705803b232a413b6f09454631d9ac06b4eb0b1f2a1db81",
+      "startup": {
+        "value": "0x8010f600",
+        "producer_sites": [
+          "0x800dd9a8",
+          "0x800dd9ac"
+        ],
+        "reachable": true,
+        "header_gp": "0x0",
+        "startup_entry": "0x800dd92c",
+        "startup_extent": 168,
+        "startup_sha256": "8c100446c53c349b44fe1077c4ceabbddce8745bac80757da422a3361ddaea30",
+        "normalized_equal_known_startup": true,
+        "call_before_terminal_break": [
+          {
+            "site": "0x800dd9c8",
+            "target": "0x80014408"
+          }
+        ],
+        "other_unknown_edges": []
+      },
+      "complete_normalized_unique_hits": [
+        "0x800d2380"
+      ],
+      "references": {
+        "8": [
+          "absolute",
+          "0x800d2028"
+        ],
+        "16": [
+          "gp",
+          "0x80110214"
+        ],
+        "20": [
+          "gp",
+          "0x80110218"
+        ],
+        "24": [
+          "gp",
+          "0x8011021c"
+        ],
+        "28": [
+          "jump",
+          "0x800dde24"
+        ]
+      }
+    }
+  ],
+  "natural_preflight": "First source-derived natural PSX52 exact both whole actuals; existing CDK48 diagnostic nonmatching. Integrated native/header52 independently exact both.",
+  "semantics": {
+    "writes": "Clear exactly two full32-bit words and one byte, all before the single registration request. Neighbor bytes remain untouched; dependency mutations must survive.",
+    "interface": "No arguments; preserved fullword return0. One full32-bit callback address supplied to the existing void registration adapter. Original SDK return is discarded, not assigned a formal return ABI.",
+    "callback": "MAP-named ServiceCallbacks address only, retail800D87E0/prototype800D2028; no formal callback argument/return contract, executable callback body or whole-game reachability claim.",
+    "ownership": "Three independent minimum4/4/1B existing-RAM views. Adjacency does not prove common allocation, original declarations, a64-bit clock or units.",
+    "runtime_scope": "Existing production sf_native_set_vsync provider is reused, not replaced with a new SDK approximation. Differential tests isolate the genuine original JAL as an arbitrary registration/dependency contract; no SDK algorithm, runtime callback execution or extra C credit."
+  },
+  "source_ownership": "Original function/dependency names from both prototype MAP orders. game_main/device_counter are port organization, not original physical source attribution.",
+  "validation": {
+    "integrated_tracked_source_C_probes": [
+      {
+        "build": "retail-1.0",
+        "input": {
+          "executable": "analysis/retail-1.0/extracted/SCUS_942.40",
+          "sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+          "load_address": "0x80010000",
+          "global_pointer": "0x80115C68"
+        },
+        "target": {
+          "address": "0x800D88FC",
+          "size": 52,
+          "sha256": "de9b9194335cbf342772f4ed04e0f3dafea583354894d839d64e4cba7f57f4f1",
+          "rodata": null
+        },
+        "source": {
+          "path": "src/recovered/device_counter.c",
+          "body_sha256": "6015c43f29beec744ba232978c751a97c0b510cce36df8de2e607649459d0c4a",
+          "header": "include/sf/recovered.h",
+          "header_sha256": "ada90fdfe120f33349cb5bdbc7dff4f07e921e7a2c5cd0a0163b8371adc0cd40",
+          "preprocessed_sha256": "1668bc01281469730b88fdc64289edf5a2bba4e463b90ffe2fd05bda9ec4397a"
+        },
+        "settings": {
+          "compiler_flags": [
+            "-quiet",
+            "-O2",
+            "-G8",
+            "-mips1",
+            "-mcpu=3000",
+            "-msoft-float"
+          ],
+          "assembler_version": "2.77",
+          "defines": [
+            "SF_PS1_MATCHING"
+          ]
+        },
+        "toolchain": {
+          "compilers": {
+            "gcc-2.7.2-psx": {
+              "archive_sha256": "500a459b3485e885a8d302cac23c2a4632f3900e03a09153f6190699fd723571",
+              "cc1_sha256": "0359379289db8e3904b8ed3b25b422ca631c8d71ab2f543d533c39ed2967764f"
+            }
+          },
+          "maspsx_commit": "2ef6e9cdd32a08d63955bd1982cb07d2c9e912fc",
+          "maspsx_adapter_sha256": "d24837207719df5f8a12b462c470e3945edd9760fda41093046066c200a541c4"
+        },
+        "bindings": {
+          "config_path": "local/upstream-round42-clock-integrated-context.json",
+          "config_sha256": "c4f3c83d3fb5707af54a6bd8c5a82f4501c7cdf0a6b4f9658e2c9114deb0edf4",
+          "recovered_manifest_sha256": "5afb21c05db7ef0d2cfba68cc7e4021a237ecef8c699a451c5c6d22dd9a38d24",
+          "code_scope_start": "0x8001457c",
+          "code_scope_end_exclusive": "0x801028a4",
+          "linker_sha256": "41a656308db207231066bdd87cc18316ba06d06734d8a9ee877cea9d646e05d0",
+          "omitted_unreviewed_prototype_symbols": []
+        },
+        "trial": {
+          "id": "gcc-2.7.2-psx",
+          "compiler": "gcc-2.7.2-psx",
+          "compiler_extra_flags": [],
+          "assembler_flags": [
+            "-G8",
+            "--dont-force-G0"
+          ],
+          "exact": true,
+          "status": "compared",
+          "code": {
+            "target_size": 52,
+            "compiled_size": 52,
+            "target_sha256": "de9b9194335cbf342772f4ed04e0f3dafea583354894d839d64e4cba7f57f4f1",
+            "compiled_sha256": "de9b9194335cbf342772f4ed04e0f3dafea583354894d839d64e4cba7f57f4f1",
+            "exact": true,
+            "equal_words": 13,
+            "total_word_positions": 13,
+            "word_match_percent": 100.0,
+            "word_difference_offsets": []
+          },
+          "rodata": null,
+          "artifact_elf": "local/probes/round42-clock-integrated-retail/gcc-2.7.2-psx/function.elf"
+        }
+      },
+      {
+        "build": "prototype-1998-11-11",
+        "input": {
+          "executable": "analysis/prototype-1998-11-11/extracted/SCUS_942.40",
+          "sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85",
+          "load_address": "0x80010000",
+          "global_pointer": "0x8010F600"
+        },
+        "target": {
+          "address": "0x800D2380",
+          "size": 52,
+          "sha256": "498c957abda8827bdccae2486efdeb24cb06726e7a1e4a8c878098e910427c2b",
+          "rodata": null
+        },
+        "source": {
+          "path": "src/recovered/device_counter.c",
+          "body_sha256": "6015c43f29beec744ba232978c751a97c0b510cce36df8de2e607649459d0c4a",
+          "header": "include/sf/recovered.h",
+          "header_sha256": "ada90fdfe120f33349cb5bdbc7dff4f07e921e7a2c5cd0a0163b8371adc0cd40",
+          "preprocessed_sha256": "6b759a77d6f63cd75b75f4d7a558bbece66de4c55d815ef0170ed23795631dfe"
+        },
+        "settings": {
+          "compiler_flags": [
+            "-quiet",
+            "-O2",
+            "-G8",
+            "-mips1",
+            "-mcpu=3000",
+            "-msoft-float"
+          ],
+          "assembler_version": "2.77",
+          "defines": [
+            "SF_PS1_MATCHING",
+            "SF_PROTOTYPE_19981111"
+          ]
+        },
+        "toolchain": {
+          "compilers": {
+            "gcc-2.7.2-psx": {
+              "archive_sha256": "500a459b3485e885a8d302cac23c2a4632f3900e03a09153f6190699fd723571",
+              "cc1_sha256": "0359379289db8e3904b8ed3b25b422ca631c8d71ab2f543d533c39ed2967764f"
+            }
+          },
+          "maspsx_commit": "2ef6e9cdd32a08d63955bd1982cb07d2c9e912fc",
+          "maspsx_adapter_sha256": "d24837207719df5f8a12b462c470e3945edd9760fda41093046066c200a541c4"
+        },
+        "bindings": {
+          "config_path": "local/upstream-round42-clock-integrated-context.json",
+          "config_sha256": "c4f3c83d3fb5707af54a6bd8c5a82f4501c7cdf0a6b4f9658e2c9114deb0edf4",
+          "recovered_manifest_sha256": "5afb21c05db7ef0d2cfba68cc7e4021a237ecef8c699a451c5c6d22dd9a38d24",
+          "code_scope_start": "0x8001457c",
+          "code_scope_end_exclusive": "0x801028a4",
+          "linker_sha256": "ad612266e8350c7689c2231a00e1d15edf8bda2978f5739393121415df572b33",
+          "omitted_unreviewed_prototype_symbols": [
+            "sf_transform_apply_matrix",
+            "sf_transform_normalize",
+            "sub_80019B94"
+          ]
+        },
+        "trial": {
+          "id": "gcc-2.7.2-psx",
+          "compiler": "gcc-2.7.2-psx",
+          "compiler_extra_flags": [],
+          "assembler_flags": [
+            "-G8",
+            "--dont-force-G0"
+          ],
+          "exact": true,
+          "status": "compared",
+          "code": {
+            "target_size": 52,
+            "compiled_size": 52,
+            "target_sha256": "498c957abda8827bdccae2486efdeb24cb06726e7a1e4a8c878098e910427c2b",
+            "compiled_sha256": "498c957abda8827bdccae2486efdeb24cb06726e7a1e4a8c878098e910427c2b",
+            "exact": true,
+            "equal_words": 13,
+            "total_word_positions": 13,
+            "word_match_percent": 100.0,
+            "word_difference_offsets": []
+          },
+          "rodata": null,
+          "artifact_elf": "local/probes/round42-clock-integrated-prototype/gcc-2.7.2-psx/function.elf"
+        }
+      }
+    ],
+    "status": "Integrated whole52B C both actuals and dual-host91 focused tests pass; final combined all8 publication gates separately required.",
+    "windows": {
+      "passed": 91,
+      "seconds": 36.78,
+      "skipped": 0
+    },
+    "linux": {
+      "passed": 91,
+      "seconds": 46.38,
+      "skipped": 0
+    },
+    "behavior_scope": "One clock caller x3 paths x3 supplied input instances x512 cases, counted once. Full guarded heap/global arenas, exact original access/stack footprint, pre-call state, post-provider mutations, ignored SDK return, preserved registers/GP/SP, dispatch result aliases and guards.",
+    "dependency_scope": "Exactly one authentic JAL registration contract, whose arbitrary mutations survive. Existing production provider retained. Neither SDK algorithm, runtime callback execution nor a formal callback interface is claimed.",
+    "publication_gates": "All8 actual reports, all8 fresh cache-disabled ROM-free verifications, final dual-host metadata/source/name gates and staged source-only/remote checks remain separately required."
+  },
+  "regional_companion": {
+    "source_only_commit": "f38c729fc79b4f2c19c5954e9907d0a23b72fd15",
+    "function": "GsInitCoordinate2",
+    "additional_per_version_proofs": 6,
+    "regional_verification_bytes": 672,
+    "unique_reconstruction_bytes": 0,
+    "scope": "Separate published f73 SDK112 regional delta. New clock52 is uncredited outside the two US identity aliases; all8 combined gates required."
+  },
+  "original_comparisons": {
+    "new": 4608,
+    "cumulative": 2724618,
+    "input_instances": 3,
+    "distinct_executable_hashes": 2,
+    "scope": "One routine x3 implementation paths x3 supplied input instances x512 cases, counted once. Existing80 focused regressions, guards, host reruns, compiler diagnostics and regional effect-model cases are not recounted."
+  }
+}

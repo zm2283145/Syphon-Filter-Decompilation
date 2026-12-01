@@ -3114,6 +3114,25 @@
         "review_evidence": "config/regional_shared_source.json",
         "status": "independent exact C proof required in build ledger"
       }
+    },
+    {
+      "name": "GsInitCoordinate2",
+      "size": 112,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800e9d5c",
+      "target_sha256": "ac01c22989528b30ed40b1ef7f6f2bea58847d985791cae65ed8a30a4e32fd26",
+      "regional_reuse": {
+        "source_address": "0x800e90d4",
+        "source_target_sha256": "23a51dfd71c4ae4c3d9dee0448e8eca8285df1f4a4b4c71c399ac2dacaafc854",
+        "published_us_commit": "f73e24ba3d7d40a185c73f9f52c70c3079045483",
+        "selection": "unique_complete_112B_normalized_entry_with_complete_caller_and_direct_JAL",
+        "review_evidence": "config/regional_shared_source.json",
+        "status": "independent exact C proof required in build ledger"
+      }
     }
   ],
   "external_functions": [
@@ -5905,6 +5924,12 @@
       "address": "0x80117110",
       "size": 4,
       "status": "Minimum ordinary-RAM word view decoded from the complete regional second registration store through startup GP. US-certified name transfers by complete counterpart identity; no regional MAP, original declaration/type/allocation/source-path claim."
+    },
+    {
+      "name": "GsIDMATRIX",
+      "address": "0x80130cb8",
+      "size": 32,
+      "status": "Minimum32B ordinary-RAM matrix view independently decoded from complete regional absolute-base references and ordered accesses. US-certified name transfers by complete counterpart identity; no regional MAP, original declaration/type/allocation/source-path claim."
     }
   ],
   "reuse_baseline": {

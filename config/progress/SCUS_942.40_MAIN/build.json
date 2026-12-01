@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "e760eb2ae2e5a75ffeaee8d2137b9ce5ebe776fa1c8f06a53997788489a041cf",
+  "source_digest": "742609488ea359b41377141f5c884a5d6179dc8ff0cc04627e6d9224954b8b44",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -2707,6 +2707,21 @@
       "target_size": 112,
       "compiled_size": 112,
       "compiled_sha256": "23a51dfd71c4ae4c3d9dee0448e8eca8285df1f4a4b4c71c399ac2dacaafc854",
+      "exact": true
+    },
+    {
+      "name": "EGSDeviceCounterInitSystemClock",
+      "source_path": "src/recovered/device_counter.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800d88fc",
+      "target_size": 52,
+      "compiled_size": 52,
+      "compiled_sha256": "de9b9194335cbf342772f4ed04e0f3dafea583354894d839d64e4cba7f57f4f1",
       "exact": true
     }
   ]

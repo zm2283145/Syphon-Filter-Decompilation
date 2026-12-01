@@ -454,10 +454,17 @@ uint32 sf_EGSDeviceGraphicsClearScreen(uint32 color)
 uint32 sf_EGSDeviceCounterInitSystemClock(void)
 {
     FUNCTION_MARKER(0x800D88FCu, "SCUS_942.40");
-    w_u32(0x8011689Cu, 0u);
-    w_u32(0x801168A0u, 0u);
-    w_u8(0x801168A4u, 0u);
-    sf_native_set_vsync(0x800D87E0u);
+#ifdef SF_PROTOTYPE_19981111
+    uint32 base = 0x80110214u;
+    uint32 callback = 0x800D2028u;
+#else
+    uint32 base = 0x8011689Cu;
+    uint32 callback = 0x800D87E0u;
+#endif
+    *SF_DRAFT_PTR(uint32, base) = 0u;
+    *SF_DRAFT_PTR(uint32, base + 4u) = 0u;
+    *SF_DRAFT_PTR(uint8, base + 8u) = 0u;
+    sf_native_set_vsync(callback);
     return 0u;
 }
 

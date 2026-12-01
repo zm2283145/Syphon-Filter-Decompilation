@@ -381,6 +381,8 @@ SF_TEST_EXPORT uint32 sf_CheckCallback(void);
 SF_TEST_EXPORT uint32 sf_CdStatus(void);
 SF_TEST_EXPORT uint32 sf_CdSyncCallback(uint32 callback_word);
 SF_TEST_EXPORT uint32 sf_GsInitCoordinate2(uint32 parent,uint32 output);
+SF_TEST_EXPORT uint32 sf_EGSDeviceCounterInitSystemClock(void);
+void sf_native_set_vsync(uint32 callback_word);
 
 
 SF_TEST_EXPORT sint32 sf_EGSMath_VectorFIXtoINT(uint32 input,uint32 output);

@@ -1,6 +1,6 @@
 {
   "version": "SCES_019.14_MAIN",
-  "source_digest": "e760eb2ae2e5a75ffeaee8d2137b9ce5ebe776fa1c8f06a53997788489a041cf",
+  "source_digest": "742609488ea359b41377141f5c884a5d6179dc8ff0cc04627e6d9224954b8b44",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -2214,6 +2214,21 @@
       "target_size": 12,
       "compiled_size": 12,
       "compiled_sha256": "8472bdb12b5e1b8565320f409d4ae52a238d8e10c1ed055d0703d50095391c24",
+      "exact": true
+    },
+    {
+      "name": "GsInitCoordinate2",
+      "source_path": "src/recovered/sdk_frame.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800e9e9c",
+      "target_size": 112,
+      "compiled_size": 112,
+      "compiled_sha256": "c1d7580383a75854889d05b03a7c128a01e9393e9ef0d2745d033c8524d89898",
       "exact": true
     }
   ]

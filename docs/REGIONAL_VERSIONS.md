@@ -57,9 +57,19 @@ destination and fresh exact linked C. Regional original/effect-model checks
 cover 256 full-word cases per region. These six proofs add 72 verification
 bytes and zero unique reconstructed bytes; existing proofs and exclusions
 remain unchanged. The neighboring AnimateHMD routine remains uncredited.
-The subsequent US `GsInitCoordinate2` reconstruction is outside this pinned
-205-routine regional review. It has no new Japanese/PAL claim until separately
-reviewed from a published source delta.
+
+The SDK review consumes published US commit `f73e24b` and only its new
+`GsInitCoordinate2` 112-byte routine. Each complete regional entry, full caller
+counterpart and matrix binding is independently reviewed before fresh exact
+linked-C comparison. Regional original/effect-model checks cover 512 cases per
+region, including parent 0/1, full-word low/high addresses, overlapping matrix
+copies in three/three/two-word stages and parent/output aliases. The six proofs
+add 672 verification bytes and zero unique reconstructed bytes. Minimum 32-byte
+matrix and 80-byte coordinate views do not recover original declarations,
+allocation extents or physical source paths. Native void and the preserved
+guest compatibility result are not original V0 return-ABI evidence.
+The new US clock initializer is outside this pinned SDK review and remains
+uncredited in all six non-US versions.
 
 The overlay file inventory is in `config/regional_overlay_inventory.json`.
 All 18 overlays are identical across the three supplied US input sets. Japan

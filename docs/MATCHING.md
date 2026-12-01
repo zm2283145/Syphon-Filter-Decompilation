@@ -2067,3 +2067,60 @@ verifications pass at source digest
 Final metadata/naming gates pass105 tests plus one expected Windows symlink skip,
 and106 tests on Linux. Staged source-only and remote publication checks remain
 separate gates.
+
+### Round42: retained clock initializer and regional SDK proofs
+
+The complete52B `EGSDeviceCounterInitSystemClock` is exact at
+retail`0x800D88FC` and prototype`0x800D2380`. Both prototype MAP orders name
+the entry and its next boundary52B later. Each authenticated main core contains
+exactly one complete normalized counterpart. The genuine JAL targets
+retail`0x800E4214`/prototype`0x800DDE24`, named `VSyncCallback`; its argument
+is the full-word address of `ServiceCallbacks` at
+retail`0x800D87E0`/prototype`0x800D2028`. Neither callee is new C.
+
+The full pinned upstream `src/game_main.c:463` body, not another game's
+reconstruction, supplies the algorithm and preserved zero-argument/fullword
+return interface. First natural source-derived PSX52 and actual integrated
+native/header C are exact in both originals; CDK48 remains a recorded diagnostic
+nonmatch. This is one52B retained-source adaptation, bringing that subset to
+52 implementations /3,124B. Current `device_counter.c` placement is port
+organization, not an original physical source path.
+
+Three independent minimum4/4/1B views clear retail`0x8011689C`,
+`0x801168A0`,`0x801168A4`, or prototype`0x80110214`,
+`0x80110218`,`0x8011021C`. Their adjacency does not establish a shared
+allocation, original declarations, a64-bit clock or units. All clears precede
+the registration request; neighboring bytes and provider mutations survive.
+The existing production `sf_native_set_vsync` provider is reused without a
+new SDK approximation. Tests isolate the original JAL as an arbitrary
+dependency contract, not SDK registration or runtime callback execution.
+The fixed callback is an address-only code label, not a formal callback ABI.
+
+All91 focused clock/SDK/reference/device tests pass on each host. New coverage
+is4,608 complete original/model/native/guest/dispatcher comparisons counted
+once, for2,724,618 cumulative. Tests check both zeroed words, the precise byte
+width, full guarded arenas, pre-call state, post-provider mutations, ignored
+incidental SDK return, explicit original stack footprint, restored GP/SP,
+result-pointer aliases and dispatch guards. The existing80 regressions, host
+reruns and guards add no comparison credit. US coverage becomes207 routines
+/20,404B (2.0913%);206 have prototype counterparts. The1,975-span inventory
+retains15 unidentified boundaries, and the retained-source backlog becomes1,278.
+
+Only regional commit`f38c729` is integrated from published US`f73e24b`.
+Six complete SDK112 counterparts and their independently unique complete468B
+camera callers/direct JALs are reauthenticated with full input/core/startup-GP
+and matrix bindings. All1,024 configured regional target-byte guards are checked;
+only six new entry/caller proofs are claimed freshly reviewed. The alternate
+3804B caller has no complete normalized counterpart and remains uncredited.
+Supplied32B matrix bytes agree but do not establish read-only state, runtime
+initialization, an original type or allocation. Six proofs add672 per-version
+verification bytes and zero unique C bytes. JP becomes172/17,112B;
+PAL-E/I/S170/17,020B; PAL-F/G171/17,040B. New clock52 remains uncredited
+outside US.
+
+All eight actual reports and all eight fresh cache-disabled ROM-free
+verifications pass at source digest
+`742609488ea359b41377141f5c884a5d6179dc8ff0cc04627e6d9224954b8b44`.
+Final metadata/naming gates pass105 tests plus one expected Windows symlink skip,
+and106 tests on Linux. Staged source-only and remote publication checks remain
+separate gates.

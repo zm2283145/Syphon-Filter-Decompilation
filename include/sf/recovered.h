@@ -1045,6 +1045,27 @@ extern uint16_t sf_device_resolution_width,sf_device_resolution_height;
 #define sf_device_resolution_height (*(volatile uint16_t *)sf_draft_guest_ptr(SF_RES_HEIGHT_ADDR))
 #endif
 
+SF_API uint32_t EGSDeviceCounterInitSystemClock(void);
+void sf_native_set_vsync(uint32_t callback_word);
+#ifdef SF_PS1_MATCHING
+extern volatile uint32_t sf_clock_opaque_word0,sf_clock_opaque_word1;
+extern volatile uint8_t sf_clock_opaque_byte8;
+/* Address-only code label; this declares no callback interface. */
+extern uint8_t sf_clock_service_address[];
+#define SF_CLOCK_SERVICE_WORD ((uint32_t)(uintptr_t)sf_clock_service_address)
+#else
+#ifdef SF_PROTOTYPE_19981111
+#define SF_CLOCK_ZERO_BASE 0x80110214u
+#define SF_CLOCK_SERVICE_WORD 0x800D2028u
+#else
+#define SF_CLOCK_ZERO_BASE 0x8011689Cu
+#define SF_CLOCK_SERVICE_WORD 0x800D87E0u
+#endif
+#define sf_clock_opaque_word0 (*(volatile uint32_t *)sf_draft_guest_ptr(SF_CLOCK_ZERO_BASE))
+#define sf_clock_opaque_word1 (*(volatile uint32_t *)sf_draft_guest_ptr(SF_CLOCK_ZERO_BASE+4u))
+#define sf_clock_opaque_byte8 (*(volatile uint8_t *)sf_draft_guest_ptr(SF_CLOCK_ZERO_BASE+8u))
+#endif
+
 SF_API int32_t CompMatrixLV(SfMatrix32 *left,const SfFrame *right,SfMatrix32 *output);
 #ifdef SF_PS1_MATCHING
 #define SF_MATRIX_ACCESS(pointer) (pointer)

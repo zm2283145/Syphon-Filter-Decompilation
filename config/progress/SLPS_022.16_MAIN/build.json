@@ -1,6 +1,6 @@
 {
   "version": "SLPS_022.16_MAIN",
-  "source_digest": "e760eb2ae2e5a75ffeaee8d2137b9ce5ebe776fa1c8f06a53997788489a041cf",
+  "source_digest": "742609488ea359b41377141f5c884a5d6179dc8ff0cc04627e6d9224954b8b44",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -2238,6 +2238,21 @@
       "target_size": 12,
       "compiled_size": 12,
       "compiled_sha256": "0ba88fb1758f618fc1cc378e2ad3d191662849faea7b2c89f42b24ff690076a7",
+      "exact": true
+    },
+    {
+      "name": "GsInitCoordinate2",
+      "source_path": "src/recovered/sdk_frame.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800e98e4",
+      "target_size": 112,
+      "compiled_size": 112,
+      "compiled_sha256": "719d11ed5e6bfa273a6415bdf1c10ac3c61cab18c9a64e2eb76d7d40fd4d10cc",
       "exact": true
     }
   ]

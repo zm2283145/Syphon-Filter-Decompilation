@@ -1520,6 +1520,40 @@
       "prototype_target_sha256": "12bf35d431c1686ad7aad4cfcf24c4bf6681befd0e761b9bdf67dc3a909f345f",
       "source_ownership": "unknown",
       "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "EGSDeviceCounterInitSystemClock",
+      "upstream_name": "sub_800D88FC",
+      "upstream_file": "src/game_main.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "c741f2034caad64570ff74b4b9200fc9bf9baca0b9902d696eb32de2ceae8306",
+      "upstream_marker_image": "SCUS_942.40",
+      "native_definition_sha256": "6015c43f29beec744ba232978c751a97c0b510cce36df8de2e607649459d0c4a",
+      "guest_definition_sha256": "9f828ad8f9a338dc809d13728dd182ef80a2db7182b5066dd4dfc155d91b743d",
+      "retail": "0x800d88fc",
+      "prototype": "0x800d2380",
+      "size": 52,
+      "argument_count": 0,
+      "returns_value": true,
+      "declared_native_signature": "uint32_t EGSDeviceCounterInitSystemClock(void)",
+      "declared_guest_signature": "uint32 sf_EGSDeviceCounterInitSystemClock(void)",
+      "body_transformations": [
+        "Preserve the complete pinned zero-argument/fullword-result source: clear two full words and one byte, call the existing fullword sf_native_set_vsync provider once, then return0.",
+        "Replace absolute RAM helper arguments with three independently bound minimum4/4/1B views and the fixed callback literal with an address-only symbol/per-image word. No new algorithm, narrowing, new owner, source payload or grouped allocation is introduced.",
+        "The prototype guest uses its actual three addresses and callback word. The default guest and existing production registration provider keep their ABI; verified dispatch adds only a result-pointer guard and forwards the fullword result.",
+        "Both MAP orders and independently unique complete52B entries establish function and dependency identities. sf_native_set_vsync binds the original VSyncCallback call, and sf_clock_service_address is only the named ServiceCallbacks address.",
+        "Neither SDK registration nor ServiceCallbacks is reconstructed, counted or assigned a formal callback interface. Original variables/types/local names, time units and physical source placement remain unknown.",
+        "No assembly, constraints, fixed registers, hints, dummy operations, artificial frame, toolchain or matcher changes."
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "de9b9194335cbf342772f4ed04e0f3dafea583354894d839d64e4cba7f57f4f1",
+      "prototype_target_sha256": "498c957abda8827bdccae2486efdeb24cb06726e7a1e4a8c878098e910427c2b",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
     }
   ],
   "notes": [
@@ -1784,6 +1818,11 @@
       "name": "EGSDisplayRegisterInfraredModel",
       "path": "src/xport/game_batch138.c",
       "function": "sf_EGSDisplayRegisterInfraredModel"
+    },
+    {
+      "name": "EGSDeviceCounterInitSystemClock",
+      "path": "src/xport/game_main.c",
+      "function": "sf_EGSDeviceCounterInitSystemClock"
     }
   ],
   "definition_consolidations": [

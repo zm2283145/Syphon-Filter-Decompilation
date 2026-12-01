@@ -8,8 +8,8 @@
     {
       "version": "SLPS_022.16_MAIN",
       "whole_executable_identity_alias": false,
-      "source_routine_count": 205,
-      "bound_shared_C_routines": 171,
+      "source_routine_count": 206,
+      "bound_shared_C_routines": 172,
       "remaining_shared_routines": 34,
       "functions": [
         {
@@ -2779,13 +2779,185 @@
           },
           "original_name_and_ownership": "US-certified function/global names transfer by complete regional counterpart identity. No regional MAP, original declaration/type/allocation/source-path or genuine caller claim.",
           "unique_reconstructed_bytes_added": 0
+        },
+        {
+          "name": "GsInitCoordinate2",
+          "baseline_address": "0x800e90d4",
+          "candidate_address": "0x800e98e4",
+          "status": "bound_shared_C_independent_build_required",
+          "review_status": "full_input_and_complete_linked_C_exact",
+          "selection": "unique_complete_112B_normalized_entry_with_complete_caller_and_direct_JAL",
+          "unresolved_dependencies": [],
+          "published_us_commit": "f73e24ba3d7d40a185c73f9f52c70c3079045483",
+          "size": 112,
+          "target_sha256": "719d11ed5e6bfa273a6415bdf1c10ac3c61cab18c9a64e2eb76d7d40fd4d10cc",
+          "executable_sha256": "779c18903711f46795734a33f658ff517ae48eac6197d29ced4c9e703bb155d2",
+          "text_sha256": "d9c8bde25fc3d05a385d94026cbeadca59aacb547fb69fe9da1762d5f30f1b78",
+          "startup_gp": "0x80116470",
+          "startup_sha256": "ecf9e604ad522e1b5b4d457109e713134dfac078367d145a9cb6104641e302e5",
+          "entry_identity": {
+            "selection": "unique_complete_112B_normalized_entry_with_complete_caller_and_direct_JAL",
+            "source_address": "0x800e90d4",
+            "candidate_address": "0x800e98e4",
+            "source_sha256": "23a51dfd71c4ae4c3d9dee0448e8eca8285df1f4a4b4c71c399ac2dacaafc854",
+            "target_sha256": "719d11ed5e6bfa273a6415bdf1c10ac3c61cab18c9a64e2eb76d7d40fd4d10cc",
+            "size": 112,
+            "candidate_count": 1,
+            "existing_entry_evidence": {
+              "address": "0x800E98E4",
+              "name": "sub_800E98E4",
+              "evidence": [
+                "direct_JAL_destination_candidate"
+              ]
+            },
+            "end_exclusive": "0x800e9954",
+            "existing_end_evidence": null,
+            "parent_reload_offset": 92,
+            "final_child_store_offset": 100,
+            "terminal_return_offset": 104,
+            "terminal_nop_delay_offset": 108,
+            "caller_evidence": [
+              {
+                "source_caller": "EGSCameraCreate",
+                "source_address": "0x800cb250",
+                "candidate_address": "0x800cb7e8",
+                "complete_size": 468,
+                "source_sha256": "3d032a0522ab60d2dc09c839fef50dae998135da40c285569ad2c4df465b209d",
+                "target_sha256": "ce1af4bb1ca46366bf928d0fb65f351f94b173b71d3f9b799fe7bcc7c2716129",
+                "source_JAL_site": "0x800cb384",
+                "regional_JAL_site": "0x800cb91c",
+                "candidate_count": 1,
+                "reference_pairs": [
+                  {
+                    "instruction_offset": 28,
+                    "kind": "gp",
+                    "source_address": "0x8011644c",
+                    "target_address": "0x80116b94"
+                  },
+                  {
+                    "instruction_offset": 84,
+                    "kind": "gp",
+                    "source_address": "0x8011644c",
+                    "target_address": "0x80116b94"
+                  },
+                  {
+                    "instruction_offset": 120,
+                    "kind": "absolute",
+                    "source_address": "0x8012d698",
+                    "target_address": "0x8012dd90"
+                  },
+                  {
+                    "instruction_offset": 128,
+                    "kind": "jump",
+                    "source_address": "0x800db558",
+                    "target_address": "0x800dbbf8"
+                  },
+                  {
+                    "instruction_offset": 232,
+                    "kind": "absolute",
+                    "source_address": "0x80130ee0",
+                    "target_address": "0x801315b8"
+                  },
+                  {
+                    "instruction_offset": 308,
+                    "kind": "jump",
+                    "source_address": "0x800e90d4",
+                    "target_address": "0x800e98e4"
+                  },
+                  {
+                    "instruction_offset": 328,
+                    "kind": "jump",
+                    "source_address": "0x800dc780",
+                    "target_address": "0x800dce20"
+                  },
+                  {
+                    "instruction_offset": 400,
+                    "kind": "jump",
+                    "source_address": "0x800dc8ac",
+                    "target_address": "0x800dcf4c"
+                  }
+                ],
+                "regional_entry_evidence": [
+                  "direct_JAL_destination_candidate"
+                ],
+                "scope": "Complete unique normalized caller window plus corresponding direct JAL; no original source-path or whole-game reachability claim."
+              }
+            ],
+            "excluded_caller_evidence": [
+              {
+                "source_address": "0x800c973c",
+                "source_JAL_site": "0x800c9b7c",
+                "complete_size": 3804,
+                "complete_normalized_candidates": 0,
+                "status": "Uncredited: complete caller counterpart not independently unique."
+              }
+            ],
+            "reference_pairs": [
+              {
+                "instruction_offset": 8,
+                "kind": "absolute",
+                "source_address": "0x80130110",
+                "target_address": "0x80130808"
+              }
+            ]
+          },
+          "global_binding": {
+            "name": "GsIDMATRIX",
+            "source_address": "0x80130110",
+            "address": "0x80130808",
+            "size": 32,
+            "evidence": "Independently decoded complete LUI/ADDIU matrix base and complete32B access pattern; no uniform displacement inference.",
+            "supplied_image_view": {
+              "size": 32,
+              "source_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+              "regional_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+              "equal": true,
+              "scope": "Supplied executable image bytes only; not a read-only constant, runtime initialization, original declaration or allocation-size claim."
+            }
+          },
+          "decoded_behavior": {
+            "arguments": "Two full32-bit words; parent0/1 skip final link only.",
+            "effects": "Copy32B to output+4 in3/3/2 stages, write parent at+72 and zero flags at+0; for parent>=2 reload output+72 then store output at parent+76.",
+            "return_contract": "Native void API authored; guest compatibility result not original V0 evidence.",
+            "direct_calls": [],
+            "stack_frame": false,
+            "minimum_coordinate_view": 80,
+            "minimum_matrix_view": 32
+          },
+          "behavior_model": {
+            "cases": 512,
+            "low_address_cases": 256,
+            "high_address_cases": 256,
+            "sentinel_parent_cases": 152,
+            "source_overlap_cases": 404,
+            "scope": "Complete regional original versus existing authored effect/access-order model, not regional native runtime or additional unique reconstruction work.",
+            "coverage": "Parent0/1 and valid low/high32-bit words; output in heap/global or -32..+32 around matrix; parent/output/table aliases.",
+            "copy_order": "Three/three/two-word source snapshots, not full32B snapshot/memmove.",
+            "guards": "Entire8KiB heap and16KiB global arena plus exact ordered access log; preserved registers/GP/SP unchanged.",
+            "return_contract": "Native void and existing guest compatibility result preserved; original scratch V0 not compared."
+          },
+          "compiled_C": {
+            "compiler": "gcc-2.7.2-psx",
+            "assembler_flags": [
+              "-G8",
+              "--dont-force-G0"
+            ],
+            "compiler_extra_flags": [],
+            "compiled_size": 112,
+            "compiled_sha256": "719d11ed5e6bfa273a6415bdf1c10ac3c61cab18c9a64e2eb76d7d40fd4d10cc",
+            "source_path": "src/recovered/sdk_frame.c",
+            "source_digest": "e760eb2ae2e5a75ffeaee8d2137b9ce5ebe776fa1c8f06a53997788489a041cf",
+            "scope": "Fresh cache-disabled affected-only actual C build before regional metadata integration. Final production/probe linkers are identical; final combined report digest remains US integrator owned."
+          },
+          "original_name_and_ownership": "US-certified function/global names transfer by complete regional counterpart identity. No regional MAP, original declaration/type/allocation/physical source-path or unknown callers are inferred.",
+          "unique_reconstructed_bytes_added": 0
         }
       ],
       "review": {
         "executable_sha256": "779c18903711f46795734a33f658ff517ae48eac6197d29ced4c9e703bb155d2",
         "prior_claims_freshly_verified": 143,
-        "new_complete_linked_C_exact": 28,
-        "new_regional_verified_bytes": 1752,
+        "new_complete_linked_C_exact": 29,
+        "new_regional_verified_bytes": 1864,
         "excluded_routines": 34,
         "unique_reconstructed_bytes_added": 0
       },
@@ -4172,8 +4344,8 @@
     {
       "version": "SCES_019.10_MAIN",
       "whole_executable_identity_alias": false,
-      "source_routine_count": 205,
-      "bound_shared_C_routines": 169,
+      "source_routine_count": 206,
+      "bound_shared_C_routines": 170,
       "remaining_shared_routines": 36,
       "functions": [
         {
@@ -6887,13 +7059,185 @@
           },
           "original_name_and_ownership": "US-certified function/global names transfer by complete regional counterpart identity. No regional MAP, original declaration/type/allocation/source-path or genuine caller claim.",
           "unique_reconstructed_bytes_added": 0
+        },
+        {
+          "name": "GsInitCoordinate2",
+          "baseline_address": "0x800e90d4",
+          "candidate_address": "0x800e9d5c",
+          "status": "bound_shared_C_independent_build_required",
+          "review_status": "full_input_and_complete_linked_C_exact",
+          "selection": "unique_complete_112B_normalized_entry_with_complete_caller_and_direct_JAL",
+          "unresolved_dependencies": [],
+          "published_us_commit": "f73e24ba3d7d40a185c73f9f52c70c3079045483",
+          "size": 112,
+          "target_sha256": "ac01c22989528b30ed40b1ef7f6f2bea58847d985791cae65ed8a30a4e32fd26",
+          "executable_sha256": "fea24ce00b8984317bc498fb1ec805d46f3216e2cee0774744a4c2e00bd3bd6b",
+          "text_sha256": "488d59e911304133afe1c9488d72d539cb48fb923bb36bd1ebba9b74533305fe",
+          "startup_gp": "0x801168fc",
+          "startup_sha256": "3978bad20862b5f204a5c2b08f5887fc7d075853b142ed72ab915747487fb867",
+          "entry_identity": {
+            "selection": "unique_complete_112B_normalized_entry_with_complete_caller_and_direct_JAL",
+            "source_address": "0x800e90d4",
+            "candidate_address": "0x800e9d5c",
+            "source_sha256": "23a51dfd71c4ae4c3d9dee0448e8eca8285df1f4a4b4c71c399ac2dacaafc854",
+            "target_sha256": "ac01c22989528b30ed40b1ef7f6f2bea58847d985791cae65ed8a30a4e32fd26",
+            "size": 112,
+            "candidate_count": 1,
+            "existing_entry_evidence": {
+              "address": "0x800E9D5C",
+              "name": "sub_800E9D5C",
+              "evidence": [
+                "direct_JAL_destination_candidate"
+              ]
+            },
+            "end_exclusive": "0x800e9dcc",
+            "existing_end_evidence": null,
+            "parent_reload_offset": 92,
+            "final_child_store_offset": 100,
+            "terminal_return_offset": 104,
+            "terminal_nop_delay_offset": 108,
+            "caller_evidence": [
+              {
+                "source_caller": "EGSCameraCreate",
+                "source_address": "0x800cb250",
+                "candidate_address": "0x800cb878",
+                "complete_size": 468,
+                "source_sha256": "3d032a0522ab60d2dc09c839fef50dae998135da40c285569ad2c4df465b209d",
+                "target_sha256": "ffc763c474753d7df4c117285b9af49d0cd398583ddc4aae978ea21d7284ae55",
+                "source_JAL_site": "0x800cb384",
+                "regional_JAL_site": "0x800cb9ac",
+                "candidate_count": 1,
+                "reference_pairs": [
+                  {
+                    "instruction_offset": 28,
+                    "kind": "gp",
+                    "source_address": "0x8011644c",
+                    "target_address": "0x8011701c"
+                  },
+                  {
+                    "instruction_offset": 84,
+                    "kind": "gp",
+                    "source_address": "0x8011644c",
+                    "target_address": "0x8011701c"
+                  },
+                  {
+                    "instruction_offset": 120,
+                    "kind": "absolute",
+                    "source_address": "0x8012d698",
+                    "target_address": "0x8012e240"
+                  },
+                  {
+                    "instruction_offset": 128,
+                    "kind": "jump",
+                    "source_address": "0x800db558",
+                    "target_address": "0x800dc030"
+                  },
+                  {
+                    "instruction_offset": 232,
+                    "kind": "absolute",
+                    "source_address": "0x80130ee0",
+                    "target_address": "0x80131a68"
+                  },
+                  {
+                    "instruction_offset": 308,
+                    "kind": "jump",
+                    "source_address": "0x800e90d4",
+                    "target_address": "0x800e9d5c"
+                  },
+                  {
+                    "instruction_offset": 328,
+                    "kind": "jump",
+                    "source_address": "0x800dc780",
+                    "target_address": "0x800dd258"
+                  },
+                  {
+                    "instruction_offset": 400,
+                    "kind": "jump",
+                    "source_address": "0x800dc8ac",
+                    "target_address": "0x800dd384"
+                  }
+                ],
+                "regional_entry_evidence": [
+                  "direct_JAL_destination_candidate"
+                ],
+                "scope": "Complete unique normalized caller window plus corresponding direct JAL; no original source-path or whole-game reachability claim."
+              }
+            ],
+            "excluded_caller_evidence": [
+              {
+                "source_address": "0x800c973c",
+                "source_JAL_site": "0x800c9b7c",
+                "complete_size": 3804,
+                "complete_normalized_candidates": 0,
+                "status": "Uncredited: complete caller counterpart not independently unique."
+              }
+            ],
+            "reference_pairs": [
+              {
+                "instruction_offset": 8,
+                "kind": "absolute",
+                "source_address": "0x80130110",
+                "target_address": "0x80130cb8"
+              }
+            ]
+          },
+          "global_binding": {
+            "name": "GsIDMATRIX",
+            "source_address": "0x80130110",
+            "address": "0x80130cb8",
+            "size": 32,
+            "evidence": "Independently decoded complete LUI/ADDIU matrix base and complete32B access pattern; no uniform displacement inference.",
+            "supplied_image_view": {
+              "size": 32,
+              "source_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+              "regional_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+              "equal": true,
+              "scope": "Supplied executable image bytes only; not a read-only constant, runtime initialization, original declaration or allocation-size claim."
+            }
+          },
+          "decoded_behavior": {
+            "arguments": "Two full32-bit words; parent0/1 skip final link only.",
+            "effects": "Copy32B to output+4 in3/3/2 stages, write parent at+72 and zero flags at+0; for parent>=2 reload output+72 then store output at parent+76.",
+            "return_contract": "Native void API authored; guest compatibility result not original V0 evidence.",
+            "direct_calls": [],
+            "stack_frame": false,
+            "minimum_coordinate_view": 80,
+            "minimum_matrix_view": 32
+          },
+          "behavior_model": {
+            "cases": 512,
+            "low_address_cases": 256,
+            "high_address_cases": 256,
+            "sentinel_parent_cases": 152,
+            "source_overlap_cases": 404,
+            "scope": "Complete regional original versus existing authored effect/access-order model, not regional native runtime or additional unique reconstruction work.",
+            "coverage": "Parent0/1 and valid low/high32-bit words; output in heap/global or -32..+32 around matrix; parent/output/table aliases.",
+            "copy_order": "Three/three/two-word source snapshots, not full32B snapshot/memmove.",
+            "guards": "Entire8KiB heap and16KiB global arena plus exact ordered access log; preserved registers/GP/SP unchanged.",
+            "return_contract": "Native void and existing guest compatibility result preserved; original scratch V0 not compared."
+          },
+          "compiled_C": {
+            "compiler": "gcc-2.7.2-psx",
+            "assembler_flags": [
+              "-G8",
+              "--dont-force-G0"
+            ],
+            "compiler_extra_flags": [],
+            "compiled_size": 112,
+            "compiled_sha256": "ac01c22989528b30ed40b1ef7f6f2bea58847d985791cae65ed8a30a4e32fd26",
+            "source_path": "src/recovered/sdk_frame.c",
+            "source_digest": "e760eb2ae2e5a75ffeaee8d2137b9ce5ebe776fa1c8f06a53997788489a041cf",
+            "scope": "Fresh cache-disabled affected-only actual C build before regional metadata integration. Final production/probe linkers are identical; final combined report digest remains US integrator owned."
+          },
+          "original_name_and_ownership": "US-certified function/global names transfer by complete regional counterpart identity. No regional MAP, original declaration/type/allocation/physical source-path or unknown callers are inferred.",
+          "unique_reconstructed_bytes_added": 0
         }
       ],
       "review": {
         "executable_sha256": "fea24ce00b8984317bc498fb1ec805d46f3216e2cee0774744a4c2e00bd3bd6b",
         "prior_claims_freshly_verified": 143,
-        "new_complete_linked_C_exact": 26,
-        "new_regional_verified_bytes": 1660,
+        "new_complete_linked_C_exact": 27,
+        "new_regional_verified_bytes": 1772,
         "excluded_routines": 36,
         "unique_reconstructed_bytes_added": 0
       },
@@ -6943,8 +7287,8 @@
     {
       "version": "SCES_019.11_MAIN",
       "whole_executable_identity_alias": false,
-      "source_routine_count": 205,
-      "bound_shared_C_routines": 170,
+      "source_routine_count": 206,
+      "bound_shared_C_routines": 171,
       "remaining_shared_routines": 35,
       "functions": [
         {
@@ -9684,13 +10028,185 @@
           },
           "original_name_and_ownership": "US-certified function/global names transfer by complete regional counterpart identity. No regional MAP, original declaration/type/allocation/source-path or genuine caller claim.",
           "unique_reconstructed_bytes_added": 0
+        },
+        {
+          "name": "GsInitCoordinate2",
+          "baseline_address": "0x800e90d4",
+          "candidate_address": "0x800e9954",
+          "status": "bound_shared_C_independent_build_required",
+          "review_status": "full_input_and_complete_linked_C_exact",
+          "selection": "unique_complete_112B_normalized_entry_with_complete_caller_and_direct_JAL",
+          "unresolved_dependencies": [],
+          "published_us_commit": "f73e24ba3d7d40a185c73f9f52c70c3079045483",
+          "size": 112,
+          "target_sha256": "113341dba81c68138f97cc1de0d78cd2df11809ca9c9626ce7cbf510029df64e",
+          "executable_sha256": "059c6cbfabe686555b4bb45c61c3116b42eadbf1ac9c94b10ae4416891c38a95",
+          "text_sha256": "c9127533e6602f28799691d8d86f9fe8f078d49d27081602e0d97f21a26a577c",
+          "startup_gp": "0x801164e0",
+          "startup_sha256": "3a0762ddd736960d1ed484a867a7edbccfe260eef9e051e7b36c7d485223306f",
+          "entry_identity": {
+            "selection": "unique_complete_112B_normalized_entry_with_complete_caller_and_direct_JAL",
+            "source_address": "0x800e90d4",
+            "candidate_address": "0x800e9954",
+            "source_sha256": "23a51dfd71c4ae4c3d9dee0448e8eca8285df1f4a4b4c71c399ac2dacaafc854",
+            "target_sha256": "113341dba81c68138f97cc1de0d78cd2df11809ca9c9626ce7cbf510029df64e",
+            "size": 112,
+            "candidate_count": 1,
+            "existing_entry_evidence": {
+              "address": "0x800E9954",
+              "name": "sub_800E9954",
+              "evidence": [
+                "direct_JAL_destination_candidate"
+              ]
+            },
+            "end_exclusive": "0x800e99c4",
+            "existing_end_evidence": null,
+            "parent_reload_offset": 92,
+            "final_child_store_offset": 100,
+            "terminal_return_offset": 104,
+            "terminal_nop_delay_offset": 108,
+            "caller_evidence": [
+              {
+                "source_caller": "EGSCameraCreate",
+                "source_address": "0x800cb250",
+                "candidate_address": "0x800cb820",
+                "complete_size": 468,
+                "source_sha256": "3d032a0522ab60d2dc09c839fef50dae998135da40c285569ad2c4df465b209d",
+                "target_sha256": "b955ca1e1a09281a050d02c745bedbe9c1f631367fe5c02e2c97caaae5c8cacc",
+                "source_JAL_site": "0x800cb384",
+                "regional_JAL_site": "0x800cb954",
+                "candidate_count": 1,
+                "reference_pairs": [
+                  {
+                    "instruction_offset": 28,
+                    "kind": "gp",
+                    "source_address": "0x8011644c",
+                    "target_address": "0x80116bc8"
+                  },
+                  {
+                    "instruction_offset": 84,
+                    "kind": "gp",
+                    "source_address": "0x8011644c",
+                    "target_address": "0x80116bc8"
+                  },
+                  {
+                    "instruction_offset": 120,
+                    "kind": "absolute",
+                    "source_address": "0x8012d698",
+                    "target_address": "0x8012dd98"
+                  },
+                  {
+                    "instruction_offset": 128,
+                    "kind": "jump",
+                    "source_address": "0x800db558",
+                    "target_address": "0x800dbc68"
+                  },
+                  {
+                    "instruction_offset": 232,
+                    "kind": "absolute",
+                    "source_address": "0x80130ee0",
+                    "target_address": "0x801315c0"
+                  },
+                  {
+                    "instruction_offset": 308,
+                    "kind": "jump",
+                    "source_address": "0x800e90d4",
+                    "target_address": "0x800e9954"
+                  },
+                  {
+                    "instruction_offset": 328,
+                    "kind": "jump",
+                    "source_address": "0x800dc780",
+                    "target_address": "0x800dce90"
+                  },
+                  {
+                    "instruction_offset": 400,
+                    "kind": "jump",
+                    "source_address": "0x800dc8ac",
+                    "target_address": "0x800dcfbc"
+                  }
+                ],
+                "regional_entry_evidence": [
+                  "direct_JAL_destination_candidate"
+                ],
+                "scope": "Complete unique normalized caller window plus corresponding direct JAL; no original source-path or whole-game reachability claim."
+              }
+            ],
+            "excluded_caller_evidence": [
+              {
+                "source_address": "0x800c973c",
+                "source_JAL_site": "0x800c9b7c",
+                "complete_size": 3804,
+                "complete_normalized_candidates": 0,
+                "status": "Uncredited: complete caller counterpart not independently unique."
+              }
+            ],
+            "reference_pairs": [
+              {
+                "instruction_offset": 8,
+                "kind": "absolute",
+                "source_address": "0x80130110",
+                "target_address": "0x80130810"
+              }
+            ]
+          },
+          "global_binding": {
+            "name": "GsIDMATRIX",
+            "source_address": "0x80130110",
+            "address": "0x80130810",
+            "size": 32,
+            "evidence": "Independently decoded complete LUI/ADDIU matrix base and complete32B access pattern; no uniform displacement inference.",
+            "supplied_image_view": {
+              "size": 32,
+              "source_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+              "regional_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+              "equal": true,
+              "scope": "Supplied executable image bytes only; not a read-only constant, runtime initialization, original declaration or allocation-size claim."
+            }
+          },
+          "decoded_behavior": {
+            "arguments": "Two full32-bit words; parent0/1 skip final link only.",
+            "effects": "Copy32B to output+4 in3/3/2 stages, write parent at+72 and zero flags at+0; for parent>=2 reload output+72 then store output at parent+76.",
+            "return_contract": "Native void API authored; guest compatibility result not original V0 evidence.",
+            "direct_calls": [],
+            "stack_frame": false,
+            "minimum_coordinate_view": 80,
+            "minimum_matrix_view": 32
+          },
+          "behavior_model": {
+            "cases": 512,
+            "low_address_cases": 256,
+            "high_address_cases": 256,
+            "sentinel_parent_cases": 152,
+            "source_overlap_cases": 404,
+            "scope": "Complete regional original versus existing authored effect/access-order model, not regional native runtime or additional unique reconstruction work.",
+            "coverage": "Parent0/1 and valid low/high32-bit words; output in heap/global or -32..+32 around matrix; parent/output/table aliases.",
+            "copy_order": "Three/three/two-word source snapshots, not full32B snapshot/memmove.",
+            "guards": "Entire8KiB heap and16KiB global arena plus exact ordered access log; preserved registers/GP/SP unchanged.",
+            "return_contract": "Native void and existing guest compatibility result preserved; original scratch V0 not compared."
+          },
+          "compiled_C": {
+            "compiler": "gcc-2.7.2-psx",
+            "assembler_flags": [
+              "-G8",
+              "--dont-force-G0"
+            ],
+            "compiler_extra_flags": [],
+            "compiled_size": 112,
+            "compiled_sha256": "113341dba81c68138f97cc1de0d78cd2df11809ca9c9626ce7cbf510029df64e",
+            "source_path": "src/recovered/sdk_frame.c",
+            "source_digest": "e760eb2ae2e5a75ffeaee8d2137b9ce5ebe776fa1c8f06a53997788489a041cf",
+            "scope": "Fresh cache-disabled affected-only actual C build before regional metadata integration. Final production/probe linkers are identical; final combined report digest remains US integrator owned."
+          },
+          "original_name_and_ownership": "US-certified function/global names transfer by complete regional counterpart identity. No regional MAP, original declaration/type/allocation/physical source-path or unknown callers are inferred.",
+          "unique_reconstructed_bytes_added": 0
         }
       ],
       "review": {
         "executable_sha256": "059c6cbfabe686555b4bb45c61c3116b42eadbf1ac9c94b10ae4416891c38a95",
         "prior_claims_freshly_verified": 143,
-        "new_complete_linked_C_exact": 27,
-        "new_regional_verified_bytes": 1680,
+        "new_complete_linked_C_exact": 28,
+        "new_regional_verified_bytes": 1792,
         "excluded_routines": 35,
         "unique_reconstructed_bytes_added": 0
       },
@@ -9740,8 +10256,8 @@
     {
       "version": "SCES_019.12_MAIN",
       "whole_executable_identity_alias": false,
-      "source_routine_count": 205,
-      "bound_shared_C_routines": 170,
+      "source_routine_count": 206,
+      "bound_shared_C_routines": 171,
       "remaining_shared_routines": 35,
       "functions": [
         {
@@ -12481,13 +12997,185 @@
           },
           "original_name_and_ownership": "US-certified function/global names transfer by complete regional counterpart identity. No regional MAP, original declaration/type/allocation/source-path or genuine caller claim.",
           "unique_reconstructed_bytes_added": 0
+        },
+        {
+          "name": "GsInitCoordinate2",
+          "baseline_address": "0x800e90d4",
+          "candidate_address": "0x800e99c4",
+          "status": "bound_shared_C_independent_build_required",
+          "review_status": "full_input_and_complete_linked_C_exact",
+          "selection": "unique_complete_112B_normalized_entry_with_complete_caller_and_direct_JAL",
+          "unresolved_dependencies": [],
+          "published_us_commit": "f73e24ba3d7d40a185c73f9f52c70c3079045483",
+          "size": 112,
+          "target_sha256": "c200ac6b2dff5c373f79d9da62278eaa059a95fa11aea258dd244118504af67d",
+          "executable_sha256": "9328d77fb8deb83e0c9995fa27932f1928d460dd64c91df11e351545018c9957",
+          "text_sha256": "c1aa4bd54c1280d27bbf68a66de6fcfc6a53b360200799e51473ea80e5f9fd6d",
+          "startup_gp": "0x80116550",
+          "startup_sha256": "2adfae9db3049a99649317515620a58dfb2f0546ec3b4322cbb9eae633be8061",
+          "entry_identity": {
+            "selection": "unique_complete_112B_normalized_entry_with_complete_caller_and_direct_JAL",
+            "source_address": "0x800e90d4",
+            "candidate_address": "0x800e99c4",
+            "source_sha256": "23a51dfd71c4ae4c3d9dee0448e8eca8285df1f4a4b4c71c399ac2dacaafc854",
+            "target_sha256": "c200ac6b2dff5c373f79d9da62278eaa059a95fa11aea258dd244118504af67d",
+            "size": 112,
+            "candidate_count": 1,
+            "existing_entry_evidence": {
+              "address": "0x800E99C4",
+              "name": "sub_800E99C4",
+              "evidence": [
+                "direct_JAL_destination_candidate"
+              ]
+            },
+            "end_exclusive": "0x800e9a34",
+            "existing_end_evidence": null,
+            "parent_reload_offset": 92,
+            "final_child_store_offset": 100,
+            "terminal_return_offset": 104,
+            "terminal_nop_delay_offset": 108,
+            "caller_evidence": [
+              {
+                "source_caller": "EGSCameraCreate",
+                "source_address": "0x800cb250",
+                "candidate_address": "0x800cb890",
+                "complete_size": 468,
+                "source_sha256": "3d032a0522ab60d2dc09c839fef50dae998135da40c285569ad2c4df465b209d",
+                "target_sha256": "c8ef38e1103275eca2134a5cb889773ed7db35916a2b3f94c374a0c444413c63",
+                "source_JAL_site": "0x800cb384",
+                "regional_JAL_site": "0x800cb9c4",
+                "candidate_count": 1,
+                "reference_pairs": [
+                  {
+                    "instruction_offset": 28,
+                    "kind": "gp",
+                    "source_address": "0x8011644c",
+                    "target_address": "0x80116c2c"
+                  },
+                  {
+                    "instruction_offset": 84,
+                    "kind": "gp",
+                    "source_address": "0x8011644c",
+                    "target_address": "0x80116c2c"
+                  },
+                  {
+                    "instruction_offset": 120,
+                    "kind": "absolute",
+                    "source_address": "0x8012d698",
+                    "target_address": "0x8012de80"
+                  },
+                  {
+                    "instruction_offset": 128,
+                    "kind": "jump",
+                    "source_address": "0x800db558",
+                    "target_address": "0x800dbcd8"
+                  },
+                  {
+                    "instruction_offset": 232,
+                    "kind": "absolute",
+                    "source_address": "0x80130ee0",
+                    "target_address": "0x801316a8"
+                  },
+                  {
+                    "instruction_offset": 308,
+                    "kind": "jump",
+                    "source_address": "0x800e90d4",
+                    "target_address": "0x800e99c4"
+                  },
+                  {
+                    "instruction_offset": 328,
+                    "kind": "jump",
+                    "source_address": "0x800dc780",
+                    "target_address": "0x800dcf00"
+                  },
+                  {
+                    "instruction_offset": 400,
+                    "kind": "jump",
+                    "source_address": "0x800dc8ac",
+                    "target_address": "0x800dd02c"
+                  }
+                ],
+                "regional_entry_evidence": [
+                  "direct_JAL_destination_candidate"
+                ],
+                "scope": "Complete unique normalized caller window plus corresponding direct JAL; no original source-path or whole-game reachability claim."
+              }
+            ],
+            "excluded_caller_evidence": [
+              {
+                "source_address": "0x800c973c",
+                "source_JAL_site": "0x800c9b7c",
+                "complete_size": 3804,
+                "complete_normalized_candidates": 0,
+                "status": "Uncredited: complete caller counterpart not independently unique."
+              }
+            ],
+            "reference_pairs": [
+              {
+                "instruction_offset": 8,
+                "kind": "absolute",
+                "source_address": "0x80130110",
+                "target_address": "0x801308f8"
+              }
+            ]
+          },
+          "global_binding": {
+            "name": "GsIDMATRIX",
+            "source_address": "0x80130110",
+            "address": "0x801308f8",
+            "size": 32,
+            "evidence": "Independently decoded complete LUI/ADDIU matrix base and complete32B access pattern; no uniform displacement inference.",
+            "supplied_image_view": {
+              "size": 32,
+              "source_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+              "regional_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+              "equal": true,
+              "scope": "Supplied executable image bytes only; not a read-only constant, runtime initialization, original declaration or allocation-size claim."
+            }
+          },
+          "decoded_behavior": {
+            "arguments": "Two full32-bit words; parent0/1 skip final link only.",
+            "effects": "Copy32B to output+4 in3/3/2 stages, write parent at+72 and zero flags at+0; for parent>=2 reload output+72 then store output at parent+76.",
+            "return_contract": "Native void API authored; guest compatibility result not original V0 evidence.",
+            "direct_calls": [],
+            "stack_frame": false,
+            "minimum_coordinate_view": 80,
+            "minimum_matrix_view": 32
+          },
+          "behavior_model": {
+            "cases": 512,
+            "low_address_cases": 256,
+            "high_address_cases": 256,
+            "sentinel_parent_cases": 152,
+            "source_overlap_cases": 404,
+            "scope": "Complete regional original versus existing authored effect/access-order model, not regional native runtime or additional unique reconstruction work.",
+            "coverage": "Parent0/1 and valid low/high32-bit words; output in heap/global or -32..+32 around matrix; parent/output/table aliases.",
+            "copy_order": "Three/three/two-word source snapshots, not full32B snapshot/memmove.",
+            "guards": "Entire8KiB heap and16KiB global arena plus exact ordered access log; preserved registers/GP/SP unchanged.",
+            "return_contract": "Native void and existing guest compatibility result preserved; original scratch V0 not compared."
+          },
+          "compiled_C": {
+            "compiler": "gcc-2.7.2-psx",
+            "assembler_flags": [
+              "-G8",
+              "--dont-force-G0"
+            ],
+            "compiler_extra_flags": [],
+            "compiled_size": 112,
+            "compiled_sha256": "c200ac6b2dff5c373f79d9da62278eaa059a95fa11aea258dd244118504af67d",
+            "source_path": "src/recovered/sdk_frame.c",
+            "source_digest": "e760eb2ae2e5a75ffeaee8d2137b9ce5ebe776fa1c8f06a53997788489a041cf",
+            "scope": "Fresh cache-disabled affected-only actual C build before regional metadata integration. Final production/probe linkers are identical; final combined report digest remains US integrator owned."
+          },
+          "original_name_and_ownership": "US-certified function/global names transfer by complete regional counterpart identity. No regional MAP, original declaration/type/allocation/physical source-path or unknown callers are inferred.",
+          "unique_reconstructed_bytes_added": 0
         }
       ],
       "review": {
         "executable_sha256": "9328d77fb8deb83e0c9995fa27932f1928d460dd64c91df11e351545018c9957",
         "prior_claims_freshly_verified": 143,
-        "new_complete_linked_C_exact": 27,
-        "new_regional_verified_bytes": 1680,
+        "new_complete_linked_C_exact": 28,
+        "new_regional_verified_bytes": 1792,
         "excluded_routines": 35,
         "unique_reconstructed_bytes_added": 0
       },
@@ -12537,8 +13225,8 @@
     {
       "version": "SCES_019.13_MAIN",
       "whole_executable_identity_alias": false,
-      "source_routine_count": 205,
-      "bound_shared_C_routines": 169,
+      "source_routine_count": 206,
+      "bound_shared_C_routines": 170,
       "remaining_shared_routines": 36,
       "functions": [
         {
@@ -15252,13 +15940,185 @@
           },
           "original_name_and_ownership": "US-certified function/global names transfer by complete regional counterpart identity. No regional MAP, original declaration/type/allocation/source-path or genuine caller claim.",
           "unique_reconstructed_bytes_added": 0
+        },
+        {
+          "name": "GsInitCoordinate2",
+          "baseline_address": "0x800e90d4",
+          "candidate_address": "0x800e9da4",
+          "status": "bound_shared_C_independent_build_required",
+          "review_status": "full_input_and_complete_linked_C_exact",
+          "selection": "unique_complete_112B_normalized_entry_with_complete_caller_and_direct_JAL",
+          "unresolved_dependencies": [],
+          "published_us_commit": "f73e24ba3d7d40a185c73f9f52c70c3079045483",
+          "size": 112,
+          "target_sha256": "ed2da701d466b4b07806c2a6cc4920092eaeaee28c76531fb6feefe6dd7d0cc8",
+          "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+          "text_sha256": "3a38af34fb234a1b46f3e7790ad8b4521bca28616147c554b5e4d1d800cf261b",
+          "startup_gp": "0x80116944",
+          "startup_sha256": "2c5ea8e0e4eb123a194ec297ce4cfbe99b961deba6a1d557e7f77b16dc3c7ba0",
+          "entry_identity": {
+            "selection": "unique_complete_112B_normalized_entry_with_complete_caller_and_direct_JAL",
+            "source_address": "0x800e90d4",
+            "candidate_address": "0x800e9da4",
+            "source_sha256": "23a51dfd71c4ae4c3d9dee0448e8eca8285df1f4a4b4c71c399ac2dacaafc854",
+            "target_sha256": "ed2da701d466b4b07806c2a6cc4920092eaeaee28c76531fb6feefe6dd7d0cc8",
+            "size": 112,
+            "candidate_count": 1,
+            "existing_entry_evidence": {
+              "address": "0x800E9DA4",
+              "name": "sub_800E9DA4",
+              "evidence": [
+                "direct_JAL_destination_candidate"
+              ]
+            },
+            "end_exclusive": "0x800e9e14",
+            "existing_end_evidence": null,
+            "parent_reload_offset": 92,
+            "final_child_store_offset": 100,
+            "terminal_return_offset": 104,
+            "terminal_nop_delay_offset": 108,
+            "caller_evidence": [
+              {
+                "source_caller": "EGSCameraCreate",
+                "source_address": "0x800cb250",
+                "candidate_address": "0x800cb960",
+                "complete_size": 468,
+                "source_sha256": "3d032a0522ab60d2dc09c839fef50dae998135da40c285569ad2c4df465b209d",
+                "target_sha256": "2605ca6956f39adcc0a0b2ed67fea8a4a9ac65901ae7fb73cfb1f3e25d914afd",
+                "source_JAL_site": "0x800cb384",
+                "regional_JAL_site": "0x800cba94",
+                "candidate_count": 1,
+                "reference_pairs": [
+                  {
+                    "instruction_offset": 28,
+                    "kind": "gp",
+                    "source_address": "0x8011644c",
+                    "target_address": "0x80117008"
+                  },
+                  {
+                    "instruction_offset": 84,
+                    "kind": "gp",
+                    "source_address": "0x8011644c",
+                    "target_address": "0x80117008"
+                  },
+                  {
+                    "instruction_offset": 120,
+                    "kind": "absolute",
+                    "source_address": "0x8012d698",
+                    "target_address": "0x8012e360"
+                  },
+                  {
+                    "instruction_offset": 128,
+                    "kind": "jump",
+                    "source_address": "0x800db558",
+                    "target_address": "0x800dc078"
+                  },
+                  {
+                    "instruction_offset": 232,
+                    "kind": "absolute",
+                    "source_address": "0x80130ee0",
+                    "target_address": "0x80131b88"
+                  },
+                  {
+                    "instruction_offset": 308,
+                    "kind": "jump",
+                    "source_address": "0x800e90d4",
+                    "target_address": "0x800e9da4"
+                  },
+                  {
+                    "instruction_offset": 328,
+                    "kind": "jump",
+                    "source_address": "0x800dc780",
+                    "target_address": "0x800dd2a0"
+                  },
+                  {
+                    "instruction_offset": 400,
+                    "kind": "jump",
+                    "source_address": "0x800dc8ac",
+                    "target_address": "0x800dd3cc"
+                  }
+                ],
+                "regional_entry_evidence": [
+                  "direct_JAL_destination_candidate"
+                ],
+                "scope": "Complete unique normalized caller window plus corresponding direct JAL; no original source-path or whole-game reachability claim."
+              }
+            ],
+            "excluded_caller_evidence": [
+              {
+                "source_address": "0x800c973c",
+                "source_JAL_site": "0x800c9b7c",
+                "complete_size": 3804,
+                "complete_normalized_candidates": 0,
+                "status": "Uncredited: complete caller counterpart not independently unique."
+              }
+            ],
+            "reference_pairs": [
+              {
+                "instruction_offset": 8,
+                "kind": "absolute",
+                "source_address": "0x80130110",
+                "target_address": "0x80130dd8"
+              }
+            ]
+          },
+          "global_binding": {
+            "name": "GsIDMATRIX",
+            "source_address": "0x80130110",
+            "address": "0x80130dd8",
+            "size": 32,
+            "evidence": "Independently decoded complete LUI/ADDIU matrix base and complete32B access pattern; no uniform displacement inference.",
+            "supplied_image_view": {
+              "size": 32,
+              "source_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+              "regional_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+              "equal": true,
+              "scope": "Supplied executable image bytes only; not a read-only constant, runtime initialization, original declaration or allocation-size claim."
+            }
+          },
+          "decoded_behavior": {
+            "arguments": "Two full32-bit words; parent0/1 skip final link only.",
+            "effects": "Copy32B to output+4 in3/3/2 stages, write parent at+72 and zero flags at+0; for parent>=2 reload output+72 then store output at parent+76.",
+            "return_contract": "Native void API authored; guest compatibility result not original V0 evidence.",
+            "direct_calls": [],
+            "stack_frame": false,
+            "minimum_coordinate_view": 80,
+            "minimum_matrix_view": 32
+          },
+          "behavior_model": {
+            "cases": 512,
+            "low_address_cases": 256,
+            "high_address_cases": 256,
+            "sentinel_parent_cases": 152,
+            "source_overlap_cases": 404,
+            "scope": "Complete regional original versus existing authored effect/access-order model, not regional native runtime or additional unique reconstruction work.",
+            "coverage": "Parent0/1 and valid low/high32-bit words; output in heap/global or -32..+32 around matrix; parent/output/table aliases.",
+            "copy_order": "Three/three/two-word source snapshots, not full32B snapshot/memmove.",
+            "guards": "Entire8KiB heap and16KiB global arena plus exact ordered access log; preserved registers/GP/SP unchanged.",
+            "return_contract": "Native void and existing guest compatibility result preserved; original scratch V0 not compared."
+          },
+          "compiled_C": {
+            "compiler": "gcc-2.7.2-psx",
+            "assembler_flags": [
+              "-G8",
+              "--dont-force-G0"
+            ],
+            "compiler_extra_flags": [],
+            "compiled_size": 112,
+            "compiled_sha256": "ed2da701d466b4b07806c2a6cc4920092eaeaee28c76531fb6feefe6dd7d0cc8",
+            "source_path": "src/recovered/sdk_frame.c",
+            "source_digest": "e760eb2ae2e5a75ffeaee8d2137b9ce5ebe776fa1c8f06a53997788489a041cf",
+            "scope": "Fresh cache-disabled affected-only actual C build before regional metadata integration. Final production/probe linkers are identical; final combined report digest remains US integrator owned."
+          },
+          "original_name_and_ownership": "US-certified function/global names transfer by complete regional counterpart identity. No regional MAP, original declaration/type/allocation/physical source-path or unknown callers are inferred.",
+          "unique_reconstructed_bytes_added": 0
         }
       ],
       "review": {
         "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
         "prior_claims_freshly_verified": 143,
-        "new_complete_linked_C_exact": 26,
-        "new_regional_verified_bytes": 1660,
+        "new_complete_linked_C_exact": 27,
+        "new_regional_verified_bytes": 1772,
         "excluded_routines": 36,
         "unique_reconstructed_bytes_added": 0
       },
@@ -15308,8 +16168,8 @@
     {
       "version": "SCES_019.14_MAIN",
       "whole_executable_identity_alias": false,
-      "source_routine_count": 205,
-      "bound_shared_C_routines": 169,
+      "source_routine_count": 206,
+      "bound_shared_C_routines": 170,
       "remaining_shared_routines": 36,
       "functions": [
         {
@@ -18023,13 +18883,185 @@
           },
           "original_name_and_ownership": "US-certified function/global names transfer by complete regional counterpart identity. No regional MAP, original declaration/type/allocation/source-path or genuine caller claim.",
           "unique_reconstructed_bytes_added": 0
+        },
+        {
+          "name": "GsInitCoordinate2",
+          "baseline_address": "0x800e90d4",
+          "candidate_address": "0x800e9e9c",
+          "status": "bound_shared_C_independent_build_required",
+          "review_status": "full_input_and_complete_linked_C_exact",
+          "selection": "unique_complete_112B_normalized_entry_with_complete_caller_and_direct_JAL",
+          "unresolved_dependencies": [],
+          "published_us_commit": "f73e24ba3d7d40a185c73f9f52c70c3079045483",
+          "size": 112,
+          "target_sha256": "c1d7580383a75854889d05b03a7c128a01e9393e9ef0d2745d033c8524d89898",
+          "executable_sha256": "033855451bee8b18dc00d99e0ec8586be880f00f644b687bcd01dbbc11edd45e",
+          "text_sha256": "32c209ef40ea92e5da5ef375d02c067731e227e2c100558769493c8023c01748",
+          "startup_gp": "0x80116a3c",
+          "startup_sha256": "029a68b6362d265985919b6275da6c871b76b1ae20118eb243efcc95038ab93c",
+          "entry_identity": {
+            "selection": "unique_complete_112B_normalized_entry_with_complete_caller_and_direct_JAL",
+            "source_address": "0x800e90d4",
+            "candidate_address": "0x800e9e9c",
+            "source_sha256": "23a51dfd71c4ae4c3d9dee0448e8eca8285df1f4a4b4c71c399ac2dacaafc854",
+            "target_sha256": "c1d7580383a75854889d05b03a7c128a01e9393e9ef0d2745d033c8524d89898",
+            "size": 112,
+            "candidate_count": 1,
+            "existing_entry_evidence": {
+              "address": "0x800E9E9C",
+              "name": "sub_800E9E9C",
+              "evidence": [
+                "direct_JAL_destination_candidate"
+              ]
+            },
+            "end_exclusive": "0x800e9f0c",
+            "existing_end_evidence": null,
+            "parent_reload_offset": 92,
+            "final_child_store_offset": 100,
+            "terminal_return_offset": 104,
+            "terminal_nop_delay_offset": 108,
+            "caller_evidence": [
+              {
+                "source_caller": "EGSCameraCreate",
+                "source_address": "0x800cb250",
+                "candidate_address": "0x800cba58",
+                "complete_size": 468,
+                "source_sha256": "3d032a0522ab60d2dc09c839fef50dae998135da40c285569ad2c4df465b209d",
+                "target_sha256": "f3435e6c08d80086ec554f3e88034f1860f83d35d4871e7daff5c0faf1e1510f",
+                "source_JAL_site": "0x800cb384",
+                "regional_JAL_site": "0x800cbb8c",
+                "candidate_count": 1,
+                "reference_pairs": [
+                  {
+                    "instruction_offset": 28,
+                    "kind": "gp",
+                    "source_address": "0x8011644c",
+                    "target_address": "0x80117114"
+                  },
+                  {
+                    "instruction_offset": 84,
+                    "kind": "gp",
+                    "source_address": "0x8011644c",
+                    "target_address": "0x80117114"
+                  },
+                  {
+                    "instruction_offset": 120,
+                    "kind": "absolute",
+                    "source_address": "0x8012d698",
+                    "target_address": "0x8012e3b8"
+                  },
+                  {
+                    "instruction_offset": 128,
+                    "kind": "jump",
+                    "source_address": "0x800db558",
+                    "target_address": "0x800dc170"
+                  },
+                  {
+                    "instruction_offset": 232,
+                    "kind": "absolute",
+                    "source_address": "0x80130ee0",
+                    "target_address": "0x80131be0"
+                  },
+                  {
+                    "instruction_offset": 308,
+                    "kind": "jump",
+                    "source_address": "0x800e90d4",
+                    "target_address": "0x800e9e9c"
+                  },
+                  {
+                    "instruction_offset": 328,
+                    "kind": "jump",
+                    "source_address": "0x800dc780",
+                    "target_address": "0x800dd398"
+                  },
+                  {
+                    "instruction_offset": 400,
+                    "kind": "jump",
+                    "source_address": "0x800dc8ac",
+                    "target_address": "0x800dd4c4"
+                  }
+                ],
+                "regional_entry_evidence": [
+                  "direct_JAL_destination_candidate"
+                ],
+                "scope": "Complete unique normalized caller window plus corresponding direct JAL; no original source-path or whole-game reachability claim."
+              }
+            ],
+            "excluded_caller_evidence": [
+              {
+                "source_address": "0x800c973c",
+                "source_JAL_site": "0x800c9b7c",
+                "complete_size": 3804,
+                "complete_normalized_candidates": 0,
+                "status": "Uncredited: complete caller counterpart not independently unique."
+              }
+            ],
+            "reference_pairs": [
+              {
+                "instruction_offset": 8,
+                "kind": "absolute",
+                "source_address": "0x80130110",
+                "target_address": "0x80130e30"
+              }
+            ]
+          },
+          "global_binding": {
+            "name": "GsIDMATRIX",
+            "source_address": "0x80130110",
+            "address": "0x80130e30",
+            "size": 32,
+            "evidence": "Independently decoded complete LUI/ADDIU matrix base and complete32B access pattern; no uniform displacement inference.",
+            "supplied_image_view": {
+              "size": 32,
+              "source_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+              "regional_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+              "equal": true,
+              "scope": "Supplied executable image bytes only; not a read-only constant, runtime initialization, original declaration or allocation-size claim."
+            }
+          },
+          "decoded_behavior": {
+            "arguments": "Two full32-bit words; parent0/1 skip final link only.",
+            "effects": "Copy32B to output+4 in3/3/2 stages, write parent at+72 and zero flags at+0; for parent>=2 reload output+72 then store output at parent+76.",
+            "return_contract": "Native void API authored; guest compatibility result not original V0 evidence.",
+            "direct_calls": [],
+            "stack_frame": false,
+            "minimum_coordinate_view": 80,
+            "minimum_matrix_view": 32
+          },
+          "behavior_model": {
+            "cases": 512,
+            "low_address_cases": 256,
+            "high_address_cases": 256,
+            "sentinel_parent_cases": 152,
+            "source_overlap_cases": 404,
+            "scope": "Complete regional original versus existing authored effect/access-order model, not regional native runtime or additional unique reconstruction work.",
+            "coverage": "Parent0/1 and valid low/high32-bit words; output in heap/global or -32..+32 around matrix; parent/output/table aliases.",
+            "copy_order": "Three/three/two-word source snapshots, not full32B snapshot/memmove.",
+            "guards": "Entire8KiB heap and16KiB global arena plus exact ordered access log; preserved registers/GP/SP unchanged.",
+            "return_contract": "Native void and existing guest compatibility result preserved; original scratch V0 not compared."
+          },
+          "compiled_C": {
+            "compiler": "gcc-2.7.2-psx",
+            "assembler_flags": [
+              "-G8",
+              "--dont-force-G0"
+            ],
+            "compiler_extra_flags": [],
+            "compiled_size": 112,
+            "compiled_sha256": "c1d7580383a75854889d05b03a7c128a01e9393e9ef0d2745d033c8524d89898",
+            "source_path": "src/recovered/sdk_frame.c",
+            "source_digest": "e760eb2ae2e5a75ffeaee8d2137b9ce5ebe776fa1c8f06a53997788489a041cf",
+            "scope": "Fresh cache-disabled affected-only actual C build before regional metadata integration. Final production/probe linkers are identical; final combined report digest remains US integrator owned."
+          },
+          "original_name_and_ownership": "US-certified function/global names transfer by complete regional counterpart identity. No regional MAP, original declaration/type/allocation/physical source-path or unknown callers are inferred.",
+          "unique_reconstructed_bytes_added": 0
         }
       ],
       "review": {
         "executable_sha256": "033855451bee8b18dc00d99e0ec8586be880f00f644b687bcd01dbbc11edd45e",
         "prior_claims_freshly_verified": 143,
-        "new_complete_linked_C_exact": 26,
-        "new_regional_verified_bytes": 1660,
+        "new_complete_linked_C_exact": 27,
+        "new_regional_verified_bytes": 1772,
         "excluded_routines": 36,
         "unique_reconstructed_bytes_added": 0
       },
@@ -18077,8 +19109,8 @@
       }
     }
   ],
-  "reviewed_us_commit": "1c2717db91edbd2b3147a9c2bba78e3719999f93",
-  "review_scope": "Initial 203-routine census independently reviewed at initial_reviewed_us_commit, including fresh complete proofs for all prior 143 claims per distinct region. Subsequent published US deltas are independently reviewed only for their affected routines, as recorded in incremental_reviews; unaffected proofs and exclusions are retained, not claimed freshly rechecked. Published R40 adds only EGSDisplayRegisterSnifferAnim. Independently unique complete260B neighborhood identity, decoded regional startup-GP/global binding, complete linked C and regional original/effect-model checks establish the second tiny entry. No new neighbor, genuine caller, regional MAP, original type/allocation/source-path or unique reconstructed C credit.",
+  "reviewed_us_commit": "f73e24ba3d7d40a185c73f9f52c70c3079045483",
+  "review_scope": "Initial 203-routine census independently reviewed at initial_reviewed_us_commit, including fresh complete proofs for all prior 143 claims per distinct region. Subsequent published US deltas are independently reviewed only for their affected routines, as recorded in incremental_reviews; unaffected proofs and exclusions are retained, not claimed freshly rechecked. Published R41 adds only GsInitCoordinate2. Each complete112B regional entry and full caller/JAL counterpart is independently unique; decoded startup GP and absolute matrix base, complete linked C and regional original/effect-model/access-order cases establish the regional proof. No original declaration, allocation, physical source path, inferred return ABI or new unique reconstructed C credit.",
   "unique_reconstructed_bytes_added": 0,
   "initial_reviewed_us_commit": "f6cc2a3d19ef08bac3bfa7cbd88e89bc354cf3ef",
   "incremental_reviews": [
@@ -18106,6 +19138,19 @@
       "unique_reconstructed_bytes_added": 0,
       "unaffected_claims": "Retained from the prior independently verified regional batches.",
       "exclusions": "No new infrared/AnimateHMD C, genuine caller/reachability, regional MAP or original declaration/type/allocation/source-path claim."
+    },
+    {
+      "published_us_commit": "f73e24ba3d7d40a185c73f9f52c70c3079045483",
+      "affected_functions": [
+        "GsInitCoordinate2"
+      ],
+      "source_routine_count": 206,
+      "regional_exact_proofs_added": 6,
+      "regional_verification_bytes_added": 672,
+      "regional_original_effect_model_cases": 3072,
+      "unique_reconstructed_bytes_added": 0,
+      "unaffected_claims": "Retained from prior independently verified regional batches.",
+      "exclusions": "Minimum32B matrix and80B coordinate views are not original types, allocation extents or physical source attribution. Native void and preserved guest compatibility result are not an original V0 return contract."
     }
   ]
 }
