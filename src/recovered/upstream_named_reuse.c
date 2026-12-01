@@ -646,3 +646,15 @@ sint32 MovementGobjUpdateMovement(sint32 a1, uint32 a2, uint32 a3)
     }
     return 1;
 }
+
+sint32 MovementBasicInfoUpdateCurrent(uint32 a1)
+{
+    FUNCTION_MARKER(0x80048420u, "SCUS_942.40");
+    typedef struct { uint32 words[4]; } FourWords;
+    FourWords *record = SF_DRAFT_PTR(FourWords, a1);
+    record[0] = record[4];
+    record[1] = record[5];
+    record[2] = record[6];
+    record[3] = record[7];
+    return 1;
+}

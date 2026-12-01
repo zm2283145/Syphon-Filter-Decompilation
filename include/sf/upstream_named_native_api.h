@@ -45,4 +45,5 @@ SF_API void SaveObjectivesNTimersClear(void);
 SF_API int32_t EGSDisplayBuildPoly4G(uint32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a9, int32_t a10, int32_t a11, int32_t a12, int32_t a13);
 SF_API int32_t EGSGeometry_GetFuzzyDistancePoint2Point(uint32_t a1, uint32_t a2, uint32_t a3);
 SF_API int32_t MovementGobjUpdateMovement(int32_t a1, uint32_t a2, uint32_t a3);
+SF_API int32_t MovementBasicInfoUpdateCurrent(uint32_t a1);
 #endif

@@ -1678,3 +1678,51 @@ snapshot grows to280B. The older event-list candidate and peer-only HOG,
 streaming and linked-MIDI routines receive no additional SF1 credit. Original
 locals/types, allocation extents and physical source folders remain unknown.
 See [batch evidence](../config/reconstruction_batch34.json).
+
+## Upstream reuse batch 35: current-state vector copies
+
+The existing `MovementBasicInfoUpdateCurrent` adds136 exact bytes at
+retail0x80048420 /prototype0x80048F5C, bringing the US configuration to
+**198 routines /19,716 main-core bytes (2.0208%)**. Its complete body has one
+unique full-byte hit per independently authenticated executable and the same
+SHA256 in both:
+`9430a60cbcbe22c72c11e46a5e5682f35402d14545f9d2565ef12d5f05c6d58d`.
+
+Four16B groups at offsets64/80/96/112 replace the groups at0/16/32/48;
+each fourth word is copied, whether payload or padding in an unknown original
+type. The source interval[64,128) and destination
+interval[0,64) are disjoint within a valid minimum128B record. The authored
+four-word aggregate view is therefore not a partially overlapping assignment
+or an original structure/local/allocation claim. All other bytes remain
+unchanged and full `v0` is one. No null guards, globals, new storage, runtime
+owner, assembly, constraints or toolchain changes are introduced.
+
+The native body and retained batch32 owner are canonical after name
+normalization. Natural PSX-default C matches both complete actual bodies.
+Two reviewed callers per image select the guarded root+12 child or child+128;
+these address flows do not establish a full object layout or reconstructed
+caller C. Both wrappers overwrite the return word, so the callee's independent
+machine-word result is retained without claiming an original C declaration.
+
+All905 focused source/behavior checks pass per host on Windows and Linux.
+New fixtures cover4-byte-but-not16-byte-aligned records, all16 copied words,
+signed-bit extremes/arbitrary bit patterns, unchanged source/neighbors, native
+high windows and optional-result/arity handling. The160-step original-code cap
+is unchanged. This batch adds9,792 original comparisons once, for2,652,042
+cumulative; host reruns, guards and compiler trials add no duplicate credit.
+All eight genuine actual reports and fresh cache-disabled ROM-free rebuilds
+pass, with287 measured US build groups. All81 final accounting/version/source
+checks pass per host on Windows and Linux; the complete-index source-only gate
+is also required before publication.
+
+The upstream subset is45 implementations /2,560B;1,285 non-abort work items
+remain, including25 raw-equal,120 nonmatching and19 context-blocked entries in
+the bounded audit. Regional counts, the denominator,1,972 provisional spans,
+14 unidentified boundaries and169 numeric aliases are unchanged.
+
+The adjacent particle-mask136B trial remains private and uncredited:
+scalar124B and defined-overlap snapshot176B are not matches. Its kind/point
+globals were independently decoded and reuse existing views, but no speculative
+volatile qualifier or undefined partially overlapping aggregate copy is used
+to force a match. Prior coordinate/basic-info/event candidates and peer-only C
+also remain excluded. See [batch evidence](../config/reconstruction_batch35.json).

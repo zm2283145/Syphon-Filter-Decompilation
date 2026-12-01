@@ -1,5 +1,6 @@
 #include "symbol_addresses.h"
 #include "game_draft.h"
+#include "sf/upstream_reuse_ram.h"
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -768,48 +769,12 @@ sint32 sub_80016184(sint8 a1)
 sint32 sf_MovementBasicInfoUpdateCurrent(uint32 a1)
 {
     FUNCTION_MARKER(0x80048420u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    _DWORD *a1_view = SF_DRAFT_PTR(_DWORD, a1);
-    int v1;
-    int v2;
-    int v3;
-    int v4;
-    int v5;
-    int v6;
-    int v7;
-    int v8;
-    int v9;
-    int v10;
-    int v11;
-    int v12;
-    v1 = a1_view[17];
-    v2 = a1_view[18];
-    v3 = a1_view[19];
-    *a1_view = a1_view[16];
-    a1_view[1] = v1;
-    a1_view[2] = v2;
-    a1_view[3] = v3;
-    v4 = a1_view[21];
-    v5 = a1_view[22];
-    v6 = a1_view[23];
-    a1_view[4] = a1_view[20];
-    a1_view[5] = v4;
-    a1_view[6] = v5;
-    a1_view[7] = v6;
-    v7 = a1_view[25];
-    v8 = a1_view[26];
-    v9 = a1_view[27];
-    a1_view[8] = a1_view[24];
-    a1_view[9] = v7;
-    a1_view[10] = v8;
-    a1_view[11] = v9;
-    v10 = a1_view[29];
-    v11 = a1_view[30];
-    v12 = a1_view[31];
-    a1_view[12] = a1_view[28];
-    a1_view[13] = v10;
-    a1_view[14] = v11;
-    a1_view[15] = v12;
+    typedef struct { uint32 words[4]; } FourWords;
+    FourWords *record = SF_DRAFT_PTR(FourWords, a1);
+    record[0] = record[4];
+    record[1] = record[5];
+    record[2] = record[6];
+    record[3] = record[7];
     return 1;
 }
 

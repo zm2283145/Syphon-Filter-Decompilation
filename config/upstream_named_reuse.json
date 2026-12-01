@@ -1318,6 +1318,33 @@
       "prototype_target_sha256": "e3d7e605a90311bf5b7198d3de5ca499e2e188cba63533d262fa27bc73e175e1",
       "source_ownership": "unknown",
       "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "MovementBasicInfoUpdateCurrent",
+      "upstream_name": "sub_80048420",
+      "upstream_file": "src/game_batch32.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "ea231d73c46f5546de5befb4a01be618f39e8f32a549922b5bf62e0772421fa3",
+      "native_definition_sha256": "d983a98065510de3ec5152e137fc0a466b97595088a8565cc9c93c15182d52f7",
+      "guest_definition_sha256": "44140e59d6a3868fd2511ed8b314bdbb83a3e702cc0f7d6da951959185995ebe",
+      "retail": "0x80048420",
+      "prototype": "0x80048f5c",
+      "size": 136,
+      "argument_count": 1,
+      "returns_value": true,
+      "declared_native_signature": "sint32 MovementBasicInfoUpdateCurrent(uint32 a1)",
+      "declared_guest_signature": "sint32 sf_MovementBasicInfoUpdateCurrent(uint32 a1)",
+      "body_transformations": [
+        "Reuse the pinned SF1 four16B source-to-current copies through canonical ordinary RAM, including each fourth padding word and observed full-v0 one.",
+        "Use an authored four-word aggregate view of one minimum128B record. The complete destination interval[0,64) and source interval[64,128) are provably disjoint, unlike the excluded variable-pointer BasicInfo updater; no partial-overlap assignment or extra local snapshot is introduced.",
+        "No original type/local/allocation/source-folder claim, null guard, assembly, register constraint, copied data, extra storage, new runtime owner or toolchain change."
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "target_sha256": "9430a60cbcbe22c72c11e46a5e5682f35402d14545f9d2565ef12d5f05c6d58d",
+      "prototype_target_sha256": "9430a60cbcbe22c72c11e46a5e5682f35402d14545f9d2565ef12d5f05c6d58d",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
     }
   ],
   "notes": [
@@ -1547,6 +1574,11 @@
       "name": "MovementGobjUpdateMovement",
       "path": "src/xport/game_batch29.c",
       "function": "sf_MovementGobjUpdateMovement"
+    },
+    {
+      "name": "MovementBasicInfoUpdateCurrent",
+      "path": "src/xport/game_batch32.c",
+      "function": "sf_MovementBasicInfoUpdateCurrent"
     }
   ],
   "definition_consolidations": [

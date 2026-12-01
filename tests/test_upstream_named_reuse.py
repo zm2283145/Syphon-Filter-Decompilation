@@ -80,6 +80,10 @@ def setup(name,case,heap,base,rng,addresses):
         for group in[20,24,28,52,56,60]:
             for axis in range(3):write(child+(group+axis)*4,values[(case+group+axis)%len(values)])
         write(obj+12,child if args[1]&255 or args[2]&255 else 0)
+    elif name=='MovementBasicInfoUpdateCurrent':
+        args[0]=obj+[0,4,8,12,16,20,60][case%7]
+        values=[0,1,0x7fffffff,0x80000000,MASK,rng.getrandbits(32)]
+        for index in range(32):write(args[0]+index*4,values[(case+index)%len(values)])
     elif name=='FindMIDIByID':
         scenario,chosen=case%8,case//8%7
         wanted=[0,1,0x7fff,0x8000,0xffff,0x10000,0x80000000,0xffff0001,rng.getrandbits(32)][case//56%9]
@@ -292,6 +296,16 @@ def test_dispatch_guards(request,psx_globals,sandbox,name,prototype):
                 assert fn(int(row['retail'],0),3,args,result_pointer)==1
                 assert ctypes.string_at(base,size)==bytes(expected)
                 if result_pointer is not None:assert result.value==answer
+    elif name=='MovementBasicInfoUpdateCurrent':
+        base,size=sandbox
+        args[0]=base+0x104
+        initial=bytearray((index*37+11)&255 for index in range(size))
+        expected=initial.copy();expected[0x104:0x144]=initial[0x144:0x184]
+        for result_pointer in[None,ctypes.byref(result)]:
+            ctypes.memmove(base,bytes(initial),size);result.value=0xdeadbeef
+            assert fn(int(row['retail'],0),1,args,result_pointer)==1
+            assert ctypes.string_at(base,size)==bytes(expected)
+            if result_pointer is not None:assert result.value==1
     elif name in['FindMIDIByID','FindMIDIDesc']:
         address=0x80130150 if prototype else 0x8012ff98
         record=address+0x100

@@ -1,0 +1,256 @@
+{
+  "status": "Existing SF1 disjoint-copy algorithm verified by actual integrated complete retail/prototype C and dual-host original/native/retained-source/dispatcher comparisons; publication gates separately required.",
+  "implementation_origin": "Own pinned existing SF1 source, not a peer import.",
+  "functions": [
+    {
+      "name": "MovementBasicInfoUpdateCurrent",
+      "upstream_name": "sub_80048420",
+      "upstream_file": "src/game_batch32.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "ea231d73c46f5546de5befb4a01be618f39e8f32a549922b5bf62e0772421fa3",
+      "native_definition_sha256": "d983a98065510de3ec5152e137fc0a466b97595088a8565cc9c93c15182d52f7",
+      "guest_definition_sha256": "44140e59d6a3868fd2511ed8b314bdbb83a3e702cc0f7d6da951959185995ebe",
+      "retail": "0x80048420",
+      "prototype": "0x80048f5c",
+      "size": 136,
+      "argument_count": 1,
+      "returns_value": true,
+      "declared_native_signature": "sint32 MovementBasicInfoUpdateCurrent(uint32 a1)",
+      "declared_guest_signature": "sint32 sf_MovementBasicInfoUpdateCurrent(uint32 a1)",
+      "body_transformations": [
+        "Reuse the pinned SF1 four16B source-to-current copies through canonical ordinary RAM, including each fourth padding word and observed full-v0 one.",
+        "Use an authored four-word aggregate view of one minimum128B record. The complete destination interval[0,64) and source interval[64,128) are provably disjoint, unlike the excluded variable-pointer BasicInfo updater; no partial-overlap assignment or extra local snapshot is introduced.",
+        "No original type/local/allocation/source-folder claim, null guard, assembly, register constraint, copied data, extra storage, new runtime owner or toolchain change."
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "target_sha256": "9430a60cbcbe22c72c11e46a5e5682f35402d14545f9d2565ef12d5f05c6d58d",
+      "prototype_target_sha256": "9430a60cbcbe22c72c11e46a5e5682f35402d14545f9d2565ef12d5f05c6d58d",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    }
+  ],
+  "new_exact_functions": 1,
+  "new_exact_bytes": 136,
+  "configured_exact_functions": 198,
+  "configured_exact_bytes": 19716,
+  "entry_evidence": {
+    "MovementBasicInfoUpdateCurrent": {
+      "retail-1.0": {
+        "address": "0x80048420",
+        "size": 136,
+        "target_sha256": "9430a60cbcbe22c72c11e46a5e5682f35402d14545f9d2565ef12d5f05c6d58d",
+        "full_byte_hits": [
+          "0x80048420"
+        ],
+        "prototype_next_named_entry": "0x80048fe4",
+        "aligned_direct_jal_reference_sites": [
+          "0x8004854c",
+          "0x8004858c",
+          "0x8006dbd4",
+          "0x8006dd04",
+          "0x8006dda0",
+          "0x8006de94",
+          "0x8006e00c"
+        ],
+        "return_offsets": [
+          128
+        ],
+        "gp_word_reads": [],
+        "branches": [],
+        "reference_scan_start": "0x8001457c",
+        "reference_scan_end_exclusive": "0x801028a4"
+      },
+      "prototype-1998-11-11": {
+        "address": "0x80048f5c",
+        "size": 136,
+        "target_sha256": "9430a60cbcbe22c72c11e46a5e5682f35402d14545f9d2565ef12d5f05c6d58d",
+        "full_byte_hits": [
+          "0x80048f5c"
+        ],
+        "prototype_next_named_entry": "0x80048fe4",
+        "aligned_direct_jal_reference_sites": [
+          "0x80049088",
+          "0x800490c8",
+          "0x8006dea4",
+          "0x8006dfd4",
+          "0x8006e070",
+          "0x8006e164",
+          "0x8006e324"
+        ],
+        "return_offsets": [
+          128
+        ],
+        "gp_word_reads": [],
+        "branches": [],
+        "reference_scan_start": "0x80014408",
+        "reference_scan_end_exclusive": "0x800fc8e4"
+      }
+    }
+  },
+  "ordinary_ram_bindings": [],
+  "definition_consolidations": [],
+  "validation": {
+    "focused_windows": {
+      "passed": 905,
+      "seconds": 70.43
+    },
+    "focused_linux": {
+      "passed": 905,
+      "seconds": 124.69
+    },
+    "selected_production_probes": 2,
+    "selected_production_exact": 2,
+    "compiler": "gcc-2.7.2-psx",
+    "assembler_flags": [],
+    "scope": "All45 reused algorithms through hash-authenticated original/native/retained-source/dispatcher in ordinary and retained high-window contexts. Current136 fixtures include4-byte-but-not16-byte-aligned records, all16 words including padding, signed-bit extremes/arbitrary bit patterns, unchanged source/neighbors, optional results and arity guards. Original interpreter limit remains160 steps.",
+    "publication_gates": "All8 genuine actual reports and fresh ROM-free cache-disabled rebuilds plus completed-report/accounting/version/naming/source/index gates and actual personal-main verification are required before publication."
+  },
+  "source_ownership": "Retained batch32 is not an original physical source attribution; original local/type/declaration/allocation claims remain unknown.",
+  "exclusions": "ParticleInitEmitterMask136 remains private/nonmatching: scalar124B and defined-overlap snapshot176B; no speculative volatile/assembly/constraints or direct partially-overlapping aggregate assignment. Prior BasicInfo204, Coordinate112, Event196 and peer-only C remain uncredited.",
+  "remaining_upstream": {
+    "non_abort_source_work_items": 1285,
+    "raw_equal_unpromoted": 25,
+    "compiled_nonmatches": 120,
+    "context_blockers": 19,
+    "scope": "One prior nonmatch consumes one entry from the bounded194 audit, leaving164; not the full upstream queue."
+  },
+  "compiler_probe_summary": [
+    {
+      "name": "MovementBasicInfoUpdateCurrent",
+      "build": "retail-1.0",
+      "exact": true,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "9430a60cbcbe22c72c11e46a5e5682f35402d14545f9d2565ef12d5f05c6d58d",
+      "compiled_sha256": "9430a60cbcbe22c72c11e46a5e5682f35402d14545f9d2565ef12d5f05c6d58d",
+      "evidence": "local/probes/round35-integrated-retail-1.0-MovementBasicInfoUpdateCurrent/results.json"
+    },
+    {
+      "name": "MovementBasicInfoUpdateCurrent",
+      "build": "prototype-1998-11-11",
+      "exact": true,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "9430a60cbcbe22c72c11e46a5e5682f35402d14545f9d2565ef12d5f05c6d58d",
+      "compiled_sha256": "9430a60cbcbe22c72c11e46a5e5682f35402d14545f9d2565ef12d5f05c6d58d",
+      "evidence": "local/probes/round35-integrated-prototype-1998-11-11-MovementBasicInfoUpdateCurrent/results.json"
+    }
+  ],
+  "independently_decoded_accesses": {
+    "retail-1.0": {
+      "minimum_record_bytes": 128,
+      "copy_groups": [
+        {
+          "source": 64,
+          "destination": 0,
+          "bytes": 16
+        },
+        {
+          "source": 80,
+          "destination": 16,
+          "bytes": 16
+        },
+        {
+          "source": 96,
+          "destination": 32,
+          "bytes": 16
+        },
+        {
+          "source": 112,
+          "destination": 48,
+          "bytes": 16
+        }
+      ],
+      "padding": "Fourth word of every16B group copied unchanged.",
+      "alias_safety": "Source[64,128) and destination[0,64) are disjoint within the same valid minimum record.",
+      "return_word": 1,
+      "guards": "none",
+      "calls": 0,
+      "branches": 0,
+      "untouched": "Source64B and all surrounding bytes; no global reads/writes."
+    },
+    "prototype-1998-11-11": {
+      "minimum_record_bytes": 128,
+      "copy_groups": [
+        {
+          "source": 64,
+          "destination": 0,
+          "bytes": 16
+        },
+        {
+          "source": 80,
+          "destination": 16,
+          "bytes": 16
+        },
+        {
+          "source": 96,
+          "destination": 32,
+          "bytes": 16
+        },
+        {
+          "source": 112,
+          "destination": 48,
+          "bytes": 16
+        }
+      ],
+      "padding": "Fourth word of every16B group copied unchanged.",
+      "alias_safety": "Source[64,128) and destination[0,64) are disjoint within the same valid minimum record.",
+      "return_word": 1,
+      "guards": "none",
+      "calls": 0,
+      "branches": 0,
+      "untouched": "Source64B and all surrounding bytes; no global reads/writes."
+    }
+  },
+  "original_caller_context_receipts": {
+    "MovementBasicInfoUpdateCurrent": {
+      "retail-1.0": [
+        {
+          "jal": "0x8004854c",
+          "context_start": "0x8004850c",
+          "context_bytes": 100,
+          "context_sha256": "458d25fc8cf876533a1aea122705320ad15951622baa0c1df06d58908d1678d8",
+          "original_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e"
+        },
+        {
+          "jal": "0x8004858c",
+          "context_start": "0x8004854c",
+          "context_bytes": 100,
+          "context_sha256": "b2412482e520bc23a3854e8b4db52a202f2dfd53d5c50d684c8225eeca823393",
+          "original_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e"
+        }
+      ],
+      "prototype-1998-11-11": [
+        {
+          "jal": "0x80049088",
+          "context_start": "0x80049048",
+          "context_bytes": 100,
+          "context_sha256": "05adf5fdc31c6e1802718bb615374bab77037496b9d827c2549036f6fa357839",
+          "original_executable_sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85"
+        },
+        {
+          "jal": "0x800490c8",
+          "context_start": "0x80049088",
+          "context_bytes": 100,
+          "context_sha256": "821af5e1734c8c22477b8362e4621b6d27217fff3c7ad55c73fc22b6e3cc34bc",
+          "original_executable_sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85"
+        }
+      ]
+    }
+  },
+  "caller_abi_review": [
+    "Two reviewed actual caller windows per image guard a root and its+12 child pointer before calling on that child or child+128. These are address-flow observations, not reconstructed caller C or a full object/allocation declaration.",
+    "Both wrappers replace v0 with one after the call; the callee independently leaves fullv0one. The original C return declaration remains unknown."
+  ],
+  "behavior_notes": [
+    "The listed retained batch32 owner and native body are canonical after name normalization. Source lineage is pinned and types/locals/physical source folder remain unknown.",
+    "The authored four-word aggregate view is safe for these disjoint ranges; no direct variable-pointer overlapping aggregate assignment, extra snapshot, assembly, constraints, data, runtime owner or toolchain change.",
+    "Particle136 stays private/nonmatching124B scalar/176B defined-overlap snapshot. BasicInfo204, Coordinate112, Event196 and peer-only C remain excluded."
+  ],
+  "original_comparisons": {
+    "new": 9792,
+    "cumulative": 2652042,
+    "input_instances": 3,
+    "distinct_executable_hashes": 2,
+    "scope": "Prototype, supplied retail base and explicitly identical supplied US alias. Host reruns, guards, previous functions and compiler exploration are not counted again."
+  }
+}
