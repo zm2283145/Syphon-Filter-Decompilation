@@ -8,8 +8,8 @@
     {
       "version": "SLPS_022.16_MAIN",
       "whole_executable_identity_alias": false,
-      "source_routine_count": 203,
-      "bound_shared_C_routines": 169,
+      "source_routine_count": 204,
+      "bound_shared_C_routines": 170,
       "remaining_shared_routines": 34,
       "functions": [
         {
@@ -2554,13 +2554,131 @@
           ],
           "candidate_count": 1,
           "corroborating_complete_caller_count": 1
+        },
+        {
+          "name": "EGSDisplayRegisterInfraredModel",
+          "baseline_address": "0x800d0d90",
+          "candidate_address": "0x800d133c",
+          "status": "bound_shared_C_independent_build_required",
+          "review_status": "full_input_and_complete_linked_C_exact",
+          "selection": "unique_complete_260B_normalized_registration_pair_and_AnimateHMD_neighborhood",
+          "unresolved_dependencies": [],
+          "published_us_commit": "38635ff82491c93bf15be59d3a45466e74f9f56c",
+          "size": 12,
+          "target_sha256": "fa1a2735cf4ad65d513ac9a9e93e69ad63bf2babaa23eaa2f9171efa72dfce04",
+          "executable_sha256": "779c18903711f46795734a33f658ff517ae48eac6197d29ced4c9e703bb155d2",
+          "text_sha256": "d9c8bde25fc3d05a385d94026cbeadca59aacb547fb69fe9da1762d5f30f1b78",
+          "startup_gp": "0x80116470",
+          "startup_sha256": "ecf9e604ad522e1b5b4d457109e713134dfac078367d145a9cb6104641e302e5",
+          "entry_identity": {
+            "selection": "unique_complete_260B_normalized_registration_pair_and_AnimateHMD_neighborhood",
+            "source_address": "0x800d0d90",
+            "candidate_address": "0x800d133c",
+            "size": 260,
+            "source_sha256": "90416af239c610371f553fa086b05f6a7de852839e4843b8e5761b70939a501b",
+            "target_sha256": "a3d0ec53d49190777f4f524f48a25d657ef6474cfa4b04a7a883e5b0cbc283b1",
+            "candidate_count": 1,
+            "components": [
+              "RegModel12",
+              "RegSniffer12",
+              "AnimateHMD236"
+            ],
+            "component_boundaries": [
+              "0x800d133c",
+              "0x800d1348",
+              "0x800d1354",
+              "0x800d1440"
+            ],
+            "existing_inventory_boundaries": {
+              "0x800d1354": {
+                "address": "0x800D1354",
+                "name": "sub_800D1354",
+                "evidence": [
+                  "direct_JAL_destination_candidate"
+                ]
+              },
+              "0x800d1440": {
+                "address": "0x800D1440",
+                "name": "sub_800D1440",
+                "evidence": [
+                  "direct_JAL_destination_candidate"
+                ]
+              }
+            },
+            "reference_pairs": [
+              {
+                "instruction_offset": 0,
+                "kind": "gp",
+                "source_address": "0x80116520",
+                "target_address": "0x80116c6c"
+              },
+              {
+                "instruction_offset": 12,
+                "kind": "gp",
+                "source_address": "0x80116524",
+                "target_address": "0x80116c70"
+              },
+              {
+                "instruction_offset": 128,
+                "kind": "jump",
+                "source_address": "0x800d0f08",
+                "target_address": "0x800d14b4"
+              },
+              {
+                "instruction_offset": 188,
+                "kind": "jump",
+                "source_address": "0x800d0f08",
+                "target_address": "0x800d14b4"
+              },
+              {
+                "instruction_offset": 204,
+                "kind": "gp",
+                "source_address": "0x80116534",
+                "target_address": "0x80116c80"
+              }
+            ],
+            "neighbor_matching_credit": 0,
+            "caller_claim": "No genuine main caller or reachability inferred from this neighborhood."
+          },
+          "global_binding": {
+            "name": "gInfraredModel",
+            "source_address": "0x80116520",
+            "address": "0x80116c6c",
+            "size": 4,
+            "evidence": "Decoded complete A0 SW through independently reached startup GP; minimum word view only."
+          },
+          "decoded_behavior": {
+            "argument": "Full32-bit A0 stored to one regional ordinary-RAM word",
+            "store_width": 4,
+            "returns_value": false,
+            "direct_calls": [],
+            "branch_count": 0,
+            "return_offset": 4,
+            "nop_delay_offset": 8
+          },
+          "raw_aligned_JAL_sites_not_genuine_caller_proof": [],
+          "compiled_C": {
+            "compiler": "gcc-2.7.2-psx",
+            "assembler_flags": [
+              "-G8",
+              "--dont-force-G0"
+            ],
+            "compiler_extra_flags": [],
+            "compiled_size": 12,
+            "compiled_sha256": "fa1a2735cf4ad65d513ac9a9e93e69ad63bf2babaa23eaa2f9171efa72dfce04",
+            "source_path": "src/recovered/upstream_named_reuse.c",
+            "source_digest": "a009c7810ded22a5cf1d0a9c9fb9f6a1a7c39b934a11aaaf4d52fe20c0450e19",
+            "scope": "Fresh cache-disabled affected-only actual C build before regional metadata integration; final combined report digest remains US integrator owned."
+          },
+          "original_name_and_ownership": "US-certified function/global names transfer by complete regional counterpart identity. No regional MAP, original declaration/type/allocation/source-path or genuine main-caller claim.",
+          "unique_reconstructed_bytes_added": 0
         }
       ],
       "review": {
         "executable_sha256": "779c18903711f46795734a33f658ff517ae48eac6197d29ced4c9e703bb155d2",
         "prior_claims_freshly_verified": 143,
-        "new_complete_linked_C_exact": 26,
-        "new_regional_verified_bytes": 1728,
+        "new_complete_linked_C_exact": 27,
+        "new_regional_verified_bytes": 1740,
         "excluded_routines": 34,
         "unique_reconstructed_bytes_added": 0
       },
@@ -3947,8 +4065,8 @@
     {
       "version": "SCES_019.10_MAIN",
       "whole_executable_identity_alias": false,
-      "source_routine_count": 203,
-      "bound_shared_C_routines": 167,
+      "source_routine_count": 204,
+      "bound_shared_C_routines": 168,
       "remaining_shared_routines": 36,
       "functions": [
         {
@@ -6437,13 +6555,131 @@
           "status": "caller_identity_not_established",
           "review_status": "uncredited_unique_window_without_independent_caller_identity",
           "candidate_count": 1
+        },
+        {
+          "name": "EGSDisplayRegisterInfraredModel",
+          "baseline_address": "0x800d0d90",
+          "candidate_address": "0x800d13cc",
+          "status": "bound_shared_C_independent_build_required",
+          "review_status": "full_input_and_complete_linked_C_exact",
+          "selection": "unique_complete_260B_normalized_registration_pair_and_AnimateHMD_neighborhood",
+          "unresolved_dependencies": [],
+          "published_us_commit": "38635ff82491c93bf15be59d3a45466e74f9f56c",
+          "size": 12,
+          "target_sha256": "c7df564d8f22bcf395ee8b316c1b4a0003f51d6d0862e8fedfd886bf961ec21d",
+          "executable_sha256": "fea24ce00b8984317bc498fb1ec805d46f3216e2cee0774744a4c2e00bd3bd6b",
+          "text_sha256": "488d59e911304133afe1c9488d72d539cb48fb923bb36bd1ebba9b74533305fe",
+          "startup_gp": "0x801168fc",
+          "startup_sha256": "3978bad20862b5f204a5c2b08f5887fc7d075853b142ed72ab915747487fb867",
+          "entry_identity": {
+            "selection": "unique_complete_260B_normalized_registration_pair_and_AnimateHMD_neighborhood",
+            "source_address": "0x800d0d90",
+            "candidate_address": "0x800d13cc",
+            "size": 260,
+            "source_sha256": "90416af239c610371f553fa086b05f6a7de852839e4843b8e5761b70939a501b",
+            "target_sha256": "2afab3249d5fbbf9db5c9b5eef16ffc3040256989d59380f1b2c5b321ba6bc20",
+            "candidate_count": 1,
+            "components": [
+              "RegModel12",
+              "RegSniffer12",
+              "AnimateHMD236"
+            ],
+            "component_boundaries": [
+              "0x800d13cc",
+              "0x800d13d8",
+              "0x800d13e4",
+              "0x800d14d0"
+            ],
+            "existing_inventory_boundaries": {
+              "0x800d13e4": {
+                "address": "0x800D13E4",
+                "name": "sub_800D13E4",
+                "evidence": [
+                  "direct_JAL_destination_candidate"
+                ]
+              },
+              "0x800d14d0": {
+                "address": "0x800D14D0",
+                "name": "sub_800D14D0",
+                "evidence": [
+                  "direct_JAL_destination_candidate"
+                ]
+              }
+            },
+            "reference_pairs": [
+              {
+                "instruction_offset": 0,
+                "kind": "gp",
+                "source_address": "0x80116520",
+                "target_address": "0x8011710c"
+              },
+              {
+                "instruction_offset": 12,
+                "kind": "gp",
+                "source_address": "0x80116524",
+                "target_address": "0x80117110"
+              },
+              {
+                "instruction_offset": 128,
+                "kind": "jump",
+                "source_address": "0x800d0f08",
+                "target_address": "0x800d1544"
+              },
+              {
+                "instruction_offset": 188,
+                "kind": "jump",
+                "source_address": "0x800d0f08",
+                "target_address": "0x800d1544"
+              },
+              {
+                "instruction_offset": 204,
+                "kind": "gp",
+                "source_address": "0x80116534",
+                "target_address": "0x80117120"
+              }
+            ],
+            "neighbor_matching_credit": 0,
+            "caller_claim": "No genuine main caller or reachability inferred from this neighborhood."
+          },
+          "global_binding": {
+            "name": "gInfraredModel",
+            "source_address": "0x80116520",
+            "address": "0x8011710c",
+            "size": 4,
+            "evidence": "Decoded complete A0 SW through independently reached startup GP; minimum word view only."
+          },
+          "decoded_behavior": {
+            "argument": "Full32-bit A0 stored to one regional ordinary-RAM word",
+            "store_width": 4,
+            "returns_value": false,
+            "direct_calls": [],
+            "branch_count": 0,
+            "return_offset": 4,
+            "nop_delay_offset": 8
+          },
+          "raw_aligned_JAL_sites_not_genuine_caller_proof": [],
+          "compiled_C": {
+            "compiler": "gcc-2.7.2-psx",
+            "assembler_flags": [
+              "-G8",
+              "--dont-force-G0"
+            ],
+            "compiler_extra_flags": [],
+            "compiled_size": 12,
+            "compiled_sha256": "c7df564d8f22bcf395ee8b316c1b4a0003f51d6d0862e8fedfd886bf961ec21d",
+            "source_path": "src/recovered/upstream_named_reuse.c",
+            "source_digest": "a009c7810ded22a5cf1d0a9c9fb9f6a1a7c39b934a11aaaf4d52fe20c0450e19",
+            "scope": "Fresh cache-disabled affected-only actual C build before regional metadata integration; final combined report digest remains US integrator owned."
+          },
+          "original_name_and_ownership": "US-certified function/global names transfer by complete regional counterpart identity. No regional MAP, original declaration/type/allocation/source-path or genuine main-caller claim.",
+          "unique_reconstructed_bytes_added": 0
         }
       ],
       "review": {
         "executable_sha256": "fea24ce00b8984317bc498fb1ec805d46f3216e2cee0774744a4c2e00bd3bd6b",
         "prior_claims_freshly_verified": 143,
-        "new_complete_linked_C_exact": 24,
-        "new_regional_verified_bytes": 1636,
+        "new_complete_linked_C_exact": 25,
+        "new_regional_verified_bytes": 1648,
         "excluded_routines": 36,
         "unique_reconstructed_bytes_added": 0
       },
@@ -6493,8 +6729,8 @@
     {
       "version": "SCES_019.11_MAIN",
       "whole_executable_identity_alias": false,
-      "source_routine_count": 203,
-      "bound_shared_C_routines": 168,
+      "source_routine_count": 204,
+      "bound_shared_C_routines": 169,
       "remaining_shared_routines": 35,
       "functions": [
         {
@@ -9009,13 +9245,131 @@
           "status": "caller_identity_not_established",
           "review_status": "uncredited_unique_window_without_independent_caller_identity",
           "candidate_count": 1
+        },
+        {
+          "name": "EGSDisplayRegisterInfraredModel",
+          "baseline_address": "0x800d0d90",
+          "candidate_address": "0x800d1374",
+          "status": "bound_shared_C_independent_build_required",
+          "review_status": "full_input_and_complete_linked_C_exact",
+          "selection": "unique_complete_260B_normalized_registration_pair_and_AnimateHMD_neighborhood",
+          "unresolved_dependencies": [],
+          "published_us_commit": "38635ff82491c93bf15be59d3a45466e74f9f56c",
+          "size": 12,
+          "target_sha256": "7c39b649f74fc6ec858e97bd76220d21f82a0d0fff97b72589f5538a9db07c41",
+          "executable_sha256": "059c6cbfabe686555b4bb45c61c3116b42eadbf1ac9c94b10ae4416891c38a95",
+          "text_sha256": "c9127533e6602f28799691d8d86f9fe8f078d49d27081602e0d97f21a26a577c",
+          "startup_gp": "0x801164e0",
+          "startup_sha256": "3a0762ddd736960d1ed484a867a7edbccfe260eef9e051e7b36c7d485223306f",
+          "entry_identity": {
+            "selection": "unique_complete_260B_normalized_registration_pair_and_AnimateHMD_neighborhood",
+            "source_address": "0x800d0d90",
+            "candidate_address": "0x800d1374",
+            "size": 260,
+            "source_sha256": "90416af239c610371f553fa086b05f6a7de852839e4843b8e5761b70939a501b",
+            "target_sha256": "322382bb18d907a05ee0860fa01488c0dcda3b2d8fc391aee652b071954cf01f",
+            "candidate_count": 1,
+            "components": [
+              "RegModel12",
+              "RegSniffer12",
+              "AnimateHMD236"
+            ],
+            "component_boundaries": [
+              "0x800d1374",
+              "0x800d1380",
+              "0x800d138c",
+              "0x800d1478"
+            ],
+            "existing_inventory_boundaries": {
+              "0x800d138c": {
+                "address": "0x800D138C",
+                "name": "sub_800D138C",
+                "evidence": [
+                  "direct_JAL_destination_candidate"
+                ]
+              },
+              "0x800d1478": {
+                "address": "0x800D1478",
+                "name": "sub_800D1478",
+                "evidence": [
+                  "direct_JAL_destination_candidate"
+                ]
+              }
+            },
+            "reference_pairs": [
+              {
+                "instruction_offset": 0,
+                "kind": "gp",
+                "source_address": "0x80116520",
+                "target_address": "0x80116ca0"
+              },
+              {
+                "instruction_offset": 12,
+                "kind": "gp",
+                "source_address": "0x80116524",
+                "target_address": "0x80116ca4"
+              },
+              {
+                "instruction_offset": 128,
+                "kind": "jump",
+                "source_address": "0x800d0f08",
+                "target_address": "0x800d14ec"
+              },
+              {
+                "instruction_offset": 188,
+                "kind": "jump",
+                "source_address": "0x800d0f08",
+                "target_address": "0x800d14ec"
+              },
+              {
+                "instruction_offset": 204,
+                "kind": "gp",
+                "source_address": "0x80116534",
+                "target_address": "0x80116cb4"
+              }
+            ],
+            "neighbor_matching_credit": 0,
+            "caller_claim": "No genuine main caller or reachability inferred from this neighborhood."
+          },
+          "global_binding": {
+            "name": "gInfraredModel",
+            "source_address": "0x80116520",
+            "address": "0x80116ca0",
+            "size": 4,
+            "evidence": "Decoded complete A0 SW through independently reached startup GP; minimum word view only."
+          },
+          "decoded_behavior": {
+            "argument": "Full32-bit A0 stored to one regional ordinary-RAM word",
+            "store_width": 4,
+            "returns_value": false,
+            "direct_calls": [],
+            "branch_count": 0,
+            "return_offset": 4,
+            "nop_delay_offset": 8
+          },
+          "raw_aligned_JAL_sites_not_genuine_caller_proof": [],
+          "compiled_C": {
+            "compiler": "gcc-2.7.2-psx",
+            "assembler_flags": [
+              "-G8",
+              "--dont-force-G0"
+            ],
+            "compiler_extra_flags": [],
+            "compiled_size": 12,
+            "compiled_sha256": "7c39b649f74fc6ec858e97bd76220d21f82a0d0fff97b72589f5538a9db07c41",
+            "source_path": "src/recovered/upstream_named_reuse.c",
+            "source_digest": "a009c7810ded22a5cf1d0a9c9fb9f6a1a7c39b934a11aaaf4d52fe20c0450e19",
+            "scope": "Fresh cache-disabled affected-only actual C build before regional metadata integration; final combined report digest remains US integrator owned."
+          },
+          "original_name_and_ownership": "US-certified function/global names transfer by complete regional counterpart identity. No regional MAP, original declaration/type/allocation/source-path or genuine main-caller claim.",
+          "unique_reconstructed_bytes_added": 0
         }
       ],
       "review": {
         "executable_sha256": "059c6cbfabe686555b4bb45c61c3116b42eadbf1ac9c94b10ae4416891c38a95",
         "prior_claims_freshly_verified": 143,
-        "new_complete_linked_C_exact": 25,
-        "new_regional_verified_bytes": 1656,
+        "new_complete_linked_C_exact": 26,
+        "new_regional_verified_bytes": 1668,
         "excluded_routines": 35,
         "unique_reconstructed_bytes_added": 0
       },
@@ -9065,8 +9419,8 @@
     {
       "version": "SCES_019.12_MAIN",
       "whole_executable_identity_alias": false,
-      "source_routine_count": 203,
-      "bound_shared_C_routines": 168,
+      "source_routine_count": 204,
+      "bound_shared_C_routines": 169,
       "remaining_shared_routines": 35,
       "functions": [
         {
@@ -11581,13 +11935,131 @@
           "status": "caller_identity_not_established",
           "review_status": "uncredited_unique_window_without_independent_caller_identity",
           "candidate_count": 1
+        },
+        {
+          "name": "EGSDisplayRegisterInfraredModel",
+          "baseline_address": "0x800d0d90",
+          "candidate_address": "0x800d13e4",
+          "status": "bound_shared_C_independent_build_required",
+          "review_status": "full_input_and_complete_linked_C_exact",
+          "selection": "unique_complete_260B_normalized_registration_pair_and_AnimateHMD_neighborhood",
+          "unresolved_dependencies": [],
+          "published_us_commit": "38635ff82491c93bf15be59d3a45466e74f9f56c",
+          "size": 12,
+          "target_sha256": "3b8ac48241798a663cfaece7820f68c8a096d8155e5408bafd336c16679bfa4c",
+          "executable_sha256": "9328d77fb8deb83e0c9995fa27932f1928d460dd64c91df11e351545018c9957",
+          "text_sha256": "c1aa4bd54c1280d27bbf68a66de6fcfc6a53b360200799e51473ea80e5f9fd6d",
+          "startup_gp": "0x80116550",
+          "startup_sha256": "2adfae9db3049a99649317515620a58dfb2f0546ec3b4322cbb9eae633be8061",
+          "entry_identity": {
+            "selection": "unique_complete_260B_normalized_registration_pair_and_AnimateHMD_neighborhood",
+            "source_address": "0x800d0d90",
+            "candidate_address": "0x800d13e4",
+            "size": 260,
+            "source_sha256": "90416af239c610371f553fa086b05f6a7de852839e4843b8e5761b70939a501b",
+            "target_sha256": "49e908fe577feb1929957ee26f14d2c2c6525c94f2faed4a4f0bb377563b5f38",
+            "candidate_count": 1,
+            "components": [
+              "RegModel12",
+              "RegSniffer12",
+              "AnimateHMD236"
+            ],
+            "component_boundaries": [
+              "0x800d13e4",
+              "0x800d13f0",
+              "0x800d13fc",
+              "0x800d14e8"
+            ],
+            "existing_inventory_boundaries": {
+              "0x800d13fc": {
+                "address": "0x800D13FC",
+                "name": "sub_800D13FC",
+                "evidence": [
+                  "direct_JAL_destination_candidate"
+                ]
+              },
+              "0x800d14e8": {
+                "address": "0x800D14E8",
+                "name": "sub_800D14E8",
+                "evidence": [
+                  "direct_JAL_destination_candidate"
+                ]
+              }
+            },
+            "reference_pairs": [
+              {
+                "instruction_offset": 0,
+                "kind": "gp",
+                "source_address": "0x80116520",
+                "target_address": "0x80116d04"
+              },
+              {
+                "instruction_offset": 12,
+                "kind": "gp",
+                "source_address": "0x80116524",
+                "target_address": "0x80116d08"
+              },
+              {
+                "instruction_offset": 128,
+                "kind": "jump",
+                "source_address": "0x800d0f08",
+                "target_address": "0x800d155c"
+              },
+              {
+                "instruction_offset": 188,
+                "kind": "jump",
+                "source_address": "0x800d0f08",
+                "target_address": "0x800d155c"
+              },
+              {
+                "instruction_offset": 204,
+                "kind": "gp",
+                "source_address": "0x80116534",
+                "target_address": "0x80116d18"
+              }
+            ],
+            "neighbor_matching_credit": 0,
+            "caller_claim": "No genuine main caller or reachability inferred from this neighborhood."
+          },
+          "global_binding": {
+            "name": "gInfraredModel",
+            "source_address": "0x80116520",
+            "address": "0x80116d04",
+            "size": 4,
+            "evidence": "Decoded complete A0 SW through independently reached startup GP; minimum word view only."
+          },
+          "decoded_behavior": {
+            "argument": "Full32-bit A0 stored to one regional ordinary-RAM word",
+            "store_width": 4,
+            "returns_value": false,
+            "direct_calls": [],
+            "branch_count": 0,
+            "return_offset": 4,
+            "nop_delay_offset": 8
+          },
+          "raw_aligned_JAL_sites_not_genuine_caller_proof": [],
+          "compiled_C": {
+            "compiler": "gcc-2.7.2-psx",
+            "assembler_flags": [
+              "-G8",
+              "--dont-force-G0"
+            ],
+            "compiler_extra_flags": [],
+            "compiled_size": 12,
+            "compiled_sha256": "3b8ac48241798a663cfaece7820f68c8a096d8155e5408bafd336c16679bfa4c",
+            "source_path": "src/recovered/upstream_named_reuse.c",
+            "source_digest": "a009c7810ded22a5cf1d0a9c9fb9f6a1a7c39b934a11aaaf4d52fe20c0450e19",
+            "scope": "Fresh cache-disabled affected-only actual C build before regional metadata integration; final combined report digest remains US integrator owned."
+          },
+          "original_name_and_ownership": "US-certified function/global names transfer by complete regional counterpart identity. No regional MAP, original declaration/type/allocation/source-path or genuine main-caller claim.",
+          "unique_reconstructed_bytes_added": 0
         }
       ],
       "review": {
         "executable_sha256": "9328d77fb8deb83e0c9995fa27932f1928d460dd64c91df11e351545018c9957",
         "prior_claims_freshly_verified": 143,
-        "new_complete_linked_C_exact": 25,
-        "new_regional_verified_bytes": 1656,
+        "new_complete_linked_C_exact": 26,
+        "new_regional_verified_bytes": 1668,
         "excluded_routines": 35,
         "unique_reconstructed_bytes_added": 0
       },
@@ -11637,8 +12109,8 @@
     {
       "version": "SCES_019.13_MAIN",
       "whole_executable_identity_alias": false,
-      "source_routine_count": 203,
-      "bound_shared_C_routines": 167,
+      "source_routine_count": 204,
+      "bound_shared_C_routines": 168,
       "remaining_shared_routines": 36,
       "functions": [
         {
@@ -14127,13 +14599,131 @@
           "status": "caller_identity_not_established",
           "review_status": "uncredited_unique_window_without_independent_caller_identity",
           "candidate_count": 1
+        },
+        {
+          "name": "EGSDisplayRegisterInfraredModel",
+          "baseline_address": "0x800d0d90",
+          "candidate_address": "0x800d14b4",
+          "status": "bound_shared_C_independent_build_required",
+          "review_status": "full_input_and_complete_linked_C_exact",
+          "selection": "unique_complete_260B_normalized_registration_pair_and_AnimateHMD_neighborhood",
+          "unresolved_dependencies": [],
+          "published_us_commit": "38635ff82491c93bf15be59d3a45466e74f9f56c",
+          "size": 12,
+          "target_sha256": "3b8ac48241798a663cfaece7820f68c8a096d8155e5408bafd336c16679bfa4c",
+          "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+          "text_sha256": "3a38af34fb234a1b46f3e7790ad8b4521bca28616147c554b5e4d1d800cf261b",
+          "startup_gp": "0x80116944",
+          "startup_sha256": "2c5ea8e0e4eb123a194ec297ce4cfbe99b961deba6a1d557e7f77b16dc3c7ba0",
+          "entry_identity": {
+            "selection": "unique_complete_260B_normalized_registration_pair_and_AnimateHMD_neighborhood",
+            "source_address": "0x800d0d90",
+            "candidate_address": "0x800d14b4",
+            "size": 260,
+            "source_sha256": "90416af239c610371f553fa086b05f6a7de852839e4843b8e5761b70939a501b",
+            "target_sha256": "6b532818b9c45c193747da5a1924967005e27a9508460f4527e50e5d60d54c03",
+            "candidate_count": 1,
+            "components": [
+              "RegModel12",
+              "RegSniffer12",
+              "AnimateHMD236"
+            ],
+            "component_boundaries": [
+              "0x800d14b4",
+              "0x800d14c0",
+              "0x800d14cc",
+              "0x800d15b8"
+            ],
+            "existing_inventory_boundaries": {
+              "0x800d14cc": {
+                "address": "0x800D14CC",
+                "name": "sub_800D14CC",
+                "evidence": [
+                  "direct_JAL_destination_candidate"
+                ]
+              },
+              "0x800d15b8": {
+                "address": "0x800D15B8",
+                "name": "sub_800D15B8",
+                "evidence": [
+                  "direct_JAL_destination_candidate"
+                ]
+              }
+            },
+            "reference_pairs": [
+              {
+                "instruction_offset": 0,
+                "kind": "gp",
+                "source_address": "0x80116520",
+                "target_address": "0x801170f8"
+              },
+              {
+                "instruction_offset": 12,
+                "kind": "gp",
+                "source_address": "0x80116524",
+                "target_address": "0x801170fc"
+              },
+              {
+                "instruction_offset": 128,
+                "kind": "jump",
+                "source_address": "0x800d0f08",
+                "target_address": "0x800d162c"
+              },
+              {
+                "instruction_offset": 188,
+                "kind": "jump",
+                "source_address": "0x800d0f08",
+                "target_address": "0x800d162c"
+              },
+              {
+                "instruction_offset": 204,
+                "kind": "gp",
+                "source_address": "0x80116534",
+                "target_address": "0x8011710c"
+              }
+            ],
+            "neighbor_matching_credit": 0,
+            "caller_claim": "No genuine main caller or reachability inferred from this neighborhood."
+          },
+          "global_binding": {
+            "name": "gInfraredModel",
+            "source_address": "0x80116520",
+            "address": "0x801170f8",
+            "size": 4,
+            "evidence": "Decoded complete A0 SW through independently reached startup GP; minimum word view only."
+          },
+          "decoded_behavior": {
+            "argument": "Full32-bit A0 stored to one regional ordinary-RAM word",
+            "store_width": 4,
+            "returns_value": false,
+            "direct_calls": [],
+            "branch_count": 0,
+            "return_offset": 4,
+            "nop_delay_offset": 8
+          },
+          "raw_aligned_JAL_sites_not_genuine_caller_proof": [],
+          "compiled_C": {
+            "compiler": "gcc-2.7.2-psx",
+            "assembler_flags": [
+              "-G8",
+              "--dont-force-G0"
+            ],
+            "compiler_extra_flags": [],
+            "compiled_size": 12,
+            "compiled_sha256": "3b8ac48241798a663cfaece7820f68c8a096d8155e5408bafd336c16679bfa4c",
+            "source_path": "src/recovered/upstream_named_reuse.c",
+            "source_digest": "a009c7810ded22a5cf1d0a9c9fb9f6a1a7c39b934a11aaaf4d52fe20c0450e19",
+            "scope": "Fresh cache-disabled affected-only actual C build before regional metadata integration; final combined report digest remains US integrator owned."
+          },
+          "original_name_and_ownership": "US-certified function/global names transfer by complete regional counterpart identity. No regional MAP, original declaration/type/allocation/source-path or genuine main-caller claim.",
+          "unique_reconstructed_bytes_added": 0
         }
       ],
       "review": {
         "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
         "prior_claims_freshly_verified": 143,
-        "new_complete_linked_C_exact": 24,
-        "new_regional_verified_bytes": 1636,
+        "new_complete_linked_C_exact": 25,
+        "new_regional_verified_bytes": 1648,
         "excluded_routines": 36,
         "unique_reconstructed_bytes_added": 0
       },
@@ -14183,8 +14773,8 @@
     {
       "version": "SCES_019.14_MAIN",
       "whole_executable_identity_alias": false,
-      "source_routine_count": 203,
-      "bound_shared_C_routines": 167,
+      "source_routine_count": 204,
+      "bound_shared_C_routines": 168,
       "remaining_shared_routines": 36,
       "functions": [
         {
@@ -16673,13 +17263,131 @@
           "status": "caller_identity_not_established",
           "review_status": "uncredited_unique_window_without_independent_caller_identity",
           "candidate_count": 1
+        },
+        {
+          "name": "EGSDisplayRegisterInfraredModel",
+          "baseline_address": "0x800d0d90",
+          "candidate_address": "0x800d15ac",
+          "status": "bound_shared_C_independent_build_required",
+          "review_status": "full_input_and_complete_linked_C_exact",
+          "selection": "unique_complete_260B_normalized_registration_pair_and_AnimateHMD_neighborhood",
+          "unresolved_dependencies": [],
+          "published_us_commit": "38635ff82491c93bf15be59d3a45466e74f9f56c",
+          "size": 12,
+          "target_sha256": "4dd67253c48e5aa61239776e11076744d84139e78bccb96540e25b7a2defdafb",
+          "executable_sha256": "033855451bee8b18dc00d99e0ec8586be880f00f644b687bcd01dbbc11edd45e",
+          "text_sha256": "32c209ef40ea92e5da5ef375d02c067731e227e2c100558769493c8023c01748",
+          "startup_gp": "0x80116a3c",
+          "startup_sha256": "029a68b6362d265985919b6275da6c871b76b1ae20118eb243efcc95038ab93c",
+          "entry_identity": {
+            "selection": "unique_complete_260B_normalized_registration_pair_and_AnimateHMD_neighborhood",
+            "source_address": "0x800d0d90",
+            "candidate_address": "0x800d15ac",
+            "size": 260,
+            "source_sha256": "90416af239c610371f553fa086b05f6a7de852839e4843b8e5761b70939a501b",
+            "target_sha256": "c8d100d3d22477502e082e831e9fdb0d7c0b0a49f98dda3c8ff08abe55dc40dd",
+            "candidate_count": 1,
+            "components": [
+              "RegModel12",
+              "RegSniffer12",
+              "AnimateHMD236"
+            ],
+            "component_boundaries": [
+              "0x800d15ac",
+              "0x800d15b8",
+              "0x800d15c4",
+              "0x800d16b0"
+            ],
+            "existing_inventory_boundaries": {
+              "0x800d15c4": {
+                "address": "0x800D15C4",
+                "name": "sub_800D15C4",
+                "evidence": [
+                  "direct_JAL_destination_candidate"
+                ]
+              },
+              "0x800d16b0": {
+                "address": "0x800D16B0",
+                "name": "sub_800D16B0",
+                "evidence": [
+                  "direct_JAL_destination_candidate"
+                ]
+              }
+            },
+            "reference_pairs": [
+              {
+                "instruction_offset": 0,
+                "kind": "gp",
+                "source_address": "0x80116520",
+                "target_address": "0x80117204"
+              },
+              {
+                "instruction_offset": 12,
+                "kind": "gp",
+                "source_address": "0x80116524",
+                "target_address": "0x80117208"
+              },
+              {
+                "instruction_offset": 128,
+                "kind": "jump",
+                "source_address": "0x800d0f08",
+                "target_address": "0x800d1724"
+              },
+              {
+                "instruction_offset": 188,
+                "kind": "jump",
+                "source_address": "0x800d0f08",
+                "target_address": "0x800d1724"
+              },
+              {
+                "instruction_offset": 204,
+                "kind": "gp",
+                "source_address": "0x80116534",
+                "target_address": "0x80117218"
+              }
+            ],
+            "neighbor_matching_credit": 0,
+            "caller_claim": "No genuine main caller or reachability inferred from this neighborhood."
+          },
+          "global_binding": {
+            "name": "gInfraredModel",
+            "source_address": "0x80116520",
+            "address": "0x80117204",
+            "size": 4,
+            "evidence": "Decoded complete A0 SW through independently reached startup GP; minimum word view only."
+          },
+          "decoded_behavior": {
+            "argument": "Full32-bit A0 stored to one regional ordinary-RAM word",
+            "store_width": 4,
+            "returns_value": false,
+            "direct_calls": [],
+            "branch_count": 0,
+            "return_offset": 4,
+            "nop_delay_offset": 8
+          },
+          "raw_aligned_JAL_sites_not_genuine_caller_proof": [],
+          "compiled_C": {
+            "compiler": "gcc-2.7.2-psx",
+            "assembler_flags": [
+              "-G8",
+              "--dont-force-G0"
+            ],
+            "compiler_extra_flags": [],
+            "compiled_size": 12,
+            "compiled_sha256": "4dd67253c48e5aa61239776e11076744d84139e78bccb96540e25b7a2defdafb",
+            "source_path": "src/recovered/upstream_named_reuse.c",
+            "source_digest": "a009c7810ded22a5cf1d0a9c9fb9f6a1a7c39b934a11aaaf4d52fe20c0450e19",
+            "scope": "Fresh cache-disabled affected-only actual C build before regional metadata integration; final combined report digest remains US integrator owned."
+          },
+          "original_name_and_ownership": "US-certified function/global names transfer by complete regional counterpart identity. No regional MAP, original declaration/type/allocation/source-path or genuine main-caller claim.",
+          "unique_reconstructed_bytes_added": 0
         }
       ],
       "review": {
         "executable_sha256": "033855451bee8b18dc00d99e0ec8586be880f00f644b687bcd01dbbc11edd45e",
         "prior_claims_freshly_verified": 143,
-        "new_complete_linked_C_exact": 24,
-        "new_regional_verified_bytes": 1636,
+        "new_complete_linked_C_exact": 25,
+        "new_regional_verified_bytes": 1648,
         "excluded_routines": 36,
         "unique_reconstructed_bytes_added": 0
       },
@@ -16727,7 +17435,22 @@
       }
     }
   ],
-  "reviewed_us_commit": "f6cc2a3d19ef08bac3bfa7cbd88e89bc354cf3ef",
-  "review_scope": "All 203 US-certified routines reviewed in each distinct region. Prior 143 exact claims freshly rebuilt and checked against each full executable. New bindings require complete caller/entry evidence and complete linked C equality. Blocked candidates and private literal-override probes earn no progress. No new unique reconstructed C bytes; per-version verification credit is separate.",
-  "unique_reconstructed_bytes_added": 0
+  "reviewed_us_commit": "38635ff82491c93bf15be59d3a45466e74f9f56c",
+  "review_scope": "Initial 203-routine census independently reviewed at initial_reviewed_us_commit, including fresh complete proofs for all prior 143 claims per distinct region. Published R39 adds only EGSDisplayRegisterInfraredModel; that affected routine is independently reviewed across all six distinct regions at reviewed_us_commit. No unaffected routine is claimed freshly rechecked for this delta. Complete 260B neighborhood identity, actual regional GP/global binding and complete linked C establish the tiny entry; neighbors and unsupported residuals gain no credit. No new unique reconstructed C bytes.",
+  "unique_reconstructed_bytes_added": 0,
+  "initial_reviewed_us_commit": "f6cc2a3d19ef08bac3bfa7cbd88e89bc354cf3ef",
+  "incremental_reviews": [
+    {
+      "published_us_commit": "38635ff82491c93bf15be59d3a45466e74f9f56c",
+      "affected_functions": [
+        "EGSDisplayRegisterInfraredModel"
+      ],
+      "source_routine_count": 204,
+      "regional_exact_proofs_added": 6,
+      "regional_verification_bytes_added": 72,
+      "unique_reconstructed_bytes_added": 0,
+      "unaffected_claims": "Retained from the prior independently verified regional batch.",
+      "exclusions": "No main-caller/reachability, regional MAP, original type/allocation/source-path or neighbor C claim."
+    }
+  ]
 }

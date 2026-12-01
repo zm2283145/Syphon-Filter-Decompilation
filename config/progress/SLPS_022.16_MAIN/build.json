@@ -1,6 +1,6 @@
 {
   "version": "SLPS_022.16_MAIN",
-  "source_digest": "a009c7810ded22a5cf1d0a9c9fb9f6a1a7c39b934a11aaaf4d52fe20c0450e19",
+  "source_digest": "971d8d78727609af18c92efe680d72f1247e000db0893ec131ec654cb92867a8",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -2208,6 +2208,21 @@
       "target_size": 104,
       "compiled_size": 104,
       "compiled_sha256": "68ed47a2cdb6e8411b2ef92e5058117f230811ae24e3af748ddcedf1dcdee833",
+      "exact": true
+    },
+    {
+      "name": "EGSDisplayRegisterInfraredModel",
+      "source_path": "src/recovered/upstream_named_reuse.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800d133c",
+      "target_size": 12,
+      "compiled_size": 12,
+      "compiled_sha256": "fa1a2735cf4ad65d513ac9a9e93e69ad63bf2babaa23eaa2f9171efa72dfce04",
       "exact": true
     }
   ]

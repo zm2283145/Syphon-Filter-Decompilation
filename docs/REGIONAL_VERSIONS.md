@@ -41,6 +41,15 @@ the next pinned published commit and affected-routine list. Source-only regional
 changes go back to that owner for one combined report freeze and publication;
 locally verified work is not reported as published before remote integration.
 
+The incremental registration review consumes US commit`38635ff` and its204
+certified routines. It adds one12B infrared-model setter per distinct region
+using an independently unique complete260B RegModel/RegSniffer/AnimateHMD
+neighborhood, decoded complete stores and actual tracked-source C. Neither
+neighbor receives C credit; no genuine caller or regional MAP is asserted.
+The existing ordinary-RAM owner and minimum4B global views are retained.
+All old bindings remain unchanged; six regional proofs add72 verification
+bytes and zero unique reconstructed bytes.
+
 The overlay file inventory is in `config/regional_overlay_inventory.json`.
 All 18 overlays are identical across the three supplied US input sets. Japan
 and every PAL release differ from US in all 18 overlay files; each Japanese/PAL

@@ -1950,9 +1950,9 @@ requires each actual shared-source linked body and the combined eight-version
 report/fresh-rebuild gates; private header overrides alone earn no bytes.
 The integrated regional batch adds148 per-version proofs /9,948 verification
 bytes: Japan169/16,976B; English/Italian/Spanish167/16,884B; French/German168/16,904B.
-These are not unique reconstructed bytes. Its independently reviewed source
-census is pinned to the prior203-routine US head; the new registration remains
-regionally unreviewed until the next published-round handoff.
+These are not unique reconstructed bytes. That independently reviewed source
+census is pinned to the prior203-routine US head; registration was left for
+the published-round handoff and incremental follow-up below.
 
 All eight actual reports and fresh cache-disabled ROM-free verifications pass
 against the same combined source digest. The US report has297 build groups,
@@ -1960,3 +1960,19 @@ not297 original files. Final accounting/source/version/naming checks pass106
 on Linux and105 on Windows, with only the existing unavailable-directory-symlink
 case skipped on Windows and exercised on Linux. Publication additionally
 requires the staged source-only guard and actual remote-main verification.
+
+The subsequent regional-only registration follow-up independently verifies
+the published204-routine US census. The same complete12B setter now matches
+Japan`0x800D133C`, English`0x800D13CC`, French`0x800D1374`,
+German`0x800D13E4`, Italian`0x800D14B4` and Spanish`0x800D15AC`.
+Each uses its own decoded startup-GP-relative minimum4B global binding.
+Unique complete260B neighborhood identity and both adjacent three-word entries
+are checked; no genuine caller, regional MAP, original declaration/allocation,
+neighbor C or extra unique reconstructed bytes are claimed. Existing bindings
+are unchanged. This adds6 per-version proofs /72 verification bytes, not US
+source or reconstruction credit; Japan is170/16,988B, English/Italian/Spanish
+168/16,896B and French/German169/16,916B.
+The combined follow-up regenerates all eight actual reports and passes all
+eight fresh cache-disabled ROM-free verifications at one frozen source digest.
+Final metadata checks again pass106 on Linux and105 on Windows, with the same
+single Windows directory-symlink skip exercised on Linux.
