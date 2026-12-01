@@ -33,11 +33,13 @@ def original(version,name):
     addresses+=(0x8010fd78,)if proto else(0x80116418,)
     addresses+=(0x801056cc,0x80145bf0)if proto else(0x8010bb40,0x8014c0a8)
     addresses+=(0x801317c8,)if proto else(0x801311b0,)
+    addresses+=(0x80130150,)if proto else(0x8012ff98,)
     return code,entry,im['gp'],addresses
 def invoke(lib,name,path,args):
     row=META[name];result=ctypes.c_int32 if row['returns_value']else None
     if path!='dispatch':
-        answer=api(lib,('sf_'if path=='guest'else'')+name,[U32]*len(args),result)(*args)
+        types=[ctypes.c_int16]if name=='FindMIDIByID'else[U32]*len(args)
+        answer=api(lib,('sf_'if path=='guest'else'')+name,types,result)(*args)
         return(answer&MASK)if row['returns_value']else None
     arguments=(U32*len(args))(*args);returned=U32(0xdeadbeef)
     assert api(lib,'sf_recovered_callbacks',[U32,U32,ctypes.POINTER(U32),ctypes.POINTER(U32)],ctypes.c_int32)(int(row['retail'],0),len(args),arguments,ctypes.byref(returned))==1
@@ -54,8 +56,40 @@ def setup(name,case,heap,base,rng,addresses):
     globals[addresses[13]]=bytearray(rng.randbytes(8))
     globals[addresses[14]]=bytearray(rng.randbytes(8))
     globals[addresses[16]]=bytearray(rng.randbytes(72))
+    globals[addresses[17]]=bytearray(rng.randbytes(48))
     if args:args[0]=obj
-    if name in['FindSoundBlockByID','FindSoundBlockByNum']:
+    if name=='FindMIDIByID':
+        scenario,chosen=case%8,case//8%7
+        wanted=[0,1,0x7fff,0x8000,0xffff,0x10000,0x80000000,0xffff0001,rng.getrandbits(32)][case//56%9]
+        args[0]=wanted
+        entries=[]
+        for index in range(7):
+            record=base+0x400+((index*3+case//56)%7)*32
+            match=index==6 or scenario in[1,2]and index==chosen or scenario==3 and index>=chosen
+            write(record,wanted)
+            write(record+12,(rng.getrandbits(16)<<16)|((wanted if match else wanted^(index+1))&0xffff))
+            entries.append(record)
+        globals[addresses[17]][:32]=struct.pack('<8I',*entries,0xa55aa55a)
+        if scenario==7 and chosen<6:
+            struct.pack_into('<I',globals[addresses[17]],chosen*4,addresses[17])
+            args[0]=struct.unpack_from('<H',globals[addresses[17]],12)[0]|(rng.getrandbits(16)<<16)
+    elif name=='FindMIDIDesc':
+        count,scenario,chosen=case%10,case//10%8,case//80%10
+        wanted=[0,1,0x7fff,0x8000,0x10000,0x80000000,MASK,rng.getrandbits(32)][case//80%8]
+        args[0]=wanted
+        entries=[]
+        for index in range(11):
+            record=base+0x400+((index*7+case//80)%11)*32
+            match=index>count or scenario in[1,2]and index==chosen or scenario==3 and index>=chosen
+            write(record,wanted if match else wanted^0x10000^(index+1))
+            write(record+12,wanted)
+            entries.append(record)
+        entries[count]=0
+        if scenario==7 and count:
+            entries[0]=addresses[17]+4
+            args[0]=entries[1]
+        globals[addresses[17]][:]=struct.pack('<12I',*entries,0xa55aa55a)
+    elif name in['FindSoundBlockByID','FindSoundBlockByNum']:
         scenario,chosen=case%8,case//8%17
         key_offset=0 if name=='FindSoundBlockByID'else 8
         wanted=[0,1,0x7fff,0x8000,0x10000,0x80000000,MASK,rng.getrandbits(32)][case//136%8]
@@ -210,7 +244,20 @@ def test_dispatch_guards(request,psx_globals,name,prototype):
     if row['argument_count']:
         for count,pointer in[(row['argument_count']-1,args),(row['argument_count'],None)]:assert fn(int(row['retail'],0),count,pointer,ctypes.byref(result))==-row['argument_count'] and result.value==0xdeadbeef
     assert fn(0xdeadbeef,row['argument_count'],args,ctypes.byref(result))==0 and result.value==0xdeadbeef
-    if name in['FindSoundBlockByID','FindSoundBlockByNum']:
+    if name in['FindMIDIByID','FindMIDIDesc']:
+        address=0x80130150 if prototype else 0x8012ff98
+        record=address+0x100
+        for match in[False,True]:
+            args[0]=0xffff8000 if name=='FindMIDIByID'else 0x80000000
+            key=args[0]if match else args[0]^1
+            data=struct.pack('<4I',key,0xa55aa55a,0x5aa55aa5,key&0xffff)
+            table=struct.pack('<8I',*([record]*6),0,0xa55aa55a)
+            for result_pointer in[None,ctypes.byref(result)]:
+                ctypes.memmove(address,table,len(table));ctypes.memmove(record,data,len(data));result.value=0xdeadbeef
+                assert fn(int(row['retail'],0),1,args,result_pointer)==1
+                assert ctypes.string_at(address,len(table))==table and ctypes.string_at(record,len(data))==data
+                if result_pointer is not None:assert result.value==((0 if match else MASK)if name=='FindMIDIByID'else(record if match else 0))
+    elif name in['FindSoundBlockByID','FindSoundBlockByNum']:
         address=0x801317c8 if prototype else 0x801311b0
         bank=address+0x100
         record=struct.pack('<3I',0x80000000,0xa55aa55a,MASK)

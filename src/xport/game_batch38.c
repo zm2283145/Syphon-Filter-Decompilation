@@ -410,23 +410,6 @@ sint32 sf_EGSDisplayAddPoly(sint32 a1, uint32 a2)
     return 0;
 }
 
-uint32 sf_FindMIDIDesc(sint32 a1)
-{
-    FUNCTION_MARKER(0x800C2FA8u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    int *v1;
-    _DWORD *result;
-    v1 = (*SF_DRAFT_PTR(uint32, SF_ADDR_gMIDIDesc));
-    for (result = 0; *v1; result = 0)
-    {
-        result = (_DWORD *)*v1;
-        if (*(_DWORD *)*v1 == a1)
-            break;
-        ++v1;
-    }
-    return sf_draft_guest_address(result);
-}
-
 sint32 sf_EGSCameraSetProjectionAngle(sint32 a1, sint32 a2)
 {
     FUNCTION_MARKER(0x800CAD98u, "SCUS_942.40");

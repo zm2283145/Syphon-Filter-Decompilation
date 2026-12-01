@@ -1,0 +1,368 @@
+{
+  "status": "Two existing SF1 MIDI searches verified by actual integrated complete selected retail/prototype C and original/native/retained-source/dispatcher comparisons; publication gates remain separately required.",
+  "implementation_origin": "Two pinned existing SF1 upstream algorithms, not imported peer or anonymous short-body matches.",
+  "functions": [
+    {
+      "name": "FindMIDIByID",
+      "upstream_name": "sub_800C302C",
+      "upstream_file": "src/game_batch68.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "a09eb95a6719725ea4f55b821b32a8400594c69e86b35dcf53ab045f0e4768d1",
+      "native_definition_sha256": "69d8b99f2837894b64919ae114138f88604f360cebaa574d15ef6bf350a5fda8",
+      "guest_definition_sha256": "b1147f04e53d335a9433474c7a51eabd7fbd66c058f19d52af734054304d0fbf",
+      "retail": "0x800c302c",
+      "prototype": "0x800be528",
+      "size": 72,
+      "argument_count": 1,
+      "returns_value": true,
+      "declared_native_signature": "sint32 FindMIDIByID(sint16 sequence_id)",
+      "declared_guest_signature": "sint32 sf_FindMIDIByID(sint16 sequence_id)",
+      "body_transformations": [
+        "Reuse the pinned existing SF1 algorithm and current listed retained owner, substituting the shared canonical ordinary-RAM views and a linked incomplete-array gMIDIDesc name without allocating storage.",
+        "Preserve six valid descriptor guest words, signed-halfword comparison at descriptor+12, signed16 key narrowing, first matching index0..5 and -1 miss. No null-entry skip, descriptor-address return or seventh-slot search.",
+        "Minimum24B shared table view is established by ByID only; it is not the allocation extent or a bound on the sibling sentinel scan. Original locals, declarations, descriptor layouts and physical source folders remain unknown."
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "target_sha256": "d8d8bb323a8254a42ea77da9048503f17f1f694b5f73b9af5515b7a599738416",
+      "prototype_target_sha256": "4ffff9574c1cc8df94c9b2fce8eb1e4f93c7750d8ee7dcb56695de741c9e191f",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "FindMIDIDesc",
+      "upstream_name": "sub_800C2FA8",
+      "upstream_file": "src/game_batch35.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "a5a765f0ff9b66fb0dd4ad30eb48459abd46b680661cc4e46232717aa856e349",
+      "native_definition_sha256": "0f677f9e66e1de34a75495cbc7216d26e6bedc024628d164e008aaafc1ade71b",
+      "guest_definition_sha256": "395e93310c1c648d04eb39e54299ca0c271509b05b5fa4cdd3f0061d86501d0a",
+      "retail": "0x800c2fa8",
+      "prototype": "0x800be4a4",
+      "size": 76,
+      "argument_count": 1,
+      "returns_value": true,
+      "declared_native_signature": "uint32 FindMIDIDesc(sint32 a1)",
+      "declared_guest_signature": "uint32 sf_FindMIDIDesc(sint32 a1)",
+      "body_transformations": [
+        "Reuse the pinned existing SF1 algorithm and current listed retained owner, substituting the shared canonical ordinary-RAM views and a linked incomplete-array gMIDIDesc name without allocating storage.",
+        "Preserve the sentinel-terminated word-table scan, distinct guard/body table loads, full descriptor word+0 comparison, first matching guest-word result and zero miss. No invented six-entry bound or native-pointer result.",
+        "Minimum24B shared table view is established by ByID only; it is not the allocation extent or a bound on the sibling sentinel scan. Original locals, declarations, descriptor layouts and physical source folders remain unknown."
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "target_sha256": "03de8bccfbeebd0bb40da7c5c520fc81c8348239beb3b7e4b687078f74274cc7",
+      "prototype_target_sha256": "23ef155a0f4e5287433037b034abf4b0a350e7737842eb6c250225f1c3a62ade",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    }
+  ],
+  "new_exact_functions": 2,
+  "new_exact_bytes": 148,
+  "configured_exact_functions": 195,
+  "configured_exact_bytes": 19204,
+  "entry_evidence": {
+    "FindMIDIByID": {
+      "retail-1.0": {
+        "address": "0x800c302c",
+        "size": 72,
+        "target_sha256": "d8d8bb323a8254a42ea77da9048503f17f1f694b5f73b9af5515b7a599738416",
+        "full_byte_hits": [
+          "0x800c302c"
+        ],
+        "prototype_next_named_entry": "0x800be570",
+        "aligned_direct_jal_reference_sites": [
+          "0x800c0adc",
+          "0x800c0cb8",
+          "0x800c0de0"
+        ],
+        "return_offsets": [
+          64
+        ],
+        "branches": [
+          {
+            "offset": "0x24",
+            "target": "0x800c306c",
+            "internal": true
+          },
+          {
+            "offset": "0x34",
+            "target": "0x800c3040",
+            "internal": true
+          }
+        ],
+        "reference_scan_start": "0x8001457c",
+        "reference_scan_end_exclusive": "0x801028a4"
+      },
+      "prototype-1998-11-11": {
+        "address": "0x800be528",
+        "size": 72,
+        "target_sha256": "4ffff9574c1cc8df94c9b2fce8eb1e4f93c7750d8ee7dcb56695de741c9e191f",
+        "full_byte_hits": [
+          "0x800be528"
+        ],
+        "prototype_next_named_entry": "0x800be570",
+        "aligned_direct_jal_reference_sites": [
+          "0x800bc1a0",
+          "0x800bc37c",
+          "0x800bc4a4"
+        ],
+        "return_offsets": [
+          64
+        ],
+        "branches": [
+          {
+            "offset": "0x24",
+            "target": "0x800be568",
+            "internal": true
+          },
+          {
+            "offset": "0x34",
+            "target": "0x800be53c",
+            "internal": true
+          }
+        ],
+        "reference_scan_start": "0x80014408",
+        "reference_scan_end_exclusive": "0x800fc8e4"
+      },
+      "cross_build_differing_word_offsets": [
+        16
+      ]
+    },
+    "FindMIDIDesc": {
+      "retail-1.0": {
+        "address": "0x800c2fa8",
+        "size": 76,
+        "target_sha256": "03de8bccfbeebd0bb40da7c5c520fc81c8348239beb3b7e4b687078f74274cc7",
+        "full_byte_hits": [
+          "0x800c2fa8"
+        ],
+        "prototype_next_named_entry": "0x800be4f0",
+        "aligned_direct_jal_reference_sites": [
+          "0x800bf350"
+        ],
+        "return_offsets": [
+          68
+        ],
+        "branches": [
+          {
+            "offset": "0x10",
+            "target": "0x800c2fec",
+            "internal": true
+          },
+          {
+            "offset": "0x28",
+            "target": "0x800c2fec",
+            "internal": true
+          },
+          {
+            "offset": "0x3c",
+            "target": "0x800c2fc0",
+            "internal": true
+          }
+        ],
+        "reference_scan_start": "0x8001457c",
+        "reference_scan_end_exclusive": "0x801028a4"
+      },
+      "prototype-1998-11-11": {
+        "address": "0x800be4a4",
+        "size": 76,
+        "target_sha256": "23ef155a0f4e5287433037b034abf4b0a350e7737842eb6c250225f1c3a62ade",
+        "full_byte_hits": [
+          "0x800be4a4"
+        ],
+        "prototype_next_named_entry": "0x800be4f0",
+        "aligned_direct_jal_reference_sites": [
+          "0x800baad8"
+        ],
+        "return_offsets": [
+          68
+        ],
+        "branches": [
+          {
+            "offset": "0x10",
+            "target": "0x800be4e8",
+            "internal": true
+          },
+          {
+            "offset": "0x28",
+            "target": "0x800be4e8",
+            "internal": true
+          },
+          {
+            "offset": "0x3c",
+            "target": "0x800be4bc",
+            "internal": true
+          }
+        ],
+        "reference_scan_start": "0x80014408",
+        "reference_scan_end_exclusive": "0x800fc8e4"
+      },
+      "cross_build_differing_word_offsets": [
+        4
+      ]
+    }
+  },
+  "ordinary_ram_bindings": [
+    {
+      "name": "gMIDIDesc",
+      "address": "0x8012ff98",
+      "prototype": "0x80130150",
+      "size": 24,
+      "identity_evidence": "Original name in both prototype MAP listings, complete per-image LUI/ADDIU address reconstruction in both searches, six word slots in ByID and a sentinel traversal in Desc. Confirms the existing retail address alias; no new numeric alias.",
+      "extent": "Minimum24B guest-word view through a linked incomplete array only. Desc is not bounded to six slots. No storage, table contents, full allocation extent, original declaration, descriptor type or source-folder claim."
+    }
+  ],
+  "definition_consolidations": [
+    {
+      "name": "sf_FindMIDIDesc",
+      "before": 2,
+      "after": 1,
+      "retained_owner": "src/xport/game_batch35.c",
+      "removed_owner": "src/xport/game_batch38.c",
+      "previous_declarations": [
+        "uint32 sf_FindMIDIDesc(sint32 a1)",
+        "uint32 sf_FindMIDIDesc(sint32 a1)"
+      ],
+      "removed_current_definition_sha256": "c534852f0a19200afca878150c1f8d9d74ba2a6ea169ebad2bd8c7862726aeb9",
+      "removed_upstream_definition_sha256": "551d6e4e42de6b1dacd1eb889e0eecbd71a50230cad84b43b565045568f6e364",
+      "removed_source_preserved_at_commit": "e035e85896a7e1685386481f1dd80c6607b0cec5",
+      "reason": "Retain the listed batch35 owner. The unlisted batch38 duplicate dereferences the table base as an unresolved native pointer and has different indirection; no unchanged-body equivalence is asserted. Preserve hashes/Git lineage and strict duplicate detection."
+    }
+  ],
+  "validation": {
+    "focused_windows": {
+      "passed": 845,
+      "seconds": 58.68
+    },
+    "focused_linux": {
+      "passed": 845,
+      "seconds": 126.34
+    },
+    "selected_production_probes": 4,
+    "selected_production_exact": 4,
+    "compiler": "gcc-2.7.2-psx",
+    "assembler_flags": [],
+    "scope": "All42 reused algorithms through hash-authenticated originals/native/retained-source/dispatcher in ordinary and retained high-window contexts. The new pair covers signed16 extremes/upper-bit argument lookalikes, every valid bounded slot and a seventh-slot decoy, misses/duplicates/firstness, fullword keys/wrong fields, sentinel holes/stops beyond six slots, table aliasing, optional results and read-only state. All six ByID descriptor slots remain valid; no null-slot skip or safety guarantee is invented. New cases retain the160-step interpreter limit.",
+    "publication_gates": "All eight genuine objdiff reports must be regenerated and freshly ROM-free rebuilt cache-disabled; full completed-report/accounting/version/naming/source gates and actual personal-main push verification remain required before publication."
+  },
+  "source_ownership": "Original sound source folders, declarations, locals/types, descriptor layouts and full allocations remain unknown. Retained batch ownership is not original physical source attribution.",
+  "exclusions": "Private FindSoundEvent196 remains nonmatching (PSX196B scheduling/register differences, CDK200B, simple loop104B) and receives no credit. No new numeric aliases, data contents, neighboring routines, callees or wrapper-only credit.",
+  "remaining_upstream": {
+    "non_abort_source_work_items": 1288,
+    "raw_equal_unpromoted": 25,
+    "compiled_nonmatches": 123,
+    "context_blockers": 19,
+    "scope": "Two prior nonmatches consume two entries of the bounded194 audit, leaving167; this is not the full upstream queue."
+  },
+  "compiler_probe_summary": [
+    {
+      "name": "FindMIDIByID",
+      "build": "retail-1.0",
+      "exact": true,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "d8d8bb323a8254a42ea77da9048503f17f1f694b5f73b9af5515b7a599738416",
+      "compiled_sha256": "d8d8bb323a8254a42ea77da9048503f17f1f694b5f73b9af5515b7a599738416",
+      "evidence": "local/probes/round33-integrated-retail-1.0-FindMIDIByID/results.json"
+    },
+    {
+      "name": "FindMIDIByID",
+      "build": "prototype-1998-11-11",
+      "exact": true,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "4ffff9574c1cc8df94c9b2fce8eb1e4f93c7750d8ee7dcb56695de741c9e191f",
+      "compiled_sha256": "4ffff9574c1cc8df94c9b2fce8eb1e4f93c7750d8ee7dcb56695de741c9e191f",
+      "evidence": "local/probes/round33-integrated-prototype-1998-11-11-FindMIDIByID/results.json"
+    },
+    {
+      "name": "FindMIDIDesc",
+      "build": "retail-1.0",
+      "exact": true,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "03de8bccfbeebd0bb40da7c5c520fc81c8348239beb3b7e4b687078f74274cc7",
+      "compiled_sha256": "03de8bccfbeebd0bb40da7c5c520fc81c8348239beb3b7e4b687078f74274cc7",
+      "evidence": "local/probes/round33-integrated-retail-1.0-FindMIDIDesc/results.json"
+    },
+    {
+      "name": "FindMIDIDesc",
+      "build": "prototype-1998-11-11",
+      "exact": true,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "23ef155a0f4e5287433037b034abf4b0a350e7737842eb6c250225f1c3a62ade",
+      "compiled_sha256": "23ef155a0f4e5287433037b034abf4b0a350e7737842eb6c250225f1c3a62ade",
+      "evidence": "local/probes/round33-integrated-prototype-1998-11-11-FindMIDIDesc/results.json"
+    }
+  ],
+  "independently_decoded_accesses": {
+    "retail-1.0": {
+      "FindMIDIByID": {
+        "table_pair_offset": "0xc",
+        "table_base": "0x8012ff98",
+        "semantics": {
+          "argument_narrowing": "signed16 at+4/+8",
+          "slot_word_load": "+0x14",
+          "signed_halfword_key_load": "+0x1c from descriptor+12",
+          "bounded_slot_count": 6,
+          "result": "first matching index0..5, otherwise -1; no null-slot guard"
+        },
+        "memory_effect": "Read-only table and selected descriptor fields."
+      },
+      "FindMIDIDesc": {
+        "table_pair_offset": "0x0",
+        "table_base": "0x8012ff98",
+        "semantics": {
+          "table_guard_word_loads": [
+            "+0x8",
+            "+0x34"
+          ],
+          "table_body_word_reload": "+0x18",
+          "descriptor_fullword_key_load": "+0x20 from descriptor+0",
+          "result": "first matching guest word, otherwise0; first zero table word terminates; no six-slot bound"
+        },
+        "memory_effect": "Read-only table and selected descriptor fields."
+      }
+    },
+    "prototype-1998-11-11": {
+      "FindMIDIByID": {
+        "table_pair_offset": "0xc",
+        "table_base": "0x80130150",
+        "semantics": {
+          "argument_narrowing": "signed16 at+4/+8",
+          "slot_word_load": "+0x14",
+          "signed_halfword_key_load": "+0x1c from descriptor+12",
+          "bounded_slot_count": 6,
+          "result": "first matching index0..5, otherwise -1; no null-slot guard"
+        },
+        "memory_effect": "Read-only table and selected descriptor fields."
+      },
+      "FindMIDIDesc": {
+        "table_pair_offset": "0x0",
+        "table_base": "0x80130150",
+        "semantics": {
+          "table_guard_word_loads": [
+            "+0x8",
+            "+0x34"
+          ],
+          "table_body_word_reload": "+0x18",
+          "descriptor_fullword_key_load": "+0x20 from descriptor+0",
+          "result": "first matching guest word, otherwise0; first zero table word terminates; no six-slot bound"
+        },
+        "memory_effect": "Read-only table and selected descriptor fields."
+      }
+    }
+  },
+  "behavior_notes": [
+    "The signed16/index ByID API and sentinel/fullword/guest-record Desc API share a MAP-confirmed word table but are not interchangeable. No null-entry skip is added to ByID, and Desc receives no invented six-entry bound.",
+    "The linked incomplete-array minimum24B view binds the independently decoded retail8012FF98/prototype80130150 addresses through canonical ordinary RAM. It confirms an existing address alias and allocates/copies no data.",
+    "Both retained owners are canonical equivalents of the native bodies after name normalization. ByID substitutes RAM views only; Desc preserves its separate guard/body loads and unbounded sentinel traversal.",
+    "The unlisted batch38 duplicate's different unresolved native-pointer/table indirection is not claimed equivalent. Its source hashes and e035 Git lineage remain available; the listed batch35 owner is retained without weakening strict duplicate detection.",
+    "Private196B FindSoundEvent remains nonmatching across the bounded natural-source/profile checks and is excluded. No cross-game match, neighboring body, new numeric alias, original locals/types or physical source-folder claim is made."
+  ],
+  "original_comparisons": {
+    "new": 19584,
+    "cumulative": 2622666,
+    "input_instances": 3,
+    "distinct_executable_hashes": 2,
+    "scope": "Prototype, supplied retail base and explicitly byte-identical supplied US alias. Host reruns, compiler exploration, prior routines and routing guards add no duplicate credit."
+  }
+}

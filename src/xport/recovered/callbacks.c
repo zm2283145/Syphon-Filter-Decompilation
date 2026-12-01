@@ -822,6 +822,14 @@ case 0x800D9DE4u:
         if(argc<1u||args==0)return -1;
         if(result)*result=(uint32)sf_FindSoundBlockByNum((sint32)args[0]);else(void)sf_FindSoundBlockByNum((sint32)args[0]);
         return 1;
+    case 0x800c302cu:
+        if(argc<1u||args==0)return -1;
+        if(result)*result=(uint32)sf_FindMIDIByID((sint16)args[0]);else(void)sf_FindMIDIByID((sint16)args[0]);
+        return 1;
+    case 0x800c2fa8u:
+        if(argc<1u||args==0)return -1;
+        if(result)*result=sf_FindMIDIDesc((sint32)args[0]);else(void)sf_FindMIDIDesc((sint32)args[0]);
+        return 1;
     default:
         return 0;
     }

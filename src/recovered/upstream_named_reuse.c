@@ -515,3 +515,30 @@ sint32 FindSoundBlockByNum(sint32 a1)
     }
     return 0;
 }
+
+sint32 FindMIDIByID(sint16 sequence_id)
+{
+    sint32 index;
+    FUNCTION_MARKER(0x800C302Cu, "SCUS_942.40");
+    for (index = 0; index < 6; ++index)
+    {
+        uint32 record = SF_UPSTREAM_R32(SF_UPSTREAM_MIDI_DESCRIPTORS_ADDR + 4u * (uint32)index);
+        if (SF_UPSTREAM_RS16(record + 12u) == sequence_id)
+            return index;
+    }
+    return -1;
+}
+
+uint32 FindMIDIDesc(sint32 a1)
+{
+    FUNCTION_MARKER(0x800C2FA8u, "SCUS_942.40");
+    uint32 slot = SF_UPSTREAM_MIDI_DESCRIPTORS_ADDR;
+    while (SF_UPSTREAM_R32(slot))
+    {
+        uint32 record = SF_UPSTREAM_R32(slot);
+        if (SF_UPSTREAM_R32(record) == (uint32)a1)
+            return record;
+        slot += 4u;
+    }
+    return 0u;
+}

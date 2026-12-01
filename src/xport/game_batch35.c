@@ -428,11 +428,11 @@ sint32 sf_EGSDisplayAddPoly(sint32 a1, uint32 a2)
 uint32 sf_FindMIDIDesc(sint32 a1)
 {
     FUNCTION_MARKER(0x800C2FA8u, "SCUS_942.40");
-    uint32 slot = SF_ADDR_gMIDIDesc;
-    while (r_u32(slot))
+    uint32 slot = SF_UPSTREAM_MIDI_DESCRIPTORS_ADDR;
+    while (SF_UPSTREAM_R32(slot))
     {
-        uint32 record = r_u32(slot);
-        if (r_u32(record) == (uint32)a1)
+        uint32 record = SF_UPSTREAM_R32(slot);
+        if (SF_UPSTREAM_R32(record) == (uint32)a1)
             return record;
         slot += 4u;
     }

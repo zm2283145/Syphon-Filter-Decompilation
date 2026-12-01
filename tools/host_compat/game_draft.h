@@ -394,6 +394,8 @@ SF_TEST_EXPORT uint32 sf_EGSMemAvail(void);
 SF_TEST_EXPORT uint32 sf_EGSMemInit(uint32 address);
 SF_TEST_EXPORT uint32 sf_FindSoundBlockByID(sint32 key);
 SF_TEST_EXPORT sint32 sf_FindSoundBlockByNum(sint32 key);
+SF_TEST_EXPORT sint32 sf_FindMIDIByID(sint16 sequence_id);
+SF_TEST_EXPORT uint32 sf_FindMIDIDesc(sint32 key);
 SF_TEST_EXPORT sint32 sf_JoystickIsDirInputDeactivated(void);
 SF_TEST_EXPORT void sf_UnpauseTerrainStream(void);
 SF_TEST_EXPORT uint32 sf_ClearMIDIMuteStatus(void);

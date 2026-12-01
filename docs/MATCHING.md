@@ -1554,3 +1554,68 @@ cumulative. The upstream subset is 40 implementations / 1,900 bytes, leaving
 candidates, 125 nonmatches and 19 context blockers. No anonymous short body,
 original data, cross-game body or source-folder discovery gains credit.
 See [batch evidence](../config/reconstruction_batch32.json).
+
+## Upstream reuse batch 33: distinct MIDI lookup APIs
+
+Two existing SF1 source algorithms add 148 exact bytes: **195 routines /
+19,204 main-core bytes (1.9683%)**. Their complete intervals have unique full-byte
+hits, named prototype boundaries, complete returns and internal branch targets.
+
+| Routine | Retail | Prototype | Exact bytes |
+| --- | --- | --- | ---: |
+| FindMIDIByID | 0x800C302C | 0x800BE528 | 72 |
+| FindMIDIDesc | 0x800C2FA8 | 0x800BE4A4 | 76 |
+
+`FindMIDIByID` examines exactly six valid descriptor guest words, comparing the
+signed halfword at descriptor+12 with the signed16 input. It returns the first
+matching index0..5, or -1; it has no null-slot skip. A reviewed real caller in
+each executable loads a byte key, scales the returned index by four, then loads
+the corresponding shared-table descriptor.
+
+`FindMIDIDesc` instead stops at the first zero table word, compares the full
+descriptor word+0, and returns the first matching guest descriptor word or zero.
+Its distinct guard/body table loads are retained. The reviewed caller passes a
+full word, null-gates the returned descriptor, then reads its halfword+12.
+The existing machine-word signatures are preserved; original declarations are
+not recovered.
+
+Both prototype MAP listings name `gMIDIDesc`. Independently decoded address
+pairs bind retail `0x8012FF98` and prototype `0x80130150`, not a copied sound-bank
+relocation delta. The linked incomplete array describes a minimum24B word view
+through canonical RAM. This is neither the original allocation extent nor a
+six-entry limit on the sentinel scan. No storage, table contents, original
+descriptor layout or source-folder attribution is introduced. Its retail alias
+already existed; the numeric-alias count remains 169.
+
+The selected natural PSX-default profile matches all four integrated complete
+retail/prototype bodies, with no emitted assembly, constraints, fixed registers
+or toolchain changes. All 845 focused checks pass per host on Windows and Linux
+across 42 reused algorithms. The new cases cover signed16 extremes and upper-bit
+argument lookalikes, all six positions and a seventh-slot decoy, misses,
+duplicates/firstness, fullword keys and wrong fields, early sentinel stops and
+scans beyond six entries, table aliasing, retained high-window tokens,
+read-only state, optional results and arity guards. Both new searches retain
+the ordinary 160-step interpreter cap.
+
+The listed batch68 ID owner and batch35 descriptor owner remain canonical
+equivalents of the native bodies after name normalization. The unlisted batch38
+descriptor duplicate has different unresolved native-pointer/table indirection;
+its removal is not claimed unchanged equivalent C. Hashes and the prior Git
+revision preserve its source without weakening strict duplicate detection.
+
+All eight genuine objdiff reports were regenerated and freshly rebuilt ROM-free
+with compiler cache disabled. Another 81 completed-report, accounting, regional,
+inventory, naming and source-contract checks pass per host. The actual US
+report contains 281 build groups. The complete-index source-only gate is also
+required before publication. Japan/PAL
+coverage, the denominator, 1,972 provisional spans and 14 unidentified boundaries
+are unchanged. This batch adds 19,584 original-code comparisons once, for
+2,622,666 cumulative; host reruns and compiler trials add no duplicate credit.
+The upstream subset is 42 implementations / 2,048B; the remaining source queue
+has 1,288 items and the bounded audit has 25 raw-equal, 123 nonmatching and 19
+context-blocked candidates.
+
+The related private 196B `FindSoundEvent` remains nonmatching and excluded.
+Peer linked-list MIDI variants do not establish an SF1 array match. No
+neighboring code, original data or source-folder discovery gains credit.
+See [batch evidence](../config/reconstruction_batch33.json).

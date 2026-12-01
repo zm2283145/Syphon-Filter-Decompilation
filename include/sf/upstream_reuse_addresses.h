@@ -30,6 +30,7 @@
 extern uint32 gStaticChunk, gStaticChunkCurrent, gStaticChunkEnd, gEndOfMemory;
 extern uint8 sf_upstream_heap_boundary[];
 extern uint32 gVabBlock[];
+extern uint32 gMIDIDesc[];
 extern uint32 sf_upstream_global_excite_word;
 extern sint32 sf_upstream_midi_mute_view[17];
 #define SF_UPSTREAM_EXCITE_ADDR ((uint32)&sf_upstream_global_excite_word)
@@ -39,6 +40,7 @@ extern sint32 sf_upstream_midi_mute_view[17];
 #define SF_UPSTREAM_MEMORY_TOP_ADDR ((uint32)&gEndOfMemory)
 #define SF_UPSTREAM_HEAP_BOUNDARY_ADDR ((uint32)sf_upstream_heap_boundary)
 #define SF_UPSTREAM_SOUND_BLOCKS_ADDR ((uint32)gVabBlock)
+#define SF_UPSTREAM_MIDI_DESCRIPTORS_ADDR ((uint32)gMIDIDesc)
 #define SF_UPSTREAM_TERRAIN_PAUSE_ADDR ((uint32)&sf_stream_active.terrain_pause)
 #define SF_UPSTREAM_MIDI_MUTE_LAST_ADDR ((uint32)&sf_upstream_midi_mute_view[16])
 #elif defined(SF_PROTOTYPE_19981111)
@@ -49,6 +51,7 @@ extern sint32 sf_upstream_midi_mute_view[17];
 #define SF_UPSTREAM_MEMORY_TOP_ADDR 0x8010ff34u
 #define SF_UPSTREAM_HEAP_BOUNDARY_ADDR 0x80145bf0u
 #define SF_UPSTREAM_SOUND_BLOCKS_ADDR 0x801317c8u
+#define SF_UPSTREAM_MIDI_DESCRIPTORS_ADDR 0x80130150u
 #define SF_UPSTREAM_TERRAIN_PAUSE_ADDR 0x8010fa10u
 #define SF_UPSTREAM_MIDI_MUTE_LAST_ADDR 0x801078ccu
 #else
@@ -59,6 +62,7 @@ extern sint32 sf_upstream_midi_mute_view[17];
 #define SF_UPSTREAM_MEMORY_TOP_ADDR SF_ADDR_gEndOfMemory
 #define SF_UPSTREAM_HEAP_BOUNDARY_ADDR 0x8014c0a8u
 #define SF_UPSTREAM_SOUND_BLOCKS_ADDR SF_ADDR_gVabBlock
+#define SF_UPSTREAM_MIDI_DESCRIPTORS_ADDR SF_ADDR_gMIDIDesc
 #define SF_UPSTREAM_TERRAIN_PAUSE_ADDR SF_ADDR_gTerrainStreamPause
 #define SF_UPSTREAM_MIDI_MUTE_LAST_ADDR 0x8010df48u
 #endif

@@ -9,6 +9,8 @@ SF_API uint32_t EGSMemAvail(void);
 SF_API uint32_t EGSMemInit(uint32_t address);
 SF_API uint32_t FindSoundBlockByID(int32_t key);
 SF_API int32_t FindSoundBlockByNum(int32_t key);
+SF_API int32_t FindMIDIByID(int16_t sequence_id);
+SF_API uint32_t FindMIDIDesc(int32_t key);
 SF_API int32_t JoystickIsDirInputDeactivated(void);
 SF_API void UnpauseTerrainStream(void);
 SF_API uint32_t ClearMIDIMuteStatus(void);

@@ -1841,6 +1841,20 @@
       "size": 72,
       "target_sha256": "e1407571cbe8b315ec32380f13ae9ffc32c2506db4705b4181c7deef41dde54e",
       "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "FindMIDIByID",
+      "address": "0x800c302c",
+      "size": 72,
+      "target_sha256": "d8d8bb323a8254a42ea77da9048503f17f1f694b5f73b9af5515b7a599738416",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "FindMIDIDesc",
+      "address": "0x800c2fa8",
+      "size": 76,
+      "target_sha256": "03de8bccfbeebd0bb40da7c5c520fc81c8348239beb3b7e4b687078f74274cc7",
+      "compiler": "gcc-2.7.2-psx"
     }
   ],
   "external_functions": [
@@ -2687,6 +2701,14 @@
       "size": 64,
       "identity_evidence": "Both original MAP listings name the prototype base. Each complete lookup independently decodes the per-image LUI/ADDIU base, sixteen word-stride slots and field offset0/8. Confirms an existing retail address macro; no new numeric alias.",
       "extent": "Authored minimum64B guest-address word view through an incomplete linked array. No storage, table contents, original C declaration, full allocation extent, record type or source-folder claim."
+    },
+    {
+      "name": "gMIDIDesc",
+      "address": "0x8012ff98",
+      "prototype": "0x80130150",
+      "size": 24,
+      "identity_evidence": "Original name in both prototype MAP listings, complete per-image LUI/ADDIU address reconstruction in both searches, six word slots in ByID and a sentinel traversal in Desc. Confirms the existing retail address alias; no new numeric alias.",
+      "extent": "Minimum24B guest-word view through a linked incomplete array only. Desc is not bounded to six slots. No storage, table contents, full allocation extent, original declaration, descriptor type or source-folder claim."
     }
   ],
   "identity_alias_of": "SCUS_942.40_MAIN",

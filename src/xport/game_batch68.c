@@ -7,8 +7,8 @@ sint32 sf_FindMIDIByID(sint16 sequence_id)
     FUNCTION_MARKER(0x800C302Cu, "SCUS_942.40");
     for (index = 0; index < 6; ++index)
     {
-        uint32 table = *SF_DRAFT_PTR(uint32, SF_ADDR_gMIDIDesc + 4u * (uint32)index);
-        if (*SF_DRAFT_PTR(sint16, table + 12) == sequence_id)
+        uint32 record = SF_UPSTREAM_R32(SF_UPSTREAM_MIDI_DESCRIPTORS_ADDR + 4u * (uint32)index);
+        if (SF_UPSTREAM_RS16(record + 12u) == sequence_id)
             return index;
     }
     return -1;
