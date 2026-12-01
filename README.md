@@ -13,12 +13,12 @@ Each has independent fingerprints, regional linker bindings and a CI report.
 | --- | --- | ---: | ---: |
 | US supplied base | `SCUS_942.40_MAIN` | 212 | 20,740 / 975,656 (2.1257%) |
 | US v1.1 (identical executable) | `SCUS_942.40_REV1_MAIN` | 212 | 20,740 / 975,656 (2.1257%) |
-| Japan | `SLPS_022.16_MAIN` | 175 | 17,332 / 975,968 (1.7759%) |
-| PAL English | `SCES_019.10_MAIN` | 173 | 17,240 / 977,116 (1.7644%) |
-| PAL French | `SCES_019.11_MAIN` | 174 | 17,260 / 975,400 (1.7695%) |
-| PAL German | `SCES_019.12_MAIN` | 174 | 17,260 / 975,372 (1.7696%) |
-| PAL Italian | `SCES_019.13_MAIN` | 173 | 17,240 / 976,424 (1.7656%) |
-| PAL Spanish | `SCES_019.14_MAIN` | 173 | 17,240 / 976,424 (1.7656%) |
+| Japan | `SLPS_022.16_MAIN` | 176 | 17,432 / 975,968 (1.7861%) |
+| PAL English | `SCES_019.10_MAIN` | 174 | 17,340 / 977,116 (1.7746%) |
+| PAL French | `SCES_019.11_MAIN` | 175 | 17,360 / 975,400 (1.7798%) |
+| PAL German | `SCES_019.12_MAIN` | 175 | 17,360 / 975,372 (1.7798%) |
+| PAL Italian | `SCES_019.13_MAIN` | 174 | 17,340 / 976,424 (1.7759%) |
+| PAL Spanish | `SCES_019.14_MAIN` | 174 | 17,340 / 976,424 (1.7759%) |
 
 The US v1.1 entry is an explicit whole-executable identity alias of the supplied
 base inputs. Shared version totals are not additional unique reconstruction
@@ -91,8 +91,12 @@ Neither wrapper certifies SDK algorithms, data layout or runtime success.
 The retained tangent caller preserves fullword sine-then-cosine requests,
 mandatory output and zero-cosine status7 without division. Its named engine
 divider and SDK dependencies gain no additional C credit or inferred units.
+Its complete100B body also independently matches all six distinct non-US builds;
+the600 regional verification bytes are not additional unique reconstructed C.
+The complete inline regional evidence is compact JSON under the unchanged
+1 MiB source-file cap; every historical decoded proof and claim is retained.
 The unique complete168B pair disambiguates Off, whose standalone normalized
-shape is nonunique. These two routines remain uncredited outside US.
+shape is nonunique. Its regional counterparts are recorded separately.
 
 Three additional portable numeric candidates have scoped scalar behavior tests.
 They remain nonmatching and host-only; the production SDK routes are preserved.

@@ -3204,6 +3204,21 @@
         "review_evidence": "config/regional_shared_source.json",
         "status": "independent exact C proof required in build ledger"
       }
+    },
+    {
+      "name": "EGSMath_ValueTan",
+      "size": 100,
+      "compiler": "gcc-2.7.2-cdk",
+      "address": "0x800d9be4",
+      "target_sha256": "230e5eb7311694c3a8a9145e3424767f92da9cfb0cd0a46ebc069021c65e7461",
+      "regional_reuse": {
+        "source_address": "0x800d9464",
+        "source_target_sha256": "e53a1d91c8a2a6ddcb4eb630da255f13341ae55228b4d6be30b105010296d571",
+        "published_us_commit": "65db22218848c7e653e45953febee9867b00c32b",
+        "selection": "unique_complete100B_entry_with_complete168B_projection_caller_and_independent_callee_contexts",
+        "review_evidence": "config/regional_shared_source.json",
+        "status": "Source bindings independently reviewed; exact credit requires final per-version build/report."
+      }
     }
   ],
   "external_functions": [
@@ -4426,6 +4441,33 @@
       "name": "sf_clock_service_address",
       "address": "0x800d8f60",
       "status": "Exact fullword registration argument independently decoded from complete regional entry. Address-only code label; no callable callback interface, original regional name, algorithm or C claim. Regional context differences remain explicit in review evidence."
+    },
+    {
+      "name": "sf_rsin",
+      "address": "0x800eac94",
+      "published_us_commit": "65db22218848c7e653e45953febee9867b00c32b",
+      "identity_evidence": "Independently decoded genuine JAL in complete100B tangent entry; corresponding complete mapped dependency identity context is pinned inline in this version's EGSMath_ValueTan receipt in config/regional_shared_source.json. Context is reference-only, not a logical function boundary, original ABI/units, algorithm or callee C claim.",
+      "source_address": "0x800ea3a4",
+      "mapped_identity_context_size": 60,
+      "mapped_identity_context_sha256": "332abdc4f32ef4084616dfae52efcf090b1846b0f18dae55fc07344489b14b0b"
+    },
+    {
+      "name": "sub_800EA474",
+      "address": "0x800ead64",
+      "published_us_commit": "65db22218848c7e653e45953febee9867b00c32b",
+      "identity_evidence": "Independently decoded genuine JAL in complete100B tangent entry; corresponding complete mapped dependency identity context is pinned inline in this version's EGSMath_ValueTan receipt in config/regional_shared_source.json. Context is reference-only, not a logical function boundary, original ABI/units, algorithm or callee C claim.",
+      "source_address": "0x800ea474",
+      "mapped_identity_context_size": 160,
+      "mapped_identity_context_sha256": "ea053b329f6f8664ff7c6e3c6ad01a1b4135a8529b5ec4e61715134f948556b1"
+    },
+    {
+      "name": "sf_EGSMathFIXDiv",
+      "address": "0x800c7434",
+      "published_us_commit": "65db22218848c7e653e45953febee9867b00c32b",
+      "identity_evidence": "Independently decoded genuine JAL in complete100B tangent entry; corresponding complete mapped dependency identity context is pinned inline in this version's EGSMath_ValueTan receipt in config/regional_shared_source.json. Context is reference-only, not a logical function boundary, original ABI/units, algorithm or callee C claim.",
+      "source_address": "0x800c6d90",
+      "mapped_identity_context_size": 184,
+      "mapped_identity_context_sha256": "ed3183e8647c39cf1e52ef1cc34ab53c27020015f5481d2e10a6523e6377efb4"
     }
   ],
   "global_pointer": "0x80116550",

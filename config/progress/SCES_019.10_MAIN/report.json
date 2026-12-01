@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 1.7643759,
+    "fuzzy_match_percent": 1.7746102,
     "total_code": "977116",
-    "matched_code": "17240",
-    "matched_code_percent": 1.7643759,
+    "matched_code": "17340",
+    "matched_code_percent": 1.7746102,
     "matched_data_percent": 100.0,
     "total_functions": 1765,
-    "matched_functions": 173,
-    "matched_functions_percent": 9.8017,
+    "matched_functions": 174,
+    "matched_functions_percent": 9.858357,
     "complete_data_percent": 100.0,
-    "total_units": 260
+    "total_units": 261
   },
   "units": [
     {
@@ -12390,16 +12390,16 @@
     {
       "name": "core/__unrecovered_range_800D9E4C",
       "measures": {
-        "total_code": "340",
+        "total_code": "240",
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "340",
+          "size": "240",
           "metadata": {}
         }
       ],
@@ -12409,17 +12409,47 @@
           "size": "240",
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "sub_800D9F3C",
-          "size": "100",
-          "metadata": {},
-          "address": "240"
         }
       ],
       "metadata": {
         "complete": false,
         "source_path": "src/xport"
+      }
+    },
+    {
+      "name": "core/EGSMath_ValueTan",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "100",
+        "matched_code": "100",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "100",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSMath_ValueTan",
+          "size": "100",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/math_value_tan.c"
       }
     },
     {

@@ -35,6 +35,14 @@ changes still requiring the US source owner's review. Private header-override
 probes remain uncredited until the actual shared source independently rebuilds.
 New regional verification adds no unique reconstructed C bytes.
 
+The generated inline evidence ledger uses compact JSON with a final newline;
+all historical proof objects, reviews and claims remain fully decoded JSON,
+without compressed payloads or external references. After editing it, run
+`python tools/compact_regional_evidence.py` (or `--check` to check formatting).
+The formatter rejects duplicate keys rather than silently discarding evidence
+and enforces the unchanged source-only 1 MiB per-file limit. Pretty-printing
+for inspection is safe, but committing an expanded copy can exhaust that limit.
+
 The regional consumer processes published US rounds, not speculative upstream
 source. After reviewing the current backlog it waits for the US owner to supply
 the next pinned published commit and affected-routine list. Source-only regional
@@ -95,6 +103,20 @@ verification bytes and zero unique reconstructed bytes. The minimum four-byte
 head and eight-byte node/frame views establish no complete original
 declaration, allocation/capacity, physical source placement or portable
 host/guest/physical alias contract; no new caller or list-callee C is claimed.
+
+The tangent review consumes published US commit `65db222` and only its
+`EGSMath_ValueTan` 100-byte caller. Complete unique entries, complete168B
+projection-caller counterparts and all three genuine regional sine/cosine/engine
+bindings precede fresh exact linked C. Indexed signed-LH table-address roles
+are independently decoded; the generic matcher is unchanged. Mapped dependency
+contexts remain reference-only, including the engine's184B context rather than
+a claimed184B logical function. The six proofs add600 regional verification
+bytes and zero unique reconstructed bytes. The3,072 original/ordered-effect
+model cases are not additional direct host-C comparisons or callee credit.
+All historical209-census aggregate fields, root reviewed pin, exclusions,
+identity alias and prior proofs remain unchanged historical snapshots; the
+new subset review is not a full212-routine census. The two newer US20/48B SDK
+wrappers remain outside this regional review.
 
 The overlay file inventory is in `config/regional_overlay_inventory.json`.
 All 18 overlays are identical across the three supplied US input sets. Japan

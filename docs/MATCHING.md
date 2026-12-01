@@ -2395,3 +2395,54 @@ Neither host skips any tangent caller/probe test. The11 source/artifact guards
 also pass independently on each host and are included in those final totals,
 not extra behavior-comparison credit. Source-only staging and independently
 confirmed remote publication remain separate final gates.
+
+### Round47: lossless regional evidence and tangent counterparts
+
+The independently exact six-region tangent preflight originally remained
+private and uncredited: its complete inline receipts would grow the existing
+1,045,083B indented ledger to1,143,841B, exceeding the unchanged1 MiB source
+guard by95,265B. No receipt was discarded and no cap or matching rule raised.
+Canonical compact JSON reduces the original ledger to712,810B. Independent
+whole-object and non-whitespace-token comparisons preserve every historical
+proof, claim, string and review exactly. No schema, compressed payload,
+deduplication, split storage or new reference mechanism is introduced.
+
+The canonical writer rejects duplicate evidence keys before they could be
+silently lost, and uses the existing source-only validator before writing.
+Focused regressions cover legacy/compact full-ledger loading, rejection of
+duplicate nested proof fields, the original expanded-ledger size failure and
+the exact unchanged byte limit, including escaped Unicode. The final inline
+ledger contains all six complete receipts, an explicit subset review and the
+integrator's disposition:776,632B with271,944B remaining under the same cap.
+Removing only those seven additions restores the entire old decoded ledger.
+Historical209-census fields and exclusions are not rewritten as a212 census.
+
+Only the existing tracked100B `EGSMath_ValueTan` source is configured in six
+additional versions: Japan800D9B04, English800D9F3C, French800D9B74,
+German800D9BE4, Italian800D9F84 and Spanish800DA07C. Independently complete
+unique168B callers and real JALs20/32/48 corroborate each entry. All18 new
+external bindings have whole independently qualified SDK/engine contexts.
+The signed-LH table-address qualification does not silently alter the generic
+normalizer. Neither those contexts nor their following bytes gain C credit;
+the mapped184B engine context still does not establish a184B function.
+Source, headers, inventories, global symbols and both US configurations remain
+unchanged. Three thousand seventy-two regional original/ordered-effect model
+cases are separate evidence, not new direct host-C comparison credit.
+
+Configured regional targets become1,048: JP176/17,432B,
+E/I/S174/17,340B and F/G175/17,360B. These600 regional verification bytes
+add zero unique reconstructed C. US212/20,740B, retained57/3,460B,
+1,273-source backlog and2,736,138 direct original-versus-C comparisons remain
+unchanged. All eight final executable-backed reports, fresh cache-disabled C,
+metadata/source gates and actual remote publication are separate requirements.
+
+At source digest
+`67eb7ce74659685e82c590aca5e3f5edc469af3a9262bc6e78bc9c7fe2c7a7d0`,
+all eight executable-backed reports and all eight fresh cache-disabled C
+verifications passed. Every previous per-function build-ledger row remains
+identical. The15 focused storage/tangent checks passed on each host without
+skips. Final source/provenance/policy checks passed242 on Linux without skips;
+Windows passed240 with two existing filesystem-symlink privilege skips, both
+executed successfully on Linux. No storage, tangent or model check was skipped.
+Normal personal-main push, canonical remote/REST verification and exact-head
+hosted CI are checked separately after the source-only commit.
