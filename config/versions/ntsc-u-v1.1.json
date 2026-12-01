@@ -1926,6 +1926,19 @@
       "prototype_target_sha256": "ddca83c77980fa1d1ba80bda3febb5bd2b146a4b0974f7af73e0303742616e8d",
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": []
+    },
+    {
+      "name": "EGSDisplayRegisterInfraredModel",
+      "address": "0x800d0d90",
+      "prototype": "0x800cb060",
+      "size": 12,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "1a670c789d6b2888ffd7306484372213d723269b06bf5405c59a392e002d0ad2",
+      "prototype_target_sha256": "12bf35d431c1686ad7aad4cfcf24c4bf6681befd0e761b9bdf67dc3a909f345f"
     }
   ],
   "external_functions": [
@@ -2801,6 +2814,13 @@
       "prototype": "0x80121158",
       "size": 4,
       "status": "Authored incomplete ordinary-RAM root through existing owner, not a new allocation. Both full original routines prove low-byte index<7,20-byte stride and RGB bytes4/5/6. Original static name/type/extent/source file unknown."
+    },
+    {
+      "name": "gInfraredModel",
+      "address": "0x80116520",
+      "prototype": "0x8010fe74",
+      "size": 4,
+      "status": "Original name confirmed in both MAP listings and by the complete registration store. Authored minimum4B word access through existing RAM owner; original declaration/type/allocation/source folder unknown."
     }
   ],
   "identity_alias_of": "SCUS_942.40_MAIN",

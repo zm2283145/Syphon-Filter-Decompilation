@@ -1425,7 +1425,7 @@ uint32 sf_LevelGameObjectIsInvisibleClass(sint16 index);
 
 sint32 sub_8014CC70(void);
 
-void sub_800D0D90(uint32 resource);
+void sf_EGSDisplayRegisterInfraredModel(uint32 model);
 
 uint32 sub_800EC874(uint32 destination, uint32 source);
 

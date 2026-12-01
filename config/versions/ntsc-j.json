@@ -2724,6 +2724,393 @@
         "dependencies": [],
         "status": "independent exact C proof required in build ledger"
       }
+    },
+    {
+      "name": "GameSysJoystickGetMode",
+      "address": "0x80035a60",
+      "size": 16,
+      "target_sha256": "07514590764430843f6bda9691a255cba9dc35ff76d1c25f2f899c18b5a040f4",
+      "regional_reuse": {
+        "source_address": "0x800354D8",
+        "source_target_sha256": "af459bdebf5613acc646a870d66cb15831ca2270dc52b93008ae39f7f23739e5",
+        "selection": "complete_normalized_window_with_independent_complete_caller_and_direct_JAL",
+        "status": "independent exact C proof required in build ledger",
+        "review_evidence": "config/regional_shared_source.json"
+      }
+    },
+    {
+      "name": "GameCameraGetMode",
+      "address": "0x8001cedc",
+      "size": 16,
+      "target_sha256": "a866046eb8aa0ad7845a997155f63f46ee129f3e8aac4b85c7abbfa9cb5a7a37",
+      "regional_reuse": {
+        "source_address": "0x8001C950",
+        "source_target_sha256": "4f28826ced42108413415779d20ca69ca31137e6754f09a4be9889b82f788275",
+        "selection": "complete_normalized_window_with_independent_complete_caller_and_direct_JAL",
+        "status": "independent exact C proof required in build ledger",
+        "review_evidence": "config/regional_shared_source.json"
+      }
+    },
+    {
+      "name": "GameCameraRequestCut",
+      "address": "0x80020768",
+      "size": 20,
+      "target_sha256": "04aa11a0916a486d8109896cfb8838f4f6097622f1ea8c0eab73ecde63e4b5a3",
+      "compiler": "gcc-2.7.2-psx",
+      "regional_reuse": {
+        "source_address": "0x800201DC",
+        "source_target_sha256": "526b905867d6c5df9a542666f62a6a1285c198e3bbabaa98c7c62465e40cb3ce",
+        "selection": "complete_normalized_window_with_independent_complete_caller_and_direct_JAL",
+        "status": "independent exact C proof required in build ledger",
+        "review_evidence": "config/regional_shared_source.json"
+      }
+    },
+    {
+      "name": "GameCameraRequestGetBehind",
+      "address": "0x8002079c",
+      "size": 20,
+      "target_sha256": "c3b201ec7598c0a1733453ca916457985ca90bd85afe9ffd2fde69ae86eb73f4",
+      "compiler": "gcc-2.7.2-psx",
+      "regional_reuse": {
+        "source_address": "0x80020210",
+        "source_target_sha256": "3c1edc849337238e21a55ae447039a858fcbaa9f96a34799602489f059fb04f4",
+        "selection": "complete_normalized_window_with_independent_complete_caller_and_direct_JAL",
+        "status": "independent exact C proof required in build ledger",
+        "review_evidence": "config/regional_shared_source.json"
+      }
+    },
+    {
+      "name": "CdStatus",
+      "address": "0x800edc24",
+      "size": 16,
+      "target_sha256": "2877a7717c1556571c4ea6cb5a2137740a18ebfea8b6da278c340d74071ace9b",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "regional_reuse": {
+        "source_address": "0x800ed414",
+        "source_target_sha256": "14e976eadba32bf6f9d0906d048c3685c31c0c02d7a478b03471bbc1cb9255c4",
+        "selection": "complete_normalized_window_with_independent_complete_caller_and_direct_JAL",
+        "status": "independent exact C proof required in build ledger",
+        "review_evidence": "config/regional_shared_source.json"
+      }
+    },
+    {
+      "name": "EGSDisplayFogOn",
+      "address": "0x800cbb08",
+      "size": 16,
+      "target_sha256": "5c568777368c26b5a5613323f310d7930d29f17825893cf9b63a4137bc63e7d4",
+      "compiler": "gcc-2.7.2-cdk",
+      "regional_reuse": {
+        "source_address": "0x800cb570",
+        "source_target_sha256": "5c568777368c26b5a5613323f310d7930d29f17825893cf9b63a4137bc63e7d4",
+        "selection": "complete_normalized_window_with_independent_complete_caller_and_direct_JAL",
+        "status": "independent exact C proof required in build ledger",
+        "review_evidence": "config/regional_shared_source.json"
+      }
+    },
+    {
+      "name": "EGSDisplayPointSourceParams",
+      "address": "0x800cdbd0",
+      "size": 12,
+      "target_sha256": "7bdb11009a325054a69e084eb418022653d0a10902883b178ba63ce9eef3eb0b",
+      "compiler": "gcc-2.7.2-cdk",
+      "regional_reuse": {
+        "source_address": "0x800cd624",
+        "source_target_sha256": "7bdb11009a325054a69e084eb418022653d0a10902883b178ba63ce9eef3eb0b",
+        "selection": "complete_normalized_window_with_independent_complete_caller_and_direct_JAL",
+        "status": "independent exact C proof required in build ledger",
+        "review_evidence": "config/regional_shared_source.json"
+      }
+    },
+    {
+      "name": "MovementBasicInfoReset",
+      "address": "0x8004890c",
+      "size": 156,
+      "target_sha256": "fe9469edf2d1b8bbdcd572363ba1d15f7aed5bd121e9106f1972928707ebf36e",
+      "compiler": "gcc-2.7.2-cdk",
+      "regional_reuse": {
+        "source_address": "0x800482b8",
+        "source_target_sha256": "fe9469edf2d1b8bbdcd572363ba1d15f7aed5bd121e9106f1972928707ebf36e",
+        "selection": "complete_normalized_window_with_independent_complete_caller_and_direct_JAL",
+        "status": "independent exact C proof required in build ledger",
+        "review_evidence": "config/regional_shared_source.json"
+      }
+    },
+    {
+      "name": "getShift",
+      "address": "0x80055b84",
+      "size": 28,
+      "target_sha256": "a78e0b598409ee3c8c860f3690afd22d42d89101faee721bb97d674acc70b317",
+      "compiler": "gcc-2.7.2-cdk",
+      "regional_reuse": {
+        "source_address": "0x80055530",
+        "source_target_sha256": "a78e0b598409ee3c8c860f3690afd22d42d89101faee721bb97d674acc70b317",
+        "selection": "complete_normalized_window_with_independent_complete_caller_and_direct_JAL",
+        "status": "independent exact C proof required in build ledger",
+        "review_evidence": "config/regional_shared_source.json"
+      }
+    },
+    {
+      "name": "SetGlobalExcite",
+      "address": "0x800c62a8",
+      "size": 36,
+      "target_sha256": "8000d75396f2162d959a7a760bdbc2b12746ce5e2057a8a6a6c78cff488ab87d",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "regional_reuse": {
+        "source_address": "0x800c5d04",
+        "source_target_sha256": "6a9145ba8fd526675da3f8441f8a356d0d6e78335ccace6dbdbd3ad48d13c4f8",
+        "selection": "complete_normalized_window_with_independent_complete_caller_and_direct_JAL",
+        "status": "independent exact C proof required in build ledger",
+        "review_evidence": "config/regional_shared_source.json"
+      }
+    },
+    {
+      "name": "GetGlobalExcite",
+      "address": "0x800c62cc",
+      "size": 12,
+      "target_sha256": "00088e587b708b045482c480e1daf8cbf7100b9d6fb34e43a03e8bacf294d625",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "regional_reuse": {
+        "source_address": "0x800c5d28",
+        "source_target_sha256": "1d43e295dc3a7ff3cefd5fc68903ca6ddd60dbd006c4737b5a62da6410578e20",
+        "selection": "complete_normalized_window_with_independent_complete_caller_and_direct_JAL",
+        "status": "independent exact C proof required in build ledger",
+        "review_evidence": "config/regional_shared_source.json"
+      }
+    },
+    {
+      "name": "SysSetMusicExciteLevel",
+      "address": "0x8006d5a4",
+      "size": 32,
+      "target_sha256": "5c50d97b9af29d64fb52dc964e3d3be757f1b919b2b0d6f0e48e6550bec5106a",
+      "compiler": "gcc-2.7.2-cdk",
+      "regional_reuse": {
+        "source_address": "0x8006cf48",
+        "source_target_sha256": "6f0206208a902bc2c68f85bdcef56f8223507f3b41368bcab49835fc39262689",
+        "selection": "complete_normalized_window_with_independent_complete_caller_and_direct_JAL",
+        "status": "independent exact C proof required in build ledger",
+        "review_evidence": "config/regional_shared_source.json"
+      }
+    },
+    {
+      "name": "FindSoundBlockByID",
+      "address": "0x800c3484",
+      "size": 72,
+      "target_sha256": "c7f28c09cc34a4c94df81bce06fc4fa6bb43425833f87f0e74a334d639e91f10",
+      "compiler": "gcc-2.7.2-psx",
+      "regional_reuse": {
+        "source_address": "0x800c2ee0",
+        "source_target_sha256": "e258bccdb2e3f260d04a657c7cb171e1e0542aa84a8313ac1a04a518d57fc88d",
+        "selection": "complete_normalized_window_with_independent_complete_caller_and_direct_JAL",
+        "status": "independent exact C proof required in build ledger",
+        "review_evidence": "config/regional_shared_source.json"
+      }
+    },
+    {
+      "name": "FindMIDIByID",
+      "address": "0x800c35d0",
+      "size": 72,
+      "target_sha256": "9998b587723f052b95f75264c9db8ab987177dc474d108fee22c246e14923dbd",
+      "compiler": "gcc-2.7.2-psx",
+      "regional_reuse": {
+        "source_address": "0x800c302c",
+        "source_target_sha256": "d8d8bb323a8254a42ea77da9048503f17f1f694b5f73b9af5515b7a599738416",
+        "selection": "complete_normalized_window_with_independent_complete_caller_and_direct_JAL",
+        "status": "independent exact C proof required in build ledger",
+        "review_evidence": "config/regional_shared_source.json"
+      }
+    },
+    {
+      "name": "EGSGeometry_GetFuzzyDistancePoint2Point",
+      "address": "0x800e0a04",
+      "size": 148,
+      "target_sha256": "19d2325db192c73a62a944ca19b5a2c4d077c48f4f808e3599fe0f69255596b2",
+      "compiler": "gcc-2.7.2-psx",
+      "regional_reuse": {
+        "source_address": "0x800e0364",
+        "source_target_sha256": "19d2325db192c73a62a944ca19b5a2c4d077c48f4f808e3599fe0f69255596b2",
+        "selection": "complete_normalized_window_with_independent_complete_caller_and_direct_JAL",
+        "status": "independent exact C proof required in build ledger",
+        "review_evidence": "config/regional_shared_source.json"
+      }
+    },
+    {
+      "name": "MovementGobjUpdateMovement",
+      "address": "0x80049ce4",
+      "size": 228,
+      "target_sha256": "e3d7e605a90311bf5b7198d3de5ca499e2e188cba63533d262fa27bc73e175e1",
+      "compiler": "gcc-2.7.2-psx",
+      "regional_reuse": {
+        "source_address": "0x80049690",
+        "source_target_sha256": "e3d7e605a90311bf5b7198d3de5ca499e2e188cba63533d262fa27bc73e175e1",
+        "selection": "complete_normalized_window_with_independent_complete_caller_and_direct_JAL",
+        "status": "independent exact C proof required in build ledger",
+        "review_evidence": "config/regional_shared_source.json"
+      }
+    },
+    {
+      "name": "MovementBasicInfoUpdateCurrent",
+      "address": "0x80048a74",
+      "size": 136,
+      "target_sha256": "9430a60cbcbe22c72c11e46a5e5682f35402d14545f9d2565ef12d5f05c6d58d",
+      "compiler": "gcc-2.7.2-psx",
+      "regional_reuse": {
+        "source_address": "0x80048420",
+        "source_target_sha256": "9430a60cbcbe22c72c11e46a5e5682f35402d14545f9d2565ef12d5f05c6d58d",
+        "selection": "complete_normalized_window_with_independent_complete_caller_and_direct_JAL",
+        "status": "independent exact C proof required in build ledger",
+        "review_evidence": "config/regional_shared_source.json"
+      }
+    },
+    {
+      "name": "EGSDisplayGetHA",
+      "address": "0x800cbc74",
+      "size": 68,
+      "target_sha256": "2d118b57b8d7476917d9e8d717993a7d256f26f65ba3b2693c2ec9170fd01c9f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "regional_reuse": {
+        "source_address": "0x800cb6dc",
+        "source_target_sha256": "2d118b57b8d7476917d9e8d717993a7d256f26f65ba3b2693c2ec9170fd01c9f",
+        "selection": "complete_normalized_window_with_independent_complete_caller_and_direct_JAL",
+        "status": "independent exact C proof required in build ledger",
+        "review_evidence": "config/regional_shared_source.json"
+      }
+    },
+    {
+      "name": "EGSDisplayHAStop",
+      "address": "0x800cbf2c",
+      "size": 160,
+      "target_sha256": "b87bb456d5ebbf36b6405f965cc897bfa0106ee202d87bc2220742515906f3b6",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "regional_reuse": {
+        "source_address": "0x800cb994",
+        "source_target_sha256": "8acc4222947daaf77eefaeef3ac010309874539833c6636479c9a8223c9322ab",
+        "selection": "complete_normalized_window_with_independent_complete_caller_and_direct_JAL",
+        "status": "independent exact C proof required in build ledger",
+        "review_evidence": "config/regional_shared_source.json"
+      }
+    },
+    {
+      "name": "TextSetWindowColor",
+      "address": "0x8008542c",
+      "size": 72,
+      "target_sha256": "13b71a687b97b5017b7ce32ebd1d244cbd9a4f20af8140c1c06cf0ee2ae64d77",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "regional_reuse": {
+        "source_address": "0x80084dd0",
+        "source_target_sha256": "c5172fa1d8c16ce85c0a645c687657ede47daa6fc8a4bef1021ec486e9b4b4e3",
+        "selection": "complete_normalized_window_with_independent_complete_caller_and_direct_JAL",
+        "status": "independent exact C proof required in build ledger",
+        "review_evidence": "config/regional_shared_source.json"
+      }
+    },
+    {
+      "name": "JoystickDirInputDeactivate",
+      "address": "0x80035a94",
+      "size": 24,
+      "target_sha256": "8e8d043beeb6d42f581f60c997dd59eb1ad61a0d2fdc7459980278dfcad058a4",
+      "compiler": "gcc-2.7.2-cdk",
+      "regional_reuse": {
+        "source_address": "0x8003550c",
+        "source_target_sha256": "f95a40fdde09d1358e0dea2b1811ce649d16ff383281573b067e9fac3335b11c",
+        "selection": "complete_normalized_window_with_independent_complete_caller_and_direct_JAL",
+        "review_evidence": "config/regional_shared_source.json",
+        "source_dependency_commit": "15625a423a6001239c036406dd1bf321b7479d6f",
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSDisplayGetPointSector",
+      "address": "0x800cd26c",
+      "size": 212,
+      "target_sha256": "f34e3f8f6011f623ee3c01eeaa15c3a21652d015195f68aa721bd15e992c819a",
+      "compiler": "gcc-2.7.2-cdk",
+      "regional_reuse": {
+        "source_address": "0x800cccd4",
+        "source_target_sha256": "50c6908311c9d078a42dde542023a85b70d80d024ecba1460557abe08b7da78d",
+        "selection": "complete_normalized_window_with_independent_complete_caller_and_direct_JAL",
+        "review_evidence": "config/regional_shared_source.json",
+        "source_dependency_commit": "15625a423a6001239c036406dd1bf321b7479d6f",
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "GameCameraGetPrimaryGobj",
+      "address": "0x80020ca0",
+      "size": 16,
+      "target_sha256": "c0d0410b70f71e4f5da2a0437e64151d6f149f9ed374a757c181de59dc197eac",
+      "compiler": "gcc-2.7.2-cdk",
+      "regional_reuse": {
+        "source_address": "0x80020714",
+        "source_target_sha256": "9d2bdb6d37fef72a07d912603e2ff52e06784ca21ecfea6530fd1a92b7004303",
+        "selection": "complete_normalized_window_with_independent_complete_caller_and_direct_JAL",
+        "review_evidence": "config/regional_shared_source.json",
+        "source_dependency_commit": "15625a423a6001239c036406dd1bf321b7479d6f",
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "JoystickDeactivateMenu",
+      "address": "0x80035b14",
+      "size": 16,
+      "target_sha256": "b535b975aeacf631bdd0488a390ee9f6e16d107d4ea38218f19e339fb49fc064",
+      "compiler": "gcc-2.7.2-cdk",
+      "regional_reuse": {
+        "source_address": "0x8003558c",
+        "source_target_sha256": "5d73ff3a11998c12aa2ed94250e2d40bcdade25af74bf2f632cf758db5d74746",
+        "selection": "complete_normalized_window_with_independent_complete_caller_and_direct_JAL",
+        "review_evidence": "config/regional_shared_source.json",
+        "source_dependency_commit": "15625a423a6001239c036406dd1bf321b7479d6f",
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "UnpauseTerrainStream",
+      "address": "0x8008351c",
+      "size": 20,
+      "target_sha256": "ff6799f53a2249e2ac134611c47a5992f2e509763515e0566a38c988f1707e33",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "regional_reuse": {
+        "source_address": "0x80082ec0",
+        "source_target_sha256": "35c696ce72f9c8627f5cc36e9d77d30fd88fbb73f3a6e554fe5a5eb1ca556d0a",
+        "selection": "complete_normalized_window_with_independent_complete_caller_and_direct_JAL",
+        "review_evidence": "config/regional_shared_source.json",
+        "source_dependency_commit": "15625a423a6001239c036406dd1bf321b7479d6f",
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "JoystickIsDirInputDeactivated",
+      "address": "0x80035aac",
+      "size": 104,
+      "target_sha256": "68ed47a2cdb6e8411b2ef92e5058117f230811ae24e3af748ddcedf1dcdee833",
+      "compiler": "gcc-2.7.2-cdk",
+      "regional_reuse": {
+        "source_address": "0x80035524",
+        "source_target_sha256": "87b684e5d6761d78a14ee261d8ee5a739bae63d74769698da740312f6188b1b9",
+        "selection": "complete_normalized_window_with_independent_complete_caller_and_direct_JAL",
+        "review_evidence": "config/regional_shared_source.json",
+        "source_dependency_commit": "15625a423a6001239c036406dd1bf321b7479d6f",
+        "status": "independent exact C proof required in build ledger"
+      }
     }
   ],
   "external_functions": [
@@ -5467,6 +5854,54 @@
           }
         ]
       }
+    },
+    {
+      "name": "sf_joystick_control",
+      "original_name": null,
+      "address": "0x8010c1e0",
+      "prototype": "0x801056CC",
+      "size": 12,
+      "identity_evidence": "reviewed paired mode setter/getter references; authored partial view with unknown original global name",
+      "inferred_type": "mode word, opaque word, current binding pointer"
+    },
+    {
+      "name": "CD_status",
+      "address": "0x801154f4",
+      "prototype": "0x8010E664",
+      "size": 1,
+      "note": "Direct MAP name; minimum byte view."
+    },
+    {
+      "name": "sf_upstream_global_excite_word",
+      "address": "0x80116b60",
+      "prototype": "0x8010fd78",
+      "size": 4,
+      "original_name": null,
+      "identity_evidence": "The complete named setter SW and getter LBU independently resolve to the same address using each executable's actual startup GP.",
+      "extent": "Authored minimum ordinary-RAM view: setter writes four bytes; getter reads one. Original global identifier, type, allocation extent and source ownership remain unknown. No extra host storage."
+    },
+    {
+      "name": "gVabBlock",
+      "address": "0x80131888",
+      "prototype": "0x801317c8",
+      "size": 64,
+      "identity_evidence": "Both original MAP listings name the prototype base. Each complete lookup independently decodes the per-image LUI/ADDIU base, sixteen word-stride slots and field offset0/8. Confirms an existing retail address macro; no new numeric alias.",
+      "extent": "Authored minimum64B guest-address word view through an incomplete linked array. No storage, table contents, original C declaration, full allocation extent, record type or source-folder claim."
+    },
+    {
+      "name": "gMIDIDesc",
+      "address": "0x80130690",
+      "prototype": "0x80130150",
+      "size": 24,
+      "identity_evidence": "Original name in both prototype MAP listings, complete per-image LUI/ADDIU address reconstruction in both searches, six word slots in ByID and a sentinel traversal in Desc. Confirms the existing retail address alias; no new numeric alias.",
+      "extent": "Minimum24B guest-word view through a linked incomplete array only. Desc is not bounded to six slots. No storage, table contents, full allocation extent, original declaration, descriptor type or source-folder claim."
+    },
+    {
+      "name": "sf_upstream_text_windows",
+      "address": "0x80121638",
+      "prototype": "0x80121158",
+      "size": 4,
+      "status": "Authored incomplete ordinary-RAM root through existing owner, not a new allocation. Both full original routines prove low-byte index<7,20-byte stride and RGB bytes4/5/6. Original static name/type/extent/source file unknown."
     }
   ],
   "reuse_baseline": {

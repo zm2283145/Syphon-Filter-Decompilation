@@ -1,5 +1,6 @@
 #include "symbol_addresses.h"
 #include "game_draft.h"
+#include "sf/upstream_reuse_ram.h"
 
 static void sf_init_load_model_variant(uint32 offset, uint32 name_field)
 {
@@ -44,7 +45,7 @@ sint32 sub_8014CC70(void)
     else
         name = 0x8014C260u;
     if (sf_EGSHogGetBlockByName((sint32)r_u32(SF_ADDR_gPermHogFile), (sint32)name, sf_draft_guest_address(&resource)) == 0)
-        sub_800D0D90(resource);
+        sf_EGSDisplayRegisterInfraredModel(resource);
     if ((sint32)r_u32(0x80116B14u) > 0)
     {
         do
@@ -67,10 +68,10 @@ sint32 sub_8014CC70(void)
     return 0;
 }
 
-void sub_800D0D90(uint32 resource)
+void sf_EGSDisplayRegisterInfraredModel(uint32 model)
 {
-    FUNCTION_MARKER(0x800D0D90u, "SCUS_942.40.DEP");
-    w_u32(0x80116520u, resource);
+    FUNCTION_MARKER(0x800D0D90u, "SCUS_942.40");
+    SF_UPSTREAM_INFRARED_MODEL = model;
 }
 
 uint32 sub_800EC874(uint32 destination, uint32 source)

@@ -708,6 +708,12 @@ sint32 EGSDisplayGetHA(sint32 a1, sint32 a2)
     return 0;
 }
 
+void EGSDisplayRegisterInfraredModel(uint32 model)
+{
+    FUNCTION_MARKER(0x800D0D90u, "SCUS_942.40");
+    SF_UPSTREAM_INFRARED_MODEL = model;
+}
+
 uint32 TextSetWindowColor(uint8 index, sint8 red, sint8 green, sint8 blue)
 {
     SfTextWindowView20 *window = sf_upstream_window_for_index(index);

@@ -211,7 +211,7 @@ void sf_DoSortHMD(uint32 a1, sint32 a2, sint32 a3, sint32 a4);
 sint32 sub_800D0000(void);
 sint32 sub_800D0028(sint32 a1);
 sint32 sub_800D0058(sint32 a1, uint32 a2, sint32 a3);
-void sub_800D0D90(uint32 resource);
+void sf_EGSDisplayRegisterInfraredModel(uint32 model);
 uint32 sf_EGSDisplayAnimateHMD(uint32 arg0);
 sint32 sf_EGSDisplayHAnimate(sint32 a1, sint32 a2, sint8 a3);
 uint32 sub_800D1608(uint32 a1, uint32 a2);
@@ -1023,7 +1023,7 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800D0D90u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        sub_800D0D90((uint32)args[0]); *result = 0;
+        sf_EGSDisplayRegisterInfraredModel((uint32)args[0]); *result = 0;
         return 1;
     case 0x800D0DA8u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);

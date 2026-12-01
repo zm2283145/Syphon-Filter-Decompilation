@@ -1,6 +1,6 @@
 {
   "version": "SCES_019.13_MAIN",
-  "source_digest": "d90efffe63f294714a1d360ae983884cc298f22b7bea75be6180a33c59abbdef",
+  "source_digest": "a009c7810ded22a5cf1d0a9c9fb9f6a1a7c39b934a11aaaf4d52fe20c0450e19",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -1884,6 +1884,306 @@
       "target_size": 84,
       "compiled_size": 84,
       "compiled_sha256": "8be91c9264b06114f22413ef1b095d508ce1272673a3d141a6f99e1e6f3f1807",
+      "exact": true
+    },
+    {
+      "name": "GameSysJoystickGetMode",
+      "source_path": "src/recovered/joystick.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80035d5c",
+      "target_size": 16,
+      "compiled_size": 16,
+      "compiled_sha256": "c2588cd3aeb05b812069baf767ceff1f1d741007290681e0d07d6a745cfd4f2e",
+      "exact": true
+    },
+    {
+      "name": "GameCameraGetMode",
+      "source_path": "src/recovered/camera_calls.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x8001d1d4",
+      "target_size": 16,
+      "compiled_size": 16,
+      "compiled_sha256": "1f7f4056ccec9b887b724b34f5180aa26492ee26039ae95cc61b31a1d69bbf48",
+      "exact": true
+    },
+    {
+      "name": "GameCameraRequestGetBehind",
+      "source_path": "src/recovered/camera_cut.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80020a94",
+      "target_size": 20,
+      "compiled_size": 20,
+      "compiled_sha256": "b71bda249fa1ccfea8893de268ab3ce544737f8e359073154f5d254448603372",
+      "exact": true
+    },
+    {
+      "name": "CdStatus",
+      "source_path": "src/recovered/sdk_scalar_getters.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800ee0e4",
+      "target_size": 16,
+      "compiled_size": 16,
+      "compiled_sha256": "89e21143c0ae83acdbdd518e2a47c5ee72ec82792711c03164e8485e4e816f84",
+      "exact": true
+    },
+    {
+      "name": "EGSDisplayFogOn",
+      "source_path": "src/recovered/upstream_named_reuse.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800cbc80",
+      "target_size": 16,
+      "compiled_size": 16,
+      "compiled_sha256": "5c568777368c26b5a5613323f310d7930d29f17825893cf9b63a4137bc63e7d4",
+      "exact": true
+    },
+    {
+      "name": "EGSDisplayPointSourceParams",
+      "source_path": "src/recovered/upstream_named_reuse.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800cdd48",
+      "target_size": 12,
+      "compiled_size": 12,
+      "compiled_sha256": "7bdb11009a325054a69e084eb418022653d0a10902883b178ba63ce9eef3eb0b",
+      "exact": true
+    },
+    {
+      "name": "MovementBasicInfoReset",
+      "source_path": "src/recovered/upstream_named_reuse.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80048c10",
+      "target_size": 156,
+      "compiled_size": 156,
+      "compiled_sha256": "fe9469edf2d1b8bbdcd572363ba1d15f7aed5bd121e9106f1972928707ebf36e",
+      "exact": true
+    },
+    {
+      "name": "getShift",
+      "source_path": "src/recovered/upstream_named_reuse.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80055e88",
+      "target_size": 28,
+      "compiled_size": 28,
+      "compiled_sha256": "a78e0b598409ee3c8c860f3690afd22d42d89101faee721bb97d674acc70b317",
+      "exact": true
+    },
+    {
+      "name": "SetGlobalExcite",
+      "source_path": "src/recovered/upstream_named_reuse.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800c639c",
+      "target_size": 36,
+      "compiled_size": 36,
+      "compiled_sha256": "d95feca82a3d08a8988925bb15f4f6e568539f3d09edd574ce990c16fa531712",
+      "exact": true
+    },
+    {
+      "name": "GetGlobalExcite",
+      "source_path": "src/recovered/upstream_named_reuse.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800c63c0",
+      "target_size": 12,
+      "compiled_size": 12,
+      "compiled_sha256": "6de49aa2c3d47d5c9e5edb65b581ee1f6c03ddb44e610b36837d1b4c3d4e9300",
+      "exact": true
+    },
+    {
+      "name": "SysSetMusicExciteLevel",
+      "source_path": "src/recovered/upstream_named_reuse.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x8006d8a8",
+      "target_size": 32,
+      "compiled_size": 32,
+      "compiled_sha256": "7cb326900f96cae4f201872e04da2d31b7f04236bf9faa1c92bd442705d9799d",
+      "exact": true
+    },
+    {
+      "name": "FindSoundBlockByID",
+      "source_path": "src/recovered/upstream_named_reuse.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800c3578",
+      "target_size": 72,
+      "compiled_size": 72,
+      "compiled_sha256": "8847e3b09fec6f0cdcbd7dbdf10d0dd45f77f3366254fd9622ed06d10609443d",
+      "exact": true
+    },
+    {
+      "name": "FindMIDIByID",
+      "source_path": "src/recovered/upstream_named_reuse.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800c36c4",
+      "target_size": 72,
+      "compiled_size": 72,
+      "compiled_sha256": "e69ba52df1bde5332647f790d8af939ad07737a5aee080b55652e2e293742652",
+      "exact": true
+    },
+    {
+      "name": "EGSGeometry_GetFuzzyDistancePoint2Point",
+      "source_path": "src/recovered/upstream_named_reuse.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800e0e84",
+      "target_size": 148,
+      "compiled_size": 148,
+      "compiled_sha256": "19d2325db192c73a62a944ca19b5a2c4d077c48f4f808e3599fe0f69255596b2",
+      "exact": true
+    },
+    {
+      "name": "MovementGobjUpdateMovement",
+      "source_path": "src/recovered/upstream_named_reuse.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80049fe8",
+      "target_size": 228,
+      "compiled_size": 228,
+      "compiled_sha256": "e3d7e605a90311bf5b7198d3de5ca499e2e188cba63533d262fa27bc73e175e1",
+      "exact": true
+    },
+    {
+      "name": "MovementBasicInfoUpdateCurrent",
+      "source_path": "src/recovered/upstream_named_reuse.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80048d78",
+      "target_size": 136,
+      "compiled_size": 136,
+      "compiled_sha256": "9430a60cbcbe22c72c11e46a5e5682f35402d14545f9d2565ef12d5f05c6d58d",
+      "exact": true
+    },
+    {
+      "name": "EGSDisplayGetHA",
+      "source_path": "src/recovered/upstream_named_reuse.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800cbdec",
+      "target_size": 68,
+      "compiled_size": 68,
+      "compiled_sha256": "2d118b57b8d7476917d9e8d717993a7d256f26f65ba3b2693c2ec9170fd01c9f",
+      "exact": true
+    },
+    {
+      "name": "EGSDisplayHAStop",
+      "source_path": "src/recovered/upstream_named_reuse.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800cc0a4",
+      "target_size": 160,
+      "compiled_size": 160,
+      "compiled_sha256": "5609da5cd80bbdde5827a52577429d3e9081a6e24ee7c30cb6e856f71d204689",
+      "exact": true
+    },
+    {
+      "name": "JoystickDirInputDeactivate",
+      "source_path": "src/recovered/upstream_named_reuse.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80035d90",
+      "target_size": 24,
+      "compiled_size": 24,
+      "compiled_sha256": "c320c1a2d4051af8b9ad5188ccf3e28019e9ab94d1497ced84df3e0b4dd1769e",
+      "exact": true
+    },
+    {
+      "name": "EGSDisplayGetPointSector",
+      "source_path": "src/recovered/upstream_named_reuse.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800cd3e4",
+      "target_size": 212,
+      "compiled_size": 212,
+      "compiled_sha256": "647adfc98edf0c46a08140f7120191a22bf3ef7009b4cd53feb7400ddddfed1f",
+      "exact": true
+    },
+    {
+      "name": "GameCameraGetPrimaryGobj",
+      "source_path": "src/recovered/upstream_named_reuse.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80020f98",
+      "target_size": 16,
+      "compiled_size": 16,
+      "compiled_sha256": "3dd044e13b61e7f919aa86604e2f67099fb9fe4057461f9ebcf3b09d02bf966d",
+      "exact": true
+    },
+    {
+      "name": "JoystickDeactivateMenu",
+      "source_path": "src/recovered/upstream_named_reuse.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80035e10",
+      "target_size": 16,
+      "compiled_size": 16,
+      "compiled_sha256": "039f2b64d5895911f1461f21355d54097c4e95f161b4c8e5440dc8c3c5a26acd",
+      "exact": true
+    },
+    {
+      "name": "UnpauseTerrainStream",
+      "source_path": "src/recovered/upstream_named_reuse.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8008382c",
+      "target_size": 20,
+      "compiled_size": 20,
+      "compiled_sha256": "01e6704e63ea43076ac1de21a8337778892150d8bec0514969b924d1b368502c",
+      "exact": true
+    },
+    {
+      "name": "JoystickIsDirInputDeactivated",
+      "source_path": "src/recovered/upstream_named_reuse.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80035da8",
+      "target_size": 104,
+      "compiled_size": 104,
+      "compiled_sha256": "6c3128d2a6e3f226528748f7644d4b18b41ec49181926149a5b275ab85bf1e7f",
       "exact": true
     }
   ]

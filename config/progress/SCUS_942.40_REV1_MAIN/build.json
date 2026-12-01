@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_REV1_MAIN",
-  "source_digest": "d90efffe63f294714a1d360ae983884cc298f22b7bea75be6180a33c59abbdef",
+  "source_digest": "a009c7810ded22a5cf1d0a9c9fb9f6a1a7c39b934a11aaaf4d52fe20c0450e19",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -2662,6 +2662,21 @@
       "target_size": 72,
       "compiled_size": 72,
       "compiled_sha256": "c5172fa1d8c16ce85c0a645c687657ede47daa6fc8a4bef1021ec486e9b4b4e3",
+      "exact": true
+    },
+    {
+      "name": "EGSDisplayRegisterInfraredModel",
+      "source_path": "src/recovered/upstream_named_reuse.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800d0d90",
+      "target_size": 12,
+      "compiled_size": 12,
+      "compiled_sha256": "1a670c789d6b2888ffd7306484372213d723269b06bf5405c59a392e002d0ad2",
       "exact": true
     }
   ]

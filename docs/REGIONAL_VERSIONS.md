@@ -28,6 +28,18 @@ version and should not be summed as unique reconstruction work.
 `config/regional_shared_source.json` records per-version bindings and existing
 routines still needing counterpart or dependency review. This metadata earns no
 matching credit; the linked byte hashes and objdiff reports do.
+Its reviewed US commit pins the regional consumer's input census. Each review
+distinguishes fresh existing proofs, complete linked-C counterparts, unresolved
+caller identity, missing read-only-data bindings and shared literal-address
+changes still requiring the US source owner's review. Private header-override
+probes remain uncredited until the actual shared source independently rebuilds.
+New regional verification adds no unique reconstructed C bytes.
+
+The regional consumer processes published US rounds, not speculative upstream
+source. After reviewing the current backlog it waits for the US owner to supply
+the next pinned published commit and affected-routine list. Source-only regional
+changes go back to that owner for one combined report freeze and publication;
+locally verified work is not reported as published before remote integration.
 
 The overlay file inventory is in `config/regional_overlay_inventory.json`.
 All 18 overlays are identical across the three supplied US input sets. Japan

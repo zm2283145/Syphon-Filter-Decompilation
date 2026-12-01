@@ -36,6 +36,7 @@ def original(version,name):
     addresses+=(0x80130150,)if proto else(0x8012ff98,)
     addresses+=(0x8010fff0,)if proto else(0x80116678,)
     addresses+=(0x80121158,)if proto else(0x80120ef8,)
+    addresses+=(0x8010fe74,)if proto else(0x80116520,)
     return code,entry,im['gp'],addresses
 def invoke(lib,name,path,args):
     row=META[name];result=ctypes.c_int32 if row['returns_value']else None
@@ -95,7 +96,11 @@ def setup(name,case,heap,base,rng,addresses):
     globals[addresses[16]]=bytearray(rng.randbytes(72))
     globals[addresses[17]]=bytearray(rng.randbytes(48))
     if args:args[0]=obj
-    if name=='TextSetWindowColor':
+    if name=='EGSDisplayRegisterInfraredModel':
+        values=[0,1,0x7fffffff,0x80000000,MASK,0xff00ff00,rng.getrandbits(32)]
+        args[0]=values[case%len(values)]
+        globals[addresses[20]-4]=bytearray(rng.randbytes(12))
+    elif name=='TextSetWindowColor':
         args[0]=(case%256)|[0,0x100,0x80000000,0xffffff00][case//256%4]
         values=[0,1,127,128,255,256,MASK,0x80000000,rng.getrandbits(32)]
         args[1:]=[values[(case+index*3)%len(values)]for index in range(3)]
@@ -461,7 +466,7 @@ def test_dispatch_guards(request,psx_globals,sandbox,name,prototype):
             assert fn(int(row['retail'],0),1,args,result_pointer)==1
             assert ctypes.string_at(base,size)==bytes(expected)
             if result_pointer is not None:assert result.value==1
-    elif name in['EGSDisplayGetHA','InterfaceSetRadarWorldRadius','EGSDisplayHAGetHipMotionArray','EGSDisplayHAStop','TextSetWindowColor']:
+    elif name in['EGSDisplayGetHA','InterfaceSetRadarWorldRadius','EGSDisplayHAGetHipMotionArray','EGSDisplayHAStop','TextSetWindowColor','EGSDisplayRegisterInfraredModel']:
         base,size=sandbox
         _,_,_,addresses=original('prototype-1998-11-11'if prototype else'retail-1.0',name)
         initial=bytearray(b'\xa5'*size)
@@ -480,7 +485,7 @@ def test_dispatch_guards(request,psx_globals,sandbox,name,prototype):
             assert fn(int(row['retail'],0),len(values),args,result_pointer)==1
             assert ctypes.string_at(base,size)==expected
             for address,data in expected_regions.items():assert ctypes.string_at(address,len(data))==data
-            if result_pointer is not None:assert result.value==answer
+            if result_pointer is not None:assert result.value==(answer if row['returns_value']else 0)
     elif name in['FindMIDIByID','FindMIDIDesc']:
         address=0x80130150 if prototype else 0x8012ff98
         record=address+0x100

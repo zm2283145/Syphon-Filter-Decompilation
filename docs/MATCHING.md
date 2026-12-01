@@ -1904,3 +1904,59 @@ does not establish the trailing bytes' role. None is promoted. The SF1
 initializer500 also remains distinct from the peers'336B/8-window/64-string
 body; a failed shape search is not an absence claim.
 See [batch evidence](../config/reconstruction_batch38.json).
+
+## Existing-source infrared model registration (batch39)
+
+`EGSDisplayRegisterInfraredModel` adds12 exact bytes at retail`0x800D0D90`
+and prototype`0x800CB060`, bringing the US core to204 routines /20,228B
+(2.0733%). The first natural PSX body, with existing SDA assembler settings,
+stores the full input word at`gInfraredModel` and returns. Its complete
+SW/JR/NOP body is independently matched in both actual executables. Tiny-entry
+identity comes from the unique complete260B RegModel12+RegSniffer12+AnimateHMD236
+neighborhood, not an isolated three-instruction lookalike. Neighbors gain no
+new C credit.
+
+The retained batch138 definition is pinned and hashed with its original
+`SCUS_942.40.DEP` marker. Actual main-entry evidence is separate: that source
+context does not prove main reachability or an original physical source path.
+Its void/one-word interface is preserved, including directly dependent source
+calls, declarations and legacy callbacks. The current marker now describes
+the independently verified main entry. Both MAP listings name the global;
+retail`0x80116520` and prototype`0x8010FE74` are minimum4B access views through
+the existing RAM owner, not recovered types, allocations or initialization.
+
+All1,031 reused-source/layout checks pass on each host. Full input words,
+high/sign bits, guards around the destination, unrelated RAM, ordinary/high
+guest windows and guarded optional-result dispatch are compared with the
+complete originals. This adds9,792 comparisons once, for2,710,794 cumulative.
+The dispatcher zero is authored void policy, not an inferred original v0
+result. No assembly, constraints, artificial frame, interpreter or toolchain
+change is introduced.
+
+The upstream subset is51 implementations /3,072B. The inventory has1,975
+provisional spans and16 unidentified boundaries;`0x800D0D9C` is not a newly
+C-verified function. One separate DEP-context entry is consumed, leaving17;
+the1,280 main non-abort backlog and25/117/19 bounded-audit remainder are
+unchanged. Private Off44 is exact but not integrated across its real SDK
+dependency/ABI; Packet84 has13/21 matching words in both natural forms.
+Justification156/188 remains nonmatching. Already-certified NoIR20 is not
+counted again. See[batch evidence](../config/reconstruction_batch39.json).
+
+Separate regional verification reuses existing certified US source, not new
+algorithms. Seven address-only aliases select independently observed Japan/PAL
+RAM views while preserving every prototype branch and the default US values.
+All12 complete US/prototype consumer probes remain exact. Regional progress
+requires each actual shared-source linked body and the combined eight-version
+report/fresh-rebuild gates; private header overrides alone earn no bytes.
+The integrated regional batch adds148 per-version proofs /9,948 verification
+bytes: Japan169/16,976B; English/Italian/Spanish167/16,884B; French/German168/16,904B.
+These are not unique reconstructed bytes. Its independently reviewed source
+census is pinned to the prior203-routine US head; the new registration remains
+regionally unreviewed until the next published-round handoff.
+
+All eight actual reports and fresh cache-disabled ROM-free verifications pass
+against the same combined source digest. The US report has297 build groups,
+not297 original files. Final accounting/source/version/naming checks pass106
+on Linux and105 on Windows, with only the existing unavailable-directory-symlink
+case skipped on Windows and exercised on Linux. Publication additionally
+requires the staged source-only guard and actual remote-main verification.

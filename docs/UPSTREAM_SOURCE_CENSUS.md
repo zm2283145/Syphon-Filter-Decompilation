@@ -16,11 +16,11 @@ At the pinned commit the upstream supplies164 C files,2,217 parsed C definitions
 Image names remain significant. `SCUS_942.40`, `SCUS_942.40.DEP` and overlays are separate marker contexts. A bare `sub_XXXXXXXX` identifier supplies only an address hint, not an image or original-function proof. Source preprocessor alternatives, unused files and native SDK/BIOS/runtime replacements remain source definitions; the project XML list does not establish final linkage, reachability or game behavior. In the pinned project, game_batch38.c and game_link_stubs.c are unlisted; most same-image duplicates are batch35 versus batch38.
 
 The report excludes source entries inside configured matching spans, including
-interior addresses. The current 203-slot snapshot leaves 1,280 non-abort source
+interior addresses. The current 204-slot snapshot leaves 1,280 non-abort source
 work items: 1,164 marked main addresses and 116 identifier hints. Of these,
 415 have naming-manifest associations and 865 remain unnamed. Another 109
 explicit abort-only addresses are separate. The 19 DEP-context addresses also
-remain separate; 18 lie outside configured spans. These work items are not a
+remain separate; 17 lie outside configured spans. These work items are not a
 proven game function census. The earlier 153-slot snapshot had 1,330 remaining
 items; the report records its input hash so the scope can be checked.
 
@@ -95,6 +95,16 @@ and native/retained guest/dispatcher paths are independently checked. This
 routine was outside the bounded audit, so none of its categories changes.
 Adjacent mini96 and sprite196 compiler residuals remain uncredited, as do
 replay96 and the callback40/prototype48 physical-interval disagreement.
+Batch39 verifies the existing12B model registration from batch138. Its pinned
+source explicitly carries a DEP marker; full actual main bodies and a unique
+complete260B named neighborhood independently establish the main entry. The
+DEP context is not hidden or promoted to original main-source attribution.
+The full-word store and retained void interface use the existing RAM owner;
+the original MAP name gInfraredModel does not recover its C type or allocation.
+This consumes one separate DEP-context entry, not a main bounded-audit item,
+so the1,280 main backlog and all bounded-audit categories remain unchanged.
+Private Off44 C is exact but unpromoted pending its real dependency/ABI
+integration; Packet84 and both justification forms remain nonmatching.
 The remaining 25 raw-equal candidates still
 require entry, ABI and behavior review; 117 compiled nonmatches and 19 context
 blockers remain. None gains matching credit from the audit alone.

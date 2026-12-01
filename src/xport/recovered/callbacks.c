@@ -862,6 +862,11 @@ case 0x800D9DE4u:
         if(argc<4u||args==0)return -4;
         if(result)*result=sf_TextSetWindowColor((uint8)args[0],(sint8)args[1],(sint8)args[2],(sint8)args[3]);else(void)sf_TextSetWindowColor((uint8)args[0],(sint8)args[1],(sint8)args[2],(sint8)args[3]);
         return 1;
+    case 0x800d0d90u:
+        if(argc<1u||args==0)return -1;
+        sf_EGSDisplayRegisterInfraredModel(args[0]);
+        if(result)*result=0;
+        return 1;
     default:
         return 0;
     }

@@ -1487,6 +1487,39 @@
       "prototype_target_sha256": "ddca83c77980fa1d1ba80bda3febb5bd2b146a4b0974f7af73e0303742616e8d",
       "source_ownership": "unknown",
       "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "EGSDisplayRegisterInfraredModel",
+      "upstream_name": "sub_800D0D90",
+      "upstream_file": "src/game_batch138.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "ed98826266b7dfd049be80e757caa0e4aa85bf2e5fa35b7d8d9fe2f8cc8cf34a",
+      "upstream_marker_image": "SCUS_942.40.DEP",
+      "native_definition_sha256": "dd34a7b64f9948546a168b39fb8a366cf7dc56c21e3a29ee1c4cd1e77c32587f",
+      "guest_definition_sha256": "3d552518094fd775a85b0a4a560c63093dbfb4ab8afb07ca05037eb2eb284454",
+      "retail": "0x800d0d90",
+      "prototype": "0x800cb060",
+      "size": 12,
+      "argument_count": 1,
+      "returns_value": false,
+      "declared_native_signature": "void EGSDisplayRegisterInfraredModel(uint32 model)",
+      "declared_guest_signature": "void sf_EGSDisplayRegisterInfraredModel(uint32 model)",
+      "body_transformations": [
+        "Preserve the pinned source's single full-word store and void/one-word interface. Use the existing guest RAM owner through an original-name minimum4B linked view.",
+        "Pinned batch138 marks this definition SCUS_942.40.DEP; that source context is retained explicitly, not treated as original main-image source proof. Independently authenticated main retail/prototype bodies and the complete260B neighborhood establish the selected entries.",
+        "Correct the current guest marker to the independently verified main image, rename its sole definition and directly dependent initializer/signature/callback references consistently. Batch138 remains port organization, not an original physical source attribution.",
+        "Both original MAP listings name gInfraredModel; the uint32 access view, parameter spelling and allocation/type/extent claims remain authored/unknown.",
+        "No assembly, constraints, fixed registers, hints, artificial frame, dummy operations, new runtime owner or toolchain/matcher change."
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "1a670c789d6b2888ffd7306484372213d723269b06bf5405c59a392e002d0ad2",
+      "prototype_target_sha256": "12bf35d431c1686ad7aad4cfcf24c4bf6681befd0e761b9bdf67dc3a909f345f",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
     }
   ],
   "notes": [
@@ -1746,6 +1779,11 @@
       "name": "TextSetWindowColor",
       "path": "src/xport/game_batch57.c",
       "function": "sf_TextSetWindowColor"
+    },
+    {
+      "name": "EGSDisplayRegisterInfraredModel",
+      "path": "src/xport/game_batch138.c",
+      "function": "sf_EGSDisplayRegisterInfraredModel"
     }
   ],
   "definition_consolidations": [
