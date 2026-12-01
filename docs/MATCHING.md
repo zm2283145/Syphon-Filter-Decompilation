@@ -2095,6 +2095,9 @@ The existing production `sf_native_set_vsync` provider is reused without a
 new SDK approximation. Tests isolate the original JAL as an arbitrary
 dependency contract, not SDK registration or runtime callback execution.
 The fixed callback is an address-only code label, not a formal callback ABI.
+Retained-source provenance is independent of test routing: this routine uses
+the dedicated `device_clock` dependency runner, not the generic retained-body
+setup runner. Dispatcher arity checks accept both declared routes.
 
 All91 focused clock/SDK/reference/device tests pass on each host. New coverage
 is4,608 complete original/model/native/guest/dispatcher comparisons counted

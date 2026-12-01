@@ -6,7 +6,10 @@ import pytest
 OUT=Path(__file__).resolve().parent;ROOT=next(p for p in OUT.parents if(p/'config/ps1_matching.json').exists());sys.path[:0]=[str(OUT),str(ROOT/'tools'),str(ROOT/'tests')]
 from compare_builds import exe_info
 from mips_leaf import execute
-META={r['name']:r for r in json.loads((ROOT/'config/upstream_named_reuse.json').read_text())['functions']};NAMES=list(META);VERSIONS=['prototype-1998-11-11','retail-1.0','retail-1.1'];PATHS=['native','guest','dispatch'];U32=ctypes.c_uint32;MASK=0xffffffff
+META={r['name']:r for r in json.loads((ROOT/'config/upstream_named_reuse.json').read_text())['functions']}
+MANIFEST={r['name']:r for r in json.loads((ROOT/'config/recovered_functions.json').read_text())['functions']}
+NAMES=[name for name in META if MANIFEST[name].get('test_kind')=='upstream_named_reuse']
+VERSIONS=['prototype-1998-11-11','retail-1.0','retail-1.1'];PATHS=['native','guest','dispatch'];U32=ctypes.c_uint32;MASK=0xffffffff
 def api(lib,name,args=(),result=U32):
     fn=getattr(lib,name);fn.argtypes=list(args);fn.restype=result;return fn
 _high_windows={}
