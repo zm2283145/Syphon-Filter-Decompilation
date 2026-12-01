@@ -845,14 +845,14 @@ uint32 sf_ClearMIDIMuteStatus(void)
     int *result;
 
     v0 = 15;
-    result = SF_DRAFT_PTR(int, 0x8010DF48u);
+    result = SF_DRAFT_PTR(int, SF_UPSTREAM_MIDI_MUTE_LAST_ADDR);
     do
     {
         *result = 0;
         --v0;
         --result;
     } while (v0 >= 0);
-    return sf_draft_guest_address(result);
+    return SF_UPSTREAM_GUEST_ADDRESS(result);
 }
 
 /* sf_EGSDeviceGraphicsGetResolution moved to s/egsdev.c. */
@@ -923,10 +923,8 @@ void sub_800D1910(sint32 A0, sint32 A1, sint32 A2)
 void sf_UnpauseTerrainStream(void)
 {
     FUNCTION_MARKER(0x80082EC0u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-
-    *SF_DRAFT_PTR(_BYTE, (SF_ADDR_gTerrainStreamPause)) = 0;
-    LOBYTE((*SF_DRAFT_PTR(uint32, 0x8010D024u))) = 0;
+    SF_UPSTREAM_W8(SF_UPSTREAM_TERRAIN_PAUSE_ADDR, 0u);
+    SF_UPSTREAM_W8(SF_UPSTREAM_CD_ERROR_ADDR, 0u);
 }
 
 

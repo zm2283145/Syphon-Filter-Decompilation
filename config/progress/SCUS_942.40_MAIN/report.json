@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 1.89903,
+    "fuzzy_match_percent": 1.9064096,
     "total_code": "975656",
-    "matched_code": "18528",
-    "matched_code_percent": 1.8990301,
+    "matched_code": "18600",
+    "matched_code_percent": 1.9064096,
     "matched_data_percent": 100.0,
-    "total_functions": 1971,
-    "matched_functions": 182,
-    "matched_functions_percent": 9.2338915,
+    "total_functions": 1972,
+    "matched_functions": 185,
+    "matched_functions_percent": 9.381339,
     "complete_data_percent": 100.0,
-    "total_units": 264
+    "total_units": 268
   },
   "units": [
     {
@@ -9064,16 +9064,16 @@
     {
       "name": "core/__unrecovered_range_8008294C",
       "measures": {
-        "total_code": "1416",
+        "total_code": "1396",
         "matched_data_percent": 100.0,
-        "total_functions": 4,
+        "total_functions": 3,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "1416",
+          "size": "1396",
           "metadata": {}
         }
       ],
@@ -9095,17 +9095,47 @@
           "size": "128",
           "metadata": {},
           "address": "1268"
-        },
-        {
-          "name": "UnpauseTerrainStream",
-          "size": "20",
-          "metadata": {},
-          "address": "1396"
         }
       ],
       "metadata": {
         "complete": false,
         "source_path": "src/xport"
+      }
+    },
+    {
+      "name": "core/UnpauseTerrainStream",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "20",
+        "matched_code": "20",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "20",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "UnpauseTerrainStream",
+          "size": "20",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/upstream_named_reuse.c"
       }
     },
     {
@@ -10175,16 +10205,16 @@
     {
       "name": "core/__unrecovered_range_80092308",
       "measures": {
-        "total_code": "211536",
+        "total_code": "211500",
         "matched_data_percent": 100.0,
-        "total_functions": 90,
+        "total_functions": 89,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "211536",
+          "size": "211500",
           "metadata": {}
         }
       ],
@@ -10722,17 +10752,47 @@
           "size": "12",
           "metadata": {},
           "address": "211488"
-        },
-        {
-          "name": "ClearMIDIMuteStatus",
-          "size": "36",
-          "metadata": {},
-          "address": "211500"
         }
       ],
       "metadata": {
         "complete": false,
         "source_path": "src/xport"
+      }
+    },
+    {
+      "name": "core/ClearMIDIMuteStatus",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "36",
+        "matched_code": "36",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "36",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "ClearMIDIMuteStatus",
+          "size": "36",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/upstream_named_reuse.c"
       }
     },
     {
@@ -15204,16 +15264,16 @@
     {
       "name": "core/__unrecovered_range_800DE388",
       "measures": {
-        "total_code": "536",
+        "total_code": "116",
         "matched_data_percent": 100.0,
-        "total_functions": 8,
+        "total_functions": 2,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "536",
+          "size": "116",
           "metadata": {}
         }
       ],
@@ -15229,42 +15289,101 @@
           "size": "72",
           "metadata": {},
           "address": "44"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport"
+      }
+    },
+    {
+      "name": "core/EGSMemAvail",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "16",
+        "matched_code": "16",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "16",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "EGSMemAvail",
-          "size": "24",
+          "size": "16",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "116"
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/upstream_named_reuse.c"
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_800DE40C",
+      "measures": {
+        "total_code": "404",
+        "matched_data_percent": 100.0,
+        "total_functions": 6,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "404",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "unidentified_code_800DE40C",
+          "size": "8",
+          "metadata": {},
+          "address": "0"
         },
         {
           "name": "EGSMemMalloc",
           "size": "144",
           "metadata": {},
-          "address": "140"
+          "address": "8"
         },
         {
           "name": "EGSMemFree",
           "size": "72",
           "metadata": {},
-          "address": "284"
+          "address": "152"
         },
         {
           "name": "sub_800DE4EC",
           "size": "12",
           "metadata": {},
-          "address": "356"
+          "address": "224"
         },
         {
           "name": "sub_800DE4F8",
           "size": "12",
           "metadata": {},
-          "address": "368"
+          "address": "236"
         },
         {
           "name": "sub_800DE504",
           "size": "156",
           "metadata": {},
-          "address": "380"
+          "address": "248"
         }
       ],
       "metadata": {

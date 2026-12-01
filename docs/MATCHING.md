@@ -1288,3 +1288,54 @@ unpromoted raw-equal candidates, 133 compiled nonmatches and 20 context blockers
 Original source folders, declarations, locals and complete structures remain
 unknown. See [batch evidence](../config/reconstruction_batch27.json) and
 [pinned reuse lineage](../config/upstream_named_reuse.json).
+
+## Upstream reuse batch 28: memory, streaming and MIDI
+
+Three more existing upstream algorithms add 72 exact bytes: **185 routines /
+18,600 main-core bytes (1.9064%)**. These are source reuse, not three novel
+discoveries. Their complete named prototype intervals, unique complete bodies
+and actual direct callers independently establish each entry in both images.
+
+| Routine | Retail | Prototype | Exact bytes |
+| --- | --- | --- | ---: |
+| EGSMemAvail | 0x800DE3FC | 0x800D801C | 16 |
+| UnpauseTerrainStream | 0x80082EC0 | 0x80082644 | 20 |
+| ClearMIDIMuteStatus | 0x800C5D34 | 0x800C0E84 | 36 |
+
+The memory query subtracts the observed gStaticChunk word from
+gStaticChunkCurrent modulo32; it does not dereference those values. Both original
+names occur in both MAP listings, and each actual GP load establishes its own
+executable's binding. The stream helper clears only gTerrainStreamPause and the
+low byte of cdError, preserving neighboring bytes. Its small-data field reuses
+the existing canonical stream-active view; no second RAM owner is introduced.
+The first two routines use the established `-G8 --dont-force-G0` assembler
+profile. This is explicit per-function metadata, not a global flag change.
+
+The MIDI helper clears 16 words in descending order and returns the preceding
+guest address, not zero or a Boolean. A linked label supplies the original
+LUI/signed-low address materialization instead of a numeric constant's LUI/ORI.
+The authored 17-word view includes the final address-only prefix so the pointer
+stays within that view; the prefix is never read or written. Pointer conversion
+uses the existing guest-address owner. No target assembly or instruction payload
+is supplied, and the original data declaration, name and allocation extent are
+not recovered.
+
+All 12 actual integrated retail compiler-profile trials and three separately
+linked prototype trials are exact. The 646 focused checks pass on both Windows
+and Linux, covering all 32 reused bodies, original/native/guest/dispatcher paths,
+unsigned subtraction boundaries, exact byte/word writes, unchanged neighbors,
+returned addresses, optional result pointers and null argv for zero arguments.
+Another 79 matching/accounting, regional-scope, inventory and naming checks pass
+per host, with report-dependent checks run against the regenerated report.
+These three bodies add 29,376 original-code comparisons, counted once across
+hosts, for 2,524,746 cumulative. Repeated host/compiler runs and the supplied
+byte-identical US alias do not add reconstruction credit.
+
+The 16-byte memory body ends at 0x800DE40C, eight bytes before the next previously
+inventoried entry. Those bytes remain uncredited, not presumed padding or part
+of this function. The inventory now has 1,972 provisional spans, including 14
+explicitly unidentified boundaries. Japan/PAL coverage and the US code
+denominator are unchanged. The upstream subset is 32 implementations / 1,444
+bytes; 1,298 non-abort source work items remain, including the bounded audit's
+25 unpromoted raw-equal candidates, 130 compiled nonmatches and 20 context
+blockers. See [batch evidence](../config/reconstruction_batch28.json).

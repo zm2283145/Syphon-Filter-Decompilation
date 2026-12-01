@@ -29,6 +29,7 @@ def original(version,name):
     im=exe_info(path);manifest=json.loads((ROOT/'config/recovered_functions.json').read_text());assert im['sha256']==manifest['prototype_exe_sha256'if proto else'retail_exe_sha256'];entry=int(row['prototype'if proto else'retail'],0);code=im['data'][entry-im['load']:entry-im['load']+row['size']]
     assert __import__('hashlib').sha256(code).hexdigest()==row['prototype_target_sha256'if proto else'target_sha256']
     addresses=(0x80110304,0x801057fc,0x80121b80,0x801103b0,0x80105804,0x8010eac4,0x8012d8cc,0x80113b2c,0x801056d8)if proto else(0x801169d4,0x8010bc98,0x80121930,0x80116a88,0x8010bca8,0x8011512c,0x8012d724,0x80119194,0x8010bb4c)
+    addresses+=(0x8010ff28,0x8010fa0c,0x80106ad8,0x8010788c)if proto else(0x801165e8,0x8011609c,0x8010d024,0x8010df08)
     return code,entry,im['gp'],addresses
 def invoke(lib,name,path,args):
     row=META[name];result=ctypes.c_int32 if row['returns_value']else None
@@ -46,8 +47,12 @@ def setup(name,case,heap,base,rng,addresses):
     globals={addresses[0]:bytearray(rng.randbytes(4)),addresses[1]:bytearray(rng.randbytes(4)),addresses[2]:bytearray(rng.randbytes(32))}
     globals.update({addresses[3]:bytearray(rng.randbytes(4)),addresses[4]:bytearray(rng.randbytes(8)),addresses[5]:bytearray(rng.randbytes(4))})
     globals.update({addresses[6]:bytearray(rng.randbytes(4)),addresses[7]:bytearray(rng.randbytes(4)),addresses[8]:bytearray(rng.randbytes(2))})
+    globals.update({addresses[9]:bytearray(rng.randbytes(8)),addresses[10]:bytearray(rng.randbytes(8)),addresses[11]:bytearray(rng.randbytes(4)),addresses[12]:bytearray(rng.randbytes(72))})
     if args:args[0]=obj
-    if name=='EGSDisplayGetPointSector':
+    if name=='EGSMemAvail':
+        values=[0,1,0x7fffffff,0x80000000,MASK,rng.getrandbits(32)]
+        globals[addresses[9]][:]=struct.pack('<2I',values[case%6],values[case//6%6])
+    elif name=='EGSDisplayGetPointSector':
         count=case%7
         scenario=case//7%16
         order=list(range(count))
@@ -174,6 +179,17 @@ def test_dispatch_guards(request,psx_globals,name,prototype):
             assert fn(int(row['retail'],0),0,None,result_pointer)==1
             assert ctypes.string_at(address,2)==b'\x00\x5a'
             if result_pointer is not None:assert result.value==0
+    elif name in['EGSMemAvail','UnpauseTerrainStream','ClearMIDIMuteStatus']:
+        base,active,error,mute=(0x8010ff28,0x8010fa0c,0x80106ad8,0x8010788c)if prototype else(0x801165e8,0x8011609c,0x8010d024,0x8010df08)
+        for result_pointer in[None,ctypes.byref(result)]:
+            ctypes.memmove(base,struct.pack('<2I',MASK,1),8)
+            ctypes.memset(active,0xa5,8);ctypes.memset(error,0x5a,4);ctypes.memset(mute,0x3c,72);result.value=0xdeadbeef
+            assert fn(int(row['retail'],0),0,None,result_pointer)==1
+            assert ctypes.string_at(base,8)==struct.pack('<2I',MASK,1)
+            assert ctypes.string_at(active,8)==(b'\xa5'*4+b'\x00'+b'\xa5'*3 if name=='UnpauseTerrainStream'else b'\xa5'*8)
+            assert ctypes.string_at(error,4)==(b'\x00'+b'\x5a'*3 if name=='UnpauseTerrainStream'else b'\x5a'*4)
+            assert ctypes.string_at(mute,72)==(b'\x3c'*4+b'\x00'*64+b'\x3c'*4 if name=='ClearMIDIMuteStatus'else b'\x3c'*72)
+            if result_pointer is not None:assert result.value=={'EGSMemAvail':2,'UnpauseTerrainStream':0,'ClearMIDIMuteStatus':mute}[name]
     elif name=='_spu_getInTransfer':
         address=0x8010eac4 if prototype else 0x8011512c
         for value in[0,1,2,MASK]:

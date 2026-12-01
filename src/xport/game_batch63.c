@@ -1,4 +1,5 @@
 #include "sf/upstream_reuse_addresses.h"
+#include "sf/upstream_reuse_ram.h"
 #include "symbol_addresses.h"
 #include "game_draft.h"
 
@@ -66,9 +67,7 @@ sint32 sub_8001C960(sint32 a1)
 uint32 sf_EGSMemAvail(void)
 {
     FUNCTION_MARKER(0x800DE3FCu, "SCUS_942.40");
-    int v0 = SF_DRAFT_GP;
-
-    return *SF_DRAFT_PTR(_DWORD, (v0 + 2436)) - *SF_DRAFT_PTR(_DWORD, (v0 + 2432));
+    return SF_UPSTREAM_R32(SF_UPSTREAM_STATIC_CURRENT_ADDR) - SF_UPSTREAM_R32(SF_UPSTREAM_STATIC_BASE_ADDR);
 }
 
 // FUNCTION_MARKER 0x80046A3Cu 0x80046a3c

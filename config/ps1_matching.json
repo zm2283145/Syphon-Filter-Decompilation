@@ -1744,6 +1744,35 @@
       "size": 16,
       "target_sha256": "5d73ff3a11998c12aa2ed94250e2d40bcdade25af74bf2f632cf758db5d74746",
       "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "EGSMemAvail",
+      "address": "0x800de3fc",
+      "size": 16,
+      "target_sha256": "7a9ca9dcca56b77de0b8a8ede752166ba2e19a7343c8672a37457d1678f5dd7b",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "UnpauseTerrainStream",
+      "address": "0x80082ec0",
+      "size": 20,
+      "target_sha256": "35c696ce72f9c8627f5cc36e9d77d30fd88fbb73f3a6e554fe5a5eb1ca556d0a",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "ClearMIDIMuteStatus",
+      "address": "0x800c5d34",
+      "size": 36,
+      "target_sha256": "e9d0ea0dbc3cdeebf0caa8e6c163fc399e1894be722ca482efc93107173f8ce2",
+      "compiler": "gcc-2.7.2-cdk"
     }
   ],
   "external_functions": [
@@ -2527,6 +2556,31 @@
       "prototype": "0x8010E658",
       "size": 4,
       "note": "Direct MAP name; opaque guest32 callback word view, no native function pointer."
+    },
+    {
+      "name": "gStaticChunk",
+      "address": "0x801165e8",
+      "prototype": "0x8010ff28",
+      "size": 4,
+      "identity_evidence": "Direct MAP word name in both listings; independently paired GP loads in the complete named EGSMemAvail body. Minimum word view; no original declaration/allocation claim."
+    },
+    {
+      "name": "gStaticChunkCurrent",
+      "address": "0x801165ec",
+      "prototype": "0x8010ff2c",
+      "size": 4,
+      "identity_evidence": "Direct MAP word name in both listings; independently paired GP loads in the complete named EGSMemAvail body. Minimum word view; no original declaration/allocation claim."
+    },
+    {
+      "name": "sf_upstream_midi_mute_view",
+      "address": "0x8010df08",
+      "prototype": "0x8010788c",
+      "size": 68,
+      "original_name": null,
+      "observed_write_offset": 4,
+      "observed_write_bytes": 64,
+      "identity_evidence": "Complete named descending16-word loop independently supplies each executable's final-write address. The17-word authored view keeps the returned preceding pointer inside the view.",
+      "extent": "Word0 is address-only and never read/written; words1..16 are cleared. Original global name/type/allocation extent/content unknown. Reuse canonical guest RAM; no new host storage."
     }
   ]
 }

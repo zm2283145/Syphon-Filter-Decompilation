@@ -907,6 +907,88 @@
       "prototype_target_sha256": "5937997884e0c30d54bbbccf654d2d75d4023ae6e72aea8888a38ba4bf80845d",
       "source_ownership": "unknown",
       "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "EGSMemAvail",
+      "upstream_name": "sub_800DE3FC",
+      "upstream_file": "src/game_batch63.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "f4ea122b64205fcf4f22551486fbe5d72ca7e91d8462ec29181824252752d8ad",
+      "native_definition_sha256": "5a0baf1f9484b67a327bd24a7ec1377c175b43cf41383cd95e1a4dd3ea1974bd",
+      "guest_definition_sha256": "c041c904935cea3a9ed3a6ba146d77e4b73d04cfb64e90814ff6875ee2c10c75",
+      "retail": "0x800de3fc",
+      "prototype": "0x800d801c",
+      "size": 16,
+      "argument_count": 0,
+      "returns_value": true,
+      "declared_native_signature": "uint32 EGSMemAvail(void)",
+      "declared_guest_signature": "uint32 sf_EGSMemAvail(void)",
+      "body_transformations": [
+        "Replace the redundant GP carrier and two version-specific GP offsets with independently named MAP scalar-word RAM views; unsigned subtraction/order unchanged."
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "7a9ca9dcca56b77de0b8a8ede752166ba2e19a7343c8672a37457d1678f5dd7b",
+      "prototype_target_sha256": "450d73009068799406c872e7e26aabb12c301468274f48df54ed430560a9b806",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "UnpauseTerrainStream",
+      "upstream_name": "sub_80082EC0",
+      "upstream_file": "src/game_batch34.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "f278411c6e335f5ee46ed0ed46089f9d0ad39efdcac667103a6a36769dca4563",
+      "native_definition_sha256": "2d5005e4de0e1e828ed4c6a427f5abf68a2b3f7c537e74500a1d2f003bf83d7f",
+      "guest_definition_sha256": "9ba9ffda728028496463c74dfc04df7b25e0872394bb9dda8a1efe010fc12ac1",
+      "retail": "0x80082ec0",
+      "prototype": "0x80082644",
+      "size": 20,
+      "argument_count": 0,
+      "returns_value": false,
+      "declared_native_signature": "void UnpauseTerrainStream(void)",
+      "declared_guest_signature": "void sf_UnpauseTerrainStream(void)",
+      "body_transformations": [
+        "Express both existing low-byte lvalues with scoped byte stores; independently bind gTerrainStreamPause and cdError. Reuse the canonical stream-active view for the small-data field; no extra owner or word-wide access."
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "35c696ce72f9c8627f5cc36e9d77d30fd88fbb73f3a6e554fe5a5eb1ca556d0a",
+      "prototype_target_sha256": "2ef6f60d722e35ead2f4033cdaba630efbf6f5b9613a4bddb9ad104fe2aab073",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "ClearMIDIMuteStatus",
+      "upstream_name": "sub_800C5D34",
+      "upstream_file": "src/game_batch34.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "0894c2abbbb14cf00096f4a3db2c2dd571a8b690284bd40ead1acefcea13bf54",
+      "native_definition_sha256": "ca52805eef8b1dbecf3b773e63eea49b64df6289d4bff2390773e9cb8c8a12c2",
+      "guest_definition_sha256": "db4ffb8614fc1e8963ae8ef5f61d798564a073c446b46d8318f33a79c3e12fe1",
+      "retail": "0x800c5d34",
+      "prototype": "0x800c0e84",
+      "size": 36,
+      "argument_count": 0,
+      "returns_value": true,
+      "declared_native_signature": "uint32 ClearMIDIMuteStatus(void)",
+      "declared_guest_signature": "uint32 sf_ClearMIDIMuteStatus(void)",
+      "body_transformations": [
+        "Use an independently linked address-label view rather than a numeric pointer constant; retain all16 descending stores and the returned preceding guest address.",
+        "Route pointer conversion through the existing canonical guest-address owner; matching conversion is32-bit identity.17-word view includes the final address-only word, avoiding a before-array pointer."
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "target_sha256": "e9d0ea0dbc3cdeebf0caa8e6c163fc399e1894be722ca482efc93107173f8ce2",
+      "prototype_target_sha256": "9e04944197367d47bd1aaba1893c53c3ee4ecaa83d2c48984c5968fb28544428",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
     }
   ],
   "notes": [
@@ -1061,6 +1143,21 @@
       "name": "JoystickDeactivateMenu",
       "path": "src/xport/game_batch148.c",
       "function": "sf_JoystickDeactivateMenu"
+    },
+    {
+      "name": "EGSMemAvail",
+      "path": "src/xport/game_batch63.c",
+      "function": "sf_EGSMemAvail"
+    },
+    {
+      "name": "UnpauseTerrainStream",
+      "path": "src/xport/game_batch34.c",
+      "function": "sf_UnpauseTerrainStream"
+    },
+    {
+      "name": "ClearMIDIMuteStatus",
+      "path": "src/xport/game_batch34.c",
+      "function": "sf_ClearMIDIMuteStatus"
     }
   ],
   "definition_consolidations": [

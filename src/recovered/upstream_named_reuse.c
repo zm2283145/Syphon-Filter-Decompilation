@@ -396,3 +396,33 @@ void JoystickDeactivateMenu(sint8 value)
     FUNCTION_MARKER(0x8003558Cu, "SCUS_942.40");
     SF_UPSTREAM_W8(SF_UPSTREAM_JOYSTICK_MENU_STATE_ADDR, (uint8)value);
 }
+
+uint32 EGSMemAvail(void)
+{
+    FUNCTION_MARKER(0x800DE3FCu, "SCUS_942.40");
+    return SF_UPSTREAM_R32(SF_UPSTREAM_STATIC_CURRENT_ADDR) - SF_UPSTREAM_R32(SF_UPSTREAM_STATIC_BASE_ADDR);
+}
+
+void UnpauseTerrainStream(void)
+{
+    FUNCTION_MARKER(0x80082EC0u, "SCUS_942.40");
+    SF_UPSTREAM_W8(SF_UPSTREAM_TERRAIN_PAUSE_ADDR, 0u);
+    SF_UPSTREAM_W8(SF_UPSTREAM_CD_ERROR_ADDR, 0u);
+}
+
+uint32 ClearMIDIMuteStatus(void)
+{
+    FUNCTION_MARKER(0x800C5D34u, "SCUS_942.40");
+    int v0;
+    int *result;
+
+    v0 = 15;
+    result = SF_DRAFT_PTR(int, SF_UPSTREAM_MIDI_MUTE_LAST_ADDR);
+    do
+    {
+        *result = 0;
+        --v0;
+        --result;
+    } while (v0 >= 0);
+    return SF_UPSTREAM_GUEST_ADDRESS(result);
+}

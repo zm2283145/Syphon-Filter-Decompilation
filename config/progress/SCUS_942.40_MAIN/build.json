@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "43e559687c2dd26499dda42c2dde84e49aa4d94d6f304c8cb0e6db23e7e977c6",
+  "source_digest": "b9a8967b190747ff38da57200acd8f655ff72826be32d4cef5d6e623f2a34592",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -2391,6 +2391,48 @@
       "target_size": 16,
       "compiled_size": 16,
       "compiled_sha256": "5d73ff3a11998c12aa2ed94250e2d40bcdade25af74bf2f632cf758db5d74746",
+      "exact": true
+    },
+    {
+      "name": "EGSMemAvail",
+      "source_path": "src/recovered/upstream_named_reuse.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800de3fc",
+      "target_size": 16,
+      "compiled_size": 16,
+      "compiled_sha256": "7a9ca9dcca56b77de0b8a8ede752166ba2e19a7343c8672a37457d1678f5dd7b",
+      "exact": true
+    },
+    {
+      "name": "UnpauseTerrainStream",
+      "source_path": "src/recovered/upstream_named_reuse.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80082ec0",
+      "target_size": 20,
+      "compiled_size": 20,
+      "compiled_sha256": "35c696ce72f9c8627f5cc36e9d77d30fd88fbb73f3a6e554fe5a5eb1ca556d0a",
+      "exact": true
+    },
+    {
+      "name": "ClearMIDIMuteStatus",
+      "source_path": "src/recovered/upstream_named_reuse.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800c5d34",
+      "target_size": 36,
+      "compiled_size": 36,
+      "compiled_sha256": "e9d0ea0dbc3cdeebf0caa8e6c163fc399e1894be722ca482efc93107173f8ce2",
       "exact": true
     }
   ]

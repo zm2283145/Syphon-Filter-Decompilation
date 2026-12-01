@@ -674,6 +674,15 @@ case 0x800D9DE4u:
         if(argc<1u||args==0)return -1;
         if(result)*result=(uint32)sf_EGSDisplayGetPointSector(args[0]);else(void)sf_EGSDisplayGetPointSector(args[0]);
         return 1;
+    case 0x800de3fcu:
+        if(result)*result=sf_EGSMemAvail();else(void)sf_EGSMemAvail();
+        return 1;
+    case 0x80082ec0u:
+        sf_UnpauseTerrainStream();if(result)*result=0;
+        return 1;
+    case 0x800c5d34u:
+        if(result)*result=sf_ClearMIDIMuteStatus();else(void)sf_ClearMIDIMuteStatus();
+        return 1;
     case 0x80020714u:
         if(result)*result=(uint32)sf_GameCameraGetPrimaryGobj();else(void)sf_GameCameraGetPrimaryGobj();
         return 1;

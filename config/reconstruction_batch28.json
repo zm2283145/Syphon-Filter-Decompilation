@@ -1,0 +1,318 @@
+{
+  "status": "Three existing upstream algorithms verified by actual integrated exact retail/prototype compiler trials and original/native/guest/dispatcher comparisons.",
+  "implementation_origin": "Three pinned-upstream algorithms with scoped RAM/address-label adaptations, not novel discoveries.",
+  "functions": [
+    {
+      "name": "EGSMemAvail",
+      "upstream_name": "sub_800DE3FC",
+      "upstream_file": "src/game_batch63.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "f4ea122b64205fcf4f22551486fbe5d72ca7e91d8462ec29181824252752d8ad",
+      "native_definition_sha256": "5a0baf1f9484b67a327bd24a7ec1377c175b43cf41383cd95e1a4dd3ea1974bd",
+      "guest_definition_sha256": "c041c904935cea3a9ed3a6ba146d77e4b73d04cfb64e90814ff6875ee2c10c75",
+      "retail": "0x800de3fc",
+      "prototype": "0x800d801c",
+      "size": 16,
+      "argument_count": 0,
+      "returns_value": true,
+      "declared_native_signature": "uint32 EGSMemAvail(void)",
+      "declared_guest_signature": "uint32 sf_EGSMemAvail(void)",
+      "body_transformations": [
+        "Replace the redundant GP carrier and two version-specific GP offsets with independently named MAP scalar-word RAM views; unsigned subtraction/order unchanged."
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "7a9ca9dcca56b77de0b8a8ede752166ba2e19a7343c8672a37457d1678f5dd7b",
+      "prototype_target_sha256": "450d73009068799406c872e7e26aabb12c301468274f48df54ed430560a9b806",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "UnpauseTerrainStream",
+      "upstream_name": "sub_80082EC0",
+      "upstream_file": "src/game_batch34.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "f278411c6e335f5ee46ed0ed46089f9d0ad39efdcac667103a6a36769dca4563",
+      "native_definition_sha256": "2d5005e4de0e1e828ed4c6a427f5abf68a2b3f7c537e74500a1d2f003bf83d7f",
+      "guest_definition_sha256": "9ba9ffda728028496463c74dfc04df7b25e0872394bb9dda8a1efe010fc12ac1",
+      "retail": "0x80082ec0",
+      "prototype": "0x80082644",
+      "size": 20,
+      "argument_count": 0,
+      "returns_value": false,
+      "declared_native_signature": "void UnpauseTerrainStream(void)",
+      "declared_guest_signature": "void sf_UnpauseTerrainStream(void)",
+      "body_transformations": [
+        "Express both existing low-byte lvalues with scoped byte stores; independently bind gTerrainStreamPause and cdError. Reuse the canonical stream-active view for the small-data field; no extra owner or word-wide access."
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "35c696ce72f9c8627f5cc36e9d77d30fd88fbb73f3a6e554fe5a5eb1ca556d0a",
+      "prototype_target_sha256": "2ef6f60d722e35ead2f4033cdaba630efbf6f5b9613a4bddb9ad104fe2aab073",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "ClearMIDIMuteStatus",
+      "upstream_name": "sub_800C5D34",
+      "upstream_file": "src/game_batch34.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "0894c2abbbb14cf00096f4a3db2c2dd571a8b690284bd40ead1acefcea13bf54",
+      "native_definition_sha256": "ca52805eef8b1dbecf3b773e63eea49b64df6289d4bff2390773e9cb8c8a12c2",
+      "guest_definition_sha256": "db4ffb8614fc1e8963ae8ef5f61d798564a073c446b46d8318f33a79c3e12fe1",
+      "retail": "0x800c5d34",
+      "prototype": "0x800c0e84",
+      "size": 36,
+      "argument_count": 0,
+      "returns_value": true,
+      "declared_native_signature": "uint32 ClearMIDIMuteStatus(void)",
+      "declared_guest_signature": "uint32 sf_ClearMIDIMuteStatus(void)",
+      "body_transformations": [
+        "Use an independently linked address-label view rather than a numeric pointer constant; retain all16 descending stores and the returned preceding guest address.",
+        "Route pointer conversion through the existing canonical guest-address owner; matching conversion is32-bit identity.17-word view includes the final address-only word, avoiding a before-array pointer."
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "target_sha256": "e9d0ea0dbc3cdeebf0caa8e6c163fc399e1894be722ca482efc93107173f8ce2",
+      "prototype_target_sha256": "9e04944197367d47bd1aaba1893c53c3ee4ecaa83d2c48984c5968fb28544428",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    }
+  ],
+  "new_exact_functions": 3,
+  "new_exact_bytes": 72,
+  "configured_exact_functions": 185,
+  "configured_exact_bytes": 18600,
+  "entry_evidence": {
+    "EGSMemAvail": {
+      "retail": {
+        "raw_hits": [
+          "0x800de3fc"
+        ],
+        "aligned_direct_jal_reference_sites": [
+          "0x8001487c",
+          "0x80015f80"
+        ],
+        "closed_leaf_extent": 16,
+        "complete_return_delay_slot": true,
+        "reference_scan_start": "0x8001457c",
+        "reference_scan_end_exclusive": "0x801028a4"
+      },
+      "prototype": {
+        "raw_hits": [
+          "0x800d801c"
+        ],
+        "aligned_direct_jal_reference_sites": [
+          "0x80014700",
+          "0x80015b3c"
+        ],
+        "closed_leaf_extent": 16,
+        "complete_return_delay_slot": true,
+        "reference_scan_start": "0x80014408",
+        "reference_scan_end_exclusive": "0x800fc8e4"
+      },
+      "prototype_next_mapped_entry": "0x800d802c"
+    },
+    "UnpauseTerrainStream": {
+      "retail": {
+        "raw_hits": [
+          "0x80082ec0"
+        ],
+        "aligned_direct_jal_reference_sites": [
+          "0x80014ecc",
+          "0x80015eb8",
+          "0x80016228",
+          "0x80016310",
+          "0x80016318",
+          "0x800165e4",
+          "0x8006c4c4",
+          "0x8006c7e4"
+        ],
+        "closed_leaf_extent": 20,
+        "complete_return_delay_slot": true,
+        "reference_scan_start": "0x8001457c",
+        "reference_scan_end_exclusive": "0x801028a4"
+      },
+      "prototype": {
+        "raw_hits": [
+          "0x80082644"
+        ],
+        "aligned_direct_jal_reference_sites": [
+          "0x80014a5c",
+          "0x80015a9c",
+          "0x80015da8",
+          "0x80015e9c",
+          "0x80015ea4",
+          "0x80016120",
+          "0x8006abc0",
+          "0x8006ada0",
+          "0x800819fc"
+        ],
+        "closed_leaf_extent": 20,
+        "complete_return_delay_slot": true,
+        "reference_scan_start": "0x80014408",
+        "reference_scan_end_exclusive": "0x800fc8e4"
+      },
+      "prototype_next_mapped_entry": "0x80082658"
+    },
+    "ClearMIDIMuteStatus": {
+      "retail": {
+        "raw_hits": [
+          "0x800c5d34"
+        ],
+        "aligned_direct_jal_reference_sites": [
+          "0x800beccc"
+        ],
+        "closed_leaf_extent": 36,
+        "complete_return_delay_slot": true,
+        "reference_scan_start": "0x8001457c",
+        "reference_scan_end_exclusive": "0x801028a4"
+      },
+      "prototype": {
+        "raw_hits": [
+          "0x800c0e84"
+        ],
+        "aligned_direct_jal_reference_sites": [
+          "0x800ba454"
+        ],
+        "closed_leaf_extent": 36,
+        "complete_return_delay_slot": true,
+        "reference_scan_start": "0x80014408",
+        "reference_scan_end_exclusive": "0x800fc8e4"
+      },
+      "prototype_next_mapped_entry": "0x800c0ea8"
+    }
+  },
+  "ordinary_RAM_bindings": [
+    {
+      "name": "gStaticChunk",
+      "address": "0x801165e8",
+      "prototype": "0x8010ff28",
+      "size": 4,
+      "identity_evidence": "Direct MAP word name in both listings; independently paired GP loads in the complete named EGSMemAvail body. Minimum word view; no original declaration/allocation claim."
+    },
+    {
+      "name": "gStaticChunkCurrent",
+      "address": "0x801165ec",
+      "prototype": "0x8010ff2c",
+      "size": 4,
+      "identity_evidence": "Direct MAP word name in both listings; independently paired GP loads in the complete named EGSMemAvail body. Minimum word view; no original declaration/allocation claim."
+    },
+    {
+      "name": "sf_upstream_midi_mute_view",
+      "address": "0x8010df08",
+      "prototype": "0x8010788c",
+      "size": 68,
+      "original_name": null,
+      "observed_write_offset": 4,
+      "observed_write_bytes": 64,
+      "identity_evidence": "Complete named descending16-word loop independently supplies each executable's final-write address. The17-word authored view keeps the returned preceding pointer inside the view.",
+      "extent": "Word0 is address-only and never read/written; words1..16 are cleared. Original global name/type/allocation extent/content unknown. Reuse canonical guest RAM; no new host storage."
+    }
+  ],
+  "additional_paired_storage": [
+    {
+      "name": "gTerrainStreamPause",
+      "retail": "0x801160a0",
+      "prototype": "0x8010fa10",
+      "accessed_bytes": 1,
+      "owner": "Existing canonical sf_stream_active+4; no duplicate host storage or complete original declaration claim."
+    },
+    {
+      "name": "cdError",
+      "retail": "0x8010d024",
+      "prototype": "0x80106ad8",
+      "accessed_bytes": 1,
+      "owner": "Original prototype MAP name; independently derived retail absolute SB. Only the low byte is accessed; complete declaration unknown."
+    }
+  ],
+  "validation": {
+    "focused_windows": {
+      "passed": 646,
+      "seconds": 62.35
+    },
+    "focused_linux": {
+      "passed": 646,
+      "seconds": 116.22
+    },
+    "retail_compiler_profile_probes": 12,
+    "retail_compiler_profile_exact": 12,
+    "prototype_linked_probes": 3,
+    "prototype_linked_exact": 3,
+    "scope": "All32 upstream reused algorithms through hash-checked original/native/guest/dispatcher ordinary and retained high-window contexts, plus ROM-free zero-argument routing and affected source-layout invariants.",
+    "publication_gates": "Regenerate all eight genuine objdiff reports, freshly ROM-free verify each version, and pass complete-index source-only policy before pushing."
+  },
+  "source_ownership": "Original source folders, declarations, locals, complete structures and data contents remain unknown.",
+  "remaining_upstream": {
+    "non_abort_source_work_items": 1298,
+    "raw_equal_unpromoted": 25,
+    "compiled_nonmatches": 130,
+    "context_blockers": 20,
+    "scope": "Bounded audit remainder is not the whole source queue or a complete original-function census."
+  },
+  "compiler_probe_summary": [
+    {
+      "name": "EGSMemAvail",
+      "build": "retail-1.0",
+      "exact": 4,
+      "trials": 4,
+      "evidence": "local/probes/round28-integrated-retail-1.0-EGSMemAvail/results.json"
+    },
+    {
+      "name": "EGSMemAvail",
+      "build": "prototype-1998-11-11",
+      "exact": 1,
+      "trials": 1,
+      "evidence": "local/probes/round28-integrated-prototype-1998-11-11-EGSMemAvail/results.json"
+    },
+    {
+      "name": "UnpauseTerrainStream",
+      "build": "retail-1.0",
+      "exact": 4,
+      "trials": 4,
+      "evidence": "local/probes/round28-integrated-retail-1.0-UnpauseTerrainStream/results.json"
+    },
+    {
+      "name": "UnpauseTerrainStream",
+      "build": "prototype-1998-11-11",
+      "exact": 1,
+      "trials": 1,
+      "evidence": "local/probes/round28-integrated-prototype-1998-11-11-UnpauseTerrainStream/results.json"
+    },
+    {
+      "name": "ClearMIDIMuteStatus",
+      "build": "retail-1.0",
+      "exact": 4,
+      "trials": 4,
+      "evidence": "local/probes/round28-integrated-retail-1.0-ClearMIDIMuteStatus/results.json"
+    },
+    {
+      "name": "ClearMIDIMuteStatus",
+      "build": "prototype-1998-11-11",
+      "exact": 1,
+      "trials": 1,
+      "evidence": "local/probes/round28-integrated-prototype-1998-11-11-ClearMIDIMuteStatus/results.json"
+    }
+  ],
+  "binding_scope": "Every new executable binding is independently required by its complete linked body. MAP identifiers name observed scalar words/bytes only; original declarations, allocation extents and ownership are not recovered. No uniform GP/data relocation or MMIO/concurrency claim.",
+  "behavior_notes": [
+    "EGSMemAvail returns gStaticChunkCurrent minus gStaticChunk modulo32, including underflow/extrema; neither word is dereferenced as a pointer or modified.",
+    "UnpauseTerrainStream clears only the gTerrainStreamPause byte and cdError low byte, preserving their neighbors; reuse existing sf_stream_active+4 owner, not a second backing object.",
+    "ClearMIDIMuteStatus clears exactly16 descending words, returns the preceding guest address, and leaves the address-only prefix/suffix bytes unchanged. The authored17-word matching view contains the returned pointer; its unknown prefix is never read/written.",
+    "All three zero-argument entries accept null argv and optional null result pointers. Void dispatcher zero remains authored policy, not an original v0 claim.",
+    "EGSMemAvail's16-byte body ends at800DE40C, eight bytes before the next previously inventoried entry. Preserve the intervening bytes as a separate unidentified boundary, not matching code or presumed padding."
+  ],
+  "original_comparisons": {
+    "new": 29376,
+    "cumulative": 2524746,
+    "input_instances": 3,
+    "distinct_executable_hashes": 2,
+    "scope": "Prototype, supplied retail base and explicitly byte-identical supplied US alias. Host reruns, previous-routine reruns, compiler trials and routing guards add no cumulative comparison credit."
+  }
+}

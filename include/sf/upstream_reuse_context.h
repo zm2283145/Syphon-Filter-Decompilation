@@ -34,6 +34,7 @@ typedef signed int sint32;
 #define SF_DRAFT_PTR(type,address) ((type *)(uint32)(address))
 #else
 void *sf_draft_guest_ptr(uint32 address);
+uint32 sf_draft_guest_address(const void *pointer);
 #define SF_DRAFT_PTR(type,address) ((type *)sf_draft_guest_ptr((uint32)(address)))
 #endif
 #include "sf/upstream_reuse_ram.h"
