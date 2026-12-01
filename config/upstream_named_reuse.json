@@ -740,6 +740,173 @@
       "prototype_target_sha256": "38e6a53723384b90e5e923e5ab6fa3b3af2ad790ac1e33b2f8868ddc485be0ff",
       "source_ownership": "unknown",
       "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "EGSDisplayGetPointSector",
+      "upstream_name": "sub_800CCCD4",
+      "upstream_file": "src/game_batch40.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "cb3261b5d3342789bf723d35481064ac8c769b9c80dbf2b1ae656245f52cc152",
+      "native_definition_sha256": "2ab6d43553ae6d484365ba22bf6a658a61fa25cd936f016d14836ae69c9a8ccc",
+      "guest_definition_sha256": "8956db533f3b07849ef5e4268137c473aec66e4fcde29b6d34486c7541676576",
+      "retail": "0x800cccd4",
+      "prototype": "0x800c7444",
+      "size": 212,
+      "argument_count": 1,
+      "returns_value": true,
+      "declared_native_signature": "sint32 EGSDisplayGetPointSector(uint32 a1)",
+      "declared_guest_signature": "sint32 sf_EGSDisplayGetPointSector(uint32 a1)",
+      "body_transformations": [
+        {
+          "kind": "independently_verified_version_RAM_address_alias",
+          "original": "0x8012D724u",
+          "replacement": "SF_UPSTREAM_SECTOR_LIST_HEAD_ADDR",
+          "retail": "0x8012d724",
+          "prototype": "0x8012d8cc",
+          "original_global_name": "unknown"
+        },
+        {
+          "kind": "scoped_ordinary_RAM_accessor_identifiers",
+          "aliases": {
+            "r_u32": "SF_UPSTREAM_R32",
+            "r_s16": "SF_UPSTREAM_RS16",
+            "r_s32": "SF_UPSTREAM_RS32",
+            "w_u8": "SF_UPSTREAM_W8"
+          },
+          "generic_bus_or_MMIO_claim": false
+        }
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "50c6908311c9d078a42dde542023a85b70d80d024ecba1460557abe08b7da78d",
+      "prototype_target_sha256": "034661d6ab4b5b44af0737c79161f8128447fe9e790569506e7119e5d1497294",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "GameCameraGetPrimaryGobj",
+      "upstream_name": "sub_80020714",
+      "upstream_file": "src/game_batch35.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "c35bceae54d2dd74cbd9d5d36a52600cd420c439a30f57614c697f0a02707310",
+      "native_definition_sha256": "36641a59d97609eb9f684907cb174256ee1b0f906984b0656f8e7f16ec0a1159",
+      "guest_definition_sha256": "13743af996d463a9aa22bae7fccbdc4b532014dcb35d910a6a433045f750dd32",
+      "retail": "0x80020714",
+      "prototype": "0x8002209c",
+      "size": 16,
+      "argument_count": 0,
+      "returns_value": true,
+      "declared_native_signature": "sint32 GameCameraGetPrimaryGobj(void)",
+      "declared_guest_signature": "sint32 sf_GameCameraGetPrimaryGobj(void)",
+      "body_transformations": [
+        {
+          "kind": "independently_verified_version_RAM_address_alias",
+          "original": "0x80119194u",
+          "replacement": "SF_UPSTREAM_PRIMARY_GOBJ_ADDR",
+          "retail": "0x80119194",
+          "prototype": "0x80113b2c",
+          "original_global_name": "unknown"
+        },
+        {
+          "kind": "scoped_ordinary_RAM_accessor_identifiers",
+          "aliases": {
+            "r_u32": "SF_UPSTREAM_R32",
+            "r_s16": "SF_UPSTREAM_RS16",
+            "r_s32": "SF_UPSTREAM_RS32",
+            "w_u8": "SF_UPSTREAM_W8"
+          },
+          "generic_bus_or_MMIO_claim": false
+        },
+        {
+          "kind": "historical_TODO_comment_removed_native_only"
+        }
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "9d2bdb6d37fef72a07d912603e2ff52e06784ca21ecfea6530fd1a92b7004303",
+      "prototype_target_sha256": "1c98cf45b87d31933bee85a959016832185d6c5c01604345fae7ebf95fd13317",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "JoystickActivate",
+      "upstream_name": "sub_800354FC",
+      "upstream_file": "src/game_batch148.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "145809ab2dde069d4c7a4df50986f5deacf78abb22266a02863f4cec9c36e89b",
+      "native_definition_sha256": "42ae1286c13f961034167147990a076c9280f5d75fdaf76585340ff5eb1168ac",
+      "guest_definition_sha256": "2391570dd84df507fb1d8a255748afe448f3dc00a8eb1d80883ce7dd3300496f",
+      "retail": "0x800354fc",
+      "prototype": "0x800360c8",
+      "size": 16,
+      "argument_count": 0,
+      "returns_value": false,
+      "declared_native_signature": "void JoystickActivate(void)",
+      "declared_guest_signature": "void sf_JoystickActivate(void)",
+      "body_transformations": [
+        {
+          "kind": "independently_verified_version_RAM_address_alias",
+          "original": "0x8010BB4Cu",
+          "replacement": "SF_UPSTREAM_JOYSTICK_ACTIVATE_STATE_ADDR",
+          "retail": "0x8010bb4c",
+          "prototype": "0x801056d8",
+          "original_global_name": "unknown"
+        },
+        {
+          "kind": "scoped_ordinary_RAM_accessor_identifiers",
+          "aliases": {
+            "r_u32": "SF_UPSTREAM_R32",
+            "r_s16": "SF_UPSTREAM_RS16",
+            "r_s32": "SF_UPSTREAM_RS32",
+            "w_u8": "SF_UPSTREAM_W8"
+          },
+          "generic_bus_or_MMIO_claim": false
+        }
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "1734f21fc040c1654424c0a91ca0886eaa6365aad2b8d5497cc3cf3cca215e68",
+      "prototype_target_sha256": "5636bf6ebdf1e81d0cb50922e6a61aa34b7ea98eed82a65055433b3ed850060f",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "JoystickDeactivateMenu",
+      "upstream_name": "sub_8003558C",
+      "upstream_file": "src/game_batch148.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "fbf61c9caff3c960ccae8b465f82b3f58fc78ea7634ee1ecf4670fb2224d72b7",
+      "native_definition_sha256": "cc7683f86913bd442c20bf5a72430fcde8d012b38eb7100e1cdb61036eaf7508",
+      "guest_definition_sha256": "c303d8f14c067182da0ff40768ffb4ffd30f3325be1c32e206e6ba23385fb3bb",
+      "retail": "0x8003558c",
+      "prototype": "0x80036158",
+      "size": 16,
+      "argument_count": 1,
+      "returns_value": false,
+      "declared_native_signature": "void JoystickDeactivateMenu(sint8 value)",
+      "declared_guest_signature": "void sf_JoystickDeactivateMenu(sint8 value)",
+      "body_transformations": [
+        {
+          "kind": "independently_verified_version_RAM_address_alias",
+          "original": "0x8010BB4Du",
+          "replacement": "SF_UPSTREAM_JOYSTICK_MENU_STATE_ADDR",
+          "retail": "0x8010bb4d",
+          "prototype": "0x801056d9",
+          "original_global_name": "unknown"
+        },
+        {
+          "kind": "scoped_ordinary_RAM_accessor_identifiers",
+          "aliases": {
+            "r_u32": "SF_UPSTREAM_R32",
+            "r_s16": "SF_UPSTREAM_RS16",
+            "r_s32": "SF_UPSTREAM_RS32",
+            "w_u8": "SF_UPSTREAM_W8"
+          },
+          "generic_bus_or_MMIO_claim": false
+        }
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "5d73ff3a11998c12aa2ed94250e2d40bcdade25af74bf2f632cf758db5d74746",
+      "prototype_target_sha256": "5937997884e0c30d54bbbccf654d2d75d4023ae6e72aea8888a38ba4bf80845d",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
     }
   ],
   "notes": [
@@ -874,6 +1041,26 @@
       "name": "EGSDisplayFlashlightFrame",
       "path": "src/xport/game_batch35.c",
       "function": "sf_EGSDisplayFlashlightFrame"
+    },
+    {
+      "name": "EGSDisplayGetPointSector",
+      "path": "src/xport/game_batch40.c",
+      "function": "sf_EGSDisplayGetPointSector"
+    },
+    {
+      "name": "GameCameraGetPrimaryGobj",
+      "path": "src/xport/game_batch35.c",
+      "function": "sf_GameCameraGetPrimaryGobj"
+    },
+    {
+      "name": "JoystickActivate",
+      "path": "src/xport/game_batch148.c",
+      "function": "sf_JoystickActivate"
+    },
+    {
+      "name": "JoystickDeactivateMenu",
+      "path": "src/xport/game_batch148.c",
+      "function": "sf_JoystickDeactivateMenu"
     }
   ],
   "definition_consolidations": [

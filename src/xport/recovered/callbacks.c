@@ -670,6 +670,20 @@ case 0x800D9DE4u:
         return 1;
     }
 
+    case 0x800cccd4u:
+        if(argc<1u||args==0)return -1;
+        if(result)*result=(uint32)sf_EGSDisplayGetPointSector(args[0]);else(void)sf_EGSDisplayGetPointSector(args[0]);
+        return 1;
+    case 0x80020714u:
+        if(result)*result=(uint32)sf_GameCameraGetPrimaryGobj();else(void)sf_GameCameraGetPrimaryGobj();
+        return 1;
+    case 0x800354fcu:
+        sf_JoystickActivate();if(result)*result=0;
+        return 1;
+    case 0x8003558cu:
+        if(argc<1u||args==0)return -1;
+        sf_JoystickDeactivateMenu((sint8)args[0]);if(result)*result=0;
+        return 1;
     case 0x800482b8u:
         if(argc<2u||args==0)return -2;
         if(result)*result=(uint32)sf_MovementBasicInfoReset(args[0],args[1]);else(void)sf_MovementBasicInfoReset(args[0],args[1]);

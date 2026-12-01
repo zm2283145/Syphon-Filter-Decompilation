@@ -28,7 +28,7 @@ def original(version,name):
     if not path.is_file():pytest.skip('Original executable not supplied locally')
     im=exe_info(path);manifest=json.loads((ROOT/'config/recovered_functions.json').read_text());assert im['sha256']==manifest['prototype_exe_sha256'if proto else'retail_exe_sha256'];entry=int(row['prototype'if proto else'retail'],0);code=im['data'][entry-im['load']:entry-im['load']+row['size']]
     assert __import__('hashlib').sha256(code).hexdigest()==row['prototype_target_sha256'if proto else'target_sha256']
-    addresses=(0x80110304,0x801057fc,0x80121b80,0x801103b0,0x80105804,0x8010eac4)if proto else(0x801169d4,0x8010bc98,0x80121930,0x80116a88,0x8010bca8,0x8011512c)
+    addresses=(0x80110304,0x801057fc,0x80121b80,0x801103b0,0x80105804,0x8010eac4,0x8012d8cc,0x80113b2c,0x801056d8)if proto else(0x801169d4,0x8010bc98,0x80121930,0x80116a88,0x8010bca8,0x8011512c,0x8012d724,0x80119194,0x8010bb4c)
     return code,entry,im['gp'],addresses
 def invoke(lib,name,path,args):
     row=META[name];result=ctypes.c_int32 if row['returns_value']else None
@@ -45,8 +45,58 @@ def setup(name,case,heap,base,rng,addresses):
     def write(a,v):struct.pack_into('<I',heap,a-base,v&MASK)
     globals={addresses[0]:bytearray(rng.randbytes(4)),addresses[1]:bytearray(rng.randbytes(4)),addresses[2]:bytearray(rng.randbytes(32))}
     globals.update({addresses[3]:bytearray(rng.randbytes(4)),addresses[4]:bytearray(rng.randbytes(8)),addresses[5]:bytearray(rng.randbytes(4))})
+    globals.update({addresses[6]:bytearray(rng.randbytes(4)),addresses[7]:bytearray(rng.randbytes(4)),addresses[8]:bytearray(rng.randbytes(2))})
     if args:args[0]=obj
-    if name=='MovementBasicInfoReset':
+    if name=='EGSDisplayGetPointSector':
+        count=case%7
+        scenario=case//7%16
+        order=list(range(count))
+        if case//112%2:order.reverse()
+        first=case//112%max(1,count)
+        x,z=0,0
+        if scenario==10:x,z=-0x7fffffff,0x7ffffffe
+        elif scenario==11:x,z=0x7ffffffe,-0x7fffffff
+        elif scenario==14:x,z=ctypes.c_int32(rng.getrandbits(32)).value,ctypes.c_int32(rng.getrandbits(32)).value
+        write(obj,x);write(obj+8,z)
+        globals[addresses[6]][:]=struct.pack('<I',base+0x300+order[0]*16 if count else 0)
+        if not count or scenario in[0,1,2,13]:args[0]=0
+        for rank,index in enumerate(order):
+            node=base+0x300+index*16
+            payload=base+0x600+index*64
+            region=base+0x900+index*64
+            descriptor=base+0xc00+index*16
+            flags=rng.getrandbits(32)|0x01000000
+            kind=[0,-32768,-16,239,241,32767][(case+index)%6]
+            xmin,xmax,zmin,zmax=-1,1,-1,1
+            if scenario==0 or scenario==13 or scenario==4 and rank<first:
+                flags&=~0x01000000
+            elif scenario==1:kind=-1
+            elif scenario==2:kind=240
+            elif scenario==5 and rank<first:kind=[-1,240][rank%2]
+            elif scenario==6:xmin=0
+            elif scenario==7:xmax=0
+            elif scenario==8:zmin=0
+            elif scenario==9:zmax=0
+            elif scenario in[10,11]:xmin,zmin,xmax,zmax=-0x80000000,-0x80000000,0x7fffffff,0x7fffffff
+            elif scenario==12:xmin,xmax=1,-1
+            elif scenario==14:
+                xmin,xmax=sorted(ctypes.c_int32(rng.getrandbits(32)).value for _ in range(2))
+                zmin,zmax=sorted(ctypes.c_int32(rng.getrandbits(32)).value for _ in range(2))
+                kind=[-1,240,kind][rank%3]
+            elif scenario==15 and rank<first:
+                if rank%3==0:flags&=~0x01000000
+                elif rank%3==1:kind=-1
+                else:xmin=0
+            write(node,payload);write(node+8,base+0x300+order[rank+1]*16 if rank+1<count else 0)
+            write(payload+16,region);write(region+40,flags)
+            write(region+32,descriptor if flags&0x01000000 else 0)
+            struct.pack_into('<h',heap,descriptor-base+2,kind)
+            for offset,value in[(0,xmin),(16,xmax),(8,zmin),(24,zmax)]:write(region+offset,value)
+    elif name=='GameCameraGetPrimaryGobj':
+        globals[addresses[7]][:]=struct.pack('<I',[0,1,0x7fffffff,0x80000000,MASK,base+0x600,rng.getrandbits(32)][case%7])
+    elif name=='JoystickDeactivateMenu':
+        args[0]=[0,1,0x7f,0x80,0xff,0x100,0x80000000,MASK,rng.getrandbits(32)][case%9]
+    elif name=='MovementBasicInfoReset':
         args[1]=0 if case%12==0 else obj+[-64,-16,-4,0,4,8,12,16,60,64,68][case%12-1]
     elif name=='GameSysIsTime':
         tick=[0,1,0x7fffffff,0x80000000,MASK,rng.getrandbits(32)][case%6];args[0]=[0,tick,(tick-1)&MASK,(tick+1)&MASK,0x80000000,MASK][case//6%6];elapsed=(tick-args[0])&MASK;args[1]=[0,1,elapsed,(elapsed-1)&MASK,(elapsed+1)&MASK,MASK][case//36%6];globals[addresses[3]][:]=struct.pack('<I',tick)
@@ -74,7 +124,7 @@ def exercise(lib,version,name,path,base,size,physical,cases):
     code,entry,gp,addresses=original(version,name);stack=base+size-256;stop=size-256;rng=random.Random(name+version)
     for case in range(cases):
         initial=bytearray(rng.randbytes(size));args,globals=setup(name,case,initial,base,rng,addresses);expected=initial.copy();expected_globals={a:b.copy()for a,b in globals.items()};registers=[]
-        returned,_=execute(code,entry,args,expected,base,data_regions=expected_globals,global_pointer=gp,stack_pointer=stack,registers_out=registers,max_steps=160)
+        returned,_=execute(code,entry,args,expected,base,data_regions=expected_globals,global_pointer=gp,stack_pointer=stack,registers_out=registers,max_steps=512 if name=='EGSDisplayGetPointSector'else 160)
         assert registers[16:24]==[0]*8 and registers[28]==gp and registers[29]==stack,(version,name,path,case)
         ctypes.memmove(physical,bytes(initial),size)
         for address,data in globals.items():ctypes.memmove(address,bytes(data),len(data))
@@ -107,6 +157,22 @@ def test_dispatch_guards(request,psx_globals,name,prototype):
             ctypes.memset(address,0xa5,32);result.value=0xdeadbeef
             assert fn(int(row['retail'],0),0,None,result_pointer)==1
             assert ctypes.string_at(address,32)==struct.pack('<8I',0,0,0,0,0,0,0x7fffffff,0)
+            if result_pointer is not None:assert result.value==0
+    elif name=='GameCameraGetPrimaryGobj':
+        address=0x80113b2c if prototype else 0x80119194
+        for value in[0,1,0x80000000,MASK]:
+            ctypes.memmove(address,struct.pack('<I',value),4)
+            for result_pointer in[None,ctypes.byref(result)]:
+                result.value=0xdeadbeef
+                assert fn(int(row['retail'],0),0,None,result_pointer)==1
+                assert ctypes.string_at(address,4)==struct.pack('<I',value)
+                if result_pointer is not None:assert result.value==value
+    elif name=='JoystickActivate':
+        address=0x801056d8 if prototype else 0x8010bb4c
+        for result_pointer in[None,ctypes.byref(result)]:
+            ctypes.memmove(address,b'\xa5\x5a',2);result.value=0xdeadbeef
+            assert fn(int(row['retail'],0),0,None,result_pointer)==1
+            assert ctypes.string_at(address,2)==b'\x00\x5a'
             if result_pointer is not None:assert result.value==0
     elif name=='_spu_getInTransfer':
         address=0x8010eac4 if prototype else 0x8011512c

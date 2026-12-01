@@ -1565,16 +1565,16 @@ void sub_80080748(uint32 object)
     w_u32(object + 24u, 0u);
 }
 
-void sub_800354FC(void)
+void sf_JoystickActivate(void)
 {
     FUNCTION_MARKER(0x800354FCu, "SCUS_942.40");
-    w_u8(0x8010BB4Cu, 0u);
+    SF_UPSTREAM_W8(SF_UPSTREAM_JOYSTICK_ACTIVATE_STATE_ADDR, 0u);
 }
 
-void sub_8003558C(sint8 value)
+void sf_JoystickDeactivateMenu(sint8 value)
 {
     FUNCTION_MARKER(0x8003558Cu, "SCUS_942.40");
-    w_u8(0x8010BB4Du, (uint8)value);
+    SF_UPSTREAM_W8(SF_UPSTREAM_JOYSTICK_MENU_STATE_ADDR, (uint8)value);
 }
 
 void sub_800D85A8(uint32 index)

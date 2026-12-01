@@ -1235,3 +1235,56 @@ zero-argument SPU getter without its RAM fixture, while generic leaf comparisons
 select an incompatible argument setup. A ROM-free cross-manifest regression
 check enforces this routing before any original-code inputs are needed.
 This integration correction changes no C body, target bytes or matching totals.
+
+## Batch27: existing point-sector, camera and joystick bodies
+
+Four pinned upstream algorithms add **260 exact bytes**, bringing the supplied
+US core to **182 routines / 18,528 bytes (1.8990%)**:
+
+| Routine | Retail address | Prototype address | Exact bytes |
+| --- | --- | --- | ---: |
+| EGSDisplayGetPointSector | 0x800CCCD4 | 0x800C7444 | 212 |
+| GameCameraGetPrimaryGobj | 0x80020714 | 0x8002209C | 16 |
+| JoystickActivate | 0x800354FC | 0x800360C8 | 16 |
+| JoystickDeactivateMenu | 0x8003558C | 0x80036158 | 16 |
+
+These are complete named prototype intervals, closed retail bodies with unique
+full-byte hits and direct JAL references, not padding or arbitrary short-pattern
+promotions. The primary getter immediately precedes the independently unique
+384-byte camera-shake span and exact 40-byte magnitude span in both executables.
+The joystick setters retain the adjacent verified directional setter and unique
+104-byte predicate as context. Those structural anchors receive no new C credit.
+Three existing address-named bodies and their dependent identifiers gain MAP
+names; unlisted link-stub macros remain explicitly non-implementations.
+
+Point-sector follows a finite RAM list through node[0] and object+16, requires
+region+40 bit 0x01000000, and excludes signed16 descriptor+2 types -1 and 240.
+It returns the first object strictly inside both signed X/Z bounds; equality is
+outside. Empty or wholly ineligible lists do not need a position dereference.
+The primary getter returns its word unchanged. Activate clears one byte; Menu
+stores its argument's low byte. Version-specific list-head, getter and byte
+storage are independently bound, not inferred from a blanket GP displacement.
+Their aliases are authored RAM views, not original global names or declarations.
+No MMIO, concurrent mutation or malformed/cyclic-list behavior is certified.
+
+The actual integrated C passes all 16 retail compiler-profile trials and four
+independently linked prototype trials. The 586 focused checks pass on both hosts,
+covering all 29 reused bodies, native/guest/dispatcher paths, signed/equality/type
+boundaries, zero through six nodes, reversed linkage and first-hit ordering,
+unchanged neighbors, saved registers/stack and retained high-address windows.
+The ROM-free routing guard includes the new zero-argument entries. Optional
+dispatcher result pointers are tested; zero for void results remains authored
+policy rather than an original return-register claim.
+An additional 79 matching/accounting, regional-scope, inventory and naming
+checks pass on each host; these add no original-code comparison credit.
+
+These four bodies add 39,168 original-code comparisons, counted once across
+hosts, for 2,495,370 cumulative. The supplied US alias is byte-identical; its
+shared progress and repeated compiler trials are not additional reconstructions.
+Japan/PAL counts and the 975,656-byte US denominator are unchanged. The upstream
+subset is now 29 implementations / 1,372 bytes, not the whole exact ledger.
+There remain 1,301 non-abort source work items; the bounded audit still has 25
+unpromoted raw-equal candidates, 133 compiled nonmatches and 20 context blockers.
+Original source folders, declarations, locals and complete structures remain
+unknown. See [batch evidence](../config/reconstruction_batch27.json) and
+[pinned reuse lineage](../config/upstream_named_reuse.json).

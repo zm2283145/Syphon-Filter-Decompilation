@@ -350,3 +350,49 @@ void EGSDisplayFlashlightFrame(sint32 a1, sint32 a2, uint32 a3)
     *SF_DRAFT_PTR(_DWORD, (a1 + 4)) = (uint8)a3 != 0;
     *SF_DRAFT_PTR(_DWORD, (a1 + 8)) = a2;
 }
+
+sint32 EGSDisplayGetPointSector(uint32 a1)
+{
+    FUNCTION_MARKER(0x800CCCD4u, "SCUS_942.40");
+    const sint32 *position = SF_DRAFT_PTR(sint32, a1);
+    uint32 node = SF_UPSTREAM_R32(SF_UPSTREAM_SECTOR_LIST_HEAD_ADDR);
+    while (node != 0u)
+    {
+        uint32 object = SF_UPSTREAM_R32(node);
+        uint32 region = SF_UPSTREAM_R32(object + 16u);
+        if ((SF_UPSTREAM_R32(region + 40u) & 0x1000000u) != 0u)
+        {
+            sint32 type = SF_UPSTREAM_RS16(SF_UPSTREAM_R32(region + 32u) + 2u);
+            if (type != -1 && type != 240)
+            {
+                sint32 x = position[0];
+                if (SF_UPSTREAM_RS32(region) < x && x < SF_UPSTREAM_RS32(region + 16u))
+                {
+                    sint32 z = position[2];
+                    if (SF_UPSTREAM_RS32(region + 8u) < z && z < SF_UPSTREAM_RS32(region + 24u))
+                        return (sint32)object;
+                }
+            }
+        }
+        node = SF_UPSTREAM_R32(node + 8u);
+    }
+    return 0;
+}
+
+sint32 GameCameraGetPrimaryGobj(void)
+{
+    FUNCTION_MARKER(0x80020714u, "SCUS_942.40");
+    return (*SF_DRAFT_PTR(uint32, SF_UPSTREAM_PRIMARY_GOBJ_ADDR));
+}
+
+void JoystickActivate(void)
+{
+    FUNCTION_MARKER(0x800354FCu, "SCUS_942.40");
+    SF_UPSTREAM_W8(SF_UPSTREAM_JOYSTICK_ACTIVATE_STATE_ADDR, 0u);
+}
+
+void JoystickDeactivateMenu(sint8 value)
+{
+    FUNCTION_MARKER(0x8003558Cu, "SCUS_942.40");
+    SF_UPSTREAM_W8(SF_UPSTREAM_JOYSTICK_MENU_STATE_ADDR, (uint8)value);
+}

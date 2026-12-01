@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "097bece096a514307b87e2d0cd6548e28f11a9e87878b0db5d9276f7542081a8",
+  "source_digest": "43e559687c2dd26499dda42c2dde84e49aa4d94d6f304c8cb0e6db23e7e977c6",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -2343,6 +2343,54 @@
       "target_size": 20,
       "compiled_size": 20,
       "compiled_sha256": "38e6a53723384b90e5e923e5ab6fa3b3af2ad790ac1e33b2f8868ddc485be0ff",
+      "exact": true
+    },
+    {
+      "name": "EGSDisplayGetPointSector",
+      "source_path": "src/recovered/upstream_named_reuse.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800cccd4",
+      "target_size": 212,
+      "compiled_size": 212,
+      "compiled_sha256": "50c6908311c9d078a42dde542023a85b70d80d024ecba1460557abe08b7da78d",
+      "exact": true
+    },
+    {
+      "name": "GameCameraGetPrimaryGobj",
+      "source_path": "src/recovered/upstream_named_reuse.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80020714",
+      "target_size": 16,
+      "compiled_size": 16,
+      "compiled_sha256": "9d2bdb6d37fef72a07d912603e2ff52e06784ca21ecfea6530fd1a92b7004303",
+      "exact": true
+    },
+    {
+      "name": "JoystickActivate",
+      "source_path": "src/recovered/upstream_named_reuse.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800354fc",
+      "target_size": 16,
+      "compiled_size": 16,
+      "compiled_sha256": "1734f21fc040c1654424c0a91ca0886eaa6365aad2b8d5497cc3cf3cca215e68",
+      "exact": true
+    },
+    {
+      "name": "JoystickDeactivateMenu",
+      "source_path": "src/recovered/upstream_named_reuse.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x8003558c",
+      "target_size": 16,
+      "compiled_size": 16,
+      "compiled_sha256": "5d73ff3a11998c12aa2ed94250e2d40bcdade25af74bf2f632cf758db5d74746",
       "exact": true
     }
   ]

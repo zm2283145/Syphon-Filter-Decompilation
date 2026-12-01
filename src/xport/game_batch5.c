@@ -717,7 +717,7 @@ void sub_8002337C(uint32 a1)
             }
             if (*SF_DRAFT_PTR(__int16, (*SF_DRAFT_PTR(_DWORD, (v4 + 24)) + 8)) <= 0)
             {
-                sub_8003558C(1);
+                sf_JoystickDeactivateMenu(1);
                 sub_800405F4(0, 0);
                 sub_80046A74(v4, 0);
             }
@@ -774,7 +774,7 @@ void sub_8002337C(uint32 a1)
             *SF_DRAFT_PTR(_WORD, (*SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, (76 * *((_DWORD *)a1_view + 1) + (*SF_DRAFT_PTR(uint32, SF_ADDR_gameObjectsInfo)) + 52)) + 8)) + 22)) = 0;
             sf_GameCameraSetModeGetBehind(0, 0, 0);
             sub_800D85BC(1, 1, 3);
-            sub_800354FC();
+            sf_JoystickActivate();
             *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 448)) = 0;
             (*SF_DRAFT_PTR(uint8, 0x80116B32u)) = 0;
             return;
@@ -830,7 +830,7 @@ void sub_8002337C(uint32 a1)
         case 44:
             if (sf_GameCameraGetMode() == 11)
             {
-                v60 = sub_80020714();
+                v60 = sf_GameCameraGetPrimaryGobj();
                 sub_80015364(0x13u, 4u, (*SF_DRAFT_PTR(__int16, (v60 + 2))), (*SF_DRAFT_PTR(__int16, (v60 + 2))), 0, 0, 0, 0);
             }
             else
@@ -838,7 +838,7 @@ void sub_8002337C(uint32 a1)
                 sub_8001D494(0, 9, v4, 0, 0, 0, 0, 1);
                 sf_GameCameraRequestGetBehind();
                 sf_GameSysSetLetterBoxMode(0);
-                sub_800354FC();
+                sf_JoystickActivate();
             }
             v61 = 93;
             if (*SF_DRAFT_PTR(int, *SF_DRAFT_PTR(uint32, (v4 + 16))) < 0)
@@ -938,7 +938,7 @@ sint32 sub_800959EC(uint32 a1, uint32 a2, uint32 a3, uint32 a4)
     int v108;
     v105 = a1_view;
     v106 = 0;
-    v7 = sub_80020714();
+    v7 = sf_GameCameraGetPrimaryGobj();
     v107 = sf_GameCameraGetMode();
     v108 = sub_8001C978();
     sub_800C720C(sf_draft_guest_address(a2_view), sf_draft_guest_address(&normalized_direction[0]));

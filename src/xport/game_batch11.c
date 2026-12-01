@@ -332,7 +332,7 @@ sint32 sub_80034C30(sint32 entity_index)
         {
             if (r_u16(0x8010BB4Eu) < buttons && (buttons & 0x40u))
             {
-                group = r_s16((uint32)sub_80020714() + 2u);
+                group = r_s16((uint32)sf_GameCameraGetPrimaryGobj() + 2u);
                 sub_80015364(0x13u, 4u, group, group, 0, 0, 0, 0);
                 w_u16(0x80115EDCu, 0);
             }

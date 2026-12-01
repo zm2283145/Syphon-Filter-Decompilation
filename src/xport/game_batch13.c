@@ -1608,7 +1608,7 @@ sint32 sub_80032C24(uint32 a1)
             result = r_u32(r_u32((uint32)v1 + 16u)) & 0x300;
             if (result != 256)
                 return result;
-            if (*SF_DRAFT_PTR(__int16, (v1 + 2)) == (*SF_DRAFT_PTR(uint32, SF_ADDR_gCASJoystickGobjID)) && v1 == sub_80020714() && (sub_8001C960(0) || sub_8001C960(2)))
+            if (*SF_DRAFT_PTR(__int16, (v1 + 2)) == (*SF_DRAFT_PTR(uint32, SF_ADDR_gCASJoystickGobjID)) && v1 == sf_GameCameraGetPrimaryGobj() && (sub_8001C960(0) || sub_8001C960(2)))
             {
                 v23 = r_u16(r_u32(r_u32(SF_ADDR_gCamera)));
                 v24 = -*SF_DRAFT_PTR(_WORD, (*SF_DRAFT_PTR(_DWORD, *SF_DRAFT_PTR(uint32, (*SF_DRAFT_PTR(uint32, SF_ADDR_gCamera)))) + 2));

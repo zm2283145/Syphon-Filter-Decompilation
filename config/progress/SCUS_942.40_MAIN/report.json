@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 1.8723812,
+    "fuzzy_match_percent": 1.89903,
     "total_code": "975656",
-    "matched_code": "18268",
-    "matched_code_percent": 1.8723812,
+    "matched_code": "18528",
+    "matched_code_percent": 1.8990301,
     "matched_data_percent": 100.0,
     "total_functions": 1971,
-    "matched_functions": 178,
-    "matched_functions_percent": 9.030949,
+    "matched_functions": 182,
+    "matched_functions_percent": 9.2338915,
     "complete_data_percent": 100.0,
-    "total_units": 257
+    "total_units": 264
   },
   "units": [
     {
@@ -2788,16 +2788,16 @@
     {
       "name": "core/__unrecovered_range_80020224",
       "measures": {
-        "total_code": "1664",
+        "total_code": "1264",
         "matched_data_percent": 100.0,
-        "total_functions": 7,
+        "total_functions": 5,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "1664",
+          "size": "1264",
           "metadata": {}
         }
       ],
@@ -2831,18 +2831,71 @@
           "size": "232",
           "metadata": {},
           "address": "1032"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport"
+      }
+    },
+    {
+      "name": "core/GameCameraGetPrimaryGobj",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "16",
+        "matched_code": "16",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_80020714",
+          "name": ".text",
           "size": "16",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "GameCameraGetPrimaryGobj",
+          "size": "16",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "1264"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/upstream_named_reuse.c"
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_80020724",
+      "measures": {
+        "total_code": "384",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "384",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "GameCameraShakeStart",
           "size": "384",
           "metadata": {},
-          "address": "1280"
+          "address": "0"
         }
       ],
       "metadata": {
@@ -4128,16 +4181,16 @@
     {
       "name": "core/__unrecovered_range_800354E8",
       "measures": {
-        "total_code": "36",
+        "total_code": "20",
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "36",
+          "size": "20",
           "metadata": {}
         }
       ],
@@ -4147,17 +4200,47 @@
           "size": "20",
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "sub_800354FC",
-          "size": "16",
-          "metadata": {},
-          "address": "20"
         }
       ],
       "metadata": {
         "complete": false,
         "source_path": "src/xport"
+      }
+    },
+    {
+      "name": "core/JoystickActivate",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "16",
+        "matched_code": "16",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "16",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "JoystickActivate",
+          "size": "16",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/upstream_named_reuse.c"
       }
     },
     {
@@ -4199,16 +4282,16 @@
     {
       "name": "core/__unrecovered_range_80035524",
       "measures": {
-        "total_code": "276",
+        "total_code": "104",
         "matched_data_percent": 100.0,
-        "total_functions": 4,
+        "total_functions": 1,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "276",
+          "size": "104",
           "metadata": {}
         }
       ],
@@ -4218,24 +4301,77 @@
           "size": "104",
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport"
+      }
+    },
+    {
+      "name": "core/JoystickDeactivateMenu",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "16",
+        "matched_code": "16",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_8003558C",
+          "name": ".text",
           "size": "16",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "JoystickDeactivateMenu",
+          "size": "16",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "104"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/upstream_named_reuse.c"
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_8003559C",
+      "measures": {
+        "total_code": "156",
+        "matched_data_percent": 100.0,
+        "total_functions": 2,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "156",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_8003559C",
           "size": "80",
           "metadata": {},
-          "address": "120"
+          "address": "0"
         },
         {
           "name": "sub_800355EC",
           "size": "76",
           "metadata": {},
-          "address": "200"
+          "address": "80"
         }
       ],
       "metadata": {
@@ -12098,16 +12234,16 @@
     {
       "name": "core/__unrecovered_range_800CCC08",
       "measures": {
-        "total_code": "2560",
+        "total_code": "204",
         "matched_data_percent": 100.0,
-        "total_functions": 11,
+        "total_functions": 2,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "2560",
+          "size": "204",
           "metadata": {}
         }
       ],
@@ -12123,60 +12259,113 @@
           "size": "72",
           "metadata": {},
           "address": "132"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport"
+      }
+    },
+    {
+      "name": "core/EGSDisplayGetPointSector",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "212",
+        "matched_code": "212",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "212",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "EGSDisplayGetPointSector",
           "size": "212",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "204"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/upstream_named_reuse.c"
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_800CCDA8",
+      "measures": {
+        "total_code": "2144",
+        "matched_data_percent": 100.0,
+        "total_functions": 8,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "2144",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_800CCDA8",
           "size": "40",
           "metadata": {},
-          "address": "416"
+          "address": "0"
         },
         {
           "name": "EGSDisplayRegisterDamage",
           "size": "908",
           "metadata": {},
-          "address": "456"
+          "address": "40"
         },
         {
           "name": "EGSDisplayRegisterFootprint",
           "size": "144",
           "metadata": {},
-          "address": "1364"
+          "address": "948"
         },
         {
           "name": "sub_800CD1EC",
           "size": "68",
           "metadata": {},
-          "address": "1508"
+          "address": "1092"
         },
         {
           "name": "EGSDisplayHASetCurrentFrame",
           "size": "300",
           "metadata": {},
-          "address": "1576"
+          "address": "1160"
         },
         {
           "name": "EGSDisplaySetAlternateViewpoint",
           "size": "556",
           "metadata": {},
-          "address": "1876"
+          "address": "1460"
         },
         {
           "name": "sub_800CD588",
           "size": "76",
           "metadata": {},
-          "address": "2432"
+          "address": "2016"
         },
         {
           "name": "sub_800CD5D4",
           "size": "52",
           "metadata": {},
-          "address": "2508"
+          "address": "2092"
         }
       ],
       "metadata": {

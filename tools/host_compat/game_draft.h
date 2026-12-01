@@ -386,6 +386,10 @@ SF_TEST_EXPORT sint32 sf_EGSMath_VectorHalf(uint32 input,uint32 output);
 
 
 /* Existing upstream reuse bodies with declared machine-word address ABI. */
+SF_TEST_EXPORT sint32 sf_EGSDisplayGetPointSector(uint32 a1);
+SF_TEST_EXPORT sint32 sf_GameCameraGetPrimaryGobj(void);
+SF_TEST_EXPORT void sf_JoystickActivate(void);
+SF_TEST_EXPORT void sf_JoystickDeactivateMenu(sint8 value);
 SF_TEST_EXPORT sint32 sf_MovementBasicInfoReset(uint32 a1, uint32 a2);
 SF_TEST_EXPORT sint32 sf_GameSysIsTime(sint32 a1, uint32 a2);
 SF_TEST_EXPORT sint32 sf_getShift(sint32 a1);

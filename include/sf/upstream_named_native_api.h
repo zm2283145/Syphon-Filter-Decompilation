@@ -1,6 +1,10 @@
 #ifndef SF_UPSTREAM_NAMED_NATIVE_API_H
 #define SF_UPSTREAM_NAMED_NATIVE_API_H
 #include <stdint.h>
+SF_API int32_t EGSDisplayGetPointSector(uint32_t a1);
+SF_API int32_t GameCameraGetPrimaryGobj(void);
+SF_API void JoystickActivate(void);
+SF_API void JoystickDeactivateMenu(int8_t value);
 SF_API int32_t MovementBasicInfoReset(uint32_t a1, uint32_t a2);
 SF_API int32_t GameSysIsTime(int32_t a1, uint32_t a2);
 SF_API int32_t getShift(int32_t a1);

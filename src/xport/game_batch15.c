@@ -529,7 +529,7 @@ void sub_800382B0(uint32 a1)
     }
     if ((uint8)sub_8001C9D8(1))
         goto copy_or_keep;
-    value = sub_80020714();
+    value = sf_GameCameraGetPrimaryGobj();
     owner_index = r_u32(SF_ADDR_gCASJoystickGobjID);
     owner_root = r_u32(SF_ADDR_gameObjectsInfo);
     if (value != r_u32(owner_root + 76u * owner_index + 52u))

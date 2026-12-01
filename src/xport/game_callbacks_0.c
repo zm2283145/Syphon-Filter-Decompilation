@@ -113,7 +113,7 @@ sint32 sub_80020258(void);
 uint32 sub_80020514(sint32 a1, uint32 a2);
 uint32 sub_80020578(sint32 a1, uint32 a2);
 uint32 sub_8002062C(uint32 output);
-sint32 sub_80020714(void);
+sint32 sf_GameCameraGetPrimaryGobj(void);
 void sf_GameCameraShakeStart(uint32 slot, sint32 priority, sint32 type, uint32 payload, uint32 external_transform, uint32 position);
 uint32 sub_800208F4(uint32 kind, uint32 coordinates, uint32 payload);
 uint32 sub_80020990(uint32 enabled, uint32 kind, uint32 coordinates, uint32 payload);
@@ -702,7 +702,7 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         *result = (uint32)sub_8002062C((uint32)args[0]);
         return 1;
     case 0x80020714u:
-        *result = (uint32)sub_80020714();
+        *result = (uint32)sf_GameCameraGetPrimaryGobj();
         return 1;
     case 0x80020724u:
         if (argc < 6u) sf_callback_arity_error(target, 6u, argc);

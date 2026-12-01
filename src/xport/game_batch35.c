@@ -1045,11 +1045,11 @@ sint32 sub_8013E27C(sint32 a1)
     return 0;
 }
 
-sint32 sub_80020714(void)
+sint32 sf_GameCameraGetPrimaryGobj(void)
 {
     FUNCTION_MARKER(0x80020714u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    return (*SF_DRAFT_PTR(uint32, 0x80119194u));
+    return (*SF_DRAFT_PTR(uint32, SF_UPSTREAM_PRIMARY_GOBJ_ADDR));
 }
 
 
