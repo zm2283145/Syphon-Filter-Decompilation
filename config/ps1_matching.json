@@ -2009,6 +2009,26 @@
       ],
       "target_sha256": "25504cf530fcff5fe0cff9d811bf8692e3c46232cb00d62f1af4efe618b7f0df",
       "prototype_target_sha256": "54329b16945a8007c6ab680418e771b2d7cdb918f194c6b74f3a343236b90223"
+    },
+    {
+      "name": "EGSDeviceGraphicsGetDrawingEnvironment",
+      "address": "0x800d8b38",
+      "prototype": "0x800d2648",
+      "size": 20,
+      "prototype_size": 20,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "643e0a3fadd9d593916226436a4f90901f0de44cb928b51e03f07c617b3456db",
+      "prototype_target_sha256": "0cae07e0a7ab2f785b9ccffd5b9c983e48b2c1df7b5dbe59b59a92597bd3d326"
+    },
+    {
+      "name": "EGSDeviceCdInit",
+      "address": "0x800d8b4c",
+      "prototype": "0x800d265c",
+      "size": 48,
+      "prototype_size": 48,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "9f354d55032e1a9ba3db294c5b5310fdaa854714c84df24a1507aedd27551a5f",
+      "prototype_target_sha256": "624a716cbca2a9b9e335e3f2358ece67c040618d0f1c3cd82746c0f151199a90"
     }
   ],
   "external_functions": [
@@ -2308,6 +2328,19 @@
       "prototype": "0x800d2028",
       "original_prototype_name": "ServiceCallbacks",
       "status": "Address-only code label; no callable signature or callee C claim."
+    },
+    {
+      "name": "CdInit",
+      "address": "0x800ed2b4",
+      "prototype": "0x800e6ea4",
+      "original_prototype_name": "CdInit"
+    },
+    {
+      "name": "sf_CdControl",
+      "address": "0x800ed5c0",
+      "prototype": "0x800e71b0",
+      "original_prototype_name": "CdControl",
+      "status": "Existing nonfatal guest-word SDK adapter; the caller ignores the SDK result. No new original formal SDK ABI claim."
     }
   ],
   "global_pointer": "0x80115C68",
@@ -2946,6 +2979,13 @@
       "prototype": "0x8010fdd0",
       "size": 4,
       "identity_evidence": "Both prototype MAP orders, complete unique168B On/Off context, and both actual canonical ListAdd/ListRemove call targets establish this named head address. Minimum4B head view only; complete declaration/allocation unknown."
+    },
+    {
+      "name": "GsDRAWENV",
+      "address": "0x8012f038",
+      "prototype": "0x8012f1e0",
+      "size": 8,
+      "status": "Original-name address-only SDK label. The mapped consumer's four SH clip accesses prove only a minimum8B view, not full SDK object/type/allocation/capacity, contents or runtime immutability."
     }
   ]
 }

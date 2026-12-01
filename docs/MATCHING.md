@@ -2265,3 +2265,68 @@ tests on each host; the final ten metadata/report/naming/ownership/context
 suites pass118 per host and source/artifact guards another11, without skips.
 Normal source-only staging and independently confirmed remote publication
 remain separate final gates.
+
+### Round45: retained drawing-environment and CD initialization wrappers
+
+The complete own pinned getter20B and initializer48B are independently named
+by both prototype MAP orders. Their entire68B pair is unique in each
+authenticated actual core; existing configured spans do not overlap it.
+Retail entries are800D8B38/800D8B4C, prototype800D2648/800D265C.
+The native source is`src/recovered/device_sdk_wrappers.c`; guest owners remain
+the existing batch95 and game_main definitions, not inferred original files.
+
+The getter writes the per-image`GsDRAWENV`ADDRESS to its mandatory fullword
+output and returns0. It neither reads nor copies the SDK data. The mapped
+128B`GsSetDrawBuffClip`owner context is independently unique after decoding
+the indexed signed LH address bases at40/52; the generic normalizer alone
+does not equate it and is unchanged. Its closed normal body is120B followed
+by8 zero alignment bytes. Four genuine SH accesses at data offsets6/4/0/2
+support only a minimum8B view, not a complete SDK type/allocation/capacity,
+data contents or runtime immutability.
+
+The initializer calls the genuine`CdInit`then`CdControl`references with literal
+fullword operands14/128/0, discards both returns and returns0, including SDK
+failure. Only this retained caller changes from fatal`sf_native_cdcontrol`to
+existing nonfatal`sf_CdControl`; unrelated fatal-adapter callers stay unchanged.
+No parameter buffer, extra caller dereference, error propagation, runtime
+success or original formal SDK ABI is invented. Whole mapped336/316B SDK
+contexts authenticate the real references, not logical function boundaries
+or new SDK C. Production SDK/address owners are reused, not replaced by tests.
+
+Initial private natural CDK20/48 whole C forms match both originals. After the
+nonfatal-boundary correction, four final tracked native/header whole C proofs
+also match under unchanged default CDK/G8/G0 settings. No forcing, qualifier,
+barrier, assembly, padding, new flag, toolchain or matcher change is used.
+The integrated form is not called the first source. Guest renaming, callers,
+declarations, dispatcher and dedicated behavior routing remain consistent.
+
+Per host54 focused tests pass without skips. The two new routines contribute
+4,608 original-versus-C comparisons, counted once across three implementation
+paths and three supplied input instances, not host reruns. This brings the
+cumulative total to2,733,834. Guarded arenas, mandatory writes, output/result
+aliases, SDK call order/fullword literals, arbitrary SDK returns including0,
+provider mutations and restored GP/SP/registers are checked. Test-only SDK
+hooks isolate caller effects; they certify no driver algorithm or hardware.
+
+US coverage becomes211/20,640B (2.1155%), retained reuse56/3,360B.
+The first combined attempt compiled all211 US bodies exactly but correctly
+refused a report: the old unproven80B CdInit inventory span extended through
+the next32 bytes. The proven48B body now ends at an explicitly unidentified
+800D8B7C boundary using the existing inventory convention, leaving those32
+bytes uncredited. All old entries/boundaries remain; the US inventory contains
+1,976 provisional spans and16 unidentified boundaries, not a proven original
+function count. Neither matcher guards nor matched intervals are weakened.
+No new regional bindings are claimed; all1,042 old regional targets/evidence
+remain unchanged. Combined executable-backed reports, fresh cache-disabled C,
+final metadata/source guards and actual source-only remote publication are
+separate final gates.
+
+All eight executable-backed reports and all eight fresh cache-disabled
+ROM-free C verifications pass at source digest
+`24f79f6ca62ec49dbe9af389c7bbf43c125b0087c95c36238cc64bcf19efd611`.
+Every prior per-function build-ledger row is preserved exactly; only the two
+US entries gain these two routines. The US reports have306 build groups;
+JP remains262 and each PAL entry260. Final metadata/report/naming/ownership
+and source/artifact guards pass129 tests per host, including11 source guards,
+without skips. Normal source-only staging and independently confirmed remote
+publication remain separate final gates.

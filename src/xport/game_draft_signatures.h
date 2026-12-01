@@ -1342,7 +1342,7 @@ void sf_native_cd_set_stream_owner(uint32 enabled);
 
 sint32 sub_8013D8E8(uint32 header, sint32 x, sint32 y, uint32 buffer, sint32 remaining, sint32 count, uint32 mode, uint32 rect, uint32 block_rect, uint32 buffers, uint32 block_bytes, uint32 extra_buffers, uint32 extra_bytes);
 
-sint32 sub_800D8B38(uint32 *descriptor_output);
+sint32 sf_EGSDeviceGraphicsGetDrawingEnvironment(uint32 *descriptor_output);
 
 sint32 sub_8013DDE0(uint32 payload, uint32 destination);
 uint32 sub_8013EB28(uint32 payload);

@@ -1622,6 +1622,62 @@
       "prototype_target_sha256": "54329b16945a8007c6ab680418e771b2d7cdb918f194c6b74f3a343236b90223",
       "source_ownership": "unknown",
       "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "EGSDeviceGraphicsGetDrawingEnvironment",
+      "upstream_name": "sub_800D8B38",
+      "upstream_file": "src/game_batch95.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "72f54a9ae998a9c328c6c7f54e65c5c536a66b631157baaa0d64dc982dfc8a55",
+      "upstream_marker_image": "SCUS_942.40",
+      "native_definition_sha256": "e8e3a80aead50bd90b99eda4b2df1b995a24c19b0c5685ff04730eb16fb1c0c0",
+      "guest_definition_sha256": "979a91b89d1914fd9cc91e3fc7095a2be226d2ffcc9c4bc7141522ff79b084d0",
+      "retail": "0x800d8b38",
+      "prototype": "0x800d2648",
+      "size": 20,
+      "argument_count": 1,
+      "returns_value": true,
+      "declared_native_signature": "int32_t EGSDeviceGraphicsGetDrawingEnvironment(uint32_t *output)",
+      "declared_guest_signature": "sint32 sf_EGSDeviceGraphicsGetDrawingEnvironment(uint32 *descriptor_output)",
+      "body_transformations": [
+        "Complete own pinned body and both prototype MAP orders, not a peer source import. Whole68B pair uniquely identified in each independently authenticated actual core, with genuine SDK call and named SDK data-owner references.",
+        "Preserve observed effects and fullword status0. Original declarations/local names/full SDK data type/physical source placement are unknown; native/guest files are authored port organization.",
+        "No assembly, qualifiers, barriers, constraints, fixed registers, padding, new compiler flags, toolchain or general matcher changes.",
+        "Mandatory four-byte output receives the per-image GsDRAWENV ADDRESS, not copied data. No callee, data read, optional-output guard, full SDK layout/capacity or runtime-data claim."
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "643e0a3fadd9d593916226436a4f90901f0de44cb928b51e03f07c617b3456db",
+      "prototype_target_sha256": "0cae07e0a7ab2f785b9ccffd5b9c983e48b2c1df7b5dbe59b59a92597bd3d326",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "EGSDeviceCdInit",
+      "upstream_name": "sub_800D8B4C",
+      "upstream_file": "src/game_main.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "d6a3654ac0b38185657168d6281028bd1de67c13d9d0b06310d53619141fd833",
+      "upstream_marker_image": "SCUS_942.40",
+      "native_definition_sha256": "e4f981004fcee9ac7e088ee96e51380c0550b357e05c1d3b93df6bfc3fdcd035",
+      "guest_definition_sha256": "e4366d57a770b5b57b58fa3ff93710609cce6c29bede44a15a6d5c04e96bb50a",
+      "retail": "0x800d8b4c",
+      "prototype": "0x800d265c",
+      "size": 48,
+      "argument_count": 0,
+      "returns_value": true,
+      "declared_native_signature": "uint32_t EGSDeviceCdInit(void)",
+      "declared_guest_signature": "uint32 sf_EGSDeviceCdInit(void)",
+      "body_transformations": [
+        "Complete own pinned body and both prototype MAP orders, not a peer source import. Whole68B pair uniquely identified in each independently authenticated actual core, with genuine SDK call and named SDK data-owner references.",
+        "Preserve observed effects and fullword status0. Original declarations/local names/full SDK data type/physical source placement are unknown; native/guest files are authored port organization.",
+        "No assembly, qualifiers, barriers, constraints, fixed registers, padding, new compiler flags, toolchain or general matcher changes.",
+        "Call real CdInit then real CdControl with literal fullword operands14/128/0; discard both returns and return0, including SDK failure. Replace only this caller's retained fatal sf_native_cdcontrol port boundary with existing nonfatal sf_CdControl. Its existing uint8/word/word host adapter contract is reused, not inferred as the original formal SDK ABI. No invented parameter buffer, dereference in the caller, error propagation or runtime-success claim; unrelated fatal-adapter callers stay unchanged."
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "9f354d55032e1a9ba3db294c5b5310fdaa854714c84df24a1507aedd27551a5f",
+      "prototype_target_sha256": "624a716cbca2a9b9e335e3f2358ece67c040618d0f1c3cd82746c0f151199a90",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
     }
   ],
   "notes": [
@@ -1901,6 +1957,16 @@
       "name": "EGSDisplayPointSourceOff",
       "path": "src/xport/game_batch148.c",
       "function": "sf_EGSDisplayPointSourceOff"
+    },
+    {
+      "name": "EGSDeviceGraphicsGetDrawingEnvironment",
+      "path": "src/xport/game_batch95.c",
+      "function": "sf_EGSDeviceGraphicsGetDrawingEnvironment"
+    },
+    {
+      "name": "EGSDeviceCdInit",
+      "path": "src/xport/game_main.c",
+      "function": "sf_EGSDeviceCdInit"
     }
   ],
   "definition_consolidations": [

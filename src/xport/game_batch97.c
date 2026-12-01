@@ -12,7 +12,7 @@ sint32 sub_8013E154(void)
     uint32 arguments[5];
     sint32 result;
     FUNCTION_MARKER(0x8013E154u, "MOVIE.DEP.OVL");
-    sub_800D8B38(&descriptor);
+    sf_EGSDeviceGraphicsGetDrawingEnvironment(&descriptor);
     /* Snapshot both original unaligned descriptor words before global writes */
     first_word = (uint32)r_u8(descriptor) | ((uint32)r_u8(descriptor + 1u) << 8) | ((uint32)r_u8(descriptor + 2u) << 16) | ((uint32)r_u8(descriptor + 3u) << 24);
     second_word = (uint32)r_u8(descriptor + 4u) | ((uint32)r_u8(descriptor + 5u) << 8) | ((uint32)r_u8(descriptor + 6u) << 16) | ((uint32)r_u8(descriptor + 7u) << 24);

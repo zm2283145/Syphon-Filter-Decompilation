@@ -1065,6 +1065,19 @@ extern uint16_t sf_device_resolution_width,sf_device_resolution_height;
 #endif
 
 SF_API uint32_t EGSDeviceCounterInitSystemClock(void);
+SF_API int32_t EGSDeviceGraphicsGetDrawingEnvironment(uint32_t *output);
+SF_API uint32_t EGSDeviceCdInit(void);
+int32_t CdInit(void);
+int32_t sf_CdControl(uint8_t command,int32_t parameter,int32_t result);
+#ifdef SF_PS1_MATCHING
+/* Address-only SDK label; no complete SDK data type is recovered. */
+extern uint8_t GsDRAWENV[];
+#define SF_DRAWENV_WORD ((uint32_t)(uintptr_t)GsDRAWENV)
+#elif defined(SF_PROTOTYPE_19981111)
+#define SF_DRAWENV_WORD 0x8012F1E0u
+#else
+#define SF_DRAWENV_WORD 0x8012F038u
+#endif
 void sf_native_set_vsync(uint32_t callback_word);
 #ifdef SF_PS1_MATCHING
 extern volatile uint32_t sf_clock_opaque_word0,sf_clock_opaque_word1;

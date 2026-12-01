@@ -583,6 +583,12 @@ case 0x8004C758u:
     case 0x800D88FCu:
         if(result==NULL)return -2;
         *result=sf_EGSDeviceCounterInitSystemClock();return 1;
+    case 0x800D8B38u:
+        if(argc<1u || args==NULL || result==NULL)return -1;
+        *result=(uint32)sf_EGSDeviceGraphicsGetDrawingEnvironment(SF_DRAFT_PTR(uint32,args[0]));return 1;
+    case 0x800D8B4Cu:
+        if(result==NULL)return -2;
+        *result=sf_EGSDeviceCdInit();return 1;
     case 0x800CD630u:
         if(argc<1u || args==NULL || result==NULL)return -1;
         *result=sf_EGSDisplayPointSourceOn(args[0]);return 1;

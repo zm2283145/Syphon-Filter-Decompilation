@@ -46,7 +46,7 @@ sint32 sub_800D87E0(void);
 uint32 sf_EGSDeviceCounterInitSystemClock(void);
 sint32 sf_EGSDeviceCounterSetPeriodicCallback(sint32 a1, sint32 a2, uint32 a3);
 sint32 sf_EGSDeviceCounterUnsetPeriodicCallback(sint32 a1);
-sint32 sub_800D8B38(uint32 *descriptor_output);
+sint32 sf_EGSDeviceGraphicsGetDrawingEnvironment(uint32 *descriptor_output);
 uint32 sf_EGSDeviceCdInit(void);
 uint32 sf_FindMasterAnim(uint32 a1, sint32 a2, sint32 a3);
 sint32 sub_800D8CDC(uint32 a1, sint32 a2, sint32 a3, sint32 a4);
@@ -370,7 +370,7 @@ sint32 sf_callbacks_page_5(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800D8B38u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_800D8B38(SF_DRAFT_PTR(uint32, args[0]));
+        *result = (uint32)sf_EGSDeviceGraphicsGetDrawingEnvironment(SF_DRAFT_PTR(uint32, args[0]));
         return 1;
     case 0x800D8B4Cu:
         *result = (uint32)sf_EGSDeviceCdInit();

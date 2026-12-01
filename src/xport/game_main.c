@@ -472,7 +472,7 @@ uint32 sf_EGSDeviceCdInit(void)
 {
     FUNCTION_MARKER(0x800D8B4Cu, "SCUS_942.40");
     CdInit();
-    sf_native_cdcontrol(14u, 128u, 0u);
+    sf_CdControl(14u, 128, 0);
     return 0u;
 }
 

@@ -1,0 +1,937 @@
+{
+  "status": "Complete20/48B final native/header C and dual-host original/model/native/guest/dispatcher caller behavior verified; combined publication gates separately required.",
+  "prior_published_head": "e4a31f786e1a4c5de15f98fe134d35134c256ec3",
+  "functions": [
+    {
+      "name": "EGSDeviceGraphicsGetDrawingEnvironment",
+      "address": "0x800d8b38",
+      "prototype": "0x800d2648",
+      "size": 20,
+      "prototype_size": 20,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "643e0a3fadd9d593916226436a4f90901f0de44cb928b51e03f07c617b3456db",
+      "prototype_target_sha256": "0cae07e0a7ab2f785b9ccffd5b9c983e48b2c1df7b5dbe59b59a92597bd3d326",
+      "argument_count": 1,
+      "returns_value": true,
+      "test_kind": "device_sdk_wrappers"
+    },
+    {
+      "name": "EGSDeviceCdInit",
+      "address": "0x800d8b4c",
+      "prototype": "0x800d265c",
+      "size": 48,
+      "prototype_size": 48,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "9f354d55032e1a9ba3db294c5b5310fdaa854714c84df24a1507aedd27551a5f",
+      "prototype_target_sha256": "624a716cbca2a9b9e335e3f2358ece67c040618d0f1c3cd82746c0f151199a90",
+      "argument_count": 0,
+      "returns_value": true,
+      "test_kind": "device_sdk_wrappers"
+    }
+  ],
+  "new_exact_functions": 2,
+  "new_exact_bytes": 68,
+  "configured_exact_functions": 211,
+  "configured_exact_bytes": 20640,
+  "implementation_origin": "Complete pinned own SF1 retained bodies only; no peer C or header imported.",
+  "upstream_reuse": {
+    "new_functions": 2,
+    "new_bytes": 68,
+    "total_functions": 56,
+    "total_bytes": 3360,
+    "evidence": [
+      {
+        "name": "EGSDeviceGraphicsGetDrawingEnvironment",
+        "upstream_name": "sub_800D8B38",
+        "upstream_file": "src/game_batch95.c",
+        "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+        "upstream_definition_sha256": "72f54a9ae998a9c328c6c7f54e65c5c536a66b631157baaa0d64dc982dfc8a55",
+        "upstream_marker_image": "SCUS_942.40",
+        "native_definition_sha256": "e8e3a80aead50bd90b99eda4b2df1b995a24c19b0c5685ff04730eb16fb1c0c0",
+        "guest_definition_sha256": "979a91b89d1914fd9cc91e3fc7095a2be226d2ffcc9c4bc7141522ff79b084d0",
+        "retail": "0x800d8b38",
+        "prototype": "0x800d2648",
+        "size": 20,
+        "argument_count": 1,
+        "returns_value": true,
+        "declared_native_signature": "int32_t EGSDeviceGraphicsGetDrawingEnvironment(uint32_t *output)",
+        "declared_guest_signature": "sint32 sf_EGSDeviceGraphicsGetDrawingEnvironment(uint32 *descriptor_output)",
+        "body_transformations": [
+          "Complete own pinned body and both prototype MAP orders, not a peer source import. Whole68B pair uniquely identified in each independently authenticated actual core, with genuine SDK call and named SDK data-owner references.",
+          "Preserve observed effects and fullword status0. Original declarations/local names/full SDK data type/physical source placement are unknown; native/guest files are authored port organization.",
+          "No assembly, qualifiers, barriers, constraints, fixed registers, padding, new compiler flags, toolchain or general matcher changes.",
+          "Mandatory four-byte output receives the per-image GsDRAWENV ADDRESS, not copied data. No callee, data read, optional-output guard, full SDK layout/capacity or runtime-data claim."
+        ],
+        "compiler": "gcc-2.7.2-cdk",
+        "target_sha256": "643e0a3fadd9d593916226436a4f90901f0de44cb928b51e03f07c617b3456db",
+        "prototype_target_sha256": "0cae07e0a7ab2f785b9ccffd5b9c983e48b2c1df7b5dbe59b59a92597bd3d326",
+        "source_ownership": "unknown",
+        "original_locals_and_types": "not_recovered"
+      },
+      {
+        "name": "EGSDeviceCdInit",
+        "upstream_name": "sub_800D8B4C",
+        "upstream_file": "src/game_main.c",
+        "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+        "upstream_definition_sha256": "d6a3654ac0b38185657168d6281028bd1de67c13d9d0b06310d53619141fd833",
+        "upstream_marker_image": "SCUS_942.40",
+        "native_definition_sha256": "e4f981004fcee9ac7e088ee96e51380c0550b357e05c1d3b93df6bfc3fdcd035",
+        "guest_definition_sha256": "e4366d57a770b5b57b58fa3ff93710609cce6c29bede44a15a6d5c04e96bb50a",
+        "retail": "0x800d8b4c",
+        "prototype": "0x800d265c",
+        "size": 48,
+        "argument_count": 0,
+        "returns_value": true,
+        "declared_native_signature": "uint32_t EGSDeviceCdInit(void)",
+        "declared_guest_signature": "uint32 sf_EGSDeviceCdInit(void)",
+        "body_transformations": [
+          "Complete own pinned body and both prototype MAP orders, not a peer source import. Whole68B pair uniquely identified in each independently authenticated actual core, with genuine SDK call and named SDK data-owner references.",
+          "Preserve observed effects and fullword status0. Original declarations/local names/full SDK data type/physical source placement are unknown; native/guest files are authored port organization.",
+          "No assembly, qualifiers, barriers, constraints, fixed registers, padding, new compiler flags, toolchain or general matcher changes.",
+          "Call real CdInit then real CdControl with literal fullword operands14/128/0; discard both returns and return0, including SDK failure. Replace only this caller's retained fatal sf_native_cdcontrol port boundary with existing nonfatal sf_CdControl. Its existing uint8/word/word host adapter contract is reused, not inferred as the original formal SDK ABI. No invented parameter buffer, dereference in the caller, error propagation or runtime-success claim; unrelated fatal-adapter callers stay unchanged."
+        ],
+        "compiler": "gcc-2.7.2-cdk",
+        "target_sha256": "9f354d55032e1a9ba3db294c5b5310fdaa854714c84df24a1507aedd27551a5f",
+        "prototype_target_sha256": "624a716cbca2a9b9e335e3f2358ece67c040618d0f1c3cd82746c0f151199a90",
+        "source_ownership": "unknown",
+        "original_locals_and_types": "not_recovered"
+      }
+    ]
+  },
+  "current_definitions": [
+    {
+      "path": "src/recovered/device_sdk_wrappers.c",
+      "function": "EGSDeviceGraphicsGetDrawingEnvironment",
+      "definition_sha256": "e8e3a80aead50bd90b99eda4b2df1b995a24c19b0c5685ff04730eb16fb1c0c0"
+    },
+    {
+      "path": "src/xport/game_batch95.c",
+      "function": "sf_EGSDeviceGraphicsGetDrawingEnvironment",
+      "definition_sha256": "979a91b89d1914fd9cc91e3fc7095a2be226d2ffcc9c4bc7141522ff79b084d0"
+    },
+    {
+      "path": "src/recovered/device_sdk_wrappers.c",
+      "function": "EGSDeviceCdInit",
+      "definition_sha256": "e4f981004fcee9ac7e088ee96e51380c0550b357e05c1d3b93df6bfc3fdcd035"
+    },
+    {
+      "path": "src/xport/game_main.c",
+      "function": "sf_EGSDeviceCdInit",
+      "definition_sha256": "e4366d57a770b5b57b58fa3ff93710609cce6c29bede44a15a6d5c04e96bb50a"
+    }
+  ],
+  "original_source_origins": [
+    {
+      "commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "raw_file_sha256": "f205f0552e133fe6eedb08e83fbee9e005e4151f39fe268d201b7d3ee2617f42",
+      "definition": {
+        "path": "src/game_batch95.c",
+        "name": "sub_800D8B38",
+        "start": 25,
+        "end": 176,
+        "line": 3,
+        "body_sha256": "72f54a9ae998a9c328c6c7f54e65c5c536a66b631157baaa0d64dc982dfc8a55",
+        "markers": [
+          {
+            "address": 2148371256,
+            "image": "SCUS_942.40"
+          }
+        ],
+        "identifier_address_hint": 2148371256,
+        "macro_template": false,
+        "explicit_abort_boundary": false,
+        "contains_abort_call": false,
+        "constant_return_only": false,
+        "empty_body": false
+      }
+    },
+    {
+      "commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "raw_file_sha256": "86f552d45e561471450dee432f0564923446512968bf2415033bc178384728df",
+      "definition": {
+        "path": "src/game_main.c",
+        "name": "sub_800D8B4C",
+        "start": 15924,
+        "end": 16077,
+        "line": 473,
+        "body_sha256": "d6a3654ac0b38185657168d6281028bd1de67c13d9d0b06310d53619141fd833",
+        "markers": [
+          {
+            "address": 2148371276,
+            "image": "SCUS_942.40"
+          }
+        ],
+        "identifier_address_hint": 2148371276,
+        "macro_template": false,
+        "explicit_abort_boundary": false,
+        "contains_abort_call": false,
+        "constant_return_only": false,
+        "empty_body": false
+      }
+    }
+  ],
+  "entry_evidence": [
+    {
+      "build": "retail-1.0",
+      "exe_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "core_sha256": "b3cfde39be7be21b69311f587b0839ad8e26f9b2858fed751cf8899f4f5faea7",
+      "core_start": "0x8001457c",
+      "core_end": "0x801028a4",
+      "startup": {
+        "value": "0x80115c68",
+        "producer_sites": [
+          "0x800e3e20",
+          "0x800e3e24"
+        ],
+        "reachable": true,
+        "header_gp": "0x0",
+        "startup_entry": "0x800e3da4",
+        "startup_extent": 168,
+        "startup_sha256": "29bb4a72611a81451f76f2cf6553286b0cc931ed271f08e07db2a94ffc4b5e21",
+        "normalized_equal_known_startup": true,
+        "call_before_terminal_break": [
+          {
+            "site": "0x800e3e40",
+            "target": "0x8001457c"
+          }
+        ],
+        "other_unknown_edges": []
+      },
+      "unique_complete_pair_address": "0x800d8b38",
+      "pair_sha256": "3387a4133945df149a57761c564397f18a012e86c82dfc03992ee6059e15e334",
+      "pair_references": {
+        "4": [
+          "absolute",
+          "0x8012f038"
+        ],
+        "28": [
+          "jump",
+          "0x800ed2b4"
+        ],
+        "44": [
+          "jump",
+          "0x800ed5c0"
+        ]
+      },
+      "SDK_owner_consumer": {
+        "address": "0x800e8fa4",
+        "mapped_context_size": 128,
+        "closed_normal_body_size": 120,
+        "following_zero_alignment_bytes": 8,
+        "sha256": "4ad45efcf0455cab018a7b3cf3702ce4cbf1a933c24f2408119b882863214736",
+        "unique_qualified_complete_context_hits": [
+          "0x800e8fa4"
+        ],
+        "scope": "Whole128 identity accounts for2 independently decoded indexed LH address bases at40/52; generic normalize alone is NOT equal. No matcher change or SDK C.",
+        "indexed_halfword_references": [
+          {
+            "instruction_offset": 40,
+            "index_scale": 2,
+            "independently_decoded_base": "0x801287d8"
+          },
+          {
+            "instruction_offset": 52,
+            "index_scale": 2,
+            "independently_decoded_base": "0x80128874"
+          }
+        ],
+        "drawing_environment_address": "0x8012f038",
+        "observed_clip_store_order": [
+          6,
+          4,
+          0,
+          2
+        ],
+        "minimum_observed_data_view_bytes": 8
+      },
+      "SDK_call_contexts": [
+        {
+          "original_prototype_name": "CdInit",
+          "address": "0x800ed2b4",
+          "mapped_context_size": 336,
+          "sha256": "0f8f3043501cfa1ec4b6d56d006571b199df2f4f17d8dd54dfbe2f64123049b9",
+          "credited_C_bytes": 0,
+          "scope": "Whole named mapped reference context; not a new function-boundary, formal SDK ABI or C claim."
+        },
+        {
+          "original_prototype_name": "CdControl",
+          "address": "0x800ed5c0",
+          "mapped_context_size": 316,
+          "sha256": "9dfb7ad3f6c34ffcd6e764e101a09aa8e0624e346a9ae31ddd4ffb802c628b24",
+          "credited_C_bytes": 0,
+          "scope": "Whole named mapped reference context; not a new function-boundary, formal SDK ABI or C claim."
+        }
+      ],
+      "name": "EGSDeviceGraphicsGetDrawingEnvironment",
+      "address": "0x800d8b38",
+      "size": 20,
+      "target_sha256": "643e0a3fadd9d593916226436a4f90901f0de44cb928b51e03f07c617b3456db"
+    },
+    {
+      "build": "retail-1.0",
+      "exe_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "core_sha256": "b3cfde39be7be21b69311f587b0839ad8e26f9b2858fed751cf8899f4f5faea7",
+      "core_start": "0x8001457c",
+      "core_end": "0x801028a4",
+      "startup": {
+        "value": "0x80115c68",
+        "producer_sites": [
+          "0x800e3e20",
+          "0x800e3e24"
+        ],
+        "reachable": true,
+        "header_gp": "0x0",
+        "startup_entry": "0x800e3da4",
+        "startup_extent": 168,
+        "startup_sha256": "29bb4a72611a81451f76f2cf6553286b0cc931ed271f08e07db2a94ffc4b5e21",
+        "normalized_equal_known_startup": true,
+        "call_before_terminal_break": [
+          {
+            "site": "0x800e3e40",
+            "target": "0x8001457c"
+          }
+        ],
+        "other_unknown_edges": []
+      },
+      "unique_complete_pair_address": "0x800d8b38",
+      "pair_sha256": "3387a4133945df149a57761c564397f18a012e86c82dfc03992ee6059e15e334",
+      "pair_references": {
+        "4": [
+          "absolute",
+          "0x8012f038"
+        ],
+        "28": [
+          "jump",
+          "0x800ed2b4"
+        ],
+        "44": [
+          "jump",
+          "0x800ed5c0"
+        ]
+      },
+      "SDK_owner_consumer": {
+        "address": "0x800e8fa4",
+        "mapped_context_size": 128,
+        "closed_normal_body_size": 120,
+        "following_zero_alignment_bytes": 8,
+        "sha256": "4ad45efcf0455cab018a7b3cf3702ce4cbf1a933c24f2408119b882863214736",
+        "unique_qualified_complete_context_hits": [
+          "0x800e8fa4"
+        ],
+        "scope": "Whole128 identity accounts for2 independently decoded indexed LH address bases at40/52; generic normalize alone is NOT equal. No matcher change or SDK C.",
+        "indexed_halfword_references": [
+          {
+            "instruction_offset": 40,
+            "index_scale": 2,
+            "independently_decoded_base": "0x801287d8"
+          },
+          {
+            "instruction_offset": 52,
+            "index_scale": 2,
+            "independently_decoded_base": "0x80128874"
+          }
+        ],
+        "drawing_environment_address": "0x8012f038",
+        "observed_clip_store_order": [
+          6,
+          4,
+          0,
+          2
+        ],
+        "minimum_observed_data_view_bytes": 8
+      },
+      "SDK_call_contexts": [
+        {
+          "original_prototype_name": "CdInit",
+          "address": "0x800ed2b4",
+          "mapped_context_size": 336,
+          "sha256": "0f8f3043501cfa1ec4b6d56d006571b199df2f4f17d8dd54dfbe2f64123049b9",
+          "credited_C_bytes": 0,
+          "scope": "Whole named mapped reference context; not a new function-boundary, formal SDK ABI or C claim."
+        },
+        {
+          "original_prototype_name": "CdControl",
+          "address": "0x800ed5c0",
+          "mapped_context_size": 316,
+          "sha256": "9dfb7ad3f6c34ffcd6e764e101a09aa8e0624e346a9ae31ddd4ffb802c628b24",
+          "credited_C_bytes": 0,
+          "scope": "Whole named mapped reference context; not a new function-boundary, formal SDK ABI or C claim."
+        }
+      ],
+      "name": "EGSDeviceCdInit",
+      "address": "0x800d8b4c",
+      "size": 48,
+      "target_sha256": "9f354d55032e1a9ba3db294c5b5310fdaa854714c84df24a1507aedd27551a5f"
+    },
+    {
+      "build": "prototype-1998-11-11",
+      "exe_sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85",
+      "core_sha256": "18059b70637109c01f705803b232a413b6f09454631d9ac06b4eb0b1f2a1db81",
+      "core_start": "0x80014408",
+      "core_end": "0x800fc8e4",
+      "startup": {
+        "value": "0x8010f600",
+        "producer_sites": [
+          "0x800dd9a8",
+          "0x800dd9ac"
+        ],
+        "reachable": true,
+        "header_gp": "0x0",
+        "startup_entry": "0x800dd92c",
+        "startup_extent": 168,
+        "startup_sha256": "8c100446c53c349b44fe1077c4ceabbddce8745bac80757da422a3361ddaea30",
+        "normalized_equal_known_startup": true,
+        "call_before_terminal_break": [
+          {
+            "site": "0x800dd9c8",
+            "target": "0x80014408"
+          }
+        ],
+        "other_unknown_edges": []
+      },
+      "unique_complete_pair_address": "0x800d2648",
+      "pair_sha256": "dc2d73f0b56766188effbcd586e082ce7b602603561e857f607f5e5bae8b9ca7",
+      "pair_references": {
+        "4": [
+          "absolute",
+          "0x8012f1e0"
+        ],
+        "28": [
+          "jump",
+          "0x800e6ea4"
+        ],
+        "44": [
+          "jump",
+          "0x800e71b0"
+        ]
+      },
+      "SDK_owner_consumer": {
+        "address": "0x800e2bf4",
+        "mapped_context_size": 128,
+        "closed_normal_body_size": 120,
+        "following_zero_alignment_bytes": 8,
+        "sha256": "83e0d5c4c56025adc4b835f3fe224fdb9788172bc05e69d987dec440374f15e2",
+        "unique_qualified_complete_context_hits": [
+          "0x800e2bf4"
+        ],
+        "scope": "Whole128 identity accounts for2 independently decoded indexed LH address bases at40/52; generic normalize alone is NOT equal. No matcher change or SDK C.",
+        "indexed_halfword_references": [
+          {
+            "instruction_offset": 40,
+            "index_scale": 2,
+            "independently_decoded_base": "0x80128398"
+          },
+          {
+            "instruction_offset": 52,
+            "index_scale": 2,
+            "independently_decoded_base": "0x80128434"
+          }
+        ],
+        "drawing_environment_address": "0x8012f1e0",
+        "observed_clip_store_order": [
+          6,
+          4,
+          0,
+          2
+        ],
+        "minimum_observed_data_view_bytes": 8
+      },
+      "SDK_call_contexts": [
+        {
+          "original_prototype_name": "CdInit",
+          "address": "0x800e6ea4",
+          "mapped_context_size": 336,
+          "sha256": "defd4e54b5056a6c8a9728dedb190e950a150f895cbf71c2a610b7cf59f0f485",
+          "credited_C_bytes": 0,
+          "scope": "Whole named mapped reference context; not a new function-boundary, formal SDK ABI or C claim."
+        },
+        {
+          "original_prototype_name": "CdControl",
+          "address": "0x800e71b0",
+          "mapped_context_size": 316,
+          "sha256": "6be3d27ab0445bc81083c64daf2f71a68e4f45433073164bb0cf6e9e3f85c831",
+          "credited_C_bytes": 0,
+          "scope": "Whole named mapped reference context; not a new function-boundary, formal SDK ABI or C claim."
+        }
+      ],
+      "name": "EGSDeviceGraphicsGetDrawingEnvironment",
+      "address": "0x800d2648",
+      "size": 20,
+      "target_sha256": "0cae07e0a7ab2f785b9ccffd5b9c983e48b2c1df7b5dbe59b59a92597bd3d326"
+    },
+    {
+      "build": "prototype-1998-11-11",
+      "exe_sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85",
+      "core_sha256": "18059b70637109c01f705803b232a413b6f09454631d9ac06b4eb0b1f2a1db81",
+      "core_start": "0x80014408",
+      "core_end": "0x800fc8e4",
+      "startup": {
+        "value": "0x8010f600",
+        "producer_sites": [
+          "0x800dd9a8",
+          "0x800dd9ac"
+        ],
+        "reachable": true,
+        "header_gp": "0x0",
+        "startup_entry": "0x800dd92c",
+        "startup_extent": 168,
+        "startup_sha256": "8c100446c53c349b44fe1077c4ceabbddce8745bac80757da422a3361ddaea30",
+        "normalized_equal_known_startup": true,
+        "call_before_terminal_break": [
+          {
+            "site": "0x800dd9c8",
+            "target": "0x80014408"
+          }
+        ],
+        "other_unknown_edges": []
+      },
+      "unique_complete_pair_address": "0x800d2648",
+      "pair_sha256": "dc2d73f0b56766188effbcd586e082ce7b602603561e857f607f5e5bae8b9ca7",
+      "pair_references": {
+        "4": [
+          "absolute",
+          "0x8012f1e0"
+        ],
+        "28": [
+          "jump",
+          "0x800e6ea4"
+        ],
+        "44": [
+          "jump",
+          "0x800e71b0"
+        ]
+      },
+      "SDK_owner_consumer": {
+        "address": "0x800e2bf4",
+        "mapped_context_size": 128,
+        "closed_normal_body_size": 120,
+        "following_zero_alignment_bytes": 8,
+        "sha256": "83e0d5c4c56025adc4b835f3fe224fdb9788172bc05e69d987dec440374f15e2",
+        "unique_qualified_complete_context_hits": [
+          "0x800e2bf4"
+        ],
+        "scope": "Whole128 identity accounts for2 independently decoded indexed LH address bases at40/52; generic normalize alone is NOT equal. No matcher change or SDK C.",
+        "indexed_halfword_references": [
+          {
+            "instruction_offset": 40,
+            "index_scale": 2,
+            "independently_decoded_base": "0x80128398"
+          },
+          {
+            "instruction_offset": 52,
+            "index_scale": 2,
+            "independently_decoded_base": "0x80128434"
+          }
+        ],
+        "drawing_environment_address": "0x8012f1e0",
+        "observed_clip_store_order": [
+          6,
+          4,
+          0,
+          2
+        ],
+        "minimum_observed_data_view_bytes": 8
+      },
+      "SDK_call_contexts": [
+        {
+          "original_prototype_name": "CdInit",
+          "address": "0x800e6ea4",
+          "mapped_context_size": 336,
+          "sha256": "defd4e54b5056a6c8a9728dedb190e950a150f895cbf71c2a610b7cf59f0f485",
+          "credited_C_bytes": 0,
+          "scope": "Whole named mapped reference context; not a new function-boundary, formal SDK ABI or C claim."
+        },
+        {
+          "original_prototype_name": "CdControl",
+          "address": "0x800e71b0",
+          "mapped_context_size": 316,
+          "sha256": "6be3d27ab0445bc81083c64daf2f71a68e4f45433073164bb0cf6e9e3f85c831",
+          "credited_C_bytes": 0,
+          "scope": "Whole named mapped reference context; not a new function-boundary, formal SDK ABI or C claim."
+        }
+      ],
+      "name": "EGSDeviceCdInit",
+      "address": "0x800d265c",
+      "size": 48,
+      "target_sha256": "624a716cbca2a9b9e335e3f2358ece67c040618d0f1c3cd82746c0f151199a90"
+    }
+  ],
+  "ordinary_data_symbols": [
+    {
+      "name": "GsDRAWENV",
+      "address": "0x8012f038",
+      "prototype": "0x8012f1e0",
+      "size": 8,
+      "status": "Original-name address-only SDK label. The mapped consumer's four SH clip accesses prove only a minimum8B view, not full SDK object/type/allocation/capacity, contents or runtime immutability."
+    }
+  ],
+  "external_dependencies": [
+    {
+      "name": "CdInit",
+      "address": "0x800ed2b4",
+      "prototype": "0x800e6ea4",
+      "original_prototype_name": "CdInit"
+    },
+    {
+      "name": "sf_CdControl",
+      "address": "0x800ed5c0",
+      "prototype": "0x800e71b0",
+      "original_prototype_name": "CdControl",
+      "status": "Existing nonfatal guest-word SDK adapter; the caller ignores the SDK result. No new original formal SDK ABI claim."
+    }
+  ],
+  "semantics": {
+    "getter": "Mandatory output word receives address only; status0. Never reads or copies the SDK data. Per-image address replaces retained retail literal.",
+    "cd": "CdInit then CdControl(14,128,0), ignore both returns, return0 even when SDK returns0. No invented buffer/parameter interpretation, caller dereference, success/error propagation, runtime or SDK algorithm claim.",
+    "native_boundary": "Only this retained caller switches from fatal sf_native_cdcontrol to existing nonfatal sf_CdControl, preserving observable original failure behavior. Existing canonical SDK adapter handles guest addresses/driver bookkeeping; unrelated fatal callers and SDK implementation unchanged.",
+    "data_identity": "Entire mapped128B GsSetDrawBuffClip reference uniquely identified after independently decoding indexed signed LH offsets40/52. Generic normalizer alone does not equate it; general matcher unchanged. Closed normal body120 plus8 following zero alignment bytes, not128B function credit. Four real SH at data offsets6/4/0/2 establish minimum8 only.",
+    "SDK_contexts": "CdInit mapped336 and CdControl mapped316 whole contexts independently normalized equal between originals and reached by genuine calls. Reference-only; not new logical function-boundary, formal original ABI, callee C or runtime success claims.",
+    "compilation": "Initial20/48 first-natural private full bodies exact in both originals. Final tracked native/header reverified whole20/48 after reusing nonfatal SDK adapter. Existing CDK/default flags, no ABI forcing or first-source claim for the integrated form."
+  },
+  "original_comparisons": {
+    "new": 4608,
+    "cumulative": 2733834,
+    "input_instances": 3,
+    "distinct_executable_hashes": 2,
+    "scope": "Two routines x3 implementation paths x3 supplied input instances x256 cases, counted once. Host reruns, guards, earlier C probes, SDK contexts and old/regional C are not recounted."
+  },
+  "source_ownership": "Names from both prototype MAP orders; original physical source placement, full declarations and locals not recovered.",
+  "validation": {
+    "integrated_tracked_source_C_probes": [
+      {
+        "name": "EGSDeviceGraphicsGetDrawingEnvironment",
+        "build": "retail-1.0",
+        "input": {
+          "executable": "analysis/retail-1.0/extracted/SCUS_942.40",
+          "sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+          "load_address": "0x80010000",
+          "global_pointer": "0x80115C68"
+        },
+        "target": {
+          "address": "0x800D8B38",
+          "size": 20,
+          "sha256": "643e0a3fadd9d593916226436a4f90901f0de44cb928b51e03f07c617b3456db",
+          "rodata": null
+        },
+        "source": {
+          "path": "src/recovered/device_sdk_wrappers.c",
+          "body_sha256": "e8e3a80aead50bd90b99eda4b2df1b995a24c19b0c5685ff04730eb16fb1c0c0",
+          "header": "include/sf/recovered.h",
+          "header_sha256": "4e3f82dafc5f00713ad54bb86e74464f2f59e7fefa6762d58c316dac7e1c7012",
+          "preprocessed_sha256": "733ad0a69d66b9b5a807ec849b6fae9f250957eee5998e0cbd26de62fa8e72b2"
+        },
+        "settings": {
+          "compiler_flags": [
+            "-quiet",
+            "-O2",
+            "-G8",
+            "-mips1",
+            "-mcpu=3000",
+            "-msoft-float"
+          ],
+          "assembler_version": "2.77",
+          "defines": [
+            "SF_PS1_MATCHING"
+          ]
+        },
+        "toolchain": {
+          "compilers": {
+            "gcc-2.7.2-cdk": {
+              "archive_sha256": "42bb0df96db11a9b5d2e23d78bdc962791f40046280d3d360da93fe5eef6f0bb",
+              "cc1_sha256": "90db2db7bcfe372244ca4d9785a7bfbf7613d711f69ee3bfe6c91d82a85e611d"
+            }
+          },
+          "maspsx_commit": "2ef6e9cdd32a08d63955bd1982cb07d2c9e912fc",
+          "maspsx_adapter_sha256": "d24837207719df5f8a12b462c470e3945edd9760fda41093046066c200a541c4"
+        },
+        "bindings": {
+          "config_path": "local/round45-device-integrated-config.json",
+          "config_sha256": "efa69576657394b0bbf5efd1e6ab2fedde155f333f7367ab95f0353eb46386cb",
+          "recovered_manifest_sha256": "2ec30a1f5821de8d6976e8fb8c2f0c9b88818274122740d4e2eb898cf8bbf42a",
+          "code_scope_start": "0x8001457c",
+          "code_scope_end_exclusive": "0x801028a4",
+          "linker_sha256": "cd2579a021d644e13ab1929267f36f8a9c1ab081a38fdb71f3c099c2865be9fe",
+          "omitted_unreviewed_prototype_symbols": []
+        },
+        "trial": {
+          "id": "gcc-2.7.2-cdk",
+          "compiler": "gcc-2.7.2-cdk",
+          "compiler_extra_flags": [],
+          "assembler_flags": [],
+          "exact": true,
+          "status": "compared",
+          "code": {
+            "target_size": 20,
+            "compiled_size": 20,
+            "target_sha256": "643e0a3fadd9d593916226436a4f90901f0de44cb928b51e03f07c617b3456db",
+            "compiled_sha256": "643e0a3fadd9d593916226436a4f90901f0de44cb928b51e03f07c617b3456db",
+            "exact": true,
+            "equal_words": 5,
+            "total_word_positions": 5,
+            "word_match_percent": 100.0,
+            "word_difference_offsets": []
+          },
+          "rodata": null,
+          "artifact_elf": "local/probes/round45-device-integrated-EGSDeviceGraphicsGetDrawingEnvironment-retail-1.0/gcc-2.7.2-cdk/function.elf"
+        }
+      },
+      {
+        "name": "EGSDeviceGraphicsGetDrawingEnvironment",
+        "build": "prototype-1998-11-11",
+        "input": {
+          "executable": "analysis/prototype-1998-11-11/extracted/SCUS_942.40",
+          "sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85",
+          "load_address": "0x80010000",
+          "global_pointer": "0x8010F600"
+        },
+        "target": {
+          "address": "0x800D2648",
+          "size": 20,
+          "sha256": "0cae07e0a7ab2f785b9ccffd5b9c983e48b2c1df7b5dbe59b59a92597bd3d326",
+          "rodata": null
+        },
+        "source": {
+          "path": "src/recovered/device_sdk_wrappers.c",
+          "body_sha256": "e8e3a80aead50bd90b99eda4b2df1b995a24c19b0c5685ff04730eb16fb1c0c0",
+          "header": "include/sf/recovered.h",
+          "header_sha256": "4e3f82dafc5f00713ad54bb86e74464f2f59e7fefa6762d58c316dac7e1c7012",
+          "preprocessed_sha256": "8ea10215c0ea06684668f065937e09317c53abb408c12e41174d9f7d33cba53a"
+        },
+        "settings": {
+          "compiler_flags": [
+            "-quiet",
+            "-O2",
+            "-G8",
+            "-mips1",
+            "-mcpu=3000",
+            "-msoft-float"
+          ],
+          "assembler_version": "2.77",
+          "defines": [
+            "SF_PS1_MATCHING",
+            "SF_PROTOTYPE_19981111"
+          ]
+        },
+        "toolchain": {
+          "compilers": {
+            "gcc-2.7.2-cdk": {
+              "archive_sha256": "42bb0df96db11a9b5d2e23d78bdc962791f40046280d3d360da93fe5eef6f0bb",
+              "cc1_sha256": "90db2db7bcfe372244ca4d9785a7bfbf7613d711f69ee3bfe6c91d82a85e611d"
+            }
+          },
+          "maspsx_commit": "2ef6e9cdd32a08d63955bd1982cb07d2c9e912fc",
+          "maspsx_adapter_sha256": "d24837207719df5f8a12b462c470e3945edd9760fda41093046066c200a541c4"
+        },
+        "bindings": {
+          "config_path": "local/round45-device-integrated-config.json",
+          "config_sha256": "efa69576657394b0bbf5efd1e6ab2fedde155f333f7367ab95f0353eb46386cb",
+          "recovered_manifest_sha256": "2ec30a1f5821de8d6976e8fb8c2f0c9b88818274122740d4e2eb898cf8bbf42a",
+          "code_scope_start": "0x8001457c",
+          "code_scope_end_exclusive": "0x801028a4",
+          "linker_sha256": "13b1dd1680e872b83e2cbdcadcd53705517b8a91824430f010ac4ce7430730ac",
+          "omitted_unreviewed_prototype_symbols": [
+            "sf_transform_apply_matrix",
+            "sf_transform_normalize",
+            "sub_80019B94"
+          ]
+        },
+        "trial": {
+          "id": "gcc-2.7.2-cdk",
+          "compiler": "gcc-2.7.2-cdk",
+          "compiler_extra_flags": [],
+          "assembler_flags": [],
+          "exact": true,
+          "status": "compared",
+          "code": {
+            "target_size": 20,
+            "compiled_size": 20,
+            "target_sha256": "0cae07e0a7ab2f785b9ccffd5b9c983e48b2c1df7b5dbe59b59a92597bd3d326",
+            "compiled_sha256": "0cae07e0a7ab2f785b9ccffd5b9c983e48b2c1df7b5dbe59b59a92597bd3d326",
+            "exact": true,
+            "equal_words": 5,
+            "total_word_positions": 5,
+            "word_match_percent": 100.0,
+            "word_difference_offsets": []
+          },
+          "rodata": null,
+          "artifact_elf": "local/probes/round45-device-integrated-EGSDeviceGraphicsGetDrawingEnvironment-prototype-1998-11-11/gcc-2.7.2-cdk/function.elf"
+        }
+      },
+      {
+        "name": "EGSDeviceCdInit",
+        "build": "retail-1.0",
+        "input": {
+          "executable": "analysis/retail-1.0/extracted/SCUS_942.40",
+          "sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+          "load_address": "0x80010000",
+          "global_pointer": "0x80115C68"
+        },
+        "target": {
+          "address": "0x800D8B4C",
+          "size": 48,
+          "sha256": "9f354d55032e1a9ba3db294c5b5310fdaa854714c84df24a1507aedd27551a5f",
+          "rodata": null
+        },
+        "source": {
+          "path": "src/recovered/device_sdk_wrappers.c",
+          "body_sha256": "e4f981004fcee9ac7e088ee96e51380c0550b357e05c1d3b93df6bfc3fdcd035",
+          "header": "include/sf/recovered.h",
+          "header_sha256": "4e3f82dafc5f00713ad54bb86e74464f2f59e7fefa6762d58c316dac7e1c7012",
+          "preprocessed_sha256": "3a4316f8e13acd6bfa0d7c230b9f281c7f979616e209212fe56e5bbbfd9229db"
+        },
+        "settings": {
+          "compiler_flags": [
+            "-quiet",
+            "-O2",
+            "-G8",
+            "-mips1",
+            "-mcpu=3000",
+            "-msoft-float"
+          ],
+          "assembler_version": "2.77",
+          "defines": [
+            "SF_PS1_MATCHING"
+          ]
+        },
+        "toolchain": {
+          "compilers": {
+            "gcc-2.7.2-cdk": {
+              "archive_sha256": "42bb0df96db11a9b5d2e23d78bdc962791f40046280d3d360da93fe5eef6f0bb",
+              "cc1_sha256": "90db2db7bcfe372244ca4d9785a7bfbf7613d711f69ee3bfe6c91d82a85e611d"
+            }
+          },
+          "maspsx_commit": "2ef6e9cdd32a08d63955bd1982cb07d2c9e912fc",
+          "maspsx_adapter_sha256": "d24837207719df5f8a12b462c470e3945edd9760fda41093046066c200a541c4"
+        },
+        "bindings": {
+          "config_path": "local/round45-device-integrated-config.json",
+          "config_sha256": "efa69576657394b0bbf5efd1e6ab2fedde155f333f7367ab95f0353eb46386cb",
+          "recovered_manifest_sha256": "2ec30a1f5821de8d6976e8fb8c2f0c9b88818274122740d4e2eb898cf8bbf42a",
+          "code_scope_start": "0x8001457c",
+          "code_scope_end_exclusive": "0x801028a4",
+          "linker_sha256": "d8535a4a0e67376ece277b6d7809f362e3667a62f3a9f98b0b960b5aaca42dd9",
+          "omitted_unreviewed_prototype_symbols": []
+        },
+        "trial": {
+          "id": "gcc-2.7.2-cdk",
+          "compiler": "gcc-2.7.2-cdk",
+          "compiler_extra_flags": [],
+          "assembler_flags": [],
+          "exact": true,
+          "status": "compared",
+          "code": {
+            "target_size": 48,
+            "compiled_size": 48,
+            "target_sha256": "9f354d55032e1a9ba3db294c5b5310fdaa854714c84df24a1507aedd27551a5f",
+            "compiled_sha256": "9f354d55032e1a9ba3db294c5b5310fdaa854714c84df24a1507aedd27551a5f",
+            "exact": true,
+            "equal_words": 12,
+            "total_word_positions": 12,
+            "word_match_percent": 100.0,
+            "word_difference_offsets": []
+          },
+          "rodata": null,
+          "artifact_elf": "local/probes/round45-device-integrated-EGSDeviceCdInit-retail-1.0/gcc-2.7.2-cdk/function.elf"
+        }
+      },
+      {
+        "name": "EGSDeviceCdInit",
+        "build": "prototype-1998-11-11",
+        "input": {
+          "executable": "analysis/prototype-1998-11-11/extracted/SCUS_942.40",
+          "sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85",
+          "load_address": "0x80010000",
+          "global_pointer": "0x8010F600"
+        },
+        "target": {
+          "address": "0x800D265C",
+          "size": 48,
+          "sha256": "624a716cbca2a9b9e335e3f2358ece67c040618d0f1c3cd82746c0f151199a90",
+          "rodata": null
+        },
+        "source": {
+          "path": "src/recovered/device_sdk_wrappers.c",
+          "body_sha256": "e4f981004fcee9ac7e088ee96e51380c0550b357e05c1d3b93df6bfc3fdcd035",
+          "header": "include/sf/recovered.h",
+          "header_sha256": "4e3f82dafc5f00713ad54bb86e74464f2f59e7fefa6762d58c316dac7e1c7012",
+          "preprocessed_sha256": "c1a006f04a4ef3389e31a062decee82b22a921572c33ee9ea04f4dd6037757d7"
+        },
+        "settings": {
+          "compiler_flags": [
+            "-quiet",
+            "-O2",
+            "-G8",
+            "-mips1",
+            "-mcpu=3000",
+            "-msoft-float"
+          ],
+          "assembler_version": "2.77",
+          "defines": [
+            "SF_PS1_MATCHING",
+            "SF_PROTOTYPE_19981111"
+          ]
+        },
+        "toolchain": {
+          "compilers": {
+            "gcc-2.7.2-cdk": {
+              "archive_sha256": "42bb0df96db11a9b5d2e23d78bdc962791f40046280d3d360da93fe5eef6f0bb",
+              "cc1_sha256": "90db2db7bcfe372244ca4d9785a7bfbf7613d711f69ee3bfe6c91d82a85e611d"
+            }
+          },
+          "maspsx_commit": "2ef6e9cdd32a08d63955bd1982cb07d2c9e912fc",
+          "maspsx_adapter_sha256": "d24837207719df5f8a12b462c470e3945edd9760fda41093046066c200a541c4"
+        },
+        "bindings": {
+          "config_path": "local/round45-device-integrated-config.json",
+          "config_sha256": "efa69576657394b0bbf5efd1e6ab2fedde155f333f7367ab95f0353eb46386cb",
+          "recovered_manifest_sha256": "2ec30a1f5821de8d6976e8fb8c2f0c9b88818274122740d4e2eb898cf8bbf42a",
+          "code_scope_start": "0x8001457c",
+          "code_scope_end_exclusive": "0x801028a4",
+          "linker_sha256": "ddb1f05fe087a9c56741a20b21f15d7f2f7459e93f23f7e5eadd149263d91e37",
+          "omitted_unreviewed_prototype_symbols": [
+            "sf_transform_apply_matrix",
+            "sf_transform_normalize",
+            "sub_80019B94"
+          ]
+        },
+        "trial": {
+          "id": "gcc-2.7.2-cdk",
+          "compiler": "gcc-2.7.2-cdk",
+          "compiler_extra_flags": [],
+          "assembler_flags": [],
+          "exact": true,
+          "status": "compared",
+          "code": {
+            "target_size": 48,
+            "compiled_size": 48,
+            "target_sha256": "624a716cbca2a9b9e335e3f2358ece67c040618d0f1c3cd82746c0f151199a90",
+            "compiled_sha256": "624a716cbca2a9b9e335e3f2358ece67c040618d0f1c3cd82746c0f151199a90",
+            "exact": true,
+            "equal_words": 12,
+            "total_word_positions": 12,
+            "word_match_percent": 100.0,
+            "word_difference_offsets": []
+          },
+          "rodata": null,
+          "artifact_elf": "local/probes/round45-device-integrated-EGSDeviceCdInit-prototype-1998-11-11/gcc-2.7.2-cdk/function.elf"
+        }
+      }
+    ],
+    "status": "Four final tracked native/header whole C proofs and54 focused tests each host pass; final all8 actual/fresh, metadata/source-only and remote publication gates remain separately required.",
+    "focused_wrappers_clock_points_arity": {
+      "windows": {
+        "passed": 54,
+        "seconds": 64.03,
+        "skipped": 0
+      },
+      "linux": {
+        "passed": 54,
+        "seconds": 80.26,
+        "skipped": 0
+      }
+    },
+    "behavior_scope": "Two new routines x3 implementation paths x3 supplied input instances x256 cases. Full guarded heap/global state, exact original access/stack footprints and restored registers/GP/SP; address-only mandatory output/result aliases; real SDK JAL boundaries replaced only by explicit arbitrary-return/mutation contracts, with zero and high-bit results ignored. Guards and all old regressions are not extra comparison credit.",
+    "initial_report_rejection": "Initial all8 report attempt compiled all211 US C entries exact but correctly refused both US reports: the old provisional CdInit80B span reached the next known FindMasterAnim entry. The proven whole CdInit48B ends at800D8B7C, leaving32B uncredited. Following the existing inventory tool convention, add exactly one explicitly unidentified code boundary at this known reconstructed end; no new function name, C, original-function-count or source entry is claimed. All old entries/boundaries preserved; US inventories1976 provisional spans/16 unidentified boundaries. No matcher guard or matched interval is weakened. Refreeze and regenerate all8 actual/fresh gates."
+  },
+  "regional_scope": "No new regional bindings or C credit; all1042 prior regional targets and historical evidence unchanged."
+}

@@ -5,6 +5,26 @@
 typedef void (*SfClockHook)(uint32_t);
 static SfClockHook clock_hook;
 SF_TEST_EXPORT void sf_test_clock_set_hook(SfClockHook hook){clock_hook=hook;}
+typedef int32_t (*SfDeviceInitHook)(void);
+typedef int32_t (*SfDeviceControlHook)(uint8_t,int32_t,int32_t);
+static SfDeviceInitHook device_init_hook;
+static SfDeviceControlHook device_control_hook;
+SF_TEST_EXPORT void sf_test_device_set_hooks(SfDeviceInitHook init,SfDeviceControlHook control)
+{
+    device_init_hook=init;
+    device_control_hook=control;
+}
+/* Test-only SDK boundaries, not implementations of the CD driver. */
+int32_t CdInit(void)
+{
+    if(device_init_hook==NULL)abort();
+    return device_init_hook();
+}
+int32_t sf_CdControl(uint8_t command,int32_t parameter,int32_t result)
+{
+    if(device_control_hook==NULL)abort();
+    return device_control_hook(command,parameter,result);
+}
 /* Test-only registration boundary; production keeps game_native_startup.c. */
 void sf_native_set_vsync(uint32_t callback_word)
 {

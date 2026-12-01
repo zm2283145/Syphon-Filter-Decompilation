@@ -16,9 +16,9 @@ At the pinned commit the upstream supplies164 C files,2,217 parsed C definitions
 Image names remain significant. `SCUS_942.40`, `SCUS_942.40.DEP` and overlays are separate marker contexts. A bare `sub_XXXXXXXX` identifier supplies only an address hint, not an image or original-function proof. Source preprocessor alternatives, unused files and native SDK/BIOS/runtime replacements remain source definitions; the project XML list does not establish final linkage, reachability or game behavior. In the pinned project, game_batch38.c and game_link_stubs.c are unlisted; most same-image duplicates are batch35 versus batch38.
 
 The report excludes source entries inside configured matching spans, including
-interior addresses. The current 209-slot snapshot leaves 1,276 non-abort source
-work items: 1,161 marked main addresses and 115 identifier hints. Of these,
-412 have naming-manifest associations and 864 remain unnamed. Another 109
+interior addresses. The current 211-slot snapshot leaves 1,274 non-abort source
+work items: 1,159 marked main addresses and 115 identifier hints. Of these,
+411 have naming-manifest associations and 863 remain unnamed. Another 109
 explicit abort-only addresses are separate. The 19 DEP-context addresses also
 remain separate; 17 lie outside configured spans. These work items are not a
 proven game function census. The earlier 153-slot snapshot had 1,330 remaining
@@ -34,6 +34,12 @@ dependency and address-only callback do not receive additional C credit.
 The retained point-source On92/Off76 controls resolve two more marked main
 work items, bringing exact reuse to54 implementations /3,292B. Their genuine
 list dependencies receive no additional C credit.
+The retained drawing-environment20B and CD-initializer48B wrappers resolve two
+more marked main work items, bringing exact reuse to56 implementations /3,360B.
+The getter materializes only the per-image SDK address. The CD caller ignores
+both SDK results; replacing its fatal port adapter with the existing nonfatal
+boundary preserves the original failure behavior. SDK contexts/data/algorithms
+gain no C credit and no peer source is imported.
 
 Existing upstream bodies are the matching priority. Batch25's bounded 256-byte
 CPU-leaf audit selected 194 candidates before its five promotions: 40 compiled
