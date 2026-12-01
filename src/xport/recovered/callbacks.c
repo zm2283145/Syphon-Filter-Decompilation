@@ -589,6 +589,9 @@ case 0x8004C758u:
     case 0x800D8B4Cu:
         if(result==NULL)return -2;
         *result=sf_EGSDeviceCdInit();return 1;
+    case 0x800D9464u:
+        if(argc<2u || args==NULL || result==NULL)return -2;
+        *result=(uint32)sf_EGSMath_ValueTan((sint32)args[0],args[1]);return 1;
     case 0x800CD630u:
         if(argc<1u || args==NULL || result==NULL)return -1;
         *result=sf_EGSDisplayPointSourceOn(args[0]);return 1;

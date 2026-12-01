@@ -1389,7 +1389,6 @@ uint32 sub_80094820(uint32 a1)
 sint32 sf_EGSMath_ValueTan(sint32 a1, uint32 a2)
 {
     FUNCTION_MARKER(0x800D9464u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
     int *a2_view = SF_DRAFT_PTR(int, a2);
     int v3;
     int v5;

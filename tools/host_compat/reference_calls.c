@@ -5,6 +5,32 @@
 typedef void (*SfClockHook)(uint32_t);
 static SfClockHook clock_hook;
 SF_TEST_EXPORT void sf_test_clock_set_hook(SfClockHook hook){clock_hook=hook;}
+typedef int32_t (*SfTanUnaryHook)(int32_t);
+typedef int32_t (*SfTanDivideHook)(int32_t,uint32_t);
+static SfTanUnaryHook tan_sine_hook,tan_cosine_hook;
+static SfTanDivideHook tan_divide_hook;
+SF_TEST_EXPORT void sf_test_tan_set_hooks(SfTanUnaryHook sine,SfTanUnaryHook cosine,SfTanDivideHook divide)
+{
+    tan_sine_hook=sine;
+    tan_cosine_hook=cosine;
+    tan_divide_hook=divide;
+}
+/* Caller-only contracts; production retains the SDK/engine implementations. */
+int32_t sf_rsin(int32_t value)
+{
+    if(tan_sine_hook==NULL)abort();
+    return tan_sine_hook(value);
+}
+int32_t sub_800EA474(int32_t value)
+{
+    if(tan_cosine_hook==NULL)abort();
+    return tan_cosine_hook(value);
+}
+int32_t sf_EGSMathFIXDiv(int32_t dividend,uint32_t divisor_word)
+{
+    if(tan_divide_hook==NULL)abort();
+    return tan_divide_hook(dividend,divisor_word);
+}
 typedef int32_t (*SfDeviceInitHook)(void);
 typedef int32_t (*SfDeviceControlHook)(uint8_t,int32_t,int32_t);
 static SfDeviceInitHook device_init_hook;

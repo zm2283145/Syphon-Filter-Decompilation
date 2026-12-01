@@ -2330,3 +2330,68 @@ JP remains262 and each PAL entry260. Final metadata/report/naming/ownership
 and source/artifact guards pass129 tests per host, including11 source guards,
 without skips. Normal source-only staging and independently confirmed remote
 publication remain separate final gates.
+
+### Round46: retained tangent caller
+
+`EGSMath_ValueTan` is independently named in both prototype MAP orders:
+retail800D9464/prototype800D2F7C, complete100B. The whole retail caller has
+one normalized hit in the authenticated actual core. The existing inventory
+already ends this span at800D94C8; no boundaries or source intervals change.
+Complete own pinned`src/game_batch31.c:1675`supplies the algorithm, not a peer
+body or another game's certificate. Native`src/recovered/math_value_tan.c`
+and the retained guest owner are authored port organization, not recovered
+original physical source placement.
+
+The full input goes to sine THEN cosine. Zero cosine writes0 to the mandatory
+output and returns7 without division. Otherwise the full sine/cosine words
+go to the genuine named ENGINE`EGSMathFIXDiv`; its full result is stored,
+then status0 is returned. Existing SDK/engine port contracts and production
+owners remain unchanged. No optional-output guard, approximate math, inferred
+units, original formal ABI or callee C is introduced.
+
+The first ordinary positive-cosine native form is a recorded100B NONMATCH in
+both originals. One ordinary zero-cosine early-return rewrite is whole100B
+EXACT in both, as is the final tracked native/header. The retained guest
+positive form remains unchanged apart from removing its stale TODO.
+Default CDK/G8/G0 settings are unchanged; no assembly, qualifiers/barriers,
+constraints, fixed registers, padding, new flags or matcher changes are used.
+
+Genuine JALs20/32/48 identify SDK`rsin`/`rcos`and the ENGINE divider.
+Mapped rsin60,rcos160 and the genuine shared`sin_1`148 contexts receive zero
+C credit. Four indexed signed LH address roles in each latter context are
+independently decoded; only proven low16 address fields are qualified
+privately. The generic normalizer alone does not equate them and is unchanged.
+Original`rsin_tbl`80108F40 maps to actual8010F5A8, distinct from the original
+`rcossin_tbl`label. These are address roles, not table payload/extent/type or
+runtime-immutability claims. Relative internal SDK jump destinations are
+checked separately. The engine's mapped184B identity context is NOT one184B
+function: its conservative normal entry CFG ends148B, JR140/delay144, leaving
+36 following bytes outside that entry CFG. Neither context gains callee C.
+
+Per host64 focused tests pass without skips. The new caller contributes2,304
+original-versus-C comparisons, counted once across three implementation paths,
+three supplied input instances and256 cases, bringing the cumulative total
+to2,736,138. Arbitrary fullword dependency results/mutations, both branches,
+no division on zero cosine, mandatory output, output/result aliases, complete
+guarded arenas, exact original access/stack footprints and restored registers,
+GP and SP are checked. Armed test-only dependency hooks isolate caller effects;
+they certify no SDK/engine algorithm or hardware behavior.
+
+US coverage becomes212/20,740B (2.1257%), retained reuse57/3,460B. The backlog
+is1,273 non-abort source work items. All1,042 regional targets/evidence and
+the historical bounded CPU-leaf categories remain unchanged. Combined actual
+reports, fresh cache-disabled C, final metadata/source guards and actual
+source-only remote publication are separate final gates.
+
+All eight executable-backed reports and all eight fresh cache-disabled
+ROM-free C verifications pass at source digest
+`8df0ab6e88f18317cce4ba3237ae82b9054b15f2fa6a8d0cc72f2066573833fc`.
+Every prior per-function ledger row is preserved exactly; only both US aliases
+gain the new caller. US reports have307 build groups; JP remains262 and each
+PAL entry260. Final metadata/report/naming/ownership/source suites pass152
+on Linux. Windows passes151 and explicitly skips one existing directory-symlink
+audit because the host account lacks that privilege; Linux executes that audit.
+Neither host skips any tangent caller/probe test. The11 source/artifact guards
+also pass independently on each host and are included in those final totals,
+not extra behavior-comparison credit. Source-only staging and independently
+confirmed remote publication remain separate final gates.

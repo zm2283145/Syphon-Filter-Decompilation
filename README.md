@@ -3,7 +3,7 @@
 [![ByteMatch](https://bytematch.dev/zm2283145/SyphonFilter-xport.svg?version=SCUS_942.40_MAIN&label=Main%20core%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/SyphonFilter-xport/SCUS_942.40_MAIN)
 
 The PS1 matching build produces a genuine objdiff report for ByteMatch.
-Current main-core coverage: **20,640 / 975,656 bytes (2.1155%)**, from 211
+Current main-core coverage: **20,740 / 975,656 bytes (2.1257%)**, from 212
 exactly matching C routines. Overlays and data are outside this scope.
 See [matching build](docs/MATCHING.md) and [tracker setup](docs/BYTEMATCH.md).
 Eight retail build entries share this code under the same ByteMatch project.
@@ -11,8 +11,8 @@ Each has independent fingerprints, regional linker bindings and a CI report.
 
 | Supplied build | Tracker version | Exact C routines | Main-core exact bytes |
 | --- | --- | ---: | ---: |
-| US supplied base | `SCUS_942.40_MAIN` | 211 | 20,640 / 975,656 (2.1155%) |
-| US v1.1 (identical executable) | `SCUS_942.40_REV1_MAIN` | 211 | 20,640 / 975,656 (2.1155%) |
+| US supplied base | `SCUS_942.40_MAIN` | 212 | 20,740 / 975,656 (2.1257%) |
+| US v1.1 (identical executable) | `SCUS_942.40_REV1_MAIN` | 212 | 20,740 / 975,656 (2.1257%) |
 | Japan | `SLPS_022.16_MAIN` | 175 | 17,332 / 975,968 (1.7759%) |
 | PAL English | `SCES_019.10_MAIN` | 173 | 17,240 / 977,116 (1.7644%) |
 | PAL French | `SCES_019.11_MAIN` | 174 | 17,260 / 975,400 (1.7695%) |
@@ -54,25 +54,25 @@ not every regional release or disc bearing the same version label.
   existing functions now occupy files identified by bounded original assertions.
 - All 35 confirmed original relative source paths represented; unassigned paths
   are explicitly labeled, uncompiled placeholders.
-- 211 camera, joystick, animation, frame, interface, texture, text,
+- 212 camera, joystick, animation, frame, interface, texture, text,
   pickup, target, physics, file, archive, list, memory, music, math, display, save and SDK
   routines reconstructed or reused and compared with original MIPS code,
-  including adapters and dispatch. 210 have prototype counterparts; one transform wrapper
+  including adapters and dispatch. 211 have prototype counterparts; one transform wrapper
   is verified only in the supplied retail builds.
-- All 211 compile and link to the exact supplied retail bytes at their
+- All 212 compile and link to the exact supplied retail bytes at their
   original addresses using the pinned PS1 toolchain.
-- The report lists 1,976 provisional main-core code spans: 211 matched
-  and 1,765 unmatched. Sixteen spans begin at explicitly unidentified boundaries
+- The report lists 1,976 provisional main-core code spans: 212 matched
+  and 1,764 unmatched. Sixteen spans begin at explicitly unidentified boundaries
   after reconstructed functions. This is not the final game function count.
 - Report units are build groups, not a count of original source files or tasks.
-  The measured 306 groups include unknown ranges containing many function spans.
+  The measured 307 groups include unknown ranges containing many function spans.
 
-The upstream-first audit has verified 56 existing implementations, adding 3,360
+The upstream-first audit has verified 57 existing implementations, adding 3,460
 exact bytes. The [source census](docs/UPSTREAM_SOURCE_CENSUS.md) separately
 records source presence, duplicates, placeholders and remaining work. Its counts
 do not certify additional matching code.
 Existing upstream bodies remain the priority over new-function discovery.
-The current backlog contains 1,274 non-abort source work items. The historical
+The current backlog contains 1,273 non-abort source work items. The historical
 bounded256-byte CPU-leaf audit records25 raw-equal candidates,117 retained-source
 nonmatches and19 context blockers, not current unfulfilled routine counts.
 The SDK coordinate initializer now has a separately reconstructed exact native
@@ -88,6 +88,9 @@ The drawing-environment getter returns only the named SDK data address. The CD
 initializer preserves both SDK requests and returns0 even when they fail; only
 its retained fatal port boundary changes to the existing nonfatal adapter.
 Neither wrapper certifies SDK algorithms, data layout or runtime success.
+The retained tangent caller preserves fullword sine-then-cosine requests,
+mandatory output and zero-cosine status7 without division. Its named engine
+divider and SDK dependencies gain no additional C credit or inferred units.
 The unique complete168B pair disambiguates Off, whose standalone normalized
 shape is nonunique. These two routines remain uncredited outside US.
 

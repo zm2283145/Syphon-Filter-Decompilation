@@ -166,6 +166,7 @@ SF_TEST_EXPORT uintptr_t sf_test_direction_global(uint32 index);
 /* Retain the previous bundle's sf_test_interface_* hook/export declarations. */
 
 SF_TEST_EXPORT sint32 sf_EGSMath_ValueModulus(sint32 value,sint32 period,uint32 output);
+SF_TEST_EXPORT sint32 sf_EGSMath_ValueTan(sint32 value,uint32 output);
 SF_TEST_EXPORT sint32 sf_sub_80019B94(sint32 point, sint32 frame, uint32 output);
 uint32 sf_transform_normalize_guest(uint32 input, uint32 output);
 uint32 sf_transform_apply_matrix_guest(uint32 matrix, uint32 point, uint32 output);

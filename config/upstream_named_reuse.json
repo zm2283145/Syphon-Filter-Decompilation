@@ -1678,6 +1678,35 @@
       "prototype_target_sha256": "624a716cbca2a9b9e335e3f2358ece67c040618d0f1c3cd82746c0f151199a90",
       "source_ownership": "unknown",
       "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "EGSMath_ValueTan",
+      "upstream_name": "sub_800D9464",
+      "upstream_file": "src/game_batch31.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "93fb83d61c0281a5dbebc277f7e19ea686dea6e9b1d9c5384fab15e15356ff3e",
+      "upstream_marker_image": "SCUS_942.40",
+      "native_definition_sha256": "7f9e8e65a98470bb2239429f22edec4eb5353abd3875c67ca98b42133f623510",
+      "guest_definition_sha256": "285089b994e2720052011193d53b1419261aab253c08181cee9f88da68751c80",
+      "retail": "0x800d9464",
+      "prototype": "0x800d2f7c",
+      "size": 100,
+      "argument_count": 2,
+      "returns_value": true,
+      "declared_native_signature": "int32_t EGSMath_ValueTan(int32_t value,int32_t *output)",
+      "declared_guest_signature": "sint32 sf_EGSMath_ValueTan(sint32 a1, uint32 a2)",
+      "body_transformations": [
+        "Complete own fd6 retained body and both prototype MAP orders, not a peer source/header import or another executable's certificate.",
+        "Native value/sine/cosine/output names and fullword port types are authored. Replace guest addresses by a mandatory native output pointer; reuse the existing signed SDK adapter and signed/unsigned-word engine-divider contracts. Original local names/formal ABI/physical source placement/units are not recovered.",
+        "Preserve full input to sine THEN cosine; zero cosine stores0 and returns7 without division. Otherwise forward the complete sine/cosine words to the named ENGINE EGSMathFIXDiv, store its complete result and return0. No optional-output guard, arithmetic approximation or invented success/error path.",
+        "First own positive-cosine native form compiled100B but NONMATCH in both originals. One ordinary zero-cosine early-return rewrite matches each complete100B original; final tracked native/header independently reverified. Guest retains its positive form and existing production SDK/engine owners; only stale TODO removed.",
+        "No assembly, volatile/barriers, constraints, fixed registers, padding, compiler flags, toolchain, matcher, ABI forcing, new callee C or table-data/type/extent/immutability claims."
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "e53a1d91c8a2a6ddcb4eb630da255f13341ae55228b4d6be30b105010296d571",
+      "prototype_target_sha256": "5778ec0fd94d2e825df6febc1be846cce2c7c07d17d4d0a49bb571a32e9c4f25",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
     }
   ],
   "notes": [
@@ -1967,6 +1996,11 @@
       "name": "EGSDeviceCdInit",
       "path": "src/xport/game_main.c",
       "function": "sf_EGSDeviceCdInit"
+    },
+    {
+      "name": "EGSMath_ValueTan",
+      "path": "src/xport/game_batch31.c",
+      "function": "sf_EGSMath_ValueTan"
     }
   ],
   "definition_consolidations": [

@@ -1,0 +1,981 @@
+{
+  "status": "Complete tracked native/header whole100 C and dual-host original/model/native/guest/dispatcher caller behavior verified; combined publication gates separately required.",
+  "prior_published_head": "ce88e75c107445891302cc9f7019e077451bb199",
+  "functions": [
+    {
+      "name": "EGSMath_ValueTan",
+      "address": "0x800d9464",
+      "prototype": "0x800d2f7c",
+      "size": 100,
+      "prototype_size": 100,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "e53a1d91c8a2a6ddcb4eb630da255f13341ae55228b4d6be30b105010296d571",
+      "prototype_target_sha256": "5778ec0fd94d2e825df6febc1be846cce2c7c07d17d4d0a49bb571a32e9c4f25",
+      "argument_count": 2,
+      "returns_value": true,
+      "test_kind": "tangent_caller"
+    }
+  ],
+  "new_exact_functions": 1,
+  "new_exact_bytes": 100,
+  "configured_exact_functions": 212,
+  "configured_exact_bytes": 20740,
+  "implementation_origin": "Complete pinned own SF1 retained body only; no peer C or header imported.",
+  "upstream_reuse": {
+    "new_functions": 1,
+    "new_bytes": 100,
+    "total_functions": 57,
+    "total_bytes": 3460,
+    "evidence": [
+      {
+        "name": "EGSMath_ValueTan",
+        "upstream_name": "sub_800D9464",
+        "upstream_file": "src/game_batch31.c",
+        "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+        "upstream_definition_sha256": "93fb83d61c0281a5dbebc277f7e19ea686dea6e9b1d9c5384fab15e15356ff3e",
+        "upstream_marker_image": "SCUS_942.40",
+        "native_definition_sha256": "7f9e8e65a98470bb2239429f22edec4eb5353abd3875c67ca98b42133f623510",
+        "guest_definition_sha256": "285089b994e2720052011193d53b1419261aab253c08181cee9f88da68751c80",
+        "retail": "0x800d9464",
+        "prototype": "0x800d2f7c",
+        "size": 100,
+        "argument_count": 2,
+        "returns_value": true,
+        "declared_native_signature": "int32_t EGSMath_ValueTan(int32_t value,int32_t *output)",
+        "declared_guest_signature": "sint32 sf_EGSMath_ValueTan(sint32 a1, uint32 a2)",
+        "body_transformations": [
+          "Complete own fd6 retained body and both prototype MAP orders, not a peer source/header import or another executable's certificate.",
+          "Native value/sine/cosine/output names and fullword port types are authored. Replace guest addresses by a mandatory native output pointer; reuse the existing signed SDK adapter and signed/unsigned-word engine-divider contracts. Original local names/formal ABI/physical source placement/units are not recovered.",
+          "Preserve full input to sine THEN cosine; zero cosine stores0 and returns7 without division. Otherwise forward the complete sine/cosine words to the named ENGINE EGSMathFIXDiv, store its complete result and return0. No optional-output guard, arithmetic approximation or invented success/error path.",
+          "First own positive-cosine native form compiled100B but NONMATCH in both originals. One ordinary zero-cosine early-return rewrite matches each complete100B original; final tracked native/header independently reverified. Guest retains its positive form and existing production SDK/engine owners; only stale TODO removed.",
+          "No assembly, volatile/barriers, constraints, fixed registers, padding, compiler flags, toolchain, matcher, ABI forcing, new callee C or table-data/type/extent/immutability claims."
+        ],
+        "compiler": "gcc-2.7.2-cdk",
+        "target_sha256": "e53a1d91c8a2a6ddcb4eb630da255f13341ae55228b4d6be30b105010296d571",
+        "prototype_target_sha256": "5778ec0fd94d2e825df6febc1be846cce2c7c07d17d4d0a49bb571a32e9c4f25",
+        "source_ownership": "unknown",
+        "original_locals_and_types": "not_recovered"
+      }
+    ]
+  },
+  "current_definitions": [
+    {
+      "path": "src/recovered/math_value_tan.c",
+      "function": "EGSMath_ValueTan",
+      "definition_sha256": "7f9e8e65a98470bb2239429f22edec4eb5353abd3875c67ca98b42133f623510"
+    },
+    {
+      "path": "src/xport/game_batch31.c",
+      "function": "sf_EGSMath_ValueTan",
+      "definition_sha256": "285089b994e2720052011193d53b1419261aab253c08181cee9f88da68751c80"
+    }
+  ],
+  "original_source_origins": [
+    {
+      "commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "raw_file_sha256": "e07b1fa3d0cc2c760686338020566473215ecf1c875f0d082ca63666c18e9d9a",
+      "definition": {
+        "path": "src/game_batch31.c",
+        "name": "sub_800D9464",
+        "start": 47881,
+        "end": 48400,
+        "line": 1675,
+        "body_sha256": "93fb83d61c0281a5dbebc277f7e19ea686dea6e9b1d9c5384fab15e15356ff3e",
+        "markers": [
+          {
+            "address": 2148373604,
+            "image": "SCUS_942.40"
+          }
+        ],
+        "identifier_address_hint": 2148373604,
+        "macro_template": false,
+        "explicit_abort_boundary": false,
+        "contains_abort_call": false,
+        "constant_return_only": false,
+        "empty_body": false
+      }
+    }
+  ],
+  "entry_evidence": {
+    "unique_whole100_actual_hits": [
+      "0x800d9464"
+    ],
+    "genuine_JAL_offsets": [
+      20,
+      32,
+      48
+    ],
+    "targets_independently_reviewed_before_C": true,
+    "scope": "Complete caller in both authenticated executables; both prototype MAP orders. Existing inventory already has exact next entry at0x800D94C8; no boundaries or source intervals changed."
+  },
+  "external_dependencies": [
+    {
+      "name": "sf_rsin",
+      "address": "0x800ea3a4",
+      "prototype": "0x800e3ff4",
+      "original_prototype_name": "rsin"
+    },
+    {
+      "name": "sub_800EA474",
+      "address": "0x800ea474",
+      "prototype": "0x800e40c4",
+      "original_prototype_name": "rcos"
+    },
+    {
+      "name": "sf_EGSMathFIXDiv",
+      "address": "0x800c6d90",
+      "prototype": "0x800c1e54",
+      "original_prototype_name": "EGSMathFIXDiv",
+      "status": "Existing fullword signed/unsigned-word port API for named engine divider, not peers SDK10698 or original formal ABI."
+    }
+  ],
+  "reference_only_callee_contexts": [
+    {
+      "name": "rsin",
+      "role": "SDK",
+      "prototype": "0x800e3ff4",
+      "actual": "0x800ea3a4",
+      "mapped_context_size": 60,
+      "prototype_sha256": "8c5d40c7916e96d37f1352ca983f4f0bf91a1d0d4b18d5e7a5e8505c17a843d3",
+      "actual_sha256": "711efdc02b318df98354eb15a87004cb3889cd6c95b72a60a9b685c78dfc02a2",
+      "strict_normalized_equal": true,
+      "strict_whole_hits": [
+        "0x800ea3a4"
+      ],
+      "unmatched_normalized_word_offsets": [],
+      "prototype_references": {
+        "12": [
+          "jump",
+          "0x800e4030"
+        ],
+        "20": [
+          "jump",
+          "0x800e4020"
+        ],
+        "32": [
+          "jump",
+          "0x800e4030"
+        ]
+      },
+      "actual_references": {
+        "12": [
+          "jump",
+          "0x800ea3e0"
+        ],
+        "20": [
+          "jump",
+          "0x800ea3d0"
+        ],
+        "32": [
+          "jump",
+          "0x800ea3e0"
+        ]
+      },
+      "credited_C_bytes": 0,
+      "scope": "Entire named mapped identity context only; no logical SDK/engine function boundary, original formal ABI, units, data payload/immutability or callee C claim."
+    },
+    {
+      "name": "rcos",
+      "role": "SDK",
+      "prototype": "0x800e40c4",
+      "actual": "0x800ea474",
+      "mapped_context_size": 160,
+      "prototype_sha256": "04f2182273a895bdcdcd186858d5e979b46637040ecc28f83a082933c7a1b5ba",
+      "actual_sha256": "8153571c467d1f1af64e03e270412e180041131de1d73fbf83357142332a3f18",
+      "strict_normalized_equal": false,
+      "strict_whole_hits": [],
+      "unmatched_normalized_word_offsets": [
+        52,
+        76,
+        112,
+        140
+      ],
+      "prototype_references": {
+        "56": [
+          "jump",
+          "0x800e415c"
+        ],
+        "80": [
+          "jump",
+          "0x800e415c"
+        ],
+        "116": [
+          "jump",
+          "0x800e415c"
+        ]
+      },
+      "actual_references": {
+        "56": [
+          "jump",
+          "0x800ea50c"
+        ],
+        "80": [
+          "jump",
+          "0x800ea50c"
+        ],
+        "116": [
+          "jump",
+          "0x800ea50c"
+        ]
+      },
+      "credited_C_bytes": 0,
+      "scope": "Entire mapped context unique after explicitly decoded indexed signed LH relocations. General normalize alone is NOT equal; no general matcher change. Relative base roles retained. Table address-only, not payload/extent/units/runtime immutability or original ABI. Zero SDK C.",
+      "prototype_decoded_loads": [
+        {
+          "instruction_offset": 52,
+          "signed_load_bytes": 2,
+          "index_register": 2,
+          "immediate_index_scale": 2,
+          "immediate_index_source_register": 2,
+          "decoded_base": 2148568896
+        },
+        {
+          "instruction_offset": 76,
+          "signed_load_bytes": 2,
+          "index_register": 2,
+          "immediate_index_scale": 2,
+          "immediate_index_source_register": 4,
+          "decoded_base": 2148566848
+        },
+        {
+          "instruction_offset": 112,
+          "signed_load_bytes": 2,
+          "index_register": 2,
+          "immediate_index_scale": 2,
+          "immediate_index_source_register": 4,
+          "decoded_base": 2148562752
+        },
+        {
+          "instruction_offset": 140,
+          "signed_load_bytes": 2,
+          "index_register": 2,
+          "immediate_index_scale": 2,
+          "immediate_index_source_register": 2,
+          "decoded_base": 2148568896
+        }
+      ],
+      "actual_decoded_loads": [
+        {
+          "instruction_offset": 52,
+          "signed_load_bytes": 2,
+          "index_register": 2,
+          "immediate_index_scale": 2,
+          "immediate_index_source_register": 2,
+          "decoded_base": 2148595112
+        },
+        {
+          "instruction_offset": 76,
+          "signed_load_bytes": 2,
+          "index_register": 2,
+          "immediate_index_scale": 2,
+          "immediate_index_source_register": 4,
+          "decoded_base": 2148593064
+        },
+        {
+          "instruction_offset": 112,
+          "signed_load_bytes": 2,
+          "index_register": 2,
+          "immediate_index_scale": 2,
+          "immediate_index_source_register": 4,
+          "decoded_base": 2148588968
+        },
+        {
+          "instruction_offset": 140,
+          "signed_load_bytes": 2,
+          "index_register": 2,
+          "immediate_index_scale": 2,
+          "immediate_index_source_register": 2,
+          "decoded_base": 2148595112
+        }
+      ],
+      "qualified_whole_context_unique_hits": [
+        "0x800ea474"
+      ],
+      "named_prototype_table_address": "0x80108f40",
+      "independently_decoded_actual_table_address": "0x8010f5a8"
+    },
+    {
+      "name": "EGSMathFIXDiv",
+      "role": "engine",
+      "prototype": "0x800c1e54",
+      "actual": "0x800c6d90",
+      "mapped_context_size": 184,
+      "prototype_sha256": "ed3183e8647c39cf1e52ef1cc34ab53c27020015f5481d2e10a6523e6377efb4",
+      "actual_sha256": "ed3183e8647c39cf1e52ef1cc34ab53c27020015f5481d2e10a6523e6377efb4",
+      "strict_normalized_equal": true,
+      "strict_whole_hits": [
+        "0x800c6d90"
+      ],
+      "unmatched_normalized_word_offsets": [],
+      "prototype_references": {},
+      "actual_references": {},
+      "credited_C_bytes": 0,
+      "scope": "Entire named mapped identity context only; no logical SDK/engine function boundary, original formal ABI, units, data payload/immutability or callee C claim."
+    },
+    {
+      "name": "sin_1",
+      "role": "SDK",
+      "prototype": "0x800e4030",
+      "actual": "0x800ea3e0",
+      "mapped_context_size": 148,
+      "credited_C_bytes": 0,
+      "scope": "Entire mapped context unique after explicitly decoded indexed signed LH relocations. General normalize alone is NOT equal; no general matcher change. Relative base roles retained. Table address-only, not payload/extent/units/runtime immutability or original ABI. Zero SDK C.",
+      "prototype_sha256": "50e3fead776f1367f313af9514bbae99fb22a54a1cbe740449a2b68d03daad80",
+      "actual_sha256": "f3820d065c7d86a154004bb37dc7c50fb47d3c14b209823fb5626b26ac7f5a09",
+      "prototype_decoded_loads": [
+        {
+          "instruction_offset": 28,
+          "signed_load_bytes": 2,
+          "index_register": 2,
+          "immediate_index_scale": 2,
+          "immediate_index_source_register": 4,
+          "decoded_base": 2148568896
+        },
+        {
+          "instruction_offset": 60,
+          "signed_load_bytes": 2,
+          "index_register": 2,
+          "immediate_index_scale": 2,
+          "immediate_index_source_register": 2,
+          "decoded_base": 2148568896
+        },
+        {
+          "instruction_offset": 104,
+          "signed_load_bytes": 2,
+          "index_register": 2,
+          "immediate_index_scale": 2,
+          "immediate_index_source_register": 2,
+          "decoded_base": 2148568896
+        },
+        {
+          "instruction_offset": 124,
+          "signed_load_bytes": 2,
+          "index_register": 2,
+          "immediate_index_scale": null,
+          "immediate_index_source_register": null,
+          "decoded_base": 2148564800
+        }
+      ],
+      "actual_decoded_loads": [
+        {
+          "instruction_offset": 28,
+          "signed_load_bytes": 2,
+          "index_register": 2,
+          "immediate_index_scale": 2,
+          "immediate_index_source_register": 4,
+          "decoded_base": 2148595112
+        },
+        {
+          "instruction_offset": 60,
+          "signed_load_bytes": 2,
+          "index_register": 2,
+          "immediate_index_scale": 2,
+          "immediate_index_source_register": 2,
+          "decoded_base": 2148595112
+        },
+        {
+          "instruction_offset": 104,
+          "signed_load_bytes": 2,
+          "index_register": 2,
+          "immediate_index_scale": 2,
+          "immediate_index_source_register": 2,
+          "decoded_base": 2148595112
+        },
+        {
+          "instruction_offset": 124,
+          "signed_load_bytes": 2,
+          "index_register": 2,
+          "immediate_index_scale": null,
+          "immediate_index_source_register": null,
+          "decoded_base": 2148591016
+        }
+      ],
+      "qualified_whole_context_unique_hits": [
+        "0x800ea3e0"
+      ],
+      "named_prototype_table_address": "0x80108f40",
+      "independently_decoded_actual_table_address": "0x8010f5a8",
+      "prototype_references": {
+        "32": [
+          "jump",
+          "0x800e40b8"
+        ],
+        "64": [
+          "jump",
+          "0x800e40b8"
+        ],
+        "108": [
+          "jump",
+          "0x800e40b8"
+        ]
+      },
+      "actual_references": {
+        "32": [
+          "jump",
+          "0x800ea468"
+        ],
+        "64": [
+          "jump",
+          "0x800ea468"
+        ],
+        "108": [
+          "jump",
+          "0x800ea468"
+        ]
+      }
+    }
+  ],
+  "divider_boundary": [
+    {
+      "build": "retail-1.0",
+      "entry": "0x800c6d90",
+      "mapped_reference_context_size": 184,
+      "reachable_instruction_offsets": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64,
+        68,
+        72,
+        76,
+        80,
+        84,
+        88,
+        92,
+        96,
+        100,
+        104,
+        108,
+        112,
+        116,
+        120,
+        124,
+        128,
+        132,
+        136,
+        140,
+        144
+      ],
+      "returns": [
+        140
+      ],
+      "traps": [
+        60,
+        96
+      ],
+      "conditional_edges": [
+        [
+          0,
+          24
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          16,
+          128
+        ],
+        [
+          128,
+          140
+        ],
+        [
+          128,
+          136
+        ],
+        [
+          24,
+          36
+        ],
+        [
+          24,
+          32
+        ],
+        [
+          36,
+          48
+        ],
+        [
+          36,
+          44
+        ],
+        [
+          52,
+          64
+        ],
+        [
+          52,
+          60
+        ],
+        [
+          76,
+          128
+        ],
+        [
+          76,
+          84
+        ],
+        [
+          88,
+          100
+        ],
+        [
+          88,
+          96
+        ]
+      ],
+      "maximum_normal_reachable_end": 148,
+      "credited_C_bytes": 0,
+      "scope": "Static conservative normal CFG only; no arithmetic/trap runtime, original formal ABI or callee C claim."
+    },
+    {
+      "build": "prototype-1998-11-11",
+      "entry": "0x800c1e54",
+      "mapped_reference_context_size": 184,
+      "reachable_instruction_offsets": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64,
+        68,
+        72,
+        76,
+        80,
+        84,
+        88,
+        92,
+        96,
+        100,
+        104,
+        108,
+        112,
+        116,
+        120,
+        124,
+        128,
+        132,
+        136,
+        140,
+        144
+      ],
+      "returns": [
+        140
+      ],
+      "traps": [
+        60,
+        96
+      ],
+      "conditional_edges": [
+        [
+          0,
+          24
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          16,
+          128
+        ],
+        [
+          128,
+          140
+        ],
+        [
+          128,
+          136
+        ],
+        [
+          24,
+          36
+        ],
+        [
+          24,
+          32
+        ],
+        [
+          36,
+          48
+        ],
+        [
+          36,
+          44
+        ],
+        [
+          52,
+          64
+        ],
+        [
+          52,
+          60
+        ],
+        [
+          76,
+          128
+        ],
+        [
+          76,
+          84
+        ],
+        [
+          88,
+          100
+        ],
+        [
+          88,
+          96
+        ]
+      ],
+      "maximum_normal_reachable_end": 148,
+      "credited_C_bytes": 0,
+      "scope": "Static conservative normal CFG only; no arithmetic/trap runtime, original formal ABI or callee C claim."
+    }
+  ],
+  "semantics": {
+    "caller": "Full input to sine then cosine; cosine0 =>mandatory output0/status7/no divide; otherwise full sine/cosine to genuine named ENGINE divider, mandatory complete result store/status0. Dependency mutations precede final output; no SDK algorithm, runtime success, units or original formal ABI claim.",
+    "engine": "Actual0x800C6D90/prototype0x800C1E54 is named EGSMathFIXDiv, not peers SDK10698. Mapped184 is identity CONTEXT only; conservative normal entry CFG ends148 with JR140/delay144, leaving36 following bytes outside that entry CFG. Zero callee C; existing production helper unchanged.",
+    "SDK": "Mapped rsin60,rcos160 and genuine sin_1 target mapped148 independently ground SDK identity only. rsin J20->+44 is internal; J12/32 target sin_1. Internal mapped-context jumps preserve relative destinations. Zero SDK C or original logical SDK size claim.",
+    "table": "Four rcos signed LH roles52/76/112/140 and four sin_1 roles28/60/104/124 independently decode LUI+ADDU+LH table bases and preserve relative roles. Original named rsin_tbl0x80108F40 ->actual0x8010F5A8; DISTINCT from prototype rcossin_tbl0x80109D90. Only actual immediate SLL producers get scale claims. Signed-low carry handled, notably rcos112. Only decoded low16 address fields qualified privately; general normalizer alone NONMATCH and general matcher unchanged. No table payload, extent, complete type or runtime immutability claim."
+  },
+  "ordinary_C_trials": {
+    "first_own_positive_form": [
+      {
+        "build": "retail-1.0",
+        "exact": false,
+        "code": {
+          "target_size": 100,
+          "compiled_size": 100,
+          "target_sha256": "e53a1d91c8a2a6ddcb4eb630da255f13341ae55228b4d6be30b105010296d571",
+          "compiled_sha256": "a28995c66efb73276616253661517c20ac85ee15e7f454de13001b8e41e37a76",
+          "exact": false,
+          "equal_words": 17,
+          "total_word_positions": 25,
+          "word_match_percent": 68.0,
+          "word_difference_offsets": [
+            40,
+            48,
+            52,
+            56,
+            60,
+            64,
+            68,
+            72
+          ]
+        },
+        "receipt": "local/probes/round46-tan-first-retail-1.0/results.json"
+      },
+      {
+        "build": "prototype-1998-11-11",
+        "exact": false,
+        "code": {
+          "target_size": 100,
+          "compiled_size": 100,
+          "target_sha256": "5778ec0fd94d2e825df6febc1be846cce2c7c07d17d4d0a49bb571a32e9c4f25",
+          "compiled_sha256": "622c364ad0e3d96b8f5d1eaed883d2f4b38d964f454f36e1879bbd6abad6d503",
+          "exact": false,
+          "equal_words": 17,
+          "total_word_positions": 25,
+          "word_match_percent": 68.0,
+          "word_difference_offsets": [
+            40,
+            48,
+            52,
+            56,
+            60,
+            64,
+            68,
+            72
+          ]
+        },
+        "receipt": "local/probes/round46-tan-first-prototype-1998-11-11/results.json"
+      }
+    ],
+    "bounded_ordinary_zero_first_rewrite": [
+      {
+        "build": "retail-1.0",
+        "exact": true,
+        "code": {
+          "target_size": 100,
+          "compiled_size": 100,
+          "target_sha256": "e53a1d91c8a2a6ddcb4eb630da255f13341ae55228b4d6be30b105010296d571",
+          "compiled_sha256": "e53a1d91c8a2a6ddcb4eb630da255f13341ae55228b4d6be30b105010296d571",
+          "exact": true,
+          "equal_words": 25,
+          "total_word_positions": 25,
+          "word_match_percent": 100.0,
+          "word_difference_offsets": []
+        },
+        "receipt": "local/probes/round46-tan-zero-first-retail-1.0/results.json"
+      },
+      {
+        "build": "prototype-1998-11-11",
+        "exact": true,
+        "code": {
+          "target_size": 100,
+          "compiled_size": 100,
+          "target_sha256": "5778ec0fd94d2e825df6febc1be846cce2c7c07d17d4d0a49bb571a32e9c4f25",
+          "compiled_sha256": "5778ec0fd94d2e825df6febc1be846cce2c7c07d17d4d0a49bb571a32e9c4f25",
+          "exact": true,
+          "equal_words": 25,
+          "total_word_positions": 25,
+          "word_match_percent": 100.0,
+          "word_difference_offsets": []
+        },
+        "receipt": "local/probes/round46-tan-zero-first-prototype-1998-11-11/results.json"
+      }
+    ],
+    "first_source_match_claim": false
+  },
+  "original_comparisons": {
+    "new": 2304,
+    "cumulative": 2736138,
+    "input_instances": 3,
+    "distinct_executable_hashes": 2,
+    "scope": "One routine x3 implementation paths x3 supplied input instances x256 cases, counted once. Reruns, guards, earlier C probes, SDK/engine reference contexts and existing/regional C not recounted."
+  },
+  "source_ownership": "Name from both prototype MAP orders; original physical source placement/formal types/locals/units unknown.",
+  "validation": {
+    "integrated_tracked_source_C_probes": [
+      {
+        "name": "EGSMath_ValueTan",
+        "build": "retail-1.0",
+        "input": {
+          "executable": "analysis/retail-1.0/extracted/SCUS_942.40",
+          "sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+          "load_address": "0x80010000",
+          "global_pointer": "0x80115C68"
+        },
+        "target": {
+          "address": "0x800D9464",
+          "size": 100,
+          "sha256": "e53a1d91c8a2a6ddcb4eb630da255f13341ae55228b4d6be30b105010296d571",
+          "rodata": null
+        },
+        "source": {
+          "path": "src/recovered/math_value_tan.c",
+          "body_sha256": "7f9e8e65a98470bb2239429f22edec4eb5353abd3875c67ca98b42133f623510",
+          "header": "include/sf/recovered.h",
+          "header_sha256": "9fe1c298fe71e700f9d9e2be09bf103cb8250a814d421ec9205ab07de3c71c2c",
+          "preprocessed_sha256": "e0daf79df5e90edc2120e6016d407460e120ef5d235b7ca70ffbe15b851e1558"
+        },
+        "settings": {
+          "compiler_flags": [
+            "-quiet",
+            "-O2",
+            "-G8",
+            "-mips1",
+            "-mcpu=3000",
+            "-msoft-float"
+          ],
+          "assembler_version": "2.77",
+          "defines": [
+            "SF_PS1_MATCHING"
+          ]
+        },
+        "toolchain": {
+          "compilers": {
+            "gcc-2.7.2-cdk": {
+              "archive_sha256": "42bb0df96db11a9b5d2e23d78bdc962791f40046280d3d360da93fe5eef6f0bb",
+              "cc1_sha256": "90db2db7bcfe372244ca4d9785a7bfbf7613d711f69ee3bfe6c91d82a85e611d"
+            }
+          },
+          "maspsx_commit": "2ef6e9cdd32a08d63955bd1982cb07d2c9e912fc",
+          "maspsx_adapter_sha256": "d24837207719df5f8a12b462c470e3945edd9760fda41093046066c200a541c4"
+        },
+        "bindings": {
+          "config_path": "local/round46-tan-config.json",
+          "config_sha256": "ac1133f3331c765215a04337dea221d0ab2452e54f8620b4bdec18a5c1146740",
+          "recovered_manifest_sha256": "0b48b1b6056d3dd61b54fd7696e8648e301f022497a9f171131e268be7865365",
+          "code_scope_start": "0x8001457c",
+          "code_scope_end_exclusive": "0x801028a4",
+          "linker_sha256": "5cad5cb3ea17668973d0c92e099744fc640a608f70b05052129c798aa5be1cb4",
+          "omitted_unreviewed_prototype_symbols": []
+        },
+        "trial": {
+          "id": "gcc-2.7.2-cdk",
+          "compiler": "gcc-2.7.2-cdk",
+          "compiler_extra_flags": [],
+          "assembler_flags": [],
+          "exact": true,
+          "status": "compared",
+          "code": {
+            "target_size": 100,
+            "compiled_size": 100,
+            "target_sha256": "e53a1d91c8a2a6ddcb4eb630da255f13341ae55228b4d6be30b105010296d571",
+            "compiled_sha256": "e53a1d91c8a2a6ddcb4eb630da255f13341ae55228b4d6be30b105010296d571",
+            "exact": true,
+            "equal_words": 25,
+            "total_word_positions": 25,
+            "word_match_percent": 100.0,
+            "word_difference_offsets": []
+          },
+          "rodata": null,
+          "artifact_elf": "local/probes/round46-tan-integrated-retail-1.0/gcc-2.7.2-cdk/function.elf"
+        }
+      },
+      {
+        "name": "EGSMath_ValueTan",
+        "build": "prototype-1998-11-11",
+        "input": {
+          "executable": "analysis/prototype-1998-11-11/extracted/SCUS_942.40",
+          "sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85",
+          "load_address": "0x80010000",
+          "global_pointer": "0x8010F600"
+        },
+        "target": {
+          "address": "0x800D2F7C",
+          "size": 100,
+          "sha256": "5778ec0fd94d2e825df6febc1be846cce2c7c07d17d4d0a49bb571a32e9c4f25",
+          "rodata": null
+        },
+        "source": {
+          "path": "src/recovered/math_value_tan.c",
+          "body_sha256": "7f9e8e65a98470bb2239429f22edec4eb5353abd3875c67ca98b42133f623510",
+          "header": "include/sf/recovered.h",
+          "header_sha256": "9fe1c298fe71e700f9d9e2be09bf103cb8250a814d421ec9205ab07de3c71c2c",
+          "preprocessed_sha256": "bece1383d7a9b3e23184cc1a8c35a24bb0ec6b0c640fa4d50bec34f6e67b6d84"
+        },
+        "settings": {
+          "compiler_flags": [
+            "-quiet",
+            "-O2",
+            "-G8",
+            "-mips1",
+            "-mcpu=3000",
+            "-msoft-float"
+          ],
+          "assembler_version": "2.77",
+          "defines": [
+            "SF_PS1_MATCHING",
+            "SF_PROTOTYPE_19981111"
+          ]
+        },
+        "toolchain": {
+          "compilers": {
+            "gcc-2.7.2-cdk": {
+              "archive_sha256": "42bb0df96db11a9b5d2e23d78bdc962791f40046280d3d360da93fe5eef6f0bb",
+              "cc1_sha256": "90db2db7bcfe372244ca4d9785a7bfbf7613d711f69ee3bfe6c91d82a85e611d"
+            }
+          },
+          "maspsx_commit": "2ef6e9cdd32a08d63955bd1982cb07d2c9e912fc",
+          "maspsx_adapter_sha256": "d24837207719df5f8a12b462c470e3945edd9760fda41093046066c200a541c4"
+        },
+        "bindings": {
+          "config_path": "local/round46-tan-config.json",
+          "config_sha256": "ac1133f3331c765215a04337dea221d0ab2452e54f8620b4bdec18a5c1146740",
+          "recovered_manifest_sha256": "0b48b1b6056d3dd61b54fd7696e8648e301f022497a9f171131e268be7865365",
+          "code_scope_start": "0x8001457c",
+          "code_scope_end_exclusive": "0x801028a4",
+          "linker_sha256": "ccdc20db0e5feed312b27146f6b52ff0044e27626b001cdc1eb2f25e9a7285e0",
+          "omitted_unreviewed_prototype_symbols": [
+            "sf_transform_apply_matrix",
+            "sf_transform_normalize",
+            "sub_80019B94"
+          ]
+        },
+        "trial": {
+          "id": "gcc-2.7.2-cdk",
+          "compiler": "gcc-2.7.2-cdk",
+          "compiler_extra_flags": [],
+          "assembler_flags": [],
+          "exact": true,
+          "status": "compared",
+          "code": {
+            "target_size": 100,
+            "compiled_size": 100,
+            "target_sha256": "5778ec0fd94d2e825df6febc1be846cce2c7c07d17d4d0a49bb571a32e9c4f25",
+            "compiled_sha256": "5778ec0fd94d2e825df6febc1be846cce2c7c07d17d4d0a49bb571a32e9c4f25",
+            "exact": true,
+            "equal_words": 25,
+            "total_word_positions": 25,
+            "word_match_percent": 100.0,
+            "word_difference_offsets": []
+          },
+          "rodata": null,
+          "artifact_elf": "local/probes/round46-tan-integrated-prototype-1998-11-11/gcc-2.7.2-cdk/function.elf"
+        }
+      }
+    ],
+    "status": "Two final tracked native/header whole100 C proofs and64 focused tests each host pass; final all8 actual/fresh, metadata/source-only and remote publication gates remain separately required.",
+    "focused_tangent_SDK_clock_points": {
+      "windows": {
+        "passed": 64,
+        "seconds": 64.48,
+        "skipped": 0
+      },
+      "linux": {
+        "passed": 64,
+        "seconds": 78.39,
+        "skipped": 0
+      }
+    },
+    "SDK_internal_jump_role_audit": [
+      {
+        "name": "rsin",
+        "instruction_offset": 20,
+        "relative_target": 44
+      },
+      {
+        "name": "rcos",
+        "instruction_offset": 56,
+        "relative_target": 152
+      },
+      {
+        "name": "rcos",
+        "instruction_offset": 80,
+        "relative_target": 152
+      },
+      {
+        "name": "rcos",
+        "instruction_offset": 116,
+        "relative_target": 152
+      },
+      {
+        "name": "sin_1",
+        "instruction_offset": 32,
+        "relative_target": 136
+      },
+      {
+        "name": "sin_1",
+        "instruction_offset": 64,
+        "relative_target": 136
+      },
+      {
+        "name": "sin_1",
+        "instruction_offset": 108,
+        "relative_target": 136
+      }
+    ],
+    "behavior_scope": "One new routine x3 implementation paths x3 supplied input instances x256 cases. Full guarded heap/global state, exact original access/stack footprints and restored GP/SP/registers; zero/high-bit dependency returns, no divide on zero cosine, mandatory output and result aliases. Only explicit arbitrary-result/mutation contracts replace genuine call boundaries in tests. No callee algorithm credit; reruns/guards/old regressions not extra comparisons.",
+    "initial_host_build_diagnostic": "First focused invocation stopped at compile failures from a missing standard recovered-source include. Adding the existing sf/recovered.h include fixes host compilation without changing the reconstructed definition; initial failed logs retained privately."
+  },
+  "regional_scope": "No new regional bindings or C credit; all1042 prior regional targets and historical evidence unchanged."
+}

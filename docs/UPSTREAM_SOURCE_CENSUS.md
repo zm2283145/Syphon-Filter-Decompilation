@@ -16,9 +16,9 @@ At the pinned commit the upstream supplies164 C files,2,217 parsed C definitions
 Image names remain significant. `SCUS_942.40`, `SCUS_942.40.DEP` and overlays are separate marker contexts. A bare `sub_XXXXXXXX` identifier supplies only an address hint, not an image or original-function proof. Source preprocessor alternatives, unused files and native SDK/BIOS/runtime replacements remain source definitions; the project XML list does not establish final linkage, reachability or game behavior. In the pinned project, game_batch38.c and game_link_stubs.c are unlisted; most same-image duplicates are batch35 versus batch38.
 
 The report excludes source entries inside configured matching spans, including
-interior addresses. The current 211-slot snapshot leaves 1,274 non-abort source
-work items: 1,159 marked main addresses and 115 identifier hints. Of these,
-411 have naming-manifest associations and 863 remain unnamed. Another 109
+interior addresses. The current 212-slot snapshot leaves 1,273 non-abort source
+work items: 1,158 marked main addresses and 115 identifier hints. Of these,
+410 have naming-manifest associations and 863 remain unnamed. Another 109
 explicit abort-only addresses are separate. The 19 DEP-context addresses also
 remain separate; 17 lie outside configured spans. These work items are not a
 proven game function census. The earlier 153-slot snapshot had 1,330 remaining
@@ -40,6 +40,13 @@ The getter materializes only the per-image SDK address. The CD caller ignores
 both SDK results; replacing its fatal port adapter with the existing nonfatal
 boundary preserves the original failure behavior. SDK contexts/data/algorithms
 gain no C credit and no peer source is imported.
+The complete retained tangent100B caller resolves one more marked main item,
+bringing exact reuse to57 implementations /3,460B. A recorded positive-cosine
+native nonmatch precedes the exact ordinary zero-first rewrite. Its existing
+SDK and named engine-divider owners stay unchanged and uncredited; neither
+their mapped contexts nor address-only table references imply recovered C,
+original ABI, units, data payload or allocation. This caller is outside the
+bounded CPU-leaf audit, whose historical categories remain unchanged.
 
 Existing upstream bodies are the matching priority. Batch25's bounded 256-byte
 CPU-leaf audit selected 194 candidates before its five promotions: 40 compiled

@@ -471,6 +471,10 @@ uint32_t sf_ui_list_add(uint32_t list, SfUiDirectionSprite *sprite);
 SF_API void iSetupDirectionSprites(int32_t mode);
 
 SF_API int32_t EGSMath_ValueModulus(int32_t value, int32_t period, int32_t *output);
+SF_API int32_t EGSMath_ValueTan(int32_t value,int32_t *output);
+int32_t sf_rsin(int32_t value);
+int32_t sub_800EA474(int32_t value);
+int32_t sf_EGSMathFIXDiv(int32_t dividend,uint32_t divisor_word);
 #ifdef SF_PS1_MATCHING
 int abs(int value);
 #endif
