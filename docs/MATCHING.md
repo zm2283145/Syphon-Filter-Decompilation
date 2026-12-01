@@ -1227,3 +1227,11 @@ The remaining upstream worklist contains 1,305 non-abort items; the bounded audi
 still leaves 29 raw-equal candidates, 133 compiled nonmatches and 20 context blockers.
 See the separate [batch evidence](../config/reconstruction_batch26.json) and
 [reuse lineage](../config/upstream_named_reuse.json).
+
+The post-batch26 CI check exposed missing test-routing metadata on the twelve
+new reuse entries. They now explicitly select the existing address-ABI harness
+and record their arities. Otherwise the generic guard test calls the legitimate
+zero-argument SPU getter without its RAM fixture, while generic leaf comparisons
+select an incompatible argument setup. A ROM-free cross-manifest regression
+check enforces this routing before any original-code inputs are needed.
+This integration correction changes no C body, target bytes or matching totals.

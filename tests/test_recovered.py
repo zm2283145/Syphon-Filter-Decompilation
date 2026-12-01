@@ -182,11 +182,15 @@ def test_against_mips(native, sandbox, build_name, function, implementation):
 
 
 def test_dispatcher_rejects_short_arguments(native):
+    reused = {row['name']: row for row in json.loads((ROOT / 'config/upstream_named_reuse.json').read_text())['functions']}
     dispatcher = native.sf_recovered_callbacks
     dispatcher.argtypes = [ctypes.c_uint32, ctypes.c_uint32, ctypes.POINTER(ctypes.c_uint32), ctypes.POINTER(ctypes.c_uint32)]
     dispatcher.restype = ctypes.c_int32
     result = ctypes.c_uint32(0xdeadbeef)
     for function in MANIFEST['functions']:
+        if function['name'] in reused:
+            assert function.get('test_kind') == 'upstream_named_reuse', function['name']
+            assert function.get('argument_count') == reused[function['name']]['argument_count'], function['name']
         if function.get('argument_count') == 0:
             continue  # Getters legitimately accept argc=0 and a null args pointer.
         assert dispatcher(int(function['retail'], 16), 0, None, ctypes.byref(result)) < 0
