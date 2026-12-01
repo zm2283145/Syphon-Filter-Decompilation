@@ -909,7 +909,7 @@ uint32 sf__spu_getInTransfer(void)
     FUNCTION_MARKER(0x800FB08Cu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
 
-    return (*SF_DRAFT_PTR(uint32, SF_ADDR__spu_inTransfer)) != 1;
+    return (*SF_DRAFT_PTR(uint32, SF_UPSTREAM_SPU_IN_TRANSFER_ADDR)) != 1;
 }
 
 void sub_800D1910(sint32 A0, sint32 A1, sint32 A2)

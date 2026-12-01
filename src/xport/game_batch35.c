@@ -940,11 +940,11 @@ void sf_StSetMask(sint32 a1, sint32 a2, sint32 a3)
     StSetMask((uint32)a1, (uint32)a2, (uint32)a3);
 }
 
-void sub_800CD710(sint32 a1, sint32 a2, sint8 a3)
+void sf_EGSDisplayFlashlightFrame(sint32 a1, sint32 a2, uint32 a3)
 {
     FUNCTION_MARKER(0x800CD710u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    *SF_DRAFT_PTR(_DWORD, (a1 + 4)) = a3 != 0;
+    *SF_DRAFT_PTR(_DWORD, (a1 + 4)) = (uint8)a3 != 0;
     *SF_DRAFT_PTR(_DWORD, (a1 + 8)) = a2;
 }
 

@@ -884,7 +884,7 @@ LABEL_5:
         v17 += 12;
         v15 += 12;
         ++v16;
-        sub_800CD61C(sf_draft_guest_address(v18), v19);
+        sf_EGSDisplayPointSourceFrame(sf_draft_guest_address(v18), v19);
         sf_EGSDisplayPointSourceParams(sf_draft_guest_address(v18), 100, 553648127);
         v18 += 12;
     } while (v16 < 2);

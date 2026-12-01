@@ -253,3 +253,100 @@ sint32 EGSDisplayBuildPoly4G(uint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 
     a1_view[9] = a13;
     return result;
 }
+
+
+sint32 MovementBasicInfoReset(uint32 a1, uint32 a2)
+{
+    FUNCTION_MARKER(0x800482B8u, "SCUS_942.40");
+    _DWORD *a1_view = SF_DRAFT_PTR(_DWORD, a1);
+    _DWORD *a2_view = SF_DRAFT_PTR(_DWORD, a2);
+    int v4;
+    int v5;
+    int v6;
+    int v7;
+    int v8;
+    int v9;
+    int result;
+
+    if (a2_view)
+    {
+        v4 = a2_view[1];
+        v5 = a2_view[2];
+        v6 = a2_view[3];
+        *a1_view = *a2_view;
+        a1_view[1] = v4;
+        a1_view[2] = v5;
+        a1_view[3] = v6;
+        v7 = a2_view[1];
+        v8 = a2_view[2];
+        v9 = a2_view[3];
+        a1_view[16] = *a2_view;
+        a1_view[17] = v7;
+        a1_view[18] = v8;
+        a1_view[19] = v9;
+    }
+    result = 1;
+    a1_view[4] = 0;
+    a1_view[5] = 0;
+    a1_view[6] = 0;
+    a1_view[8] = 0;
+    a1_view[9] = 0;
+    a1_view[10] = 0;
+    a1_view[12] = 0;
+    a1_view[13] = 0;
+    a1_view[14] = 0;
+    a1_view[20] = 0;
+    a1_view[21] = 0;
+    a1_view[22] = 0;
+    a1_view[24] = 0;
+    a1_view[25] = 0;
+    a1_view[26] = 0;
+    a1_view[28] = 0;
+    a1_view[29] = 0;
+    a1_view[30] = 0;
+    return result;
+}
+
+sint32 GameSysIsTime(sint32 a1, uint32 a2)
+{
+    FUNCTION_MARKER(0x80016AE0u, "SCUS_942.40");
+    return (*SF_DRAFT_PTR(uint32, SF_UPSTREAM_EXE_TICK_ADDR)) - a1 >= a2;
+}
+
+sint32 getShift(sint32 a1)
+{
+    FUNCTION_MARKER(0x80055530u, "SCUS_942.40");
+
+    int i;
+
+    for (i = 0; a1 > 0; ++i)
+        a1 >>= 1;
+    return i - 1;
+}
+
+void JoystickDirInputDeactivate(uint32 value, sint8 flag)
+{
+    FUNCTION_MARKER(0x8003550Cu, "SCUS_942.40");
+    SF_UPSTREAM_W32(SF_UPSTREAM_DIR_INPUT_STATE_ADDR, value);
+    *SF_DRAFT_PTR(uint8, SF_UPSTREAM_DIR_INPUT_STATE_ADDR + 4u) = (uint8)flag;
+}
+
+uint32 _spu_getInTransfer(void)
+{
+    FUNCTION_MARKER(0x800FB08Cu, "SCUS_942.40");
+
+    return (*SF_DRAFT_PTR(uint32, SF_UPSTREAM_SPU_IN_TRANSFER_ADDR)) != 1;
+}
+
+void EGSDisplayPointSourceFrame(sint32 a1, sint32 a2)
+{
+    FUNCTION_MARKER(0x800CD61Cu, "SCUS_942.40");
+    *SF_DRAFT_PTR(_DWORD, (a1 + 4)) = a2;
+}
+
+void EGSDisplayFlashlightFrame(sint32 a1, sint32 a2, uint32 a3)
+{
+    FUNCTION_MARKER(0x800CD710u, "SCUS_942.40");
+    *SF_DRAFT_PTR(_DWORD, (a1 + 4)) = (uint8)a3 != 0;
+    *SF_DRAFT_PTR(_DWORD, (a1 + 8)) = a2;
+}

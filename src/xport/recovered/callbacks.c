@@ -670,6 +670,33 @@ case 0x800D9DE4u:
         return 1;
     }
 
+    case 0x800482b8u:
+        if(argc<2u||args==0)return -2;
+        if(result)*result=(uint32)sf_MovementBasicInfoReset(args[0],args[1]);else(void)sf_MovementBasicInfoReset(args[0],args[1]);
+        return 1;
+    case 0x80016ae0u:
+        if(argc<2u||args==0)return -2;
+        if(result)*result=(uint32)sf_GameSysIsTime((sint32)args[0],args[1]);else(void)sf_GameSysIsTime((sint32)args[0],args[1]);
+        return 1;
+    case 0x80055530u:
+        if(argc<1u||args==0)return -1;
+        if(result)*result=(uint32)sf_getShift((sint32)args[0]);else(void)sf_getShift((sint32)args[0]);
+        return 1;
+    case 0x8003550cu:
+        if(argc<2u||args==0)return -2;
+        sf_JoystickDirInputDeactivate(args[0],(sint8)args[1]);if(result)*result=0;
+        return 1;
+    case 0x800fb08cu:
+        if(result)*result=sf__spu_getInTransfer();else(void)sf__spu_getInTransfer();
+        return 1;
+    case 0x800cd61cu:
+        if(argc<2u||args==0)return -2;
+        sf_EGSDisplayPointSourceFrame((sint32)args[0],(sint32)args[1]);if(result)*result=0;
+        return 1;
+    case 0x800cd710u:
+        if(argc<3u||args==0)return -3;
+        sf_EGSDisplayFlashlightFrame((sint32)args[0],(sint32)args[1],args[2]);if(result)*result=0;
+        return 1;
     case 0x800c7a8cu:
         if(argc<1u||args==0)return -1;
         if(result)*result=(uint32)sf_EGSDisplayDeleteMovie((sint32)args[0]);else(void)sf_EGSDisplayDeleteMovie((sint32)args[0]);

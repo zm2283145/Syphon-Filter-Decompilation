@@ -1171,3 +1171,59 @@ five promotions, 35 raw-equal entries still need independent review. This does
 not exhaust the 1,312 remaining source work items, including larger, calling and
 GTE-dependent bodies. [Batch evidence](../config/reconstruction_batch25.json)
 keeps these blockers separate from matched bytes.
+
+## Batch26: movement reset and six existing upstream helpers
+
+Seven existing upstream bodies add **288 exact bytes**, for
+**178 routines / 18,268 bytes (1.8724%)** in the supplied US main core:
+
+| Routine | Retail address | Prototype address | Exact bytes |
+| --- | --- | --- | ---: |
+| MovementBasicInfoReset | 0x800482B8 | 0x80048DF4 | 156 |
+| GameSysIsTime | 0x80016AE0 | 0x800165D8 | 28 |
+| getShift | 0x80055530 | 0x80056F94 | 28 |
+| JoystickDirInputDeactivate | 0x8003550C | 0x800360D8 | 24 |
+| _spu_getInTransfer | 0x800FB08C | 0x800F4C7C | 24 |
+| EGSDisplayPointSourceFrame | 0x800CD61C | 0x800C7D8C | 8 |
+| EGSDisplayFlashlightFrame | 0x800CD710 | 0x800C7E80 | 20 |
+
+All have complete mapped prototype intervals and unique complete raw entry hits
+within their own executables. The three global-using bodies retain distinct
+retail/prototype RAM bindings, so their two builds need not have identical
+instruction hashes. No name or address is transferred from a different game.
+Two address-named light setters and their callers gain original MAP names; the
+unlisted duplicate flashlight setter is consolidated into its production owner.
+Original source folders, local names and complete C declarations remain unknown.
+
+Movement reset conditionally copies four words twice, rereading the source
+between copies, then clears six three-word ranges. Null source preserves both
+position blocks, and partial overlap must retain the observed reread order.
+The timing predicate uses modulo-32-bit elapsed subtraction and an unsigned
+threshold. `getShift` returns minus one for nonpositive signed input. The joystick
+setter changes one word and one byte without touching adjacent padding; the SPU
+predicate returns whether its RAM word differs from one, without hardware access.
+
+The point frame setter writes word offset 4. Flashlight frame stores the low-byte
+nonzero test at offset 4, then the second argument at offset 8. Its C interface
+accepts the full third register and explicitly truncates to `uint8` before that
+test: both executables have the actual mask, which the upstream inferred narrow
+parameter otherwise lets the compiler omit. Existing narrow caller behavior is
+preserved; this is not a claim about the original C argument declaration.
+Void v0 remains unclaimed; dispatch zero is authored policy.
+
+All 28 retail compiler-profile trials and seven independently linked prototype
+trials are exact. The affected original/native/guest/dispatch and source-layout
+checks pass 528 tests on each host, including null/overlapping reset sources,
+timer rollover, signed extrema, low-byte register boundaries, unchanged padding
+and retained high-address pointer windows. These seven routines add 68,544
+original-code comparisons, counted once across hosts, for 2,456,202 cumulative.
+The six Japanese/PAL registries gain no inferred matching credit.
+
+The 975,656-byte denominator is unchanged. The 1,971 provisional spans include 178
+matches, 1,793 unmatched spans and 13 explicitly unidentified boundaries. In
+particular, code after `_spu_getInTransfer` at 0x800FB0A4 remains unclaimed rather
+than extending its 24-byte function to the next existing source entry.
+The remaining upstream worklist contains 1,305 non-abort items; the bounded audit
+still leaves 29 raw-equal candidates, 133 compiled nonmatches and 20 context blockers.
+See the separate [batch evidence](../config/reconstruction_batch26.json) and
+[reuse lineage](../config/upstream_named_reuse.json).

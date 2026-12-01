@@ -1009,7 +1009,7 @@ void sf_subway_80147144(uint32 event_address)
         w_u8(0x80149B01u, flags | 1u);
         sub_8006BC98(0, 24u, 0, 0u);
         w_u32(0x80149AD8u, transform);
-        sub_800CD710((sint32)0x80149A54u, (sint32)transform, 0);
+        sf_EGSDisplayFlashlightFrame((sint32)0x80149A54u, (sint32)transform, 0);
         args[0] = 0x80149A54u;
         sf_draft_call(0x800CD734u, 1u, args);
     }

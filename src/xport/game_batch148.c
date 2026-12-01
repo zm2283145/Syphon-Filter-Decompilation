@@ -1586,8 +1586,8 @@ void sub_800D85A8(uint32 index)
 void sf_JoystickDirInputDeactivate(uint32 value, sint8 flag)
 {
     FUNCTION_MARKER(0x8003550Cu, "SCUS_942.40");
-    w_u32(0x8010BCA8u, value);
-    w_u8(0x8010BCACu, (uint8)flag);
+    SF_UPSTREAM_W32(SF_UPSTREAM_DIR_INPUT_STATE_ADDR, value);
+    *SF_DRAFT_PTR(uint8, SF_UPSTREAM_DIR_INPUT_STATE_ADDR + 4u) = (uint8)flag;
 }
 
 uint32 sub_8008A3BC(sint32 owner, uint32 state)

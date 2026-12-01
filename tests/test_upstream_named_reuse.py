@@ -28,7 +28,7 @@ def original(version,name):
     if not path.is_file():pytest.skip('Original executable not supplied locally')
     im=exe_info(path);manifest=json.loads((ROOT/'config/recovered_functions.json').read_text());assert im['sha256']==manifest['prototype_exe_sha256'if proto else'retail_exe_sha256'];entry=int(row['prototype'if proto else'retail'],0);code=im['data'][entry-im['load']:entry-im['load']+row['size']]
     assert __import__('hashlib').sha256(code).hexdigest()==row['prototype_target_sha256'if proto else'target_sha256']
-    addresses=(0x80110304,0x801057fc,0x80121b80)if proto else(0x801169d4,0x8010bc98,0x80121930)
+    addresses=(0x80110304,0x801057fc,0x80121b80,0x801103b0,0x80105804,0x8010eac4)if proto else(0x801169d4,0x8010bc98,0x80121930,0x80116a88,0x8010bca8,0x8011512c)
     return code,entry,im['gp'],addresses
 def invoke(lib,name,path,args):
     row=META[name];result=ctypes.c_int32 if row['returns_value']else None
@@ -44,8 +44,19 @@ def setup(name,case,heap,base,rng,addresses):
     row=META[name];args=[rng.getrandbits(32)for _ in range(row['argument_count'])];obj=base+0x100
     def write(a,v):struct.pack_into('<I',heap,a-base,v&MASK)
     globals={addresses[0]:bytearray(rng.randbytes(4)),addresses[1]:bytearray(rng.randbytes(4)),addresses[2]:bytearray(rng.randbytes(32))}
+    globals.update({addresses[3]:bytearray(rng.randbytes(4)),addresses[4]:bytearray(rng.randbytes(8)),addresses[5]:bytearray(rng.randbytes(4))})
     if args:args[0]=obj
-    if name=='EGSDisplayDeleteMovie':struct.pack_into('<H',heap,obj-base+6,[0,1,2,3,0xfffd,0xffff][case%6])
+    if name=='MovementBasicInfoReset':
+        args[1]=0 if case%12==0 else obj+[-64,-16,-4,0,4,8,12,16,60,64,68][case%12-1]
+    elif name=='GameSysIsTime':
+        tick=[0,1,0x7fffffff,0x80000000,MASK,rng.getrandbits(32)][case%6];args[0]=[0,tick,(tick-1)&MASK,(tick+1)&MASK,0x80000000,MASK][case//6%6];elapsed=(tick-args[0])&MASK;args[1]=[0,1,elapsed,(elapsed-1)&MASK,(elapsed+1)&MASK,MASK][case//36%6];globals[addresses[3]][:]=struct.pack('<I',tick)
+    elif name=='getShift':
+        bit=case//6%31;args[0]=rng.getrandbits(32)if case%7==6 else[0,MASK,0x80000000,(1<<bit)-1,1<<bit,(1<<bit)+1][case%6]
+    elif name=='JoystickDirInputDeactivate':
+        args=[rng.getrandbits(32),[0,1,0x7f,0x80,0xff,0x100,0x80000000,MASK][case%8]]
+    elif name=='_spu_getInTransfer':globals[addresses[5]][:]=struct.pack('<I',[0,1,2,0x7fffffff,0x80000000,MASK,rng.getrandbits(32)][case%7])
+    elif name=='EGSDisplayFlashlightFrame':args[2]=[0,1,0x7f,0x80,0xff,0x100,0x80000000,0xffffff00,MASK][case%9]
+    elif name=='EGSDisplayDeleteMovie':struct.pack_into('<H',heap,obj-base+6,[0,1,2,3,0xfffd,0xffff][case%6])
     elif name=='EGSDisplayPointSourceParams':args[1]=[0,1,0x7fff,0x8000,0xffff,0x10000,0x80000000,MASK][case%8]
     elif name=='EGSDisplayFlashlightParams':args[1:]=[0,0x80000000,MASK]if case%2 else args[1:]
     elif name=='EndFlash':write(obj+28,obj+[8,12,28,0x400][case%4])
@@ -90,13 +101,22 @@ def test_dispatch_guards(request,psx_globals,name,prototype):
     if row['argument_count']:
         for count,pointer in[(row['argument_count']-1,args),(row['argument_count'],None)]:assert fn(int(row['retail'],0),count,pointer,ctypes.byref(result))==-row['argument_count'] and result.value==0xdeadbeef
     assert fn(0xdeadbeef,row['argument_count'],args,ctypes.byref(result))==0 and result.value==0xdeadbeef
-    if not row['argument_count']:
+    if name=='SaveObjectivesNTimersClear':
         address=0x80121b80 if prototype else 0x80121930
         for result_pointer in[None,ctypes.byref(result)]:
             ctypes.memset(address,0xa5,32);result.value=0xdeadbeef
             assert fn(int(row['retail'],0),0,None,result_pointer)==1
             assert ctypes.string_at(address,32)==struct.pack('<8I',0,0,0,0,0,0,0x7fffffff,0)
             if result_pointer is not None:assert result.value==0
+    elif name=='_spu_getInTransfer':
+        address=0x8010eac4 if prototype else 0x8011512c
+        for value in[0,1,2,MASK]:
+            ctypes.memmove(address,struct.pack('<I',value),4)
+            for result_pointer in[None,ctypes.byref(result)]:
+                result.value=0xdeadbeef
+                assert fn(int(row['retail'],0),0,None,result_pointer)==1
+                assert ctypes.string_at(address,4)==struct.pack('<I',value)
+                if result_pointer is not None:assert result.value==(value!=1)
 
 
 # Public dispatcher guard semantics are covered in the ordinary parameterized

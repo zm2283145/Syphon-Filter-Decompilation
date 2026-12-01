@@ -1,0 +1,470 @@
+{
+  "status": "Seven existing upstream bodies verified by independent retail/prototype linked compiler trials and original/native/guest/dispatch RAM checks; genuine version reports and source-only policy are separate publication gates.",
+  "implementation_origin": "Seven pre-existing pinned-upstream algorithms; one explicit observed register-mask adaptation, not seven novel discoveries.",
+  "functions": [
+    {
+      "name": "MovementBasicInfoReset",
+      "upstream_name": "sub_800482B8",
+      "upstream_file": "src/game_batch31.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "ef66005e4171685bf5744b8af71338dc9c0cc41eab887d17336d105395dd95c4",
+      "native_definition_sha256": "2034db5e9b63da7e686fa15ec662ac650f090a2404eca93ab60eff822332e5bf",
+      "guest_definition_sha256": "e43f8d3c7aeca44fa5f3da564b46fbb026650dd45a02e73bfc733a32a456f78f",
+      "retail": "0x800482b8",
+      "prototype": "0x80048df4",
+      "size": 156,
+      "argument_count": 2,
+      "returns_value": true,
+      "declared_native_signature": "sint32 MovementBasicInfoReset(uint32 a1, uint32 a2)",
+      "declared_guest_signature": "sint32 sf_MovementBasicInfoReset(uint32 a1, uint32 a2)",
+      "body_transformations": [
+        {
+          "kind": "historical_TODO_comment_removed_native_only"
+        }
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "fe9469edf2d1b8bbdcd572363ba1d15f7aed5bd121e9106f1972928707ebf36e",
+      "prototype_target_sha256": "fe9469edf2d1b8bbdcd572363ba1d15f7aed5bd121e9106f1972928707ebf36e",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "GameSysIsTime",
+      "upstream_name": "sub_80016AE0",
+      "upstream_file": "src/game_batch63.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "97a9545357943f789de1f62b4a838dcb672fff7bc0087edd4a98d5308adfab50",
+      "native_definition_sha256": "73e7008e1bc290a002d35a50cb012bce7890869586930f090e046269cabb0dfb",
+      "guest_definition_sha256": "d4774a335e814702fb69401d6deeb1c50dc7238b664b50c032da1b5283b947b4",
+      "retail": "0x80016ae0",
+      "prototype": "0x800165d8",
+      "size": 28,
+      "argument_count": 2,
+      "returns_value": true,
+      "declared_native_signature": "sint32 GameSysIsTime(sint32 a1, uint32 a2)",
+      "declared_guest_signature": "sint32 sf_GameSysIsTime(sint32 a1, uint32 a2)",
+      "body_transformations": [
+        {
+          "kind": "proved_version_RAM_address_alias",
+          "original": "0x80116A88u",
+          "replacement": "SF_UPSTREAM_EXE_TICK_ADDR",
+          "retail": "0x80116a88",
+          "prototype": "0x801103b0"
+        }
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "481a5a9cdbc872979945a2ae3f7143cafb6922ec2bf78f0cf38299fdec18ec2f",
+      "prototype_target_sha256": "c6f68b2efb2f965adc0beeb6cb54bfb516cabeeacee2d172b163096431091f58",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "getShift",
+      "upstream_name": "sub_80055530",
+      "upstream_file": "src/game_batch34.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "5ad34595d9a0ae4685df3a5c7546891d6679957b74fb3152a8475e8101fc5493",
+      "native_definition_sha256": "76dd2e232f66213b7da49531540b4e6fd3f24d75dee6d16210cd67a7bdc52b5a",
+      "guest_definition_sha256": "8293147875c81970cad8186c25b7fc8a15851848323c1dea848a4a35b95e1b1f",
+      "retail": "0x80055530",
+      "prototype": "0x80056f94",
+      "size": 28,
+      "argument_count": 1,
+      "returns_value": true,
+      "declared_native_signature": "sint32 getShift(sint32 a1)",
+      "declared_guest_signature": "sint32 sf_getShift(sint32 a1)",
+      "body_transformations": [
+        {
+          "kind": "historical_TODO_comment_removed_native_only"
+        }
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "a78e0b598409ee3c8c860f3690afd22d42d89101faee721bb97d674acc70b317",
+      "prototype_target_sha256": "a78e0b598409ee3c8c860f3690afd22d42d89101faee721bb97d674acc70b317",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "JoystickDirInputDeactivate",
+      "upstream_name": "sub_8003550C",
+      "upstream_file": "src/game_batch148.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "05495ec619086b9ae416d51a2f1b9f6c19a7f0cd3172fab4dbf947043020c70c",
+      "native_definition_sha256": "da7aebc1f1009a46852834063c4c06b9795dafc6342298a2d69920ee0f7f5e59",
+      "guest_definition_sha256": "6c983ce6dfb213ceccfcf42dfa4fb7cb643cce3d8c072e2811ae2570dda3fbe9",
+      "retail": "0x8003550c",
+      "prototype": "0x800360d8",
+      "size": 24,
+      "argument_count": 2,
+      "returns_value": false,
+      "declared_native_signature": "void JoystickDirInputDeactivate(uint32 value, sint8 flag)",
+      "declared_guest_signature": "void sf_JoystickDirInputDeactivate(uint32 value, sint8 flag)",
+      "body_transformations": [
+        {
+          "kind": "scoped_ordinary_RAM_views_and_proved_version_addresses",
+          "original_word": "0x8010bca8",
+          "original_byte": "0x8010bcac",
+          "prototype_word": "0x80105804",
+          "prototype_byte": "0x80105808",
+          "replacement": "SF_UPSTREAM_DIR_INPUT_STATE_ADDR and +4; same ordered word/byte writes",
+          "original_global_names": "unknown"
+        }
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "f95a40fdde09d1358e0dea2b1811ce649d16ff383281573b067e9fac3335b11c",
+      "prototype_target_sha256": "b82b6d185a127913b5419697ce2a7256dcdbb4bc3fc3c9ef98997f3adc4daedc",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "_spu_getInTransfer",
+      "upstream_name": "sub_800FB08C",
+      "upstream_file": "src/game_batch34.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "4e392bee2c2d8cafade10cf5b16a2473c00ea675f91203f3da7b8a9431bf434b",
+      "native_definition_sha256": "6fb3b53c7b6adc8913a26dfdb6b60dd3e8ad4cfda86df60b8a0cf87a2d8a897f",
+      "guest_definition_sha256": "b83673c9ccc52a54a544146d0b4803f28852ca552ac13f2fcdc643e29db68726",
+      "retail": "0x800fb08c",
+      "prototype": "0x800f4c7c",
+      "size": 24,
+      "argument_count": 0,
+      "returns_value": true,
+      "declared_native_signature": "uint32 _spu_getInTransfer(void)",
+      "declared_guest_signature": "uint32 sf__spu_getInTransfer(void)",
+      "body_transformations": [
+        {
+          "kind": "historical_TODO_comment_removed_native_only"
+        },
+        {
+          "kind": "proved_version_RAM_address_alias",
+          "original": "0x8011512Cu",
+          "replacement": "SF_UPSTREAM_SPU_IN_TRANSFER_ADDR",
+          "retail": "0x8011512c",
+          "prototype": "0x8010eac4"
+        }
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "8194f6711b91d49191f3ecdb4fb7efc9a322b99d475fdda769bb735b222a5058",
+      "prototype_target_sha256": "f547337fac7a98f18a1f66df54fd5458da3cb9d167864bd10632e6bb8ed8cfba",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "EGSDisplayPointSourceFrame",
+      "upstream_name": "sub_800CD61C",
+      "upstream_file": "src/game_batch63.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "97f27ab1b00e658a45cc3944262b28aac4a3f015f82e0c88704d8e2f92258359",
+      "native_definition_sha256": "2d8b56745e281e5545969ecdea9493f2599b96af92e3bf2b01195ba19872c55f",
+      "guest_definition_sha256": "a4e77a8ae56d4d353104471913f2198fccf730ca7dfa431d13bab49d833dd0f3",
+      "retail": "0x800cd61c",
+      "prototype": "0x800c7d8c",
+      "size": 8,
+      "argument_count": 2,
+      "returns_value": false,
+      "declared_native_signature": "void EGSDisplayPointSourceFrame(sint32 a1, sint32 a2)",
+      "declared_guest_signature": "void sf_EGSDisplayPointSourceFrame(sint32 a1, sint32 a2)",
+      "body_transformations": [],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "997c251e609b12c456504efab684cb701d5fbfdd5503181190a12e87a7018129",
+      "prototype_target_sha256": "997c251e609b12c456504efab684cb701d5fbfdd5503181190a12e87a7018129",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "EGSDisplayFlashlightFrame",
+      "upstream_name": "sub_800CD710",
+      "upstream_file": "src/game_batch35.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "4a473e2a0583c32b117f3a4f55a70a565e79c46a5a931006935626b4702f6a24",
+      "native_definition_sha256": "6a38efc654415c8e220806b15f9af133a61c8d002e967a17c661d1fc51dd2d19",
+      "guest_definition_sha256": "2ce24f75ecee948061c052a5abad867cb78563e809915d678b0f359d6a7be843",
+      "retail": "0x800cd710",
+      "prototype": "0x800c7e80",
+      "size": 20,
+      "argument_count": 3,
+      "returns_value": false,
+      "declared_native_signature": "void EGSDisplayFlashlightFrame(sint32 a1, sint32 a2, uint32 a3)",
+      "declared_guest_signature": "void sf_EGSDisplayFlashlightFrame(sint32 a1, sint32 a2, uint32 a3)",
+      "body_transformations": [
+        {
+          "kind": "historical_TODO_comment_removed_native_only"
+        },
+        {
+          "kind": "explicit_full_register_low_byte_boolean_ABI",
+          "original": "sint8 a3; a3 != 0",
+          "replacement": "uint32 a3; (uint8)a3 != 0",
+          "evidence": "Both executables mask a2 with255 before unsigned nonzero test; prevents an inferred narrow-argument ABI from eliding the observed mask.",
+          "original_C_declaration": "unknown",
+          "existing_valid_sint8_call_behavior_preserved": true
+        }
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "38e6a53723384b90e5e923e5ab6fa3b3af2ad790ac1e33b2f8868ddc485be0ff",
+      "prototype_target_sha256": "38e6a53723384b90e5e923e5ab6fa3b3af2ad790ac1e33b2f8868ddc485be0ff",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    }
+  ],
+  "new_exact_functions": 7,
+  "new_exact_bytes": 288,
+  "configured_exact_functions": 178,
+  "configured_exact_bytes": 18268,
+  "source_ownership": "Unknown; prototype MAP identifies names, not original source folders, declarations or locals.",
+  "definition_consolidations": [
+    {
+      "name": "sf_EGSDisplayFlashlightFrame",
+      "before": 2,
+      "after": 1,
+      "retained_owner": "src/xport/game_batch35.c",
+      "removed_owner": "src/xport/game_batch38.c",
+      "reason": "Unlisted duplicate of retained algorithm; batch35 is the production project owner."
+    }
+  ],
+  "entry_evidence": {
+    "MovementBasicInfoReset": {
+      "retail": {
+        "raw_hits": [
+          "0x800482b8"
+        ],
+        "direct_jal_reference_sites": [
+          "0x800484cc",
+          "0x8004850c",
+          "0x80048794",
+          "0x80048820",
+          "0x80049824",
+          "0x80049c3c",
+          "0x8006e3cc",
+          "0x8006e3d8",
+          "0x8006eea0",
+          "0x8006eeb0"
+        ],
+        "closed_leaf_extent": 156,
+        "complete_return_delay_slot": true
+      },
+      "prototype": {
+        "raw_hits": [
+          "0x80048df4"
+        ],
+        "direct_jal_reference_sites": [
+          "0x80049008",
+          "0x80049048",
+          "0x800492d0",
+          "0x8004935c",
+          "0x8004a370",
+          "0x8004a788",
+          "0x8006e734",
+          "0x8006e740",
+          "0x8006ebf0",
+          "0x8006ec00"
+        ],
+        "closed_leaf_extent": 156,
+        "complete_return_delay_slot": true
+      },
+      "prototype_next_mapped_entry": "0x80048e90",
+      "preexisting_upstream_audit_status": "raw_exact_candidate"
+    },
+    "GameSysIsTime": {
+      "retail": {
+        "raw_hits": [
+          "0x80016ae0"
+        ],
+        "direct_jal_reference_sites": [
+          "0x80026148",
+          "0x80063228"
+        ],
+        "closed_leaf_extent": 28,
+        "complete_return_delay_slot": true
+      },
+      "prototype": {
+        "raw_hits": [
+          "0x800165d8"
+        ],
+        "direct_jal_reference_sites": [
+          "0x80027b54",
+          "0x8006337c"
+        ],
+        "closed_leaf_extent": 28,
+        "complete_return_delay_slot": true
+      },
+      "prototype_next_mapped_entry": "0x800165f4",
+      "preexisting_upstream_audit_status": "raw_exact_candidate"
+    },
+    "getShift": {
+      "retail": {
+        "raw_hits": [
+          "0x80055530"
+        ],
+        "direct_jal_reference_sites": [
+          "0x80055604"
+        ],
+        "closed_leaf_extent": 28,
+        "complete_return_delay_slot": true
+      },
+      "prototype": {
+        "raw_hits": [
+          "0x80056f94"
+        ],
+        "direct_jal_reference_sites": [
+          "0x80057068"
+        ],
+        "closed_leaf_extent": 28,
+        "complete_return_delay_slot": true
+      },
+      "prototype_next_mapped_entry": "0x80056fb0",
+      "preexisting_upstream_audit_status": "raw_exact_candidate"
+    },
+    "JoystickDirInputDeactivate": {
+      "retail": {
+        "raw_hits": [
+          "0x8003550c"
+        ],
+        "direct_jal_reference_sites": [
+          "0x80025838",
+          "0x8002584c",
+          "0x80039654",
+          "0x800396c0",
+          "0x80046afc",
+          "0x8004759c",
+          "0x800476f0",
+          "0x8004787c"
+        ],
+        "closed_leaf_extent": 24,
+        "complete_return_delay_slot": true
+      },
+      "prototype": {
+        "raw_hits": [
+          "0x800360d8"
+        ],
+        "direct_jal_reference_sites": [
+          "0x800272b4",
+          "0x800272c8",
+          "0x80039d28",
+          "0x80039d94",
+          "0x8004824c",
+          "0x8004833c",
+          "0x8004835c",
+          "0x8004846c"
+        ],
+        "closed_leaf_extent": 24,
+        "complete_return_delay_slot": true
+      },
+      "prototype_next_mapped_entry": "0x800360f0",
+      "preexisting_upstream_audit_status": "raw_exact_candidate"
+    },
+    "_spu_getInTransfer": {
+      "retail": {
+        "raw_hits": [
+          "0x800fb08c"
+        ],
+        "direct_jal_reference_sites": [
+          "0x800fe038"
+        ],
+        "closed_leaf_extent": 24,
+        "complete_return_delay_slot": true
+      },
+      "prototype": {
+        "raw_hits": [
+          "0x800f4c7c"
+        ],
+        "direct_jal_reference_sites": [
+          "0x800f7c28"
+        ],
+        "closed_leaf_extent": 24,
+        "complete_return_delay_slot": true
+      },
+      "prototype_next_mapped_entry": "0x800f4c94",
+      "preexisting_upstream_audit_status": "raw_exact_candidate"
+    },
+    "EGSDisplayPointSourceFrame": {
+      "retail": {
+        "raw_hits": [
+          "0x800cd61c"
+        ],
+        "direct_jal_reference_sites": [
+          "0x8004bda4"
+        ],
+        "closed_leaf_extent": 8,
+        "complete_return_delay_slot": true
+      },
+      "prototype": {
+        "raw_hits": [
+          "0x800c7d8c"
+        ],
+        "direct_jal_reference_sites": [
+          "0x80025b7c",
+          "0x8004c698"
+        ],
+        "closed_leaf_extent": 8,
+        "complete_return_delay_slot": true
+      },
+      "prototype_next_mapped_entry": "0x800c7d94",
+      "preexisting_upstream_audit_status": "raw_exact_candidate"
+    },
+    "EGSDisplayFlashlightFrame": {
+      "retail": {
+        "raw_hits": [
+          "0x800cd710"
+        ],
+        "direct_jal_reference_sites": [
+          "0x800ca1f0"
+        ],
+        "closed_leaf_extent": 20,
+        "complete_return_delay_slot": true
+      },
+      "prototype": {
+        "raw_hits": [
+          "0x800c7e80"
+        ],
+        "direct_jal_reference_sites": [
+          "0x80025dd8"
+        ],
+        "closed_leaf_extent": 20,
+        "complete_return_delay_slot": true
+      },
+      "prototype_next_mapped_entry": "0x800c7e94",
+      "preexisting_upstream_audit_status": "nonmatching_compiled"
+    }
+  },
+  "validation": {
+    "focused_windows": {
+      "passed": 528,
+      "seconds": 52.38
+    },
+    "focused_linux": {
+      "passed": 528,
+      "seconds": 141.29
+    },
+    "retail_compiler_profile_probes": 28,
+    "retail_compiler_profile_exact": 28,
+    "prototype_linked_probes": 7,
+    "prototype_linked_exact": 7,
+    "scope": "All25 source-reuse routines through original/native/guest/dispatch low-address and retained high-window paths, plus affected layout, naming and source-census invariants.",
+    "publication_gates": "Regenerate genuine objdiff reports for all eight registered versions, pass fresh ROM-free verification and staged source-only policy before pushing."
+  },
+  "verified_original_comparisons_added": 68544,
+  "cumulative_original_comparisons": 2456202,
+  "comparison_accounting": "7 functions x3 supplied versions x3 implementation paths x(1024 ordinary+64 retained high-window cases), counted once across hosts; compiler trials, guard tests and unchanged prior routines excluded.",
+  "inventory": {
+    "provisional_code_spans": 1971,
+    "matched_spans": 178,
+    "unmatched_spans": 1793,
+    "unidentified_boundaries": 13,
+    "main_core_bytes": 975656
+  },
+  "upstream_priority": {
+    "remaining_non_abort_source_work_items": 1305,
+    "remaining_marked_main_addresses": 1189,
+    "remaining_identifier_hints": 116,
+    "bounded_cpu_candidates_256B": 194,
+    "initial_raw_exact_candidates": 40,
+    "initial_nonmatching_compiled": 134,
+    "initial_needs_context": 20,
+    "remaining_raw_equal_unpromoted": 29,
+    "remaining_nonmatching_compiled": 133,
+    "remaining_needs_context": 20,
+    "remaining_bounded_candidates": 182,
+    "new_automatic_matching_credit": 0,
+    "omitted_scope": "Larger, calling, COP/GTE and complex-control-flow routines remain unexhausted; raw compiler equality is not automatic entry, ABI or behavior certification."
+  }
+}

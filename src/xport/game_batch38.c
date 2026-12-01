@@ -879,13 +879,7 @@ void sf_StSetMask(sint32 a1, sint32 a2, sint32 a3)
     (*SF_DRAFT_PTR(uint32, SF_ADDR_StEndFrame)) = a3;
 }
 
-void sub_800CD710(sint32 a1, sint32 a2, sint8 a3)
-{
-    FUNCTION_MARKER(0x800CD710u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    *SF_DRAFT_PTR(_DWORD, (a1 + 4)) = a3 != 0;
-    *SF_DRAFT_PTR(_DWORD, (a1 + 8)) = a2;
-}
+
 
 BOOL sub_8001C9D8(sint32 a1)
 {

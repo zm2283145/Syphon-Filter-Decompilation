@@ -1,3 +1,4 @@
+#include "sf/upstream_reuse_addresses.h"
 #include "symbol_addresses.h"
 #include "game_draft.h"
 
@@ -37,7 +38,7 @@ sint32 sub_800658F4(uint32 a1)
 sint32 sf_GameSysIsTime(sint32 a1, uint32 a2)
 {
     FUNCTION_MARKER(0x80016AE0u, "SCUS_942.40");
-    return (*SF_DRAFT_PTR(uint32, SF_ADDR_gExeTick)) - a1 >= a2;
+    return (*SF_DRAFT_PTR(uint32, SF_UPSTREAM_EXE_TICK_ADDR)) - a1 >= a2;
 }
 
 // FUNCTION_MARKER 0x8004C5C8u 0x8004c5c8
@@ -228,7 +229,7 @@ sint32 sf_ReadGeomScreen(void)
 
 // FUNCTION_MARKER 0x800CD61Cu 0x800cd61c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-void sub_800CD61C(sint32 a1, sint32 a2)
+void sf_EGSDisplayPointSourceFrame(sint32 a1, sint32 a2)
 {
     FUNCTION_MARKER(0x800CD61Cu, "SCUS_942.40");
     *SF_DRAFT_PTR(_DWORD, (a1 + 4)) = a2;

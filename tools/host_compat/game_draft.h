@@ -386,6 +386,13 @@ SF_TEST_EXPORT sint32 sf_EGSMath_VectorHalf(uint32 input,uint32 output);
 
 
 /* Existing upstream reuse bodies with declared machine-word address ABI. */
+SF_TEST_EXPORT sint32 sf_MovementBasicInfoReset(uint32 a1, uint32 a2);
+SF_TEST_EXPORT sint32 sf_GameSysIsTime(sint32 a1, uint32 a2);
+SF_TEST_EXPORT sint32 sf_getShift(sint32 a1);
+SF_TEST_EXPORT void sf_JoystickDirInputDeactivate(uint32 value, sint8 flag);
+SF_TEST_EXPORT uint32 sf__spu_getInTransfer(void);
+SF_TEST_EXPORT void sf_EGSDisplayPointSourceFrame(sint32 a1, sint32 a2);
+SF_TEST_EXPORT void sf_EGSDisplayFlashlightFrame(sint32 a1, sint32 a2, uint32 a3);
 SF_TEST_EXPORT sint32 sf_EGSDisplayDeleteMovie(sint32 a1);
 SF_TEST_EXPORT sint32 sf_EGSDisplayFogOn(sint32 a1);
 SF_TEST_EXPORT void sf_EGSDisplayPointSourceInit(sint32 a1);

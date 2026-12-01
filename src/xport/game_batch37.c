@@ -471,7 +471,7 @@ uint32 sub_800C973C(uint32 a1, sint32 a2)
                 v72 = *SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3600)) + 44));
             sub_800C9140(r_u32(r_u32(SF_DRAFT_GP + 3600u) + 32u), v72, 4, 2047, (sint32)(0x8013D560u + 20u * (uint32)r_s16(SF_DRAFT_GP + 0x7FAu)), 1);
             sf_EGSDisplayFlashlightInit(0x80135DB8u);
-            sub_800CD710(0x80135DB8u, (SF_DRAFT_PTR(uint32, 0x8012D698u)[0]), 0);
+            sf_EGSDisplayFlashlightFrame(0x80135DB8u, (SF_DRAFT_PTR(uint32, 0x8012D698u)[0]), 0);
             v74 = sf_rand();
             sf_EGSDisplayFlashlightParams(0x80135DB8u, v74 % 30 + 60, 31, 31);
             sf_EGSDisplayFlashlightOn(0x80135DB8u);
