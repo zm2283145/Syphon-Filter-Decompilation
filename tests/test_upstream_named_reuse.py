@@ -32,6 +32,7 @@ def original(version,name):
     addresses+=(0x8010ff28,0x8010fa0c,0x80106ad8,0x8010788c)if proto else(0x801165e8,0x8011609c,0x8010d024,0x8010df08)
     addresses+=(0x8010fd78,)if proto else(0x80116418,)
     addresses+=(0x801056cc,0x80145bf0)if proto else(0x8010bb40,0x8014c0a8)
+    addresses+=(0x801317c8,)if proto else(0x801311b0,)
     return code,entry,im['gp'],addresses
 def invoke(lib,name,path,args):
     row=META[name];result=ctypes.c_int32 if row['returns_value']else None
@@ -52,8 +53,30 @@ def setup(name,case,heap,base,rng,addresses):
     globals.update({addresses[9]:bytearray(rng.randbytes(16)),addresses[10]:bytearray(rng.randbytes(8)),addresses[11]:bytearray(rng.randbytes(4)),addresses[12]:bytearray(rng.randbytes(72))})
     globals[addresses[13]]=bytearray(rng.randbytes(8))
     globals[addresses[14]]=bytearray(rng.randbytes(8))
+    globals[addresses[16]]=bytearray(rng.randbytes(72))
     if args:args[0]=obj
-    if name in['SetGlobalExcite','SysSetMusicExciteLevel']:
+    if name in['FindSoundBlockByID','FindSoundBlockByNum']:
+        scenario,chosen=case%8,case//8%17
+        key_offset=0 if name=='FindSoundBlockByID'else 8
+        wanted=[0,1,0x7fff,0x8000,0x10000,0x80000000,MASK,rng.getrandbits(32)][case//136%8]
+        args[0]=wanted
+        entries=[]
+        for index in range(16):
+            bank=base+0x400+((index*7+case//136)%16)*32
+            present=scenario!=0 and(scenario!=3 or index%3!=0 or index==chosen)
+            match=scenario in[2,3]and index==chosen or scenario==4 and index>=chosen or scenario==5 and index==15
+            key=wanted if match else wanted^0x10000^(index+1)
+            write(bank+key_offset,key)
+            write(bank+8-key_offset,wanted if scenario==6 else wanted^MASK)
+            entries.append(bank if present else 0)
+        if scenario==7 and chosen<16:
+            alias=(chosen+1)%14
+            entries[chosen]=addresses[16]+alias*4
+            args[0]=entries[alias+key_offset//4]
+        sentinel=base+0x900
+        write(sentinel+key_offset,args[0])
+        globals[addresses[16]][:]=struct.pack('<18I',*entries,sentinel,0xa55aa55a)
+    elif name in['SetGlobalExcite','SysSetMusicExciteLevel']:
         args[0]=case if case<256 else(rng.getrandbits(24)<<8)|(case&255)
     elif name=='SysUpdateMusicExciteLevel':
         current=case&255
@@ -158,7 +181,8 @@ def exercise(lib,version,name,path,base,size,physical,cases):
     callees={original(version,callee)[1]:original(version,callee)[0]for callee in callee_names}
     for case in range(cases):
         initial=bytearray(rng.randbytes(size));args,globals=setup(name,case,initial,base,rng,addresses);expected=initial.copy();expected_globals={a:b.copy()for a,b in globals.items()};registers=[];calls=[]
-        returned,_=execute(code,entry,args,expected,base,data_regions=expected_globals,global_pointer=gp,stack_pointer=stack,registers_out=registers,max_steps=512 if name=='EGSDisplayGetPointSector'else 160,code_regions=callees,call_trace=calls)
+        limit=512 if name=='EGSDisplayGetPointSector'else 256 if name in['FindSoundBlockByID','FindSoundBlockByNum']else 160
+        returned,_=execute(code,entry,args,expected,base,data_regions=expected_globals,global_pointer=gp,stack_pointer=stack,registers_out=registers,max_steps=limit,code_regions=callees,call_trace=calls)
         assert [address for address,_ in calls]==list(callees),(version,name,path,case)
         assert registers[16:24]==[0]*8 and registers[28]==gp and registers[29]==stack,(version,name,path,case)
         ctypes.memmove(physical,bytes(initial),size)
@@ -186,7 +210,19 @@ def test_dispatch_guards(request,psx_globals,name,prototype):
     if row['argument_count']:
         for count,pointer in[(row['argument_count']-1,args),(row['argument_count'],None)]:assert fn(int(row['retail'],0),count,pointer,ctypes.byref(result))==-row['argument_count'] and result.value==0xdeadbeef
     assert fn(0xdeadbeef,row['argument_count'],args,ctypes.byref(result))==0 and result.value==0xdeadbeef
-    if name=='SaveObjectivesNTimersClear':
+    if name in['FindSoundBlockByID','FindSoundBlockByNum']:
+        address=0x801317c8 if prototype else 0x801311b0
+        bank=address+0x100
+        record=struct.pack('<3I',0x80000000,0xa55aa55a,MASK)
+        table=struct.pack('<18I',*([0]*15+[bank]),bank,0xa55aa55a)
+        for match in[False,True]:
+            args[0]=(0x80000000 if name=='FindSoundBlockByID'else MASK)if match else 0x12345678
+            for result_pointer in[None,ctypes.byref(result)]:
+                ctypes.memmove(address,table,len(table));ctypes.memmove(bank,record,len(record));result.value=0xdeadbeef
+                assert fn(int(row['retail'],0),1,args,result_pointer)==1
+                assert ctypes.string_at(address,len(table))==table and ctypes.string_at(bank,len(record))==record
+                if result_pointer is not None:assert result.value==(bank if match else 0)
+    elif name=='SaveObjectivesNTimersClear':
         address=0x80121b80 if prototype else 0x80121930
         for result_pointer in[None,ctypes.byref(result)]:
             ctypes.memset(address,0xa5,32);result.value=0xdeadbeef

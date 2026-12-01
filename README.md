@@ -3,7 +3,7 @@
 [![ByteMatch](https://bytematch.dev/zm2283145/SyphonFilter-xport.svg?version=SCUS_942.40_MAIN&label=Main%20core%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/SyphonFilter-xport/SCUS_942.40_MAIN)
 
 The PS1 matching build produces a genuine objdiff report for ByteMatch.
-Current main-core coverage: **18,912 / 975,656 bytes (1.9384%)**, from 191
+Current main-core coverage: **19,056 / 975,656 bytes (1.9531%)**, from 193
 exactly matching C routines. Overlays and data are outside this scope.
 See [matching build](docs/MATCHING.md) and [tracker setup](docs/BYTEMATCH.md).
 Eight retail build entries share this code under the same ByteMatch project.
@@ -11,8 +11,8 @@ Each has independent fingerprints, regional linker bindings and a CI report.
 
 | Supplied build | Tracker version | Exact C routines | Main-core exact bytes |
 | --- | --- | ---: | ---: |
-| US supplied base | `SCUS_942.40_MAIN` | 191 | 18,912 / 975,656 (1.9384%) |
-| US v1.1 (identical executable) | `SCUS_942.40_REV1_MAIN` | 191 | 18,912 / 975,656 (1.9384%) |
+| US supplied base | `SCUS_942.40_MAIN` | 193 | 19,056 / 975,656 (1.9531%) |
+| US v1.1 (identical executable) | `SCUS_942.40_REV1_MAIN` | 193 | 19,056 / 975,656 (1.9531%) |
 | Japan | `SLPS_022.16_MAIN` | 143 | 15,248 / 975,968 (1.5623%) |
 | PAL English | `SCES_019.10_MAIN` | 143 | 15,248 / 977,116 (1.5605%) |
 | PAL French | `SCES_019.11_MAIN` | 143 | 15,248 / 975,400 (1.5633%) |
@@ -54,27 +54,27 @@ not every regional release or disc bearing the same version label.
   existing functions now occupy files identified by bounded original assertions.
 - All 35 confirmed original relative source paths represented; unassigned paths
   are explicitly labeled, uncompiled placeholders.
-- 191 camera, joystick, animation, frame, interface, texture, text,
+- 193 camera, joystick, animation, frame, interface, texture, text,
   pickup, target, physics, file, archive, list, memory, music, math, display, save and SDK
   routines reconstructed or reused and compared with original MIPS code,
-  including adapters and dispatch. 190 have prototype counterparts; one transform wrapper
+  including adapters and dispatch. 192 have prototype counterparts; one transform wrapper
   is verified only in the supplied retail builds.
-- All 191 compile and link to the exact supplied retail bytes at their
+- All 193 compile and link to the exact supplied retail bytes at their
   original addresses using the pinned PS1 toolchain.
-- The report lists 1,972 provisional main-core code spans: 191 matched
-  and 1,781 unmatched. Fourteen spans begin at explicitly unidentified boundaries
+- The report lists 1,972 provisional main-core code spans: 193 matched
+  and 1,779 unmatched. Fourteen spans begin at explicitly unidentified boundaries
   after reconstructed functions. This is not the final game function count.
 - Report units are build groups, not a count of original source files or tasks.
-  The current 274 groups include unknown ranges containing many function spans.
+  The current 277 groups include unknown ranges containing many function spans.
 
-The upstream-first audit has verified 38 existing implementations, adding 1,756
+The upstream-first audit has verified 40 existing implementations, adding 1,900
 exact bytes. The [source census](docs/UPSTREAM_SOURCE_CENSUS.md) separately
 records source presence, duplicates, placeholders and remaining work. Its counts
 do not certify additional matching code.
 Existing upstream bodies remain the priority over new-function discovery.
-The current backlog contains 1,292 non-abort source work items; the bounded
+The current backlog contains 1,290 non-abort source work items; the bounded
 256-byte CPU-leaf audit leaves 25 raw-equal candidates requiring further review,
-127 compiled nonmatches and 19 context blockers. Larger/calling/GTE routines are
+125 compiled nonmatches and 19 context blockers. Larger/calling/GTE routines are
 not certified or exhausted by that bounded audit.
 
 Three additional portable numeric candidates have scoped scalar behavior tests.
@@ -84,7 +84,9 @@ Both remain nonmatching and contribute no exact bytes. The video wrappers use
 real recovered state; the CD callback word retains its canonical RAM owner.
 Known original data names include generatorInfo, npcNumGenerators,
 gNextTickAllowMsgLongText, gPointSourceCount, gPointSourceArray, gStaticChunkEnd
-and gEndOfMemory. Authored
+and gEndOfMemory. The existing `gVabBlock` address name is independently
+confirmed by both complete sound-bank lookups and both prototype MAP listings.
+Authored
 binding labels identify bounded views, without claiming complete declarations.
 The text timer and point count now use their confirmed original names in C;
 new object/model table views also retain their original MAP names.

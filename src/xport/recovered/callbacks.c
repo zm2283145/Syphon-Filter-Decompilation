@@ -814,6 +814,14 @@ case 0x800D9DE4u:
         if(result)*result=(uint32)sf_EGSDisplayBuildPoly4G(args[0], args[1], args[2], args[3], args[4], args[5], args[6], args[7], args[8]);else(void)sf_EGSDisplayBuildPoly4G(args[0], args[1], args[2], args[3], args[4], args[5], args[6], args[7], args[8]);
         return 1;
 
+    case 0x800c2ee0u:
+        if(argc<1u||args==0)return -1;
+        if(result)*result=sf_FindSoundBlockByID((sint32)args[0]);else(void)sf_FindSoundBlockByID((sint32)args[0]);
+        return 1;
+    case 0x800c2f28u:
+        if(argc<1u||args==0)return -1;
+        if(result)*result=(uint32)sf_FindSoundBlockByNum((sint32)args[0]);else(void)sf_FindSoundBlockByNum((sint32)args[0]);
+        return 1;
     default:
         return 0;
     }

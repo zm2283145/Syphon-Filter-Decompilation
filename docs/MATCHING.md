@@ -24,7 +24,7 @@ sudo apt-get install cpp binutils-mipsel-linux-gnu
   CameraActivateAndDisplay, GameCameraActivate, GameCameraSetModeDefault and
   GameSysJoystickSetMode and the address-named internal helpers sub_8001C780
   and sub_8001C838, plus CameraAccessMoveInfo and the movement dispatcher
-  sub_80018A70.
+  sub_80018A70, and FindSoundBlockByID/FindSoundBlockByNum.
 - [maspsx](https://github.com/mkst/maspsx) at the pinned commit, modeling
   ASPSX 2.77 through GNU MIPS binutils.
 - [objdiff CLI](https://github.com/encounter/objdiff) 3.8.3.
@@ -1488,3 +1488,69 @@ still leaves 25 raw-equal candidates, 127 nonmatches and 19 context blockers.
 Asserted SF1 allocator siblings and newer peer release variants gain no credit.
 See [batch evidence](../config/reconstruction_batch31.json) and
 [data-name evidence](../config/symbol_address_updates_batch2.json).
+
+## Upstream reuse batch 32: bounded sound-bank lookups
+
+Two existing SF1 source algorithms add 144 exact bytes: **193 routines /
+19,056 main-core bytes (1.9531%)**. Each complete 72-byte interval has one
+full-byte hit in each executable, named prototype boundaries, bounded internal
+branches, a complete return/delay slot and actual direct callers.
+
+| Routine | Retail | Prototype | Exact bytes |
+| --- | --- | --- | ---: |
+| FindSoundBlockByID | 0x800C2EE0 | 0x800BE3DC | 72 |
+| FindSoundBlockByNum | 0x800C2F28 | 0x800BE424 | 72 |
+
+Both searches inspect sixteen four-byte guest-bank words, skip zero slots and
+return the first bank whose full key word matches. ID reads bank+0; Num reads
+bank+8. The result is the guest bank word, not an index, boolean or native
+pointer. The ID caller null-gates that result and reads bank+8; the Num caller
+moves it to the bank argument register and null-gates it. Existing word-sized
+port signatures are preserved, without claiming original return declarations.
+
+Both prototype MAP listings name `gVabBlock`. The actual lookup address pairs
+independently bind its retail base `0x801311B0` and prototype base `0x801317C8`.
+The linked incomplete array describes a minimum 64-byte guest-word view through
+the canonical RAM owner. It allocates no storage, copies no original table and
+does not recover a complete original allocation, declaration or bank structure.
+This confirms an existing address macro; the numeric-alias count remains 169.
+
+A signed bounded induction variable reproduces the observed signed limit
+test without overflow over zero through sixteen. The retained Num pointer/
+infinite loop is normalized to the same bounded indexed search. No emitted
+assembly, constraints, fixed registers or toolchain modifications are used.
+The selected PSX-default profile is exact for both retail and both independently
+linked prototype bodies: four of four production probes. The exploratory retail
+matrix is six of eight, **not** eight of eight: both CDK-default trials remain
+explicitly nonmatching and are not included as exact evidence.
+
+All 805 focused checks pass per host on Windows and Linux across the 40 reused
+algorithms. Original/native/retained-source/dispatcher cases cover every slot,
+null slots, misses, duplicate keys and first-match order, full-word values,
+the distinct key fields, table aliasing and retained high-window bank tokens.
+A valid seventeenth sentinel slot exposes over-scanning; the entire authored
+table, bank records and neighbors remain unchanged. Optional-result and arity
+guards are included. The worst original path executes 198 instructions;
+independent boundary checks require 199 interpreter iterations including return
+detection. Only these two cases receive a 256-step cap.
+
+The production project retains the batch57 ID owner and batch35 Num owner.
+The unlisted batch38 duplicate has a different unresolved draft table
+indirection; its removal is not claimed as unchanged C equivalence. Prior and
+upstream hashes and Git lineage preserve its source, and strict duplicate
+detection remains unchanged.
+
+All eight genuine objdiff reports were regenerated and freshly rebuilt
+ROM-free with compiler cache disabled. Another 81 completed-report accounting,
+regional, inventory, naming and source-contract checks pass per host.
+All eight reports use the same frozen source evidence. The actual US
+report contains 277 build groups, not a projected routine-to-unit count.
+The denominator, 1,972 provisional spans, 14 unidentified boundaries and
+Japan/PAL coverage are unchanged.
+
+This adds 19,584 original-code comparisons once across hosts, for 2,603,082
+cumulative. The upstream subset is 40 implementations / 1,900 bytes, leaving
+1,290 non-abort source work items. The bounded audit still leaves 25 raw-equal
+candidates, 125 nonmatches and 19 context blockers. No anonymous short body,
+original data, cross-game body or source-folder discovery gains credit.
+See [batch evidence](../config/reconstruction_batch32.json).

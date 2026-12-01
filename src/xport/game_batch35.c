@@ -502,23 +502,15 @@ sint32 sub_8001E314(void)
 sint32 sf_FindSoundBlockByNum(sint32 a1)
 {
     FUNCTION_MARKER(0x800C2F28u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    int v1;
-    int *i;
-    int result;
-    v1 = 0;
-    for (i = SF_DRAFT_PTR(int, SF_ADDR_gVabBlock);; ++i)
+    sint32 index;
+    uint32 bank;
+    for (index = 0; index < 16; ++index)
     {
-        if (*i)
-        {
-            result = *i;
-            if (*SF_DRAFT_PTR(_DWORD, (*i + 8)) == a1)
-                break;
-        }
-        if (++v1 >= 16)
-            return 0;
+        bank = SF_UPSTREAM_R32(SF_UPSTREAM_SOUND_BLOCKS_ADDR + 4u * index);
+        if (bank != 0u && SF_UPSTREAM_R32(bank + 8u) == (uint32)a1)
+            return bank;
     }
-    return result;
+    return 0;
 }
 
 sint32 sf_EGSDisplayGetFuzzyFoggedOutDistance(void)

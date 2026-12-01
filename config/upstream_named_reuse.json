@@ -1154,6 +1154,62 @@
       "prototype_target_sha256": "1559b224e11de1532b264b548502ee3d6ecf910307e8d1c0074012871123156e",
       "source_ownership": "unknown",
       "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "FindSoundBlockByID",
+      "upstream_name": "sub_800C2EE0",
+      "upstream_file": "src/game_batch57.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "6db20cb40ac062b9d3d3a47c201522575c241d11eee5e17edee4efe0d89e9866",
+      "native_definition_sha256": "695d6987a42da70f5be541cad0f1c83780105ba2eac578de4a5289b27c1ff683",
+      "guest_definition_sha256": "1a93492caa342c8ddffa3ab1b99da907bfce5c3f1596e4149944f866ed10d3b7",
+      "retail": "0x800c2ee0",
+      "prototype": "0x800be3dc",
+      "size": 72,
+      "argument_count": 1,
+      "returns_value": true,
+      "declared_native_signature": "uint32 FindSoundBlockByID(sint32 a1)",
+      "declared_guest_signature": "uint32 sf_FindSoundBlockByID(sint32 a1)",
+      "body_transformations": [
+        "Preserve the existing one-word key argument and word-sized guest-bank result. Compare the entire key word at bank+0 for ID or bank+8 for Num, skip zero slots and return the first match; no native pointer, index or boolean result.",
+        "Use the same bounded16-slot indexed search in both native and retained forms. Signed induction/limit are safe over0..16 and reproduce the original SLTI; no original induction type is claimed.",
+        "Bind the minimum64B gVabBlock word view through a linked incomplete array and the existing canonical ordinary-RAM owner. No native storage, copied table, inferred record type or full allocation extent.",
+        "Split the existing combined declaration for the signed bounded induction variable and replace the old private r_u32 dependency with the shared RAM view."
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "target_sha256": "e258bccdb2e3f260d04a657c7cb171e1e0542aa84a8313ac1a04a518d57fc88d",
+      "prototype_target_sha256": "af1c612cd3f5c3e8c0553b19ebcf1c44528cb82a9b0e7686b27684abe6483638",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "FindSoundBlockByNum",
+      "upstream_name": "sub_800C2F28",
+      "upstream_file": "src/game_batch35.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "7ac86614b620e480354d8148726aa77c8d0437e88d5bcbbbdf40caff74b780b3",
+      "native_definition_sha256": "26696585cb3b6d3cf36c3ba24c4c91d97c6e904bcae2127351b0e2882dce4271",
+      "guest_definition_sha256": "b32421d0fa8b9a028eda7655c5d0b233968aff907e7f2320a39d6dc6d0407d95",
+      "retail": "0x800c2f28",
+      "prototype": "0x800be424",
+      "size": 72,
+      "argument_count": 1,
+      "returns_value": true,
+      "declared_native_signature": "sint32 FindSoundBlockByNum(sint32 a1)",
+      "declared_guest_signature": "sint32 sf_FindSoundBlockByNum(sint32 a1)",
+      "body_transformations": [
+        "Preserve the existing one-word key argument and word-sized guest-bank result. Compare the entire key word at bank+0 for ID or bank+8 for Num, skip zero slots and return the first match; no native pointer, index or boolean result.",
+        "Use the same bounded16-slot indexed search in both native and retained forms. Signed induction/limit are safe over0..16 and reproduce the original SLTI; no original induction type is claimed.",
+        "Bind the minimum64B gVabBlock word view through a linked incomplete array and the existing canonical ordinary-RAM owner. No native storage, copied table, inferred record type or full allocation extent.",
+        "Normalize the retained pointer/infinite loop and result carrier into the same bounded indexed guest-word search, preserving all16 slots, load order, null skips and first-match semantics."
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "target_sha256": "e1407571cbe8b315ec32380f13ae9ffc32c2506db4705b4181c7deef41dde54e",
+      "prototype_target_sha256": "4c222de4953bd2a4a977e5dff6dd6acd452347f176420aed4a18c3ef14a87e13",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
     }
   ],
   "notes": [
@@ -1353,6 +1409,16 @@
       "name": "EGSMemInit",
       "path": "src/xport/game_main.c",
       "function": "sf_EGSMemInit"
+    },
+    {
+      "name": "FindSoundBlockByID",
+      "path": "src/xport/game_batch57.c",
+      "function": "sf_FindSoundBlockByID"
+    },
+    {
+      "name": "FindSoundBlockByNum",
+      "path": "src/xport/game_batch35.c",
+      "function": "sf_FindSoundBlockByNum"
     }
   ],
   "definition_consolidations": [
@@ -1436,6 +1502,21 @@
       "removed_upstream_definition_sha256": "edf873a42c389cb39255d77840fce79d8bda0271841416f72e1534d13664ca25",
       "removed_source_preserved_at_commit": "cf2d4cd74e73fb93215aede6f016810e81651a4f",
       "reason": "Unlisted duplicate draft; retain the verified production owner without weakening duplicate detection, preserving removed-source hashes and Git lineage."
+    },
+    {
+      "name": "sf_FindSoundBlockByNum",
+      "before": 2,
+      "after": 1,
+      "retained_owner": "src/xport/game_batch35.c",
+      "removed_owner": "src/xport/game_batch38.c",
+      "previous_declarations": [
+        "sint32 sf_FindSoundBlockByNum(sint32 a1)",
+        "sint32 sf_FindSoundBlockByNum(sint32 a1)"
+      ],
+      "removed_current_definition_sha256": "bb280e2b8b1e7ca178813dd3449227566148d4a87cb3c5b54446123b9fbccb96",
+      "removed_upstream_definition_sha256": "30e52b00965a569af3ffceff0196c20b6bbb0cc99bdfb65ceecfb3875d6c5271",
+      "removed_source_preserved_at_commit": "5227ab2e52075b5c8fe5ad3819e0c304c71f8ada",
+      "reason": "The project compiles game_batch35.c, not the unlisted duplicate in game_batch38.c. The latter has a different draft table indirection and unresolved native-pointer dereference; no unchanged-body equivalence is asserted. Keep the independently exact retained owner, preserving removed-source hashes and Git lineage without weakening duplicate detection."
     }
   ],
   "definition_hash_stage": "Integrated UTF-8/LF function definitions; private mixed-line-ending receipts retained with private_ prefix. Upstream definition hashes retain the original Git source representation."

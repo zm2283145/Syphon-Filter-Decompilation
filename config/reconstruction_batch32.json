@@ -1,0 +1,473 @@
+{
+  "status": "Two existing SF1 source lookups verified by actual integrated exact selected retail/prototype compiler trials and original/native/retained-source/dispatcher comparisons.",
+  "implementation_origin": "Two pinned existing SF1 upstream algorithms, not imported peer bodies or anonymous short-body matches.",
+  "functions": [
+    {
+      "name": "FindSoundBlockByID",
+      "upstream_name": "sub_800C2EE0",
+      "upstream_file": "src/game_batch57.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "6db20cb40ac062b9d3d3a47c201522575c241d11eee5e17edee4efe0d89e9866",
+      "native_definition_sha256": "695d6987a42da70f5be541cad0f1c83780105ba2eac578de4a5289b27c1ff683",
+      "guest_definition_sha256": "1a93492caa342c8ddffa3ab1b99da907bfce5c3f1596e4149944f866ed10d3b7",
+      "retail": "0x800c2ee0",
+      "prototype": "0x800be3dc",
+      "size": 72,
+      "argument_count": 1,
+      "returns_value": true,
+      "declared_native_signature": "uint32 FindSoundBlockByID(sint32 a1)",
+      "declared_guest_signature": "uint32 sf_FindSoundBlockByID(sint32 a1)",
+      "body_transformations": [
+        "Preserve the existing one-word key argument and word-sized guest-bank result. Compare the entire key word at bank+0 for ID or bank+8 for Num, skip zero slots and return the first match; no native pointer, index or boolean result.",
+        "Use the same bounded16-slot indexed search in both native and retained forms. Signed induction/limit are safe over0..16 and reproduce the original SLTI; no original induction type is claimed.",
+        "Bind the minimum64B gVabBlock word view through a linked incomplete array and the existing canonical ordinary-RAM owner. No native storage, copied table, inferred record type or full allocation extent.",
+        "Split the existing combined declaration for the signed bounded induction variable and replace the old private r_u32 dependency with the shared RAM view."
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "target_sha256": "e258bccdb2e3f260d04a657c7cb171e1e0542aa84a8313ac1a04a518d57fc88d",
+      "prototype_target_sha256": "af1c612cd3f5c3e8c0553b19ebcf1c44528cb82a9b0e7686b27684abe6483638",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "FindSoundBlockByNum",
+      "upstream_name": "sub_800C2F28",
+      "upstream_file": "src/game_batch35.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "7ac86614b620e480354d8148726aa77c8d0437e88d5bcbbbdf40caff74b780b3",
+      "native_definition_sha256": "26696585cb3b6d3cf36c3ba24c4c91d97c6e904bcae2127351b0e2882dce4271",
+      "guest_definition_sha256": "b32421d0fa8b9a028eda7655c5d0b233968aff907e7f2320a39d6dc6d0407d95",
+      "retail": "0x800c2f28",
+      "prototype": "0x800be424",
+      "size": 72,
+      "argument_count": 1,
+      "returns_value": true,
+      "declared_native_signature": "sint32 FindSoundBlockByNum(sint32 a1)",
+      "declared_guest_signature": "sint32 sf_FindSoundBlockByNum(sint32 a1)",
+      "body_transformations": [
+        "Preserve the existing one-word key argument and word-sized guest-bank result. Compare the entire key word at bank+0 for ID or bank+8 for Num, skip zero slots and return the first match; no native pointer, index or boolean result.",
+        "Use the same bounded16-slot indexed search in both native and retained forms. Signed induction/limit are safe over0..16 and reproduce the original SLTI; no original induction type is claimed.",
+        "Bind the minimum64B gVabBlock word view through a linked incomplete array and the existing canonical ordinary-RAM owner. No native storage, copied table, inferred record type or full allocation extent.",
+        "Normalize the retained pointer/infinite loop and result carrier into the same bounded indexed guest-word search, preserving all16 slots, load order, null skips and first-match semantics."
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "target_sha256": "e1407571cbe8b315ec32380f13ae9ffc32c2506db4705b4181c7deef41dde54e",
+      "prototype_target_sha256": "4c222de4953bd2a4a977e5dff6dd6acd452347f176420aed4a18c3ef14a87e13",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    }
+  ],
+  "new_exact_functions": 2,
+  "new_exact_bytes": 144,
+  "configured_exact_functions": 193,
+  "configured_exact_bytes": 19056,
+  "entry_evidence": {
+    "FindSoundBlockByID": {
+      "retail-1.0": {
+        "address": "0x800c2ee0",
+        "size": 72,
+        "target_sha256": "e258bccdb2e3f260d04a657c7cb171e1e0542aa84a8313ac1a04a518d57fc88d",
+        "full_byte_hits": [
+          "0x800c2ee0"
+        ],
+        "prototype_next_named_entry": "0x800be424",
+        "aligned_direct_jal_reference_sites": [
+          "0x800bf174",
+          "0x800bf4c8",
+          "0x800c03e8",
+          "0x800c0a30",
+          "0x800c190c",
+          "0x800c1aac",
+          "0x800c2170",
+          "0x800c26b8",
+          "0x800c2858",
+          "0x800c2a34",
+          "0x800c2b20"
+        ],
+        "complete_return_delay_slot": true,
+        "bounded_internal_branches": true,
+        "no_outgoing_calls": true,
+        "table_original_name": "gVabBlock",
+        "table_base": "0x801311b0",
+        "table_minimum_bytes": 64,
+        "table_guest_word_count": 16,
+        "table_stride": 4,
+        "child_key_word_offset": 0,
+        "minimum_argument_words": 1,
+        "observed_return": "First matching nonzero guest bank word, otherwise zero.",
+        "original_return_declaration_known": false,
+        "reference_scan_start": "0x8001457c",
+        "reference_scan_end_exclusive": "0x801028a4",
+        "caller_result_review": {
+          "site": "0x800bf174",
+          "key_source": "one full argument word in a0",
+          "result_use": "Null-gates returned v0, then loads bank word+8.",
+          "null_branch": "0x800bf17c",
+          "bank_word_load": "0x800bf184"
+        }
+      },
+      "prototype-1998-11-11": {
+        "address": "0x800be3dc",
+        "size": 72,
+        "target_sha256": "af1c612cd3f5c3e8c0553b19ebcf1c44528cb82a9b0e7686b27684abe6483638",
+        "full_byte_hits": [
+          "0x800be3dc"
+        ],
+        "prototype_next_named_entry": "0x800be424",
+        "aligned_direct_jal_reference_sites": [
+          "0x800ba8fc",
+          "0x800bac50",
+          "0x800bbb54",
+          "0x800bc0f4",
+          "0x800bcf14",
+          "0x800bd0b4",
+          "0x800bd748",
+          "0x800bdc90",
+          "0x800bde30",
+          "0x800be000",
+          "0x800be0ec"
+        ],
+        "complete_return_delay_slot": true,
+        "bounded_internal_branches": true,
+        "no_outgoing_calls": true,
+        "table_original_name": "gVabBlock",
+        "table_base": "0x801317c8",
+        "table_minimum_bytes": 64,
+        "table_guest_word_count": 16,
+        "table_stride": 4,
+        "child_key_word_offset": 0,
+        "minimum_argument_words": 1,
+        "observed_return": "First matching nonzero guest bank word, otherwise zero.",
+        "original_return_declaration_known": false,
+        "reference_scan_start": "0x80014408",
+        "reference_scan_end_exclusive": "0x800fc8e4",
+        "caller_result_review": {
+          "site": "0x800ba8fc",
+          "key_source": "one full argument word in a0",
+          "result_use": "Null-gates returned v0, then loads bank word+8.",
+          "null_branch": "0x800ba904",
+          "bank_word_load": "0x800ba90c"
+        }
+      },
+      "cross_build_differing_word_offsets": [
+        8
+      ]
+    },
+    "FindSoundBlockByNum": {
+      "retail-1.0": {
+        "address": "0x800c2f28",
+        "size": 72,
+        "target_sha256": "e1407571cbe8b315ec32380f13ae9ffc32c2506db4705b4181c7deef41dde54e",
+        "full_byte_hits": [
+          "0x800c2f28"
+        ],
+        "prototype_next_named_entry": "0x800be46c",
+        "aligned_direct_jal_reference_sites": [
+          "0x800bf4dc"
+        ],
+        "complete_return_delay_slot": true,
+        "bounded_internal_branches": true,
+        "no_outgoing_calls": true,
+        "table_original_name": "gVabBlock",
+        "table_base": "0x801311b0",
+        "table_minimum_bytes": 64,
+        "table_guest_word_count": 16,
+        "table_stride": 4,
+        "child_key_word_offset": 8,
+        "minimum_argument_words": 1,
+        "observed_return": "First matching nonzero guest bank word, otherwise zero.",
+        "original_return_declaration_known": false,
+        "reference_scan_start": "0x8001457c",
+        "reference_scan_end_exclusive": "0x801028a4",
+        "caller_result_review": {
+          "site": "0x800bf4dc",
+          "key_source": "one full argument word in a0",
+          "result_use": "Moves returned v0 to a0 and null-gates that guest bank word.",
+          "result_move": "0x800bf4e4",
+          "null_branch": "0x800bf4e8"
+        }
+      },
+      "prototype-1998-11-11": {
+        "address": "0x800be424",
+        "size": 72,
+        "target_sha256": "4c222de4953bd2a4a977e5dff6dd6acd452347f176420aed4a18c3ef14a87e13",
+        "full_byte_hits": [
+          "0x800be424"
+        ],
+        "prototype_next_named_entry": "0x800be46c",
+        "aligned_direct_jal_reference_sites": [
+          "0x800bac64"
+        ],
+        "complete_return_delay_slot": true,
+        "bounded_internal_branches": true,
+        "no_outgoing_calls": true,
+        "table_original_name": "gVabBlock",
+        "table_base": "0x801317c8",
+        "table_minimum_bytes": 64,
+        "table_guest_word_count": 16,
+        "table_stride": 4,
+        "child_key_word_offset": 8,
+        "minimum_argument_words": 1,
+        "observed_return": "First matching nonzero guest bank word, otherwise zero.",
+        "original_return_declaration_known": false,
+        "reference_scan_start": "0x80014408",
+        "reference_scan_end_exclusive": "0x800fc8e4",
+        "caller_result_review": {
+          "site": "0x800bac64",
+          "key_source": "one full argument word in a0",
+          "result_use": "Moves returned v0 to a0 and null-gates that guest bank word.",
+          "result_move": "0x800bac6c",
+          "null_branch": "0x800bac70"
+        }
+      },
+      "cross_build_differing_word_offsets": [
+        8
+      ]
+    }
+  },
+  "ordinary_ram_bindings": [
+    {
+      "name": "gVabBlock",
+      "address": "0x801311b0",
+      "prototype": "0x801317c8",
+      "size": 64,
+      "identity_evidence": "Both original MAP listings name the prototype base. Each complete lookup independently decodes the per-image LUI/ADDIU base, sixteen word-stride slots and field offset0/8. Confirms an existing retail address macro; no new numeric alias.",
+      "extent": "Authored minimum64B guest-address word view through an incomplete linked array. No storage, table contents, original C declaration, full allocation extent, record type or source-folder claim."
+    }
+  ],
+  "definition_consolidations": [
+    {
+      "name": "sf_FindSoundBlockByNum",
+      "before": 2,
+      "after": 1,
+      "retained_owner": "src/xport/game_batch35.c",
+      "removed_owner": "src/xport/game_batch38.c",
+      "previous_declarations": [
+        "sint32 sf_FindSoundBlockByNum(sint32 a1)",
+        "sint32 sf_FindSoundBlockByNum(sint32 a1)"
+      ],
+      "removed_current_definition_sha256": "bb280e2b8b1e7ca178813dd3449227566148d4a87cb3c5b54446123b9fbccb96",
+      "removed_upstream_definition_sha256": "30e52b00965a569af3ffceff0196c20b6bbb0cc99bdfb65ceecfb3875d6c5271",
+      "removed_source_preserved_at_commit": "5227ab2e52075b5c8fe5ad3819e0c304c71f8ada",
+      "reason": "The project compiles game_batch35.c, not the unlisted duplicate in game_batch38.c. The latter has a different draft table indirection and unresolved native-pointer dereference; no unchanged-body equivalence is asserted. Keep the independently exact retained owner, preserving removed-source hashes and Git lineage without weakening duplicate detection."
+    }
+  ],
+  "validation": {
+    "focused_windows": {
+      "passed": 805,
+      "seconds": 224.59
+    },
+    "focused_linux": {
+      "passed": 805,
+      "seconds": 131.03
+    },
+    "retail_compiler_profile_probes": 8,
+    "retail_compiler_profile_exact": 6,
+    "prototype_selected_probes": 2,
+    "prototype_selected_exact": 2,
+    "selected_production_probes": 4,
+    "selected_production_exact": 4,
+    "source_definition_contracts": 2,
+    "loop_budget_boundary_checks": 4,
+    "worst_case_original_instructions": 198,
+    "minimum_interpreter_iterations_including_return_detection": 199,
+    "targeted_interpreter_limit": 256,
+    "negative_evidence": "The CDK-default retail profile remains nonmatching for both bodies. The independently exact PSX-default profile is selected; no nonmatching profile is masked, repaired by tool changes or counted as exact.",
+    "scope": "All40 reused algorithms through hash-authenticated original/native/retained-source/dispatcher ordinary and retained high-window contexts. The new lookups cover every slot, null/missing/duplicate keys, first-match ordering, whole-word values, different key fields, table aliasing, a valid seventeenth sentinel slot, optional results and read-only state. No hooks, emitted assembly, register constraints or fixed-register variables.",
+    "publication_gates": "Regenerate all eight genuine objdiff reports, freshly ROM-free verify each version, and pass complete-index source-only policy before pushing."
+  },
+  "source_ownership": "Original sound source folders, declarations, local names/types, bank record layouts and complete data allocations remain unknown. The retained organizational files are port ownership, not recovered original physical paths.",
+  "exclusions": "No new numeric aliases, data contents, anonymous raw-equal bodies, neighboring routines, callees or wrapper-only credit.",
+  "remaining_upstream": {
+    "non_abort_source_work_items": 1290,
+    "raw_equal_unpromoted": 25,
+    "compiled_nonmatches": 125,
+    "context_blockers": 19,
+    "scope": "Two prior nonmatches consume two entries of the bounded194 audit, leaving169; this is not the whole upstream queue."
+  },
+  "compiler_probe_summary": [
+    {
+      "name": "FindSoundBlockByID",
+      "build": "retail-1.0",
+      "exact": 3,
+      "trials": 4,
+      "evidence": "local/probes/round32-integrated-retail-1.0-FindSoundBlockByID/results.json",
+      "profiles": [
+        {
+          "id": "cdk-default",
+          "exact": false,
+          "status": "compared"
+        },
+        {
+          "id": "psx-default",
+          "exact": true,
+          "status": "compared"
+        },
+        {
+          "id": "cdk-mips-as",
+          "exact": true,
+          "status": "compared"
+        },
+        {
+          "id": "psx-mips-as",
+          "exact": true,
+          "status": "compared"
+        }
+      ]
+    },
+    {
+      "name": "FindSoundBlockByID",
+      "build": "prototype-1998-11-11",
+      "exact": 1,
+      "trials": 1,
+      "evidence": "local/probes/round32-integrated-prototype-1998-11-11-FindSoundBlockByID/results.json",
+      "profiles": [
+        {
+          "id": "gcc-2.7.2-psx",
+          "exact": true,
+          "status": "compared"
+        }
+      ]
+    },
+    {
+      "name": "FindSoundBlockByNum",
+      "build": "retail-1.0",
+      "exact": 3,
+      "trials": 4,
+      "evidence": "local/probes/round32-integrated-retail-1.0-FindSoundBlockByNum/results.json",
+      "profiles": [
+        {
+          "id": "cdk-default",
+          "exact": false,
+          "status": "compared"
+        },
+        {
+          "id": "psx-default",
+          "exact": true,
+          "status": "compared"
+        },
+        {
+          "id": "cdk-mips-as",
+          "exact": true,
+          "status": "compared"
+        },
+        {
+          "id": "psx-mips-as",
+          "exact": true,
+          "status": "compared"
+        }
+      ]
+    },
+    {
+      "name": "FindSoundBlockByNum",
+      "build": "prototype-1998-11-11",
+      "exact": 1,
+      "trials": 1,
+      "evidence": "local/probes/round32-integrated-prototype-1998-11-11-FindSoundBlockByNum/results.json",
+      "profiles": [
+        {
+          "id": "gcc-2.7.2-psx",
+          "exact": true,
+          "status": "compared"
+        }
+      ]
+    }
+  ],
+  "independently_decoded_accesses": {
+    "retail-1.0": {
+      "startup_gp": "0x80115c68",
+      "functions": {
+        "FindSoundBlockByID": {
+          "table_pair_offset": "0x4",
+          "table_base": "0x801311b0",
+          "table_entry_load_offset": "0xc",
+          "guest_word_count": 16,
+          "slot_width": 4,
+          "key_load_offset": "0x1c",
+          "key_word_offset": 0,
+          "key_width": 4,
+          "signed_limit_test_offset": "0x30",
+          "limit": 16,
+          "stride_delay_offset": "0x38",
+          "stride": 4,
+          "memory_effect": "Read-only table and selected nonzero bank key words."
+        },
+        "FindSoundBlockByNum": {
+          "table_pair_offset": "0x4",
+          "table_base": "0x801311b0",
+          "table_entry_load_offset": "0xc",
+          "guest_word_count": 16,
+          "slot_width": 4,
+          "key_load_offset": "0x1c",
+          "key_word_offset": 8,
+          "key_width": 4,
+          "signed_limit_test_offset": "0x30",
+          "limit": 16,
+          "stride_delay_offset": "0x38",
+          "stride": 4,
+          "memory_effect": "Read-only table and selected nonzero bank key words."
+        }
+      },
+      "ID_to_Num_differing_word_offsets": [
+        28
+      ],
+      "scope": "Complete72B bodies checked; the only in-build difference is the observed child key offset, not a blanket relocation mask."
+    },
+    "prototype-1998-11-11": {
+      "startup_gp": "0x8010f600",
+      "functions": {
+        "FindSoundBlockByID": {
+          "table_pair_offset": "0x4",
+          "table_base": "0x801317c8",
+          "table_entry_load_offset": "0xc",
+          "guest_word_count": 16,
+          "slot_width": 4,
+          "key_load_offset": "0x1c",
+          "key_word_offset": 0,
+          "key_width": 4,
+          "signed_limit_test_offset": "0x30",
+          "limit": 16,
+          "stride_delay_offset": "0x38",
+          "stride": 4,
+          "memory_effect": "Read-only table and selected nonzero bank key words."
+        },
+        "FindSoundBlockByNum": {
+          "table_pair_offset": "0x4",
+          "table_base": "0x801317c8",
+          "table_entry_load_offset": "0xc",
+          "guest_word_count": 16,
+          "slot_width": 4,
+          "key_load_offset": "0x1c",
+          "key_word_offset": 8,
+          "key_width": 4,
+          "signed_limit_test_offset": "0x30",
+          "limit": 16,
+          "stride_delay_offset": "0x38",
+          "stride": 4,
+          "memory_effect": "Read-only table and selected nonzero bank key words."
+        }
+      },
+      "ID_to_Num_differing_word_offsets": [
+        28
+      ],
+      "scope": "Complete72B bodies checked; the only in-build difference is the observed child key offset, not a blanket relocation mask."
+    }
+  },
+  "behavior_notes": [
+    "Both searches examine exactly16 guest-address words, skip zero slots and compare full32-bit keys. ID reads word+0; Num reads word+8. The first matching bank word is returned unchanged, including retained high-window tokens; missing keys return zero.",
+    "The linked incomplete-array view retains the MAP-confirmed gVabBlock name and its actual per-image address without creating storage or asserting the original table's full declaration, initializer, allocation or bank-record type. Its pre-existing retail address macro gains confirmation, not new-alias credit.",
+    "The existing ID loop uses a signed bounded induction variable and the shared RAM view. The existing Num pointer/infinite loop is normalized to the same bounded indexed search; both retained definitions remain byte-for-byte canonical equivalents of their native forms after name normalization.",
+    "The original nonzero-miss loop can execute198 instructions. Only these two interpreter cases receive a256-step cap; unrelated limits remain unchanged. A valid seventeenth synthetic slot exposes an off-by-one scan, and the complete table, bank records and neighboring authored state are compared read-only.",
+    "The unlisted batch38 duplicate has a different unresolved draft table indirection; removing it is not claimed as unchanged C equivalence. Prior/current upstream hashes and Git lineage preserve its source, and strict duplicate detection remains unchanged.",
+    "Complete original entry/caller evidence and final selected compiler profiles prove these particular executables. No imported cross-game body, anonymous short-body credit, original local declaration or original physical source folder is inferred."
+  ],
+  "original_comparisons": {
+    "new": 19584,
+    "cumulative": 2603082,
+    "input_instances": 3,
+    "distinct_executable_hashes": 2,
+    "scope": "Prototype, supplied retail base and explicitly byte-identical supplied US alias. Host reruns, previous-routine reruns, compiler trials and routing guards add no cumulative comparison credit."
+  }
+}

@@ -1,4 +1,6 @@
 #include "symbol_addresses.h"
+#include "sf/upstream_reuse_addresses.h"
+#include "sf/upstream_reuse_ram.h"
 #include "game_draft.h"
 /* TODO Resolve exact missing SDK declarations and adapters */
 
@@ -314,15 +316,15 @@ sint32 sf_SetStereoMode(sint16 a1)
 }
 
 // FUNCTION_MARKER 0x800C2EE0u 0x800c2ee0
-/* TODO Unverified semantic draft; resolve SDK and guest object adapters */
 uint32 sf_FindSoundBlockByID(sint32 a1)
 {
-    uint32 index, bank;
+    sint32 index;
+    uint32 bank;
     FUNCTION_MARKER(0x800C2EE0u, "SCUS_942.40");
-    for (index = 0u; index < 16u; ++index)
+    for (index = 0; index < 16; ++index)
     {
-        bank = r_u32(SF_ADDR_gVabBlock + 4u * index);
-        if (bank != 0u && r_u32(bank) == (uint32)a1)
+        bank = SF_UPSTREAM_R32(SF_UPSTREAM_SOUND_BLOCKS_ADDR + 4u * index);
+        if (bank != 0u && SF_UPSTREAM_R32(bank) == (uint32)a1)
             return bank;
     }
     return 0u;

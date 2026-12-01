@@ -480,28 +480,6 @@ BOOL sub_8003559C(sint32 a1)
     return result;
 }
 
-sint32 sf_FindSoundBlockByNum(sint32 a1)
-{
-    FUNCTION_MARKER(0x800C2F28u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    int v1;
-    int *i;
-    int result;
-    v1 = 0;
-    for (i = (*SF_DRAFT_PTR(uint32, SF_ADDR_gVabBlock));; ++i)
-    {
-        if (*i)
-        {
-            result = *i;
-            if (*(_DWORD *)(*i + 8) == a1)
-                break;
-        }
-        if (++v1 >= 16)
-            return 0;
-    }
-    return result;
-}
-
 sint32 sf_EGSDisplayGetFuzzyFoggedOutDistance(void)
 {
     FUNCTION_MARKER(0x800CDAB0u, "SCUS_942.40");

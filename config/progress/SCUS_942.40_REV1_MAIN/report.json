@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 1.9383881,
+    "fuzzy_match_percent": 1.9531474,
     "total_code": "975656",
-    "matched_code": "18912",
-    "matched_code_percent": 1.9383881,
+    "matched_code": "19056",
+    "matched_code_percent": 1.9531474,
     "matched_data_percent": 100.0,
     "total_functions": 1972,
-    "matched_functions": 191,
-    "matched_functions_percent": 9.685598,
+    "matched_functions": 193,
+    "matched_functions_percent": 9.787019,
     "complete_data_percent": 100.0,
-    "total_units": 274
+    "total_units": 277
   },
   "units": [
     {
@@ -10295,16 +10295,16 @@
     {
       "name": "core/__unrecovered_range_80092308",
       "measures": {
-        "total_code": "211452",
+        "total_code": "199640",
         "matched_data_percent": 100.0,
-        "total_functions": 87,
+        "total_functions": 66,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "211452",
+          "size": "199640",
           "metadata": {}
         }
       ],
@@ -10704,132 +10704,215 @@
           "size": "300",
           "metadata": {},
           "address": "199340"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport"
+      }
+    },
+    {
+      "name": "core/FindSoundBlockByID",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "72",
+        "matched_code": "72",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "72",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "FindSoundBlockByID",
           "size": "72",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "199640"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/upstream_named_reuse.c"
+      }
+    },
+    {
+      "name": "core/FindSoundBlockByNum",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "72",
+        "matched_code": "72",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "72",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "FindSoundBlockByNum",
           "size": "72",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "199712"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/upstream_named_reuse.c"
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_800C2F70",
+      "measures": {
+        "total_code": "11668",
+        "matched_data_percent": 100.0,
+        "total_functions": 19,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "11668",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_800C2F70",
           "size": "56",
           "metadata": {},
-          "address": "199784"
+          "address": "0"
         },
         {
           "name": "FindMIDIDesc",
           "size": "76",
           "metadata": {},
-          "address": "199840"
+          "address": "56"
         },
         {
           "name": "sub_800C2FF4",
           "size": "56",
           "metadata": {},
-          "address": "199916"
+          "address": "132"
         },
         {
           "name": "FindMIDIByID",
           "size": "72",
           "metadata": {},
-          "address": "199972"
+          "address": "188"
         },
         {
           "name": "sub_800C3074",
           "size": "56",
           "metadata": {},
-          "address": "200044"
+          "address": "260"
         },
         {
           "name": "sub_800C30AC",
           "size": "64",
           "metadata": {},
-          "address": "200100"
+          "address": "316"
         },
         {
           "name": "SetLoopingVolume",
           "size": "252",
           "metadata": {},
-          "address": "200164"
+          "address": "380"
         },
         {
           "name": "GetVoiceVolume",
           "size": "648",
           "metadata": {},
-          "address": "200416"
+          "address": "632"
         },
         {
           "name": "GetVoiceFromField",
           "size": "80",
           "metadata": {},
-          "address": "201064"
+          "address": "1280"
         },
         {
           "name": "sub_800C34C0",
           "size": "660",
           "metadata": {},
-          "address": "201144"
+          "address": "1360"
         },
         {
           "name": "sub_800C3754",
           "size": "192",
           "metadata": {},
-          "address": "201804"
+          "address": "2020"
         },
         {
           "name": "sub_800C3814",
           "size": "632",
           "metadata": {},
-          "address": "201996"
+          "address": "2212"
         },
         {
           "name": "SetStereoMode",
           "size": "3172",
           "metadata": {},
-          "address": "202628"
+          "address": "2844"
         },
         {
           "name": "NewSoundEvent",
           "size": "348",
           "metadata": {},
-          "address": "205800"
+          "address": "6016"
         },
         {
           "name": "FindSoundEvent",
           "size": "300",
           "metadata": {},
-          "address": "206148"
+          "address": "6364"
         },
         {
           "name": "RemoveSoundEvent",
           "size": "100",
           "metadata": {},
-          "address": "206448"
+          "address": "6664"
         },
         {
           "name": "KillAllEventsForSound",
           "size": "232",
           "metadata": {},
-          "address": "206548"
+          "address": "6764"
         },
         {
           "name": "sub_800C4AC4",
           "size": "88",
           "metadata": {},
-          "address": "206780"
+          "address": "6996"
         },
         {
           "name": "sub_800C4B1C",
           "size": "4584",
           "metadata": {},
-          "address": "206868"
+          "address": "7084"
         }
       ],
       "metadata": {
