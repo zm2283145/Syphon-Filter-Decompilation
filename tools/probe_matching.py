@@ -22,7 +22,7 @@ ROOT = next(p for p in Path(__file__).resolve().parents if (p / 'config/ps1_matc
 sys.path.insert(0, str(ROOT / 'tools'))
 from compare_builds import exe_info
 from elf32 import function_bytes, read_elf
-from matching import compiler_flags_for, linker_script, rodata_status
+from matching import compiler_flags_for, linker_script, preprocessor_defines, rodata_status
 from organize_xport import functions
 
 PINNED_COMPILERS = ('gcc-2.7.2-cdk', 'gcc-2.7.2-psx')
@@ -279,7 +279,7 @@ def prepare(args, root=ROOT):
                 source_path=source_path, source_body=body, header_path=header_path,
                 header_bytes=header_path.read_bytes(), baseline=baseline, assembler_version=version,
                 trials=trials, omitted=omitted, out=args.out,
-                defines=['SF_PS1_MATCHING'] + (['SF_PROTOTYPE_19981111'] if prototype else []))
+                defines=[d[2:] for d in preprocessor_defines(config)] + (['SF_PROTOTYPE_19981111'] if prototype else []))
 
 
 def verify_pinned_tools(root, compilers):

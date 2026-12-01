@@ -68,7 +68,7 @@ BOOL JoystickGobjIsInFullRetreat(sint32 a1)
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
     sint32 result;
     result = 0;
-    if ((uint32)*SF_DRAFT_PTR(__int16, (a1 + 2)) == (*SF_DRAFT_PTR(uint32, SF_ADDR_gCASJoystickGobjID)))
+    if ((uint32)*SF_DRAFT_PTR(__int16, (a1 + 2)) == (*SF_DRAFT_PTR(uint32, SF_REGIONAL_gCASJoystickGobjID_ADDR)))
         return (unsigned int)(*SF_DRAFT_PTR(uint32, SF_UPSTREAM_RETREAT_STATE_ADDR)) >= 2;
     return result;
 }

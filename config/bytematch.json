@@ -1,10 +1,35 @@
 {
   "owner": "zm2283145",
   "repository": "Syphon-Filter-Decompilation",
-  "project_url": "https://bytematch.dev/zm2283145/Syphon-Filter-Decompilation",
+  "project_url": "https://bytematch.dev/zm2283145/SyphonFilter-xport",
+  "tracker_repository_slug": "SyphonFilter-xport",
   "registration": "registered by the repository owner",
   "matching_build_ready": true,
-  "versions": ["SCUS_942.40_MAIN"],
+  "versions": [
+    "SCUS_942.40_MAIN", "SCUS_942.40_REV1_MAIN", "SLPS_022.16_MAIN",
+    "SCES_019.10_MAIN", "SCES_019.11_MAIN", "SCES_019.12_MAIN",
+    "SCES_019.13_MAIN", "SCES_019.14_MAIN"
+  ],
+  "matching_configs": {
+    "SCUS_942.40_MAIN": "config/ps1_matching.json",
+    "SCUS_942.40_REV1_MAIN": "config/versions/ntsc-u-v1.1.json",
+    "SLPS_022.16_MAIN": "config/versions/ntsc-j.json",
+    "SCES_019.10_MAIN": "config/versions/pal-e.json",
+    "SCES_019.11_MAIN": "config/versions/pal-f.json",
+    "SCES_019.12_MAIN": "config/versions/pal-g.json",
+    "SCES_019.13_MAIN": "config/versions/pal-i.json",
+    "SCES_019.14_MAIN": "config/versions/pal-s.json"
+  },
   "report_directory": "config/progress",
-  "note": "The supplied retail executables are identical. This version covers main core .text only; overlays and data are outside scope. Function counters represent provisional entry-to-entry spans from upstream and prototype research, not a final whole-game census. Only exact linked C bytes count as matched."
+  "input_executables": {
+    "SCUS_942.40_MAIN": "analysis/retail-1.0/extracted/SCUS_942.40",
+    "SCUS_942.40_REV1_MAIN": "analysis/ntsc-u-v1.1-new/extracted/SCUS_942.40",
+    "SLPS_022.16_MAIN": "analysis/ntsc-j/extracted/SLPS_022.16",
+    "SCES_019.10_MAIN": "analysis/pal-e/extracted/SCES_019.10",
+    "SCES_019.11_MAIN": "analysis/pal-f/extracted/SCES_019.11",
+    "SCES_019.12_MAIN": "analysis/pal-g/extracted/SCES_019.12",
+    "SCES_019.13_MAIN": "analysis/pal-i/extracted/SCES_019.13",
+    "SCES_019.14_MAIN": "analysis/pal-s/extracted/SCES_019.14"
+  },
+  "note": "One registered project, independent version artifacts and exact linked C comparisons. The supplied US executable inputs are identical, including the newly supplied NTSC-U v1.1; its separate entry is a documented identity alias. Japan and PAL executables have separate addresses and fingerprints. Main core .text only; overlays and data excluded. Function counters are provisional spans, not a final whole-game census."
 }

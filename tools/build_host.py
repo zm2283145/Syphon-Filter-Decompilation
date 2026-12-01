@@ -21,7 +21,8 @@ def write_generated(path, text):
     temporary.replace(path)
 
 
-def selected_bridge_source(out, stubbed=(), real_root0=False, root0_gte_contract=False):
+def selected_bridge_source(out, stubbed=(), real_root0=False, root0_gte_contract=False,
+                           prototype=False):
     """Select exact guest bodies and explicit host-only numeric candidates.
 
     Host-only candidates override only their named legacy implementations.
@@ -53,9 +54,21 @@ def selected_bridge_source(out, stubbed=(), real_root0=False, root0_gte_contract
         path = (entry['optional_gte_contract_candidate']
                 if required and root0_gte_contract else entry['guest_candidate_source'])
         overrides['sf_' + entry['name']] = (ROOT / path).resolve()
-    exact_names = {'sf_' + f['name'] for f in manifest['functions']}
-    if exact_names & (overrides.keys() | production_behavior.keys()):
+    all_exact_names = {'sf_' + f['name'] for f in manifest['functions']}
+    if all_exact_names & (overrides.keys() | production_behavior.keys()):
         raise ValueError('Exact and nonmatching classifications overlap')
+    exact_names = set()
+    for entry in manifest['functions']:
+        enabled = entry.get('host_prototype_enabled', True)
+        if type(enabled) is not bool:
+            raise ValueError('Host prototype capability must be a boolean')
+        if not enabled:
+            if entry.get('prototype') is not None or entry.get('prototype_status') not in {
+                    'unidentified_counterpart', 'changed_implementation'}:
+                raise ValueError('Only explicitly scoped retail-only entries may omit a prototype host body')
+            if prototype:
+                continue
+        exact_names.add('sf_' + entry['name'])
     requested = exact_names | overrides.keys() | production_behavior.keys()
     requested -= {'sf_' + name for name in stubbed}
     requested.add('sf_recovered_callbacks')
@@ -185,7 +198,8 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
         raise ValueError('Prototype activation/default-mode contract builds are unsupported')
     out = ROOT / 'local/build' / variant
     out.mkdir(parents=True, exist_ok=True)
-    bridge = selected_bridge_source(out, stubbed, real_root0, root0_gte_contract)
+    bridge = selected_bridge_source(out, stubbed, real_root0, root0_gte_contract,
+                                    prototype=prototype)
     sources, removed = [], []
     for path in sorted((ROOT / 'src/recovered').glob('*.c')):
         text = path.read_text()

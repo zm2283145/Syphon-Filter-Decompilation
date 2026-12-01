@@ -1,9 +1,15 @@
 # ByteMatch connection
 
-Project: [Syphon Filter Decompilation](https://bytematch.dev/zm2283145/Syphon-Filter-Decompilation).
-The owner registered it. CI publishes **SCUS_942.40_MAIN_report**, containing
+Project: [Syphon Filter Decompilation](https://bytematch.dev/zm2283145/SyphonFilter-xport).
+The owner registered it. CI publishes one **VERSION_report** artifact per version, containing
 `report.json` and the optional `functional.json`. Only successful default-branch
 push runs become history, per the [official guide](https://bytematch.dev/docs/getting-started).
+The original `SCUS_942.40_MAIN` entry is preserved. Japan, five PAL releases and
+the separately labeled US v1.1 input have their own entries under this project;
+see [regional versions](REGIONAL_VERSIONS.md) for configurations and scope.
+The registered tracker retains the older `SyphonFilter-xport` URL slug, while
+GitHub uses `Syphon-Filter-Decompilation`. Links use the existing tracker so
+its published history is preserved.
 
 ## Coverage
 

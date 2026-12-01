@@ -21,6 +21,33 @@ from organize_xport import functions
 from matching_cache import cache_key, remember, reusable, tool_fingerprints
 
 BUILD = ROOT / 'local/build/ps1'
+REGION_DEFINES = {'SF_VERSION_NTSC_J', 'SF_VERSION_PAL_E', 'SF_VERSION_PAL_F',
+                  'SF_VERSION_PAL_G', 'SF_VERSION_PAL_I', 'SF_VERSION_PAL_S'}
+
+
+def load_config(path):
+    path = Path(path).resolve()
+    if not path.is_relative_to((ROOT / 'config').resolve()) or path.suffix != '.json':
+        raise ValueError('Matching configuration must be JSON inside config/')
+    config = json.loads(path.read_text())
+    if not isinstance(config.get('version'), str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*', config['version']):
+        raise ValueError('Invalid matching version identifier')
+    return config
+
+
+def build_directory(config):
+    # Preserve the original workspace for its existing UI and local cache.
+    return BUILD if config['version'] == 'SCUS_942.40_MAIN' else BUILD / config['version']
+
+
+def preprocessor_defines(config):
+    defines = config.get('preprocessor_defines', [])
+    if (not isinstance(defines, list)
+            or any(not isinstance(d, str) or d not in REGION_DEFINES for d in defines)
+            or len(defines) > 1
+            or len(defines) != len(set(defines))):
+        raise ValueError('Only named regional preprocessor switches are supported')
+    return ['-DSF_PS1_MATCHING', *('-D' + d for d in defines)]
 
 
 def sha(data):
@@ -67,9 +94,10 @@ def source_bodies():
     return result
 
 
-def function_spans(config):
+def function_spans(config, root=None):
     """Use evidenced entries, with provisional next-entry ends for unknown C."""
-    inventory = json.loads((ROOT / config['function_inventory']).read_text())
+    root = ROOT if root is None else root
+    inventory = json.loads((root / config['function_inventory']).read_text())
     for key in ['version', 'original_executable_sha256', 'text_start', 'text_end_exclusive']:
         if inventory[key] != config[key]:
             raise ValueError('Function inventory belongs to a different code scope')
@@ -168,6 +196,8 @@ def compiler_flags_for(config, function):
 
 def compile_slots(config, use_cache=True):
     """Linux worker: compile the tracked body verbatim with shared type headers."""
+    build = build_directory(config)
+    defines = preprocessor_defines(config)
     bodies = source_bodies()
     toolchain = json.loads((ROOT / 'config/matching_toolchain.json').read_text())
     compilers = {c['version'] for c in [toolchain['gcc'], *toolchain.get('additional_compilers', [])]}
@@ -187,11 +217,11 @@ def compile_slots(config, use_cache=True):
             raise ValueError('Unsupported matching assembler flag')
         compiler_flags = compiler_flags_for(config, fn)
         source_path, body = bodies[name]
-        directory = BUILD / name
+        directory = build / name
         directory.mkdir(parents=True, exist_ok=True)
         source, pp, asm, obj, elf, script = [directory / ('function.' + suffix) for suffix in ['c', 'i', 's', 'o', 'elf', 'ld']]
         source.write_text('#include "sf/recovered.h"\n' + body + '\n')
-        subprocess.run(['cpp', '-P', '-DSF_PS1_MATCHING', '-nostdinc', '-Itools/ps1_compat', '-Iinclude', relative(source), '-o', relative(pp)], cwd=ROOT, check=True)
+        subprocess.run(['cpp', '-P', *defines, '-nostdinc', '-Itools/ps1_compat', '-Iinclude', relative(source), '-o', relative(pp)], cwd=ROOT, check=True)
         # SUBALIGN is essential: original function starts need only 4-byte alignment.
         script.write_text(linker_script(config, address), newline='\n')
         key = cache_key(name, pp.read_bytes(), script.read_text(), compiler, compiler_flags,
@@ -227,13 +257,14 @@ def compile_slots(config, use_cache=True):
         write_text_elf(directory / 'base.elf', code, address, name)
         print(f'{name}: {len(code)} bytes, {"EXACT" if exact else "nonmatching"}{" (cached)" if hit else ""}', flush=True)
     ledger = dict(version=config['version'], source_digest=source_digest(), functions=rows)
-    write_json(BUILD / 'build.json', ledger)
+    write_json(build / 'build.json', ledger)
     print(f'PS1 build: {rebuilt} rebuilt, {reused} cached, {time.perf_counter()-started:.2f}s.', flush=True)
     return ledger
 
 
-def check_report(report, config, ledger):
-    validate_report(report)
+def check_report(report, config, ledger, root=None):
+    root = ROOT if root is None else root
+    validate_report(report, root)
     functions = {f['name']: f for f in config['functions']}
     for row in ledger['functions']:
         spec = functions[row['name']].get('rodata')
@@ -250,7 +281,7 @@ def check_report(report, config, ledger):
         raise ValueError('Objdiff matching totals differ from independent raw-byte hashes')
     all_functions = [f for u in report['units'] for f in u.get('functions', [])]
     by_name = {f['name']: f for f in all_functions}
-    slots = function_spans(config)
+    slots = function_spans(config, root)
     if len(all_functions) != len(slots) or set(by_name) != {s['name'] for s in slots}:
         raise ValueError('Objdiff function/range coverage differs from the scope manifest')
     exact_names = {f['name'] for f in ledger['functions'] if f['exact']}
@@ -265,6 +296,7 @@ def check_report(report, config, ledger):
 
 
 def generate(config, ledger, objdiff, executable):
+    build = build_directory(config)
     image = executable.read_bytes()
     if sha(image) != config['original_executable_sha256'] or image[:8] != b'PS-X EXE':
         raise ValueError('Supply the hash-checked retail PS-X executable')
@@ -289,7 +321,7 @@ def generate(config, ledger, objdiff, executable):
         code = extract(address, slot['size'])
         if slot['recovered'] and sha(code) != slot['target_sha256']:
             raise ValueError(f'Target fingerprint mismatch: {name}')
-        target = BUILD / name / 'target.elf'
+        target = build / name / 'target.elf'
         entries = [(s['name'], s['address'] - address, s['size']) for s in spans
                    if address <= s['address'] < address + slot['size']]
         if sum(size for _, _, size in entries) != slot['size']:
@@ -298,12 +330,18 @@ def generate(config, ledger, objdiff, executable):
         unit = dict(name='core/' + name, target_path=relative(target),
                     metadata=dict(source_path=rows[name]['source_path'] if slot['recovered'] else 'src/xport', complete=False))
         if slot['recovered']:
-            unit['base_path'] = relative(BUILD / name / 'base.elf')
+            unit['base_path'] = relative(build / name / 'base.elf')
         units.append(unit)
     # This generated root config is ignored; it opens directly in the objdiff UI.
-    write_json(ROOT / 'objdiff.json', dict(build_target=False, build_base=False, units=units))
-    report_path = BUILD / 'report.json'
-    subprocess.run([str(objdiff), 'report', 'generate', '-p', str(ROOT), '-o', str(report_path), '-f', 'json-pretty'], check=True, cwd=ROOT)
+    project = dict(build_target=False, build_base=False, units=units)
+    if config['version'] == 'SCUS_942.40_MAIN':
+        write_json(ROOT / 'objdiff.json', project)
+    # Each version owns its project file as well as its linked objects.
+    project['units'] = [dict(unit, **{key: str((ROOT / unit[key]).resolve())
+                       for key in ['target_path', 'base_path'] if key in unit}) for unit in units]
+    write_json(build / 'objdiff.json', project)
+    report_path = build / 'report.json'
+    subprocess.run([str(objdiff), 'report', 'generate', '-p', str(build), '-o', str(report_path), '-f', 'json-pretty'], check=True, cwd=ROOT)
     report = json.loads(report_path.read_text())
     check_report(report, config, ledger)
     out = ROOT / 'config/progress' / config['version']
@@ -315,29 +353,30 @@ def generate(config, ledger, objdiff, executable):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--config', type=Path, default=ROOT / 'config/ps1_matching.json')
     parser.add_argument('--exe', type=Path, default=ROOT / 'analysis/retail-1.0/extracted/SCUS_942.40')
     parser.add_argument('--verify', action='store_true', help='Rebuild C and verify committed fingerprints/report without game inputs')
     parser.add_argument('--compile-only', action='store_true', help=argparse.SUPPRESS)
     parser.add_argument('--no-cache', action='store_true', help='Force a fresh compile; verification always uses this mode')
     args = parser.parse_args()
-    config = json.loads((ROOT / 'config/ps1_matching.json').read_text())
+    config = load_config(args.config)
     coverage(config)
     if args.compile_only:
         compile_slots(config, use_cache=not (args.no_cache or args.verify))
         return
     objdiff = bootstrap()
-    worker = ['python3', 'tools/matching.py', '--compile-only']
+    worker = ['python3', 'tools/matching.py', '--config', relative(args.config.resolve()), '--compile-only']
     if args.no_cache or args.verify:
         worker.append('--no-cache')
     linux_run(worker)
-    ledger = json.loads((BUILD / 'build.json').read_text())
+    ledger = json.loads((build_directory(config) / 'build.json').read_text())
     if args.verify:
         directory = ROOT / 'config/progress' / config['version']
         expected = json.loads((directory / 'build.json').read_text())
         if ledger != expected:
             raise ValueError('Rebuilt C fingerprints or source digest changed; regenerate the local objdiff report')
         check_report(json.loads((directory / 'report.json').read_text()), config, ledger)
-        subprocess.run([sys.executable, 'tools/bytematch.py', '--ci'], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, 'tools/bytematch.py', '--version', config['version'], '--ci'], cwd=ROOT, check=True)
         print('ROM-free rebuild verified against the local objdiff report and original fingerprints.')
     else:
         generate(config, ledger, objdiff, args.exe)

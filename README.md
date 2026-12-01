@@ -1,11 +1,29 @@
 # Syphon Filter Decompilation
 
-[![ByteMatch](https://bytematch.dev/zm2283145/Syphon-Filter-Decompilation.svg?version=SCUS_942.40_MAIN&label=Main%20core%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/Syphon-Filter-Decompilation/SCUS_942.40_MAIN)
+[![ByteMatch](https://bytematch.dev/zm2283145/SyphonFilter-xport.svg?version=SCUS_942.40_MAIN&label=Main%20core%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/SyphonFilter-xport/SCUS_942.40_MAIN)
 
 The PS1 matching build produces a genuine objdiff report for ByteMatch.
 Current main-core coverage: **17,892 / 975,656 bytes (1.8338%)**, from 166
 exactly matching C routines. Overlays and data are outside this scope.
 See [matching build](docs/MATCHING.md) and [tracker setup](docs/BYTEMATCH.md).
+Eight retail build entries share this code under the same ByteMatch project.
+Each has independent fingerprints, regional linker bindings and a CI report.
+
+| Supplied build | Tracker version | Exact C routines | Main-core exact bytes |
+| --- | --- | ---: | ---: |
+| US supplied base | `SCUS_942.40_MAIN` | 166 | 17,892 / 975,656 (1.8338%) |
+| US v1.1 (identical executable) | `SCUS_942.40_REV1_MAIN` | 166 | 17,892 / 975,656 (1.8338%) |
+| Japan | `SLPS_022.16_MAIN` | 143 | 15,248 / 975,968 (1.5623%) |
+| PAL English | `SCES_019.10_MAIN` | 143 | 15,248 / 977,116 (1.5605%) |
+| PAL French | `SCES_019.11_MAIN` | 143 | 15,248 / 975,400 (1.5633%) |
+| PAL German | `SCES_019.12_MAIN` | 143 | 15,248 / 975,372 (1.5633%) |
+| PAL Italian | `SCES_019.13_MAIN` | 143 | 15,248 / 976,424 (1.5616%) |
+| PAL Spanish | `SCES_019.14_MAIN` | 143 | 15,248 / 976,424 (1.5616%) |
+
+The US v1.1 entry is an explicit whole-executable identity alias of the supplied
+base inputs. Shared version totals are not additional unique reconstruction
+work. See [regional builds and scope](docs/REGIONAL_VERSIONS.md).
+
 The [matching workflow](docs/MATCHING_WORKFLOW.md) documents cached development
 builds, focused checks, compiler trials and batch integration.
 It also covers [automated C drafts](docs/LEAF_DRAFTS.md) and

@@ -76,6 +76,30 @@ def functional_list(manifest, available=None):
     return {'functions': result}
 
 
+def validate_version_report(version, report, root=ROOT):
+    """Use the same scope/raw-C checks for direct staging and CI preparation."""
+    available = validate_report(report, root)
+    registry_path = root / 'config/bytematch.json'
+    if not registry_path.exists():
+        return available
+    registry = json.loads(registry_path.read_text())
+    if version not in registry.get('matching_configs', {}):
+        return available
+    path = (root / registry['matching_configs'][version]).resolve()
+    if not path.is_relative_to((root / 'config').resolve()) or path.suffix != '.json':
+        raise ValueError('Registered matching configuration must stay inside config/')
+    config = json.loads(path.read_text())
+    directory = root / 'config/progress' / version
+    ledger = json.loads((directory / 'build.json').read_text())
+    if config['version'] != version or ledger['version'] != version or ledger['source_digest'] != source_digest(root):
+        raise ValueError('Matching ledger belongs to a different version or source')
+    # Lazy import keeps matching.py and this report adapter independently usable.
+    from matching import check_report
+    check_report(report, config, ledger, root)
+    # US-only behavior checks cannot certify an unmatched regional function.
+    return available & {f['name'] for f in ledger['functions'] if f['exact']}
+
+
 def prepare(version, root=ROOT):
     directory = root / 'config/progress' / version
     report_path = directory / 'report.json'
@@ -90,7 +114,7 @@ def prepare(version, root=ROOT):
         raise ValueError('Report changed after staging')
     if provenance.get('source_digest') != source_digest(root):
         raise ValueError('Source changed since the report was staged; regenerate the matching report')
-    available = validate_report(json.loads(raw), root)
+    available = validate_version_report(version, json.loads(raw), root)
     manifest = json.loads((root / 'config/recovered_functions.json').read_text())
     out = root / 'local/build/bytematch' / version
     out.mkdir(parents=True, exist_ok=True)
@@ -110,14 +134,16 @@ def main():
     if args.version not in config['versions']:
         raise SystemExit('Version is not configured for this project')
     if args.functional_out:
-        manifest = json.loads((ROOT / 'config/recovered_functions.json').read_text())
+        prepared = prepare(args.version)
+        if prepared is None:
+            raise SystemExit('A current verified version report is required for a functional list')
         args.functional_out.parent.mkdir(parents=True, exist_ok=True)
-        args.functional_out.write_text(json.dumps(functional_list(manifest), indent=2) + '\n', newline='\n')
-        print('Wrote behavior-verified functional C list; this is not a matching report.')
+        shutil.copyfile(prepared / 'functional.json', args.functional_out)
+        print('Wrote the verified version-specific functional C list; this is not a matching report.')
         return
     if args.stage_report:
         raw = args.stage_report.read_bytes()
-        validate_report(json.loads(raw))
+        validate_version_report(args.version, json.loads(raw))
         out = ROOT / 'config/progress' / args.version
         out.mkdir(parents=True, exist_ok=True)
         (out / 'report.json').write_bytes(raw)

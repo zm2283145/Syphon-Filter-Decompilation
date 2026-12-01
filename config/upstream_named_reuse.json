@@ -114,8 +114,8 @@
       "upstream_file": "src/game_batch35.c",
       "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
       "upstream_definition_sha256": "cd97f9d85db1162ebb81373e52cf4daa48e398153d6885491498d4a14193761d",
-      "native_definition_sha256": "2928fd9bde4db478df8f6f8e2ad666e9c0dc282cacb001c5b7419735af691b14",
-      "guest_definition_sha256": "82630eb8a50c2466bcac0719529b8d9bcba4665a1a1da70417a7ca311ed45af5",
+      "native_definition_sha256": "d71ef361e6f420ec105ce5ece953f40cef53d189c657b4cc4ee45987a7306f70",
+      "guest_definition_sha256": "df2c8befd8b8b7e5c73140c6903fa0297065ad173ac4ad9c46d70750f96909b7",
       "retail": "0x80035638",
       "prototype": "0x80036278",
       "size": 52,
@@ -141,13 +141,22 @@
           "original": "*SF_DRAFT_PTR(__int16, (a1 + 2)) ==",
           "replacement": "(uint32)*SF_DRAFT_PTR(__int16, (a1 + 2)) ==",
           "occurrences": 1
+        },
+        {
+          "kind": "regional_address_alias_identifier",
+          "original": "SF_ADDR_gCASJoystickGobjID",
+          "replacement": "SF_REGIONAL_gCASJoystickGobjID_ADDR",
+          "occurrences": 1,
+          "note": "Same named guest word per version; existing US/prototype values preserved. No allocated mirror."
         }
       ],
       "compiler": "gcc-2.7.2-cdk",
       "target_sha256": "7710243d0ff00d26063ed2f68cdbb66357da2c5e75218a2552b189deb7bd30af",
       "prototype_target_sha256": "8a436908ae2d3826bf5f748f442d17fc53cba3e69fdbd8cd518d57112bca55c2",
       "private_native_definition_sha256": "db2e1e696fff4917afae0f385131499928dd3bba697c287d70986ffef5d94ad3",
-      "private_guest_definition_sha256": "d40bbd2d9e84f5f22fd9f147c67f00d782453a32073aa5026c0de87e4acdafe3"
+      "private_guest_definition_sha256": "d40bbd2d9e84f5f22fd9f147c67f00d782453a32073aa5026c0de87e4acdafe3",
+      "before_regional_alias_native_definition_sha256": "2928fd9bde4db478df8f6f8e2ad666e9c0dc282cacb001c5b7419735af691b14",
+      "before_regional_alias_guest_definition_sha256": "82630eb8a50c2466bcac0719529b8d9bcba4665a1a1da70417a7ca311ed45af5"
     },
     {
       "name": "EGSDisplaySetFogColor",

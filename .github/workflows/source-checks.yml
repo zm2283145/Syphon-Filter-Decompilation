@@ -12,19 +12,47 @@ jobs:
       - run: python tools/check_repo.py --staged
       - run: python tools/build_host.py
       - run: python -m pytest -q
+  matching-versions:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - version: SCUS_942.40_MAIN
+            config: config/ps1_matching.json
+          - version: SCUS_942.40_REV1_MAIN
+            config: config/versions/ntsc-u-v1.1.json
+          - version: SLPS_022.16_MAIN
+            config: config/versions/ntsc-j.json
+          - version: SCES_019.10_MAIN
+            config: config/versions/pal-e.json
+          - version: SCES_019.11_MAIN
+            config: config/versions/pal-f.json
+          - version: SCES_019.12_MAIN
+            config: config/versions/pal-g.json
+          - version: SCES_019.13_MAIN
+            config: config/versions/pal-i.json
+          - version: SCES_019.14_MAIN
+            config: config/versions/pal-s.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'pytest>=8,<10'
       - name: Install PS1 assembler and linker
         run: sudo apt-get update -qq && sudo apt-get install -y cpp binutils-mipsel-linux-gnu
       - name: Rebuild PS1 C and verify genuine ByteMatch metadata
         id: bytematch
-        run: python tools/matching.py --verify
+        run: python tools/matching.py --config ${{ matrix.config }} --verify
       - name: Check assembler GP and load-delay behavior
         run: python -m pytest -q tests/test_maspsx_adapter.py
       - name: Upload objdiff report for ByteMatch
         if: steps.bytematch.outputs.ready == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: SCUS_942.40_MAIN_report
+          name: ${{ matrix.version }}_report
           path: |
-            local/build/bytematch/SCUS_942.40_MAIN/report.json
-            local/build/bytematch/SCUS_942.40_MAIN/functional.json
+            local/build/bytematch/${{ matrix.version }}/report.json
+            local/build/bytematch/${{ matrix.version }}/functional.json
           if-no-files-found: error

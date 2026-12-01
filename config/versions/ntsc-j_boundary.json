@@ -1,0 +1,217 @@
+{
+  "scope": "Japanese main-core end review, no matching credit or original payload output.",
+  "executable_sha256": "779c18903711f46795734a33f658ff517ae48eac6197d29ced4c9e703bb155d2",
+  "start": "0x80014ae4",
+  "end_exclusive": "0x80102f44",
+  "size": 975968,
+  "text_sha256": "d9c8bde25fc3d05a385d94026cbeadca59aacb547fb69fe9da1762d5f30f1b78",
+  "table_reference_contexts": [
+    {
+      "source_reference": "0x800151dc",
+      "source_window": "0x800151c4",
+      "source_size": 64,
+      "source_sha256": "609b53832b2b593230e47c12286d3c73c459ee67211bd851ff3a1d493185b3e4",
+      "target_window": "0x80015744",
+      "target_sha256": "07b474bca4508f7d428e74eff90dee7f2aa4a183e01b7413ca0810ab3e7b448c",
+      "reference_pair": {
+        "instruction_offset": 24,
+        "kind": "absolute",
+        "source_address": "0x801028a4",
+        "target_address": "0x80102f44"
+      },
+      "normalized_window_unique": true,
+      "scope": "Non-overlapping code contexts only; not claimed function bounds or C behavior."
+    },
+    {
+      "source_reference": "0x80015550",
+      "source_window": "0x80015538",
+      "source_size": 128,
+      "source_sha256": "16f175abd50ae4a4659c4ee1ff69ecfdad7827e415fb5f1d9b15cf3a69d453ec",
+      "target_window": "0x80015ab8",
+      "target_sha256": "b72cfa4abdd32e2cfbb3ac59d735ea2cc0d0ac3ccf16da8efd968102dc60f5fa",
+      "reference_pair": {
+        "instruction_offset": 24,
+        "kind": "absolute",
+        "source_address": "0x801028a4",
+        "target_address": "0x80102f44"
+      },
+      "normalized_window_unique": true,
+      "scope": "Non-overlapping code contexts only; not claimed function bounds or C behavior."
+    }
+  ],
+  "following_data_sha256": "b7fcd30a27a55bd501ce3e08552273bb9d775912570faa1cfab50ed1472393bd",
+  "following_pointer_signature": {
+    "pointer_words": 16,
+    "core_pointer_words": 14,
+    "zero_words": 0,
+    "repeat_pattern": [
+      0,
+      1,
+      1,
+      2,
+      3,
+      3,
+      4,
+      4,
+      5,
+      5,
+      4,
+      6,
+      6,
+      6,
+      7,
+      8
+    ]
+  },
+  "extra_SDK_region": {
+    "start": "0x80102c14",
+    "end_exclusive": "0x80102f44",
+    "size": 816,
+    "sha256": "c208e80b6808fee7364f3f49c23356a3c4b214225e5879359c631fa5cd7115f6",
+    "pieces": [
+      {
+        "address": "0x80102c14",
+        "size": 16,
+        "kind": "fixed_low_vector_tail_transfer_thunk",
+        "vector": "0xb0",
+        "selector": "0x32",
+        "sha256": "e964e050b512fb720d64bc508f2fe84c5b1dfd2ca78ab0cac5c15838252d466b",
+        "original_name": null
+      },
+      {
+        "address": "0x80102c24",
+        "size": 16,
+        "kind": "fixed_low_vector_tail_transfer_thunk",
+        "vector": "0xb0",
+        "selector": "0x33",
+        "sha256": "15a4c4384ba0fd38769ec0652be194c545bc920d9479c5f4090374604bd07b62",
+        "original_name": null
+      },
+      {
+        "address": "0x80102c34",
+        "size": 16,
+        "kind": "fixed_low_vector_tail_transfer_thunk",
+        "vector": "0xb0",
+        "selector": "0x34",
+        "sha256": "61d9bba43e1510d318c216df826774f814a2d50b789131971d8c44e7ffcc712c",
+        "original_name": null
+      },
+      {
+        "address": "0x80102c44",
+        "size": 16,
+        "kind": "fixed_low_vector_tail_transfer_thunk",
+        "vector": "0xb0",
+        "selector": "0x35",
+        "sha256": "5c075aa8a7ebe5be8018a52058b763faffa0d2351ecfbaa38289a4676649642d",
+        "original_name": null
+      },
+      {
+        "address": "0x80102c54",
+        "size": 16,
+        "kind": "fixed_low_vector_tail_transfer_thunk",
+        "vector": "0xb0",
+        "selector": "0x36",
+        "sha256": "f0a4980cb5e50a9d5c91635595396f286bb4e50ea98b25b5272c8cee640fd6b1",
+        "original_name": null
+      },
+      {
+        "address": "0x80102c64",
+        "size": 16,
+        "kind": "fixed_low_vector_tail_transfer_thunk",
+        "vector": "0xb0",
+        "selector": "0x43",
+        "sha256": "77f77a03b65476edc6855674389c393518987a52cc91c142d071cb4a8a977dd4",
+        "original_name": null
+      },
+      {
+        "address": "0x80102c74",
+        "size": 16,
+        "kind": "fixed_low_vector_tail_transfer_thunk",
+        "vector": "0xb0",
+        "selector": "0x45",
+        "sha256": "b5bbae57e8f339e1e64e67c6b84472719960eb9ce57473231627ad3caf701425",
+        "original_name": null
+      },
+      {
+        "address": "0x80102c84",
+        "size": 412,
+        "kind": "bounded_framed_procedure",
+        "sha256": "e018cfde18eefd48340fc9de54a3818fd5a9533782f0d973889d674a864b686b",
+        "frame_bytes": 40,
+        "RA_save": "0x80102c98",
+        "return_sites": [
+          "0x80102e18"
+        ],
+        "calls": [
+          {
+            "site": "0x80102d30",
+            "target": "0x800ed094"
+          },
+          {
+            "site": "0x80102dd8",
+            "target": "0x800ed094"
+          },
+          {
+            "site": "0x80102dfc",
+            "target": "0x80102f24"
+          }
+        ],
+        "original_name": null,
+        "scope": "Structural entry/return/call context only; dynamic callee and ABI behavior not verified."
+      },
+      {
+        "address": "0x80102e20",
+        "size": 256,
+        "kind": "bounded_framed_procedure",
+        "sha256": "68191d2f469d58f7d085f1f1a47397dfa5bf94c43f6da4d804d89d6e0dd927bd",
+        "frame_bytes": 48,
+        "RA_save": "0x80102e34",
+        "return_sites": [
+          "0x80102f18"
+        ],
+        "calls": [
+          {
+            "site": "0x80102eb8",
+            "target": "0x800ed094"
+          },
+          {
+            "site": "0x80102ef4",
+            "target": "register2"
+          }
+        ],
+        "original_name": null,
+        "scope": "Structural entry/return/call context only; dynamic callee and ABI behavior not verified."
+      },
+      {
+        "address": "0x80102f20",
+        "size": 4,
+        "kind": "zero_alignment_padding",
+        "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      },
+      {
+        "address": "0x80102f24",
+        "size": 16,
+        "kind": "fixed_low_vector_tail_transfer_thunk",
+        "vector": "0xb0",
+        "selector": "0x42",
+        "sha256": "6536f490307d3083867f9d89a5ff355072695e06e95a529a14e4c13d2ffac8ae",
+        "original_name": null
+      },
+      {
+        "address": "0x80102f34",
+        "size": 16,
+        "kind": "fixed_low_vector_tail_transfer_thunk",
+        "vector": "0xa0",
+        "selector": "0x1a",
+        "sha256": "e889d268a4f5d4789e97df1b5eef2d4b6ffe320838366043ab93857342bb08e9",
+        "original_name": null
+      }
+    ]
+  },
+  "limitations": [
+    "The corresponding _remove_ChgclrPAD112B is not the last Japanese SDK code.",
+    "Following table corroborated by2separate normalized code materializers and same64Bpointer/repetition classification as US.",
+    "Procedure names/types/source ownership and BIOS/dynamic-call behavior remain unknown or unverified; no opcode arrays copied."
+  ],
+  "matching_credit": 0
+}

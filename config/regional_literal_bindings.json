@@ -1,0 +1,355 @@
+{
+  "scope": "Three namespaced address aliases in two existing matched bodies; six region values from explicit original reference pairs. No algorithm/local/type/source ownership change.",
+  "binding_input_sha256": "05b35d2ae0340d3f7149f7e59ae05510937190d212227504e9444c8961b0b242",
+  "regions": [
+    {
+      "slug": "ntsc-j",
+      "define": "SF_VERSION_NTSC_J",
+      "exe_sha256": "779c18903711f46795734a33f658ff517ae48eac6197d29ced4c9e703bb155d2",
+      "addresses": [
+        {
+          "macro": "SF_REGIONAL_JOYSTICK_RETREAT_STATE_ADDR",
+          "source": "0x8010bc98",
+          "target": "0x8010c338",
+          "reference_pair_evidence": [
+            {
+              "function": "JoystickGobjIsInFullRetreat",
+              "candidate": "0x80035bc0",
+              "instruction_offset": 28,
+              "kind": "absolute",
+              "source_address": "0x8010bc98",
+              "target_address": "0x8010c338"
+            }
+          ]
+        },
+        {
+          "macro": "SF_REGIONAL_gCASJoystickGobjID_ADDR",
+          "source": "0x801169d4",
+          "target": "0x80117114",
+          "reference_pair_evidence": [
+            {
+              "function": "JoystickGobjIsInFullRetreat",
+              "candidate": "0x80035bc0",
+              "instruction_offset": 8,
+              "kind": "absolute",
+              "source_address": "0x801169d4",
+              "target_address": "0x80117114"
+            }
+          ]
+        },
+        {
+          "macro": "SF_REGIONAL_SAVE_OBJECTIVES_TIMERS_ADDR",
+          "source": "0x80121930",
+          "target": "0x80122050",
+          "reference_pair_evidence": [
+            {
+              "function": "SaveObjectivesNTimersClear",
+              "candidate": "0x800927f8",
+              "instruction_offset": 12,
+              "kind": "absolute",
+              "source_address": "0x80121930",
+              "target_address": "0x80122050"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "pal-e",
+      "define": "SF_VERSION_PAL_E",
+      "exe_sha256": "fea24ce00b8984317bc498fb1ec805d46f3216e2cee0774744a4c2e00bd3bd6b",
+      "addresses": [
+        {
+          "macro": "SF_REGIONAL_JOYSTICK_RETREAT_STATE_ADDR",
+          "source": "0x8010bc98",
+          "target": "0x8010c7b0",
+          "reference_pair_evidence": [
+            {
+              "function": "JoystickGobjIsInFullRetreat",
+              "candidate": "0x80035bc0",
+              "instruction_offset": 28,
+              "kind": "absolute",
+              "source_address": "0x8010bc98",
+              "target_address": "0x8010c7b0"
+            }
+          ]
+        },
+        {
+          "macro": "SF_REGIONAL_gCASJoystickGobjID_ADDR",
+          "source": "0x801169d4",
+          "target": "0x801175bc",
+          "reference_pair_evidence": [
+            {
+              "function": "JoystickGobjIsInFullRetreat",
+              "candidate": "0x80035bc0",
+              "instruction_offset": 8,
+              "kind": "absolute",
+              "source_address": "0x801169d4",
+              "target_address": "0x801175bc"
+            }
+          ]
+        },
+        {
+          "macro": "SF_REGIONAL_SAVE_OBJECTIVES_TIMERS_ADDR",
+          "source": "0x80121930",
+          "target": "0x801224f8",
+          "reference_pair_evidence": [
+            {
+              "function": "SaveObjectivesNTimersClear",
+              "candidate": "0x80092804",
+              "instruction_offset": 12,
+              "kind": "absolute",
+              "source_address": "0x80121930",
+              "target_address": "0x801224f8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "pal-f",
+      "define": "SF_VERSION_PAL_F",
+      "exe_sha256": "059c6cbfabe686555b4bb45c61c3116b42eadbf1ac9c94b10ae4416891c38a95",
+      "addresses": [
+        {
+          "macro": "SF_REGIONAL_JOYSTICK_RETREAT_STATE_ADDR",
+          "source": "0x8010bc98",
+          "target": "0x8010c3a8",
+          "reference_pair_evidence": [
+            {
+              "function": "JoystickGobjIsInFullRetreat",
+              "candidate": "0x80035e64",
+              "instruction_offset": 28,
+              "kind": "absolute",
+              "source_address": "0x8010bc98",
+              "target_address": "0x8010c3a8"
+            }
+          ]
+        },
+        {
+          "macro": "SF_REGIONAL_gCASJoystickGobjID_ADDR",
+          "source": "0x801169d4",
+          "target": "0x8011714c",
+          "reference_pair_evidence": [
+            {
+              "function": "JoystickGobjIsInFullRetreat",
+              "candidate": "0x80035e64",
+              "instruction_offset": 8,
+              "kind": "absolute",
+              "source_address": "0x801169d4",
+              "target_address": "0x8011714c"
+            }
+          ]
+        },
+        {
+          "macro": "SF_REGIONAL_SAVE_OBJECTIVES_TIMERS_ADDR",
+          "source": "0x80121930",
+          "target": "0x80122058",
+          "reference_pair_evidence": [
+            {
+              "function": "SaveObjectivesNTimersClear",
+              "candidate": "0x80092888",
+              "instruction_offset": 12,
+              "kind": "absolute",
+              "source_address": "0x80121930",
+              "target_address": "0x80122058"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "pal-g",
+      "define": "SF_VERSION_PAL_G",
+      "exe_sha256": "9328d77fb8deb83e0c9995fa27932f1928d460dd64c91df11e351545018c9957",
+      "addresses": [
+        {
+          "macro": "SF_REGIONAL_JOYSTICK_RETREAT_STATE_ADDR",
+          "source": "0x8010bc98",
+          "target": "0x8010c418",
+          "reference_pair_evidence": [
+            {
+              "function": "JoystickGobjIsInFullRetreat",
+              "candidate": "0x80035ef0",
+              "instruction_offset": 28,
+              "kind": "absolute",
+              "source_address": "0x8010bc98",
+              "target_address": "0x8010c418"
+            }
+          ]
+        },
+        {
+          "macro": "SF_REGIONAL_gCASJoystickGobjID_ADDR",
+          "source": "0x801169d4",
+          "target": "0x801171ac",
+          "reference_pair_evidence": [
+            {
+              "function": "JoystickGobjIsInFullRetreat",
+              "candidate": "0x80035ef0",
+              "instruction_offset": 8,
+              "kind": "absolute",
+              "source_address": "0x801169d4",
+              "target_address": "0x801171ac"
+            }
+          ]
+        },
+        {
+          "macro": "SF_REGIONAL_SAVE_OBJECTIVES_TIMERS_ADDR",
+          "source": "0x80121930",
+          "target": "0x80122140",
+          "reference_pair_evidence": [
+            {
+              "function": "SaveObjectivesNTimersClear",
+              "candidate": "0x800928f8",
+              "instruction_offset": 12,
+              "kind": "absolute",
+              "source_address": "0x80121930",
+              "target_address": "0x80122140"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "pal-i",
+      "define": "SF_VERSION_PAL_I",
+      "exe_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+      "addresses": [
+        {
+          "macro": "SF_REGIONAL_JOYSTICK_RETREAT_STATE_ADDR",
+          "source": "0x8010bc98",
+          "target": "0x8010c7f8",
+          "reference_pair_evidence": [
+            {
+              "function": "JoystickGobjIsInFullRetreat",
+              "candidate": "0x80035ebc",
+              "instruction_offset": 28,
+              "kind": "absolute",
+              "source_address": "0x8010bc98",
+              "target_address": "0x8010c7f8"
+            }
+          ]
+        },
+        {
+          "macro": "SF_REGIONAL_gCASJoystickGobjID_ADDR",
+          "source": "0x801169d4",
+          "target": "0x801175ac",
+          "reference_pair_evidence": [
+            {
+              "function": "JoystickGobjIsInFullRetreat",
+              "candidate": "0x80035ebc",
+              "instruction_offset": 8,
+              "kind": "absolute",
+              "source_address": "0x801169d4",
+              "target_address": "0x801175ac"
+            }
+          ]
+        },
+        {
+          "macro": "SF_REGIONAL_SAVE_OBJECTIVES_TIMERS_ADDR",
+          "source": "0x80121930",
+          "target": "0x80122618",
+          "reference_pair_evidence": [
+            {
+              "function": "SaveObjectivesNTimersClear",
+              "candidate": "0x800928ec",
+              "instruction_offset": 12,
+              "kind": "absolute",
+              "source_address": "0x80121930",
+              "target_address": "0x80122618"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "pal-s",
+      "define": "SF_VERSION_PAL_S",
+      "exe_sha256": "033855451bee8b18dc00d99e0ec8586be880f00f644b687bcd01dbbc11edd45e",
+      "addresses": [
+        {
+          "macro": "SF_REGIONAL_JOYSTICK_RETREAT_STATE_ADDR",
+          "source": "0x8010bc98",
+          "target": "0x8010c8f0",
+          "reference_pair_evidence": [
+            {
+              "function": "JoystickGobjIsInFullRetreat",
+              "candidate": "0x80035fb4",
+              "instruction_offset": 28,
+              "kind": "absolute",
+              "source_address": "0x8010bc98",
+              "target_address": "0x8010c8f0"
+            }
+          ]
+        },
+        {
+          "macro": "SF_REGIONAL_gCASJoystickGobjID_ADDR",
+          "source": "0x801169d4",
+          "target": "0x801176b4",
+          "reference_pair_evidence": [
+            {
+              "function": "JoystickGobjIsInFullRetreat",
+              "candidate": "0x80035fb4",
+              "instruction_offset": 8,
+              "kind": "absolute",
+              "source_address": "0x801169d4",
+              "target_address": "0x801176b4"
+            }
+          ]
+        },
+        {
+          "macro": "SF_REGIONAL_SAVE_OBJECTIVES_TIMERS_ADDR",
+          "source": "0x80121930",
+          "target": "0x80122670",
+          "reference_pair_evidence": [
+            {
+              "function": "SaveObjectivesNTimersClear",
+              "candidate": "0x800929e4",
+              "instruction_offset": 12,
+              "kind": "absolute",
+              "source_address": "0x80121930",
+              "target_address": "0x80122670"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "body_changes": [
+    {
+      "name": "JoystickGobjIsInFullRetreat",
+      "source_path": "src/recovered/upstream_named_reuse.c",
+      "old_body_sha256": "2928fd9bde4db478df8f6f8e2ad666e9c0dc282cacb001c5b7419735af691b14",
+      "new_body_sha256": "f3de93f9f69c1984e161ced60cfbd1343a8a74a297c207b2d091d54cfeab8c05",
+      "replacements": [
+        {
+          "original": "SF_ADDR_gCASJoystickGobjID",
+          "replacement": "SF_REGIONAL_gCASJoystickGobjID_ADDR",
+          "count": 1
+        },
+        {
+          "original": "SF_UPSTREAM_RETREAT_STATE_ADDR",
+          "replacement": "SF_REGIONAL_JOYSTICK_RETREAT_STATE_ADDR",
+          "count": 1
+        }
+      ],
+      "algorithm_changes": 0
+    },
+    {
+      "name": "SaveObjectivesNTimersClear",
+      "source_path": "src/recovered/upstream_named_reuse.c",
+      "old_body_sha256": "fd48b56f03828595a584fb691cec03fbeef602cad78450e416823a50a0f79493",
+      "new_body_sha256": "26032055a24008e8a3a8f017a1ea13b1996644983f8b0199e5c679fb023f6cf9",
+      "replacements": [
+        {
+          "original": "SF_UPSTREAM_SAVE_STATE_ADDR",
+          "replacement": "SF_REGIONAL_SAVE_OBJECTIVES_TIMERS_ADDR",
+          "count": 8
+        }
+      ],
+      "algorithm_changes": 0
+    }
+  ],
+  "requires_canonical_version_flag_whitelist": true,
+  "integration_note": "The reviewed CAS macro spelling preserves the prototype MAP identifier. Existing retreat/save aliases forward to these address-only views. Root shared builds independently regenerate their own linked fingerprints; private proposal proofs are not copied as integrated proof."
+}

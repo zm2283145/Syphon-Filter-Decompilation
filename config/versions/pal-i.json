@@ -1,0 +1,5471 @@
+{
+  "version": "SCES_019.13_MAIN",
+  "scope": "Main executable core .text only; excludes overlays and data",
+  "function_inventory": "config/versions/pal-i_inventory.json",
+  "original_executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+  "text_start": "0x80014ddc",
+  "text_end_exclusive": "0x80103404",
+  "text_size": 976424,
+  "text_sha256": "3a38af34fb234a1b46f3e7790ad8b4521bca28616147c554b5e4d1d800cf261b",
+  "boundary_evidence": {
+    "startup": {
+      "value": "0x80116944",
+      "producer_sites": [
+        "0x800e4940",
+        "0x800e4944"
+      ],
+      "reachable": true,
+      "header_gp": "0x0",
+      "startup_entry": "0x800e48c4",
+      "startup_extent": 168,
+      "startup_sha256": "2c5ea8e0e4eb123a194ec297ce4cfbe99b961deba6a1d557e7f77b16dc3c7ba0",
+      "normalized_equal_known_startup": true,
+      "call_before_terminal_break": [
+        {
+          "site": "0x800e4960",
+          "target": "0x80014ddc"
+        }
+      ],
+      "other_unknown_edges": []
+    },
+    "SDK_tail_symbol_from_baseline": "_remove_ChgclrPAD",
+    "SDK_tail_candidates": [
+      {
+        "address": "0x80103394",
+        "size": 112,
+        "target_sha256": "33b2c4b12d4b661d2f77712df4025c6c3880cc1491bdec163a70d881a484342a",
+        "raw_identical": false,
+        "normalized_equal": true,
+        "following_data_sha256": "be09e198995c5bfd605619a8f4d85cb7348f7354aa09e7c176cacc2a54d5f552",
+        "following_data_pointer_signature": {
+          "pointer_words": 16,
+          "core_pointer_words": 14,
+          "zero_words": 0,
+          "repeat_pattern": [
+            0,
+            1,
+            1,
+            2,
+            3,
+            3,
+            4,
+            4,
+            5,
+            5,
+            4,
+            6,
+            6,
+            6,
+            7,
+            8
+          ]
+        },
+        "following_signature_agrees": true,
+        "terminal_JR_RA_delay_then_padding": true
+      }
+    ]
+  },
+  "compiler": "gcc-2.7.2-cdk",
+  "compiler_flags": [
+    "-quiet",
+    "-O2",
+    "-G8",
+    "-mips1",
+    "-mcpu=3000",
+    "-msoft-float"
+  ],
+  "assembler_version": "2.77",
+  "functions": [
+    {
+      "name": "CameraGetDisplay",
+      "address": "0x80018cb4",
+      "size": 44,
+      "target_sha256": "9794a86f96a56f37b1d3f71a504116a614bd097365c69ea29cbff43e0d4a1703",
+      "regional_reuse": {
+        "source_address": "0x80018430",
+        "source_target_sha256": "7f98f4515545405409a72da2cff3540d44a06744902731750fdf3251f9156de5",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "CameraSetDisplayRegion",
+      "address": "0x80018ce0",
+      "size": 52,
+      "target_sha256": "443e17e6c2ecf66bb0b72434aefe58048da23ad4217f4fc05f8a7c9e422b79c6",
+      "regional_reuse": {
+        "source_address": "0x8001845C",
+        "source_target_sha256": "bf5142507ca3022ec201a42fb77f448eafab19e50ebe0f38f3a9baa4b50acca3",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "CameraSetDisplayPriority",
+      "address": "0x80018d14",
+      "size": 44,
+      "target_sha256": "4c930cd1c8cc2729b408184afa3390769b79f4ad283166e06b5afe8d0ff87689",
+      "regional_reuse": {
+        "source_address": "0x80018490",
+        "source_target_sha256": "99cd41be69f7ade23b931b08b980f33536aca6563db4364f33097f460ac8e550",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "CameraSetLeadFrameOffset",
+      "address": "0x80019198",
+      "size": 40,
+      "target_sha256": "657aadfb468d45fb183182525d5be70310b704b9e1836f3056aa3561eefef1e5",
+      "regional_reuse": {
+        "source_address": "0x80018914",
+        "source_target_sha256": "657aadfb468d45fb183182525d5be70310b704b9e1836f3056aa3561eefef1e5",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "CameraSetWatchFrameOffset",
+      "address": "0x800191c0",
+      "size": 40,
+      "target_sha256": "caa185a92544f3477e220f4e80582b9df8846f618bb21982fd29145d4c736046",
+      "regional_reuse": {
+        "source_address": "0x8001893C",
+        "source_target_sha256": "caa185a92544f3477e220f4e80582b9df8846f618bb21982fd29145d4c736046",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "CameraSetParent",
+      "address": "0x800191e8",
+      "size": 48,
+      "target_sha256": "66eb83a04edc1f6ccdd76c5bfa37c7d5ad2378560d3cb3c327f68018ddd83ff1",
+      "regional_reuse": {
+        "source_address": "0x80018964",
+        "source_target_sha256": "4b43cbfee9c46626fe1322837812aebf263801614af662bd589ca520b1e4516f",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSTextureSetSpriteDimensions",
+      "address": "0x800deddc",
+      "size": 32,
+      "target_sha256": "9bffc5cf69dd73b0538971cd5d024445ab2a0541a656b80a608f550121ec9568",
+      "regional_reuse": {
+        "source_address": "0x800DE2BC",
+        "source_target_sha256": "849edf1d2022209109d518851ad5e8f36d10346a0abe9674d4e3a2a7e1b086e1",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSAnimGetBox",
+      "address": "0x800d9980",
+      "size": 80,
+      "target_sha256": "e21860019330052a01827916c8d3768f2d060a0aa56e2a94194bdad92110f4f5",
+      "regional_reuse": {
+        "source_address": "0x800D8E60",
+        "source_target_sha256": "e21860019330052a01827916c8d3768f2d060a0aa56e2a94194bdad92110f4f5",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSAnimSetBox",
+      "address": "0x800d9b28",
+      "size": 76,
+      "target_sha256": "cfc6a121100be76f736e9426c0212705b34841429d7c568e72ff5ffea62b2386",
+      "regional_reuse": {
+        "source_address": "0x800D9008",
+        "source_target_sha256": "cfc6a121100be76f736e9426c0212705b34841429d7c568e72ff5ffea62b2386",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSAnimGetFrame",
+      "address": "0x800d99d0",
+      "size": 32,
+      "target_sha256": "4c742c62d4caebbf3304158d57549889c704bd78e9241b63a3eef8d350b0bc16",
+      "regional_reuse": {
+        "source_address": "0x800D8EB0",
+        "source_target_sha256": "44aa9cda3b013acbcd03a2e2bd54f1afbde33cbd68626beac22ff5f4ae58c6a9",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSFrameLinkParent",
+      "address": "0x800cc620",
+      "size": 52,
+      "target_sha256": "d352d1f844590e6da8f90a4bde64a2233f96a158ce6941198a0671851c65d9e7",
+      "regional_reuse": {
+        "source_address": "0x800CBF10",
+        "source_target_sha256": "d352d1f844590e6da8f90a4bde64a2233f96a158ce6941198a0671851c65d9e7",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSTextureSetSpriteTransparency",
+      "address": "0x800dee3c",
+      "size": 108,
+      "target_sha256": "d7d7f8f9ef5de02e70d8c8f97ad038bf8bb57a19aa6f57d959a510d6d2ff9037",
+      "regional_reuse": {
+        "source_address": "0x800DE31C",
+        "source_target_sha256": "0d75c956e0888831c9d604d1cf4cb75b1efb08e2805af2c3a98b24b80e050e2b",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "GameCameraShakeModifyMagnitude",
+      "address": "0x80021128",
+      "size": 40,
+      "target_sha256": "72709ca6b836089e5e62307074f7b5b17f721c969fd50463b2e1a91e29595db2",
+      "regional_reuse": {
+        "source_address": "0x800208A4",
+        "source_target_sha256": "72709ca6b836089e5e62307074f7b5b17f721c969fd50463b2e1a91e29595db2",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "PhysicsGobjBasicInit",
+      "address": "0x80022c64",
+      "size": 56,
+      "target_sha256": "9130325da5fe124f5c216a3071e007e32e10c2ada4d58487ef176592dd1d4b7e",
+      "regional_reuse": {
+        "source_address": "0x800223E0",
+        "source_target_sha256": "29c8f62ae20febb4ccdd5edf60a7f481ada73faaf5dc5dcf1475a4a007d504da",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "TargetClear",
+      "address": "0x80033d74",
+      "size": 60,
+      "target_sha256": "1e51269168dcc7bd5be4cdc7db755f612f326958718dfb3963501946d486c923",
+      "regional_reuse": {
+        "source_address": "0x800334F0",
+        "source_target_sha256": "1e51269168dcc7bd5be4cdc7db755f612f326958718dfb3963501946d486c923",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "TextComputeChecksum",
+      "address": "0x80086f58",
+      "size": 48,
+      "target_sha256": "d34239e0cae37aab1d0912b7942a4e342d0b471fd8d52d6fb6da6f767519617a",
+      "regional_reuse": {
+        "source_address": "0x800865BC",
+        "source_target_sha256": "d34239e0cae37aab1d0912b7942a4e342d0b471fd8d52d6fb6da6f767519617a",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "PickupSetDataIDs",
+      "address": "0x8008cf38",
+      "size": 40,
+      "target_sha256": "13bdc186c3a157a04134698ff116c94dd1b7952855a670829c495b1c88381bd3",
+      "regional_reuse": {
+        "source_address": "0x8008C900",
+        "source_target_sha256": "d498f7bd316fd75df73f8f66b1c2170d2982b371f8acb9e0e069c76d4feed8fa",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "CameraDisplay",
+      "address": "0x80018c0c",
+      "size": 76,
+      "target_sha256": "46dda321234a126b522ac0e9c34c904c93e8ecc3c0e6188d62e52fdb1185752b",
+      "compiler": "gcc-2.7.2-psx",
+      "regional_reuse": {
+        "source_address": "0x80018388",
+        "source_target_sha256": "e58c5df98cee96c0f7b5dcca8d308a87cf823095e19971395ae86133937e7241",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSMath_VectorNegate",
+      "address": "0x800da984",
+      "size": 56,
+      "target_sha256": "36189328d5b9620381b24bbadcf2baf128cbde7bd4641898960d914de357ba15",
+      "regional_reuse": {
+        "source_address": "0x800D9E64",
+        "source_target_sha256": "36189328d5b9620381b24bbadcf2baf128cbde7bd4641898960d914de357ba15",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSListFind",
+      "address": "0x800df0c0",
+      "size": 64,
+      "target_sha256": "d599f4587ed538c73b4de0d1f09b309d108ff0adef35d3a40c3c5957ee42c60d",
+      "regional_reuse": {
+        "source_address": "0x800DE5A0",
+        "source_target_sha256": "d599f4587ed538c73b4de0d1f09b309d108ff0adef35d3a40c3c5957ee42c60d",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSListCount",
+      "address": "0x800df2fc",
+      "size": 32,
+      "target_sha256": "1d77d93a79b13e77ebeb6a6854abee40f36248741bfad2471f564e6e2401ca61",
+      "regional_reuse": {
+        "source_address": "0x800DE7DC",
+        "source_target_sha256": "1d77d93a79b13e77ebeb6a6854abee40f36248741bfad2471f564e6e2401ca61",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSMiscMemset",
+      "address": "0x800df31c",
+      "size": 40,
+      "target_sha256": "38b602269ca0754bfcd254c6039b2f585b106ad5dbba22dd2bf8b95e4618ceb2",
+      "regional_reuse": {
+        "source_address": "0x800DE7FC",
+        "source_target_sha256": "38b602269ca0754bfcd254c6039b2f585b106ad5dbba22dd2bf8b95e4618ceb2",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSFileGetFileSize",
+      "address": "0x800dfc3c",
+      "size": 44,
+      "target_sha256": "10de6e7b9c83f6352646d19b81f8b9dc3c9d7bfc2bafb1d3f1eb14ae7252e935",
+      "regional_reuse": {
+        "source_address": "0x800DF11C",
+        "source_target_sha256": "dd545d06d6ac99d199c2de96f9202d89a4c7b02ead0498748ed59aafbb37248f",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSFileGetBufferSize",
+      "address": "0x800dfc68",
+      "size": 80,
+      "target_sha256": "4efefce6890204a2d70285de941bb226b2be0042e5e78d78a7a642bae3596018",
+      "regional_reuse": {
+        "source_address": "0x800DF148",
+        "source_target_sha256": "54af0ccbf1ea8639639bda45b046266f42fa4886ad4b99a057279003ed829eae",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSHogGetBlockCount",
+      "address": "0x800e07f0",
+      "size": 36,
+      "target_sha256": "43a70a8fa6ffdd36e5cbbb8e123f05c33416a2c3d0153521b0b47400075ca9c6",
+      "regional_reuse": {
+        "source_address": "0x800DFCD0",
+        "source_target_sha256": "43a70a8fa6ffdd36e5cbbb8e123f05c33416a2c3d0153521b0b47400075ca9c6",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "CameraActivateAndDisplay",
+      "address": "0x80018c58",
+      "size": 92,
+      "target_sha256": "77c9cf5a298cc34241825a1df6f65a1fe9310e73d31421c97a6f59770d2a6b61",
+      "compiler": "gcc-2.7.2-psx",
+      "regional_reuse": {
+        "source_address": "0x800183D4",
+        "source_target_sha256": "e2c9ef0c40d30ba4b13e8df8a94227d4e58b843ad4104b9980af16d54d2688fb",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "CameraActivate",
+          "CameraDisplay"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "GameCameraDisplay",
+      "address": "0x80020a04",
+      "size": 40,
+      "target_sha256": "f31d0f4ceaa830f95c9ff42bf75a91cbe86677baf3a54ff07b116b31d2a35b67",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "regional_reuse": {
+        "source_address": "0x80020180",
+        "source_target_sha256": "f7a617d74e6d29a1496e6569aac82dc64daf9752376cf4d1d7bee0cbfcb3b7af",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "CameraDisplay",
+          "gCamera"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "GameCameraActivate",
+      "address": "0x80020984",
+      "size": 128,
+      "target_sha256": "bc5ebdc36672889b06332b06f5a1cbb1b8ffe51c4e243699b3f83d9571db0690",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "regional_reuse": {
+        "source_address": "0x80020100",
+        "source_target_sha256": "6dc4b8105cb0ba2331f2f0158be3074cd5d070aa4ef5547713a795d388d3e2dd",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "CameraActivate",
+          "GameCameraSetModeDefault",
+          "gCamera",
+          "sf_game_camera_control"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "GameCameraActivateAndDisplay",
+      "address": "0x80020a2c",
+      "size": 52,
+      "target_sha256": "43f3be2accd57da881aec1e51cbf53aefcffea430c8d63ac75de7c4436fe89aa",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "regional_reuse": {
+        "source_address": "0x800201A8",
+        "source_target_sha256": "ad1ca133bc806bd94d8a603092f02feea23256f8dcddc8eb48e4c5e7cb71e94b",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "GameCameraActivate",
+          "GameCameraDisplay"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "CameraActivate",
+      "address": "0x80018b44",
+      "size": 200,
+      "target_sha256": "5696557390471fa5c39c6f90db406a49556a5560eaf7842d5a049e6d2b5f6a20",
+      "compiler": "gcc-2.7.2-psx",
+      "regional_reuse": {
+        "source_address": "0x800182C0",
+        "source_target_sha256": "95e6ac82e5ea31b8a9a3ac9d97be697faaf036485c168770c2902da9088467c3",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "gCameraList"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "GameCameraSetModeDefault",
+      "address": "0x8001d274",
+      "size": 148,
+      "target_sha256": "0d95b6dfd1f1af2a4a936f380b51577049a5fa4880e66eeedad0f48f775f4629",
+      "compiler": "gcc-2.7.2-psx",
+      "regional_reuse": {
+        "source_address": "0x8001C9F0",
+        "source_target_sha256": "6e15ff40a8169af626731a6ed2e36df8009c9d615be1c5ccb5c6632ca7d93b74",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "sf_game_camera_control",
+          "sub_8001B584",
+          "sub_8001C780",
+          "sub_8001C838"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "sub_8001C780",
+      "address": "0x8001d004",
+      "size": 184,
+      "target_sha256": "437a848c5ea9bf089a589f03b0a145fb96e2e86e812d8b0893a8f0dbb478039f",
+      "compiler": "gcc-2.7.2-psx",
+      "regional_reuse": {
+        "source_address": "0x8001C780",
+        "source_target_sha256": "13246520e31ccbbdf9ba29221fe222443089654cf71021bca494dfcb1a14158a",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "sf_game_camera_control"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "sub_8001C838",
+      "address": "0x8001d0bc",
+      "size": 280,
+      "target_sha256": "8a8e93df27060977bcf47cc4d413e163a683ed3f74498c83d592275e31573396",
+      "compiler": "gcc-2.7.2-psx",
+      "regional_reuse": {
+        "source_address": "0x8001C838",
+        "source_target_sha256": "f1f71b6d897f0bc535525a36394b5eb52424df5af0d76fc40075316423332cc3",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "GameSysJoystickSetMode",
+          "sf_game_camera_control"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "CameraAccessMoveInfo",
+      "address": "0x80019218",
+      "size": 104,
+      "target_sha256": "274c27f4474a3b497b3032365e78b25df2e619521354072c966ff8542f55edf9",
+      "compiler": "gcc-2.7.2-psx",
+      "regional_reuse": {
+        "source_address": "0x80018994",
+        "source_target_sha256": "18b31fd0be23a07a9a01019862e2e6adb5a06b3ce46563cb9e063c4fc722f47b",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "sub_80018A70"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "sub_80018BCC",
+      "address": "0x80019450",
+      "size": 64,
+      "target_sha256": "7c1f813650bcf936a3592d83d35e96eea8f3ac45abe542ce24fb8b7df732eec0",
+      "regional_reuse": {
+        "source_address": "0x80018BCC",
+        "source_target_sha256": "2a37525fbae6c859c76985e258585db075ac72620c3dfee62531608dc4d08f44",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "sub_80018CFC"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "sub_80018C0C",
+      "address": "0x80019490",
+      "size": 96,
+      "target_sha256": "f7dd400f9307b5dfd81eb2f624808df3b6eb0b3c3ce4622e7a7ece361f1ee268",
+      "regional_reuse": {
+        "source_address": "0x80018C0C",
+        "source_target_sha256": "80f56bbfc50c05395932e83d805bbfbf8d2f141ed23aab5e752326f14e3e0ca1",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "sub_80018CFC",
+          "sub_80018D68"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "sub_80018CFC",
+      "address": "0x80019580",
+      "size": 108,
+      "target_sha256": "b138f14546cb7acf21e20638d80ea544dad2452760596d69d4e6946343f43f50",
+      "regional_reuse": {
+        "source_address": "0x80018CFC",
+        "source_target_sha256": "d0ab732c22b797b8e2552d82dd1acb6172eb5e324ed7cee756060cc9f28c6dfa",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "sub_80018D68",
+      "address": "0x800195ec",
+      "size": 272,
+      "target_sha256": "f553ae466570a131d35944930754daf1199be34c04b3e7497d9dcc3522289fa2",
+      "regional_reuse": {
+        "source_address": "0x80018D68",
+        "source_target_sha256": "fef0a3b922d9b96dae274b805bfea1c6970396904738ccd7fcba334c79c352d0",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "sub_80018C6C",
+      "address": "0x800194f0",
+      "size": 144,
+      "target_sha256": "52ec06a47d3beef6e9b64a3b42208ebf21a6ac990a4fd969e7f492fe1fe7f67b",
+      "compiler": "gcc-2.7.2-psx",
+      "regional_reuse": {
+        "source_address": "0x80018C6C",
+        "source_target_sha256": "c6969a7318cacef1dc783e543cdfe441efe9a4adecc7be7110c4d7f0b82d0fcc",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "sub_80018CFC",
+          "sub_80018E78",
+          "sub_80018EF4",
+          "sub_80018F3C"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "sub_80018E78",
+      "address": "0x800196fc",
+      "size": 124,
+      "target_sha256": "e879062bfafab91c68698bba8a4025dce87970bab800f313526df5c615523c0c",
+      "regional_reuse": {
+        "source_address": "0x80018E78",
+        "source_target_sha256": "507624d06480facf81d90d6b5dc7f8ecb8b1d2ef7cb6229ac96e6d760a6432a7",
+        "selection": "unique_actual_reference_target_disambiguates_full_normalized_window",
+        "dependencies": [
+          "sub_80018FB8",
+          "sub_8001902C",
+          "sub_800191F0"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "sub_80018EF4",
+      "address": "0x80019778",
+      "size": 72,
+      "target_sha256": "86d602771781486b49061daf6c855e0c24cc84a8b5ca82a7f0b7edda2e4d8b00",
+      "regional_reuse": {
+        "source_address": "0x80018EF4",
+        "source_target_sha256": "e396a403dac0ff17b3f13b35470ed68957530a05abe286e025578d1adbd40e89",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "sub_800193EC"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "sub_80018F3C",
+      "address": "0x800197c0",
+      "size": 124,
+      "target_sha256": "639220c11c0b21297ccc71c2844a1af3197cc08e7f57ee0c45e990766c4c1354",
+      "regional_reuse": {
+        "source_address": "0x80018F3C",
+        "source_target_sha256": "c8749c4398d95647e3946e69a356a56896070272fe2a322948d6b4a634b1bb4f",
+        "selection": "unique_actual_reference_target_disambiguates_full_normalized_window",
+        "dependencies": [
+          "sub_80019550",
+          "sub_80019580",
+          "sub_800195D8"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "sub_80018FB8",
+      "address": "0x8001983c",
+      "size": 116,
+      "target_sha256": "8f147b4a2cc5c8ee5f337efe51ccb1ffdbc521fec2e00ff4b9fe7905c35b7235",
+      "compiler": "gcc-2.7.2-psx",
+      "regional_reuse": {
+        "source_address": "0x80018FB8",
+        "source_target_sha256": "fd3cb4f537c13b17ccdd587138ee8ad8e98f27c5f138617303d61982d75fb694",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "sub_800196E4"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "sub_80019550",
+      "address": "0x80019dd4",
+      "size": 48,
+      "target_sha256": "40b41438b086668b54a95ed7306da65e4693e09b4b629da3a772dbfbed5b0675",
+      "regional_reuse": {
+        "source_address": "0x80019550",
+        "source_target_sha256": "443ac2550f307c945dd4e38d9b2ed45c7cf0592fe541fab6a952e884909043d0",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "sub_80018FB8"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "sub_80019580",
+      "address": "0x80019e04",
+      "size": 88,
+      "target_sha256": "4acaa2eb84ab0a54afdd64ac2523dc388f266901f27d2e5a22e375ff0e8530fc",
+      "regional_reuse": {
+        "source_address": "0x80019580",
+        "source_target_sha256": "6a8c0f7442c168ae63317125f6e69255e69b32fa6f0e2927a62fc4e15d4b5ffa",
+        "selection": "unique_actual_reference_target_disambiguates_full_normalized_window",
+        "dependencies": [
+          "sub_8001902C"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "sub_800195D8",
+      "address": "0x80019e5c",
+      "size": 88,
+      "target_sha256": "86d8e8112b16dca718a4a67f2ad86476a8d66336d0a1fcda7affe78a4acab33f",
+      "regional_reuse": {
+        "source_address": "0x800195D8",
+        "source_target_sha256": "31171635eb53cc56b3843304c862afbc5fe656d53d6f0dec920567310d8b6a15",
+        "selection": "unique_actual_reference_target_disambiguates_full_normalized_window",
+        "dependencies": [
+          "sub_800191F0"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "sub_800196E4",
+      "address": "0x80019f68",
+      "size": 132,
+      "target_sha256": "550428a443f1b2d7f6765fccc5d50095716ab11df3863deeefd95a5c85f82a54",
+      "compiler": "gcc-2.7.2-psx",
+      "regional_reuse": {
+        "source_address": "0x800196E4",
+        "source_target_sha256": "9c63792a32bbeb4559af22c8526a6b939505e31b3ed690d8ddb9dc5f870f1db9",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "CameraSetLeadFrame",
+      "address": "0x80019088",
+      "size": 136,
+      "target_sha256": "8151c67f19b97bd8c04c0594cfab61acf04ed65b74be13d080f361ad31461318",
+      "regional_reuse": {
+        "source_address": "0x80018804",
+        "source_target_sha256": "8dd0e0499c6bc6004b8d8e17f67b1b42f6a6c38985fce6286e767a733a6931cd",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "sub_80019D60"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "CameraSetWatchFrame",
+      "address": "0x80019110",
+      "size": 136,
+      "target_sha256": "7eeb6052c28fba93be5cd928c8f72a8fe00fa5677455439c4c9f34c333c0f900",
+      "regional_reuse": {
+        "source_address": "0x8001888C",
+        "source_target_sha256": "068e5996f06b79ae901d83b6065a39c0dcff36275f22f66a4b7103a41d18af36",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "sub_80019DBC"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "sub_80019D60",
+      "address": "0x8001a5e4",
+      "size": 92,
+      "target_sha256": "4e3f1a13a0fc3a52afb05f0216bcc6c4d85b681304cf2fe622999e2d371acbab",
+      "regional_reuse": {
+        "source_address": "0x80019D60",
+        "source_target_sha256": "bb3c8eff286b9e80502b42eaff1f657ea54d0ce64b0873c29c2cbea54c5c48fc",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "EGSFrameGetOrientation",
+          "sub_80019A3C",
+          "sub_80019B94"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "sub_80019DBC",
+      "address": "0x8001a640",
+      "size": 92,
+      "target_sha256": "bac1588df8b16ec73ccde7790ce9f793464bb03ad71aa5ca3ddbb8b2cf8bc46d",
+      "regional_reuse": {
+        "source_address": "0x80019DBC",
+        "source_target_sha256": "4d3704ae156a37758d192168f421c48913efca8510275810e2039240abbe0580",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "EGSFrameGetOrientation",
+          "sub_80019A3C",
+          "sub_80019B94"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "sub_80019A3C",
+      "address": "0x8001a2c0",
+      "size": 344,
+      "target_sha256": "b4029625a5e29617d3d7491ebd96eebedf90437bdd2ed32210751a182f520edb",
+      "regional_reuse": {
+        "source_address": "0x80019A3C",
+        "source_target_sha256": "2bbabcb510b3739e8d0844979aad3c5f99259d7b0375ac562f355ef34ff33340",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "EGSMath_VectorINTtoFIX"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSMath_VectorINTtoFIX",
+      "address": "0x800d9fe8",
+      "size": 56,
+      "target_sha256": "2e7c4a28ada541a0d3f7656513eefdaea31952b8fdf4ea3f71242be333395803",
+      "regional_reuse": {
+        "source_address": "0x800D94C8",
+        "source_target_sha256": "2e7c4a28ada541a0d3f7656513eefdaea31952b8fdf4ea3f71242be333395803",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSFrameGetPosition",
+      "address": "0x800dd2a0",
+      "size": 300,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "1933e51ca9a51075c19f0f360a1b2db0397e2618aec25df6ff076f9aced6c293",
+      "prototype_target_sha256": "510fc400f0ed999b74f7695543ecbea0b7d93e7687bc30cdc8c0192296835eba",
+      "regional_reuse": {
+        "source_address": "0x800DC780",
+        "source_target_sha256": "e8ffb683cfdbbbe2675ee46019febb030b8d074352499d0db739c76299b85bff",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "ApplyMatrixLV",
+          "EGSMath_MatrixInvert"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSFrameSetPosition",
+      "address": "0x800dd3cc",
+      "size": 204,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "3747602aa8d7811a60f16cf57bc71c8edc359d9cafa5699297c24f9fe6f2c473",
+      "prototype_target_sha256": "2acc8fed828a09d36f6343a18da8757f5202a2e74bd3f106b7fdf46dc7e4742a",
+      "regional_reuse": {
+        "source_address": "0x800DC8AC",
+        "source_target_sha256": "b2fab22088dbeba5c534dd4006c238ca83b14ea6be198863d3566e623e976191",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "EGSFrameTransformPoint"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSFrameGetOrientation",
+      "address": "0x800dd250",
+      "size": 80,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "dfe573feb3bfe5b0373e49b31ac64a044b21f312250217af69f83bd14cb2fe8c",
+      "prototype_target_sha256": "76e04e967d999ebc018453cea9303b3f093f3cb8637d1b0e4316520cebd3bbed",
+      "regional_reuse": {
+        "source_address": "0x800DC730",
+        "source_target_sha256": "87e660051105c224f235113725a0bbe1c8ad616deda7f1837e2ce8c72dad815f",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "EGSFrameGetRotationMatrix"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSFrameGetRotationMatrix",
+      "address": "0x800dc500",
+      "size": 500,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "53000dab4aafbc7a2e3371f955f1fb668b89abfd7018e4c9729e165e6f999c81",
+      "prototype_target_sha256": "9e7e7af4acf2f367af1fdba3963ed4ce9e16c99123bfc82e3464761aae9123f8",
+      "regional_reuse": {
+        "source_address": "0x800DB9E0",
+        "source_target_sha256": "4f0f6b71334b553ebb9cb2debe537731be2204caec645c90e3591170305c8bf3",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "MulMatrix0",
+          "TransposeMatrix",
+          "gEGSIdentityMatrix"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "sub_8001902C",
+      "address": "0x800198b0",
+      "size": 452,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "38dda6a2751051630ca1b6a40734c06634507529a0797faa8b9d1edaaab84ebe",
+      "prototype_target_sha256": "d71089f3a6d8f14309a751a32c88f9dda0be9df19c47e8b76d01aee172640792",
+      "regional_reuse": {
+        "source_address": "0x8001902C",
+        "source_target_sha256": "321a4b137c9bff76046a225ee1e1e2c9d16c155e5cb36fdb2268f54e08c132ba",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "EGSFrameGetMatrix",
+          "EGSGeometry_ReverseTransformVector",
+          "sub_800196E4"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "sub_800191F0",
+      "address": "0x80019a74",
+      "size": 508,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "1c623e229d9c2543ad51b3d7a3a8510bc4236d7147c74400d6ad87986b1143f0",
+      "prototype_target_sha256": "2fbfd53439d2bff1ed6e210317e075812a34687578868a87138110e42b9882f7",
+      "regional_reuse": {
+        "source_address": "0x800191F0",
+        "source_target_sha256": "0a0856f5667397119f6e4e00952e196195cac17a53cd89f11933621812e982ab",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "sub_80019630",
+          "sub_800196AC",
+          "sub_800196E4"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "sub_800193EC",
+      "address": "0x80019c70",
+      "size": 356,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "7174e363e9adb8036ddface7db9dc7b0316875a84ef03da451a9d03995c2adee",
+      "prototype_target_sha256": "ba7a26949fd0115c5452a69e6e09506e49669437619afdd16a62bcc4fac6e86b",
+      "regional_reuse": {
+        "source_address": "0x800193EC",
+        "source_target_sha256": "7baca258e193d2eb59923d163d10cc752c29a217ab6318c29af632c6501c3935",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "EGSFrameGetMatrix",
+          "EGSGeometryFIX_VectorGetAngleFromXZPlane",
+          "EGSGeometry_ReverseTransformVector",
+          "EGSGeometry_VectorGetXZAngleFromZAxis",
+          "sub_800191F0"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSGeometry_ReverseTransformVector",
+      "address": "0x800e2e58",
+      "size": 40,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "45bae09ac9ea58a5b52d19f919e968409a67527023bcdc5b35a2ba822c23b8d9",
+      "prototype_target_sha256": "e2c3c7d56c460f32f412b4000a4c6c09f8a9421f2ea648e05b627848c7cdfcef",
+      "regional_reuse": {
+        "source_address": "0x800E2338",
+        "source_target_sha256": "862d80cf1a488f9688fe7acafc8782c1599826c833ce76ee39c24458c6ac852a",
+        "selection": "unique_actual_reference_target_disambiguates_full_normalized_window",
+        "dependencies": [
+          "ApplyTransposeMatrixLV"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSGeometryFIX_VectorGetAngleFromXZPlane",
+      "address": "0x800e1720",
+      "size": 84,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "279c434e201f57d6cf0ee03e06a773aa7a020d4c6abf8e24b89fe613863084f1",
+      "prototype_target_sha256": "2244b8b956faa7efcb6b657683613b02fefae6577c00296fb738925c8defa091",
+      "regional_reuse": {
+        "source_address": "0x800E0C00",
+        "source_target_sha256": "3b45cfb45aeda29a15fc445678ec6fb665e0d73932eff8774b983550252e3bcc",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "EGSMathFIX_VectorGetXZComponent",
+          "ratan2"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSGeometry_VectorGetXZAngleFromZAxis",
+      "address": "0x800e1834",
+      "size": 64,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "b563613ad26bdf49b940cb272f91899ae3337bd8f69eebae0048c786ce2d1b6f",
+      "prototype_target_sha256": "e684c1455a3dab8067851b9b752f973d0561bd6ca2326ed94876a41b3443f768",
+      "regional_reuse": {
+        "source_address": "0x800E0D14",
+        "source_target_sha256": "bc7f0d78c9cc786ff84b7a7f50d204500a01d1b6e7a8dba64d96fab08859edd2",
+        "selection": "unique_actual_reference_target_disambiguates_full_normalized_window",
+        "dependencies": [
+          "ratan2"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "GameCameraRequestCutToBehind",
+      "address": "0x80020a74",
+      "size": 32,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "fb958f9ce856baf488fcfbc771891c538444891e667827f38b17474de18c1db5",
+      "prototype_target_sha256": "8bfdad25957633ccb435c4f28a1d12992cde8293801f918c4505644ac728d91c",
+      "regional_reuse": {
+        "source_address": "0x800201F0",
+        "source_target_sha256": "6ec72b584848edf3c4286c97765e70efc411ba070c801c294ffa9fe07f3cb125",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "sf_game_camera_control"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSMath_ValueModulus",
+      "address": "0x800d9e10",
+      "size": 132,
+      "target_sha256": "bec6aa48cca2db3d411646d15cc9ce7f8cc27d55d0903b182b0c2ae5e10fc087",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "prototype_target_sha256": "a59e1efd57888de0083e2518d29e307e644da27d320716e89951da531877de84",
+      "regional_reuse": {
+        "source_address": "0x800D92F0",
+        "source_target_sha256": "1623287ac45cd537195d29a9fa831260c40d33dd9b7a51736aef827ebe317057",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "sub_80019630",
+      "address": "0x80019eb4",
+      "size": 124,
+      "target_sha256": "6199123cd316159d8226abbb55235051290f8a8d108abdc48a1e5b2f252de4dc",
+      "prototype_target_sha256": "55ec9b3c8fab253664dd77bcfbece948477c3be11ba301a785b524230922ba6f",
+      "regional_reuse": {
+        "source_address": "0x80019630",
+        "source_target_sha256": "082b93f6eca25ee3027e133ac0decea420b3e2691b36c900a63e456cae55be02",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "EGSMath_ValueModulus"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "sub_800196AC",
+      "address": "0x80019f30",
+      "size": 56,
+      "target_sha256": "9a262d8149beace1ca9b9e1486410e2d703ff4a2d0d8f895eb4e8a230c40f918",
+      "prototype_target_sha256": "3b3bf9ad1b69bf3c6e2f65e71930c2add052d6e29402544109a0631bc075e6d7",
+      "regional_reuse": {
+        "source_address": "0x800196AC",
+        "source_target_sha256": "86d9b86e0a61eb8f29ad5c47b2b0dd05921255d26980a35ed669c10a79bd45c3",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "sub_80019B94",
+      "address": "0x8001a418",
+      "size": 460,
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [
+        "-mmips-as"
+      ],
+      "rodata": {
+        "address": "0x80010170",
+        "size": 16,
+        "target_sha256": "babe6c808271fe64a7dfbbbace8ad2af8d06bc89875c721edee6af2831802c4a",
+        "regional_reuse": "Address from independently paired references; fingerprint read from hash-checked regional executable."
+      },
+      "target_sha256": "cd6ad51b79e3c2b88ad7c77e74f808aac354cb9486ff03d08f38e766ef735cd3",
+      "regional_reuse": {
+        "source_address": "0x80019B94",
+        "source_target_sha256": "8550c9c9a9d9a74513c6c6efa2326b5590ecb77994114d2529de20b6d00f6ef1",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "sf_transform_apply_matrix",
+          "sf_transform_normalize"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "SpriteCreateMulti",
+      "address": "0x8003a114",
+      "size": 296,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "target_sha256": "f931cc3c43cf1f37c563016eff28558f9b5b38f9bf68e77c4ba45310ec2d8aa4",
+      "prototype_target_sha256": "0df14d23a811b7743db692c7da0994d94a7658418bac18df936e0f96f7facd57",
+      "regional_reuse": {
+        "source_address": "0x80039778",
+        "source_target_sha256": "8f89944a9d742503a1ea52eb91e6b362f00e60031de964fd01394616fe6551f3",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "sf_multi_get_xy",
+          "sf_multi_origin"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "SpriteSetMultiXY",
+      "address": "0x8003a244",
+      "size": 120,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "target_sha256": "ac06d75713e59b4e5a0e7740563b0e558b571c8cf9c2c75d1a887baf3740e5c6",
+      "prototype_target_sha256": "582815d48cbf947418df3de01c2d5815c8a1e8e1aaf6a3af32d4e9d11660b5a5",
+      "regional_reuse": {
+        "source_address": "0x800398a8",
+        "source_target_sha256": "ac06d75713e59b4e5a0e7740563b0e558b571c8cf9c2c75d1a887baf3740e5c6",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "SpriteShowMulti",
+      "address": "0x8003a2bc",
+      "size": 140,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "target_sha256": "13ea3d4be77363444d46180714ab70ff45e74d4270d084e59f62af48c4b2a7b8",
+      "prototype_target_sha256": "d806c2ec73a577f03b0c6bcc0a178dd501efc4490336610f76ccdd36a58baa4b",
+      "regional_reuse": {
+        "source_address": "0x80039920",
+        "source_target_sha256": "924d1ef396516b00cabbdfee822a295e7e8d3622e966b771880f5445cd09fbbd",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "sf_multi_list_add"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSListAdd",
+      "address": "0x800df100",
+      "size": 100,
+      "prototype": "0x800D8200",
+      "prototype_size": 156,
+      "target_sha256": "39c7903a6ac556ad1a06a032fcda9740175177d7e06d7f6654403a5c749d5e7f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "prototype_rodata": {
+        "address": "0x80013854",
+        "size": 12,
+        "target_sha256": "45d83e6df99470b25ff25b7a03ade336342647bca4a42b85fcd78f4baffc8539"
+      },
+      "prototype_target_sha256": "1020eb2e9e1a2d8107d7952667118ce9085f896ffe6794965b3b69e018bc328b",
+      "regional_reuse": {
+        "source_address": "0x800DE5E0",
+        "source_target_sha256": "0011284ef7ce195fc5843ce31e4d0986bd4a52500f98bffa48f1a94d5b0b9353",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "sf_list_state"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSListAddToEnd",
+      "address": "0x800df164",
+      "size": 156,
+      "prototype": "0x800d829c",
+      "prototype_size": 232,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "2eef6d73acf075fa9947566c772c512bb422a7b67ba2fdc4855ae362282ea2ef",
+      "prototype_target_sha256": "4c907bf3a540f80e6e54538351caa759e6aedf4d0601a807125ad69db324815b",
+      "prototype_rodata": {
+        "address": "0x80013854",
+        "size": 12,
+        "target_sha256": "45d83e6df99470b25ff25b7a03ade336342647bca4a42b85fcd78f4baffc8539"
+      },
+      "regional_reuse": {
+        "source_address": "0x800de644",
+        "source_target_sha256": "6b0b21ff585c32e23bf3231f99001b950a420fff6b313c60d05f020679eb1bae",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "sf_list_state"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSListFlush",
+      "address": "0x800df2a4",
+      "size": 88,
+      "prototype": "0x800d83f4",
+      "prototype_size": 88,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "2530014be7d0465d357859524f6b2c19610d39541314fa0340db50508b6251a5",
+      "prototype_target_sha256": "d568babe3cd376679fedbc5a3ef8e90fff9ccc8d09a7ef51fb224f66900bb100",
+      "regional_reuse": {
+        "source_address": "0x800de784",
+        "source_target_sha256": "7f1cdd380173a462247e7931a5aec59d7cccc833da3e883d8026f3860eb27274",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "sf_list_remove"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSMathFIX_VectorGetXZComponent",
+      "address": "0x800dac7c",
+      "prototype": "0x800d3d40",
+      "size": 100,
+      "prototype_size": 100,
+      "target_sha256": "8df920dfd46305b0110f56657ee3b1ac7c693e7b142073cf118d426e03318f21",
+      "prototype_target_sha256": "ec6f3b5e1f1c1f224e4a2b533257fcd27b5376b5ae1fbb73613654d34ef90f56",
+      "compiler": "gcc-2.7.2-cdk",
+      "regional_reuse": {
+        "source_address": "0x800da15c",
+        "source_target_sha256": "8a95460b57f3a292f9839c9571f13480bc1fb55dc18ce90362fe95d516e2bf44",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "EGSMathFIXMul",
+          "SquareRoot12"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSMathINT_VectorGetXZComponent",
+      "address": "0x800dac28",
+      "prototype": "0x800d3cec",
+      "size": 84,
+      "prototype_size": 84,
+      "target_sha256": "19dc4d716ea6eb28e89a5c7f08ebb63fd6844c0f024f02d661b3c80974e72845",
+      "prototype_target_sha256": "225379c4d90f510b784ba47d6201500523b2188574b7a78899d8c2fedd13bf6a",
+      "compiler": "gcc-2.7.2-cdk",
+      "regional_reuse": {
+        "source_address": "0x800da108",
+        "source_target_sha256": "4a33b73b99dc5c67c439e18b665f1c1fc7563fff4a149a45b3788494d189ab27",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "SquareRoot0"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSMathFIX_VectorGetXYComponent",
+      "address": "0x800dad34",
+      "prototype": "0x800d3df8",
+      "size": 100,
+      "prototype_size": 100,
+      "target_sha256": "7d789fd1dd81c0729d54f07475413d2fde5986f908fac1cd655b8e2251dd8274",
+      "prototype_target_sha256": "5df40b0a348e88bd9f8d34b39412bd6870e9becd25e3ac5e53cfffd1da0f4c8c",
+      "compiler": "gcc-2.7.2-cdk",
+      "regional_reuse": {
+        "source_address": "0x800da214",
+        "source_target_sha256": "5c926449c02221aab1e883e9667a9568b971e37b63e91ee81c18de6abb253c09",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "EGSMathFIXMul",
+          "SquareRoot12"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSMathFIX_VectorGetYZComponent",
+      "address": "0x800dadec",
+      "prototype": "0x800d3eb0",
+      "size": 100,
+      "prototype_size": 100,
+      "target_sha256": "eb5e3f277a1c4b8ca5b8fb37e5feaadacf0e3a3fa3ed2d5d38628444e0408bdc",
+      "prototype_target_sha256": "9662e217c3ef73db22efff2612b6f528a25d9b470d909f3dec161dd0b610908e",
+      "compiler": "gcc-2.7.2-cdk",
+      "regional_reuse": {
+        "source_address": "0x800da2cc",
+        "source_target_sha256": "eaf8b50f421390f6786ddba3fc2842483f28c7a48b0f318e93960402333b1c29",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "EGSMathFIXMul",
+          "SquareRoot12"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSMathINT_VectorGetXYComponent",
+      "address": "0x800dace0",
+      "prototype": "0x800d3da4",
+      "size": 84,
+      "prototype_size": 84,
+      "target_sha256": "a3ea6c43959b0a9a030150ccc9a67135d99f7b97a0538bf9cdea31083eb47451",
+      "prototype_target_sha256": "c6f5b3271c512dd909230d2bcd32f5afb54f1a5ab6960299fd856e851190da80",
+      "compiler": "gcc-2.7.2-cdk",
+      "regional_reuse": {
+        "source_address": "0x800da1c0",
+        "source_target_sha256": "73fb5f36663f339083815df84525ed24dca9c0883cff39cb729c9b21b45379ff",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "SquareRoot0"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSMathINT_VectorGetYZComponent",
+      "address": "0x800dad98",
+      "prototype": "0x800d3e5c",
+      "size": 84,
+      "prototype_size": 84,
+      "target_sha256": "5d8d1d62373a6e306f4f2be7e7ac2ecc303b5680e641b8e523af6d6fb52c3f37",
+      "prototype_target_sha256": "02253e9fc9b9f779e51fc3390af01e89a1ecffa67ea72622a517470dd2750184",
+      "compiler": "gcc-2.7.2-cdk",
+      "regional_reuse": {
+        "source_address": "0x800da278",
+        "source_target_sha256": "5fbc26292663afa416c5f8df6ebe1d84592288dfa3d0e7954cf0d475288df93b",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "SquareRoot0"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSTextureGetSpriteXY",
+      "address": "0x800dedfc",
+      "size": 64,
+      "prototype": "0x800d7efc",
+      "prototype_size": 64,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "5ac98e7494f37b138f4898714ba69a69007ca4a7f8766e02261c633b7d05fb3e",
+      "prototype_target_sha256": "f37de37f5ac7f17e0510458391744c1aa61a80be2622a9b9b2d0e14b2e8e1d9a",
+      "regional_reuse": {
+        "source_address": "0x800de2dc",
+        "source_target_sha256": "19d85115464815a3e723fbe295bcab26d74bbb48ab2170b838273ff97068788f",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "sf_multi_origin"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "SpriteHideMulti",
+      "address": "0x8003a348",
+      "size": 124,
+      "prototype": "0x8003a0c4",
+      "prototype_size": 84,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "14c4701418602d52db156115701cc9b87fda212a2c31eb245f2cea50d47457be",
+      "prototype_target_sha256": "890ca97eaeb423e243b6b468b66c2b20c1dee7c009effbf567770cc4f4442b02",
+      "regional_reuse": {
+        "source_address": "0x800399ac",
+        "source_target_sha256": "3ff0f619e779967f0fdc92c55fb1b1581786aaefa19ec165ddf9bc5509139eb7",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "sf_texture_delete_sprite"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSListRemove",
+      "address": "0x800df200",
+      "size": 164,
+      "prototype": "0x800d8384",
+      "prototype_size": 112,
+      "target_sha256": "ec1c896899e96916181aaf420ac64b6b8918503883f1ed600dcb2abb1ed7e4a4",
+      "prototype_target_sha256": "c08e87b1fcd1c2521cea75eb2d85d77b82e6ccaf3fb87b5941d0a4e6235cea82",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "regional_reuse": {
+        "source_address": "0x800de6e0",
+        "source_target_sha256": "248d02dd61b52b182202f9a1ebc6a9c690ce567208c72801951407e01e515466",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "sf_list_state"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSFrameGetLocalX",
+      "address": "0x800dd5ec",
+      "size": 80,
+      "prototype": "0x800d66ec",
+      "prototype_size": 80,
+      "target_sha256": "8913d5f8c2b684bc5c7105916d142a246704440ec64bb867d61774d71233711b",
+      "prototype_target_sha256": "9d973de5736f739b18699675247a22f5a764867f767af2336f39d0e46d4b223c",
+      "regional_reuse": {
+        "source_address": "0x800dcacc",
+        "source_target_sha256": "74101206d8bb82a464e671126b87fad6857514107c2732e2506497f4552e54b3",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "EGSFrameGetRotationMatrix"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSFrameGetLocalY",
+      "address": "0x800dd63c",
+      "size": 80,
+      "prototype": "0x800d673c",
+      "prototype_size": 80,
+      "target_sha256": "f849157885c3b8444625d1b249cc09ad8cc00e1d35f98a2b48198f0392ae5df6",
+      "prototype_target_sha256": "3bf0995ade49c15ccae31cb63a88567c71b57e15775e9ff469fae0be0e2f2423",
+      "regional_reuse": {
+        "source_address": "0x800dcb1c",
+        "source_target_sha256": "c76d25fe58a2708b35b47aa2ab9094796c5a2db4b619b4cad6b59b4d76a88d95",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "EGSFrameGetRotationMatrix"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSFrameGetLocalZ",
+      "address": "0x800dd68c",
+      "size": 80,
+      "prototype": "0x800d678c",
+      "prototype_size": 80,
+      "target_sha256": "de5a3253d896bb21ef192ce79e34351a27ebfb5b2b568b51cee2020b05cccd78",
+      "prototype_target_sha256": "6819bc9b6a3f428b9ae8a6f6cfa9beec64b49dbf9e4f25fe1e3108fd5a128de6",
+      "regional_reuse": {
+        "source_address": "0x800dcb6c",
+        "source_target_sha256": "6e3ee7c2f0430c763b0a93085ef285a88290720417a1d265203a228e1b683b7e",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "EGSFrameGetRotationMatrix"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "FlushStreamReqList",
+      "address": "0x80083210",
+      "size": 84,
+      "prototype": "0x800820f8",
+      "prototype_size": 84,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "7faf8c1549b6ccbcf850825f0f97993bb539928667dc5a813a48f9d6164f9dba",
+      "prototype_target_sha256": "5fff1d34e9b478867091ad09ffe0a2c999bcede1bf6525f54e8b8d4438aa9132",
+      "regional_reuse": {
+        "source_address": "0x800828a4",
+        "source_target_sha256": "a10ee983b1db053d87d5bc8ba6b484e14849965e5b718c060dadbf8bf2b76692",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "sf_stream_list_remove"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "FlushAllStreamRequests",
+      "address": "0x80083264",
+      "size": 84,
+      "prototype": "0x8008214c",
+      "prototype_size": 84,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "b94f56265af9cf1c89cdd2267c2318f60f75a35e0ac2580af4e3e1347f322950",
+      "prototype_target_sha256": "e7c63e49c75fee3559c51e91e274983c183c5c67053eb3337e7bad11218c03c1",
+      "regional_reuse": {
+        "source_address": "0x800828f8",
+        "source_target_sha256": "e1208bb01d0cc4dced24f5e4ab34427cd8379ed3d570337b47c89f1bf6ad07ef",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "FlushStreamReqList",
+          "sf_stream_active",
+          "sf_stream_cd_control",
+          "sf_stream_pause_address",
+          "sf_stream_run_address",
+          "sf_stream_system_state"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "FlushStreamRequests",
+      "address": "0x80083840",
+      "size": 260,
+      "prototype": "0x80082658",
+      "prototype_size": 260,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "c6b7f9a7222f20e290c1449883d72f980c8b63780b06dcfaf475aa6ed688f086",
+      "prototype_target_sha256": "5980cbfb32eec499e43fab3afcfbce136494bd487cecf9f06ec45e9892582c8b",
+      "regional_reuse": {
+        "source_address": "0x80082ed4",
+        "source_target_sha256": "aa48c89398d7e91b8b9287495dec60b8e5f884de475fda0d1c8a3dc39e0cf17a",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "sf_stream_active",
+          "sf_stream_flushed_callback",
+          "sf_stream_list_remove",
+          "sf_stream_pause",
+          "sf_stream_pause_address",
+          "sf_stream_protected_callback",
+          "sf_stream_run",
+          "sf_stream_run_address",
+          "sf_stream_system_state"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSFrameMove",
+      "address": "0x800dd4f8",
+      "size": 148,
+      "prototype": "0x800d65f8",
+      "prototype_size": 148,
+      "target_sha256": "965cdde32490af605e1db06488495694eaf3faed59a5a813f5b4a18f1201d78b",
+      "prototype_target_sha256": "65bcbc4cf653cf9147b70443b6632dc34bc0e2cd70c4eacd6c85b688c0b01967",
+      "regional_reuse": {
+        "source_address": "0x800dc9d8",
+        "source_target_sha256": "8b106919445185ff685b5e0789217a9783a6db010cc75bfaee2739ff8aeadfe1",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "EGSFrameGetPosition",
+          "EGSFrameSetPosition"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "CobjAddCollisionBoxGobj",
+      "address": "0x800746e8",
+      "size": 80,
+      "target_sha256": "38bca0f4721cadf780c6f4d179f4bcb5422fd5b83076528240e8eeeb0e9251ce",
+      "prototype": "0x800738FC",
+      "prototype_size": 80,
+      "prototype_target_sha256": "38bca0f4721cadf780c6f4d179f4bcb5422fd5b83076528240e8eeeb0e9251ce",
+      "regional_reuse": {
+        "source_address": "0x80073D88",
+        "source_target_sha256": "38bca0f4721cadf780c6f4d179f4bcb5422fd5b83076528240e8eeeb0e9251ce",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "CobjRemoveCollisionBoxGobj",
+      "address": "0x80074738",
+      "size": 32,
+      "target_sha256": "949c4943a7b5b3ca885e7544aee65a5c7dbf763e33d47bd2b1ff94a993f1f3b7",
+      "prototype": "0x8007394C",
+      "prototype_size": 32,
+      "prototype_target_sha256": "949c4943a7b5b3ca885e7544aee65a5c7dbf763e33d47bd2b1ff94a993f1f3b7",
+      "regional_reuse": {
+        "source_address": "0x80073DD8",
+        "source_target_sha256": "949c4943a7b5b3ca885e7544aee65a5c7dbf763e33d47bd2b1ff94a993f1f3b7",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSHogGetBlock",
+      "address": "0x800e0814",
+      "size": 112,
+      "prototype": "0x800d9980",
+      "prototype_size": 112,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "d9d8991e0868d3c091e0685bc158412916034e3c82c5db1295c4d70aaf743def",
+      "prototype_target_sha256": "03e0e22319dc88d02f1c1e8d9200a65b0f84f2f11d8f5861f0d4644e047dd79f",
+      "regional_reuse": {
+        "source_address": "0x800dfcf4",
+        "source_target_sha256": "f0f02b3d084296f85f38ac50bb90a59c69ad2328af11fedc444dd974c45854f8",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSHogGetBlockByName",
+      "address": "0x800e0884",
+      "size": 332,
+      "prototype": "0x800d99f0",
+      "prototype_size": 332,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "8f435f46b5d91940580e0ba3df412a91ce64002a16769274d211de4d56f1eb9a",
+      "prototype_target_sha256": "ef4632369da5026d1cf0bb05ddc57adbb75e704047064222d728ae5bd2bdd652",
+      "regional_reuse": {
+        "source_address": "0x800dfd64",
+        "source_target_sha256": "404548c9973c07ed469119e4e8dfad451b349550679ade271952a7b5c7d0f2f4",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "sf_hog_compare"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "SpriteInitTextureRam",
+      "address": "0x8003a0b4",
+      "size": 96,
+      "prototype": "0x80039dec",
+      "prototype_size": 96,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "21e726c038d225995284af3ef6b1ff6336e923592a30eff4d54401b08f022059",
+      "prototype_target_sha256": "45e0f429d5ef2cb914d5c7bf5cfc5701de74ed0e4ec39cb44423192b1aba5b49",
+      "regional_reuse": {
+        "source_address": "0x80039718",
+        "source_target_sha256": "dec5edef665d4325f4de84a5bfa9351003b525f05e39bbeb2a9bb28d8e814c0a",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "EGSTextureCreate",
+          "sf_create_hog_block"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "SpriteCreateFootFx",
+      "address": "0x8003a978",
+      "size": 80,
+      "prototype": "0x8003a6b4",
+      "prototype_size": 80,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "2b15f3302e24027b18fcebd8a23699745f7e8ecf495b736a7e5b31b73f7cc4ec",
+      "prototype_target_sha256": "517cdd1892e192868accc996cbd5857f45bd198ab2e461bae79ec4279342229f",
+      "regional_reuse": {
+        "source_address": "0x80039fdc",
+        "source_target_sha256": "35c5f25efcecbcefc5a0d9e7a8a42d447a746405ee39df83f90fc51a2b63908a",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "SpriteInitTextureRam",
+          "sf_footfx_first_name",
+          "sf_footfx_second_name",
+          "sf_footfx_textures"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSTextureCreate",
+      "address": "0x800de844",
+      "size": 100,
+      "prototype": "0x800d7944",
+      "prototype_size": 100,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "11c0e8987144124c83c4b6184a880e3658d476ac038fa4a6f1c793df6fbe9953",
+      "prototype_target_sha256": "116bceef6a66f330e403fe5270edb16e99b9bbbd5e6e1dec74460650a40706fb",
+      "regional_reuse": {
+        "source_address": "0x800ddd24",
+        "source_target_sha256": "1aaa9f13e9662924068c0926fbd521b22fd762125c819e46c86781ff31ff43c7",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "sf_create_tim_info"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "ParticleInitEmitterPoint",
+      "address": "0x8004ccac",
+      "size": 56,
+      "prototype": "0x8004cc28",
+      "prototype_size": 56,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "41959f131b6d60977c1c9e529ddae1fb8a9397b7c1e8f1f0a9d28c99585a20fa",
+      "prototype_target_sha256": "2ff6e64555053abecc89cb4edfa24b78698b4c89555ffedab7d0b3503c325d51",
+      "regional_reuse": {
+        "source_address": "0x8004c354",
+        "source_target_sha256": "2b01e8a198735a5306d4fb6641d054938a72050a17964672686b19833d91ce6d",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "sf_particle_emitter_kind",
+          "sf_particle_emitter_point"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "ParticleInitLifeColorNoInfrared",
+      "address": "0x8004cf34",
+      "size": 20,
+      "prototype": "0x8004ceb0",
+      "prototype_size": 20,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "96c2b96010177fa1ce8a8f7e85bc4e4c2b6f64e87b259970c3ab0f86d4dd88f4",
+      "prototype_target_sha256": "0040a38f3f5a4b71179be8f11b9e3cd704a31269face41686c9ed9298a9a17d9",
+      "regional_reuse": {
+        "source_address": "0x8004c5dc",
+        "source_target_sha256": "7b31fee0eae597544e27be3eefdae43250505dced6c1d9899f2ee571d2eb41a9",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "sf_particle_color_word",
+          "sf_particle_fade_word",
+          "sf_particle_life_word"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "ParticleInitDirection",
+      "address": "0x8004d064",
+      "size": 76,
+      "prototype": "0x8004cfe0",
+      "prototype_size": 76,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "4a9843979d3e16b83c90f5ab16bdb1ba089915025983cd3faa7b2c0449d093a9",
+      "prototype_target_sha256": "6c6f01f358e12a28347a8ffc53c480f2eba11e1bcf74b2681dd419296901a981",
+      "compiler_extra_flags": [
+        "-fno-schedule-insns"
+      ],
+      "regional_reuse": {
+        "source_address": "0x8004c70c",
+        "source_target_sha256": "9ca9ff9a37fbfa877e12c995c10cc210a88bc917b5d7927e387d0b259873552f",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "sf_particle_direction",
+          "sf_particle_direction_mode",
+          "sf_particle_spread_word"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "ParticleInitNegativeDirection",
+      "address": "0x8004d0b0",
+      "size": 88,
+      "prototype": "0x8004d02c",
+      "prototype_size": 88,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "42ddd0f1f3fff016755273c9a8360a7b6b894365e94f2cb5dc3489ee9bdb349f",
+      "prototype_target_sha256": "694440af1f99cbc958282b73c1acd5e028f85489d0c9e7364ef409e3115fdb5a",
+      "compiler_extra_flags": [
+        "-fno-schedule-insns"
+      ],
+      "regional_reuse": {
+        "source_address": "0x8004c758",
+        "source_target_sha256": "b42f0b0ddc58a5db0e99549de3f90ef2ef55ce6c90f93402be45ba4955a7e3ff",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "sf_particle_direction",
+          "sf_particle_direction_mode",
+          "sf_particle_spread_word"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "NPCInitTerrainGenerator",
+      "address": "0x800605d8",
+      "size": 72,
+      "prototype": "0x800609f4",
+      "prototype_size": 72,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "c614cd8579c8530f1e7fad07e417ef724379f07922bdaf2c5abea8a86fbea8d3",
+      "prototype_target_sha256": "4ccaf2038b8db19906214ebd7987d0f715f04554bc7bb811647af846835b888b",
+      "regional_reuse": {
+        "source_address": "0x8005fc80",
+        "source_target_sha256": "6525a223c61da1752592bfeee5b1b5a6d0e4549239fc932086702ddd8ea4e91a",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "generatorInfo",
+          "sf_npc_initialized_view"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "NPCDisableGenerator",
+      "address": "0x80060628",
+      "size": 52,
+      "prototype": "0x80060a44",
+      "prototype_size": 52,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "d30d9cf68f9adfa2a8c24b3fd604aa50df85477d489bc7fd15c60d8fc983b10d",
+      "prototype_target_sha256": "ed46e930a22680a4b365375299ca3d816ea94a6bae95f4ef5bd993b2e3d8d7f7",
+      "regional_reuse": {
+        "source_address": "0x8005fcd0",
+        "source_target_sha256": "17d00d74623d83a9d119280a57fe472010fb98c68aaefcb0e986fae5ce8c50a3",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "generatorInfo",
+          "sf_npc_enabled_count"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "NPCEnableGenerator",
+      "address": "0x8006065c",
+      "size": 72,
+      "prototype": "0x80060a78",
+      "prototype_size": 72,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "3e565d36ebd005586d064d5fb79c882cb9f66b7c4cd991fa4d1249be23a759fd",
+      "prototype_target_sha256": "9afc26b80b0e2c453bd1a75dd27f9a091ed1f551d64df2b8d6f79e9b516f2273",
+      "regional_reuse": {
+        "source_address": "0x8005fd04",
+        "source_target_sha256": "dad0217b72cf332f2941c48f0265046b34e2bb205c51f1473a739afde9697b1a",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "generatorInfo",
+          "sf_npc_enabled_count"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "NPCCombatModeCallback",
+      "address": "0x80067898",
+      "size": 16,
+      "prototype": "0x800664a8",
+      "prototype_size": 16,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "41e926899cfeff1cb3d486702b3a447c16af9cd5492754cbb21399dbb2d384af",
+      "prototype_target_sha256": "ae3d32e7cc52521c4d3e625ac85c724717b357f8435c014ac6f8b91c17addd58",
+      "regional_reuse": {
+        "source_address": "0x80066f40",
+        "source_target_sha256": "107cb83220a2cf925d64401b3ce9fb0fbf58f08ef99af93c91aa7bb50d7b81a3",
+        "selection": "unique_actual_reference_target_disambiguates_full_normalized_window",
+        "dependencies": [
+          "sf_npc_combat_callback_word"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "NPCSetCopDeactivateCallback",
+      "address": "0x800678a8",
+      "size": 16,
+      "prototype": "0x800664b8",
+      "prototype_size": 16,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "3bb3b1c6ad6617766d8105df7972fc3eb9ad48af3f6834ace0fb32101531327a",
+      "prototype_target_sha256": "44deca9568448d2d73fbd01ca2705b7026306409fe37c9cfab9f7ac6ceaa3c1f",
+      "regional_reuse": {
+        "source_address": "0x80066f50",
+        "source_target_sha256": "c5bdb194d3225023cdc1b480a6dc5b69048e89741a983e10abe5d8f3fd6d487e",
+        "selection": "unique_actual_reference_target_disambiguates_full_normalized_window",
+        "dependencies": [
+          "sf_npc_cop_deactivate_callback_word"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "NPCSetInteractEnteredRangeCallback",
+      "address": "0x800678b8",
+      "size": 16,
+      "prototype": "0x800664c8",
+      "prototype_size": 16,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "9fa5c616aff806ed7995cc8e757cae5ec4b95bd45c57df6652a392ae0ade6ac7",
+      "prototype_target_sha256": "c25e6c5f0eaa68662579656a848b8e6503c58fee31552aeed038f7525f923752",
+      "regional_reuse": {
+        "source_address": "0x80066f60",
+        "source_target_sha256": "f9d4b3b4eaaab58cd54d72ed0f6d394b390cf26965f474209909e4b6f1eccc60",
+        "selection": "unique_actual_reference_target_disambiguates_full_normalized_window",
+        "dependencies": [
+          "sf_npc_entered_callback_word"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "NPCSetInteractExitedRangeCallback",
+      "address": "0x800678c8",
+      "size": 16,
+      "prototype": "0x800664d8",
+      "prototype_size": 16,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "4fc2308dfa65e1a1f6c456f94ea53b843937611ca5f20a9ed71e8ca913246e16",
+      "prototype_target_sha256": "9eab3635dbfe3bec675211d00254436be53e94934b932b9ba879f674ecfa379e",
+      "regional_reuse": {
+        "source_address": "0x80066f70",
+        "source_target_sha256": "c25e6c5f0eaa68662579656a848b8e6503c58fee31552aeed038f7525f923752",
+        "selection": "unique_actual_reference_target_disambiguates_full_normalized_window",
+        "dependencies": [
+          "sf_npc_exited_callback_word"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "NPCSetInteractOtherCallback",
+      "address": "0x800678d8",
+      "size": 16,
+      "prototype": "0x800664e8",
+      "prototype_size": 16,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "5cda01804fbe9d56463a66f687b5c6b3808369b56086a0b87a559f3a3bac8473",
+      "prototype_target_sha256": "483e04fcc38c97449949d5c3b5b2cd037a51b1aa668388abbd27ba23126ffd2b",
+      "regional_reuse": {
+        "source_address": "0x80066f80",
+        "source_target_sha256": "9eab3635dbfe3bec675211d00254436be53e94934b932b9ba879f674ecfa379e",
+        "selection": "unique_actual_reference_target_disambiguates_full_normalized_window",
+        "dependencies": [
+          "sf_npc_other_callback_word"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "NPCInitData",
+      "address": "0x80056ea0",
+      "size": 64,
+      "prototype": "0x80057ff0",
+      "prototype_size": 64,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "74384efbaa8478761b89977e3bc48fda8c951468dbf88317bdaccb6b59a5bcdc",
+      "prototype_target_sha256": "b0f820db017a74e8f841d33db477f556f878619b768705ce8ac81824cc5659de",
+      "regional_reuse": {
+        "source_address": "0x80056548",
+        "source_target_sha256": "379f1d40c2f96c7a59b144bbe0f1fee9c28ed90d478a37759a63c5317373d3cd",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "NPCCombatModeCallback",
+          "NPCSetCopDeactivateCallback",
+          "NPCSetInteractEnteredRangeCallback",
+          "NPCSetInteractExitedRangeCallback",
+          "NPCSetInteractOtherCallback"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "SetMIDIVolPan",
+      "address": "0x800c63f0",
+      "size": 16,
+      "prototype": "0x800c0ea8",
+      "prototype_size": 16,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "c15ede9819def27f5bf676f513eea711ec499141fc6f149a4fb8f1df4999999c",
+      "prototype_target_sha256": "ee03aa56085768afd254819d0dce1054d613a5ccb9c0cb68a198b52c7cf31b0f",
+      "regional_reuse": {
+        "source_address": "0x800c5d58",
+        "source_target_sha256": "adbf971a2cf5041b534362966d683171d1a97ca2294a534766912a542722892b",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "sf_midi_volume_pan_view"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "GetVideoMode",
+      "address": "0x800e58f8",
+      "size": 16,
+      "prototype": "0x800de878",
+      "prototype_size": 16,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "098f659e79ff81f52cc0db5628b1aa4d7628692bce0b437e7be803570de469f1",
+      "prototype_target_sha256": "c8f3fd84caf320983dbdcf449a7078d08fae35773d3391006b55052513b54941",
+      "regional_reuse": {
+        "source_address": "0x800e4c68",
+        "source_target_sha256": "e983872397a0168d81f2fcef467dece3156b2b894f829043d7a8d2541a4f18f7",
+        "selection": "unique_actual_reference_target_disambiguates_full_normalized_window",
+        "dependencies": [
+          "sf_video_mode_word"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "SetNextTickAllowMsgLongText",
+      "address": "0x8008c498",
+      "size": 32,
+      "prototype": "0x8008a4a0",
+      "prototype_size": 32,
+      "target_sha256": "f0528c9971932e84a7fcbbde2c43cf044d40c4249591ed5ed89f2752ba75ddfa",
+      "prototype_target_sha256": "9b1fe9aa6e05fd219d3da6faa72cf61474ce3900a85d208791b48502a25099d6",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "regional_reuse": {
+        "source_address": "0x8008be60",
+        "source_target_sha256": "c6bec7ed5d33aeab90406507a65a7f0431cb4caaf74100e22fae3e693bf0ff89",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "gNextTickAllowMsgLongText"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSDisplayRegisterFaceCollisionAnim",
+      "address": "0x800cce3c",
+      "size": 32,
+      "prototype": "0x800c6ec8",
+      "prototype_size": 32,
+      "target_sha256": "e6d8147413989f69125f1c82e277e09bbcfbaa97d2dafc3044c0cdef48ba4081",
+      "prototype_target_sha256": "23fe42bab189703d26e2c0f12b6c5395be9061d5a53fa3a0036f2db5a3f75542",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "regional_reuse": {
+        "source_address": "0x800cc72c",
+        "source_target_sha256": "77148f27a8b9ef1f3cb1bac152ffd750e0070ea11ae732a982f2a66956f8ef3d",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "gPointSourceCount",
+          "sf_face_collision_animation_a",
+          "sf_face_collision_animation_b"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSDeviceGetVideoType",
+      "address": "0x800d7f60",
+      "size": 36,
+      "prototype": "0x800d0fdc",
+      "prototype_size": 36,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "f20e0fe658b6009ab302f4ff4791d3555b833758dc0c40242352f3a3b0831502",
+      "prototype_target_sha256": "35548b678fdbfd3e723aaaf3e7888d3b386259d1342579a58ca73a4992a965bf",
+      "regional_reuse": {
+        "source_address": "0x800d777c",
+        "source_target_sha256": "7d94a9deb185bd064d1aa6ec46dff568eb08b237340eb5b508d1b544d6071c5d",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "GetVideoMode"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSDeviceGraphicsGetResolution",
+      "address": "0x800d829c",
+      "prototype": "0x800D129C",
+      "size": 32,
+      "prototype_size": 32,
+      "target_sha256": "20039ac79604c4fb8a623d1353dc951306bd73b03f0f7879caab4e6c6b1c652b",
+      "prototype_target_sha256": "7736cd786ba77fceafcfe24bb6ca26c7d8ce8fff7d86d298e5c31df795b5093a",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "regional_reuse": {
+        "source_address": "0x800D7A4C",
+        "source_target_sha256": "28e9b90f8edb78a869ae234526fee7869ebc04316e795d064e4453addc95b0f5",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "sf_device_resolution_height",
+          "sf_device_resolution_width"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSFrameGetMatrix",
+      "address": "0x800dc6f4",
+      "prototype": "0x800D57F4",
+      "size": 324,
+      "prototype_size": 324,
+      "target_sha256": "1c86c896a21634e930958f5c77753d261574fe25512bf0ecf289aa07e54126e3",
+      "prototype_target_sha256": "91590f82bc68725011bd81a208d7a9dca103dea9e6fcfbbd5ec4c85e16dbede2",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "regional_reuse": {
+        "source_address": "0x800DBBD4",
+        "source_target_sha256": "6f5d48de3a3157441d4c2cacbab3fc4330ff9e681b5d4653eb0c4472562eda81",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "CompMatrixLV",
+          "EGSMath_MatrixInvert",
+          "gEGSIdentityMatrix"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSHogOpen_Common",
+      "address": "0x800e035c",
+      "size": 352,
+      "prototype": "0x800d94c8",
+      "prototype_size": 352,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "6d7a9f32da38585377388f06eb4a6581dfcdb5b6875a7c438616b399389edc81",
+      "prototype_target_sha256": "a22ec580e68bee7173114a60ddc1751386420d842a0e3b99c39793c242f204ad",
+      "rodata": {
+        "address": "0x80014240",
+        "size": 12,
+        "target_sha256": "596f2178dfa1d323e3d36c731c6ab542ab579c6b8f6c27415a02c4a040dde561",
+        "regional_reuse": "Address from independently paired references; fingerprint read from hash-checked regional executable."
+      },
+      "regional_reuse": {
+        "source_address": "0x800df83c",
+        "source_target_sha256": "0d83db028b0d4766ea5ce4989550d24c0df9c97877a94582dfa7e03b4805d0ef",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "sf_hog_open_assert",
+          "sf_hog_open_file_close",
+          "sf_hog_open_file_read",
+          "sf_hog_open_file_size",
+          "sf_hog_open_free",
+          "sf_hog_open_malloc"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSHogOpenWithBuffer",
+      "address": "0x800e0604",
+      "size": 144,
+      "prototype": "0x800d9770",
+      "prototype_size": 144,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "f7acc4d6d9c14c580e4d6a585c34a684168f527a78d708802b50606d149312f7",
+      "prototype_target_sha256": "5d8bf83594dd7f939d04049555b5993caa8ed2189223d801a7fc841a91f7c141",
+      "regional_reuse": {
+        "source_address": "0x800dfae4",
+        "source_target_sha256": "92578ac113ed7bc7cf22251fdb22581ea63abb61fb6630dc57ac2a08ca01100e",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "EGSHogOpen_Common",
+          "sf_hog_open_file_open",
+          "sf_hog_open_invalid_name"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSHogOpen",
+      "address": "0x800e0694",
+      "size": 120,
+      "prototype": "0x800d9800",
+      "prototype_size": 120,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "5bd675a53991d4eefdf48786286fe3cdcd2c53e1135934aac6169fc8fe3493bc",
+      "prototype_target_sha256": "459d89a1ee5fabb70340bdc0ddebbdbb1f1c87bbf835c98b46b21daacaa13626",
+      "regional_reuse": {
+        "source_address": "0x800dfb74",
+        "source_target_sha256": "b3101a5c3f501090b3eaba6b049b945e2004df32fffc992f1e33aadc5ce8b4e4",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "EGSHogOpen_Common",
+          "sf_hog_open_file_open",
+          "sf_hog_open_invalid_name"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSHogClose",
+      "address": "0x800e0784",
+      "size": 108,
+      "prototype": "0x800d98f0",
+      "prototype_size": 108,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "84522a45cc081ee5502e1818482a8e95c827872c521cf3b6285dae7f2becfbbb",
+      "prototype_target_sha256": "a4a581840c1107cdf4ed3325823e13c988df3427741eea4ea19e756477a5f83f",
+      "regional_reuse": {
+        "source_address": "0x800dfc64",
+        "source_target_sha256": "465f096e4cdcce682a8bdd7de4726a04cdd2bb9f38a4118f6b8bb81661a7280e",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "sf_hog_close_free"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "LevelGameObjectIsInvisibleClass",
+      "address": "0x80017b2c",
+      "prototype": "0x80016F84",
+      "size": 220,
+      "prototype_size": 220,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "771ebfcec6405f5bc1011b0972af5744e640a3eb45d51c17190d9133edffe4e9",
+      "prototype_target_sha256": "0b2adb8a30c9a694f94d0d8aaeea206547d558dd23383d512dd7114f20d07a87",
+      "regional_reuse": {
+        "source_address": "0x800172B4",
+        "source_target_sha256": "1e9e2b6c6736cb0b4bbae0ecceb3552d1a4f0a2bff09697d2f60497c0f2ab08d",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "gameObjectsInfo",
+          "gameObjectsModelInfo"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "LevelGetGameObjectMatrix",
+      "address": "0x800178c4",
+      "prototype": "0x80016D1C",
+      "size": 140,
+      "prototype_size": 140,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "45bc6ac9051810ae6c7e4455918a38de2608564e613a2de4cc687f064e25b067",
+      "prototype_target_sha256": "0b11ce03a33a55700a39b7f7e5f4f51fcac92215b2dd4b516059957ed126f44e",
+      "regional_reuse": {
+        "source_address": "0x8001704C",
+        "source_target_sha256": "33bbbccd8808bfbb1a550a0bc8207fd730a8c630d2a8ac385120d35995d087b3",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "gLevelGameObjCount",
+          "gameObjectsInfo"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "LevelGetModel",
+      "address": "0x80017ae8",
+      "prototype": "0x80016F40",
+      "size": 68,
+      "prototype_size": 68,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "5a300cf4971fcf1c0275e113cf374cd6eac3fd52a713d22cf83a02c373219fd1",
+      "prototype_target_sha256": "2c96d3d9d512bbc4fc29ccbec8eb8902e0cf858026c7e8de5813c12f90d07db9",
+      "regional_reuse": {
+        "source_address": "0x80017270",
+        "source_target_sha256": "a520f0a372b12a8fb4b7f8ae989950815022fa7e8e93d48d8d7678850c1b8cb4",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "EGSHogGetBlockByName",
+          "gPermHogFile"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSMathINT_ValueGetScaleForMultiplication",
+      "address": "0x800db0e0",
+      "prototype": "0x800d434c",
+      "size": 104,
+      "prototype_size": 104,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "946b01ce5c46ef5c7beedd3fb4ca0cb1c9df5420141b9b2876b56ebacbc9bee1",
+      "prototype_target_sha256": "8c504cb6b2e5386789df220b1537b312e883c1e905c0692d54c5639e944e6377",
+      "regional_reuse": {
+        "source_address": "0x800da5c0",
+        "source_target_sha256": "cc10bb1f6caf334b84fcb6d3c91f676faa7e12dc5e96ebe2ac7193b1e29f8217",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSMathINT_Solve2LinearEquationsIn2Unknowns",
+      "address": "0x800db04c",
+      "prototype": "0x800d42b8",
+      "size": 148,
+      "prototype_size": 148,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "261a1d1abe3c956a66732ab3ae8757f1d1d3e16b8fd2c63e6094d3747bff3854",
+      "prototype_target_sha256": "261a1d1abe3c956a66732ab3ae8757f1d1d3e16b8fd2c63e6094d3747bff3854",
+      "regional_reuse": {
+        "source_address": "0x800da52c",
+        "source_target_sha256": "261a1d1abe3c956a66732ab3ae8757f1d1d3e16b8fd2c63e6094d3747bff3854",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "LevelGetHMDModel",
+      "address": "0x80017abc",
+      "prototype": "0x80016f14",
+      "size": 44,
+      "prototype_size": 44,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "66bbbcf6f452ac7df198a52ebf95512880dcbb50026ad36660e73fdb28a98516",
+      "prototype_target_sha256": "1ee171f1298bfab9bdc69d6a811f9cd5f6426f8e159162c24e9dfb8dc1339a41",
+      "regional_reuse": {
+        "source_address": "0x80017244",
+        "source_target_sha256": "10a29bead65ea7738c0b33c554c70854ba51c7fbf259708f3768bc10980a5627",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "EGSHogGetBlockByName",
+          "gPermHogFile"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "CheckCallback",
+      "address": "0x800e4f68",
+      "prototype": "0x800ddee8",
+      "size": 16,
+      "prototype_size": 16,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "07f579e6a6ea26b2f1757ac1746abb85a92f3d5347cc4798143e72febe70f40f",
+      "prototype_target_sha256": "057453d845f120c1d00bcd6b80e9d2287624d005c168eb6523b93de932c579b0",
+      "regional_reuse": {
+        "source_address": "0x800e42d8",
+        "source_target_sha256": "d4be3027531057ff9a5e418495482c5f3a171f97d51a23d535a8d768a40f0aa3",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [
+          "sf_sdk_callback_state_word_view"
+        ],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSMath_VectorFIXtoINT",
+      "address": "0x800da020",
+      "prototype": "0x800d30bc",
+      "size": 128,
+      "prototype_size": 128,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "22666f6f611f7d2d91ed903fd6c56797cba072119e4edb13a7f4cc2adb79940e",
+      "prototype_target_sha256": "5f31478d52bde1ad20564aa6f65a99ed277ab34a84022d2085b4b8e57db402d0",
+      "regional_reuse": {
+        "source_address": "0x800d9500",
+        "source_target_sha256": "ec32e13f51ab8dc76e4a44970cfce9a6b36333cbaadc36147db0fc7c278dbdc5",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSMath_VectorHalf",
+      "address": "0x800da904",
+      "prototype": "0x800d3944",
+      "size": 128,
+      "prototype_size": 128,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "54f79a7b3e0f37f8736e0566315d30716816351d9bbc1f6b88ea06b1da472525",
+      "prototype_target_sha256": "cbd45fd2a1c30c48ff78fad3edcf0441db2546a2b5647dce703f5627fbaf38dd",
+      "regional_reuse": {
+        "source_address": "0x800d9de4",
+        "source_target_sha256": "68f157f805df377163d2eed8c242dd0fbb477d6dec1961a4a2ce54e8fc934a37",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EndFlash",
+      "address": "0x800cd2f8",
+      "size": 32,
+      "target_sha256": "ab1b149a244511fbbbeae543971d3c42bdf8ab62ef95fcda479c283456585b49",
+      "compiler": "gcc-2.7.2-cdk",
+      "regional_reuse": {
+        "source_address": "0x800ccbe8",
+        "source_target_sha256": "ab1b149a244511fbbbeae543971d3c42bdf8ab62ef95fcda479c283456585b49",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSDisplayBuildLineF",
+      "address": "0x800c87e0",
+      "size": 36,
+      "target_sha256": "fb2590a25e000627a58ccc5099ab26c5473cbdd24c110a65ec8d5848314a5dda",
+      "compiler": "gcc-2.7.2-cdk",
+      "regional_reuse": {
+        "source_address": "0x800c8148",
+        "source_target_sha256": "fb2590a25e000627a58ccc5099ab26c5473cbdd24c110a65ec8d5848314a5dda",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSDisplayBuildPoly3F",
+      "address": "0x800c82d8",
+      "size": 44,
+      "target_sha256": "1d45eb7d456d967ba4e90cc6166e0c1e476e7caf001a63a793bbb851927fbcba",
+      "compiler": "gcc-2.7.2-cdk",
+      "regional_reuse": {
+        "source_address": "0x800c7c40",
+        "source_target_sha256": "1d45eb7d456d967ba4e90cc6166e0c1e476e7caf001a63a793bbb851927fbcba",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSDisplayBuildLineG",
+      "address": "0x800c87b4",
+      "size": 44,
+      "target_sha256": "34cecb4e28be8b645f6110be76efe2e29fdb1b725ff69c2610fccb763dfeab2c",
+      "compiler": "gcc-2.7.2-cdk",
+      "regional_reuse": {
+        "source_address": "0x800c811c",
+        "source_target_sha256": "34cecb4e28be8b645f6110be76efe2e29fdb1b725ff69c2610fccb763dfeab2c",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "JoystickGobjIsInFullRetreat",
+      "address": "0x80035ebc",
+      "size": 52,
+      "target_sha256": "78928cbfd479e32d330955e1bf07f6022fe4f1f70019f00c0dd5c7a2c9d65be9",
+      "compiler": "gcc-2.7.2-cdk",
+      "regional_reuse": {
+        "source_address": "0x80035638",
+        "source_target_sha256": "7710243d0ff00d26063ed2f68cdbb66357da2c5e75218a2552b189deb7bd30af",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSDisplaySetFogColor",
+      "address": "0x800cbc90",
+      "size": 56,
+      "target_sha256": "bdf68a0162bcb312c6095ffbfe28a1056826f7d83d94b8ed2bfe10efa02ec380",
+      "compiler": "gcc-2.7.2-cdk",
+      "regional_reuse": {
+        "source_address": "0x800cb580",
+        "source_target_sha256": "bdf68a0162bcb312c6095ffbfe28a1056826f7d83d94b8ed2bfe10efa02ec380",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSDisplayFlashlightInit",
+      "address": "0x800cddfc",
+      "size": 56,
+      "target_sha256": "59967b8a990a1a0b1db0f55e4e852f916e62979b9dde98e0d2d55a4eecc75e82",
+      "compiler": "gcc-2.7.2-cdk",
+      "regional_reuse": {
+        "source_address": "0x800cd6d8",
+        "source_target_sha256": "59967b8a990a1a0b1db0f55e4e852f916e62979b9dde98e0d2d55a4eecc75e82",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSDisplayBuildPoly3G",
+      "address": "0x800c8348",
+      "size": 60,
+      "target_sha256": "623537ea3e0ccda6ee2ba67b372342ce2de92f1c486704687d503686932947e6",
+      "compiler": "gcc-2.7.2-cdk",
+      "regional_reuse": {
+        "source_address": "0x800c7cb0",
+        "source_target_sha256": "623537ea3e0ccda6ee2ba67b372342ce2de92f1c486704687d503686932947e6",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSDisplayBuildPoly4F",
+      "address": "0x800c8384",
+      "size": 60,
+      "target_sha256": "fca5332c8a3b9c0bcd8994d835e606c20f1e9ddd40bf7927e59c221ab3baf861",
+      "compiler": "gcc-2.7.2-cdk",
+      "regional_reuse": {
+        "source_address": "0x800c7cec",
+        "source_target_sha256": "fca5332c8a3b9c0bcd8994d835e606c20f1e9ddd40bf7927e59c221ab3baf861",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "AddFaceToFaceList",
+      "address": "0x80079b48",
+      "size": 64,
+      "target_sha256": "420c0ab9096ff03588cadda7ed12a98cba7321ab690d7068dce98f3d6cc9d02b",
+      "compiler": "gcc-2.7.2-cdk",
+      "regional_reuse": {
+        "source_address": "0x800791e8",
+        "source_target_sha256": "420c0ab9096ff03588cadda7ed12a98cba7321ab690d7068dce98f3d6cc9d02b",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSDisplayGetHAWithType",
+      "address": "0x800cbe30",
+      "size": 68,
+      "target_sha256": "7c160ea917dc2f1c6ab418420a7aac83083591887aef003cf017af0158cd894e",
+      "compiler": "gcc-2.7.2-cdk",
+      "regional_reuse": {
+        "source_address": "0x800cb720",
+        "source_target_sha256": "7c160ea917dc2f1c6ab418420a7aac83083591887aef003cf017af0158cd894e",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "SaveObjectivesNTimersClear",
+      "address": "0x800928ec",
+      "size": 80,
+      "target_sha256": "57976f79c4009408bebda0b5035ee6b34ec6b4c5d5a893910cfec04cbadbd23c",
+      "compiler": "gcc-2.7.2-cdk",
+      "regional_reuse": {
+        "source_address": "0x800922b8",
+        "source_target_sha256": "92038d82f6dcf2a3b028d999c20498b1774ce96e509eae97203ec27c5c8e1c08",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSDisplayBuildPoly4G",
+      "address": "0x800c8578",
+      "size": 84,
+      "target_sha256": "8be91c9264b06114f22413ef1b095d508ce1272673a3d141a6f99e1e6f3f1807",
+      "compiler": "gcc-2.7.2-cdk",
+      "regional_reuse": {
+        "source_address": "0x800c7ee0",
+        "source_target_sha256": "8be91c9264b06114f22413ef1b095d508ce1272673a3d141a6f99e1e6f3f1807",
+        "selection": "unique_full_normalized_window",
+        "dependencies": [],
+        "status": "independent exact C proof required in build ledger"
+      }
+    }
+  ],
+  "external_functions": [
+    {
+      "name": "sub_8001B584",
+      "address": "0x8001be08",
+      "prototype": "0x8001B000",
+      "size": 4604,
+      "identity_evidence": "paired original call sites; original name unavailable",
+      "status": "unverified dependency",
+      "original_name": null,
+      "size_evidence": "provisional retail next-entry span; implementation not verified",
+      "regional_reuse": {
+        "source_address": "0x8001B584",
+        "evidence": [
+          {
+            "source_reference": "0x8001b584",
+            "target_reference": "0x8001be08",
+            "offset": 0,
+            "derived_base": "0x8001be08",
+            "proofs": [
+              {
+                "kind": "jump",
+                "function": "GameCameraSetModeDefault",
+                "instruction_offset": 96
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "EGSFrameTransformPoint",
+      "address": "0x800de3e0",
+      "prototype": "0x800D74E0",
+      "status": "dependency not integrated in this batch",
+      "identity_evidence": "original prototype MAP name; direct prototype reset and paired frame position calls; full span not asserted here",
+      "regional_reuse": {
+        "source_address": "0x800DD8C0",
+        "evidence": [
+          {
+            "source_reference": "0x800dd8c0",
+            "target_reference": "0x800de3e0",
+            "offset": 0,
+            "derived_base": "0x800de3e0",
+            "proofs": [
+              {
+                "kind": "jump",
+                "function": "EGSFrameSetPosition",
+                "instruction_offset": 36
+              },
+              {
+                "kind": "jump",
+                "function": "EGSFrameSetPosition",
+                "instruction_offset": 128
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "EGSMath_MatrixInvert",
+      "address": "0x800daf94",
+      "prototype": "0x800D4148",
+      "status": "unverified SDK math dependency",
+      "identity_evidence": "original prototype MAP identity and independently reviewed paired caller references",
+      "regional_reuse": {
+        "source_address": "0x800DA474",
+        "evidence": [
+          {
+            "source_reference": "0x800da474",
+            "target_reference": "0x800daf94",
+            "offset": 0,
+            "derived_base": "0x800daf94",
+            "proofs": [
+              {
+                "kind": "jump",
+                "function": "EGSFrameGetPosition",
+                "instruction_offset": 100
+              },
+              {
+                "kind": "jump",
+                "function": "EGSFrameGetPosition",
+                "instruction_offset": 176
+              },
+              {
+                "kind": "jump",
+                "function": "EGSFrameGetMatrix",
+                "instruction_offset": 196
+              },
+              {
+                "kind": "jump",
+                "function": "EGSFrameGetMatrix",
+                "instruction_offset": 212
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ApplyMatrixLV",
+      "address": "0x800ebac4",
+      "prototype": "0x800E4A44",
+      "status": "unverified SDK math dependency",
+      "identity_evidence": "original prototype MAP identity and independently reviewed paired caller references",
+      "regional_reuse": {
+        "source_address": "0x800EADF4",
+        "evidence": [
+          {
+            "source_reference": "0x800eadf4",
+            "target_reference": "0x800ebac4",
+            "offset": 0,
+            "derived_base": "0x800ebac4",
+            "proofs": [
+              {
+                "kind": "jump",
+                "function": "EGSFrameGetPosition",
+                "instruction_offset": 192
+              },
+              {
+                "kind": "jump",
+                "function": "sub_80019B94",
+                "instruction_offset": 364
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "TransposeMatrix",
+      "address": "0x800ec894",
+      "prototype": "0x800E5814",
+      "status": "unverified SDK math dependency",
+      "identity_evidence": "original prototype MAP identity and independently reviewed paired caller references",
+      "regional_reuse": {
+        "source_address": "0x800EBBC4",
+        "evidence": [
+          {
+            "source_reference": "0x800ebbc4",
+            "target_reference": "0x800ec894",
+            "offset": 0,
+            "derived_base": "0x800ec894",
+            "proofs": [
+              {
+                "kind": "jump",
+                "function": "EGSFrameGetRotationMatrix",
+                "instruction_offset": 304
+              },
+              {
+                "kind": "jump",
+                "function": "EGSFrameGetRotationMatrix",
+                "instruction_offset": 348
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "MulMatrix0",
+      "address": "0x800eb9b4",
+      "prototype": "0x800E4934",
+      "status": "unverified SDK math dependency",
+      "identity_evidence": "original prototype MAP identity and independently reviewed paired caller references",
+      "regional_reuse": {
+        "source_address": "0x800EACE4",
+        "evidence": [
+          {
+            "source_reference": "0x800eace4",
+            "target_reference": "0x800eb9b4",
+            "offset": 0,
+            "derived_base": "0x800eb9b4",
+            "proofs": [
+              {
+                "kind": "jump",
+                "function": "EGSFrameGetRotationMatrix",
+                "instruction_offset": 388
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ApplyTransposeMatrixLV",
+      "address": "0x800ed35c",
+      "prototype": "0x800E62DC",
+      "status": "unverified math dependency",
+      "identity_evidence": "prototype MAP name and independently reviewed paired call sites",
+      "regional_reuse": {
+        "source_address": "0x800EC68C",
+        "evidence": [
+          {
+            "source_reference": "0x800ec68c",
+            "target_reference": "0x800ed35c",
+            "offset": 0,
+            "derived_base": "0x800ed35c",
+            "proofs": [
+              {
+                "kind": "jump",
+                "function": "EGSGeometry_ReverseTransformVector",
+                "instruction_offset": 16
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ratan2",
+      "address": "0x800ecdf4",
+      "prototype": "0x800E5D74",
+      "status": "unverified math dependency",
+      "identity_evidence": "prototype MAP name and independently reviewed paired call sites",
+      "regional_reuse": {
+        "source_address": "0x800EC124",
+        "evidence": [
+          {
+            "source_reference": "0x800ec124",
+            "target_reference": "0x800ecdf4",
+            "offset": 0,
+            "derived_base": "0x800ecdf4",
+            "proofs": [
+              {
+                "kind": "jump",
+                "function": "EGSGeometryFIX_VectorGetAngleFromXZPlane",
+                "instruction_offset": 40
+              },
+              {
+                "kind": "jump",
+                "function": "EGSGeometry_VectorGetXZAngleFromZAxis",
+                "instruction_offset": 28
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_ui_assert",
+      "address": "0x800de754",
+      "prototype": "0x800d7854",
+      "status": "unverified UI dependency contract",
+      "identity_evidence": "reviewed paired UI call targets; authored adapter name",
+      "regional_reuse": {
+        "source_address": "0x800ddc34",
+        "evidence": [
+          {
+            "source_reference": "0x800ddc34",
+            "target_reference": "0x800de754",
+            "offset": 0,
+            "derived_base": "0x800de754",
+            "proofs": [
+              {
+                "kind": "jump",
+                "function": "EGSHogOpen_Common",
+                "instruction_offset": 136
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_ui_multi_create",
+      "address": "0x8003a114",
+      "prototype": "0x80039e4c",
+      "status": "unverified UI dependency contract",
+      "identity_evidence": "reviewed paired UI call targets; authored adapter name",
+      "regional_reuse": {
+        "source_address": "0x80039778",
+        "evidence": [
+          {
+            "source_reference": "0x80039778",
+            "target_reference": "0x8003a114",
+            "offset": 0,
+            "derived_base": "0x8003a114",
+            "proofs": [
+              {
+                "kind": "function_entry_candidate",
+                "function": "SpriteCreateMulti",
+                "selection": "unique_full_normalized_window"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_ui_multi_show",
+      "address": "0x8003a2bc",
+      "prototype": "0x8003a060",
+      "status": "unverified UI dependency contract",
+      "identity_evidence": "reviewed paired UI call targets; authored adapter name",
+      "regional_reuse": {
+        "source_address": "0x80039920",
+        "evidence": [
+          {
+            "source_reference": "0x80039920",
+            "target_reference": "0x8003a2bc",
+            "offset": 0,
+            "derived_base": "0x8003a2bc",
+            "proofs": [
+              {
+                "kind": "function_entry_candidate",
+                "function": "SpriteShowMulti",
+                "selection": "unique_full_normalized_window"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_ui_multi_set_xy",
+      "address": "0x8003a244",
+      "prototype": "0x8003a008",
+      "status": "unverified UI dependency contract",
+      "identity_evidence": "reviewed paired UI call targets; authored adapter name",
+      "regional_reuse": {
+        "source_address": "0x800398a8",
+        "evidence": [
+          {
+            "source_reference": "0x800398a8",
+            "target_reference": "0x8003a244",
+            "offset": 0,
+            "derived_base": "0x8003a244",
+            "proofs": [
+              {
+                "kind": "function_entry_candidate",
+                "function": "SpriteSetMultiXY",
+                "selection": "unique_full_normalized_window"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_ui_list_add",
+      "address": "0x800df100",
+      "prototype": "0x800D8200",
+      "status": "Alias of exact recovered EGSListAdd; isolated host caller contracts remain separately tested",
+      "identity_evidence": "reviewed paired UI call targets; authored adapter name",
+      "regional_reuse": {
+        "source_address": "0x800DE5E0",
+        "evidence": [
+          {
+            "source_reference": "0x800de5e0",
+            "target_reference": "0x800df100",
+            "offset": 0,
+            "derived_base": "0x800df100",
+            "proofs": [
+              {
+                "kind": "jump",
+                "function": "SpriteShowMulti",
+                "instruction_offset": 72
+              },
+              {
+                "kind": "function_entry_candidate",
+                "function": "EGSListAdd",
+                "selection": "unique_full_normalized_window"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_transform_normalize",
+      "address": "0x800c78a4",
+      "status": "unverified GTE dependency",
+      "regional_reuse": {
+        "source_address": "0x800C720C",
+        "evidence": [
+          {
+            "source_reference": "0x800c720c",
+            "target_reference": "0x800c78a4",
+            "offset": 0,
+            "derived_base": "0x800c78a4",
+            "proofs": [
+              {
+                "kind": "jump",
+                "function": "sub_80019B94",
+                "instruction_offset": 228
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_transform_apply_matrix",
+      "address": "0x800ebac4",
+      "status": "unverified GTE dependency; authored alias of existing ApplyMatrixLV binding",
+      "regional_reuse": {
+        "source_address": "0x800EADF4",
+        "evidence": [
+          {
+            "source_reference": "0x800eadf4",
+            "target_reference": "0x800ebac4",
+            "offset": 0,
+            "derived_base": "0x800ebac4",
+            "proofs": [
+              {
+                "kind": "jump",
+                "function": "EGSFrameGetPosition",
+                "instruction_offset": 192
+              },
+              {
+                "kind": "jump",
+                "function": "sub_80019B94",
+                "instruction_offset": 364
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_multi_get_xy",
+      "address": "0x800dedfc",
+      "prototype": "0x800D7EFC",
+      "identity_evidence": "reviewed paired original accesses/calls; authored binding name and partial view; full original declarations unavailable",
+      "status": "Alias of exact recovered EGSTextureGetSpriteXY; isolated MultiCreate output-initialization contract remains explicit",
+      "regional_reuse": {
+        "source_address": "0x800DE2DC",
+        "evidence": [
+          {
+            "source_reference": "0x800de2dc",
+            "target_reference": "0x800dedfc",
+            "offset": 0,
+            "derived_base": "0x800dedfc",
+            "proofs": [
+              {
+                "kind": "jump",
+                "function": "SpriteCreateMulti",
+                "instruction_offset": 76
+              },
+              {
+                "kind": "function_entry_candidate",
+                "function": "EGSTextureGetSpriteXY",
+                "selection": "unique_full_normalized_window"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_multi_list_add",
+      "address": "0x800df100",
+      "prototype": "0x800D8200",
+      "identity_evidence": "reviewed paired original accesses/calls; authored binding name and partial view; full original declarations unavailable",
+      "status": "Alias of exact recovered EGSListAdd; isolated host caller contracts remain separately tested",
+      "regional_reuse": {
+        "source_address": "0x800DE5E0",
+        "evidence": [
+          {
+            "source_reference": "0x800de5e0",
+            "target_reference": "0x800df100",
+            "offset": 0,
+            "derived_base": "0x800df100",
+            "proofs": [
+              {
+                "kind": "jump",
+                "function": "SpriteShowMulti",
+                "instruction_offset": 72
+              },
+              {
+                "kind": "function_entry_candidate",
+                "function": "EGSListAdd",
+                "selection": "unique_full_normalized_window"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_list_add_assert",
+      "address": "0x800de754",
+      "prototype": "0x800D7854",
+      "argument_count": 4,
+      "identity_evidence": "Prototype assertion argument setup inside EGSListAdd; retail counterpart is established separately.",
+      "regional_reuse": {
+        "source_address": "0x800DDC34",
+        "evidence": [
+          {
+            "source_reference": "0x800ddc34",
+            "target_reference": "0x800de754",
+            "offset": 0,
+            "derived_base": "0x800de754",
+            "proofs": [
+              {
+                "kind": "jump",
+                "function": "EGSHogOpen_Common",
+                "instruction_offset": 136
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_list_remove",
+      "address": "0x800df200",
+      "prototype": "0x800D8384",
+      "argument_count": 2,
+      "status": "Alias of exact canonical void EGSListRemove; old isolated caller contracts remain separately tested",
+      "regional_reuse": {
+        "source_address": "0x800DE6E0",
+        "evidence": [
+          {
+            "source_reference": "0x800de6e0",
+            "target_reference": "0x800df200",
+            "offset": 0,
+            "derived_base": "0x800df200",
+            "proofs": [
+              {
+                "kind": "jump",
+                "function": "EGSListFlush",
+                "instruction_offset": 40
+              },
+              {
+                "kind": "function_entry_candidate",
+                "function": "EGSListRemove",
+                "selection": "unique_full_normalized_window"
+              },
+              {
+                "kind": "jump",
+                "function": "FlushStreamReqList",
+                "instruction_offset": 40
+              },
+              {
+                "kind": "jump",
+                "function": "FlushStreamRequests",
+                "instruction_offset": 204
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "EGSMathFIXMul",
+      "address": "0x800c73e4",
+      "prototype": "0x800c1e10",
+      "status": "External original SDK binding for exact wrapper slots; scalar behavior candidates are separate and NONMATCHING",
+      "regional_reuse": {
+        "source_address": "0x800c6d4c",
+        "evidence": [
+          {
+            "source_reference": "0x800c6d4c",
+            "target_reference": "0x800c73e4",
+            "offset": 0,
+            "derived_base": "0x800c73e4",
+            "proofs": [
+              {
+                "kind": "jump",
+                "function": "EGSMathFIX_VectorGetXZComponent",
+                "instruction_offset": 28
+              },
+              {
+                "kind": "jump",
+                "function": "EGSMathFIX_VectorGetXZComponent",
+                "instruction_offset": 44
+              },
+              {
+                "kind": "jump",
+                "function": "EGSMathFIX_VectorGetXYComponent",
+                "instruction_offset": 28
+              },
+              {
+                "kind": "jump",
+                "function": "EGSMathFIX_VectorGetXYComponent",
+                "instruction_offset": 44
+              },
+              {
+                "kind": "jump",
+                "function": "EGSMathFIX_VectorGetYZComponent",
+                "instruction_offset": 28
+              },
+              {
+                "kind": "jump",
+                "function": "EGSMathFIX_VectorGetYZComponent",
+                "instruction_offset": 44
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "SquareRoot0",
+      "address": "0x800eb5d4",
+      "prototype": "0x800e4554",
+      "status": "External original SDK binding for exact wrapper slots; scalar behavior candidates are separate and NONMATCHING",
+      "regional_reuse": {
+        "source_address": "0x800ea904",
+        "evidence": [
+          {
+            "source_reference": "0x800ea904",
+            "target_reference": "0x800eb5d4",
+            "offset": 0,
+            "derived_base": "0x800eb5d4",
+            "proofs": [
+              {
+                "kind": "jump",
+                "function": "EGSMathINT_VectorGetXZComponent",
+                "instruction_offset": 48
+              },
+              {
+                "kind": "jump",
+                "function": "EGSMathINT_VectorGetXYComponent",
+                "instruction_offset": 48
+              },
+              {
+                "kind": "jump",
+                "function": "EGSMathINT_VectorGetYZComponent",
+                "instruction_offset": 48
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "SquareRoot12",
+      "address": "0x800eb914",
+      "prototype": "0x800e4894",
+      "status": "External original SDK binding for exact wrapper slots; scalar behavior candidates are separate and NONMATCHING",
+      "regional_reuse": {
+        "source_address": "0x800eac44",
+        "evidence": [
+          {
+            "source_reference": "0x800eac44",
+            "target_reference": "0x800eb914",
+            "offset": 0,
+            "derived_base": "0x800eb914",
+            "proofs": [
+              {
+                "kind": "jump",
+                "function": "EGSMathFIX_VectorGetXZComponent",
+                "instruction_offset": 60
+              },
+              {
+                "kind": "jump",
+                "function": "EGSMathFIX_VectorGetXYComponent",
+                "instruction_offset": 60
+              },
+              {
+                "kind": "jump",
+                "function": "EGSMathFIX_VectorGetYZComponent",
+                "instruction_offset": 60
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_texture_list_remove",
+      "address": "0x800df200",
+      "prototype": "0x800D8384",
+      "argument_count": 2,
+      "status": "Alias of exact canonical void EGSListRemove; old isolated caller contracts remain separately tested",
+      "regional_reuse": {
+        "source_address": "0x800DE6E0",
+        "evidence": [
+          {
+            "source_reference": "0x800de6e0",
+            "target_reference": "0x800df200",
+            "offset": 0,
+            "derived_base": "0x800df200",
+            "proofs": [
+              {
+                "kind": "jump",
+                "function": "EGSListFlush",
+                "instruction_offset": 40
+              },
+              {
+                "kind": "function_entry_candidate",
+                "function": "EGSListRemove",
+                "selection": "unique_full_normalized_window"
+              },
+              {
+                "kind": "jump",
+                "function": "FlushStreamReqList",
+                "instruction_offset": 40
+              },
+              {
+                "kind": "jump",
+                "function": "FlushStreamRequests",
+                "instruction_offset": 204
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_texture_delete_sprite",
+      "address": "0x800c8200",
+      "prototype": "0x800C2AC4",
+      "argument_count": 2,
+      "status": "unverified observed void caller boundary",
+      "regional_reuse": {
+        "source_address": "0x800C7B68",
+        "evidence": [
+          {
+            "source_reference": "0x800c7b68",
+            "target_reference": "0x800c8200",
+            "offset": 0,
+            "derived_base": "0x800c8200",
+            "proofs": [
+              {
+                "kind": "jump",
+                "function": "SpriteHideMulti",
+                "instruction_offset": 64
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_stream_list_remove",
+      "address": "0x800df200",
+      "prototype": "0x800D8384",
+      "regional_reuse": {
+        "source_address": "0x800DE6E0",
+        "evidence": [
+          {
+            "source_reference": "0x800de6e0",
+            "target_reference": "0x800df200",
+            "offset": 0,
+            "derived_base": "0x800df200",
+            "proofs": [
+              {
+                "kind": "jump",
+                "function": "EGSListFlush",
+                "instruction_offset": 40
+              },
+              {
+                "kind": "function_entry_candidate",
+                "function": "EGSListRemove",
+                "selection": "unique_full_normalized_window"
+              },
+              {
+                "kind": "jump",
+                "function": "FlushStreamReqList",
+                "instruction_offset": 40
+              },
+              {
+                "kind": "jump",
+                "function": "FlushStreamRequests",
+                "instruction_offset": 204
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_stream_cd_control",
+      "address": "0x800ee3cc",
+      "prototype": "0x800E72EC",
+      "regional_reuse": {
+        "source_address": "0x800ED6FC",
+        "evidence": [
+          {
+            "source_reference": "0x800ed6fc",
+            "target_reference": "0x800ee3cc",
+            "offset": 0,
+            "derived_base": "0x800ee3cc",
+            "proofs": [
+              {
+                "kind": "jump",
+                "function": "FlushAllStreamRequests",
+                "instruction_offset": 12
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_hog_compare",
+      "address": "0x800ed554",
+      "prototype": "0x800E64D4",
+      "status": "Verified strcmp BIOS A0/17 trampoline address; comparison implementation remains an explicit unverified boundary",
+      "regional_reuse": {
+        "source_address": "0x800EC884",
+        "evidence": [
+          {
+            "source_reference": "0x800ec884",
+            "target_reference": "0x800ed554",
+            "offset": 0,
+            "derived_base": "0x800ed554",
+            "proofs": [
+              {
+                "kind": "jump",
+                "function": "EGSHogGetBlockByName",
+                "instruction_offset": 120
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_create_hog_block",
+      "address": "0x800e0884",
+      "prototype": "0x800D99F0",
+      "regional_reuse": {
+        "source_address": "0x800DFD64",
+        "evidence": [
+          {
+            "source_reference": "0x800dfd64",
+            "target_reference": "0x800e0884",
+            "offset": 0,
+            "derived_base": "0x800e0884",
+            "proofs": [
+              {
+                "kind": "function_entry_candidate",
+                "function": "EGSHogGetBlockByName",
+                "selection": "unique_full_normalized_window"
+              },
+              {
+                "kind": "jump",
+                "function": "SpriteInitTextureRam",
+                "instruction_offset": 16
+              },
+              {
+                "kind": "jump",
+                "function": "LevelGetModel",
+                "instruction_offset": 28
+              },
+              {
+                "kind": "jump",
+                "function": "LevelGetHMDModel",
+                "instruction_offset": 20
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_create_tim_info",
+      "address": "0x800eaa84",
+      "prototype": "0x800E3A04",
+      "regional_reuse": {
+        "source_address": "0x800E9DB4",
+        "evidence": [
+          {
+            "source_reference": "0x800e9db4",
+            "target_reference": "0x800eaa84",
+            "offset": 0,
+            "derived_base": "0x800eaa84",
+            "proofs": [
+              {
+                "kind": "jump",
+                "function": "EGSTextureCreate",
+                "instruction_offset": 56
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "CompMatrixLV",
+      "address": "0x800ebda4",
+      "prototype": "0x800E4D24",
+      "status": "unverified numerical dependency; no byte credit",
+      "regional_reuse": {
+        "source_address": "0x800EB0D4",
+        "evidence": [
+          {
+            "source_reference": "0x800eb0d4",
+            "target_reference": "0x800ebda4",
+            "offset": 0,
+            "derived_base": "0x800ebda4",
+            "proofs": [
+              {
+                "kind": "jump",
+                "function": "EGSFrameGetMatrix",
+                "instruction_offset": 228
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_hog_open_malloc",
+      "address": "0x800def34",
+      "prototype": "0x800d8034",
+      "original_prototype_name": "EGSMemMalloc",
+      "regional_reuse": {
+        "source_address": "0x800de414",
+        "evidence": [
+          {
+            "source_reference": "0x800de414",
+            "target_reference": "0x800def34",
+            "offset": 0,
+            "derived_base": "0x800def34",
+            "proofs": [
+              {
+                "kind": "jump",
+                "function": "EGSHogOpen_Common",
+                "instruction_offset": 40
+              },
+              {
+                "kind": "jump",
+                "function": "EGSHogOpen_Common",
+                "instruction_offset": 160
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_hog_open_free",
+      "address": "0x800defc4",
+      "prototype": "0x800d80c4",
+      "original_prototype_name": "EGSMemFree",
+      "regional_reuse": {
+        "source_address": "0x800de4a4",
+        "evidence": [
+          {
+            "source_reference": "0x800de4a4",
+            "target_reference": "0x800defc4",
+            "offset": 0,
+            "derived_base": "0x800defc4",
+            "proofs": [
+              {
+                "kind": "jump",
+                "function": "EGSHogOpen_Common",
+                "instruction_offset": 296
+              },
+              {
+                "kind": "jump",
+                "function": "EGSHogOpen_Common",
+                "instruction_offset": 308
+              },
+              {
+                "kind": "jump",
+                "function": "EGSHogClose",
+                "instruction_offset": 60
+              },
+              {
+                "kind": "jump",
+                "function": "EGSHogClose",
+                "instruction_offset": 72
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_hog_open_file_size",
+      "address": "0x800dfc68",
+      "prototype": "0x800d8dd4",
+      "original_prototype_name": "EGSFileGetBufferSize",
+      "regional_reuse": {
+        "source_address": "0x800df148",
+        "evidence": [
+          {
+            "source_reference": "0x800df148",
+            "target_reference": "0x800dfc68",
+            "offset": 0,
+            "derived_base": "0x800dfc68",
+            "proofs": [
+              {
+                "kind": "function_entry_candidate",
+                "function": "EGSFileGetBufferSize",
+                "selection": "unique_full_normalized_window"
+              },
+              {
+                "kind": "jump",
+                "function": "EGSHogOpen_Common",
+                "instruction_offset": 60
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_hog_open_file_read",
+      "address": "0x800dfcb8",
+      "prototype": "0x800d8e24",
+      "original_prototype_name": "EGSFileRead",
+      "regional_reuse": {
+        "source_address": "0x800df198",
+        "evidence": [
+          {
+            "source_reference": "0x800df198",
+            "target_reference": "0x800dfcb8",
+            "offset": 0,
+            "derived_base": "0x800dfcb8",
+            "proofs": [
+              {
+                "kind": "jump",
+                "function": "EGSHogOpen_Common",
+                "instruction_offset": 228
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_hog_open_file_close",
+      "address": "0x800dfed0",
+      "prototype": "0x800d903c",
+      "original_prototype_name": "EGSFileClose",
+      "regional_reuse": {
+        "source_address": "0x800df3b0",
+        "evidence": [
+          {
+            "source_reference": "0x800df3b0",
+            "target_reference": "0x800dfed0",
+            "offset": 0,
+            "derived_base": "0x800dfed0",
+            "proofs": [
+              {
+                "kind": "jump",
+                "function": "EGSHogOpen_Common",
+                "instruction_offset": 80
+              },
+              {
+                "kind": "jump",
+                "function": "EGSHogOpen_Common",
+                "instruction_offset": 248
+              },
+              {
+                "kind": "jump",
+                "function": "EGSHogOpen_Common",
+                "instruction_offset": 264
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_hog_open_file_open",
+      "address": "0x800dfa14",
+      "prototype": "0x800d8b80",
+      "original_prototype_name": "EGSFileOpen",
+      "regional_reuse": {
+        "source_address": "0x800deef4",
+        "evidence": [
+          {
+            "source_reference": "0x800deef4",
+            "target_reference": "0x800dfa14",
+            "offset": 0,
+            "derived_base": "0x800dfa14",
+            "proofs": [
+              {
+                "kind": "jump",
+                "function": "EGSHogOpenWithBuffer",
+                "instruction_offset": 76
+              },
+              {
+                "kind": "jump",
+                "function": "EGSHogOpen",
+                "instruction_offset": 60
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_hog_open_assert",
+      "address": "0x800de754",
+      "prototype": "0x800d7854",
+      "original_prototype_name": "EGSDebugAssert",
+      "regional_reuse": {
+        "source_address": "0x800ddc34",
+        "evidence": [
+          {
+            "source_reference": "0x800ddc34",
+            "target_reference": "0x800de754",
+            "offset": 0,
+            "derived_base": "0x800de754",
+            "proofs": [
+              {
+                "kind": "jump",
+                "function": "EGSHogOpen_Common",
+                "instruction_offset": 136
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_hog_close_free",
+      "address": "0x800defc4",
+      "prototype": "0x800d80c4",
+      "original_prototype_name": "EGSMemFree",
+      "regional_reuse": {
+        "source_address": "0x800de4a4",
+        "evidence": [
+          {
+            "source_reference": "0x800de4a4",
+            "target_reference": "0x800defc4",
+            "offset": 0,
+            "derived_base": "0x800defc4",
+            "proofs": [
+              {
+                "kind": "jump",
+                "function": "EGSHogOpen_Common",
+                "instruction_offset": 296
+              },
+              {
+                "kind": "jump",
+                "function": "EGSHogOpen_Common",
+                "instruction_offset": 308
+              },
+              {
+                "kind": "jump",
+                "function": "EGSHogClose",
+                "instruction_offset": 60
+              },
+              {
+                "kind": "jump",
+                "function": "EGSHogClose",
+                "instruction_offset": 72
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "GameSysJoystickSetMode",
+      "address": "0x80035ce0",
+      "size": 124,
+      "target_sha256": "e240dccd01be94e365739937be34b0885dea5aba307a2c0807c6c287f00f509c",
+      "compiler": "gcc-2.7.2-psx",
+      "regional_reuse": {
+        "source_address": "0x8003545C",
+        "evidence": [
+          {
+            "source_reference": "0x8003545c",
+            "target_reference": "0x80035ce0",
+            "offset": 0,
+            "derived_base": "0x80035ce0",
+            "proofs": [
+              {
+                "kind": "jump",
+                "function": "sub_8001C838",
+                "instruction_offset": 120
+              },
+              {
+                "kind": "jump",
+                "function": "sub_8001C838",
+                "instruction_offset": 232
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sub_80018A70",
+      "address": "0x800192f4",
+      "size": 348,
+      "target_sha256": "c89d155720fd322687ad0c48eb770e91412edd91b0689a76803751c0f75dd4f9",
+      "compiler": "gcc-2.7.2-psx",
+      "rodata": {
+        "address": "0x80010178",
+        "size": 32,
+        "target_sha256": "a7de066d3ca2597783269a9b6c53d3b1d8b87080d1d717d4a25996d79292872a",
+        "prototype_address": "0x8001019C",
+        "prototype_target_sha256": "a7733b94f04fa050f82f386f091dbe50c900f4af901a1d15f4927aace90a9af3"
+      },
+      "regional_reuse": {
+        "source_address": "0x80018A70",
+        "evidence": [
+          {
+            "source_reference": "0x80018a70",
+            "target_reference": "0x800192f4",
+            "offset": 0,
+            "derived_base": "0x800192f4",
+            "proofs": [
+              {
+                "kind": "jump",
+                "function": "CameraAccessMoveInfo",
+                "instruction_offset": 68
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "global_pointer": "0x80116944",
+  "prototype_global_pointer": "0x8010F600",
+  "global_symbols": [
+    {
+      "name": "gCamera",
+      "address": "0x80116a54",
+      "prototype": "0x8010F710",
+      "size": 4,
+      "identity_evidence": "multi_function_reference_candidate",
+      "independent_span_votes": 7,
+      "inferred_type": "pointer to camera",
+      "regional_reuse": {
+        "source_address": "0x80115D84",
+        "evidence": [
+          {
+            "source_reference": "0x80115d84",
+            "target_reference": "0x80116a54",
+            "offset": 0,
+            "derived_base": "0x80116a54",
+            "proofs": [
+              {
+                "kind": "gp",
+                "function": "GameCameraDisplay",
+                "instruction_offset": 4
+              },
+              {
+                "kind": "gp",
+                "function": "GameCameraActivate",
+                "instruction_offset": 96
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_game_camera_control",
+      "original_name": null,
+      "address": "0x80119d6c",
+      "prototype": "0x80113B2C",
+      "size": 136,
+      "identity_evidence": "authored partial view from paired activation and requested-mode references; original global name and full object boundaries unavailable",
+      "inferred_type": "authored partial view through cut byte0x86; original object boundaries and member names unknown",
+      "regional_reuse": {
+        "source_address": "0x80119194",
+        "evidence": [
+          {
+            "source_reference": "0x80119194",
+            "target_reference": "0x80119d6c",
+            "offset": 0,
+            "derived_base": "0x80119d6c",
+            "proofs": [
+              {
+                "kind": "absolute",
+                "function": "GameCameraActivate",
+                "instruction_offset": 36
+              },
+              {
+                "kind": "absolute",
+                "function": "GameCameraActivate",
+                "instruction_offset": 64
+              },
+              {
+                "kind": "absolute",
+                "function": "GameCameraSetModeDefault",
+                "instruction_offset": 84
+              }
+            ]
+          },
+          {
+            "source_reference": "0x801191ec",
+            "target_reference": "0x80119dc4",
+            "offset": 88,
+            "derived_base": "0x80119d6c",
+            "proofs": [
+              {
+                "kind": "absolute",
+                "function": "GameCameraActivate",
+                "instruction_offset": 72
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "gCameraList",
+      "address": "0x80116a48",
+      "prototype": "0x8010F700",
+      "size": 8,
+      "identity_evidence": "manual review of paired CameraActivate references, then exact linked C and original-code behavior checks",
+      "inferred_type": "two stored PS1 camera pointers; complete original declaration unavailable",
+      "regional_reuse": {
+        "source_address": "0x80115D74",
+        "evidence": [
+          {
+            "source_reference": "0x80115d74",
+            "target_reference": "0x80116a48",
+            "offset": 0,
+            "derived_base": "0x80116a48",
+            "proofs": [
+              {
+                "kind": "absolute",
+                "function": "CameraActivate",
+                "instruction_offset": 84
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "gEGSIdentityMatrix",
+      "address": "0x8010eec8",
+      "prototype": "0x80107B84",
+      "size": 32,
+      "proven_read_bytes": 18,
+      "identity_evidence": "Direct prototype MAP name with independently corroborated retail address; complete32B read by recovered GetMatrix. Authored partial matrix view, original allocation/declaration/source extent unknown; no data payload provided.",
+      "regional_reuse": {
+        "source_address": "0x8010E1EC",
+        "evidence": [
+          {
+            "source_reference": "0x8010e1ec",
+            "target_reference": "0x8010eec8",
+            "offset": 0,
+            "derived_base": "0x8010eec8",
+            "proofs": [
+              {
+                "kind": "absolute",
+                "function": "EGSFrameGetRotationMatrix",
+                "instruction_offset": 40
+              },
+              {
+                "kind": "absolute",
+                "function": "EGSFrameGetMatrix",
+                "instruction_offset": 36
+              }
+            ]
+          },
+          {
+            "source_reference": "0x8010e1ee",
+            "target_reference": "0x8010eeca",
+            "offset": 2,
+            "derived_base": "0x8010eec8",
+            "proofs": [
+              {
+                "kind": "absolute",
+                "function": "EGSFrameGetRotationMatrix",
+                "instruction_offset": 56
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_multi_origin",
+      "address": "0x8012d478",
+      "size": 4,
+      "prototype": "0x8012C7F8",
+      "identity_evidence": "reviewed paired original accesses/calls; authored binding name and partial view; full original declarations unavailable",
+      "host_backing_size": 128,
+      "host_view_offset": 64,
+      "extent": "4-byte matching view within authored128B host backing; original global extent and neighboring contents unknown",
+      "regional_reuse": {
+        "source_address": "0x8012C7B0",
+        "evidence": [
+          {
+            "source_reference": "0x8012c7b0",
+            "target_reference": "0x8012d478",
+            "offset": 0,
+            "derived_base": "0x8012d478",
+            "proofs": [
+              {
+                "kind": "absolute",
+                "function": "SpriteCreateMulti",
+                "instruction_offset": 96
+              },
+              {
+                "kind": "absolute",
+                "function": "EGSTextureGetSpriteXY",
+                "instruction_offset": 16
+              }
+            ]
+          },
+          {
+            "source_reference": "0x8012c7b2",
+            "target_reference": "0x8012d47a",
+            "offset": 2,
+            "derived_base": "0x8012d478",
+            "proofs": [
+              {
+                "kind": "absolute",
+                "function": "SpriteCreateMulti",
+                "instruction_offset": 124
+              },
+              {
+                "kind": "absolute",
+                "function": "EGSTextureGetSpriteXY",
+                "instruction_offset": 40
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_list_state",
+      "address": "0x801171e4",
+      "prototype": "0x8010FF38",
+      "size": 8,
+      "identity_evidence": "Paired global loads/stores; 8-byte authored state view, not a full original declaration.",
+      "regional_reuse": {
+        "source_address": "0x801165F8",
+        "evidence": [
+          {
+            "source_reference": "0x801165f8",
+            "target_reference": "0x801171e4",
+            "offset": 0,
+            "derived_base": "0x801171e4",
+            "proofs": [
+              {
+                "kind": "gp",
+                "function": "EGSListAdd",
+                "instruction_offset": 0
+              },
+              {
+                "kind": "gp",
+                "function": "EGSListAdd",
+                "instruction_offset": 24
+              },
+              {
+                "kind": "gp",
+                "function": "EGSListAddToEnd",
+                "instruction_offset": 0
+              },
+              {
+                "kind": "gp",
+                "function": "EGSListAddToEnd",
+                "instruction_offset": 24
+              },
+              {
+                "kind": "gp",
+                "function": "EGSListRemove",
+                "instruction_offset": 124
+              },
+              {
+                "kind": "gp",
+                "function": "EGSListRemove",
+                "instruction_offset": 132
+              }
+            ]
+          },
+          {
+            "source_reference": "0x801165fc",
+            "target_reference": "0x801171e8",
+            "offset": 4,
+            "derived_base": "0x801171e4",
+            "proofs": [
+              {
+                "kind": "gp",
+                "function": "EGSListAdd",
+                "instruction_offset": 72
+              },
+              {
+                "kind": "gp",
+                "function": "EGSListAdd",
+                "instruction_offset": 84
+              },
+              {
+                "kind": "gp",
+                "function": "EGSListAddToEnd",
+                "instruction_offset": 128
+              },
+              {
+                "kind": "gp",
+                "function": "EGSListAddToEnd",
+                "instruction_offset": 140
+              },
+              {
+                "kind": "gp",
+                "function": "EGSListRemove",
+                "instruction_offset": 128
+              },
+              {
+                "kind": "gp",
+                "function": "EGSListRemove",
+                "instruction_offset": 152
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_footfx_textures",
+      "address": "0x8011b6a8",
+      "prototype": "0x80116C58",
+      "size": 44,
+      "extent": "Reuse existing owner/getter; minimum authored two-record backing. Original total object extent/content unknown; matching unsized extern remains unchanged.",
+      "host_view_size": 88,
+      "regional_reuse": {
+        "source_address": "0x8011AAD0",
+        "evidence": [
+          {
+            "source_reference": "0x8011aad0",
+            "target_reference": "0x8011b6a8",
+            "offset": 0,
+            "derived_base": "0x8011b6a8",
+            "proofs": [
+              {
+                "kind": "absolute",
+                "function": "SpriteCreateFootFx",
+                "instruction_offset": 20
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_stream_system_state",
+      "address": "0x80116954",
+      "prototype": "0x8010f610",
+      "size": 4,
+      "status": "Alias of existing canonical guest RAM state; no independent host storage",
+      "regional_reuse": {
+        "source_address": "0x80115c78",
+        "evidence": [
+          {
+            "source_reference": "0x80115c78",
+            "target_reference": "0x80116954",
+            "offset": 0,
+            "derived_base": "0x80116954",
+            "proofs": [
+              {
+                "kind": "absolute",
+                "function": "FlushAllStreamRequests",
+                "instruction_offset": 24
+              },
+              {
+                "kind": "absolute",
+                "function": "FlushStreamRequests",
+                "instruction_offset": 4
+              },
+              {
+                "kind": "absolute",
+                "function": "FlushStreamRequests",
+                "instruction_offset": 176
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_stream_run",
+      "address": "0x801175e0",
+      "prototype": "0x80110338",
+      "size": 4,
+      "status": "Alias of existing canonical guest RAM state; no independent host storage",
+      "regional_reuse": {
+        "source_address": "0x80116a08",
+        "evidence": [
+          {
+            "source_reference": "0x80116a08",
+            "target_reference": "0x801175e0",
+            "offset": 0,
+            "derived_base": "0x801175e0",
+            "proofs": [
+              {
+                "kind": "absolute",
+                "function": "FlushAllStreamRequests",
+                "instruction_offset": 48
+              },
+              {
+                "kind": "gp",
+                "function": "FlushStreamRequests",
+                "instruction_offset": 40
+              },
+              {
+                "kind": "absolute",
+                "function": "FlushStreamRequests",
+                "instruction_offset": 200
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_stream_pause",
+      "address": "0x80117714",
+      "prototype": "0x80110448",
+      "size": 4,
+      "status": "Alias of existing canonical guest RAM state; no independent host storage",
+      "regional_reuse": {
+        "source_address": "0x80116b3c",
+        "evidence": [
+          {
+            "source_reference": "0x80116b3c",
+            "target_reference": "0x80117714",
+            "offset": 0,
+            "derived_base": "0x80117714",
+            "proofs": [
+              {
+                "kind": "absolute",
+                "function": "FlushAllStreamRequests",
+                "instruction_offset": 32
+              },
+              {
+                "kind": "gp",
+                "function": "FlushStreamRequests",
+                "instruction_offset": 52
+              },
+              {
+                "kind": "absolute",
+                "function": "FlushStreamRequests",
+                "instruction_offset": 184
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_stream_active",
+      "address": "0x80116d30",
+      "prototype": "0x8010fa0c",
+      "size": 8,
+      "status": "Alias of existing canonical guest RAM state; no independent host storage",
+      "regional_reuse": {
+        "source_address": "0x8011609c",
+        "evidence": [
+          {
+            "source_reference": "0x8011609c",
+            "target_reference": "0x80116d30",
+            "offset": 0,
+            "derived_base": "0x80116d30",
+            "proofs": [
+              {
+                "kind": "gp",
+                "function": "FlushAllStreamRequests",
+                "instruction_offset": 60
+              },
+              {
+                "kind": "gp",
+                "function": "FlushStreamRequests",
+                "instruction_offset": 56
+              },
+              {
+                "kind": "gp",
+                "function": "FlushStreamRequests",
+                "instruction_offset": 136
+              }
+            ]
+          },
+          {
+            "source_reference": "0x801160a0",
+            "target_reference": "0x80116d34",
+            "offset": 4,
+            "derived_base": "0x80116d30",
+            "proofs": [
+              {
+                "kind": "gp",
+                "function": "FlushAllStreamRequests",
+                "instruction_offset": 64
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_stream_run_address",
+      "address": "0x801175e0",
+      "prototype": "0x80110338",
+      "size": 4,
+      "status": "Alias of existing canonical guest RAM state; no independent host storage",
+      "extent": "Address-only unsized linker identity; size field is a binding view, not original object extent or implementation evidence",
+      "regional_reuse": {
+        "source_address": "0x80116a08",
+        "evidence": [
+          {
+            "source_reference": "0x80116a08",
+            "target_reference": "0x801175e0",
+            "offset": 0,
+            "derived_base": "0x801175e0",
+            "proofs": [
+              {
+                "kind": "absolute",
+                "function": "FlushAllStreamRequests",
+                "instruction_offset": 48
+              },
+              {
+                "kind": "gp",
+                "function": "FlushStreamRequests",
+                "instruction_offset": 40
+              },
+              {
+                "kind": "absolute",
+                "function": "FlushStreamRequests",
+                "instruction_offset": 200
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_stream_pause_address",
+      "address": "0x80117714",
+      "prototype": "0x80110448",
+      "size": 4,
+      "status": "Alias of existing canonical guest RAM state; no independent host storage",
+      "extent": "Address-only unsized linker identity; size field is a binding view, not original object extent or implementation evidence",
+      "regional_reuse": {
+        "source_address": "0x80116b3c",
+        "evidence": [
+          {
+            "source_reference": "0x80116b3c",
+            "target_reference": "0x80117714",
+            "offset": 0,
+            "derived_base": "0x80117714",
+            "proofs": [
+              {
+                "kind": "absolute",
+                "function": "FlushAllStreamRequests",
+                "instruction_offset": 32
+              },
+              {
+                "kind": "gp",
+                "function": "FlushStreamRequests",
+                "instruction_offset": 52
+              },
+              {
+                "kind": "absolute",
+                "function": "FlushStreamRequests",
+                "instruction_offset": 184
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_stream_protected_callback",
+      "address": "0x80153a80",
+      "prototype": "0x8007efc8",
+      "size": 4,
+      "status": "Alias of existing canonical guest RAM state; no independent host storage",
+      "extent": "Address-only unsized linker identity; size field is a binding view, not original object extent or implementation evidence",
+      "regional_reuse": {
+        "source_address": "0x80152d58",
+        "evidence": [
+          {
+            "source_reference": "0x80152d58",
+            "target_reference": "0x80153a80",
+            "offset": 0,
+            "derived_base": "0x80153a80",
+            "proofs": [
+              {
+                "kind": "absolute",
+                "function": "FlushStreamRequests",
+                "instruction_offset": 104
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_stream_flushed_callback",
+      "address": "0x800810b0",
+      "prototype": "0x8007fed0",
+      "size": 4,
+      "status": "Alias of existing canonical guest RAM state; no independent host storage",
+      "extent": "Address-only unsized linker identity; size field is a binding view, not original object extent or implementation evidence",
+      "regional_reuse": {
+        "source_address": "0x80080750",
+        "evidence": [
+          {
+            "source_reference": "0x80080750",
+            "target_reference": "0x800810b0",
+            "offset": 0,
+            "derived_base": "0x800810b0",
+            "proofs": [
+              {
+                "kind": "absolute",
+                "function": "FlushStreamRequests",
+                "instruction_offset": 120
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_footfx_first_name",
+      "address": "0x80116ba4",
+      "prototype": "0x8010f864",
+      "size": 4,
+      "regional_reuse": {
+        "source_address": "0x80115ef4",
+        "evidence": [
+          {
+            "source_reference": "0x80115ef4",
+            "target_reference": "0x80116ba4",
+            "offset": 0,
+            "derived_base": "0x80116ba4",
+            "proofs": [
+              {
+                "kind": "gp",
+                "function": "SpriteCreateFootFx",
+                "instruction_offset": 24
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_footfx_second_name",
+      "address": "0x80116ba8",
+      "prototype": "0x8010f868",
+      "size": 4,
+      "regional_reuse": {
+        "source_address": "0x80115ef8",
+        "evidence": [
+          {
+            "source_reference": "0x80115ef8",
+            "target_reference": "0x80116ba8",
+            "offset": 0,
+            "derived_base": "0x80116ba8",
+            "proofs": [
+              {
+                "kind": "gp",
+                "function": "SpriteCreateFootFx",
+                "instruction_offset": 44
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_particle_emitter_point",
+      "address": "0x8011db50",
+      "prototype": "0x8011d150",
+      "size": 16,
+      "status": "Authored label from original GP/absolute references; original symbol/type/ownership unknown",
+      "extent": "Observed minimum word/vector view only; sparse host backing does not establish original common allocation",
+      "regional_reuse": {
+        "source_address": "0x8011ce48",
+        "evidence": [
+          {
+            "source_reference": "0x8011ce48",
+            "target_reference": "0x8011db50",
+            "offset": 0,
+            "derived_base": "0x8011db50",
+            "proofs": [
+              {
+                "kind": "absolute",
+                "function": "ParticleInitEmitterPoint",
+                "instruction_offset": 8
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_particle_direction",
+      "address": "0x8011db80",
+      "prototype": "0x8011d180",
+      "size": 12,
+      "status": "Authored label from original GP/absolute references; original symbol/type/ownership unknown",
+      "extent": "Observed minimum word/vector view only; sparse host backing does not establish original common allocation",
+      "regional_reuse": {
+        "source_address": "0x8011ce78",
+        "evidence": [
+          {
+            "source_reference": "0x8011ce78",
+            "target_reference": "0x8011db80",
+            "offset": 0,
+            "derived_base": "0x8011db80",
+            "proofs": [
+              {
+                "kind": "absolute",
+                "function": "ParticleInitDirection",
+                "instruction_offset": 16
+              },
+              {
+                "kind": "absolute",
+                "function": "ParticleInitNegativeDirection",
+                "instruction_offset": 20
+              }
+            ]
+          },
+          {
+            "source_reference": "0x8011ce7c",
+            "target_reference": "0x8011db84",
+            "offset": 4,
+            "derived_base": "0x8011db80",
+            "proofs": [
+              {
+                "kind": "absolute",
+                "function": "ParticleInitDirection",
+                "instruction_offset": 36
+              },
+              {
+                "kind": "absolute",
+                "function": "ParticleInitNegativeDirection",
+                "instruction_offset": 44
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_particle_emitter_kind",
+      "address": "0x80117304",
+      "prototype": "0x801100a4",
+      "size": 4,
+      "status": "Authored label from original GP/absolute references; original symbol/type/ownership unknown",
+      "extent": "Observed minimum word/vector view only; sparse host backing does not establish original common allocation",
+      "regional_reuse": {
+        "source_address": "0x80116714",
+        "evidence": [
+          {
+            "source_reference": "0x80116714",
+            "target_reference": "0x80117304",
+            "offset": 0,
+            "derived_base": "0x80117304",
+            "proofs": [
+              {
+                "kind": "gp",
+                "function": "ParticleInitEmitterPoint",
+                "instruction_offset": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_particle_life_word",
+      "address": "0x801172c0",
+      "prototype": "0x801100b8",
+      "size": 4,
+      "status": "Authored label from original GP/absolute references; original symbol/type/ownership unknown",
+      "extent": "Observed minimum word/vector view only; sparse host backing does not establish original common allocation",
+      "regional_reuse": {
+        "source_address": "0x801166d0",
+        "evidence": [
+          {
+            "source_reference": "0x801166d0",
+            "target_reference": "0x801172c0",
+            "offset": 0,
+            "derived_base": "0x801172c0",
+            "proofs": [
+              {
+                "kind": "gp",
+                "function": "ParticleInitLifeColorNoInfrared",
+                "instruction_offset": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_particle_color_word",
+      "address": "0x801172c4",
+      "prototype": "0x801100bc",
+      "size": 4,
+      "status": "Authored label from original GP/absolute references; original symbol/type/ownership unknown",
+      "extent": "Observed minimum word/vector view only; sparse host backing does not establish original common allocation",
+      "regional_reuse": {
+        "source_address": "0x801166d4",
+        "evidence": [
+          {
+            "source_reference": "0x801166d4",
+            "target_reference": "0x801172c4",
+            "offset": 0,
+            "derived_base": "0x801172c4",
+            "proofs": [
+              {
+                "kind": "gp",
+                "function": "ParticleInitLifeColorNoInfrared",
+                "instruction_offset": 4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_particle_fade_word",
+      "address": "0x801172c8",
+      "prototype": "0x801100c0",
+      "size": 4,
+      "status": "Authored label from original GP/absolute references; original symbol/type/ownership unknown",
+      "extent": "Observed minimum word/vector view only; sparse host backing does not establish original common allocation",
+      "regional_reuse": {
+        "source_address": "0x801166d8",
+        "evidence": [
+          {
+            "source_reference": "0x801166d8",
+            "target_reference": "0x801172c8",
+            "offset": 0,
+            "derived_base": "0x801172c8",
+            "proofs": [
+              {
+                "kind": "gp",
+                "function": "ParticleInitLifeColorNoInfrared",
+                "instruction_offset": 8
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_particle_spread_word",
+      "address": "0x80117314",
+      "prototype": "0x801100c4",
+      "size": 4,
+      "status": "Authored label from original GP/absolute references; original symbol/type/ownership unknown",
+      "extent": "Observed minimum word/vector view only; sparse host backing does not establish original common allocation",
+      "regional_reuse": {
+        "source_address": "0x80116724",
+        "evidence": [
+          {
+            "source_reference": "0x80116724",
+            "target_reference": "0x80117314",
+            "offset": 0,
+            "derived_base": "0x80117314",
+            "proofs": [
+              {
+                "kind": "gp",
+                "function": "ParticleInitDirection",
+                "instruction_offset": 48
+              },
+              {
+                "kind": "gp",
+                "function": "ParticleInitNegativeDirection",
+                "instruction_offset": 56
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_particle_direction_mode",
+      "address": "0x80117318",
+      "prototype": "0x801100c8",
+      "size": 4,
+      "status": "Authored label from original GP/absolute references; original symbol/type/ownership unknown",
+      "extent": "Observed minimum word/vector view only; sparse host backing does not establish original common allocation",
+      "regional_reuse": {
+        "source_address": "0x80116728",
+        "evidence": [
+          {
+            "source_reference": "0x80116728",
+            "target_reference": "0x80117318",
+            "offset": 0,
+            "derived_base": "0x80117318",
+            "proofs": [
+              {
+                "kind": "gp",
+                "function": "ParticleInitDirection",
+                "instruction_offset": 52
+              },
+              {
+                "kind": "gp",
+                "function": "ParticleInitNegativeDirection",
+                "instruction_offset": 60
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "generatorInfo",
+      "address": "0x801176b4",
+      "prototype": "0x801103f4",
+      "size": 4,
+      "extent": "Authored minimal view only; reuse canonical guestRAM, no new host owner or original allocation-size claim",
+      "original_prototype_symbol": "generatorInfo",
+      "note": "Observed pointer word, not the original generator array extent; unsized matching declaration preserves absolute load",
+      "regional_reuse": {
+        "source_address": "0x80116adc",
+        "evidence": [
+          {
+            "source_reference": "0x80116adc",
+            "target_reference": "0x801176b4",
+            "offset": 0,
+            "derived_base": "0x801176b4",
+            "proofs": [
+              {
+                "kind": "absolute",
+                "function": "NPCInitTerrainGenerator",
+                "instruction_offset": 4
+              },
+              {
+                "kind": "absolute",
+                "function": "NPCDisableGenerator",
+                "instruction_offset": 4
+              },
+              {
+                "kind": "absolute",
+                "function": "NPCEnableGenerator",
+                "instruction_offset": 4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_npc_initialized_view",
+      "address": "0x80117590",
+      "prototype": "0x801102f4",
+      "size": 4,
+      "extent": "Authored minimal view only; reuse canonical guestRAM, no new host owner or original allocation-size claim",
+      "observed_byte_offset": 2,
+      "observed_byte_count": 2,
+      "original_symbol_at_observed_offset": "npcNumGenerators",
+      "note": "Word-aligned4B linker view; preceding2B unknown/not accessed by these routines",
+      "regional_reuse": {
+        "source_address": "0x801169b8",
+        "evidence": [
+          {
+            "source_reference": "0x801169ba",
+            "target_reference": "0x80117592",
+            "offset": 2,
+            "derived_base": "0x80117590",
+            "proofs": [
+              {
+                "kind": "gp",
+                "function": "NPCInitTerrainGenerator",
+                "instruction_offset": 40
+              },
+              {
+                "kind": "gp",
+                "function": "NPCInitTerrainGenerator",
+                "instruction_offset": 60
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_npc_enabled_count",
+      "address": "0x801173bc",
+      "prototype": "0x80110168",
+      "size": 4,
+      "extent": "Authored minimal view only; reuse canonical guestRAM, no new host owner or original allocation-size claim",
+      "note": "Original identifier unknown; do not confuse with MAP gNPCGeneratorCount at another address",
+      "regional_reuse": {
+        "source_address": "0x801167cc",
+        "evidence": [
+          {
+            "source_reference": "0x801167cc",
+            "target_reference": "0x801173bc",
+            "offset": 0,
+            "derived_base": "0x801173bc",
+            "proofs": [
+              {
+                "kind": "gp",
+                "function": "NPCDisableGenerator",
+                "instruction_offset": 20
+              },
+              {
+                "kind": "gp",
+                "function": "NPCDisableGenerator",
+                "instruction_offset": 40
+              },
+              {
+                "kind": "gp",
+                "function": "NPCEnableGenerator",
+                "instruction_offset": 44
+              },
+              {
+                "kind": "gp",
+                "function": "NPCEnableGenerator",
+                "instruction_offset": 60
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_npc_combat_callback_word",
+      "address": "0x80116c80",
+      "prototype": "0x8010f94c",
+      "size": 4,
+      "note": "Observed32-bit callback-token word; original identifier/type/extent/content unknown. Reuse canonical guestRAM, no duplicate host owner.",
+      "regional_reuse": {
+        "source_address": "0x80115fe0",
+        "evidence": [
+          {
+            "source_reference": "0x80115fe0",
+            "target_reference": "0x80116c80",
+            "offset": 0,
+            "derived_base": "0x80116c80",
+            "proofs": [
+              {
+                "kind": "gp",
+                "function": "NPCCombatModeCallback",
+                "instruction_offset": 0
+              },
+              {
+                "kind": "gp",
+                "function": "NPCCombatModeCallback",
+                "instruction_offset": 4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_npc_cop_deactivate_callback_word",
+      "address": "0x80116c84",
+      "prototype": "0x8010f950",
+      "size": 4,
+      "note": "Observed32-bit callback-token word; original identifier/type/extent/content unknown. Reuse canonical guestRAM, no duplicate host owner.",
+      "regional_reuse": {
+        "source_address": "0x80115fe4",
+        "evidence": [
+          {
+            "source_reference": "0x80115fe4",
+            "target_reference": "0x80116c84",
+            "offset": 0,
+            "derived_base": "0x80116c84",
+            "proofs": [
+              {
+                "kind": "gp",
+                "function": "NPCSetCopDeactivateCallback",
+                "instruction_offset": 0
+              },
+              {
+                "kind": "gp",
+                "function": "NPCSetCopDeactivateCallback",
+                "instruction_offset": 4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_npc_entered_callback_word",
+      "address": "0x80117370",
+      "prototype": "0x8011011c",
+      "size": 4,
+      "note": "Observed32-bit callback-token word; original identifier/type/extent/content unknown. Reuse canonical guestRAM, no duplicate host owner.",
+      "regional_reuse": {
+        "source_address": "0x80116780",
+        "evidence": [
+          {
+            "source_reference": "0x80116780",
+            "target_reference": "0x80117370",
+            "offset": 0,
+            "derived_base": "0x80117370",
+            "proofs": [
+              {
+                "kind": "gp",
+                "function": "NPCSetInteractEnteredRangeCallback",
+                "instruction_offset": 0
+              },
+              {
+                "kind": "gp",
+                "function": "NPCSetInteractEnteredRangeCallback",
+                "instruction_offset": 4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_npc_exited_callback_word",
+      "address": "0x80117374",
+      "prototype": "0x80110120",
+      "size": 4,
+      "note": "Observed32-bit callback-token word; original identifier/type/extent/content unknown. Reuse canonical guestRAM, no duplicate host owner.",
+      "regional_reuse": {
+        "source_address": "0x80116784",
+        "evidence": [
+          {
+            "source_reference": "0x80116784",
+            "target_reference": "0x80117374",
+            "offset": 0,
+            "derived_base": "0x80117374",
+            "proofs": [
+              {
+                "kind": "gp",
+                "function": "NPCSetInteractExitedRangeCallback",
+                "instruction_offset": 0
+              },
+              {
+                "kind": "gp",
+                "function": "NPCSetInteractExitedRangeCallback",
+                "instruction_offset": 4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_npc_other_callback_word",
+      "address": "0x80117378",
+      "prototype": "0x80110124",
+      "size": 4,
+      "note": "Observed32-bit callback-token word; original identifier/type/extent/content unknown. Reuse canonical guestRAM, no duplicate host owner.",
+      "regional_reuse": {
+        "source_address": "0x80116788",
+        "evidence": [
+          {
+            "source_reference": "0x80116788",
+            "target_reference": "0x80117378",
+            "offset": 0,
+            "derived_base": "0x80117378",
+            "proofs": [
+              {
+                "kind": "gp",
+                "function": "NPCSetInteractOtherCallback",
+                "instruction_offset": 0
+              },
+              {
+                "kind": "gp",
+                "function": "NPCSetInteractOtherCallback",
+                "instruction_offset": 4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_midi_volume_pan_view",
+      "address": "0x80116fd8",
+      "prototype": "0x8010fd7c",
+      "size": 4,
+      "note": "Two independently observed ordered16-bit stores at+0/+2; authored aggregate/fields, original identifier/declaration/extent/content unknown. Reuse canonical guestRAM.",
+      "regional_reuse": {
+        "source_address": "0x8011641c",
+        "evidence": [
+          {
+            "source_reference": "0x8011641c",
+            "target_reference": "0x80116fd8",
+            "offset": 0,
+            "derived_base": "0x80116fd8",
+            "proofs": [
+              {
+                "kind": "gp",
+                "function": "SetMIDIVolPan",
+                "instruction_offset": 0
+              }
+            ]
+          },
+          {
+            "source_reference": "0x8011641e",
+            "target_reference": "0x80116fda",
+            "offset": 2,
+            "derived_base": "0x80116fd8",
+            "proofs": [
+              {
+                "kind": "gp",
+                "function": "SetMIDIVolPan",
+                "instruction_offset": 4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_video_mode_word",
+      "address": "0x801100b4",
+      "prototype": "0x80108d50",
+      "size": 4,
+      "note": "Observed32-bit state word also accessed by paired preceding SetVideoMode. Unsized matching extern preserves absolute load; no full original extent/content/name claim. Reuse canonical guestRAM.",
+      "regional_reuse": {
+        "source_address": "0x8010f3b8",
+        "evidence": [
+          {
+            "source_reference": "0x8010f3b8",
+            "target_reference": "0x801100b4",
+            "offset": 0,
+            "derived_base": "0x801100b4",
+            "proofs": [
+              {
+                "kind": "absolute",
+                "function": "GetVideoMode",
+                "instruction_offset": 4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "gNextTickAllowMsgLongText",
+      "address": "0x801174a0",
+      "prototype": "0x8011023c",
+      "size": 4,
+      "identity_evidence": "Direct original prototype MAP name, independently corroborated retail word address and complete batch21 routine. Authored uint32 linker view; original full declaration/allocation/source ownership unknown.",
+      "regional_reuse": {
+        "source_address": "0x801168c8",
+        "evidence": [
+          {
+            "source_reference": "0x801168c8",
+            "target_reference": "0x801174a0",
+            "offset": 0,
+            "derived_base": "0x801174a0",
+            "proofs": [
+              {
+                "kind": "gp",
+                "function": "SetNextTickAllowMsgLongText",
+                "instruction_offset": 0
+              },
+              {
+                "kind": "gp",
+                "function": "SetNextTickAllowMsgLongText",
+                "instruction_offset": 20
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "gPointSourceCount",
+      "address": "0x80117084",
+      "prototype": "0x8010fe18",
+      "size": 4,
+      "identity_evidence": "Direct original prototype MAP name, independently corroborated retail word address and complete batch21 routine. Authored uint32 linker view; original full declaration/allocation/source ownership unknown.",
+      "regional_reuse": {
+        "source_address": "0x801164c4",
+        "evidence": [
+          {
+            "source_reference": "0x801164c4",
+            "target_reference": "0x80117084",
+            "offset": 0,
+            "derived_base": "0x80117084",
+            "proofs": [
+              {
+                "kind": "gp",
+                "function": "EGSDisplayRegisterFaceCollisionAnim",
+                "instruction_offset": 4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_face_collision_animation_a",
+      "address": "0x80130708",
+      "prototype": "0x8012fbc8",
+      "size": 4,
+      "identity_evidence": "Authored4B word view at original gPointSourceArray+0x08 or+0x28, independently corroborated in original routines. These are field aliases, not separately named original globals; full array declaration/allocation/source ownership unknown.",
+      "regional_reuse": {
+        "source_address": "0x8012fa40",
+        "evidence": [
+          {
+            "source_reference": "0x8012fa40",
+            "target_reference": "0x80130708",
+            "offset": 0,
+            "derived_base": "0x80130708",
+            "proofs": [
+              {
+                "kind": "absolute",
+                "function": "EGSDisplayRegisterFaceCollisionAnim",
+                "instruction_offset": 12
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_face_collision_animation_b",
+      "address": "0x80130728",
+      "prototype": "0x8012fbe8",
+      "size": 4,
+      "identity_evidence": "Authored4B word view at original gPointSourceArray+0x08 or+0x28, independently corroborated in original routines. These are field aliases, not separately named original globals; full array declaration/allocation/source ownership unknown.",
+      "regional_reuse": {
+        "source_address": "0x8012fa60",
+        "evidence": [
+          {
+            "source_reference": "0x8012fa60",
+            "target_reference": "0x80130728",
+            "offset": 0,
+            "derived_base": "0x80130728",
+            "proofs": [
+              {
+                "kind": "absolute",
+                "function": "EGSDisplayRegisterFaceCollisionAnim",
+                "instruction_offset": 20
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_device_resolution_width",
+      "address": "0x80117468",
+      "prototype": "0x80110208",
+      "size": 2,
+      "regional_reuse": {
+        "source_address": "0x80116890",
+        "evidence": [
+          {
+            "source_reference": "0x80116890",
+            "target_reference": "0x80117468",
+            "offset": 0,
+            "derived_base": "0x80117468",
+            "proofs": [
+              {
+                "kind": "gp",
+                "function": "EGSDeviceGraphicsGetResolution",
+                "instruction_offset": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_device_resolution_height",
+      "address": "0x8011746c",
+      "prototype": "0x8011020c",
+      "size": 2,
+      "regional_reuse": {
+        "source_address": "0x80116894",
+        "evidence": [
+          {
+            "source_reference": "0x80116894",
+            "target_reference": "0x8011746c",
+            "offset": 0,
+            "derived_base": "0x8011746c",
+            "proofs": [
+              {
+                "kind": "gp",
+                "function": "EGSDeviceGraphicsGetResolution",
+                "instruction_offset": 12
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_hog_open_invalid_name",
+      "address": "0x80117210",
+      "prototype": "0x8010ff64",
+      "size": 1,
+      "note": "Address-only identity used in raw pointer equality; no observed content/object extent/initializer or original identifier. One byte is the minimum authored linker-binding extent, not an original allocation-size or content claim.",
+      "regional_reuse": {
+        "source_address": "0x80116624",
+        "evidence": [
+          {
+            "source_reference": "0x80116624",
+            "target_reference": "0x80117210",
+            "offset": 0,
+            "derived_base": "0x80117210",
+            "proofs": [
+              {
+                "kind": "absolute",
+                "function": "EGSHogOpenWithBuffer",
+                "instruction_offset": 48
+              },
+              {
+                "kind": "absolute",
+                "function": "EGSHogOpen",
+                "instruction_offset": 32
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "gameObjectsInfo",
+      "address": "0x801169a4",
+      "prototype": "0x8010F660",
+      "size": 4,
+      "identity_evidence": "Direct original prototype MAP pointer-word name and independently paired original GP load. Partial typed stride views do not establish original full declaration/allocation.",
+      "regional_reuse": {
+        "source_address": "0x80115CCC",
+        "evidence": [
+          {
+            "source_reference": "0x80115ccc",
+            "target_reference": "0x801169a4",
+            "offset": 0,
+            "derived_base": "0x801169a4",
+            "proofs": [
+              {
+                "kind": "gp",
+                "function": "LevelGameObjectIsInvisibleClass",
+                "instruction_offset": 32
+              },
+              {
+                "kind": "gp",
+                "function": "LevelGetGameObjectMatrix",
+                "instruction_offset": 40
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "gameObjectsModelInfo",
+      "address": "0x80117770",
+      "prototype": "0x80110490",
+      "size": 4,
+      "identity_evidence": "Direct original prototype MAP pointer-word name and independently paired original GP load. Partial typed stride views do not establish original full declaration/allocation.",
+      "regional_reuse": {
+        "source_address": "0x80116B98",
+        "evidence": [
+          {
+            "source_reference": "0x80116b98",
+            "target_reference": "0x80117770",
+            "offset": 0,
+            "derived_base": "0x80117770",
+            "proofs": [
+              {
+                "kind": "gp",
+                "function": "LevelGameObjectIsInvisibleClass",
+                "instruction_offset": 60
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "gLevelGameObjCount",
+      "address": "0x80117634",
+      "prototype": "0x80110388",
+      "size": 4,
+      "identity_evidence": "Direct prototype MAP name in both sections; paired original signed LW/S LT count check. Minimum word view only.",
+      "regional_reuse": {
+        "source_address": "0x80116A5C",
+        "evidence": [
+          {
+            "source_reference": "0x80116a5c",
+            "target_reference": "0x80117634",
+            "offset": 0,
+            "derived_base": "0x80117634",
+            "proofs": [
+              {
+                "kind": "gp",
+                "function": "LevelGetGameObjectMatrix",
+                "instruction_offset": 4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "gPermHogFile",
+      "address": "0x801175a0",
+      "prototype": "0x801102FC",
+      "size": 4,
+      "identity_evidence": "Original prototype MAP in both sections; paired originalGPload;4B handlepointer view only.",
+      "regional_reuse": {
+        "source_address": "0x801169C8",
+        "evidence": [
+          {
+            "source_reference": "0x801169c8",
+            "target_reference": "0x801175a0",
+            "offset": 0,
+            "derived_base": "0x801175a0",
+            "proofs": [
+              {
+                "kind": "gp",
+                "function": "LevelGetModel",
+                "instruction_offset": 20
+              },
+              {
+                "kind": "gp",
+                "function": "LevelGetHMDModel",
+                "instruction_offset": 12
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sf_sdk_callback_state_word_view",
+      "address": "0x8010efac",
+      "prototype": "0x80107C48",
+      "size": 4,
+      "proven_bytes": 2,
+      "note": "Authored aligned containing4B view only. Observed halfword is+2 width2; bytes0..1 unread/unknown. No original global name/full allocation claim.",
+      "regional_reuse": {
+        "source_address": "0x8010E2B0",
+        "evidence": [
+          {
+            "source_reference": "0x8010e2b2",
+            "target_reference": "0x8010efae",
+            "offset": 2,
+            "derived_base": "0x8010efac",
+            "proofs": [
+              {
+                "kind": "absolute",
+                "function": "CheckCallback",
+                "instruction_offset": 4
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "reuse_baseline": {
+    "version": "SCUS_942.40_MAIN",
+    "original_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+    "config_sha256": "e5da3f30a223c96009635e2aed4245ae0b4685c868dfe937a0cf3b5b6f1a427b",
+    "function_count": 166,
+    "note": "Shared C; independently rebound and compiled per executable. Normalized windows are research evidence, not matching credit."
+  },
+  "preprocessor_defines": [
+    "SF_VERSION_PAL_I"
+  ]
+}

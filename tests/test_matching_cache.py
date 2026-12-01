@@ -108,7 +108,7 @@ def test_warm_worker_skips_compiler_but_revalidates_current_target_and_clean_mod
     commands.clear()
     matching.compile_slots(config)
     assert len(commands) == 4
-    (build / 'Example/function.elf').write_bytes(b'corrupt artifact')
+    (matching.build_directory(config) / 'Example/function.elf').write_bytes(b'corrupt artifact')
     commands.clear()
     matching.compile_slots(config)
     assert len(commands) == 4

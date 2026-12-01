@@ -1,0 +1,93 @@
+# Regional matching builds
+
+All versions use the same authored C under `src/recovered/` and belong to
+[one ByteMatch project](https://bytematch.dev/zm2283145/SyphonFilter-xport).
+Each version has its own executable fingerprint, code scope, entry inventory,
+linker bindings, build ledger, objdiff report and CI artifact. An address shift
+or a normalized instruction match alone earns no exact-byte credit.
+
+| Version | Supplied release | Matching configuration |
+| --- | --- | --- |
+| `SCUS_942.40_MAIN` | Original US inputs | `config/ps1_matching.json` |
+| `SCUS_942.40_REV1_MAIN` | Newly supplied US v1.1 | `config/versions/ntsc-u-v1.1.json` |
+| `SLPS_022.16_MAIN` | Japan | `config/versions/ntsc-j.json` |
+| `SCES_019.10_MAIN` | PAL English | `config/versions/pal-e.json` |
+| `SCES_019.11_MAIN` | PAL French | `config/versions/pal-f.json` |
+| `SCES_019.12_MAIN` | PAL German | `config/versions/pal-g.json` |
+| `SCES_019.13_MAIN` | PAL Italian | `config/versions/pal-i.json` |
+| `SCES_019.14_MAIN` | PAL Spanish | `config/versions/pal-s.json` |
+
+The newly supplied US v1.1 main executable has SHA256
+`bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e`,
+identical to both earlier US executable inputs. Its separate tracker entry is
+an explicitly documented identity alias. These observations describe the supplied
+files; they do not identify an independently different US revision or certify
+the labels on every disc release. Matches shared by versions are counted per
+version and should not be summed as unique reconstruction work.
+
+`config/regional_shared_source.json` records per-version bindings and existing
+routines still needing counterpart or dependency review. This metadata earns no
+matching credit; the linked byte hashes and objdiff reports do.
+
+The overlay file inventory is in `config/regional_overlay_inventory.json`.
+All 18 overlays are identical across the three supplied US input sets. Japan
+and every PAL release differ from US in all 18 overlay files; each Japanese/PAL
+pair also differs in all 18. The supplied prototype has 15 overlays, all differing
+from US, and lacks `CATACOMB.OVL`, `MUSEUM2.OVL` and `SUBWAY3.OVL` in its inventory.
+Whole-file hashes include data and padding; they do not measure code changes,
+source similarity or decompilation progress. Overlay matching remains future work.
+
+## Build and inspect a version
+
+Extract your own disc archives under ignored `local/regions/`. The existing
+`tools/inspect_psx_disc.py IMAGE.bin --out analysis/pal-e` can extract and
+inventory an image locally. No game image, executable, overlay, MAP, original
+object or toolchain binary belongs in Git.
+
+For example, after the PAL English executable has been extracted:
+
+```sh
+python tools/matching.py --config config/versions/pal-e.json --exe analysis/pal-e/extracted/SCES_019.10
+python tools/matching.py --config config/versions/pal-e.json --verify
+```
+
+The first command checks the full executable hash, startup GP, scoped code hash
+and individual targets, compiles shared C, links at regional addresses, and runs
+the pinned objdiff CLI. The second rebuilds without disc inputs and compares
+the committed metadata against freshly linked C. Use `--config` with the
+corresponding file for each version; always supply that version's executable
+when generating a report.
+
+The original US build retains `local/build/ps1/`. Other versions use
+`local/build/ps1/<VERSION>/`, including their own `objdiff.json` for the UI.
+The ignored root `objdiff.json` continues to open the original US build.
+Progress metadata is stored under `config/progress/<VERSION>/`.
+
+After any source, header, configuration or tool change, regenerate all version
+reports so they bind the same current source digest. Each report retains its
+own exact-byte comparisons; matching one executable never promotes another.
+The registry records default ignored input paths. With all inputs extracted,
+`python tools/matching_versions.py --jobs 3` generates all reports, and
+`python tools/matching_versions.py --verify --jobs 3` verifies them without game
+inputs. Logs stay under `local/build/versions/`. Repeat `--version VERSION` to
+select a smaller group.
+Names transfer only with recorded counterpart evidence. Original local names,
+complete type declarations and file ownership still require separate evidence.
+An unidentified routine can retain its stable US address-based source name
+across builds; its actual address in each executable is in that configuration.
+
+## Scope and reporting
+
+Each current version covers its main executable core, from startup's call to
+`main` through the reviewed final SDK code boundary. Prefix code, data and all
+18 overlays are excluded from matching percentages. Unknown scoped code stays
+in the denominator. Entry-to-entry spans are provisional; unit and function
+counters are not a final whole-game census or a count of original source files.
+
+CI uses a version matrix to perform a fresh PS1 build and publish one
+`<VERSION>_report` artifact per version, containing only `report.json` and
+`functional.json`. This follows ByteMatch's documented
+[multiple-version artifact convention](https://bytematch.dev/docs/getting-started).
+Regional functional lists include only routines with that version's exact C
+proof. The service imports successful default-branch workflow runs; a published
+artifact alone does not prove the site has ingested that commit yet.
