@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "b9a8967b190747ff38da57200acd8f655ff72826be32d4cef5d6e623f2a34592",
+  "source_digest": "7a225ef9fa8d2ad1ebbf2c5f8acf050e3a892e979edaf29d3946fe4ea1bf0df5",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -2433,6 +2433,36 @@
       "target_size": 36,
       "compiled_size": 36,
       "compiled_sha256": "e9d0ea0dbc3cdeebf0caa8e6c163fc399e1894be722ca482efc93107173f8ce2",
+      "exact": true
+    },
+    {
+      "name": "SetGlobalExcite",
+      "source_path": "src/recovered/upstream_named_reuse.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800c5d04",
+      "target_size": 36,
+      "compiled_size": 36,
+      "compiled_sha256": "6a9145ba8fd526675da3f8441f8a356d0d6e78335ccace6dbdbd3ad48d13c4f8",
+      "exact": true
+    },
+    {
+      "name": "GetGlobalExcite",
+      "source_path": "src/recovered/upstream_named_reuse.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800c5d28",
+      "target_size": 12,
+      "compiled_size": 12,
+      "compiled_sha256": "1d43e295dc3a7ff3cefd5fc68903ca6ddd60dbd006c4737b5a62da6410578e20",
       "exact": true
     }
   ]

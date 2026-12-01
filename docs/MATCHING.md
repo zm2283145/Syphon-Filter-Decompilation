@@ -1339,3 +1339,52 @@ denominator are unchanged. The upstream subset is 32 implementations / 1,444
 bytes; 1,298 non-abort source work items remain, including the bounded audit's
 25 unpromoted raw-equal candidates, 130 compiled nonmatches and 20 context
 blockers. See [batch evidence](../config/reconstruction_batch28.json).
+
+## Upstream reuse batch 29: excitation setter and getter
+
+Two more existing upstream algorithms add 48 exact bytes: **187 routines /
+18,648 main-core bytes (1.9113%)**. Complete named prototype intervals, unique
+actual-byte bodies, direct JAL callers, and the adjacent verified MIDI helper
+ground both entries independently of their small sizes.
+
+| Routine | Retail | Prototype | Exact bytes |
+| --- | --- | --- | ---: |
+| SetGlobalExcite | 0x800C5D04 | 0x800C0E54 | 36 |
+| GetGlobalExcite | 0x800C5D28 | 0x800C0E78 | 12 |
+
+The setter uses the argument's low byte, clamps values 128..255 to 127, writes
+the result as a full word and returns it. Coalescing the decompiler's redundant
+inferred result carrier with the byte parameter preserves this algorithm while
+recovering the observed code generation. The getter instead reads only the
+unsigned low byte and does not clamp it. Treating it as a word getter would be
+incorrect even though the setter writes four bytes.
+
+Both named bodies independently bind the same observed word using each image's
+actual startup GP: retail 0x80116418, prototype 0x8010FD78. The authored minimum
+word view uses canonical guest RAM and introduces no storage. Its original name,
+type, allocation extent and source ownership remain unknown. Both routines use
+the existing per-function `-G8 --dont-force-G0` profile; neither supplies target
+assembly or instruction-forcing constraints.
+
+All eight integrated retail compiler trials and two separately linked prototype
+trials are exact. The 685 focused checks pass per host on Windows and Linux,
+covering all 34 reused algorithms and native/guest/dispatcher paths, exhaustive
+low-byte setter inputs with mixed upper argument bits, distinct access widths,
+unchanged neighboring bytes, zero-argument getter routing and optional result
+pointers. This adds 19,584 original-code comparisons once across hosts, for
+2,544,330 cumulative.
+Another 79 matching/accounting, regional-scope, inventory and naming checks pass
+per host against the completed regenerated reports.
+
+The getter's original MAP name is now applied consistently to its existing
+source references. Two pre-existing unlisted duplicate drafts were consolidated
+under `game_batch35.c`, following the existing ownership policy. Their hashes
+and Git lineage are recorded; duplicate detection is not bypassed. The rename
+phase and subsequent consolidation are explicitly distinguished.
+
+The denominator and all 1,972 inventory spans, including 14 unidentified
+boundaries, are unchanged. Japan/PAL coverage is unchanged. The upstream subset
+is 34 implementations / 1,492 bytes, with 1,296 non-abort source work items
+remaining. The bounded audit still leaves 25 unpromoted raw-equal candidates,
+128 compiled nonmatches and 20 context blockers; this is not upstream completion.
+See [batch evidence](../config/reconstruction_batch29.json).

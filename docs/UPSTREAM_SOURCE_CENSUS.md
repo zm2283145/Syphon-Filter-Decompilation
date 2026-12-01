@@ -16,9 +16,9 @@ At the pinned commit the upstream supplies164 C files,2,217 parsed C definitions
 Image names remain significant. `SCUS_942.40`, `SCUS_942.40.DEP` and overlays are separate marker contexts. A bare `sub_XXXXXXXX` identifier supplies only an address hint, not an image or original-function proof. Source preprocessor alternatives, unused files and native SDK/BIOS/runtime replacements remain source definitions; the project XML list does not establish final linkage, reachability or game behavior. In the pinned project, game_batch38.c and game_link_stubs.c are unlisted; most same-image duplicates are batch35 versus batch38.
 
 The report excludes source entries inside configured matching spans, including
-interior addresses. The current 185-slot snapshot leaves 1,298 non-abort source
-work items: 1,182 marked main addresses and 116 identifier hints. Of these,
-432 have naming-manifest associations and 866 remain unnamed. Another 109
+interior addresses. The current 187-slot snapshot leaves 1,296 non-abort source
+work items: 1,180 marked main addresses and 116 identifier hints. Of these,
+431 have naming-manifest associations and 865 remain unnamed. Another 109
 explicit abort-only addresses are separate. The 19 DEP-context addresses also
 remain separate; 18 lie outside configured spans. These work items are not a
 proven game function census. The earlier 153-slot snapshot had 1,330 remaining
@@ -31,8 +31,11 @@ more raw-equal candidates and the flashlight frame body after making its observe
 register low-byte mask explicit. Batch27 verifies four more existing raw-equal
 bodies with entry, ABI and ordinary-RAM behavior gates. Batch28 resolves three
 previous nonmatches using explicit GP/address-label views and validates their
-unchanged algorithms. The remaining 25 raw-equal candidates still
-require entry, ABI and behavior review; 130 compiled nonmatches and 20 context
+unchanged algorithms. Batch29 verifies the existing excitation setter/getter,
+retaining their different word-store/byte-read widths and consolidating two
+unlisted duplicate drafts under the verified production owner.
+The remaining 25 raw-equal candidates still
+require entry, ABI and behavior review; 128 compiled nonmatches and 20 context
 blockers remain. None gains matching credit from the audit alone.
 Omitted larger, calling, GTE and complex-control-flow bodies
 remain in the upstream backlog rather than being classified as absent.

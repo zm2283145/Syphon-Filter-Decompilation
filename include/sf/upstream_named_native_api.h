@@ -1,6 +1,8 @@
 #ifndef SF_UPSTREAM_NAMED_NATIVE_API_H
 #define SF_UPSTREAM_NAMED_NATIVE_API_H
 #include <stdint.h>
+SF_API int32_t SetGlobalExcite(uint8_t a1);
+SF_API int32_t GetGlobalExcite(void);
 SF_API uint32_t EGSMemAvail(void);
 SF_API void UnpauseTerrainStream(void);
 SF_API uint32_t ClearMIDIMuteStatus(void);

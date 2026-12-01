@@ -989,6 +989,63 @@
       "prototype_target_sha256": "9e04944197367d47bd1aaba1893c53c3ee4ecaa83d2c48984c5968fb28544428",
       "source_ownership": "unknown",
       "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "SetGlobalExcite",
+      "upstream_name": "sub_800C5D04",
+      "upstream_file": "src/game_batch35.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "fe0f17006833862a910ff4865e29b1110cb14bf2d0ef2c2173cbb521998828a1",
+      "native_definition_sha256": "61dda5aa24a59e5238fd2bacf2ae5352cb4a97f1c98aa0c8fa9e066642e01f21",
+      "guest_definition_sha256": "a3f95152962b0fd4243b87ad3be4302972fa9f2c0de42f1eb3060fca1aac0645",
+      "retail": "0x800c5d04",
+      "prototype": "0x800c0e54",
+      "size": 36,
+      "argument_count": 1,
+      "returns_value": true,
+      "declared_native_signature": "sint32 SetGlobalExcite(uint8 a1)",
+      "declared_guest_signature": "sint32 sf_SetGlobalExcite(uint8 a1)",
+      "body_transformations": [
+        "Coalesce the redundant inferred int result carrier into the existing byte parameter; preserve the same 0x80 cutoff, 127 clamp, full-word store and returned value.",
+        "Replace the retail GP offset with the independently linked minimum word view. Original local declarations remain unknown; no emitted assembly or constraints."
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "6a9145ba8fd526675da3f8441f8a356d0d6e78335ccace6dbdbd3ad48d13c4f8",
+      "prototype_target_sha256": "a28bbad26b9d2071ad4a2e5fef9e24f629a1f2b797070bc1fa1e936ab324b975",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "GetGlobalExcite",
+      "upstream_name": "sub_800C5D28",
+      "upstream_file": "src/game_batch35.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "0142518c90128065e42f65a5187a8066e42303be7d6fa48d1aa8a9e9dd749ab4",
+      "native_definition_sha256": "7a061b410d81cee91bfd68393462708df6e9d823fe271da490e095a538df6ede",
+      "guest_definition_sha256": "f7599932fc99c564eaf66d186333bbe761a32c1542914c46b74f0914bbd519db",
+      "retail": "0x800c5d28",
+      "prototype": "0x800c0e78",
+      "size": 12,
+      "argument_count": 0,
+      "returns_value": true,
+      "declared_native_signature": "sint32 GetGlobalExcite(void)",
+      "declared_guest_signature": "sint32 sf_GetGlobalExcite(void)",
+      "body_transformations": [
+        "Replace the retail GP offset with the independently linked shared word address; retain the unsigned low-byte read and return, not a word read or additional clamp."
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "1d43e295dc3a7ff3cefd5fc68903ca6ddd60dbd006c4737b5a62da6410578e20",
+      "prototype_target_sha256": "9ea96ffe10121d38e7ba544f0ef69c329674b93c49dcb105a2b3a3321bcaf578",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
     }
   ],
   "notes": [
@@ -1158,6 +1215,16 @@
       "name": "ClearMIDIMuteStatus",
       "path": "src/xport/game_batch34.c",
       "function": "sf_ClearMIDIMuteStatus"
+    },
+    {
+      "name": "SetGlobalExcite",
+      "path": "src/xport/game_batch35.c",
+      "function": "sf_SetGlobalExcite"
+    },
+    {
+      "name": "GetGlobalExcite",
+      "path": "src/xport/game_batch35.c",
+      "function": "sf_GetGlobalExcite"
     }
   ],
   "definition_consolidations": [
@@ -1196,6 +1263,36 @@
         "BOOL sf_JoystickGobjIsInFullRetreat(sint32 a1)"
       ],
       "reason": "Unlisted duplicate statement body; production project compiles game_batch35.c only. LineG unlisted declaration incorrectly listed9 arguments; independently verified canonical ABI has5."
+    },
+    {
+      "name": "sf_SetGlobalExcite",
+      "before": 2,
+      "after": 1,
+      "retained_owner": "src/xport/game_batch35.c",
+      "removed_owner": "src/xport/game_batch38.c",
+      "previous_declarations": [
+        "sint32 sf_SetGlobalExcite(uint8 a1)",
+        "sint32 sf_SetGlobalExcite(unsigned __int8 a1)"
+      ],
+      "removed_current_definition_sha256": "9082c30d8a2655f1b4ee2f9886bc2eebc1647adbf3047b6cd5911997c119fb18",
+      "removed_upstream_definition_sha256": "d657c7d98dd7259e657e8443ea6c5bc790cb5f5d4c4a046961de5b8390eaf25b",
+      "removed_source_preserved_at_commit": "1e7c97e6b2b3cbdd3a24aa07dde35b56bb37aaf2",
+      "reason": "Unlisted duplicate draft; the production project lists game_batch35.c only. Keep the verified body as the single selectable owner, preserving removed-source hashes and Git lineage without weakening duplicate detection."
+    },
+    {
+      "name": "sf_GetGlobalExcite",
+      "before": 2,
+      "after": 1,
+      "retained_owner": "src/xport/game_batch35.c",
+      "removed_owner": "src/xport/game_batch38.c",
+      "previous_declarations": [
+        "sint32 sf_GetGlobalExcite(void)",
+        "sint32 sf_GetGlobalExcite(void)"
+      ],
+      "removed_current_definition_sha256": "78725a0ad8833dd3feed64061a0c40a5122c968882016a64113afabed9ea3e24",
+      "removed_upstream_definition_sha256": "0142518c90128065e42f65a5187a8066e42303be7d6fa48d1aa8a9e9dd749ab4",
+      "removed_source_preserved_at_commit": "1e7c97e6b2b3cbdd3a24aa07dde35b56bb37aaf2",
+      "reason": "Unlisted duplicate draft; the production project lists game_batch35.c only. Keep the verified body as the single selectable owner, preserving removed-source hashes and Git lineage without weakening duplicate detection."
     }
   ],
   "definition_hash_stage": "Integrated UTF-8/LF function definitions; private mixed-line-ending receipts retained with private_ prefix. Upstream definition hashes retain the original Git source representation."

@@ -723,7 +723,7 @@ sint32 sf_GameCameraGetAction(void);
 void sub_80039708(sint8 a1);
 void sub_8006D37C(void);
 void sub_800DE4EC(sint32 a1);
-sint32 sub_800C5D28(void);
+sint32 sf_GetGlobalExcite(void);
 void sf_SetGeomScreen(sint32 _$A0);
 sint32 sub_80030CB8(void);
 void nullsub_15(void);

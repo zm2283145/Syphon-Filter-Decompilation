@@ -1,0 +1,274 @@
+{
+  "status": "Two existing upstream algorithms verified by actual integrated exact retail/prototype compiler trials and original/native/guest/dispatcher comparisons.",
+  "implementation_origin": "Two pinned-upstream algorithms with declared carrier/address adaptations, not novel discoveries.",
+  "functions": [
+    {
+      "name": "SetGlobalExcite",
+      "upstream_name": "sub_800C5D04",
+      "upstream_file": "src/game_batch35.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "fe0f17006833862a910ff4865e29b1110cb14bf2d0ef2c2173cbb521998828a1",
+      "native_definition_sha256": "61dda5aa24a59e5238fd2bacf2ae5352cb4a97f1c98aa0c8fa9e066642e01f21",
+      "guest_definition_sha256": "a3f95152962b0fd4243b87ad3be4302972fa9f2c0de42f1eb3060fca1aac0645",
+      "retail": "0x800c5d04",
+      "prototype": "0x800c0e54",
+      "size": 36,
+      "argument_count": 1,
+      "returns_value": true,
+      "declared_native_signature": "sint32 SetGlobalExcite(uint8 a1)",
+      "declared_guest_signature": "sint32 sf_SetGlobalExcite(uint8 a1)",
+      "body_transformations": [
+        "Coalesce the redundant inferred int result carrier into the existing byte parameter; preserve the same 0x80 cutoff, 127 clamp, full-word store and returned value.",
+        "Replace the retail GP offset with the independently linked minimum word view. Original local declarations remain unknown; no emitted assembly or constraints."
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "6a9145ba8fd526675da3f8441f8a356d0d6e78335ccace6dbdbd3ad48d13c4f8",
+      "prototype_target_sha256": "a28bbad26b9d2071ad4a2e5fef9e24f629a1f2b797070bc1fa1e936ab324b975",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "GetGlobalExcite",
+      "upstream_name": "sub_800C5D28",
+      "upstream_file": "src/game_batch35.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "0142518c90128065e42f65a5187a8066e42303be7d6fa48d1aa8a9e9dd749ab4",
+      "native_definition_sha256": "7a061b410d81cee91bfd68393462708df6e9d823fe271da490e095a538df6ede",
+      "guest_definition_sha256": "f7599932fc99c564eaf66d186333bbe761a32c1542914c46b74f0914bbd519db",
+      "retail": "0x800c5d28",
+      "prototype": "0x800c0e78",
+      "size": 12,
+      "argument_count": 0,
+      "returns_value": true,
+      "declared_native_signature": "sint32 GetGlobalExcite(void)",
+      "declared_guest_signature": "sint32 sf_GetGlobalExcite(void)",
+      "body_transformations": [
+        "Replace the retail GP offset with the independently linked shared word address; retain the unsigned low-byte read and return, not a word read or additional clamp."
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "1d43e295dc3a7ff3cefd5fc68903ca6ddd60dbd006c4737b5a62da6410578e20",
+      "prototype_target_sha256": "9ea96ffe10121d38e7ba544f0ef69c329674b93c49dcb105a2b3a3321bcaf578",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    }
+  ],
+  "new_exact_functions": 2,
+  "new_exact_bytes": 48,
+  "configured_exact_functions": 187,
+  "configured_exact_bytes": 18648,
+  "entry_evidence": {
+    "SetGlobalExcite": {
+      "retail": {
+        "raw_hits": [
+          "0x800c5d04"
+        ],
+        "aligned_direct_jal_reference_sites": [
+          "0x8006cf50",
+          "0x8006cfa0"
+        ],
+        "closed_leaf_extent": 36,
+        "complete_return_delay_slot": true,
+        "reference_scan_start": "0x8001457c",
+        "reference_scan_end_exclusive": "0x801028a4"
+      },
+      "prototype": {
+        "raw_hits": [
+          "0x800c0e54"
+        ],
+        "aligned_direct_jal_reference_sites": [
+          "0x8006b1e4",
+          "0x8006b234"
+        ],
+        "closed_leaf_extent": 36,
+        "complete_return_delay_slot": true,
+        "reference_scan_start": "0x80014408",
+        "reference_scan_end_exclusive": "0x800fc8e4"
+      },
+      "prototype_next_mapped_entry": "0x800c0e78"
+    },
+    "GetGlobalExcite": {
+      "retail": {
+        "raw_hits": [
+          "0x800c5d28"
+        ],
+        "aligned_direct_jal_reference_sites": [
+          "0x8006cf74"
+        ],
+        "closed_leaf_extent": 12,
+        "complete_return_delay_slot": true,
+        "reference_scan_start": "0x8001457c",
+        "reference_scan_end_exclusive": "0x801028a4"
+      },
+      "prototype": {
+        "raw_hits": [
+          "0x800c0e78"
+        ],
+        "aligned_direct_jal_reference_sites": [
+          "0x8006b208"
+        ],
+        "closed_leaf_extent": 12,
+        "complete_return_delay_slot": true,
+        "reference_scan_start": "0x80014408",
+        "reference_scan_end_exclusive": "0x800fc8e4"
+      },
+      "prototype_next_mapped_entry": "0x800c0e84"
+    }
+  },
+  "ordinary_RAM_bindings": [
+    {
+      "name": "sf_upstream_global_excite_word",
+      "address": "0x80116418",
+      "prototype": "0x8010fd78",
+      "size": 4,
+      "original_name": null,
+      "identity_evidence": "The complete named setter SW and getter LBU independently resolve to the same address using each executable's actual startup GP.",
+      "extent": "Authored minimum ordinary-RAM view: setter writes four bytes; getter reads one. Original global identifier, type, allocation extent and source ownership remain unknown. No extra host storage."
+    }
+  ],
+  "decoded_accesses": {
+    "retail": [
+      {
+        "function": "SetGlobalExcite",
+        "instruction": "sw",
+        "accessed_bytes": 4,
+        "address": "0x80116418",
+        "actual_startup_gp": "0x80115c68",
+        "signed_gp_displacement": 1968
+      },
+      {
+        "function": "GetGlobalExcite",
+        "instruction": "lbu",
+        "accessed_bytes": 1,
+        "address": "0x80116418",
+        "actual_startup_gp": "0x80115c68",
+        "signed_gp_displacement": 1968
+      }
+    ],
+    "prototype": [
+      {
+        "function": "SetGlobalExcite",
+        "instruction": "sw",
+        "accessed_bytes": 4,
+        "address": "0x8010fd78",
+        "actual_startup_gp": "0x8010f600",
+        "signed_gp_displacement": 1912
+      },
+      {
+        "function": "GetGlobalExcite",
+        "instruction": "lbu",
+        "accessed_bytes": 1,
+        "address": "0x8010fd78",
+        "actual_startup_gp": "0x8010f600",
+        "signed_gp_displacement": 1912
+      }
+    ]
+  },
+  "validation": {
+    "focused_windows": {
+      "passed": 685,
+      "seconds": 68.65
+    },
+    "focused_linux": {
+      "passed": 685,
+      "seconds": 129.21
+    },
+    "retail_compiler_profile_probes": 8,
+    "retail_compiler_profile_exact": 8,
+    "prototype_linked_probes": 2,
+    "prototype_linked_exact": 2,
+    "scope": "All34 reused algorithms compared through hash-checked original/native/guest/dispatcher ordinary and retained high-window contexts, plus actual byte/word writes, exhaustive low-byte setter inputs and optional/null routing.",
+    "publication_gates": "Regenerate all eight genuine objdiff reports, freshly ROM-free verify each version, and pass complete-index source-only policy before pushing."
+  },
+  "source_ownership": "Original source folders, declarations, locals, complete structures and data contents remain unknown.",
+  "remaining_upstream": {
+    "non_abort_source_work_items": 1296,
+    "raw_equal_unpromoted": 25,
+    "compiled_nonmatches": 128,
+    "context_blockers": 20,
+    "scope": "Bounded audit remainder is not the whole source queue or a complete original-function census."
+  },
+  "compiler_probe_summary": [
+    {
+      "name": "SetGlobalExcite",
+      "build": "retail-1.0",
+      "exact": 4,
+      "trials": 4,
+      "evidence": "local/probes/round29-integrated-retail-1.0-SetGlobalExcite/results.json"
+    },
+    {
+      "name": "SetGlobalExcite",
+      "build": "prototype-1998-11-11",
+      "exact": 1,
+      "trials": 1,
+      "evidence": "local/probes/round29-integrated-prototype-1998-11-11-SetGlobalExcite/results.json"
+    },
+    {
+      "name": "GetGlobalExcite",
+      "build": "retail-1.0",
+      "exact": 4,
+      "trials": 4,
+      "evidence": "local/probes/round29-integrated-retail-1.0-GetGlobalExcite/results.json"
+    },
+    {
+      "name": "GetGlobalExcite",
+      "build": "prototype-1998-11-11",
+      "exact": 1,
+      "trials": 1,
+      "evidence": "local/probes/round29-integrated-prototype-1998-11-11-GetGlobalExcite/results.json"
+    }
+  ],
+  "definition_consolidations": [
+    {
+      "name": "sf_SetGlobalExcite",
+      "before": 2,
+      "after": 1,
+      "retained_owner": "src/xport/game_batch35.c",
+      "removed_owner": "src/xport/game_batch38.c",
+      "previous_declarations": [
+        "sint32 sf_SetGlobalExcite(uint8 a1)",
+        "sint32 sf_SetGlobalExcite(unsigned __int8 a1)"
+      ],
+      "removed_current_definition_sha256": "9082c30d8a2655f1b4ee2f9886bc2eebc1647adbf3047b6cd5911997c119fb18",
+      "removed_upstream_definition_sha256": "d657c7d98dd7259e657e8443ea6c5bc790cb5f5d4c4a046961de5b8390eaf25b",
+      "removed_source_preserved_at_commit": "1e7c97e6b2b3cbdd3a24aa07dde35b56bb37aaf2",
+      "reason": "Unlisted duplicate draft; the production project lists game_batch35.c only. Keep the verified body as the single selectable owner, preserving removed-source hashes and Git lineage without weakening duplicate detection."
+    },
+    {
+      "name": "sf_GetGlobalExcite",
+      "before": 2,
+      "after": 1,
+      "retained_owner": "src/xport/game_batch35.c",
+      "removed_owner": "src/xport/game_batch38.c",
+      "previous_declarations": [
+        "sint32 sf_GetGlobalExcite(void)",
+        "sint32 sf_GetGlobalExcite(void)"
+      ],
+      "removed_current_definition_sha256": "78725a0ad8833dd3feed64061a0c40a5122c968882016a64113afabed9ea3e24",
+      "removed_upstream_definition_sha256": "0142518c90128065e42f65a5187a8066e42303be7d6fa48d1aa8a9e9dd749ab4",
+      "removed_source_preserved_at_commit": "1e7c97e6b2b3cbdd3a24aa07dde35b56bb37aaf2",
+      "reason": "Unlisted duplicate draft; the production project lists game_batch35.c only. Keep the verified body as the single selectable owner, preserving removed-source hashes and Git lineage without weakening duplicate detection."
+    }
+  ],
+  "binding_scope": "Both executable addresses independently decoded from complete named SW/LBU bodies and actual startup GP; one authored minimum ordinary-RAM view, not a relocation rule or recovered original data declaration.",
+  "behavior_notes": [
+    "SetGlobalExcite takes the argument low byte, clamps values128..255 to127, writes the result as a full32-bit word and returns it. The redundant inferred result carrier is coalesced with the byte parameter; the algorithm is unchanged.",
+    "GetGlobalExcite reads only the unsigned low byte of that shared word and does not clamp it; upper bytes and all other memory remain unchanged.",
+    "Getter routing accepts null argv; both routines accept optional null result pointers. Setter rejects missing/null argument vectors without touching the result or RAM.",
+    "Two unlisted duplicate drafts were consolidated under game_batch35.c. Duplicate detection remains intact and removed source is retained by Git/provenance hashes."
+  ],
+  "original_comparisons": {
+    "new": 19584,
+    "cumulative": 2544330,
+    "input_instances": 3,
+    "distinct_executable_hashes": 2,
+    "scope": "Prototype, supplied retail base and explicitly byte-identical supplied US alias. Host reruns, previous-routine reruns, compiler trials and routing guards add no cumulative comparison credit."
+  }
+}

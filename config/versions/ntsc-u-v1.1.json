@@ -1773,6 +1773,28 @@
       "size": 36,
       "target_sha256": "e9d0ea0dbc3cdeebf0caa8e6c163fc399e1894be722ca482efc93107173f8ce2",
       "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "SetGlobalExcite",
+      "address": "0x800c5d04",
+      "size": 36,
+      "target_sha256": "6a9145ba8fd526675da3f8441f8a356d0d6e78335ccace6dbdbd3ad48d13c4f8",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "GetGlobalExcite",
+      "address": "0x800c5d28",
+      "size": 12,
+      "target_sha256": "1d43e295dc3a7ff3cefd5fc68903ca6ddd60dbd006c4737b5a62da6410578e20",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -2581,6 +2603,15 @@
       "observed_write_bytes": 64,
       "identity_evidence": "Complete named descending16-word loop independently supplies each executable's final-write address. The17-word authored view keeps the returned preceding pointer inside the view.",
       "extent": "Word0 is address-only and never read/written; words1..16 are cleared. Original global name/type/allocation extent/content unknown. Reuse canonical guest RAM; no new host storage."
+    },
+    {
+      "name": "sf_upstream_global_excite_word",
+      "address": "0x80116418",
+      "prototype": "0x8010fd78",
+      "size": 4,
+      "original_name": null,
+      "identity_evidence": "The complete named setter SW and getter LBU independently resolve to the same address using each executable's actual startup GP.",
+      "extent": "Authored minimum ordinary-RAM view: setter writes four bytes; getter reads one. Original global identifier, type, allocation extent and source ownership remain unknown. No extra host storage."
     }
   ],
   "identity_alias_of": "SCUS_942.40_MAIN",

@@ -280,7 +280,7 @@ sint32 sf_SysUpdateMusicExciteLevel(sint32 a1)
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
     int v2;
     sint32 v3;
-    v2 = (uint8)sub_800C5D28();
+    v2 = (uint8)sf_GetGlobalExcite();
     v3 = v2 < a1;
     if (a1 < v2)
     {
@@ -771,18 +771,6 @@ sint32 sf_ShadowRequestDraw(void)
 
 /* sf_PlayerRightFootCASAnimCB moved to s/player.c. */
 
-sint32 sf_SetGlobalExcite(unsigned __int8 a1)
-{
-    FUNCTION_MARKER(0x800C5D04u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    int result;
-    result = a1;
-    if (a1 >= 0x80u)
-        result = 127;
-    *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 1968)) = result;
-    return result;
-}
-
 uint32 sf_TransMatrix(uint32 a1, uint32 a2)
 {
     FUNCTION_MARKER(0x800EB5A4u, "SCUS_942.40");
@@ -975,11 +963,4 @@ void sub_800DE4EC(sint32 a1)
     FUNCTION_MARKER(0x800DE4ECu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
     *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gStaticChunkCurrent)) = a1;
-}
-
-sint32 sub_800C5D28(void)
-{
-    FUNCTION_MARKER(0x800C5D28u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    return *SF_DRAFT_PTR(uint8, (SF_DRAFT_GP + 1968));
 }

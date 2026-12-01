@@ -426,3 +426,18 @@ uint32 ClearMIDIMuteStatus(void)
     } while (v0 >= 0);
     return SF_UPSTREAM_GUEST_ADDRESS(result);
 }
+
+sint32 SetGlobalExcite(uint8 a1)
+{
+    FUNCTION_MARKER(0x800C5D04u, "SCUS_942.40");
+    if (a1 >= 0x80u)
+        a1 = 127;
+    SF_UPSTREAM_W32(SF_UPSTREAM_EXCITE_ADDR, a1);
+    return a1;
+}
+
+sint32 GetGlobalExcite(void)
+{
+    FUNCTION_MARKER(0x800C5D28u, "SCUS_942.40");
+    return *SF_DRAFT_PTR(uint8, SF_UPSTREAM_EXCITE_ADDR);
+}

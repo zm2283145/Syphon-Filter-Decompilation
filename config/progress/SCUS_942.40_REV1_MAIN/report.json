@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 1.9064096,
+    "fuzzy_match_percent": 1.9113294,
     "total_code": "975656",
-    "matched_code": "18600",
-    "matched_code_percent": 1.9064096,
+    "matched_code": "18648",
+    "matched_code_percent": 1.9113295,
     "matched_data_percent": 100.0,
     "total_functions": 1972,
-    "matched_functions": 185,
-    "matched_functions_percent": 9.381339,
+    "matched_functions": 187,
+    "matched_functions_percent": 9.4827585,
     "complete_data_percent": 100.0,
-    "total_units": 268
+    "total_units": 270
   },
   "units": [
     {
@@ -10205,16 +10205,16 @@
     {
       "name": "core/__unrecovered_range_80092308",
       "measures": {
-        "total_code": "211500",
+        "total_code": "211452",
         "matched_data_percent": 100.0,
-        "total_functions": 89,
+        "total_functions": 87,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "211500",
+          "size": "211452",
           "metadata": {}
         }
       ],
@@ -10740,23 +10740,83 @@
           "size": "4584",
           "metadata": {},
           "address": "206868"
-        },
-        {
-          "name": "SetGlobalExcite",
-          "size": "36",
-          "metadata": {},
-          "address": "211452"
-        },
-        {
-          "name": "sub_800C5D28",
-          "size": "12",
-          "metadata": {},
-          "address": "211488"
         }
       ],
       "metadata": {
         "complete": false,
         "source_path": "src/xport"
+      }
+    },
+    {
+      "name": "core/SetGlobalExcite",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "36",
+        "matched_code": "36",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "36",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SetGlobalExcite",
+          "size": "36",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/upstream_named_reuse.c"
+      }
+    },
+    {
+      "name": "core/GetGlobalExcite",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "12",
+        "matched_code": "12",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "12",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "GetGlobalExcite",
+          "size": "12",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/upstream_named_reuse.c"
       }
     },
     {

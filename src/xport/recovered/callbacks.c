@@ -683,6 +683,13 @@ case 0x800D9DE4u:
     case 0x800c5d34u:
         if(result)*result=sf_ClearMIDIMuteStatus();else(void)sf_ClearMIDIMuteStatus();
         return 1;
+    case 0x800c5d04u:
+        if(argc<1u||args==0)return -1;
+        if(result)*result=(uint32)sf_SetGlobalExcite((uint8)args[0]);else(void)sf_SetGlobalExcite((uint8)args[0]);
+        return 1;
+    case 0x800c5d28u:
+        if(result)*result=(uint32)sf_GetGlobalExcite();else(void)sf_GetGlobalExcite();
+        return 1;
     case 0x80020714u:
         if(result)*result=(uint32)sf_GameCameraGetPrimaryGobj();else(void)sf_GameCameraGetPrimaryGobj();
         return 1;

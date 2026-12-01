@@ -71,7 +71,7 @@ sint32 sf_RemoveSoundEvent(sint32 a1);
 uint32 sf_KillAllEventsForSound(sint32 a1, sint16 a2);
 sint32 sub_800C4B1C(sint16 a1, sint32 a2, sint32 a3);
 sint32 sf_SetGlobalExcite(uint8 a1);
-sint32 sub_800C5D28(void);
+sint32 sf_GetGlobalExcite(void);
 uint32 sf_ClearMIDIMuteStatus(void);
 void sf_SetMIDIVolPan(uint32 a1, uint32 a2);
 sint32 sf_ResetMIDICallback(void);
@@ -487,7 +487,7 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         *result = (uint32)sf_SetGlobalExcite((uint8)args[0]);
         return 1;
     case 0x800C5D28u:
-        *result = (uint32)sub_800C5D28();
+        *result = (uint32)sf_GetGlobalExcite();
         return 1;
     case 0x800C5D34u:
         *result = (uint32)sf_ClearMIDIMuteStatus();

@@ -30,6 +30,7 @@ def original(version,name):
     assert __import__('hashlib').sha256(code).hexdigest()==row['prototype_target_sha256'if proto else'target_sha256']
     addresses=(0x80110304,0x801057fc,0x80121b80,0x801103b0,0x80105804,0x8010eac4,0x8012d8cc,0x80113b2c,0x801056d8)if proto else(0x801169d4,0x8010bc98,0x80121930,0x80116a88,0x8010bca8,0x8011512c,0x8012d724,0x80119194,0x8010bb4c)
     addresses+=(0x8010ff28,0x8010fa0c,0x80106ad8,0x8010788c)if proto else(0x801165e8,0x8011609c,0x8010d024,0x8010df08)
+    addresses+=(0x8010fd78,)if proto else(0x80116418,)
     return code,entry,im['gp'],addresses
 def invoke(lib,name,path,args):
     row=META[name];result=ctypes.c_int32 if row['returns_value']else None
@@ -48,8 +49,13 @@ def setup(name,case,heap,base,rng,addresses):
     globals.update({addresses[3]:bytearray(rng.randbytes(4)),addresses[4]:bytearray(rng.randbytes(8)),addresses[5]:bytearray(rng.randbytes(4))})
     globals.update({addresses[6]:bytearray(rng.randbytes(4)),addresses[7]:bytearray(rng.randbytes(4)),addresses[8]:bytearray(rng.randbytes(2))})
     globals.update({addresses[9]:bytearray(rng.randbytes(8)),addresses[10]:bytearray(rng.randbytes(8)),addresses[11]:bytearray(rng.randbytes(4)),addresses[12]:bytearray(rng.randbytes(72))})
+    globals[addresses[13]]=bytearray(rng.randbytes(8))
     if args:args[0]=obj
-    if name=='EGSMemAvail':
+    if name=='SetGlobalExcite':
+        args[0]=case if case<256 else(rng.getrandbits(24)<<8)|(case&255)
+    elif name=='GetGlobalExcite':
+        struct.pack_into('<I',globals[addresses[13]],0,[0,1,0x7f,0x80,0xff,0x100,0x1234abcd,0x80000000,MASK,rng.getrandbits(32)][case%10])
+    elif name=='EGSMemAvail':
         values=[0,1,0x7fffffff,0x80000000,MASK,rng.getrandbits(32)]
         globals[addresses[9]][:]=struct.pack('<2I',values[case%6],values[case//6%6])
     elif name=='EGSDisplayGetPointSector':
@@ -190,6 +196,16 @@ def test_dispatch_guards(request,psx_globals,name,prototype):
             assert ctypes.string_at(error,4)==(b'\x00'+b'\x5a'*3 if name=='UnpauseTerrainStream'else b'\x5a'*4)
             assert ctypes.string_at(mute,72)==(b'\x3c'*4+b'\x00'*64+b'\x3c'*4 if name=='ClearMIDIMuteStatus'else b'\x3c'*72)
             if result_pointer is not None:assert result.value=={'EGSMemAvail':2,'UnpauseTerrainStream':0,'ClearMIDIMuteStatus':mute}[name]
+    elif name in['SetGlobalExcite','GetGlobalExcite']:
+        address=0x8010fd78 if prototype else 0x80116418
+        for value in[0,1,0x7f,0x80,0xff,0x100,0x1234abcd,0x80000000,MASK]:
+            args[0]=value
+            for result_pointer in[None,ctypes.byref(result)]:
+                before=struct.pack('<2I',value,0xa5a55a5a);ctypes.memmove(address,before,8);result.value=0xdeadbeef
+                assert fn(int(row['retail'],0),row['argument_count'],args if row['argument_count']else None,result_pointer)==1
+                expected=min(value&255,127)if name=='SetGlobalExcite'else value&255
+                assert ctypes.string_at(address,8)==(struct.pack('<2I',expected,0xa5a55a5a)if name=='SetGlobalExcite'else before)
+                if result_pointer is not None:assert result.value==expected
     elif name=='_spu_getInTransfer':
         address=0x8010eac4 if prototype else 0x8011512c
         for value in[0,1,2,MASK]:

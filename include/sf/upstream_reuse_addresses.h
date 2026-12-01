@@ -26,17 +26,21 @@
 #endif
 #ifdef SF_PS1_MATCHING
 extern uint32 gStaticChunk, gStaticChunkCurrent;
+extern uint32 sf_upstream_global_excite_word;
 extern sint32 sf_upstream_midi_mute_view[17];
+#define SF_UPSTREAM_EXCITE_ADDR ((uint32)&sf_upstream_global_excite_word)
 #define SF_UPSTREAM_STATIC_BASE_ADDR ((uint32)&gStaticChunk)
 #define SF_UPSTREAM_STATIC_CURRENT_ADDR ((uint32)&gStaticChunkCurrent)
 #define SF_UPSTREAM_TERRAIN_PAUSE_ADDR ((uint32)&sf_stream_active.terrain_pause)
 #define SF_UPSTREAM_MIDI_MUTE_LAST_ADDR ((uint32)&sf_upstream_midi_mute_view[16])
 #elif defined(SF_PROTOTYPE_19981111)
+#define SF_UPSTREAM_EXCITE_ADDR 0x8010fd78u
 #define SF_UPSTREAM_STATIC_BASE_ADDR 0x8010ff28u
 #define SF_UPSTREAM_STATIC_CURRENT_ADDR 0x8010ff2cu
 #define SF_UPSTREAM_TERRAIN_PAUSE_ADDR 0x8010fa10u
 #define SF_UPSTREAM_MIDI_MUTE_LAST_ADDR 0x801078ccu
 #else
+#define SF_UPSTREAM_EXCITE_ADDR 0x80116418u
 #define SF_UPSTREAM_STATIC_BASE_ADDR SF_ADDR_gStaticChunk
 #define SF_UPSTREAM_STATIC_CURRENT_ADDR SF_ADDR_gStaticChunkCurrent
 #define SF_UPSTREAM_TERRAIN_PAUSE_ADDR SF_ADDR_gTerrainStreamPause
