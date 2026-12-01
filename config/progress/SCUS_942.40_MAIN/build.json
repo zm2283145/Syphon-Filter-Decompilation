@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "38f5b6f283f896c3c04a713cf03caa892b1a626e36eac88481384ce0ca258085",
+  "source_digest": "ce261cb33b53eb748a93db5c0aab935e2e26430350b884ec9def77716780df97",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -2487,6 +2487,33 @@
       "target_size": 84,
       "compiled_size": 84,
       "compiled_sha256": "296ff28e5404ea82efc1804be2c376507000dbf461e2e0b0257eea9bd6ae1ea1",
+      "exact": true
+    },
+    {
+      "name": "JoystickIsDirInputDeactivated",
+      "source_path": "src/recovered/upstream_named_reuse.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80035524",
+      "target_size": 104,
+      "compiled_size": 104,
+      "compiled_sha256": "87b684e5d6761d78a14ee261d8ee5a739bae63d74769698da740312f6188b1b9",
+      "exact": true
+    },
+    {
+      "name": "EGSMemInit",
+      "source_path": "src/recovered/upstream_named_reuse.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800de388",
+      "target_size": 44,
+      "compiled_size": 44,
+      "compiled_sha256": "743090c9bfd5ebb97d05ead48b4d0f06b075d51aefacc022fbcb951d4f047043",
       "exact": true
     }
   ]

@@ -1438,3 +1438,53 @@ bytes, leaving 1,294 non-abort source work items. These calling bodies are outsi
 the bounded leaf audit; its 25 raw-equal candidates, 128 compiled nonmatches and
 20 context blockers remain unpromoted.
 See [batch evidence](../config/reconstruction_batch30.json).
+
+## Upstream reuse batch 31: memory initialization and input query
+
+Two more existing SF1 source bodies add 148 exact bytes: **191 routines /
+18,912 main-core bytes (1.9384%)**. Both complete named prototype intervals
+have one full-byte hit per executable, bounded internal branches, a complete
+return/delay slot and actual direct callers.
+
+| Routine | Retail | Prototype | Exact bytes |
+| --- | --- | --- | ---: |
+| EGSMemInit | 0x800DE388 | 0x800D7FA8 | 44 |
+| JoystickIsDirInputDeactivated | 0x80035524 | 0x800360F0 | 104 |
+
+The initializer preserves the existing unsigned modular span, heap-base value
+and four ordered word stores. Moving declarations before statements resolves
+the old C89 context blocker. An address-only linked heap boundary reproduces
+the original address arithmetic naturally; no barriers, register constraints,
+fixed registers or emitted assembly are needed. Both MAP listings name
+`gStaticChunkEnd` and `gEndOfMemory`; actual startup-GP stores independently
+bind their retail counterparts. Their word views allocate no data and do not
+recover original declarations or heap contents. The startup caller passes
+`0x801FF000` and overwrites the result; the observed span in `v0` is not proof
+of an original return declaration.
+
+The input query uses the existing result variable and one common return. It
+preserves the nonzero word gate, strict byte equality to one, full-word mode
+comparisons to five/seven and final strict activation-byte check. Both actual
+callers consume the low result byte and branch. The mode label is authored,
+not an inferred original variable, enum or structure.
+
+All eight integrated retail compiler trials and two independently linked
+prototype trials are exact. The 765 focused checks pass per host on Windows
+and Linux across all 38 reused bodies, including original/native/retained-source/
+dispatcher paths, retained high-address windows, unsigned wrap, byte values
+other than one, full-word mode lookalikes and optional results. The initializer's
+retained source uses the existing canonical RAM pointer owner; neither a new
+runtime owner nor a broad bus/MMIO or test-only adapter is introduced.
+The compared heap-word region expands to all sixteen bytes, preserving adjacent
+state in existing memory-availability cases.
+All eight genuine reports are regenerated and freshly rebuilt ROM-free;
+another 81 accounting, regional, naming and source-contract checks pass per host.
+
+This adds 19,584 original-code comparisons once across hosts, for 2,583,498
+cumulative. The denominator, 1,972 provisional spans, 14 unidentified boundaries
+and Japan/PAL coverage are unchanged. The upstream subset is 38 implementations /
+1,756 bytes; 1,292 non-abort source work items remain. The bounded leaf audit
+still leaves 25 raw-equal candidates, 127 nonmatches and 19 context blockers.
+Asserted SF1 allocator siblings and newer peer release variants gain no credit.
+See [batch evidence](../config/reconstruction_batch31.json) and
+[data-name evidence](../config/symbol_address_updates_batch2.json).

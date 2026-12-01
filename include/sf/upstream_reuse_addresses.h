@@ -8,6 +8,7 @@
 #ifdef SF_PROTOTYPE_19981111
 #define SF_UPSTREAM_EXE_TICK_ADDR 0x801103b0u
 #define SF_UPSTREAM_DIR_INPUT_STATE_ADDR 0x80105804u
+#define SF_UPSTREAM_DIR_INPUT_MODE_ADDR 0x801056ccu
 #define SF_UPSTREAM_SPU_IN_TRANSFER_ADDR 0x8010eac4u
 #define SF_UPSTREAM_SECTOR_LIST_HEAD_ADDR 0x8012d8ccu
 #define SF_UPSTREAM_PRIMARY_GOBJ_ADDR 0x80113b2cu
@@ -17,6 +18,7 @@
 #else
 #define SF_UPSTREAM_EXE_TICK_ADDR SF_ADDR_gExeTick
 #define SF_UPSTREAM_DIR_INPUT_STATE_ADDR 0x8010bca8u
+#define SF_UPSTREAM_DIR_INPUT_MODE_ADDR 0x8010bb40u
 #define SF_UPSTREAM_SPU_IN_TRANSFER_ADDR SF_ADDR__spu_inTransfer
 #define SF_UPSTREAM_SECTOR_LIST_HEAD_ADDR 0x8012d724u
 #define SF_UPSTREAM_PRIMARY_GOBJ_ADDR 0x80119194u
@@ -25,24 +27,34 @@
 #define SF_UPSTREAM_CD_ERROR_ADDR 0x8010d024u
 #endif
 #ifdef SF_PS1_MATCHING
-extern uint32 gStaticChunk, gStaticChunkCurrent;
+extern uint32 gStaticChunk, gStaticChunkCurrent, gStaticChunkEnd, gEndOfMemory;
+extern uint8 sf_upstream_heap_boundary[];
 extern uint32 sf_upstream_global_excite_word;
 extern sint32 sf_upstream_midi_mute_view[17];
 #define SF_UPSTREAM_EXCITE_ADDR ((uint32)&sf_upstream_global_excite_word)
 #define SF_UPSTREAM_STATIC_BASE_ADDR ((uint32)&gStaticChunk)
 #define SF_UPSTREAM_STATIC_CURRENT_ADDR ((uint32)&gStaticChunkCurrent)
+#define SF_UPSTREAM_STATIC_END_ADDR ((uint32)&gStaticChunkEnd)
+#define SF_UPSTREAM_MEMORY_TOP_ADDR ((uint32)&gEndOfMemory)
+#define SF_UPSTREAM_HEAP_BOUNDARY_ADDR ((uint32)sf_upstream_heap_boundary)
 #define SF_UPSTREAM_TERRAIN_PAUSE_ADDR ((uint32)&sf_stream_active.terrain_pause)
 #define SF_UPSTREAM_MIDI_MUTE_LAST_ADDR ((uint32)&sf_upstream_midi_mute_view[16])
 #elif defined(SF_PROTOTYPE_19981111)
 #define SF_UPSTREAM_EXCITE_ADDR 0x8010fd78u
 #define SF_UPSTREAM_STATIC_BASE_ADDR 0x8010ff28u
 #define SF_UPSTREAM_STATIC_CURRENT_ADDR 0x8010ff2cu
+#define SF_UPSTREAM_STATIC_END_ADDR 0x8010ff30u
+#define SF_UPSTREAM_MEMORY_TOP_ADDR 0x8010ff34u
+#define SF_UPSTREAM_HEAP_BOUNDARY_ADDR 0x80145bf0u
 #define SF_UPSTREAM_TERRAIN_PAUSE_ADDR 0x8010fa10u
 #define SF_UPSTREAM_MIDI_MUTE_LAST_ADDR 0x801078ccu
 #else
 #define SF_UPSTREAM_EXCITE_ADDR 0x80116418u
 #define SF_UPSTREAM_STATIC_BASE_ADDR SF_ADDR_gStaticChunk
 #define SF_UPSTREAM_STATIC_CURRENT_ADDR SF_ADDR_gStaticChunkCurrent
+#define SF_UPSTREAM_STATIC_END_ADDR SF_ADDR_gStaticChunkEnd
+#define SF_UPSTREAM_MEMORY_TOP_ADDR SF_ADDR_gEndOfMemory
+#define SF_UPSTREAM_HEAP_BOUNDARY_ADDR 0x8014c0a8u
 #define SF_UPSTREAM_TERRAIN_PAUSE_ADDR SF_ADDR_gTerrainStreamPause
 #define SF_UPSTREAM_MIDI_MUTE_LAST_ADDR 0x8010df48u
 #endif

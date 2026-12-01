@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "scope": "Two independently named canonical guest-RAM words gain retail address macros. No storage, allocation extent, original type, initializer or ABI changes.",
+  "original_exe_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+  "prototype_exe_sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85",
+  "entries": [
+    {
+      "name": "gStaticChunkEnd",
+      "macro": "SF_ADDR_gStaticChunkEnd",
+      "prototype": "0x8010ff30",
+      "retail": "0x801165f0",
+      "map_in_both_sections": true,
+      "typed_owner_proposed": false,
+      "evidence": {
+        "function": "EGSMemInit",
+        "prototype_entry": "0x800d7fa8",
+        "retail_entry": "0x800de388",
+        "size": 44,
+        "instruction_offset": "0x20",
+        "instruction": "sw v1, GP-relative word",
+        "prototype_gp": "0x8010f600",
+        "retail_gp": "0x80115c68",
+        "independently_decoded": true
+      }
+    },
+    {
+      "name": "gEndOfMemory",
+      "macro": "SF_ADDR_gEndOfMemory",
+      "prototype": "0x8010ff34",
+      "retail": "0x801165f4",
+      "map_in_both_sections": true,
+      "typed_owner_proposed": false,
+      "evidence": {
+        "function": "EGSMemInit",
+        "prototype_entry": "0x800d7fa8",
+        "retail_entry": "0x800de388",
+        "size": 44,
+        "instruction_offset": "0xc",
+        "instruction": "sw v0, GP-relative word",
+        "prototype_gp": "0x8010f600",
+        "retail_gp": "0x80115c68",
+        "independently_decoded": true
+      }
+    }
+  ]
+}

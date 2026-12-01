@@ -31,6 +31,7 @@ def original(version,name):
     addresses=(0x80110304,0x801057fc,0x80121b80,0x801103b0,0x80105804,0x8010eac4,0x8012d8cc,0x80113b2c,0x801056d8)if proto else(0x801169d4,0x8010bc98,0x80121930,0x80116a88,0x8010bca8,0x8011512c,0x8012d724,0x80119194,0x8010bb4c)
     addresses+=(0x8010ff28,0x8010fa0c,0x80106ad8,0x8010788c)if proto else(0x801165e8,0x8011609c,0x8010d024,0x8010df08)
     addresses+=(0x8010fd78,)if proto else(0x80116418,)
+    addresses+=(0x801056cc,0x80145bf0)if proto else(0x8010bb40,0x8014c0a8)
     return code,entry,im['gp'],addresses
 def invoke(lib,name,path,args):
     row=META[name];result=ctypes.c_int32 if row['returns_value']else None
@@ -48,8 +49,9 @@ def setup(name,case,heap,base,rng,addresses):
     globals={addresses[0]:bytearray(rng.randbytes(4)),addresses[1]:bytearray(rng.randbytes(4)),addresses[2]:bytearray(rng.randbytes(32))}
     globals.update({addresses[3]:bytearray(rng.randbytes(4)),addresses[4]:bytearray(rng.randbytes(8)),addresses[5]:bytearray(rng.randbytes(4))})
     globals.update({addresses[6]:bytearray(rng.randbytes(4)),addresses[7]:bytearray(rng.randbytes(4)),addresses[8]:bytearray(rng.randbytes(2))})
-    globals.update({addresses[9]:bytearray(rng.randbytes(8)),addresses[10]:bytearray(rng.randbytes(8)),addresses[11]:bytearray(rng.randbytes(4)),addresses[12]:bytearray(rng.randbytes(72))})
+    globals.update({addresses[9]:bytearray(rng.randbytes(16)),addresses[10]:bytearray(rng.randbytes(8)),addresses[11]:bytearray(rng.randbytes(4)),addresses[12]:bytearray(rng.randbytes(72))})
     globals[addresses[13]]=bytearray(rng.randbytes(8))
+    globals[addresses[14]]=bytearray(rng.randbytes(8))
     if args:args[0]=obj
     if name in['SetGlobalExcite','SysSetMusicExciteLevel']:
         args[0]=case if case<256 else(rng.getrandbits(24)<<8)|(case&255)
@@ -62,7 +64,20 @@ def setup(name,case,heap,base,rng,addresses):
         struct.pack_into('<I',globals[addresses[13]],0,[0,1,0x7f,0x80,0xff,0x100,0x1234abcd,0x80000000,MASK,rng.getrandbits(32)][case%10])
     elif name=='EGSMemAvail':
         values=[0,1,0x7fffffff,0x80000000,MASK,rng.getrandbits(32)]
-        globals[addresses[9]][:]=struct.pack('<2I',values[case%6],values[case//6%6])
+        struct.pack_into('<2I',globals[addresses[9]],0,values[case%6],values[case//6%6])
+    elif name=='EGSMemInit':
+        boundary=addresses[15]
+        args[0]=[0,1,boundary-1,boundary,boundary+1,0x7fffffff,0x80000000,0x801ff000,MASK,rng.getrandbits(32)][case%10]
+    elif name=='JoystickIsDirInputDeactivated':
+        scenario,sample=case%4,case//4
+        primary=[0,1,0x7fffffff,0x80000000,MASK,0x100,0x10000,rng.getrandbits(32)][sample%8]if scenario==0 else 0
+        secondary=sample&255 if scenario==1 else 0
+        mode=[0,1,5,7,0x10005,0x10007,0x80000005,MASK][sample%8]if scenario==2 else 0
+        activation=sample&255 if scenario==3 else 0
+        struct.pack_into('<I',globals[addresses[4]],0,primary)
+        globals[addresses[4]][4]=secondary
+        struct.pack_into('<I',globals[addresses[14]],0,mode)
+        globals[addresses[8]][0]=activation
     elif name=='EGSDisplayGetPointSector':
         count=case%7
         scenario=case//7%16
@@ -194,6 +209,25 @@ def test_dispatch_guards(request,psx_globals,name,prototype):
             assert fn(int(row['retail'],0),0,None,result_pointer)==1
             assert ctypes.string_at(address,2)==b'\x00\x5a'
             if result_pointer is not None:assert result.value==0
+    elif name=='EGSMemInit':
+        address,boundary=(0x8010ff28,0x80145bf0)if prototype else(0x801165e8,0x8014c0a8)
+        for value in[0,boundary-1,boundary,boundary+1,0x801ff000,MASK]:
+            args[0]=value
+            for result_pointer in[None,ctypes.byref(result)]:
+                ctypes.memmove(address-4,struct.pack('<6I',0xa5a55a5a,1,2,3,4,0x5a5aa5a5),24);result.value=0xdeadbeef
+                assert fn(int(row['retail'],0),1,args,result_pointer)==1
+                assert ctypes.string_at(address-4,24)==struct.pack('<6I',0xa5a55a5a,boundary,value,value,value,0x5a5aa5a5)
+                if result_pointer is not None:assert result.value==(value-boundary)&MASK
+    elif name=='JoystickIsDirInputDeactivated':
+        state,mode,activation=(0x80105804,0x801056cc,0x801056d8)if prototype else(0x8010bca8,0x8010bb40,0x8010bb4c)
+        for first,second,kind,last in[(0,2,0x10005,2),(0,1,0,2),(0,2,5,2),(0x80000000,2,0,2),(0,2,0,1)]:
+            regions={state:struct.pack('<2I',first,0xa5a5a500|second),mode:struct.pack('<2I',kind,0x5a5aa5a5),activation:bytes([last,0xa5])}
+            for result_pointer in[None,ctypes.byref(result)]:
+                for address,data in regions.items():ctypes.memmove(address,data,len(data))
+                result.value=0xdeadbeef
+                assert fn(int(row['retail'],0),0,None,result_pointer)==1
+                for address,data in regions.items():assert ctypes.string_at(address,len(data))==data
+                if result_pointer is not None:assert result.value==int(bool(first)or second==1 or kind in[5,7]or last==1)
     elif name in['EGSMemAvail','UnpauseTerrainStream','ClearMIDIMuteStatus']:
         base,active,error,mute=(0x8010ff28,0x8010fa0c,0x80106ad8,0x8010788c)if prototype else(0x801165e8,0x8011609c,0x8010d024,0x8010df08)
         for result_pointer in[None,ctypes.byref(result)]:

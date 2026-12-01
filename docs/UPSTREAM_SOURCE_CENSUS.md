@@ -16,9 +16,9 @@ At the pinned commit the upstream supplies164 C files,2,217 parsed C definitions
 Image names remain significant. `SCUS_942.40`, `SCUS_942.40.DEP` and overlays are separate marker contexts. A bare `sub_XXXXXXXX` identifier supplies only an address hint, not an image or original-function proof. Source preprocessor alternatives, unused files and native SDK/BIOS/runtime replacements remain source definitions; the project XML list does not establish final linkage, reachability or game behavior. In the pinned project, game_batch38.c and game_link_stubs.c are unlisted; most same-image duplicates are batch35 versus batch38.
 
 The report excludes source entries inside configured matching spans, including
-interior addresses. The current 189-slot snapshot leaves 1,294 non-abort source
-work items: 1,178 marked main addresses and 116 identifier hints. Of these,
-429 have naming-manifest associations and 865 remain unnamed. Another 109
+interior addresses. The current 191-slot snapshot leaves 1,292 non-abort source
+work items: 1,176 marked main addresses and 116 identifier hints. Of these,
+427 have naming-manifest associations and 865 remain unnamed. Another 109
 explicit abort-only addresses are separate. The 19 DEP-context addresses also
 remain separate; 18 lie outside configured spans. These work items are not a
 proven game function census. The earlier 153-slot snapshot had 1,330 remaining
@@ -38,8 +38,13 @@ Batch30 verifies the existing 32/84-byte system excitation wrappers, preserving
 their signed comparisons and byte argument semantics while executing their
 authenticated original callees in differential checks. Its calling bodies are
 outside the bounded leaf audit, so none of that audit's categories changes.
+Batch31 verifies the existing 44-byte memory initializer after repairing its
+C89 declaration context, and the 104-byte directional-input query after
+expressing its existing result with a common return. All per-image accesses
+are independently decoded; no new algorithm, peer-body import or original data
+allocation is introduced. These resolve one context blocker and one nonmatch.
 The remaining 25 raw-equal candidates still
-require entry, ABI and behavior review; 128 compiled nonmatches and 20 context
+require entry, ABI and behavior review; 127 compiled nonmatches and 19 context
 blockers remain. None gains matching credit from the audit alone.
 Omitted larger, calling, GTE and complex-control-flow bodies
 remain in the upstream backlog rather than being classified as absent.

@@ -459,3 +459,31 @@ sint32 SysUpdateMusicExciteLevel(sint32 a1)
         v2 = a1;
     return SetGlobalExcite((uint8)v2);
 }
+
+sint32 JoystickIsDirInputDeactivated(void)
+{
+    FUNCTION_MARKER(0x80035524u, "SCUS_942.40");
+    int v0;
+    v0 = 0;
+    if (SF_UPSTREAM_R32(SF_UPSTREAM_DIR_INPUT_STATE_ADDR) ||
+        *SF_DRAFT_PTR(uint8, SF_UPSTREAM_DIR_INPUT_STATE_ADDR + 4u) == 1 ||
+        SF_UPSTREAM_R32(SF_UPSTREAM_DIR_INPUT_MODE_ADDR) == 5 ||
+        SF_UPSTREAM_R32(SF_UPSTREAM_DIR_INPUT_MODE_ADDR) == 7 ||
+        *SF_DRAFT_PTR(uint8, SF_UPSTREAM_JOYSTICK_ACTIVATE_STATE_ADDR) == 1)
+        v0 = 1;
+    return v0;
+}
+
+uint32 EGSMemInit(uint32 address)
+{
+    FUNCTION_MARKER(0x800DE388u, "SCUS_942.40");
+    uint32 difference;
+    uint32 end;
+    SF_UPSTREAM_W32(SF_UPSTREAM_MEMORY_TOP_ADDR, address);
+    difference = address - SF_UPSTREAM_HEAP_BOUNDARY_ADDR;
+    SF_UPSTREAM_W32(SF_UPSTREAM_STATIC_BASE_ADDR, SF_UPSTREAM_HEAP_BOUNDARY_ADDR);
+    end = difference + SF_UPSTREAM_HEAP_BOUNDARY_ADDR;
+    SF_UPSTREAM_W32(SF_UPSTREAM_STATIC_CURRENT_ADDR, end);
+    SF_UPSTREAM_W32(SF_UPSTREAM_STATIC_END_ADDR, end);
+    return difference;
+}

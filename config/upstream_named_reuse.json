@@ -1098,6 +1098,62 @@
       "prototype_target_sha256": "0071fee7bd4890d8a013b1e6756913de0f313d80316cf0e431d35918eb533a92",
       "source_ownership": "unknown",
       "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "JoystickIsDirInputDeactivated",
+      "upstream_name": "sub_80035524",
+      "upstream_file": "src/game_batch34.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "13e548bf0f4feeadaea1d1f8af40b87ac4f8854c5c2079a9cac6ba4ef18d73f3",
+      "native_definition_sha256": "627129f32b4664d3a1376b2a4c5db9c2560aef60f353c4f97d0bc087d90148b0",
+      "guest_definition_sha256": "52b650f929d583275e414ef1637362c95a06d6971f7608e5e9c65a558b9a4f1a",
+      "retail": "0x80035524",
+      "prototype": "0x800360f0",
+      "size": 104,
+      "argument_count": 0,
+      "returns_value": true,
+      "declared_native_signature": "sint32 JoystickIsDirInputDeactivated(void)",
+      "declared_guest_signature": "sint32 sf_JoystickIsDirInputDeactivated(void)",
+      "body_transformations": [
+        "Use the existing result variable and one common return rather than an early true return; retain the exact short-circuit order, full-word tests and strict unsigned-byte equality to one.",
+        "Replace literal addresses with independently decoded per-image ordinary-RAM views. The mode-word label is authored; no original identifier, enum, structure or declaration is inferred."
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "target_sha256": "87b684e5d6761d78a14ee261d8ee5a739bae63d74769698da740312f6188b1b9",
+      "prototype_target_sha256": "ef313db9554895d6b6de72ba16ce6a7cd71a644dde0313bcc82790fa98535e6c",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "EGSMemInit",
+      "upstream_name": "sub_800DE388",
+      "upstream_file": "src/game_main.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "bebb7db1a934cea20afbc59756cc04a1b99a6c96ed0a09732d831f1738413117",
+      "native_definition_sha256": "fa167e62bffba2bad458ecb8147e5ef27e89b5174baed118d864478f8472cf6a",
+      "guest_definition_sha256": "d215c1ef66e67beb1b0b2c2d94ca299e91d693de5f5625810e339312e2ee6f42",
+      "retail": "0x800de388",
+      "prototype": "0x800d7fa8",
+      "size": 44,
+      "argument_count": 1,
+      "returns_value": true,
+      "declared_native_signature": "uint32 EGSMemInit(uint32 address)",
+      "declared_guest_signature": "uint32 sf_EGSMemInit(uint32 address)",
+      "body_transformations": [
+        "Move the existing difference/end declarations before statements for GCC2.7 C89 parsing; preserve all unsigned arithmetic and the four store values/order.",
+        "Bind the observed GP words to existing base/current names and independently MAP-proved end/top names; use an address-only linker-bound heap boundary instead of a literal. No data allocation or original heap identifier/type claim.",
+        "Native stores use the shared ordinary-RAM view. Retained game_main.c stores explicitly use the same canonical sf_draft_guest_ptr owner, avoiding its private w_u32 dependency in the selected host bridge without adding test-only hooks or broad context/header macros."
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "743090c9bfd5ebb97d05ead48b4d0f06b075d51aefacc022fbcb951d4f047043",
+      "prototype_target_sha256": "1559b224e11de1532b264b548502ee3d6ecf910307e8d1c0074012871123156e",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
     }
   ],
   "notes": [
@@ -1287,6 +1343,16 @@
       "name": "SysUpdateMusicExciteLevel",
       "path": "src/xport/game_batch35.c",
       "function": "sf_SysUpdateMusicExciteLevel"
+    },
+    {
+      "name": "JoystickIsDirInputDeactivated",
+      "path": "src/xport/game_batch34.c",
+      "function": "sf_JoystickIsDirInputDeactivated"
+    },
+    {
+      "name": "EGSMemInit",
+      "path": "src/xport/game_main.c",
+      "function": "sf_EGSMemInit"
     }
   ],
   "definition_consolidations": [

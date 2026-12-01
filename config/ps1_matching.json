@@ -1809,6 +1809,24 @@
       "size": 84,
       "target_sha256": "296ff28e5404ea82efc1804be2c376507000dbf461e2e0b0257eea9bd6ae1ea1",
       "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "JoystickIsDirInputDeactivated",
+      "address": "0x80035524",
+      "size": 104,
+      "target_sha256": "87b684e5d6761d78a14ee261d8ee5a739bae63d74769698da740312f6188b1b9",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "EGSMemInit",
+      "address": "0x800de388",
+      "size": 44,
+      "target_sha256": "743090c9bfd5ebb97d05ead48b4d0f06b075d51aefacc022fbcb951d4f047043",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -2626,6 +2644,27 @@
       "original_name": null,
       "identity_evidence": "The complete named setter SW and getter LBU independently resolve to the same address using each executable's actual startup GP.",
       "extent": "Authored minimum ordinary-RAM view: setter writes four bytes; getter reads one. Original global identifier, type, allocation extent and source ownership remain unknown. No extra host storage."
+    },
+    {
+      "name": "gStaticChunkEnd",
+      "address": "0x801165f0",
+      "prototype": "0x8010ff30",
+      "size": 4,
+      "identity_evidence": "Original name in both MAP listings and independently decoded paired EGSMemInit GP stores at +0x20. Minimum word view; no original allocation/declaration claim."
+    },
+    {
+      "name": "gEndOfMemory",
+      "address": "0x801165f4",
+      "prototype": "0x8010ff34",
+      "size": 4,
+      "identity_evidence": "Original name in both MAP listings and independently decoded paired EGSMemInit GP stores at +0x0c. Minimum word view; no original allocation/declaration claim."
+    },
+    {
+      "name": "sf_upstream_heap_boundary",
+      "address": "0x8014c0a8",
+      "prototype": "0x80145bf0",
+      "size": 1,
+      "identity_evidence": "Authored address-only label from the actual EGSMemInit LUI/ADDIU pair. Prototype address has overlapping section-boundary aliases; no unique original heap variable name, declaration, allocated byte or data matching credit is claimed."
     }
   ]
 }

@@ -2,6 +2,7 @@
 #include "psx.h"
 #include "xport.h"
 #include "psx_spu.h"
+#include "sf/upstream_reuse_addresses.h"
 
 /* Original PsyQ graph type storage */
 const uint32 xport_gpu_graph_type_address = 0x8010F418u;
@@ -40,6 +41,7 @@ void xport_main(void)
 __declspec(noreturn) void __cdecl abort(void);
 uint32 sf_SetVideoMode(uint32 value);
 uint32 sf_EGSMemInit(uint32 address);
+void *sf_draft_guest_ptr(uint32 address);
 void sf_SetGeomOffset(uint32 x, uint32 y);
 uint32 sf_EGSDeviceSetVideoType(uint32 value);
 uint32 sf_GetVideoMode(void);
@@ -388,12 +390,14 @@ uint32 sub_800DDB88(uint32 value)
 uint32 sf_EGSMemInit(uint32 address)
 {
     FUNCTION_MARKER(0x800DE388u, "SCUS_942.40");
-    w_u32(0x801165F4u, address);
-    uint32 difference = address - 0x8014C0A8u;
-    w_u32(SF_ADDR_gStaticChunk, 0x8014C0A8u);
-    uint32 end = difference + 0x8014C0A8u;
-    w_u32(SF_ADDR_gStaticChunkCurrent, end);
-    w_u32(0x801165F0u, end);
+    uint32 difference;
+    uint32 end;
+    *(uint32 *)sf_draft_guest_ptr(SF_UPSTREAM_MEMORY_TOP_ADDR) = address;
+    difference = address - SF_UPSTREAM_HEAP_BOUNDARY_ADDR;
+    *(uint32 *)sf_draft_guest_ptr(SF_UPSTREAM_STATIC_BASE_ADDR) = SF_UPSTREAM_HEAP_BOUNDARY_ADDR;
+    end = difference + SF_UPSTREAM_HEAP_BOUNDARY_ADDR;
+    *(uint32 *)sf_draft_guest_ptr(SF_UPSTREAM_STATIC_CURRENT_ADDR) = end;
+    *(uint32 *)sf_draft_guest_ptr(SF_UPSTREAM_STATIC_END_ADDR) = end;
     return difference;
 }
 

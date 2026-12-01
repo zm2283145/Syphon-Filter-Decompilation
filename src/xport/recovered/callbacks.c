@@ -677,6 +677,13 @@ case 0x800D9DE4u:
     case 0x800de3fcu:
         if(result)*result=sf_EGSMemAvail();else(void)sf_EGSMemAvail();
         return 1;
+    case 0x800de388u:
+        if(argc<1u||args==0)return -1;
+        if(result)*result=sf_EGSMemInit(args[0]);else(void)sf_EGSMemInit(args[0]);
+        return 1;
+    case 0x80035524u:
+        if(result)*result=(uint32)sf_JoystickIsDirInputDeactivated();else(void)sf_JoystickIsDirInputDeactivated();
+        return 1;
     case 0x80082ec0u:
         sf_UnpauseTerrainStream();if(result)*result=0;
         return 1;

@@ -84,6 +84,9 @@
 #define SF_ADDR_masterAnimCount 0x801165CAu
 #define SF_ADDR_gStaticChunk 0x801165E8u
 #define SF_ADDR_gStaticChunkCurrent 0x801165ECu
+/* Named MAP words bound by the paired EGSMemInit stores. */
+#define SF_ADDR_gStaticChunkEnd 0x801165F0u
+#define SF_ADDR_gEndOfMemory 0x801165F4u
 #define SF_ADDR_gIsStreamingFlag 0x80116604u
 #define SF_ADDR_gFogHeader 0x8011661Cu
 #define SF_ADDR_getNPCIndex 0x8011690Eu

@@ -187,13 +187,14 @@ sint32 sf_EGSDisplayBuildPoly4G(uint32 a1, sint32 a2, sint32 a3, sint32 a4, sint
 sint32 sf_JoystickIsDirInputDeactivated(void)
 {
     FUNCTION_MARKER(0x80035524u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-
     int v0;
-
     v0 = 0;
-    if ((*SF_DRAFT_PTR(uint32, 0x8010BCA8u)) || (*SF_DRAFT_PTR(uint8, 0x8010BCACu)) == 1 || (*SF_DRAFT_PTR(uint32, 0x8010BB40u)) == 5 || (*SF_DRAFT_PTR(uint32, 0x8010BB40u)) == 7 || (*SF_DRAFT_PTR(uint8, 0x8010BB4Cu)) == 1)
-        return 1;
+    if (SF_UPSTREAM_R32(SF_UPSTREAM_DIR_INPUT_STATE_ADDR) ||
+        *SF_DRAFT_PTR(uint8, SF_UPSTREAM_DIR_INPUT_STATE_ADDR + 4u) == 1 ||
+        SF_UPSTREAM_R32(SF_UPSTREAM_DIR_INPUT_MODE_ADDR) == 5 ||
+        SF_UPSTREAM_R32(SF_UPSTREAM_DIR_INPUT_MODE_ADDR) == 7 ||
+        *SF_DRAFT_PTR(uint8, SF_UPSTREAM_JOYSTICK_ACTIVATE_STATE_ADDR) == 1)
+        v0 = 1;
     return v0;
 }
 

@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 1.9232188,
+    "fuzzy_match_percent": 1.9383881,
     "total_code": "975656",
-    "matched_code": "18764",
-    "matched_code_percent": 1.923219,
+    "matched_code": "18912",
+    "matched_code_percent": 1.9383881,
     "matched_data_percent": 100.0,
     "total_functions": 1972,
-    "matched_functions": 189,
-    "matched_functions_percent": 9.584179,
+    "matched_functions": 191,
+    "matched_functions_percent": 9.685598,
     "complete_data_percent": 100.0,
-    "total_units": 273
+    "total_units": 274
   },
   "units": [
     {
@@ -4280,11 +4280,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_80035524",
+      "name": "core/JoystickIsDirInputDeactivated",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "104",
+        "matched_code": "104",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -4292,6 +4297,7 @@
         {
           "name": ".text",
           "size": "104",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -4299,13 +4305,14 @@
         {
           "name": "JoystickIsDirInputDeactivated",
           "size": "104",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport"
+        "source_path": "src/recovered/upstream_named_reuse.c"
       }
     },
     {
@@ -15405,18 +15412,24 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800DE388",
+      "name": "core/EGSMemInit",
       "measures": {
-        "total_code": "116",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "44",
+        "matched_code": "44",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "116",
+          "size": "44",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -15424,14 +15437,38 @@
         {
           "name": "EGSMemInit",
           "size": "44",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/upstream_named_reuse.c"
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_800DE3B4",
+      "measures": {
+        "total_code": "72",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "72",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "EGSMemRegisterVariableOverlayEnd",
           "size": "72",
           "metadata": {},
-          "address": "44"
+          "address": "0"
         }
       ],
       "metadata": {
