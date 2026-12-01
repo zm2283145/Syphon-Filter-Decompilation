@@ -884,7 +884,7 @@ sint32 sf_getShift(sint32 a1)
 
 
 
-sint32 sub_800C7A8C(sint32 a1)
+sint32 sf_EGSDisplayDeleteMovie(sint32 a1)
 {
     FUNCTION_MARKER(0x800C7A8Cu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -893,7 +893,7 @@ sint32 sub_800C7A8C(sint32 a1)
     return 0;
 }
 
-void sub_800CD608(sint32 a1)
+void sf_EGSDisplayPointSourceInit(sint32 a1)
 {
     FUNCTION_MARKER(0x800CD608u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */

@@ -1045,7 +1045,7 @@ uint32 sub_8001629C(void)
     sub_8006B824(2, 0);
     v1 = (*SF_DRAFT_PTR(uint32, r_u32(SF_ADDR_gCamera)));
     (*SF_DRAFT_PTR(uint8, 0x80116962u)) = 1;
-    sub_800C7A8C(v1);
+    sf_EGSDisplayDeleteMovie(v1);
     sub_800D7A28(384, 240);
     sf_EGSDeviceGraphicsSetColorMode(0);
     sub_800CADE4(0, 0);

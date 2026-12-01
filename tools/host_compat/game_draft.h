@@ -386,6 +386,11 @@ SF_TEST_EXPORT sint32 sf_EGSMath_VectorHalf(uint32 input,uint32 output);
 
 
 /* Existing upstream reuse bodies with declared machine-word address ABI. */
+SF_TEST_EXPORT sint32 sf_EGSDisplayDeleteMovie(sint32 a1);
+SF_TEST_EXPORT sint32 sf_EGSDisplayFogOn(sint32 a1);
+SF_TEST_EXPORT void sf_EGSDisplayPointSourceInit(sint32 a1);
+SF_TEST_EXPORT void sf_EGSDisplayPointSourceParams(sint32 a1, sint16 a2, sint32 a3);
+SF_TEST_EXPORT void sf_EGSDisplayFlashlightParams(uint32 a1, sint32 a2, sint32 a3, sint32 a4);
 SF_TEST_EXPORT sint32 sf_EndFlash(sint32 a1);
 SF_TEST_EXPORT sint32 sf_EGSDisplayBuildLineF(uint32 a1, sint32 a2, sint32 a3, sint32 a4);
 SF_TEST_EXPORT sint32 sf_EGSDisplayBuildPoly3F(uint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 a9);

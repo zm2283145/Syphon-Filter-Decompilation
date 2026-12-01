@@ -25,7 +25,7 @@ sint32 sub_80153D88(uint32 record, uint32 output)
     sf_EGSDisplayAddAnim((sint32)r_u32(node), (sint32)object);
     w_u16(r_u32(record + 8u) + 22u, 0xFFFFu);
     sub_80073CD8((sint32)record, 1, 0, 0);
-    sub_800CD608((sint32)0x80135D88u);
+    sf_EGSDisplayPointSourceInit((sint32)0x80135D88u);
     sub_800CD61C((sint32)0x80135D88u, (sint32)r_u32(r_u32(r_u32(record + 8u) + 24u) + 32u));
     sf_EGSDisplayPointSourceParams((sint32)0x80135D88u, 200, (sint32)0x20282828u);
     *SF_DRAFT_PTR(uint32, output) = r_u32(r_u32(record + 8u) + 12u);
@@ -64,7 +64,7 @@ sint32 sub_80153D88(uint32 record, uint32 output)
     sf_EGSDisplayFlashlightInit(0x8012F9B8u);
     sub_800CD710((sint32)0x8012F9B8u, (sint32)r_u32(r_u32(r_u32(record + 8u) + 24u)), 1);
     colors = r_u32(SF_ADDR_gLevData);
-    sub_800CD724(0x8012F9B8u, r_u8(colors + 8u), r_u8(colors + 9u), r_u8(colors + 10u));
+    sf_EGSDisplayFlashlightParams(0x8012F9B8u, r_u8(colors + 8u), r_u8(colors + 9u), r_u8(colors + 10u));
     sf_draft_call(0x80024278u, 1u, (const uint32[]){0u});
     level = r_s16(SF_ADDR_gSysInfo);
     w_u8(0x80127D98u, 1u);

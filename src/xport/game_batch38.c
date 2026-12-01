@@ -894,16 +894,6 @@ BOOL sub_8001C9D8(sint32 a1)
     return (*SF_DRAFT_PTR(uint32, 0x801191FCu)) == a1;
 }
 
-void sub_800CD724(uint32 a1, sint32 a2, sint32 a3, sint32 a4)
-{
-    FUNCTION_MARKER(0x800CD724u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    _DWORD *a1_view = SF_DRAFT_PTR(_DWORD, a1);
-    a1_view[3] = a2;
-    a1_view[4] = a3;
-    a1_view[5] = a4;
-}
-
 uint32 sub_80016AFC()
 {
     FUNCTION_MARKER(0x80016AFCu, "SCUS_942.40");
@@ -912,14 +902,6 @@ uint32 sub_80016AFC()
     result = (*SF_DRAFT_PTR(uint32, 0x80102AF4u));
     (*SF_DRAFT_PTR(uint32, 0x80130C8Cu)) = (int)(*SF_DRAFT_PTR(uint32, 0x80102AF4u));
     return sf_draft_guest_address(result);
-}
-
-sint32 sf_EGSDisplayFogOn(sint32 a1)
-{
-    FUNCTION_MARKER(0x800CB570u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    *SF_DRAFT_PTR(_BYTE, (a1 + 240)) = 1;
-    return 0;
 }
 
 

@@ -878,7 +878,7 @@ LABEL_5:
     *SF_DRAFT_PTR(_BYTE, (v6 + 3686)) = 0;
     do
     {
-        sub_800CD608(sf_draft_guest_address(v18));
+        sf_EGSDisplayPointSourceInit(sf_draft_guest_address(v18));
         sf_EGSFrameCreate(sf_draft_guest_address(v17));
         v19 = SF_DRAFT_PTR(uint32, 0x8011CE04u)[v15];
         v17 += 12;

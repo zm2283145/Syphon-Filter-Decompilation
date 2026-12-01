@@ -670,6 +670,26 @@ case 0x800D9DE4u:
         return 1;
     }
 
+    case 0x800c7a8cu:
+        if(argc<1u||args==0)return -1;
+        if(result)*result=(uint32)sf_EGSDisplayDeleteMovie((sint32)args[0]);else(void)sf_EGSDisplayDeleteMovie((sint32)args[0]);
+        return 1;
+    case 0x800cb570u:
+        if(argc<1u||args==0)return -1;
+        if(result)*result=(uint32)sf_EGSDisplayFogOn((sint32)args[0]);else(void)sf_EGSDisplayFogOn((sint32)args[0]);
+        return 1;
+    case 0x800cd608u:
+        if(argc<1u||args==0)return -1;
+        sf_EGSDisplayPointSourceInit((sint32)args[0]);if(result)*result=0;
+        return 1;
+    case 0x800cd624u:
+        if(argc<3u||args==0)return -3;
+        sf_EGSDisplayPointSourceParams((sint32)args[0],(sint16)args[1],(sint32)args[2]);if(result)*result=0;
+        return 1;
+    case 0x800cd724u:
+        if(argc<4u||args==0)return -4;
+        sf_EGSDisplayFlashlightParams(args[0],(sint32)args[1],(sint32)args[2],(sint32)args[3]);if(result)*result=0;
+        return 1;
     case 0x800ccbe8u:
         if(argc<1u||args==0)return -1;
         if(result)*result=(uint32)sf_EndFlash(args[0]);else(void)sf_EndFlash(args[0]);

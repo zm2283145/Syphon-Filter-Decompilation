@@ -408,6 +408,135 @@
       "prototype_target_sha256": "8be91c9264b06114f22413ef1b095d508ce1272673a3d141a6f99e1e6f3f1807",
       "private_native_definition_sha256": "5c9b26469b4fbb446cffb4b6bba5d1d5e87f777efdb3642d970ab8d4ec182ca3",
       "private_guest_definition_sha256": "d363c04f59ccf0e88baaff8fd0fb63c69f53661dbb2b20e9ba7b30f06892fec5"
+    },
+    {
+      "name": "EGSDisplayDeleteMovie",
+      "upstream_name": "sub_800C7A8C",
+      "upstream_file": "src/game_batch34.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "4120b3cbebfb415ffb584bd692c0c8081bebe4108311123ca74234d0c9255d98",
+      "native_definition_sha256": "a0e9aea87601759ddcdb6cd81f39c98ed302e3374cd3a81e058d8ecb19971536",
+      "guest_definition_sha256": "34fbe649a8a5cdf88da9e925549f0de7bc7532369c93e6f0e67dce309339a8d5",
+      "retail": "0x800c7a8c",
+      "prototype": "0x800c29e8",
+      "size": 24,
+      "argument_count": 1,
+      "returns_value": true,
+      "declared_native_signature": "sint32 EGSDisplayDeleteMovie(sint32 a1)",
+      "declared_guest_signature": "sint32 sf_EGSDisplayDeleteMovie(sint32 a1)",
+      "body_transformations": [
+        {
+          "kind": "historical_TODO_comment_removed_native_only"
+        }
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "2dd4f00c0a92d8106b771b5e0228b04f35a08f165456a83c90be1c35f8083847",
+      "prototype_target_sha256": "2dd4f00c0a92d8106b771b5e0228b04f35a08f165456a83c90be1c35f8083847",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "EGSDisplayFogOn",
+      "upstream_name": "sub_800CB570",
+      "upstream_file": "src/game_batch35.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "68b9ec97d3290bf426af7f6cf31bddb977e24495626f71cc704dbc9d9d7a97e9",
+      "native_definition_sha256": "7fa62550ad42a9c82305e37e58f4aff4d4716f140f60f7d9dc69a7989f3a3ed8",
+      "guest_definition_sha256": "bdeac67c1382e888b25c77e32422c872201e914672d68bac86772a00709a08a3",
+      "retail": "0x800cb570",
+      "prototype": "0x800c5d54",
+      "size": 16,
+      "argument_count": 1,
+      "returns_value": true,
+      "declared_native_signature": "sint32 EGSDisplayFogOn(sint32 a1)",
+      "declared_guest_signature": "sint32 sf_EGSDisplayFogOn(sint32 a1)",
+      "body_transformations": [
+        {
+          "kind": "historical_TODO_comment_removed_native_only"
+        }
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "5c568777368c26b5a5613323f310d7930d29f17825893cf9b63a4137bc63e7d4",
+      "prototype_target_sha256": "5c568777368c26b5a5613323f310d7930d29f17825893cf9b63a4137bc63e7d4",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "EGSDisplayPointSourceInit",
+      "upstream_name": "sub_800CD608",
+      "upstream_file": "src/game_batch34.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "4d12669d4b6c678353bf4b6cb3cb39106caf9c78cdf41eea308963bff2157d98",
+      "native_definition_sha256": "aa968a21d0bec7f09b9f76a07161cd55b4852e5235cbc97572f967f2b5f77e62",
+      "guest_definition_sha256": "32e9f3afb2896ee32c34b4e9629199667f12524192a524358c7b005df873357b",
+      "retail": "0x800cd608",
+      "prototype": "0x800c7d78",
+      "size": 20,
+      "argument_count": 1,
+      "returns_value": false,
+      "declared_native_signature": "void EGSDisplayPointSourceInit(sint32 a1)",
+      "declared_guest_signature": "void sf_EGSDisplayPointSourceInit(sint32 a1)",
+      "body_transformations": [
+        {
+          "kind": "historical_TODO_comment_removed_native_only"
+        }
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "1725d73f62d96b8ce6037d707f23cc757b553805e23bebb07050c2d41b12363c",
+      "prototype_target_sha256": "1725d73f62d96b8ce6037d707f23cc757b553805e23bebb07050c2d41b12363c",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "EGSDisplayPointSourceParams",
+      "upstream_name": "sub_800CD624",
+      "upstream_file": "src/game_batch63.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "bc34f9010c16fce8957f2fba0f140851958f895d1cebbb6c1c173c2354414018",
+      "native_definition_sha256": "dfb5cb091cd95be1fcdb1db853652d739459a3169fb1041d52caf8720821931f",
+      "guest_definition_sha256": "5022116f73ba2308b12b6c3977c205008579f0a8e840f65452ae9943f97fc017",
+      "retail": "0x800cd624",
+      "prototype": "0x800c7d94",
+      "size": 12,
+      "argument_count": 3,
+      "returns_value": false,
+      "declared_native_signature": "void EGSDisplayPointSourceParams(sint32 a1, sint16 a2, sint32 a3)",
+      "declared_guest_signature": "void sf_EGSDisplayPointSourceParams(sint32 a1, sint16 a2, sint32 a3)",
+      "body_transformations": [],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "7bdb11009a325054a69e084eb418022653d0a10902883b178ba63ce9eef3eb0b",
+      "prototype_target_sha256": "7bdb11009a325054a69e084eb418022653d0a10902883b178ba63ce9eef3eb0b",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "EGSDisplayFlashlightParams",
+      "upstream_name": "sub_800CD724",
+      "upstream_file": "src/game_batch35.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "ad4a79c6e887caa7ad58b989c728ee8b2248e73fdba343e7d898840be02d9a55",
+      "native_definition_sha256": "c25c62a6f50029d75db2bb688e893dce1a98f65c6d3ec83adf8899648bd267f0",
+      "guest_definition_sha256": "ba2df91da6d6fbfcb86d35395e33f0d45b964578cd915557cfd138201fdca26b",
+      "retail": "0x800cd724",
+      "prototype": "0x800c7e94",
+      "size": 16,
+      "argument_count": 4,
+      "returns_value": false,
+      "declared_native_signature": "void EGSDisplayFlashlightParams(uint32 a1, sint32 a2, sint32 a3, sint32 a4)",
+      "declared_guest_signature": "void sf_EGSDisplayFlashlightParams(uint32 a1, sint32 a2, sint32 a3, sint32 a4)",
+      "body_transformations": [
+        {
+          "kind": "historical_TODO_comment_removed_native_only"
+        },
+        {
+          "kind": "C89_declaration_hoist_no_executable_statement_change"
+        }
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "58757d389dd1f17d07f828b47335378956cd4625b3a879c2968efdbaf2d30732",
+      "prototype_target_sha256": "58757d389dd1f17d07f828b47335378956cd4625b3a879c2968efdbaf2d30732",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
     }
   ],
   "notes": [
@@ -482,6 +611,31 @@
       "name": "EGSDisplayBuildLineF",
       "path": "src/xport/game_batch60.c",
       "function": "sf_EGSDisplayBuildLineF"
+    },
+    {
+      "name": "EGSDisplayDeleteMovie",
+      "path": "src/xport/game_batch34.c",
+      "function": "sf_EGSDisplayDeleteMovie"
+    },
+    {
+      "name": "EGSDisplayFogOn",
+      "path": "src/xport/game_batch35.c",
+      "function": "sf_EGSDisplayFogOn"
+    },
+    {
+      "name": "EGSDisplayPointSourceInit",
+      "path": "src/xport/game_batch34.c",
+      "function": "sf_EGSDisplayPointSourceInit"
+    },
+    {
+      "name": "EGSDisplayPointSourceParams",
+      "path": "src/xport/game_batch63.c",
+      "function": "sf_EGSDisplayPointSourceParams"
+    },
+    {
+      "name": "EGSDisplayFlashlightParams",
+      "path": "src/xport/game_batch35.c",
+      "function": "sf_EGSDisplayFlashlightParams"
     }
   ],
   "definition_consolidations": [

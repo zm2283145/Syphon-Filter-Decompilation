@@ -45,7 +45,10 @@ def setup(name,case,heap,base,rng,addresses):
     def write(a,v):struct.pack_into('<I',heap,a-base,v&MASK)
     globals={addresses[0]:bytearray(rng.randbytes(4)),addresses[1]:bytearray(rng.randbytes(4)),addresses[2]:bytearray(rng.randbytes(32))}
     if args:args[0]=obj
-    if name=='EndFlash':write(obj+28,obj+[8,12,28,0x400][case%4])
+    if name=='EGSDisplayDeleteMovie':struct.pack_into('<H',heap,obj-base+6,[0,1,2,3,0xfffd,0xffff][case%6])
+    elif name=='EGSDisplayPointSourceParams':args[1]=[0,1,0x7fff,0x8000,0xffff,0x10000,0x80000000,MASK][case%8]
+    elif name=='EGSDisplayFlashlightParams':args[1:]=[0,0x80000000,MASK]if case%2 else args[1:]
+    elif name=='EndFlash':write(obj+28,obj+[8,12,28,0x400][case%4])
     elif name=='EGSDisplaySetFogColor':args[1]=obj+[-2,-1,0,1,15,16,17,18,235,236,237,238,239,0x400][case%14]
     elif name=='JoystickGobjIsInFullRetreat':
         actor=[-32768,-1,0,1,32767][case%5];struct.pack_into('<h',heap,obj-base+2,actor);match=case%3==0;index=(actor&MASK)if match else rng.getrandbits(32);state=[0,1,2,0x7fffffff,0x80000000,MASK][case//5%6];globals[addresses[0]][:]=struct.pack('<I',index);globals[addresses[1]][:]=struct.pack('<I',state)

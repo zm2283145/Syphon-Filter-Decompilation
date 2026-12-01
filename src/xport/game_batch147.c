@@ -1433,7 +1433,7 @@ uint32 sf_subway_80146CF0(uint32 near_range, uint32 far_range, sint32 duration, 
     FUNCTION_MARKER(0x80146CF0u, "SUBWAY.OVL");
     uint32 flags;
     sf_EGSDisplayFlashlightInit(0x80149A54u);
-    sub_800CD724(0x80149A54u, duration, mode, rate);
+    sf_EGSDisplayFlashlightParams(0x80149A54u, duration, mode, rate);
     flags = r_u8(0x80149B00u);
     w_u32(0x80149A6Cu, 40u);
     w_u32(0x80149ADCu, near_range);

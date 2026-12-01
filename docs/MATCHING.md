@@ -1125,3 +1125,49 @@ A subsequent isolated audit-output path guard passes 35 focused tests on Linux;
 Windows passes 34 and skips directory-symlink creation for this account. That
 change does not alter native or PS1 C. Final report/ROM-free verification and CI
 are publication gates, separate from the measured host behavior results.
+
+## Batch25: five more existing upstream display bodies
+
+Five existing upstream implementations add **88 exact bytes**, for
+**171 routines / 17,980 bytes (1.8429%)** in the supplied US main core:
+
+| Routine | Retail address | Prototype address | Exact bytes |
+| --- | --- | --- | ---: |
+| EGSDisplayDeleteMovie | 0x800C7A8C | 0x800C29E8 | 24 |
+| EGSDisplayFogOn | 0x800CB570 | 0x800C5D54 | 16 |
+| EGSDisplayPointSourceInit | 0x800CD608 | 0x800C7D78 | 20 |
+| EGSDisplayPointSourceParams | 0x800CD624 | 0x800C7D94 | 12 |
+| EGSDisplayFlashlightParams | 0x800CD724 | 0x800C7E94 | 16 |
+
+These are reused upstream algorithms, not newly discovered routines. Complete
+prototype/retail code, mapped names, direct callers and return boundaries were
+checked separately from compilation. The flashlight setter's other raw hit is
+an interior suffix of the already verified line builder, not another entry.
+Three existing address-named functions and their callers gain prototype names;
+no original local identifiers, complete types or source folders are invented.
+Two identical unlisted duplicates are removed while their compiled owners stay.
+
+The routines preserve partial object contents: movie deletion clears only
+halfword offset 6 bit 1; fog sets byte 240; point initialization clears words 0/8/12
+and halfword 22; point parameters store halfword 22 then word 12; flashlight
+parameters write words 12/16/20. The three void interfaces make no original v0
+claim; dispatch result zero is an authored policy. Native and guest code retain
+the upstream ordinary-RAM address interface and existing high-pointer windows,
+without certifying invalid pointers or bus/MMIO behavior.
+
+The shared original/native/guest/dispatch checks include boundary flag values,
+halfword truncation, untouched bytes and retained high-address pointer windows.
+The five routines add 48,960 original-code comparisons, counted once across
+hosts. All 20 retail compiler-profile probes and five independently linked
+prototype probes are exact with no generated data. The affected checks pass
+388 tests on each host. The main-core denominator remains 975,656 bytes;
+the 1,970 provisional spans now contain 171 matches and 1,799 unmatched spans.
+The supplied US identity alias
+shares this proof; no additional Japanese/PAL routine is promoted by inference.
+
+Existing upstream bodies remain first in the queue. Of 194 bounded CPU-leaf
+candidates, 40 compiled raw-equal, 134 differed and 20 needed context. After these
+five promotions, 35 raw-equal entries still need independent review. This does
+not exhaust the 1,312 remaining source work items, including larger, calling and
+GTE-dependent bodies. [Batch evidence](../config/reconstruction_batch25.json)
+keeps these blockers separate from matched bytes.

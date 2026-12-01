@@ -955,7 +955,7 @@ BOOL sub_8001C9D8(sint32 a1)
     return (*SF_DRAFT_PTR(uint32, 0x801191FCu)) == a1;
 }
 
-void sub_800CD724(uint32 a1, sint32 a2, sint32 a3, sint32 a4)
+void sf_EGSDisplayFlashlightParams(uint32 a1, sint32 a2, sint32 a3, sint32 a4)
 {
     FUNCTION_MARKER(0x800CD724u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */

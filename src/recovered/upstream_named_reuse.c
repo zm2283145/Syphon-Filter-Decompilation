@@ -1,6 +1,45 @@
 #include "sf/recovered.h"
 #include "sf/upstream_reuse_context.h"
 
+sint32 EGSDisplayDeleteMovie(sint32 a1)
+{
+    FUNCTION_MARKER(0x800C7A8Cu, "SCUS_942.40");
+    *SF_DRAFT_PTR(_WORD, (a1 + 6)) &= ~2u;
+    return 0;
+}
+
+sint32 EGSDisplayFogOn(sint32 a1)
+{
+    FUNCTION_MARKER(0x800CB570u, "SCUS_942.40");
+    *SF_DRAFT_PTR(_BYTE, (a1 + 240)) = 1;
+    return 0;
+}
+
+void EGSDisplayPointSourceInit(sint32 a1)
+{
+    FUNCTION_MARKER(0x800CD608u, "SCUS_942.40");
+    *SF_DRAFT_PTR(_DWORD, a1) = 0;
+    *SF_DRAFT_PTR(_DWORD, (a1 + 8)) = 0;
+    *SF_DRAFT_PTR(_DWORD, (a1 + 12)) = 0;
+    *SF_DRAFT_PTR(_WORD, (a1 + 22)) = 0;
+}
+
+void EGSDisplayPointSourceParams(sint32 a1, sint16 a2, sint32 a3)
+{
+    FUNCTION_MARKER(0x800CD624u, "SCUS_942.40");
+    *SF_DRAFT_PTR(_WORD, (a1 + 22)) = a2;
+    *SF_DRAFT_PTR(_DWORD, (a1 + 12)) = a3;
+}
+
+void EGSDisplayFlashlightParams(uint32 a1, sint32 a2, sint32 a3, sint32 a4)
+{
+    _DWORD *a1_view = SF_DRAFT_PTR(_DWORD, a1);
+    FUNCTION_MARKER(0x800CD724u, "SCUS_942.40");
+    a1_view[3] = a2;
+    a1_view[4] = a3;
+    a1_view[5] = a4;
+}
+
 sint32 EndFlash(sint32 a1)
 {
     FUNCTION_MARKER(0x800CCBE8u, "SCUS_942.40");

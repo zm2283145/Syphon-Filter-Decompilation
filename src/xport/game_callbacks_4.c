@@ -102,7 +102,7 @@ void sub_800C77F4(uint32 target, sint32 mode, sint32 cancellation, sint32 argume
 void sub_800C7940(sint32 value);
 uint32 sub_800C794C(void);
 sint32 sf_EGSDisplayAddMovie(sint32 a1);
-sint32 sub_800C7A8C(sint32 a1);
+sint32 sf_EGSDisplayDeleteMovie(sint32 a1);
 sint32 sf_EGSDisplayAddSprite(sint32 a1, sint32 a2);
 sint32 sf_EGSDisplayDeleteSprite(sint32 a1, sint32 a2);
 sint32 sf_EGSDisplayAddPoly(sint32 a1, uint32 a2);
@@ -178,14 +178,14 @@ sint32 sf_EGSDisplayRegisterDamage(sint32 a1, sint32 a2, sint32 a3, uint32 a4, s
 sint32 sub_800CD1EC(uint32 object);
 sint32 sf_EGSDisplayHASetCurrentFrame(sint32 a1, sint32 a2, sint32 a3);
 void sf_EGSDisplaySetAlternateViewpoint(uint32 a1);
-void sub_800CD608(sint32 a1);
+void sf_EGSDisplayPointSourceInit(sint32 a1);
 void sub_800CD61C(sint32 a1, sint32 a2);
 void sf_EGSDisplayPointSourceParams(sint32 a1, sint16 a2, sint32 a3);
 uint32 sf_EGSDisplayPointSourceOn(uint32 slot);
 uint32 sub_800CD68C(uint32 slot);
 sint32 sf_EGSDisplayFlashlightInit(uint32 a1);
 void sub_800CD710(sint32 a1, sint32 a2, sint8 a3);
-void sub_800CD724(uint32 a1, sint32 a2, sint32 a3, sint32 a4);
+void sf_EGSDisplayFlashlightParams(uint32 a1, sint32 a2, sint32 a3, sint32 a4);
 void sub_800CD808(sint32 first, sint32 second);
 void sub_800CD818(sint16 value);
 sint32 sub_800CD824(uint32 arg0);
@@ -599,7 +599,7 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800C7A8Cu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_800C7A8C((sint32)args[0]);
+        *result = (uint32)sf_EGSDisplayDeleteMovie((sint32)args[0]);
         return 1;
     case 0x800C7B20u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
@@ -895,7 +895,7 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800CD608u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        sub_800CD608((sint32)args[0]); *result = 0;
+        sf_EGSDisplayPointSourceInit((sint32)args[0]); *result = 0;
         return 1;
     case 0x800CD61Cu:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
@@ -923,7 +923,7 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800CD724u:
         if (argc < 4u) sf_callback_arity_error(target, 4u, argc);
-        sub_800CD724((uint32)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3]); *result = 0;
+        sf_EGSDisplayFlashlightParams((uint32)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3]); *result = 0;
         return 1;
     case 0x800CD808u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
