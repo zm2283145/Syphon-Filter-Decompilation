@@ -1,0 +1,296 @@
+{
+  "status": "New SDK112 native reconstruction and dual-host whole-original behavior verified; combined publication gates separately required.",
+  "functions": [
+    {
+      "name": "GsInitCoordinate2",
+      "address": "0x800e90d4",
+      "prototype": "0x800e2d24",
+      "size": 112,
+      "prototype_size": 112,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "23a51dfd71c4ae4c3d9dee0448e8eca8285df1f4a4b4c71c399ac2dacaafc854",
+      "prototype_target_sha256": "9b4904648ff3fadbbab79d29b4109d139863b1dc7655d0a1f6171b5880fd8a62",
+      "argument_count": 2,
+      "returns_value": false,
+      "test_kind": "gs_coordinate"
+    }
+  ],
+  "new_exact_functions": 1,
+  "new_exact_bytes": 112,
+  "configured_exact_functions": 206,
+  "configured_exact_bytes": 20352,
+  "prior_published_head": "1c2717db91edbd2b3147a9c2bba78e3719999f93",
+  "implementation_origin": "New aggregate-copy native reconstruction guided by both authenticated complete bodies and the existing scalar guest adapter. The retained scalar form is nonmatching; this is NOT an exact retained-source reuse claim.",
+  "retained_source": {
+    "commit": "1c2717db91edbd2b3147a9c2bba78e3719999f93",
+    "path": "src/xport/game_native_system.c",
+    "function": "sf_GsInitCoordinate2",
+    "definition_sha256": "44129882fe85bb4963b5ca5def83a55a3a238e6cc6d65dc462636a8979ab1c16",
+    "private_scalar_trials": "PSX132B/CDK108B against both complete112B actuals; no exact trial or extra credit."
+  },
+  "ordinary_ram_bindings": [
+    {
+      "name": "GsIDMATRIX",
+      "address": "0x80130110",
+      "prototype": "0x80130208",
+      "size": 32,
+      "status": "Original name confirmed in both prototype MAP orders and complete actual table-base references. Authored minimum32B ordinary-RAM word view, not original declaration/type/allocation/source-path recovery."
+    }
+  ],
+  "current_definitions": {
+    "src/recovered/sdk_frame.c": {
+      "function": "GsInitCoordinate2",
+      "definition_sha256": "4981e85fe8bb0b94430490c9c6b102e0de75f7ef4519afdfc2ec74b2c2d51906"
+    },
+    "src/xport/game_native_system.c": {
+      "function": "sf_GsInitCoordinate2",
+      "definition_sha256": "db57a78202b1c53fcf4fb10301bb34160ec1a75cc385a8cf29a63e6bf372e86a"
+    }
+  },
+  "entry_evidence": [
+    {
+      "build": "retail-1.0",
+      "exe_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "core_start": "0x8001457c",
+      "core_end": "0x801028a4",
+      "core_sha256": "b3cfde39be7be21b69311f587b0839ad8e26f9b2858fed751cf8899f4f5faea7",
+      "startup_gp": "0x80115c68",
+      "full_normalized_hits": [
+        "0x800e90d4"
+      ],
+      "target_sha256": "23a51dfd71c4ae4c3d9dee0448e8eca8285df1f4a4b4c71c399ac2dacaafc854",
+      "target_size": 112
+    },
+    {
+      "build": "prototype-1998-11-11",
+      "exe_sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85",
+      "core_start": "0x80014408",
+      "core_end": "0x800fc8e4",
+      "core_sha256": "18059b70637109c01f705803b232a413b6f09454631d9ac06b4eb0b1f2a1db81",
+      "startup_gp": "0x8010f600",
+      "full_normalized_hits": [
+        "0x800e2d24"
+      ],
+      "target_sha256": "9b4904648ff3fadbbab79d29b4109d139863b1dc7655d0a1f6171b5880fd8a62",
+      "target_size": 112
+    }
+  ],
+  "entry_identity": "Both original MAP orders name the prototype entry and next entry112B later, and name GsIDMATRIX. The entire normalized112B entry is independently unique in each complete authenticated core; no isolated store/GP similarity.",
+  "semantics": {
+    "arguments": "Two full32-bit words. Parent0 and1 skip only the final link; every other valid parent word is dereferenced without signed narrowing.",
+    "effects": "Copy32B from the existing named RAM table to output+4 in three/three/two-word stages, store parent at output+72 then zero at output+0, and for parent>=2 reload output+72 and store output at parent+76.",
+    "host_overlap": "Host C uses explicit volatile word snapshots in the original three/three/two order. PS1 uses one32B aggregate assignment and is independently full-byte exact. No whole32B snapshot/memmove equivalence is assumed.",
+    "interface": "Canonical native void API is authored; original scratch V0 is not a return ABI claim. Existing guest uint32 ABI and its compatibility result are preserved, including forwarding by the verified dispatcher; that result is not compared with original V0.",
+    "data_owner": "Existing ordinary-RAM owner only; min32B table and min80B coordinate field views do not establish original type, allocation, object size or capacity.",
+    "callees": "None; no frame, helper or external runtime dependency."
+  },
+  "source_ownership": "Prototype-MAP-confirmed function/global names; current sdk_frame/native_system files are port organization, not original physical source attribution. Field/local/type/parameter spellings remain authored.",
+  "upstream_reuse": {
+    "new_functions": 0,
+    "new_bytes": 0,
+    "total_functions": 51,
+    "total_bytes": 3072
+  },
+  "validation": {
+    "integrated_tracked_source_C_probes": [
+      {
+        "build": "retail-1.0",
+        "input": {
+          "executable": "analysis/retail-1.0/extracted/SCUS_942.40",
+          "sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+          "load_address": "0x80010000",
+          "global_pointer": "0x80115C68"
+        },
+        "target": {
+          "address": "0x800E90D4",
+          "size": 112,
+          "sha256": "23a51dfd71c4ae4c3d9dee0448e8eca8285df1f4a4b4c71c399ac2dacaafc854",
+          "rodata": null
+        },
+        "source": {
+          "path": "src/recovered/sdk_frame.c",
+          "body_sha256": "4981e85fe8bb0b94430490c9c6b102e0de75f7ef4519afdfc2ec74b2c2d51906",
+          "header": "include/sf/recovered.h",
+          "header_sha256": "ddb2d055790ce2f756a4671df43af1bd10dc9d2eb5f9f3243c9e7b3635b336a4",
+          "preprocessed_sha256": "4d421f43e21f4b604b16f10922de8acb2df4a764757f8899d5f3f4d07994d91c"
+        },
+        "settings": {
+          "compiler_flags": [
+            "-quiet",
+            "-O2",
+            "-G8",
+            "-mips1",
+            "-mcpu=3000",
+            "-msoft-float"
+          ],
+          "assembler_version": "2.77",
+          "defines": [
+            "SF_PS1_MATCHING"
+          ]
+        },
+        "toolchain": {
+          "compilers": {
+            "gcc-2.7.2-psx": {
+              "archive_sha256": "500a459b3485e885a8d302cac23c2a4632f3900e03a09153f6190699fd723571",
+              "cc1_sha256": "0359379289db8e3904b8ed3b25b422ca631c8d71ab2f543d533c39ed2967764f"
+            }
+          },
+          "maspsx_commit": "2ef6e9cdd32a08d63955bd1982cb07d2c9e912fc",
+          "maspsx_adapter_sha256": "d24837207719df5f8a12b462c470e3945edd9760fda41093046066c200a541c4"
+        },
+        "bindings": {
+          "config_path": "local/upstream-round41-gs-coordinate-context.json",
+          "config_sha256": "7536142f8045964dac112aa6b1d4fc5d38f56a2a3266e988c26542fcc7e94749",
+          "recovered_manifest_sha256": "966046ae5bb8c3833c3044abb86fcc6e51f13afe4f35ae233d69c3595a1298cf",
+          "code_scope_start": "0x8001457c",
+          "code_scope_end_exclusive": "0x801028a4",
+          "linker_sha256": "43eef6652ff5aedbfea3daac5f425b7277f49ba968e542fa66ba6df466e5e6f4",
+          "omitted_unreviewed_prototype_symbols": []
+        },
+        "trial": {
+          "id": "gcc-2.7.2-psx",
+          "compiler": "gcc-2.7.2-psx",
+          "compiler_extra_flags": [],
+          "assembler_flags": [
+            "-G8",
+            "--dont-force-G0"
+          ],
+          "exact": true,
+          "status": "compared",
+          "code": {
+            "target_size": 112,
+            "compiled_size": 112,
+            "target_sha256": "23a51dfd71c4ae4c3d9dee0448e8eca8285df1f4a4b4c71c399ac2dacaafc854",
+            "compiled_sha256": "23a51dfd71c4ae4c3d9dee0448e8eca8285df1f4a4b4c71c399ac2dacaafc854",
+            "exact": true,
+            "equal_words": 28,
+            "total_word_positions": 28,
+            "word_match_percent": 100.0,
+            "word_difference_offsets": []
+          },
+          "rodata": null,
+          "artifact_elf": "local/probes/round41-gs-coordinate-integrated-retail/gcc-2.7.2-psx/function.elf"
+        }
+      },
+      {
+        "build": "prototype-1998-11-11",
+        "input": {
+          "executable": "analysis/prototype-1998-11-11/extracted/SCUS_942.40",
+          "sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85",
+          "load_address": "0x80010000",
+          "global_pointer": "0x8010F600"
+        },
+        "target": {
+          "address": "0x800E2D24",
+          "size": 112,
+          "sha256": "9b4904648ff3fadbbab79d29b4109d139863b1dc7655d0a1f6171b5880fd8a62",
+          "rodata": null
+        },
+        "source": {
+          "path": "src/recovered/sdk_frame.c",
+          "body_sha256": "4981e85fe8bb0b94430490c9c6b102e0de75f7ef4519afdfc2ec74b2c2d51906",
+          "header": "include/sf/recovered.h",
+          "header_sha256": "ddb2d055790ce2f756a4671df43af1bd10dc9d2eb5f9f3243c9e7b3635b336a4",
+          "preprocessed_sha256": "903056ba154e6fe515a6b663a0f8a3d7b22b62342f8a68d990a7fda760baf81e"
+        },
+        "settings": {
+          "compiler_flags": [
+            "-quiet",
+            "-O2",
+            "-G8",
+            "-mips1",
+            "-mcpu=3000",
+            "-msoft-float"
+          ],
+          "assembler_version": "2.77",
+          "defines": [
+            "SF_PS1_MATCHING",
+            "SF_PROTOTYPE_19981111"
+          ]
+        },
+        "toolchain": {
+          "compilers": {
+            "gcc-2.7.2-psx": {
+              "archive_sha256": "500a459b3485e885a8d302cac23c2a4632f3900e03a09153f6190699fd723571",
+              "cc1_sha256": "0359379289db8e3904b8ed3b25b422ca631c8d71ab2f543d533c39ed2967764f"
+            }
+          },
+          "maspsx_commit": "2ef6e9cdd32a08d63955bd1982cb07d2c9e912fc",
+          "maspsx_adapter_sha256": "d24837207719df5f8a12b462c470e3945edd9760fda41093046066c200a541c4"
+        },
+        "bindings": {
+          "config_path": "local/upstream-round41-gs-coordinate-context.json",
+          "config_sha256": "7536142f8045964dac112aa6b1d4fc5d38f56a2a3266e988c26542fcc7e94749",
+          "recovered_manifest_sha256": "966046ae5bb8c3833c3044abb86fcc6e51f13afe4f35ae233d69c3595a1298cf",
+          "code_scope_start": "0x8001457c",
+          "code_scope_end_exclusive": "0x801028a4",
+          "linker_sha256": "2ddcf17943eba65b8969893cada5ee6aa1b3edd80b25612df62f789462dc4664",
+          "omitted_unreviewed_prototype_symbols": [
+            "sf_transform_apply_matrix",
+            "sf_transform_normalize",
+            "sub_80019B94"
+          ]
+        },
+        "trial": {
+          "id": "gcc-2.7.2-psx",
+          "compiler": "gcc-2.7.2-psx",
+          "compiler_extra_flags": [],
+          "assembler_flags": [
+            "-G8",
+            "--dont-force-G0"
+          ],
+          "exact": true,
+          "status": "compared",
+          "code": {
+            "target_size": 112,
+            "compiled_size": 112,
+            "target_sha256": "9b4904648ff3fadbbab79d29b4109d139863b1dc7655d0a1f6171b5880fd8a62",
+            "compiled_sha256": "9b4904648ff3fadbbab79d29b4109d139863b1dc7655d0a1f6171b5880fd8a62",
+            "exact": true,
+            "equal_words": 28,
+            "total_word_positions": 28,
+            "word_match_percent": 100.0,
+            "word_difference_offsets": []
+          },
+          "rodata": null,
+          "artifact_elf": "local/probes/round41-gs-coordinate-integrated-prototype/gcc-2.7.2-psx/function.elf"
+        }
+      }
+    ],
+    "status": "Integrated whole112B C both actuals and dual-host46 focused tests pass; final combined all8 publication gates separately required.",
+    "windows": {
+      "passed": 46,
+      "seconds": 29.43,
+      "skipped": 0
+    },
+    "linux": {
+      "passed": 46,
+      "seconds": 34.31,
+      "skipped": 0
+    },
+    "behavior_scope": "Complete authenticated original/model/native/guest/dispatcher on3 supplied input instances,512 cases per implementation. Full heap/global arena, exact ordered accesses, parent0/1/high valid pointers, self/partial aliases, untouched opaque fields and actual callee-preserved GP/SP/registers checked.",
+    "caller_scratch_scope": "Original aggregate expansion clobbers caller-saved A0/A1; neither these nor V0 is promoted to a preservation or return ABI guarantee.",
+    "legacy_interface": "Existing two-fullword uint32 guest signature/result retained; result tested against its separate compatibility model, not original V0. Verified dispatcher preserves that policy and validates argument/result pointers.",
+    "host_copy": "Native host and existing guest use defined3/3/2-word snapshots. A whole32B snapshot is independently shown wrong for partial RAM overlap.",
+    "publication_gates": "All8 actual reports, all8 fresh cache-disabled ROM-free verifications, final dual-host metadata/source/name gates and staged source-only/remote checks remain separately required."
+  },
+  "regional_companion": {
+    "source_only_commit": "5723b5a2c27c812b3a7317b330b9200283b43ffc",
+    "function": "EGSDisplayRegisterSnifferAnim",
+    "additional_per_version_proofs": 6,
+    "regional_verification_bytes": 72,
+    "unique_reconstruction_bytes": 0,
+    "scope": "Separate independently reviewed regional-only delta from published1c2717d; final combined actual/fresh gates required. New SDK112 is uncredited outside the two US identity aliases."
+  },
+  "original_comparisons": {
+    "new": 4608,
+    "cumulative": 2720010,
+    "input_instances": 3,
+    "distinct_executable_hashes": 2,
+    "scope": "One new routine x3 implementation paths x3 supplied input instances x512 cases, counted once. Existing34 focused regressions, host reruns, guards, compiler trials and separately recorded regional model cases are not recounted."
+  }
+}

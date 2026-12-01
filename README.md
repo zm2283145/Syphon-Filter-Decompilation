@@ -3,7 +3,7 @@
 [![ByteMatch](https://bytematch.dev/zm2283145/SyphonFilter-xport.svg?version=SCUS_942.40_MAIN&label=Main%20core%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/SyphonFilter-xport/SCUS_942.40_MAIN)
 
 The PS1 matching build produces a genuine objdiff report for ByteMatch.
-Current main-core coverage: **20,240 / 975,656 bytes (2.0745%)**, from 205
+Current main-core coverage: **20,352 / 975,656 bytes (2.0860%)**, from 206
 exactly matching C routines. Overlays and data are outside this scope.
 See [matching build](docs/MATCHING.md) and [tracker setup](docs/BYTEMATCH.md).
 Eight retail build entries share this code under the same ByteMatch project.
@@ -11,14 +11,14 @@ Each has independent fingerprints, regional linker bindings and a CI report.
 
 | Supplied build | Tracker version | Exact C routines | Main-core exact bytes |
 | --- | --- | ---: | ---: |
-| US supplied base | `SCUS_942.40_MAIN` | 205 | 20,240 / 975,656 (2.0745%) |
-| US v1.1 (identical executable) | `SCUS_942.40_REV1_MAIN` | 205 | 20,240 / 975,656 (2.0745%) |
-| Japan | `SLPS_022.16_MAIN` | 170 | 16,988 / 975,968 (1.7406%) |
-| PAL English | `SCES_019.10_MAIN` | 168 | 16,896 / 977,116 (1.7292%) |
-| PAL French | `SCES_019.11_MAIN` | 169 | 16,916 / 975,400 (1.7343%) |
-| PAL German | `SCES_019.12_MAIN` | 169 | 16,916 / 975,372 (1.7343%) |
-| PAL Italian | `SCES_019.13_MAIN` | 168 | 16,896 / 976,424 (1.7304%) |
-| PAL Spanish | `SCES_019.14_MAIN` | 168 | 16,896 / 976,424 (1.7304%) |
+| US supplied base | `SCUS_942.40_MAIN` | 206 | 20,352 / 975,656 (2.0860%) |
+| US v1.1 (identical executable) | `SCUS_942.40_REV1_MAIN` | 206 | 20,352 / 975,656 (2.0860%) |
+| Japan | `SLPS_022.16_MAIN` | 171 | 17,000 / 975,968 (1.7419%) |
+| PAL English | `SCES_019.10_MAIN` | 169 | 16,908 / 977,116 (1.7304%) |
+| PAL French | `SCES_019.11_MAIN` | 170 | 16,928 / 975,400 (1.7355%) |
+| PAL German | `SCES_019.12_MAIN` | 170 | 16,928 / 975,372 (1.7355%) |
+| PAL Italian | `SCES_019.13_MAIN` | 169 | 16,908 / 976,424 (1.7316%) |
+| PAL Spanish | `SCES_019.14_MAIN` | 169 | 16,908 / 976,424 (1.7316%) |
 
 The US v1.1 entry is an explicit whole-executable identity alias of the supplied
 base inputs. Shared version totals are not additional unique reconstruction
@@ -54,28 +54,30 @@ not every regional release or disc bearing the same version label.
   existing functions now occupy files identified by bounded original assertions.
 - All 35 confirmed original relative source paths represented; unassigned paths
   are explicitly labeled, uncompiled placeholders.
-- 205 camera, joystick, animation, frame, interface, texture, text,
+- 206 camera, joystick, animation, frame, interface, texture, text,
   pickup, target, physics, file, archive, list, memory, music, math, display, save and SDK
   routines reconstructed or reused and compared with original MIPS code,
-  including adapters and dispatch. 204 have prototype counterparts; one transform wrapper
+  including adapters and dispatch. 205 have prototype counterparts; one transform wrapper
   is verified only in the supplied retail builds.
-- All 205 compile and link to the exact supplied retail bytes at their
+- All 206 compile and link to the exact supplied retail bytes at their
   original addresses using the pinned PS1 toolchain.
-- The report lists 1,975 provisional main-core code spans: 205 matched
-  and 1,770 unmatched. Fifteen spans begin at explicitly unidentified boundaries
+- The report lists 1,975 provisional main-core code spans: 206 matched
+  and 1,769 unmatched. Fifteen spans begin at explicitly unidentified boundaries
   after reconstructed functions. This is not the final game function count.
 - Report units are build groups, not a count of original source files or tasks.
-  The measured 298 groups include unknown ranges containing many function spans.
+  The measured 300 groups include unknown ranges containing many function spans.
 
 The upstream-first audit has verified 51 existing implementations, adding 3,072
 exact bytes. The [source census](docs/UPSTREAM_SOURCE_CENSUS.md) separately
 records source presence, duplicates, placeholders and remaining work. Its counts
 do not certify additional matching code.
 Existing upstream bodies remain the priority over new-function discovery.
-The current backlog contains 1,280 non-abort source work items; the bounded
-256-byte CPU-leaf audit leaves 25 raw-equal candidates requiring further review,
-117 compiled nonmatches and 19 context blockers. Larger/calling/GTE routines are
-not certified or exhausted by that bounded audit.
+The current backlog contains 1,279 non-abort source work items. The historical
+bounded256-byte CPU-leaf audit records25 raw-equal candidates,117 retained-source
+nonmatches and19 context blockers, not current unfulfilled routine counts.
+The SDK coordinate initializer now has a separately reconstructed exact native
+body; its retained scalar form is still nonmatching. Larger/calling/GTE routines
+are not certified or exhausted by that bounded audit.
 
 Three additional portable numeric candidates have scoped scalar behavior tests.
 They remain nonmatching and host-only; the production SDK routes are preserved.
@@ -88,6 +90,8 @@ and gEndOfMemory. `gInfraredModel` and `gSnifferAnim` are independently confirme
 by both MAP listings and their complete registration word stores; their minimum
 views do not recover original declarations or allocations. The existing `gVabBlock` address name is independently
 confirmed by both complete sound-bank lookups and both prototype MAP listings.
+`GsIDMATRIX` retains its confirmed MAP name through a minimum32B RAM-copy view,
+not an original declaration, allocation or embedded data payload.
 Authored
 binding labels identify bounded views, without claiming complete declarations.
 The text timer and point count now use their confirmed original names in C;

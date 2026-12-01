@@ -2014,3 +2014,56 @@ fresh cache-disabled, ROM-free rebuild verifications pass at source digest
 Final metadata/naming gates pass105 tests plus one expected Windows symlink skip,
 and106 tests on Linux. Staged source-only and remote publication checks remain
 separate gates.
+
+### Round41: SDK coordinate reconstruction and regional sniffer proofs
+
+`GsInitCoordinate2` is a complete112B native C reconstruction at
+retail`0x800E90D4` and prototype`0x800E2D24`. Both prototype MAP orders name
+the entry, the next boundary112B later and`GsIDMATRIX`. The complete normalized
+entry is independently unique in each authenticated main core. First natural
+PSX aggregate C and the actual tracked native/header definition are exact in
+both executables. The existing scalar guest source is nonmatching: its
+PSX132B/CDK108B trials are not promoted to retained-source exact reuse.
+
+An authored minimum32B RAM view binds`GsIDMATRIX` at retail`0x80130110` and
+prototype`0x80130208`. The minimum80B coordinate view describes observed fields,
+not an original type, allocation or object size. Two full-word arguments select
+parent and output. The32B copy to output+4 uses three/three/two-word stages;
+parent goes to output+72, then output+0 becomes zero. Only unsigned parent0/1
+skip the final link: otherwise output+72 is reloaded and output is stored at
+parent+76. These are the only writes, including when their destinations alias.
+Host C retains defined staged snapshots instead of assuming a whole32B snapshot
+or memmove is equivalent. No original matrix payload is included.
+
+The canonical native void interface is authored. The existing guest full-word
+signature and compatibility result are retained and forwarded by dispatch;
+that result is not compared with original scratch V0. Aggregate expansion also
+reuses caller-saved argument registers, which are not declared preserved.
+The prototype guest now reads every table word from its correct per-image base
+through the existing typed RAM helper. No original local/type/parameter names,
+genuine caller or physical SDK source path is claimed.
+
+All46 focused SDK/display-state tests pass on each host. New coverage is4,608
+complete original/model/native/guest/dispatcher comparisons counted once across
+three supplied input instances, for2,720,010 cumulative. Full ordered access
+footprints, complete RAM arenas, partial/self/source/parent aliases, opaque
+words, high valid pointers, parent sentinels, actual preserved registers and
+dispatch guards are checked. The existing34 tests and host reruns earn no
+additional comparison credit. US coverage becomes206 routines /20,352B
+(2.0860%);205 have prototype counterparts. The1,975-span inventory has15
+unidentified boundaries. The retained-source backlog becomes1,279, while
+exact retained reuse remains51 routines /3,072B.
+
+The regional-only`5723b5a` sniffer delta consumes published US`1c2717d`.
+Six complete12B entries are independently authenticated through whole-image,
+core/startup-GP, unique260B neighborhood and complete store bindings. All1,018
+regional target hashes and every prior binding are checked. These six proofs
+add72 per-version verification bytes and zero unique reconstructed bytes.
+JP becomes171/17,000B; PAL-E/I/S169/16,908B; PAL-F/G170/16,928B. New SDK112
+remains uncredited in those six versions; neighboring HMD code is not certified.
+All eight actual reports and all eight fresh cache-disabled, ROM-free rebuild
+verifications pass at source digest
+`e760eb2ae2e5a75ffeaee8d2137b9ce5ebe776fa1c8f06a53997788489a041cf`.
+Final metadata/naming gates pass105 tests plus one expected Windows symlink skip,
+and106 tests on Linux. Staged source-only and remote publication checks remain
+separate gates.

@@ -45,10 +45,21 @@ The incremental registration review consumes US commit`38635ff` and its204
 certified routines. It adds one12B infrared-model setter per distinct region
 using an independently unique complete260B RegModel/RegSniffer/AnimateHMD
 neighborhood, decoded complete stores and actual tracked-source C. Neither
-neighbor receives C credit; no genuine caller or regional MAP is asserted.
+neighbor received C credit in that review; no genuine caller or regional MAP is asserted.
 The existing ordinary-RAM owner and minimum4B global views are retained.
 All old bindings remain unchanged; six regional proofs add72 verification
 bytes and zero unique reconstructed bytes.
+
+The next review consumes published US commit `1c2717d` and only its new
+`EGSDisplayRegisterSnifferAnim` 12-byte setter. The second complete entry in
+each independently unique 260-byte neighborhood has its own decoded startup-GP
+destination and fresh exact linked C. Regional original/effect-model checks
+cover 256 full-word cases per region. These six proofs add 72 verification
+bytes and zero unique reconstructed bytes; existing proofs and exclusions
+remain unchanged. The neighboring AnimateHMD routine remains uncredited.
+The subsequent US `GsInitCoordinate2` reconstruction is outside this pinned
+205-routine regional review. It has no new Japanese/PAL claim until separately
+reviewed from a published source delta.
 
 The overlay file inventory is in `config/regional_overlay_inventory.json`.
 All 18 overlays are identical across the three supplied US input sets. Japan

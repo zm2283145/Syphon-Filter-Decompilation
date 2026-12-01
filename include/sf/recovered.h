@@ -1000,6 +1000,35 @@ extern uint32_t gSnifferAnim;
 #define gSnifferAnim (*(volatile uint32_t *)sf_draft_guest_ptr(SF_SNIFFER_ANIM_ADDR))
 #endif
 
+/* Authored minimum views, not original SDK declarations or allocation extents. */
+typedef struct SfGsMatrixWords32 {
+    uint32_t words[8];
+} SfGsMatrixWords32;
+typedef struct SfGsCoordinate80 {
+    uint32_t flags00;
+    SfGsMatrixWords32 matrix04;
+    uint32_t opaque36[9];
+    uint32_t parent72;
+    uint32_t child76;
+} SfGsCoordinate80;
+SF_API void GsInitCoordinate2(uint32_t parent,uint32_t output_word);
+#ifdef SF_PS1_MATCHING
+extern SfGsMatrixWords32 GsIDMATRIX;
+#define SF_GS_COORDINATE(word) ((SfGsCoordinate80 *)(word))
+#else
+#ifdef SF_PROTOTYPE_19981111
+#define SF_GS_IDENTITY_ADDR 0x80130208u
+#else
+#define SF_GS_IDENTITY_ADDR 0x80130110u
+#endif
+#define GsIDMATRIX (*(volatile SfGsMatrixWords32 *)sf_draft_guest_ptr(SF_GS_IDENTITY_ADDR))
+#define SF_GS_COORDINATE(word) ((volatile SfGsCoordinate80 *)sf_draft_guest_ptr(word))
+_Static_assert(sizeof(SfGsMatrixWords32)==32,"coordinate matrix view");
+_Static_assert(sizeof(SfGsCoordinate80)==80 && offsetof(SfGsCoordinate80,matrix04)==4 &&
+    offsetof(SfGsCoordinate80,parent72)==72 && offsetof(SfGsCoordinate80,child76)==76,
+    "coordinate minimum view");
+#endif
+
 /* Authored halfword views; original global names/full declarations unknown. */
 SF_API uint32_t EGSDeviceGraphicsGetResolution(uint16_t *width_output,uint16_t *height_output);
 #ifdef SF_PS1_MATCHING

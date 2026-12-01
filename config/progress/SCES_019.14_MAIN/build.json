@@ -1,6 +1,6 @@
 {
   "version": "SCES_019.14_MAIN",
-  "source_digest": "55f3132b2797532caf3bc50411f64a0abb0398cec8951806ed64ea9fc77a0d7e",
+  "source_digest": "e760eb2ae2e5a75ffeaee8d2137b9ce5ebe776fa1c8f06a53997788489a041cf",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -2199,6 +2199,21 @@
       "target_size": 12,
       "compiled_size": 12,
       "compiled_sha256": "4dd67253c48e5aa61239776e11076744d84139e78bccb96540e25b7a2defdafb",
+      "exact": true
+    },
+    {
+      "name": "EGSDisplayRegisterSnifferAnim",
+      "source_path": "src/recovered/text_display_state.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800d15b8",
+      "target_size": 12,
+      "compiled_size": 12,
+      "compiled_sha256": "8472bdb12b5e1b8565320f409d4ae52a238d8e10c1ed055d0703d50095391c24",
       "exact": true
     }
   ]

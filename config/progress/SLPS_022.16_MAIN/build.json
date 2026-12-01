@@ -1,6 +1,6 @@
 {
   "version": "SLPS_022.16_MAIN",
-  "source_digest": "55f3132b2797532caf3bc50411f64a0abb0398cec8951806ed64ea9fc77a0d7e",
+  "source_digest": "e760eb2ae2e5a75ffeaee8d2137b9ce5ebe776fa1c8f06a53997788489a041cf",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -2223,6 +2223,21 @@
       "target_size": 12,
       "compiled_size": 12,
       "compiled_sha256": "fa1a2735cf4ad65d513ac9a9e93e69ad63bf2babaa23eaa2f9171efa72dfce04",
+      "exact": true
+    },
+    {
+      "name": "EGSDisplayRegisterSnifferAnim",
+      "source_path": "src/recovered/text_display_state.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800d1348",
+      "target_size": 12,
+      "compiled_size": 12,
+      "compiled_sha256": "0ba88fb1758f618fc1cc378e2ad3d191662849faea7b2c89f42b24ff690076a7",
       "exact": true
     }
   ]

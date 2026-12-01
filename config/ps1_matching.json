@@ -1953,6 +1953,20 @@
       ],
       "target_sha256": "0ae83c54ebec7cd012e1bc5cffdc16911be1fbced13bf34f7d1b1490031f1831",
       "prototype_target_sha256": "5d0b9e773e718154773584ad5f6618603a161ded94ef042d77493fcb336246e7"
+    },
+    {
+      "name": "GsInitCoordinate2",
+      "address": "0x800e90d4",
+      "prototype": "0x800e2d24",
+      "size": 112,
+      "prototype_size": 112,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "23a51dfd71c4ae4c3d9dee0448e8eca8285df1f4a4b4c71c399ac2dacaafc854",
+      "prototype_target_sha256": "9b4904648ff3fadbbab79d29b4109d139863b1dc7655d0a1f6171b5880fd8a62"
     }
   ],
   "external_functions": [
@@ -2842,6 +2856,13 @@
       "prototype": "0x8010fe78",
       "size": 4,
       "status": "Original name confirmed in both prototype MAP orders and complete actual startup-GP-relative stores. Authored minimum4B ordinary-RAM word view; original declaration/type/allocation/source path unknown."
+    },
+    {
+      "name": "GsIDMATRIX",
+      "address": "0x80130110",
+      "prototype": "0x80130208",
+      "size": 32,
+      "status": "Original name confirmed in both prototype MAP orders and complete actual table-base references. Authored minimum32B ordinary-RAM word view, not original declaration/type/allocation/source-path recovery."
     }
   ]
 }

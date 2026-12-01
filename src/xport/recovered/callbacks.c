@@ -577,6 +577,9 @@ case 0x8004C758u:
     case 0x800D0D9Cu:
         if(argc<1u || args==NULL || result==NULL)return -1;
         sf_EGSDisplayRegisterSnifferAnim(args[0]);*result=0;return 1;
+    case 0x800E90D4u:
+        if(argc<2u || args==NULL || result==NULL)return -2;
+        *result=sf_GsInitCoordinate2(args[0],args[1]);return 1;
     case 0x800D7A4Cu:
     {
         uint32 a,b;

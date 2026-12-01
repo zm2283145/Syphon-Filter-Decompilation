@@ -204,20 +204,26 @@ sint32 sf_rsin(sint32 angle)
 
 uint32 sf_GsInitCoordinate2(uint32 parent, uint32 output)
 {
-    uint32 first = r_u32(SF_ADDR_GsIDMATRIX);
-    uint32 second = r_u32(0x80130114u);
-    uint32 third = r_u32(0x80130118u);
+    FUNCTION_MARKER(0x800E90D4u, "SCUS_942.40");
+#ifdef SF_PROTOTYPE_19981111
+    uint32 matrix_address = 0x80130208u;
+#else
+    uint32 matrix_address = 0x80130110u;
+#endif
+    uint32 first = *SF_DRAFT_PTR(uint32, matrix_address);
+    uint32 second = *SF_DRAFT_PTR(uint32, matrix_address + 4u);
+    uint32 third = *SF_DRAFT_PTR(uint32, matrix_address + 8u);
     *SF_DRAFT_PTR(uint32, output + 4u) = first;
     *SF_DRAFT_PTR(uint32, output + 8u) = second;
     *SF_DRAFT_PTR(uint32, output + 12u) = third;
-    first = r_u32(0x8013011Cu);
-    second = r_u32(0x80130120u);
-    third = r_u32(0x80130124u);
+    first = *SF_DRAFT_PTR(uint32, matrix_address + 12u);
+    second = *SF_DRAFT_PTR(uint32, matrix_address + 16u);
+    third = *SF_DRAFT_PTR(uint32, matrix_address + 20u);
     *SF_DRAFT_PTR(uint32, output + 16u) = first;
     *SF_DRAFT_PTR(uint32, output + 20u) = second;
     *SF_DRAFT_PTR(uint32, output + 24u) = third;
-    first = r_u32(0x80130128u);
-    second = r_u32(0x8013012Cu);
+    first = *SF_DRAFT_PTR(uint32, matrix_address + 24u);
+    second = *SF_DRAFT_PTR(uint32, matrix_address + 28u);
     *SF_DRAFT_PTR(uint32, output + 28u) = first;
     *SF_DRAFT_PTR(uint32, output + 32u) = second;
     *SF_DRAFT_PTR(uint32, output + 72u) = parent;
