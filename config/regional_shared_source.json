@@ -8,8 +8,8 @@
     {
       "version": "SLPS_022.16_MAIN",
       "whole_executable_identity_alias": false,
-      "source_routine_count": 207,
-      "bound_shared_C_routines": 173,
+      "source_routine_count": 209,
+      "bound_shared_C_routines": 175,
       "remaining_shared_routines": 34,
       "functions": [
         {
@@ -3659,13 +3659,265 @@
           },
           "original_name_and_ownership": "US-certified clock name transfers by complete entry and independently reviewed caller/dependency context. Authored RAM/address labels do not imply regional MAP names, original declarations/types/allocation, units, SDK origin or physical source placement. Caller/callback variants are not behavioral equivalence or C proofs.",
           "unique_reconstructed_bytes_added": 0
+        },
+        {
+          "name": "EGSDisplayPointSourceOn",
+          "baseline_address": "0x800cd630",
+          "candidate_address": "0x800cdbdc",
+          "status": "bound_shared_C_independent_build_required",
+          "review_status": "full_input_and_complete_linked_C_exact",
+          "selection": "complete_entry_in_independently_unique_168B_On_Off_pair_with_complete232B_caller",
+          "unresolved_dependencies": [],
+          "published_us_commit": "dfe9c8aec2e00c10f82417165e4afc7dc421968f",
+          "size": 92,
+          "target_sha256": "13ccbaf5bd48cb8cb53658913e8071f623b67e0d115d072aa2e7c1667d74d3f5",
+          "entry_identity": {
+            "standalone_candidate_addresses": [
+              "0x800cdbdc"
+            ],
+            "standalone_unique": true,
+            "end_exclusive": "0x800cdc38",
+            "decoded_extent": {
+              "size": 92,
+              "reachable_instructions": 23,
+              "return_offsets": [
+                84
+              ],
+              "call_offsets": [
+                56
+              ]
+            },
+            "reference_pairs": [
+              "52|absolute|0x80116478|0x80116bc0",
+              "56|jump|0x800de5e0|0x800dec80"
+            ],
+            "inventory_start_and_end_evidence": {
+              "start": [
+                "direct_JAL_destination_candidate"
+              ],
+              "end": [
+                "direct_JAL_destination_candidate"
+              ]
+            }
+          },
+          "behavior_model": {
+            "cases": 512,
+            "low_address_cases": 256,
+            "high_address_cases": 256,
+            "called_cases": 114,
+            "rejected_cases": 398,
+            "add_failed_but_caller_success_cases": 26
+          },
+          "compiled_C": {
+            "compiler": "gcc-2.7.2-psx",
+            "assembler_flags": [
+              "-G8",
+              "--dont-force-G0"
+            ],
+            "compiler_extra_flags": [],
+            "compiled_size": 92,
+            "compiled_sha256": "13ccbaf5bd48cb8cb53658913e8071f623b67e0d115d072aa2e7c1667d74d3f5",
+            "source_path": "src/recovered/point_source_control.c",
+            "source_digest": "7dfbdc466b5937d183214084210ef83e909ee39f8b64940c0c0c12ed318242fe"
+          },
+          "unique_reconstructed_bytes_added": 0,
+          "shared_pair_context": {
+            "executable_sha256": "779c18903711f46795734a33f658ff517ae48eac6197d29ced4c9e703bb155d2",
+            "text_sha256": "d9c8bde25fc3d05a385d94026cbeadca59aacb547fb69fe9da1762d5f30f1b78",
+            "startup_gp": "0x80116470",
+            "startup_sha256": "ecf9e604ad522e1b5b4d457109e713134dfac078367d145a9cb6104641e302e5",
+            "pair_identity": {
+              "source_address": "0x800cd630",
+              "address": "0x800cdbdc",
+              "size": 168,
+              "candidate_count": 1,
+              "source_sha256": "55d58d677a601a7cda70c8cde5bab34530ae3c953287eb7f2ab44718ac7c239c",
+              "target_sha256": "0167749e7277186489efc3791124fbb800aa7810365230b02596cadee122769f",
+              "reference_pairs": [
+                "52|absolute|0x80116478|0x80116bc0",
+                "56|jump|0x800de5e0|0x800dec80",
+                "128|absolute|0x80116478|0x80116bc0",
+                "132|jump|0x800de6e0|0x800ded80"
+              ]
+            },
+            "caller_identity": {
+              "source_address": "0x80024190",
+              "candidate_address": "0x8002471c",
+              "size": 232,
+              "candidate_count": 1,
+              "source_sha256": "76db3dd8230b741bef120e8e0cb38f7dc72ab911cd6e4063558512501e90cad8",
+              "target_sha256": "1c0928e4d5b4543fc97edda6c13e34b6a7ea13a6b69a8d84edff8efaa57424de",
+              "existing_entry_evidence": {
+                "address": "0x8002471C",
+                "name": "sub_8002471C",
+                "evidence": [
+                  "direct_JAL_destination_candidate"
+                ]
+              },
+              "regional_extent": {
+                "size": 232,
+                "reachable_instructions": 58,
+                "return_offsets": [
+                  224
+                ],
+                "call_offsets": [
+                  32,
+                  48,
+                  72,
+                  96,
+                  112,
+                  172,
+                  180,
+                  204
+                ]
+              },
+              "reference_pairs": [
+                "28|absolute|0x8012f9b8|0x801300b0",
+                "32|jump|0x800cd734|0x800cdce0",
+                "44|absolute|0x80135d88|0x80136460",
+                "48|jump|0x800cd630|0x800cdbdc",
+                "60|absolute|0x80116b9c|0x801172dc",
+                "72|jump|0x800ccc08|0x800cd1a0",
+                "80|jump|0x80024244|0x800247d0",
+                "92|absolute|0x8012f9b8|0x801300b0",
+                "96|jump|0x800cd790|0x800cdd3c",
+                "108|absolute|0x80135d88|0x80136460",
+                "112|jump|0x800cd68c|0x800cdc38",
+                "124|absolute|0x80116b9c|0x801172dc",
+                "160|absolute|0x80116b9c|0x801172dc",
+                "172|jump|0x800ccbe8|0x800cd180",
+                "180|jump|0x8008c720|0x8008cc64",
+                "188|gp|0x8011694c|0x8011708c"
+              ],
+              "callsites": [
+                {
+                  "source_site": "0x800241c0",
+                  "regional_site": "0x8002474c",
+                  "target_name": "EGSDisplayPointSourceOn"
+                },
+                {
+                  "source_site": "0x80024200",
+                  "regional_site": "0x8002478c",
+                  "target_name": "EGSDisplayPointSourceOff"
+                }
+              ]
+            },
+            "global_binding": {
+              "name": "gPointSourceList",
+              "source_address": "0x80116478",
+              "address": "0x80116bc0",
+              "size": 4
+            },
+            "dependencies": {
+              "EGSListAdd": {
+                "name": "EGSListAdd",
+                "address": "0x800dec80",
+                "size": 100,
+                "target_sha256": "01aa2057e7b56a2665c59f5cbfaf5467542bb5adb3a27df5e1922e3cee7a59d6",
+                "source_address": "0x800DE5E0",
+                "source_sha256": "0011284ef7ce195fc5843ce31e4d0986bd4a52500f98bffa48f1a94d5b0b9353",
+                "candidate_count": 1,
+                "reference_pairs": [
+                  "0|gp|0x801165f8|0x80116d50",
+                  "24|gp|0x801165f8|0x80116d50",
+                  "72|gp|0x801165fc|0x80116d54",
+                  "84|gp|0x801165fc|0x80116d54"
+                ]
+              },
+              "EGSListRemove": {
+                "name": "EGSListRemove",
+                "address": "0x800ded80",
+                "size": 164,
+                "target_sha256": "35d0d73eb61ba2b65e99ede752ffa6ac227fb44a8e603f97150e1d6260f7b94c",
+                "source_address": "0x800de6e0",
+                "source_sha256": "248d02dd61b52b182202f9a1ebc6a9c690ce567208c72801951407e01e515466",
+                "candidate_count": 1,
+                "reference_pairs": [
+                  "92|jump|0x800de748|0x800dede8",
+                  "124|gp|0x801165f8|0x80116d50",
+                  "128|gp|0x801165fc|0x80116d54",
+                  "132|gp|0x801165f8|0x80116d50",
+                  "152|gp|0x801165fc|0x80116d54"
+                ]
+              }
+            },
+            "list_state_binding": {
+              "address": "0x80116d50",
+              "size": 8
+            }
+          }
+        },
+        {
+          "name": "EGSDisplayPointSourceOff",
+          "baseline_address": "0x800cd68c",
+          "candidate_address": "0x800cdc38",
+          "status": "bound_shared_C_independent_build_required",
+          "review_status": "full_input_and_complete_linked_C_exact",
+          "selection": "complete_entry_in_independently_unique_168B_On_Off_pair_with_complete232B_caller",
+          "unresolved_dependencies": [],
+          "published_us_commit": "dfe9c8aec2e00c10f82417165e4afc7dc421968f",
+          "size": 76,
+          "target_sha256": "90c3766b6ba4ad7108b820a4dd4e53180d1205b8a8992f56e65ed3cd459351b5",
+          "entry_identity": {
+            "standalone_candidate_addresses": [
+              "0x800cdc38",
+              "0x800cdd3c"
+            ],
+            "standalone_unique": false,
+            "end_exclusive": "0x800cdc84",
+            "decoded_extent": {
+              "size": 76,
+              "reachable_instructions": 19,
+              "return_offsets": [
+                68
+              ],
+              "call_offsets": [
+                40
+              ]
+            },
+            "reference_pairs": [
+              "36|absolute|0x80116478|0x80116bc0",
+              "40|jump|0x800de6e0|0x800ded80"
+            ],
+            "inventory_start_and_end_evidence": {
+              "start": [
+                "direct_JAL_destination_candidate"
+              ],
+              "end": [
+                "shared_C_function_candidate",
+                "independent_compiled_fingerprint_required"
+              ]
+            }
+          },
+          "behavior_model": {
+            "cases": 512,
+            "low_address_cases": 256,
+            "high_address_cases": 256,
+            "called_cases": 306,
+            "rejected_cases": 206,
+            "add_failed_but_caller_success_cases": 0
+          },
+          "compiled_C": {
+            "compiler": "gcc-2.7.2-psx",
+            "assembler_flags": [
+              "-G8",
+              "--dont-force-G0"
+            ],
+            "compiler_extra_flags": [],
+            "compiled_size": 76,
+            "compiled_sha256": "90c3766b6ba4ad7108b820a4dd4e53180d1205b8a8992f56e65ed3cd459351b5",
+            "source_path": "src/recovered/point_source_control.c",
+            "source_digest": "7dfbdc466b5937d183214084210ef83e909ee39f8b64940c0c0c12ed318242fe"
+          },
+          "unique_reconstructed_bytes_added": 0,
+          "shared_pair_context_function": "EGSDisplayPointSourceOn"
         }
       ],
       "review": {
         "executable_sha256": "779c18903711f46795734a33f658ff517ae48eac6197d29ced4c9e703bb155d2",
         "prior_claims_freshly_verified": 143,
-        "new_complete_linked_C_exact": 30,
-        "new_regional_verified_bytes": 1916,
+        "new_complete_linked_C_exact": 32,
+        "new_regional_verified_bytes": 2084,
         "excluded_routines": 34,
         "unique_reconstructed_bytes_added": 0
       },
@@ -5052,8 +5304,8 @@
     {
       "version": "SCES_019.10_MAIN",
       "whole_executable_identity_alias": false,
-      "source_routine_count": 207,
-      "bound_shared_C_routines": 171,
+      "source_routine_count": 209,
+      "bound_shared_C_routines": 173,
       "remaining_shared_routines": 36,
       "functions": [
         {
@@ -8567,13 +8819,265 @@
           },
           "original_name_and_ownership": "US-certified clock name transfers by complete entry and independently reviewed caller/dependency context. Authored RAM/address labels do not imply regional MAP names, original declarations/types/allocation, units, SDK origin or physical source placement. Caller/callback variants are not behavioral equivalence or C proofs.",
           "unique_reconstructed_bytes_added": 0
+        },
+        {
+          "name": "EGSDisplayPointSourceOn",
+          "baseline_address": "0x800cd630",
+          "candidate_address": "0x800cdc6c",
+          "status": "bound_shared_C_independent_build_required",
+          "review_status": "full_input_and_complete_linked_C_exact",
+          "selection": "complete_entry_in_independently_unique_168B_On_Off_pair_with_complete232B_caller",
+          "unresolved_dependencies": [],
+          "published_us_commit": "dfe9c8aec2e00c10f82417165e4afc7dc421968f",
+          "size": 92,
+          "target_sha256": "9f4d0f96513c6479e61a239fbbdebe786b8105053cde28af75d28b88c23ca0e1",
+          "entry_identity": {
+            "standalone_candidate_addresses": [
+              "0x800cdc6c"
+            ],
+            "standalone_unique": true,
+            "end_exclusive": "0x800cdcc8",
+            "decoded_extent": {
+              "size": 92,
+              "reachable_instructions": 23,
+              "return_offsets": [
+                84
+              ],
+              "call_offsets": [
+                56
+              ]
+            },
+            "reference_pairs": [
+              "52|absolute|0x80116478|0x80117048",
+              "56|jump|0x800de5e0|0x800df0b8"
+            ],
+            "inventory_start_and_end_evidence": {
+              "start": [
+                "direct_JAL_destination_candidate"
+              ],
+              "end": [
+                "direct_JAL_destination_candidate"
+              ]
+            }
+          },
+          "behavior_model": {
+            "cases": 512,
+            "low_address_cases": 256,
+            "high_address_cases": 256,
+            "called_cases": 114,
+            "rejected_cases": 398,
+            "add_failed_but_caller_success_cases": 26
+          },
+          "compiled_C": {
+            "compiler": "gcc-2.7.2-psx",
+            "assembler_flags": [
+              "-G8",
+              "--dont-force-G0"
+            ],
+            "compiler_extra_flags": [],
+            "compiled_size": 92,
+            "compiled_sha256": "9f4d0f96513c6479e61a239fbbdebe786b8105053cde28af75d28b88c23ca0e1",
+            "source_path": "src/recovered/point_source_control.c",
+            "source_digest": "7dfbdc466b5937d183214084210ef83e909ee39f8b64940c0c0c12ed318242fe"
+          },
+          "unique_reconstructed_bytes_added": 0,
+          "shared_pair_context": {
+            "executable_sha256": "fea24ce00b8984317bc498fb1ec805d46f3216e2cee0774744a4c2e00bd3bd6b",
+            "text_sha256": "488d59e911304133afe1c9488d72d539cb48fb923bb36bd1ebba9b74533305fe",
+            "startup_gp": "0x801168fc",
+            "startup_sha256": "3978bad20862b5f204a5c2b08f5887fc7d075853b142ed72ab915747487fb867",
+            "pair_identity": {
+              "source_address": "0x800cd630",
+              "address": "0x800cdc6c",
+              "size": 168,
+              "candidate_count": 1,
+              "source_sha256": "55d58d677a601a7cda70c8cde5bab34530ae3c953287eb7f2ab44718ac7c239c",
+              "target_sha256": "d6d3af921d6300b81c47bdb559810c4c2b65c716d8740a2fba7f8986b308bc33",
+              "reference_pairs": [
+                "52|absolute|0x80116478|0x80117048",
+                "56|jump|0x800de5e0|0x800df0b8",
+                "128|absolute|0x80116478|0x80117048",
+                "132|jump|0x800de6e0|0x800df1b8"
+              ]
+            },
+            "caller_identity": {
+              "source_address": "0x80024190",
+              "candidate_address": "0x80024718",
+              "size": 232,
+              "candidate_count": 1,
+              "source_sha256": "76db3dd8230b741bef120e8e0cb38f7dc72ab911cd6e4063558512501e90cad8",
+              "target_sha256": "322b23a1a63f7277992ca50fedd8de81397bed5fd46a931b2c445f28a85f0c89",
+              "existing_entry_evidence": {
+                "address": "0x80024718",
+                "name": "sub_80024718",
+                "evidence": [
+                  "direct_JAL_destination_candidate"
+                ]
+              },
+              "regional_extent": {
+                "size": 232,
+                "reachable_instructions": 58,
+                "return_offsets": [
+                  224
+                ],
+                "call_offsets": [
+                  32,
+                  48,
+                  72,
+                  96,
+                  112,
+                  172,
+                  180,
+                  204
+                ]
+              },
+              "reference_pairs": [
+                "28|absolute|0x8012f9b8|0x80130560",
+                "32|jump|0x800cd734|0x800cdd70",
+                "44|absolute|0x80135d88|0x80136910",
+                "48|jump|0x800cd630|0x800cdc6c",
+                "60|absolute|0x80116b9c|0x80117784",
+                "72|jump|0x800ccc08|0x800cd230",
+                "80|jump|0x80024244|0x800247cc",
+                "92|absolute|0x8012f9b8|0x80130560",
+                "96|jump|0x800cd790|0x800cddcc",
+                "108|absolute|0x80135d88|0x80136910",
+                "112|jump|0x800cd68c|0x800cdcc8",
+                "124|absolute|0x80116b9c|0x80117784",
+                "160|absolute|0x80116b9c|0x80117784",
+                "172|jump|0x800ccbe8|0x800cd210",
+                "180|jump|0x8008c720|0x8008cc70",
+                "188|gp|0x8011694c|0x80117534"
+              ],
+              "callsites": [
+                {
+                  "source_site": "0x800241c0",
+                  "regional_site": "0x80024748",
+                  "target_name": "EGSDisplayPointSourceOn"
+                },
+                {
+                  "source_site": "0x80024200",
+                  "regional_site": "0x80024788",
+                  "target_name": "EGSDisplayPointSourceOff"
+                }
+              ]
+            },
+            "global_binding": {
+              "name": "gPointSourceList",
+              "source_address": "0x80116478",
+              "address": "0x80117048",
+              "size": 4
+            },
+            "dependencies": {
+              "EGSListAdd": {
+                "name": "EGSListAdd",
+                "address": "0x800df0b8",
+                "size": 100,
+                "target_sha256": "4d666311d64129c3ee30a6b9ba241e0339c3fd69c33b667c6b22f1df66c69409",
+                "source_address": "0x800DE5E0",
+                "source_sha256": "0011284ef7ce195fc5843ce31e4d0986bd4a52500f98bffa48f1a94d5b0b9353",
+                "candidate_count": 1,
+                "reference_pairs": [
+                  "0|gp|0x801165f8|0x801171f8",
+                  "24|gp|0x801165f8|0x801171f8",
+                  "72|gp|0x801165fc|0x801171fc",
+                  "84|gp|0x801165fc|0x801171fc"
+                ]
+              },
+              "EGSListRemove": {
+                "name": "EGSListRemove",
+                "address": "0x800df1b8",
+                "size": 164,
+                "target_sha256": "5ee9c37badb8592585b3dd43d7d6f1894c55da2bcffd3bcc34394ee471a6928e",
+                "source_address": "0x800de6e0",
+                "source_sha256": "248d02dd61b52b182202f9a1ebc6a9c690ce567208c72801951407e01e515466",
+                "candidate_count": 1,
+                "reference_pairs": [
+                  "92|jump|0x800de748|0x800df220",
+                  "124|gp|0x801165f8|0x801171f8",
+                  "128|gp|0x801165fc|0x801171fc",
+                  "132|gp|0x801165f8|0x801171f8",
+                  "152|gp|0x801165fc|0x801171fc"
+                ]
+              }
+            },
+            "list_state_binding": {
+              "address": "0x801171f8",
+              "size": 8
+            }
+          }
+        },
+        {
+          "name": "EGSDisplayPointSourceOff",
+          "baseline_address": "0x800cd68c",
+          "candidate_address": "0x800cdcc8",
+          "status": "bound_shared_C_independent_build_required",
+          "review_status": "full_input_and_complete_linked_C_exact",
+          "selection": "complete_entry_in_independently_unique_168B_On_Off_pair_with_complete232B_caller",
+          "unresolved_dependencies": [],
+          "published_us_commit": "dfe9c8aec2e00c10f82417165e4afc7dc421968f",
+          "size": 76,
+          "target_sha256": "6f763526e62868114bf637d9d3198704347a2db038400eda1a2b9bfe01ed03d1",
+          "entry_identity": {
+            "standalone_candidate_addresses": [
+              "0x800cdcc8",
+              "0x800cddcc"
+            ],
+            "standalone_unique": false,
+            "end_exclusive": "0x800cdd14",
+            "decoded_extent": {
+              "size": 76,
+              "reachable_instructions": 19,
+              "return_offsets": [
+                68
+              ],
+              "call_offsets": [
+                40
+              ]
+            },
+            "reference_pairs": [
+              "36|absolute|0x80116478|0x80117048",
+              "40|jump|0x800de6e0|0x800df1b8"
+            ],
+            "inventory_start_and_end_evidence": {
+              "start": [
+                "direct_JAL_destination_candidate"
+              ],
+              "end": [
+                "shared_C_function_candidate",
+                "independent_compiled_fingerprint_required"
+              ]
+            }
+          },
+          "behavior_model": {
+            "cases": 512,
+            "low_address_cases": 256,
+            "high_address_cases": 256,
+            "called_cases": 306,
+            "rejected_cases": 206,
+            "add_failed_but_caller_success_cases": 0
+          },
+          "compiled_C": {
+            "compiler": "gcc-2.7.2-psx",
+            "assembler_flags": [
+              "-G8",
+              "--dont-force-G0"
+            ],
+            "compiler_extra_flags": [],
+            "compiled_size": 76,
+            "compiled_sha256": "6f763526e62868114bf637d9d3198704347a2db038400eda1a2b9bfe01ed03d1",
+            "source_path": "src/recovered/point_source_control.c",
+            "source_digest": "7dfbdc466b5937d183214084210ef83e909ee39f8b64940c0c0c12ed318242fe"
+          },
+          "unique_reconstructed_bytes_added": 0,
+          "shared_pair_context_function": "EGSDisplayPointSourceOn"
         }
       ],
       "review": {
         "executable_sha256": "fea24ce00b8984317bc498fb1ec805d46f3216e2cee0774744a4c2e00bd3bd6b",
         "prior_claims_freshly_verified": 143,
-        "new_complete_linked_C_exact": 28,
-        "new_regional_verified_bytes": 1824,
+        "new_complete_linked_C_exact": 30,
+        "new_regional_verified_bytes": 1992,
         "excluded_routines": 36,
         "unique_reconstructed_bytes_added": 0
       },
@@ -8623,8 +9127,8 @@
     {
       "version": "SCES_019.11_MAIN",
       "whole_executable_identity_alias": false,
-      "source_routine_count": 207,
-      "bound_shared_C_routines": 172,
+      "source_routine_count": 209,
+      "bound_shared_C_routines": 174,
       "remaining_shared_routines": 35,
       "functions": [
         {
@@ -12244,13 +12748,265 @@
           },
           "original_name_and_ownership": "US-certified clock name transfers by complete entry and independently reviewed caller/dependency context. Authored RAM/address labels do not imply regional MAP names, original declarations/types/allocation, units, SDK origin or physical source placement. Caller/callback variants are not behavioral equivalence or C proofs.",
           "unique_reconstructed_bytes_added": 0
+        },
+        {
+          "name": "EGSDisplayPointSourceOn",
+          "baseline_address": "0x800cd630",
+          "candidate_address": "0x800cdc14",
+          "status": "bound_shared_C_independent_build_required",
+          "review_status": "full_input_and_complete_linked_C_exact",
+          "selection": "complete_entry_in_independently_unique_168B_On_Off_pair_with_complete232B_caller",
+          "unresolved_dependencies": [],
+          "published_us_commit": "dfe9c8aec2e00c10f82417165e4afc7dc421968f",
+          "size": 92,
+          "target_sha256": "9444fc1186217f2eb2fcc453ca4f44f014abb5061ab9812aae67a4762ed5688b",
+          "entry_identity": {
+            "standalone_candidate_addresses": [
+              "0x800cdc14"
+            ],
+            "standalone_unique": true,
+            "end_exclusive": "0x800cdc70",
+            "decoded_extent": {
+              "size": 92,
+              "reachable_instructions": 23,
+              "return_offsets": [
+                84
+              ],
+              "call_offsets": [
+                56
+              ]
+            },
+            "reference_pairs": [
+              "52|absolute|0x80116478|0x80116bf4",
+              "56|jump|0x800de5e0|0x800decf0"
+            ],
+            "inventory_start_and_end_evidence": {
+              "start": [
+                "direct_JAL_destination_candidate"
+              ],
+              "end": [
+                "direct_JAL_destination_candidate"
+              ]
+            }
+          },
+          "behavior_model": {
+            "cases": 512,
+            "low_address_cases": 256,
+            "high_address_cases": 256,
+            "called_cases": 114,
+            "rejected_cases": 398,
+            "add_failed_but_caller_success_cases": 26
+          },
+          "compiled_C": {
+            "compiler": "gcc-2.7.2-psx",
+            "assembler_flags": [
+              "-G8",
+              "--dont-force-G0"
+            ],
+            "compiler_extra_flags": [],
+            "compiled_size": 92,
+            "compiled_sha256": "9444fc1186217f2eb2fcc453ca4f44f014abb5061ab9812aae67a4762ed5688b",
+            "source_path": "src/recovered/point_source_control.c",
+            "source_digest": "7dfbdc466b5937d183214084210ef83e909ee39f8b64940c0c0c12ed318242fe"
+          },
+          "unique_reconstructed_bytes_added": 0,
+          "shared_pair_context": {
+            "executable_sha256": "059c6cbfabe686555b4bb45c61c3116b42eadbf1ac9c94b10ae4416891c38a95",
+            "text_sha256": "c9127533e6602f28799691d8d86f9fe8f078d49d27081602e0d97f21a26a577c",
+            "startup_gp": "0x801164e0",
+            "startup_sha256": "3a0762ddd736960d1ed484a867a7edbccfe260eef9e051e7b36c7d485223306f",
+            "pair_identity": {
+              "source_address": "0x800cd630",
+              "address": "0x800cdc14",
+              "size": 168,
+              "candidate_count": 1,
+              "source_sha256": "55d58d677a601a7cda70c8cde5bab34530ae3c953287eb7f2ab44718ac7c239c",
+              "target_sha256": "d1682009eaacedbfd13cfaf66e8f7fd38d5b2e0181588cd7453d1f50cbd6d7e3",
+              "reference_pairs": [
+                "52|absolute|0x80116478|0x80116bf4",
+                "56|jump|0x800de5e0|0x800decf0",
+                "128|absolute|0x80116478|0x80116bf4",
+                "132|jump|0x800de6e0|0x800dedf0"
+              ]
+            },
+            "caller_identity": {
+              "source_address": "0x80024190",
+              "candidate_address": "0x800249bc",
+              "size": 232,
+              "candidate_count": 1,
+              "source_sha256": "76db3dd8230b741bef120e8e0cb38f7dc72ab911cd6e4063558512501e90cad8",
+              "target_sha256": "469a7c2a055211496605ece3f62b39fd04c93bcd9329dce8ce7b2ac6ea589b38",
+              "existing_entry_evidence": {
+                "address": "0x800249BC",
+                "name": "sub_800249BC",
+                "evidence": [
+                  "direct_JAL_destination_candidate"
+                ]
+              },
+              "regional_extent": {
+                "size": 232,
+                "reachable_instructions": 58,
+                "return_offsets": [
+                  224
+                ],
+                "call_offsets": [
+                  32,
+                  48,
+                  72,
+                  96,
+                  112,
+                  172,
+                  180,
+                  204
+                ]
+              },
+              "reference_pairs": [
+                "28|absolute|0x8012f9b8|0x801300b8",
+                "32|jump|0x800cd734|0x800cdd18",
+                "44|absolute|0x80135d88|0x80136468",
+                "48|jump|0x800cd630|0x800cdc14",
+                "60|absolute|0x80116b9c|0x80117314",
+                "72|jump|0x800ccc08|0x800cd1d8",
+                "80|jump|0x80024244|0x80024a70",
+                "92|absolute|0x8012f9b8|0x801300b8",
+                "96|jump|0x800cd790|0x800cdd74",
+                "108|absolute|0x80135d88|0x80136468",
+                "112|jump|0x800cd68c|0x800cdc70",
+                "124|absolute|0x80116b9c|0x80117314",
+                "160|absolute|0x80116b9c|0x80117314",
+                "172|jump|0x800ccbe8|0x800cd1b8",
+                "180|jump|0x8008c720|0x8008ccf4",
+                "188|gp|0x8011694c|0x801170c4"
+              ],
+              "callsites": [
+                {
+                  "source_site": "0x800241c0",
+                  "regional_site": "0x800249ec",
+                  "target_name": "EGSDisplayPointSourceOn"
+                },
+                {
+                  "source_site": "0x80024200",
+                  "regional_site": "0x80024a2c",
+                  "target_name": "EGSDisplayPointSourceOff"
+                }
+              ]
+            },
+            "global_binding": {
+              "name": "gPointSourceList",
+              "source_address": "0x80116478",
+              "address": "0x80116bf4",
+              "size": 4
+            },
+            "dependencies": {
+              "EGSListAdd": {
+                "name": "EGSListAdd",
+                "address": "0x800decf0",
+                "size": 100,
+                "target_sha256": "bd0e16d2cff1033e39a1da18bf904e29b7101603ef13efbc4e6410bdff389e9a",
+                "source_address": "0x800DE5E0",
+                "source_sha256": "0011284ef7ce195fc5843ce31e4d0986bd4a52500f98bffa48f1a94d5b0b9353",
+                "candidate_count": 1,
+                "reference_pairs": [
+                  "0|gp|0x801165f8|0x80116d84",
+                  "24|gp|0x801165f8|0x80116d84",
+                  "72|gp|0x801165fc|0x80116d88",
+                  "84|gp|0x801165fc|0x80116d88"
+                ]
+              },
+              "EGSListRemove": {
+                "name": "EGSListRemove",
+                "address": "0x800dedf0",
+                "size": 164,
+                "target_sha256": "49d3a05f5c07726d7e0c8ebf3776850e441226b49d1ad9e360091ed9b51f84a4",
+                "source_address": "0x800de6e0",
+                "source_sha256": "248d02dd61b52b182202f9a1ebc6a9c690ce567208c72801951407e01e515466",
+                "candidate_count": 1,
+                "reference_pairs": [
+                  "92|jump|0x800de748|0x800dee58",
+                  "124|gp|0x801165f8|0x80116d84",
+                  "128|gp|0x801165fc|0x80116d88",
+                  "132|gp|0x801165f8|0x80116d84",
+                  "152|gp|0x801165fc|0x80116d88"
+                ]
+              }
+            },
+            "list_state_binding": {
+              "address": "0x80116d84",
+              "size": 8
+            }
+          }
+        },
+        {
+          "name": "EGSDisplayPointSourceOff",
+          "baseline_address": "0x800cd68c",
+          "candidate_address": "0x800cdc70",
+          "status": "bound_shared_C_independent_build_required",
+          "review_status": "full_input_and_complete_linked_C_exact",
+          "selection": "complete_entry_in_independently_unique_168B_On_Off_pair_with_complete232B_caller",
+          "unresolved_dependencies": [],
+          "published_us_commit": "dfe9c8aec2e00c10f82417165e4afc7dc421968f",
+          "size": 76,
+          "target_sha256": "a41af944e5157727a05f8c762fe3e5d2b7edd447edf020001df08adf2443924f",
+          "entry_identity": {
+            "standalone_candidate_addresses": [
+              "0x800cdc70",
+              "0x800cdd74"
+            ],
+            "standalone_unique": false,
+            "end_exclusive": "0x800cdcbc",
+            "decoded_extent": {
+              "size": 76,
+              "reachable_instructions": 19,
+              "return_offsets": [
+                68
+              ],
+              "call_offsets": [
+                40
+              ]
+            },
+            "reference_pairs": [
+              "36|absolute|0x80116478|0x80116bf4",
+              "40|jump|0x800de6e0|0x800dedf0"
+            ],
+            "inventory_start_and_end_evidence": {
+              "start": [
+                "direct_JAL_destination_candidate"
+              ],
+              "end": [
+                "shared_C_function_candidate",
+                "independent_compiled_fingerprint_required"
+              ]
+            }
+          },
+          "behavior_model": {
+            "cases": 512,
+            "low_address_cases": 256,
+            "high_address_cases": 256,
+            "called_cases": 306,
+            "rejected_cases": 206,
+            "add_failed_but_caller_success_cases": 0
+          },
+          "compiled_C": {
+            "compiler": "gcc-2.7.2-psx",
+            "assembler_flags": [
+              "-G8",
+              "--dont-force-G0"
+            ],
+            "compiler_extra_flags": [],
+            "compiled_size": 76,
+            "compiled_sha256": "a41af944e5157727a05f8c762fe3e5d2b7edd447edf020001df08adf2443924f",
+            "source_path": "src/recovered/point_source_control.c",
+            "source_digest": "7dfbdc466b5937d183214084210ef83e909ee39f8b64940c0c0c12ed318242fe"
+          },
+          "unique_reconstructed_bytes_added": 0,
+          "shared_pair_context_function": "EGSDisplayPointSourceOn"
         }
       ],
       "review": {
         "executable_sha256": "059c6cbfabe686555b4bb45c61c3116b42eadbf1ac9c94b10ae4416891c38a95",
         "prior_claims_freshly_verified": 143,
-        "new_complete_linked_C_exact": 29,
-        "new_regional_verified_bytes": 1844,
+        "new_complete_linked_C_exact": 31,
+        "new_regional_verified_bytes": 2012,
         "excluded_routines": 35,
         "unique_reconstructed_bytes_added": 0
       },
@@ -12300,8 +13056,8 @@
     {
       "version": "SCES_019.12_MAIN",
       "whole_executable_identity_alias": false,
-      "source_routine_count": 207,
-      "bound_shared_C_routines": 172,
+      "source_routine_count": 209,
+      "bound_shared_C_routines": 174,
       "remaining_shared_routines": 35,
       "functions": [
         {
@@ -15921,13 +16677,265 @@
           },
           "original_name_and_ownership": "US-certified clock name transfers by complete entry and independently reviewed caller/dependency context. Authored RAM/address labels do not imply regional MAP names, original declarations/types/allocation, units, SDK origin or physical source placement. Caller/callback variants are not behavioral equivalence or C proofs.",
           "unique_reconstructed_bytes_added": 0
+        },
+        {
+          "name": "EGSDisplayPointSourceOn",
+          "baseline_address": "0x800cd630",
+          "candidate_address": "0x800cdc84",
+          "status": "bound_shared_C_independent_build_required",
+          "review_status": "full_input_and_complete_linked_C_exact",
+          "selection": "complete_entry_in_independently_unique_168B_On_Off_pair_with_complete232B_caller",
+          "unresolved_dependencies": [],
+          "published_us_commit": "dfe9c8aec2e00c10f82417165e4afc7dc421968f",
+          "size": 92,
+          "target_sha256": "034b34f4c4a95f70ad7f537e3bc66e5ddbe9610053f0be619d72dee49af0d1a2",
+          "entry_identity": {
+            "standalone_candidate_addresses": [
+              "0x800cdc84"
+            ],
+            "standalone_unique": true,
+            "end_exclusive": "0x800cdce0",
+            "decoded_extent": {
+              "size": 92,
+              "reachable_instructions": 23,
+              "return_offsets": [
+                84
+              ],
+              "call_offsets": [
+                56
+              ]
+            },
+            "reference_pairs": [
+              "52|absolute|0x80116478|0x80116c58",
+              "56|jump|0x800de5e0|0x800ded60"
+            ],
+            "inventory_start_and_end_evidence": {
+              "start": [
+                "direct_JAL_destination_candidate"
+              ],
+              "end": [
+                "direct_JAL_destination_candidate"
+              ]
+            }
+          },
+          "behavior_model": {
+            "cases": 512,
+            "low_address_cases": 256,
+            "high_address_cases": 256,
+            "called_cases": 114,
+            "rejected_cases": 398,
+            "add_failed_but_caller_success_cases": 26
+          },
+          "compiled_C": {
+            "compiler": "gcc-2.7.2-psx",
+            "assembler_flags": [
+              "-G8",
+              "--dont-force-G0"
+            ],
+            "compiler_extra_flags": [],
+            "compiled_size": 92,
+            "compiled_sha256": "034b34f4c4a95f70ad7f537e3bc66e5ddbe9610053f0be619d72dee49af0d1a2",
+            "source_path": "src/recovered/point_source_control.c",
+            "source_digest": "7dfbdc466b5937d183214084210ef83e909ee39f8b64940c0c0c12ed318242fe"
+          },
+          "unique_reconstructed_bytes_added": 0,
+          "shared_pair_context": {
+            "executable_sha256": "9328d77fb8deb83e0c9995fa27932f1928d460dd64c91df11e351545018c9957",
+            "text_sha256": "c1aa4bd54c1280d27bbf68a66de6fcfc6a53b360200799e51473ea80e5f9fd6d",
+            "startup_gp": "0x80116550",
+            "startup_sha256": "2adfae9db3049a99649317515620a58dfb2f0546ec3b4322cbb9eae633be8061",
+            "pair_identity": {
+              "source_address": "0x800cd630",
+              "address": "0x800cdc84",
+              "size": 168,
+              "candidate_count": 1,
+              "source_sha256": "55d58d677a601a7cda70c8cde5bab34530ae3c953287eb7f2ab44718ac7c239c",
+              "target_sha256": "641274a670ed4d05f8b67fb365852f56e66b29d6a6930cbf42952f9362ade53a",
+              "reference_pairs": [
+                "52|absolute|0x80116478|0x80116c58",
+                "56|jump|0x800de5e0|0x800ded60",
+                "128|absolute|0x80116478|0x80116c58",
+                "132|jump|0x800de6e0|0x800dee60"
+              ]
+            },
+            "caller_identity": {
+              "source_address": "0x80024190",
+              "candidate_address": "0x80024a48",
+              "size": 232,
+              "candidate_count": 1,
+              "source_sha256": "76db3dd8230b741bef120e8e0cb38f7dc72ab911cd6e4063558512501e90cad8",
+              "target_sha256": "69b007d42ae18c53e225a3ad87cea4bcc8b71d832f8103b5d5048485ab0f786e",
+              "existing_entry_evidence": {
+                "address": "0x80024A48",
+                "name": "sub_80024A48",
+                "evidence": [
+                  "direct_JAL_destination_candidate"
+                ]
+              },
+              "regional_extent": {
+                "size": 232,
+                "reachable_instructions": 58,
+                "return_offsets": [
+                  224
+                ],
+                "call_offsets": [
+                  32,
+                  48,
+                  72,
+                  96,
+                  112,
+                  172,
+                  180,
+                  204
+                ]
+              },
+              "reference_pairs": [
+                "28|absolute|0x8012f9b8|0x801301a0",
+                "32|jump|0x800cd734|0x800cdd88",
+                "44|absolute|0x80135d88|0x80136550",
+                "48|jump|0x800cd630|0x800cdc84",
+                "60|absolute|0x80116b9c|0x80117374",
+                "72|jump|0x800ccc08|0x800cd248",
+                "80|jump|0x80024244|0x80024afc",
+                "92|absolute|0x8012f9b8|0x801301a0",
+                "96|jump|0x800cd790|0x800cdde4",
+                "108|absolute|0x80135d88|0x80136550",
+                "112|jump|0x800cd68c|0x800cdce0",
+                "124|absolute|0x80116b9c|0x80117374",
+                "160|absolute|0x80116b9c|0x80117374",
+                "172|jump|0x800ccbe8|0x800cd228",
+                "180|jump|0x8008c720|0x8008cd64",
+                "188|gp|0x8011694c|0x80117124"
+              ],
+              "callsites": [
+                {
+                  "source_site": "0x800241c0",
+                  "regional_site": "0x80024a78",
+                  "target_name": "EGSDisplayPointSourceOn"
+                },
+                {
+                  "source_site": "0x80024200",
+                  "regional_site": "0x80024ab8",
+                  "target_name": "EGSDisplayPointSourceOff"
+                }
+              ]
+            },
+            "global_binding": {
+              "name": "gPointSourceList",
+              "source_address": "0x80116478",
+              "address": "0x80116c58",
+              "size": 4
+            },
+            "dependencies": {
+              "EGSListAdd": {
+                "name": "EGSListAdd",
+                "address": "0x800ded60",
+                "size": 100,
+                "target_sha256": "5e9d221664bb9da165f40c60fd0ae57ad05516e9781ce65f59f4c056573cf68f",
+                "source_address": "0x800DE5E0",
+                "source_sha256": "0011284ef7ce195fc5843ce31e4d0986bd4a52500f98bffa48f1a94d5b0b9353",
+                "candidate_count": 1,
+                "reference_pairs": [
+                  "0|gp|0x801165f8|0x80116de8",
+                  "24|gp|0x801165f8|0x80116de8",
+                  "72|gp|0x801165fc|0x80116dec",
+                  "84|gp|0x801165fc|0x80116dec"
+                ]
+              },
+              "EGSListRemove": {
+                "name": "EGSListRemove",
+                "address": "0x800dee60",
+                "size": 164,
+                "target_sha256": "e5450325efe95b90d9e684493076f969081acc9ed3de717d3a8a6891896b41bf",
+                "source_address": "0x800de6e0",
+                "source_sha256": "248d02dd61b52b182202f9a1ebc6a9c690ce567208c72801951407e01e515466",
+                "candidate_count": 1,
+                "reference_pairs": [
+                  "92|jump|0x800de748|0x800deec8",
+                  "124|gp|0x801165f8|0x80116de8",
+                  "128|gp|0x801165fc|0x80116dec",
+                  "132|gp|0x801165f8|0x80116de8",
+                  "152|gp|0x801165fc|0x80116dec"
+                ]
+              }
+            },
+            "list_state_binding": {
+              "address": "0x80116de8",
+              "size": 8
+            }
+          }
+        },
+        {
+          "name": "EGSDisplayPointSourceOff",
+          "baseline_address": "0x800cd68c",
+          "candidate_address": "0x800cdce0",
+          "status": "bound_shared_C_independent_build_required",
+          "review_status": "full_input_and_complete_linked_C_exact",
+          "selection": "complete_entry_in_independently_unique_168B_On_Off_pair_with_complete232B_caller",
+          "unresolved_dependencies": [],
+          "published_us_commit": "dfe9c8aec2e00c10f82417165e4afc7dc421968f",
+          "size": 76,
+          "target_sha256": "eba27b534c04f20c5e2dde705486a8160753a75ef9e3699785c53e64b60da209",
+          "entry_identity": {
+            "standalone_candidate_addresses": [
+              "0x800cdce0",
+              "0x800cdde4"
+            ],
+            "standalone_unique": false,
+            "end_exclusive": "0x800cdd2c",
+            "decoded_extent": {
+              "size": 76,
+              "reachable_instructions": 19,
+              "return_offsets": [
+                68
+              ],
+              "call_offsets": [
+                40
+              ]
+            },
+            "reference_pairs": [
+              "36|absolute|0x80116478|0x80116c58",
+              "40|jump|0x800de6e0|0x800dee60"
+            ],
+            "inventory_start_and_end_evidence": {
+              "start": [
+                "direct_JAL_destination_candidate"
+              ],
+              "end": [
+                "shared_C_function_candidate",
+                "independent_compiled_fingerprint_required"
+              ]
+            }
+          },
+          "behavior_model": {
+            "cases": 512,
+            "low_address_cases": 256,
+            "high_address_cases": 256,
+            "called_cases": 306,
+            "rejected_cases": 206,
+            "add_failed_but_caller_success_cases": 0
+          },
+          "compiled_C": {
+            "compiler": "gcc-2.7.2-psx",
+            "assembler_flags": [
+              "-G8",
+              "--dont-force-G0"
+            ],
+            "compiler_extra_flags": [],
+            "compiled_size": 76,
+            "compiled_sha256": "eba27b534c04f20c5e2dde705486a8160753a75ef9e3699785c53e64b60da209",
+            "source_path": "src/recovered/point_source_control.c",
+            "source_digest": "7dfbdc466b5937d183214084210ef83e909ee39f8b64940c0c0c12ed318242fe"
+          },
+          "unique_reconstructed_bytes_added": 0,
+          "shared_pair_context_function": "EGSDisplayPointSourceOn"
         }
       ],
       "review": {
         "executable_sha256": "9328d77fb8deb83e0c9995fa27932f1928d460dd64c91df11e351545018c9957",
         "prior_claims_freshly_verified": 143,
-        "new_complete_linked_C_exact": 29,
-        "new_regional_verified_bytes": 1844,
+        "new_complete_linked_C_exact": 31,
+        "new_regional_verified_bytes": 2012,
         "excluded_routines": 35,
         "unique_reconstructed_bytes_added": 0
       },
@@ -15977,8 +16985,8 @@
     {
       "version": "SCES_019.13_MAIN",
       "whole_executable_identity_alias": false,
-      "source_routine_count": 207,
-      "bound_shared_C_routines": 171,
+      "source_routine_count": 209,
+      "bound_shared_C_routines": 173,
       "remaining_shared_routines": 36,
       "functions": [
         {
@@ -19492,13 +20500,265 @@
           },
           "original_name_and_ownership": "US-certified clock name transfers by complete entry and independently reviewed caller/dependency context. Authored RAM/address labels do not imply regional MAP names, original declarations/types/allocation, units, SDK origin or physical source placement. Caller/callback variants are not behavioral equivalence or C proofs.",
           "unique_reconstructed_bytes_added": 0
+        },
+        {
+          "name": "EGSDisplayPointSourceOn",
+          "baseline_address": "0x800cd630",
+          "candidate_address": "0x800cdd54",
+          "status": "bound_shared_C_independent_build_required",
+          "review_status": "full_input_and_complete_linked_C_exact",
+          "selection": "complete_entry_in_independently_unique_168B_On_Off_pair_with_complete232B_caller",
+          "unresolved_dependencies": [],
+          "published_us_commit": "dfe9c8aec2e00c10f82417165e4afc7dc421968f",
+          "size": 92,
+          "target_sha256": "f9e31cdad518f3ec55080e2938d513d054f28292096a30cfad6be5210947ce31",
+          "entry_identity": {
+            "standalone_candidate_addresses": [
+              "0x800cdd54"
+            ],
+            "standalone_unique": true,
+            "end_exclusive": "0x800cddb0",
+            "decoded_extent": {
+              "size": 92,
+              "reachable_instructions": 23,
+              "return_offsets": [
+                84
+              ],
+              "call_offsets": [
+                56
+              ]
+            },
+            "reference_pairs": [
+              "52|absolute|0x80116478|0x80117034",
+              "56|jump|0x800de5e0|0x800df100"
+            ],
+            "inventory_start_and_end_evidence": {
+              "start": [
+                "direct_JAL_destination_candidate"
+              ],
+              "end": [
+                "direct_JAL_destination_candidate"
+              ]
+            }
+          },
+          "behavior_model": {
+            "cases": 512,
+            "low_address_cases": 256,
+            "high_address_cases": 256,
+            "called_cases": 114,
+            "rejected_cases": 398,
+            "add_failed_but_caller_success_cases": 26
+          },
+          "compiled_C": {
+            "compiler": "gcc-2.7.2-psx",
+            "assembler_flags": [
+              "-G8",
+              "--dont-force-G0"
+            ],
+            "compiler_extra_flags": [],
+            "compiled_size": 92,
+            "compiled_sha256": "f9e31cdad518f3ec55080e2938d513d054f28292096a30cfad6be5210947ce31",
+            "source_path": "src/recovered/point_source_control.c",
+            "source_digest": "7dfbdc466b5937d183214084210ef83e909ee39f8b64940c0c0c12ed318242fe"
+          },
+          "unique_reconstructed_bytes_added": 0,
+          "shared_pair_context": {
+            "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+            "text_sha256": "3a38af34fb234a1b46f3e7790ad8b4521bca28616147c554b5e4d1d800cf261b",
+            "startup_gp": "0x80116944",
+            "startup_sha256": "2c5ea8e0e4eb123a194ec297ce4cfbe99b961deba6a1d557e7f77b16dc3c7ba0",
+            "pair_identity": {
+              "source_address": "0x800cd630",
+              "address": "0x800cdd54",
+              "size": 168,
+              "candidate_count": 1,
+              "source_sha256": "55d58d677a601a7cda70c8cde5bab34530ae3c953287eb7f2ab44718ac7c239c",
+              "target_sha256": "03d536f11f673b14e0c6d479322de93b98bcbbd21528a794a654b0a515380e2b",
+              "reference_pairs": [
+                "52|absolute|0x80116478|0x80117034",
+                "56|jump|0x800de5e0|0x800df100",
+                "128|absolute|0x80116478|0x80117034",
+                "132|jump|0x800de6e0|0x800df200"
+              ]
+            },
+            "caller_identity": {
+              "source_address": "0x80024190",
+              "candidate_address": "0x80024a14",
+              "size": 232,
+              "candidate_count": 1,
+              "source_sha256": "76db3dd8230b741bef120e8e0cb38f7dc72ab911cd6e4063558512501e90cad8",
+              "target_sha256": "635105ec8375899315efd8f32fde40aadf1dfa1cfd8b15b99e10d0c5e710e1a9",
+              "existing_entry_evidence": {
+                "address": "0x80024A14",
+                "name": "sub_80024A14",
+                "evidence": [
+                  "direct_JAL_destination_candidate"
+                ]
+              },
+              "regional_extent": {
+                "size": 232,
+                "reachable_instructions": 58,
+                "return_offsets": [
+                  224
+                ],
+                "call_offsets": [
+                  32,
+                  48,
+                  72,
+                  96,
+                  112,
+                  172,
+                  180,
+                  204
+                ]
+              },
+              "reference_pairs": [
+                "28|absolute|0x8012f9b8|0x80130680",
+                "32|jump|0x800cd734|0x800cde58",
+                "44|absolute|0x80135d88|0x80136a30",
+                "48|jump|0x800cd630|0x800cdd54",
+                "60|absolute|0x80116b9c|0x80117774",
+                "72|jump|0x800ccc08|0x800cd318",
+                "80|jump|0x80024244|0x80024ac8",
+                "92|absolute|0x8012f9b8|0x80130680",
+                "96|jump|0x800cd790|0x800cdeb4",
+                "108|absolute|0x80135d88|0x80136a30",
+                "112|jump|0x800cd68c|0x800cddb0",
+                "124|absolute|0x80116b9c|0x80117774",
+                "160|absolute|0x80116b9c|0x80117774",
+                "172|jump|0x800ccbe8|0x800cd2f8",
+                "180|jump|0x8008c720|0x8008cd58",
+                "188|gp|0x8011694c|0x80117524"
+              ],
+              "callsites": [
+                {
+                  "source_site": "0x800241c0",
+                  "regional_site": "0x80024a44",
+                  "target_name": "EGSDisplayPointSourceOn"
+                },
+                {
+                  "source_site": "0x80024200",
+                  "regional_site": "0x80024a84",
+                  "target_name": "EGSDisplayPointSourceOff"
+                }
+              ]
+            },
+            "global_binding": {
+              "name": "gPointSourceList",
+              "source_address": "0x80116478",
+              "address": "0x80117034",
+              "size": 4
+            },
+            "dependencies": {
+              "EGSListAdd": {
+                "name": "EGSListAdd",
+                "address": "0x800df100",
+                "size": 100,
+                "target_sha256": "39c7903a6ac556ad1a06a032fcda9740175177d7e06d7f6654403a5c749d5e7f",
+                "source_address": "0x800DE5E0",
+                "source_sha256": "0011284ef7ce195fc5843ce31e4d0986bd4a52500f98bffa48f1a94d5b0b9353",
+                "candidate_count": 1,
+                "reference_pairs": [
+                  "0|gp|0x801165f8|0x801171e4",
+                  "24|gp|0x801165f8|0x801171e4",
+                  "72|gp|0x801165fc|0x801171e8",
+                  "84|gp|0x801165fc|0x801171e8"
+                ]
+              },
+              "EGSListRemove": {
+                "name": "EGSListRemove",
+                "address": "0x800df200",
+                "size": 164,
+                "target_sha256": "ec1c896899e96916181aaf420ac64b6b8918503883f1ed600dcb2abb1ed7e4a4",
+                "source_address": "0x800de6e0",
+                "source_sha256": "248d02dd61b52b182202f9a1ebc6a9c690ce567208c72801951407e01e515466",
+                "candidate_count": 1,
+                "reference_pairs": [
+                  "92|jump|0x800de748|0x800df268",
+                  "124|gp|0x801165f8|0x801171e4",
+                  "128|gp|0x801165fc|0x801171e8",
+                  "132|gp|0x801165f8|0x801171e4",
+                  "152|gp|0x801165fc|0x801171e8"
+                ]
+              }
+            },
+            "list_state_binding": {
+              "address": "0x801171e4",
+              "size": 8
+            }
+          }
+        },
+        {
+          "name": "EGSDisplayPointSourceOff",
+          "baseline_address": "0x800cd68c",
+          "candidate_address": "0x800cddb0",
+          "status": "bound_shared_C_independent_build_required",
+          "review_status": "full_input_and_complete_linked_C_exact",
+          "selection": "complete_entry_in_independently_unique_168B_On_Off_pair_with_complete232B_caller",
+          "unresolved_dependencies": [],
+          "published_us_commit": "dfe9c8aec2e00c10f82417165e4afc7dc421968f",
+          "size": 76,
+          "target_sha256": "b945083ea6033c11ae3d743ca50bddd0140d3105ef9c236f4f9a5967657de5ae",
+          "entry_identity": {
+            "standalone_candidate_addresses": [
+              "0x800cddb0",
+              "0x800cdeb4"
+            ],
+            "standalone_unique": false,
+            "end_exclusive": "0x800cddfc",
+            "decoded_extent": {
+              "size": 76,
+              "reachable_instructions": 19,
+              "return_offsets": [
+                68
+              ],
+              "call_offsets": [
+                40
+              ]
+            },
+            "reference_pairs": [
+              "36|absolute|0x80116478|0x80117034",
+              "40|jump|0x800de6e0|0x800df200"
+            ],
+            "inventory_start_and_end_evidence": {
+              "start": [
+                "direct_JAL_destination_candidate"
+              ],
+              "end": [
+                "shared_C_function_candidate",
+                "independent_compiled_fingerprint_required"
+              ]
+            }
+          },
+          "behavior_model": {
+            "cases": 512,
+            "low_address_cases": 256,
+            "high_address_cases": 256,
+            "called_cases": 306,
+            "rejected_cases": 206,
+            "add_failed_but_caller_success_cases": 0
+          },
+          "compiled_C": {
+            "compiler": "gcc-2.7.2-psx",
+            "assembler_flags": [
+              "-G8",
+              "--dont-force-G0"
+            ],
+            "compiler_extra_flags": [],
+            "compiled_size": 76,
+            "compiled_sha256": "b945083ea6033c11ae3d743ca50bddd0140d3105ef9c236f4f9a5967657de5ae",
+            "source_path": "src/recovered/point_source_control.c",
+            "source_digest": "7dfbdc466b5937d183214084210ef83e909ee39f8b64940c0c0c12ed318242fe"
+          },
+          "unique_reconstructed_bytes_added": 0,
+          "shared_pair_context_function": "EGSDisplayPointSourceOn"
         }
       ],
       "review": {
         "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
         "prior_claims_freshly_verified": 143,
-        "new_complete_linked_C_exact": 28,
-        "new_regional_verified_bytes": 1824,
+        "new_complete_linked_C_exact": 30,
+        "new_regional_verified_bytes": 1992,
         "excluded_routines": 36,
         "unique_reconstructed_bytes_added": 0
       },
@@ -19548,8 +20808,8 @@
     {
       "version": "SCES_019.14_MAIN",
       "whole_executable_identity_alias": false,
-      "source_routine_count": 207,
-      "bound_shared_C_routines": 171,
+      "source_routine_count": 209,
+      "bound_shared_C_routines": 173,
       "remaining_shared_routines": 36,
       "functions": [
         {
@@ -23063,13 +24323,265 @@
           },
           "original_name_and_ownership": "US-certified clock name transfers by complete entry and independently reviewed caller/dependency context. Authored RAM/address labels do not imply regional MAP names, original declarations/types/allocation, units, SDK origin or physical source placement. Caller/callback variants are not behavioral equivalence or C proofs.",
           "unique_reconstructed_bytes_added": 0
+        },
+        {
+          "name": "EGSDisplayPointSourceOn",
+          "baseline_address": "0x800cd630",
+          "candidate_address": "0x800cde4c",
+          "status": "bound_shared_C_independent_build_required",
+          "review_status": "full_input_and_complete_linked_C_exact",
+          "selection": "complete_entry_in_independently_unique_168B_On_Off_pair_with_complete232B_caller",
+          "unresolved_dependencies": [],
+          "published_us_commit": "dfe9c8aec2e00c10f82417165e4afc7dc421968f",
+          "size": 92,
+          "target_sha256": "1123f5a0833986e5f786f8717f49c8868ddf98b757063b969057d8ba26d301c8",
+          "entry_identity": {
+            "standalone_candidate_addresses": [
+              "0x800cde4c"
+            ],
+            "standalone_unique": true,
+            "end_exclusive": "0x800cdea8",
+            "decoded_extent": {
+              "size": 92,
+              "reachable_instructions": 23,
+              "return_offsets": [
+                84
+              ],
+              "call_offsets": [
+                56
+              ]
+            },
+            "reference_pairs": [
+              "52|absolute|0x80116478|0x80117140",
+              "56|jump|0x800de5e0|0x800df1f8"
+            ],
+            "inventory_start_and_end_evidence": {
+              "start": [
+                "direct_JAL_destination_candidate"
+              ],
+              "end": [
+                "direct_JAL_destination_candidate"
+              ]
+            }
+          },
+          "behavior_model": {
+            "cases": 512,
+            "low_address_cases": 256,
+            "high_address_cases": 256,
+            "called_cases": 114,
+            "rejected_cases": 398,
+            "add_failed_but_caller_success_cases": 26
+          },
+          "compiled_C": {
+            "compiler": "gcc-2.7.2-psx",
+            "assembler_flags": [
+              "-G8",
+              "--dont-force-G0"
+            ],
+            "compiler_extra_flags": [],
+            "compiled_size": 92,
+            "compiled_sha256": "1123f5a0833986e5f786f8717f49c8868ddf98b757063b969057d8ba26d301c8",
+            "source_path": "src/recovered/point_source_control.c",
+            "source_digest": "7dfbdc466b5937d183214084210ef83e909ee39f8b64940c0c0c12ed318242fe"
+          },
+          "unique_reconstructed_bytes_added": 0,
+          "shared_pair_context": {
+            "executable_sha256": "033855451bee8b18dc00d99e0ec8586be880f00f644b687bcd01dbbc11edd45e",
+            "text_sha256": "32c209ef40ea92e5da5ef375d02c067731e227e2c100558769493c8023c01748",
+            "startup_gp": "0x80116a3c",
+            "startup_sha256": "029a68b6362d265985919b6275da6c871b76b1ae20118eb243efcc95038ab93c",
+            "pair_identity": {
+              "source_address": "0x800cd630",
+              "address": "0x800cde4c",
+              "size": 168,
+              "candidate_count": 1,
+              "source_sha256": "55d58d677a601a7cda70c8cde5bab34530ae3c953287eb7f2ab44718ac7c239c",
+              "target_sha256": "8f2e93ba6a04c573688e0563c1074df924f3a5cb99471ab2096263864fe08500",
+              "reference_pairs": [
+                "52|absolute|0x80116478|0x80117140",
+                "56|jump|0x800de5e0|0x800df1f8",
+                "128|absolute|0x80116478|0x80117140",
+                "132|jump|0x800de6e0|0x800df2f8"
+              ]
+            },
+            "caller_identity": {
+              "source_address": "0x80024190",
+              "candidate_address": "0x80024b0c",
+              "size": 232,
+              "candidate_count": 1,
+              "source_sha256": "76db3dd8230b741bef120e8e0cb38f7dc72ab911cd6e4063558512501e90cad8",
+              "target_sha256": "696cec4f494219351794ff07f3398c3a23fd5046471ae0fac8a91f5818140fd1",
+              "existing_entry_evidence": {
+                "address": "0x80024B0C",
+                "name": "sub_80024B0C",
+                "evidence": [
+                  "direct_JAL_destination_candidate"
+                ]
+              },
+              "regional_extent": {
+                "size": 232,
+                "reachable_instructions": 58,
+                "return_offsets": [
+                  224
+                ],
+                "call_offsets": [
+                  32,
+                  48,
+                  72,
+                  96,
+                  112,
+                  172,
+                  180,
+                  204
+                ]
+              },
+              "reference_pairs": [
+                "28|absolute|0x8012f9b8|0x801306d8",
+                "32|jump|0x800cd734|0x800cdf50",
+                "44|absolute|0x80135d88|0x80136a88",
+                "48|jump|0x800cd630|0x800cde4c",
+                "60|absolute|0x80116b9c|0x8011787c",
+                "72|jump|0x800ccc08|0x800cd410",
+                "80|jump|0x80024244|0x80024bc0",
+                "92|absolute|0x8012f9b8|0x801306d8",
+                "96|jump|0x800cd790|0x800cdfac",
+                "108|absolute|0x80135d88|0x80136a88",
+                "112|jump|0x800cd68c|0x800cdea8",
+                "124|absolute|0x80116b9c|0x8011787c",
+                "160|absolute|0x80116b9c|0x8011787c",
+                "172|jump|0x800ccbe8|0x800cd3f0",
+                "180|jump|0x8008c720|0x8008ce50",
+                "188|gp|0x8011694c|0x8011762c"
+              ],
+              "callsites": [
+                {
+                  "source_site": "0x800241c0",
+                  "regional_site": "0x80024b3c",
+                  "target_name": "EGSDisplayPointSourceOn"
+                },
+                {
+                  "source_site": "0x80024200",
+                  "regional_site": "0x80024b7c",
+                  "target_name": "EGSDisplayPointSourceOff"
+                }
+              ]
+            },
+            "global_binding": {
+              "name": "gPointSourceList",
+              "source_address": "0x80116478",
+              "address": "0x80117140",
+              "size": 4
+            },
+            "dependencies": {
+              "EGSListAdd": {
+                "name": "EGSListAdd",
+                "address": "0x800df1f8",
+                "size": 100,
+                "target_sha256": "553cc6d14d5b0453a51709cf3f347d1f9b198c56b93e7f65077ecea8bbb9a5c5",
+                "source_address": "0x800DE5E0",
+                "source_sha256": "0011284ef7ce195fc5843ce31e4d0986bd4a52500f98bffa48f1a94d5b0b9353",
+                "candidate_count": 1,
+                "reference_pairs": [
+                  "0|gp|0x801165f8|0x801172f0",
+                  "24|gp|0x801165f8|0x801172f0",
+                  "72|gp|0x801165fc|0x801172f4",
+                  "84|gp|0x801165fc|0x801172f4"
+                ]
+              },
+              "EGSListRemove": {
+                "name": "EGSListRemove",
+                "address": "0x800df2f8",
+                "size": 164,
+                "target_sha256": "39cd73b1970574556d92510c64f8b0437068bfe2b7e71896b67452a75b268533",
+                "source_address": "0x800de6e0",
+                "source_sha256": "248d02dd61b52b182202f9a1ebc6a9c690ce567208c72801951407e01e515466",
+                "candidate_count": 1,
+                "reference_pairs": [
+                  "92|jump|0x800de748|0x800df360",
+                  "124|gp|0x801165f8|0x801172f0",
+                  "128|gp|0x801165fc|0x801172f4",
+                  "132|gp|0x801165f8|0x801172f0",
+                  "152|gp|0x801165fc|0x801172f4"
+                ]
+              }
+            },
+            "list_state_binding": {
+              "address": "0x801172f0",
+              "size": 8
+            }
+          }
+        },
+        {
+          "name": "EGSDisplayPointSourceOff",
+          "baseline_address": "0x800cd68c",
+          "candidate_address": "0x800cdea8",
+          "status": "bound_shared_C_independent_build_required",
+          "review_status": "full_input_and_complete_linked_C_exact",
+          "selection": "complete_entry_in_independently_unique_168B_On_Off_pair_with_complete232B_caller",
+          "unresolved_dependencies": [],
+          "published_us_commit": "dfe9c8aec2e00c10f82417165e4afc7dc421968f",
+          "size": 76,
+          "target_sha256": "e9b3d6a54046dcf78f2e4f85784fc0eafa79f13e30ed4f002282e1ee8d26bfb0",
+          "entry_identity": {
+            "standalone_candidate_addresses": [
+              "0x800cdea8",
+              "0x800cdfac"
+            ],
+            "standalone_unique": false,
+            "end_exclusive": "0x800cdef4",
+            "decoded_extent": {
+              "size": 76,
+              "reachable_instructions": 19,
+              "return_offsets": [
+                68
+              ],
+              "call_offsets": [
+                40
+              ]
+            },
+            "reference_pairs": [
+              "36|absolute|0x80116478|0x80117140",
+              "40|jump|0x800de6e0|0x800df2f8"
+            ],
+            "inventory_start_and_end_evidence": {
+              "start": [
+                "direct_JAL_destination_candidate"
+              ],
+              "end": [
+                "shared_C_function_candidate",
+                "independent_compiled_fingerprint_required"
+              ]
+            }
+          },
+          "behavior_model": {
+            "cases": 512,
+            "low_address_cases": 256,
+            "high_address_cases": 256,
+            "called_cases": 306,
+            "rejected_cases": 206,
+            "add_failed_but_caller_success_cases": 0
+          },
+          "compiled_C": {
+            "compiler": "gcc-2.7.2-psx",
+            "assembler_flags": [
+              "-G8",
+              "--dont-force-G0"
+            ],
+            "compiler_extra_flags": [],
+            "compiled_size": 76,
+            "compiled_sha256": "e9b3d6a54046dcf78f2e4f85784fc0eafa79f13e30ed4f002282e1ee8d26bfb0",
+            "source_path": "src/recovered/point_source_control.c",
+            "source_digest": "7dfbdc466b5937d183214084210ef83e909ee39f8b64940c0c0c12ed318242fe"
+          },
+          "unique_reconstructed_bytes_added": 0,
+          "shared_pair_context_function": "EGSDisplayPointSourceOn"
         }
       ],
       "review": {
         "executable_sha256": "033855451bee8b18dc00d99e0ec8586be880f00f644b687bcd01dbbc11edd45e",
         "prior_claims_freshly_verified": 143,
-        "new_complete_linked_C_exact": 28,
-        "new_regional_verified_bytes": 1824,
+        "new_complete_linked_C_exact": 30,
+        "new_regional_verified_bytes": 1992,
         "excluded_routines": 36,
         "unique_reconstructed_bytes_added": 0
       },
@@ -23117,8 +24629,8 @@
       }
     }
   ],
-  "reviewed_us_commit": "fc049c8b2127bd802982d129b8fb33643fa69ade",
-  "review_scope": "Initial203-routine census independently reviewed at initial_reviewed_us_commit, including fresh complete proofs for all prior143 claims per distinct region. Subsequent published US deltas are independently reviewed only for their affected routines, as recorded in incremental_reviews; unaffected proofs and exclusions are retained, not claimed freshly rechecked. Published R42 adds only EGSDeviceCounterInitSystemClock. Independently unique complete52B entries, reviewed complete variant callers/JALs, reachable startup GP, decoded independent 4/4/1B views and address-only dependencies precede fresh full linked C and regional original/effect-order checks. Callback context variants remain explicit. No caller/registration/callback C, callback interface, original declarations, allocation, units, physical source placement or new unique reconstructed C credit.",
+  "reviewed_us_commit": "dfe9c8aec2e00c10f82417165e4afc7dc421968f",
+  "review_scope": "Initial203-routine census independently reviewed at initial_reviewed_us_commit, including fresh complete proofs for all prior143 claims per distinct region. Subsequent published US deltas are independently reviewed only for their affected routines, as recorded in incremental_reviews; unaffected proofs and exclusions are retained, not claimed freshly rechecked. Published R43 adds only EGSDisplayPointSourceOn92 and Off76. Each independent complete168B pair and complete232B caller corroborates both entries; Off alone has2 normalized candidates per image and is not standalone unique. Independently decoded head, existing genuine regional list callees, complete linked C and regional original/callee/model/ordered-effect cases establish the new proofs. No new caller/callee C, allocation, original declarations/physical source placement or new unique reconstructed C credit.",
   "unique_reconstructed_bytes_added": 0,
   "initial_reviewed_us_commit": "f6cc2a3d19ef08bac3bfa7cbd88e89bc354cf3ef",
   "incremental_reviews": [
@@ -23172,6 +24684,35 @@
       "unique_reconstructed_bytes_added": 0,
       "unaffected_claims": "Retained from prior independently verified regional batches; no repeat of the integrated SDK112 proof.",
       "exclusions": "No initialization-caller, VSyncCallback or ServiceCallbacks C, callback interface, original declarations/types/allocation,64-bit state, clock units, SDK origin or physical source placement. PAL E/I/S callback contexts differ and receive only decoded opaque address bindings, not complete normalized-counterpart equivalence."
+    },
+    {
+      "published_us_commit": "dfe9c8aec2e00c10f82417165e4afc7dc421968f",
+      "affected_functions": [
+        "EGSDisplayPointSourceOn",
+        "EGSDisplayPointSourceOff"
+      ],
+      "source_routine_count": 209,
+      "regional_exact_proofs_added": 12,
+      "regional_verification_bytes_added": 1008,
+      "regional_original_genuine_callee_effect_model_cases": 6144,
+      "unique_reconstructed_bytes_added": 0,
+      "unaffected_claims": "Retained from prior independently verified regional batches; integrated clock/SDK and other targets are not broadly rescanned.",
+      "exclusions": "Off76 alone remains ambiguous with2 normalized candidates in each distinct region. No new caller/list-callee C, regional native/guest ABI, physical-alias portability, original complete head/node declaration, allocation/capacity or physical source placement claim.",
+      "shared_proof_scope": "Per-region On row holds shared_pair_context; its Off row explicitly references that same-version On proof. Both retain independent full-C hashes, entry ambiguity and regional behavior counts. Reference tables retain every decoded reference pair in pipe-delimited positional columns, with decimal instruction_offset and exact remaining string fields. Minimum4B head and8B node/frame views do not recover declarations/allocation/capacity, source placement or portable host/guest/physical alias semantics.",
+      "shared_behavior_model": {
+        "scope": "Complete regional originals plus their genuine regional ListAdd/Remove bytes versus existing independent ordered-effect/list models; not a new regional host ABI or additional callee C proof.",
+        "coverage": "Fullword low/high slot arenas, node/frame0/nonzero/highwords, free-list exhaustion/count wraps, slot/head/list-state/node aliases, ordinary low-RAM identity aliases, valid/invalid Remove node words.",
+        "guards": "Entire8KiB heap and128KiB global arena plus low-RAM aliases; exact ordered nonstack accesses and call argument words, stack guards and preserved registers/GP/SP.",
+        "semantics": "On rejects present node/missing frame; accepted Add result is stored and caller returns1 even if Add returned0. Off captures node, calls genuine Remove, clears slot afterward and returns1 independent of Remove incidental V0."
+      },
+      "shared_compilation_scope": "Fresh cache-disabled affected-only actual C builds before regional metadata integration. Final production/probe linkers are identical; source_digest is the pre-integration build digest, not final combined-report provenance. Final all8 reports/fresh gates remain US integrator owned.",
+      "reference_table_columns": [
+        "instruction_offset",
+        "kind",
+        "source_address",
+        "target_address"
+      ],
+      "shared_context_limits": "Pair/caller/callee records are identity context, not additional caller or callee C, algorithms, original naming/source placement or whole-game reachability. Existing list-state view is retained unchanged; both genuine callee bodies and their state references are reauthenticated only as direct dependencies. Per-entry and shared-context reference tables use the columns declared once in this incremental review."
     }
   ]
 }

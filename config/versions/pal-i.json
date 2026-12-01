@@ -3152,6 +3152,44 @@
         "review_evidence": "config/regional_shared_source.json",
         "status": "independent exact C proof required in build ledger"
       }
+    },
+    {
+      "name": "EGSDisplayPointSourceOn",
+      "size": 92,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800cdd54",
+      "target_sha256": "f9e31cdad518f3ec55080e2938d513d054f28292096a30cfad6be5210947ce31",
+      "regional_reuse": {
+        "source_address": "0x800cd630",
+        "source_target_sha256": "cc2913092ee1c4c1652ca9a3ae8abb4d0c53a99cd8df01637d12d5c19ee39c16",
+        "published_us_commit": "dfe9c8aec2e00c10f82417165e4afc7dc421968f",
+        "selection": "complete_entry_in_independently_unique_168B_On_Off_pair_with_complete232B_caller",
+        "review_evidence": "config/regional_shared_source.json",
+        "status": "independent exact C proof required in build ledger"
+      }
+    },
+    {
+      "name": "EGSDisplayPointSourceOff",
+      "size": 76,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800cddb0",
+      "target_sha256": "b945083ea6033c11ae3d743ca50bddd0140d3105ef9c236f4f9a5967657de5ae",
+      "regional_reuse": {
+        "source_address": "0x800cd68c",
+        "source_target_sha256": "25504cf530fcff5fe0cff9d811bf8692e3c46232cb00d62f1af4efe618b7f0df",
+        "published_us_commit": "dfe9c8aec2e00c10f82417165e4afc7dc421968f",
+        "selection": "complete_entry_in_independently_unique_168B_On_Off_pair_with_complete232B_caller",
+        "review_evidence": "config/regional_shared_source.json",
+        "status": "independent exact C proof required in build ledger"
+      }
     }
   ],
   "external_functions": [
@@ -5977,6 +6015,12 @@
       "address": "0x8011747c",
       "size": 1,
       "status": "Independent observed minimum ordinary-RAM view decoded from complete regional GP-relative store and corroborating callback-context references. No regional MAP, original type/name/allocation, shared object,64-bit state or units claim."
+    },
+    {
+      "name": "gPointSourceList",
+      "address": "0x80117034",
+      "size": 4,
+      "identity_evidence": "Independently decoded absolute head address in both complete regional controls, unique168B pair, complete232B caller and genuine ListAdd/Remove targets. US-certified name transferred by counterpart identity; minimum4B ordinary-RAM head view only, no regional MAP, original complete declaration/allocation/capacity or source placement claim."
     }
   ],
   "reuse_baseline": {

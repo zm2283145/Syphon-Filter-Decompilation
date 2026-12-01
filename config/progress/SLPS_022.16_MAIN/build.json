@@ -1,6 +1,6 @@
 {
   "version": "SLPS_022.16_MAIN",
-  "source_digest": "7dfbdc466b5937d183214084210ef83e909ee39f8b64940c0c0c12ed318242fe",
+  "source_digest": "51ad4c396080c3e8e4edc77aef415b59624427d5c2bdb6724dd471a0ee04a388",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -2268,6 +2268,36 @@
       "target_size": 52,
       "compiled_size": 52,
       "compiled_sha256": "8dd12f4330b8425854bb0ee9cbc567914285841a5cf8b04d6978e79f2ea13eaf",
+      "exact": true
+    },
+    {
+      "name": "EGSDisplayPointSourceOn",
+      "source_path": "src/recovered/point_source_control.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800cdbdc",
+      "target_size": 92,
+      "compiled_size": 92,
+      "compiled_sha256": "13ccbaf5bd48cb8cb53658913e8071f623b67e0d115d072aa2e7c1667d74d3f5",
+      "exact": true
+    },
+    {
+      "name": "EGSDisplayPointSourceOff",
+      "source_path": "src/recovered/point_source_control.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800cdc38",
+      "target_size": 76,
+      "compiled_size": 76,
+      "compiled_sha256": "90c3766b6ba4ad7108b820a4dd4e53180d1205b8a8992f56e65ed3cd459351b5",
       "exact": true
     }
   ]

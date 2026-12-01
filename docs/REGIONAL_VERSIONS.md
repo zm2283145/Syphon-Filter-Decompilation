@@ -81,9 +81,20 @@ original/effect-order checks cover 512 cases each, including arbitrary
 registration mutations and incidental return words. Six proofs add 312
 verification bytes and zero unique reconstructed bytes. Adjacency establishes
 no shared allocation, 64-bit state, clock units or original declarations.
-The later US point-source On92/Off76 controls have not received this regional
-review and remain uncredited in Japan and PAL. Their new US configuration
-does not expand the clock review's pinned207-routine input census.
+
+The point-source review consumes published US commit `dfe9c8a` and only its
+new On92/Off76 controls. Each complete 168-byte pair is independently unique;
+Off alone still has two normalized candidates per region and is not selected
+by its isolated shape. A complete unique 232-byte caller independently
+corroborates both entries. The head address and genuine regional ListAdd/Remove
+targets are decoded before fresh exact whole-C comparisons. Regional
+originals with their genuine list callees pass 512 ordered-effect/model cases
+per routine, including failed Add returning caller success, fullword low/high
+slots, state/node/head aliases and count wraps. Twelve proofs add 1,008 regional
+verification bytes and zero unique reconstructed bytes. The minimum four-byte
+head and eight-byte node/frame views establish no complete original
+declaration, allocation/capacity, physical source placement or portable
+host/guest/physical alias contract; no new caller or list-callee C is claimed.
 
 The overlay file inventory is in `config/regional_overlay_inventory.json`.
 All 18 overlays are identical across the three supplied US input sets. Japan

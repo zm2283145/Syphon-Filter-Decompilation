@@ -13,12 +13,12 @@ Each has independent fingerprints, regional linker bindings and a CI report.
 | --- | --- | ---: | ---: |
 | US supplied base | `SCUS_942.40_MAIN` | 209 | 20,572 / 975,656 (2.1085%) |
 | US v1.1 (identical executable) | `SCUS_942.40_REV1_MAIN` | 209 | 20,572 / 975,656 (2.1085%) |
-| Japan | `SLPS_022.16_MAIN` | 173 | 17,164 / 975,968 (1.7587%) |
-| PAL English | `SCES_019.10_MAIN` | 171 | 17,072 / 977,116 (1.7472%) |
-| PAL French | `SCES_019.11_MAIN` | 172 | 17,092 / 975,400 (1.7523%) |
-| PAL German | `SCES_019.12_MAIN` | 172 | 17,092 / 975,372 (1.7524%) |
-| PAL Italian | `SCES_019.13_MAIN` | 171 | 17,072 / 976,424 (1.7484%) |
-| PAL Spanish | `SCES_019.14_MAIN` | 171 | 17,072 / 976,424 (1.7484%) |
+| Japan | `SLPS_022.16_MAIN` | 175 | 17,332 / 975,968 (1.7759%) |
+| PAL English | `SCES_019.10_MAIN` | 173 | 17,240 / 977,116 (1.7644%) |
+| PAL French | `SCES_019.11_MAIN` | 174 | 17,260 / 975,400 (1.7695%) |
+| PAL German | `SCES_019.12_MAIN` | 174 | 17,260 / 975,372 (1.7696%) |
+| PAL Italian | `SCES_019.13_MAIN` | 173 | 17,240 / 976,424 (1.7656%) |
+| PAL Spanish | `SCES_019.14_MAIN` | 173 | 17,240 / 976,424 (1.7656%) |
 
 The US v1.1 entry is an explicit whole-executable identity alias of the supplied
 base inputs. Shared version totals are not additional unique reconstruction

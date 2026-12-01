@@ -2210,3 +2210,58 @@ Final metadata/naming/ownership/context checks pass99 tests per host, and
 repository artifact guards pass another11 per host; no tests are skipped.
 The separate point/clock/arity regression passes34 per host. Staged source-only
 and actual remote-publication checks remain separate gates.
+
+### Round44: regional point-source control proofs
+
+Only regional leaf`000fc9d8b43adecf0ad9058fca4233e63e27c861` is integrated.
+Its excluded baseline parent`5725d55` has the exact published`dfe9c8a`
+tree. The14-path leaf changes regional configurations, inventories, evidence
+and documentation, not shared C, headers or generated reports. Final combined
+reports are produced separately by the US integrator.
+
+The existing On92/Off76 source is verified in six more supplied executables.
+Complete input/core hashes, reachable startup GPs, independently unique168B
+pairs, complete232B callers, both head-address references and genuine complete
+ListAdd100/Remove164 dependency contexts corroborate the bindings. The caller's
+On/Off JALs are at+48/+112; its indirect call remains opaque, not a recovered
+callback interface. Off76 still has two standalone normalized candidates per
+region. The complete pair and caller disambiguate it; isolated short-signature
+selection is not claimed.
+
+Independent executions compare6,144 complete original point-control routines
+and genuine regional list callees against ordered-effect/list models. They preserve
+fullword slots, early rejects, accepted Add returning0 but caller returning1,
+Remove rejection followed by clearing/return1, ordinary-RAM aliases, guarded
+arenas and restored registers/GP/SP. These models establish no new regional
+native/guest ABI, portable physical-alias contract, complete original type,
+allocation, capacity or physical source placement.
+
+Twelve regional proofs add1,008 per-version verification bytes and **zero unique
+reconstructed C**. JP becomes175/17,332B; PAL-E/I/S173/17,240B;
+PAL-F/G174/17,260B. All1,042 regional target-byte guards are authenticated;
+only the12 new controls and their direct contexts are freshly reviewed.
+US coverage remains209/20,572B (2.1085%); retained reuse remains54/3,292B.
+The2,729,226 unique original-versus-C comparison total is unchanged.
+
+Existing evidence is not compacted or weakened. Each region's On record owns
+the new shared pair/caller/callee context; Off explicitly references it while
+retaining its own entry, compilation and effect evidence. New reference tables
+are lossless pipe-delimited rows with column names declared in the incremental
+review. The unchanged1MiB source guard still applies.
+
+The separate own-retained callback preflight remains private and uncredited.
+First natural PSX allocator140/setter172 bodies do not match136/168; one
+ordinary typed/structured rewrite remains nonmatching under both existing
+compilers. No public C/API, constraints, padding, qualifiers, ABI, flags or
+matcher policy are changed to manufacture a match.
+
+All eight executable-backed reports and all eight fresh cache-disabled
+ROM-free C verifications pass at source digest
+`51ad4c396080c3e8e4edc77aef415b59624427d5c2bdb6724dd471a0ee04a388`.
+Every prior per-function build-ledger row is preserved exactly. The US report
+still has303 build groups; JP has262 and each PAL entry260. These are build
+groups, not original source-file counts. Point/clock/arity regression passes34
+tests on each host; the final ten metadata/report/naming/ownership/context
+suites pass118 per host and source/artifact guards another11, without skips.
+Normal source-only staging and independently confirmed remote publication
+remain separate final gates.

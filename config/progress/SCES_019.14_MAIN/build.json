@@ -1,6 +1,6 @@
 {
   "version": "SCES_019.14_MAIN",
-  "source_digest": "7dfbdc466b5937d183214084210ef83e909ee39f8b64940c0c0c12ed318242fe",
+  "source_digest": "51ad4c396080c3e8e4edc77aef415b59624427d5c2bdb6724dd471a0ee04a388",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -2244,6 +2244,36 @@
       "target_size": 52,
       "compiled_size": 52,
       "compiled_sha256": "caf031f1db6bcbc9eaf39687d546a30b406ef0b69316f01738b4c239697576b1",
+      "exact": true
+    },
+    {
+      "name": "EGSDisplayPointSourceOn",
+      "source_path": "src/recovered/point_source_control.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800cde4c",
+      "target_size": 92,
+      "compiled_size": 92,
+      "compiled_sha256": "1123f5a0833986e5f786f8717f49c8868ddf98b757063b969057d8ba26d301c8",
+      "exact": true
+    },
+    {
+      "name": "EGSDisplayPointSourceOff",
+      "source_path": "src/recovered/point_source_control.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800cdea8",
+      "target_size": 76,
+      "compiled_size": 76,
+      "compiled_sha256": "e9b3d6a54046dcf78f2e4f85784fc0eafa79f13e30ed4f002282e1ee8d26bfb0",
       "exact": true
     }
   ]

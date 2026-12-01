@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 1.7586643,
+    "fuzzy_match_percent": 1.775878,
     "total_code": "975968",
-    "matched_code": "17164",
-    "matched_code_percent": 1.7586643,
+    "matched_code": "17332",
+    "matched_code_percent": 1.775878,
     "matched_data_percent": 100.0,
     "total_functions": 1763,
-    "matched_functions": 173,
-    "matched_functions_percent": 9.8128195,
+    "matched_functions": 175,
+    "matched_functions_percent": 9.926262,
     "complete_data_percent": 100.0,
-    "total_units": 261
+    "total_units": 262
   },
   "units": [
     {
@@ -11291,38 +11291,75 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800CDBDC",
+      "name": "core/EGSDisplayPointSourceOn",
       "measures": {
-        "total_code": "168",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "92",
+        "matched_code": "92",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "168",
+          "size": "92",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800CDBDC",
+          "name": "EGSDisplayPointSourceOn",
           "size": "92",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "sub_800CDC38",
-          "size": "76",
-          "metadata": {},
-          "address": "92"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport"
+        "source_path": "src/recovered/point_source_control.c"
+      }
+    },
+    {
+      "name": "core/EGSDisplayPointSourceOff",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "76",
+        "matched_code": "76",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "76",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSDisplayPointSourceOff",
+          "size": "76",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/point_source_control.c"
       }
     },
     {
