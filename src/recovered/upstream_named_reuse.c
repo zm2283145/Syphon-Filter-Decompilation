@@ -659,6 +659,41 @@ sint32 MovementBasicInfoUpdateCurrent(uint32 a1)
     return 1;
 }
 
+uint32 EGSDisplayHAGetHipMotionArray(sint32 a1)
+{
+    uint32 block = SF_UPSTREAM_R32((uint32)a1 + 12u);
+    sint32 tag = SF_UPSTREAM_RS32(block - 4u);
+    if ((uint16)tag == 0xefefu)
+    {
+        uint32 header = block - (((tag >> 8) & 0xff00u) + ((uint32)tag >> 24));
+        if (*SF_DRAFT_PTR(uint8, header) == 234u)
+            return header + 4u;
+    }
+    return 0u;
+}
+
+sint32 EGSDisplayHAStop(sint32 a1, sint32 a2)
+{
+    uint32 callback, flags;
+    sint32 payload = SF_UPSTREAM_HA_LOOKUP(a1, a2);
+    if (!payload)
+        return 45;
+    if (SF_UPSTREAM_RS32((uint32)payload + 32u) < 0)
+    {
+        callback = SF_UPSTREAM_R32((uint32)payload + 28u);
+        if (callback)
+            SF_UPSTREAM_CALLBACK3(callback, (uint32)a1, 0x80000000u,
+                SF_UPSTREAM_R32((uint32)payload + 36u));
+    }
+    SF_UPSTREAM_LIST_DETACH((uint32)a1 + 32u, SF_UPSTREAM_R32((uint32)payload));
+    *SF_DRAFT_PTR(sint16, (uint32)payload + 4u) = -1;
+    flags = SF_UPSTREAM_R32((uint32)payload + 8u);
+    SF_UPSTREAM_W32((uint32)payload, 0u);
+    SF_UPSTREAM_W32((uint32)payload + 44u, 0xffffffffu);
+    SF_UPSTREAM_W32((uint32)payload + 8u, flags & 0xafffffffu);
+    return 0;
+}
+
 sint32 EGSDisplayGetHA(sint32 a1, sint32 a2)
 {
     FUNCTION_MARKER(0x800CB6DCu, "SCUS_942.40");

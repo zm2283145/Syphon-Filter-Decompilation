@@ -377,21 +377,15 @@ sint32 sub_8007EC08(sint32 a1, sint8 a2, sint8 a3)
 
 uint32 sf_EGSDisplayHAGetHipMotionArray(sint32 a1)
 {
-    FUNCTION_MARKER(0x800CB764u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    int v1;
-    uint8 *result;
-    uint8 *v3;
-    v1 = *SF_DRAFT_PTR(_DWORD, (a1 + 12));
-    result = 0;
-    if ((uint16)*SF_DRAFT_PTR(_DWORD, (v1 - 4)) == 61423)
+    uint32 block = SF_UPSTREAM_R32((uint32)a1 + 12u);
+    sint32 tag = SF_UPSTREAM_RS32(block - 4u);
+    if ((uint16)tag == 0xefefu)
     {
-        v3 = SF_DRAFT_PTR(uint8, (v1 - (((*SF_DRAFT_PTR(int, (v1 - 4)) >> 8) & 0xFF00) + HIBYTE(*SF_DRAFT_PTR(_DWORD, (v1 - 4))))));
-        result = 0;
-        if (*v3 == 234)
-            return sf_draft_guest_address(v3 + 4);
+        uint32 header = block - (((tag >> 8) & 0xff00u) + ((uint32)tag >> 24));
+        if (*SF_DRAFT_PTR(uint8, header) == 234u)
+            return header + 4u;
     }
-    return sf_draft_guest_address(result);
+    return 0u;
 }
 
 /* sf_EGSFileGetBufferSize moved to s/egsfile.c. */

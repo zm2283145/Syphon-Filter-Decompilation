@@ -1,0 +1,429 @@
+{
+  "status": "Existing SF1 animation source verified by integrated complete actual C and dual-host original/native/canonical guest/dispatcher comparisons; publication gates separately required.",
+  "implementation_origin": "Own pinned existing SF1 source, not a peer import.",
+  "functions": [
+    {
+      "name": "EGSDisplayHAGetHipMotionArray",
+      "upstream_name": "sub_800CB764",
+      "upstream_file": "src/game_batch35.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "2a0aa6eb806deed67a5315afe1b7209a78cbad34a7a17010d84961de53237d50",
+      "native_definition_sha256": "71ade6a59a36fe60c13ddd5f3eeab8c939f71cd2ce285d1da7398b36a2c7d332",
+      "guest_definition_sha256": "bd97383c67501ca3be4b45d32a0092da77e0fe2a684d34d79ae7078b435d4ca7",
+      "retail": "0x800cb764",
+      "prototype": "0x800c5f48",
+      "size": 76,
+      "argument_count": 1,
+      "returns_value": true,
+      "declared_native_signature": "uint32 EGSDisplayHAGetHipMotionArray(sint32 a1)",
+      "declared_guest_signature": "uint32 sf_EGSDisplayHAGetHipMotionArray(sint32 a1)",
+      "body_transformations": [
+        "Keep the entire unsigned byte-swapped upper16 displacement inside wrapping subtraction; tag test is the low halfwordEFEF, then require header byteEA and return its guest address+4.",
+        "Use explicit signed tag right shift and unsigned guest address arithmetic rather than a host pointer or signed-overflow-dependent retained draft. Root16B/tag4B/header1B are minimum authored views; no array extent inferred.",
+        "No assembly, constraints, fixed registers, dummy frame, copied instructions, new runtime owner or toolchain change. Original declarations/locals/physical folder remain unknown."
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "target_sha256": "57fc9763734fe404d383c4282ce7179c1af995e30c16669c18d3c7bbcf1940ef",
+      "prototype_target_sha256": "57fc9763734fe404d383c4282ce7179c1af995e30c16669c18d3c7bbcf1940ef",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "EGSDisplayHAStop",
+      "upstream_name": "sub_800CB994",
+      "upstream_file": "src/game_batch48.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "f0b88d4d2258c21036c3ccb30b6668f98f872f8a7595eea735c1dd3487ed1671",
+      "native_definition_sha256": "52512dd75b41a82c128569283e4b8d2870ae10ee233313d2d189bf49fc8e63a6",
+      "guest_definition_sha256": "99e1e3b47214a86f233789ccdc67b62f45c121969f077c82ca2e57094cb1c35b",
+      "retail": "0x800cb994",
+      "prototype": "0x800c618c",
+      "size": 160,
+      "argument_count": 2,
+      "returns_value": true,
+      "declared_native_signature": "sint32 EGSDisplayHAStop(sint32 a1, sint32 a2)",
+      "declared_guest_signature": "sint32 sf_EGSDisplayHAStop(sint32 a1, sint32 a2)",
+      "body_transformations": [
+        "Natural early missing-payload exit returns45; preserve conditional callback(root,80000000,full payload+36 word) before reloading payload+0 for real list removal.",
+        "After removal write signed halfword-1 at+4, capture flags+8, clear+0, write-1 at+44, clear flag bits50000000 and return0. Minimum payload48B is not an allocation/type claim.",
+        "Compile-time bindings call the already verified actual GetHA/ListRemove entries; host paths use existing retained guest-word callees and the existing guest-call owner, never cast a guest callback token to a native function pointer.",
+        "Actual ListRemove is164B retail but112B prototype. The independent behavior proof must load each complete genuine body, never assume equal cross-version intervals.",
+        "No assembly, constraints, fixed registers, dummy frame, copied instructions, new runtime owner or toolchain change. Original declarations/locals/physical folder remain unknown."
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "target_sha256": "8acc4222947daaf77eefaeef3ac010309874539833c6636479c9a8223c9322ab",
+      "prototype_target_sha256": "6e2625fcc72909c68ad0d85ccf2eb391334eed6db419ca6812bbc83ab2eacd02",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    }
+  ],
+  "new_exact_functions": 2,
+  "new_exact_bytes": 236,
+  "configured_exact_functions": 202,
+  "configured_exact_bytes": 20144,
+  "entry_evidence": {
+    "EGSDisplayHAGetHipMotionArray": {
+      "retail-1.0": {
+        "address": "0x800cb764",
+        "size": 76,
+        "target_sha256": "57fc9763734fe404d383c4282ce7179c1af995e30c16669c18d3c7bbcf1940ef",
+        "full_byte_hits": [
+          "0x800cb764"
+        ],
+        "prototype_next_named_entry": "0x800c5f94",
+        "aligned_direct_jal_reference_sites": [
+          "0x80028cfc"
+        ],
+        "return_offsets": [
+          68
+        ],
+        "gp_word_reads": [],
+        "branches": [
+          {
+            "offset": "0x14",
+            "target": "0x800cb7a8",
+            "internal": true
+          },
+          {
+            "offset": "0x38",
+            "target": "0x800cb7a8",
+            "internal": true
+          }
+        ],
+        "reference_scan_start": "0x8001457c",
+        "reference_scan_end_exclusive": "0x801028a4"
+      },
+      "prototype-1998-11-11": {
+        "address": "0x800c5f48",
+        "size": 76,
+        "target_sha256": "57fc9763734fe404d383c4282ce7179c1af995e30c16669c18d3c7bbcf1940ef",
+        "full_byte_hits": [
+          "0x800c5f48"
+        ],
+        "prototype_next_named_entry": "0x800c5f94",
+        "aligned_direct_jal_reference_sites": [
+          "0x8002a154"
+        ],
+        "return_offsets": [
+          68
+        ],
+        "gp_word_reads": [],
+        "branches": [
+          {
+            "offset": "0x14",
+            "target": "0x800c5f8c",
+            "internal": true
+          },
+          {
+            "offset": "0x38",
+            "target": "0x800c5f8c",
+            "internal": true
+          }
+        ],
+        "reference_scan_start": "0x80014408",
+        "reference_scan_end_exclusive": "0x800fc8e4"
+      }
+    },
+    "EGSDisplayHAStop": {
+      "retail-1.0": {
+        "address": "0x800cb994",
+        "size": 160,
+        "target_sha256": "8acc4222947daaf77eefaeef3ac010309874539833c6636479c9a8223c9322ab",
+        "full_byte_hits": [
+          "0x800cb994"
+        ],
+        "closed_branches": [
+          {
+            "offset": 28,
+            "target_offset": 136
+          },
+          {
+            "offset": 44,
+            "target_offset": 80
+          },
+          {
+            "offset": 60,
+            "target_offset": 80
+          }
+        ],
+        "direct_calls": [
+          {
+            "offset": 16,
+            "target": "0x800cb6dc"
+          },
+          {
+            "offset": 84,
+            "target": "0x800de6e0"
+          }
+        ],
+        "indirect_calls": 1,
+        "original_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e"
+      },
+      "prototype-1998-11-11": {
+        "address": "0x800c618c",
+        "size": 160,
+        "target_sha256": "6e2625fcc72909c68ad0d85ccf2eb391334eed6db419ca6812bbc83ab2eacd02",
+        "full_byte_hits": [
+          "0x800c618c"
+        ],
+        "closed_branches": [
+          {
+            "offset": 28,
+            "target_offset": 136
+          },
+          {
+            "offset": 44,
+            "target_offset": 80
+          },
+          {
+            "offset": 60,
+            "target_offset": 80
+          }
+        ],
+        "direct_calls": [
+          {
+            "offset": 16,
+            "target": "0x800c5ec0"
+          },
+          {
+            "offset": 84,
+            "target": "0x800d8384"
+          }
+        ],
+        "indirect_calls": 1,
+        "original_executable_sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85"
+      }
+    }
+  },
+  "ordinary_ram_bindings": [],
+  "definition_consolidations": [
+    {
+      "name": "sf_EGSDisplayHAGetHipMotionArray",
+      "before": 2,
+      "after": 1,
+      "retained_owner": "src/xport/game_batch35.c",
+      "removed_owner": "src/xport/game_batch38.c",
+      "previous_declarations": [
+        "uint32 sf_EGSDisplayHAGetHipMotionArray(sint32 a1)",
+        "uint32 sf_EGSDisplayHAGetHipMotionArray(sint32 a1)"
+      ],
+      "removed_current_definition_sha256": "edae772676e2b8a7d68af0c265dab84672c142cee51d61349e50f7870bc25174",
+      "removed_upstream_definition_sha256": "0c13c1621a668435eab9cb68c4c68650c70d4126dbc7862bd59e257a2902938f",
+      "removed_source_preserved_at_commit": "969baeb2b1c8b845e5b9fc9738676b22a39a2550",
+      "reason": "Production project lists batch35 only. Batch38's unlisted unverified draft is NOT equivalent: it adds rather than subtracts the low displacement byte and retains a malformed raw dereference/native pointer return. Preserve exact prior source in Git and its hashes; keep the independently verified canonical batch35 as sole owner. No unchanged-draft equivalence claim."
+    }
+  ],
+  "validation": {
+    "focused_windows": {
+      "passed": 991,
+      "seconds": 121.98
+    },
+    "call_interpreter_windows": {
+      "passed": 31,
+      "seconds": 0.09
+    },
+    "focused_linux": {
+      "passed": 991,
+      "seconds": 203.03
+    },
+    "call_interpreter_linux": {
+      "passed": 31,
+      "seconds": 2.11
+    },
+    "selected_production_probes": 4,
+    "selected_production_exact": 4,
+    "compiler": "gcc-2.7.2-psx",
+    "scope": "All49 reused algorithms against authenticated original/native/canonical retained guest/guarded dispatcher, ordinary1024 and retained high-window64 cases per input/path. Hip covers invalid tags, header discriminators, byte-swapped offsets and header/tag overlap. Stop executes both complete real version-correct direct callees, isolates only its unverified callback, checks full callback words0/1/80000000/ffffffff and all four callback effects, including changing the removal node, clearing the root and rewriting flags/context.",
+    "regression": "31 authored interpreter checks per host, including four added cases for real JALR semantics, target/link-register alias, delay slots, callee-saved state and rejection of non-O32 hooks. No instruction budget, matcher, real-callee binding or input identity relaxed.",
+    "publication_gates": "All8 genuine actual reports and fresh ROM-free cache-disabled rebuilds plus completed-report/accounting/version/naming/source/index gates and actual personal-main verification are required before publication."
+  },
+  "source_ownership": "Retained batch35/48 are not original physical source attribution; original local/type/declaration/allocation claims remain unknown.",
+  "exclusions": "HMD164 natural compilers remain nonmatching; CAS136 natural132B forms remain nonmatching; TransMatrix36/48 boundary unresolved. All prior particle/primitive/movement/event/boundary negatives and peer-only C remain uncredited.",
+  "remaining_upstream": {
+    "non_abort_source_work_items": 1281,
+    "raw_equal_unpromoted": 25,
+    "compiled_nonmatches": 117,
+    "context_blockers": 19,
+    "bounded_consumed": [
+      "EGSDisplayHAGetHipMotionArray"
+    ],
+    "scope": "Only the named matching entries actually in the old bounded leaf audit reduce its remainder. HAStop is independently authenticated outside that leaf audit."
+  },
+  "compiler_probe_summary": [
+    {
+      "name": "EGSDisplayHAGetHipMotionArray",
+      "build": "retail-1.0",
+      "exact": true,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "57fc9763734fe404d383c4282ce7179c1af995e30c16669c18d3c7bbcf1940ef",
+      "compiled_sha256": "57fc9763734fe404d383c4282ce7179c1af995e30c16669c18d3c7bbcf1940ef",
+      "evidence": "local/probes/round37-integrated-retail-1.0-EGSDisplayHAGetHipMotionArray/results.json"
+    },
+    {
+      "name": "EGSDisplayHAGetHipMotionArray",
+      "build": "prototype-1998-11-11",
+      "exact": true,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "57fc9763734fe404d383c4282ce7179c1af995e30c16669c18d3c7bbcf1940ef",
+      "compiled_sha256": "57fc9763734fe404d383c4282ce7179c1af995e30c16669c18d3c7bbcf1940ef",
+      "evidence": "local/probes/round37-integrated-prototype-1998-11-11-EGSDisplayHAGetHipMotionArray/results.json"
+    },
+    {
+      "name": "EGSDisplayHAStop",
+      "build": "retail-1.0",
+      "exact": true,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "8acc4222947daaf77eefaeef3ac010309874539833c6636479c9a8223c9322ab",
+      "compiled_sha256": "8acc4222947daaf77eefaeef3ac010309874539833c6636479c9a8223c9322ab",
+      "evidence": "local/probes/round37-integrated-retail-1.0-EGSDisplayHAStop/results.json"
+    },
+    {
+      "name": "EGSDisplayHAStop",
+      "build": "prototype-1998-11-11",
+      "exact": true,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "6e2625fcc72909c68ad0d85ccf2eb391334eed6db419ca6812bbc83ab2eacd02",
+      "compiled_sha256": "6e2625fcc72909c68ad0d85ccf2eb391334eed6db419ca6812bbc83ab2eacd02",
+      "evidence": "local/probes/round37-integrated-prototype-1998-11-11-EGSDisplayHAStop/results.json"
+    }
+  ],
+  "independently_decoded_accesses": {
+    "EGSDisplayHAGetHipMotionArray": {
+      "retail-1.0": {
+        "root_minimum_bytes": 16,
+        "tag_minimum_bytes": 4,
+        "header_minimum_bytes": 1,
+        "tag": "Read block=root+12 then signed32 tag at block-4; require low16EFEF.",
+        "offset": "Wrapping subtraction of the byte-swapped upper16; both bytes are subtracted.",
+        "return_word": "Only header byteEA returns full guest header+4, otherwise0; no allocation/array extent inferred.",
+        "closed_branches": [
+          {
+            "offset": 20,
+            "target_offset": 68
+          },
+          {
+            "offset": 56,
+            "target_offset": 68
+          }
+        ],
+        "direct_calls": [],
+        "indirect_call_offsets": []
+      },
+      "prototype-1998-11-11": {
+        "root_minimum_bytes": 16,
+        "tag_minimum_bytes": 4,
+        "header_minimum_bytes": 1,
+        "tag": "Read block=root+12 then signed32 tag at block-4; require low16EFEF.",
+        "offset": "Wrapping subtraction of the byte-swapped upper16; both bytes are subtracted.",
+        "return_word": "Only header byteEA returns full guest header+4, otherwise0; no allocation/array extent inferred.",
+        "closed_branches": [
+          {
+            "offset": 20,
+            "target_offset": 68
+          },
+          {
+            "offset": 56,
+            "target_offset": 68
+          }
+        ],
+        "direct_calls": [],
+        "indirect_call_offsets": []
+      }
+    },
+    "EGSDisplayHAStop": {
+      "retail-1.0": {
+        "root_minimum_bytes": 36,
+        "payload_minimum_bytes": 48,
+        "missing_status": 45,
+        "success_status": 0,
+        "callback": "If signed payload+32<0 and payload+28 nonzero, call(root,80000000,full payload+36 word). Callback return ignored; reload payload+0 AFTER callback.",
+        "removal": "Execute genuine GetHA68 then genuine ListRemove112 prototype/164 retail; latter preserves its version-specific validation/state semantics. Already credited callees add no C bytes.",
+        "writes": "After removal: halfword-1 at+4; load flags+8; clear+0; word-1 at+44; flags&afffffff at+8.",
+        "callback_credit": "None. Authored7ffe0100 is a test-only unverified three-word boundary, not a recovered executable entry.",
+        "closed_branches": [
+          {
+            "offset": 28,
+            "target_offset": 136
+          },
+          {
+            "offset": 44,
+            "target_offset": 80
+          },
+          {
+            "offset": 60,
+            "target_offset": 80
+          }
+        ],
+        "direct_calls": [
+          {
+            "offset": 16,
+            "target": "0x800cb6dc"
+          },
+          {
+            "offset": 84,
+            "target": "0x800de6e0"
+          }
+        ],
+        "indirect_call_offsets": [
+          72
+        ]
+      },
+      "prototype-1998-11-11": {
+        "root_minimum_bytes": 36,
+        "payload_minimum_bytes": 48,
+        "missing_status": 45,
+        "success_status": 0,
+        "callback": "If signed payload+32<0 and payload+28 nonzero, call(root,80000000,full payload+36 word). Callback return ignored; reload payload+0 AFTER callback.",
+        "removal": "Execute genuine GetHA68 then genuine ListRemove112 prototype/164 retail; latter preserves its version-specific validation/state semantics. Already credited callees add no C bytes.",
+        "writes": "After removal: halfword-1 at+4; load flags+8; clear+0; word-1 at+44; flags&afffffff at+8.",
+        "callback_credit": "None. Authored7ffe0100 is a test-only unverified three-word boundary, not a recovered executable entry.",
+        "closed_branches": [
+          {
+            "offset": 28,
+            "target_offset": 136
+          },
+          {
+            "offset": 44,
+            "target_offset": 80
+          },
+          {
+            "offset": 60,
+            "target_offset": 80
+          }
+        ],
+        "direct_calls": [
+          {
+            "offset": 16,
+            "target": "0x800c5ec0"
+          },
+          {
+            "offset": 84,
+            "target": "0x800d8384"
+          }
+        ],
+        "indirect_call_offsets": [
+          72
+        ]
+      }
+    }
+  },
+  "caller_abi_review": [
+    "Complete160B Stop is itself an independently verified caller of the already verified68B GetHA. Full root/selector words flow to GetHA; its returned payload is checked before dereference.",
+    "The actual indirect call sets three word arguments, not a native host pointer. The callback can change memory; node and flags are read after it, and real list removal runs before the final field writes.",
+    "Source signatures are authored observed-word views; prototype symbols name entries, not recovered original types or physical folders."
+  ],
+  "behavior_notes": [
+    "Canonical native/batch35/batch48 definitions agree after recorded name normalization. Batch38's removed draft is explicitly non-equivalent; original source hashes and pinned Git lineage are retained.",
+    "No new data allocation, ordinary-RAM global, callback/runtime owner or SDK C credit. Test-only interface boundary uses an authored sentinel, never copies executable code or treats an opaque token as a native function pointer.",
+    "Pinned SF208cc window source and SF37d32 text/pause source were incrementally Git-blob verified as leads only. Newer SF25ee/SF3a2f pins remain independent leads, not imports or automatic SF1 matches."
+  ],
+  "original_comparisons": {
+    "new": 19584,
+    "cumulative": 2691210,
+    "input_instances": 3,
+    "distinct_executable_hashes": 2,
+    "scope": "Two new functions, prototype/supplied retail base/explicitly identical US alias, three paths and ordinary1024+high64 cases. Host reruns, guards, prior callees/functions and exploration are not counted again."
+  }
+}

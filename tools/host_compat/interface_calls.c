@@ -62,6 +62,8 @@ uint32_t sf_draft_call(uint32_t target, uint32_t argc, const uint32_t *args)
     uint32_t kind, required;
     uintptr_t a=0, b=0, c=0, d=0;
     switch (target) {
+    /* Authored test-only three-word callback, not an actual executable entry. */
+    case 0x7FFE0100u: kind=10; required=3; break;
 #ifdef SF_PROTOTYPE_19981111
     case 0x800469F8u: kind=1; required=1; break;
     case 0x80046A84u: kind=2; required=1; break;

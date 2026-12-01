@@ -1789,3 +1789,65 @@ remain excluded. GetTPage's60B audit versus64B MAP interval and
 InterfaceDeleteBomb's72B versus376B interval remain unresolved, not assumed
 padding or complete entry proofs. No peer bytes, SDK boundary gaps or private
 compiler trials inflate coverage. See [batch evidence](../config/reconstruction_batch36.json).
+
+## Existing-source animation lookup and stop (batch37)
+
+Two more existing SF1 routines add236 exact bytes, bringing the US main core
+to **202 routines /20,144 bytes (2.0647%)**. Both complete C bodies independently
+match the actual retail and prototype executables with natural
+`gcc-2.7.2-psx`, default assembler settings and no assembly, register constraints,
+fixed registers, dummy stack frame or altered matcher.
+
+| Routine | Retail | Prototype | Bytes |
+| --- | --- | --- | ---: |
+| `EGSDisplayHAGetHipMotionArray` | `0x800CB764` | `0x800C5F48` | 76 |
+| `EGSDisplayHAStop` | `0x800CB994` | `0x800C618C` | 160 |
+
+The hip lookup reads the block at root+12, requires low tag halfwordEFEF at
+block-4, subtracts **both** bytes of the byte-swapped upper16 displacement,
+and returns header+4 only for header byteEA. The authored minimum views are
+root16B/tag4B/header1B, not original structures or an array allocation.
+The unlisted batch38 draft instead added one offset byte and retained a
+malformed raw dereference/native pointer return. Its consolidation under the
+verified batch35 owner records both original and current hashes and a pinned
+Git revision; it is explicitly not an unchanged-equivalence claim.
+
+Stop calls the already verified GetHA with both full argument words and
+returns45 for a null result. A negative signed payload+32 and nonzero
+callback+28 invoke the callback with `(root,0x80000000,payload_word_36)`.
+The removal node is reloaded from payload+0 **after** that call.
+Real list removal precedes the halfword-1 at+4, flags load at+8, cleared+0,
+word-1 at+44 and flags maskAFFFFFFF; success returns0. Payload48B is only a
+minimum view. Both entire genuine direct callees execute in the original
+behavior checks: GetHA68B and the **different** ListRemove164B retail/112B
+prototype bodies. These existing callees receive no additional C credit.
+
+Only the indirect callback is an explicit unverified boundary. Its authored
+test token is not an executable entry. All three native words are compared
+against the original call, including0/1/80000000/FFFFFFFF context values.
+Four callback effects exercise post-call node/flags reloads, changed removal
+nodes, cleared list heads and rewritten context. Native paths retain the
+existing guest-call owner, never call a guest32 token as a native function
+pointer and add no new runtime/storage owner.
+
+All991 focused checks pass per host on Windows and Linux, plus31 authored
+call-interpreter checks. The latter include real JALR target/link and delay-slot
+semantics, a target/link-register alias and explicit rejection of non-O32
+hooks. No actual instruction budget or real-callee validation is relaxed.
+The final hip fixture keeps tag word loads aligned even for unaligned byte
+headers and includes negative full tags; all20 affected checks additionally
+pass per host after this input refinement. The two functions add19,584
+original comparisons once, for2,691,210 cumulative. Reruns, guards, existing
+callees and private exploration are not counted again.
+
+All eight genuine actual reports and fresh cache-disabled ROM-free rebuilds
+pass. All81 final accounting/source/version checks pass per host on Windows
+and Linux; the complete-index source-only gate is required before publication.
+The completed US report measures293 build groups, not202 original files.
+The upstream subset is49 implementations /2,988B;1,281 non-abort
+source work items remain. The bounded remainder is25 raw-equal candidates,
+117 nonmatches and19 context blockers; Stop was outside that leaf audit.
+HMD164 and CAS136 natural compiler residuals remain nonmatches, and the
+TransMatrix36/48 boundary disagreement is unresolved. No peer import,
+unverified callback or private trial increases these totals.
+See [batch evidence](../config/reconstruction_batch37.json).

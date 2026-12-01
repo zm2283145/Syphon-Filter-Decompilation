@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.0404732,
+    "fuzzy_match_percent": 2.0646622,
     "total_code": "975656",
-    "matched_code": "19908",
-    "matched_code_percent": 2.0404735,
+    "matched_code": "20144",
+    "matched_code_percent": 2.064662,
     "matched_data_percent": 100.0,
     "total_functions": 1972,
-    "matched_functions": 200,
-    "matched_functions_percent": 10.141988,
+    "matched_functions": 202,
+    "matched_functions_percent": 10.243407,
     "complete_data_percent": 100.0,
-    "total_units": 290
+    "total_units": 293
   },
   "units": [
     {
@@ -12499,18 +12499,24 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800CB764",
+      "name": "core/EGSDisplayHAGetHipMotionArray",
       "measures": {
-        "total_code": "1964",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "76",
+        "matched_code": "76",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 9,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "1964",
+          "size": "76",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -12518,56 +12524,133 @@
         {
           "name": "EGSDisplayHAGetHipMotionArray",
           "size": "76",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/upstream_named_reuse.c"
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_800CB7B0",
+      "measures": {
+        "total_code": "484",
+        "matched_data_percent": 100.0,
+        "total_functions": 3,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "484",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_800CB7B0",
           "size": "408",
           "metadata": {},
-          "address": "76"
+          "address": "0"
         },
         {
           "name": "sub_800CB948",
           "size": "36",
           "metadata": {},
-          "address": "484"
+          "address": "408"
         },
         {
           "name": "sub_800CB96C",
           "size": "40",
           "metadata": {},
-          "address": "520"
-        },
+          "address": "444"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport"
+      }
+    },
+    {
+      "name": "core/EGSDisplayHAStop",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "160",
+        "matched_code": "160",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "160",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "EGSDisplayHAStop",
           "size": "160",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "560"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/upstream_named_reuse.c"
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_800CBA34",
+      "measures": {
+        "total_code": "1244",
+        "matched_data_percent": 100.0,
+        "total_functions": 4,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1244",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_800CBA34",
           "size": "420",
           "metadata": {},
-          "address": "720"
+          "address": "0"
         },
         {
           "name": "EGSDisplayRegisterHMD",
           "size": "164",
           "metadata": {},
-          "address": "1140"
+          "address": "420"
         },
         {
           "name": "sub_800CBC7C",
           "size": "60",
           "metadata": {},
-          "address": "1304"
+          "address": "584"
         },
         {
           "name": "sub_800CBCB8",
           "size": "600",
           "metadata": {},
-          "address": "1364"
+          "address": "644"
         }
       ],
       "metadata": {

@@ -53,6 +53,42 @@ def test_loaded_callee_executes_real_instructions_and_returns_to_caller():
     assert value == 13
 
 
+@pytest.mark.parametrize('link_register', [31, 4])
+def test_jalr_reads_target_before_link_write_and_executes_delay_slots(link_register):
+    base, entry, target = 0x10000000, 0x80010000, 0x80011000
+    caller = packed(register(0x21,31,0,17), register(9,4,0,link_register),
+                    immediate(9,0,2,7), register(8,17,0,0), immediate(9,2,2,1))
+    callee = packed(register(0x21,link_register,0,3),
+                    register(8,link_register,0,0), immediate(9,2,2,2))
+    registers, trace = [], []
+    value, _ = execute(caller,entry,[target],bytearray(16),base,
+                       code_regions={target:callee},registers_out=registers,call_trace=trace)
+    assert value == 10 and registers[3] == entry+12
+    assert len(trace) == 1 and trace[0][0] == target
+    assert trace[0][1][0] == (entry+12 if link_register==4 else target)
+
+
+def test_jalr_hook_observes_delay_slot_and_preserves_callee_saved_state():
+    base, entry, target = 0x10000000, 0x80010000, 0x80011000
+    caller = bytearray(caller_fixture(target))
+    caller[12:16] = packed(register(9,7,0,31))
+    trace, observed = [], []
+    def hook(arguments,memory,memory_base):
+        observed.append(arguments[0])
+        return 10
+    value, _ = execute(bytes(caller),entry,[1,0,0,target],bytearray(256),base,
+                       stack_pointer=base+256,hooks={target:hook},call_trace=trace)
+    assert value == 12 and observed == [2]
+    assert [(address,args[0])for address,args in trace] == [(target,2)]
+
+
+def test_jalr_hook_rejects_non_o32_link_register():
+    target=0x80011000
+    with pytest.raises(ValueError,match='O32 ra'):
+        execute(packed(register(9,4,0,4),0),0x80010000,[target],
+                bytearray(16),0x10000000,hooks={target:lambda *args:0})
+
+
 def test_hooks_cannot_replace_loaded_original_code():
     with pytest.raises(ValueError, match='must not replace'):
         execute(packed(0), 0x80010000, [], bytearray(16), 0x10000000,

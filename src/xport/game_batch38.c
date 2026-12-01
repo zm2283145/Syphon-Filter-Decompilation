@@ -359,24 +359,7 @@ sint32 sub_8007EC08(sint32 a1, sint8 a2, sint8 a3)
     return result;
 }
 
-uint32 sf_EGSDisplayHAGetHipMotionArray(sint32 a1)
-{
-    FUNCTION_MARKER(0x800CB764u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    int v1;
-    uint8 *result;
-    uint8 *v3;
-    v1 = *SF_DRAFT_PTR(_DWORD, (a1 + 12));
-    result = 0;
-    if ((uint16)*SF_DRAFT_PTR(_DWORD, (v1 - 4)) == 61423)
-    {
-        v3 = SF_DRAFT_PTR(uint8, (v1 - (((*(int *))(v1 - 4) >> 8) & 0xFF00) + HIBYTE(*SF_DRAFT_PTR(_DWORD, (v1 - 4)))));
-        result = 0;
-        if (*v3 == 234)
-            return v3 + 4;
-    }
-    return sf_draft_guest_address(result);
-}
+/* Non-equivalent unverified HipMotionArray draft consolidated under game_batch35.c. */
 
 /* sf_EGSFileGetBufferSize moved to s/egsfile.c. */
 

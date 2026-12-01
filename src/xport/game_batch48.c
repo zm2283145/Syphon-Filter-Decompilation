@@ -1,5 +1,6 @@
 #include "symbol_addresses.h"
 #include "game_draft.h"
+#include "sf/upstream_reuse_ram.h"
 uint32 sf_draft_call(uint32 target, uint32 argc, const uint32 *args);
 /* TODO Resolve exact missing SDK declarations and adapters */
 extern uint32 sub_80086540(uint16 item, uint32 delay);
@@ -861,33 +862,24 @@ sint32 sf_GameCameraSetModeFixedDirection(unsigned __int8 a1, sint32 a2, sint8 a
     return 1;
 }
 
-// FUNCTION_MARKER 0x800CB994u 0x800cb994
-/* TODO Unverified semantic draft; resolve SDK and guest object adapters */
 sint32 sf_EGSDisplayHAStop(sint32 a1, sint32 a2)
 {
-    FUNCTION_MARKER(0x800CB994u, "SCUS_942.40");
-    int v3;
-    int result;
-    uint32 v5;
-    int v6;
-
-    v3 = sf_EGSDisplayGetHA(a1, a2);
-    result = 45;
-    if (v3)
+    uint32 callback, flags;
+    sint32 payload = SF_UPSTREAM_HA_LOOKUP(a1, a2);
+    if (!payload)
+        return 45;
+    if (SF_UPSTREAM_RS32((uint32)payload + 32u) < 0)
     {
-        if (*SF_DRAFT_PTR(int, (v3 + 32)) < 0)
-        {
-            v5 = r_u32((uint32)v3 + 28u);
-            if (v5)
-                sf_draft_call(v5, 3u, (const uint32[]){(uint32)a1, 0x80000000u, r_u32((uint32)v3 + 36u)});
-        }
-        sf_EGSListRemove(a1 + 32u, r_u32((uint32)v3));
-        result = 0;
-        *SF_DRAFT_PTR(_WORD, (v3 + 4)) = -1;
-        v6 = *SF_DRAFT_PTR(_DWORD, (v3 + 8));
-        *SF_DRAFT_PTR(_DWORD, v3) = 0;
-        *SF_DRAFT_PTR(_DWORD, (v3 + 44)) = -1;
-        *SF_DRAFT_PTR(_DWORD, (v3 + 8)) = v6 & 0xAFFFFFFF;
+        callback = SF_UPSTREAM_R32((uint32)payload + 28u);
+        if (callback)
+            SF_UPSTREAM_CALLBACK3(callback, (uint32)a1, 0x80000000u,
+                SF_UPSTREAM_R32((uint32)payload + 36u));
     }
-    return result;
+    SF_UPSTREAM_LIST_DETACH((uint32)a1 + 32u, SF_UPSTREAM_R32((uint32)payload));
+    *SF_DRAFT_PTR(sint16, (uint32)payload + 4u) = -1;
+    flags = SF_UPSTREAM_R32((uint32)payload + 8u);
+    SF_UPSTREAM_W32((uint32)payload, 0u);
+    SF_UPSTREAM_W32((uint32)payload + 44u, 0xffffffffu);
+    SF_UPSTREAM_W32((uint32)payload + 8u, flags & 0xafffffffu);
+    return 0;
 }

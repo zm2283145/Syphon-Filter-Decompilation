@@ -47,6 +47,40 @@ def invoke(lib,name,path,args):
     if row['returns_value']:return returned.value
     assert returned.value==0 # authored void-dispatch policy, not original v0
     return None
+
+HA_CALLBACK=0x7ffe0100
+HA_HOOK=ctypes.CFUNCTYPE(ctypes.c_size_t,U32,*([ctypes.c_size_t]*4))
+
+@lru_cache(maxsize=None)
+def animation_callees(version):
+    proto=version.startswith('prototype')
+    manifest=json.loads((ROOT/'config/recovered_functions.json').read_text())
+    slots={r['name']:r for r in json.loads((ROOT/'config/ps1_matching.json').read_text())['functions']}
+    image=exe_info(ROOT/'analysis'/version/'extracted/SCUS_942.40')
+    assert image['sha256']==manifest['prototype_exe_sha256'if proto else'retail_exe_sha256']
+    regions={}
+    for name in ['EGSDisplayGetHA','EGSListRemove']:
+        row=next(r for r in manifest['functions']if r['name']==name)
+        entry=int(row['prototype'if proto else'retail'],0)
+        size=row.get('prototype_size',row['size'])if proto else row['size']
+        code=image['data'][entry-image['load']:entry-image['load']+size]
+        assert __import__('hashlib').sha256(code).hexdigest()==slots[name]['prototype_target_sha256'if proto else'target_sha256']
+        regions[entry]=code
+    return regions
+
+def animation_callback_effect(case,base,write):
+    # Explicit unverified callback contract, shared only by the two call boundaries.
+    count=case%6
+    nodes=0x801e0000 if case//6%2 else base+0x400
+    effect=case//60%4
+    if effect==2:write(base+0x100+32,0)
+    for index in range(count):
+        payload=base+0x1000+index*64
+        if effect in [1,3]:write(payload,0 if effect==3 else nodes+(count-1)*16)
+        write(payload+8,0x5aa5ffff^(index<<16))
+        write(payload+28,0)
+        write(payload+36,0xdeadbeef)
+
 def setup(name,case,heap,base,rng,addresses):
     row=META[name];args=[rng.getrandbits(32)for _ in range(row['argument_count'])];obj=base+0x100
     def write(a,v):struct.pack_into('<I',heap,a-base,v&MASK)
@@ -59,7 +93,41 @@ def setup(name,case,heap,base,rng,addresses):
     globals[addresses[16]]=bytearray(rng.randbytes(72))
     globals[addresses[17]]=bytearray(rng.randbytes(48))
     if args:args[0]=obj
-    if name=='EGSDisplayGetHA':
+    if name=='EGSDisplayHAGetHipMotionArray':
+        offset=[0,1,4,0x100,0x102,0x1234,0x1afc][case//8%7]
+        # The byte header may be unaligned; the actual tag LW must remain aligned.
+        header=base+0x1000+(-offset&3)
+        block=header+offset
+        tag=((offset&255)<<24)|((offset>>8)<<16)|[0xefef,0xefee,0xffff,0][case%4]
+        write(obj+12,block)
+        heap[header-base]=[0xea,0,0xff][case//4%3]
+        write(block-4,tag)
+    elif name=='EGSDisplayHAStop':
+        count=case%6
+        nodes=0x801e0000 if case//6%2 else base+0x400
+        globals[0x801e0000]=bytearray(rng.randbytes(0x1000))
+        state=0x8010ff38 if addresses[0]==0x80110304 else 0x801165f8
+        globals[state-16]=bytearray(rng.randbytes(32))
+        struct.pack_into('<IH',globals[state-16],16,0x801e0800,case&65535)
+        def node_write(address,value):
+            if nodes==0x801e0000:struct.pack_into('<I',globals[nodes],address-nodes,value&MASK)
+            else:write(address,value)
+        desired=[0,1,-1,32767,32768,65535,-0x80000000,0x7fffffff,65536,rng.getrandbits(32)][case//6%10]
+        args[1]=desired&MASK
+        write(obj+32,nodes if count else 0)
+        for index in range(count):
+            node=nodes+index*16
+            payload=base+0x1000+index*64
+            node_write(node,0 if desired<0 and case//66%7==6 else payload)
+            node_write(node+4,node-16 if index else 0)
+            node_write(node+8,node+16 if index+1<count else 0)
+            write(payload,node)
+            kind=desired if index==case//66%6 and 0<=desired<=32767 else[-32768,-1,0,1,32767][(index+case)%5]
+            struct.pack_into('<h',heap,payload-base+4,kind)
+            write(payload+28,HA_CALLBACK if case//30%2 else 0)
+            write(payload+32,[0,1,0x7fffffff,0x80000000,MASK][case//6%5])
+            write(payload+36,[0,1,0x80000000,MASK,rng.getrandbits(32)][case//30%5])
+    elif name=='EGSDisplayGetHA':
         count=case%7
         desired=[-32768,-1,0,1,32767,32768,65535,65536,0x7fffffff,-0x80000000,ctypes.c_int32(rng.getrandbits(32)).value][case//7%11]
         args[1]=desired&MASK
@@ -261,18 +329,51 @@ def exercise(lib,version,name,path,base,size,physical,cases):
     code,entry,gp,addresses=original(version,name);stack=base+size-128;stop=size-256;rng=random.Random(name+version)
     callee_names={'SysSetMusicExciteLevel':['SetGlobalExcite'],'SysUpdateMusicExciteLevel':['GetGlobalExcite','SetGlobalExcite']}.get(name,[])
     callees={original(version,callee)[1]:original(version,callee)[0]for callee in callee_names}
+    if name=='EGSDisplayHAStop':callees=animation_callees(version)
+    callback_effects,callback_words=set(),set()
     for case in range(cases):
         initial=bytearray(rng.randbytes(size));args,globals=setup(name,case,initial,base,rng,addresses);expected=initial.copy();expected_globals={a:b.copy()for a,b in globals.items()};registers=[];calls=[]
+        expected_callbacks=[]
+        def original_callback(values,memory,memory_base):
+            expected_callbacks.append((0x10a,*values[:3],0))
+            animation_callback_effect(case,base,lambda a,v:struct.pack_into('<I',memory,a-base,v&MASK))
+            return 0x55aa7777
+        hooks={HA_CALLBACK:original_callback}if name=='EGSDisplayHAStop'else {}
         limit=512 if name=='EGSDisplayGetPointSector'else 256 if name in['FindSoundBlockByID','FindSoundBlockByNum']else 160
-        returned,_=execute(code,entry,args,expected,base,data_regions=expected_globals,global_pointer=gp,stack_pointer=stack,registers_out=registers,max_steps=limit,code_regions=callees,call_trace=calls)
-        assert [address for address,_ in calls]==list(callees),(version,name,path,case)
+        returned,_=execute(code,entry,args,expected,base,data_regions=expected_globals,global_pointer=gp,stack_pointer=stack,registers_out=registers,max_steps=limit,code_regions=callees,call_trace=calls,hooks=hooks)
+        expected_calls=list(callees)
+        if name=='EGSDisplayHAStop':
+            expected_calls=expected_calls[:1]if returned==45 else expected_calls
+            if expected_callbacks:
+                expected_calls.insert(1,HA_CALLBACK)
+                callback_effects.add(case//60%4)
+                callback_words.add(expected_callbacks[0][3])
+        assert [address for address,_ in calls]==expected_calls,(version,name,path,case)
         assert registers[16:24]==[0]*8 and registers[28]==gp and registers[29]==stack,(version,name,path,case)
         ctypes.memmove(physical,bytes(initial),size)
         for address,data in globals.items():ctypes.memmove(address,bytes(data),len(data))
-        actual=invoke(lib,name,path,args);detail=(version,name,path,case)
+        if name=='EGSDisplayHAStop':
+            observed=[]
+            def native_callback(kind,a,b,c,d):
+                observed.append((kind,a,b,c,d))
+                animation_callback_effect(case,base,lambda a,v:ctypes.memmove(physical+a-base,struct.pack('<I',v&MASK),4))
+                return 0x55aa7777
+            callback=HA_HOOK(native_callback)
+            setter=api(lib,'sf_test_interface_set_hook',[HA_HOOK],None)
+            setter(callback)
+            try:
+                actual=invoke(lib,name,path,args)
+                assert observed==expected_callbacks,(version,path,case)
+                assert api(lib,'sf_test_interface_errors')()==0
+            finally:setter(HA_HOOK())
+        else:actual=invoke(lib,name,path,args)
+        detail=(version,name,path,case)
         if META[name]['returns_value']:assert actual==returned,detail
         assert ctypes.string_at(physical,stop)==bytes(expected[:stop]),detail
         for address,data in expected_globals.items():assert ctypes.string_at(address,len(data))==bytes(data),detail
+    if name=='EGSDisplayHAStop'and cases>=1024:
+        assert callback_effects=={0,1,2,3}
+        assert {0,1,0x80000000,MASK}<=callback_words
 @pytest.mark.parametrize('prototype',[False,True])
 @pytest.mark.parametrize('path',PATHS)
 def test_radar_wrapped_zero_divisor_break(request,sandbox,psx_globals,prototype,path):
@@ -353,11 +454,11 @@ def test_dispatch_guards(request,psx_globals,sandbox,name,prototype):
             assert fn(int(row['retail'],0),1,args,result_pointer)==1
             assert ctypes.string_at(base,size)==bytes(expected)
             if result_pointer is not None:assert result.value==1
-    elif name in['EGSDisplayGetHA','InterfaceSetRadarWorldRadius']:
+    elif name in['EGSDisplayGetHA','InterfaceSetRadarWorldRadius','EGSDisplayHAGetHipMotionArray','EGSDisplayHAStop']:
         base,size=sandbox
         _,_,_,addresses=original('prototype-1998-11-11'if prototype else'retail-1.0',name)
         initial=bytearray(b'\xa5'*size)
-        values,regions=setup(name,93,initial,base,random.Random(name),addresses)
+        values,regions=setup(name,7 if name=='EGSDisplayHAStop'else 93,initial,base,random.Random(name),addresses)
         args[:]=values
         expected_regions={address:bytes(data)for address,data in regions.items()}
         ctypes.memmove(base,bytes(initial),size)

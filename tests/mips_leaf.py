@@ -142,6 +142,12 @@ def execute(code, entry, arguments, memory, memory_base, max_steps=256,
                 writes[rd] = value >> (registers[rs] & 31)
             elif fn == 8:
                 branch = registers[rs]
+            elif fn == 9:
+                branch = registers[rs]
+                if rd != 31 and branch in hooks:
+                    raise ValueError('A callee hook requires the O32 ra link register')
+                writes[rd] = pc + 8
+                pending_call = branch
             elif fn == 0x0d:
                 raise MipsBreak((instruction >> 6) & 0xfffff, pc)
             elif fn in (0x10, 0x12):
