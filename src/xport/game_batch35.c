@@ -281,18 +281,12 @@ sint32 sub_80085024(uint32 a1)
 sint32 sf_SysUpdateMusicExciteLevel(sint32 a1)
 {
     FUNCTION_MARKER(0x8006CF68u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
     int v2;
-    sint32 v3;
     v2 = (uint8)sf_GetGlobalExcite();
-    v3 = v2 < a1;
     if (a1 < v2)
-    {
         v2 -= 5;
-        v3 = v2 < a1;
-    }
-    if (v3)
-        LOBYTE(v2) = a1;
+    if (v2 < a1)
+        v2 = a1;
     return sf_SetGlobalExcite((uint8)v2);
 }
 

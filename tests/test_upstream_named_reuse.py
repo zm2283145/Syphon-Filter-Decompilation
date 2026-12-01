@@ -51,8 +51,13 @@ def setup(name,case,heap,base,rng,addresses):
     globals.update({addresses[9]:bytearray(rng.randbytes(8)),addresses[10]:bytearray(rng.randbytes(8)),addresses[11]:bytearray(rng.randbytes(4)),addresses[12]:bytearray(rng.randbytes(72))})
     globals[addresses[13]]=bytearray(rng.randbytes(8))
     if args:args[0]=obj
-    if name=='SetGlobalExcite':
+    if name in['SetGlobalExcite','SysSetMusicExciteLevel']:
         args[0]=case if case<256 else(rng.getrandbits(24)<<8)|(case&255)
+    elif name=='SysUpdateMusicExciteLevel':
+        current=case&255
+        extremes=[-0x80000000,-1,0,1,127,128,255,256,0x7fffffff,ctypes.c_int32(rng.getrandbits(32)).value]
+        args[0]=[current,current-1,current-6,extremes[case%len(extremes)]][case//256%4]&MASK
+        struct.pack_into('<I',globals[addresses[13]],0,(rng.getrandbits(24)<<8)|current)
     elif name=='GetGlobalExcite':
         struct.pack_into('<I',globals[addresses[13]],0,[0,1,0x7f,0x80,0xff,0x100,0x1234abcd,0x80000000,MASK,rng.getrandbits(32)][case%10])
     elif name=='EGSMemAvail':
@@ -132,10 +137,14 @@ def setup(name,case,heap,base,rng,addresses):
             node=base+0x300+i*16;payload=base+0x600+i*64;write(node,payload);write(node+8,node+16 if i+1<count else 0);write(payload+40,desired if i==case//35%7 else rng.getrandbits(32))
     return args,globals
 def exercise(lib,version,name,path,base,size,physical,cases):
-    code,entry,gp,addresses=original(version,name);stack=base+size-256;stop=size-256;rng=random.Random(name+version)
+    # Keep both callee frames and O32 caller arguments inside reserved scratch.
+    code,entry,gp,addresses=original(version,name);stack=base+size-128;stop=size-256;rng=random.Random(name+version)
+    callee_names={'SysSetMusicExciteLevel':['SetGlobalExcite'],'SysUpdateMusicExciteLevel':['GetGlobalExcite','SetGlobalExcite']}.get(name,[])
+    callees={original(version,callee)[1]:original(version,callee)[0]for callee in callee_names}
     for case in range(cases):
-        initial=bytearray(rng.randbytes(size));args,globals=setup(name,case,initial,base,rng,addresses);expected=initial.copy();expected_globals={a:b.copy()for a,b in globals.items()};registers=[]
-        returned,_=execute(code,entry,args,expected,base,data_regions=expected_globals,global_pointer=gp,stack_pointer=stack,registers_out=registers,max_steps=512 if name=='EGSDisplayGetPointSector'else 160)
+        initial=bytearray(rng.randbytes(size));args,globals=setup(name,case,initial,base,rng,addresses);expected=initial.copy();expected_globals={a:b.copy()for a,b in globals.items()};registers=[];calls=[]
+        returned,_=execute(code,entry,args,expected,base,data_regions=expected_globals,global_pointer=gp,stack_pointer=stack,registers_out=registers,max_steps=512 if name=='EGSDisplayGetPointSector'else 160,code_regions=callees,call_trace=calls)
+        assert [address for address,_ in calls]==list(callees),(version,name,path,case)
         assert registers[16:24]==[0]*8 and registers[28]==gp and registers[29]==stack,(version,name,path,case)
         ctypes.memmove(physical,bytes(initial),size)
         for address,data in globals.items():ctypes.memmove(address,bytes(data),len(data))
@@ -196,15 +205,20 @@ def test_dispatch_guards(request,psx_globals,name,prototype):
             assert ctypes.string_at(error,4)==(b'\x00'+b'\x5a'*3 if name=='UnpauseTerrainStream'else b'\x5a'*4)
             assert ctypes.string_at(mute,72)==(b'\x3c'*4+b'\x00'*64+b'\x3c'*4 if name=='ClearMIDIMuteStatus'else b'\x3c'*72)
             if result_pointer is not None:assert result.value=={'EGSMemAvail':2,'UnpauseTerrainStream':0,'ClearMIDIMuteStatus':mute}[name]
-    elif name in['SetGlobalExcite','GetGlobalExcite']:
+    elif name in['SetGlobalExcite','GetGlobalExcite','SysSetMusicExciteLevel','SysUpdateMusicExciteLevel']:
         address=0x8010fd78 if prototype else 0x80116418
         for value in[0,1,0x7f,0x80,0xff,0x100,0x1234abcd,0x80000000,MASK]:
             args[0]=value
             for result_pointer in[None,ctypes.byref(result)]:
                 before=struct.pack('<2I',value,0xa5a55a5a);ctypes.memmove(address,before,8);result.value=0xdeadbeef
                 assert fn(int(row['retail'],0),row['argument_count'],args if row['argument_count']else None,result_pointer)==1
-                expected=min(value&255,127)if name=='SetGlobalExcite'else value&255
-                assert ctypes.string_at(address,8)==(struct.pack('<2I',expected,0xa5a55a5a)if name=='SetGlobalExcite'else before)
+                expected=value&255
+                if name=='SysUpdateMusicExciteLevel':
+                    target=ctypes.c_int32(value).value
+                    if target<expected:expected-=5
+                    if expected<target:expected=target
+                if name!='GetGlobalExcite':expected=min(expected&255,127)
+                assert ctypes.string_at(address,8)==(before if name=='GetGlobalExcite'else struct.pack('<2I',expected,0xa5a55a5a))
                 if result_pointer is not None:assert result.value==expected
     elif name=='_spu_getInTransfer':
         address=0x8010eac4 if prototype else 0x8011512c

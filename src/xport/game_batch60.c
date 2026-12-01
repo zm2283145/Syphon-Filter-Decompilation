@@ -258,8 +258,7 @@ sint32 sub_800BED04(sint32 a1, sint32 a2)
 }
 
 // FUNCTION_MARKER 0x8006CF48u 0x8006cf48
-/* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sf_SysSetMusicExciteLevel(unsigned __int8 a1)
+sint32 sf_SysSetMusicExciteLevel(uint8 a1)
 {
     FUNCTION_MARKER(0x8006CF48u, "SCUS_942.40");
     return sf_SetGlobalExcite(a1);

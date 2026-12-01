@@ -1,0 +1,254 @@
+{
+  "status": "Two existing calling algorithms verified by actual integrated exact retail/prototype compiler trials and original/native/guest/dispatcher comparisons.",
+  "implementation_origin": "Two pinned-upstream algorithms with declared carrier simplifications, not novel discoveries.",
+  "functions": [
+    {
+      "name": "SysSetMusicExciteLevel",
+      "upstream_name": "sub_8006CF48",
+      "upstream_file": "src/game_batch60.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "f633c9f5f9e7bb111987d97e1d92615f0b8b0d65b6223eff3340202e65b31cbf",
+      "native_definition_sha256": "2c5b3bd61828f7c1f1274cb996c2e9b46b5a5af14f9e2b5173abd3e6c7f18298",
+      "guest_definition_sha256": "fe75a966c3598b37e34ff06e293cd2c280360d471f4549ca2fba9377ab9285cf",
+      "retail": "0x8006cf48",
+      "prototype": "0x8006b1dc",
+      "size": 32,
+      "argument_count": 1,
+      "returns_value": true,
+      "declared_native_signature": "sint32 SysSetMusicExciteLevel(uint8 a1)",
+      "declared_guest_signature": "sint32 sf_SysSetMusicExciteLevel(uint8 a1)",
+      "body_transformations": [
+        "Bind the existing upstream calls to the independently exact named setter/getter; normalize the unsigned eight-bit spelling without changing ABI."
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "target_sha256": "6f0206208a902bc2c68f85bdcef56f8223507f3b41368bcab49835fc39262689",
+      "prototype_target_sha256": "eb46bee7066e123a04e0d3e12e46cdd502f0043691ddfdca7b61f39c70cf7385",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "SysUpdateMusicExciteLevel",
+      "upstream_name": "sub_8006CF68",
+      "upstream_file": "src/game_batch35.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "edf873a42c389cb39255d77840fce79d8bda0271841416f72e1534d13664ca25",
+      "native_definition_sha256": "f28df61d5a8409201cf81b6a17700195be6f0aad6cc7fc4c1ce2ea2b0fc8249f",
+      "guest_definition_sha256": "abc7eb6572367fc494ed0f0cedb5d43ab931e09d3172beccb38ac1cd8166fecf",
+      "retail": "0x8006cf68",
+      "prototype": "0x8006b1fc",
+      "size": 84,
+      "argument_count": 1,
+      "returns_value": true,
+      "declared_native_signature": "sint32 SysUpdateMusicExciteLevel(sint32 a1)",
+      "declared_guest_signature": "sint32 sf_SysUpdateMusicExciteLevel(sint32 a1)",
+      "body_transformations": [
+        "Bind the existing upstream calls to the independently exact named setter/getter; normalize the unsigned eight-bit spelling without changing ABI.",
+        "Express the redundant inferred boolean as the same two ordered signed comparisons.",
+        "Replace the inferred low-byte overwrite with an ordinary assignment because only the final byte argument is observed; retain full signed comparisons, subtract-five before narrowing and the existing setter clamp."
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [],
+      "target_sha256": "296ff28e5404ea82efc1804be2c376507000dbf461e2e0b0257eea9bd6ae1ea1",
+      "prototype_target_sha256": "0071fee7bd4890d8a013b1e6756913de0f313d80316cf0e431d35918eb533a92",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    }
+  ],
+  "new_exact_functions": 2,
+  "new_exact_bytes": 116,
+  "configured_exact_functions": 189,
+  "configured_exact_bytes": 18764,
+  "entry_evidence": {
+    "SysSetMusicExciteLevel": {
+      "retail": {
+        "raw_hits": [
+          "0x8006cf48"
+        ],
+        "aligned_direct_jal_reference_sites": [
+          "0x800164fc",
+          "0x8006b5e0"
+        ],
+        "complete_called_body_extent": 32,
+        "complete_return_delay_slot": true,
+        "outgoing_calls": [
+          {
+            "site": "0x8006cf50",
+            "target": "0x800c5d04"
+          }
+        ],
+        "independently_hash_verified_callees": [
+          "SetGlobalExcite"
+        ],
+        "reference_scan_start": "0x8001457c",
+        "reference_scan_end_exclusive": "0x801028a4"
+      },
+      "prototype": {
+        "raw_hits": [
+          "0x8006b1dc"
+        ],
+        "aligned_direct_jal_reference_sites": [
+          "0x80016058",
+          "0x8006a370"
+        ],
+        "complete_called_body_extent": 32,
+        "complete_return_delay_slot": true,
+        "outgoing_calls": [
+          {
+            "site": "0x8006b1e4",
+            "target": "0x800c0e54"
+          }
+        ],
+        "independently_hash_verified_callees": [
+          "SetGlobalExcite"
+        ],
+        "reference_scan_start": "0x80014408",
+        "reference_scan_end_exclusive": "0x800fc8e4"
+      },
+      "prototype_next_mapped_entry": "0x8006b1fc"
+    },
+    "SysUpdateMusicExciteLevel": {
+      "retail": {
+        "raw_hits": [
+          "0x8006cf68"
+        ],
+        "aligned_direct_jal_reference_sites": [
+          "0x8006d350"
+        ],
+        "complete_called_body_extent": 84,
+        "complete_return_delay_slot": true,
+        "outgoing_calls": [
+          {
+            "site": "0x8006cf74",
+            "target": "0x800c5d28"
+          },
+          {
+            "site": "0x8006cfa0",
+            "target": "0x800c5d04"
+          }
+        ],
+        "independently_hash_verified_callees": [
+          "GetGlobalExcite",
+          "SetGlobalExcite"
+        ],
+        "reference_scan_start": "0x8001457c",
+        "reference_scan_end_exclusive": "0x801028a4"
+      },
+      "prototype": {
+        "raw_hits": [
+          "0x8006b1fc"
+        ],
+        "aligned_direct_jal_reference_sites": [
+          "0x8006b604"
+        ],
+        "complete_called_body_extent": 84,
+        "complete_return_delay_slot": true,
+        "outgoing_calls": [
+          {
+            "site": "0x8006b208",
+            "target": "0x800c0e78"
+          },
+          {
+            "site": "0x8006b234",
+            "target": "0x800c0e54"
+          }
+        ],
+        "independently_hash_verified_callees": [
+          "GetGlobalExcite",
+          "SetGlobalExcite"
+        ],
+        "reference_scan_start": "0x80014408",
+        "reference_scan_end_exclusive": "0x800fc8e4"
+      },
+      "prototype_next_mapped_entry": "0x8006b250"
+    }
+  },
+  "definition_consolidations": [
+    {
+      "name": "sf_SysUpdateMusicExciteLevel",
+      "before": 2,
+      "after": 1,
+      "retained_owner": "src/xport/game_batch35.c",
+      "removed_owner": "src/xport/game_batch38.c",
+      "previous_declarations": [
+        "sint32 sf_SysUpdateMusicExciteLevel(sint32 a1)",
+        "sint32 sf_SysUpdateMusicExciteLevel(sint32 a1)"
+      ],
+      "removed_current_definition_sha256": "80daaba39e24cc17da0509d29496222f4cd475d9615f003998a7ff3cbbfdcf01",
+      "removed_upstream_definition_sha256": "edf873a42c389cb39255d77840fce79d8bda0271841416f72e1534d13664ca25",
+      "removed_source_preserved_at_commit": "cf2d4cd74e73fb93215aede6f016810e81651a4f",
+      "reason": "Unlisted duplicate draft; retain the verified production owner without weakening duplicate detection, preserving removed-source hashes and Git lineage."
+    }
+  ],
+  "validation": {
+    "focused_windows": {
+      "passed": 725,
+      "seconds": 171.59
+    },
+    "focused_linux": {
+      "passed": 725,
+      "seconds": 102.43
+    },
+    "retail_compiler_profile_probes": 8,
+    "retail_compiler_profile_exact": 8,
+    "prototype_linked_probes": 2,
+    "prototype_linked_exact": 2,
+    "source_definition_contracts": 2,
+    "scope": "All36 reused algorithms through hash-checked original/native/guest/dispatcher ordinary and retained high-window contexts. The new wrappers execute independently authenticated original Get/Set bytes, without hooks, and assert call order, callee-saved registers, restored GP/SP, return values and all non-scratch RAM effects.",
+    "harness_correction": "The first nonleaf cases exposed an existing test SP placed at the lower boundary of its reserved256B scratch area. Move SP128B above that boundary, preserving the same compared RAM extent and room for both24B callee frames and O32 caller arguments. Initial failures and corrected full runs remain in ignored local logs; no game implementation or memory comparison was weakened.",
+    "publication_gates": "Regenerate all eight genuine objdiff reports, freshly ROM-free verify each version, and pass complete-index source-only policy before pushing."
+  },
+  "source_ownership": "Original source folders, declarations, locals, complete structures and data contents remain unknown.",
+  "remaining_upstream": {
+    "non_abort_source_work_items": 1294,
+    "raw_equal_unpromoted": 25,
+    "compiled_nonmatches": 128,
+    "context_blockers": 20,
+    "scope": "These calling bodies are outside the194-CPU-leaf audit; none of its remaining categories changes. The bounded remainder is not the whole source queue."
+  },
+  "compiler_probe_summary": [
+    {
+      "name": "SysSetMusicExciteLevel",
+      "build": "retail-1.0",
+      "exact": 4,
+      "trials": 4,
+      "evidence": "local/probes/round30-integrated-retail-1.0-SysSetMusicExciteLevel/results.json"
+    },
+    {
+      "name": "SysSetMusicExciteLevel",
+      "build": "prototype-1998-11-11",
+      "exact": 1,
+      "trials": 1,
+      "evidence": "local/probes/round30-integrated-prototype-1998-11-11-SysSetMusicExciteLevel/results.json"
+    },
+    {
+      "name": "SysUpdateMusicExciteLevel",
+      "build": "retail-1.0",
+      "exact": 4,
+      "trials": 4,
+      "evidence": "local/probes/round30-integrated-retail-1.0-SysUpdateMusicExciteLevel/results.json"
+    },
+    {
+      "name": "SysUpdateMusicExciteLevel",
+      "build": "prototype-1998-11-11",
+      "exact": 1,
+      "trials": 1,
+      "evidence": "local/probes/round30-integrated-prototype-1998-11-11-SysUpdateMusicExciteLevel/results.json"
+    }
+  ],
+  "binding_scope": "The wrappers use previously independently authenticated Set/Get entry addresses and their existing per-image ordinary-RAM binding. No new globals, copied original data or additional callee matching credit.",
+  "behavior_notes": [
+    "SysSetMusicExciteLevel narrows the request to its low byte, calls the actual named setter and returns its clamped result.",
+    "SysUpdateMusicExciteLevel reads the actual getter's unsigned low byte, compares the full signed32-bit target, subtracts five when that target is lower, compares again, and narrows only before the actual setter call. Signed extremes and subtract-five underflow behavior are preserved, not replaced with a saturating fade.",
+    "Eliminating the inferred boolean carrier and irrelevant upper-byte preservation yields the same two ordered comparisons and exact code without emitted assembly, constraints or fixed-register variables.",
+    "Both routes reject missing/null argument vectors and permit optional null result pointers while preserving the original state effects.",
+    "One unlisted duplicate updater was consolidated under game_batch35.c with removed-source hashes and Git lineage; duplicate detection is unchanged."
+  ],
+  "original_comparisons": {
+    "new": 19584,
+    "cumulative": 2563914,
+    "input_instances": 3,
+    "distinct_executable_hashes": 2,
+    "scope": "Prototype, supplied retail base and explicitly byte-identical supplied US alias. Host reruns, previous-routine reruns, compiler trials, already-verified nested callees and routing guards add no cumulative comparison credit."
+  }
+}

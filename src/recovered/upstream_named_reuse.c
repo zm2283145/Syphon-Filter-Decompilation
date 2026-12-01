@@ -441,3 +441,21 @@ sint32 GetGlobalExcite(void)
     FUNCTION_MARKER(0x800C5D28u, "SCUS_942.40");
     return *SF_DRAFT_PTR(uint8, SF_UPSTREAM_EXCITE_ADDR);
 }
+
+sint32 SysSetMusicExciteLevel(uint8 a1)
+{
+    FUNCTION_MARKER(0x8006CF48u, "SCUS_942.40");
+    return SetGlobalExcite(a1);
+}
+
+sint32 SysUpdateMusicExciteLevel(sint32 a1)
+{
+    FUNCTION_MARKER(0x8006CF68u, "SCUS_942.40");
+    int v2;
+    v2 = (uint8)GetGlobalExcite();
+    if (a1 < v2)
+        v2 -= 5;
+    if (v2 < a1)
+        v2 = a1;
+    return SetGlobalExcite((uint8)v2);
+}

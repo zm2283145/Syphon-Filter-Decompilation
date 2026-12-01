@@ -1388,3 +1388,53 @@ is 34 implementations / 1,492 bytes, with 1,296 non-abort source work items
 remaining. The bounded audit still leaves 25 unpromoted raw-equal candidates,
 128 compiled nonmatches and 20 context blockers; this is not upstream completion.
 See [batch evidence](../config/reconstruction_batch29.json).
+
+## Upstream reuse batch 30: system excitation wrappers
+
+Two existing upstream calling algorithms add 116 exact bytes: **189 routines /
+18,764 main-core bytes (1.9232%)**. Complete named prototype intervals, unique
+actual-byte bodies, direct JAL callers, complete return/delay slots and calls to
+the independently verified setter/getter establish both entries.
+
+| Routine | Retail | Prototype | Exact bytes |
+| --- | --- | --- | ---: |
+| SysSetMusicExciteLevel | 0x8006CF48 | 0x8006B1DC | 32 |
+| SysUpdateMusicExciteLevel | 0x8006CF68 | 0x8006B1FC | 84 |
+
+The setter wrapper takes the request's low byte and returns the actual setter's
+clamped result. The updater reads the getter's unsigned low byte, compares the
+full signed target, subtracts five when that target is lower, compares again,
+then narrows only before calling the setter. It is not replaced with a guessed
+saturating fade: a current byte of `2` with target `INT32_MIN` produces a working
+value of `-3`, whose wrapped byte is clamped to `127` by the genuine setter.
+
+Removing the inferred boolean carrier and irrelevant upper-byte preservation
+expresses the same algorithm as two ordinary ordered comparisons. All eight
+integrated retail compiler trials and two independently linked prototype trials
+are exact, without emitted assembly, constraints or fixed-register variables.
+No new global declarations or additional callee matching credit are claimed.
+
+The 725 focused checks pass per host on Windows and Linux, covering all 36
+reused algorithms. The new original-code comparisons load the independently
+authenticated setter/getter bytes, not hooks, and check their actual call order,
+register preservation, return values and non-scratch RAM effects against the
+native, guest and dispatcher paths. Signed extremes, byte wrapping, mixed upper
+argument/state bits and optional result pointers are included.
+Another 81 completed-report accounting, regional, naming and source-definition
+checks pass per host.
+
+The first nonleaf cases exposed an existing test stack pointer at the lower
+boundary of its reserved scratch area. Moving it inside that same reservation
+keeps both callee frames and O32 caller arguments in scratch without reducing
+the compared RAM extent. One unlisted duplicate updater is consolidated under
+the production owner, with hashes and Git lineage retained and duplicate
+detection unchanged.
+
+This adds 19,584 original-code comparisons once across hosts, for 2,563,914
+cumulative; already-verified nested callees add no duplicate credit. The
+denominator, 1,972 inventory spans and 14 unidentified boundaries are unchanged,
+as is Japan/PAL coverage. The upstream subset is 36 implementations / 1,608
+bytes, leaving 1,294 non-abort source work items. These calling bodies are outside
+the bounded leaf audit; its 25 raw-equal candidates, 128 compiled nonmatches and
+20 context blockers remain unpromoted.
+See [batch evidence](../config/reconstruction_batch30.json).
