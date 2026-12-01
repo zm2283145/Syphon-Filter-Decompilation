@@ -1,5 +1,6 @@
 #include "symbol_addresses.h"
 #include "game_draft.h"
+#include "sf/upstream_reuse_addresses.h"
 #include "sf/upstream_reuse_ram.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -1333,12 +1334,17 @@ void sub_8008B44C(sint32 a1)
 sint32 sf_InterfaceSetRadarWorldRadius(sint32 a1)
 {
     FUNCTION_MARKER(0x8003B2A4u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    int result;
-    result = 81920;
-    *SF_DRAFT_PTR(_WORD, (SF_DRAFT_GP + 2576)) = 98304 / (32 * a1);
-    *SF_DRAFT_PTR(_WORD, (SF_DRAFT_GP + 2580)) = 0x4000;
-    return result;
+    sint32 divisor = (sint32)((uint32)a1 << 5);
+    sint32 horizontal, vertical;
+#ifndef SF_PS1_MATCHING
+    if (!divisor)
+        _break(7u, 0u);
+#endif
+    horizontal = 98304 / divisor;
+    vertical = -81920 / divisor;
+    *SF_DRAFT_PTR(sint16, SF_UPSTREAM_RADAR_HORIZONTAL_SCALE_ADDR) = (sint16)horizontal;
+    *SF_DRAFT_PTR(sint16, SF_UPSTREAM_RADAR_VERTICAL_SCALE_ADDR) = (sint16)vertical;
+    return vertical;
 }
 
 uint32 sub_80082724()

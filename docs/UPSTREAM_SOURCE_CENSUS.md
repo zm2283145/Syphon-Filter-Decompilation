@@ -16,9 +16,9 @@ At the pinned commit the upstream supplies164 C files,2,217 parsed C definitions
 Image names remain significant. `SCUS_942.40`, `SCUS_942.40.DEP` and overlays are separate marker contexts. A bare `sub_XXXXXXXX` identifier supplies only an address hint, not an image or original-function proof. Source preprocessor alternatives, unused files and native SDK/BIOS/runtime replacements remain source definitions; the project XML list does not establish final linkage, reachability or game behavior. In the pinned project, game_batch38.c and game_link_stubs.c are unlisted; most same-image duplicates are batch35 versus batch38.
 
 The report excludes source entries inside configured matching spans, including
-interior addresses. The current 198-slot snapshot leaves 1,285 non-abort source
-work items: 1,169 marked main addresses and 116 identifier hints. Of these,
-420 have naming-manifest associations and 865 remain unnamed. Another 109
+interior addresses. The current 200-slot snapshot leaves 1,283 non-abort source
+work items: 1,167 marked main addresses and 116 identifier hints. Of these,
+418 have naming-manifest associations and 865 remain unnamed. Another 109
 explicit abort-only addresses are separate. The 19 DEP-context addresses also
 remain separate; 18 lie outside configured spans. These work items are not a
 proven game function census. The earlier 153-slot snapshot had 1,330 remaining
@@ -67,8 +67,17 @@ view does not establish an original structure. The related particle-mask136B
 candidate remains excluded: scalar124B and defined-overlap snapshot176B are
 nonmatching. This resolves one prior nonmatch without introducing a partially
 overlapping aggregate assignment or speculative volatile qualifier.
+Batch36 verifies the existing68B display payload lookup and124B radar-radius
+setter. The lookup preserves a negative full-word selector's no-dereference
+return and signed-halfword comparison otherwise. Both radar quotients precede
+their halfword stores, with wrapped signed denominator and full second quotient
+return. Existing assembler division expansion retains the original guards;
+the native-only wrapped-zero guard uses the existing fail-fast guest BREAK.
+Two minimum2B GP views are authored, not recovered original names or types.
+These resolve two prior nonmatches. Packet trials and two conflicting MAP
+boundary intervals remain private and uncredited.
 The remaining 25 raw-equal candidates still
-require entry, ABI and behavior review; 120 compiled nonmatches and 19 context
+require entry, ABI and behavior review; 118 compiled nonmatches and 19 context
 blockers remain. None gains matching credit from the audit alone.
 Omitted larger, calling, GTE and complex-control-flow bodies
 remain in the upstream backlog rather than being classified as absent.

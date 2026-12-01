@@ -1345,6 +1345,64 @@
       "prototype_target_sha256": "9430a60cbcbe22c72c11e46a5e5682f35402d14545f9d2565ef12d5f05c6d58d",
       "source_ownership": "unknown",
       "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "EGSDisplayGetHA",
+      "upstream_name": "sub_800CB6DC",
+      "upstream_file": "src/game_batch57.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "ce5088f406fe09a5b463a2c61b07472802ab7e7a9396490b16cc3d510fa98950",
+      "native_definition_sha256": "bfdc2a70a0b103a93b9ecf510604cf54d5af9422c9af99c3cbe506f953cc884e",
+      "guest_definition_sha256": "9f5fd5e8b88b2873183e1f753ddbac12b9beb46882491401ab8778871e543df6",
+      "retail": "0x800cb6dc",
+      "prototype": "0x800c5ec0",
+      "size": 68,
+      "argument_count": 2,
+      "returns_value": true,
+      "declared_native_signature": "sint32 EGSDisplayGetHA(sint32 a1, sint32 a2)",
+      "declared_guest_signature": "sint32 sf_EGSDisplayGetHA(sint32 a1, sint32 a2)",
+      "body_transformations": [
+        "Canonical integer guest-node lookup and early returns preserve signed halfword type comparison against full arg2.",
+        "Negative full arg2 returns the first raw payload without reading it or next, including NULL/invalid payload tokens; minimum root36B/node12B and conditionally read payload6B are authored views.",
+        "No assembly, register constraints, copied data, new runtime owner, inferred original type/local/folder claim or toolchain change."
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "target_sha256": "2d118b57b8d7476917d9e8d717993a7d256f26f65ba3b2693c2ec9170fd01c9f",
+      "prototype_target_sha256": "2d118b57b8d7476917d9e8d717993a7d256f26f65ba3b2693c2ec9170fd01c9f",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "InterfaceSetRadarWorldRadius",
+      "upstream_name": "sub_8003B2A4",
+      "upstream_file": "src/game_batch32.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "74033bc5f32987b6a377740018c42114d2dd791f93c7b571d614bc3caf804351",
+      "native_definition_sha256": "ac304712def7e3bceffdfbab4a5383348081eb9723a15a29a957d037dd05690a",
+      "guest_definition_sha256": "d2b7e2c42ddcbcfc99062ca5bd6aa38b14233744f9fff5d8f7f116847eef960e",
+      "retail": "0x8003b2a4",
+      "prototype": "0x8003b9b4",
+      "size": 124,
+      "argument_count": 1,
+      "returns_value": true,
+      "declared_native_signature": "sint32 InterfaceSetRadarWorldRadius(sint32 a1)",
+      "declared_guest_signature": "sint32 sf_InterfaceSetRadarWorldRadius(sint32 a1)",
+      "body_transformations": [
+        "Replace incorrect retained constant-return draft using both actual signed divisions:98304 and-81920 divided by signed32(uint32(arg1)<<5), then both low-halfword writes and full second quotient return.",
+        "Existing assembler DIV expansion preserves complete original BREAK7/6 guards; native-only wrapped-zero guard uses the existing fail-fast _break(7,0), never a success fallback. Two authored minimum2B views have no recovered original names/types/storage ownership.",
+        "No assembly, register constraints, copied data, new runtime owner, inferred original type/local/folder claim or toolchain change."
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "target_sha256": "09368e87862b68cc3c1d8c728b3460b8e1ae79ef5dee0758aa662cf6129e192a",
+      "prototype_target_sha256": "6810a11a55b65a0271dcd2967294dc93acd1eef84130d86eefe4ff44bb4a9e1a",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
     }
   ],
   "notes": [
@@ -1579,6 +1637,16 @@
       "name": "MovementBasicInfoUpdateCurrent",
       "path": "src/xport/game_batch32.c",
       "function": "sf_MovementBasicInfoUpdateCurrent"
+    },
+    {
+      "name": "EGSDisplayGetHA",
+      "path": "src/xport/game_batch57.c",
+      "function": "sf_EGSDisplayGetHA"
+    },
+    {
+      "name": "InterfaceSetRadarWorldRadius",
+      "path": "src/xport/game_batch32.c",
+      "function": "sf_InterfaceSetRadarWorldRadius"
     }
   ],
   "definition_consolidations": [

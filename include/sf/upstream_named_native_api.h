@@ -46,4 +46,6 @@ SF_API int32_t EGSDisplayBuildPoly4G(uint32_t a1, int32_t a2, int32_t a3, int32_
 SF_API int32_t EGSGeometry_GetFuzzyDistancePoint2Point(uint32_t a1, uint32_t a2, uint32_t a3);
 SF_API int32_t MovementGobjUpdateMovement(int32_t a1, uint32_t a2, uint32_t a3);
 SF_API int32_t MovementBasicInfoUpdateCurrent(uint32_t a1);
+SF_API int32_t EGSDisplayGetHA(int32_t a1, int32_t a2);
+SF_API int32_t InterfaceSetRadarWorldRadius(int32_t a1);
 #endif

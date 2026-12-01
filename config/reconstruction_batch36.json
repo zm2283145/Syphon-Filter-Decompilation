@@ -1,0 +1,560 @@
+{
+  "status": "Existing SF1 display/radar algorithms verified by integrated complete actual C and dual-host original/native/canonical guest/dispatcher comparisons; publication gates separately required.",
+  "implementation_origin": "Own pinned existing SF1 source, not a peer import.",
+  "functions": [
+    {
+      "name": "EGSDisplayGetHA",
+      "upstream_name": "sub_800CB6DC",
+      "upstream_file": "src/game_batch57.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "ce5088f406fe09a5b463a2c61b07472802ab7e7a9396490b16cc3d510fa98950",
+      "native_definition_sha256": "bfdc2a70a0b103a93b9ecf510604cf54d5af9422c9af99c3cbe506f953cc884e",
+      "guest_definition_sha256": "9f5fd5e8b88b2873183e1f753ddbac12b9beb46882491401ab8778871e543df6",
+      "retail": "0x800cb6dc",
+      "prototype": "0x800c5ec0",
+      "size": 68,
+      "argument_count": 2,
+      "returns_value": true,
+      "declared_native_signature": "sint32 EGSDisplayGetHA(sint32 a1, sint32 a2)",
+      "declared_guest_signature": "sint32 sf_EGSDisplayGetHA(sint32 a1, sint32 a2)",
+      "body_transformations": [
+        "Canonical integer guest-node lookup and early returns preserve signed halfword type comparison against full arg2.",
+        "Negative full arg2 returns the first raw payload without reading it or next, including NULL/invalid payload tokens; minimum root36B/node12B and conditionally read payload6B are authored views.",
+        "No assembly, register constraints, copied data, new runtime owner, inferred original type/local/folder claim or toolchain change."
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "target_sha256": "2d118b57b8d7476917d9e8d717993a7d256f26f65ba3b2693c2ec9170fd01c9f",
+      "prototype_target_sha256": "2d118b57b8d7476917d9e8d717993a7d256f26f65ba3b2693c2ec9170fd01c9f",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "InterfaceSetRadarWorldRadius",
+      "upstream_name": "sub_8003B2A4",
+      "upstream_file": "src/game_batch32.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "74033bc5f32987b6a377740018c42114d2dd791f93c7b571d614bc3caf804351",
+      "native_definition_sha256": "ac304712def7e3bceffdfbab4a5383348081eb9723a15a29a957d037dd05690a",
+      "guest_definition_sha256": "d2b7e2c42ddcbcfc99062ca5bd6aa38b14233744f9fff5d8f7f116847eef960e",
+      "retail": "0x8003b2a4",
+      "prototype": "0x8003b9b4",
+      "size": 124,
+      "argument_count": 1,
+      "returns_value": true,
+      "declared_native_signature": "sint32 InterfaceSetRadarWorldRadius(sint32 a1)",
+      "declared_guest_signature": "sint32 sf_InterfaceSetRadarWorldRadius(sint32 a1)",
+      "body_transformations": [
+        "Replace incorrect retained constant-return draft using both actual signed divisions:98304 and-81920 divided by signed32(uint32(arg1)<<5), then both low-halfword writes and full second quotient return.",
+        "Existing assembler DIV expansion preserves complete original BREAK7/6 guards; native-only wrapped-zero guard uses the existing fail-fast _break(7,0), never a success fallback. Two authored minimum2B views have no recovered original names/types/storage ownership.",
+        "No assembly, register constraints, copied data, new runtime owner, inferred original type/local/folder claim or toolchain change."
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "target_sha256": "09368e87862b68cc3c1d8c728b3460b8e1ae79ef5dee0758aa662cf6129e192a",
+      "prototype_target_sha256": "6810a11a55b65a0271dcd2967294dc93acd1eef84130d86eefe4ff44bb4a9e1a",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    }
+  ],
+  "new_exact_functions": 2,
+  "new_exact_bytes": 192,
+  "configured_exact_functions": 200,
+  "configured_exact_bytes": 19908,
+  "entry_evidence": {
+    "EGSDisplayGetHA": {
+      "retail-1.0": {
+        "address": "0x800cb6dc",
+        "size": 68,
+        "target_sha256": "2d118b57b8d7476917d9e8d717993a7d256f26f65ba3b2693c2ec9170fd01c9f",
+        "full_byte_hits": [
+          "0x800cb6dc"
+        ],
+        "prototype_next_named_entry": "0x800c5f04",
+        "aligned_direct_jal_reference_sites": [
+          "0x80027ec0",
+          "0x800c827c",
+          "0x800cb9a4",
+          "0x800cd244"
+        ],
+        "return_offsets": [
+          60
+        ],
+        "gp_word_reads": [],
+        "branches": [
+          {
+            "offset": "0x8",
+            "target": "0x800cb718",
+            "internal": true
+          },
+          {
+            "offset": "0x24",
+            "target": "0x800cb718",
+            "internal": true
+          },
+          {
+            "offset": "0x34",
+            "target": "0x800cb6ec",
+            "internal": true
+          }
+        ],
+        "reference_scan_start": "0x8001457c",
+        "reference_scan_end_exclusive": "0x801028a4"
+      },
+      "prototype-1998-11-11": {
+        "address": "0x800c5ec0",
+        "size": 68,
+        "target_sha256": "2d118b57b8d7476917d9e8d717993a7d256f26f65ba3b2693c2ec9170fd01c9f",
+        "full_byte_hits": [
+          "0x800c5ec0"
+        ],
+        "prototype_next_named_entry": "0x800c5f04",
+        "aligned_direct_jal_reference_sites": [
+          "0x80029308",
+          "0x800c31dc",
+          "0x800c619c",
+          "0x800c79b4"
+        ],
+        "return_offsets": [
+          60
+        ],
+        "gp_word_reads": [],
+        "branches": [
+          {
+            "offset": "0x8",
+            "target": "0x800c5efc",
+            "internal": true
+          },
+          {
+            "offset": "0x24",
+            "target": "0x800c5efc",
+            "internal": true
+          },
+          {
+            "offset": "0x34",
+            "target": "0x800c5ed0",
+            "internal": true
+          }
+        ],
+        "reference_scan_start": "0x80014408",
+        "reference_scan_end_exclusive": "0x800fc8e4"
+      }
+    },
+    "InterfaceSetRadarWorldRadius": {
+      "retail-1.0": {
+        "address": "0x8003b2a4",
+        "size": 124,
+        "target_sha256": "09368e87862b68cc3c1d8c728b3460b8e1ae79ef5dee0758aa662cf6129e192a",
+        "full_byte_hits": [
+          "0x8003b2a4"
+        ],
+        "prototype_next_named_entry": "0x8003ba30",
+        "aligned_direct_jal_reference_sites": [
+          "0x8003bd08"
+        ],
+        "return_offsets": [
+          116
+        ],
+        "gp_word_reads": [],
+        "branches": [
+          {
+            "offset": "0x10",
+            "target": "0x8003b2c0",
+            "internal": true
+          },
+          {
+            "offset": "0x20",
+            "target": "0x8003b2d8",
+            "internal": true
+          },
+          {
+            "offset": "0x28",
+            "target": "0x8003b2d8",
+            "internal": true
+          },
+          {
+            "offset": "0x44",
+            "target": "0x8003b2f4",
+            "internal": true
+          },
+          {
+            "offset": "0x54",
+            "target": "0x8003b30c",
+            "internal": true
+          },
+          {
+            "offset": "0x5c",
+            "target": "0x8003b30c",
+            "internal": true
+          }
+        ],
+        "reference_scan_start": "0x8001457c",
+        "reference_scan_end_exclusive": "0x801028a4"
+      },
+      "prototype-1998-11-11": {
+        "address": "0x8003b9b4",
+        "size": 124,
+        "target_sha256": "6810a11a55b65a0271dcd2967294dc93acd1eef84130d86eefe4ff44bb4a9e1a",
+        "full_byte_hits": [
+          "0x8003b9b4"
+        ],
+        "prototype_next_named_entry": "0x8003ba30",
+        "aligned_direct_jal_reference_sites": [
+          "0x8003c37c"
+        ],
+        "return_offsets": [
+          116
+        ],
+        "gp_word_reads": [],
+        "branches": [
+          {
+            "offset": "0x10",
+            "target": "0x8003b9d0",
+            "internal": true
+          },
+          {
+            "offset": "0x20",
+            "target": "0x8003b9e8",
+            "internal": true
+          },
+          {
+            "offset": "0x28",
+            "target": "0x8003b9e8",
+            "internal": true
+          },
+          {
+            "offset": "0x44",
+            "target": "0x8003ba04",
+            "internal": true
+          },
+          {
+            "offset": "0x54",
+            "target": "0x8003ba1c",
+            "internal": true
+          },
+          {
+            "offset": "0x5c",
+            "target": "0x8003ba1c",
+            "internal": true
+          }
+        ],
+        "reference_scan_start": "0x80014408",
+        "reference_scan_end_exclusive": "0x800fc8e4"
+      }
+    }
+  },
+  "ordinary_ram_bindings": {
+    "retail-1.0": {
+      "horizontal": "0x80116678",
+      "vertical": "0x8011667c",
+      "gp": "0x80115c68",
+      "exe_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "target_sha256": "09368e87862b68cc3c1d8c728b3460b8e1ae79ef5dee0758aa662cf6129e192a",
+      "widths": [
+        2,
+        2
+      ],
+      "signed_numerators": [
+        98304,
+        -81920
+      ],
+      "denominator": "signed32(uint32(arg1)<<5)",
+      "return_word": "second full signed quotient, not the old draft81920 constant",
+      "zero_denominator": "original BREAK7 before either SH; native-only existing _break(7,0) preserves explicit failure"
+    },
+    "prototype-1998-11-11": {
+      "horizontal": "0x8010fff0",
+      "vertical": "0x8010fff4",
+      "gp": "0x8010f600",
+      "exe_sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85",
+      "target_sha256": "6810a11a55b65a0271dcd2967294dc93acd1eef84130d86eefe4ff44bb4a9e1a",
+      "widths": [
+        2,
+        2
+      ],
+      "signed_numerators": [
+        98304,
+        -81920
+      ],
+      "denominator": "signed32(uint32(arg1)<<5)",
+      "return_word": "second full signed quotient, not the old draft81920 constant",
+      "zero_denominator": "original BREAK7 before either SH; native-only existing _break(7,0) preserves explicit failure"
+    }
+  },
+  "definition_consolidations": [],
+  "validation": {
+    "focused_windows": {
+      "passed": 951,
+      "seconds": 112.94
+    },
+    "focused_linux": {
+      "passed": 951,
+      "seconds": 196.62
+    },
+    "selected_production_probes": 4,
+    "selected_production_exact": 4,
+    "compiler": "gcc-2.7.2-psx",
+    "scope": "All47 reused algorithms against hash-authenticated actual original/native/canonical retained guest/guarded dispatcher, with ordinary and retained high windows. New GetHA tests empty/reordered lists, full signed selector versus signed halfword, multiple/no matches and negative-selector NULL/invalid payload/next no-read. Radar tests signed/wrapped denominators, both halfwords/full quotient and preserved gaps. Six test cases additionally cover24 wrapped-zero BREAK7 paths using the existing explicitly armed non-returning abort catcher; its status6 is not a MIPS code. No actual instruction budget or matcher changed.",
+    "regression": "Three existing independent scalar arithmetic cases pass after adding radar invocation to the test-only catcher.",
+    "publication_gates": "All8 genuine actual reports and fresh ROM-free cache-disabled rebuilds plus completed-report/accounting/version/naming/source/index gates and actual personal-main verification are required before publication."
+  },
+  "source_ownership": "Retained batch32/57 are not original physical source attribution; original local/type/declaration/allocation claims remain unknown.",
+  "exclusions": "Particle136, a_prim64, Poly3FT68 remain private/nonmatching. GetTPage60/64 and InterfaceDeleteBomb72/376 MAP-boundary disagreements remain unauthenticated. Prior BasicInfo204, Coordinate112, Event196 and peer-only C are uncredited.",
+  "remaining_upstream": {
+    "non_abort_source_work_items": 1283,
+    "raw_equal_unpromoted": 25,
+    "compiled_nonmatches": 118,
+    "context_blockers": 19,
+    "scope": "Two prior nonmatches consume two entries from the bounded audit, leaving162; not the entire upstream queue."
+  },
+  "compiler_probe_summary": [
+    {
+      "name": "EGSDisplayGetHA",
+      "build": "retail-1.0",
+      "exact": true,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "2d118b57b8d7476917d9e8d717993a7d256f26f65ba3b2693c2ec9170fd01c9f",
+      "compiled_sha256": "2d118b57b8d7476917d9e8d717993a7d256f26f65ba3b2693c2ec9170fd01c9f",
+      "evidence": "local/probes/round36-integrated-retail-1.0-EGSDisplayGetHA/results.json"
+    },
+    {
+      "name": "EGSDisplayGetHA",
+      "build": "prototype-1998-11-11",
+      "exact": true,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "2d118b57b8d7476917d9e8d717993a7d256f26f65ba3b2693c2ec9170fd01c9f",
+      "compiled_sha256": "2d118b57b8d7476917d9e8d717993a7d256f26f65ba3b2693c2ec9170fd01c9f",
+      "evidence": "local/probes/round36-integrated-prototype-1998-11-11-EGSDisplayGetHA/results.json"
+    },
+    {
+      "name": "InterfaceSetRadarWorldRadius",
+      "build": "retail-1.0",
+      "exact": true,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "09368e87862b68cc3c1d8c728b3460b8e1ae79ef5dee0758aa662cf6129e192a",
+      "compiled_sha256": "09368e87862b68cc3c1d8c728b3460b8e1ae79ef5dee0758aa662cf6129e192a",
+      "evidence": "local/probes/round36-integrated-retail-1.0-InterfaceSetRadarWorldRadius/results.json"
+    },
+    {
+      "name": "InterfaceSetRadarWorldRadius",
+      "build": "prototype-1998-11-11",
+      "exact": true,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "6810a11a55b65a0271dcd2967294dc93acd1eef84130d86eefe4ff44bb4a9e1a",
+      "compiled_sha256": "6810a11a55b65a0271dcd2967294dc93acd1eef84130d86eefe4ff44bb4a9e1a",
+      "evidence": "local/probes/round36-integrated-prototype-1998-11-11-InterfaceSetRadarWorldRadius/results.json"
+    }
+  ],
+  "independently_decoded_accesses": {
+    "EGSDisplayGetHA": {
+      "retail-1.0": {
+        "root_minimum_bytes": 36,
+        "node_minimum_bytes": 12,
+        "payload_minimum_bytes_if_nonnegative_selector": 6,
+        "accesses": "Root+32; node+0/+8; signed halfword payload+4 only for nonnegative full selector.",
+        "negative_selector": "Return first raw payload without reading it or next, including NULL/invalid payload tokens.",
+        "return_word": "Raw selected guest payload or zero; no guard invented.",
+        "calls": 0,
+        "closed_branches": [
+          {
+            "offset": 8,
+            "target_offset": 60
+          },
+          {
+            "offset": 20,
+            "target_offset": 60
+          },
+          {
+            "offset": 36,
+            "target_offset": 60
+          },
+          {
+            "offset": 52,
+            "target_offset": 16
+          }
+        ]
+      },
+      "prototype-1998-11-11": {
+        "root_minimum_bytes": 36,
+        "node_minimum_bytes": 12,
+        "payload_minimum_bytes_if_nonnegative_selector": 6,
+        "accesses": "Root+32; node+0/+8; signed halfword payload+4 only for nonnegative full selector.",
+        "negative_selector": "Return first raw payload without reading it or next, including NULL/invalid payload tokens.",
+        "return_word": "Raw selected guest payload or zero; no guard invented.",
+        "calls": 0,
+        "closed_branches": [
+          {
+            "offset": 8,
+            "target_offset": 60
+          },
+          {
+            "offset": 20,
+            "target_offset": 60
+          },
+          {
+            "offset": 36,
+            "target_offset": 60
+          },
+          {
+            "offset": 52,
+            "target_offset": 16
+          }
+        ]
+      }
+    },
+    "InterfaceSetRadarWorldRadius": {
+      "retail-1.0": {
+        "signed_numerators": [
+          98304,
+          -81920
+        ],
+        "denominator": "signed32(uint32(arg1)<<5)",
+        "stores": "Both signed low halfwords after both divisions, separated by4B; neighboring/gap bytes untouched.",
+        "return_word": "Full second quotient, not old draft81920.",
+        "zero_denominator": "BREAK7,0 before either store; existing native guest-BREAK route aborts rather than executing undefined division or returning a fallback.",
+        "overflow_guards": "Original assembler BREAK6 guards retained even though these numerators cannot trigger INT_MIN/-1.",
+        "calls": 0,
+        "closed_branches": [
+          {
+            "offset": 16,
+            "target_offset": 28
+          },
+          {
+            "offset": 32,
+            "target_offset": 52
+          },
+          {
+            "offset": 40,
+            "target_offset": 52
+          },
+          {
+            "offset": 68,
+            "target_offset": 80
+          },
+          {
+            "offset": 84,
+            "target_offset": 104
+          },
+          {
+            "offset": 92,
+            "target_offset": 104
+          }
+        ]
+      },
+      "prototype-1998-11-11": {
+        "signed_numerators": [
+          98304,
+          -81920
+        ],
+        "denominator": "signed32(uint32(arg1)<<5)",
+        "stores": "Both signed low halfwords after both divisions, separated by4B; neighboring/gap bytes untouched.",
+        "return_word": "Full second quotient, not old draft81920.",
+        "zero_denominator": "BREAK7,0 before either store; existing native guest-BREAK route aborts rather than executing undefined division or returning a fallback.",
+        "overflow_guards": "Original assembler BREAK6 guards retained even though these numerators cannot trigger INT_MIN/-1.",
+        "calls": 0,
+        "closed_branches": [
+          {
+            "offset": 16,
+            "target_offset": 28
+          },
+          {
+            "offset": 32,
+            "target_offset": 52
+          },
+          {
+            "offset": 40,
+            "target_offset": 52
+          },
+          {
+            "offset": 68,
+            "target_offset": 80
+          },
+          {
+            "offset": 84,
+            "target_offset": 104
+          },
+          {
+            "offset": 92,
+            "target_offset": 104
+          }
+        ]
+      }
+    }
+  },
+  "original_caller_context_receipts": {
+    "EGSDisplayGetHA": {
+      "retail-1.0": [
+        {
+          "jal": "0x80027ec0",
+          "context_start": "0x80027e80",
+          "context_bytes": 100,
+          "context_sha256": "36d2d1a8242d5b6eb35dfccce565539bb436fbb7ea078f42a501204ff2d5760e",
+          "original_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e"
+        },
+        {
+          "jal": "0x800c827c",
+          "context_start": "0x800c823c",
+          "context_bytes": 100,
+          "context_sha256": "3ef48eb14cdb8b0bbc1534477269c7291d64574705ff75c2f7db861b943ad763",
+          "original_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e"
+        }
+      ],
+      "prototype-1998-11-11": [
+        {
+          "jal": "0x80029308",
+          "context_start": "0x800292c8",
+          "context_bytes": 100,
+          "context_sha256": "288a2347167799536e70cec2fc9ee6bb6f8b95d33f5552a1ed8d322bd185ef3e",
+          "original_executable_sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85"
+        },
+        {
+          "jal": "0x800c31dc",
+          "context_start": "0x800c319c",
+          "context_bytes": 100,
+          "context_sha256": "6ea5df8e0d56a35f8ed87ea4e7182134aaa5c3432436f699d2a579f4e352b50f",
+          "original_executable_sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85"
+        }
+      ]
+    },
+    "InterfaceSetRadarWorldRadius": {
+      "retail-1.0": [
+        {
+          "jal": "0x8003bd08",
+          "context_start": "0x8003bcc8",
+          "context_bytes": 100,
+          "context_sha256": "49c6a1404dcb1f5619e3985c18a823d08844b9444ff9907261846555553f8137",
+          "original_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e"
+        }
+      ],
+      "prototype-1998-11-11": [
+        {
+          "jal": "0x8003c37c",
+          "context_start": "0x8003c33c",
+          "context_bytes": 100,
+          "context_sha256": "4bb20f0fdd59074f1101a5280f54ba542329ce5b8c82d7015084fbd60a81c1c7",
+          "original_executable_sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85"
+        }
+      ]
+    }
+  },
+  "caller_abi_review": [
+    "Both actual images pass a root and a full selector to GetHA, preserve v0 as a guest payload and dereference+32 in one reviewed caller. Another repeatedly passes-1 and branches on the returned guest pointer before reading signed payload+4. No caller C is credited.",
+    "Both actual radar callers pass radius60 in the JAL delay slot; the callee independently stores both computed halfwords and leaves the full second quotient. No inferred original return declaration, global symbol/type or allocation extent claim."
+  ],
+  "behavior_notes": [
+    "Native and retained batch32/57 definitions are canonical after name normalization. Source lineage is pinned; physical folders/original locals/types remain unknown.",
+    "Two2B GP symbols are authored ordinary-RAM views only. Runtime BREAK service remains the existing game_native_startup owner; test-only BREAK recording plus abort interception is explicit and not production behavior.",
+    "Peer SF2a2 full text C Git blob independently read/verified; SF342b already reviewed and actual heads unchanged. No peer import or cross-game match credit."
+  ],
+  "original_comparisons": {
+    "new": 19584,
+    "cumulative": 2671626,
+    "input_instances": 3,
+    "distinct_executable_hashes": 2,
+    "scope": "Two new functions, prototype/supplied retail base/explicitly identical US alias, three paths and ordinary1024+high64 cases. Host reruns, guards/traps, prior functions and exploration are not counted again."
+  }
+}

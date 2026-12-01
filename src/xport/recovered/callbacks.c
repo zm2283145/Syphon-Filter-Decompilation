@@ -842,6 +842,14 @@ case 0x800D9DE4u:
         if(argc<1u||args==0)return -1;
         if(result)*result=(uint32)sf_MovementBasicInfoUpdateCurrent(args[0]);else(void)sf_MovementBasicInfoUpdateCurrent(args[0]);
         return 1;
+    case 0x800cb6dcu:
+        if(argc<2u||args==0)return -2;
+        if(result)*result=(uint32)sf_EGSDisplayGetHA((sint32)args[0],(sint32)args[1]);else(void)sf_EGSDisplayGetHA((sint32)args[0],(sint32)args[1]);
+        return 1;
+    case 0x8003b2a4u:
+        if(argc<1u||args==0)return -1;
+        if(result)*result=(uint32)sf_InterfaceSetRadarWorldRadius((sint32)args[0]);else(void)sf_InterfaceSetRadarWorldRadius((sint32)args[0]);
+        return 1;
     default:
         return 0;
     }

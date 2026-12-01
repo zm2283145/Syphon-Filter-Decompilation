@@ -1,6 +1,14 @@
 #include "game_draft.h"
 #include "sf/recovered.h"
 
+/* Test-only guest BREAK boundary; production retains game_native_startup.c. */
+static uint32_t guest_break_code;
+SF_TEST_EXPORT uint32_t sf_test_guest_break_code(void) { return guest_break_code; }
+void _break(uint32_t code, uint32_t subcode)
+{
+    guest_break_code = (code << 16) | subcode;
+    abort();
+}
 
 _Alignas(4) uint8_t sf_ui_weapon_view[8192];
 _Alignas(4) SfUiDescription sf_ui_descriptions[256];

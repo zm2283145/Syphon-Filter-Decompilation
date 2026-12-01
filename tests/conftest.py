@@ -57,6 +57,11 @@ def scalar_native():
 
 
 @pytest.fixture(scope='session')
+def prototype_scalar_native():
+    return ctypes.CDLL(str(build(prototype=True, scalar_traps=True)))
+
+
+@pytest.fixture(scope='session')
 def scalar_modulus_contract_native():
     return ctypes.CDLL(str(build(stub_modulus=True)))
 

@@ -1876,6 +1876,28 @@
       "size": 136,
       "target_sha256": "9430a60cbcbe22c72c11e46a5e5682f35402d14545f9d2565ef12d5f05c6d58d",
       "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSDisplayGetHA",
+      "address": "0x800cb6dc",
+      "size": 68,
+      "target_sha256": "2d118b57b8d7476917d9e8d717993a7d256f26f65ba3b2693c2ec9170fd01c9f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "prototype_target_sha256": "2d118b57b8d7476917d9e8d717993a7d256f26f65ba3b2693c2ec9170fd01c9f"
+    },
+    {
+      "name": "InterfaceSetRadarWorldRadius",
+      "address": "0x8003b2a4",
+      "size": 124,
+      "target_sha256": "09368e87862b68cc3c1d8c728b3460b8e1ae79ef5dee0758aa662cf6129e192a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "prototype_target_sha256": "6810a11a55b65a0271dcd2967294dc93acd1eef84130d86eefe4ff44bb4a9e1a"
     }
   ],
   "external_functions": [
@@ -2730,6 +2752,20 @@
       "size": 24,
       "identity_evidence": "Original name in both prototype MAP listings, complete per-image LUI/ADDIU address reconstruction in both searches, six word slots in ByID and a sentinel traversal in Desc. Confirms the existing retail address alias; no new numeric alias.",
       "extent": "Minimum24B guest-word view through a linked incomplete array only. Desc is not bounded to six slots. No storage, table contents, full allocation extent, original declaration, descriptor type or source-folder claim."
+    },
+    {
+      "name": "sf_upstream_radar_horizontal_scale",
+      "address": "0x80116678",
+      "prototype": "0x8010fff0",
+      "size": 2,
+      "status": "Authored minimum halfword view; original name/type/ownership unknown"
+    },
+    {
+      "name": "sf_upstream_radar_vertical_scale",
+      "address": "0x8011667c",
+      "prototype": "0x8010fff4",
+      "size": 2,
+      "status": "Authored minimum halfword view; original name/type/ownership unknown"
     }
   ],
   "identity_alias_of": "SCUS_942.40_MAIN",

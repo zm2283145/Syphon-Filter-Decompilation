@@ -1726,3 +1726,66 @@ globals were independently decoded and reuse existing views, but no speculative
 volatile qualifier or undefined partially overlapping aggregate copy is used
 to force a match. Prior coordinate/basic-info/event candidates and peer-only C
 also remain excluded. See [batch evidence](../config/reconstruction_batch35.json).
+
+## Upstream reuse batch 36: display payload lookup and radar radius
+
+Two existing SF1 routines add192 exact bytes, bringing the US configuration
+to **200 routines /19,908 main-core bytes (2.0405%)**:
+
+| Routine | Retail | Prototype | Bytes |
+| --- | --- | --- | ---: |
+| EGSDisplayGetHA | 0x800CB6DC | 0x800C5EC0 | 68 |
+| InterfaceSetRadarWorldRadius | 0x8003B2A4 | 0x8003B9B4 | 124 |
+
+Both have independently authenticated complete unique entries in the actual
+executables. The native and retained batch57/batch32 definitions are canonical
+after name normalization. Natural PSX C is complete-exact in each image;
+radar uses the already-supported `-G8 --dont-force-G0 --expand-div` profile,
+not assembly, constraints or a matcher change.
+
+GetHA reads root+32 and follows node+0/+8. A negative full-word selector returns
+the first raw payload without reading its type or next, including NULL or an
+otherwise invalid payload token. Nonnegative selectors compare signed16
+payload+4 against the full selector, not a truncated key. Exhaustion returns
+zero. Actual callers use the returned guest pointer and repeatedly pass-1.
+Minimum root36B/node12B/conditional payload6B views do not establish original
+types, allocation extents or caller C.
+
+Radar divides98304 and-81920 by `signed32(uint32(radius)<<5)`, then stores both
+low halfwords and returns the full second quotient. The old draft's81920 return
+and constant vertical store were incorrect. Both divisions precede either
+store. Retail0x80116678/0x8011667C and prototype0x8010FFF0/0x8010FFF4 are
+independently GP-derived minimum2B views, not recovered original names/types
+or new storage. Gap and surrounding bytes remain unchanged. The native-only
+wrapped-zero guard invokes existing `_break(7,0)` before division or writes;
+it never returns a success fallback. The original complete assembler BREAK7/6
+guards remain intact, including unreachable overflow guards for these numerators.
+
+All951 focused source/behavior checks pass per host on Windows and Linux.
+New cases cover reordered/empty lists, selector width/sign and negative-path
+no-reads, signed and wrapped denominators, both halfwords/full results,
+neighbor preservation, retained high windows and optional-result/arity guards.
+Six extra checks cover24 wrapped-zero BREAK7 paths using the existing explicitly
+armed non-returning abort catcher. Its interception status6 is not a MIPS code.
+Three existing independent scalar arithmetic cases also pass. The original
+instruction limits are unchanged. This batch adds19,584 original comparisons
+once, for2,671,626 cumulative; reruns, guards/traps and exploration add no credit.
+All eight genuine actual reports and fresh cache-disabled ROM-free rebuilds pass.
+All81 final accounting/version/source checks pass per host on Windows and Linux;
+the complete-index source-only gate also passes before publication.
+The genuine completed US report measures290 build groups; this is not inferred
+from the number of new functions.
+
+The upstream subset is47 implementations /2,752B. The remaining1,283 non-abort
+work items include25 raw-equal,118 nonmatching and19 context-blocked entries in
+the bounded audit. Regional coverage, denominator,1,972 provisional spans,
+14 unidentified boundaries and169 numeric aliases are unchanged.
+The new pinned SF2a2 text body and SF3d177 authored HOG wrappers were incrementally
+read and Git-blob verified as leads only; the latter arrived after the frozen
+source snapshot. Neither receives an SF1 import or match claim.
+
+Particle136, a_prim64, Poly3FT68 and prior basic-info/coordinate/event candidates
+remain excluded. GetTPage's60B audit versus64B MAP interval and
+InterfaceDeleteBomb's72B versus376B interval remain unresolved, not assumed
+padding or complete entry proofs. No peer bytes, SDK boundary gaps or private
+compiler trials inflate coverage. See [batch evidence](../config/reconstruction_batch36.json).

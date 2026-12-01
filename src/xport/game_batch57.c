@@ -279,25 +279,18 @@ uint32 sf_TextSetWindowColor(uint8 a1, sint8 a2, sint8 a3, sint8 a4)
 }
 
 // FUNCTION_MARKER 0x800CB6DCu 0x800cb6dc
-/* TODO Unverified semantic draft; resolve SDK and guest object adapters */
 sint32 sf_EGSDisplayGetHA(sint32 a1, sint32 a2)
 {
     FUNCTION_MARKER(0x800CB6DCu, "SCUS_942.40");
-    _DWORD *v2;
-    int result;
-
-    v2 = SF_DRAFT_PTR(_DWORD, r_u32((a1 + 32)));
-    for (result = 0; v2; result = 0)
+    uint32 node = SF_UPSTREAM_R32((uint32)a1 + 32u);
+    while (node)
     {
-        result = *v2;
-        if (a2 < 0)
-            break;
-        result = *v2;
-        if (*SF_DRAFT_PTR(__int16, (*v2 + 4)) == a2)
-            break;
-        v2 = SF_DRAFT_PTR(_DWORD, v2[2]);
+        uint32 payload = SF_UPSTREAM_R32(node);
+        if (a2 < 0 || SF_UPSTREAM_RS16(payload + 4u) == a2)
+            return (sint32)payload;
+        node = SF_UPSTREAM_R32(node + 8u);
     }
-    return result;
+    return 0;
 }
 
 // FUNCTION_MARKER 0x800C3A8Cu 0x800c3a8c

@@ -1,6 +1,7 @@
 /* Test-only non-returning abort interception. Production uses its real abort.
  * Catches only an explicitly armed abort; unrelated faults are never hidden. */
 #include "sf/recovered.h"
+#include "sf/upstream_named_native_api.h"
 #include "game_draft.h"
 #include <stdlib.h>
 static volatile uint32 active,trap_pending;
@@ -30,6 +31,15 @@ void sf_scalar_test_abort(void)
 static void invoke(uint32 which,uint32 implementation,sint32 first,sint32 second,uint32 output,uint32 *result)
 {
     uint32 args[3],target;
+    if(which==3u){
+        if(implementation==0u)*result=(uint32)InterfaceSetRadarWorldRadius(first);
+        else if(implementation==1u)*result=(uint32)sf_InterfaceSetRadarWorldRadius(first);
+        else{
+            args[0]=(uint32)first;
+            sf_recovered_callbacks(0x8003b2a4u,1u,args,result);
+        }
+        return;
+    }
     if(implementation==0u){
         if(which==0u)*result=(uint32)EGSMath_ValueModulus(first,second,SF_DRAFT_PTR(sint32,output));
         else if(which==1u)sub_80019630(first,SF_DRAFT_PTR(uint32,output));

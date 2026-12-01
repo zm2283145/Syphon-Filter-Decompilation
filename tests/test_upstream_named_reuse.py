@@ -34,6 +34,7 @@ def original(version,name):
     addresses+=(0x801056cc,0x80145bf0)if proto else(0x8010bb40,0x8014c0a8)
     addresses+=(0x801317c8,)if proto else(0x801311b0,)
     addresses+=(0x80130150,)if proto else(0x8012ff98,)
+    addresses+=(0x8010fff0,)if proto else(0x80116678,)
     return code,entry,im['gp'],addresses
 def invoke(lib,name,path,args):
     row=META[name];result=ctypes.c_int32 if row['returns_value']else None
@@ -58,7 +59,28 @@ def setup(name,case,heap,base,rng,addresses):
     globals[addresses[16]]=bytearray(rng.randbytes(72))
     globals[addresses[17]]=bytearray(rng.randbytes(48))
     if args:args[0]=obj
-    if name=='EGSGeometry_GetFuzzyDistancePoint2Point':
+    if name=='EGSDisplayGetHA':
+        count=case%7
+        desired=[-32768,-1,0,1,32767,32768,65535,65536,0x7fffffff,-0x80000000,ctypes.c_int32(rng.getrandbits(32)).value][case//7%11]
+        args[1]=desired&MASK
+        order=list(range(count))
+        if case//77%2:order.reverse()
+        write(obj+32,base+0x300+order[0]*16 if count else 0)
+        for rank,index in enumerate(order):
+            node=base+0x300+index*16
+            payload=base+0x600+index*16
+            if desired<0:
+                payload=[0,MASK,0x80000000,payload][case//77%4]
+            else:
+                kind=desired if rank>=case//77%7 and desired<=32767 else[-32768,-1,0,1,32767][(rank+case)%5]
+                struct.pack_into('<h',heap,payload-base+4,kind)
+            write(node,payload)
+            write(node+8,(MASK if desired<0 else base+0x300+order[rank+1]*16 if rank+1<count else 0))
+    elif name=='InterfaceSetRadarWorldRadius':
+        args[0]=[1,-1,2,-2,3,-3,31,-31,0x3ffffff,0x4000000,0x4000001,0x7ffffff,0x8000001,0x7fffffff,0x80000001,MASK,rng.getrandbits(32)][case%17]&MASK
+        if not(args[0]<<5&MASK):args[0]=1
+        globals[addresses[18]-4]=bytearray(rng.randbytes(16))
+    elif name=='EGSGeometry_GetFuzzyDistancePoint2Point':
         pairs=[
             ((0,0,0),(0,0,0)),((0,0,0),(4,8,12)),
             ((1,1,1),(4,4,4)),((0,0,0),(0x7fffffff,)*3),
@@ -251,6 +273,31 @@ def exercise(lib,version,name,path,base,size,physical,cases):
         if META[name]['returns_value']:assert actual==returned,detail
         assert ctypes.string_at(physical,stop)==bytes(expected[:stop]),detail
         for address,data in expected_globals.items():assert ctypes.string_at(address,len(data))==bytes(data),detail
+@pytest.mark.parametrize('prototype',[False,True])
+@pytest.mark.parametrize('path',PATHS)
+def test_radar_wrapped_zero_divisor_break(request,sandbox,psx_globals,prototype,path):
+    from mips_leaf import MipsBreak
+    lib=request.getfixturevalue('prototype_scalar_native'if prototype else'scalar_native')
+    version='prototype-1998-11-11'if prototype else'retail-1.0'
+    code,entry,gp,addresses=original(version,'InterfaceSetRadarWorldRadius')
+    base,size=sandbox
+    address=addresses[18]-4
+    before=bytes(range(16))
+    fn=api(lib,'sf_test_scalar_invoke',[U32,U32,ctypes.c_int32,ctypes.c_int32,U32,ctypes.POINTER(U32)])
+    for radius in[0,0x08000000,0x80000000,0xf8000000]:
+        state=bytearray(before)
+        with pytest.raises(MipsBreak)as caught:
+            execute(code,entry,[radius],bytearray(size),base,data_regions={address:state},
+                global_pointer=gp,stack_pointer=base+size-128,max_steps=160)
+        assert(caught.value.code,caught.value.subcode,caught.value.raw_code)==(7,0,0x1c00)
+        assert state==before
+        ctypes.memmove(address,before,len(before))
+        result=U32(0xdeadbeef)
+        # The existing catcher reports6 for an intercepted abort, not a MIPS code.
+        assert fn(3,PATHS.index(path),ctypes.c_int32(radius).value,0,0,ctypes.byref(result))==6
+        assert api(lib,'sf_test_guest_break_code')()==0x00070000
+        assert result.value==0xdeadbeef and ctypes.string_at(address,len(before))==before
+
 @pytest.mark.parametrize('name',NAMES)
 @pytest.mark.parametrize('version',VERSIONS)
 @pytest.mark.parametrize('path',PATHS)
@@ -306,6 +353,26 @@ def test_dispatch_guards(request,psx_globals,sandbox,name,prototype):
             assert fn(int(row['retail'],0),1,args,result_pointer)==1
             assert ctypes.string_at(base,size)==bytes(expected)
             if result_pointer is not None:assert result.value==1
+    elif name in['EGSDisplayGetHA','InterfaceSetRadarWorldRadius']:
+        base,size=sandbox
+        _,_,_,addresses=original('prototype-1998-11-11'if prototype else'retail-1.0',name)
+        initial=bytearray(b'\xa5'*size)
+        values,regions=setup(name,93,initial,base,random.Random(name),addresses)
+        args[:]=values
+        expected_regions={address:bytes(data)for address,data in regions.items()}
+        ctypes.memmove(base,bytes(initial),size)
+        for address,data in expected_regions.items():ctypes.memmove(address,data,len(data))
+        answer=invoke(lib,name,'guest',values)
+        expected=ctypes.string_at(base,size)
+        expected_regions={address:ctypes.string_at(address,len(data))for address,data in regions.items()}
+        for result_pointer in[None,ctypes.byref(result)]:
+            ctypes.memmove(base,bytes(initial),size)
+            for address,data in regions.items():ctypes.memmove(address,bytes(data),len(data))
+            result.value=0xdeadbeef
+            assert fn(int(row['retail'],0),len(values),args,result_pointer)==1
+            assert ctypes.string_at(base,size)==expected
+            for address,data in expected_regions.items():assert ctypes.string_at(address,len(data))==data
+            if result_pointer is not None:assert result.value==answer
     elif name in['FindMIDIByID','FindMIDIDesc']:
         address=0x80130150 if prototype else 0x8012ff98
         record=address+0x100

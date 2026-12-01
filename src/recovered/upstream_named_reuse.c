@@ -658,3 +658,33 @@ sint32 MovementBasicInfoUpdateCurrent(uint32 a1)
     record[3] = record[7];
     return 1;
 }
+
+sint32 EGSDisplayGetHA(sint32 a1, sint32 a2)
+{
+    FUNCTION_MARKER(0x800CB6DCu, "SCUS_942.40");
+    uint32 node = SF_UPSTREAM_R32((uint32)a1 + 32u);
+    while (node)
+    {
+        uint32 payload = SF_UPSTREAM_R32(node);
+        if (a2 < 0 || SF_UPSTREAM_RS16(payload + 4u) == a2)
+            return (sint32)payload;
+        node = SF_UPSTREAM_R32(node + 8u);
+    }
+    return 0;
+}
+
+sint32 InterfaceSetRadarWorldRadius(sint32 a1)
+{
+    FUNCTION_MARKER(0x8003B2A4u, "SCUS_942.40");
+    sint32 divisor = (sint32)((uint32)a1 << 5);
+    sint32 horizontal, vertical;
+#ifndef SF_PS1_MATCHING
+    if (!divisor)
+        _break(7u, 0u);
+#endif
+    horizontal = 98304 / divisor;
+    vertical = -81920 / divisor;
+    *SF_DRAFT_PTR(sint16, SF_UPSTREAM_RADAR_HORIZONTAL_SCALE_ADDR) = (sint16)horizontal;
+    *SF_DRAFT_PTR(sint16, SF_UPSTREAM_RADAR_VERTICAL_SCALE_ADDR) = (sint16)vertical;
+    return vertical;
+}
