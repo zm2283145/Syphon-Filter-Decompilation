@@ -1,6 +1,6 @@
 {
   "version": "SCES_019.14_MAIN",
-  "source_digest": "742609488ea359b41377141f5c884a5d6179dc8ff0cc04627e6d9224954b8b44",
+  "source_digest": "7dfbdc466b5937d183214084210ef83e909ee39f8b64940c0c0c12ed318242fe",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -2229,6 +2229,21 @@
       "target_size": 112,
       "compiled_size": 112,
       "compiled_sha256": "c1d7580383a75854889d05b03a7c128a01e9393e9ef0d2745d033c8524d89898",
+      "exact": true
+    },
+    {
+      "name": "EGSDeviceCounterInitSystemClock",
+      "source_path": "src/recovered/device_counter.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800d9514",
+      "target_size": 52,
+      "compiled_size": 52,
+      "compiled_sha256": "caf031f1db6bcbc9eaf39687d546a30b406ef0b69316f01738b4c239697576b1",
       "exact": true
     }
   ]

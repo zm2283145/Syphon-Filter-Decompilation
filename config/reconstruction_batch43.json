@@ -1,0 +1,905 @@
+{
+  "status": "Complete retained On92/Off76 native/guest/original behavior verified; combined publication gates separately required.",
+  "prior_published_head": "837a8b8f606d87701b4f7a0be51aaa08cade607c",
+  "functions": [
+    {
+      "name": "EGSDisplayPointSourceOn",
+      "address": "0x800cd630",
+      "prototype": "0x800c7da0",
+      "size": 92,
+      "prototype_size": 92,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "cc2913092ee1c4c1652ca9a3ae8abb4d0c53a99cd8df01637d12d5c19ee39c16",
+      "prototype_target_sha256": "a25f87279441c4c0b173248930ce42f44f1a8a8ccec5f8718cae83a9becf3173",
+      "argument_count": 1,
+      "returns_value": true,
+      "test_kind": "point_source_control"
+    },
+    {
+      "name": "EGSDisplayPointSourceOff",
+      "address": "0x800cd68c",
+      "prototype": "0x800c7dfc",
+      "size": 76,
+      "prototype_size": 76,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "25504cf530fcff5fe0cff9d811bf8692e3c46232cb00d62f1af4efe618b7f0df",
+      "prototype_target_sha256": "54329b16945a8007c6ab680418e771b2d7cdb918f194c6b74f3a343236b90223",
+      "argument_count": 1,
+      "returns_value": true,
+      "test_kind": "point_source_control"
+    }
+  ],
+  "new_exact_functions": 2,
+  "new_exact_bytes": 168,
+  "configured_exact_functions": 209,
+  "configured_exact_bytes": 20572,
+  "implementation_origin": "Complete pinned own SF1 retained bodies. SF3 point-control reports were control-flow/source leads only; no peer C or header imported, and peers'88/72 bodies are not this game's92/76 entries.",
+  "upstream_reuse": {
+    "new_functions": 2,
+    "new_bytes": 168,
+    "total_functions": 54,
+    "total_bytes": 3292,
+    "evidence": [
+      {
+        "name": "EGSDisplayPointSourceOn",
+        "upstream_name": "sub_800CD630",
+        "upstream_file": "src/game_batch148.c",
+        "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+        "upstream_definition_sha256": "79a6cf01ef2778c7cbe140335b66beca99c41ec0efa78ffd6234f34daa6e8fbb",
+        "upstream_marker_image": "SCUS_942.40",
+        "native_definition_sha256": "db813f1ff14904496a8425042a5580797a6845618381ce24728e5db39bd5260a",
+        "guest_definition_sha256": "6a5c5c91754a1762eda4006ac92c0c5279735f1e275d6321c3e3fb71e2497b0c",
+        "retail": "0x800cd630",
+        "prototype": "0x800c7da0",
+        "size": 92,
+        "argument_count": 1,
+        "returns_value": true,
+        "declared_native_signature": "uint32_t EGSDisplayPointSourceOn(uint32_t slot)",
+        "declared_guest_signature": "uint32 sf_EGSDisplayPointSourceOn(uint32 slot)",
+        "body_transformations": [
+          "Preserve the complete pinned fullword slot argument/result and original control/data effects. Native and guest interfaces remain fullword, not bool or host-pointer interfaces.",
+          "Combine retained separate node-present and frame-absent rejects with short-circuit OR, preserving read order/effects. First natural separate-return On100 nonmatches remain recorded; the single equivalent OR form92 is exact. No first-source claim. Add's full returned node is stored and result is1 even if Add returned0.",
+          "Use an authored minimum8B node/frame prefix and the independently bound original-name gPointSourceList minimum4B head word. Replace retained retail literals with actual per-image addresses; no original struct extent, allocation, capacity or physical source placement is inferred.",
+          "Reuse genuine canonical EGSListAdd/EGSListRemove implementations. Native host views reuse existing logical list-state storage handling; guest uses ordinary-RAM access helpers. No new callee approximation, host/guest/physical alias portability contract or callee C credit.",
+          "Both MAP orders and full actual entries corroborate the names. The whole168B On+Off pair is independently unique in both authenticated cores; Off76 alone has two normalized hits in each and is not claimed standalone unique.",
+          "No assembly, constraints, fixed registers, hints, dummy operations, artificial frame, toolchain or matcher-policy changes."
+        ],
+        "compiler": "gcc-2.7.2-psx",
+        "assembler_flags": [
+          "-G8",
+          "--dont-force-G0"
+        ],
+        "target_sha256": "cc2913092ee1c4c1652ca9a3ae8abb4d0c53a99cd8df01637d12d5c19ee39c16",
+        "prototype_target_sha256": "a25f87279441c4c0b173248930ce42f44f1a8a8ccec5f8718cae83a9becf3173",
+        "source_ownership": "unknown",
+        "original_locals_and_types": "not_recovered"
+      },
+      {
+        "name": "EGSDisplayPointSourceOff",
+        "upstream_name": "sub_800CD68C",
+        "upstream_file": "src/game_batch148.c",
+        "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+        "upstream_definition_sha256": "7a7ffbd60f7fd3fad4baf44392a950702aa8c4ca21ba4e5e702311f414192654",
+        "upstream_marker_image": "SCUS_942.40",
+        "native_definition_sha256": "aa6e9fa604f0da4c42fa61c0ff96f46de1deb748b9054e179b01f8cde029d1a7",
+        "guest_definition_sha256": "8a80a59541749f3e4c678038be6f4295b443f29ae16c0e268d685bbe6ed92e28",
+        "retail": "0x800cd68c",
+        "prototype": "0x800c7dfc",
+        "size": 76,
+        "argument_count": 1,
+        "returns_value": true,
+        "declared_native_signature": "uint32_t EGSDisplayPointSourceOff(uint32_t slot)",
+        "declared_guest_signature": "uint32 sf_EGSDisplayPointSourceOff(uint32 slot)",
+        "body_transformations": [
+          "Preserve the complete pinned fullword slot argument/result and original control/data effects. Native and guest interfaces remain fullword, not bool or host-pointer interfaces.",
+          "Preserve node0 early result0; call Remove with the captured node before clearing the slot word, then return1. No helper-return contract or new null-slot guard is introduced. First natural Off76 source is exact.",
+          "Use an authored minimum8B node/frame prefix and the independently bound original-name gPointSourceList minimum4B head word. Replace retained retail literals with actual per-image addresses; no original struct extent, allocation, capacity or physical source placement is inferred.",
+          "Reuse genuine canonical EGSListAdd/EGSListRemove implementations. Native host views reuse existing logical list-state storage handling; guest uses ordinary-RAM access helpers. No new callee approximation, host/guest/physical alias portability contract or callee C credit.",
+          "Both MAP orders and full actual entries corroborate the names. The whole168B On+Off pair is independently unique in both authenticated cores; Off76 alone has two normalized hits in each and is not claimed standalone unique.",
+          "No assembly, constraints, fixed registers, hints, dummy operations, artificial frame, toolchain or matcher-policy changes."
+        ],
+        "compiler": "gcc-2.7.2-psx",
+        "assembler_flags": [
+          "-G8",
+          "--dont-force-G0"
+        ],
+        "target_sha256": "25504cf530fcff5fe0cff9d811bf8692e3c46232cb00d62f1af4efe618b7f0df",
+        "prototype_target_sha256": "54329b16945a8007c6ab680418e771b2d7cdb918f194c6b74f3a343236b90223",
+        "source_ownership": "unknown",
+        "original_locals_and_types": "not_recovered"
+      }
+    ]
+  },
+  "current_definitions": [
+    {
+      "path": "src/recovered/point_source_control.c",
+      "function": "EGSDisplayPointSourceOn",
+      "definition_sha256": "db813f1ff14904496a8425042a5580797a6845618381ce24728e5db39bd5260a"
+    },
+    {
+      "path": "src/xport/game_batch148.c",
+      "function": "sf_EGSDisplayPointSourceOn",
+      "definition_sha256": "6a5c5c91754a1762eda4006ac92c0c5279735f1e275d6321c3e3fb71e2497b0c"
+    },
+    {
+      "path": "src/recovered/point_source_control.c",
+      "function": "EGSDisplayPointSourceOff",
+      "definition_sha256": "aa6e9fa604f0da4c42fa61c0ff96f46de1deb748b9054e179b01f8cde029d1a7"
+    },
+    {
+      "path": "src/xport/game_batch148.c",
+      "function": "sf_EGSDisplayPointSourceOff",
+      "definition_sha256": "8a80a59541749f3e4c678038be6f4295b443f29ae16c0e268d685bbe6ed92e28"
+    }
+  ],
+  "original_source_origins": [
+    {
+      "path": "src/game_batch148.c",
+      "name": "sub_800CD630",
+      "start": 41889,
+      "end": 42253,
+      "line": 1322,
+      "body_sha256": "79a6cf01ef2778c7cbe140335b66beca99c41ec0efa78ffd6234f34daa6e8fbb",
+      "markers": [
+        {
+          "address": 2148324912,
+          "image": "SCUS_942.40"
+        }
+      ],
+      "identifier_address_hint": 2148324912,
+      "macro_template": false,
+      "explicit_abort_boundary": false,
+      "contains_abort_call": false,
+      "constant_return_only": false,
+      "empty_body": false,
+      "canonical_name": "EGSDisplayPointSourceOn",
+      "pinned_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb"
+    },
+    {
+      "path": "src/game_batch148.c",
+      "name": "sub_800CD68C",
+      "start": 45936,
+      "end": 46224,
+      "line": 1460,
+      "body_sha256": "7a7ffbd60f7fd3fad4baf44392a950702aa8c4ca21ba4e5e702311f414192654",
+      "markers": [
+        {
+          "address": 2148325004,
+          "image": "SCUS_942.40"
+        }
+      ],
+      "identifier_address_hint": 2148325004,
+      "macro_template": false,
+      "explicit_abort_boundary": false,
+      "contains_abort_call": false,
+      "constant_return_only": false,
+      "empty_body": false,
+      "canonical_name": "EGSDisplayPointSourceOff",
+      "pinned_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb"
+    }
+  ],
+  "entry_evidence": [
+    {
+      "name": "EGSDisplayPointSourceOn",
+      "build": "retail-1.0",
+      "address": "0x800cd630",
+      "size": 92,
+      "sha256": "cc2913092ee1c4c1652ca9a3ae8abb4d0c53a99cd8df01637d12d5c19ee39c16",
+      "exe_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "core_start": "0x8001457c",
+      "core_end": "0x801028a4",
+      "core_sha256": "b3cfde39be7be21b69311f587b0839ad8e26f9b2858fed751cf8899f4f5faea7",
+      "startup": {
+        "value": "0x80115c68",
+        "producer_sites": [
+          "0x800e3e20",
+          "0x800e3e24"
+        ],
+        "reachable": true,
+        "header_gp": "0x0",
+        "startup_entry": "0x800e3da4",
+        "startup_extent": 168,
+        "startup_sha256": "29bb4a72611a81451f76f2cf6553286b0cc931ed271f08e07db2a94ffc4b5e21",
+        "normalized_equal_known_startup": true,
+        "call_before_terminal_break": [
+          {
+            "site": "0x800e3e40",
+            "target": "0x8001457c"
+          }
+        ],
+        "other_unknown_edges": []
+      },
+      "complete_normalized_entry_hits": [
+        "0x800cd630"
+      ],
+      "whole168_pair_start": "0x800cd630",
+      "whole168_pair_unique_hits": [
+        "0x800cd630"
+      ],
+      "whole168_pair_sha256": "55d58d677a601a7cda70c8cde5bab34530ae3c953287eb7f2ab44718ac7c239c",
+      "references": {
+        "52": [
+          "absolute",
+          "0x80116478"
+        ],
+        "56": [
+          "jump",
+          "0x800de5e0"
+        ]
+      }
+    },
+    {
+      "name": "EGSDisplayPointSourceOff",
+      "build": "retail-1.0",
+      "address": "0x800cd68c",
+      "size": 76,
+      "sha256": "25504cf530fcff5fe0cff9d811bf8692e3c46232cb00d62f1af4efe618b7f0df",
+      "exe_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "core_start": "0x8001457c",
+      "core_end": "0x801028a4",
+      "core_sha256": "b3cfde39be7be21b69311f587b0839ad8e26f9b2858fed751cf8899f4f5faea7",
+      "startup": {
+        "value": "0x80115c68",
+        "producer_sites": [
+          "0x800e3e20",
+          "0x800e3e24"
+        ],
+        "reachable": true,
+        "header_gp": "0x0",
+        "startup_entry": "0x800e3da4",
+        "startup_extent": 168,
+        "startup_sha256": "29bb4a72611a81451f76f2cf6553286b0cc931ed271f08e07db2a94ffc4b5e21",
+        "normalized_equal_known_startup": true,
+        "call_before_terminal_break": [
+          {
+            "site": "0x800e3e40",
+            "target": "0x8001457c"
+          }
+        ],
+        "other_unknown_edges": []
+      },
+      "complete_normalized_entry_hits": [
+        "0x800cd68c",
+        "0x800cd790"
+      ],
+      "whole168_pair_start": "0x800cd630",
+      "whole168_pair_unique_hits": [
+        "0x800cd630"
+      ],
+      "whole168_pair_sha256": "55d58d677a601a7cda70c8cde5bab34530ae3c953287eb7f2ab44718ac7c239c",
+      "references": {
+        "36": [
+          "absolute",
+          "0x80116478"
+        ],
+        "40": [
+          "jump",
+          "0x800de6e0"
+        ]
+      }
+    },
+    {
+      "name": "EGSDisplayPointSourceOn",
+      "build": "prototype-1998-11-11",
+      "address": "0x800c7da0",
+      "size": 92,
+      "sha256": "a25f87279441c4c0b173248930ce42f44f1a8a8ccec5f8718cae83a9becf3173",
+      "exe_sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85",
+      "core_start": "0x80014408",
+      "core_end": "0x800fc8e4",
+      "core_sha256": "18059b70637109c01f705803b232a413b6f09454631d9ac06b4eb0b1f2a1db81",
+      "startup": {
+        "value": "0x8010f600",
+        "producer_sites": [
+          "0x800dd9a8",
+          "0x800dd9ac"
+        ],
+        "reachable": true,
+        "header_gp": "0x0",
+        "startup_entry": "0x800dd92c",
+        "startup_extent": 168,
+        "startup_sha256": "8c100446c53c349b44fe1077c4ceabbddce8745bac80757da422a3361ddaea30",
+        "normalized_equal_known_startup": true,
+        "call_before_terminal_break": [
+          {
+            "site": "0x800dd9c8",
+            "target": "0x80014408"
+          }
+        ],
+        "other_unknown_edges": []
+      },
+      "complete_normalized_entry_hits": [
+        "0x800c7da0"
+      ],
+      "whole168_pair_start": "0x800c7da0",
+      "whole168_pair_unique_hits": [
+        "0x800c7da0"
+      ],
+      "whole168_pair_sha256": "11d4be919c8366fe360434367a5c7c324c6367e92e6edd8c3bc986b4a50b2dac",
+      "references": {
+        "52": [
+          "absolute",
+          "0x8010fdd0"
+        ],
+        "56": [
+          "jump",
+          "0x800d8200"
+        ]
+      }
+    },
+    {
+      "name": "EGSDisplayPointSourceOff",
+      "build": "prototype-1998-11-11",
+      "address": "0x800c7dfc",
+      "size": 76,
+      "sha256": "54329b16945a8007c6ab680418e771b2d7cdb918f194c6b74f3a343236b90223",
+      "exe_sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85",
+      "core_start": "0x80014408",
+      "core_end": "0x800fc8e4",
+      "core_sha256": "18059b70637109c01f705803b232a413b6f09454631d9ac06b4eb0b1f2a1db81",
+      "startup": {
+        "value": "0x8010f600",
+        "producer_sites": [
+          "0x800dd9a8",
+          "0x800dd9ac"
+        ],
+        "reachable": true,
+        "header_gp": "0x0",
+        "startup_entry": "0x800dd92c",
+        "startup_extent": 168,
+        "startup_sha256": "8c100446c53c349b44fe1077c4ceabbddce8745bac80757da422a3361ddaea30",
+        "normalized_equal_known_startup": true,
+        "call_before_terminal_break": [
+          {
+            "site": "0x800dd9c8",
+            "target": "0x80014408"
+          }
+        ],
+        "other_unknown_edges": []
+      },
+      "complete_normalized_entry_hits": [
+        "0x800c7dfc",
+        "0x800c7f00"
+      ],
+      "whole168_pair_start": "0x800c7da0",
+      "whole168_pair_unique_hits": [
+        "0x800c7da0"
+      ],
+      "whole168_pair_sha256": "11d4be919c8366fe360434367a5c7c324c6367e92e6edd8c3bc986b4a50b2dac",
+      "references": {
+        "36": [
+          "absolute",
+          "0x8010fdd0"
+        ],
+        "40": [
+          "jump",
+          "0x800d8384"
+        ]
+      }
+    }
+  ],
+  "preflight_trials": [
+    {
+      "name": "EGSDisplayPointSourceOn",
+      "build": "retail-1.0",
+      "exact": false,
+      "code": {
+        "target_size": 92,
+        "compiled_size": 100,
+        "target_sha256": "cc2913092ee1c4c1652ca9a3ae8abb4d0c53a99cd8df01637d12d5c19ee39c16",
+        "compiled_sha256": "ec58b61ae192cc651aa81f56c80d861a859003c84043231837d2e5d7b7f45a66",
+        "exact": false,
+        "equal_words": 14,
+        "total_word_positions": 25,
+        "word_match_percent": 56.0,
+        "word_difference_offsets": [
+          24,
+          40,
+          44,
+          68,
+          72,
+          76,
+          80,
+          84,
+          88,
+          92,
+          96
+        ]
+      }
+    },
+    {
+      "name": "EGSDisplayPointSourceOff",
+      "build": "retail-1.0",
+      "exact": true,
+      "code": {
+        "target_size": 76,
+        "compiled_size": 76,
+        "target_sha256": "25504cf530fcff5fe0cff9d811bf8692e3c46232cb00d62f1af4efe618b7f0df",
+        "compiled_sha256": "25504cf530fcff5fe0cff9d811bf8692e3c46232cb00d62f1af4efe618b7f0df",
+        "exact": true,
+        "equal_words": 19,
+        "total_word_positions": 19,
+        "word_match_percent": 100.0,
+        "word_difference_offsets": []
+      }
+    },
+    {
+      "name": "EGSDisplayPointSourceOn",
+      "build": "prototype-1998-11-11",
+      "exact": false,
+      "code": {
+        "target_size": 92,
+        "compiled_size": 100,
+        "target_sha256": "a25f87279441c4c0b173248930ce42f44f1a8a8ccec5f8718cae83a9becf3173",
+        "compiled_sha256": "aef7e97e7e6670d8f2aabde1dab8b24322c030cfe68205d355fe104c2b35cf66",
+        "exact": false,
+        "equal_words": 14,
+        "total_word_positions": 25,
+        "word_match_percent": 56.0,
+        "word_difference_offsets": [
+          24,
+          40,
+          44,
+          68,
+          72,
+          76,
+          80,
+          84,
+          88,
+          92,
+          96
+        ]
+      }
+    },
+    {
+      "name": "EGSDisplayPointSourceOff",
+      "build": "prototype-1998-11-11",
+      "exact": true,
+      "code": {
+        "target_size": 76,
+        "compiled_size": 76,
+        "target_sha256": "54329b16945a8007c6ab680418e771b2d7cdb918f194c6b74f3a343236b90223",
+        "compiled_sha256": "54329b16945a8007c6ab680418e771b2d7cdb918f194c6b74f3a343236b90223",
+        "exact": true,
+        "equal_words": 19,
+        "total_word_positions": 19,
+        "word_match_percent": 100.0,
+        "word_difference_offsets": []
+      }
+    }
+  ],
+  "preflight_exclusions": "SF1 whole92/76 are NOT peer88/72. No original declarations/allocation/physical source claim. Existing list callees earn no new credit.",
+  "exact_On_control_flow_adaptation": {
+    "trials": [
+      {
+        "build": "retail-1.0",
+        "exact": true,
+        "code": {
+          "target_size": 92,
+          "compiled_size": 92,
+          "target_sha256": "cc2913092ee1c4c1652ca9a3ae8abb4d0c53a99cd8df01637d12d5c19ee39c16",
+          "compiled_sha256": "cc2913092ee1c4c1652ca9a3ae8abb4d0c53a99cd8df01637d12d5c19ee39c16",
+          "exact": true,
+          "equal_words": 23,
+          "total_word_positions": 23,
+          "word_match_percent": 100.0,
+          "word_difference_offsets": []
+        }
+      },
+      {
+        "build": "prototype-1998-11-11",
+        "exact": true,
+        "code": {
+          "target_size": 92,
+          "compiled_size": 92,
+          "target_sha256": "a25f87279441c4c0b173248930ce42f44f1a8a8ccec5f8718cae83a9becf3173",
+          "compiled_sha256": "a25f87279441c4c0b173248930ce42f44f1a8a8ccec5f8718cae83a9becf3173",
+          "exact": true,
+          "equal_words": 23,
+          "total_word_positions": 23,
+          "word_match_percent": 100.0,
+          "word_difference_offsets": []
+        }
+      }
+    ],
+    "credited_bytes": 0,
+    "transformation": "Combine the retained node-present and frame-absent rejects with short-circuit OR, preserving read order and all effects. First separate-return PSX100 nonmatch is retained; no first-source claim.",
+    "scope": "Private complete92B C only; native/guest/dependency behavior and metadata/publication remain required."
+  },
+  "semantics": {
+    "interface": "Fullword slot and fullword0/1 result in native and guest; dispatcher rejects missing argument array/count/result before any operation.",
+    "On": "node present OR frame word0 ->0 without Add. Otherwise Add(head,full slot), store full returned node, return1 even when Add returned0.",
+    "Off": "node0 ->0 without Remove. Otherwise capture node, Remove(head,node) before clearing slot, return1 regardless incidental helper outcome. No new null-slot guard.",
+    "head": "Original-name gPointSourceList: retail80116478/prototype8010FDD0. Minimum4B head access only; incomplete PS1 array is an address-only label, not a claimed original extent or allocation.",
+    "prefix": "Authored minimum8B node/frame access view only. Original point type, full layout/capacity/allocation/local names and physical source placement remain unknown.",
+    "dependencies": "Existing complete genuine Add100/Remove164 retail and Add156/Remove112 prototype are executed in original comparisons and reused natively. Zero additional callee C credit; prototype assertion-only path is outside the caller test's supported cases.",
+    "identity": "On92 standalone normalized unique. Off76 has two normalized hits in each actual core; unique complete168B On+Off pair and decoded named-owner/callee references disambiguate it. No identity or C credit for the other Off-like neighbor.",
+    "source_adaptation": "Separate-return first On100 nonmatches recorded; equivalent short-circuit OR92 exact. Off first natural76 exact. No first-source claim for On, CDK search, hints or constraints."
+  },
+  "original_comparisons": {
+    "new": 4608,
+    "cumulative": 2729226,
+    "input_instances": 3,
+    "distinct_executable_hashes": 2,
+    "scope": "Two routines x3 implementation paths x3 supplied input instances x256 cases, counted once. Existing list-callee C, guards, arity regression, host reruns, compiler diagnostics and regional effect-model cases are not recounted."
+  },
+  "validation": {
+    "integrated_tracked_source_C_probes": [
+      {
+        "name": "EGSDisplayPointSourceOn",
+        "build": "retail-1.0",
+        "input": {
+          "executable": "analysis/retail-1.0/extracted/SCUS_942.40",
+          "sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+          "load_address": "0x80010000",
+          "global_pointer": "0x80115C68"
+        },
+        "target": {
+          "address": "0x800CD630",
+          "size": 92,
+          "sha256": "cc2913092ee1c4c1652ca9a3ae8abb4d0c53a99cd8df01637d12d5c19ee39c16",
+          "rodata": null
+        },
+        "source": {
+          "path": "src/recovered/point_source_control.c",
+          "body_sha256": "db813f1ff14904496a8425042a5580797a6845618381ce24728e5db39bd5260a",
+          "header": "include/sf/recovered.h",
+          "header_sha256": "ed1781ca575089fee43c27f72b7f0b3e1226eeabaec04181114485acb0c730f8",
+          "preprocessed_sha256": "16e26c78c3c92b0bfb367888819952109af8bed3d9603716f3def3b97999794a"
+        },
+        "settings": {
+          "compiler_flags": [
+            "-quiet",
+            "-O2",
+            "-G8",
+            "-mips1",
+            "-mcpu=3000",
+            "-msoft-float"
+          ],
+          "assembler_version": "2.77",
+          "defines": [
+            "SF_PS1_MATCHING"
+          ]
+        },
+        "toolchain": {
+          "compilers": {
+            "gcc-2.7.2-psx": {
+              "archive_sha256": "500a459b3485e885a8d302cac23c2a4632f3900e03a09153f6190699fd723571",
+              "cc1_sha256": "0359379289db8e3904b8ed3b25b422ca631c8d71ab2f543d533c39ed2967764f"
+            }
+          },
+          "maspsx_commit": "2ef6e9cdd32a08d63955bd1982cb07d2c9e912fc",
+          "maspsx_adapter_sha256": "d24837207719df5f8a12b462c470e3945edd9760fda41093046066c200a541c4"
+        },
+        "bindings": {
+          "config_path": "config/ps1_matching.json",
+          "config_sha256": "3ca72ff4bb41ae39e8a8dff4dcfa31319af434425fb5c855526f89b9c8b3e3e1",
+          "recovered_manifest_sha256": "2ec30a1f5821de8d6976e8fb8c2f0c9b88818274122740d4e2eb898cf8bbf42a",
+          "code_scope_start": "0x8001457c",
+          "code_scope_end_exclusive": "0x801028a4",
+          "linker_sha256": "a80571ff93e1f3c4e428bf6de3ef74425adb1aeb3ee64c10f86c497a365bc900",
+          "omitted_unreviewed_prototype_symbols": []
+        },
+        "trial": {
+          "id": "gcc-2.7.2-psx",
+          "compiler": "gcc-2.7.2-psx",
+          "compiler_extra_flags": [],
+          "assembler_flags": [
+            "-G8",
+            "--dont-force-G0"
+          ],
+          "exact": true,
+          "status": "compared",
+          "code": {
+            "target_size": 92,
+            "compiled_size": 92,
+            "target_sha256": "cc2913092ee1c4c1652ca9a3ae8abb4d0c53a99cd8df01637d12d5c19ee39c16",
+            "compiled_sha256": "cc2913092ee1c4c1652ca9a3ae8abb4d0c53a99cd8df01637d12d5c19ee39c16",
+            "exact": true,
+            "equal_words": 23,
+            "total_word_positions": 23,
+            "word_match_percent": 100.0,
+            "word_difference_offsets": []
+          },
+          "rodata": null,
+          "artifact_elf": "local/probes/round43-point-integrated-EGSDisplayPointSourceOn-retail-1.0/gcc-2.7.2-psx/function.elf"
+        }
+      },
+      {
+        "name": "EGSDisplayPointSourceOn",
+        "build": "prototype-1998-11-11",
+        "input": {
+          "executable": "analysis/prototype-1998-11-11/extracted/SCUS_942.40",
+          "sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85",
+          "load_address": "0x80010000",
+          "global_pointer": "0x8010F600"
+        },
+        "target": {
+          "address": "0x800C7DA0",
+          "size": 92,
+          "sha256": "a25f87279441c4c0b173248930ce42f44f1a8a8ccec5f8718cae83a9becf3173",
+          "rodata": null
+        },
+        "source": {
+          "path": "src/recovered/point_source_control.c",
+          "body_sha256": "db813f1ff14904496a8425042a5580797a6845618381ce24728e5db39bd5260a",
+          "header": "include/sf/recovered.h",
+          "header_sha256": "ed1781ca575089fee43c27f72b7f0b3e1226eeabaec04181114485acb0c730f8",
+          "preprocessed_sha256": "79bbdf3d45ef5348948c7204eb2d61366ceeaad0f4e4de9be968d4fe830f927d"
+        },
+        "settings": {
+          "compiler_flags": [
+            "-quiet",
+            "-O2",
+            "-G8",
+            "-mips1",
+            "-mcpu=3000",
+            "-msoft-float"
+          ],
+          "assembler_version": "2.77",
+          "defines": [
+            "SF_PS1_MATCHING",
+            "SF_PROTOTYPE_19981111"
+          ]
+        },
+        "toolchain": {
+          "compilers": {
+            "gcc-2.7.2-psx": {
+              "archive_sha256": "500a459b3485e885a8d302cac23c2a4632f3900e03a09153f6190699fd723571",
+              "cc1_sha256": "0359379289db8e3904b8ed3b25b422ca631c8d71ab2f543d533c39ed2967764f"
+            }
+          },
+          "maspsx_commit": "2ef6e9cdd32a08d63955bd1982cb07d2c9e912fc",
+          "maspsx_adapter_sha256": "d24837207719df5f8a12b462c470e3945edd9760fda41093046066c200a541c4"
+        },
+        "bindings": {
+          "config_path": "config/ps1_matching.json",
+          "config_sha256": "3ca72ff4bb41ae39e8a8dff4dcfa31319af434425fb5c855526f89b9c8b3e3e1",
+          "recovered_manifest_sha256": "2ec30a1f5821de8d6976e8fb8c2f0c9b88818274122740d4e2eb898cf8bbf42a",
+          "code_scope_start": "0x8001457c",
+          "code_scope_end_exclusive": "0x801028a4",
+          "linker_sha256": "e9e4eff666fddb5213216575cd17ea147e8f6ae355955dfcec3e179e16cc7a14",
+          "omitted_unreviewed_prototype_symbols": [
+            "sf_transform_apply_matrix",
+            "sf_transform_normalize",
+            "sub_80019B94"
+          ]
+        },
+        "trial": {
+          "id": "gcc-2.7.2-psx",
+          "compiler": "gcc-2.7.2-psx",
+          "compiler_extra_flags": [],
+          "assembler_flags": [
+            "-G8",
+            "--dont-force-G0"
+          ],
+          "exact": true,
+          "status": "compared",
+          "code": {
+            "target_size": 92,
+            "compiled_size": 92,
+            "target_sha256": "a25f87279441c4c0b173248930ce42f44f1a8a8ccec5f8718cae83a9becf3173",
+            "compiled_sha256": "a25f87279441c4c0b173248930ce42f44f1a8a8ccec5f8718cae83a9becf3173",
+            "exact": true,
+            "equal_words": 23,
+            "total_word_positions": 23,
+            "word_match_percent": 100.0,
+            "word_difference_offsets": []
+          },
+          "rodata": null,
+          "artifact_elf": "local/probes/round43-point-integrated-EGSDisplayPointSourceOn-prototype-1998-11-11/gcc-2.7.2-psx/function.elf"
+        }
+      },
+      {
+        "name": "EGSDisplayPointSourceOff",
+        "build": "retail-1.0",
+        "input": {
+          "executable": "analysis/retail-1.0/extracted/SCUS_942.40",
+          "sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+          "load_address": "0x80010000",
+          "global_pointer": "0x80115C68"
+        },
+        "target": {
+          "address": "0x800CD68C",
+          "size": 76,
+          "sha256": "25504cf530fcff5fe0cff9d811bf8692e3c46232cb00d62f1af4efe618b7f0df",
+          "rodata": null
+        },
+        "source": {
+          "path": "src/recovered/point_source_control.c",
+          "body_sha256": "aa6e9fa604f0da4c42fa61c0ff96f46de1deb748b9054e179b01f8cde029d1a7",
+          "header": "include/sf/recovered.h",
+          "header_sha256": "ed1781ca575089fee43c27f72b7f0b3e1226eeabaec04181114485acb0c730f8",
+          "preprocessed_sha256": "b20bf4cf897a9643d92287faf8b7d6958b1b9d6581ac827281d75b5710e345ea"
+        },
+        "settings": {
+          "compiler_flags": [
+            "-quiet",
+            "-O2",
+            "-G8",
+            "-mips1",
+            "-mcpu=3000",
+            "-msoft-float"
+          ],
+          "assembler_version": "2.77",
+          "defines": [
+            "SF_PS1_MATCHING"
+          ]
+        },
+        "toolchain": {
+          "compilers": {
+            "gcc-2.7.2-psx": {
+              "archive_sha256": "500a459b3485e885a8d302cac23c2a4632f3900e03a09153f6190699fd723571",
+              "cc1_sha256": "0359379289db8e3904b8ed3b25b422ca631c8d71ab2f543d533c39ed2967764f"
+            }
+          },
+          "maspsx_commit": "2ef6e9cdd32a08d63955bd1982cb07d2c9e912fc",
+          "maspsx_adapter_sha256": "d24837207719df5f8a12b462c470e3945edd9760fda41093046066c200a541c4"
+        },
+        "bindings": {
+          "config_path": "config/ps1_matching.json",
+          "config_sha256": "3ca72ff4bb41ae39e8a8dff4dcfa31319af434425fb5c855526f89b9c8b3e3e1",
+          "recovered_manifest_sha256": "2ec30a1f5821de8d6976e8fb8c2f0c9b88818274122740d4e2eb898cf8bbf42a",
+          "code_scope_start": "0x8001457c",
+          "code_scope_end_exclusive": "0x801028a4",
+          "linker_sha256": "d0fbaf6220aaa8089ba3485d49d5c53d77fb4e2f81a05a39b44c8d67479e7668",
+          "omitted_unreviewed_prototype_symbols": []
+        },
+        "trial": {
+          "id": "gcc-2.7.2-psx",
+          "compiler": "gcc-2.7.2-psx",
+          "compiler_extra_flags": [],
+          "assembler_flags": [
+            "-G8",
+            "--dont-force-G0"
+          ],
+          "exact": true,
+          "status": "compared",
+          "code": {
+            "target_size": 76,
+            "compiled_size": 76,
+            "target_sha256": "25504cf530fcff5fe0cff9d811bf8692e3c46232cb00d62f1af4efe618b7f0df",
+            "compiled_sha256": "25504cf530fcff5fe0cff9d811bf8692e3c46232cb00d62f1af4efe618b7f0df",
+            "exact": true,
+            "equal_words": 19,
+            "total_word_positions": 19,
+            "word_match_percent": 100.0,
+            "word_difference_offsets": []
+          },
+          "rodata": null,
+          "artifact_elf": "local/probes/round43-point-integrated-EGSDisplayPointSourceOff-retail-1.0/gcc-2.7.2-psx/function.elf"
+        }
+      },
+      {
+        "name": "EGSDisplayPointSourceOff",
+        "build": "prototype-1998-11-11",
+        "input": {
+          "executable": "analysis/prototype-1998-11-11/extracted/SCUS_942.40",
+          "sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85",
+          "load_address": "0x80010000",
+          "global_pointer": "0x8010F600"
+        },
+        "target": {
+          "address": "0x800C7DFC",
+          "size": 76,
+          "sha256": "54329b16945a8007c6ab680418e771b2d7cdb918f194c6b74f3a343236b90223",
+          "rodata": null
+        },
+        "source": {
+          "path": "src/recovered/point_source_control.c",
+          "body_sha256": "aa6e9fa604f0da4c42fa61c0ff96f46de1deb748b9054e179b01f8cde029d1a7",
+          "header": "include/sf/recovered.h",
+          "header_sha256": "ed1781ca575089fee43c27f72b7f0b3e1226eeabaec04181114485acb0c730f8",
+          "preprocessed_sha256": "bafb3528a5b603aa55ebacc3c246a97860ab9ee1b7b73154efdfdf3bc18f50f1"
+        },
+        "settings": {
+          "compiler_flags": [
+            "-quiet",
+            "-O2",
+            "-G8",
+            "-mips1",
+            "-mcpu=3000",
+            "-msoft-float"
+          ],
+          "assembler_version": "2.77",
+          "defines": [
+            "SF_PS1_MATCHING",
+            "SF_PROTOTYPE_19981111"
+          ]
+        },
+        "toolchain": {
+          "compilers": {
+            "gcc-2.7.2-psx": {
+              "archive_sha256": "500a459b3485e885a8d302cac23c2a4632f3900e03a09153f6190699fd723571",
+              "cc1_sha256": "0359379289db8e3904b8ed3b25b422ca631c8d71ab2f543d533c39ed2967764f"
+            }
+          },
+          "maspsx_commit": "2ef6e9cdd32a08d63955bd1982cb07d2c9e912fc",
+          "maspsx_adapter_sha256": "d24837207719df5f8a12b462c470e3945edd9760fda41093046066c200a541c4"
+        },
+        "bindings": {
+          "config_path": "config/ps1_matching.json",
+          "config_sha256": "3ca72ff4bb41ae39e8a8dff4dcfa31319af434425fb5c855526f89b9c8b3e3e1",
+          "recovered_manifest_sha256": "2ec30a1f5821de8d6976e8fb8c2f0c9b88818274122740d4e2eb898cf8bbf42a",
+          "code_scope_start": "0x8001457c",
+          "code_scope_end_exclusive": "0x801028a4",
+          "linker_sha256": "678e059a696819d7551b846005fce329360072c6129be2900808830922381be6",
+          "omitted_unreviewed_prototype_symbols": [
+            "sf_transform_apply_matrix",
+            "sf_transform_normalize",
+            "sub_80019B94"
+          ]
+        },
+        "trial": {
+          "id": "gcc-2.7.2-psx",
+          "compiler": "gcc-2.7.2-psx",
+          "compiler_extra_flags": [],
+          "assembler_flags": [
+            "-G8",
+            "--dont-force-G0"
+          ],
+          "exact": true,
+          "status": "compared",
+          "code": {
+            "target_size": 76,
+            "compiled_size": 76,
+            "target_sha256": "54329b16945a8007c6ab680418e771b2d7cdb918f194c6b74f3a343236b90223",
+            "compiled_sha256": "54329b16945a8007c6ab680418e771b2d7cdb918f194c6b74f3a343236b90223",
+            "exact": true,
+            "equal_words": 19,
+            "total_word_positions": 19,
+            "word_match_percent": 100.0,
+            "word_difference_offsets": []
+          },
+          "rodata": null,
+          "artifact_elf": "local/probes/round43-point-integrated-EGSDisplayPointSourceOff-prototype-1998-11-11/gcc-2.7.2-psx/function.elf"
+        }
+      }
+    ],
+    "windows": {
+      "passed": 23,
+      "seconds": 56.97,
+      "skipped": 0
+    },
+    "linux": {
+      "passed": 23,
+      "seconds": 74.71,
+      "skipped": 0
+    },
+    "behavior_scope": "Whole original callers with complete genuine original list callees versus independent existing add/remove models and real native/guest/dispatcher effects; full arenas/guards, exact original non-stack ordered accesses, captured fullword arguments, state/pool/light/head/result aliases, restored registers/GP/SP and dispatch guards.",
+    "status": "Four complete tracked native/header actual C builds and23 focused tests each host pass. Combined all8 actual/fresh report, final routing/metadata/source/name gates and staged-source-only/remote checks remain separately required.",
+    "focused_point_clock_dispatch_routing": {
+      "windows": {
+        "passed": 34,
+        "seconds": 34.01,
+        "skipped": 0
+      },
+      "linux": {
+        "passed": 34,
+        "seconds": 33.81,
+        "skipped": 0
+      }
+    }
+  },
+  "regional_companion": {
+    "source_only_commit": "236baf15af275762a2bea1faf018f18513012550",
+    "function": "EGSDeviceCounterInitSystemClock",
+    "published_source_pin": "fc049c8b2127bd802982d129b8fb33643fa69ade",
+    "additional_per_version_proofs": 6,
+    "regional_verification_bytes": 312,
+    "unique_reconstruction_bytes": 0,
+    "independently_authenticated_target_guards": 1030,
+    "only_new_reviewed_clock_proofs": 6,
+    "independent_original_effect_order_cases": 3072,
+    "exclusions": "Full560/568 initialization-caller identity corroborated, not normalized/behavioral equivalence or C. Callback284 whole counterparts only JP/F/G; PAL E1012/I/S1004 are opaque address bindings, not full counterpart or C claims. No SDK/callback ABI/algorithm, units,64-bit/allocation or regional MAP claim. New point controls remain uncredited outside US."
+  },
+  "source_ownership": "Original function/head names independently corroborated; game_batch148/point_source_control are authored port organization, not original physical source attribution."
+}

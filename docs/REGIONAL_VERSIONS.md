@@ -68,8 +68,22 @@ add 672 verification bytes and zero unique reconstructed bytes. Minimum 32-byte
 matrix and 80-byte coordinate views do not recover original declarations,
 allocation extents or physical source paths. Native void and the preserved
 guest compatibility result are not original V0 return-ABI evidence.
-The new US clock initializer is outside this pinned SDK review and remains
-uncredited in all six non-US versions.
+
+The clock review consumes published US commit `fc049c8` and only its new
+`EGSDeviceCounterInitSystemClock` 52-byte routine. All six complete entries,
+independent 4/4/1-byte RAM views and address-only dependencies precede fresh
+exact linked-C comparison. Complete initialization-caller variants are
+accounted separately, not called normalized-equal or C-matched. The English,
+Italian and Spanish callback contexts differ; their decoded opaque addresses
+do not establish complete callback equivalence. No registration or callback
+body receives C credit or a formal callback interface. Regional
+original/effect-order checks cover 512 cases each, including arbitrary
+registration mutations and incidental return words. Six proofs add 312
+verification bytes and zero unique reconstructed bytes. Adjacency establishes
+no shared allocation, 64-bit state, clock units or original declarations.
+The later US point-source On92/Off76 controls have not received this regional
+review and remain uncredited in Japan and PAL. Their new US configuration
+does not expand the clock review's pinned207-routine input census.
 
 The overlay file inventory is in `config/regional_overlay_inventory.json`.
 All 18 overlays are identical across the three supplied US input sets. Japan

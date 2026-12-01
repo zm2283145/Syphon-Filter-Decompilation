@@ -8,8 +8,8 @@
     {
       "version": "SLPS_022.16_MAIN",
       "whole_executable_identity_alias": false,
-      "source_routine_count": 206,
-      "bound_shared_C_routines": 172,
+      "source_routine_count": 207,
+      "bound_shared_C_routines": 173,
       "remaining_shared_routines": 34,
       "functions": [
         {
@@ -2951,13 +2951,721 @@
           },
           "original_name_and_ownership": "US-certified function/global names transfer by complete regional counterpart identity. No regional MAP, original declaration/type/allocation/physical source-path or unknown callers are inferred.",
           "unique_reconstructed_bytes_added": 0
+        },
+        {
+          "name": "EGSDeviceCounterInitSystemClock",
+          "baseline_address": "0x800d88fc",
+          "candidate_address": "0x800d8f9c",
+          "status": "bound_shared_C_independent_build_required",
+          "review_status": "full_input_and_complete_linked_C_exact",
+          "selection": "unique_complete_52B_clock_entry_with_independently_reviewed_variant_caller_and_dependency_context",
+          "unresolved_dependencies": [],
+          "published_us_commit": "fc049c8b2127bd802982d129b8fb33643fa69ade",
+          "size": 52,
+          "target_sha256": "8dd12f4330b8425854bb0ee9cbc567914285841a5cf8b04d6978e79f2ea13eaf",
+          "executable_sha256": "779c18903711f46795734a33f658ff517ae48eac6197d29ced4c9e703bb155d2",
+          "text_sha256": "d9c8bde25fc3d05a385d94026cbeadca59aacb547fb69fe9da1762d5f30f1b78",
+          "startup_gp": "0x80116470",
+          "startup_sha256": "ecf9e604ad522e1b5b4d457109e713134dfac078367d145a9cb6104641e302e5",
+          "entry_identity": {
+            "selection": "unique_complete_52B_clock_entry_with_independently_reviewed_variant_caller_and_dependency_context",
+            "source_address": "0x800d88fc",
+            "source_sha256": "de9b9194335cbf342772f4ed04e0f3dafea583354894d839d64e4cba7f57f4f1",
+            "candidate_count": 1,
+            "existing_entry_evidence": {
+              "address": "0x800D8F9C",
+              "name": "sub_800D8F9C",
+              "evidence": [
+                "direct_JAL_destination_candidate"
+              ]
+            },
+            "end_exclusive": "0x800d8fd0",
+            "existing_end_evidence": {
+              "address": "0x800D8FD0",
+              "name": "sub_800D8FD0",
+              "evidence": [
+                "direct_JAL_destination_candidate"
+              ]
+            },
+            "return_offset": 44,
+            "return_delay_restores_stack": true,
+            "stack_frame": 24,
+            "caller_evidence": {
+              "source_address": "0x80014d6c",
+              "candidate_address": "0x800152e4",
+              "source_size": 560,
+              "complete_size": 568,
+              "source_sha256": "cf1cfd7a2696dcd7692bb3f562e888b7b8398813a721daeff2f443827abefb7f",
+              "target_sha256": "74b04c6ab4f9344ecf9c5ffd971a98a4d5e539f31664ca0cbf3cf2fe4004cc8f",
+              "source_JAL_site": "0x80014e58",
+              "regional_JAL_site": "0x800153d0",
+              "existing_entry_evidence": {
+                "address": "0x800152E4",
+                "name": "sub_800152E4",
+                "evidence": [
+                  "direct_JAL_destination_candidate"
+                ]
+              },
+              "direct_core_JAL_site_count": 1,
+              "unique_context_anchors": [
+                {
+                  "source_offset": 0,
+                  "regional_offset": 0,
+                  "size": 216,
+                  "candidate_count": 1,
+                  "candidate_address": "0x800152e4",
+                  "source_sha256": "0748212ae1676b7a0a3f9be7ccc413bd0f684fec922d1426fb57f41ed6ed2483",
+                  "target_sha256": "f1cd7c3c006d13ad4dd17ca9fae0f6f13e4d7aee1253951f171e760c77ffa421"
+                },
+                {
+                  "source_offset": 268,
+                  "regional_offset": 276,
+                  "size": 176,
+                  "candidate_count": 1,
+                  "candidate_address": "0x800153f8",
+                  "source_sha256": "c75d91d3c5219360f1630f532f77e1958521a6bbd56528ed3002ca4854e00cf6",
+                  "target_sha256": "60e8052bee3be94673990b011ec4b1056c75db879a4c5e37fce41ab32ea4da0d"
+                }
+              ],
+              "source_extent": {
+                "address": "0x80014d6c",
+                "end_exclusive": "0x80014f9c",
+                "size": 560,
+                "reachable_instructions": 140,
+                "return_offsets": [
+                  552
+                ],
+                "call_offsets": [
+                  28,
+                  40,
+                  48,
+                  228,
+                  236,
+                  244,
+                  260,
+                  268,
+                  276,
+                  312,
+                  320,
+                  328,
+                  336,
+                  344,
+                  352,
+                  360,
+                  384,
+                  392,
+                  400,
+                  408,
+                  416,
+                  424,
+                  468,
+                  484,
+                  504,
+                  520
+                ],
+                "sha256": "cf1cfd7a2696dcd7692bb3f562e888b7b8398813a721daeff2f443827abefb7f",
+                "scope": "Decoded reachable control flow, call fallthroughs and terminal JR-ra delay slots only; no callee algorithm or runtime reachability proof."
+              },
+              "regional_extent": {
+                "address": "0x800152e4",
+                "end_exclusive": "0x8001551c",
+                "size": 568,
+                "reachable_instructions": 142,
+                "return_offsets": [
+                  560
+                ],
+                "call_offsets": [
+                  28,
+                  40,
+                  48,
+                  228,
+                  236,
+                  244,
+                  260,
+                  268,
+                  276,
+                  284,
+                  320,
+                  328,
+                  336,
+                  344,
+                  352,
+                  360,
+                  368,
+                  392,
+                  400,
+                  408,
+                  416,
+                  424,
+                  432,
+                  476,
+                  492,
+                  512,
+                  528
+                ],
+                "sha256": "74b04c6ab4f9344ecf9c5ffd971a98a4d5e539f31664ca0cbf3cf2fe4004cc8f",
+                "scope": "Decoded reachable control flow, call fallthroughs and terminal JR-ra delay slots only; no callee algorithm or runtime reachability proof."
+              },
+              "complete_reference_pairs": [
+                {
+                  "source_offset": 24,
+                  "regional_offset": 24,
+                  "kind": "absolute",
+                  "source_address": "0x801169a4",
+                  "target_address": "0x801170e4"
+                },
+                {
+                  "source_offset": 28,
+                  "regional_offset": 28,
+                  "kind": "jump",
+                  "source_address": "0x800ddb88",
+                  "target_address": "0x800de228"
+                },
+                {
+                  "source_offset": 40,
+                  "regional_offset": 40,
+                  "kind": "jump",
+                  "source_address": "0x800de388",
+                  "target_address": "0x800dea28"
+                },
+                {
+                  "source_offset": 44,
+                  "regional_offset": 44,
+                  "kind": "absolute",
+                  "source_address": "0x801ff000",
+                  "target_address": "0x801ff000"
+                },
+                {
+                  "source_offset": 48,
+                  "regional_offset": 48,
+                  "kind": "jump",
+                  "source_address": "0x800ddb88",
+                  "target_address": "0x800de228"
+                },
+                {
+                  "source_offset": 76,
+                  "regional_offset": 76,
+                  "kind": "absolute",
+                  "source_address": "0x80116a5c",
+                  "target_address": "0x8011719c"
+                },
+                {
+                  "source_offset": 104,
+                  "regional_offset": 104,
+                  "kind": "absolute",
+                  "source_address": "0x80115ccc",
+                  "target_address": "0x801164cc"
+                },
+                {
+                  "source_offset": 228,
+                  "regional_offset": 228,
+                  "kind": "jump",
+                  "source_address": "0x800d77a0",
+                  "target_address": "0x800d7e0c"
+                },
+                {
+                  "source_offset": 236,
+                  "regional_offset": 236,
+                  "kind": "jump",
+                  "source_address": "0x800d88fc",
+                  "target_address": "0x800d8f9c"
+                },
+                {
+                  "source_offset": 244,
+                  "regional_offset": 244,
+                  "kind": "jump",
+                  "source_address": "0x800d8b4c",
+                  "target_address": "0x800d91ec"
+                },
+                {
+                  "source_offset": 256,
+                  "regional_offset": 256,
+                  "kind": "absolute",
+                  "source_address": "0x80010050",
+                  "target_address": "0x80010050"
+                },
+                {
+                  "source_offset": 260,
+                  "regional_offset": 260,
+                  "kind": "jump",
+                  "source_address": "0x80015b68",
+                  "target_address": "0x800160e8"
+                },
+                {
+                  "source_offset": 268,
+                  "regional_offset": 276,
+                  "kind": "jump",
+                  "source_address": "0x800d7aac",
+                  "target_address": "0x800c7ef0"
+                },
+                {
+                  "source_offset": 276,
+                  "regional_offset": 284,
+                  "kind": "jump",
+                  "source_address": "0x800c794c",
+                  "target_address": "0x800f3394"
+                },
+                {
+                  "source_offset": 284,
+                  "regional_offset": 292,
+                  "kind": "gp",
+                  "source_address": "0x80115c74",
+                  "target_address": "0x80116478"
+                },
+                {
+                  "source_offset": 300,
+                  "regional_offset": 308,
+                  "kind": "gp",
+                  "source_address": "0x80115c74",
+                  "target_address": "0x80116478"
+                },
+                {
+                  "source_offset": 304,
+                  "regional_offset": 312,
+                  "kind": "jump",
+                  "source_address": "0x80014edc",
+                  "target_address": "0x8001545c"
+                },
+                {
+                  "source_offset": 312,
+                  "regional_offset": 320,
+                  "kind": "jump",
+                  "source_address": "0x800c794c",
+                  "target_address": "0x800c7ef0"
+                },
+                {
+                  "source_offset": 320,
+                  "regional_offset": 328,
+                  "kind": "jump",
+                  "source_address": "0x800ccb40",
+                  "target_address": "0x800cd0d8"
+                },
+                {
+                  "source_offset": 328,
+                  "regional_offset": 336,
+                  "kind": "jump",
+                  "source_address": "0x800d769c",
+                  "target_address": "0x800d7cb0"
+                },
+                {
+                  "source_offset": 336,
+                  "regional_offset": 344,
+                  "kind": "jump",
+                  "source_address": "0x800d769c",
+                  "target_address": "0x800d7cb0"
+                },
+                {
+                  "source_offset": 344,
+                  "regional_offset": 352,
+                  "kind": "jump",
+                  "source_address": "0x80082de0",
+                  "target_address": "0x8008343c"
+                },
+                {
+                  "source_offset": 352,
+                  "regional_offset": 360,
+                  "kind": "jump",
+                  "source_address": "0x80082ec0",
+                  "target_address": "0x8008351c"
+                },
+                {
+                  "source_offset": 360,
+                  "regional_offset": 368,
+                  "kind": "jump",
+                  "source_address": "0x800e7ca4",
+                  "target_address": "0x800e84b4"
+                },
+                {
+                  "source_offset": 372,
+                  "regional_offset": 380,
+                  "kind": "absolute",
+                  "source_address": "0x8001005c",
+                  "target_address": "0x8001005c"
+                },
+                {
+                  "source_offset": 380,
+                  "regional_offset": 388,
+                  "kind": "absolute",
+                  "source_address": "0x8014c0a8",
+                  "target_address": "0x8014c750"
+                },
+                {
+                  "source_offset": 384,
+                  "regional_offset": 392,
+                  "kind": "jump",
+                  "source_address": "0x80015a00",
+                  "target_address": "0x80015f80"
+                },
+                {
+                  "source_offset": 392,
+                  "regional_offset": 400,
+                  "kind": "jump",
+                  "source_address": "0x80027e2c",
+                  "target_address": "0x800283b8"
+                },
+                {
+                  "source_offset": 400,
+                  "regional_offset": 408,
+                  "kind": "jump",
+                  "source_address": "0x80018008",
+                  "target_address": "0x80018594"
+                },
+                {
+                  "source_offset": 408,
+                  "regional_offset": 416,
+                  "kind": "jump",
+                  "source_address": "0x800489ec",
+                  "target_address": "0x80049040"
+                },
+                {
+                  "source_offset": 416,
+                  "regional_offset": 424,
+                  "kind": "jump",
+                  "source_address": "0x80016a58",
+                  "target_address": "0x80016fd8"
+                },
+                {
+                  "source_offset": 424,
+                  "regional_offset": 432,
+                  "kind": "jump",
+                  "source_address": "0x80093540",
+                  "target_address": "0x80093ae4"
+                },
+                {
+                  "source_offset": 464,
+                  "regional_offset": 472,
+                  "kind": "absolute",
+                  "source_address": "0x80116c68",
+                  "target_address": "0x801173a8"
+                },
+                {
+                  "source_offset": 468,
+                  "regional_offset": 476,
+                  "kind": "jump",
+                  "source_address": "0x80016afc",
+                  "target_address": "0x8001707c"
+                },
+                {
+                  "source_offset": 480,
+                  "regional_offset": 488,
+                  "kind": "absolute",
+                  "source_address": "0x80116962",
+                  "target_address": "0x801170a2"
+                },
+                {
+                  "source_offset": 484,
+                  "regional_offset": 492,
+                  "kind": "jump",
+                  "source_address": "0x8014d7ac",
+                  "target_address": "0x8014de60"
+                },
+                {
+                  "source_offset": 504,
+                  "regional_offset": 512,
+                  "kind": "jump",
+                  "source_address": "0x80080930",
+                  "target_address": "0x80080f8c"
+                },
+                {
+                  "source_offset": 512,
+                  "regional_offset": 520,
+                  "kind": "jump",
+                  "source_address": "0x80014f80",
+                  "target_address": "0x80015500"
+                },
+                {
+                  "source_offset": 520,
+                  "regional_offset": 528,
+                  "kind": "jump",
+                  "source_address": "0x80016020",
+                  "target_address": "0x800165a0"
+                },
+                {
+                  "source_offset": 532,
+                  "regional_offset": 540,
+                  "kind": "gp",
+                  "source_address": "0x80115c89",
+                  "target_address": "0x8011648d"
+                }
+              ],
+              "differences": {
+                "inserted_opaque_call": {
+                  "regional_offset": 268,
+                  "target": "0x800d8150",
+                  "delay": "NOP; no C, SDK/name or behavior claim"
+                },
+                "resized_internal_branch": {
+                  "offset": 216,
+                  "source_target_offset": 312,
+                  "regional_target_offset": 320
+                },
+                "immediate_argument": {
+                  "offset": 224,
+                  "source": 240,
+                  "regional": 240,
+                  "meaning": "Unknown here; no units or caller behavioral-equivalence claim."
+                },
+                "independently_decoded_indexed_halfword_base": {
+                  "source_address": "0x80116c6c",
+                  "target_address": "0x801173ac",
+                  "source_offset": 444,
+                  "regional_offset": 452
+                }
+              },
+              "status": "Complete caller identity corroborated by two independently unique contexts, full instruction/reference/change accounting and corresponding JAL; caller is a genuine variant, not complete normalized equal or C-credited.",
+              "scope": "No original caller name, physical source path, caller behavior or whole-game reachability claim."
+            },
+            "reference_pairs": [
+              {
+                "instruction_offset": 8,
+                "kind": "absolute",
+                "source_address": "0x800d87e0",
+                "target_address": "0x800d8e80"
+              },
+              {
+                "instruction_offset": 16,
+                "kind": "gp",
+                "source_address": "0x8011689c",
+                "target_address": "0x80116fdc"
+              },
+              {
+                "instruction_offset": 20,
+                "kind": "gp",
+                "source_address": "0x801168a0",
+                "target_address": "0x80116fe0"
+              },
+              {
+                "instruction_offset": 24,
+                "kind": "gp",
+                "source_address": "0x801168a4",
+                "target_address": "0x80116fe4"
+              },
+              {
+                "instruction_offset": 28,
+                "kind": "jump",
+                "source_address": "0x800e4214",
+                "target_address": "0x800e4a24"
+              }
+            ]
+          },
+          "global_bindings": [
+            {
+              "name": "sf_clock_opaque_word0",
+              "address": "0x80116fdc",
+              "size": 4
+            },
+            {
+              "name": "sf_clock_opaque_word1",
+              "address": "0x80116fe0",
+              "size": 4
+            },
+            {
+              "name": "sf_clock_opaque_byte8",
+              "address": "0x80116fe4",
+              "size": 1
+            }
+          ],
+          "address_only_dependencies": [
+            {
+              "name": "sf_native_set_vsync",
+              "address": "0x800e4a24"
+            },
+            {
+              "name": "sf_clock_service_address",
+              "address": "0x800d8e80"
+            }
+          ],
+          "dependency_identity": {
+            "registration": {
+              "size": 52,
+              "candidate_count": 1,
+              "address": "0x800e4a24",
+              "source_sha256": "a7d65f2d2d0b3e50cd7e3b7618c28583529b83037ecfb62e3cf108e58fa1818d",
+              "target_sha256": "bc95ed5c6a757528a4cf8d43a96791bb22da12e0a1a59ad0918cf2ce9b4fcc3a",
+              "existing_entry_evidence": {
+                "address": "0x800E4A24",
+                "name": "sub_800E4A24",
+                "evidence": [
+                  "direct_JAL_destination_candidate"
+                ]
+              },
+              "reference_pairs": [
+                {
+                  "instruction_offset": 8,
+                  "kind": "absolute",
+                  "source_address": "0x8010f338",
+                  "target_address": "0x8010fb60"
+                }
+              ],
+              "scope": "Complete unique normalized VSyncCallback address counterpart only; no registration algorithm/C credit or original return signature."
+            },
+            "opaque_callback": {
+              "source_address": "0x800d87e0",
+              "address": "0x800d8e80",
+              "source_size": 284,
+              "complete_normalized_candidates": 1,
+              "regional_extent": {
+                "address": "0x800d8e80",
+                "end_exclusive": "0x800d8f9c",
+                "size": 284,
+                "reachable_instructions": 71,
+                "return_offsets": [
+                  276
+                ],
+                "call_offsets": [
+                  88,
+                  224
+                ],
+                "sha256": "c1da75358613da8faca561b6db7589c77f04d03bf0fb74d5c3fafbb0e957f487",
+                "scope": "Decoded reachable control flow, call fallthroughs and terminal JR-ra delay slots only; no callee algorithm or runtime reachability proof."
+              },
+              "shared_observed_global_references": [
+                "0x80116fdc",
+                "0x80116fe0",
+                "0x80116fe4"
+              ],
+              "normalized_reference_pairs": [
+                {
+                  "instruction_offset": 0,
+                  "kind": "gp",
+                  "source_address": "0x80116598",
+                  "target_address": "0x80116cf0"
+                },
+                {
+                  "instruction_offset": 4,
+                  "kind": "gp",
+                  "source_address": "0x801165a8",
+                  "target_address": "0x80116d00"
+                },
+                {
+                  "instruction_offset": 32,
+                  "kind": "gp",
+                  "source_address": "0x80116598",
+                  "target_address": "0x80116cf0"
+                },
+                {
+                  "instruction_offset": 44,
+                  "kind": "gp",
+                  "source_address": "0x801165ba",
+                  "target_address": "0x80116d12"
+                },
+                {
+                  "instruction_offset": 72,
+                  "kind": "gp",
+                  "source_address": "0x801165b4",
+                  "target_address": "0x80116d0c"
+                },
+                {
+                  "instruction_offset": 96,
+                  "kind": "gp",
+                  "source_address": "0x801165b0",
+                  "target_address": "0x80116d08"
+                },
+                {
+                  "instruction_offset": 104,
+                  "kind": "gp",
+                  "source_address": "0x801165ba",
+                  "target_address": "0x80116d12"
+                },
+                {
+                  "instruction_offset": 112,
+                  "kind": "absolute",
+                  "source_address": "0x800c78c8",
+                  "target_address": "0x800c7e6c"
+                },
+                {
+                  "instruction_offset": 124,
+                  "kind": "gp",
+                  "source_address": "0x80116570",
+                  "target_address": "0x80116cbc"
+                },
+                {
+                  "instruction_offset": 140,
+                  "kind": "gp",
+                  "source_address": "0x8011689c",
+                  "target_address": "0x80116fdc"
+                },
+                {
+                  "instruction_offset": 152,
+                  "kind": "gp",
+                  "source_address": "0x8011689c",
+                  "target_address": "0x80116fdc"
+                },
+                {
+                  "instruction_offset": 156,
+                  "kind": "gp",
+                  "source_address": "0x801168a0",
+                  "target_address": "0x80116fe0"
+                },
+                {
+                  "instruction_offset": 172,
+                  "kind": "gp",
+                  "source_address": "0x801168a4",
+                  "target_address": "0x80116fe4"
+                },
+                {
+                  "instruction_offset": 188,
+                  "kind": "gp",
+                  "source_address": "0x801168a4",
+                  "target_address": "0x80116fe4"
+                },
+                {
+                  "instruction_offset": 232,
+                  "kind": "jump",
+                  "source_address": "0x800d88d8",
+                  "target_address": "0x800d8f78"
+                },
+                {
+                  "instruction_offset": 256,
+                  "kind": "gp",
+                  "source_address": "0x801168a4",
+                  "target_address": "0x80116fe4"
+                }
+              ],
+              "status": "Complete unique normalized address counterpart, no C.",
+              "scope": "Authored address-only label carries the exact fullword argument. No callable callback interface, algorithm, units or regional MAP-name claim."
+            }
+          },
+          "decoded_behavior": {
+            "arguments": 0,
+            "minimum_independent_RAM_views": [
+              4,
+              4,
+              1
+            ],
+            "effects": "Clear two independent fullwords and one byte before one registration call; return0 after the call regardless of its incidental result.",
+            "allocation": "Independent observed accesses only; adjacency does not establish common allocation,64-bit state, units, original declarations or original source placement."
+          },
+          "behavior_model": {
+            "cases": 512,
+            "registration_mutation_combinations": 64,
+            "scope": "Regional original versus authored effect/order model with an arbitrary registration ABI hook, not actual regional host execution, SDK/callback algorithm or additional reconstructed C.",
+            "effects": "Exactly4/4/1B clears precede one complete callback-address word; dependency mutations survive; arbitrary incidental SDK return is discarded and caller returns0.",
+            "guards": "Entire4KiB high-address heap,32KiB ordinary-global arena,256B stack and exact ordered accesses; neighbor byte and mutation/GP/SP/callee-saved checks.",
+            "callback_interface": "Only the registration request argument is modeled; ServiceCallbacks is not invoked or assigned any callback signature."
+          },
+          "compiled_C": {
+            "compiler": "gcc-2.7.2-psx",
+            "assembler_flags": [
+              "-G8",
+              "--dont-force-G0"
+            ],
+            "compiler_extra_flags": [],
+            "compiled_size": 52,
+            "compiled_sha256": "8dd12f4330b8425854bb0ee9cbc567914285841a5cf8b04d6978e79f2ea13eaf",
+            "source_path": "src/recovered/device_counter.c",
+            "source_digest": "742609488ea359b41377141f5c884a5d6179dc8ff0cc04627e6d9224954b8b44",
+            "scope": "Fresh cache-disabled affected-only actual C build before regional metadata integration. Final production/probe linkers are identical; final combined report digest remains US integrator owned."
+          },
+          "original_name_and_ownership": "US-certified clock name transfers by complete entry and independently reviewed caller/dependency context. Authored RAM/address labels do not imply regional MAP names, original declarations/types/allocation, units, SDK origin or physical source placement. Caller/callback variants are not behavioral equivalence or C proofs.",
+          "unique_reconstructed_bytes_added": 0
         }
       ],
       "review": {
         "executable_sha256": "779c18903711f46795734a33f658ff517ae48eac6197d29ced4c9e703bb155d2",
         "prior_claims_freshly_verified": 143,
-        "new_complete_linked_C_exact": 29,
-        "new_regional_verified_bytes": 1864,
+        "new_complete_linked_C_exact": 30,
+        "new_regional_verified_bytes": 1916,
         "excluded_routines": 34,
         "unique_reconstructed_bytes_added": 0
       },
@@ -4344,8 +5052,8 @@
     {
       "version": "SCES_019.10_MAIN",
       "whole_executable_identity_alias": false,
-      "source_routine_count": 206,
-      "bound_shared_C_routines": 170,
+      "source_routine_count": 207,
+      "bound_shared_C_routines": 171,
       "remaining_shared_routines": 36,
       "functions": [
         {
@@ -7231,13 +7939,641 @@
           },
           "original_name_and_ownership": "US-certified function/global names transfer by complete regional counterpart identity. No regional MAP, original declaration/type/allocation/physical source-path or unknown callers are inferred.",
           "unique_reconstructed_bytes_added": 0
+        },
+        {
+          "name": "EGSDeviceCounterInitSystemClock",
+          "baseline_address": "0x800d88fc",
+          "candidate_address": "0x800d93d4",
+          "status": "bound_shared_C_independent_build_required",
+          "review_status": "full_input_and_complete_linked_C_exact",
+          "selection": "unique_complete_52B_clock_entry_with_independently_reviewed_variant_caller_and_dependency_context",
+          "unresolved_dependencies": [],
+          "published_us_commit": "fc049c8b2127bd802982d129b8fb33643fa69ade",
+          "size": 52,
+          "target_sha256": "2642b8ab3c83057449a7c4951486a727026efbfdc63454ea59944f737800ed0b",
+          "executable_sha256": "fea24ce00b8984317bc498fb1ec805d46f3216e2cee0774744a4c2e00bd3bd6b",
+          "text_sha256": "488d59e911304133afe1c9488d72d539cb48fb923bb36bd1ebba9b74533305fe",
+          "startup_gp": "0x801168fc",
+          "startup_sha256": "3978bad20862b5f204a5c2b08f5887fc7d075853b142ed72ab915747487fb867",
+          "entry_identity": {
+            "selection": "unique_complete_52B_clock_entry_with_independently_reviewed_variant_caller_and_dependency_context",
+            "source_address": "0x800d88fc",
+            "source_sha256": "de9b9194335cbf342772f4ed04e0f3dafea583354894d839d64e4cba7f57f4f1",
+            "candidate_count": 1,
+            "existing_entry_evidence": {
+              "address": "0x800D93D4",
+              "name": "sub_800D93D4",
+              "evidence": [
+                "direct_JAL_destination_candidate"
+              ]
+            },
+            "end_exclusive": "0x800d9408",
+            "existing_end_evidence": {
+              "address": "0x800D9408",
+              "name": "sub_800D9408",
+              "evidence": [
+                "direct_JAL_destination_candidate"
+              ]
+            },
+            "return_offset": 44,
+            "return_delay_restores_stack": true,
+            "stack_frame": 24,
+            "caller_evidence": {
+              "source_address": "0x80014d6c",
+              "candidate_address": "0x800152e0",
+              "source_size": 560,
+              "complete_size": 568,
+              "source_sha256": "cf1cfd7a2696dcd7692bb3f562e888b7b8398813a721daeff2f443827abefb7f",
+              "target_sha256": "1c86e9e2f1ad8c2f97fb6b66fe37446029f23ccd6b694e0d2d32b6ed2c1e89c0",
+              "source_JAL_site": "0x80014e58",
+              "regional_JAL_site": "0x800153cc",
+              "existing_entry_evidence": {
+                "address": "0x800152E0",
+                "name": "sub_800152E0",
+                "evidence": [
+                  "direct_JAL_destination_candidate"
+                ]
+              },
+              "direct_core_JAL_site_count": 1,
+              "unique_context_anchors": [
+                {
+                  "source_offset": 0,
+                  "regional_offset": 0,
+                  "size": 216,
+                  "candidate_count": 1,
+                  "candidate_address": "0x800152e0",
+                  "source_sha256": "0748212ae1676b7a0a3f9be7ccc413bd0f684fec922d1426fb57f41ed6ed2483",
+                  "target_sha256": "e31f5ecdac7c6f546583150472f625f6ad88724fd9fd9c4fc4ade2322f350f5e"
+                },
+                {
+                  "source_offset": 268,
+                  "regional_offset": 276,
+                  "size": 176,
+                  "candidate_count": 1,
+                  "candidate_address": "0x800153f4",
+                  "source_sha256": "c75d91d3c5219360f1630f532f77e1958521a6bbd56528ed3002ca4854e00cf6",
+                  "target_sha256": "4a4805760c016421642065abffad54dd77a4fe4334942279691680923ab9da19"
+                }
+              ],
+              "source_extent": {
+                "address": "0x80014d6c",
+                "end_exclusive": "0x80014f9c",
+                "size": 560,
+                "reachable_instructions": 140,
+                "return_offsets": [
+                  552
+                ],
+                "call_offsets": [
+                  28,
+                  40,
+                  48,
+                  228,
+                  236,
+                  244,
+                  260,
+                  268,
+                  276,
+                  312,
+                  320,
+                  328,
+                  336,
+                  344,
+                  352,
+                  360,
+                  384,
+                  392,
+                  400,
+                  408,
+                  416,
+                  424,
+                  468,
+                  484,
+                  504,
+                  520
+                ],
+                "sha256": "cf1cfd7a2696dcd7692bb3f562e888b7b8398813a721daeff2f443827abefb7f",
+                "scope": "Decoded reachable control flow, call fallthroughs and terminal JR-ra delay slots only; no callee algorithm or runtime reachability proof."
+              },
+              "regional_extent": {
+                "address": "0x800152e0",
+                "end_exclusive": "0x80015518",
+                "size": 568,
+                "reachable_instructions": 142,
+                "return_offsets": [
+                  560
+                ],
+                "call_offsets": [
+                  28,
+                  40,
+                  48,
+                  228,
+                  236,
+                  244,
+                  260,
+                  268,
+                  276,
+                  284,
+                  320,
+                  328,
+                  336,
+                  344,
+                  352,
+                  360,
+                  368,
+                  392,
+                  400,
+                  408,
+                  416,
+                  424,
+                  432,
+                  476,
+                  492,
+                  512,
+                  528
+                ],
+                "sha256": "1c86e9e2f1ad8c2f97fb6b66fe37446029f23ccd6b694e0d2d32b6ed2c1e89c0",
+                "scope": "Decoded reachable control flow, call fallthroughs and terminal JR-ra delay slots only; no callee algorithm or runtime reachability proof."
+              },
+              "complete_reference_pairs": [
+                {
+                  "source_offset": 24,
+                  "regional_offset": 24,
+                  "kind": "absolute",
+                  "source_address": "0x801169a4",
+                  "target_address": "0x8011758c"
+                },
+                {
+                  "source_offset": 28,
+                  "regional_offset": 28,
+                  "kind": "jump",
+                  "source_address": "0x800ddb88",
+                  "target_address": "0x800de660"
+                },
+                {
+                  "source_offset": 40,
+                  "regional_offset": 40,
+                  "kind": "jump",
+                  "source_address": "0x800de388",
+                  "target_address": "0x800dee60"
+                },
+                {
+                  "source_offset": 44,
+                  "regional_offset": 44,
+                  "kind": "absolute",
+                  "source_address": "0x801ff000",
+                  "target_address": "0x801ff000"
+                },
+                {
+                  "source_offset": 48,
+                  "regional_offset": 48,
+                  "kind": "jump",
+                  "source_address": "0x800ddb88",
+                  "target_address": "0x800de660"
+                },
+                {
+                  "source_offset": 76,
+                  "regional_offset": 76,
+                  "kind": "absolute",
+                  "source_address": "0x80116a5c",
+                  "target_address": "0x80117644"
+                },
+                {
+                  "source_offset": 104,
+                  "regional_offset": 104,
+                  "kind": "absolute",
+                  "source_address": "0x80115ccc",
+                  "target_address": "0x8011695c"
+                },
+                {
+                  "source_offset": 228,
+                  "regional_offset": 228,
+                  "kind": "jump",
+                  "source_address": "0x800d77a0",
+                  "target_address": "0x800d7e9c"
+                },
+                {
+                  "source_offset": 236,
+                  "regional_offset": 236,
+                  "kind": "jump",
+                  "source_address": "0x800d88fc",
+                  "target_address": "0x800d93d4"
+                },
+                {
+                  "source_offset": 244,
+                  "regional_offset": 244,
+                  "kind": "jump",
+                  "source_address": "0x800d8b4c",
+                  "target_address": "0x800d9624"
+                },
+                {
+                  "source_offset": 256,
+                  "regional_offset": 256,
+                  "kind": "absolute",
+                  "source_address": "0x80010050",
+                  "target_address": "0x80010058"
+                },
+                {
+                  "source_offset": 260,
+                  "regional_offset": 260,
+                  "kind": "jump",
+                  "source_address": "0x80015b68",
+                  "target_address": "0x800160e4"
+                },
+                {
+                  "source_offset": 268,
+                  "regional_offset": 276,
+                  "kind": "jump",
+                  "source_address": "0x800d7aac",
+                  "target_address": "0x800c7efc"
+                },
+                {
+                  "source_offset": 276,
+                  "regional_offset": 284,
+                  "kind": "jump",
+                  "source_address": "0x800c794c",
+                  "target_address": "0x800f380c"
+                },
+                {
+                  "source_offset": 284,
+                  "regional_offset": 292,
+                  "kind": "gp",
+                  "source_address": "0x80115c74",
+                  "target_address": "0x80116908"
+                },
+                {
+                  "source_offset": 300,
+                  "regional_offset": 308,
+                  "kind": "gp",
+                  "source_address": "0x80115c74",
+                  "target_address": "0x80116908"
+                },
+                {
+                  "source_offset": 304,
+                  "regional_offset": 312,
+                  "kind": "jump",
+                  "source_address": "0x80014edc",
+                  "target_address": "0x80015458"
+                },
+                {
+                  "source_offset": 312,
+                  "regional_offset": 320,
+                  "kind": "jump",
+                  "source_address": "0x800c794c",
+                  "target_address": "0x800c7efc"
+                },
+                {
+                  "source_offset": 320,
+                  "regional_offset": 328,
+                  "kind": "jump",
+                  "source_address": "0x800ccb40",
+                  "target_address": "0x800cd168"
+                },
+                {
+                  "source_offset": 328,
+                  "regional_offset": 336,
+                  "kind": "jump",
+                  "source_address": "0x800d769c",
+                  "target_address": "0x800d7d40"
+                },
+                {
+                  "source_offset": 336,
+                  "regional_offset": 344,
+                  "kind": "jump",
+                  "source_address": "0x800d769c",
+                  "target_address": "0x800d7d40"
+                },
+                {
+                  "source_offset": 344,
+                  "regional_offset": 352,
+                  "kind": "jump",
+                  "source_address": "0x80082de0",
+                  "target_address": "0x80083448"
+                },
+                {
+                  "source_offset": 352,
+                  "regional_offset": 360,
+                  "kind": "jump",
+                  "source_address": "0x80082ec0",
+                  "target_address": "0x80083528"
+                },
+                {
+                  "source_offset": 360,
+                  "regional_offset": 368,
+                  "kind": "jump",
+                  "source_address": "0x800e7ca4",
+                  "target_address": "0x800e88ec"
+                },
+                {
+                  "source_offset": 372,
+                  "regional_offset": 380,
+                  "kind": "absolute",
+                  "source_address": "0x8001005c",
+                  "target_address": "0x80010064"
+                },
+                {
+                  "source_offset": 380,
+                  "regional_offset": 388,
+                  "kind": "absolute",
+                  "source_address": "0x8014c0a8",
+                  "target_address": "0x8014cc28"
+                },
+                {
+                  "source_offset": 384,
+                  "regional_offset": 392,
+                  "kind": "jump",
+                  "source_address": "0x80015a00",
+                  "target_address": "0x80015f7c"
+                },
+                {
+                  "source_offset": 392,
+                  "regional_offset": 400,
+                  "kind": "jump",
+                  "source_address": "0x80027e2c",
+                  "target_address": "0x800283b4"
+                },
+                {
+                  "source_offset": 400,
+                  "regional_offset": 408,
+                  "kind": "jump",
+                  "source_address": "0x80018008",
+                  "target_address": "0x80018590"
+                },
+                {
+                  "source_offset": 408,
+                  "regional_offset": 416,
+                  "kind": "jump",
+                  "source_address": "0x800489ec",
+                  "target_address": "0x80049048"
+                },
+                {
+                  "source_offset": 416,
+                  "regional_offset": 424,
+                  "kind": "jump",
+                  "source_address": "0x80016a58",
+                  "target_address": "0x80016fd4"
+                },
+                {
+                  "source_offset": 424,
+                  "regional_offset": 432,
+                  "kind": "jump",
+                  "source_address": "0x80093540",
+                  "target_address": "0x80093af0"
+                },
+                {
+                  "source_offset": 464,
+                  "regional_offset": 472,
+                  "kind": "absolute",
+                  "source_address": "0x80116c68",
+                  "target_address": "0x80117850"
+                },
+                {
+                  "source_offset": 468,
+                  "regional_offset": 476,
+                  "kind": "jump",
+                  "source_address": "0x80016afc",
+                  "target_address": "0x80017078"
+                },
+                {
+                  "source_offset": 480,
+                  "regional_offset": 488,
+                  "kind": "absolute",
+                  "source_address": "0x80116962",
+                  "target_address": "0x8011754a"
+                },
+                {
+                  "source_offset": 484,
+                  "regional_offset": 492,
+                  "kind": "jump",
+                  "source_address": "0x8014d7ac",
+                  "target_address": "0x8014e33c"
+                },
+                {
+                  "source_offset": 504,
+                  "regional_offset": 512,
+                  "kind": "jump",
+                  "source_address": "0x80080930",
+                  "target_address": "0x80080f8c"
+                },
+                {
+                  "source_offset": 512,
+                  "regional_offset": 520,
+                  "kind": "jump",
+                  "source_address": "0x80014f80",
+                  "target_address": "0x800154fc"
+                },
+                {
+                  "source_offset": 520,
+                  "regional_offset": 528,
+                  "kind": "jump",
+                  "source_address": "0x80016020",
+                  "target_address": "0x8001659c"
+                },
+                {
+                  "source_offset": 532,
+                  "regional_offset": 540,
+                  "kind": "gp",
+                  "source_address": "0x80115c89",
+                  "target_address": "0x8011691d"
+                }
+              ],
+              "differences": {
+                "inserted_opaque_call": {
+                  "regional_offset": 268,
+                  "target": "0x800d8214",
+                  "delay": "NOP; no C, SDK/name or behavior claim"
+                },
+                "resized_internal_branch": {
+                  "offset": 216,
+                  "source_target_offset": 312,
+                  "regional_target_offset": 320
+                },
+                "immediate_argument": {
+                  "offset": 224,
+                  "source": 240,
+                  "regional": 256,
+                  "meaning": "Unknown here; no units or caller behavioral-equivalence claim."
+                },
+                "independently_decoded_indexed_halfword_base": {
+                  "source_address": "0x80116c6c",
+                  "target_address": "0x80117854",
+                  "source_offset": 444,
+                  "regional_offset": 452
+                }
+              },
+              "status": "Complete caller identity corroborated by two independently unique contexts, full instruction/reference/change accounting and corresponding JAL; caller is a genuine variant, not complete normalized equal or C-credited.",
+              "scope": "No original caller name, physical source path, caller behavior or whole-game reachability claim."
+            },
+            "reference_pairs": [
+              {
+                "instruction_offset": 8,
+                "kind": "absolute",
+                "source_address": "0x800d87e0",
+                "target_address": "0x800d8fe0"
+              },
+              {
+                "instruction_offset": 16,
+                "kind": "gp",
+                "source_address": "0x8011689c",
+                "target_address": "0x80117484"
+              },
+              {
+                "instruction_offset": 20,
+                "kind": "gp",
+                "source_address": "0x801168a0",
+                "target_address": "0x80117488"
+              },
+              {
+                "instruction_offset": 24,
+                "kind": "gp",
+                "source_address": "0x801168a4",
+                "target_address": "0x8011748c"
+              },
+              {
+                "instruction_offset": 28,
+                "kind": "jump",
+                "source_address": "0x800e4214",
+                "target_address": "0x800e4e5c"
+              }
+            ]
+          },
+          "global_bindings": [
+            {
+              "name": "sf_clock_opaque_word0",
+              "address": "0x80117484",
+              "size": 4
+            },
+            {
+              "name": "sf_clock_opaque_word1",
+              "address": "0x80117488",
+              "size": 4
+            },
+            {
+              "name": "sf_clock_opaque_byte8",
+              "address": "0x8011748c",
+              "size": 1
+            }
+          ],
+          "address_only_dependencies": [
+            {
+              "name": "sf_native_set_vsync",
+              "address": "0x800e4e5c"
+            },
+            {
+              "name": "sf_clock_service_address",
+              "address": "0x800d8fe0"
+            }
+          ],
+          "dependency_identity": {
+            "registration": {
+              "size": 52,
+              "candidate_count": 1,
+              "address": "0x800e4e5c",
+              "source_sha256": "a7d65f2d2d0b3e50cd7e3b7618c28583529b83037ecfb62e3cf108e58fa1818d",
+              "target_sha256": "e6de9fddced48d55ed755e1ee773e835ff89e963906b8b84b5796cf80aad77de",
+              "existing_entry_evidence": {
+                "address": "0x800E4E5C",
+                "name": "sub_800E4E5C",
+                "evidence": [
+                  "direct_JAL_destination_candidate"
+                ]
+              },
+              "reference_pairs": [
+                {
+                  "instruction_offset": 8,
+                  "kind": "absolute",
+                  "source_address": "0x8010f338",
+                  "target_address": "0x8010ffec"
+                }
+              ],
+              "scope": "Complete unique normalized VSyncCallback address counterpart only; no registration algorithm/C credit or original return signature."
+            },
+            "opaque_callback": {
+              "source_address": "0x800d87e0",
+              "address": "0x800d8fe0",
+              "source_size": 284,
+              "complete_normalized_candidates": 0,
+              "regional_extent": {
+                "address": "0x800d8fe0",
+                "end_exclusive": "0x800d93d4",
+                "size": 1012,
+                "reachable_instructions": 253,
+                "return_offsets": [
+                  1004
+                ],
+                "call_offsets": [
+                  100,
+                  216,
+                  224,
+                  244,
+                  252,
+                  292,
+                  304,
+                  356,
+                  388,
+                  396,
+                  404,
+                  420,
+                  456,
+                  492,
+                  500,
+                  508,
+                  516,
+                  528,
+                  948
+                ],
+                "sha256": "1b397d9c8827916a5d653f7c5d879ea03a9ddac198f2e11c0d87ad37126822ad",
+                "scope": "Decoded reachable control flow, call fallthroughs and terminal JR-ra delay slots only; no callee algorithm or runtime reachability proof."
+              },
+              "shared_observed_global_references": [
+                "0x80117484",
+                "0x80117488",
+                "0x8011748c"
+              ],
+              "normalized_reference_pairs": [],
+              "status": "Regional callback code context differs; opaque decoded address binding only, no complete counterpart equivalence or C claim.",
+              "scope": "Authored address-only label carries the exact fullword argument. No callable callback interface, algorithm, units or regional MAP-name claim."
+            }
+          },
+          "decoded_behavior": {
+            "arguments": 0,
+            "minimum_independent_RAM_views": [
+              4,
+              4,
+              1
+            ],
+            "effects": "Clear two independent fullwords and one byte before one registration call; return0 after the call regardless of its incidental result.",
+            "allocation": "Independent observed accesses only; adjacency does not establish common allocation,64-bit state, units, original declarations or original source placement."
+          },
+          "behavior_model": {
+            "cases": 512,
+            "registration_mutation_combinations": 64,
+            "scope": "Regional original versus authored effect/order model with an arbitrary registration ABI hook, not actual regional host execution, SDK/callback algorithm or additional reconstructed C.",
+            "effects": "Exactly4/4/1B clears precede one complete callback-address word; dependency mutations survive; arbitrary incidental SDK return is discarded and caller returns0.",
+            "guards": "Entire4KiB high-address heap,32KiB ordinary-global arena,256B stack and exact ordered accesses; neighbor byte and mutation/GP/SP/callee-saved checks.",
+            "callback_interface": "Only the registration request argument is modeled; ServiceCallbacks is not invoked or assigned any callback signature."
+          },
+          "compiled_C": {
+            "compiler": "gcc-2.7.2-psx",
+            "assembler_flags": [
+              "-G8",
+              "--dont-force-G0"
+            ],
+            "compiler_extra_flags": [],
+            "compiled_size": 52,
+            "compiled_sha256": "2642b8ab3c83057449a7c4951486a727026efbfdc63454ea59944f737800ed0b",
+            "source_path": "src/recovered/device_counter.c",
+            "source_digest": "742609488ea359b41377141f5c884a5d6179dc8ff0cc04627e6d9224954b8b44",
+            "scope": "Fresh cache-disabled affected-only actual C build before regional metadata integration. Final production/probe linkers are identical; final combined report digest remains US integrator owned."
+          },
+          "original_name_and_ownership": "US-certified clock name transfers by complete entry and independently reviewed caller/dependency context. Authored RAM/address labels do not imply regional MAP names, original declarations/types/allocation, units, SDK origin or physical source placement. Caller/callback variants are not behavioral equivalence or C proofs.",
+          "unique_reconstructed_bytes_added": 0
         }
       ],
       "review": {
         "executable_sha256": "fea24ce00b8984317bc498fb1ec805d46f3216e2cee0774744a4c2e00bd3bd6b",
         "prior_claims_freshly_verified": 143,
-        "new_complete_linked_C_exact": 27,
-        "new_regional_verified_bytes": 1772,
+        "new_complete_linked_C_exact": 28,
+        "new_regional_verified_bytes": 1824,
         "excluded_routines": 36,
         "unique_reconstructed_bytes_added": 0
       },
@@ -7287,8 +8623,8 @@
     {
       "version": "SCES_019.11_MAIN",
       "whole_executable_identity_alias": false,
-      "source_routine_count": 206,
-      "bound_shared_C_routines": 171,
+      "source_routine_count": 207,
+      "bound_shared_C_routines": 172,
       "remaining_shared_routines": 35,
       "functions": [
         {
@@ -10200,13 +11536,721 @@
           },
           "original_name_and_ownership": "US-certified function/global names transfer by complete regional counterpart identity. No regional MAP, original declaration/type/allocation/physical source-path or unknown callers are inferred.",
           "unique_reconstructed_bytes_added": 0
+        },
+        {
+          "name": "EGSDeviceCounterInitSystemClock",
+          "baseline_address": "0x800d88fc",
+          "candidate_address": "0x800d900c",
+          "status": "bound_shared_C_independent_build_required",
+          "review_status": "full_input_and_complete_linked_C_exact",
+          "selection": "unique_complete_52B_clock_entry_with_independently_reviewed_variant_caller_and_dependency_context",
+          "unresolved_dependencies": [],
+          "published_us_commit": "fc049c8b2127bd802982d129b8fb33643fa69ade",
+          "size": 52,
+          "target_sha256": "341651b92611760512792d2dce92d8ee1383fbb903329bc2d3a1452e6eb288e8",
+          "executable_sha256": "059c6cbfabe686555b4bb45c61c3116b42eadbf1ac9c94b10ae4416891c38a95",
+          "text_sha256": "c9127533e6602f28799691d8d86f9fe8f078d49d27081602e0d97f21a26a577c",
+          "startup_gp": "0x801164e0",
+          "startup_sha256": "3a0762ddd736960d1ed484a867a7edbccfe260eef9e051e7b36c7d485223306f",
+          "entry_identity": {
+            "selection": "unique_complete_52B_clock_entry_with_independently_reviewed_variant_caller_and_dependency_context",
+            "source_address": "0x800d88fc",
+            "source_sha256": "de9b9194335cbf342772f4ed04e0f3dafea583354894d839d64e4cba7f57f4f1",
+            "candidate_count": 1,
+            "existing_entry_evidence": {
+              "address": "0x800D900C",
+              "name": "sub_800D900C",
+              "evidence": [
+                "direct_JAL_destination_candidate"
+              ]
+            },
+            "end_exclusive": "0x800d9040",
+            "existing_end_evidence": {
+              "address": "0x800D9040",
+              "name": "sub_800D9040",
+              "evidence": [
+                "direct_JAL_destination_candidate"
+              ]
+            },
+            "return_offset": 44,
+            "return_delay_restores_stack": true,
+            "stack_frame": 24,
+            "caller_evidence": {
+              "source_address": "0x80014d6c",
+              "candidate_address": "0x80015584",
+              "source_size": 560,
+              "complete_size": 568,
+              "source_sha256": "cf1cfd7a2696dcd7692bb3f562e888b7b8398813a721daeff2f443827abefb7f",
+              "target_sha256": "109749217fca5ee34a9455c3153a8fe80c0aa8f6561afc17ee6f6c921ecf2216",
+              "source_JAL_site": "0x80014e58",
+              "regional_JAL_site": "0x80015670",
+              "existing_entry_evidence": {
+                "address": "0x80015584",
+                "name": "sub_80015584",
+                "evidence": [
+                  "direct_JAL_destination_candidate"
+                ]
+              },
+              "direct_core_JAL_site_count": 1,
+              "unique_context_anchors": [
+                {
+                  "source_offset": 0,
+                  "regional_offset": 0,
+                  "size": 216,
+                  "candidate_count": 1,
+                  "candidate_address": "0x80015584",
+                  "source_sha256": "0748212ae1676b7a0a3f9be7ccc413bd0f684fec922d1426fb57f41ed6ed2483",
+                  "target_sha256": "1f3c8c016fd7eab1d03b3d79b790cd93bca5706807817e2d7f0937b58a319e73"
+                },
+                {
+                  "source_offset": 268,
+                  "regional_offset": 276,
+                  "size": 176,
+                  "candidate_count": 1,
+                  "candidate_address": "0x80015698",
+                  "source_sha256": "c75d91d3c5219360f1630f532f77e1958521a6bbd56528ed3002ca4854e00cf6",
+                  "target_sha256": "fe3815d8cde9edca6537d35853289c5e3275ed765a323050d7936ef5d6e06ddf"
+                }
+              ],
+              "source_extent": {
+                "address": "0x80014d6c",
+                "end_exclusive": "0x80014f9c",
+                "size": 560,
+                "reachable_instructions": 140,
+                "return_offsets": [
+                  552
+                ],
+                "call_offsets": [
+                  28,
+                  40,
+                  48,
+                  228,
+                  236,
+                  244,
+                  260,
+                  268,
+                  276,
+                  312,
+                  320,
+                  328,
+                  336,
+                  344,
+                  352,
+                  360,
+                  384,
+                  392,
+                  400,
+                  408,
+                  416,
+                  424,
+                  468,
+                  484,
+                  504,
+                  520
+                ],
+                "sha256": "cf1cfd7a2696dcd7692bb3f562e888b7b8398813a721daeff2f443827abefb7f",
+                "scope": "Decoded reachable control flow, call fallthroughs and terminal JR-ra delay slots only; no callee algorithm or runtime reachability proof."
+              },
+              "regional_extent": {
+                "address": "0x80015584",
+                "end_exclusive": "0x800157bc",
+                "size": 568,
+                "reachable_instructions": 142,
+                "return_offsets": [
+                  560
+                ],
+                "call_offsets": [
+                  28,
+                  40,
+                  48,
+                  228,
+                  236,
+                  244,
+                  260,
+                  268,
+                  276,
+                  284,
+                  320,
+                  328,
+                  336,
+                  344,
+                  352,
+                  360,
+                  368,
+                  392,
+                  400,
+                  408,
+                  416,
+                  424,
+                  432,
+                  476,
+                  492,
+                  512,
+                  528
+                ],
+                "sha256": "109749217fca5ee34a9455c3153a8fe80c0aa8f6561afc17ee6f6c921ecf2216",
+                "scope": "Decoded reachable control flow, call fallthroughs and terminal JR-ra delay slots only; no callee algorithm or runtime reachability proof."
+              },
+              "complete_reference_pairs": [
+                {
+                  "source_offset": 24,
+                  "regional_offset": 24,
+                  "kind": "absolute",
+                  "source_address": "0x801169a4",
+                  "target_address": "0x8011711c"
+                },
+                {
+                  "source_offset": 28,
+                  "regional_offset": 28,
+                  "kind": "jump",
+                  "source_address": "0x800ddb88",
+                  "target_address": "0x800de298"
+                },
+                {
+                  "source_offset": 40,
+                  "regional_offset": 40,
+                  "kind": "jump",
+                  "source_address": "0x800de388",
+                  "target_address": "0x800dea98"
+                },
+                {
+                  "source_offset": 44,
+                  "regional_offset": 44,
+                  "kind": "absolute",
+                  "source_address": "0x801ff000",
+                  "target_address": "0x801ff000"
+                },
+                {
+                  "source_offset": 48,
+                  "regional_offset": 48,
+                  "kind": "jump",
+                  "source_address": "0x800ddb88",
+                  "target_address": "0x800de298"
+                },
+                {
+                  "source_offset": 76,
+                  "regional_offset": 76,
+                  "kind": "absolute",
+                  "source_address": "0x80116a5c",
+                  "target_address": "0x801171d4"
+                },
+                {
+                  "source_offset": 104,
+                  "regional_offset": 104,
+                  "kind": "absolute",
+                  "source_address": "0x80115ccc",
+                  "target_address": "0x80116540"
+                },
+                {
+                  "source_offset": 228,
+                  "regional_offset": 228,
+                  "kind": "jump",
+                  "source_address": "0x800d77a0",
+                  "target_address": "0x800d7e44"
+                },
+                {
+                  "source_offset": 236,
+                  "regional_offset": 236,
+                  "kind": "jump",
+                  "source_address": "0x800d88fc",
+                  "target_address": "0x800d900c"
+                },
+                {
+                  "source_offset": 244,
+                  "regional_offset": 244,
+                  "kind": "jump",
+                  "source_address": "0x800d8b4c",
+                  "target_address": "0x800d925c"
+                },
+                {
+                  "source_offset": 256,
+                  "regional_offset": 256,
+                  "kind": "absolute",
+                  "source_address": "0x80010050",
+                  "target_address": "0x80010050"
+                },
+                {
+                  "source_offset": 260,
+                  "regional_offset": 260,
+                  "kind": "jump",
+                  "source_address": "0x80015b68",
+                  "target_address": "0x80016388"
+                },
+                {
+                  "source_offset": 268,
+                  "regional_offset": 276,
+                  "kind": "jump",
+                  "source_address": "0x800d7aac",
+                  "target_address": "0x800c7f80"
+                },
+                {
+                  "source_offset": 276,
+                  "regional_offset": 284,
+                  "kind": "jump",
+                  "source_address": "0x800c794c",
+                  "target_address": "0x800f3404"
+                },
+                {
+                  "source_offset": 284,
+                  "regional_offset": 292,
+                  "kind": "gp",
+                  "source_address": "0x80115c74",
+                  "target_address": "0x801164ec"
+                },
+                {
+                  "source_offset": 300,
+                  "regional_offset": 308,
+                  "kind": "gp",
+                  "source_address": "0x80115c74",
+                  "target_address": "0x801164ec"
+                },
+                {
+                  "source_offset": 304,
+                  "regional_offset": 312,
+                  "kind": "jump",
+                  "source_address": "0x80014edc",
+                  "target_address": "0x800156fc"
+                },
+                {
+                  "source_offset": 312,
+                  "regional_offset": 320,
+                  "kind": "jump",
+                  "source_address": "0x800c794c",
+                  "target_address": "0x800c7f80"
+                },
+                {
+                  "source_offset": 320,
+                  "regional_offset": 328,
+                  "kind": "jump",
+                  "source_address": "0x800ccb40",
+                  "target_address": "0x800cd110"
+                },
+                {
+                  "source_offset": 328,
+                  "regional_offset": 336,
+                  "kind": "jump",
+                  "source_address": "0x800d769c",
+                  "target_address": "0x800d7ce8"
+                },
+                {
+                  "source_offset": 336,
+                  "regional_offset": 344,
+                  "kind": "jump",
+                  "source_address": "0x800d769c",
+                  "target_address": "0x800d7ce8"
+                },
+                {
+                  "source_offset": 344,
+                  "regional_offset": 352,
+                  "kind": "jump",
+                  "source_address": "0x80082de0",
+                  "target_address": "0x800836e8"
+                },
+                {
+                  "source_offset": 352,
+                  "regional_offset": 360,
+                  "kind": "jump",
+                  "source_address": "0x80082ec0",
+                  "target_address": "0x800837c8"
+                },
+                {
+                  "source_offset": 360,
+                  "regional_offset": 368,
+                  "kind": "jump",
+                  "source_address": "0x800e7ca4",
+                  "target_address": "0x800e8524"
+                },
+                {
+                  "source_offset": 372,
+                  "regional_offset": 380,
+                  "kind": "absolute",
+                  "source_address": "0x8001005c",
+                  "target_address": "0x8001005c"
+                },
+                {
+                  "source_offset": 380,
+                  "regional_offset": 388,
+                  "kind": "absolute",
+                  "source_address": "0x8014c0a8",
+                  "target_address": "0x8014c7a8"
+                },
+                {
+                  "source_offset": 384,
+                  "regional_offset": 392,
+                  "kind": "jump",
+                  "source_address": "0x80015a00",
+                  "target_address": "0x80016220"
+                },
+                {
+                  "source_offset": 392,
+                  "regional_offset": 400,
+                  "kind": "jump",
+                  "source_address": "0x80027e2c",
+                  "target_address": "0x80028658"
+                },
+                {
+                  "source_offset": 400,
+                  "regional_offset": 408,
+                  "kind": "jump",
+                  "source_address": "0x80018008",
+                  "target_address": "0x80018834"
+                },
+                {
+                  "source_offset": 408,
+                  "regional_offset": 416,
+                  "kind": "jump",
+                  "source_address": "0x800489ec",
+                  "target_address": "0x800492ec"
+                },
+                {
+                  "source_offset": 416,
+                  "regional_offset": 424,
+                  "kind": "jump",
+                  "source_address": "0x80016a58",
+                  "target_address": "0x80017278"
+                },
+                {
+                  "source_offset": 424,
+                  "regional_offset": 432,
+                  "kind": "jump",
+                  "source_address": "0x80093540",
+                  "target_address": "0x80093b74"
+                },
+                {
+                  "source_offset": 464,
+                  "regional_offset": 472,
+                  "kind": "absolute",
+                  "source_address": "0x80116c68",
+                  "target_address": "0x801173e0"
+                },
+                {
+                  "source_offset": 468,
+                  "regional_offset": 476,
+                  "kind": "jump",
+                  "source_address": "0x80016afc",
+                  "target_address": "0x8001731c"
+                },
+                {
+                  "source_offset": 480,
+                  "regional_offset": 488,
+                  "kind": "absolute",
+                  "source_address": "0x80116962",
+                  "target_address": "0x801170da"
+                },
+                {
+                  "source_offset": 484,
+                  "regional_offset": 492,
+                  "kind": "jump",
+                  "source_address": "0x8014d7ac",
+                  "target_address": "0x8014df0c"
+                },
+                {
+                  "source_offset": 504,
+                  "regional_offset": 512,
+                  "kind": "jump",
+                  "source_address": "0x80080930",
+                  "target_address": "0x80081238"
+                },
+                {
+                  "source_offset": 512,
+                  "regional_offset": 520,
+                  "kind": "jump",
+                  "source_address": "0x80014f80",
+                  "target_address": "0x800157a0"
+                },
+                {
+                  "source_offset": 520,
+                  "regional_offset": 528,
+                  "kind": "jump",
+                  "source_address": "0x80016020",
+                  "target_address": "0x80016840"
+                },
+                {
+                  "source_offset": 532,
+                  "regional_offset": 540,
+                  "kind": "gp",
+                  "source_address": "0x80115c89",
+                  "target_address": "0x80116501"
+                }
+              ],
+              "differences": {
+                "inserted_opaque_call": {
+                  "regional_offset": 268,
+                  "target": "0x800d81bc",
+                  "delay": "NOP; no C, SDK/name or behavior claim"
+                },
+                "resized_internal_branch": {
+                  "offset": 216,
+                  "source_target_offset": 312,
+                  "regional_target_offset": 320
+                },
+                "immediate_argument": {
+                  "offset": 224,
+                  "source": 240,
+                  "regional": 256,
+                  "meaning": "Unknown here; no units or caller behavioral-equivalence claim."
+                },
+                "independently_decoded_indexed_halfword_base": {
+                  "source_address": "0x80116c6c",
+                  "target_address": "0x801173e4",
+                  "source_offset": 444,
+                  "regional_offset": 452
+                }
+              },
+              "status": "Complete caller identity corroborated by two independently unique contexts, full instruction/reference/change accounting and corresponding JAL; caller is a genuine variant, not complete normalized equal or C-credited.",
+              "scope": "No original caller name, physical source path, caller behavior or whole-game reachability claim."
+            },
+            "reference_pairs": [
+              {
+                "instruction_offset": 8,
+                "kind": "absolute",
+                "source_address": "0x800d87e0",
+                "target_address": "0x800d8ef0"
+              },
+              {
+                "instruction_offset": 16,
+                "kind": "gp",
+                "source_address": "0x8011689c",
+                "target_address": "0x80117014"
+              },
+              {
+                "instruction_offset": 20,
+                "kind": "gp",
+                "source_address": "0x801168a0",
+                "target_address": "0x80117018"
+              },
+              {
+                "instruction_offset": 24,
+                "kind": "gp",
+                "source_address": "0x801168a4",
+                "target_address": "0x8011701c"
+              },
+              {
+                "instruction_offset": 28,
+                "kind": "jump",
+                "source_address": "0x800e4214",
+                "target_address": "0x800e4a94"
+              }
+            ]
+          },
+          "global_bindings": [
+            {
+              "name": "sf_clock_opaque_word0",
+              "address": "0x80117014",
+              "size": 4
+            },
+            {
+              "name": "sf_clock_opaque_word1",
+              "address": "0x80117018",
+              "size": 4
+            },
+            {
+              "name": "sf_clock_opaque_byte8",
+              "address": "0x8011701c",
+              "size": 1
+            }
+          ],
+          "address_only_dependencies": [
+            {
+              "name": "sf_native_set_vsync",
+              "address": "0x800e4a94"
+            },
+            {
+              "name": "sf_clock_service_address",
+              "address": "0x800d8ef0"
+            }
+          ],
+          "dependency_identity": {
+            "registration": {
+              "size": 52,
+              "candidate_count": 1,
+              "address": "0x800e4a94",
+              "source_sha256": "a7d65f2d2d0b3e50cd7e3b7618c28583529b83037ecfb62e3cf108e58fa1818d",
+              "target_sha256": "544ca89dd86e5c6f74adf86aa443d68a4dde6bdb0b4007ed36be513851dee813",
+              "existing_entry_evidence": {
+                "address": "0x800E4A94",
+                "name": "sub_800E4A94",
+                "evidence": [
+                  "direct_JAL_destination_candidate"
+                ]
+              },
+              "reference_pairs": [
+                {
+                  "instruction_offset": 8,
+                  "kind": "absolute",
+                  "source_address": "0x8010f338",
+                  "target_address": "0x8010fbd0"
+                }
+              ],
+              "scope": "Complete unique normalized VSyncCallback address counterpart only; no registration algorithm/C credit or original return signature."
+            },
+            "opaque_callback": {
+              "source_address": "0x800d87e0",
+              "address": "0x800d8ef0",
+              "source_size": 284,
+              "complete_normalized_candidates": 1,
+              "regional_extent": {
+                "address": "0x800d8ef0",
+                "end_exclusive": "0x800d900c",
+                "size": 284,
+                "reachable_instructions": 71,
+                "return_offsets": [
+                  276
+                ],
+                "call_offsets": [
+                  88,
+                  224
+                ],
+                "sha256": "6d758af01d324d296cecdbf1f3e81c35bfb7f698b735c4f4a0b761f9772c5555",
+                "scope": "Decoded reachable control flow, call fallthroughs and terminal JR-ra delay slots only; no callee algorithm or runtime reachability proof."
+              },
+              "shared_observed_global_references": [
+                "0x80117014",
+                "0x80117018",
+                "0x8011701c"
+              ],
+              "normalized_reference_pairs": [
+                {
+                  "instruction_offset": 0,
+                  "kind": "gp",
+                  "source_address": "0x80116598",
+                  "target_address": "0x80116d24"
+                },
+                {
+                  "instruction_offset": 4,
+                  "kind": "gp",
+                  "source_address": "0x801165a8",
+                  "target_address": "0x80116d34"
+                },
+                {
+                  "instruction_offset": 32,
+                  "kind": "gp",
+                  "source_address": "0x80116598",
+                  "target_address": "0x80116d24"
+                },
+                {
+                  "instruction_offset": 44,
+                  "kind": "gp",
+                  "source_address": "0x801165ba",
+                  "target_address": "0x80116d46"
+                },
+                {
+                  "instruction_offset": 72,
+                  "kind": "gp",
+                  "source_address": "0x801165b4",
+                  "target_address": "0x80116d40"
+                },
+                {
+                  "instruction_offset": 96,
+                  "kind": "gp",
+                  "source_address": "0x801165b0",
+                  "target_address": "0x80116d3c"
+                },
+                {
+                  "instruction_offset": 104,
+                  "kind": "gp",
+                  "source_address": "0x801165ba",
+                  "target_address": "0x80116d46"
+                },
+                {
+                  "instruction_offset": 112,
+                  "kind": "absolute",
+                  "source_address": "0x800c78c8",
+                  "target_address": "0x800c7efc"
+                },
+                {
+                  "instruction_offset": 124,
+                  "kind": "gp",
+                  "source_address": "0x80116570",
+                  "target_address": "0x80116cf0"
+                },
+                {
+                  "instruction_offset": 140,
+                  "kind": "gp",
+                  "source_address": "0x8011689c",
+                  "target_address": "0x80117014"
+                },
+                {
+                  "instruction_offset": 152,
+                  "kind": "gp",
+                  "source_address": "0x8011689c",
+                  "target_address": "0x80117014"
+                },
+                {
+                  "instruction_offset": 156,
+                  "kind": "gp",
+                  "source_address": "0x801168a0",
+                  "target_address": "0x80117018"
+                },
+                {
+                  "instruction_offset": 172,
+                  "kind": "gp",
+                  "source_address": "0x801168a4",
+                  "target_address": "0x8011701c"
+                },
+                {
+                  "instruction_offset": 188,
+                  "kind": "gp",
+                  "source_address": "0x801168a4",
+                  "target_address": "0x8011701c"
+                },
+                {
+                  "instruction_offset": 232,
+                  "kind": "jump",
+                  "source_address": "0x800d88d8",
+                  "target_address": "0x800d8fe8"
+                },
+                {
+                  "instruction_offset": 256,
+                  "kind": "gp",
+                  "source_address": "0x801168a4",
+                  "target_address": "0x8011701c"
+                }
+              ],
+              "status": "Complete unique normalized address counterpart, no C.",
+              "scope": "Authored address-only label carries the exact fullword argument. No callable callback interface, algorithm, units or regional MAP-name claim."
+            }
+          },
+          "decoded_behavior": {
+            "arguments": 0,
+            "minimum_independent_RAM_views": [
+              4,
+              4,
+              1
+            ],
+            "effects": "Clear two independent fullwords and one byte before one registration call; return0 after the call regardless of its incidental result.",
+            "allocation": "Independent observed accesses only; adjacency does not establish common allocation,64-bit state, units, original declarations or original source placement."
+          },
+          "behavior_model": {
+            "cases": 512,
+            "registration_mutation_combinations": 64,
+            "scope": "Regional original versus authored effect/order model with an arbitrary registration ABI hook, not actual regional host execution, SDK/callback algorithm or additional reconstructed C.",
+            "effects": "Exactly4/4/1B clears precede one complete callback-address word; dependency mutations survive; arbitrary incidental SDK return is discarded and caller returns0.",
+            "guards": "Entire4KiB high-address heap,32KiB ordinary-global arena,256B stack and exact ordered accesses; neighbor byte and mutation/GP/SP/callee-saved checks.",
+            "callback_interface": "Only the registration request argument is modeled; ServiceCallbacks is not invoked or assigned any callback signature."
+          },
+          "compiled_C": {
+            "compiler": "gcc-2.7.2-psx",
+            "assembler_flags": [
+              "-G8",
+              "--dont-force-G0"
+            ],
+            "compiler_extra_flags": [],
+            "compiled_size": 52,
+            "compiled_sha256": "341651b92611760512792d2dce92d8ee1383fbb903329bc2d3a1452e6eb288e8",
+            "source_path": "src/recovered/device_counter.c",
+            "source_digest": "742609488ea359b41377141f5c884a5d6179dc8ff0cc04627e6d9224954b8b44",
+            "scope": "Fresh cache-disabled affected-only actual C build before regional metadata integration. Final production/probe linkers are identical; final combined report digest remains US integrator owned."
+          },
+          "original_name_and_ownership": "US-certified clock name transfers by complete entry and independently reviewed caller/dependency context. Authored RAM/address labels do not imply regional MAP names, original declarations/types/allocation, units, SDK origin or physical source placement. Caller/callback variants are not behavioral equivalence or C proofs.",
+          "unique_reconstructed_bytes_added": 0
         }
       ],
       "review": {
         "executable_sha256": "059c6cbfabe686555b4bb45c61c3116b42eadbf1ac9c94b10ae4416891c38a95",
         "prior_claims_freshly_verified": 143,
-        "new_complete_linked_C_exact": 28,
-        "new_regional_verified_bytes": 1792,
+        "new_complete_linked_C_exact": 29,
+        "new_regional_verified_bytes": 1844,
         "excluded_routines": 35,
         "unique_reconstructed_bytes_added": 0
       },
@@ -10256,8 +12300,8 @@
     {
       "version": "SCES_019.12_MAIN",
       "whole_executable_identity_alias": false,
-      "source_routine_count": 206,
-      "bound_shared_C_routines": 171,
+      "source_routine_count": 207,
+      "bound_shared_C_routines": 172,
       "remaining_shared_routines": 35,
       "functions": [
         {
@@ -13169,13 +15213,721 @@
           },
           "original_name_and_ownership": "US-certified function/global names transfer by complete regional counterpart identity. No regional MAP, original declaration/type/allocation/physical source-path or unknown callers are inferred.",
           "unique_reconstructed_bytes_added": 0
+        },
+        {
+          "name": "EGSDeviceCounterInitSystemClock",
+          "baseline_address": "0x800d88fc",
+          "candidate_address": "0x800d907c",
+          "status": "bound_shared_C_independent_build_required",
+          "review_status": "full_input_and_complete_linked_C_exact",
+          "selection": "unique_complete_52B_clock_entry_with_independently_reviewed_variant_caller_and_dependency_context",
+          "unresolved_dependencies": [],
+          "published_us_commit": "fc049c8b2127bd802982d129b8fb33643fa69ade",
+          "size": 52,
+          "target_sha256": "27682e2d32de2f18221f1f274bcfa48f4e7840d941dd8d000204f5cb4af34411",
+          "executable_sha256": "9328d77fb8deb83e0c9995fa27932f1928d460dd64c91df11e351545018c9957",
+          "text_sha256": "c1aa4bd54c1280d27bbf68a66de6fcfc6a53b360200799e51473ea80e5f9fd6d",
+          "startup_gp": "0x80116550",
+          "startup_sha256": "2adfae9db3049a99649317515620a58dfb2f0546ec3b4322cbb9eae633be8061",
+          "entry_identity": {
+            "selection": "unique_complete_52B_clock_entry_with_independently_reviewed_variant_caller_and_dependency_context",
+            "source_address": "0x800d88fc",
+            "source_sha256": "de9b9194335cbf342772f4ed04e0f3dafea583354894d839d64e4cba7f57f4f1",
+            "candidate_count": 1,
+            "existing_entry_evidence": {
+              "address": "0x800D907C",
+              "name": "sub_800D907C",
+              "evidence": [
+                "direct_JAL_destination_candidate"
+              ]
+            },
+            "end_exclusive": "0x800d90b0",
+            "existing_end_evidence": {
+              "address": "0x800D90B0",
+              "name": "sub_800D90B0",
+              "evidence": [
+                "direct_JAL_destination_candidate"
+              ]
+            },
+            "return_offset": 44,
+            "return_delay_restores_stack": true,
+            "stack_frame": 24,
+            "caller_evidence": {
+              "source_address": "0x80014d6c",
+              "candidate_address": "0x80015610",
+              "source_size": 560,
+              "complete_size": 568,
+              "source_sha256": "cf1cfd7a2696dcd7692bb3f562e888b7b8398813a721daeff2f443827abefb7f",
+              "target_sha256": "bb0be11a98c61455382a4e33f2369fbb3c9acb0383dec777caea0cb4682088b4",
+              "source_JAL_site": "0x80014e58",
+              "regional_JAL_site": "0x800156fc",
+              "existing_entry_evidence": {
+                "address": "0x80015610",
+                "name": "sub_80015610",
+                "evidence": [
+                  "direct_JAL_destination_candidate"
+                ]
+              },
+              "direct_core_JAL_site_count": 1,
+              "unique_context_anchors": [
+                {
+                  "source_offset": 0,
+                  "regional_offset": 0,
+                  "size": 216,
+                  "candidate_count": 1,
+                  "candidate_address": "0x80015610",
+                  "source_sha256": "0748212ae1676b7a0a3f9be7ccc413bd0f684fec922d1426fb57f41ed6ed2483",
+                  "target_sha256": "2501de2040f01923bedb6292f85eb6970847cab811497da00459a17ad407fa22"
+                },
+                {
+                  "source_offset": 268,
+                  "regional_offset": 276,
+                  "size": 176,
+                  "candidate_count": 1,
+                  "candidate_address": "0x80015724",
+                  "source_sha256": "c75d91d3c5219360f1630f532f77e1958521a6bbd56528ed3002ca4854e00cf6",
+                  "target_sha256": "a416dfd2c151836b0f58186d99a15b090fce2aafe0ee7a3b224e52cf1faf43f9"
+                }
+              ],
+              "source_extent": {
+                "address": "0x80014d6c",
+                "end_exclusive": "0x80014f9c",
+                "size": 560,
+                "reachable_instructions": 140,
+                "return_offsets": [
+                  552
+                ],
+                "call_offsets": [
+                  28,
+                  40,
+                  48,
+                  228,
+                  236,
+                  244,
+                  260,
+                  268,
+                  276,
+                  312,
+                  320,
+                  328,
+                  336,
+                  344,
+                  352,
+                  360,
+                  384,
+                  392,
+                  400,
+                  408,
+                  416,
+                  424,
+                  468,
+                  484,
+                  504,
+                  520
+                ],
+                "sha256": "cf1cfd7a2696dcd7692bb3f562e888b7b8398813a721daeff2f443827abefb7f",
+                "scope": "Decoded reachable control flow, call fallthroughs and terminal JR-ra delay slots only; no callee algorithm or runtime reachability proof."
+              },
+              "regional_extent": {
+                "address": "0x80015610",
+                "end_exclusive": "0x80015848",
+                "size": 568,
+                "reachable_instructions": 142,
+                "return_offsets": [
+                  560
+                ],
+                "call_offsets": [
+                  28,
+                  40,
+                  48,
+                  228,
+                  236,
+                  244,
+                  260,
+                  268,
+                  276,
+                  284,
+                  320,
+                  328,
+                  336,
+                  344,
+                  352,
+                  360,
+                  368,
+                  392,
+                  400,
+                  408,
+                  416,
+                  424,
+                  432,
+                  476,
+                  492,
+                  512,
+                  528
+                ],
+                "sha256": "bb0be11a98c61455382a4e33f2369fbb3c9acb0383dec777caea0cb4682088b4",
+                "scope": "Decoded reachable control flow, call fallthroughs and terminal JR-ra delay slots only; no callee algorithm or runtime reachability proof."
+              },
+              "complete_reference_pairs": [
+                {
+                  "source_offset": 24,
+                  "regional_offset": 24,
+                  "kind": "absolute",
+                  "source_address": "0x801169a4",
+                  "target_address": "0x8011717c"
+                },
+                {
+                  "source_offset": 28,
+                  "regional_offset": 28,
+                  "kind": "jump",
+                  "source_address": "0x800ddb88",
+                  "target_address": "0x800de308"
+                },
+                {
+                  "source_offset": 40,
+                  "regional_offset": 40,
+                  "kind": "jump",
+                  "source_address": "0x800de388",
+                  "target_address": "0x800deb08"
+                },
+                {
+                  "source_offset": 44,
+                  "regional_offset": 44,
+                  "kind": "absolute",
+                  "source_address": "0x801ff000",
+                  "target_address": "0x801ff000"
+                },
+                {
+                  "source_offset": 48,
+                  "regional_offset": 48,
+                  "kind": "jump",
+                  "source_address": "0x800ddb88",
+                  "target_address": "0x800de308"
+                },
+                {
+                  "source_offset": 76,
+                  "regional_offset": 76,
+                  "kind": "absolute",
+                  "source_address": "0x80116a5c",
+                  "target_address": "0x80117234"
+                },
+                {
+                  "source_offset": 104,
+                  "regional_offset": 104,
+                  "kind": "absolute",
+                  "source_address": "0x80115ccc",
+                  "target_address": "0x801165b0"
+                },
+                {
+                  "source_offset": 228,
+                  "regional_offset": 228,
+                  "kind": "jump",
+                  "source_address": "0x800d77a0",
+                  "target_address": "0x800d7eb4"
+                },
+                {
+                  "source_offset": 236,
+                  "regional_offset": 236,
+                  "kind": "jump",
+                  "source_address": "0x800d88fc",
+                  "target_address": "0x800d907c"
+                },
+                {
+                  "source_offset": 244,
+                  "regional_offset": 244,
+                  "kind": "jump",
+                  "source_address": "0x800d8b4c",
+                  "target_address": "0x800d92cc"
+                },
+                {
+                  "source_offset": 256,
+                  "regional_offset": 256,
+                  "kind": "absolute",
+                  "source_address": "0x80010050",
+                  "target_address": "0x80010050"
+                },
+                {
+                  "source_offset": 260,
+                  "regional_offset": 260,
+                  "kind": "jump",
+                  "source_address": "0x80015b68",
+                  "target_address": "0x80016414"
+                },
+                {
+                  "source_offset": 268,
+                  "regional_offset": 276,
+                  "kind": "jump",
+                  "source_address": "0x800d7aac",
+                  "target_address": "0x800c7ff0"
+                },
+                {
+                  "source_offset": 276,
+                  "regional_offset": 284,
+                  "kind": "jump",
+                  "source_address": "0x800c794c",
+                  "target_address": "0x800f3474"
+                },
+                {
+                  "source_offset": 284,
+                  "regional_offset": 292,
+                  "kind": "gp",
+                  "source_address": "0x80115c74",
+                  "target_address": "0x8011655c"
+                },
+                {
+                  "source_offset": 300,
+                  "regional_offset": 308,
+                  "kind": "gp",
+                  "source_address": "0x80115c74",
+                  "target_address": "0x8011655c"
+                },
+                {
+                  "source_offset": 304,
+                  "regional_offset": 312,
+                  "kind": "jump",
+                  "source_address": "0x80014edc",
+                  "target_address": "0x80015788"
+                },
+                {
+                  "source_offset": 312,
+                  "regional_offset": 320,
+                  "kind": "jump",
+                  "source_address": "0x800c794c",
+                  "target_address": "0x800c7ff0"
+                },
+                {
+                  "source_offset": 320,
+                  "regional_offset": 328,
+                  "kind": "jump",
+                  "source_address": "0x800ccb40",
+                  "target_address": "0x800cd180"
+                },
+                {
+                  "source_offset": 328,
+                  "regional_offset": 336,
+                  "kind": "jump",
+                  "source_address": "0x800d769c",
+                  "target_address": "0x800d7d58"
+                },
+                {
+                  "source_offset": 336,
+                  "regional_offset": 344,
+                  "kind": "jump",
+                  "source_address": "0x800d769c",
+                  "target_address": "0x800d7d58"
+                },
+                {
+                  "source_offset": 344,
+                  "regional_offset": 352,
+                  "kind": "jump",
+                  "source_address": "0x80082de0",
+                  "target_address": "0x80083758"
+                },
+                {
+                  "source_offset": 352,
+                  "regional_offset": 360,
+                  "kind": "jump",
+                  "source_address": "0x80082ec0",
+                  "target_address": "0x80083838"
+                },
+                {
+                  "source_offset": 360,
+                  "regional_offset": 368,
+                  "kind": "jump",
+                  "source_address": "0x800e7ca4",
+                  "target_address": "0x800e8594"
+                },
+                {
+                  "source_offset": 372,
+                  "regional_offset": 380,
+                  "kind": "absolute",
+                  "source_address": "0x8001005c",
+                  "target_address": "0x8001005c"
+                },
+                {
+                  "source_offset": 380,
+                  "regional_offset": 388,
+                  "kind": "absolute",
+                  "source_address": "0x8014c0a8",
+                  "target_address": "0x8014c8d8"
+                },
+                {
+                  "source_offset": 384,
+                  "regional_offset": 392,
+                  "kind": "jump",
+                  "source_address": "0x80015a00",
+                  "target_address": "0x800162ac"
+                },
+                {
+                  "source_offset": 392,
+                  "regional_offset": 400,
+                  "kind": "jump",
+                  "source_address": "0x80027e2c",
+                  "target_address": "0x800286e4"
+                },
+                {
+                  "source_offset": 400,
+                  "regional_offset": 408,
+                  "kind": "jump",
+                  "source_address": "0x80018008",
+                  "target_address": "0x800188c0"
+                },
+                {
+                  "source_offset": 408,
+                  "regional_offset": 416,
+                  "kind": "jump",
+                  "source_address": "0x800489ec",
+                  "target_address": "0x80049350"
+                },
+                {
+                  "source_offset": 416,
+                  "regional_offset": 424,
+                  "kind": "jump",
+                  "source_address": "0x80016a58",
+                  "target_address": "0x80017304"
+                },
+                {
+                  "source_offset": 424,
+                  "regional_offset": 432,
+                  "kind": "jump",
+                  "source_address": "0x80093540",
+                  "target_address": "0x80093be4"
+                },
+                {
+                  "source_offset": 464,
+                  "regional_offset": 472,
+                  "kind": "absolute",
+                  "source_address": "0x80116c68",
+                  "target_address": "0x80117440"
+                },
+                {
+                  "source_offset": 468,
+                  "regional_offset": 476,
+                  "kind": "jump",
+                  "source_address": "0x80016afc",
+                  "target_address": "0x800173a8"
+                },
+                {
+                  "source_offset": 480,
+                  "regional_offset": 488,
+                  "kind": "absolute",
+                  "source_address": "0x80116962",
+                  "target_address": "0x8011713a"
+                },
+                {
+                  "source_offset": 484,
+                  "regional_offset": 492,
+                  "kind": "jump",
+                  "source_address": "0x8014d7ac",
+                  "target_address": "0x8014e03c"
+                },
+                {
+                  "source_offset": 504,
+                  "regional_offset": 512,
+                  "kind": "jump",
+                  "source_address": "0x80080930",
+                  "target_address": "0x800812a8"
+                },
+                {
+                  "source_offset": 512,
+                  "regional_offset": 520,
+                  "kind": "jump",
+                  "source_address": "0x80014f80",
+                  "target_address": "0x8001582c"
+                },
+                {
+                  "source_offset": 520,
+                  "regional_offset": 528,
+                  "kind": "jump",
+                  "source_address": "0x80016020",
+                  "target_address": "0x800168cc"
+                },
+                {
+                  "source_offset": 532,
+                  "regional_offset": 540,
+                  "kind": "gp",
+                  "source_address": "0x80115c89",
+                  "target_address": "0x80116571"
+                }
+              ],
+              "differences": {
+                "inserted_opaque_call": {
+                  "regional_offset": 268,
+                  "target": "0x800d822c",
+                  "delay": "NOP; no C, SDK/name or behavior claim"
+                },
+                "resized_internal_branch": {
+                  "offset": 216,
+                  "source_target_offset": 312,
+                  "regional_target_offset": 320
+                },
+                "immediate_argument": {
+                  "offset": 224,
+                  "source": 240,
+                  "regional": 256,
+                  "meaning": "Unknown here; no units or caller behavioral-equivalence claim."
+                },
+                "independently_decoded_indexed_halfword_base": {
+                  "source_address": "0x80116c6c",
+                  "target_address": "0x80117444",
+                  "source_offset": 444,
+                  "regional_offset": 452
+                }
+              },
+              "status": "Complete caller identity corroborated by two independently unique contexts, full instruction/reference/change accounting and corresponding JAL; caller is a genuine variant, not complete normalized equal or C-credited.",
+              "scope": "No original caller name, physical source path, caller behavior or whole-game reachability claim."
+            },
+            "reference_pairs": [
+              {
+                "instruction_offset": 8,
+                "kind": "absolute",
+                "source_address": "0x800d87e0",
+                "target_address": "0x800d8f60"
+              },
+              {
+                "instruction_offset": 16,
+                "kind": "gp",
+                "source_address": "0x8011689c",
+                "target_address": "0x80117074"
+              },
+              {
+                "instruction_offset": 20,
+                "kind": "gp",
+                "source_address": "0x801168a0",
+                "target_address": "0x80117078"
+              },
+              {
+                "instruction_offset": 24,
+                "kind": "gp",
+                "source_address": "0x801168a4",
+                "target_address": "0x8011707c"
+              },
+              {
+                "instruction_offset": 28,
+                "kind": "jump",
+                "source_address": "0x800e4214",
+                "target_address": "0x800e4b04"
+              }
+            ]
+          },
+          "global_bindings": [
+            {
+              "name": "sf_clock_opaque_word0",
+              "address": "0x80117074",
+              "size": 4
+            },
+            {
+              "name": "sf_clock_opaque_word1",
+              "address": "0x80117078",
+              "size": 4
+            },
+            {
+              "name": "sf_clock_opaque_byte8",
+              "address": "0x8011707c",
+              "size": 1
+            }
+          ],
+          "address_only_dependencies": [
+            {
+              "name": "sf_native_set_vsync",
+              "address": "0x800e4b04"
+            },
+            {
+              "name": "sf_clock_service_address",
+              "address": "0x800d8f60"
+            }
+          ],
+          "dependency_identity": {
+            "registration": {
+              "size": 52,
+              "candidate_count": 1,
+              "address": "0x800e4b04",
+              "source_sha256": "a7d65f2d2d0b3e50cd7e3b7618c28583529b83037ecfb62e3cf108e58fa1818d",
+              "target_sha256": "ef6325103e1d66a3fe2a59d99d1295f125d0f29d5d171a287b509284ef2a6362",
+              "existing_entry_evidence": {
+                "address": "0x800E4B04",
+                "name": "sub_800E4B04",
+                "evidence": [
+                  "direct_JAL_destination_candidate"
+                ]
+              },
+              "reference_pairs": [
+                {
+                  "instruction_offset": 8,
+                  "kind": "absolute",
+                  "source_address": "0x8010f338",
+                  "target_address": "0x8010fc40"
+                }
+              ],
+              "scope": "Complete unique normalized VSyncCallback address counterpart only; no registration algorithm/C credit or original return signature."
+            },
+            "opaque_callback": {
+              "source_address": "0x800d87e0",
+              "address": "0x800d8f60",
+              "source_size": 284,
+              "complete_normalized_candidates": 1,
+              "regional_extent": {
+                "address": "0x800d8f60",
+                "end_exclusive": "0x800d907c",
+                "size": 284,
+                "reachable_instructions": 71,
+                "return_offsets": [
+                  276
+                ],
+                "call_offsets": [
+                  88,
+                  224
+                ],
+                "sha256": "7c1e118876970d5cdfa97e4d79a3a1e3d81582b18be6802b81f6c9fad95a6545",
+                "scope": "Decoded reachable control flow, call fallthroughs and terminal JR-ra delay slots only; no callee algorithm or runtime reachability proof."
+              },
+              "shared_observed_global_references": [
+                "0x80117074",
+                "0x80117078",
+                "0x8011707c"
+              ],
+              "normalized_reference_pairs": [
+                {
+                  "instruction_offset": 0,
+                  "kind": "gp",
+                  "source_address": "0x80116598",
+                  "target_address": "0x80116d88"
+                },
+                {
+                  "instruction_offset": 4,
+                  "kind": "gp",
+                  "source_address": "0x801165a8",
+                  "target_address": "0x80116d98"
+                },
+                {
+                  "instruction_offset": 32,
+                  "kind": "gp",
+                  "source_address": "0x80116598",
+                  "target_address": "0x80116d88"
+                },
+                {
+                  "instruction_offset": 44,
+                  "kind": "gp",
+                  "source_address": "0x801165ba",
+                  "target_address": "0x80116daa"
+                },
+                {
+                  "instruction_offset": 72,
+                  "kind": "gp",
+                  "source_address": "0x801165b4",
+                  "target_address": "0x80116da4"
+                },
+                {
+                  "instruction_offset": 96,
+                  "kind": "gp",
+                  "source_address": "0x801165b0",
+                  "target_address": "0x80116da0"
+                },
+                {
+                  "instruction_offset": 104,
+                  "kind": "gp",
+                  "source_address": "0x801165ba",
+                  "target_address": "0x80116daa"
+                },
+                {
+                  "instruction_offset": 112,
+                  "kind": "absolute",
+                  "source_address": "0x800c78c8",
+                  "target_address": "0x800c7f6c"
+                },
+                {
+                  "instruction_offset": 124,
+                  "kind": "gp",
+                  "source_address": "0x80116570",
+                  "target_address": "0x80116d54"
+                },
+                {
+                  "instruction_offset": 140,
+                  "kind": "gp",
+                  "source_address": "0x8011689c",
+                  "target_address": "0x80117074"
+                },
+                {
+                  "instruction_offset": 152,
+                  "kind": "gp",
+                  "source_address": "0x8011689c",
+                  "target_address": "0x80117074"
+                },
+                {
+                  "instruction_offset": 156,
+                  "kind": "gp",
+                  "source_address": "0x801168a0",
+                  "target_address": "0x80117078"
+                },
+                {
+                  "instruction_offset": 172,
+                  "kind": "gp",
+                  "source_address": "0x801168a4",
+                  "target_address": "0x8011707c"
+                },
+                {
+                  "instruction_offset": 188,
+                  "kind": "gp",
+                  "source_address": "0x801168a4",
+                  "target_address": "0x8011707c"
+                },
+                {
+                  "instruction_offset": 232,
+                  "kind": "jump",
+                  "source_address": "0x800d88d8",
+                  "target_address": "0x800d9058"
+                },
+                {
+                  "instruction_offset": 256,
+                  "kind": "gp",
+                  "source_address": "0x801168a4",
+                  "target_address": "0x8011707c"
+                }
+              ],
+              "status": "Complete unique normalized address counterpart, no C.",
+              "scope": "Authored address-only label carries the exact fullword argument. No callable callback interface, algorithm, units or regional MAP-name claim."
+            }
+          },
+          "decoded_behavior": {
+            "arguments": 0,
+            "minimum_independent_RAM_views": [
+              4,
+              4,
+              1
+            ],
+            "effects": "Clear two independent fullwords and one byte before one registration call; return0 after the call regardless of its incidental result.",
+            "allocation": "Independent observed accesses only; adjacency does not establish common allocation,64-bit state, units, original declarations or original source placement."
+          },
+          "behavior_model": {
+            "cases": 512,
+            "registration_mutation_combinations": 64,
+            "scope": "Regional original versus authored effect/order model with an arbitrary registration ABI hook, not actual regional host execution, SDK/callback algorithm or additional reconstructed C.",
+            "effects": "Exactly4/4/1B clears precede one complete callback-address word; dependency mutations survive; arbitrary incidental SDK return is discarded and caller returns0.",
+            "guards": "Entire4KiB high-address heap,32KiB ordinary-global arena,256B stack and exact ordered accesses; neighbor byte and mutation/GP/SP/callee-saved checks.",
+            "callback_interface": "Only the registration request argument is modeled; ServiceCallbacks is not invoked or assigned any callback signature."
+          },
+          "compiled_C": {
+            "compiler": "gcc-2.7.2-psx",
+            "assembler_flags": [
+              "-G8",
+              "--dont-force-G0"
+            ],
+            "compiler_extra_flags": [],
+            "compiled_size": 52,
+            "compiled_sha256": "27682e2d32de2f18221f1f274bcfa48f4e7840d941dd8d000204f5cb4af34411",
+            "source_path": "src/recovered/device_counter.c",
+            "source_digest": "742609488ea359b41377141f5c884a5d6179dc8ff0cc04627e6d9224954b8b44",
+            "scope": "Fresh cache-disabled affected-only actual C build before regional metadata integration. Final production/probe linkers are identical; final combined report digest remains US integrator owned."
+          },
+          "original_name_and_ownership": "US-certified clock name transfers by complete entry and independently reviewed caller/dependency context. Authored RAM/address labels do not imply regional MAP names, original declarations/types/allocation, units, SDK origin or physical source placement. Caller/callback variants are not behavioral equivalence or C proofs.",
+          "unique_reconstructed_bytes_added": 0
         }
       ],
       "review": {
         "executable_sha256": "9328d77fb8deb83e0c9995fa27932f1928d460dd64c91df11e351545018c9957",
         "prior_claims_freshly_verified": 143,
-        "new_complete_linked_C_exact": 28,
-        "new_regional_verified_bytes": 1792,
+        "new_complete_linked_C_exact": 29,
+        "new_regional_verified_bytes": 1844,
         "excluded_routines": 35,
         "unique_reconstructed_bytes_added": 0
       },
@@ -13225,8 +15977,8 @@
     {
       "version": "SCES_019.13_MAIN",
       "whole_executable_identity_alias": false,
-      "source_routine_count": 206,
-      "bound_shared_C_routines": 170,
+      "source_routine_count": 207,
+      "bound_shared_C_routines": 171,
       "remaining_shared_routines": 36,
       "functions": [
         {
@@ -16112,13 +18864,641 @@
           },
           "original_name_and_ownership": "US-certified function/global names transfer by complete regional counterpart identity. No regional MAP, original declaration/type/allocation/physical source-path or unknown callers are inferred.",
           "unique_reconstructed_bytes_added": 0
+        },
+        {
+          "name": "EGSDeviceCounterInitSystemClock",
+          "baseline_address": "0x800d88fc",
+          "candidate_address": "0x800d941c",
+          "status": "bound_shared_C_independent_build_required",
+          "review_status": "full_input_and_complete_linked_C_exact",
+          "selection": "unique_complete_52B_clock_entry_with_independently_reviewed_variant_caller_and_dependency_context",
+          "unresolved_dependencies": [],
+          "published_us_commit": "fc049c8b2127bd802982d129b8fb33643fa69ade",
+          "size": 52,
+          "target_sha256": "2f9875dcc4852258724f0d74f55cce4b7b75b72446ce856ec39bc8c4909b2275",
+          "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+          "text_sha256": "3a38af34fb234a1b46f3e7790ad8b4521bca28616147c554b5e4d1d800cf261b",
+          "startup_gp": "0x80116944",
+          "startup_sha256": "2c5ea8e0e4eb123a194ec297ce4cfbe99b961deba6a1d557e7f77b16dc3c7ba0",
+          "entry_identity": {
+            "selection": "unique_complete_52B_clock_entry_with_independently_reviewed_variant_caller_and_dependency_context",
+            "source_address": "0x800d88fc",
+            "source_sha256": "de9b9194335cbf342772f4ed04e0f3dafea583354894d839d64e4cba7f57f4f1",
+            "candidate_count": 1,
+            "existing_entry_evidence": {
+              "address": "0x800D941C",
+              "name": "sub_800D941C",
+              "evidence": [
+                "direct_JAL_destination_candidate"
+              ]
+            },
+            "end_exclusive": "0x800d9450",
+            "existing_end_evidence": {
+              "address": "0x800D9450",
+              "name": "sub_800D9450",
+              "evidence": [
+                "direct_JAL_destination_candidate"
+              ]
+            },
+            "return_offset": 44,
+            "return_delay_restores_stack": true,
+            "stack_frame": 24,
+            "caller_evidence": {
+              "source_address": "0x80014d6c",
+              "candidate_address": "0x800155dc",
+              "source_size": 560,
+              "complete_size": 568,
+              "source_sha256": "cf1cfd7a2696dcd7692bb3f562e888b7b8398813a721daeff2f443827abefb7f",
+              "target_sha256": "18860a2eec5a5adb2b59219d14e1bedf19eb668de79609ead9d730a4db3b3908",
+              "source_JAL_site": "0x80014e58",
+              "regional_JAL_site": "0x800156c8",
+              "existing_entry_evidence": {
+                "address": "0x800155DC",
+                "name": "sub_800155DC",
+                "evidence": [
+                  "direct_JAL_destination_candidate"
+                ]
+              },
+              "direct_core_JAL_site_count": 1,
+              "unique_context_anchors": [
+                {
+                  "source_offset": 0,
+                  "regional_offset": 0,
+                  "size": 216,
+                  "candidate_count": 1,
+                  "candidate_address": "0x800155dc",
+                  "source_sha256": "0748212ae1676b7a0a3f9be7ccc413bd0f684fec922d1426fb57f41ed6ed2483",
+                  "target_sha256": "12ed54760a2912088c521ad043061f28b12e5d4291922fe1438a704c7c8aefea"
+                },
+                {
+                  "source_offset": 268,
+                  "regional_offset": 276,
+                  "size": 176,
+                  "candidate_count": 1,
+                  "candidate_address": "0x800156f0",
+                  "source_sha256": "c75d91d3c5219360f1630f532f77e1958521a6bbd56528ed3002ca4854e00cf6",
+                  "target_sha256": "2d11439859ac82c7f31336e9eff9bb19de2ca7c94d6dc03338fe9fbaea5a49db"
+                }
+              ],
+              "source_extent": {
+                "address": "0x80014d6c",
+                "end_exclusive": "0x80014f9c",
+                "size": 560,
+                "reachable_instructions": 140,
+                "return_offsets": [
+                  552
+                ],
+                "call_offsets": [
+                  28,
+                  40,
+                  48,
+                  228,
+                  236,
+                  244,
+                  260,
+                  268,
+                  276,
+                  312,
+                  320,
+                  328,
+                  336,
+                  344,
+                  352,
+                  360,
+                  384,
+                  392,
+                  400,
+                  408,
+                  416,
+                  424,
+                  468,
+                  484,
+                  504,
+                  520
+                ],
+                "sha256": "cf1cfd7a2696dcd7692bb3f562e888b7b8398813a721daeff2f443827abefb7f",
+                "scope": "Decoded reachable control flow, call fallthroughs and terminal JR-ra delay slots only; no callee algorithm or runtime reachability proof."
+              },
+              "regional_extent": {
+                "address": "0x800155dc",
+                "end_exclusive": "0x80015814",
+                "size": 568,
+                "reachable_instructions": 142,
+                "return_offsets": [
+                  560
+                ],
+                "call_offsets": [
+                  28,
+                  40,
+                  48,
+                  228,
+                  236,
+                  244,
+                  260,
+                  268,
+                  276,
+                  284,
+                  320,
+                  328,
+                  336,
+                  344,
+                  352,
+                  360,
+                  368,
+                  392,
+                  400,
+                  408,
+                  416,
+                  424,
+                  432,
+                  476,
+                  492,
+                  512,
+                  528
+                ],
+                "sha256": "18860a2eec5a5adb2b59219d14e1bedf19eb668de79609ead9d730a4db3b3908",
+                "scope": "Decoded reachable control flow, call fallthroughs and terminal JR-ra delay slots only; no callee algorithm or runtime reachability proof."
+              },
+              "complete_reference_pairs": [
+                {
+                  "source_offset": 24,
+                  "regional_offset": 24,
+                  "kind": "absolute",
+                  "source_address": "0x801169a4",
+                  "target_address": "0x8011757c"
+                },
+                {
+                  "source_offset": 28,
+                  "regional_offset": 28,
+                  "kind": "jump",
+                  "source_address": "0x800ddb88",
+                  "target_address": "0x800de6a8"
+                },
+                {
+                  "source_offset": 40,
+                  "regional_offset": 40,
+                  "kind": "jump",
+                  "source_address": "0x800de388",
+                  "target_address": "0x800deea8"
+                },
+                {
+                  "source_offset": 44,
+                  "regional_offset": 44,
+                  "kind": "absolute",
+                  "source_address": "0x801ff000",
+                  "target_address": "0x801ff000"
+                },
+                {
+                  "source_offset": 48,
+                  "regional_offset": 48,
+                  "kind": "jump",
+                  "source_address": "0x800ddb88",
+                  "target_address": "0x800de6a8"
+                },
+                {
+                  "source_offset": 76,
+                  "regional_offset": 76,
+                  "kind": "absolute",
+                  "source_address": "0x80116a5c",
+                  "target_address": "0x80117634"
+                },
+                {
+                  "source_offset": 104,
+                  "regional_offset": 104,
+                  "kind": "absolute",
+                  "source_address": "0x80115ccc",
+                  "target_address": "0x801169a4"
+                },
+                {
+                  "source_offset": 228,
+                  "regional_offset": 228,
+                  "kind": "jump",
+                  "source_address": "0x800d77a0",
+                  "target_address": "0x800d7f84"
+                },
+                {
+                  "source_offset": 236,
+                  "regional_offset": 236,
+                  "kind": "jump",
+                  "source_address": "0x800d88fc",
+                  "target_address": "0x800d941c"
+                },
+                {
+                  "source_offset": 244,
+                  "regional_offset": 244,
+                  "kind": "jump",
+                  "source_address": "0x800d8b4c",
+                  "target_address": "0x800d966c"
+                },
+                {
+                  "source_offset": 256,
+                  "regional_offset": 256,
+                  "kind": "absolute",
+                  "source_address": "0x80010050",
+                  "target_address": "0x80010058"
+                },
+                {
+                  "source_offset": 260,
+                  "regional_offset": 260,
+                  "kind": "jump",
+                  "source_address": "0x80015b68",
+                  "target_address": "0x800163e0"
+                },
+                {
+                  "source_offset": 268,
+                  "regional_offset": 276,
+                  "kind": "jump",
+                  "source_address": "0x800d7aac",
+                  "target_address": "0x800c7fe4"
+                },
+                {
+                  "source_offset": 276,
+                  "regional_offset": 284,
+                  "kind": "jump",
+                  "source_address": "0x800c794c",
+                  "target_address": "0x800f3854"
+                },
+                {
+                  "source_offset": 284,
+                  "regional_offset": 292,
+                  "kind": "gp",
+                  "source_address": "0x80115c74",
+                  "target_address": "0x80116950"
+                },
+                {
+                  "source_offset": 300,
+                  "regional_offset": 308,
+                  "kind": "gp",
+                  "source_address": "0x80115c74",
+                  "target_address": "0x80116950"
+                },
+                {
+                  "source_offset": 304,
+                  "regional_offset": 312,
+                  "kind": "jump",
+                  "source_address": "0x80014edc",
+                  "target_address": "0x80015754"
+                },
+                {
+                  "source_offset": 312,
+                  "regional_offset": 320,
+                  "kind": "jump",
+                  "source_address": "0x800c794c",
+                  "target_address": "0x800c7fe4"
+                },
+                {
+                  "source_offset": 320,
+                  "regional_offset": 328,
+                  "kind": "jump",
+                  "source_address": "0x800ccb40",
+                  "target_address": "0x800cd250"
+                },
+                {
+                  "source_offset": 328,
+                  "regional_offset": 336,
+                  "kind": "jump",
+                  "source_address": "0x800d769c",
+                  "target_address": "0x800d7e28"
+                },
+                {
+                  "source_offset": 336,
+                  "regional_offset": 344,
+                  "kind": "jump",
+                  "source_address": "0x800d769c",
+                  "target_address": "0x800d7e28"
+                },
+                {
+                  "source_offset": 344,
+                  "regional_offset": 352,
+                  "kind": "jump",
+                  "source_address": "0x80082de0",
+                  "target_address": "0x8008374c"
+                },
+                {
+                  "source_offset": 352,
+                  "regional_offset": 360,
+                  "kind": "jump",
+                  "source_address": "0x80082ec0",
+                  "target_address": "0x8008382c"
+                },
+                {
+                  "source_offset": 360,
+                  "regional_offset": 368,
+                  "kind": "jump",
+                  "source_address": "0x800e7ca4",
+                  "target_address": "0x800e8934"
+                },
+                {
+                  "source_offset": 372,
+                  "regional_offset": 380,
+                  "kind": "absolute",
+                  "source_address": "0x8001005c",
+                  "target_address": "0x80010064"
+                },
+                {
+                  "source_offset": 380,
+                  "regional_offset": 388,
+                  "kind": "absolute",
+                  "source_address": "0x8014c0a8",
+                  "target_address": "0x8014cd70"
+                },
+                {
+                  "source_offset": 384,
+                  "regional_offset": 392,
+                  "kind": "jump",
+                  "source_address": "0x80015a00",
+                  "target_address": "0x80016278"
+                },
+                {
+                  "source_offset": 392,
+                  "regional_offset": 400,
+                  "kind": "jump",
+                  "source_address": "0x80027e2c",
+                  "target_address": "0x800286b0"
+                },
+                {
+                  "source_offset": 400,
+                  "regional_offset": 408,
+                  "kind": "jump",
+                  "source_address": "0x80018008",
+                  "target_address": "0x8001888c"
+                },
+                {
+                  "source_offset": 408,
+                  "regional_offset": 416,
+                  "kind": "jump",
+                  "source_address": "0x800489ec",
+                  "target_address": "0x80049344"
+                },
+                {
+                  "source_offset": 416,
+                  "regional_offset": 424,
+                  "kind": "jump",
+                  "source_address": "0x80016a58",
+                  "target_address": "0x800172d0"
+                },
+                {
+                  "source_offset": 424,
+                  "regional_offset": 432,
+                  "kind": "jump",
+                  "source_address": "0x80093540",
+                  "target_address": "0x80093bd8"
+                },
+                {
+                  "source_offset": 464,
+                  "regional_offset": 472,
+                  "kind": "absolute",
+                  "source_address": "0x80116c68",
+                  "target_address": "0x80117840"
+                },
+                {
+                  "source_offset": 468,
+                  "regional_offset": 476,
+                  "kind": "jump",
+                  "source_address": "0x80016afc",
+                  "target_address": "0x80017374"
+                },
+                {
+                  "source_offset": 480,
+                  "regional_offset": 488,
+                  "kind": "absolute",
+                  "source_address": "0x80116962",
+                  "target_address": "0x8011753a"
+                },
+                {
+                  "source_offset": 484,
+                  "regional_offset": 492,
+                  "kind": "jump",
+                  "source_address": "0x8014d7ac",
+                  "target_address": "0x8014e4d4"
+                },
+                {
+                  "source_offset": 504,
+                  "regional_offset": 512,
+                  "kind": "jump",
+                  "source_address": "0x80080930",
+                  "target_address": "0x80081290"
+                },
+                {
+                  "source_offset": 512,
+                  "regional_offset": 520,
+                  "kind": "jump",
+                  "source_address": "0x80014f80",
+                  "target_address": "0x800157f8"
+                },
+                {
+                  "source_offset": 520,
+                  "regional_offset": 528,
+                  "kind": "jump",
+                  "source_address": "0x80016020",
+                  "target_address": "0x80016898"
+                },
+                {
+                  "source_offset": 532,
+                  "regional_offset": 540,
+                  "kind": "gp",
+                  "source_address": "0x80115c89",
+                  "target_address": "0x80116965"
+                }
+              ],
+              "differences": {
+                "inserted_opaque_call": {
+                  "regional_offset": 268,
+                  "target": "0x800d82fc",
+                  "delay": "NOP; no C, SDK/name or behavior claim"
+                },
+                "resized_internal_branch": {
+                  "offset": 216,
+                  "source_target_offset": 312,
+                  "regional_target_offset": 320
+                },
+                "immediate_argument": {
+                  "offset": 224,
+                  "source": 240,
+                  "regional": 256,
+                  "meaning": "Unknown here; no units or caller behavioral-equivalence claim."
+                },
+                "independently_decoded_indexed_halfword_base": {
+                  "source_address": "0x80116c6c",
+                  "target_address": "0x80117844",
+                  "source_offset": 444,
+                  "regional_offset": 452
+                }
+              },
+              "status": "Complete caller identity corroborated by two independently unique contexts, full instruction/reference/change accounting and corresponding JAL; caller is a genuine variant, not complete normalized equal or C-credited.",
+              "scope": "No original caller name, physical source path, caller behavior or whole-game reachability claim."
+            },
+            "reference_pairs": [
+              {
+                "instruction_offset": 8,
+                "kind": "absolute",
+                "source_address": "0x800d87e0",
+                "target_address": "0x800d9030"
+              },
+              {
+                "instruction_offset": 16,
+                "kind": "gp",
+                "source_address": "0x8011689c",
+                "target_address": "0x80117474"
+              },
+              {
+                "instruction_offset": 20,
+                "kind": "gp",
+                "source_address": "0x801168a0",
+                "target_address": "0x80117478"
+              },
+              {
+                "instruction_offset": 24,
+                "kind": "gp",
+                "source_address": "0x801168a4",
+                "target_address": "0x8011747c"
+              },
+              {
+                "instruction_offset": 28,
+                "kind": "jump",
+                "source_address": "0x800e4214",
+                "target_address": "0x800e4ea4"
+              }
+            ]
+          },
+          "global_bindings": [
+            {
+              "name": "sf_clock_opaque_word0",
+              "address": "0x80117474",
+              "size": 4
+            },
+            {
+              "name": "sf_clock_opaque_word1",
+              "address": "0x80117478",
+              "size": 4
+            },
+            {
+              "name": "sf_clock_opaque_byte8",
+              "address": "0x8011747c",
+              "size": 1
+            }
+          ],
+          "address_only_dependencies": [
+            {
+              "name": "sf_native_set_vsync",
+              "address": "0x800e4ea4"
+            },
+            {
+              "name": "sf_clock_service_address",
+              "address": "0x800d9030"
+            }
+          ],
+          "dependency_identity": {
+            "registration": {
+              "size": 52,
+              "candidate_count": 1,
+              "address": "0x800e4ea4",
+              "source_sha256": "a7d65f2d2d0b3e50cd7e3b7618c28583529b83037ecfb62e3cf108e58fa1818d",
+              "target_sha256": "ea8fbfd3c949cf1250ccd615b8c91ba8aa1f2b6c52524874f3d1ac178bfca11a",
+              "existing_entry_evidence": {
+                "address": "0x800E4EA4",
+                "name": "sub_800E4EA4",
+                "evidence": [
+                  "direct_JAL_destination_candidate"
+                ]
+              },
+              "reference_pairs": [
+                {
+                  "instruction_offset": 8,
+                  "kind": "absolute",
+                  "source_address": "0x8010f338",
+                  "target_address": "0x80110034"
+                }
+              ],
+              "scope": "Complete unique normalized VSyncCallback address counterpart only; no registration algorithm/C credit or original return signature."
+            },
+            "opaque_callback": {
+              "source_address": "0x800d87e0",
+              "address": "0x800d9030",
+              "source_size": 284,
+              "complete_normalized_candidates": 0,
+              "regional_extent": {
+                "address": "0x800d9030",
+                "end_exclusive": "0x800d941c",
+                "size": 1004,
+                "reachable_instructions": 251,
+                "return_offsets": [
+                  996
+                ],
+                "call_offsets": [
+                  100,
+                  212,
+                  220,
+                  240,
+                  248,
+                  284,
+                  296,
+                  348,
+                  380,
+                  388,
+                  396,
+                  412,
+                  448,
+                  484,
+                  492,
+                  500,
+                  508,
+                  520,
+                  940
+                ],
+                "sha256": "535ebc8e7d79d4b89f9e982f8948a2feb83b1edb664318f7e7df7f1e17c9c72f",
+                "scope": "Decoded reachable control flow, call fallthroughs and terminal JR-ra delay slots only; no callee algorithm or runtime reachability proof."
+              },
+              "shared_observed_global_references": [
+                "0x80117474",
+                "0x80117478",
+                "0x8011747c"
+              ],
+              "normalized_reference_pairs": [],
+              "status": "Regional callback code context differs; opaque decoded address binding only, no complete counterpart equivalence or C claim.",
+              "scope": "Authored address-only label carries the exact fullword argument. No callable callback interface, algorithm, units or regional MAP-name claim."
+            }
+          },
+          "decoded_behavior": {
+            "arguments": 0,
+            "minimum_independent_RAM_views": [
+              4,
+              4,
+              1
+            ],
+            "effects": "Clear two independent fullwords and one byte before one registration call; return0 after the call regardless of its incidental result.",
+            "allocation": "Independent observed accesses only; adjacency does not establish common allocation,64-bit state, units, original declarations or original source placement."
+          },
+          "behavior_model": {
+            "cases": 512,
+            "registration_mutation_combinations": 64,
+            "scope": "Regional original versus authored effect/order model with an arbitrary registration ABI hook, not actual regional host execution, SDK/callback algorithm or additional reconstructed C.",
+            "effects": "Exactly4/4/1B clears precede one complete callback-address word; dependency mutations survive; arbitrary incidental SDK return is discarded and caller returns0.",
+            "guards": "Entire4KiB high-address heap,32KiB ordinary-global arena,256B stack and exact ordered accesses; neighbor byte and mutation/GP/SP/callee-saved checks.",
+            "callback_interface": "Only the registration request argument is modeled; ServiceCallbacks is not invoked or assigned any callback signature."
+          },
+          "compiled_C": {
+            "compiler": "gcc-2.7.2-psx",
+            "assembler_flags": [
+              "-G8",
+              "--dont-force-G0"
+            ],
+            "compiler_extra_flags": [],
+            "compiled_size": 52,
+            "compiled_sha256": "2f9875dcc4852258724f0d74f55cce4b7b75b72446ce856ec39bc8c4909b2275",
+            "source_path": "src/recovered/device_counter.c",
+            "source_digest": "742609488ea359b41377141f5c884a5d6179dc8ff0cc04627e6d9224954b8b44",
+            "scope": "Fresh cache-disabled affected-only actual C build before regional metadata integration. Final production/probe linkers are identical; final combined report digest remains US integrator owned."
+          },
+          "original_name_and_ownership": "US-certified clock name transfers by complete entry and independently reviewed caller/dependency context. Authored RAM/address labels do not imply regional MAP names, original declarations/types/allocation, units, SDK origin or physical source placement. Caller/callback variants are not behavioral equivalence or C proofs.",
+          "unique_reconstructed_bytes_added": 0
         }
       ],
       "review": {
         "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
         "prior_claims_freshly_verified": 143,
-        "new_complete_linked_C_exact": 27,
-        "new_regional_verified_bytes": 1772,
+        "new_complete_linked_C_exact": 28,
+        "new_regional_verified_bytes": 1824,
         "excluded_routines": 36,
         "unique_reconstructed_bytes_added": 0
       },
@@ -16168,8 +19548,8 @@
     {
       "version": "SCES_019.14_MAIN",
       "whole_executable_identity_alias": false,
-      "source_routine_count": 206,
-      "bound_shared_C_routines": 170,
+      "source_routine_count": 207,
+      "bound_shared_C_routines": 171,
       "remaining_shared_routines": 36,
       "functions": [
         {
@@ -19055,13 +22435,641 @@
           },
           "original_name_and_ownership": "US-certified function/global names transfer by complete regional counterpart identity. No regional MAP, original declaration/type/allocation/physical source-path or unknown callers are inferred.",
           "unique_reconstructed_bytes_added": 0
+        },
+        {
+          "name": "EGSDeviceCounterInitSystemClock",
+          "baseline_address": "0x800d88fc",
+          "candidate_address": "0x800d9514",
+          "status": "bound_shared_C_independent_build_required",
+          "review_status": "full_input_and_complete_linked_C_exact",
+          "selection": "unique_complete_52B_clock_entry_with_independently_reviewed_variant_caller_and_dependency_context",
+          "unresolved_dependencies": [],
+          "published_us_commit": "fc049c8b2127bd802982d129b8fb33643fa69ade",
+          "size": 52,
+          "target_sha256": "caf031f1db6bcbc9eaf39687d546a30b406ef0b69316f01738b4c239697576b1",
+          "executable_sha256": "033855451bee8b18dc00d99e0ec8586be880f00f644b687bcd01dbbc11edd45e",
+          "text_sha256": "32c209ef40ea92e5da5ef375d02c067731e227e2c100558769493c8023c01748",
+          "startup_gp": "0x80116a3c",
+          "startup_sha256": "029a68b6362d265985919b6275da6c871b76b1ae20118eb243efcc95038ab93c",
+          "entry_identity": {
+            "selection": "unique_complete_52B_clock_entry_with_independently_reviewed_variant_caller_and_dependency_context",
+            "source_address": "0x800d88fc",
+            "source_sha256": "de9b9194335cbf342772f4ed04e0f3dafea583354894d839d64e4cba7f57f4f1",
+            "candidate_count": 1,
+            "existing_entry_evidence": {
+              "address": "0x800D9514",
+              "name": "sub_800D9514",
+              "evidence": [
+                "direct_JAL_destination_candidate"
+              ]
+            },
+            "end_exclusive": "0x800d9548",
+            "existing_end_evidence": {
+              "address": "0x800D9548",
+              "name": "sub_800D9548",
+              "evidence": [
+                "direct_JAL_destination_candidate"
+              ]
+            },
+            "return_offset": 44,
+            "return_delay_restores_stack": true,
+            "stack_frame": 24,
+            "caller_evidence": {
+              "source_address": "0x80014d6c",
+              "candidate_address": "0x800156d4",
+              "source_size": 560,
+              "complete_size": 568,
+              "source_sha256": "cf1cfd7a2696dcd7692bb3f562e888b7b8398813a721daeff2f443827abefb7f",
+              "target_sha256": "fec20a55cda59ce27e2473a9fc537825cff9c5a0b86d6b4c5f9c54f48772f458",
+              "source_JAL_site": "0x80014e58",
+              "regional_JAL_site": "0x800157c0",
+              "existing_entry_evidence": {
+                "address": "0x800156D4",
+                "name": "sub_800156D4",
+                "evidence": [
+                  "direct_JAL_destination_candidate"
+                ]
+              },
+              "direct_core_JAL_site_count": 1,
+              "unique_context_anchors": [
+                {
+                  "source_offset": 0,
+                  "regional_offset": 0,
+                  "size": 216,
+                  "candidate_count": 1,
+                  "candidate_address": "0x800156d4",
+                  "source_sha256": "0748212ae1676b7a0a3f9be7ccc413bd0f684fec922d1426fb57f41ed6ed2483",
+                  "target_sha256": "3032078bb0cf66fabada795261b5cedbf8b38ca5cf96aa923360d9a436aacb12"
+                },
+                {
+                  "source_offset": 268,
+                  "regional_offset": 276,
+                  "size": 176,
+                  "candidate_count": 1,
+                  "candidate_address": "0x800157e8",
+                  "source_sha256": "c75d91d3c5219360f1630f532f77e1958521a6bbd56528ed3002ca4854e00cf6",
+                  "target_sha256": "37313616c24358ff89871ef37143c6611b9b38d189e37c00f16671ed18c6ee6c"
+                }
+              ],
+              "source_extent": {
+                "address": "0x80014d6c",
+                "end_exclusive": "0x80014f9c",
+                "size": 560,
+                "reachable_instructions": 140,
+                "return_offsets": [
+                  552
+                ],
+                "call_offsets": [
+                  28,
+                  40,
+                  48,
+                  228,
+                  236,
+                  244,
+                  260,
+                  268,
+                  276,
+                  312,
+                  320,
+                  328,
+                  336,
+                  344,
+                  352,
+                  360,
+                  384,
+                  392,
+                  400,
+                  408,
+                  416,
+                  424,
+                  468,
+                  484,
+                  504,
+                  520
+                ],
+                "sha256": "cf1cfd7a2696dcd7692bb3f562e888b7b8398813a721daeff2f443827abefb7f",
+                "scope": "Decoded reachable control flow, call fallthroughs and terminal JR-ra delay slots only; no callee algorithm or runtime reachability proof."
+              },
+              "regional_extent": {
+                "address": "0x800156d4",
+                "end_exclusive": "0x8001590c",
+                "size": 568,
+                "reachable_instructions": 142,
+                "return_offsets": [
+                  560
+                ],
+                "call_offsets": [
+                  28,
+                  40,
+                  48,
+                  228,
+                  236,
+                  244,
+                  260,
+                  268,
+                  276,
+                  284,
+                  320,
+                  328,
+                  336,
+                  344,
+                  352,
+                  360,
+                  368,
+                  392,
+                  400,
+                  408,
+                  416,
+                  424,
+                  432,
+                  476,
+                  492,
+                  512,
+                  528
+                ],
+                "sha256": "fec20a55cda59ce27e2473a9fc537825cff9c5a0b86d6b4c5f9c54f48772f458",
+                "scope": "Decoded reachable control flow, call fallthroughs and terminal JR-ra delay slots only; no callee algorithm or runtime reachability proof."
+              },
+              "complete_reference_pairs": [
+                {
+                  "source_offset": 24,
+                  "regional_offset": 24,
+                  "kind": "absolute",
+                  "source_address": "0x801169a4",
+                  "target_address": "0x80117684"
+                },
+                {
+                  "source_offset": 28,
+                  "regional_offset": 28,
+                  "kind": "jump",
+                  "source_address": "0x800ddb88",
+                  "target_address": "0x800de7a0"
+                },
+                {
+                  "source_offset": 40,
+                  "regional_offset": 40,
+                  "kind": "jump",
+                  "source_address": "0x800de388",
+                  "target_address": "0x800defa0"
+                },
+                {
+                  "source_offset": 44,
+                  "regional_offset": 44,
+                  "kind": "absolute",
+                  "source_address": "0x801ff000",
+                  "target_address": "0x801ff000"
+                },
+                {
+                  "source_offset": 48,
+                  "regional_offset": 48,
+                  "kind": "jump",
+                  "source_address": "0x800ddb88",
+                  "target_address": "0x800de7a0"
+                },
+                {
+                  "source_offset": 76,
+                  "regional_offset": 76,
+                  "kind": "absolute",
+                  "source_address": "0x80116a5c",
+                  "target_address": "0x8011773c"
+                },
+                {
+                  "source_offset": 104,
+                  "regional_offset": 104,
+                  "kind": "absolute",
+                  "source_address": "0x80115ccc",
+                  "target_address": "0x80116a9c"
+                },
+                {
+                  "source_offset": 228,
+                  "regional_offset": 228,
+                  "kind": "jump",
+                  "source_address": "0x800d77a0",
+                  "target_address": "0x800d807c"
+                },
+                {
+                  "source_offset": 236,
+                  "regional_offset": 236,
+                  "kind": "jump",
+                  "source_address": "0x800d88fc",
+                  "target_address": "0x800d9514"
+                },
+                {
+                  "source_offset": 244,
+                  "regional_offset": 244,
+                  "kind": "jump",
+                  "source_address": "0x800d8b4c",
+                  "target_address": "0x800d9764"
+                },
+                {
+                  "source_offset": 256,
+                  "regional_offset": 256,
+                  "kind": "absolute",
+                  "source_address": "0x80010050",
+                  "target_address": "0x80010058"
+                },
+                {
+                  "source_offset": 260,
+                  "regional_offset": 260,
+                  "kind": "jump",
+                  "source_address": "0x80015b68",
+                  "target_address": "0x800164d8"
+                },
+                {
+                  "source_offset": 268,
+                  "regional_offset": 276,
+                  "kind": "jump",
+                  "source_address": "0x800d7aac",
+                  "target_address": "0x800c80dc"
+                },
+                {
+                  "source_offset": 276,
+                  "regional_offset": 284,
+                  "kind": "jump",
+                  "source_address": "0x800c794c",
+                  "target_address": "0x800f394c"
+                },
+                {
+                  "source_offset": 284,
+                  "regional_offset": 292,
+                  "kind": "gp",
+                  "source_address": "0x80115c74",
+                  "target_address": "0x80116a48"
+                },
+                {
+                  "source_offset": 300,
+                  "regional_offset": 308,
+                  "kind": "gp",
+                  "source_address": "0x80115c74",
+                  "target_address": "0x80116a48"
+                },
+                {
+                  "source_offset": 304,
+                  "regional_offset": 312,
+                  "kind": "jump",
+                  "source_address": "0x80014edc",
+                  "target_address": "0x8001584c"
+                },
+                {
+                  "source_offset": 312,
+                  "regional_offset": 320,
+                  "kind": "jump",
+                  "source_address": "0x800c794c",
+                  "target_address": "0x800c80dc"
+                },
+                {
+                  "source_offset": 320,
+                  "regional_offset": 328,
+                  "kind": "jump",
+                  "source_address": "0x800ccb40",
+                  "target_address": "0x800cd348"
+                },
+                {
+                  "source_offset": 328,
+                  "regional_offset": 336,
+                  "kind": "jump",
+                  "source_address": "0x800d769c",
+                  "target_address": "0x800d7f20"
+                },
+                {
+                  "source_offset": 336,
+                  "regional_offset": 344,
+                  "kind": "jump",
+                  "source_address": "0x800d769c",
+                  "target_address": "0x800d7f20"
+                },
+                {
+                  "source_offset": 344,
+                  "regional_offset": 352,
+                  "kind": "jump",
+                  "source_address": "0x80082de0",
+                  "target_address": "0x80083844"
+                },
+                {
+                  "source_offset": 352,
+                  "regional_offset": 360,
+                  "kind": "jump",
+                  "source_address": "0x80082ec0",
+                  "target_address": "0x80083924"
+                },
+                {
+                  "source_offset": 360,
+                  "regional_offset": 368,
+                  "kind": "jump",
+                  "source_address": "0x800e7ca4",
+                  "target_address": "0x800e8a2c"
+                },
+                {
+                  "source_offset": 372,
+                  "regional_offset": 380,
+                  "kind": "absolute",
+                  "source_address": "0x8001005c",
+                  "target_address": "0x80010064"
+                },
+                {
+                  "source_offset": 380,
+                  "regional_offset": 388,
+                  "kind": "absolute",
+                  "source_address": "0x8014c0a8",
+                  "target_address": "0x8014cdc8"
+                },
+                {
+                  "source_offset": 384,
+                  "regional_offset": 392,
+                  "kind": "jump",
+                  "source_address": "0x80015a00",
+                  "target_address": "0x80016370"
+                },
+                {
+                  "source_offset": 392,
+                  "regional_offset": 400,
+                  "kind": "jump",
+                  "source_address": "0x80027e2c",
+                  "target_address": "0x800287a8"
+                },
+                {
+                  "source_offset": 400,
+                  "regional_offset": 408,
+                  "kind": "jump",
+                  "source_address": "0x80018008",
+                  "target_address": "0x80018984"
+                },
+                {
+                  "source_offset": 408,
+                  "regional_offset": 416,
+                  "kind": "jump",
+                  "source_address": "0x800489ec",
+                  "target_address": "0x8004943c"
+                },
+                {
+                  "source_offset": 416,
+                  "regional_offset": 424,
+                  "kind": "jump",
+                  "source_address": "0x80016a58",
+                  "target_address": "0x800173c8"
+                },
+                {
+                  "source_offset": 424,
+                  "regional_offset": 432,
+                  "kind": "jump",
+                  "source_address": "0x80093540",
+                  "target_address": "0x80093cd0"
+                },
+                {
+                  "source_offset": 464,
+                  "regional_offset": 472,
+                  "kind": "absolute",
+                  "source_address": "0x80116c68",
+                  "target_address": "0x80117948"
+                },
+                {
+                  "source_offset": 468,
+                  "regional_offset": 476,
+                  "kind": "jump",
+                  "source_address": "0x80016afc",
+                  "target_address": "0x8001746c"
+                },
+                {
+                  "source_offset": 480,
+                  "regional_offset": 488,
+                  "kind": "absolute",
+                  "source_address": "0x80116962",
+                  "target_address": "0x80117642"
+                },
+                {
+                  "source_offset": 484,
+                  "regional_offset": 492,
+                  "kind": "jump",
+                  "source_address": "0x8014d7ac",
+                  "target_address": "0x8014e52c"
+                },
+                {
+                  "source_offset": 504,
+                  "regional_offset": 512,
+                  "kind": "jump",
+                  "source_address": "0x80080930",
+                  "target_address": "0x80081388"
+                },
+                {
+                  "source_offset": 512,
+                  "regional_offset": 520,
+                  "kind": "jump",
+                  "source_address": "0x80014f80",
+                  "target_address": "0x800158f0"
+                },
+                {
+                  "source_offset": 520,
+                  "regional_offset": 528,
+                  "kind": "jump",
+                  "source_address": "0x80016020",
+                  "target_address": "0x80016990"
+                },
+                {
+                  "source_offset": 532,
+                  "regional_offset": 540,
+                  "kind": "gp",
+                  "source_address": "0x80115c89",
+                  "target_address": "0x80116a5d"
+                }
+              ],
+              "differences": {
+                "inserted_opaque_call": {
+                  "regional_offset": 268,
+                  "target": "0x800d83f4",
+                  "delay": "NOP; no C, SDK/name or behavior claim"
+                },
+                "resized_internal_branch": {
+                  "offset": 216,
+                  "source_target_offset": 312,
+                  "regional_target_offset": 320
+                },
+                "immediate_argument": {
+                  "offset": 224,
+                  "source": 240,
+                  "regional": 256,
+                  "meaning": "Unknown here; no units or caller behavioral-equivalence claim."
+                },
+                "independently_decoded_indexed_halfword_base": {
+                  "source_address": "0x80116c6c",
+                  "target_address": "0x8011794c",
+                  "source_offset": 444,
+                  "regional_offset": 452
+                }
+              },
+              "status": "Complete caller identity corroborated by two independently unique contexts, full instruction/reference/change accounting and corresponding JAL; caller is a genuine variant, not complete normalized equal or C-credited.",
+              "scope": "No original caller name, physical source path, caller behavior or whole-game reachability claim."
+            },
+            "reference_pairs": [
+              {
+                "instruction_offset": 8,
+                "kind": "absolute",
+                "source_address": "0x800d87e0",
+                "target_address": "0x800d9128"
+              },
+              {
+                "instruction_offset": 16,
+                "kind": "gp",
+                "source_address": "0x8011689c",
+                "target_address": "0x8011757c"
+              },
+              {
+                "instruction_offset": 20,
+                "kind": "gp",
+                "source_address": "0x801168a0",
+                "target_address": "0x80117580"
+              },
+              {
+                "instruction_offset": 24,
+                "kind": "gp",
+                "source_address": "0x801168a4",
+                "target_address": "0x80117584"
+              },
+              {
+                "instruction_offset": 28,
+                "kind": "jump",
+                "source_address": "0x800e4214",
+                "target_address": "0x800e4f9c"
+              }
+            ]
+          },
+          "global_bindings": [
+            {
+              "name": "sf_clock_opaque_word0",
+              "address": "0x8011757c",
+              "size": 4
+            },
+            {
+              "name": "sf_clock_opaque_word1",
+              "address": "0x80117580",
+              "size": 4
+            },
+            {
+              "name": "sf_clock_opaque_byte8",
+              "address": "0x80117584",
+              "size": 1
+            }
+          ],
+          "address_only_dependencies": [
+            {
+              "name": "sf_native_set_vsync",
+              "address": "0x800e4f9c"
+            },
+            {
+              "name": "sf_clock_service_address",
+              "address": "0x800d9128"
+            }
+          ],
+          "dependency_identity": {
+            "registration": {
+              "size": 52,
+              "candidate_count": 1,
+              "address": "0x800e4f9c",
+              "source_sha256": "a7d65f2d2d0b3e50cd7e3b7618c28583529b83037ecfb62e3cf108e58fa1818d",
+              "target_sha256": "b151090675e7775e460b8ca399cedf558f675fdc0b5ff959453c9b330dabbe76",
+              "existing_entry_evidence": {
+                "address": "0x800E4F9C",
+                "name": "sub_800E4F9C",
+                "evidence": [
+                  "direct_JAL_destination_candidate"
+                ]
+              },
+              "reference_pairs": [
+                {
+                  "instruction_offset": 8,
+                  "kind": "absolute",
+                  "source_address": "0x8010f338",
+                  "target_address": "0x8011012c"
+                }
+              ],
+              "scope": "Complete unique normalized VSyncCallback address counterpart only; no registration algorithm/C credit or original return signature."
+            },
+            "opaque_callback": {
+              "source_address": "0x800d87e0",
+              "address": "0x800d9128",
+              "source_size": 284,
+              "complete_normalized_candidates": 0,
+              "regional_extent": {
+                "address": "0x800d9128",
+                "end_exclusive": "0x800d9514",
+                "size": 1004,
+                "reachable_instructions": 251,
+                "return_offsets": [
+                  996
+                ],
+                "call_offsets": [
+                  100,
+                  212,
+                  220,
+                  240,
+                  248,
+                  284,
+                  296,
+                  348,
+                  380,
+                  388,
+                  396,
+                  412,
+                  448,
+                  484,
+                  492,
+                  500,
+                  508,
+                  520,
+                  940
+                ],
+                "sha256": "7aac11beab64b7e1c55eb574f46cb7fe67e1de811ada94ad63907c6dc886c05a",
+                "scope": "Decoded reachable control flow, call fallthroughs and terminal JR-ra delay slots only; no callee algorithm or runtime reachability proof."
+              },
+              "shared_observed_global_references": [
+                "0x8011757c",
+                "0x80117580",
+                "0x80117584"
+              ],
+              "normalized_reference_pairs": [],
+              "status": "Regional callback code context differs; opaque decoded address binding only, no complete counterpart equivalence or C claim.",
+              "scope": "Authored address-only label carries the exact fullword argument. No callable callback interface, algorithm, units or regional MAP-name claim."
+            }
+          },
+          "decoded_behavior": {
+            "arguments": 0,
+            "minimum_independent_RAM_views": [
+              4,
+              4,
+              1
+            ],
+            "effects": "Clear two independent fullwords and one byte before one registration call; return0 after the call regardless of its incidental result.",
+            "allocation": "Independent observed accesses only; adjacency does not establish common allocation,64-bit state, units, original declarations or original source placement."
+          },
+          "behavior_model": {
+            "cases": 512,
+            "registration_mutation_combinations": 64,
+            "scope": "Regional original versus authored effect/order model with an arbitrary registration ABI hook, not actual regional host execution, SDK/callback algorithm or additional reconstructed C.",
+            "effects": "Exactly4/4/1B clears precede one complete callback-address word; dependency mutations survive; arbitrary incidental SDK return is discarded and caller returns0.",
+            "guards": "Entire4KiB high-address heap,32KiB ordinary-global arena,256B stack and exact ordered accesses; neighbor byte and mutation/GP/SP/callee-saved checks.",
+            "callback_interface": "Only the registration request argument is modeled; ServiceCallbacks is not invoked or assigned any callback signature."
+          },
+          "compiled_C": {
+            "compiler": "gcc-2.7.2-psx",
+            "assembler_flags": [
+              "-G8",
+              "--dont-force-G0"
+            ],
+            "compiler_extra_flags": [],
+            "compiled_size": 52,
+            "compiled_sha256": "caf031f1db6bcbc9eaf39687d546a30b406ef0b69316f01738b4c239697576b1",
+            "source_path": "src/recovered/device_counter.c",
+            "source_digest": "742609488ea359b41377141f5c884a5d6179dc8ff0cc04627e6d9224954b8b44",
+            "scope": "Fresh cache-disabled affected-only actual C build before regional metadata integration. Final production/probe linkers are identical; final combined report digest remains US integrator owned."
+          },
+          "original_name_and_ownership": "US-certified clock name transfers by complete entry and independently reviewed caller/dependency context. Authored RAM/address labels do not imply regional MAP names, original declarations/types/allocation, units, SDK origin or physical source placement. Caller/callback variants are not behavioral equivalence or C proofs.",
+          "unique_reconstructed_bytes_added": 0
         }
       ],
       "review": {
         "executable_sha256": "033855451bee8b18dc00d99e0ec8586be880f00f644b687bcd01dbbc11edd45e",
         "prior_claims_freshly_verified": 143,
-        "new_complete_linked_C_exact": 27,
-        "new_regional_verified_bytes": 1772,
+        "new_complete_linked_C_exact": 28,
+        "new_regional_verified_bytes": 1824,
         "excluded_routines": 36,
         "unique_reconstructed_bytes_added": 0
       },
@@ -19109,8 +23117,8 @@
       }
     }
   ],
-  "reviewed_us_commit": "f73e24ba3d7d40a185c73f9f52c70c3079045483",
-  "review_scope": "Initial 203-routine census independently reviewed at initial_reviewed_us_commit, including fresh complete proofs for all prior 143 claims per distinct region. Subsequent published US deltas are independently reviewed only for their affected routines, as recorded in incremental_reviews; unaffected proofs and exclusions are retained, not claimed freshly rechecked. Published R41 adds only GsInitCoordinate2. Each complete112B regional entry and full caller/JAL counterpart is independently unique; decoded startup GP and absolute matrix base, complete linked C and regional original/effect-model/access-order cases establish the regional proof. No original declaration, allocation, physical source path, inferred return ABI or new unique reconstructed C credit.",
+  "reviewed_us_commit": "fc049c8b2127bd802982d129b8fb33643fa69ade",
+  "review_scope": "Initial203-routine census independently reviewed at initial_reviewed_us_commit, including fresh complete proofs for all prior143 claims per distinct region. Subsequent published US deltas are independently reviewed only for their affected routines, as recorded in incremental_reviews; unaffected proofs and exclusions are retained, not claimed freshly rechecked. Published R42 adds only EGSDeviceCounterInitSystemClock. Independently unique complete52B entries, reviewed complete variant callers/JALs, reachable startup GP, decoded independent 4/4/1B views and address-only dependencies precede fresh full linked C and regional original/effect-order checks. Callback context variants remain explicit. No caller/registration/callback C, callback interface, original declarations, allocation, units, physical source placement or new unique reconstructed C credit.",
   "unique_reconstructed_bytes_added": 0,
   "initial_reviewed_us_commit": "f6cc2a3d19ef08bac3bfa7cbd88e89bc354cf3ef",
   "incremental_reviews": [
@@ -19151,6 +23159,19 @@
       "unique_reconstructed_bytes_added": 0,
       "unaffected_claims": "Retained from prior independently verified regional batches.",
       "exclusions": "Minimum32B matrix and80B coordinate views are not original types, allocation extents or physical source attribution. Native void and preserved guest compatibility result are not an original V0 return contract."
+    },
+    {
+      "published_us_commit": "fc049c8b2127bd802982d129b8fb33643fa69ade",
+      "affected_functions": [
+        "EGSDeviceCounterInitSystemClock"
+      ],
+      "source_routine_count": 207,
+      "regional_exact_proofs_added": 6,
+      "regional_verification_bytes_added": 312,
+      "regional_original_effect_model_cases": 3072,
+      "unique_reconstructed_bytes_added": 0,
+      "unaffected_claims": "Retained from prior independently verified regional batches; no repeat of the integrated SDK112 proof.",
+      "exclusions": "No initialization-caller, VSyncCallback or ServiceCallbacks C, callback interface, original declarations/types/allocation,64-bit state, clock units, SDK origin or physical source placement. PAL E/I/S callback contexts differ and receive only decoded opaque address bindings, not complete normalized-counterpart equivalence."
     }
   ]
 }

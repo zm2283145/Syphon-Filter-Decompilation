@@ -1,6 +1,6 @@
 {
   "version": "SLPS_022.16_MAIN",
-  "source_digest": "742609488ea359b41377141f5c884a5d6179dc8ff0cc04627e6d9224954b8b44",
+  "source_digest": "7dfbdc466b5937d183214084210ef83e909ee39f8b64940c0c0c12ed318242fe",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -2253,6 +2253,21 @@
       "target_size": 112,
       "compiled_size": 112,
       "compiled_sha256": "719d11ed5e6bfa273a6415bdf1c10ac3c61cab18c9a64e2eb76d7d40fd4d10cc",
+      "exact": true
+    },
+    {
+      "name": "EGSDeviceCounterInitSystemClock",
+      "source_path": "src/recovered/device_counter.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800d8f9c",
+      "target_size": 52,
+      "compiled_size": 52,
+      "compiled_sha256": "8dd12f4330b8425854bb0ee9cbc567914285841a5cf8b04d6978e79f2ea13eaf",
       "exact": true
     }
   ]

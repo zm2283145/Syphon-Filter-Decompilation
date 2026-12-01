@@ -639,6 +639,25 @@ SF_API void EGSListRemove(uint32_t *head,uint32_t node);
 #define SF_REMOVE_FREE sf_list_state.free_head
 #define SF_REMOVE_COUNT sf_list_state.count
 
+typedef struct SfPointControlPrefix {
+    uint32_t node,frame;
+} SfPointControlPrefix;
+#ifdef SF_PS1_MATCHING
+/* Existing head address only; its complete declaration/extent is unknown. */
+extern uint32_t gPointSourceList[];
+#define SF_POINT_CONTROL(address) ((SfPointControlPrefix *)(uintptr_t)(address))
+#else
+#ifdef SF_PROTOTYPE_19981111
+#define SF_POINT_SOURCE_LIST_ADDRESS 0x8010FDD0u
+#else
+#define SF_POINT_SOURCE_LIST_ADDRESS 0x80116478u
+#endif
+#define gPointSourceList ((uint32_t *)sf_list_native_pointer(SF_POINT_SOURCE_LIST_ADDRESS))
+#define SF_POINT_CONTROL(address) ((volatile SfPointControlPrefix *)sf_list_native_pointer((uint32_t)(address)))
+#endif
+SF_API uint32_t EGSDisplayPointSourceOn(uint32_t slot);
+SF_API uint32_t EGSDisplayPointSourceOff(uint32_t slot);
+
 SF_API int32_t EGSFrameGetLocalX(SfMatrix32*,SfMatrix32*,SfVector3*);
 SF_API int32_t EGSFrameGetLocalY(SfMatrix32*,SfMatrix32*,SfVector3*);
 SF_API int32_t EGSFrameGetLocalZ(SfMatrix32*,SfMatrix32*,SfVector3*);

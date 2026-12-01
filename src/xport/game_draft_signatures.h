@@ -1702,7 +1702,7 @@ sint32 sub_80052448(sint32 value);
 
 sint32 sub_800FEDD4(uint32 low1, uint32 high1, uint32 low2, uint32 high2);
 sint32 sub_8004D0CC(void);
-uint32 sub_800CD68C(uint32 slot);
+uint32 sf_EGSDisplayPointSourceOff(uint32 slot);
 sint32 sub_8002E344(uint32 object);
 sint32 sf_NPCPathDeltaToAction(uint32 unused, uint32 context, uint32 point, uint32 output);
 sint32 sub_80020B70(uint32 first, uint32 second, uint32 third);

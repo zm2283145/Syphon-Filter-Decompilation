@@ -2127,3 +2127,86 @@ verifications pass at source digest
 Final metadata/naming gates pass105 tests plus one expected Windows symlink skip,
 and106 tests on Linux. Staged source-only and remote publication checks remain
 separate gates.
+
+### Round43: retained point-source controls and regional clock proofs
+
+| Routine | Retail | Prototype | Whole bytes |
+| --- | --- | --- | ---: |
+| EGSDisplayPointSourceOn | 0x800CD630 | 0x800C7DA0 | 92 |
+| EGSDisplayPointSourceOff | 0x800CD68C | 0x800C7DFC | 76 |
+
+Both complete pinned `fd6cfe6:src/game_batch148.c` bodies supply the algorithms,
+not another game's reconstructed C. SF3 reports were control-flow/source leads
+only; no peer C or header was imported. Both MAP orders, complete input/core
+hashes, reachable startup GP and decoded original owner/callee references
+corroborate the entries. On92 is standalone normalized-unique. Off76 has two
+normalized hits in each executable; the complete168B On+Off pair is independently
+unique and disambiguates it. The other Off-like neighbor receives no new credit.
+
+First natural separate-return On100 was nonmatching in both actuals. One
+equivalent short-circuit OR rewrite produces the complete92B match, preserving
+read order and effects; no first-source claim is made. Off's first natural76B
+source is exact. Four actual tracked native/header whole C builds are exact
+with the existing PSX/G8/dont-force-G0 profile. No CDK search, assembly,
+constraints, artificial frames, hints or toolchain/matcher changes are used.
+
+Native and guest retain fullword slot arguments and fullword0/1 results.
+On returns0 for an existing node OR absent frame; otherwise it stores Add's
+complete returned node and returns1 even when that node is0. Off returns0
+for an absent node; otherwise Remove precedes the clearing word store and
+the result is1 regardless the helper's incidental outcome. No new null-slot
+guard or narrowed boolean ABI is introduced. Existing genuine canonical Add
+and Remove implementations are reused, not replaced with new approximations.
+Native views reuse existing logical list-state handling; guest views preserve
+the existing ordinary-RAM contract, not a new portable physical-alias contract.
+
+The original-name `gPointSourceList` head is bound at retail`0x80116478`/
+prototype`0x8010FDD0`. Its incomplete PS1 array spelling is an address-only
+label for the minimum4B observed head word, not an array-extent claim.
+The authored node/frame prefix exposes only8B. Neither view recovers an
+original type, allocation, capacity or physical source placement.
+`point_source_control.c` is port organization, not an original module claim.
+Pinned reuse becomes54 implementations /3,292B. The dedicated
+`point_source_control` test kind is separate from provenance; dispatcher arity
+checks accept it alongside `upstream_named_reuse` and `device_clock`.
+The generic retained runner still selects exactly its prior51 names.
+
+The initial focused suite passes23 tests on each host: complete original
+callers with complete genuine original list callees versus independent list
+models and real native/guest/dispatcher paths, plus guards and the arity
+regression. It checks the original's ordered accesses, full arenas, captured
+fullword values, pool/head/state/light/result aliases, restored registers/GP/SP
+and dispatch guards. Prototype assertion-only callee paths remain outside
+supported cases. The final point/clock/arity regression passes34 tests per host.
+New comparisons are4,608 counted once, for2,729,226 cumulative; existing
+callee credit, guards, host reruns and regional model reruns are not recounted.
+US coverage becomes209 routines /20,572B (2.1085%), with208 prototype
+counterparts and1,276 remaining non-abort retained-source work items.
+
+Only regional leaf commit`236baf1` is integrated, excluding its baseline-merge
+parent whose tree equals pinned published US`fc049c8`. Six complete52B clock
+entries and all1,030 regional target-byte guards are independently authenticated;
+only six new clock proofs are freshly reviewed. Complete560B/568B initialization
+caller variants have two independently unique contexts and full instruction/
+reference/change accounting, including the inserted opaque JAL, resized branch,
+PAL immediate and independently decoded indexed-halfword store base. They are
+not normalized-equal, behaviorally equivalent or newly matched C. Registration
+address contexts are unique complete52B counterparts, with no new callee C.
+JP/F/G callback284 contexts normalize completely; PAL-E1012B and I/S1004B
+contexts differ and remain opaque address bindings only. All refer to the
+independently decoded4/4/1B state; no callback ABI/algorithm, shared allocation,
+64-bit state, units, regional MAP or SDK-origin claim is added.
+Independent original/effect-order models pass3,072 cases with arbitrary
+registration mutations/returns, guarded arenas and preserved GP/SP.
+Six proofs add312 regional verification bytes and zero unique reconstructed
+bytes. JP becomes173/17,164B; PAL-E/I/S171/17,072B;
+PAL-F/G172/17,092B. New point-source controls remain uncredited outside US.
+
+All eight actual reports and all eight fresh cache-disabled ROM-free C
+verifications pass at source digest
+`7dfbdc466b5937d183214084210ef83e909ee39f8b64940c0c0c12ed318242fe`.
+The measured US report contains303 build groups, not303 original source files.
+Final metadata/naming/ownership/context checks pass99 tests per host, and
+repository artifact guards pass another11 per host; no tests are skipped.
+The separate point/clock/arity regression passes34 per host. Staged source-only
+and actual remote-publication checks remain separate gates.

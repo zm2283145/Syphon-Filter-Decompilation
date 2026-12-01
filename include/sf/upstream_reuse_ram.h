@@ -8,6 +8,14 @@
 #define SF_UPSTREAM_W8(address,value) (*SF_DRAFT_PTR(uint8,(address))=(uint8)(value))
 #define SF_UPSTREAM_W32(address,value) (*SF_DRAFT_PTR(uint32,(address))=(uint32)(value))
 #ifdef SF_PS1_MATCHING
+extern unsigned int gPointSourceList[];
+#define SF_UPSTREAM_POINT_SOURCE_LIST ((unsigned int)gPointSourceList)
+#elif defined(SF_PROTOTYPE_19981111)
+#define SF_UPSTREAM_POINT_SOURCE_LIST 0x8010FDD0u
+#else
+#define SF_UPSTREAM_POINT_SOURCE_LIST 0x80116478u
+#endif
+#ifdef SF_PS1_MATCHING
 extern unsigned int gInfraredModel;
 #define SF_UPSTREAM_INFRARED_MODEL gInfraredModel
 #elif defined(SF_PROTOTYPE_19981111)

@@ -19,7 +19,7 @@ uint32 sub_8008C928(uint32 entity, uint8 flags);
 uint32 sub_8008CA44();
 uint32 sub_80090CDC();
 uint32 sf_EGSDisplayBuildPoly3FT(uint32 packet, uint32 colour, uint32 xy0, uint32 uv0, uint32 xy1, uint32 uv1, uint32 xy2, uint32 uv2);
-uint32 sub_800CD68C();
+uint32 sf_EGSDisplayPointSourceOff(uint32 slot);
 
 static uint32 sf_1e8a4_snapshot(uint32 flag_offset, uint32 source_offset, uint32 *position)
 {
@@ -530,7 +530,7 @@ sint32 sub_80055F60(uint32 entry_flag)
                             type = r_u32(0x8011CDD8u);
                             --index;
                             if (type)
-                                sub_800CD68C(0x8011CDD8u);
+                                sf_EGSDisplayPointSourceOff(0x8011CDD8u);
                             sub_8006AAF0(sound, sf_draft_guest_address(position), 1);
                         }
                         w_u16(object + 22u, 0);

@@ -1981,6 +1981,34 @@
       ],
       "target_sha256": "de9b9194335cbf342772f4ed04e0f3dafea583354894d839d64e4cba7f57f4f1",
       "prototype_target_sha256": "498c957abda8827bdccae2486efdeb24cb06726e7a1e4a8c878098e910427c2b"
+    },
+    {
+      "name": "EGSDisplayPointSourceOn",
+      "address": "0x800cd630",
+      "prototype": "0x800c7da0",
+      "size": 92,
+      "prototype_size": 92,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "cc2913092ee1c4c1652ca9a3ae8abb4d0c53a99cd8df01637d12d5c19ee39c16",
+      "prototype_target_sha256": "a25f87279441c4c0b173248930ce42f44f1a8a8ccec5f8718cae83a9becf3173"
+    },
+    {
+      "name": "EGSDisplayPointSourceOff",
+      "address": "0x800cd68c",
+      "prototype": "0x800c7dfc",
+      "size": 76,
+      "prototype_size": 76,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "25504cf530fcff5fe0cff9d811bf8692e3c46232cb00d62f1af4efe618b7f0df",
+      "prototype_target_sha256": "54329b16945a8007c6ab680418e771b2d7cdb918f194c6b74f3a343236b90223"
     }
   ],
   "external_functions": [
@@ -2911,6 +2939,13 @@
       "prototype": "0x8011021c",
       "size": 1,
       "status": "Authored observed minimum4/4/1B ordinary-RAM access view only. Original names/types/allocation, shared object and clock units unknown."
+    },
+    {
+      "name": "gPointSourceList",
+      "address": "0x80116478",
+      "prototype": "0x8010fdd0",
+      "size": 4,
+      "identity_evidence": "Both prototype MAP orders, complete unique168B On/Off context, and both actual canonical ListAdd/ListRemove call targets establish this named head address. Minimum4B head view only; complete declaration/allocation unknown."
     }
   ]
 }

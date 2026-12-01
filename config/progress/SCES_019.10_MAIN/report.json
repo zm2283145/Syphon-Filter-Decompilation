@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 1.7418607,
+    "fuzzy_match_percent": 1.7471825,
     "total_code": "977116",
-    "matched_code": "17020",
-    "matched_code_percent": 1.7418609,
+    "matched_code": "17072",
+    "matched_code_percent": 1.7471826,
     "matched_data_percent": 100.0,
     "total_functions": 1765,
-    "matched_functions": 170,
-    "matched_functions_percent": 9.631728,
+    "matched_functions": 171,
+    "matched_functions_percent": 9.688386,
     "complete_data_percent": 100.0,
-    "total_units": 257
+    "total_units": 259
   },
   "units": [
     {
@@ -11973,16 +11973,16 @@
     {
       "name": "core/__unrecovered_range_800D81D4",
       "measures": {
-        "total_code": "5988",
+        "total_code": "4608",
         "matched_data_percent": 100.0,
-        "total_functions": 14,
+        "total_functions": 8,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "5988",
+          "size": "4608",
           "metadata": {}
         }
       ],
@@ -12034,42 +12034,95 @@
           "size": "1264",
           "metadata": {},
           "address": "3344"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport"
+      }
+    },
+    {
+      "name": "core/EGSDeviceCounterInitSystemClock",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "52",
+        "matched_code": "52",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_800D93D4",
+          "name": ".text",
           "size": "52",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSDeviceCounterInitSystemClock",
+          "size": "52",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "4608"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/device_counter.c"
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_800D9408",
+      "measures": {
+        "total_code": "1328",
+        "matched_data_percent": 100.0,
+        "total_functions": 5,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1328",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_800D9408",
           "size": "168",
           "metadata": {},
-          "address": "4660"
+          "address": "0"
         },
         {
           "name": "sub_800D94B0",
           "size": "372",
           "metadata": {},
-          "address": "4828"
+          "address": "168"
         },
         {
           "name": "sub_800D9624",
           "size": "80",
           "metadata": {},
-          "address": "5200"
+          "address": "540"
         },
         {
           "name": "sub_800D9674",
           "size": "320",
           "metadata": {},
-          "address": "5280"
+          "address": "620"
         },
         {
           "name": "sub_800D97B4",
           "size": "388",
           "metadata": {},
-          "address": "5600"
+          "address": "940"
         }
       ],
       "metadata": {

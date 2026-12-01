@@ -30,7 +30,7 @@ uint32 sub_80086540(uint16 item, uint32 delay);
 void sub_800C67CC(uint32 object, sint32 identity);
 uint32 sub_800C6AC0();
 uint32 sf_EGSDisplayPointSourceOn(uint32 slot);
-uint32 sub_800CD68C();
+uint32 sf_EGSDisplayPointSourceOff(uint32 slot);
 
 /* sub_800288BC moved unchanged to s/cas.c; direct compiled assertion path. */
 
@@ -405,7 +405,7 @@ sint32 sub_80055D90(void)
     result = r_u32(0x8011CE08u);
     if (result)
     {
-        result = sub_800CD68C(0x8011CE08u);
+        result = sf_EGSDisplayPointSourceOff(0x8011CE08u);
         w_u32(0x80116704u, 0);
     }
     return (sint32)result;

@@ -1160,12 +1160,10 @@ uint32 sf_EGSDisplayPointSourceOn(uint32 slot)
 {
     uint32 node;
     FUNCTION_MARKER(0x800CD630u, "SCUS_942.40");
-    if (sf_character_event_read(slot, 4u))
+    if (SF_UPSTREAM_R32(slot) || !SF_UPSTREAM_R32(slot + 4u))
         return 0u;
-    if (!sf_character_event_read(slot + 4u, 4u))
-        return 0u;
-    node = (uint32)sf_EGSListAdd(0x80116478u, (sint32)slot);
-    sf_character_event_write(slot, node, 4u);
+    node = (uint32)sf_EGSListAdd(SF_UPSTREAM_POINT_SOURCE_LIST, (sint32)slot);
+    SF_UPSTREAM_W32(slot, node);
     return 1u;
 }
 
@@ -1262,19 +1260,19 @@ sint32 sub_8004D0CC(void)
     head = r_u32(0x8011CDD8u);
     w_u16(SF_DRAFT_GP + 3710u, 3u);
     if (head)
-        return (sint32)sub_800CD68C(0x8011CDD8u);
+        return (sint32)sf_EGSDisplayPointSourceOff(0x8011CDD8u);
     return 3;
 }
 
-uint32 sub_800CD68C(uint32 slot)
+uint32 sf_EGSDisplayPointSourceOff(uint32 slot)
 {
     uint32 node;
     FUNCTION_MARKER(0x800CD68Cu, "SCUS_942.40");
-    node = sf_character_event_read(slot, 4u);
+    node = SF_UPSTREAM_R32(slot);
     if (!node)
         return 0u;
-    sf_EGSListRemove(0x80116478u, node);
-    sf_character_event_write(slot, 0u, 4u);
+    sf_EGSListRemove(SF_UPSTREAM_POINT_SOURCE_LIST, node);
+    SF_UPSTREAM_W32(slot, 0u);
     return 1u;
 }
 

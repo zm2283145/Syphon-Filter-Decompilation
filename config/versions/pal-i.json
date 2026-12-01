@@ -3133,6 +3133,25 @@
         "review_evidence": "config/regional_shared_source.json",
         "status": "independent exact C proof required in build ledger"
       }
+    },
+    {
+      "name": "EGSDeviceCounterInitSystemClock",
+      "size": 52,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800d941c",
+      "target_sha256": "2f9875dcc4852258724f0d74f55cce4b7b75b72446ce856ec39bc8c4909b2275",
+      "regional_reuse": {
+        "source_address": "0x800d88fc",
+        "source_target_sha256": "de9b9194335cbf342772f4ed04e0f3dafea583354894d839d64e4cba7f57f4f1",
+        "published_us_commit": "fc049c8b2127bd802982d129b8fb33643fa69ade",
+        "selection": "unique_complete_52B_clock_entry_with_independently_reviewed_variant_caller_and_dependency_context",
+        "review_evidence": "config/regional_shared_source.json",
+        "status": "independent exact C proof required in build ledger"
+      }
     }
   ],
   "external_functions": [
@@ -4340,6 +4359,16 @@
           }
         ]
       }
+    },
+    {
+      "name": "sf_native_set_vsync",
+      "address": "0x800e4ea4",
+      "status": "Complete unique52B regional address counterpart to the US VSyncCallback call. Existing registration boundary only; no SDK algorithm, C or original return signature claim."
+    },
+    {
+      "name": "sf_clock_service_address",
+      "address": "0x800d9030",
+      "status": "Exact fullword registration argument independently decoded from complete regional entry. Address-only code label; no callable callback interface, original regional name, algorithm or C claim. Regional context differences remain explicit in review evidence."
     }
   ],
   "global_pointer": "0x80116944",
@@ -5930,6 +5959,24 @@
       "address": "0x80130dd8",
       "size": 32,
       "status": "Minimum32B ordinary-RAM matrix view independently decoded from complete regional absolute-base references and ordered accesses. US-certified name transfers by complete counterpart identity; no regional MAP, original declaration/type/allocation/source-path claim."
+    },
+    {
+      "name": "sf_clock_opaque_word0",
+      "address": "0x80117474",
+      "size": 4,
+      "status": "Independent observed minimum ordinary-RAM view decoded from complete regional GP-relative store and corroborating callback-context references. No regional MAP, original type/name/allocation, shared object,64-bit state or units claim."
+    },
+    {
+      "name": "sf_clock_opaque_word1",
+      "address": "0x80117478",
+      "size": 4,
+      "status": "Independent observed minimum ordinary-RAM view decoded from complete regional GP-relative store and corroborating callback-context references. No regional MAP, original type/name/allocation, shared object,64-bit state or units claim."
+    },
+    {
+      "name": "sf_clock_opaque_byte8",
+      "address": "0x8011747c",
+      "size": 1,
+      "status": "Independent observed minimum ordinary-RAM view decoded from complete regional GP-relative store and corroborating callback-context references. No regional MAP, original type/name/allocation, shared object,64-bit state or units claim."
     }
   ],
   "reuse_baseline": {

@@ -1554,6 +1554,74 @@
       "prototype_target_sha256": "498c957abda8827bdccae2486efdeb24cb06726e7a1e4a8c878098e910427c2b",
       "source_ownership": "unknown",
       "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "EGSDisplayPointSourceOn",
+      "upstream_name": "sub_800CD630",
+      "upstream_file": "src/game_batch148.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "79a6cf01ef2778c7cbe140335b66beca99c41ec0efa78ffd6234f34daa6e8fbb",
+      "upstream_marker_image": "SCUS_942.40",
+      "native_definition_sha256": "db813f1ff14904496a8425042a5580797a6845618381ce24728e5db39bd5260a",
+      "guest_definition_sha256": "6a5c5c91754a1762eda4006ac92c0c5279735f1e275d6321c3e3fb71e2497b0c",
+      "retail": "0x800cd630",
+      "prototype": "0x800c7da0",
+      "size": 92,
+      "argument_count": 1,
+      "returns_value": true,
+      "declared_native_signature": "uint32_t EGSDisplayPointSourceOn(uint32_t slot)",
+      "declared_guest_signature": "uint32 sf_EGSDisplayPointSourceOn(uint32 slot)",
+      "body_transformations": [
+        "Preserve the complete pinned fullword slot argument/result and original control/data effects. Native and guest interfaces remain fullword, not bool or host-pointer interfaces.",
+        "Combine retained separate node-present and frame-absent rejects with short-circuit OR, preserving read order/effects. First natural separate-return On100 nonmatches remain recorded; the single equivalent OR form92 is exact. No first-source claim. Add's full returned node is stored and result is1 even if Add returned0.",
+        "Use an authored minimum8B node/frame prefix and the independently bound original-name gPointSourceList minimum4B head word. Replace retained retail literals with actual per-image addresses; no original struct extent, allocation, capacity or physical source placement is inferred.",
+        "Reuse genuine canonical EGSListAdd/EGSListRemove implementations. Native host views reuse existing logical list-state storage handling; guest uses ordinary-RAM access helpers. No new callee approximation, host/guest/physical alias portability contract or callee C credit.",
+        "Both MAP orders and full actual entries corroborate the names. The whole168B On+Off pair is independently unique in both authenticated cores; Off76 alone has two normalized hits in each and is not claimed standalone unique.",
+        "No assembly, constraints, fixed registers, hints, dummy operations, artificial frame, toolchain or matcher-policy changes."
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "cc2913092ee1c4c1652ca9a3ae8abb4d0c53a99cd8df01637d12d5c19ee39c16",
+      "prototype_target_sha256": "a25f87279441c4c0b173248930ce42f44f1a8a8ccec5f8718cae83a9becf3173",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "EGSDisplayPointSourceOff",
+      "upstream_name": "sub_800CD68C",
+      "upstream_file": "src/game_batch148.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "7a7ffbd60f7fd3fad4baf44392a950702aa8c4ca21ba4e5e702311f414192654",
+      "upstream_marker_image": "SCUS_942.40",
+      "native_definition_sha256": "aa6e9fa604f0da4c42fa61c0ff96f46de1deb748b9054e179b01f8cde029d1a7",
+      "guest_definition_sha256": "8a80a59541749f3e4c678038be6f4295b443f29ae16c0e268d685bbe6ed92e28",
+      "retail": "0x800cd68c",
+      "prototype": "0x800c7dfc",
+      "size": 76,
+      "argument_count": 1,
+      "returns_value": true,
+      "declared_native_signature": "uint32_t EGSDisplayPointSourceOff(uint32_t slot)",
+      "declared_guest_signature": "uint32 sf_EGSDisplayPointSourceOff(uint32 slot)",
+      "body_transformations": [
+        "Preserve the complete pinned fullword slot argument/result and original control/data effects. Native and guest interfaces remain fullword, not bool or host-pointer interfaces.",
+        "Preserve node0 early result0; call Remove with the captured node before clearing the slot word, then return1. No helper-return contract or new null-slot guard is introduced. First natural Off76 source is exact.",
+        "Use an authored minimum8B node/frame prefix and the independently bound original-name gPointSourceList minimum4B head word. Replace retained retail literals with actual per-image addresses; no original struct extent, allocation, capacity or physical source placement is inferred.",
+        "Reuse genuine canonical EGSListAdd/EGSListRemove implementations. Native host views reuse existing logical list-state storage handling; guest uses ordinary-RAM access helpers. No new callee approximation, host/guest/physical alias portability contract or callee C credit.",
+        "Both MAP orders and full actual entries corroborate the names. The whole168B On+Off pair is independently unique in both authenticated cores; Off76 alone has two normalized hits in each and is not claimed standalone unique.",
+        "No assembly, constraints, fixed registers, hints, dummy operations, artificial frame, toolchain or matcher-policy changes."
+      ],
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "25504cf530fcff5fe0cff9d811bf8692e3c46232cb00d62f1af4efe618b7f0df",
+      "prototype_target_sha256": "54329b16945a8007c6ab680418e771b2d7cdb918f194c6b74f3a343236b90223",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
     }
   ],
   "notes": [
@@ -1823,6 +1891,16 @@
       "name": "EGSDeviceCounterInitSystemClock",
       "path": "src/xport/game_main.c",
       "function": "sf_EGSDeviceCounterInitSystemClock"
+    },
+    {
+      "name": "EGSDisplayPointSourceOn",
+      "path": "src/xport/game_batch148.c",
+      "function": "sf_EGSDisplayPointSourceOn"
+    },
+    {
+      "name": "EGSDisplayPointSourceOff",
+      "path": "src/xport/game_batch148.c",
+      "function": "sf_EGSDisplayPointSourceOff"
     }
   ],
   "definition_consolidations": [

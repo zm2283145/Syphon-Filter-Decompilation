@@ -583,6 +583,12 @@ case 0x8004C758u:
     case 0x800D88FCu:
         if(result==NULL)return -2;
         *result=sf_EGSDeviceCounterInitSystemClock();return 1;
+    case 0x800CD630u:
+        if(argc<1u || args==NULL || result==NULL)return -1;
+        *result=sf_EGSDisplayPointSourceOn(args[0]);return 1;
+    case 0x800CD68Cu:
+        if(argc<1u || args==NULL || result==NULL)return -1;
+        *result=sf_EGSDisplayPointSourceOff(args[0]);return 1;
     case 0x800D7A4Cu:
     {
         uint32 a,b;

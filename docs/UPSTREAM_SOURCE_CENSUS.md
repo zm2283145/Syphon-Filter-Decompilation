@@ -16,9 +16,9 @@ At the pinned commit the upstream supplies164 C files,2,217 parsed C definitions
 Image names remain significant. `SCUS_942.40`, `SCUS_942.40.DEP` and overlays are separate marker contexts. A bare `sub_XXXXXXXX` identifier supplies only an address hint, not an image or original-function proof. Source preprocessor alternatives, unused files and native SDK/BIOS/runtime replacements remain source definitions; the project XML list does not establish final linkage, reachability or game behavior. In the pinned project, game_batch38.c and game_link_stubs.c are unlisted; most same-image duplicates are batch35 versus batch38.
 
 The report excludes source entries inside configured matching spans, including
-interior addresses. The current 207-slot snapshot leaves 1,278 non-abort source
-work items: 1,163 marked main addresses and 115 identifier hints. Of these,
-413 have naming-manifest associations and 865 remain unnamed. Another 109
+interior addresses. The current 209-slot snapshot leaves 1,276 non-abort source
+work items: 1,161 marked main addresses and 115 identifier hints. Of these,
+412 have naming-manifest associations and 864 remain unnamed. Another 109
 explicit abort-only addresses are separate. The 19 DEP-context addresses also
 remain separate; 17 lie outside configured spans. These work items are not a
 proven game function census. The earlier 153-slot snapshot had 1,330 remaining
@@ -28,9 +28,12 @@ upstream body, so it does not reduce this retained-source worklist or add reuse.
 The SDK coordinate initializer removes one identifier-hint work item. Its new
 aggregate native reconstruction is exact, but the retained scalar form remains
 nonmatching; this does not increase the retained-source exact-reuse total.
-The complete retained clock initializer now resolves one marked main work item,
-adding one52B exact reuse entry for52 implementations /3,124B. Its SDK registration
+The complete retained clock initializer resolved one marked main work item,
+adding one52B exact reuse entry. Its SDK registration
 dependency and address-only callback do not receive additional C credit.
+The retained point-source On92/Off76 controls resolve two more marked main
+work items, bringing exact reuse to54 implementations /3,292B. Their genuine
+list dependencies receive no additional C credit.
 
 Existing upstream bodies are the matching priority. Batch25's bounded 256-byte
 CPU-leaf audit selected 194 candidates before its five promotions: 40 compiled
@@ -121,6 +124,17 @@ allocation/types, a64-bit clock or time units. The SDK call is an explicitly
 unverified dependency contract; its mutations survive and its incidental
 return is ignored. This calling routine lies outside the bounded leaf audit,
 so that audit's historical categories do not change.
+Batch43 verifies the complete retained point-source On92/Off76 bodies from
+pinned game_batch148.c. On's separate-return first100B form remains a recorded
+nonmatch; one equivalent short-circuit OR92B form is exact. Off's first natural
+76B source is exact. The complete168B pair is uniquely corroborated in both
+actual cores; Off alone has two normalized hits in each and is not called
+standalone unique. Fullword interfaces, Add's full returned node and
+return1-even-on-zero behavior, and Remove-before-clear order are preserved
+with genuine existing list callees. Minimum8B prefix/minimum4B named head
+views are authored access contracts, not original declarations or allocation.
+Both are calling routines outside the bounded leaf audit, whose categories
+remain unchanged. No peer C/header or extra callee C credit is introduced.
 The remaining 25 raw-equal candidates still
 require entry, ABI and behavior review; 117 compiled nonmatches and 19 context
 blockers remain. None gains matching credit from the audit alone.
