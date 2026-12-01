@@ -1939,6 +1939,20 @@
       ],
       "target_sha256": "1a670c789d6b2888ffd7306484372213d723269b06bf5405c59a392e002d0ad2",
       "prototype_target_sha256": "12bf35d431c1686ad7aad4cfcf24c4bf6681befd0e761b9bdf67dc3a909f345f"
+    },
+    {
+      "name": "EGSDisplayRegisterSnifferAnim",
+      "address": "0x800d0d9c",
+      "prototype": "0x800cb06c",
+      "size": 12,
+      "prototype_size": 12,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "0ae83c54ebec7cd012e1bc5cffdc16911be1fbced13bf34f7d1b1490031f1831",
+      "prototype_target_sha256": "5d0b9e773e718154773584ad5f6618603a161ded94ef042d77493fcb336246e7"
     }
   ],
   "external_functions": [
@@ -2821,6 +2835,13 @@
       "prototype": "0x8010fe74",
       "size": 4,
       "status": "Original name confirmed in both MAP listings and by the complete registration store. Authored minimum4B word access through existing RAM owner; original declaration/type/allocation/source folder unknown."
+    },
+    {
+      "name": "gSnifferAnim",
+      "address": "0x80116524",
+      "prototype": "0x8010fe78",
+      "size": 4,
+      "status": "Original name confirmed in both prototype MAP orders and complete actual startup-GP-relative stores. Authored minimum4B ordinary-RAM word view; original declaration/type/allocation/source path unknown."
     }
   ]
 }

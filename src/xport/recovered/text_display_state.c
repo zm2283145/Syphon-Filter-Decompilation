@@ -33,3 +33,15 @@ uint32 sf_EGSDisplayRegisterFaceCollisionAnim(uint32 animation_word)
     *SF_DRAFT_PTR(volatile uint32,sf_face_collision_b_addr)=animation_word;
     return 1;
 }
+
+void sf_EGSDisplayRegisterSnifferAnim(uint32 animation_word)
+{
+#ifdef SF_PROTOTYPE_19981111
+    const uint32 sf_sniffer_anim_addr=0x8010fe78u;
+#else
+    const uint32 sf_sniffer_anim_addr=0x80116524u;
+#endif
+
+    FUNCTION_MARKER(0x800D0D9Cu,"SCUS_942.40");
+    *SF_DRAFT_PTR(volatile uint32,sf_sniffer_anim_addr)=animation_word;
+}

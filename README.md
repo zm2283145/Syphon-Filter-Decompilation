@@ -3,7 +3,7 @@
 [![ByteMatch](https://bytematch.dev/zm2283145/SyphonFilter-xport.svg?version=SCUS_942.40_MAIN&label=Main%20core%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/SyphonFilter-xport/SCUS_942.40_MAIN)
 
 The PS1 matching build produces a genuine objdiff report for ByteMatch.
-Current main-core coverage: **20,228 / 975,656 bytes (2.0733%)**, from 204
+Current main-core coverage: **20,240 / 975,656 bytes (2.0745%)**, from 205
 exactly matching C routines. Overlays and data are outside this scope.
 See [matching build](docs/MATCHING.md) and [tracker setup](docs/BYTEMATCH.md).
 Eight retail build entries share this code under the same ByteMatch project.
@@ -11,8 +11,8 @@ Each has independent fingerprints, regional linker bindings and a CI report.
 
 | Supplied build | Tracker version | Exact C routines | Main-core exact bytes |
 | --- | --- | ---: | ---: |
-| US supplied base | `SCUS_942.40_MAIN` | 204 | 20,228 / 975,656 (2.0733%) |
-| US v1.1 (identical executable) | `SCUS_942.40_REV1_MAIN` | 204 | 20,228 / 975,656 (2.0733%) |
+| US supplied base | `SCUS_942.40_MAIN` | 205 | 20,240 / 975,656 (2.0745%) |
+| US v1.1 (identical executable) | `SCUS_942.40_REV1_MAIN` | 205 | 20,240 / 975,656 (2.0745%) |
 | Japan | `SLPS_022.16_MAIN` | 170 | 16,988 / 975,968 (1.7406%) |
 | PAL English | `SCES_019.10_MAIN` | 168 | 16,896 / 977,116 (1.7292%) |
 | PAL French | `SCES_019.11_MAIN` | 169 | 16,916 / 975,400 (1.7343%) |
@@ -54,18 +54,18 @@ not every regional release or disc bearing the same version label.
   existing functions now occupy files identified by bounded original assertions.
 - All 35 confirmed original relative source paths represented; unassigned paths
   are explicitly labeled, uncompiled placeholders.
-- 204 camera, joystick, animation, frame, interface, texture, text,
+- 205 camera, joystick, animation, frame, interface, texture, text,
   pickup, target, physics, file, archive, list, memory, music, math, display, save and SDK
   routines reconstructed or reused and compared with original MIPS code,
-  including adapters and dispatch. 203 have prototype counterparts; one transform wrapper
+  including adapters and dispatch. 204 have prototype counterparts; one transform wrapper
   is verified only in the supplied retail builds.
-- All 204 compile and link to the exact supplied retail bytes at their
+- All 205 compile and link to the exact supplied retail bytes at their
   original addresses using the pinned PS1 toolchain.
-- The report lists 1,975 provisional main-core code spans: 204 matched
-  and 1,771 unmatched. Sixteen spans begin at explicitly unidentified boundaries
+- The report lists 1,975 provisional main-core code spans: 205 matched
+  and 1,770 unmatched. Fifteen spans begin at explicitly unidentified boundaries
   after reconstructed functions. This is not the final game function count.
 - Report units are build groups, not a count of original source files or tasks.
-  The measured 297 groups include unknown ranges containing many function spans.
+  The measured 298 groups include unknown ranges containing many function spans.
 
 The upstream-first audit has verified 51 existing implementations, adding 3,072
 exact bytes. The [source census](docs/UPSTREAM_SOURCE_CENSUS.md) separately
@@ -84,9 +84,9 @@ Both remain nonmatching and contribute no exact bytes. The video wrappers use
 real recovered state; the CD callback word retains its canonical RAM owner.
 Known original data names include generatorInfo, npcNumGenerators,
 gNextTickAllowMsgLongText, gPointSourceCount, gPointSourceArray, gStaticChunkEnd
-and gEndOfMemory. `gInfraredModel` is independently confirmed by both MAP
-listings and the complete registration word store; its minimum view does not
-recover an original declaration or allocation. The existing `gVabBlock` address name is independently
+and gEndOfMemory. `gInfraredModel` and `gSnifferAnim` are independently confirmed
+by both MAP listings and their complete registration word stores; their minimum
+views do not recover original declarations or allocations. The existing `gVabBlock` address name is independently
 confirmed by both complete sound-bank lookups and both prototype MAP listings.
 Authored
 binding labels identify bounded views, without claiming complete declarations.

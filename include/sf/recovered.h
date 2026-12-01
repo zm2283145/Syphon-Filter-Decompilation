@@ -987,6 +987,19 @@ extern uint32_t sf_face_collision_animation_a[],sf_face_collision_animation_b[];
 #define sf_face_collision_animation_b ((volatile uint32_t *)sf_draft_guest_ptr(SF_FACE_COLLISION_B_ADDR))
 #endif
 
+/* Original MAP name; authored minimum4B word view, not an original declaration. */
+SF_API void EGSDisplayRegisterSnifferAnim(uint32_t animation_word);
+#ifdef SF_PS1_MATCHING
+extern uint32_t gSnifferAnim;
+#else
+#ifdef SF_PROTOTYPE_19981111
+#define SF_SNIFFER_ANIM_ADDR 0x8010fe78u
+#else
+#define SF_SNIFFER_ANIM_ADDR 0x80116524u
+#endif
+#define gSnifferAnim (*(volatile uint32_t *)sf_draft_guest_ptr(SF_SNIFFER_ANIM_ADDR))
+#endif
+
 /* Authored halfword views; original global names/full declarations unknown. */
 SF_API uint32_t EGSDeviceGraphicsGetResolution(uint16_t *width_output,uint16_t *height_output);
 #ifdef SF_PS1_MATCHING

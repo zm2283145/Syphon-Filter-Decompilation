@@ -1572,6 +1572,7 @@ uint32 sf_EGSDeviceSetVideoType(uint32 value);
 sint32 sf_EGSDeviceGetVideoType(void);
 uint32 sf_SetNextTickAllowMsgLongText(uint32 tick_word);
 uint32 sf_EGSDisplayRegisterFaceCollisionAnim(uint32 animation_word);
+void sf_EGSDisplayRegisterSnifferAnim(uint32 animation_word);
 sint32 sf_EGSHogOpenWithBuffer(sint32 name,sint32 passthrough_word,uint32 output,sint32 buffer_word,sint32 capacity);
 
 uint32 sf_CheckCallback(void);

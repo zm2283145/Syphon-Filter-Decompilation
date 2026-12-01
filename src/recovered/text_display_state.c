@@ -14,3 +14,8 @@ uint32_t EGSDisplayRegisterFaceCollisionAnim(uint32_t animation_word)
     sf_face_collision_animation_b[0]=animation_word;
     return 1;
 }
+
+void EGSDisplayRegisterSnifferAnim(uint32_t animation_word)
+{
+    gSnifferAnim=animation_word;
+}

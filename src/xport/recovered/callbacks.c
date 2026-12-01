@@ -574,6 +574,9 @@ case 0x8004C758u:
     case 0x800cc72cu:
         if(argc<1u || args==NULL)return -1;
         *result=sf_EGSDisplayRegisterFaceCollisionAnim(args[0]);return 1;
+    case 0x800D0D9Cu:
+        if(argc<1u || args==NULL || result==NULL)return -1;
+        sf_EGSDisplayRegisterSnifferAnim(args[0]);*result=0;return 1;
     case 0x800D7A4Cu:
     {
         uint32 a,b;

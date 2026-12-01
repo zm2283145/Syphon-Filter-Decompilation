@@ -1976,3 +1976,41 @@ The combined follow-up regenerates all eight actual reports and passes all
 eight fresh cache-disabled ROM-free verifications at one frozen source digest.
 Final metadata checks again pass106 on Linux and105 on Windows, with the same
 single Windows directory-symlink skip exercised on Linux.
+
+### Round40: independently reconstructed sniffer registration
+
+`EGSDisplayRegisterSnifferAnim` is a new complete12B C reconstruction at
+retail`0x800D0D9C` and prototype`0x800CB06C`, not a retained-source reuse claim.
+Both original MAP orders name the prototype entry and`gSnifferAnim`. The full
+unique260B neighborhood independently identifies the second three-word entry
+in each authenticated executable; an isolated store signature is insufficient.
+The entire first natural PSX C body and then the actual tracked native/header
+definition match both complete targets.
+
+One full32-bit opaque animation word is stored through decoded startup GP into
+existing ordinary RAM: retail`0x80116524`, prototype`0x8010FE78`. The minimum4B
+view, one-word void API and parameter spelling are authored. No input word is
+dereferenced or narrowed; no allocation, original declaration/type/path,
+genuine caller or scratch-V0 return contract is claimed. Native/guest and
+guarded dispatch use the same RAM owner; dispatcher zero is compatibility
+policy, not original return-value evidence.
+
+All34 focused display-state tests pass on each host. New coverage contributes
+4,608 complete original/model/native/guest/dispatcher comparisons once across
+three supplied input instances, including the identical US alias, for
+2,715,402 cumulative. Full sign/high/all-ones/zero/random words, the complete
+surrounding RAM arena and unrelated heap, exact one-word footprint, preserved
+registers and invalid argument guards are checked. Existing display helpers
+are regressions, not new comparison credit.
+
+US coverage is205 routines /20,240B (2.0745%); upstream reuse remains51/3,072B.
+The1,975-span provisional inventory now has15 unidentified boundaries: the
+previous`0x800D0D9C` boundary is independently identified, not presumed from
+adjacency. The existing model setter is counted once; neighboring HMD code is
+not certified. The six non-US versions retain their prior counters and await
+the next pinned published-delta review. All eight actual reports and all eight
+fresh cache-disabled, ROM-free rebuild verifications pass at source digest
+`55f3132b2797532caf3bc50411f64a0abb0398cec8951806ed64ea9fc77a0d7e`.
+Final metadata/naming gates pass105 tests plus one expected Windows symlink skip,
+and106 tests on Linux. Staged source-only and remote publication checks remain
+separate gates.

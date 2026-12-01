@@ -345,6 +345,7 @@ SF_TEST_EXPORT uint32 sf_EGSDeviceSetVideoType(uint32 value);
 SF_TEST_EXPORT sint32 sf_EGSDeviceGetVideoType(void);
 SF_TEST_EXPORT uint32 sf_SetNextTickAllowMsgLongText(uint32 tick_word);
 SF_TEST_EXPORT uint32 sf_EGSDisplayRegisterFaceCollisionAnim(uint32 animation_word);
+SF_TEST_EXPORT void sf_EGSDisplayRegisterSnifferAnim(uint32 animation_word);
 SF_TEST_EXPORT uint32 sf_EGSDeviceGraphicsGetResolution(uint16 *width_output,uint16 *height_output);
 
 SF_TEST_EXPORT sint32 sf_EGSHogOpen_Common(sint32 file,sint32 unused_word,uint32 output,sint32 buffer_word,sint32 capacity);
