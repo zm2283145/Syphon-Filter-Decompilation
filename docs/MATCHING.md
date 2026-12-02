@@ -36,6 +36,63 @@ of the precise toolchain used for every original module.
 
 ## Build and inspect
 
+### Input-aware research batches
+
+`tools/matching_reservations.py` provides a reusable research-only reservation
+index. Authenticate complete inputs with `authenticate_input`; overlay identities
+also require the exact bank and load context. Load a batch's pinned scalar
+observations once with `ReservationIndex.refresh_legacy`, then query all candidate
+ranges against that same snapshot. Unchanged evidence/observation/companion pins
+reuse normalization; changed or unresolvable evidence revokes cached identity.
+The low-level resolution functions accept already verified document bytes/pins;
+callers remain responsible for a complete current ownership/hold inventory.
+
+The index retains foreign observations without treating matching RAM addresses
+as ownership in another executable or bank. Unknown identities remain blocking.
+Typed code-pool declarations are not reconstructed C or failed emissions;
+same-bank data/unclassified exclusions and actual native/C/MAX holds still block.
+An observation wrapper must resolve its own exact pinned citation: its author's
+input identity never leaks into a cited record. Primary/prototype sizes are kept
+in their own image roles; extra emitted MAX extents cannot be laundered into a
+scope citation.
+
+Rank fresh, unowned candidates in batches, favoring already canonical
+dependencies and simple complete native entries. Record a precise blocker and
+move on when a candidate stalls. A batch or first-port budget is not a permanent
+ban on ordinary evidence-led work on genuinely fresh candidates. Explicitly
+closed/held candidates remain closed; this does not authorize type, flag,
+profile, assembler, or other prohibited forcing. Reuse the existing compiler
+cache during exploration, but retain fresh original-input, whole-ELF preservation,
+ROM-free verification, report and exact-push CI gates before publication.
+
+The first input-aware MAIN batch ranked 326 read gaps in 0.242 seconds after
+2.927 seconds of pinned provenance work. Eight native attempts took 1.775 seconds
+and yielded three native identities, not three C matches. The unchanged first
+ordinary C for `EGSCameraGetFrame` (US `0x800CACC8`, prototype `0x800C54F4`, 24
+bytes) and `EGSDisplaySetAmbientLight` (US `0x800CD7E8`, prototype `0x800C7F58`,
+32 bytes) matched both originals. These contribute 56 unique US bytes, not
+double credit for the prototype or byte-identical retail alias. No other region,
+overlay, original data allocation, full camera-array layout, or runtime contract
+is inferred.
+
+Two local measurements of the same 32 real MAX-overlap queries against 108,948
+frozen observations produced identical overlap sets: repeated scalar scans took
+1.24--1.34 seconds, index construction plus first queries 0.97--1.53 seconds,
+and reused-index queries 0.00020--0.00043 seconds. Cold construction was not
+consistently faster; this is a reusable range-lookup measurement, not an
+end-to-end reconstruction or published-bytes-per-hour speedup. Original-only
+contracts covered 3,560 cases across both inputs in 0.541 seconds; final focused
+native/guest/dispatcher/reference/inventory/lookup checks passed 84 cases.
+
+The getter copies `gCameraArray` word zero to an aligned word output and returns
+zero, including supported same-field/reference-field aliases. The setter writes
+`(blue << 16) + (green << 8) + red` modulo 32 bits to the named `gAmbientLight`
+word: full input words are not masked to channels and addition is not bitwise
+OR. Its return is unspecified; a dispatcher zero is only the existing authored
+void-dispatch convention. The camera's existing 160-byte prefix and field at
+offset 156 retain their size/offset; only the newly observed first word is named.
+The source grouping is authored, not an original source-file attribution.
+
 Put the supplied retail PS-X executable at
 `analysis/retail-1.0/extracted/SCUS_942.40`, or supply a different local path:
 

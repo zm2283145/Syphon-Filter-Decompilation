@@ -2190,6 +2190,26 @@
       "compiler": "gcc-2.7.2-cdk",
       "target_sha256": "bbc99d6ba192fe9cad8e145e1ed243d4b860a746a054decd9a0576ee76090bcb",
       "prototype_target_sha256": "4081e9eca492a3fc9ccaf56033116346c349be613096ffda8be118b19e71210a"
+    },
+    {
+      "name": "EGSCameraGetFrame",
+      "address": "0x800CACC8",
+      "prototype": "0x800C54F4",
+      "size": 24,
+      "prototype_size": 24,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "f67bff21dd79cb21b10b4acc4d4827bb5398d5d6d3715aa738b71320be7bd09c",
+      "prototype_target_sha256": "7751668ca09560089b41bc23ae65b7b6e3d18c64ba92bf9ff763a5e4c37ab2ff"
+    },
+    {
+      "name": "EGSDisplaySetAmbientLight",
+      "address": "0x800CD7E8",
+      "prototype": "0x800C7F58",
+      "size": 32,
+      "prototype_size": 32,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "f4568c40fa38ff7e2266553ff9080bde978c138175fa967b80ae1af2992d8f45",
+      "prototype_target_sha256": "c301686950e32d755ec575fcce693497843ba997ec4d077362627b18e7a956ac"
     }
   ],
   "external_functions": [
@@ -2590,6 +2610,14 @@
   "global_pointer": "0x80115C68",
   "prototype_global_pointer": "0x8010F600",
   "global_symbols": [
+    {
+      "name": "gAmbientLight",
+      "address": "0x800D37F4",
+      "prototype": "0x800CDAF8",
+      "size": 4,
+      "identity_evidence": "Actual prototype MAP name and complete setter32; unique normalized candidate in eligible US MAIN spans, genuine LUI/SW roles, both originals store one aligned word; excluded holds were not searched",
+      "inferred_type": "Authored single unsigned word access view only; no original declaration, allocation, owner or data matching claim"
+    },
     {
       "name": "sf_engine_xa_queue_word",
       "original_name": null,

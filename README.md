@@ -3,7 +3,7 @@
 [![ByteMatch](https://bytematch.dev/zm2283145/SyphonFilter-xport.svg?version=SCUS_942.40_MAIN&category=core&label=Main%20core%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/SyphonFilter-xport/SCUS_942.40_MAIN?category=core)
 
 The PS1 matching build produces a genuine objdiff report for ByteMatch.
-Current main-core coverage: **21,824 / 975,656 bytes (2.2369%)**, from 227
+Current main-core coverage: **21,880 / 975,656 bytes (2.2426%)**, from 229
 exactly matching C routines. The `core` category retains this main-executable scope.
 The two supplied US builds also report separate Code/Data categories for all
 18 overlays; mission categories explicitly contain partial supported scopes.
@@ -16,8 +16,8 @@ Each has independent fingerprints, regional linker bindings and a CI report.
 
 | Supplied build | Tracker version | Exact C routines | Main-core exact bytes |
 | --- | --- | ---: | ---: |
-| US supplied base | `SCUS_942.40_MAIN` | 227 | 21,824 / 975,656 (2.2369%) |
-| US v1.1 (identical executable) | `SCUS_942.40_REV1_MAIN` | 227 | 21,824 / 975,656 (2.2369%) |
+| US supplied base | `SCUS_942.40_MAIN` | 229 | 21,880 / 975,656 (2.2426%) |
+| US v1.1 (identical executable) | `SCUS_942.40_REV1_MAIN` | 229 | 21,880 / 975,656 (2.2426%) |
 | Japan | `SLPS_022.16_MAIN` | 189 | 18,292 / 975,968 (1.8742%) |
 | PAL English | `SCES_019.10_MAIN` | 187 | 18,200 / 977,116 (1.8626%) |
 | PAL French | `SCES_019.11_MAIN` | 188 | 18,220 / 975,400 (1.8680%) |
@@ -40,6 +40,11 @@ in US and prototype originals. It takes the HMD address in A0, not SF2's A1,
 and calls the existing SF1 point-sector212 routine.
 Only the new92-byte caller receives additional US credit; its three-word guest
 vector no longer assumes adjacent scalar locals. See `config/display_hmd_sector.json`.
+
+The camera-frame getter (24 bytes) and ambient-light setter (32 bytes) also
+match both US and prototype originals. Their 56 unique bytes use minimum
+observed global views, not reconstructed data allocations. The setter preserves
+full-word, modulo-32-bit addition rather than masking or OR-ing color channels.
 
 The [matching workflow](docs/MATCHING_WORKFLOW.md) documents cached development
 builds, focused checks, compiler trials and batch integration.
@@ -71,15 +76,15 @@ not every regional release or disc bearing the same version label.
   existing functions now occupy files identified by bounded original assertions.
 - All 35 confirmed original relative source paths represented; unassigned paths
   are explicitly labeled, uncompiled placeholders.
-- 227 camera, joystick, animation, frame, interface, texture, text,
+- 229 camera, joystick, animation, frame, interface, texture, text,
   pickup, target, physics, file, archive, list, memory, music, math, display, save and SDK
   routines reconstructed or reused and compared with original MIPS code,
-  including adapters and dispatch. 226 have prototype counterparts; one transform wrapper
+  including adapters and dispatch. 228 have prototype counterparts; one transform wrapper
   is verified only in the supplied retail builds.
-- All 227 compile and link to the exact supplied retail bytes at their
+- All 229 compile and link to the exact supplied retail bytes at their
   original addresses using the pinned PS1 toolchain.
-- The report lists 1,982 provisional main-core code spans: 227 matched
-  and 1,755 unmatched. Eighteen spans begin at explicitly unidentified boundaries
+- The report lists 1,985 provisional main-core code spans: 229 matched
+  and 1,756 unmatched. Twenty spans begin at explicitly unidentified boundaries
   after reconstructed functions. This is not the final game function count.
 - Report units are build groups, not a count of original source files or tasks.
   Build groups include unknown ranges containing many function spans.

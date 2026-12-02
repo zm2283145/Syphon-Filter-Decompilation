@@ -1,14 +1,14 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.0357265,
+    "fuzzy_match_percent": 2.04093,
     "total_code": "1076176",
-    "matched_code": "21908",
-    "matched_code_percent": 2.0357263,
+    "matched_code": "21964",
+    "matched_code_percent": 2.04093,
     "total_data": "58564",
-    "total_functions": 2009,
-    "matched_functions": 232,
-    "matched_functions_percent": 11.548034,
-    "total_units": 395
+    "total_functions": 2012,
+    "matched_functions": 234,
+    "matched_functions_percent": 11.6302185,
+    "total_units": 399
   },
   "units": [
     {
@@ -12877,16 +12877,16 @@
     {
       "name": "core/__unrecovered_range_800C816C",
       "measures": {
-        "total_code": "13272",
+        "total_code": "11100",
         "matched_data_percent": 100.0,
-        "total_functions": 34,
+        "total_functions": 25,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "13272",
+          "size": "11100",
           "metadata": {}
         }
       ],
@@ -13037,63 +13037,134 @@
         },
         {
           "name": "sub_800CA7FC",
-          "size": "1268",
+          "size": "1228",
           "metadata": {},
           "address": "9872"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/EGSCameraGetFrame",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "24",
+        "matched_code": "24",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "24",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSCameraGetFrame",
+          "size": "24",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/display_camera_controls.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_800CACE0",
+      "measures": {
+        "total_code": "2148",
+        "matched_data_percent": 100.0,
+        "total_functions": 10,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "2148",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "unidentified_code_800CACE0",
+          "size": "16",
+          "metadata": {},
+          "address": "0"
         },
         {
           "name": "EGSDisplayProjectionAngleToDistance",
           "size": "168",
           "metadata": {},
-          "address": "11140"
+          "address": "16"
         },
         {
           "name": "EGSCameraSetProjectionAngle",
           "size": "76",
           "metadata": {},
-          "address": "11308"
+          "address": "184"
         },
         {
           "name": "sub_800CADE4",
           "size": "236",
           "metadata": {},
-          "address": "11384"
+          "address": "260"
         },
         {
           "name": "sub_800CAED0",
           "size": "304",
           "metadata": {},
-          "address": "11620"
+          "address": "496"
         },
         {
           "name": "sub_800CB000",
           "size": "280",
           "metadata": {},
-          "address": "11924"
+          "address": "800"
         },
         {
           "name": "sub_800CB118",
           "size": "228",
           "metadata": {},
-          "address": "12204"
+          "address": "1080"
         },
         {
           "name": "EGSDisplayPacketAreaFree",
           "size": "84",
           "metadata": {},
-          "address": "12432"
+          "address": "1308"
         },
         {
           "name": "EGSCameraCreate",
           "size": "468",
           "metadata": {},
-          "address": "12516"
+          "address": "1392"
         },
         {
           "name": "EGSDisplayTransformWorldPointToScreen",
           "size": "288",
           "metadata": {},
-          "address": "12984"
+          "address": "1860"
         }
       ],
       "metadata": {
@@ -14324,16 +14395,16 @@
     {
       "name": "core/__unrecovered_range_800CD734",
       "measures": {
-        "total_code": "8792",
+        "total_code": "180",
         "matched_data_percent": 100.0,
-        "total_functions": 21,
+        "total_functions": 1,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "8792",
+          "size": "180",
           "metadata": {}
         }
       ],
@@ -14343,126 +14414,191 @@
           "size": "180",
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/EGSDisplaySetAmbientLight",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "32",
+        "matched_code": "32",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_800CD7E8",
-          "size": "60",
+          "name": ".text",
+          "size": "32",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSDisplaySetAmbientLight",
+          "size": "32",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "180"
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/display_camera_controls.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_800CD808",
+      "measures": {
+        "total_code": "8580",
+        "matched_data_percent": 100.0,
+        "total_functions": 20,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "8580",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "unidentified_code_800CD808",
+          "size": "28",
+          "metadata": {},
+          "address": "0"
         },
         {
           "name": "sub_800CD824",
           "size": "232",
           "metadata": {},
-          "address": "240"
+          "address": "28"
         },
         {
           "name": "sub_800CD90C",
           "size": "232",
           "metadata": {},
-          "address": "472"
+          "address": "260"
         },
         {
           "name": "sub_800CD9F4",
           "size": "64",
           "metadata": {},
-          "address": "704"
+          "address": "492"
         },
         {
           "name": "sub_800CDA34",
           "size": "64",
           "metadata": {},
-          "address": "768"
+          "address": "556"
         },
         {
           "name": "EGSDisplayTextOverMovies",
           "size": "60",
           "metadata": {},
-          "address": "832"
+          "address": "620"
         },
         {
           "name": "EGSDisplayGetFuzzyFoggedOutDistance",
           "size": "64",
           "metadata": {},
-          "address": "892"
+          "address": "680"
         },
         {
           "name": "sub_800CDAF0",
           "size": "68",
           "metadata": {},
-          "address": "956"
+          "address": "744"
         },
         {
           "name": "sub_800CDB34",
           "size": "44",
           "metadata": {},
-          "address": "1024"
+          "address": "812"
         },
         {
           "name": "EGSDisplayNoSort",
           "size": "32",
           "metadata": {},
-          "address": "1068"
+          "address": "856"
         },
         {
           "name": "sub_800CDB80",
           "size": "72",
           "metadata": {},
-          "address": "1100"
+          "address": "888"
         },
         {
           "name": "sub_800CDBC8",
           "size": "316",
           "metadata": {},
-          "address": "1172"
+          "address": "960"
         },
         {
           "name": "BillboardAnimate",
           "size": "256",
           "metadata": {},
-          "address": "1488"
+          "address": "1276"
         },
         {
           "name": "sub_800CDE04",
           "size": "132",
           "metadata": {},
-          "address": "1744"
+          "address": "1532"
         },
         {
           "name": "sub_800CDE88",
           "size": "3868",
           "metadata": {},
-          "address": "1876"
+          "address": "1664"
         },
         {
           "name": "sub_800CEDA4",
           "size": "712",
           "metadata": {},
-          "address": "5744"
+          "address": "5532"
         },
         {
           "name": "sub_800CF06C",
           "size": "120",
           "metadata": {},
-          "address": "6456"
+          "address": "6244"
         },
         {
           "name": "sub_800CF0E4",
           "size": "1224",
           "metadata": {},
-          "address": "6576"
+          "address": "6364"
         },
         {
           "name": "sub_800CF5AC",
           "size": "464",
           "metadata": {},
-          "address": "7800"
+          "address": "7588"
         },
         {
           "name": "EGSDisplayCalculateHMDTerrainLighting",
           "size": "528",
           "metadata": {},
-          "address": "8264"
+          "address": "8052"
         }
       ],
       "metadata": {
@@ -23993,16 +24129,16 @@
       "id": "core",
       "name": "Main executable",
       "measures": {
-        "fuzzy_match_percent": 2.236854,
+        "fuzzy_match_percent": 2.2425938,
         "total_code": "975656",
-        "matched_code": "21824",
-        "matched_code_percent": 2.2368538,
+        "matched_code": "21880",
+        "matched_code_percent": 2.2425938,
         "matched_data_percent": 100.0,
-        "total_functions": 1982,
-        "matched_functions": 227,
-        "matched_functions_percent": 11.453078,
+        "total_functions": 1985,
+        "matched_functions": 229,
+        "matched_functions_percent": 11.536524,
         "complete_data_percent": 100.0,
-        "total_units": 329
+        "total_units": 333
       }
     },
     {

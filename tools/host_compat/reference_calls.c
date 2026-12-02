@@ -84,6 +84,8 @@ void sf_native_set_vsync(uint32_t callback_word)
 
 SfDefaultCameraPrefix gCameraArray;
 uint32_t gScrimModel;
+uint32_t gAmbientLight;
+SF_API uintptr_t sf_test_ambient_address(void){return(uintptr_t)&gAmbientLight;}
 SF_API uintptr_t sf_test_reference_camera_address(void){return(uintptr_t)&gCameraArray;}
 SF_API uintptr_t sf_test_reference_scrim_address(void){return(uintptr_t)&gScrimModel;}
 SF_API uintptr_t sf_test_reference_call(uint32 kind,uint32 implementation,uint32 value)

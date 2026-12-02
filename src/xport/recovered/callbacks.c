@@ -5,6 +5,16 @@ sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const uint32 *args, ui
 {
     switch (target)
     {
+    case 0x800cacc8u:
+        if (argc < 1u || args == NULL) return -1;
+        if (result) *result = (uint32)sf_EGSCameraGetFrame(args[0]);
+        else (void)sf_EGSCameraGetFrame(args[0]);
+        return 1;
+    case 0x800cd7e8u:
+        if (argc < 3u || args == NULL) return -3;
+        sf_EGSDisplaySetAmbientLight(args[0], args[1], args[2]);
+        if (result) *result = 0;
+        return 1;
     case 0x800cf98cu:
         if (argc < 1u || args == NULL) return -1;
         if (result) *result = (uint32)sf_EGSDisplayGetHMDSector((sint32)args[0]);

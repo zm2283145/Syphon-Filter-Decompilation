@@ -32,6 +32,8 @@ SF_TEST_EXPORT uint32 sf_EGSAnimGetBox(uint32 animation, uint32 reserved, uint32
 SF_TEST_EXPORT uint32 sf_EGSAnimSetBox(uint32 animation, uint32 reserved, uint32 input);
 SF_TEST_EXPORT sint32 sf_EGSFrameLinkParent(sint32 frame, sint32 parent);
 SF_TEST_EXPORT sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const uint32 *args, uint32 *result);
+SF_TEST_EXPORT sint32 sf_EGSCameraGetFrame(uint32 frame);
+SF_TEST_EXPORT void sf_EGSDisplaySetAmbientLight(uint32 red, uint32 green, uint32 blue);
 SF_TEST_EXPORT uint32 sf_SysSoundIsXAQueued(void);
 SF_TEST_EXPORT uint32 sf_EGSMathINT_SolveLinear3VectorEquationForParameters(uint32 input, uint32 forwarded_word);
 SF_TEST_EXPORT uint32 sf_math_linear3_provider(uint32 *coefficients, uint32 forwarded_word);

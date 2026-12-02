@@ -760,13 +760,17 @@ SF_API int32_t EGSFrameMoveLocal(SfFrame*,const SfVector3*);
 #endif
 
 /* Authored160-byte prefix view of named gCameraArray, not its full extent or
- * original camera type. Only reference_animation_9c is interpreted here. */
+ * original camera type. Only the two named words are interpreted here. */
 typedef struct SfDefaultCameraPrefix {
-    uint8_t opaque_00[0x9c];
+    SfAddress frame_00;
+    uint8_t opaque_04[0x98];
     uint32_t reference_animation_9c;
 } SfDefaultCameraPrefix;
 extern SfDefaultCameraPrefix gCameraArray;
 extern uint32_t gScrimModel;
+extern uint32_t gAmbientLight;
+SF_API int32_t EGSCameraGetFrame(SfAddress *frame);
+SF_API void EGSDisplaySetAmbientLight(uint32_t red, uint32_t green, uint32_t blue);
 SF_API void EGSAnimSetReferenceAnim(uint32_t reference_animation);
 SF_API SfDefaultCameraPrefix *EGSDisplayGetDefaultCamera(void);
 SF_API void EGSDisplayRegisterScrimModel(uint32_t model);
