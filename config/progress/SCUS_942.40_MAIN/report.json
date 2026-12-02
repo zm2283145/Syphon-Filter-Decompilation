@@ -1,14 +1,14 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.0271778,
+    "fuzzy_match_percent": 2.0357265,
     "total_code": "1076176",
-    "matched_code": "21816",
-    "matched_code_percent": 2.0271776,
+    "matched_code": "21908",
+    "matched_code_percent": 2.0357263,
     "total_data": "58564",
     "total_functions": 2009,
-    "matched_functions": 231,
-    "matched_functions_percent": 11.498258,
-    "total_units": 393
+    "matched_functions": 232,
+    "matched_functions_percent": 11.548034,
+    "total_units": 395
   },
   "units": [
     {
@@ -14324,16 +14324,16 @@
     {
       "name": "core/__unrecovered_range_800CD734",
       "measures": {
-        "total_code": "13916",
+        "total_code": "8792",
         "matched_data_percent": 100.0,
-        "total_functions": 33,
+        "total_functions": 21,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "13916",
+          "size": "8792",
           "metadata": {}
         }
       ],
@@ -14463,78 +14463,137 @@
           "size": "528",
           "metadata": {},
           "address": "8264"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/EGSDisplayGetHMDSector",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "92",
+        "matched_code": "92",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "92",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "EGSDisplayGetHMDSector",
           "size": "92",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "8792"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/display_get_hmd_sector.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_800CF9E8",
+      "measures": {
+        "total_code": "5032",
+        "matched_data_percent": 100.0,
+        "total_functions": 11,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "5032",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "EGSDisplayHMDInActiveSector",
           "size": "56",
           "metadata": {},
-          "address": "8884"
+          "address": "0"
         },
         {
           "name": "EGSDisplayGetAnimSector",
           "size": "80",
           "metadata": {},
-          "address": "8940"
+          "address": "56"
         },
         {
           "name": "sub_800CFA70",
           "size": "408",
           "metadata": {},
-          "address": "9020"
+          "address": "136"
         },
         {
           "name": "sub_800CFC08",
           "size": "148",
           "metadata": {},
-          "address": "9428"
+          "address": "544"
         },
         {
           "name": "sub_800CFC9C",
           "size": "232",
           "metadata": {},
-          "address": "9576"
+          "address": "692"
         },
         {
           "name": "EGSDisplayInfraredOff",
           "size": "44",
           "metadata": {},
-          "address": "9808"
+          "address": "924"
         },
         {
           "name": "egsDisplaySetupDamage",
           "size": "180",
           "metadata": {},
-          "address": "9852"
+          "address": "968"
         },
         {
           "name": "DoSortHMD",
           "size": "412",
           "metadata": {},
-          "address": "10032"
+          "address": "1148"
         },
         {
           "name": "sub_800D0000",
           "size": "40",
           "metadata": {},
-          "address": "10444"
+          "address": "1560"
         },
         {
           "name": "sub_800D0028",
           "size": "48",
           "metadata": {},
-          "address": "10484"
+          "address": "1600"
         },
         {
           "name": "sub_800D0058",
           "size": "3384",
           "metadata": {},
-          "address": "10532"
+          "address": "1648"
         }
       ],
       "metadata": {
@@ -23934,16 +23993,16 @@
       "id": "core",
       "name": "Main executable",
       "measures": {
-        "fuzzy_match_percent": 2.2274244,
+        "fuzzy_match_percent": 2.236854,
         "total_code": "975656",
-        "matched_code": "21732",
-        "matched_code_percent": 2.2274244,
+        "matched_code": "21824",
+        "matched_code_percent": 2.2368538,
         "matched_data_percent": 100.0,
         "total_functions": 1982,
-        "matched_functions": 226,
-        "matched_functions_percent": 11.402623,
+        "matched_functions": 227,
+        "matched_functions_percent": 11.453078,
         "complete_data_percent": 100.0,
-        "total_units": 327
+        "total_units": 329
       }
     },
     {

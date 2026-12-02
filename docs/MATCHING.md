@@ -3056,3 +3056,63 @@ cached functions and unchanged genuine reports. The147 math contract cases
 and166 metadata/report/inventory/naming/ownership cases pass on both Windows
 and Linux, with no skips. Source-only staging and independently confirmed
 remote publication remain separate gates.
+
+## Independent SF1 HMD-sector caller
+
+`EGSDisplayGetHMDSector` is independently reconstructed in
+`src/recovered/display_get_hmd_sector.c`: US `0x800CF98C`, prototype
+`0x800C9C24`, complete92 bytes in both images. Both prototype MAP lists supply
+the name; whole-native pairing and control-flow closure establish the extent.
+The metadata-only namespace review preserves existing original/emitted holds.
+The original source file, original types and formal ABI remain unknown.
+`config/display_hmd_sector.json` records the source-free identity and contract.
+
+This is not SF2's76-byte implementation: SF1 receives the address in A0 rather
+than A1 and calls the existing212-byte `EGSDisplayGetPointSector`, not the
+other game's208-byte provider. No peer C body was read or imported. The
+SF1 originals repeatedly read HMD word12 and then referenced words20/24/28,
+negate the middle coordinate modulo2^32, and pass the local three-word view
+once to the canonical provider. Observed minimum16/32-byte aligned views
+establish neither original layouts, allocations, ownership nor runtime safety.
+Two complete native caller pairs corroborate the API but add zero C credit.
+
+The first ordinary private US compilation and first unchanged prototype
+compilation both matched all23 words. The first public-source US/prototype
+compilations also matched all92 bytes, with identical authored body SHA256
+`ef74dfb966ae5b75ab838b11bf3c949b3431822dd1c09144e0ce5c48075e6226`.
+All four use the existing CDK-G8/default assembler profile: no source/type,
+qualifier, compiler/assembler flag, GP, PSX-compiler or instruction-forcing
+variants. A public prototype invocation rejected the wrong input profile before
+compilation; selecting the actual prototype input was not a C nonmatch/retry.
+
+The existing guest signature and address marker are retained. Its body now uses
+an actual three-word unsigned array instead of assuming separately declared
+locals are contiguous; unsigned middle-word negation also avoids signed-overflow
+undefined behavior. The native API, selected guest export and guarded core
+dispatcher are integrated without promoting any adjacent held routine.
+
+The focused checks compose the original92-byte caller with the actual original
+212-byte provider, not a return hook, and compare the native, guest and dispatch
+implementations over all three supplied executable entries, valid view aliasing,
+signed-coordinate boundaries, sector-list cases and high-native-address tokens.
+They compare all nonscratch memory/global bytes and check balanced SP/GP.
+The18 focused tests and74 naming/inventory/ownership/scope checks pass on both
+Windows and Linux without skips. The earlier198 original boundary-hook cases
+remain caller-effect evidence, not provider runtime proof or additional C credit.
+
+All eight genuine original-input reports and eight fresh ROM-free builds pass
+at source digest
+`070a548a897683e6c138d256032d82ebb8ca35ccd86ca0f007f37d5ef48bc9be`.
+The ROM-free logs each record zero cached functions. All1,578 previous complete
+core ELFs/build rows and20 previous native/guest MOVIE ELFs are byte-identical.
+Existing APIs, source bodies and scopes are retained except the directly
+related guest-vector repair and appended caller API. The MOVIE source-digest
+and preprocessing provenance naturally changes with the added API declaration,
+not its source bodies, linker bindings, complete ELFs or84 exact bytes.
+
+The new92-byte caller alone raises each supplied US core entry to227/21,824B;
+there are now1,580 per-version core rows, not1,580 unique routines. Regional
+counts, MOVIE5/84 per US entry, partial overlay scopes and unmatched Data are
+unchanged. The61 report/ByteMatch/regional/overlay guards also pass on both hosts;
+all157 Linux matching/probe/cache/GP/load-delay checks pass. These local proofs
+do not establish remote CI completion or public ByteMatch service ingestion.

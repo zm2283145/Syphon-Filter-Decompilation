@@ -5,6 +5,11 @@ sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const uint32 *args, ui
 {
     switch (target)
     {
+    case 0x800cf98cu:
+        if (argc < 1u || args == NULL) return -1;
+        if (result) *result = (uint32)sf_EGSDisplayGetHMDSector((sint32)args[0]);
+        else (void)sf_EGSDisplayGetHMDSector((sint32)args[0]);
+        return 1;
     case 0x800dcbbcu:
         if (argc < 5u || args == NULL) return -5;
         if (result) *result = (uint32)sf_EGSFrameGetLocalAxes(args[0], args[1], args[2], args[3], args[4]);

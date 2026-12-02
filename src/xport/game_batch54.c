@@ -456,17 +456,16 @@ uint32 sub_80016B98(void)
 sint32 sf_EGSDisplayGetHMDSector(sint32 a1)
 {
     FUNCTION_MARKER(0x800CF98Cu, "SCUS_942.40");
-    int v1;
-    int v3;
-    int v4;
-    int v5;
-
-    v3 = *SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, (a1 + 12)) + 20));
-    v4 = *SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, (a1 + 12)) + 24));
-    v1 = *SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, (a1 + 12)) + 28));
-    v4 = -v4;
-    v5 = v1;
-    return sf_EGSDisplayGetPointSector(sf_draft_guest_address(&v3));
+    uint32 hmd = (uint32)a1;
+    uint32 position[3];
+    position[0] = *SF_DRAFT_PTR(uint32,
+        *SF_DRAFT_PTR(uint32, hmd + 12u) + 20u);
+    position[1] = *SF_DRAFT_PTR(uint32,
+        *SF_DRAFT_PTR(uint32, hmd + 12u) + 24u);
+    position[2] = *SF_DRAFT_PTR(uint32,
+        *SF_DRAFT_PTR(uint32, hmd + 12u) + 28u);
+    position[1] = 0u - position[1];
+    return sf_EGSDisplayGetPointSector(sf_draft_guest_address(position));
 }
 
 // FUNCTION_MARKER 0x800DD950u 0x800dd950

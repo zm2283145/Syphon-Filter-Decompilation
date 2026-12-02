@@ -433,6 +433,7 @@ SF_TEST_EXPORT sint32 sf_JoystickIsDirInputDeactivated(void);
 SF_TEST_EXPORT void sf_UnpauseTerrainStream(void);
 SF_TEST_EXPORT uint32 sf_ClearMIDIMuteStatus(void);
 SF_TEST_EXPORT sint32 sf_EGSDisplayGetPointSector(uint32 a1);
+SF_TEST_EXPORT sint32 sf_EGSDisplayGetHMDSector(sint32 a1);
 SF_TEST_EXPORT sint32 sf_GameCameraGetPrimaryGobj(void);
 SF_TEST_EXPORT void sf_JoystickActivate(void);
 SF_TEST_EXPORT void sf_JoystickDeactivateMenu(sint8 value);

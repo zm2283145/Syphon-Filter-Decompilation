@@ -17,6 +17,7 @@ SF_API int32_t JoystickIsDirInputDeactivated(void);
 SF_API void UnpauseTerrainStream(void);
 SF_API uint32_t ClearMIDIMuteStatus(void);
 SF_API int32_t EGSDisplayGetPointSector(uint32_t a1);
+SF_API int32_t EGSDisplayGetHMDSector(uint32_t hmd);
 SF_API int32_t GameCameraGetPrimaryGobj(void);
 SF_API void JoystickActivate(void);
 SF_API void JoystickDeactivateMenu(int8_t value);

@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "status": "Independently reconstructed SF1 MAIN caller; actual compiler/report ledgers determine published matching credit.",
+  "function": {
+    "name": "EGSDisplayGetHMDSector",
+    "source": "src/recovered/display_get_hmd_sector.c",
+    "guest_source": "src/xport/game_batch54.c",
+    "retail": "0x800cf98c",
+    "prototype": "0x800c9c24",
+    "size": 92,
+    "target_sha256": "e498fba7e6a1d860d67c5130de1901a1c90405fd9b08b2b373ae28a3353c2156",
+    "prototype_target_sha256": "78308ab79f12548ffc7569acd9fccd9bfb38de2dc228b017aa569154ca53e893",
+    "prototype_MAP_sha256": "b9a37cd5c91c29698b4f7fc35dd3bc712b360125f5c804678f53601b988eb85f",
+    "retail_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+    "prototype_executable_sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85"
+  },
+  "identity_before_C": {
+    "whole_normalized_US_hits": ["0x800cf98c"],
+    "whole_reachable_words_per_original": 23,
+    "return_offset": 84,
+    "all_domain_MAX_and_current_intersections": 0,
+    "external_interior_transfers": 0,
+    "loaded_aligned_interior_words": 0,
+    "interior_materializations": 0,
+    "both_MAP_lists_agree": true,
+    "native_receipt_sha256": "b5168077f8b03014c024375b15eb27b82a095ff713df473506fa8e4896d17c4d",
+    "effects_and_API_receipt_sha256": "bf3bbbf32ba1c07bb5749f4911e3f4ee1f734192825d99fcd917be282597dc9e",
+    "original_effect_cases": 198,
+    "effect_hook_limit": "The original caller's ordered accesses, local vector and return carrier were observed with an explicit provider boundary, not a provider runtime guarantee."
+  },
+  "already_public_provider": {
+    "name": "EGSDisplayGetPointSector",
+    "retail": "0x800cccd4",
+    "prototype": "0x800c7444",
+    "size": 212,
+    "target_sha256": "50c6908311c9d078a42dde542023a85b70d80d024ecba1460557abe08b7da78d",
+    "retail_JAL": "0x800cf9d0",
+    "prototype_JAL": "0x800c9c68",
+    "call_offset": 68,
+    "delay_offset": 72,
+    "existing_API": "int32_t EGSDisplayGetPointSector(uint32_t)",
+    "additional_provider_credit": 0
+  },
+  "native_only_complete_callers": [
+    {
+      "prototype_MAP_name": "EGSDisplayHMDInActiveSector",
+      "retail": "0x800cf9e8",
+      "prototype": "0x800c9c80",
+      "size": 56,
+      "C_trials": 0
+    },
+    {
+      "prototype_MAP_name": "EGSDisplayGetAnimSector",
+      "retail": "0x800cfa20",
+      "prototype": "0x800c9cb8",
+      "size": 80,
+      "C_trials": 0
+    }
+  ],
+  "authored_contract": {
+    "API": "int32_t EGSDisplayGetHMDSector(uint32_t hmd)",
+    "input_minimum": "Naturally four-byte-aligned minimum16 view; word12 references a naturally four-byte-aligned minimum32 view.",
+    "ordered_reads": ["hmd word12", "referenced word20", "hmd word12", "referenced word24", "hmd word12", "referenced word28"],
+    "local_view": "Three words; the middle word is negated modulo2^32.",
+    "call_and_return": "Pass the local view once to the existing SF1 point-sector212 provider and return its complete V0.",
+    "guest_repair": "Use a real three-word array instead of assuming adjacent scalar locals; preserve guest ABI and use unsigned modular negation."
+  },
+  "first_C": {
+    "compiler": "gcc-2.7.2-cdk",
+    "compiler_flags": ["-quiet", "-O2", "-G8", "-mips1", "-mcpu=3000", "-msoft-float"],
+    "assembler_version": "2.77",
+    "assembler_flags": [],
+    "first_private_US_exact": true,
+    "first_private_prototype_exact": true,
+    "source_variants": 0,
+    "profile_variants": 0,
+    "instruction_forcing": false
+  },
+  "cross_game_limit": "SF2's public76 caller reads A1 and calls its208 provider. SF1's92 reads A0 and calls its212 provider. No peer C body was read or imported.",
+  "limits": [
+    "Prototype linker symbol supplies the function name, not an original source file or declaration.",
+    "Minimum observed views do not establish original types, full layouts, allocations, ownership, formal ABI or runtime/null-safety guarantees.",
+    "The two adjacent native callers confer no new C credit and no other game's held candidate is retried.",
+    "Only one new unique US C routine/92 bytes; identity-alias verification is not another unique function. No new regional, overlay or Data credit."
+  ]
+}
