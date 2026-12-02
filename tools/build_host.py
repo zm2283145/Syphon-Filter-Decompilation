@@ -145,6 +145,7 @@ def selected_bridge_source(out, stubbed=(), real_root0=False, root0_gte_contract
         raise ValueError(f'Missing verified implementations: {requested - selected.keys()}')
     target = out / 'selected_bridge.c'
     overlay_headers = '#include "sf/overlay_movie.h"\n' if overlay_owners else ''
+    overlay_headers += '#include "sf/frame_transform.h"\n'
     write_generated(target, '#include "game_draft.h"\n#include "sf/recovered.h"\n#include "sf/upstream_reuse_context.h"\n' + overlay_headers + '\n' + '\n\n'.join(selected.values()) + '\n')
     return target
 
@@ -159,7 +160,8 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
           stub_frame_positions=False, stub_texture_hog=False,
           stub_get_matrix=False, sdk_math_contract=False, get_matrix_contract=False,
           hog_open_contract=False, hog_open_real_size=False, linear3_contract=False,
-          value_root_contract=False, trig_caller_contract=False):
+          value_root_contract=False, trig_caller_contract=False,
+          stub_transform_point=False):
     """Default uses real recovered callees; optional DLL isolates caller contracts.
 
     Optional variants remove explicitly selected native/guest definitions so
@@ -185,6 +187,8 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
     real_root0 opts into the separate nonmatching numerical candidate and its
     armed test boundary; root0_gte_contract selects its observed port-API variant.
     stub_axes_rotation isolates axis getters from the real matrix caller.
+    stub_transform_point retains the explicit arbitrary Point provider for
+    existing SetPosition caller tests; normal builds select the recovered caller.
     stub_frame_positions retains arbitrary Get/SetPosition responses for Move
     caller tests; normal builds retain the recovered position implementations.
     stub_stream_remove replaces only stream dependency adapters with explicit
@@ -217,6 +221,8 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
         stub_frame_sdk = True
     if stub_frame_sdk:
         stubbed |= {'EGSFrameGetOrientation', 'sub_80019B94'}
+    if stub_transform_point or stub_frame_sdk:
+        stubbed.add('EGSFrameTransformPoint')
     if stub_setter_math:
         stubbed |= {'sub_80019630', 'sub_800196AC', 'EGSGeometryFIX_VectorGetAngleFromXZPlane', 'EGSGeometry_VectorGetXZAngleFromZAxis'}
     if stub_orientation_setters:
@@ -246,6 +252,7 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
         'numeric_traps' if numeric_traps else '',
         'real_sprite_xy' if real_sprite_xy else '',
         'axes_rotation_contract' if stub_axes_rotation else '',
+        'transform_point_contract' if stub_transform_point else '',
         'stream_remove_contract' if stub_stream_remove else '',
         'frame_positions_contract' if stub_frame_positions else '',
         'texture_hog_contract' if stub_texture_hog else '',
@@ -360,6 +367,8 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
         defines.append('SF_FRAME_COPY_CONTRACT_TEST')
     if stub_frame_sdk:
         defines.append('SF_FRAME_SDK_CONTRACT_TEST')
+    if 'EGSFrameTransformPoint' not in stubbed:
+        defines.append('SF_REAL_FRAME_TRANSFORM_POINT')
     if stub_setter_math:
         defines.append('SF_SETTER_MATH_CONTRACT_TEST')
     if os.name == 'nt':

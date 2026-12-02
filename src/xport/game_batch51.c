@@ -144,29 +144,7 @@ void sub_80049D20(void)
 
 // FUNCTION_MARKER 0x800DD8C0u 0x800dd8c0
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sf_EGSFrameTransformPoint(sint32 a1, uint32 a2, uint32 a3, uint32 a4)
-{
-    _DWORD *native_a2 = SF_DRAFT_PTR(_DWORD, a2);
-    _DWORD *native_a3 = SF_DRAFT_PTR(_DWORD, a3);
-    _DWORD *native_a4 = SF_DRAFT_PTR(_DWORD, a4);
-    FUNCTION_MARKER(0x800DD8C0u, "SCUS_942.40");
-    int v5;
-    int v7;
-    int v8;
-    int v9;
-    int result;
-    uint32 matrix[8];
-    v5 = sf_EGSFrameGetMatrix(sf_draft_guest_address(native_a2), sf_draft_guest_address(native_a3), sf_draft_guest_address(matrix));
-    v7 = a1;
-    v8 = v5;
-    sf_ApplyMatrixLV(sf_draft_guest_address(matrix), v7, sf_draft_guest_address(native_a4));
-    *native_a4 += matrix[5];
-    v9 = native_a4[2];
-    native_a4[1] += matrix[6];
-    result = v8;
-    native_a4[2] = v9 + matrix[7];
-    return result;
-}
+/* Accepted implementation has its single owner in recovered/frame_transform_point.c. */
 
 // FUNCTION_MARKER 0x800DE644u 0x800de644
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */

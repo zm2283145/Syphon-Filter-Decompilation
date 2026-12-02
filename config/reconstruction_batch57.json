@@ -1,0 +1,776 @@
+{
+  "status": "Exact accepted source integration. Genuine configured reports and cache-disabled CI rebuilds supply final publication evidence.",
+  "prior_published_head": "d2801a21fbe89677d1772137446cc1d17fce2f1e",
+  "main": {
+    "new_functions": 3,
+    "new_bytes": 408,
+    "configured_functions": 226,
+    "configured_exact_bytes": 21732,
+    "text_bytes": 975656,
+    "functions": [
+      {
+        "name": "EGSFrameGetLocalAxes",
+        "address": "0x800dcbbc",
+        "prototype": "0x800d67dc",
+        "size": 176,
+        "prototype_size": 176,
+        "compiler": "gcc-2.7.2-cdk",
+        "target_sha256": "4500bfd4c78040d329b5408ecfd76e59d817b6709a19ff3a788fda89847c608f",
+        "prototype_target_sha256": "6f852bef4ea42132283e98bb5bb775d9b6da94db5c95b1411cf6cca035283734"
+      },
+      {
+        "name": "EGSFrameTransformPoint",
+        "address": "0x800dd8c0",
+        "prototype": "0x800d74e0",
+        "size": 144,
+        "prototype_size": 144,
+        "compiler": "gcc-2.7.2-cdk",
+        "target_sha256": "88897ba914f9cbd4c89aee12436d52421836c4b749584fd0235c0a86e11ceecd",
+        "prototype_target_sha256": "711d7589da36c02c35a02afd9778000b61c25e81df2c55a1a1d2386b109bfe3c"
+      },
+      {
+        "name": "EGSFrameTransformVector",
+        "address": "0x800dd950",
+        "prototype": "0x800d7570",
+        "size": 88,
+        "prototype_size": 88,
+        "compiler": "gcc-2.7.2-cdk",
+        "target_sha256": "bbc99d6ba192fe9cad8e145e1ed243d4b860a746a054decd9a0576ee76090bcb",
+        "prototype_target_sha256": "4081e9eca492a3fc9ccaf56033116346c349be613096ffda8be118b19e71210a"
+      }
+    ],
+    "first_native_guest_US_prototype_proofs": [
+      {
+        "name": "EGSFrameGetLocalAxes",
+        "mode": "native",
+        "build": "retail-1.0",
+        "address": "0x800dcbbc",
+        "size": 176,
+        "compiled_sha256": "4500bfd4c78040d329b5408ecfd76e59d817b6709a19ff3a788fda89847c608f",
+        "report": {
+          "path": "local/probes/main-frame-localaxes-first-native-us/results.json",
+          "sha256": "9cae9f068a5b9f26c3a27c6bdade0134618ecd3892416af8ffd647f4dc28f4c6"
+        }
+      },
+      {
+        "name": "EGSFrameGetLocalAxes",
+        "mode": "guest",
+        "build": "retail-1.0",
+        "address": "0x800dcbbc",
+        "size": 176,
+        "compiled_sha256": "4500bfd4c78040d329b5408ecfd76e59d817b6709a19ff3a788fda89847c608f",
+        "report": {
+          "path": "local/probes/main-frame-localaxes-first-guest-us/results.json",
+          "sha256": "93ec2d6f69d87a7c3e6c5d4585ed0fe9dfa12b03984218a3f36bed6355385d06"
+        }
+      },
+      {
+        "name": "EGSFrameGetLocalAxes",
+        "mode": "native",
+        "build": "prototype-1998-11-11",
+        "address": "0x800d67dc",
+        "size": 176,
+        "compiled_sha256": "6f852bef4ea42132283e98bb5bb775d9b6da94db5c95b1411cf6cca035283734",
+        "report": {
+          "path": "local/probes/main-frame-localaxes-first-native-prototype/results.json",
+          "sha256": "c0f37410e381de1c3c63a188b359c6f6ef7eeec959385a8812ddc7ec3fb48847"
+        }
+      },
+      {
+        "name": "EGSFrameGetLocalAxes",
+        "mode": "guest",
+        "build": "prototype-1998-11-11",
+        "address": "0x800d67dc",
+        "size": 176,
+        "compiled_sha256": "6f852bef4ea42132283e98bb5bb775d9b6da94db5c95b1411cf6cca035283734",
+        "report": {
+          "path": "local/probes/main-frame-localaxes-first-guest-prototype/results.json",
+          "sha256": "cdb0bad03fe4898f6449018f2afe7fc006afa31f5084ea73dcd85811119f575f"
+        }
+      },
+      {
+        "name": "EGSFrameTransformVector",
+        "mode": "native",
+        "build": "retail-1.0",
+        "address": "0x800dd950",
+        "size": 88,
+        "compiled_sha256": "bbc99d6ba192fe9cad8e145e1ed243d4b860a746a054decd9a0576ee76090bcb",
+        "report": {
+          "path": "local/probes/main-frame-transform-vector-first-native-us/results.json",
+          "sha256": "f0e818a1e4b426af4844476d8b143e20ba9fa113a4432611823e0e923a04592f"
+        }
+      },
+      {
+        "name": "EGSFrameTransformPoint",
+        "mode": "native",
+        "build": "retail-1.0",
+        "address": "0x800dd8c0",
+        "size": 144,
+        "compiled_sha256": "88897ba914f9cbd4c89aee12436d52421836c4b749584fd0235c0a86e11ceecd",
+        "report": {
+          "path": "local/probes/main-frame-transform-point-first-native-us/results.json",
+          "sha256": "b530940947d650ccbb20dc0c3535ec56cc594a75e2b8b86dd7bbc3926c4987eb"
+        }
+      },
+      {
+        "name": "EGSFrameTransformVector",
+        "mode": "guest",
+        "build": "retail-1.0",
+        "address": "0x800dd950",
+        "size": 88,
+        "compiled_sha256": "bbc99d6ba192fe9cad8e145e1ed243d4b860a746a054decd9a0576ee76090bcb",
+        "report": {
+          "path": "local/probes/main-frame-transform-vector-first-guest-us/results.json",
+          "sha256": "8b1b13de0f83a49256d85a796e2c6525872bafad63676bad82775d76b338d9ea"
+        }
+      },
+      {
+        "name": "EGSFrameTransformVector",
+        "mode": "native",
+        "build": "prototype-1998-11-11",
+        "address": "0x800d7570",
+        "size": 88,
+        "compiled_sha256": "4081e9eca492a3fc9ccaf56033116346c349be613096ffda8be118b19e71210a",
+        "report": {
+          "path": "local/probes/main-frame-transform-vector-first-native-prototype/results.json",
+          "sha256": "d7620add74c00379542b5f6a4110b322273c43a36b4237dc10b454fe8471c0e8"
+        }
+      },
+      {
+        "name": "EGSFrameTransformVector",
+        "mode": "guest",
+        "build": "prototype-1998-11-11",
+        "address": "0x800d7570",
+        "size": 88,
+        "compiled_sha256": "4081e9eca492a3fc9ccaf56033116346c349be613096ffda8be118b19e71210a",
+        "report": {
+          "path": "local/probes/main-frame-transform-vector-first-guest-prototype/results.json",
+          "sha256": "346986e863bd802d88bca2e70687a0ccdd14a6a46a2591d6838730f1dc131a00"
+        }
+      },
+      {
+        "name": "EGSFrameTransformPoint",
+        "mode": "guest",
+        "build": "retail-1.0",
+        "address": "0x800dd8c0",
+        "size": 144,
+        "compiled_sha256": "88897ba914f9cbd4c89aee12436d52421836c4b749584fd0235c0a86e11ceecd",
+        "report": {
+          "path": "local/probes/main-frame-transform-point-first-guest-us/results.json",
+          "sha256": "3c505de6f6e94e2d6e62e82eccd2f565671dcca8d135841bb58570b84f35b139"
+        }
+      },
+      {
+        "name": "EGSFrameTransformPoint",
+        "mode": "native",
+        "build": "prototype-1998-11-11",
+        "address": "0x800d74e0",
+        "size": 144,
+        "compiled_sha256": "711d7589da36c02c35a02afd9778000b61c25e81df2c55a1a1d2386b109bfe3c",
+        "report": {
+          "path": "local/probes/main-frame-transform-point-first-native-prototype/results.json",
+          "sha256": "952a59f9b0b64c10791158238a2c150a94464ed25d98324d8ddcc14d47f00a71"
+        }
+      },
+      {
+        "name": "EGSFrameTransformPoint",
+        "mode": "guest",
+        "build": "prototype-1998-11-11",
+        "address": "0x800d74e0",
+        "size": 144,
+        "compiled_sha256": "711d7589da36c02c35a02afd9778000b61c25e81df2c55a1a1d2386b109bfe3c",
+        "report": {
+          "path": "local/probes/main-frame-transform-point-first-guest-prototype/results.json",
+          "sha256": "b18564a2de9148e043e8437c0fa8c302341a91ffc04322155bb5d1cefdc18baa"
+        }
+      }
+    ],
+    "unchanged_body_promotion": {
+      "path": "local/main_upstream_followup/source_promotion.json",
+      "sha256": "2a990c32cab2a372c2cd259f1862c130b7aba7828139fb63f85cf3dd4832433e"
+    },
+    "canonical_context_gates": {
+      "path": "local/main_upstream_followup/canonical_context_verification_wsl/results.json",
+      "sha256": "193f2ed6f46442244a88558ddc2051bc66638514b83a61034c247c1222866ce8"
+    },
+    "prototype_rotation_binding": "Existing canonical500-byte GetRotationMatrix now explicitly records its independently confirmed prototype address800D5600; no new provider C or byte credit."
+  },
+  "original_source_attribution": "All three names confirmed in both prototype MAP orders. Original formal declarations, local identifiers, translation units and source-file ownership remain unknown. Source grouping/access types/role names are authored.",
+  "host_ownership": {
+    "default": "Recovered native Point and canonical retained guest Point; no unverified Point contract in normal build.",
+    "caller_contracts": "Explicit stub_transform_point retains old arbitrary SDK SetPosition provider; existing camera SDK/copy profiles retain their distinct provider. Axes/Vector remain recovered in these profiles.",
+    "context_correction": "Public host-only GetMatrix declaration uses its existing retained signed32-bit output carrier. Frozen function bodies and PS1 alias expansion remain unchanged."
+  },
+  "actual_production": {
+    "fixture": {
+      "path": "local/main_upstream_followup/production_fixture_handoff.json",
+      "sha256": "fd5a6dc4bccc4c8ec4ef574cd27342047e2202027e0ea9edecdbad7906ad3d7c"
+    },
+    "tools": {
+      "tools/build_frame_dispatch.py": "3372701562783debcdf1ad02445e16c1121442748a964c0b29d8b3c966f8fe24",
+      "tests/test_frame_followup_production.py": "4a7a0e0fe6086a47c59ca063902945ae22eadbf53903cc9acff8f096ba9fe403"
+    },
+    "tests_per_host": 30,
+    "differential_cases_per_host": 2304,
+    "fatal_child_checks_per_host": 16,
+    "scope": [
+      "Selected three MAIN callers only; opaque matrix dependency boundaries; no SDK/GTE numerical claim.",
+      "Actual production token algorithms and selected dispatcher compile verbatim; ordinary KSEG0 RAM and explicit current-thread stack/native span validity are fixture boundaries.",
+      "No MMIO, invalid-memory, full Windows platform/concurrency or full game certificate."
+    ],
+    "actual_dispatch_and_token_algorithms": true,
+    "host_token_adapter_substitution": false,
+    "project_source_owners": {
+      "project": {
+        "path": "src/xport/platform/win/SF.vcxproj",
+        "sha256": "b9d84d53aac3d2b9287a9751c0e23e8971818f1554b8eaabe34c5694f3933e6e"
+      },
+      "regression_test": {
+        "path": "tests/test_production_source_owners.py",
+        "sha256": "f662889da0ebac85508174daeeb95a7cc2de6dd0863e44f7295cfc6b9961d096"
+      },
+      "coverage": "Every configured core and overlay guest has one unconditional source-list definition. Add3 frame sources and the previously omitted canonical MOVIE leaves source. Source ownership check, not whole-port linking/SDK/platform proof."
+    }
+  },
+  "regional_carryover": [
+    {
+      "name": "EGSFrameGetLocalAxes",
+      "version": "SLPS_022.16_MAIN",
+      "original_executable_sha256": "779c18903711f46795734a33f658ff517ae48eac6197d29ced4c9e703bb155d2",
+      "address": "0x800dd25c",
+      "size": 176,
+      "target_sha256": "7988d393a263a716c96bc23cf3bde1aface698e408727d4431d3c4c0e854f819",
+      "compiled_sha256": "7988d393a263a716c96bc23cf3bde1aface698e408727d4431d3c4c0e854f819",
+      "first_report": {
+        "path": "local/probes/r57-slps_022_16_main-frame_local_axes/results.json",
+        "sha256": "869660f3096d445b42d5aabf07e42b0dc762a88df68bcb5f7d469e16be1436da"
+      },
+      "canonical_provider": {
+        "name": "EGSFrameGetRotationMatrix",
+        "address": "0x800dc080",
+        "size": 500,
+        "target_sha256": "b2f4457db44b6190f732d0b55c0d97939a3dbf05a8bee833095f2ff4c1635e92",
+        "new_C_credit": 0
+      },
+      "SDK_reference": null,
+      "source_API_profile_unchanged": true,
+      "new_provider_credit": 0
+    },
+    {
+      "name": "EGSFrameGetLocalAxes",
+      "version": "SCES_019.10_MAIN",
+      "original_executable_sha256": "fea24ce00b8984317bc498fb1ec805d46f3216e2cee0774744a4c2e00bd3bd6b",
+      "address": "0x800dd694",
+      "size": 176,
+      "target_sha256": "f0192bd06da18d6aadaeb7b49d5f9bbb1921d3e2c94c9708e83508f20d6a76fd",
+      "compiled_sha256": "f0192bd06da18d6aadaeb7b49d5f9bbb1921d3e2c94c9708e83508f20d6a76fd",
+      "first_report": {
+        "path": "local/probes/r57-sces_019_10_main-frame_local_axes/results.json",
+        "sha256": "206c0d87aea75e471aff286169ee51484e7883b7611dbea91f162ccd2132ea45"
+      },
+      "canonical_provider": {
+        "name": "EGSFrameGetRotationMatrix",
+        "address": "0x800dc4b8",
+        "size": 500,
+        "target_sha256": "f4e6160d6fcfeeab0b8fe266167da9dc29c11d4f57b5e442e7138ad7ae522390",
+        "new_C_credit": 0
+      },
+      "SDK_reference": null,
+      "source_API_profile_unchanged": true,
+      "new_provider_credit": 0
+    },
+    {
+      "name": "EGSFrameGetLocalAxes",
+      "version": "SCES_019.11_MAIN",
+      "original_executable_sha256": "059c6cbfabe686555b4bb45c61c3116b42eadbf1ac9c94b10ae4416891c38a95",
+      "address": "0x800dd2cc",
+      "size": 176,
+      "target_sha256": "972cd87af40f84fa083a92223766a3510519b3d520c70112b929d75190bbbe69",
+      "compiled_sha256": "972cd87af40f84fa083a92223766a3510519b3d520c70112b929d75190bbbe69",
+      "first_report": {
+        "path": "local/probes/r57-sces_019_11_main-frame_local_axes/results.json",
+        "sha256": "aceb82345964fe8205ef43b9e3c2b2a460e066b5c29626febc46feb0b874e2cc"
+      },
+      "canonical_provider": {
+        "name": "EGSFrameGetRotationMatrix",
+        "address": "0x800dc0f0",
+        "size": 500,
+        "target_sha256": "21f7395c2171150fd36c41419b4bb91f5c80e539f7fe6b4b4612a6d0923162cf",
+        "new_C_credit": 0
+      },
+      "SDK_reference": null,
+      "source_API_profile_unchanged": true,
+      "new_provider_credit": 0
+    },
+    {
+      "name": "EGSFrameGetLocalAxes",
+      "version": "SCES_019.12_MAIN",
+      "original_executable_sha256": "9328d77fb8deb83e0c9995fa27932f1928d460dd64c91df11e351545018c9957",
+      "address": "0x800dd33c",
+      "size": 176,
+      "target_sha256": "de46e3ef68b56242f401abce5e0ae55ee081df1491f6f0bd7efc7179dc91c8fe",
+      "compiled_sha256": "de46e3ef68b56242f401abce5e0ae55ee081df1491f6f0bd7efc7179dc91c8fe",
+      "first_report": {
+        "path": "local/probes/r57-sces_019_12_main-frame_local_axes/results.json",
+        "sha256": "21ac473fb342a51188796bcbe7adacf13b8acf7aac69c4a2310a5903dcc784d5"
+      },
+      "canonical_provider": {
+        "name": "EGSFrameGetRotationMatrix",
+        "address": "0x800dc160",
+        "size": 500,
+        "target_sha256": "28e799f13c84699813b5b1b26c7f570811de758cbbc15cd2b65d9445b1db9728",
+        "new_C_credit": 0
+      },
+      "SDK_reference": null,
+      "source_API_profile_unchanged": true,
+      "new_provider_credit": 0
+    },
+    {
+      "name": "EGSFrameGetLocalAxes",
+      "version": "SCES_019.13_MAIN",
+      "original_executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+      "address": "0x800dd6dc",
+      "size": 176,
+      "target_sha256": "842e3e7bca985d90dabb858445f59dbc91d997e59d8a0f165a916964bb2023e8",
+      "compiled_sha256": "842e3e7bca985d90dabb858445f59dbc91d997e59d8a0f165a916964bb2023e8",
+      "first_report": {
+        "path": "local/probes/r57-sces_019_13_main-frame_local_axes/results.json",
+        "sha256": "b402fe7718ec4d450178ea053ccc0ae4249b117287bc3411838bf2593b658260"
+      },
+      "canonical_provider": {
+        "name": "EGSFrameGetRotationMatrix",
+        "address": "0x800dc500",
+        "size": 500,
+        "target_sha256": "53000dab4aafbc7a2e3371f955f1fb668b89abfd7018e4c9729e165e6f999c81",
+        "new_C_credit": 0
+      },
+      "SDK_reference": null,
+      "source_API_profile_unchanged": true,
+      "new_provider_credit": 0
+    },
+    {
+      "name": "EGSFrameGetLocalAxes",
+      "version": "SCES_019.14_MAIN",
+      "original_executable_sha256": "033855451bee8b18dc00d99e0ec8586be880f00f644b687bcd01dbbc11edd45e",
+      "address": "0x800dd7d4",
+      "size": 176,
+      "target_sha256": "cc31127e69358e701f3a0af9197751b10674d1b313ff6605ca6e46e0402563f3",
+      "compiled_sha256": "cc31127e69358e701f3a0af9197751b10674d1b313ff6605ca6e46e0402563f3",
+      "first_report": {
+        "path": "local/probes/r57-sces_019_14_main-frame_local_axes/results.json",
+        "sha256": "f95341b2ed7252c54f5e9ff3c3bc9d5952b05fe4632cbe5ffab9b3087504b8b4"
+      },
+      "canonical_provider": {
+        "name": "EGSFrameGetRotationMatrix",
+        "address": "0x800dc5f8",
+        "size": 500,
+        "target_sha256": "2725cbc4cf0a6207eaf2c39afc43e12f25c2bf432ca5864cfdfbc2432b449376",
+        "new_C_credit": 0
+      },
+      "SDK_reference": null,
+      "source_API_profile_unchanged": true,
+      "new_provider_credit": 0
+    },
+    {
+      "name": "EGSFrameTransformVector",
+      "version": "SLPS_022.16_MAIN",
+      "original_executable_sha256": "779c18903711f46795734a33f658ff517ae48eac6197d29ced4c9e703bb155d2",
+      "address": "0x800ddff0",
+      "size": 88,
+      "target_sha256": "75bd1d8d7a975fc4afbe4fec5a1474936d6aa34d589d8c8b1774a129444af65f",
+      "compiled_sha256": "75bd1d8d7a975fc4afbe4fec5a1474936d6aa34d589d8c8b1774a129444af65f",
+      "first_report": {
+        "path": "local/probes/r57-slps_022_16_main-frame_transform_vector/results.json",
+        "sha256": "cdfc8ba0f1a0f13027a2677fa837237ee08a3574b75d4eac2865ac43d267e7e0"
+      },
+      "canonical_provider": {
+        "name": "EGSFrameGetRotationMatrix",
+        "address": "0x800dc080",
+        "size": 500,
+        "target_sha256": "b2f4457db44b6190f732d0b55c0d97939a3dbf05a8bee833095f2ff4c1635e92",
+        "new_C_credit": 0
+      },
+      "SDK_reference": {
+        "name": "ApplyMatrixLV",
+        "address": "0x800eb604",
+        "size": 352,
+        "target_sha256": "704b7d8ebd6995ceb4134b7c68371678756cff1becec9850d930302d8aeabd02",
+        "extent_kind": "whole_native_reference_only",
+        "new_C_credit": 0
+      },
+      "source_API_profile_unchanged": true,
+      "new_provider_credit": 0
+    },
+    {
+      "name": "EGSFrameTransformPoint",
+      "version": "SLPS_022.16_MAIN",
+      "original_executable_sha256": "779c18903711f46795734a33f658ff517ae48eac6197d29ced4c9e703bb155d2",
+      "address": "0x800ddf60",
+      "size": 144,
+      "target_sha256": "dfcfa05f37856e68b27a0f98c186fe943496ad85011265166a24a47f9a321ac0",
+      "compiled_sha256": "dfcfa05f37856e68b27a0f98c186fe943496ad85011265166a24a47f9a321ac0",
+      "first_report": {
+        "path": "local/probes/r57-slps_022_16_main-frame_transform_point/results.json",
+        "sha256": "63cd09452332deccca4c63a11525b5c5672b41a1200d376ac0c50ae0df108017"
+      },
+      "canonical_provider": {
+        "name": "EGSFrameGetMatrix",
+        "address": "0x800dc274",
+        "size": 324,
+        "target_sha256": "c5956b93196f68b6598eaec78edafb18ba5d742312a108d8d3fcd73f469ba59d",
+        "new_C_credit": 0
+      },
+      "SDK_reference": {
+        "name": "ApplyMatrixLV",
+        "address": "0x800eb604",
+        "size": 352,
+        "target_sha256": "704b7d8ebd6995ceb4134b7c68371678756cff1becec9850d930302d8aeabd02",
+        "extent_kind": "whole_native_reference_only",
+        "new_C_credit": 0
+      },
+      "source_API_profile_unchanged": true,
+      "new_provider_credit": 0
+    },
+    {
+      "name": "EGSFrameTransformVector",
+      "version": "SCES_019.10_MAIN",
+      "original_executable_sha256": "fea24ce00b8984317bc498fb1ec805d46f3216e2cee0774744a4c2e00bd3bd6b",
+      "address": "0x800de428",
+      "size": 88,
+      "target_sha256": "204f473537c149d228d0e0b88448ea101b342cca96bb7557facb844ce727421c",
+      "compiled_sha256": "204f473537c149d228d0e0b88448ea101b342cca96bb7557facb844ce727421c",
+      "first_report": {
+        "path": "local/probes/r57-sces_019_10_main-frame_transform_vector/results.json",
+        "sha256": "4951fd44c16658cda00ef17d4cdc966203721592daea3b201c486d4b6a7f5816"
+      },
+      "canonical_provider": {
+        "name": "EGSFrameGetRotationMatrix",
+        "address": "0x800dc4b8",
+        "size": 500,
+        "target_sha256": "f4e6160d6fcfeeab0b8fe266167da9dc29c11d4f57b5e442e7138ad7ae522390",
+        "new_C_credit": 0
+      },
+      "SDK_reference": {
+        "name": "ApplyMatrixLV",
+        "address": "0x800eba7c",
+        "size": 352,
+        "target_sha256": "704b7d8ebd6995ceb4134b7c68371678756cff1becec9850d930302d8aeabd02",
+        "extent_kind": "whole_native_reference_only",
+        "new_C_credit": 0
+      },
+      "source_API_profile_unchanged": true,
+      "new_provider_credit": 0
+    },
+    {
+      "name": "EGSFrameTransformPoint",
+      "version": "SCES_019.10_MAIN",
+      "original_executable_sha256": "fea24ce00b8984317bc498fb1ec805d46f3216e2cee0774744a4c2e00bd3bd6b",
+      "address": "0x800de398",
+      "size": 144,
+      "target_sha256": "bb4c02340c0b63eab1d9635716db41c00142d76f299de9c3ccba7ad81fc5abc8",
+      "compiled_sha256": "bb4c02340c0b63eab1d9635716db41c00142d76f299de9c3ccba7ad81fc5abc8",
+      "first_report": {
+        "path": "local/probes/r57-sces_019_10_main-frame_transform_point/results.json",
+        "sha256": "ecf5ebe975a7ae45e405a9221d1bc2c3cfabadef4b055bfc51a47d63fde615c2"
+      },
+      "canonical_provider": {
+        "name": "EGSFrameGetMatrix",
+        "address": "0x800dc6ac",
+        "size": 324,
+        "target_sha256": "8f6c4ed45450d4c18106333d9321e427a56d4ecce2401afcb56c2ccea9697d15",
+        "new_C_credit": 0
+      },
+      "SDK_reference": {
+        "name": "ApplyMatrixLV",
+        "address": "0x800eba7c",
+        "size": 352,
+        "target_sha256": "704b7d8ebd6995ceb4134b7c68371678756cff1becec9850d930302d8aeabd02",
+        "extent_kind": "whole_native_reference_only",
+        "new_C_credit": 0
+      },
+      "source_API_profile_unchanged": true,
+      "new_provider_credit": 0
+    },
+    {
+      "name": "EGSFrameTransformVector",
+      "version": "SCES_019.11_MAIN",
+      "original_executable_sha256": "059c6cbfabe686555b4bb45c61c3116b42eadbf1ac9c94b10ae4416891c38a95",
+      "address": "0x800de060",
+      "size": 88,
+      "target_sha256": "4969c0640ab505d2aae828929baf953545f41e5eb315c636cdeb24690e912e7a",
+      "compiled_sha256": "4969c0640ab505d2aae828929baf953545f41e5eb315c636cdeb24690e912e7a",
+      "first_report": {
+        "path": "local/probes/r57-sces_019_11_main-frame_transform_vector/results.json",
+        "sha256": "bc13594e44ee3beb9a1a29265c991628c2e6c295405ddc63c9236d4be33fdaa1"
+      },
+      "canonical_provider": {
+        "name": "EGSFrameGetRotationMatrix",
+        "address": "0x800dc0f0",
+        "size": 500,
+        "target_sha256": "21f7395c2171150fd36c41419b4bb91f5c80e539f7fe6b4b4612a6d0923162cf",
+        "new_C_credit": 0
+      },
+      "SDK_reference": {
+        "name": "ApplyMatrixLV",
+        "address": "0x800eb674",
+        "size": 352,
+        "target_sha256": "704b7d8ebd6995ceb4134b7c68371678756cff1becec9850d930302d8aeabd02",
+        "extent_kind": "whole_native_reference_only",
+        "new_C_credit": 0
+      },
+      "source_API_profile_unchanged": true,
+      "new_provider_credit": 0
+    },
+    {
+      "name": "EGSFrameTransformPoint",
+      "version": "SCES_019.11_MAIN",
+      "original_executable_sha256": "059c6cbfabe686555b4bb45c61c3116b42eadbf1ac9c94b10ae4416891c38a95",
+      "address": "0x800ddfd0",
+      "size": 144,
+      "target_sha256": "6f78d8908b21c820d9e192536d6c25ed0dc3f79802affd34792a0f513a9e5f6c",
+      "compiled_sha256": "6f78d8908b21c820d9e192536d6c25ed0dc3f79802affd34792a0f513a9e5f6c",
+      "first_report": {
+        "path": "local/probes/r57-sces_019_11_main-frame_transform_point/results.json",
+        "sha256": "d929ea741072f4f96c5200b18c4d51f704932b684f10112fd18527f3b754fce6"
+      },
+      "canonical_provider": {
+        "name": "EGSFrameGetMatrix",
+        "address": "0x800dc2e4",
+        "size": 324,
+        "target_sha256": "ddd649fa0ca20602445d5beecf1da653f6370f729805f77ce32868fc24718d42",
+        "new_C_credit": 0
+      },
+      "SDK_reference": {
+        "name": "ApplyMatrixLV",
+        "address": "0x800eb674",
+        "size": 352,
+        "target_sha256": "704b7d8ebd6995ceb4134b7c68371678756cff1becec9850d930302d8aeabd02",
+        "extent_kind": "whole_native_reference_only",
+        "new_C_credit": 0
+      },
+      "source_API_profile_unchanged": true,
+      "new_provider_credit": 0
+    },
+    {
+      "name": "EGSFrameTransformVector",
+      "version": "SCES_019.12_MAIN",
+      "original_executable_sha256": "9328d77fb8deb83e0c9995fa27932f1928d460dd64c91df11e351545018c9957",
+      "address": "0x800de0d0",
+      "size": 88,
+      "target_sha256": "9df55931dea7fa7f90af9fb77c1fd31956394c1f43016a9b257e201ddc0a84bf",
+      "compiled_sha256": "9df55931dea7fa7f90af9fb77c1fd31956394c1f43016a9b257e201ddc0a84bf",
+      "first_report": {
+        "path": "local/probes/r57-sces_019_12_main-frame_transform_vector/results.json",
+        "sha256": "61400bd09193c0101c286911c78aa9fe3a4633d020131b061d118a9348f75785"
+      },
+      "canonical_provider": {
+        "name": "EGSFrameGetRotationMatrix",
+        "address": "0x800dc160",
+        "size": 500,
+        "target_sha256": "28e799f13c84699813b5b1b26c7f570811de758cbbc15cd2b65d9445b1db9728",
+        "new_C_credit": 0
+      },
+      "SDK_reference": {
+        "name": "ApplyMatrixLV",
+        "address": "0x800eb6e4",
+        "size": 352,
+        "target_sha256": "704b7d8ebd6995ceb4134b7c68371678756cff1becec9850d930302d8aeabd02",
+        "extent_kind": "whole_native_reference_only",
+        "new_C_credit": 0
+      },
+      "source_API_profile_unchanged": true,
+      "new_provider_credit": 0
+    },
+    {
+      "name": "EGSFrameTransformPoint",
+      "version": "SCES_019.12_MAIN",
+      "original_executable_sha256": "9328d77fb8deb83e0c9995fa27932f1928d460dd64c91df11e351545018c9957",
+      "address": "0x800de040",
+      "size": 144,
+      "target_sha256": "c35a7e0d145464d3ac80ebba41bdfd0045335083e0d37b5e686d5d10362eeb69",
+      "compiled_sha256": "c35a7e0d145464d3ac80ebba41bdfd0045335083e0d37b5e686d5d10362eeb69",
+      "first_report": {
+        "path": "local/probes/r57-sces_019_12_main-frame_transform_point/results.json",
+        "sha256": "be5f2ed9dcc52be97ce41cd1752f63529ec4ff417ea2b4179aea227e9823d85e"
+      },
+      "canonical_provider": {
+        "name": "EGSFrameGetMatrix",
+        "address": "0x800dc354",
+        "size": 324,
+        "target_sha256": "4050111d1021cf898f3f450cc8fd27418321ee0db67aaeaa93bf9a364ee5ce71",
+        "new_C_credit": 0
+      },
+      "SDK_reference": {
+        "name": "ApplyMatrixLV",
+        "address": "0x800eb6e4",
+        "size": 352,
+        "target_sha256": "704b7d8ebd6995ceb4134b7c68371678756cff1becec9850d930302d8aeabd02",
+        "extent_kind": "whole_native_reference_only",
+        "new_C_credit": 0
+      },
+      "source_API_profile_unchanged": true,
+      "new_provider_credit": 0
+    },
+    {
+      "name": "EGSFrameTransformVector",
+      "version": "SCES_019.13_MAIN",
+      "original_executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+      "address": "0x800de470",
+      "size": 88,
+      "target_sha256": "3baba2f0fc10464b6d3bec82bb4ed280139f73c7342e49449074e44f1da67b61",
+      "compiled_sha256": "3baba2f0fc10464b6d3bec82bb4ed280139f73c7342e49449074e44f1da67b61",
+      "first_report": {
+        "path": "local/probes/r57-sces_019_13_main-frame_transform_vector/results.json",
+        "sha256": "bfd15b16d81ef482b5134926daed8a3f504980162fd7e1190f19fd894ef55bc7"
+      },
+      "canonical_provider": {
+        "name": "EGSFrameGetRotationMatrix",
+        "address": "0x800dc500",
+        "size": 500,
+        "target_sha256": "53000dab4aafbc7a2e3371f955f1fb668b89abfd7018e4c9729e165e6f999c81",
+        "new_C_credit": 0
+      },
+      "SDK_reference": {
+        "name": "ApplyMatrixLV",
+        "address": "0x800ebac4",
+        "size": 352,
+        "target_sha256": "704b7d8ebd6995ceb4134b7c68371678756cff1becec9850d930302d8aeabd02",
+        "extent_kind": "whole_native_reference_only",
+        "new_C_credit": 0
+      },
+      "source_API_profile_unchanged": true,
+      "new_provider_credit": 0
+    },
+    {
+      "name": "EGSFrameTransformPoint",
+      "version": "SCES_019.13_MAIN",
+      "original_executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+      "address": "0x800de3e0",
+      "size": 144,
+      "target_sha256": "176eb99bacc7fbc7e3dbe510185b91a790cfd084ed93d3f5cd5e7df8b30a4f78",
+      "compiled_sha256": "176eb99bacc7fbc7e3dbe510185b91a790cfd084ed93d3f5cd5e7df8b30a4f78",
+      "first_report": {
+        "path": "local/probes/r57-sces_019_13_main-frame_transform_point/results.json",
+        "sha256": "f8a1c3f66988deb8a3b77d882ccfde0f673dbf35bc31e3c0176fb31473d2841f"
+      },
+      "canonical_provider": {
+        "name": "EGSFrameGetMatrix",
+        "address": "0x800dc6f4",
+        "size": 324,
+        "target_sha256": "1c86c896a21634e930958f5c77753d261574fe25512bf0ecf289aa07e54126e3",
+        "new_C_credit": 0
+      },
+      "SDK_reference": {
+        "name": "ApplyMatrixLV",
+        "address": "0x800ebac4",
+        "size": 352,
+        "target_sha256": "704b7d8ebd6995ceb4134b7c68371678756cff1becec9850d930302d8aeabd02",
+        "extent_kind": "whole_native_reference_only",
+        "new_C_credit": 0
+      },
+      "source_API_profile_unchanged": true,
+      "new_provider_credit": 0
+    },
+    {
+      "name": "EGSFrameTransformVector",
+      "version": "SCES_019.14_MAIN",
+      "original_executable_sha256": "033855451bee8b18dc00d99e0ec8586be880f00f644b687bcd01dbbc11edd45e",
+      "address": "0x800de568",
+      "size": 88,
+      "target_sha256": "3335794aeddd18dcc023ed2744edb88102e28514047adb1a8d1f8b70baa32167",
+      "compiled_sha256": "3335794aeddd18dcc023ed2744edb88102e28514047adb1a8d1f8b70baa32167",
+      "first_report": {
+        "path": "local/probes/r57-sces_019_14_main-frame_transform_vector/results.json",
+        "sha256": "d9e489c03c4bcc70f750a0e21315de54b23499accbdb9fe60ec4c9231fbeba58"
+      },
+      "canonical_provider": {
+        "name": "EGSFrameGetRotationMatrix",
+        "address": "0x800dc5f8",
+        "size": 500,
+        "target_sha256": "2725cbc4cf0a6207eaf2c39afc43e12f25c2bf432ca5864cfdfbc2432b449376",
+        "new_C_credit": 0
+      },
+      "SDK_reference": {
+        "name": "ApplyMatrixLV",
+        "address": "0x800ebbbc",
+        "size": 352,
+        "target_sha256": "704b7d8ebd6995ceb4134b7c68371678756cff1becec9850d930302d8aeabd02",
+        "extent_kind": "whole_native_reference_only",
+        "new_C_credit": 0
+      },
+      "source_API_profile_unchanged": true,
+      "new_provider_credit": 0
+    },
+    {
+      "name": "EGSFrameTransformPoint",
+      "version": "SCES_019.14_MAIN",
+      "original_executable_sha256": "033855451bee8b18dc00d99e0ec8586be880f00f644b687bcd01dbbc11edd45e",
+      "address": "0x800de4d8",
+      "size": 144,
+      "target_sha256": "377f75c22124f2dbb02f2b6fc0beb0850ec37750e4ffed7716b6035a1f77c918",
+      "compiled_sha256": "377f75c22124f2dbb02f2b6fc0beb0850ec37750e4ffed7716b6035a1f77c918",
+      "first_report": {
+        "path": "local/probes/r57-sces_019_14_main-frame_transform_point/results.json",
+        "sha256": "a9ab289010ed8d94f1b70081f06ddf2daf3659479a7459197ce7e9f8e4133a62"
+      },
+      "canonical_provider": {
+        "name": "EGSFrameGetMatrix",
+        "address": "0x800dc7ec",
+        "size": 324,
+        "target_sha256": "b547c2d41f55e2c09faf06962daf6e4a1349e35a3520cf359ba990ae59a4d323",
+        "new_C_credit": 0
+      },
+      "SDK_reference": {
+        "name": "ApplyMatrixLV",
+        "address": "0x800ebbbc",
+        "size": 352,
+        "target_sha256": "704b7d8ebd6995ceb4134b7c68371678756cff1becec9850d930302d8aeabd02",
+        "extent_kind": "whole_native_reference_only",
+        "new_C_credit": 0
+      },
+      "source_API_profile_unchanged": true,
+      "new_provider_credit": 0
+    }
+  ],
+  "namespace_policy": {
+    "old_guards_preserved": true,
+    "new_trial_variants": 0,
+    "initial1041_observations": {
+      "path": "local/category_tooling/regional_frames_namespace.json",
+      "sha256": "0b8a23b87381c85a2549ed2ffdfb9a590f4ff41b673046d875d137779aac3eb8"
+    },
+    "explicit_other_executable_adjudication": {
+      "path": "local/category_tooling/regional_frames_namespace_adjudication.json",
+      "sha256": "41057f215e9b212f3a8939525b41a8773ec409fd49a518e090703eccee856796"
+    },
+    "frozen194_supplement": {
+      "path": "local/main_upstream_followup/regional_guard_review/adjudication_v2.json",
+      "sha256": "c2b9fa2ca5994e1abc28b3842ad709630e82328a9f0fafbf73265583e40630c1"
+    },
+    "scope": "994 observations resolved through explicit original/config/source JSON provenance, plus47 through exact pinned194 report and all194 whole-original hashes. Preserve anonymous labels and all maximum US emitted extents; no source retry or same-build hold waiver."
+  },
+  "upstream_main_reuse": {
+    "new_functions": 3,
+    "new_bytes": 408,
+    "total_functions": 64,
+    "total_bytes": 4100,
+    "remaining_non_abort_source_work_items": 1265
+  },
+  "overlay_policy": "No new overlay C, Data credit or scope expansion in this batch. Published5 MOVIE/84B and all supported Code/Data categories remain separate. Private DMA36/SUBWAY40 proofs, queued native scopes and all overlay nonmatches stay outside current credit.",
+  "private_overlay_guard_snapshots": [
+    {
+      "path": "local/overlay_system_scope/system_original_emitted_registry_v3.json",
+      "sha256": "84fc93c473697274ac4fef2b7155b34a50dd5dbbd00fef5d789cd049375c7102"
+    },
+    {
+      "path": "local/overlay_mission_scope/own_original_emitted_registry_v4.json",
+      "sha256": "8d30c3f173770e16f3bdcce5fb57245dad67a426de51f528f72555a468d2a105"
+    }
+  ],
+  "exclusions": [
+    "No SDK/GTE/provider algorithm, original data initialization or new data allocation credited.",
+    "Regional builds and supplied US identity alias verify shared source, not extra unique reconstructions.",
+    "Disc images, extracts, MAP data, compiler binaries, generated objects and original payloads remain local/ignored.",
+    "Production fixtures certify selected callers with explicit ordinary-RAM, platform and single-thread/native-span boundaries; no complete game/MMIO/fault/concurrency certificate."
+  ]
+}

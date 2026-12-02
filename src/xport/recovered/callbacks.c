@@ -5,6 +5,21 @@ sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const uint32 *args, ui
 {
     switch (target)
     {
+    case 0x800dcbbcu:
+        if (argc < 5u || args == NULL) return -5;
+        if (result) *result = (uint32)sf_EGSFrameGetLocalAxes(args[0], args[1], args[2], args[3], args[4]);
+        else (void)sf_EGSFrameGetLocalAxes(args[0], args[1], args[2], args[3], args[4]);
+        return 1;
+    case 0x800dd8c0u:
+        if (argc < 4u || args == NULL) return -4;
+        if (result) *result = (uint32)sf_EGSFrameTransformPoint((sint32)args[0], args[1], args[2], args[3]);
+        else (void)sf_EGSFrameTransformPoint((sint32)args[0], args[1], args[2], args[3]);
+        return 1;
+    case 0x800dd950u:
+        if (argc < 4u || args == NULL) return -4;
+        if (result) *result = (uint32)sf_EGSFrameTransformVector((sint32)args[0], args[1], args[2], (sint32)args[3]);
+        else (void)sf_EGSFrameTransformVector((sint32)args[0], args[1], args[2], (sint32)args[3]);
+        return 1;
     case 0x8005B438u:
         if (argc < 4u || args == NULL) return -4;
         *result = (uint32)sf_NPCPathDeltaToAction(args[0], args[1], args[2], args[3]);

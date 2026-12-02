@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 1.8078462,
+    "fuzzy_match_percent": 1.8496509,
     "total_code": "975968",
-    "matched_code": "17644",
-    "matched_code_percent": 1.8078461,
+    "matched_code": "18052",
+    "matched_code_percent": 1.8496507,
     "matched_data_percent": 100.0,
-    "total_functions": 1766,
-    "matched_functions": 181,
-    "matched_functions_percent": 10.24915,
+    "total_functions": 1768,
+    "matched_functions": 184,
+    "matched_functions_percent": 10.40724,
     "complete_data_percent": 100.0,
-    "total_units": 272
+    "total_units": 276
   },
   "units": [
     {
@@ -14572,25 +14572,64 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800DD25C",
+      "name": "core/EGSFrameGetLocalAxes",
       "measures": {
-        "total_code": "4456",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "176",
+        "matched_code": "176",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 10,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "4456",
+          "size": "176",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800DD25C",
-          "size": "800",
+          "name": "EGSFrameGetLocalAxes",
+          "size": "176",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/frame_local_axes.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_800DD30C",
+      "measures": {
+        "total_code": "3156",
+        "matched_data_percent": 100.0,
+        "total_functions": 6,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "3156",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "unidentified_code_800DD30C",
+          "size": "624",
           "metadata": {},
           "address": "0"
         },
@@ -14598,55 +14637,153 @@
           "name": "sub_800DD57C",
           "size": "136",
           "metadata": {},
-          "address": "800"
+          "address": "624"
         },
         {
           "name": "sub_800DD604",
           "size": "376",
           "metadata": {},
-          "address": "936"
+          "address": "760"
         },
         {
           "name": "sub_800DD77C",
           "size": "436",
           "metadata": {},
-          "address": "1312"
+          "address": "1136"
         },
         {
           "name": "sub_800DD930",
           "size": "468",
           "metadata": {},
-          "address": "1748"
+          "address": "1572"
         },
         {
           "name": "sub_800DDB04",
           "size": "1116",
           "metadata": {},
-          "address": "2216"
-        },
+          "address": "2040"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/EGSFrameTransformPoint",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "144",
+        "matched_code": "144",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_800DDF60",
+          "name": ".text",
           "size": "144",
-          "metadata": {},
-          "address": "3332"
-        },
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
-          "name": "sub_800DDFF0",
-          "size": "568",
+          "name": "EGSFrameTransformPoint",
+          "size": "144",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "3476"
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/frame_transform_point.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/EGSFrameTransformVector",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "88",
+        "matched_code": "88",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "88",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSFrameTransformVector",
+          "size": "88",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/frame_transform_vector.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_800DE048",
+      "measures": {
+        "total_code": "892",
+        "matched_data_percent": 100.0,
+        "total_functions": 3,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "892",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "unidentified_code_800DE048",
+          "size": "480",
+          "metadata": {},
+          "address": "0"
         },
         {
           "name": "sub_800DE228",
           "size": "172",
           "metadata": {},
-          "address": "4044"
+          "address": "480"
         },
         {
           "name": "sub_800DE2D4",
           "size": "240",
           "metadata": {},
-          "address": "4216"
+          "address": "652"
         }
       ],
       "metadata": {
@@ -18954,16 +19091,16 @@
       "id": "core",
       "name": "Main executable",
       "measures": {
-        "fuzzy_match_percent": 1.8078462,
+        "fuzzy_match_percent": 1.8496509,
         "total_code": "975968",
-        "matched_code": "17644",
-        "matched_code_percent": 1.8078461,
+        "matched_code": "18052",
+        "matched_code_percent": 1.8496507,
         "matched_data_percent": 100.0,
-        "total_functions": 1766,
-        "matched_functions": 181,
-        "matched_functions_percent": 10.24915,
+        "total_functions": 1768,
+        "matched_functions": 184,
+        "matched_functions_percent": 10.40724,
         "complete_data_percent": 100.0,
-        "total_units": 272
+        "total_units": 276
       }
     }
   ]

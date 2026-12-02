@@ -189,7 +189,7 @@ def test_dispatcher_rejects_short_arguments(native):
     result = ctypes.c_uint32(0xdeadbeef)
     for function in MANIFEST['functions']:
         if function['name'] in reused:
-            assert function.get('test_kind') in ('upstream_named_reuse', 'device_clock', 'point_source_control', 'device_sdk_wrappers', 'tangent_caller', 'display_movie'), function['name']
+            assert function.get('test_kind') in ('upstream_named_reuse', 'device_clock', 'point_source_control', 'device_sdk_wrappers', 'tangent_caller', 'display_movie', 'frame_followup'), function['name']
             assert function.get('argument_count') == reused[function['name']]['argument_count'], function['name']
         if function.get('argument_count') == 0:
             continue  # Getters legitimately accept argc=0 and a null args pointer.

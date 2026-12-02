@@ -1790,6 +1790,78 @@
       "compiler": "gcc-2.7.2-cdk",
       "target_sha256": "dd616e8917b693dbca6e24602e76db75228e39d8c8f96837a83ac60a8878111e",
       "prototype_target_sha256": "3a34b6b92740d149ef03c0502787b4e277b1194cc8228d1630997ff9d2c5ea13"
+    },
+    {
+      "name": "EGSFrameGetLocalAxes",
+      "upstream_name": "sub_800DCBBC",
+      "upstream_file": "src/game_batch32.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "bf0f6cb076b7a513fb77d4b06bf23f9b60e32068814f5e435786fbaa97d30d16",
+      "native_definition_sha256": "a8b79d160dac6dd447bc9474c0bdf5ce346d022a1964365275aca4de2f8512e7",
+      "guest_definition_sha256": "d5d656d1788ec123035592d341cb9b54d033541f1690dfc4e501f2e4c12ea085",
+      "retail": "0x800dcbbc",
+      "prototype": "0x800d67dc",
+      "size": 176,
+      "argument_count": 5,
+      "returns_value": true,
+      "declared_native_signature": "int32_t EGSFrameGetLocalAxes(SfAddress frame,SfAddress relative,SfVector3 *x_axis,SfVector3 *y_axis,SfVector3 *z_axis)",
+      "declared_guest_signature": "sint32 sf_EGSFrameGetLocalAxes(uint32 frame,uint32 relative,uint32 x_axis,uint32 y_axis,uint32 z_axis)",
+      "body_transformations": [
+        "Preserve retained algorithm and access order using existing matrix/vector address views and guest scratch encoder.",
+        "Original routine names are confirmed by prototype symbols. Role names, formal type carriers and source grouping remain authored.",
+        "Twelve first native/guest US/prototype builds exact; opaque matrix providers receive no new SDK/GTE algorithm or data credit."
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "4500bfd4c78040d329b5408ecfd76e59d817b6709a19ff3a788fda89847c608f",
+      "prototype_target_sha256": "6f852bef4ea42132283e98bb5bb775d9b6da94db5c95b1411cf6cca035283734"
+    },
+    {
+      "name": "EGSFrameTransformPoint",
+      "upstream_name": "sub_800DD8C0",
+      "upstream_file": "src/game_batch51.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "9656280ae1b67f2059042a7941a045677989f953c9783edcf284fe44e7bcb8c1",
+      "native_definition_sha256": "2f68f8b944f01bc3e516cddc104e218898e7b34a1baca711cc9689ae7f82cbdf",
+      "guest_definition_sha256": "a128274825ea2ab6fdb84e7768ca6658756ab8e33cbe772d5183daffcfa6a09f",
+      "retail": "0x800dd8c0",
+      "prototype": "0x800d74e0",
+      "size": 144,
+      "argument_count": 4,
+      "returns_value": true,
+      "declared_native_signature": "int32_t EGSFrameTransformPoint(const SfVector3 *point,SfAddress frame,SfAddress relative,SfVector3 *output)",
+      "declared_guest_signature": "sint32 sf_EGSFrameTransformPoint(sint32 point,uint32 frame,uint32 relative,uint32 output)",
+      "body_transformations": [
+        "Preserve retained algorithm and access order using existing matrix/vector address views and guest scratch encoder.",
+        "Original routine names are confirmed by prototype symbols. Role names, formal type carriers and source grouping remain authored.",
+        "Twelve first native/guest US/prototype builds exact; opaque matrix providers receive no new SDK/GTE algorithm or data credit."
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "88897ba914f9cbd4c89aee12436d52421836c4b749584fd0235c0a86e11ceecd",
+      "prototype_target_sha256": "711d7589da36c02c35a02afd9778000b61c25e81df2c55a1a1d2386b109bfe3c"
+    },
+    {
+      "name": "EGSFrameTransformVector",
+      "upstream_name": "sub_800DD950",
+      "upstream_file": "src/game_batch54.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "ed6708817c04a89f1b36145b421f1ea11acc12c31141be3b24ea95ed8acfe5f3",
+      "native_definition_sha256": "097dc785653756a23227b40363fd42e28c1b9be15366a19014f6228d0dcb86a4",
+      "guest_definition_sha256": "67dcabe9405aea249233b7fc3be87f132eb75d9a48e3ca05cea49ef60d8d9178",
+      "retail": "0x800dd950",
+      "prototype": "0x800d7570",
+      "size": 88,
+      "argument_count": 4,
+      "returns_value": true,
+      "declared_native_signature": "int32_t EGSFrameTransformVector(const SfVector3 *point,SfAddress frame,SfAddress relative,SfVector3 *output)",
+      "declared_guest_signature": "sint32 sf_EGSFrameTransformVector(sint32 point,uint32 frame,uint32 relative,sint32 output)",
+      "body_transformations": [
+        "Preserve retained algorithm and access order using existing matrix/vector address views and guest scratch encoder.",
+        "Original routine names are confirmed by prototype symbols. Role names, formal type carriers and source grouping remain authored.",
+        "Twelve first native/guest US/prototype builds exact; opaque matrix providers receive no new SDK/GTE algorithm or data credit."
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "bbc99d6ba192fe9cad8e145e1ed243d4b860a746a054decd9a0576ee76090bcb",
+      "prototype_target_sha256": "4081e9eca492a3fc9ccaf56033116346c349be613096ffda8be118b19e71210a"
     }
   ],
   "notes": [
@@ -2099,6 +2171,21 @@
       "name": "EGSDisplayAddMovie",
       "path": "src/xport/game_batch60.c",
       "function": "sf_EGSDisplayAddMovie"
+    },
+    {
+      "name": "EGSFrameGetLocalAxes",
+      "path": "src/xport/recovered/frame_local_axes.c",
+      "function": "sf_EGSFrameGetLocalAxes"
+    },
+    {
+      "name": "EGSFrameTransformPoint",
+      "path": "src/xport/recovered/frame_transform_point.c",
+      "function": "sf_EGSFrameTransformPoint"
+    },
+    {
+      "name": "EGSFrameTransformVector",
+      "path": "src/xport/recovered/frame_transform_vector.c",
+      "function": "sf_EGSFrameTransformVector"
     }
   ],
   "definition_consolidations": [

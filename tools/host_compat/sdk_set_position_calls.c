@@ -12,6 +12,7 @@ SF_API void sf_test_sdk_set_position_configure(const uint32_t *values)
 }
 SF_API uint32_t sf_test_sdk_set_position_count(void){return count;}
 SF_API uintptr_t sf_test_sdk_set_position_event(uint32_t i){return i<7?event[i]:0;}
+#ifndef SF_REAL_FRAME_TRANSFORM_POINT
 int32_t EGSFrameTransformPoint(const SfVector3 *input,SfAddress from,SfAddress to,SfVector3 *output)
 {
     uint32_t i,values[3];
@@ -26,4 +27,5 @@ int32_t EGSFrameTransformPoint(const SfVector3 *input,SfAddress from,SfAddress t
     for(i=0;i<3;++i)output->word[i]=config[4+i];
     return (int32_t)config[3];
 }
+#endif
 #endif

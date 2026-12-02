@@ -471,22 +471,7 @@ sint32 sf_EGSDisplayGetHMDSector(sint32 a1)
 
 // FUNCTION_MARKER 0x800DD950u 0x800dd950
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sf_EGSFrameTransformVector(sint32 a1, uint32 a2, uint32 a3, sint32 a4)
-{
-    _WORD *native_a2 = SF_DRAFT_PTR(_WORD, a2);
-    _DWORD *native_a3 = SF_DRAFT_PTR(_DWORD, a3);
-    FUNCTION_MARKER(0x800DD950u, "SCUS_942.40");
-    int v5;
-    int v7;
-    int v8;
-    char v10[32];
-
-    v5 = sf_EGSFrameGetRotationMatrix(sf_draft_guest_address(native_a2), sf_draft_guest_address(native_a3), sf_draft_guest_address(v10));
-    v7 = a4;
-    v8 = v5;
-    sf_ApplyMatrixLV(sf_draft_guest_address(v10), a1, v7);
-    return v8;
-}
+/* Accepted implementation has its single owner in recovered/frame_transform_vector.c. */
 
 // FUNCTION_MARKER 0x800C777Cu 0x800c777c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */

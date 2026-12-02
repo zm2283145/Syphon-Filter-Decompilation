@@ -18,12 +18,12 @@ def native():
 
 @pytest.fixture(scope='session')
 def sdk_contract_native():
-    return ctypes.CDLL(str(build(sdk_math_contract=True)))
+    return ctypes.CDLL(str(build(sdk_math_contract=True, stub_transform_point=True)))
 
 
 @pytest.fixture(scope='session')
 def prototype_sdk_contract_native():
-    return ctypes.CDLL(str(build(prototype=True, sdk_math_contract=True)))
+    return ctypes.CDLL(str(build(prototype=True, sdk_math_contract=True, stub_transform_point=True)))
 
 
 @pytest.fixture(scope='session')

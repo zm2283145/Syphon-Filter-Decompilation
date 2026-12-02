@@ -3,7 +3,7 @@
 [![ByteMatch](https://bytematch.dev/zm2283145/SyphonFilter-xport.svg?version=SCUS_942.40_MAIN&category=core&label=Main%20core%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/SyphonFilter-xport/SCUS_942.40_MAIN?category=core)
 
 The PS1 matching build produces a genuine objdiff report for ByteMatch.
-Current main-core coverage: **21,324 / 975,656 bytes (2.1856%)**, from 223
+Current main-core coverage: **21,732 / 975,656 bytes (2.2274%)**, from 226
 exactly matching C routines. The `core` category retains this main-executable scope.
 The two supplied US builds also report separate Code/Data categories for all
 18 overlays; mission categories explicitly contain partial supported scopes.
@@ -16,14 +16,14 @@ Each has independent fingerprints, regional linker bindings and a CI report.
 
 | Supplied build | Tracker version | Exact C routines | Main-core exact bytes |
 | --- | --- | ---: | ---: |
-| US supplied base | `SCUS_942.40_MAIN` | 223 | 21,324 / 975,656 (2.1856%) |
-| US v1.1 (identical executable) | `SCUS_942.40_REV1_MAIN` | 223 | 21,324 / 975,656 (2.1856%) |
-| Japan | `SLPS_022.16_MAIN` | 181 | 17,644 / 975,968 (1.8078%) |
-| PAL English | `SCES_019.10_MAIN` | 179 | 17,552 / 977,116 (1.7963%) |
-| PAL French | `SCES_019.11_MAIN` | 180 | 17,572 / 975,400 (1.8015%) |
-| PAL German | `SCES_019.12_MAIN` | 180 | 17,572 / 975,372 (1.8016%) |
-| PAL Italian | `SCES_019.13_MAIN` | 179 | 17,552 / 976,424 (1.7976%) |
-| PAL Spanish | `SCES_019.14_MAIN` | 179 | 17,552 / 976,424 (1.7976%) |
+| US supplied base | `SCUS_942.40_MAIN` | 226 | 21,732 / 975,656 (2.2274%) |
+| US v1.1 (identical executable) | `SCUS_942.40_REV1_MAIN` | 226 | 21,732 / 975,656 (2.2274%) |
+| Japan | `SLPS_022.16_MAIN` | 184 | 18,052 / 975,968 (1.8497%) |
+| PAL English | `SCES_019.10_MAIN` | 182 | 17,960 / 977,116 (1.8381%) |
+| PAL French | `SCES_019.11_MAIN` | 183 | 17,980 / 975,400 (1.8433%) |
+| PAL German | `SCES_019.12_MAIN` | 183 | 17,980 / 975,372 (1.8434%) |
+| PAL Italian | `SCES_019.13_MAIN` | 182 | 17,960 / 976,424 (1.8394%) |
+| PAL Spanish | `SCES_019.14_MAIN` | 182 | 17,960 / 976,424 (1.8394%) |
 
 The US v1.1 entry is an explicit whole-executable identity alias of the supplied
 base inputs. Shared version totals are not additional unique reconstruction
@@ -59,26 +59,26 @@ not every regional release or disc bearing the same version label.
   existing functions now occupy files identified by bounded original assertions.
 - All 35 confirmed original relative source paths represented; unassigned paths
   are explicitly labeled, uncompiled placeholders.
-- 223 camera, joystick, animation, frame, interface, texture, text,
+- 226 camera, joystick, animation, frame, interface, texture, text,
   pickup, target, physics, file, archive, list, memory, music, math, display, save and SDK
   routines reconstructed or reused and compared with original MIPS code,
-  including adapters and dispatch. 222 have prototype counterparts; one transform wrapper
+  including adapters and dispatch. 225 have prototype counterparts; one transform wrapper
   is verified only in the supplied retail builds.
-- All 223 compile and link to the exact supplied retail bytes at their
+- All 226 compile and link to the exact supplied retail bytes at their
   original addresses using the pinned PS1 toolchain.
-- The report lists 1,981 provisional main-core code spans: 223 matched
-  and 1,758 unmatched. Seventeen spans begin at explicitly unidentified boundaries
+- The report lists 1,982 provisional main-core code spans: 226 matched
+  and 1,756 unmatched. Eighteen spans begin at explicitly unidentified boundaries
   after reconstructed functions. This is not the final game function count.
 - Report units are build groups, not a count of original source files or tasks.
   Build groups include unknown ranges containing many function spans.
 
-The upstream-first audit has verified 61 existing main implementations, adding 3,692
+The upstream-first audit has verified 64 existing main implementations, adding 4,100
 exact bytes. The [source census](docs/UPSTREAM_SOURCE_CENSUS.md) separately
 records source presence, duplicates, placeholders and remaining work. Its counts
 do not certify additional matching code.
 Retained source remains evidence for executable-led reconstruction; source
 presence alone is not proof of a match.
-The current backlog contains 1,268 non-abort source work items. The historical
+The current backlog contains 1,265 non-abort source work items. The historical
 bounded256-byte CPU-leaf audit records25 raw-equal candidates,117 retained-source
 nonmatches and19 context blockers, not current unfulfilled routine counts.
 The SDK coordinate initializer now has a separately reconstructed exact native

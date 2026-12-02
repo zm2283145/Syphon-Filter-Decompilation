@@ -1,6 +1,6 @@
 {
   "version": "SCES_019.12_MAIN",
-  "source_digest": "37b72ffc9115139368becd6f45e41fd655e1cf5bbe021395ae4f2db2f4524f94",
+  "source_digest": "cffbd5f99f7cdc43c5e16ffdd5754db578b48338b2032c5b83ce62558f130946",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -2358,6 +2358,42 @@
       "target_size": 76,
       "compiled_size": 76,
       "compiled_sha256": "dd9fb34db097d861e61a7e941d39278ba6aa9d93a14a204b2465dbb4418a2373",
+      "exact": true
+    },
+    {
+      "name": "EGSFrameGetLocalAxes",
+      "source_path": "src/recovered/frame_local_axes.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800dd33c",
+      "target_size": 176,
+      "compiled_size": 176,
+      "compiled_sha256": "de46e3ef68b56242f401abce5e0ae55ee081df1491f6f0bd7efc7179dc91c8fe",
+      "exact": true
+    },
+    {
+      "name": "EGSFrameTransformVector",
+      "source_path": "src/recovered/frame_transform_vector.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800de0d0",
+      "target_size": 88,
+      "compiled_size": 88,
+      "compiled_sha256": "9df55931dea7fa7f90af9fb77c1fd31956394c1f43016a9b257e201ddc0a84bf",
+      "exact": true
+    },
+    {
+      "name": "EGSFrameTransformPoint",
+      "source_path": "src/recovered/frame_transform_point.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800de040",
+      "target_size": 144,
+      "compiled_size": 144,
+      "compiled_sha256": "c35a7e0d145464d3ac80ebba41bdfd0045335083e0d37b5e686d5d10362eeb69",
       "exact": true
     }
   ]

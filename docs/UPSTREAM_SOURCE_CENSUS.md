@@ -16,9 +16,9 @@ At the pinned commit the upstream supplies164 C files,2,217 parsed C definitions
 Image names remain significant. `SCUS_942.40`, `SCUS_942.40.DEP` and overlays are separate marker contexts. A bare `sub_XXXXXXXX` identifier supplies only an address hint, not an image or original-function proof. Source preprocessor alternatives, unused files and native SDK/BIOS/runtime replacements remain source definitions; the project XML list does not establish final linkage, reachability or game behavior. In the pinned project, game_batch38.c and game_link_stubs.c are unlisted; most same-image duplicates are batch35 versus batch38.
 
 The report excludes source entries inside configured matching spans, including
-interior addresses. The current 223-slot snapshot leaves 1,268 non-abort source
-work items: 1,153 marked main addresses and 115 identifier hints. Of these,
-405 have naming-manifest associations and 863 remain unnamed. Another 109
+interior addresses. The current 226-slot snapshot leaves 1,265 non-abort source
+work items: 1,150 marked main addresses and 115 identifier hints. Of these,
+402 have naming-manifest associations and 863 remain unnamed. Another 109
 explicit abort-only addresses are separate. The 19 DEP-context addresses also
 remain separate; 17 lie outside configured spans. These work items are not a
 proven game function census. The earlier 153-slot snapshot had 1,330 remaining
@@ -75,6 +75,17 @@ The existing vector-normalization provider remains an opaque boundary, with no
 additional GTE algorithm or data credit. Its original prototype function name
 is confirmed; the `s/npc.c` source association remains name-prefix inference.
 All eight retail entries independently compile the same caller source.
+
+Three retained frame callers add408 exact main bytes, bringing reuse to64
+implementations /4,100B: `EGSFrameGetLocalAxes`176,
+`EGSFrameTransformPoint`144 and `EGSFrameTransformVector`88. All three retain
+prototype-backed names and exact native/guest bodies in both original builds.
+The same native source also matches all six regional counterparts. Frame and
+SDK provider boundaries are explicit; no new GTE mathematics or provider/data
+credit follows from a caller match. Source grouping and role-based identifiers
+are authored; original declarations, local names and translation units remain
+unknown. Normal host builds select the recovered Point caller, while explicit
+camera/SetPosition contract profiles preserve their independent provider tests.
 
 Five retained MOVIE overlay functions separately contribute 84 exact bytes.
 They are outside this main-core worklist and have their own typed overlay

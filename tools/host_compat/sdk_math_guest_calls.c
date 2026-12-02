@@ -1,7 +1,7 @@
 /* Explicit unverified SDK hooks bridge guest32 to resolved native pointers. */
 #include "game_draft.h"
 #include "sf/recovered.h"
-#ifndef SF_FRAME_SDK_CONTRACT_TEST
+#if !defined(SF_FRAME_SDK_CONTRACT_TEST) && !defined(SF_REAL_FRAME_TRANSFORM_POINT)
 sint32 sf_EGSFrameTransformPoint(sint32 input,uint32 from,uint32 to,uint32 output)
 {
     return EGSFrameTransformPoint(SF_DRAFT_PTR(SfVector3,(uint32)input),from,to,SF_DRAFT_PTR(SfVector3,output));

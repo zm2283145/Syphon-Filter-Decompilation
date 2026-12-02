@@ -324,30 +324,7 @@ sint32 sf_EGSFrameSetRotationYXZ(sint32 a1, sint32 a2, sint32 a3)
     return sf_EGSFrameSetRotationMatrix(a1, (uint32)a2, sf_draft_guest_address(matrix));
 }
 
-sint32 sf_EGSFrameGetLocalAxes(uint32 a1, uint32 a2, uint32 a3, uint32 a4, uint32 a9)
-{
-    FUNCTION_MARKER(0x800DCBBCu, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    _WORD *a1_view = SF_DRAFT_PTR(_WORD, a1);
-    _DWORD *a2_view = SF_DRAFT_PTR(_DWORD, a2);
-    _DWORD *a3_view = SF_DRAFT_PTR(_DWORD, a3);
-    _DWORD *a4_view = SF_DRAFT_PTR(_DWORD, a4);
-    _DWORD *a9_view = SF_DRAFT_PTR(_DWORD, a9);
-    int result;
-    __int16 v12[16];
-    sf_EGSFrameGetRotationMatrix(sf_draft_guest_address(a1_view), sf_draft_guest_address(a2_view), sf_draft_guest_address(v12));
-    *a3_view = v12[0];
-    a3_view[1] = v12[3];
-    a3_view[2] = v12[6];
-    *a4_view = v12[1];
-    a4_view[1] = v12[4];
-    a4_view[2] = v12[7];
-    *a9_view = v12[2];
-    a9_view[1] = v12[5];
-    result = 0;
-    a9_view[2] = v12[8];
-    return result;
-}
+/* Accepted implementation has its single owner in recovered/frame_local_axes.c. */
 
 sint32 sub_80083750(sint32 a1, sint16 a2, sint16 a3)
 {

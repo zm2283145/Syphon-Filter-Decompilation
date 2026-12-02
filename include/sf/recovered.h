@@ -258,7 +258,7 @@ SF_API int32_t EGSFrameGetPosition(const SfFrame *frame,const SfFrame *relative,
 SF_API int32_t EGSFrameSetPosition(SfFrame *frame,SfAddress relative,const SfVector3 *position);
 SF_API int32_t EGSFrameGetOrientation(SfAddress frame,SfAddress relative,SfVector3 *orientation);
 SF_API int32_t EGSFrameGetRotationMatrix(SfMatrix32 *frame,SfMatrix32 *relative,SfMatrix32 *output);
-int32_t EGSFrameTransformPoint(const SfVector3 *input,SfAddress from,SfAddress to,SfVector3 *output);
+SF_API int32_t EGSFrameTransformPoint(const SfVector3 *input,SfAddress from,SfAddress to,SfVector3 *output);
 SF_API int32_t EGSMath_MatrixInvert(const SfFrame *input,SfMatrix32 *output);
 int32_t ApplyMatrixLV(SfMatrix32 *matrix,const SfVector3 *input,SfVector3 *output);
 int32_t TransposeMatrix(SfMatrix32 *input,SfMatrix32 *output);
@@ -661,6 +661,20 @@ extern uint32_t gPointSourceList[];
 #endif
 SF_API uint32_t EGSDisplayPointSourceOn(uint32_t slot);
 SF_API uint32_t EGSDisplayPointSourceOff(uint32_t slot);
+
+
+/* Authored frame caller context; prototype names do not recover formal types. */
+SF_API int32_t EGSFrameGetLocalAxes(SfAddress frame,SfAddress relative,SfVector3 *x_axis,SfVector3 *y_axis,SfVector3 *z_axis);
+SF_API int32_t EGSFrameTransformVector(const SfVector3 *point,SfAddress frame,SfAddress relative,SfVector3 *output);
+#ifdef SF_PS1_MATCHING
+#define SF_FRAME_ROTATION(frame,relative,matrix) EGSFrameGetRotationMatrix((SfMatrix32 *)(uintptr_t)(frame),(SfMatrix32 *)(uintptr_t)(relative),(matrix))
+#define SF_FRAME_R32(pointer,index) (((const uint32_t *)(pointer))[index])
+#define SF_FRAME_W32(pointer,index,value) (((uint32_t *)(pointer))[index]=(uint32_t)(value))
+#else
+#define SF_FRAME_ROTATION(frame,relative,matrix) EGSFrameGetRotationMatrix(SF_DRAFT_PTR(SfMatrix32,(frame)),SF_DRAFT_PTR(SfMatrix32,(relative)),(matrix))
+#define SF_FRAME_R32(pointer,index) sf_get_matrix_read_word((const uint8_t *)(pointer)+4u*(index))
+#define SF_FRAME_W32(pointer,index,value) sf_get_matrix_write_word((uint8_t *)(pointer)+4u*(index),(value))
+#endif
 
 SF_API int32_t EGSFrameGetLocalX(SfMatrix32*,SfMatrix32*,SfVector3*);
 SF_API int32_t EGSFrameGetLocalY(SfMatrix32*,SfMatrix32*,SfVector3*);
