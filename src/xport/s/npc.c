@@ -1,5 +1,7 @@
 /* Recovered source layout; see config/source_migration.json for evidence. */
 #include "symbol_addresses.h"
+#include "sf/recovered.h"
+#include "sf/upstream_reuse_context.h"
 #include "game_draft.h"
 
 #include "game_draft.h"
@@ -91,16 +93,15 @@ sint32 sf_NPCPathDeltaToAction(uint32 unused, uint32 context, uint32 point, uint
 {
     uint32 reference, point_x, reference_x, point_z, reference_z;
     uint32 direction[3];
-    FUNCTION_MARKER(0x8005B438u, "SCUS_942.40");
-    reference = r_u32(context + 12u);
-    point_x = sf_character_event_read(point, 4u);
-    reference_x = r_u32(reference);
+    reference = *SF_DRAFT_PTR(uint32, context + 12u);
+    point_x = *SF_DRAFT_PTR(uint32, point);
+    reference_x = *SF_DRAFT_PTR(uint32, reference);
     direction[1] = 0u;
     direction[0] = point_x - reference_x;
-    point_z = sf_character_event_read(point + 8u, 4u);
-    reference_z = r_u32(reference + 8u);
+    point_z = *SF_DRAFT_PTR(uint32, point + 8u);
+    reference_z = *SF_DRAFT_PTR(uint32, reference + 8u);
     direction[2] = point_z - reference_z;
-    return sub_800C720C(sf_draft_guest_address(direction), output);
+    return GTEMath_VectorNormal(SF_UPSTREAM_GUEST_ADDRESS(direction), output);
 }
 
 /* NPCRegPCSound: relocation_unique_candidate; file: name_prefix_inference.

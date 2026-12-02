@@ -97,7 +97,12 @@ def validate_version_report(version, report, root=ROOT):
     from matching import check_report
     check_report(report, config, ledger, root)
     # US-only behavior checks cannot certify an unmatched regional function.
-    return available & {f['name'] for f in ledger['functions'] if f['exact']}
+    exact = {f['name'] for f in ledger['functions'] if f['exact']}
+    if config.get('overlay_matching_inventory') is not None:
+        from overlay_matching import load_ledger
+        overlay = load_ledger(config, root, ledger.get('overlay_matching'))
+        exact.update(f['name'] for f in overlay['functions'])
+    return available & exact
 
 
 def prepare(version, root=ROOT):
@@ -117,8 +122,16 @@ def prepare(version, root=ROOT):
     scoped = version_scope_provenance(version, root)
     if scoped is not None and provenance.get('overlay_scopes') != scoped:
         raise ValueError('Overlay scope provenance changed; regenerate the matching report')
+    if provenance.get('overlay_matching') != version_matching_provenance(version, root):
+        raise ValueError('Overlay compiler provenance changed; regenerate the matching report')
     available = validate_version_report(version, json.loads(raw), root)
     manifest = json.loads((root / 'config/recovered_functions.json').read_text())
+    config = _version_config(version, root)
+    if config and config.get('overlay_matching_inventory') is not None:
+        from overlay_matching import load_matching
+        manifest = dict(manifest, functions=list(manifest['functions']) +
+                        [dict(name=f['name'], retail=f['address'])
+                         for unit in load_matching(config, root) for f in unit['functions']])
     out = root / 'local/build/bytematch' / version
     out.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(report_path, out / 'report.json')
@@ -138,6 +151,30 @@ def version_scope_provenance(version, root=ROOT):
         raise ValueError('Registered matching configuration must stay inside config/')
     from overlay_scopes import scope_provenance
     return scope_provenance(json.loads(path.read_text()), root)
+
+
+def _version_config(version, root):
+    path = root / 'config/bytematch.json'
+    if not path.exists():
+        return None
+    relative = json.loads(path.read_text()).get('matching_configs', {}).get(version)
+    if relative is None:
+        return None
+    path = (root / relative).resolve()
+    if not path.is_relative_to((root / 'config').resolve()) or path.suffix != '.json':
+        raise ValueError('Registered matching configuration must stay inside config/')
+    return json.loads(path.read_text())
+
+
+def version_matching_provenance(version, root=ROOT):
+    config = _version_config(version, root)
+    if not config or config.get('overlay_matching_inventory') is None:
+        return None
+    from overlay_matching import load_ledger, matching_provenance
+    ledger = json.loads((root / 'config/progress' / version / 'build.json').read_text())
+    overlay = load_ledger(config, root, ledger.get('overlay_matching'))
+    canonical = json.dumps(overlay, sort_keys=True, separators=(',', ':')).encode()
+    return dict(manifest=matching_provenance(config, root), compiler_ledger_sha256=hashlib.sha256(canonical).hexdigest())
 
 
 def main():
@@ -168,6 +205,8 @@ def main():
                           origin='objdiff report supplied from a local matching build')
         if scoped := version_scope_provenance(args.version):
             provenance['overlay_scopes'] = scoped
+        if matching := version_matching_provenance(args.version):
+            provenance['overlay_matching'] = matching
         (out / 'provenance.json').write_text(json.dumps(provenance, indent=2) + '\n', newline='\n')
     out = prepare(args.version)
     ready = out is not None

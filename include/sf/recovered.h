@@ -1303,6 +1303,13 @@ SF_API int32_t EGSMath_VectorHalf(const SfVector3 *input,SfVector3 *output);
 
 /* Existing upstream algorithms; address-word ABI and scoped RAM views. */
 SF_API uint32_t sf_EGSDisplayAddMovie(uint32_t display);
+/* Authored address-word API; original object declarations remain unknown. */
+SF_API int32_t NPCPathDeltaToAction(uint32_t unused, uint32_t context,
+                                  uint32_t point, uint32_t output);
+SF_API int32_t sf_NPCPathDeltaToAction(uint32_t unused, uint32_t context,
+                                     uint32_t point, uint32_t output);
+/* Opaque original GTE provider boundary; no normalization implementation credit. */
+SF_API int32_t GTEMath_VectorNormal(uint32_t vector, uint32_t output);
 #include "sf/upstream_named_native_api.h"
 #ifdef SF_PS1_MATCHING
 #include "sf/upstream_reuse_context.h"

@@ -21,6 +21,42 @@ def write_generated(path, text):
     temporary.replace(path)
 
 
+def overlay_host_entries():
+    """US overlay host selection stays separate from the core/prototype registry."""
+    path = ROOT / 'config/overlay_matching.json'
+    if not path.is_file():
+        return []
+    catalog = json.loads(path.read_text())
+    if catalog.get('schema_version') != 1:
+        raise ValueError('Unsupported host overlay inventory')
+    entries = []
+    for bank in catalog['versions'].get('SCUS_942.40_MAIN', []):
+        for entry in bank['functions']:
+            if entry['guest_name'] != 'sf_' + entry['name']:
+                raise ValueError('Unexpected overlay guest alias')
+            for key, folder in [('native_source', 'src/recovered'), ('guest_source', 'src/xport')]:
+                candidate = (ROOT / entry[key]).resolve()
+                if not candidate.is_relative_to((ROOT / folder).resolve()) or not candidate.is_file():
+                    raise ValueError('Overlay host source is outside its authored source folder')
+            entries.append(entry)
+    if len({entry['name'] for entry in entries}) != len(entries):
+        raise ValueError('Duplicate overlay host function')
+    return entries
+
+
+def host_unused_input_scope(body, name):
+    # Keep the accepted C's unused first ABI word unchanged. These host-only
+    # diagnostics surround the function; they never enter PS1 compilation.
+    if name != 'sf_NPCPathDeltaToAction':
+        return body
+    begin = ('#if defined(_MSC_VER)\n#pragma warning(push)\n#pragma warning(disable:4100)\n'
+             '#elif defined(__GNUC__)\n#pragma GCC diagnostic push\n'
+             '#pragma GCC diagnostic ignored "-Wunused-parameter"\n#endif\n')
+    end = ('\n#if defined(_MSC_VER)\n#pragma warning(pop)\n'
+           '#elif defined(__GNUC__)\n#pragma GCC diagnostic pop\n#endif')
+    return begin + body + end
+
+
 def selected_bridge_source(out, stubbed=(), real_root0=False, root0_gte_contract=False,
                            prototype=False, linear3_contract=False, value_root_contract=False,
                            trig_caller_contract=False):
@@ -70,7 +106,11 @@ def selected_bridge_source(out, stubbed=(), real_root0=False, root0_gte_contract
             if prototype:
                 continue
         exact_names.add('sf_' + entry['name'])
-    requested = exact_names | overrides.keys() | production_behavior.keys()
+    overlay_owners = {entry['guest_name']: (ROOT / entry['guest_source']).resolve()
+                      for entry in overlay_host_entries()} if not prototype else {}
+    if overlay_owners.keys() & (all_exact_names | overrides.keys() | production_behavior.keys()):
+        raise ValueError('Overlay and core host classifications overlap')
+    requested = exact_names | overrides.keys() | production_behavior.keys() | overlay_owners.keys()
     requested -= {'sf_' + name for name in stubbed}
     requested.add('sf_recovered_callbacks')
     if 'sf_SysSoundIsXAPlaying' in requested:
@@ -96,13 +136,16 @@ def selected_bridge_source(out, stubbed=(), real_root0=False, root0_gte_contract
                 continue
             if name in production_behavior and path.resolve() != production_behavior[name]:
                 raise ValueError('Unexpected production behavior owner: ' + name)
+            if name in overlay_owners and path.resolve() != overlay_owners[name]:
+                raise ValueError('Unexpected overlay guest owner: ' + name)
             if name in selected:
                 raise ValueError(f'Duplicate verified implementation: {name}')
-            selected[name] = text[fn['start']:fn['end']]
+            selected[name] = host_unused_input_scope(text[fn['start']:fn['end']], name)
     if requested != selected.keys():
         raise ValueError(f'Missing verified implementations: {requested - selected.keys()}')
     target = out / 'selected_bridge.c'
-    write_generated(target, '#include "game_draft.h"\n#include "sf/recovered.h"\n#include "sf/upstream_reuse_context.h"\n\n' + '\n\n'.join(selected.values()) + '\n')
+    overlay_headers = '#include "sf/overlay_movie.h"\n' if overlay_owners else ''
+    write_generated(target, '#include "game_draft.h"\n#include "sf/recovered.h"\n#include "sf/upstream_reuse_context.h"\n' + overlay_headers + '\n' + '\n\n'.join(selected.values()) + '\n')
     return target
 
 
@@ -225,7 +268,11 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
                                     value_root_contract=value_root_contract,
                                     trig_caller_contract=trig_caller_contract)
     sources, removed = [], []
+    retail_overlay_sources = {(ROOT / entry['native_source']).resolve()
+                              for entry in overlay_host_entries()}
     for path in sorted((ROOT / 'src/recovered').glob('*.c')):
+        if prototype and path.resolve() in retail_overlay_sources:
+            continue
         text = path.read_text()
         excluded = [f for f in functions(text) if f['name'] in stubbed]
         if excluded:
@@ -274,6 +321,7 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
         sources.append('tools/host_compat/frame_positions_contract.c')
     sources += ['tools/host_compat/sprite_globals.c', 'tools/host_compat/multi_calls.c', 'tools/host_compat/list_calls.c', 'tools/host_compat/list_followup_calls.c', 'tools/host_compat/texture_calls.c', 'tools/host_compat/list_remove_calls.c', 'src/xport/recovered/list_remove_compat.c']
     sources.append('tools/host_compat/transform_calls.c')
+    sources.append('src/xport/recovered/npc_delta_dependencies.c')
     if not real_root0:
         sources.append('src/xport/recovered/vector_dependencies.c')
     else:

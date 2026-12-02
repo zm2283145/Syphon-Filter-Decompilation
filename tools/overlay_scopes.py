@@ -173,36 +173,57 @@ def range_units(scopes):
     return units
 
 
-def build_report_units(config, build, root=ROOT):
-    """Create target-only objects from authenticated originals, under local/."""
+def build_report_units(config, build, root=ROOT, overlay_ledger=None):
+    """Create raw targets and independently compiled bases under local/."""
+    from elf32 import write_text_elf
+    from overlay_matching import load_matching, load_ledger, split_range_units
     root, build = Path(root).resolve(), Path(build).resolve()
     if not build.is_relative_to((root / 'local').resolve()):
         raise ValueError('Original overlay objects must remain in ignored local/')
     scopes = load_scopes(config, root, authenticate=True)
+    matching = load_matching(config, root, authenticate=True)
+    verified = load_ledger(config, root, overlay_ledger, authenticate_artifacts=True)
+    matched = {(r['unit'], r['name']): r for r in verified['functions']} if verified else {}
     objects, payloads = [], {}
     for scope in scopes:
         raw = (root / scope['input']).read_bytes()
         if hashlib.sha256(raw).hexdigest() != scope['file_sha256']:
             raise ValueError('Overlay changed during report generation')
         payloads[scope['id']] = raw
-    for unit in range_units(scopes):
+    for unit in split_range_units(scopes, matching):
         start, count = unit['file_offset'], unit['size']
-        target = build / 'overlays' / unit['bank'] / f'{unit["kind"]}_{unit["index"]}.elf'
+        target = build.joinpath(*PurePosixPath(unit['name']).parts).with_suffix('.elf')
         if not target.resolve().is_relative_to((root / 'local').resolve()):
             raise ValueError('Overlay target object escapes ignored local/')
         section = '.text' if unit['kind'] == 'code' else '.data'
-        write_scope_elf(target, [(section, unit['address'], payloads[unit['bank']][start:start + count], unit['kind'])],
-                        unit['bank'], [unit['index']])
-        objects.append(dict(name=unit['name'], target_path=target.relative_to(root).as_posix(),
-                            metadata=dict(source_path=unit['source_path'], complete=False,
-                                          progress_categories=['overlays', unit['category']])))
+        content = payloads[unit['bank']][start:start + count]
+        if unit['recovered'] or '/unknown_' in unit['name']:
+            write_text_elf(target, content, unit['address'], unit['symbol'])
+        else:
+            write_scope_elf(target, [(section, unit['address'], content, unit['kind'])], unit['bank'], [unit['index']])
+        record = dict(name=unit['name'], target_path=target.relative_to(root).as_posix(),
+                      metadata=dict(source_path=unit['source_path'], complete=False,
+                                    progress_categories=['overlays', unit['category']]))
+        if unit['recovered']:
+            row = matched[(unit['bank'], unit['symbol'])]
+            if hashlib.sha256(content).hexdigest() != row['target_sha256']:
+                raise ValueError('Overlay report slot differs from authenticated compiled target')
+            record['base_path'] = row['native']['base_artifact']
+            if record['base_path'] == record['target_path']:
+                raise ValueError('Original overlay target cannot be its compiled base')
+        objects.append(record)
     return scopes, objects
 
 
-def check_scoped_report(report, config, root, core_units, core_slots, exact_names, expected_matched):
+def check_scoped_report(report, config, root, core_units, core_slots, exact_names, expected_matched, overlay_ledger=None):
     """Validate core counts and supported overlay Code/Data independently."""
+    from overlay_matching import load_matching, load_ledger, split_range_units
     scopes = load_scopes(config, root)
-    expected = {unit['name']: unit for unit in range_units(scopes)}
+    matching = load_matching(config, root)
+    verified = load_ledger(config, root, overlay_ledger)
+    expected = {unit['name']: unit for unit in split_range_units(scopes, matching)}
+    overlay_matched = sum(r['size'] for r in verified['functions']) if verified else 0
+    overlay_matched_functions = len(verified['functions']) if verified else 0
     extra = [unit for unit in report['units'] if unit not in core_units]
     if len(extra) != len(expected) or {unit['name'] for unit in extra} != set(expected):
         raise ValueError('Objdiff overlay range coverage differs from reviewed scope inventory')
@@ -218,8 +239,11 @@ def check_scoped_report(report, config, root, core_units, core_slots, exact_name
             raise ValueError('Objdiff overlay Code/Data denominator differs from supported range')
         if int(measures.get('total_units', 0)) != 1:
             raise ValueError('Objdiff overlay range must remain one actual unit')
-        if any(float(measures.get(key, 0)) != 0 for key in ['matched_code', 'matched_data', 'complete_code', 'complete_data', 'matched_functions']):
-            raise ValueError('Objdiff promoted an unreconstructed overlay range')
+        matched_code, matched_functions = (code, 1) if spec['recovered'] else (0, 0)
+        if (int(measures.get('matched_code', 0)) != matched_code
+                or int(measures.get('matched_functions', 0)) != matched_functions
+                or any(float(measures.get(key, 0)) != 0 for key in ['matched_data', 'complete_code', 'complete_data'])):
+            raise ValueError('Objdiff promoted an unverified overlay range or omitted compiled matching')
         sections = unit.get('sections', [])
         if len(sections) != 1 or sections[0]['name'] != ('.text' if code else '.data') or int(sections[0]['size']) != spec['size']:
             raise ValueError('Objdiff overlay section differs from its supported range')
@@ -227,8 +251,9 @@ def check_scoped_report(report, config, root, core_units, core_slots, exact_name
         if code:
             if len(functions) != 1 or functions[0]['name'] != spec['symbol'] or int(functions[0]['size']) != code or int(functions[0].get('address', '0')) != 0:
                 raise ValueError('Objdiff overlay placeholder differs from provisional code range')
-            if float(functions[0].get('fuzzy_match_percent', 0)) != 0:
-                raise ValueError('Objdiff promoted an unknown overlay code placeholder')
+            expected_fuzzy = 100 if spec['recovered'] else 0
+            if float(functions[0].get('fuzzy_match_percent', 0)) != expected_fuzzy:
+                raise ValueError('Objdiff promoted an unknown overlay code placeholder or rejected exact C')
         elif functions:
             raise ValueError('Data-only overlay range cannot invent code functions')
         if int(measures.get('total_functions', 0)) != (1 if code else 0):
@@ -239,11 +264,11 @@ def check_scoped_report(report, config, root, core_units, core_slots, exact_name
     measures = report['measures']
     if int(measures.get('total_code', 0)) != config['text_size'] + overlay_code or int(measures.get('total_data', 0)) != overlay_data:
         raise ValueError('Objdiff omitted scoped Code/Data from the denominator')
-    if int(measures.get('matched_code', 0)) != expected_matched or int(measures.get('matched_data', 0)) != 0:
+    if int(measures.get('matched_code', 0)) != expected_matched + overlay_matched or int(measures.get('matched_data', 0)) != 0:
         raise ValueError('Objdiff matching totals differ from independent raw-byte hashes')
     if int(measures.get('complete_data', 0)) != 0 or ('total_units' in measures and int(measures['total_units']) != len(report['units'])):
         raise ValueError('Objdiff completion/unit counters differ from actual scoped units')
-    if int(measures.get('total_functions', 0)) != len(core_slots) + placeholder_count or int(measures.get('matched_functions', 0)) != len(exact_names):
+    if int(measures.get('total_functions', 0)) != len(core_slots) + placeholder_count or int(measures.get('matched_functions', 0)) != len(exact_names) + overlay_matched_functions:
         raise ValueError('Objdiff function counters differ from core entries and provisional overlay spans')
     if not scopes and not report.get('categories'):
         return  # Legacy synthetic configurations remain usable without categories.

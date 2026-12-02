@@ -1014,12 +1014,7 @@ void sub_800E9F74(sint32 a1)
     (*SF_DRAFT_PTR(uint32, SF_ADDR_GsOUT_PACKET_P)) = a1;
 }
 
-sint32 sub_8013E27C(sint32 a1)
-{
-    FUNCTION_MARKER(0x8013E27Cu, "MOVIE.OVL");
-    *SF_DRAFT_PTR(uint32, 0x80141A14u) = (uint32)a1;
-    return 0;
-}
+/* Authored accepted implementation moved to overlays/movie/leaves.c. */
 
 sint32 sf_GameCameraGetPrimaryGobj(void)
 {

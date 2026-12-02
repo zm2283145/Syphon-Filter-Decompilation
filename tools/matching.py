@@ -266,6 +266,10 @@ def compile_slots(config, use_cache=True):
         write_text_elf(directory / 'base.elf', code, address, name)
         print(f'{name}: {len(code)} bytes, {"EXACT" if exact else "nonmatching"}{" (cached)" if hit else ""}', flush=True)
     ledger = dict(version=config['version'], source_digest=source_digest(), functions=rows)
+    from overlay_matching import compile_matching
+    overlay = compile_matching(config, build, use_cache=use_cache)
+    if overlay is not None:
+        ledger['overlay_matching'] = overlay
     write_json(build / 'build.json', ledger)
     print(f'PS1 build: {rebuilt} rebuilt, {reused} cached, {time.perf_counter()-started:.2f}s.', flush=True)
     return ledger
@@ -291,7 +295,8 @@ def check_report(report, config, ledger, root=None):
     if len(all_functions) != len(slots) or set(by_name) != {s['name'] for s in slots}:
         raise ValueError('Objdiff function/range coverage differs from the scope manifest')
     exact_names = {f['name'] for f in ledger['functions'] if f['exact']}
-    check_scoped_report(report, config, root, core_units, slots, exact_names, expected)
+    check_scoped_report(report, config, root, core_units, slots, exact_names, expected,
+                        overlay_ledger=ledger.get('overlay_matching'))
     for slot in slots:
         fn = by_name[slot['name']]
         if int(fn['size']) != slot['size']:
@@ -338,7 +343,7 @@ def generate(config, ledger, objdiff, executable):
         if slot['recovered']:
             unit['base_path'] = relative(build / name / 'base.elf')
         units.append(unit)
-    overlay_scopes, overlay_units = build_report_units(config, build)
+    overlay_scopes, overlay_units = build_report_units(config, build, overlay_ledger=ledger.get('overlay_matching'))
     units.extend(overlay_units)
     # This generated root config is ignored; it opens directly in the objdiff UI.
     project = dict(build_target=False, build_base=False, units=units,
@@ -357,8 +362,10 @@ def generate(config, ledger, objdiff, executable):
     write_json(out / 'build.json', ledger)
     # Stage the actual CLI output, never a hand-computed substitute.
     subprocess.run([sys.executable, 'tools/bytematch.py', '--version', config['version'], '--stage-report', str(report_path)], check=True, cwd=ROOT)
-    print(f"Exact main code: {report['measures'].get('matched_code', 0)} / {config['text_size']} bytes; "
-          f"overlay Code/Data scopes reported separately in categories.")
+    core_matched = sum(row['target_size'] for row in ledger['functions'] if row['exact'])
+    overlay_matched = sum(row['size'] for row in ledger.get('overlay_matching', {}).get('functions', []))
+    print(f"Exact main code: {core_matched} / {config['text_size']} bytes; "
+          f"exact overlay code: {overlay_matched} bytes in separate Code/Data categories.")
 
 
 def main():

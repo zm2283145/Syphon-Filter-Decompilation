@@ -1,12 +1,7 @@
 #include "symbol_addresses.h"
 #include "game_draft.h"
 
-uint32 sub_80140FF4(void)
-{
-    FUNCTION_MARKER(0x80140FF4u, "MOVIE.OVL");
-    w_u32(0x80142B08u, 1u);
-    return 0u;
-}
+/* Authored accepted implementation moved to overlays/movie/leaves.c. */
 
 void sub_801412AC(void)
 {
@@ -19,9 +14,4 @@ void sub_801412AC(void)
         sf_ExitCriticalSection();
 }
 
-uint32 sub_80141044(void)
-{
-    FUNCTION_MARKER(0x80141044u, "MOVIE.OVL");
-    w_u32(0x80142B18u, 1u);
-    return 0u;
-}
+/* Authored accepted implementation moved to overlays/movie/leaves.c. */

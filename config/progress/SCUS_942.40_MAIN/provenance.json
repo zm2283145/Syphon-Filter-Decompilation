@@ -1,6 +1,6 @@
 {
-  "report_sha256": "ce427acf16c4a4facecd3d0c4428fbd8d91604c06210a49130830b9a44b8f74f",
-  "source_digest": "c532af303ffd19870f87b606cb4d79af9659129714f107b75ea1d770532aab99",
+  "report_sha256": "f23f3f830fd7513d536e793df4f090e0f514069b37cbed424946e7495bb0317d",
+  "source_digest": "e84ca1e72a0ff1a1e01e2c40c41ebb6e1e16f8685fce9cdb14e9030a2cf793dd",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -133,5 +133,112 @@
         "excluded_bytes": 8076
       }
     ]
+  },
+  "overlay_matching": {
+    "manifest": {
+      "schema_version": 1,
+      "inventory": "config/overlay_matching.json",
+      "inventory_sha256": "d008a32dd753d9587b590e8dfe7f5821010ee8a176964174fe6ed6ce2d1afaa1",
+      "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "global_pointer": "0x80115C68",
+      "compiler_flags": [
+        "-quiet",
+        "-O2",
+        "-G8",
+        "-mips1",
+        "-mcpu=3000",
+        "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "preprocessor_defines": [],
+      "units": [
+        {
+          "id": "MOVIE",
+          "input": "analysis/retail-1.0/extracted/BIN/MOVIE.OVL",
+          "file_sha256": "cea353514219ffa9784215af6cb2cda7cbd3e0f9acc68ac1930a6b935aa531ab",
+          "load_address": "0x8013D630",
+          "header": "include/sf/overlay_movie.h",
+          "header_sha256": "41738716c87e72fcc1d2c8a861b4d690e7781eb20bbc2649360e2683f14ec3a6",
+          "functions": [
+            {
+              "name": "MovieSetStreamBufferNumSectors",
+              "guest_name": "sf_MovieSetStreamBufferNumSectors",
+              "address": "0x8013e27c",
+              "size": 16,
+              "target_sha256": "7814833efaebc0f6c61424b522c189a9553904b61d9c1186171a232f4793aaef",
+              "native_source": "src/recovered/overlay_movie.c",
+              "native_body_sha256": "c7209ae672d40e36b8a10c58ba7063afc768d5397cf30adf8d2dfce2f8250dea",
+              "guest_source": "src/xport/overlays/movie/leaves.c",
+              "guest_body_sha256": "914216f7c06c251f92a19fc83d847ae3f30b5a66810d3f58b6a44db921308e28",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": []
+            },
+            {
+              "name": "Movie_DecDCTBufSize",
+              "guest_name": "sf_Movie_DecDCTBufSize",
+              "address": "0x8013eb28",
+              "size": 12,
+              "target_sha256": "6e858a1dcb7a2a22e0fb2bc4f8208f80ac219e47cce678ed91fbfb091f09a528",
+              "native_source": "src/recovered/overlay_movie.c",
+              "native_body_sha256": "0ae606185f0bc23d35db5729e434a0edcda2c98ff5e37b0b47600862b811d328",
+              "guest_source": "src/xport/overlays/movie/leaves.c",
+              "guest_body_sha256": "4cf316fa74c7bbc2e263c4bb4f45e6bf276166ad3d11e4ea8260a8b40ff3d6a0",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": []
+            },
+            {
+              "name": "UserFuncComplete",
+              "guest_name": "sf_UserFuncComplete",
+              "address": "0x80140fc8",
+              "size": 16,
+              "target_sha256": "ad64cadca3cb77b08455971aa254f242900f524c2877019dae41b698b6b7b41d",
+              "native_source": "src/recovered/overlay_movie.c",
+              "native_body_sha256": "26e56e4a74c37eece77ddb2ae2e5e0815b39d1a3280b5d704e67e5a26feee371",
+              "guest_source": "src/xport/overlays/movie/leaves.c",
+              "guest_body_sha256": "e1594410a9b37670a5d02fd01a29d99fc7d172ca04b8cc3801bc1db0b8ac4856",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": []
+            },
+            {
+              "name": "funcEvSpError",
+              "guest_name": "sf_funcEvSpError",
+              "address": "0x80140ff4",
+              "size": 20,
+              "target_sha256": "af1889614c9cf2e3f6c3d6a56e193e708d7e0d5801ddd6e114ace8b4d92f009f",
+              "native_source": "src/recovered/overlay_movie.c",
+              "native_body_sha256": "a6518d64cf9ee9822f31b06d4ad8b7d15fe231cbf198e71c49980124be5ee28f",
+              "guest_source": "src/xport/overlays/movie/leaves.c",
+              "guest_body_sha256": "c7c1d90469a672e8c5f7e2cc9cfa93cad289e7b59f327ec70ca7f5c4e6d71a99",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": []
+            },
+            {
+              "name": "funcEvSpErrorx",
+              "guest_name": "sf_funcEvSpErrorx",
+              "address": "0x80141044",
+              "size": 20,
+              "target_sha256": "10152eef10a809c01258ca3470a4c0199ccb8d2bdbe5c808122d54d7b9ac402d",
+              "native_source": "src/recovered/overlay_movie.c",
+              "native_body_sha256": "ced3a92af431a216a220548ba833cf3b60bd814917bdc263fad7d9b8df18e502",
+              "guest_source": "src/xport/overlays/movie/leaves.c",
+              "guest_body_sha256": "70f7f29c72d8c11d233033be0a9d6636fac9e0051ed1a1740e5305e4ebb363c4",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": []
+            }
+          ]
+        }
+      ]
+    },
+    "compiler_ledger_sha256": "84421f193a99d968b54996f6bb356d0de3f01808fb2aafef919b6a4254edf46e"
   }
 }

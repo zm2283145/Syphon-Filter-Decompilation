@@ -41,16 +41,37 @@ This avoids incorrect objdiff data sizing from high-address executable wrappers.
 ROM-free verification loads the declared partition without requiring local game
 files. It independently checks the core entry inventory and exact-byte ledger,
 every overlay range/placeholder, global Code/Data totals, category totals and
-zero overlay credit. Source digest and scope-inventory provenance bind these
+zero credit for unknown ranges. Source digest and scope-inventory provenance bind these
 checks to the frozen configuration. Existing synthetic configurations without
 an overlay field remain supported; newly generated projects always have `core`.
 
-Integrated overlay C/data matching is a separate future promotion step. A
-successful private function probe does not turn an unknown range into matched
-code or data. Accepted functions will require explicit whole-function source,
-address, dependency, native/guest and compiled-byte evidence before changing
-the provisional range partition. Recovered data likewise needs an authored,
+`config/overlay_matching.json` separately records integrated whole functions.
+The matching build compiles native and guest bodies independently with the pinned
+PS1 tools, links each at its authenticated raw-overlay address, and compares
+full sizes and hashes. A typed overlay ledger binds source, context, profile,
+toolchain and linked artifacts. Genuine objdiff base objects come only from
+these compiled functions. Unknown gaps stay target-only; Code partitions remain
+complete and disjoint. ROM-free CI recompiles and checks the same ledger.
+
+Five MOVIE routines contribute 84 exact Code bytes in each supplied US entry;
+the identical US v1.1 input has its own configured compiler/report gate. Their
+Code denominator remains 16,800 bytes, with zero matched Data bytes. Six unknown
+Code spans surround the five functions; these eleven spans are not a complete
+MOVIE function census. Other regional overlays remain unpromoted.
+
+A successful private probe alone does not change reported progress. Recovered
+data likewise needs an authored,
 reproducible comparison; copying original bytes or zero-fill is not credit.
+
+`tools/build_overlay_dispatch.py` and its execution tests verify the five
+selected production paths: unchanged dispatcher/error functions, guarded page6
+cases, and actual runtime pointer-conversion functions. The other page/core
+defaults are projected only after proving these targets have no earlier owner
+or pre-switch effects. Platform APIs, single-threaded locks and a bounded
+ordinary-RAM bus are explicit test boundaries. This certifies the selected
+paths, not the complete port, GTE algorithms, MMIO, faults or concurrency. The
+separate `tools/host_compat/calls.c` pointer-token adapter is host test support
+and is not represented as the production runtime.
 
 ## Private raw-overlay probes
 
@@ -89,8 +110,8 @@ namespace guards without game inputs or compiler downloads.
 ## Current US overlay inventory
 
 Both supplied US builds independently authenticate these identical overlay files.
-Code/Data values below are supported bytes, with zero matched credit in this
-tracker setup batch. Mission scopes are minima, not complete bank inventories.
+Code/Data values below are supported bytes. MOVIE has 84 matched Code bytes;
+the other banks and all Data remain unmatched. Mission scopes are minima, not complete bank inventories.
 The other retail versions retain their independent main-executable category.
 
 | Overlay | Scope | Code bytes | Data bytes | Unclassified bytes |

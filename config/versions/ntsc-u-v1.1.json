@@ -2139,6 +2139,16 @@
       "compiler": "gcc-2.7.2-cdk",
       "target_sha256": "dd616e8917b693dbca6e24602e76db75228e39d8c8f96837a83ac60a8878111e",
       "prototype_target_sha256": "3a34b6b92740d149ef03c0502787b4e277b1194cc8228d1630997ff9d2c5ea13"
+    },
+    {
+      "name": "NPCPathDeltaToAction",
+      "address": "0x8005B438",
+      "prototype": "0x8005C604",
+      "size": 76,
+      "prototype_size": 76,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "945e4bcae96b4a7c21e041db968423fa6974b61181e22252e679cfffff063bec",
+      "prototype_target_sha256": "41984451c410e24e629ab0270fc629d955534320de4ba45f7670a7f094af9b21"
     }
   ],
   "external_functions": [
@@ -2525,6 +2535,15 @@
       "reference_context_bytes": 160,
       "status": "Reference-only original SDK entry; existing production/host boundaries remain unverified",
       "identity_evidence": "Whole native named240 context plus independently unique complete SDK 384/60/160 reference contexts; genuine encoded transfers and live LUI/dynamicADDU/LH address fields only; no SDK C/types/algorithm/ABI"
+    },
+    {
+      "name": "GTEMath_VectorNormal",
+      "address": "0x800C720C",
+      "prototype": "0x800C22D0",
+      "extent_kind": "entry_reference_context",
+      "reference_context_bytes": 24,
+      "target_sha256": "b4eaa991eca6c0cf832a203a9e37287a8a24f27cbbe1e3f0eba2c5dd72700d4d",
+      "prototype_target_sha256": "b4eaa991eca6c0cf832a203a9e37287a8a24f27cbbe1e3f0eba2c5dd72700d4d"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -3183,5 +3202,6 @@
   ],
   "identity_alias_of": "SCUS_942.40_MAIN",
   "identity_evidence": "Complete executable SHA256 equality of independently imported NTSC-U v1.1 and the earlier supplied US inputs; not a second distinct main-code revision.",
-  "overlay_scope_inventory": "config/overlay_scopes.json"
+  "overlay_scope_inventory": "config/overlay_scopes.json",
+  "overlay_matching_inventory": "config/overlay_matching.json"
 }

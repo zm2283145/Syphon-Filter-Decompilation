@@ -16,9 +16,9 @@ At the pinned commit the upstream supplies164 C files,2,217 parsed C definitions
 Image names remain significant. `SCUS_942.40`, `SCUS_942.40.DEP` and overlays are separate marker contexts. A bare `sub_XXXXXXXX` identifier supplies only an address hint, not an image or original-function proof. Source preprocessor alternatives, unused files and native SDK/BIOS/runtime replacements remain source definitions; the project XML list does not establish final linkage, reachability or game behavior. In the pinned project, game_batch38.c and game_link_stubs.c are unlisted; most same-image duplicates are batch35 versus batch38.
 
 The report excludes source entries inside configured matching spans, including
-interior addresses. The current 222-slot snapshot leaves 1,269 non-abort source
-work items: 1,154 marked main addresses and 115 identifier hints. Of these,
-406 have naming-manifest associations and 863 remain unnamed. Another 109
+interior addresses. The current 223-slot snapshot leaves 1,268 non-abort source
+work items: 1,153 marked main addresses and 115 identifier hints. Of these,
+405 have naming-manifest associations and 863 remain unnamed. Another 109
 explicit abort-only addresses are separate. The 19 DEP-context addresses also
 remain separate; 17 lie outside configured spans. These work items are not a
 proven game function census. The earlier 153-slot snapshot had 1,330 remaining
@@ -62,11 +62,26 @@ view, not an additional C slot or recovered original global type. Historical
 bounded unchanged-source compiler-audit categories are not rewritten.
 
 The retained movie-enable routine adds a further44B exact reuse entry, bringing
-the current total to60 implementations /3,616B. Its halfword flag at the supplied
+the then-current total to60 implementations /3,616B. Its halfword flag at the supplied
 display address+6 is read before testing mask0x0002: already enabled returns29
 without a store; otherwise the routine sets that mask and returns0. The named
 prototype and all eight retail entries have separate whole-body checks. Original
 formal types, local identifiers and translation-unit ownership remain unknown.
+
+The retained NPC path-delta caller adds 76 exact bytes, bringing main-core
+reuse to 61 implementations /3,692B. Its four address/word carriers and local
+three-word vector preserve unsigned subtraction; the first input is unused.
+The existing vector-normalization provider remains an opaque boundary, with no
+additional GTE algorithm or data credit. Its original prototype function name
+is confirmed; the `s/npc.c` source association remains name-prefix inference.
+All eight retail entries independently compile the same caller source.
+
+Five retained MOVIE overlay functions separately contribute 84 exact bytes.
+They are outside this main-core worklist and have their own typed overlay
+compiler ledger and Code/Data report category. Reused numeric addresses remain
+qualified by image: the unrelated four-argument `sub_8013E27C` port definition
+and its callers are preserved separately from the verified one-argument MOVIE
+handler. Source presence or an identifier alone cannot resolve that ambiguity.
 
 Existing upstream bodies are the matching priority. Batch25's bounded 256-byte
 CPU-leaf audit selected 194 candidates before its five promotions: 40 compiled

@@ -305,12 +305,7 @@ sint32 sf_CdRead2(uint32 mode)
     return sf_CdControl(27u, 0, 0);
 }
 
-uint32 sub_8013EB28(uint32 payload)
-{
-    uint32 *native_payload = SF_DRAFT_PTR(uint32, payload);
-    FUNCTION_MARKER(0x8013EB28u, "MOVIE.OVL");
-    return (uint32)DecDCTBufSize(native_payload);
-}
+/* Authored accepted implementation moved to overlays/movie/leaves.c. */
 
 sint32 sub_8013F180(uint32 payload, uint32 output, uint32 table)
 {

@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 1.7937256,
+    "fuzzy_match_percent": 1.8015174,
     "total_code": "975400",
-    "matched_code": "17496",
-    "matched_code_percent": 1.7937256,
+    "matched_code": "17572",
+    "matched_code_percent": 1.8015172,
     "matched_data_percent": 100.0,
     "total_functions": 1765,
-    "matched_functions": 179,
-    "matched_functions_percent": 10.141644,
+    "matched_functions": 180,
+    "matched_functions_percent": 10.1983,
     "complete_data_percent": 100.0,
-    "total_units": 268
+    "total_units": 270
   },
   "units": [
     {
@@ -6123,16 +6123,16 @@
     {
       "name": "core/__unrecovered_range_80056E88",
       "measures": {
-        "total_code": "38648",
+        "total_code": "20144",
         "matched_data_percent": 100.0,
-        "total_functions": 50,
+        "total_functions": 32,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "38648",
+          "size": "20144",
           "metadata": {}
         }
       ],
@@ -6328,114 +6328,173 @@
           "size": "148",
           "metadata": {},
           "address": "19996"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/NPCPathDeltaToAction",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "76",
+        "matched_code": "76",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_8005BD38",
+          "name": ".text",
           "size": "76",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "NPCPathDeltaToAction",
+          "size": "76",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "20144"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/npc_path_delta.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_8005BD84",
+      "measures": {
+        "total_code": "18428",
+        "matched_data_percent": 100.0,
+        "total_functions": 17,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "18428",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_8005BD84",
           "size": "56",
           "metadata": {},
-          "address": "20220"
+          "address": "0"
         },
         {
           "name": "sub_8005BDBC",
           "size": "1456",
           "metadata": {},
-          "address": "20276"
+          "address": "56"
         },
         {
           "name": "sub_8005C36C",
           "size": "2112",
           "metadata": {},
-          "address": "21732"
+          "address": "1512"
         },
         {
           "name": "sub_8005CBAC",
           "size": "1728",
           "metadata": {},
-          "address": "23844"
+          "address": "3624"
         },
         {
           "name": "sub_8005D26C",
           "size": "120",
           "metadata": {},
-          "address": "25572"
+          "address": "5352"
         },
         {
           "name": "sub_8005D2E4",
           "size": "1700",
           "metadata": {},
-          "address": "25692"
+          "address": "5472"
         },
         {
           "name": "sub_8005D988",
           "size": "1320",
           "metadata": {},
-          "address": "27392"
+          "address": "7172"
         },
         {
           "name": "sub_8005DEB0",
           "size": "1624",
           "metadata": {},
-          "address": "28712"
+          "address": "8492"
         },
         {
           "name": "sub_8005E508",
           "size": "528",
           "metadata": {},
-          "address": "30336"
+          "address": "10116"
         },
         {
           "name": "sub_8005E718",
           "size": "4072",
           "metadata": {},
-          "address": "30864"
+          "address": "10644"
         },
         {
           "name": "sub_8005F700",
           "size": "164",
           "metadata": {},
-          "address": "34936"
+          "address": "14716"
         },
         {
           "name": "sub_8005F7A4",
           "size": "492",
           "metadata": {},
-          "address": "35100"
+          "address": "14880"
         },
         {
           "name": "sub_8005F990",
           "size": "372",
           "metadata": {},
-          "address": "35592"
+          "address": "15372"
         },
         {
           "name": "sub_8005FB04",
           "size": "904",
           "metadata": {},
-          "address": "35964"
+          "address": "15744"
         },
         {
           "name": "sub_8005FE8C",
           "size": "680",
           "metadata": {},
-          "address": "36868"
+          "address": "16648"
         },
         {
           "name": "sub_80060134",
           "size": "920",
           "metadata": {},
-          "address": "37548"
+          "address": "17328"
         },
         {
           "name": "sub_800604CC",
           "size": "180",
           "metadata": {},
-          "address": "38468"
+          "address": "18248"
         }
       ],
       "metadata": {
@@ -18830,16 +18889,16 @@
       "id": "core",
       "name": "Main executable",
       "measures": {
-        "fuzzy_match_percent": 1.7937256,
+        "fuzzy_match_percent": 1.8015174,
         "total_code": "975400",
-        "matched_code": "17496",
-        "matched_code_percent": 1.7937256,
+        "matched_code": "17572",
+        "matched_code_percent": 1.8015172,
         "matched_data_percent": 100.0,
         "total_functions": 1765,
-        "matched_functions": 179,
-        "matched_functions_percent": 10.141644,
+        "matched_functions": 180,
+        "matched_functions_percent": 10.1983,
         "complete_data_percent": 100.0,
-        "total_units": 268
+        "total_units": 270
       }
     }
   ]

@@ -48,7 +48,7 @@ The inventory is provisional; it is **not the final whole-game function census**
 Overlay spans are tracked in separate categories. Unknown main spans are grouped into local target objects,
 without collapsing their separate function symbols. Unit totals still describe
 build/report groupings rather than original compilation units.
-The main report has 321 build groups covering 1,981 provisional spans. An unknown
+The main report covers 1,981 provisional spans in separately reported build groups. An unknown
 range unit can contain many functions. The unit count changes as functions are
 split out for compilation and does not estimate remaining tasks or source files.
 Use `matched_code_percent` in category `core` for main progress. No data is in

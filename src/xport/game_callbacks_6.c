@@ -141,7 +141,7 @@ void sub_8013DF00(void);
 sint32 sub_8013E01C(void);
 sint32 sub_8013E154(void);
 sint32 sub_8013E258(sint32 a1);
-sint32 sub_8013E27C(sint32 a1);
+sint32 sf_MovieSetStreamBufferNumSectors(sint32 a1);
 sint32 sub_8013E28C(uint32 path, sint32 first, sint32 second, sint32 count, sint32 mode, uint32 buffer, sint32 bytes);
 sint32 sub_8013E4E0(void);
 sint32 sub_8013E578(void);
@@ -149,7 +149,7 @@ sint32 sub_8013E7BC(void);
 sint32 sub_8013E83C(void);
 sint32 sub_8013E8F4(void);
 void sub_8013E9D0(sint32 value);
-uint32 sub_8013EB28(uint32 payload);
+uint32 sf_Movie_DecDCTBufSize(uint32 payload);
 void sub_8013EB34(uint32 payload, sint32 mode);
 void sub_8013EBB0(uint32 output, sint32 words);
 uint32 sub_8013EC6C(uint32 source);
@@ -170,9 +170,9 @@ sint32 sub_80140E50(sint32 card);
 void sub_80140ED0(void);
 void sub_80140EE0(uint32 callback);
 void sub_80140F5C(void);
-uint32 sub_80140FC8(void);
-uint32 sub_80140FF4(void);
-uint32 sub_80141044(void);
+uint32 sf_UserFuncComplete(void);
+uint32 sf_funcEvSpError(void);
+uint32 sf_funcEvSpErrorx(void);
 void sub_801410B0(void);
 void sub_801412AC(void);
 void sub_80141360(void);
@@ -769,7 +769,7 @@ sint32 sf_callbacks_page_6(uint32 target, uint32 argc, const uint32 *args, uint3
     case 0x8013E27Cu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
         if (r_u32(0x8013E27Cu) != 0x3C018014u || r_u32(0x8013E280u) != 0xAC241A14u || r_u32(0x8013E284u) != 0x03E00008u) sf_callback_image_error(target, "MOVIE.OVL");
-        *result = (uint32)sub_8013E27C((sint32)args[0]);
+        *result = (uint32)sf_MovieSetStreamBufferNumSectors((sint32)args[0]);
         return 1;
     case 0x8013E28Cu:
         if (argc < 7u) sf_callback_arity_error(target, 7u, argc);
@@ -804,7 +804,7 @@ sint32 sf_callbacks_page_6(uint32 target, uint32 argc, const uint32 *args, uint3
     case 0x8013EB28u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
         if (r_u32(0x8013EB28u) != 0x94820000u || r_u32(0x8013EB2Cu) != 0x03E00008u || r_u32(0x8013EB30u) != 0x00000000u) sf_callback_image_error(target, "MOVIE.OVL");
-        *result = (uint32)sub_8013EB28((uint32)args[0]);
+        *result = (uint32)sf_Movie_DecDCTBufSize((uint32)args[0]);
         return 1;
     case 0x8013EB34u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
@@ -903,15 +903,15 @@ sint32 sf_callbacks_page_6(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80140FC8u:
         if (r_u32(0x80140FC8u) != 0x3C028014u || r_u32(0x80140FCCu) != 0x8C4229ECu || r_u32(0x80140FD0u) != 0x03E00008u || r_u32(0x80140FD4u) != 0x000217C2u) sf_callback_image_error(target, "MOVIE.OVL");
-        *result = (uint32)sub_80140FC8();
+        *result = (uint32)sf_UserFuncComplete();
         return 1;
     case 0x80140FF4u:
         if (r_u32(0x80140FF4u) != 0x24020001u || r_u32(0x80140FF8u) != 0x3C018014u || r_u32(0x80140FFCu) != 0xAC222B08u || r_u32(0x80141000u) != 0x03E00008u || r_u32(0x80141004u) != 0x00001021u) sf_callback_image_error(target, "MOVIE.OVL");
-        *result = (uint32)sub_80140FF4();
+        *result = (uint32)sf_funcEvSpError();
         return 1;
     case 0x80141044u:
         if (r_u32(0x80141044u) != 0x24020001u || r_u32(0x80141048u) != 0x3C018014u || r_u32(0x8014104Cu) != 0xAC222B18u || r_u32(0x80141050u) != 0x03E00008u || r_u32(0x80141054u) != 0x00001021u) sf_callback_image_error(target, "MOVIE.OVL");
-        *result = (uint32)sub_80141044();
+        *result = (uint32)sf_funcEvSpErrorx();
         return 1;
     case 0x801410B0u:
         if (r_u32(0x801410B0u) != 0x27BDFFE8u || r_u32(0x801410B4u) != 0xAFBF0014u || r_u32(0x801410B8u) != 0x0C038FCDu || r_u32(0x801410BCu) != 0xAFB00010u || r_u32(0x801410C0u) != 0x3C04F400u || r_u32(0x801410C4u) != 0x34840001u || r_u32(0x801410C8u) != 0x24050004u || r_u32(0x801410CCu) != 0x24061000u || r_u32(0x801410D0u) != 0x3C078014u || r_u32(0x801410D4u) != 0x24E70FE0u || r_u32(0x801410D8u) != 0x0C03C91Du || r_u32(0x801410DCu) != 0x00408021u || r_u32(0x801410E0u) != 0x3C04F400u || r_u32(0x801410E4u) != 0x34840001u || r_u32(0x801410E8u) != 0x34058000u || r_u32(0x801410ECu) != 0x3C078014u || r_u32(0x801410F0u) != 0x24E70FF4u || r_u32(0x801410F4u) != 0x3C018014u || r_u32(0x801410F8u) != 0xAC222AE4u || r_u32(0x801410FCu) != 0x0C03C91Du || r_u32(0x80141100u) != 0x24061000u || r_u32(0x80141104u) != 0x3C04F400u || r_u32(0x80141108u) != 0x34840001u || r_u32(0x8014110Cu) != 0x24050100u || r_u32(0x80141110u) != 0x3C078014u || r_u32(0x80141114u) != 0x24E71008u || r_u32(0x80141118u) != 0x3C018014u || r_u32(0x8014111Cu) != 0xAC222AE8u || r_u32(0x80141120u) != 0x0C03C91Du || r_u32(0x80141124u) != 0x24061000u || r_u32(0x80141128u) != 0x3C04F400u || r_u32(0x8014112Cu) != 0x34840001u || r_u32(0x80141130u) != 0x24052000u || r_u32(0x80141134u) != 0x3C078014u || r_u32(0x80141138u) != 0x24E7101Cu || r_u32(0x8014113Cu) != 0x3C018014u || r_u32(0x80141140u) != 0xAC222AECu || r_u32(0x80141144u) != 0x0C03C91Du || r_u32(0x80141148u) != 0x24061000u || r_u32(0x8014114Cu) != 0x3C04F000u || r_u32(0x80141150u) != 0x34840011u || r_u32(0x80141154u) != 0x24050004u || r_u32(0x80141158u) != 0x3C078014u || r_u32(0x8014115Cu) != 0x24E71030u || r_u32(0x80141160u) != 0x3C018014u || r_u32(0x80141164u) != 0xAC222AF0u || r_u32(0x80141168u) != 0x0C03C91Du || r_u32(0x8014116Cu) != 0x24061000u || r_u32(0x80141170u) != 0x3C04F000u || r_u32(0x80141174u) != 0x34840011u || r_u32(0x80141178u) != 0x34058000u || r_u32(0x8014117Cu) != 0x3C078014u || r_u32(0x80141180u) != 0x24E71044u || r_u32(0x80141184u) != 0x3C018014u || r_u32(0x80141188u) != 0xAC222AF4u || r_u32(0x8014118Cu) != 0x0C03C91Du || r_u32(0x80141190u) != 0x24061000u || r_u32(0x80141194u) != 0x3C04F000u || r_u32(0x80141198u) != 0x34840011u || r_u32(0x8014119Cu) != 0x24050100u || r_u32(0x801411A0u) != 0x3C078014u || r_u32(0x801411A4u) != 0x24E71058u || r_u32(0x801411A8u) != 0x3C018014u || r_u32(0x801411ACu) != 0xAC222AF8u || r_u32(0x801411B0u) != 0x0C03C91Du || r_u32(0x801411B4u) != 0x24061000u || r_u32(0x801411B8u) != 0x3C04F000u || r_u32(0x801411BCu) != 0x34840011u || r_u32(0x801411C0u) != 0x24052000u || r_u32(0x801411C4u) != 0x3C078014u || r_u32(0x801411C8u) != 0x24E7106Cu || r_u32(0x801411CCu) != 0x3C018014u || r_u32(0x801411D0u) != 0xAC222AFCu || r_u32(0x801411D4u) != 0x0C03C91Du || r_u32(0x801411D8u) != 0x24061000u || r_u32(0x801411DCu) != 0x3C048014u || r_u32(0x801411E0u) != 0x8C842AE4u || r_u32(0x801411E4u) != 0x3C018014u || r_u32(0x801411E8u) != 0x0C03C921u || r_u32(0x801411ECu) != 0xAC222B00u || r_u32(0x801411F0u) != 0x3C048014u || r_u32(0x801411F4u) != 0x8C842AE8u || r_u32(0x801411F8u) != 0x0C03C921u || r_u32(0x801411FCu) != 0x00000000u || r_u32(0x80141200u) != 0x3C048014u || r_u32(0x80141204u) != 0x8C842AECu || r_u32(0x80141208u) != 0x0C03C921u || r_u32(0x8014120Cu) != 0x00000000u || r_u32(0x80141210u) != 0x3C048014u || r_u32(0x80141214u) != 0x8C842AF0u || r_u32(0x80141218u) != 0x0C03C921u || r_u32(0x8014121Cu) != 0x00000000u || r_u32(0x80141220u) != 0x3C048014u || r_u32(0x80141224u) != 0x8C842AF4u || r_u32(0x80141228u) != 0x0C03C921u || r_u32(0x8014122Cu) != 0x00000000u || r_u32(0x80141230u) != 0x3C048014u || r_u32(0x80141234u) != 0x8C842AF8u || r_u32(0x80141238u) != 0x0C03C921u || r_u32(0x8014123Cu) != 0x00000000u || r_u32(0x80141240u) != 0x3C048014u || r_u32(0x80141244u) != 0x8C842AFCu || r_u32(0x80141248u) != 0x0C03C921u || r_u32(0x8014124Cu) != 0x00000000u || r_u32(0x80141250u) != 0x3C048014u || r_u32(0x80141254u) != 0x8C842B00u || r_u32(0x80141258u) != 0x0C03C921u || r_u32(0x8014125Cu) != 0x00000000u || r_u32(0x80141260u) != 0x0C0504D8u || r_u32(0x80141264u) != 0x00000000u || r_u32(0x80141268u) != 0x24020001u || r_u32(0x8014126Cu) != 0x16020003u || r_u32(0x80141270u) != 0x00000000u || r_u32(0x80141274u) != 0x0C038FD1u || r_u32(0x80141278u) != 0x00000000u || r_u32(0x8014127Cu) != 0x8FBF0014u || r_u32(0x80141280u) != 0x8FB00010u || r_u32(0x80141284u) != 0x03E00008u || r_u32(0x80141288u) != 0x27BD0018u) sf_callback_image_error(target, "MOVIE.OVL");

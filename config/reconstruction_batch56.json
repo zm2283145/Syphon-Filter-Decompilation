@@ -1,0 +1,816 @@
+{
+  "status": "Exact source promotion; genuine configured reports and fresh ROM-free rebuilds supply final publication evidence.",
+  "prior_published_head": "27f2207d1e1d011b92df8a897b71ad370feb31ba",
+  "main": {
+    "new_functions": 1,
+    "new_bytes": 76,
+    "configured_functions": 223,
+    "configured_exact_bytes": 21324,
+    "text_bytes": 975656,
+    "function": {
+      "name": "NPCPathDeltaToAction",
+      "address": "0x8005B438",
+      "prototype": "0x8005C604",
+      "size": 76,
+      "prototype_size": 76,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "945e4bcae96b4a7c21e041db968423fa6974b61181e22252e679cfffff063bec",
+      "prototype_target_sha256": "41984451c410e24e629ab0270fc629d955534320de4ba45f7670a7f094af9b21"
+    },
+    "native_body_sha256": "064c892ba51e2436ee0a4bfb416bda4d3d4961ff4a8474aceee10725fe6e52c5",
+    "guest_body_sha256": "655f9f506d018573001a80ed413659579d7687141a953351cde2f541a09ed111",
+    "provider": {
+      "name": "GTEMath_VectorNormal",
+      "address": "0x800C720C",
+      "prototype": "0x800C22D0",
+      "extent_kind": "entry_reference_context",
+      "reference_context_bytes": 24,
+      "target_sha256": "b4eaa991eca6c0cf832a203a9e37287a8a24f27cbbe1e3f0eba2c5dd72700d4d",
+      "prototype_target_sha256": "b4eaa991eca6c0cf832a203a9e37287a8a24f27cbbe1e3f0eba2c5dd72700d4d"
+    },
+    "source_ownership": "PrototypeMAP names NPCPathDeltaToAction; s/npc.c association remains prior name-prefix inference, not a new assertion of original formal types/locals/TU.",
+    "original_contract": {
+      "path": "local/category_tooling/npc_delta_native_contract.json",
+      "sha256": "95dba565163198dcdd422a7360abccc6b9375f2cbc1fda548ef3607035826fcd"
+    },
+    "first_PS1_receipts": [
+      {
+        "path": "local/probes/main-npc-delta-first-native-us/results.json",
+        "sha256": "40e741a0140ab924b82c8351be1729d6cc435d147b7817aa0448b3b9da0a0517",
+        "build": "retail-1.0"
+      },
+      {
+        "path": "local/probes/main-npc-delta-first-guest-us/results.json",
+        "sha256": "a450be54114b695bc5b96d490fb63ed83fa01bcf5f082119f3a413a57f884233",
+        "build": "retail-1.0"
+      },
+      {
+        "path": "local/probes/main-npc-delta-first-native-prototype/results.json",
+        "sha256": "c8834aaf9ced2befff1b0e6f19f5ab1ece3e5e22d6aaa583a722eaa4c31486da",
+        "build": "prototype-1998-11-11"
+      },
+      {
+        "path": "local/probes/main-npc-delta-first-guest-prototype/results.json",
+        "sha256": "cb9337c99d1eef9a771a30afcb0a7d2aae8f32d830bfd6c7405e9617aef67c60",
+        "build": "prototype-1998-11-11"
+      }
+    ],
+    "host_effects": [
+      {
+        "path": "local/category_tooling/npc_host_windows_export_fix/effects.json",
+        "sha256": "cfd8c150a96d28f297777027a5bf6da1788dca26ac6f87886eca6ecc42be864e"
+      },
+      {
+        "path": "local/category_tooling/npc_host_linux/effects.json",
+        "sha256": "dd88ab49f379db57c9a3c53819baf055a04c8222133427b0a6c09d564a58d9d2"
+      }
+    ],
+    "host_effect_scope": "Explicit host-only pointer adapter and opaque normalization request; full RAM effects/native,guest,core dispatcher tested. No GTE algorithm, invalid-memory fault or complete production bus certificate."
+  },
+  "retail_carryover": {
+    "native": [
+      {
+        "version": "SLPS_022.16_MAIN",
+        "config": "config/versions/ntsc-j.json",
+        "input": "analysis/ntsc-j/extracted/SLPS_022.16",
+        "input_sha256": "779c18903711f46795734a33f658ff517ae48eac6197d29ced4c9e703bb155d2",
+        "global_pointer": "0x80116470",
+        "name": "NPCPathDeltaToAction",
+        "address": "0x8005ba8c",
+        "size": 76,
+        "target_sha256": "d1f51b15343224bcd67dda92b8a6b25de18b2cf19ae2d940e889e374cfb390e7",
+        "whole_CFG": {
+          "size": 76,
+          "reachable_words": 19,
+          "return_offsets": [
+            68
+          ],
+          "calls": [
+            {
+              "site": "0x8005bac0",
+              "kind": "direct",
+              "target": "0x800c77b0"
+            }
+          ]
+        },
+        "incoming": {
+          "valid_code_entry_transfers": [
+            {
+              "site": "0x8005c310",
+              "target": "0x8005ba8c",
+              "opcode": 3
+            },
+            {
+              "site": "0x8005c57c",
+              "target": "0x8005ba8c",
+              "opcode": 3
+            },
+            {
+              "site": "0x8005c784",
+              "target": "0x8005ba8c",
+              "opcode": 3
+            },
+            {
+              "site": "0x8005cb54",
+              "target": "0x8005ba8c",
+              "opcode": 3
+            },
+            {
+              "site": "0x8005cc24",
+              "target": "0x8005ba8c",
+              "opcode": 3
+            },
+            {
+              "site": "0x8005ce10",
+              "target": "0x8005ba8c",
+              "opcode": 3
+            }
+          ],
+          "external_interior_transfers": [],
+          "loaded_aligned_interior_words": [],
+          "interior_materializations": []
+        },
+        "unique_complete_normalized_counterpart": true,
+        "provider": {
+          "name": "GTEMath_VectorNormal",
+          "address": "0x800c77b0",
+          "size": 24,
+          "extent_kind": "entry_reference_context",
+          "target_sha256": "b4eaa991eca6c0cf832a203a9e37287a8a24f27cbbe1e3f0eba2c5dd72700d4d"
+        },
+        "C_trials": 0,
+        "source_policy": "Same acceptedUS C/API/profile only; no region-specific source/type/flag variants."
+      },
+      {
+        "version": "SCES_019.10_MAIN",
+        "config": "config/versions/pal-e.json",
+        "input": "analysis/pal-e/extracted/SCES_019.10",
+        "input_sha256": "fea24ce00b8984317bc498fb1ec805d46f3216e2cee0774744a4c2e00bd3bd6b",
+        "global_pointer": "0x801168fc",
+        "name": "NPCPathDeltaToAction",
+        "address": "0x8005ba94",
+        "size": 76,
+        "target_sha256": "c31593fb9ad11641054ebe57f4199486f1846a60f606a517956235f59141c938",
+        "whole_CFG": {
+          "size": 76,
+          "reachable_words": 19,
+          "return_offsets": [
+            68
+          ],
+          "calls": [
+            {
+              "site": "0x8005bac8",
+              "kind": "direct",
+              "target": "0x800c77bc"
+            }
+          ]
+        },
+        "incoming": {
+          "valid_code_entry_transfers": [
+            {
+              "site": "0x8005c318",
+              "target": "0x8005ba94",
+              "opcode": 3
+            },
+            {
+              "site": "0x8005c584",
+              "target": "0x8005ba94",
+              "opcode": 3
+            },
+            {
+              "site": "0x8005c78c",
+              "target": "0x8005ba94",
+              "opcode": 3
+            },
+            {
+              "site": "0x8005cb5c",
+              "target": "0x8005ba94",
+              "opcode": 3
+            },
+            {
+              "site": "0x8005cc2c",
+              "target": "0x8005ba94",
+              "opcode": 3
+            },
+            {
+              "site": "0x8005ce18",
+              "target": "0x8005ba94",
+              "opcode": 3
+            }
+          ],
+          "external_interior_transfers": [],
+          "loaded_aligned_interior_words": [],
+          "interior_materializations": []
+        },
+        "unique_complete_normalized_counterpart": true,
+        "provider": {
+          "name": "GTEMath_VectorNormal",
+          "address": "0x800c77bc",
+          "size": 24,
+          "extent_kind": "entry_reference_context",
+          "target_sha256": "b4eaa991eca6c0cf832a203a9e37287a8a24f27cbbe1e3f0eba2c5dd72700d4d"
+        },
+        "C_trials": 0,
+        "source_policy": "Same acceptedUS C/API/profile only; no region-specific source/type/flag variants."
+      },
+      {
+        "version": "SCES_019.11_MAIN",
+        "config": "config/versions/pal-f.json",
+        "input": "analysis/pal-f/extracted/SCES_019.11",
+        "input_sha256": "059c6cbfabe686555b4bb45c61c3116b42eadbf1ac9c94b10ae4416891c38a95",
+        "global_pointer": "0x801164e0",
+        "name": "NPCPathDeltaToAction",
+        "address": "0x8005bd38",
+        "size": 76,
+        "target_sha256": "ef2ab475dd521abb500079c0640ab7e0f467cc094c13ead7f053f5df2c6032fd",
+        "whole_CFG": {
+          "size": 76,
+          "reachable_words": 19,
+          "return_offsets": [
+            68
+          ],
+          "calls": [
+            {
+              "site": "0x8005bd6c",
+              "kind": "direct",
+              "target": "0x800c7840"
+            }
+          ]
+        },
+        "incoming": {
+          "valid_code_entry_transfers": [
+            {
+              "site": "0x8005c5bc",
+              "target": "0x8005bd38",
+              "opcode": 3
+            },
+            {
+              "site": "0x8005c828",
+              "target": "0x8005bd38",
+              "opcode": 3
+            },
+            {
+              "site": "0x8005ca30",
+              "target": "0x8005bd38",
+              "opcode": 3
+            },
+            {
+              "site": "0x8005ce00",
+              "target": "0x8005bd38",
+              "opcode": 3
+            },
+            {
+              "site": "0x8005ced0",
+              "target": "0x8005bd38",
+              "opcode": 3
+            },
+            {
+              "site": "0x8005d0bc",
+              "target": "0x8005bd38",
+              "opcode": 3
+            }
+          ],
+          "external_interior_transfers": [],
+          "loaded_aligned_interior_words": [],
+          "interior_materializations": []
+        },
+        "unique_complete_normalized_counterpart": true,
+        "provider": {
+          "name": "GTEMath_VectorNormal",
+          "address": "0x800c7840",
+          "size": 24,
+          "extent_kind": "entry_reference_context",
+          "target_sha256": "b4eaa991eca6c0cf832a203a9e37287a8a24f27cbbe1e3f0eba2c5dd72700d4d"
+        },
+        "C_trials": 0,
+        "source_policy": "Same acceptedUS C/API/profile only; no region-specific source/type/flag variants."
+      },
+      {
+        "version": "SCES_019.12_MAIN",
+        "config": "config/versions/pal-g.json",
+        "input": "analysis/pal-g/extracted/SCES_019.12",
+        "input_sha256": "9328d77fb8deb83e0c9995fa27932f1928d460dd64c91df11e351545018c9957",
+        "global_pointer": "0x80116550",
+        "name": "NPCPathDeltaToAction",
+        "address": "0x8005bda8",
+        "size": 76,
+        "target_sha256": "dd9fb34db097d861e61a7e941d39278ba6aa9d93a14a204b2465dbb4418a2373",
+        "whole_CFG": {
+          "size": 76,
+          "reachable_words": 19,
+          "return_offsets": [
+            68
+          ],
+          "calls": [
+            {
+              "site": "0x8005bddc",
+              "kind": "direct",
+              "target": "0x800c78b0"
+            }
+          ]
+        },
+        "incoming": {
+          "valid_code_entry_transfers": [
+            {
+              "site": "0x8005c62c",
+              "target": "0x8005bda8",
+              "opcode": 3
+            },
+            {
+              "site": "0x8005c898",
+              "target": "0x8005bda8",
+              "opcode": 3
+            },
+            {
+              "site": "0x8005caa0",
+              "target": "0x8005bda8",
+              "opcode": 3
+            },
+            {
+              "site": "0x8005ce70",
+              "target": "0x8005bda8",
+              "opcode": 3
+            },
+            {
+              "site": "0x8005cf40",
+              "target": "0x8005bda8",
+              "opcode": 3
+            },
+            {
+              "site": "0x8005d12c",
+              "target": "0x8005bda8",
+              "opcode": 3
+            }
+          ],
+          "external_interior_transfers": [],
+          "loaded_aligned_interior_words": [],
+          "interior_materializations": []
+        },
+        "unique_complete_normalized_counterpart": true,
+        "provider": {
+          "name": "GTEMath_VectorNormal",
+          "address": "0x800c78b0",
+          "size": 24,
+          "extent_kind": "entry_reference_context",
+          "target_sha256": "b4eaa991eca6c0cf832a203a9e37287a8a24f27cbbe1e3f0eba2c5dd72700d4d"
+        },
+        "C_trials": 0,
+        "source_policy": "Same acceptedUS C/API/profile only; no region-specific source/type/flag variants."
+      },
+      {
+        "version": "SCES_019.13_MAIN",
+        "config": "config/versions/pal-i.json",
+        "input": "analysis/pal-i/extracted/SCES_019.13",
+        "input_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+        "global_pointer": "0x80116944",
+        "name": "NPCPathDeltaToAction",
+        "address": "0x8005bd90",
+        "size": 76,
+        "target_sha256": "659d304daf96989e4e93c1ed46e7f03ff82bce34b3fbadd917484a2ca9421f6e",
+        "whole_CFG": {
+          "size": 76,
+          "reachable_words": 19,
+          "return_offsets": [
+            68
+          ],
+          "calls": [
+            {
+              "site": "0x8005bdc4",
+              "kind": "direct",
+              "target": "0x800c78a4"
+            }
+          ]
+        },
+        "incoming": {
+          "valid_code_entry_transfers": [
+            {
+              "site": "0x8005c614",
+              "target": "0x8005bd90",
+              "opcode": 3
+            },
+            {
+              "site": "0x8005c880",
+              "target": "0x8005bd90",
+              "opcode": 3
+            },
+            {
+              "site": "0x8005ca88",
+              "target": "0x8005bd90",
+              "opcode": 3
+            },
+            {
+              "site": "0x8005ce58",
+              "target": "0x8005bd90",
+              "opcode": 3
+            },
+            {
+              "site": "0x8005cf28",
+              "target": "0x8005bd90",
+              "opcode": 3
+            },
+            {
+              "site": "0x8005d114",
+              "target": "0x8005bd90",
+              "opcode": 3
+            }
+          ],
+          "external_interior_transfers": [],
+          "loaded_aligned_interior_words": [],
+          "interior_materializations": []
+        },
+        "unique_complete_normalized_counterpart": true,
+        "provider": {
+          "name": "GTEMath_VectorNormal",
+          "address": "0x800c78a4",
+          "size": 24,
+          "extent_kind": "entry_reference_context",
+          "target_sha256": "b4eaa991eca6c0cf832a203a9e37287a8a24f27cbbe1e3f0eba2c5dd72700d4d"
+        },
+        "C_trials": 0,
+        "source_policy": "Same acceptedUS C/API/profile only; no region-specific source/type/flag variants."
+      },
+      {
+        "version": "SCES_019.14_MAIN",
+        "config": "config/versions/pal-s.json",
+        "input": "analysis/pal-s/extracted/SCES_019.14",
+        "input_sha256": "033855451bee8b18dc00d99e0ec8586be880f00f644b687bcd01dbbc11edd45e",
+        "global_pointer": "0x80116a3c",
+        "name": "NPCPathDeltaToAction",
+        "address": "0x8005be88",
+        "size": 76,
+        "target_sha256": "b484b772fa6d7925826c3602ebc99ead3f437b1257cd35de1f200fcf4a414420",
+        "whole_CFG": {
+          "size": 76,
+          "reachable_words": 19,
+          "return_offsets": [
+            68
+          ],
+          "calls": [
+            {
+              "site": "0x8005bebc",
+              "kind": "direct",
+              "target": "0x800c799c"
+            }
+          ]
+        },
+        "incoming": {
+          "valid_code_entry_transfers": [
+            {
+              "site": "0x8005c70c",
+              "target": "0x8005be88",
+              "opcode": 3
+            },
+            {
+              "site": "0x8005c978",
+              "target": "0x8005be88",
+              "opcode": 3
+            },
+            {
+              "site": "0x8005cb80",
+              "target": "0x8005be88",
+              "opcode": 3
+            },
+            {
+              "site": "0x8005cf50",
+              "target": "0x8005be88",
+              "opcode": 3
+            },
+            {
+              "site": "0x8005d020",
+              "target": "0x8005be88",
+              "opcode": 3
+            },
+            {
+              "site": "0x8005d20c",
+              "target": "0x8005be88",
+              "opcode": 3
+            }
+          ],
+          "external_interior_transfers": [],
+          "loaded_aligned_interior_words": [],
+          "interior_materializations": []
+        },
+        "unique_complete_normalized_counterpart": true,
+        "provider": {
+          "name": "GTEMath_VectorNormal",
+          "address": "0x800c799c",
+          "size": 24,
+          "extent_kind": "entry_reference_context",
+          "target_sha256": "b4eaa991eca6c0cf832a203a9e37287a8a24f27cbbe1e3f0eba2c5dd72700d4d"
+        },
+        "C_trials": 0,
+        "source_policy": "Same acceptedUS C/API/profile only; no region-specific source/type/flag variants."
+      }
+    ],
+    "first_outcomes": [
+      {
+        "version": "SCES_019.10_MAIN",
+        "name": "NPCPathDeltaToAction",
+        "address": "0x8005ba94",
+        "original_size": 76,
+        "emitted_size": 76,
+        "conservative_size": 76,
+        "exact": true,
+        "returncode": 0,
+        "report_path": "local/probes/npc56-SCES_019.10_MAIN-first-native/results.json",
+        "report_sha256": "69bb3d6ed21bb20e95e8df6adbedddf5c55eb0c555bbfb10cfb3c43bb355ef8b",
+        "source": {
+          "path": "/mnt/d/Claude/SF1/SF1-Continuation-0351fc6/src/recovered/npc_path_delta.c",
+          "body_sha256": "064c892ba51e2436ee0a4bfb416bda4d3d4961ff4a8474aceee10725fe6e52c5",
+          "header": "/mnt/d/Claude/SF1/SF1-Continuation-0351fc6/include/sf/recovered.h",
+          "header_sha256": "df87d348bb053240bd43d4b3586c69d5f74ad73c9a74a977a39dff99390463b1",
+          "preprocessed_sha256": "a54ac4f81669cfe2a79c6e54f94dfecc62e82659f19e189d0b851696ed039df9"
+        },
+        "code": {
+          "target_size": 76,
+          "compiled_size": 76,
+          "target_sha256": "c31593fb9ad11641054ebe57f4199486f1846a60f606a517956235f59141c938",
+          "compiled_sha256": "c31593fb9ad11641054ebe57f4199486f1846a60f606a517956235f59141c938",
+          "exact": true,
+          "equal_words": 19,
+          "total_word_positions": 19,
+          "word_match_percent": 100.0,
+          "word_difference_offsets": []
+        },
+        "status": "PRIVATE_EXACT_PENDING_CONFIGURED_GATE"
+      },
+      {
+        "version": "SCES_019.11_MAIN",
+        "name": "NPCPathDeltaToAction",
+        "address": "0x8005bd38",
+        "original_size": 76,
+        "emitted_size": 76,
+        "conservative_size": 76,
+        "exact": true,
+        "returncode": 0,
+        "report_path": "local/probes/npc56-SCES_019.11_MAIN-first-native/results.json",
+        "report_sha256": "d3ce52af789cd28e84e2b010913c82002207cf9d46f544fbad8b915b72f6d452",
+        "source": {
+          "path": "/mnt/d/Claude/SF1/SF1-Continuation-0351fc6/src/recovered/npc_path_delta.c",
+          "body_sha256": "064c892ba51e2436ee0a4bfb416bda4d3d4961ff4a8474aceee10725fe6e52c5",
+          "header": "/mnt/d/Claude/SF1/SF1-Continuation-0351fc6/include/sf/recovered.h",
+          "header_sha256": "df87d348bb053240bd43d4b3586c69d5f74ad73c9a74a977a39dff99390463b1",
+          "preprocessed_sha256": "a54ac4f81669cfe2a79c6e54f94dfecc62e82659f19e189d0b851696ed039df9"
+        },
+        "code": {
+          "target_size": 76,
+          "compiled_size": 76,
+          "target_sha256": "ef2ab475dd521abb500079c0640ab7e0f467cc094c13ead7f053f5df2c6032fd",
+          "compiled_sha256": "ef2ab475dd521abb500079c0640ab7e0f467cc094c13ead7f053f5df2c6032fd",
+          "exact": true,
+          "equal_words": 19,
+          "total_word_positions": 19,
+          "word_match_percent": 100.0,
+          "word_difference_offsets": []
+        },
+        "status": "PRIVATE_EXACT_PENDING_CONFIGURED_GATE"
+      },
+      {
+        "version": "SCES_019.12_MAIN",
+        "name": "NPCPathDeltaToAction",
+        "address": "0x8005bda8",
+        "original_size": 76,
+        "emitted_size": 76,
+        "conservative_size": 76,
+        "exact": true,
+        "returncode": 0,
+        "report_path": "local/probes/npc56-SCES_019.12_MAIN-first-native/results.json",
+        "report_sha256": "4d1b19ff5b248b44696ecc0a4c2dabd191555fdccf00d27a9d0376afc29294de",
+        "source": {
+          "path": "/mnt/d/Claude/SF1/SF1-Continuation-0351fc6/src/recovered/npc_path_delta.c",
+          "body_sha256": "064c892ba51e2436ee0a4bfb416bda4d3d4961ff4a8474aceee10725fe6e52c5",
+          "header": "/mnt/d/Claude/SF1/SF1-Continuation-0351fc6/include/sf/recovered.h",
+          "header_sha256": "df87d348bb053240bd43d4b3586c69d5f74ad73c9a74a977a39dff99390463b1",
+          "preprocessed_sha256": "a54ac4f81669cfe2a79c6e54f94dfecc62e82659f19e189d0b851696ed039df9"
+        },
+        "code": {
+          "target_size": 76,
+          "compiled_size": 76,
+          "target_sha256": "dd9fb34db097d861e61a7e941d39278ba6aa9d93a14a204b2465dbb4418a2373",
+          "compiled_sha256": "dd9fb34db097d861e61a7e941d39278ba6aa9d93a14a204b2465dbb4418a2373",
+          "exact": true,
+          "equal_words": 19,
+          "total_word_positions": 19,
+          "word_match_percent": 100.0,
+          "word_difference_offsets": []
+        },
+        "status": "PRIVATE_EXACT_PENDING_CONFIGURED_GATE"
+      },
+      {
+        "version": "SCES_019.13_MAIN",
+        "name": "NPCPathDeltaToAction",
+        "address": "0x8005bd90",
+        "original_size": 76,
+        "emitted_size": 76,
+        "conservative_size": 76,
+        "exact": true,
+        "returncode": 0,
+        "report_path": "local/probes/npc56-SCES_019.13_MAIN-first-native/results.json",
+        "report_sha256": "5df66562ca4fe4d60014e4d07f3eda67551581e31743803d314d98fe961f6b60",
+        "source": {
+          "path": "/mnt/d/Claude/SF1/SF1-Continuation-0351fc6/src/recovered/npc_path_delta.c",
+          "body_sha256": "064c892ba51e2436ee0a4bfb416bda4d3d4961ff4a8474aceee10725fe6e52c5",
+          "header": "/mnt/d/Claude/SF1/SF1-Continuation-0351fc6/include/sf/recovered.h",
+          "header_sha256": "df87d348bb053240bd43d4b3586c69d5f74ad73c9a74a977a39dff99390463b1",
+          "preprocessed_sha256": "a54ac4f81669cfe2a79c6e54f94dfecc62e82659f19e189d0b851696ed039df9"
+        },
+        "code": {
+          "target_size": 76,
+          "compiled_size": 76,
+          "target_sha256": "659d304daf96989e4e93c1ed46e7f03ff82bce34b3fbadd917484a2ca9421f6e",
+          "compiled_sha256": "659d304daf96989e4e93c1ed46e7f03ff82bce34b3fbadd917484a2ca9421f6e",
+          "exact": true,
+          "equal_words": 19,
+          "total_word_positions": 19,
+          "word_match_percent": 100.0,
+          "word_difference_offsets": []
+        },
+        "status": "PRIVATE_EXACT_PENDING_CONFIGURED_GATE"
+      },
+      {
+        "version": "SCES_019.14_MAIN",
+        "name": "NPCPathDeltaToAction",
+        "address": "0x8005be88",
+        "original_size": 76,
+        "emitted_size": 76,
+        "conservative_size": 76,
+        "exact": true,
+        "returncode": 0,
+        "report_path": "local/probes/npc56-SCES_019.14_MAIN-first-native/results.json",
+        "report_sha256": "ef16fac53f4eb7b2b8cf9be2e8dc9eabd9c792f169490c3400b26e8e66c8c4e6",
+        "source": {
+          "path": "/mnt/d/Claude/SF1/SF1-Continuation-0351fc6/src/recovered/npc_path_delta.c",
+          "body_sha256": "064c892ba51e2436ee0a4bfb416bda4d3d4961ff4a8474aceee10725fe6e52c5",
+          "header": "/mnt/d/Claude/SF1/SF1-Continuation-0351fc6/include/sf/recovered.h",
+          "header_sha256": "df87d348bb053240bd43d4b3586c69d5f74ad73c9a74a977a39dff99390463b1",
+          "preprocessed_sha256": "a54ac4f81669cfe2a79c6e54f94dfecc62e82659f19e189d0b851696ed039df9"
+        },
+        "code": {
+          "target_size": 76,
+          "compiled_size": 76,
+          "target_sha256": "b484b772fa6d7925826c3602ebc99ead3f437b1257cd35de1f200fcf4a414420",
+          "compiled_sha256": "b484b772fa6d7925826c3602ebc99ead3f437b1257cd35de1f200fcf4a414420",
+          "exact": true,
+          "equal_words": 19,
+          "total_word_positions": 19,
+          "word_match_percent": 100.0,
+          "word_difference_offsets": []
+        },
+        "status": "PRIVATE_EXACT_PENDING_CONFIGURED_GATE"
+      },
+      {
+        "version": "SLPS_022.16_MAIN",
+        "name": "NPCPathDeltaToAction",
+        "address": "0x8005ba8c",
+        "original_size": 76,
+        "emitted_size": 76,
+        "conservative_size": 76,
+        "exact": true,
+        "returncode": 0,
+        "report_path": "local/probes/npc56-SLPS_022.16_MAIN-first-native/results.json",
+        "report_sha256": "52bf9803c7ecb58af174d1660879e745338e726f0385531f9f06861541de3450",
+        "source": {
+          "path": "/mnt/d/Claude/SF1/SF1-Continuation-0351fc6/src/recovered/npc_path_delta.c",
+          "body_sha256": "064c892ba51e2436ee0a4bfb416bda4d3d4961ff4a8474aceee10725fe6e52c5",
+          "header": "/mnt/d/Claude/SF1/SF1-Continuation-0351fc6/include/sf/recovered.h",
+          "header_sha256": "df87d348bb053240bd43d4b3586c69d5f74ad73c9a74a977a39dff99390463b1",
+          "preprocessed_sha256": "a54ac4f81669cfe2a79c6e54f94dfecc62e82659f19e189d0b851696ed039df9"
+        },
+        "code": {
+          "target_size": 76,
+          "compiled_size": 76,
+          "target_sha256": "d1f51b15343224bcd67dda92b8a6b25de18b2cf19ae2d940e889e374cfb390e7",
+          "compiled_sha256": "d1f51b15343224bcd67dda92b8a6b25de18b2cf19ae2d940e889e374cfb390e7",
+          "exact": true,
+          "equal_words": 19,
+          "total_word_positions": 19,
+          "word_match_percent": 100.0,
+          "word_difference_offsets": []
+        },
+        "status": "PRIVATE_EXACT_PENDING_CONFIGURED_GATE"
+      }
+    ],
+    "policy": "Same acceptedUS source/API/profile. Every original image, complete caller, genuine encoded provider entry/context and original/emitted exclusion reviewed independently. No regional source/flag/type variants."
+  },
+  "overlays": {
+    "new_distinct_functions": 5,
+    "new_distinct_exact_bytes": 84,
+    "new_matched_data_bytes": 0,
+    "versions": [
+      "SCUS_942.40_MAIN",
+      "SCUS_942.40_REV1_MAIN"
+    ],
+    "unit": "MOVIE",
+    "supported_code_bytes": 16800,
+    "supported_data_bytes": 4968,
+    "unclassified_bytes": 16,
+    "functions": [
+      {
+        "name": "MovieSetStreamBufferNumSectors",
+        "guest_name": "sf_MovieSetStreamBufferNumSectors",
+        "address": "0x8013e27c",
+        "size": 16,
+        "target_sha256": "7814833efaebc0f6c61424b522c189a9553904b61d9c1186171a232f4793aaef",
+        "native_source": "src/recovered/overlay_movie.c",
+        "native_body_sha256": "c7209ae672d40e36b8a10c58ba7063afc768d5397cf30adf8d2dfce2f8250dea",
+        "guest_source": "src/xport/overlays/movie/leaves.c",
+        "guest_body_sha256": "914216f7c06c251f92a19fc83d847ae3f30b5a66810d3f58b6a44db921308e28",
+        "compiler": "gcc-2.7.2-cdk",
+        "compiler_extra_flags": [],
+        "assembler_flags": [],
+        "global_symbols": []
+      },
+      {
+        "name": "Movie_DecDCTBufSize",
+        "guest_name": "sf_Movie_DecDCTBufSize",
+        "address": "0x8013eb28",
+        "size": 12,
+        "target_sha256": "6e858a1dcb7a2a22e0fb2bc4f8208f80ac219e47cce678ed91fbfb091f09a528",
+        "native_source": "src/recovered/overlay_movie.c",
+        "native_body_sha256": "0ae606185f0bc23d35db5729e434a0edcda2c98ff5e37b0b47600862b811d328",
+        "guest_source": "src/xport/overlays/movie/leaves.c",
+        "guest_body_sha256": "4cf316fa74c7bbc2e263c4bb4f45e6bf276166ad3d11e4ea8260a8b40ff3d6a0",
+        "compiler": "gcc-2.7.2-cdk",
+        "compiler_extra_flags": [],
+        "assembler_flags": [],
+        "global_symbols": []
+      },
+      {
+        "name": "UserFuncComplete",
+        "guest_name": "sf_UserFuncComplete",
+        "address": "0x80140fc8",
+        "size": 16,
+        "target_sha256": "ad64cadca3cb77b08455971aa254f242900f524c2877019dae41b698b6b7b41d",
+        "native_source": "src/recovered/overlay_movie.c",
+        "native_body_sha256": "26e56e4a74c37eece77ddb2ae2e5e0815b39d1a3280b5d704e67e5a26feee371",
+        "guest_source": "src/xport/overlays/movie/leaves.c",
+        "guest_body_sha256": "e1594410a9b37670a5d02fd01a29d99fc7d172ca04b8cc3801bc1db0b8ac4856",
+        "compiler": "gcc-2.7.2-cdk",
+        "compiler_extra_flags": [],
+        "assembler_flags": [],
+        "global_symbols": []
+      },
+      {
+        "name": "funcEvSpError",
+        "guest_name": "sf_funcEvSpError",
+        "address": "0x80140ff4",
+        "size": 20,
+        "target_sha256": "af1889614c9cf2e3f6c3d6a56e193e708d7e0d5801ddd6e114ace8b4d92f009f",
+        "native_source": "src/recovered/overlay_movie.c",
+        "native_body_sha256": "a6518d64cf9ee9822f31b06d4ad8b7d15fe231cbf198e71c49980124be5ee28f",
+        "guest_source": "src/xport/overlays/movie/leaves.c",
+        "guest_body_sha256": "c7c1d90469a672e8c5f7e2cc9cfa93cad289e7b59f327ec70ca7f5c4e6d71a99",
+        "compiler": "gcc-2.7.2-cdk",
+        "compiler_extra_flags": [],
+        "assembler_flags": [],
+        "global_symbols": []
+      },
+      {
+        "name": "funcEvSpErrorx",
+        "guest_name": "sf_funcEvSpErrorx",
+        "address": "0x80141044",
+        "size": 20,
+        "target_sha256": "10152eef10a809c01258ca3470a4c0199ccb8d2bdbe5c808122d54d7b9ac402d",
+        "native_source": "src/recovered/overlay_movie.c",
+        "native_body_sha256": "ced3a92af431a216a220548ba833cf3b60bd814917bdc263fad7d9b8df18e502",
+        "guest_source": "src/xport/overlays/movie/leaves.c",
+        "guest_body_sha256": "70f7f29c72d8c11d233033be0a9d6636fac9e0051ed1a1740e5305e4ebb363c4",
+        "compiler": "gcc-2.7.2-cdk",
+        "compiler_extra_flags": [],
+        "assembler_flags": [],
+        "global_symbols": []
+      }
+    ],
+    "header": "include/sf/overlay_movie.h",
+    "header_sha256": "41738716c87e72fcc1d2c8a861b4d690e7781eb20bbc2649360e2683f14ec3a6",
+    "source_ownership": "Authored overlay grouping; prototype names retained where confirmed. Original formal types, local identifiers and translation-unit boundaries unknown.",
+    "compiler_ledger_policy": "Separate typed native/guest C build ledger, authenticated raw-overlay identity, real compiled base objects and genuine objdiff Code/Data categories. Unknown spans/data remain target-only.",
+    "native_case_selection": "Only five exact accepted bodies; all13 prior system outcomes/nonmatches retained. No source/flags/ABI retry for held functions.",
+    "alias_policy": "Supplied US1.1 MAIN and MOVIE identities authenticated independently; separate configured compiler/report verification, no additional unique work claimed.",
+    "production_fixture": {
+      "path": "local/overlay_mission_scope/production_dispatch_fixture_handoff.json",
+      "sha256": "82eb7be20b76a34e3cfa7672bbebd1bfaa534ec065e7499d1482c3198051fbbd"
+    },
+    "production_tests": "30 tests pass per host:2055 original/native/guest/selected dispatch full RAM comparisons,32 terminating error checks,actual high native token representation.",
+    "production_scope": "Actual selected dispatcher/error/runtime pointer functions and five guarded page6 branches, with explicit single-threaded platform and ordinary-RAM bus boundaries. Not a complete port/MMIO/fault/concurrency certificate.",
+    "bridge_claim_correction": {
+      "path": "local/overlay_system_scope/host_bridge_and_alias_claim_clarification.json",
+      "sha256": "8f127514f6acd3ad89ea34dcc29852b9bf175bfd9f4afe4f9c38fc480697ac1b"
+    },
+    "legacy_alias_policy": "Unrelated four-argument game_batch38 sub_8013E27C and callers remain unchanged. Only hash-checked MOVIE owners/guarded branches move."
+  },
+  "upstream_main_reuse": {
+    "new_functions": 1,
+    "new_bytes": 76,
+    "total_functions": 61,
+    "total_bytes": 3692,
+    "remaining_non_abort_source_work_items": 1268
+  },
+  "exclusions": [
+    "Reference-only normalization/provider contexts gain no C/data/SDK algorithm credit.",
+    "Native/guest proofs, supplied US aliases and regional reports describe shared functions, not extra unique reconstructions.",
+    "All overlay Data stays unmatched. Partial mission scopes remain explicit; SUBWAY40 private exact proof is not included in this batch.",
+    "Source body hashes normalize line endings; public MOVIE context is canonicalLF for reproducible Git/CI raw context fingerprints.",
+    "Disc images, extracted files, MAP data, generated objects, compiler binaries and copied original payloads stay ignored/local."
+  ]
+}
