@@ -81,7 +81,9 @@ They are outside this main-core worklist and have their own typed overlay
 compiler ledger and Code/Data report category. Reused numeric addresses remain
 qualified by image: the unrelated four-argument `sub_8013E27C` port definition
 and its callers are preserved separately from the verified one-argument MOVIE
-handler. Source presence or an identifier alone cannot resolve that ambiguity.
+handler. The listed legacy one-argument entry remains a forwarding adapter for
+retained direct callers; this adapter gains no additional matching credit.
+Source presence or an identifier alone cannot resolve that ambiguity.
 
 Existing upstream bodies are the matching priority. Batch25's bounded 256-byte
 CPU-leaf audit selected 194 candidates before its five promotions: 40 compiled

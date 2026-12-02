@@ -112,6 +112,16 @@ def production_projection(root=ROOT):
                     raise ValueError('MOVIE source body changed: ' + row[namekey])
                 output.append(body)
                 fragments.append(dict(path=path, name=row[namekey], sha256=digest(body.encode())))
+    # A listed legacy one-argument entry remains callable by retained direct
+    # callers. Select its precise owner, never the unrelated four-argument
+    # definition with the same identifier in the unlisted batch38 source.
+    legacy_path = 'src/xport/game_batch35.c'
+    legacy = definition(read(legacy_path), 'sub_8013E27C')
+    if not re.fullmatch(r'sint32\s+sub_8013E27C\s*\(\s*sint32\s+sectors\s*\)\s*\{\s*return\s+sf_MovieSetStreamBufferNumSectors\s*\(\s*sectors\s*\)\s*;\s*}', masked_c(legacy)):
+        raise ValueError('Legacy MOVIE entry must remain a one-word forwarding adapter')
+    output.append(legacy)
+    fragments.append(dict(path=legacy_path, name='sub_8013E27C', sha256=digest(legacy.encode()),
+                          scope='Legacy forwarding adapter only; no additional matching credit'))
     projected_pages, guarded = [], {}
     for page in range(8):
         path = 'src/xport/game_callbacks_' + str(page) + '.c'
@@ -318,7 +328,7 @@ def build(root=ROOT):
             if result.returncode:
                 (folder / 'build.log').write_text('\n'.join(logs))
                 raise RuntimeError(result.stdout)
-        exports = [*EXPECTED, *('sf_' + n for n in EXPECTED), 'sf_draft_guest_ptr', 'sf_draft_guest_address', 'sf_draft_native_pointer']
+        exports = [*EXPECTED, *('sf_' + n for n in EXPECTED), 'sub_8013E27C', 'sf_draft_guest_ptr', 'sf_draft_guest_address', 'sf_draft_native_pointer']
         command = [str(Path(compiler[0]).parent / 'link.exe'), '/nologo', '/DLL', '/INCREMENTAL:NO', '/NODEFAULTLIB', '/NOENTRY',
                    '/OUT:' + str(library), *('/EXPORT:' + n for n in exports), *(str(p) for p in objects)]
     else:

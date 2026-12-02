@@ -90,6 +90,16 @@ def test_actual_runtime_guest_and_high_host_pointer_paths(overlay_movie_producti
     api(lib, 'sf_test_bind_native_span', [ctypes.c_void_p, ctypes.c_size_t], None)(None, 0)
 
 
+def test_listed_legacy_movie_entry_forwards_one_fullword(overlay_movie_production):
+    lib, _, ram, _ = overlay_movie_production
+    legacy = api(lib, 'sub_8013E27C', [ctypes.c_int32], ctypes.c_int32)
+    word = ctypes.c_uint32.from_buffer(ram, 0x141A14)
+    for value in [-2147483648, -1, 0, 25, 2147483647]:
+        word.value = 0xa5a5a5a5
+        assert legacy(value) == 0
+        assert word.value == value & 0xffffffff
+
+
 @pytest.mark.parametrize('case', CASES, ids=lambda c: c[0])
 @pytest.mark.parametrize('path', ['native', 'guest', 'production_dispatch'])
 def test_MOVIE_original_full_RAM_and_selected_real_route(overlay_movie_production, case, path):

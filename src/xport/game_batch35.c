@@ -1014,7 +1014,14 @@ void sub_800E9F74(sint32 a1)
     (*SF_DRAFT_PTR(uint32, SF_ADDR_GsOUT_PACKET_P)) = a1;
 }
 
-/* Authored accepted implementation moved to overlays/movie/leaves.c. */
+/* Keep the listed legacy one-argument entry for retained direct callers.
+ * Only the bank-qualified canonical implementation earns matching credit.
+ * The unrelated unlisted four-argument definition is a separate source owner. */
+sint32 sf_MovieSetStreamBufferNumSectors(sint32 sectors);
+sint32 sub_8013E27C(sint32 sectors)
+{
+    return sf_MovieSetStreamBufferNumSectors(sectors);
+}
 
 sint32 sf_GameCameraGetPrimaryGobj(void)
 {

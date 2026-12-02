@@ -797,7 +797,14 @@
       "path": "local/overlay_system_scope/host_bridge_and_alias_claim_clarification.json",
       "sha256": "8f127514f6acd3ad89ea34dcc29852b9bf175bfd9f4afe4f9c38fc480697ac1b"
     },
-    "legacy_alias_policy": "Unrelated four-argument game_batch38 sub_8013E27C and callers remain unchanged. Only hash-checked MOVIE owners/guarded branches move."
+    "legacy_alias_policy": "Unrelated four-argument game_batch38 sub_8013E27C and callers remain unchanged. The listed one-argument game_batch35 entry forwards retained direct callers to the accepted MOVIE implementation; this compatibility adapter earns no additional matching credit.",
+    "compatibility_followup": {
+      "prior_commit": "622fe0a2a5b86be596b2b9de91e55bf6d5febb98",
+      "reason": "Retained game_batch23 direct callers still require the listed one-argument legacy entry after canonical MOVIE source promotion.",
+      "source": "src/xport/game_batch35.c",
+      "validation": "Production projection authenticates the precise one-argument owner and forwarding body; an additional test checks signed edge values and full-word writes through that entry on both hosts.",
+      "matching_effect": "No accepted native/guest matching body, public header, PS1 compiler profile, function count or matched byte count changes. Genuine reports are regenerated for the new source digest."
+    }
   },
   "upstream_main_reuse": {
     "new_functions": 1,
