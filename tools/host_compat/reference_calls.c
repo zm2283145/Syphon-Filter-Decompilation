@@ -2,6 +2,29 @@
 #include "game_draft.h"
 #include <stdlib.h>
 
+/* The harness owns native windows, not the application's memory-region table. */
+uint32 sf_character_event_read(uint32 address, uint32 width)
+{
+    uint32 value = 0u;
+    uint32 index;
+    const uint8 *bytes = SF_DRAFT_PTR(uint8, address);
+    if (width != 1u && width != 2u && width != 4u)
+        abort();
+    for (index = 0u; index < width; ++index)
+        value |= (uint32)bytes[index] << (8u * index);
+    return value;
+}
+
+void sf_character_event_write(uint32 address, uint32 value, uint32 width)
+{
+    uint32 index;
+    uint8 *bytes = SF_DRAFT_PTR(uint8, address);
+    if (width != 1u && width != 2u && width != 4u)
+        abort();
+    for (index = 0u; index < width; ++index)
+        bytes[index] = (uint8)(value >> (8u * index));
+}
+
 typedef void (*SfClockHook)(uint32_t);
 static SfClockHook clock_hook;
 SF_TEST_EXPORT void sf_test_clock_set_hook(SfClockHook hook){clock_hook=hook;}

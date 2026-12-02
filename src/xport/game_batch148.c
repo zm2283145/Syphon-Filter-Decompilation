@@ -1139,19 +1139,8 @@ sint32 sub_8002FA48(sint8 mode)
 
 /* sf_EGSAnimShowDetailDef moved to s/egsanim.c. */
 
-uint32 sf_EGSMathINT_SolveLinear3VectorEquationForParameters(uint32 input, uint32 output)
-{
-    uint32 transposed[12], index;
-    FUNCTION_MARKER(0x800DB3C4u, "SCUS_942.40");
-    for (index = 0u; index < 4u; ++index)
-    {
-        transposed[index] = sf_character_event_read(input, 4u);
-        transposed[index + 4u] = sf_character_event_read(input + 4u, 4u);
-        transposed[index + 8u] = sf_character_event_read(input + 8u, 4u);
-        input += 16u;
-    }
-    return (uint32)sub_800DA628(sf_draft_guest_address(transposed), output);
-}
+/* sf_EGSMathINT_SolveLinear3VectorEquationForParameters independently verified
+ * in recovered/math_linear3.c; sub_800DB3C4 lineage remains in source_migration.json. */
 
 /* sf_CameraActivateAndDisplay verified in recovered/camera.c. */
 

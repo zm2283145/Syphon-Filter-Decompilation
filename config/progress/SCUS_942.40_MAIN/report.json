@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.1396885,
+    "fuzzy_match_percent": 2.148708,
     "total_code": "975656",
-    "matched_code": "20876",
-    "matched_code_percent": 2.1396887,
+    "matched_code": "20964",
+    "matched_code_percent": 2.148708,
     "matched_data_percent": 100.0,
     "total_functions": 1978,
-    "matched_functions": 215,
-    "matched_functions_percent": 10.869565,
+    "matched_functions": 216,
+    "matched_functions_percent": 10.920121,
     "complete_data_percent": 100.0,
-    "total_units": 313
+    "total_units": 315
   },
   "units": [
     {
@@ -15431,16 +15431,16 @@
     {
       "name": "core/__unrecovered_range_800DA628",
       "measures": {
-        "total_code": "5048",
+        "total_code": "3484",
         "matched_data_percent": 100.0,
-        "total_functions": 10,
+        "total_functions": 2,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "5048",
+          "size": "3484",
           "metadata": {}
         }
       ],
@@ -15456,54 +15456,107 @@
           "size": "384",
           "metadata": {},
           "address": "3100"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport"
+      }
+    },
+    {
+      "name": "core/EGSMathINT_SolveLinear3VectorEquationForParameters",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "88",
+        "matched_code": "88",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "88",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "EGSMathINT_SolveLinear3VectorEquationForParameters",
           "size": "88",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "3484"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/math_linear3.c"
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_800DB41C",
+      "measures": {
+        "total_code": "1476",
+        "matched_data_percent": 100.0,
+        "total_functions": 7,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1476",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_800DB41C",
           "size": "316",
           "metadata": {},
-          "address": "3572"
+          "address": "0"
         },
         {
           "name": "EGSFrameCreate",
           "size": "148",
           "metadata": {},
-          "address": "3888"
+          "address": "316"
         },
         {
           "name": "EGSFrameCreateWithNode",
           "size": "92",
           "metadata": {},
-          "address": "4036"
+          "address": "464"
         },
         {
           "name": "EGSFrameCreateNode",
           "size": "232",
           "metadata": {},
-          "address": "4128"
+          "address": "556"
         },
         {
           "name": "EGSFrameAddNode",
           "size": "420",
           "metadata": {},
-          "address": "4360"
+          "address": "788"
         },
         {
           "name": "EGSFrameRemoveNode",
           "size": "236",
           "metadata": {},
-          "address": "4780"
+          "address": "1208"
         },
         {
           "name": "sub_800DB9C0",
           "size": "32",
           "metadata": {},
-          "address": "5016"
+          "address": "1444"
         }
       ],
       "metadata": {

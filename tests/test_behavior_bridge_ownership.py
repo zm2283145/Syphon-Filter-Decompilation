@@ -18,9 +18,9 @@ def bridge_case(tmp_path,monkeypatch):
                 matching_slot_eligible=False,production_guest_enabled=True)
     monkeypatch.setattr(build_host,'ROOT',tmp_path)
     out=tmp_path/'out';out.mkdir()
-    def run():
+    def run(**kwargs):
         (tmp_path/'config/behavior_recovered_functions.json').write_text(json.dumps(dict(functions=[record])))
-        return build_host.selected_bridge_source(out).read_text()
+        return build_host.selected_bridge_source(out, **kwargs).read_text()
     return tmp_path,record,run
 
 
@@ -83,3 +83,32 @@ def test_xa_selects_its_existing_reference_only_getter(bridge_case,getter_presen
     else:
         selected=run()
         assert selected.count('int sub_800C60B4(void)')==1 and 'return 19;' in selected
+
+
+LINEAR3_DEPENDENCIES = (
+    'sf_math_linear3_provider', 'sub_800DA628', 'sf_da628_magnitude',
+    'sf_da628_maximum', 'sf_da628_shift')
+
+
+@pytest.mark.parametrize('missing', LINEAR3_DEPENDENCIES)
+def test_linear3_requires_each_existing_production_dependency(bridge_case, missing):
+    root, _, run = bridge_case
+    (root/'config/recovered_functions.json').write_text(json.dumps(
+        dict(functions=[dict(name='EGSMathINT_SolveLinear3VectorEquationForParameters')])))
+    names = ('sf_EGSMathINT_SolveLinear3VectorEquationForParameters',
+             *LINEAR3_DEPENDENCIES)
+    (root/'src/xport/math.c').write_text('\n'.join(
+        'int '+name+'(void){return 1;}' for name in names if name != missing))
+    with pytest.raises(ValueError, match='Missing verified implementations'):
+        run()
+
+
+def test_linear3_contract_does_not_select_the_production_backend(bridge_case):
+    root, _, run = bridge_case
+    (root/'config/recovered_functions.json').write_text(json.dumps(
+        dict(functions=[dict(name='EGSMathINT_SolveLinear3VectorEquationForParameters')])))
+    (root/'src/xport/math.c').write_text(
+        'int sf_EGSMathINT_SolveLinear3VectorEquationForParameters(void){return 1;}')
+    source = run(linear3_contract=True)
+    assert 'sf_EGSMathINT_SolveLinear3VectorEquationForParameters' in source
+    assert all(name not in source for name in LINEAR3_DEPENDENCIES)

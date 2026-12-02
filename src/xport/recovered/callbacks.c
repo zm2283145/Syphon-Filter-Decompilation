@@ -670,6 +670,15 @@ case 0x800DA5C0u:
         if(result)*result=value;
         return 1;
     }
+case 0x800DB3C4u:
+    {
+        uint32 input,forwarded_word,value;
+        if(argc<2u || args==NULL)return -2;
+        input=args[0];forwarded_word=args[1];
+        value=sf_EGSMathINT_SolveLinear3VectorEquationForParameters(input,forwarded_word);
+        if(result)*result=value;
+        return 1;
+    }
 
 case 0x80017244u:
     if(argc<2u || args==NULL)return -2;

@@ -1,6 +1,6 @@
 {
   "version": "SCES_019.14_MAIN",
-  "source_digest": "e1c984797a5116b7355c418e02b7d4c298e53e59e8e8dd23e78131dffba9bba7",
+  "source_digest": "2b35527cc88fa75e55a01bddac97640e0318f8d1a5d445781a7610744485a129",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -2310,6 +2310,18 @@
       "target_size": 48,
       "compiled_size": 48,
       "compiled_sha256": "686ff7f381ebf1d8f30f596c85bf7b308ebfb3d8a653169e8bc4209ad3790d73",
+      "exact": true
+    },
+    {
+      "name": "SysSoundIsXAQueued",
+      "source_path": "src/recovered/sound_xa_queued.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x8006d594",
+      "target_size": 24,
+      "compiled_size": 24,
+      "compiled_sha256": "8351455f4a6c22fd448b7c9b54b42a05ff34c909bf8f15d19025f6290ea2b1de",
       "exact": true
     }
   ]

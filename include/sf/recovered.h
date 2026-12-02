@@ -1186,6 +1186,9 @@ _Static_assert(sizeof(SfLevelModelRecord20)==20 && offsetof(SfLevelModelRecord20
 #include "integer_math.h"
 SF_API int32_t EGSMathINT_Solve2LinearEquationsIn2Unknowns(const int32_t *input,uint32_t *output);
 SF_API int32_t EGSMathINT_ValueGetScaleForMultiplication(int32_t value,uint32_t *output);
+/* Authored caller views; the different original providers remain reference-only. */
+SF_API uint32_t EGSMathINT_SolveLinear3VectorEquationForParameters(const uint32_t *records,uint32_t forwarded_word);
+SF_API uint32_t sf_math_linear3_provider(uint32_t *coefficients,uint32_t forwarded_word);
 #ifdef SF_PS1_MATCHING
 #define SF_LINEAR_READ(p,i) ((p)[i])
 #define SF_LINEAR_WRITE(p,i,v) ((p)[i]=(v))

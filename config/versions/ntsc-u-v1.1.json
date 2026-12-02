@@ -2069,9 +2069,29 @@
       "compiler": "gcc-2.7.2-cdk",
       "target_sha256": "b46bbe3ff1653d7c2b5cdb0e57480a2317b798fcefcba8eb7aadb4b799a3dc36",
       "prototype_target_sha256": "e7993ed8b6e5fb667c3067351d69036595df6fbb7d99f49be9e3686733ac7192"
+    },
+    {
+      "name": "EGSMathINT_SolveLinear3VectorEquationForParameters",
+      "address": "0x800db3c4",
+      "prototype": "0x800d4f8c",
+      "size": 88,
+      "prototype_size": 88,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "6bb55d1af558ba1b16af320f5ae6fe660f271bcfcef0db55e56e208ed4935290",
+      "prototype_target_sha256": "7b8f58c7d9867f330f6a34b4d9dc964b93a1219116c40cac1ec8a243476ae01f"
     }
   ],
   "external_functions": [
+    {
+      "name": "sf_math_linear3_provider",
+      "address": "0x800da628",
+      "prototype": "0x800d43b4",
+      "size": 3100,
+      "prototype_size": 2700,
+      "status": "unverified dependency",
+      "original_name": null,
+      "identity_evidence": "Own complete88B caller JAL64 entries and independently fingerprinted closed native providers. Actual3100 and prototype2700 genuinely differ; entry reference only, no same-body/algorithm, provider C, original type or ABI claim."
+    },
     {
       "name": "sub_8001B584",
       "address": "0x8001B584",

@@ -89,6 +89,16 @@ def prototype_native():
 
 
 @pytest.fixture(scope='session')
+def linear3_contract_native():
+    return ctypes.CDLL(str(build(linear3_contract=True)))
+
+
+@pytest.fixture(scope='session')
+def prototype_linear3_contract_native():
+    return ctypes.CDLL(str(build(prototype=True, linear3_contract=True)))
+
+
+@pytest.fixture(scope='session')
 def finish_contract_native():
     return ctypes.CDLL(str(build(stub_finish_mode=True)))
 

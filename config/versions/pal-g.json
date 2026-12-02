@@ -3249,6 +3249,21 @@
         "review_evidence": "config/regional_shared_source.json",
         "status": "private boundary integration proposal; independent exact C proof required in final version ledger"
       }
+    },
+    {
+      "name": "SysSoundIsXAQueued",
+      "size": 24,
+      "compiler": "gcc-2.7.2-cdk",
+      "address": "0x8006d4b4",
+      "target_sha256": "2fe1095c8e0c7104289426ca7a0b35e2e14f60f970da1378121969764084b066",
+      "regional_reuse": {
+        "source_address": "0x8006cb3c",
+        "source_target_sha256": "b46bbe3ff1653d7c2b5cdb0e57480a2317b798fcefcba8eb7aadb4b799a3dc36",
+        "published_us_commit": "44ec202b1fa87f518aed368b7e39087455cee64c",
+        "selection": "independent_unique_whole24B_entry_plus_unique88B_preceding_tail64_and_predicate24",
+        "review_evidence": "config/regional_shared_source.json",
+        "status": "private integration proposal; independent exact C proof required in final version ledger"
+      }
     }
   ],
   "external_functions": [
@@ -6136,6 +6151,13 @@
       "address": "0x8012f820",
       "size": 8,
       "identity_evidence": "Independently decoded address materialized by whole20B wrapper, unique complete68B wrapper pair and independently unique complete128B SDK owner whose four SH stores at6/4/0/2 establish minimum8B ordinary-RAM view. US-certified name transferred by full contextual identity; no original complete declaration/type/allocation/capacity, contents or runtime immutability."
+    },
+    {
+      "name": "sf_engine_xa_queue_word",
+      "original_name": null,
+      "address": "0x80129594",
+      "size": 4,
+      "identity_evidence": "Independently decoded aligned LUI/LW pair in unique whole24B predicate and independent complete88B preceding-tail64+predicate24 context with four qualified actual RAM pairs/one actual JAL. Anonymous minimum4B view only, no original declaration/type/global ownership/allocation/initial value/queue algorithm claim."
     }
   ],
   "reuse_baseline": {

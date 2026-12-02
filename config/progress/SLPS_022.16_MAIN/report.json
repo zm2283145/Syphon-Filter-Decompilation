@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 1.7930915,
+    "fuzzy_match_percent": 1.7955507,
     "total_code": "975968",
-    "matched_code": "17500",
-    "matched_code_percent": 1.7930915,
+    "matched_code": "17524",
+    "matched_code_percent": 1.7955506,
     "matched_data_percent": 100.0,
     "total_functions": 1765,
-    "matched_functions": 178,
-    "matched_functions_percent": 10.084986,
+    "matched_functions": 179,
+    "matched_functions_percent": 10.141644,
     "complete_data_percent": 100.0,
-    "total_units": 266
+    "total_units": 268
   },
   "units": [
     {
@@ -6651,16 +6651,16 @@
     {
       "name": "core/__unrecovered_range_800675E4",
       "measures": {
-        "total_code": "24512",
+        "total_code": "23476",
         "matched_data_percent": 100.0,
-        "total_functions": 53,
+        "total_functions": 48,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "24512",
+          "size": "23476",
           "metadata": {}
         }
       ],
@@ -6952,36 +6952,89 @@
           "size": "200",
           "metadata": {},
           "address": "23276"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport"
+      }
+    },
+    {
+      "name": "core/SysSoundIsXAQueued",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "24",
+        "matched_code": "24",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_8006D198",
+          "name": ".text",
           "size": "24",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SysSoundIsXAQueued",
+          "size": "24",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "23476"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/sound_xa_queued.c"
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_8006D1B0",
+      "measures": {
+        "total_code": "1012",
+        "matched_data_percent": 100.0,
+        "total_functions": 4,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1012",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_8006D1B0",
           "size": "32",
           "metadata": {},
-          "address": "23500"
+          "address": "0"
         },
         {
           "name": "sub_8006D1D0",
           "size": "288",
           "metadata": {},
-          "address": "23532"
+          "address": "32"
         },
         {
           "name": "sub_8006D2F0",
           "size": "436",
           "metadata": {},
-          "address": "23820"
+          "address": "320"
         },
         {
           "name": "sub_8006D4A4",
           "size": "256",
           "metadata": {},
-          "address": "24256"
+          "address": "756"
         }
       ],
       "metadata": {

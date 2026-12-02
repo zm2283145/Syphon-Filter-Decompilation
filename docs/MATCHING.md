@@ -2682,3 +2682,109 @@ ownership, provenance and source-safety checks pass244 on Linux136.29s and
 242 on Windows32.01s, with only two established Windows symlink-privilege
 limitations; both omitted filesystem checks execute on Linux. Publication
 stages only the36 owned source, test, documentation and progress-metadata paths.
+
+## Executable-led linear3 caller and published queue regional extension
+
+`EGSMathINT_SolveLinear3VectorEquationForParameters` is independently reconstructed
+from the own prototype MAP and actual executable, not a peer or retained-body
+import. Its complete88B US body at`0x800DB3C4` has SHA256
+`6bb55d1af558ba1b16af320f5ae6fe660f271bcfcef0db55e56e208ed4935290`;
+the named prototype at`0x800D4F8C` has SHA256
+`7b8f58c7d9867f330f6a34b4d9dc964b93a1219116c40cac1ec8a243476ae01f`.
+Both3798 MAP orders agree. Each complete root is independently unique in
+all three supplied inputs, with only genuineJAL64 relocated. Before first C,
+all215 then-canonical and194 historical C-outcome intervals were excluded and
+1536 original-only opaque-provider cases established the bounded caller view.
+The valid-field incoming scan was performed AFTER first C: genuine entryJALs
+are US80071F74/prototype80071B04 and no valid external interior transfer was
+observed. This timing is not rewritten as a pre-C audit or whole-game guarantee.
+
+The caller reads12 fullwords at offsets0/4/8 of four stride16 records into a
+local48B field-major array BEFORE one provider call. Minimum input extent is
+60B, not an inferred64B allocation or original structure. A1 remains an opaque
+fullword, not a guessed output pointer/type/extent. Full providerV0 is returned
+unchanged, not a normalized status. The ordinary signed0..3 index reproduces
+the original bounded SLTI loop and indexed source reads avoid advancing beyond
+the minimum input object. Its72B frame/local+16/RA+64/JAL64/JR80/NOP84 are
+fully included; there is no alignment credit.
+
+First proper native AND guest ordinary CDK/G8/standard-G0 C each match22/22
+words in BOTH originals. Actual tracked kernels also match all four complete
+linked bodies after the host-only export declaration repair. Neither kernel
+has source/qualifier/barrier/assembler/ABI forcing variants. Production moves
+only the retained caller owner out of`game_batch148.c`, preserves its
+`sub_800DB3C4` lineage and historical source-migration fields, and uses a narrow
+adapter through the existing guest-address mapper to unchanged`sub_800DA628`
+and its three real static helpers. Original file ownership/types remain unknown.
+
+The providers genuinely differ: prototype800D43B4/2700B versus
+US800DA628/3100B, with33 versus41 closed directJ sites and different offsets
+for three calls each to already-canonical scale104. Full native hashes and
+closed extents are reference evidence, not solver C certification. The
+prototype MAP name`EGSMathINT_Solve3LinearEquationsIn3Unknowns` is not applied
+as unsupported identical-US-body attribution; the existing US identifier is
+retained. Neither provider, existing scale104, caller entries, data nor alignment
+adds C credit, and neither is the peers' different1772B solver.
+
+The normal host selector includes the actual retained US provider and all
+three helpers. A separate armed caller-contract profile replaces ONLY that
+provider boundary. Prototype host composition also uses the same retained US
+backend, explicitly NOT the original prototype solver. The first Windows
+helper-export mismatch was repaired using existing SF_API, empty in PS1
+matching. The CRT-free harness's missing string.h was resolved with bounded
+little-endian width1/2/4 test-memory adapters, not SDK/compiler/profile changes
+or a production-helper transplant. Both hosts initially passed79 tests with
+one ownership-fixture setup failure; forwarding profile kwargs through its
+existing setup closure yields80PASS/no skips, Windows24.53s/Linux85.98s.
+
+New enumerated original-C CALLER comparisons are4608 opaque contracts,
+384 high-native-window cases and288 same-retained-US-backend compositions:
+5280 counted once across both hosts, cumulative2,765,610. The288 compose the
+same existing backend on both sides and certify wiring, not either original
+solver. Ten dispatcher alias/snapshot/arity/null-result model cases, six
+dependency ownership checks and1536 pre-C original-only cases do not increase
+that counter. All35 earlier integer-linear regressions remain covered.
+
+Only previously published44ec202 `SysSoundIsXAQueued`24 is extended to six
+distinct non-US configurations. Main independently authenticates the exact
+seven-source-path alternate-index tree, all seven EXE/core/startup/realGP
+guards, each unique complete24 and separate preceding64-tail+predicate24
+context88, and6144 original/effect-model cases. Only four individually decoded
+actual RAM constructors plus genuineJAL36 vary; all other words/constants stay
+fixed. Six fresh affected-only native C links are whole24 exact, cache0,
+with full proposed/probe linker scripts identical. These regional model cases
+are not direct US host-C comparisons, and144 regional verification bytes add
+zero unique reconstructed C, parent188/callee/adjacent-data/type/ABI credit.
+
+Six function receipts plus one review append to the COMPLETE historical inline
+ledger. Pruning precisely those seven objects restores the entire previous
+decoded AND encoded979813B object, including historical209/root/alias/R47/R49,
+pending-zero-credit and stopped-C/reference claims. Main adds its own complete
+reference/C/effect disposition only to the new review. Canonical size is
+1041652B, leaving6924B under the unchanged1MiB cap: no truncation, reference
+substitution, deduplication, schema/guard increase or inventory edits.
+All1060 previous regional configured spans and every provisional count/core
+denominator remain unchanged. Final all8 gates must independently preserve
+all1490 old function rows and establish1498 exact rows at one immutable digest.
+
+US coverage becomes216/20964B (2.1487%), with1978 unchanged provisional spans,
+1762 unmatched. Regional targets become1066: JP179/17524B,
+E177/17432B,F/G178/17452B,I/S177/17432B. Retained reuse stays59/3572B;
+the separately measured source backlog becomes1270. Extra matcher private
+Move76/Length112/DeleteSprite72/DeletePoly72/AddMovie44 remain unintegrated,
+zero-credit source leads. Every private nonmatch/pre-C/absent-identity hold,
+including the two unresolved DeleteGLine interior transfers, stays stopped.
+
+All eight actual executable-backed reports pass in947.04s at immutable source
+digest`2b35527cc88fa75e55a01bddac97640e0318f8d1a5d445781a7610744485a129`.
+Main independently checks all1498 exact rows and every1490 prior row unchanged.
+The actual US report has315 build groups (not an original source-file count);
+Japan has268 and the five PAL entries266 each. Fresh cache-disabled verification,
+final policy and source-only publication are separate gates.
+The focused final policies pass250/no skips on Linux140.96s and
+248 on Windows24.93s with only two existing symlink-privilege exclusions;
+both filesystem checks execute successfully on Linux.
+All eight fresh cache-disabled rebuilds subsequently pass in832.30s at the
+same immutable digest. Publication stages only54 owned source, test,
+documentation and progress-metadata paths, with1498 exact rows, all1490 prior
+rows preserved and every inventory/historical source-migration record intact.

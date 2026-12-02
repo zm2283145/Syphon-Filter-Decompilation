@@ -1,0 +1,849 @@
+{
+  "status": "Own executable-led authored caller; whole88 native/guest first ordinary C exact in BOTH distinct originals; current combined version-specific proof is separately recorded in config/progress.",
+  "prior_published_head": "44ec202b1fa87f518aed368b7e39087455cee64c",
+  "implementation_origin": "Own prototype symbols and independently authenticated actual code, BEFORE reading the retained caller; no upstream/peer/private-hold C transplant.",
+  "source_ownership": "unknown",
+  "original_source_file_and_types": "not_recovered",
+  "functions": [
+    {
+      "name": "EGSMathINT_SolveLinear3VectorEquationForParameters",
+      "address": "0x800db3c4",
+      "prototype": "0x800d4f8c",
+      "size": 88,
+      "prototype_size": 88,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "6bb55d1af558ba1b16af320f5ae6fe660f271bcfcef0db55e56e208ed4935290",
+      "prototype_target_sha256": "7b8f58c7d9867f330f6a34b4d9dc964b93a1219116c40cac1ec8a243476ae01f",
+      "argument_count": 2,
+      "returns_value": true,
+      "declared_native_signature": "uint32_t EGSMathINT_SolveLinear3VectorEquationForParameters(const uint32_t *records, uint32_t forwarded_word)",
+      "declared_guest_signature": "uint32 sf_EGSMathINT_SolveLinear3VectorEquationForParameters(uint32 records_word, uint32 forwarded_word)"
+    }
+  ],
+  "new_exact_functions": 1,
+  "new_exact_bytes": 88,
+  "configured_exact_functions": 216,
+  "configured_exact_bytes": 20964,
+  "upstream_reuse": {
+    "new_functions": 0,
+    "new_bytes": 0,
+    "total_functions": 59,
+    "total_bytes": 3572,
+    "source_work_backlog": 1270
+  },
+  "current_definitions": [
+    {
+      "path": "src/recovered/math_linear3.c",
+      "function": "EGSMathINT_SolveLinear3VectorEquationForParameters",
+      "definition_sha256": "5d1e69093cbb885876155c7fc5757139940d24dff5474e0bb60033c1f4f259df"
+    },
+    {
+      "path": "src/xport/recovered/math_linear3.c",
+      "function": "sf_EGSMathINT_SolveLinear3VectorEquationForParameters",
+      "definition_sha256": "f06d7fd4c8579dc9971988d0bf126c200c9c5bd75c9d25ccbd2d1d648094ec76"
+    }
+  ],
+  "retained_caller_lineage": {
+    "old_identifier": "sub_800DB3C4",
+    "prior_owner": {
+      "path": "src/xport/game_batch148.c",
+      "function": "sf_EGSMathINT_SolveLinear3VectorEquationForParameters",
+      "definition_sha256": "7e498292334e5b56ba9d5c07ff9f53894c3bd794203e910177c35720de3af4e9"
+    },
+    "prior_file_blob": "5fedbd988084b1239f2e7fbc0011e1e6d748241b",
+    "canonical_definition_moved_to": "src/xport/recovered/math_linear3.c",
+    "historical_source_migration": "config/source_migration.json preserved byte-for-byte; original identifier retained in owner comment",
+    "retained_source_inspection": "AFTER first own ordinary native/guest C proofs. Old14-line guest-address transpose was replaced, not claimed unchanged-source matching."
+  },
+  "independent_pre_C_native_grounding": {
+    "status": "Independent executable-led math preflight passed before body/C",
+    "name": "EGSMathINT_SolveLinear3VectorEquationForParameters",
+    "map_sha256": "b9a37cd5c91c29698b4f7fc35dd3bc712b360125f5c804678f53601b988eb85f",
+    "both3798_MAP_orders_agree": true,
+    "versions": [
+      {
+        "build": "prototype-1998-11-11",
+        "address": "0x800d4f8c",
+        "size": 88,
+        "target_sha256": "7b8f58c7d9867f330f6a34b4d9dc964b93a1219116c40cac1ec8a243476ae01f",
+        "executable_sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85",
+        "core_sha256": "18059b70637109c01f705803b232a413b6f09454631d9ac06b4eb0b1f2a1db81",
+        "real_GP": "0x8010f600",
+        "independently_unique_complete_root": true,
+        "only_root_relocation": "genuine JAL64",
+        "provider_entry": "0x800d43b4",
+        "provider_native_size": 2700,
+        "provider_native_sha256": "f795993e329fcdf9dd2e68c99ed92ba553e62d2ecf4a5ad3ba156ce10e265f64",
+        "provider_same_body_or_algorithm_claim": false,
+        "provider_C_credit": 0,
+        "provider_reference_calls": [
+          {
+            "offset": 2044,
+            "target": "0x800d434c"
+          },
+          {
+            "offset": 2200,
+            "target": "0x800d434c"
+          },
+          {
+            "offset": 2428,
+            "target": "0x800d434c"
+          }
+        ],
+        "provider_closed_J_count": 33,
+        "provider_JR_offset": 2692,
+        "canonical_scale104_fresh_original_sha256": "8c504cb6b2e5386789df220b1537b312e883c1e905c0692d54c5639e944e6377",
+        "root_original_only_opaque_provider_contract_cases": 512,
+        "input_minimum_bytes": 60,
+        "input_stride_bytes": 16,
+        "read_word_offsets": [
+          0,
+          4,
+          8
+        ],
+        "complete_local_transpose_bytes": 48,
+        "second_input": "full opaque forwarded word; root does not dereference",
+        "return_contract": "complete opaque callee V0 unchanged, not normalized status",
+        "no_provider_output_type_extent_units_or_formal_ABI_inferred": true
+      },
+      {
+        "build": "retail-1.0",
+        "address": "0x800db3c4",
+        "size": 88,
+        "target_sha256": "6bb55d1af558ba1b16af320f5ae6fe660f271bcfcef0db55e56e208ed4935290",
+        "executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+        "core_sha256": "b3cfde39be7be21b69311f587b0839ad8e26f9b2858fed751cf8899f4f5faea7",
+        "real_GP": "0x80115c68",
+        "independently_unique_complete_root": true,
+        "only_root_relocation": "genuine JAL64",
+        "provider_entry": "0x800da628",
+        "provider_native_size": 3100,
+        "provider_native_sha256": "bb901f07b209376bf55dd3cb0c5cea65c6954ef0997fdda7b9e42232bb25ba82",
+        "provider_same_body_or_algorithm_claim": false,
+        "provider_C_credit": 0,
+        "provider_reference_calls": [
+          {
+            "offset": 2152,
+            "target": "0x800da5c0"
+          },
+          {
+            "offset": 2488,
+            "target": "0x800da5c0"
+          },
+          {
+            "offset": 2768,
+            "target": "0x800da5c0"
+          }
+        ],
+        "provider_closed_J_count": 41,
+        "provider_JR_offset": 3092,
+        "canonical_scale104_fresh_original_sha256": "cc10bb1f6caf334b84fcb6d3c91f676faa7e12dc5e96ebe2ac7193b1e29f8217",
+        "root_original_only_opaque_provider_contract_cases": 512,
+        "input_minimum_bytes": 60,
+        "input_stride_bytes": 16,
+        "read_word_offsets": [
+          0,
+          4,
+          8
+        ],
+        "complete_local_transpose_bytes": 48,
+        "second_input": "full opaque forwarded word; root does not dereference",
+        "return_contract": "complete opaque callee V0 unchanged, not normalized status",
+        "no_provider_output_type_extent_units_or_formal_ABI_inferred": true
+      },
+      {
+        "build": "retail-1.1",
+        "address": "0x800db3c4",
+        "size": 88,
+        "target_sha256": "6bb55d1af558ba1b16af320f5ae6fe660f271bcfcef0db55e56e208ed4935290",
+        "executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+        "core_sha256": "b3cfde39be7be21b69311f587b0839ad8e26f9b2858fed751cf8899f4f5faea7",
+        "real_GP": "0x80115c68",
+        "independently_unique_complete_root": true,
+        "only_root_relocation": "genuine JAL64",
+        "provider_entry": "0x800da628",
+        "provider_native_size": 3100,
+        "provider_native_sha256": "bb901f07b209376bf55dd3cb0c5cea65c6954ef0997fdda7b9e42232bb25ba82",
+        "provider_same_body_or_algorithm_claim": false,
+        "provider_C_credit": 0,
+        "provider_reference_calls": [
+          {
+            "offset": 2152,
+            "target": "0x800da5c0"
+          },
+          {
+            "offset": 2488,
+            "target": "0x800da5c0"
+          },
+          {
+            "offset": 2768,
+            "target": "0x800da5c0"
+          }
+        ],
+        "provider_closed_J_count": 41,
+        "provider_JR_offset": 3092,
+        "canonical_scale104_fresh_original_sha256": "cc10bb1f6caf334b84fcb6d3c91f676faa7e12dc5e96ebe2ac7193b1e29f8217",
+        "root_original_only_opaque_provider_contract_cases": 512,
+        "input_minimum_bytes": 60,
+        "input_stride_bytes": 16,
+        "read_word_offsets": [
+          0,
+          4,
+          8
+        ],
+        "complete_local_transpose_bytes": 48,
+        "second_input": "full opaque forwarded word; root does not dereference",
+        "return_contract": "complete opaque callee V0 unchanged, not normalized status",
+        "no_provider_output_type_extent_units_or_formal_ABI_inferred": true
+      }
+    ],
+    "no_peer_C_or_1772B_provider_import": true,
+    "native_difference": "Own original provider2700 and actual3100 differ genuinely; never normalize them into same body/algorithm.",
+    "C_credit": 0,
+    "new_direct_original_C_comparisons": 0,
+    "separate_original_only_contract_cases": 1536
+  },
+  "observed_contract": {
+    "input_minimum_bytes": 60,
+    "input_record_stride_bytes": 16,
+    "complete_input_read_offsets": [
+      0,
+      4,
+      8,
+      16,
+      20,
+      24,
+      32,
+      36,
+      40,
+      48,
+      52,
+      56
+    ],
+    "complete_local_transpose_bytes": 48,
+    "behavior": "Read12 fullwords from four stride16 records into a local12-word field-major array completely BEFORE one provider call. Forward A1 as unchanged opaque fullword; return full provider V0 unchanged.",
+    "frame_bytes": 72,
+    "local_array_offset": 16,
+    "saved_RA_offset": 64,
+    "JAL_offset": 64,
+    "JR_offset": 80,
+    "real_NOP_delay_offset": 84,
+    "alignment_bytes": 0,
+    "original_declaration_source_path_record_allocation_output_pointer_type_extent_units_status_or_formal_ABI_claim": false,
+    "signed_index_reason": "Ordinary signed0..3 index naturally yields original SLTI loop; all arithmetic bounded, no signed overflow. Indexed source expressions avoid advancing beyond the minimum60B object."
+  },
+  "late_inbound_review": {
+    "timing": "AFTER first proper C, not retroactively pre-C",
+    "method": "Whole own-core valid-field R3000 direct/JAL/conditional transfers and aligned/materialized observations; opcode-valid fields, not arbitrary packed words decoded as instructions",
+    "prototype_genuine_entry_JAL": "0x80071b04",
+    "retail_genuine_entry_JAL": "0x80071f74",
+    "observed_valid_external_interior_transfers_both": 0,
+    "scope": "No whole-game exhaustive ownership or original formal ABI assertion."
+  },
+  "reference_only_production_dependency": {
+    "adapter": {
+      "path": "src/xport/recovered/math_linear3_dependencies.c",
+      "function": "sf_math_linear3_provider",
+      "definition_sha256": "06f30a67ea1e542ab362915e19b24ca71d0f877cc6ce93e268460d7b4cf4830f"
+    },
+    "routing": "Native local48B through existing sf_draft_guest_address to unchanged retained US sub_800DA628; native kernel and guest kernel use same real production backend. Canonical dispatch snapshots two raw arguments and returns fullword through optional output.",
+    "retained_provider_and_helpers": [
+      {
+        "path": "src/xport/game_batch149.c",
+        "function": "sub_800DA628",
+        "definition_sha256": "080e068b4531948c9fab69baaea4374faf32281650b4dc6ea35f0d52e0e6c00f"
+      },
+      {
+        "path": "src/xport/game_batch149.c",
+        "function": "sf_da628_magnitude",
+        "definition_sha256": "686846cb6d6438939177d00da4947cba7edb6613988ebe4cada950d41e409461"
+      },
+      {
+        "path": "src/xport/game_batch149.c",
+        "function": "sf_da628_maximum",
+        "definition_sha256": "cf2f81a32be7e62d206d79eed16f6a9f4759f81889d5a722b4ec7d5db2f9436b"
+      },
+      {
+        "path": "src/xport/game_batch149.c",
+        "function": "sf_da628_shift",
+        "definition_sha256": "4beb18c68c3d0c5f9cb7fa4f5e05152212d54c149bcdc093e0305b704468159d"
+      }
+    ],
+    "retained_file_blob": "d284c80f221c7c1a5fad0b60daa3d38e9557c99e",
+    "original_US_provider": "800DA628/3100 SHA bb901f07b209376bf55dd3cb0c5cea65c6954ef0997fdda7b9e42232bb25ba82",
+    "original_prototype_provider": "800D43B4/2700 SHA f795993e329fcdf9dd2e68c99ed92ba553e62d2ecf4a5ad3ba156ce10e265f64",
+    "prototype_only_MAP_name": "EGSMathINT_Solve3LinearEquationsIn3Unknowns",
+    "providers_differ": "3100 versus2700 original bytes and41 versus33 closed directJ; three actual calls each to already-canonical scale104 at differing offsets. No same body/algorithm/output type inferred; not peers1772B provider.",
+    "actual_retained_US_name_preserved": "sub_800DA628",
+    "solver_C_credit": 0,
+    "host_contract_profile": "Separate explicitly armed linear3_contract provider-callview fixture only; default includes actual unchanged retained provider and all three real static helpers. Prototype default host composition uses the same retained US backend, NOT the original prototype2700 solver."
+  },
+  "first_native_proofs": [
+    {
+      "function": "EGSMathINT_SolveLinear3VectorEquationForParameters",
+      "build": "retail-1.0",
+      "input_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "target": {
+        "address": "0x800DB3C4",
+        "size": 88,
+        "sha256": "6bb55d1af558ba1b16af320f5ae6fe660f271bcfcef0db55e56e208ed4935290",
+        "rodata": null
+      },
+      "body_sha256": "5d1e69093cbb885876155c7fc5757139940d24dff5474e0bb60033c1f4f259df",
+      "header_sha256": "60b227f7d2e77fd186fa4853c725f90ca0ce344a8259a94db8b05fb8f13a98fd",
+      "preprocessed_sha256": "49f6704d2181a56d4ce23fd02d15d515cb24e3631ef072b23010d4169cb1cffb",
+      "settings": {
+        "compiler_flags": [
+          "-quiet",
+          "-O2",
+          "-G8",
+          "-mips1",
+          "-mcpu=3000",
+          "-msoft-float"
+        ],
+        "assembler_version": "2.77",
+        "defines": [
+          "SF_PS1_MATCHING"
+        ]
+      },
+      "linker_sha256": "f36f4192d0e37ece7f9dd093a51c6b5c4da0fee4b30c9dbddb4f41cb561247bf",
+      "config_sha256": "5ff9edcd4ca2a4b31dbaf95c6f3f77bd6a3fba7674a070465112cf2babca6e4f",
+      "toolchain": {
+        "compilers": {
+          "gcc-2.7.2-cdk": {
+            "archive_sha256": "42bb0df96db11a9b5d2e23d78bdc962791f40046280d3d360da93fe5eef6f0bb",
+            "cc1_sha256": "90db2db7bcfe372244ca4d9785a7bfbf7613d711f69ee3bfe6c91d82a85e611d"
+          }
+        },
+        "maspsx_commit": "2ef6e9cdd32a08d63955bd1982cb07d2c9e912fc",
+        "maspsx_adapter_sha256": "d24837207719df5f8a12b462c470e3945edd9760fda41093046066c200a541c4"
+      },
+      "complete_trial": {
+        "id": "gcc-2.7.2-cdk",
+        "compiler": "gcc-2.7.2-cdk",
+        "compiler_extra_flags": [],
+        "assembler_flags": [],
+        "exact": true,
+        "status": "compared",
+        "code": {
+          "target_size": 88,
+          "compiled_size": 88,
+          "target_sha256": "6bb55d1af558ba1b16af320f5ae6fe660f271bcfcef0db55e56e208ed4935290",
+          "compiled_sha256": "6bb55d1af558ba1b16af320f5ae6fe660f271bcfcef0db55e56e208ed4935290",
+          "exact": true,
+          "equal_words": 22,
+          "total_word_positions": 22,
+          "word_match_percent": 100.0,
+          "word_difference_offsets": []
+        },
+        "rodata": null,
+        "artifact_elf": "local/probes/round51-first-linear3-retail-1.0/gcc-2.7.2-cdk/function.elf"
+      },
+      "scope": "Complete88B only; no alignment/provider or dependency credit."
+    },
+    {
+      "function": "EGSMathINT_SolveLinear3VectorEquationForParameters",
+      "build": "prototype-1998-11-11",
+      "input_sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85",
+      "target": {
+        "address": "0x800D4F8C",
+        "size": 88,
+        "sha256": "7b8f58c7d9867f330f6a34b4d9dc964b93a1219116c40cac1ec8a243476ae01f",
+        "rodata": null
+      },
+      "body_sha256": "5d1e69093cbb885876155c7fc5757139940d24dff5474e0bb60033c1f4f259df",
+      "header_sha256": "60b227f7d2e77fd186fa4853c725f90ca0ce344a8259a94db8b05fb8f13a98fd",
+      "preprocessed_sha256": "cdb09cf1789ba4bc5e466e7b1efd12c65d40af51dd7c952adcd5f9c52720f48c",
+      "settings": {
+        "compiler_flags": [
+          "-quiet",
+          "-O2",
+          "-G8",
+          "-mips1",
+          "-mcpu=3000",
+          "-msoft-float"
+        ],
+        "assembler_version": "2.77",
+        "defines": [
+          "SF_PS1_MATCHING",
+          "SF_PROTOTYPE_19981111"
+        ]
+      },
+      "linker_sha256": "9dff2b5d4b83cd7d229996fc6640a808bf24d44f17d9646ec26ec656c626e804",
+      "config_sha256": "5ff9edcd4ca2a4b31dbaf95c6f3f77bd6a3fba7674a070465112cf2babca6e4f",
+      "toolchain": {
+        "compilers": {
+          "gcc-2.7.2-cdk": {
+            "archive_sha256": "42bb0df96db11a9b5d2e23d78bdc962791f40046280d3d360da93fe5eef6f0bb",
+            "cc1_sha256": "90db2db7bcfe372244ca4d9785a7bfbf7613d711f69ee3bfe6c91d82a85e611d"
+          }
+        },
+        "maspsx_commit": "2ef6e9cdd32a08d63955bd1982cb07d2c9e912fc",
+        "maspsx_adapter_sha256": "d24837207719df5f8a12b462c470e3945edd9760fda41093046066c200a541c4"
+      },
+      "complete_trial": {
+        "id": "gcc-2.7.2-cdk",
+        "compiler": "gcc-2.7.2-cdk",
+        "compiler_extra_flags": [],
+        "assembler_flags": [],
+        "exact": true,
+        "status": "compared",
+        "code": {
+          "target_size": 88,
+          "compiled_size": 88,
+          "target_sha256": "7b8f58c7d9867f330f6a34b4d9dc964b93a1219116c40cac1ec8a243476ae01f",
+          "compiled_sha256": "7b8f58c7d9867f330f6a34b4d9dc964b93a1219116c40cac1ec8a243476ae01f",
+          "exact": true,
+          "equal_words": 22,
+          "total_word_positions": 22,
+          "word_match_percent": 100.0,
+          "word_difference_offsets": []
+        },
+        "rodata": null,
+        "artifact_elf": "local/probes/round51-first-linear3-prototype-1998-11-11/gcc-2.7.2-cdk/function.elf"
+      },
+      "scope": "Complete88B only; no alignment/provider or dependency credit."
+    }
+  ],
+  "first_guest_proofs": [
+    {
+      "function": "sf_EGSMathINT_SolveLinear3VectorEquationForParameters",
+      "build": "retail-1.0",
+      "input_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "target": {
+        "address": "0x800DB3C4",
+        "size": 88,
+        "sha256": "6bb55d1af558ba1b16af320f5ae6fe660f271bcfcef0db55e56e208ed4935290",
+        "rodata": null
+      },
+      "body_sha256": "f06d7fd4c8579dc9971988d0bf126c200c9c5bd75c9d25ccbd2d1d648094ec76",
+      "header_sha256": "c62cba72618d00f4075ea9b1d9c8a2d16347b88538fe879c68ac9b12d83681bc",
+      "preprocessed_sha256": "eb3885befdfba0c01af7bffc51446b394dc03603d0bcece42ddddfee82ac2634",
+      "settings": {
+        "compiler_flags": [
+          "-quiet",
+          "-O2",
+          "-G8",
+          "-mips1",
+          "-mcpu=3000",
+          "-msoft-float"
+        ],
+        "assembler_version": "2.77",
+        "defines": [
+          "SF_PS1_MATCHING"
+        ]
+      },
+      "linker_sha256": "f36f4192d0e37ece7f9dd093a51c6b5c4da0fee4b30c9dbddb4f41cb561247bf",
+      "config_sha256": "5ff9edcd4ca2a4b31dbaf95c6f3f77bd6a3fba7674a070465112cf2babca6e4f",
+      "toolchain": {
+        "compilers": {
+          "gcc-2.7.2-cdk": {
+            "archive_sha256": "42bb0df96db11a9b5d2e23d78bdc962791f40046280d3d360da93fe5eef6f0bb",
+            "cc1_sha256": "90db2db7bcfe372244ca4d9785a7bfbf7613d711f69ee3bfe6c91d82a85e611d"
+          }
+        },
+        "maspsx_commit": "2ef6e9cdd32a08d63955bd1982cb07d2c9e912fc",
+        "maspsx_adapter_sha256": "d24837207719df5f8a12b462c470e3945edd9760fda41093046066c200a541c4"
+      },
+      "complete_trial": {
+        "id": "gcc-2.7.2-cdk",
+        "compiler": "gcc-2.7.2-cdk",
+        "compiler_extra_flags": [],
+        "assembler_flags": [],
+        "exact": true,
+        "status": "compared",
+        "code": {
+          "target_size": 88,
+          "compiled_size": 88,
+          "target_sha256": "6bb55d1af558ba1b16af320f5ae6fe660f271bcfcef0db55e56e208ed4935290",
+          "compiled_sha256": "6bb55d1af558ba1b16af320f5ae6fe660f271bcfcef0db55e56e208ed4935290",
+          "exact": true,
+          "equal_words": 22,
+          "total_word_positions": 22,
+          "word_match_percent": 100.0,
+          "word_difference_offsets": []
+        },
+        "rodata": null,
+        "artifact_elf": "local/probes/round51-first-guest-linear3-retail-1.0/gcc-2.7.2-cdk/function.elf"
+      },
+      "scope": "Complete88B only; no alignment/provider or dependency credit."
+    },
+    {
+      "function": "sf_EGSMathINT_SolveLinear3VectorEquationForParameters",
+      "build": "prototype-1998-11-11",
+      "input_sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85",
+      "target": {
+        "address": "0x800D4F8C",
+        "size": 88,
+        "sha256": "7b8f58c7d9867f330f6a34b4d9dc964b93a1219116c40cac1ec8a243476ae01f",
+        "rodata": null
+      },
+      "body_sha256": "f06d7fd4c8579dc9971988d0bf126c200c9c5bd75c9d25ccbd2d1d648094ec76",
+      "header_sha256": "c62cba72618d00f4075ea9b1d9c8a2d16347b88538fe879c68ac9b12d83681bc",
+      "preprocessed_sha256": "eb3885befdfba0c01af7bffc51446b394dc03603d0bcece42ddddfee82ac2634",
+      "settings": {
+        "compiler_flags": [
+          "-quiet",
+          "-O2",
+          "-G8",
+          "-mips1",
+          "-mcpu=3000",
+          "-msoft-float"
+        ],
+        "assembler_version": "2.77",
+        "defines": [
+          "SF_PS1_MATCHING",
+          "SF_PROTOTYPE_19981111"
+        ]
+      },
+      "linker_sha256": "9dff2b5d4b83cd7d229996fc6640a808bf24d44f17d9646ec26ec656c626e804",
+      "config_sha256": "5ff9edcd4ca2a4b31dbaf95c6f3f77bd6a3fba7674a070465112cf2babca6e4f",
+      "toolchain": {
+        "compilers": {
+          "gcc-2.7.2-cdk": {
+            "archive_sha256": "42bb0df96db11a9b5d2e23d78bdc962791f40046280d3d360da93fe5eef6f0bb",
+            "cc1_sha256": "90db2db7bcfe372244ca4d9785a7bfbf7613d711f69ee3bfe6c91d82a85e611d"
+          }
+        },
+        "maspsx_commit": "2ef6e9cdd32a08d63955bd1982cb07d2c9e912fc",
+        "maspsx_adapter_sha256": "d24837207719df5f8a12b462c470e3945edd9760fda41093046066c200a541c4"
+      },
+      "complete_trial": {
+        "id": "gcc-2.7.2-cdk",
+        "compiler": "gcc-2.7.2-cdk",
+        "compiler_extra_flags": [],
+        "assembler_flags": [],
+        "exact": true,
+        "status": "compared",
+        "code": {
+          "target_size": 88,
+          "compiled_size": 88,
+          "target_sha256": "7b8f58c7d9867f330f6a34b4d9dc964b93a1219116c40cac1ec8a243476ae01f",
+          "compiled_sha256": "7b8f58c7d9867f330f6a34b4d9dc964b93a1219116c40cac1ec8a243476ae01f",
+          "exact": true,
+          "equal_words": 22,
+          "total_word_positions": 22,
+          "word_match_percent": 100.0,
+          "word_difference_offsets": []
+        },
+        "rodata": null,
+        "artifact_elf": "local/probes/round51-first-guest-linear3-prototype-1998-11-11/gcc-2.7.2-cdk/function.elf"
+      },
+      "scope": "Complete88B only; no alignment/provider or dependency credit."
+    }
+  ],
+  "actual_tracked_after_host_export_declaration_fix": [
+    {
+      "function": "EGSMathINT_SolveLinear3VectorEquationForParameters",
+      "build": "retail-1.0",
+      "input_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "target": {
+        "address": "0x800DB3C4",
+        "size": 88,
+        "sha256": "6bb55d1af558ba1b16af320f5ae6fe660f271bcfcef0db55e56e208ed4935290",
+        "rodata": null
+      },
+      "body_sha256": "5d1e69093cbb885876155c7fc5757139940d24dff5474e0bb60033c1f4f259df",
+      "header_sha256": "e1f697031266c01670e97d0af4ea77e309ec1ac68813d8a80310d9f91a033052",
+      "preprocessed_sha256": "221b11cb78790c8e6d6dc22d9bf8f625b8451c553ddeb8b824cd137855bbcbe7",
+      "settings": {
+        "compiler_flags": [
+          "-quiet",
+          "-O2",
+          "-G8",
+          "-mips1",
+          "-mcpu=3000",
+          "-msoft-float"
+        ],
+        "assembler_version": "2.77",
+        "defines": [
+          "SF_PS1_MATCHING"
+        ]
+      },
+      "linker_sha256": "f36f4192d0e37ece7f9dd093a51c6b5c4da0fee4b30c9dbddb4f41cb561247bf",
+      "config_sha256": "0a9a7d656fdb94fbed8fb57466025fbcde1671f17e6f813d7aeab20271053b6f",
+      "toolchain": {
+        "compilers": {
+          "gcc-2.7.2-cdk": {
+            "archive_sha256": "42bb0df96db11a9b5d2e23d78bdc962791f40046280d3d360da93fe5eef6f0bb",
+            "cc1_sha256": "90db2db7bcfe372244ca4d9785a7bfbf7613d711f69ee3bfe6c91d82a85e611d"
+          }
+        },
+        "maspsx_commit": "2ef6e9cdd32a08d63955bd1982cb07d2c9e912fc",
+        "maspsx_adapter_sha256": "d24837207719df5f8a12b462c470e3945edd9760fda41093046066c200a541c4"
+      },
+      "complete_trial": {
+        "id": "gcc-2.7.2-cdk",
+        "compiler": "gcc-2.7.2-cdk",
+        "compiler_extra_flags": [],
+        "assembler_flags": [],
+        "exact": true,
+        "status": "compared",
+        "code": {
+          "target_size": 88,
+          "compiled_size": 88,
+          "target_sha256": "6bb55d1af558ba1b16af320f5ae6fe660f271bcfcef0db55e56e208ed4935290",
+          "compiled_sha256": "6bb55d1af558ba1b16af320f5ae6fe660f271bcfcef0db55e56e208ed4935290",
+          "exact": true,
+          "equal_words": 22,
+          "total_word_positions": 22,
+          "word_match_percent": 100.0,
+          "word_difference_offsets": []
+        },
+        "rodata": null,
+        "artifact_elf": "local/probes/round51-tracked-export-fix-native-retail-1.0/gcc-2.7.2-cdk/function.elf"
+      },
+      "scope": "Complete88B only; no alignment/provider or dependency credit."
+    },
+    {
+      "function": "sf_EGSMathINT_SolveLinear3VectorEquationForParameters",
+      "build": "retail-1.0",
+      "input_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "target": {
+        "address": "0x800DB3C4",
+        "size": 88,
+        "sha256": "6bb55d1af558ba1b16af320f5ae6fe660f271bcfcef0db55e56e208ed4935290",
+        "rodata": null
+      },
+      "body_sha256": "f06d7fd4c8579dc9971988d0bf126c200c9c5bd75c9d25ccbd2d1d648094ec76",
+      "header_sha256": "114d19fed4bd6568b5380c5fbd75414a9fbaeb4c203090501aaa45f1c76670cb",
+      "preprocessed_sha256": "4d6434a7b7faf15bc138e417a0ed1540f1982f1c9f362518094332240aae1e17",
+      "settings": {
+        "compiler_flags": [
+          "-quiet",
+          "-O2",
+          "-G8",
+          "-mips1",
+          "-mcpu=3000",
+          "-msoft-float"
+        ],
+        "assembler_version": "2.77",
+        "defines": [
+          "SF_PS1_MATCHING"
+        ]
+      },
+      "linker_sha256": "f36f4192d0e37ece7f9dd093a51c6b5c4da0fee4b30c9dbddb4f41cb561247bf",
+      "config_sha256": "0a9a7d656fdb94fbed8fb57466025fbcde1671f17e6f813d7aeab20271053b6f",
+      "toolchain": {
+        "compilers": {
+          "gcc-2.7.2-cdk": {
+            "archive_sha256": "42bb0df96db11a9b5d2e23d78bdc962791f40046280d3d360da93fe5eef6f0bb",
+            "cc1_sha256": "90db2db7bcfe372244ca4d9785a7bfbf7613d711f69ee3bfe6c91d82a85e611d"
+          }
+        },
+        "maspsx_commit": "2ef6e9cdd32a08d63955bd1982cb07d2c9e912fc",
+        "maspsx_adapter_sha256": "d24837207719df5f8a12b462c470e3945edd9760fda41093046066c200a541c4"
+      },
+      "complete_trial": {
+        "id": "gcc-2.7.2-cdk",
+        "compiler": "gcc-2.7.2-cdk",
+        "compiler_extra_flags": [],
+        "assembler_flags": [],
+        "exact": true,
+        "status": "compared",
+        "code": {
+          "target_size": 88,
+          "compiled_size": 88,
+          "target_sha256": "6bb55d1af558ba1b16af320f5ae6fe660f271bcfcef0db55e56e208ed4935290",
+          "compiled_sha256": "6bb55d1af558ba1b16af320f5ae6fe660f271bcfcef0db55e56e208ed4935290",
+          "exact": true,
+          "equal_words": 22,
+          "total_word_positions": 22,
+          "word_match_percent": 100.0,
+          "word_difference_offsets": []
+        },
+        "rodata": null,
+        "artifact_elf": "local/probes/round51-tracked-export-fix-guest-retail-1.0/gcc-2.7.2-cdk/function.elf"
+      },
+      "scope": "Complete88B only; no alignment/provider or dependency credit."
+    },
+    {
+      "function": "EGSMathINT_SolveLinear3VectorEquationForParameters",
+      "build": "prototype-1998-11-11",
+      "input_sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85",
+      "target": {
+        "address": "0x800D4F8C",
+        "size": 88,
+        "sha256": "7b8f58c7d9867f330f6a34b4d9dc964b93a1219116c40cac1ec8a243476ae01f",
+        "rodata": null
+      },
+      "body_sha256": "5d1e69093cbb885876155c7fc5757139940d24dff5474e0bb60033c1f4f259df",
+      "header_sha256": "e1f697031266c01670e97d0af4ea77e309ec1ac68813d8a80310d9f91a033052",
+      "preprocessed_sha256": "b35f5928d871d33e11053bd5a56857084797c37837d720da8f7f9913e88380d0",
+      "settings": {
+        "compiler_flags": [
+          "-quiet",
+          "-O2",
+          "-G8",
+          "-mips1",
+          "-mcpu=3000",
+          "-msoft-float"
+        ],
+        "assembler_version": "2.77",
+        "defines": [
+          "SF_PS1_MATCHING",
+          "SF_PROTOTYPE_19981111"
+        ]
+      },
+      "linker_sha256": "9dff2b5d4b83cd7d229996fc6640a808bf24d44f17d9646ec26ec656c626e804",
+      "config_sha256": "0a9a7d656fdb94fbed8fb57466025fbcde1671f17e6f813d7aeab20271053b6f",
+      "toolchain": {
+        "compilers": {
+          "gcc-2.7.2-cdk": {
+            "archive_sha256": "42bb0df96db11a9b5d2e23d78bdc962791f40046280d3d360da93fe5eef6f0bb",
+            "cc1_sha256": "90db2db7bcfe372244ca4d9785a7bfbf7613d711f69ee3bfe6c91d82a85e611d"
+          }
+        },
+        "maspsx_commit": "2ef6e9cdd32a08d63955bd1982cb07d2c9e912fc",
+        "maspsx_adapter_sha256": "d24837207719df5f8a12b462c470e3945edd9760fda41093046066c200a541c4"
+      },
+      "complete_trial": {
+        "id": "gcc-2.7.2-cdk",
+        "compiler": "gcc-2.7.2-cdk",
+        "compiler_extra_flags": [],
+        "assembler_flags": [],
+        "exact": true,
+        "status": "compared",
+        "code": {
+          "target_size": 88,
+          "compiled_size": 88,
+          "target_sha256": "7b8f58c7d9867f330f6a34b4d9dc964b93a1219116c40cac1ec8a243476ae01f",
+          "compiled_sha256": "7b8f58c7d9867f330f6a34b4d9dc964b93a1219116c40cac1ec8a243476ae01f",
+          "exact": true,
+          "equal_words": 22,
+          "total_word_positions": 22,
+          "word_match_percent": 100.0,
+          "word_difference_offsets": []
+        },
+        "rodata": null,
+        "artifact_elf": "local/probes/round51-tracked-export-fix-native-prototype-1998-11-11/gcc-2.7.2-cdk/function.elf"
+      },
+      "scope": "Complete88B only; no alignment/provider or dependency credit."
+    },
+    {
+      "function": "sf_EGSMathINT_SolveLinear3VectorEquationForParameters",
+      "build": "prototype-1998-11-11",
+      "input_sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85",
+      "target": {
+        "address": "0x800D4F8C",
+        "size": 88,
+        "sha256": "7b8f58c7d9867f330f6a34b4d9dc964b93a1219116c40cac1ec8a243476ae01f",
+        "rodata": null
+      },
+      "body_sha256": "f06d7fd4c8579dc9971988d0bf126c200c9c5bd75c9d25ccbd2d1d648094ec76",
+      "header_sha256": "114d19fed4bd6568b5380c5fbd75414a9fbaeb4c203090501aaa45f1c76670cb",
+      "preprocessed_sha256": "41a119d77ef36fdf30ceb31f15f3329430e012071172f62f2ee7d9639978f450",
+      "settings": {
+        "compiler_flags": [
+          "-quiet",
+          "-O2",
+          "-G8",
+          "-mips1",
+          "-mcpu=3000",
+          "-msoft-float"
+        ],
+        "assembler_version": "2.77",
+        "defines": [
+          "SF_PS1_MATCHING",
+          "SF_PROTOTYPE_19981111"
+        ]
+      },
+      "linker_sha256": "9dff2b5d4b83cd7d229996fc6640a808bf24d44f17d9646ec26ec656c626e804",
+      "config_sha256": "0a9a7d656fdb94fbed8fb57466025fbcde1671f17e6f813d7aeab20271053b6f",
+      "toolchain": {
+        "compilers": {
+          "gcc-2.7.2-cdk": {
+            "archive_sha256": "42bb0df96db11a9b5d2e23d78bdc962791f40046280d3d360da93fe5eef6f0bb",
+            "cc1_sha256": "90db2db7bcfe372244ca4d9785a7bfbf7613d711f69ee3bfe6c91d82a85e611d"
+          }
+        },
+        "maspsx_commit": "2ef6e9cdd32a08d63955bd1982cb07d2c9e912fc",
+        "maspsx_adapter_sha256": "d24837207719df5f8a12b462c470e3945edd9760fda41093046066c200a541c4"
+      },
+      "complete_trial": {
+        "id": "gcc-2.7.2-cdk",
+        "compiler": "gcc-2.7.2-cdk",
+        "compiler_extra_flags": [],
+        "assembler_flags": [],
+        "exact": true,
+        "status": "compared",
+        "code": {
+          "target_size": 88,
+          "compiled_size": 88,
+          "target_sha256": "7b8f58c7d9867f330f6a34b4d9dc964b93a1219116c40cac1ec8a243476ae01f",
+          "compiled_sha256": "7b8f58c7d9867f330f6a34b4d9dc964b93a1219116c40cac1ec8a243476ae01f",
+          "exact": true,
+          "equal_words": 22,
+          "total_word_positions": 22,
+          "word_match_percent": 100.0,
+          "word_difference_offsets": []
+        },
+        "rodata": null,
+        "artifact_elf": "local/probes/round51-tracked-export-fix-guest-prototype-1998-11-11/gcc-2.7.2-cdk/function.elf"
+      },
+      "scope": "Complete88B only; no alignment/provider or dependency credit."
+    }
+  ],
+  "support_diagnostics": {
+    "first_host_export": "MSVC C2375 provider-helper export linkage mismatch; fixed declaration to existing SF_API in canonical recovered header, matching existing SF_TEST_EXPORT host declaration. SF_API empty in PS1 matching; both C kernels unchanged and all4 whole links reverified.",
+    "next_host_CRT": "Intentionally CRT-free harness lacks string.h. No SDK/builtin/compiler changes: native-window test memory adapters explicitly assemble/store little-endian widths1/2/4 and abort unsupported widths. Production memory-region primitives game_batch146 unchanged; not certified/transplanted.",
+    "first_tests": "Both hosts79PASS+1 fixture-only ownership setup error. Existing setup closure now forwards profile kwargs; no C/profile semantics change. Then80PASS/no skips both hosts.",
+    "matching_source_profile_types_qualifiers_barriers_asm_or_forcing_variants": false
+  },
+  "behavior_checks": {
+    "hosts": {
+      "windows": {
+        "passed": 80,
+        "skipped": 0,
+        "seconds": 24.53
+      },
+      "linux": {
+        "passed": 80,
+        "skipped": 0,
+        "seconds": 85.98
+      }
+    },
+    "new_root_tests": 26,
+    "opaque_original_caller_native_guest_dispatch_comparisons": 4608,
+    "high_native_window_original_caller_C_comparisons": 384,
+    "same_retained_US_backend_caller_composition_comparisons": 288,
+    "composition_scope": "Original CALLER versus C caller with SAME existing US retained backend on both sides; wiring only, not proof of either different original solver. Both hosts' repeated vectors counted once.",
+    "new_enumerated_direct_original_caller_C_comparisons": 5280,
+    "cumulative_direct_original_C_comparisons": 2765610,
+    "original_only_pre_C_cases": 1536,
+    "dispatcher_snapshot_alias_null_and_arity_guard_model_cases": 10,
+    "new_dependency_ownership_policy_tests": 6,
+    "original_solver_provider_runtime_or_ABI_certification": false
+  },
+  "published_source_regional_extension": {
+    "source_commit": "44ec202b1fa87f518aed368b7e39087455cee64c",
+    "function": "SysSoundIsXAQueued",
+    "per_target_bytes": 24,
+    "distinct_non_US_targets": 6,
+    "added_verification_bytes": 144,
+    "new_unique_C_bytes": 0,
+    "configured_regional_targets": 1066,
+    "prospective_all8_exact_rows": 1498,
+    "all1490_previous_rows_must_remain_identical": true,
+    "original_model_cases": 6144,
+    "additional_direct_original_C_comparisons": 0,
+    "whole_native_C_rebuilt": 6,
+    "cache_hits": 0,
+    "historical_complete_inline_ledger_bytes": 1041652,
+    "remaining_unchanged_1MiB_cap_headroom": 6924,
+    "historical_decoded_and_encoded_object_exact_after_prune_new6_plus1": true,
+    "existing_all1060_regional_spans_inventory_counts_and_core_denominators_unchanged": true
+  },
+  "additional_matching_credit": {
+    "provider": 0,
+    "retained_source": 0,
+    "existing_scale104": 0,
+    "caller_entries": 0,
+    "alignment": 0,
+    "data": 0,
+    "peer_C": 0,
+    "extra_matcher_private_pending376": 0,
+    "all_source_inventories_and_historical_source_migration_unchanged": true,
+    "all_private_pre_C_C_nonmatch_and_absent_identity_holds_untouched": true
+  }
+}
