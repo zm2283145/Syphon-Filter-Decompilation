@@ -1,10 +1,13 @@
 # Syphon Filter Decompilation
 
-[![ByteMatch](https://bytematch.dev/zm2283145/SyphonFilter-xport.svg?version=SCUS_942.40_MAIN&label=Main%20core%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/SyphonFilter-xport/SCUS_942.40_MAIN)
+[![ByteMatch](https://bytematch.dev/zm2283145/SyphonFilter-xport.svg?version=SCUS_942.40_MAIN&category=core&label=Main%20core%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/SyphonFilter-xport/SCUS_942.40_MAIN?category=core)
 
 The PS1 matching build produces a genuine objdiff report for ByteMatch.
 Current main-core coverage: **21,248 / 975,656 bytes (2.1778%)**, from 222
-exactly matching C routines. Overlays and data are outside this scope.
+exactly matching C routines. The `core` category retains this main-executable scope.
+The two supplied US builds also report separate Code/Data categories for all
+18 overlays; mission categories explicitly contain partial supported scopes.
+See [overlay scope inventory and limits](docs/OVERLAY_SCOPES.md).
 See [matching build](docs/MATCHING.md) and [tracker setup](docs/BYTEMATCH.md).
 Eight retail build entries share this code under the same ByteMatch project.
 Each has independent fingerprints, regional linker bindings and a CI report.

@@ -114,6 +114,9 @@ def prepare(version, root=ROOT):
         raise ValueError('Report changed after staging')
     if provenance.get('source_digest') != source_digest(root):
         raise ValueError('Source changed since the report was staged; regenerate the matching report')
+    scoped = version_scope_provenance(version, root)
+    if scoped is not None and provenance.get('overlay_scopes') != scoped:
+        raise ValueError('Overlay scope provenance changed; regenerate the matching report')
     available = validate_version_report(version, json.loads(raw), root)
     manifest = json.loads((root / 'config/recovered_functions.json').read_text())
     out = root / 'local/build/bytematch' / version
@@ -121,6 +124,20 @@ def prepare(version, root=ROOT):
     shutil.copyfile(report_path, out / 'report.json')
     (out / 'functional.json').write_text(json.dumps(functional_list(manifest, available), indent=2) + '\n', newline='\n')
     return out
+
+
+def version_scope_provenance(version, root=ROOT):
+    registry = root / 'config/bytematch.json'
+    if not registry.exists():
+        return None
+    config_path = json.loads(registry.read_text()).get('matching_configs', {}).get(version)
+    if config_path is None:
+        return None
+    path = (root / config_path).resolve()
+    if not path.is_relative_to((root / 'config').resolve()) or path.suffix != '.json':
+        raise ValueError('Registered matching configuration must stay inside config/')
+    from overlay_scopes import scope_provenance
+    return scope_provenance(json.loads(path.read_text()), root)
 
 
 def main():
@@ -149,6 +166,8 @@ def main():
         (out / 'report.json').write_bytes(raw)
         provenance = dict(report_sha256=hashlib.sha256(raw).hexdigest(), source_digest=source_digest(),
                           origin='objdiff report supplied from a local matching build')
+        if scoped := version_scope_provenance(args.version):
+            provenance['overlay_scopes'] = scoped
         (out / 'provenance.json').write_text(json.dumps(provenance, indent=2) + '\n', newline='\n')
     out = prepare(args.version)
     ready = out is not None

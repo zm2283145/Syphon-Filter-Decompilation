@@ -1,0 +1,121 @@
+# Overlay Code/Data progress scopes
+
+The main executable and each supported overlay have independent objdiff
+categories within the same retail version. `core` is the main executable;
+`overlays` aggregates only supported overlay banks. Individual IDs such as
+`overlay_movie` and `overlay_tcache` supply each bank's Code and Data measures.
+The core category retains its original code denominator and exact C counts.
+Overall version totals also include the supported overlay Code/Data ranges.
+
+`config/overlay_scopes.json` is a reviewed scope inventory, selected by a
+matching configuration's `overlay_scope_inventory` field. Each supported bank
+has a whole-file SHA256, raw load address, source-owner placeholder, and disjoint
+code/data/unclassified ranges with individual hashes. Their union must cover
+the whole file. Unclassified bytes are excluded from both denominators. These
+are authored role classifications; original retail section names, types,
+initialized/BSS split and source-file ownership remain unknown where stated.
+
+The supported US scopes include MOVIE code and data plus the explicitly data-only
+TCACHE bank; additional reviewed banks are listed in the inventory. A data-only
+category has a zero Code denominator; it does not claim an executable was
+recovered. Remaining overlays, scripts and potential bytecode formats stay
+pending until their native loading/program format and meaningful rebuild
+comparison are established. Pending records never create empty progress
+categories: objdiff can otherwise display misleading100% for an empty scope.
+
+## Generation and verification
+
+The ordinary `tools/matching.py` generation authenticates each enabled original
+file and range, then invokes the real pinned objdiff CLI. Original payloads and
+generated objects stay under ignored `local/`. The report is never replaced by
+hand-computed totals. Each version owns its separate generated project/report.
+
+Unknown overlay code/data ranges are target-only units, with no base object and
+no reconstructed-C or data credit. Unique `__unrecovered_code_range_BANK_N`
+symbols are provisional spans, not recovered original functions or an original
+function census. Data ranges use explicitly authored object placeholders. The
+report objects are section-relative ELF32/MIPS ET_REL wrappers: payloads remain
+unchanged and actual runtime addresses remain in the authenticated inventory.
+This avoids incorrect objdiff data sizing from high-address executable wrappers.
+
+ROM-free verification loads the declared partition without requiring local game
+files. It independently checks the core entry inventory and exact-byte ledger,
+every overlay range/placeholder, global Code/Data totals, category totals and
+zero overlay credit. Source digest and scope-inventory provenance bind these
+checks to the frozen configuration. Existing synthetic configurations without
+an overlay field remain supported; newly generated projects always have `core`.
+
+Integrated overlay C/data matching is a separate future promotion step. A
+successful private function probe does not turn an unknown range into matched
+code or data. Accepted functions will require explicit whole-function source,
+address, dependency, native/guest and compiled-byte evidence before changing
+the provisional range partition. Recovered data likewise needs an authored,
+reproducible comparison; copying original bytes or zero-fill is not credit.
+
+## Private raw-overlay probes
+
+`tools/probe_overlay.py` consumes a reviewed manifest under `local/`. It requires
+US1.0 main-image/core/real-startup-GP authentication, raw overlay identities,
+qualified disjoint code domains, a complete target interval and pinned first
+source/header hashes. Independent entry, extent, incoming, ownership, API and
+original/emitted-namespace clearances are mandatory manifest attestations.
+They are review certificates, not automatic proof that a contract is correct.
+
+Every dependency has an independently reviewed entry and explicit extent kind:
+whole function or reference-only entry context. Main code and overlay domains
+stay separate. The existing linker guards validate each disjoint domain before
+their symbol assignments are combined; raw overlay headers are never fabricated
+as PS-X executables. Overlay images cannot overwrite permanent main code, data
+views cannot intersect any qualified code, and simultaneous overlay images
+cannot overlap. Different banks reusing one runtime address are distinct inputs,
+not interchangeable providers.
+
+The probe uses one ordinary pinned CDK/G8 compiler trial with the established
+assembler configuration. Inputs, objects, compiler diagnostics and original
+files remain local; it performs no tracker update or source promotion. Preserve
+first results and failures according to the current matching handoff. Use
+`--check-only` for manifest/authentication/linker preflight without compilation.
+
+## Tooling tests
+
+`tests/test_overlay_scopes.py` uses authored fixtures to check whole-file/range
+hashes, exact partitions, excluded gaps, pending scopes, separate Code/Data and
+category accounting, ROM-free checks, provenance and rejection of false credit.
+Where the pinned local objdiff CLI exists, it generates an actual report for an
+authored core plus unknown overlay code/data and verifies their measured totals.
+`tests/test_probe_overlay.py` checks the raw probe's authentication and disjoint
+namespace guards without game inputs or compiler downloads.
+
+## Current US overlay inventory
+
+Both supplied US builds independently authenticate these identical overlay files.
+Code/Data values below are supported bytes, with zero matched credit in this
+tracker setup batch. Mission scopes are minima, not complete bank inventories.
+The other retail versions retain their independent main-executable category.
+
+| Overlay | Scope | Code bytes | Data bytes | Unclassified bytes |
+| --- | --- | ---: | ---: | ---: |
+| MOVIE | Supported partition | 16,800 | 4,968 | 16 |
+| TCACHE | Data only | 0 | 36,860 | 4 |
+| INIT | Supported partition | 33,012 | 3,908 | 0 |
+| MENU | Supported partition | 31,912 | 4,576 | 0 |
+| TITLE | Supported partition | 13,972 | 6,452 | 0 |
+| LEVSPEC | Supported partition | 2,616 | 1,624 | 0 |
+| BASEEXT | Partial minimum | 84 | 16 | 21,568 |
+| CATACOMB | Partial minimum | 68 | 4 | 5,724 |
+| CAVE | Partial minimum | 368 | 2 | 14,030 |
+| CHOPPER | Partial minimum | 148 | 28 | 21,808 |
+| MUSEUM | Partial minimum | 136 | 2 | 5,758 |
+| MUSEUM2 | Partial minimum | 224 | 1 | 5,663 |
+| PARK | Partial minimum | 124 | 78 | 14,110 |
+| PARK2 | Partial minimum | 408 | 5 | 22,747 |
+| SUBWAY | Partial minimum | 112 | 10 | 13,406 |
+| SUBWAY2 | Partial minimum | 276 | 10 | 4,482 |
+| SUBWAY3 | Partial minimum | 176 | 12 | 9,704 |
+| WHOUSE | Partial minimum | 84 | 8 | 8,076 |
+
+Use ByteMatch category `core` for the main-executable display. The `overlays`
+aggregate and individual `overlay_*` categories have independent Code/Data
+measures. Scripts, level logic formats and other possible programs remain
+documented pending scopes until their execution format and rebuild comparison
+are established; they are not published as empty completed categories.

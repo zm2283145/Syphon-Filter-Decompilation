@@ -18,6 +18,7 @@ from bytematch import source_digest, validate_report
 from compare_builds import exe_info
 from elf32 import function_bytes, read_elf, write_text_elf
 from organize_xport import functions
+from overlay_scopes import build_report_units, check_scoped_report, progress_categories
 from matching_cache import cache_key, remember, reusable, tool_fingerprints
 
 BUILD = ROOT / 'local/build/ps1'
@@ -283,18 +284,14 @@ def check_report(report, config, ledger, root=None):
                     or int(data.get('compiled_address', '0'), 16) != int(spec['address'], 16)):
                 raise ValueError('Matching code lacks verified compiler-generated read-only data')
     expected = sum(f['target_size'] for f in ledger['functions'] if f['exact'])
-    if int(report['measures']['total_code']) != config['text_size']:
-        raise ValueError('Objdiff omitted scoped code from the denominator')
-    if int(report['measures']['matched_code']) != expected:
-        raise ValueError('Objdiff matching totals differ from independent raw-byte hashes')
-    all_functions = [f for u in report['units'] for f in u.get('functions', [])]
+    core_units = [u for u in report['units'] if not u['name'].startswith('overlays/')]
+    all_functions = [f for u in core_units for f in u.get('functions', [])]
     by_name = {f['name']: f for f in all_functions}
     slots = function_spans(config, root)
     if len(all_functions) != len(slots) or set(by_name) != {s['name'] for s in slots}:
         raise ValueError('Objdiff function/range coverage differs from the scope manifest')
     exact_names = {f['name'] for f in ledger['functions'] if f['exact']}
-    if report['measures'].get('total_functions') != len(slots) or report['measures'].get('matched_functions', 0) != len(exact_names):
-        raise ValueError('Objdiff function counters differ from the entry inventory')
+    check_scoped_report(report, config, root, core_units, slots, exact_names, expected)
     for slot in slots:
         fn = by_name[slot['name']]
         if int(fn['size']) != slot['size']:
@@ -336,12 +333,16 @@ def generate(config, ledger, objdiff, executable):
             raise ValueError('Function inventory left a hole in the scoped code')
         write_text_elf(target, code, address, functions=entries)
         unit = dict(name='core/' + name, target_path=relative(target),
-                    metadata=dict(source_path=rows[name]['source_path'] if slot['recovered'] else 'src/xport', complete=False))
+                    metadata=dict(source_path=rows[name]['source_path'] if slot['recovered'] else 'src/xport', complete=False,
+                                  progress_categories=['core']))
         if slot['recovered']:
             unit['base_path'] = relative(build / name / 'base.elf')
         units.append(unit)
+    overlay_scopes, overlay_units = build_report_units(config, build)
+    units.extend(overlay_units)
     # This generated root config is ignored; it opens directly in the objdiff UI.
-    project = dict(build_target=False, build_base=False, units=units)
+    project = dict(build_target=False, build_base=False, units=units,
+                   progress_categories=progress_categories(overlay_scopes))
     if config['version'] == 'SCUS_942.40_MAIN':
         write_json(ROOT / 'objdiff.json', project)
     # Each version owns its project file as well as its linked objects.
@@ -356,7 +357,8 @@ def generate(config, ledger, objdiff, executable):
     write_json(out / 'build.json', ledger)
     # Stage the actual CLI output, never a hand-computed substitute.
     subprocess.run([sys.executable, 'tools/bytematch.py', '--version', config['version'], '--stage-report', str(report_path)], check=True, cwd=ROOT)
-    print(f"Exact code: {report['measures']['matched_code']} / {config['text_size']} bytes; main core only.")
+    print(f"Exact main code: {report['measures'].get('matched_code', 0)} / {config['text_size']} bytes; "
+          f"overlay Code/Data scopes reported separately in categories.")
 
 
 def main():

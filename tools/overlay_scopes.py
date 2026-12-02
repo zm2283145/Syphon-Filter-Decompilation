@@ -1,0 +1,273 @@
+"""Validate reviewed overlay partitions and genuine objdiff category accounting.
+
+No discovery, code reconstruction or matching credit is inferred here. Every
+enabled bank needs an authenticated code/data/unclassified file partition.
+Unknown banks/programs remain pending and do not create empty categories.
+"""
+import copy
+import hashlib
+import json
+from pathlib import Path, PurePosixPath
+import re
+
+from overlay_report_elf import placeholder_name, write_scope_elf
+
+ROOT = Path(__file__).resolve().parents[1]
+HASH = re.compile(r'[0-9a-f]{64}\Z')
+
+
+def integer(value):
+    if type(value) is int:
+        return value
+    if isinstance(value, str):
+        return int(value, 0)
+    raise ValueError('Scope address/size must be an integer')
+
+
+def _relative(value, label):
+    if not isinstance(value, str) or '\\' in value or ':' in value:
+        raise ValueError('Unsafe ' + label + ' path')
+    path = PurePosixPath(value)
+    if path.is_absolute() or '..' in path.parts or not path.parts:
+        raise ValueError('Unsafe ' + label + ' path')
+    return path
+
+
+def _unique(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError('Duplicate overlay scope key: ' + key)
+        result[key] = value
+    return result
+
+
+def _fingerprint(value):
+    if not isinstance(value, str) or not HASH.fullmatch(value):
+        raise ValueError('Scope needs a lowercase SHA256 fingerprint')
+
+
+def load_scopes(config, root=ROOT, authenticate=False):
+    """Validate metadata without originals in CI; authenticate only generation."""
+    root = Path(root).resolve()
+    inventory = config.get('overlay_scope_inventory')
+    if inventory is None:
+        return []
+    relative = _relative(inventory, 'scope inventory')
+    path = root.joinpath(*relative.parts).resolve()
+    if not path.is_relative_to((root / 'config').resolve()) or path.suffix != '.json':
+        raise ValueError('Scope inventory must be JSON inside config/')
+    catalog = json.loads(path.read_text(encoding='utf-8-sig'), object_pairs_hook=_unique)
+    if catalog.get('schema_version') != 1 or catalog.get('default_category') != 'core':
+        raise ValueError('Unsupported overlay scope inventory or default category')
+    versions = catalog.get('versions')
+    if not isinstance(versions, dict) or config['version'] not in versions:
+        raise ValueError('Enabled version has no overlay scope inventory')
+    scopes = copy.deepcopy(versions[config['version']])
+    if not isinstance(scopes, list):
+        raise ValueError('Overlay scopes must be a list')
+    banks, categories = set(), set()
+    for scope in scopes:
+        bank, category = scope.get('id'), scope.get('category_id')
+        if (not isinstance(bank, str) or not re.fullmatch(r'[A-Z][A-Z0-9_]*', bank)
+                or bank in banks or category != 'overlay_' + bank.lower()
+                or category in categories):
+            raise ValueError('Invalid or duplicate overlay/category identity')
+        banks.add(bank)
+        categories.add(category)
+        if scope.get('scope_status') != 'root_reviewed_supported_native_partition':
+            raise ValueError('Pending overlay scopes cannot create progress categories')
+        if not isinstance(scope.get('name'), str) or not scope['name'].strip():
+            raise ValueError('Overlay category needs a descriptive name')
+        source = _relative(scope.get('source_path'), 'source owner')
+        source_path = root.joinpath(*source.parts).resolve()
+        if source.parts[0] != 'src' or not source_path.is_relative_to((root / 'src').resolve()) or not source_path.exists():
+            raise ValueError('Overlay source owner must be an existing authored source path')
+        original = _relative(scope.get('input'), 'overlay input')
+        input_path = root.joinpath(*original.parts).resolve()
+        if original.parts[0] != 'analysis' or not input_path.is_relative_to((root / 'analysis').resolve()) or input_path.suffix.upper() != '.OVL':
+            raise ValueError('Overlay input must stay in local analysis/')
+        size, load = integer(scope['file_size']), integer(scope['load_address'])
+        if size <= 0 or load % 4 or not 0x80010000 <= load < load + size <= 0x80200000:
+            raise ValueError('Invalid raw overlay file/load range')
+        _fingerprint(scope['file_sha256'])
+        claims = []
+        for kind in ['code', 'data', 'unclassified']:
+            ranges = scope.get(kind)
+            if not isinstance(ranges, list):
+                raise ValueError('Need explicit code/data/unclassified lists')
+            for region in ranges:
+                offset, count = integer(region['file_offset']), integer(region['size'])
+                if count <= 0 or not 0 <= offset < offset + count <= size:
+                    raise ValueError('Overlay range lies outside its file')
+                if kind == 'code' and (offset % 4 or count % 4):
+                    raise ValueError('Code ranges must be word aligned')
+                if 'address' in region and integer(region['address']) != load + offset:
+                    raise ValueError('Runtime address differs from load plus file offset')
+                _fingerprint(region['sha256'])
+                if not isinstance(region.get('kind'), str) or not region['kind']:
+                    raise ValueError('Range classification needs an explicit reviewed role')
+                claims.append((offset, offset + count))
+        if not scope['code'] and not scope['data']:
+            raise ValueError('An empty/unclassified bank cannot create a category')
+        cursor = 0
+        for start, end in sorted(claims):
+            if start != cursor:
+                raise ValueError('Overlay partition overlaps or omits an unclassified gap')
+            cursor = end
+        if cursor != size:
+            raise ValueError('Overlay partition must classify or explicitly exclude every file byte')
+        if authenticate:
+            data = input_path.read_bytes()
+            if len(data) != size or hashlib.sha256(data).hexdigest() != scope['file_sha256']:
+                raise ValueError('Original overlay file fingerprint mismatch: ' + bank)
+            if data.startswith(b'PS-X EXE'):
+                raise ValueError('Expected a raw overlay, not an executable wrapper')
+            for kind in ['code', 'data', 'unclassified']:
+                for region in scope[kind]:
+                    start, count = integer(region['file_offset']), integer(region['size'])
+                    if hashlib.sha256(data[start:start + count]).hexdigest() != region['sha256']:
+                        raise ValueError('Original overlay range fingerprint mismatch: ' + bank)
+    if not isinstance(catalog.get('pending_overlays', []), list) or not isinstance(catalog.get('pending_program_categories', []), list):
+        raise ValueError('Pending scope inventories must remain lists')
+    pending = catalog.get('pending_overlays', []) + catalog.get('pending_program_categories', [])
+    if any(not isinstance(row, dict) for row in pending):
+        raise ValueError('Pending scopes must be metadata records')
+    if any(row.get('id') in categories | {'core', 'overlays'} for row in pending):
+        raise ValueError('A category cannot be both pending and supported')
+    return scopes
+
+
+def scope_provenance(config, root=ROOT):
+    if config.get('overlay_scope_inventory') is None:
+        return None
+    scopes = load_scopes(config, root)
+    inventory = Path(root) / config['overlay_scope_inventory']
+    return dict(inventory=config['overlay_scope_inventory'],
+                inventory_sha256=hashlib.sha256(inventory.read_bytes()).hexdigest(),
+                original_overlays=[dict(id=s['id'], file_sha256=s['file_sha256'],
+                                       code_bytes=sum(integer(r['size']) for r in s['code']),
+                                       data_bytes=sum(integer(r['size']) for r in s['data']),
+                                       excluded_bytes=sum(integer(r['size']) for r in s['unclassified']))
+                                   for s in scopes])
+
+
+def progress_categories(scopes):
+    categories = [dict(id='core', name='Main executable')]
+    if scopes:
+        categories.append(dict(id='overlays', name='Supported overlays'))
+        categories.extend(dict(id=scope['category_id'], name=scope['name']) for scope in scopes)
+    return categories
+
+
+def range_units(scopes):
+    units = []
+    for scope in scopes:
+        for kind in ['code', 'data']:
+            for index, region in enumerate(scope[kind]):
+                units.append(dict(name=f'overlays/{scope["id"]}/{kind}_{index}', bank=scope['id'],
+                                  category=scope['category_id'], kind=kind, index=index,
+                                  source_path=scope['source_path'], file_offset=integer(region['file_offset']),
+                                  address=integer(scope['load_address']) + integer(region['file_offset']),
+                                  size=integer(region['size']), symbol=placeholder_name(scope['id'], kind, index)))
+    return units
+
+
+def build_report_units(config, build, root=ROOT):
+    """Create target-only objects from authenticated originals, under local/."""
+    root, build = Path(root).resolve(), Path(build).resolve()
+    if not build.is_relative_to((root / 'local').resolve()):
+        raise ValueError('Original overlay objects must remain in ignored local/')
+    scopes = load_scopes(config, root, authenticate=True)
+    objects, payloads = [], {}
+    for scope in scopes:
+        raw = (root / scope['input']).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != scope['file_sha256']:
+            raise ValueError('Overlay changed during report generation')
+        payloads[scope['id']] = raw
+    for unit in range_units(scopes):
+        start, count = unit['file_offset'], unit['size']
+        target = build / 'overlays' / unit['bank'] / f'{unit["kind"]}_{unit["index"]}.elf'
+        if not target.resolve().is_relative_to((root / 'local').resolve()):
+            raise ValueError('Overlay target object escapes ignored local/')
+        section = '.text' if unit['kind'] == 'code' else '.data'
+        write_scope_elf(target, [(section, unit['address'], payloads[unit['bank']][start:start + count], unit['kind'])],
+                        unit['bank'], [unit['index']])
+        objects.append(dict(name=unit['name'], target_path=target.relative_to(root).as_posix(),
+                            metadata=dict(source_path=unit['source_path'], complete=False,
+                                          progress_categories=['overlays', unit['category']])))
+    return scopes, objects
+
+
+def check_scoped_report(report, config, root, core_units, core_slots, exact_names, expected_matched):
+    """Validate core counts and supported overlay Code/Data independently."""
+    scopes = load_scopes(config, root)
+    expected = {unit['name']: unit for unit in range_units(scopes)}
+    extra = [unit for unit in report['units'] if unit not in core_units]
+    if len(extra) != len(expected) or {unit['name'] for unit in extra} != set(expected):
+        raise ValueError('Objdiff overlay range coverage differs from reviewed scope inventory')
+    for unit in extra:
+        spec = expected[unit['name']]
+        measures = unit.get('measures', {})
+        if (unit.get('metadata', {}).get('complete') is not False
+                or unit['metadata'].get('source_path') != spec['source_path']
+                or unit['metadata'].get('progress_categories') != ['overlays', spec['category']]):
+            raise ValueError('Unknown overlay unit has invalid completion/category metadata')
+        code, data = (spec['size'], 0) if spec['kind'] == 'code' else (0, spec['size'])
+        if int(measures.get('total_code', 0)) != code or int(measures.get('total_data', 0)) != data:
+            raise ValueError('Objdiff overlay Code/Data denominator differs from supported range')
+        if int(measures.get('total_units', 0)) != 1:
+            raise ValueError('Objdiff overlay range must remain one actual unit')
+        if any(float(measures.get(key, 0)) != 0 for key in ['matched_code', 'matched_data', 'complete_code', 'complete_data', 'matched_functions']):
+            raise ValueError('Objdiff promoted an unreconstructed overlay range')
+        sections = unit.get('sections', [])
+        if len(sections) != 1 or sections[0]['name'] != ('.text' if code else '.data') or int(sections[0]['size']) != spec['size']:
+            raise ValueError('Objdiff overlay section differs from its supported range')
+        functions = unit.get('functions', [])
+        if code:
+            if len(functions) != 1 or functions[0]['name'] != spec['symbol'] or int(functions[0]['size']) != code or int(functions[0].get('address', '0')) != 0:
+                raise ValueError('Objdiff overlay placeholder differs from provisional code range')
+            if float(functions[0].get('fuzzy_match_percent', 0)) != 0:
+                raise ValueError('Objdiff promoted an unknown overlay code placeholder')
+        elif functions:
+            raise ValueError('Data-only overlay range cannot invent code functions')
+        if int(measures.get('total_functions', 0)) != (1 if code else 0):
+            raise ValueError('Objdiff overlay placeholder counter differs from supported ranges')
+    overlay_code = sum(r['size'] for r in expected.values() if r['kind'] == 'code')
+    overlay_data = sum(r['size'] for r in expected.values() if r['kind'] == 'data')
+    placeholder_count = sum(r['kind'] == 'code' for r in expected.values())
+    measures = report['measures']
+    if int(measures.get('total_code', 0)) != config['text_size'] + overlay_code or int(measures.get('total_data', 0)) != overlay_data:
+        raise ValueError('Objdiff omitted scoped Code/Data from the denominator')
+    if int(measures.get('matched_code', 0)) != expected_matched or int(measures.get('matched_data', 0)) != 0:
+        raise ValueError('Objdiff matching totals differ from independent raw-byte hashes')
+    if int(measures.get('complete_data', 0)) != 0 or ('total_units' in measures and int(measures['total_units']) != len(report['units'])):
+        raise ValueError('Objdiff completion/unit counters differ from actual scoped units')
+    if int(measures.get('total_functions', 0)) != len(core_slots) + placeholder_count or int(measures.get('matched_functions', 0)) != len(exact_names):
+        raise ValueError('Objdiff function counters differ from core entries and provisional overlay spans')
+    if not scopes and not report.get('categories'):
+        return  # Legacy synthetic configurations remain usable without categories.
+    categories = report.get('categories', [])
+    identities = progress_categories(scopes)
+    if len(categories) != len(identities) or {c['id'] for c in categories} != {c['id'] for c in identities}:
+        raise ValueError('Objdiff categories differ from supported nonempty scopes')
+    for unit in core_units:
+        if unit.get('metadata', {}).get('progress_categories') != ['core']:
+            raise ValueError('Core unit missing its independent core category')
+    for identity in identities:
+        category = next(c for c in categories if c['id'] == identity['id'])
+        if category.get('name') != identity['name']:
+            raise ValueError('Objdiff category name differs from supported scope')
+        selected = core_units if identity['id'] == 'core' else [u for u in extra if identity['id'] in u['metadata']['progress_categories']]
+        expected_measures = dict(total_code=0, total_data=0, matched_code=0, matched_data=0, total_functions=0, matched_functions=0, total_units=len(selected))
+        for unit in selected:
+            for key in expected_measures:
+                if key != 'total_units':
+                    expected_measures[key] += int(unit.get('measures', {}).get(key, 0))
+        if identity['id'] == 'core':
+            expected_measures.update(total_code=config['text_size'], total_data=0,
+                                     matched_code=expected_matched, matched_data=0,
+                                     total_functions=len(core_slots), matched_functions=len(exact_names))
+        actual = category.get('measures', {})
+        if any(int(actual.get(key, 0)) != value for key, value in expected_measures.items()):
+            raise ValueError('Objdiff category accounting differs from its actual units')

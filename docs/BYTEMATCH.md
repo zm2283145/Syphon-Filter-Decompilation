@@ -13,11 +13,19 @@ its published history is preserved.
 
 ## Coverage
 
-`SCUS_942.40_MAIN` covers the shared supplied retail executable's main core
+The `core` category of `SCUS_942.40_MAIN` covers the supplied retail executable's main core
 `.text`, from `0x8001457C` to `0x801028A4` exclusive: 975,656 bytes. Unknown
-code ranges remain in the denominator. Overlays, startup before this core,
-and data are outside the version's scope. This is not whole-game completion.
+code ranges remain in this category's denominator. Startup before this core
+and main-executable data remain outside it. This is not whole-game completion.
 Boundary evidence and hashes are in `config/ps1_matching.json`.
+
+The two supplied US versions additionally report `overlays` and 18 individual
+`overlay_*` categories, each with independent Code/Data measures. Mission-bank
+categories are explicitly partial supported scopes; their unknown complements
+remain excluded and documented. See [overlay scope inventory](OVERLAY_SCOPES.md).
+The other six versions currently report their main executable only. Select
+`core` for the project's primary display and badge so overlay scope additions
+do not change the main-executable percentage.
 
 The first matching batch is twelve routines, **648 exact bytes (0.0664%)**.
 No relocation masks, instruction substitutions, or fuzzy matches count as
@@ -37,14 +45,16 @@ Names not already established in our C retain address-based identifiers.
 Unmatched spans run between evidenced entries or explicit boundaries. Their ends
 may include padding or functions whose entries have not yet been identified.
 The inventory is provisional; it is **not the final whole-game function census**.
-Overlays are excluded. Unknown spans are grouped into local target objects,
+Overlay spans are tracked in separate categories. Unknown main spans are grouped into local target objects,
 without collapsing their separate function symbols. Unit totals still describe
 build/report groupings rather than original compilation units.
-The current report has 239 units covering 1,970 provisional spans. An unknown
+The main report has 321 build groups covering 1,981 provisional spans. An unknown
 range unit can contain many functions. The unit count changes as functions are
 split out for compilation and does not estimate remaining tasks or source files.
-Use `matched_code_percent` for progress. No data is in scope;
-objdiff's empty-data percentages do not represent data reconstruction.
+Use `matched_code_percent` in category `core` for main progress. No data is in
+the main category; its empty-data percentage does not represent reconstruction.
+Overlay data has a supported nonzero denominator and remains unmatched until
+authored data reconstruction is independently verified.
 Units remain incomplete because this is a partial build. Reconstructed source
 paths point into `src/recovered/`; unknown ranges point at `src/xport/`.
 
