@@ -35,6 +35,10 @@ SF_TEST_EXPORT sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const u
 SF_TEST_EXPORT uint32 sf_SysSoundIsXAQueued(void);
 SF_TEST_EXPORT uint32 sf_EGSMathINT_SolveLinear3VectorEquationForParameters(uint32 input, uint32 forwarded_word);
 SF_TEST_EXPORT uint32 sf_math_linear3_provider(uint32 *coefficients, uint32 forwarded_word);
+SF_TEST_EXPORT uint32 sf_EGSMathFIX_ValueSquareRoot(uint32 value, uint32 result);
+SF_TEST_EXPORT uint32 sf_EGSMathINT_ValueSquareRoot(uint32 value, uint32 result);
+SF_TEST_EXPORT uint32 sf_math_square_root12_provider(uint32 value);
+SF_TEST_EXPORT uint32 sf_math_square_root0_provider(uint32 value);
 uint32 sf_character_event_read(uint32 address, uint32 width);
 void sf_character_event_write(uint32 address, uint32 value, uint32 width);
 SF_TEST_EXPORT sint32 sf_TextComputeChecksum(uint32 text);

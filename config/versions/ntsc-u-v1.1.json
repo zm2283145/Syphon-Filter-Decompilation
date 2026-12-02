@@ -2079,6 +2079,26 @@
       "compiler": "gcc-2.7.2-cdk",
       "target_sha256": "6bb55d1af558ba1b16af320f5ae6fe660f271bcfcef0db55e56e208ed4935290",
       "prototype_target_sha256": "7b8f58c7d9867f330f6a34b4d9dc964b93a1219116c40cac1ec8a243476ae01f"
+    },
+    {
+      "name": "EGSMathFIX_ValueSquareRoot",
+      "address": "0x800d9374",
+      "prototype": "0x800d2e8c",
+      "size": 48,
+      "prototype_size": 48,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "ce761b5d1a17936f09653db68339f3f63466f540307b837f599038c05e652560",
+      "prototype_target_sha256": "9af0795a498798616f2b3f81136be83cf9014437e688840154a45079b1028e51"
+    },
+    {
+      "name": "EGSMathINT_ValueSquareRoot",
+      "address": "0x800d93a4",
+      "prototype": "0x800d2ebc",
+      "size": 48,
+      "prototype_size": 48,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "9df3b884c076136b32d178f8c1c8bfcdebb064f6f172de954345adfebad188e0",
+      "prototype_target_sha256": "999df9ccbcd9d3b0bdd823bcde8c55a0a8da35b9194d2d693fc6ec2928960c8b"
     }
   ],
   "external_functions": [
@@ -2427,6 +2447,20 @@
       "prototype": "0x800c1204",
       "original_prototype_name": "PlayingXA",
       "status": "Genuine whole12B fullword GP getter reference only; existing guest RAM view reused/corrected, no additional C matching credit."
+    },
+    {
+      "name": "sf_math_square_root12_provider",
+      "address": "0x800eac44",
+      "prototype": "0x800e4894",
+      "status": "Reference-only original SDK entry; existing production boundaries remain unverified",
+      "identity_evidence": "Whole native named240 context plus independently unique SDK reference160/144 contexts; genuine LH100 low field only; no SDK C/types/ABI"
+    },
+    {
+      "name": "sf_math_square_root0_provider",
+      "address": "0x800ea904",
+      "prototype": "0x800e4554",
+      "status": "Reference-only original SDK entry; existing production boundaries remain unverified",
+      "identity_evidence": "Whole native named240 context plus independently unique SDK reference160/144 contexts; genuine LH100 low field only; no SDK C/types/ABI"
     }
   ],
   "global_pointer": "0x80115C68",

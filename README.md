@@ -3,7 +3,7 @@
 [![ByteMatch](https://bytematch.dev/zm2283145/SyphonFilter-xport.svg?version=SCUS_942.40_MAIN&label=Main%20core%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/SyphonFilter-xport/SCUS_942.40_MAIN)
 
 The PS1 matching build produces a genuine objdiff report for ByteMatch.
-Current main-core coverage: **20,964 / 975,656 bytes (2.1487%)**, from 216
+Current main-core coverage: **21,060 / 975,656 bytes (2.1585%)**, from 218
 exactly matching C routines. Overlays and data are outside this scope.
 See [matching build](docs/MATCHING.md) and [tracker setup](docs/BYTEMATCH.md).
 Eight retail build entries share this code under the same ByteMatch project.
@@ -11,8 +11,8 @@ Each has independent fingerprints, regional linker bindings and a CI report.
 
 | Supplied build | Tracker version | Exact C routines | Main-core exact bytes |
 | --- | --- | ---: | ---: |
-| US supplied base | `SCUS_942.40_MAIN` | 216 | 20,964 / 975,656 (2.1487%) |
-| US v1.1 (identical executable) | `SCUS_942.40_REV1_MAIN` | 216 | 20,964 / 975,656 (2.1487%) |
+| US supplied base | `SCUS_942.40_MAIN` | 218 | 21,060 / 975,656 (2.1585%) |
+| US v1.1 (identical executable) | `SCUS_942.40_REV1_MAIN` | 218 | 21,060 / 975,656 (2.1585%) |
 | Japan | `SLPS_022.16_MAIN` | 179 | 17,524 / 975,968 (1.7956%) |
 | PAL English | `SCES_019.10_MAIN` | 177 | 17,432 / 977,116 (1.7840%) |
 | PAL French | `SCES_019.11_MAIN` | 178 | 17,452 / 975,400 (1.7892%) |
@@ -54,18 +54,18 @@ not every regional release or disc bearing the same version label.
   existing functions now occupy files identified by bounded original assertions.
 - All 35 confirmed original relative source paths represented; unassigned paths
   are explicitly labeled, uncompiled placeholders.
-- 216 camera, joystick, animation, frame, interface, texture, text,
+- 218 camera, joystick, animation, frame, interface, texture, text,
   pickup, target, physics, file, archive, list, memory, music, math, display, save and SDK
   routines reconstructed or reused and compared with original MIPS code,
-  including adapters and dispatch. 215 have prototype counterparts; one transform wrapper
+  including adapters and dispatch. 217 have prototype counterparts; one transform wrapper
   is verified only in the supplied retail builds.
-- All 216 compile and link to the exact supplied retail bytes at their
+- All 218 compile and link to the exact supplied retail bytes at their
   original addresses using the pinned PS1 toolchain.
-- The report lists 1,978 provisional main-core code spans: 216 matched
-  and 1,762 unmatched. Seventeen spans begin at explicitly unidentified boundaries
+- The report lists 1,979 provisional main-core code spans: 218 matched
+  and 1,761 unmatched. Sixteen spans begin at explicitly unidentified boundaries
   after reconstructed functions. This is not the final game function count.
 - Report units are build groups, not a count of original source files or tasks.
-  The measured315 groups include unknown ranges containing many function spans.
+  The measured317 groups include unknown ranges containing many function spans.
 
 The upstream-first audit has verified 59 existing implementations, adding 3,572
 exact bytes. The [source census](docs/UPSTREAM_SOURCE_CENSUS.md) separately

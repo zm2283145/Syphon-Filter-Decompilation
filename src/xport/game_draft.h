@@ -18,6 +18,8 @@ uint32 sf_draft_carry_add(uint64 left, uint64 right, uint32 width);
 uint32 sf_draft_call(uint32 target, uint32 argc, const uint32 *args);
 uint32 sf_SysSoundIsXAQueued(void);
 uint32 sf_math_linear3_provider(uint32 *coefficients, uint32 forwarded_word);
+uint32 sf_math_square_root12_provider(uint32 value);
+uint32 sf_math_square_root0_provider(uint32 value);
 uint32 sf_native_assertion_result(sint8 condition, uint32 text, uint32 file, sint32 line);
 void sf_native_cancelled_file_position(uint32 file, uint8 position[3]);
 void sf_native_inactive_camera_components(uint32 owner, uint32 camera, uint32 property, uint32 components[2]);

@@ -1189,6 +1189,17 @@ SF_API int32_t EGSMathINT_ValueGetScaleForMultiplication(int32_t value,uint32_t 
 /* Authored caller views; the different original providers remain reference-only. */
 SF_API uint32_t EGSMathINT_SolveLinear3VectorEquationForParameters(const uint32_t *records,uint32_t forwarded_word);
 SF_API uint32_t sf_math_linear3_provider(uint32_t *coefficients,uint32_t forwarded_word);
+/* Authored fullword caller views, not original SDK or output declarations. */
+SF_API uint32_t EGSMathFIX_ValueSquareRoot(uint32_t value,uint32_t *result);
+SF_API uint32_t EGSMathINT_ValueSquareRoot(uint32_t value,uint32_t *result);
+SF_API uint32_t sf_math_square_root12_provider(uint32_t value);
+SF_API uint32_t sf_math_square_root0_provider(uint32_t value);
+#ifdef SF_PS1_MATCHING
+#define SF_MATH_VALUE_STORE(a,v) (*(uint32_t *)(uint32_t)(a)=(uint32_t)(v))
+#else
+void sf_character_event_write(uint32_t address,uint32_t value,uint32_t width);
+#define SF_MATH_VALUE_STORE(a,v) sf_character_event_write((a),(v),4u)
+#endif
 #ifdef SF_PS1_MATCHING
 #define SF_LINEAR_READ(p,i) ((p)[i])
 #define SF_LINEAR_WRITE(p,i,v) ((p)[i]=(v))

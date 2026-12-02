@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.148708,
+    "fuzzy_match_percent": 2.1585476,
     "total_code": "975656",
-    "matched_code": "20964",
-    "matched_code_percent": 2.148708,
+    "matched_code": "21060",
+    "matched_code_percent": 2.1585476,
     "matched_data_percent": 100.0,
-    "total_functions": 1978,
-    "matched_functions": 216,
-    "matched_functions_percent": 10.920121,
+    "total_functions": 1979,
+    "matched_functions": 218,
+    "matched_functions_percent": 11.015665,
     "complete_data_percent": 100.0,
-    "total_units": 315
+    "total_units": 317
   },
   "units": [
     {
@@ -14779,39 +14779,105 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800D9374",
+      "name": "core/EGSMathFIX_ValueSquareRoot",
       "measures": {
-        "total_code": "240",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "48",
+        "matched_code": "48",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 3,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "240",
+          "size": "48",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_800D9374",
-          "size": "96",
+          "name": "EGSMathFIX_ValueSquareRoot",
+          "size": "48",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/math_square_root.c"
+      }
+    },
+    {
+      "name": "core/EGSMathINT_ValueSquareRoot",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "48",
+        "matched_code": "48",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "48",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSMathINT_ValueSquareRoot",
+          "size": "48",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/math_square_root.c"
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_800D93D4",
+      "measures": {
+        "total_code": "144",
+        "matched_data_percent": 100.0,
+        "total_functions": 2,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "144",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_800D93D4",
           "size": "48",
           "metadata": {},
-          "address": "96"
+          "address": "0"
         },
         {
           "name": "sub_800D9404",
           "size": "96",
           "metadata": {},
-          "address": "144"
+          "address": "48"
         }
       ],
       "metadata": {

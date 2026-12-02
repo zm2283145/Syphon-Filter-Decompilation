@@ -112,3 +112,32 @@ def test_linear3_contract_does_not_select_the_production_backend(bridge_case):
     source = run(linear3_contract=True)
     assert 'sf_EGSMathINT_SolveLinear3VectorEquationForParameters' in source
     assert all(name not in source for name in LINEAR3_DEPENDENCIES)
+
+
+VALUE_ROOT_DEPENDENCIES = ('sf_math_square_root12_provider', 'sf_math_square_root0_provider')
+
+
+@pytest.mark.parametrize('missing', VALUE_ROOT_DEPENDENCIES)
+def test_value_roots_require_existing_production_boundaries(bridge_case, missing):
+    root, _, run = bridge_case
+    (root/'config/recovered_functions.json').write_text(json.dumps(
+        dict(functions=[dict(name='EGSMathFIX_ValueSquareRoot'),
+                        dict(name='EGSMathINT_ValueSquareRoot')])))
+    names = ('sf_EGSMathFIX_ValueSquareRoot', 'sf_EGSMathINT_ValueSquareRoot',
+             *VALUE_ROOT_DEPENDENCIES)
+    (root/'src/xport/math.c').write_text('\n'.join(
+        'int '+name+'(void){return 1;}' for name in names if name != missing))
+    with pytest.raises(ValueError, match='Missing verified implementations'):
+        run()
+
+
+def test_value_root_contract_excludes_production_boundaries(bridge_case):
+    root, _, run = bridge_case
+    (root/'config/recovered_functions.json').write_text(json.dumps(
+        dict(functions=[dict(name='EGSMathFIX_ValueSquareRoot'),
+                        dict(name='EGSMathINT_ValueSquareRoot')])))
+    (root/'src/xport/math.c').write_text(
+        'int sf_EGSMathFIX_ValueSquareRoot(void){return 1;}\n'
+        'int sf_EGSMathINT_ValueSquareRoot(void){return 1;}\n')
+    selected = run(value_root_contract=True)
+    assert all(name not in selected for name in VALUE_ROOT_DEPENDENCIES)

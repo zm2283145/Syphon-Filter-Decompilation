@@ -670,6 +670,24 @@ case 0x800DA5C0u:
         if(result)*result=value;
         return 1;
     }
+case 0x800D9374u:
+    {
+        uint32 input,output,value;
+        if(argc<2u || args==NULL)return -2;
+        input=args[0];output=args[1];
+        value=sf_EGSMathFIX_ValueSquareRoot(input,output);
+        if(result)*result=value;
+        return 1;
+    }
+case 0x800D93A4u:
+    {
+        uint32 input,output,value;
+        if(argc<2u || args==NULL)return -2;
+        input=args[0];output=args[1];
+        value=sf_EGSMathINT_ValueSquareRoot(input,output);
+        if(result)*result=value;
+        return 1;
+    }
 case 0x800DB3C4u:
     {
         uint32 input,forwarded_word,value;

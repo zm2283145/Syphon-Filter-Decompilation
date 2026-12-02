@@ -2788,3 +2788,71 @@ All eight fresh cache-disabled rebuilds subsequently pass in832.30s at the
 same immutable digest. Publication stages only54 owned source, test,
 documentation and progress-metadata paths, with1498 exact rows, all1490 prior
 rows preserved and every inventory/historical source-migration record intact.
+
+## Executable-led square-root callers, round 52
+
+`EGSMathFIX_ValueSquareRoot` at US800D9374/prototype800D2E8C and
+`EGSMathINT_ValueSquareRoot` at US800D93A4/prototype800D2EBC are two complete48B
+callers. Each forwards full A0 to its provider, stores the full returned word
+at unchanged A1 after the call, and returns explicit0. The authored port views
+require only a4B output; original types, units, capacity and formal ABI remain
+unknown. This is caller reconstruction, not proof of either SDK algorithm.
+
+Before C selection, both3798-entry MAP orders,194 old C outcomes, the current
+matching set and later pending/held ranges were checked. The generic48B wrapper
+has four candidates per input and is not identity evidence. A complete named
+five-wrapper240B context uniquely grounds these two roots, with only five
+genuine JAL target fields varying. Independently unique SDK160/144B contexts
+ground the provider entries; only their genuine LH low field varies against a
+fixed LUI plus dynamic index. Neighbors, table data and SDK bodies add no C
+credit. All unknown and actual-US numeric observations remain checked; twelve
+conservative PAL collisions were resolved only by authenticated executable,
+GP and complete native-context namespaces.
+
+The first proper ordinary CDK native/guest links match both distinct originals
+for both roots: eight whole48B links, each12/12 words. An earlier Windows
+frontend refusal happened before compiler invocation; the identical first C,
+headers and flags were then used on Linux, without variants or forcing.
+Tracked production kernels also match all eight links after guest stores were
+routed through the existing width4 bus boundary on hosts; PS1 still emits the
+direct SW. Raw RAM0 is not silently treated as an invalid pointer. The matching
+host fixture maps raw RAM to its canonical mirror and preserves high native
+pointer tokens.
+
+The existing `sf_SquareRoot12` and `sf_SquareRoot0` production boundaries and
+their retained SDK bodies remain unchanged and unverified. Normal host
+numerical/model/behavior selections are unchanged. A separately armed,
+caller-only contract fixture replaces only the two dependency adapters and
+aborts if unarmed; its cases do not certify a numerical backend. The focused
+caller, dependency-ownership and inventory/census checks pass92/no skips on
+each host. The5,376 new direct original-caller/C comparisons are counted once
+across hosts, bringing the cumulative scoped total to2,770,986. The3,072
+pre-C original-only model cases and dispatcher checks are separate.
+
+The old unknown96B inventory parent is split losslessly into48/48, with no
+remainder or neighbor credit. Every other inventory row, bespoke evidence,
+historical alias footer and source-migration record is preserved; two unrelated
+generator changes were rejected. US coverage becomes218/21,060B (2.1585% of
+975,656B), with1,979 provisional spans and1,761 unmatched. These are newly
+authored owners, not retained-source or original-TU discoveries: retained reuse
+remains59/3,572B and the source backlog1,270. All six regional configurations,
+inventories and historical evidence remain unchanged; their1,066 targets add
+no new verification bytes in this round.
+
+The all-eight actual reports pass in902.94s at immutable source digest
+`b9cc564c69ecb508c8c373b7d0813aebdb9b0e664aeffa043ca3018b08a53000`.
+The actual US report has317 build groups, not an original source-file count.
+Final focused policies pass253/no skips on Linux114.81s and251 on
+Windows25.66s, with only the two existing symlink-privilege exclusions;
+both filesystem checks execute on Linux. An earlier policy invocation against
+the stale216/1,978-span report correctly rejected its mismatch with the new
+218/1,979-span scope. The unchanged source and tests pass after report
+regeneration; the initial rejection logs are retained privately.
+
+All eight fresh cache-disabled rebuilds pass in774.56s at that same digest.
+Every1,502 current row is exact and all1,498 previous rows are unchanged.
+The source-only publication contains42 owned source, test, documentation and
+progress-metadata paths; no game inputs, generated binaries, pending private
+C, narrow-data tooling proposal or regional-storage changes are included.
+All six regional report JSONs are byte-identical to the prior publication;
+only their build/provenance source fingerprints are regenerated.

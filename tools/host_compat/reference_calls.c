@@ -18,7 +18,8 @@ uint32 sf_character_event_read(uint32 address, uint32 width)
 void sf_character_event_write(uint32 address, uint32 value, uint32 width)
 {
     uint32 index;
-    uint8 *bytes = SF_DRAFT_PTR(uint8, address);
+    uint32 target = address < 0x200000u ? address | 0x80000000u : address;
+    uint8 *bytes = SF_DRAFT_PTR(uint8, target);
     if (width != 1u && width != 2u && width != 4u)
         abort();
     for (index = 0u; index < width; ++index)

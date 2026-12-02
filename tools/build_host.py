@@ -22,7 +22,7 @@ def write_generated(path, text):
 
 
 def selected_bridge_source(out, stubbed=(), real_root0=False, root0_gte_contract=False,
-                           prototype=False, linear3_contract=False):
+                           prototype=False, linear3_contract=False, value_root_contract=False):
     """Select exact guest bodies and explicit host-only numeric candidates.
 
     Host-only candidates override only their named legacy implementations.
@@ -79,6 +79,8 @@ def selected_bridge_source(out, stubbed=(), real_root0=False, root0_gte_contract
         # Existing production backend and its local helpers, not exact solver C.
         requested.update({'sf_math_linear3_provider', 'sub_800DA628',
                           'sf_da628_magnitude', 'sf_da628_maximum', 'sf_da628_shift'})
+    if {'sf_EGSMathFIX_ValueSquareRoot', 'sf_EGSMathINT_ValueSquareRoot'} & requested and not value_root_contract:
+        requested.update({'sf_math_square_root12_provider', 'sf_math_square_root0_provider'})
     selected = {}
     paths = sorted((ROOT / 'src/xport').rglob('*.c')) + sorted(set(overrides.values()))
     for path in paths:
@@ -110,7 +112,8 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
           stub_axes_rotation=False, stub_stream_remove=False,
           stub_frame_positions=False, stub_texture_hog=False,
           stub_get_matrix=False, sdk_math_contract=False, get_matrix_contract=False,
-          hog_open_contract=False, hog_open_real_size=False, linear3_contract=False):
+          hog_open_contract=False, hog_open_real_size=False, linear3_contract=False,
+          value_root_contract=False):
     """Default uses real recovered callees; optional DLL isolates caller contracts.
 
     Optional variants remove explicitly selected native/guest definitions so
@@ -129,6 +132,8 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
     normal profiles retain the independent arbitrary-output caller contract.
     linear3_contract replaces only the new transpose caller's provider boundary;
     normal profiles retain the unchanged nonmatching production US solver.
+    value_root_contract replaces only the two value-wrapper SDK boundaries;
+    normal profiles keep the existing production adapters and host SDK selections.
     real_root0 opts into the separate nonmatching numerical candidate and its
     armed test boundary; root0_gte_contract selects its observed port-API variant.
     stub_axes_rotation isolates axis getters from the real matrix caller.
@@ -182,6 +187,7 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
     if numeric_contract:
         stubbed |= {'EGSMathFIXMul', 'SquareRoot12'}
     variant = '_'.join(part for part in [
+        'value_root_contract' if value_root_contract else '',
         'linear3_contract' if linear3_contract else '',
         'hog_open_real_size' if hog_open_real_size else 'hog_open_contract' if hog_open_contract else '',
         matrix_profile['suffix'],
@@ -209,7 +215,8 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
     out = ROOT / 'local/build' / variant
     out.mkdir(parents=True, exist_ok=True)
     bridge = selected_bridge_source(out, stubbed, real_root0, root0_gte_contract,
-                                    prototype=prototype, linear3_contract=linear3_contract)
+                                    prototype=prototype, linear3_contract=linear3_contract,
+                                    value_root_contract=value_root_contract)
     sources, removed = [], []
     for path in sorted((ROOT / 'src/recovered').glob('*.c')):
         text = path.read_text()
@@ -235,6 +242,8 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
     sources.append('tools/host_compat/reference_calls.c')
     if linear3_contract:
         sources.append('tools/host_compat/math_linear3_contract.c')
+    if value_root_contract:
+        sources.append('tools/host_compat/math_square_root_contract.c')
     sources.append('tools/host_compat/collision_box_calls.c')
     sources.append('tools/host_compat/particle_state.c')
     sources.append('tools/host_compat/npc_pointer.c')
