@@ -1,6 +1,6 @@
 {
   "version": "SCES_019.14_MAIN",
-  "source_digest": "cffbd5f99f7cdc43c5e16ffdd5754db578b48338b2032c5b83ce62558f130946",
+  "source_digest": "6537a98a6e63f3f57040968f3ac3a12ee091bc9d8b7b3add4afd55ebc38b7144",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -2382,6 +2382,66 @@
       "target_size": 144,
       "compiled_size": 144,
       "compiled_sha256": "377f75c22124f2dbb02f2b6fc0beb0850ec37750e4ffed7716b6035a1f77c918",
+      "exact": true
+    },
+    {
+      "name": "EGSMathFIX_ValueSquareRoot",
+      "source_path": "src/recovered/math_square_root.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800d9f8c",
+      "target_size": 48,
+      "compiled_size": 48,
+      "compiled_sha256": "d95ac326c3c45e258328ecc4e304bf7a3285a85aec8852082ab8e6fea19022c9",
+      "exact": true
+    },
+    {
+      "name": "EGSMathINT_ValueSquareRoot",
+      "source_path": "src/recovered/math_square_root.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800d9fbc",
+      "target_size": 48,
+      "compiled_size": 48,
+      "compiled_sha256": "603801ef54bf3d1b448c6d762f4c7e9d35593c3991af7e9cc9e4b12bae101814",
+      "exact": true
+    },
+    {
+      "name": "EGSMath_ValueArctan",
+      "source_path": "src/recovered/math_trig.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800d9fec",
+      "target_size": 48,
+      "compiled_size": 48,
+      "compiled_sha256": "56baa6ef6dbe7e279e07f975b2b271e155513da86b4d4ff8d36fa4abc480a46e",
+      "exact": true
+    },
+    {
+      "name": "EGSMath_ValueSin",
+      "source_path": "src/recovered/math_trig.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800da01c",
+      "target_size": 48,
+      "compiled_size": 48,
+      "compiled_sha256": "2bf5e51f9ec85af7c270f9326170f6d5c3a38b52307caa0aabb96a350fba421e",
+      "exact": true
+    },
+    {
+      "name": "EGSMath_ValueCos",
+      "source_path": "src/recovered/math_trig.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800da04c",
+      "target_size": 48,
+      "compiled_size": 48,
+      "compiled_sha256": "19bd0b1cb6c1a550975700d55231a038cbd4c57a20bd4f1da526f3a0d352007d",
       "exact": true
     }
   ]

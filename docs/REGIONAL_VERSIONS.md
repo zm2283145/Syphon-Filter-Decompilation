@@ -49,6 +49,19 @@ the next pinned published commit and affected-routine list. Source-only regional
 changes go back to that owner for one combined report freeze and publication;
 locally verified work is not reported as published before remote integration.
 
+The math-value follow-up consumes published US commit
+`4ed52200a344881e39772884cdb5360f4530dec7` and only its five48B FIX/INT
+square-root and arctangent/sine/cosine callers. Six independently unique240B
+families, genuine provider transfers, indexed signed-LH references and30
+complete ordinary-CDK C comparisons precede the combined reporting gate.
+Four genuinely missing starts are added per inventory without modifying any
+old record or denominator. The30 counterparts add1,440 regional verification
+bytes and zero unique reconstructed C; provider bodies and original numeric
+algorithms remain unverified. The15,360 original/effect-model cases are not
+direct host-C evidence. Full new proof is inline in
+`config/regional_math_value_followup.json`, within the unchanged1MiB per-file
+cap; the historical ledger and unrelated pending/held work remain untouched.
+
 The incremental registration review consumes US commit`38635ff` and its204
 certified routines. It adds one12B infrared-model setter per distinct region
 using an independently unique complete260B RegModel/RegSniffer/AnimateHMD

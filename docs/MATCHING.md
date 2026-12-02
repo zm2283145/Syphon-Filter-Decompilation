@@ -3013,3 +3013,46 @@ focused cases pass on each host. All8 original-input reports and all8 fresh
 cache-disabled PS1 verifications pass; all1,508 previous exact version rows are
 unchanged, with1,516 current exact version rows. Original game inputs and
 generated binaries remain excluded from Git.
+
+## Regional follow-up: five published math value callers
+
+The regional consumer uses published US commit
+`4ed52200a344881e39772884cdb5360f4530dec7`, not new regional discovery.
+`EGSMathFIX_ValueSquareRoot`, `EGSMathINT_ValueSquareRoot`,
+`EGSMath_ValueArctan`, `EGSMath_ValueSin` and `EGSMath_ValueCos` each have
+complete48B ordinary-CDK counterparts in Japan and all five supplied PAL builds.
+The shared source remains `src/recovered/math_square_root.c` and
+`src/recovered/math_trig.c`; no shared C, header, US binding or production
+boundary changes are needed.
+
+Each independently unique240B family contains five genuine JALs at offsets
+12/60/108/156/204. Those are the only varying instruction fields. Four missing
+real function starts are added per regional inventory; the previous first FIX
+and following tangent records, headers, evidence and denominators are retained.
+Removing only the five new function rows, five reference aliases and four new
+starts restores every previous configuration/inventory object exactly.
+No anonymous following-function boundary or shortened original routine is
+invented.
+
+Complete160/144/384/60/160B SDK reference contexts and the148B shared sine
+context corroborate the bindings, including genuine transfers and individually
+decoded indexed signed-LH addresses. They receive no provider C, numeric
+algorithm, ABI, table-payload, type or allocation credit. The15,360 fresh
+original/ordered-effect-model cases are not additional direct host-C comparisons.
+The complete first-C proof is inline in
+`config/regional_math_value_followup.json`; the entire1,041,652B historical
+ledger remains byte-identical. Other pending/held work is not promoted.
+
+Thirty complete first-CDK functions were independently re-extracted from the
+consumer's existing ELFs, then all eight genuine original-input reports were
+rebuilt with zero cached functions at source digest
+`6537a98a6e63f3f57040968f3ac3a12ee091bc9d8b7b3add4afd55ebc38b7144`.
+Every1,548 previous core build-ledger row is retained exactly; there are now
+1,578 core rows. Japan becomes189/18,292B; PAL-E/I/S187/18,200B;
+PAL-F/G188/18,220B. These1,440 regional verification bytes add **zero unique C**.
+US remains226/21,732B, MOVIE remains5/84B per supplied US version and overlay
+Data remains unmatched. All eight fresh ROM-free builds also pass with zero
+cached functions and unchanged genuine reports. The147 math contract cases
+and166 metadata/report/inventory/naming/ownership cases pass on both Windows
+and Linux, with no skips. Source-only staging and independently confirmed
+remote publication remain separate gates.
