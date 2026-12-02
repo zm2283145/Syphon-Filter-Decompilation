@@ -124,7 +124,11 @@ def function_spans(config, root=None):
 
 
 def linker_script(config, address):
-    """Bind named original callees without replacing code with assembly/data."""
+    """Bind named originals without replacing code with assembly/data.
+
+    Optional global access_width declares a reviewed data access, not a C type.
+    Unspecified globals retain the existing word-alignment requirement.
+    """
     bindings = {}
     start, end = int(config['text_start'], 16), int(config['text_end_exclusive'], 16)
     for fn in config['functions'] + config.get('external_functions', []):
@@ -141,7 +145,11 @@ def linker_script(config, address):
         name, target, size = symbol['name'], int(symbol['address'], 16), symbol['size']
         if not re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]*', name) or name == '_gp' or name in bindings:
             raise ValueError('Conflicting or invalid original global binding')
-        if target % 4 or size <= 0 or not 0x80000000 <= target < target + size <= 0x80200000:
+        width = symbol.get('access_width', 4)
+        if ('access_width' in symbol
+                and (type(width) is not int or width not in {1, 2, 4} or size < width)):
+            raise ValueError('Invalid original global access width')
+        if target % width or size <= 0 or not 0x80000000 <= target < target + size <= 0x80200000:
             raise ValueError('Original global binding lies outside PS1 RAM')
         bindings[name] = target
         assignments += f'\nPROVIDE({name} = 0x{target:08X});'

@@ -71,6 +71,106 @@ def test_global_bindings_cannot_replace_functions_or_leave_ps1_ram():
         linker_script(config, 0x80010100)
 
 
+def test_explicit_narrow_global_views_remain_separate_and_do_not_mutate_config():
+    config = dict(text_start='0x80010000', text_end_exclusive='0x80020000',
+                  functions=[dict(name='Caller', address='0x80010100')],
+                  global_symbols=[
+                      dict(name='gHalf', address='0x80100036', size=2, access_width=2),
+                      dict(name='gByte', address='0x80100035', size=1, access_width=1)])
+    before = json.dumps(config, sort_keys=True)
+    script = linker_script(config, 0x80010100)
+    assert 'PROVIDE(gByte = 0x80100035)' in script
+    assert 'PROVIDE(gHalf = 0x80100036)' in script
+    assert json.dumps(config, sort_keys=True) == before
+    config['global_symbols'][0].pop('access_width')
+    with pytest.raises(ValueError, match='outside PS1 RAM'):
+        linker_script(config, 0x80010100)
+
+
+def test_narrow_global_access_metadata_survives_explicit_prototype_remapping():
+    from probe_matching import prototype_bindings
+
+    config = dict(text_start='0x80010000', text_end_exclusive='0x80020000',
+                  functions=[dict(name='Caller', address='0x80010100',
+                                  prototype='0x80010120')],
+                  global_symbols=[dict(name='gHalf', address='0x80100036',
+                                       prototype='0x80101036', size=2, access_width=2)])
+    remapped, omitted = prototype_bindings(config, {})
+    assert omitted == []
+    assert 'PROVIDE(gHalf = 0x80101036)' in linker_script(remapped, 0x80010120)
+    assert config['global_symbols'][0]['address'] == '0x80100036'
+    config['global_symbols'][0]['prototype_view_size'] = 1
+    remapped, _ = prototype_bindings(config, {})
+    with pytest.raises(ValueError, match='Invalid original global access width'):
+        linker_script(remapped, 0x80010120)
+
+
+@pytest.mark.parametrize('width', [None, True, 2.0, '2', 0, 3, 8])
+def test_global_access_width_requires_an_explicit_supported_integer(width):
+    config = dict(text_start='0x80010000', text_end_exclusive='0x80020000',
+                  functions=[dict(name='Caller', address='0x80010100')],
+                  global_symbols=[dict(name='gView', address='0x80100034',
+                                       size=8, access_width=width)])
+    with pytest.raises(ValueError, match='Invalid original global access width'):
+        linker_script(config, 0x80010100)
+
+
+@pytest.mark.parametrize('address,size,width', [
+    ('0x80100035', 2, 2), ('0x80100036', 4, 4),
+    ('0x7FFFFFFF', 1, 1), ('0x80200000', 2, 2),
+    ('0x801FFFFE', 4, 2), ('0x80100034', 0, 1)])
+def test_narrow_global_views_still_require_access_alignment_and_ram_bounds(address, size, width):
+    config = dict(text_start='0x80010000', text_end_exclusive='0x80020000',
+                  functions=[dict(name='Caller', address='0x80010100')],
+                  global_symbols=[dict(name='gView', address=address,
+                                       size=size, access_width=width)])
+    with pytest.raises(ValueError):
+        linker_script(config, 0x80010100)
+    config['global_symbols'][0] = dict(
+        name='gEnd', address='0x801FFFFE', size=2, access_width=2)
+    assert 'PROVIDE(gEnd = 0x801FFFFE)' in linker_script(config, 0x80010100)
+    config['global_symbols'][0]['size'] = 1
+    with pytest.raises(ValueError, match='Invalid original global access width'):
+        linker_script(config, 0x80010100)
+
+
+@pytest.mark.parametrize('name', ['_gp', 'Caller', 'Dependency', 'invalid-name'])
+def test_narrow_global_views_preserve_reserved_names_and_binding_conflicts(name):
+    config = dict(text_start='0x80010000', text_end_exclusive='0x80020000',
+                  functions=[dict(name='Caller', address='0x80010100')],
+                  external_functions=[dict(name='Dependency', address='0x80010200')],
+                  global_symbols=[dict(name=name, address='0x80100036',
+                                       size=2, access_width=2)])
+    with pytest.raises(ValueError, match='Conflicting or invalid original global binding'):
+        linker_script(config, 0x80010100)
+    config['global_symbols'] = [
+        dict(name='gHalf', address='0x80100036', size=2, access_width=2),
+        dict(name='gHalf', address='0x80100038', size=2, access_width=2)]
+    with pytest.raises(ValueError, match='Conflicting or invalid original global binding'):
+        linker_script(config, 0x80010100)
+
+
+@pytest.mark.parametrize('area', ['function', 'dependency', 'gp', 'rodata'])
+def test_narrow_data_metadata_does_not_relax_other_binding_alignment(area):
+    config = dict(text_start='0x80010000', text_end_exclusive='0x80020000',
+                  functions=[dict(name='Caller', address='0x80010100')],
+                  external_functions=[dict(name='Dependency', address='0x80010200')],
+                  global_pointer='0x80100000',
+                  global_symbols=[dict(name='gHalf', address='0x80100036',
+                                       size=2, access_width=2)])
+    if area == 'function':
+        config['functions'][0]['address'] = '0x80010102'
+    elif area == 'dependency':
+        config['external_functions'][0]['address'] = '0x80010202'
+    elif area == 'gp':
+        config['global_pointer'] = '0x80100002'
+    else:
+        config['functions'][0]['rodata'] = dict(
+            address='0x80008002', size=4, target_sha256='a' * 64)
+    with pytest.raises(ValueError):
+        linker_script(config, 0x80010100)
+
+
 def test_absolute_function_symbol_cannot_be_treated_as_rebuilt_code(tmp_path):
     import struct
     path = tmp_path / 'absolute.elf'

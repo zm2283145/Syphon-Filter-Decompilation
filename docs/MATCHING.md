@@ -2856,3 +2856,43 @@ progress-metadata paths; no game inputs, generated binaries, pending private
 C, narrow-data tooling proposal or regional-storage changes are included.
 All six regional report JSONs are byte-identical to the prior publication;
 only their build/provenance source fingerprints are regenerated.
+
+## Explicit narrow original-data bindings
+
+`global_symbols` entries may declare `access_width` as the JSON integer1,2 or4.
+This is a reviewed data-access width, not an inferred original C type or a
+directive to change compiler output. The address must have that natural
+alignment, and its existing bounded `size` view must cover at least the access.
+For example, an independently qualified two-byte view at an address ending
+in`...36` can declare `access_width: 2`; declaring4 still rejects that address.
+
+Omitting the field preserves the existing word-alignment requirement, even
+when `size` is1 or2. View size alone does not identify an access width.
+Unsupported/non-integer widths, insufficient views, invalid RAM extents,
+reserved or conflicting names still reject. Code/dependency, GP and read-only
+data alignment remain separately enforced. Prototype remapping preserves the
+explicit declaration; an incompatible smaller prototype view rejects rather
+than inferring a narrower access.
+
+This tooling change does not introduce data allocations, merge separate
+globals, relax GP-range checks, certify callback contracts or reopen stopped
+C targets. All eight existing configurations,1,502 matching rows and539
+global bindings retain byte-identical linker outputs. New actual game data
+bindings still require independent native qualification and exact whole-C
+link/report verification; no new routine or byte credit follows from accepting
+an address.
+
+The tooling-only source freezes at
+`5e7ce290d05f955172ad1dd44a296cdd10de92fdd1988c4fa9a7e4815d9489aa`.
+All eight actual report/provenance rebuilds pass in883.66s. The focused linker,
+probe and source-safety regressions pass90/no skips on Linux and89 on Windows,
+with the existing symlink-privilege exclusion. Final policies pass276/no skips
+on Linux99.76s and274 on Windows16.98s with the two existing filesystem
+exclusions. No game C, headers, configuration bindings, inventories, historical
+evidence or matching counts are changed.
+
+All eight fresh cache-disabled verifications also pass in 711.62s at the same
+source digest. The measured source-only delta is 19 paths: the linker tool,
+focused tests, this documentation and 16 build/provenance fingerprints. All
+eight report JSONs and all 1,502 prior function rows remain byte-identical;
+US coverage stays at 218 routines / 21,060 bytes, with zero new C credit.
