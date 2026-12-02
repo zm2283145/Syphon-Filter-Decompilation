@@ -118,6 +118,34 @@ identity alias and prior proofs remain unchanged historical snapshots; the
 new subset review is not a full212-routine census. The two newer US20/48B SDK
 wrappers remain outside this regional review.
 
+The following bounded review uses published US commit `396f375` and only the
+existing `EGSDeviceGraphicsGetDrawingEnvironment`20B and `EGSDeviceCdInit`48B
+wrappers. All seven actual inputs, core fingerprints and real startup GP
+values precede independent complete-entry/pair/boundary identity checks.
+The SDK label's minimum8B role is corroborated by the complete mapped128B
+owner context, including two individually decoded indexed signed-LH table
+addresses; genuine mapped CdInit336B/CdControl316B contexts are reference-only.
+There is no new SDK data read/type/allocation declaration or callee C credit.
+Six thousand one hundred forty-four regional original/ordered-effect cases
+cover mandatory output aliases and ordered SDK requests with arbitrary
+dependency returns and mutations. These are models, not extra direct host-C
+comparisons, and rerunning them does not multiply their count.
+
+Each inventory adds only the actual drawing-wrapper start and an explicitly
+unidentified post-CD boundary. The latter is not a proven following function.
+Every old record and all1,048 old configured spans stay unchanged; the former
+80B CD interval becomes the closed48B wrapper plus32B unmatched code.
+Main's twelve fresh ordinary-profile whole-C links independently match before
+integration; the final frozen all-version reports remain the matching authority.
+The new12 regional targets add408 verification bytes and zero unique C:
+JP178/17,500B, E/I/S176/17,408B and F/G177/17,428B. US totals and code-byte
+denominators remain unchanged. The original zero-credit blocked receipts,
+their old source digest and proposal fields remain historical snapshots;
+the separate nested main-integrator verification records the current review.
+Pruning exactly the twelve added receipts and their one subset review restores
+the entire previous decoded evidence ledger. Nothing replaces or splits its
+complete inline proofs, root census/pin, alias or earlier reviews.
+
 The overlay file inventory is in `config/regional_overlay_inventory.json`.
 All 18 overlays are identical across the three supplied US input sets. Japan
 and every PAL release differ from US in all 18 overlay files; each Japanese/PAL

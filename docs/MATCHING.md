@@ -2526,3 +2526,85 @@ both US reports have311 groups/214 matches/1,977 provisional spans and the
 six regional report payloads remain byte-identical. Regional inline evidence
 remains776,632B with every historical decoded object untouched. Source-only
 staging and actual remote publication are separate final gates.
+
+### Round49: regional SDK-wrapper boundaries and exact counterparts
+
+This bounded review consumes published US commit`396f375` and only its
+already-certified `EGSDeviceGraphicsGetDrawingEnvironment`20B and
+`EGSDeviceCdInit`48B wrappers. The authored native source and header remain
+byte-identical. No compiler/profile/flags/layout, matcher, source schema or
+per-file cap changes, source variants, other-game address/ABI transplants or
+new candidate census are involved.
+
+Main independently authenticates all seven complete actual inputs, scoped
+cores and real startup GP values. Complete20/48B entries, their68B pair and
+the108B boundary context are independently unique in every region. The SDK
+label's mapped128B owner context is independently qualified, including two
+individually decoded indexed signed-LH operands at40/52, index scale2 and
+table-base distance156. SH offsets6/4/0/2 establish a minimum8B view, not a
+recovered complete SDK type, allocation, initial contents or physical source
+path. That mapped context contains closed120B code plus8B zero alignment;
+neither gets C credit. Genuine mapped CdInit336B/CdControl316B contexts are
+reference-only, not assertions about their complete logical function extents.
+
+Drawing writes the observed SDK address word to its mandatory output and
+returns0, without reading SDK data. CD calls genuine CdInit and then the
+nonfatal control entry with raw words14/128/0, ignores both returns including
+failures, and returns0. No formal SDK pointer/parameter ABI or runtime success
+is inferred. Main reexecutes6,144 original/ordered-effect-model cases,512
+per complete entry, checking output aliases, low/high arenas, arbitrary
+dependency returns/mutations, event order and complete heap/global/stack and
+GP/SP/preserved-register effects. These are not new direct host-C comparisons;
+worker/main/host reruns are counted once. Existing US/prototype
+native/guest/dispatcher wrapper regressions pass20 checks on each host,
+without skips, but are already counted historical comparisons.
+
+The original private C proofs correctly failed the unchanged inventory guard:
+drawing's actual start was absent and CD had an80B provisional span. Each
+regional inventory now inserts exactly two ordinary existing-pattern records:
+the drawing start as a shared-C candidate requiring an independent compiled
+fingerprint, and CD's closed END as explicitly unidentified code. CD48B is
+followed by32B unmatched code, not a newly named or C-matched function.
+Every old inventory record/header and all1,048 old configured spans remain
+identical, with no byte loss or code-denominator change. Provisional spans
+increase by two per region; this is not a final game-function census.
+
+Main's twelve first ordinary whole-C links all match without cache hits at
+the preflight source digest
+`012311e19cc2f8ce31d9207efeffbdb17211280f50a61b5bc5abebf7957e9bc8`
+in89.22s; each private/proposed-full linker is identical. The original twelve
+zero-credit/blocked receipts and their67eb source/probe scope remain verbatim
+historical snapshots, including the original proposed-review fields.
+The separate nested main-integrator verification contains main's new complete
+C ledgers and independent reference/effect disposition. It does not claim
+that old proof bytes were compiled at a later digest. Pruning precisely these
+twelve added receipts and their one new review restores the entire previous
+decoded ledger, including historical209 aggregates/root pin, alias, exclusions
+and R47 tangent evidence. The canonical complete inline ledger is979,813B,
+leaving68,763B under the unchanged1MiB cap; no evidence is dropped, externalized
+or compressed into opaque data.
+
+Configured regional targets become1,060: JP178/17,500B,
+E/I/S176/17,408B and F/G177/17,428B. The408 regional verification bytes add
+**zero unique reconstructed C**. US214/20,852B, retained59/3,572B,
+backlog1,271 and cumulative2,755,722 direct original-C comparisons are unchanged.
+SDK data, mapped dependencies/owner, alignment and following code receive no
+extra C credit; every unrelated private/nonmatch/pre-C/absent-identity hold
+remains stopped.
+
+All eight executable-backed reports, fresh cache-disabled verification,
+final metadata/source-only gates and normal remote publication remain required
+at a new immutable source digest after integration.
+
+Final combined gates pass at immutable source digest
+`a9f8c5590bb637dafa99e52df07f3e3915dbe2d463983bc61600b422ad461b30`:
+all eight actual reports663.33s and all eight cache-disabled verifications673.20s.
+Final policy passes244 Linux checks without skips100.82s; Windows passes242
+with only the same two filesystem-symlink privilege limitations24.29s, both
+executed on Linux. All1,488 version-specific build rows are exact and all1,476
+old rows are identical; both US report payloads stay byte-identical.
+JP reports266 build groups/1,765 provisional spans; all PAL reports264 groups,
+with1,767 spans in E/I/S and1,764 in F/G. US remains311 groups/1,977 spans.
+These are provisional spans and build groups, not original file/function counts.
+The complete inline ledger remains979,813B with all historical objects intact.
+Source-only staging and normal remote publication are separate final gates.

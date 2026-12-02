@@ -3205,6 +3205,36 @@
         "review_evidence": "config/regional_shared_source.json",
         "status": "Source bindings independently reviewed; exact credit requires final per-version build/report."
       }
+    },
+    {
+      "name": "EGSDeviceGraphicsGetDrawingEnvironment",
+      "size": 20,
+      "compiler": "gcc-2.7.2-cdk",
+      "address": "0x800d9658",
+      "target_sha256": "19cf2e757479cce34e476e40f252d11072efcfbdb979fb5e77473e0937262a09",
+      "regional_reuse": {
+        "source_address": "0x800d8b38",
+        "source_target_sha256": "643e0a3fadd9d593916226436a4f90901f0de44cb928b51e03f07c617b3456db",
+        "published_us_commit": "5ec864baf17e62305498964973bee7b98a441ed2",
+        "selection": "independent_unique_whole_entry_and68B_pair_with128B_SDK_owner_and336_316B_real_dependencies",
+        "review_evidence": "config/regional_shared_source.json",
+        "status": "private boundary integration proposal; independent exact C proof required in final version ledger"
+      }
+    },
+    {
+      "name": "EGSDeviceCdInit",
+      "size": 48,
+      "compiler": "gcc-2.7.2-cdk",
+      "address": "0x800d966c",
+      "target_sha256": "42268de6f9a2818b4d12a500e9a4dcb9e36302def1a040b12f9d6d7b6f143afb",
+      "regional_reuse": {
+        "source_address": "0x800d8b4c",
+        "source_target_sha256": "9f354d55032e1a9ba3db294c5b5310fdaa854714c84df24a1507aedd27551a5f",
+        "published_us_commit": "5ec864baf17e62305498964973bee7b98a441ed2",
+        "selection": "independent_unique_whole_entry_and68B_pair_with128B_SDK_owner_and336_316B_real_dependencies",
+        "review_evidence": "config/regional_shared_source.json",
+        "status": "private boundary integration proposal; independent exact C proof required in final version ledger"
+      }
     }
   ],
   "external_functions": [
@@ -4449,6 +4479,24 @@
       "source_address": "0x800c6d90",
       "mapped_identity_context_size": 184,
       "mapped_identity_context_sha256": "ed3183e8647c39cf1e52ef1cc34ab53c27020015f5481d2e10a6523e6377efb4"
+    },
+    {
+      "name": "CdInit",
+      "address": "0x800edf84",
+      "published_us_commit": "5ec864baf17e62305498964973bee7b98a441ed2",
+      "source_address": "0x800ed2b4",
+      "mapped_identity_context_size": 336,
+      "mapped_identity_context_sha256": "ca2955f944457a81e8f62c7d36e152cd68d03ba72018c8217bdb113afaf30a44",
+      "identity_evidence": "Independently decoded genuine JAL in complete48B wrapper, unique complete68B wrapper pair and independently unique complete mapped SDK context pinned in this version's original private wrapper receipts. Reference-only context, not logical function extent, SDK algorithms/C or new original formal ABI."
+    },
+    {
+      "name": "sf_CdControl",
+      "address": "0x800ee290",
+      "published_us_commit": "5ec864baf17e62305498964973bee7b98a441ed2",
+      "source_address": "0x800ed5c0",
+      "mapped_identity_context_size": 316,
+      "mapped_identity_context_sha256": "cd61363662a565874a9ec2e2db8dbf77460857e64b19d8d9c55a022d8ca81e94",
+      "identity_evidence": "Independently decoded genuine JAL in complete48B wrapper, unique complete68B wrapper pair and independently unique complete mapped SDK context pinned in this version's original private wrapper receipts. Reference-only context, not logical function extent, SDK algorithms/C or new original formal ABI."
     }
   ],
   "global_pointer": "0x80116944",
@@ -6063,6 +6111,12 @@
       "address": "0x80117034",
       "size": 4,
       "identity_evidence": "Independently decoded absolute head address in both complete regional controls, unique168B pair, complete232B caller and genuine ListAdd/Remove targets. US-certified name transferred by counterpart identity; minimum4B ordinary-RAM head view only, no regional MAP, original complete declaration/allocation/capacity or source placement claim."
+    },
+    {
+      "name": "GsDRAWENV",
+      "address": "0x8012fd00",
+      "size": 8,
+      "identity_evidence": "Independently decoded address materialized by whole20B wrapper, unique complete68B wrapper pair and independently unique complete128B SDK owner whose four SH stores at6/4/0/2 establish minimum8B ordinary-RAM view. US-certified name transferred by full contextual identity; no original complete declaration/type/allocation/capacity, contents or runtime immutability."
     }
   ],
   "reuse_baseline": {

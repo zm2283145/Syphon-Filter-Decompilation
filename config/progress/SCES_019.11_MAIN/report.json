@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 1.7797827,
+    "fuzzy_match_percent": 1.7867541,
     "total_code": "975400",
-    "matched_code": "17360",
-    "matched_code_percent": 1.7797825,
+    "matched_code": "17428",
+    "matched_code_percent": 1.7867541,
     "matched_data_percent": 100.0,
-    "total_functions": 1762,
-    "matched_functions": 175,
-    "matched_functions_percent": 9.931896,
+    "total_functions": 1764,
+    "matched_functions": 177,
+    "matched_functions_percent": 10.034014,
     "complete_data_percent": 100.0,
-    "total_units": 261
+    "total_units": 264
   },
   "units": [
     {
@@ -12118,16 +12118,16 @@
     {
       "name": "core/__unrecovered_range_800D9040",
       "measures": {
-        "total_code": "1328",
+        "total_code": "520",
         "matched_data_percent": 100.0,
-        "total_functions": 5,
+        "total_functions": 2,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "1328",
+          "size": "520",
           "metadata": {}
         }
       ],
@@ -12140,27 +12140,122 @@
         },
         {
           "name": "sub_800D90E8",
-          "size": "372",
+          "size": "352",
           "metadata": {},
           "address": "168"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport"
+      }
+    },
+    {
+      "name": "core/EGSDeviceGraphicsGetDrawingEnvironment",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "20",
+        "matched_code": "20",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_800D925C",
-          "size": "80",
+          "name": ".text",
+          "size": "20",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSDeviceGraphicsGetDrawingEnvironment",
+          "size": "20",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "540"
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/device_sdk_wrappers.c"
+      }
+    },
+    {
+      "name": "core/EGSDeviceCdInit",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "48",
+        "matched_code": "48",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "48",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSDeviceCdInit",
+          "size": "48",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/device_sdk_wrappers.c"
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_800D928C",
+      "measures": {
+        "total_code": "740",
+        "matched_data_percent": 100.0,
+        "total_functions": 3,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "740",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "unidentified_code_800D928C",
+          "size": "32",
+          "metadata": {},
+          "address": "0"
         },
         {
           "name": "sub_800D92AC",
           "size": "320",
           "metadata": {},
-          "address": "620"
+          "address": "32"
         },
         {
           "name": "sub_800D93EC",
           "size": "388",
           "metadata": {},
-          "address": "940"
+          "address": "352"
         }
       ],
       "metadata": {

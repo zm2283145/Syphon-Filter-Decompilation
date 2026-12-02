@@ -1,6 +1,6 @@
 {
   "version": "SCES_019.10_MAIN",
-  "source_digest": "012311e19cc2f8ce31d9207efeffbdb17211280f50a61b5bc5abebf7957e9bc8",
+  "source_digest": "a9f8c5590bb637dafa99e52df07f3e3915dbe2d463983bc61600b422ad461b30",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -2286,6 +2286,30 @@
       "target_size": 100,
       "compiled_size": 100,
       "compiled_sha256": "a324872360aa02c6829f36314f5b19ef106d86a4f0191ba0f02ffa12f43f594d",
+      "exact": true
+    },
+    {
+      "name": "EGSDeviceGraphicsGetDrawingEnvironment",
+      "source_path": "src/recovered/device_sdk_wrappers.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800d9610",
+      "target_size": 20,
+      "compiled_size": 20,
+      "compiled_sha256": "646d53c40a9211eb3eca81cd45cb81fe4461f675993e11b8f965e89b9d0b8961",
+      "exact": true
+    },
+    {
+      "name": "EGSDeviceCdInit",
+      "source_path": "src/recovered/device_sdk_wrappers.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800d9624",
+      "target_size": 48,
+      "compiled_size": 48,
+      "compiled_sha256": "9da4494c108adf9f27b1f70a1563923648e5baf099a51c762c85d4623dc8df6d",
       "exact": true
     }
   ]
