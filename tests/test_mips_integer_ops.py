@@ -66,3 +66,14 @@ def test_sltu_consumes_preceding_loads_old_register(previous,loaded,expected):
     registers=[]
     actual,_=execute(program,0x80010000,[previous,1,0x10000000],bytearray(struct.pack('<I',loaded)),0x10000000,registers_out=registers)
     assert actual==expected and registers[4]==loaded
+
+
+@pytest.mark.parametrize('left,right,expected', [
+    (0,0,0), (0xffffffff,0,0xffffffff),
+    (0xaaaaaaaa,0x55555555,0xffffffff), (0xfffffffd,0xfffffffd,0),
+    (0xfffffffd,0xfffffffc,1), (0x80000000,0x7fffffff,0xffffffff),
+])
+def test_xor_full_register_words(left,right,expected):
+    program=code([(4<<21)|(5<<16)|(2<<11)|0x26,0x03e00008,0])
+    actual,_=execute(program,0x80010000,[left,right],bytearray(4),0x10000000)
+    assert actual==expected

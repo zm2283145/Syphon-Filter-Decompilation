@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_REV1_MAIN",
-  "source_digest": "a9f8c5590bb637dafa99e52df07f3e3915dbe2d463983bc61600b422ad461b30",
+  "source_digest": "e1c984797a5116b7355c418e02b7d4c298e53e59e8e8dd23e78131dffba9bba7",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -2812,6 +2812,18 @@
       "target_size": 32,
       "compiled_size": 32,
       "compiled_sha256": "6c6f3df797671c751e583c19a40d052e3171192487a370897ae28d10f82fec26",
+      "exact": true
+    },
+    {
+      "name": "SysSoundIsXAQueued",
+      "source_path": "src/recovered/sound_xa_queued.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x8006cb3c",
+      "target_size": 24,
+      "compiled_size": 24,
+      "compiled_sha256": "b46bbe3ff1653d7c2b5cdb0e57480a2317b798fcefcba8eb7aadb4b799a3dc36",
       "exact": true
     }
   ]

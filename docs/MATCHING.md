@@ -2608,3 +2608,77 @@ with1,767 spans in E/I/S and1,764 in F/G. US remains311 groups/1,977 spans.
 These are provisional spans and build groups, not original file/function counts.
 The complete inline ledger remains979,813B with all historical objects intact.
 Source-only staging and normal remote publication are separate final gates.
+
+### Round50: independently reconstructed fullword XA queue predicate
+
+`SysSoundIsXAQueued` is independently authored from the own named November
+prototype `0x8006AF10`/24 and supplied US counterpart `0x8006CB3C`/24.
+Both3798-entry MAP orders agree. The whole six-instruction entry is unique
+in all three supplied inputs; USv1.1 remains an identical-executable alias,
+not another unique reconstruction. A fixed prototype LUI high-half search
+initially found zero retail candidates and is not passing evidence. Decoding
+the genuine RAM LUI/LW constructor independently qualifies its8012-to8013
+high-half relocation, leaving all other words and comparison constants fixed.
+
+An unmodified88B neighborhood, consisting of the preceding64B tail and this
+complete24B predicate, is also independently unique. Its four genuine RAM
+LUI/low pairs and one genuine JAL are individually qualified. This does not
+claim that the structurally different playback parent is an equal complete
+188B function. The parent, JAL target, adjacent halfword stores and data
+remain reference-only with no additional C, original type or ABI credit.
+Detailed authored addresses/hashes/roles are in `reconstruction_batch50.json`;
+no original instruction payload is published.
+
+The function reads only the full aligned word at US`0x80128DAC` or prototype
+`0x8011EB30`, returning1 exactly for`0xFFFFFFFD` and otherwise0. It is not
+lowbyte truthiness, boolean storage or a reconstructed queue-state machine.
+The anonymous minimum4B scalar view and nullary uint32 port API recover no
+original global name/declaration/owner/allocation/initialization/units or formal
+ABI. All six instructions are reachable, ending at JR16 with the actual
+SLTIU1 return delay20; there are no alignment or borrowed tail bytes.
+
+The first ordinary private scalar C links exactly in both distinct originals.
+The first actual tracked native **and** guest bodies then independently match
+both originals: four complete24B links, default CDK, no extra assembler/compiler
+flags, variants, qualifiers, barriers, volatile, layout/ABI forcing, assembly,
+new types or matching guard/profile/schema changes. A contemporaneous SF3
+same-name24 notice arrived after own native discovery and private authorship;
+its public C/header body was not read or imported. This is neither retained
+source reuse nor SF3 C credit. Original source-file ownership is unavailable.
+
+Focused checks pass48 on Windows28.07s and Linux77.86s without skips.
+The new predicate contributes4,608 direct original-C comparisons:
+512 cases across three supplied versions and native/guest/dispatcher paths.
+They cover every lowbyte value, every32bit sentinel flip, fullword/low16/low24
+decoys and randoms, a four-byte-only original memory window with exactly one
+read and no mutation, realGP preservation, version decoys, adjacent guards,
+dispatcher result aliases and nullary guards. The existing original interpreter
+lacked register XOR26; its ordinary bitwise semantics and six hand-encoded
+regressions are added, not bypassed. A required missing host API export
+declaration is also added; both initial diagnostics are retained privately.
+The matching C algorithm, data view, profiles and guards remain unchanged.
+
+Insert only the newly evidenced US start, ending at the existing`0x8006CB54`;
+do not rename or certify the following code. All old inventory records remain.
+US coverage becomes215/20,876B (2.1397% of unchanged975,656B), with1,978
+provisional spans and313 report groups, not original file/function counts.
+Retained reuse remains59/3,572B and backlog1,271; direct original-C
+comparisons become2,760,330. All six non-US configurations and the complete
+979,813B regional ledger remain unchanged; no regional or dependency C credit.
+
+The independently grounded stereo12 getter's first ordinary CDK16/12 and one
+unchanged existingPSX16/12 trials are identically nonmatching and stopped.
+Its earlier unaligned byte binding rejection happened before compilation.
+The master20 getter's prior CDK/PSX hold is excluded before any new C or repair.
+Neither getter, its held code or any other private draft is retried or credited.
+All eight executable-backed reports pass in809.42s, followed by eight fresh
+cache-disabled verifications in738.49s, at immutable source digest
+`e1c984797a5116b7355c418e02b7d4c298e53e59e8e8dd23e78131dffba9bba7`.
+All1,490 function rows are exact and all1,488 old rows are identical; the six
+regional report payloads and complete regional ledger are byte-identical.
+The actual313 US report groups include the additional split unknown range;
+they are not an inferred original source-file count. Final matching,
+ownership, provenance and source-safety checks pass244 on Linux136.29s and
+242 on Windows32.01s, with only two established Windows symlink-privilege
+limitations; both omitted filesystem checks execute on Linux. Publication
+stages only the36 owned source, test, documentation and progress-metadata paths.

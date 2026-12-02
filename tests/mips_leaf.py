@@ -187,6 +187,8 @@ def execute(code, entry, arguments, memory, memory_base, max_steps=256,
                 writes[rd] = registers[rs] | registers[rt]
             elif fn == 0x24:
                 writes[rd] = registers[rs] & registers[rt]
+            elif fn == 0x26:
+                writes[rd] = registers[rs] ^ registers[rt]
             elif fn == 0x27:
                 writes[rd] = ~(registers[rs] | registers[rt])
             elif fn == 0x2a:

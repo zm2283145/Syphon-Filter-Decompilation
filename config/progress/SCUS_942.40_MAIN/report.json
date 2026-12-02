@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.1372287,
+    "fuzzy_match_percent": 2.1396885,
     "total_code": "975656",
-    "matched_code": "20852",
-    "matched_code_percent": 2.1372287,
+    "matched_code": "20876",
+    "matched_code_percent": 2.1396887,
     "matched_data_percent": 100.0,
-    "total_functions": 1977,
-    "matched_functions": 214,
-    "matched_functions_percent": 10.824481,
+    "total_functions": 1978,
+    "matched_functions": 215,
+    "matched_functions_percent": 10.869565,
     "complete_data_percent": 100.0,
-    "total_units": 311
+    "total_units": 313
   },
   "units": [
     {
@@ -8218,16 +8218,16 @@
     {
       "name": "core/__unrecovered_range_8006C1A0",
       "measures": {
-        "total_code": "3496",
+        "total_code": "2460",
         "matched_data_percent": 100.0,
-        "total_functions": 14,
+        "total_functions": 11,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "3496",
+          "size": "2460",
           "metadata": {}
         }
       ],
@@ -8294,27 +8294,86 @@
         },
         {
           "name": "sub_8006CA74",
-          "size": "224",
+          "size": "200",
           "metadata": {},
           "address": "2260"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport"
+      }
+    },
+    {
+      "name": "core/SysSoundIsXAQueued",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "24",
+        "matched_code": "24",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "24",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SysSoundIsXAQueued",
+          "size": "24",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/sound_xa_queued.c"
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_8006CB54",
+      "measures": {
+        "total_code": "1012",
+        "matched_data_percent": 100.0,
+        "total_functions": 3,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1012",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_8006CB54",
           "size": "32",
           "metadata": {},
-          "address": "2484"
+          "address": "0"
         },
         {
           "name": "sub_8006CB74",
           "size": "724",
           "metadata": {},
-          "address": "2516"
+          "address": "32"
         },
         {
           "name": "SysPlayWpnSnd",
           "size": "256",
           "metadata": {},
-          "address": "3240"
+          "address": "756"
         }
       ],
       "metadata": {

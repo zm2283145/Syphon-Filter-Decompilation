@@ -1071,6 +1071,19 @@ extern uint16_t sf_device_resolution_width,sf_device_resolution_height;
 SF_API uint32_t EGSDeviceCounterInitSystemClock(void);
 SF_API int32_t EGSDeviceGraphicsGetDrawingEnvironment(uint32_t *output);
 SF_API uint32_t EGSDeviceCdInit(void);
+SF_API uint32_t SysSoundIsXAQueued(void);
+/* Anonymous minimum4B word view, not an original declaration or queue model. */
+#ifdef SF_PS1_MATCHING
+extern uint32_t sf_engine_xa_queue_word;
+#define SF_ENGINE_XA_QUEUE_WORD sf_engine_xa_queue_word
+#else
+#ifdef SF_PROTOTYPE_19981111
+#define SF_ENGINE_XA_QUEUE_WORD_ADDR 0x8011EB30u
+#else
+#define SF_ENGINE_XA_QUEUE_WORD_ADDR 0x80128DACu
+#endif
+#define SF_ENGINE_XA_QUEUE_WORD (*(uint32_t *)sf_draft_guest_ptr(SF_ENGINE_XA_QUEUE_WORD_ADDR))
+#endif
 int32_t CdInit(void);
 int32_t sf_CdControl(uint8_t command,int32_t parameter,int32_t result);
 #ifdef SF_PS1_MATCHING

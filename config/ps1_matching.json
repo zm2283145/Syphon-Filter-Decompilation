@@ -2059,6 +2059,16 @@
       "compiler": "gcc-2.7.2-cdk",
       "target_sha256": "6c6f3df797671c751e583c19a40d052e3171192487a370897ae28d10f82fec26",
       "prototype_target_sha256": "f3ec40f7343385f65878bdecdb93fc642286af7b9fc82e2cad437ff50df49d72"
+    },
+    {
+      "name": "SysSoundIsXAQueued",
+      "address": "0x8006cb3c",
+      "prototype": "0x8006af10",
+      "size": 24,
+      "prototype_size": 24,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "b46bbe3ff1653d7c2b5cdb0e57480a2317b798fcefcba8eb7aadb4b799a3dc36",
+      "prototype_target_sha256": "e7993ed8b6e5fb667c3067351d69036595df6fbb7d99f49be9e3686733ac7192"
     }
   ],
   "external_functions": [
@@ -2402,6 +2412,15 @@
   "global_pointer": "0x80115C68",
   "prototype_global_pointer": "0x8010F600",
   "global_symbols": [
+    {
+      "name": "sf_engine_xa_queue_word",
+      "original_name": null,
+      "address": "0x80128dac",
+      "prototype": "0x8011eb30",
+      "size": 4,
+      "identity_evidence": "Independently unique complete named predicate24 and unmodified parent-tail64+predicate24 context in both originals; genuine LUI/LW constructor",
+      "inferred_type": "Authored aligned minimum4B full-word view only; original declaration, initialization, owner and queue-state semantics unavailable"
+    },
     {
       "name": "gCamera",
       "address": "0x80115D84",

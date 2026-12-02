@@ -598,6 +598,9 @@ case 0x8004C758u:
     case 0x8006C180u:
         if(result==NULL)return -2;
         *result=(uint32)sf_SysSoundIsXAPlaying();return 1;
+    case 0x8006CB3Cu:
+        if(result==NULL)return -2;
+        *result=sf_SysSoundIsXAQueued();return 1;
     case 0x800CD630u:
         if(argc<1u || args==NULL || result==NULL)return -1;
         *result=sf_EGSDisplayPointSourceOn(args[0]);return 1;

@@ -16,6 +16,7 @@ void *sf_draft_native_pointer(uint32 address);
 uint32 sf_draft_guest_address(const void *pointer);
 uint32 sf_draft_carry_add(uint64 left, uint64 right, uint32 width);
 uint32 sf_draft_call(uint32 target, uint32 argc, const uint32 *args);
+uint32 sf_SysSoundIsXAQueued(void);
 uint32 sf_native_assertion_result(sint8 condition, uint32 text, uint32 file, sint32 line);
 void sf_native_cancelled_file_position(uint32 file, uint8 position[3]);
 void sf_native_inactive_camera_components(uint32 owner, uint32 camera, uint32 property, uint32 components[2]);

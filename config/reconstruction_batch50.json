@@ -1,0 +1,130 @@
+{
+  "status": "Independently authored source; whole24 native and guest C exact in both distinct originals; current combined PS1 proof is recorded in config/progress.",
+  "prior_published_head": "484184f8fa8e462d20127dd1612a28d7a673e247",
+  "implementation_origin": "Own executable-led reconstruction using the own November prototype MAP, not a retained-source or peer C import.",
+  "source_ownership": "unknown",
+  "original_source_file_and_types": "not_recovered",
+  "functions": [
+    {
+      "name": "SysSoundIsXAQueued",
+      "address": "0x8006cb3c",
+      "prototype": "0x8006af10",
+      "size": 24,
+      "prototype_size": 24,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "b46bbe3ff1653d7c2b5cdb0e57480a2317b798fcefcba8eb7aadb4b799a3dc36",
+      "prototype_target_sha256": "e7993ed8b6e5fb667c3067351d69036595df6fbb7d99f49be9e3686733ac7192",
+      "argument_count": 0,
+      "returns_value": true,
+      "declared_native_signature": "uint32_t SysSoundIsXAQueued(void)",
+      "declared_guest_signature": "uint32 sf_SysSoundIsXAQueued(void)"
+    }
+  ],
+  "new_exact_functions": 1,
+  "new_exact_bytes": 24,
+  "configured_exact_functions": 215,
+  "configured_exact_bytes": 20876,
+  "upstream_reuse": {
+    "new_functions": 0,
+    "new_bytes": 0,
+    "total_functions": 59,
+    "total_bytes": 3572,
+    "source_work_backlog": 1271
+  },
+  "current_definitions": [
+    {
+      "path": "src/recovered/sound_xa_queued.c",
+      "function": "SysSoundIsXAQueued",
+      "definition_sha256": "0a9cd2755576a951c2ca7b2fc64b57918a4571306bb63d800f6036297fe15130"
+    },
+    {
+      "path": "src/xport/recovered/sound_xa_queued.c",
+      "function": "sf_SysSoundIsXAQueued",
+      "definition_sha256": "2fc398c2496ae18fc82c5f4b542b135f28e0611d75fad1c8a3f4b06d7abb1e9f"
+    }
+  ],
+  "entry_and_boundary_evidence": {
+    "map_sha256": "b9a37cd5c91c29698b4f7fc35dd3bc712b360125f5c804678f53601b988eb85f",
+    "both_3798_MAP_orders_agree": true,
+    "prototype_named_complete_span": "0x8006af10..0x8006af28",
+    "retail_complete_span": "0x8006cb3c..0x8006cb54",
+    "all_6_instructions_reachable": true,
+    "JR_offset": 16,
+    "real_SLTIU1_delay_offset": 20,
+    "alignment_bytes": 0,
+    "all_3_supplied_inputs_independently_unique_complete24": true,
+    "only_qualified_entry_fields": "One genuine aligned RAM LUI0/LW4 constructor; all other words and fullword -3/XOR/SLTIU1 constants fixed. Fixed prototype high8012 gave zero retail hits, explicitly not passing evidence; decoded genuine retail high8013 is a relocated RAM constructor, not arithmetic normalization.",
+    "unmodified_independent_tail_context": {
+      "size": 88,
+      "prototype_address": "0x8006aed0",
+      "prototype_sha256": "4a184eb3b0004da7d08e67a616b3646007a8bc202448f2a2edcac10813993c90",
+      "retail_address": "0x8006cafc",
+      "retail_sha256": "4ebe81bc0aa686f2b0e09001171fbc391807b76a538b2f8a6995404c0fa314d0",
+      "independently_unique_all3": true,
+      "scope": "Unmodified last64B of the preceding playback neighborhood plus whole24B predicate. This is not a complete parent function or claimed full188B parent equality.",
+      "qualified_RAM_pairs_high_low_offsets": [[0, 4], [12, 16], [20, 24], [64, 68]],
+      "genuine_JAL_reference_offset": 36,
+      "prototype_JAL_target": "0x8006ac84",
+      "retail_JAL_target": "0x8006c620",
+      "scope_limits": "Callee identity/body/type/ABI and adjacent halfword/global data are reference-only. No parent, callee, data or alignment C credit."
+    },
+    "inventory_change": "Insert only the new evidenced reconstructed start at8006CB3C into both US inventories, ending at existing8006CB54. Preserve every old entry and split its preceding unmatched span; no new following marker/name or denominator-byte change.",
+    "retail_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+    "prototype_executable_sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85"
+  },
+  "observed_contract": {
+    "retail_anonymous_word": "0x80128dac",
+    "prototype_anonymous_word": "0x8011eb30",
+    "authored_symbol": "sf_engine_xa_queue_word",
+    "minimum_aligned_view_bytes": 4,
+    "behavior": "Read one complete word; return1 exactly for0xFFFFFFFD, otherwise0. No writes/calls/input reads.",
+    "not_claimed": "No low8/low16 narrowing, truthiness of storage, original declaration/global name/type/owner/allocation/initial value/units/formal ABI, XA queue-state-machine algorithm or runtime hardware guarantee.",
+    "no_original_data_emission": true
+  },
+  "C_trial_and_provenance_scope": {
+    "first_proper_private_C": "Ordinary plain scalar uint32 extern and fullword equality; first default CDK whole24 exact in BOTH distinct originals.",
+    "first_tracked_C": "Actual tracked native AND guest whole24 separately linked in BOTH distinct originals, all4 exact with the same ordinary defaults.",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "source_or_data_layout_qualifier_volatile_barrier_asm_ABI_forcing_variants": false,
+    "matching_tool_profile_schema_or_guard_changes": false,
+    "no_upstream_or_peer_body_import": true,
+    "peer_notice_scope": "A same-name SF3 public24 notice arrived after own native discovery and private candidate authorship. Its C/header body was not read/imported and gives no SF3 C attribution or executable proof.",
+    "existing_target_exclusions": "Disjoint from every prior canonical US function and absent from the prior194-target C-outcome rows before first C."
+  },
+  "behavior_checks": {
+    "file": "tests/test_sound_xa_queued.py",
+    "supplied_versions": 3,
+    "paths": ["native_layout", "xport_bridge", "xport_dispatch"],
+    "cases_per_version_path": 512,
+    "new_direct_original_C_comparisons": 4608,
+    "cumulative_direct_original_C_comparisons": 2760330,
+    "scope": "All lowbyte0..255, each32bit sentinel flip, low16/low24 aliases, fullword boundaries and deterministic randoms; original is given ONLY the four-byte word and must read exactly4 once, preserve it and realGP. Distinct opposite-result version decoy plus surrounding bytes, no writes, dispatcher output/source aliases, ignored arguments and null result.",
+    "focused_hosts": "Windows48PASS/no skips28.07s; Linux48PASS/no skips77.86s, including37 integer-op checks.",
+    "test_support_changes": "Add the missing host guest-API export declaration and ordinary R-format register XOR26 semantics plus6 hand-encoded boundary regressions. Preserve both initial diagnostics privately; no matching-source variant, profile change or unsupported-opcode bypass."
+  },
+  "stopped_reference_only_candidates": [
+    {
+      "name": "SysSoundGetStereoFlag",
+      "retail": "0x8006b818",
+      "prototype": "0x8006a4c4",
+      "size": 12,
+      "status": "First actual ordinary CDK16/12 nonmatch; one unchanged existingPSX16/12 identical nonmatch. Stopped, zero C credit; no type/layout/qualifier/flag variants. Earlier unaligned raw-byte binding rejection was pre-compiler, not a C trial."
+    },
+    {
+      "name": "SysSoundGetMasterVolume",
+      "retail": "0x8006b854",
+      "prototype": "0x8006a500",
+      "size": 20,
+      "status": "Existing prior194-row CDK+PSX nonmatch hold excluded before any new C or repair. Signed-LB/fullindex native observation remains reference-only; retained/guest code unchanged."
+    }
+  ],
+  "additional_matching_credit": {
+    "regional_counterparts": 0,
+    "parent_or_callee": 0,
+    "anonymous_word_or_adjacent_data": 0,
+    "stereo_or_master_getters": 0,
+    "other_private_or_held_drafts": 0,
+    "US_identical_executable_alias_additional_unique_C": 0
+  }
+}

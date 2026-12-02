@@ -3,7 +3,7 @@
 [![ByteMatch](https://bytematch.dev/zm2283145/SyphonFilter-xport.svg?version=SCUS_942.40_MAIN&label=Main%20core%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/SyphonFilter-xport/SCUS_942.40_MAIN)
 
 The PS1 matching build produces a genuine objdiff report for ByteMatch.
-Current main-core coverage: **20,852 / 975,656 bytes (2.1372%)**, from 214
+Current main-core coverage: **20,876 / 975,656 bytes (2.1397%)**, from 215
 exactly matching C routines. Overlays and data are outside this scope.
 See [matching build](docs/MATCHING.md) and [tracker setup](docs/BYTEMATCH.md).
 Eight retail build entries share this code under the same ByteMatch project.
@@ -11,8 +11,8 @@ Each has independent fingerprints, regional linker bindings and a CI report.
 
 | Supplied build | Tracker version | Exact C routines | Main-core exact bytes |
 | --- | --- | ---: | ---: |
-| US supplied base | `SCUS_942.40_MAIN` | 214 | 20,852 / 975,656 (2.1372%) |
-| US v1.1 (identical executable) | `SCUS_942.40_REV1_MAIN` | 214 | 20,852 / 975,656 (2.1372%) |
+| US supplied base | `SCUS_942.40_MAIN` | 215 | 20,876 / 975,656 (2.1397%) |
+| US v1.1 (identical executable) | `SCUS_942.40_REV1_MAIN` | 215 | 20,876 / 975,656 (2.1397%) |
 | Japan | `SLPS_022.16_MAIN` | 178 | 17,500 / 975,968 (1.7931%) |
 | PAL English | `SCES_019.10_MAIN` | 176 | 17,408 / 977,116 (1.7816%) |
 | PAL French | `SCES_019.11_MAIN` | 177 | 17,428 / 975,400 (1.7868%) |
@@ -54,24 +54,25 @@ not every regional release or disc bearing the same version label.
   existing functions now occupy files identified by bounded original assertions.
 - All 35 confirmed original relative source paths represented; unassigned paths
   are explicitly labeled, uncompiled placeholders.
-- 214 camera, joystick, animation, frame, interface, texture, text,
+- 215 camera, joystick, animation, frame, interface, texture, text,
   pickup, target, physics, file, archive, list, memory, music, math, display, save and SDK
   routines reconstructed or reused and compared with original MIPS code,
-  including adapters and dispatch. 213 have prototype counterparts; one transform wrapper
+  including adapters and dispatch. 214 have prototype counterparts; one transform wrapper
   is verified only in the supplied retail builds.
-- All 214 compile and link to the exact supplied retail bytes at their
+- All 215 compile and link to the exact supplied retail bytes at their
   original addresses using the pinned PS1 toolchain.
-- The report lists 1,977 provisional main-core code spans: 214 matched
+- The report lists 1,978 provisional main-core code spans: 215 matched
   and 1,763 unmatched. Seventeen spans begin at explicitly unidentified boundaries
   after reconstructed functions. This is not the final game function count.
 - Report units are build groups, not a count of original source files or tasks.
-  The measured311 groups include unknown ranges containing many function spans.
+  The measured313 groups include unknown ranges containing many function spans.
 
 The upstream-first audit has verified 59 existing implementations, adding 3,572
 exact bytes. The [source census](docs/UPSTREAM_SOURCE_CENSUS.md) separately
 records source presence, duplicates, placeholders and remaining work. Its counts
 do not certify additional matching code.
-Existing upstream bodies remain the priority over new-function discovery.
+Retained source remains evidence for executable-led reconstruction; source
+presence alone is not proof of a match.
 The current backlog contains 1,271 non-abort source work items. The historical
 bounded256-byte CPU-leaf audit records25 raw-equal candidates,117 retained-source
 nonmatches and19 context blockers, not current unfulfilled routine counts.
@@ -101,6 +102,10 @@ not unchanged-source equivalence. The32B XA query returns the genuine
 dependency's low8 bits, not a boolean. Its existing fullword getter now selects
 the independently observed US/prototype RAM word; that12B dependency receives
 no additional C matching credit.
+The independently reconstructed24B `SysSoundIsXAQueued` compares one complete
+anonymous word with `0xFFFFFFFD` and returns0/1; its minimum4B view does not
+reconstruct the XA state machine, original storage type or runtime guarantee.
+Its first ordinary native and guest whole-C links match both distinct originals.
 The unique complete168B pair disambiguates Off, whose standalone normalized
 shape is nonunique. Its regional counterparts are recorded separately.
 
