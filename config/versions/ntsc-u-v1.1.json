@@ -2039,6 +2039,26 @@
       "compiler": "gcc-2.7.2-cdk",
       "target_sha256": "e53a1d91c8a2a6ddcb4eb630da255f13341ae55228b4d6be30b105010296d571",
       "prototype_target_sha256": "5778ec0fd94d2e825df6febc1be846cce2c7c07d17d4d0a49bb571a32e9c4f25"
+    },
+    {
+      "name": "GetVoiceFromField",
+      "address": "0x800c3470",
+      "prototype": "0x800be96c",
+      "size": 80,
+      "prototype_size": 80,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "7e3540ea7cd2dc6b4aaa79b72bc7aaac01ea54863e100e1ba24874950b0f13a3",
+      "prototype_target_sha256": "d28e776e7081e6a8e1cefaf96296c089f3ca98491e73fe0a8e78eb0196a664ad"
+    },
+    {
+      "name": "SysSoundIsXAPlaying",
+      "address": "0x8006c180",
+      "prototype": "0x8006aac0",
+      "size": 32,
+      "prototype_size": 32,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "6c6f3df797671c751e583c19a40d052e3171192487a370897ae28d10f82fec26",
+      "prototype_target_sha256": "f3ec40f7343385f65878bdecdb93fc642286af7b9fc82e2cad437ff50df49d72"
     }
   ],
   "external_functions": [
@@ -2370,6 +2390,13 @@
       "prototype": "0x800c1e54",
       "original_prototype_name": "EGSMathFIXDiv",
       "status": "Existing fullword signed/unsigned-word port API for named engine divider, not peers SDK10698 or original formal ABI."
+    },
+    {
+      "name": "PlayingXA",
+      "address": "0x800c60b4",
+      "prototype": "0x800c1204",
+      "original_prototype_name": "PlayingXA",
+      "status": "Genuine whole12B fullword GP getter reference only; existing guest RAM view reused/corrected, no additional C matching credit."
     }
   ],
   "global_pointer": "0x80115C68",

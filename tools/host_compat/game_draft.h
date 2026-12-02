@@ -403,6 +403,8 @@ SF_TEST_EXPORT uint32 sf_FindSoundBlockByID(sint32 key);
 SF_TEST_EXPORT sint32 sf_FindSoundBlockByNum(sint32 key);
 SF_TEST_EXPORT sint32 sf_FindMIDIByID(sint16 sequence_id);
 SF_TEST_EXPORT uint32 sf_FindMIDIDesc(sint32 key);
+SF_TEST_EXPORT sint32 sf_GetVoiceFromField(sint32 mask,uint32 selector);
+SF_TEST_EXPORT sint32 sf_SysSoundIsXAPlaying(void);
 SF_TEST_EXPORT sint32 sf_EGSGeometry_GetFuzzyDistancePoint2Point(uint32 a1, uint32 a2, uint32 a3);
 SF_TEST_EXPORT sint32 sf_MovementGobjUpdateMovement(sint32 a1, uint32 a2, uint32 a3);
 SF_TEST_EXPORT sint32 sf_MovementBasicInfoUpdateCurrent(uint32 a1);

@@ -2446,3 +2446,83 @@ Windows passed240 with two existing filesystem-symlink privilege skips, both
 executed successfully on Linux. No storage, tangent or model check was skipped.
 Normal personal-main push, canonical remote/REST verification and exact-head
 hosted CI are checked separately after the source-only commit.
+
+### Round48: voice selection and low-byte XA query
+
+Only own pinned SF1 source and the two authenticated executable inputs establish
+these entries: `GetVoiceFromField`80B at US800C3470/prototype800BE96C and
+`SysSoundIsXAPlaying`32B at US8006C180/prototype8006AAC0. Both prototype MAP
+orders agree. Main independently links the complete tracked native and guest
+bodies against both originals: eight ordinary default-CDK exact C links, with
+no source variants, additional flags, assembler changes or ABI forcing.
+
+Voice scans original bit positions0..23, counts set bits from zero and compares
+against the signed low16 selector, returning the selected position or fullword-1.
+The retained partially initialized low-byte carrier and unsigned/fullword
+selector comparison require two explicit repairs. This is not a claim that the
+old decompiler body was unchanged equivalent C. Selector65536 aliases0;
+65535 is negative. No SDK allocator identity, voice-record type or capacity is
+transplanted from either peer game.
+
+XA preserves the unchanged retained low8 algorithm after the genuine
+`PlayingXA` call: word256 returns0 and511 returns255, not boolean1.
+The identical unlisted batch38 duplicate is explicitly consolidated under the
+existing batch35 owner. The genuine12B dependency loads a complete anonymous
+word: real boot GP80115C68+1988 yields US8011642C, whereas
+GP8010F600+1932 yields prototype8010FD8C. The existing production getter now
+selects exactly those observed views instead of a fixed retail address.
+Native host and selected guest bodies reuse that same existing implementation,
+not the worker's observed-word fixture. Its minimum4B view, whole reference
+bytes and host selection receive zero additional C matching credit.
+
+The first all-eight generation built every214 US function exactly, then both
+US report guards correctly rejected the old424B provisional inventory interval
+at8006C180. The complete XA body is32B, not424B. Both US inventories now
+use the established explicit `unidentified_code_after_reconstructed_function`
+marker at8006C1A0, preserving the remaining392B as unmatched code through
+8006C328. This is not a claimed following function, inferred name or extra C.
+Every old inventory record, every other provisional span and all212 previously
+configured spans are unchanged. Provisional spans become1,977, including17
+explicitly unidentified boundaries. Initial nonzero logs are preserved; they
+are not passing reports. No matcher, guard, extent, schema or compiler changes
+were needed.
+
+The46 focused audio checks pass on both Windows and Linux without skips,
+including genuine original getter execution, native/guest/dispatcher paths,
+signed-selector aliases, all low8 values with high-word variations, guarded
+word windows and wrong-version/GP-offset decoys. The initial Windows run had
+14 guest-symbol lookup failures; ordinary existing-pattern DLL test-export
+declarations fix those without altering either reconstructed body. The initial
+failure is retained privately. Helper-selection tests require the one canonical
+existing getter and fail closed if it is missing.
+The first final-policy pass also rejected the missing standard machine-readable
+duplicate-consolidation receipt. Recording its2-to1 count, both owners,
+removed-body hashes and preserved Git lineage fixes that metadata omission
+without weakening the source-migration guard or changing C. Both initial
+policy failures are retained; the interrupted fresh run is not passing evidence.
+
+The new19,584 original-versus-C comparisons are counted once across hosts:
+two routines times three implementation paths times three supplied input
+instances times1,088 cases. There are two distinct executable hashes, not
+three. Additional micro-regressions, guards, reruns, worker fixture/caller
+checks and the12B reference callee are not recounted. Cumulative direct
+comparisons become2,755,722; US214/20,852B, retained59/3,572B and backlog1,271.
+Six-region totals and all historical regional evidence remain unchanged.
+The private regional20/48B wrapper proofs still fail existing inventory
+boundary checks and gain no configuration or credit. Private SDK
+`SetDrawMove`96B remains uncredited pending its separate guest-adapter review;
+all previous nonmatch and pre-C contract holds remain stopped.
+
+All eight executable-backed reports, fresh cache-disabled verification,
+final metadata/source-only gates and normal remote publication remain required.
+
+Final combined gates pass at immutable source digest
+`012311e19cc2f8ce31d9207efeffbdb17211280f50a61b5bc5abebf7957e9bc8`:
+all eight actual reports552.78s and all eight cache-disabled verifications770.18s.
+The final policy suite passes244 checks on Linux without skips; Windows
+passes242 with only the same two filesystem-symlink privilege limitations,
+both executed on Linux. All old per-function build rows remain identical,
+both US reports have311 groups/214 matches/1,977 provisional spans and the
+six regional report payloads remain byte-identical. Regional inline evidence
+remains776,632B with every historical decoded object untouched. Source-only
+staging and actual remote publication are separate final gates.

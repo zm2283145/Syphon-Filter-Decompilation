@@ -68,3 +68,18 @@ def test_inactive_profile_cannot_hide_invalid_production_metadata(bridge_case,en
 def test_valid_host_only_root0_record_stays_opt_in(bridge_case):
     _,record,run=bridge_case;record.update(host_profile_required='real_root0',production_guest_enabled=False)
     assert 'sf_state' not in run()
+
+
+@pytest.mark.parametrize('getter_present',[False,True])
+def test_xa_selects_its_existing_reference_only_getter(bridge_case,getter_present):
+    root,_,run=bridge_case
+    (root/'config/recovered_functions.json').write_text(json.dumps(
+        dict(functions=[dict(name='SysSoundIsXAPlaying')])))
+    body='int sf_SysSoundIsXAPlaying(void){return sub_800C60B4()&255;}\n'
+    if getter_present:body+='int sub_800C60B4(void){return 19;}\n'
+    (root/'src/xport/audio.c').write_text(body)
+    if not getter_present:
+        with pytest.raises(ValueError,match='Missing verified implementations'):run()
+    else:
+        selected=run()
+        assert selected.count('int sub_800C60B4(void)')==1 and 'return 19;' in selected

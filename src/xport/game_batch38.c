@@ -735,12 +735,7 @@ sint32 sub_8008A3DC(sint32 a1, uint32 a2)
     return sub_80089684(a1, sf_draft_guest_address(a2_view), sf_draft_guest_address(a2_view + 81));
 }
 
-sint32 sf_SysSoundIsXAPlaying(void)
-{
-    FUNCTION_MARKER(0x8006C180u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    return (uint8)sub_800C60B4();
-}
+/* sf_SysSoundIsXAPlaying is owned by game_batch35.c. */
 
 sint32 sub_8006F8A0(sint32 a1)
 {

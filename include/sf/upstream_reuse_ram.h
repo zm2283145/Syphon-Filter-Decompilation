@@ -8,6 +8,13 @@
 #define SF_UPSTREAM_W8(address,value) (*SF_DRAFT_PTR(uint8,(address))=(uint8)(value))
 #define SF_UPSTREAM_W32(address,value) (*SF_DRAFT_PTR(uint32,(address))=(uint32)(value))
 #ifdef SF_PS1_MATCHING
+signed int PlayingXA(void);
+#define SF_UPSTREAM_PLAYING_XA PlayingXA
+#else
+signed int sub_800C60B4(void);
+#define SF_UPSTREAM_PLAYING_XA sub_800C60B4
+#endif
+#ifdef SF_PS1_MATCHING
 extern unsigned int gPointSourceList[];
 #define SF_UPSTREAM_POINT_SOURCE_LIST ((unsigned int)gPointSourceList)
 #elif defined(SF_PROTOTYPE_19981111)

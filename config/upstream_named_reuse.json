@@ -1707,6 +1707,65 @@
       "prototype_target_sha256": "5778ec0fd94d2e825df6febc1be846cce2c7c07d17d4d0a49bb571a32e9c4f25",
       "source_ownership": "unknown",
       "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "GetVoiceFromField",
+      "upstream_name": "sub_800C3470",
+      "upstream_file": "src/game_batch34.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "195ef87a30d9b44ca5f0c6856cc808007e6e994655c7fefb6d3c6350b725a1b2",
+      "upstream_marker_image": "SCUS_942.40",
+      "native_definition_sha256": "7eaab91397126d18518eaa3d6232b750a778cb764e9b853ff2dcdac47ee7f543",
+      "guest_definition_sha256": "387b8beeaa19233ffe83b619ccd1cf2a83515b92a1041a92efbbf6f4c78fb4b3",
+      "retail": "0x800c3470",
+      "prototype": "0x800be96c",
+      "size": 80,
+      "argument_count": 2,
+      "returns_value": true,
+      "declared_native_signature": "int32_t GetVoiceFromField(int32_t mask, uint32_t selector)",
+      "declared_guest_signature": "sint32 sf_GetVoiceFromField(sint32 a1, uint32 a2)",
+      "body_transformations": [
+        "Own named complete80B entry in both authenticated originals; no peer C, ABI, SDK identity or another-game match imported.",
+        "Authored native mask/selector/found/voice/bits names and fullword port carriers. Examine only original bit positions0..23, count set bits from zero, compare with SIGNED low16 selector, return matching position or fullword-1. Upper mask bits do not become additional voices.",
+        "NOT unchanged retained-source equivalence: replace fd6 partially initialized LOBYTE(v4) carrier by a full signed shift at each loop head, and correct the retained unsigned/fullword selector comparison to the independently observed signed-low16 comparison. Selector65536 aliases0, not65536; selector65535 is negative, not voice65535.",
+        "Existing guest owner retained with the same two explicit repairs. Main independently links final tracked native AND guest whole80 in BOTH own originals, ordinary default CDK only. No RAM/callees/stack allocation or SDK allocator/voice-record type/capacity semantics inferred.",
+        "No assembly, volatile/barriers, constraints, fixed registers, padding, profile/flag/toolchain/matcher changes, forced ABI, new callee algorithm, table payload or runtime-success claim."
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "7e3540ea7cd2dc6b4aaa79b72bc7aaac01ea54863e100e1ba24874950b0f13a3",
+      "prototype_target_sha256": "d28e776e7081e6a8e1cefaf96296c089f3ca98491e73fe0a8e78eb0196a664ad",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "SysSoundIsXAPlaying",
+      "upstream_name": "sub_8006C180",
+      "upstream_file": "src/game_batch35.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "6f02ec6d119341e2acd146738e6a3005adbe3fe804d2447641c9b743e6273389",
+      "upstream_marker_image": "SCUS_942.40",
+      "native_definition_sha256": "81f984a94e2383df20ac31186a28bac2bc46a1f722d78d84ed8136de19c9cdc1",
+      "guest_definition_sha256": "412efa08a72a7a80f2a9a607db56d62a933aae7efcfba96c211e4797e7311b34",
+      "retail": "0x8006c180",
+      "prototype": "0x8006aac0",
+      "size": 32,
+      "argument_count": 0,
+      "returns_value": true,
+      "declared_native_signature": "int32_t SysSoundIsXAPlaying(void)",
+      "declared_guest_signature": "sint32 sf_SysSoundIsXAPlaying(void)",
+      "body_transformations": [
+        "Own complete32B wrapper, both MAP orders and actual JAL8 independently bind named PlayingXA12 in both authenticated originals before main's first ordinary C trial.",
+        "Unchanged retained low8 algorithm: request complete callee word and return only unsigned low8 through the existing signed32 port carrier. Not bool normalization: fullword256 returns0,511 returns255.",
+        "Preserve batch35 canonical guest owner; consolidate only the identical unlisted batch38 duplicate, independently pinned to the same fd6 body. It is not a second candidate or C credit.",
+        "Reuse existing sub_800C60B4 production getter, do not transplant worker fixture. Correct only its version-selected observed fullword RAM view: US8011642C from real bootGP80115C68+1988, prototype8010FD8C from bootGP8010F600+1932. Anonymous minimum4B word, no original global name/type/contents/allocation/owner or bool claim.",
+        "Native host wrapper and selected guest bridge both use that same existing corrected getter. Host builder selects its one canonical body only as an explicit reference dependency. Genuine12B getter bytes execute in the original oracle; ZERO additional getter C matching credit.",
+        "No assembly, volatile/barriers, constraints, fixed registers, padding, profile/flag/toolchain/matcher changes, forced ABI, new callee algorithm, table payload or runtime-success claim."
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "6c6f3df797671c751e583c19a40d052e3171192487a370897ae28d10f82fec26",
+      "prototype_target_sha256": "f3ec40f7343385f65878bdecdb93fc642286af7b9fc82e2cad437ff50df49d72",
+      "source_ownership": "unknown",
+      "original_locals_and_types": "not_recovered"
     }
   ],
   "notes": [
@@ -2001,6 +2060,16 @@
       "name": "EGSMath_ValueTan",
       "path": "src/xport/game_batch31.c",
       "function": "sf_EGSMath_ValueTan"
+    },
+    {
+      "name": "GetVoiceFromField",
+      "path": "src/xport/game_batch34.c",
+      "function": "sf_GetVoiceFromField"
+    },
+    {
+      "name": "SysSoundIsXAPlaying",
+      "path": "src/xport/game_batch35.c",
+      "function": "sf_SysSoundIsXAPlaying"
     }
   ],
   "definition_consolidations": [

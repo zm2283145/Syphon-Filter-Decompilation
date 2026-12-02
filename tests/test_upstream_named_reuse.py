@@ -40,6 +40,7 @@ def original(version,name):
     addresses+=(0x8010fff0,)if proto else(0x80116678,)
     addresses+=(0x80121158,)if proto else(0x80120ef8,)
     addresses+=(0x8010fe74,)if proto else(0x80116520,)
+    addresses+=(0x8010fd8c,)if proto else(0x8011642c,)
     return code,entry,im['gp'],addresses
 def invoke(lib,name,path,args):
     row=META[name];result=ctypes.c_int32 if row['returns_value']else None
@@ -241,6 +242,14 @@ def setup(name,case,heap,base,rng,addresses):
         sentinel=base+0x900
         write(sentinel+key_offset,args[0])
         globals[addresses[16]][:]=struct.pack('<18I',*entries,sentinel,0xa55aa55a)
+    elif name=='GetVoiceFromField':
+        masks=[0,1,1<<23,1<<24,0xffffff,0x80000000,MASK,0x555555,0xaaaaaa,rng.getrandbits(32)]
+        selectors=[0,1,2,23,24,0xffff,0x10000,0x10001,0x7fff,0x8000,MASK,0x80000000,0xffff0001,rng.getrandbits(32)]
+        args[:]=masks[case%len(masks)],selectors[case//len(masks)%len(selectors)]
+    elif name=='SysSoundIsXAPlaying':
+        globals[addresses[21]-4]=bytearray(rng.randbytes(12))
+        value=(case&255)|[0,0x100,0x80000000,0xffffff00][case//256%4]
+        struct.pack_into('<I',globals[addresses[21]-4],4,value)
     elif name in['SetGlobalExcite','SysSetMusicExciteLevel']:
         args[0]=case if case<256 else(rng.getrandbits(24)<<8)|(case&255)
     elif name=='SysUpdateMusicExciteLevel':
@@ -339,12 +348,25 @@ def setup(name,case,heap,base,rng,addresses):
         for i in range(count):
             node=base+0x300+i*16;payload=base+0x600+i*64;write(node,payload);write(node+8,node+16 if i+1<count else 0);write(payload+40,desired if i==case//35%7 else rng.getrandbits(32))
     return args,globals
+@lru_cache(maxsize=None)
+def xa_getter(version):
+    proto=version.startswith('prototype')
+    image=exe_info(ROOT/'analysis'/version/'extracted/SCUS_942.40')
+    manifest=json.loads((ROOT/'config/recovered_functions.json').read_text())
+    assert image['sha256']==manifest['prototype_exe_sha256'if proto else'retail_exe_sha256']
+    entry=0x800c1204 if proto else 0x800c60b4
+    code=image['data'][entry-image['load']:entry-image['load']+12]
+    expected=('854a73a403d0b03ea43f06766a8ad85f40bb42997953651abdd34d621bd1babe'if proto
+              else'94cd31f94d88175ccccaf301fc2040dc1dc1ee4ba12a1e806e1ff077374a9c60')
+    assert __import__('hashlib').sha256(code).hexdigest()==expected
+    return {entry:code} # Genuine fullword reference dependency, not additional C credit.
 def exercise(lib,version,name,path,base,size,physical,cases):
     # Keep both callee frames and O32 caller arguments inside reserved scratch.
     code,entry,gp,addresses=original(version,name);stack=base+size-128;stop=size-256;rng=random.Random(name+version)
     callee_names={'SysSetMusicExciteLevel':['SetGlobalExcite'],'SysUpdateMusicExciteLevel':['GetGlobalExcite','SetGlobalExcite']}.get(name,[])
     callees={original(version,callee)[1]:original(version,callee)[0]for callee in callee_names}
     if name=='EGSDisplayHAStop':callees=animation_callees(version)
+    if name=='SysSoundIsXAPlaying':callees=xa_getter(version)
     callback_effects,callback_words=set(),set()
     for case in range(cases):
         initial=bytearray(rng.randbytes(size));args,globals=setup(name,case,initial,base,rng,addresses);expected=initial.copy();expected_globals={a:b.copy()for a,b in globals.items()};registers=[];calls=[]
@@ -354,7 +376,7 @@ def exercise(lib,version,name,path,base,size,physical,cases):
             animation_callback_effect(case,base,lambda a,v:struct.pack_into('<I',memory,a-base,v&MASK))
             return 0x55aa7777
         hooks={HA_CALLBACK:original_callback}if name=='EGSDisplayHAStop'else {}
-        limit=512 if name=='EGSDisplayGetPointSector'else 256 if name in['FindSoundBlockByID','FindSoundBlockByNum']else 160
+        limit=512 if name in['EGSDisplayGetPointSector','GetVoiceFromField']else 256 if name in['FindSoundBlockByID','FindSoundBlockByNum']else 160
         returned,_=execute(code,entry,args,expected,base,data_regions=expected_globals,global_pointer=gp,stack_pointer=stack,registers_out=registers,max_steps=limit,code_regions=callees,call_trace=calls,hooks=hooks)
         expected_calls=list(callees)
         if name=='EGSDisplayHAStop':
@@ -420,6 +442,21 @@ def test_radar_wrapped_zero_divisor_break(request,sandbox,psx_globals,prototype,
 def test_upstream_original(request,sandbox,psx_globals,name,version,path):
     lib=request.getfixturevalue('prototype_native'if version.startswith('prototype')else'native');base,size=sandbox
     exercise(lib,version,name,path,base,size,base,1024)
+@pytest.mark.parametrize('prototype',[False,True])
+@pytest.mark.parametrize('path',PATHS)
+def test_audio_word_view_and_signed_selector(request,psx_globals,prototype,path):
+    lib=request.getfixturevalue('prototype_native'if prototype else'native')
+    for selector,expected in[(0,0),(0x10000,0),(0x80000000,0),(0x10001,MASK),(0xffff,MASK)]:
+        assert invoke(lib,'GetVoiceFromField',path,[1,selector])==expected
+    address=0x8010fd8c if prototype else 0x8011642c
+    other=0x8011642c if prototype else 0x8010fd8c
+    for value in[0,1,0x100,0x1ff,0x80000000,0xffffff00,MASK]:
+        windows={address-4:struct.pack('<3I',0xa55aa55a,value,0x5aa55aa5),
+                 other-4:struct.pack('<3I',0x12345678,(value^0xff)&MASK,0x87654321),
+                 0x8010fdc4:struct.pack('<I',(value^0x55)&MASK)}
+        for pointer,data in windows.items():ctypes.memmove(pointer,data,len(data))
+        assert invoke(lib,'SysSoundIsXAPlaying',path,[])==value&255
+        for pointer,data in windows.items():assert ctypes.string_at(pointer,len(data))==data
 @pytest.mark.parametrize('name',NAMES)
 @pytest.mark.parametrize('version',VERSIONS)
 @pytest.mark.parametrize('path',PATHS)
@@ -433,6 +470,9 @@ def test_dispatch_guards(request,psx_globals,sandbox,name,prototype):
     if row['argument_count']:
         for count,pointer in[(row['argument_count']-1,args),(row['argument_count'],None)]:assert fn(int(row['retail'],0),count,pointer,ctypes.byref(result))==-row['argument_count'] and result.value==0xdeadbeef
     assert fn(0xdeadbeef,row['argument_count'],args,ctypes.byref(result))==0 and result.value==0xdeadbeef
+    if name in['GetVoiceFromField','SysSoundIsXAPlaying']:
+        assert fn(int(row['retail'],0),row['argument_count'],args,None)==-2
+        assert result.value==0xdeadbeef
     if name in['EGSGeometry_GetFuzzyDistancePoint2Point','MovementGobjUpdateMovement']:
         base,size=sandbox
         obj,second,output=base+0x100,base+0x300,base+0x500

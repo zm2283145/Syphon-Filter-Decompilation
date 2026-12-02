@@ -275,7 +275,6 @@ sint32 sub_8006E4FC(sint32 a1, sint32 a2)
 sint32 sf_GetVoiceFromField(sint32 a1, uint32 a2)
 {
     FUNCTION_MARKER(0x800C3470u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
 
     int v2;
     int v3;
@@ -283,13 +282,12 @@ sint32 sf_GetVoiceFromField(sint32 a1, uint32 a2)
 
     v2 = -1;
     v3 = 0;
-    LOBYTE(v4) = a1;
     do
     {
-        if ((v4 & 1) != 0 && ++v2 == a2)
+        v4 = a1 >> v3;
+        if ((v4 & 1) != 0 && ++v2 == (sint16)a2)
             return (__int16)v3;
-        v4 = a1 >> ++v3;
-    } while (v3 < 24);
+    } while (++v3 < 24);
     return -1;
 }
 
@@ -1053,9 +1051,8 @@ void sub_80017FE4(uint32 a1)
 sint32 sub_800C60B4(void)
 {
     FUNCTION_MARKER(0x800C60B4u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-
-    return *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 1988));
+    /* Observed fullword RAM view; no twelve-byte native C matching credit. */
+    return SF_UPSTREAM_R32(SF_UPSTREAM_PLAYING_XA_WORD_ADDR);
 }
 
 void sub_80035F44(sint32 a1)

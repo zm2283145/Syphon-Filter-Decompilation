@@ -72,6 +72,9 @@ def selected_bridge_source(out, stubbed=(), real_root0=False, root0_gte_contract
     requested = exact_names | overrides.keys() | production_behavior.keys()
     requested -= {'sf_' + name for name in stubbed}
     requested.add('sf_recovered_callbacks')
+    if 'sf_SysSoundIsXAPlaying' in requested:
+        # Reference-only existing getter, not another exact matching entry.
+        requested.add('sub_800C60B4')
     selected = {}
     paths = sorted((ROOT / 'src/xport').rglob('*.c')) + sorted(set(overrides.values()))
     for path in paths:

@@ -410,6 +410,29 @@ void UnpauseTerrainStream(void)
     SF_UPSTREAM_W8(SF_UPSTREAM_CD_ERROR_ADDR, 0u);
 }
 
+sint32 GetVoiceFromField(sint32 mask, uint32 selector)
+{
+    sint32 found;
+    sint32 voice;
+    sint32 bits;
+    FUNCTION_MARKER(0x800C3470u, "SCUS_942.40");
+    found = -1;
+    voice = 0;
+    do
+    {
+        bits = mask >> voice;
+        if ((bits & 1) != 0 && ++found == (sint16)selector)
+            return (sint16)voice;
+    } while (++voice < 24);
+    return -1;
+}
+
+sint32 SysSoundIsXAPlaying(void)
+{
+    FUNCTION_MARKER(0x8006C180u, "SCUS_942.40");
+    return (uint8)SF_UPSTREAM_PLAYING_XA();
+}
+
 uint32 ClearMIDIMuteStatus(void)
 {
     FUNCTION_MARKER(0x800C5D34u, "SCUS_942.40");

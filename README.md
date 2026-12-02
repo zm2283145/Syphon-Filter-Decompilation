@@ -3,7 +3,7 @@
 [![ByteMatch](https://bytematch.dev/zm2283145/SyphonFilter-xport.svg?version=SCUS_942.40_MAIN&label=Main%20core%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/SyphonFilter-xport/SCUS_942.40_MAIN)
 
 The PS1 matching build produces a genuine objdiff report for ByteMatch.
-Current main-core coverage: **20,740 / 975,656 bytes (2.1257%)**, from 212
+Current main-core coverage: **20,852 / 975,656 bytes (2.1372%)**, from 214
 exactly matching C routines. Overlays and data are outside this scope.
 See [matching build](docs/MATCHING.md) and [tracker setup](docs/BYTEMATCH.md).
 Eight retail build entries share this code under the same ByteMatch project.
@@ -11,8 +11,8 @@ Each has independent fingerprints, regional linker bindings and a CI report.
 
 | Supplied build | Tracker version | Exact C routines | Main-core exact bytes |
 | --- | --- | ---: | ---: |
-| US supplied base | `SCUS_942.40_MAIN` | 212 | 20,740 / 975,656 (2.1257%) |
-| US v1.1 (identical executable) | `SCUS_942.40_REV1_MAIN` | 212 | 20,740 / 975,656 (2.1257%) |
+| US supplied base | `SCUS_942.40_MAIN` | 214 | 20,852 / 975,656 (2.1372%) |
+| US v1.1 (identical executable) | `SCUS_942.40_REV1_MAIN` | 214 | 20,852 / 975,656 (2.1372%) |
 | Japan | `SLPS_022.16_MAIN` | 176 | 17,432 / 975,968 (1.7861%) |
 | PAL English | `SCES_019.10_MAIN` | 174 | 17,340 / 977,116 (1.7746%) |
 | PAL French | `SCES_019.11_MAIN` | 175 | 17,360 / 975,400 (1.7798%) |
@@ -54,25 +54,25 @@ not every regional release or disc bearing the same version label.
   existing functions now occupy files identified by bounded original assertions.
 - All 35 confirmed original relative source paths represented; unassigned paths
   are explicitly labeled, uncompiled placeholders.
-- 212 camera, joystick, animation, frame, interface, texture, text,
+- 214 camera, joystick, animation, frame, interface, texture, text,
   pickup, target, physics, file, archive, list, memory, music, math, display, save and SDK
   routines reconstructed or reused and compared with original MIPS code,
-  including adapters and dispatch. 211 have prototype counterparts; one transform wrapper
+  including adapters and dispatch. 213 have prototype counterparts; one transform wrapper
   is verified only in the supplied retail builds.
-- All 212 compile and link to the exact supplied retail bytes at their
+- All 214 compile and link to the exact supplied retail bytes at their
   original addresses using the pinned PS1 toolchain.
-- The report lists 1,976 provisional main-core code spans: 212 matched
-  and 1,764 unmatched. Sixteen spans begin at explicitly unidentified boundaries
+- The report lists 1,977 provisional main-core code spans: 214 matched
+  and 1,763 unmatched. Seventeen spans begin at explicitly unidentified boundaries
   after reconstructed functions. This is not the final game function count.
 - Report units are build groups, not a count of original source files or tasks.
-  The measured 307 groups include unknown ranges containing many function spans.
+  The measured311 groups include unknown ranges containing many function spans.
 
-The upstream-first audit has verified 57 existing implementations, adding 3,460
+The upstream-first audit has verified 59 existing implementations, adding 3,572
 exact bytes. The [source census](docs/UPSTREAM_SOURCE_CENSUS.md) separately
 records source presence, duplicates, placeholders and remaining work. Its counts
 do not certify additional matching code.
 Existing upstream bodies remain the priority over new-function discovery.
-The current backlog contains 1,273 non-abort source work items. The historical
+The current backlog contains 1,271 non-abort source work items. The historical
 bounded256-byte CPU-leaf audit records25 raw-equal candidates,117 retained-source
 nonmatches and19 context blockers, not current unfulfilled routine counts.
 The SDK coordinate initializer now has a separately reconstructed exact native
@@ -95,6 +95,12 @@ Its complete100B body also independently matches all six distinct non-US builds;
 the600 regional verification bytes are not additional unique reconstructed C.
 The complete inline regional evidence is compact JSON under the unchanged
 1 MiB source-file cap; every historical decoded proof and claim is retained.
+The80B voice-field lookup preserves signed-low16 selector aliases and scans
+only bit positions0..23. Its two retained decompiler repairs are explicit,
+not unchanged-source equivalence. The32B XA query returns the genuine
+dependency's low8 bits, not a boolean. Its existing fullword getter now selects
+the independently observed US/prototype RAM word; that12B dependency receives
+no additional C matching credit.
 The unique complete168B pair disambiguates Off, whose standalone normalized
 shape is nonunique. Its regional counterparts are recorded separately.
 

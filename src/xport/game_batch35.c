@@ -862,7 +862,6 @@ uint32 sf_EGSDisplayNoSort()
 sint32 sf_SysSoundIsXAPlaying(void)
 {
     FUNCTION_MARKER(0x8006C180u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
     return (uint8)sub_800C60B4();
 }
 

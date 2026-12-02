@@ -1,0 +1,999 @@
+{
+  "status": "Eight tracked native/guest whole-C links exact and46 focused audio checks per host PASS/no skips; combined publication gates recorded separately.",
+  "prior_published_head": "5ec864baf17e62305498964973bee7b98a441ed2",
+  "functions": [
+    {
+      "name": "GetVoiceFromField",
+      "address": "0x800c3470",
+      "prototype": "0x800be96c",
+      "size": 80,
+      "prototype_size": 80,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "7e3540ea7cd2dc6b4aaa79b72bc7aaac01ea54863e100e1ba24874950b0f13a3",
+      "prototype_target_sha256": "d28e776e7081e6a8e1cefaf96296c089f3ca98491e73fe0a8e78eb0196a664ad"
+    },
+    {
+      "name": "SysSoundIsXAPlaying",
+      "address": "0x8006c180",
+      "prototype": "0x8006aac0",
+      "size": 32,
+      "prototype_size": 32,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "6c6f3df797671c751e583c19a40d052e3171192487a370897ae28d10f82fec26",
+      "prototype_target_sha256": "f3ec40f7343385f65878bdecdb93fc642286af7b9fc82e2cad437ff50df49d72"
+    }
+  ],
+  "new_exact_functions": 2,
+  "new_exact_bytes": 112,
+  "configured_exact_functions": 214,
+  "configured_exact_bytes": 20852,
+  "implementation_origin": "Own pinned retained SF1 bodies; explicit voice decompiler repairs, unchanged XA low8 wrapper; no peer C/header import.",
+  "upstream_reuse": {
+    "new_functions": 2,
+    "new_bytes": 112,
+    "total_functions": 59,
+    "total_bytes": 3572,
+    "evidence": [
+      {
+        "name": "GetVoiceFromField",
+        "upstream_name": "sub_800C3470",
+        "upstream_file": "src/game_batch34.c",
+        "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+        "upstream_definition_sha256": "195ef87a30d9b44ca5f0c6856cc808007e6e994655c7fefb6d3c6350b725a1b2",
+        "upstream_marker_image": "SCUS_942.40",
+        "native_definition_sha256": "7eaab91397126d18518eaa3d6232b750a778cb764e9b853ff2dcdac47ee7f543",
+        "guest_definition_sha256": "387b8beeaa19233ffe83b619ccd1cf2a83515b92a1041a92efbbf6f4c78fb4b3",
+        "retail": "0x800c3470",
+        "prototype": "0x800be96c",
+        "size": 80,
+        "argument_count": 2,
+        "returns_value": true,
+        "declared_native_signature": "int32_t GetVoiceFromField(int32_t mask, uint32_t selector)",
+        "declared_guest_signature": "sint32 sf_GetVoiceFromField(sint32 a1, uint32 a2)",
+        "body_transformations": [
+          "Own named complete80B entry in both authenticated originals; no peer C, ABI, SDK identity or another-game match imported.",
+          "Authored native mask/selector/found/voice/bits names and fullword port carriers. Examine only original bit positions0..23, count set bits from zero, compare with SIGNED low16 selector, return matching position or fullword-1. Upper mask bits do not become additional voices.",
+          "NOT unchanged retained-source equivalence: replace fd6 partially initialized LOBYTE(v4) carrier by a full signed shift at each loop head, and correct the retained unsigned/fullword selector comparison to the independently observed signed-low16 comparison. Selector65536 aliases0, not65536; selector65535 is negative, not voice65535.",
+          "Existing guest owner retained with the same two explicit repairs. Main independently links final tracked native AND guest whole80 in BOTH own originals, ordinary default CDK only. No RAM/callees/stack allocation or SDK allocator/voice-record type/capacity semantics inferred.",
+          "No assembly, volatile/barriers, constraints, fixed registers, padding, profile/flag/toolchain/matcher changes, forced ABI, new callee algorithm, table payload or runtime-success claim."
+        ],
+        "compiler": "gcc-2.7.2-cdk",
+        "target_sha256": "7e3540ea7cd2dc6b4aaa79b72bc7aaac01ea54863e100e1ba24874950b0f13a3",
+        "prototype_target_sha256": "d28e776e7081e6a8e1cefaf96296c089f3ca98491e73fe0a8e78eb0196a664ad",
+        "source_ownership": "unknown",
+        "original_locals_and_types": "not_recovered"
+      },
+      {
+        "name": "SysSoundIsXAPlaying",
+        "upstream_name": "sub_8006C180",
+        "upstream_file": "src/game_batch35.c",
+        "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+        "upstream_definition_sha256": "6f02ec6d119341e2acd146738e6a3005adbe3fe804d2447641c9b743e6273389",
+        "upstream_marker_image": "SCUS_942.40",
+        "native_definition_sha256": "81f984a94e2383df20ac31186a28bac2bc46a1f722d78d84ed8136de19c9cdc1",
+        "guest_definition_sha256": "412efa08a72a7a80f2a9a607db56d62a933aae7efcfba96c211e4797e7311b34",
+        "retail": "0x8006c180",
+        "prototype": "0x8006aac0",
+        "size": 32,
+        "argument_count": 0,
+        "returns_value": true,
+        "declared_native_signature": "int32_t SysSoundIsXAPlaying(void)",
+        "declared_guest_signature": "sint32 sf_SysSoundIsXAPlaying(void)",
+        "body_transformations": [
+          "Own complete32B wrapper, both MAP orders and actual JAL8 independently bind named PlayingXA12 in both authenticated originals before main's first ordinary C trial.",
+          "Unchanged retained low8 algorithm: request complete callee word and return only unsigned low8 through the existing signed32 port carrier. Not bool normalization: fullword256 returns0,511 returns255.",
+          "Preserve batch35 canonical guest owner; consolidate only the identical unlisted batch38 duplicate, independently pinned to the same fd6 body. It is not a second candidate or C credit.",
+          "Reuse existing sub_800C60B4 production getter, do not transplant worker fixture. Correct only its version-selected observed fullword RAM view: US8011642C from real bootGP80115C68+1988, prototype8010FD8C from bootGP8010F600+1932. Anonymous minimum4B word, no original global name/type/contents/allocation/owner or bool claim.",
+          "Native host wrapper and selected guest bridge both use that same existing corrected getter. Host builder selects its one canonical body only as an explicit reference dependency. Genuine12B getter bytes execute in the original oracle; ZERO additional getter C matching credit.",
+          "No assembly, volatile/barriers, constraints, fixed registers, padding, profile/flag/toolchain/matcher changes, forced ABI, new callee algorithm, table payload or runtime-success claim."
+        ],
+        "compiler": "gcc-2.7.2-cdk",
+        "target_sha256": "6c6f3df797671c751e583c19a40d052e3171192487a370897ae28d10f82fec26",
+        "prototype_target_sha256": "f3ec40f7343385f65878bdecdb93fc642286af7b9fc82e2cad437ff50df49d72",
+        "source_ownership": "unknown",
+        "original_locals_and_types": "not_recovered"
+      }
+    ]
+  },
+  "definition_consolidations": [
+    {
+      "name": "sf_SysSoundIsXAPlaying",
+      "before": 2,
+      "after": 1,
+      "retained_owner": "src/xport/game_batch35.c",
+      "removed_owner": "src/xport/game_batch38.c",
+      "removed_current_definition_sha256": "589430a9de47f682e0312bcf0c600030bc38668d24e5a8276b80d22f72d0745e",
+      "removed_upstream_definition_sha256": "6f02ec6d119341e2acd146738e6a3005adbe3fe804d2447641c9b743e6273389",
+      "removed_source_preserved_at_commit": "5ec864baf17e62305498964973bee7b98a441ed2",
+      "reason": "Identical unlisted duplicate; the production project compiles game_batch35.c only. Keep the existing verified owner without weakening duplicate detection or inferring original source-file ownership. Both original fd6 duplicate pins remain inline."
+    }
+  ],
+  "current_definitions": [
+    {
+      "path": "src/recovered/upstream_named_reuse.c",
+      "function": "GetVoiceFromField",
+      "definition_sha256": "7eaab91397126d18518eaa3d6232b750a778cb764e9b853ff2dcdac47ee7f543"
+    },
+    {
+      "path": "src/xport/game_batch34.c",
+      "function": "sf_GetVoiceFromField",
+      "definition_sha256": "387b8beeaa19233ffe83b619ccd1cf2a83515b92a1041a92efbbf6f4c78fb4b3"
+    },
+    {
+      "path": "src/recovered/upstream_named_reuse.c",
+      "function": "SysSoundIsXAPlaying",
+      "definition_sha256": "81f984a94e2383df20ac31186a28bac2bc46a1f722d78d84ed8136de19c9cdc1"
+    },
+    {
+      "path": "src/xport/game_batch35.c",
+      "function": "sf_SysSoundIsXAPlaying",
+      "definition_sha256": "412efa08a72a7a80f2a9a607db56d62a933aae7efcfba96c211e4797e7311b34"
+    }
+  ],
+  "original_source_origins": [
+    {
+      "commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "raw_file_sha256": "881d66cf64ebebacb5690b6c0206a975191854f83009e4a06121f9d8a2b7fdc8",
+      "definition": {
+        "path": "src/game_batch34.c",
+        "name": "sub_800C3470",
+        "start": 9412,
+        "end": 9835,
+        "line": 341,
+        "body_sha256": "195ef87a30d9b44ca5f0c6856cc808007e6e994655c7fefb6d3c6350b725a1b2",
+        "markers": [
+          {
+            "address": 2148283504,
+            "image": "SCUS_942.40"
+          }
+        ],
+        "identifier_address_hint": 2148283504,
+        "macro_template": false,
+        "explicit_abort_boundary": false,
+        "contains_abort_call": false,
+        "constant_return_only": false,
+        "empty_body": false
+      }
+    },
+    {
+      "commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "raw_file_sha256": "f734c38a1c42308f85be78bc202cfa98d822c0991c6f16de0a6345db83f93bd7",
+      "definition": {
+        "path": "src/game_batch35.c",
+        "name": "sub_8006C180",
+        "start": 29684,
+        "end": 29878,
+        "line": 987,
+        "body_sha256": "6f02ec6d119341e2acd146738e6a3005adbe3fe804d2447641c9b743e6273389",
+        "markers": [
+          {
+            "address": 2147926400,
+            "image": "SCUS_942.40"
+          }
+        ],
+        "identifier_address_hint": 2147926400,
+        "macro_template": false,
+        "explicit_abort_boundary": false,
+        "contains_abort_call": false,
+        "constant_return_only": false,
+        "empty_body": false
+      }
+    }
+  ],
+  "XA_entry_and_dependency_role_evidence": {
+    "map_sha256": "b9a37cd5c91c29698b4f7fc35dd3bc712b360125f5c804678f53601b988eb85f",
+    "both3798_MAP_orders_agree": true,
+    "exact_retained_duplicate_pins": [
+      {
+        "path": "src/game_batch35.c",
+        "name": "sub_8006C180",
+        "start": 29684,
+        "end": 29878,
+        "line": 987,
+        "body_sha256": "6f02ec6d119341e2acd146738e6a3005adbe3fe804d2447641c9b743e6273389",
+        "markers": [
+          {
+            "address": 2147926400,
+            "image": "SCUS_942.40"
+          }
+        ],
+        "identifier_address_hint": 2147926400,
+        "macro_template": false,
+        "explicit_abort_boundary": false,
+        "contains_abort_call": false,
+        "constant_return_only": false,
+        "empty_body": false
+      },
+      {
+        "path": "src/game_batch38.c",
+        "name": "sub_8006C180",
+        "start": 28605,
+        "end": 28799,
+        "line": 977,
+        "body_sha256": "6f02ec6d119341e2acd146738e6a3005adbe3fe804d2447641c9b743e6273389",
+        "markers": [
+          {
+            "address": 2147926400,
+            "image": "SCUS_942.40"
+          }
+        ],
+        "identifier_address_hint": 2147926400,
+        "macro_template": false,
+        "explicit_abort_boundary": false,
+        "contains_abort_call": false,
+        "constant_return_only": false,
+        "empty_body": false
+      }
+    ],
+    "canonical_owner": "src/xport/game_batch35.c",
+    "current_US212_spans_disjoint": true,
+    "versions": [
+      {
+        "build": "retail-1.0",
+        "address": "0x8006c180",
+        "size": 32,
+        "target_sha256": "6c6f3df797671c751e583c19a40d052e3171192487a370897ae28d10f82fec26",
+        "whole_unmodified_unique": true,
+        "all8_instructions_reachable": true,
+        "return_offset": 24,
+        "real_SP_delay_offset": 28,
+        "low8_only_not_boolean": true,
+        "genuine_call": {
+          "offset": 8,
+          "target": 2148294836
+        },
+        "getter_address": "0x800c60b4",
+        "getter_reference_size": 12,
+        "getter_reference_sha256": "94cd31f94d88175ccccaf301fc2040dc1dc1ee4ba12a1e806e1ff077374a9c60",
+        "real_boot_GP": "0x80115c68",
+        "getter_LW_GP_offset": 1988,
+        "anonymous_minimum4_word_address": "0x8011642c",
+        "getter_C_credit": 0,
+        "original_word_global_type_contents_or_owner_claim": false
+      },
+      {
+        "build": "prototype-1998-11-11",
+        "address": "0x8006aac0",
+        "size": 32,
+        "target_sha256": "f3ec40f7343385f65878bdecdb93fc642286af7b9fc82e2cad437ff50df49d72",
+        "whole_unmodified_unique": true,
+        "all8_instructions_reachable": true,
+        "return_offset": 24,
+        "real_SP_delay_offset": 28,
+        "low8_only_not_boolean": true,
+        "genuine_call": {
+          "offset": 8,
+          "target": 2148274692
+        },
+        "getter_address": "0x800c1204",
+        "getter_reference_size": 12,
+        "getter_reference_sha256": "854a73a403d0b03ea43f06766a8ad85f40bb42997953651abdd34d621bd1babe",
+        "real_boot_GP": "0x8010f600",
+        "getter_LW_GP_offset": 1932,
+        "anonymous_minimum4_word_address": "0x8010fd8c",
+        "getter_C_credit": 0,
+        "original_word_global_type_contents_or_owner_claim": false
+      }
+    ],
+    "required_existing_guest_dependency_fix": "Version-select existing getter's observed word view; preserve full32 read/return, no new SDK algorithm or12B C credit."
+  },
+  "validation": {
+    "integrated_tracked_source_C_probes": [
+      {
+        "name": "GetVoiceFromField",
+        "build": "retail-1.0",
+        "input": {
+          "executable": "analysis/retail-1.0/extracted/SCUS_942.40",
+          "sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+          "load_address": "0x80010000",
+          "global_pointer": "0x80115C68"
+        },
+        "target": {
+          "address": "0x800C3470",
+          "size": 80,
+          "sha256": "7e3540ea7cd2dc6b4aaa79b72bc7aaac01ea54863e100e1ba24874950b0f13a3",
+          "rodata": null
+        },
+        "source": {
+          "path": "src/recovered/upstream_named_reuse.c",
+          "body_sha256": "7eaab91397126d18518eaa3d6232b750a778cb764e9b853ff2dcdac47ee7f543",
+          "header": "include/sf/upstream_reuse_context.h",
+          "header_sha256": "a685921f0325dc21d55957ed24ea288d145e57a4bf40632f7af97659977ba05d",
+          "preprocessed_sha256": "7f1f972040dba5606fdd5aec9c19451a27292273b559c2e12dfae4927b0dbb7b"
+        },
+        "settings": {
+          "compiler_flags": [
+            "-quiet",
+            "-O2",
+            "-G8",
+            "-mips1",
+            "-mcpu=3000",
+            "-msoft-float"
+          ],
+          "assembler_version": "2.77",
+          "defines": [
+            "SF_PS1_MATCHING"
+          ]
+        },
+        "toolchain": {
+          "compilers": {
+            "gcc-2.7.2-cdk": {
+              "archive_sha256": "42bb0df96db11a9b5d2e23d78bdc962791f40046280d3d360da93fe5eef6f0bb",
+              "cc1_sha256": "90db2db7bcfe372244ca4d9785a7bfbf7613d711f69ee3bfe6c91d82a85e611d"
+            }
+          },
+          "maspsx_commit": "2ef6e9cdd32a08d63955bd1982cb07d2c9e912fc",
+          "maspsx_adapter_sha256": "d24837207719df5f8a12b462c470e3945edd9760fda41093046066c200a541c4"
+        },
+        "bindings": {
+          "config_path": "local/round48-integrated-probe-config.json",
+          "config_sha256": "e6714d990cee08f211602087562124c20bf73b054051146ae816628d7c8deed9",
+          "recovered_manifest_sha256": "97bdc7936de195c1579e6ef5fafbceb7ca73345f7928504e34631a96f28ec1a1",
+          "code_scope_start": "0x8001457c",
+          "code_scope_end_exclusive": "0x801028a4",
+          "linker_sha256": "e5a5ffc745c04d1c35bbd83f93d4b755ecc7b21beecbb17dd35b6e27b2ee7a2e",
+          "omitted_unreviewed_prototype_symbols": []
+        },
+        "trial": {
+          "id": "gcc-2.7.2-cdk",
+          "compiler": "gcc-2.7.2-cdk",
+          "compiler_extra_flags": [],
+          "assembler_flags": [],
+          "exact": true,
+          "status": "compared",
+          "code": {
+            "target_size": 80,
+            "compiled_size": 80,
+            "target_sha256": "7e3540ea7cd2dc6b4aaa79b72bc7aaac01ea54863e100e1ba24874950b0f13a3",
+            "compiled_sha256": "7e3540ea7cd2dc6b4aaa79b72bc7aaac01ea54863e100e1ba24874950b0f13a3",
+            "exact": true,
+            "equal_words": 20,
+            "total_word_positions": 20,
+            "word_match_percent": 100.0,
+            "word_difference_offsets": []
+          },
+          "rodata": null,
+          "artifact_elf": "local/probes/round48-tracked-GetVoiceFromField-retail-1.0/gcc-2.7.2-cdk/function.elf"
+        }
+      },
+      {
+        "name": "GetVoiceFromField",
+        "build": "prototype-1998-11-11",
+        "input": {
+          "executable": "analysis/prototype-1998-11-11/extracted/SCUS_942.40",
+          "sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85",
+          "load_address": "0x80010000",
+          "global_pointer": "0x8010F600"
+        },
+        "target": {
+          "address": "0x800BE96C",
+          "size": 80,
+          "sha256": "d28e776e7081e6a8e1cefaf96296c089f3ca98491e73fe0a8e78eb0196a664ad",
+          "rodata": null
+        },
+        "source": {
+          "path": "src/recovered/upstream_named_reuse.c",
+          "body_sha256": "7eaab91397126d18518eaa3d6232b750a778cb764e9b853ff2dcdac47ee7f543",
+          "header": "include/sf/upstream_reuse_context.h",
+          "header_sha256": "a685921f0325dc21d55957ed24ea288d145e57a4bf40632f7af97659977ba05d",
+          "preprocessed_sha256": "7f1f972040dba5606fdd5aec9c19451a27292273b559c2e12dfae4927b0dbb7b"
+        },
+        "settings": {
+          "compiler_flags": [
+            "-quiet",
+            "-O2",
+            "-G8",
+            "-mips1",
+            "-mcpu=3000",
+            "-msoft-float"
+          ],
+          "assembler_version": "2.77",
+          "defines": [
+            "SF_PS1_MATCHING",
+            "SF_PROTOTYPE_19981111"
+          ]
+        },
+        "toolchain": {
+          "compilers": {
+            "gcc-2.7.2-cdk": {
+              "archive_sha256": "42bb0df96db11a9b5d2e23d78bdc962791f40046280d3d360da93fe5eef6f0bb",
+              "cc1_sha256": "90db2db7bcfe372244ca4d9785a7bfbf7613d711f69ee3bfe6c91d82a85e611d"
+            }
+          },
+          "maspsx_commit": "2ef6e9cdd32a08d63955bd1982cb07d2c9e912fc",
+          "maspsx_adapter_sha256": "d24837207719df5f8a12b462c470e3945edd9760fda41093046066c200a541c4"
+        },
+        "bindings": {
+          "config_path": "local/round48-integrated-probe-config.json",
+          "config_sha256": "e6714d990cee08f211602087562124c20bf73b054051146ae816628d7c8deed9",
+          "recovered_manifest_sha256": "97bdc7936de195c1579e6ef5fafbceb7ca73345f7928504e34631a96f28ec1a1",
+          "code_scope_start": "0x8001457c",
+          "code_scope_end_exclusive": "0x801028a4",
+          "linker_sha256": "0e52120c4db90dcd92c700210cc46662b27f00f7ff595c22d3ad0a0c3247cab2",
+          "omitted_unreviewed_prototype_symbols": [
+            "sf_transform_apply_matrix",
+            "sf_transform_normalize",
+            "sub_80019B94"
+          ]
+        },
+        "trial": {
+          "id": "gcc-2.7.2-cdk",
+          "compiler": "gcc-2.7.2-cdk",
+          "compiler_extra_flags": [],
+          "assembler_flags": [],
+          "exact": true,
+          "status": "compared",
+          "code": {
+            "target_size": 80,
+            "compiled_size": 80,
+            "target_sha256": "d28e776e7081e6a8e1cefaf96296c089f3ca98491e73fe0a8e78eb0196a664ad",
+            "compiled_sha256": "d28e776e7081e6a8e1cefaf96296c089f3ca98491e73fe0a8e78eb0196a664ad",
+            "exact": true,
+            "equal_words": 20,
+            "total_word_positions": 20,
+            "word_match_percent": 100.0,
+            "word_difference_offsets": []
+          },
+          "rodata": null,
+          "artifact_elf": "local/probes/round48-tracked-GetVoiceFromField-prototype-1998-11-11/gcc-2.7.2-cdk/function.elf"
+        }
+      },
+      {
+        "name": "sf_GetVoiceFromField",
+        "build": "retail-1.0",
+        "input": {
+          "executable": "analysis/retail-1.0/extracted/SCUS_942.40",
+          "sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+          "load_address": "0x80010000",
+          "global_pointer": "0x80115C68"
+        },
+        "target": {
+          "address": "0x800C3470",
+          "size": 80,
+          "sha256": "7e3540ea7cd2dc6b4aaa79b72bc7aaac01ea54863e100e1ba24874950b0f13a3",
+          "rodata": null
+        },
+        "source": {
+          "path": "src/xport/game_batch34.c",
+          "body_sha256": "387b8beeaa19233ffe83b619ccd1cf2a83515b92a1041a92efbbf6f4c78fb4b3",
+          "header": "include/sf/upstream_reuse_context.h",
+          "header_sha256": "a685921f0325dc21d55957ed24ea288d145e57a4bf40632f7af97659977ba05d",
+          "preprocessed_sha256": "d171fe700d49ce95e1ba730c722ee854009b476424cd3e4bb15e1269465a9d4f"
+        },
+        "settings": {
+          "compiler_flags": [
+            "-quiet",
+            "-O2",
+            "-G8",
+            "-mips1",
+            "-mcpu=3000",
+            "-msoft-float"
+          ],
+          "assembler_version": "2.77",
+          "defines": [
+            "SF_PS1_MATCHING"
+          ]
+        },
+        "toolchain": {
+          "compilers": {
+            "gcc-2.7.2-cdk": {
+              "archive_sha256": "42bb0df96db11a9b5d2e23d78bdc962791f40046280d3d360da93fe5eef6f0bb",
+              "cc1_sha256": "90db2db7bcfe372244ca4d9785a7bfbf7613d711f69ee3bfe6c91d82a85e611d"
+            }
+          },
+          "maspsx_commit": "2ef6e9cdd32a08d63955bd1982cb07d2c9e912fc",
+          "maspsx_adapter_sha256": "d24837207719df5f8a12b462c470e3945edd9760fda41093046066c200a541c4"
+        },
+        "bindings": {
+          "config_path": "local/round48-integrated-probe-config.json",
+          "config_sha256": "e6714d990cee08f211602087562124c20bf73b054051146ae816628d7c8deed9",
+          "recovered_manifest_sha256": "97bdc7936de195c1579e6ef5fafbceb7ca73345f7928504e34631a96f28ec1a1",
+          "code_scope_start": "0x8001457c",
+          "code_scope_end_exclusive": "0x801028a4",
+          "linker_sha256": "e5a5ffc745c04d1c35bbd83f93d4b755ecc7b21beecbb17dd35b6e27b2ee7a2e",
+          "omitted_unreviewed_prototype_symbols": []
+        },
+        "trial": {
+          "id": "gcc-2.7.2-cdk",
+          "compiler": "gcc-2.7.2-cdk",
+          "compiler_extra_flags": [],
+          "assembler_flags": [],
+          "exact": true,
+          "status": "compared",
+          "code": {
+            "target_size": 80,
+            "compiled_size": 80,
+            "target_sha256": "7e3540ea7cd2dc6b4aaa79b72bc7aaac01ea54863e100e1ba24874950b0f13a3",
+            "compiled_sha256": "7e3540ea7cd2dc6b4aaa79b72bc7aaac01ea54863e100e1ba24874950b0f13a3",
+            "exact": true,
+            "equal_words": 20,
+            "total_word_positions": 20,
+            "word_match_percent": 100.0,
+            "word_difference_offsets": []
+          },
+          "rodata": null,
+          "artifact_elf": "local/probes/round48-tracked-sf_GetVoiceFromField-retail-1.0/gcc-2.7.2-cdk/function.elf"
+        }
+      },
+      {
+        "name": "sf_GetVoiceFromField",
+        "build": "prototype-1998-11-11",
+        "input": {
+          "executable": "analysis/prototype-1998-11-11/extracted/SCUS_942.40",
+          "sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85",
+          "load_address": "0x80010000",
+          "global_pointer": "0x8010F600"
+        },
+        "target": {
+          "address": "0x800BE96C",
+          "size": 80,
+          "sha256": "d28e776e7081e6a8e1cefaf96296c089f3ca98491e73fe0a8e78eb0196a664ad",
+          "rodata": null
+        },
+        "source": {
+          "path": "src/xport/game_batch34.c",
+          "body_sha256": "387b8beeaa19233ffe83b619ccd1cf2a83515b92a1041a92efbbf6f4c78fb4b3",
+          "header": "include/sf/upstream_reuse_context.h",
+          "header_sha256": "a685921f0325dc21d55957ed24ea288d145e57a4bf40632f7af97659977ba05d",
+          "preprocessed_sha256": "d171fe700d49ce95e1ba730c722ee854009b476424cd3e4bb15e1269465a9d4f"
+        },
+        "settings": {
+          "compiler_flags": [
+            "-quiet",
+            "-O2",
+            "-G8",
+            "-mips1",
+            "-mcpu=3000",
+            "-msoft-float"
+          ],
+          "assembler_version": "2.77",
+          "defines": [
+            "SF_PS1_MATCHING",
+            "SF_PROTOTYPE_19981111"
+          ]
+        },
+        "toolchain": {
+          "compilers": {
+            "gcc-2.7.2-cdk": {
+              "archive_sha256": "42bb0df96db11a9b5d2e23d78bdc962791f40046280d3d360da93fe5eef6f0bb",
+              "cc1_sha256": "90db2db7bcfe372244ca4d9785a7bfbf7613d711f69ee3bfe6c91d82a85e611d"
+            }
+          },
+          "maspsx_commit": "2ef6e9cdd32a08d63955bd1982cb07d2c9e912fc",
+          "maspsx_adapter_sha256": "d24837207719df5f8a12b462c470e3945edd9760fda41093046066c200a541c4"
+        },
+        "bindings": {
+          "config_path": "local/round48-integrated-probe-config.json",
+          "config_sha256": "e6714d990cee08f211602087562124c20bf73b054051146ae816628d7c8deed9",
+          "recovered_manifest_sha256": "97bdc7936de195c1579e6ef5fafbceb7ca73345f7928504e34631a96f28ec1a1",
+          "code_scope_start": "0x8001457c",
+          "code_scope_end_exclusive": "0x801028a4",
+          "linker_sha256": "0e52120c4db90dcd92c700210cc46662b27f00f7ff595c22d3ad0a0c3247cab2",
+          "omitted_unreviewed_prototype_symbols": [
+            "sf_transform_apply_matrix",
+            "sf_transform_normalize",
+            "sub_80019B94"
+          ]
+        },
+        "trial": {
+          "id": "gcc-2.7.2-cdk",
+          "compiler": "gcc-2.7.2-cdk",
+          "compiler_extra_flags": [],
+          "assembler_flags": [],
+          "exact": true,
+          "status": "compared",
+          "code": {
+            "target_size": 80,
+            "compiled_size": 80,
+            "target_sha256": "d28e776e7081e6a8e1cefaf96296c089f3ca98491e73fe0a8e78eb0196a664ad",
+            "compiled_sha256": "d28e776e7081e6a8e1cefaf96296c089f3ca98491e73fe0a8e78eb0196a664ad",
+            "exact": true,
+            "equal_words": 20,
+            "total_word_positions": 20,
+            "word_match_percent": 100.0,
+            "word_difference_offsets": []
+          },
+          "rodata": null,
+          "artifact_elf": "local/probes/round48-tracked-sf_GetVoiceFromField-prototype-1998-11-11/gcc-2.7.2-cdk/function.elf"
+        }
+      },
+      {
+        "name": "SysSoundIsXAPlaying",
+        "build": "retail-1.0",
+        "input": {
+          "executable": "analysis/retail-1.0/extracted/SCUS_942.40",
+          "sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+          "load_address": "0x80010000",
+          "global_pointer": "0x80115C68"
+        },
+        "target": {
+          "address": "0x8006C180",
+          "size": 32,
+          "sha256": "6c6f3df797671c751e583c19a40d052e3171192487a370897ae28d10f82fec26",
+          "rodata": null
+        },
+        "source": {
+          "path": "src/recovered/upstream_named_reuse.c",
+          "body_sha256": "81f984a94e2383df20ac31186a28bac2bc46a1f722d78d84ed8136de19c9cdc1",
+          "header": "include/sf/upstream_reuse_context.h",
+          "header_sha256": "a685921f0325dc21d55957ed24ea288d145e57a4bf40632f7af97659977ba05d",
+          "preprocessed_sha256": "cb36b2de7fa14de20a2b59bcaedb02dc33d7468a00a002f3743238169e6f753f"
+        },
+        "settings": {
+          "compiler_flags": [
+            "-quiet",
+            "-O2",
+            "-G8",
+            "-mips1",
+            "-mcpu=3000",
+            "-msoft-float"
+          ],
+          "assembler_version": "2.77",
+          "defines": [
+            "SF_PS1_MATCHING"
+          ]
+        },
+        "toolchain": {
+          "compilers": {
+            "gcc-2.7.2-cdk": {
+              "archive_sha256": "42bb0df96db11a9b5d2e23d78bdc962791f40046280d3d360da93fe5eef6f0bb",
+              "cc1_sha256": "90db2db7bcfe372244ca4d9785a7bfbf7613d711f69ee3bfe6c91d82a85e611d"
+            }
+          },
+          "maspsx_commit": "2ef6e9cdd32a08d63955bd1982cb07d2c9e912fc",
+          "maspsx_adapter_sha256": "d24837207719df5f8a12b462c470e3945edd9760fda41093046066c200a541c4"
+        },
+        "bindings": {
+          "config_path": "local/round48-integrated-probe-config.json",
+          "config_sha256": "e6714d990cee08f211602087562124c20bf73b054051146ae816628d7c8deed9",
+          "recovered_manifest_sha256": "97bdc7936de195c1579e6ef5fafbceb7ca73345f7928504e34631a96f28ec1a1",
+          "code_scope_start": "0x8001457c",
+          "code_scope_end_exclusive": "0x801028a4",
+          "linker_sha256": "dd691d592c796953d0a894d2cadc5b1b59ca37027a8c090a90327de4f1a3c9d4",
+          "omitted_unreviewed_prototype_symbols": []
+        },
+        "trial": {
+          "id": "gcc-2.7.2-cdk",
+          "compiler": "gcc-2.7.2-cdk",
+          "compiler_extra_flags": [],
+          "assembler_flags": [],
+          "exact": true,
+          "status": "compared",
+          "code": {
+            "target_size": 32,
+            "compiled_size": 32,
+            "target_sha256": "6c6f3df797671c751e583c19a40d052e3171192487a370897ae28d10f82fec26",
+            "compiled_sha256": "6c6f3df797671c751e583c19a40d052e3171192487a370897ae28d10f82fec26",
+            "exact": true,
+            "equal_words": 8,
+            "total_word_positions": 8,
+            "word_match_percent": 100.0,
+            "word_difference_offsets": []
+          },
+          "rodata": null,
+          "artifact_elf": "local/probes/round48-tracked-SysSoundIsXAPlaying-retail-1.0/gcc-2.7.2-cdk/function.elf"
+        }
+      },
+      {
+        "name": "SysSoundIsXAPlaying",
+        "build": "prototype-1998-11-11",
+        "input": {
+          "executable": "analysis/prototype-1998-11-11/extracted/SCUS_942.40",
+          "sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85",
+          "load_address": "0x80010000",
+          "global_pointer": "0x8010F600"
+        },
+        "target": {
+          "address": "0x8006AAC0",
+          "size": 32,
+          "sha256": "f3ec40f7343385f65878bdecdb93fc642286af7b9fc82e2cad437ff50df49d72",
+          "rodata": null
+        },
+        "source": {
+          "path": "src/recovered/upstream_named_reuse.c",
+          "body_sha256": "81f984a94e2383df20ac31186a28bac2bc46a1f722d78d84ed8136de19c9cdc1",
+          "header": "include/sf/upstream_reuse_context.h",
+          "header_sha256": "a685921f0325dc21d55957ed24ea288d145e57a4bf40632f7af97659977ba05d",
+          "preprocessed_sha256": "cb36b2de7fa14de20a2b59bcaedb02dc33d7468a00a002f3743238169e6f753f"
+        },
+        "settings": {
+          "compiler_flags": [
+            "-quiet",
+            "-O2",
+            "-G8",
+            "-mips1",
+            "-mcpu=3000",
+            "-msoft-float"
+          ],
+          "assembler_version": "2.77",
+          "defines": [
+            "SF_PS1_MATCHING",
+            "SF_PROTOTYPE_19981111"
+          ]
+        },
+        "toolchain": {
+          "compilers": {
+            "gcc-2.7.2-cdk": {
+              "archive_sha256": "42bb0df96db11a9b5d2e23d78bdc962791f40046280d3d360da93fe5eef6f0bb",
+              "cc1_sha256": "90db2db7bcfe372244ca4d9785a7bfbf7613d711f69ee3bfe6c91d82a85e611d"
+            }
+          },
+          "maspsx_commit": "2ef6e9cdd32a08d63955bd1982cb07d2c9e912fc",
+          "maspsx_adapter_sha256": "d24837207719df5f8a12b462c470e3945edd9760fda41093046066c200a541c4"
+        },
+        "bindings": {
+          "config_path": "local/round48-integrated-probe-config.json",
+          "config_sha256": "e6714d990cee08f211602087562124c20bf73b054051146ae816628d7c8deed9",
+          "recovered_manifest_sha256": "97bdc7936de195c1579e6ef5fafbceb7ca73345f7928504e34631a96f28ec1a1",
+          "code_scope_start": "0x8001457c",
+          "code_scope_end_exclusive": "0x801028a4",
+          "linker_sha256": "d32b8802e26d072782cc30bf3f9d06ae6dd731fa9e70f2de75fc2c0de470ed8c",
+          "omitted_unreviewed_prototype_symbols": [
+            "sf_transform_apply_matrix",
+            "sf_transform_normalize",
+            "sub_80019B94"
+          ]
+        },
+        "trial": {
+          "id": "gcc-2.7.2-cdk",
+          "compiler": "gcc-2.7.2-cdk",
+          "compiler_extra_flags": [],
+          "assembler_flags": [],
+          "exact": true,
+          "status": "compared",
+          "code": {
+            "target_size": 32,
+            "compiled_size": 32,
+            "target_sha256": "f3ec40f7343385f65878bdecdb93fc642286af7b9fc82e2cad437ff50df49d72",
+            "compiled_sha256": "f3ec40f7343385f65878bdecdb93fc642286af7b9fc82e2cad437ff50df49d72",
+            "exact": true,
+            "equal_words": 8,
+            "total_word_positions": 8,
+            "word_match_percent": 100.0,
+            "word_difference_offsets": []
+          },
+          "rodata": null,
+          "artifact_elf": "local/probes/round48-tracked-SysSoundIsXAPlaying-prototype-1998-11-11/gcc-2.7.2-cdk/function.elf"
+        }
+      },
+      {
+        "name": "sf_SysSoundIsXAPlaying",
+        "build": "retail-1.0",
+        "input": {
+          "executable": "analysis/retail-1.0/extracted/SCUS_942.40",
+          "sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+          "load_address": "0x80010000",
+          "global_pointer": "0x80115C68"
+        },
+        "target": {
+          "address": "0x8006C180",
+          "size": 32,
+          "sha256": "6c6f3df797671c751e583c19a40d052e3171192487a370897ae28d10f82fec26",
+          "rodata": null
+        },
+        "source": {
+          "path": "src/xport/game_batch35.c",
+          "body_sha256": "412efa08a72a7a80f2a9a607db56d62a933aae7efcfba96c211e4797e7311b34",
+          "header": "include/sf/upstream_reuse_context.h",
+          "header_sha256": "a685921f0325dc21d55957ed24ea288d145e57a4bf40632f7af97659977ba05d",
+          "preprocessed_sha256": "74f5e547b869b3e3b84ea852a6b41bad56a0fa14f36ce33c7b41110f64751f16"
+        },
+        "settings": {
+          "compiler_flags": [
+            "-quiet",
+            "-O2",
+            "-G8",
+            "-mips1",
+            "-mcpu=3000",
+            "-msoft-float"
+          ],
+          "assembler_version": "2.77",
+          "defines": [
+            "SF_PS1_MATCHING"
+          ]
+        },
+        "toolchain": {
+          "compilers": {
+            "gcc-2.7.2-cdk": {
+              "archive_sha256": "42bb0df96db11a9b5d2e23d78bdc962791f40046280d3d360da93fe5eef6f0bb",
+              "cc1_sha256": "90db2db7bcfe372244ca4d9785a7bfbf7613d711f69ee3bfe6c91d82a85e611d"
+            }
+          },
+          "maspsx_commit": "2ef6e9cdd32a08d63955bd1982cb07d2c9e912fc",
+          "maspsx_adapter_sha256": "d24837207719df5f8a12b462c470e3945edd9760fda41093046066c200a541c4"
+        },
+        "bindings": {
+          "config_path": "local/round48-integrated-probe-config.json",
+          "config_sha256": "e6714d990cee08f211602087562124c20bf73b054051146ae816628d7c8deed9",
+          "recovered_manifest_sha256": "97bdc7936de195c1579e6ef5fafbceb7ca73345f7928504e34631a96f28ec1a1",
+          "code_scope_start": "0x8001457c",
+          "code_scope_end_exclusive": "0x801028a4",
+          "linker_sha256": "dd691d592c796953d0a894d2cadc5b1b59ca37027a8c090a90327de4f1a3c9d4",
+          "omitted_unreviewed_prototype_symbols": []
+        },
+        "trial": {
+          "id": "gcc-2.7.2-cdk",
+          "compiler": "gcc-2.7.2-cdk",
+          "compiler_extra_flags": [],
+          "assembler_flags": [],
+          "exact": true,
+          "status": "compared",
+          "code": {
+            "target_size": 32,
+            "compiled_size": 32,
+            "target_sha256": "6c6f3df797671c751e583c19a40d052e3171192487a370897ae28d10f82fec26",
+            "compiled_sha256": "6c6f3df797671c751e583c19a40d052e3171192487a370897ae28d10f82fec26",
+            "exact": true,
+            "equal_words": 8,
+            "total_word_positions": 8,
+            "word_match_percent": 100.0,
+            "word_difference_offsets": []
+          },
+          "rodata": null,
+          "artifact_elf": "local/probes/round48-tracked-sf_SysSoundIsXAPlaying-retail-1.0/gcc-2.7.2-cdk/function.elf"
+        }
+      },
+      {
+        "name": "sf_SysSoundIsXAPlaying",
+        "build": "prototype-1998-11-11",
+        "input": {
+          "executable": "analysis/prototype-1998-11-11/extracted/SCUS_942.40",
+          "sha256": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85",
+          "load_address": "0x80010000",
+          "global_pointer": "0x8010F600"
+        },
+        "target": {
+          "address": "0x8006AAC0",
+          "size": 32,
+          "sha256": "f3ec40f7343385f65878bdecdb93fc642286af7b9fc82e2cad437ff50df49d72",
+          "rodata": null
+        },
+        "source": {
+          "path": "src/xport/game_batch35.c",
+          "body_sha256": "412efa08a72a7a80f2a9a607db56d62a933aae7efcfba96c211e4797e7311b34",
+          "header": "include/sf/upstream_reuse_context.h",
+          "header_sha256": "a685921f0325dc21d55957ed24ea288d145e57a4bf40632f7af97659977ba05d",
+          "preprocessed_sha256": "74f5e547b869b3e3b84ea852a6b41bad56a0fa14f36ce33c7b41110f64751f16"
+        },
+        "settings": {
+          "compiler_flags": [
+            "-quiet",
+            "-O2",
+            "-G8",
+            "-mips1",
+            "-mcpu=3000",
+            "-msoft-float"
+          ],
+          "assembler_version": "2.77",
+          "defines": [
+            "SF_PS1_MATCHING",
+            "SF_PROTOTYPE_19981111"
+          ]
+        },
+        "toolchain": {
+          "compilers": {
+            "gcc-2.7.2-cdk": {
+              "archive_sha256": "42bb0df96db11a9b5d2e23d78bdc962791f40046280d3d360da93fe5eef6f0bb",
+              "cc1_sha256": "90db2db7bcfe372244ca4d9785a7bfbf7613d711f69ee3bfe6c91d82a85e611d"
+            }
+          },
+          "maspsx_commit": "2ef6e9cdd32a08d63955bd1982cb07d2c9e912fc",
+          "maspsx_adapter_sha256": "d24837207719df5f8a12b462c470e3945edd9760fda41093046066c200a541c4"
+        },
+        "bindings": {
+          "config_path": "local/round48-integrated-probe-config.json",
+          "config_sha256": "e6714d990cee08f211602087562124c20bf73b054051146ae816628d7c8deed9",
+          "recovered_manifest_sha256": "97bdc7936de195c1579e6ef5fafbceb7ca73345f7928504e34631a96f28ec1a1",
+          "code_scope_start": "0x8001457c",
+          "code_scope_end_exclusive": "0x801028a4",
+          "linker_sha256": "d32b8802e26d072782cc30bf3f9d06ae6dd731fa9e70f2de75fc2c0de470ed8c",
+          "omitted_unreviewed_prototype_symbols": [
+            "sf_transform_apply_matrix",
+            "sf_transform_normalize",
+            "sub_80019B94"
+          ]
+        },
+        "trial": {
+          "id": "gcc-2.7.2-cdk",
+          "compiler": "gcc-2.7.2-cdk",
+          "compiler_extra_flags": [],
+          "assembler_flags": [],
+          "exact": true,
+          "status": "compared",
+          "code": {
+            "target_size": 32,
+            "compiled_size": 32,
+            "target_sha256": "f3ec40f7343385f65878bdecdb93fc642286af7b9fc82e2cad437ff50df49d72",
+            "compiled_sha256": "f3ec40f7343385f65878bdecdb93fc642286af7b9fc82e2cad437ff50df49d72",
+            "exact": true,
+            "equal_words": 8,
+            "total_word_positions": 8,
+            "word_match_percent": 100.0,
+            "word_difference_offsets": []
+          },
+          "rodata": null,
+          "artifact_elf": "local/probes/round48-tracked-sf_SysSoundIsXAPlaying-prototype-1998-11-11/gcc-2.7.2-cdk/function.elf"
+        }
+      }
+    ],
+    "status": "Complete original/native/guest/dispatcher behavior verified using the corrected existing production getter; all8 reports/fresh/source-only/remote publication are separate gates.",
+    "focused_audio_checks": {
+      "windows": {
+        "passed": 46,
+        "seconds": 61.11,
+        "skipped": 0
+      },
+      "linux": {
+        "passed": 46,
+        "seconds": 82.66,
+        "skipped": 0
+      }
+    },
+    "initial_host_diagnostic": "Initial Windows32 checks passed;14 direct guest symbol lookups failed solely because normal SF_TEST_EXPORT declarations were missing. Added two existing-pattern host-only export declarations without changing either C body; final both-host46 checks pass. Initial failure log retained privately. Linux initially46 passed as symbols are exported normally."
+  },
+  "original_comparisons": {
+    "new": 19584,
+    "cumulative": 2755722,
+    "scope": "Confirmed once across hosts: two routines x3 paths x3 supplied input instances x(1024 low+64 high-window cases), counted once across hosts. Two distinct executable hashes, not three. Micro-regressions, reruns, guards, worker fixture/caller cases and12B reference callee excluded."
+  },
+  "regional_scope": "No new regional configuration/credit. Separate private20/48 wrapper proofs are blocked by incomplete provisional inventory boundaries; untouched/uncredited.",
+  "excluded_private_GPU": "SetDrawMove96 whole C privately exact in both originals, but current SDK guest adapter ownership/returned-word compatibility requires separate integration review. Zero credit in this batch.",
+  "holds": "Stereo68,Reset40,Mark closed40/mapped48,Remove100,Find196 and Pan660 pre-C contract failures remain stopped; no private peer holds imported or retried.",
+  "source_ownership": "Prototype names confirmed; original physical source placement/formal SDK ABI/locals/data ownership not recovered.",
+  "US_partition_review": {
+    "initial_whole_C_build": "All214 whole-C functions exact in each US alias; report generation correctly rejected missing post-XA boundary. Initial nonzero logs preserved, not hidden or counted as a passing report.",
+    "initial_failed_source_digest": "f052c806028fcb34f407135cb5cd75e91e92d0b167d76bdc307895c0333fa33e",
+    "mechanism": "Existing tools/inventory_functions.py explicit unidentified_code_after_reconstructed_function boundary. It is not a proven following function or extra reconstructed C. No guard/schema/matcher/cap/flag/source-body change.",
+    "original_extent": "Whole authenticated32B entry has eight reachable instructions, genuine JAL8, JR24 and real SP-restoring delay28; no tail/alignment bytes counted.",
+    "inventories": [
+      {
+        "inventory": "config/retail_function_inventory.json",
+        "old_entry_count": 1976,
+        "new_provisional_span_count": 1977,
+        "old_unidentified_boundaries": 16,
+        "new_unidentified_boundaries": 17,
+        "old_provisional_interval": {
+          "start": "0x8006C180",
+          "end_exclusive": "0x8006C328",
+          "size": 424
+        },
+        "closed_reconstructed_extent": 32,
+        "following_unidentified_range_size": 392,
+        "inserted_boundary": {
+          "address": "0x8006C1A0",
+          "name": "unidentified_code_8006C1A0",
+          "evidence": [
+            "unidentified_code_after_reconstructed_function"
+          ]
+        },
+        "new_following_function_identity_or_C_credit": 0,
+        "all_preexisting_records_and_other_spans_unchanged": true,
+        "previous_inventory_sha256": "bea36e071d0aa7af148ac9ffc4ff83ea17a4bdc2670830010d3ee5272687b897"
+      },
+      {
+        "inventory": "config/versions/ntsc-u-v1.1_inventory.json",
+        "old_entry_count": 1976,
+        "new_provisional_span_count": 1977,
+        "old_unidentified_boundaries": 16,
+        "new_unidentified_boundaries": 17,
+        "old_provisional_interval": {
+          "start": "0x8006C180",
+          "end_exclusive": "0x8006C328",
+          "size": 424
+        },
+        "closed_reconstructed_extent": 32,
+        "following_unidentified_range_size": 392,
+        "inserted_boundary": {
+          "address": "0x8006C1A0",
+          "name": "unidentified_code_8006C1A0",
+          "evidence": [
+            "unidentified_code_after_reconstructed_function"
+          ]
+        },
+        "new_following_function_identity_or_C_credit": 0,
+        "all_preexisting_records_and_other_spans_unchanged": true,
+        "previous_inventory_sha256": "bdbb2cf3bb2186b811fd7c9e90aee913ff04768cdc3dc82560bcf49231fb6398"
+      }
+    ]
+  }
+}
