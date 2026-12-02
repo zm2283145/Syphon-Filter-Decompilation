@@ -3,7 +3,7 @@
 [![ByteMatch](https://bytematch.dev/zm2283145/SyphonFilter-xport.svg?version=SCUS_942.40_MAIN&label=Main%20core%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/SyphonFilter-xport/SCUS_942.40_MAIN)
 
 The PS1 matching build produces a genuine objdiff report for ByteMatch.
-Current main-core coverage: **21,204 / 975,656 bytes (2.1733%)**, from 221
+Current main-core coverage: **21,248 / 975,656 bytes (2.1778%)**, from 222
 exactly matching C routines. Overlays and data are outside this scope.
 See [matching build](docs/MATCHING.md) and [tracker setup](docs/BYTEMATCH.md).
 Eight retail build entries share this code under the same ByteMatch project.
@@ -11,14 +11,14 @@ Each has independent fingerprints, regional linker bindings and a CI report.
 
 | Supplied build | Tracker version | Exact C routines | Main-core exact bytes |
 | --- | --- | ---: | ---: |
-| US supplied base | `SCUS_942.40_MAIN` | 221 | 21,204 / 975,656 (2.1733%) |
-| US v1.1 (identical executable) | `SCUS_942.40_REV1_MAIN` | 221 | 21,204 / 975,656 (2.1733%) |
-| Japan | `SLPS_022.16_MAIN` | 179 | 17,524 / 975,968 (1.7956%) |
-| PAL English | `SCES_019.10_MAIN` | 177 | 17,432 / 977,116 (1.7840%) |
-| PAL French | `SCES_019.11_MAIN` | 178 | 17,452 / 975,400 (1.7892%) |
-| PAL German | `SCES_019.12_MAIN` | 178 | 17,452 / 975,372 (1.7893%) |
-| PAL Italian | `SCES_019.13_MAIN` | 177 | 17,432 / 976,424 (1.7853%) |
-| PAL Spanish | `SCES_019.14_MAIN` | 177 | 17,432 / 976,424 (1.7853%) |
+| US supplied base | `SCUS_942.40_MAIN` | 222 | 21,248 / 975,656 (2.1778%) |
+| US v1.1 (identical executable) | `SCUS_942.40_REV1_MAIN` | 222 | 21,248 / 975,656 (2.1778%) |
+| Japan | `SLPS_022.16_MAIN` | 180 | 17,568 / 975,968 (1.8001%) |
+| PAL English | `SCES_019.10_MAIN` | 178 | 17,476 / 977,116 (1.7885%) |
+| PAL French | `SCES_019.11_MAIN` | 179 | 17,496 / 975,400 (1.7937%) |
+| PAL German | `SCES_019.12_MAIN` | 179 | 17,496 / 975,372 (1.7938%) |
+| PAL Italian | `SCES_019.13_MAIN` | 178 | 17,476 / 976,424 (1.7898%) |
+| PAL Spanish | `SCES_019.14_MAIN` | 178 | 17,476 / 976,424 (1.7898%) |
 
 The US v1.1 entry is an explicit whole-executable identity alias of the supplied
 base inputs. Shared version totals are not additional unique reconstruction
@@ -54,20 +54,20 @@ not every regional release or disc bearing the same version label.
   existing functions now occupy files identified by bounded original assertions.
 - All 35 confirmed original relative source paths represented; unassigned paths
   are explicitly labeled, uncompiled placeholders.
-- 221 camera, joystick, animation, frame, interface, texture, text,
+- 222 camera, joystick, animation, frame, interface, texture, text,
   pickup, target, physics, file, archive, list, memory, music, math, display, save and SDK
   routines reconstructed or reused and compared with original MIPS code,
-  including adapters and dispatch. 220 have prototype counterparts; one transform wrapper
+  including adapters and dispatch. 221 have prototype counterparts; one transform wrapper
   is verified only in the supplied retail builds.
-- All 221 compile and link to the exact supplied retail bytes at their
+- All 222 compile and link to the exact supplied retail bytes at their
   original addresses using the pinned PS1 toolchain.
-- The report lists 1,980 provisional main-core code spans: 221 matched
-  and 1,759 unmatched. Sixteen spans begin at explicitly unidentified boundaries
+- The report lists 1,981 provisional main-core code spans: 222 matched
+  and 1,759 unmatched. Seventeen spans begin at explicitly unidentified boundaries
   after reconstructed functions. This is not the final game function count.
 - Report units are build groups, not a count of original source files or tasks.
-  The measured319 groups include unknown ranges containing many function spans.
+  The measured321 groups include unknown ranges containing many function spans.
 
-The upstream-first audit has verified 59 existing implementations, adding 3,572
+The upstream-first audit has verified 60 existing implementations, adding 3,616
 exact bytes. The [source census](docs/UPSTREAM_SOURCE_CENSUS.md) separately
 records source presence, duplicates, placeholders and remaining work. Its counts
 do not certify additional matching code.

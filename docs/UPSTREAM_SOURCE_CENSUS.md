@@ -16,9 +16,9 @@ At the pinned commit the upstream supplies164 C files,2,217 parsed C definitions
 Image names remain significant. `SCUS_942.40`, `SCUS_942.40.DEP` and overlays are separate marker contexts. A bare `sub_XXXXXXXX` identifier supplies only an address hint, not an image or original-function proof. Source preprocessor alternatives, unused files and native SDK/BIOS/runtime replacements remain source definitions; the project XML list does not establish final linkage, reachability or game behavior. In the pinned project, game_batch38.c and game_link_stubs.c are unlisted; most same-image duplicates are batch35 versus batch38.
 
 The report excludes source entries inside configured matching spans, including
-interior addresses. The current 221-slot snapshot leaves 1,270 non-abort source
-work items: 1,155 marked main addresses and 115 identifier hints. Of these,
-407 have naming-manifest associations and 863 remain unnamed. Another 109
+interior addresses. The current 222-slot snapshot leaves 1,269 non-abort source
+work items: 1,154 marked main addresses and 115 identifier hints. Of these,
+406 have naming-manifest associations and 863 remain unnamed. Another 109
 explicit abort-only addresses are separate. The 19 DEP-context addresses also
 remain separate; 17 lie outside configured spans. These work items are not a
 proven game function census. The earlier 153-slot snapshot had 1,330 remaining
@@ -60,6 +60,13 @@ unsigned-low8 algorithm. Its identical unlisted batch38 duplicate is consolidate
 under batch35, and the existing fullword getter gains a correct prototype RAM
 view, not an additional C slot or recovered original global type. Historical
 bounded unchanged-source compiler-audit categories are not rewritten.
+
+The retained movie-enable routine adds a further44B exact reuse entry, bringing
+the current total to60 implementations /3,616B. Its halfword flag at the supplied
+display address+6 is read before testing mask0x0002: already enabled returns29
+without a store; otherwise the routine sets that mask and returns0. The named
+prototype and all eight retail entries have separate whole-body checks. Original
+formal types, local identifiers and translation-unit ownership remain unknown.
 
 Existing upstream bodies are the matching priority. Batch25's bounded 256-byte
 CPU-leaf audit selected 194 candidates before its five promotions: 40 compiled

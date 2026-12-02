@@ -2965,3 +2965,51 @@ digest. All1,508 current exact rows include the1,502 unchanged prior rows;
 the six regional configs, inventories and report JSONs remain byte-identical.
 The source-only publication has41 paths and adds only three unique callers /
 144 bytes; prototype and identical-US alias checks add no unique C.
+
+
+## Batch55: retained movie-enable routine, US first
+
+`EGSDisplayAddMovie` reuses the upstream algorithm from `src/game_batch60.c`
+while preserving its existing guest owner in `src/xport/game_batch60.c`.
+The authored native grouping is `src/recovered/display_movie.c`; this path is
+not a recovered original translation unit. The routine reads an unsigned
+halfword at display+6. Mask0x0002 already set returns29 without writing;
+otherwise it sets the mask and returns0. Fullword address/return carriers and
+role-based `display`/`flags` names are authored, not recovered declarations.
+
+Complete44-byte native and guest C independently match US800C7A58 and prototype
+800C29B4 with the unchanged default CDK/G8 compiler and standard assembler.
+After that US gate, the same tracked C separately matches Japan800C7FFC,
+English800C8008, French800C808C, German800C80FC, Italian800C80F0 and Spanish800C81E8.
+Only the genuine internal J field relocates, with its relative destination
+preserved; no constants, register fields or other instructions are masked.
+Each target has one whole-code candidate and an independently recorded entry.
+The supplied US1.1 remains a complete-executable identity alias.
+
+The new boundary immediately after each44-byte body preserves the following8
+bytes as unidentified and uncredited. Every previous inventory entry is retained.
+US totals become222 routines /21,248B (2.1778%), including60 retained upstream
+implementations /3,616B; the source worklist becomes1,269 items. All eight final
+reports and fresh verification builds remain the publication authority.
+
+The historical regional ledger remains byte-identical at1,041,652B. New batch
+identity, first compiled comparisons and inventory lineage are stored inline in
+`config/reconstruction_batch55.json`, within the unchanged source-only file cap.
+Historical fields, pending statuses and held solver work receive no new credit.
+No regional-only routine was selected. Pending sprite/poly deletions remain
+unimported because fresh review found overlaps with preceding nonmatching
+emitted extents; those conservative guards and original worker proofs are kept.
+
+`tests/test_display_movie.py` compares original R3000 execution with native,
+guest and dispatcher paths using2,058 flag cases for each supplied executable
+and the prototype. It checks halfword access order, all surrounding bytes,
+return29/0, repeated enabling, high-host-pointer bridging, short arguments and
+nullable dispatcher output. These tests recover neither the complete display
+allocation/layout nor all possible game callers.
+
+Final batch55 validation: Windows4,754 passed/45 environment or optional-evidence
+skips; Linux4,785 passed/14 environment or optional-evidence skips. The31
+focused cases pass on each host. All8 original-input reports and all8 fresh
+cache-disabled PS1 verifications pass; all1,508 previous exact version rows are
+unchanged, with1,516 current exact version rows. Original game inputs and
+generated binaries remain excluded from Git.

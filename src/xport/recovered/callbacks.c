@@ -5,6 +5,11 @@ sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const uint32 *args, ui
 {
     switch (target)
     {
+    case 0x800C7A58u:
+        if (argc < 1u || args == NULL) return -1;
+        if (result) *result = sf_EGSDisplayAddMovie(args[0]);
+        else (void)sf_EGSDisplayAddMovie(args[0]);
+        return 1;
     case 0x80039F60u:
         if (argc < 1u || args == NULL) return -1;
         *result = sf_SpriteGet(args[0]);

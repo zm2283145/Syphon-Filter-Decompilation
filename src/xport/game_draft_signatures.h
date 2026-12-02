@@ -1008,7 +1008,7 @@ uint32 sub_800CA750(void);
 sint32 sub_80040128(void);
 sint32 sub_800D0028(sint32 a1);
 sint32 sf_CameraGetDisplay(uint32 a1, uint32 a2);
-sint32 sf_EGSDisplayAddMovie(sint32 a1);
+uint32 sf_EGSDisplayAddMovie(uint32 display);
 uint32 sub_800C6264(void);
 sint32 sf_GameCameraDisplay(sint8 a1);
 sint32 sf_PlayerLeftFootCASAnimCB(sint16 a1, sint32 a2, sint32 a3);

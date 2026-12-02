@@ -1766,6 +1766,30 @@
       "prototype_target_sha256": "f3ec40f7343385f65878bdecdb93fc642286af7b9fc82e2cad437ff50df49d72",
       "source_ownership": "unknown",
       "original_locals_and_types": "not_recovered"
+    },
+    {
+      "name": "EGSDisplayAddMovie",
+      "upstream_name": "sub_800C7A58",
+      "upstream_file": "src/game_batch60.c",
+      "upstream_commit": "fd6cfe6512b384fba66d58790814fc4b544c28cb",
+      "upstream_definition_sha256": "0b1e2fc07d2fbb1fed8f5f0f01af395bdf0abec2b970f9e790f37003d915214d",
+      "native_definition_sha256": "9ee4e4dad0f3c8bc34419fd0d0ab65ecc0bb0e84946b9e12bdf0aba6e8fb0fdb",
+      "guest_definition_sha256": "5d2de18cc5910c8e0b9ca324f0fd95661fc221a498ea47276ad466dec19918b1",
+      "retail": "0x800c7a58",
+      "prototype": "0x800c29b4",
+      "size": 44,
+      "argument_count": 1,
+      "returns_value": true,
+      "declared_native_signature": "uint32 EGSDisplayAddMovie(uint32 display)",
+      "declared_guest_signature": "uint32 sf_EGSDisplayAddMovie(uint32 display)",
+      "body_transformations": [
+        "Preserve upstream bit2/status29 algorithm through the existing address-word RAM bridge.",
+        "Use unsigned16 observed flags and explicit narrowed store; fullword authored address/return carriers, not recovered original formal types.",
+        "Name display/flags for observed roles; original parameter/local identifiers and translation unit remain unknown."
+      ],
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "dd616e8917b693dbca6e24602e76db75228e39d8c8f96837a83ac60a8878111e",
+      "prototype_target_sha256": "3a34b6b92740d149ef03c0502787b4e277b1194cc8228d1630997ff9d2c5ea13"
     }
   ],
   "notes": [
@@ -2070,6 +2094,11 @@
       "name": "SysSoundIsXAPlaying",
       "path": "src/xport/game_batch35.c",
       "function": "sf_SysSoundIsXAPlaying"
+    },
+    {
+      "name": "EGSDisplayAddMovie",
+      "path": "src/xport/game_batch60.c",
+      "function": "sf_EGSDisplayAddMovie"
     }
   ],
   "definition_consolidations": [

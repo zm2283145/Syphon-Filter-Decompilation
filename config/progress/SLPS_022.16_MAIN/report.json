@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 1.7955507,
+    "fuzzy_match_percent": 1.800059,
     "total_code": "975968",
-    "matched_code": "17524",
-    "matched_code_percent": 1.7955506,
+    "matched_code": "17568",
+    "matched_code_percent": 1.800059,
     "matched_data_percent": 100.0,
-    "total_functions": 1765,
-    "matched_functions": 179,
-    "matched_functions_percent": 10.141644,
+    "total_functions": 1766,
+    "matched_functions": 180,
+    "matched_functions_percent": 10.192526,
     "complete_data_percent": 100.0,
-    "total_units": 268
+    "total_units": 270
   },
   "units": [
     {
@@ -9888,16 +9888,16 @@
     {
       "name": "core/__unrecovered_range_800C630C",
       "measures": {
-        "total_code": "7896",
+        "total_code": "7408",
         "matched_data_percent": 100.0,
-        "total_functions": 34,
+        "total_functions": 28,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "7896",
+          "size": "7408",
           "metadata": {}
         }
       ],
@@ -10069,42 +10069,101 @@
           "size": "268",
           "metadata": {},
           "address": "7140"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport"
+      }
+    },
+    {
+      "name": "core/EGSDisplayAddMovie",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "44",
+        "matched_code": "44",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_800C7FFC",
-          "size": "52",
+          "name": ".text",
+          "size": "44",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSDisplayAddMovie",
+          "size": "44",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "7408"
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/display_movie.c"
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_800C8028",
+      "measures": {
+        "total_code": "444",
+        "matched_data_percent": 100.0,
+        "total_functions": 6,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "444",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "unidentified_code_800C8028",
+          "size": "8",
+          "metadata": {},
+          "address": "0"
         },
         {
           "name": "sub_800C8030",
           "size": "148",
           "metadata": {},
-          "address": "7460"
+          "address": "8"
         },
         {
           "name": "sub_800C80C4",
           "size": "72",
           "metadata": {},
-          "address": "7608"
+          "address": "156"
         },
         {
           "name": "sub_800C810C",
           "size": "72",
           "metadata": {},
-          "address": "7680"
+          "address": "228"
         },
         {
           "name": "sub_800C8154",
           "size": "72",
           "metadata": {},
-          "address": "7752"
+          "address": "300"
         },
         {
           "name": "sub_800C819C",
           "size": "72",
           "metadata": {},
-          "address": "7824"
+          "address": "372"
         }
       ],
       "metadata": {

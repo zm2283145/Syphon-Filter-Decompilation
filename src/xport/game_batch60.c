@@ -162,16 +162,14 @@ sint32 sub_800D0028(sint32 a1)
 
 // FUNCTION_MARKER 0x800C7A58u 0x800c7a58
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sf_EGSDisplayAddMovie(sint32 a1)
+uint32 sf_EGSDisplayAddMovie(uint32 display)
 {
     FUNCTION_MARKER(0x800C7A58u, "SCUS_942.40");
-    __int16 v1;
-
-    v1 = *SF_DRAFT_PTR(_WORD, (a1 + 6));
-    if ((v1 & 2) != 0)
-        return 29;
-    *SF_DRAFT_PTR(_WORD, (a1 + 6)) = v1 | 2;
-    return 0;
+    uint16 flags = *SF_DRAFT_PTR(uint16, display + 6u);
+    if (flags & 2u)
+        return 29u;
+    *SF_DRAFT_PTR(uint16, display + 6u) = (uint16)(flags | 2u);
+    return 0u;
 }
 
 // FUNCTION_MARKER 0x800C6264u 0x800c6264

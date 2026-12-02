@@ -1,0 +1,476 @@
+{
+  "status": "One retained upstream movie routine: whole44-byte C exact in US1.0 and prototype; identical shared C separately linked in all six other regions. Final whole-version report gates remain authoritative.",
+  "prior_published_head": "0351fc6ebdc1af57a6c10e1610938d5a1fc70850",
+  "functions": [
+    {
+      "name": "EGSDisplayAddMovie",
+      "address": "0x800c7a58",
+      "prototype": "0x800c29b4",
+      "size": 44,
+      "prototype_size": 44,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "dd616e8917b693dbca6e24602e76db75228e39d8c8f96837a83ac60a8878111e",
+      "prototype_target_sha256": "3a34b6b92740d149ef03c0502787b4e277b1194cc8228d1630997ff9d2c5ea13"
+    }
+  ],
+  "new_exact_functions": 1,
+  "new_exact_bytes": 44,
+  "configured_exact_functions": 222,
+  "configured_exact_bytes": 21248,
+  "source_ownership": "Original source file, folder, formal types and local names remain unknown; recovered/display_movie.c is an authored grouping.",
+  "upstream_reuse": {
+    "new_functions": 1,
+    "new_bytes": 44,
+    "total_functions": 60,
+    "total_bytes": 3616
+  },
+  "review": {
+    "baseline": "0351fc6ebdc1af57a6c10e1610938d5a1fc70850",
+    "source_digest": "27544eda90e2758dcd05b38480a8c216075fac613ed18645490ffa903a5cca6c",
+    "targets": [
+      {
+        "name": "EGSDisplayAddMovie",
+        "originals": [
+          {
+            "build": "retail-1.0",
+            "address": "0x800c7a58",
+            "size": 44,
+            "target_sha256": "dd616e8917b693dbca6e24602e76db75228e39d8c8f96837a83ac60a8878111e",
+            "own_pending_overlap": [
+              [
+                "0x800c7a58",
+                44,
+                "/pending/4/US"
+              ],
+              [
+                "0x800c7a58",
+                44,
+                "/prior87_original_and_emitted_C_metadata/36"
+              ],
+              [
+                "0x800c7a58",
+                44,
+                "/prior87_original_and_emitted_C_metadata/38"
+              ]
+            ]
+          },
+          {
+            "build": "prototype-1998-11-11",
+            "address": "0x800c29b4",
+            "size": 44,
+            "target_sha256": "3a34b6b92740d149ef03c0502787b4e277b1194cc8228d1630997ff9d2c5ea13",
+            "own_pending_overlap": [
+              [
+                "0x800c29b4",
+                44,
+                "/pending/4/prototype"
+              ],
+              [
+                "0x800c29b4",
+                44,
+                "/prior87_original_and_emitted_C_metadata/35"
+              ],
+              [
+                "0x800c29b4",
+                44,
+                "/prior87_original_and_emitted_C_metadata/37"
+              ]
+            ]
+          }
+        ],
+        "retained_owners": [
+          {
+            "path": "src/game_batch60.c",
+            "name": "sub_800C7A58",
+            "start": 6697,
+            "end": 6949,
+            "line": 215,
+            "body_sha256": "0b1e2fc07d2fbb1fed8f5f0f01af395bdf0abec2b970f9e790f37003d915214d",
+            "markers": [
+              {
+                "address": 2148301400,
+                "image": "SCUS_942.40"
+              }
+            ],
+            "identifier_address_hint": 2148301400,
+            "macro_template": false,
+            "explicit_abort_boundary": false,
+            "contains_abort_call": false,
+            "constant_return_only": false,
+            "empty_body": false
+          }
+        ],
+        "receipt_sha256": "44c755c7c9c69f3834dad71f2a0741f6bacad723b941ec7c7a36b2b128b6ebce",
+        "API": {
+          "native": "uint32 EGSDisplayAddMovie(uint32 display);",
+          "guest": "uint32 sf_EGSDisplayAddMovie(uint32 display);",
+          "effect": "Read unsigned16(display+6). Bit1 set: return29 without write. Otherwise store flags|2 at+6 and return0. Preserve every other bit/byte.",
+          "contract": "Authored raw-word display and explicit status API, NOT bool. Original formal argument/return types and argument count unknown; A1=1 supplied by genuine callers is unused in complete Movie body.",
+          "data": "Observed halfword+6 only; no complete display layout, allocation/capacity or noalias claim.",
+          "direct_callees_or_global_data_dependencies": []
+        }
+      }
+    ],
+    "old194_guarded": 194,
+    "reauthenticated_hold_spans": 141,
+    "conservative_spans": 697,
+    "limits": [
+      "Pending leaf proofs are review inputs, not publication credit.",
+      "Retained algorithms adapted through existing RAM/list ownership; no original source-file/type claim.",
+      "All held nonmatches remain held; no compiler profile search."
+    ]
+  },
+  "source_integration": {
+    "slot": {
+      "name": "EGSDisplayAddMovie",
+      "address": "0x800c7a58",
+      "prototype": "0x800c29b4",
+      "size": 44,
+      "prototype_size": 44,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "dd616e8917b693dbca6e24602e76db75228e39d8c8f96837a83ac60a8878111e",
+      "prototype_target_sha256": "3a34b6b92740d149ef03c0502787b4e277b1194cc8228d1630997ff9d2c5ea13"
+    },
+    "before_guest_definition_sha256": "b8c9c22abc51a76b779dd927c5c23f43702788760cfbfce54f38f33fc03858fc",
+    "native_definition_sha256": "9ee4e4dad0f3c8bc34419fd0d0ab65ecc0bb0e84946b9e12bdf0aba6e8fb0fdb",
+    "guest_definition_sha256": "5d2de18cc5910c8e0b9ca324f0fd95661fc221a498ea47276ad466dec19918b1",
+    "pending_leaf_review_sha256": "44c755c7c9c69f3834dad71f2a0741f6bacad723b941ec7c7a36b2b128b6ebce"
+  },
+  "regional_native": {
+    "status": "Original-only regional identity qualification; no compiled regional credit",
+    "US_gate": "local/build/ps1/resume55-first-us/build.json",
+    "functions": [
+      {
+        "version": "SLPS_022.16_MAIN",
+        "config": "config/versions/ntsc-j.json",
+        "executable_sha256": "779c18903711f46795734a33f658ff517ae48eac6197d29ced4c9e703bb155d2",
+        "text_sha256": "d9c8bde25fc3d05a385d94026cbeadca59aacb547fb69fe9da1762d5f30f1b78",
+        "address": "0x800c7ffc",
+        "size": 44,
+        "target_sha256": "1c8fd9756a2ed5b9d0ccfbae67325cbeceb53ee5c92807ad9454c6158ececd9f",
+        "unique_whole_candidates": 1,
+        "existing_entry": {
+          "address": "0x800C7FFC",
+          "name": "sub_800C7FFC",
+          "evidence": [
+            "direct_JAL_destination_candidate"
+          ]
+        },
+        "external_encoded_interior_transfers": [],
+        "relocations": "Only internal unconditional J target; preserve its function-relative destination and all other instruction fields.",
+        "new_unique_US_C_bytes": 0
+      },
+      {
+        "version": "SCES_019.10_MAIN",
+        "config": "config/versions/pal-e.json",
+        "executable_sha256": "fea24ce00b8984317bc498fb1ec805d46f3216e2cee0774744a4c2e00bd3bd6b",
+        "text_sha256": "488d59e911304133afe1c9488d72d539cb48fb923bb36bd1ebba9b74533305fe",
+        "address": "0x800c8008",
+        "size": 44,
+        "target_sha256": "0d0b2ccb388a50c752fc75539f6890c8fdb44abbd26342914c117b4f4ad152a6",
+        "unique_whole_candidates": 1,
+        "existing_entry": {
+          "address": "0x800C8008",
+          "name": "sub_800C8008",
+          "evidence": [
+            "direct_JAL_destination_candidate"
+          ]
+        },
+        "external_encoded_interior_transfers": [],
+        "relocations": "Only internal unconditional J target; preserve its function-relative destination and all other instruction fields.",
+        "new_unique_US_C_bytes": 0
+      },
+      {
+        "version": "SCES_019.11_MAIN",
+        "config": "config/versions/pal-f.json",
+        "executable_sha256": "059c6cbfabe686555b4bb45c61c3116b42eadbf1ac9c94b10ae4416891c38a95",
+        "text_sha256": "c9127533e6602f28799691d8d86f9fe8f078d49d27081602e0d97f21a26a577c",
+        "address": "0x800c808c",
+        "size": 44,
+        "target_sha256": "322171d3cadf79bad0f758679e506579f1564c5454c010181678069a84c22f77",
+        "unique_whole_candidates": 1,
+        "existing_entry": {
+          "address": "0x800C808C",
+          "name": "sub_800C808C",
+          "evidence": [
+            "direct_JAL_destination_candidate"
+          ]
+        },
+        "external_encoded_interior_transfers": [],
+        "relocations": "Only internal unconditional J target; preserve its function-relative destination and all other instruction fields.",
+        "new_unique_US_C_bytes": 0
+      },
+      {
+        "version": "SCES_019.12_MAIN",
+        "config": "config/versions/pal-g.json",
+        "executable_sha256": "9328d77fb8deb83e0c9995fa27932f1928d460dd64c91df11e351545018c9957",
+        "text_sha256": "c1aa4bd54c1280d27bbf68a66de6fcfc6a53b360200799e51473ea80e5f9fd6d",
+        "address": "0x800c80fc",
+        "size": 44,
+        "target_sha256": "3856708d17dd0e295d22a0f5117140b2038f67a00ed515a00631e6f40a0b137a",
+        "unique_whole_candidates": 1,
+        "existing_entry": {
+          "address": "0x800C80FC",
+          "name": "sub_800C80FC",
+          "evidence": [
+            "direct_JAL_destination_candidate"
+          ]
+        },
+        "external_encoded_interior_transfers": [],
+        "relocations": "Only internal unconditional J target; preserve its function-relative destination and all other instruction fields.",
+        "new_unique_US_C_bytes": 0
+      },
+      {
+        "version": "SCES_019.13_MAIN",
+        "config": "config/versions/pal-i.json",
+        "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+        "text_sha256": "3a38af34fb234a1b46f3e7790ad8b4521bca28616147c554b5e4d1d800cf261b",
+        "address": "0x800c80f0",
+        "size": 44,
+        "target_sha256": "cbf6feff809d3475f8c93928304120df5100f42fa27a83304b262dddbe6c250a",
+        "unique_whole_candidates": 1,
+        "existing_entry": {
+          "address": "0x800C80F0",
+          "name": "sub_800C80F0",
+          "evidence": [
+            "direct_JAL_destination_candidate"
+          ]
+        },
+        "external_encoded_interior_transfers": [],
+        "relocations": "Only internal unconditional J target; preserve its function-relative destination and all other instruction fields.",
+        "new_unique_US_C_bytes": 0
+      },
+      {
+        "version": "SCES_019.14_MAIN",
+        "config": "config/versions/pal-s.json",
+        "executable_sha256": "033855451bee8b18dc00d99e0ec8586be880f00f644b687bcd01dbbc11edd45e",
+        "text_sha256": "32c209ef40ea92e5da5ef375d02c067731e227e2c100558769493c8023c01748",
+        "address": "0x800c81e8",
+        "size": 44,
+        "target_sha256": "c7023c2422acd7d0145ae69af25ca0d81bc5e00cd4a2f1f43a21fc143e58557b",
+        "unique_whole_candidates": 1,
+        "existing_entry": {
+          "address": "0x800C81E8",
+          "name": "sub_800C81E8",
+          "evidence": [
+            "direct_JAL_destination_candidate"
+          ]
+        },
+        "external_encoded_interior_transfers": [],
+        "relocations": "Only internal unconditional J target; preserve its function-relative destination and all other instruction fields.",
+        "new_unique_US_C_bytes": 0
+      }
+    ]
+  },
+  "regional_first_ordinary_C": {
+    "source_digest": "1406ef533e1e6eb58f1f51bec9b820cf618189355f78c3dada43f4e56d885d13",
+    "ledgers": [
+      {
+        "version": "RESUME55_SLPS_022.16_MAIN",
+        "source_digest": "1406ef533e1e6eb58f1f51bec9b820cf618189355f78c3dada43f4e56d885d13",
+        "functions": [
+          {
+            "name": "EGSDisplayAddMovie",
+            "source_path": "src/recovered/display_movie.c",
+            "compiler": "gcc-2.7.2-cdk",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "address": "0x800c7ffc",
+            "target_size": 44,
+            "compiled_size": 44,
+            "compiled_sha256": "1c8fd9756a2ed5b9d0ccfbae67325cbeceb53ee5c92807ad9454c6158ececd9f",
+            "exact": true
+          }
+        ]
+      },
+      {
+        "version": "RESUME55_SCES_019.10_MAIN",
+        "source_digest": "1406ef533e1e6eb58f1f51bec9b820cf618189355f78c3dada43f4e56d885d13",
+        "functions": [
+          {
+            "name": "EGSDisplayAddMovie",
+            "source_path": "src/recovered/display_movie.c",
+            "compiler": "gcc-2.7.2-cdk",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "address": "0x800c8008",
+            "target_size": 44,
+            "compiled_size": 44,
+            "compiled_sha256": "0d0b2ccb388a50c752fc75539f6890c8fdb44abbd26342914c117b4f4ad152a6",
+            "exact": true
+          }
+        ]
+      },
+      {
+        "version": "RESUME55_SCES_019.11_MAIN",
+        "source_digest": "1406ef533e1e6eb58f1f51bec9b820cf618189355f78c3dada43f4e56d885d13",
+        "functions": [
+          {
+            "name": "EGSDisplayAddMovie",
+            "source_path": "src/recovered/display_movie.c",
+            "compiler": "gcc-2.7.2-cdk",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "address": "0x800c808c",
+            "target_size": 44,
+            "compiled_size": 44,
+            "compiled_sha256": "322171d3cadf79bad0f758679e506579f1564c5454c010181678069a84c22f77",
+            "exact": true
+          }
+        ]
+      },
+      {
+        "version": "RESUME55_SCES_019.12_MAIN",
+        "source_digest": "1406ef533e1e6eb58f1f51bec9b820cf618189355f78c3dada43f4e56d885d13",
+        "functions": [
+          {
+            "name": "EGSDisplayAddMovie",
+            "source_path": "src/recovered/display_movie.c",
+            "compiler": "gcc-2.7.2-cdk",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "address": "0x800c80fc",
+            "target_size": 44,
+            "compiled_size": 44,
+            "compiled_sha256": "3856708d17dd0e295d22a0f5117140b2038f67a00ed515a00631e6f40a0b137a",
+            "exact": true
+          }
+        ]
+      },
+      {
+        "version": "RESUME55_SCES_019.13_MAIN",
+        "source_digest": "1406ef533e1e6eb58f1f51bec9b820cf618189355f78c3dada43f4e56d885d13",
+        "functions": [
+          {
+            "name": "EGSDisplayAddMovie",
+            "source_path": "src/recovered/display_movie.c",
+            "compiler": "gcc-2.7.2-cdk",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "address": "0x800c80f0",
+            "target_size": 44,
+            "compiled_size": 44,
+            "compiled_sha256": "cbf6feff809d3475f8c93928304120df5100f42fa27a83304b262dddbe6c250a",
+            "exact": true
+          }
+        ]
+      },
+      {
+        "version": "RESUME55_SCES_019.14_MAIN",
+        "source_digest": "1406ef533e1e6eb58f1f51bec9b820cf618189355f78c3dada43f4e56d885d13",
+        "functions": [
+          {
+            "name": "EGSDisplayAddMovie",
+            "source_path": "src/recovered/display_movie.c",
+            "compiler": "gcc-2.7.2-cdk",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "address": "0x800c81e8",
+            "target_size": 44,
+            "compiled_size": 44,
+            "compiled_sha256": "c7023c2422acd7d0145ae69af25ca0d81bc5e00cd4a2f1f43a21fc143e58557b",
+            "exact": true
+          }
+        ]
+      }
+    ],
+    "seconds": 34.702552234999985
+  },
+  "inventory_lineage": [
+    {
+      "version": "SCUS_942.40_MAIN",
+      "old_spans": 1980,
+      "new_spans": 1981,
+      "preserved_old_entries": true,
+      "added_boundary": "0x800c7a84",
+      "boundary_is_proven_function": false,
+      "uncredited_bytes_until_next_known_entry": 8
+    },
+    {
+      "version": "SCUS_942.40_REV1_MAIN",
+      "old_spans": 1980,
+      "new_spans": 1981,
+      "preserved_old_entries": true,
+      "added_boundary": "0x800c7a84",
+      "boundary_is_proven_function": false,
+      "uncredited_bytes_until_next_known_entry": 8
+    },
+    {
+      "version": "SLPS_022.16_MAIN",
+      "old_spans": 1765,
+      "new_spans": 1766,
+      "preserved_old_entries": true,
+      "added_boundary": "0x800c8028",
+      "boundary_is_proven_function": false,
+      "uncredited_bytes_until_next_known_entry": 8
+    },
+    {
+      "version": "SCES_019.10_MAIN",
+      "old_spans": 1767,
+      "new_spans": 1768,
+      "preserved_old_entries": true,
+      "added_boundary": "0x800c8034",
+      "boundary_is_proven_function": false,
+      "uncredited_bytes_until_next_known_entry": 8
+    },
+    {
+      "version": "SCES_019.11_MAIN",
+      "old_spans": 1764,
+      "new_spans": 1765,
+      "preserved_old_entries": true,
+      "added_boundary": "0x800c80b8",
+      "boundary_is_proven_function": false,
+      "uncredited_bytes_until_next_known_entry": 8
+    },
+    {
+      "version": "SCES_019.12_MAIN",
+      "old_spans": 1764,
+      "new_spans": 1765,
+      "preserved_old_entries": true,
+      "added_boundary": "0x800c8128",
+      "boundary_is_proven_function": false,
+      "uncredited_bytes_until_next_known_entry": 8
+    },
+    {
+      "version": "SCES_019.13_MAIN",
+      "old_spans": 1767,
+      "new_spans": 1768,
+      "preserved_old_entries": true,
+      "added_boundary": "0x800c811c",
+      "boundary_is_proven_function": false,
+      "uncredited_bytes_until_next_known_entry": 8
+    },
+    {
+      "version": "SCES_019.14_MAIN",
+      "old_spans": 1767,
+      "new_spans": 1768,
+      "preserved_old_entries": true,
+      "added_boundary": "0x800c8214",
+      "boundary_is_proven_function": false,
+      "uncredited_bytes_until_next_known_entry": 8
+    }
+  ],
+  "regional_evidence_storage": {
+    "path": "config/reconstruction_batch55.json",
+    "historical_ledger": "config/regional_shared_source.json",
+    "historical_ledger_sha256": "825ba6f1ba5fc1993bd8fd13e71031f0fa088d5da2301ae9ff874e9713e7e353",
+    "disposition": "New batch evidence is stored inline in this source-safe batch manifest. Preserve every historical central-ledger byte; no pruning, size-cap increase, compression or retrospective credit. Each version configuration and fresh build/report remains the exactness authority."
+  },
+  "pending_not_imported": [
+    {
+      "name": "EGSDisplayDeleteSprite",
+      "reason": "Fresh main-owner review found preceding AddSprite nonmatching emitted76 overlaps first4 bytes of this pending72-byte target; conservative emitted guard preserved, no integration or retry."
+    },
+    {
+      "name": "EGSDisplayDeletePoly",
+      "reason": "Preceding AddPoly nonmatching emitted76 overlaps first4 bytes of this pending72-byte target; conservative emitted guard preserved, no integration or retry."
+    }
+  ],
+  "limitations": [
+    "No original assets, executable code payloads, maps, toolchains, fixtures or binary artifacts included.",
+    "44-byte movie function only; following8-byte unidentified boundary remains uncredited and is not another recovered function.",
+    "Native API uses authored fullword address/return carriers and unsigned16 observed field; original declarations/type/layout/capacity are unknown.",
+    "Supplied US1.1 is a complete-executable identity alias, not independently different code.",
+    "Only already-confirmed US function carried into other regions; no regional-only matching."
+  ]
+}

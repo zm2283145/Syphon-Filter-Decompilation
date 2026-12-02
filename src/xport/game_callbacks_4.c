@@ -101,7 +101,7 @@ sint32 sf_EGSFrameUpdateHierarchy(uint32 a1);
 void sub_800C77F4(uint32 target, sint32 mode, sint32 cancellation, sint32 argument);
 void sub_800C7940(sint32 value);
 uint32 sub_800C794C(void);
-sint32 sf_EGSDisplayAddMovie(sint32 a1);
+uint32 sf_EGSDisplayAddMovie(uint32 display);
 sint32 sf_EGSDisplayDeleteMovie(sint32 a1);
 sint32 sf_EGSDisplayAddSprite(sint32 a1, sint32 a2);
 sint32 sf_EGSDisplayDeleteSprite(sint32 a1, sint32 a2);

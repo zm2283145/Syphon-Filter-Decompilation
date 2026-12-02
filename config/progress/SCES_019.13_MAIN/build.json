@@ -1,6 +1,6 @@
 {
   "version": "SCES_019.13_MAIN",
-  "source_digest": "27544eda90e2758dcd05b38480a8c216075fac613ed18645490ffa903a5cca6c",
+  "source_digest": "89cca9cb377c0cfecea407f720f30d860950cf92220e0674d2c7448a78cc72c3",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -2322,6 +2322,18 @@
       "target_size": 24,
       "compiled_size": 24,
       "compiled_sha256": "bfb4752ccfd82a6038544b353a9959db2139f4969b0fd9cfb6b936adaa856654",
+      "exact": true
+    },
+    {
+      "name": "EGSDisplayAddMovie",
+      "source_path": "src/recovered/display_movie.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800c80f0",
+      "target_size": 44,
+      "compiled_size": 44,
+      "compiled_sha256": "cbf6feff809d3475f8c93928304120df5100f42fa27a83304b262dddbe6c250a",
       "exact": true
     }
   ]
