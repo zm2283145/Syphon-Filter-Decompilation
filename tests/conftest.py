@@ -109,6 +109,16 @@ def prototype_value_root_contract_native():
 
 
 @pytest.fixture(scope='session')
+def trig_caller_contract_native():
+    return ctypes.CDLL(str(build(trig_caller_contract=True)))
+
+
+@pytest.fixture(scope='session')
+def prototype_trig_caller_contract_native():
+    return ctypes.CDLL(str(build(prototype=True, trig_caller_contract=True)))
+
+
+@pytest.fixture(scope='session')
 def finish_contract_native():
     return ctypes.CDLL(str(build(stub_finish_mode=True)))
 

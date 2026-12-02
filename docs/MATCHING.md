@@ -2896,3 +2896,72 @@ source digest. The measured source-only delta is 19 paths: the linker tool,
 focused tests, this documentation and 16 build/provenance fingerprints. All
 eight report JSONs and all 1,502 prior function rows remain byte-identical;
 US coverage stays at 218 routines / 21,060 bytes, with zero new C credit.
+
+## Executable-led trigonometric value callers
+
+The separately reconstructed `EGSMath_ValueArctan`, `EGSMath_ValueSin` and
+`EGSMath_ValueCos` are complete 48-byte callers in both distinct SF1 originals.
+Arctan forwards full A0/A1 and retains A2 as its output address; Sin and Cos
+forward full A0 and retain A1. Each stores the opaque provider's full V0 once
+after the call and explicitly returns zero. The authored output view is at
+least four bytes; original types, units, capacity, status and formal ABI remain
+unknown.
+
+Both 3,798-entry prototype MAP orders and the unique complete five-wrapper
+240-byte context ground their names. Only five genuine JAL fields vary; the
+Arctan delay-slot A2 retention remains fixed and differs from the other four
+wrappers. Independently unique complete `ratan2`/`rsin`/`rcos` native reference
+contexts span 384/60/160 bytes. Their genuine encoded transfers and live
+LUI/dynamic-ADDU/LH address fields identify entries only, not SDK algorithms,
+table types, allocation extents or additional C.
+
+Before any C selection, 332 pinned metadata inputs and 70,030 conservative
+observations were checked against both address namespaces. All 58 intersections
+resolve through fresh executable hashes to explicit separate PAL entries or
+containing reference-only contexts, not unknown-scope exemptions. Old 194
+original/emitted outcomes, current 218 slots, pending eight / 464 bytes,
+17 stopped targets, 87 original/emitted outcomes and two prototype-only holds
+remain disjoint. The interval-only handoff independently rechecks 141 native
+span hashes across 142 observations; no private C receipt, source patch or held
+body is imported or retried.
+
+The first six native links match completely. An initial guest probe header
+omitted the existing `sf/recovered.h` store macro and failed to link; this
+diagnostic remains preserved, not relabeled as a C match or nonmatch.
+Adding that repository header, without changing any candidate body, macro,
+type, qualifier, compiler flag or linker binding, gives six complete guest
+matches. All twelve tracked native/guest links also match all 12 words.
+The Linux-only frontend's earlier Windows invocation rejection likewise
+occurred before a compiler trial and is retained separately.
+
+The port uses the unchanged PS1 direct-SW / host width-four bus boundary,
+including raw RAM address zero and registered high native-pointer tokens.
+Normal profiles retain the three thin adapters to existing SDK/host boundaries;
+the separately armed `trig_caller_contract` replaces only those adapters.
+Unarmed use aborts. Six production-adapter cases verify fullword forwarding
+through existing host instrumentation, not original numerical algorithms.
+
+Focused caller, production-adapter, ownership and inventory checks pass
+180 cases without skips on both hosts. New direct original/C comparisons total
+8,064: 6,912 low-arena, 864 RAM-zero and 288 high-pointer cases, counted once
+across hosts. The cumulative scoped total is 2,779,050; the 4,608 new
+original-only pre-C cases and adapter/dispatcher checks add no direct C credit.
+
+Only the prior provisional 48/96-byte spans become three exact 48-byte starts.
+All other inventory rows, prior evidence tokens, historical naming annotations
+and the per-image footer alias remain unchanged. US coverage becomes
+221 routines / 21,204 bytes, with 1,980 provisional spans / 1,759 unmatched.
+Retained-source reuse stays 59 routines / 3,572 bytes and backlog 1,270.
+The unchanged regional ledger remains 1,041,652 bytes with 6,924 bytes of cap
+headroom; this round neither adds regional C nor redesigns its storage.
+
+The immutable source digest is
+`27544eda90e2758dcd05b38480a8c216075fac613ed18645490ffa903a5cca6c`.
+All eight actual report rebuilds pass in981.3624939s; US reports measure
+319 build groups. Final policies pass278 Windows cases with the two existing
+filesystem-symlink exclusions, and280 Linux cases without skips.
+All eight cache-disabled fresh verifications pass in790.7188411s at the same
+digest. All1,508 current exact rows include the1,502 unchanged prior rows;
+the six regional configs, inventories and report JSONs remain byte-identical.
+The source-only publication has41 paths and adds only three unique callers /
+144 bytes; prototype and identical-US alias checks add no unique C.

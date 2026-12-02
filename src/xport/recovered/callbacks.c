@@ -688,6 +688,33 @@ case 0x800D93A4u:
         if(result)*result=value;
         return 1;
     }
+case 0x800D93D4u:
+    {
+        uint32 first,second,output,value;
+        if(argc<3u || args==NULL)return -2;
+        first=args[0];second=args[1];output=args[2];
+        value=sf_EGSMath_ValueArctan(first,second,output);
+        if(result)*result=value;
+        return 1;
+    }
+case 0x800D9404u:
+    {
+        uint32 input,output,value;
+        if(argc<2u || args==NULL)return -2;
+        input=args[0];output=args[1];
+        value=sf_EGSMath_ValueSin(input,output);
+        if(result)*result=value;
+        return 1;
+    }
+case 0x800D9434u:
+    {
+        uint32 input,output,value;
+        if(argc<2u || args==NULL)return -2;
+        input=args[0];output=args[1];
+        value=sf_EGSMath_ValueCos(input,output);
+        if(result)*result=value;
+        return 1;
+    }
 case 0x800DB3C4u:
     {
         uint32 input,forwarded_word,value;

@@ -1194,6 +1194,12 @@ SF_API uint32_t EGSMathFIX_ValueSquareRoot(uint32_t value,uint32_t *result);
 SF_API uint32_t EGSMathINT_ValueSquareRoot(uint32_t value,uint32_t *result);
 SF_API uint32_t sf_math_square_root12_provider(uint32_t value);
 SF_API uint32_t sf_math_square_root0_provider(uint32_t value);
+SF_API uint32_t EGSMath_ValueArctan(uint32_t first,uint32_t second,uint32_t *result);
+SF_API uint32_t EGSMath_ValueSin(uint32_t value,uint32_t *result);
+SF_API uint32_t EGSMath_ValueCos(uint32_t value,uint32_t *result);
+SF_API uint32_t sf_math_arctan_provider(uint32_t first,uint32_t second);
+SF_API uint32_t sf_math_sin_provider(uint32_t value);
+SF_API uint32_t sf_math_cos_provider(uint32_t value);
 #ifdef SF_PS1_MATCHING
 #define SF_MATH_VALUE_STORE(a,v) (*(uint32_t *)(uint32_t)(a)=(uint32_t)(v))
 #else

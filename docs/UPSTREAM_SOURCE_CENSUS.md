@@ -16,7 +16,7 @@ At the pinned commit the upstream supplies164 C files,2,217 parsed C definitions
 Image names remain significant. `SCUS_942.40`, `SCUS_942.40.DEP` and overlays are separate marker contexts. A bare `sub_XXXXXXXX` identifier supplies only an address hint, not an image or original-function proof. Source preprocessor alternatives, unused files and native SDK/BIOS/runtime replacements remain source definitions; the project XML list does not establish final linkage, reachability or game behavior. In the pinned project, game_batch38.c and game_link_stubs.c are unlisted; most same-image duplicates are batch35 versus batch38.
 
 The report excludes source entries inside configured matching spans, including
-interior addresses. The current 218-slot snapshot leaves 1,270 non-abort source
+interior addresses. The current 221-slot snapshot leaves 1,270 non-abort source
 work items: 1,155 marked main addresses and 115 identifier hints. Of these,
 407 have naming-manifest associations and 863 remain unnamed. Another 109
 explicit abort-only addresses are separate. The 19 DEP-context addresses also

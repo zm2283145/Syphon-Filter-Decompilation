@@ -39,6 +39,12 @@ SF_TEST_EXPORT uint32 sf_EGSMathFIX_ValueSquareRoot(uint32 value, uint32 result)
 SF_TEST_EXPORT uint32 sf_EGSMathINT_ValueSquareRoot(uint32 value, uint32 result);
 SF_TEST_EXPORT uint32 sf_math_square_root12_provider(uint32 value);
 SF_TEST_EXPORT uint32 sf_math_square_root0_provider(uint32 value);
+SF_TEST_EXPORT uint32 sf_EGSMath_ValueArctan(uint32 first,uint32 second,uint32 result);
+SF_TEST_EXPORT uint32 sf_EGSMath_ValueSin(uint32 value,uint32 result);
+SF_TEST_EXPORT uint32 sf_EGSMath_ValueCos(uint32 value,uint32 result);
+SF_TEST_EXPORT uint32 sf_math_arctan_provider(uint32 first,uint32 second);
+SF_TEST_EXPORT uint32 sf_math_sin_provider(uint32 value);
+SF_TEST_EXPORT uint32 sf_math_cos_provider(uint32 value);
 uint32 sf_character_event_read(uint32 address, uint32 width);
 void sf_character_event_write(uint32 address, uint32 value, uint32 width);
 SF_TEST_EXPORT sint32 sf_TextComputeChecksum(uint32 text);

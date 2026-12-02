@@ -2099,6 +2099,36 @@
       "compiler": "gcc-2.7.2-cdk",
       "target_sha256": "9df3b884c076136b32d178f8c1c8bfcdebb064f6f172de954345adfebad188e0",
       "prototype_target_sha256": "999df9ccbcd9d3b0bdd823bcde8c55a0a8da35b9194d2d693fc6ec2928960c8b"
+    },
+    {
+      "name": "EGSMath_ValueArctan",
+      "address": "0x800d93d4",
+      "prototype": "0x800d2eec",
+      "size": 48,
+      "prototype_size": 48,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "3e495a9c39eeee04290ad9b8a9868570c4878ef772aa286b9359443e17380d08",
+      "prototype_target_sha256": "b6e026f464ec812bf86fca9e62e26dc3d9392fb49f650ea821ec80de02462b3d"
+    },
+    {
+      "name": "EGSMath_ValueSin",
+      "address": "0x800d9404",
+      "prototype": "0x800d2f1c",
+      "size": 48,
+      "prototype_size": 48,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "77922ec8860a4eea89ba63354732a9bd67199482c14c57228c75e91a284de49f",
+      "prototype_target_sha256": "56d7a4992f08aceb7cad3e1152efae7af189bfa85310c398054690c5a7f90615"
+    },
+    {
+      "name": "EGSMath_ValueCos",
+      "address": "0x800d9434",
+      "prototype": "0x800d2f4c",
+      "size": 48,
+      "prototype_size": 48,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "4b25435c3b8c16d21d8880e80f4f8624fa20a129c367c9c4ee7316e1000fd6e6",
+      "prototype_target_sha256": "628c1f32e6fdf9a8380c65640e5f6cd0e5a1512503b23fd82b6f8f86f9be88ab"
     }
   ],
   "external_functions": [
@@ -2461,6 +2491,30 @@
       "prototype": "0x800e4554",
       "status": "Reference-only original SDK entry; existing production boundaries remain unverified",
       "identity_evidence": "Whole native named240 context plus independently unique SDK reference160/144 contexts; genuine LH100 low field only; no SDK C/types/ABI"
+    },
+    {
+      "name": "sf_math_arctan_provider",
+      "address": "0x800ec124",
+      "prototype": "0x800e5d74",
+      "reference_context_bytes": 384,
+      "status": "Reference-only original SDK entry; existing production/host boundaries remain unverified",
+      "identity_evidence": "Whole native named240 context plus independently unique complete SDK 384/60/160 reference contexts; genuine encoded transfers and live LUI/dynamicADDU/LH address fields only; no SDK C/types/algorithm/ABI"
+    },
+    {
+      "name": "sf_math_sin_provider",
+      "address": "0x800ea3a4",
+      "prototype": "0x800e3ff4",
+      "reference_context_bytes": 60,
+      "status": "Reference-only original SDK entry; existing production/host boundaries remain unverified",
+      "identity_evidence": "Whole native named240 context plus independently unique complete SDK 384/60/160 reference contexts; genuine encoded transfers and live LUI/dynamicADDU/LH address fields only; no SDK C/types/algorithm/ABI"
+    },
+    {
+      "name": "sf_math_cos_provider",
+      "address": "0x800ea474",
+      "prototype": "0x800e40c4",
+      "reference_context_bytes": 160,
+      "status": "Reference-only original SDK entry; existing production/host boundaries remain unverified",
+      "identity_evidence": "Whole native named240 context plus independently unique complete SDK 384/60/160 reference contexts; genuine encoded transfers and live LUI/dynamicADDU/LH address fields only; no SDK C/types/algorithm/ABI"
     }
   ],
   "global_pointer": "0x80115C68",

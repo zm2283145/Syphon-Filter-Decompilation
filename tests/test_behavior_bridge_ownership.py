@@ -141,3 +141,31 @@ def test_value_root_contract_excludes_production_boundaries(bridge_case):
         'int sf_EGSMathINT_ValueSquareRoot(void){return 1;}\n')
     selected = run(value_root_contract=True)
     assert all(name not in selected for name in VALUE_ROOT_DEPENDENCIES)
+
+
+TRIG_DEPENDENCIES = ('sf_math_arctan_provider', 'sf_math_sin_provider', 'sf_math_cos_provider')
+TRIG_CALLERS = ('EGSMath_ValueArctan', 'EGSMath_ValueSin', 'EGSMath_ValueCos')
+
+
+@pytest.mark.parametrize('missing', TRIG_DEPENDENCIES)
+def test_trig_callers_require_existing_production_boundaries(bridge_case, missing):
+    root, _, run = bridge_case
+    (root/'config/recovered_functions.json').write_text(json.dumps(
+        dict(functions=[dict(name=name) for name in TRIG_CALLERS])))
+    names = (*(('sf_' + name) for name in TRIG_CALLERS), *TRIG_DEPENDENCIES)
+    (root/'src/xport/math.c').write_text('\n'.join(
+        'int '+name+'(void){return 1;}' for name in names if name != missing))
+    with pytest.raises(ValueError, match='Missing verified implementations'):
+        run()
+
+
+def test_trig_contract_excludes_only_its_production_boundaries(bridge_case):
+    root, _, run = bridge_case
+    (root/'config/recovered_functions.json').write_text(json.dumps(
+        dict(functions=[dict(name=name) for name in (*TRIG_CALLERS, 'EGSMathFIX_ValueSquareRoot')])))
+    names = (*(('sf_' + name) for name in TRIG_CALLERS), 'sf_EGSMathFIX_ValueSquareRoot',
+             *VALUE_ROOT_DEPENDENCIES)
+    (root/'src/xport/math.c').write_text('\n'.join('int '+name+'(void){return 1;}' for name in names))
+    selected = run(trig_caller_contract=True)
+    assert all(name not in selected for name in TRIG_DEPENDENCIES)
+    assert all(name in selected for name in VALUE_ROOT_DEPENDENCIES)
