@@ -90,16 +90,18 @@ def production_projection(root=ROOT):
     ledger = json.loads(read('config/overlay_matching.json'))
     units = ledger['versions']['SCUS_942.40_MAIN']
     movie = next(u for u in units if u['id'] == 'MOVIE')
-    rows = movie['functions']
-    if {f['name']: int(f['address'], 16) for f in rows} != EXPECTED:
-        raise ValueError('Harness currently certifies exactly the reviewed five MOVIE targets')
+    manifest = {f['name']: int(f['address'], 16) for f in movie['functions']}
+    if any(manifest.get(name) != address for name, address in EXPECTED.items()):
+        raise ValueError('Harness certifies the reviewed five MOVIE targets; all must stay in the manifest')
+    # Later byte-exact MOVIE leaves are not production-dispatch certified here.
+    rows = [f for f in movie['functions'] if f['name'] in EXPECTED]
     targets, owners = set(EXPECTED.values()), {a: [] for a in EXPECTED.values()}
     header = read(movie['header'])
     if digest((root / movie['header']).read_bytes()) != movie['header_sha256']:
         raise ValueError('MOVIE header fingerprint changed')
     macros = '\n'.join(re.findall(r'^#define SF_MOVIE_\w+[^\n]*', header, re.M))
-    if len(macros.splitlines()) != 4:
-        raise ValueError('Expected exactly four reviewed MOVIE address views')
+    if len(macros.splitlines()) < 4:
+        raise ValueError('Expected the four reviewed MOVIE address views')
     for field, namekey, hashkey in [('native_source', 'name', 'native_body_sha256'),
                                      ('guest_source', 'guest_name', 'guest_body_sha256')]:
         for path in sorted({f[field] for f in rows}):

@@ -28,3 +28,39 @@ uint32 funcEvSpErrorx(void)
     *SF_DRAFT_PTR(uint32, SF_MOVIE_EVENT_ERROR_X_WORD_ADDRESS) = 1u;
     return 0u;
 }
+
+uint32 funcEvSpIOE(void)
+{
+    *SF_DRAFT_PTR(uint32, SF_MOVIE_EVENT_IOE_WORD_ADDRESS) = 1u;
+    return 0u;
+}
+
+uint32 funcEvSpTimeout(void)
+{
+    *SF_DRAFT_PTR(uint32, SF_MOVIE_EVENT_TIMEOUT_WORD_ADDRESS) = 1u;
+    return 0u;
+}
+
+uint32 funcEvSpNewcard(void)
+{
+    *SF_DRAFT_PTR(uint32, SF_MOVIE_EVENT_NEWCARD_WORD_ADDRESS) = 1u;
+    return 0u;
+}
+
+uint32 funcEvSpIOEx(void)
+{
+    *SF_DRAFT_PTR(uint32, SF_MOVIE_EVENT_IOEX_WORD_ADDRESS) = 1u;
+    return 0u;
+}
+
+uint32 funcEvSpTimeoutx(void)
+{
+    *SF_DRAFT_PTR(uint32, SF_MOVIE_EVENT_TIMEOUTX_WORD_ADDRESS) = 1u;
+    return 0u;
+}
+
+uint32 funcEvSpNewcardx(void)
+{
+    *SF_DRAFT_PTR(uint32, SF_MOVIE_EVENT_NEWCARDX_WORD_ADDRESS) = 1u;
+    return 0u;
+}

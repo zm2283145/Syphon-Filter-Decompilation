@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "f7f9288fd1bb91deebc698d518d5d58bd60cc4ca246ac25cff59c7e58bbf85e4",
+  "source_digest": "9a72a239a4d59a1db2f013de9585a5d6876451b90a832c840fbff071e0dafd6a",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -3181,12 +3181,12 @@
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "f7f9288fd1bb91deebc698d518d5d58bd60cc4ca246ac25cff59c7e58bbf85e4",
+    "source_digest": "9a72a239a4d59a1db2f013de9585a5d6876451b90a832c840fbff071e0dafd6a",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "d008a32dd753d9587b590e8dfe7f5821010ee8a176964174fe6ed6ce2d1afaa1",
+      "inventory_sha256": "fac303d1cb7e5c1085724264a74747eb12a4b2dab3ec0bb02329e20b0d1544b4",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -3206,7 +3206,7 @@
           "file_sha256": "cea353514219ffa9784215af6cb2cda7cbd3e0f9acc68ac1930a6b935aa531ab",
           "load_address": "0x8013D630",
           "header": "include/sf/overlay_movie.h",
-          "header_sha256": "41738716c87e72fcc1d2c8a861b4d690e7781eb20bbc2649360e2683f14ec3a6",
+          "header_sha256": "fa799ea9ef9964bcccf8a433da05e88114752567eb7f2ca760612d1e0611a8fd",
           "functions": [
             {
               "name": "MovieSetStreamBufferNumSectors",
@@ -3254,6 +3254,21 @@
               "global_symbols": []
             },
             {
+              "name": "funcEvSpIOE",
+              "guest_name": "sf_funcEvSpIOE",
+              "address": "0x80140fe0",
+              "size": 20,
+              "target_sha256": "4232d30963c17339ecc851725bfd8ffe0ec105217ebfb8764ea0d4199a8f0850",
+              "native_source": "src/recovered/overlay_movie.c",
+              "native_body_sha256": "835ce1ef8a45dd2a2a9eaba745b85c53ef6e9dfc45e0f2e1fee760841383808d",
+              "guest_source": "src/xport/overlays/movie/leaves.c",
+              "guest_body_sha256": "a454d7a03f41d52a4ef33863007e3159f7e305e750f495714f41d04fa1d605e3",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": []
+            },
+            {
               "name": "funcEvSpError",
               "guest_name": "sf_funcEvSpError",
               "address": "0x80140ff4",
@@ -3269,6 +3284,51 @@
               "global_symbols": []
             },
             {
+              "name": "funcEvSpTimeout",
+              "guest_name": "sf_funcEvSpTimeout",
+              "address": "0x80141008",
+              "size": 20,
+              "target_sha256": "191e67358283d54bf9569918a5e7252c4e2ba3b257430e61d2550efd92bfff6d",
+              "native_source": "src/recovered/overlay_movie.c",
+              "native_body_sha256": "301e20c59810c03a92c754208c7cc6cb45d33a4629d7a6541f76180e46ea004f",
+              "guest_source": "src/xport/overlays/movie/leaves.c",
+              "guest_body_sha256": "a2b026ea06245fad69a8104578b09e6528891352ab89c383cfe15f5eb8be9354",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": []
+            },
+            {
+              "name": "funcEvSpNewcard",
+              "guest_name": "sf_funcEvSpNewcard",
+              "address": "0x8014101c",
+              "size": 20,
+              "target_sha256": "14af1531d12986f5dcceac2eeb504d29b923860a4235a75a33349ccc1ab89485",
+              "native_source": "src/recovered/overlay_movie.c",
+              "native_body_sha256": "83c1702bcf1a004b30e6c14383341ad14d90d87eb215dfa8aba108f3a03eb78c",
+              "guest_source": "src/xport/overlays/movie/leaves.c",
+              "guest_body_sha256": "2831193a04dd1a502f46fabeed7bdd3cd090e72fe6f1d4e6bc6545d3dba5c0e7",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": []
+            },
+            {
+              "name": "funcEvSpIOEx",
+              "guest_name": "sf_funcEvSpIOEx",
+              "address": "0x80141030",
+              "size": 20,
+              "target_sha256": "d54635a76cac4dc25591957fb34c5a6f466beb43db9cb4ac32104a7908b297fb",
+              "native_source": "src/recovered/overlay_movie.c",
+              "native_body_sha256": "155885953017c5fa086f0d0b8eb7c8de40482972ac44be236cdad09b470c39fd",
+              "guest_source": "src/xport/overlays/movie/leaves.c",
+              "guest_body_sha256": "37be057b70252b5dd9ca9a4e0f58a715677c66c6f20a1657272e3489299cf314",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": []
+            },
+            {
               "name": "funcEvSpErrorx",
               "guest_name": "sf_funcEvSpErrorx",
               "address": "0x80141044",
@@ -3278,6 +3338,36 @@
               "native_body_sha256": "ced3a92af431a216a220548ba833cf3b60bd814917bdc263fad7d9b8df18e502",
               "guest_source": "src/xport/overlays/movie/leaves.c",
               "guest_body_sha256": "70f7f29c72d8c11d233033be0a9d6636fac9e0051ed1a1740e5305e4ebb363c4",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": []
+            },
+            {
+              "name": "funcEvSpTimeoutx",
+              "guest_name": "sf_funcEvSpTimeoutx",
+              "address": "0x80141058",
+              "size": 20,
+              "target_sha256": "fd88102182a144984ce707a55815bbb6f64b85ce42cbcf6db4b7429fcec90d5b",
+              "native_source": "src/recovered/overlay_movie.c",
+              "native_body_sha256": "f2512e2306eea445ee28a78121b3601e4c9c7ac16f3d61dabe7c995b79db30b0",
+              "guest_source": "src/xport/overlays/movie/leaves.c",
+              "guest_body_sha256": "3ad9eea03cbb3c023515c4796ed6e07a8ddf454457bd6eedbd987d9b615a2466",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": []
+            },
+            {
+              "name": "funcEvSpNewcardx",
+              "guest_name": "sf_funcEvSpNewcardx",
+              "address": "0x8014106c",
+              "size": 20,
+              "target_sha256": "525fe950b151d2b44c2e2cb95c1ba393c113ff4bcb4c8fbbbaa3219555bb662c",
+              "native_source": "src/recovered/overlay_movie.c",
+              "native_body_sha256": "53672e9c56dd339e260ed295167728af9001c07199e03476f33b9bd05ad3963e",
+              "guest_source": "src/xport/overlays/movie/leaves.c",
+              "guest_body_sha256": "402a01467f9383348a9fc50b52fb2591bea159f2f65cb26a9ff552dfbf8b2f17",
               "compiler": "gcc-2.7.2-cdk",
               "compiler_extra_flags": [],
               "assembler_flags": [],
@@ -3313,7 +3403,7 @@
           "source": "src/recovered/overlay_movie.c",
           "body_sha256": "c7209ae672d40e36b8a10c58ba7063afc768d5397cf30adf8d2dfce2f8250dea",
           "header": "include/sf/overlay_movie.h",
-          "header_sha256": "41738716c87e72fcc1d2c8a861b4d690e7781eb20bbc2649360e2683f14ec3a6",
+          "header_sha256": "fa799ea9ef9964bcccf8a433da05e88114752567eb7f2ca760612d1e0611a8fd",
           "profile": {
             "compiler": "gcc-2.7.2-cdk",
             "compiler_flags": [
@@ -3333,7 +3423,7 @@
           "compiled_size": 16,
           "compiled_sha256": "7814833efaebc0f6c61424b522c189a9553904b61d9c1186171a232f4793aaef",
           "exact": true,
-          "preprocessed_sha256": "2d6c075900e6da08540c521cac391860b6800c4aab64f60717e23ec1fdbb2f95",
+          "preprocessed_sha256": "f7e01bebdb6e18dd708f86dd381d2d56227fc254f014194d080d543bc73489f0",
           "linker_sha256": "80004b7e6991f229ec7d555ecdfe97770112896bdce67595cd7b9f4ce972d6fb",
           "linked_artifact": "local/build/ps1/overlay-matching/MOVIE/MovieSetStreamBufferNumSectors/native/function.elf",
           "linked_artifact_sha256": "dff750e339505462c592733b327cd9ad4b8429a591c81336a7ff17ffca83ab26",
@@ -3345,7 +3435,7 @@
           "source": "src/xport/overlays/movie/leaves.c",
           "body_sha256": "914216f7c06c251f92a19fc83d847ae3f30b5a66810d3f58b6a44db921308e28",
           "header": "include/sf/overlay_movie.h",
-          "header_sha256": "41738716c87e72fcc1d2c8a861b4d690e7781eb20bbc2649360e2683f14ec3a6",
+          "header_sha256": "fa799ea9ef9964bcccf8a433da05e88114752567eb7f2ca760612d1e0611a8fd",
           "profile": {
             "compiler": "gcc-2.7.2-cdk",
             "compiler_flags": [
@@ -3365,7 +3455,7 @@
           "compiled_size": 16,
           "compiled_sha256": "7814833efaebc0f6c61424b522c189a9553904b61d9c1186171a232f4793aaef",
           "exact": true,
-          "preprocessed_sha256": "9ce9a755839275390d0502a623f8e9a7b7bcaab99d677dd694951a21020c3319",
+          "preprocessed_sha256": "4ac9e9fc38be5384cc7c2564495743f08f9768a549f232ce1279e8ec1c726e63",
           "linker_sha256": "80004b7e6991f229ec7d555ecdfe97770112896bdce67595cd7b9f4ce972d6fb",
           "linked_artifact": "local/build/ps1/overlay-matching/MOVIE/MovieSetStreamBufferNumSectors/guest/function.elf",
           "linked_artifact_sha256": "c5bf71234719944da27af32e16723ebae782afec3d0efdf655d3cc5c809d454d",
@@ -3385,7 +3475,7 @@
           "source": "src/recovered/overlay_movie.c",
           "body_sha256": "0ae606185f0bc23d35db5729e434a0edcda2c98ff5e37b0b47600862b811d328",
           "header": "include/sf/overlay_movie.h",
-          "header_sha256": "41738716c87e72fcc1d2c8a861b4d690e7781eb20bbc2649360e2683f14ec3a6",
+          "header_sha256": "fa799ea9ef9964bcccf8a433da05e88114752567eb7f2ca760612d1e0611a8fd",
           "profile": {
             "compiler": "gcc-2.7.2-cdk",
             "compiler_flags": [
@@ -3405,7 +3495,7 @@
           "compiled_size": 12,
           "compiled_sha256": "6e858a1dcb7a2a22e0fb2bc4f8208f80ac219e47cce678ed91fbfb091f09a528",
           "exact": true,
-          "preprocessed_sha256": "93d0679ab3e56f2e9d97f6d933f4a7e2cbf52e8f1e7c17e01e4a9824194c1540",
+          "preprocessed_sha256": "f1c9d78bb1408ed0769b2ae1dbad5d590bfc0e7763978ed0458779c62da200d7",
           "linker_sha256": "2f9b56f0789f8b19c39b21ff8e2e2752fe5dbf7b0013a829fe9f7c43dcbe9da5",
           "linked_artifact": "local/build/ps1/overlay-matching/MOVIE/Movie_DecDCTBufSize/native/function.elf",
           "linked_artifact_sha256": "5bb441a48caca74b721ef1f1720727247a84579aa31bf7f5ec596b968e571474",
@@ -3417,7 +3507,7 @@
           "source": "src/xport/overlays/movie/leaves.c",
           "body_sha256": "4cf316fa74c7bbc2e263c4bb4f45e6bf276166ad3d11e4ea8260a8b40ff3d6a0",
           "header": "include/sf/overlay_movie.h",
-          "header_sha256": "41738716c87e72fcc1d2c8a861b4d690e7781eb20bbc2649360e2683f14ec3a6",
+          "header_sha256": "fa799ea9ef9964bcccf8a433da05e88114752567eb7f2ca760612d1e0611a8fd",
           "profile": {
             "compiler": "gcc-2.7.2-cdk",
             "compiler_flags": [
@@ -3437,7 +3527,7 @@
           "compiled_size": 12,
           "compiled_sha256": "6e858a1dcb7a2a22e0fb2bc4f8208f80ac219e47cce678ed91fbfb091f09a528",
           "exact": true,
-          "preprocessed_sha256": "59f9f0d7bb2a171965fbe6e48153f672862451102f8e636fb0d07da3bb2d90fd",
+          "preprocessed_sha256": "3fd08717dcf96ee27c2ee7471e0c136c67821e1a3570d1eb828880d917f52f73",
           "linker_sha256": "2f9b56f0789f8b19c39b21ff8e2e2752fe5dbf7b0013a829fe9f7c43dcbe9da5",
           "linked_artifact": "local/build/ps1/overlay-matching/MOVIE/Movie_DecDCTBufSize/guest/function.elf",
           "linked_artifact_sha256": "f415627b7b34fb70ec7237d6caf7e9af1f6453fe695be4df7284bf0046109b33",
@@ -3457,7 +3547,7 @@
           "source": "src/recovered/overlay_movie.c",
           "body_sha256": "26e56e4a74c37eece77ddb2ae2e5e0815b39d1a3280b5d704e67e5a26feee371",
           "header": "include/sf/overlay_movie.h",
-          "header_sha256": "41738716c87e72fcc1d2c8a861b4d690e7781eb20bbc2649360e2683f14ec3a6",
+          "header_sha256": "fa799ea9ef9964bcccf8a433da05e88114752567eb7f2ca760612d1e0611a8fd",
           "profile": {
             "compiler": "gcc-2.7.2-cdk",
             "compiler_flags": [
@@ -3477,7 +3567,7 @@
           "compiled_size": 16,
           "compiled_sha256": "ad64cadca3cb77b08455971aa254f242900f524c2877019dae41b698b6b7b41d",
           "exact": true,
-          "preprocessed_sha256": "1ca666f4098a5aafe163cb7caac66076ddc3155c11892c071af9d81b3be28306",
+          "preprocessed_sha256": "62ac0fbe0dc8abf672e7f082574b9e654bdae7d824c697eca8407f6410938a37",
           "linker_sha256": "dc0df5ea7d251ffcd813fdb48cea03c161c91d01ba62044e691ec5a2667f5dd4",
           "linked_artifact": "local/build/ps1/overlay-matching/MOVIE/UserFuncComplete/native/function.elf",
           "linked_artifact_sha256": "9cdae032fcf9e36f668a363865e58b061b5cbb48868075bdc3cf55bb7b116b95",
@@ -3489,7 +3579,7 @@
           "source": "src/xport/overlays/movie/leaves.c",
           "body_sha256": "e1594410a9b37670a5d02fd01a29d99fc7d172ca04b8cc3801bc1db0b8ac4856",
           "header": "include/sf/overlay_movie.h",
-          "header_sha256": "41738716c87e72fcc1d2c8a861b4d690e7781eb20bbc2649360e2683f14ec3a6",
+          "header_sha256": "fa799ea9ef9964bcccf8a433da05e88114752567eb7f2ca760612d1e0611a8fd",
           "profile": {
             "compiler": "gcc-2.7.2-cdk",
             "compiler_flags": [
@@ -3509,12 +3599,84 @@
           "compiled_size": 16,
           "compiled_sha256": "ad64cadca3cb77b08455971aa254f242900f524c2877019dae41b698b6b7b41d",
           "exact": true,
-          "preprocessed_sha256": "e7d76de355bcd25907a5ab9d1c81149f38c704891b067f00b16c18d2ef0dfd16",
+          "preprocessed_sha256": "6c605dd30e6d1f2d050c17fd092b765020262ea7484c40addac8456e868c0f13",
           "linker_sha256": "dc0df5ea7d251ffcd813fdb48cea03c161c91d01ba62044e691ec5a2667f5dd4",
           "linked_artifact": "local/build/ps1/overlay-matching/MOVIE/UserFuncComplete/guest/function.elf",
           "linked_artifact_sha256": "d98a06ae0f2335abb36f288b6377acf61b36da17d3bd7f6ff3a8b74025f32f7e",
           "base_artifact": "local/build/ps1/overlay-matching/MOVIE/UserFuncComplete/guest/base.elf",
           "base_artifact_sha256": "fc69251f664b5b31668d6ba7c969e1d2d069ca702d5ebc0241e8bb0fb02f28e8"
+        },
+        "exact": true
+      },
+      {
+        "unit": "MOVIE",
+        "name": "funcEvSpIOE",
+        "address": "0x80140fe0",
+        "size": 20,
+        "target_sha256": "4232d30963c17339ecc851725bfd8ffe0ec105217ebfb8764ea0d4199a8f0850",
+        "native": {
+          "symbol": "funcEvSpIOE",
+          "source": "src/recovered/overlay_movie.c",
+          "body_sha256": "835ce1ef8a45dd2a2a9eaba745b85c53ef6e9dfc45e0f2e1fee760841383808d",
+          "header": "include/sf/overlay_movie.h",
+          "header_sha256": "fa799ea9ef9964bcccf8a433da05e88114752567eb7f2ca760612d1e0611a8fd",
+          "profile": {
+            "compiler": "gcc-2.7.2-cdk",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 20,
+          "compiled_sha256": "4232d30963c17339ecc851725bfd8ffe0ec105217ebfb8764ea0d4199a8f0850",
+          "exact": true,
+          "preprocessed_sha256": "5611951074fd12fec3aeeacc04a7aeeb93c440499b368075434406d50ec55ef3",
+          "linker_sha256": "3e037df225a4ecba4a02c5ee8e3f2c8e86d6c4c488715539bb2ab2fadfdb0920",
+          "linked_artifact": "local/build/ps1/overlay-matching/MOVIE/funcEvSpIOE/native/function.elf",
+          "linked_artifact_sha256": "fc57cee5abafa1eb253bf24fe9b367ce4232b100be4d6dc16aecb3fc87bb62e3",
+          "base_artifact": "local/build/ps1/overlay-matching/MOVIE/funcEvSpIOE/native/base.elf",
+          "base_artifact_sha256": "917940c92c19a9b45aa8767f3ec2e0bfb9a88daeb7e7e4addaae64791e51af21"
+        },
+        "guest": {
+          "symbol": "sf_funcEvSpIOE",
+          "source": "src/xport/overlays/movie/leaves.c",
+          "body_sha256": "a454d7a03f41d52a4ef33863007e3159f7e305e750f495714f41d04fa1d605e3",
+          "header": "include/sf/overlay_movie.h",
+          "header_sha256": "fa799ea9ef9964bcccf8a433da05e88114752567eb7f2ca760612d1e0611a8fd",
+          "profile": {
+            "compiler": "gcc-2.7.2-cdk",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 20,
+          "compiled_sha256": "4232d30963c17339ecc851725bfd8ffe0ec105217ebfb8764ea0d4199a8f0850",
+          "exact": true,
+          "preprocessed_sha256": "6ac6ec95b734348352084314109c46927770614c28f6fa02a9add35aee630a2e",
+          "linker_sha256": "3e037df225a4ecba4a02c5ee8e3f2c8e86d6c4c488715539bb2ab2fadfdb0920",
+          "linked_artifact": "local/build/ps1/overlay-matching/MOVIE/funcEvSpIOE/guest/function.elf",
+          "linked_artifact_sha256": "817235a2e6fe4f6bf86f3c3b631d602368da21a985cd6a321ba834f5ee7077b1",
+          "base_artifact": "local/build/ps1/overlay-matching/MOVIE/funcEvSpIOE/guest/base.elf",
+          "base_artifact_sha256": "5eec22c26eec78c227afd777783595c0ad590aa0e02e1140fbcbd171ff810ff6"
         },
         "exact": true
       },
@@ -3529,7 +3691,7 @@
           "source": "src/recovered/overlay_movie.c",
           "body_sha256": "a6518d64cf9ee9822f31b06d4ad8b7d15fe231cbf198e71c49980124be5ee28f",
           "header": "include/sf/overlay_movie.h",
-          "header_sha256": "41738716c87e72fcc1d2c8a861b4d690e7781eb20bbc2649360e2683f14ec3a6",
+          "header_sha256": "fa799ea9ef9964bcccf8a433da05e88114752567eb7f2ca760612d1e0611a8fd",
           "profile": {
             "compiler": "gcc-2.7.2-cdk",
             "compiler_flags": [
@@ -3549,7 +3711,7 @@
           "compiled_size": 20,
           "compiled_sha256": "af1889614c9cf2e3f6c3d6a56e193e708d7e0d5801ddd6e114ace8b4d92f009f",
           "exact": true,
-          "preprocessed_sha256": "18881f320afa143b1a1d9ff9d62a00fb5cb68157bc29aaa9b507bcb4aa41715c",
+          "preprocessed_sha256": "f3b4cceb66baf55aa35483437850371bf7adb4b27dac27c3e868b9066e1d3e6b",
           "linker_sha256": "b1d238b4fde2d941cf2f4e61c34994675aca7c93410c8b2ca7c90a43da8766b3",
           "linked_artifact": "local/build/ps1/overlay-matching/MOVIE/funcEvSpError/native/function.elf",
           "linked_artifact_sha256": "478620c2842f4110a92a7f7f496c7a53ddd6351f9f3196f367f301bbd4336330",
@@ -3561,7 +3723,7 @@
           "source": "src/xport/overlays/movie/leaves.c",
           "body_sha256": "c7c1d90469a672e8c5f7e2cc9cfa93cad289e7b59f327ec70ca7f5c4e6d71a99",
           "header": "include/sf/overlay_movie.h",
-          "header_sha256": "41738716c87e72fcc1d2c8a861b4d690e7781eb20bbc2649360e2683f14ec3a6",
+          "header_sha256": "fa799ea9ef9964bcccf8a433da05e88114752567eb7f2ca760612d1e0611a8fd",
           "profile": {
             "compiler": "gcc-2.7.2-cdk",
             "compiler_flags": [
@@ -3581,12 +3743,228 @@
           "compiled_size": 20,
           "compiled_sha256": "af1889614c9cf2e3f6c3d6a56e193e708d7e0d5801ddd6e114ace8b4d92f009f",
           "exact": true,
-          "preprocessed_sha256": "cd3ef16ec07cf2f45978da77c3186177870e3dd3e99eeb9868c18327cd55a893",
+          "preprocessed_sha256": "01a5784895b9e74992a3f162cea1c1248b1dfbe597e34a769831c724a45daab9",
           "linker_sha256": "b1d238b4fde2d941cf2f4e61c34994675aca7c93410c8b2ca7c90a43da8766b3",
           "linked_artifact": "local/build/ps1/overlay-matching/MOVIE/funcEvSpError/guest/function.elf",
           "linked_artifact_sha256": "013cbc7a3dd3495bea13ad5b3b6533a8853e63fa059365bae5fe7ca3070eec2c",
           "base_artifact": "local/build/ps1/overlay-matching/MOVIE/funcEvSpError/guest/base.elf",
           "base_artifact_sha256": "cc5111c60d93584dfc526243b2bdf2c601e095c34334051e8d6c4e5dd5ce6b4c"
+        },
+        "exact": true
+      },
+      {
+        "unit": "MOVIE",
+        "name": "funcEvSpTimeout",
+        "address": "0x80141008",
+        "size": 20,
+        "target_sha256": "191e67358283d54bf9569918a5e7252c4e2ba3b257430e61d2550efd92bfff6d",
+        "native": {
+          "symbol": "funcEvSpTimeout",
+          "source": "src/recovered/overlay_movie.c",
+          "body_sha256": "301e20c59810c03a92c754208c7cc6cb45d33a4629d7a6541f76180e46ea004f",
+          "header": "include/sf/overlay_movie.h",
+          "header_sha256": "fa799ea9ef9964bcccf8a433da05e88114752567eb7f2ca760612d1e0611a8fd",
+          "profile": {
+            "compiler": "gcc-2.7.2-cdk",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 20,
+          "compiled_sha256": "191e67358283d54bf9569918a5e7252c4e2ba3b257430e61d2550efd92bfff6d",
+          "exact": true,
+          "preprocessed_sha256": "bc191f47e0da9c827231b115e0e02d0237f52cb86fd7999dcaa9df0446b7b2fd",
+          "linker_sha256": "720faff1a2755441584358483323c40136b69af29451970985bdeb8cca9eb4b5",
+          "linked_artifact": "local/build/ps1/overlay-matching/MOVIE/funcEvSpTimeout/native/function.elf",
+          "linked_artifact_sha256": "75e92d96f83bfa109b0afeb9c55ccaed21d43b97f6d8fadacb71ad458b522ece",
+          "base_artifact": "local/build/ps1/overlay-matching/MOVIE/funcEvSpTimeout/native/base.elf",
+          "base_artifact_sha256": "bba751a2551de0e1cd917ebf64bfca97dae73b334eaee2af29a562bb3313cc7b"
+        },
+        "guest": {
+          "symbol": "sf_funcEvSpTimeout",
+          "source": "src/xport/overlays/movie/leaves.c",
+          "body_sha256": "a2b026ea06245fad69a8104578b09e6528891352ab89c383cfe15f5eb8be9354",
+          "header": "include/sf/overlay_movie.h",
+          "header_sha256": "fa799ea9ef9964bcccf8a433da05e88114752567eb7f2ca760612d1e0611a8fd",
+          "profile": {
+            "compiler": "gcc-2.7.2-cdk",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 20,
+          "compiled_sha256": "191e67358283d54bf9569918a5e7252c4e2ba3b257430e61d2550efd92bfff6d",
+          "exact": true,
+          "preprocessed_sha256": "a6898c4a5ff65bc98eff0c6451a6c21ba8efd8851fa77a5d4dbd7c9c8f399ab5",
+          "linker_sha256": "720faff1a2755441584358483323c40136b69af29451970985bdeb8cca9eb4b5",
+          "linked_artifact": "local/build/ps1/overlay-matching/MOVIE/funcEvSpTimeout/guest/function.elf",
+          "linked_artifact_sha256": "c6d8ceb984dcb97ebfd434f65f24d7936f2a6bca84c6ac2f8edddd4f5c31920c",
+          "base_artifact": "local/build/ps1/overlay-matching/MOVIE/funcEvSpTimeout/guest/base.elf",
+          "base_artifact_sha256": "633c8ceff1192db4288352058a26bbcfecff8cb44f3344cbc6f9e8c99712a2b4"
+        },
+        "exact": true
+      },
+      {
+        "unit": "MOVIE",
+        "name": "funcEvSpNewcard",
+        "address": "0x8014101c",
+        "size": 20,
+        "target_sha256": "14af1531d12986f5dcceac2eeb504d29b923860a4235a75a33349ccc1ab89485",
+        "native": {
+          "symbol": "funcEvSpNewcard",
+          "source": "src/recovered/overlay_movie.c",
+          "body_sha256": "83c1702bcf1a004b30e6c14383341ad14d90d87eb215dfa8aba108f3a03eb78c",
+          "header": "include/sf/overlay_movie.h",
+          "header_sha256": "fa799ea9ef9964bcccf8a433da05e88114752567eb7f2ca760612d1e0611a8fd",
+          "profile": {
+            "compiler": "gcc-2.7.2-cdk",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 20,
+          "compiled_sha256": "14af1531d12986f5dcceac2eeb504d29b923860a4235a75a33349ccc1ab89485",
+          "exact": true,
+          "preprocessed_sha256": "d01ed63891949392e279d6f2d92d86c94b2abf7b3bb8be6f4cc43f66c5ada43a",
+          "linker_sha256": "14c0741dcd58a11cac8c4c7637394ac50ed158abd55491d2725ece0527190ff5",
+          "linked_artifact": "local/build/ps1/overlay-matching/MOVIE/funcEvSpNewcard/native/function.elf",
+          "linked_artifact_sha256": "fd94408ae13479f38c134d5f06e6d807fc28a9a0b8a465e5509f492118a1f506",
+          "base_artifact": "local/build/ps1/overlay-matching/MOVIE/funcEvSpNewcard/native/base.elf",
+          "base_artifact_sha256": "78a534f6a2a170193cd7e5531ce4fa5e94fbff55facb9e520ad0e8acdc8b6c6d"
+        },
+        "guest": {
+          "symbol": "sf_funcEvSpNewcard",
+          "source": "src/xport/overlays/movie/leaves.c",
+          "body_sha256": "2831193a04dd1a502f46fabeed7bdd3cd090e72fe6f1d4e6bc6545d3dba5c0e7",
+          "header": "include/sf/overlay_movie.h",
+          "header_sha256": "fa799ea9ef9964bcccf8a433da05e88114752567eb7f2ca760612d1e0611a8fd",
+          "profile": {
+            "compiler": "gcc-2.7.2-cdk",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 20,
+          "compiled_sha256": "14af1531d12986f5dcceac2eeb504d29b923860a4235a75a33349ccc1ab89485",
+          "exact": true,
+          "preprocessed_sha256": "4a7cca94ecc23e980bca0692052065a96be28b3021c4c56c299c98714b82c0ba",
+          "linker_sha256": "14c0741dcd58a11cac8c4c7637394ac50ed158abd55491d2725ece0527190ff5",
+          "linked_artifact": "local/build/ps1/overlay-matching/MOVIE/funcEvSpNewcard/guest/function.elf",
+          "linked_artifact_sha256": "d5b991b6ae5e92a19046175fd4c2e5088ce049b71fa7e8b1f9e30fea9e46d4ae",
+          "base_artifact": "local/build/ps1/overlay-matching/MOVIE/funcEvSpNewcard/guest/base.elf",
+          "base_artifact_sha256": "3faae97f9d409e9c83c0f9f64b1b3b46d4f617c667a98fa610468d5558501e8f"
+        },
+        "exact": true
+      },
+      {
+        "unit": "MOVIE",
+        "name": "funcEvSpIOEx",
+        "address": "0x80141030",
+        "size": 20,
+        "target_sha256": "d54635a76cac4dc25591957fb34c5a6f466beb43db9cb4ac32104a7908b297fb",
+        "native": {
+          "symbol": "funcEvSpIOEx",
+          "source": "src/recovered/overlay_movie.c",
+          "body_sha256": "155885953017c5fa086f0d0b8eb7c8de40482972ac44be236cdad09b470c39fd",
+          "header": "include/sf/overlay_movie.h",
+          "header_sha256": "fa799ea9ef9964bcccf8a433da05e88114752567eb7f2ca760612d1e0611a8fd",
+          "profile": {
+            "compiler": "gcc-2.7.2-cdk",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 20,
+          "compiled_sha256": "d54635a76cac4dc25591957fb34c5a6f466beb43db9cb4ac32104a7908b297fb",
+          "exact": true,
+          "preprocessed_sha256": "f70a6e44e4e286bd8db67c7af84fc8346dafae97ab216df0c620079a1a0e259b",
+          "linker_sha256": "26d2614b3978cbaa8c93bb0f0f266fbc87700c4d28746ba364914c6bce0229df",
+          "linked_artifact": "local/build/ps1/overlay-matching/MOVIE/funcEvSpIOEx/native/function.elf",
+          "linked_artifact_sha256": "c63a068aeb0a8b885b1ec11b668496539fddbbfeeed293c249b68bf1d20b826c",
+          "base_artifact": "local/build/ps1/overlay-matching/MOVIE/funcEvSpIOEx/native/base.elf",
+          "base_artifact_sha256": "6813acf97c557d03d785124662d07679988c263ee2548faa342d8c0a3e611933"
+        },
+        "guest": {
+          "symbol": "sf_funcEvSpIOEx",
+          "source": "src/xport/overlays/movie/leaves.c",
+          "body_sha256": "37be057b70252b5dd9ca9a4e0f58a715677c66c6f20a1657272e3489299cf314",
+          "header": "include/sf/overlay_movie.h",
+          "header_sha256": "fa799ea9ef9964bcccf8a433da05e88114752567eb7f2ca760612d1e0611a8fd",
+          "profile": {
+            "compiler": "gcc-2.7.2-cdk",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 20,
+          "compiled_sha256": "d54635a76cac4dc25591957fb34c5a6f466beb43db9cb4ac32104a7908b297fb",
+          "exact": true,
+          "preprocessed_sha256": "a4e4ea6e350951b29b41be95dcdd3100118a3c9ed0f4fb1a1af41b073f948ffb",
+          "linker_sha256": "26d2614b3978cbaa8c93bb0f0f266fbc87700c4d28746ba364914c6bce0229df",
+          "linked_artifact": "local/build/ps1/overlay-matching/MOVIE/funcEvSpIOEx/guest/function.elf",
+          "linked_artifact_sha256": "3604e3934f87d533f0651c46d2ae678e930c7c90c60cfa5478c682902925eaa6",
+          "base_artifact": "local/build/ps1/overlay-matching/MOVIE/funcEvSpIOEx/guest/base.elf",
+          "base_artifact_sha256": "aaea5d4f854a2f9a1b6fbc126c7e54f7ba55241f3ee5cf9fe1d917edfd17244e"
         },
         "exact": true
       },
@@ -3601,7 +3979,7 @@
           "source": "src/recovered/overlay_movie.c",
           "body_sha256": "ced3a92af431a216a220548ba833cf3b60bd814917bdc263fad7d9b8df18e502",
           "header": "include/sf/overlay_movie.h",
-          "header_sha256": "41738716c87e72fcc1d2c8a861b4d690e7781eb20bbc2649360e2683f14ec3a6",
+          "header_sha256": "fa799ea9ef9964bcccf8a433da05e88114752567eb7f2ca760612d1e0611a8fd",
           "profile": {
             "compiler": "gcc-2.7.2-cdk",
             "compiler_flags": [
@@ -3621,7 +3999,7 @@
           "compiled_size": 20,
           "compiled_sha256": "10152eef10a809c01258ca3470a4c0199ccb8d2bdbe5c808122d54d7b9ac402d",
           "exact": true,
-          "preprocessed_sha256": "3e38d00b13458573b1cc47d31974d9f74e6c85fb5ef9cd06e96a91f9052a07fd",
+          "preprocessed_sha256": "9ba4168f2deb375289a60e67bb8d24e3f995ad914146f30572918b1193060a4b",
           "linker_sha256": "382c12f2e0e44c71df50f0f71ee29ec7f355609e787058d09f357f0cc3a2fda9",
           "linked_artifact": "local/build/ps1/overlay-matching/MOVIE/funcEvSpErrorx/native/function.elf",
           "linked_artifact_sha256": "634b8fc9154db3abbb310e63753364d56c71ee573f9d1c1e2ea0fb9f49c2281b",
@@ -3633,7 +4011,7 @@
           "source": "src/xport/overlays/movie/leaves.c",
           "body_sha256": "70f7f29c72d8c11d233033be0a9d6636fac9e0051ed1a1740e5305e4ebb363c4",
           "header": "include/sf/overlay_movie.h",
-          "header_sha256": "41738716c87e72fcc1d2c8a861b4d690e7781eb20bbc2649360e2683f14ec3a6",
+          "header_sha256": "fa799ea9ef9964bcccf8a433da05e88114752567eb7f2ca760612d1e0611a8fd",
           "profile": {
             "compiler": "gcc-2.7.2-cdk",
             "compiler_flags": [
@@ -3653,12 +4031,156 @@
           "compiled_size": 20,
           "compiled_sha256": "10152eef10a809c01258ca3470a4c0199ccb8d2bdbe5c808122d54d7b9ac402d",
           "exact": true,
-          "preprocessed_sha256": "94640082de292649ac23ebd81f3f17923f47d716a77a9612dd7136ce6acb6769",
+          "preprocessed_sha256": "d079df44e7662d67b8b816976ea30f6972333d8e0b2262ba4e9e0a6e58d4420f",
           "linker_sha256": "382c12f2e0e44c71df50f0f71ee29ec7f355609e787058d09f357f0cc3a2fda9",
           "linked_artifact": "local/build/ps1/overlay-matching/MOVIE/funcEvSpErrorx/guest/function.elf",
           "linked_artifact_sha256": "14fa87ed5f76f68fdc17188e00f18b1f63c61e97da8c0ce0a9152e52c2248c6a",
           "base_artifact": "local/build/ps1/overlay-matching/MOVIE/funcEvSpErrorx/guest/base.elf",
           "base_artifact_sha256": "78fbeb0dca664bc82b12e8e76c7c07bd1e5b8140122f701caa98297d42706880"
+        },
+        "exact": true
+      },
+      {
+        "unit": "MOVIE",
+        "name": "funcEvSpTimeoutx",
+        "address": "0x80141058",
+        "size": 20,
+        "target_sha256": "fd88102182a144984ce707a55815bbb6f64b85ce42cbcf6db4b7429fcec90d5b",
+        "native": {
+          "symbol": "funcEvSpTimeoutx",
+          "source": "src/recovered/overlay_movie.c",
+          "body_sha256": "f2512e2306eea445ee28a78121b3601e4c9c7ac16f3d61dabe7c995b79db30b0",
+          "header": "include/sf/overlay_movie.h",
+          "header_sha256": "fa799ea9ef9964bcccf8a433da05e88114752567eb7f2ca760612d1e0611a8fd",
+          "profile": {
+            "compiler": "gcc-2.7.2-cdk",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 20,
+          "compiled_sha256": "fd88102182a144984ce707a55815bbb6f64b85ce42cbcf6db4b7429fcec90d5b",
+          "exact": true,
+          "preprocessed_sha256": "1b8caa488df1cd63b84a10b3d2782ede217a361b01bea5f4252ff86841fc8802",
+          "linker_sha256": "8c4583f9580e54ffa285210b1904183c0d5e1da0b7928131631e89c39ac7190e",
+          "linked_artifact": "local/build/ps1/overlay-matching/MOVIE/funcEvSpTimeoutx/native/function.elf",
+          "linked_artifact_sha256": "cacb82d1f2b70c2f20540b8b6be309fc5e775d2122c4a8ad36cdb826aef90bf1",
+          "base_artifact": "local/build/ps1/overlay-matching/MOVIE/funcEvSpTimeoutx/native/base.elf",
+          "base_artifact_sha256": "ce5780f56d41dea90fc16078556e7722a1b82e78abbae52b09e0013fb5c9c1d2"
+        },
+        "guest": {
+          "symbol": "sf_funcEvSpTimeoutx",
+          "source": "src/xport/overlays/movie/leaves.c",
+          "body_sha256": "3ad9eea03cbb3c023515c4796ed6e07a8ddf454457bd6eedbd987d9b615a2466",
+          "header": "include/sf/overlay_movie.h",
+          "header_sha256": "fa799ea9ef9964bcccf8a433da05e88114752567eb7f2ca760612d1e0611a8fd",
+          "profile": {
+            "compiler": "gcc-2.7.2-cdk",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 20,
+          "compiled_sha256": "fd88102182a144984ce707a55815bbb6f64b85ce42cbcf6db4b7429fcec90d5b",
+          "exact": true,
+          "preprocessed_sha256": "faa51fc00e96537edd4e8594daabd00c60ca27578c8a20b59d1ab460fb49f070",
+          "linker_sha256": "8c4583f9580e54ffa285210b1904183c0d5e1da0b7928131631e89c39ac7190e",
+          "linked_artifact": "local/build/ps1/overlay-matching/MOVIE/funcEvSpTimeoutx/guest/function.elf",
+          "linked_artifact_sha256": "2e18de05e2d01194db1657764bed7c281516d6dfc3ba7127a192e05361a68d04",
+          "base_artifact": "local/build/ps1/overlay-matching/MOVIE/funcEvSpTimeoutx/guest/base.elf",
+          "base_artifact_sha256": "f57b794eb68cef4b7ce57d90f307c447172e0e39ed30951a93dd1fe6eca4010c"
+        },
+        "exact": true
+      },
+      {
+        "unit": "MOVIE",
+        "name": "funcEvSpNewcardx",
+        "address": "0x8014106c",
+        "size": 20,
+        "target_sha256": "525fe950b151d2b44c2e2cb95c1ba393c113ff4bcb4c8fbbbaa3219555bb662c",
+        "native": {
+          "symbol": "funcEvSpNewcardx",
+          "source": "src/recovered/overlay_movie.c",
+          "body_sha256": "53672e9c56dd339e260ed295167728af9001c07199e03476f33b9bd05ad3963e",
+          "header": "include/sf/overlay_movie.h",
+          "header_sha256": "fa799ea9ef9964bcccf8a433da05e88114752567eb7f2ca760612d1e0611a8fd",
+          "profile": {
+            "compiler": "gcc-2.7.2-cdk",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 20,
+          "compiled_sha256": "525fe950b151d2b44c2e2cb95c1ba393c113ff4bcb4c8fbbbaa3219555bb662c",
+          "exact": true,
+          "preprocessed_sha256": "e183c6848fe3debe16adc00392dad2ee16d1f6e51586ef13de2c42f2f62f4ce2",
+          "linker_sha256": "4c9ba4ab45086baca47b8b230ad8485c47f6b1b1c8014be7b6d4928fe0db82d6",
+          "linked_artifact": "local/build/ps1/overlay-matching/MOVIE/funcEvSpNewcardx/native/function.elf",
+          "linked_artifact_sha256": "a024f4b3e762df15b49891b44d7a3430c58f8aadd4f273319793b421b29d39e1",
+          "base_artifact": "local/build/ps1/overlay-matching/MOVIE/funcEvSpNewcardx/native/base.elf",
+          "base_artifact_sha256": "baec62a7a1dd97a464b2a267c11047d6893303a9ff0a20b9f5196797a3895bc7"
+        },
+        "guest": {
+          "symbol": "sf_funcEvSpNewcardx",
+          "source": "src/xport/overlays/movie/leaves.c",
+          "body_sha256": "402a01467f9383348a9fc50b52fb2591bea159f2f65cb26a9ff552dfbf8b2f17",
+          "header": "include/sf/overlay_movie.h",
+          "header_sha256": "fa799ea9ef9964bcccf8a433da05e88114752567eb7f2ca760612d1e0611a8fd",
+          "profile": {
+            "compiler": "gcc-2.7.2-cdk",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 20,
+          "compiled_sha256": "525fe950b151d2b44c2e2cb95c1ba393c113ff4bcb4c8fbbbaa3219555bb662c",
+          "exact": true,
+          "preprocessed_sha256": "3fdcf2c603a4b413c144163b57edaec00ba4f0f6966e83d7681f20d86c020417",
+          "linker_sha256": "4c9ba4ab45086baca47b8b230ad8485c47f6b1b1c8014be7b6d4928fe0db82d6",
+          "linked_artifact": "local/build/ps1/overlay-matching/MOVIE/funcEvSpNewcardx/guest/function.elf",
+          "linked_artifact_sha256": "3baba23642ea77e9c08aa98e64662cbc3b7103aaa507fd1cbaf92a693d1d61fd",
+          "base_artifact": "local/build/ps1/overlay-matching/MOVIE/funcEvSpNewcardx/guest/base.elf",
+          "base_artifact_sha256": "e97ca10c812042f368a0a3f8dddc1fefc009a056b4fa94a71145826a9f4771d7"
         },
         "exact": true
       }
