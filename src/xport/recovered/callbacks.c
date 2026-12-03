@@ -1238,6 +1238,35 @@ case 0x800D9DE4u:
         if (argc < 3u || args == NULL) return -3;
         { uint32 value = (uint32)sf_EGSMath_VectorApplyRotationMatrix((uint32)args[0], (uint32)args[1], (uint32)args[2]); if (result) *result = value; }
         return 1;
+    case 0x800C610Cu:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_CDPosToLong((uint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x800C618Cu:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = (uint32)sf_CDLongToPos((sint32)args[0], (uint32)args[1]); if (result) *result = value; }
+        return 1;
+    case 0x800E17C0u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSGeometry_VectorProjectOnPlane((uint32)args[0], (uint32)args[1], (uint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800E0798u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSGeometry_VectorReflectAboutUnitNormal((uint32)args[0], (uint32)args[1], (uint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x8008E22Cu:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_IsWideDoor((uint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x800C84B4u:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = (uint32)sf_a_prim((uint32)args[0], (uint32)args[1]); if (result) *result = value; }
+        return 1;
+    case 0x800CD15Cu:
+        if (argc < 3u || args == NULL) return -3;
+        (void)sf_EGSDisplayRegisterFootprint((sint32)args[0], (uint32)args[1], (sint32)args[2]);
+        if (result) *result = 0u;
+        return 1;
     case 0x800D769Cu:
         (void)sf_EGSDeviceRender();
         if (result) *result = 0u;

@@ -5240,12 +5240,6 @@ uint32 sub_800CCABC(void)
     abort();
 }
 
-sint32 sf_EGSDisplayRegisterFootprint(sint32 a1, uint32 a2, sint32 a3)
-{
-    fprintf(stderr, "Untranslated native boundary sub_800CD15C (SCUS_942.40)\n");
-    abort();
-}
-
 uint32 sf_EGSDisplayFlashlightOn(void)
 {
     fprintf(stderr, "Untranslated native boundary sub_800CD734 (SCUS_942.40)\n");

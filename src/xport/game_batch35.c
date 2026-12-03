@@ -80,7 +80,7 @@ sint32 sf_WhereIsThisFilePlease(uint32 a1)
     const char *a1_view = SF_DRAFT_PTR(const char, a1);
     char v3[24];
     if (sf_EGSFileSearchCD(sf_draft_guest_address(v3), sf_draft_guest_address(a1_view)))
-        return sub_800C610C(sf_draft_guest_address(v3));
+        return sf_CDPosToLong(sf_draft_guest_address(v3));
     sf_printf(SF_DRAFT_PTR(const char, "WhereIsThisFilePlease: Error finding file ->%s\n"), sf_draft_guest_address(a1_view));
     return 0;
 }

@@ -207,7 +207,7 @@ sint32 sub_8008CF8C(sint8 a1);
 sint32 sub_8008D624(sint32 a1);
 sint32 sub_8008DE18(sint32 a1);
 void sub_8008DE28(sint32 a1);
-uint32 sub_8008E22C(uint32 entity);
+uint32 sf_IsWideDoor(uint32 entity);
 void sub_8008EDEC(uint32 event_address);
 void sub_8008FD64(uint32 event_address);
 sint32 sub_80090614(sint32 a1);
@@ -1034,7 +1034,7 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x8008E22Cu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_8008E22C((uint32)args[0]);
+        *result = (uint32)sf_IsWideDoor((uint32)args[0]);
         return 1;
     case 0x8008EDECu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);

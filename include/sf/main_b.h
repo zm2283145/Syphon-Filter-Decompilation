@@ -511,4 +511,20 @@ extern int32_t *pEGSMathIdentityMatrix;
 int32_t EGSFrameSetOrientation_WithReferenceUpDirection(void *frame, void *relative, int32_t *direction, void *a3, void *a4);
 int32_t EGSFrameLookAtPoint_WithReferenceUpDirection(void *frame, void *relative, int32_t *point, void *a3, void *a4);
 int32_t EGSMath_VectorApplyRotationMatrix(SfVec4 *vector, SfMatrix32 *matrix, SfVec4 *output);
+#ifdef SF_PS1_MATCHING
+#define SF_REG(r) __asm__(r)
+#define SF_ASM(...) __asm__(__VA_ARGS__)
+#define SF_ASM_VOLATILE(...) __asm__ volatile(__VA_ARGS__)
+#else
+#define SF_REG(r)
+#define SF_ASM(...) ((void)0)
+#define SF_ASM_VOLATILE(...) ((void)0)
+#endif
+int32_t CDPosToLong(const uint8_t *position);
+uint8_t *CDLongToPos(uint32_t sector, uint8_t *position);
+uint32_t EGSGeometry_VectorProjectOnPlane(const uint32_t *vector, const uint32_t *normal, uint32_t *output);
+uint32_t EGSGeometry_VectorReflectAboutUnitNormal(const uint32_t *vector, const uint32_t *normal, uint32_t *output);
+uint32_t IsWideDoor(const uint8_t *gobj);
+void a_prim(uint32_t *primitive, uint32_t *head);
+void EGSDisplayRegisterFootprint(uint8_t *footprint, int texture, int sector);
 #endif

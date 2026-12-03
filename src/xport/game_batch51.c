@@ -437,7 +437,7 @@ void sf_SysLoadTextureCacheOverlay(const char *filename, uint32 buffered)
 
 // FUNCTION_MARKER 0x800C610Cu 0x800c610c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_800C610C(uint32 a1)
+sint32 sf_CDPosToLong(uint32 a1)
 {
     uint8 *native_a1 = SF_DRAFT_PTR(uint8, a1);
     FUNCTION_MARKER(0x800C610Cu, "SCUS_942.40");

@@ -332,7 +332,7 @@ void sub_800C77F4(uint32 target, sint32 mode, sint32 cancellation, sint32 argume
 
 // FUNCTION_MARKER 0x800C618Cu 0x800c618c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-uint32 sub_800C618C(sint32 a1, uint32 a2)
+uint32 sf_CDLongToPos(sint32 a1, uint32 a2)
 {
     _BYTE *native_a2 = SF_DRAFT_PTR(_BYTE, a2);
     FUNCTION_MARKER(0x800C618Cu, "SCUS_942.40");
@@ -341,9 +341,9 @@ uint32 sub_800C618C(sint32 a1, uint32 a2)
 
     v2 = a1 + 150;
     result = native_a2;
-    native_a2[2] = 16 * (v2 % 0x4B / 0xA) + v2 % 0x4B % 0xA;
-    native_a2[1] = 16 * (v2 / 0x4B % 0x3C / 0xA) + v2 / 0x4B % 0x3C % 0xA;
-    *native_a2 = 16 * (v2 / 0x4B / 0x3C / 0xA) + v2 / 0x4B / 0x3C % 0xA;
+    native_a2[2] = (_BYTE)(16 * (v2 % 0x4B / 0xA) + v2 % 0x4B % 0xA);
+    native_a2[1] = (_BYTE)(16 * (v2 / 0x4B % 0x3C / 0xA) + v2 / 0x4B % 0x3C % 0xA);
+    *native_a2 = (_BYTE)(16 * (v2 / 0x4B / 0x3C / 0xA) + v2 / 0x4B / 0x3C % 0xA);
     return sf_draft_guest_address(result);
 }
 

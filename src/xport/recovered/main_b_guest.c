@@ -2071,3 +2071,70 @@ sint32 sf_EGSMath_VectorApplyRotationMatrix(uint32 vector, uint32 matrix, uint32
     }
     return 0;
 }
+
+sint32 sf_EGSGeometry_VectorProjectOnPlane(uint32 vector, uint32 normal, uint32 output)
+{
+    uint32 arguments[2];
+    sint32 dot, scaled[3];
+    uint32 i;
+
+    FUNCTION_MARKER(0x800E17C0u, "SCUS_942.40");
+    dot = 0;
+    for (i = 0u; i < 3u; i++) {
+        arguments[0] = SF_DRAFT_PTR(uint32, vector)[i];
+        arguments[1] = SF_DRAFT_PTR(uint32, normal)[i];
+        dot += (sint32)sf_draft_call(0x800C6D4Cu, 2u, arguments); /* EGSMathFIXMul */
+    }
+    for (i = 0u; i < 3u; i++) {
+        arguments[0] = SF_DRAFT_PTR(uint32, normal)[i];
+        arguments[1] = (uint32)dot;
+        scaled[i] = (sint32)sf_draft_call(0x800C6D4Cu, 2u, arguments);
+    }
+    for (i = 0u; i < 3u; i++)
+        SF_DRAFT_PTR(uint32, output)[i] = SF_DRAFT_PTR(uint32, vector)[i] - (uint32)scaled[i];
+    return 0;
+}
+
+sint32 sf_EGSGeometry_VectorReflectAboutUnitNormal(uint32 vector, uint32 normal, uint32 output)
+{
+    uint32 arguments[2];
+    sint32 dot, scaled[3];
+    uint32 i;
+
+    FUNCTION_MARKER(0x800E0798u, "SCUS_942.40");
+    dot = 0;
+    for (i = 0u; i < 3u; i++) {
+        arguments[0] = SF_DRAFT_PTR(uint32, vector)[i];
+        arguments[1] = SF_DRAFT_PTR(uint32, normal)[i];
+        dot += (sint32)sf_draft_call(0x800C6D4Cu, 2u, arguments); /* EGSMathFIXMul */
+    }
+    for (i = 0u; i < 3u; i++) {
+        arguments[0] = SF_DRAFT_PTR(uint32, normal)[i];
+        arguments[1] = (uint32)dot << 1;
+        scaled[i] = (sint32)sf_draft_call(0x800C6D4Cu, 2u, arguments);
+    }
+    for (i = 0u; i < 3u; i++)
+        SF_DRAFT_PTR(uint32, output)[i] = SF_DRAFT_PTR(uint32, vector)[i] - (uint32)scaled[i];
+    return 0;
+}
+
+sint32 sf_EGSDisplayRegisterFootprint(sint32 footprint, uint32 texture, sint32 sector)
+{
+    sint32 position[3], normal[3];
+    uint32 arguments[5];
+
+    FUNCTION_MARKER(0x800CD15Cu, "SCUS_942.40");
+    position[0] = *SF_DRAFT_PTR(sint32, (uint32)footprint + 20u);
+    position[1] = -*SF_DRAFT_PTR(sint32, (uint32)footprint + 24u);
+    position[2] = *SF_DRAFT_PTR(sint32, (uint32)footprint + 28u);
+    normal[0] = -*SF_DRAFT_PTR(sint16, (uint32)footprint + 4u);
+    normal[1] = *SF_DRAFT_PTR(sint16, (uint32)footprint + 10u);
+    normal[2] = -*SF_DRAFT_PTR(sint16, (uint32)footprint + 16u);
+    arguments[0] = sf_draft_guest_address(position);
+    arguments[1] = (uint32)sector;
+    arguments[2] = sf_draft_guest_address(normal);
+    arguments[3] = texture;
+    arguments[4] = 666u;
+    (void)sf_draft_call(0x800CCDD0u, 5u, arguments); /* EGSDisplayRegisterDamage */
+    return 0;
+}
