@@ -150,6 +150,15 @@ SF_API extern uint8_t SfDamageInitByte_801167E0; /* AUTHORED name */
 SF_API extern int16_t SfRadarNpcIds[]; /* AUTHORED name */
 SF_API extern int32_t SfRadarNpcWords[]; /* AUTHORED name */
 SF_API extern int32_t gPhysicsGravityAcceleration[3];
+SF_API extern uint8_t SfWeaponNextIDTable[28]; /* AUTHORED name */
+SF_API extern uint8_t SfWeaponPreviousIDTable[28]; /* AUTHORED name */
+SF_API extern uint32_t gCameraOriginalMatrices[16];
+SF_API extern int32_t gCameraOriginalProjections[2];
+SF_API extern int16_t gVramHogCount;
+SF_API extern uint8_t gTexturePageMap[16][32];
+SF_API extern const char SfTerrainSourceFile[28]; /* AUTHORED name */
+SF_API extern uint8_t SfTargetAcquireNonePending; /* AUTHORED name */
+SF_API extern uint8_t *levelLoadHeader;
 SF_API void SYSGameInit(void);
 SF_API void SYSCameraInit(void);
 SF_API void * LevelSetEOLCallback(void * callback);
@@ -364,5 +373,20 @@ SF_API int32_t PhysicsGobjInit(uint8_t *gobj, int32_t mass, uint8_t flags);
 SF_API int32_t PhysicsGobjUpdate(uint8_t *gobj);
 SF_API void iMovementUpdate4(void);
 SF_API void iMovementUpdate1(void);
+SF_API int32_t SfTargetCameraReturnTrueA(void);
+SF_API int32_t SfTargetCameraReturnTrueB(void);
+SF_API int32_t SfGameCameraModeReturnTrue(void);
+SF_API int32_t CobjAddBulletCollisionBoxGobj(void *gobj, uint8_t kind, int32_t box, uint8_t enabled);
+SF_API int32_t CobjAddWindowGobj(void *gobj, uint8_t kind, int32_t box, uint8_t enabled);
+SF_API int32_t WeaponGetPreviousID(int32_t weapon);
+SF_API int32_t WeaponGetNextID(int32_t weapon);
+SF_API void NPCDamaged(int32_t npc, int32_t attacker);
+SF_API void DamageGOBJHierarchy(int16_t id, int16_t damage);
+SF_API void AnimateGobjRequestHit(void * gobj, SfAnimateHitDirection *direction, uint8_t hit);
+SF_API void SectorActivated(int32_t index);
+SF_API void ClearTerrainCachePending(int32_t sector);
+SF_API void SfTargetAcquireNoneInterrupt(void);
+SF_API int32_t CollisionGobjSetMode(uint8_t *gobj, int32_t *mode);
+SF_API uint8_t *SfLevelGetLoadHeader(void);
 
 #endif
