@@ -1,0 +1,14 @@
+/* Retail .data 0x8010E0E0-0x8010E194 (180 bytes): gDLA_npc_gun_flash.
+ * Names and extents from the prototype SIPHON.MAP (each object runs to the next
+ * mapped symbol, so it may include unnamed static data). The original element
+ * types are not recovered yet; the values are kept as 32-bit words. */
+long gDLA_npc_gun_flash[45] = {
+    0x00000f00, 0x0c800000, 0x00000b40, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000500, 0x04600000, 0x000003c0,
+    0x00000000, 0x00000000, 0x00000000, 0x00000640, 0x05a00000, 0x00000500,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000f00, 0x0c800000, 0x00000b40, 0x00000dc0, 0x0be00000, 0x00000aa0,
+    0x00000000, 0x00000000, 0x00000000, 0x00000a00, 0x08c00000, 0x00000780,
+    0x00000000, 0x00000000, 0x00000000, 0x00000a00, 0x08c00000, 0x00000780,
+    0x00000640, 0x05a00000, 0x00000500
+};

@@ -52,7 +52,7 @@ def test_partition_categories_and_authentication(fixture):
     spec = load_main_data(config, root, image=image)
     units = data_units(spec)
     assert [(u['name'], u['size'], u['recovered']) for u in units] == [
-        ('main_data/rdata_80010000', 16, False), ('main_data/gTable', 8, True),
+        ('main_data/rdata_80010000', 16, False), ('main_data/table', 8, True),
         ('main_data/data_80010058', 8, False)]
     assert [c['id'] for c in categories(spec)] == ['main_data', 'sdk']
     assert core_unit_categories(spec, 0x80010010, 16) == ['core']
@@ -69,9 +69,9 @@ def test_report_needs_verified_compiled_credit(fixture):
     units = data_units(spec)
     assert check_data_report(data_report(units), spec)[:2] == (32, 0)
     ledger = dict(objects=[dict(name='gTable', exact=True, compiled_sha256=spec['objects'][0]['target_sha256'])])
-    assert check_data_report(data_report(units, {'main_data/gTable': 8}), spec, ledger)[:2] == (32, 8)
+    assert check_data_report(data_report(units, {'main_data/table': 8}), spec, ledger)[:2] == (32, 8)
     with pytest.raises(ValueError, match='credit'):
-        check_data_report(data_report(units, {'main_data/gTable': 8}), spec)
+        check_data_report(data_report(units, {'main_data/table': 8}), spec)
     with pytest.raises(ValueError, match='credit'):
         check_data_report(data_report(units, {'main_data/rdata_80010000': 16}), spec, ledger)
     with pytest.raises(ValueError, match='coverage'):
