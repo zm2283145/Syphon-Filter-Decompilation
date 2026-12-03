@@ -71,8 +71,8 @@ Every sequence gets `SoundSeqCallback` as libsnd mark callback (music excite lev
 |---|---|
 | 0x00 | u32 tag (`MGNI` on disc = "INGM") |
 | 0x04 | char[] path of the XA file (`\XA\INGAME.XA;1`), resolved by `WhereIsThisFilePlease` |
-| 0x84 | runtime: CD position of the XA file |
-| 0x88 | u32[34] offsets (sectors, ascending) into the XA file - one per clip group |
+| 0x84 | runtime: CD position of the XA file - written by `SoundRegisterXA` (`WhereIsThisFilePlease(header + 4)`), which also files the header in a 6-slot XA registry (0x8012FBF0, `NextFreeXA`) |
+| 0x88 | u32[34] ascending sector offsets into the XA file (0x1F0 ... 0xC900), multiples of 16 sectors - one per clip group |
 
 Clip selection uses `xaLevelStartIndex` (per-level base) plus channel numbers
 (`SysPlayXA`, `PlayXA`, `NPCPlayRandXA`); exact clip/channel table not decoded.
@@ -96,5 +96,5 @@ NRPN loop/marker controllers (`CC 99/98/6`).
 ## Open questions
 - Sound-event entry fields; mapping of `PlaySoundVolPanByID` IDs to events.
 - XH table semantics (sector start per channel group?) and the 0x80-byte gap.
-- DEM record layout.
+- Resolved: DEM record layout ([MISC.md](MISC.md)).
 

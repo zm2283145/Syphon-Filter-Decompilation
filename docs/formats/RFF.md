@@ -49,14 +49,14 @@ The 0xB8-byte header is copied (`EGSMiscMemcpy(levelLoadHeader, image, 0x2E word
 | 0x10 | levdata | offset of the embedded `<LEVEL>.DAT` (copied 0x200 words to `levdata`, [LEVEL.md](LEVEL.md)) |
 | 0x14 | overlay | offset of the embedded level code overlay image (`<level>.OVL`, always 0xB8) |
 | 0x18 | overlay_size | size of that overlay image (levdata follows it directly) |
-| 0x1C | ? | small int (3..8) - terrain cache geometry? |
-| 0x20 | ? | small int (5..0x15) |
-| 0x24 | ? | small int (3..0xC) |
+| 0x1C | block_sectors | terrain-cache block size in CD sectors (3..8) - the same value as levdata +0x0B, which `SetupTerrain` uses to round every sector up to whole blocks |
+| 0x20 | cache_blocks | number of terrain-cache blocks: the `terrain_cache` section is exactly `cache_blocks x block_sectors x 2048` bytes (all 20 SF1 levels, SF2 AIRBASE, SF3 LONDON1) |
+| 0x24 | preload_sectors | number of distinct sectors in the preload list |
 | 0x28 | vram_mask | same page mask as `VLF.RFF` +0 |
 | 0x2C | size | total image size; the header copy is placed here at runtime |
 | 0x30 | image | runtime: pointer to the loaded image (0xCDCDCDCD on disc) |
-| 0x34 | preload_count | number of world sectors preloaded into the terrain cache |
-| 0x38 | u8[] | sector indices preloaded, `0xFF` terminated (rest 0xCD) |
+| 0x34 | preload_count | number of cache blocks filled by the preload (entries of the list below) |
+| 0x38 | u8[] | owner sector of each preloaded cache block, `0xFF` terminated (rest 0xCD); a sector spanning k blocks appears k times |
 | 0x68 | menu_hog_dir | (retail; prototype has no reader) offset of a copy of `MENU.HOG`'s 2 KB-padded directory; returned by `LevelGetMenuHogHeader` |
 | 0x6C..0xB7 | - | 0xCD |
 

@@ -1591,7 +1591,6 @@ int32_t MovementGobjLookAtPoint(uint8_t * gobj, int32_t * point, int32_t speed)
 uint8_t SetupMultiTextures(void * archive, int16_t count, void * list)
 {
     typedef struct TextureSet { int16_t count; int16_t pad; uint8_t **names; SfSpriteRecord44 *sprites; } TextureSet;
-    extern int32_t EGSTextureLoad(SfSpriteRecord44 *sprite);
     TextureSet *set = (TextureSet *)list;
     uint8_t ok = 1;
     int32_t i, j, n;
@@ -1602,7 +1601,7 @@ uint8_t SetupMultiTextures(void * archive, int16_t count, void * list)
             if (*entry->names[i] != 0) {
                 ok = (uint8_t)SpriteInitTextureRam((uint32_t)(uintptr_t)archive, (uint32_t)(uintptr_t)entry->names[i], &entry->sprites[i]);
                 if (ok) {
-                    if (EGSTextureLoad(&entry->sprites[i]))
+                    if (EGSTextureLoad((uint8_t *)&entry->sprites[i]))
                         ok = 0;
                 }
             }
@@ -1918,10 +1917,9 @@ void ObjectReplaceSector(uint8_t * object)
 void SysSoundSetShootingExciteLevel(void)
 {
     extern uint8_t SfSoundExciteShootByte;
-    extern void EGSDisplayQueueInterrupt(void *callback, int32_t frames, int32_t arg);
     extern void iSndExciteShootCB(void);
     SfSoundExciteShootByte = 1;
-    EGSDisplayQueueInterrupt((void *)iSndExciteShootCB, 10, 0);
+    EGSDisplayQueueInterrupt((uint32_t)(uintptr_t)iSndExciteShootCB, 10, 0);
 }
 
 /* SysSoundSetChaseExciteLevel: retail 0x8006D3BC, 12 bytes; prototype 0x8006B670 (SIPHON.MAP). */
@@ -2040,7 +2038,6 @@ void CASSetAnimFrame(int32_t id, int32_t anim, int32_t frame)
 {
     extern SfLevelObjectRecord76 * gameObjectsInfo;
     extern void EGSDisplayHASetCurrentFrame(void *animation, int32_t anim, int32_t frame);
-    extern void EGSDisplayAnimateHMD(void *animation);
     extern void EGSFrameUpdateHierarchy(void *frame);
     uint8_t *gobj = *(uint8_t **)((uint8_t *)&gameObjectsInfo[id] + 52);
     EGSDisplayHAStartUnique((void *)(*(uint8_t **)(gobj + 8)), (void *)(uintptr_t)(anim), 0);

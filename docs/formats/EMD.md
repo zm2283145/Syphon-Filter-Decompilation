@@ -55,7 +55,7 @@ vertex scratch entries).
 | w2 | 0-15 | uv2 | bits 0-7: v3 x 3; bits 8-15: rectangle flags |
 | w2 | 16-23 | v1 x 3 | v1 x 3 |
 | w2 | 24-31 | v2 x 3 | v2 x 3 |
-| w3 | | not read by the renderer; values `0`, `0x0B00C000`, `0x003FFF00` - not decoded (collision / surface material is the leading guess) | same |
+| w3 | | not read by the renderer; **four per-edge bytes**: bits 0-5 a 6-bit value, bits 6-7 a 2-bit edge class, byte n = edge n (byte 3 only on quads). Statistics over all SF1 sectors (159 k polygons, 15 783 distinct words): class bits are set on exactly one edge of most wall polygons (`0xC0`, `0x40`, `0xC00000`, `0x400000`), floors and ceilings carry them on edge 1 (`0x4000` / `0xC000`), 0 = no edge data (mostly walls). Probably collision / edge-adjacency data; reader not traced | same |
 
 Quads are drawn as `POLY_GT4` with an axis-aligned texture rectangle derived from uv0:
 width W = 31 (flag bit 3 clear) or 15 (bit 3 set), height H = 63 (bit 0 clear) or 31
@@ -64,11 +64,28 @@ width W = 31 (flag bit 3 clear) or 15 (bit 3 set), height H = 63 (bit 0 clear) o
 (0-1-2, 1-3-2). Triangles are `POLY_GT3`. Texture pages 0-5 / 16-21 are remapped like the
 VRAM pages ([VRAM.md](VRAM.md)).
 
+## Which texture a polygon sees
+Polygon tpages are physical VRAM pages (6-15, 22-31). The page mask at +0x88 is in
+*logical* page numbers: bit `n` = HOG block `TPnn`, and logical pages 0-5 / 16-21 are
+uploaded to physical pages 6-11 / 22-27 (`VramSwap`). Over all 20 SF1 levels the mask is
+exactly the set of pages the sector's polygons use under that remap: never both `n` and
+`n + 6`, no unused bits. So, while a sector is active, physical page `P` holds logical
+`P - 6` if that bit is in the mask, otherwise logical `P`; a logical page comes from
+`VLF.RFF` when resident there (VLF mask), else from the `VRAM.HOG` / `VRAM1.HOG` named by
+byte 0. All SF1 world polygons are 8-bit with u < 128 (one page). `gltf.py world` builds
+this per-sector VRAM and writes one PNG per distinct (page image, CLUT) pair - PARK: 75
+sectors, 40 783 triangles, 40 textures.
+
+Vertex colours are pre-lit RGB555; the GPU modulates texels by `colour / 128`, so exports
+write `COLOR_0 = min(1, c8 / 128)` (over-bright values are clipped).
+
 ## Tools
+`python docs/formats/tools/gltf.py world WLDEMD.HOG --vlf VLF.RFF --vram VRAM.HOG --vram1 VRAM1.HOG -o level.gltf [--obj]`
+(textured glTF with one node per sector, or OBJ + MTL with the same PNGs);
 `python docs/formats/tools/models.py obj --hog WLDEMD.HOG -o level.obj` (whole level, verified to
 give a coherent top-down layout for PARK) or `models.py info/obj FILE.EMD`.
 
 ## Open questions
 - Light-array entry layout (EGSDisplaySectorLight), rot-box layout, header byte 1 and 0x9C.
-- Subsector +0x14 and poly word 3 (collision, sound material, lighting?) - check
+- Subsector +0x14 and the meaning of the poly word 3 edge bytes - check
   `EGSDisplayLOSSectorPolys`, `CollisionGobjUpdate`, `gSectorsCollidedArray`.

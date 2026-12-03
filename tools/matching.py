@@ -369,6 +369,11 @@ def compile_slots(config, use_cache=True):
     if data_spec is not None and data_spec.get('objects'):
         from main_data import compile_data_objects
         ledger['main_data'] = compile_data_objects(config, data_spec, build, defines, use_cache=use_cache)
+    from overlay_data import compile_overlay_data, load_overlay_data
+    from overlay_scopes import load_scopes
+    overlay_data_spec = load_overlay_data(config, load_scopes(config))
+    if overlay_data_spec is not None and overlay_data_spec.get('objects'):
+        ledger['overlay_data'] = compile_overlay_data(config, overlay_data_spec, build, defines, use_cache=use_cache)
     write_json(build / 'build.json', ledger)
     print(f'PS1 build: {rebuilt} rebuilt, {reused} cached, {time.perf_counter()-started:.2f}s.', flush=True)
     return ledger
@@ -400,7 +405,8 @@ def check_report(report, config, ledger, root=None):
         raise ValueError('Objdiff function/range coverage differs from the scope manifest')
     exact_names = {f['name'] for f in ledger['functions'] if f['exact']} | {r['name'] for r in sdk_rows}
     check_scoped_report(report, config, root, core_units, slots, exact_names, expected,
-                        overlay_ledger=ledger.get('overlay_matching'), data_ledger=ledger.get('main_data'))
+                        overlay_ledger=ledger.get('overlay_matching'), data_ledger=ledger.get('main_data'),
+                        overlay_data_ledger=ledger.get('overlay_data'))
     for slot in slots:
         fn = by_name[slot['name']]
         if int(fn['size']) != slot['size']:
@@ -453,7 +459,8 @@ def generate(config, ledger, objdiff, executable):
         if slot['recovered']:
             unit['base_path'] = relative(sdk_bases[name] if name in sdk else build / name / 'base.elf')
         units.append(unit)
-    overlay_scopes, overlay_units = build_report_units(config, build, overlay_ledger=ledger.get('overlay_matching'))
+    overlay_scopes, overlay_units = build_report_units(config, build, overlay_ledger=ledger.get('overlay_matching'),
+                                                       overlay_data_ledger=ledger.get('overlay_data'))
     units.extend(overlay_units)
     if data_spec is not None:
         units.extend(build_data_units(data_spec, image, build / 'main_data', ROOT, ledger.get('main_data')))

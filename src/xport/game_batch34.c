@@ -488,10 +488,10 @@ uint32 sf_a_prim(uint32 a1, uint32 a2)
     FUNCTION_MARKER(0x800C84B4u, "SCUS_942.40");
     packet_tag = r_u32(a2);
     slot_tag = r_u32(a1);
-    w_u32(a2, (packet_tag & 0xFF000000u) | (slot_tag & 0x00FFFFFFu));
+    *SF_DRAFT_PTR(uint32, a2) = (packet_tag & 0xFF000000u) | (slot_tag & 0x00FFFFFFu);
     slot_tag = r_u32(a1);
     result = (slot_tag & 0xFF000000u) | (a2 & 0x00FFFFFFu);
-    w_u32(a1, result);
+    *SF_DRAFT_PTR(uint32, a1) = result;
     return result;
 }
 

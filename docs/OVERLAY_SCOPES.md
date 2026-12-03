@@ -135,6 +135,10 @@ The other retail versions retain their independent main-executable category.
 | SUBWAY3 | Partial minimum | 176 | 12 | 9,704 |
 | WHOUSE | Partial minimum | 84 | 8 | 8,076 |
 
+The Data column above is the original scope inventory. The data partition is now owned by
+`config/overlay_data.json` (id word + `.rdata`, `.data`, excluded zero BSS tail per overlay;
+see [BYTEMATCH](BYTEMATCH.md#overlay-data)), which replaces these data ranges at load time.
+
 Use ByteMatch category `core` for the main-executable display. The `overlays`
 aggregate and individual `overlay_*` categories have independent Code/Data
 measures. Scripts, level logic formats and other possible programs remain

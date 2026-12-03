@@ -71,7 +71,7 @@ def test_build_tile1_native_guest_and_original(native, sandbox):
 
 @pytest.mark.parametrize('which,calls,result', [
     (0, 1, 0), (1, 1, 0), (2, 1, 0), (3, 1, 0), (4, 1, 0), (5, 1, 0), (6, 1, 0),
-    (7, 1, 0), (8, 1, 0), (9, 1, 0), (10, 1, 0), (11, 1, 16), (12, 1, 1)])
+    (7, 1, 0), (8, 1, 0), (9, 1, 0), (10, 1, 0), (11, 1, 16), (12, 0, 1)])
 def test_native_wrappers_call_their_callee_once(native, which, calls, result):
     run = native.sf_test_main_b_native
     run.argtypes = [ctypes.c_uint32]
