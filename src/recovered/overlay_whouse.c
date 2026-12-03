@@ -52,3 +52,81 @@ sint32 WhouseSelectMessage(sint32 object, sint16 code)
         return gPowerSwitchMsg;
     return 0;
 }
+
+/* Authored name; no prototype MAP counterpart. */
+void WhouseShowObjectiveCount(void)
+{
+    StringObjectiveObjectsRemaining2(sf_whouse_data_80148578, sf_whouse_word_8014850C, sf_whouse_word_80116318,
+                                     sf_whouse_data_80146634, sf_whouse_half_80148610, sf_whouse_half_8014860C);
+}
+
+/* Authored name; no prototype MAP counterpart. */
+sint32 WhouseObjectiveFlag4(void)
+{
+    if (gObjectives && (*(sint32 *)(gObjectives + 0x10) & 4)) {
+        sub_8006C620(0x84, 0, 1);
+        return 1;
+    }
+    sub_80017BB0();
+    return 0;
+}
+
+/* Authored name; no prototype MAP counterpart. */
+sint32 WhouseObjectiveFlags5(void)
+{
+    if (!sf_whouse_byte_80116B24) {
+        if (gObjectives) {
+            if (*(sint32 *)(gObjectives + 0x10) & 4) {
+                if (*(sint32 *)(gObjectives + 0x10) & 1)
+                    return 1;
+            }
+        }
+    }
+    sub_80017BB0();
+    return 0;
+}
+
+/* Authored name; no prototype MAP counterpart. */
+void WhouseMovieOnId(sint16 index)
+{
+    sint32 v = *(sint32 *)((uint8 *)SF_LEVEL_INVISIBLE_OBJECT(index) + 0x30);
+    if (!sf_whouse_byte_80116B24 && v == sf_whouse_half_80116AAE)
+        ObjectDoMovieEx(sf_whouse_movie_80146E44, 0x2D, index, index);
+}
+
+/* Authored name; no prototype MAP counterpart. */
+void WhouseAlarmOnId(sint16 a, sint16 id)
+{
+    if (id == sf_whouse_word_80116AB0 && !sf_whouse_alarm_started && a == sf_whouse_half_80116AAE
+        && !(**(uint8 **)((uint8 *)SF_LEVEL_INVISIBLE_OBJECT(a) + 0x34) & 0x20)) {
+        sf_whouse_alarm_started = 1;
+        sub_8006C620(0x80, 0, 1);
+    }
+}
+
+/* Authored name; no prototype MAP counterpart. */
+void WhouseAlarmTriggered(sint16 id)
+{
+    if (id == sf_whouse_half_80116AAE && !(**(uint8 **)((uint8 *)SF_LEVEL_INVISIBLE_OBJECT(id) + 0x34) & 0x20)) {
+        if ((uint8)SysSoundIsXAPlaying())
+            sub_8006C7CC();
+        if (gObjectives)
+            *(sint32 *)(gObjectives + 0x14) |= 1;
+        sub_80017970(0, 0x81, 0);
+    }
+}
+
+/* Authored name; no prototype MAP counterpart. */
+void WhouseFinishObjective(void)
+{
+    uint8 *o;
+    sub_8002CFAC(sf_whouse_half_80148608, sf_whouse_half_80116946);
+    GameCameraRequestCutToBehind();
+    CASRequestAction(sf_whouse_half_80116AAE, 0x56);
+    o = *(uint8 **)((uint8 *)SF_LEVEL_INVISIBLE_OBJECT(sf_whouse_half_80116AAE) + 0x34);
+    o[0] |= 0x20;
+    o[0x23] |= 8;
+    if (gObjectives)
+        *(sint32 *)(gObjectives + 0x24) &= ~1;
+    LevelObjectiveComplete(0);
+}
