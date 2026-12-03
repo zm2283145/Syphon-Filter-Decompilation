@@ -176,6 +176,11 @@ SF_API extern void (*updateFunc[9])(void *);
 SF_API extern void (*drawFunc[5])(void *);
 SF_API extern int32_t SfSysExeTickQueue[48]; /* AUTHORED name */
 SF_API extern const char SfGameSourceFile[12]; /* AUTHORED name */
+SF_API extern int16_t SfNpcListIndex; /* AUTHORED name */
+SF_API extern int32_t losWindowCount;
+SF_API extern int16_t losEndPointZ;
+SF_API extern void *losBlocker;
+SF_API extern int32_t losWindowArray[6];
 SF_API void SYSGameInit(void);
 SF_API void SYSCameraInit(void);
 SF_API void * LevelSetEOLCallback(void * callback);
@@ -451,5 +456,9 @@ SF_API void GameCameraSetScrimScrollRate(int32_t rate);
 SF_API void TerrainZoom(uint8_t *level, uint32_t terrain);
 SF_API int32_t SfCameraAccessInfo(int32_t frame, uint8_t *info, int32_t access, uint8_t *current); /* AUTHORED name */
 SF_API void TargetAcquireNoneCAS(int16_t id, int32_t message);
+SF_API void NPCDeadContactTheLiving(uint8_t *dead);
+SF_API void NPCSetAwarenessLevel(uint8_t *npc, int32_t level, int32_t mode, int32_t force);
+SF_API void LosTransformFaceToWorld(uint8_t *face, SfMatrix32 *matrix);
+SF_API uint8_t CameraSetMode(uint8_t *cam, uint8_t *mode, uint8_t *info);
 
 #endif

@@ -37,6 +37,11 @@ int32_t mSystemStateStack[10];
 const char SfSystemSourceFile[12] = "s/system.c";
 int32_t SfSysExeTickQueue[48];
 const char SfGameSourceFile[12] = "s/game.c";
+int16_t SfNpcListIndex;
+int32_t losWindowCount;
+int16_t losEndPointZ;
+int32_t losWindowArray[6];
+void *losBlocker;
 void (*drawFunc[5])(void *);
 void (*updateFunc[9])(void *);
 void * SfLevelEOLCallback;
@@ -972,4 +977,13 @@ int32_t SfCameraAccessInfo(int32_t frame, uint8_t *info, int32_t access, uint8_t
     args[2] = (uint32_t)access;
     args[3] = (uint32_t)(uintptr_t)current;
     return (int32_t)sf_draft_call(0x80019768u, 4u, args);
+}
+void NPCSetAwarenessLevel(uint8_t *npc, int32_t level, int32_t mode, int32_t force)
+{
+    uint32_t args[4];
+    args[0] = (uint32_t)(uintptr_t)npc;
+    args[1] = (uint32_t)level;
+    args[2] = (uint32_t)mode;
+    args[3] = (uint32_t)force;
+    (void)sf_draft_call(0x80059FCCu, 4u, args);
 }

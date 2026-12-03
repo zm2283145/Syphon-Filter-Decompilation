@@ -4249,3 +4249,180 @@ void TargetAcquireNoneCAS(int16_t id, int32_t message)
 #undef SF_OBJECTS_INFO
 #undef SF_PENDING_ADDRESS
 }
+
+/* NPCDeadContactTheLiving: retail 0x80058E58, 360 bytes; prototype 0x8005A288 (SIPHON.MAP). */
+void NPCDeadContactTheLiving(uint8_t *dead)
+{
+    extern int32_t npcList[];
+    extern int16_t SfNpcListIndex;
+    extern void NPCSetAwarenessLevel(uint8_t *npc, int32_t level, int32_t mode, int32_t force);
+#ifdef SF_PS1_MATCHING
+    extern SfLevelObjectRecord76 *sfObjectsInfoWord[] __asm__("gameObjectsInfo");
+#define SF_OBJECTS_INFO sfObjectsInfoWord[0]
+#else
+#define SF_OBJECTS_INFO gameObjectsInfo
+#endif
+    int32_t *pos = *(int32_t **)(dead + 12);
+    int32_t id;
+    int32_t i;
+    uint8_t *npc;
+    uint8_t *ai;
+    int32_t dist;
+    SfNpcListIndex = 0;
+    {
+        int32_t k;
+        for (k = 0; k < 6; k++) {
+            id = npcList[k];
+            if (id >= 0) {
+                SfNpcListIndex = (int16_t)(k + 1);
+                break;
+            }
+        }
+    }
+    while (id >= 0) {
+        npc = *(uint8_t **)((uint8_t *)&SF_OBJECTS_INFO[id] + 52);
+        if (*(int16_t *)(*(uint8_t **)(npc + 24) + 8) > 0 && (ai = *(uint8_t **)(npc + 28)) != 0) {
+            EGSGeometry_GetFuzzyDistancePoint2Point((uint32_t)(uintptr_t)*(int32_t **)(npc + 12), (uint32_t)(uintptr_t)pos, (uint32_t)(uintptr_t)&dist);
+            if (dist < 480 && ai[72] != 2)
+                NPCSetAwarenessLevel(npc, 1, 0, 1);
+        }
+        id = -1;
+        for (i = SfNpcListIndex; i < 6; i++) {
+            id = npcList[i];
+            if (id >= 0) {
+                SfNpcListIndex = (int16_t)(i + 1);
+                break;
+            }
+        }
+    }
+#undef SF_OBJECTS_INFO
+}
+
+/* LosTransformFaceToWorld: retail 0x80078BD0, 548 bytes; prototype 0x80078454 (SIPHON.MAP). */
+void LosTransformFaceToWorld(uint8_t *face, SfMatrix32 *matrix)
+{
+    typedef struct { int32_t x, y, z; } SfLosVector;
+#define LOS_VERTEX(k) (*(int16_t **)(face + 20 + (k) * 4))
+#define LOS_TRANSLATION(i) (((int32_t *)matrix)[5 + (i)])
+#define LOS_TRANSFORM_VERTEX(k) \
+    v.x = LOS_VERTEX(k)[0]; \
+    v.y = LOS_VERTEX(k)[1]; \
+    v.z = LOS_VERTEX(k)[2]; \
+    ApplyMatrixLV(matrix, (const SfVector3 *)&v, (SfVector3 *)&v); \
+    v.x += LOS_TRANSLATION(0); \
+    v.y += LOS_TRANSLATION(1); \
+    v.z += LOS_TRANSLATION(2); \
+    LOS_VERTEX(k)[0] = (int16_t)v.x; \
+    LOS_VERTEX(k)[1] = (int16_t)v.y; \
+    LOS_VERTEX(k)[2] = (int16_t)v.z
+    SfLosVector v;
+    LOS_TRANSFORM_VERTEX(0);
+    LOS_TRANSFORM_VERTEX(1);
+    LOS_TRANSFORM_VERTEX(2);
+#undef LOS_TRANSFORM_VERTEX
+#undef LOS_TRANSLATION
+#undef LOS_VERTEX
+}
+
+/* CameraSetMode: retail 0x800184BC, 840 bytes; prototype 0x800180FC (SIPHON.MAP). */
+uint8_t CameraSetMode(uint8_t *cam, uint8_t *mode, uint8_t *info)
+{
+    typedef struct {
+        uint8_t kind;
+        uint8_t pad[3];
+        int32_t type;
+        int32_t data;
+        int32_t moveIndex;
+        uint32_t moveType;
+        int32_t target;
+        int32_t targetType;
+    } CamModeEntry;
+    extern void EGSMiscMemcpy(void *destination, void *source, int32_t words);
+    uint8_t *oldMode = 0;
+    uint8_t ok = 1;
+    int32_t i;
+    uint8_t *dst;
+    uint8_t *src;
+    CamModeEntry *ent;
+
+    if (info == 0)
+        ok = (uint8_t)(*(uint8_t **)(cam + 3396) != 0);
+    else
+        *(uint8_t **)(cam + 3396) = info;
+
+    if (ok == 1) {
+        oldMode = *(uint8_t **)(cam + 8);
+        *(uint8_t **)(cam + 8) = mode;
+        for (i = 0; i < 9; i++) {
+            dst = cam + 432 + i * 324;
+            src = *(uint8_t **)(cam + 3396) + 8 + i * 48;
+            ent = (CamModeEntry *)(*(uint8_t **)(cam + 8) + 12) + i;
+            if (dst != 0 && src != 0 && ent != 0) {
+                dst[0] = ent->kind;
+                *(int32_t *)(dst + 4) = ent->type;
+                *(int32_t *)(dst + 8) = ent->data;
+                if (*(int32_t *)(dst + 4) == 0) {
+                    *(int32_t *)(dst + 156) = *(int32_t *)(dst + 188) = 0x80000001;
+                    *(int32_t *)(dst + 172) = *(int32_t *)(dst + 204) = 0x7FFFFFFF;
+                } else {
+                    *(int32_t *)(dst + 156) = *(int32_t *)(dst + 188) = 0x80000001;
+                    *(int32_t *)(dst + 160) = *(int32_t *)(dst + 192) = 0x80000001;
+                    *(int32_t *)(dst + 164) = *(int32_t *)(dst + 196) = 0x80000001;
+                    *(int32_t *)(dst + 172) = *(int32_t *)(dst + 204) = 0x7FFFFFFF;
+                    *(int32_t *)(dst + 176) = *(int32_t *)(dst + 208) = 0x7FFFFFFF;
+                    *(int32_t *)(dst + 180) = *(int32_t *)(dst + 212) = 0x7FFFFFFF;
+                }
+                EGSMiscMemcpy(dst + 220, src, 12);
+                EGSMiscMemcpy(dst + 268, src, 12);
+                if (*(int32_t *)(dst + 4) == 0) {
+                    *(int32_t *)(dst + 140) = 0;
+                } else {
+                    *(int32_t *)(dst + 140) = 0;
+                    *(int32_t *)(dst + 144) = 0;
+                    *(int32_t *)(dst + 148) = 0;
+                }
+            } else {
+                ok = 0;
+            }
+        }
+    }
+    if (ok == 1) {
+        if (cam[2052] == 1) {
+            *(int32_t *)(cam + 3356) = **(int32_t **)(cam + 3396);
+            cam[3392] = 1;
+            CameraAccessMoveInfo((SfCamera *)cam, 1, 5, 1);
+        }
+        for (i = 0; i < 9; i++) {
+            uint8_t moveOk;
+            uint8_t targetOk;
+            int32_t moveSrc;
+            int32_t targetVec;
+            int32_t targetVal;
+            dst = cam + 432 + i * 324;
+            ent = (CamModeEntry *)(*(uint8_t **)(cam + 8) + 12) + i;
+            if (ent->moveType < 2)
+                moveOk = (uint8_t)CameraAccessMoveInfo((SfCamera *)cam, 0, ent->moveIndex, ent->moveType);
+            else
+                moveOk = 0;
+            moveSrc = *(int32_t *)(cam + 3372);
+            targetOk = 0;
+            if (ent->target != -1 && ent->targetType != -1)
+                targetOk = CameraAccessFrameInfo(cam, 0, ent->target, ent->targetType);
+            targetVec = *(int32_t *)(cam + 3372);
+            targetVal = *(int32_t *)(cam + 3352);
+            if (moveOk == 1)
+                *(int32_t *)(dst + 316) = moveSrc;
+            else if (targetOk == 1 && ent->targetType != 0)
+                *(int32_t *)(dst + 316) = targetVec;
+            else
+                *(int32_t *)(dst + 316) = 0;
+            if (targetOk == 1 && ent->targetType == 0)
+                *(int32_t *)(dst + 320) = targetVal;
+            else
+                *(int32_t *)(dst + 320) = 0;
+        }
+    }
+    if (ok == 1 && *(uint8_t **)(cam + 8) != oldMode)
+        ok = (**(uint8_t (**)(uint8_t *))*(uint8_t **)(cam + 8))(cam);
+    return ok;
+}

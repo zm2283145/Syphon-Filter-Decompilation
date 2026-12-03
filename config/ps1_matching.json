@@ -6322,6 +6322,34 @@
       ],
       "target_sha256": "1a6a5092fa67151639a574c0d8b92b39b76b532a010ba5d18c77bcebab0b8318",
       "prototype": "0x80033994"
+    },
+    {
+      "name": "NPCDeadContactTheLiving",
+      "address": "0x80058E58",
+      "size": 360,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "0cd92c926ce44d4f535fbd736d37767fcf8d0d5645265b632439b513421b45e9",
+      "prototype": "0x8005A288"
+    },
+    {
+      "name": "LosTransformFaceToWorld",
+      "address": "0x80078BD0",
+      "size": 548,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "b59cb39ad7d3207f93a2a429cc09f2d7186b4b66955c209aeb30ace22f18406c",
+      "prototype": "0x80078454"
+    },
+    {
+      "name": "CameraSetMode",
+      "address": "0x800184BC",
+      "size": 840,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "f09356ab02526ed639e0e964e3df828c8400c4277cabcd35eb292eff28c65e20",
+      "prototype": "0x800180FC"
     }
   ],
   "external_functions": [
@@ -7857,6 +7885,16 @@
       "name": "SfCameraAccessInfo",
       "address": "0x80019768",
       "status": "AUTHORED name: static camera frame-info accessor called by CameraAccessFrameInfo/CameraAccessMoveInfo (prototype 0x800193A8 has no SIPHON.MAP symbol). Reference only, no matching credit."
+    },
+    {
+      "name": "NPCSetAwarenessLevel",
+      "address": "0x80059FCC",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "LOSSortHits",
+      "address": "0x80078DF4",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     }
   ],
   "global_pointer": "0x80115C68",
@@ -10450,6 +10488,45 @@
       "size": 16,
       "access_width": 1,
       "status": "AUTHORED name: address-only view of SfTargetAcquireNonePending (TargetAcquireNoneCAS builds the address with lui/addiu while its byte store is gp-relative). Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfNpcListIndex",
+      "address": "0x8011690E",
+      "size": 2,
+      "access_width": 2,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "losWindowCount",
+      "address": "0x80116B84",
+      "prototype": "0x80110488",
+      "size": 4,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "losEndPointZ",
+      "address": "0x80116A04",
+      "prototype": "0x80110334",
+      "size": 2,
+      "access_width": 2,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "losBlocker",
+      "address": "0x801168F0",
+      "prototype": "0x80110254",
+      "size": 4,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "losWindowArray",
+      "address": "0x8013C5B8",
+      "prototype": "0x801367A0",
+      "size": 24,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",
