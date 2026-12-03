@@ -3372,6 +3372,112 @@
       "size": 288,
       "target_sha256": "499467e8833a87de31b3133d62ec76bee546fc9072ec0f81a250bd3c758ad0f2",
       "prototype": "0x8003A980"
+    },
+    {
+      "name": "LevelGetGameObjectStartPosition",
+      "address": "0x800170D8",
+      "size": 104,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "781a93ee990decd26df6c9e3bc562095f0ca5a12481e881c9af46bac76bf3a2f",
+      "prototype": "0x80016DA8"
+    },
+    {
+      "name": "getPointActionLink",
+      "address": "0x8005B3A4",
+      "size": 148,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "9d9b7dddb13e40d72c80bf3d1b236acfe4f38831a65a5ce554d994ae1c1f4f26",
+      "prototype": "0x8005C570"
+    },
+    {
+      "name": "ObjectSetLights",
+      "address": "0x8002BCBC",
+      "size": 260,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "target_sha256": "075dd9deeef6525197c2cef9442d224f2a574e4aa025a1b8afcfaf8a0d1f9981",
+      "prototype": "0x8002BEFC"
+    },
+    {
+      "name": "LOSOverride",
+      "address": "0x800628C8",
+      "size": 80,
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [
+        "-fno-schedule-insns"
+      ],
+      "assembler_flags": [],
+      "target_sha256": "aaba36d0f2f1200e3c8b3a3e08d0577e174844708b826f9bb77d7c7147362a38",
+      "prototype": "0x80062B90"
+    },
+    {
+      "name": "_LOSPointAlongDirection",
+      "address": "0x8003A7FC",
+      "size": 192,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "6d8967b28e7bc7783755f0b3ec5ff1742094984d2c06688c43fb4628f2ead4be",
+      "prototype": "0x8003AF34"
+    },
+    {
+      "name": "_LOSGobjAlongDirection",
+      "address": "0x8003AAB0",
+      "size": 216,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "a3e7d327869a28b5fbc81e3ec9eafc026f1ec9fad829141167cb548b9b9d19a2",
+      "prototype": "0x8003B1E8"
+    },
+    {
+      "name": "ParticleSmokeFade",
+      "address": "0x80050114",
+      "size": 100,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "b9fe85553ad1815abed1f8582b5ad801b3580887cfcaf000c289a851e6ab5682",
+      "prototype": "0x80050C3C"
+    },
+    {
+      "name": "ParticleFireFade",
+      "address": "0x80050178",
+      "size": 128,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "35a07772e62133a603fd4df7c8b6e2a4c65e1068163ac58ee4b4a4d7eb20a417",
+      "prototype": "0x80050CA0"
+    },
+    {
+      "name": "ParticleSmoke",
+      "address": "0x8004FB1C",
+      "size": 132,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "20fc168b42134036c7c33678798312e2398bda464812f2f11c7264032217f304",
+      "prototype": "0x80050674"
+    },
+    {
+      "name": "doPointAction",
+      "address": "0x8005C96C",
+      "size": 120,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "target_sha256": "56c0b847d2e6be038b8c6854e7d553a72d0b7d860ad3ac951fa94e1176277b98",
+      "prototype": "0x8005D960"
+    },
+    {
+      "name": "DeactivateSector",
+      "address": "0x80081CB4",
+      "size": 264,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "163117d42178ba77eb89608def6eb2276cbb2e597eb854e75c2b615aa7e1bb18",
+      "prototype": "0x8008155C"
     }
   ],
   "external_functions": [
@@ -4220,6 +4326,26 @@
     {
       "name": "SetSoundVol",
       "address": "0x800C12E4",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "ObjectSetLightState",
+      "address": "0x8002BA08",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "rand",
+      "address": "0x800EC8F4",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "iParticleExplosion",
+      "address": "0x8004F378",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "CASRequestAction",
+      "address": "0x80028F3C",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     }
   ],
@@ -5738,6 +5864,70 @@
       "address": "0x80129A90",
       "prototype": "0x801298D8",
       "size": 16,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "mLosOverride",
+      "address": "0x8012F138",
+      "prototype": "0x8011E8C8",
+      "size": 16,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "gParticleSmokeSize",
+      "address": "0x8011697C",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "NPCActionData",
+      "address": "0x8010C8DC",
+      "size": 12,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "gTerrSector",
+      "address": "0x80116994",
+      "size": 4,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "gTerrainCache",
+      "address": "0x80116A8C",
+      "size": 4,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "gNumTerrainDataBlocks",
+      "address": "0x80116950",
+      "size": 4,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "gTUTime",
+      "address": "0x80116084",
+      "size": 4,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "gTerrainCacheInactiveBlocks",
+      "address": "0x801169E4",
+      "size": 4,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "gTerrainCacheFreeBlocks",
+      "address": "0x80116A50",
+      "size": 4,
       "access_width": 4,
       "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
     }

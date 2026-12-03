@@ -97,6 +97,14 @@ SF_API extern int32_t gInterfaceCurrentModeWord; /* AUTHORED name */
 SF_API extern uint32_t SfCASPendingList; /* AUTHORED name */
 SF_API extern int32_t gPlayerOffsetWords[]; /* AUTHORED name */
 SF_API extern int32_t SfSongHandles[]; /* AUTHORED name */
+SF_API extern int32_t mLosOverride[];
+SF_API extern int32_t gParticleSmokeSize; /* AUTHORED name */
+SF_API extern uint8_t *gTerrSector;
+SF_API extern uint8_t *gTerrainCache;
+SF_API extern int32_t gNumTerrainDataBlocks;
+SF_API extern int32_t gTUTime;
+SF_API extern int32_t gTerrainCacheInactiveBlocks;
+SF_API extern int32_t gTerrainCacheFreeBlocks;
 SF_API void SYSGameInit(void);
 SF_API void SYSCameraInit(void);
 SF_API void * LevelSetEOLCallback(void * callback);
@@ -196,5 +204,16 @@ SF_API void DamageShowObjectBulletHole(int16_t index, void * point, void * norma
 SF_API void NPCPutFireOnNPCHide(int32_t index);
 SF_API void LOSGetGobjLOSTestPoint(void * gobj_view, void * point);
 SF_API void PlayerCASInit(uint8_t * gobj, int32_t mode);
+SF_API int32_t LevelGetGameObjectStartPosition(int32_t index, int32_t * out);
+SF_API int32_t getPointActionLink(uint8_t * points, uint8_t * npc);
+SF_API void ObjectSetLights(int32_t state);
+SF_API void LOSOverride(int32_t * vector);
+SF_API int32_t _LOSPointAlongDirection(void * los_view);
+SF_API int32_t _LOSGobjAlongDirection(void * los_view);
+SF_API int32_t ParticleSmokeFade(int16_t id);
+SF_API int32_t ParticleFireFade(int16_t id);
+SF_API void ParticleSmoke(int32_t x, int32_t y, int32_t unused, int32_t scale, int32_t count);
+SF_API void doPointAction(int16_t * npc, int32_t index);
+SF_API void DeactivateSector(int32_t index);
 
 #endif

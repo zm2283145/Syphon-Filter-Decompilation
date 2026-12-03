@@ -95,12 +95,18 @@ def test_warm_worker_skips_compiler_but_revalidates_current_target_and_clean_mod
     assert len(commands) == 4  # cpp, cc1, assembler, linker
     commands.clear()
     assert matching.compile_slots(config) == initial
-    assert len(commands) == 1 and commands[0][0] == 'cpp'
+    # A hit skips compile+assemble but always relinks with the current script.
+    assert [c[0] for c in commands] == ['cpp', 'mipsel-linux-gnu-ld']
+    # A new unrelated binding is a link input only: no recompilation.
+    config['external_functions'] = [dict(name='Unrelated', address='0x80010800')]
+    commands.clear()
+    assert matching.compile_slots(config) == initial
+    assert [c[0] for c in commands] == ['cpp', 'mipsel-linux-gnu-ld']
     # A cache hit cannot preserve an old exact=true claim after target changes.
     config['functions'][0]['target_sha256'] = '0'*64
     commands.clear()
     assert not matching.compile_slots(config)['functions'][0]['exact']
-    assert len(commands) == 1
+    assert len(commands) == 2
     commands.clear()
     matching.compile_slots(config, use_cache=False)
     assert len(commands) == 4
@@ -109,6 +115,10 @@ def test_warm_worker_skips_compiler_but_revalidates_current_target_and_clean_mod
     matching.compile_slots(config)
     assert len(commands) == 4
     (matching.build_directory(config) / 'Example/function.elf').write_bytes(b'corrupt artifact')
+    commands.clear()
+    matching.compile_slots(config)
+    assert len(commands) == 2  # the ELF is always relinked from the object
+    (matching.build_directory(config) / 'Example/function.o').write_bytes(b'corrupt artifact')
     commands.clear()
     matching.compile_slots(config)
     assert len(commands) == 4

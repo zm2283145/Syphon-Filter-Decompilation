@@ -109,6 +109,15 @@ int32_t gPlayerOffsetWords[1];
 uint8_t gActionInfo[16];
 uint8_t gCASAnimInfo[16];
 int32_t SfSongHandles[16];
+int32_t mLosOverride[4];
+int32_t gParticleSmokeSize;
+uint8_t NPCActionData[12 * 64];
+uint8_t *gTerrSector;
+uint8_t *gTerrainCache;
+int32_t gNumTerrainDataBlocks;
+int32_t gTUTime;
+int32_t gTerrainCacheInactiveBlocks;
+int32_t gTerrainCacheFreeBlocks;
 uint32_t sf_draft_call(uint32_t target, uint32_t argc, const uint32_t *args);
 void SHReq(int32_t a0, uint32_t a1)
 {
@@ -536,4 +545,34 @@ void SetSoundVol(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4)
     args[3] = (uint32_t)(uintptr_t)a3;
     args[4] = (uint32_t)(uintptr_t)a4;
     (void)sf_draft_call(0x800C12E4u, 5u, args);
+}
+void ObjectSetLightState(void * a0, int32_t a1)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    (void)sf_draft_call(0x8002BA08u, 2u, args);
+}
+int32_t rand(void)
+{
+    return (int32_t)(uintptr_t)sf_draft_call(0x800EC8F4u, 0u, 0);
+}
+void iParticleExplosion(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6)
+{
+    uint32_t args[7];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    args[3] = (uint32_t)(uintptr_t)a3;
+    args[4] = (uint32_t)(uintptr_t)a4;
+    args[5] = (uint32_t)(uintptr_t)a5;
+    args[6] = (uint32_t)(uintptr_t)a6;
+    (void)sf_draft_call(0x8004F378u, 7u, args);
+}
+int32_t CASRequestAction(int32_t a0, int32_t a1)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    return (int32_t)(uintptr_t)sf_draft_call(0x80028F3Cu, 2u, args);
 }

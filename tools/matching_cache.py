@@ -1,7 +1,8 @@
 """Local PS1 build reuse; clean verification never depends on this cache.
 
-Keys cover actual preprocessed C, complete linker script, command settings and
-tool contents. Hits still pass the ordinary ELF/code/readonly-data validators.
+Keys cover actual preprocessed C, the linker script given by the caller, command
+settings and tool contents. PS1 slots cache only the compiled object and always
+relink it with the complete current linker script. Hits still pass the ordinary ELF/code/readonly-data validators.
 Only ignored local build artifacts are retained; no game inputs are cached.
 """
 import hashlib
@@ -50,21 +51,21 @@ def cache_key(name, preprocessed, script, compiler, compiler_flags,
     return hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
 
-def reusable(directory, key):
+def reusable(directory, key, artifact='function.elf'):
     """Reject stale/missing/corrupt artifacts instead of trusting saved status."""
     try:
         saved = json.loads((directory / 'cache.json').read_text())
         return (set(saved) == {'schema', 'key', 'elf_sha256'}
                 and saved['schema'] == SCHEMA and saved['key'] == key
-                and saved['elf_sha256'] == fingerprint(directory / 'function.elf'))
+                and saved['elf_sha256'] == fingerprint(directory / artifact))
     except (OSError, ValueError, TypeError):
         return False
 
 
-def remember(directory, key):
+def remember(directory, key, artifact='function.elf'):
     # The marker is published after a successful build. No exact-match boolean
     # or report row is stored: those are recomputed from the current ELF.
-    record = dict(schema=SCHEMA, key=key, elf_sha256=fingerprint(directory / 'function.elf'))
+    record = dict(schema=SCHEMA, key=key, elf_sha256=fingerprint(directory / artifact))
     temporary = directory / 'cache.json.tmp'
     temporary.write_text(json.dumps(record, sort_keys=True) + '\n', newline='\n')
     temporary.replace(directory / 'cache.json')
