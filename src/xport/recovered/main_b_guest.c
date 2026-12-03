@@ -15,7 +15,7 @@ sint32 sf_EGSFrameSetRotationMatrix(sint32 a1, uint32 a2, uint32 a3);
 sint32 sf_EGSFrameSetMatrix(uint32 a1, uint32 a2, sint32 a3);
 void sf_EGSFaceListInit(sint32 a1, sint16 a2);
 sint32 sub_800C4B1C(sint16 a1, sint32 a2, sint32 a3);
-uint32 sub_800CB7B0(sint32 a1, sint32 a2, sint32 a3, sint32 a4, sint16 a9);
+uint32 sf_EGSDisplayHAStart3(sint32 a1, sint32 a2, sint32 a3, sint32 a4, sint16 a9);
 
 void sf_EGSDisplayBuildTile1(uint32 packet, uint32 color, uint32 xy)
 {
@@ -36,13 +36,13 @@ uint32 sf_EGSDisplayNoSort(void)
 uint32 sf_EGSDisplayHAStart2(uint32 a1, uint32 a2, uint32 a3, uint32 a4)
 {
     FUNCTION_MARKER(0x800CB948u, "SCUS_942.40");
-    return sub_800CB7B0((sint32)a1, (sint32)a2, (sint32)a3, (sint32)a4, 30);
+    return sf_EGSDisplayHAStart3((sint32)a1, (sint32)a2, (sint32)a3, (sint32)a4, 30);
 }
 
 uint32 sf_EGSDisplayHAStart(uint32 a1, uint32 a2, uint32 a3)
 {
     FUNCTION_MARKER(0x800CB96Cu, "SCUS_942.40");
-    return sub_800CB7B0((sint32)a1, (sint32)a2, (sint32)a3, 0, 30);
+    return sf_EGSDisplayHAStart3((sint32)a1, (sint32)a2, (sint32)a3, 0, 30);
 }
 
 void sf_EGSFastInitFaceList(void)
@@ -888,7 +888,7 @@ uint32 sf_EGSDisplayHAStartUnique(uint32 frame, uint32 anim, uint32 loop)
         arguments[1] = (uint32)(sint32)*SF_DRAFT_PTR(sint16, *SF_DRAFT_PTR(uint32, ha) + 4u);
         (void)sf_draft_call(0x800CB994u, 2u, arguments);
     }
-    return sub_800CB7B0((sint32)frame, (sint32)anim, (sint32)(loop & 0xFFu), 0, 30);
+    return sf_EGSDisplayHAStart3((sint32)frame, (sint32)anim, (sint32)(loop & 0xFFu), 0, 30);
 }
 
 uint32 sf_EGSAnimCreateMasterAnim(uint32 a1, sint32 a2)

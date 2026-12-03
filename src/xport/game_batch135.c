@@ -72,7 +72,7 @@ void sub_80152EEC(uint32 sectors_per_block, uint8 preload)
         if (dot != 0u)
             w_u8(dot, 0u);
         model_offset = 60u * index;
-        sub_800D8CDC(0xFFFFFFFFu, (sint32)SF_ADDR_gEGSIdentityMatrix, 0x1000000, (sint32)(r_u32(SF_ADDR_gTerrSector) + model_offset));
+        sf_EGSAnimSimpleCreate(0xFFFFFFFFu, (sint32)SF_ADDR_gEGSIdentityMatrix, 0x1000000, (sint32)(r_u32(SF_ADDR_gTerrSector) + model_offset));
         if (pinned != 0u)
         {
             flags_address = r_u32(r_u32(r_u32(SF_ADDR_gTerrSector) + model_offset) + 16u) + 40u;

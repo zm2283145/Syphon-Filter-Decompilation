@@ -36,6 +36,38 @@
   "assembler_version": "2.77",
   "functions": [
     {
+      "name": "EGSTextureCreateSprite",
+      "address": "0x800DE120",
+      "size": 412,
+      "target_sha256": "7be95fd20fbc44028f6fc06615a6811896f28bd3609e53ac196ab9d01ff3efd3",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSDisplayHAStart3",
+      "address": "0x800CB7B0",
+      "size": 408,
+      "target_sha256": "7645b088a901a13fe29bdd5c8c0b3e7d5917354ee42a3c28b21fe77a54fa1777",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "DoSortHMD",
+      "address": "0x800CFE64",
+      "size": 412,
+      "target_sha256": "645c869366d636994968584b3895a5eacbc0f1441624d4b0879d9da030ac6f63",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSAnimSimpleCreate",
+      "address": "0x800D8CDC",
+      "size": 268,
+      "target_sha256": "d197d3be8cbfa03e16cc74c53b54f74f000142e4f10c53a791d21d73c2694253",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
       "name": "SaveCreateContinue",
       "address": "0x80092808",
       "size": 44,
@@ -4992,6 +5024,42 @@
   ],
   "external_functions": [
     {
+      "name": "EGSDisplayHASetCurrentFrame",
+      "address": "0x800CD230",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype EGSDisplayHAStart3 call target (main-b)"
+    },
+    {
+      "name": "GetTPage",
+      "address": "0x800E7F14",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype EGSTextureCreateSprite call target (PsyQ libgpu) (main-b)"
+    },
+    {
+      "name": "EGSDisplaySortHMD",
+      "address": "0x800D1BE0",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype DoSortHMD call target (main-b)"
+    },
+    {
+      "name": "EGSDisplaySortSmallHMD",
+      "address": "0x800D2424",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype DoSortHMD call target (main-b)"
+    },
+    {
+      "name": "egsDisplaySetupDamage",
+      "address": "0x800CFDB0",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype DoSortHMD call target (main-b)"
+    },
+    {
+      "name": "EGSFrameUpdateHierarchy",
+      "address": "0x800C777C",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype DoSortHMD call target (main-b)"
+    },
+    {
       "name": "iSaveCreateContinue",
       "address": "0x80092834",
       "status": "unverified dependency",
@@ -6238,6 +6306,27 @@
   "global_pointer": "0x80115C68",
   "prototype_global_pointer": "0x8010F600",
   "global_symbols": [
+    {
+      "name": "gDLA_none",
+      "address": "0x8010E02C",
+      "size": 4,
+      "identity_evidence": "Prototype SIPHON.MAP name (0x801079B0) at the paired prototype DoSortHMD access (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "GsLIGHTWSMATRIX",
+      "address": "0x8012DB98",
+      "size": 32,
+      "identity_evidence": "Prototype SIPHON.MAP name (0x8012DD40) at the paired prototype DoSortHMD access (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gHMDDLA",
+      "address": "0x8011651C",
+      "size": 4,
+      "identity_evidence": "Prototype SIPHON.MAP name (0x8010FE70) at the paired prototype DoSortHMD access (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
     {
       "name": "gSectorsCollidedArray",
       "address": "0x80116490",

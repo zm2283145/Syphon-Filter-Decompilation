@@ -575,4 +575,13 @@ int32_t EGSMathINT_VectorClipToLength(SfClipVector *v, int32_t max, SfClipVector
 int32_t EGSCameraSetProjectionAngle(uint8_t *camera, int32_t angle);
 int32_t EGSCameraView(void);
 int32_t SaveCreateContinue(void);
+void EGSFrameUpdateHierarchy(void *frame);
+void egsDisplaySetupDamage(uint32_t *flags, uint8_t *hmd);
+int32_t EGSDisplaySortSmallHMD(uint32_t *flags, void *ot, void *pri, uint8_t *hmd);
+int32_t EGSDisplaySortHMD(uint32_t *flags, void *ot, void *pri, uint8_t *hmd);
+int GetTPage(int tp, int abr, int x, int y);
+void EGSDisplayHASetCurrentFrame(uint8_t *obj, int anim, int frame);
+int32_t EGSAnimSimpleCreate(SfAddress model, SfAddress source, uint32_t flags, uint8_t **out);
+int32_t DoSortHMD(uint32_t *flags, void *ot, void *pri, uint8_t *hmd);
+int32_t EGSTextureCreateSprite(uint8_t *tex, uint8_t *spr, int x, int y, int16_t w, uint16_t h);
 #endif

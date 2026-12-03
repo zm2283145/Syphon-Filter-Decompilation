@@ -155,7 +155,7 @@ uint32 sub_800CB61C(void);
 sint32 sf_EGSDisplayGetHA(sint32 a1, sint32 a2);
 sint32 sf_EGSDisplayGetHAWithType(sint32 a1, sint32 a2);
 uint32 sf_EGSDisplayHAGetHipMotionArray(sint32 a1);
-uint32 sub_800CB7B0(sint32 a1, sint32 a2, sint32 a3, sint32 a4, sint16 a9);
+uint32 sf_EGSDisplayHAStart3(sint32 a1, sint32 a2, sint32 a3, sint32 a4, sint16 a9);
 sint32 sf_EGSDisplayHAStop(sint32 a1, sint32 a2);
 sint32 sub_800CBA34(uint32 a1, sint32 a2);
 sint32 sf_EGSDisplayRegisterHMD(uint32 a1);
@@ -804,7 +804,7 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800CB7B0u:
         if (argc < 5u) sf_callback_arity_error(target, 5u, argc);
-        *result = (uint32)sub_800CB7B0((sint32)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3], (sint16)args[4]);
+        *result = (uint32)sf_EGSDisplayHAStart3((sint32)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3], (sint16)args[4]);
         return 1;
     case 0x800CB994u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);

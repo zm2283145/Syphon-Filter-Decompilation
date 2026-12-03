@@ -538,57 +538,55 @@ void sf_DamagePacketUpdate(void)
 
 // FUNCTION_MARKER 0x800CB7B0u 0x800cb7b0
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-uint32 sub_800CB7B0(sint32 a1, sint32 a2, sint32 a3, sint32 a4, sint16 a9)
+uint32 sf_EGSDisplayHAStart3(sint32 a1, sint32 a2, sint32 a3, sint32 a4, sint16 a9)
 {
-    uint32 object = (uint32)a1, metadata, animation, command, node;
-    uint32 payload, next, existing_animation, channel;
+    uint32 arguments[3];
+    uint32 obj = (uint32)a1, model, data, node, ha;
+
     FUNCTION_MARKER(0x800CB7B0u, "SCUS_942.40");
-    metadata = r_u32(object + 16u);
-    if (r_u32(metadata + 40u) & 0x02000000u)
-        animation = r_u32(metadata + 44u);
+    model = *SF_DRAFT_PTR(uint32, obj + 16u);
+    if (*SF_DRAFT_PTR(uint32, model + 40u) & 0x02000000u)
+        data = *SF_DRAFT_PTR(uint32, model + 44u);
     else
-        animation = r_u32(r_u32(metadata + 44u) + 4u * (uint32)a2);
-    command = r_u8(animation);
-    node = r_u32(object + 32u);
-    if (command == 234u)
-    {
-        uint32 high = r_u8(animation + 2u);
-        uint32 low = r_u8(animation + 1u);
-        animation += (high << 8) + low;
-    }
-    while (node)
-    {
-        payload = r_u32(node);
-        existing_animation = r_u32(payload + 12u);
-        next = r_u32(node + 8u);
-        if (existing_animation == animation)
+        data = SF_DRAFT_PTR(uint32, *SF_DRAFT_PTR(uint32, model + 44u))[a2];
+    if (*SF_DRAFT_PTR(uint8, data) == 234u)
+        data += *SF_DRAFT_PTR(uint8, data + 1u) + ((uint32)*SF_DRAFT_PTR(uint8, data + 2u) << 8);
+    node = *SF_DRAFT_PTR(uint32, obj + 32u);
+    while (node != 0u) {
+        uint32 h = *SF_DRAFT_PTR(uint32, node), next = *SF_DRAFT_PTR(uint32, node + 8u);
+        if (*SF_DRAFT_PTR(uint32, h + 12u) == data)
             return 0u;
-        channel = r_u32(payload + 40u);
-        if (channel == (uint32)a4 || !a4 || !channel)
-            sf_EGSDisplayHAStop(a1, r_s16(payload + 4u));
+        if (*SF_DRAFT_PTR(sint32, h + 40u) == a4 || a4 == 0 || *SF_DRAFT_PTR(sint32, h + 40u) == 0) {
+            arguments[0] = obj;
+            arguments[1] = (uint32)(sint32)*SF_DRAFT_PTR(sint16, h + 4u);
+            (void)sf_draft_call(0x800CB994u, 2u, arguments); /* EGSDisplayHAStop */
+        }
         node = next;
     }
-    payload = sub_800CB61C();
-    if (!payload)
+    ha = sf_draft_call(0x800CB61Cu, 0u, NULL); /* FindFreeHAnimation */
+    if (ha == 0u)
         return 0u;
-    w_u32(payload, sf_EGSListAdd(object + 32u, (sint32)payload));
-    w_u32(payload + 8u, 0x40000000u);
-    if (a3)
-        w_u32(payload + 8u, 0x50000000u);
-    w_u32(payload + 12u, animation);
-    w_u32(payload + 16u, animation);
-    w_u32(payload + 20u, 0xFFFFFFFFu);
-    w_u32(payload + 24u, 0xFFFFFFFFu);
-    w_u16(payload + 4u, (uint16)a2);
-    w_u16(payload + 6u, (uint16)a9);
-    w_u32(payload + 48u, 0u);
-    w_u32(payload + 32u, 0u);
-    w_u32(payload + 28u, 0u);
-    w_u32(payload + 36u, 0u);
-    w_u32(payload + 40u, (uint32)a4);
-    w_u32(payload + 44u, (uint32)a3);
-    sf_EGSDisplayHASetCurrentFrame(a1, a2, 1);
-    return payload;
+    arguments[0] = obj + 32u;
+    arguments[1] = ha;
+    *SF_DRAFT_PTR(uint32, ha) = sf_draft_call(0x800DE5E0u, 2u, arguments); /* EGSListAdd */
+    *SF_DRAFT_PTR(uint32, ha + 8u) = a3 ? 0x50000000u : 0x40000000u;
+    *SF_DRAFT_PTR(uint32, ha + 12u) = data;
+    *SF_DRAFT_PTR(uint32, ha + 16u) = data;
+    *SF_DRAFT_PTR(sint32, ha + 20u) = -1;
+    *SF_DRAFT_PTR(sint32, ha + 24u) = -1;
+    *SF_DRAFT_PTR(sint16, ha + 4u) = (sint16)a2;
+    *SF_DRAFT_PTR(sint16, ha + 6u) = a9;
+    *SF_DRAFT_PTR(uint32, ha + 48u) = 0u;
+    *SF_DRAFT_PTR(uint32, ha + 32u) = 0u;
+    *SF_DRAFT_PTR(uint32, ha + 28u) = 0u;
+    *SF_DRAFT_PTR(uint32, ha + 36u) = 0u;
+    *SF_DRAFT_PTR(sint32, ha + 40u) = a4;
+    *SF_DRAFT_PTR(sint32, ha + 44u) = a3;
+    arguments[0] = obj;
+    arguments[1] = (uint32)a2;
+    arguments[2] = 1u;
+    (void)sf_draft_call(0x800CD230u, 3u, arguments); /* EGSDisplayHASetCurrentFrame */
+    return ha;
 }
 
 // FUNCTION_MARKER 0x80014B3Cu 0x80014b3c
@@ -775,61 +773,47 @@ sint32 sf_EGSGeometryINT_PointProjectOnFacePlaneAlongY(uint32 a1, uint32 a2, uin
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
 void sf_DoSortHMD(uint32 a1, sint32 a2, sint32 a3, sint32 a4)
 {
-    _DWORD *native_a1 = SF_DRAFT_PTR(_DWORD, a1);
-    FUNCTION_MARKER(0x800CFE64u, "SCUS_942.40");
-    int v4 = SF_DRAFT_GP;
-    int v9;
-    int v11;
-    _WORD *v12;
-    uint32 v13;
-    int v14 = SF_DRAFT_GP;
-    int v15;
-    int v16;
-    int v17;
+    uint32 arguments[4];
+    uint32 hmd = (uint32)a4;
+    uint8 small = (uint8)(*SF_DRAFT_PTR(uint32, a1) & 1u);
+    sint32 dir[3];
 
-    v9 = *native_a1 & 1;
-    if ((*SF_DRAFT_PTR(_DWORD, (a4 + 8)) & 0xA0) != 0)
-    {
-        sf_EGSFrameUpdateHierarchy(sf_draft_guest_address(SF_DRAFT_PTR(unsigned int, r_u32((a4 + 12)))));
-        *SF_DRAFT_PTR(_BYTE, (a4 + 8)) &= ~0x80u;
+    FUNCTION_MARKER(0x800CFE64u, "SCUS_942.40");
+    if (*SF_DRAFT_PTR(uint32, hmd + 8u) & 0xA0u) {
+        arguments[0] = *SF_DRAFT_PTR(uint32, hmd + 12u);
+        (void)sf_draft_call(0x800C777Cu, 1u, arguments); /* EGSFrameUpdateHierarchy */
+        *SF_DRAFT_PTR(uint8, hmd + 8u) &= 0x7Fu;
     }
-    if ((*SF_DRAFT_PTR(_BYTE, (a4 + 8)) & 0x14) != 0)
-    {
-        if ((*SF_DRAFT_PTR(_BYTE, (a4 + 8)) & 4) != 0)
-            *SF_DRAFT_PTR(_BYTE, (a4 + 8)) &= ~4u;
+    if (*SF_DRAFT_PTR(uint8, hmd + 8u) & 0x14u) {
+        *SF_DRAFT_PTR(uint8, hmd + 8u) &= 0xFBu;
         return;
     }
-    else
-    {
-        v11 = sf_draft_guest_address(native_a1);
-        if ((*SF_DRAFT_PTR(_BYTE, (a4 + 10)) & 0x10) != 0)
-        {
-            v12 = SF_DRAFT_PTR(uint16, r_u32(r_u32((uint32)a4 + 24u)));
-            v13 = r_u32(r_u32((uint32)a4 + 28u));
-            LOWORD(v15) = v12[2];
-            v16 = -(__int16)v12[5];
-            LOWORD(v17) = v12[8];
-            if (v13 == 0x8010E0E0u)
-            {
-                v15 = -(__int16)v12[2];
-                LOWORD(v16) = v12[5];
-                v17 = -(__int16)v12[8];
-            }
-            *SF_DRAFT_PTR(_DWORD, (v4 + 2228)) = v13;
-            LOWORD((*SF_DRAFT_PTR(uint32, SF_ADDR_GsLIGHTWSMATRIX))) = v15;
-            HIWORD((*SF_DRAFT_PTR(uint32, SF_ADDR_GsLIGHTWSMATRIX))) = v16;
-            LOWORD((*SF_DRAFT_PTR(uint32, 0x8012DB9Cu))) = v17;
-            v11 = sf_draft_guest_address(native_a1);
+    if (*SF_DRAFT_PTR(uint8, hmd + 10u) & 0x10u) {
+        uint32 m = *SF_DRAFT_PTR(uint32, *SF_DRAFT_PTR(uint32, hmd + 24u));
+        uint32 dla = *SF_DRAFT_PTR(uint32, *SF_DRAFT_PTR(uint32, hmd + 28u));
+        dir[0] = SF_DRAFT_PTR(sint16, m)[2];
+        dir[1] = -SF_DRAFT_PTR(sint16, m)[5];
+        dir[2] = SF_DRAFT_PTR(sint16, m)[8];
+        if (dla == 0x8010E0E0u) { /* gDLA_npc_gun_flash */
+            dir[0] = -dir[0];
+            dir[1] = -dir[1];
+            dir[2] = -dir[2];
         }
-        sf_egsDisplaySetupDamage(v11, a4);
-        if ((_BYTE)v9)
-            sub_800D2424(sf_draft_guest_address(native_a1), a2, a3, a4);
-        else
-            sub_800D1BE0(sf_draft_guest_address(native_a1), a2, a3, a4);
-        *SF_DRAFT_PTR(_BYTE, (a4 + 8)) |= 0x40u;
-        *SF_DRAFT_PTR(_DWORD, (v14 + 2228)) = 0x8010E02Cu;
+        *SF_DRAFT_PTR(uint32, 0x8011651Cu) = dla; /* gHMDDLA */
+        SF_DRAFT_PTR(sint16, 0x8012DB98u)[0] = (sint16)dir[0]; /* GsLIGHTWSMATRIX */
+        SF_DRAFT_PTR(sint16, 0x8012DB98u)[1] = (sint16)dir[1];
+        SF_DRAFT_PTR(sint16, 0x8012DB98u)[2] = (sint16)dir[2];
     }
-    return;
+    arguments[0] = a1;
+    arguments[1] = hmd;
+    (void)sf_draft_call(0x800CFDB0u, 2u, arguments); /* egsDisplaySetupDamage */
+    arguments[0] = a1;
+    arguments[1] = (uint32)a2;
+    arguments[2] = (uint32)a3;
+    arguments[3] = hmd;
+    (void)sf_draft_call(small ? 0x800D2424u : 0x800D1BE0u, 4u, arguments); /* EGSDisplaySortSmallHMD / EGSDisplaySortHMD */
+    *SF_DRAFT_PTR(uint8, hmd + 8u) |= 0x40u;
+    *SF_DRAFT_PTR(uint32, 0x8011651Cu) = 0x8010E02Cu; /* gHMDDLA = gDLA_none */
 }
 
 // FUNCTION_MARKER 0x80019F24u 0x80019f24

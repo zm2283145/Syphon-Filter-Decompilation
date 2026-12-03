@@ -1148,7 +1148,7 @@ sint32 sub_8002234C(uint32 resource)
     uint32 transform;
     FUNCTION_MARKER(0x8002234Cu, "SCUS_942.40");
     sf_EGSFrameCreate((sint32)sf_draft_guest_address(&transform));
-    sub_800D8CDC(resource, (sint32)transform, 0x01300000, (sint32)0x8011922Cu);
+    sf_EGSAnimSimpleCreate(resource, (sint32)transform, 0x01300000, (sint32)0x8011922Cu);
     sub_80082234(resource, r_u32(0x8011922Cu));
     w_u16(resource + 2u, 240u);
     return sf_GSAddAnim(r_u32(0x8011922Cu));
@@ -1635,7 +1635,7 @@ void sub_80153578(void)
         slot = 0x80127CE8u + 4u * index;
         if (resource)
         {
-            sub_800D8CDC(resource, 0, 0x04010000, (sint32)slot);
+            sf_EGSAnimSimpleCreate(resource, 0, 0x04010000, (sint32)slot);
             w_u32(r_u32(slot) + 24u, 0u);
             w_u8(r_u32(slot) + 9u, 17u);
         }

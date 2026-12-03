@@ -1379,6 +1379,23 @@ case 0x800D9DE4u:
     case 0x80092808u:
         { uint32 value = (uint32)sf_SaveCreateContinue(); if (result) *result = value; }
         return 1;
+    case 0x800D8CDCu:
+        if (argc < 4u || args == NULL) return -4;
+        { uint32 value = (uint32)sf_EGSAnimSimpleCreate((uint32)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3]); if (result) *result = value; }
+        return 1;
+    case 0x800CFE64u:
+        if (argc < 4u || args == NULL) return -4;
+        sf_DoSortHMD((uint32)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x800CB7B0u:
+        if (argc < 5u || args == NULL) return -5;
+        { uint32 value = (uint32)sf_EGSDisplayHAStart3((sint32)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3], (sint16)args[4]); if (result) *result = value; }
+        return 1;
+    case 0x800DE120u:
+        if (argc < 6u || args == NULL) return -6;
+        { uint32 value = (uint32)sf_EGSTextureCreateSprite((sint32)args[0], (sint32)args[1], (sint16)args[2], (sint16)args[3], (sint32)args[4], (sint16)args[5]); if (result) *result = value; }
+        return 1;
     case 0x800D769Cu:
         (void)sf_EGSDeviceRender();
         if (result) *result = 0u;

@@ -44,7 +44,7 @@ sint32 sub_80153D88(uint32 record, uint32 output)
             sf_EGSDebugAssert(1, 0, 0x8014C284u, 2738);
         sf_EGSFrameCreate((sint32)(0x80116A80u + 4u * index));
         sf_LevelGetModel((sint32)0x8014C4E8u, sf_draft_guest_address(resource));
-        sub_800D8CDC((sint32)resource[0], r_u32(0x80116A80u + 4u * index), 0x04010000u, r_u32(slot) + 8u);
+        sf_EGSAnimSimpleCreate((sint32)resource[0], r_u32(0x80116A80u + 4u * index), 0x04010000u, r_u32(slot) + 8u);
         w_u32(r_u32(r_u32(slot) + 8u) + 24u, 0u);
         w_u8(r_u32(r_u32(slot) + 8u) + 9u, 17u);
         w_u32(r_u32(r_u32(slot) + 8u) + 24u, 0u);

@@ -28,7 +28,6 @@ int32_t DrawSync(int32_t mode) { (void)mode; main_b_calls++; return 0; }
 void PadStopCom(void) { main_b_calls++; }
 void SsUtSetReverbDepth(int16_t left, int16_t right) { (void)left; (void)right; main_b_calls++; }
 int32_t EGSMath_VectorApplyReverseMatrix(void *a, void *b, void *c) { (void)a; (void)b; (void)c; main_b_calls++; return 0; }
-int32_t EGSDisplayHAStart3(void *a, void *b, int32_t c, int32_t d, int32_t e) { (void)a; (void)b; (void)c; (void)d; (void)e; main_b_calls++; return 0; }
 int32_t EGSFrameRotateYXZ(void *frame, void *reference, void *angles) { (void)frame; (void)reference; (void)angles; main_b_calls++; return 0; }
 int32_t EGSFrameSetRotationYXZ(void *frame, void *reference, void *angles) { (void)frame; (void)reference; (void)angles; main_b_calls++; return 0; }
 int32_t EGSFrameSetRotationMatrix(void *frame, void *reference, void *matrix) { (void)frame; (void)reference; (void)matrix; main_b_calls++; return 0; }
@@ -36,6 +35,15 @@ int32_t EGSFrameSetMatrix(void *frame, void *reference, void *matrix) { (void)fr
 void SoundSeqCallback(int32_t a, int32_t b, int32_t c) { (void)a; (void)b; (void)c; main_b_calls++; }
 void EGSDisplayPacketAreaFree(void) { main_b_calls++; }
 void EGSDisplayDraw(void) { main_b_calls++; }
+uint8_t *gHMDDLA;
+int16_t GsLIGHTWSMATRIX[16];
+uint8_t gDLA_none[4];
+void EGSFrameUpdateHierarchy(void *frame) { (void)frame; main_b_calls++; }
+void egsDisplaySetupDamage(uint32_t *flags, uint8_t *hmd) { (void)flags; (void)hmd; main_b_calls++; }
+int32_t EGSDisplaySortSmallHMD(uint32_t *flags, void *ot, void *pri, uint8_t *hmd) { (void)flags; (void)ot; (void)pri; (void)hmd; main_b_calls++; return 0; }
+int32_t EGSDisplaySortHMD(uint32_t *flags, void *ot, void *pri, uint8_t *hmd) { (void)flags; (void)ot; (void)pri; (void)hmd; main_b_calls++; return 0; }
+int GetTPage(int tp, int abr, int x, int y) { (void)abr; main_b_calls++; return (tp << 7) | ((y & 0x100) >> 4) | ((x & 0x3ff) >> 6); }
+void EGSDisplayHASetCurrentFrame(uint8_t *obj, int anim, int frame) { (void)obj; (void)anim; (void)frame; main_b_calls++; }
 void iSaveCreateContinue(void) { main_b_calls++; }
 int32_t gCollideXZ;
 int32_t gFineCollideXZ;
@@ -73,7 +81,6 @@ sint32 sf_EGSFrameSetRotationYXZ(sint32 a1, sint32 a2, sint32 a3) { main_b_recor
 sint32 sf_EGSFrameSetRotationMatrix(sint32 a1, uint32 a2, uint32 a3) { main_b_record((uint32)a1, a2, a3, 0, 0); return 7; }
 sint32 sf_EGSFrameSetMatrix(uint32 a1, uint32 a2, sint32 a3) { main_b_record(a1, a2, (uint32)a3, 0, 0); return 7; }
 sint32 sub_800C4B1C(sint16 a1, sint32 a2, sint32 a3) { main_b_record((uint32)(sint32)a1, (uint32)a2, (uint32)a3, 0, 0); return 0; }
-uint32 sub_800CB7B0(sint32 a1, sint32 a2, sint32 a3, sint32 a4, sint16 a9) { main_b_record((uint32)a1, (uint32)a2, (uint32)a3, (uint32)a4, (uint32)(sint32)a9); return 7; }
 /* Exported trampolines so tests can drive the native reconstructions. */
 SF_TEST_EXPORT void sf_test_main_b_tile1(uint32_t *packet, uint32_t color, uint32_t xy) { EGSDisplayBuildTile1(packet, color, xy); }
 SF_TEST_EXPORT int32_t sf_test_main_b_native(uint32_t which)
