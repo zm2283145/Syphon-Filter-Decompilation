@@ -661,12 +661,6 @@ void InterfaceWeaponDisplayUpdate(void)
 {
     (void)sf_draft_call(0x8003FDD0u, 0u, 0);
 }
-void EGSFrameUpdateHierarchy(void * a0)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    (void)sf_draft_call(0x800C777Cu, 1u, args);
-}
 void SetStereoMode(int32_t a0)
 {
     uint32_t args[1];
