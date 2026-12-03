@@ -21,11 +21,19 @@ def validate_path(path):
     return None
 
 
+def size_limit(path):
+    # The staged objdiff report (raw CLI output, one unit per function/data object) may exceed 1 MiB.
+    p = PurePosixPath(path)
+    if len(p.parts) == 4 and p.parts[:2] == ('config', 'progress') and p.name == 'report.json':
+        return 4 * 1024 * 1024
+    return 1024 * 1024
+
+
 def validate(path, content):
     if error := validate_path(path):
         return error
-    if len(content) > 1024 * 1024:
-        return 'unexpectedly large source file (limit: 1 MiB)'
+    if len(content) > size_limit(path):
+        return 'unexpectedly large source file (limit: 1 MiB; 4 MiB for staged objdiff reports)'
     if b'\0' in content:
         return 'binary content detected'
     try:
@@ -62,8 +70,8 @@ def check(cwd=None):
             fields = line.decode().split()
             if len(fields) != 3 or fields[0] != expected or fields[1] != 'blob':
                 info[expected] = 'indexed object is missing or is not a blob'
-            elif int(fields[2]) > 1024 * 1024:
-                info[expected] = 'unexpectedly large source file (limit: 1 MiB)'
+            elif int(fields[2]) > max(size_limit(path) for path, oid, error in entries if oid == expected and error is None):
+                info[expected] = 'unexpectedly large source file (limit: 1 MiB; 4 MiB for staged objdiff reports)'
             else:
                 info[expected] = None
     requested = [oid for oid in oids if info[oid] is None]
@@ -81,7 +89,7 @@ def check(cwd=None):
                 raise ValueError('Invalid Git batch blob response')
             size = int(header[2])
             content = stream.read(size)
-            if size > 1024*1024 or len(content) != size or stream.read(1) != b'\n':
+            if size > size_limit(paths[oid]) or len(content) != size or stream.read(1) != b'\n':
                 raise ValueError('Invalid Git batch blob size')
             errors[oid] = validate(paths[oid], content)
         if stream.read():
