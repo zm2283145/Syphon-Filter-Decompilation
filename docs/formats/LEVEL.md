@@ -128,21 +128,59 @@ references to size HMD instance pools.
 |---|---|---|
 | 0x01 | u8 | terrain fog parameter (`EGSDisplaySetTerrainFog(.., levdata[1])`) |
 | 0x02 | s16 | terrain fog distance (0 -> 0x7FF) |
-| 0x04 | .. | sniper zones (`SniperInit`, `SniperUpdate`) - s32 values up to 0x4C |
+| 0x04 | .. | SF1: fog colour, then 4 position records (see SF1 details); SF2/SF3: not re-traced |
 | 0x08-0x0A | u8 x3 | player animation set selection (`LoadPlayerAnimations`) |
-| 0x0B | u8 | `SetupTerrain` mode |
+| 0x0B | u8 | `SetupTerrain` cache granularity (CD sectors) |
 | 0x4C | s16 | `TargetInit`, `SniperShoot` |
 | 0x4E, 0x50 | s16 | collision X/Z extents (`EGSDisplaySetCollideXZ`, SF2 `iLevelInitCollideXYZ`) |
 | 0x52 | s16 | `NPCActivationOK` |
 | 0x54 | s16 | fog scrim (`GameCameraScrimInit`) |
-| 0x6C.. | u8[] | 0xFF-filled byte list (SF3 holds sector numbers at 0x78) - not traced |
+| 0x6C.. | u8[] | SF1: 12 x 0xFF, then at 0x78 a sector list for `SetupTerrain` (see SF1 details; SF3 holds sector numbers at 0x78 too) |
 | 0x88 | u32 | number of sectors (= BIN +0x04) |
-| 0x8C | u32 | unknown (2 in SF1 PARK, 0x1C in SF2 HWAY) |
+| 0x8C | u32 | player start sector (SF1: copied to `gGabeSector`, rewritten by `SaveCreateContinue`) |
 | 0x90 | rows | sector visibility: one row per sector, **15 bytes in SF1, 16 in SF2/SF3**: sector indices visible from that sector, `0xFE` separates near from far entries, `0xFF` ends the row |
 
-### SF1
-Nothing follows the visibility rows (filled with 0x4B / 0xCD): SF1 has no section stream, so its
-objective / briefing text is not in the DAT (where SF1 keeps it was not traced this round).
+### SF1 header details (retail code: `gLevData` pointer 0x80116A60, buffer 0x8012F148)
+Traced from every retail reference (main EXE, INIT.OVL, level overlays) and the prototype
+(`levdata` 0x8012F2E0; the prototype struct is 0x10 bytes shorter from 0x6C on):
+
+| Off | Type | Use |
+|---|---|---|
+| 0x00 | u8 | fog on (`LevelSetupLights` -> `EGSDisplayFogOn`) |
+| 0x04 | u8[4] | fog colour r, g, b, pad (`EGSDisplaySetFogColor(camera, levdata + 4)`) |
+| 0x08-0x0A | u8 x3 | player animation sets (`LoadPlayerAnimations`) |
+| 0x0B | u8 | terrain cache granularity: `SetupTerrain` (INIT 0x80152EEC) rounds every sector's size up to a multiple of `levdata[0x0B]` CD sectors (3-8) |
+| 0x0C-0x4B | 4 x {s32 x, y, z, s32 n} | world positions inside the level bounds (zero in 5 levels); no reader found through `gLevData` or the buffer address - the "sniper zones" label of the previous revision came from a mis-annotated camera pointer and is withdrawn |
+| 0x4C | s16 | aim / shot drop factor (`TargetInit`, `SniperShoot`) |
+| 0x4E, 0x50 | s16 | collision X/Z extents (INIT 0x8014DC34, `EGSDisplaySetCollideXZ`) |
+| 0x52 | s16 | `NPCActivationOK`, `NPCGenerate` |
+| 0x54-0x5A | s16 x4 | scrim (`GameCameraScrimInit`: on flag, then three parameters) |
+| 0x6C-0x77 | u8[12] | 0xFF in every retail DAT (the prototype's 12-entry list moved to 0x78) |
+| 0x78-0x87 | u8[16] | sector list, 0xFF-terminated, padded with the sector count: `SetupTerrain` sets display flag 0x00020000 on these sectors' objects (sectors named `8*` / `9*` get 0x00100000 / 0x00200000) |
+| 0x88 | u32 | number of sectors (`TerrainGetOriginalId` bound check) |
+| 0x8C | u32 | **player start sector**: copied to `gGabeSector` at level start (INIT 0x8014DDF4); `SaveCreateContinue` overwrites it with the current sector so a continue restarts there |
+| 0x90 | rows | sector visibility, 15 bytes per sector (`ObjectReplaceSector`, `DeactivateCurrentTerrain`: `levdata + 0x6C + 15 * sector + 0x24`) |
+
+Nothing follows the visibility rows (filled with 0x4B / 0xCD): SF1 has no section stream.
+
+### SF1 mission text (briefings, objectives)
+SF1 keeps it as C data in the **level-spec overlay**, not in the DAT: `BIN\<NAME>.OVL` /
+`LEVSPEC.OVL`, the same image that `DLF.RFF` carries as its `overlay` section ([RFF.md](RFF.md)).
+Every level overlay loads at 0x80146630 (header word 0 = overlay id) and one overlay serves
+several levels (`WHOUSE.OVL`: WHOUSE, WHOUSE2, INWHOUSE, CAVE, CAVE2, SILO; `BASEEXT.OVL`:
+BASEEXT, BASEEXT2, BUNKER; `LEVSPEC.OVL`: CATACOMB, CHURCH, CHURCH2). The strings sit right
+after the 0x18-byte header; prototype names: `parkBriefings`, `parkObjectives`,
+`LevelInitObjectives`.
+
+| Struct | Layout |
+|---|---|
+| briefing (one per level) | `char *city; char *site; char *date_time ("08/24 00:45\n"); s32 n (2); char **texts` - the radio message (`INCOMING FROM BENTON: ...`) and the mission notes |
+| objectives | `s32 n_goals; char **goals; s32 n_rules; char **rules` - goals are the objective list (`.` or empty = text built by code, e.g. `Locate and disarm %d%s viral bomb%s`), rules the `Do not ...` conditions |
+
+`docs/formats/tools/ovltext.py BIN/*.OVL [--json out.json]` finds both by shape (string
+pointers into the image, date/time pattern); all 14 retail level overlays give 1-4 briefings
+and 1-2 objective tables. Format strings used by the level code (`%d Bomb%s Remaining`) are
+in the same string area.
 
 ### SF2 / SF3: second block and section stream
 `iLevelLoadStringDatFile` (SF2 prototype 0x8015DC9C, retail INIT 0x8015B794):

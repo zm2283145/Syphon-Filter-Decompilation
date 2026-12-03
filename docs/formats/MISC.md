@@ -1,12 +1,23 @@
 # Miscellaneous SF1 files
 
 ## COMMON\*.DEM - attract-mode demo input
-`CAVE2.DEM`, `CHURCH.DEM`, `PARK.DEM`, `SUBWAY2.DEM`, 3960 bytes each (= 660 records of 6
-bytes). Records repeat in runs (only 34 distinct records in PARK.DEM): bytes 0-1 vary
-(controller buttons, active-low pairs such as `00 00` / `81 00`), byte 2 = 0x7F, byte 3 = 0,
-byte 4 = 0/1, byte 5 = 0x10. The stream ends with `FF FF FF 00 FF FF`.
-Only the retail executable references them (`"%s.DEM;1"` at 0x8001000A); the prototype has
-no demo code. **Confidence: low** - reader not traced; treat as raw controller samples.
+`CAVE2.DEM`, `CHURCH.DEM`, `PARK.DEM`, `SUBWAY2.DEM`, 3960 bytes each. **Confidence: high**
+(retail reader traced). In demo mode (flag 0x80116AF0) the level start code builds
+`\COMMON\%s.DEM;1` from `gLevelNames[level]` and loads the file into a 4 KB buffer
+(pointer 0x801169C4). The pad reader (retail 0x80034CCC) then replaces the controller with
+record `gp[0x24C]++` every game frame:
+
+| Off | Type | Use |
+|---|---|---|
+| 0 | s8 | stick axis -> pad state +0x0C |
+| 1 | s8 | stick axis -> pad state +0x10 |
+| 2 | s8 | third axis -> pad state +0x14 (0x7F in every file) |
+| 3 | u8 | unused (0) |
+| 4 | u16 | button word -> pad state +0x04; **0xFFFF ends the demo** |
+
+So a file holds up to 659 frames plus the end record (`FF FF FF 00 FF FF`). The demo also stops
+as soon as a real button is pressed; it then clears the demo flag and returns to the title
+(`0x80015CF0(0, 7, ...)`). Only the retail executable has demo code (the prototype has none).
 
 ## TIM flag notes
 All SF1 TIMs use standard flags 8 (4 bpp + CLUT) or 9 (8 bpp + CLUT). SF3's

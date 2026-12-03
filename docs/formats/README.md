@@ -55,10 +55,12 @@ game, and a tool in `docs/formats/tools/` does it (or the format is a Sony stand
 | EMD world sectors | [EMD.md](EMD.md) | high (light/rot-box entries, poly word 3 open) | yes: textured glTF / OBJ+MTL (per-sector VRAM pages, vertex colours) | `gltf.py`, `models.py` |
 | GMD / HMD models | [MODELS.md](MODELS.md) | high (skeleton / part matrices resolved) | yes: skinned glTF with skeleton + textures; GMD glTF | `gltf.py`, `models.py` |
 | HAN / UPR / LWR animations | [ANIM.md](ANIM.md) | high (root-motion steps medium) | yes: glTF animations on the HMD skeleton | `gltf.py`, `anim.py` |
-| Level BIN / DAT | [LEVEL.md](LEVEL.md) | high (object parameter words medium; SF1 levdata header medium) | yes (JSON: objects, paths, generators, activation, visibility) | `level.py` |
+| Level BIN / DAT | [LEVEL.md](LEVEL.md) | high (object parameter words medium; SF1 levdata header traced, 0x0C-0x4B open) | yes (JSON: objects, paths, generators, activation, visibility) | `ovltext.py` | SF1 briefings / objectives from the level-spec overlays |
+| `level.py` |
 | VH / VB / MMD / XH audio | [AUDIO.md](AUDIO.md) | high for VAB/SEQ/SEP (sound-event fields and XH low) | yes: WAV per sample (loops, unity note), MIDI per sequence; XA/STR standard | `rff.py` (split), `sound.py` |
 | Text / fonts | [TEXT.md](TEXT.md) | medium | yes (plain text, font TIMs) | `hog.py`, `tim.py` |
-| DEM demo input | [MISC.md](MISC.md) | low | no | - |
+| Mission text (briefings, objectives) in level overlays | [LEVEL.md](LEVEL.md#sf1-mission-text-briefings-objectives) | high | yes (JSON) | `ovltext.py` |
+| DEM demo input | [MISC.md](MISC.md) | high (reader traced) | yes (6-byte pad records, trivial) | - |
 | STR / XA | - | Sony standard | yes (standard tools) | `psxdisc.py --raw-xa` |
 
 Level scripts (`.SS`) exist only in SF2/SF3 and are documented by the data agents
@@ -80,6 +82,7 @@ removing it would change that digest; use the copies here.
 | `tim.py` | TIM listing and PNG conversion |
 | `vram.py` | rebuild level VRAM from VLF/VRAM HOG, render pages |
 | `psximg.py` | shared colour / TIM / PNG helpers |
+| `ovltext.py` | SF1 briefings / objectives from the level-spec overlays |
 | `level.py` | level BIN / DAT and common table files (DISK*.INF, GLOBAL.DAT) to JSON |
 | `sound.py` | sound banks to WAV + JSON (SF1 VAB, SF2/SF3 SBNK), SEQ/SEP/MMID to standard MIDI |
 
