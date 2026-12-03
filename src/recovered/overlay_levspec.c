@@ -5,6 +5,7 @@
 sint32 LevspecLockedMessage(sint32 object, sint16 code)
 {
     sint32 msg;
+    (void)object;
     if (code == 10)
         msg = gElectronicallyLockedMsg;
     else
@@ -16,6 +17,7 @@ sint32 LevspecLockedMessage(sint32 object, sint16 code)
 sint32 LevspecSelectWord(sint32 object, sint16 code)
 {
     sint32 word;
+    (void)object;
     if (code == 3)
         word = sf_levspec_selected_word;
     else

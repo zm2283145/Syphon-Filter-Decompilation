@@ -8,7 +8,7 @@
         "file_sha256": "cea353514219ffa9784215af6cb2cda7cbd3e0f9acc68ac1930a6b935aa531ab",
         "load_address": "0x8013D630",
         "header": "include/sf/overlay_movie.h",
-        "header_sha256": "b0aa05c0481ef49b6065b5d7114c0bf26fb07a2ab8192e6231f4420d0dfbc84a",
+        "header_sha256": "49f4ffb656bd08a71200d615452395e660a76c2bfe8883268999014a7199c7e9",
         "functions": [
           {
             "name": "MovieSetLoopFlag",
@@ -299,7 +299,7 @@
         "file_sha256": "48a06d35166d6c99fbb53da2618495b73be6a7438f24cdbcfd00a8bd33aeab9c",
         "load_address": "0x80146630",
         "header": "include/sf/overlay_levspec.h",
-        "header_sha256": "16c8d0de8637613d0a262bcbaca3f298dcfa72391e690c13ba3ffb716bed3804",
+        "header_sha256": "36516db590b39e0301dc78cf06f35136d6f6d3e5811df586350eb1df4da99141",
         "functions": [
           {
             "name": "LevspecLockedMessage",
@@ -308,9 +308,9 @@
             "size": 52,
             "target_sha256": "262964b797a4fc4362897b056e141f3c4113ef92746ab9ac1611b2c3e110befa",
             "native_source": "src/recovered/overlay_levspec.c",
-            "native_body_sha256": "1ef2a4cd0b99cbc7742a17fcea043b30c9bb7364358633d0ba6619648b312da7",
+            "native_body_sha256": "5b7ff3fa1d6ab1cf97d4d07e857a953c1da2c58151813ce7cadfb34149580db6",
             "guest_source": "src/xport/overlays/levspec/leaves.c",
-            "guest_body_sha256": "83887912190439b825d1af7fceb32132a68d6ce6cd98d7447c1187e5cc98f47f",
+            "guest_body_sha256": "cd36c8da4e3118e949f9ebe2efd7de5f75932a60dd3e8dc58fe51bb08ab02b81",
             "compiler": "gcc-2.7.2-cdk",
             "compiler_extra_flags": [],
             "assembler_flags": [],
@@ -336,9 +336,9 @@
             "size": 52,
             "target_sha256": "9b4e089ee840a33ebd3f2cdf21c750b3a802d278e06366cf8c046c815e1efbe8",
             "native_source": "src/recovered/overlay_levspec.c",
-            "native_body_sha256": "67267985730a432e7ab3c6d23d58c46d7728d0454f0b6d3e20f5639b12a174d4",
+            "native_body_sha256": "9010ee15f6ec158a53742879d5f3b52ac3a0afb2c7487e5bbf6c662b5ac1f9f3",
             "guest_source": "src/xport/overlays/levspec/leaves.c",
-            "guest_body_sha256": "de9b24db82627ca58c9cec7ceca92be624c63302077f3b7eb86ff4d42a3f3f63",
+            "guest_body_sha256": "c33fa3baa513c0ea47ef8ce197d18b973ab17039e7b8fe87ebaceb0e732c5750",
             "compiler": "gcc-2.7.2-cdk",
             "compiler_extra_flags": [],
             "assembler_flags": [],
@@ -358,6 +358,158 @@
             ]
           }
         ]
+      },
+      {
+        "id": "SUBWAY2",
+        "input": "analysis/retail-1.0/extracted/BIN/SUBWAY2.OVL",
+        "file_sha256": "1f5f4fc950f8b6cf1868bca0fb69488228131055effc7dc5eb64aead37d3ff33",
+        "load_address": "0x80146630",
+        "header": "include/sf/overlay_subway2.h",
+        "header_sha256": "e90806a64922781b65bb62c92debe5df075897eb1f6871caf798ff38f19752e9",
+        "functions": [
+          {
+            "name": "Subway2GetWord",
+            "guest_name": "sf_Subway2GetWord",
+            "address": "0x801472b0",
+            "size": 16,
+            "target_sha256": "ee245a33f5109c747cab0d3a4e50fcf31fabae1232f79d361511679aae0b3c9d",
+            "native_source": "src/recovered/overlay_subway2.c",
+            "native_body_sha256": "90984af28377d2aa6b891ce7b2a569b52187462bb55b7ba5e5ed0598759705c9",
+            "guest_source": "src/xport/overlays/subway2/leaves.c",
+            "guest_body_sha256": "7d8ab49f3c46dfc0b1057fe5cea17ecc85c9ab8c257f3de04169a3918b479d39",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "sf_subway2_word_80147878",
+                "address": "0x80147878",
+                "size": 4,
+                "access_width": 4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "WHOUSE",
+        "input": "analysis/retail-1.0/extracted/BIN/WHOUSE.OVL",
+        "file_sha256": "b7e15fa9ed72496f3a5785b9538403e588b81ac4b02518140cbce61612be6290",
+        "load_address": "0x80146630",
+        "header": "include/sf/overlay_whouse.h",
+        "header_sha256": "d44670593285135222c290a82aeff193071f00e6ba059ac62513a14e083c7086",
+        "functions": [
+          {
+            "name": "WhouseFenceMessageId",
+            "guest_name": "sf_WhouseFenceMessageId",
+            "address": "0x801477c8",
+            "size": 32,
+            "target_sha256": "9f89b1f68fcbbd2c5c3c7f4a95694e98788d20a28aaf5089a02481ebe150c54b",
+            "native_source": "src/recovered/overlay_whouse.c",
+            "native_body_sha256": "26fdcdd1ffe787ef3b10ce2d86be6c88805fbbf2ecb720cd34fe5815ec179b07",
+            "guest_source": "src/xport/overlays/whouse/leaves.c",
+            "guest_body_sha256": "cb5512e794f4b67b395d507dc6126af8041727420784693dc0c59e7ebbac155d",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "gElectricFenceFlag",
+                "address": "0x80116a3c",
+                "size": 1,
+                "access_width": 1
+              }
+            ]
+          },
+          {
+            "name": "WhouseGetData",
+            "guest_name": "sf_WhouseGetData",
+            "address": "0x801477e8",
+            "size": 16,
+            "target_sha256": "bf39b709af3fc9a9000a0ef075113a954f099506c32915e413f3b0519845e610",
+            "native_source": "src/recovered/overlay_whouse.c",
+            "native_body_sha256": "82b1b938d3e65ac066238da8612cc99d43b69d49f50b55d52c3a9cab9e08f615",
+            "guest_source": "src/xport/overlays/whouse/leaves.c",
+            "guest_body_sha256": "ad5b06a00bee95ed28418ebee754a67159b049a451e871f4be9cba669c83c39f",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "sf_whouse_data_80146634",
+                "address": "0x80146634",
+                "size": 4,
+                "access_width": 4
+              }
+            ]
+          },
+          {
+            "name": "WhouseSelectData",
+            "guest_name": "sf_WhouseSelectData",
+            "address": "0x80147c70",
+            "size": 32,
+            "target_sha256": "01feaa1c0a07a2be3f70ae20bba75ee60b6c06799eef5a860e1fdd9b55614f62",
+            "native_source": "src/recovered/overlay_whouse.c",
+            "native_body_sha256": "a98e144f3f5298899c6341c2250467e8c953227981dbffa17ec98b94f9df2c13",
+            "guest_source": "src/xport/overlays/whouse/leaves.c",
+            "guest_body_sha256": "fcc6e92daed46243d597b61be043f3b71fc2f7163a20b5cee01da577c7dd8c73",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "sf_whouse_data_80146634",
+                "address": "0x80146634",
+                "size": 4,
+                "access_width": 4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "PARK2",
+        "input": "analysis/retail-1.0/extracted/BIN/PARK2.OVL",
+        "file_sha256": "70df9e719d4849b51150fad6f48939e8eee141a2cd955516abc7b4d3c24bd77f",
+        "load_address": "0x80146630",
+        "header": "include/sf/overlay_park2.h",
+        "header_sha256": "c722d534e7b6651f93cff852de4bc5b5887ecc9cc189357c2fbb3b99e65012df",
+        "functions": [
+          {
+            "name": "Park2InitState",
+            "guest_name": "sf_Park2InitState",
+            "address": "0x80146e1c",
+            "size": 40,
+            "target_sha256": "381ca3110e5fed32cf94d6be6cc9bfe852f368ac98df2e484ed9a3a9df57d050",
+            "native_source": "src/recovered/overlay_park2.c",
+            "native_body_sha256": "48d33313115ab9e0afada727e6938881e36f11793d857d2594f25071863583b2",
+            "guest_source": "src/xport/overlays/park2/leaves.c",
+            "guest_body_sha256": "e786dbd643b87dfc775f048db405a57b309fee3d5180d37b5e41ed845e8e5fb2",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "sf_park2_byte_8012ADB0",
+                "address": "0x8012adb0",
+                "size": 1,
+                "access_width": 1
+              },
+              {
+                "name": "sf_park2_word_8012ADBC",
+                "address": "0x8012adbc",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_park2_word_8012ADC0",
+                "address": "0x8012adc0",
+                "size": 4,
+                "access_width": 4
+              }
+            ]
+          }
+        ]
       }
     ],
     "SCUS_942.40_REV1_MAIN": [
@@ -367,7 +519,7 @@
         "file_sha256": "cea353514219ffa9784215af6cb2cda7cbd3e0f9acc68ac1930a6b935aa531ab",
         "load_address": "0x8013D630",
         "header": "include/sf/overlay_movie.h",
-        "header_sha256": "b0aa05c0481ef49b6065b5d7114c0bf26fb07a2ab8192e6231f4420d0dfbc84a",
+        "header_sha256": "49f4ffb656bd08a71200d615452395e660a76c2bfe8883268999014a7199c7e9",
         "functions": [
           {
             "name": "MovieSetLoopFlag",
@@ -658,7 +810,7 @@
         "file_sha256": "48a06d35166d6c99fbb53da2618495b73be6a7438f24cdbcfd00a8bd33aeab9c",
         "load_address": "0x80146630",
         "header": "include/sf/overlay_levspec.h",
-        "header_sha256": "16c8d0de8637613d0a262bcbaca3f298dcfa72391e690c13ba3ffb716bed3804",
+        "header_sha256": "36516db590b39e0301dc78cf06f35136d6f6d3e5811df586350eb1df4da99141",
         "functions": [
           {
             "name": "LevspecLockedMessage",
@@ -667,9 +819,9 @@
             "size": 52,
             "target_sha256": "262964b797a4fc4362897b056e141f3c4113ef92746ab9ac1611b2c3e110befa",
             "native_source": "src/recovered/overlay_levspec.c",
-            "native_body_sha256": "1ef2a4cd0b99cbc7742a17fcea043b30c9bb7364358633d0ba6619648b312da7",
+            "native_body_sha256": "5b7ff3fa1d6ab1cf97d4d07e857a953c1da2c58151813ce7cadfb34149580db6",
             "guest_source": "src/xport/overlays/levspec/leaves.c",
-            "guest_body_sha256": "83887912190439b825d1af7fceb32132a68d6ce6cd98d7447c1187e5cc98f47f",
+            "guest_body_sha256": "cd36c8da4e3118e949f9ebe2efd7de5f75932a60dd3e8dc58fe51bb08ab02b81",
             "compiler": "gcc-2.7.2-cdk",
             "compiler_extra_flags": [],
             "assembler_flags": [],
@@ -695,9 +847,9 @@
             "size": 52,
             "target_sha256": "9b4e089ee840a33ebd3f2cdf21c750b3a802d278e06366cf8c046c815e1efbe8",
             "native_source": "src/recovered/overlay_levspec.c",
-            "native_body_sha256": "67267985730a432e7ab3c6d23d58c46d7728d0454f0b6d3e20f5639b12a174d4",
+            "native_body_sha256": "9010ee15f6ec158a53742879d5f3b52ac3a0afb2c7487e5bbf6c662b5ac1f9f3",
             "guest_source": "src/xport/overlays/levspec/leaves.c",
-            "guest_body_sha256": "de9b24db82627ca58c9cec7ceca92be624c63302077f3b7eb86ff4d42a3f3f63",
+            "guest_body_sha256": "c33fa3baa513c0ea47ef8ce197d18b973ab17039e7b8fe87ebaceb0e732c5750",
             "compiler": "gcc-2.7.2-cdk",
             "compiler_extra_flags": [],
             "assembler_flags": [],
@@ -711,6 +863,158 @@
               {
                 "name": "sf_levspec_default_word",
                 "address": "0x80147600",
+                "size": 4,
+                "access_width": 4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "SUBWAY2",
+        "input": "analysis/ntsc-u-v1.1-new/extracted/BIN/SUBWAY2.OVL",
+        "file_sha256": "1f5f4fc950f8b6cf1868bca0fb69488228131055effc7dc5eb64aead37d3ff33",
+        "load_address": "0x80146630",
+        "header": "include/sf/overlay_subway2.h",
+        "header_sha256": "e90806a64922781b65bb62c92debe5df075897eb1f6871caf798ff38f19752e9",
+        "functions": [
+          {
+            "name": "Subway2GetWord",
+            "guest_name": "sf_Subway2GetWord",
+            "address": "0x801472b0",
+            "size": 16,
+            "target_sha256": "ee245a33f5109c747cab0d3a4e50fcf31fabae1232f79d361511679aae0b3c9d",
+            "native_source": "src/recovered/overlay_subway2.c",
+            "native_body_sha256": "90984af28377d2aa6b891ce7b2a569b52187462bb55b7ba5e5ed0598759705c9",
+            "guest_source": "src/xport/overlays/subway2/leaves.c",
+            "guest_body_sha256": "7d8ab49f3c46dfc0b1057fe5cea17ecc85c9ab8c257f3de04169a3918b479d39",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "sf_subway2_word_80147878",
+                "address": "0x80147878",
+                "size": 4,
+                "access_width": 4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "WHOUSE",
+        "input": "analysis/ntsc-u-v1.1-new/extracted/BIN/WHOUSE.OVL",
+        "file_sha256": "b7e15fa9ed72496f3a5785b9538403e588b81ac4b02518140cbce61612be6290",
+        "load_address": "0x80146630",
+        "header": "include/sf/overlay_whouse.h",
+        "header_sha256": "d44670593285135222c290a82aeff193071f00e6ba059ac62513a14e083c7086",
+        "functions": [
+          {
+            "name": "WhouseFenceMessageId",
+            "guest_name": "sf_WhouseFenceMessageId",
+            "address": "0x801477c8",
+            "size": 32,
+            "target_sha256": "9f89b1f68fcbbd2c5c3c7f4a95694e98788d20a28aaf5089a02481ebe150c54b",
+            "native_source": "src/recovered/overlay_whouse.c",
+            "native_body_sha256": "26fdcdd1ffe787ef3b10ce2d86be6c88805fbbf2ecb720cd34fe5815ec179b07",
+            "guest_source": "src/xport/overlays/whouse/leaves.c",
+            "guest_body_sha256": "cb5512e794f4b67b395d507dc6126af8041727420784693dc0c59e7ebbac155d",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "gElectricFenceFlag",
+                "address": "0x80116a3c",
+                "size": 1,
+                "access_width": 1
+              }
+            ]
+          },
+          {
+            "name": "WhouseGetData",
+            "guest_name": "sf_WhouseGetData",
+            "address": "0x801477e8",
+            "size": 16,
+            "target_sha256": "bf39b709af3fc9a9000a0ef075113a954f099506c32915e413f3b0519845e610",
+            "native_source": "src/recovered/overlay_whouse.c",
+            "native_body_sha256": "82b1b938d3e65ac066238da8612cc99d43b69d49f50b55d52c3a9cab9e08f615",
+            "guest_source": "src/xport/overlays/whouse/leaves.c",
+            "guest_body_sha256": "ad5b06a00bee95ed28418ebee754a67159b049a451e871f4be9cba669c83c39f",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "sf_whouse_data_80146634",
+                "address": "0x80146634",
+                "size": 4,
+                "access_width": 4
+              }
+            ]
+          },
+          {
+            "name": "WhouseSelectData",
+            "guest_name": "sf_WhouseSelectData",
+            "address": "0x80147c70",
+            "size": 32,
+            "target_sha256": "01feaa1c0a07a2be3f70ae20bba75ee60b6c06799eef5a860e1fdd9b55614f62",
+            "native_source": "src/recovered/overlay_whouse.c",
+            "native_body_sha256": "a98e144f3f5298899c6341c2250467e8c953227981dbffa17ec98b94f9df2c13",
+            "guest_source": "src/xport/overlays/whouse/leaves.c",
+            "guest_body_sha256": "fcc6e92daed46243d597b61be043f3b71fc2f7163a20b5cee01da577c7dd8c73",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "sf_whouse_data_80146634",
+                "address": "0x80146634",
+                "size": 4,
+                "access_width": 4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "PARK2",
+        "input": "analysis/ntsc-u-v1.1-new/extracted/BIN/PARK2.OVL",
+        "file_sha256": "70df9e719d4849b51150fad6f48939e8eee141a2cd955516abc7b4d3c24bd77f",
+        "load_address": "0x80146630",
+        "header": "include/sf/overlay_park2.h",
+        "header_sha256": "c722d534e7b6651f93cff852de4bc5b5887ecc9cc189357c2fbb3b99e65012df",
+        "functions": [
+          {
+            "name": "Park2InitState",
+            "guest_name": "sf_Park2InitState",
+            "address": "0x80146e1c",
+            "size": 40,
+            "target_sha256": "381ca3110e5fed32cf94d6be6cc9bfe852f368ac98df2e484ed9a3a9df57d050",
+            "native_source": "src/recovered/overlay_park2.c",
+            "native_body_sha256": "48d33313115ab9e0afada727e6938881e36f11793d857d2594f25071863583b2",
+            "guest_source": "src/xport/overlays/park2/leaves.c",
+            "guest_body_sha256": "e786dbd643b87dfc775f048db405a57b309fee3d5180d37b5e41ed845e8e5fb2",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "sf_park2_byte_8012ADB0",
+                "address": "0x8012adb0",
+                "size": 1,
+                "access_width": 1
+              },
+              {
+                "name": "sf_park2_word_8012ADBC",
+                "address": "0x8012adbc",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_park2_word_8012ADC0",
+                "address": "0x8012adc0",
                 "size": 4,
                 "access_width": 4
               }

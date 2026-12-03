@@ -18,10 +18,18 @@
 #define SF_MOVIE_DECODE_POINTER_WORD_ADDRESS 0x80141B80u
 
 /* Authored names: the prototype MAP has no symbols for these MOVIE statics. */
+
+#ifdef SF_PS1_MATCHING
 extern sint32 sf_movie_decode_buffer_count;
 extern uint8 sf_movie_open;
 extern uint8 sf_movie_paused;
 extern uint8 sf_movie_unpause_request;
+#else
+#define sf_movie_decode_buffer_count (*(volatile sint32 *)sf_draft_guest_ptr(0x801419FCu))
+#define sf_movie_open (*(volatile uint8 *)sf_draft_guest_ptr(0x80141A20u))
+#define sf_movie_paused (*(volatile uint8 *)sf_draft_guest_ptr(0x80141A2Cu))
+#define sf_movie_unpause_request (*(volatile uint8 *)sf_draft_guest_ptr(0x80141A2Eu))
+#endif
 
 #ifndef SF_PROTOTYPE_19981111
 SF_API sint32 MovieSetStreamBufferNumSectors(sint32 sectors);

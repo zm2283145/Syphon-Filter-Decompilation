@@ -44,6 +44,14 @@ def overlay_host_entries():
     return entries
 
 
+def overlay_host_headers():
+    path = ROOT / 'config/overlay_matching.json'
+    if not path.is_file():
+        return []
+    catalog = json.loads(path.read_text())
+    return sorted({bank['header'].removeprefix('include/') for bank in catalog['versions'].get('SCUS_942.40_MAIN', [])})
+
+
 def host_unused_input_scope(body, name):
     # Keep the accepted C's unused first ABI word unchanged. These host-only
     # diagnostics surround the function; they never enter PS1 compilation.
@@ -146,7 +154,7 @@ def selected_bridge_source(out, stubbed=(), real_root0=False, root0_gte_contract
     if requested != selected.keys():
         raise ValueError(f'Missing verified implementations: {requested - selected.keys()}')
     target = out / 'selected_bridge.c'
-    overlay_headers = '#include "sf/overlay_movie.h"\n' if overlay_owners else ''
+    overlay_headers = ''.join('#include "' + h + '"\n' for h in overlay_host_headers()) if overlay_owners else ''
     overlay_headers += '#include "sf/frame_transform.h"\n'
     write_generated(target, '#include "game_draft.h"\n#include "sf/recovered.h"\n#include "sf/upstream_reuse_context.h"\n' + overlay_headers + '\n' + '\n\n'.join(selected.values()) + '\n')
     return target

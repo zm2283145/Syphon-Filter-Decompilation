@@ -141,7 +141,7 @@ def test_raw_identity_sources_and_exact_partition_are_independent(fixture):
     (lambda u: u['functions'][0].update(guest_body_sha256='f' * 64), 'body changed'),
     (lambda u: u['functions'][0].update(assembler_flags=['-G0']), 'flag variants'),
     (lambda u: u['functions'][0].update(compiler='unreviewed'), 'pinned CDK'),
-    (lambda u: u['functions'][0].update(external_functions=[dict(name='unreviewed')]), 'dependencies'),
+    (lambda u: u['functions'][0].update(external_functions=[dict(name='unreviewed', address='0x00000004')]), 'outside MAIN/same-bank'),
     (lambda u: u['functions'].append(copy.deepcopy(u['functions'][0])), 'Conflicting'),
     (lambda u: u['functions'][0].update(global_symbols=[dict(name='word', address='0x80140000', size=4, access_width=4)]), 'intersects'),
     (lambda u: u['functions'][0].update(global_symbols=[dict(name='word', address='0x80010000', size=4, access_width=4)]), 'intersects'),

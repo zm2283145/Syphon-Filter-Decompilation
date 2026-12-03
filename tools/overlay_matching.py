@@ -136,7 +136,7 @@ def load_matching(config, root=ROOT, authenticate=False):
                 body = source_body(root, fn.get(variant + '_source'), symbol, folder)
                 if digest(body.encode()) != fn[variant + '_body_sha256']:
                     raise ValueError('Tracked overlay ' + variant + ' body changed: ' + name)
-            if fn.get('compiler') != 'gcc-2.7.2-cdk':
+            if fn.get('compiler') not in ('gcc-2.7.2-cdk', 'gcc-2.7.2-psx'):
                 raise ValueError('Overlay matching requires the reviewed pinned CDK compiler')
             if fn.get('compiler_extra_flags') != [] or fn.get('assembler_flags') != []:
                 raise ValueError('Overlay first matching profile forbids unreviewed flag variants')
@@ -155,8 +155,19 @@ def load_matching(config, root=ROOT, authenticate=False):
                 domains = ranges + [(integer(config['text_start']), integer(config['text_end_exclusive']))]
                 if any(a < end and start < a + n for start, end in domains):
                     raise ValueError('Overlay RAM view intersects qualified code')
-            if fn.get('external_functions', []) != []:
-                raise ValueError('Overlay matching dependencies need a separately reviewed adapter')
+            externals = fn.get('external_functions', [])
+            if not isinstance(externals, list):
+                raise ValueError('Need explicit overlay external function list')
+            main_text = (integer(config['text_start']), integer(config['text_end_exclusive']))
+            for call in externals:
+                label, target = call.get('name'), integer(call.get('address'))
+                if not isinstance(label, str) or not IDENTIFIER.fullmatch(label) or label in names or label == '_gp':
+                    raise ValueError('Conflicting overlay external function')
+                names.add(label)
+                # Call targets are entry bindings only: permanent MAIN code or
+                # another entry inside this same overlay's qualified code.
+                if target % 4 or target == address or not any(a <= target < b for a, b in ranges + [main_text]):
+                    raise ValueError('Overlay external function outside MAIN/same-bank code')
             if authenticate and digest(original[address - load:address - load + size]) != fn['target_sha256']:
                 raise ValueError('Original overlay whole-function fingerprint mismatch')
     return units
@@ -271,7 +282,8 @@ def _compile_variant(config, unit, fn, variant, build, root, tools, use_cache):
     linker_config = dict(text_start=hex(start), text_end_exclusive=hex(end),
                          functions=[dict(name=symbol, address=fn['address'], size=fn['size'])],
                          global_symbols=fn['global_symbols'], global_pointer=config['global_pointer'])
-    linker = linker_script(linker_config, address)
+    linker = ''.join(f'PROVIDE({c["name"]} = 0x{integer(c["address"]):08X});\n'
+                     for c in fn.get('external_functions', [])) + linker_script(linker_config, address)
     header = PurePosixPath(unit['header']).relative_to('include').as_posix()
     source.write_text('#include "' + header + '"\n' + body + '\n', encoding='utf-8', newline='\n')
     relative = lambda p: p.relative_to(root).as_posix()
