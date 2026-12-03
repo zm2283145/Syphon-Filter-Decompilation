@@ -976,7 +976,6 @@ sint32 sub_80049DCC(void);
 sint32 sf_EGSGeometry_VectorToRotationMatrix(uint32 a1, sint32 a2, uint32 a3);
 sint32 sf_FriendlyRevertPlayerAndCameraFaceListsAfterUse(void);
 sint32 sub_80063B10(sint32 a1);
-void sub_800173A0(uint32 flag_address, uint32 context_slot);
 sint32 sf_CobjAddCollisionBoxGobj(sint32 a1, sint32 a2, sint32 a3, sint8 a4, sint8 a9);
 sint32 sf_EGSDisplayAddSprite(sint32 a1, sint32 a2);
 sint32 sub_8006C7CC(void);
@@ -1759,7 +1758,6 @@ uint32 sf_ParticleBuildGlass(uint32 packet, uint32 start, uint32 delta, uint32 e
 uint32 sub_80070F74(uint32 entity);
 uint32 sub_80083B1C(uint32 first, uint32 second);
 uint32 sub_80017D7C(uint32 callback);
-uint32 sub_80080584(sint32 initial_count);
 void sub_80066B10(sint32 identity, sint16 partner, sint32 entity_index, sint32 first_flag, sint16 second_flag, sint32 selector);
 sint32 sub_800818D8(void);
 sint32 sf__LOSPointAlongAngleDirectionYXZ(sint32 request);
