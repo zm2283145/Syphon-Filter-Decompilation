@@ -217,3 +217,24 @@ void sf_Museum2GuardEvent(sint16 id, sint32 flags)
         Museum2StartAlarm(0);
     }
 }
+
+/* Authored name; no prototype MAP counterpart. */
+void sf_Museum2GuardKilled(sint16 index)
+{
+    if (sf_museum2_byte_80116B24)
+        return;
+    if (index == sf_museum2_half_80116AAE) {
+        Museum2SoundObject(0x33);
+        if (gObjectives)
+            *(sint32 *)(gObjectives + 0x14) |= 2;
+        sub_80017970(0, -1, 0);
+    }
+    if (sf_museum2_byte_80116B24)
+        return;
+    if (index == sf_museum2_half_80116B00) {
+        Museum2SoundObject(0x32);
+        if (gObjectives)
+            *(sint32 *)(gObjectives + 0x14) |= 2;
+        sub_80017970(1, -1, 0);
+    }
+}

@@ -160,7 +160,7 @@ static __inline uint32 sf_whouse_b2_call8(uint32 target, uint32 argc, uint32 a, 
 extern void sub_8006C7CC(void);
 extern void sub_80017970(sint32 a, sint32 b, sint32 c);
 extern void sub_8002CFAC(sint16 a, sint16 b);
-extern void CASRequestAction(sint16 id, sint32 action);
+extern void CASRequestAction(sint32 id, sint32 action);
 extern void LevelObjectiveComplete(sint32 objective);
 #else
 uint32 sf_draft_call(uint32 target, uint32 argc, const uint32 *args);
@@ -194,6 +194,104 @@ static __inline uint32 sf_whouse_b3_call8(uint32 target, uint32 argc, uint32 a, 
 #endif
 #endif
 
+/* Call boundary: prototype SIPHON.MAP SysPostMessage. */
+#ifdef SF_PS1_MATCHING
+extern void SysPostMessage(sint32 a, sint32 b, sint32 c, sint32 d, sint32 e, sint32 f, sint32 g, sint32 h);
+#else
+uint32 sf_draft_call(uint32 target, uint32 argc, const uint32 *args);
+static __inline uint32 sf_whouse_b4_call8(uint32 target, uint32 argc, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f, uint32 g, uint32 h)
+{
+    uint32 words[8];
+    words[0] = a;
+    words[1] = b;
+    words[2] = c;
+    words[3] = d;
+    words[4] = e;
+    words[5] = f;
+    words[6] = g;
+    words[7] = h;
+    return sf_draft_call(target, argc, words);
+}
+#ifndef SysPostMessage
+#define SysPostMessage(a, b, c, d, e, f, g, h) ((void)sf_whouse_b4_call8(0x80015364u, 8u, (uint32)(a), (uint32)(b), (uint32)(c), (uint32)(d), (uint32)(e), (uint32)(f), (uint32)(g), (uint32)(h)))
+#endif
+#endif
+
+/* Call boundaries: prototype SIPHON.MAP GameSysSetLetterBoxMode; sf_whouse_strlen is the libc strlen at 0x800EC8A4 (authored alias); others have no MAP counterpart. */
+#ifdef SF_PS1_MATCHING
+extern void sub_8008B9B4(sint32 text, sint32 count);
+extern void sub_8006C9D4(sint32 a, sint32 b);
+extern void GameSysSetLetterBoxMode(sint32 mode);
+extern void sub_800354E8(void);
+extern void sub_80017530(sint32 text, sint32 size);
+extern sint32 sf_whouse_strlen(sint32 text);
+extern void sub_80092808(void);
+#else
+uint32 sf_draft_call(uint32 target, uint32 argc, const uint32 *args);
+static __inline uint32 sf_whouse_b5_call8(uint32 target, uint32 argc, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f, uint32 g, uint32 h)
+{
+    uint32 words[8];
+    words[0] = a;
+    words[1] = b;
+    words[2] = c;
+    words[3] = d;
+    words[4] = e;
+    words[5] = f;
+    words[6] = g;
+    words[7] = h;
+    return sf_draft_call(target, argc, words);
+}
+#ifndef sub_8008B9B4
+#define sub_8008B9B4(text, count) ((void)sf_whouse_b5_call8(0x8008B9B4u, 2u, (uint32)(text), (uint32)(count), 0u, 0u, 0u, 0u, 0u, 0u))
+#endif
+#ifndef sub_8006C9D4
+#define sub_8006C9D4(a, b) ((void)sf_whouse_b5_call8(0x8006C9D4u, 2u, (uint32)(a), (uint32)(b), 0u, 0u, 0u, 0u, 0u, 0u))
+#endif
+#ifndef GameSysSetLetterBoxMode
+#define GameSysSetLetterBoxMode(mode) ((void)sf_whouse_b5_call8(0x80016F90u, 1u, (uint32)(mode), 0u, 0u, 0u, 0u, 0u, 0u, 0u))
+#endif
+#ifndef sub_800354E8
+#define sub_800354E8() ((void)sf_whouse_b5_call8(0x800354E8u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u))
+#endif
+#ifndef sub_80017530
+#define sub_80017530(text, size) ((void)sf_whouse_b5_call8(0x80017530u, 2u, (uint32)(text), (uint32)(size), 0u, 0u, 0u, 0u, 0u, 0u))
+#endif
+#ifndef sf_whouse_strlen
+#define sf_whouse_strlen(text) ((sint32)sf_whouse_b5_call8(0x800EC8A4u, 1u, (uint32)(text), 0u, 0u, 0u, 0u, 0u, 0u, 0u))
+#endif
+#ifndef sub_80092808
+#define sub_80092808() ((void)sf_whouse_b5_call8(0x80092808u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u))
+#endif
+#endif
+/* Authored names: WHOUSE objective counters/text and level words (no MAP counterpart). */
+#ifdef SF_PS1_MATCHING
+extern sint32 sf_whouse_word_80148510;
+extern sint32 sf_whouse_word_801162E0;
+extern uint8 sf_whouse_byte_80116944;
+extern sint16 sf_whouse_half_80130C88;
+#else
+#ifndef sf_whouse_word_80148510
+#define sf_whouse_word_80148510 (*(volatile sint32 *)sf_draft_guest_ptr(0x80148510u))
+#endif
+#ifndef sf_whouse_word_801162E0
+#define sf_whouse_word_801162E0 (*(volatile sint32 *)sf_draft_guest_ptr(0x801162E0u))
+#endif
+#ifndef sf_whouse_byte_80116944
+#define sf_whouse_byte_80116944 (*(volatile uint8 *)sf_draft_guest_ptr(0x80116944u))
+#endif
+#ifndef sf_whouse_half_80130C88
+#define sf_whouse_half_80130C88 (*(volatile sint16 *)sf_draft_guest_ptr(0x80130C88u))
+#endif
+#endif
+/* gObjPlayer: prototype SIPHON.MAP name. */
+#ifdef SF_PS1_MATCHING
+extern uint8 *gObjPlayer;
+#else
+#ifndef gObjPlayer
+#define gObjPlayer ((uint8 *)sf_draft_guest_ptr(*(volatile uint32 *)sf_draft_guest_ptr(0x80116B9Cu)))
+#endif
+#endif
+
 #ifndef SF_PROTOTYPE_19981111
 SF_API sint32 WhouseFenceMessageId(void);
 SF_API sint32 sf_WhouseFenceMessageId(void);
@@ -221,5 +319,9 @@ SF_API void WhouseAlarmTriggered(sint16 id);
 SF_API void sf_WhouseAlarmTriggered(sint16 id);
 SF_API void WhouseFinishObjective(void);
 SF_API void sf_WhouseFinishObjective(void);
+SF_API sint32 WhouseFenceShutdown(sint16 index);
+SF_API sint32 sf_WhouseFenceShutdown(sint16 index);
+SF_API void WhouseCrateDestroyed(sint16 index);
+SF_API void sf_WhouseCrateDestroyed(sint16 index);
 #endif
 #endif

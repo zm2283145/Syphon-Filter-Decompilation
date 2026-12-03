@@ -117,3 +117,37 @@ void sf_LevspecObjectHit(sint16 index)
     CASRequestAction(index, 10);
     (*(uint8 **)((uint8 *)SF_LEVEL_INVISIBLE_OBJECT(index) + 0x34))[0x23] |= 8;
 }
+
+/* Authored name; no prototype MAP counterpart. */
+void sf_LevspecObjectKilled(sint16 index, sint16 killer)
+{
+    sint32 cls;
+    if (index != 0x29A)
+        cls = SF_LEVEL_INVISIBLE_MODEL(SF_LEVEL_INVISIBLE_OBJECT(index)->definition_00)->class_00;
+    else
+        cls = 0x29A;
+    if (cls == 0x65) {
+        sf_levspec_word_801476B4++;
+        if (sf_levspec_word_801476B4 < sf_levspec_word_801476B0) {
+            sub_8008B9B4(sf_levspec_word_801475F4, sf_levspec_word_801476B0 - sf_levspec_word_801476B4);
+            LevspecObjectiveCount1();
+        } else {
+            LevspecObjectiveCount1();
+            LevelObjectiveComplete(0);
+        }
+    } else if (cls == 0x5C) {
+        sub_8008C464(index);
+        SysPostMessage(0x19, 3, index, sf_levspec_word_80116AB0, 0, 0, 0, 0);
+        if (!sf_levspec_byte_80116B24) {
+            if (killer == sf_levspec_word_80116AB0) {
+                if (!gObjectives || !(*(sint32 *)(gObjectives + 0x20) & 1))
+                    sub_80017970(0, -2, 0);
+                if (gObjectives)
+                    *(sint32 *)(gObjectives + 0x14) |= 2;
+            } else {
+                if (!gObjectives || !(*(sint32 *)(gObjectives + 0x14) & 2))
+                    sub_80017970(1, -2, 1);
+            }
+        }
+    }
+}

@@ -248,6 +248,61 @@ static __inline uint32 sf_chopper_b2_call8(uint32 target, uint32 argc, uint32 a,
 #endif
 #endif
 
+/* Call boundaries: prototype SIPHON.MAP EGSDisplayRegisterDamage/DamageTerrain; sub_800CCC08/sub_80046A3C have no MAP counterpart. */
+#ifdef SF_PS1_MATCHING
+extern void sub_800CCC08(sint32 a, sint32 b);
+extern sint32 sub_80046A3C(sint32 a);
+extern void EGSDisplayRegisterDamage(void *a, void *b, void *c, void *sprite, sint32 e);
+extern void DamageTerrain(sint32 id, void *a, void *b, void *c, sint32 kind);
+#else
+uint32 sf_draft_call(uint32 target, uint32 argc, const uint32 *args);
+static __inline uint32 sf_chopper_b5_call8(uint32 target, uint32 argc, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f, uint32 g, uint32 h)
+{
+    uint32 words[8];
+    words[0] = a;
+    words[1] = b;
+    words[2] = c;
+    words[3] = d;
+    words[4] = e;
+    words[5] = f;
+    words[6] = g;
+    words[7] = h;
+    return sf_draft_call(target, argc, words);
+}
+#ifndef sub_800CCC08
+#define sub_800CCC08(a, b) ((void)sf_chopper_b5_call8(0x800CCC08u, 2u, (uint32)(a), (uint32)(b), 0u, 0u, 0u, 0u, 0u, 0u))
+#endif
+#ifndef sub_80046A3C
+#define sub_80046A3C(a) ((sint32)sf_chopper_b5_call8(0x80046A3Cu, 1u, (uint32)(a), 0u, 0u, 0u, 0u, 0u, 0u, 0u))
+#endif
+#ifndef EGSDisplayRegisterDamage
+#define EGSDisplayRegisterDamage(a, b, c, sprite, e) ((void)sf_chopper_b5_call8(0x800CCDD0u, 5u, (uint32)(uintptr_t)(a), (uint32)(uintptr_t)(b), (uint32)(uintptr_t)(c), (uint32)(uintptr_t)(sprite), (uint32)(e), 0u, 0u, 0u))
+#endif
+#ifndef DamageTerrain
+#define DamageTerrain(id, a, b, c, kind) ((void)sf_chopper_b5_call8(0x80069A40u, 5u, (uint32)(id), (uint32)(uintptr_t)(a), (uint32)(uintptr_t)(b), (uint32)(uintptr_t)(c), (uint32)(kind), 0u, 0u, 0u))
+#endif
+#endif
+/* Authored names: CHOPPER fire flag/damage word, fire timer and MAIN frame word (no MAP counterpart). */
+#ifdef SF_PS1_MATCHING
+extern uint8 sf_chopper_byte_8014AFDB;
+extern sint16 sf_chopper_half_8014AFDC;
+extern sint32 sf_chopper_timer_8014B9FC[];
+extern uint32 sf_chopper_word_8010C658;
+#else
+#ifndef sf_chopper_byte_8014AFDB
+#define sf_chopper_byte_8014AFDB (*(volatile uint8 *)sf_draft_guest_ptr(0x8014AFDBu))
+#endif
+#ifndef sf_chopper_half_8014AFDC
+#define sf_chopper_half_8014AFDC (*(volatile sint16 *)sf_draft_guest_ptr(0x8014AFDCu))
+#endif
+#ifndef sf_chopper_timer_8014B9FC
+#define sf_chopper_timer_8014B9FC ((sint32 *)sf_draft_guest_ptr(0x8014B9FCu))
+#endif
+#ifndef sf_chopper_word_8010C658
+#define sf_chopper_word_8010C658 (*(volatile uint32 *)sf_draft_guest_ptr(0x8010C658u))
+#endif
+#endif
+
 #ifndef SF_PROTOTYPE_19981111
 SF_API sint32 ChopperGetWord(void);
 SF_API sint32 sf_ChopperGetWord(void);
@@ -279,5 +334,7 @@ SF_API void ChopperDestroyObjective(sint16 id);
 SF_API void sf_ChopperDestroyObjective(sint16 id);
 SF_API void ChopperAimAtPoint(SfChopperVec12 *point);
 SF_API void sf_ChopperAimAtPoint(SfChopperVec12 *point);
+SF_API void ChopperFireGun(void);
+SF_API void sf_ChopperFireGun(void);
 #endif
 #endif

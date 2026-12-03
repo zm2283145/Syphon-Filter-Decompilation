@@ -130,3 +130,63 @@ void WhouseFinishObjective(void)
         *(sint32 *)(gObjectives + 0x24) &= ~1;
     LevelObjectiveComplete(0);
 }
+
+/* Authored name; no prototype MAP counterpart. */
+sint32 WhouseFenceShutdown(sint16 index)
+{
+    sint32 cls;
+    sint32 i;
+    if (index != 0x29A)
+        cls = SF_LEVEL_INVISIBLE_MODEL(SF_LEVEL_INVISIBLE_OBJECT(index)->definition_00)->class_00;
+    else
+        cls = 0x29A;
+    if (cls != 0x24 && cls != 0x7B)
+        return 3;
+    gElectricFenceFlag = 0;
+    for (i = 0; i < SF_LEVEL_MATRIX_COUNT; i++) {
+        if (i != 0x29A && SF_LEVEL_INVISIBLE_MODEL(SF_LEVEL_INVISIBLE_OBJECT(i)->definition_00)->class_00 == 0x60)
+            SysPostMessage(0x1B, 4, index, i, 0, 0, 0, 0);
+    }
+    LevelObjectiveComplete(1);
+    return 0;
+}
+
+/* Authored name; no prototype MAP counterpart. */
+void WhouseCrateDestroyed(sint16 index)
+{
+    sint32 cls;
+    sint16 count;
+    if (index != 0x29A)
+        cls = SF_LEVEL_INVISIBLE_MODEL(SF_LEVEL_INVISIBLE_OBJECT(index)->definition_00)->class_00;
+    else
+        cls = 0x29A;
+    if (cls == 0x59) {
+        count = ++sf_whouse_half_80148610;
+        if (count < sf_whouse_half_8014860C) {
+            sub_8008B9B4(sf_whouse_word_80148510, sf_whouse_half_8014860C - count);
+            WhouseShowObjectiveCount();
+            if (sf_whouse_half_80148610 == 1 && sf_whouse_half_80130C88 == 0xE) {
+                sub_8006C9D4(-1, 0x7E);
+                GameSysSetLetterBoxMode(1);
+                sub_800354E8();
+                CASRequestAction(sf_whouse_word_80116AB0, 0x5C);
+                sf_whouse_byte_80116944 = 1;
+            }
+            if (!sf_whouse_byte_80116B24 && *(sint16 *)(*(uint8 **)(gObjPlayer + 0x18) + 8) > 0
+                && (*(uint8 **)(gObjPlayer + 0x10))[8] != 6) {
+                sub_80017530(sf_whouse_word_801162E0, sf_whouse_strlen(sf_whouse_word_801162E0) * 2 + 0x18);
+                sub_80092808();
+            }
+        } else {
+            WhouseShowObjectiveCount();
+            if (sf_whouse_half_80130C88 == 0xF) {
+                sub_8006C9D4(-1, 0x83);
+                GameSysSetLetterBoxMode(1);
+                sub_800354E8();
+                CASRequestAction(sf_whouse_word_80116AB0, 0x5C);
+                sf_whouse_byte_80116944 = 1;
+            }
+            LevelObjectiveComplete(2);
+        }
+    }
+}

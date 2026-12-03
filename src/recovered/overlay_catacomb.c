@@ -149,3 +149,91 @@ sint32 CatacombTriggerMovies(sint16 id)
     }
     return 1;
 }
+
+/* Authored name; no prototype MAP counterpart. */
+void CatacombGuardActivate(sint16 index)
+{
+    uint8 *object;
+    sint32 mode;
+    if (index == sf_catacomb_half_80116AAE) {
+        object = *(uint8 **)((uint8 *)SF_LEVEL_INVISIBLE_OBJECT(index) + 0x34);
+        NPCSetCopDeactivateCallback((uint32)(uintptr_t)CatacombDestroyOnId);
+        SysExeTickQueueTimer((void *)CatacombDistanceCheck, 2, object);
+        mode = 0x124;
+    } else if (index == sf_catacomb_half_80116B00) {
+        object = *(uint8 **)((uint8 *)SF_LEVEL_INVISIBLE_OBJECT(index) + 0x34);
+        NPCSetCopDeactivateCallback((uint32)(uintptr_t)CatacombDestroyOnId2);
+        SysExeTickQueueTimer((void *)CatacombDistanceCheck, 2, object);
+        mode = 3;
+    } else
+        return;
+    sub_8006C620(mode, object, 0);
+    sub_8003B020(0);
+}
+
+/* Authored name; no prototype MAP counterpart. */
+void CatacombGuardHit(sint16 index, sint16 killer)
+{
+    uint8 *object;
+    if (index == sf_catacomb_half_80116AAE) {
+        if (killer == sf_catacomb_word_80116AB0)
+            sub_8006CC94(sf_catacomb_msg_80147B88, *(uint8 **)((uint8 *)SF_LEVEL_INVISIBLE_OBJECT(index) + 0x34));
+    } else if (index == sf_catacomb_half_80116B00) {
+        object = *(uint8 **)((uint8 *)SF_LEVEL_INVISIBLE_OBJECT(index) + 0x34);
+        if (killer != sf_catacomb_word_80116AB0) {
+            if (rand() & 3)
+                sub_8006CC94(sf_catacomb_msg_80147C6C, object);
+        } else
+            sub_8006CC94(sf_catacomb_msg_80147C20, object);
+    }
+}
+
+/* Authored name; no prototype MAP counterpart. */
+void CatacombDoorEvent(sint16 index)
+{
+    sint32 state;
+    if (sf_catacomb_byte_80116B24)
+        return;
+    state = *(sint32 *)((uint8 *)SF_LEVEL_INVISIBLE_OBJECT(index) + 0x28);
+    if (state == 1) {
+        sf_catacomb_byte_80147CCC = 1;
+        if (*(uint8 *)sf_catacomb_ids_80147CBC & 0x20)
+            CatacombPlayMovie(sf_catacomb_word_80147CC4);
+    } else if (state == 2) {
+        SysExeTickQueueTimer((void *)CatacombDistanceCheck, 0, *(uint8 **)((uint8 *)SF_LEVEL_INVISIBLE_OBJECT(sf_catacomb_half_80116AAE) + 0x34));
+        sf_catacomb_byte_80147CD0 = 1;
+        if (*(uint8 *)sf_catacomb_ids_80147CC0 & 0x20)
+            CatacombPlayMovieAndFlag(sf_catacomb_word_80147CC8);
+    }
+}
+
+/* Authored name; no prototype MAP counterpart. */
+void CatacombGuardReleased(sint16 index)
+{
+    sint32 state;
+    uint8 *object;
+    state = *(sint32 *)((uint8 *)SF_LEVEL_INVISIBLE_OBJECT(index) + 0x28);
+    if (state == 1) {
+        if (!sf_catacomb_byte_80116A95)
+            CatacombShowStatus();
+        sub_8002CFAC(index, sub_80082044(sf_catacomb_name_8014696C));
+        GameCameraRequestCutToBehind();
+        sub_8003B020((sint32)(uintptr_t)CatacombGuardActivate);
+        object = *(uint8 **)((uint8 *)SF_LEVEL_INVISIBLE_OBJECT(sf_catacomb_half_80116AAE) + 0x34);
+        object[0x23] &= 0xFD;
+        sub_80017ED8(1, -1);
+        sub_80017ED8(2, -1);
+        if (gObjectives)
+            *(sint32 *)(gObjectives + 0x24) = (*(sint32 *)(gObjectives + 0x24) | 4) & ~1;
+        LevelObjectiveComplete(0);
+    } else if (state == 2) {
+        sub_8002CFAC(index, sub_80082044(sf_catacomb_name_80146970));
+        GameCameraRequestCutToBehind();
+        sub_8003B020((sint32)(uintptr_t)CatacombGuardActivate);
+        object = *(uint8 **)((uint8 *)SF_LEVEL_INVISIBLE_OBJECT(sf_catacomb_half_80116B00) + 0x34);
+        object[0x23] &= 0xFD;
+        if (gObjectives)
+            *(sint32 *)(gObjectives + 0x24) &= ~2;
+        LevelObjectiveComplete(1);
+    }
+}

@@ -168,3 +168,30 @@ void ChopperAimAtPoint(SfChopperVec12 *point)
     sf_chopper_aim.z = point->z - sf_chopper_origin.z;
     sub_800C720C(&sf_chopper_aim, &sf_chopper_aim);
 }
+
+/* Authored name; no prototype MAP counterpart. */
+void ChopperFireGun(void)
+{
+    uint8 *model;
+    void *sprite;
+    if (sf_chopper_byte_8014AFDB && (uint8)GameSysIsTime(sf_chopper_timer_8014B9FC[0], (sf_chopper_word_8010C658 >> 26) & 0x1F)) {
+        sf_chopper_timer_8014B9FC[0] = sf_chopper_flags_80116A88;
+        sub_800CCC08(*(sint32 *)(sf_chopper_object + 8), 3);
+        model = *(uint8 **)(sf_chopper_object + 0x14);
+        if (*(sint16 *)(model + 0x5A) >= 0) {
+            sub_80069CB0(*(sint16 *)(sf_chopper_object + 2), *(sint16 *)(sf_chopper_object + 2),
+                         *(sint16 *)(*(uint8 **)(sf_chopper_object + 0x14) + 0x5A), sf_chopper_half_8014AFDC,
+                         (sint16)sub_80046A3C(0x16));
+        } else {
+            sint32 id = *(sint16 *)(sf_chopper_object + 2);
+            uint8 *from = model + 0x64;
+            uint8 *to = model + 0x84;
+            sint32 kind = 9;
+            sprite = (void *)BulletTextureGet(kind);
+            if (sprite)
+                EGSDisplayRegisterDamage(from, to, &sf_chopper_aim, sprite, 0);
+            DamageTerrain(id, from, to, &sf_chopper_aim, kind);
+        }
+        sub_8006BC98(1, 9, 0, 0);
+    }
+}

@@ -351,6 +351,29 @@ static __inline uint32 sf_museum2_b7_call8(uint32 target, uint32 argc, uint32 a,
 #endif
 #endif
 
+/* Call boundary: sub_80017970 has no prototype MAP counterpart. */
+#ifdef SF_PS1_MATCHING
+extern void sub_80017970(sint32 a, sint32 b, sint32 c);
+#else
+uint32 sf_draft_call(uint32 target, uint32 argc, const uint32 *args);
+static __inline uint32 sf_museum2_b8_call8(uint32 target, uint32 argc, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f, uint32 g, uint32 h)
+{
+    uint32 words[8];
+    words[0] = a;
+    words[1] = b;
+    words[2] = c;
+    words[3] = d;
+    words[4] = e;
+    words[5] = f;
+    words[6] = g;
+    words[7] = h;
+    return sf_draft_call(target, argc, words);
+}
+#ifndef sub_80017970
+#define sub_80017970(a, b, c) ((void)sf_museum2_b8_call8(0x80017970u, 3u, (uint32)(a), (uint32)(b), (uint32)(c), 0u, 0u, 0u, 0u, 0u))
+#endif
+#endif
+
 #ifndef SF_PROTOTYPE_19981111
 SF_API sint32 Museum2LockedMessage(void);
 SF_API sint32 sf_Museum2LockedMessage(void);
@@ -394,5 +417,7 @@ SF_API void Museum2UpdateObjective(void);
 SF_API void sf_Museum2UpdateObjective(void);
 SF_API void Museum2GuardEvent(sint16 id, sint32 flags);
 SF_API void sf_Museum2GuardEvent(sint16 id, sint32 flags);
+SF_API void Museum2GuardKilled(sint16 index);
+SF_API void sf_Museum2GuardKilled(sint16 index);
 #endif
 #endif
