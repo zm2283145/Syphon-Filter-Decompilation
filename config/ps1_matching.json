@@ -6350,6 +6350,19 @@
       "compiler": "gcc-2.7.2-psx",
       "target_sha256": "f09356ab02526ed639e0e964e3df828c8400c4277cabcd35eb292eff28c65e20",
       "prototype": "0x800180FC"
+    },
+    {
+      "name": "ActivateSector",
+      "address": "0x80081A30",
+      "size": 644,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSectorMap,gUsePCFiles"
+      ],
+      "target_sha256": "db9151f474c450ae92ebf379e76e3dba75915c21e7c659c1c6c6ab6b17500d04",
+      "prototype": "0x800812D8"
     }
   ],
   "external_functions": [
@@ -7582,11 +7595,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "ActivateSector",
-      "address": "0x80081A30",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "CobjRemoveBulletCollisionBoxGobj",
       "address": "0x80073DF8",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -7894,6 +7902,16 @@
     {
       "name": "LOSSortHits",
       "address": "0x80078DF4",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "AllocateFromTerrainCache",
+      "address": "0x8008012C",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "TerrainStreamCallback",
+      "address": "0x80080758",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     }
   ],
@@ -10526,6 +10544,22 @@
       "prototype": "0x801367A0",
       "size": 24,
       "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "gSectorsPerBlock",
+      "address": "0x8011696C",
+      "size": 4,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit.",
+      "prototype": "0x801102BC"
+    },
+    {
+      "name": "gUsePCFiles",
+      "address": "0x80115C88",
+      "prototype": "0x8010F620",
+      "size": 1,
+      "access_width": 1,
       "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
     }
   ],

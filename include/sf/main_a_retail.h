@@ -181,6 +181,8 @@ SF_API extern int32_t losWindowCount;
 SF_API extern int16_t losEndPointZ;
 SF_API extern void *losBlocker;
 SF_API extern int32_t losWindowArray[6];
+SF_API extern int32_t gSectorsPerBlock;
+SF_API extern uint8_t gUsePCFiles;
 SF_API void SYSGameInit(void);
 SF_API void SYSCameraInit(void);
 SF_API void * LevelSetEOLCallback(void * callback);
@@ -460,5 +462,8 @@ SF_API void NPCDeadContactTheLiving(uint8_t *dead);
 SF_API void NPCSetAwarenessLevel(uint8_t *npc, int32_t level, int32_t mode, int32_t force);
 SF_API void LosTransformFaceToWorld(uint8_t *face, SfMatrix32 *matrix);
 SF_API uint8_t CameraSetMode(uint8_t *cam, uint8_t *mode, uint8_t *info);
+SF_API void ActivateSector(int32_t index, uint8_t kind);
+SF_API int32_t AllocateFromTerrainCache(uint8_t *sector, uint8_t *map, SfAddress **blocks);
+SF_API void TerrainStreamCallback(uint8_t *request);
 
 #endif

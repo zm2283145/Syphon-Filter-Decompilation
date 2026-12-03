@@ -41,6 +41,8 @@ int16_t SfNpcListIndex;
 int32_t losWindowCount;
 int16_t losEndPointZ;
 int32_t losWindowArray[6];
+int32_t gSectorsPerBlock;
+uint8_t gUsePCFiles;
 void *losBlocker;
 void (*drawFunc[5])(void *);
 void (*updateFunc[9])(void *);
@@ -647,13 +649,6 @@ void FlushSectorFromCache(int32_t a0)
     args[0] = (uint32_t)(uintptr_t)a0;
     (void)sf_draft_call(0x80081E80u, 1u, args);
 }
-void ActivateSector(int32_t a0, int32_t a1)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    (void)sf_draft_call(0x80081A30u, 2u, args);
-}
 void WeaponAddAmmo(int32_t a0, int32_t a1)
 {
     uint32_t args[2];
@@ -986,4 +981,18 @@ void NPCSetAwarenessLevel(uint8_t *npc, int32_t level, int32_t mode, int32_t for
     args[2] = (uint32_t)mode;
     args[3] = (uint32_t)force;
     (void)sf_draft_call(0x80059FCCu, 4u, args);
+}
+int32_t AllocateFromTerrainCache(uint8_t *sector, uint8_t *map, SfAddress **blocks)
+{
+    uint32_t args[3];
+    args[0] = (uint32_t)(uintptr_t)sector;
+    args[1] = (uint32_t)(uintptr_t)map;
+    args[2] = (uint32_t)(uintptr_t)blocks;
+    return (int32_t)sf_draft_call(0x8008012Cu, 3u, args);
+}
+void TerrainStreamCallback(uint8_t *request)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)request;
+    (void)sf_draft_call(0x80080758u, 1u, args);
 }

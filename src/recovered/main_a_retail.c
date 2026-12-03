@@ -1955,7 +1955,7 @@ void TerrainReplaceSector(int32_t sector, int32_t id)
     typedef struct ActivationList { int32_t count; uint8_t **objects; } ActivationList;
     extern void DeactivateSector(int32_t index);
     extern void FlushSectorFromCache(int32_t index);
-    extern void ActivateSector(int32_t index, int32_t flags);
+    extern void ActivateSector(int32_t index, uint8_t kind);
     DeactivateSector(sector);
     FlushSectorFromCache(sector);
     ((SectorMap *)gSectorMap)[sector] = ((SectorMap *)gSectorMap)[id];
@@ -4425,4 +4425,80 @@ uint8_t CameraSetMode(uint8_t *cam, uint8_t *mode, uint8_t *info)
     if (ok == 1 && *(uint8_t **)(cam + 8) != oldMode)
         ok = (**(uint8_t (**)(uint8_t *))*(uint8_t **)(cam + 8))(cam);
     return ok;
+}
+
+/* ActivateSector: retail 0x80081A30, 644 bytes; prototype 0x800812D8 (SIPHON.MAP). */
+void ActivateSector(int32_t index, uint8_t kind)
+{
+    typedef struct SfAsTerr {
+        uint8_t *sector;
+        SfAddress parts[14];
+    } SfAsTerr;
+    typedef struct SfAsCounts { int16_t c[4]; } SfAsCounts;
+    typedef struct SfAsMap { int32_t w0; uint8_t loc[4]; uint8_t pad_08[8]; } SfAsMap;
+    extern uint8_t *gTerrSector;
+    extern uint8_t *gSectorMap;
+    extern int32_t gSectorsPerBlock;
+    extern uint8_t gUsePCFiles;
+    extern int32_t AllocateFromTerrainCache(uint8_t *sector, uint8_t *map, SfAddress **blocks);
+    extern int32_t CdPosToInt(void *position);
+    extern void SectorActivated(int32_t index);
+    extern void TerrainPartCallback(uint8_t *request);
+    extern void TerrainStreamCallback(uint8_t *request);
+    extern uint32_t *StreamRequest(uint32_t destination, int32_t sector, uint32_t sectors, int32_t flags, void *callback, uint32_t context);
+    SfAsTerr *terr = &((SfAsTerr *)gTerrSector)[index];
+    uint8_t *sector = terr->sector;
+    SfAddress *blocks[4];
+    SfAsCounts counts;
+    SfAsMap *map;
+    int32_t n;
+    int32_t last;
+    int32_t pos;
+    int32_t i;
+
+    if (*(int8_t *)(*(uint8_t **)(sector + 16) + 35) == -128)
+        goto activated;
+    map = &((SfAsMap *)gSectorMap)[index];
+    n = AllocateFromTerrainCache(sector, (uint8_t *)map, blocks);
+    if (n == 0)
+        return;
+    if (n < 0) {
+        *(uint32_t *)(*(uint8_t **)(sector + 16) + 32) |= 0x80000000;
+        SectorActivated(index);
+        return;
+    }
+    last = n - 1;
+    {
+        SfAsCounts init;
+        init.c[0] = (int16_t)gSectorsPerBlock;
+        init.c[1] = (int16_t)gSectorsPerBlock;
+        init.c[2] = (int16_t)gSectorsPerBlock;
+        init.c[3] = (int16_t)gSectorsPerBlock;
+        counts = init;
+    }
+    pos = CdPosToInt(map->loc);
+    for (i = 0; i < n; i++)
+        terr->parts[i] = *blocks[i];
+    for (i = last; i > 0; i--) {
+        if (*blocks[i - 1] + (gSectorsPerBlock << 11) == *blocks[i]) {
+            counts.c[i - 1] = (int16_t)(counts.c[i - 1] + counts.c[i]);
+            counts.c[i] = 0;
+            if (i == last) {
+                last = i - 1;
+                n--;
+            }
+        }
+    }
+    for (i = 0; i < n;) {
+        if (counts.c[i] != 0)
+            StreamRequest(*blocks[i], pos, (uint32_t)counts.c[i], kind, i < last ? (void *)TerrainPartCallback : (void *)TerrainStreamCallback, (uint32_t)index);
+        i++;
+        if (gUsePCFiles)
+            pos += gSectorsPerBlock << 11;
+        else
+            pos += gSectorsPerBlock;
+    }
+    return;
+activated:
+    SectorActivated(index);
 }
