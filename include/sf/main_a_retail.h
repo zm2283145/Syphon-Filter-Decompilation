@@ -140,6 +140,7 @@ SF_API extern uint8_t gVRAMMap[];
 SF_API extern uint8_t SfOverlayLoadBase[]; /* AUTHORED name */
 SF_API extern uint16_t mUseInfo;
 SF_API extern int16_t SfUseInfoTarget[]; /* AUTHORED name */
+SF_API extern int16_t gNullSequence[];
 SF_API void SYSGameInit(void);
 SF_API void SYSCameraInit(void);
 SF_API void * LevelSetEOLCallback(void * callback);
@@ -296,5 +297,12 @@ SF_API void SysSetSongVolPan(int32_t bank, int32_t sound, int32_t a2, int32_t vo
 SF_API void PlayerOpenDoorCASAnimCB(int16_t gobj, int32_t event);
 SF_API void FixupTerrain(void);
 SF_API void LevelSetupLights(void);
+SF_API void DamageTerrain(int32_t index, int32_t * pos, int32_t * target, int32_t * dir, int32_t effect);
+SF_API uint8_t TextAddWindow(int16_t x, int16_t y, int16_t width, int16_t height);
+SF_API int32_t iCollisionPhysicsGetKineticFrictionForce(int32_t * velocity, int32_t friction, int32_t * force);
+SF_API int16_t * CASGetAnimSequence(uint8_t * obj, int32_t action, int32_t variant);
+SF_API void ParticleFireHide(int16_t id);
+SF_API void ParticleNPCFireHide(int32_t id);
+SF_API int32_t FindSectorInNewMap(int16_t sector, uint8_t * map, uint8_t flag);
 
 #endif

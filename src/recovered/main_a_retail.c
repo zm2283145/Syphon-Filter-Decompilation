@@ -2354,3 +2354,207 @@ void LevelSetupLights(void)
         EGSDisplaySetFogColor(display, (uint32_t)(uintptr_t)(gLevData + 4));
     }
 }
+
+/* DamageTerrain: retail 0x80069A40, 440 bytes; prototype 0x80068C44 (SIPHON.MAP). */
+void DamageTerrain(int32_t index, int32_t * pos, int32_t * target, int32_t * dir, int32_t effect)
+{
+    extern SfLevelObjectRecord76 * gameObjectsInfo;
+    extern int32_t gPlayerOffset;
+    extern int32_t gCurrentWeapon[];
+    extern void ParticleGrenadeLauncher(int32_t id, int32_t *pos);
+    extern void ParticleTracer(uint8_t *gobj, int32_t *pos, int32_t a2);
+    extern uint8_t *iDamagePacketAlloc(void);
+    extern int32_t ParticleDamageDelay(int32_t index, int32_t *pos);
+    extern void iDamageShowParticle(int32_t index, int32_t a1, int32_t effect, int32_t *pos, int32_t *dir);
+    uint8_t *gobj = *(uint8_t **)((uint8_t *)gameObjectsInfo + index * 76 + 52);
+    uint8_t *packet;
+    (void)target;
+    if (*(int16_t *)(gobj + 2) != gPlayerOffset) {
+        switch (*((uint8_t *)gameObjectsInfo + *(int16_t *)(gobj + 2) * 76 + 36)) {
+        case 0:
+            goto normal;
+        case 16:
+            goto grenade;
+        }
+        goto normal;
+    }
+    if (gCurrentWeapon[0] != 16)
+        goto normal;
+grenade:
+    ParticleGrenadeLauncher(*(int16_t *)(gobj + 2), pos);
+    return;
+normal:
+    if (effect == 25) {
+        ParticleTracer(gobj, pos, 0);
+        return;
+    }
+    packet = iDamagePacketAlloc();
+    if (packet != 0 && index >= 0) {
+        packet[28] = (uint8_t)(ParticleDamageDelay(index, pos) + 1);
+        *(int32_t *)(packet + 24) = effect;
+        packet[30] = 0;
+        *(int16_t *)(packet + 16) = -1;
+        *(int16_t *)(packet + 20) = (int16_t)index;
+        *(int32_t *)(packet + 0) = pos[0];
+        *(int16_t *)(packet + 8) = (int16_t)pos[1];
+        *(int32_t *)(packet + 4) = pos[2];
+        *(int16_t *)(packet + 10) = (int16_t)dir[0];
+        *(int16_t *)(packet + 12) = (int16_t)dir[1];
+        *(int16_t *)(packet + 14) = (int16_t)dir[2];
+        ParticleTracer(gobj, pos, 0);
+    } else {
+        iDamageShowParticle(index, 0, effect, pos, dir);
+    }
+}
+
+/* TextAddWindow: retail 0x80084998, 448 bytes; prototype 0x800838AC (SIPHON.MAP). */
+uint8_t TextAddWindow(int16_t x, int16_t y, int16_t width, int16_t height)
+{
+    extern uint32_t gSystemTick[];
+    extern uint8_t SfTextWindows[];
+    extern void iTextDeleteString(void *string);
+    typedef struct Window {
+        uint32_t flags;
+        uint8_t color[3], unknown_07;
+        int16_t x, y, width, height;
+        uint32_t strings;
+    } Window;
+    typedef struct Node {
+        uint8_t *value;
+        uint32_t opaque_04;
+        struct Node *next;
+    } Node;
+    Window *window = (Window *)SfTextWindows;
+    int32_t index;
+    for (index = 0; index < 6; ++index, ++window) {
+        if (window->x == x && window->y == y && window->width == width && window->height == height) {
+            Node *node;
+            window->flags |= 3;
+            if (window->strings) {
+                node = (Node *)(uintptr_t)window->strings;
+                do {
+                    uint8_t *string = node->value;
+                    if (gSystemTick[0] >= *(uint32_t *)(string + 8)) {
+                        Node *next = node->next;
+                        iTextDeleteString(string);
+                        EGSListRemove(&window->strings, (uint32_t)(uintptr_t)node);
+                        node = next;
+                    } else
+                        node = node->next;
+                } while (node);
+            }
+            window->unknown_07 = 0;
+            return (uint8_t)index;
+        }
+    }
+    window = (Window *)SfTextWindows;
+    index = 0;
+    while ((window->flags & 1) && index < 6) {
+        ++window;
+        ++index;
+    }
+    if (index >= 6)
+        return 255;
+    window->color[0] = window->color[1] = window->color[2] = 0x80;
+    window->x = x;
+    window->y = y;
+    window->width = width;
+    window->height = height;
+    window->unknown_07 = 0;
+    window->flags = 3;
+    return (uint8_t)index;
+}
+
+/* iCollisionPhysicsGetKineticFrictionForce: retail 0x800731E4, 244 bytes; prototype 0x80072D40 (SIPHON.MAP). */
+int32_t iCollisionPhysicsGetKineticFrictionForce(int32_t * velocity, int32_t friction, int32_t * force)
+{
+    extern int32_t EGSMath_VectorModulus(void *vector, int32_t *modulus);
+    extern int32_t EGSMathFIXDiv(int32_t dividend, int32_t divisor);
+    int32_t modulus;
+    EGSMath_VectorModulus(velocity, &modulus);
+    if (friction < modulus) {
+        force[0] = EGSMathFIXMul(velocity[0], -friction);
+        force[1] = EGSMathFIXMul(velocity[1], -friction);
+        force[2] = EGSMathFIXMul(velocity[2], -friction);
+        force[0] = EGSMathFIXDiv(force[0], modulus);
+        force[1] = EGSMathFIXDiv(force[1], modulus);
+        force[2] = EGSMathFIXDiv(force[2], modulus);
+    } else {
+        force[0] = -velocity[0];
+        force[1] = -velocity[1];
+        force[2] = -velocity[2];
+    }
+    return 1;
+}
+
+/* CASGetAnimSequence: retail 0x800282C4, 120 bytes; prototype 0x8002971C (SIPHON.MAP). */
+int16_t * CASGetAnimSequence(uint8_t * obj, int32_t action, int32_t variant)
+{
+    extern int16_t gNullSequence[];
+    int16_t *sequences = *(int16_t **)(obj + 24);
+    int32_t i = 0;
+    if (sequences == 0)
+        return gNullSequence;
+    for (;; i++) {
+        int16_t *sequence = sequences + i * 12;
+        if (sequence[0] < 0 || sequence[0] == 0)
+            return sequence;
+        if (sequence[0] == action && (sequence[1] == 0 || sequence[1] == variant))
+            return sequence;
+    }
+}
+
+/* ParticleFireHide: retail 0x80050078, 156 bytes; prototype 0x80050BA0 (SIPHON.MAP). */
+void ParticleFireHide(int16_t id)
+{
+    typedef struct Particle { uint8_t opaque_00[38]; int16_t next_26; uint8_t opaque_28[64]; } Particle;
+    extern Particle SfParticlePool[];
+    extern void *ParticleFindGroup(int32_t id);
+    extern void ParticleFree(void *owner, void *particle, int32_t flags, int32_t index);
+    uint8_t *fire = (uint8_t *)ParticleFindGroup(id);
+    if (fire != 0) {
+        int32_t index = *(int16_t *)(fire + 30);
+        while (index >= 0) {
+            Particle *particle = &SfParticlePool[index];
+            int32_t next = particle->next_26;
+            ParticleFree(fire, particle, 0, index);
+            index = next;
+        }
+        *(int16_t *)(fire + 32) = -1;
+    }
+}
+
+/* ParticleNPCFireHide: retail 0x8005042C, 160 bytes; prototype 0x80050E60 (SIPHON.MAP). */
+void ParticleNPCFireHide(int32_t id)
+{
+    typedef struct Particle { uint8_t opaque_00[38]; int16_t next_26; uint8_t opaque_28[64]; } Particle;
+    extern Particle SfParticlePool[];
+    extern void *ParticleFindGroup(int32_t id);
+    extern void ParticleFree(void *owner, void *particle, int32_t flags, int32_t index);
+    uint8_t *fire = (uint8_t *)ParticleFindGroup((int16_t)(id | 0x4000));
+    if (fire != 0) {
+        int32_t index = *(int16_t *)(fire + 30);
+        while (index >= 0) {
+            Particle *particle = &SfParticlePool[index];
+            int32_t next = particle->next_26;
+            ParticleFree(fire, particle, 0, index);
+            index = next;
+        }
+        *(int16_t *)(fire + 32) = -1;
+    }
+}
+
+/* FindSectorInNewMap: retail 0x800808C4, 108 bytes; prototype 0x800800C4 (SIPHON.MAP). */
+int32_t FindSectorInNewMap(int16_t sector, uint8_t * map, uint8_t flag)
+{
+    int32_t i = 0;
+    for (;;) {
+        int16_t v = *map;
+        if (v == 0xFF || i == 14 || (flag == 0 && v == 0xFE))
+            return 0;
+        if (v == sector)
+            return 1;
+        map++;
+        i++;
+    }
+}

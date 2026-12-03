@@ -167,6 +167,7 @@ uint8_t gVRAMMap[528 * 16];
 uint8_t SfOverlayLoadBase[4];
 uint16_t mUseInfo;
 int16_t SfUseInfoTarget[1];
+int16_t gNullSequence[12];
 uint32_t sf_draft_call(uint32_t target, uint32_t argc, const uint32_t *args);
 void SHReq(int32_t a0, uint32_t a1)
 {
@@ -427,13 +428,14 @@ void MovementGobjTeleport_ByXZLookAtPoint(void * a0, void * a1, void * a2)
     args[2] = (uint32_t)(uintptr_t)a2;
     (void)sf_draft_call(0x8004ABB4u, 3u, args);
 }
-void ParticleFree(void * a0, void * a1, int32_t a2)
+void ParticleFree(void * a0, void * a1, int32_t a2, int32_t a3)
 {
-    uint32_t args[3];
+    uint32_t args[4];
     args[0] = (uint32_t)(uintptr_t)a0;
     args[1] = (uint32_t)(uintptr_t)a1;
     args[2] = (uint32_t)(uintptr_t)a2;
-    (void)sf_draft_call(0x8004BEDCu, 3u, args);
+    args[3] = (uint32_t)(uintptr_t)a3;
+    (void)sf_draft_call(0x8004BEDCu, 4u, args);
 }
 int32_t GSDeleteAnim(uint32_t a0)
 {
@@ -503,12 +505,6 @@ void SfCASNotify_80029924(void * a0, void * a1)
     args[0] = (uint32_t)(uintptr_t)a0;
     args[1] = (uint32_t)(uintptr_t)a1;
     (void)sf_draft_call(0x80029924u, 2u, args);
-}
-void ParticleNPCFireHide(int32_t a0)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    (void)sf_draft_call(0x8005042Cu, 1u, args);
 }
 int32_t EGSMathFIXDiv(int32_t a0, int32_t a1)
 {
@@ -833,4 +829,46 @@ void SectorActivated(int32_t a0)
 void DeactivateCurrentTerrain(void)
 {
     (void)sf_draft_call(0x800818D8u, 0u, 0);
+}
+void ParticleGrenadeLauncher(int32_t a0, int32_t * a1)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    (void)sf_draft_call(0x80050724u, 2u, args);
+}
+void ParticleTracer(uint8_t * a0, int32_t * a1, int32_t a2)
+{
+    uint32_t args[3];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    (void)sf_draft_call(0x8004E1F0u, 3u, args);
+}
+uint8_t * iDamagePacketAlloc(void)
+{
+    return (uint8_t *)(uintptr_t)sf_draft_call(0x800671ACu, 0u, 0);
+}
+int32_t ParticleDamageDelay(int32_t a0, int32_t * a1)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    return (int32_t)(uintptr_t)sf_draft_call(0x8004CD24u, 2u, args);
+}
+void iDamageShowParticle(int32_t a0, int32_t a1, int32_t a2, int32_t * a3, int32_t * a4)
+{
+    uint32_t args[5];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    args[3] = (uint32_t)(uintptr_t)a3;
+    args[4] = (uint32_t)(uintptr_t)a4;
+    (void)sf_draft_call(0x8006784Cu, 5u, args);
+}
+void iTextDeleteString(void * a0)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    (void)sf_draft_call(0x80087660u, 1u, args);
 }
