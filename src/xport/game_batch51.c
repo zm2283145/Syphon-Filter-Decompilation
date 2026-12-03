@@ -508,20 +508,7 @@ void sf_SysLoadTextureCacheOverlay(const char *filename, uint32 buffered)
 
 // FUNCTION_MARKER 0x800D8DE8u 0x800d8de8
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-uint32 sf_EGSAnimCreateMasterAnim(uint32 a1, sint32 a2)
-{
-    _DWORD *native_a1 = SF_DRAFT_PTR(_DWORD, a1);
-    FUNCTION_MARKER(0x800D8DE8u, "SCUS_942.40");
-    _DWORD *v5;
-
-    if (!native_a1)
-        return 0;
-    v5 = SF_DRAFT_PTR(uint32, sf_FindMasterAnim(sf_draft_guest_address(native_a1), 0, a2));
-    if ((a2 & 0x1000000) == 0)
-        sf_EGSAnimInitBox(sf_draft_guest_address(v5), sf_draft_guest_address(native_a1));
-    v5[8] = sf_draft_guest_address(native_a1);
-    return sf_draft_guest_address(v5);
-}
+/* Verified canonical sf_EGSAnimCreateMasterAnim is retained in recovered/main_b_guest.c. */
 
 // FUNCTION_MARKER 0x800C610Cu 0x800c610c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */

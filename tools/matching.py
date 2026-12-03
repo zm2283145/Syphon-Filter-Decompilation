@@ -20,6 +20,8 @@ from elf32 import function_bytes, read_elf, write_text_elf
 from organize_xport import functions
 from overlay_scopes import build_report_units, check_scoped_report, progress_categories
 from main_data import build_data_units, core_split_points, core_unit_categories, load_main_data
+from sdk_functions import build_sdk_bases, load_sdk_functions
+from embedded_assets import core_code_size, embedded_asset_ranges, verify_embedded_assets
 from matching_cache import cache_key, remember, reusable, tool_fingerprints
 
 BUILD = ROOT / 'local/build/ps1'
@@ -72,18 +74,22 @@ def coverage(config):
         raise ValueError('Invalid main code boundaries')
     cursor, slots = start, []
     # Category boundaries (SDK library code) split unknown ranges, never functions.
-    splits = [a for a in core_split_points(load_main_data(config)) if start < a < end]
+    assets = embedded_asset_ranges(config)
+    splits = sorted({a for a in core_split_points(load_main_data(config)) if start < a < end}
+                    | {a for r in assets for a in r if start < a < end})
 
     def unknown(begin, stop):
         for point in [p for p in splits if begin < p < stop] + [stop]:
-            slots.append(dict(name=f'__unrecovered_range_{begin:08X}', address=begin, size=point-begin, recovered=False))
+            # Documented embedded assets (not code) are outside the code denominator.
+            if not any(a <= begin and point <= b for a, b in assets):
+                slots.append(dict(name=f'__unrecovered_range_{begin:08X}', address=begin, size=point-begin, recovered=False))
             begin = point
-    for item in sorted(config['functions'], key=lambda f: int(f['address'], 16)):
+    for item in sorted(config['functions'] + load_sdk_functions(config), key=lambda f: int(f['address'], 16)):
         address, size = int(item['address'], 16), item['size']
         if address < cursor or address + size > end or size <= 0 or size % 4 or address % 4:
             raise ValueError('Overlapping, unaligned or out-of-scope function')
-        if any(address < p < address + size for p in splits):
-            raise ValueError('A reconstructed function straddles a category boundary')
+        if any(address < p < address + size for p in splits) or any(a < address + size and address < b for a, b in assets):
+            raise ValueError('A reconstructed function straddles a category boundary or an embedded asset')
         if cursor < address:
             unknown(cursor, address)
         slots.append(dict(item, address=address, recovered=True))
@@ -117,11 +123,19 @@ def function_spans(config, root=None):
     start, end = int(config['text_start'], 16), int(config['text_end_exclusive'], 16)
     if not addresses or addresses[0] != start or addresses != sorted(set(addresses)) or any(a % 4 or not start <= a < end for a in addresses):
         raise ValueError('Function inventory must start at the core boundary and have unique aligned entries')
-    recovered = {int(f['address'], 16): f for f in config['functions']}
+    recovered = {int(f['address'], 16): f for f in config['functions'] + load_sdk_functions(config, root)}
     if recovered.keys() - set(addresses):
         raise ValueError('Function inventory omitted reconstructed entries')
+    assets = embedded_asset_ranges(config)
+    if any(a <= x < b for x in addresses for a, b in assets):
+        raise ValueError('Function inventory places an entry inside an embedded asset')
+    # Code resumes after each embedded asset: a provisional entry at its end unless one exists.
+    resumes = {b: dict(name=f'sub_{b:08X}') for _, b in assets if b < end and b not in addresses}
+    merged = sorted([(a, e) for a, e in zip(addresses, entries)] + list(resumes.items()), key=lambda item: item[0])
+    addresses, entries = [a for a, _ in merged], [e for _, e in merged]
     spans, names = [], set()
     for entry, address, following in zip(entries, addresses, addresses[1:] + [end]):
+        following = min([following] + [a for a, _ in assets if address < a < following])
         size = following - address
         fn = recovered.get(address)
         if fn and fn['size'] != size:
@@ -293,10 +307,16 @@ def compile_slots(config, use_cache=True):
     overlay = compile_matching(config, build, use_cache=use_cache)
     if overlay is not None:
         ledger['overlay_matching'] = overlay
+    sdk = load_sdk_functions(config)
+    if sdk:
+        # Library-object credit is verified locally against the SDK files (generate);
+        # CI re-derives these rows from the committed manifest only.
+        ledger['sdk_functions'] = [dict(name=r['name'], library=r['library'], module=r['module'], address=r['address'],
+                                        target_size=r['size'], target_sha256=r['target_sha256']) for r in sdk]
     data_spec = load_main_data(config)
     if data_spec is not None and data_spec.get('objects'):
         from main_data import compile_data_objects
-        ledger['main_data'] = compile_data_objects(config, data_spec, build, defines)
+        ledger['main_data'] = compile_data_objects(config, data_spec, build, defines, use_cache=use_cache)
     write_json(build / 'build.json', ledger)
     print(f'PS1 build: {rebuilt} rebuilt, {reused} cached, {time.perf_counter()-started:.2f}s.', flush=True)
     return ledger
@@ -314,14 +334,19 @@ def check_report(report, config, ledger, root=None):
                     or data.get('compiled_sha256') != spec['target_sha256']
                     or int(data.get('compiled_address', '0'), 16) != int(spec['address'], 16)):
                 raise ValueError('Matching code lacks verified compiler-generated read-only data')
-    expected = sum(f['target_size'] for f in ledger['functions'] if f['exact'])
+    sdk_rows = ledger.get('sdk_functions', [])
+    manifest = load_sdk_functions(config, root)
+    if [(r['name'], r['address'], r['target_size'], r['target_sha256']) for r in sdk_rows] != \
+            [(r['name'], r['address'], r['size'], r['target_sha256']) for r in manifest]:
+        raise ValueError('SDK library ledger differs from the committed manifest')
+    expected = sum(f['target_size'] for f in ledger['functions'] if f['exact']) + sum(r['target_size'] for r in sdk_rows)
     core_units = [u for u in report['units'] if not u['name'].startswith(('overlays/', 'main_data/'))]
     all_functions = [f for u in core_units for f in u.get('functions', [])]
     by_name = {f['name']: f for f in all_functions}
     slots = function_spans(config, root)
     if len(all_functions) != len(slots) or set(by_name) != {s['name'] for s in slots}:
         raise ValueError('Objdiff function/range coverage differs from the scope manifest')
-    exact_names = {f['name'] for f in ledger['functions'] if f['exact']}
+    exact_names = {f['name'] for f in ledger['functions'] if f['exact']} | {r['name'] for r in sdk_rows}
     check_scoped_report(report, config, root, core_units, slots, exact_names, expected,
                         overlay_ledger=ledger.get('overlay_matching'), data_ledger=ledger.get('main_data'))
     for slot in slots:
@@ -347,11 +372,14 @@ def generate(config, ledger, objdiff, executable):
         return image[offset:offset+size]
     if sha(extract(int(config['text_start'], 16), config['text_size'])) != config['text_sha256']:
         raise ValueError('Main code hash mismatch')
+    verify_embedded_assets(config, extract)
     for fn in config['functions']:
         if spec := fn.get('rodata'):
             if sha(extract(int(spec['address'], 16), spec['size'])) != spec['target_sha256']:
                 raise ValueError(f'Original read-only data fingerprint mismatch: {fn["name"]}')
     units, rows = [], {f['name']: f for f in ledger['functions']}
+    sdk = {r['name']: r for r in load_sdk_functions(config)}
+    sdk_bases = build_sdk_bases(list(sdk.values()), image, build) if sdk else {}
     spans = function_spans(config)
     data_spec = load_main_data(config, image=image)
     for slot in coverage(config):
@@ -365,11 +393,12 @@ def generate(config, ledger, objdiff, executable):
         if sum(size for _, _, size in entries) != slot['size']:
             raise ValueError('Function inventory left a hole in the scoped code')
         write_text_elf(target, code, address, functions=entries)
+        source_path = (sdk[name]['source_path'] if name in sdk else rows[name]['source_path']) if slot['recovered'] else 'src/xport'
         unit = dict(name='core/' + name, target_path=relative(target),
-                    metadata=dict(source_path=rows[name]['source_path'] if slot['recovered'] else 'src/xport', complete=False,
+                    metadata=dict(source_path=source_path, complete=False,
                                   progress_categories=core_unit_categories(data_spec, address, slot['size'])))
         if slot['recovered']:
-            unit['base_path'] = relative(build / name / 'base.elf')
+            unit['base_path'] = relative(sdk_bases[name] if name in sdk else build / name / 'base.elf')
         units.append(unit)
     overlay_scopes, overlay_units = build_report_units(config, build, overlay_ledger=ledger.get('overlay_matching'))
     units.extend(overlay_units)
@@ -394,7 +423,7 @@ def generate(config, ledger, objdiff, executable):
     subprocess.run([sys.executable, 'tools/bytematch.py', '--version', config['version'], '--stage-report', str(report_path)], check=True, cwd=ROOT)
     core_matched = sum(row['target_size'] for row in ledger['functions'] if row['exact'])
     overlay_matched = sum(row['size'] for row in ledger.get('overlay_matching', {}).get('functions', []))
-    print(f"Exact main code: {core_matched} / {config['text_size']} bytes; "
+    print(f"Exact main code: {core_matched} / {core_code_size(config)} bytes; "
           f"exact overlay code: {overlay_matched} bytes in separate Code/Data categories.")
 
 

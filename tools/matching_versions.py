@@ -17,8 +17,10 @@ from matching import load_config
 
 def requests(selected=None):
     registry = json.loads((ROOT / 'config/bytematch.json').read_text())
-    versions = registry['versions'] if selected is None else selected
-    if not versions or len(versions) != len(set(versions)) or set(versions) - set(registry['versions']):
+    # Regional builds are verified by regional/tools (regional/versions.json), not here.
+    configured = [v for v in registry['versions'] if v in registry['matching_configs']]
+    versions = configured if selected is None else selected
+    if not versions or len(versions) != len(set(versions)) or set(versions) - set(configured):
         raise ValueError('Select unique configured versions')
     result = []
     for version in versions:

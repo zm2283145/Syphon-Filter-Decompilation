@@ -351,33 +351,9 @@ sint32 sub_8007EC08(sint32 a1, sint8 a2, sint8 a3)
 
 /* sf_ParticleInitNegativeDirection moved to s/particle.c. */
 
-sint32 sf_EGSDisplayDeleteSprite(sint32 a1, sint32 a2)
-{
-    FUNCTION_MARKER(0x800C7B68u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    int result;
-    if (a2)
-    {
-        result = 0;
-        if (!*SF_DRAFT_PTR(_DWORD, (a2 + 40)))
-            return result;
-        sub_800DE6E0(a1 + 144);
-        *SF_DRAFT_PTR(_DWORD, (a2 + 40)) = 0;
-    }
-    return 0;
-}
+/* Verified canonical sf_EGSDisplayDeleteSprite is retained in recovered/main_b_guest.c. */
 
-sint32 sf_EGSDisplayAddPoly(sint32 a1, uint32 a2)
-{
-    FUNCTION_MARKER(0x800C7BB0u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    _DWORD *a2_view = SF_DRAFT_PTR(_DWORD, a2);
-    if (*SF_DRAFT_PTR(int, (a1 + 20)) > 0)
-        *a2_view = 0;
-    else
-        *a2_view = sf_EGSListAdd(a1 + 152);
-    return 0;
-}
+/* Verified canonical sf_EGSDisplayAddPoly is retained in recovered/main_b_guest.c. */
 
 sint32 sf_EGSCameraSetProjectionAngle(sint32 a1, sint32 a2)
 {
@@ -516,19 +492,7 @@ sint32 sf_LOSOverride(uint32 a1)
     return result;
 }
 
-sint32 sf_EGSFrameSetRotationParentYXZ(sint32 a1, sint32 a2)
-{
-    FUNCTION_MARKER(0x800DBF98u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    int v2;
-    int v4;
-    v2 = *SF_DRAFT_PTR(_DWORD, (a1 + 32));
-    if (v2)
-        v4 = *SF_DRAFT_PTR(_DWORD, (v2 + 32));
-    else
-        v4 = 0;
-    return sf_EGSFrameSetRotationYXZ(a1, v4, a2);
-}
+/* Verified canonical sf_EGSFrameSetRotationParentYXZ is retained in recovered/main_b_guest.c. */
 
 sint32 sf_EGSDisplayTextOverMovies(sint8 a1)
 {
@@ -620,19 +584,7 @@ sint32 sub_8002F568(void)
     return result;
 }
 
-sint32 sf_FileCloseFog(void)
-{
-    FUNCTION_MARKER(0x800DEC48u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    int result;
-    result = *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gFogHeader));
-    if (result)
-    {
-        result = sf_EGSFileClose(sf_draft_guest_address((*SF_DRAFT_PTR(uint32, 0x80116618u))));
-        *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gFogHeader)) = 0;
-    }
-    return result;
-}
+/* Verified canonical sf_FileCloseFog is retained in recovered/main_b_guest.c. */
 
 sint32 sf_FriendlyGobjNegateFaceListYs(sint32 a1)
 {

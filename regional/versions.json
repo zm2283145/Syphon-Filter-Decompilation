@@ -1,0 +1,239 @@
+{
+ "schema_version": 1,
+ "reference_version": "SCUS_942.40_MAIN",
+ "scope": "Main executable core .text per build (startup main call through the reviewed final SDK code boundary); overlays and data are not tracked for regional builds yet.",
+ "credit_rule": "Only tracked C that rebuilds byte-for-byte at the regional address with that build's preprocessor switch earns credit; relocation-masked similarity earns none.",
+ "versions": [
+  {
+   "version": "SCUS_942.40_REV1_MAIN",
+   "build": "ntsc-u-v1.1",
+   "label": "US v1.1 retail (byte-identical main executable to 1.0)",
+   "executable": "analysis/ntsc-u-v1.1-new/extracted/SCUS_942.40",
+   "executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+   "text_start": "0x8001457c",
+   "text_end_exclusive": "0x801028a4",
+   "text_size": 975656,
+   "text_sha256": "b3cfde39be7be21b69311f587b0839ad8e26f9b2858fed751cf8899f4f5faea7",
+   "global_pointer": "0x80115C68",
+   "preprocessor_define": null,
+   "compiler": "gcc-2.7.2-cdk",
+   "compiler_flags": [
+    "-quiet",
+    "-O2",
+    "-G8",
+    "-mips1",
+    "-mcpu=3000",
+    "-msoft-float"
+   ],
+   "assembler_version": "2.77",
+   "identity_alias_of": "SCUS_942.40_MAIN",
+   "embedded_assets": [
+    {
+     "name": "PCHAN.HOG (embedded copy)",
+     "address": "0x800982FC",
+     "size": 157800,
+     "sha256": "e98a5798d9b798bf368ded5bd24dfd2b51026201362c07e3e51cfb93fc43f8e8",
+     "evidence": "Byte-identical to COMMON\\PCHAN.HOG and to the US 1.0 copy at 0x800982FC (see config/ps1_matching.json); only HOG header in the code scope; a function prologue follows it. Excluded from the denominator (user decision 2026-12-03)."
+    }
+   ]
+  },
+  {
+   "version": "SLPS_022.16_MAIN",
+   "build": "ntsc-j",
+   "label": "NTSC-J retail (SLPS-02216)",
+   "executable": "analysis/ntsc-j/extracted/SLPS_022.16",
+   "executable_sha256": "779c18903711f46795734a33f658ff517ae48eac6197d29ced4c9e703bb155d2",
+   "text_start": "0x80014ae4",
+   "text_end_exclusive": "0x80102f44",
+   "text_size": 975968,
+   "text_sha256": "d9c8bde25fc3d05a385d94026cbeadca59aacb547fb69fe9da1762d5f30f1b78",
+   "global_pointer": "0x80116470",
+   "preprocessor_define": "SF_VERSION_NTSC_J",
+   "compiler": "gcc-2.7.2-cdk",
+   "compiler_flags": [
+    "-quiet",
+    "-O2",
+    "-G8",
+    "-mips1",
+    "-mcpu=3000",
+    "-msoft-float"
+   ],
+   "assembler_version": "2.77",
+   "seed_inventory": "config/versions/ntsc-j_inventory.json",
+   "embedded_assets": [
+    {
+     "name": "PCHAN.HOG (embedded copy)",
+     "address": "0x800988A0",
+     "size": 157800,
+     "sha256": "e98a5798d9b798bf368ded5bd24dfd2b51026201362c07e3e51cfb93fc43f8e8",
+     "evidence": "Byte-identical to COMMON\\PCHAN.HOG and to the US 1.0 copy at 0x800982FC (see config/ps1_matching.json); only HOG header in the code scope; a function prologue follows it. Excluded from the denominator (user decision 2026-12-03)."
+    }
+   ]
+  },
+  {
+   "version": "SCES_019.10_MAIN",
+   "build": "pal-e",
+   "label": "PAL English retail (SCES-01910)",
+   "executable": "analysis/pal-e/extracted/SCES_019.10",
+   "executable_sha256": "fea24ce00b8984317bc498fb1ec805d46f3216e2cee0774744a4c2e00bd3bd6b",
+   "text_start": "0x80014ae0",
+   "text_end_exclusive": "0x801033bc",
+   "text_size": 977116,
+   "text_sha256": "488d59e911304133afe1c9488d72d539cb48fb923bb36bd1ebba9b74533305fe",
+   "global_pointer": "0x801168fc",
+   "preprocessor_define": "SF_VERSION_PAL_E",
+   "compiler": "gcc-2.7.2-cdk",
+   "compiler_flags": [
+    "-quiet",
+    "-O2",
+    "-G8",
+    "-mips1",
+    "-mcpu=3000",
+    "-msoft-float"
+   ],
+   "assembler_version": "2.77",
+   "seed_inventory": "config/versions/pal-e_inventory.json",
+   "embedded_assets": [
+    {
+     "name": "PCHAN.HOG (embedded copy)",
+     "address": "0x800988AC",
+     "size": 157800,
+     "sha256": "e98a5798d9b798bf368ded5bd24dfd2b51026201362c07e3e51cfb93fc43f8e8",
+     "evidence": "Byte-identical to COMMON\\PCHAN.HOG and to the US 1.0 copy at 0x800982FC (see config/ps1_matching.json); only HOG header in the code scope; a function prologue follows it. Excluded from the denominator (user decision 2026-12-03)."
+    }
+   ]
+  },
+  {
+   "version": "SCES_019.11_MAIN",
+   "build": "pal-f",
+   "label": "PAL French retail (SCES-01911)",
+   "executable": "analysis/pal-f/extracted/SCES_019.11",
+   "executable_sha256": "059c6cbfabe686555b4bb45c61c3116b42eadbf1ac9c94b10ae4416891c38a95",
+   "text_start": "0x80014d8c",
+   "text_end_exclusive": "0x80102fb4",
+   "text_size": 975400,
+   "text_sha256": "c9127533e6602f28799691d8d86f9fe8f078d49d27081602e0d97f21a26a577c",
+   "global_pointer": "0x801164e0",
+   "preprocessor_define": "SF_VERSION_PAL_F",
+   "compiler": "gcc-2.7.2-cdk",
+   "compiler_flags": [
+    "-quiet",
+    "-O2",
+    "-G8",
+    "-mips1",
+    "-mcpu=3000",
+    "-msoft-float"
+   ],
+   "assembler_version": "2.77",
+   "seed_inventory": "config/versions/pal-f_inventory.json",
+   "embedded_assets": [
+    {
+     "name": "PCHAN.HOG (embedded copy)",
+     "address": "0x80098930",
+     "size": 157800,
+     "sha256": "e98a5798d9b798bf368ded5bd24dfd2b51026201362c07e3e51cfb93fc43f8e8",
+     "evidence": "Byte-identical to COMMON\\PCHAN.HOG and to the US 1.0 copy at 0x800982FC (see config/ps1_matching.json); only HOG header in the code scope; a function prologue follows it. Excluded from the denominator (user decision 2026-12-03)."
+    }
+   ]
+  },
+  {
+   "version": "SCES_019.12_MAIN",
+   "build": "pal-g",
+   "label": "PAL German retail (SCES-01912)",
+   "executable": "analysis/pal-g/extracted/SCES_019.12",
+   "executable_sha256": "9328d77fb8deb83e0c9995fa27932f1928d460dd64c91df11e351545018c9957",
+   "text_start": "0x80014e18",
+   "text_end_exclusive": "0x80103024",
+   "text_size": 975372,
+   "text_sha256": "c1aa4bd54c1280d27bbf68a66de6fcfc6a53b360200799e51473ea80e5f9fd6d",
+   "global_pointer": "0x80116550",
+   "preprocessor_define": "SF_VERSION_PAL_G",
+   "compiler": "gcc-2.7.2-cdk",
+   "compiler_flags": [
+    "-quiet",
+    "-O2",
+    "-G8",
+    "-mips1",
+    "-mcpu=3000",
+    "-msoft-float"
+   ],
+   "assembler_version": "2.77",
+   "seed_inventory": "config/versions/pal-g_inventory.json",
+   "embedded_assets": [
+    {
+     "name": "PCHAN.HOG (embedded copy)",
+     "address": "0x800989A0",
+     "size": 157800,
+     "sha256": "e98a5798d9b798bf368ded5bd24dfd2b51026201362c07e3e51cfb93fc43f8e8",
+     "evidence": "Byte-identical to COMMON\\PCHAN.HOG and to the US 1.0 copy at 0x800982FC (see config/ps1_matching.json); only HOG header in the code scope; a function prologue follows it. Excluded from the denominator (user decision 2026-12-03)."
+    }
+   ]
+  },
+  {
+   "version": "SCES_019.13_MAIN",
+   "build": "pal-i",
+   "label": "PAL Italian retail (SCES-01913)",
+   "executable": "analysis/pal-i/extracted/SCES_019.13",
+   "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+   "text_start": "0x80014ddc",
+   "text_end_exclusive": "0x80103404",
+   "text_size": 976424,
+   "text_sha256": "3a38af34fb234a1b46f3e7790ad8b4521bca28616147c554b5e4d1d800cf261b",
+   "global_pointer": "0x80116944",
+   "preprocessor_define": "SF_VERSION_PAL_I",
+   "compiler": "gcc-2.7.2-cdk",
+   "compiler_flags": [
+    "-quiet",
+    "-O2",
+    "-G8",
+    "-mips1",
+    "-mcpu=3000",
+    "-msoft-float"
+   ],
+   "assembler_version": "2.77",
+   "seed_inventory": "config/versions/pal-i_inventory.json",
+   "embedded_assets": [
+    {
+     "name": "PCHAN.HOG (embedded copy)",
+     "address": "0x80098994",
+     "size": 157800,
+     "sha256": "e98a5798d9b798bf368ded5bd24dfd2b51026201362c07e3e51cfb93fc43f8e8",
+     "evidence": "Byte-identical to COMMON\\PCHAN.HOG and to the US 1.0 copy at 0x800982FC (see config/ps1_matching.json); only HOG header in the code scope; a function prologue follows it. Excluded from the denominator (user decision 2026-12-03)."
+    }
+   ]
+  },
+  {
+   "version": "SCES_019.14_MAIN",
+   "build": "pal-s",
+   "label": "PAL Spanish retail (SCES-01914)",
+   "executable": "analysis/pal-s/extracted/SCES_019.14",
+   "executable_sha256": "033855451bee8b18dc00d99e0ec8586be880f00f644b687bcd01dbbc11edd45e",
+   "text_start": "0x80014ed4",
+   "text_end_exclusive": "0x801034fc",
+   "text_size": 976424,
+   "text_sha256": "32c209ef40ea92e5da5ef375d02c067731e227e2c100558769493c8023c01748",
+   "global_pointer": "0x80116a3c",
+   "preprocessor_define": "SF_VERSION_PAL_S",
+   "compiler": "gcc-2.7.2-cdk",
+   "compiler_flags": [
+    "-quiet",
+    "-O2",
+    "-G8",
+    "-mips1",
+    "-mcpu=3000",
+    "-msoft-float"
+   ],
+   "assembler_version": "2.77",
+   "seed_inventory": "config/versions/pal-s_inventory.json",
+   "embedded_assets": [
+    {
+     "name": "PCHAN.HOG (embedded copy)",
+     "address": "0x80098A8C",
+     "size": 157800,
+     "sha256": "e98a5798d9b798bf368ded5bd24dfd2b51026201362c07e3e51cfb93fc43f8e8",
+     "evidence": "Byte-identical to COMMON\\PCHAN.HOG and to the US 1.0 copy at 0x800982FC (see config/ps1_matching.json); only HOG header in the code scope; a function prologue follows it. Excluded from the denominator (user decision 2026-12-03)."
+    }
+   ]
+  }
+ ]
+}

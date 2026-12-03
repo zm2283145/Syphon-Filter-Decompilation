@@ -315,13 +315,6 @@ int32_t SfAnimateGobjRecoilSlot(void * a0, uint8_t * a1)
     args[1] = (uint32_t)(uintptr_t)a1;
     return (int32_t)(uintptr_t)sf_draft_call(0x8007E6CCu, 2u, args);
 }
-void EGSDisplayDeleteSprite(void * a0, void * a1)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    (void)sf_draft_call(0x800C7B68u, 2u, args);
-}
 uint8_t * ParticleSparkShower(void * a0, void * a1, void * a2)
 {
     uint32_t args[3];
@@ -335,13 +328,6 @@ int32_t NPCPointIQ(void * a0)
     uint32_t args[1];
     args[0] = (uint32_t)(uintptr_t)a0;
     return (int32_t)(uintptr_t)sf_draft_call(0x80059574u, 1u, args);
-}
-void EGSDisplayAddPoly(void * a0, void * a1)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    (void)sf_draft_call(0x800C7BB0u, 2u, args);
 }
 void MovementGobjTeleport(void * a0, void * a1, void * a2)
 {
@@ -392,13 +378,6 @@ void NPCInitHotBoxGenerator(int32_t a0)
     uint32_t args[1];
     args[0] = (uint32_t)(uintptr_t)a0;
     (void)sf_draft_call(0x8005FCC8u, 1u, args);
-}
-void EGSDisplayDeletePoly(void * a0, void * a1)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    (void)sf_draft_call(0x800C7BF8u, 2u, args);
 }
 void TextAddMarker(int32_t a0, void * a1, int32_t a2, int32_t a3)
 {

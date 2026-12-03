@@ -120,7 +120,7 @@ def load_main_data(config, root=ROOT, image=None):
     return spec
 
 def data_units(spec):
-    """Partition every tracked section exactly once around matched objects."""
+    """Partition every tracked section exactly once; one unit per data source file."""
     units = []
     for section in spec['sections']:
         start = _int(section['address'])
@@ -129,17 +129,27 @@ def data_units(spec):
 
         def gap(cursor, stop):
             return dict(name=f'main_data/{tag}_{cursor:08X}', section=section['name'], kind=kind,
-                        address=cursor, size=stop - cursor, recovered=False,
+                        address=cursor, size=stop - cursor, recovered=False, objects=[],
                         symbol=f'__unrecovered_{tag}_{cursor:08X}')
+        groups = {}
+        for item in spec.get('objects', []):
+            if item['section'] == section['name']:
+                groups.setdefault(item['source_path'], []).append(item)
         cursor = start
-        inside = [o for o in spec.get('objects', []) if o['section'] == section['name']]
-        for item in sorted(inside, key=lambda o: _int(o['address'])):
-            address, size = _int(item['address']), _int(item['size'])
+        for source, items in sorted(groups.items(), key=lambda g: min(_int(o['address']) for o in g[1])):
+            items = sorted(items, key=lambda o: _int(o['address']))
+            address = _int(items[0]['address'])
+            if any(_int(a['address']) + _int(a['size']) != _int(b['address']) for a, b in zip(items, items[1:])):
+                raise ValueError(f'{source}: data objects of one source must be contiguous')
+            size = sum(_int(o['size']) for o in items)
+            if address < cursor:
+                raise ValueError(f'{source}: data sources overlap')
             if cursor < address:
                 units.append(gap(cursor, address))
-            units.append(dict(name=f'main_data/{item["name"]}', section=section['name'], kind=kind,
-                              address=address, size=size, recovered=True, symbol=item['name'],
-                              source_path=item['source_path']))
+            stem = PurePosixPath(source).stem
+            units.append(dict(name=f'main_data/{stem}', section=section['name'], kind=kind, address=address,
+                              size=size, recovered=True, symbol=stem, source_path=source,
+                              objects=[o['name'] for o in items]))
             cursor = address + size
         if cursor < end:
             units.append(gap(cursor, end))
@@ -190,12 +200,17 @@ def build_data_units(spec, image, build, root=ROOT, data_ledger=None):
                       metadata=dict(source_path=unit.get('source_path', 'src/xport'), complete=False,
                                     progress_categories=['main_data']))
         if unit['recovered']:
-            row = rows.get(unit['symbol'])
-            if not row or not row['exact'] or hashlib.sha256(content).hexdigest() != row['compiled_sha256']:
-                raise ValueError('Data object lacks a verified exact compiled match: ' + unit['symbol'])
-            compiled = (root / row['compiled_artifact']).read_bytes()
-            if hashlib.sha256(compiled).hexdigest() != row['compiled_sha256']:
-                raise ValueError('Compiled data artifact changed: ' + unit['symbol'])
+            compiled = b''
+            for name in unit['objects']:
+                row = rows.get(name)
+                if not row or not row['exact']:
+                    raise ValueError('Data object lacks a verified exact compiled match: ' + name)
+                part = (root / row['compiled_artifact']).read_bytes()
+                if hashlib.sha256(part).hexdigest() != row['compiled_sha256']:
+                    raise ValueError('Compiled data artifact changed: ' + name)
+                compiled += part
+            if compiled != content:
+                raise ValueError('Compiled data differs from the original: ' + unit['symbol'])
             base = target.with_name(target.name.replace('.target.elf', '.base.elf'))
             write_data_elf(base, unit, compiled)
             record['base_path'] = base.relative_to(root).as_posix()
@@ -226,14 +241,15 @@ def check_data_report(report, spec, data_ledger=None):
         if unit.get('functions'):
             raise ValueError('Main data units cannot invent code functions')
         credited = int(measures.get('matched_data', 0))
-        want = spec_unit['size'] if spec_unit['recovered'] and spec_unit['symbol'] in exact else 0
+        verified = spec_unit['recovered'] and all(name in exact for name in spec_unit['objects'])
+        want = spec_unit['size'] if verified else 0
         if credited != want:
             raise ValueError('Objdiff main data credit differs from verified compiled data')
         total += spec_unit['size']
         matched += credited
     return total, matched, units
 
-def data_linker_script(config, spec, group):
+def data_linker_script(config, spec, group, referenced=None):
     """Bind referenced originals; place the source's data section at its first object."""
     bindings, names = {}, {item['name'] for item in group}
     for row in config['functions'] + config.get('external_functions', []) + config.get('global_symbols', []):
@@ -247,6 +263,9 @@ def data_linker_script(config, spec, group):
         bindings.setdefault(other['name'], _int(other['address']))
     for name in names:
         bindings.pop(name, None)
+    if referenced is not None:
+        # Only bind what the source mentions, so unrelated new bindings keep the cache valid.
+        bindings = {name: address for name, address in bindings.items() if name in referenced}
     start = min(_int(item['address']) for item in group)
     assignments = '\n'.join(f'PROVIDE({name} = 0x{address:08X});' for name, address in sorted(bindings.items()))
     return (assignments + f'\nSECTIONS {{ .data 0x{start:08X} : SUBALIGN(1) '
@@ -254,10 +273,12 @@ def data_linker_script(config, spec, group):
             '/DISCARD/ : { *(.reginfo) *(.MIPS.abiflags) *(.pdr) *(.comment) *(.gnu.attributes) } }\n')
 
 
-def compile_data_objects(config, spec, build, defines):
+def compile_data_objects(config, spec, build, defines, use_cache=True):
     """Linux worker: compile each data source once and compare every object's linked bytes."""
     import subprocess
     from elf32 import read_elf
+    from matching_cache import cache_key, remember, reusable, tool_fingerprints
+    tools = tool_fingerprints(ROOT, {item.get('compiler', config['compiler']) for item in spec.get('objects', [])})
     rows, groups = [], {}
     for item in spec.get('objects', []):
         groups.setdefault(item['source_path'], []).append(item)
@@ -271,16 +292,27 @@ def compile_data_objects(config, spec, build, defines):
         pp, asm, obj, elf, script = [directory / ('data.' + s) for s in ['i', 's', 'o', 'elf', 'ld']]
         subprocess.run(['cpp', '-P', *defines, '-nostdinc', '-Itools/ps1_compat', '-Iinclude',
                         source_path, '-o', rel(pp)], cwd=ROOT, check=True)
-        script.write_text(data_linker_script(config, spec, group), newline='\n')
+        referenced = set(re.findall(r'[A-Za-z_][A-Za-z_0-9]*', pp.read_text()))
+        script.write_text(data_linker_script(config, spec, group, referenced), newline='\n')
         compilers = {item.get('compiler', config['compiler']) for item in group}
         if len(compilers) != 1:
             raise ValueError(f'{source_path}: one data source needs one compiler')
-        subprocess.run(['local/toolchain/' + compilers.pop() + '/cc1', *config['compiler_flags'], rel(pp), '-o', rel(asm)],
-                       cwd=ROOT, check=True)
-        with asm.open('rb') as source:
-            subprocess.run(['python3', 'tools/maspsx_adapter.py', '--aspsx-version=' + config['assembler_version'],
-                            '--run-assembler', '-o', rel(obj)], cwd=ROOT, stdin=source, check=True)
-        subprocess.run(['mipsel-linux-gnu-ld', '-T', rel(script), '-o', rel(elf), rel(obj)], cwd=ROOT, check=True)
+        compiler = compilers.pop()
+        # Same key scheme as function slots; the cache stores data.elf under the name function.elf.
+        key = cache_key('data:' + source_path, pp.read_bytes(), script.read_text(), compiler, config['compiler_flags'],
+                        config['assembler_version'], [], tools)
+        cached = directory / 'function.elf'
+        if use_cache and reusable(directory, key):
+            elf.write_bytes(cached.read_bytes())
+        else:
+            subprocess.run(['local/toolchain/' + compiler + '/cc1', *config['compiler_flags'], rel(pp), '-o', rel(asm)],
+                           cwd=ROOT, check=True)
+            with asm.open('rb') as source:
+                subprocess.run(['python3', 'tools/maspsx_adapter.py', '--aspsx-version=' + config['assembler_version'],
+                                '--run-assembler', '-o', rel(obj)], cwd=ROOT, stdin=source, check=True)
+            subprocess.run(['mipsel-linux-gnu-ld', '-T', rel(script), '-o', rel(elf), rel(obj)], cwd=ROOT, check=True)
+            cached.write_bytes(elf.read_bytes())
+            remember(directory, key)
         linked = read_elf(elf)
         if any(s['size'] and s['flags'] & 4 for s in linked['sections']):
             raise ValueError(f'{source_path}: data sources must not compile code')

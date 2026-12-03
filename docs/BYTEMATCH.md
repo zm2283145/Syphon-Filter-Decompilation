@@ -14,8 +14,9 @@ its published history is preserved.
 ## Coverage
 
 The `core` category of `SCUS_942.40_MAIN` covers the supplied retail executable's main core
-`.text`, from `0x8001457C` to `0x801028A4` exclusive: 975,656 bytes. Unknown
-code ranges remain in this category's denominator. Startup before this core
+`.text`, from `0x8001457C` to `0x801028A4` exclusive (975,656 bytes), minus documented
+embedded assets that are not code: 817,856 bytes. Unknown code ranges remain in this
+category's denominator. Startup before this core
 and main-executable data remain outside it. This is not whole-game completion.
 Boundary evidence and hashes are in `config/ps1_matching.json`.
 
@@ -64,6 +65,25 @@ function-match measure. Those function metrics were unusable as a census.
 The entry inventory corrects that representation; exact matched bytes and
 the main-core byte denominator remain unchanged.
 
+## Embedded assets excluded from the denominators
+
+User decision 2026-12-03: embedded asset archives that are not compiled code are excluded
+from the code and data denominators and listed in `embedded_assets` of
+`config/ps1_matching.json` (range, size, sha256, evidence); `tools/matching.py` verifies each
+hash and leaves the range out of the objdiff units. Compiled data tables are not archives.
+
+| Range | Size | Content | sha256 |
+|---|---|---|---|
+| `0x800982FC`-`0x800BEB64` | 157,800 | embedded copy of `COMMON\PCHAN.HOG` (151 player-animation `.HAN/.UPR/.LWR` blocks) | `e98a5798d9b798bf368ded5bd24dfd2b51026201362c07e3e51cfb93fc43f8e8` |
+
+Evidence: byte-identical to the disc file; HOG header (stamp `0x369860F6`, 151 blocks, see
+[HOG format](formats/HOG.md)); preceding code ends with `jr ra` at `0x800982F4` and a function
+prologue starts at `0x800BEB64`; nothing in `.text` calls, jumps to or loads an address in the
+range; it is the only HOG header in `.rdata`, `.text`, `.data` and `.sdata`. Main code
+denominator: 975,656 bytes before, 817,856 bytes after. Main data (157,636 bytes) is
+unchanged: the overlay/asset load area after `0x8013D630` (`INTRFACEHog`/`SPFXHog`) was
+already excluded and no other archive lies in `.rdata`, `.data` or `.sdata`.
+
 ## Main executable data and SDK categories
 
 `config/main_data.json` (registered by `main_data_inventory` in
@@ -81,11 +101,32 @@ the main-core byte denominator remain unchanged.
   PS1 compiler/assembler and linked at its original address with original symbol
   bindings, reproduces its fingerprinted bytes (`tools/main_data.py`); the
   ledger records each compiled object and CI recompiles it ROM-free.
+  `src/data/` now rebuilds all 99,072 bytes. Named constant tables (EGS math,
+  physics boxes, LIBGTE/LIBSPU tables) have typed sources; the rest is
+  transcribed per object as 32-bit word arrays whose pointers name their
+  targets (prototype map names where the object start matches, otherwise
+  address-based `D_`/`sub_` names). Object starts come from code and data
+  references plus the prototype map; recovering element types and string
+  literals is follow-up work and does not change the bytes.
 * `sdk` - core units inside the Sony PsyQ library block `0x800E3D80`-`0x801028A4`
   (125,732 bytes; LIBSN, LIBAPI, LIBETC, LIBGPU, LIBGS, LIBGTE, LIBC2, LIBCD,
   LIBSPU, LIBSND, LIBMATH, LIBDS, LIBPAD), identified from prototype map names
   and relocation-masked signatures. It is a second category on existing core
   units, so `core` totals and percentages are unchanged.
+
+SDK code credit: the linked libraries are Sony PsyQ Runtime Library 4.3
+(per-function, relocation-masked comparison inside the SDK range: 4.3 matches
+120,856 bytes uniquely, 4.4 only 96,200). `config/sdk_functions.json` lists the
+routines credited from the original library objects (library, module, symbol,
+retail address, size, SHA-256). Locally `tools/sdk_functions.py` reads each
+routine's `.text` from the LIB files kept outside the repository
+(`SF_PSYQ_LIB`, default `../../sdk/4.3/LIB`), requires non-relocated bytes to
+equal retail, relocated words to keep their instruction bits and calls between
+listed routines to reach their retail addresses, and emits the objdiff base.
+CI has no SDK files and checks the committed manifest against the ledger and
+report. These routines count in both `core` and `sdk`. Nothing from the SDK is
+committed. Inventory boundaries added for these routines carry the evidence
+`psyq_4.3_library_object_boundary`.
 
 SDK library runs in link order (start-end exclusive, library, functions):
 

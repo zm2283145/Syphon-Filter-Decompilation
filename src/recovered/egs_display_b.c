@@ -60,5 +60,80 @@ void EGSFastInitFaceList(void)
 void EGSDisplayInfraredOff(SfInfraredPacket *packet)
 {
     packet->flags &= ~0x10;
-    EGSDisplayPacketAreaFree(packet);
+    EGSDisplayPacketAreaFree();
+}
+
+int32_t EGSDisplayHAStartUnique(SfHAFrame *frame, void *anim, uint8_t loop)
+{
+    if (frame->ha_20 != 0)
+        EGSDisplayHAStop((uint32_t)(uintptr_t)frame, (*frame->ha_20)->id_04);
+    return EGSDisplayHAStart3(frame, anim, loop, 0, 30);
+}
+
+void EGSDisplayBuildPoly4GTrans(uint32_t *packet, uint32_t c0, uint32_t xy0, uint32_t c1, uint32_t xy1, uint32_t c2, uint32_t xy2, uint32_t c3, uint32_t xy3, uint32_t mode)
+{
+    packet[1] = 0;
+    packet[2] = 0x08000000;
+    packet[3] = c0 | 0x38000000;
+    packet[4] = xy0;
+    packet[6] = c1;
+    packet[8] = xy1;
+    packet[10] = c2;
+    packet[5] = xy2;
+    packet[7] = c3;
+    packet[9] = xy3;
+    if (mode < 4) {
+        packet[11] = mode;
+        ((uint8_t *)packet)[15] |= 2;
+    } else {
+        packet[11] = 4;
+    }
+}
+
+void EGSDisplayBuildPoly4FTrans(uint32_t *packet, uint32_t color, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t mode)
+{
+    packet[1] = 0;
+    packet[2] = 0x05000000;
+    packet[3] = color | 0x28000000;
+    packet[4] = a2;
+    packet[5] = a3;
+    packet[6] = a4;
+    packet[7] = a5;
+    if (mode < 4) {
+        packet[8] = mode;
+        ((uint8_t *)packet)[15] |= 2;
+    } else {
+        packet[8] = 4;
+    }
+}
+
+void EGSDisplayBuildPoly3FT(uint32_t *packet, uint32_t color, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7)
+{
+    packet[1] = 0;
+    packet[2] = 0x07000000;
+    packet[3] = color | 0x24000000;
+    packet[4] = a2;
+    packet[5] = a3;
+    packet[6] = a4;
+    packet[7] = a5;
+    packet[8] = a6;
+    packet[9] = a7;
+}
+
+SfHAnimation *FindFreeHAnimation(void)
+{
+    int32_t i;
+
+    for (i = 0; i < 14; i++)
+        if (gHAnimationArray[i].active == 0)
+            return &gHAnimationArray[i];
+    return 0;
+}
+
+void EGSDisplayResetOTs(void)
+{
+    int32_t i;
+
+    for (i = 0; i < gCameraID * 2; i++)
+        gOtbl[i].first = 0;
 }

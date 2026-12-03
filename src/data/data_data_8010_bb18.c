@@ -1,0 +1,245 @@
+/* Retail .data 0x8010BB18-0x8010C240 (1832 bytes), transcribed from the executable.
+ * Object starts come from code/data references and the prototype SIPHON.MAP;
+ * names are the map's where it has one, else address-based (authored).
+ * Element types are not recovered yet: values are 32-bit words and pointers
+ * name their original targets. */
+extern char D_800114B4[];
+extern char D_800114C4[];
+extern char D_800114D4[];
+extern char D_800114E0[];
+extern char D_800114F0[];
+extern char D_80011500[];
+extern char D_8001150C[];
+extern char D_80011518[];
+extern char D_80011524[];
+extern char D_80011530[];
+extern char D_8001153C[];
+extern char D_80011548[];
+extern char D_80011554[];
+extern char D_80011560[];
+extern char D_8001156C[];
+extern char D_80011578[];
+extern char D_80011584[];
+extern char D_80011590[];
+extern char D_8001159C[];
+extern char D_800115A8[];
+extern char D_800115B4[];
+extern char D_800115C0[];
+extern char D_800115CC[];
+extern char D_800115DC[];
+extern char D_800115EC[];
+extern char D_800115FC[];
+extern char D_8001160C[];
+extern char D_8001161C[];
+extern char D_8001162C[];
+extern char D_8001163C[];
+extern char D_8001164C[];
+extern char D_8001165C[];
+extern char D_80011668[];
+extern char D_80011674[];
+extern char D_80011680[];
+extern char D_8001168C[];
+extern char D_80011698[];
+extern char D_800116A8[];
+extern char D_800116B8[];
+extern char D_800116C8[];
+extern char D_800116D4[];
+extern char D_800116E0[];
+extern char D_800116EC[];
+extern char D_800116F8[];
+extern char D_80011704[];
+extern char D_80011710[];
+extern char D_8001171C[];
+extern char D_80011728[];
+extern char D_80011734[];
+extern char D_80011740[];
+extern char D_8001174C[];
+extern char D_80011758[];
+extern char D_80011764[];
+extern char D_80011770[];
+extern char D_8001177C[];
+extern char D_80011788[];
+extern char D_80011794[];
+extern char D_800117A4[];
+extern char D_800117B4[];
+extern char D_800117C4[];
+extern char D_800117D4[];
+extern char D_800117E4[];
+extern char D_800117F4[];
+extern char D_80011800[];
+extern char D_8001180C[];
+extern char D_80011818[];
+extern char D_80011824[];
+extern char D_80011830[];
+extern char D_8001183C[];
+extern char D_80011848[];
+extern char D_80011854[];
+extern char D_80011860[];
+extern char D_8001186C[];
+extern char D_80011878[];
+extern char D_80011884[];
+extern char D_80011890[];
+extern char D_8001189C[];
+extern char D_800118A8[];
+extern char D_800118B4[];
+extern char D_800118C4[];
+extern char D_800118D4[];
+extern char D_800118E4[];
+extern char D_800118F4[];
+extern char D_80011904[];
+extern char D_80011914[];
+extern char D_80011924[];
+extern char D_80011934[];
+extern char D_80011940[];
+extern char D_8001194C[];
+extern char D_80011958[];
+extern char D_80011964[];
+extern char D_80011970[];
+extern char D_8001197C[];
+extern char D_80011988[];
+extern char D_80011994[];
+extern char D_800119A0[];
+extern char D_800119AC[];
+extern char D_800119B8[];
+extern char D_800119C4[];
+extern char D_800119D4[];
+extern char D_800119E4[];
+extern char D_800119F4[];
+extern char D_80011A04[];
+extern char D_80011A14[];
+extern char D_80011A24[];
+extern char D_80011A34[];
+extern char D_80011A44[];
+extern char D_80011A54[];
+extern char D_80011A64[];
+extern char D_80011A74[];
+extern char D_80011A84[];
+extern char D_80011A94[];
+extern char D_80011AA4[];
+extern char D_80011AB4[];
+extern char D_80011AC4[];
+extern char D_80011AD0[];
+extern char D_80011ADC[];
+extern char D_80011AE8[];
+extern char D_80011AF4[];
+extern char D_80115EB8[];
+extern char D_80115EBC[];
+extern char D_80115EC0[];
+extern char D_80115EC4[];
+extern char D_80115EC8[];
+extern char D_80115ECC[];
+extern char D_80115ED0[];
+extern char D_80115ED4[];
+extern char D_80115ED8[];
+extern char D_80115EE0[];
+extern char D_80115EE4[];
+extern char D_80115EEC[];
+
+long D_8010BB18[15] = {
+    (long)D_80115ED8, (long)D_80115ED4, (long)D_80115ED0, (long)D_80115ECC, (long)D_80115EC8, (long)D_80115EC4,
+    (long)D_80115EC0, (long)D_80115EBC, (long)D_80115EB8, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000
+};
+long D_8010BB54[18] = {
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000
+};
+long D_8010BB9C[73] = {
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000
+};
+long D_8010BCC0[54] = {
+    0x0000003d, 0x0000000d, 0x00000001, 0x00000000, 0x00000000, 0x00000000,
+    0x00000022, 0x00000000, 0x00000001, 0x00000000, 0x00000000, 0x00000000,
+    0x00000003, 0x00000042, 0x00000001, 0x00000000, 0x00000000, 0x00000000,
+    0x00000043, 0x00000044, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000043, 0x00000044, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x0000005f, 0x00000000, 0x00000001, 0x00000000, 0x00000000, 0x00000000,
+    0x0000000a, 0x0000000b, 0x00000001, 0x00000003, 0x00000000, 0x00000000,
+    0x00000015, 0x00000016, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000034, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000
+};
+long D_8010BD98[54] = {
+    0x00000000, 0x0000000d, 0x00000001, 0x00000000, 0x00000000, 0x00000000,
+    0x00000022, 0x00000000, 0x00000001, 0x00000000, 0x00000000, 0x00000000,
+    0x00000003, 0x00000042, 0x00000001, 0x00000000, 0x00000000, 0x00000000,
+    0x00000043, 0x00000044, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000043, 0x00000044, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x0000005f, 0x00000000, 0x00000001, 0x00000000, 0x00000000, 0x00000000,
+    0x0000000a, 0x0000000b, 0x00000001, 0x00000000, 0x00000000, 0x00000000,
+    0x00000015, 0x00000016, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000034, 0x00000000, 0x00000001, 0x00000000, 0x00000007, 0x00000000
+};
+long D_8010BE70[54] = {
+    0x00000000, 0x0000000d, 0x00000001, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000003, 0x00000042, 0x00000001, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x0000000a, 0x0000000b, 0x00000001, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000001, 0x00000000, 0x00000000, 0x00000000
+};
+long D_8010BF48[28] = {
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000001, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000001, 0x00000000, 0x00000020, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000002
+};
+long D_8010BFB8[40] = {
+    0x00000000, 0x00000000, 0x0000000f, 0x0000000d, 0x00000001, 0x00000001,
+    0x0000000f, 0x0000000d, 0x00000000, 0x00000000, 0x00000006, 0x00000005,
+    0x00000001, 0x00000001, 0x00000006, 0x00000005, 0x00000000, 0x00000000,
+    0x00000001, 0x00000001, 0x00000001, 0x00000001, 0x00000001, 0x00000001,
+    0x00000000, 0x00000000, 0x00000009, 0x00000009, 0x00000001, 0x00000001,
+    0x00000009, 0x00000009, 0x00000002, 0x00000002, 0x00000002, 0x00000002,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000
+};
+long D_8010C058[64] = {
+    (long)D_800117E4, (long)D_800117D4, (long)D_800117C4, (long)D_800117B4, (long)D_800117A4, (long)D_80011794,
+    (long)D_80011788, (long)D_8001177C, (long)D_80011770, (long)D_80011764, (long)D_80011758, (long)D_8001174C,
+    (long)D_80011740, (long)D_80011734, (long)D_80011728, (long)D_8001171C, (long)D_80011710, (long)D_80011704,
+    (long)D_800116F8, (long)D_800116EC, (long)D_800116E0, (long)D_800116D4, (long)D_800116C8, (long)D_80115EEC,
+    (long)D_80115EE4, (long)D_800116B8, (long)D_800116A8, (long)D_80011698, (long)D_8001168C, (long)D_80011680,
+    (long)D_80011674, (long)D_80011668, (long)D_8001165C, (long)D_8001164C, (long)D_8001163C, (long)D_8001162C,
+    (long)D_8001161C, (long)D_8001160C, (long)D_800115FC, (long)D_800115EC, (long)D_800115DC, (long)D_800115CC,
+    (long)D_800115C0, (long)D_800115B4, (long)D_800115A8, (long)D_8001159C, (long)D_80011590, (long)D_80011584,
+    (long)D_80011578, (long)D_8001156C, (long)D_80011560, (long)D_80011554, (long)D_80011548, (long)D_8001153C,
+    (long)D_80011530, (long)D_80011524, (long)D_80011518, (long)D_8001150C, (long)D_80011500, (long)D_800114F0,
+    (long)D_800114E0, (long)D_800114D4, (long)D_800114C4, (long)D_800114B4
+};
+long D_8010C158[16] = {
+    (long)D_800118A8, (long)D_8001189C, (long)D_80011890, (long)D_80011884, (long)D_80011878, (long)D_8001186C,
+    (long)D_80011860, (long)D_80011854, (long)D_80011848, (long)D_8001183C, (long)D_80011830, (long)D_80011824,
+    (long)D_80011818, (long)D_8001180C, (long)D_80011800, (long)D_800117F4
+};
+long D_8010C198[8] = {
+    (long)D_80011924, (long)D_80011914, (long)D_80011904, (long)D_800118F4, (long)D_800118E4, (long)D_800118D4,
+    (long)D_800118C4, (long)D_800118B4
+};
+long D_8010C1B8[12] = {
+    (long)D_800119B8, (long)D_800119AC, (long)D_800119A0, (long)D_80011994, (long)D_80011988, (long)D_8001197C,
+    (long)D_80011970, (long)D_80011964, (long)D_80011958, (long)D_8001194C, (long)D_80011940, (long)D_80011934
+};
+long D_8010C1E8[16] = {
+    (long)D_80011AB4, (long)D_80011AA4, (long)D_80011A94, (long)D_80011A84, (long)D_80011A74, (long)D_80011A64,
+    (long)D_80011A54, (long)D_80011A44, (long)D_80011A34, (long)D_80011A24, (long)D_80011A14, (long)D_80011A04,
+    (long)D_800119F4, (long)D_800119E4, (long)D_800119D4, (long)D_800119C4
+};
+long D_8010C228[6] = {
+    (long)D_80115EE0, (long)D_80011AF4, (long)D_80011AE8, (long)D_80011ADC, (long)D_80011AD0, (long)D_80011AC4
+};

@@ -876,12 +876,11 @@ void iDestroyDirectionSprites(void)
     extern void * gInterfaceWindow;
     extern SfSpriteRecord44 * SfDirectionSprites;
     extern SfSpriteRecord44 * SfDirectionSpritesExtra;
-    extern void EGSDisplayDeleteSprite(void *window, void *sprite);
     int32_t i;
     for (i = 0; i < 5; i++)
-        EGSDisplayDeleteSprite(gInterfaceWindow, &SfDirectionSprites[i]);
+        EGSDisplayDeleteSprite((SfDisplayView *)gInterfaceWindow, (SfDisplaySprite *)&SfDirectionSprites[i]);
     for (i = 0; i < 8; i++)
-        EGSDisplayDeleteSprite(gInterfaceWindow, &SfDirectionSpritesExtra[i]);
+        EGSDisplayDeleteSprite((SfDisplayView *)gInterfaceWindow, (SfDisplaySprite *)&SfDirectionSpritesExtra[i]);
     SpriteDisposeTemporary(SfDirectionSprites);
     SfDirectionSprites = 0;
 }
@@ -926,10 +925,9 @@ void NPCRethinkNextPoint(uint8_t * npc)
 void InterfacePlaceQuad(uint8_t * poly, uint32_t position, int32_t width, int32_t height)
 {
     extern void * gInterfaceWindow;
-    extern void EGSDisplayAddPoly(void *window, void *poly);
     int16_t *xy = (int16_t *)&position;
     if (*(int32_t *)poly == 0)
-        EGSDisplayAddPoly(gInterfaceWindow, poly);
+        EGSDisplayAddPoly((SfDisplayView *)gInterfaceWindow, (uint32_t *)poly);
     *(uint32_t *)(poly + 16) = ((xy[0] - width) & 0xffff) | ((xy[1] - height) << 16);
     *(uint32_t *)(poly + 20) = ((xy[0] + width) & 0xffff) | ((xy[1] - height) << 16);
     *(uint32_t *)(poly + 24) = ((xy[0] - width) & 0xffff) | ((xy[1] + height) << 16);
@@ -1167,12 +1165,11 @@ void iScrimRemoveVRAMScroll(void)
     extern SfCamera * gCamera;
     typedef struct Poly { uint8_t opaque[32]; } Poly;
     extern Poly mPMI[13];
-    extern void EGSDisplayDeletePoly(void *window, void *poly);
     SfAddress display;
     int32_t i;
     CameraGetDisplay(gCamera, &display);
     for (i = 0; i < 13; i++)
-        EGSDisplayDeletePoly((void *)(uintptr_t)display, &mPMI[i]);
+        EGSDisplayDeletePoly((SfDisplayView *)(uintptr_t)display, (uint32_t *)&mPMI[i]);
 }
 
 /* JoystickGobjTeleport_ByXZLookAtPoint: retail 0x8003966C, 108 bytes; prototype 0x80039D40 (SIPHON.MAP). */
@@ -1216,12 +1213,11 @@ void InterfaceViralRadarInit(void)
     extern int32_t SfViralRadarOn;
     typedef struct Poly { uint32_t tag; int32_t code; uint8_t opaque_08[24]; } Poly;
     extern Poly mBombPoly;
-    extern void EGSDisplayAddPoly(void *window, void *poly);
     Poly *poly = &mBombPoly;
     EGSDisplayBuildPoly4F((uint32_t)(uintptr_t)poly, 0, 0x04000400, 0x04000400, 0x04000400, 0x04000400);
     poly->tag = 0;
     mBombPoly.code = 2;
-    EGSDisplayAddPoly(gInterfaceWindow, poly);
+    EGSDisplayAddPoly((SfDisplayView *)gInterfaceWindow, (uint32_t *)poly);
     SfViralRadarOn = 1;
 }
 

@@ -4027,16 +4027,7 @@ sint32 sub_8006BF1C(void)
     return 0;
 }
 
-void sf_StopAllSoundsInBlock(uint32 resource)
-{
-    uint32 count;
-    sint16 index;
-    FUNCTION_MARKER(0x800C2AA8u, "SCUS_942.40");
-    /* Native sequence cleanup caller ignores incidental original results */
-    count = r_u8(resource + 12u);
-    for (index = 0; index < (sint32)count; ++index)
-        sub_800C2900((sint32)resource, index);
-}
+/* Verified canonical sf_StopAllSoundsInBlock is retained in recovered/main_b_guest.c. */
 
 void sf_SysSetSongVolPan(sint32 mode, uint32 channel, sint32 entity, sint32 left, sint16 right)
 {
@@ -5279,11 +5270,7 @@ uint32 sub_800CDE04(void)
     abort();
 }
 
-sint32 sf_EGSDisplayGetAnimSector(sint32 a1)
-{
-    fprintf(stderr, "Untranslated native boundary sub_800CFA20 (SCUS_942.40)\n");
-    abort();
-}
+/* Verified canonical sf_EGSDisplayGetAnimSector is retained in recovered/main_b_guest.c. */
 
 uint32 sub_800CFC9C(void)
 {
@@ -5432,11 +5419,7 @@ sint32 sf_EGSDeviceUnhang(void)
     abort();
 }
 
-sint32 sf_EGSAnimHideDetailDef(sint32 a1)
-{
-    fprintf(stderr, "Untranslated native boundary sub_800D8FD4 (SCUS_942.40)\n");
-    abort();
-}
+/* Verified canonical sf_EGSAnimHideDetailDef is retained in recovered/main_b_guest.c. */
 
 uint32 sf_EGSMathFIX_VectorScaleToLength(void)
 {
