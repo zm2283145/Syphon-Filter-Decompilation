@@ -1645,7 +1645,7 @@ int32_t MovementGobjLookAtFrame(uint8_t * gobj, int32_t * frame, int32_t speed)
 void InterfaceSetChasePointerTarget(int32_t * target)
 {
     extern void * gInterfaceWindow;
-    typedef struct Chase { int32_t x, y, z; uint8_t opaque_0c[40]; uint32_t poly_tag; } Chase;
+    typedef SfMainAChase Chase;
     extern Chase SfInterfaceChasePointer;
     {
         Chase *chase = &SfInterfaceChasePointer;
@@ -2504,7 +2504,7 @@ int16_t * CASGetAnimSequence(uint8_t * obj, int32_t action, int32_t variant)
 /* ParticleFireHide: retail 0x80050078, 156 bytes; prototype 0x80050BA0 (SIPHON.MAP). */
 void ParticleFireHide(int16_t id)
 {
-    typedef struct Particle { uint8_t opaque_00[38]; int16_t next_26; uint8_t opaque_28[64]; } Particle;
+    typedef SfMainAParticle Particle;
     extern Particle SfParticlePool[];
     extern void *ParticleFindGroup(int32_t id);
     extern void ParticleFree(void *owner, void *particle, int32_t flags, int32_t index);
@@ -2524,7 +2524,7 @@ void ParticleFireHide(int16_t id)
 /* ParticleNPCFireHide: retail 0x8005042C, 160 bytes; prototype 0x80050E60 (SIPHON.MAP). */
 void ParticleNPCFireHide(int32_t id)
 {
-    typedef struct Particle { uint8_t opaque_00[38]; int16_t next_26; uint8_t opaque_28[64]; } Particle;
+    typedef SfMainAParticle Particle;
     extern Particle SfParticlePool[];
     extern void *ParticleFindGroup(int32_t id);
     extern void ParticleFree(void *owner, void *particle, int32_t flags, int32_t index);
@@ -2575,7 +2575,7 @@ int32_t GameCameraSetModeFixedDirection(uint8_t enabled, SfAddress object, int8_
 void InterfaceChasePointerOff(void)
 {
     extern void * gInterfaceWindow;
-    typedef struct Chase { int32_t x, y, z; uint8_t opaque_0c[40]; uint32_t poly_tag; } Chase;
+    typedef SfMainAChase Chase;
     extern Chase SfInterfaceChasePointer;
     uint32_t *tag = &SfInterfaceChasePointer.poly_tag;
     SfInterfaceChasePointer.x = 0;
