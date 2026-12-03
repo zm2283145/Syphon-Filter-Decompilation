@@ -60,6 +60,7 @@ game, and a tool in `docs/formats/tools/` does it (or the format is a Sony stand
 | VH / VB / MMD / XH audio | [AUDIO.md](AUDIO.md) | high for VAB/SEQ/SEP (sound-event fields and XH low) | yes: WAV per sample (loops, unity note), MIDI per sequence; XA/STR standard | `rff.py` (split), `sound.py` |
 | Text / fonts | [TEXT.md](TEXT.md) | medium | yes (plain text, font TIMs) | `hog.py`, `tim.py` |
 | Mission text (briefings, objectives) in level overlays | [LEVEL.md](LEVEL.md#sf1-mission-text-briefings-objectives) | high | yes (JSON) | `ovltext.py` |
+| Weapon table (`gWeaponInfo` in the EXE) | [MISC.md](MISC.md#weapon-table-in-the-executable) | high (a few flags open) | documented (32-byte records) | - |
 | DEM demo input | [MISC.md](MISC.md) | high (reader traced) | yes (6-byte pad records, trivial) | - |
 | STR / XA | - | Sony standard | yes (standard tools) | `psxdisc.py --raw-xa` |
 

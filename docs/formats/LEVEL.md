@@ -199,7 +199,7 @@ the prototype, names from `SYPHON.MAP`). Strings are NUL-terminated and stay in 
 |---|---|---|
 | 1 | `iLevFileTextures` | texture animation: s16, s16, u8, u8, s16 n (1..16), 16 x {s16, s16}, 16 x u8 (first n used) |
 | 2 | `iLevFileBriefing` | location, title, date/time strings; u8 n; n page strings |
-| 3 | `iLevFileObjectives` | u8 index (<10), u8 shown at start (`LevelObjectiveAdd`), u8 x4, s16 object (-1 = none), s16, text |
+| 3 | `iLevFileObjectives` | u8 index (<10); u8 shown at start (`LevelObjectiveAdd`); u8 **required** for level completion (`iLevelObjectivesAreComplete`); u8 linked flag bit (0xFF none) and u8 clear-flag switch (`LevelObjectiveComplete` clears that bit of the level-progress mask when the switch is set); u8 **trigger event** compared with the event code passed to `LevelCheckObjectives`; s16 object index (-1 = any) and s16 object subtype (BIN record +0x4A, -1 = any) the event must come from (`LevelCheckObjectives`); text. Field meanings from the SF2 prototype code: medium |
 | 4 | `iLevFileSubobjectives` | u8 objective, u8, u8, 5 strings (first "." = none) |
 | 5 | `iLevFileParameters` | u8 index (<6), u8 active, s16 object, s16, u8, text (mission parameters / fail conditions, e.g. "Protect Chance") |
 | 6 | `iLevFileUseStrings` | s16 use kind (-1 any), s16 object class, s16 subtype (record +0x4A, -1 any), use string, action string ("." = none) - `iUseCheckUseStringTable` |
