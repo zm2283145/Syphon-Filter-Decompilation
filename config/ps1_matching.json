@@ -4982,6 +4982,30 @@
       ],
       "target_sha256": "36adec420df5c5cca671fcbd319560d956ce8193e83d74beee3b9900aaea0dac",
       "prototype": "0x800400D8"
+    },
+    {
+      "name": "InterfaceAnimate",
+      "address": "0x8003B1FC",
+      "size": 168,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "28168a51843b5e421909b56bc8f3c0287ac1828cb66b15bbaf464b4ee6521873",
+      "prototype": "0x8003B90C"
+    },
+    {
+      "name": "CASProcess",
+      "address": "0x80029D88",
+      "size": 184,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "63761defc5df36c032e0cbf8bedb66202f87d9b8519218c90ae706d874019328",
+      "prototype": "0x8002B1FC"
     }
   ],
   "external_functions": [
@@ -8533,6 +8557,57 @@
       "address": "0x80137740",
       "prototype": "0x80119040",
       "size": 6656,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfInterfaceAnimating",
+      "address": "0x801166A8",
+      "size": 1,
+      "access_width": 1,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfInterfaceMode",
+      "address": "0x80115F3C",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "gInterfaceCurrentModeWord",
+      "address": "0x80116984",
+      "prototype": "0x801102C8",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfInterfaceAnimators",
+      "address": "0x80011B8C",
+      "size": 28,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfCASPendingList",
+      "address": "0x80115E40",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfCASNotifyData",
+      "address": "0x8010B5D0",
+      "size": 16,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "gPlayerOffsetWords",
+      "address": "0x80116AB0",
+      "prototype": "0x801103D4",
+      "size": 4,
       "access_width": 4,
       "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
     }
