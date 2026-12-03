@@ -13,7 +13,8 @@ typedef struct SfHAnimation {
 typedef struct SfDamagePoly {
     uint8_t unknown_00[32];
     uint32_t active_20;
-    uint8_t unknown_24[20];
+    void *owner_24;
+    uint8_t unknown_28[16];
 } SfDamagePoly;
 
 typedef struct SfImageSlot {
@@ -49,7 +50,7 @@ int32_t EGSFrameSetRotationMatrix(void *frame, void *reference, void *matrix);
 int32_t EGSFrameSetMatrix(void *frame, void *reference, void *matrix);
 void SoundSeqCallback(int32_t a, int32_t b, int32_t c);
 void EGSFaceListInit(void *list, int32_t count);
-void EGSDisplayPacketAreaFree(SfInfraredPacket *packet);
+void EGSDisplayPacketAreaFree(void);
 
 typedef struct SfAnimDetail {
     uint8_t unknown_00[10];
@@ -68,11 +69,6 @@ typedef struct SfFrameLink {
     struct SfFrameLink *parent;
 } SfFrameLink;
 
-typedef struct SfGLineOwner {
-    uint8_t unknown_00[148];
-    uint32_t lines;
-} SfGLineOwner;
-
 typedef struct SfGLine {
     uint8_t unknown_00[20];
     uint32_t node;
@@ -84,7 +80,16 @@ extern uint16_t gLoadP;
 extern char gErrorString[];
 extern void *gFogHeader;
 extern uint32_t gFogFilePtr[];
-extern void *gXABlock[6];
+typedef struct SfXABlock {
+    int32_t id;
+} SfXABlock;
+
+extern SfXABlock *gXABlock[6];
+#ifndef SF_PS1_MATCHING
+/* PS1 builds get these from sf/upstream_reuse_addresses.h. */
+extern uint32_t gVabBlock[16];
+extern uint32_t gMIDIDesc[6];
+#endif
 
 int32_t EGSFileClose(uint32_t *file);
 int32_t EGSAnimInitBox(SfAnimDetailOwner *owner, void *box);
@@ -111,4 +116,224 @@ void ResetMIDICallback(void);
 void ReverbOff(void);
 void ReverbOn(void);
 
+/* Batch 3-4 views (authored layouts). */
+
+typedef struct SfDisplayView {
+    uint8_t unknown_00[20];
+    int32_t sort_mode_14;
+    uint8_t unknown_18[116];
+    uint32_t list_8c;
+    uint32_t sprites_90;
+    uint32_t glines_94;
+    uint32_t polys_98;
+} SfDisplayView;
+
+typedef struct SfDisplaySprite {
+    uint8_t unknown_00[40];
+    uint32_t node_28;
+} SfDisplaySprite;
+
+typedef struct SfTextureAnimation {
+    uint32_t node;
+} SfTextureAnimation;
+
+typedef struct SfAnimTransform {
+    uint8_t unknown_00[12];
+    void *frame_0c;
+} SfAnimTransform;
+
+typedef struct SfGunFlashOwner {
+    uint8_t unknown_00[16];
+    uint32_t *flash_10;
+} SfGunFlashOwner;
+
+
+
+typedef struct SfOrderingTable {
+    uint32_t first;
+    uint8_t unknown_04[16];
+} SfOrderingTable;
+
+extern uint32_t gTextureAnimationList[];
+extern uint16_t gCameraID;
+extern SfOrderingTable gOtbl[];
+
+void EGSDisplaySetupGTE(void *frame);
+int32_t EGSFastCalculateZ(int32_t x, int32_t y, int32_t z);
+int32_t EGSAnimGunFlash(SfGunFlashOwner *owner, int32_t a1, uint32_t color);
+
+
+
+typedef struct SfSoundBlock {
+    uint8_t unknown_00[8];
+    int32_t vab_08;
+    uint8_t count_0c;
+} SfSoundBlock;
+
+typedef struct SfHMDSector {
+    uint32_t active_00;
+    uint8_t unknown_04[12];
+    struct SfHMDSectorModel *model_10;
+} SfHMDSector;
+
+typedef struct SfHMDSectorModel {
+    uint8_t unknown_00[32];
+    int16_t *sector_20;
+} SfHMDSectorModel;
+
+typedef struct SfNormalFace {
+    uint8_t unknown_00[68];
+    int32_t normal_44[4];
+    uint8_t unit_54;
+} SfNormalFace;
+
+typedef struct SfFaceListUser {
+    uint8_t unknown_00[8];
+    void *anim_08;
+    uint8_t unknown_0c[28];
+} SfFaceListUser;
+
+typedef struct SfCameraAnimView {
+    uint8_t unknown_00[40];
+    uint32_t model_28;
+} SfCameraAnimView;
+
+SF_API extern uint8_t *gObjPlayer;
+extern SfCameraAnimView gCameraAnim;
+extern int32_t gPacketAreaMallocSize;
+extern int32_t gPacketAreaSize;
+extern int32_t gPacketAreaSafeSize;
+extern uint8_t *gOutPacket;
+extern uint8_t *sf_packet_area_end;
+
+void StopAllSoundsInBlock(SfSoundBlock *block);
+int32_t SsVabClose(int16_t vab);
+void GsSetProjection(uint16_t h);
+int32_t EGSDisplayOnScreen(int32_t a, int32_t b);
+int32_t EGSGeometry_UnitVectorToRotationMatrix(int32_t *unit, void *a1, void *a2);
+int32_t EGSGeometry_FaceGetNonUnitNormal(SfNormalFace *face);
+int32_t EGSGeometryINT_VectorGetAngleFromXZPlane(const int32_t *vector, int32_t *angles);
+int32_t EGSFrameCreate(void **frame, void *a1);
+int32_t EGSFrameCreateNode(void *frame, void *a1);
+int32_t EGSMathINT_VectorModulus(int32_t *vector, int32_t *output);
+void FriendlyGobjUnNegateFaceListYs(void *object);
+
+/* Reconstructed routines, batch 2-4. */
+void EGSDisplayGetLoad(uint16_t *c, uint16_t *g, uint16_t *p, char **error);
+void FileCloseFog(void);
+int32_t NextFreeVAB(void);
+int32_t NextFreeMIDI(void);
+int32_t NextFreeXA(void);
+int32_t EGSDisplayAddGLine(SfDisplayView *view, SfGLine *line);
+int32_t EGSAnimHideDetailDef(SfAnimDetail *detail);
+int32_t EGSMath_VectorScaleByPowerOf2(const int32_t *input, int32_t shift, int32_t *output);
+int32_t EGSFrameRotateParentYXZ(SfFrame *frame, void *value);
+int32_t EGSFrameRevolveParentYXZ(SfFrame *frame, void *value);
+int32_t EGSFrameSetRotationParentYXZ(SfFrame *frame, void *value);
+int32_t EGSFrameSetRotationMatrixParent(SfFrame *frame, void *value);
+int32_t EGSFrameSetMatrixParent(SfFrame *frame, void *value);
+int32_t EGSFrameSetPositionParent(SfFrame *frame, const SfVector3 *value);
+int32_t EGSFrameMoveParent(SfFrame *frame, const SfVector3 *value);
+int32_t EGSGeometry_VectorGetXZAngleFromXAxis(const int32_t *vector, int32_t *angle);
+int32_t EGSGeometry_VectorGetXYAngleFromYAxis(const int32_t *vector, int32_t *angle);
+int32_t EGSGeometry_VectorGetYZAngleFromZAxis(const int32_t *vector, int32_t *angle);
+int32_t EGSGeometry_VectorGetXYAngleFromXAxis(const int32_t *vector, int32_t *angle);
+int32_t EGSGeometry_VectorGetYZAngleFromYAxis(const int32_t *vector, int32_t *angle);
+int32_t EGSDisplayDeleteGLine(SfDisplayView *view, SfGLine *line);
+int32_t EGSDisplayAddSprite(SfDisplayView *view, SfDisplaySprite *sprite);
+int32_t EGSDisplayDeleteSprite(SfDisplayView *view, SfDisplaySprite *sprite);
+int32_t EGSDisplayAddPoly(SfDisplayView *view, uint32_t *poly);
+int32_t EGSDisplayDeletePoly(SfDisplayView *view, uint32_t *poly);
+int32_t EGSDisplayStopTextureAnimation(SfTextureAnimation *animation);
+void EGSDisplayFlushCamera(SfDisplayView *view);
+int32_t EGSAnimGetTransformedZ(SfAnimTransform *anim);
+void EGSDisplayBuildPoly3FT(uint32_t *packet, uint32_t color, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+void EGSAnimGunFlash2(SfGunFlashOwner *owner, int32_t a1, uint32_t color);
+SfXABlock *FindXAByID(int32_t id);
+SfHAnimation *FindFreeHAnimation(void);
+void EGSDisplayResetOTs(void);
+void ReleaseOneSoundBlock(SfSoundBlock *block);
+int32_t EGSAnimOnScreen(SfAnim *anim);
+int32_t EGSGeometry_VectorToRotationMatrix(uint32_t vector, void *a1, void *a2);
+int32_t EGSDisplayGetAnimSector(uint32_t anim);
+int32_t EGSGeometryFIX_VectorGetAngleFromYZPlane(SfOffset4 *vector, int32_t *angle);
+int32_t EGSGeometry_FaceGetUnitNormal(SfNormalFace *face);
+int32_t EGSGeometryINT_VectorToAngleYX(const int32_t *vector, int32_t *angles);
+int32_t EGSFrameCreateWithNode(void **frame, void *a1);
+int32_t EGSGeometryINT_GetDistancePointToPoint(const int32_t *a, const int32_t *b, int32_t *distance);
+int32_t EGSGeometryINT_GetXZDistancePoint2Point(const int32_t *a, const int32_t *b, int32_t *distance);
+/* Batch 5-6 views and callees. */
+int32_t PlayMusicUnderscoreVolPan(void *block, int16_t a, int16_t b, int16_t c);
+int32_t EGSGeometry_GetBoundingBox(void *a, void *b, int32_t *box);
+int32_t EGSGeometry_IsIntersectPoint2UnrotBox(void *p, int32_t *box, void *a2, void *a3);
+int32_t EGSGeometry_IsIntersectXZPoint2UnrotBox(const int32_t *p, const int32_t *box, int32_t margin, uint8_t *hit);
+void *FindSoundEvent(int32_t a, int32_t b, int32_t c);
+int32_t RemoveSoundEvent(void *event);
+void SsSetSerialAttr(int8_t s, int8_t attr, int8_t mode);
+void SsSetSerialVol(int8_t s, int16_t l, int16_t r);
+extern int16_t gCurrentMovieVol;
+int32_t EGSMath_RotationMatrixOrthonormalizeYXZ(void *a, void *b);
+void *MatrixNormal_0(void *a, void *b);
+typedef struct SfOrthoFrame {
+    uint8_t unknown_00[32];
+    struct SfOrthoNode *node;
+} SfOrthoFrame;
+typedef struct SfOrthoNode {
+    uint8_t unknown_00[44];
+    uint8_t dirty;
+} SfOrthoNode;
+
+extern int16_t gRevType;
+extern int32_t gHasCD;
+void SsUtReverbOff(void);
+int16_t SsUtSetReverbType(int16_t type);
+void SpuClearReverbWorkArea(int32_t mode);
+void ReleaseAllSoundBlocks(void);
+void UnprepareXA(void);
+void SsEnd(void);
+void SsQuit(void);
+int32_t WhereIsThisFilePlease(char *name);
+void StopSound(void *block, int16_t index);
+void SetSoundNote(void *block, int16_t a, int16_t b, int16_t c, int16_t d);
+typedef struct SfXARegister {
+    int32_t id;
+    char name_04[128];
+    int32_t file_84;
+} SfXARegister;
+
+/* Reconstructed routines, batch 5-6. */
+void PlayMusicUnderscoreVolPanByID(int32_t id, int32_t a, int32_t b, int32_t c);
+void EGSDisplayBuildPoly4FTrans(uint32_t *packet, uint32_t color, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t mode);
+int32_t EGSGeometry_IsIntersectPoint2BoundingBox(void *point, void *a, void *b, void *c, void *d);
+int32_t EGSGeometry_IsIntersectXZPoint2BoundingBox(const int32_t *point, void *a, void *b, int32_t margin, uint8_t *hit);
+void PrepareMovieSound(void);
+int32_t EGSFrameRotationMatrixOrthonormalizeYXZ(SfOrthoFrame *frame);
+int32_t EGSFrameRotationMatrixOrthonormalize(SfOrthoFrame *frame);
+void ShutdownSound(void);
+SfXARegister *SoundRegisterXA(SfXARegister *xa);
+int32_t EGSCollideGetUntransformedBox(const SfAnim *anim, SfBounds *box);
+int32_t EGSDisplayStartTextureAnimation(SfTextureAnimation *animation);
+void SetSoundNoteByNum(uint32_t num, int16_t a, int16_t b, int16_t c, int16_t d);
+
+/* Batch 8-9 views and callees. */
+typedef struct SfSwitch { uint8_t flags; uint8_t pad; int16_t id; } SfSwitch;
+typedef struct SfHAInfo { uint8_t unknown_00[4]; int16_t id_04; } SfHAInfo;
+typedef struct SfHAFrame { uint8_t unknown_00[32]; SfHAInfo **ha_20; } SfHAFrame;
+typedef struct SfMasterAnim { uint8_t unknown_00[32]; void *source_20; } SfMasterAnim;
+typedef struct SfRay { int32_t origin[4]; int32_t direction[4]; } SfRay;
+typedef struct SfRayMatrix { uint8_t unknown_00[20]; int32_t t[3]; } SfRayMatrix;
+SF_API extern int32_t gPlayerOffset;
+void PickupAddUseMsg(int16_t id, int32_t kind);
+void SysPostMessage(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f, int32_t g, int32_t h);
+void *FindMasterAnim(void *a, int32_t b, uint32_t c);
+int32_t EGSGeometry_IsIntersectUnrotBox2UnrotBox(int32_t *a, int32_t *b, int32_t c, uint8_t *d);
+void iSwitchReactivate(SfSwitch *sw);
+int32_t EGSDisplayHAStartUnique(SfHAFrame *frame, void *anim, uint8_t loop);
+SfMasterAnim *EGSAnimCreateMasterAnim(void *source, uint32_t flags);
+void EGSDisplayBuildPoly4GTrans(uint32_t *packet, uint32_t c0, uint32_t xy0, uint32_t c1, uint32_t xy1, uint32_t c2, uint32_t xy2, uint32_t c3, uint32_t xy3, uint32_t mode);
+int32_t EGSGeometry_RayToMatrix(SfRay *ray, void *a1, SfRayMatrix *matrix);
+int32_t EGSGeometry_TransformPoint(const SfVector3 *point, SfMatrix32 *matrix, SfVector3 *output);
+int32_t EGSGeometry_IsIntersectBoundingBox2BoundingBox(void *a, void *b, void *c, void *d, int32_t margin, uint8_t *hit);
+int32_t EGSGeometry_IsIntersectXZUnrotBox2UnrotBox(const int32_t *a, const int32_t *b, int32_t margin, uint8_t *hit);
+int32_t EGSGeometry_IsIntersectXZBoundingBox2BoundingBox(void *a, void *b, void *c, void *d, int32_t margin, uint8_t *hit);
 #endif

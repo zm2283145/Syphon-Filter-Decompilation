@@ -1,0 +1,118 @@
+"""Rebuild published SF1 C at each regional build's addresses.
+
+  python regional/tools/match_regional.py --verify [--version V ...]
+
+Every row of regional/functions/<VERSION>.json names tracked C under
+src/recovered and the regional address/size/fingerprint it must reproduce.
+The same body, headers and compiler profile as the US match are compiled with
+that build's preprocessor switch and linked at the regional address with the
+recorded regional bindings. Any difference fails; nothing is promoted from
+normalized similarity. Rebuilt results go to local/build/regional/<VERSION>/.
+"""
+import argparse
+import json
+import os
+import subprocess
+import sys
+import time
+
+from regional_lib import BUILD, ROOT, defines, ledger_for, load_versions, matching_config, sha, write_json
+from bootstrap_matching import bootstrap, linux_run
+from elf32 import function_bytes, read_elf, write_text_elf
+from matching import compiler_flags_for, linker_script, rodata_status, source_bodies
+from matching_cache import cache_key, remember, reusable, tool_fingerprints
+
+ASSEMBLER_FLAGS = {'-G0', '-G8', '--dont-force-G0', '--expand-div'}
+
+
+def relative(path):
+    return path.relative_to(ROOT).as_posix()
+
+
+def build_version(version, bodies, use_cache=True):
+    ledger = ledger_for(version)
+    config = matching_config(version, ledger)
+    tools = tool_fingerprints(ROOT, {f.get('compiler', version['compiler']) for f in ledger['functions']}
+                              | {version['compiler']})
+    build = BUILD / version['version']
+    rows, rebuilt, started = [], 0, time.perf_counter()
+    for fn in ledger['functions']:
+        name, address = fn['name'], int(fn['address'], 16)
+        compiler = fn.get('compiler', version['compiler'])
+        assembler_flags = fn.get('assembler_flags', [])
+        if not set(assembler_flags) <= ASSEMBLER_FLAGS:
+            raise ValueError('Unsupported matching assembler flag')
+        flags = compiler_flags_for(config, fn)
+        if name not in bodies:
+            raise ValueError(f'{version["version"]}: {name} has no tracked C body')
+        source_path, body = bodies[name]
+        if source_path != fn['source_path']:
+            raise ValueError(f'{version["version"]}: {name} moved to {source_path}; update the regional ledger')
+        directory = build / name
+        directory.mkdir(parents=True, exist_ok=True)
+        source, pp, asm, obj, elf, script = [directory / ('function.' + s) for s in ['c', 'i', 's', 'o', 'elf', 'ld']]
+        source.write_text('#include "sf/recovered.h"\n' + body + '\n', encoding='utf-8', newline='\n')
+        subprocess.run(['cpp', '-P', *defines(version), '-nostdinc', '-Itools/ps1_compat', '-Iinclude',
+                        relative(source), '-o', relative(pp)], cwd=ROOT, check=True)
+        script.write_text(linker_script(config, address), encoding='utf-8', newline='\n')
+        key = cache_key(name, pp.read_bytes(), script.read_text(), compiler, flags,
+                        version['assembler_version'], assembler_flags, tools)
+        hit = use_cache and reusable(directory, key)
+        if not hit:
+            subprocess.run(['local/toolchain/' + compiler + '/cc1', *flags, relative(pp), '-o', relative(asm)],
+                           cwd=ROOT, check=True)
+            with asm.open('rb') as stream:
+                subprocess.run(['python3', 'tools/maspsx_adapter.py', '--aspsx-version=' + version['assembler_version'],
+                                '--run-assembler', *assembler_flags, '-o', relative(obj)], cwd=ROOT, stdin=stream, check=True)
+            subprocess.run(['mipsel-linux-gnu-ld', '-T', relative(script), '-e', name, '-o', relative(elf), relative(obj)],
+                           cwd=ROOT, check=True)
+            rebuilt += 1
+        linked = read_elf(elf)
+        symbols = [s for s in linked['symbols'] if s['name'] == name and s['type'] == 2]
+        if len(symbols) != 1 or symbols[0]['value'] != address:
+            raise ValueError(f'{name}: linker moved the function from its regional address')
+        code = function_bytes(elf, name)
+        exact = len(code) == fn['size'] and sha(code) == fn['target_sha256']
+        rodata = rodata_status(fn, linked['sections'])
+        if exact and rodata and not rodata['exact']:
+            exact = False
+        if not hit:
+            remember(directory, key)
+        write_text_elf(directory / 'base.elf', code, address, name)
+        rows.append(dict(name=name, address=fn['address'], size=fn['size'], compiled_sha256=sha(code), exact=exact))
+        print(f'{version["version"]} {name}: {len(code)} bytes, {"EXACT" if exact else "NONMATCHING"}', flush=True)
+    write_json(build / 'build.json', dict(version=version['version'], functions=rows))
+    bad = [r['name'] for r in rows if not r['exact']]
+    print(f'{version["version"]}: {len(rows) - len(bad)} / {len(rows)} exact, '
+          f'{sum(r["size"] for r in rows if r["exact"])} bytes; {rebuilt} rebuilt in {time.perf_counter() - started:.1f}s',
+          flush=True)
+    return bad
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--version', action='append')
+    parser.add_argument('--verify', action='store_true', help='Fresh rebuild without cache (CI)')
+    parser.add_argument('--worker', action='store_true', help=argparse.SUPPRESS)
+    args = parser.parse_args(argv)
+    versions = load_versions(args.version)
+    if not args.worker:
+        bootstrap()
+        if os.name == 'nt':
+            command = ['python3', 'regional/tools/match_regional.py', '--worker']
+            command += [a for v in args.version or [] for a in ('--version', v)]
+            command += ['--verify'] if args.verify else []
+            linux_run(command)
+            return
+    bodies = source_bodies()
+    failed = {}
+    for version in versions:
+        bad = build_version(version, bodies, use_cache=not args.verify)
+        if bad:
+            failed[version['version']] = bad
+    if failed:
+        raise SystemExit('Regional rebuild differs: ' + json.dumps(failed))
+
+
+if __name__ == '__main__':
+    main()

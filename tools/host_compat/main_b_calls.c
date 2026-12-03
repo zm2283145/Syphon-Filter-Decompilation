@@ -29,7 +29,7 @@ int32_t EGSFrameSetRotationMatrix(void *frame, void *reference, void *matrix) { 
 int32_t EGSFrameSetMatrix(void *frame, void *reference, void *matrix) { (void)frame; (void)reference; (void)matrix; main_b_calls++; return 0; }
 void SoundSeqCallback(int32_t a, int32_t b, int32_t c) { (void)a; (void)b; (void)c; main_b_calls++; }
 void EGSFaceListInit(void *list, int32_t count) { (void)list; (void)count; main_b_calls++; }
-void EGSDisplayPacketAreaFree(SfInfraredPacket *packet) { (void)packet; main_b_calls++; }
+void EGSDisplayPacketAreaFree(void) { main_b_calls++; }
 
 /* Guest-side callee stubs for the main-b guest wrappers (host tests only). */
 static uint32_t main_b_guest_calls;
@@ -75,3 +75,62 @@ SF_TEST_EXPORT int32_t sf_test_main_b_native(uint32_t which)
     }
 }
 SF_TEST_EXPORT uint32_t sf_test_main_b_native_calls(void) { return main_b_calls; }
+
+/* Batch 2-4 host storage and inert native callee stubs. */
+uint16_t gLoadC, gLoadG, gLoadP;
+char gErrorString[4];
+void *gFogHeader;
+uint32_t gFogFilePtr[1];
+SfXABlock *gXABlock[6];
+uint32_t gTextureAnimationList[1];
+uint16_t gCameraID;
+SfOrderingTable gOtbl[4];
+SfCameraAnimView gCameraAnim;
+int32_t gPacketAreaMallocSize, gPacketAreaSize, gPacketAreaSafeSize;
+uint8_t *gOutPacket;
+uint8_t *sf_packet_area_end;
+
+int32_t EGSFileClose(uint32_t *file) { (void)file; main_b_calls++; return 0; }
+int32_t EGSAnimInitBox(SfAnimDetailOwner *owner, void *box) { (void)owner; (void)box; main_b_calls++; return 0; }
+int32_t EGSFrameRevolveYXZ(void *frame, void *reference, void *angles) { (void)frame; (void)reference; (void)angles; main_b_calls++; return 0; }
+void EGSDisplaySetupGTE(void *frame) { (void)frame; main_b_calls++; }
+int32_t EGSFastCalculateZ(int32_t x, int32_t y, int32_t z) { (void)x; (void)y; (void)z; main_b_calls++; return 0; }
+int32_t EGSAnimGunFlash(SfGunFlashOwner *owner, int32_t a1, uint32_t color) { (void)owner; (void)a1; (void)color; main_b_calls++; return 0; }
+int32_t SsVabClose(int16_t vab) { (void)vab; main_b_calls++; return 0; }
+void GsSetProjection(uint16_t h) { (void)h; main_b_calls++; }
+int32_t EGSDisplayOnScreen(int32_t a, int32_t b) { (void)a; (void)b; main_b_calls++; return 0; }
+int32_t EGSGeometry_UnitVectorToRotationMatrix(int32_t *unit, void *a1, void *a2) { (void)unit; (void)a1; (void)a2; main_b_calls++; return 0; }
+int32_t EGSGeometry_FaceGetNonUnitNormal(SfNormalFace *face) { (void)face; main_b_calls++; return 0; }
+int32_t EGSGeometryINT_VectorGetAngleFromXZPlane(const int32_t *vector, int32_t *angles) { (void)vector; (void)angles; main_b_calls++; return 0; }
+int32_t EGSFrameCreate(void **frame, void *a1) { (void)frame; (void)a1; main_b_calls++; return 0; }
+int32_t EGSFrameCreateNode(void *frame, void *a1) { (void)frame; (void)a1; main_b_calls++; return 0; }
+int32_t EGSMathINT_VectorModulus(int32_t *vector, int32_t *output) { (void)vector; (void)output; main_b_calls++; return 0; }
+void FriendlyGobjUnNegateFaceListYs(void *object) { (void)object; main_b_calls++; }
+sint32 sf_EGSAnimInitBox(uint32 a1, uint32 a2) { main_b_record(a1, a2, 0, 0, 0); return 0; }
+int16_t gCurrentMovieVol;
+int16_t gRevType;
+int32_t gHasCD;
+int32_t PlayMusicUnderscoreVolPan(void *block, int16_t a, int16_t b, int16_t c) { (void)block; (void)a; (void)b; (void)c; main_b_calls++; return 0; }
+int32_t EGSGeometry_GetBoundingBox(void *a, void *b, int32_t *box) { (void)a; (void)b; (void)box; main_b_calls++; return 0; }
+int32_t EGSGeometry_IsIntersectPoint2UnrotBox(void *p, int32_t *box, void *a2, void *a3) { (void)p; (void)box; (void)a2; (void)a3; main_b_calls++; return 0; }
+void *FindSoundEvent(int32_t a, int32_t b, int32_t c) { (void)a; (void)b; (void)c; main_b_calls++; return 0; }
+int32_t RemoveSoundEvent(void *event) { (void)event; main_b_calls++; return 0; }
+void SsSetSerialAttr(int8_t s, int8_t attr, int8_t mode) { (void)s; (void)attr; (void)mode; main_b_calls++; }
+void SsSetSerialVol(int8_t s, int16_t l, int16_t r) { (void)s; (void)l; (void)r; main_b_calls++; }
+int32_t EGSMath_RotationMatrixOrthonormalizeYXZ(void *a, void *b) { (void)a; (void)b; main_b_calls++; return 0; }
+void *MatrixNormal_0(void *a, void *b) { (void)a; (void)b; main_b_calls++; return 0; }
+void SsUtReverbOff(void) { main_b_calls++; }
+int16_t SsUtSetReverbType(int16_t type) { (void)type; main_b_calls++; return 0; }
+void SpuClearReverbWorkArea(int32_t mode) { (void)mode; main_b_calls++; }
+void ReleaseAllSoundBlocks(void) { main_b_calls++; }
+void UnprepareXA(void) { main_b_calls++; }
+void SsEnd(void) { main_b_calls++; }
+void SsQuit(void) { main_b_calls++; }
+int32_t WhereIsThisFilePlease(char *name) { (void)name; main_b_calls++; return 0; }
+void StopSound(void *block, int16_t index) { (void)block; (void)index; main_b_calls++; }
+void SetSoundNote(void *block, int16_t a, int16_t b, int16_t c, int16_t d) { (void)block; (void)a; (void)b; (void)c; (void)d; main_b_calls++; }
+void PickupAddUseMsg(int16_t id, int32_t kind) { (void)id; (void)kind; main_b_calls++; }
+
+void *FindMasterAnim(void *a, int32_t b, uint32_t c) { static uint8_t master[64]; (void)a; (void)b; (void)c; main_b_calls++; return master; }
+int32_t EGSGeometry_IsIntersectUnrotBox2UnrotBox(int32_t *a, int32_t *b, int32_t c, uint8_t *d) { (void)a; (void)b; (void)c; (void)d; main_b_calls++; return 0; }uint32_t gVabBlock[16];
+uint32_t gMIDIDesc[6];

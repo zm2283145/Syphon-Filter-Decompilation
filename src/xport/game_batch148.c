@@ -1168,23 +1168,7 @@ sint32 sub_800501F8(sint16 identity)
     return value <= 0xFEFFu;
 }
 
-sint32 sf_EGSGeometryINT_GetXZDistancePoint2Point(uint32 first, uint32 second, uint32 output)
-{
-    uint32 direction[3], left, right;
-    FUNCTION_MARKER(0x800E027Cu, "SCUS_942.40");
-    left = sf_character_event_read(first, 4u);
-    right = sf_character_event_read(second, 4u);
-    direction[0] = left - right;
-    left = sf_character_event_read(first + 4u, 4u);
-    right = sf_character_event_read(second + 4u, 4u);
-    direction[1] = left - right;
-    left = sf_character_event_read(first + 8u, 4u);
-    right = sf_character_event_read(second + 8u, 4u);
-    direction[1] = 0u;
-    direction[2] = left - right;
-    sf_EGSMath_VectorModulus(sf_draft_guest_address(direction), output);
-    return 0;
-}
+/* Verified canonical sf_EGSGeometryINT_GetXZDistancePoint2Point is retained in recovered/main_b_guest.c. */
 
 uint32 sf_TextSetWindowMini(uint8 index, uint8 enabled)
 {
@@ -1295,20 +1279,7 @@ sint32 sub_80020B70(uint32 first, uint32 second, uint32 third)
     return 1;
 }
 
-uint32 sf_EGSCollideGetUntransformedBox(uint32 object, uint32 output)
-{
-    uint32 result, maximum_y, minimum_y;
-    FUNCTION_MARKER(0x800DE824u, "SCUS_942.40");
-    result = sf_EGSAnimGetBox(object, 0u, output);
-    if (!result)
-    {
-        maximum_y = sf_character_event_read(output + 20u, 4u);
-        minimum_y = sf_character_event_read(output + 4u, 4u);
-        sf_character_event_write(output + 4u, 0u - maximum_y, 4u);
-        sf_character_event_write(output + 20u, 0u - minimum_y, 4u);
-    }
-    return result;
-}
+/* Verified canonical sf_EGSCollideGetUntransformedBox is retained in recovered/main_b_guest.c. */
 
 uint32 sub_8002062C(uint32 output)
 {
@@ -1336,25 +1307,9 @@ sint32 sub_80052448(sint32 value)
     return 0x7FFFFFFF;
 }
 
-sint32 sf_EGSFrameSetRotationMatrixParent(sint32 object, uint32 vector)
-{
-    uint32 parent, transform = 0u;
-    FUNCTION_MARKER(0x800DC07Cu, "SCUS_942.40");
-    parent = r_u32((uint32)object + 32u);
-    if (parent)
-        transform = r_u32(parent + 32u);
-    return sf_EGSFrameSetRotationMatrix(object, transform, vector);
-}
+/* Verified canonical sf_EGSFrameSetRotationMatrixParent is retained in recovered/main_b_guest.c. */
 
-sint32 sf_EGSFrameSetPositionParent(uint32 object, uint32 vector)
-{
-    uint32 parent, transform = 0u;
-    FUNCTION_MARKER(0x800DC99Cu, "SCUS_942.40");
-    parent = r_u32(object + 32u);
-    if (parent)
-        transform = r_u32(parent + 32u);
-    return sf_EGSFrameSetPosition(object, (sint32)transform, (sint32)vector);
-}
+/* Verified canonical sf_EGSFrameSetPositionParent is retained in recovered/main_b_guest.c. */
 
 sint32 sub_80065978(uint32 object)
 {
@@ -1463,20 +1418,7 @@ sint32 sub_800CD1EC(uint32 object)
     return 0;
 }
 
-uint32 sf_EGSDisplayBuildPoly3FT(uint32 packet, uint32 colour, uint32 xy0, uint32 uv0, uint32 xy1, uint32 uv1, uint32 xy2, uint32 uv2)
-{
-    FUNCTION_MARKER(0x800C7C6Cu, "SCUS_942.40");
-    w_u32(packet + 8u, 0x07000000u);
-    w_u32(packet + 4u, 0u);
-    w_u32(packet + 12u, colour | 0x24000000u);
-    w_u32(packet + 16u, xy0);
-    w_u32(packet + 20u, uv0);
-    w_u32(packet + 24u, xy1);
-    w_u32(packet + 28u, uv1);
-    w_u32(packet + 32u, xy2);
-    w_u32(packet + 36u, uv2);
-    return 0x24000000u;
-}
+/* Verified canonical sf_EGSDisplayBuildPoly3FT is retained in recovered/main_b_guest.c. */
 
 
 

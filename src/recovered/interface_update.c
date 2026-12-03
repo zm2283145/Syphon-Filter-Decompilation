@@ -48,7 +48,7 @@ void iSetupDirectionSprites(int32_t mode)
     sf_ui_direction_first = (SfUiDirectionSprite *)sf_ui_allocate(5);
 #ifndef SF_PROTOTYPE_19981111
     if (sf_ui_direction_first == NULL)
-        sf_ui_assert(1, NULL, filename, 3149);
+        sf_ui_assert(1, NULL, filename, SF_INTRFACE_LINE(3149));
 #endif
 #ifdef SF_PS1_MATCHING
     sf_ui_direction_first[0] = sf_ui_direction_first[4] = *(const SfUiDirectionSprite *)sf_ui_sprite_get(53);

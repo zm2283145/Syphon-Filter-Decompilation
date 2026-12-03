@@ -876,12 +876,11 @@ void iDestroyDirectionSprites(void)
     extern void * gInterfaceWindow;
     extern SfSpriteRecord44 * SfDirectionSprites;
     extern SfSpriteRecord44 * SfDirectionSpritesExtra;
-    extern void EGSDisplayDeleteSprite(void *window, void *sprite);
     int32_t i;
     for (i = 0; i < 5; i++)
-        EGSDisplayDeleteSprite(gInterfaceWindow, &SfDirectionSprites[i]);
+        EGSDisplayDeleteSprite((SfDisplayView *)gInterfaceWindow, (SfDisplaySprite *)&SfDirectionSprites[i]);
     for (i = 0; i < 8; i++)
-        EGSDisplayDeleteSprite(gInterfaceWindow, &SfDirectionSpritesExtra[i]);
+        EGSDisplayDeleteSprite((SfDisplayView *)gInterfaceWindow, (SfDisplaySprite *)&SfDirectionSpritesExtra[i]);
     SpriteDisposeTemporary(SfDirectionSprites);
     SfDirectionSprites = 0;
 }
@@ -926,10 +925,9 @@ void NPCRethinkNextPoint(uint8_t * npc)
 void InterfacePlaceQuad(uint8_t * poly, uint32_t position, int32_t width, int32_t height)
 {
     extern void * gInterfaceWindow;
-    extern void EGSDisplayAddPoly(void *window, void *poly);
     int16_t *xy = (int16_t *)&position;
     if (*(int32_t *)poly == 0)
-        EGSDisplayAddPoly(gInterfaceWindow, poly);
+        EGSDisplayAddPoly((SfDisplayView *)gInterfaceWindow, (uint32_t *)poly);
     *(uint32_t *)(poly + 16) = ((xy[0] - width) & 0xffff) | ((xy[1] - height) << 16);
     *(uint32_t *)(poly + 20) = ((xy[0] + width) & 0xffff) | ((xy[1] - height) << 16);
     *(uint32_t *)(poly + 24) = ((xy[0] - width) & 0xffff) | ((xy[1] + height) << 16);
@@ -1074,22 +1072,22 @@ int32_t GameCameraSetModeHead(uint8_t enabled, SfAddress object, int8_t option)
 }
 
 /* MovementGobjLookAtGobj: retail 0x80047F74, 68 bytes; prototype 0x80048AB0 (SIPHON.MAP). */
-int32_t MovementGobjLookAtGobj(void * gobj, uint8_t * target)
+int32_t MovementGobjLookAtGobj(void * gobj, uint8_t * target, int32_t speed)
 {
-    extern void MovementGobjLookAtFrame(void *gobj, void *frame);
+    extern int32_t MovementGobjLookAtFrame(uint8_t *gobj, int32_t *frame, int32_t speed);
     if (gobj == 0 || target == 0)
         return 0;
-    MovementGobjLookAtFrame(gobj, *(void **)(*(uint8_t **)(target + 8) + 12));
+    MovementGobjLookAtFrame((uint8_t *)gobj, *(int32_t **)(*(uint8_t **)(target + 8) + 12), speed);
     return 1;
 }
 
 /* MovementGobjLookAtAnim: retail 0x80047FB8, 60 bytes; prototype 0x80048AF4 (SIPHON.MAP). */
-int32_t MovementGobjLookAtAnim(void * gobj, uint8_t * anim)
+int32_t MovementGobjLookAtAnim(void * gobj, uint8_t * anim, int32_t speed)
 {
-    extern void MovementGobjLookAtFrame(void *gobj, void *frame);
+    extern int32_t MovementGobjLookAtFrame(uint8_t *gobj, int32_t *frame, int32_t speed);
     if (gobj == 0 || anim == 0)
         return 0;
-    MovementGobjLookAtFrame(gobj, *(void **)(anim + 12));
+    MovementGobjLookAtFrame((uint8_t *)gobj, *(int32_t **)(anim + 12), speed);
     return 1;
 }
 
@@ -1167,12 +1165,11 @@ void iScrimRemoveVRAMScroll(void)
     extern SfCamera * gCamera;
     typedef struct Poly { uint8_t opaque[32]; } Poly;
     extern Poly mPMI[13];
-    extern void EGSDisplayDeletePoly(void *window, void *poly);
     SfAddress display;
     int32_t i;
     CameraGetDisplay(gCamera, &display);
     for (i = 0; i < 13; i++)
-        EGSDisplayDeletePoly((void *)(uintptr_t)display, &mPMI[i]);
+        EGSDisplayDeletePoly((SfDisplayView *)(uintptr_t)display, (uint32_t *)&mPMI[i]);
 }
 
 /* JoystickGobjTeleport_ByXZLookAtPoint: retail 0x8003966C, 108 bytes; prototype 0x80039D40 (SIPHON.MAP). */
@@ -1186,4 +1183,462 @@ void JoystickGobjTeleport_ByXZLookAtPoint(void * gobj, void * position, void * l
         GameCameraRequestGetBehind();
         JoystickDirInputDeactivate(5, 0);
     }
+}
+
+/* SfSysStateIsPlaying_80016160: retail 0x80016160, 36 bytes; no prototype map counterpart (authored name). */
+int32_t SfSysStateIsPlaying_80016160(void)
+{
+    extern int32_t gSystemState;
+    int32_t state = gSystemState;
+    int32_t result = 0;
+    if (state != 0)
+        result = !((uint32_t)(state - 5) < 2);
+    return result;
+}
+
+/* SfWeaponPlayerValue_800456AC: retail 0x800456AC, 36 bytes; no prototype map counterpart (authored name). */
+int32_t SfWeaponPlayerValue_800456AC(void * gobj)
+{
+    extern uint8_t * gObjPlayer;
+    extern int32_t SfPlayerWeaponValue;
+    if (gobj != gObjPlayer)
+        return 0;
+    return SfPlayerWeaponValue;
+}
+
+/* InterfaceViralRadarInit: retail 0x8003CD50, 124 bytes; prototype 0x8003D3BC (SIPHON.MAP). */
+void InterfaceViralRadarInit(void)
+{
+    extern void * gInterfaceWindow;
+    extern int32_t SfViralRadarOn;
+    typedef struct Poly { uint32_t tag; int32_t code; uint8_t opaque_08[24]; } Poly;
+    extern Poly mBombPoly;
+    Poly *poly = &mBombPoly;
+    EGSDisplayBuildPoly4F((uint32_t)(uintptr_t)poly, 0, 0x04000400, 0x04000400, 0x04000400, 0x04000400);
+    poly->tag = 0;
+    mBombPoly.code = 2;
+    EGSDisplayAddPoly((SfDisplayView *)gInterfaceWindow, (uint32_t *)poly);
+    SfViralRadarOn = 1;
+}
+
+/* GameCameraSetScrimOnFlag: retail 0x80022024, 176 bytes; prototype 0x80023C74 (SIPHON.MAP). */
+void GameCameraSetScrimOnFlag(uint8_t on)
+{
+    extern uint8_t * gLevData;
+    typedef struct Scrim { uint32_t anim; int32_t state; int8_t flag; } Scrim;
+    extern Scrim SfScrimState;
+    extern int32_t GSDeleteAnim(uint32_t animation);
+    if (SfScrimState.flag == -1)
+        return;
+    SfScrimState.flag = on;
+    if (on) {
+        GSAddAnim(SfScrimState.anim);
+        if (*(int16_t *)(gLevData + 84))
+            SfScrimState.state = -1;
+    } else {
+        GSDeleteAnim(SfScrimState.anim);
+        if (SfScrimState.state > 0)
+            iScrimRemoveVRAMScroll();
+        SfScrimState.state = 0;
+    }
+}
+
+/* InterfaceStartCountdown: retail 0x800401A0, 172 bytes; prototype 0x800405AC (SIPHON.MAP). */
+void InterfaceStartCountdown(int16_t seconds, int16_t step, int32_t callback)
+{
+    extern uint16_t SfCountdownTextId;
+    extern int32_t SfCountdownTimer;
+    extern int32_t SfCountdownStep;
+    extern int32_t SfCountdownCallback;
+    extern int32_t SfCountdownState;
+    extern char SfCountdownText[];
+    extern char *gCountdownFmt[];
+    extern int32_t TextAddPersistentString(void *font, void *text, int32_t y, int32_t x);
+    extern void TextSetStringJustification(int32_t id, int32_t justification);
+    extern void SysPostMessage(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f, int32_t g, int32_t h);
+    extern void InterfaceCountdownDisplay(void);
+    SfCountdownCallback = callback;
+    SfCountdownTimer = seconds * 20;
+    SfCountdownStep = step * 20;
+    SfCountdownTextId = (uint16_t)TextAddPersistentString(gCountdownFmt[0], SfCountdownText, -153, 50);
+    TextSetStringJustification(SfCountdownTextId, 0);
+    SysPostMessage(15, 4, 0xfffe, 0xfffe, 0, 0, 0, 0);
+    InterfaceCountdownDisplay();
+    SfCountdownState = 5;
+}
+
+/* MovementGobjSetOrientation: retail 0x80047EC8, 172 bytes; prototype 0x80048A04 (SIPHON.MAP). */
+int32_t MovementGobjSetOrientation(uint8_t * gobj, SfOffset4 * direction, int32_t roll)
+{
+    extern void EGSFrameSetOrientation(void *frame, int32_t mode, void *direction, int32_t roll);
+    uint8_t *movement;
+    if (gobj == 0)
+        return 0;
+    movement = *(uint8_t **)(gobj + 12);
+    if (movement == 0) {
+        EGSFrameSetOrientation(*(void **)(*(uint8_t **)(gobj + 8) + 12), 0, direction, roll);
+    } else {
+        EGSGeometryFIX_VectorGetAngleFromXZPlane(direction, (uint32_t *)(movement + 192));
+        *(int32_t *)(*(uint8_t **)(gobj + 12) + 196) = ratan2((int32_t)direction->word[0], (int32_t)direction->word[2]);
+        *(int32_t *)(*(uint8_t **)(gobj + 12) + 200) = roll;
+    }
+    return 1;
+}
+
+/* DamageShowObjectBulletHole: retail 0x80069BF8, 184 bytes; prototype 0x80068DFC (SIPHON.MAP). */
+void DamageShowObjectBulletHole(int16_t index, void * point, void * normal)
+{
+    extern SfLevelObjectRecord76 * gameObjectsInfo;
+    extern void EGSDisplayRegisterDamage(void *point, void *normal, void *damage, void *texture, void *object);
+    extern uint8_t SfBulletHoleDamage[16];
+    uint8_t *object = *(uint8_t **)((uint8_t *)&gameObjectsInfo[index] + 52);
+    if (object[32] & 0x80) {
+        void *texture = BulletTextureGet((uint32_t)*(int16_t *)(*(uint8_t **)(object + 24) + 2));
+        if (texture != 0 && object[34] != 2)
+            EGSDisplayRegisterDamage(point, normal, SfBulletHoleDamage, texture, object);
+    }
+}
+
+/* NPCPutFireOnNPCHide: retail 0x80058B28, 152 bytes; prototype 0x80059F70 (SIPHON.MAP). */
+void NPCPutFireOnNPCHide(int32_t index)
+{
+    extern SfLevelObjectRecord76 * gameObjectsInfo;
+    extern void ParticleNPCFireHide(int32_t id);
+    uint8_t *npc = *(uint8_t **)((uint8_t *)&gameObjectsInfo[index] + 52);
+    int32_t i;
+    uint8_t *state;
+    for (i = 0; i < 4; i++)
+        ParticleNPCFireHide((int16_t)(*(uint16_t *)(npc + 2) | (i << 12)));
+    state = *(uint8_t **)(npc + 28);
+    if (state != 0)
+        *(uint32_t *)(state + 32) &= ~4u;
+}
+
+/* LOSGetGobjLOSTestPoint: retail 0x8003A2A8, 288 bytes; prototype 0x8003A980 (SIPHON.MAP). */
+void LOSGetGobjLOSTestPoint(void * gobj_view, void * point)
+{
+    typedef struct Matrix { int32_t opaque_00[5]; int32_t x, y, z; } Matrix;
+    uint8_t *gobj = (uint8_t *)gobj_view;
+    int32_t *out = (int32_t *)point;
+    uint8_t *frame;
+    if ((uint8_t)(gobj[34] - 1) < 2 && (*(uint32_t *)(*(uint8_t **)((frame = *(uint8_t **)(gobj + 8)) + 16) + 40) & 0x400000)
+            && !(frame[8] & 0x10) && *(void **)(gobj + 12) != 0) {
+        out[0] = (**(Matrix ***)(frame + 24))->x;
+        out[1] = (**(Matrix ***)(*(uint8_t **)(gobj + 8) + 24))->y;
+        out[2] = (**(Matrix ***)(*(uint8_t **)(gobj + 8) + 24))->z;
+        out[1] = -out[1] - 8;
+    } else {
+        out[0] = (*(Matrix **)(*(uint8_t **)(gobj + 8) + 12))->x;
+        out[1] = (*(Matrix **)(*(uint8_t **)(gobj + 8) + 12))->y;
+        out[2] = (*(Matrix **)(*(uint8_t **)(gobj + 8) + 12))->z;
+        out[1] = -out[1];
+    }
+}
+
+/* PlayerCASInit: retail 0x80023214, 204 bytes; prototype 0x80024F10 (SIPHON.MAP). */
+void PlayerCASInit(uint8_t * gobj, int32_t mode)
+{
+    extern void CASInit(int32_t id, void *table, void *state, int32_t count);
+    extern uint8_t gActionInfo[16];
+    extern uint8_t gCASAnimInfo[16];
+    if (*(void **)(gobj + 16) == 0)
+        CASInit(*(int16_t *)(gobj + 2), gActionInfo, gCASAnimInfo, 20);
+    else
+        CASReset(*(int16_t *)(gobj + 2));
+    (*(uint8_t **)(gobj + 16))[8] = 1;
+    if (mode == 2)
+        (*(uint8_t **)(gobj + 16))[9] = 3;
+    else if (mode == 1)
+        (*(uint8_t **)(gobj + 16))[9] = 2;
+    else if (mode == 0)
+        (*(uint8_t **)(gobj + 16))[9] = 1;
+    else if (mode == 4)
+        (*(uint8_t **)(gobj + 16))[9] = 4;
+}
+
+/* LevelGetGameObjectStartPosition: retail 0x800170D8, 104 bytes; prototype 0x80016DA8 (SIPHON.MAP). */
+int32_t LevelGetGameObjectStartPosition(int32_t index, int32_t * out)
+{
+    extern SfLevelObjectRecord76 * gameObjectsInfo;
+    extern int32_t gLevelGameObjCount;
+    int32_t *start;
+    if (index >= gLevelGameObjCount || index < 0)
+        return 0;
+    start = (int32_t *)((uintptr_t)(index * 76) + (uintptr_t)gameObjectsInfo + 0x18);
+    out[0] = start[0];
+    out[1] = start[1];
+    out[2] = start[2];
+    return 1;
+}
+
+/* getPointActionLink: retail 0x8005B3A4, 148 bytes; prototype 0x8005C570 (SIPHON.MAP). */
+int32_t getPointActionLink(uint8_t * points, uint8_t * npc)
+{
+    uint8_t *point = (uint8_t *)((uintptr_t)((*(uint8_t **)(npc + 28))[67] * 12) + (uintptr_t)points);
+    int32_t i, link, found = -1, last = -1;
+    for (i = 0; i < 3; i++) {
+        link = (int8_t)point[8 + i];
+        if (link >= 0) {
+            last = link;
+            if (((*(uint16_t *)(points + link * 12 + 6) & 0xf00) >> 8) == 1) {
+                found = link;
+                break;
+            }
+        }
+    }
+    if (found < 0)
+        found = last;
+    return found;
+}
+
+/* ObjectSetLights: retail 0x8002BCBC, 260 bytes; prototype 0x8002BEFC (SIPHON.MAP). */
+void ObjectSetLights(int32_t state)
+{
+    extern SfLevelObjectRecord76 * gameObjectsInfo;
+    extern int32_t gLevelGameObjCount;
+    extern SfLevelModelRecord20 * gameObjectsModelInfo;
+    extern void ObjectSetLightState(void *object, int32_t state);
+    int32_t i;
+    for (i = 0; i < gLevelGameObjCount; i++) {
+        SfLevelObjectRecord76 *record = (SfLevelObjectRecord76 *)((uintptr_t)(i * 76) + (uintptr_t)gameObjectsInfo);
+        uint8_t *object = *(uint8_t **)((uint8_t *)record + 52);
+        uint16_t model;
+        if (i == 666)
+            model = 666;
+        else
+            model = gameObjectsModelInfo[record->definition_00].class_00;
+        if (object != 0 && *(int16_t *)(*(uint8_t **)(object + 24) + 8) > 0 && object[34] == 4
+                && (int16_t)model != 20 && (int16_t)model != 40 && (int16_t)model != 109 && (int16_t)model != 52)
+            ObjectSetLightState(object, state);
+    }
+}
+
+/* LOSOverride: retail 0x800628C8, 80 bytes; prototype 0x80062B90 (SIPHON.MAP). */
+void LOSOverride(int32_t * vector)
+{
+    extern int32_t mLosOverride[];
+    if (vector != 0) {
+        int32_t z;
+        mLosOverride[0] = vector[0];
+        mLosOverride[1] = vector[1];
+        z = vector[2];
+        mLosOverride[3] = 1;
+        mLosOverride[2] = z;
+    } else {
+        mLosOverride[3] = 0;
+    }
+}
+
+/* _LOSPointAlongDirection: retail 0x8003A7FC, 192 bytes; prototype 0x8003AF34 (SIPHON.MAP). */
+int32_t _LOSPointAlongDirection(void * los_view)
+{
+    typedef struct Los { int32_t *from; int32_t *to; void *source; void *target; int32_t *direction; void *opaque_14; int32_t distance; } Los;
+    extern int32_t _LOSPoint2Point(void *los);
+    Los *los = (Los *)los_view;
+    int32_t end[3];
+    int32_t delta[3];
+    int32_t *p = delta;
+    p[0] = EGSMathFIXMul(los->direction[0], los->distance);
+    p[1] = EGSMathFIXMul(los->direction[1], los->distance);
+    p[2] = EGSMathFIXMul(los->direction[2], los->distance);
+    end[0] = los->from[0] + delta[0];
+    end[1] = los->from[1] + delta[1];
+    end[2] = los->from[2] + delta[2];
+    los->to = end;
+    return (uint8_t)_LOSPoint2Point(los);
+}
+
+/* _LOSGobjAlongDirection: retail 0x8003AAB0, 216 bytes; prototype 0x8003B1E8 (SIPHON.MAP). */
+int32_t _LOSGobjAlongDirection(void * los_view)
+{
+    typedef struct Los { int32_t *from; int32_t *to; void *source; void *target; int32_t *direction; void *opaque_14; int32_t distance; } Los;
+    extern void LOSGetGobjLOSTestPoint(void *gobj, void *point);
+    extern int32_t _LOSPoint2Point(void *los);
+    Los *los = (Los *)los_view;
+    SfOffset4 start;
+    SfOffset4 end;
+    int32_t delta[3];
+    int32_t *p;
+    uint8_t *gobj = (uint8_t *)los->source;
+    if (gobj == 0 || *(void **)(gobj + 8) == 0)
+        return 0;
+    LOSGetGobjLOSTestPoint(gobj, &start);
+    p = delta;
+    p[0] = EGSMathFIXMul(los->direction[0], los->distance);
+    p[1] = EGSMathFIXMul(los->direction[1], los->distance);
+    p[2] = EGSMathFIXMul(los->direction[2], los->distance);
+    end.word[0] = start.word[0] + delta[0];
+    end.word[1] = start.word[1] + delta[1];
+    end.word[2] = start.word[2] + delta[2];
+    los->from = (int32_t *)&start;
+    los->to = (int32_t *)&end;
+    return (uint8_t)_LOSPoint2Point(los);
+}
+
+/* ParticleSmokeFade: retail 0x80050114, 100 bytes; prototype 0x80050C3C (SIPHON.MAP). */
+int32_t ParticleSmokeFade(int16_t id)
+{
+    extern int rand(void);
+    uint32_t *particle;
+    int32_t result = 0;
+    particle = (uint32_t *)ParticleFindGroup(id);
+    if (particle != 0) {
+        result = rand();
+        *particle = ((result & 31) + 10) | 0x80000000u;
+        result = 1;
+    }
+    return result;
+}
+
+/* ParticleFireFade: retail 0x80050178, 128 bytes; prototype 0x80050CA0 (SIPHON.MAP). */
+int32_t ParticleFireFade(int16_t id)
+{
+    extern int rand(void);
+    uint32_t *particle;
+    int32_t result = 0;
+    particle = (uint32_t *)ParticleFindGroup(id);
+    if (particle != 0) {
+        int32_t time = rand();
+        *particle = (((time & 31) + 10) << 8 | ((rand() & 31) + 10)) | 0x80000000u;
+        result = 1;
+    }
+    return result;
+}
+
+/* ParticleSmoke: retail 0x8004FB1C, 132 bytes; prototype 0x80050674 (SIPHON.MAP). */
+void ParticleSmoke(int32_t x, int32_t y, int32_t unused, int32_t scale, int32_t count)
+{
+    extern int32_t gParticleSmokeSize;
+    extern void *iParticleExplosion(int32_t x, int32_t y, int32_t kind, int32_t count, int32_t life, int32_t scale, int32_t flags);
+    (void)unused;
+    ParticleInitLifeColorNoInfrared(16, 0x808080);
+    gParticleSmokeSize = 16;
+    iParticleExplosion(x, y, 2, count, -1, scale, 0);
+}
+
+/* doPointAction: retail 0x8005C96C, 120 bytes; prototype 0x8005D960 (SIPHON.MAP). */
+void doPointAction(int16_t * npc, int32_t index)
+{
+    typedef struct NPCAction { int16_t action; int16_t pad; void (*callback)(int16_t *npc); int32_t unused; } NPCAction;
+    extern NPCAction NPCActionData[];
+    extern int32_t CASRequestAction(int32_t id, int32_t action);
+    if (NPCActionData[index].action)
+        CASRequestAction(npc[1], NPCActionData[index].action);
+    if (NPCActionData[index].callback)
+        NPCActionData[index].callback(npc);
+}
+
+/* DeactivateSector: retail 0x80081CB4, 264 bytes; prototype 0x8008155C (SIPHON.MAP). */
+void DeactivateSector(int32_t index)
+{
+    extern uint8_t *gTerrSector;
+    extern uint8_t *gTerrainCache;
+    extern int32_t gNumTerrainDataBlocks;
+    extern int32_t gTUTime;
+    extern int32_t gTerrainCacheInactiveBlocks;
+    extern int32_t gTerrainCacheFreeBlocks;
+    typedef struct TerrainBlock { int32_t opaque_00; uint8_t *sector; int32_t opaque_08; int32_t owner; int32_t time; } TerrainBlock;
+    extern int32_t GSDeleteAnim(uint32_t animation);
+    uint8_t *sector = *(uint8_t **)(gTerrSector + index * 60);
+    int32_t i;
+    uint8_t *frame;
+    int32_t flags;
+    for (i = 0; i < gNumTerrainDataBlocks; i++) {
+        TerrainBlock *block = &((TerrainBlock *)gTerrainCache)[i];
+        if (block->sector == sector) {
+            if (block->time == 0) {
+                block->time = gTUTime;
+                gTerrainCacheInactiveBlocks++;
+            } else if (block->time < 0) {
+                block->sector = 0;
+                block->owner = -1;
+                block->time = 1;
+                gTerrainCacheInactiveBlocks++;
+                gTerrainCacheFreeBlocks++;
+            }
+        }
+    }
+    FlushStreamRequests(index);
+    frame = *(uint8_t **)(sector + 16);
+    flags = *(int32_t *)(frame + 32);
+    if ((flags >> 24) == -128)
+        *(int32_t *)(frame + 32) = flags & 0x7fffffff;
+    GSDeleteAnim((uint32_t)(uintptr_t)sector);
+}
+
+/* MovementGobjLookAtPoint: retail 0x80048108, 264 bytes; prototype 0x80048C44 (SIPHON.MAP). */
+int32_t MovementGobjLookAtPoint(uint8_t * gobj, int32_t * point, int32_t speed)
+{
+    extern void EGSFrameLookAtPoint(void *frame, int32_t mode, int32_t *point, int32_t speed);
+    SfOffset4 position;
+    SfOffset4 delta;
+    uint8_t *movement;
+    if (gobj == 0)
+        return 0;
+    movement = *(uint8_t **)(gobj + 12);
+    if (movement == 0) {
+        EGSFrameLookAtPoint(*(void **)(*(uint8_t **)(gobj + 8) + 12), 0, point, speed);
+    } else {
+    position = *(SfOffset4 *)movement;
+    delta.word[0] = point[0] - position.word[0];
+    delta.word[1] = point[1] - position.word[1];
+    delta.word[2] = point[2] - position.word[2];
+    EGSGeometryFIX_VectorGetAngleFromXZPlane(&delta, (uint32_t *)(*(uint8_t **)(gobj + 12) + 192));
+    *(int32_t *)(*(uint8_t **)(gobj + 12) + 196) = ratan2(delta.word[0], delta.word[2]);
+    *(int32_t *)(*(uint8_t **)(gobj + 12) + 200) = speed;
+    }
+    return 1;
+}
+
+/* SetupMultiTextures: retail 0x80039E38, 296 bytes; prototype 0x8003A510 (SIPHON.MAP). */
+uint8_t SetupMultiTextures(void * archive, int16_t count, void * list)
+{
+    typedef struct TextureSet { int16_t count; int16_t pad; uint8_t **names; SfSpriteRecord44 *sprites; } TextureSet;
+    extern int32_t EGSTextureLoad(SfSpriteRecord44 *sprite);
+    TextureSet *set = (TextureSet *)list;
+    uint8_t ok = 1;
+    int32_t i, j, n;
+    for (j = 0; j < count; j++) {
+        n = set[j].count;
+        for (i = 0; i < n; i++) {
+            TextureSet *entry = &set[j];
+            if (*entry->names[i] != 0) {
+                ok = (uint8_t)SpriteInitTextureRam((uint32_t)(uintptr_t)archive, (uint32_t)(uintptr_t)entry->names[i], &entry->sprites[i]);
+                if (ok) {
+                    if (EGSTextureLoad(&entry->sprites[i]))
+                        ok = 0;
+                }
+            }
+        }
+    }
+    return ok;
+}
+
+/* MovementGobjLookAtFrame: retail 0x80047FF4, 276 bytes; prototype 0x80048B30 (SIPHON.MAP). */
+int32_t MovementGobjLookAtFrame(uint8_t * gobj, int32_t * frame, int32_t speed)
+{
+    extern void EGSFrameLookAt(void *frame, int32_t *target, int32_t speed);
+    SfOffset4 position;
+    SfOffset4 target;
+    SfOffset4 delta;
+    uint8_t *movement;
+    if (gobj == 0 || frame == 0)
+        return 0;
+    movement = *(uint8_t **)(gobj + 12);
+    if (movement == 0) {
+        EGSFrameLookAt(*(void **)(*(uint8_t **)(gobj + 8) + 12), frame, speed);
+    } else {
+    position = *(SfOffset4 *)movement;
+    target.word[0] = frame[5];
+    target.word[1] = frame[6];
+    target.word[2] = frame[7];
+    target.word[1] = (uint32_t)-(int32_t)target.word[1];
+    delta.word[0] = target.word[0] - position.word[0];
+    delta.word[1] = target.word[1] - position.word[1];
+    delta.word[2] = target.word[2] - position.word[2];
+    EGSGeometryFIX_VectorGetAngleFromXZPlane(&delta, (uint32_t *)(*(uint8_t **)(gobj + 12) + 192));
+    *(int32_t *)(*(uint8_t **)(gobj + 12) + 196) = ratan2(delta.word[0], delta.word[2]);
+    *(int32_t *)(*(uint8_t **)(gobj + 12) + 200) = speed;
+    }
+    return 1;
 }

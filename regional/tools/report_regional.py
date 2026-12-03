@@ -1,0 +1,150 @@
+"""Generate (locally) or verify (CI) the per-build regional objdiff reports.
+
+  python regional/tools/report_regional.py --generate --version V   needs the regional EXE
+  python regional/tools/report_regional.py --verify [--version V]   ROM-free; after match_regional --verify
+
+Reports live in regional/progress/<VERSION>/ with a provenance digest over the
+regional inputs only (versions.json, the build's ledger and inventory, and
+these tools). US source work therefore never stales a regional report; the
+CI rebuild by match_regional.py is what proves the recorded C still matches.
+"""
+import argparse
+import json
+import os
+import subprocess
+import sys
+
+from regional_lib import (BUILD, PROGRESS, ROOT, digest, ledger_for, load_versions, matching_config, read_json,
+                          sha, write_json)
+from bootstrap_matching import bootstrap
+from bytematch import validate_report
+from compare_builds import exe_info
+from elf32 import write_text_elf
+from matching import coverage, function_spans
+
+
+def relative(path):
+    return path.relative_to(ROOT).as_posix()
+
+
+def summary(version, report, ledger):
+    measures = report['measures']
+    exact = {f['name'] for f in ledger['functions']}
+    matched = int(measures.get('matched_code', 0))
+    if matched != sum(f['size'] for f in ledger['functions']):
+        raise ValueError(version['version'] + ': objdiff matched bytes differ from the regional ledger')
+    if int(measures['total_code']) != version['text_size'] - sum(a['size'] for a in version.get('embedded_assets', [])):
+        raise ValueError(version['version'] + ': objdiff denominator differs from the regional code scope')
+    return dict(version=version['version'], verified_us_commit=ledger.get('verified_us_commit'),
+                main_code_bytes=int(measures['total_code']), main_matched_bytes=matched,
+                matched_functions=len(exact), provisional_functions=int(measures.get('total_functions', 0)))
+
+
+def generate(version, executable):
+    ledger = ledger_for(version)
+    config = matching_config(version, ledger)
+    image = executable.read_bytes()
+    if sha(image) != version['executable_sha256'] or image[:8] != b'PS-X EXE':
+        raise ValueError('Supply the hash-checked regional PS-X executable')
+    if exe_info(executable)['gp'] != int(version['global_pointer'], 16):
+        raise ValueError('Regional global pointer differs from executable startup')
+    load = int.from_bytes(image[0x18:0x1c], 'little')
+    extract = lambda address, size: image[0x800 + address - load:0x800 + address - load + size]
+    if sha(extract(int(version['text_start'], 16), version['text_size'])) != version['text_sha256']:
+        raise ValueError('Regional code scope hash mismatch')
+    built = read_json(BUILD / version['version'] / 'build.json')
+    exact = {r['name'] for r in built['functions'] if r['exact']}
+    missing = [f['name'] for f in ledger['functions'] if f['name'] not in exact]
+    if missing:
+        raise ValueError('Run match_regional.py first; not exact: ' + ', '.join(missing))
+    build = BUILD / version['version']
+    rows = {f['name']: f for f in ledger['functions']}
+    spans = function_spans(config)
+    units = []
+    for slot in coverage(config):
+        name, address = slot['name'], slot['address']
+        code = extract(address, slot['size'])
+        if slot['recovered'] and sha(code) != slot['target_sha256']:
+            raise ValueError(f'Target fingerprint mismatch: {name}')
+        target = build / name / 'target.elf'
+        target.parent.mkdir(parents=True, exist_ok=True)
+        entries = [(s['name'], s['address'] - address, s['size']) for s in spans
+                   if address <= s['address'] < address + slot['size']]
+        if sum(size for _, _, size in entries) != slot['size']:
+            raise ValueError('Regional inventory left a hole in the scoped code')
+        write_text_elf(target, code, address, functions=entries)
+        unit = dict(name='core/' + name, target_path=str(target.resolve()),
+                    metadata=dict(source_path=rows[name]['source_path'] if slot['recovered'] else 'src/xport',
+                                  complete=False, progress_categories=['core']))
+        if slot['recovered']:
+            unit['base_path'] = str((build / name / 'base.elf').resolve())
+        units.append(unit)
+    project = dict(build_target=False, build_base=False, units=units,
+                   progress_categories=[dict(id='core', name='Main executable')])
+    write_json(build / 'objdiff.json', project)
+    report_path = build / 'report.json'
+    subprocess.run([str(bootstrap()), 'report', 'generate', '-p', str(build), '-o', str(report_path),
+                    '-f', 'json-pretty'], check=True, cwd=ROOT)
+    raw = report_path.read_bytes().replace(b'\r\n', b'\n')
+    report = json.loads(raw)
+    validate_report(report, ROOT)
+    result = summary(version, report, ledger)
+    folder = PROGRESS / version['version']
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / 'report.json').write_bytes(raw)
+    write_json(folder / 'build.json', result)
+    write_json(folder / 'provenance.json', provenance(version, raw))
+    print(f'{version["version"]}: {result["main_matched_bytes"]} / {result["main_code_bytes"]} exact bytes, '
+          f'{result["matched_functions"]} functions (US commit {result["verified_us_commit"]})', flush=True)
+
+
+def provenance(version, raw):
+    return dict(report_sha256=sha(raw), regional_digest=digest(version['version']),
+                executable_sha256=version['executable_sha256'], text_start=version['text_start'],
+                text_end_exclusive=version['text_end_exclusive'], text_sha256=version['text_sha256'])
+
+
+def verify(version):
+    folder = PROGRESS / version['version']
+    raw = (folder / 'report.json').read_bytes().replace(b'\r\n', b'\n')
+    if read_json(folder / 'provenance.json') != provenance(version, raw):
+        raise ValueError(version['version'] + ': regional report provenance is stale; regenerate it')
+    ledger = ledger_for(version)
+    report = json.loads(raw)
+    available = validate_report(report, ROOT)
+    result = summary(version, report, ledger)
+    if result != read_json(folder / 'build.json'):
+        raise ValueError(version['version'] + ': build summary differs')
+    built = read_json(BUILD / version['version'] / 'build.json')
+    if sorted((r['name'], r['compiled_sha256']) for r in built['functions'] if r['exact']) != sorted(
+            (f['name'], f['target_sha256']) for f in ledger['functions']):
+        raise ValueError(version['version'] + ': rebuilt code differs from the regional ledger')
+    out = ROOT / 'local/build/bytematch' / version['version']
+    out.mkdir(parents=True, exist_ok=True)
+    (out / 'report.json').write_bytes(raw)
+    functional = [dict(name=f['name'], confidence='high') for f in ledger['functions'] if f['name'] in available]
+    write_json(out / 'functional.json', dict(functions=functional))
+    print(f'{version["version"]}: verified regional report, {result["main_matched_bytes"]} / '
+          f'{result["main_code_bytes"]} exact bytes', flush=True)
+    return out
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--version', action='append')
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--generate', action='store_true')
+    mode.add_argument('--verify', action='store_true')
+    args = parser.parse_args(argv)
+    for version in load_versions(args.version):
+        if args.generate:
+            generate(version, ROOT / version['executable'])
+        else:
+            verify(version)
+    if args.verify and os.environ.get('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as stream:
+            stream.write('ready=true\n')
+
+
+if __name__ == '__main__':
+    main()

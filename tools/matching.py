@@ -21,6 +21,7 @@ from organize_xport import functions
 from overlay_scopes import build_report_units, check_scoped_report, progress_categories
 from main_data import build_data_units, core_split_points, core_unit_categories, load_main_data
 from sdk_functions import build_sdk_bases, load_sdk_functions
+from embedded_assets import core_code_size, embedded_asset_ranges, verify_embedded_assets
 from matching_cache import cache_key, remember, reusable, tool_fingerprints
 
 BUILD = ROOT / 'local/build/ps1'
@@ -73,18 +74,22 @@ def coverage(config):
         raise ValueError('Invalid main code boundaries')
     cursor, slots = start, []
     # Category boundaries (SDK library code) split unknown ranges, never functions.
-    splits = [a for a in core_split_points(load_main_data(config)) if start < a < end]
+    assets = embedded_asset_ranges(config)
+    splits = sorted({a for a in core_split_points(load_main_data(config)) if start < a < end}
+                    | {a for r in assets for a in r if start < a < end})
 
     def unknown(begin, stop):
         for point in [p for p in splits if begin < p < stop] + [stop]:
-            slots.append(dict(name=f'__unrecovered_range_{begin:08X}', address=begin, size=point-begin, recovered=False))
+            # Documented embedded assets (not code) are outside the code denominator.
+            if not any(a <= begin and point <= b for a, b in assets):
+                slots.append(dict(name=f'__unrecovered_range_{begin:08X}', address=begin, size=point-begin, recovered=False))
             begin = point
     for item in sorted(config['functions'] + load_sdk_functions(config), key=lambda f: int(f['address'], 16)):
         address, size = int(item['address'], 16), item['size']
         if address < cursor or address + size > end or size <= 0 or size % 4 or address % 4:
             raise ValueError('Overlapping, unaligned or out-of-scope function')
-        if any(address < p < address + size for p in splits):
-            raise ValueError('A reconstructed function straddles a category boundary')
+        if any(address < p < address + size for p in splits) or any(a < address + size and address < b for a, b in assets):
+            raise ValueError('A reconstructed function straddles a category boundary or an embedded asset')
         if cursor < address:
             unknown(cursor, address)
         slots.append(dict(item, address=address, recovered=True))
@@ -121,8 +126,16 @@ def function_spans(config, root=None):
     recovered = {int(f['address'], 16): f for f in config['functions'] + load_sdk_functions(config, root)}
     if recovered.keys() - set(addresses):
         raise ValueError('Function inventory omitted reconstructed entries')
+    assets = embedded_asset_ranges(config)
+    if any(a <= x < b for x in addresses for a, b in assets):
+        raise ValueError('Function inventory places an entry inside an embedded asset')
+    # Code resumes after each embedded asset: a provisional entry at its end unless one exists.
+    resumes = {b: dict(name=f'sub_{b:08X}') for _, b in assets if b < end and b not in addresses}
+    merged = sorted([(a, e) for a, e in zip(addresses, entries)] + list(resumes.items()), key=lambda item: item[0])
+    addresses, entries = [a for a, _ in merged], [e for _, e in merged]
     spans, names = [], set()
     for entry, address, following in zip(entries, addresses, addresses[1:] + [end]):
+        following = min([following] + [a for a, _ in assets if address < a < following])
         size = following - address
         fn = recovered.get(address)
         if fn and fn['size'] != size:
@@ -225,9 +238,9 @@ def compile_slots(config, use_cache=True):
     if requested - compilers:
         raise ValueError('Matching compiler must identify a pinned toolchain')
     tools = tool_fingerprints(ROOT, requested)
-    rows, rebuilt, reused = [], 0, 0
     started = time.perf_counter()
-    for fn in config['functions']:
+
+    def build_one(fn):
         name, address = fn['name'], int(fn['address'], 16)
         compiler = fn.get('compiler', config['compiler'])
         if compiler not in compilers:
@@ -244,17 +257,17 @@ def compile_slots(config, use_cache=True):
         subprocess.run(['cpp', '-P', *defines, '-nostdinc', '-Itools/ps1_compat', '-Iinclude', relative(source), '-o', relative(pp)], cwd=ROOT, check=True)
         # SUBALIGN is essential: original function starts need only 4-byte alignment.
         script.write_text(linker_script(config, address), newline='\n')
-        key = cache_key(name, pp.read_bytes(), script.read_text(), compiler, compiler_flags,
+        # The cache covers only compile+assemble (function.o). The object is
+        # always relinked with the complete current linker script, so config
+        # bindings never invalidate unrelated slots and never go stale.
+        key = cache_key(name, pp.read_bytes(), 'object-only', compiler, compiler_flags,
                         config['assembler_version'], assembler_flags, tools)
-        hit = use_cache and reusable(directory, key)
+        hit = use_cache and reusable(directory, key, 'function.o')
         if not hit:
             subprocess.run(['local/toolchain/' + compiler + '/cc1', *compiler_flags, relative(pp), '-o', relative(asm)], cwd=ROOT, check=True)
             with asm.open('rb') as input_file:
                 subprocess.run(['python3', 'tools/maspsx_adapter.py', '--aspsx-version=' + config['assembler_version'], '--run-assembler', *assembler_flags, '-o', relative(obj)], cwd=ROOT, stdin=input_file, check=True)
-            subprocess.run(['mipsel-linux-gnu-ld', '-T', relative(script), '-e', name, '-o', relative(elf), relative(obj)], cwd=ROOT, check=True)
-            rebuilt += 1
-        else:
-            reused += 1
+        subprocess.run(['mipsel-linux-gnu-ld', '-T', relative(script), '-e', name, '-o', relative(elf), relative(obj)], cwd=ROOT, check=True)
         linked = read_elf(elf)
         symbols = [s for s in linked['symbols'] if s['name'] == name and s['type'] == 2]
         if len(symbols) != 1 or symbols[0]['value'] != address:
@@ -268,14 +281,27 @@ def compile_slots(config, use_cache=True):
         if exact and rodata and not rodata['exact']:
             raise ValueError(f'{name}: code matches but compiler-generated read-only data differs')
         if not hit:
-            remember(directory, key)
+            remember(directory, key, 'function.o')
         row = dict(name=name, source_path=source_path, compiler=compiler, compiler_extra_flags=fn.get('compiler_extra_flags', []), assembler_flags=assembler_flags, address=fn['address'], target_size=fn['size'], compiled_size=len(code), compiled_sha256=compiled_sha, exact=exact)
         if rodata:
             row['rodata'] = rodata
-        rows.append(row)
         # Objdiff sees the full function symbol, without alignment padding.
         write_text_elf(directory / 'base.elf', code, address, name)
-        print(f'{name}: {len(code)} bytes, {"EXACT" if exact else "nonmatching"}{" (cached)" if hit else ""}', flush=True)
+        return row, hit, f'{name}: {len(code)} bytes, {"EXACT" if exact else "nonmatching"}{" (cached)" if hit else ""}'
+
+    # Independent slots (one directory each); results keep config order.
+    import concurrent.futures
+    import os
+    jobs = max(1, int(os.environ.get('SF_MATCHING_JOBS', '3')))
+    rows, rebuilt, reused = [], 0, 0
+    with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
+        for row, hit, line in pool.map(build_one, config['functions']):
+            rows.append(row)
+            if hit:
+                reused += 1
+            else:
+                rebuilt += 1
+            print(line, flush=True)
     ledger = dict(version=config['version'], source_digest=source_digest(), functions=rows)
     from overlay_matching import compile_matching
     overlay = compile_matching(config, build, use_cache=use_cache)
@@ -346,6 +372,7 @@ def generate(config, ledger, objdiff, executable):
         return image[offset:offset+size]
     if sha(extract(int(config['text_start'], 16), config['text_size'])) != config['text_sha256']:
         raise ValueError('Main code hash mismatch')
+    verify_embedded_assets(config, extract)
     for fn in config['functions']:
         if spec := fn.get('rodata'):
             if sha(extract(int(spec['address'], 16), spec['size'])) != spec['target_sha256']:
@@ -396,7 +423,7 @@ def generate(config, ledger, objdiff, executable):
     subprocess.run([sys.executable, 'tools/bytematch.py', '--version', config['version'], '--stage-report', str(report_path)], check=True, cwd=ROOT)
     core_matched = sum(row['target_size'] for row in ledger['functions'] if row['exact'])
     overlay_matched = sum(row['size'] for row in ledger.get('overlay_matching', {}).get('functions', []))
-    print(f"Exact main code: {core_matched} / {config['text_size']} bytes; "
+    print(f"Exact main code: {core_matched} / {core_code_size(config)} bytes; "
           f"exact overlay code: {overlay_matched} bytes in separate Code/Data categories.")
 
 
