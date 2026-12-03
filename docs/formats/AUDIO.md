@@ -33,7 +33,7 @@ first 16 bytes are re-used:
 | 0x0C | u8 number of sound events | (VAB `fsize`, unused) |
 | 0x10.. | standard VAB header (`0xEEEE`, ps, ts, vs, mvol, pan, ...) | unchanged |
 
-Sound-event table: `count` entries of 24 bytes, saved and restored around the libsnd
+Sound-event table: `count` entries of 24 bytes, stored in the unused tail of the 128-slot program table (e.g. `RC.VH` +0x410), saved and restored around the libsnd
 call. Fields as read by `PlaySoundVolPan` (prototype 0x800BB3F0) - **confidence low**:
 
 | Off | Size | Use |
@@ -49,7 +49,7 @@ call. Fields as read by `PlaySoundVolPan` (prototype 0x800BB3F0) - **confidence 
 | 0x0E | u16 | default pan (copied to 0x0A) |
 | 0x12 | u8 | pan / volume curve parameter (`GetVolumesFromPan`) |
 | 0x14 | u32 | SPU voice bit field (`GetVoiceFromField`) |
-| 0x18 | u16 | flags (reverb, looping?) |
+| 0x10-0x17 | | further fields (0xFF at +0x10 in all PARK entries); an entry is 24 bytes, so nothing lies at +0x18 |
 ## .MMD / MIDI section - sequence block
 Used for `MI.MMD` in the VH HOG and for the third section of `SLF.RFF`
 (`SoundRegisterMIDI`):
@@ -76,6 +76,22 @@ Every sequence gets `SoundSeqCallback` as libsnd mark callback (music excite lev
 
 Clip selection uses `xaLevelStartIndex` (per-level base) plus channel numbers
 (`SysPlayXA`, `PlayXA`, `NPCPlayRandXA`); exact clip/channel table not decoded.
+
+## SEQ / SEP layout (for conversion)
+`pQES` then, for a SEP, u16 version 0 and per sequence `u16 id; u16 resolution; u24 tempo
+(us per quarter); u8 rhythm[2]; u32 data size` + events, all big-endian; a single SEQ has
+`u32 version 1; u16 resolution; u24 tempo; u8 rhythm[2]` + events up to `FF 2F 00`. The
+events are standard MIDI with running status (note-off as note-on velocity 0) and Sony
+NRPN loop/marker controllers (`CC 99/98/6`).
+
+## Extraction - `docs/formats/tools/sound.py`
+* `sound.py bank NAME.VH NAME.VB -o DIR`: one WAV per VAG (VAG sizes from the VAB size table)
+  with a `smpl` chunk (unity note = centre note of the first tone using it, loop points from
+  the ADPCM loop flags); the sample rate is 44.1 kHz shifted from the centre note to the key
+  when the tone maps a single key (sound effects). A JSON lists programs, tones and the
+  sound-event table.
+* `sound.py midi MI.MMD -o DIR` (also the SLF music section): one standard MIDI file per
+  sequence (SEQ or SEP), tempo from the SEQ header. Checked on every PARK bank / sequence.
 
 ## Open questions
 - Sound-event entry fields; mapping of `PlaySoundVolPanByID` IDs to events.
