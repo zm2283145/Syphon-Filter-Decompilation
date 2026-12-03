@@ -1861,12 +1861,12 @@ uint8_t SysGetMovieStatus(void)
 /* DataStreamCallback: retail 0x8008250C, 92 bytes; prototype 0x80081D78 (SIPHON.MAP). */
 void DataStreamCallback(uint32_t * request)
 {
-    extern uint8_t tcOverlay;
+    extern char tcOverlay[];
     void (*callback)(uint32_t) = (void (*)(uint32_t))(uintptr_t)request[5];
     if (callback != 0)
         callback(request[6]);
     if ((request[6] >> 24) == 0xFF)
-        tcOverlay = (uint8_t)request[6];
+        tcOverlay[0] = (char)request[6];
 }
 
 /* DataStream: retail 0x80082568, 164 bytes; prototype 0x80081DD4 (SIPHON.MAP). */
@@ -2216,4 +2216,110 @@ void InterfaceHealthMeterTexture(uint8_t * texture)
     }
     SfHealthMeterClut[205] = (int16_t)(SfHealthMeterClut[205] & 0x7FFF);
 #undef SF_METER_COPY
+}
+
+/* StreamVramPage: retail 0x8008040C, 136 bytes; prototype 0x8007FB8C (SIPHON.MAP). */
+void StreamVramPage(int32_t page, int32_t row)
+{
+    extern uint32_t gTextureCache;
+    extern uint8_t gVRAMMap[];
+    extern int32_t CdPosToInt(void *position);
+    extern uint32_t *StreamRequest(uint32_t destination, int32_t sector, uint32_t sectors, int32_t flags, void *callback, uint32_t context);
+    extern void VramSwap(void *request);
+    extern void SysLoadTextureCacheOverlay(const char *name, uint32_t flags);
+    uint8_t *entry = gVRAMMap + row * 0x210 + page * 0x10;
+    StreamRequest(gTextureCache, CdPosToInt(entry + 4), 16, 0, (void *)VramSwap, page + (row << 5));
+    SysLoadTextureCacheOverlay(0, 0);
+}
+
+/* SysLoadTextureCacheOverlay: retail 0x80015B68, 132 bytes; prototype 0x80015808 (SIPHON.MAP). */
+void SysLoadTextureCacheOverlay(const char * name, uint32_t flags)
+{
+    extern char tcOverlay[];
+    extern uint8_t SfOverlayLoadBase[];
+    extern void SysLoadOverlay(const char *name, void *base, int32_t flags);
+#ifdef SF_PS1_MATCHING
+    extern int strcmp(const char *a, const char *b);
+    extern char *strcpy(char *dest, const char *source);
+#else
+#define strcmp sf_main_a_host_strcmp
+#define strcpy sf_main_a_host_strcpy
+#endif
+    if (name == 0) {
+        tcOverlay[0] = 0;
+    } else if (strcmp(name, tcOverlay)) {
+        SysLoadOverlay(name, SfOverlayLoadBase, (uint8_t)flags);
+        strcpy(tcOverlay, name);
+    }
+#ifndef SF_PS1_MATCHING
+#undef strcmp
+#undef strcpy
+#endif
+}
+
+/* NPCSwitch: retail 0x8005B4F4, 332 bytes; prototype 0x8005C6C0 (SIPHON.MAP). */
+void NPCSwitch(uint8_t * npc)
+{
+    extern SfLevelObjectRecord76 * gameObjectsInfo;
+    extern int16_t gSysInfo;
+    extern void CASRequestAction(int32_t id, int32_t action);
+    extern void SysPostMessage(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f, int32_t g, int32_t h);
+    uint8_t *record = (uint8_t *)((uintptr_t)(*(int16_t *)(npc + 2) * 76) + (uintptr_t)gameObjectsInfo);
+    int32_t target = *(int32_t *)(record + 48);
+    uint8_t *gobj = *(uint8_t **)((uint8_t *)&gameObjectsInfo[target] + 52);
+    if (gobj != 0 && !(gobj[1] & 0x80)) {
+        int32_t *vector = *(int32_t **)(npc + 28);
+        EGSGeometryFIX_VectorGetAngleFromXZPlane((SfOffset4 *)vector, (uint32_t *)(*(uint8_t **)(npc + 12) + 192));
+        *(int32_t *)(*(uint8_t **)(npc + 12) + 196) = ratan2((*(int32_t **)(npc + 28))[0], (*(int32_t **)(npc + 28))[2]);
+        *(int32_t *)(*(uint8_t **)(npc + 12) + 200) = 0;
+        CASRequestAction(*(int16_t *)(npc + 2), 47);
+        SysPostMessage(20, 3, *(int16_t *)(npc + 2), target, 0, 0, 0, 0);
+        if (gSysInfo == 13 && (*(uint32_t *)(*(uint8_t **)(npc + 28) + 32) & 1)) {
+            *(uint32_t *)(*(uint8_t **)(npc + 28) + 32) &= ~1u;
+            (*(uint8_t **)(npc + 28))[71] = 9;
+        }
+    }
+}
+
+/* DamageShowFlakJacketMsg: retail 0x80068720, 80 bytes; prototype 0x80067AD0 (SIPHON.MAP). */
+void DamageShowFlakJacketMsg(uint16_t id)
+{
+    extern int16_t gSysInfo;
+    extern char *gUseMsgs[];
+    extern char * gBodyArmorHitMsg;
+    extern void TextAddMarker(int32_t id, void *text, int32_t time, int32_t flags);
+    char *message;
+    uint32_t key = id;
+    if (gSysInfo != 4)
+        message = gUseMsgs[24];
+    else
+        message = gBodyArmorHitMsg;
+    TextAddMarker(key, message, 40, 0);
+}
+
+/* SysSetSongVolPan: retail 0x8006BFF0, 204 bytes; prototype 0x8006A9C0 (SIPHON.MAP). */
+void SysSetSongVolPan(int32_t bank, int32_t sound, int32_t a2, int32_t vol_override, int32_t pan_override)
+{
+    extern int32_t SfSongHandles[];
+    extern void iSndCalcVolPan(int32_t bank, int32_t sound, int32_t a2, int32_t a3, int16_t *vol, int16_t *pan);
+    extern void SetSoundPan(int32_t handle, int32_t sound, int32_t pan, int32_t a3, int32_t a4);
+    extern void SetSoundVol(int32_t handle, int32_t sound, int32_t vol, int32_t a3, int32_t a4);
+    int16_t vol, pan;
+    iSndCalcVolPan(bank, sound, a2, 0, &vol, &pan);
+    if (vol_override != -1)
+        vol = (int16_t)vol_override;
+    if (pan != -1)
+        pan = (int16_t)pan_override;
+    SetSoundPan(SfSongHandles[bank], (int16_t)sound, pan, 0, 0);
+    SetSoundVol(SfSongHandles[bank], (int16_t)sound, vol, 0, 0);
+}
+
+/* PlayerOpenDoorCASAnimCB: retail 0x80024F94, 104 bytes; prototype 0x80026B1C (SIPHON.MAP). */
+void PlayerOpenDoorCASAnimCB(int16_t gobj, int32_t event)
+{
+    extern uint16_t mUseInfo;
+    extern int16_t SfUseInfoTarget[];
+    extern void SysPostMessage(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f, int32_t g, int32_t h);
+    if (event == 48 && mUseInfo != 0 && SfUseInfoTarget[0] != -1)
+        SysPostMessage((uint8_t)mUseInfo, 4, gobj, SfUseInfoTarget[0], 0, 0, 0, 0);
 }

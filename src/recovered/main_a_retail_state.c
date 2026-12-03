@@ -130,7 +130,7 @@ int32_t pcPos[4];
 int32_t grenadePos[4];
 uint8_t gSysHaltState;
 uint8_t SfMovieStatus;
-uint8_t tcOverlay;
+char tcOverlay[28];
 uint32_t gCurrentStreamReq;
 const char SfStreamSourceFile[44] = "s/stream.c";
 int16_t gGabeSector;
@@ -162,6 +162,11 @@ void TitleSaveScreen(void);
 uint32_t mNextTickAllowMsgIncompleteObjectives;
 int16_t SfHealthMeterRect[4];
 int16_t SfHealthMeterClut[256];
+uint32_t gTextureCache;
+uint8_t gVRAMMap[528 * 16];
+uint8_t SfOverlayLoadBase[4];
+uint16_t mUseInfo;
+int16_t SfUseInfoTarget[1];
 uint32_t sf_draft_call(uint32_t target, uint32_t argc, const uint32_t *args);
 void SHReq(int32_t a0, uint32_t a1)
 {
@@ -833,4 +838,28 @@ void SysSoundPlayQueuedXA(int32_t a0, int32_t a1)
 uint16_t StringContactMeiXingMsg(void)
 {
     return (uint16_t)(uintptr_t)sf_draft_call(0x8008BBCCu, 0u, 0);
+}
+void VramSwap(void * a0)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    (void)sf_draft_call(0x8007FEC8u, 1u, args);
+}
+void SysLoadOverlay(const char * a0, void * a1, int32_t a2)
+{
+    uint32_t args[3];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    (void)sf_draft_call(0x80015A00u, 3u, args);
+}
+void SectorActivated(int32_t a0)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    (void)sf_draft_call(0x80080494u, 1u, args);
+}
+void DeactivateCurrentTerrain(void)
+{
+    (void)sf_draft_call(0x800818D8u, 0u, 0);
 }

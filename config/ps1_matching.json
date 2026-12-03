@@ -3863,6 +3863,66 @@
       ],
       "target_sha256": "52d97da0ac2c3667d9c5f7d4429e159a4f03ca9eeba597efa9d4144c0121d380",
       "prototype": "0x80040128"
+    },
+    {
+      "name": "StreamVramPage",
+      "address": "0x8008040C",
+      "size": 136,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "b877bd5cc4092799355c38ab107a1a73c35309db713eb7f653d38ab45533d6a3",
+      "prototype": "0x8007FB8C"
+    },
+    {
+      "name": "SysLoadTextureCacheOverlay",
+      "address": "0x80015B68",
+      "size": 132,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "target_sha256": "0e465555c1819fdc4a14aa72c1c0c058a17391ebfa032ea3e5c181b1f7eed6b9",
+      "prototype": "0x80015808"
+    },
+    {
+      "name": "NPCSwitch",
+      "address": "0x8005B4F4",
+      "size": 332,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "target_sha256": "90e9aced3276dd8618da285620428818d70172130377f35f5025cb9c89de026f",
+      "prototype": "0x8005C6C0"
+    },
+    {
+      "name": "DamageShowFlakJacketMsg",
+      "address": "0x80068720",
+      "size": 80,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "target_sha256": "1837cc802d1f0015345a50aa299668304ee54b7ed95041648bf9f46a42a4c59d",
+      "prototype": "0x80067AD0"
+    },
+    {
+      "name": "SysSetSongVolPan",
+      "address": "0x8006BFF0",
+      "size": 204,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "target_sha256": "758165e2c4d6069a6b77c43ebd9db30ba12af7b9fd02985dbf8b306eda1425df",
+      "prototype": "0x8006A9C0"
+    },
+    {
+      "name": "PlayerOpenDoorCASAnimCB",
+      "address": "0x80024F94",
+      "size": 104,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "094dce4ee1bf7bc15827a48d77a2822661228cf6995daf09b416688f41eb206b",
+      "prototype": "0x80026B1C"
     }
   ],
   "external_functions": [
@@ -4901,6 +4961,36 @@
     {
       "name": "memcpy",
       "address": "0x800EC8D4",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "VramSwap",
+      "address": "0x8007FEC8",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "SysLoadOverlay",
+      "address": "0x80015A00",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "strcmp",
+      "address": "0x800EC884",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "strcpy",
+      "address": "0x800EC894",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "SectorActivated",
+      "address": "0x80080494",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "DeactivateCurrentTerrain",
+      "address": "0x800818D8",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     }
   ],
@@ -6747,6 +6837,70 @@
       "prototype": "0x80117DFC",
       "size": 512,
       "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "gTextureCache",
+      "address": "0x80116AA4",
+      "prototype": "0x801103C8",
+      "size": 4,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "gVRAMMap",
+      "address": "0x8012DBB8",
+      "prototype": "0x8012DD60",
+      "size": 528,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfOverlayLoadBase",
+      "address": "0x8013D630",
+      "prototype": "0x801377E0",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "gUseMsgs",
+      "address": "0x8010DE20",
+      "prototype": "0x80107794",
+      "size": 4,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "gBodyArmorHitMsg",
+      "address": "0x8011631C",
+      "prototype": "0x8010FC8C",
+      "size": 4,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfSongHandles",
+      "address": "0x8011E8A0",
+      "prototype": "0x8011EB08",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "mUseInfo",
+      "address": "0x80116A98",
+      "prototype": "0x801103BC",
+      "size": 2,
+      "access_width": 2,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfUseInfoTarget",
+      "address": "0x80116A9A",
+      "prototype": "0x801103BE",
+      "size": 2,
+      "access_width": 2,
       "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
     }
   ],
