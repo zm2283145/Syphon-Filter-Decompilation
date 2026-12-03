@@ -113,6 +113,16 @@ already excluded and no other archive lies in `.rdata`, `.data` or `.sdata`.
   LIBSPU, LIBSND, LIBMATH, LIBDS, LIBPAD), identified from prototype map names
   and relocation-masked signatures. It is a second category on existing core
   units, so `core` totals and percentages are unchanged.
+* `main_asm` - core units whose routine was hand-written in assembly in the original
+  (no compiler-shaped prologue/epilogue or register discipline). Per the user's
+  decision of 2026-12-03 these are matched from readable assembly sources under
+  `src/asm/` (one routine per file; the header says why it is judged hand-written).
+  `tools/matching.py` assembles each with GNU as (`-march=r3000 -mabi=32 -EL`),
+  links it at its original address with the same linker script as C slots and
+  requires the original size and SHA-256 (`asm_source` entries in
+  `config/ps1_matching.json`). Like `sdk` it is a second category on core units,
+  so `core` totals are unchanged; C-matched bytes are `core` minus `sdk` minus
+  `main_asm`. The commit hook allows `.s` files only directly under `src/asm/`.
 
 SDK code credit: the linked libraries are Sony PsyQ Runtime Library 4.3
 (per-function, relocation-masked comparison inside the SDK range: 4.3 matches

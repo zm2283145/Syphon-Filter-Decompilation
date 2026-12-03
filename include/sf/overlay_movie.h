@@ -155,7 +155,10 @@ extern sint32 sf_movie_vlc_table;
 
 /* Call boundaries: MAIN inventory / prototype SIPHON.MAP names. */
 #ifdef SF_PS1_MATCHING
-extern sint32 EGSFileRewind(sint32 file);
+/* main_b.h declares EGSFileRewind(SfFileR *); the movie code passes its handle word, so bind the
+ * same original symbol under a local name (no code change: same call, same argument register). */
+extern sint32 SfMovieFileRewind(sint32 file) __asm__("EGSFileRewind");
+#define EGSFileRewind SfMovieFileRewind
 extern void StClearRing(void);
 extern sint32 StFreeRing(uint32 *base);
 extern void DecDCTvlc2(uint32 *bs, uint32 *buf, sint32 table);

@@ -150,19 +150,7 @@ sint32 sub_80063B10(sint32 a1)
     return v3;
 }
 
-// FUNCTION_MARKER 0x800173A0u 0x800173a0
-/* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-void sub_800173A0(uint32 flag_address, uint32 context_slot)
-{
-    FUNCTION_MARKER(0x800173A0u, "SCUS_942.40");
-    uint32 flag = r_u8(flag_address);
-    uint32 context = r_u32(context_slot);
-    if (flag)
-    {
-        sf_EGSDisplayFogOn(context);
-        sf_EGSDisplaySetFogColor(context, r_u32(SF_ADDR_gLevData) + 4u);
-    }
-}
+
 
 // FUNCTION_MARKER 0x80073D88u 0x80073d88
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */

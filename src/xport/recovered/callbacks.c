@@ -1561,6 +1561,186 @@ case 0x800D9DE4u:
         if (argc < 6u || args == NULL) return -6;
         { uint32 value = (uint32)sf_EGSGeometry_IsIntersectXZBoundingBox2BoundingBox((uint32)args[0], (uint32)args[1], (uint32)args[2], (uint32)args[3], (uint32)args[4], (uint32)args[5]); if (result) *result = value; }
         return 1;
+    case 0x800D9C10u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSMath_VectorScaleDownByPowerOf2((uint32)args[0], (uint32)args[1], (uint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800E2360u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSGeometry_TransformSegment((uint32)args[0], (uint32)args[1], (uint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800CFC08u:
+        { uint32 value = (uint32)sf_HMDInitOT(); if (result) *result = value; }
+        return 1;
+    case 0x800C8D98u:
+        if (argc < 1u || args == NULL) return -1;
+        sf_EGSDisplaySetupTransformWorldToScreen((sint32)args[0]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x800DF32Cu:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_EGSFileRewind((uint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x800E25D4u:
+        if (argc < 4u || args == NULL) return -4;
+        { uint32 value = (uint32)sf_EGSGeometry_IsIntersectUnrotBox2UnrotBox((uint32)args[0], (uint32)args[1], (sint32)args[2], (uint32)args[3]); if (result) *result = value; }
+        return 1;
+    case 0x800E26F4u:
+        if (argc < 4u || args == NULL) return -4;
+        { uint32 value = (uint32)sf_EGSGeometry_IsIntersectPoint2UnrotBox((uint32)args[0], (uint32)args[1], (sint32)args[2], (uint32)args[3]); if (result) *result = value; }
+        return 1;
+    case 0x800DD464u:
+        if (argc < 4u || args == NULL) return -4;
+        { uint32 value = (uint32)sf_EGSFrameLookAtPoint((uint32)args[0], (uint32)args[1], (uint32)args[2], (uint32)args[3]); if (result) *result = value; }
+        return 1;
+    case 0x800D8930u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSDeviceCounterSetPeriodicCallback((sint32)args[0], (sint32)args[1], (uint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800E055Cu:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSGeometry_GetDistancePoint2Plane((uint32)args[0], (uint32)args[1], (uint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800E060Cu:
+        if (argc < 4u || args == NULL) return -4;
+        { uint32 value = (uint32)sf_EGSGeometry_GetDistancePointToPlane((uint32)args[0], (uint32)args[1], (uint32)args[2], (uint32)args[3]); if (result) *result = value; }
+        return 1;
+    case 0x800E130Cu:
+        if (argc < 6u || args == NULL) return -6;
+        { uint32 value = (uint32)sf_EGSGeometry_ScalarInterpolate((sint32)args[0], (sint32)args[1], (sint32)args[2], (uint32)args[3], (uint32)args[4], (uint32)args[5]); if (result) *result = value; }
+        return 1;
+    case 0x800E13B8u:
+        if (argc < 6u || args == NULL) return -6;
+        { uint32 value = (uint32)sf_EGSGeometry_VectorInterpolate((uint32)args[0], (uint32)args[1], (uint32)args[2], (uint32)args[3], (uint32)args[4], (uint32)args[5]); if (result) *result = value; }
+        return 1;
+    case 0x800DCF64u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSFrameLookAt((uint32)args[0], (uint32)args[1], (uint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800C8328u:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = (uint32)sf_EGSDisplayFindSectorWithLight((uint32)args[0], (sint32)args[1]); if (result) *result = value; }
+        return 1;
+    case 0x8008A3B4u:
+        sf_nullsub_9();
+        if (result) *result = 0u;
+        return 1;
+    case 0x8008AD28u:
+        sf_nullsub_10();
+        if (result) *result = 0u;
+        return 1;
+    case 0x8008A3BCu:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = (uint32)sf_sub_8008A3BC((sint32)args[0], (sint32)args[1]); if (result) *result = value; }
+        return 1;
+    case 0x8008A3DCu:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = (uint32)sf_sub_8008A3DC((sint32)args[0], (sint32)args[1]); if (result) *result = value; }
+        return 1;
+    case 0x8008A3FCu:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = (uint32)sf_sub_8008A3FC((sint32)args[0], (sint32)args[1]); if (result) *result = value; }
+        return 1;
+    case 0x8008B3F0u:
+        sf_sub_8008B3F0();
+        if (result) *result = 0u;
+        return 1;
+    case 0x8008B378u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_FriendlyGobjNegateFaceListYs((sint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x8008B3B4u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_FriendlyGobjUnNegateFaceListYs((sint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x8008B410u:
+        sf_sub_8008B410();
+        if (result) *result = 0u;
+        return 1;
+    case 0x8008BE80u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_SetLockedStringCallback((uint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x8008BE90u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_SetUseStringCallback((uint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x8008D624u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_PickupSetKeyCallback((uint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x8008DE18u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_UseSetBombCallback((uint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x80090614u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_UseSetLevSpecObjCallback((uint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x80091220u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_UseSetComputerCallback((uint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x80091CF8u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_UseSetSwitchCallback((uint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x80093530u:
+        { uint32 value = (uint32)sf_SaveIsPlayerVirginal(); if (result) *result = value; }
+        return 1;
+    case 0x80094DC0u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_ShadowRequestDraw((sint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x800BED04u:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = (uint32)sf_sub_800BED04((sint32)args[0], (sint32)args[1]); if (result) *result = value; }
+        return 1;
+    case 0x800CA6ECu:
+        sf_sub_800CA6EC();
+        if (result) *result = 0u;
+        return 1;
+    case 0x800D7A28u:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = (uint32)sf_EGSDeviceGraphicsSetResolution((sint32)args[0], (sint32)args[1]); if (result) *result = value; }
+        return 1;
+    case 0x800D85A8u:
+        if (argc < 1u || args == NULL) return -1;
+        sf_sub_800D85A8((sint32)args[0]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x800DB9C0u:
+        { uint32 value = (uint32)sf_EGSFrameUpdateNode(); if (result) *result = value; }
+        return 1;
+    case 0x800DF43Cu:
+        sf_sub_800DF43C();
+        if (result) *result = 0u;
+        return 1;
+    case 0x80088244u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_sub_80088244((sint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x8008B44Cu:
+        if (argc < 1u || args == NULL) return -1;
+        sf_sub_8008B44C((sint32)args[0]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x800CA750u:
+        sf_sub_800CA750();
+        if (result) *result = 0u;
+        return 1;
+    case 0x800D0028u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_sub_800D0028((sint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x800C6264u:
+        sf_sub_800C6264();
+        if (result) *result = 0u;
+        return 1;
+    case 0x800DEAE8u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSCollideGetTransformedBox((sint32)args[0], (sint32)args[1], (uint32)args[2]); if (result) *result = value; }
+        return 1;
 #endif
     default:
         return 0;

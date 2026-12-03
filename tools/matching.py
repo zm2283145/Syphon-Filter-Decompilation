@@ -111,6 +111,25 @@ def source_bodies():
     return result
 
 
+ASM_FLAGS = ['-march=r3000', '-mabi=32', '-EL', '-no-pad-sections']
+
+
+def asm_source_path(fn):
+    """Hand-written assembly routines live one per file under src/asm/ and define the routine globally."""
+    path = fn['asm_source']
+    if not re.fullmatch(r'src/asm/[a-z0-9_]+\.s', path) or not (ROOT / path).is_file():
+        raise ValueError(f'{fn["name"]}: invalid hand-written assembly source')
+    if fn.get('compiler') or fn.get('compiler_extra_flags') or fn.get('assembler_flags') or fn.get('rodata'):
+        raise ValueError(f'{fn["name"]}: assembly routines take no compiler settings')
+    if not re.search(r'^\s*\.globl\s+' + re.escape(fn['name']) + r'\s*$', (ROOT / path).read_text(), re.M):
+        raise ValueError(f'{fn["name"]}: assembly source does not define the routine')
+    return path
+
+
+def asm_names(config):
+    return {fn['name'] for fn in config['functions'] if fn.get('asm_source')}
+
+
 def function_spans(config, root=None):
     """Use evidenced entries, with provisional next-entry ends for unknown C."""
     root = ROOT if root is None else root
@@ -234,13 +253,46 @@ def compile_slots(config, use_cache=True):
     bodies = source_bodies()
     toolchain = json.loads((ROOT / 'config/matching_toolchain.json').read_text())
     compilers = {c['version'] for c in [toolchain['gcc'], *toolchain.get('additional_compilers', [])]}
-    requested = {fn.get('compiler', config['compiler']) for fn in config['functions']}
+    requested = {fn.get('compiler', config['compiler']) for fn in config['functions'] if not fn.get('asm_source')}
     if requested - compilers:
         raise ValueError('Matching compiler must identify a pinned toolchain')
     tools = tool_fingerprints(ROOT, requested)
     started = time.perf_counter()
 
+    def build_asm(fn):
+        # Hand-written assembly routine: GNU as (R3000, no reordering in the source), same link and checks as C.
+        name, address = fn['name'], int(fn['address'], 16)
+        source_path = asm_source_path(fn)
+        directory = build / name
+        directory.mkdir(parents=True, exist_ok=True)
+        obj, elf, script = [directory / ('function.' + suffix) for suffix in ['o', 'elf', 'ld']]
+        script.write_text(linker_script(config, address), newline='\n')
+        key = cache_key(name, (ROOT / source_path).read_bytes(), 'asm-object', 'gnu-as', ASM_FLAGS, '', [],
+                        dict(tools, compilers={'gnu-as': tools['mipsel-linux-gnu-as']}))
+        hit = use_cache and reusable(directory, key, 'function.o')
+        if not hit:
+            subprocess.run(['mipsel-linux-gnu-as', *ASM_FLAGS, '-o', relative(obj), source_path], cwd=ROOT, check=True)
+        subprocess.run(['mipsel-linux-gnu-ld', '-T', relative(script), '-e', name, '-o', relative(elf), relative(obj)], cwd=ROOT, check=True)
+        linked = read_elf(elf)
+        symbols = [s for s in linked['symbols'] if s['name'] == name and s['type'] == 2]
+        if len(symbols) != 1 or symbols[0]['value'] != address:
+            raise ValueError(f'{name}: linker moved the assembly routine from its original address')
+        code = function_bytes(elf, name)
+        compiled_sha = sha(code)
+        exact = len(code) == fn['size'] and compiled_sha == fn['target_sha256']
+        if rodata_status(fn, linked['sections']):
+            raise ValueError(f'{name}: assembly routines cannot carry read-only data slots')
+        if not hit:
+            remember(directory, key, 'function.o')
+        row = dict(name=name, source_path=source_path, compiler='gnu-as', compiler_extra_flags=[], assembler_flags=ASM_FLAGS,
+                   address=fn['address'], target_size=fn['size'], compiled_size=len(code), compiled_sha256=compiled_sha,
+                   exact=exact, hand_written_assembly=True)
+        write_text_elf(directory / 'base.elf', code, address, name)
+        return row, hit, f'{name}: {len(code)} bytes (assembly), {"EXACT" if exact else "nonmatching"}{" (cached)" if hit else ""}'
+
     def build_one(fn):
+        if fn.get('asm_source'):
+            return build_asm(fn)
         name, address = fn['name'], int(fn['address'], 16)
         compiler = fn.get('compiler', config['compiler'])
         if compiler not in compilers:
@@ -402,7 +454,8 @@ def generate(config, ledger, objdiff, executable):
         source_path = (sdk[name]['source_path'] if name in sdk else rows[name]['source_path']) if slot['recovered'] else 'src/xport'
         unit = dict(name='core/' + name, target_path=relative(target),
                     metadata=dict(source_path=source_path, complete=False,
-                                  progress_categories=core_unit_categories(data_spec, address, slot['size'])))
+                                  progress_categories=core_unit_categories(data_spec, address, slot['size'])
+                                  + (['main_asm'] if name in asm_names(config) else [])))
         if slot['recovered']:
             unit['base_path'] = relative(sdk_bases[name] if name in sdk else build / name / 'base.elf')
         units.append(unit)
@@ -413,7 +466,7 @@ def generate(config, ledger, objdiff, executable):
         units.extend(build_data_units(data_spec, image, build / 'main_data', ROOT, ledger.get('main_data')))
     # This generated root config is ignored; it opens directly in the objdiff UI.
     project = dict(build_target=False, build_base=False, units=units,
-                   progress_categories=progress_categories(overlay_scopes, data_spec))
+                   progress_categories=progress_categories(overlay_scopes, data_spec, asm=bool(asm_names(config))))
     if config['version'] == 'SCUS_942.40_MAIN':
         write_json(ROOT / 'objdiff.json', project)
     # Each version owns its project file as well as its linked objects.
