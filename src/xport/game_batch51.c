@@ -458,43 +458,6 @@ sint32 sf_CDPosToLong(uint32 a1)
 
 // FUNCTION_MARKER 0x800DED2Cu 0x800ded2c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-uint32 sub_800DED2C(void)
-{
-    FUNCTION_MARKER(0x800DED2Cu, "SCUS_942.40");
-    int v0 = SF_DRAFT_GP;
-    int v1;
-    int i;
-    int *v3;
-    int *v4;
-    int *result;
-
-    v1 = 0;
-    if (!*SF_DRAFT_PTR(_BYTE, (v0 + 2488)))
-    {
-        *SF_DRAFT_PTR(_BYTE, (v0 + 2488)) = 1;
-        for (i = 20; i >= 0; i -= 5)
-        {
-            SF_DRAFT_PTR(uint32, 0x80125264u)[i] = -892679478;
-            v1 = 0;
-        }
-    }
-    v3 = SF_DRAFT_PTR(uint32, 0x80125260u);
-    v4 = SF_DRAFT_PTR(int, 0x80125264u);
-    do
-    {
-        result = v3;
-        if (*v4 == -892679478)
-        {
-            *v4 = 0;
-            return sf_draft_guest_address(result);
-        }
-        v3 += 5;
-        ++v1;
-        v4 += 5;
-    } while (v1 < 5);
-    return 0;
-}
-
 // FUNCTION_MARKER 0x80029E70u 0x80029e70
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
 sint32 sub_80029E70(void)

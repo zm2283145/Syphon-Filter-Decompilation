@@ -129,3 +129,19 @@ void SetSoundNoteByNum(uint32_t num, int16_t a, int16_t b, int16_t c, int16_t d)
     if (num < 16 && gVabBlock[num] != 0)
         SetSoundNote((void *)(uintptr_t)gVabBlock[num], a, b, c, d);
 }
+
+/* XA state getters (SIPHON.MAP PlayingXA / GetXAStatus / GetXAPos). */
+int32_t PlayingXA(void)
+{
+    return gXAPlaying;
+}
+
+int32_t GetXAStatus(void)
+{
+    return gXAStatus;
+}
+
+int32_t GetXAPos(void)
+{
+    return gXAPos;
+}

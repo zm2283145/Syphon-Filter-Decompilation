@@ -71,7 +71,7 @@ int32_t EGSHogGetBlockInfoFromHeader(SfHogSectorHeaderView *header,
         return 0;
     /* Outputs can alias the header or offset table. */
     *offset = header->prefix.payload + offsets[index];
-    if (index == (uint32_t)(header->prefix.count - 1))
+    if (index == (uint32_t)header->prefix.count - 1)
         *size = header->tail_size_word - offsets[index] - 2048;
     else
         *size = offsets[index + 1] - offsets[index];

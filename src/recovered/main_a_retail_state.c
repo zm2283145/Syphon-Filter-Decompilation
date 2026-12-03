@@ -352,13 +352,6 @@ void MovementGobjTeleport(void * a0, void * a1, void * a2)
     args[2] = (uint32_t)(uintptr_t)a2;
     (void)sf_draft_call(0x8004AB0Cu, 3u, args);
 }
-int32_t EGSFileSearchCD(void * a0, const char * a1)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    return (int32_t)(uintptr_t)sf_draft_call(0x800DEB50u, 2u, args);
-}
 int32_t CdPosToInt(void * a0)
 {
     uint32_t args[1];

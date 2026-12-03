@@ -400,7 +400,7 @@ extern uint32_t mShadowRequestList;
 extern SfMainBCallback SfPendingDisplayCallback; /* AUTHORED name */
 extern int32_t SfGraphicsColorMode; /* AUTHORED name */
 extern uint8_t SfByteFlags[]; /* AUTHORED name */
-extern SfMainBCallback SfFileCallback; /* AUTHORED name */
+extern void (*SfFileCallback)(int32_t error); /* AUTHORED name */
 void nullsub_9(void);
 void nullsub_10(void);
 int32_t sub_8008A3BC(int32_t a0, int32_t a1);
@@ -423,7 +423,7 @@ void sub_800CA6EC(void);
 int32_t EGSDeviceGraphicsSetResolution(int32_t width, int32_t height);
 void sub_800D85A8(int32_t index);
 int32_t EGSFrameUpdateNode(void);
-void sub_800DF43C(void);
+void sub_800DF43C(int32_t error);
 
 /* main-b batch 6 */
 typedef struct SfRecord12 { int32_t word0; int32_t word4; int32_t word8; } SfRecord12;
@@ -561,7 +561,7 @@ int32_t EGSDeviceGraphicsSetColorMode(int32_t mode);
 int32_t EGSDeviceGraphicsGetColorMode(int32_t *mode);
 typedef struct SfHogSectorHeaderView { SfHogHeaderView20 prefix; uint8_t unknown_14[2020]; int32_t start_sector; uint32_t tail_size_word; } SfHogSectorHeaderView; /* authored 2048-byte HOG sector header view */
 #ifndef SF_PS1_MATCHING
-#define strcmp sf_main_b_strcmp /* host: no C library */
+#define strcmp sf_main_a_host_strcmp /* host: no C library; same name as main-a's mapping */
 #endif
 int strcmp(const char *a, const char *b);
 int32_t EGSHogGetIdByName(SfHog *hog, const char *name);
@@ -580,8 +580,44 @@ void egsDisplaySetupDamage(uint32_t *flags, uint8_t *hmd);
 int32_t EGSDisplaySortSmallHMD(uint32_t *flags, void *ot, void *pri, uint8_t *hmd);
 int32_t EGSDisplaySortHMD(uint32_t *flags, void *ot, void *pri, uint8_t *hmd);
 int GetTPage(int tp, int abr, int x, int y);
-void EGSDisplayHASetCurrentFrame(uint8_t *obj, int anim, int frame);
+void EGSDisplayHASetCurrentFrame(void *animation, int32_t anim, int32_t frame);
 int32_t EGSAnimSimpleCreate(SfAddress model, SfAddress source, uint32_t flags, uint8_t **out);
 int32_t DoSortHMD(uint32_t *flags, void *ot, void *pri, uint8_t *hmd);
 int32_t EGSTextureCreateSprite(uint8_t *tex, uint8_t *spr, int x, int y, int16_t w, uint16_t h);
+typedef struct SfCdLocation { uint8_t byte[4]; } SfCdLocation; /* CdlLOC */
+typedef struct SfCdFileInfo { SfCdLocation location; uint32_t size; char name[16]; } SfCdFileInfo; /* CdlFILE */
+#ifndef SF_PS1_MATCHING
+#define strrchr sf_main_b_strrchr
+#define strchr sf_main_b_strchr
+#define strcpy sf_main_a_host_strcpy
+#endif
+char *strrchr(const char *s, int c);
+char *strchr(const char *s, int c);
+char *strcpy(char *d, const char *s);
+int CdIntToPos(int i, uint8_t *p);
+SfCdFileInfo *CdSearchFile(SfCdFileInfo *fp, const char *name);
+uint32_t EGSDisplayGetFuzzyFoggedOutDistance(void);
+void EGSDisplayClear(void);
+int32_t EGSDisplayFlushClearRegions(void);
+int32_t EGSDisplayClearRegion(void);
+
+/* main-b round 5: file group (SF2 core_round46/48/49 ports). */
+extern uint32_t gStreamFilePointer;
+extern uint8_t gFilesInitialized; /* AUTHORED name (static; no map entry) */
+extern SfFileR gFileArray[5];
+int32_t CdControl(uint8_t com, uint8_t *param, uint8_t *result);
+int32_t CdRead(int32_t sectors, uint32_t *buf, int32_t mode);
+int32_t CdReadSync(int32_t mode, uint8_t *result);
+int32_t CdPosToInt(void *position);
+uint32_t FindFreeFile(void);
+int32_t EGSFileOpen(const char *name, uint32_t *file);
+int32_t EGSFileRead(SfFileR *file, void *buffer, uint32_t size, uint32_t *read);
+int abs(int value);
+extern int32_t gXAPlaying; /* AUTHORED name (prototype static 0x8010FD8C, no map entry) */
+extern int32_t gXAStatus; /* AUTHORED name (prototype static 0x8010FD88) */
+extern int32_t gXAPos; /* AUTHORED name (prototype static 0x8010FD84) */
+int32_t PlayingXA(void);
+int32_t GetXAStatus(void);
+int32_t GetXAPos(void);
+void *EGSFaceListHead(void **list);
 #endif

@@ -1006,9 +1006,8 @@ void sub_80017FE4(uint32 a1)
 
 sint32 sub_800C60B4(void)
 {
-    FUNCTION_MARKER(0x800C60B4u, "SCUS_942.40");
-    /* Observed fullword RAM view; no twelve-byte native C matching credit. */
-    return SF_UPSTREAM_R32(SF_UPSTREAM_PLAYING_XA_WORD_ADDR);
+    /* Host alias of the verified PlayingXA guest body for SF_UPSTREAM_PLAYING_XA. */
+    return sf_PlayingXA();
 }
 
 void sub_80035F44(sint32 a1)

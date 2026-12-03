@@ -393,19 +393,6 @@ BOOL sub_8003559C(sint32 a1)
     return result;
 }
 
-sint32 sf_EGSDisplayGetFuzzyFoggedOutDistance(void)
-{
-    FUNCTION_MARKER(0x800CDAB0u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    unsigned int v1;
-    unsigned int v2;
-    v1 = (uint16)*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2032));
-    if (v1 >= 0x1000)
-        return 15000;
-    v2 = v1 + ((4096 - v1) >> (HIWORD(*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2032))) - 1));
-    return v2 + (v2 >> 3);
-}
-
 sint32 sub_8004BE10(sint32 a1)
 {
     FUNCTION_MARKER(0x8004BE10u, "SCUS_942.40");

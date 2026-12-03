@@ -79,7 +79,7 @@ sint32 sf_PrepareXA(void);
 sint32 sub_800C5ED4(void);
 uint32 sub_800C5F18(sint32 a1, sint32 a2, sint32 a3, sint32 a4);
 sint32 sub_800C6058(void);
-sint32 sub_800C60B4(void);
+sint32 sf_PlayingXA(void);
 sint32 sf_CDPosToLong(uint32 a1);
 uint32 sf_CDLongToPos(sint32 a1, uint32 a2);
 uint32 sub_800C6264(void);
@@ -509,7 +509,7 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         *result = (uint32)sub_800C6058();
         return 1;
     case 0x800C60B4u:
-        *result = (uint32)sub_800C60B4();
+        *result = (uint32)sf_PlayingXA();
         return 1;
     case 0x800C610Cu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);

@@ -103,7 +103,7 @@ sint32 sf_EGSCollideGetTransformedBox(sint32 object, sint32 unused, uint32 outpu
 sint32 sf_EGSFileSearchCD(sint32 a1, sint32 a2);
 sint32 sf_FileCloseFog(void);
 sint32 sub_800DEC7C(sint32 a1);
-uint32 sub_800DED2C(void);
+uint32 sf_FindFreeFile(void);
 sint32 sub_800DEDB4(sint32 a1);
 sint32 sf_EGSFileOpen(sint32 a1, uint32 a2);
 sint32 sf_EGSFileRead(sint32 a1, sint32 a2, uint32 a3, uint32 a4);
@@ -658,7 +658,7 @@ sint32 sf_callbacks_page_5(uint32 target, uint32 argc, const uint32 *args, uint3
         *result = (uint32)sub_800DEC7C((sint32)args[0]);
         return 1;
     case 0x800DED2Cu:
-        *result = (uint32)sub_800DED2C();
+        *result = (uint32)sf_FindFreeFile();
         return 1;
     case 0x800DEDB4u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
