@@ -761,26 +761,6 @@ sint32 sub_800463D0(sint32 a1)
 
 /* Reconstructed in recovered/; sole implementation moved. */
 
-sint32 sf_EGSMath_VectorApplyReverseMatrix(sint32 a1, sint32 a2, uint32 a3)
-{
-    FUNCTION_MARKER(0x800DA080u, "SCUS_942.40");
-
-    union
-    {
-        uint8 bytes[32];
-        uint32 words[8];
-    } matrix;
-
-    uint32 z;
-    sf_EGSMath_MatrixInvert(a2, sf_draft_guest_address(&matrix));
-    sf_ApplyMatrixLV(sf_draft_guest_address(&matrix), a1, a3);
-    w_u32(a3, r_u32(a3) + matrix.words[5]);
-    z = r_u32(a3 + 8u);
-    w_u32(a3 + 4u, r_u32(a3 + 4u) + matrix.words[6]);
-    w_u32(a3 + 8u, z + matrix.words[7]);
-    return 0;
-}
-
 uint32 sub_8004BE50(sint32 a1)
 {
     FUNCTION_MARKER(0x8004BE50u, "SCUS_942.40");

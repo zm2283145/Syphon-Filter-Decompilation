@@ -2396,3 +2396,23 @@ uint32 sf_EGSFaceListHead(uint32 list)
         list = *SF_DRAFT_PTR(uint32, list);
     return list;
 }
+
+sint32 sf_EGSMath_MatrixInvert(uint32 input, uint32 output)
+{
+    FUNCTION_MARKER(0x800DA474u, "SCUS_942.40");
+    /* Host: forwards to the registered native GetMatrix dependency boundary. */
+    return EGSMath_MatrixInvert(SF_DRAFT_PTR(SfFrame, input), SF_DRAFT_PTR(SfMatrix32, output));
+}
+
+sint32 sf_EGSMath_VectorApplyReverseMatrix(sint32 a1, sint32 a2, uint32 a3)
+{
+    uint32 inverse[8];
+
+    FUNCTION_MARKER(0x800DA080u, "SCUS_942.40");
+    sf_EGSMath_MatrixInvert((uint32)a2, (uint32)sf_draft_guest_address(inverse));
+    sf_ApplyMatrixLV((uint32)sf_draft_guest_address(inverse), (uint32)a1, a3);
+    *SF_DRAFT_PTR(uint32, a3) += inverse[5];
+    *SF_DRAFT_PTR(uint32, a3 + 4u) += inverse[6];
+    *SF_DRAFT_PTR(uint32, a3 + 8u) += inverse[7];
+    return 0;
+}

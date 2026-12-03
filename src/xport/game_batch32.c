@@ -219,32 +219,6 @@ sint32 sub_80073B78(uint32 a1, uint32 a2)
     return 1;
 }
 
-sint32 sf_EGSMath_MatrixInvert(uint32 a1, uint32 a2)
-{
-    FUNCTION_MARKER(0x800DA474u, "SCUS_942.40");
-    /* Unverified native draft with contiguous inverse translation */
-    _DWORD *a1_view = SF_DRAFT_PTR(_DWORD, a1);
-    _DWORD *a2_view = SF_DRAFT_PTR(_DWORD, a2);
-    uint32 translation[3];
-    uint32 token;
-    sf_TransposeMatrix(sf_draft_guest_address(a1_view), sf_draft_guest_address(a2_view));
-    a2_view[5] = a1_view[5];
-    a2_view[6] = a1_view[6];
-    a2_view[7] = a1_view[7];
-    translation[0] = a1_view[5];
-    translation[1] = a1_view[6];
-    translation[2] = a1_view[7];
-    translation[0] = 0u - translation[0];
-    translation[1] = 0u - translation[1];
-    translation[2] = 0u - translation[2];
-    token = sf_draft_guest_address(translation);
-    sf_ApplyMatrixLV(sf_draft_guest_address(a2_view), token, token);
-    a2_view[5] = translation[0];
-    a2_view[6] = translation[1];
-    a2_view[7] = translation[2];
-    return 0;
-}
-
 sint32 sub_8006D610(sint32 a1)
 {
     FUNCTION_MARKER(0x8006D610u, "SCUS_942.40");

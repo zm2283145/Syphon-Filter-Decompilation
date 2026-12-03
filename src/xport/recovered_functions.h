@@ -106,6 +106,8 @@ sint32 sf_EGSDeviceGraphicsSetResolution(sint32 width, sint32 height);
 void sf_sub_800D85A8(sint32 index);
 sint32 sf_EGSFrameUpdateNode(void);
 uint32 sf_EGSDeviceRender(void);
+sint32 sf_EGSMath_MatrixInvert(uint32 input, uint32 output);
+sint32 sf_EGSMath_VectorApplyReverseMatrix(sint32 a1, sint32 a2, uint32 a3);
 uint32 sf_EGSFaceListHead(uint32 list);
 sint32 sf_PlayingXA(void);
 sint32 sf_GetXAStatus(void);
