@@ -109,3 +109,97 @@ uint32 _chk_card_event_x(void)
          + (*SF_DRAFT_PTR(uint32, SF_MOVIE_EVENT_TIMEOUTX_WORD_ADDRESS) << 2)
          + (*SF_DRAFT_PTR(uint32, SF_MOVIE_EVENT_NEWCARDX_WORD_ADDRESS) << 3);
 }
+
+void DecDCTout(uint32 *buffer, sint32 size)
+{
+    MovieMdecOut(buffer, size);
+}
+
+void _card_close(void)
+{
+    StopCARD();
+}
+
+void MemCardEnd(void)
+{
+    _card_close();
+}
+
+sint32 DecDCTinCallback(void *func)
+{
+    return DMACallback(0, func);
+}
+
+sint32 DecDCToutCallback(void *func)
+{
+    return DMACallback(1, func);
+}
+
+sint32 DecDCTinSync(sint32 mode)
+{
+    if (mode)
+        return (MovieGetDecodeWord() >> 29) & 1;
+    return MovieMdecInSync();
+}
+
+sint32 DecDCToutSync(sint32 mode)
+{
+    if (mode)
+        return (MovieGetDecodeWord() >> 24) & 1;
+    return MovieMdecOutSync();
+}
+
+void _card_open(sint32 value)
+{
+    InitCARD(value);
+    StartCARD();
+    _bu_init();
+}
+
+void StartCARD(void)
+{
+    EnterCriticalSection();
+    StartCARD2();
+    ChangeClearPAD(0);
+    ExitCriticalSection();
+}
+
+void StopCARD(void)
+{
+    StopCARD2();
+    _ExitCard();
+}
+
+uint32 MoviePause(void)
+{
+    if (!sf_movie_open)
+        return 0x1Cu;
+    if (sf_movie_paused)
+        return 0u;
+    StSetMask(1, 0, sf_movie_stream_end);
+    EGSFileStreamPause(1);
+    sf_movie_paused = 1;
+    return 0u;
+}
+
+uint32 MovieClose(void)
+{
+    if (sf_movie_open) {
+        MoviePause();
+        StUnSetRing();
+        DecDCTReset(0);
+        DecDCToutCallback(0);
+        EGSFileClose(&sf_movie_file);
+        sf_movie_open = 0;
+    }
+    return 0u;
+}
+
+/* Authored name; prototype static movie.c helper has no MAP symbol. */
+uint32 MovieRestartStream(void)
+{
+    EGSFileStreamPlay(sf_movie_file, 0, 0);
+    StSetMask(0, 1, sf_movie_stream_end);
+    sf_movie_unpause_request = 0;
+    return 0u;
+}

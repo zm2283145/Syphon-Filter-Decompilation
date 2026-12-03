@@ -25,3 +25,30 @@ uint8 *WhouseSelectData(sint32 object, sint16 code)
         p = 0;
     return p;
 }
+
+/* Authored name; no prototype MAP counterpart. */
+void WhouseStartGenerators(void)
+{
+    sub_8006BC98(0, 7, 0, 0);
+    sub_8006D6E0(0, 0x18);
+}
+
+/* Authored name; no prototype MAP counterpart. */
+void WhouseStopChannels(void)
+{
+    sub_8006BE10(0, 7);
+    sub_8006BE10(0, 0x18);
+}
+
+/* Authored name; no prototype MAP counterpart. */
+sint32 WhouseSelectMessage(sint32 object, sint16 code)
+{
+    (void)object;
+    if (code == 0)
+        return (sint32)(uintptr_t)sf_whouse_data_80146634;
+    if (code == 3)
+        return sf_whouse_word_80148514;
+    if (code == 4)
+        return gPowerSwitchMsg;
+    return 0;
+}
