@@ -5,126 +5,171 @@
 #define SF_MAIN_A_RETAIL_H
 #include "sf/recovered.h"
 
-typedef void (*SfCallback)(void);
-
-/* Partial access views (authored). */
-typedef struct SfListNode20 {
-    uint8_t opaque_00[16];
-    struct SfListNode20 *next;
-} SfListNode20;
-
-typedef struct SfSelectEntry {
-    uint8_t opaque_00[20];
-    uint32_t previous_14;
-    uint8_t opaque_18[40];
-    uint32_t current_40;
-    uint8_t opaque_44[304];
-    struct SfSelectEntry *next;
-} SfSelectEntry;
-
-typedef struct SfSelectState {
-    uint8_t opaque_00[40];
-    SfSelectEntry *selected;
-    uint8_t opaque_2c[12];
-    SfSelectEntry *head;
-} SfSelectState;
-
-typedef struct SfSelectControl {
-    uint8_t opaque_00[416];
-    SfSelectState *selection;
-} SfSelectControl;
-
-typedef struct SfSelectActor {
-    uint8_t opaque_00[12];
-    SfSelectControl *control;
-} SfSelectActor;
-
-typedef struct SfVelocityChannel {
-    uint8_t opaque_00[32];
-    SfOffset4 previous_value_20;
-    SfOffset4 previous_delta_30;
-    uint8_t opaque_40[32];
-    SfOffset4 current_value_60;
-    SfOffset4 pending_delta_70;
-} SfVelocityChannel;
-
-typedef struct SfVelocityState {
-    SfVelocityChannel channel[2];
-} SfVelocityState;
-
-typedef struct SfVelocityGobj {
-    uint8_t opaque_00[12];
-    SfVelocityState *state;
-} SfVelocityGobj;
-
-#ifdef SF_PS1_MATCHING
-extern SfOffset4 SfVelocityResetTemplate; /* AUTHORED name: anonymous .rdata constant */
-#define SF_VELOCITY_RESET_TEMPLATE SfVelocityResetTemplate
-#else
-void *sf_draft_guest_ptr(uint32_t address);
-#define SF_VELOCITY_RESET_TEMPLATE (*(SfOffset4 *)sf_draft_guest_ptr(0x80011F30u))
-#endif
-
-static __inline int32_t SfVelocityStateUpdate(SfVelocityState *state, uint32_t first, uint32_t second)
-{
-    SfOffset4 value;
-    SfOffset4 delta;
-    SfOffset4 reset = SF_VELOCITY_RESET_TEMPLATE;
-
-    if ((uint8_t)first != 0) {
-        value = state->channel[0].current_value_60;
-        delta = state->channel[0].pending_delta_70;
-        if (delta.word[0] != 0 || delta.word[1] != 0 || delta.word[2] != 0) {
-            value.word[0] += delta.word[0];
-            value.word[1] += delta.word[1];
-            value.word[2] += delta.word[2];
-            state->channel[0].current_value_60 = value;
-        }
-        state->channel[0].previous_value_20 = value;
-        state->channel[0].previous_delta_30 = delta;
-        state->channel[0].pending_delta_70 = reset;
-    }
-    if ((uint8_t)second != 0) {
-        value = state->channel[1].current_value_60;
-        delta = state->channel[1].pending_delta_70;
-        if (delta.word[0] != 0 || delta.word[1] != 0 || delta.word[2] != 0) {
-            value.word[0] += delta.word[0];
-            value.word[1] += delta.word[1];
-            value.word[2] += delta.word[2];
-            state->channel[1].current_value_60 = value;
-        }
-        state->channel[1].previous_value_20 = value;
-        state->channel[1].previous_delta_30 = delta;
-        state->channel[1].pending_delta_70 = reset;
-    }
-    return 1;
-}
-
 SF_API extern int16_t gMoveRequestCount;
 SF_API extern int16_t SfCameraInitHalfword; /* AUTHORED name */
-SF_API extern SfCallback SfLevelEOLCallback; /* AUTHORED name */
-SF_API extern SfCallback SfLevelObjectiveInstructionsCallback; /* AUTHORED name */
-SF_API extern SfCallback gObjectMovieDoneCallback;
-SF_API extern SfCallback SfObjectQuipObjectCallback; /* AUTHORED name */
-SF_API extern SfCallback SfObjectSpecialObjectCallback; /* AUTHORED name */
-SF_API extern SfCallback SfObjectSpecialAmbientCallback; /* AUTHORED name */
+SF_API extern void * SfLevelEOLCallback; /* AUTHORED name */
+SF_API extern void * SfLevelObjectiveInstructionsCallback; /* AUTHORED name */
+SF_API extern void * gObjectMovieDoneCallback;
+SF_API extern void * SfObjectQuipObjectCallback; /* AUTHORED name */
+SF_API extern void * SfObjectSpecialObjectCallback; /* AUTHORED name */
+SF_API extern void * SfObjectSpecialAmbientCallback; /* AUTHORED name */
 SF_API extern int32_t SfMovementInitWord; /* AUTHORED name */
 SF_API extern int32_t SfNpcDebugNoDamageFlag; /* AUTHORED name */
 SF_API extern uint8_t SfSoundExciteShootByte; /* AUTHORED name */
 SF_API extern SfOffset4 SfVelocityResetTemplate; /* AUTHORED name */
+SF_API extern int32_t SfGameCameraAction; /* AUTHORED name */
+SF_API extern void * SfInterfaceAddLevelSpecificNPCCallback; /* AUTHORED name */
+SF_API extern void * SfWeaponFiredCallback; /* AUTHORED name */
+SF_API extern void * SfWeaponTaserHitNpcCallback; /* AUTHORED name */
+SF_API extern void * SfDamageDamagedCallback; /* AUTHORED name */
+SF_API extern void * SfObjectCallback_80115E60; /* AUTHORED name */
+SF_API extern void * SfObjectCallback_80115E64; /* AUTHORED name */
+SF_API extern uint8_t SfJoystickFlightControls; /* AUTHORED name */
+SF_API extern uint8_t SfJoystickDeactivated; /* AUTHORED name */
+SF_API extern int32_t mCollisionFakeFacePool;
+SF_API extern int32_t SfParticleAngle0; /* AUTHORED name */
+SF_API extern int32_t SfParticleAngle1; /* AUTHORED name */
+SF_API extern int32_t SfParticleAngle2; /* AUTHORED name */
+SF_API extern int8_t SfSoundMasterVolume[]; /* AUTHORED name */
+SF_API extern uint8_t gWeaponInfo[32];
+SF_API extern uint32_t gSniperModeWords[]; /* AUTHORED name */
+SF_API extern int32_t gCurrentWeapon[];
+SF_API extern uint32_t SfParticleLife; /* AUTHORED name */
+SF_API extern uint32_t SfParticleColor; /* AUTHORED name */
+SF_API extern uint32_t SfParticleColorAux; /* AUTHORED name */
+SF_API extern uint8_t SfTextWindows[]; /* AUTHORED name */
+SF_API extern uint32_t gCameraWords[]; /* AUTHORED name */
+SF_API extern SfLevelObjectRecord76 * gameObjectsInfo;
+SF_API extern int32_t gLevelGameObjCount;
+SF_API extern uint8_t gSniperCamView[]; /* AUTHORED name */
+SF_API extern int32_t SfParticleGroupCount; /* AUTHORED name */
+SF_API extern uint8_t * group;
+SF_API extern int32_t SfParticleEmitterMaskFlag; /* AUTHORED name */
+SF_API extern uint32_t gameObjectsInfoWords[]; /* AUTHORED name */
+SF_API extern uint32_t losSortedCount[];
+SF_API extern uint8_t *losHitsSorted[];
+SF_API extern uint8_t SfSniperData[]; /* AUTHORED name */
+SF_API extern int32_t gLevelGameObjCountWords[]; /* AUTHORED name */
+SF_API extern int32_t gSniperBonesHit;
+SF_API extern uint32_t gameObjectsModelInfoWords[]; /* AUTHORED name */
+SF_API extern SfLevelModelRecord20 * gameObjectsModelInfo;
+SF_API extern uint8_t gAddingObjectiveViaQuip;
+SF_API extern uint8_t gTerrainStreamPause;
+SF_API extern int32_t gSystemStateWords[]; /* AUTHORED name */
+SF_API extern void * gStreamReqListRun;
+SF_API extern void * gStreamReqListPause;
+SF_API extern uint16_t SfCountdownTextId; /* AUTHORED name */
+SF_API extern int32_t SfCountdownTimer; /* AUTHORED name */
+SF_API extern uint8_t mFaceCollisionSectors[];
+SF_API extern int32_t SfCountdownPaused; /* AUTHORED name */
+SF_API extern SfHogHandleView4 * gHanHogFile;
+SF_API extern SfHogHandleView4 * gHanLvlHogFile;
+SF_API extern void * gInterfaceWindow;
+SF_API extern SfSpriteRecord44 * SfDirectionSprites; /* AUTHORED name */
+SF_API extern SfSpriteRecord44 * SfDirectionSpritesExtra; /* AUTHORED name */
+SF_API extern void * gHogHeader;
+SF_API extern int32_t gHogPos;
+SF_API extern int16_t gSysInfo;
+SF_API extern char *gUseMsgs[];
+SF_API extern char * gBodyArmorHitMsg;
+SF_API extern int32_t SfCountdownStartA; /* AUTHORED name */
+SF_API extern int32_t SfCountdownStartB; /* AUTHORED name */
+SF_API extern int32_t SfCountdownStartC; /* AUTHORED name */
+SF_API extern int32_t gInterfaceCurrentMode[];
+SF_API extern int32_t SfScriptCamBusy; /* AUTHORED name */
+SF_API extern uint32_t SfMoveRequests[]; /* AUTHORED name */
+SF_API extern int32_t gPlayerOffset;
+SF_API extern uint32_t gExeTick;
+SF_API extern uint8_t * gObjPlayer;
+SF_API extern int32_t gCASJoystickGobjID;
 SF_API void SYSGameInit(void);
 SF_API void SYSCameraInit(void);
-SF_API SfCallback LevelSetEOLCallback(SfCallback callback);
-SF_API SfCallback LevelSetObjectiveInstructionsCallback(SfCallback callback);
-SF_API SfCallback ObjectSetMovieDoneCallback(SfCallback callback);
-SF_API SfCallback ObjectSetQuipObjectCallback(SfCallback callback);
-SF_API SfCallback ObjectSetSpecialObjectCallback(SfCallback callback);
-SF_API SfCallback ObjectSetSpecialAmbientCallback(SfCallback callback);
+SF_API void * LevelSetEOLCallback(void * callback);
+SF_API void * LevelSetObjectiveInstructionsCallback(void * callback);
+SF_API void * ObjectSetMovieDoneCallback(void * callback);
+SF_API void * ObjectSetQuipObjectCallback(void * callback);
+SF_API void * ObjectSetSpecialObjectCallback(void * callback);
+SF_API void * ObjectSetSpecialAmbientCallback(void * callback);
 SF_API void SYSMovementInit(void);
 SF_API int32_t NPCDebugGetNoDamageFlag(void);
 SF_API void iSndExciteShootCB(void);
-SF_API int32_t SfListPrependUnique(SfListNode20 * node, SfListNode20 ** head); /* AUTHORED name */
-SF_API void SfSelectLinkedEntry(const SfSelectActor * actor, int32_t mode); /* AUTHORED name */
-SF_API int32_t MovementGobjUpdateVelocity(const SfVelocityGobj * gobj, uint32_t first, uint32_t second);
+SF_API int32_t SfListPrependUnique(void * node_view, void * head_view); /* AUTHORED name */
+SF_API void SfSelectLinkedEntry(const void * actor_view, int32_t mode); /* AUTHORED name */
+SF_API int32_t MovementGobjUpdateVelocity(const void * gobj, uint32_t first, uint32_t second);
+SF_API void GameCameraSetAction(int32_t action);
+SF_API void * InterfaceSetAddLevelSpecificNPCCallback(void * callback);
+SF_API void * WeaponSetWeaponFiredCallback(void * callback);
+SF_API void * WeaponSetTaserHitNpcCallback(void * callback);
+SF_API void * DamageSetDamagedCallback(void * callback);
+SF_API void * SfObjectSetCallback8002D56C(void * callback); /* AUTHORED name */
+SF_API void * SfObjectSetCallback8002D57C(void * callback); /* AUTHORED name */
+SF_API void JoystickSetFlightControls(int32_t value);
+SF_API void CollisionClearFakeFaces(void);
+SF_API void JoystickDeactivate(void);
+SF_API void ParticleInitAngle(int32_t x, int32_t y, int32_t z);
+SF_API int32_t SysSoundGetMasterVolume(int32_t index);
+SF_API int32_t WeaponGetDeathAction(int32_t weapon);
+SF_API int32_t CollisionDetectorAddToList(void * node_view, int32_t index, void * head_view);
+SF_API void TextSetWindowMini(uint32_t index, uint32_t mini);
+SF_API void ParticleInitLifeColor(uint32_t life, uint32_t color);
+SF_API int32_t LevelGetPathInfo(int32_t index, int32_t * first, int32_t * second); /* AUTHORED name */
+SF_API int32_t CollisionDetectorRemoveFromList(void * node_view, void * head_view);
+SF_API void * ParticleFindGroup(int32_t id);
+SF_API void ParticleInitEmitterMask(const int32_t * origin, const int32_t * mask);
+SF_API void CASReset(int32_t index);
+SF_API uint32_t MovementBasicInfoUpdate(uint32_t * movement, const SfOffset4 * position);
+SF_API void TextSetWindowJustification(uint32_t index, int32_t justification);
+SF_API int32_t MovementGobjGetPosition(const void * gobj_view, int32_t * out);
+SF_API int32_t NPCLosToPCProcess(int32_t self, int32_t target);
+SF_API void * SniperGetTarget(int32_t * out);
+SF_API void InterfaceAddBomb(int32_t index);
+SF_API void GSActivateGameObject(const uint8_t * object);
+SF_API void GSDeactivateGameObject(const uint8_t * object);
+SF_API void LevelRemoveContactMeiXingMsgForRadio(void);
+SF_API int32_t StreamLock(void);
+SF_API uint32_t TextRemoveWindow(uint32_t index);
+SF_API int32_t MovementGobjTranslationInfoReset(const void * gobj_view, uint32_t passthrough);
+SF_API int32_t MovementGobjRotationInfoReset(const void * gobj_view, uint32_t passthrough);
+SF_API int32_t MovementGobjTranslationInfoUpdateCurrent(const void * gobj_view);
+SF_API void WeaponDoFiredCallback(int16_t first, int16_t second);
+SF_API int32_t MovementGobjRotationInfoUpdateCurrent(const void * gobj_view);
+SF_API int32_t MovementGobjTranslationInfoUpdate(const void * gobj_view, const SfOffset4 * position);
+SF_API int32_t MovementGobjRotationInfoUpdate(const void * gobj_view, const SfOffset4 * position);
+SF_API void NPCShoot(uint8_t * npc);
+SF_API void SysSoundSetMasterVolume(int32_t index, int32_t volume);
+SF_API int32_t CollisionInit(void);
+SF_API void ParticleHitWallChopper(void * first, void * second);
+SF_API void InterfaceCountdownAbort(void);
+SF_API int32_t CobjHandleHotBoxXZ(uint8_t ** cobj, void * unused, uint8_t * out);
+SF_API void WindowLOSLoop(void * gobj);
+SF_API int32_t NPCGetCamera(int32_t id);
+SF_API void InterfaceCountdownPause(int32_t paused);
+SF_API int32_t iCollisionPhysicsFaceGetFrictionForceValue(uint8_t * face, int32_t * out);
+SF_API int32_t PathObjectIsAtPoint(uint8_t * gobj, int32_t point);
+SF_API void iDamageShowParticleGlassSpark(void * gobj, void * point, void * normal);
+SF_API void AnimateGobjRequestShotRecoil(void * gobj, uint8_t heavy);
+SF_API void LevelLoadHMD(const char ** names, uint32_t * out, int32_t base);
+SF_API void iDestroyDirectionSprites(void);
+SF_API void ParticleSparkShowerTime(void * first, void * second, void * third, int32_t count);
+SF_API void NPCRethinkNextPoint(uint8_t * npc);
+SF_API void InterfacePlaceQuad(uint8_t * poly, uint32_t position, int32_t width, int32_t height);
+SF_API int32_t StreamOverlay(const char * name, uint32_t destination, uint32_t capacity, uint32_t context, uint32_t completion);
+SF_API int32_t StreamHogBlock(const char * name, uint32_t destination, uint32_t capacity, uint32_t context, uint32_t completion);
+SF_API int32_t OpenHogForStreaming(const char * name, void * header);
+SF_API int32_t _LOSGobj2Point(void ** los);
+SF_API int32_t _LOSGobj2Gobj(void ** los);
+SF_API int32_t GameCameraSetModeGetBehind(uint8_t enabled, SfAddress object, int8_t option);
+SF_API int32_t GameCameraSetModeWaist(uint8_t enabled, SfAddress object, int8_t option);
+SF_API int32_t GameCameraSetModeHead(uint8_t enabled, SfAddress object, int8_t option);
+SF_API int32_t MovementGobjLookAtGobj(void * gobj, uint8_t * target);
+SF_API int32_t MovementGobjLookAtAnim(void * gobj, uint8_t * anim);
+SF_API void InterfaceStartCountdownAfterGameCam(int16_t a, int16_t b, int32_t c);
+SF_API void CopyMsgToSysQueue(void * message);
+SF_API void GameCamCheckScriptCamDoneCallback(void * callback);
+SF_API void GameSysProcessMoveRequests(void);
+SF_API void NPCRegPCSound(int16_t id);
+SF_API void PlayerChangeSniperWpnCAS(int16_t index);
+SF_API void iScrimRemoveVRAMScroll(void);
+SF_API void JoystickGobjTeleport_ByXZLookAtPoint(void * gobj, void * position, void * look);
 
 #endif

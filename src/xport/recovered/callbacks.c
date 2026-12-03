@@ -168,6 +168,114 @@ sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const uint32 *args, ui
         if (argc < 3u || args == NULL) return -3;
         { sint32 value = sf_MovementGobjUpdateVelocity((sint32)args[0], (sint8)args[1], (uint8)args[2]); if (result) *result = (uint32)value; }
         return 1;
+    case 0x8001c9c8u: /* GameCameraSetAction */
+        if (argc < 1u || args == NULL) return -1;
+        { sint32 value = sf_GameCameraSetAction(args[0]); if (result) *result = (uint32)value; }
+        return 1;
+    case 0x8003b020u: /* InterfaceSetAddLevelSpecificNPCCallback */
+        if (argc < 1u || args == NULL) return -1;
+        { sint32 value = sf_InterfaceSetAddLevelSpecificNPCCallback(args[0]); if (result) *result = (uint32)value; }
+        return 1;
+    case 0x80046a54u: /* WeaponSetWeaponFiredCallback */
+        if (argc < 1u || args == NULL) return -1;
+        { sint32 value = sf_WeaponSetWeaponFiredCallback(args[0]); if (result) *result = (uint32)value; }
+        return 1;
+    case 0x80046a64u: /* WeaponSetTaserHitNpcCallback */
+        if (argc < 1u || args == NULL) return -1;
+        { sint32 value = sf_WeaponSetTaserHitNpcCallback(args[0]); if (result) *result = (uint32)value; }
+        return 1;
+    case 0x800686e4u: /* DamageSetDamagedCallback */
+        if (argc < 1u || args == NULL) return -1;
+        { sint32 value = sf_DamageSetDamagedCallback(args[0]); if (result) *result = (uint32)value; }
+        return 1;
+    case 0x8002d56cu: /* SfObjectSetCallback8002D56C */
+        if (argc < 1u || args == NULL) return -1;
+        { sint32 value = sf_SfObjectSetCallback8002D56C(args[0]); if (result) *result = (uint32)value; }
+        return 1;
+    case 0x8002d57cu: /* SfObjectSetCallback8002D57C */
+        if (argc < 1u || args == NULL) return -1;
+        { sint32 value = sf_SfObjectSetCallback8002D57C(args[0]); if (result) *result = (uint32)value; }
+        return 1;
+    case 0x80039708u: /* JoystickSetFlightControls */
+        if (argc < 1u || args == NULL) return -1;
+        { sint32 value = sf_JoystickSetFlightControls(args[0]); if (result) *result = (uint32)value; }
+        return 1;
+    case 0x80087e64u: /* CollisionClearFakeFaces */
+        { sint32 value = sf_CollisionClearFakeFaces(); if (result) *result = (uint32)value; }
+        return 1;
+    case 0x800354e8u: /* JoystickDeactivate */
+        { sint32 value = sf_JoystickDeactivate(); if (result) *result = (uint32)value; }
+        return 1;
+    case 0x8004c5c8u: /* ParticleInitAngle */
+        if (argc < 3u || args == NULL) return -3;
+        { sint32 value = sf_ParticleInitAngle(args[0], args[1], args[2]); if (result) *result = (uint32)value; }
+        return 1;
+    case 0x8006b854u: /* SysSoundGetMasterVolume */
+        if (argc < 1u || args == NULL) return -1;
+        { sint32 value = sf_SysSoundGetMasterVolume(args[0]); if (result) *result = (uint32)value; }
+        return 1;
+    case 0x80046a3cu: /* WeaponGetDeathAction */
+        if (argc < 1u || args == NULL) return -1;
+        { sint32 value = sf_WeaponGetDeathAction(args[0]); if (result) *result = (uint32)value; }
+        return 1;
+    case 0x8006e5a8u: /* CollisionDetectorRemoveFromList */
+        if (argc < 2u || args == NULL) return -2;
+        { sint32 value = sf_CollisionDetectorRemoveFromList(args[0], args[1]); if (result) *result = (uint32)value; }
+        return 1;
+    case 0x80017e60u: /* LevelRemoveContactMeiXingMsgForRadio */
+        { sint32 value = sf_LevelRemoveContactMeiXingMsgForRadio(); if (result) *result = (uint32)value; }
+        return 1;
+    case 0x80084bd8u: /* TextRemoveWindow */
+        if (argc < 1u || args == NULL) return -1;
+        { sint32 value = sf_TextRemoveWindow(args[0]); if (result) *result = (uint32)value; }
+        return 1;
+    case 0x800484a8u: /* MovementGobjTranslationInfoReset */
+        if (argc < 2u || args == NULL) return -2;
+        { sint32 value = sf_MovementGobjTranslationInfoReset(args[0], args[1]); if (result) *result = (uint32)value; }
+        return 1;
+    case 0x800484e8u: /* MovementGobjRotationInfoReset */
+        if (argc < 2u || args == NULL) return -2;
+        { sint32 value = sf_MovementGobjRotationInfoReset(args[0], args[1]); if (result) *result = (uint32)value; }
+        return 1;
+    case 0x80048528u: /* MovementGobjTranslationInfoUpdateCurrent */
+        if (argc < 1u || args == NULL) return -1;
+        { sint32 value = sf_MovementGobjTranslationInfoUpdateCurrent(args[0]); if (result) *result = (uint32)value; }
+        return 1;
+    case 0x80048568u: /* MovementGobjRotationInfoUpdateCurrent */
+        if (argc < 1u || args == NULL) return -1;
+        { sint32 value = sf_MovementGobjRotationInfoUpdateCurrent(args[0]); if (result) *result = (uint32)value; }
+        return 1;
+    case 0x800485a8u: /* MovementGobjTranslationInfoUpdate */
+        if (argc < 2u || args == NULL) return -2;
+        { sint32 value = sf_MovementGobjTranslationInfoUpdate(args[0], args[1]); if (result) *result = (uint32)value; }
+        return 1;
+    case 0x800485e8u: /* MovementGobjRotationInfoUpdate */
+        if (argc < 2u || args == NULL) return -2;
+        { sint32 value = sf_MovementGobjRotationInfoUpdate(args[0], args[1]); if (result) *result = (uint32)value; }
+        return 1;
+    case 0x8006b824u: /* SysSoundSetMasterVolume */
+        if (argc < 2u || args == NULL) return -2;
+        { sint32 value = sf_SysSoundSetMasterVolume(args[0], args[1]); if (result) *result = (uint32)value; }
+        return 1;
+    case 0x8006e064u: /* CollisionInit */
+        { sint32 value = sf_CollisionInit(); if (result) *result = (uint32)value; }
+        return 1;
+    case 0x800510e4u: /* ParticleHitWallChopper */
+        if (argc < 2u || args == NULL) return -2;
+        { sint32 value = sf_ParticleHitWallChopper(args[0], args[1]); if (result) *result = (uint32)value; }
+        return 1;
+    case 0x80074d08u: /* CobjHandleHotBoxXZ */
+        if (argc < 3u || args == NULL) return -3;
+        { sint32 value = sf_CobjHandleHotBoxXZ(args[0], args[1], args[2]); if (result) *result = (uint32)value; }
+        return 1;
+    case 0x80066efcu: /* NPCGetCamera */
+        if (argc < 1u || args == NULL) return -1;
+        { sint32 value = sf_NPCGetCamera(args[0]); if (result) *result = (uint32)value; }
+        return 1;
+    case 0x8003fe00u: /* InterfaceCountdownPause */
+        if (argc < 1u || args == NULL) return -1;
+        { sint32 value = sf_InterfaceCountdownPause(args[0]); if (result) *result = (uint32)value; }
+        return 1;
     case 0x80087fe4u:
         if (argc < 2u || args == NULL) return -2;
         if (result) *result = (uint32)sf_CollisionNegateYValues(args[0], args[1]);

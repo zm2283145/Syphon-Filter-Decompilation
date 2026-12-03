@@ -3,13 +3,391 @@
 
 int16_t gMoveRequestCount;
 int16_t SfCameraInitHalfword;
-SfCallback SfLevelEOLCallback;
-SfCallback SfLevelObjectiveInstructionsCallback;
-SfCallback gObjectMovieDoneCallback;
-SfCallback SfObjectQuipObjectCallback;
-SfCallback SfObjectSpecialObjectCallback;
-SfCallback SfObjectSpecialAmbientCallback;
+void * SfLevelEOLCallback;
+void * SfLevelObjectiveInstructionsCallback;
+void * gObjectMovieDoneCallback;
+void * SfObjectQuipObjectCallback;
+void * SfObjectSpecialObjectCallback;
+void * SfObjectSpecialAmbientCallback;
 int32_t SfMovementInitWord;
 int32_t SfNpcDebugNoDamageFlag;
 uint8_t SfSoundExciteShootByte;
 SfOffset4 SfVelocityResetTemplate;
+int32_t SfGameCameraAction;
+void * SfInterfaceAddLevelSpecificNPCCallback;
+void * SfWeaponFiredCallback;
+void * SfWeaponTaserHitNpcCallback;
+void * SfDamageDamagedCallback;
+void * SfObjectCallback_80115E60;
+void * SfObjectCallback_80115E64;
+uint8_t SfJoystickFlightControls;
+uint8_t SfJoystickDeactivated;
+int32_t mCollisionFakeFacePool;
+int32_t SfParticleAngle0;
+int32_t SfParticleAngle1;
+int32_t SfParticleAngle2;
+int8_t SfSoundMasterVolume[16];
+uint8_t gWeaponInfo[32];
+uint32_t gSniperModeWords[1];
+int32_t gCurrentWeapon[1];
+uint32_t SfParticleLife;
+uint32_t SfParticleColor;
+uint32_t SfParticleColorAux;
+uint8_t SfTextWindows[140];
+uint32_t gCameraWords[1];
+SfLevelObjectRecord76 * gameObjectsInfo;
+int32_t gLevelGameObjCount;
+uint8_t gSniperCamView[4];
+int32_t SfLOSOverride[4];
+int32_t SfParticleGroupCount;
+uint8_t * group;
+int32_t SfParticleEmitterMaskFlag;
+int32_t SfParticleEmitterMask[4];
+int32_t SfParticleEmitterOrigin[3];
+uint32_t gameObjectsInfoWords[1];
+uint32_t losSortedCount[1];
+uint8_t *losHitsSorted[64];
+uint8_t SfSniperData[128];
+int32_t gLevelGameObjCountWords[1];
+int32_t gSniperBonesHit;
+int32_t mBombPosition[4];
+uint32_t gameObjectsModelInfoWords[1];
+SfLevelModelRecord20 * gameObjectsModelInfo;
+uint8_t gAddingObjectiveViaQuip;
+uint8_t gTerrainStreamPause;
+int32_t gSystemStateWords[1];
+void * gStreamReqListRun;
+void * gStreamReqListPause;
+uint16_t SfCountdownTextId;
+int32_t SfCountdownTimer;
+uint8_t mFaceCollisionSectors[256];
+int32_t SfCountdownPaused;
+uint8_t SfAnimateRecoilTable[96 * 16];
+SfHogHandleView4 * gHanHogFile;
+SfHogHandleView4 * gHanLvlHogFile;
+void * gInterfaceWindow;
+SfSpriteRecord44 * SfDirectionSprites;
+SfSpriteRecord44 * SfDirectionSpritesExtra;
+void * gHogHeader;
+int32_t gHogPos;
+uint8_t SfInterfaceChasePointer[56];
+int16_t gSysInfo;
+char *gUseMsgs[32];
+char * gBodyArmorHitMsg;
+int32_t SfCountdownStartA;
+int32_t SfCountdownStartB;
+int32_t SfCountdownStartC;
+int32_t gInterfaceCurrentMode[1];
+int32_t SfScriptCamBusy;
+uint8_t SfSysMessageQueue[4 + 28 * 32];
+uint32_t SfMoveRequests[64];
+int32_t gPlayerOffset;
+uint32_t gExeTick;
+uint8_t * gObjPlayer;
+uint8_t mPMI[13 * 32];
+int32_t gCASJoystickGobjID;
+uint32_t sf_draft_call(uint32_t target, uint32_t argc, const uint32_t *args);
+void SHReq(int32_t a0, uint32_t a1)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    (void)sf_draft_call(0x80081790u, 2u, args);
+}
+void StringReplaceContactMeiXingMsg(int32_t a0)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    (void)sf_draft_call(0x8008BCACu, 1u, args);
+}
+void SysExeTickQueueTimer(void * a0, int32_t a1, int32_t a2)
+{
+    uint32_t args[3];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    (void)sf_draft_call(0x80016834u, 3u, args);
+}
+void SfLevelContactDelayedCallback(void)
+{
+    (void)sf_draft_call(0x80017E18u, 0u, 0);
+}
+void PauseTerrainStream(void)
+{
+    (void)sf_draft_call(0x80082DE0u, 0u, 0);
+}
+uint32_t iTextRemoveWindow(void * a0)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    return (uint32_t)(uintptr_t)sf_draft_call(0x80084B58u, 1u, args);
+}
+void doShootingLogic(void * a0, int32_t a1)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    (void)sf_draft_call(0x8005AE20u, 2u, args);
+}
+void SetMasterVolume(int32_t a0, int32_t a1)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    (void)sf_draft_call(0x800C3814u, 2u, args);
+}
+void FriendlyInit(void)
+{
+    (void)sf_draft_call(0x80087B10u, 0u, 0);
+}
+void ParticleHitSnow(void * a0, void * a1, int32_t a2)
+{
+    uint32_t args[3];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    (void)sf_draft_call(0x80050ED8u, 3u, args);
+}
+void TextRemoveString(int32_t a0)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    (void)sf_draft_call(0x80086018u, 1u, args);
+}
+int32_t ObjectInvisibleMatchToRefID(int32_t a0, int32_t a1)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    return (int32_t)(uintptr_t)sf_draft_call(0x8002A528u, 2u, args);
+}
+int32_t JoystickGobjIsInPureStrafe(void * a0)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    return (int32_t)(uintptr_t)sf_draft_call(0x8003559Cu, 1u, args);
+}
+void GobjLOSLoop(void * a0, int32_t a1, int32_t a2)
+{
+    uint32_t args[3];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    (void)sf_draft_call(0x80077FD8u, 3u, args);
+}
+void LOSVerifyHits(void * a0)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    (void)sf_draft_call(0x8007903Cu, 1u, args);
+}
+void SysPostMessage(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6, int32_t a7)
+{
+    uint32_t args[8];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    args[3] = (uint32_t)(uintptr_t)a3;
+    args[4] = (uint32_t)(uintptr_t)a4;
+    args[5] = (uint32_t)(uintptr_t)a5;
+    args[6] = (uint32_t)(uintptr_t)a6;
+    args[7] = (uint32_t)(uintptr_t)a7;
+    (void)sf_draft_call(0x80015364u, 8u, args);
+}
+int32_t EGSMath_VectorModulus(void * a0, int32_t * a1)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    return (int32_t)(uintptr_t)sf_draft_call(0x800D9580u, 2u, args);
+}
+void PathGetPoint(void * a0, int32_t a1, int32_t * a2)
+{
+    uint32_t args[3];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    (void)sf_draft_call(0x800229F0u, 3u, args);
+}
+void NPCSoundGobj(int32_t a0, void * a1, void * a2, int32_t a3)
+{
+    uint32_t args[4];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    args[3] = (uint32_t)(uintptr_t)a3;
+    (void)sf_draft_call(0x80057EF0u, 4u, args);
+}
+void ParticleHitWall(void * a0, void * a1, void * a2, uint32_t a3)
+{
+    uint32_t args[4];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    args[3] = (uint32_t)(uintptr_t)a3;
+    (void)sf_draft_call(0x80050D1Cu, 4u, args);
+}
+int32_t SfAnimateGobjRecoilSlot(void * a0, uint8_t * a1)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    return (int32_t)(uintptr_t)sf_draft_call(0x8007E6CCu, 2u, args);
+}
+void EGSDisplayDeleteSprite(void * a0, void * a1)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    (void)sf_draft_call(0x800C7B68u, 2u, args);
+}
+uint8_t * ParticleSparkShower(void * a0, void * a1, void * a2)
+{
+    uint32_t args[3];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    return (uint8_t *)(uintptr_t)sf_draft_call(0x8005123Cu, 3u, args);
+}
+int32_t NPCPointIQ(void * a0)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    return (int32_t)(uintptr_t)sf_draft_call(0x80059574u, 1u, args);
+}
+void EGSDisplayAddPoly(void * a0, void * a1)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    (void)sf_draft_call(0x800C7BB0u, 2u, args);
+}
+void MovementGobjTeleport(void * a0, void * a1, void * a2)
+{
+    uint32_t args[3];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    (void)sf_draft_call(0x8004AB0Cu, 3u, args);
+}
+int32_t EGSFileSearchCD(void * a0, const char * a1)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    return (int32_t)(uintptr_t)sf_draft_call(0x800DEB50u, 2u, args);
+}
+int32_t CdPosToInt(void * a0)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    return (int32_t)(uintptr_t)sf_draft_call(0x800EDB24u, 1u, args);
+}
+void * DataStream(uint32_t a0, int32_t a1, uint32_t a2, uint32_t a3, uint32_t a4)
+{
+    uint32_t args[5];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    args[3] = (uint32_t)(uintptr_t)a3;
+    args[4] = (uint32_t)(uintptr_t)a4;
+    return (void *)(uintptr_t)sf_draft_call(0x80082568u, 5u, args);
+}
+int32_t EGSHogGetBlockInfoFromHeader(void * a0, const char * a1, uint32_t * a2, uint32_t * a3)
+{
+    uint32_t args[4];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    args[3] = (uint32_t)(uintptr_t)a3;
+    return (int32_t)(uintptr_t)sf_draft_call(0x800E0070u, 4u, args);
+}
+void LOSGetGobjLOSTestPoint(void * a0, void * a1)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    (void)sf_draft_call(0x8003A2A8u, 2u, args);
+}
+int32_t _LOSPoint2Point(void * a0)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    return (int32_t)(uintptr_t)sf_draft_call(0x8003A3C8u, 1u, args);
+}
+void EGSDisplayGetSectorRotBoxList(void * a0, uint32_t * a1, uint8_t ** a2)
+{
+    uint32_t args[3];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    (void)sf_draft_call(0x800CCA38u, 3u, args);
+}
+void NPCInitHotBoxGenerator(int32_t a0)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    (void)sf_draft_call(0x8005FCC8u, 1u, args);
+}
+void MovementGobjLookAtFrame(void * a0, void * a1)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    (void)sf_draft_call(0x80047FF4u, 2u, args);
+}
+void EGSDisplayDeletePoly(void * a0, void * a1)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    (void)sf_draft_call(0x800C7BF8u, 2u, args);
+}
+void TextAddMarker(int32_t a0, void * a1, int32_t a2, int32_t a3)
+{
+    uint32_t args[4];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    args[3] = (uint32_t)(uintptr_t)a3;
+    (void)sf_draft_call(0x80085EB0u, 4u, args);
+}
+void SfInterfaceCountdownStartCallback(void)
+{
+    (void)sf_draft_call(0x80040128u, 0u, 0);
+}
+void EGSMiscMemcpy(void * a0, void * a1, int32_t a2)
+{
+    uint32_t args[3];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    (void)sf_draft_call(0x800C6E48u, 3u, args);
+}
+void SfGameSysProcessMoveRequest(uint32_t a0)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    (void)sf_draft_call(0x80016DA0u, 1u, args);
+}
+void NPCSoundFromPC(int32_t a0, int32_t a1)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    (void)sf_draft_call(0x80057DD4u, 2u, args);
+}
+void SniperSetMode(int32_t a0)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    (void)sf_draft_call(0x8002FA48u, 1u, args);
+}
+void MovementGobjTeleport_ByXZLookAtPoint(void * a0, void * a1, void * a2)
+{
+    uint32_t args[3];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    (void)sf_draft_call(0x8004ABB4u, 3u, args);
+}
