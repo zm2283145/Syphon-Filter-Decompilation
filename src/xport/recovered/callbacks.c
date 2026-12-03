@@ -1737,6 +1737,10 @@ case 0x800D9DE4u:
         sf_sub_800C6264();
         if (result) *result = 0u;
         return 1;
+    case 0x800DEAE8u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSCollideGetTransformedBox((sint32)args[0], (sint32)args[1], (uint32)args[2]); if (result) *result = value; }
+        return 1;
 #endif
     default:
         return 0;

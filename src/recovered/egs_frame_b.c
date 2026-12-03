@@ -454,3 +454,17 @@ int32_t EGSFrameLookAt(void *frame, void *target, void *a2)
         result = EGSFrameSetOrientation(frame, 0, direction, a2);
     return result;
 }
+
+int32_t EGSCollideGetTransformedBox(uint8_t *gobj, uint32_t unused, void *box)
+{
+    extern void sub_800DE958(int32_t *box, uint32_t *matrix, void *out);
+    int32_t local[8];
+    uint32_t matrix[8];
+    SfAddress frame = *(SfAddress *)(gobj + 12);
+
+    (void)unused;
+    EGSCollideGetUntransformedBox((const SfAnim *)gobj, (SfBounds *)local);
+    EGSFrameGetMatrix(frame, 0, matrix);
+    sub_800DE958(local, matrix, box);
+    return 0;
+}

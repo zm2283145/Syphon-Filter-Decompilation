@@ -180,3 +180,6 @@ uint16_t SfFlags_8012D69E[1];
 SfRecord12 SfRecords_80122328[8];
 SfRecord12 *SfWord_80116870;
 SfRecord12 *SfWord_80116874;
+
+/* Batch B7 host stub. */
+void sub_800DE958(int32_t *box, uint32_t *matrix, void *out) { (void)box; (void)matrix; (void)out; main_b_calls++; }

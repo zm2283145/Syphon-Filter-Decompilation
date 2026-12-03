@@ -111,6 +111,7 @@ void sf_sub_8008B44C(sint32 a1);
 void sf_sub_800CA750(void);
 sint32 sf_sub_800D0028(sint32 a1);
 void sf_sub_800C6264(void);
+sint32 sf_EGSCollideGetTransformedBox(sint32 object, sint32 unused, uint32 output);
 sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const uint32 *args, uint32 *result);
 sint32 sf_sub_80018BCC(sint32 command, uint32 value, uint32 auxiliary, uint32 word, uint32 scratch);
 void sf_TargetClear(uint32 owner);

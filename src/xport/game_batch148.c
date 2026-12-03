@@ -1177,6 +1177,7 @@ sint32 sf_EGSCollideGetTransformedBox(sint32 object, sint32 unused, uint32 outpu
 {
     uint32 transform, bounds[8], matrix[8];
     FUNCTION_MARKER(0x800DEAE8u, "SCUS_942.40");
+    (void)unused;
     transform = r_u32((uint32)object + 12u);
     sf_EGSCollideGetUntransformedBox((uint32)object, sf_draft_guest_address(bounds));
     sf_EGSFrameGetMatrix(transform, 0u, (sint32)sf_draft_guest_address(matrix));

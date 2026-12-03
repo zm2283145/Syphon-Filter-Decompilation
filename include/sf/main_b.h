@@ -439,4 +439,6 @@ extern uint8_t gAmbientLightBytes[] __asm__("gAmbientLight");
 void sub_800CA750(void);
 int32_t sub_800D0028(uint8_t *object);
 void sub_800C6264(void);
+/* main-b batch 7 (port of the SF2/SF3 match) */
+int32_t EGSCollideGetTransformedBox(uint8_t *gobj, uint32_t unused, void *box);
 #endif
