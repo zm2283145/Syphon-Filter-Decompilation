@@ -1,5 +1,6 @@
 #include "sf/recovered.h"
 #include "sf/main_a_retail.h"
+#include "sf/psx_inline.h"
 #if defined(_MSC_VER)
 #pragma warning(disable: 4210) /* block-scope callee declarations mirror the original units */
 #endif
@@ -786,7 +787,6 @@ void WindowLOSLoop(void * gobj)
 /* NPCGetCamera: retail 0x80066EFC, 68 bytes; prototype 0x80066464 (SIPHON.MAP). */
 int32_t NPCGetCamera(int32_t id)
 {
-    extern int32_t ObjectInvisibleMatchToRefID(int32_t id, int32_t category);
     int32_t match = ObjectInvisibleMatchToRefID((int16_t)id, 119);
     int32_t result = -1;
     if (id != match)
@@ -1974,7 +1974,7 @@ void GENObjDispatch(uint8_t * message)
 {
     extern SfLevelObjectRecord76 * gameObjectsInfo;
     extern void CobjAddBulletCollisionBoxGobj(void *gobj, int32_t a, int32_t b, int32_t c);
-    extern void CobjRemoveBulletCollisionBoxGobj(void *gobj);
+    extern int32_t CobjRemoveBulletCollisionBoxGobj(void *gobj);
     extern void GENObjInit(void *gobj);
     uint8_t *gobj = *(uint8_t **)((uint8_t *)&gameObjectsInfo[*(int32_t *)(message + 8)] + 52);
     switch (*(uint16_t *)message) {
@@ -2640,4 +2640,364 @@ void CASProcess(void)
             SfCASNotify_80029924(object, SfCASNotifyData);
         }
     }
+}
+
+/* MovementUpdateBeforeDisplay: retail 0x8004A0B4, 60 bytes; prototype 0x8004ABD4 (SIPHON.MAP). */
+int32_t MovementUpdateBeforeDisplay(void)
+{
+    extern void sub_80049E1C(void);
+    SF_SPAD_STACK_ENTER();
+    sub_80049E1C();
+    SF_SPAD_STACK_LEAVE_WAIT();
+    return 1;
+}
+
+/* MovementUpdateAfterDisplay: retail 0x80049FDC, 216 bytes; prototype 0x8004AAFC (SIPHON.MAP). */
+int32_t MovementUpdateAfterDisplay(void)
+{
+    extern void sub_80049774(void);
+    extern int32_t sub_80049854(void);
+    extern int32_t sub_800498B4(void);
+    extern int32_t sub_80049ACC(void);
+    extern void sub_80049B24(void);
+    extern void sub_80049D20(void);
+    extern int32_t sub_80049DCC(void);
+    extern int32_t sub_8007E314(uint8_t mode);
+    SF_SPAD_CALL0(sub_80049774);
+    sub_8007E314(1);
+    SF_SPAD_CALL0(sub_80049854);
+    SF_SPAD_CALL0(sub_800498B4);
+    sub_80049ACC();
+    SF_SPAD_CALL0(sub_80049B24);
+    sub_80049D20();
+    SF_SPAD_CALL0(sub_80049DCC);
+    sub_8007E314(0);
+    return 1;
+}
+
+/* ParticleInitLifeColorFade: retail 0x8004C654, 184 bytes; prototype 0x8004CF28 (SIPHON.MAP). */
+void ParticleInitLifeColorFade(int32_t life, uint32_t color)
+{
+    extern uint32_t gSniperModeWords[];
+    extern int32_t gCurrentWeapon[];
+    extern uint32_t SfParticleLife;
+    extern uint32_t SfParticleColor;
+    extern uint32_t SfParticleColorAux;
+    int32_t shift = 0;
+    SfParticleLife = life;
+    if (gSniperModeWords[0] != 0 && gCurrentWeapon[0] == 12)
+        color = (int32_t)(((color >> 16) & 0xff) + ((int32_t)(color & 0xff00) >> 8) + (color & 0xff)) >> 2 << 8;
+    SfParticleColor = color;
+    SF_GTE_LZC(shift, life);
+    shift = 31 - shift;
+    SfParticleColorAux = ((((int32_t)(color & 0xff0000) - ((int32_t)(color & 0xff0000) >> 2)) >> shift) & 0xff0000)
+        | ((((int32_t)(color & 0xff00) - ((int32_t)(color & 0xff00) >> 2)) >> shift) & 0xff00)
+        | ((((int32_t)(color & 0xff) - ((int32_t)(color & 0xff) >> 2)) >> shift) & 0xff);
+}
+
+/* ObjectInvisibleMatchToRefID: retail 0x8002A528, 268 bytes; prototype 0x8002B55C (SIPHON.MAP). */
+int32_t ObjectInvisibleMatchToRefID(int16_t refID, int16_t type)
+{
+    int32_t i;
+#ifdef SF_PS1_MATCHING
+    /* GNU statement expression: the original inlined a helper here (no SIPHON.MAP name). */
+#define SF_LEVEL_OBJECT_GOBJ_INACTIVE(index) ({ int16_t _i = (index); int16_t _r = 0; \
+    uint8_t *_g = *(uint8_t **)((uint8_t *)&gameObjectsInfo[_i] + 52); \
+    if (_g == 0 || *(int32_t *)(_g + 8) == 0) _r = 1; _r; })
+#else
+#define SF_LEVEL_OBJECT_GOBJ_INACTIVE(index) \
+    (*(uint8_t **)((uint8_t *)&gameObjectsInfo[(int16_t)(index)] + 52) == 0 || \
+     *(int32_t *)(*(uint8_t **)((uint8_t *)&gameObjectsInfo[(int16_t)(index)] + 52) + 8) == 0)
+#endif
+    /* slot 666 is compared against its own index instead of its model class */
+    for (i = 0; i < gLevelGameObjCount; i++) {
+        if (SF_LEVEL_OBJECT_GOBJ_INACTIVE(i)
+            && ((i != 666) ? (type == gameObjectsModelInfo[gameObjectsInfo[i].definition_00].class_00) : (type == i))
+            && *(int32_t *)((uint8_t *)&gameObjectsInfo[i] + 48) == refID)
+            return i;
+    }
+#undef SF_LEVEL_OBJECT_GOBJ_INACTIVE
+    return refID;
+}
+
+/* PathObjectIsAtClosestPoint: retail 0x80022B6C, 420 bytes; prototype 0x80024868 (SIPHON.MAP). */
+int32_t PathObjectIsAtClosestPoint(uint8_t *path, uint8_t *object, int16_t first, int16_t second, uint8_t fallback)
+{
+#ifdef SF_PS1_MATCHING
+#define SF_PATH_DISTANCE(from, to) ({ int32_t to_ = (to), from_ = (from), d_; if (from_ < to_) d_ = to_ - from_; else d_ = from_ - to_; d_; })
+#else
+#define SF_PATH_DISTANCE(from, to) ((from) < (to) ? (to) - (from) : (from) - (to))
+#endif
+    extern void PathGetPoint(void *gobj, int32_t point, int32_t *position);
+    int32_t here[4], point_a[4], point_b[4], there[4];
+    int32_t d1, d2, d3, d4;
+#define SF_GOBJ_FRAME(gobj) (*(SfFrame **)(*(uint8_t **)((gobj) + 8) + 12))
+
+    here[0] = (int32_t)SF_GOBJ_FRAME(path)->x_14;
+    here[1] = (int32_t)SF_GOBJ_FRAME(path)->y_18;
+    here[2] = (int32_t)SF_GOBJ_FRAME(path)->z_1c;
+    here[1] = -here[1];
+    PathGetPoint(path, first, point_a);
+    PathGetPoint(path, second, point_b);
+    if (here[1] != point_a[1] && here[1] != point_b[1])
+        return fallback;
+    there[0] = (int32_t)SF_GOBJ_FRAME(object)->x_14;
+    there[1] = (int32_t)SF_GOBJ_FRAME(object)->y_18;
+    there[2] = (int32_t)SF_GOBJ_FRAME(object)->z_1c;
+    there[1] = -there[1];
+    d1 = SF_PATH_DISTANCE(here[1], point_a[1]);
+    d2 = SF_PATH_DISTANCE(here[1], point_b[1]);
+    d3 = SF_PATH_DISTANCE(there[1], point_a[1]);
+    d4 = SF_PATH_DISTANCE(there[1], point_b[1]);
+    return (d1 >= d2) != (d3 < d4);
+#undef SF_PATH_DISTANCE
+#undef SF_GOBJ_FRAME
+}
+
+/* ObjectUpdateAmbientObjectSetting: retail 0x8002D2F8, 256 bytes; prototype 0x8002C82C (SIPHON.MAP). */
+void ObjectUpdateAmbientObjectSetting(int32_t index, int32_t type)
+{
+    typedef struct {
+        uint32_t definition_00;
+        uint8_t pad04[32];
+        uint16_t flags_24;
+        uint8_t pad26[2];
+        int32_t setting_28;
+        uint8_t pad2c[32];
+    } SfAmbientObjectView;
+#define SF_AMBIENT_OBJECTS ((SfAmbientObjectView *)gameObjectsInfo)
+#ifdef SF_PS1_MATCHING
+    /* GNU statement expression: the original inlined a helper here (no SIPHON.MAP name). */
+#define SF_LEVEL_OBJECT_INFO(index) ({ int16_t _i = (index); &SF_AMBIENT_OBJECTS[_i]; })
+#else
+#define SF_LEVEL_OBJECT_INFO(index) (&SF_AMBIENT_OBJECTS[(int16_t)(index)])
+#endif
+    int32_t i;
+    int32_t setting = SF_AMBIENT_OBJECTS[index].setting_28;
+
+    for (i = 0; i < gLevelGameObjCount; i++) {
+        if ((i != 666) ? (type == gameObjectsModelInfo[SF_AMBIENT_OBJECTS[i].definition_00].class_00) : (type == i)) {
+            SfAmbientObjectView *obj = SF_LEVEL_OBJECT_INFO(i);
+            if (setting == SF_AMBIENT_OBJECTS[i].setting_28)
+                obj->flags_24 = (uint16_t)(obj->flags_24 | 0x20);
+            else
+                obj->flags_24 = (uint16_t)(obj->flags_24 & ~0x20);
+        }
+    }
+#undef SF_LEVEL_OBJECT_INFO
+#undef SF_AMBIENT_OBJECTS
+}
+
+#ifdef SF_PS1_MATCHING
+/* PS1-only: a host definition of main would clash with the host test executables. gcc inserts the __main call itself. */
+/* main: retail 0x8001457C, 56 bytes; prototype 0x80014408 (SIPHON.MAP). */
+int main(void)
+{
+    extern int32_t ResetCallback(void);
+    extern void MainLoop(void);
+    ResetCallback();
+    EGSDeviceSetVideoType(0);
+    MainLoop();
+    return 0;
+}
+#endif
+
+/* MovementGobjGetCASInfo: retail 0x8004A0F0, 36 bytes; prototype 0x8004AC10 (SIPHON.MAP). */
+int32_t MovementGobjGetCASInfo(uint8_t *gobj, int32_t *info)
+{
+    if (gobj == 0)
+        return 0;
+    *info = *(int32_t *)(*(uint8_t **)(gobj + 12) + 408);
+    return 1;
+}
+
+/* MovementGobjGetCharacterMovement: retail 0x8004A114, 120 bytes; prototype 0x8004AC34 (SIPHON.MAP). */
+int32_t MovementGobjGetCharacterMovement(uint8_t *gobj, void *movement, int32_t *speed)
+{
+    typedef struct { int32_t w[4]; } SfMovementVector16;
+    uint8_t *cm;
+    if (gobj == 0 || *(uint8_t **)(gobj + 12) == 0 || (cm = *(uint8_t **)(*(uint8_t **)(gobj + 12) + 408)) == 0)
+        return 0;
+    *(SfMovementVector16 *)movement = *(SfMovementVector16 *)(cm + 24);
+    *speed = *(int32_t *)(*(uint8_t **)(*(uint8_t **)(gobj + 12) + 408) + 60);
+    return 1;
+}
+
+/* GameCameraCheckMode: retail 0x8001C960, 24 bytes; prototype 0x8001C4D4 (SIPHON.MAP). */
+int32_t GameCameraCheckMode(int32_t mode)
+{
+    return sf_game_camera_control.mode_58 == mode;
+}
+
+/* SfGameCameraGetModeWord5C: retail 0x8001C978, 16 bytes; AUTHORED name. */
+int32_t SfGameCameraGetModeWord5C(void)
+{
+    return *(int32_t *)sf_game_camera_control.unknown_5c;
+}
+
+/* SfGameCameraCheckModeWord5C: retail 0x8001C988, 24 bytes; AUTHORED name. */
+int32_t SfGameCameraCheckModeWord5C(int32_t mode)
+{
+    return *(int32_t *)sf_game_camera_control.unknown_5c == mode;
+}
+
+/* GameCameraCheckAction: retail 0x8001C9B0, 24 bytes; prototype 0x8001C4FC (SIPHON.MAP). */
+int32_t GameCameraCheckAction(int32_t action)
+{
+    return sf_game_camera_control.action_60 == action;
+}
+
+/* GameCameraCheckJoystickMode: retail 0x8001C9D8, 24 bytes; prototype 0x8001C524 (SIPHON.MAP). */
+int32_t GameCameraCheckJoystickMode(int32_t mode)
+{
+    return sf_game_camera_control.joystick_mode_68 == mode;
+}
+
+/* ObjectTextureAnimationsHack: retail 0x80029E40, 8 bytes; prototype 0x8002B2B4 (SIPHON.MAP). */
+void ObjectTextureAnimationsHack(void)
+{
+}
+
+/* TerrainPartCallback: retail 0x80080748, 8 bytes; prototype 0x8007FEC8 (SIPHON.MAP). */
+void TerrainPartCallback(uint8_t *request)
+{
+    *(int32_t *)(request + 24) = 0;
+}
+
+/* FlushedStreamCallback: retail 0x80080750, 8 bytes; prototype 0x8007FED0 (SIPHON.MAP). */
+void FlushedStreamCallback(uint8_t *request)
+{
+    *(int32_t *)(request + 24) = 0;
+}
+
+/* InterfaceCountdownReset: retail 0x8004027C, 12 bytes; prototype 0x80040688 (SIPHON.MAP). */
+void InterfaceCountdownReset(int32_t time)
+{
+    extern int32_t SfCountdownTimer;
+    SfCountdownTimer = time;
+}
+
+/* InterfaceCountdownGet: retail 0x80040288, 12 bytes; prototype 0x80040694 (SIPHON.MAP). */
+int16_t InterfaceCountdownGet(void)
+{
+    extern int32_t SfCountdownTimer;
+#ifdef SF_PS1_MATCHING
+    return *(int16_t *)&SfCountdownTimer; /* the original reads the low halfword */
+#else
+    return (int16_t)SfCountdownTimer;
+#endif
+}
+
+/* LevelSetLevelSpecificNpcID: retail 0x80017FE4, 12 bytes; prototype 0x80017BD4 (SIPHON.MAP). */
+void LevelSetLevelSpecificNpcID(int16_t id)
+{
+    extern int16_t gLevelSpecificNpcID;
+    gLevelSpecificNpcID = id;
+}
+
+/* LevelSetLevelSpecificNpcID2: retail 0x80017FF0, 12 bytes; prototype 0x80017BE0 (SIPHON.MAP). */
+void LevelSetLevelSpecificNpcID2(int16_t id)
+{
+    extern int16_t gLevelSpecificNpcID2;
+    gLevelSpecificNpcID2 = id;
+}
+
+/* NPCDoNoDamage: retail 0x8005ABC0, 8 bytes; prototype 0x8005BDF0 (SIPHON.MAP). */
+int32_t NPCDoNoDamage(void)
+{
+    return 0;
+}
+
+/* CanIHaveTheCDPlease: retail 0x8006AFD0, 8 bytes; prototype 0x80069F08 (SIPHON.MAP). */
+int32_t CanIHaveTheCDPlease(void)
+{
+    return 1;
+}
+
+/* NPCUninitSlot: retail 0x800658F4, 24 bytes; prototype 0x80065224 (SIPHON.MAP). */
+void NPCUninitSlot(uint8_t *slot)
+{
+    (*(int8_t **)(slot + 28))[77] = -1;
+    *(int32_t *)(slot + 20) = 0;
+    *(int32_t *)(slot + 12) = 0;
+}
+
+/* JoystickGetFlightControls: retail 0x800396F8, 16 bytes; prototype 0x80039DCC (SIPHON.MAP). */
+uint8_t JoystickGetFlightControls(void)
+{
+    extern uint8_t SfJoystickFlightControls;
+    return SfJoystickFlightControls;
+}
+
+/* NPCInitHotBoxGenerator: retail 0x8005FCC8, 8 bytes; prototype 0x80060A3C (SIPHON.MAP). */
+void NPCInitHotBoxGenerator(int32_t generator)
+{
+    (void)generator;
+}
+
+/* NPCKneel: retail 0x8005B484, 56 bytes; prototype 0x8005C650 (SIPHON.MAP). */
+void NPCKneel(uint8_t *gobj)
+{
+    extern int32_t npcRequestKneel(uint8_t *gobj);
+    uint8_t *npc = *(uint8_t **)(gobj + 28);
+    if (!npcRequestKneel(gobj))
+        *(int16_t *)(npc + 48) = 0;
+}
+
+/* NPCStand: retail 0x8005B4BC, 56 bytes; prototype 0x8005C688 (SIPHON.MAP). */
+void NPCStand(uint8_t *gobj)
+{
+    extern int32_t npcRequestKneelRelease(uint8_t *gobj);
+    uint8_t *npc = *(uint8_t **)(gobj + 28);
+    if (!npcRequestKneelRelease(gobj))
+        *(int16_t *)(npc + 48) = 0;
+}
+
+/* NPCListDelete: retail 0x80065978, 64 bytes; prototype 0x800652A8 (SIPHON.MAP). */
+void NPCListDelete(uint8_t *gobj)
+{
+    extern int32_t npcList[];
+    npcList[(*(int8_t **)(gobj + 28))[77]] = -1;
+    NPCUninitSlot(gobj);
+}
+
+/* DamageSetDestroyedCallback: retail 0x800686F4, 16 bytes; prototype 0x80067AA4 (SIPHON.MAP). */
+uint32_t DamageSetDestroyedCallback(uint32_t callback)
+{
+    extern uint32_t sf_lower_damage_destroy_hook_word;
+    uint32_t previous = sf_lower_damage_destroy_hook_word;
+    sf_lower_damage_destroy_hook_word = callback;
+    return previous;
+}
+
+/* CollisionGobjGetInfo: retail 0x8006E084, 52 bytes; prototype 0x8006E39C (SIPHON.MAP). */
+uint8_t CollisionGobjGetInfo(void *gobj, uint8_t **info)
+{
+    uint8_t *collision;
+    if (gobj == 0)
+        return 0;
+    collision = *(uint8_t **)((uint8_t *)gobj + 12);
+    if (collision != 0) {
+        *info = *(uint8_t **)(collision + 416);
+        return 1;
+    }
+    return 0;
+}
+
+/* CobjRemoveBulletCollisionBoxGobj: retail 0x80073DF8, 40 bytes; prototype 0x8007396C (SIPHON.MAP). */
+int32_t CobjRemoveBulletCollisionBoxGobj(void *gobj)
+{
+    extern void SfCobjRemoveGobjFromList(void *gobj, void *list);
+    extern uint8_t gCobjDummySector_Gobj[];
+    SfCobjRemoveGobjFromList(gobj, gCobjDummySector_Gobj + 44);
+    return 1;
+}
+
+/* CobjRemoveWindowGobj: retail 0x80073E20, 40 bytes; prototype 0x80073994 (SIPHON.MAP). */
+int32_t CobjRemoveWindowGobj(void *gobj)
+{
+    extern void SfCobjRemoveGobjFromList(void *gobj, void *list);
+    extern uint8_t gCobjDummySector_Gobj[];
+    SfCobjRemoveGobjFromList(gobj, gCobjDummySector_Gobj + 48);
+    return 1;
 }

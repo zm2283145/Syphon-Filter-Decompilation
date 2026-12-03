@@ -141,6 +141,10 @@ SF_API extern uint8_t SfOverlayLoadBase[]; /* AUTHORED name */
 SF_API extern uint16_t mUseInfo;
 SF_API extern int16_t SfUseInfoTarget[]; /* AUTHORED name */
 SF_API extern int16_t gNullSequence[];
+SF_API extern int16_t gLevelSpecificNpcID;
+SF_API extern int16_t gLevelSpecificNpcID2;
+SF_API extern int32_t npcList[];
+SF_API extern uint8_t gCobjDummySector_Gobj[];
 SF_API void SYSGameInit(void);
 SF_API void SYSCameraInit(void);
 SF_API void * LevelSetEOLCallback(void * callback);
@@ -308,5 +312,37 @@ SF_API int32_t GameCameraSetModeFixedDirection(uint8_t enabled, SfAddress object
 SF_API void InterfaceChasePointerOff(void);
 SF_API uint8_t InterfaceAnimate(void);
 SF_API void CASProcess(void);
+SF_API int32_t MovementUpdateBeforeDisplay(void);
+SF_API int32_t MovementUpdateAfterDisplay(void);
+SF_API void ParticleInitLifeColorFade(int32_t life, uint32_t color);
+SF_API int32_t ObjectInvisibleMatchToRefID(int16_t refID, int16_t type);
+SF_API int32_t PathObjectIsAtClosestPoint(uint8_t *path, uint8_t *object, int16_t first, int16_t second, uint8_t fallback);
+SF_API void ObjectUpdateAmbientObjectSetting(int32_t index, int32_t type);
+SF_API int32_t MovementGobjGetCASInfo(uint8_t *gobj, int32_t *info);
+SF_API int32_t MovementGobjGetCharacterMovement(uint8_t *gobj, void *movement, int32_t *speed);
+SF_API int32_t GameCameraCheckMode(int32_t mode);
+SF_API int32_t SfGameCameraGetModeWord5C(void);
+SF_API int32_t SfGameCameraCheckModeWord5C(int32_t mode);
+SF_API int32_t GameCameraCheckAction(int32_t action);
+SF_API int32_t GameCameraCheckJoystickMode(int32_t mode);
+SF_API void ObjectTextureAnimationsHack(void);
+SF_API void TerrainPartCallback(uint8_t *request);
+SF_API void FlushedStreamCallback(uint8_t *request);
+SF_API void InterfaceCountdownReset(int32_t time);
+SF_API int16_t InterfaceCountdownGet(void);
+SF_API void LevelSetLevelSpecificNpcID(int16_t id);
+SF_API void LevelSetLevelSpecificNpcID2(int16_t id);
+SF_API int32_t NPCDoNoDamage(void);
+SF_API int32_t CanIHaveTheCDPlease(void);
+SF_API void NPCUninitSlot(uint8_t *slot);
+SF_API uint8_t JoystickGetFlightControls(void);
+SF_API void NPCInitHotBoxGenerator(int32_t generator);
+SF_API void NPCKneel(uint8_t *gobj);
+SF_API void NPCStand(uint8_t *gobj);
+SF_API void NPCListDelete(uint8_t *gobj);
+SF_API uint32_t DamageSetDestroyedCallback(uint32_t callback);
+SF_API uint8_t CollisionGobjGetInfo(void *gobj, uint8_t **info);
+SF_API int32_t CobjRemoveBulletCollisionBoxGobj(void *gobj);
+SF_API int32_t CobjRemoveWindowGobj(void *gobj);
 
 #endif
