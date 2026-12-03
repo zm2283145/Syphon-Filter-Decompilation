@@ -6206,6 +6206,110 @@
         "size": 272,
         "target_sha256": "f638397ac9553d5f9dacb735640e17cf22e0d2ef7fb55f8cd9a8a95749d5b99d"
       }
+    },
+    {
+      "name": "GameCameraSetModeSnapToWall",
+      "address": "0x8001CC64",
+      "size": 328,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "29822daaa46b1d33b9373de8aa795581dd3c27cfafd00a2bf4cb7f0927ab6e2f",
+      "prototype": "0x8001C794"
+    },
+    {
+      "name": "GameSysTableHook",
+      "address": "0x80016AFC",
+      "size": 24,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "268e984ab0ef8b31634a49e663b908112a7cdd88dbb81f9ff2d6a6178834effd",
+      "prototype": "0x800165F4"
+    },
+    {
+      "name": "GameCameraSetCollision",
+      "address": "0x80020224",
+      "size": 16,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "5a28173ae6464636d0c1ecfee7493c7cb7b07126cbaa661f80868cad568678e7",
+      "prototype": "0x8001FED4"
+    },
+    {
+      "name": "GameCameraToggleCollision",
+      "address": "0x80020234",
+      "size": 36,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "141eb5c4680fa95411ee124a1c94deab55aea5d1d794080200698d2c9d6edce8",
+      "prototype": "0x8001FEE4"
+    },
+    {
+      "name": "GameCameraShakeStop",
+      "address": "0x800208CC",
+      "size": 8,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "00a401d7322de8bde409413190a478e8ae8e5dd9cd0a091b841da38b685b7b27",
+      "prototype": "0x80022254"
+    },
+    {
+      "name": "GameCameraGetTransitionTime",
+      "address": "0x800208D4",
+      "size": 16,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "007eef9e1a00c7adec7a4d11f57e775bd6863e5ee11ab6ee2a22b11faff4134d",
+      "prototype": "0x8002225C"
+    },
+    {
+      "name": "GameCameraSetTransitionTime",
+      "address": "0x800208E4",
+      "size": 16,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "79096d60a1ea8be2abd1e47f7ad8236f641f78c6e0e60ef428a296de278cda95",
+      "prototype": "0x8002226C"
+    },
+    {
+      "name": "SysExeTickGetTimerTicks",
+      "address": "0x80016950",
+      "size": 68,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "98a5bc010e2835eac913fec500a5b7c5c1a151659115df57f063560e63563777",
+      "prototype": "0x8001648C"
+    },
+    {
+      "name": "GameSysRequestMove",
+      "address": "0x80016D34",
+      "size": 108,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "1957f38fe488840e7f8f37a6549311c3d397072a249d98f9999785303415d539",
+      "prototype": "0x80016890"
+    },
+    {
+      "name": "LevelZoom2",
+      "address": "0x800177A8",
+      "size": 36,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "5c6c90bce48f7c6ecb656616be86419e58ac0fad860aedd1ded69461beb33002",
+      "prototype": "0x800174A8"
+    },
+    {
+      "name": "CameraAccessFrameInfo",
+      "address": "0x800189FC",
+      "size": 116,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "248ce52c0db9bf1f9027e9d7f3934699d66548125601b7a5d0ab8239d60157a6",
+      "prototype": "0x8001863C"
+    },
+    {
+      "name": "GameCameraSetScrimScrollRate",
+      "address": "0x800220D4",
+      "size": 76,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "041a5d6d45c6175c5316c1456d0b017a14cda1fd953637e93438ad229f988d18",
+      "prototype": "0x80023D24"
     }
   ],
   "external_functions": [
@@ -7726,6 +7830,21 @@
       "name": "SfSysStateApply",
       "address": "0x80015E80",
       "status": "AUTHORED name: static state-change routine (prototype 0x80015A64 has no SIPHON.MAP symbol); called by SysStatePush/SysStatePop/SysSetState. Reference only, no matching credit."
+    },
+    {
+      "name": "SfGameCameraModeRequest",
+      "address": "0x80020990",
+      "status": "AUTHORED name: retail-only camera mode request check (no prototype counterpart in SIPHON.MAP). Reference only, no matching credit."
+    },
+    {
+      "name": "TerrainZoom",
+      "address": "0x80082178",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "SfCameraAccessInfo",
+      "address": "0x80019768",
+      "status": "AUTHORED name: static camera frame-info accessor called by CameraAccessFrameInfo/CameraAccessMoveInfo (prototype 0x800193A8 has no SIPHON.MAP symbol). Reference only, no matching credit."
     }
   ],
   "global_pointer": "0x80115C68",
@@ -10298,6 +10417,20 @@
       "size": 20,
       "access_width": 4,
       "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfSysExeTickQueue",
+      "address": "0x80116BA8",
+      "size": 192,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfGameSourceFile",
+      "address": "0x800100FC",
+      "size": 12,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

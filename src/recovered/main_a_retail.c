@@ -4080,3 +4080,146 @@ void PlayerCameraModeCAS(int16_t id, int32_t event)
         break;
     }
 }
+
+/* GameCameraSetModeSnapToWall: retail 0x8001CC64, 328 bytes; prototype 0x8001C794 (SIPHON.MAP). */
+int32_t GameCameraSetModeSnapToWall(uint8_t enabled, SfAddress object, SfVector3 *position, int32_t extra, uint8_t option)
+{
+    extern int32_t SfGameCameraModeRequest(uint8_t *enabled, int32_t mode, SfVector3 *position, int32_t extra);
+    uint8_t checked_option = (uint8_t)option;
+    uint32_t context;
+    int32_t mode = 4;
+    if ((uint8_t)SfGameCameraModeRequest(&enabled, 4, position, extra) != 0) {
+        if (object != 0)
+            sf_game_camera_control.activation_object = object;
+        if (position != 0) {
+            EGSFrameSetPosition((SfFrame *)(sf_game_camera_control.unknown_04 + 48), 0, position);
+        } else {
+            SfVector3 wall;
+            wall.word[0] = *(uint32_t *)(**(uint8_t ***)gCamera + 20);
+            wall.word[1] = *(uint32_t *)(**(uint8_t ***)gCamera + 24);
+            wall.word[2] = *(uint32_t *)(**(uint8_t ***)gCamera + 28);
+            wall.word[1] = 0u - wall.word[1];
+            EGSFrameSetPosition((SfFrame *)(sf_game_camera_control.unknown_04 + 48), 0, &wall);
+        }
+        *(SfFrame **)(sf_game_camera_control.unknown_04 + 8) = (SfFrame *)(sf_game_camera_control.unknown_04 + 48);
+        if ((uint8_t)sub_8001C780(mode, enabled, &checked_option, &context) == 1)
+            sub_8001B584(context, enabled, checked_option);
+        sub_8001C838(mode, enabled);
+    }
+    return 1;
+}
+
+/* GameSysTableHook: retail 0x80016AFC, 24 bytes; prototype 0x800165F4 (SIPHON.MAP). */
+void GameSysTableHook(void)
+{
+    extern char tcOverlay[];
+#ifdef SF_PS1_MATCHING
+    extern char *sfSysInfoTable[] __asm__("gSysInfo");
+#define SF_SYS_INFO_TABLE sfSysInfoTable
+#else
+#define SF_SYS_INFO_TABLE ((char **)(void *)SF_MAIN_A_LAUNDER(&gSysInfo))
+#endif
+    SF_SYS_INFO_TABLE[1] = tcOverlay + 40;
+#undef SF_SYS_INFO_TABLE
+}
+
+/* GameCameraSetCollision: retail 0x80020224, 16 bytes; prototype 0x8001FED4 (SIPHON.MAP). */
+int32_t GameCameraSetCollision(uint8_t collision)
+{
+    ((uint8_t *)&sf_game_camera_control)[0x84] = collision;
+    return 1;
+}
+
+/* GameCameraToggleCollision: retail 0x80020234, 36 bytes; prototype 0x8001FEE4 (SIPHON.MAP). */
+int32_t GameCameraToggleCollision(void)
+{
+    uint8_t *collision = (uint8_t *)&sf_game_camera_control + 0x84;
+    *collision = *collision != 1;
+    return 1;
+}
+
+/* GameCameraShakeStop: retail 0x800208CC, 8 bytes; prototype 0x80022254 (SIPHON.MAP). */
+void GameCameraShakeStop(int32_t *shake)
+{
+    shake[1] = 0;
+}
+
+/* GameCameraGetTransitionTime: retail 0x800208D4, 16 bytes; prototype 0x8002225C (SIPHON.MAP). */
+int32_t GameCameraGetTransitionTime(void)
+{
+    return *(int32_t *)(SF_MAIN_A_LAUNDER(&sf_game_camera_control) + 0x200);
+}
+
+/* GameCameraSetTransitionTime: retail 0x800208E4, 16 bytes; prototype 0x8002226C (SIPHON.MAP). */
+void GameCameraSetTransitionTime(int32_t time)
+{
+    *(int32_t *)(SF_MAIN_A_LAUNDER(&sf_game_camera_control) + 0x200) = time;
+}
+
+/* SysExeTickGetTimerTicks: retail 0x80016950, 68 bytes; prototype 0x8001648C (SIPHON.MAP). */
+int32_t SysExeTickGetTimerTicks(int32_t id)
+{
+    typedef struct { int32_t id; int32_t ticks; int32_t pad; } SfExeTick;
+    extern int32_t SfSysExeTickQueue[];
+    int32_t i;
+    SfExeTick *tick;
+    for (i = 0, tick = (SfExeTick *)SfSysExeTickQueue; i < 16; i++, tick++) {
+        if (tick->id == id)
+            return tick->ticks;
+    }
+    return 0;
+}
+
+/* GameSysRequestMove: retail 0x80016D34, 108 bytes; prototype 0x80016890 (SIPHON.MAP). */
+void GameSysRequestMove(uint32_t gobj)
+{
+    extern int16_t gMoveRequestCount;
+    extern uint32_t SfMoveRequests[];
+    extern const char SfGameSourceFile[];
+    extern void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
+    if (gMoveRequestCount >= 30)
+        EGSDebugAssert(1, 0, SfGameSourceFile, 415);
+    SfMoveRequests[gMoveRequestCount++] = gobj;
+}
+
+/* LevelZoom2: retail 0x800177A8, 36 bytes; prototype 0x800174A8 (SIPHON.MAP). */
+void LevelZoom2(uint8_t *level)
+{
+    extern void TerrainZoom(uint8_t *level, uint32_t terrain);
+    TerrainZoom(level, *(uint32_t *)(level + 12));
+}
+
+/* CameraAccessFrameInfo: retail 0x800189FC, 116 bytes; prototype 0x8001863C (SIPHON.MAP). */
+uint8_t CameraAccessFrameInfo(uint8_t *camera, int32_t frame, int32_t which, int32_t access)
+{
+    extern int32_t SfCameraAccessInfo(int32_t frame, uint8_t *info, int32_t access, uint8_t *current);
+    uint8_t *info;
+    int32_t result;
+    *(uint32_t *)(camera + 3348) = *(uint32_t *)(camera + 12);
+    switch (which) {
+    case 0:
+        info = camera + 12;
+        break;
+    case 1:
+        info = camera + 152;
+        break;
+    case 2:
+        info = camera + 292;
+        break;
+    default:
+        result = 0;
+        goto done;
+    }
+    result = SfCameraAccessInfo(frame, info, access, camera + 3348);
+done:
+    return (uint8_t)result;
+}
+
+/* GameCameraSetScrimScrollRate: retail 0x800220D4, 76 bytes; prototype 0x80023D24 (SIPHON.MAP). */
+void GameCameraSetScrimScrollRate(int32_t rate)
+{
+    extern void iScrimRemoveVRAMScroll(void);
+    if (*(int32_t *)(SF_MAIN_A_LAUNDER(&sf_game_camera_control) + 0x9C) > 0 || rate == 0)
+        iScrimRemoveVRAMScroll();
+    *(int32_t *)(SF_MAIN_A_LAUNDER(&sf_game_camera_control) + 0x9C) = -rate;
+}

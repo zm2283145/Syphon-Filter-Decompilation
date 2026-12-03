@@ -35,6 +35,8 @@ uint8_t SfSHRequestList[500];
 int32_t mSystemStateDepth;
 int32_t mSystemStateStack[10];
 const char SfSystemSourceFile[12] = "s/system.c";
+int32_t SfSysExeTickQueue[48];
+const char SfGameSourceFile[12] = "s/game.c";
 void (*drawFunc[5])(void *);
 void (*updateFunc[9])(void *);
 void * SfLevelEOLCallback;
@@ -945,4 +947,29 @@ void SfSysStateApply(int32_t state, int32_t push)
     args[0] = (uint32_t)state;
     args[1] = (uint32_t)push;
     (void)sf_draft_call(0x80015E80u, 2u, args);
+}
+int32_t SfGameCameraModeRequest(uint8_t *enabled, int32_t mode, SfVector3 *position, int32_t extra)
+{
+    uint32_t args[4];
+    args[0] = (uint32_t)(uintptr_t)enabled;
+    args[1] = (uint32_t)mode;
+    args[2] = (uint32_t)(uintptr_t)position;
+    args[3] = (uint32_t)extra;
+    return (int32_t)sf_draft_call(0x80020990u, 4u, args);
+}
+void TerrainZoom(uint8_t *level, uint32_t terrain)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)level;
+    args[1] = (uint32_t)terrain;
+    (void)sf_draft_call(0x80082178u, 2u, args);
+}
+int32_t SfCameraAccessInfo(int32_t frame, uint8_t *info, int32_t access, uint8_t *current)
+{
+    uint32_t args[4];
+    args[0] = (uint32_t)frame;
+    args[1] = (uint32_t)(uintptr_t)info;
+    args[2] = (uint32_t)access;
+    args[3] = (uint32_t)(uintptr_t)current;
+    return (int32_t)sf_draft_call(0x80019768u, 4u, args);
 }

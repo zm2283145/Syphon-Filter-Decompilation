@@ -188,4 +188,16 @@ static __inline uint8_t SfMovementGobjFrozen(uint8_t *hierarchy, uint8_t *cm)
     return (uint8_t)frozen;
 }
 
+/* Host-only pointer laundering for views past an access-view symbol's declared size (Linux -Werror=array-bounds).
+ * PS1 matching builds use the plain address so code generation is unchanged. */
+#ifdef SF_PS1_MATCHING
+#define SF_MAIN_A_LAUNDER(p) ((uint8_t *)(p))
+#else
+static inline uint8_t *sf_main_a_launder(void *p)
+{
+    uint8_t *volatile q = (uint8_t *)p;
+    return q;
+}
+#define SF_MAIN_A_LAUNDER(p) sf_main_a_launder((void *)(p))
+#endif
 #endif

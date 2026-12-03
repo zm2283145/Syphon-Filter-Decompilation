@@ -174,6 +174,8 @@ SF_API extern int32_t mSystemStateStack[10];
 SF_API extern const char SfSystemSourceFile[12]; /* AUTHORED name */
 SF_API extern void (*updateFunc[9])(void *);
 SF_API extern void (*drawFunc[5])(void *);
+SF_API extern int32_t SfSysExeTickQueue[48]; /* AUTHORED name */
+SF_API extern const char SfGameSourceFile[12]; /* AUTHORED name */
 SF_API void SYSGameInit(void);
 SF_API void SYSCameraInit(void);
 SF_API void * LevelSetEOLCallback(void * callback);
@@ -433,5 +435,20 @@ SF_API void ssUpdateAndDisplay(uint8_t *ss);
 SF_API int32_t CollisionDetectorReorderInList(void *node_view, int32_t index, void *head_view);
 SF_API int32_t CollisionGobjGetMode(uint8_t *gobj, int32_t *mode);
 SF_API void PlayerCameraModeCAS(int16_t id, int32_t event);
+SF_API int32_t GameCameraSetModeSnapToWall(uint8_t enabled, SfAddress object, SfVector3 *position, int32_t extra, uint8_t option);
+SF_API int32_t SfGameCameraModeRequest(uint8_t *enabled, int32_t mode, SfVector3 *position, int32_t extra); /* AUTHORED name */
+SF_API void GameSysTableHook(void);
+SF_API int32_t GameCameraSetCollision(uint8_t collision);
+SF_API int32_t GameCameraToggleCollision(void);
+SF_API void GameCameraShakeStop(int32_t *shake);
+SF_API int32_t GameCameraGetTransitionTime(void);
+SF_API void GameCameraSetTransitionTime(int32_t time);
+SF_API int32_t SysExeTickGetTimerTicks(int32_t id);
+SF_API void GameSysRequestMove(uint32_t gobj);
+SF_API void LevelZoom2(uint8_t *level);
+SF_API uint8_t CameraAccessFrameInfo(uint8_t *camera, int32_t frame, int32_t which, int32_t access);
+SF_API void GameCameraSetScrimScrollRate(int32_t rate);
+SF_API void TerrainZoom(uint8_t *level, uint32_t terrain);
+SF_API int32_t SfCameraAccessInfo(int32_t frame, uint8_t *info, int32_t access, uint8_t *current); /* AUTHORED name */
 
 #endif
