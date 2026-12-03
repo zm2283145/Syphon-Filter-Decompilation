@@ -9,6 +9,9 @@
 # SQRT is the PsyQ libgte square-root table (main data, 0x8010FDB8); LOSVectorNormal indexes
 # it as SQRT+420 + 2*(n-64), exactly as the prototype does (prototype SQRT+420).
 # Verified byte-exact at its retail address by tools/matching.py (asm_source, GNU as R3000).
+# Integrator evidence review 2026-12-03 (calibrated over 620 C-matched SF1 MAIN functions; agents/_wip/integrator/asm/EVIDENCE.md):
+# - trapping neg (sub t0,zero,t0 at 0x80077B4C) right after a redundant copy (addu t0,a1,zero) - gcc emits negu (0 trapping ops in 620);
+# - leaf with t-registers only, v1 never written (0 of 620); GTE RTPS core (mtc2 VXY0/VZ0, RTPS, mfc2 SZ3).
 
 	.set	noreorder
 	.set	noat

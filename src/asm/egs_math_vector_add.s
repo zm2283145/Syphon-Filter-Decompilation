@@ -1,6 +1,8 @@
 # EGSMath_VectorAdd - retail SCUS_942.40 0x800C6D08, 68 bytes (SIPHON.MAP name: EGSMath_VectorAdd)
 #
-# Judged hand-written assembly: no compiler prologue, the same two t-registers reused per component with explicit load-delay nops (gcc would schedule independent loads into the delay slots).
+# Judged hand-written assembly (moderate; agents/_wip/integrator/asm/EVIDENCE.md): leaf using only t0/t1 with v0/v1
+# never written (0 of 620 C-matched SF1 functions); the equivalent C compiled with gcc-2.7.2 psx and cdk has the same
+# schedule but in v0/v1 (5/17 words in common). Twin of the trapping-sub EGSMath_VectorSubtract in the same object.
 # Matched as an assembly source file (user decision 2026-12-03 10:44, second).
 # Register copies are written as addu rd, rs, $zero: the original assembler encoded move that way.
 

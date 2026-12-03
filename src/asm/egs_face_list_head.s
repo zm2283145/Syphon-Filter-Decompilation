@@ -3,6 +3,9 @@
 # Judged hand-written assembly: walks the list with a0 as the cursor and v0 as scratch, with explicit load-delay and branch-delay nops and the result moved from a0 in the jr delay slot; gcc 2.7.2 would fill the delay slots and keep the cursor in a v-register.
 # Matched as an assembly source file (user decision 2026-12-03 10:44, second).
 # Register copies are written as addu rd, rs, $zero: the original assembler encoded move that way.
+# Integrator evidence review 2026-12-03 (calibrated over 620 C-matched SF1 MAIN functions; agents/_wip/integrator/asm/EVIDENCE.md):
+# - REVIEW RESULT: NOT hand-written. Plain C (while (*list) list = *list; return list;) compiles to these exact 48 bytes
+#   with gcc-2.7.2 cdk and psx; listed in agents/_claims/ASM-REJECTED-NEEDS-C.txt - to be replaced by the C source (main-b).
 
 	.set	noreorder
 	.set	noat
