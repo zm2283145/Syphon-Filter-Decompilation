@@ -22,20 +22,6 @@ jobs:
         include:
           - version: SCUS_942.40_MAIN
             config: config/ps1_matching.json
-          - version: SCUS_942.40_REV1_MAIN
-            config: config/versions/ntsc-u-v1.1.json
-          - version: SLPS_022.16_MAIN
-            config: config/versions/ntsc-j.json
-          - version: SCES_019.10_MAIN
-            config: config/versions/pal-e.json
-          - version: SCES_019.11_MAIN
-            config: config/versions/pal-f.json
-          - version: SCES_019.12_MAIN
-            config: config/versions/pal-g.json
-          - version: SCES_019.13_MAIN
-            config: config/versions/pal-i.json
-          - version: SCES_019.14_MAIN
-            config: config/versions/pal-s.json
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -49,6 +35,43 @@ jobs:
         run: python tools/matching.py --config ${{ matrix.config }} --verify
       - name: Check assembler GP and load-delay behavior
         run: python -m pytest -q tests/test_maspsx_adapter.py
+      - name: Upload objdiff report for ByteMatch
+        if: steps.bytematch.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.version }}_report
+          path: |
+            local/build/bytematch/${{ matrix.version }}/report.json
+            local/build/bytematch/${{ matrix.version }}/functional.json
+          if-no-files-found: error
+  regional:
+    # Supplemental regional builds (regional/versions.json). Bound to regional/ only,
+    # so US source work cannot stale them; never a retail acceptance gate.
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        version:
+          - SCUS_942.40_REV1_MAIN
+          - SLPS_022.16_MAIN
+          - SCES_019.10_MAIN
+          - SCES_019.11_MAIN
+          - SCES_019.12_MAIN
+          - SCES_019.13_MAIN
+          - SCES_019.14_MAIN
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install PS1 assembler and linker
+        run: sudo apt-get update -qq && sudo apt-get install -y cpp binutils-mipsel-linux-gnu
+      - name: Rebuild published C at the regional addresses
+        run: python regional/tools/match_regional.py --verify --version ${{ matrix.version }}
+      - name: Verify the regional objdiff report
+        id: bytematch
+        run: python regional/tools/report_regional.py --verify --version ${{ matrix.version }}
       - name: Upload objdiff report for ByteMatch
         if: steps.bytematch.outputs.ready == 'true'
         uses: actions/upload-artifact@v4

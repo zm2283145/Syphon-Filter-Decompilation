@@ -42,8 +42,10 @@ def test_registry_versions_have_complete_independent_scope_and_shared_source():
         assert sum(s['size'] for s in matching.coverage(config)) == config['text_size']
         matching.preprocessor_defines(config)
         hashes[version] = config['original_executable_sha256']
-    assert hashes['SCUS_942.40_MAIN'] == hashes['SCUS_942.40_REV1_MAIN']
-    assert len(set(hashes.values())) == len(hashes) - 1
+    # Regional builds are tracked by regional/ (tests/test_regional_builds.py).
+    regional = {v['version'] for v in json.loads((ROOT / registry['regional_registry']).read_text())['versions']}
+    assert set(hashes) | regional == set(registry['versions'])
+    assert not set(hashes) & regional
 
 
 @pytest.mark.parametrize('defines', ['SF_VERSION_NTSC_J', ['-DVALUE=1'], ['SF_VERSION_NTSC_J=1'], ['SF_VERSION_NTSC_J', 'SF_VERSION_NTSC_J'], [[]], [None], ['SF_VERSION_TYPO'], ['SF_VERSION_NTSC_J', 'SF_VERSION_PAL_E']])
