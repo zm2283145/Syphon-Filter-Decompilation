@@ -26,6 +26,33 @@
   "assembler_version": "2.77",
   "functions": [
     {
+      "name": "sub_800C6264",
+      "address": "0x800C6264",
+      "size": 52,
+      "target_sha256": "6796d826318f685cbd16e4606066a05655e35ee0a82a2f3b23847e824dc90d2d",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_800D0028",
+      "address": "0x800D0028",
+      "size": 48,
+      "target_sha256": "e8e972754c38444761e45039cdf6951348186362f6b9230c40628f8f2dbf9385"
+    },
+    {
+      "name": "sub_800CA750",
+      "address": "0x800CA750",
+      "size": 48,
+      "target_sha256": "6b2a58209d9a40afbb5881855c3963934720bde7417f13f6c087ee9fbbcbe957",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
       "name": "sub_8008B44C",
       "address": "0x8008B44C",
       "size": 148,
@@ -5536,6 +5563,51 @@
   "global_pointer": "0x80115C68",
   "prototype_global_pointer": "0x8010F600",
   "global_symbols": [
+    {
+      "name": "SfWord_80116874",
+      "address": "0x80116874",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_80116870",
+      "address": "0x80116870",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfRecords_80122328",
+      "address": "0x80122328",
+      "size": 96,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfFlags_8012D69E",
+      "address": "0x8012D69E",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHalf_801164DA",
+      "address": "0x801164DA",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHalf_801164D8",
+      "address": "0x801164D8",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
     {
       "name": "SfFileCallback",
       "address": "0x80116614",

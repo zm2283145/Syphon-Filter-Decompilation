@@ -669,4 +669,7 @@ sint32 sf_EGSFrameUpdateNode(void);
 void sf_sub_800DF43C(void);
 sint32 sf_sub_80088244(sint32 a1);
 void sf_sub_8008B44C(sint32 a1);
+void sf_sub_800CA750(void);
+sint32 sf_sub_800D0028(sint32 a1);
+void sf_sub_800C6264(void);
 #endif

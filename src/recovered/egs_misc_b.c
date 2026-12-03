@@ -362,3 +362,28 @@ void sub_8008B44C(void *gobj)
     SF_SPAD_CALL1(nullsub_10, gobj);
     SF_SPAD_CALL0_WAIT(sub_80087E64);
 }
+
+void sub_800CA750(void)
+{
+    SfHalf_801164D8 = 0;
+    SfHalf_801164DA = gAmbientLightBytes[0];
+    sub_800CA6EC();
+}
+
+int32_t sub_800D0028(uint8_t *object)
+{
+    int32_t value = *(int16_t *)(object + 22);
+    if ((SfFlags_8012D69E[0] & 0x40) == 0)
+        return value;
+    return (int16_t)(value - 20);
+}
+
+void sub_800C6264(void)
+{
+    int32_t offset;
+
+    for (offset = 7 * 12; offset >= 0; offset -= 12)
+        *(int32_t *)((uint8_t *)SfRecords_80122328 + offset) = 0;
+    SfWord_80116870 = SfRecords_80122328;
+    SfWord_80116874 = SfRecords_80122328;
+}

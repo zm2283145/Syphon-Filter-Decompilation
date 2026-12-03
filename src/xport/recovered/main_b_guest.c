@@ -1521,3 +1521,32 @@ void sf_sub_8008B44C(sint32 a1)
     (void)sf_draft_call(0x8008AD28u, 1u, arguments);
     (void)sf_draft_call(0x80087E64u, 0u, NULL);
 }
+
+void sf_sub_800CA750(void)
+{
+    FUNCTION_MARKER(0x800CA750u, "SCUS_942.40");
+    *SF_DRAFT_PTR(uint16, 0x801164D8u) = 0u;
+    *SF_DRAFT_PTR(uint16, 0x801164DAu) = *SF_DRAFT_PTR(uint8, 0x800D37F4u);
+    (void)sf_draft_call(0x800CA6ECu, 0u, NULL);
+}
+
+sint32 sf_sub_800D0028(sint32 a1)
+{
+    sint32 value = (sint32)(sint16)*SF_DRAFT_PTR(uint16, (uint32)a1 + 22u);
+
+    FUNCTION_MARKER(0x800D0028u, "SCUS_942.40");
+    if ((*SF_DRAFT_PTR(uint16, 0x8012D69Eu) & 0x40u) == 0u)
+        return value;
+    return (sint32)(sint16)(value - 20);
+}
+
+void sf_sub_800C6264(void)
+{
+    sint32 offset;
+
+    FUNCTION_MARKER(0x800C6264u, "SCUS_942.40");
+    for (offset = 84; offset >= 0; offset -= 12)
+        *SF_DRAFT_PTR(uint32, 0x80122328u + (uint32)offset) = 0u;
+    *SF_DRAFT_PTR(uint32, 0x80116870u) = 0x80122328u;
+    *SF_DRAFT_PTR(uint32, 0x80116874u) = 0x80122328u;
+}

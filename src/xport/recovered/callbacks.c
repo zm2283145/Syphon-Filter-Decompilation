@@ -1725,6 +1725,18 @@ case 0x800D9DE4u:
         sf_sub_8008B44C((sint32)args[0]);
         if (result) *result = 0u;
         return 1;
+    case 0x800CA750u:
+        sf_sub_800CA750();
+        if (result) *result = 0u;
+        return 1;
+    case 0x800D0028u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_sub_800D0028((sint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x800C6264u:
+        sf_sub_800C6264();
+        if (result) *result = 0u;
+        return 1;
 #endif
     default:
         return 0;

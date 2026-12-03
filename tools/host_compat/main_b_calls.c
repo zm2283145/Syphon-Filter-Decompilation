@@ -172,3 +172,11 @@ void sub_80088154(void *gobj) { (void)gobj; main_b_calls++; }
 void sub_80088770(void *gobj) { (void)gobj; main_b_calls++; }
 void sub_80087E64(void) { main_b_calls++; }
 void sub_80079AFC(void *gobj) { (void)gobj; main_b_calls++; }
+
+/* Batch B6 host storage. */
+int16_t SfHalf_801164D8;
+int16_t SfHalf_801164DA;
+uint16_t SfFlags_8012D69E[1];
+SfRecord12 SfRecords_80122328[8];
+SfRecord12 *SfWord_80116870;
+SfRecord12 *SfWord_80116874;

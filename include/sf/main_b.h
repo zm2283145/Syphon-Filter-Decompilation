@@ -422,4 +422,21 @@ void sub_800D85A8(int32_t index);
 int32_t EGSFrameUpdateNode(void);
 void sub_800DF43C(void);
 
+/* main-b batch 6 */
+typedef struct SfRecord12 { int32_t word0; int32_t word4; int32_t word8; } SfRecord12;
+extern int16_t SfHalf_801164D8; /* AUTHORED name */
+extern int16_t SfHalf_801164DA; /* AUTHORED name */
+extern uint16_t SfFlags_8012D69E[]; /* AUTHORED name; unsized so it is addressed with lui */
+extern SfRecord12 SfRecords_80122328[8]; /* AUTHORED name */
+extern SfRecord12 *SfWord_80116870; /* AUTHORED name */
+extern SfRecord12 *SfWord_80116874; /* AUTHORED name */
+#ifdef SF_PS1_MATCHING
+/* byte view of the SIPHON.MAP gAmbientLight, addressed with lui (unsized) */
+extern uint8_t gAmbientLightBytes[] __asm__("gAmbientLight");
+#else
+#define gAmbientLightBytes ((uint8_t *)&gAmbientLight)
+#endif
+void sub_800CA750(void);
+int32_t sub_800D0028(uint8_t *object);
+void sub_800C6264(void);
 #endif
