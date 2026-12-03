@@ -55,7 +55,7 @@ vertex scratch entries).
 | w2 | 0-15 | uv2 | bits 0-7: v3 x 3; bits 8-15: rectangle flags |
 | w2 | 16-23 | v1 x 3 | v1 x 3 |
 | w2 | 24-31 | v2 x 3 | v2 x 3 |
-| w3 | | not read by the renderer; values `0`, `0x0B00C000`, `0x003FFF00` - not decoded (collision / surface material is the leading guess) | same |
+| w3 | | not read by the renderer; **four per-edge bytes**: bits 0-5 a 6-bit value, bits 6-7 a 2-bit edge class, byte n = edge n (byte 3 only on quads). Statistics over all SF1 sectors (159 k polygons, 15 783 distinct words): class bits are set on exactly one edge of most wall polygons (`0xC0`, `0x40`, `0xC00000`, `0x400000`), floors and ceilings carry them on edge 1 (`0x4000` / `0xC000`), 0 = no edge data (mostly walls). Probably collision / edge-adjacency data; reader not traced | same |
 
 Quads are drawn as `POLY_GT4` with an axis-aligned texture rectangle derived from uv0:
 width W = 31 (flag bit 3 clear) or 15 (bit 3 set), height H = 63 (bit 0 clear) or 31
@@ -87,5 +87,5 @@ give a coherent top-down layout for PARK) or `models.py info/obj FILE.EMD`.
 
 ## Open questions
 - Light-array entry layout (EGSDisplaySectorLight), rot-box layout, header byte 1 and 0x9C.
-- Subsector +0x14 and poly word 3 (collision, sound material, lighting?) - check
+- Subsector +0x14 and the meaning of the poly word 3 edge bytes - check
   `EGSDisplayLOSSectorPolys`, `CollisionGobjUpdate`, `gSectorsCollidedArray`.
