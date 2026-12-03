@@ -169,6 +169,11 @@ SF_API extern int32_t SfParticleEmitterEnd[4]; /* AUTHORED name */
 SF_API extern int32_t SfParticleEmitterLineSlope; /* AUTHORED name */
 SF_API extern int32_t gSHCount;
 SF_API extern uint8_t SfSHRequestList[500]; /* AUTHORED name */
+SF_API extern int32_t mSystemStateDepth;
+SF_API extern int32_t mSystemStateStack[10];
+SF_API extern const char SfSystemSourceFile[12]; /* AUTHORED name */
+SF_API extern void (*updateFunc[9])(void *);
+SF_API extern void (*drawFunc[5])(void *);
 SF_API void SYSGameInit(void);
 SF_API void SYSCameraInit(void);
 SF_API void * LevelSetEOLCallback(void * callback);
@@ -418,5 +423,15 @@ SF_API void FindBadCacheEntries(void);
 SF_API int32_t GetFuzzyDistancePoint2Point(const int32_t *left, const int32_t *right);
 SF_API int32_t GameSysFuzzyDistPt2Pt(const int32_t *left, const int32_t *right);
 SF_API void SHReq(int32_t id, uint32_t active);
+SF_API void SysStatePush(int32_t state);
+SF_API void SysStatePop(void);
+SF_API void SysSetState(int32_t state);
+SF_API void SfSysStateApply(int32_t state, int32_t push); /* AUTHORED name */
+SF_API int32_t GameCameraSetModeFollowAndWatch(uint8_t enabled, SfAddress object, SfAddress watch, int8_t option);
+SF_API int32_t GameCameraSetModeHang(uint8_t enabled, SfAddress object, SfAddress watch, int8_t option);
+SF_API void ssUpdateAndDisplay(uint8_t *ss);
+SF_API int32_t CollisionDetectorReorderInList(void *node_view, int32_t index, void *head_view);
+SF_API int32_t CollisionGobjGetMode(uint8_t *gobj, int32_t *mode);
+SF_API void PlayerCameraModeCAS(int16_t id, int32_t event);
 
 #endif

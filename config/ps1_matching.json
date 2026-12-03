@@ -6117,6 +6117,95 @@
       ],
       "target_sha256": "698bc7ae25490cd88748ad311ba09848b9fa154ee103a4f40a6f71a07dc869df",
       "prototype": "0x80081038"
+    },
+    {
+      "name": "SysStatePush",
+      "address": "0x80016020",
+      "size": 116,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "e061f14bd3fdade00b2c989bc659cba8346ad7f55632f3e72d0ce2c7e0f20e44",
+      "prototype": "0x80015BC8"
+    },
+    {
+      "name": "SysStatePop",
+      "address": "0x80016094",
+      "size": 96,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "1540dcc25eee07406409f5226256ae27821f2462250e58073143991305c29fa1",
+      "prototype": "0x80015C3C"
+    },
+    {
+      "name": "SysSetState",
+      "address": "0x800160F4",
+      "size": 52,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "9676b9afecc95d2c6be6e6e18f3f3d3146a372fb090a6e03f84c8435be05aa9a",
+      "prototype": "0x80015C9C"
+    },
+    {
+      "name": "GameCameraSetModeFollowAndWatch",
+      "address": "0x8001CB20",
+      "size": 176,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "f73c991f5c5161512b2f42d7803c160bfc0cdff0fcf1de8f924fb8a6d125c37a",
+      "prototype": "0x8001C66C"
+    },
+    {
+      "name": "GameCameraSetModeHang",
+      "address": "0x8001CDAC",
+      "size": 176,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "dd058d0db48c696a637ec7ae4f25dcc9abca87c9b3c4159740e4f740785d3edf",
+      "prototype": "0x8001C828"
+    },
+    {
+      "name": "ssUpdateAndDisplay",
+      "address": "0x80055D14",
+      "size": 124,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "6d1b8e3fb7853f548591f76a9d76982c9d03d6721cfdee94eb3da51775f321b2",
+      "prototype": "0x80057858"
+    },
+    {
+      "name": "CollisionDetectorReorderInList",
+      "address": "0x8006E60C",
+      "size": 88,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "d3ad0f651a3a31609f24301cc074cff5167d077a502c4d35ed3e047134c403d9",
+      "prototype": "0x8006E974"
+    },
+    {
+      "name": "CollisionGobjGetMode",
+      "address": "0x8006E664",
+      "size": 68,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "054a476dbcb6e376b07843aeed3958ad55ffeb03c7236bf98cec3fe4acfd8d4a",
+      "prototype": "0x8006E9CC"
+    },
+    {
+      "name": "PlayerCameraModeCAS",
+      "address": "0x80025B90",
+      "size": 116,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "f4b8f02069803bc4fdac4bd0b131b0c00c08865271cdda0c3ce93e7f2aae0ac2",
+      "prototype": "0x800275C4",
+      "rodata": {
+        "address": "0x80010DE8",
+        "size": 272,
+        "target_sha256": "f638397ac9553d5f9dacb735640e17cf22e0d2ef7fb55f8cd9a8a95749d5b99d"
+      }
     }
   ],
   "external_functions": [
@@ -7319,11 +7408,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "SysStatePop",
-      "address": "0x80016094",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "EGSDebugAssert",
       "address": "0x800DDC34",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -7401,11 +7485,6 @@
     {
       "name": "GameSysSetLetterBoxMode",
       "address": "0x80016F90",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "SysStatePush",
-      "address": "0x80016020",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
@@ -7642,6 +7721,11 @@
       "name": "printf",
       "address": "0x800EC914",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "SfSysStateApply",
+      "address": "0x80015E80",
+      "status": "AUTHORED name: static state-change routine (prototype 0x80015A64 has no SIPHON.MAP symbol); called by SysStatePush/SysStatePop/SysSetState. Reference only, no matching credit."
     }
   ],
   "global_pointer": "0x80115C68",
@@ -10175,6 +10259,45 @@
       "size": 500,
       "access_width": 4,
       "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "mSystemStateDepth",
+      "address": "0x80115C74",
+      "prototype": "0x8010F60C",
+      "size": 4,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "mSystemStateStack",
+      "address": "0x80102AA4",
+      "prototype": "0x800FCAD8",
+      "size": 40,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfSystemSourceFile",
+      "address": "0x8001009C",
+      "size": 12,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "updateFunc",
+      "address": "0x8010C83C",
+      "prototype": "0x801063EC",
+      "size": 36,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "drawFunc",
+      "address": "0x8010C860",
+      "prototype": "0x80106414",
+      "size": 20,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

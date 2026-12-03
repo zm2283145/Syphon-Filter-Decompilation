@@ -3949,3 +3949,134 @@ void SHReq(int32_t id, uint32_t active)
         EGSDebugAssert(1, 0, SfTerrainSourceFile, 919);
 #undef SF_OBJECTS_INFO
 }
+
+/* SysStatePush: retail 0x80016020, 116 bytes; prototype 0x80015BC8 (SIPHON.MAP). */
+void SysStatePush(int32_t state)
+{
+    extern int32_t mSystemStateDepth;
+    extern int32_t mSystemStateStack[10];
+    extern const char SfSystemSourceFile[];
+    extern void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
+    extern void SfSysStateApply(int32_t state, int32_t push);
+    if (mSystemStateDepth >= 10)
+        EGSDebugAssert(1, 0, SfSystemSourceFile, 1530);
+    mSystemStateStack[++mSystemStateDepth] = state;
+    SfSysStateApply(state, 1);
+}
+
+/* SysStatePop: retail 0x80016094, 96 bytes; prototype 0x80015C3C (SIPHON.MAP). */
+void SysStatePop(void)
+{
+    extern int32_t mSystemStateDepth;
+    extern int32_t mSystemStateStack[10];
+    extern const char SfSystemSourceFile[];
+    extern void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
+    extern void SfSysStateApply(int32_t state, int32_t push);
+    if (mSystemStateDepth <= 0)
+        EGSDebugAssert(1, 0, SfSystemSourceFile, 1547);
+    mSystemStateDepth--;
+    SfSysStateApply(mSystemStateStack[mSystemStateDepth], 0);
+}
+
+/* SysSetState: retail 0x800160F4, 52 bytes; prototype 0x80015C9C (SIPHON.MAP). */
+void SysSetState(int32_t state)
+{
+    extern int32_t mSystemStateDepth;
+    extern int32_t mSystemStateStack[10];
+    extern void SfSysStateApply(int32_t state, int32_t push);
+    mSystemStateStack[mSystemStateDepth] = state;
+    SfSysStateApply(state, 1);
+}
+
+/* GameCameraSetModeFollowAndWatch: retail 0x8001CB20, 176 bytes; prototype 0x8001C66C (SIPHON.MAP). */
+int32_t GameCameraSetModeFollowAndWatch(uint8_t enabled, SfAddress object, SfAddress watch, int8_t option)
+{
+    uint8_t checked_option = (uint8_t)option;
+    uint32_t context;
+    if ((uint8_t)sub_8001C780(2, enabled, &checked_option, &context) == 1) {
+        if (object != 0)
+            sf_game_camera_control.activation_object = object;
+        if (watch != 0)
+            *(SfAddress *)sf_game_camera_control.unknown_04 = watch;
+        sub_8001B584(context, enabled, checked_option);
+    }
+    sub_8001C838(2, enabled);
+    return 1;
+}
+
+/* GameCameraSetModeHang: retail 0x8001CDAC, 176 bytes; prototype 0x8001C828 (SIPHON.MAP). */
+int32_t GameCameraSetModeHang(uint8_t enabled, SfAddress object, SfAddress watch, int8_t option)
+{
+    uint8_t checked_option = (uint8_t)option;
+    uint32_t context;
+    if ((uint8_t)sub_8001C780(5, enabled, &checked_option, &context) == 1) {
+        if (object != 0)
+            sf_game_camera_control.activation_object = object;
+        if (watch != 0)
+            *(SfAddress *)sf_game_camera_control.unknown_04 = watch;
+        sub_8001B584(context, enabled, checked_option);
+    }
+    sub_8001C838(5, enabled);
+    return 1;
+}
+
+/* ssUpdateAndDisplay: retail 0x80055D14, 124 bytes; prototype 0x80057858 (SIPHON.MAP). */
+void ssUpdateAndDisplay(uint8_t *ss)
+{
+    extern void (*updateFunc[9])(void *);
+    extern void (*drawFunc[5])(void *);
+    int32_t kind = *(int32_t *)(ss + 44);
+    if (kind != 9)
+        updateFunc[kind](ss);
+    kind = *(int32_t *)(ss + 48);
+    if (kind != 5 && drawFunc[kind] != 0)
+        drawFunc[kind](ss);
+}
+
+/* CollisionDetectorReorderInList: retail 0x8006E60C, 88 bytes; prototype 0x8006E974 (SIPHON.MAP). */
+int32_t CollisionDetectorReorderInList(void *node_view, int32_t index, void *head_view)
+{
+    CollisionDetectorRemoveFromList(node_view, head_view);
+    CollisionDetectorAddToList(node_view, index, head_view);
+    return 1;
+}
+
+/* CollisionGobjGetMode: retail 0x8006E664, 68 bytes; prototype 0x8006E9CC (SIPHON.MAP). */
+int32_t CollisionGobjGetMode(uint8_t *gobj, int32_t *mode)
+{
+    uint8_t *info;
+    int32_t *current;
+    if (gobj == 0)
+        return 0;
+    info = *(uint8_t **)(gobj + 12);
+    if (info == 0)
+        return 0;
+    current = *(int32_t **)(info + 416);
+    if (current != 0) {
+        *mode = *current;
+        return 1;
+    }
+    return 0;
+}
+
+/* PlayerCameraModeCAS: retail 0x80025B90, 116 bytes; prototype 0x800275C4 (SIPHON.MAP). */
+void PlayerCameraModeCAS(int16_t id, int32_t event)
+{
+    extern int32_t gCASJoystickGobjID;
+    if (id < 0 || id != gCASJoystickGobjID)
+        return;
+    switch (event) {
+    case 27:
+    case 28:
+    case 31:
+    case 94:
+        GameCameraSetModeFixedDirection(1, 0, 0);
+        break;
+    case 32:
+    case 33:
+    case 63:
+    case 69:
+        GameCameraSetModeFixedDirection(0, 0, 0);
+        break;
+    }
+}
