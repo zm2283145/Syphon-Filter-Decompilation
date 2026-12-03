@@ -943,3 +943,17 @@ int32_t SfCameraAccessInfo(int32_t frame, uint8_t *info, int32_t access, uint8_t
     args[3] = (uint32_t)(uintptr_t)current;
     return (int32_t)sf_draft_call(0x80019768u, 4u, args);
 }
+void EGSDisplayHASetCurrentFrame(void * a0, int32_t a1, int32_t a2)
+{
+    uint32_t args[3];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    (void)sf_draft_call(0x800CD230u, 3u, args);
+}
+void EGSFrameUpdateHierarchy(void * a0)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    (void)sf_draft_call(0x800C777Cu, 1u, args);
+}
