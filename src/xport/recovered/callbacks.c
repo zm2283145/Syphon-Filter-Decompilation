@@ -5,13 +5,6 @@ sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const uint32 *args, ui
 {
     switch (target)
     {
-#ifndef SF_PROTOTYPE_19981111
-    case 0x800396d8u:
-        if (argc < 2u || args == NULL) return -2;
-        sf_JoystickSetDirectionalInputType(args[0], args[1]);
-        if (result) *result = 0u;
-        return 1;
-#endif
     case 0x80028b20u:
         if (argc < 3u || args == NULL) return -3;
         sf_CASGetCurrentAnim((sint32)args[0], args[1], args[2]);
@@ -124,6 +117,11 @@ sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const uint32 *args, ui
         return 1;
 
 #ifndef SF_PROTOTYPE_19981111
+    case 0x800396d8u:
+        if (argc < 2u || args == NULL) return -2;
+        sf_JoystickSetDirectionalInputType(args[0], args[1]);
+        if (result) *result = 0u;
+        return 1;
     case 0x80019B94u:
         if (argc < 3u || args == NULL) return -3;
         *result = (uint32)sf_sub_80019B94((sint32)args[0], (sint32)args[1], args[2]);
