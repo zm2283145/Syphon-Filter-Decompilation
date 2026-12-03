@@ -424,21 +424,7 @@ sint32 sub_80049854(void)
 
 // FUNCTION_MARKER 0x800DB5ECu 0x800db5ec
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sf_EGSFrameCreateWithNode(uint32 a1, sint32 a2)
-{
-    _DWORD *native_a1 = SF_DRAFT_PTR(_DWORD, a1);
-    FUNCTION_MARKER(0x800DB5ECu, "SCUS_942.40");
-    int result;
-
-    result = sf_EGSFrameCreate(sf_draft_guest_address(native_a1));
-    if (!result)
-    {
-        result = sf_EGSFrameCreateNode(*native_a1, a2);
-        if (!result)
-            return 0;
-    }
-    return result;
-}
+/* Verified canonical sf_EGSFrameCreateWithNode is retained in recovered/main_b_guest.c. */
 
 // FUNCTION_MARKER 0x80016B98u 0x80016b98
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
