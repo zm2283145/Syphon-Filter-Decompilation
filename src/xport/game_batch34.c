@@ -40,21 +40,7 @@ uint32 sub_80082DE0(void)
     return result;
 }
 
-sint32 sf_EGSGeometryINT_GetDistancePointToPoint(uint32 a1, uint32 a2, uint32 a3)
-{
-    FUNCTION_MARKER(0x800E0220u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    _DWORD *a1_view = SF_DRAFT_PTR(_DWORD, a1);
-    _DWORD *a2_view = SF_DRAFT_PTR(_DWORD, a2);
-    _DWORD *a3_view = SF_DRAFT_PTR(_DWORD, a3);
-    int v4[4];
-
-    v4[0] = *a1_view - *a2_view;
-    v4[1] = a1_view[1] - a2_view[1];
-    v4[2] = a1_view[2] - a2_view[2];
-    sf_EGSMath_VectorModulus(sf_draft_guest_address(v4), sf_draft_guest_address(a3_view));
-    return 0;
-}
+/* Verified canonical sf_EGSGeometryINT_GetDistancePointToPoint is retained in recovered/main_b_guest.c. */
 
 sint32 sub_80081E20(uint32 a1)
 {
@@ -343,23 +329,7 @@ sint32 sub_80073B28(sint32 a1, uint32 a2)
 /* sf_CameraDisplay verified in recovered/camera.c. */
 
 
-sint32 sf_EGSDisplayDeletePoly(sint32 a1, uint32 a2)
-{
-    FUNCTION_MARKER(0x800C7BF8u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    _DWORD *a2_view = SF_DRAFT_PTR(_DWORD, a2);
-    int result;
-
-    if (a2_view)
-    {
-        result = 0;
-        if (!*a2_view)
-            return result;
-        sf_EGSListRemove(a1 + 152, *a2_view);
-        *a2_view = 0;
-    }
-    return 0;
-}
+/* Verified canonical sf_EGSDisplayDeletePoly is retained in recovered/main_b_guest.c. */
 
 /* sf_EGSMemFree moved to s/egsmem.c. */
 

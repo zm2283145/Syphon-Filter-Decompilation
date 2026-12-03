@@ -26,6 +26,564 @@
   "assembler_version": "2.77",
   "functions": [
     {
+      "name": "EGSGeometry_IsIntersectXZBoundingBox2BoundingBox",
+      "address": "0x800E2D54",
+      "size": 124,
+      "target_sha256": "34ee6ad18c0ff87ddf84a91b416b5abbf9f992f33cb40749168f28f39a393323"
+    },
+    {
+      "name": "EGSGeometry_IsIntersectXZPoint2UnrotBox",
+      "address": "0x800E279C",
+      "size": 120,
+      "target_sha256": "b8a2a265d0a5a7d568b54b3e027166ef1e6c81b40567faf29368486b50c1f501"
+    },
+    {
+      "name": "EGSGeometry_IsIntersectXZUnrotBox2UnrotBox",
+      "address": "0x800E267C",
+      "size": 120,
+      "target_sha256": "8b9398d5b1ac234c5cc9917c9a552dc30103bb4c838aca5cd46bf0ac3df0b650"
+    },
+    {
+      "name": "EGSGeometry_IsIntersectBoundingBox2BoundingBox",
+      "address": "0x800E2CD8",
+      "size": 124,
+      "target_sha256": "791128512fc1a1d6f25a6d5bc9dc8a93767c50cba981f6cf030b3dd2a55e149d"
+    },
+    {
+      "name": "EGSGeometry_TransformPoint",
+      "address": "0x800E2274",
+      "size": 124,
+      "target_sha256": "2cb203d37d57737901509d1363b5833889812bce899ec6c7073a443d1edbf9ce"
+    },
+    {
+      "name": "EGSGeometry_RayToMatrix",
+      "address": "0x800E1290",
+      "size": 124,
+      "target_sha256": "0ea558e20d399d456f5a6a73babcee07fa09f607b2d6e8a25d82760441721a9f"
+    },
+    {
+      "name": "EGSDisplayBuildPoly4GTrans",
+      "address": "0x800C7F34",
+      "size": 124,
+      "target_sha256": "d8938d7eb5627088b178608dc6f86ca50517c1995f28e51db363a8eceea96cbc"
+    },
+    {
+      "name": "EGSAnimCreateMasterAnim",
+      "address": "0x800D8DE8",
+      "size": 120,
+      "target_sha256": "d70e1185efcfbd4e95b786864f9a6a01c6a8be4ada01ee1f7ea15bce74f6c9dc"
+    },
+    {
+      "name": "EGSDisplayHAStartUnique",
+      "address": "0x800CB664",
+      "size": 120,
+      "target_sha256": "c2be62b8ce5bbeebd41ef6f6ccc2f4115614ee43cdc05b0caadefc87cf681d6f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "iSwitchReactivate",
+      "address": "0x80091230",
+      "size": 116,
+      "target_sha256": "9dca315baaea7bee9e523c014ce54890b5402f7c23b03f4d38c30aa4a31c4632"
+    },
+    {
+      "name": "EGSDisplayStartTextureAnimation",
+      "address": "0x800CC878",
+      "size": 72,
+      "target_sha256": "e5802521ccde9d444c71485d204856eaafa1ec0e223d6f8579bae52bc8526dc5"
+    },
+    {
+      "name": "EGSCollideGetUntransformedBox",
+      "address": "0x800DE824",
+      "size": 84,
+      "target_sha256": "c5872b46f8df71b6b94088494354345ffd060eae73c68cbc5e3296b9b3bbbeed"
+    },
+    {
+      "name": "SetSoundNoteByNum",
+      "address": "0x800C2710",
+      "size": 108,
+      "target_sha256": "d6d782bb6e0bf848557b2ef1e911dac419b1be6338697a7b86aefb41549376a2",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "StopAllSoundsInBlock",
+      "address": "0x800C2AA8",
+      "size": 112,
+      "target_sha256": "d86a88fda922158c2522b0bc2cf346f32ed8e4be3f914ee898a3aa751a82e366",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "SoundRegisterXA",
+      "address": "0x800BF09C",
+      "size": 108,
+      "target_sha256": "5e005766c5363e8edf8ccfaa5704410c97ffefa11451a9e95943bd11b484c320",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "ShutdownSound",
+      "address": "0x800BFBFC",
+      "size": 108,
+      "target_sha256": "b6985e0b7f138ea9b6fc811436c3fb608568489753905f540dabdf2cb42d98ef",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSFrameRotationMatrixOrthonormalize",
+      "address": "0x800DC678",
+      "size": 104,
+      "target_sha256": "31a8eb501d0762e5a75bf212084fd4c33c473ba936e92ffa3965bb82a0b73b66"
+    },
+    {
+      "name": "EGSFrameRotationMatrixOrthonormalizeYXZ",
+      "address": "0x800DC610",
+      "size": 104,
+      "target_sha256": "9f5f6b6f432cf69d622d779af3a59975332ac444e50b287ebaad99212c2c4e02"
+    },
+    {
+      "name": "PrepareMovieSound",
+      "address": "0x800C2D4C",
+      "size": 104,
+      "target_sha256": "72f159910cd7070b8767b5717205fd386e18201777cae40717dedc7c316dfb54",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSGeometry_IsIntersectXZPoint2BoundingBox",
+      "address": "0x800E2E34",
+      "size": 100,
+      "target_sha256": "98fd77560e4adfc4283ac7c70301cd8241875060a1c58e635305313288a3bcad"
+    },
+    {
+      "name": "EGSGeometry_IsIntersectPoint2BoundingBox",
+      "address": "0x800E2DD0",
+      "size": 100,
+      "target_sha256": "41aac1d8d00698304c1faf34a0db4fe9edecf801a969ceef96a423b2122028bd"
+    },
+    {
+      "name": "EGSDisplayBuildPoly4FTrans",
+      "address": "0x800C7D28",
+      "size": 100,
+      "target_sha256": "990baad43ba9c515704450fe9dd2ebbd753b67d8d1986c5d244991a8c6bfc170"
+    },
+    {
+      "name": "PlayMusicUnderscoreVolPanByID",
+      "address": "0x800C0A14",
+      "size": 100,
+      "target_sha256": "37a38c0171a00860a470571b7107b7fdab6776f4e73deb646f9d09816a5f55f8"
+    },
+    {
+      "name": "EGSGeometryINT_GetXZDistancePoint2Point",
+      "address": "0x800E027C",
+      "size": 96,
+      "target_sha256": "0522dfb9d9ce9e945dfa73005f63c8e735717aad45bceb666fe86ff4e6c8d312"
+    },
+    {
+      "name": "EGSGeometryINT_GetDistancePointToPoint",
+      "address": "0x800E0220",
+      "size": 92,
+      "target_sha256": "7aed9ff6c96279ec79be3111660440da5f16ecb2cca5d55cbbbde8276c92f5d7"
+    },
+    {
+      "name": "EGSFrameCreateWithNode",
+      "address": "0x800DB5EC",
+      "size": 92,
+      "target_sha256": "4aea684e7b2f917e471d03280a1293b3538c3fd285bf0e4a64b1b75ecf588991",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSGeometryINT_VectorToAngleYX",
+      "address": "0x800E0F90",
+      "size": 88,
+      "target_sha256": "90394c0c04a7e9657d9d65baf9e650dede85cdb8df86986b44ef13f5ccce4fab"
+    },
+    {
+      "name": "EGSGeometry_FaceGetUnitNormal",
+      "address": "0x800E1D18",
+      "size": 84,
+      "target_sha256": "6ff421625bf411aae1e78945263701d3b1e414c229e0890380972517c623ae42"
+    },
+    {
+      "name": "EGSGeometryFIX_VectorGetAngleFromYZPlane",
+      "address": "0x800E0CC4",
+      "size": 80,
+      "target_sha256": "5103c5a92106a67d3143da7ec60b80a01b9fda74adcbd43c1c97aa1bca7b0a90"
+    },
+    {
+      "name": "EGSDisplayGetAnimSector",
+      "address": "0x800CFA20",
+      "size": 80,
+      "target_sha256": "b00ab5e9c61a0b8d05b131a5ef05b7badd764675de4873d49ec25a5829ca5ae2"
+    },
+    {
+      "name": "EGSGeometry_VectorToRotationMatrix",
+      "address": "0x800E1244",
+      "size": 76,
+      "target_sha256": "2e4c9213c1280903391849176c097c5eb2bcbfc2e52066ef2c3a21426bcde470"
+    },
+    {
+      "name": "EGSAnimOnScreen",
+      "address": "0x800CD588",
+      "size": 76,
+      "target_sha256": "45cbb2a577fbc8034055dfb7c4f2dfcb7fe51531bf1cd269c16752d954315c2f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "ReleaseOneSoundBlock",
+      "address": "0x800BF9E4",
+      "size": 76,
+      "target_sha256": "9b386445f5b7d663bace64ee25aa4336259103ecdd1bc850f4dbe37f34427fef",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDisplayResetOTs",
+      "address": "0x800CDB80",
+      "size": 72,
+      "target_sha256": "74d138acb2fae6fd4856749e240e8f190902a1c15d04fbbdd0edc622fd5b5e6b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "FindFreeHAnimation",
+      "address": "0x800CB61C",
+      "size": 72,
+      "target_sha256": "d5fccbc16b54824247b443b79b2b43824c1a44f0eb97cd0e90097c7cc1e5830e",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "FindXAByID",
+      "address": "0x800C30AC",
+      "size": 64,
+      "target_sha256": "79bbb0908feb2ae3e5e11b58990a74e4c522b9c5d8d4921e9c3090deaf860588",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSAnimGunFlash2",
+      "address": "0x800CCC8C",
+      "size": 72,
+      "target_sha256": "5896eed02b85cf9cbb4fa8b30ba4255a3aa7acde9c034acd4a824fc0c0ceee88"
+    },
+    {
+      "name": "EGSDisplayBuildPoly3FT",
+      "address": "0x800C7C6C",
+      "size": 68,
+      "target_sha256": "65ead81dd2ffd1bab50f0d58b3898b77e260065a52acf488429d7298fbb4f181"
+    },
+    {
+      "name": "EGSAnimGetTransformedZ",
+      "address": "0x800D90CC",
+      "size": 68,
+      "target_sha256": "37552bc12cb46a3028e7727026223f583e5a767dd8171cc74498649da111428d",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDisplayFlushCamera",
+      "address": "0x800CDAF0",
+      "size": 68,
+      "target_sha256": "87abbc6098dcfd1cfd11c01c56a43cab2f22cf1973de1f023896456cd5a492b5"
+    },
+    {
+      "name": "EGSDisplayStopTextureAnimation",
+      "address": "0x800CC8C0",
+      "size": 72,
+      "target_sha256": "132759c1d88f9aa50e02088577f329b3913f58d376ff692a401d4c2ac9a51916",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDisplayDeletePoly",
+      "address": "0x800C7BF8",
+      "size": 72,
+      "target_sha256": "1170cb8d5bd50286c6e83904a9bcc76fccb58018549bb9c55c9632ea7d6ed340"
+    },
+    {
+      "name": "EGSDisplayAddPoly",
+      "address": "0x800C7BB0",
+      "size": 72,
+      "target_sha256": "6d166c56504a8759c7ee61da01a446dcb774fe75598709fc85b5fa1e592a5521"
+    },
+    {
+      "name": "EGSDisplayDeleteSprite",
+      "address": "0x800C7B68",
+      "size": 72,
+      "target_sha256": "63d27ae5d470a5ed92681a667e5ff5b7293e8d95cbe4e37f0daec4648a0baa6b"
+    },
+    {
+      "name": "EGSDisplayAddSprite",
+      "address": "0x800C7B20",
+      "size": 72,
+      "target_sha256": "8650b7cd5d74a2a6dbfd79dd1dd5311ef75989157d7d8074042f40641b3cf272"
+    },
+    {
+      "name": "EGSDisplayDeleteGLine",
+      "address": "0x800C7AD8",
+      "size": 72,
+      "target_sha256": "7f5d3934c31330580956d207adb716743462d925b6144be9ecba2e13388110b3"
+    },
+    {
+      "name": "InitImages",
+      "address": "0x800D0000",
+      "size": 40,
+      "target_sha256": "9ceff98cdac59233190893f5eb2005b5c645846937c0f2a14aafe78dd7984bec",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "InitDamagePolys",
+      "address": "0x800CCDA8",
+      "size": 40,
+      "target_sha256": "e3b27674f90a9cbe676a7e3b33b8f28331904fcf63b8034c617478367e0869ab",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSHAnimationInit",
+      "address": "0x800CB5F8",
+      "size": 36,
+      "target_sha256": "966c2551dc21df868701cf341c0c15274d8ea2db3413b551906fd235d2e724e0",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSGeometry_VectorGetYZAngleFromYAxis",
+      "address": "0x800E0E0C",
+      "size": 64,
+      "target_sha256": "0a1d88f8f898330654433fd07caec23cc3f96fd997bc52833552c7de07e54ab2"
+    },
+    {
+      "name": "EGSGeometry_VectorGetXYAngleFromXAxis",
+      "address": "0x800E0D90",
+      "size": 64,
+      "target_sha256": "0bcbcb02823f6b959751a857332f4707994ebc15a706c91f37986c4da070cdda"
+    },
+    {
+      "name": "EGSGeometry_VectorGetYZAngleFromZAxis",
+      "address": "0x800E0E4C",
+      "size": 60,
+      "target_sha256": "2db4c0aaa88cdf7a57126b53b7a76fded0a1f7d8e6e156dc503487a5a738552a"
+    },
+    {
+      "name": "EGSGeometry_VectorGetXYAngleFromYAxis",
+      "address": "0x800E0DD0",
+      "size": 60,
+      "target_sha256": "f17249ef0bd51253f1484687f2c42fbccf15f7f3a4ada40646d75bbcc0c04a88"
+    },
+    {
+      "name": "EGSGeometry_VectorGetXZAngleFromXAxis",
+      "address": "0x800E0D54",
+      "size": 60,
+      "target_sha256": "4eb90f22f31b171a1268f60796ad620c1797bfb8fb7438df5aa811e222421908"
+    },
+    {
+      "name": "EGSFrameMoveParent",
+      "address": "0x800DCA90",
+      "size": 60,
+      "target_sha256": "76d2d5207def7f1c3bbe8aa457a230148b95b408c81b731ec4da8017ffbaf70b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSFrameSetPositionParent",
+      "address": "0x800DC99C",
+      "size": 60,
+      "target_sha256": "71138ac0cb0b27f5a6eeede13434def4782fc17d5396cd5bc39e9f1c7a4e8937",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSFrameSetMatrixParent",
+      "address": "0x800DC3D0",
+      "size": 60,
+      "target_sha256": "0d89e25e1544bf429da76a7c041139fd592698dc63b1cd6d9b606d7fe4be7981",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSFrameSetRotationMatrixParent",
+      "address": "0x800DC07C",
+      "size": 60,
+      "target_sha256": "8e44526d725c39720ac01e218c40f09921c9fbb70402b29b73748f34e16ae920",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSFrameSetRotationParentYXZ",
+      "address": "0x800DBF98",
+      "size": 60,
+      "target_sha256": "6c84533685b236db5a6cffcb055e9d87347a2fbe5e761175b807ce115931376c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSFrameRevolveParentYXZ",
+      "address": "0x800DBF38",
+      "size": 60,
+      "target_sha256": "9006390f3a90a077b39788e9de430c57bb21df2b8444e993d0e79e11e7dd2fc3",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSFrameRotateParentYXZ",
+      "address": "0x800DBEFC",
+      "size": 60,
+      "target_sha256": "20743ea2362d28a34e41f402b4d91b6aa0c69e4d6f9ca331185c3438e6011a0b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSMath_VectorScaleByPowerOf2",
+      "address": "0x800D9BD8",
+      "size": 56,
+      "target_sha256": "e1014cae0c9fef477310150d3a75dbe68a0fda081d6bb9425164f114464527af"
+    },
+    {
+      "name": "EGSAnimHideDetailDef",
+      "address": "0x800D8FD4",
+      "size": 52,
+      "target_sha256": "1d73efcb97d088c68930a3adc29d5b39b02b90241826df2337cced36bb441ec0"
+    },
+    {
+      "name": "EGSDisplayAddGLine",
+      "address": "0x800C7AA4",
+      "size": 52,
+      "target_sha256": "b9179f1399a3eed1e19f7639a36502fc6d1a3f924a523544db29e72fa3d083b5"
+    },
+    {
+      "name": "NextFreeXA",
+      "address": "0x800C3074",
+      "size": 56,
+      "target_sha256": "6e101086a530c5dd550ebfa3496b285df674edb5aa7cc8e8988199a62aecbaae",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "NextFreeMIDI",
+      "address": "0x800C2FF4",
+      "size": 56,
+      "target_sha256": "dfd9ad59993d087e69cebbd661217f4b81f46053876384bc87e6bb7c23470ce9",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "NextFreeVAB",
+      "address": "0x800C2F70",
+      "size": 56,
+      "target_sha256": "d53e31581293b119be6ef386a2d62920239c6ace6c6367429a2bca9d26726920",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "FileCloseFog",
+      "address": "0x800DEC48",
+      "size": 52,
+      "target_sha256": "076a9f072325f3749fb0db56dff66f900937f1d0e4df2a04b8eb38b228649132",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDisplayGetLoad",
+      "address": "0x800CD5D4",
+      "size": 52,
+      "target_sha256": "2083bdf3b1278238d40de89cdc5eceb0649561aa35514d5bf67a988b4c81d6f9",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
       "name": "ReverbOn",
       "address": "0x800C2C38",
       "size": 48,
@@ -3482,6 +4040,216 @@
   ],
   "external_functions": [
     {
+      "name": "EGSGeometry_IsIntersectUnrotBox2UnrotBox",
+      "address": "0x800E25D4",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "FindMasterAnim",
+      "address": "0x800D8B9C",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "SysPostMessage",
+      "address": "0x80015364",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "PickupAddUseMsg",
+      "address": "0x8008C358",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "SetSoundNote",
+      "address": "0x800C2234",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "StopSound",
+      "address": "0x800C2900",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "WhereIsThisFilePlease",
+      "address": "0x8006AF74",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "SsQuit",
+      "address": "0x800F5994",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "SsEnd",
+      "address": "0x800F29E4",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "UnprepareXA",
+      "address": "0x800C5ED4",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "ReleaseAllSoundBlocks",
+      "address": "0x800BF814",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "SpuClearReverbWorkArea",
+      "address": "0x800F1624",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "SsUtSetReverbType",
+      "address": "0x800F9B34",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "SsUtReverbOff",
+      "address": "0x800F9CF4",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "MatrixNormal_0",
+      "address": "0x800EA514",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "EGSMath_RotationMatrixOrthonormalizeYXZ",
+      "address": "0x800DA330",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "SsSetSerialVol",
+      "address": "0x800F74F4",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "SsSetSerialAttr",
+      "address": "0x800F5C64",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "RemoveSoundEvent",
+      "address": "0x800C4978",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "FindSoundEvent",
+      "address": "0x800C484C",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "EGSGeometry_IsIntersectPoint2UnrotBox",
+      "address": "0x800E26F4",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "EGSGeometry_GetBoundingBox",
+      "address": "0x800E2814",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "PlayMusicUnderscoreVolPan",
+      "address": "0x800C087C",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "EGSMathINT_VectorModulus",
+      "address": "0x800D9580",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "EGSFrameCreateNode",
+      "address": "0x800DB648",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "EGSFrameCreate",
+      "address": "0x800DB558",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "EGSGeometryINT_VectorGetAngleFromXZPlane",
+      "address": "0x800E0B8C",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "EGSGeometry_FaceGetNonUnitNormal",
+      "address": "0x800E1D6C",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "EGSGeometry_UnitVectorToRotationMatrix",
+      "address": "0x800E1088",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "EGSDisplayOnScreen",
+      "address": "0x800D1898",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "GsSetProjection",
+      "address": "0x800E95B4",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "SsVabClose",
+      "address": "0x800FDB94",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "EGSAnimGunFlash",
+      "address": "0x800CCC08",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "EGSFastCalculateZ",
+      "address": "0x800C6F08",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "EGSDisplaySetupGTE",
+      "address": "0x800C6F44",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
       "name": "EGSAnimInitBox",
       "address": "0x800D8ED0",
       "status": "unverified dependency",
@@ -4352,6 +5120,93 @@
   "global_pointer": "0x80115C68",
   "prototype_global_pointer": "0x8010F600",
   "global_symbols": [
+    {
+      "name": "gHasCD",
+      "address": "0x80116404",
+      "size": 4,
+      "identity_evidence": "Prototype SIPHON.MAP name at the paired prototype access in the same routine (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gRevType",
+      "address": "0x801163F4",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Prototype SIPHON.MAP name at the paired prototype access in the same routine (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gCurrentMovieVol",
+      "address": "0x801163C2",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Prototype SIPHON.MAP name at the paired prototype access in the same routine (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "sf_packet_area_end",
+      "address": "0x801168BC",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart): word stored after gOutPacket by EGSDisplayPacketAreaFree (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gOutPacket",
+      "address": "0x801168B8",
+      "size": 4,
+      "identity_evidence": "Prototype SIPHON.MAP name at the paired prototype access in the same routine (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gPacketAreaSafeSize",
+      "address": "0x801164A8",
+      "size": 4,
+      "identity_evidence": "Prototype SIPHON.MAP name at the paired prototype access in the same routine (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gPacketAreaSize",
+      "address": "0x801164A4",
+      "size": 4,
+      "identity_evidence": "Prototype SIPHON.MAP name at the paired prototype access in the same routine (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gPacketAreaMallocSize",
+      "address": "0x801164AC",
+      "size": 4,
+      "identity_evidence": "Prototype SIPHON.MAP name at the paired prototype access in the same routine (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gCameraAnim",
+      "address": "0x80128DC0",
+      "size": 44,
+      "identity_evidence": "Prototype SIPHON.MAP name at the paired prototype access in the same routine (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gOtbl",
+      "address": "0x8013D560",
+      "size": 20,
+      "identity_evidence": "Prototype SIPHON.MAP name at the paired prototype access in the same routine (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gCameraID",
+      "address": "0x8011644C",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Prototype SIPHON.MAP name at the paired prototype access in the same routine (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gTextureAnimationList",
+      "address": "0x8011647C",
+      "size": 4,
+      "identity_evidence": "Prototype SIPHON.MAP name at the paired prototype access in the same routine (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
     {
       "name": "gXABlock",
       "address": "0x8012FBF0",
