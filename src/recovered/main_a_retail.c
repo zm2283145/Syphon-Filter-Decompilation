@@ -4656,3 +4656,61 @@ void iAnimateDirectionSprites(int32_t frame)
             sprite->field.x = (int16_t)(sprite->field.x - step);
     }
 }
+
+/* GameCameraSetModeStrafe: retail 0x8001CF84, 148 bytes; prototype 0x8001C9E4 (SIPHON.MAP). */
+int32_t GameCameraSetModeStrafe(uint8_t enabled, SfAddress object, int8_t option)
+{
+    uint8_t checked_option = (uint8_t)option;
+    uint32_t context;
+    if ((uint8_t)sub_8001C780(8, enabled, &checked_option, &context) == 1) {
+        if (object != 0)
+            sf_game_camera_control.activation_object = object;
+        sub_8001B584(context, enabled, checked_option);
+    }
+    sub_8001C838(8, enabled);
+    return 1;
+}
+
+/* GameCameraSetModeTarget: retail 0x8001D018, 148 bytes; prototype 0x8001CA78 (SIPHON.MAP). */
+int32_t GameCameraSetModeTarget(uint8_t enabled, SfAddress object, int8_t option)
+{
+    uint8_t checked_option = (uint8_t)option;
+    uint32_t context;
+    if ((uint8_t)sub_8001C780(9, enabled, &checked_option, &context) == 1) {
+        if (object != 0)
+            sf_game_camera_control.activation_object = object;
+        sub_8001B584(context, enabled, checked_option);
+    }
+    sub_8001C838(9, enabled);
+    return 1;
+}
+
+/* TerrainGetSectorIdByName: retail 0x80082044, 116 bytes; prototype 0x800818FC (SIPHON.MAP). */
+int32_t TerrainGetSectorIdByName(char *name)
+{
+    typedef struct { char *name; uint8_t loc[4]; uint8_t pad_08[8]; } SfSectorMapEntry;
+    extern uint8_t *gSectorMap;
+    extern int32_t gTerrSectorCount;
+#ifdef SF_PS1_MATCHING
+    extern int strcmp(const char *a, const char *b);
+#define SF_STRCMP strcmp
+#else
+#define SF_STRCMP sf_main_a_host_strcmp
+#endif
+    int32_t i;
+    for (i = 0; i < gTerrSectorCount; i++) {
+        SfSectorMapEntry *entry = &((SfSectorMapEntry *)gSectorMap)[i];
+        if (SF_STRCMP(entry->name, name) == 0)
+            return i;
+    }
+    return -1;
+#undef SF_STRCMP
+}
+
+/* TerrainGetOriginalId: retail 0x800820B8, 28 bytes; prototype 0x80081970 (SIPHON.MAP). */
+int32_t TerrainGetOriginalId(int32_t sector)
+{
+    typedef struct { char *name; uint8_t loc[4]; uint8_t pad_08[2]; uint8_t original_id; uint8_t pad_0b[5]; } SfSectorMapEntry;
+    extern uint8_t *gSectorMap;
+    return ((SfSectorMapEntry *)gSectorMap)[sector].original_id;
+}

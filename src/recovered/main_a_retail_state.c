@@ -46,6 +46,7 @@ uint8_t gUsePCFiles;
 int16_t mTargetCursorPosition[4];
 uint32_t SfTargetCursorPolys[216];
 int32_t SfTargetCursorActive;
+int32_t gTerrSectorCount;
 void *losBlocker;
 void (*drawFunc[5])(void *);
 void (*updateFunc[9])(void *);
@@ -640,12 +641,6 @@ uint32_t * StreamRequest(uint32_t a0, int32_t a1, uint32_t a2, int32_t a3, void 
     args[4] = (uint32_t)(uintptr_t)a4;
     args[5] = (uint32_t)(uintptr_t)a5;
     return (uint32_t *)(uintptr_t)sf_draft_call(0x800823B0u, 6u, args);
-}
-int32_t TerrainGetOriginalId(int32_t a0)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    return (int32_t)(uintptr_t)sf_draft_call(0x800820B8u, 1u, args);
 }
 void FlushSectorFromCache(int32_t a0)
 {

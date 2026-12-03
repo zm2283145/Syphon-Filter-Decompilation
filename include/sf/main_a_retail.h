@@ -186,6 +186,7 @@ SF_API extern uint8_t gUsePCFiles;
 SF_API extern int16_t mTargetCursorPosition[4];
 SF_API extern uint32_t SfTargetCursorPolys[216]; /* AUTHORED name */
 SF_API extern int32_t SfTargetCursorActive; /* AUTHORED name */
+SF_API extern int32_t gTerrSectorCount;
 SF_API void SYSGameInit(void);
 SF_API void SYSCameraInit(void);
 SF_API void * LevelSetEOLCallback(void * callback);
@@ -477,5 +478,9 @@ SF_API void SYSCasInit(void);
 SF_API void AnimateGobj(void *gobj, uint8_t animation, uint8_t heavy);
 SF_API void iDeleteTargetCursor(void);
 SF_API void iAnimateDirectionSprites(int32_t frame);
+SF_API int32_t GameCameraSetModeStrafe(uint8_t enabled, SfAddress object, int8_t option);
+SF_API int32_t GameCameraSetModeTarget(uint8_t enabled, SfAddress object, int8_t option);
+SF_API int32_t TerrainGetSectorIdByName(char *name);
+SF_API int32_t TerrainGetOriginalId(int32_t sector);
 
 #endif

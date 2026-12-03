@@ -6460,6 +6460,43 @@
       ],
       "target_sha256": "6520e34bfbc8170e3bb04d5ff46831aeb289948adb68061e66ec4c7ec5b80043",
       "prototype": "0x800412A0"
+    },
+    {
+      "name": "GameCameraSetModeStrafe",
+      "address": "0x8001CF84",
+      "size": 148,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "18e91fcb271ebe25728f1e82033aed899ec885aad83a4d4a7e9b87dde1f52ea0",
+      "prototype": "0x8001C9E4"
+    },
+    {
+      "name": "GameCameraSetModeTarget",
+      "address": "0x8001D018",
+      "size": 148,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "8098e7c07d597cafd6403488f8e483321785bdb68e691efaa5783a52a2b3858a",
+      "prototype": "0x8001CA78"
+    },
+    {
+      "name": "TerrainGetSectorIdByName",
+      "address": "0x80082044",
+      "size": 116,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSectorMap"
+      ],
+      "target_sha256": "24056d4c05428e8ea62401f532d633dc0180ad4e4e4ec02daf0bd5b49a7fffea",
+      "prototype": "0x800818FC"
+    },
+    {
+      "name": "TerrainGetOriginalId",
+      "address": "0x800820B8",
+      "size": 28,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "a2048bf2c9ce1cff892f4eda05816457a7789696da35899057a1e2e006cbe2a1",
+      "prototype": "0x80081970"
     }
   ],
   "external_functions": [
@@ -7674,11 +7711,6 @@
     {
       "name": "EGSDisplayRemoveDamage",
       "address": "0x800CD1EC",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "TerrainGetOriginalId",
-      "address": "0x800820B8",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
@@ -10680,6 +10712,14 @@
       "size": 4,
       "access_width": 4,
       "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "gTerrSectorCount",
+      "address": "0x801169B0",
+      "prototype": "0x801102F0",
+      "size": 4,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",
