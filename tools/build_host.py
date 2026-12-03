@@ -125,6 +125,10 @@ def selected_bridge_source(out, stubbed=(), real_root0=False, root0_gte_contract
     requested = exact_names | overrides.keys() | production_behavior.keys() | overlay_owners.keys()
     requested -= {'sf_' + name for name in stubbed}
     requested.add('sf_recovered_callbacks')
+    # Verified callers reach the retail-only PlayingXA guest body (main-b) directly and through the
+    # sub_800C60B4 host alias; link it in every mode, including the prototype build.
+    if 'sf_PlayingXA' in all_exact_names:
+        requested.add('sf_PlayingXA')
     if 'sf_SysSoundIsXAPlaying' in requested:
         # Reference-only existing getter, not another exact matching entry.
         requested.add('sub_800C60B4')
