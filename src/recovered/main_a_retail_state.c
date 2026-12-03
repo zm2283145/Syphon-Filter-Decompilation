@@ -22,6 +22,14 @@ uint8_t gTexturePageMap[16][32];
 const char SfTerrainSourceFile[28] = "s/terrain.c";
 uint8_t SfTargetAcquireNonePending;
 uint8_t *levelLoadHeader;
+char *gLevelNames[32];
+char SfSOLMovieFormat[8];
+const char SfPathSourceFile[12] = "s/path.c";
+SfAddress SfCameraShakeList[1];
+uint8_t SfCameraShakeTable[340];
+int32_t SfGrenadeLauncherLight[12];
+int32_t SfParticleEmitterEnd[4];
+int32_t SfParticleEmitterLineSlope;
 void * SfLevelEOLCallback;
 void * SfLevelObjectiveInstructionsCallback;
 void * gObjectMovieDoneCallback;
@@ -61,7 +69,7 @@ int32_t SfParticleGroupCount;
 uint8_t * group;
 int32_t SfParticleEmitterMaskFlag;
 int32_t SfParticleEmitterMask[4];
-int32_t SfParticleEmitterOrigin[3];
+int32_t SfParticleEmitterOrigin[4];
 uint32_t gameObjectsInfoWords[1];
 uint32_t losSortedCount[1];
 uint8_t *losHitsSorted[64];
@@ -294,14 +302,6 @@ int32_t EGSMath_VectorModulus(void * a0, int32_t * a1)
     args[0] = (uint32_t)(uintptr_t)a0;
     args[1] = (uint32_t)(uintptr_t)a1;
     return (int32_t)(uintptr_t)sf_draft_call(0x800D9580u, 2u, args);
-}
-void PathGetPoint(void * a0, int32_t a1, int32_t * a2)
-{
-    uint32_t args[3];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    (void)sf_draft_call(0x800229F0u, 3u, args);
 }
 void NPCSoundGobj(int32_t a0, void * a1, void * a2, int32_t a3)
 {
@@ -847,6 +847,52 @@ void TargetAcquire(void *gobj, int32_t mode)
     args[0] = (uint32_t)(uintptr_t)gobj;
     args[1] = (uint32_t)mode;
     (void)sf_draft_call(0x8003320Cu, 2u, args);
+}
+int sf_host_sprintf_s(char *out, const char *format, const char *text)
+{
+    uint32_t args[3];
+    args[0] = (uint32_t)(uintptr_t)out;
+    args[1] = (uint32_t)(uintptr_t)format;
+    args[2] = (uint32_t)(uintptr_t)text;
+    return (int)sf_draft_call(0x800EC924u, 3u, args);
+}
+void SysPlayMovie(void *request)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)request;
+    (void)sf_draft_call(0x80016568u, 1u, args);
+}
+int32_t PathHandleEx(void *gobj, int32_t speed, int32_t mode, int32_t direction, int32_t first, int32_t last, uint8_t *reached)
+{
+    uint32_t args[7];
+    args[0] = (uint32_t)(uintptr_t)gobj;
+    args[1] = (uint32_t)speed;
+    args[2] = (uint32_t)mode;
+    args[3] = (uint32_t)direction;
+    args[4] = (uint32_t)first;
+    args[5] = (uint32_t)last;
+    args[6] = (uint32_t)(uintptr_t)reached;
+    return (int32_t)sf_draft_call(0x80022D10u, 7u, args);
+}
+void MovementCharacterRelative(int16_t id, void *arg)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)id;
+    args[1] = (uint32_t)(uintptr_t)arg;
+    (void)sf_draft_call(0x8004AC64u, 2u, args);
+}
+void MovementWorldRelative(int16_t id, void *arg)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)id;
+    args[1] = (uint32_t)(uintptr_t)arg;
+    (void)sf_draft_call(0x8004B57Cu, 2u, args);
+}
+int32_t rsin(int32_t angle)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)angle;
+    return (int32_t)sf_draft_call(0x800EA3A4u, 1u, args);
 }
 void SfCobjAddGobjToList(void *entry, void *list)
 {

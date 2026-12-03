@@ -409,11 +409,10 @@ void * ParticleFindGroup(int32_t id)
 void ParticleInitEmitterMask(const int32_t * origin, const int32_t * mask)
 {
     extern int32_t SfParticleEmitterMaskFlag;
-    typedef struct Mask { int32_t x, y, z, w; } Mask;
-    extern Mask SfParticleEmitterMask;
-    extern int32_t SfParticleEmitterOrigin[3];
+    extern SfEmitterVec4 SfParticleEmitterMask;
+    extern int32_t SfParticleEmitterOrigin[4];
     SfParticleEmitterMaskFlag = 1;
-    SfParticleEmitterMask = *(const Mask *)mask;
+    SfParticleEmitterMask = *(const SfEmitterVec4 *)mask;
     SfParticleEmitterOrigin[0] = origin[0] - (SfParticleEmitterMask.x >> 1);
     SfParticleEmitterOrigin[1] = origin[1] - (SfParticleEmitterMask.y >> 1);
     SfParticleEmitterOrigin[2] = origin[2] - (SfParticleEmitterMask.z >> 1);
@@ -3500,4 +3499,312 @@ uint8_t *SfLevelGetLoadHeader(void)
 {
     extern uint8_t *levelLoadHeader;
     return levelLoadHeader;
+}
+
+/* WeaponReload: retail 0x800463D0, 152 bytes; prototype 0x800473A0 (SIPHON.MAP). */
+int32_t WeaponReload(int32_t weapon)
+{
+    typedef struct { uint16_t reserve; uint16_t clip; } SfWeaponAmmo;
+    extern uint16_t gWeaponState[][2];
+    extern uint8_t gWeaponInfo[32];
+    extern void InterfaceWeaponDisplayUpdate(void);
+    SfWeaponAmmo *ammo = (SfWeaponAmmo *)gWeaponState[weapon];
+    int32_t need;
+    int32_t reserve = ammo->reserve;
+    if (reserve != 0) {
+        need = gWeaponInfo[weapon * 32 + 9] - ammo->clip;
+        if (need > 0) {
+            if (need < reserve) {
+                ammo->reserve = (uint16_t)(ammo->reserve - need);
+                ammo->clip = (uint16_t)(ammo->clip + need);
+            } else {
+                ammo->clip = (uint16_t)(ammo->clip + reserve);
+                ammo->reserve = 0;
+            }
+            InterfaceWeaponDisplayUpdate();
+            return 1;
+        }
+    }
+    return 0;
+}
+
+/* HotboxInit: retail 0x80082FD8, 212 bytes; prototype 0x8008275C (SIPHON.MAP). */
+void HotboxInit(void *root)
+{
+    extern void EGSDisplayGetSectorRotBoxList(void *root, uint32_t *count, uint8_t **list);
+    extern void NPCInitHotBoxGenerator(int32_t id);
+    uint32_t count;
+    uint8_t *list;
+    uint32_t i;
+    EGSDisplayGetSectorRotBoxList(root, &count, &list);
+    for (i = 0; i < count; i++) {
+        uint8_t *box = list + i * 72;
+        int32_t type = box[0];
+        if (type == 16) {
+            int32_t id = *(int32_t *)(box + 68);
+            if (id & 0x80000000)
+                NPCInitHotBoxGenerator(id & 0x7fffffff);
+        }
+        if (type == 18)
+            *(int32_t *)(box + 68) = (int32_t)(uintptr_t)(box + (*(int32_t *)(box + 68) + 68));
+    }
+}
+
+/* LevelPlaySOLMovie: retail 0x800173EC, 112 bytes; prototype 0x80017108 (SIPHON.MAP). */
+void LevelPlaySOLMovie(void)
+{
+    typedef struct {
+        char name[128];
+        int16_t width;
+        int16_t height;
+        int16_t x;
+        int16_t y;
+        uint8_t flag_88;
+        uint8_t flag_89;
+        uint8_t opaque_8a[22];
+    } SfMoviePlayRequest;
+    extern int16_t gSysInfo;
+    extern char *gLevelNames[];
+    extern char SfSOLMovieFormat[];
+    extern void SysPlayMovie(SfMoviePlayRequest *request);
+#ifdef SF_PS1_MATCHING
+    extern int sprintf(char *out, const char *format, ...);
+#define SF_SOL_SPRINTF sprintf
+#else
+#define SF_SOL_SPRINTF sf_host_sprintf_s
+#endif
+    SfMoviePlayRequest movie;
+    SF_SOL_SPRINTF(movie.name, SfSOLMovieFormat, gLevelNames[gSysInfo]);
+#undef SF_SOL_SPRINTF
+    movie.width = 320;
+    movie.height = 240;
+    movie.y = 40;
+    movie.x = 0;
+    movie.flag_88 = 1;
+    movie.flag_89 = 0;
+    SysPlayMovie(&movie);
+}
+
+/* GameSysClearMoveRequests: retail 0x80016EDC, 172 bytes; prototype 0x80016A38 (SIPHON.MAP). */
+void GameSysClearMoveRequests(void)
+{
+    typedef struct { int32_t word[4]; } SfMoveRequestVector;
+    extern int16_t gMoveRequestCount;
+    extern uint32_t SfMoveRequests[];
+    SfMoveRequestVector zero = {{0, 0, 0, 0}};
+    int16_t i;
+    for (i = 0; i < gMoveRequestCount; i++)
+        *(SfMoveRequestVector *)(*(uint8_t **)((uint8_t *)(uintptr_t)SfMoveRequests[i] + 12) + 388) = zero;
+    gMoveRequestCount = 0;
+}
+
+/* PathGetVelocity: retail 0x80022940, 84 bytes; prototype 0x8002463C (SIPHON.MAP). */
+int32_t PathGetVelocity(int16_t *path)
+{
+    extern const char SfPathSourceFile[];
+    extern void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
+    int32_t velocity;
+    int32_t info = 0;
+    if ((uint8_t)LevelGetPathInfo(path[1], &velocity, &info) != 1)
+        EGSDebugAssert(1, 0, SfPathSourceFile, 284);
+    return velocity;
+}
+
+/* PathGetNumPoints: retail 0x80022994, 92 bytes; prototype 0x80024690 (SIPHON.MAP). */
+int32_t PathGetNumPoints(int16_t *path)
+{
+    extern const char SfPathSourceFile[];
+    extern void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
+    int32_t velocity;
+    int32_t info = 0;
+    if ((uint8_t)LevelGetPathInfo(path[1], &velocity, &info) != 1)
+        EGSDebugAssert(1, 0, SfPathSourceFile, 307);
+    return *(int32_t *)(uintptr_t)info;
+}
+
+/* PathGetPoint: retail 0x800229F0, 184 bytes; prototype 0x800246EC (SIPHON.MAP). */
+void PathGetPoint(void *path, int32_t index, int32_t *point)
+{
+    typedef struct { int16_t x, y, z, pad; } SfPathPoint;
+    typedef struct { int32_t count; SfPathPoint *points; } SfPathInfo;
+    extern const char SfPathSourceFile[];
+    extern void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
+    int32_t velocity;
+    int32_t info = 0;
+    SfPathInfo *p;
+    if ((uint8_t)LevelGetPathInfo(((int16_t *)path)[1], &velocity, &info) != 1)
+        EGSDebugAssert(1, 0, SfPathSourceFile, 329);
+    p = (SfPathInfo *)(uintptr_t)info;
+    point[0] = p->points[index].x;
+    point[1] = p->points[index].y;
+    point[2] = p->points[index].z;
+}
+
+/* PathHandleOneWay: retail 0x80023130, 228 bytes; prototype 0x80024E2C (SIPHON.MAP). */
+uint8_t PathHandleOneWay(void *gobj, int32_t speed, int32_t mode, uint8_t *done, uint8_t *reached)
+{
+    extern int32_t PathHandleEx(void *gobj, int32_t speed, int32_t mode, int32_t direction, int32_t first, int32_t last, uint8_t *reached);
+    uint8_t *path;
+    int32_t result;
+    if (gobj != 0 && (path = *(uint8_t **)((uint8_t *)gobj + 12)) != 0) {
+        if (*(int32_t *)(path + 356) == PathGetNumPoints(gobj) - 1 && *(int32_t *)(path + 364) == 1) {
+            result = 1;
+            *reached = 0;
+            *done = 1;
+        } else {
+            result = PathHandleEx(gobj, speed, mode, 1, -1, -1, reached);
+            *done = *reached;
+        }
+    } else {
+        result = 0;
+        *reached = 0;
+        *done = 1;
+    }
+    return (uint8_t)result;
+}
+
+/* MovementGobjMoveCAS: retail 0x8004B7C4, 184 bytes; prototype 0x8004C19C (SIPHON.MAP). */
+void MovementGobjMoveCAS(int16_t id, void *arg)
+{
+    extern SfLevelObjectRecord76 * gameObjectsInfo;
+    extern void MovementCharacterRelative(int16_t id, void *arg);
+    extern void MovementWorldRelative(int16_t id, void *arg);
+    uint8_t *bits = *(uint8_t **)(*(uint8_t **)((uint8_t *)&gameObjectsInfo[id] + 52) + 16);
+    if (bits[8] == 8) {
+        SF_SPAD_STACK_ENTER();
+        MovementCharacterRelative(id, arg);
+        SF_SPAD_STACK_LEAVE();
+    } else if (!(*(uint32_t *)bits & 0x80000)) {
+        SF_SPAD_STACK_ENTER();
+        MovementWorldRelative(id, arg);
+        SF_SPAD_STACK_LEAVE();
+    }
+    SF_LOAD_DELAY();
+}
+
+/* GameCameraShakeStart: retail 0x80020724, 384 bytes; prototype 0x800220AC (SIPHON.MAP). */
+void GameCameraShakeStart(uint8_t *shake, int32_t magnitude, int32_t duration, int32_t *amplitude, uint8_t *frame, int32_t *position)
+{
+    typedef struct { int32_t v[4]; } SfShakeVec4;
+    typedef struct { uint8_t opaque_00[20]; int32_t x, y, z; } SfShakeFrameView;
+    typedef struct {
+        uint8_t active;
+        uint8_t pad_01[3];
+        int32_t magnitude;
+        int32_t duration;
+        SfShakeVec4 amplitude;
+        uint8_t *frame;
+        uint8_t own_frame[32];
+        int32_t has_parent;
+    } SfCameraShakeSlot;
+    extern SfAddress SfCameraShakeList[];
+    extern uint8_t SfCameraShakeTable[];
+    SfCameraShakeSlot *s;
+    int32_t i;
+    if (magnitude == 0 || duration == 0 || amplitude == 0)
+        return;
+    if (magnitude < 0 && shake == 0)
+        return;
+    s = 0;
+    if (shake != 0) {
+        s = (SfCameraShakeSlot *)shake;
+    } else {
+        for (i = 0; i < 5; i++) {
+            SfCameraShakeSlot *e = (SfCameraShakeSlot *)(SfCameraShakeTable + i * 68);
+            if (!e->active) {
+                s = e;
+                break;
+            }
+            if (s == 0 || e->magnitude < s->magnitude)
+                s = e;
+        }
+    }
+    s->active = 1;
+    s->magnitude = magnitude;
+    s->duration = duration;
+    s->amplitude = *(SfShakeVec4 *)amplitude;
+    if (frame != 0) {
+        s->frame = frame;
+    } else if (position != 0) {
+        s->frame = s->own_frame;
+        if (s->has_parent == 0) {
+            ((SfShakeFrameView *)s->frame)->x = position[0];
+            ((SfShakeFrameView *)s->frame)->y = -position[1];
+            ((SfShakeFrameView *)s->frame)->z = position[2];
+        } else {
+            EGSFrameSetPosition((SfFrame *)s->own_frame, 0, (const SfVector3 *)position);
+        }
+    } else {
+        s->frame = 0;
+    }
+    if (!(uint8_t)EGSListFind(SfCameraShakeList, 0, (uint32_t)(uintptr_t)s))
+        SfCameraShakeList[0] = EGSListAdd(SfCameraShakeList, (uint32_t)(uintptr_t)s);
+}
+
+/* ParticleUpdateGrenadeLauncher: retail 0x80050980, 304 bytes; prototype 0x800513D4 (SIPHON.MAP). */
+void ParticleUpdateGrenadeLauncher(uint8_t *particle)
+{
+    extern SfMainAParticle SfParticlePool[];
+    extern int32_t rsin(int32_t angle);
+    extern int rand(void);
+    extern void ParticleHitWall(void *gobj, void *point, void *normal, uint32_t color);
+    extern void EGSDisplayPointSourceParams(int32_t a1, int16_t a2, int32_t a3);
+    extern int32_t SfGrenadeLauncherLight[];
+    int32_t *data = (int32_t *)&SfParticlePool[*(int16_t *)(particle + 30)];
+    int32_t pos[3];
+    int32_t s;
+    int32_t color;
+    data[0] += data[4];
+    data[1] += data[5];
+    data[2] += data[6];
+    *(int16_t *)((uint8_t *)data + 98) += *(int16_t *)((uint8_t *)data + 100);
+    s = *(int16_t *)(particle + 26) * rsin(*(int16_t *)((uint8_t *)data + 98));
+    pos[0] = data[0] >> 12;
+    pos[1] = (data[1] + s) >> 12;
+    pos[2] = data[2] >> 12;
+    color = (((rand() & 0x7f) + 32) << 8) + 255;
+    ParticleHitWall((void *)-1, pos, data + 4, (uint32_t)color);
+    EGSDisplayPointSourceParams((int32_t)(uintptr_t)SfGrenadeLauncherLight, 100, color);
+    EGSFrameSetPosition((SfFrame *)(uintptr_t)SfGrenadeLauncherLight[11], 0, (const SfVector3 *)pos);
+}
+
+/* ParticleInitEmitterXZPlane: retail 0x8004C414, 436 bytes; prototype 0x8004CCE8 (SIPHON.MAP). */
+void ParticleInitEmitterXZPlane(int32_t *p1, int32_t *p2, int32_t *size)
+{
+    extern int32_t SfParticleEmitterMaskFlag;
+    extern SfEmitterVec4 SfParticleEmitterMask;
+    extern int32_t SfParticleEmitterOrigin[4];
+    extern int32_t SfParticleEmitterEnd[4];
+    extern int32_t SfParticleEmitterLineSlope;
+    int32_t dx = p2[0] - p1[0];
+    int32_t dz = p2[2] - p1[2];
+    if (dx == 0) {
+        int32_t center[4];
+        int32_t mask[4];
+        mask[0] = 0;
+        mask[1] = size[1];
+        mask[2] = size[2];
+        center[0] = p1[0];
+        center[1] = (p1[1] + p2[1]) >> 1;
+        center[2] = (p1[2] + p2[2]) >> 1;
+        ParticleInitEmitterMask(center, mask);
+    } else if (dz == 0) {
+        int32_t center[4];
+        int32_t mask[4];
+        mask[0] = size[0];
+        mask[1] = size[1];
+        mask[2] = 0;
+        center[0] = (p1[0] + p2[0]) >> 1;
+        center[1] = (p1[1] + p2[1]) >> 1;
+        center[2] = p1[2];
+        ParticleInitEmitterMask(center, mask);
+    } else {
+        int32_t slope = (dz << 8) / dx;
+        SfParticleEmitterMaskFlag = 3;
+        *(SfEmitterVec4 *)SfParticleEmitterOrigin = *(SfEmitterVec4 *)p1;
+        *(SfEmitterVec4 *)SfParticleEmitterEnd = *(SfEmitterVec4 *)p2;
+        SfParticleEmitterMask.x = 127;
+        SfParticleEmitterMask.y = size[1];
+        SfParticleEmitterLineSlope = slope;
+    }
 }

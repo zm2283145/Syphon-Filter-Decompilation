@@ -5,6 +5,8 @@
 
 /* Animate recoil/hit request table (retail 0x8011F398, 96-byte entries). AUTHORED partial view shared by
  * AnimateGobjRequestShotRecoil and AnimateGobjRequestHit. */
+/* Particle emitter vectors (AUTHORED view shared by ParticleInitEmitterMask and ParticleInitEmitterXZPlane). */
+typedef struct SfEmitterVec4 { int32_t x, y, z, w; } SfEmitterVec4;
 typedef struct SfAnimateHitDirection { int32_t word[4]; } SfAnimateHitDirection;
 typedef struct SfAnimateRecoilEntry {
     uint8_t recoil_active_00;

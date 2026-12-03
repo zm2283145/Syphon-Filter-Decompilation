@@ -159,6 +159,14 @@ SF_API extern uint8_t gTexturePageMap[16][32];
 SF_API extern const char SfTerrainSourceFile[28]; /* AUTHORED name */
 SF_API extern uint8_t SfTargetAcquireNonePending; /* AUTHORED name */
 SF_API extern uint8_t *levelLoadHeader;
+SF_API extern char *gLevelNames[32];
+SF_API extern char SfSOLMovieFormat[8]; /* AUTHORED name */
+SF_API extern const char SfPathSourceFile[12]; /* AUTHORED name */
+SF_API extern SfAddress SfCameraShakeList[]; /* AUTHORED name */
+SF_API extern uint8_t SfCameraShakeTable[340]; /* AUTHORED name */
+SF_API extern int32_t SfGrenadeLauncherLight[12]; /* AUTHORED name */
+SF_API extern int32_t SfParticleEmitterEnd[4]; /* AUTHORED name */
+SF_API extern int32_t SfParticleEmitterLineSlope; /* AUTHORED name */
 SF_API void SYSGameInit(void);
 SF_API void SYSCameraInit(void);
 SF_API void * LevelSetEOLCallback(void * callback);
@@ -388,5 +396,20 @@ SF_API void ClearTerrainCachePending(int32_t sector);
 SF_API void SfTargetAcquireNoneInterrupt(void);
 SF_API int32_t CollisionGobjSetMode(uint8_t *gobj, int32_t *mode);
 SF_API uint8_t *SfLevelGetLoadHeader(void);
+SF_API int32_t WeaponReload(int32_t weapon);
+SF_API void HotboxInit(void *root);
+SF_API void LevelPlaySOLMovie(void);
+#ifndef SF_PS1_MATCHING
+int sf_host_sprintf_s(char *out, const char *format, const char *text); /* host stand-in for the PS1 sprintf call in LevelPlaySOLMovie */
+#endif
+SF_API void GameSysClearMoveRequests(void);
+SF_API int32_t PathGetVelocity(int16_t *path);
+SF_API int32_t PathGetNumPoints(int16_t *path);
+SF_API void PathGetPoint(void *path, int32_t index, int32_t *point);
+SF_API uint8_t PathHandleOneWay(void *gobj, int32_t speed, int32_t mode, uint8_t *done, uint8_t *reached);
+SF_API void MovementGobjMoveCAS(int16_t id, void *arg);
+SF_API void GameCameraShakeStart(uint8_t *shake, int32_t magnitude, int32_t duration, int32_t *amplitude, uint8_t *frame, int32_t *position);
+SF_API void ParticleUpdateGrenadeLauncher(uint8_t *particle);
+SF_API void ParticleInitEmitterXZPlane(int32_t *p1, int32_t *p2, int32_t *size);
 
 #endif

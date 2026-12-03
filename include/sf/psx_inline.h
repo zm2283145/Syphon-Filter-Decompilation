@@ -17,10 +17,13 @@
 #define SF_SPAD_STACK_ENTER() __asm__ volatile(".set noat\n\tlui $1, 0x1f80\n\tsw $29, 0($1)\n\t.set at\n\tlui $29, 0x1f80\n\tori $29, $29, 0x3e0")
 #define SF_SPAD_STACK_LEAVE() __asm__ volatile("lui $29, 0x1f80\n\tlw $29, 0($29)")
 #define SF_SPAD_STACK_LEAVE_WAIT() __asm__ volatile("lui $29, 0x1f80\n\tlw $29, 0($29)\n\tnop")
+/* Load-delay nop at a join after several SF_SPAD_STACK_LEAVE() arms (same name as SF2/SF3). */
+#define SF_LOAD_DELAY() __asm__ volatile("nop")
 #else
 #define SF_SPAD_STACK_ENTER() ((void)0)
 #define SF_SPAD_STACK_LEAVE() ((void)0)
 #define SF_SPAD_STACK_LEAVE_WAIT() ((void)0)
+#define SF_LOAD_DELAY() ((void)0)
 #endif
 /*
  * Scratchpad call: the whole switch-call-restore sequence is one asm block in the
