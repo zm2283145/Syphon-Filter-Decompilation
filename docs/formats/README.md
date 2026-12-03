@@ -72,7 +72,7 @@ removing it would change that digest; use the copies here.
 |---|---|
 | `psxdisc.py` | ISO9660 reader for raw/cooked PS1 images; list / extract |
 | `fog.py` | list / extract FOG containers (SF1 16-char names, SF2/3 20-char) |
-| `hog.py` | list / extract HOG archives |
+| `hog.py` | list / extract HOG archives; `--scan` finds HOGs embedded in other files |
 | `models.py` | EMD / GMD / HMD parsing and OBJ export |
 | `gltf.py` | glTF 2.0 export: skinned characters + animations, GMD objects, textured world; `check` re-parses an export |
 | `anim.py` | HAN/UPR/LWR animation decoder |

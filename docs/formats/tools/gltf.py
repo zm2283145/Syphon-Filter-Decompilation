@@ -2,18 +2,24 @@
 
   char   HMD character -> skinned mesh with its part skeleton, plus animations
          (HAN / UPR / LWR blocks from PCHAN.HOG, a level HAN HOG, or loose files)
-  model  GMD rigid object(s) -> one glTF each
+  model  GMD rigid object(s) (or EMD object models) -> one glTF each
   world  WLDEMD.HOG -> one glTF (one node per sector), or --obj for OBJ + MTL
   check  re-parse an exported .gltf and run sanity checks (bounds, NaN, skin, animations)
 
 Textures need the level's VRAM: --vlf VLF.RFF [--vram VRAM.HOG] [--vram1 VRAM1.HOG]
-[--common DIR] (DIR = the disc's COMMON folder; its INTRFACE.HOG / SPFX.HOG TIMs are
-uploaded over the VLF pages and carry the textures of the shared objects). Without --vlf
-the export has UVs but no images.
+[--common DIR | --tims HOG ...]: the HUD / effect TIM HOGs the game uploads over the VLF
+pages; they carry the textures of the shared objects. SF1: the disc's COMMON folder
+(INTRFACE.HOG, SPFX.HOG); SF2/SF3: the HOGs embedded in the executable, given as
+SCUS_xxx.xx@0xOFFSET (`hog.py --scan` lists them). Multiplayer / mini-game characters bring
+their own page: --model-tim MPLAYER/<NAME>1.HOG (AMODEL.TIM, uploaded to the page / CLUT the
+HMD uses; no --vlf needed). Without any of these the export
+has UVs but no images.
 
 Usage:
   gltf.py char GABE.HMD --anims PCHAN.HOG [--only RN0.LWR,RN0.UPR] [--combine RN0.UPR+RN0.LWR]
           --vlf VLF.RFF --common COMMON -o out/GABE.gltf
+  gltf.py char MODEL.HMD --anims SCUS_944.51@0xB3BF0 --vlf VLF.RFF --tims SCUS_944.51@0x15AC08
+          --tims SCUS_944.51@0x180C18 -o out/model.gltf                     (SF2 example)
   gltf.py model BOMB.GMD COLT45.GMD --vlf VLF.RFF --common COMMON -o outdir
   gltf.py world WLDEMD.HOG --vlf VLF.RFF --vram VRAM.HOG --vram1 VRAM1.HOG -o out/PARK.gltf [--obj]
   gltf.py check out/GABE.gltf
@@ -106,6 +112,14 @@ class Vram:
         return rows
 
 
+def read_spec(spec):
+    """'FILE' or 'FILE@0xOFFSET' (a HOG embedded in another file, e.g. the SF2/SF3 executable;
+    find the offsets with `hog.py --scan`)."""
+    path, _, off = spec.partition('@')
+    d = open(path, 'rb').read()
+    return d[int(off, 0):] if off else d
+
+
 def hog_pages(path):
     """{logical page: 32 KB} from a VRAM.HOG / VRAM1.HOG."""
     if not path:
@@ -116,15 +130,17 @@ def hog_pages(path):
 
 def base_vram(a):
     """VLF resident pages + ZCLUT, then the common TIMs (loaded over the VLF in game)."""
-    if not a.vlf:
+    if not (a.vlf or a.tims or a.common):
         return None
     v = Vram()
-    v.load_vlf(open(a.vlf, 'rb').read())
+    if a.vlf:
+        v.load_vlf(open(a.vlf, 'rb').read())
+    tims = list(a.tims or [])
     if a.common:
-        for nm in ('INTRFACE.HOG', 'SPFX.HOG'):
-            p = os.path.join(a.common, nm)
-            if os.path.exists(p):
-                v.load_tims(open(p, 'rb').read())
+        tims += [os.path.join(a.common, nm) for nm in ('INTRFACE.HOG', 'SPFX.HOG')
+                 if os.path.exists(os.path.join(a.common, nm))]
+    for spec in tims:
+        v.load_tims(read_spec(spec))
     return v
 
 
@@ -367,6 +383,23 @@ def anim_tracks(blob, P, root, hip, root_motion, ground=True):
     return mask, out
 
 
+def model_page(vr, spec, tpage, clut):
+    """MPLAYER / MINIGAME characters: AMODEL.TIM is one full 8-bit page (stored at (512, 0) /
+    CLUT (768, 480)); the game puts it where the HMD polygons point (page 15 / CLUT row 30 for
+    the SF2 multiplayer models), so upload it to the model's own tpage / CLUT."""
+    d = read_spec(spec)
+    if hog.is_hog(d):
+        d = next(d[st:st + sz] for nm, st, sz in hog.parse(d)[1] if d[st:st + 4] == b'\x10\0\0\0')
+    t = psximg.parse_tim(d)
+    v = Vram(vr) if vr is not None else Vram()
+    x, y, w, hh, pix = t['img']
+    v.blit((tpage & 15) * 64, (tpage >> 4 & 1) * 256, w, hh, pix)
+    if t['clut']:
+        cx, cy, cw, ch, words = t['clut']
+        v.blit((clut & 63) * 16, clut >> 6, cw, ch, struct.pack('<%dH' % len(words), *words))
+    return v
+
+
 def export_char(path, data, a, vr):
     h = models.parse_hmd(data)
     P = h['parts']
@@ -408,6 +441,8 @@ def export_char(path, data, a, vr):
         return jn[i]
     for i in range(n):
         mk(i)
+    if a.model_tim:
+        vr = model_page(vr, a.model_tim, h['faces'][0][2], h['faces'][0][3])
     prims = faces_to_prims(g, vr, h['faces'], verts, hmd_tex, joints=vjoint)
     mesh = g.mesh(h['name'], prims)
     ibm = [(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -jw[i][0], -jw[i][1], -jw[i][2], 1) for i in range(n)]
@@ -435,7 +470,7 @@ def load_anims(a):
     """{block name: bytes} from --anims (HOGs or loose HAN/UPR/LWR files)."""
     out = {}
     for f in a.anims or []:
-        d = open(f, 'rb').read()
+        d = read_spec(f)
         if hog.is_hog(d):
             for nm, st, sz in hog.parse(d)[1]:
                 if os.path.splitext(nm)[1].upper() in ('.HAN', '.UPR', '.LWR'):
@@ -485,10 +520,21 @@ def gmd_tex(f):
 
 
 def export_gmd(path, data, out, a, vr):
-    m = models.parse_gmd(data)
+    """GMD rigid model, or an EMD object model (SF2/SF3 perm HOGs hold some, e.g. CHAIR.EMD)."""
     g = Gltf(out)
     top = root_node(g, os.path.basename(path), a.scale)
-    prims = faces_to_prims(g, vr, m['faces'], m['verts'], gmd_tex)
+    if path.upper().endswith('.EMD'):
+        vr = sector_vram(vr, {0: hog_pages(a.vram), 1: hog_pages(a.vram1)}, data)
+        prims = {}
+        m = {'verts': [], 'faces': []}
+        for sub in models.parse_emd(data):
+            verts = [v[:3] for v in sub['verts']]
+            faces_to_prims(g, vr, sub['faces'], verts, emd_tex, prims, colors=[c555(v[3]) for v in sub['verts']])
+            m['verts'] += verts
+            m['faces'] += sub['faces']
+    else:
+        m = models.parse_gmd(data)
+        prims = faces_to_prims(g, vr, m['faces'], m['verts'], gmd_tex)
     g.node({'name': os.path.splitext(os.path.basename(path))[0], 'mesh': g.mesh(os.path.basename(path), prims)}, top)
     g.save()
     return {'verts': len(m['verts']), 'tris': len(m['faces'])}
@@ -675,7 +721,9 @@ def main(argv=None):
     ap.add_argument('--vlf')
     ap.add_argument('--vram')
     ap.add_argument('--vram1')
-    ap.add_argument('--common')
+    ap.add_argument('--common', help='SF1 COMMON folder (INTRFACE.HOG + SPFX.HOG are uploaded after the VLF)')
+    ap.add_argument('--model-tim', help='MPLAYER/MINIGAME: TIM (or the character HOG) holding the model page AMODEL.TIM')
+    ap.add_argument('--tims', action='append', help='TIM HOG uploaded after the VLF, FILE or FILE@0xOFFSET (repeatable)')
     ap.add_argument('--obj', action='store_true', help='world: write OBJ + MTL instead of glTF')
     a = ap.parse_args(argv)
     if a.cmd == 'check':
