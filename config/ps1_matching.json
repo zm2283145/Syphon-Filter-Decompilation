@@ -4491,6 +4491,27 @@
       ],
       "target_sha256": "094dce4ee1bf7bc15827a48d77a2822661228cf6995daf09b416688f41eb206b",
       "prototype": "0x80026B1C"
+    },
+    {
+      "name": "FixupTerrain",
+      "address": "0x80080580",
+      "size": 244,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "e0019001f4baacbd67d54ba32f7474d51dd78d642bb1cab0509a038ef4bcc051",
+      "prototype": "0x8007FD00"
+    },
+    {
+      "name": "LevelSetupLights",
+      "address": "0x80017390",
+      "size": 92,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "target_sha256": "98d154516bdfb889c2483585f040ae8f5c424daca0dfc5db485585235726c5f8",
+      "prototype": "0x800170AC"
     }
   ],
   "external_functions": [
@@ -5362,11 +5383,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "EGSDisplayDeleteSprite",
-      "address": "0x800C7B68",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "ParticleSparkShower",
       "address": "0x8005123C",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -5374,11 +5390,6 @@
     {
       "name": "NPCPointIQ",
       "address": "0x80059574",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "EGSDisplayAddPoly",
-      "address": "0x800C7BB0",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
@@ -5414,11 +5425,6 @@
     {
       "name": "NPCInitHotBoxGenerator",
       "address": "0x8005FCC8",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "EGSDisplayDeletePoly",
-      "address": "0x800C7BF8",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
@@ -5659,11 +5665,6 @@
     {
       "name": "InterfaceWeaponDisplayUpdate",
       "address": "0x8003FDD0",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "EGSDisplayHAStartUnique",
-      "address": "0x800CB664",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {

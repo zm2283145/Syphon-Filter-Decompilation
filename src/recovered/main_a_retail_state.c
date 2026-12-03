@@ -726,14 +726,6 @@ void InterfaceWeaponDisplayUpdate(void)
 {
     (void)sf_draft_call(0x8003FDD0u, 0u, 0);
 }
-void EGSDisplayHAStartUnique(void * a0, int32_t a1, int32_t a2)
-{
-    uint32_t args[3];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    (void)sf_draft_call(0x800CB664u, 3u, args);
-}
 void EGSDisplayHASetCurrentFrame(void * a0, int32_t a1, int32_t a2)
 {
     uint32_t args[3];

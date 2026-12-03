@@ -294,5 +294,7 @@ SF_API void NPCSwitch(uint8_t * npc);
 SF_API void DamageShowFlakJacketMsg(uint16_t id);
 SF_API void SysSetSongVolPan(int32_t bank, int32_t sound, int32_t a2, int32_t vol_override, int32_t pan_override);
 SF_API void PlayerOpenDoorCASAnimCB(int16_t gobj, int32_t event);
+SF_API void FixupTerrain(void);
+SF_API void LevelSetupLights(void);
 
 #endif

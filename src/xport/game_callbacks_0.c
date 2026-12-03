@@ -43,7 +43,6 @@ sint32 sf_LevelGetPathInfo(sint32 a1, uint32 a2, uint32 a3);
 sint32 sf_LevelLoadHMD(uint32 a1, sint32 a2, sint32 a3);
 uint32 sf_LevelGameObjectIsInvisibleClass(sint16 index);
 sint32 sf_LevelSetupLights(void);
-void sub_800173A0(uint32 flag_address, uint32 context_slot);
 uint32 sub_800173EC(void);
 uint32 sub_8001745C(uint32 value);
 uint32 sub_8001746C(uint32 value);
@@ -326,10 +325,6 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80017390u:
         *result = (uint32)sf_LevelSetupLights();
-        return 1;
-    case 0x800173A0u:
-        if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        sub_800173A0((uint32)args[0], (uint32)args[1]); *result = 0;
         return 1;
     case 0x800173ECu:
         *result = (uint32)sub_800173EC();

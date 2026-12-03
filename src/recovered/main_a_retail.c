@@ -878,9 +878,9 @@ void iDestroyDirectionSprites(void)
     extern SfSpriteRecord44 * SfDirectionSpritesExtra;
     int32_t i;
     for (i = 0; i < 5; i++)
-        EGSDisplayDeleteSprite((SfDisplayView *)gInterfaceWindow, (SfDisplaySprite *)&SfDirectionSprites[i]);
+        EGSDisplayDeleteSprite((void *)(gInterfaceWindow), (void *)(&SfDirectionSprites[i]));
     for (i = 0; i < 8; i++)
-        EGSDisplayDeleteSprite((SfDisplayView *)gInterfaceWindow, (SfDisplaySprite *)&SfDirectionSpritesExtra[i]);
+        EGSDisplayDeleteSprite((void *)(gInterfaceWindow), (void *)(&SfDirectionSpritesExtra[i]));
     SpriteDisposeTemporary(SfDirectionSprites);
     SfDirectionSprites = 0;
 }
@@ -927,7 +927,7 @@ void InterfacePlaceQuad(uint8_t * poly, uint32_t position, int32_t width, int32_
     extern void * gInterfaceWindow;
     int16_t *xy = (int16_t *)&position;
     if (*(int32_t *)poly == 0)
-        EGSDisplayAddPoly((SfDisplayView *)gInterfaceWindow, (uint32_t *)poly);
+        EGSDisplayAddPoly((void *)(gInterfaceWindow), (void *)(poly));
     *(uint32_t *)(poly + 16) = ((xy[0] - width) & 0xffff) | ((xy[1] - height) << 16);
     *(uint32_t *)(poly + 20) = ((xy[0] + width) & 0xffff) | ((xy[1] - height) << 16);
     *(uint32_t *)(poly + 24) = ((xy[0] - width) & 0xffff) | ((xy[1] + height) << 16);
@@ -1169,7 +1169,7 @@ void iScrimRemoveVRAMScroll(void)
     int32_t i;
     CameraGetDisplay(gCamera, &display);
     for (i = 0; i < 13; i++)
-        EGSDisplayDeletePoly((SfDisplayView *)(uintptr_t)display, (uint32_t *)&mPMI[i]);
+        EGSDisplayDeletePoly((void *)((void *)(uintptr_t)display), (void *)(&mPMI[i]));
 }
 
 /* JoystickGobjTeleport_ByXZLookAtPoint: retail 0x8003966C, 108 bytes; prototype 0x80039D40 (SIPHON.MAP). */
@@ -1217,7 +1217,7 @@ void InterfaceViralRadarInit(void)
     EGSDisplayBuildPoly4F((uint32_t)(uintptr_t)poly, 0, 0x04000400, 0x04000400, 0x04000400, 0x04000400);
     poly->tag = 0;
     mBombPoly.code = 2;
-    EGSDisplayAddPoly((SfDisplayView *)gInterfaceWindow, (uint32_t *)poly);
+    EGSDisplayAddPoly((void *)(gInterfaceWindow), (void *)(poly));
     SfViralRadarOn = 1;
 }
 
@@ -1649,7 +1649,6 @@ void InterfaceSetChasePointerTarget(int32_t * target)
     extern void * gInterfaceWindow;
     typedef struct Chase { int32_t x, y, z; uint8_t opaque_0c[40]; uint32_t poly_tag; } Chase;
     extern Chase SfInterfaceChasePointer;
-    extern void EGSDisplayAddPoly(void *window, void *poly);
     {
         Chase *chase = &SfInterfaceChasePointer;
         chase->x = target[0];
@@ -1659,7 +1658,7 @@ void InterfaceSetChasePointerTarget(int32_t * target)
     if (SfInterfaceChasePointer.x == 0 && SfInterfaceChasePointer.y == 0 && SfInterfaceChasePointer.z == 0)
         SfInterfaceChasePointer.y = 1;
     if (SfInterfaceChasePointer.poly_tag == 0 && SF_RADAR_ENABLED)
-        EGSDisplayAddPoly(gInterfaceWindow, &SfInterfaceChasePointer.poly_tag);
+        EGSDisplayAddPoly((void *)(gInterfaceWindow), (void *)(&SfInterfaceChasePointer.poly_tag));
 }
 
 /* ParticleNPCFireFade: retail 0x800504CC, 184 bytes; prototype 0x80050F00 (SIPHON.MAP). */
@@ -2045,12 +2044,11 @@ void WeaponSpecialUse(int32_t weapon)
 void CASSetAnimFrame(int32_t id, int32_t anim, int32_t frame)
 {
     extern SfLevelObjectRecord76 * gameObjectsInfo;
-    extern void EGSDisplayHAStartUnique(void *animation, int32_t anim, int32_t flags);
     extern void EGSDisplayHASetCurrentFrame(void *animation, int32_t anim, int32_t frame);
     extern void EGSDisplayAnimateHMD(void *animation);
     extern void EGSFrameUpdateHierarchy(void *frame);
     uint8_t *gobj = *(uint8_t **)((uint8_t *)&gameObjectsInfo[id] + 52);
-    EGSDisplayHAStartUnique(*(uint8_t **)(gobj + 8), anim, 0);
+    EGSDisplayHAStartUnique((void *)(*(uint8_t **)(gobj + 8)), (void *)(uintptr_t)(anim), 0);
     EGSDisplayHASetCurrentFrame(*(uint8_t **)(gobj + 8), anim, frame);
     if ((*(uint8_t **)(gobj + 8))[8] & 0x10) {
         EGSDisplayAnimateHMD(*(uint8_t **)(gobj + 8));
@@ -2318,4 +2316,41 @@ void PlayerOpenDoorCASAnimCB(int16_t gobj, int32_t event)
     extern void SysPostMessage(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f, int32_t g, int32_t h);
     if (event == 48 && mUseInfo != 0 && SfUseInfoTarget[0] != -1)
         SysPostMessage((uint8_t)mUseInfo, 4, gobj, SfUseInfoTarget[0], 0, 0, 0, 0);
+}
+
+/* FixupTerrain: retail 0x80080580, 244 bytes; prototype 0x8007FD00 (SIPHON.MAP). */
+void FixupTerrain(void)
+{
+    extern uint8_t *gTerrSector;
+    extern uint8_t *gTerrainCache;
+    extern int32_t gNumTerrainDataBlocks;
+    extern void SectorActivated(int32_t index);
+    extern void DeactivateCurrentTerrain(void);
+    int32_t i;
+    for (i = 0; i < gNumTerrainDataBlocks; i++) {
+        uint8_t *block = gTerrainCache + i * 20;
+        uint8_t *sector = *(uint8_t **)(block + 4);
+        int32_t mode = *(int32_t *)(block + 16);
+        int32_t index = *(int32_t *)(block + 12);
+        if (mode == 0 && *(uint32_t *)(*(uint8_t **)(sector + 16) + 32) == 0)
+            SectorActivated(index);
+        if (mode >= 2) {
+            uint8_t *data = *(uint8_t **)(sector + 16);
+            if (*(uint32_t *)(data + 32) == 0)
+                *(uint32_t *)(data + 32) = *(uint32_t *)(gTerrSector + index * 60 + 4) & 0x7FFFFFFF;
+        }
+    }
+    DeactivateCurrentTerrain();
+}
+
+/* LevelSetupLights: retail 0x80017390, 92 bytes; prototype 0x800170AC (SIPHON.MAP). */
+void LevelSetupLights(void)
+{
+    extern SfCamera * gCamera;
+    extern uint8_t * gLevData;
+    int32_t display = *(int32_t *)gCamera;
+    if (*gLevData) {
+        EGSDisplayFogOn(display);
+        EGSDisplaySetFogColor(display, (uint32_t)(uintptr_t)(gLevData + 4));
+    }
 }
