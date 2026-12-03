@@ -152,12 +152,13 @@ def scope_provenance(config, root=ROOT):
                                    for s in scopes])
 
 
-def progress_categories(scopes):
+def progress_categories(scopes, data_spec=None):
+    from main_data import categories as data_categories
     categories = [dict(id='core', name='Main executable')]
     if scopes:
         categories.append(dict(id='overlays', name='Supported overlays'))
         categories.extend(dict(id=scope['category_id'], name=scope['name']) for scope in scopes)
-    return categories
+    return categories + data_categories(data_spec)
 
 
 def range_units(scopes):
@@ -215,16 +216,23 @@ def build_report_units(config, build, root=ROOT, overlay_ledger=None):
     return scopes, objects
 
 
-def check_scoped_report(report, config, root, core_units, core_slots, exact_names, expected_matched, overlay_ledger=None):
+def check_scoped_report(report, config, root, core_units, core_slots, exact_names, expected_matched, overlay_ledger=None,
+                        data_ledger=None):
     """Validate core counts and supported overlay Code/Data independently."""
     from overlay_matching import load_matching, load_ledger, split_range_units
+    from main_data import check_data_report, core_unit_categories, load_main_data
     scopes = load_scopes(config, root)
+    data_spec = load_main_data(config, root)
+    data_total, data_matched, data_units = (check_data_report(report, data_spec, data_ledger)
+                                            if data_spec is not None else (0, 0, []))
     matching = load_matching(config, root)
     verified = load_ledger(config, root, overlay_ledger)
     expected = {unit['name']: unit for unit in split_range_units(scopes, matching)}
     overlay_matched = sum(r['size'] for r in verified['functions']) if verified else 0
     overlay_matched_functions = len(verified['functions']) if verified else 0
-    extra = [unit for unit in report['units'] if unit not in core_units]
+    extra = [unit for unit in report['units'] if unit['name'].startswith('overlays/')]
+    if len(core_units) + len(extra) + len(data_units) != len(report['units']):
+        raise ValueError('Objdiff report has units outside the core, overlay and main data scopes')
     if len(extra) != len(expected) or {unit['name'] for unit in extra} != set(expected):
         raise ValueError('Objdiff overlay range coverage differs from reviewed scope inventory')
     for unit in extra:
@@ -262,28 +270,37 @@ def check_scoped_report(report, config, root, core_units, core_slots, exact_name
     overlay_data = sum(r['size'] for r in expected.values() if r['kind'] == 'data')
     placeholder_count = sum(r['kind'] == 'code' for r in expected.values())
     measures = report['measures']
-    if int(measures.get('total_code', 0)) != config['text_size'] + overlay_code or int(measures.get('total_data', 0)) != overlay_data:
+    if int(measures.get('total_code', 0)) != config['text_size'] + overlay_code or int(measures.get('total_data', 0)) != overlay_data + data_total:
         raise ValueError('Objdiff omitted scoped Code/Data from the denominator')
-    if int(measures.get('matched_code', 0)) != expected_matched + overlay_matched or int(measures.get('matched_data', 0)) != 0:
+    if int(measures.get('matched_code', 0)) != expected_matched + overlay_matched or int(measures.get('matched_data', 0)) != data_matched:
         raise ValueError('Objdiff matching totals differ from independent raw-byte hashes')
     if int(measures.get('complete_data', 0)) != 0 or ('total_units' in measures and int(measures['total_units']) != len(report['units'])):
         raise ValueError('Objdiff completion/unit counters differ from actual scoped units')
     if int(measures.get('total_functions', 0)) != len(core_slots) + placeholder_count or int(measures.get('matched_functions', 0)) != len(exact_names) + overlay_matched_functions:
         raise ValueError('Objdiff function counters differ from core entries and provisional overlay spans')
-    if not scopes and not report.get('categories'):
+    if not scopes and data_spec is None and not report.get('categories'):
         return  # Legacy synthetic configurations remain usable without categories.
     categories = report.get('categories', [])
-    identities = progress_categories(scopes)
+    identities = progress_categories(scopes, data_spec)
     if len(categories) != len(identities) or {c['id'] for c in categories} != {c['id'] for c in identities}:
         raise ValueError('Objdiff categories differ from supported nonempty scopes')
+    sizes = {s['name']: s['size'] for s in core_slots}
     for unit in core_units:
-        if unit.get('metadata', {}).get('progress_categories') != ['core']:
-            raise ValueError('Core unit missing its independent core category')
+        functions = unit.get('functions', [])
+        expected_categories = ['core']
+        if data_spec is not None and functions:
+            first = next(slot for slot in core_slots if slot['name'] == functions[0]['name'])
+            expected_categories = core_unit_categories(data_spec, first['address'],
+                                                       sum(sizes[f['name']] for f in functions))
+        if unit.get('metadata', {}).get('progress_categories') != expected_categories:
+            raise ValueError('Core unit missing its independent core category or SDK category')
     for identity in identities:
         category = next(c for c in categories if c['id'] == identity['id'])
         if category.get('name') != identity['name']:
             raise ValueError('Objdiff category name differs from supported scope')
-        selected = core_units if identity['id'] == 'core' else [u for u in extra if identity['id'] in u['metadata']['progress_categories']]
+        selected = (core_units if identity['id'] == 'core' else data_units if identity['id'] == 'main_data'
+                    else [u for u in core_units if 'sdk' in u['metadata']['progress_categories']] if identity['id'] == 'sdk'
+                    else [u for u in extra if identity['id'] in u['metadata']['progress_categories']])
         expected_measures = dict(total_code=0, total_data=0, matched_code=0, matched_data=0, total_functions=0, matched_functions=0, total_units=len(selected))
         for unit in selected:
             for key in expected_measures:

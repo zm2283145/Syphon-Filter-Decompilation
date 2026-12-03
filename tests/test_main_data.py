@@ -1,0 +1,93 @@
+"""Main executable data scope and SDK category: honest totals, zero unverified credit."""
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tools'))
+from main_data import (categories, check_data_report, core_unit_categories, data_units,
+                       load_main_data)
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+@pytest.fixture
+def fixture(tmp_path):
+    (tmp_path / 'config').mkdir()
+    (tmp_path / 'src/data').mkdir(parents=True)
+    (tmp_path / 'src/data/table.c').write_text('const int gTable[2] = {1, 2};\n')
+    body = bytes(range(16)) + bytes(64) + b'\x01\0\0\0\x02\0\0\0' + bytes(8)
+    image = bytearray(0x800) + body
+    image[:8] = b'PS-X EXE'
+    image[0x18:0x1c] = (0x80010000).to_bytes(4, 'little')
+    image = bytes(image)
+    spec = dict(schema_version=1, version='Fixture', original_executable_sha256=sha(image),
+                sections=[dict(name='.rdata', address='0x80010000', size=16, sha256=sha(body[:16])),
+                          dict(name='.data', address='0x80010050', size=16, sha256=sha(body[80:96]))],
+                excluded=[dict(address='0x80010060', end_exclusive='0x80010080', reason='bss')],
+                sdk_code_ranges=[dict(start='0x80010020', end_exclusive='0x80010050', libraries=['LIBAPI'])],
+                objects=[dict(name='gTable', section='.data', address='0x80010050', size=8,
+                              target_sha256=sha(body[80:88]), source_path='src/data/table.c')])
+    (tmp_path / 'config/main_data.json').write_text(json.dumps(spec))
+    config = dict(version='Fixture', original_executable_sha256=sha(image), text_start='0x80010010',
+                  text_end_exclusive='0x80010050', main_data_inventory='config/main_data.json')
+    return tmp_path, config, spec, image
+
+
+def data_report(units, matched=None):
+    matched = matched or {}
+    return dict(units=[dict(name=u['name'], measures=dict(total_data=str(u['size']),
+                                                          matched_data=str(matched.get(u['name'], 0))),
+                            metadata=dict(complete=False, progress_categories=['main_data']))
+                       for u in units])
+
+
+def test_partition_categories_and_authentication(fixture):
+    root, config, _, image = fixture
+    spec = load_main_data(config, root, image=image)
+    units = data_units(spec)
+    assert [(u['name'], u['size'], u['recovered']) for u in units] == [
+        ('main_data/rdata_80010000', 16, False), ('main_data/gTable', 8, True),
+        ('main_data/data_80010058', 8, False)]
+    assert [c['id'] for c in categories(spec)] == ['main_data', 'sdk']
+    assert core_unit_categories(spec, 0x80010010, 16) == ['core']
+    assert core_unit_categories(spec, 0x80010020, 48) == ['core', 'sdk']
+    with pytest.raises(ValueError, match='straddles'):
+        core_unit_categories(spec, 0x80010010, 32)
+    with pytest.raises(ValueError, match='hash-checked'):
+        load_main_data(config, root, image=image[:-1] + b'\xff')
+
+
+def test_report_needs_verified_compiled_credit(fixture):
+    root, config, _, _ = fixture
+    spec = load_main_data(config, root)
+    units = data_units(spec)
+    assert check_data_report(data_report(units), spec)[:2] == (32, 0)
+    ledger = dict(objects=[dict(name='gTable', exact=True, compiled_sha256=spec['objects'][0]['target_sha256'])])
+    assert check_data_report(data_report(units, {'main_data/gTable': 8}), spec, ledger)[:2] == (32, 8)
+    with pytest.raises(ValueError, match='credit'):
+        check_data_report(data_report(units, {'main_data/gTable': 8}), spec)
+    with pytest.raises(ValueError, match='credit'):
+        check_data_report(data_report(units, {'main_data/rdata_80010000': 16}), spec, ledger)
+    with pytest.raises(ValueError, match='coverage'):
+        check_data_report(data_report(units[1:]), spec)
+
+
+@pytest.mark.parametrize('mutate,reason', [
+    (lambda s: s['sections'][0].update(address='0x80010010'), 'overlaps scoped core'),
+    (lambda s: s['objects'][0].update(address='0x8001005C'), 'outside its section'),
+    (lambda s: s['objects'][0].update(source_path='src/xport/table.c'), 'src/data'),
+    (lambda s: s['sdk_code_ranges'][0].update(end_exclusive='0x80010060'), 'inside the scoped core'),
+    (lambda s: s['excluded'][0].update(address='0x80010058'), 'overlaps tracked'),
+])
+def test_inventory_rejects_invalid_scopes(fixture, mutate, reason):
+    root, config, spec, _ = fixture
+    mutate(spec)
+    (root / 'config/main_data.json').write_text(json.dumps(spec))
+    with pytest.raises(ValueError, match=reason):
+        load_main_data(config, root)

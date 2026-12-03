@@ -19,6 +19,7 @@ from compare_builds import exe_info
 from elf32 import function_bytes, read_elf, write_text_elf
 from organize_xport import functions
 from overlay_scopes import build_report_units, check_scoped_report, progress_categories
+from main_data import build_data_units, core_split_points, core_unit_categories, load_main_data
 from matching_cache import cache_key, remember, reusable, tool_fingerprints
 
 BUILD = ROOT / 'local/build/ps1'
@@ -70,16 +71,25 @@ def coverage(config):
     if end - start != config['text_size'] or start % 4 or end % 4:
         raise ValueError('Invalid main code boundaries')
     cursor, slots = start, []
+    # Category boundaries (SDK library code) split unknown ranges, never functions.
+    splits = [a for a in core_split_points(load_main_data(config)) if start < a < end]
+
+    def unknown(begin, stop):
+        for point in [p for p in splits if begin < p < stop] + [stop]:
+            slots.append(dict(name=f'__unrecovered_range_{begin:08X}', address=begin, size=point-begin, recovered=False))
+            begin = point
     for item in sorted(config['functions'], key=lambda f: int(f['address'], 16)):
         address, size = int(item['address'], 16), item['size']
         if address < cursor or address + size > end or size <= 0 or size % 4 or address % 4:
             raise ValueError('Overlapping, unaligned or out-of-scope function')
+        if any(address < p < address + size for p in splits):
+            raise ValueError('A reconstructed function straddles a category boundary')
         if cursor < address:
-            slots.append(dict(name=f'__unrecovered_range_{cursor:08X}', address=cursor, size=address-cursor, recovered=False))
+            unknown(cursor, address)
         slots.append(dict(item, address=address, recovered=True))
         cursor = address + size
     if cursor < end:
-        slots.append(dict(name=f'__unrecovered_range_{cursor:08X}', address=cursor, size=end-cursor, recovered=False))
+        unknown(cursor, end)
     return slots
 
 
@@ -270,6 +280,10 @@ def compile_slots(config, use_cache=True):
     overlay = compile_matching(config, build, use_cache=use_cache)
     if overlay is not None:
         ledger['overlay_matching'] = overlay
+    data_spec = load_main_data(config)
+    if data_spec is not None and data_spec.get('objects'):
+        from main_data import compile_data_objects
+        ledger['main_data'] = compile_data_objects(config, data_spec, build, defines)
     write_json(build / 'build.json', ledger)
     print(f'PS1 build: {rebuilt} rebuilt, {reused} cached, {time.perf_counter()-started:.2f}s.', flush=True)
     return ledger
@@ -288,7 +302,7 @@ def check_report(report, config, ledger, root=None):
                     or int(data.get('compiled_address', '0'), 16) != int(spec['address'], 16)):
                 raise ValueError('Matching code lacks verified compiler-generated read-only data')
     expected = sum(f['target_size'] for f in ledger['functions'] if f['exact'])
-    core_units = [u for u in report['units'] if not u['name'].startswith('overlays/')]
+    core_units = [u for u in report['units'] if not u['name'].startswith(('overlays/', 'main_data/'))]
     all_functions = [f for u in core_units for f in u.get('functions', [])]
     by_name = {f['name']: f for f in all_functions}
     slots = function_spans(config, root)
@@ -296,7 +310,7 @@ def check_report(report, config, ledger, root=None):
         raise ValueError('Objdiff function/range coverage differs from the scope manifest')
     exact_names = {f['name'] for f in ledger['functions'] if f['exact']}
     check_scoped_report(report, config, root, core_units, slots, exact_names, expected,
-                        overlay_ledger=ledger.get('overlay_matching'))
+                        overlay_ledger=ledger.get('overlay_matching'), data_ledger=ledger.get('main_data'))
     for slot in slots:
         fn = by_name[slot['name']]
         if int(fn['size']) != slot['size']:
@@ -326,6 +340,7 @@ def generate(config, ledger, objdiff, executable):
                 raise ValueError(f'Original read-only data fingerprint mismatch: {fn["name"]}')
     units, rows = [], {f['name']: f for f in ledger['functions']}
     spans = function_spans(config)
+    data_spec = load_main_data(config, image=image)
     for slot in coverage(config):
         name, address = slot['name'], slot['address']
         code = extract(address, slot['size'])
@@ -339,15 +354,17 @@ def generate(config, ledger, objdiff, executable):
         write_text_elf(target, code, address, functions=entries)
         unit = dict(name='core/' + name, target_path=relative(target),
                     metadata=dict(source_path=rows[name]['source_path'] if slot['recovered'] else 'src/xport', complete=False,
-                                  progress_categories=['core']))
+                                  progress_categories=core_unit_categories(data_spec, address, slot['size'])))
         if slot['recovered']:
             unit['base_path'] = relative(build / name / 'base.elf')
         units.append(unit)
     overlay_scopes, overlay_units = build_report_units(config, build, overlay_ledger=ledger.get('overlay_matching'))
     units.extend(overlay_units)
+    if data_spec is not None:
+        units.extend(build_data_units(data_spec, image, build / 'main_data', ROOT, ledger.get('main_data')))
     # This generated root config is ignored; it opens directly in the objdiff UI.
     project = dict(build_target=False, build_base=False, units=units,
-                   progress_categories=progress_categories(overlay_scopes))
+                   progress_categories=progress_categories(overlay_scopes, data_spec))
     if config['version'] == 'SCUS_942.40_MAIN':
         write_json(ROOT / 'objdiff.json', project)
     # Each version owns its project file as well as its linked objects.

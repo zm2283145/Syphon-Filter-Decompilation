@@ -15,6 +15,10 @@ The two supplied US builds also report separate Code/Data categories for all
 Five recovered MOVIE functions add 84 exact overlay Code bytes per US entry;
 all overlay Data remains unmatched.
 See [overlay scope inventory and limits](docs/OVERLAY_SCOPES.md).
+The primary US entry also tracks `main_data` (the executable's initialized
+.rdata/.data/.sdata, 99,072 bytes; credit only for data objects rebuilt exactly
+from `src/data/` C) and `sdk` (main-core code from linked Sony PsyQ libraries,
+`0x800E3D80`-`0x801028A4`, also counted in `core`). See [ByteMatch](docs/BYTEMATCH.md).
 See [matching build](docs/MATCHING.md) and [tracker setup](docs/BYTEMATCH.md).
 Eight retail build entries share this code under the same ByteMatch project.
 Each has independent fingerprints, regional linker bindings and a CI report.

@@ -52,7 +52,7 @@ The main report covers 1,981 provisional spans in separately reported build grou
 range unit can contain many functions. The unit count changes as functions are
 split out for compilation and does not estimate remaining tasks or source files.
 Use `matched_code_percent` in category `core` for main progress. No data is in
-the main category; its empty-data percentage does not represent reconstruction.
+the `core` category; main executable data is the separate `main_data` category.
 Overlay data has a supported nonzero denominator and remains unmatched until
 authored data reconstruction is independently verified.
 Units remain incomplete because this is a partial build. Reconstructed source
@@ -63,6 +63,31 @@ coarse placeholder ranges, producing a misleading 20-function total and 60%
 function-match measure. Those function metrics were unusable as a census.
 The entry inventory corrects that representation; exact matched bytes and
 the main-core byte denominator remain unchanged.
+
+## Main executable data and SDK categories
+
+`config/main_data.json` (registered by `main_data_inventory` in
+`config/ps1_matching.json`) adds two categories to `SCUS_942.40_MAIN`:
+
+* `main_data` - the retail executable's initialized data: `.rdata`
+  `0x80010000`-`0x8001457C` (17,788 bytes: strings, switch tables, constants),
+  `.data` `0x801028A4`-`0x80115C68` (78,788 bytes) and `.sdata`
+  `0x80115C68`-`0x80116628` (2,496 bytes), 99,072 bytes in all. Boundaries come
+  from the core code end, the startup `gp` and the range `__SN_ENTRY_POINT`
+  clears, cross-checked against the prototype map's section table. `.sbss`/`.bss`
+  (zero-filled) and the overlay/asset-hog area after `0x8013D630` are listed as
+  exclusions. Unmatched ranges are target-only units with zero credit. A data
+  object earns credit only when its `src/data/*.c` source, compiled by the pinned
+  PS1 compiler/assembler and linked at its original address with original symbol
+  bindings, reproduces its fingerprinted bytes (`tools/main_data.py`); the
+  ledger records each compiled object and CI recompiles it ROM-free.
+* `sdk` - core units inside the Sony PsyQ library block `0x800E3D80`-`0x801028A4`
+  (125,732 bytes; LIBSN, LIBAPI, LIBETC, LIBGPU, LIBGS, LIBGTE, LIBC2, LIBCD,
+  LIBSPU, LIBSND, LIBMATH, LIBDS, LIBPAD), identified from prototype map names
+  and relocation-masked signatures. It is a second category on existing core
+  units, so `core` totals and percentages are unchanged.
+
+Overlay Data remains in the per-overlay categories above.
 
 ## Regenerate and publish
 
