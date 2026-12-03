@@ -65,7 +65,7 @@ width W = 31 (flag bit 3 clear) or 15 (bit 3 set), height H = 63 (bit 0 clear) o
 VRAM pages ([VRAM.md](VRAM.md)).
 
 ## Tools
-`python tools/assets/models.py obj --hog WLDEMD.HOG -o level.obj` (whole level, verified to
+`python docs/formats/tools/models.py obj --hog WLDEMD.HOG -o level.obj` (whole level, verified to
 give a coherent top-down layout for PARK) or `models.py info/obj FILE.EMD`.
 
 ## Open questions

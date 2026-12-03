@@ -8,7 +8,7 @@ Stream format (docs/formats/ANIM.md), decoded after EGSDisplayHAnimate:
   tag 0xFC marks the end of the animation (loop point).
 
 Usage:
-  python tools/assets/anim.py FILE.HAN|PCHAN.HOG [--frames] [--parts 15]
+  python docs/formats/tools/anim.py FILE.HAN|PCHAN.HOG [--frames] [--parts 15]
 """
 import argparse
 import os

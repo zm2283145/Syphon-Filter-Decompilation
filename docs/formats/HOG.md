@@ -45,7 +45,7 @@ Error codes returned by the `EGSHog*` functions: 1 bad argument, 3 out of memory
 | `SLF.RFF` | `*.VB` then nested HOG of `*.VH`, `MI.MMD` | [AUDIO.md](AUDIO.md) |
 
 ## Tools
-`python tools/assets/hog.py FILE.HOG [-x OUTDIR]`.
+`python docs/formats/tools/hog.py FILE.HOG [-x OUTDIR]`.
 
 ## Functions
 `EGSHogOpen_Common`, `EGSHogOpen`, `EGSHogOpenWithBuffer`, `EGSHogOpenDirectoryOnly`,

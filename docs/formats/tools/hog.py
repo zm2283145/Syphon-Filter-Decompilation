@@ -10,8 +10,8 @@ Header (little-endian):
   the last block ends at end of file.
 
 Usage:
-  python tools/assets/hog.py FILE.HOG [...]          list blocks
-  python tools/assets/hog.py FILE.HOG -x OUTDIR      extract blocks to OUTDIR/<file stem>/
+  python docs/formats/tools/hog.py FILE.HOG [...]          list blocks
+  python docs/formats/tools/hog.py FILE.HOG -x OUTDIR      extract blocks to OUTDIR/<file stem>/
 """
 import argparse
 import os

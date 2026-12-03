@@ -1,8 +1,8 @@
 """Rebuild the level VRAM image from VLF.RFF (resident pages) and VRAM.HOG / VRAM1.HOG pages.
 
 Usage:
-  python tools/assets/vram.py --vlf VLF.RFF [--hog VRAM.HOG] --png out.png [--clut-y 480]
-  python tools/assets/vram.py --hog VRAM.HOG --list
+  python docs/formats/tools/vram.py --vlf VLF.RFF [--hog VRAM.HOG] --png out.png [--clut-y 480]
+  python docs/formats/tools/vram.py --hog VRAM.HOG --list
 
 The PNG shows VRAM 1024x512 as raw 16-bit colour. With --page8 P --clut-y Y [--clut-x X]
 a single texture page (64 halfwords = 128 8-bit texels wide, 256 high) is rendered through

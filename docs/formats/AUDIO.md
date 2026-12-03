@@ -34,10 +34,22 @@ first 16 bytes are re-used:
 | 0x10.. | standard VAB header (`0xEEEE`, ps, ts, vs, mvol, pan, ...) | unchanged |
 
 Sound-event table: `count` entries of 24 bytes, saved and restored around the libsnd
-call. Byte 0 bits 0-4 = event type; after registration byte 2 is set to the VAB slot and,
-except for types 2 and 7-10, byte 3 = byte 7. The remaining fields (program/tone, volume,
-pitch, priority?) are used by `PlaySoundVolPan*`, `SetSound*` - not decoded.
+call. Fields as read by `PlaySoundVolPan` (prototype 0x800BB3F0) - **confidence low**:
 
+| Off | Size | Use |
+|---|---|---|
+| 0x00 | u16 | bits 0-4 event type; after registration types other than 2 and 7-10 get byte 3 = byte 7 |
+| 0x02 | u8 | VAB slot (filled in by `SoundRegisterVABPartly`) |
+| 0x05 | u8 | VAB program (`SsVoKeyOn` / `SsVoiceCheck`) |
+| 0x07 | u8 | tone / key |
+| 0x08 | u8 | note (pitch) |
+| 0x09 | u8 | current volume |
+| 0x0A | s16 | current pan |
+| 0x0C | u8 | default volume (copied to 0x09) |
+| 0x0E | u16 | default pan (copied to 0x0A) |
+| 0x12 | u8 | pan / volume curve parameter (`GetVolumesFromPan`) |
+| 0x14 | u32 | SPU voice bit field (`GetVoiceFromField`) |
+| 0x18 | u16 | flags (reverb, looping?) |
 ## .MMD / MIDI section - sequence block
 Used for `MI.MMD` in the VH HOG and for the third section of `SLF.RFF`
 (`SoundRegisterMIDI`):
@@ -69,3 +81,4 @@ Clip selection uses `xaLevelStartIndex` (per-level base) plus channel numbers
 - Sound-event entry fields; mapping of `PlaySoundVolPanByID` IDs to events.
 - XH table semantics (sector start per channel group?) and the 0x80-byte gap.
 - DEM record layout.
+

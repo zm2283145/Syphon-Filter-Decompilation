@@ -1,7 +1,7 @@
 # HAN / UPR / LWR - character animations (SF1)
 
 **Confidence:** high for the frame/key encoding (`EGSDisplayHAnimate`, prototype
-0x800CB1D8; the decoder in `tools/assets/anim.py` consumes every PCHAN.HOG block exactly
+0x800CB1D8; the decoder in `docs/formats/tools/anim.py` consumes every PCHAN.HOG block exactly
 to its 4-byte padding); medium for the root-motion prefix fields.
 
 ## Where they live
@@ -54,7 +54,7 @@ key   := rotation [translation]
   `tag == 1`; otherwise the part keeps its joint offset.
 
 ## Tools
-`python tools/assets/anim.py COMMON/PCHAN.HOG [--frames]` lists / dumps the keys.
+`python docs/formats/tools/anim.py COMMON/PCHAN.HOG [--frames]` lists / dumps the keys.
 
 ## Open questions
 - Low nibble of the frame's first byte (always 0xA in SF1).

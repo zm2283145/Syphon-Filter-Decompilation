@@ -6,9 +6,9 @@ SF1 layout (see docs/formats/FOG.md):
 SF2/SF3 use 28-byte entries (char name[20]); use --name-len 20.
 
 Usage:
-  python tools/assets/fog.py FILE.FOG [FILE.FOG ...]           list
-  python tools/assets/fog.py FILE.FOG -x OUTDIR                 extract members to OUTDIR/<fog stem>/
-  python tools/assets/fog.py --disc IMAGE.bin -x OUTDIR         extract every FOG on the disc
+  python docs/formats/tools/fog.py FILE.FOG [FILE.FOG ...]           list
+  python docs/formats/tools/fog.py FILE.FOG -x OUTDIR                 extract members to OUTDIR/<fog stem>/
+  python docs/formats/tools/fog.py --disc IMAGE.bin -x OUTDIR         extract every FOG on the disc
 """
 import argparse
 import os

@@ -1,9 +1,9 @@
 """Inspect / split the SF1 level resource images SLF.RFF, VLF.RFF and DLF.RFF (docs/formats/RFF.md).
 
 Usage:
-  python tools/assets/rff.py PATH/DLF.RFF [-x OUTDIR]
-  python tools/assets/rff.py PATH/SLF.RFF [-x OUTDIR]
-  python tools/assets/rff.py PATH/VLF.RFF
+  python docs/formats/tools/rff.py PATH/DLF.RFF [-x OUTDIR]
+  python docs/formats/tools/rff.py PATH/SLF.RFF [-x OUTDIR]
+  python docs/formats/tools/rff.py PATH/VLF.RFF
 """
 import argparse
 import os

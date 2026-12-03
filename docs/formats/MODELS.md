@@ -93,7 +93,7 @@ animation - see [ANIM.md](ANIM.md)).
 parents (`EGSFrameLinkParent`).
 
 ## Tools
-`python tools/assets/models.py info|obj FILE.GMD FILE.HMD -o OUTDIR`.
+`python docs/formats/tools/models.py info|obj FILE.GMD FILE.HMD -o OUTDIR`.
 
 ## Open questions
 - Meaning of the HMD Y/Z sign flip in the joint offsets (a fixed 180-degree X rotation of

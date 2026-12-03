@@ -86,4 +86,4 @@ The last block of each HOG runs to the start of the next chained section (not to
 file) - extractors must clamp it.
 
 ## Tools
-`python tools/assets/rff.py DLF.RFF|VLF.RFF|SLF.RFF` (lists the sections; `-x` extracts).
+`python docs/formats/tools/rff.py DLF.RFF|VLF.RFF|SLF.RFF` (lists the sections; `-x` extracts).

@@ -3,15 +3,15 @@
 Documentation of the non-code data formats, derived from the loader code (prototype
 `SIPHON.MAP` names, retail executable / INIT overlay) plus inspection of the retail files.
 Assets are **not** part of ByteMatch tracking. Nothing in this directory or in
-`tools/assets/` contains game data: the tools read a disc image you supply and write only
+`docs/formats/tools/` contains game data: the tools read a disc image you supply and write only
 where you point them (use an ignored `local/` folder).
 
 Quick start (SF1 US v1.0 raw image):
 ```
-python tools/assets/psxdisc.py "Syphon Filter (v1.0).bin" extract local/assets/sf1
-python tools/assets/fog.py local/assets/sf1/FOG/*.FOG -x local/assets/sf1/fogx
-python tools/assets/hog.py local/assets/sf1/fogx/PARK/WLDEMD.HOG
-python tools/assets/rff.py local/assets/sf1/fogx/PARK/DLF.RFF -x local/assets/sf1/rffx
+python docs/formats/tools/psxdisc.py "Syphon Filter (v1.0).bin" extract local/assets/sf1
+python docs/formats/tools/fog.py local/assets/sf1/FOG/*.FOG -x local/assets/sf1/fogx
+python docs/formats/tools/hog.py local/assets/sf1/fogx/PARK/WLDEMD.HOG
+python docs/formats/tools/rff.py local/assets/sf1/fogx/PARK/DLF.RFF -x local/assets/sf1/rffx
 ```
 
 ## SF1 disc inventory (US v1.0, SCUS-94240)
@@ -55,7 +55,7 @@ python tools/assets/rff.py local/assets/sf1/fogx/PARK/DLF.RFF -x local/assets/sf
 | Audio VH/VB/MMD/XA | medium (bank structure high, event fields open) | - | - |
 | STR / XA | standard | - | - |
 
-## Tools (`tools/assets/`)
+## Tools (`docs/formats/tools/`)
 | Tool | Purpose |
 |---|---|
 | `psxdisc.py` | ISO9660 reader for raw/cooked PS1 images; list / extract |

@@ -1,8 +1,8 @@
 """Minimal ISO9660 reader for PS1 disc images (raw 2352-byte or cooked 2048-byte sectors).
 
 Usage:
-  python tools/assets/psxdisc.py IMAGE.bin list
-  python tools/assets/psxdisc.py IMAGE.bin extract OUTDIR [--raw-xa]
+  python docs/formats/tools/psxdisc.py IMAGE.bin list
+  python docs/formats/tools/psxdisc.py IMAGE.bin extract OUTDIR [--raw-xa]
 
 Game assets are written only where you point OUTDIR; keep it inside an ignored local/ folder.
 Files flagged as Mode 2 Form 2 (XA audio / STR video) are extracted as 2336-byte raw

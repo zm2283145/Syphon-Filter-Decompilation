@@ -5,9 +5,9 @@
   HMD  hierarchical character model (DLF)     docs/formats/MODELS.md
 
 Usage:
-  python tools/assets/models.py info FILE.EMD|FILE.GMD|FILE.HMD [...]
-  python tools/assets/models.py obj FILE... -o OUTDIR          one OBJ per input
-  python tools/assets/models.py obj --hog WLDEMD.HOG -o level.obj   whole level in one OBJ
+  python docs/formats/tools/models.py info FILE.EMD|FILE.GMD|FILE.HMD [...]
+  python docs/formats/tools/models.py obj FILE... -o OUTDIR          one OBJ per input
+  python docs/formats/tools/models.py obj --hog WLDEMD.HOG -o level.obj   whole level in one OBJ
 UVs are written in texel units of the referenced 8-bit page (u/256, v/256) and every face
 gets a material named tpXX_clutYY so the page / CLUT row can be resolved with vram.py.
 """

@@ -1,8 +1,8 @@
 """Inspect / convert Sony TIM images, standalone or inside HOG archives.
 
 Usage:
-  python tools/assets/tim.py FILE.TIM|FILE.HOG [...]            list (bpp, VRAM position, size)
-  python tools/assets/tim.py FILE.HOG --png OUTDIR [--clut N]   convert every TIM to PNG
+  python docs/formats/tools/tim.py FILE.TIM|FILE.HOG [...]            list (bpp, VRAM position, size)
+  python docs/formats/tools/tim.py FILE.HOG --png OUTDIR [--clut N]   convert every TIM to PNG
 """
 import argparse
 import os

@@ -66,7 +66,7 @@ Same header, but 28-byte entries (`char name[20]`) and extra members (`.SS` scri
 [README.md](README.md) once verified.
 
 ## Tools
-`python tools/assets/fog.py --disc IMAGE.bin -x local/assets/fogx` lists/extracts every FOG.
+`python docs/formats/tools/fog.py --disc IMAGE.bin -x local/assets/fogx` lists/extracts every FOG.
 
 ## Open questions
 - Why sector counts are floored for `VLF.RFF` (lost 4 bytes) - builder bug or intended.

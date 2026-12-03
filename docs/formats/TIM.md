@@ -22,4 +22,4 @@ The first two HOGs are linked into RAM in the prototype map as `gINTRFACEHog`
 World/model textures are **not** TIMs - see [VRAM.md](VRAM.md).
 
 ## Tools
-`python tools/assets/tim.py FILE.HOG --png OUTDIR`.
+`python docs/formats/tools/tim.py FILE.HOG --png OUTDIR`.

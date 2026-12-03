@@ -43,7 +43,7 @@ The level's resident pages + CLUT, uploaded once at level start. Layout in
 [RFF.md](RFF.md#vlfrff---resident-texture-pages).
 
 ## Tools
-`python tools/assets/vram.py --vlf VLF.RFF [--hog VRAM.HOG] --png vram.png`
+`python docs/formats/tools/vram.py --vlf VLF.RFF [--hog VRAM.HOG] --png vram.png`
 (`--page8 N --clut-y Y` renders one 8-bit page through a CLUT row).
 
 ## Open questions
