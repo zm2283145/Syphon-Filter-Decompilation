@@ -1451,3 +1451,121 @@ int32_t _LOSPointAlongDirection(void * los_view)
     los->to = end;
     return (uint8_t)_LOSPoint2Point(los);
 }
+
+/* _LOSGobjAlongDirection: retail 0x8003AAB0, 216 bytes; prototype 0x8003B1E8 (SIPHON.MAP). */
+int32_t _LOSGobjAlongDirection(void * los_view)
+{
+    typedef struct Los { int32_t *from; int32_t *to; void *source; void *target; int32_t *direction; void *opaque_14; int32_t distance; } Los;
+    extern void LOSGetGobjLOSTestPoint(void *gobj, void *point);
+    extern int32_t _LOSPoint2Point(void *los);
+    Los *los = (Los *)los_view;
+    SfOffset4 start;
+    SfOffset4 end;
+    int32_t delta[3];
+    int32_t *p;
+    uint8_t *gobj = (uint8_t *)los->source;
+    if (gobj == 0 || *(void **)(gobj + 8) == 0)
+        return 0;
+    LOSGetGobjLOSTestPoint(gobj, &start);
+    p = delta;
+    p[0] = EGSMathFIXMul(los->direction[0], los->distance);
+    p[1] = EGSMathFIXMul(los->direction[1], los->distance);
+    p[2] = EGSMathFIXMul(los->direction[2], los->distance);
+    end.word[0] = start.word[0] + delta[0];
+    end.word[1] = start.word[1] + delta[1];
+    end.word[2] = start.word[2] + delta[2];
+    los->from = (int32_t *)&start;
+    los->to = (int32_t *)&end;
+    return (uint8_t)_LOSPoint2Point(los);
+}
+
+/* ParticleSmokeFade: retail 0x80050114, 100 bytes; prototype 0x80050C3C (SIPHON.MAP). */
+int32_t ParticleSmokeFade(int16_t id)
+{
+    extern int rand(void);
+    uint32_t *particle;
+    int32_t result = 0;
+    particle = (uint32_t *)ParticleFindGroup(id);
+    if (particle != 0) {
+        result = rand();
+        *particle = ((result & 31) + 10) | 0x80000000u;
+        result = 1;
+    }
+    return result;
+}
+
+/* ParticleFireFade: retail 0x80050178, 128 bytes; prototype 0x80050CA0 (SIPHON.MAP). */
+int32_t ParticleFireFade(int16_t id)
+{
+    extern int rand(void);
+    uint32_t *particle;
+    int32_t result = 0;
+    particle = (uint32_t *)ParticleFindGroup(id);
+    if (particle != 0) {
+        int32_t time = rand();
+        *particle = (((time & 31) + 10) << 8 | ((rand() & 31) + 10)) | 0x80000000u;
+        result = 1;
+    }
+    return result;
+}
+
+/* ParticleSmoke: retail 0x8004FB1C, 132 bytes; prototype 0x80050674 (SIPHON.MAP). */
+void ParticleSmoke(int32_t x, int32_t y, int32_t unused, int32_t scale, int32_t count)
+{
+    extern int32_t gParticleSmokeSize;
+    extern void iParticleExplosion(int32_t x, int32_t y, int32_t kind, int32_t count, int32_t life, int32_t scale, int32_t flags);
+    (void)unused;
+    ParticleInitLifeColorNoInfrared(16, 0x808080);
+    gParticleSmokeSize = 16;
+    iParticleExplosion(x, y, 2, count, -1, scale, 0);
+}
+
+/* doPointAction: retail 0x8005C96C, 120 bytes; prototype 0x8005D960 (SIPHON.MAP). */
+void doPointAction(int16_t * npc, int32_t index)
+{
+    typedef struct NPCAction { int16_t action; int16_t pad; void (*callback)(int16_t *npc); int32_t unused; } NPCAction;
+    extern NPCAction NPCActionData[];
+    extern int32_t CASRequestAction(int32_t id, int32_t action);
+    if (NPCActionData[index].action)
+        CASRequestAction(npc[1], NPCActionData[index].action);
+    if (NPCActionData[index].callback)
+        NPCActionData[index].callback(npc);
+}
+
+/* DeactivateSector: retail 0x80081CB4, 264 bytes; prototype 0x8008155C (SIPHON.MAP). */
+void DeactivateSector(int32_t index)
+{
+    extern uint8_t *gTerrSector;
+    extern uint8_t *gTerrainCache;
+    extern int32_t gNumTerrainDataBlocks;
+    extern int32_t gTUTime;
+    extern int32_t gTerrainCacheInactiveBlocks;
+    extern int32_t gTerrainCacheFreeBlocks;
+    typedef struct TerrainBlock { int32_t opaque_00; uint8_t *sector; int32_t opaque_08; int32_t owner; int32_t time; } TerrainBlock;
+    extern int32_t GSDeleteAnim(uint32_t animation);
+    uint8_t *sector = *(uint8_t **)(gTerrSector + index * 60);
+    int32_t i;
+    uint8_t *frame;
+    int32_t flags;
+    for (i = 0; i < gNumTerrainDataBlocks; i++) {
+        TerrainBlock *block = &((TerrainBlock *)gTerrainCache)[i];
+        if (block->sector == sector) {
+            if (block->time == 0) {
+                block->time = gTUTime;
+                gTerrainCacheInactiveBlocks++;
+            } else if (block->time < 0) {
+                block->sector = 0;
+                block->owner = -1;
+                block->time = 1;
+                gTerrainCacheInactiveBlocks++;
+                gTerrainCacheFreeBlocks++;
+            }
+        }
+    }
+    FlushStreamRequests(index);
+    frame = *(uint8_t **)(sector + 16);
+    flags = *(int32_t *)(frame + 32);
+    if ((flags >> 24) == -128)
+        *(int32_t *)(frame + 32) = flags & 0x7fffffff;
+    GSDeleteAnim((uint32_t)(uintptr_t)sector);
+}
