@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <stdlib.h>
+#include "sf/game_control_callers.h"
 #include "../../src/xport/symbol_addresses.h"
 #include "../../src/xport/recovered_addresses.h"
 typedef uint8_t uint8;
@@ -19,6 +20,14 @@ typedef int8_t sint8;
 #else
 #define SF_TEST_EXPORT
 #endif
+SF_TEST_EXPORT void sf_CASGetCurrentAnim(sint32 index, uint32 animation, uint32 frame);
+SF_TEST_EXPORT sint32 sf_PlayerRightFootCASAnimCB(int16_t first, sint32 second, sint32 third);
+SF_TEST_EXPORT sint32 sf_PlayerLeftFootCASAnimCB(int16_t first, sint32 second, sint32 third);
+SF_TEST_EXPORT sint32 sf_GSAddAnim(uint32 animation);
+SF_TEST_EXPORT uint32 sf_SniperToggleMode(void);
+SF_TEST_EXPORT uint32 sf_iElectronicStopShockSnd(uint32 channel);
+SF_TEST_EXPORT uint32 sf_InterfaceRadarTurnOff(void);
+SF_TEST_EXPORT uint32 sf_InterfaceRadarTurnOn(void);
 SF_TEST_EXPORT sint32 sf_CameraGetDisplay(uint32 camera, uint32 output);
 SF_TEST_EXPORT sint32 sf_CameraSetDisplayRegion(uint32 camera, uint32 region);
 SF_TEST_EXPORT sint32 sf_CameraSetDisplayPriority(uint32 camera, uint32 priority);

@@ -5,6 +5,43 @@ sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const uint32 *args, ui
 {
     switch (target)
     {
+    case 0x80028b20u:
+        if (argc < 3u || args == NULL) return -3;
+        sf_CASGetCurrentAnim((sint32)args[0], args[1], args[2]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x80024604u:
+        if (argc < 3u || args == NULL) return -3;
+        if (result) *result = (uint32)sf_PlayerRightFootCASAnimCB((int16_t)args[0], (sint32)args[1], (sint32)args[2]);
+        else (void)sf_PlayerRightFootCASAnimCB((int16_t)args[0], (sint32)args[1], (sint32)args[2]);
+        return 1;
+    case 0x8002462cu:
+        if (argc < 3u || args == NULL) return -3;
+        if (result) *result = (uint32)sf_PlayerLeftFootCASAnimCB((int16_t)args[0], (sint32)args[1], (sint32)args[2]);
+        else (void)sf_PlayerLeftFootCASAnimCB((int16_t)args[0], (sint32)args[1], (sint32)args[2]);
+        return 1;
+    case 0x80081dbcu:
+        if (argc < 1u || args == NULL) return -1;
+        if (result) *result = (uint32)sf_GSAddAnim(args[0]);
+        else (void)sf_GSAddAnim(args[0]);
+        return 1;
+    case 0x8002faf8u:
+        if (result) *result = sf_SniperToggleMode();
+        else (void)sf_SniperToggleMode();
+        return 1;
+    case 0x8002dd98u:
+        if (argc < 1u || args == NULL) return -1;
+        if (result) *result = sf_iElectronicStopShockSnd(args[0]);
+        else (void)sf_iElectronicStopShockSnd(args[0]);
+        return 1;
+    case 0x8003c8c4u:
+        if (result) *result = sf_InterfaceRadarTurnOff();
+        else (void)sf_InterfaceRadarTurnOff();
+        return 1;
+    case 0x8003ca38u:
+        if (result) *result = sf_InterfaceRadarTurnOn();
+        else (void)sf_InterfaceRadarTurnOn();
+        return 1;
     case 0x800cacc8u:
         if (argc < 1u || args == NULL) return -1;
         if (result) *result = (uint32)sf_EGSCameraGetFrame(args[0]);

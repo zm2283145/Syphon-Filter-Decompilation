@@ -48,20 +48,6 @@ LABEL_5:
     return sub_800654F4(a1, v1);
 }
 
-sint32 sf_GSAddAnim(void)
-{
-    FUNCTION_MARKER(0x80081DBCu, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    int v0;
-    int result;
-    v0 = (*SF_DRAFT_PTR(uint32, SF_ADDR_gSniperCam));
-    sf_EGSDisplayAddAnim(sf_draft_guest_address(*(*SF_DRAFT_PTR(uint32, SF_ADDR_gCamera))));
-    result = 2;
-    if ((*SF_DRAFT_PTR(uint32, SF_ADDR_gSniperMode)) == 2)
-        return sf_EGSDisplayAddAnim(v0);
-    return result;
-}
-
 BOOL sub_800349F8(void)
 {
     FUNCTION_MARKER(0x800349F8u, "SCUS_942.40");

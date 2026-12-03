@@ -3,7 +3,7 @@
 [![ByteMatch](https://bytematch.dev/zm2283145/SyphonFilter-xport.svg?version=SCUS_942.40_MAIN&category=core&label=Main%20core%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/SyphonFilter-xport/SCUS_942.40_MAIN?category=core)
 
 The PS1 matching build produces a genuine objdiff report for ByteMatch.
-Current main-core coverage: **21,880 / 975,656 bytes (2.2426%)**, from 229
+Current main-core coverage: **22,344 / 975,656 bytes (2.2902%)**, from 237
 exactly matching C routines. The `core` category retains this main-executable scope.
 The two supplied US builds also report separate Code/Data categories for all
 18 overlays; mission categories explicitly contain partial supported scopes.
@@ -16,8 +16,8 @@ Each has independent fingerprints, regional linker bindings and a CI report.
 
 | Supplied build | Tracker version | Exact C routines | Main-core exact bytes |
 | --- | --- | ---: | ---: |
-| US supplied base | `SCUS_942.40_MAIN` | 229 | 21,880 / 975,656 (2.2426%) |
-| US v1.1 (identical executable) | `SCUS_942.40_REV1_MAIN` | 229 | 21,880 / 975,656 (2.2426%) |
+| US supplied base | `SCUS_942.40_MAIN` | 237 | 22,344 / 975,656 (2.2902%) |
+| US v1.1 (identical executable) | `SCUS_942.40_REV1_MAIN` | 237 | 22,344 / 975,656 (2.2902%) |
 | Japan | `SLPS_022.16_MAIN` | 189 | 18,292 / 975,968 (1.8742%) |
 | PAL English | `SCES_019.10_MAIN` | 187 | 18,200 / 977,116 (1.8626%) |
 | PAL French | `SCES_019.11_MAIN` | 188 | 18,220 / 975,400 (1.8680%) |
@@ -45,6 +45,35 @@ The camera-frame getter (24 bytes) and ambient-light setter (32 bytes) also
 match both US and prototype originals. Their 56 unique bytes use minimum
 observed global views, not reconstructed data allocations. The setter preserves
 full-word, modulo-32-bit addition rather than masking or OR-ing color channels.
+
+Eight additional callers add 464 unique US bytes, independently matching both
+US and prototype originals. Their native and guest bodies live in
+`character_animation_controls.c` and `game_control_callers.c` under the recovered
+source directories. These are authored module groupings, not original source-file
+attributions.
+
+| Original prototype name | US entry | Prototype entry | Whole bytes |
+| --- | --- | --- | ---: |
+| `CASGetCurrentAnim` | `80028B20` | `80029F78` | 120 |
+| `PlayerRightFootCASAnimCB` | `80024604` | `80026540` | 40 |
+| `PlayerLeftFootCASAnimCB` | `8002462C` | `80026568` | 40 |
+| `iElectronicStopShockSnd` | `8002DD98` | `8002BD44` | 36 |
+| `GSAddAnim` | `80081DBC` | `80081664` | 100 |
+| `SniperToggleMode` | `8002FAF8` | `8003088C` | 36 |
+| `InterfaceRadarTurnOff` | `8003C8C4` | `8003CF38` | 44 |
+| `InterfaceRadarTurnOn` | `8003CA38` | `8003D0AC` | 48 |
+
+CAS reuses the canonical 76-byte record and existing verified handle lookup,
+storing the signed animation halfword before rereading the potentially aliased
+frame word. Foot requests preserve signed-low16 selection and fullword results.
+`GSAddAnim` captures the secondary display before the first request and rereads
+mode afterward. Sniper returns the provider's low8 bits, not a boolean; radar
+stores its byte before invoking the provider and preserves provider mutations.
+Other providers remain opaque through retained production adapters. Signatures
+and minimum data views do not establish original C declarations, callback
+typedefs, complete allocations or additional Data matching. Prototype proofs,
+the identical US alias and emitted padding add no unique reconstruction credit;
+non-US regional totals remain unchanged.
 
 The [matching workflow](docs/MATCHING_WORKFLOW.md) documents cached development
 builds, focused checks, compiler trials and batch integration.
@@ -76,15 +105,15 @@ not every regional release or disc bearing the same version label.
   existing functions now occupy files identified by bounded original assertions.
 - All 35 confirmed original relative source paths represented; unassigned paths
   are explicitly labeled, uncompiled placeholders.
-- 229 camera, joystick, animation, frame, interface, texture, text,
+- 237 camera, joystick, animation, frame, interface, texture, text,
   pickup, target, physics, file, archive, list, memory, music, math, display, save and SDK
   routines reconstructed or reused and compared with original MIPS code,
-  including adapters and dispatch. 228 have prototype counterparts; one transform wrapper
+  including adapters and dispatch. 236 have prototype counterparts; one transform wrapper
   is verified only in the supplied retail builds.
-- All 229 compile and link to the exact supplied retail bytes at their
+- All 237 compile and link to the exact supplied retail bytes at their
   original addresses using the pinned PS1 toolchain.
-- The report lists 1,985 provisional main-core code spans: 229 matched
-  and 1,756 unmatched. Twenty spans begin at explicitly unidentified boundaries
+- The report lists 1,988 provisional main-core code spans: 237 matched
+  and 1,751 unmatched. Twenty-three spans begin at explicitly unidentified boundaries
   after reconstructed functions. This is not the final game function count.
 - Report units are build groups, not a count of original source files or tasks.
   Build groups include unknown ranges containing many function spans.

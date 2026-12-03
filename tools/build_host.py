@@ -301,6 +301,8 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
     sources += matrix_profile['sources']
     sources.append('tools/host_compat/interface_calls.c')
     sources.append('tools/host_compat/reference_calls.c')
+    sources.append('tools/host_compat/game_control_calls.c')
+    sources.append('src/xport/recovered/game_control_dependencies.c')
     if linear3_contract:
         sources.append('tools/host_compat/math_linear3_contract.c')
     if value_root_contract:

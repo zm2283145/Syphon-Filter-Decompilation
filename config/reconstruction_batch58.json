@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "scope": "Definition ownership for the eight verified animation and interface callers; no additional matching credit.",
+  "legacy_source_preserved_at_commit": "a9d273d7051a9113ced1afe2c8d82afc316c85f2",
+  "definition_consolidations": [
+    {
+      "name": "sf_PlayerRightFootCASAnimCB",
+      "before": 2,
+      "after": 1,
+      "former_sources": ["src/xport/s/player.c"],
+      "historical_origin_files": ["game_batch35.c", "game_batch38.c"],
+      "removed_definition_sha256": [
+        "b5e2d54df46954bdbedcaebfd90d4504449459386e7c3316b9911868a546f380",
+        "b5e2d54df46954bdbedcaebfd90d4504449459386e7c3316b9911868a546f380"
+      ],
+      "current_source": "src/xport/recovered/character_animation_controls.c",
+      "reason": "Replace two migrated legacy definitions with the single independently verified forty-byte caller and canonical dispatch owner."
+    },
+    {
+      "name": "sf_GSAddAnim",
+      "before": 2,
+      "after": 1,
+      "former_sources": ["src/xport/game_batch35.c", "src/xport/game_batch38.c"],
+      "removed_definition_sha256": [
+        "a7a5a12ade5cc412e7836115368f340399c3adb49578c5de782ab54f56c09281",
+        "11e6a169bdd43fb76a80b3669ec78de387d5ee2a3f84634441e89aaefdc50f00"
+      ],
+      "current_source": "src/xport/recovered/game_control_callers.c",
+      "reason": "Replace incompatible legacy drafts with the single independently verified one-argument caller. Preserve the captured secondary display and provider-induced mode changes."
+    }
+  ],
+  "source_attribution_limit": "The recovered files are authored groupings, not proof of original source-file ownership. Historical migration origins are retained unchanged."
+}

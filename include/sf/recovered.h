@@ -1328,6 +1328,30 @@ SF_API int32_t sf_NPCPathDeltaToAction(uint32_t unused, uint32_t context,
                                      uint32_t point, uint32_t output);
 /* Opaque original GTE provider boundary; no normalization implementation credit. */
 SF_API int32_t GTEMath_VectorNormal(uint32_t vector, uint32_t output);
+
+#include "sf/game_control_callers.h"
+
+SF_API void CASGetCurrentAnim(int32_t index, int32_t *animation, uint32_t *frame);
+SF_API uint32_t PlayerRightFootCASAnimCB(int16_t first, uint32_t second, uint32_t third);
+SF_API uint32_t PlayerLeftFootCASAnimCB(int16_t first, uint32_t second, uint32_t third);
+#ifdef SF_PS1_MATCHING
+#define SF_CAS_OBJECT_STATE(index) (*(uint32_t *)((uint8_t *)&gameObjectsInfo[(index)] + 0x34u))
+#else
+#define SF_CAS_OBJECT_STATE(index) (*(volatile uint32_t *)((volatile uint8_t *)SF_LEVEL_MATRIX_RECORD(index) + 0x34u))
+#endif
+
+/* Authored minimum display-word view, not the original object's full layout. */
+typedef struct SfGsCameraDisplayHead {
+    SfAddress display;
+} SfGsCameraDisplayHead;
+extern SfGsCameraDisplayHead gSniperCam;
+extern uint32_t gSniperMode;
+int32_t EGSDisplayAddAnim(uint32_t display, uint32_t animation);
+SF_API int32_t GSAddAnim(uint32_t animation);
+SF_API uint32_t SniperToggleMode(void);
+SF_API uint32_t iElectronicStopShockSnd(uint32_t channel);
+SF_API uint32_t InterfaceRadarTurnOff(void);
+SF_API uint32_t InterfaceRadarTurnOn(void);
 #include "sf/upstream_named_native_api.h"
 #ifdef SF_PS1_MATCHING
 #include "sf/upstream_reuse_context.h"

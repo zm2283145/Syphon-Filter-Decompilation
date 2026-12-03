@@ -2210,6 +2210,89 @@
       "compiler": "gcc-2.7.2-cdk",
       "target_sha256": "f4568c40fa38ff7e2266553ff9080bde978c138175fa967b80ae1af2992d8f45",
       "prototype_target_sha256": "c301686950e32d755ec575fcce693497843ba997ec4d077362627b18e7a956ac"
+    },
+    {
+      "name": "CASGetCurrentAnim",
+      "address": "0x80028B20",
+      "prototype": "0x80029F78",
+      "size": 120,
+      "prototype_size": 120,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "a98be4c27b571c8c79d84ad3d438ee3fb5fc17dfa964d42cdd8bf097f4fc3c1c",
+      "prototype_target_sha256": "e85a352457e5d4bacd3ed47fd4c9621f5f7d3e0b69e2d828a613fdcc74718f42"
+    },
+    {
+      "name": "PlayerRightFootCASAnimCB",
+      "address": "0x80024604",
+      "prototype": "0x80026540",
+      "size": 40,
+      "prototype_size": 40,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "fc118af3492d51bb67765c0c3671b60953fad96a319ae458e69cebe6c443ced3",
+      "prototype_target_sha256": "667d1ecea8bb1f3960bc21257897d43d67869748e8da42272b785a4e01fe49a5"
+    },
+    {
+      "name": "PlayerLeftFootCASAnimCB",
+      "address": "0x8002462C",
+      "prototype": "0x80026568",
+      "size": 40,
+      "prototype_size": 40,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "5fbe60948b7593a637a29bb768dd6b5fed6b9a16ae465126b3e436e62ce8f72f",
+      "prototype_target_sha256": "e42ee89e9866eb392799112f5a35490f9e381f1a5177bf3985d1a0d28b12ecd5"
+    },
+    {
+      "name": "iElectronicStopShockSnd",
+      "address": "0x8002DD98",
+      "prototype": "0x8002BD44",
+      "size": 36,
+      "prototype_size": 36,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "d705fb783991a68db49e55e3cd6ae65379ea4e99b12825468b0b399c035d0b4e",
+      "prototype_target_sha256": "c4b646af61491f35f067052f43a78f05b5a01b59118da942df8608b7ed813edf"
+    },
+    {
+      "name": "GSAddAnim",
+      "address": "0x80081DBC",
+      "prototype": "0x80081664",
+      "size": 100,
+      "prototype_size": 100,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "bf75c733741c54ffecae43a24ae8e023b613ee7299ecaf30961de38a265fcd14",
+      "prototype_target_sha256": "ac56f7c2e9064ff780dc0ddaf1e8a9130f108acbe09f2caadf3d11888461289d"
+    },
+    {
+      "name": "SniperToggleMode",
+      "address": "0x8002FAF8",
+      "prototype": "0x8003088C",
+      "size": 36,
+      "prototype_size": 36,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": ["-G8", "--dont-force-G0"],
+      "target_sha256": "09557152abc401f08c396ee312360d4c032463733cb494a6536d698e20d08c28",
+      "prototype_target_sha256": "fdd2e9f6225011a084b47199a7f0c752fbb8c1ca433624f34f34cb44170c6e84"
+    },
+    {
+      "name": "InterfaceRadarTurnOff",
+      "address": "0x8003C8C4",
+      "prototype": "0x8003CF38",
+      "size": 44,
+      "prototype_size": 44,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": ["-G8", "--dont-force-G0"],
+      "target_sha256": "88f9fd5bc93c1d591bbd44eeed13b70c1de4e4c7fa4f15bf47841d2feabc0c4e",
+      "prototype_target_sha256": "fe3ee76dfd9dbcf3bebf091c881429ed8bee9110ba595e03af13136239426b5f"
+    },
+    {
+      "name": "InterfaceRadarTurnOn",
+      "address": "0x8003CA38",
+      "prototype": "0x8003D0AC",
+      "size": 48,
+      "prototype_size": 48,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": ["-G8", "--dont-force-G0"],
+      "target_sha256": "5ff4d54df00cd77df7a140d3a19c67afe9771f80243ceb08adc838d6cfa6c7eb",
+      "prototype_target_sha256": "2f44a64484a785d4303273528b5ff15c8f8a1c17a5ed99ef3215986f8d361903"
     }
   ],
   "external_functions": [
@@ -2605,6 +2688,54 @@
       "reference_context_bytes": 24,
       "target_sha256": "b4eaa991eca6c0cf832a203a9e37287a8a24f27cbbe1e3f0eba2c5dd72700d4d",
       "prototype_target_sha256": "b4eaa991eca6c0cf832a203a9e37287a8a24f27cbbe1e3f0eba2c5dd72700d4d"
+    },
+    {
+      "name": "EGSDisplayAddAnim",
+      "address": "0x800C818C",
+      "prototype": "0x800C30E8",
+      "reference_context_bytes": 140,
+      "status": "Whole original provider reference only; no provider C or original formal declaration credit."
+    },
+    {
+      "name": "sf_EGSDisplayAddAnim",
+      "address": "0x800C818C",
+      "prototype": "0x800C30E8",
+      "status": "Existing guest word-carrier API for the same unverified provider; not another implementation or matching slot."
+    },
+    {
+      "name": "sf_lower_player_foot_request",
+      "address": "0x800243FC",
+      "prototype": "0x8002638C",
+      "original_prototype_name": "PlayerFootCB",
+      "status": "Opaque observed caller boundary forwarding to the retained engine; no provider algorithm or formal C ABI credit."
+    },
+    {
+      "name": "sf_lower_stop_song_request",
+      "address": "0x8006BE10",
+      "prototype": "0x8006A8D0",
+      "original_prototype_name": "SysStopSong",
+      "status": "Opaque fullword caller boundary forwarding to the retained engine; no provider algorithm credit."
+    },
+    {
+      "name": "sf_lower_sniper_mode_request",
+      "address": "0x8002FA48",
+      "prototype": "0x800307EC",
+      "original_prototype_name": "SniperSetMode",
+      "status": "Opaque observed zero-or-one request; caller returns the low8 provider result, not a boolean or provider implementation."
+    },
+    {
+      "name": "sf_lower_radar_remove_request",
+      "address": "0x8003C718",
+      "prototype": "0x8003CD8C",
+      "original_prototype_name": "iInterfaceRadarRemove",
+      "status": "Existing no-argument request boundary; provider algorithm and original formal declaration remain unverified."
+    },
+    {
+      "name": "sf_lower_radar_add_request",
+      "address": "0x8003C8F0",
+      "prototype": "0x8003CF64",
+      "original_prototype_name": "iInterfaceRadarAdd",
+      "status": "Existing no-argument request boundary; preserve full32 result bits, with no provider algorithm credit."
     }
   ],
   "global_pointer": "0x80115C68",
@@ -3267,6 +3398,28 @@
       "prototype": "0x8012f1e0",
       "size": 8,
       "status": "Original-name address-only SDK label. The mapped consumer's four SH clip accesses prove only a minimum8B view, not full SDK object/type/allocation/capacity, contents or runtime immutability."
+    },
+    {
+      "name": "gSniperCam",
+      "address": "0x8013C730",
+      "prototype": "0x801368E0",
+      "size": 4,
+      "status": "Original MAP name; authored minimum first display-word view only, not the complete camera type or allocation."
+    },
+    {
+      "name": "gSniperMode",
+      "address": "0x80115E80",
+      "prototype": "0x8010F7F8",
+      "size": 4,
+      "status": "Original MAP name and fullword references; one shared word owner for GSAddAnim and SniperToggleMode."
+    },
+    {
+      "name": "sf_lower_radar_enabled_byte",
+      "address": "0x80115F17",
+      "prototype": "0x8010F887",
+      "size": 1,
+      "access_width": 1,
+      "status": "Authored name for the observed minimum byte view. Original global name, full declaration and allocation remain unknown; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

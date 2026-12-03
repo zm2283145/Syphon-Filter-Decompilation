@@ -159,15 +159,20 @@ def sandbox():
 
 
 @pytest.fixture(scope='session')
-def psx_globals():
+def psx_globals(guest_globals):
+    if not any((ROOT / 'analysis' / name / 'extracted/SCUS_942.40').exists()
+               for name in ['prototype-1998-11-11', 'retail-1.0', 'retail-1.1']):
+        pytest.skip('Local original inputs not supplied for global-memory comparisons')
+    return guest_globals
+
+
+@pytest.fixture(scope='session')
+def guest_globals():
     """Own a fresh, non-replacing host mapping for guest-addressed test globals.
 
     This contains authored test state only, never original game RAM/data.
     Native C globals use normal host storage; guest adapters use this mapping.
     """
-    if not any((ROOT / 'analysis' / name / 'extracted/SCUS_942.40').exists()
-               for name in ['prototype-1998-11-11', 'retail-1.0', 'retail-1.1']):
-        pytest.skip('Local original inputs not supplied for global-memory comparisons')
     base, size = 0x80000000, 0x200000
     if os.name == 'nt':
         api = ctypes.WinDLL('kernel32', use_last_error=True)

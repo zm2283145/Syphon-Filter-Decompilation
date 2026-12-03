@@ -49,20 +49,6 @@ sint32 sub_8006590C(sint32 actor)
     return sub_800654F4(actor, slot);
 }
 
-sint32 sf_GSAddAnim(uint32 element)
-{
-    FUNCTION_MARKER(0x80081DBCu, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    int v0;
-    int result;
-    v0 = (*SF_DRAFT_PTR(uint32, SF_ADDR_gSniperCam));
-    sf_EGSDisplayAddAnim(*SF_DRAFT_PTR(uint32, *SF_DRAFT_PTR(uint32, SF_ADDR_gCamera)), element);
-    result = 2;
-    if ((*SF_DRAFT_PTR(uint32, SF_ADDR_gSniperMode)) == 2)
-        return sf_EGSDisplayAddAnim(v0, element);
-    return result;
-}
-
 BOOL sub_800349F8(void)
 {
     uint32 index, source, destination, first, second, third, fourth;

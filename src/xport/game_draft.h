@@ -7,6 +7,17 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "sf/game_control_callers.h"
+
+void sf_CASGetCurrentAnim(sint32 index, uint32 animation, uint32 frame);
+sint32 sf_EGSDisplayGetHAWithType(sint32 object, sint32 type);
+sint32 sf_PlayerRightFootCASAnimCB(sint16 first, sint32 second, sint32 third);
+sint32 sf_PlayerLeftFootCASAnimCB(sint16 first, sint32 second, sint32 third);
+sint32 sf_GSAddAnim(uint32 animation);
+uint32 sf_SniperToggleMode(void);
+uint32 sf_iElectronicStopShockSnd(uint32 channel);
+uint32 sf_InterfaceRadarTurnOff(void);
+uint32 sf_InterfaceRadarTurnOn(void);
 
 /* TODO Resolve guest memory adapters during integration */
 uint32 sf_debug_fast_path_enabled(void);

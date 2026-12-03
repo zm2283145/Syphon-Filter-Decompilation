@@ -113,24 +113,6 @@ sint32 sf_PlayerShootCASAnimCB(uint32 a1)
     return result;
 }
 
-/* PlayerRightFootCASAnimCB: relocation_unique_candidate; file: name_prefix_inference.
- * Moved from game_batch35.c; upstream implementation remains unverified. */
-sint32 sf_PlayerRightFootCASAnimCB(sint16 a1, sint32 a2, sint32 a3)
-{
-    FUNCTION_MARKER(0x80024604u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    return sub_800243FC(a1, a2, a3, 1u);
-}
-
-/* PlayerRightFootCASAnimCB: relocation_unique_candidate; file: name_prefix_inference.
- * Moved from game_batch38.c; upstream implementation remains unverified. */
-sint32 sf_PlayerRightFootCASAnimCB(sint16 a1, sint32 a2, sint32 a3)
-{
-    FUNCTION_MARKER(0x80024604u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    return sub_800243FC(a1, a2, a3, 1u);
-}
-
 /* PlayerCASInit: relocation_unique_candidate; file: name_prefix_inference.
  * Moved from game_batch48.c; upstream implementation remains unverified. */
 sint32 sf_PlayerCASInit(sint32 a1, sint32 a2)
@@ -171,14 +153,6 @@ sint32 sf_PlayerCASInit(sint32 a1, sint32 a2)
         goto LABEL_12;
     }
     return result;
-}
-
-/* PlayerLeftFootCASAnimCB: relocation_unique_candidate; file: name_prefix_inference.
- * Moved from game_batch60.c; upstream implementation remains unverified. */
-sint32 sf_PlayerLeftFootCASAnimCB(sint16 a1, sint32 a2, sint32 a3)
-{
-    FUNCTION_MARKER(0x8002462Cu, "SCUS_942.40");
-    return sub_800243FC(a1, a2, a3, 0);
 }
 
 /* PlayerConfirmOrders: relocation_unique_candidate; file: name_prefix_inference.
