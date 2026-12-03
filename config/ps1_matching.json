@@ -5640,6 +5640,116 @@
       "size": 120,
       "asm_source": "src/asm/los_on_screen.s",
       "target_sha256": "12ba1bd3a06a37d0025dd7fe30e6df3c1ee39846903c5f0ee23699058482c5aa"
+    },
+    {
+      "name": "WeaponReload",
+      "address": "0x800463D0",
+      "size": 152,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "4a3de61b1976fdc012b886642d994431dccfe2db45cace0baba37538eeee68e0",
+      "prototype": "0x800473A0"
+    },
+    {
+      "name": "HotboxInit",
+      "address": "0x80082FD8",
+      "size": 212,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "6fac7221e54df82dd94783d0367eff300f7b6b0dab6c318efc9cf306ae2954ad",
+      "prototype": "0x8008275C"
+    },
+    {
+      "name": "LevelPlaySOLMovie",
+      "address": "0x800173EC",
+      "size": 112,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "325840e96066654124be0dbee41cc3ab0aeddd6e18c4a7b2849cb1c97e9b9d66",
+      "prototype": "0x80017108"
+    },
+    {
+      "name": "GameSysClearMoveRequests",
+      "address": "0x80016EDC",
+      "size": 172,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "d1223a9a92b5bd279a003807906cd78764937f8cecce1d4c127a38073a5c24a1",
+      "prototype": "0x80016A38",
+      "rodata": {
+        "address": "0x80010108",
+        "size": 16,
+        "target_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+      }
+    },
+    {
+      "name": "PathGetVelocity",
+      "address": "0x80022940",
+      "size": 84,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "d64b281e2ce58cee75357b362044612fe38f9e13577f3db611ef0e664b0f994e",
+      "prototype": "0x8002463C"
+    },
+    {
+      "name": "PathGetNumPoints",
+      "address": "0x80022994",
+      "size": 92,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "98f3dc98a80380d189baaef1c92e7bc092b4c98a9a79c315cbf51bb064d09096",
+      "prototype": "0x80024690"
+    },
+    {
+      "name": "PathGetPoint",
+      "address": "0x800229F0",
+      "size": 184,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "8afcbbe7bd31d2dfcc5543ceacc9f48a4a653dcc237390524a4760baa3292d7d",
+      "prototype": "0x800246EC"
+    },
+    {
+      "name": "PathHandleOneWay",
+      "address": "0x80023130",
+      "size": 228,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "a77b35f5d4d9a97c8643c198e408401e4044c497eb4d074eced714dddb0ffa78",
+      "prototype": "0x80024E2C"
+    },
+    {
+      "name": "MovementGobjMoveCAS",
+      "address": "0x8004B7C4",
+      "size": 184,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "bfa44edf3af1c626d93ae241adef896c961bad24b467a50f665a01944bd8761e",
+      "prototype": "0x8004C19C"
+    },
+    {
+      "name": "GameCameraShakeStart",
+      "address": "0x80020724",
+      "size": 384,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "84a80d4347eef25da1c176cb1e166bf7c565acc43e1ef98234f01d6979c22be0",
+      "prototype": "0x800220AC"
+    },
+    {
+      "name": "ParticleUpdateGrenadeLauncher",
+      "address": "0x80050980",
+      "size": 304,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "2d1fbfbf28fbcb3cadddd8745aac7e5d27360251ae5cc65e121d1f281d4e66b2",
+      "prototype": "0x800513D4"
+    },
+    {
+      "name": "ParticleInitEmitterXZPlane",
+      "address": "0x8004C414",
+      "size": 436,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "target_sha256": "1096031320d77166a30b4d6f48ebfa954f4779daec0fd13962658f8cde18622c",
+      "prototype": "0x8004CCE8"
     }
   ],
   "external_functions": [
@@ -6575,11 +6685,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "PathGetPoint",
-      "address": "0x800229F0",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "NPCSoundGobj",
       "address": "0x80057EF0",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -7092,6 +7197,41 @@
     {
       "name": "TargetAcquire",
       "address": "0x8003320C",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "SysPlayMovie",
+      "address": "0x80016568",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "sprintf",
+      "address": "0x800EC924",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "PathHandleEx",
+      "address": "0x80022D10",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "MovementCharacterRelative",
+      "address": "0x8004AC64",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "MovementWorldRelative",
+      "address": "0x8004B57C",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "GetSoundNote",
+      "address": "0x800C277C",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "rsin",
+      "address": "0x800EA3A4",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     }
   ],
@@ -8474,7 +8614,7 @@
       "name": "SfParticleEmitterOrigin",
       "address": "0x8011CE48",
       "prototype": "0x8011D150",
-      "size": 12,
+      "size": 16,
       "access_width": 4,
       "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
     },
@@ -9475,6 +9615,64 @@
       "size": 804,
       "access_width": 2,
       "status": "SIPHON.MAP prototype name (PsyQ libgte square-root table). Access view only; no Data matching credit."
+    },
+    {
+      "name": "gLevelNames",
+      "address": "0x80102D1C",
+      "prototype": "0x800FCD5C",
+      "size": 128,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfSOLMovieFormat",
+      "address": "0x80115D60",
+      "size": 8,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfPathSourceFile",
+      "address": "0x8001026C",
+      "size": 12,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfCameraShakeList",
+      "address": "0x80119238",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfCameraShakeTable",
+      "address": "0x8011923C",
+      "size": 340,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfGrenadeLauncherLight",
+      "address": "0x8011CDD8",
+      "prototype": "0x80118FE0",
+      "size": 48,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfParticleEmitterEnd",
+      "address": "0x8011CE58",
+      "size": 16,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfParticleEmitterLineSlope",
+      "address": "0x80116710",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",
