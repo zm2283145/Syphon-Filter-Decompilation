@@ -148,4 +148,14 @@ static __inline char *sf_main_a_host_strcpy(char *dest, const char *source)
 typedef struct SfMainAParticle { uint8_t opaque_00[38]; int16_t next_26; uint8_t opaque_28[64]; } SfMainAParticle;
 typedef struct SfMainAChase { int32_t x, y, z; uint8_t opaque_0c[40]; uint32_t poly_tag; } SfMainAChase;
 
+/* iMovementUpdate1: the original inlined this test (no SIPHON.MAP name; AUTHORED). */
+static __inline uint8_t SfMovementGobjFrozen(uint8_t *hierarchy, uint8_t *cm)
+{
+    int32_t frozen = 0;
+    if (((*(uint32_t *)(*(uint8_t **)(hierarchy + 16) + 40) & 0x400000) != 0
+            && ((hierarchy[8] & 0x10) != 0 || cm == 0)) || cm[256] != 0)
+        frozen = 1;
+    return (uint8_t)frozen;
+}
+
 #endif

@@ -149,6 +149,7 @@ SF_API extern uint8_t SfDamageInitByte_801167E4; /* AUTHORED name */
 SF_API extern uint8_t SfDamageInitByte_801167E0; /* AUTHORED name */
 SF_API extern int16_t SfRadarNpcIds[]; /* AUTHORED name */
 SF_API extern int32_t SfRadarNpcWords[]; /* AUTHORED name */
+SF_API extern int32_t gPhysicsGravityAcceleration[3];
 SF_API void SYSGameInit(void);
 SF_API void SYSCameraInit(void);
 SF_API void * LevelSetEOLCallback(void * callback);
@@ -360,5 +361,8 @@ SF_API void NPCRecordPlayerSighting(uint8_t *gobj);
 SF_API void InterfaceRemoveNPC(int32_t index);
 SF_API int32_t CollisionGobjBasicInit(uint8_t *gobj, int32_t mode, int32_t min_x, int32_t max_x, int32_t min_y, int32_t max_y);
 SF_API int32_t PhysicsGobjInit(uint8_t *gobj, int32_t mass, uint8_t flags);
+SF_API int32_t PhysicsGobjUpdate(uint8_t *gobj);
+SF_API void iMovementUpdate4(void);
+SF_API void iMovementUpdate1(void);
 
 #endif

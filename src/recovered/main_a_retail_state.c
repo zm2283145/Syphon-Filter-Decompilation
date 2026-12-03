@@ -12,6 +12,7 @@ uint8_t SfDamageInitByte_801167E4;
 uint8_t SfDamageInitByte_801167E0;
 int16_t SfRadarNpcIds[8];
 int32_t SfRadarNpcWords[8];
+int32_t gPhysicsGravityAcceleration[3];
 void * SfLevelEOLCallback;
 void * SfLevelObjectiveInstructionsCallback;
 void * gObjectMovieDoneCallback;
@@ -834,10 +835,6 @@ void iTextDeleteString(void * a0)
 }
 
 /* Host call boundaries for the movement update callees (SIPHON.MAP iMovementUpdate*, AnimateProcess). */
-void sub_80049774(void)
-{
-    (void)sf_draft_call(0x80049774u, 0u, 0);
-}
 int32_t sub_800498B4(void)
 {
     return (int32_t)sf_draft_call(0x800498B4u, 0u, 0);
@@ -845,10 +842,6 @@ int32_t sub_800498B4(void)
 void sub_80049B24(void)
 {
     (void)sf_draft_call(0x80049B24u, 0u, 0);
-}
-void sub_80049D20(void)
-{
-    (void)sf_draft_call(0x80049D20u, 0u, 0);
 }
 int32_t sub_80049DCC(void)
 {
@@ -903,4 +896,18 @@ void ParticleStart(uint8_t *particle, int32_t count)
     args[0] = (uint32_t)(uintptr_t)particle;
     args[1] = (uint32_t)count;
     (void)sf_draft_call(0x8004C7B0u, 2u, args);
+}
+void sub_80048B0C(uint8_t *gobj)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)gobj;
+    (void)sf_draft_call(0x80048B0Cu, 1u, args);
+}
+int32_t MovementGobjUpdatePosition(uint8_t *gobj, int32_t first, int32_t second)
+{
+    uint32_t args[3];
+    args[0] = (uint32_t)(uintptr_t)gobj;
+    args[1] = (uint32_t)first;
+    args[2] = (uint32_t)second;
+    return (int32_t)sf_draft_call(0x80048F3Cu, 3u, args);
 }

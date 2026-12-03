@@ -2655,19 +2655,17 @@ int32_t MovementUpdateBeforeDisplay(void)
 /* MovementUpdateAfterDisplay: retail 0x80049FDC, 216 bytes; prototype 0x8004AAFC (SIPHON.MAP). */
 int32_t MovementUpdateAfterDisplay(void)
 {
-    extern void sub_80049774(void);
     extern int32_t sub_800498B4(void);
     extern void sub_80049B24(void);
-    extern void sub_80049D20(void);
     extern int32_t sub_80049DCC(void);
     extern int32_t sub_8007E314(uint8_t mode);
-    SF_SPAD_CALL0(sub_80049774);
+    SF_SPAD_CALL0(iMovementUpdate1);
     sub_8007E314(1);
     SF_SPAD_CALL0(iMovementUpdate1_1);
     SF_SPAD_CALL0(sub_800498B4);
     iMovementUpdate2();
     SF_SPAD_CALL0(sub_80049B24);
-    sub_80049D20();
+    iMovementUpdate4();
     SF_SPAD_CALL0(sub_80049DCC);
     sub_8007E314(0);
     return 1;
@@ -3196,4 +3194,63 @@ int32_t PhysicsGobjInit(uint8_t *gobj, int32_t mass, uint8_t flags)
         return 0;
     PhysicsGobjBasicInit((const SfPhysicsGobj *)gobj, (uint32_t)mass, flags);
     return 1;
+}
+
+/* PhysicsGobjUpdate: retail 0x800224AC, 160 bytes; prototype 0x800240A4 (SIPHON.MAP). */
+int32_t PhysicsGobjUpdate(uint8_t *gobj)
+{
+    extern int32_t gPhysicsGravityAcceleration[3];
+    uint8_t *physics;
+    if (gobj == 0 || (physics = *(uint8_t **)(gobj + 12)) == 0)
+        return 0;
+    if (*(void **)(physics + 412) == 0)
+        return 0;
+    if (physics[257] == 1) {
+        *(int32_t *)(*(uint8_t **)(gobj + 12) + 112) += gPhysicsGravityAcceleration[0];
+        *(int32_t *)(*(uint8_t **)(gobj + 12) + 116) += gPhysicsGravityAcceleration[1];
+        *(int32_t *)(*(uint8_t **)(gobj + 12) + 120) += gPhysicsGravityAcceleration[2];
+    }
+    return 1;
+}
+
+/* iMovementUpdate4: retail 0x80049D20, 172 bytes; prototype 0x8004A840 (SIPHON.MAP). */
+void iMovementUpdate4(void)
+{
+    extern uint8_t *SfMovementInitWord;
+    extern void EGSFrameUpdateHierarchy(void *frame);
+    extern void sub_80048B0C(uint8_t *gobj);
+    uint8_t *gobj;
+    uint8_t *cm;
+    for (gobj = SfMovementInitWord; gobj != 0; gobj = *(uint8_t **)(cm + 420)) {
+        cm = *(uint8_t **)(gobj + 12);
+        if (*(int32_t *)(cm + 416) != 0) {
+            SF_SPAD_STACK_ENTER();
+            EGSFrameUpdateHierarchy(*(void **)(*(uint8_t **)(gobj + 8) + 12));
+            SF_SPAD_STACK_LEAVE();
+            SF_SPAD_STACK_ENTER();
+            sub_80048B0C(gobj);
+            SF_SPAD_STACK_LEAVE();
+            sub_8008B44C(gobj);
+        }
+    }
+}
+
+/* iMovementUpdate1: retail 0x80049774, 224 bytes; prototype 0x8004A2C0 (SIPHON.MAP). */
+void iMovementUpdate1(void)
+{
+    extern uint8_t *SfMovementInitWord;
+    extern int32_t MovementGobjUpdatePosition(uint8_t *gobj, int32_t first, int32_t second);
+    uint8_t *gobj;
+    uint8_t *cm;
+    for (gobj = SfMovementInitWord; gobj != 0; gobj = *(uint8_t **)(cm + 420)) {
+        uint8_t *hierarchy = *(uint8_t **)(gobj + 8);
+        cm = *(uint8_t **)(gobj + 12);
+        if (!SfMovementGobjFrozen(hierarchy, cm)) {
+            MovementGobjUpdatePosition(gobj, 0, 1);
+            MovementGobjUpdateVelocity(gobj, 0, 1);
+            MovementGobjUpdateMovement((int32_t)(uintptr_t)gobj, 0, 1);
+        } else {
+            MovementBasicInfoReset((uint32_t)(uintptr_t)(cm + 128), 0);
+        }
+    }
 }

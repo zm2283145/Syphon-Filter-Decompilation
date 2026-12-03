@@ -5427,6 +5427,38 @@
       "compiler": "gcc-2.7.2-psx",
       "target_sha256": "309fd375ea3219de9735c293d6408340423dd7e17e3b95ac739417fcaf092231",
       "prototype": "0x80024010"
+    },
+    {
+      "name": "PhysicsGobjUpdate",
+      "address": "0x800224AC",
+      "size": 160,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "191a995746cb6381c53c75e248ca7af97277a40ff2b666f0a9af3767777beba5",
+      "prototype": "0x800240A4"
+    },
+    {
+      "name": "iMovementUpdate4",
+      "address": "0x80049D20",
+      "size": 172,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "feb4d8edcee11d450dba746ec4a4bb00b72e647a99d15893ab0fa6fe9f962ff2",
+      "prototype": "0x8004A840"
+    },
+    {
+      "name": "iMovementUpdate1",
+      "address": "0x80049774",
+      "size": 224,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "59cbcffab9ad6738b0238885966d97d45a22872496ddfa3d9b6d5e22cce08428",
+      "prototype": "0x8004A2C0"
     }
   ],
   "external_functions": [
@@ -6802,11 +6834,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "sub_80049774",
-      "address": "0x80049774",
-      "status": "Retail binding (SIPHON.MAP iMovementUpdate1); reference only, no matching credit."
-    },
-    {
       "name": "sub_800498B4",
       "address": "0x800498B4",
       "status": "Retail binding (SIPHON.MAP iMovementUpdate1_2); reference only, no matching credit."
@@ -6815,11 +6842,6 @@
       "name": "sub_80049B24",
       "address": "0x80049B24",
       "status": "Retail binding (SIPHON.MAP iMovementUpdate3); reference only, no matching credit."
-    },
-    {
-      "name": "sub_80049D20",
-      "address": "0x80049D20",
-      "status": "Retail binding (SIPHON.MAP iMovementUpdate4); reference only, no matching credit."
     },
     {
       "name": "sub_80049DCC",
@@ -6884,6 +6906,16 @@
     {
       "name": "ParticleStart",
       "address": "0x8004C7B0",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "sub_80048B0C",
+      "address": "0x80048B0C",
+      "status": "AUTHORED name: the prototype calls this routine but SIPHON.MAP has no symbol for it; reference only, no matching credit."
+    },
+    {
+      "name": "MovementGobjUpdatePosition",
+      "address": "0x80048F3C",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     }
   ],
@@ -9180,6 +9212,14 @@
       "size": 4,
       "access_width": 4,
       "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "gPhysicsGravityAcceleration",
+      "address": "0x80103F04",
+      "prototype": "0x800FE5E4",
+      "size": 12,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",
