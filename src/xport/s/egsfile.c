@@ -311,26 +311,7 @@ sint32 sf_EGSFileClose(sint32 a1)
 
 /* EGSFileRewind: relocation_unique_candidate; file: name_prefix_inference.
  * Moved from game_batch51.c; upstream implementation remains unverified. */
-sint32 sf_EGSFileRewind(uint32 a1)
-{
-    uint32 location;
-    FUNCTION_MARKER(0x800DF32Cu, "SCUS_942.40");
-    if (a1 == 0u)
-        return 1;
-    if ((sint32)r_u32(a1 + 8u) < 0)
-        return 4;
-    if (r_u8(SF_ADDR_gIsStreamingFlag) == 1u)
-        (void)sf_file_cancel_before_location_reset(0, a1);
-    /* Snapshot the original unaligned word before overwriting the location */
-    location = (uint32)r_u8(a1) | ((uint32)r_u8(a1 + 1u) << 8) | ((uint32)r_u8(a1 + 2u) << 16) | ((uint32)r_u8(a1 + 3u) << 24);
-    w_u8(a1 + 12u, (uint8)location);
-    w_u8(a1 + 13u, (uint8)(location >> 8));
-    w_u8(a1 + 14u, (uint8)(location >> 16));
-    w_u8(a1 + 15u, (uint8)(location >> 24));
-    location = r_u32(a1 + 4u);
-    w_u32(a1 + 16u, location);
-    return sub_800DEDB4(a1);
-}
+/* Verified canonical sf_EGSFileRewind is retained in recovered/main_b_guest.c. */
 
 /* sub_800DEC7C: direct original assertion filename/line ownership of
  * s/egsfile.c; moved unchanged from game_batch31.c.

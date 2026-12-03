@@ -1569,7 +1569,6 @@ void DeactivateSector(int32_t index)
 /* MovementGobjLookAtPoint: retail 0x80048108, 264 bytes; prototype 0x80048C44 (SIPHON.MAP). */
 int32_t MovementGobjLookAtPoint(uint8_t * gobj, int32_t * point, int32_t speed)
 {
-    extern void EGSFrameLookAtPoint(void *frame, int32_t mode, int32_t *point, int32_t speed);
     SfOffset4 position;
     SfOffset4 delta;
     uint8_t *movement;
@@ -1577,7 +1576,7 @@ int32_t MovementGobjLookAtPoint(uint8_t * gobj, int32_t * point, int32_t speed)
         return 0;
     movement = *(uint8_t **)(gobj + 12);
     if (movement == 0) {
-        EGSFrameLookAtPoint(*(void **)(*(uint8_t **)(gobj + 8) + 12), 0, point, speed);
+        EGSFrameLookAtPoint(*(void **)(*(uint8_t **)(gobj + 8) + 12), (void *)0, point, (void *)(uintptr_t)speed);
     } else {
     position = *(SfOffset4 *)movement;
     delta.word[0] = point[0] - position.word[0];
@@ -1617,7 +1616,6 @@ uint8_t SetupMultiTextures(void * archive, int16_t count, void * list)
 /* MovementGobjLookAtFrame: retail 0x80047FF4, 276 bytes; prototype 0x80048B30 (SIPHON.MAP). */
 int32_t MovementGobjLookAtFrame(uint8_t * gobj, int32_t * frame, int32_t speed)
 {
-    extern void EGSFrameLookAt(void *frame, int32_t *target, int32_t speed);
     SfOffset4 position;
     SfOffset4 target;
     SfOffset4 delta;
@@ -1626,7 +1624,7 @@ int32_t MovementGobjLookAtFrame(uint8_t * gobj, int32_t * frame, int32_t speed)
         return 0;
     movement = *(uint8_t **)(gobj + 12);
     if (movement == 0) {
-        EGSFrameLookAt(*(void **)(*(uint8_t **)(gobj + 8) + 12), frame, speed);
+        EGSFrameLookAt(*(void **)(*(uint8_t **)(gobj + 8) + 12), frame, (void *)(uintptr_t)speed);
     } else {
     position = *(SfOffset4 *)movement;
     target.word[0] = frame[5];
@@ -1658,7 +1656,7 @@ void InterfaceSetChasePointerTarget(int32_t * target)
     if (SfInterfaceChasePointer.x == 0 && SfInterfaceChasePointer.y == 0 && SfInterfaceChasePointer.z == 0)
         SfInterfaceChasePointer.y = 1;
     if (SfInterfaceChasePointer.poly_tag == 0 && SF_RADAR_ENABLED)
-        EGSDisplayAddPoly((void *)(gInterfaceWindow), (void *)(&SfInterfaceChasePointer.poly_tag));
+        EGSDisplayAddPoly((SfDisplayView *)gInterfaceWindow, &SfInterfaceChasePointer.poly_tag);
 }
 
 /* ParticleNPCFireFade: retail 0x800504CC, 184 bytes; prototype 0x80050F00 (SIPHON.MAP). */
@@ -2048,7 +2046,7 @@ void CASSetAnimFrame(int32_t id, int32_t anim, int32_t frame)
     extern void EGSDisplayAnimateHMD(void *animation);
     extern void EGSFrameUpdateHierarchy(void *frame);
     uint8_t *gobj = *(uint8_t **)((uint8_t *)&gameObjectsInfo[id] + 52);
-    EGSDisplayHAStartUnique((void *)(*(uint8_t **)(gobj + 8)), (void *)(uintptr_t)(anim), 0);
+    EGSDisplayHAStartUnique((SfHAFrame *)*(uint8_t **)(gobj + 8), (void *)(uintptr_t)anim, 0);
     EGSDisplayHASetCurrentFrame(*(uint8_t **)(gobj + 8), anim, frame);
     if ((*(uint8_t **)(gobj + 8))[8] & 0x10) {
         EGSDisplayAnimateHMD(*(uint8_t **)(gobj + 8));
@@ -2123,7 +2121,6 @@ void LevelObjectivesIncomplete(const char * message)
 /* CollisionDetectorCreate: retail 0x8006E438, 108 bytes; prototype 0x8006E7A0 (SIPHON.MAP). */
 int32_t CollisionDetectorCreate(void ** detector, int32_t a, int32_t b)
 {
-    extern void *EGSMemMalloc(uint32_t size);
     extern void CollisionDetectorInitParams(void *detector, int32_t a, int32_t b);
     if (detector != 0) {
         *detector = EGSMemMalloc(376);

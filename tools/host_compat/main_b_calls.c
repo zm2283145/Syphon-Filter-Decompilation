@@ -105,14 +105,13 @@ int32_t EGSGeometryINT_VectorGetAngleFromXZPlane(const int32_t *vector, int32_t 
 int32_t EGSFrameCreate(void **frame, void *a1) { (void)frame; (void)a1; main_b_calls++; return 0; }
 int32_t EGSFrameCreateNode(void *frame, void *a1) { (void)frame; (void)a1; main_b_calls++; return 0; }
 int32_t EGSMathINT_VectorModulus(int32_t *vector, int32_t *output) { (void)vector; (void)output; main_b_calls++; return 0; }
-void FriendlyGobjUnNegateFaceListYs(void *object) { (void)object; main_b_calls++; }
+
 sint32 sf_EGSAnimInitBox(uint32 a1, uint32 a2) { main_b_record(a1, a2, 0, 0, 0); return 0; }
 int16_t gCurrentMovieVol;
 int16_t gRevType;
 int32_t gHasCD;
 int32_t PlayMusicUnderscoreVolPan(void *block, int16_t a, int16_t b, int16_t c) { (void)block; (void)a; (void)b; (void)c; main_b_calls++; return 0; }
 int32_t EGSGeometry_GetBoundingBox(void *a, void *b, int32_t *box) { (void)a; (void)b; (void)box; main_b_calls++; return 0; }
-int32_t EGSGeometry_IsIntersectPoint2UnrotBox(void *p, int32_t *box, void *a2, void *a3) { (void)p; (void)box; (void)a2; (void)a3; main_b_calls++; return 0; }
 void *FindSoundEvent(int32_t a, int32_t b, int32_t c) { (void)a; (void)b; (void)c; main_b_calls++; return 0; }
 int32_t RemoveSoundEvent(void *event) { (void)event; main_b_calls++; return 0; }
 void SsSetSerialAttr(int8_t s, int8_t attr, int8_t mode) { (void)s; (void)attr; (void)mode; main_b_calls++; }
@@ -132,5 +131,55 @@ void SetSoundNote(void *block, int16_t a, int16_t b, int16_t c, int16_t d) { (vo
 void PickupAddUseMsg(int16_t id, int32_t kind) { (void)id; (void)kind; main_b_calls++; }
 
 void *FindMasterAnim(void *a, int32_t b, uint32_t c) { static uint8_t master[64]; (void)a; (void)b; (void)c; main_b_calls++; return master; }
-int32_t EGSGeometry_IsIntersectUnrotBox2UnrotBox(int32_t *a, int32_t *b, int32_t c, uint8_t *d) { (void)a; (void)b; (void)c; (void)d; main_b_calls++; return 0; }uint32_t gVabBlock[16];
 uint32_t gMIDIDesc[6];
+
+/* Batch B3 host storage and stubs. */
+SfHmdOt hmdOtbl[24];
+uint8_t gIsStreamingFlag;
+void GsSetView2(void *view) { (void)view; main_b_calls++; }
+void GsClearOt(int32_t a, int32_t b, void *ot) { (void)a; (void)b; (void)ot; main_b_calls++; }
+void *EGSMemMalloc(int32_t size) { (void)size; main_b_calls++; return 0; }
+void EGSFileStreamPause(int32_t pause) { (void)pause; main_b_calls++; }
+int32_t sub_800DEDB4(SfFileR *file) { (void)file; main_b_calls++; return 0; }
+uint16_t *EGSDisplayGetSectorLightArray(int32_t sector) { (void)sector; main_b_calls++; return 0; }
+uint8_t sf_counter_lock;
+void *sf_counter_list;
+void *FindFreeCallback(void) { main_b_calls++; return 0; }
+uint32_t gVabBlock[16];
+
+/* Batch B4 host storage and stubs. */
+SfMainBCallback SfLockedStringCallback;
+SfMainBCallback SfUseStringCallback;
+SfMainBCallback SfKeyCallback;
+SfMainBCallback SfBombCallback;
+SfMainBCallback SfComputerCallback;
+SfMainBCallback SfSwitchCallback;
+SfMainBCallback gObjectInteractionCallback;
+int32_t SfSaveGameState;
+uint32_t mShadowRequestList;
+SfMainBCallback SfPendingDisplayCallback;
+int32_t SfGraphicsColorMode;
+uint8_t SfByteFlags[256];
+SfMainBCallback SfFileCallback;
+int32_t sub_80089684(int32_t a0, int32_t a1, int32_t a2) { (void)a0; (void)a1; (void)a2; main_b_calls++; return 0; }
+void sub_8008A41C(void) { main_b_calls++; }
+int32_t sub_800BED9C(int32_t a0, int32_t a1, int32_t a2) { (void)a0; (void)a1; (void)a2; main_b_calls++; return 0; }
+int32_t EGSDeviceGraphicsReInit(int32_t width, int32_t height, int32_t mode) { (void)width; (void)height; (void)mode; main_b_calls++; return 0; }
+int32_t sub_800DB41C(void) { main_b_calls++; return 0; }
+
+/* Batch B5 host stubs (scratchpad-call callees). */
+void sub_80088154(void *gobj) { (void)gobj; main_b_calls++; }
+void sub_80088770(void *gobj) { (void)gobj; main_b_calls++; }
+void sub_80087E64(void) { main_b_calls++; }
+void sub_80079AFC(void *gobj) { (void)gobj; main_b_calls++; }
+
+/* Batch B6 host storage. */
+int16_t SfHalf_801164D8;
+int16_t SfHalf_801164DA;
+uint16_t SfFlags_8012D69E[1];
+SfRecord12 SfRecords_80122328[8];
+SfRecord12 *SfWord_80116870;
+SfRecord12 *SfWord_80116874;
+
+/* Batch B7 host stub. */
+void sub_800DE958(int32_t *box, uint32_t *matrix, void *out) { (void)box; (void)matrix; (void)out; main_b_calls++; }
