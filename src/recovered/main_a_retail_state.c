@@ -57,6 +57,7 @@ int32_t gNpcAllOnRadarFlag;
 uint32_t SfWeaponPickupList[30];
 uint8_t SfWeaponPickupFrames[1080];
 uint8_t *SfWeaponPickupInfo[30];
+int32_t SfWeaponPickupDefaultData;
 void *losBlocker;
 void (*drawFunc[5])(void *);
 void (*updateFunc[9])(void *);
@@ -1070,4 +1071,12 @@ void WeaponDrop(void *weapon, int32_t mode)
     args[0] = (uint32_t)(uintptr_t)weapon;
     args[1] = (uint32_t)mode;
     (void)sf_draft_call(0x80045F84u, 2u, args);
+}
+void OuterProduct12(int32_t *a, int32_t *b, int32_t *out)
+{
+    uint32_t args[3];
+    args[0] = (uint32_t)(uintptr_t)a;
+    args[1] = (uint32_t)(uintptr_t)b;
+    args[2] = (uint32_t)(uintptr_t)out;
+    (void)sf_draft_call(0x800EBA78u, 3u, args);
 }

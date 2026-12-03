@@ -6614,6 +6614,18 @@
       "compiler": "gcc-2.7.2-psx",
       "target_sha256": "e8ae43728148beeea9ca396fd2e46739043435a0e9592879a72d050d3922f04a",
       "prototype": "0x800484A4"
+    },
+    {
+      "name": "WeaponRestoreSaveInfo",
+      "address": "0x80047A0C",
+      "size": 512,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "4b761ac051174e31c3b7bb496be1550e718ed8232848c2d9eb5e6d1e9d758f68",
+      "prototype": "0x800485E0"
     }
   ],
   "external_functions": [
@@ -8203,6 +8215,11 @@
     {
       "name": "WeaponDrop",
       "address": "0x80045F84",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "OuterProduct12",
+      "address": "0x800EBA78",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     }
   ],
@@ -10955,6 +10972,13 @@
       "name": "SfWeaponPickupInfo",
       "address": "0x80127CE8",
       "size": 120,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfWeaponPickupDefaultData",
+      "address": "0x801168E0",
+      "size": 4,
       "access_width": 4,
       "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
     }

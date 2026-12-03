@@ -197,6 +197,7 @@ SF_API extern int32_t gNpcAllOnRadarFlag;
 SF_API extern uint32_t SfWeaponPickupList[30]; /* AUTHORED name */
 SF_API extern uint8_t SfWeaponPickupFrames[1080]; /* AUTHORED name */
 SF_API extern uint8_t *SfWeaponPickupInfo[30]; /* AUTHORED name */
+SF_API extern int32_t SfWeaponPickupDefaultData; /* AUTHORED name */
 SF_API void SYSGameInit(void);
 SF_API void SYSCameraInit(void);
 SF_API void * LevelSetEOLCallback(void * callback);
@@ -514,5 +515,7 @@ SF_API void NPCPutAllOnRadar(int32_t on);
 SF_API void InterfaceAddNPC(int32_t index);
 SF_API int32_t WeaponGetSaveInfo(int16_t *data);
 SF_API void WeaponDrop(void *weapon, int32_t mode);
+SF_API int32_t WeaponRestoreSaveInfo(int16_t *data_words);
+SF_API void OuterProduct12(int32_t *a, int32_t *b, int32_t *out);
 
 #endif
