@@ -64,4 +64,82 @@ static __inline int32_t SfVelocityStateUpdate(SfVelocityState *state, uint32_t f
     return 1;
 }
 
+/* SF_FAR_ALIAS(type, local, symbol): (*local) is `symbol` (declared by the caller), named in the
+ * PS1 unit through an unsized alias so gcc emits no .extern size for it and the assembler
+ * addresses it with lui/addiu instead of gp; a separate alias also keeps gcc from sharing one
+ * address register between uses. Host builds take the address directly. */
+#ifdef SF_PS1_MATCHING
+#define SF_FAR_ALIAS(type, local, symbol) extern type local[] __asm__(#symbol "+0")
+#else
+#define SF_FAR_ALIAS(type, local, symbol) type *const local = (type *)(void *)&(symbol)
+#endif
+
+/* SF_NEAR_ALIAS(type, local, symbol) / SF_NEAR(local): a sized view of a global that other
+ * units declare unsized, so this PS1 unit addresses it gp-relative. */
+#ifdef SF_PS1_MATCHING
+#define SF_NEAR_ALIAS(type, local, symbol) extern type local __asm__(#symbol)
+#define SF_NEAR(local) (local)
+#else
+#define SF_NEAR_ALIAS(type, local, symbol) type *const local##_host = (type *)(void *)&(symbol)
+#define SF_NEAR(local) (*local##_host)
+#endif
+
+/* Bit-array set/clear as the original wrote them: a macro that evaluates the bits pointer
+ * first, then the index (an inline function adds a register copy). A pointer that is not
+ * word aligned folds its byte offset into the index. PS1 builds keep the GNU statement
+ * expression form, which schedules surrounding stores like the original; hosts use do/while. */
+#ifdef SF_PS1_MATCHING
+#define SF_BIT_ARRAY_UPDATE(ptr, idx, update) ({ \
+        uint32_t *bits_ = (uint32_t *)(ptr); \
+        int32_t index_ = (idx); \
+        int32_t word_; \
+        uint32_t mask_; \
+        uint32_t tag_ = (uint32_t)bits_ & 3; \
+        if (tag_) { \
+            index_ += tag_ << 3; \
+            bits_ = (uint32_t *)((uint32_t)bits_ & ~3u); \
+        } \
+        word_ = index_ >> 5; \
+        mask_ = 1 << (index_ & 0x1f); \
+        update; \
+    })
+#else
+#define SF_BIT_ARRAY_UPDATE(ptr, idx, update) do { \
+        uint32_t *bits_ = (uint32_t *)(ptr); \
+        int32_t index_ = (idx); \
+        int32_t word_; \
+        uint32_t mask_; \
+        uintptr_t tag_ = (uintptr_t)bits_ & 3; \
+        if (tag_) { \
+            index_ += (int32_t)(tag_ << 3); \
+            bits_ = (uint32_t *)((uintptr_t)bits_ & ~(uintptr_t)3); \
+        } \
+        word_ = index_ >> 5; \
+        mask_ = 1u << (index_ & 0x1f); \
+        update; \
+    } while (0)
+#endif
+#define SF_BIT_ARRAY_SET(ptr, idx) SF_BIT_ARRAY_UPDATE(ptr, idx, bits_[word_] |= mask_)
+#define SF_BIT_ARRAY_CLEAR(ptr, idx) SF_BIT_ARRAY_UPDATE(ptr, idx, bits_[word_] &= ~mask_)
+
+/* Host-only stand-ins for the C library routines the original calls (host DLLs link no CRT). */
+#ifndef SF_PS1_MATCHING
+static __inline int sf_main_a_host_strcmp(const char *a, const char *b)
+{
+    while (*a != 0 && *a == *b) {
+        a++;
+        b++;
+    }
+    return (int)(unsigned char)*a - (int)(unsigned char)*b;
+}
+
+static __inline char *sf_main_a_host_strcpy(char *dest, const char *source)
+{
+    char *start = dest;
+    while ((*dest++ = *source++) != 0)
+        ;
+    return start;
+}
+#endif
+
 #endif

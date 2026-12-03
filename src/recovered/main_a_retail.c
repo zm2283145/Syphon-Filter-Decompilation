@@ -338,10 +338,10 @@ void TextSetWindowMini(uint32_t index, uint32_t mini)
 void ParticleInitLifeColor(uint32_t life, uint32_t color)
 {
     extern uint32_t gSniperModeWords[];
-    extern int32_t gCurrentWeapon[];
     extern uint32_t SfParticleLife;
     extern uint32_t SfParticleColor;
     extern uint32_t SfParticleColorAux;
+    extern int32_t gCurrentWeapon[];
     SfParticleLife = life;
     if (gSniperModeWords[0] != 0 && gCurrentWeapon[0] == 12)
         SfParticleColor = ((int32_t)(((color >> 16) & 0xff) + ((int32_t)(color & 0xff00) >> 8) + (color & 0xff)) >> 2) << 8;
@@ -942,7 +942,7 @@ int32_t StreamOverlay(const char * name, uint32_t destination, uint32_t capacity
     typedef struct CdFile { uint32_t position; uint32_t size; char name[16]; } CdFile;
     extern int32_t EGSFileSearchCD(void *entry, const char *name);
     extern int32_t CdPosToInt(void *position);
-    extern void *DataStream(uint32_t destination, int32_t sector, uint32_t sectors, uint32_t context, uint32_t completion);
+    extern void DataStream(uint32_t destination, int32_t sector, uint32_t sectors, uint32_t context, uint32_t completion);
     CdFile entry;
     uint32_t rounded;
     if (EGSFileSearchCD(&entry, name) == 0)
@@ -961,7 +961,7 @@ int32_t StreamHogBlock(const char * name, uint32_t destination, uint32_t capacit
     extern void * gHogHeader;
     extern int32_t gHogPos;
     extern int32_t EGSHogGetBlockInfoFromHeader(void *header, const char *name, uint32_t *offset, uint32_t *size);
-    extern void *DataStream(uint32_t destination, int32_t sector, uint32_t sectors, uint32_t context, uint32_t completion);
+    extern void DataStream(uint32_t destination, int32_t sector, uint32_t sectors, uint32_t context, uint32_t completion);
     uint32_t offset;
     uint32_t size;
     if ((uint8_t)EGSHogGetBlockInfoFromHeader(gHogHeader, name, &offset, &size) == 0)
@@ -1525,7 +1525,7 @@ void doPointAction(int16_t * npc, int32_t index)
 {
     typedef struct NPCAction { int16_t action; int16_t pad; void (*callback)(int16_t *npc); int32_t unused; } NPCAction;
     extern NPCAction NPCActionData[];
-    extern int32_t CASRequestAction(int32_t id, int32_t action);
+    extern void CASRequestAction(int32_t id, int32_t action);
     if (NPCActionData[index].action)
         CASRequestAction(npc[1], NPCActionData[index].action);
     if (NPCActionData[index].callback)
@@ -1645,4 +1645,575 @@ int32_t MovementGobjLookAtFrame(uint8_t * gobj, int32_t * frame, int32_t speed)
     *(int32_t *)(*(uint8_t **)(gobj + 12) + 200) = speed;
     }
     return 1;
+}
+
+/* InterfaceSetChasePointerTarget: retail 0x8003FC44, 144 bytes; prototype 0x80040048 (SIPHON.MAP). */
+void InterfaceSetChasePointerTarget(int32_t * target)
+{
+    extern void * gInterfaceWindow;
+    typedef struct Chase { int32_t x, y, z; uint8_t opaque_0c[40]; uint32_t poly_tag; } Chase;
+    extern Chase SfInterfaceChasePointer;
+    extern void EGSDisplayAddPoly(void *window, void *poly);
+    {
+        Chase *chase = &SfInterfaceChasePointer;
+        chase->x = target[0];
+        chase->y = target[1];
+        chase->z = target[2];
+    }
+    if (SfInterfaceChasePointer.x == 0 && SfInterfaceChasePointer.y == 0 && SfInterfaceChasePointer.z == 0)
+        SfInterfaceChasePointer.y = 1;
+    if (SfInterfaceChasePointer.poly_tag == 0 && SF_RADAR_ENABLED)
+        EGSDisplayAddPoly(gInterfaceWindow, &SfInterfaceChasePointer.poly_tag);
+}
+
+/* ParticleNPCFireFade: retail 0x800504CC, 184 bytes; prototype 0x80050F00 (SIPHON.MAP). */
+void ParticleNPCFireFade(int32_t id)
+{
+    extern int32_t gPlayerOffset;
+    extern void *ParticleFindGroup(int32_t id);
+    extern int32_t rand(void);
+    int32_t *fire = (int32_t *)ParticleFindGroup((int16_t)(id | 0x4000));
+    if (fire != 0) {
+        if (*fire >= 0 || (*fire & 0xff00) == 0xff00) {
+            if ((id & 0xfff) == gPlayerOffset) {
+                *fire = 0x8000001F;
+            } else {
+                int32_t a = rand();
+                *fire = (((a & 31) + 10) << 8) | ((rand() & 31) + 10) | 0x80000000;
+            }
+        }
+    }
+}
+
+/* ObjectMatchToRefIDByCatID: retail 0x8002A784, 268 bytes; prototype 0x8002B7A4 (SIPHON.MAP). */
+uint8_t * ObjectMatchToRefIDByCatID(int16_t ref, int16_t category)
+{
+    extern SfLevelObjectRecord76 * gameObjectsInfo;
+    extern int32_t gLevelGameObjCount;
+    int32_t i;
+#ifdef SF_PS1_MATCHING
+    /* GNU statement expression: the original inlined a helper here (no SIPHON.MAP name). */
+#define SF_LEVEL_OBJECT_GOBJ_INACTIVE(index) ({ int16_t _i = (index); int16_t _r = 0; \
+    uint8_t *_g = *(uint8_t **)((uint8_t *)&gameObjectsInfo[_i] + 52); \
+    if (_g == 0 || *(int32_t *)(_g + 8) == 0) _r = 1; _r; })
+#else
+#define SF_LEVEL_OBJECT_GOBJ_INACTIVE(index) \
+    (*(uint8_t **)((uint8_t *)&gameObjectsInfo[(int16_t)(index)] + 52) == 0 || \
+     *(int32_t *)(*(uint8_t **)((uint8_t *)&gameObjectsInfo[(int16_t)(index)] + 52) + 8) == 0)
+#endif
+    for (i = 0; i < gLevelGameObjCount; i++) {
+        if (!SF_LEVEL_OBJECT_GOBJ_INACTIVE(i)) {
+            uint8_t *gobj = *(uint8_t **)((uint8_t *)&gameObjectsInfo[i] + 52);
+            if (gobj != 0 && category == gobj[34] && *(int32_t *)((uint8_t *)&gameObjectsInfo[i] + 48) == ref)
+                return gobj;
+        }
+    }
+#undef SF_LEVEL_OBJECT_GOBJ_INACTIVE
+    return *(uint8_t **)((uint8_t *)&gameObjectsInfo[ref] + 52);
+}
+
+/* CASRequestAction: retail 0x80028F3C, 240 bytes; prototype 0x8002A394 (SIPHON.MAP). */
+void CASRequestAction(int32_t id, int32_t action)
+{
+    extern SfLevelObjectRecord76 * gameObjectsInfo;
+    extern uint32_t mCASGobjList[];
+    extern int16_t mCASDelayGobjID;
+    extern uint32_t mCASDelayTime;
+    extern uint32_t mCASDelayStartTime;
+    extern uint32_t gSystemTick[];
+    extern uint32_t iCASRequest(uint8_t *request, int32_t action);
+    SF_FAR_ALIAS(SfLevelObjectRecord76 *, records, gameObjectsInfo);
+    uint8_t *gobj = *(uint8_t **)((uint8_t *)&(*records)[id] + 52);
+    uint8_t *request = *(uint8_t **)(*(uint8_t **)(gobj + 16) + 12);
+    if (!action)
+        return;
+    if (mCASDelayTime && mCASDelayGobjID == *(int16_t *)(gobj + 2)) {
+        if (mCASDelayTime < gSystemTick[0] - mCASDelayStartTime) {
+            mCASDelayTime = 0;
+            mCASDelayStartTime = 0;
+        }
+        return;
+    }
+    if ((uint8_t)iCASRequest(request, action)) {
+        if (!(uint8_t)EGSListFind(mCASGobjList, 0, (uint32_t)(uintptr_t)gobj))
+        {
+            SF_FAR_ALIAS(uint32_t, list, mCASGobjList);
+            EGSListAdd(list, (uint32_t)(uintptr_t)gobj);
+        }
+    }
+}
+
+/* CASRequestDelay: retail 0x8002902C, 28 bytes; prototype 0x8002A484 (SIPHON.MAP). */
+void CASRequestDelay(int16_t id, uint32_t time)
+{
+    extern int16_t mCASDelayGobjID;
+    extern uint32_t mCASDelayTime;
+    extern uint32_t mCASDelayStartTime;
+    extern uint32_t gSystemTick[];
+    mCASDelayGobjID = id;
+    mCASDelayTime = time;
+    mCASDelayStartTime = gSystemTick[0];
+}
+
+/* PlayerConfirmOrders: retail 0x80027D3C, 104 bytes; prototype 0x800291E4 (SIPHON.MAP). */
+void PlayerConfirmOrders(void)
+{
+    extern int32_t gPlayerOffset;
+    extern uint8_t gPlayerRadioFlag;
+    extern uint8_t SfConfirmOrdersXAList[];
+    extern void SysStopXA(void);
+    extern void SysSoundPlayRandXA(void *list);
+    extern void SysPostMessage(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f, int32_t g, int32_t h);
+    SysStopXA();
+    SysSoundPlayRandXA(SfConfirmOrdersXAList);
+    if (gPlayerRadioFlag)
+        SysPostMessage(44, 4, gPlayerOffset, gPlayerOffset, 0, 0, 0, 0);
+}
+
+/* PlayerFailMission: retail 0x80027DA4, 40 bytes; prototype 0x8002924C (SIPHON.MAP). */
+void PlayerFailMission(void)
+{
+    extern uint8_t SfFailMissionXAList[];
+    extern void SysSoundPlayRandXA(void *list);
+    SysSoundPlayRandXA(SfFailMissionXAList);
+}
+
+/* WeaponPlayReloadSndCASAnimCB: retail 0x80046468, 232 bytes; prototype 0x80047438 (SIPHON.MAP). */
+void WeaponPlayReloadSndCASAnimCB(int16_t id, int32_t unused, int32_t empty)
+{
+    extern SfLevelObjectRecord76 * gameObjectsInfo;
+    extern int32_t gPlayerOffset;
+    extern int32_t gCurrentWeapon[];
+    extern void SysPlaySong(int32_t channel, int32_t song, void *gobj, int32_t flags);
+    SF_FAR_ALIAS(SfLevelObjectRecord76 *, records, gameObjectsInfo);
+    SF_FAR_ALIAS(int32_t, player, gPlayerOffset);
+    SF_NEAR_ALIAS(int32_t, weapon, gCurrentWeapon);
+    uint8_t *gobj = *(uint8_t **)((uint8_t *)&(*records)[id] + 52);
+    int32_t type;
+    (void)unused;
+    if (*(int16_t *)(gobj + 2) != *player) {
+        uint8_t *record = (uint8_t *)((uintptr_t)(*(int16_t *)(gobj + 2) * 76) + (uintptr_t)*records);
+        type = record[36];
+        if (type == 0) {
+            uint32_t bits = *(uint32_t *)(record + 36) & 0x3000;
+            if (bits != 0x1000)
+                type = bits == 0x2000 ? 20 : 0;
+            else
+                type = 19;
+        }
+    } else {
+        type = SF_NEAR(weapon);
+    }
+    if (type == 6 || type == 7) {
+        if (empty)
+            return;
+        SysPlaySong(1, 14, gobj, 0);
+    } else {
+        SysPlaySong(1, 19, gobj, 0);
+    }
+}
+
+/* NPCGetGrenadeLink: retail 0x8005BA6C, 264 bytes; prototype 0x8005CA3C (SIPHON.MAP). */
+int32_t NPCGetGrenadeLink(uint8_t * npc)
+{
+    extern uint8_t * pathInfo;
+    extern int32_t pcPos[4];
+    extern int32_t grenadePos[4];
+    typedef struct PathPoint { int16_t x, y, z; uint16_t flags; int8_t links[3]; uint8_t pad; } PathPoint;
+    uint8_t *ai = *(uint8_t **)(npc + 28);
+    int32_t result = -1;
+    int32_t i;
+    for (i = 0; i < 3; i++) {
+        int32_t link = i[((PathPoint *)pathInfo)[ai[67]].links];
+        if (link >= 0 && ((((PathPoint *)pathInfo)[link].flags & 0xf00) >> 8) == 1) {
+            int32_t dist;
+            grenadePos[0] = ((PathPoint *)pathInfo)[link].x;
+            grenadePos[1] = ((PathPoint *)pathInfo)[link].y;
+            grenadePos[2] = ((PathPoint *)pathInfo)[link].z;
+            EGSGeometry_GetFuzzyDistancePoint2Point((uint32_t)(uintptr_t)pcPos, (uint32_t)(uintptr_t)grenadePos, (uint32_t)(uintptr_t)&dist);
+            if (dist < 768) {
+                result = link;
+                break;
+            }
+        }
+    }
+    return result;
+}
+
+/* SysUnhalt: retail 0x80016220, 44 bytes; prototype 0x80015DA0 (SIPHON.MAP). */
+void SysUnhalt(void)
+{
+    extern uint8_t gSysHaltState;
+    extern void UnpauseTerrainStream(void);
+    extern void SysStatePop(void);
+    UnpauseTerrainStream();
+    SysStatePop();
+    gSysHaltState = 0;
+}
+
+/* SysGetMovieStatus: retail 0x8001624C, 16 bytes; prototype 0x80015DCC (SIPHON.MAP). */
+uint8_t SysGetMovieStatus(void)
+{
+    extern uint8_t SfMovieStatus;
+    return SfMovieStatus;
+}
+
+/* DataStreamCallback: retail 0x8008250C, 92 bytes; prototype 0x80081D78 (SIPHON.MAP). */
+void DataStreamCallback(uint32_t * request)
+{
+    extern uint8_t tcOverlay;
+    void (*callback)(uint32_t) = (void (*)(uint32_t))(uintptr_t)request[5];
+    if (callback != 0)
+        callback(request[6]);
+    if ((request[6] >> 24) == 0xFF)
+        tcOverlay = (uint8_t)request[6];
+}
+
+/* DataStream: retail 0x80082568, 164 bytes; prototype 0x80081DD4 (SIPHON.MAP). */
+void DataStream(uint32_t destination, int32_t sector, uint32_t sectors, uint32_t context, uint32_t completion)
+{
+    extern uint32_t gCurrentStreamReq;
+    extern const char SfStreamSourceFile[];
+    extern void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
+    extern uint32_t *StreamRequest(uint32_t destination, int32_t sector, uint32_t sectors, int32_t flags, void *callback, uint32_t context);
+    extern void DataStreamCallback(uint32_t *request);
+    if (gCurrentStreamReq == 0xCACACACA)
+        EGSDebugAssert(1, 0, SfStreamSourceFile, 138);
+    StreamRequest(destination, sector, sectors, 0, (void *)DataStreamCallback, context)[5] = completion;
+}
+
+/* ObjectRemoveAndIgnoreBulletHoles: retail 0x8002A404, 52 bytes; prototype 0x8002B438 (SIPHON.MAP). */
+void ObjectRemoveAndIgnoreBulletHoles(uint8_t * object)
+{
+    extern void EGSDisplayRemoveDamage(void *object);
+    if (object[32] & 0x80) {
+        object[32] &= 0x7f;
+        EGSDisplayRemoveDamage(object);
+    }
+}
+
+/* ObjectReplaceSector: retail 0x8002A438, 240 bytes; prototype 0x8002B46C (SIPHON.MAP). */
+void ObjectReplaceSector(uint8_t * object)
+{
+    extern uint8_t * gLevData;
+    extern int16_t gGabeSector;
+    extern uint8_t * objActivationList;
+    typedef struct ActivationList { int32_t count; uint8_t **objects; } ActivationList;
+    extern int32_t TerrainGetOriginalId(int32_t sector);
+    extern void TerrainReplaceSector(int32_t sector, int32_t id);
+    uint8_t *sectors = gLevData + 108;
+    int32_t j = 0;
+    int32_t sector;
+    do {
+        sector = *(gGabeSector * 15 + sectors + j + 36);
+        if (sector != 254) {
+            ActivationList *list;
+            int32_t i;
+            if (sector == 255)
+                sector = gGabeSector;
+            list = &((ActivationList *)objActivationList)[sector];
+            for (i = 0; i < list->count; i++) {
+                if (object == *(uint8_t **)(list->objects[i] + 52)) {
+                    TerrainReplaceSector(sector, TerrainGetOriginalId(sector) + 1);
+                    return;
+                }
+            }
+        }
+        j++;
+    } while (sector != gGabeSector);
+}
+
+/* SysSoundSetShootingExciteLevel: retail 0x8006D388, 52 bytes; prototype 0x8006B63C (SIPHON.MAP). */
+void SysSoundSetShootingExciteLevel(void)
+{
+    extern uint8_t SfSoundExciteShootByte;
+    extern void EGSDisplayQueueInterrupt(void *callback, int32_t frames, int32_t arg);
+    extern void iSndExciteShootCB(void);
+    SfSoundExciteShootByte = 1;
+    EGSDisplayQueueInterrupt((void *)iSndExciteShootCB, 10, 0);
+}
+
+/* SysSoundSetChaseExciteLevel: retail 0x8006D3BC, 12 bytes; prototype 0x8006B670 (SIPHON.MAP). */
+void SysSoundSetChaseExciteLevel(int32_t level)
+{
+    extern int32_t SfSoundExciteChaseLevel;
+    SfSoundExciteChaseLevel = level;
+}
+
+/* SfSoundPlayExciteSong: retail 0x8006D3C8, 44 bytes; no prototype map counterpart (authored name). */
+void SfSoundPlayExciteSong(void)
+{
+    extern int32_t SfSoundExciteSongChannel;
+    extern int32_t SfSoundExciteSongId;
+    extern void SysPlaySong(int32_t channel, int32_t song, void *gobj, int32_t flags);
+    SysPlaySong(SfSoundExciteSongChannel, SfSoundExciteSongId, 0, 0);
+}
+
+/* SfSoundRequestExcite: retail 0x8006D3F4, 20 bytes; no prototype map counterpart (authored name). */
+void SfSoundRequestExcite(void)
+{
+    extern uint8_t SfSoundExciteRequest;
+    SfSoundExciteRequest = 1;
+}
+
+/* TerrainReplaceSector: retail 0x80081F6C, 216 bytes; prototype 0x80081824 (SIPHON.MAP). */
+void TerrainReplaceSector(int32_t sector, int32_t id)
+{
+    extern uint8_t * objActivationList;
+    extern uint8_t * gSectorMap;
+    extern uint8_t * generatorActivationList;
+    typedef struct SectorMap { int32_t opaque_00; uint8_t opaque_04[5]; uint8_t id; uint8_t opaque_0a[2]; int32_t opaque_0c; } SectorMap;
+    typedef struct ActivationList { int32_t count; uint8_t **objects; } ActivationList;
+    extern void DeactivateSector(int32_t index);
+    extern void FlushSectorFromCache(int32_t index);
+    extern void ActivateSector(int32_t index, int32_t flags);
+    DeactivateSector(sector);
+    FlushSectorFromCache(sector);
+    ((SectorMap *)gSectorMap)[sector] = ((SectorMap *)gSectorMap)[id];
+    ((SectorMap *)gSectorMap)[sector].id = (uint8_t)sector;
+    ((ActivationList *)objActivationList)[sector] = ((ActivationList *)objActivationList)[id];
+    ((ActivationList *)generatorActivationList)[sector] = ((ActivationList *)generatorActivationList)[id];
+    ActivateSector(sector, 1);
+}
+
+/* GENObjDispatch: retail 0x8002B2C0, 204 bytes; prototype 0x8002E03C (SIPHON.MAP). */
+void GENObjDispatch(uint8_t * message)
+{
+    extern SfLevelObjectRecord76 * gameObjectsInfo;
+    extern void CobjAddBulletCollisionBoxGobj(void *gobj, int32_t a, int32_t b, int32_t c);
+    extern void CobjRemoveBulletCollisionBoxGobj(void *gobj);
+    extern void GENObjInit(void *gobj);
+    uint8_t *gobj = *(uint8_t **)((uint8_t *)&gameObjectsInfo[*(int32_t *)(message + 8)] + 52);
+    switch (*(uint16_t *)message) {
+    case 6:
+        CobjAddBulletCollisionBoxGobj(gobj, 1, 0, 0);
+        CobjAddCollisionBoxGobj((SfCollisionBoxOwner12 *)gobj, 1, 0, 1, 0);
+        break;
+    case 5:
+        CobjRemoveBulletCollisionBoxGobj(gobj);
+        CobjRemoveCollisionBoxGobj((SfCollisionBoxOwner12 *)gobj);
+        break;
+    case 2:
+        GENObjInit(gobj);
+        break;
+    }
+}
+
+/* WeaponAdd: retail 0x8004532C, 120 bytes; prototype 0x800462C4 (SIPHON.MAP). */
+void WeaponAdd(int32_t weapon, int32_t ammo)
+{
+    extern uint32_t gWeaponsAvailable[];
+    extern void WeaponAddAmmo(int32_t weapon, int32_t ammo);
+    SF_BIT_ARRAY_SET(gWeaponsAvailable, weapon);
+    if (ammo)
+        WeaponAddAmmo(weapon, ammo);
+}
+
+/* WeaponRemove: retail 0x800453A4, 180 bytes; prototype 0x8004633C (SIPHON.MAP). */
+void WeaponRemove(int32_t weapon)
+{
+    extern uint8_t * gObjPlayer;
+    extern int32_t gCurrentWeapon[];
+    extern uint32_t gWeaponsAvailable[];
+    extern uint16_t gWeaponState[][2];
+    extern int32_t WeaponGetNextID(int32_t weapon);
+    extern void WeaponSelect(void *gobj, int32_t weapon, int32_t flags);
+    SF_NEAR_ALIAS(int32_t, current, gCurrentWeapon);
+    uint16_t *state = gWeaponState[weapon];
+    if (SF_NEAR(current) == weapon) {
+        SF_FAR_ALIAS(uint8_t *, player, gObjPlayer);
+        WeaponSelect(*player, WeaponGetNextID(weapon), 0);
+    }
+    state[0] = 0;
+    state[1] = 0;
+    SF_BIT_ARRAY_CLEAR(gWeaponsAvailable, weapon);
+}
+
+/* WeaponSpecialUse: retail 0x80045458, 108 bytes; prototype 0x800463F0 (SIPHON.MAP). */
+void WeaponSpecialUse(int32_t weapon)
+{
+    extern uint8_t gWeaponInfo[32];
+    extern int32_t gCurrentWeapon[];
+    extern uint16_t gWeaponState[][2];
+    extern void InterfaceWeaponDisplayUpdate(void);
+    SF_NEAR_ALIAS(int32_t, current, gCurrentWeapon);
+    uint16_t *state = gWeaponState[weapon];
+    if (gWeaponInfo[weapon * 32 + 9] == 0 && state[1] != 0) {
+        state[1]--;
+        if (weapon == SF_NEAR(current))
+            InterfaceWeaponDisplayUpdate();
+    }
+}
+
+/* CASSetAnimFrame: retail 0x80028B98, 228 bytes; prototype 0x80029FF0 (SIPHON.MAP). */
+void CASSetAnimFrame(int32_t id, int32_t anim, int32_t frame)
+{
+    extern SfLevelObjectRecord76 * gameObjectsInfo;
+    extern void EGSDisplayHAStartUnique(void *animation, int32_t anim, int32_t flags);
+    extern void EGSDisplayHASetCurrentFrame(void *animation, int32_t anim, int32_t frame);
+    extern void EGSDisplayAnimateHMD(void *animation);
+    extern void EGSFrameUpdateHierarchy(void *frame);
+    uint8_t *gobj = *(uint8_t **)((uint8_t *)&gameObjectsInfo[id] + 52);
+    EGSDisplayHAStartUnique(*(uint8_t **)(gobj + 8), anim, 0);
+    EGSDisplayHASetCurrentFrame(*(uint8_t **)(gobj + 8), anim, frame);
+    if ((*(uint8_t **)(gobj + 8))[8] & 0x10) {
+        EGSDisplayAnimateHMD(*(uint8_t **)(gobj + 8));
+        EGSFrameUpdateHierarchy(*(void **)(*(uint8_t **)(gobj + 8) + 12));
+        (*(uint8_t **)(gobj + 8))[8] |= 4;
+        (*(uint8_t **)(gobj + 8))[8] &= ~0x10;
+    }
+}
+
+/* NPCOpenDoor: retail 0x8005B640, 216 bytes; prototype 0x8005C80C (SIPHON.MAP). */
+void NPCOpenDoor(uint8_t * npc)
+{
+    extern SfLevelObjectRecord76 * gameObjectsInfo;
+    extern void CASRequestAction(int32_t id, int32_t action);
+    uint8_t *record = (uint8_t *)((uintptr_t)(*(int16_t *)(npc + 2) * 76) + (uintptr_t)gameObjectsInfo);
+    uint8_t *door = *(uint8_t **)((uint8_t *)&gameObjectsInfo[*(int32_t *)(record + 48)] + 52);
+    if (door != 0 && !(door[0] & 0x20)) {
+        int32_t *vector = *(int32_t **)(npc + 28);
+        EGSGeometryFIX_VectorGetAngleFromXZPlane((SfOffset4 *)vector, (uint32_t *)(*(uint8_t **)(npc + 12) + 192));
+        *(int32_t *)(*(uint8_t **)(npc + 12) + 196) = ratan2((*(int32_t **)(npc + 28))[0], (*(int32_t **)(npc + 28))[2]);
+        *(int32_t *)(*(uint8_t **)(npc + 12) + 200) = 0;
+        CASRequestAction(*(int16_t *)(npc + 2), 48);
+    }
+}
+
+/* SysSoundSetStereoFlag: retail 0x8006B7EC, 44 bytes; prototype 0x8006A498 (SIPHON.MAP). */
+void SysSoundSetStereoFlag(int32_t flag)
+{
+    extern uint8_t SfSoundStereoFlag;
+    extern void SetStereoMode(int32_t mode);
+    SetStereoMode(flag);
+    SfSoundStereoFlag = (uint8_t)flag;
+}
+
+/* SysSoundGetStereoFlag: retail 0x8006B818, 12 bytes; prototype 0x8006A4C4 (SIPHON.MAP). */
+uint8_t SysSoundGetStereoFlag(void)
+{
+    extern uint8_t SfSoundStereoFlag;
+    return SfSoundStereoFlag;
+}
+
+/* SysSaveScreen: retail 0x80016128, 56 bytes; prototype 0x80015CD0 (SIPHON.MAP). */
+void SysSaveScreen(void)
+{
+    extern void GameSysSetLetterBoxMode(int32_t mode);
+    extern void PauseTerrainStream(void);
+    extern void SysStatePush(int32_t state);
+    extern void TitleSaveScreen(void);
+    GameSysSetLetterBoxMode(3);
+    PauseTerrainStream();
+    SysStatePush(4);
+    TitleSaveScreen();
+}
+
+/* LevelObjectivesIncomplete: retail 0x80017B38, 120 bytes; prototype 0x80017874 (SIPHON.MAP). */
+void LevelObjectivesIncomplete(const char * message)
+{
+    extern uint32_t gExeTick;
+    extern uint32_t mNextTickAllowMsgIncompleteObjectives;
+    extern size_t strlen(const char *text);
+    extern void TextStatusMessage(const char *text, int32_t duration);
+    SF_FAR_ALIAS(uint32_t, tick, gExeTick);
+    if (*tick > mNextTickAllowMsgIncompleteObjectives) {
+        SF_FAR_ALIAS(uint32_t, now, gExeTick);
+        int32_t duration = (int32_t)strlen(message) * 2 + 24;
+        mNextTickAllowMsgIncompleteObjectives = *now + duration + 16;
+        SetNextTickAllowMsgLongText(mNextTickAllowMsgIncompleteObjectives);
+        TextStatusMessage(message, duration);
+    }
+}
+
+/* CollisionDetectorCreate: retail 0x8006E438, 108 bytes; prototype 0x8006E7A0 (SIPHON.MAP). */
+int32_t CollisionDetectorCreate(void ** detector, int32_t a, int32_t b)
+{
+    extern void *EGSMemMalloc(uint32_t size);
+    extern void CollisionDetectorInitParams(void *detector, int32_t a, int32_t b);
+    if (detector != 0) {
+        *detector = EGSMemMalloc(376);
+        if (*detector != 0) {
+            CollisionDetectorInitParams(*detector, a, b);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+/* CollisionGobjGetPushDetectorList: retail 0x8006E4A4, 88 bytes; prototype 0x8006E80C (SIPHON.MAP). */
+int32_t CollisionGobjGetPushDetectorList(void * gobj, void ** list)
+{
+    extern uint8_t CollisionGobjGetInfo(void *gobj, uint8_t **info);
+    uint8_t *info;
+    uint8_t found = CollisionGobjGetInfo(gobj, &info);
+    if (info == 0 || !found)
+        return 0;
+    *list = *(void **)(info + 56);
+    return 1;
+}
+
+/* NPCOpenDoorMessage: retail 0x8005B718, 152 bytes; prototype 0x8005C8E4 (SIPHON.MAP). */
+void NPCOpenDoorMessage(int16_t * npc)
+{
+    extern SfLevelObjectRecord76 * gameObjectsInfo;
+    extern void SysPostMessage(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f, int32_t g, int32_t h);
+    int32_t door = *(int32_t *)((uint8_t *)&gameObjectsInfo[npc[1]] + 48);
+    uint8_t *gobj = *(uint8_t **)((uint8_t *)&gameObjectsInfo[door] + 52);
+    if (gobj != 0 && !(gobj[0] & 0x20))
+        SysPostMessage(24, 3, npc[1], door, 0, 0, 0, 0);
+}
+
+/* ObjectDoQuip: retail 0x8002D224, 164 bytes; prototype 0x8002C758 (SIPHON.MAP). */
+uint16_t ObjectDoQuip(int32_t id)
+{
+    extern SfLevelObjectRecord76 * gameObjectsInfo;
+    extern int16_t gSysInfo;
+    extern int32_t gPlayerOffset;
+    extern void SysSoundQueueXA(int32_t level, int32_t quip);
+    extern void SysSoundPlayQueuedXA(int32_t channel, int32_t gobj);
+    extern uint16_t StringContactMeiXingMsg(void);
+    uint16_t result = 0xffff;
+    int32_t quip = *(int32_t *)((uint8_t *)&gameObjectsInfo[id] + 40);
+    if (quip > 100) {
+        SysSoundQueueXA(gSysInfo, quip - 100);
+        SysSoundPlayQueuedXA(-1, gPlayerOffset);
+    } else if (quip > 0) {
+        SysSoundQueueXA(gSysInfo, quip);
+        result = StringContactMeiXingMsg();
+    }
+    return result;
+}
+
+/* InterfaceHealthMeterTexture: retail 0x8003FD24, 172 bytes; prototype 0x80040128 (SIPHON.MAP). */
+void InterfaceHealthMeterTexture(uint8_t * texture)
+{
+    extern int16_t SfHealthMeterRect[4];
+    extern int16_t SfHealthMeterClut[256];
+#ifdef SF_PS1_MATCHING
+    extern void *memcpy(void *dest, const void *source, size_t size);
+#define SF_METER_COPY memcpy
+#else
+#define SF_METER_COPY(dest, source, size) do { \
+        volatile uint8_t *d_ = (volatile uint8_t *)(dest); \
+        const uint8_t *s_ = (const uint8_t *)(source); \
+        size_t n_ = (size); \
+        while (n_--) \
+            *d_++ = *s_++; \
+    } while (0)
+#endif
+    int16_t *clut;
+    int32_t i;
+    SfHealthMeterRect[0] = *(int16_t *)(texture + 28);
+    SfHealthMeterRect[1] = *(int16_t *)(texture + 30);
+    SfHealthMeterRect[2] = *(int16_t *)(texture + 32);
+    SfHealthMeterRect[3] = *(int16_t *)(texture + 34);
+    SF_METER_COPY(SfHealthMeterClut, *(void **)(texture + 36), (size_t)(SfHealthMeterRect[2] * 2));
+    clut = SfHealthMeterClut;
+    for (i = 0; i < 256; i++, clut++) {
+        if (*clut & 0x7FFF)
+            *clut = (int16_t)(*clut | 0x8000);
+    }
+    SfHealthMeterClut[205] = (int16_t)(SfHealthMeterClut[205] & 0x7FFF);
+#undef SF_METER_COPY
 }

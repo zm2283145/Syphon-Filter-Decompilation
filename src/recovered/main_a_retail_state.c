@@ -29,7 +29,6 @@ int32_t SfParticleAngle2;
 int8_t SfSoundMasterVolume[16];
 uint8_t gWeaponInfo[32];
 uint32_t gSniperModeWords[1];
-int32_t gCurrentWeapon[1];
 uint32_t SfParticleLife;
 uint32_t SfParticleColor;
 uint32_t SfParticleColorAux;
@@ -118,6 +117,51 @@ int32_t gNumTerrainDataBlocks;
 int32_t gTUTime;
 int32_t gTerrainCacheInactiveBlocks;
 int32_t gTerrainCacheFreeBlocks;
+uint32_t mCASGobjList[1];
+int16_t mCASDelayGobjID;
+uint32_t mCASDelayTime;
+uint32_t mCASDelayStartTime;
+uint32_t gSystemTick[1];
+uint8_t gPlayerRadioFlag;
+uint8_t SfConfirmOrdersXAList[4];
+uint8_t SfFailMissionXAList[4];
+uint8_t * pathInfo;
+int32_t pcPos[4];
+int32_t grenadePos[4];
+uint8_t gSysHaltState;
+uint8_t SfMovieStatus;
+uint8_t tcOverlay;
+uint32_t gCurrentStreamReq;
+const char SfStreamSourceFile[44] = "s/stream.c";
+int16_t gGabeSector;
+uint8_t * objActivationList;
+int32_t SfSoundExciteChaseLevel;
+int32_t SfSoundExciteSongChannel;
+int32_t SfSoundExciteSongId;
+uint8_t SfSoundExciteRequest;
+uint8_t * gSectorMap;
+uint8_t * generatorActivationList;
+int32_t gCurrentWeapon[1];
+uint32_t sf_draft_call(uint32_t target, uint32_t argc, const uint32_t *args);
+void GENObjInit(void *gobj)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)gobj;
+    (void)sf_draft_call(0x8014F6D0u, 1u, args);
+}
+void GENObjInit(void *gobj);
+uint32_t gWeaponsAvailable[2];
+uint16_t gWeaponState[32][2];
+uint8_t SfSoundStereoFlag;
+uint32_t sf_draft_call(uint32_t target, uint32_t argc, const uint32_t *args);
+void TitleSaveScreen(void)
+{
+    (void)sf_draft_call(0x8014A430u, 0u, 0);
+}
+void TitleSaveScreen(void);
+uint32_t mNextTickAllowMsgIncompleteObjectives;
+int16_t SfHealthMeterRect[4];
+int16_t SfHealthMeterClut[256];
 uint32_t sf_draft_call(uint32_t target, uint32_t argc, const uint32_t *args);
 void SHReq(int32_t a0, uint32_t a1)
 {
@@ -314,16 +358,6 @@ int32_t CdPosToInt(void * a0)
     uint32_t args[1];
     args[0] = (uint32_t)(uintptr_t)a0;
     return (int32_t)(uintptr_t)sf_draft_call(0x800EDB24u, 1u, args);
-}
-void * DataStream(uint32_t a0, int32_t a1, uint32_t a2, uint32_t a3, uint32_t a4)
-{
-    uint32_t args[5];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    args[3] = (uint32_t)(uintptr_t)a3;
-    args[4] = (uint32_t)(uintptr_t)a4;
-    return (void *)(uintptr_t)sf_draft_call(0x80082568u, 5u, args);
 }
 int32_t EGSHogGetBlockInfoFromHeader(void * a0, const char * a1, uint32_t * a2, uint32_t * a3)
 {
@@ -562,13 +596,6 @@ void * iParticleExplosion(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_
     args[6] = (uint32_t)(uintptr_t)a6;
     return (void *)(uintptr_t)sf_draft_call(0x8004F378u, 7u, args);
 }
-int32_t CASRequestAction(int32_t a0, int32_t a1)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    return (int32_t)(uintptr_t)sf_draft_call(0x80028F3Cu, 2u, args);
-}
 void EGSFrameLookAtPoint(void * a0, int32_t a1, int32_t * a2, int32_t a3)
 {
     uint32_t args[4];
@@ -591,4 +618,219 @@ int32_t EGSTextureLoad(SfSpriteRecord44 * a0)
     uint32_t args[1];
     args[0] = (uint32_t)(uintptr_t)a0;
     return (int32_t)(uintptr_t)sf_draft_call(0x800DDF84u, 1u, args);
+}
+uint32_t iCASRequest(uint8_t * a0, int32_t a1)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    return (uint32_t)(uintptr_t)sf_draft_call(0x80028F04u, 2u, args);
+}
+void SysStopXA(void)
+{
+    (void)sf_draft_call(0x8006C7CCu, 0u, 0);
+}
+void SysSoundPlayRandXA(void * a0)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    (void)sf_draft_call(0x8006CB54u, 1u, args);
+}
+void SysPlaySong(int32_t a0, int32_t a1, void * a2, int32_t a3)
+{
+    uint32_t args[4];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    args[3] = (uint32_t)(uintptr_t)a3;
+    (void)sf_draft_call(0x8006BC98u, 4u, args);
+}
+void SysStatePop(void)
+{
+    (void)sf_draft_call(0x80016094u, 0u, 0);
+}
+void EGSDebugAssert(int32_t a0, int32_t a1, const char * a2, int32_t a3)
+{
+    uint32_t args[4];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    args[3] = (uint32_t)(uintptr_t)a3;
+    (void)sf_draft_call(0x800DDC34u, 4u, args);
+}
+uint32_t * StreamRequest(uint32_t a0, int32_t a1, uint32_t a2, int32_t a3, void * a4, uint32_t a5)
+{
+    uint32_t args[6];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    args[3] = (uint32_t)(uintptr_t)a3;
+    args[4] = (uint32_t)(uintptr_t)a4;
+    args[5] = (uint32_t)(uintptr_t)a5;
+    return (uint32_t *)(uintptr_t)sf_draft_call(0x800823B0u, 6u, args);
+}
+void EGSDisplayRemoveDamage(void * a0)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    (void)sf_draft_call(0x800CD1ECu, 1u, args);
+}
+int32_t TerrainGetOriginalId(int32_t a0)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    return (int32_t)(uintptr_t)sf_draft_call(0x800820B8u, 1u, args);
+}
+void EGSDisplayQueueInterrupt(void * a0, int32_t a1, int32_t a2)
+{
+    uint32_t args[3];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    (void)sf_draft_call(0x800C8A9Cu, 3u, args);
+}
+void FlushSectorFromCache(int32_t a0)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    (void)sf_draft_call(0x80081E80u, 1u, args);
+}
+void ActivateSector(int32_t a0, int32_t a1)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    (void)sf_draft_call(0x80081A30u, 2u, args);
+}
+void CobjAddBulletCollisionBoxGobj(void * a0, int32_t a1, int32_t a2, int32_t a3)
+{
+    uint32_t args[4];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    args[3] = (uint32_t)(uintptr_t)a3;
+    (void)sf_draft_call(0x80073CD8u, 4u, args);
+}
+void CobjRemoveBulletCollisionBoxGobj(void * a0)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    (void)sf_draft_call(0x80073DF8u, 1u, args);
+}
+void WeaponAddAmmo(int32_t a0, int32_t a1)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    (void)sf_draft_call(0x80045554u, 2u, args);
+}
+int32_t WeaponGetNextID(int32_t a0)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    return (int32_t)(uintptr_t)sf_draft_call(0x80045A84u, 1u, args);
+}
+void WeaponSelect(void * a0, int32_t a1, int32_t a2)
+{
+    uint32_t args[3];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    (void)sf_draft_call(0x80045E24u, 3u, args);
+}
+void InterfaceWeaponDisplayUpdate(void)
+{
+    (void)sf_draft_call(0x8003FDD0u, 0u, 0);
+}
+void EGSDisplayHAStartUnique(void * a0, int32_t a1, int32_t a2)
+{
+    uint32_t args[3];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    (void)sf_draft_call(0x800CB664u, 3u, args);
+}
+void EGSDisplayHASetCurrentFrame(void * a0, int32_t a1, int32_t a2)
+{
+    uint32_t args[3];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    (void)sf_draft_call(0x800CD230u, 3u, args);
+}
+void EGSDisplayAnimateHMD(void * a0)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    (void)sf_draft_call(0x800D0DA8u, 1u, args);
+}
+void EGSFrameUpdateHierarchy(void * a0)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    (void)sf_draft_call(0x800C777Cu, 1u, args);
+}
+void SetStereoMode(int32_t a0)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    (void)sf_draft_call(0x800C3A8Cu, 1u, args);
+}
+void GameSysSetLetterBoxMode(int32_t a0)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    (void)sf_draft_call(0x80016F90u, 1u, args);
+}
+void SysStatePush(int32_t a0)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    (void)sf_draft_call(0x80016020u, 1u, args);
+}
+void TextStatusMessage(const char * a0, int32_t a1)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    (void)sf_draft_call(0x80085D04u, 2u, args);
+}
+void * EGSMemMalloc(uint32_t a0)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    return (void *)(uintptr_t)sf_draft_call(0x800DE414u, 1u, args);
+}
+void CollisionDetectorInitParams(void * a0, int32_t a1, int32_t a2)
+{
+    uint32_t args[3];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    (void)sf_draft_call(0x8006E28Cu, 3u, args);
+}
+uint8_t CollisionGobjGetInfo(void * a0, void * a1)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    return (uint8_t)(uintptr_t)sf_draft_call(0x8006E084u, 2u, args);
+}
+void SysSoundQueueXA(int32_t a0, int32_t a1)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    (void)sf_draft_call(0x8006C9D4u, 2u, args);
+}
+void SysSoundPlayQueuedXA(int32_t a0, int32_t a1)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    (void)sf_draft_call(0x8006CA74u, 2u, args);
+}
+uint16_t StringContactMeiXingMsg(void)
+{
+    return (uint16_t)(uintptr_t)sf_draft_call(0x8008BBCCu, 0u, 0);
 }
