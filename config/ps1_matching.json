@@ -6572,6 +6572,27 @@
       "compiler": "gcc-2.7.2-psx",
       "target_sha256": "cc69a0a43eaa76b29ccb003e6c6167945964329cca862e2a78b17d8e7b8e941e",
       "prototype": "0x8002BB20"
+    },
+    {
+      "name": "PlayerClimbDownCAS",
+      "address": "0x80024E84",
+      "size": 272,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "609fdfc4eada87d7a3c1e5f702cf63bb31c92a770ce7adfe047d06f59b8289e1",
+      "prototype": "0x80026A0C"
+    },
+    {
+      "name": "SniperUpdate",
+      "address": "0x80030574",
+      "size": 272,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerOffset,gameObjectsInfo"
+      ],
+      "target_sha256": "bd12373a3ecae3f2917e46d7f1f646c1f31e33bb6c5bd2df1231efee8550ed16",
+      "prototype": "0x800311F4"
     }
   ],
   "external_functions": [
@@ -8141,6 +8162,16 @@
     {
       "name": "EGSDisplaySetFlashTime",
       "address": "0x800CC790",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "CollisionGobjReleaseModeGrabCAS",
+      "address": "0x8006F854",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "SniperCheckLOS",
+      "address": "0x8002FF6C",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     }
   ],
@@ -10844,6 +10875,28 @@
       "size": 16,
       "access_width": 4,
       "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "mSniperCameraIsActive",
+      "address": "0x80115E8C",
+      "prototype": "0x8010F804",
+      "size": 1,
+      "access_width": 1,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfSniperViewFlagA",
+      "address": "0x80115E88",
+      "size": 2,
+      "access_width": 2,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfSniperViewFlagB",
+      "address": "0x80115E8A",
+      "size": 2,
+      "access_width": 2,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

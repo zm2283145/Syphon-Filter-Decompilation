@@ -190,6 +190,9 @@ SF_API extern int32_t gTerrSectorCount;
 SF_API extern uint8_t mShootReqFlag;
 SF_API extern int32_t gExploShakeVector[4];
 SF_API extern int32_t gExploDir[4];
+SF_API extern uint8_t mSniperCameraIsActive;
+SF_API extern int16_t SfSniperViewFlagA; /* AUTHORED name */
+SF_API extern int16_t SfSniperViewFlagB; /* AUTHORED name */
 SF_API void SYSGameInit(void);
 SF_API void SYSCameraInit(void);
 SF_API void * LevelSetEOLCallback(void * callback);
@@ -499,5 +502,9 @@ SF_API void ObjectBigExplosionFX(int16_t id, int32_t *position, int32_t radius, 
 SF_API void ParticleExplosion(int32_t particle_group, int32_t *position, int32_t *direction, int32_t radius, int32_t count);
 SF_API void EGSDisplaySetFlashTime(int32_t frames);
 SF_API void ObjectRefMultiSYSPOSTMSG0(int16_t id, uint8_t type, uint8_t message);
+SF_API void PlayerClimbDownCAS(int16_t id, int32_t message);
+SF_API void SniperUpdate(void);
+SF_API void CollisionGobjReleaseModeGrabCAS(int16_t id, int32_t message);
+SF_API void SniperCheckLOS(void *gobj);
 
 #endif

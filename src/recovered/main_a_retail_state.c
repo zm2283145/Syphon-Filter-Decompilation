@@ -50,6 +50,9 @@ int32_t gTerrSectorCount;
 uint8_t mShootReqFlag;
 int32_t gExploShakeVector[4];
 int32_t gExploDir[4];
+uint8_t mSniperCameraIsActive;
+int16_t SfSniperViewFlagA;
+int16_t SfSniperViewFlagB;
 void *losBlocker;
 void (*drawFunc[5])(void *);
 void (*updateFunc[9])(void *);
@@ -1037,4 +1040,17 @@ void EGSDisplaySetFlashTime(int32_t frames)
     uint32_t args[1];
     args[0] = (uint32_t)frames;
     (void)sf_draft_call(0x800CC790u, 1u, args);
+}
+void CollisionGobjReleaseModeGrabCAS(int16_t id, int32_t message)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)id;
+    args[1] = (uint32_t)message;
+    (void)sf_draft_call(0x8006F854u, 2u, args);
+}
+void SniperCheckLOS(void *gobj)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)gobj;
+    (void)sf_draft_call(0x8002FF6Cu, 1u, args);
 }

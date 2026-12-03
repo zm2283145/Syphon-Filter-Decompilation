@@ -4867,3 +4867,54 @@ void ObjectRefMultiSYSPOSTMSG0(int16_t id, uint8_t type, uint8_t message)
         }
     } while (more);
 }
+
+/* PlayerClimbDownCAS: retail 0x80024E84, 272 bytes; prototype 0x80026A0C (SIPHON.MAP). */
+void PlayerClimbDownCAS(int16_t id, int32_t message)
+{
+    extern void CollisionGobjReleaseModeGrabCAS(int16_t id, int32_t message);
+    typedef struct { int32_t x, y, z; } SfClimbVector;
+    uint8_t *gobj = *(uint8_t **)((uint8_t *)&gameObjectsInfo[id] + 52);
+    SfClimbVector v;
+#define SF_CLIMB_MATRIX (*(int16_t **)(*(uint8_t **)(gobj + 8) + 12))
+    v.x = SF_CLIMB_MATRIX[2];
+    v.y = SF_CLIMB_MATRIX[5];
+    v.z = SF_CLIMB_MATRIX[8];
+    v.y = -v.y;
+    v.x = -v.x;
+    v.y = -v.y;
+    v.z = -v.z;
+#undef SF_CLIMB_MATRIX
+    EGSGeometryFIX_VectorGetAngleFromXZPlane((SfOffset4 *)&v, (uint32_t *)(*(uint8_t **)(gobj + 12) + 192));
+    *(int32_t *)(*(uint8_t **)(gobj + 12) + 196) = ratan2(v.x, v.z);
+    *(int32_t *)(*(uint8_t **)(gobj + 12) + 200) = 0;
+    CollisionGobjReleaseModeGrabCAS(id, message);
+    CASRequestAction(id, 32);
+}
+
+/* SniperUpdate: retail 0x80030574, 272 bytes; prototype 0x800311F4 (SIPHON.MAP). */
+void SniperUpdate(void)
+{
+    extern uint8_t mSniperCameraIsActive;
+    extern int16_t SfSniperViewFlagA;
+    extern int16_t SfSniperViewFlagB;
+    extern int32_t gPlayerOffset;
+    extern void SniperCheckLOS(void *gobj);
+#ifdef SF_PS1_MATCHING
+    extern uint8_t sfSniperCamFar[] __asm__("gSniperCam");
+#define gSniperCam (*(SfGsCameraDisplayHead *)sfSniperCamFar)
+#endif
+    if (gSniperMode != 0)
+        SniperCheckLOS(*(void **)((uint8_t *)&gameObjectsInfo[gPlayerOffset] + 52));
+    if (mSniperCameraIsActive == 0 && SfSniperViewFlagB != 0 && SfSniperViewFlagA != 0) {
+        mSniperCameraIsActive = 1;
+        CameraActivateAndDisplay((SfCamera *)&gSniperCam, 1);
+    } else if (mSniperCameraIsActive != 0 && (SfSniperViewFlagB == 0 || SfSniperViewFlagA == 0)) {
+        *(int32_t *)(SF_MAIN_A_LAUNDER(&gSniperCam) + 3356) = 827;
+        CameraAccessMoveInfo((SfCamera *)&gSniperCam, 1, 8, 0);
+        mSniperCameraIsActive = 0;
+        CameraActivateAndDisplay((SfCamera *)&gSniperCam, 0);
+    }
+#ifdef SF_PS1_MATCHING
+#undef gSniperCam
+#endif
+}
