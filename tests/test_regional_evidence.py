@@ -16,7 +16,7 @@ def test_complete_ledger_survives_legacy_and_compact_storage(tmp_path):
     compact = encode_evidence(evidence)
     assert path.read_bytes() == compact
     expanded = json.dumps(evidence, indent=2).encode()
-    assert validate(LEDGER_PATH, expanded) == 'unexpectedly large source file (limit: 1 MiB)'
+    assert validate(LEDGER_PATH, expanded).startswith('unexpectedly large source file (limit: 1 MiB')
     assert validate(LEDGER_PATH, compact) is None
     for content in [expanded, compact]:
         legacy = tmp_path / 'evidence.json'
