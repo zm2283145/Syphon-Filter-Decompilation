@@ -3808,3 +3808,418 @@ void ParticleInitEmitterXZPlane(int32_t *p1, int32_t *p2, int32_t *size)
         SfParticleEmitterLineSlope = slope;
     }
 }
+
+/* FindBadCacheEntries: retail 0x8008005C, 208 bytes; prototype 0x8007F7DC (SIPHON.MAP). */
+void FindBadCacheEntries(void)
+{
+    typedef struct { uint8_t opaque_00[12]; int32_t sector; int32_t pending; } SfTerrainCacheBlock;
+    extern int32_t gNumTerrainDataBlocks;
+    extern uint8_t *gTerrainCache;
+#ifdef SF_PS1_MATCHING
+    extern int16_t sfGabeSectorFar[] __asm__("gGabeSector");
+    extern uint8_t *sfLevDataFar[] __asm__("gLevData");
+#define SF_GABE_SECTOR sfGabeSectorFar[0]
+#define SF_LEV_DATA sfLevDataFar[0]
+#else
+#define SF_GABE_SECTOR gGabeSector
+#define SF_LEV_DATA gLevData
+#endif
+    int32_t i;
+    int32_t sector;
+    uint8_t *map = SF_LEV_DATA + (SF_GABE_SECTOR * 15 + 144);
+    for (i = 0; i < gNumTerrainDataBlocks; i++) {
+        SfTerrainCacheBlock *block = &((SfTerrainCacheBlock *)gTerrainCache)[i];
+        sector = block->sector;
+        if (block->pending <= 0 && sector != SF_GABE_SECTOR && !(uint8_t)FindSectorInNewMap((int16_t)sector, map, 1))
+            DeactivateSector(sector);
+    }
+#undef SF_GABE_SECTOR
+#undef SF_LEV_DATA
+}
+
+/* GetFuzzyDistancePoint2Point: retail 0x80079A70, 140 bytes; prototype 0x80079220 (SIPHON.MAP). */
+int32_t GetFuzzyDistancePoint2Point(const int32_t *left, const int32_t *right)
+{
+    int32_t x = left[0] - right[0];
+    int32_t y;
+    int32_t z;
+    int32_t temp;
+    if (x < 0)
+        x = right[0] - left[0];
+    y = left[1] - right[1];
+    if (y < 0)
+        y = right[1] - left[1];
+    z = left[2] - right[2];
+    if (z < 0)
+        z = right[2] - left[2];
+    if (x < y) {
+        temp = x;
+        x = y;
+        y = temp;
+    }
+    if (x < z) {
+        temp = x;
+        x = z;
+        z = temp;
+    }
+    return x + ((y + z) >> 2);
+}
+
+/* GameSysFuzzyDistPt2Pt: retail 0x8007FFD0, 140 bytes; prototype 0x8007F750 (SIPHON.MAP). */
+int32_t GameSysFuzzyDistPt2Pt(const int32_t *left, const int32_t *right)
+{
+    int32_t x = left[0] - right[0];
+    int32_t y;
+    int32_t z;
+    int32_t temp;
+    if (x < 0)
+        x = right[0] - left[0];
+    y = left[1] - right[1];
+    if (y < 0)
+        y = right[1] - left[1];
+    z = left[2] - right[2];
+    if (z < 0)
+        z = right[2] - left[2];
+    if (x < y) {
+        temp = x;
+        x = y;
+        y = temp;
+    }
+    if (x < z) {
+        temp = x;
+        x = z;
+        z = temp;
+    }
+    return x + ((y + z) >> 2);
+}
+
+/* WhereIsThisFilePlease: retail 0x8006AF74, 92 bytes; prototype 0x80069EAC (SIPHON.MAP). */
+int32_t WhereIsThisFilePlease(char *name)
+{
+    typedef struct { uint8_t pos[4]; uint32_t size; char name[16]; } SfCdFile;
+    extern int32_t EGSFileSearchCD(void *entry, const char *name);
+    extern int32_t CDPosToLong(const uint8_t *position);
+#ifdef SF_PS1_MATCHING
+    extern int printf(const char *format, ...);
+#define SF_WHERE_PRINTF printf
+#else
+#define SF_WHERE_PRINTF sf_host_printf_s
+#endif
+    SfCdFile file;
+    int32_t position;
+    if (EGSFileSearchCD(&file, name) != 0) {
+        position = CDPosToLong(file.pos);
+    } else {
+        SF_WHERE_PRINTF("WhereIsThisFilePlease: Error finding file ->%s\n", name);
+        position = 0;
+    }
+    return position;
+#undef SF_WHERE_PRINTF
+}
+
+/* SHReq: retail 0x80081790, 236 bytes; prototype 0x80081038 (SIPHON.MAP). */
+void SHReq(int32_t id, uint32_t active)
+{
+    typedef struct { int16_t id; uint8_t active; uint8_t pad; } SfSHRequest;
+#ifdef SF_PS1_MATCHING
+    extern SfLevelObjectRecord76 *sfObjectsInfoWord[] __asm__("gameObjectsInfo");
+#define SF_OBJECTS_INFO sfObjectsInfoWord[0]
+#else
+#define SF_OBJECTS_INFO gameObjectsInfo
+#endif
+    extern int32_t gSHCount;
+    extern uint8_t SfSHRequestList[];
+    extern const char SfTerrainSourceFile[];
+    extern void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
+    uint8_t *gobj = *(uint8_t **)((uint8_t *)&SF_OBJECTS_INFO[id] + 52);
+    SfSHRequest *request;
+    int32_t i;
+    if ((uint8_t)active == 0 && (gobj[35] & 1))
+        return;
+    for (i = 0; i < gSHCount; i++) {
+        if (((SfSHRequest *)SfSHRequestList)[i].id == id) {
+            ((SfSHRequest *)SfSHRequestList)[i].active = (uint8_t)active;
+            return;
+        }
+    }
+    request = &((SfSHRequest *)SfSHRequestList)[gSHCount++];
+    request->active = (uint8_t)active;
+    request->id = (int16_t)id;
+    if (gSHCount == 125)
+        EGSDebugAssert(1, 0, SfTerrainSourceFile, 919);
+#undef SF_OBJECTS_INFO
+}
+
+/* SysStatePush: retail 0x80016020, 116 bytes; prototype 0x80015BC8 (SIPHON.MAP). */
+void SysStatePush(int32_t state)
+{
+    extern int32_t mSystemStateDepth;
+    extern int32_t mSystemStateStack[10];
+    extern const char SfSystemSourceFile[];
+    extern void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
+    extern void SfSysStateApply(int32_t state, int32_t push);
+    if (mSystemStateDepth >= 10)
+        EGSDebugAssert(1, 0, SfSystemSourceFile, 1530);
+    mSystemStateStack[++mSystemStateDepth] = state;
+    SfSysStateApply(state, 1);
+}
+
+/* SysStatePop: retail 0x80016094, 96 bytes; prototype 0x80015C3C (SIPHON.MAP). */
+void SysStatePop(void)
+{
+    extern int32_t mSystemStateDepth;
+    extern int32_t mSystemStateStack[10];
+    extern const char SfSystemSourceFile[];
+    extern void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
+    extern void SfSysStateApply(int32_t state, int32_t push);
+    if (mSystemStateDepth <= 0)
+        EGSDebugAssert(1, 0, SfSystemSourceFile, 1547);
+    mSystemStateDepth--;
+    SfSysStateApply(mSystemStateStack[mSystemStateDepth], 0);
+}
+
+/* SysSetState: retail 0x800160F4, 52 bytes; prototype 0x80015C9C (SIPHON.MAP). */
+void SysSetState(int32_t state)
+{
+    extern int32_t mSystemStateDepth;
+    extern int32_t mSystemStateStack[10];
+    extern void SfSysStateApply(int32_t state, int32_t push);
+    mSystemStateStack[mSystemStateDepth] = state;
+    SfSysStateApply(state, 1);
+}
+
+/* GameCameraSetModeFollowAndWatch: retail 0x8001CB20, 176 bytes; prototype 0x8001C66C (SIPHON.MAP). */
+int32_t GameCameraSetModeFollowAndWatch(uint8_t enabled, SfAddress object, SfAddress watch, int8_t option)
+{
+    uint8_t checked_option = (uint8_t)option;
+    uint32_t context;
+    if ((uint8_t)sub_8001C780(2, enabled, &checked_option, &context) == 1) {
+        if (object != 0)
+            sf_game_camera_control.activation_object = object;
+        if (watch != 0)
+            *(SfAddress *)sf_game_camera_control.unknown_04 = watch;
+        sub_8001B584(context, enabled, checked_option);
+    }
+    sub_8001C838(2, enabled);
+    return 1;
+}
+
+/* GameCameraSetModeHang: retail 0x8001CDAC, 176 bytes; prototype 0x8001C828 (SIPHON.MAP). */
+int32_t GameCameraSetModeHang(uint8_t enabled, SfAddress object, SfAddress watch, int8_t option)
+{
+    uint8_t checked_option = (uint8_t)option;
+    uint32_t context;
+    if ((uint8_t)sub_8001C780(5, enabled, &checked_option, &context) == 1) {
+        if (object != 0)
+            sf_game_camera_control.activation_object = object;
+        if (watch != 0)
+            *(SfAddress *)sf_game_camera_control.unknown_04 = watch;
+        sub_8001B584(context, enabled, checked_option);
+    }
+    sub_8001C838(5, enabled);
+    return 1;
+}
+
+/* ssUpdateAndDisplay: retail 0x80055D14, 124 bytes; prototype 0x80057858 (SIPHON.MAP). */
+void ssUpdateAndDisplay(uint8_t *ss)
+{
+    extern void (*updateFunc[9])(void *);
+    extern void (*drawFunc[5])(void *);
+    int32_t kind = *(int32_t *)(ss + 44);
+    if (kind != 9)
+        updateFunc[kind](ss);
+    kind = *(int32_t *)(ss + 48);
+    if (kind != 5 && drawFunc[kind] != 0)
+        drawFunc[kind](ss);
+}
+
+/* CollisionDetectorReorderInList: retail 0x8006E60C, 88 bytes; prototype 0x8006E974 (SIPHON.MAP). */
+int32_t CollisionDetectorReorderInList(void *node_view, int32_t index, void *head_view)
+{
+    CollisionDetectorRemoveFromList(node_view, head_view);
+    CollisionDetectorAddToList(node_view, index, head_view);
+    return 1;
+}
+
+/* CollisionGobjGetMode: retail 0x8006E664, 68 bytes; prototype 0x8006E9CC (SIPHON.MAP). */
+int32_t CollisionGobjGetMode(uint8_t *gobj, int32_t *mode)
+{
+    uint8_t *info;
+    int32_t *current;
+    if (gobj == 0)
+        return 0;
+    info = *(uint8_t **)(gobj + 12);
+    if (info == 0)
+        return 0;
+    current = *(int32_t **)(info + 416);
+    if (current != 0) {
+        *mode = *current;
+        return 1;
+    }
+    return 0;
+}
+
+/* PlayerCameraModeCAS: retail 0x80025B90, 116 bytes; prototype 0x800275C4 (SIPHON.MAP). */
+void PlayerCameraModeCAS(int16_t id, int32_t event)
+{
+    extern int32_t gCASJoystickGobjID;
+    if (id < 0 || id != gCASJoystickGobjID)
+        return;
+    switch (event) {
+    case 27:
+    case 28:
+    case 31:
+    case 94:
+        GameCameraSetModeFixedDirection(1, 0, 0);
+        break;
+    case 32:
+    case 33:
+    case 63:
+    case 69:
+        GameCameraSetModeFixedDirection(0, 0, 0);
+        break;
+    }
+}
+
+/* GameCameraSetModeSnapToWall: retail 0x8001CC64, 328 bytes; prototype 0x8001C794 (SIPHON.MAP). */
+int32_t GameCameraSetModeSnapToWall(uint8_t enabled, SfAddress object, SfVector3 *position, int32_t extra, uint8_t option)
+{
+    extern int32_t SfGameCameraModeRequest(uint8_t *enabled, int32_t mode, SfVector3 *position, int32_t extra);
+    uint8_t checked_option = (uint8_t)option;
+    uint32_t context;
+    int32_t mode = 4;
+    if ((uint8_t)SfGameCameraModeRequest(&enabled, 4, position, extra) != 0) {
+        if (object != 0)
+            sf_game_camera_control.activation_object = object;
+        if (position != 0) {
+            EGSFrameSetPosition((SfFrame *)(sf_game_camera_control.unknown_04 + 48), 0, position);
+        } else {
+            SfVector3 wall;
+            wall.word[0] = *(uint32_t *)(**(uint8_t ***)gCamera + 20);
+            wall.word[1] = *(uint32_t *)(**(uint8_t ***)gCamera + 24);
+            wall.word[2] = *(uint32_t *)(**(uint8_t ***)gCamera + 28);
+            wall.word[1] = 0u - wall.word[1];
+            EGSFrameSetPosition((SfFrame *)(sf_game_camera_control.unknown_04 + 48), 0, &wall);
+        }
+        *(SfFrame **)(sf_game_camera_control.unknown_04 + 8) = (SfFrame *)(sf_game_camera_control.unknown_04 + 48);
+        if ((uint8_t)sub_8001C780(mode, enabled, &checked_option, &context) == 1)
+            sub_8001B584(context, enabled, checked_option);
+        sub_8001C838(mode, enabled);
+    }
+    return 1;
+}
+
+/* GameSysTableHook: retail 0x80016AFC, 24 bytes; prototype 0x800165F4 (SIPHON.MAP). */
+void GameSysTableHook(void)
+{
+    extern char tcOverlay[];
+#ifdef SF_PS1_MATCHING
+    extern char *sfSysInfoTable[] __asm__("gSysInfo");
+#define SF_SYS_INFO_TABLE sfSysInfoTable
+#else
+#define SF_SYS_INFO_TABLE ((char **)(void *)SF_MAIN_A_LAUNDER(&gSysInfo))
+#endif
+    SF_SYS_INFO_TABLE[1] = tcOverlay + 40;
+#undef SF_SYS_INFO_TABLE
+}
+
+/* GameCameraSetCollision: retail 0x80020224, 16 bytes; prototype 0x8001FED4 (SIPHON.MAP). */
+int32_t GameCameraSetCollision(uint8_t collision)
+{
+    ((uint8_t *)&sf_game_camera_control)[0x84] = collision;
+    return 1;
+}
+
+/* GameCameraToggleCollision: retail 0x80020234, 36 bytes; prototype 0x8001FEE4 (SIPHON.MAP). */
+int32_t GameCameraToggleCollision(void)
+{
+    uint8_t *collision = (uint8_t *)&sf_game_camera_control + 0x84;
+    *collision = *collision != 1;
+    return 1;
+}
+
+/* GameCameraShakeStop: retail 0x800208CC, 8 bytes; prototype 0x80022254 (SIPHON.MAP). */
+void GameCameraShakeStop(int32_t *shake)
+{
+    shake[1] = 0;
+}
+
+/* GameCameraGetTransitionTime: retail 0x800208D4, 16 bytes; prototype 0x8002225C (SIPHON.MAP). */
+int32_t GameCameraGetTransitionTime(void)
+{
+    return *(int32_t *)(SF_MAIN_A_LAUNDER(&sf_game_camera_control) + 0x200);
+}
+
+/* GameCameraSetTransitionTime: retail 0x800208E4, 16 bytes; prototype 0x8002226C (SIPHON.MAP). */
+void GameCameraSetTransitionTime(int32_t time)
+{
+    *(int32_t *)(SF_MAIN_A_LAUNDER(&sf_game_camera_control) + 0x200) = time;
+}
+
+/* SysExeTickGetTimerTicks: retail 0x80016950, 68 bytes; prototype 0x8001648C (SIPHON.MAP). */
+int32_t SysExeTickGetTimerTicks(int32_t id)
+{
+    typedef struct { int32_t id; int32_t ticks; int32_t pad; } SfExeTick;
+    extern int32_t SfSysExeTickQueue[];
+    int32_t i;
+    SfExeTick *tick;
+    for (i = 0, tick = (SfExeTick *)SfSysExeTickQueue; i < 16; i++, tick++) {
+        if (tick->id == id)
+            return tick->ticks;
+    }
+    return 0;
+}
+
+/* GameSysRequestMove: retail 0x80016D34, 108 bytes; prototype 0x80016890 (SIPHON.MAP). */
+void GameSysRequestMove(uint32_t gobj)
+{
+    extern int16_t gMoveRequestCount;
+    extern uint32_t SfMoveRequests[];
+    extern const char SfGameSourceFile[];
+    extern void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
+    if (gMoveRequestCount >= 30)
+        EGSDebugAssert(1, 0, SfGameSourceFile, 415);
+    SfMoveRequests[gMoveRequestCount++] = gobj;
+}
+
+/* LevelZoom2: retail 0x800177A8, 36 bytes; prototype 0x800174A8 (SIPHON.MAP). */
+void LevelZoom2(uint8_t *level)
+{
+    extern void TerrainZoom(uint8_t *level, uint32_t terrain);
+    TerrainZoom(level, *(uint32_t *)(level + 12));
+}
+
+/* CameraAccessFrameInfo: retail 0x800189FC, 116 bytes; prototype 0x8001863C (SIPHON.MAP). */
+uint8_t CameraAccessFrameInfo(uint8_t *camera, int32_t frame, int32_t which, int32_t access)
+{
+    extern int32_t SfCameraAccessInfo(int32_t frame, uint8_t *info, int32_t access, uint8_t *current);
+    uint8_t *info;
+    int32_t result;
+    *(uint32_t *)(camera + 3348) = *(uint32_t *)(camera + 12);
+    switch (which) {
+    case 0:
+        info = camera + 12;
+        break;
+    case 1:
+        info = camera + 152;
+        break;
+    case 2:
+        info = camera + 292;
+        break;
+    default:
+        result = 0;
+        goto done;
+    }
+    result = SfCameraAccessInfo(frame, info, access, camera + 3348);
+done:
+    return (uint8_t)result;
+}
+
+/* GameCameraSetScrimScrollRate: retail 0x800220D4, 76 bytes; prototype 0x80023D24 (SIPHON.MAP). */
+void GameCameraSetScrimScrollRate(int32_t rate)
+{
+    extern void iScrimRemoveVRAMScroll(void);
+    if (*(int32_t *)(SF_MAIN_A_LAUNDER(&sf_game_camera_control) + 0x9C) > 0 || rate == 0)
+        iScrimRemoveVRAMScroll();
+    *(int32_t *)(SF_MAIN_A_LAUNDER(&sf_game_camera_control) + 0x9C) = -rate;
+}
