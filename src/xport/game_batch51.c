@@ -198,30 +198,6 @@ sint32 sf_EGSGeometry_GetFuzzyDistancePoint2Point(uint32 a1, uint32 a2, uint32 a
 
 // FUNCTION_MARKER 0x800D8ED0u 0x800d8ed0
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sf_EGSAnimInitBox(uint32 a1, uint32 a2)
-{
-    int *native_a1 = SF_DRAFT_PTR(int, a1);
-    __int16 *native_a2 = SF_DRAFT_PTR(__int16, a2);
-    FUNCTION_MARKER(0x800D8ED0u, "SCUS_942.40");
-    int v4;
-
-    v4 = native_a1[10];
-    if ((v4 & 0x4000000) != 0)
-    {
-        *native_a1 = native_a2[5];
-        native_a1[1] = native_a2[6];
-        native_a1[2] = native_a2[7];
-        native_a1[4] = native_a2[8];
-        native_a1[5] = native_a2[9];
-        native_a1[6] = native_a2[10];
-    }
-    else if ((v4 & 0x1000000) != 0)
-    {
-        sf_EGSDisplayGetSectorBox(sf_draft_guest_address(native_a2), sf_draft_guest_address(native_a1));
-    }
-    return 0;
-}
-
 // FUNCTION_MARKER 0x80059EC0u 0x80059ec0
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
 /* sf_NPCRethinkNextPoint moved to s/npc.c. */
@@ -315,27 +291,6 @@ sint32 sub_800348D0(void)
 
 // FUNCTION_MARKER 0x800DCEDCu 0x800dcedc
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sf_EGSFrameSetLocalAxes(sint32 a1, uint32 a2, uint32 a3, uint32 a4, uint32 a9)
-{
-    char *native_a2 = SF_DRAFT_PTR(char, a2);
-    _DWORD *native_a3 = SF_DRAFT_PTR(_DWORD, a3);
-    _DWORD *native_a4 = SF_DRAFT_PTR(_DWORD, a4);
-    _DWORD *native_a9 = SF_DRAFT_PTR(_DWORD, a9);
-    FUNCTION_MARKER(0x800DCEDCu, "SCUS_942.40");
-    __int16 v10[16];
-
-    v10[0] = *native_a3;
-    v10[3] = native_a3[1];
-    v10[6] = native_a3[2];
-    v10[1] = *native_a4;
-    v10[4] = native_a4[1];
-    v10[7] = native_a4[2];
-    v10[2] = *native_a9;
-    v10[5] = native_a9[1];
-    v10[8] = native_a9[2];
-    return sf_EGSFrameSetRotationMatrix(a1, sf_draft_guest_address(native_a2), sf_draft_guest_address(v10));
-}
-
 // FUNCTION_MARKER 0x80079A70u 0x80079a70
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
 sint32 sub_80079A70(uint32 a1, uint32 a2)

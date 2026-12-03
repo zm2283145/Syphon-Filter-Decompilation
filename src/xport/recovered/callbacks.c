@@ -1741,6 +1741,99 @@ case 0x800D9DE4u:
         if (argc < 3u || args == NULL) return -3;
         { uint32 value = (uint32)sf_EGSCollideGetTransformedBox((sint32)args[0], (sint32)args[1], (uint32)args[2]); if (result) *result = value; }
         return 1;
+    case 0x80089624u:
+        if (argc < 5u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_iFriendlySolveForYOn2dLine((sint32)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3], (sint32)args[4]); if (result) *result = value; }
+        return 1;
+    case 0x800C8C8Cu:
+        if (argc < 2u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSDisplaySetupTransformLocalToScreen((sint32)args[0], (sint32)args[1]); if (result) *result = value; }
+        return 1;
+    case 0x800CC678u:
+        if (argc < 2u || args == NULL) return -3;
+        sf_EGSFaceListInit((sint32)args[0], (sint16)args[1]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x800CCC08u:
+        if (argc < 3u || args == NULL) return -3;
+        sf_EGSAnimGunFlash(args[0], (sint32)args[1], args[2]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x800CD1ECu:
+        if (argc < 1u || args == NULL) return -3;
+        sf_EGSDisplayRemoveDamage(args[0]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x800CDE04u:
+        if (argc < 2u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_FuzzyXZDistancePoint2Point(args[0], args[1]); if (result) *result = value; }
+        return 1;
+    case 0x800D0DA8u:
+        if (argc < 1u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSDisplayAnimateHMD(args[0]); if (result) *result = value; }
+        return 1;
+    case 0x800D1910u:
+        if (argc < 3u || args == NULL) return -3;
+        sf_EGSDisplaySetGTEAmbient((sint32)args[0], (sint32)args[1], (sint32)args[2]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x800D77A0u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSDeviceGraphicsInit(args[0], args[1], args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800D7854u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSDeviceGraphicsReInit((sint32)args[0], (sint32)args[1], (sint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800D7930u:
+        if (argc < 1u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSDeviceGraphicsClearScreen(args[0]); if (result) *result = value; }
+        return 1;
+    case 0x800D8ED0u:
+        if (argc < 2u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSAnimInitBox(args[0], args[1]); if (result) *result = value; }
+        return 1;
+    case 0x800D97D4u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSMathINT_VectorScaleToLength(args[0], (sint32)args[1], args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800DB41Cu:
+        if (argc < 1u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_iEGSFrameUpdateHierarchyAbove(args[0]); if (result) *result = value; }
+        return 1;
+    case 0x800DB558u:
+        if (argc < 2u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSFrameCreate((sint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x800DB648u:
+        if (argc < 2u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSFrameCreateNode((sint32)args[0], (sint32)args[1]); if (result) *result = value; }
+        return 1;
+    case 0x800DCEDCu:
+        if (argc < 5u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSFrameSetLocalAxes((sint32)args[0], args[1], args[2], args[3], args[4]); if (result) *result = value; }
+        return 1;
+    case 0x800DDF84u:
+        if (argc < 1u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSTextureLoad((sint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x800E02DCu:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSGeometry_GetFuzzyXZDistancePoint2Point(args[0], args[1], args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800E0E88u:
+        if (argc < 2u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSGeometry_RotationMatrixToAngleYXZ(args[0], args[1]); if (result) *result = value; }
+        return 1;
+    case 0x800E1650u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSGeometry_PointProjectOnPlane(args[0], args[1], args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800CDD04u:
+        if (argc < 1u || args == NULL) return -3;
+        (void)sf_BillboardAnimate(args[0]);
+        if (result) *result = 0u;
+        return 1;
 #endif
     default:
         return 0;

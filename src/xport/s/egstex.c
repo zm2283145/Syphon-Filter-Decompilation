@@ -71,38 +71,6 @@ extern sint32 sf_SsVabTransCompleted(sint16 mode);
 
 /* EGSTextureLoad: relocation_edge_corroborated_candidate; file: name_prefix_inference.
  * Moved from game_batch28.c; upstream implementation remains unverified. */
-sint32 sf_EGSTextureLoad(sint32 a1)
-{
-    FUNCTION_MARKER(0x800DDF84u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-
-    int result;
-    __int16 v3[4];
-    __int16 v4[4];
-
-    sf_DrawSync(0);
-    result = 19;
-    if (a1 != -12)
-    {
-        v3[0] = *SF_DRAFT_PTR(_WORD, (a1 + 16));
-        v3[1] = *SF_DRAFT_PTR(_WORD, (a1 + 18));
-        v3[2] = *SF_DRAFT_PTR(_WORD, (a1 + 20));
-        v3[3] = *SF_DRAFT_PTR(_WORD, (a1 + 22));
-        sf_LoadImage(sf_draft_guest_address(v3), *SF_DRAFT_PTR(_DWORD, (a1 + 24)));
-        if (((*SF_DRAFT_PTR(_DWORD, (a1 + 12)) >> 3) & 1) != 0)
-        {
-            v4[0] = *SF_DRAFT_PTR(_WORD, (a1 + 28));
-            v4[1] = *SF_DRAFT_PTR(_WORD, (a1 + 30));
-            v4[2] = *SF_DRAFT_PTR(_WORD, (a1 + 32));
-            v4[3] = *SF_DRAFT_PTR(_WORD, (a1 + 34));
-            sf_LoadImage(sf_draft_guest_address(v4), *SF_DRAFT_PTR(_DWORD, (a1 + 36)));
-        }
-        *SF_DRAFT_PTR(_BYTE, (a1 + 9)) = 1;
-        return 0;
-    }
-    return result;
-}
-
 /* EGSTextureSetSpriteTransparency: relocation_unique_candidate; file: name_prefix_inference.
  * Moved from game_batch32.c; upstream implementation remains unverified. */
 sint32 sf_EGSTextureSetSpriteTransparency(uint32 sprite, sint32 mode)

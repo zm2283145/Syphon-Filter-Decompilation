@@ -160,7 +160,7 @@ extern SfOrderingTable gOtbl[];
 
 void EGSDisplaySetupGTE(void *frame);
 int32_t EGSFastCalculateZ(int32_t x, int32_t y, int32_t z);
-int32_t EGSAnimGunFlash(SfGunFlashOwner *owner, int32_t a1, uint32_t color);
+void EGSAnimGunFlash(SfGunFlashOwner *owner, int32_t a1, uint32_t color);
 
 
 
@@ -384,7 +384,10 @@ int32_t sub_80087FE4(int32_t gobj, int8_t negate);
 void sub_8008A41C(void);
 int32_t sub_800BED9C(int32_t a0, int32_t a1, int32_t a2);
 int32_t EGSDeviceGraphicsReInit(int32_t width, int32_t height, int32_t mode);
-int32_t sub_800DB41C(void);
+typedef struct SfMatrix32Words { int32_t w[8]; } SfMatrix32Words;
+typedef struct SfHierFrame { SfMatrix32Words matrix; struct SfHierNode *node; } SfHierFrame;
+typedef struct SfHierNode { SfMatrix32Words matrix; SfHierFrame *parent; SfHierFrame *next_sibling; SfHierFrame *first_child; uint8_t dirty; } SfHierNode;
+int32_t iEGSFrameUpdateHierarchyAbove(); /* unprototyped: EGSFrameUpdateNode passes its a0 through */
 extern SfMainBCallback SfLockedStringCallback; /* AUTHORED name */
 extern SfMainBCallback SfUseStringCallback; /* AUTHORED name */
 extern SfMainBCallback SfKeyCallback; /* AUTHORED name */
@@ -441,4 +444,57 @@ int32_t sub_800D0028(uint8_t *object);
 void sub_800C6264(void);
 /* main-b batch 7 (port of the SF2/SF3 match) */
 int32_t EGSCollideGetTransformedBox(uint8_t *gobj, uint32_t unused, void *box);
+/* main-b batch 8 (ports of SF2/SF3 shared-engine matches) */
+typedef struct SfLocalScreenMatrix { int16_t m[3][3]; int32_t t[3]; } SfLocalScreenMatrix;
+typedef struct SfClearRect { int16_t x, y, w, h; } SfClearRect;
+typedef struct SfTextureInfo { uint32_t flags; SfClearRect image; uint32_t *pixels; SfClearRect clut; uint32_t *palette; } SfTextureInfo;
+typedef struct SfScreenXY { uint16_t x, y; } SfScreenXY;
+typedef struct SfPosition12 { int16_t x, y; uint8_t unknown_04[8]; } SfPosition12;
+extern SfScreenXY SfScreenOffset; /* AUTHORED name (static in SIPHON.MAP) */
+extern uint32_t gHADoneCallback;
+extern long gDLA_npc_gun_flash[];
+#ifdef SF_PS1_MATCHING
+/* signed views of the display resolution words (gp-relative) and the 12-byte
+ * SIPHON.MAP POSITION record that the multi-sprite code calls sf_multi_origin */
+extern int16_t SfScreenWidth __asm__("sf_device_resolution_width");
+extern int16_t SfScreenHeight __asm__("sf_device_resolution_height");
+extern SfPosition12 POSITION __asm__("sf_multi_origin");
+#define gte_ldbkdir(r0, r1, r2) __asm__ volatile ("ctc2 %0, $13\n\tctc2 %1, $14\n\tctc2 %2, $15" : : "r" (r0), "r" (r1), "r" (r2))
+#else
+#define SfScreenWidth (*(int16_t *)&sf_device_resolution_width)
+#define SfScreenHeight (*(int16_t *)&sf_device_resolution_height)
+#define POSITION (*(SfPosition12 *)(void *)&sf_multi_origin)
+#define gte_ldbkdir(r0, r1, r2) ((void)(r0), (void)(r1), (void)(r2))
+#endif
+void GsInitGraph(int32_t width, int32_t height, int32_t mode, int32_t dither, int32_t vram);
+void GsInitGraph2(int32_t width, int32_t height, int32_t mode, int32_t dither, int32_t vram);
+void GsDefDispBuff(int32_t x0, int32_t y0, int32_t x1, int32_t y1);
+void GsInit3D(void);
+int32_t VSync(int32_t mode);
+int32_t ResetGraph(int32_t mode);
+int32_t ClearImage(SfClearRect *rect, int32_t r, int32_t g, int32_t b);
+int32_t LoadImage(SfClearRect *rect, uint32_t *pixels);
+void EGSDisplayQueueInterrupt(uint32_t callback, int32_t delay, uint32_t argument);
+void EGSDisplayHAnimate(uint8_t *display, uint8_t *object, int32_t a2);
+int32_t EGSDisplayGetSectorBox(int16_t *definition, int32_t *box);
+int32_t EGSMath_VectorModulus(void *vector, int32_t *modulus);
+int32_t EGSFrameAddNode(void *frame, void *parent);
+int32_t EGSGeometry_VectorReverseRotateYXZ(int32_t *vector, int32_t *angles, int32_t *output);
+int32_t iFriendlySolveForYOn2dLine(int32_t x1, int32_t y1, int32_t dx, int32_t dy, int32_t x);
+void EGSDisplaySetupTransformLocalToScreen(uint8_t *camera, SfLocalScreenMatrix *m);
+void EGSDisplayRemoveDamage(void *object);
+int32_t FuzzyXZDistancePoint2Point(const int32_t *left, const int32_t *right);
+void EGSDisplayAnimateHMD(uint8_t *view);
+void EGSDisplaySetGTEAmbient(int32_t red, int32_t green, int32_t blue);
+int32_t EGSDeviceGraphicsInit(int32_t width, int32_t height, uint32_t mode);
+int32_t EGSDeviceGraphicsClearScreen(uint8_t *color);
+int32_t EGSMathINT_VectorScaleToLength(const int32_t *in, int32_t length, int32_t *out);
+void EGSFrameSetLocalAxes(void *frame, void *relative, int32_t *x, int32_t *y, int32_t *z);
+int32_t EGSTextureLoad(uint8_t *texture);
+int32_t EGSGeometry_GetFuzzyXZDistancePoint2Point(const int32_t *left, const int32_t *right, int32_t *distance);
+int32_t EGSGeometry_RotationMatrixToAngleYXZ(const int16_t *m, int32_t *angles);
+int32_t EGSGeometry_PointProjectOnPlane(int32_t *point, int32_t *plane, int32_t *out);
+typedef struct SfBillboardAnim { uint8_t count; uint8_t delay; int16_t frame; int32_t last; int16_t *uv; } SfBillboardAnim;
+extern int32_t dTicks[]; /* unsized: BillboardAnimate addresses it with lui */
+void BillboardAnimate(uint8_t *billboard);
 #endif

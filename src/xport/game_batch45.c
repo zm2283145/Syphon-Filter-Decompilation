@@ -559,39 +559,6 @@ sint32 sub_8001B120(uint32 a1)
 
 // FUNCTION_MARKER 0x800E0E88u 0x800e0e88
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sf_EGSGeometry_RotationMatrixToAngleYXZ(uint32 a1, uint32 a2)
-{
-    FUNCTION_MARKER(0x800E0E88u, "SCUS_942.40");
-    sint16 *matrix = SF_DRAFT_PTR(sint16, a1);
-    sint32 *output = SF_DRAFT_PTR(sint32, a2);
-    sint32 first_column[4];
-    sint32 third_column[3];
-    sint32 angles[3];
-
-    first_column[0] = matrix[0];
-    first_column[1] = matrix[3];
-    first_column[2] = matrix[6];
-    (void)*(volatile sint16 *)(matrix + 1);
-    (void)*(volatile sint16 *)(matrix + 4);
-    (void)*(volatile sint16 *)(matrix + 7);
-    third_column[0] = matrix[2];
-    third_column[1] = matrix[5];
-    third_column[2] = matrix[8];
-    sf_EGSGeometryFIX_VectorGetAngleFromXZPlane(sf_draft_guest_address(third_column), a2);
-    if (third_column[0] || third_column[2])
-        output[1] = sub_800EC124(third_column[0], third_column[2]);
-    else
-        output[1] = 0;
-    angles[0] = output[0];
-    angles[1] = output[1];
-    angles[2] = 0;
-    /* Spare native word is only self-copied and never observed */
-    first_column[3] = 0;
-    sf_EGSGeometry_VectorReverseRotateYXZ(sf_draft_guest_address(first_column), sf_draft_guest_address(angles), sf_draft_guest_address(first_column));
-    output[2] = sub_800EC124(first_column[1], first_column[0]);
-    return 0;
-}
-
 /* sf_sub_8001C838 moved to recovered/camera.c; original name unavailable. */
 // FUNCTION_MARKER 0x800E0A8Cu 0x800e0a8c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
@@ -977,51 +944,6 @@ uint32 sub_800C794C(void)
 
 // FUNCTION_MARKER 0x800D0DA8u 0x800d0da8
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-uint32 sf_EGSDisplayAnimateHMD(uint32 arg0)
-{
-    FUNCTION_MARKER(0x800D0DA8u, "SCUS_942.40");
-    int v1 = SF_DRAFT_GP;
-    uint32 result;
-    uint32 *native_arg0 = SF_DRAFT_PTR(uint32, arg0);
-    _DWORD *v4;
-    int v6;
-    int v7;
-    _DWORD *v8;
-    int v9;
-    int v10;
-
-    result = native_arg0[6];
-    v4 = SF_DRAFT_PTR(_DWORD, native_arg0[8]);
-    if (result)
-    {
-        result = native_arg0[9];
-        if (result)
-        {
-            while (v4)
-            {
-                v6 = *v4;
-                v7 = *SF_DRAFT_PTR(_DWORD, (*v4 + 40));
-                v4 = SF_DRAFT_PTR(_DWORD, v4[2]);
-                if (!v7 || v7 == 0x4000)
-                    sf_EGSDisplayHAnimate(arg0, v6, 1);
-            }
-            v8 = SF_DRAFT_PTR(_DWORD, native_arg0[8]);
-            while (v8)
-            {
-                v9 = *v8;
-                v10 = *SF_DRAFT_PTR(_DWORD, (*v8 + 40));
-                v8 = SF_DRAFT_PTR(_DWORD, v8[2]);
-                if (v10 == 0x8000)
-                    sf_EGSDisplayHAnimate(arg0, v9, 1);
-            }
-            result = r_u32(v1 + 2252u);
-            if (result)
-                return sf_draft_call(result, 1u, (const uint32[]){arg0});
-        }
-    }
-    return result;
-}
-
 // FUNCTION_MARKER 0x80057EF0u 0x80057ef0
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
 void sub_80057EF0(sint32 a1, sint32 a2, sint32 a3, sint16 a4)

@@ -503,31 +503,6 @@ sint32 sf_EGSDisplayClear(void)
 
 // FUNCTION_MARKER 0x800CC678u 0x800cc678
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-void sf_EGSFaceListInit(sint32 a1, sint16 a2)
-{
-    FUNCTION_MARKER(0x800CC678u, "SCUS_942.40");
-    int v2;
-    int v3;
-    int v4;
-
-    v2 = 0;
-    if (a2 > 0)
-    {
-        v3 = a1;
-        v4 = 44;
-        do
-        {
-            if (v2 >= a2 - 1)
-                *SF_DRAFT_PTR(_DWORD, (v3 + 4)) = 0;
-            else
-                *SF_DRAFT_PTR(_DWORD, (v3 + 4)) = a1 + v4;
-            v3 += 44;
-            ++v2;
-            v4 += 44;
-        } while (v2 < a2);
-    }
-}
-
 // FUNCTION_MARKER 0x800E0C00u 0x800e0c00
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
 

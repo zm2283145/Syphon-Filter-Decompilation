@@ -750,36 +750,6 @@ sint32 sf_InterfaceAnimate(void)
 
 // FUNCTION_MARKER 0x800DB558u 0x800db558
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sf_EGSFrameCreate(sint32 a1)
-{
-    uint32 output = (uint32)a1;
-    uint32 object, first, second, third;
-    FUNCTION_MARKER(0x800DB558u, "SCUS_942.40");
-    object = (uint32)sf_EGSMemMalloc(36);
-    sf_character_event_write(output, object, 4u);
-    if (!object)
-        return 3;
-    first = r_u32(SF_ADDR_gEGSIdentityMatrix);
-    second = r_u32(0x8010E1F0u);
-    third = r_u32(0x8010E1F4u);
-    w_u32(object, first);
-    w_u32(object + 4u, second);
-    w_u32(object + 8u, third);
-    first = r_u32(0x8010E1F8u);
-    second = r_u32(0x8010E1FCu);
-    third = r_u32(0x8010E200u);
-    w_u32(object + 12u, first);
-    w_u32(object + 16u, second);
-    w_u32(object + 20u, third);
-    first = r_u32(0x8010E204u);
-    second = r_u32(0x8010E208u);
-    w_u32(object + 24u, first);
-    w_u32(object + 28u, second);
-    object = sf_character_event_read(output, 4u);
-    w_u32(object + 32u, 0u);
-    return 0;
-}
-
 // FUNCTION_MARKER 0x800CBBD8u 0x800cbbd8
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
 sint32 sf_EGSDisplayRegisterHMD(uint32 a1)
