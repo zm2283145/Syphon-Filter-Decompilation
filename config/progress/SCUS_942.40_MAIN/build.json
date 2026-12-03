@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "3a7a2aa812bfde752bd1d263043ed4c13d130eb429c7bb9e2c7861b48863984a",
+  "source_digest": "d38a4f1656e16549ca69651cfeea591e95e49644102f6380e0effedcd095fa1d",
   "functions": [
     {
       "name": "ReverbOn",
@@ -4544,12 +4544,144 @@
       "compiled_size": 108,
       "compiled_sha256": "5e32465502a83e8e92e628bcf5011e9345ca834d55ed4a41bf809002c9911a06",
       "exact": true
+    },
+    {
+      "name": "SfSysStateIsPlaying_80016160",
+      "source_path": "src/recovered/main_a_retail.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80016160",
+      "target_size": 36,
+      "compiled_size": 36,
+      "compiled_sha256": "7338e2598e2cd7fb3aa14c5231d6bbf33e4bca9fc7647a2e6685cc333e60d348",
+      "exact": true
+    },
+    {
+      "name": "SfWeaponPlayerValue_800456AC",
+      "source_path": "src/recovered/main_a_retail.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800456AC",
+      "target_size": 36,
+      "compiled_size": 36,
+      "compiled_sha256": "ab8dce7afacfe140909046964f10f6e96c787e27d2db5d5d6024945d108dc44d",
+      "exact": true
+    },
+    {
+      "name": "InterfaceViralRadarInit",
+      "source_path": "src/recovered/main_a_retail.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8003CD50",
+      "target_size": 124,
+      "compiled_size": 124,
+      "compiled_sha256": "0d804bd38f3fb5aa1044ab5dd2b98b0b41e7c6ad64aab784c24e87310a58014b",
+      "exact": true
+    },
+    {
+      "name": "GameCameraSetScrimOnFlag",
+      "source_path": "src/recovered/main_a_retail.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80022024",
+      "target_size": 176,
+      "compiled_size": 176,
+      "compiled_sha256": "e956e8164ae56babfe38d7278ee977d0566ea431314ff4eb427f08921d5852d2",
+      "exact": true
+    },
+    {
+      "name": "InterfaceStartCountdown",
+      "source_path": "src/recovered/main_a_retail.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800401A0",
+      "target_size": 172,
+      "compiled_size": 172,
+      "compiled_sha256": "1e0899ecbf4a298971aa2c2d79d5a05b29aa7faee979d62364bd4b82732ae5ba",
+      "exact": true
+    },
+    {
+      "name": "MovementGobjSetOrientation",
+      "source_path": "src/recovered/main_a_retail.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80047EC8",
+      "target_size": 172,
+      "compiled_size": 172,
+      "compiled_sha256": "86ab3875d355adccb5af452a025fc1a6796b2e938a09ccab58737e26287877dd",
+      "exact": true
+    },
+    {
+      "name": "DamageShowObjectBulletHole",
+      "source_path": "src/recovered/main_a_retail.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80069BF8",
+      "target_size": 184,
+      "compiled_size": 184,
+      "compiled_sha256": "e893aef550dca40a3bb48043fc5c6f142c38ca2b366cb6711095060d438c53ec",
+      "exact": true
+    },
+    {
+      "name": "NPCPutFireOnNPCHide",
+      "source_path": "src/recovered/main_a_retail.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80058B28",
+      "target_size": 152,
+      "compiled_size": 152,
+      "compiled_sha256": "44521c99bd91c741f0b7138220d9dd6918dde3469699810f246928fcc73f3c11",
+      "exact": true
+    },
+    {
+      "name": "PlayerCASInit",
+      "source_path": "src/recovered/main_a_retail.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80023214",
+      "target_size": 204,
+      "compiled_size": 204,
+      "compiled_sha256": "7611f9a6c6a8ee359f8d24817087dbb286b8c70b66ddd3c8404522ef4282607a",
+      "exact": true
+    },
+    {
+      "name": "LOSGetGobjLOSTestPoint",
+      "source_path": "src/recovered/main_a_retail.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x8003A2A8",
+      "target_size": 288,
+      "compiled_size": 288,
+      "compiled_sha256": "499467e8833a87de31b3133d62ec76bee546fc9072ec0f81a250bd3c758ad0f2",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "3a7a2aa812bfde752bd1d263043ed4c13d130eb429c7bb9e2c7861b48863984a",
+    "source_digest": "d38a4f1656e16549ca69651cfeea591e95e49644102f6380e0effedcd095fa1d",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

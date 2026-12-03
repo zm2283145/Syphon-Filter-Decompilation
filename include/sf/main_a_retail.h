@@ -82,6 +82,21 @@ SF_API extern int32_t gPlayerOffset;
 SF_API extern uint32_t gExeTick;
 SF_API extern uint8_t * gObjPlayer;
 SF_API extern int32_t gCASJoystickGobjID;
+SF_API extern int32_t gSystemState;
+SF_API extern int32_t SfPlayerWeaponValue; /* AUTHORED name */
+SF_API extern int32_t SfViralRadarOn; /* AUTHORED name */
+SF_API extern uint8_t * gLevData;
+SF_API extern int32_t SfCountdownStep; /* AUTHORED name */
+SF_API extern int32_t SfCountdownCallback; /* AUTHORED name */
+SF_API extern int32_t SfCountdownState; /* AUTHORED name */
+SF_API extern char SfCountdownText[]; /* AUTHORED name */
+SF_API extern char *gCountdownFmt[];
+SF_API extern uint8_t SfInterfaceAnimating; /* AUTHORED name */
+SF_API extern int32_t SfInterfaceMode; /* AUTHORED name */
+SF_API extern int32_t gInterfaceCurrentModeWord; /* AUTHORED name */
+SF_API extern uint32_t SfCASPendingList; /* AUTHORED name */
+SF_API extern int32_t gPlayerOffsetWords[]; /* AUTHORED name */
+SF_API extern int32_t SfSongHandles[]; /* AUTHORED name */
 SF_API void SYSGameInit(void);
 SF_API void SYSCameraInit(void);
 SF_API void * LevelSetEOLCallback(void * callback);
@@ -171,5 +186,15 @@ SF_API void NPCRegPCSound(int16_t id);
 SF_API void PlayerChangeSniperWpnCAS(int16_t index);
 SF_API void iScrimRemoveVRAMScroll(void);
 SF_API void JoystickGobjTeleport_ByXZLookAtPoint(void * gobj, void * position, void * look);
+SF_API int32_t SfSysStateIsPlaying_80016160(void); /* AUTHORED name */
+SF_API int32_t SfWeaponPlayerValue_800456AC(void * gobj); /* AUTHORED name */
+SF_API void InterfaceViralRadarInit(void);
+SF_API void GameCameraSetScrimOnFlag(uint8_t on);
+SF_API void InterfaceStartCountdown(int16_t seconds, int16_t step, int32_t callback);
+SF_API int32_t MovementGobjSetOrientation(uint8_t * gobj, SfOffset4 * direction, int32_t roll);
+SF_API void DamageShowObjectBulletHole(int16_t index, void * point, void * normal);
+SF_API void NPCPutFireOnNPCHide(int32_t index);
+SF_API void LOSGetGobjLOSTestPoint(void * gobj_view, void * point);
+SF_API void PlayerCASInit(uint8_t * gobj, int32_t mode);
 
 #endif

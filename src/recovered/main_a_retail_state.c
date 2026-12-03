@@ -86,6 +86,29 @@ uint32_t gExeTick;
 uint8_t * gObjPlayer;
 uint8_t mPMI[13 * 32];
 int32_t gCASJoystickGobjID;
+int32_t gSystemState;
+int32_t SfPlayerWeaponValue;
+uint8_t SfParticlePool[104 * 64];
+int32_t SfViralRadarOn;
+uint32_t mBombPoly[8];
+uint8_t * gLevData;
+uint32_t SfScrimState[3];
+int32_t SfCountdownStep;
+int32_t SfCountdownCallback;
+int32_t SfCountdownState;
+char SfCountdownText[16];
+char *gCountdownFmt[1];
+uint8_t SfBulletHoleDamage[16];
+uint8_t SfInterfaceAnimating;
+int32_t SfInterfaceMode;
+int32_t gInterfaceCurrentModeWord;
+uint32_t SfInterfaceAnimators[7];
+uint32_t SfCASPendingList;
+uint8_t SfCASNotifyData[16];
+int32_t gPlayerOffsetWords[1];
+uint8_t gActionInfo[16];
+uint8_t gCASAnimInfo[16];
+int32_t SfSongHandles[16];
 uint32_t sf_draft_call(uint32_t target, uint32_t argc, const uint32_t *args);
 void SHReq(int32_t a0, uint32_t a1)
 {
@@ -302,13 +325,6 @@ int32_t EGSHogGetBlockInfoFromHeader(void * a0, const char * a1, uint32_t * a2, 
     args[3] = (uint32_t)(uintptr_t)a3;
     return (int32_t)(uintptr_t)sf_draft_call(0x800E0070u, 4u, args);
 }
-void LOSGetGobjLOSTestPoint(void * a0, void * a1)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    (void)sf_draft_call(0x8003A2A8u, 2u, args);
-}
 int32_t _LOSPoint2Point(void * a0)
 {
     uint32_t args[1];
@@ -390,4 +406,134 @@ void MovementGobjTeleport_ByXZLookAtPoint(void * a0, void * a1, void * a2)
     args[1] = (uint32_t)(uintptr_t)a1;
     args[2] = (uint32_t)(uintptr_t)a2;
     (void)sf_draft_call(0x8004ABB4u, 3u, args);
+}
+void ParticleFree(void * a0, void * a1, int32_t a2)
+{
+    uint32_t args[3];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    (void)sf_draft_call(0x8004BEDCu, 3u, args);
+}
+int32_t GSDeleteAnim(uint32_t a0)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    return (int32_t)(uintptr_t)sf_draft_call(0x80081E20u, 1u, args);
+}
+int32_t TextAddPersistentString(void * a0, void * a1, int32_t a2, int32_t a3)
+{
+    uint32_t args[4];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    args[3] = (uint32_t)(uintptr_t)a3;
+    return (int32_t)(uintptr_t)sf_draft_call(0x80085E04u, 4u, args);
+}
+void TextSetStringJustification(int32_t a0, int32_t a1)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    (void)sf_draft_call(0x80086254u, 2u, args);
+}
+void InterfaceCountdownDisplay(void)
+{
+    (void)sf_draft_call(0x8003FE58u, 0u, 0);
+}
+void EGSFrameSetOrientation(void * a0, int32_t a1, void * a2, int32_t a3)
+{
+    uint32_t args[4];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    args[3] = (uint32_t)(uintptr_t)a3;
+    (void)sf_draft_call(0x800DD0DCu, 4u, args);
+}
+void EGSDisplayRegisterDamage(void * a0, void * a1, void * a2, void * a3, void * a4)
+{
+    uint32_t args[5];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    args[3] = (uint32_t)(uintptr_t)a3;
+    args[4] = (uint32_t)(uintptr_t)a4;
+    (void)sf_draft_call(0x800CCDD0u, 5u, args);
+}
+void SfInterfaceUpdate(void)
+{
+    (void)sf_draft_call(0x8003DB64u, 0u, 0);
+}
+void SfCASApply_800297A8(void * a0, void * a1)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    (void)sf_draft_call(0x800297A8u, 2u, args);
+}
+void SfCASFinish_80029CC4(void * a0)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    (void)sf_draft_call(0x80029CC4u, 1u, args);
+}
+void SfCASNotify_80029924(void * a0, void * a1)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    (void)sf_draft_call(0x80029924u, 2u, args);
+}
+void ParticleNPCFireHide(int32_t a0)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    (void)sf_draft_call(0x8005042Cu, 1u, args);
+}
+int32_t EGSMathFIXDiv(int32_t a0, int32_t a1)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    return (int32_t)(uintptr_t)sf_draft_call(0x800C6D90u, 2u, args);
+}
+void CASInit(int32_t a0, void * a1, void * a2, int32_t a3)
+{
+    uint32_t args[4];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    args[3] = (uint32_t)(uintptr_t)a3;
+    (void)sf_draft_call(0x800288BCu, 4u, args);
+}
+void iSndCalcVolPan(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int16_t * a4, int16_t * a5)
+{
+    uint32_t args[6];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    args[3] = (uint32_t)(uintptr_t)a3;
+    args[4] = (uint32_t)(uintptr_t)a4;
+    args[5] = (uint32_t)(uintptr_t)a5;
+    (void)sf_draft_call(0x8006B90Cu, 6u, args);
+}
+void SetSoundPan(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4)
+{
+    uint32_t args[5];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    args[3] = (uint32_t)(uintptr_t)a3;
+    args[4] = (uint32_t)(uintptr_t)a4;
+    (void)sf_draft_call(0x800C1CE0u, 5u, args);
+}
+void SetSoundVol(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4)
+{
+    uint32_t args[5];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    args[3] = (uint32_t)(uintptr_t)a3;
+    args[4] = (uint32_t)(uintptr_t)a4;
+    (void)sf_draft_call(0x800C12E4u, 5u, args);
 }
