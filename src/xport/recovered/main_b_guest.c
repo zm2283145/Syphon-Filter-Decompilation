@@ -2490,3 +2490,111 @@ uint32 sf_SaveGetHighestLevel(void)
         *SF_DRAFT_PTR(uint32, 0x801217BCu) = (word & 0xFF83FFFFu) | (((uint32)level & 31u) << 18);
     return (*SF_DRAFT_PTR(uint32, 0x801217BCu) >> 18) & 31u;
 }
+
+sint32 sf_EGSGeometry_VectorRotateYXZ(uint32 vector, sint32 angles, uint32 output)
+{
+    uint32 m[8];
+    sint16 rot[4];
+    uint32 args[3];
+    uint16 *h = (uint16 *)m;
+    uint32 i;
+
+    FUNCTION_MARKER(0x800E098Cu, "SCUS_942.40");
+    if (*SF_DRAFT_PTR(sint32, vector) != 0 || *SF_DRAFT_PTR(sint32, vector + 4u) != 0 || *SF_DRAFT_PTR(sint32, vector + 8u) != 0) {
+        rot[0] = (sint16)-*SF_DRAFT_PTR(sint32, (uint32)angles);
+        rot[1] = (sint16)*SF_DRAFT_PTR(sint32, (uint32)angles + 4u);
+        rot[2] = (sint16)-*SF_DRAFT_PTR(sint32, (uint32)angles + 8u);
+        rot[3] = 0;
+        args[0] = (uint32)sf_draft_guest_address(rot);
+        args[1] = (uint32)sf_draft_guest_address(m);
+        sf_draft_call(0x800EBE94u, 2u, args); /* RotMatrixYXZ */
+        h[1] = (uint16)-(sint32)h[1];
+        h[3] = (uint16)-(sint32)h[3];
+        h[5] = (uint16)-(sint32)h[5];
+        h[7] = (uint16)-(sint32)h[7];
+        args[0] = (uint32)sf_draft_guest_address(m);
+        args[1] = vector;
+        args[2] = output;
+        sf_draft_call(0x800EADF4u, 3u, args); /* ApplyMatrixLV */
+        return 0;
+    }
+    for (i = 0u; i < 4u; ++i)
+        *SF_DRAFT_PTR(uint32, output + 4u * i) = *SF_DRAFT_PTR(uint32, vector + 4u * i);
+    return 0;
+}
+
+sint32 sf_EGSGeometry_VectorReverseRotateYXZ(uint32 vector, sint32 angles, uint32 output)
+{
+    uint32 m[8];
+    sint16 rot[4];
+    uint32 args[3];
+    uint16 *h = (uint16 *)m;
+    uint32 i;
+
+    FUNCTION_MARKER(0x800E0A8Cu, "SCUS_942.40");
+    if (*SF_DRAFT_PTR(sint32, vector) != 0 || *SF_DRAFT_PTR(sint32, vector + 4u) != 0 || *SF_DRAFT_PTR(sint32, vector + 8u) != 0) {
+        rot[0] = (sint16)-*SF_DRAFT_PTR(sint32, (uint32)angles);
+        rot[1] = (sint16)*SF_DRAFT_PTR(sint32, (uint32)angles + 4u);
+        rot[2] = (sint16)-*SF_DRAFT_PTR(sint32, (uint32)angles + 8u);
+        rot[3] = 0;
+        args[0] = (uint32)sf_draft_guest_address(rot);
+        args[1] = (uint32)sf_draft_guest_address(m);
+        sf_draft_call(0x800EBE94u, 2u, args); /* RotMatrixYXZ */
+        h[1] = (uint16)-(sint32)h[1];
+        h[3] = (uint16)-(sint32)h[3];
+        h[5] = (uint16)-(sint32)h[5];
+        h[7] = (uint16)-(sint32)h[7];
+        args[0] = (uint32)sf_draft_guest_address(m);
+        args[1] = vector;
+        args[2] = output;
+        sf_draft_call(0x800EC68Cu, 3u, args); /* ApplyTransposeMatrixLV */
+        return 0;
+    }
+    for (i = 0u; i < 4u; ++i)
+        *SF_DRAFT_PTR(uint32, output + 4u * i) = *SF_DRAFT_PTR(uint32, vector + 4u * i);
+    return 0;
+}
+
+sint32 sf_EGSGeometry_AngleToVectorYX(sint32 a1, uint32 a2)
+{
+    uint32 m[8];
+    sint16 rot[4];
+    uint32 args[2];
+    uint16 *h = (uint16 *)m;
+
+    FUNCTION_MARKER(0x800E0FE8u, "SCUS_942.40");
+    rot[0] = (sint16)-*SF_DRAFT_PTR(sint32, (uint32)a1);
+    rot[1] = (sint16)*SF_DRAFT_PTR(sint32, (uint32)a1 + 4u);
+    rot[2] = (sint16)-*SF_DRAFT_PTR(sint32, (uint32)a1 + 8u);
+    rot[3] = 0;
+    args[0] = (uint32)sf_draft_guest_address(rot);
+    args[1] = (uint32)sf_draft_guest_address(m);
+    sf_draft_call(0x800EBE94u, 2u, args); /* RotMatrixYXZ */
+    h[5] = (uint16)-(sint32)h[5];
+    *SF_DRAFT_PTR(sint32, a2) = (sint16)h[2];
+    *SF_DRAFT_PTR(sint32, a2 + 4u) = (sint16)h[5];
+    *SF_DRAFT_PTR(sint32, a2 + 8u) = (sint16)h[8];
+    return 0;
+}
+
+sint32 sf_EGSFrameSetRotationYXZ(sint32 a1, sint32 a2, sint32 a3)
+{
+    uint32 m[8];
+    sint16 rot[4];
+    uint32 args[2];
+    uint16 *h = (uint16 *)m;
+
+    FUNCTION_MARKER(0x800DBFD4u, "SCUS_942.40");
+    rot[0] = (sint16)-*SF_DRAFT_PTR(sint32, (uint32)a3);
+    rot[1] = (sint16)*SF_DRAFT_PTR(sint32, (uint32)a3 + 4u);
+    rot[2] = (sint16)-*SF_DRAFT_PTR(sint32, (uint32)a3 + 8u);
+    rot[3] = 0;
+    args[0] = (uint32)sf_draft_guest_address(rot);
+    args[1] = (uint32)sf_draft_guest_address(m);
+    sf_draft_call(0x800EBE94u, 2u, args); /* RotMatrixYXZ */
+    h[1] = (uint16)-(sint32)h[1];
+    h[3] = (uint16)-(sint32)h[3];
+    h[5] = (uint16)-(sint32)h[5];
+    h[7] = (uint16)-(sint32)h[7];
+    return sf_EGSFrameSetRotationMatrix(a1, (uint32)a2, (uint32)sf_draft_guest_address(m));
+}

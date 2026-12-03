@@ -36,6 +36,34 @@
   "assembler_version": "2.77",
   "functions": [
     {
+      "name": "EGSFrameSetRotationYXZ",
+      "address": "0x800DBFD4",
+      "size": 168,
+      "target_sha256": "8f2899653a7f420974271da2c9d6fe496ce72b4dd619e19a88674596f713a45c",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSGeometry_AngleToVectorYX",
+      "address": "0x800E0FE8",
+      "size": 160,
+      "target_sha256": "390e15aca158a3f5cd95550ca0a4be63c0d1671e9ce9c6c74d611cdc09eb987c",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSGeometry_VectorReverseRotateYXZ",
+      "address": "0x800E0A8C",
+      "size": 256,
+      "target_sha256": "761a4aacde968d19020cb14b77e2d513ee0f2bfa42b7d462df318e88180fe6f5",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSGeometry_VectorRotateYXZ",
+      "address": "0x800E098C",
+      "size": 256,
+      "target_sha256": "2578d40437578dd55dcdef2d4e46944860567f7f8f23cf6ee08e0626919cabc8",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
       "name": "SaveGetHighestLevel",
       "address": "0x800934DC",
       "size": 84,
@@ -6494,6 +6522,12 @@
     }
   ],
   "external_functions": [
+    {
+      "name": "RotMatrixYXZ",
+      "address": "0x800EBE94",
+      "status": "unverified dependency",
+      "identity_evidence": "PsyQ libgte RotMatrixYXZ called by EGSGeometry_VectorRotateYXZ (SIPHON.MAP RotMatrixYXZ) (main-b)"
+    },
     {
       "name": "GsSetFlatLight",
       "address": "0x800E95D4",

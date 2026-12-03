@@ -233,3 +233,69 @@ uint32_t SaveGetHighestLevel(void)
         mLevelData->highest_level = gSysInfo;
     return mLevelData->highest_level;
 }
+
+/* EGSGeometry_VectorRotateYXZ / EGSGeometry_VectorReverseRotateYXZ (SIPHON.MAP): SF1 negates X/Z angles and four
+ * off-diagonal matrix terms instead of SF2's plain rotation. */
+int32_t EGSGeometry_VectorRotateYXZ(int32_t *vector, int32_t *angles, int32_t *output)
+{
+    SfMatrix32 m;
+    SfRotAngles rot;
+    SfMatrix32 *mp;
+
+    if (vector[0] != 0 || vector[1] != 0 || vector[2] != 0) {
+        rot.vx = -angles[0];
+        rot.vy = angles[1];
+        rot.vz = -angles[2];
+        mp = &m;
+        RotMatrixYXZ(&rot, mp);
+        mp->rotation[1] = -mp->rotation[1];
+        mp->rotation[3] = -mp->rotation[3];
+        mp->rotation[5] = -mp->rotation[5];
+        mp->rotation[7] = -mp->rotation[7];
+        ApplyMatrixLV(mp, (const SfVector3 *)vector, (SfVector3 *)output);
+        return 0;
+    }
+    *(SfRotVec *)output = *(SfRotVec *)vector;
+    return 0;
+}
+
+int32_t EGSGeometry_VectorReverseRotateYXZ(int32_t *vector, int32_t *angles, int32_t *output)
+{
+    SfMatrix32 m;
+    SfRotAngles rot;
+    SfMatrix32 *mp;
+
+    if (vector[0] != 0 || vector[1] != 0 || vector[2] != 0) {
+        rot.vx = -angles[0];
+        rot.vy = angles[1];
+        rot.vz = -angles[2];
+        mp = &m;
+        RotMatrixYXZ(&rot, mp);
+        mp->rotation[1] = -mp->rotation[1];
+        mp->rotation[3] = -mp->rotation[3];
+        mp->rotation[5] = -mp->rotation[5];
+        mp->rotation[7] = -mp->rotation[7];
+        ApplyTransposeMatrixLV((uint32_t *)mp, (SfOffset4 *)vector, (SfOffset4 *)output);
+        return 0;
+    }
+    *(SfRotVec *)output = *(SfRotVec *)vector;
+    return 0;
+}
+int32_t EGSGeometry_AngleToVectorYX(int32_t *angles, int32_t *output)
+{
+    SfMatrix32 m;
+    SfRotAngles rot;
+
+    rot.vx = -angles[0];
+    rot.vy = angles[1];
+    rot.vz = -angles[2];
+    RotMatrixYXZ(&rot, &m);
+    m.rotation[1] = -m.rotation[1];
+    m.rotation[3] = -m.rotation[3];
+    m.rotation[5] = -m.rotation[5];
+    m.rotation[7] = -m.rotation[7];
+    output[0] = (int16_t)m.rotation[2];
+    output[1] = (int16_t)m.rotation[5];
+    output[2] = (int16_t)m.rotation[8];
+    return 0;
+}

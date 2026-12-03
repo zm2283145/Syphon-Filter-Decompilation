@@ -748,43 +748,6 @@ sint32 sub_8005AD04(sint32 a1, sint32 a2)
     return (sint32)(((uint32)a2 & 1u) << 3);
 }
 
-sint32 sf_EGSGeometry_VectorRotateYXZ(uint32 a1, sint32 a2, uint32 a3)
-{
-    FUNCTION_MARKER(0x800E098Cu, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    _DWORD *a1_view = SF_DRAFT_PTR(_DWORD, a1);
-    _DWORD *a3_view = SF_DRAFT_PTR(_DWORD, a3);
-    int v6;
-    int v7;
-    int v8;
-    uint32 v9[8];
-    __int16 v14[4];
-    if (*a1_view || a1_view[1] || a1_view[2])
-    {
-        v14[0] = -*SF_DRAFT_PTR(_WORD, a2);
-        v14[1] = *SF_DRAFT_PTR(_DWORD, (a2 + 4));
-        v14[2] = -(__int16)*SF_DRAFT_PTR(_DWORD, (a2 + 8));
-        sub_800EBE94(sf_draft_guest_address(v14), sf_draft_guest_address(v9));
-        ((sint16 *)v9)[1] = -((sint16 *)v9)[1];
-        ((sint16 *)v9)[3] = -((sint16 *)v9)[3];
-        ((sint16 *)v9)[5] = -((sint16 *)v9)[5];
-        ((sint16 *)v9)[7] = -((sint16 *)v9)[7];
-        sf_ApplyMatrixLV(sf_draft_guest_address(v9), sf_draft_guest_address(a1_view), sf_draft_guest_address(a3_view));
-        return 0;
-    }
-    else
-    {
-        v6 = a1_view[1];
-        v7 = a1_view[2];
-        v8 = a1_view[3];
-        *a3_view = *a1_view;
-        a3_view[1] = v6;
-        a3_view[2] = v7;
-        a3_view[3] = v8;
-        return 0;
-    }
-}
-
 sint32 sf_DeactivateSector(sint32 a1)
 {
     FUNCTION_MARKER(0x80081CB4u, "SCUS_942.40");

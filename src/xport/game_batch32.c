@@ -256,23 +256,6 @@ sint32 sub_8006D610(sint32 a1)
     return result;
 }
 
-sint32 sf_EGSFrameSetRotationYXZ(sint32 a1, sint32 a2, sint32 a3)
-{
-    sint16 rotation[4];
-    uint8 matrix[32];
-    sint16 *elements = (sint16 *)matrix;
-    FUNCTION_MARKER(0x800DBFD4u, "SCUS_942.40");
-    rotation[0] = (sint16)(0u - *SF_DRAFT_PTR(uint32, a3));
-    rotation[1] = (sint16)*SF_DRAFT_PTR(uint32, a3 + 4);
-    rotation[2] = (sint16)(0u - *SF_DRAFT_PTR(uint32, a3 + 8));
-    sub_800EBE94(sf_draft_guest_address(rotation), sf_draft_guest_address(matrix));
-    elements[1] = (sint16)(0u - (uint16)elements[1]);
-    elements[3] = (sint16)(0u - (uint16)elements[3]);
-    elements[5] = (sint16)(0u - (uint16)elements[5]);
-    elements[7] = (sint16)(0u - (uint16)elements[7]);
-    return sf_EGSFrameSetRotationMatrix(a1, (uint32)a2, sf_draft_guest_address(matrix));
-}
-
 /* Accepted implementation has its single owner in recovered/frame_local_axes.c. */
 
 sint32 sub_80083750(sint32 a1, sint16 a2, sint16 a3)

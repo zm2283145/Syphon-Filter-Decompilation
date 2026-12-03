@@ -342,29 +342,6 @@ sint32 sub_80029CC4(uint32 a1)
 
 /* sub_800DEC7C moved unchanged to s/egsfile.c; direct compiled assertion path. */
 
-sint32 sf_EGSGeometry_AngleToVectorYX(sint32 a1, uint32 a2)
-{
-    FUNCTION_MARKER(0x800E0FE8u, "SCUS_942.40");
-    const uint32 *input = SF_DRAFT_PTR(uint32, (uint32)a1);
-    uint32 *output = SF_DRAFT_PTR(uint32, a2);
-    sint16 angles[3];
-    MATRIX matrix;
-    uint16 flipped_y;
-    angles[0] = (sint16)(0u - input[0]);
-    angles[1] = (sint16)input[1];
-    angles[2] = (sint16)(0u - input[2]);
-    sub_800EBE94(sf_draft_guest_address(angles), sf_draft_guest_address(&matrix));
-    flipped_y = (uint16)matrix.m[1][2];
-    matrix.m[0][1] = (sint16)(0u - (uint32)(uint16)matrix.m[0][1]);
-    matrix.m[1][2] = (sint16)(0u - (uint32)flipped_y);
-    matrix.m[1][0] = (sint16)(0u - (uint32)(uint16)matrix.m[1][0]);
-    matrix.m[2][1] = (sint16)(0u - (uint32)(uint16)matrix.m[2][1]);
-    output[0] = (uint32)(sint32)matrix.m[0][2];
-    output[1] = (uint32)(sint32)matrix.m[1][2];
-    output[2] = (uint32)(sint32)matrix.m[2][2];
-    return 0;
-}
-
 sint32 sub_80030EEC(sint32 a1)
 {
     uint32 actor = (uint32)a1;

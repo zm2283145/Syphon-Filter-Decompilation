@@ -637,4 +637,9 @@ int32_t collideTransformBox(uint8_t *box_, uint8_t *matrix_, uint8_t *out_);
 typedef struct SfLevelDataBits { uint32_t unknown_00 : 18; uint32_t highest_level : 5; uint32_t unknown_23 : 9; } SfLevelDataBits; /* AUTHORED view */
 extern SfLevelDataBits mLevelData[]; /* unsized: SaveGetHighestLevel keeps its address in a register */
 uint32_t SaveGetHighestLevel(void);
+typedef struct SfRotVec { int32_t vx, vy, vz, pad; } SfRotVec; /* AUTHORED VECTOR view */
+typedef struct SfRotAngles { int16_t vx, vy, vz, pad; } SfRotAngles; /* SVECTOR */
+SfMatrix32 *RotMatrixYXZ(SfRotAngles *r, SfMatrix32 *m);
+int32_t EGSGeometry_VectorRotateYXZ(int32_t *vector, int32_t *angles, int32_t *output);
+int32_t EGSGeometry_AngleToVectorYX(int32_t *angles, int32_t *output);
 #endif
