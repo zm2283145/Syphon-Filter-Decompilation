@@ -93,9 +93,7 @@ sint32 sf_EGSDeviceCounterUnsetPeriodicCallback(sint32 a1)
 sint32 sf_EGSDeviceGraphicsSetColorMode(uint32 a1)
 {
     FUNCTION_MARKER(0x800D79E8u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-
-    return sub_800D7854((*SF_DRAFT_PTR(__int16, (SF_DRAFT_GP + 3112))), (*SF_DRAFT_PTR(__int16, (SF_DRAFT_GP + 3116))), a1);
+    return sf_EGSDeviceGraphicsReInit(*SF_DRAFT_PTR(sint16, SF_DRAFT_GP + 3112u), *SF_DRAFT_PTR(sint16, SF_DRAFT_GP + 3116u), (sint32)a1);
 }
 
 /* Reconstructed ordered halfword getter; see reconstruction_batch22.json.

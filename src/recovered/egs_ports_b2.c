@@ -164,3 +164,16 @@ void EGSDisplayRegisterFootprint(uint8_t *footprint, int texture, int sector)
     normal.z = -normal.z;
     EGSDisplayRegisterDamage(&position, sector, &normal, texture, 666);
 }
+
+/* EGSGeometryINT_VectorGetAngleFromXZPlane (SIPHON.MAP; same body as the SF2 match):
+ * the horizontal length goes through a 2-word local addressed via a pointer. */
+int32_t EGSGeometryINT_VectorGetAngleFromXZPlane(const int32_t *vector, int32_t *angle)
+{
+    int32_t length[2];
+    int32_t *p = length;
+
+    p[0] = SquareRoot0(vector[0] * vector[0] + vector[2] * vector[2]);
+    *angle = -ratan2(vector[1], length[0]);
+    return 0;
+}
+

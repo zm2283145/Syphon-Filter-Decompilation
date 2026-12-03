@@ -45,7 +45,7 @@ void *sf_draft_guest_ptr(uint32 address);
 void sf_SetGeomOffset(uint32 x, uint32 y);
 uint32 sf_EGSDeviceSetVideoType(uint32 value);
 uint32 sf_GetVideoMode(void);
-uint32 sub_800DDB88(uint32 value);
+uint32 sf_EGSDebugInit(uint32 value);
 uint32 sf_EGSDeviceGraphicsInit(uint32 width, uint32 height, uint32 mode);
 uint32 sf_EGSDeviceGraphicsClearScreen(uint32 color);
 uint32 sf_EGSDeviceCounterInitSystemClock(void);
@@ -315,9 +315,9 @@ uint32 sub_80014D6C(uint32 requested_phase)
     FUNCTION_MARKER(0x80014D6Cu, "SCUS_942.40");
     uint32 phase = requested_phase & 0xFFu;
     w_u32(SF_ADDR_gSystemTick, 0u);
-    sub_800DDB88(0u);
+    sf_EGSDebugInit(0u);
     sf_EGSMemInit(0x801FF000u);
-    sub_800DDB88(0u);
+    sf_EGSDebugInit(0u);
     if (phase == 3u)
     {
         sint32 count = (sint32)r_u32(SF_ADDR_gLevelGameObjCount);
@@ -380,10 +380,10 @@ uint32 sub_80014D6C(uint32 requested_phase)
     return 0xFFu;
 }
 
-uint32 sub_800DDB88(uint32 value)
+uint32 sf_EGSDebugInit(uint32 value)
 {
     FUNCTION_MARKER(0x800DDB88u, "SCUS_942.40");
-    w_u8(0x801165D0u, value);
+    *SF_DRAFT_PTR(uint8, 0x801165D0u) = (uint8)value; /* gEGSDebugFlag */
     return 0u;
 }
 

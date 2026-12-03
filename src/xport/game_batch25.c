@@ -186,7 +186,7 @@ void sub_8006B618(void)
     sf_strcpy(0x8001218Cu, sf_draft_guest_address("\\COMMON\\BEEPSX.VH;1"));
     *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2960)) = v0;
     sub_80015850(SF_DRAFT_PTR(const char, 0x8001218Cu), sf_draft_guest_address(&v6), 0);
-    v2 = sub_800DE4F8();
+    v2 = sf_EGSMemGetHeap();
     sf_strcpy(0x8001218Cu, sf_draft_guest_address("\\COMMON\\BEEPSX.VB;1"));
     v3 = v2;
     sub_80015850(SF_DRAFT_PTR(const char, 0x8001218Cu), sf_draft_guest_address(&v7), 0);
@@ -197,7 +197,7 @@ void sub_8006B618(void)
             ;
     }
     sub_800BF2A0(3, 5);
-    sub_800DE4EC(v3);
+    sf_EGSMemSetHeap(v3);
 }
 
 void sub_800D39D8(uint32 A0)

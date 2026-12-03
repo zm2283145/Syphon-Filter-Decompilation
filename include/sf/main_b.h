@@ -527,4 +527,36 @@ uint32_t EGSGeometry_VectorReflectAboutUnitNormal(const uint32_t *vector, const 
 uint32_t IsWideDoor(const uint8_t *gobj);
 void a_prim(uint32_t *primitive, uint32_t *head);
 void EGSDisplayRegisterFootprint(uint8_t *footprint, int texture, int sector);
+/* batch 12 setters/getters */
+extern int32_t gCollideXZ;
+extern int32_t gFineCollideXZ;
+extern int16_t gCollideY;
+extern int32_t gFogInfo;
+extern uint8_t gFrameRate;
+extern int32_t gTerrainFog;
+extern uint8_t gEGSDebugFlag;
+extern int32_t gFlashEffect;
+extern int32_t gFlashIntensity[];
+extern uint8_t gCallbacksInitialized;
+extern uint32_t gCallbackArray[][4];
+extern void *gSectorsCollidedArray;
+#ifndef SF_PS1_MATCHING
+extern uint32_t gStaticChunkCurrent; /* PS1: sf/upstream_reuse_addresses.h */
+#endif
+void EGSDisplaySetCollideXZ(int32_t collide, int32_t fine);
+void EGSDisplaySetCollideY(int16_t collide);
+void EGSDisplayRegisterFogScrim(int32_t info);
+void EGSDisplaySetFrameRate(int32_t rate);
+void EGSDisplaySetTerrainFog(int32_t first, int32_t second);
+int32_t EGSDisplaySetFogDepth(uint8_t *display, int16_t start, int32_t depth);
+int32_t EGSDisplaySetAmbient(uint8_t *display, uint8_t red, uint8_t green, uint8_t blue);
+int32_t EGSDebugInit(int32_t flag);
+void EGSDisplaySetFlashTime(int32_t time);
+void EGSDisplayFlashEffect(int32_t time, int32_t intensity);
+void EGSDisplayRedFlashEffect(void);
+void EGSMemSetHeap(uint32_t address);
+uint32_t EGSMemGetHeap(void);
+void EGSDisplayRegisterSectorFaceCollisionArray(void *array);
+int32_t EGSDeviceGraphicsSetColorMode(int32_t mode);
+int32_t EGSDeviceGraphicsGetColorMode(int32_t *mode);
 #endif

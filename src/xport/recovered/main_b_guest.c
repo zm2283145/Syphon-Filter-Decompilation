@@ -2138,3 +2138,51 @@ sint32 sf_EGSDisplayRegisterFootprint(sint32 footprint, uint32 texture, sint32 s
     (void)sf_draft_call(0x800CCDD0u, 5u, arguments); /* EGSDisplayRegisterDamage */
     return 0;
 }
+
+void sf_EGSDisplaySetFrameRate(uint32 rate)
+{
+    FUNCTION_MARKER(0x800CDB48u, "SCUS_942.40");
+    *SF_DRAFT_PTR(uint8, 0x8011646Eu) = (uint8)rate; /* gFrameRate */
+}
+
+void sf_EGSDisplaySetTerrainFog(uint32 first, uint32 second)
+{
+    FUNCTION_MARKER(0x800CB5B8u, "SCUS_942.40");
+    *SF_DRAFT_PTR(uint32, 0x80116458u) = (second << 16) + (uint32)(sint32)(sint16)first; /* gTerrainFog */
+}
+
+sint32 sf_EGSDisplaySetFogDepth(uint32 display, uint32 start, uint32 depth)
+{
+    FUNCTION_MARKER(0x800CB5D4u, "SCUS_942.40");
+    *SF_DRAFT_PTR(uint16, display + 228u) = (uint16)start;
+    *SF_DRAFT_PTR(uint32, display + 232u) = depth;
+    return 0;
+}
+
+sint32 sf_EGSDisplaySetAmbient(uint32 display, uint32 red, uint32 green, uint32 blue)
+{
+    FUNCTION_MARKER(0x800CB5E4u, "SCUS_942.40");
+    *SF_DRAFT_PTR(uint8, display + 224u) = (uint8)red;
+    *SF_DRAFT_PTR(uint8, display + 225u) = (uint8)green;
+    *SF_DRAFT_PTR(uint8, display + 226u) = (uint8)blue;
+    return 0;
+}
+
+void sf_EGSDisplaySetFlashTime(uint32 time)
+{
+    FUNCTION_MARKER(0x800CC790u, "SCUS_942.40");
+    *SF_DRAFT_PTR(uint32, 0x80116470u) = time; /* gFlashEffect */
+    *SF_DRAFT_PTR(uint32, 0x800D37F0u) = 120u; /* gFlashIntensity */
+}
+
+void sf_EGSDisplayFlashEffect(uint32 time, uint32 intensity)
+{
+    FUNCTION_MARKER(0x800CC7A8u, "SCUS_942.40");
+    *SF_DRAFT_PTR(uint32, 0x80116470u) = time; /* gFlashEffect */
+    *SF_DRAFT_PTR(uint32, 0x800D37F0u) = intensity; /* gFlashIntensity */
+}
+
+void sf_EGSDisplayRedFlashEffect(void)
+{
+    FUNCTION_MARKER(0x800CC7BCu, "SCUS_942.40");
+}

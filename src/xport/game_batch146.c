@@ -1332,11 +1332,11 @@ uint32 sub_80147F8C(void)
     return 5u;
 }
 
-uint32 sub_800CDB34(uint32 callback)
+uint32 sf_EGSDisplayRegisterFogScrim(uint32 callback)
 {
     FUNCTION_MARKER(0x800CDB34u, "SCUS_942.40");
-    w_u32(0x80116A78u, callback);
-    w_u8(0x8011646Eu, 1u);
+    *SF_DRAFT_PTR(uint32, 0x80116A78u) = callback; /* gFogInfo */
+    *SF_DRAFT_PTR(uint8, 0x8011646Eu) = 1u; /* gFrameRate */
     return 1u;
 }
 

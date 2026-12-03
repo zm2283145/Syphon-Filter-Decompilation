@@ -1028,7 +1028,7 @@ void sub_80015E80(uint32 a1, sint32 a2)
                 if ((*SF_DRAFT_PTR(uint32, 0x80115CD4u)))
                 {
                     sub_800CA618();
-                    sub_800DE4EC((*SF_DRAFT_PTR(uint32, 0x80115CD4u)));
+                    sf_EGSMemSetHeap((*SF_DRAFT_PTR(uint32, 0x80115CD4u)));
                     sub_800CDB80();
                     v5 = sf_EGSMemAvail();
                     sub_800CB000(v5);

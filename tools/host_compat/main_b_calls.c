@@ -36,6 +36,19 @@ int32_t EGSFrameSetMatrix(void *frame, void *reference, void *matrix) { (void)fr
 void SoundSeqCallback(int32_t a, int32_t b, int32_t c) { (void)a; (void)b; (void)c; main_b_calls++; }
 void EGSDisplayPacketAreaFree(void) { main_b_calls++; }
 void EGSDisplayDraw(void) { main_b_calls++; }
+int32_t gCollideXZ;
+int32_t gFineCollideXZ;
+int16_t gCollideY;
+int32_t gFogInfo;
+uint8_t gFrameRate;
+int32_t gTerrainFog;
+uint8_t gEGSDebugFlag;
+int32_t gFlashEffect;
+int32_t gFlashIntensity[1];
+uint8_t gCallbacksInitialized;
+uint32_t gCallbackArray[5][4];
+void *gSectorsCollidedArray;
+uint32_t gStaticChunkCurrent;
 static int32_t main_b_identity_words[8] = { 4096, 0, 4096, 0, 4096, 0, 0, 0 };
 int32_t *pEGSMathIdentityMatrix = main_b_identity_words;
 int32_t EGSFrameSetOrientation_WithReferenceUpDirection(void *frame, void *relative, int32_t *direction, void *a3, void *a4) { (void)frame; (void)relative; (void)direction; (void)a3; (void)a4; main_b_calls++; return 0; }
@@ -107,7 +120,6 @@ void GsSetProjection(uint16_t h) { (void)h; main_b_calls++; }
 int32_t EGSDisplayOnScreen(int32_t a, int32_t b) { (void)a; (void)b; main_b_calls++; return 0; }
 int32_t EGSGeometry_UnitVectorToRotationMatrix(int32_t *unit, void *a1, void *a2) { (void)unit; (void)a1; (void)a2; main_b_calls++; return 0; }
 int32_t EGSGeometry_FaceGetNonUnitNormal(SfNormalFace *face) { (void)face; main_b_calls++; return 0; }
-int32_t EGSGeometryINT_VectorGetAngleFromXZPlane(const int32_t *vector, int32_t *angles) { (void)vector; (void)angles; main_b_calls++; return 0; }
 int32_t EGSMathINT_VectorModulus(int32_t *vector, int32_t *output) { (void)vector; (void)output; main_b_calls++; return 0; }
 
 int16_t gCurrentMovieVol;
@@ -147,7 +159,6 @@ int32_t sub_800DEDB4(SfFileR *file) { (void)file; main_b_calls++; return 0; }
 uint16_t *EGSDisplayGetSectorLightArray(int32_t sector) { (void)sector; main_b_calls++; return 0; }
 uint8_t sf_counter_lock;
 void *sf_counter_list;
-void *FindFreeCallback(void) { main_b_calls++; return 0; }
 uint32_t gVabBlock[16];
 
 /* Batch B4 host storage and stubs. */

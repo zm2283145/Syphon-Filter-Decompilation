@@ -1267,6 +1267,84 @@ case 0x800D9DE4u:
         (void)sf_EGSDisplayRegisterFootprint((sint32)args[0], (uint32)args[1], (sint32)args[2]);
         if (result) *result = 0u;
         return 1;
+    case 0x800CD808u:
+        if (argc < 2u || args == NULL) return -2;
+        sf_EGSDisplaySetCollideXZ((sint32)args[0], (sint32)args[1]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x800CD818u:
+        if (argc < 1u || args == NULL) return -1;
+        sf_EGSDisplaySetCollideY((sint16)args[0]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x800CDB34u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_EGSDisplayRegisterFogScrim((uint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x800CDB48u:
+        if (argc < 1u || args == NULL) return -1;
+        sf_EGSDisplaySetFrameRate((uint32)args[0]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x800CB5B8u:
+        if (argc < 2u || args == NULL) return -2;
+        sf_EGSDisplaySetTerrainFog((uint32)args[0], (uint32)args[1]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x800CB5D4u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSDisplaySetFogDepth((uint32)args[0], (uint32)args[1], (uint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800CB5E4u:
+        if (argc < 4u || args == NULL) return -4;
+        { uint32 value = (uint32)sf_EGSDisplaySetAmbient((uint32)args[0], (uint32)args[1], (uint32)args[2], (uint32)args[3]); if (result) *result = value; }
+        return 1;
+    case 0x800DDB88u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_EGSDebugInit((uint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x800CC790u:
+        if (argc < 1u || args == NULL) return -1;
+        sf_EGSDisplaySetFlashTime((uint32)args[0]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x800CC7A8u:
+        if (argc < 2u || args == NULL) return -2;
+        sf_EGSDisplayFlashEffect((uint32)args[0], (uint32)args[1]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x800CC7BCu:
+        sf_EGSDisplayRedFlashEffect();
+        if (result) *result = 0u;
+        return 1;
+    case 0x800D7614u:
+        { uint32 value = (uint32)sf_FindFreeCallback(); if (result) *result = value; }
+        return 1;
+    case 0x800DE4ECu:
+        if (argc < 1u || args == NULL) return -1;
+        sf_EGSMemSetHeap((sint32)args[0]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x800DE4F8u:
+        { uint32 value = (uint32)sf_EGSMemGetHeap(); if (result) *result = value; }
+        return 1;
+    case 0x800C831Cu:
+        if (argc < 1u || args == NULL) return -1;
+        sf_EGSDisplayRegisterSectorFaceCollisionArray((sint32)args[0]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x800D79E8u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_EGSDeviceGraphicsSetColorMode((uint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x800D7A14u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_EGSDeviceGraphicsGetColorMode((uint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x800E0B8Cu:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = (uint32)sf_EGSGeometryINT_VectorGetAngleFromXZPlane((uint32)args[0], (uint32)args[1]); if (result) *result = value; }
+        return 1;
     case 0x800D769Cu:
         (void)sf_EGSDeviceRender();
         if (result) *result = 0u;

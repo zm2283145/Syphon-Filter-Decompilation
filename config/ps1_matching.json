@@ -36,6 +36,188 @@
   "assembler_version": "2.77",
   "functions": [
     {
+      "name": "EGSGeometryINT_VectorGetAngleFromXZPlane",
+      "address": "0x800E0B8C",
+      "size": 116,
+      "target_sha256": "1a96b2ed974970cd87b6baff5e6e9f55b431db7d5cfe20f827cb24a284712d4b",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "EGSDeviceGraphicsGetColorMode",
+      "address": "0x800D7A14",
+      "size": 20,
+      "target_sha256": "198ae0761b597366b82128399d470a5b05e481419f09d1c54f8f535955dd1f7f",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDeviceGraphicsSetColorMode",
+      "address": "0x800D79E8",
+      "size": 44,
+      "target_sha256": "c3f9e618af5fa1985bbd82a96d0bf8dae96b977785db3d9ec5292cab5b62181b",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDisplayRegisterSectorFaceCollisionArray",
+      "address": "0x800C831C",
+      "size": 12,
+      "target_sha256": "13b419e7526be21addd05f6ec80cd1982da4f95793aac6943c3de8d48fd8483a",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSMemGetHeap",
+      "address": "0x800DE4F8",
+      "size": 12,
+      "target_sha256": "8d7bbdbffd39781932dea28565dca5ee9b18ac94a9836fc3aaf579f87db1ee69",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSMemSetHeap",
+      "address": "0x800DE4EC",
+      "size": 12,
+      "target_sha256": "daaf466e5749b9d235933ee698ef180e74b16f9f1ccd32a9bca425f0bb77a413",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "FindFreeCallback",
+      "address": "0x800D7614",
+      "size": 136,
+      "target_sha256": "19d0f2ea0ae837d9029d431268357052b7cb4c57e684019bacba3425aca5ea67",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDisplayRedFlashEffect",
+      "address": "0x800CC7BC",
+      "size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "EGSDisplayFlashEffect",
+      "address": "0x800CC7A8",
+      "size": 20,
+      "target_sha256": "4e78cbd0765f4074a434e910b8b53d08ab8fef62ab2934fead5eca6080af877d",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDisplaySetFlashTime",
+      "address": "0x800CC790",
+      "size": 24,
+      "target_sha256": "b80a2f894518a0ea9be5eb73d8ceca1c3b69028d89be765dfcc966277a5bda9b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDebugInit",
+      "address": "0x800DDB88",
+      "size": 12,
+      "target_sha256": "5db2738ca924bbbbd0c94569ead5478229126e3f0c75c223320b625edf8a2712",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDisplaySetAmbient",
+      "address": "0x800CB5E4",
+      "size": 20,
+      "target_sha256": "c14ae773a1a219ea222eaca5fa2ac370b3156826c8e115ea360fa4b8d718a029",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "EGSDisplaySetFogDepth",
+      "address": "0x800CB5D4",
+      "size": 16,
+      "target_sha256": "0a724ccedc397a0273b63e315ed324691b1558b5000631b53f873c030b73656d",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "EGSDisplaySetTerrainFog",
+      "address": "0x800CB5B8",
+      "size": 28,
+      "target_sha256": "f4b1c9fafbedbed391f13db86e48633d4d2b6cf8656409d36ddb842cd7d2fe5a",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDisplaySetFrameRate",
+      "address": "0x800CDB48",
+      "size": 12,
+      "target_sha256": "6af26e511403005a5d676b7b10722c3e4c60aa72f03dfe53c08cce4f557e1d18",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDisplayRegisterFogScrim",
+      "address": "0x800CDB34",
+      "size": 20,
+      "target_sha256": "f6291905b35d4e5a5d8fd66cf392b7beac874b56248e00d2e7867f816585672d",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDisplaySetCollideY",
+      "address": "0x800CD818",
+      "size": 12,
+      "target_sha256": "e0e40eecce02a321a2af0d547a653b0feb333e74ce2ddb9b5fc79a6e60cc7c35",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDisplaySetCollideXZ",
+      "address": "0x800CD808",
+      "size": 16,
+      "target_sha256": "c154d6e8480c9518a3feeb8f7c11e59821380ca96dd9ca126025ff1f282f1ea3",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
       "name": "EGSDisplayRegisterFootprint",
       "address": "0x800CD15C",
       "size": 144,
@@ -5981,6 +6163,94 @@
   "global_pointer": "0x80115C68",
   "prototype_global_pointer": "0x8010F600",
   "global_symbols": [
+    {
+      "name": "gSectorsCollidedArray",
+      "address": "0x80116490",
+      "size": 4,
+      "identity_evidence": "Prototype SIPHON.MAP name (0x8010FDE8) at the paired prototype EGSDisplayRegisterSectorFaceCollisionArray store (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gCallbackArray",
+      "address": "0x801341E0",
+      "size": 80,
+      "identity_evidence": "Prototype SIPHON.MAP name (0x80133E58) at the paired prototype FindFreeCallback access (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gCallbacksInitialized",
+      "address": "0x80116590",
+      "size": 1,
+      "identity_evidence": "Authored name: unnamed static (prototype 0x8010FEDC) tested and set by FindFreeCallback (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "access_width": 1
+    },
+    {
+      "name": "gFlashIntensity",
+      "address": "0x800D37F0",
+      "size": 4,
+      "identity_evidence": "Prototype SIPHON.MAP name (0x800CDAF4) at the paired prototype EGSDisplaySetFlashTime store (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gFlashEffect",
+      "address": "0x80116470",
+      "size": 4,
+      "identity_evidence": "Prototype SIPHON.MAP name (0x8010FDCC) at the paired prototype EGSDisplaySetFlashTime store (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gEGSDebugFlag",
+      "address": "0x801165D0",
+      "size": 1,
+      "identity_evidence": "Authored name: unnamed static (prototype 0x8010FF10) written by EGSDebugInit (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "access_width": 1
+    },
+    {
+      "name": "gTerrainFog",
+      "address": "0x80116458",
+      "size": 4,
+      "identity_evidence": "Prototype SIPHON.MAP name (0x8010FDB4) at the paired prototype EGSDisplaySetTerrainFog store (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gFrameRate",
+      "address": "0x8011646E",
+      "size": 1,
+      "identity_evidence": "Prototype SIPHON.MAP name (0x8010FDDC) at the paired prototype EGSDisplaySetFrameRate store (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "access_width": 1
+    },
+    {
+      "name": "gFogInfo",
+      "address": "0x80116A78",
+      "size": 4,
+      "identity_evidence": "Prototype SIPHON.MAP name (0x8011039C) at the paired prototype EGSDisplayRegisterFogScrim store (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gCollideY",
+      "address": "0x801164BC",
+      "size": 2,
+      "identity_evidence": "SF2 SYPHON.MAP name; written by the retail-only EGSDisplaySetCollideY (no SIPHON.MAP counterpart) (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "access_width": 2
+    },
+    {
+      "name": "gFineCollideXZ",
+      "address": "0x801164C0",
+      "size": 4,
+      "identity_evidence": "Prototype SIPHON.MAP name (0x8010FE14) at the paired prototype EGSDisplaySetCollideXZ store (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gCollideXZ",
+      "address": "0x801164B8",
+      "size": 4,
+      "identity_evidence": "Prototype SIPHON.MAP name (0x8010FE10) at the paired prototype EGSDisplaySetCollideXZ store (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
     {
       "name": "pEGSMathIdentityMatrix",
       "address": "0x801165CC",

@@ -960,7 +960,7 @@ void sub_8006D37C(void)
     *SF_DRAFT_PTR(_BYTE, (SF_DRAFT_GP + 2964)) = 0;
 }
 
-void sub_800DE4EC(sint32 a1)
+void sf_EGSMemSetHeap(sint32 a1)
 {
     FUNCTION_MARKER(0x800DE4ECu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -991,7 +991,7 @@ void nullsub_15(void)
 sint32 sub_8013F060(uint32 destination);
 void sub_8013E9D0(sint32 value);
 uint32 sub_8013EC6C(uint32 source);
-sint32 sub_800D7A14(uint32 result);
+sint32 sf_EGSDeviceGraphicsGetColorMode(uint32 result);
 void sf_StSetRing(uint32 source, uint32 sectors);
 void sf_StClearRing(void);
 void sf_StSetStream(uint32 mode, uint32 start_frame, uint32 end_frame, uint32 complete_callback, uint32 limit_callback);
@@ -1033,7 +1033,7 @@ sint32 sub_8013E28C(uint32 path, sint32 first, sint32 second, sint32 count, sint
     *SF_DRAFT_PTR(uint8, 0x80141A2Bu) = 0;
     *SF_DRAFT_PTR(uint8, 0x80141A2Cu) = 0;
     *SF_DRAFT_PTR(uint8, 0x80141A2Eu) = 1;
-    sub_800D7A14(0x80141A30u);
+    sf_EGSDeviceGraphicsGetColorMode(0x80141A30u);
     if (!*SF_DRAFT_PTR(uint32, 0x801419F4u))
         sf_EGSDebugAssert(1, 0, 0x8013D634u, 519);
     sub_8013F060(r_u32(0x80142B44u));

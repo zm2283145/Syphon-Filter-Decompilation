@@ -799,9 +799,3 @@ void sub_8006D37C(void)
     *SF_DRAFT_PTR(_BYTE, (SF_DRAFT_GP + 2964)) = 0;
 }
 
-void sub_800DE4EC(sint32 a1)
-{
-    FUNCTION_MARKER(0x800DE4ECu, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gStaticChunkCurrent)) = a1;
-}

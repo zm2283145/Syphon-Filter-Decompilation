@@ -207,11 +207,11 @@ void sub_8014C834(void)
     sub_800EC924(sf_draft_guest_address(overlay_path), 0x8014C22Cu, name);
     sub_80015A00(overlay_path, 0x80146630u, 1u);
     data = r_u32(SF_ADDR_gLevData);
-    sub_800CD808(r_s16(data + 78u), r_s16(data + 80u));
+    sf_EGSDisplaySetCollideXZ(r_s16(data + 78u), r_s16(data + 80u));
     level = r_s16(SF_ADDR_gSysInfo);
     if (level == 6 || (uint16)(level - 11) < 2u || level == 13)
         value = 456;
-    sub_800CD818(value);
+    sf_EGSDisplaySetCollideY(value);
 }
 
 uint32 sub_80145ACC(void)
