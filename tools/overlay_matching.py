@@ -195,6 +195,10 @@ def split_range_units(scopes, units):
     functions_by_unit = {u['id']: u['functions'] for u in units}
     result = []
     for region in originals:
+        if region['kind'] == 'data' and region.get('objects'):
+            from overlay_data import split_data_region
+            result.extend(split_data_region(region))
+            continue
         rows = functions_by_unit.get(region['bank'], []) if region['kind'] == 'code' else []
         selected = sorted((f for f in rows if region['address'] <= integer(f['address']) < region['address'] + region['size']),
                           key=lambda f: integer(f['address']))
@@ -344,11 +348,27 @@ def compile_matching(config, build, root=ROOT, use_cache=True):
     _authenticate_tools(root, stable_tools)
     tools = tool_fingerprints(root, compiler_names)
     tools['overlay_worker'] = file_hash(root / 'tools/overlay_matching.py')
+    # Each key already holds the full linker script text, so edits to matching.py (core slot
+    # driver) need not invalidate every overlay object; the compile/assemble tools stay keyed.
+    if isinstance(tools.get('worker'), dict):
+        tools['worker'] = {k: v for k, v in tools['worker'].items() if k != 'matching.py'}
+    # Variants build in independent directories: compile them SF_MATCHING_JOBS at a time
+    # (default 3, keep <= 3), keeping the ledger in inventory order.
+    import concurrent.futures
+    import os
+    tasks = [(unit, fn, kind) for unit in units for fn in unit['functions'] for kind in ['native', 'guest']]
+    jobs = max(1, int(os.environ.get('SF_MATCHING_JOBS', '3')))
+    run = lambda task: _compile_variant(config, task[0], task[1], task[2], build, root, tools, use_cache)
+    if jobs == 1 or len(tasks) <= 2:
+        built = [run(task) for task in tasks]
+    else:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
+            built = list(pool.map(run, tasks))
+    results = iter(built)
     rows = []
     for unit in units:
         for fn in unit['functions']:
-            variants = {kind: _compile_variant(config, unit, fn, kind, build, root, tools, use_cache)
-                        for kind in ['native', 'guest']}
+            variants = {kind: next(results) for kind in ['native', 'guest']}
             rows.append(dict(unit=unit['id'], name=fn['name'], address=fn['address'], size=fn['size'],
                              target_sha256=fn['target_sha256'], native=variants['native'], guest=variants['guest'],
                              exact=all(v['exact'] for v in variants.values())))

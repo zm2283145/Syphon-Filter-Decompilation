@@ -295,42 +295,7 @@ uint32 sub_80017D7C(uint32 callback)
     return sub_800861AC(item, 1);
 }
 
-uint32 sub_80080584(sint32 initial_count)
-{
-    uint32 iteration = 0u, offset = 0u, record, object, kind, index, state, table, value, count;
-    FUNCTION_MARKER(0x80080584u, "SCUS_942.40");
-    /* TODO Bind the entry count input at integration dispatch */
-    if (initial_count > 0)
-    {
-        do
-        {
-            record = r_u32(SF_ADDR_gTerrainCache) + offset;
-            object = r_u32(record + 4u);
-            kind = r_u32(record + 16u);
-            index = r_u32(record + 12u);
-            if (!kind)
-            {
-                state = r_u32(object + 16u);
-                if (!r_u32(state + 32u))
-                    sub_80080494((sint32)index);
-            }
-            if ((sint32)kind >= 2)
-            {
-                state = r_u32(object + 16u);
-                if (!r_u32(state + 32u))
-                {
-                    table = r_u32(SF_ADDR_gTerrSector);
-                    value = r_u32(table + 60u * index + 4u);
-                    w_u32(state + 32u, value & 0x7FFFFFFFu);
-                }
-            }
-            count = r_u32(SF_ADDR_gNumTerrainDataBlocks);
-            iteration += 1u;
-            offset += 20u;
-        } while ((sint32)iteration < (sint32)count);
-    }
-    return (uint32)sub_800818D8();
-}
+
 
 /* sf_ParticleBuildGlass moved to s/particle.c. */
 

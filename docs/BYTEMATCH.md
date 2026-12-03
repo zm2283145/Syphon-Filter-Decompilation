@@ -54,8 +54,8 @@ range unit can contain many functions. The unit count changes as functions are
 split out for compilation and does not estimate remaining tasks or source files.
 Use `matched_code_percent` in category `core` for main progress. No data is in
 the `core` category; main executable data is the separate `main_data` category.
-Overlay data has a supported nonzero denominator and remains unmatched until
-authored data reconstruction is independently verified.
+Overlay data is partitioned and credited from source by `config/overlay_data.json`
+(see "Overlay data" below).
 Units remain incomplete because this is a partial build. Reconstructed source
 paths point into `src/recovered/`; unknown ranges point at `src/xport/`.
 
@@ -113,6 +113,16 @@ already excluded and no other archive lies in `.rdata`, `.data` or `.sdata`.
   LIBSPU, LIBSND, LIBMATH, LIBDS, LIBPAD), identified from prototype map names
   and relocation-masked signatures. It is a second category on existing core
   units, so `core` totals and percentages are unchanged.
+* `main_asm` - core units whose routine was hand-written in assembly in the original
+  (no compiler-shaped prologue/epilogue or register discipline). Per the user's
+  decision of 2026-12-03 these are matched from readable assembly sources under
+  `src/asm/` (one routine per file; the header says why it is judged hand-written).
+  `tools/matching.py` assembles each with GNU as (`-march=r3000 -mabi=32 -EL`),
+  links it at its original address with the same linker script as C slots and
+  requires the original size and SHA-256 (`asm_source` entries in
+  `config/ps1_matching.json`). Like `sdk` it is a second category on core units,
+  so `core` totals are unchanged; C-matched bytes are `core` minus `sdk` minus
+  `main_asm`. The commit hook allows `.s` files only directly under `src/asm/`.
 
 SDK code credit: the linked libraries are Sony PsyQ Runtime Library 4.3
 (per-function, relocation-masked comparison inside the SDK range: 4.3 matches
@@ -202,6 +212,45 @@ LIBSND-MOD marks six non-standard `Ss*` sound routines linked inside the
 libsnd/libspu block (probably a developer-modified libsnd object).
 
 Overlay Data remains in the per-overlay categories above.
+
+## Overlay data
+
+`config/overlay_data.json` (registered by `overlay_data_inventory` in
+`config/ps1_matching.json`, read by `tools/overlay_data.py`) owns the data
+partition of every raw overlay; `config/overlay_scopes.json` keeps owning the
+code partition. Per overlay it records:
+
+* `.rdata` - file offset 0 (the overlay id word, prototype map section
+  `$<ovl>`, then `<ovl>.rdata`: strings, jump tables, constants) up to the first
+  scoped code byte. INIT has no id word (as in the prototype map).
+* `.data` - from the end of the last code routine (final `jr ra` plus delay
+  slot) to the start of the zero BSS tail.
+* `excluded` - the zero BSS tail stored in the file image (the prototype
+  overlays are stored the same way: file size = rdata+text+data+bss). Its length
+  is the prototype SIPHON.MAP `<ovl>.bss` size when the retail zero tail covers
+  it (MOVIE 316, TITLE 2,752, LEVSPEC 144, BASEEXT 384, CHOPPER 568, MUSEUM 232,
+  PARK 120, PARK2 5,184, SUBWAY 408, SUBWAY2 20, WHOUSE 84); MENU and CAVE have a
+  shorter retail zero tail than the prototype BSS, so BSS starts after their last
+  nonzero word; CATACOMB, MUSEUM2 and SUBWAY3 have no prototype counterpart and
+  use the maximal word-aligned zero tail. INIT has no BSS in the prototype and
+  keeps its whole post-code range as data. TCACHE is its id word plus the
+  36,856-byte `tcache.bss` texture cache (excluded); its 4 nonzero bytes at +4
+  stay unclassified (alignment filler before `tcache.bss` at +8).
+
+Mission-bank bytes between scoped code ranges stay unclassified (unreviewed
+code). Each section is split into objects at the addresses the overlay code
+references (`lui`/`%lo` pairs), at pointer targets and at string literals and
+transcribed into `src/data/overlay/<ovl>_rdata.c` / `<ovl>_data.c`; names are
+the prototype map's where a referenced prototype object aligns uniquely with the
+retail bytes, the names the matched overlay code already binds, otherwise
+`D_<OVL>_<address>` placeholders. Overlay data is compiled with `-G0` (it lies
+outside the MAIN gp window, so small objects stay in `.data`/`.rdata` in source
+order) and linked at its runtime address; the `overlay_data` ledger in
+`build.json` records each object, and a data unit earns `matched_data` only
+when every object in it compiled to its fingerprinted bytes. All 18 overlays:
+54,464 bytes of initialized data in 1,099 objects, all rebuilt from source
+(before: 58,564 tracked bytes that included TCACHE's BSS and only 186 bytes of
+mission-bank data views).
 
 ## Regenerate and publish
 

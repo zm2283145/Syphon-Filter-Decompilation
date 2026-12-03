@@ -271,7 +271,11 @@ int32_t EGSFrameCreate(void **frame, void *unused)
     *frame = created;
     if (created == 0)
         return 3;
+#ifdef SF_PS1_MATCHING
     *(SfMatrix32Words *)created = *(SfMatrix32Words *)&gEGSIdentityMatrix;
+#else
+    { const void *ident = &gEGSIdentityMatrix; *(SfMatrix32Words *)created = *(const SfMatrix32Words *)ident; }
+#endif
     ((int32_t *)*frame)[8] = 0;
     return 0;
 }
@@ -289,7 +293,11 @@ int32_t EGSFrameCreateNode(void *frame_arg, void *parent)
     *(SfHierNode **)(frame + 32) = n;
     if (!n)
         return 3;
+#ifdef SF_PS1_MATCHING
     n->matrix = *(SfMatrix32Words *)&gEGSIdentityMatrix;
+#else
+    { const void *ident = &gEGSIdentityMatrix; n->matrix = *(const SfMatrix32Words *)ident; }
+#endif
     (*(SfHierNode **)(frame + 32))->parent = 0;
     (*(SfHierNode **)(frame + 32))->next_sibling = 0;
     (*(SfHierNode **)(frame + 32))->first_child = 0;
@@ -384,6 +392,7 @@ int32_t EGSGeometry_RotationMatrixToAngleYXZ(const int16_t *m, int32_t *angles)
     z[0] = m[2];
     z[1] = m[5];
     z[2] = m[8];
+    (void)y;
     EGSGeometryFIX_VectorGetAngleFromXZPlane((SfOffset4 *)z, (uint32_t *)angles);
     if (!z[0] && !z[2])
         angles[1] = 0;

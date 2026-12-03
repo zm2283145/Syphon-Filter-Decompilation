@@ -14,7 +14,9 @@ def validate_path(path):
     if path not in ROOT_FILES:
         if not p.parts or p.parts[0] not in DIRECTORIES:
             return 'outside the authored source/documentation directories'
-        if p.suffix.lower() not in EXTENSIONS and path != '.githooks/pre-commit':
+        # Hand-written assembly routines (user decision 2026-12-03) live only in src/asm/.
+        asm_source = p.suffix.lower() == '.s' and p.parts[:2] == ('src', 'asm') and len(p.parts) == 3
+        if p.suffix.lower() not in EXTENSIONS and path != '.githooks/pre-commit' and not asm_source:
             return 'extension is not permitted for source-only commits'
     if any(part in {'__pycache__', '.pytest_cache', 'extracted', 'iso', 'orig', 'analysis', 'local', 'reference'} for part in p.parts):
         return 'local inputs or generated game analysis cannot be committed'

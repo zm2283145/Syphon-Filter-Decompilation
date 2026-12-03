@@ -1,5 +1,7 @@
 #include "sf/recovered.h"
+#ifdef _MSC_VER
 #pragma warning(disable: 4210) /* block-scope callee declarations mirror the original units */
+#endif
 
 /* Retail MAIN frame/geometry/device wrappers (main-b). Names from prototype SIPHON.MAP. */
 

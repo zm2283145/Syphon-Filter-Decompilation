@@ -37,18 +37,15 @@ void EGSDisplayPacketAreaFree(void) { main_b_calls++; }
 void EGSDisplayDraw(void) { main_b_calls++; }
 char *strrchr(const char *s, int c) { const char *r = 0; for (;; s++) { if (*s == (char)c) r = s; if (*s == 0) return (char *)r; } }
 char *strchr(const char *s, int c) { for (;; s++) { if (*s == (char)c) return (char *)s; if (*s == 0) return 0; } }
-char *strcpy(char *d, const char *s) { char *r = d; while ((*d++ = *s++) != 0) { } return r; }
 int CdIntToPos(int i, uint8_t *p) { (void)i; (void)p; main_b_calls++; return 0; }
 SfCdFileInfo *CdSearchFile(SfCdFileInfo *fp, const char *name) { (void)name; main_b_calls++; return fp; }
 uint8_t *gHMDDLA;
 int16_t GsLIGHTWSMATRIX[16];
 uint8_t gDLA_none[4];
-void EGSFrameUpdateHierarchy(void *frame) { (void)frame; main_b_calls++; }
 void egsDisplaySetupDamage(uint32_t *flags, uint8_t *hmd) { (void)flags; (void)hmd; main_b_calls++; }
 int32_t EGSDisplaySortSmallHMD(uint32_t *flags, void *ot, void *pri, uint8_t *hmd) { (void)flags; (void)ot; (void)pri; (void)hmd; main_b_calls++; return 0; }
 int32_t EGSDisplaySortHMD(uint32_t *flags, void *ot, void *pri, uint8_t *hmd) { (void)flags; (void)ot; (void)pri; (void)hmd; main_b_calls++; return 0; }
 int GetTPage(int tp, int abr, int x, int y) { (void)abr; main_b_calls++; return (tp << 7) | ((y & 0x100) >> 4) | ((x & 0x3ff) >> 6); }
-void EGSDisplayHASetCurrentFrame(uint8_t *obj, int anim, int frame) { (void)obj; (void)anim; (void)frame; main_b_calls++; }
 void iSaveCreateContinue(void) { main_b_calls++; }
 int32_t gCollideXZ;
 int32_t gFineCollideXZ;
@@ -63,7 +60,6 @@ uint8_t gCallbacksInitialized;
 uint32_t gCallbackArray[5][4];
 void *gSectorsCollidedArray;
 uint32_t gStaticChunkCurrent;
-int strcmp(const char *a, const char *b) { while (*a != 0 && *a == *b) { a++; b++; } return (int)(unsigned char)*a - (int)(unsigned char)*b; }
 static int32_t main_b_identity_words[8] = { 4096, 0, 4096, 0, 4096, 0, 0, 0 };
 int32_t *pEGSMathIdentityMatrix = main_b_identity_words;
 int32_t EGSFrameSetOrientation_WithReferenceUpDirection(void *frame, void *relative, int32_t *direction, void *a3, void *a4) { (void)frame; (void)relative; (void)direction; (void)a3; (void)a4; main_b_calls++; return 0; }

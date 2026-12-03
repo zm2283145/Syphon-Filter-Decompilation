@@ -80,7 +80,6 @@ sint32 sub_8008012C(sint32 a1, sint32 a2, uint32 a3);
 void sf_StreamVramPage(sint32 a1, sint32 a2);
 sint32 sub_80080494(sint32 a1);
 uint32 sf_FixupTerrain(void);
-uint32 sub_80080584(sint32 initial_count);
 sint32 sub_80080674(sint32 a1);
 void sub_80080748(uint32 object);
 sint32 sub_80080758(sint32 a1);
@@ -526,10 +525,6 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80080580u:
         *result = (uint32)sf_FixupTerrain();
-        return 1;
-    case 0x80080584u:
-        if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_80080584((sint32)args[0]);
         return 1;
     case 0x80080674u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);

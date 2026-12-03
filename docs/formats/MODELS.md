@@ -1,8 +1,8 @@
 # GMD and HMD - object and character models (SF1)
 
 **Confidence:** high (GMD: `EGSDisplaySortGMD` 0x800C9560; HMD: `EGSAnimHMDLink`
-0x800C66B0, `EGSAnimHMDCreate`, layout verified on every PARK model); HMD rest-pose
-convention verified visually; HMD animation side in [ANIM.md](ANIM.md).
+0x800C66B0, `EGSAnimHMDCreate`, layout verified on every PARK model); HMD skeleton and
+bind pose resolved from `EGSAnimHMDLink` / `EGSDisplayHAnimate`; HMD animation side in [ANIM.md](ANIM.md).
 
 Neither is the Sony HMD/TMD format; both are Eidetic formats. Models live in the
 **perm HOG** inside `DLF.RFF` ([RFF.md](RFF.md)) and are fetched by name
@@ -83,19 +83,51 @@ Part record (variable size, first word = size):
 | 0x44 | 8 x nv | vertices `s16 x, y, z, pad`, local to the joint |
 | 0x44+8nv | 8 x nv | normals `s16 x, y, z, pad` (4096 = 1.0) |
 
-Rest pose: `vertex + sum over the parent chain of (tx, -ty, -tz)` gives a correct standing
-figure (verified for GABE, LEADMAN, TERRO, TERROX). The part matrices are identity for
-most parts; they are not applied in the rest pose (they are the reference orientation for
-animation - see [ANIM.md](ANIM.md)).
+### Skeleton, part matrices and bind pose (resolved)
+`EGSAnimHMDLink` (retail 0x800CBF44) builds one `EGSFrame` per part: the 3x3 at +0x10 is read
+column-wise into a PS1 `MATRIX` (`m[r][c] = file[c*3 + r]`), the offset at +0x22 is copied
+**unchanged** into the frame translation, and each frame is linked to its parent
+(`EGSFrameLinkParent`; the root `Hips` is linked to the actor's frame).
+`EGSFrameUpdateHierarchyDown` (0x800C7628) then composes `world = parent * local` with
+`CompMatrixLV` (R = Rp * Rl, t = Rp * tl + tp), and the GTE draws `world * vertex`.
 
-`EGSAnimHMDCreate` allocates the anim object (0x2C bytes) and `EGSAnimHMDLink` creates one
-`EGSFrame` per part (`EGSFrameCreateWithNode` + `EGSFrameSetMatrixParent`) and links
-parents (`EGSFrameLinkParent`).
+That file state is never shown, however: `EGSDisplayHAnimate` overwrites the rotation of
+every keyed part with `R = Ry * Rx * Rz` from the animation angles (`sub_800D1608`,
+sin/cos table at 0x801103F8: low half sin, high half cos, 4096 = 360 degrees) and, on the
+first frame (tag 1), the translation with the animation's own offset `(x, -y, z)`. An upper
+(`UPR`) plus a lower (`LWR`) animation key all 15 parts (0x2B2D | 0x54D2 = 0x7FFF).
+Consequences, verified on every PARK / PARK2 character and all 151 PCHAN animations:
+- **Vertex space = all angles zero.** With identity rotations and offsets `(tx, -ty, tz)`
+  the parts form an arms-down standing figure (Gabe 207 units tall, feet 107 below the hip
+  joint); posed with any animation the limbs stay attached and walk cycles bend the knees
+  backwards with the character facing +Z.
+- The **offsets in the file are stored +Y up**: the animations' first-frame offsets equal
+  `(tx, -ty, tz)` within a unit (Head file `(0, 52, 4)` -> anim `(0, -51, 3)`). Z is *not*
+  negated (the earlier `(tx, -ty, -tz)` rule only looked right because the Z offsets are a
+  few units); the `Hips` offset (e.g. `(1, 3, -25)`) is ignored - the root is placed by the
+  actor / root motion.
+- The **part matrices** are the modelling tool's joint orientations (identity except the
+  upper arms: `LeftUpArm` = Rz(+90), `RightUpArm` ~ Rz(-90), small tilts on `RightUpLeg`,
+  `Hips` = Ry(180) on HANS). They only matter between `EGSAnimHMDLink` and the first
+  animation frame, so exporters should ignore them.
+
+`docs/formats/tools/gltf.py char` exports this skeleton (joint translations above, identity
+bind rotations, one joint per vertex) as a skinned glTF 2.0 mesh with the animations.
 
 ## Tools
-`python docs/formats/tools/models.py info|obj FILE.GMD FILE.HMD -o OUTDIR`.
+`python docs/formats/tools/models.py info|obj FILE.GMD FILE.HMD -o OUTDIR` (OBJ, rest pose).
+`python docs/formats/tools/gltf.py char FILE.HMD --anims PCHAN.HOG --vlf VLF.RFF --common COMMON -o X.gltf`
+(skinned glTF with skeleton, animations and PNG texture pages) and
+`gltf.py model FILE.GMD ... -o DIR` (rigid glTF). `gltf.py check X.gltf` re-parses an export
+(buffer ranges, NaN, bounds, skin, animation key counts).
+
+## Textures of models
+HMD polygons carry real GPU tpage/CLUT halfwords; every SF1 character uses 8-bit pages 14,
+15 or 30 with CLUT rows (768, 490) / (768, 510), all resident in `VLF.RFF`. GMD objects use
+pages 12/13/28 with CLUT row 31: those are the common TIMs of `COMMON\SPFX.HOG` /
+`INTRFACE.HOG`, which the game uploads after the VLF (their CLUTs replace ZCLUT rows 3 and
+31, which differ in the VLF). All model UVs are below 128, i.e. inside one 64-halfword page.
 
 ## Open questions
-- Meaning of the HMD Y/Z sign flip in the joint offsets (a fixed 180-degree X rotation of
-  the skeleton?) and of the per-part matrices.
+- Resolved: joint offsets / part matrices (see "Skeleton" above).
 - GMD flags value 0x7B; other values in SF2/SF3?

@@ -36,8 +36,32 @@
 #define SF_SPAD_CALL0(func) __asm__ volatile(".set noat\n\tlui $1, 0x1f80\n\tsw $29, 0($1)\n\t.set at\n\tlui $29, 0x1f80\n\tori $29, $29, 0x3e0\n\tjal " #func "\n\tlui $29, 0x1f80\n\tlw $29, 0($29)" : : : SF_SPAD_CALL_CLOBBERS)
 #define SF_SPAD_CALL0_WAIT(func) __asm__ volatile(".set noat\n\tlui $1, 0x1f80\n\tsw $29, 0($1)\n\t.set at\n\tlui $29, 0x1f80\n\tori $29, $29, 0x3e0\n\tjal " #func "\n\tlui $29, 0x1f80\n\tlw $29, 0($29)\n\tnop" : : : SF_SPAD_CALL_CLOBBERS)
 #else
-#define SF_SPAD_CALL1(func, arg) (((void (*)(void *))(func))((void *)(arg)))
+/* Host: call through an unprototyped pointer type (compatible with every callee here); the
+ * original passes a0 even to callees that take no argument (nullsub_10). */
+#define SF_SPAD_CALL1(func, arg) (((void (*)())(func))((void *)(arg)))
 #define SF_SPAD_CALL0(func) ((void)func())
 #define SF_SPAD_CALL0_WAIT(func) ((void)func())
+#endif
+/*
+ * GTE leading-zero count: Sony's gte_ldlzc (mtc2 to LZCS), the two GTE wait nops,
+ * then LZCR read back into a register (the original reads it with mfc2, not swc2).
+ *   SF_GTE_LZC(out, in)   mtc2 in,$30; nop; nop; mfc2 out,$31
+ * out keeps its prior value as an input so a zero initialisation survives, as in
+ * the original. Host builds count the leading zeros (or sign bits) in C.
+ */
+#if defined(SF_PS1_MATCHING) || defined(__mips__)
+#define SF_GTE_LZC(out, in) __asm__ volatile("mtc2 %1, $30\n\tnop\n\tnop\n\tmfc2 %0, $31" : "=r"(out) : "r"(in), "0"(out))
+#else
+#define SF_GTE_LZC(out, in) ((out) = sf_host_lzc((int32_t)(in)))
+static __inline int32_t sf_host_lzc(int32_t v)
+{
+    uint32_t u = (uint32_t)(v < 0 ? ~v : v);
+    int32_t n = 0;
+    while (n < 32 && !(u & 0x80000000u)) {
+        u <<= 1;
+        n++;
+    }
+    return n;
+}
 #endif
 #endif
