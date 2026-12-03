@@ -55,7 +55,7 @@ game, and a tool in `docs/formats/tools/` does it (or the format is a Sony stand
 | EMD world sectors | [EMD.md](EMD.md) | high (light/rot-box entries, poly word 3 open) | yes (geometry, UVs, page/CLUT) | `models.py` |
 | GMD / HMD models | [MODELS.md](MODELS.md) | high (HMD part matrices open) | yes (rest pose) | `models.py` |
 | HAN / UPR / LWR animations | [ANIM.md](ANIM.md) | high | yes (keys) | `anim.py` |
-| Level BIN / DAT | [LEVEL.md](LEVEL.md) | medium | partial (objects, positions, paths) | - |
+| Level BIN / DAT | [LEVEL.md](LEVEL.md) | high (object parameter words medium; SF1 levdata header medium) | yes (JSON: objects, paths, generators, activation, visibility) | `level.py` |
 | VH / VB / MMD / XH audio | [AUDIO.md](AUDIO.md) | medium (event fields low) | yes for VB+VH via the restored `pBAV` header and SEQ/SEP; XA/STR standard | `rff.py` (split) |
 | Text / fonts | [TEXT.md](TEXT.md) | medium | yes (plain text, font TIMs) | `hog.py`, `tim.py` |
 | DEM demo input | [MISC.md](MISC.md) | low | no | - |
@@ -79,6 +79,7 @@ removing it would change that digest; use the copies here.
 | `tim.py` | TIM listing and PNG conversion |
 | `vram.py` | rebuild level VRAM from VLF/VRAM HOG, render pages |
 | `psximg.py` | shared colour / TIM / PNG helpers |
+| `level.py` | level BIN / DAT and common table files (DISK*.INF, GLOBAL.DAT) to JSON |
 
 
 
