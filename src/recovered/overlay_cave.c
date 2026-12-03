@@ -118,6 +118,22 @@ sint32 CaveLinkedObjectiveOpen(sint16 index)
     }
     return result;
 }
+void CaveDisableObject(SfCaveObject *object)
+{
+    object->flags_00 &= ~0x48;
+    sub_8002BA08(object, 0);
+    ((SfCaveGobjSub *)object->sub_18)->value_08 = -1;
+    object->flags_23 |= 2;
+}
+
+sint32 CaveNpcStartMovie(sint16 entity)
+{
+    if (!gMissionFailed) {
+        sub_8004024C();
+        ObjectDoMovieEx(CaveNpcMovie, 45, entity, entity);
+    }
+    return 0;
+}
 #else
 typedef int sf_overlay_cave_ps1_only;
 #endif

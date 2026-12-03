@@ -123,3 +123,21 @@ sint32 sf_CaveLinkedObjectiveOpen(sint16 index)
     }
     return result;
 }
+
+void sf_CaveDisableObject(uint32 object)
+{
+    SfCaveObject *view = SF_DRAFT_PTR(SfCaveObject, object);
+    view->flags_00 &= ~0x48;
+    sf_sub_8002BA08(object, 0);
+    SF_DRAFT_PTR(SfCaveGobjSub, view->sub_18)->value_08 = -1;
+    view->flags_23 |= 2;
+}
+
+sint32 sf_CaveNpcStartMovie(sint16 entity)
+{
+    if (!*SF_DRAFT_PTR(uint8, SF_CAVE_MISSION_FAILED_ADDRESS)) {
+        sf_sub_8004024C();
+        sf_ObjectDoMovieEx(SF_CAVE_NPC_MOVIE_GUEST, 45, entity, entity);
+    }
+    return 0;
+}

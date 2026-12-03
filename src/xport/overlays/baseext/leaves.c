@@ -87,3 +87,32 @@ sint32 sf_BaseextLinkedObjectFlag5(sint16 index)
         result = (*SF_DRAFT_PTR(uint8, objects[link].gobj_34) >> 5) & 1;
     return result;
 }
+
+void sf_BaseextObjectivesRemainingA(void)
+{
+    sf_StringObjectiveObjectsRemaining2(SF_BASEEXT_REMAINING_A_TEXT_GUEST, SF_DRAFT_PTR(uint32, SF_BASEEXT_REMAINING_A_WORDS_ADDRESS)[0],
+                                        SF_DRAFT_PTR(uint32, SF_BASEEXT_REMAINING_A_WORDS_ADDRESS)[2], SF_BASEEXT_REMAINING_FORMAT_GUEST,
+                                        SF_DRAFT_PTR(uint32, SF_BASEEXT_REMAINING_COUNTS_ADDRESS)[3], SF_DRAFT_PTR(uint32, SF_BASEEXT_REMAINING_COUNTS_ADDRESS)[2]);
+}
+
+void sf_BaseextObjectivesRemainingB(void)
+{
+    sf_StringObjectiveObjectsRemaining2(SF_BASEEXT_REMAINING_B_TEXT_GUEST, SF_DRAFT_PTR(uint32, SF_BASEEXT_REMAINING_B_WORDS_ADDRESS)[0],
+                                        SF_DRAFT_PTR(uint32, SF_BASEEXT_REMAINING_B_WORDS_ADDRESS)[1], SF_BASEEXT_REMAINING_FORMAT_GUEST,
+                                        SF_DRAFT_PTR(uint32, SF_BASEEXT_REMAINING_COUNTS_ADDRESS)[1], SF_DRAFT_PTR(uint32, SF_BASEEXT_REMAINING_COUNTS_ADDRESS)[0]);
+}
+
+void sf_iBaseextDetonateExplosives(uint32 object)
+{
+    SfBaseextObject *view = SF_DRAFT_PTR(SfBaseextObject, object);
+    uint8 scratch[16];
+    sf_ObjectBigExplosionFX(view->index_02, (uint32)scratch, 4096, 5, 10);
+    if (SF_DRAFT_PTR(SfBaseextObjectSub, view->sub_18)->health_08 > 0)
+        SF_DRAFT_PTR(SfBaseextObjectSub, view->sub_18)->health_08 = -1;
+}
+
+void sf_BaseextRemoveFlashlightObject(uint32 object)
+{
+    sf_MovementRemoveGobj(object);
+    sf_EGSDisplayFlashlightOff(SF_DRAFT_PTR(SfOverlayObject76, *SF_DRAFT_PTR(uint32, SF_BASEEXT_OBJECTS_INFO_ADDRESS))[SF_DRAFT_PTR(SfBaseextObject, object)->index_02].link_30);
+}

@@ -24,6 +24,22 @@ uint32 SubwayLockedMessage(sint32 entity, sint16 action)
         msg = gLockedMsg;
     return msg;
 }
+void SubwayCompleteObjective(sint16 objective)
+{
+    sint16 result = SubwayObjectiveResult(objective);
+    if (result != 1)
+        SysPlayXA(110, 0, 1);
+    LevelObjectiveComplete(result);
+}
+
+void SubwayShutdown(void)
+{
+    sub_8003B030();
+    sub_800CA750();
+    SysStatePop();
+    sub_80016568(SubwayExitWindow);
+    SubwayExitHook = SubwayExitCallback;
+}
 #else
 typedef int sf_overlay_subway_ps1_only;
 #endif

@@ -82,6 +82,31 @@ sint32 BaseextLinkedObjectFlag5(sint16 index)
         result = (*(uint8 *)objects[link].gobj_34 >> 5) & 1;
     return result;
 }
+void BaseextObjectivesRemainingA(void)
+{
+    StringObjectiveObjectsRemaining2(BaseextRemainingTextA, BaseextRemainingWordsA[0], BaseextRemainingWordsA[2],
+                                     BaseextRemainingFormat, BaseextRemainingCounts[3], BaseextRemainingCounts[2]);
+}
+
+void BaseextObjectivesRemainingB(void)
+{
+    StringObjectiveObjectsRemaining2(BaseextRemainingTextB, BaseextRemainingWordsB[0], BaseextRemainingWordsB[1],
+                                     BaseextRemainingFormat, BaseextRemainingCounts[1], BaseextRemainingCounts[0]);
+}
+
+void iBaseextDetonateExplosives(SfBaseextObject *object)
+{
+    uint8 scratch[16];
+    ObjectBigExplosionFX(object->index_02, scratch, 4096, 5, 10);
+    if (((SfBaseextObjectSub *)object->sub_18)->health_08 > 0)
+        ((SfBaseextObjectSub *)object->sub_18)->health_08 = -1;
+}
+
+void BaseextRemoveFlashlightObject(SfBaseextObject *object)
+{
+    MovementRemoveGobj(object);
+    EGSDisplayFlashlightOff(((SfOverlayObject76 *)gameObjectsInfo)[object->index_02].link_30);
+}
 #else
 typedef int sf_overlay_baseext_ps1_only;
 #endif

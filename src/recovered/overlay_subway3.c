@@ -17,6 +17,11 @@ void Subway3StopSong24(void)
 {
     SysStopSong(0, 24);
 }
+void Subway3FailOnAction(sint32 entity, sint16 action)
+{
+    if (!gMissionFailed && (action == 19 || action == 16))
+        LevelMissionFailed(0, -2, 0);
+}
 #else
 typedef int sf_overlay_subway3_ps1_only;
 #endif

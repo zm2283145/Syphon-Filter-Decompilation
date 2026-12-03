@@ -12,7 +12,10 @@
 
 /* Authored minimum view of the 76-byte gameObjectsInfo record: link index at
  * +0x30 (-1 = none) and its object pointer at +0x34; mode word at +0x28. */
+#ifndef SF_OVERLAY_OBJECT76_DEFINED
+#define SF_OVERLAY_OBJECT76_DEFINED
 typedef struct SfOverlayObject76 { uint8 opaque00[40]; sint32 mode_28; uint8 opaque2c[4]; sint32 link_30; uint32 gobj_34; uint8 opaque38[20]; } SfOverlayObject76;
+#endif
 typedef struct SfWeaponInfo32 { uint8 opaque00[12]; uint32 flags_0c; uint8 opaque10[16]; } SfWeaponInfo32;
 #define SF_MUSEUM_OBJECTS_INFO_ADDRESS 0x80115CCCu
 #define SF_MUSEUM_WEAPON_INFO_ADDRESS 0x8010C384u
