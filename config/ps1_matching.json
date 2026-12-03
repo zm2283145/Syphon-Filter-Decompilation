@@ -3372,6 +3372,55 @@
       "size": 288,
       "target_sha256": "499467e8833a87de31b3133d62ec76bee546fc9072ec0f81a250bd3c758ad0f2",
       "prototype": "0x8003A980"
+    },
+    {
+      "name": "LevelGetGameObjectStartPosition",
+      "address": "0x800170D8",
+      "size": 104,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "781a93ee990decd26df6c9e3bc562095f0ca5a12481e881c9af46bac76bf3a2f",
+      "prototype": "0x80016DA8"
+    },
+    {
+      "name": "getPointActionLink",
+      "address": "0x8005B3A4",
+      "size": 148,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "9d9b7dddb13e40d72c80bf3d1b236acfe4f38831a65a5ce554d994ae1c1f4f26",
+      "prototype": "0x8005C570"
+    },
+    {
+      "name": "ObjectSetLights",
+      "address": "0x8002BCBC",
+      "size": 260,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "target_sha256": "075dd9deeef6525197c2cef9442d224f2a574e4aa025a1b8afcfaf8a0d1f9981",
+      "prototype": "0x8002BEFC"
+    },
+    {
+      "name": "LOSOverride",
+      "address": "0x800628C8",
+      "size": 80,
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [
+        "-fno-schedule-insns"
+      ],
+      "assembler_flags": [],
+      "target_sha256": "aaba36d0f2f1200e3c8b3a3e08d0577e174844708b826f9bb77d7c7147362a38",
+      "prototype": "0x80062B90"
+    },
+    {
+      "name": "_LOSPointAlongDirection",
+      "address": "0x8003A7FC",
+      "size": 192,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "6d8967b28e7bc7783755f0b3ec5ff1742094984d2c06688c43fb4628f2ead4be",
+      "prototype": "0x8003AF34"
     }
   ],
   "external_functions": [
@@ -4220,6 +4269,11 @@
     {
       "name": "SetSoundVol",
       "address": "0x800C12E4",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "ObjectSetLightState",
+      "address": "0x8002BA08",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     }
   ],
@@ -5737,6 +5791,14 @@
       "name": "gCASAnimInfo",
       "address": "0x80129A90",
       "prototype": "0x801298D8",
+      "size": 16,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "mLosOverride",
+      "address": "0x8012F138",
+      "prototype": "0x8011E8C8",
       "size": 16,
       "access_width": 4,
       "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."

@@ -97,6 +97,7 @@ SF_API extern int32_t gInterfaceCurrentModeWord; /* AUTHORED name */
 SF_API extern uint32_t SfCASPendingList; /* AUTHORED name */
 SF_API extern int32_t gPlayerOffsetWords[]; /* AUTHORED name */
 SF_API extern int32_t SfSongHandles[]; /* AUTHORED name */
+SF_API extern int32_t mLosOverride[];
 SF_API void SYSGameInit(void);
 SF_API void SYSCameraInit(void);
 SF_API void * LevelSetEOLCallback(void * callback);
@@ -196,5 +197,10 @@ SF_API void DamageShowObjectBulletHole(int16_t index, void * point, void * norma
 SF_API void NPCPutFireOnNPCHide(int32_t index);
 SF_API void LOSGetGobjLOSTestPoint(void * gobj_view, void * point);
 SF_API void PlayerCASInit(uint8_t * gobj, int32_t mode);
+SF_API int32_t LevelGetGameObjectStartPosition(int32_t index, int32_t * out);
+SF_API int32_t getPointActionLink(uint8_t * points, uint8_t * npc);
+SF_API void ObjectSetLights(int32_t state);
+SF_API void LOSOverride(int32_t * vector);
+SF_API int32_t _LOSPointAlongDirection(void * los_view);
 
 #endif
