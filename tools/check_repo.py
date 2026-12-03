@@ -22,10 +22,10 @@ def validate_path(path):
 
 
 def size_limit(path):
-    # The staged objdiff report (raw CLI output, one unit per function/data object) may exceed 1 MiB.
+    # The staged objdiff report and build ledger (generated, one row per function/data object) may exceed 1 MiB.
     p = PurePosixPath(path)
-    if len(p.parts) == 4 and p.parts[:2] == ('config', 'progress') and p.name == 'report.json':
-        return 4 * 1024 * 1024
+    if len(p.parts) == 4 and p.parts[:2] == ('config', 'progress') and p.name in {'report.json', 'build.json'}:
+        return 8 * 1024 * 1024
     return 1024 * 1024
 
 
@@ -33,7 +33,7 @@ def validate(path, content):
     if error := validate_path(path):
         return error
     if len(content) > size_limit(path):
-        return 'unexpectedly large source file (limit: 1 MiB; 4 MiB for staged objdiff reports)'
+        return 'unexpectedly large source file (limit: 1 MiB; 8 MiB for staged progress reports)'
     if b'\0' in content:
         return 'binary content detected'
     try:
@@ -71,7 +71,7 @@ def check(cwd=None):
             if len(fields) != 3 or fields[0] != expected or fields[1] != 'blob':
                 info[expected] = 'indexed object is missing or is not a blob'
             elif int(fields[2]) > max(size_limit(path) for path, oid, error in entries if oid == expected and error is None):
-                info[expected] = 'unexpectedly large source file (limit: 1 MiB; 4 MiB for staged objdiff reports)'
+                info[expected] = 'unexpectedly large source file (limit: 1 MiB; 8 MiB for staged progress reports)'
             else:
                 info[expected] = None
     requested = [oid for oid in oids if info[oid] is None]
