@@ -1111,6 +1111,69 @@ case 0x800D9DE4u:
         sf_EGSDisplayRegisterInfraredModel(args[0]);
         if(result)*result=0;
         return 1;
+#ifndef SF_PROTOTYPE_19981111
+    /* main-b entries (retail only) */
+    case 0x800C816Cu:
+        if (argc < 3u || args == NULL) return -3;
+        sf_EGSDisplayBuildTile1(args[0], args[1], args[2]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x800CDB60u:
+        (void)sf_EGSDisplayNoSort();
+        if (result) *result = 0u;
+        return 1;
+    case 0x800CB948u:
+        if (argc < 4u || args == NULL) return -4;
+        { uint32 value = sf_EGSDisplayHAStart2(args[0], args[1], args[2], args[3]); if (result) *result = value; }
+        return 1;
+    case 0x800CB96Cu:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = sf_EGSDisplayHAStart(args[0], args[1], args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800CC700u:
+        sf_EGSFastInitFaceList();
+        if (result) *result = 0u;
+        return 1;
+    case 0x800DBED8u:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = sf_EGSFrameRotateLocalYXZ(args[0], args[1]); if (result) *result = value; }
+        return 1;
+    case 0x800DBF74u:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = sf_EGSFrameSetRotationLocalYXZ(args[0], args[1]); if (result) *result = value; }
+        return 1;
+    case 0x800DC6E0u:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = sf_EGSFrameSetIdentityRotationMatrix(args[0], args[1]); if (result) *result = value; }
+        return 1;
+    case 0x800DC708u:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = sf_EGSFrameSetIdentityMatrix(args[0], args[1]); if (result) *result = value; }
+        return 1;
+    case 0x800E22F0u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSGeometry_ReverseTransformPoint((sint32)args[0], (sint32)args[1], args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800E2310u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = sf_EGSGeometry_TransformVector(args[0], args[1], args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800D86A4u:
+        { uint32 value = sf_EGSDeviceControllerStop(); if (result) *result = value; }
+        return 1;
+    case 0x800C5D68u:
+        (void)sf_ResetMIDICallback();
+        if (result) *result = 0u;
+        return 1;
+    case 0x800C2C68u:
+        (void)sf_ReverbOff();
+        if (result) *result = 0u;
+        return 1;
+    case 0x800C2C38u:
+        (void)sf_ReverbOn();
+        if (result) *result = 0u;
+        return 1;
+#endif
     default:
         return 0;
     }

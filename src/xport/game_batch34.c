@@ -615,14 +615,7 @@ sint32 sub_800329E8(void)
     return result;
 }
 
-sint32 sf_ReverbOn(void)
-{
-    FUNCTION_MARKER(0x800C2C38u, "SCUS_942.40");
-    sint32 voice = r_s16(SF_ADDR_gRevDepth);
-    w_u16(SF_ADDR_gReverbOn, 1);
-    w_u16(SF_ADDR_gReverbWaiting, 0);
-    return sf_SsUtSetReverbDepth(voice, voice);
-}
+/* Verified canonical sf_ReverbOn is retained in recovered/main_b_guest.c. */
 
 sint32 sub_800CBC7C(void)
 {
@@ -809,14 +802,7 @@ sint32 sf_SsUtReverbOff(void)
     return sf_SpuSetReverb(0);
 }
 
-sint32 sf_EGSGeometry_ReverseTransformPoint(sint32 a1, sint32 a2, uint32 a3)
-{
-    FUNCTION_MARKER(0x800E22F0u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    _DWORD *a3_view = SF_DRAFT_PTR(_DWORD, a3);
-    sf_EGSMath_VectorApplyReverseMatrix(a1, a2, sf_draft_guest_address(a3_view));
-    return 0;
-}
+/* Verified canonical sf_EGSGeometry_ReverseTransformPoint is retained in recovered/main_b_guest.c. */
 
 void sub_800F6324(void)
 {

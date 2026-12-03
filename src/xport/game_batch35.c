@@ -761,19 +761,9 @@ BOOL sf_JoystickGobjIsInFullRetreat(sint32 a1)
     return result;
 }
 
-void sf_EGSFastInitFaceList(void)
-{
-    FUNCTION_MARKER(0x800CC700u, "SCUS_942.40");
-    w_u32(SF_DRAFT_GP + 2152u, 0x80131218u);
-    sf_EGSFaceListInit((sint32)0x80131218u, 150);
-}
+/* Verified canonical sf_EGSFastInitFaceList is retained in recovered/main_b_guest.c. */
 
-sint32 sf_ResetMIDICallback(void)
-{
-    FUNCTION_MARKER(0x800C5D68u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    return sub_800C4B1C(-1, 0, 0);
-}
+/* Verified canonical sf_ResetMIDICallback is retained in recovered/main_b_guest.c. */
 
 sint32 sf_ShadowRequestDraw(sint32 a1)
 {
@@ -838,12 +828,7 @@ void sf_SpuInit(void)
     sf__SpuInit(0);
 }
 
-uint32 sf_EGSDisplayNoSort()
-{
-    FUNCTION_MARKER(0x800CDB60u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    return sf_DrawSync(0);
-}
+/* Verified canonical sf_EGSDisplayNoSort is retained in recovered/main_b_guest.c. */
 
 sint32 sf_SysSoundIsXAPlaying(void)
 {

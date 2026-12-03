@@ -1,0 +1,104 @@
+"""main-b reconstructions (retail MAIN >= 0x80088000): native, guest and dispatch smoke tests.
+
+Byte identity is proven by tools/matching.py; these tests check the host
+native bodies, the guest-memory bodies and the address dispatcher agree on
+the observable effects that do not need fixed retail globals."""
+import ctypes
+import json
+from pathlib import Path
+import random
+import struct
+import sys
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tools'))
+from compare_builds import exe_info
+from mips_leaf import execute
+
+MANIFEST = {f['name']: f for f in json.loads((ROOT / 'config/recovered_functions.json').read_text())['functions']}
+MAIN_B = [name for name, f in MANIFEST.items() if f.get('test_kind') == 'main_b']
+
+
+def dispatch(native, address, args):
+    dispatcher = native.sf_recovered_callbacks
+    dispatcher.argtypes = [ctypes.c_uint32, ctypes.c_uint32, ctypes.POINTER(ctypes.c_uint32), ctypes.POINTER(ctypes.c_uint32)]
+    dispatcher.restype = ctypes.c_int32
+    array = (ctypes.c_uint32 * max(1, len(args)))(*args)
+    result = ctypes.c_uint32(0xdeadbeef)
+    assert dispatcher(address, len(args), array, ctypes.byref(result)) == 1
+    return result.value
+
+
+def test_main_b_entries_are_retail_only_and_dispatchable(native):
+    assert MAIN_B
+    for name in MAIN_B:
+        entry = MANIFEST[name]
+        assert int(entry['retail'], 16) >= 0x80088000, name
+        assert entry['prototype'] is None and entry['prototype_status'] == 'not_targeted'
+
+
+def test_build_tile1_native_guest_and_original(native, sandbox):
+    address, size = sandbox
+    rng = random.Random('EGSDisplayBuildTile1')
+    path = ROOT / 'analysis/retail-1.0/extracted/SCUS_942.40'
+    code = None
+    if path.exists():
+        executable = exe_info(path)
+        entry = int(MANIFEST['EGSDisplayBuildTile1']['retail'], 16)
+        code = executable['data'][entry - executable['load']:entry - executable['load'] + 32]
+    tile = native.sf_test_main_b_tile1
+    tile.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_uint32]
+    tile.restype = None
+    for case in range(32):
+        data = bytearray(rng.randbytes(size))
+        packet = address + 0x100 + 4 * (case % 8)
+        color, xy = rng.getrandbits(32), rng.getrandbits(32)
+        ctypes.memmove(address, bytes(data), size)
+        tile(packet, color, xy)
+        native_memory = ctypes.string_at(address, size)
+        ctypes.memmove(address, bytes(data), size)
+        dispatch(native, 0x800C816C, [packet, color, xy])
+        guest_memory = ctypes.string_at(address, size)
+        assert native_memory == guest_memory
+        words = struct.unpack_from('<4I', native_memory, packet - address + 4)
+        assert words == (0, 0x02000000, color | 0x68000000, xy)
+        if code is not None:
+            _, expected = execute(code, entry, [packet, color, xy], data.copy(), address, max_steps=64)
+            assert native_memory == expected
+
+
+@pytest.mark.parametrize('which,calls,result', [
+    (0, 1, 0), (1, 1, 0), (2, 1, 0), (3, 1, 0), (4, 1, 0), (5, 1, 0), (6, 1, 0),
+    (7, 1, 0), (8, 1, 0), (9, 1, 0), (10, 1, 0), (11, 1, 16), (12, 1, 1)])
+def test_native_wrappers_call_their_callee_once(native, which, calls, result):
+    run = native.sf_test_main_b_native
+    run.argtypes = [ctypes.c_uint32]
+    run.restype = ctypes.c_int32
+    count = native.sf_test_main_b_native_calls
+    count.restype = ctypes.c_uint32
+    assert run(which) == result
+    assert count() == calls
+
+
+@pytest.mark.parametrize('address,args,expected,result', [
+    (0x800CDB60, [], [0, 0, 0, 0, 0], 0),
+    (0x800CB948, [11, 22, 33, 44], [11, 22, 33, 44, 30], 7),
+    (0x800CB96C, [11, 22, 33], [11, 22, 33, 0, 30], 7),
+    (0x800DBF74, [11, 22], [11, 11, 22, 0, 0], 7),
+    (0x800DC6E0, [11, 22], [11, 22, 0x8010E1EC, 0, 0], 7),
+    (0x800DC708, [11, 22], [11, 22, 0x8010E1EC, 0, 0], 7),
+    (0x800E22F0, [11, 22, 33], [11, 22, 33, 0, 0], 0),
+    (0x800C5D68, [], [0xFFFFFFFF, 0, 0, 0, 0], 0),
+])
+def test_guest_wrappers_forward_arguments(native, address, args, expected, result):
+    calls = native.sf_test_main_b_guest_calls
+    calls.restype = ctypes.c_uint32
+    arg = native.sf_test_main_b_guest_arg
+    arg.argtypes = [ctypes.c_uint32]
+    arg.restype = ctypes.c_uint32
+    before = calls()
+    assert dispatch(native, address, args) == result
+    assert calls() == before + 1
+    assert [arg(i) for i in range(5)] == expected

@@ -340,6 +340,7 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
         sources.append('tools/host_compat/frame_positions_contract.c')
     sources += ['tools/host_compat/sprite_globals.c', 'tools/host_compat/multi_calls.c', 'tools/host_compat/list_calls.c', 'tools/host_compat/list_followup_calls.c', 'tools/host_compat/texture_calls.c', 'tools/host_compat/list_remove_calls.c', 'src/xport/recovered/list_remove_compat.c']
     sources.append('tools/host_compat/transform_calls.c')
+    sources.append('tools/host_compat/main_b_calls.c')
     sources.append('src/xport/recovered/npc_delta_dependencies.c')
     if not real_root0:
         sources.append('src/xport/recovered/vector_dependencies.c')

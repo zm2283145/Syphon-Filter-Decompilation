@@ -972,9 +972,4 @@ sint32 sub_800FDF94(uint32 header, sint16 bank, uint32 spu_base)
 }
 
 /* FUNCTION_MARKER: 800C2C68 */
-sint32 sf_ReverbOff(void)
-{
-    w_u16(SF_ADDR_gReverbOn, 0u);
-    w_u16(SF_ADDR_gReverbWaiting, 0u);
-    return sf_SsUtSetReverbDepth(0, 0);
-}
+/* Verified canonical sf_ReverbOff is retained in recovered/main_b_guest.c. */

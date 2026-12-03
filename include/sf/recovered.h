@@ -1368,4 +1368,5 @@ SF_API uint32_t InterfaceRadarTurnOn(void);
 #include "sf/collision_face_y.h"
 #include "sf/main_a_retail.h"
 
+#include "sf/main_b.h"
 #endif

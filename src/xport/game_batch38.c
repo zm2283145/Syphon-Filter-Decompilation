@@ -666,13 +666,7 @@ sint32 sf_SsSepStop(sint16 a1, sint16 a2)
 
 /* Verified canonical sf_JoystickGobjIsInFullRetreat is retained in game_batch35.c. */
 
-void sf_EGSFastInitFaceList(void)
-{
-    FUNCTION_MARKER(0x800CC700u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2152)) = (*SF_DRAFT_PTR(uint32, 0x80131218u));
-    sf_EGSFaceListInit(sf_draft_guest_address((int)(*SF_DRAFT_PTR(uint32, 0x80131218u))), 150);
-}
+/* Verified canonical sf_EGSFastInitFaceList is retained in recovered/main_b_guest.c. */
 
 sint32 sf_ShadowRequestDraw(void)
 {

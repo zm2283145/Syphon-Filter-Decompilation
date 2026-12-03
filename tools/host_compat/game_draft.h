@@ -503,4 +503,30 @@ SF_TEST_EXPORT sint32 sf_EGSDisplayGetHAWithType(sint32 a1, sint32 a2);
 SF_TEST_EXPORT void sf_SaveObjectivesNTimersClear(void);
 SF_TEST_EXPORT sint32 sf_EGSDisplayBuildPoly4G(uint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 a9, sint32 a10, sint32 a11, sint32 a12, sint32 a13);
 
+/* main-b guest entries and their guest callees (src/xport/recovered/main_b_guest.c). */
+void sf_EGSDisplayBuildTile1(uint32 packet, uint32 color, uint32 xy);
+uint32 sf_EGSDisplayNoSort(void);
+uint32 sf_EGSDisplayHAStart2(uint32 a1, uint32 a2, uint32 a3, uint32 a4);
+uint32 sf_EGSDisplayHAStart(uint32 a1, uint32 a2, uint32 a3);
+void sf_EGSFastInitFaceList(void);
+uint32 sf_EGSFrameRotateLocalYXZ(uint32 frame, uint32 angles);
+uint32 sf_EGSFrameSetRotationLocalYXZ(uint32 frame, uint32 angles);
+uint32 sf_EGSFrameSetIdentityRotationMatrix(uint32 frame, uint32 reference);
+uint32 sf_EGSFrameSetIdentityMatrix(uint32 frame, uint32 reference);
+sint32 sf_EGSGeometry_ReverseTransformPoint(sint32 a1, sint32 a2, uint32 a3);
+uint32 sf_EGSGeometry_TransformVector(uint32 input, uint32 matrix, uint32 output);
+uint32 sf_EGSDeviceControllerStop(void);
+sint32 sf_ResetMIDICallback(void);
+sint32 sf_ReverbOff(void);
+sint32 sf_ReverbOn(void);
+sint32 sf_DrawSync(sint32 mode);
+sint32 sf_EGSMath_VectorApplyReverseMatrix(sint32 a1, sint32 a2, uint32 a3);
+sint32 sf_SsUtSetReverbDepth(sint16 left, sint16 right);
+sint32 sf_EGSFrameSetRotationYXZ(sint32 a1, sint32 a2, sint32 a3);
+sint32 sf_EGSFrameSetRotationMatrix(sint32 a1, uint32 a2, uint32 a3);
+sint32 sf_EGSFrameSetMatrix(uint32 a1, uint32 a2, sint32 a3);
+void sf_EGSFaceListInit(sint32 a1, sint16 a2);
+sint32 sub_800C4B1C(sint16 a1, sint32 a2, sint32 a3);
+uint32 sub_800CB7B0(sint32 a1, sint32 a2, sint32 a3, sint32 a4, sint16 a9);
+
 #endif

@@ -26,6 +26,112 @@
   "assembler_version": "2.77",
   "functions": [
     {
+      "name": "ReverbOn",
+      "address": "0x800C2C38",
+      "size": 48,
+      "target_sha256": "98371e33d7e4851570a74cd3e1068a905aaee3288471b89ed529ef714d96f35d",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "ReverbOff",
+      "address": "0x800C2C68",
+      "size": 44,
+      "target_sha256": "20e3a8260326f7a9cef27c746fcf2f1dce0426d646d1984d574e8684e0b06c8e",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "ResetMIDICallback",
+      "address": "0x800C5D68",
+      "size": 40,
+      "target_sha256": "fad9a367f1bec1e5479596e87b29f656f9846bd4c77987732617ebd5beefda90",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSDeviceControllerStop",
+      "address": "0x800D86A4",
+      "size": 32,
+      "target_sha256": "60e23c3ce421d96c7d02eca18ec6ac66fe0af2057151fb3bf4d91478be2b5056"
+    },
+    {
+      "name": "EGSGeometry_TransformVector",
+      "address": "0x800E2310",
+      "size": 40,
+      "target_sha256": "69af6dea859c8dbae50bca9e7fa6489cd658a60203c0ff618cf27fa02558820d"
+    },
+    {
+      "name": "EGSGeometry_ReverseTransformPoint",
+      "address": "0x800E22F0",
+      "size": 32,
+      "target_sha256": "b6e5d1698f777ced53436a87e82288bc46a9eab10c622b2069b34ba239ef8978"
+    },
+    {
+      "name": "EGSFrameSetIdentityMatrix",
+      "address": "0x800DC708",
+      "size": 40,
+      "target_sha256": "1e74246cc156546c58d7300b23f39c7f2f4136f7deb045a64999403493edf41b",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSFrameSetIdentityRotationMatrix",
+      "address": "0x800DC6E0",
+      "size": 40,
+      "target_sha256": "c13587ab9bd31889b0a2117e42f62e9dca57459badcc8a27f779557a72df2f80",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSFrameSetRotationLocalYXZ",
+      "address": "0x800DBF74",
+      "size": 36,
+      "target_sha256": "4c3a75ff76bc48e031118987e755cd856ecb765dea83ef669372ead89a154c72"
+    },
+    {
+      "name": "EGSFrameRotateLocalYXZ",
+      "address": "0x800DBED8",
+      "size": 36,
+      "target_sha256": "22847a47f2736eda4eb8ef2aa20dd16b68fab778f043e52855ac5e224b6c0674"
+    },
+    {
+      "name": "EGSFastInitFaceList",
+      "address": "0x800CC700",
+      "size": 44,
+      "target_sha256": "597ad9000d29fb1c53b4f0990ecbc3fa25d058f217f8d374deae6d5e1925af8c",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDisplayHAStart",
+      "address": "0x800CB96C",
+      "size": 40,
+      "target_sha256": "9bdfe8cd84819f3f5ce9f5fee306e2814592adbf98c401e7ca20c56a27ab6f16"
+    },
+    {
+      "name": "EGSDisplayHAStart2",
+      "address": "0x800CB948",
+      "size": 36,
+      "target_sha256": "85998b40c70cd4249f099659dbeb9b04c065c96ec57e9e7eb79af12989b8f398"
+    },
+    {
+      "name": "EGSDisplayNoSort",
+      "address": "0x800CDB60",
+      "size": 32,
+      "target_sha256": "d0e275df526bd119149317bd48eef3a4d8959ad4ea35944a65bdef7fb7b40da3"
+    },
+    {
+      "name": "EGSDisplayBuildTile1",
+      "address": "0x800C816C",
+      "size": 32,
+      "target_sha256": "762f24304f5dc89d0940605c088cb05c759c6669ed0f060643b7196796593237"
+    },
+    {
       "name": "CameraGetDisplay",
       "address": "0x80018430",
       "size": 44,
@@ -2495,6 +2601,96 @@
   ],
   "external_functions": [
     {
+      "name": "EGSAnimInitBox",
+      "address": "0x800D8ED0",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "EGSFileClose",
+      "address": "0x800DF3B0",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "EGSFrameRevolveYXZ",
+      "address": "0x800DBDF8",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "EGSFrameSetMatrix",
+      "address": "0x800DC40C",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "DrawSync",
+      "address": "0x800E5000",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "EGSFaceListInit",
+      "address": "0x800CC678",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "PadStopCom",
+      "address": "0x800FF474",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "EGSFrameSetRotationYXZ",
+      "address": "0x800DBFD4",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "EGSFrameRotateYXZ",
+      "address": "0x800DBD18",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "EGSDisplayPacketAreaFree",
+      "address": "0x800CB1FC",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "EGSDisplayHAStart3",
+      "address": "0x800CB7B0",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "SoundSeqCallback",
+      "address": "0x800C4B1C",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "SsUtSetReverbDepth",
+      "address": "0x800F9AA4",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "EGSFrameSetRotationMatrix",
+      "address": "0x800DC0B8",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "EGSMath_VectorApplyReverseMatrix",
+      "address": "0x800DA080",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
       "name": "sf_lower_path_coordinate",
       "address": "0x800229F0",
       "status": "Reference-only raw3 call boundary; no provider body, original formal declaration or extent qualification."
@@ -2960,6 +3156,131 @@
   "global_pointer": "0x80115C68",
   "prototype_global_pointer": "0x8010F600",
   "global_symbols": [
+    {
+      "name": "gXABlock",
+      "address": "0x8012FBF0",
+      "size": 24,
+      "identity_evidence": "Prototype SIPHON.MAP name at the paired prototype access in the same routine (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gFogFilePtr",
+      "address": "0x80116618",
+      "size": 4,
+      "identity_evidence": "Prototype SIPHON.MAP name at the paired prototype access in the same routine (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gFogHeader",
+      "address": "0x8011661C",
+      "size": 4,
+      "identity_evidence": "Prototype SIPHON.MAP name at the paired prototype access in the same routine (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gErrorString",
+      "address": "0x80116A28",
+      "size": 4,
+      "identity_evidence": "Prototype SIPHON.MAP name at the paired prototype access in the same routine (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gLoadP",
+      "address": "0x80116498",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Prototype SIPHON.MAP name at the paired prototype access in the same routine (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gLoadG",
+      "address": "0x80116496",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Prototype SIPHON.MAP name at the paired prototype access in the same routine (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gLoadC",
+      "address": "0x80116494",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Prototype SIPHON.MAP name at the paired prototype access in the same routine (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gReverbWaiting",
+      "address": "0x80116400",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Prototype SIPHON.MAP name at the paired prototype access in the same routine (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gReverbOn",
+      "address": "0x801163F8",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Prototype SIPHON.MAP name at the paired prototype access in the same routine (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gRevDepth",
+      "address": "0x801163F6",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Prototype SIPHON.MAP name at the paired prototype access in the same routine (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gFaceCache",
+      "address": "0x801164D0",
+      "size": 4,
+      "identity_evidence": "Prototype SIPHON.MAP name at the paired prototype access in the same routine (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gFaceList",
+      "address": "0x80131218",
+      "size": 4,
+      "identity_evidence": "Prototype SIPHON.MAP name at the paired prototype access in the same routine (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gImagePtr",
+      "address": "0x80116538",
+      "size": 4,
+      "identity_evidence": "Prototype SIPHON.MAP name at the paired prototype access in the same routine (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gImages",
+      "address": "0x8012DFD8",
+      "size": 340,
+      "identity_evidence": "Prototype SIPHON.MAP name at the paired prototype access in the same routine (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gDamagePolyPtr",
+      "address": "0x801164D4",
+      "size": 4,
+      "identity_evidence": "Prototype SIPHON.MAP name at the paired prototype access in the same routine (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gDamagePolys",
+      "address": "0x8012E130",
+      "size": 3360,
+      "identity_evidence": "Prototype SIPHON.MAP name at the paired prototype access in the same routine (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gHAnimationArray",
+      "address": "0x8012AE50",
+      "size": 2408,
+      "identity_evidence": "Prototype SIPHON.MAP name at the paired prototype access in the same routine (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
     {
       "name": "SfNegatedYCount",
       "address": "0x8011613C",
