@@ -53,6 +53,10 @@ int32_t gExploDir[4];
 uint8_t mSniperCameraIsActive;
 int16_t SfSniperViewFlagA;
 int16_t SfSniperViewFlagB;
+int32_t gNpcAllOnRadarFlag;
+uint32_t SfWeaponPickupList[30];
+uint8_t SfWeaponPickupFrames[1080];
+uint8_t *SfWeaponPickupInfo[30];
 void *losBlocker;
 void (*drawFunc[5])(void *);
 void (*updateFunc[9])(void *);
@@ -1053,4 +1057,17 @@ void SniperCheckLOS(void *gobj)
     uint32_t args[1];
     args[0] = (uint32_t)(uintptr_t)gobj;
     (void)sf_draft_call(0x8002FF6Cu, 1u, args);
+}
+void InterfaceAddNPC(int32_t index)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)index;
+    (void)sf_draft_call(0x8003D000u, 1u, args);
+}
+void WeaponDrop(void *weapon, int32_t mode)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)weapon;
+    args[1] = (uint32_t)mode;
+    (void)sf_draft_call(0x80045F84u, 2u, args);
 }

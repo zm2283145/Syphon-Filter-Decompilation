@@ -4918,3 +4918,78 @@ void SniperUpdate(void)
 #undef gSniperCam
 #endif
 }
+
+/* NPCPutAllOnRadar: retail 0x8005ABC8, 316 bytes; prototype 0x8005BDF8 (SIPHON.MAP). */
+void NPCPutAllOnRadar(int32_t on)
+{
+    extern int32_t npcList[];
+    extern int16_t SfNpcListIndex;
+    extern int32_t gNpcAllOnRadarFlag;
+    extern void InterfaceAddNPC(int32_t index);
+    int32_t id;
+    int32_t i;
+    uint8_t *gobj;
+    if (on == gNpcAllOnRadarFlag)
+        return;
+    gNpcAllOnRadarFlag = on;
+    SfNpcListIndex = 0;
+    {
+        int32_t k;
+        for (k = 0; k < 6; k++) {
+            id = npcList[k];
+            if (id >= 0) {
+                SfNpcListIndex = (int16_t)(k + 1);
+                break;
+            }
+        }
+    }
+    while (id >= 0) {
+        gobj = *(uint8_t **)((uint8_t *)&gameObjectsInfo[id] + 52);
+        if (!(*(uint32_t *)(*(uint8_t **)(gobj + 20) + 4) & 8)) {
+            if (on)
+                InterfaceAddNPC(*(int16_t *)(gobj + 2));
+            else
+                InterfaceRemoveNPC(*(int16_t *)(gobj + 2));
+        }
+        id = -1;
+        for (i = SfNpcListIndex; i < 6; i++) {
+            id = npcList[i];
+            if (id >= 0) {
+                SfNpcListIndex = (int16_t)(i + 1);
+                break;
+            }
+        }
+    }
+}
+
+/* WeaponGetSaveInfo: retail 0x800478D0, 316 bytes; prototype 0x800484A4 (SIPHON.MAP). */
+int32_t WeaponGetSaveInfo(int16_t *data)
+{
+    typedef struct { uint8_t opaque_00[20]; int32_t x, y, z; uint8_t opaque_20[4]; } SfPickupFrame;
+    typedef struct { int16_t x, y, z; uint16_t id; } SfWeaponSaveEntry;
+    SfWeaponSaveEntry *out = (SfWeaponSaveEntry *)data;
+    extern uint32_t SfWeaponPickupList[30];
+    extern uint8_t SfWeaponPickupFrames[30 * 36];
+    extern uint8_t *SfWeaponPickupInfo[30];
+    extern void WeaponDrop(void *weapon, int32_t mode);
+    int32_t i;
+    for (i = 0; i < 30; i++) {
+        uint32_t weapon = SfWeaponPickupList[i];
+        if ((weapon & 0x80000000) && weapon != 0xFFFFFFFF && *(int16_t *)(*(uint8_t **)((uintptr_t)weapon + 24) + 8) <= 0)
+            WeaponDrop((void *)(uintptr_t)weapon, 1);
+    }
+    for (i = 0; i < 30; i++) {
+        uint8_t *info = SfWeaponPickupInfo[i];
+        uint32_t weapon = SfWeaponPickupList[i];
+        SfPickupFrame *frame = &((SfPickupFrame *)SfWeaponPickupFrames)[i];
+        if (!(weapon & 0x80000000)) {
+            out[i].x = (int16_t)frame->x;
+            out[i].y = (int16_t)frame->y;
+            out[i].z = (int16_t)frame->z;
+            out[i].id = (uint16_t)(((weapon & 0xff) << 8) | info[22]);
+        } else {
+            out[i].id = 0;
+        }
+    }
+    return 1;
+}

@@ -6593,6 +6593,27 @@
       ],
       "target_sha256": "bd12373a3ecae3f2917e46d7f1f646c1f31e33bb6c5bd2df1231efee8550ed16",
       "prototype": "0x800311F4"
+    },
+    {
+      "name": "NPCPutAllOnRadar",
+      "address": "0x8005ABC8",
+      "size": 316,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo"
+      ],
+      "target_sha256": "e16063a21cf3bf0e50ba3808632a0ecfbc0c92eba30548b290ea40cf5f0a803c",
+      "prototype": "0x8005BDF8"
+    },
+    {
+      "name": "WeaponGetSaveInfo",
+      "address": "0x800478D0",
+      "size": 316,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "e8ae43728148beeea9ca396fd2e46739043435a0e9592879a72d050d3922f04a",
+      "prototype": "0x800484A4"
     }
   ],
   "external_functions": [
@@ -8172,6 +8193,16 @@
     {
       "name": "SniperCheckLOS",
       "address": "0x8002FF6C",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "InterfaceAddNPC",
+      "address": "0x8003D000",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "WeaponDrop",
+      "address": "0x80045F84",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     }
   ],
@@ -10896,6 +10927,35 @@
       "address": "0x80115E8A",
       "size": 2,
       "access_width": 2,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "gNpcAllOnRadarFlag",
+      "address": "0x80115FE8",
+      "prototype": "0x8010F954",
+      "size": 4,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfWeaponPickupList",
+      "address": "0x8012B828",
+      "size": 120,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfWeaponPickupFrames",
+      "address": "0x8011C97C",
+      "size": 1080,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfWeaponPickupInfo",
+      "address": "0x80127CE8",
+      "size": 120,
+      "access_width": 4,
       "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
     }
   ],

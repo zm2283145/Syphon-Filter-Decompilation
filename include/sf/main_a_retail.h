@@ -193,6 +193,10 @@ SF_API extern int32_t gExploDir[4];
 SF_API extern uint8_t mSniperCameraIsActive;
 SF_API extern int16_t SfSniperViewFlagA; /* AUTHORED name */
 SF_API extern int16_t SfSniperViewFlagB; /* AUTHORED name */
+SF_API extern int32_t gNpcAllOnRadarFlag;
+SF_API extern uint32_t SfWeaponPickupList[30]; /* AUTHORED name */
+SF_API extern uint8_t SfWeaponPickupFrames[1080]; /* AUTHORED name */
+SF_API extern uint8_t *SfWeaponPickupInfo[30]; /* AUTHORED name */
 SF_API void SYSGameInit(void);
 SF_API void SYSCameraInit(void);
 SF_API void * LevelSetEOLCallback(void * callback);
@@ -506,5 +510,9 @@ SF_API void PlayerClimbDownCAS(int16_t id, int32_t message);
 SF_API void SniperUpdate(void);
 SF_API void CollisionGobjReleaseModeGrabCAS(int16_t id, int32_t message);
 SF_API void SniperCheckLOS(void *gobj);
+SF_API void NPCPutAllOnRadar(int32_t on);
+SF_API void InterfaceAddNPC(int32_t index);
+SF_API int32_t WeaponGetSaveInfo(int16_t *data);
+SF_API void WeaponDrop(void *weapon, int32_t mode);
 
 #endif
