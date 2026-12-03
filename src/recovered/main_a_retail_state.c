@@ -37,6 +37,27 @@ int32_t mSystemStateStack[10];
 const char SfSystemSourceFile[12] = "s/system.c";
 int32_t SfSysExeTickQueue[48];
 const char SfGameSourceFile[12] = "s/game.c";
+int16_t SfNpcListIndex;
+int32_t losWindowCount;
+int16_t losEndPointZ;
+int32_t losWindowArray[6];
+int32_t gSectorsPerBlock;
+uint8_t gUsePCFiles;
+int16_t mTargetCursorPosition[4];
+uint32_t SfTargetCursorPolys[216];
+int32_t SfTargetCursorActive;
+int32_t gTerrSectorCount;
+uint8_t mShootReqFlag;
+int32_t gExploShakeVector[4];
+int32_t gExploDir[4];
+uint8_t mSniperCameraIsActive;
+int16_t SfSniperViewFlagA;
+int16_t SfSniperViewFlagB;
+int32_t gNpcAllOnRadarFlag;
+uint32_t SfWeaponPickupList[30];
+uint8_t SfWeaponPickupFrames[1080];
+uint8_t *SfWeaponPickupInfo[30];
+void *losBlocker;
 void (*drawFunc[5])(void *);
 void (*updateFunc[9])(void *);
 void * SfLevelEOLCallback;
@@ -140,6 +161,7 @@ int32_t gInterfaceCurrentModeWord;
 uint32_t SfInterfaceAnimators[7];
 uint32_t SfCASPendingList;
 uint8_t SfCASNotifyData[16];
+uint8_t sf_lower_radar_enabled_byte;
 int32_t gPlayerOffsetWords[1];
 uint8_t gActionInfo[16];
 uint8_t gCASAnimInfo[16];
@@ -381,10 +403,6 @@ void TextAddMarker(int32_t a0, void * a1, int32_t a2, int32_t a3)
     args[3] = (uint32_t)(uintptr_t)a3;
     (void)sf_draft_call(0x80085EB0u, 4u, args);
 }
-void SfInterfaceCountdownStartCallback(void)
-{
-    (void)sf_draft_call(0x80040128u, 0u, 0);
-}
 void EGSMiscMemcpy(void * a0, void * a1, int32_t a2)
 {
     uint32_t args[3];
@@ -614,24 +632,11 @@ uint32_t * StreamRequest(uint32_t a0, int32_t a1, uint32_t a2, int32_t a3, void 
     args[5] = (uint32_t)(uintptr_t)a5;
     return (uint32_t *)(uintptr_t)sf_draft_call(0x800823B0u, 6u, args);
 }
-int32_t TerrainGetOriginalId(int32_t a0)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    return (int32_t)(uintptr_t)sf_draft_call(0x800820B8u, 1u, args);
-}
 void FlushSectorFromCache(int32_t a0)
 {
     uint32_t args[1];
     args[0] = (uint32_t)(uintptr_t)a0;
     (void)sf_draft_call(0x80081E80u, 1u, args);
-}
-void ActivateSector(int32_t a0, int32_t a1)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    (void)sf_draft_call(0x80081A30u, 2u, args);
 }
 void WeaponAddAmmo(int32_t a0, int32_t a1)
 {
@@ -657,12 +662,6 @@ void SetStereoMode(int32_t a0)
     uint32_t args[1];
     args[0] = (uint32_t)(uintptr_t)a0;
     (void)sf_draft_call(0x800C3A8Cu, 1u, args);
-}
-void GameSysSetLetterBoxMode(int32_t a0)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    (void)sf_draft_call(0x80016F90u, 1u, args);
 }
 void TextStatusMessage(const char * a0, int32_t a1)
 {
@@ -942,6 +941,105 @@ int32_t SfCameraAccessInfo(int32_t frame, uint8_t *info, int32_t access, uint8_t
     args[2] = (uint32_t)access;
     args[3] = (uint32_t)(uintptr_t)current;
     return (int32_t)sf_draft_call(0x80019768u, 4u, args);
+}
+void NPCSetAwarenessLevel(uint8_t *npc, int32_t level, int32_t mode, int32_t force)
+{
+    uint32_t args[4];
+    args[0] = (uint32_t)(uintptr_t)npc;
+    args[1] = (uint32_t)level;
+    args[2] = (uint32_t)mode;
+    args[3] = (uint32_t)force;
+    (void)sf_draft_call(0x80059FCCu, 4u, args);
+}
+int32_t AllocateFromTerrainCache(uint8_t *sector, uint8_t *map, SfAddress **blocks)
+{
+    uint32_t args[3];
+    args[0] = (uint32_t)(uintptr_t)sector;
+    args[1] = (uint32_t)(uintptr_t)map;
+    args[2] = (uint32_t)(uintptr_t)blocks;
+    return (int32_t)sf_draft_call(0x8008012Cu, 3u, args);
+}
+void TerrainStreamCallback(uint8_t *request)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)request;
+    (void)sf_draft_call(0x80080758u, 1u, args);
+}
+void SfGameCameraModeConfigure(SfAddress context, int32_t kind, int32_t a2, int32_t a3, SfVector3 *position, int32_t a5, int32_t option)
+{
+    uint32_t args[7];
+    args[0] = (uint32_t)context;
+    args[1] = (uint32_t)kind;
+    args[2] = (uint32_t)a2;
+    args[3] = (uint32_t)a3;
+    args[4] = (uint32_t)(uintptr_t)position;
+    args[5] = (uint32_t)a5;
+    args[6] = (uint32_t)option;
+    (void)sf_draft_call(0x8001D29Cu, 7u, args);
+}
+void InterfaceSetMode(int32_t mode)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)mode;
+    (void)sf_draft_call(0x80044848u, 1u, args);
+}
+void EGSDisplayFromLetterbox(void (*callback)(void))
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)callback;
+    (void)sf_draft_call(0x800CD9F4u, 1u, args);
+}
+void EGSDisplayToLetterbox(void (*callback)(void))
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)callback;
+    (void)sf_draft_call(0x800CDA34u, 1u, args);
+}
+void iWeaponShootCB(void)
+{
+    (void)sf_draft_call(0x80025C04u, 0u, NULL);
+}
+void ParticleExplosion(int32_t particle_group, int32_t *position, int32_t *direction, int32_t radius, int32_t count)
+{
+    uint32_t args[5];
+    args[0] = (uint32_t)particle_group;
+    args[1] = (uint32_t)(uintptr_t)position;
+    args[2] = (uint32_t)(uintptr_t)direction;
+    args[3] = (uint32_t)radius;
+    args[4] = (uint32_t)count;
+    (void)sf_draft_call(0x8004F6DCu, 5u, args);
+}
+void EGSDisplaySetFlashTime(int32_t frames)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)frames;
+    (void)sf_draft_call(0x800CC790u, 1u, args);
+}
+void CollisionGobjReleaseModeGrabCAS(int16_t id, int32_t message)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)id;
+    args[1] = (uint32_t)message;
+    (void)sf_draft_call(0x8006F854u, 2u, args);
+}
+void SniperCheckLOS(void *gobj)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)gobj;
+    (void)sf_draft_call(0x8002FF6Cu, 1u, args);
+}
+void InterfaceAddNPC(int32_t index)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)index;
+    (void)sf_draft_call(0x8003D000u, 1u, args);
+}
+void WeaponDrop(void *weapon, int32_t mode)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)weapon;
+    args[1] = (uint32_t)mode;
+    (void)sf_draft_call(0x80045F84u, 2u, args);
 }
 void EGSDisplayHASetCurrentFrame(void * a0, int32_t a1, int32_t a2)
 {

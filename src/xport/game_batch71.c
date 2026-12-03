@@ -15,10 +15,11 @@ uint32 sub_800D57A4(uint32 fourth_sxy, uint32 primitive_kind)
     return flags;
 }
 
+/* Host-only helper body of sf_InterfaceCountdownUpdate: not a retail entry point (retail 0x8004008C is inside
+ * InterfaceCountdownUpdate 0x80040088, matched in src/recovered/main_a_retail.c), so it carries no FUNCTION_MARKER. */
 uint32 sub_8004008C(uint32 incoming_v0)
 {
     sint32 count, limit;
-    FUNCTION_MARKER(0x8004008Cu, "SCUS_942.40");
     if (incoming_v0 == 0u)
         return incoming_v0;
     limit = (sint32)r_u32(SF_DRAFT_GP + 0xA2Cu);

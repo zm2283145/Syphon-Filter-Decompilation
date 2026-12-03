@@ -298,7 +298,7 @@ def compile_slots(config, use_cache=True):
         if compiler not in compilers:
             raise ValueError('Matching compiler must identify a pinned toolchain')
         assembler_flags = fn.get('assembler_flags', [])
-        if (not isinstance(assembler_flags, list) or any(not isinstance(flag, str) or flag not in {'-G0', '-G8', '--dont-force-G0', '--expand-div'} for flag in assembler_flags)):
+        if (not isinstance(assembler_flags, list) or any(not isinstance(flag, str) or (flag not in {'-G0', '-G8', '--dont-force-G0', '--expand-div'} and not re.fullmatch(r'--absolute-externs=[A-Za-z_][A-Za-z_0-9]*(?:,[A-Za-z_][A-Za-z_0-9]*)*', flag)) for flag in assembler_flags)):
             raise ValueError('Unsupported matching assembler flag')
         compiler_flags = compiler_flags_for(config, fn)
         source_path, body = bodies[name]

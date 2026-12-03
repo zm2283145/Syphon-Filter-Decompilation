@@ -200,4 +200,10 @@ static inline uint8_t *sf_main_a_launder(void *p)
 }
 #define SF_MAIN_A_LAUNDER(p) sf_main_a_launder((void *)(p))
 #endif
+
+/* Interface bomb marker views (AUTHORED layouts) shared by InterfaceAddBomb, InterfaceViralRadarInit and
+ * InterfaceDeleteBomb so their block-scope externs agree (Linux -Werror conflicting types). */
+typedef struct SfBombPosition { int32_t x, y, z, index; } SfBombPosition;
+typedef struct SfBombPoly { uint32_t tag; int32_t code; uint32_t opaque_08[2]; uint32_t xy[4]; } SfBombPoly;
+
 #endif
