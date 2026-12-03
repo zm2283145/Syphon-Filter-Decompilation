@@ -4223,3 +4223,29 @@ void GameCameraSetScrimScrollRate(int32_t rate)
         iScrimRemoveVRAMScroll();
     *(int32_t *)(SF_MAIN_A_LAUNDER(&sf_game_camera_control) + 0x9C) = -rate;
 }
+
+/* TargetAcquireNoneCAS: retail 0x80032BA8, 124 bytes; prototype 0x80033994 (SIPHON.MAP). */
+void TargetAcquireNoneCAS(int16_t id, int32_t message)
+{
+    extern uint8_t SfTargetAcquireNonePending;
+    extern void TargetAcquire(void *gobj, int32_t mode);
+    extern void SfTargetAcquireNoneInterrupt(void);
+#ifdef SF_PS1_MATCHING
+    extern SfLevelObjectRecord76 *sfObjectsInfoWord[] __asm__("gameObjectsInfo");
+    extern uint8_t SfTargetAcquireNonePendingView[];
+#define SF_OBJECTS_INFO sfObjectsInfoWord[0]
+#define SF_PENDING_ADDRESS SfTargetAcquireNonePendingView
+#else
+#define SF_OBJECTS_INFO gameObjectsInfo
+#define SF_PENDING_ADDRESS (&SfTargetAcquireNonePending)
+#endif
+    void *gobj = *(void **)((uint8_t *)&SF_OBJECTS_INFO[id] + 52);
+    if (message == 66) {
+        SfTargetAcquireNonePending = 1;
+        EGSDisplayQueueInterrupt((uint32_t)(uintptr_t)SfTargetAcquireNoneInterrupt, 5, (uint32_t)(uintptr_t)SF_PENDING_ADDRESS);
+    } else {
+        TargetAcquire(gobj, 2);
+    }
+#undef SF_OBJECTS_INFO
+#undef SF_PENDING_ADDRESS
+}

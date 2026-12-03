@@ -450,5 +450,6 @@ SF_API uint8_t CameraAccessFrameInfo(uint8_t *camera, int32_t frame, int32_t whi
 SF_API void GameCameraSetScrimScrollRate(int32_t rate);
 SF_API void TerrainZoom(uint8_t *level, uint32_t terrain);
 SF_API int32_t SfCameraAccessInfo(int32_t frame, uint8_t *info, int32_t access, uint8_t *current); /* AUTHORED name */
+SF_API void TargetAcquireNoneCAS(int16_t id, int32_t message);
 
 #endif

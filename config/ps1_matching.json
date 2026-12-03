@@ -6310,6 +6310,18 @@
       "compiler": "gcc-2.7.2-psx",
       "target_sha256": "041a5d6d45c6175c5316c1456d0b017a14cda1fd953637e93438ad229f988d18",
       "prototype": "0x80023D24"
+    },
+    {
+      "name": "TargetAcquireNoneCAS",
+      "address": "0x80032BA8",
+      "size": 124,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "1a6a5092fa67151639a574c0d8b92b39b76b532a010ba5d18c77bcebab0b8318",
+      "prototype": "0x80033994"
     }
   ],
   "external_functions": [
@@ -10431,6 +10443,13 @@
       "size": 12,
       "access_width": 4,
       "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfTargetAcquireNonePendingView",
+      "address": "0x80115EAC",
+      "size": 16,
+      "access_width": 1,
+      "status": "AUTHORED name: address-only view of SfTargetAcquireNonePending (TargetAcquireNoneCAS builds the address with lui/addiu while its byte store is gp-relative). Access view only; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",
