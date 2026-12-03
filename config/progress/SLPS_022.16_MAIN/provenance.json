@@ -1,5 +1,766 @@
 {
-  "report_sha256": "a2f555574cceecab1334bfcd941b8557738eecbe8826437300f9d10fb1c94741",
-  "source_digest": "a1b603b1ba46796a496f313efdb89510087ec173ae153196986196f6c4808955",
-  "origin": "objdiff report supplied from a local matching build"
+  "report_sha256": "9cc8c5fe1a34ec0f26fb55018151cf81d7567608f2e81d1f3ceed34f3d13707a",
+  "source_digest": "9db8c8f949f1303f8a8b13a729ff9a32a32bd7c4833b4706987d087a90ea43ae",
+  "origin": "objdiff report supplied from a local matching build",
+  "overlay_scopes": {
+    "inventory": "config/overlay_scopes.json",
+    "inventory_sha256": "1630a370989617eb5822945a8b7f2206f5c892e43aa73b7734c1ef095c43977e",
+    "original_overlays": [
+      {
+        "id": "MOVIE",
+        "file_sha256": "83154b0fe7c9ea2869c7f5e16ba6f44dc5ffd3f5b7ecf019a22ac2d4ec3a1d49",
+        "code_bytes": 20684,
+        "data_bytes": 6008,
+        "excluded_bytes": 4
+      },
+      {
+        "id": "TCACHE",
+        "file_sha256": "826342ce79e684ddd28bebfc809ce3cfc93f640d822338f190e8fc96ef34bb42",
+        "code_bytes": 0,
+        "data_bytes": 36860,
+        "excluded_bytes": 4
+      },
+      {
+        "id": "INIT",
+        "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
+        "code_bytes": 33448,
+        "data_bytes": 24492,
+        "excluded_bytes": 0
+      },
+      {
+        "id": "MENU",
+        "file_sha256": "94cac45a86650f0373984ef49a3c03132e39ac59e26685790f45e1d1cb487155",
+        "code_bytes": 31920,
+        "data_bytes": 4536,
+        "excluded_bytes": 0
+      },
+      {
+        "id": "TITLE",
+        "file_sha256": "15b27c216e88c3218a6ff04e792f8b02424af6c1c70c3df27f5ea1c516551d16",
+        "code_bytes": 14136,
+        "data_bytes": 6504,
+        "excluded_bytes": 0
+      },
+      {
+        "id": "LEVSPEC",
+        "file_sha256": "d17e2b7efd458b074df3d6ac7545a3084a9b171d66633f595ca13ff60e27c86e",
+        "code_bytes": 2648,
+        "data_bytes": 1872,
+        "excluded_bytes": 0
+      },
+      {
+        "id": "BASEEXT",
+        "file_sha256": "6ceabff8953eea1b77e5cbafb1f5e342a208997da68dcfe32719618bf6d084e5",
+        "code_bytes": 84,
+        "data_bytes": 0,
+        "excluded_bytes": 21908
+      },
+      {
+        "id": "CATACOMB",
+        "file_sha256": "d285f6ba9a242c3df4b6bdb161a596fc31d1209157d42fd7d5d4010663cff033",
+        "code_bytes": 68,
+        "data_bytes": 4,
+        "excluded_bytes": 5692
+      },
+      {
+        "id": "CAVE",
+        "file_sha256": "bd070cdeb3f6111bae0976b4ad8fd5d458476412b98613389b34d9c770fdc2db",
+        "code_bytes": 368,
+        "data_bytes": 2,
+        "excluded_bytes": 14010
+      },
+      {
+        "id": "CHOPPER",
+        "file_sha256": "0ac723ba94e8b681d4a305848c7c73ed6d66fa1cdf907d5cdabf7af26fe8194f",
+        "code_bytes": 148,
+        "data_bytes": 28,
+        "excluded_bytes": 21792
+      },
+      {
+        "id": "MUSEUM",
+        "file_sha256": "603ad9b26d6c4b3aa6123c5b3d9e2f317d0649fcf13ba7b2bdaab2ec322ca0ba",
+        "code_bytes": 136,
+        "data_bytes": 2,
+        "excluded_bytes": 5734
+      },
+      {
+        "id": "MUSEUM2",
+        "file_sha256": "bc0669a866c22b821e7677e5bbc9f543b45a6687859dbd4036cec998d7272741",
+        "code_bytes": 224,
+        "data_bytes": 1,
+        "excluded_bytes": 5655
+      },
+      {
+        "id": "PARK",
+        "file_sha256": "54bf953112fad45aa8adac620513f8ddbd58fd1a85f921dab833d8f153867aee",
+        "code_bytes": 84,
+        "data_bytes": 0,
+        "excluded_bytes": 14240
+      },
+      {
+        "id": "PARK2",
+        "file_sha256": "2b093ac3a61904a69d1fcb7e6bdae1df75464ef70ededa2913708a943236244b",
+        "code_bytes": 448,
+        "data_bytes": 0,
+        "excluded_bytes": 22664
+      },
+      {
+        "id": "SUBWAY",
+        "file_sha256": "3ee7d863de20ba3e65b66a5ef1589256634dae75a286edf56cb25dd88dfc9d5b",
+        "code_bytes": 112,
+        "data_bytes": 10,
+        "excluded_bytes": 13362
+      },
+      {
+        "id": "SUBWAY2",
+        "file_sha256": "880b235fc400dd873d906721a4f3ad8bf1a12a2c20b331f5541efe0c89d182d6",
+        "code_bytes": 292,
+        "data_bytes": 10,
+        "excluded_bytes": 4438
+      },
+      {
+        "id": "SUBWAY3",
+        "file_sha256": "b939262791fc1b92eea54471b1af035c698d6d385e5545dfbe162ae6b52bef7e",
+        "code_bytes": 176,
+        "data_bytes": 12,
+        "excluded_bytes": 9656
+      },
+      {
+        "id": "WHOUSE",
+        "file_sha256": "e1ee4fb404e449f293a53c441a41c4d48ab57088034249a06b0462350684b5a1",
+        "code_bytes": 164,
+        "data_bytes": 0,
+        "excluded_bytes": 8096
+      }
+    ]
+  },
+  "overlay_matching": {
+    "manifest": {
+      "schema_version": 1,
+      "inventory": "config/overlay_matching.json",
+      "inventory_sha256": "e962075f5c254c72f053d395e0a349650c2380aa9dc5bd3d1bb3447b85686e9c",
+      "main_executable_sha256": "779c18903711f46795734a33f658ff517ae48eac6197d29ced4c9e703bb155d2",
+      "global_pointer": "0x80116470",
+      "compiler_flags": [
+        "-quiet",
+        "-O2",
+        "-G8",
+        "-mips1",
+        "-mcpu=3000",
+        "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "preprocessor_defines": [
+        "SF_VERSION_NTSC_J"
+      ],
+      "units": [
+        {
+          "id": "MOVIE",
+          "input": "analysis/ntsc-j/extracted/BIN/MOVIE.OVL",
+          "file_sha256": "83154b0fe7c9ea2869c7f5e16ba6f44dc5ffd3f5b7ecf019a22ac2d4ec3a1d49",
+          "load_address": "0x8013dd08",
+          "header": "include/sf/overlay_movie.h",
+          "header_sha256": "8844da78abcdb8db2a62fa5f1ed2ad778a6b78720bfcb848195cdd1d9d9f8c60",
+          "functions": [
+            {
+              "name": "MovieSetLoopFlag",
+              "guest_name": "sf_MovieSetLoopFlag",
+              "address": "0x8013ea40",
+              "size": 16,
+              "target_sha256": "a904fa80386f6d217c8c9eb762cbd09b2d3e8706f38e3f8ebd2c46abe42f54ca",
+              "native_source": "src/recovered/overlay_movie.c",
+              "native_body_sha256": "70e2e1acf9c4acd6f6c23effb53d31553d0cbf18706d40638d2679b73037d809",
+              "guest_source": "src/xport/overlays/movie/leaves.c",
+              "guest_body_sha256": "0f58ed6f8af64ece2e4c2292c379fc5b5853879508cb6205cf3de44a2c6587ff",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [],
+              "regional_reuse": {
+                "source_address": "0x8013e248",
+                "selection": "relocation_masked_overlay_alignment_same_size"
+              }
+            },
+            {
+              "name": "MovieSetDoubleDecodeBuffers",
+              "guest_name": "sf_MovieSetDoubleDecodeBuffers",
+              "address": "0x8013ea50",
+              "size": 36,
+              "target_sha256": "b84a9a1bbaff3d334770c94ddb9035db7adf64b3119b755e96dc9fd2903cd8ab",
+              "native_source": "src/recovered/overlay_movie.c",
+              "native_body_sha256": "843b49e74476d2e38c183233f8ce6edcacde7f42088883ba7e384a1a27f6f426",
+              "guest_source": "src/xport/overlays/movie/leaves.c",
+              "guest_body_sha256": "f21cd8449950becf8d109bb80f7de553d11adbf979652531ed823e5e623adabe",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_movie_decode_buffer_count",
+                  "address": "0x80143114",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "regional_reuse": {
+                "source_address": "0x8013e258",
+                "selection": "relocation_masked_overlay_alignment_same_size"
+              }
+            },
+            {
+              "name": "MovieSetStreamBufferNumSectors",
+              "guest_name": "sf_MovieSetStreamBufferNumSectors",
+              "address": "0x8013ea74",
+              "size": 16,
+              "target_sha256": "beb213d6d6e2e163852af0f85f6c865ba052301c959ee9a5c124ea6409cf840a",
+              "native_source": "src/recovered/overlay_movie.c",
+              "native_body_sha256": "c7209ae672d40e36b8a10c58ba7063afc768d5397cf30adf8d2dfce2f8250dea",
+              "guest_source": "src/xport/overlays/movie/leaves.c",
+              "guest_body_sha256": "914216f7c06c251f92a19fc83d847ae3f30b5a66810d3f58b6a44db921308e28",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [],
+              "regional_reuse": {
+                "source_address": "0x8013e27c",
+                "selection": "relocation_masked_overlay_alignment_same_size"
+              }
+            },
+            {
+              "name": "MovieUnpause",
+              "guest_name": "sf_MovieUnpause",
+              "address": "0x8013f0a0",
+              "size": 76,
+              "target_sha256": "6fee9c84e24a76b54762070d13d63f1d5c452038e5c390739f7dc233e3c7942a",
+              "native_source": "src/recovered/overlay_movie.c",
+              "native_body_sha256": "fe27db162fef65cff16e1f54de996b81192ce87db8a7363afa1b1042e503f43f",
+              "guest_source": "src/xport/overlays/movie/leaves.c",
+              "guest_body_sha256": "267e70e831cadab1d2f625edc4d7a89579de8b4660846c936f41a157383a9854",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_movie_open",
+                  "address": "0x80143138",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_movie_paused",
+                  "address": "0x80143144",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_movie_unpause_request",
+                  "address": "0x80143146",
+                  "size": 1,
+                  "access_width": 1
+                }
+              ],
+              "regional_reuse": {
+                "source_address": "0x8013e8a8",
+                "selection": "relocation_masked_overlay_alignment_same_size"
+              }
+            },
+            {
+              "name": "Movie_DecDCTBufSize",
+              "guest_name": "sf_Movie_DecDCTBufSize",
+              "address": "0x8013f320",
+              "size": 12,
+              "target_sha256": "6e858a1dcb7a2a22e0fb2bc4f8208f80ac219e47cce678ed91fbfb091f09a528",
+              "native_source": "src/recovered/overlay_movie.c",
+              "native_body_sha256": "0ae606185f0bc23d35db5729e434a0edcda2c98ff5e37b0b47600862b811d328",
+              "guest_source": "src/xport/overlays/movie/leaves.c",
+              "guest_body_sha256": "4cf316fa74c7bbc2e263c4bb4f45e6bf276166ad3d11e4ea8260a8b40ff3d6a0",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [],
+              "regional_reuse": {
+                "source_address": "0x8013eb28",
+                "selection": "relocation_masked_overlay_alignment_same_size"
+              }
+            },
+            {
+              "name": "MovieGetDecodeWord",
+              "guest_name": "sf_MovieGetDecodeWord",
+              "address": "0x8013f7bc",
+              "size": 24,
+              "target_sha256": "04676642afea1be7077dd5475bcaad27f3a174b4cf42fff5ed3505ea3bdffd8d",
+              "native_source": "src/recovered/overlay_movie.c",
+              "native_body_sha256": "495bbb16cae5c82c16b4a6e7a5512ba033b8073b567337a5e0763e48be9ce408",
+              "guest_source": "src/xport/overlays/movie/leaves.c",
+              "guest_body_sha256": "1a00bcb893777bec245796e5b98c03e3faa14b49f4b162eaccd261a38822734a",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [],
+              "regional_reuse": {
+                "source_address": "0x8013efc4",
+                "selection": "relocation_masked_overlay_alignment_same_size"
+              }
+            },
+            {
+              "name": "UserFuncComplete",
+              "guest_name": "sf_UserFuncComplete",
+              "address": "0x80141f90",
+              "size": 16,
+              "target_sha256": "4b2d813d0b6ab3d66db799c4752fa5e9922cd2e6f33cfcefa32d21f0bd56f597",
+              "native_source": "src/recovered/overlay_movie.c",
+              "native_body_sha256": "26e56e4a74c37eece77ddb2ae2e5e0815b39d1a3280b5d704e67e5a26feee371",
+              "guest_source": "src/xport/overlays/movie/leaves.c",
+              "guest_body_sha256": "e1594410a9b37670a5d02fd01a29d99fc7d172ca04b8cc3801bc1db0b8ac4856",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [],
+              "regional_reuse": {
+                "source_address": "0x80140fc8",
+                "selection": "relocation_masked_overlay_alignment_same_size"
+              }
+            },
+            {
+              "name": "funcEvSpIOE",
+              "guest_name": "sf_funcEvSpIOE",
+              "address": "0x80141fa8",
+              "size": 20,
+              "target_sha256": "db11b20d7e66d8c2c57fc51fef94d18eb3052ba46c86d9d87811c5816b13301f",
+              "native_source": "src/recovered/overlay_movie.c",
+              "native_body_sha256": "835ce1ef8a45dd2a2a9eaba745b85c53ef6e9dfc45e0f2e1fee760841383808d",
+              "guest_source": "src/xport/overlays/movie/leaves.c",
+              "guest_body_sha256": "a454d7a03f41d52a4ef33863007e3159f7e305e750f495714f41d04fa1d605e3",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [],
+              "regional_reuse": {
+                "source_address": "0x80140fe0",
+                "selection": "relocation_masked_overlay_alignment_same_size"
+              }
+            },
+            {
+              "name": "funcEvSpError",
+              "guest_name": "sf_funcEvSpError",
+              "address": "0x80141fbc",
+              "size": 20,
+              "target_sha256": "ebfac193d8ee3287599cdc4fd74eb133cf048e60f9ee7f8f7c2e6c56f5634b58",
+              "native_source": "src/recovered/overlay_movie.c",
+              "native_body_sha256": "a6518d64cf9ee9822f31b06d4ad8b7d15fe231cbf198e71c49980124be5ee28f",
+              "guest_source": "src/xport/overlays/movie/leaves.c",
+              "guest_body_sha256": "c7c1d90469a672e8c5f7e2cc9cfa93cad289e7b59f327ec70ca7f5c4e6d71a99",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [],
+              "regional_reuse": {
+                "source_address": "0x80140ff4",
+                "selection": "relocation_masked_overlay_alignment_same_size"
+              }
+            },
+            {
+              "name": "funcEvSpTimeout",
+              "guest_name": "sf_funcEvSpTimeout",
+              "address": "0x80141fd0",
+              "size": 20,
+              "target_sha256": "8690d42c674bc69b0624ef007ec879be5ccd993e93ce545b4ac40c128af11d12",
+              "native_source": "src/recovered/overlay_movie.c",
+              "native_body_sha256": "301e20c59810c03a92c754208c7cc6cb45d33a4629d7a6541f76180e46ea004f",
+              "guest_source": "src/xport/overlays/movie/leaves.c",
+              "guest_body_sha256": "a2b026ea06245fad69a8104578b09e6528891352ab89c383cfe15f5eb8be9354",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [],
+              "regional_reuse": {
+                "source_address": "0x80141008",
+                "selection": "relocation_masked_overlay_alignment_same_size"
+              }
+            },
+            {
+              "name": "funcEvSpNewcard",
+              "guest_name": "sf_funcEvSpNewcard",
+              "address": "0x80141fe4",
+              "size": 20,
+              "target_sha256": "cf01043f8a93b66b81d6baf9077235075de2a6320ccc95848c44b1a6ad69210d",
+              "native_source": "src/recovered/overlay_movie.c",
+              "native_body_sha256": "83c1702bcf1a004b30e6c14383341ad14d90d87eb215dfa8aba108f3a03eb78c",
+              "guest_source": "src/xport/overlays/movie/leaves.c",
+              "guest_body_sha256": "2831193a04dd1a502f46fabeed7bdd3cd090e72fe6f1d4e6bc6545d3dba5c0e7",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [],
+              "regional_reuse": {
+                "source_address": "0x8014101c",
+                "selection": "relocation_masked_overlay_alignment_same_size"
+              }
+            },
+            {
+              "name": "funcEvSpIOEx",
+              "guest_name": "sf_funcEvSpIOEx",
+              "address": "0x80141ff8",
+              "size": 20,
+              "target_sha256": "b19fbc4da7b23d19299fccff369d31d5ae695ed737fa01c4d63bd9c29430bad0",
+              "native_source": "src/recovered/overlay_movie.c",
+              "native_body_sha256": "155885953017c5fa086f0d0b8eb7c8de40482972ac44be236cdad09b470c39fd",
+              "guest_source": "src/xport/overlays/movie/leaves.c",
+              "guest_body_sha256": "37be057b70252b5dd9ca9a4e0f58a715677c66c6f20a1657272e3489299cf314",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [],
+              "regional_reuse": {
+                "source_address": "0x80141030",
+                "selection": "relocation_masked_overlay_alignment_same_size"
+              }
+            },
+            {
+              "name": "funcEvSpErrorx",
+              "guest_name": "sf_funcEvSpErrorx",
+              "address": "0x8014200c",
+              "size": 20,
+              "target_sha256": "f418a28fb27fcff8bb7a5ca6815baab5fe8dc8ccdffe98c951ddbfe0720451a3",
+              "native_source": "src/recovered/overlay_movie.c",
+              "native_body_sha256": "ced3a92af431a216a220548ba833cf3b60bd814917bdc263fad7d9b8df18e502",
+              "guest_source": "src/xport/overlays/movie/leaves.c",
+              "guest_body_sha256": "70f7f29c72d8c11d233033be0a9d6636fac9e0051ed1a1740e5305e4ebb363c4",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [],
+              "regional_reuse": {
+                "source_address": "0x80141044",
+                "selection": "relocation_masked_overlay_alignment_same_size"
+              }
+            },
+            {
+              "name": "funcEvSpTimeoutx",
+              "guest_name": "sf_funcEvSpTimeoutx",
+              "address": "0x80142020",
+              "size": 20,
+              "target_sha256": "ea354f0db5af807c0bca2290466a34034d2c2a43033044d25efe20205bf54f85",
+              "native_source": "src/recovered/overlay_movie.c",
+              "native_body_sha256": "f2512e2306eea445ee28a78121b3601e4c9c7ac16f3d61dabe7c995b79db30b0",
+              "guest_source": "src/xport/overlays/movie/leaves.c",
+              "guest_body_sha256": "3ad9eea03cbb3c023515c4796ed6e07a8ddf454457bd6eedbd987d9b615a2466",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [],
+              "regional_reuse": {
+                "source_address": "0x80141058",
+                "selection": "relocation_masked_overlay_alignment_same_size"
+              }
+            },
+            {
+              "name": "funcEvSpNewcardx",
+              "guest_name": "sf_funcEvSpNewcardx",
+              "address": "0x80142034",
+              "size": 20,
+              "target_sha256": "b5fbb84e5075699cf5528f254321b4458529500ada0be46a0dcb4108cb52c9c6",
+              "native_source": "src/recovered/overlay_movie.c",
+              "native_body_sha256": "53672e9c56dd339e260ed295167728af9001c07199e03476f33b9bd05ad3963e",
+              "guest_source": "src/xport/overlays/movie/leaves.c",
+              "guest_body_sha256": "402a01467f9383348a9fc50b52fb2591bea159f2f65cb26a9ff552dfbf8b2f17",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [],
+              "regional_reuse": {
+                "source_address": "0x8014106c",
+                "selection": "relocation_masked_overlay_alignment_same_size"
+              }
+            },
+            {
+              "name": "_chk_card_event",
+              "guest_name": "sf__chk_card_event",
+              "address": "0x801425e0",
+              "size": 60,
+              "target_sha256": "6ff4ad59079e6f0f75f33e0910254cdfbd554702e0ce56ba9fcec978a4665c26",
+              "native_source": "src/recovered/overlay_movie.c",
+              "native_body_sha256": "2931aac083c9df1cfda69d86ee9dafcb3b51d4596676d4642f2e47dce25355ae",
+              "guest_source": "src/xport/overlays/movie/leaves.c",
+              "guest_body_sha256": "6638dea99159c1970e970741a306b565a9931c21f6209fd765e1c7fe7e024c29",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [],
+              "regional_reuse": {
+                "source_address": "0x80141618",
+                "selection": "relocation_masked_overlay_alignment_same_size"
+              }
+            },
+            {
+              "name": "_chk_card_event_x",
+              "guest_name": "sf__chk_card_event_x",
+              "address": "0x8014261c",
+              "size": 60,
+              "target_sha256": "9be0cb820212aacd8e9b46ed4bf09ed8343cfabdb59aa08ac7fa7ca5f83a10fe",
+              "native_source": "src/recovered/overlay_movie.c",
+              "native_body_sha256": "4851d628484b03682cdec9b16d58b2b9605f69af9750dc5033397cb1a6198903",
+              "guest_source": "src/xport/overlays/movie/leaves.c",
+              "guest_body_sha256": "6fa84665e55dad014a781b06ab006284215ca808d1fe82a056ef026325f695b2",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [],
+              "regional_reuse": {
+                "source_address": "0x80141654",
+                "selection": "relocation_masked_overlay_alignment_same_size"
+              }
+            }
+          ]
+        },
+        {
+          "id": "LEVSPEC",
+          "input": "analysis/ntsc-j/extracted/BIN/LEVSPEC.OVL",
+          "file_sha256": "d17e2b7efd458b074df3d6ac7545a3084a9b171d66633f595ca13ff60e27c86e",
+          "load_address": "0x80146d08",
+          "header": "include/sf/overlay_levspec.h",
+          "header_sha256": "36516db590b39e0301dc78cf06f35136d6f6d3e5811df586350eb1df4da99141",
+          "functions": [
+            {
+              "name": "LevspecLockedMessage",
+              "guest_name": "sf_LevspecLockedMessage",
+              "address": "0x8014772c",
+              "size": 52,
+              "target_sha256": "f969315546b5597cd55c7c3b923568eb582da9fd88c5c49bfb9d7a70383f63a2",
+              "native_source": "src/recovered/overlay_levspec.c",
+              "native_body_sha256": "5b7ff3fa1d6ab1cf97d4d07e857a953c1da2c58151813ce7cadfb34149580db6",
+              "guest_source": "src/xport/overlays/levspec/leaves.c",
+              "guest_body_sha256": "cd36c8da4e3118e949f9ebe2efd7de5f75932a60dd3e8dc58fe51bb08ab02b81",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "gElectronicallyLockedMsg",
+                  "address": "0x80116a58",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "gLockCodeRequiredMsg",
+                  "address": "0x80116a5c",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "regional_reuse": {
+                "source_address": "0x80146fd4",
+                "selection": "relocation_masked_overlay_alignment_same_size"
+              }
+            },
+            {
+              "name": "LevspecSelectWord",
+              "guest_name": "sf_LevspecSelectWord",
+              "address": "0x80147760",
+              "size": 52,
+              "target_sha256": "1224faaf1fc6a0258a538bad97a85bffd3d76705a13ef0be84d1c9cfb1b7111b",
+              "native_source": "src/recovered/overlay_levspec.c",
+              "native_body_sha256": "9010ee15f6ec158a53742879d5f3b52ac3a0afb2c7487e5bbf6c662b5ac1f9f3",
+              "guest_source": "src/xport/overlays/levspec/leaves.c",
+              "guest_body_sha256": "c33fa3baa513c0ea47ef8ce197d18b973ab17039e7b8fe87ebaceb0e732c5750",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_levspec_selected_word",
+                  "address": "0x80147d6c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_levspec_default_word",
+                  "address": "0x80147d70",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "regional_reuse": {
+                "source_address": "0x80147008",
+                "selection": "relocation_masked_overlay_alignment_same_size"
+              }
+            }
+          ]
+        },
+        {
+          "id": "SUBWAY2",
+          "input": "analysis/ntsc-j/extracted/BIN/SUBWAY2.OVL",
+          "file_sha256": "880b235fc400dd873d906721a4f3ad8bf1a12a2c20b331f5541efe0c89d182d6",
+          "load_address": "0x80146d08",
+          "header": "include/sf/overlay_subway2.h",
+          "header_sha256": "e90806a64922781b65bb62c92debe5df075897eb1f6871caf798ff38f19752e9",
+          "functions": [
+            {
+              "name": "Subway2GetWord",
+              "guest_name": "sf_Subway2GetWord",
+              "address": "0x80147968",
+              "size": 16,
+              "target_sha256": "4aa565816f0cdecdb1a40dbfe6a2c646a454b735758975f5ad82b86bc2b6a8d7",
+              "native_source": "src/recovered/overlay_subway2.c",
+              "native_body_sha256": "90984af28377d2aa6b891ce7b2a569b52187462bb55b7ba5e5ed0598759705c9",
+              "guest_source": "src/xport/overlays/subway2/leaves.c",
+              "guest_body_sha256": "7d8ab49f3c46dfc0b1057fe5cea17ecc85c9ab8c257f3de04169a3918b479d39",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_subway2_word_80147878",
+                  "address": "0x80147f34",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "regional_reuse": {
+                "source_address": "0x801472b0",
+                "selection": "relocation_masked_overlay_alignment_same_size"
+              }
+            }
+          ]
+        },
+        {
+          "id": "WHOUSE",
+          "input": "analysis/ntsc-j/extracted/BIN/WHOUSE.OVL",
+          "file_sha256": "e1ee4fb404e449f293a53c441a41c4d48ab57088034249a06b0462350684b5a1",
+          "load_address": "0x80146d08",
+          "header": "include/sf/overlay_whouse.h",
+          "header_sha256": "d44670593285135222c290a82aeff193071f00e6ba059ac62513a14e083c7086",
+          "functions": [
+            {
+              "name": "WhouseFenceMessageId",
+              "guest_name": "sf_WhouseFenceMessageId",
+              "address": "0x80147eb0",
+              "size": 32,
+              "target_sha256": "9aabfc6316edc9b8d736a8216f8b10e692b20a3025f47581cf0ca5b21329e50a",
+              "native_source": "src/recovered/overlay_whouse.c",
+              "native_body_sha256": "26fdcdd1ffe787ef3b10ce2d86be6c88805fbbf2ecb720cd34fe5815ec179b07",
+              "guest_source": "src/xport/overlays/whouse/leaves.c",
+              "guest_body_sha256": "cb5512e794f4b67b395d507dc6126af8041727420784693dc0c59e7ebbac155d",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "gElectricFenceFlag",
+                  "address": "0x8011717c",
+                  "size": 1,
+                  "access_width": 1
+                }
+              ],
+              "regional_reuse": {
+                "source_address": "0x801477c8",
+                "selection": "relocation_masked_overlay_alignment_same_size"
+              }
+            },
+            {
+              "name": "WhouseGetData",
+              "guest_name": "sf_WhouseGetData",
+              "address": "0x80147ed0",
+              "size": 16,
+              "target_sha256": "287699f6d990cd69caf270fd57d4d01ed43319705d4419fbacb11d354b72ce03",
+              "native_source": "src/recovered/overlay_whouse.c",
+              "native_body_sha256": "82b1b938d3e65ac066238da8612cc99d43b69d49f50b55d52c3a9cab9e08f615",
+              "guest_source": "src/xport/overlays/whouse/leaves.c",
+              "guest_body_sha256": "ad5b06a00bee95ed28418ebee754a67159b049a451e871f4be9cba669c83c39f",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_whouse_data_80146634",
+                  "address": "0x801473fc",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "regional_reuse": {
+                "source_address": "0x801477e8",
+                "selection": "relocation_masked_overlay_alignment_same_size"
+              }
+            },
+            {
+              "name": "WhouseSelectData",
+              "guest_name": "sf_WhouseSelectData",
+              "address": "0x80148358",
+              "size": 32,
+              "target_sha256": "5935b3d8f193c0f06f8201cd2b9472fc8c1789f36873a48e1527ed50a2cc435b",
+              "native_source": "src/recovered/overlay_whouse.c",
+              "native_body_sha256": "a98e144f3f5298899c6341c2250467e8c953227981dbffa17ec98b94f9df2c13",
+              "guest_source": "src/xport/overlays/whouse/leaves.c",
+              "guest_body_sha256": "fcc6e92daed46243d597b61be043f3b71fc2f7163a20b5cee01da577c7dd8c73",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_whouse_data_80146634",
+                  "address": "0x801473fc",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "regional_reuse": {
+                "source_address": "0x80147c70",
+                "selection": "relocation_masked_overlay_alignment_same_size"
+              }
+            }
+          ]
+        },
+        {
+          "id": "PARK2",
+          "input": "analysis/ntsc-j/extracted/BIN/PARK2.OVL",
+          "file_sha256": "2b093ac3a61904a69d1fcb7e6bdae1df75464ef70ededa2913708a943236244b",
+          "load_address": "0x80146d08",
+          "header": "include/sf/overlay_park2.h",
+          "header_sha256": "c722d534e7b6651f93cff852de4bc5b5887ecc9cc189357c2fbb3b99e65012df",
+          "functions": [
+            {
+              "name": "Park2InitState",
+              "guest_name": "sf_Park2InitState",
+              "address": "0x801474c4",
+              "size": 40,
+              "target_sha256": "4e16d2eeb6e7a344da4e7864ed0d1fca8f5cde4eb0cf68494c9ff33c4e809e4e",
+              "native_source": "src/recovered/overlay_park2.c",
+              "native_body_sha256": "48d33313115ab9e0afada727e6938881e36f11793d857d2594f25071863583b2",
+              "guest_source": "src/xport/overlays/park2/leaves.c",
+              "guest_body_sha256": "e786dbd643b87dfc775f048db405a57b309fee3d5180d37b5e41ed845e8e5fb2",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_park2_byte_8012ADB0",
+                  "address": "0x8012b4a8",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_park2_word_8012ADBC",
+                  "address": "0x8012b4b4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_park2_word_8012ADC0",
+                  "address": "0x8012b4b8",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "regional_reuse": {
+                "source_address": "0x80146e1c",
+                "selection": "relocation_masked_overlay_alignment_same_size"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "compiler_ledger_sha256": "c38b5a13a2b87fdb97226403ae7a09d5111cad512b52e638f1c4255cc0127759"
+  }
 }
