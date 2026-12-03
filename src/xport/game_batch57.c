@@ -115,17 +115,7 @@ sint32 sub_80049DCC(void)
 
 // FUNCTION_MARKER 0x800E1244u 0x800e1244
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sf_EGSGeometry_VectorToRotationMatrix(uint32 a1, sint32 a2, uint32 a3)
-{
-    int *native_a1 = SF_DRAFT_PTR(int, a1);
-    _WORD *native_a3 = SF_DRAFT_PTR(_WORD, a3);
-    FUNCTION_MARKER(0x800E1244u, "SCUS_942.40");
-    int v6[4];
-
-    sub_800C720C(sf_draft_guest_address(native_a1), sf_draft_guest_address(v6));
-    sf_EGSGeometry_UnitVectorToRotationMatrix(sf_draft_guest_address(v6), a2, sf_draft_guest_address(native_a3));
-    return 1;
-}
+/* Verified canonical sf_EGSGeometry_VectorToRotationMatrix is retained in recovered/main_b_guest.c. */
 
 // FUNCTION_MARKER 0x8008B564u 0x8008b564
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
@@ -180,15 +170,7 @@ void sub_800173A0(uint32 flag_address, uint32 context_slot)
 
 // FUNCTION_MARKER 0x800C7B20u 0x800c7b20
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sf_EGSDisplayAddSprite(sint32 a1, sint32 a2)
-{
-    FUNCTION_MARKER(0x800C7B20u, "SCUS_942.40");
-    if (*SF_DRAFT_PTR(int, (a1 + 20)) > 0)
-        *SF_DRAFT_PTR(_DWORD, (a2 + 40)) = 0;
-    else
-        *SF_DRAFT_PTR(_DWORD, (a2 + 40)) = sf_EGSListAdd(a1 + 144, a2);
-    return 0;
-}
+/* Verified canonical sf_EGSDisplayAddSprite is retained in recovered/main_b_guest.c. */
 
 // FUNCTION_MARKER 0x8006C7CCu 0x8006c7cc
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
@@ -210,16 +192,7 @@ sint32 sub_8006C7CC(void)
 
 // FUNCTION_MARKER 0x800CCC8Cu 0x800ccc8c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sf_EGSAnimGunFlash2(sint32 a1, sint32 a2, sint32 a3)
-{
-    FUNCTION_MARKER(0x800CCC8Cu, "SCUS_942.40");
-    int result;
-
-    sub_800CCC08(a1, a2);
-    result = *SF_DRAFT_PTR(_DWORD, (a1 + 16));
-    *SF_DRAFT_PTR(_DWORD, (result + 28)) = a3 & 0xFFFFFF;
-    return result;
-}
+/* Verified canonical sf_EGSAnimGunFlash2 is retained in recovered/main_b_guest.c. */
 
 // FUNCTION_MARKER 0x80040154u 0x80040154
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
@@ -362,19 +335,7 @@ sint32 sub_800CDA34(uint32 arg0)
 
 // FUNCTION_MARKER 0x800DC3D0u 0x800dc3d0
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sf_EGSFrameSetMatrixParent(sint32 a1, sint32 a2)
-{
-    FUNCTION_MARKER(0x800DC3D0u, "SCUS_942.40");
-    int v2;
-    int v4;
-
-    v2 = *SF_DRAFT_PTR(_DWORD, (a1 + 32));
-    if (v2)
-        v4 = *SF_DRAFT_PTR(_DWORD, (v2 + 32));
-    else
-        v4 = 0;
-    return sf_EGSFrameSetMatrix(a1, v4, a2);
-}
+/* Verified canonical sf_EGSFrameSetMatrixParent is retained in recovered/main_b_guest.c. */
 
 // FUNCTION_MARKER 0x800EFC84u 0x800efc84
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
