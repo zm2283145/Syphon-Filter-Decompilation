@@ -162,8 +162,13 @@ int32_t SfGraphicsColorMode;
 uint8_t SfByteFlags[256];
 SfMainBCallback SfFileCallback;
 int32_t sub_80089684(int32_t a0, int32_t a1, int32_t a2) { (void)a0; (void)a1; (void)a2; main_b_calls++; return 0; }
-int32_t sub_80088244(void) { main_b_calls++; return 0; }
 void sub_8008A41C(void) { main_b_calls++; }
 int32_t sub_800BED9C(int32_t a0, int32_t a1, int32_t a2) { (void)a0; (void)a1; (void)a2; main_b_calls++; return 0; }
 int32_t EGSDeviceGraphicsReInit(int32_t width, int32_t height, int32_t mode) { (void)width; (void)height; (void)mode; main_b_calls++; return 0; }
 int32_t sub_800DB41C(void) { main_b_calls++; return 0; }
+
+/* Batch B5 host stubs (scratchpad-call callees). */
+void sub_80088154(void *gobj) { (void)gobj; main_b_calls++; }
+void sub_80088770(void *gobj) { (void)gobj; main_b_calls++; }
+void sub_80087E64(void) { main_b_calls++; }
+void sub_80079AFC(void *gobj) { (void)gobj; main_b_calls++; }

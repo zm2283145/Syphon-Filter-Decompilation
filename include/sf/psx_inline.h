@@ -22,4 +22,22 @@
 #define SF_SPAD_STACK_LEAVE() ((void)0)
 #define SF_SPAD_STACK_LEAVE_WAIT() ((void)0)
 #endif
+/*
+ * Scratchpad call: the whole switch-call-restore sequence is one asm block in the
+ * original (the argument copy sits before the jal, the delay slot is an unfilled nop,
+ * and a routine whose only call is inside it gets a leaf frame that still saves ra).
+ *   SF_SPAD_CALL1(func, arg)   ENTER; move a0,arg; jal func; LEAVE
+ *   SF_SPAD_CALL0(func)        ENTER; jal func; LEAVE
+ *   SF_SPAD_CALL0_WAIT(func)   as CALL0 plus the load-delay nop when sp is used next
+ */
+#define SF_SPAD_CALL_CLOBBERS "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "$31", "memory"
+#if defined(SF_PS1_MATCHING) || defined(__mips__)
+#define SF_SPAD_CALL1(func, arg) __asm__ volatile(".set noat\n\tlui $1, 0x1f80\n\tsw $29, 0($1)\n\t.set at\n\tlui $29, 0x1f80\n\tori $29, $29, 0x3e0\n\tmove $4, %0\n\tjal " #func "\n\tlui $29, 0x1f80\n\tlw $29, 0($29)" : : "r"(arg) : SF_SPAD_CALL_CLOBBERS)
+#define SF_SPAD_CALL0(func) __asm__ volatile(".set noat\n\tlui $1, 0x1f80\n\tsw $29, 0($1)\n\t.set at\n\tlui $29, 0x1f80\n\tori $29, $29, 0x3e0\n\tjal " #func "\n\tlui $29, 0x1f80\n\tlw $29, 0($29)" : : : SF_SPAD_CALL_CLOBBERS)
+#define SF_SPAD_CALL0_WAIT(func) __asm__ volatile(".set noat\n\tlui $1, 0x1f80\n\tsw $29, 0($1)\n\t.set at\n\tlui $29, 0x1f80\n\tori $29, $29, 0x3e0\n\tjal " #func "\n\tlui $29, 0x1f80\n\tlw $29, 0($29)\n\tnop" : : : SF_SPAD_CALL_CLOBBERS)
+#else
+#define SF_SPAD_CALL1(func, arg) (((void (*)(void *))(func))((void *)(arg)))
+#define SF_SPAD_CALL0(func) ((void)func())
+#define SF_SPAD_CALL0_WAIT(func) ((void)func())
+#endif
 #endif

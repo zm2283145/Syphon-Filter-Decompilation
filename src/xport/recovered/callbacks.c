@@ -1716,6 +1716,15 @@ case 0x800D9DE4u:
         sf_sub_800DF43C();
         if (result) *result = 0u;
         return 1;
+    case 0x80088244u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_sub_80088244((sint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x8008B44Cu:
+        if (argc < 1u || args == NULL) return -1;
+        sf_sub_8008B44C((sint32)args[0]);
+        if (result) *result = 0u;
+        return 1;
 #endif
     default:
         return 0;

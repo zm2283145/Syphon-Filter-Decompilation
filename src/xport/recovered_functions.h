@@ -106,6 +106,8 @@ sint32 sf_EGSDeviceGraphicsSetResolution(sint32 width, sint32 height);
 void sf_sub_800D85A8(sint32 index);
 sint32 sf_EGSFrameUpdateNode(void);
 void sf_sub_800DF43C(void);
+sint32 sf_sub_80088244(sint32 a1);
+void sf_sub_8008B44C(sint32 a1);
 sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const uint32 *args, uint32 *result);
 sint32 sf_sub_80018BCC(sint32 command, uint32 value, uint32 auxiliary, uint32 word, uint32 scratch);
 void sf_TargetClear(uint32 owner);

@@ -348,3 +348,17 @@ void sub_800DF43C(void)
     if (SfFileCallback != 0)
         SfFileCallback();
 }
+
+int32_t sub_80088244(void *gobj)
+{
+    SF_SPAD_CALL1(sub_80079AFC, gobj);
+    return 0;
+}
+
+void sub_8008B44C(void *gobj)
+{
+    sub_80088154(gobj);
+    SF_SPAD_CALL1(sub_80088770, gobj);
+    SF_SPAD_CALL1(nullsub_10, gobj);
+    SF_SPAD_CALL0_WAIT(sub_80087E64);
+}

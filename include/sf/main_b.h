@@ -374,7 +374,12 @@ int32_t EGSFrameLookAt(void *frame, void *target, void *a2);
 #include "sf/psx_inline.h"
 typedef void (*SfMainBCallback)(void);
 int32_t sub_80089684(int32_t a0, int32_t a1, int32_t a2);
-int32_t sub_80088244(void);
+int32_t sub_80088244(); /* unprototyped: sub_8008B3F0 passes its a0 through */
+void sub_80088154(void *gobj);
+void sub_80088770(void *gobj); /* called only from scratchpad call macros */
+void sub_80087E64(void);
+void sub_80079AFC(void *gobj);
+void sub_8008B44C(void *gobj);
 int32_t sub_80087FE4(int32_t gobj, int8_t negate);
 void sub_8008A41C(void);
 int32_t sub_800BED9C(int32_t a0, int32_t a1, int32_t a2);

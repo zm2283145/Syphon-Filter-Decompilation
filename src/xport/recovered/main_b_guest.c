@@ -1499,3 +1499,25 @@ void sf_sub_800DF43C(void)
     if (callback != 0u)
         (void)sf_draft_call(callback, 0u, NULL);
 }
+
+sint32 sf_sub_80088244(sint32 a1)
+{
+    uint32 arguments[1];
+
+    FUNCTION_MARKER(0x80088244u, "SCUS_942.40");
+    arguments[0] = (uint32)a1;
+    (void)sf_draft_call(0x80079AFCu, 1u, arguments);
+    return 0;
+}
+
+void sf_sub_8008B44C(sint32 a1)
+{
+    uint32 arguments[1];
+
+    FUNCTION_MARKER(0x8008B44Cu, "SCUS_942.40");
+    arguments[0] = (uint32)a1;
+    (void)sf_draft_call(0x80088154u, 1u, arguments);
+    (void)sf_draft_call(0x80088770u, 1u, arguments);
+    (void)sf_draft_call(0x8008AD28u, 1u, arguments);
+    (void)sf_draft_call(0x80087E64u, 0u, NULL);
+}
