@@ -33,7 +33,7 @@ def summary(version, report, ledger):
     matched = int(measures.get('matched_code', 0))
     if matched != sum(f['size'] for f in ledger['functions']):
         raise ValueError(version['version'] + ': objdiff matched bytes differ from the regional ledger')
-    if int(measures['total_code']) != version['text_size']:
+    if int(measures['total_code']) != version['text_size'] - sum(a['size'] for a in version.get('embedded_assets', [])):
         raise ValueError(version['version'] + ': objdiff denominator differs from the regional code scope')
     return dict(version=version['version'], verified_us_commit=ledger.get('verified_us_commit'),
                 main_code_bytes=int(measures['total_code']), main_matched_bytes=matched,

@@ -271,7 +271,13 @@ work never stales a regional report and regional work never stales the US one.
   relocation pairs. `verified_us_commit` records the US commit the rows were
   verified against; it is advanced each regional round.
 - `regional/inventory/<VERSION>.json`: provisional regional spans (the
-  denominator is still the whole regional core).
+  denominator is the whole regional core minus the documented embedded assets).
+- `embedded_assets` in `regional/versions.json`: every build carries the same
+  embedded copy of `COMMON\PCHAN.HOG` (157,800 bytes, sha256 `e98a5798...f8e8`,
+  US 1.0/1.1 at `0x800982FC`, NTSC-J `0x800988A0`, PAL-E `0x800988AC`, PAL-F
+  `0x80098930`, PAL-G `0x800989A0`, PAL-I `0x80098994`, PAL-S `0x80098A8C`). It is
+  asset data and is excluded from each core denominator (user decision 2026-12-03;
+  see `docs/BYTEMATCH.md`), e.g. US v1.1 975,656 -> 817,856 bytes.
 - `regional/progress/<VERSION>/`: objdiff report, summary and a provenance
   digest over only the files above and `regional/tools/`.
 

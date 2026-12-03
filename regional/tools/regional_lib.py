@@ -74,7 +74,8 @@ def matching_config(version, ledger):
                                               'compiler_extra_flags', 'assembler_flags') if k in f}
                            for f in ledger['functions']],
                 external_functions=ledger.get('external_functions', []),
-                global_symbols=ledger.get('global_symbols', []))
+                global_symbols=ledger.get('global_symbols', []),
+                embedded_assets=version.get('embedded_assets', []))
 
 
 def digest_inputs(version_id):

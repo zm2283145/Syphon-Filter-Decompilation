@@ -41,7 +41,7 @@ def test_ledger_rows_are_tracked_c_inside_scope_with_exact_spans(version):
     for row in ledger['functions']:
         assert slots[row['name']]['address'] == int(row['address'], 16)
         assert slots[row['name']]['size'] == row['size']
-    assert sum(s['size'] for s in matching.coverage(config)) == config['text_size']
+    assert sum(s['size'] for s in matching.coverage(config)) == config['text_size'] - sum(a['size'] for a in config['embedded_assets'])
     assert ledger['verified_functions'] == len(ledger['functions'])
     assert ledger['verified_bytes'] == sum(f['size'] for f in ledger['functions'])
     regional_lib.defines(version)
