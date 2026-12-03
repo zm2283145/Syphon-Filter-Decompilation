@@ -249,7 +249,7 @@ def check_data_report(report, spec, data_ledger=None):
         matched += credited
     return total, matched, units
 
-def data_linker_script(config, spec, group):
+def data_linker_script(config, spec, group, referenced=None):
     """Bind referenced originals; place the source's data section at its first object."""
     bindings, names = {}, {item['name'] for item in group}
     for row in config['functions'] + config.get('external_functions', []) + config.get('global_symbols', []):
@@ -263,6 +263,9 @@ def data_linker_script(config, spec, group):
         bindings.setdefault(other['name'], _int(other['address']))
     for name in names:
         bindings.pop(name, None)
+    if referenced is not None:
+        # Only bind what the source mentions, so unrelated new bindings keep the cache valid.
+        bindings = {name: address for name, address in bindings.items() if name in referenced}
     start = min(_int(item['address']) for item in group)
     assignments = '\n'.join(f'PROVIDE({name} = 0x{address:08X});' for name, address in sorted(bindings.items()))
     return (assignments + f'\nSECTIONS {{ .data 0x{start:08X} : SUBALIGN(1) '
@@ -270,10 +273,12 @@ def data_linker_script(config, spec, group):
             '/DISCARD/ : { *(.reginfo) *(.MIPS.abiflags) *(.pdr) *(.comment) *(.gnu.attributes) } }\n')
 
 
-def compile_data_objects(config, spec, build, defines):
+def compile_data_objects(config, spec, build, defines, use_cache=True):
     """Linux worker: compile each data source once and compare every object's linked bytes."""
     import subprocess
     from elf32 import read_elf
+    from matching_cache import cache_key, remember, reusable, tool_fingerprints
+    tools = tool_fingerprints(ROOT, {item.get('compiler', config['compiler']) for item in spec.get('objects', [])})
     rows, groups = [], {}
     for item in spec.get('objects', []):
         groups.setdefault(item['source_path'], []).append(item)
@@ -287,16 +292,27 @@ def compile_data_objects(config, spec, build, defines):
         pp, asm, obj, elf, script = [directory / ('data.' + s) for s in ['i', 's', 'o', 'elf', 'ld']]
         subprocess.run(['cpp', '-P', *defines, '-nostdinc', '-Itools/ps1_compat', '-Iinclude',
                         source_path, '-o', rel(pp)], cwd=ROOT, check=True)
-        script.write_text(data_linker_script(config, spec, group), newline='\n')
+        referenced = set(re.findall(r'[A-Za-z_][A-Za-z_0-9]*', pp.read_text()))
+        script.write_text(data_linker_script(config, spec, group, referenced), newline='\n')
         compilers = {item.get('compiler', config['compiler']) for item in group}
         if len(compilers) != 1:
             raise ValueError(f'{source_path}: one data source needs one compiler')
-        subprocess.run(['local/toolchain/' + compilers.pop() + '/cc1', *config['compiler_flags'], rel(pp), '-o', rel(asm)],
-                       cwd=ROOT, check=True)
-        with asm.open('rb') as source:
-            subprocess.run(['python3', 'tools/maspsx_adapter.py', '--aspsx-version=' + config['assembler_version'],
-                            '--run-assembler', '-o', rel(obj)], cwd=ROOT, stdin=source, check=True)
-        subprocess.run(['mipsel-linux-gnu-ld', '-T', rel(script), '-o', rel(elf), rel(obj)], cwd=ROOT, check=True)
+        compiler = compilers.pop()
+        # Same key scheme as function slots; the cache stores data.elf under the name function.elf.
+        key = cache_key('data:' + source_path, pp.read_bytes(), script.read_text(), compiler, config['compiler_flags'],
+                        config['assembler_version'], [], tools)
+        cached = directory / 'function.elf'
+        if use_cache and reusable(directory, key):
+            elf.write_bytes(cached.read_bytes())
+        else:
+            subprocess.run(['local/toolchain/' + compiler + '/cc1', *config['compiler_flags'], rel(pp), '-o', rel(asm)],
+                           cwd=ROOT, check=True)
+            with asm.open('rb') as source:
+                subprocess.run(['python3', 'tools/maspsx_adapter.py', '--aspsx-version=' + config['assembler_version'],
+                                '--run-assembler', '-o', rel(obj)], cwd=ROOT, stdin=source, check=True)
+            subprocess.run(['mipsel-linux-gnu-ld', '-T', rel(script), '-o', rel(elf), rel(obj)], cwd=ROOT, check=True)
+            cached.write_bytes(elf.read_bytes())
+            remember(directory, key)
         linked = read_elf(elf)
         if any(s['size'] and s['flags'] & 4 for s in linked['sections']):
             raise ValueError(f'{source_path}: data sources must not compile code')

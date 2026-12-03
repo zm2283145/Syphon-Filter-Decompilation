@@ -94,6 +94,20 @@ the main-core byte denominator remain unchanged.
   and relocation-masked signatures. It is a second category on existing core
   units, so `core` totals and percentages are unchanged.
 
+SDK code credit: the linked libraries are Sony PsyQ Runtime Library 4.3
+(per-function, relocation-masked comparison inside the SDK range: 4.3 matches
+120,856 bytes uniquely, 4.4 only 96,200). `config/sdk_functions.json` lists the
+routines credited from the original library objects (library, module, symbol,
+retail address, size, SHA-256). Locally `tools/sdk_functions.py` reads each
+routine's `.text` from the LIB files kept outside the repository
+(`SF_PSYQ_LIB`, default `../../sdk/4.3/LIB`), requires non-relocated bytes to
+equal retail, relocated words to keep their instruction bits and calls between
+listed routines to reach their retail addresses, and emits the objdiff base.
+CI has no SDK files and checks the committed manifest against the ledger and
+report. These routines count in both `core` and `sdk`. Nothing from the SDK is
+committed. Inventory boundaries added for these routines carry the evidence
+`psyq_4.3_library_object_boundary`.
+
 SDK library runs in link order (start-end exclusive, library, functions):
 
 ```text
