@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "sf/joystick_direction.h"
+#include "sf/regional_source_lines.h"
 
 #if defined(_WIN32) && defined(SF_HOST_TEST)
 #define SF_API __declspec(dllexport)

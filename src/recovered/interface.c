@@ -16,7 +16,7 @@ void sub_80040328(uint32_t weapon)
         destination = sf_ui_allocate(6);
 #ifndef SF_PROTOTYPE_19981111
         if (destination == NULL)
-            sf_ui_assert(1, NULL, filename, 2847);
+            sf_ui_assert(1, NULL, filename, SF_INTRFACE_LINE(2847));
 #endif
         source = sf_ui_sprite_get(description->sprite_id);
 #ifndef SF_PS1_MATCHING

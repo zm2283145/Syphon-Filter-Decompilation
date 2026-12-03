@@ -7,6 +7,16 @@
   "text_end_exclusive": "0x801028a4",
   "text_size": 975656,
   "text_sha256": "b3cfde39be7be21b69311f587b0839ad8e26f9b2858fed751cf8899f4f5faea7",
+  "embedded_assets": [
+    {
+      "name": "PCHAN.HOG (embedded copy)",
+      "address": "0x800982FC",
+      "size": 157800,
+      "sha256": "e98a5798d9b798bf368ded5bd24dfd2b51026201362c07e3e51cfb93fc43f8e8",
+      "kind": "HOG archive (player animations: 151 .HAN/.UPR/.LWR blocks)",
+      "evidence": "Byte-identical to the disc file COMMON\\PCHAN.HOG (157,800 bytes, same sha256): HOG header at 0x800982FC (stamp 0x369860F6, count 151, offsets at +0x14, names at +0x270, data at +0x8CC; docs/formats/HOG.md). Code before it ends with jr ra/nop at 0x800982F4; a function prologue (addiu sp,sp,-24) starts at 0x800BEB64. No jal, j or lui/addiu reference in .text targets 0x800982FC-0x800BEB64, and it is the only HOG header in .rdata/.text/.data/.sdata. Asset data, not compiled code: excluded from the core denominator by user decision 2026-12-03 (old 975,656 bytes, new 817,856 bytes)."
+    }
+  ],
   "boundary_evidence": {
     "start": "main reached from the executable startup entry; matched prototype main code",
     "end": "final mapped SDK function _remove_ChgclrPAD has the full expected 112-byte shape; followed by the corresponding object-dispatch pointer table",
@@ -4616,6 +4626,30 @@
       ],
       "target_sha256": "163117d42178ba77eb89608def6eb2276cbb2e597eb854e75c2b615aa7e1bb18",
       "prototype": "0x8008155C"
+    },
+    {
+      "name": "MovementGobjLookAtPoint",
+      "address": "0x80048108",
+      "size": 264,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "1d8d018e42a8dc3873ac86a0e40cd2d0813c29cff739cc406454434fc2e1641d",
+      "prototype": "0x80048C44"
+    },
+    {
+      "name": "SetupMultiTextures",
+      "address": "0x80039E38",
+      "size": 296,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "4fed6b3ee1a721031f5ac06906b7d6472bfc067fefeddd73e82afef383a8e4c7",
+      "prototype": "0x8003A510"
+    },
+    {
+      "name": "MovementGobjLookAtFrame",
+      "address": "0x80047FF4",
+      "size": 276,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "f2ed11a5e4d8c0c2e02e5a347fb47ca8116abc1e1bbe3a1d5d752f920d5a74dc",
+      "prototype": "0x80048B30"
     }
   ],
   "external_functions": [
@@ -5679,11 +5713,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "MovementGobjLookAtFrame",
-      "address": "0x80047FF4",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "EGSDisplayDeletePoly",
       "address": "0x800C7BF8",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -5826,6 +5855,21 @@
     {
       "name": "CASRequestAction",
       "address": "0x80028F3C",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "EGSFrameLookAtPoint",
+      "address": "0x800DD464",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "EGSFrameLookAt",
+      "address": "0x800DCF64",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "EGSTextureLoad",
+      "address": "0x800DDF84",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     }
   ],

@@ -1,6 +1,10 @@
 /* Authored MUSEUM2 overlay grouping; original translation units/types unknown. */
 #include "sf/overlay_museum2.h"
 
+/* Called before their definitions (the header declares them only outside prototype builds). */
+void Museum2DisarmGuard(void);
+void Museum2GuardDefeated(void);
+
 /* Authored name; no prototype MAP counterpart. */
 sint32 Museum2LockedMessage(void)
 {

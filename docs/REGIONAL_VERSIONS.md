@@ -221,3 +221,75 @@ CI uses a version matrix to perform a fresh PS1 build and publish one
 Regional functional lists include only routines with that version's exact C
 proof. The service imports successful default-branch workflow runs; a published
 artifact alone does not prove the site has ingested that commit yet.
+
+## Regional code differences (2026-12-03 survey)
+
+A relocation-masked alignment of each whole executable against US 1.0 (1,990
+provisional US spans, 975,656 bytes) gives the following research picture.
+It is not matching credit; only linked C in each version's report counts.
+
+| Build | Same code (raw or relocated only) | Immediate-only changes | Changed | US-only | Region-only bytes in core |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| US v1.1 | 1,990 / 975,656 B (byte-identical EXE and overlays) | 0 | 0 | 0 | 0 |
+| Japan | 1,936 / 922,196 B | 14 / 12,560 B | 37 / 40,492 B | 3 / 408 B | 5,912 B |
+| PAL English | 1,923 / 913,040 B | 29 / 25,776 B | 35 / 36,432 B | 3 / 408 B | 6,240 B |
+| PAL French/German/Italian/Spanish | 1,920-1,922 / ~910-913 KB | 29 / 25,776 B | 36-38 / 36.9-39.2 KB | 3 / 408 B | 5.0-6.2 KB |
+
+Region-specific code is concentrated in a few areas:
+
+- Localized text: the US `StringTakeAmmoMsg`/`StringTakeObjectMsg` family is
+  replaced, neighbouring string/objective routines change and four new small
+  routines follow them; HUD/interface layout routines change with the text.
+- PAL video: `main` selects PAL mode, the US `EGSDeviceSetVideoType` wrapper is
+  absent, graphics initialization changes, and twelve routines differ only by
+  240/256-line screen constants.
+- Assertion line numbers: 14 Japanese and 17 PAL routines differ only by the
+  `__LINE__` value passed to their assertion helper. Shared C selects these
+  through `include/sf/regional_source_lines.h`.
+- Japan keeps a different SDK tail plus extra BIOS file-I/O thunks.
+- Overlays: all 18 retail overlays exist in every region. PAL overlay code is
+  about 99% the same as US; Japan adds about 6 KB of new code to `MOVIE.OVL`
+  (the extra 20 KB in Japanese `INIT.OVL` is zero fill).
+
+Regional core denominators already include every region-only byte. Published
+US matches are reused in a region only after the same C is linked at that
+region's addresses and compared with its original bytes.
+
+## Regional tracking outside the US digest (regional/)
+
+Since 2026-12-03 the six Japanese/PAL builds and the byte-identical US v1.1
+alias are tracked in `regional/`, not through `config/versions/` (those files
+remain as the historical evidence baseline). The US provenance digest covers
+`src/`, `include/`, `config/` and `tools/`; `regional/` sits outside it, so US
+work never stales a regional report and regional work never stales the US one.
+
+- `regional/versions.json`: each build's executable fingerprint, code scope,
+  startup GP, preprocessor switch and compiler profile.
+- `regional/functions/<VERSION>.json`: the ledger. Each row names tracked C in
+  `src/recovered`, its US address, the regional address/size/fingerprint and
+  optional read-only data slot, plus the regional link bindings decoded from
+  relocation pairs. `verified_us_commit` records the US commit the rows were
+  verified against; it is advanced each regional round.
+- `regional/inventory/<VERSION>.json`: provisional regional spans (the
+  denominator is the whole regional core minus the documented embedded assets).
+- `embedded_assets` in `regional/versions.json`: every build carries the same
+  embedded copy of `COMMON\PCHAN.HOG` (157,800 bytes, sha256 `e98a5798...f8e8`,
+  US 1.0/1.1 at `0x800982FC`, NTSC-J `0x800988A0`, PAL-E `0x800988AC`, PAL-F
+  `0x80098930`, PAL-G `0x800989A0`, PAL-I `0x80098994`, PAL-S `0x80098A8C`). It is
+  asset data and is excluded from each core denominator (user decision 2026-12-03;
+  see `docs/BYTEMATCH.md`), e.g. US v1.1 975,656 -> 817,856 bytes.
+- `regional/progress/<VERSION>/`: objdiff report, summary and a provenance
+  digest over only the files above and `regional/tools/`.
+
+`python regional/tools/match_regional.py --verify` recompiles every ledger row
+from the current tracked C with that build's switch and relinks it at the
+regional address; `python regional/tools/report_regional.py --verify` checks
+the report provenance and stages the ByteMatch artifact. CI runs both in a
+separate, non-blocking `regional` job. If later US source work stops matching
+at a regional address, that job fails and the row is fixed or dropped in the
+next regional round; the US gate is unaffected.
+
+A regional round: `port_regional.py` (needs the regional EXEs) proposes rows
+for newly published US C, `match_regional.py` rebuilds them,
+`port_regional.py --prune` keeps only exact rows, and
+`report_regional.py --generate` writes the report.

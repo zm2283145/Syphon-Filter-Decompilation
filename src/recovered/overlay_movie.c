@@ -1,6 +1,10 @@
 /* Authored MOVIE overlay grouping; original translation units/types unknown. */
 #include "sf/overlay_movie.h"
 
+/* Called before their definitions (the header declares them only outside prototype builds). */
+void StartCARD(void);
+void StopCARD(void);
+
 sint32 MovieSetStreamBufferNumSectors(sint32 sectors)
 {
     *SF_DRAFT_PTR(uint32, SF_MOVIE_STREAM_SECTOR_WORD_ADDRESS) = (uint32)sectors;

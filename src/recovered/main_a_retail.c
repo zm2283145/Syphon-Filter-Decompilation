@@ -1072,22 +1072,22 @@ int32_t GameCameraSetModeHead(uint8_t enabled, SfAddress object, int8_t option)
 }
 
 /* MovementGobjLookAtGobj: retail 0x80047F74, 68 bytes; prototype 0x80048AB0 (SIPHON.MAP). */
-int32_t MovementGobjLookAtGobj(void * gobj, uint8_t * target)
+int32_t MovementGobjLookAtGobj(void * gobj, uint8_t * target, int32_t speed)
 {
-    extern void MovementGobjLookAtFrame(void *gobj, void *frame);
+    extern int32_t MovementGobjLookAtFrame(uint8_t *gobj, int32_t *frame, int32_t speed);
     if (gobj == 0 || target == 0)
         return 0;
-    MovementGobjLookAtFrame(gobj, *(void **)(*(uint8_t **)(target + 8) + 12));
+    MovementGobjLookAtFrame((uint8_t *)gobj, *(int32_t **)(*(uint8_t **)(target + 8) + 12), speed);
     return 1;
 }
 
 /* MovementGobjLookAtAnim: retail 0x80047FB8, 60 bytes; prototype 0x80048AF4 (SIPHON.MAP). */
-int32_t MovementGobjLookAtAnim(void * gobj, uint8_t * anim)
+int32_t MovementGobjLookAtAnim(void * gobj, uint8_t * anim, int32_t speed)
 {
-    extern void MovementGobjLookAtFrame(void *gobj, void *frame);
+    extern int32_t MovementGobjLookAtFrame(uint8_t *gobj, int32_t *frame, int32_t speed);
     if (gobj == 0 || anim == 0)
         return 0;
-    MovementGobjLookAtFrame(gobj, *(void **)(anim + 12));
+    MovementGobjLookAtFrame((uint8_t *)gobj, *(int32_t **)(anim + 12), speed);
     return 1;
 }
 
@@ -1509,7 +1509,7 @@ int32_t ParticleFireFade(int16_t id)
 void ParticleSmoke(int32_t x, int32_t y, int32_t unused, int32_t scale, int32_t count)
 {
     extern int32_t gParticleSmokeSize;
-    extern void iParticleExplosion(int32_t x, int32_t y, int32_t kind, int32_t count, int32_t life, int32_t scale, int32_t flags);
+    extern void *iParticleExplosion(int32_t x, int32_t y, int32_t kind, int32_t count, int32_t life, int32_t scale, int32_t flags);
     (void)unused;
     ParticleInitLifeColorNoInfrared(16, 0x808080);
     gParticleSmokeSize = 16;
@@ -1564,4 +1564,81 @@ void DeactivateSector(int32_t index)
     if ((flags >> 24) == -128)
         *(int32_t *)(frame + 32) = flags & 0x7fffffff;
     GSDeleteAnim((uint32_t)(uintptr_t)sector);
+}
+
+/* MovementGobjLookAtPoint: retail 0x80048108, 264 bytes; prototype 0x80048C44 (SIPHON.MAP). */
+int32_t MovementGobjLookAtPoint(uint8_t * gobj, int32_t * point, int32_t speed)
+{
+    extern void EGSFrameLookAtPoint(void *frame, int32_t mode, int32_t *point, int32_t speed);
+    SfOffset4 position;
+    SfOffset4 delta;
+    uint8_t *movement;
+    if (gobj == 0)
+        return 0;
+    movement = *(uint8_t **)(gobj + 12);
+    if (movement == 0) {
+        EGSFrameLookAtPoint(*(void **)(*(uint8_t **)(gobj + 8) + 12), 0, point, speed);
+    } else {
+    position = *(SfOffset4 *)movement;
+    delta.word[0] = point[0] - position.word[0];
+    delta.word[1] = point[1] - position.word[1];
+    delta.word[2] = point[2] - position.word[2];
+    EGSGeometryFIX_VectorGetAngleFromXZPlane(&delta, (uint32_t *)(*(uint8_t **)(gobj + 12) + 192));
+    *(int32_t *)(*(uint8_t **)(gobj + 12) + 196) = ratan2(delta.word[0], delta.word[2]);
+    *(int32_t *)(*(uint8_t **)(gobj + 12) + 200) = speed;
+    }
+    return 1;
+}
+
+/* SetupMultiTextures: retail 0x80039E38, 296 bytes; prototype 0x8003A510 (SIPHON.MAP). */
+uint8_t SetupMultiTextures(void * archive, int16_t count, void * list)
+{
+    typedef struct TextureSet { int16_t count; int16_t pad; uint8_t **names; SfSpriteRecord44 *sprites; } TextureSet;
+    extern int32_t EGSTextureLoad(SfSpriteRecord44 *sprite);
+    TextureSet *set = (TextureSet *)list;
+    uint8_t ok = 1;
+    int32_t i, j, n;
+    for (j = 0; j < count; j++) {
+        n = set[j].count;
+        for (i = 0; i < n; i++) {
+            TextureSet *entry = &set[j];
+            if (*entry->names[i] != 0) {
+                ok = (uint8_t)SpriteInitTextureRam((uint32_t)(uintptr_t)archive, (uint32_t)(uintptr_t)entry->names[i], &entry->sprites[i]);
+                if (ok) {
+                    if (EGSTextureLoad(&entry->sprites[i]))
+                        ok = 0;
+                }
+            }
+        }
+    }
+    return ok;
+}
+
+/* MovementGobjLookAtFrame: retail 0x80047FF4, 276 bytes; prototype 0x80048B30 (SIPHON.MAP). */
+int32_t MovementGobjLookAtFrame(uint8_t * gobj, int32_t * frame, int32_t speed)
+{
+    extern void EGSFrameLookAt(void *frame, int32_t *target, int32_t speed);
+    SfOffset4 position;
+    SfOffset4 target;
+    SfOffset4 delta;
+    uint8_t *movement;
+    if (gobj == 0 || frame == 0)
+        return 0;
+    movement = *(uint8_t **)(gobj + 12);
+    if (movement == 0) {
+        EGSFrameLookAt(*(void **)(*(uint8_t **)(gobj + 8) + 12), frame, speed);
+    } else {
+    position = *(SfOffset4 *)movement;
+    target.word[0] = frame[5];
+    target.word[1] = frame[6];
+    target.word[2] = frame[7];
+    target.word[1] = (uint32_t)-(int32_t)target.word[1];
+    delta.word[0] = target.word[0] - position.word[0];
+    delta.word[1] = target.word[1] - position.word[1];
+    delta.word[2] = target.word[2] - position.word[2];
+    EGSGeometryFIX_VectorGetAngleFromXZPlane(&delta, (uint32_t *)(*(uint8_t **)(gobj + 12) + 192));
+    *(int32_t *)(*(uint8_t **)(gobj + 12) + 196) = ratan2(delta.word[0], delta.word[2]);
+    *(int32_t *)(*(uint8_t **)(gobj + 12) + 200) = speed;
+    }
+    return 1;
 }

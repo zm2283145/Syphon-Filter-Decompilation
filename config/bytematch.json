@@ -6,19 +6,17 @@
   "registration": "registered by the repository owner",
   "matching_build_ready": true,
   "versions": [
-    "SCUS_942.40_MAIN", "SCUS_942.40_REV1_MAIN", "SLPS_022.16_MAIN",
-    "SCES_019.10_MAIN", "SCES_019.11_MAIN", "SCES_019.12_MAIN",
-    "SCES_019.13_MAIN", "SCES_019.14_MAIN"
+    "SCUS_942.40_MAIN",
+    "SCUS_942.40_REV1_MAIN",
+    "SLPS_022.16_MAIN",
+    "SCES_019.10_MAIN",
+    "SCES_019.11_MAIN",
+    "SCES_019.12_MAIN",
+    "SCES_019.13_MAIN",
+    "SCES_019.14_MAIN"
   ],
   "matching_configs": {
-    "SCUS_942.40_MAIN": "config/ps1_matching.json",
-    "SCUS_942.40_REV1_MAIN": "config/versions/ntsc-u-v1.1.json",
-    "SLPS_022.16_MAIN": "config/versions/ntsc-j.json",
-    "SCES_019.10_MAIN": "config/versions/pal-e.json",
-    "SCES_019.11_MAIN": "config/versions/pal-f.json",
-    "SCES_019.12_MAIN": "config/versions/pal-g.json",
-    "SCES_019.13_MAIN": "config/versions/pal-i.json",
-    "SCES_019.14_MAIN": "config/versions/pal-s.json"
+    "SCUS_942.40_MAIN": "config/ps1_matching.json"
   },
   "report_directory": "config/progress",
   "input_executables": {
@@ -31,5 +29,6 @@
     "SCES_019.13_MAIN": "analysis/pal-i/extracted/SCES_019.13",
     "SCES_019.14_MAIN": "analysis/pal-s/extracted/SCES_019.14"
   },
-  "note": "One registered project, independent version artifacts and exact linked C comparisons. The supplied US executable inputs are identical, including NTSC-U v1.1; its separate entry is a documented identity alias. Japan and PAL executables have separate addresses and fingerprints. Both US versions additionally track eighteen overlays with separate supported Code/Data totals; mission scopes remain partial and unclassified bytes are excluded. Overlay Data has no matching credit yet. Other regions currently track main core .text only. Function counters are provisional spans, not a final whole-game census."
+  "note": "One registered project, independent version artifacts and exact linked C comparisons. The supplied US executable inputs are identical, including NTSC-U v1.1; its separate entry is a documented identity alias. Japan and PAL executables have separate addresses and fingerprints. Both US versions additionally track eighteen overlays with separate supported Code/Data totals; mission scopes remain partial and unclassified bytes are excluded. Overlay Data has no matching credit yet. Other regions currently track main core .text only. Function counters are provisional spans, not a final whole-game census.",
+  "regional_registry": "regional/versions.json"
 }
