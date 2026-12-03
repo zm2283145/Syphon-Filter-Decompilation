@@ -3,7 +3,8 @@
 #include "game_draft.h"
 
 /* PathSetPositionToPoint: relocation_unique_candidate; file: name_prefix_inference.
- * Moved from game_batch146.c; upstream implementation remains unverified. */
+ * Moved from game_batch146.c; this retained body now exactly matches retail64.
+ * Original source/TU inference and formal ABI uncertainty remain unchanged. */
 sint32 sf_PathSetPositionToPoint(sint32 entity, sint32 index)
 {
     sint32 position[3];

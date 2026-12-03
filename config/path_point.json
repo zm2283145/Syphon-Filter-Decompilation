@@ -1,0 +1,30 @@
+{
+  "name": "PathSetPositionToPoint",
+  "retail_address": "0x80022AA8",
+  "size": 64,
+  "retail_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+  "target_sha256": "5ba73d31a327c167347a911fcd266e36b1604026e4a385f24a136d663d1b1f3f",
+  "native_source": "src/recovered/path_point.c",
+  "retained_guest_source": "src/xport/s/path.c",
+  "ps1_guest_context": "include/sf/path_point_guest.h",
+  "qualification": {
+    "native_and_guest": "First shared fixed-CDK checks both exactly match all 64 bytes; entire allocated .text is 64 bytes in each, with no other allocated section.",
+    "prototype": "Not targeted; no new counterpart, prototype compile or prototype API claim.",
+    "data": "No data matching or new global/storage owner.",
+    "source_attribution": "Existing path.c placement remains name-prefix inference; adjacent original assertions do not prove this routine's original translation unit."
+  },
+  "consumed_contract": {
+    "actor": "Genuine native opaque pointer; only its four-byte address word at offset 8 is read, after the coordinate call.",
+    "point": "Unchanged raw 32-bit word.",
+    "coordinate_call": "Original 0x800229F0 receives actor, point and one genuine automatic 12-byte vector through the retained guest-word transport. Its result is ignored.",
+    "frame": "Read the object's four-byte address word at uint32(object + 12), then map that final word to the existing canonical SfFrame API.",
+    "frame_call": "Real canonical EGSFrameSetPosition receives the selected frame, relative 0 and the same vector.",
+    "result": "Preserve the existing guest's authored int32 final-frame-result API and forward it in the new native adapter. This is not proof of the original formal return declaration."
+  },
+  "provider_limits": [
+    "The coordinate provider remains the retained implementation, not a reconstruction or a matching function.",
+    "Its raw3 forwarding boundary does not establish original C formals, a complete consumed/result/native-pointer provider contract or any provider allocation extent.",
+    "The preceding authenticated 184-byte original window is reference/boundary evidence only; its existing guest C remains unverified.",
+    "No complete actor/object structure or allocation is inferred from the two word reads."
+  ]
+}

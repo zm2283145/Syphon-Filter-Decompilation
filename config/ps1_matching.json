@@ -2323,9 +2323,33 @@
       "compiler_extra_flags": [],
       "assembler_flags": [],
       "target_sha256": "43ab41416a155cf5de5855692f6e71274732fea6f7e60ee65bbcce2d184d3439"
+    },
+    {
+      "name": "PathSetPositionToPoint",
+      "address": "0x80022AA8",
+      "size": 64,
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "target_sha256": "5ba73d31a327c167347a911fcd266e36b1604026e4a385f24a136d663d1b1f3f"
     }
   ],
   "external_functions": [
+    {
+      "name": "sf_lower_path_coordinate",
+      "address": "0x800229F0",
+      "status": "Reference-only raw3 call boundary; no provider body, original formal declaration or extent qualification."
+    },
+    {
+      "name": "sub_800229F0",
+      "address": "0x800229F0",
+      "status": "Retained guest raw3 call boundary; same reference-only original, no additional function credit."
+    },
+    {
+      "name": "sf_EGSFrameSetPosition",
+      "address": "0x800DC8AC",
+      "status": "Existing guest word-ABI alias of the independently matched canonical frame routine; no additional function credit."
+    },
     {
       "name": "sf_math_linear3_provider",
       "address": "0x800da628",

@@ -117,6 +117,11 @@ sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const uint32 *args, ui
         return 1;
 
 #ifndef SF_PROTOTYPE_19981111
+    case 0x80022aa8u:
+        if (argc < 2u || args == NULL) return -2;
+        if (result) *result = (uint32)sf_PathSetPositionToPoint((sint32)args[0], (sint32)args[1]);
+        else (void)sf_PathSetPositionToPoint((sint32)args[0], (sint32)args[1]);
+        return 1;
     case 0x800396d8u:
         if (argc < 2u || args == NULL) return -2;
         sf_JoystickSetDirectionalInputType(args[0], args[1]);

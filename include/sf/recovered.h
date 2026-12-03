@@ -1363,5 +1363,6 @@ SF_API uint32_t InterfaceRadarTurnOn(void);
 #ifdef SF_PS1_MATCHING
 #include "sf/upstream_reuse_context.h"
 #endif
+#include "sf/path_point.h"
 
 #endif
