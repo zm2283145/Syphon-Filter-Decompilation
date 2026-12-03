@@ -273,7 +273,7 @@ def data_linker_script(config, spec, group, referenced=None):
             '/DISCARD/ : { *(.reginfo) *(.MIPS.abiflags) *(.pdr) *(.comment) *(.gnu.attributes) } }\n')
 
 
-def compile_data_objects(config, spec, build, defines, use_cache=True):
+def compile_data_objects(config, spec, build, defines, use_cache=True, folder='main_data'):
     """Linux worker: compile each data source once and compare every object's linked bytes."""
     import subprocess
     from elf32 import read_elf
@@ -287,7 +287,7 @@ def compile_data_objects(config, spec, build, defines, use_cache=True):
         group = sorted(group, key=lambda o: _int(o['address']))
         start = _int(group[0]['address'])
         stem = PurePosixPath(source_path).stem
-        directory = Path(build) / 'main_data' / stem
+        directory = Path(build) / folder / stem
         directory.mkdir(parents=True, exist_ok=True)
         pp, asm, obj, elf, script = [directory / ('data.' + s) for s in ['i', 's', 'o', 'elf', 'ld']]
         subprocess.run(['cpp', '-P', *defines, '-nostdinc', '-Itools/ps1_compat', '-Iinclude',

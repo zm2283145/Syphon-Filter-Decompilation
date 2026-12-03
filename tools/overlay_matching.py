@@ -195,6 +195,10 @@ def split_range_units(scopes, units):
     functions_by_unit = {u['id']: u['functions'] for u in units}
     result = []
     for region in originals:
+        if region['kind'] == 'data' and region.get('objects'):
+            from overlay_data import split_data_region
+            result.extend(split_data_region(region))
+            continue
         rows = functions_by_unit.get(region['bank'], []) if region['kind'] == 'code' else []
         selected = sorted((f for f in rows if region['address'] <= integer(f['address']) < region['address'] + region['size']),
                           key=lambda f: integer(f['address']))

@@ -1,0 +1,72 @@
+/* CATACOMB.OVL .data: file offset 0x014B0-0x01688 (runtime 0x80147AE0-0x80147CB8, 472 bytes), 9 object(s).
+ * Transcribed from the retail overlay. Objects start at the addresses the overlay code references,
+ * at pointer targets and at string literals; names are the prototype SIPHON.MAP / matched-code names
+ * where known, otherwise D_<BANK>_<address> placeholders (authored). Element types are storage widths
+ * (32-bit words, pointers name their targets); original declarations are not reconstructed. */
+
+extern char D_CATACOMB_80146648[];
+extern char D_CATACOMB_801466F8[];
+extern char D_CATACOMB_80146834[];
+extern char D_CATACOMB_80146844[];
+extern char D_CATACOMB_8014685C[];
+extern char D_CATACOMB_80146870[];
+extern char D_CATACOMB_80146894[];
+extern char D_CATACOMB_801468B8[];
+extern char D_CATACOMB_801468C4[];
+extern char D_CATACOMB_801468E4[];
+extern char D_CATACOMB_80146918[];
+
+extern unsigned int D_CATACOMB_80147AE0[];
+extern unsigned int D_CATACOMB_80147AFC[];
+extern unsigned int D_CATACOMB_80147B08[];
+
+unsigned int D_CATACOMB_80147AE0[7] = {
+    (unsigned int)D_CATACOMB_801466F8, (unsigned int)D_CATACOMB_80146648, (unsigned int)D_CATACOMB_8014685C, (unsigned int)D_CATACOMB_80146844,
+    (unsigned int)D_CATACOMB_80146834, 0x00000002, (unsigned int)D_CATACOMB_80147AE0
+};
+unsigned int D_CATACOMB_80147AFC[3] = {
+    (unsigned int)D_CATACOMB_801468B8, (unsigned int)D_CATACOMB_80146894, (unsigned int)D_CATACOMB_80146870
+};
+unsigned int D_CATACOMB_80147B08[3] = {
+    (unsigned int)D_CATACOMB_80146918, (unsigned int)D_CATACOMB_801468E4, (unsigned int)D_CATACOMB_801468C4
+};
+unsigned int D_CATACOMB_80147B14[10] = {
+    0x00000003, (unsigned int)D_CATACOMB_80147AFC, 0x00000003, (unsigned int)D_CATACOMB_80147B08,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000
+};
+unsigned int D_CATACOMB_80147B3C[19] = {
+    0x00000000, 0x01260125, 0x0000FFFF, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000384
+};
+unsigned int D_CATACOMB_80147B88[19] = {
+    0x00000000, 0xFFFF0127, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000064
+};
+unsigned int D_CATACOMB_80147BD4[19] = {
+    0x00000000, 0x01070106, 0x0000FFFF, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000384
+};
+unsigned int D_CATACOMB_80147C20[19] = {
+    0x00000000, 0x010000FB, 0xFFFF0108, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000064
+};
+unsigned int D_CATACOMB_80147C6C[19] = {
+    0x00000000, 0x00FE00FC, 0xFFFF00FF, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000064
+};
