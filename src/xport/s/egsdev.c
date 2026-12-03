@@ -86,32 +86,7 @@ sint32 sf_EGSDeviceCounterUnsetPeriodicCallback(sint32 a1)
 
 /* EGSDeviceCounterSetPeriodicCallback: relocation_unique_candidate; file: name_prefix_inference.
  * Moved from game_batch32.c; upstream implementation remains unverified. */
-sint32 sf_EGSDeviceCounterSetPeriodicCallback(sint32 a1, sint32 a2, uint32 a3)
-{
-    uint8 previous;
-    uint32 node;
-    uint32 head;
-    FUNCTION_MARKER(0x800D8930u, "SCUS_942.40");
-    previous = r_u8(SF_DRAFT_GP + 0xC3Cu);
-    if (a1 == 0 || a2 == 0)
-        return 1;
-    w_u8(SF_DRAFT_GP + 0xC3Cu, 1u);
-    node = sub_800D7614();
-    if (node == 0u || node == 0xFFFFFFFFu)
-    {
-        w_u8(SF_DRAFT_GP + 0xC3Cu, previous);
-        return 3;
-    }
-    head = r_u32(SF_DRAFT_GP + 0xC38u);
-    w_u32(node, (uint32)a1);
-    w_u32(node + 4u, (uint32)a2);
-    w_u32(node + 8u, (uint32)a2);
-    w_u32(SF_DRAFT_GP + 0xC38u, node);
-    w_u32(node + 12u, head);
-    *SF_DRAFT_PTR(uint32, a3) = node;
-    w_u8(SF_DRAFT_GP + 0xC3Cu, previous);
-    return 0;
-}
+/* Verified canonical sf_EGSDeviceCounterSetPeriodicCallback is retained in recovered/main_b_guest.c. */
 
 /* EGSDeviceGraphicsSetColorMode: relocation_unique_candidate; file: name_prefix_inference.
  * Moved from game_batch34.c; upstream implementation remains unverified. */

@@ -107,14 +107,7 @@ sint32 sub_8006725C(sint32 a1, sint32 a2)
 
 // FUNCTION_MARKER 0x8008B3B4u 0x8008b3b4
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sf_FriendlyGobjUnNegateFaceListYs(sint32 a1)
-{
-    FUNCTION_MARKER(0x8008B3B4u, "SCUS_942.40");
-    int v2;
-
-    (*SF_DRAFT_PTR(uint32, 0x1F800000)) = sf_draft_guest_address(&v2);
-    return sub_80087FE4(a1, 1);
-}
+/* Verified canonical sf_FriendlyGobjUnNegateFaceListYs is retained in recovered/main_b_guest.c. */
 
 // FUNCTION_MARKER 0x80018964u 0x80018964
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */

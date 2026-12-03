@@ -586,14 +586,7 @@ sint32 sub_8002F568(void)
 
 /* Verified canonical sf_FileCloseFog is retained in recovered/main_b_guest.c. */
 
-sint32 sf_FriendlyGobjNegateFaceListYs(sint32 a1)
-{
-    FUNCTION_MARKER(0x8008B378u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    int v2;
-    MEMORY[0x1F800000] = &v2;
-    return sub_80087FE4(a1, 0);
-}
+/* Verified canonical sf_FriendlyGobjNegateFaceListYs is retained in recovered/main_b_guest.c. */
 
 sint32 sub_8008B410(uint32 a1)
 {
@@ -620,12 +613,7 @@ sint32 sf_SsSepStop(sint16 a1, sint16 a2)
 
 /* Verified canonical sf_EGSFastInitFaceList is retained in recovered/main_b_guest.c. */
 
-sint32 sf_ShadowRequestDraw(void)
-{
-    FUNCTION_MARKER(0x80094DC0u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    return sf_EGSListAdd(sf_draft_guest_address((*SF_DRAFT_PTR(uint32, SF_ADDR_mShadowRequestList))));
-}
+/* Verified canonical sf_ShadowRequestDraw is retained in recovered/main_b_guest.c. */
 
 /* sf_PlayerRightFootCASAnimCB moved to s/player.c. */
 

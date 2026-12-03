@@ -336,4 +336,109 @@ int32_t EGSGeometry_TransformPoint(const SfVector3 *point, SfMatrix32 *matrix, S
 int32_t EGSGeometry_IsIntersectBoundingBox2BoundingBox(void *a, void *b, void *c, void *d, int32_t margin, uint8_t *hit);
 int32_t EGSGeometry_IsIntersectXZUnrotBox2UnrotBox(const int32_t *a, const int32_t *b, int32_t margin, uint8_t *hit);
 int32_t EGSGeometry_IsIntersectXZBoundingBox2BoundingBox(void *a, void *b, void *c, void *d, int32_t margin, uint8_t *hit);
+/* Batch B3 views and callees. */
+typedef struct SfMatrixCopy { int32_t m[8]; } SfMatrixCopy;
+typedef struct SfWorldCamera2 { SfMatrixCopy *frame_00; uint16_t unknown_04; uint16_t projection_06; uint8_t unknown_08[16]; uint32_t zero_18; SfMatrixCopy matrix_1c; uint8_t unknown_3c[44]; uint8_t view_68[4]; } SfWorldCamera2;
+typedef struct SfHmdOt { uint32_t length; void *org; uint8_t unknown_08[12]; } SfHmdOt;
+typedef struct SfCdLoc { uint8_t b[4]; } SfCdLoc;
+typedef struct SfFileR { SfCdLoc start; int32_t length_04; int32_t size_08; SfCdLoc current; int32_t remain_10; } SfFileR;
+typedef struct SfLightModel { uint8_t unknown_00[32]; int32_t sector_20; } SfLightModel;
+typedef struct SfLightAnim { uint8_t unknown_00[16]; SfLightModel *model_10; } SfLightAnim;
+extern SfHmdOt hmdOtbl[24];
+extern uint8_t gIsStreamingFlag;
+void GsSetView2(void *view);
+void GsClearOt(int32_t a, int32_t b, void *ot);
+void *EGSMemMalloc(int32_t size);
+void EGSFileStreamPause(int32_t pause);
+int32_t sub_800DEDB4(SfFileR *file);
+uint16_t *EGSDisplayGetSectorLightArray(int32_t sector);
+int32_t EGSMath_VectorScaleDownByPowerOf2(const int32_t *input, int32_t shift, int32_t *output);
+int32_t EGSGeometry_TransformSegment(const SfVector3 *segment, SfMatrix32 *matrix, SfVector3 *output);
+int32_t HMDInitOT(void);
+void EGSDisplaySetupTransformWorldToScreen(SfWorldCamera2 *camera);
+int32_t EGSFileRewind(SfFileR *file);
+int32_t EGSDisplayFindSectorWithLight(SfLightAnim *anim, int32_t light);
+typedef struct SfCounterCallback { void *callback; int32_t period; int32_t remain; struct SfCounterCallback *next; } SfCounterCallback;
+extern uint8_t sf_counter_lock;
+extern void *sf_counter_list;
+void *FindFreeCallback(void);
+int32_t EGSFrameLookAtPoint(void *frame, void *relative, const int32_t *point, void *a3);
+int32_t EGSDeviceCounterSetPeriodicCallback(void *callback, int32_t period, SfCounterCallback **handle);
+int32_t EGSGeometry_GetDistancePoint2Plane(const int32_t *point, const int32_t *plane, int32_t *distance);
+int32_t EGSGeometry_GetDistancePointToPlane(const int32_t *point, const int32_t *origin, const int32_t *normal, int32_t *distance);
+int32_t EGSGeometry_ScalarInterpolate(int32_t from, int32_t to, int32_t step, uint8_t linear, int32_t *out, int32_t *remain);
+int32_t EGSGeometry_VectorInterpolate(const int32_t *from, const int32_t *to, const int32_t *step, uint8_t linear, int32_t *out, int32_t *remain);
+int32_t EGSFrameLookAt(void *frame, void *target, void *a2);
+
+/* main-b batch 4 (scratchpad stack macros live in sf/psx_inline.h) */
+#include "sf/psx_inline.h"
+typedef void (*SfMainBCallback)(void);
+int32_t sub_80089684(int32_t a0, int32_t a1, int32_t a2);
+int32_t sub_80088244(); /* unprototyped: sub_8008B3F0 passes its a0 through */
+void sub_80088154(void *gobj);
+void sub_80088770(void *gobj); /* called only from scratchpad call macros */
+void sub_80087E64(void);
+void sub_80079AFC(void *gobj);
+void sub_8008B44C(void *gobj);
+int32_t sub_80087FE4(int32_t gobj, int8_t negate);
+void sub_8008A41C(void);
+int32_t sub_800BED9C(int32_t a0, int32_t a1, int32_t a2);
+int32_t EGSDeviceGraphicsReInit(int32_t width, int32_t height, int32_t mode);
+int32_t sub_800DB41C(void);
+extern SfMainBCallback SfLockedStringCallback; /* AUTHORED name */
+extern SfMainBCallback SfUseStringCallback; /* AUTHORED name */
+extern SfMainBCallback SfKeyCallback; /* AUTHORED name */
+extern SfMainBCallback SfBombCallback; /* AUTHORED name */
+extern SfMainBCallback SfComputerCallback; /* AUTHORED name */
+extern SfMainBCallback SfSwitchCallback; /* AUTHORED name */
+extern SfMainBCallback gObjectInteractionCallback;
+extern int32_t SfSaveGameState; /* AUTHORED name */
+extern uint32_t mShadowRequestList;
+extern SfMainBCallback SfPendingDisplayCallback; /* AUTHORED name */
+extern int32_t SfGraphicsColorMode; /* AUTHORED name */
+extern uint8_t SfByteFlags[]; /* AUTHORED name */
+extern SfMainBCallback SfFileCallback; /* AUTHORED name */
+void nullsub_9(void);
+void nullsub_10(void);
+int32_t sub_8008A3BC(int32_t a0, int32_t a1);
+int32_t sub_8008A3DC(int32_t a0, int32_t a1);
+int32_t sub_8008A3FC(int32_t a0, int32_t a1);
+void sub_8008B3F0(void);
+void FriendlyGobjNegateFaceListYs(void *object);
+void sub_8008B410(void);
+SfMainBCallback SetLockedStringCallback(SfMainBCallback callback);
+SfMainBCallback SetUseStringCallback(SfMainBCallback callback);
+SfMainBCallback PickupSetKeyCallback(SfMainBCallback callback);
+SfMainBCallback UseSetBombCallback(SfMainBCallback callback);
+SfMainBCallback UseSetLevSpecObjCallback(SfMainBCallback callback);
+SfMainBCallback UseSetComputerCallback(SfMainBCallback callback);
+SfMainBCallback UseSetSwitchCallback(SfMainBCallback callback);
+int32_t SaveIsPlayerVirginal(void);
+uint32_t ShadowRequestDraw(uint32_t shadow);
+int32_t sub_800BED04(int32_t a0, int32_t a1);
+void sub_800CA6EC(void);
+int32_t EGSDeviceGraphicsSetResolution(int32_t width, int32_t height);
+void sub_800D85A8(int32_t index);
+int32_t EGSFrameUpdateNode(void);
+void sub_800DF43C(void);
+
+/* main-b batch 6 */
+typedef struct SfRecord12 { int32_t word0; int32_t word4; int32_t word8; } SfRecord12;
+extern int16_t SfHalf_801164D8; /* AUTHORED name */
+extern int16_t SfHalf_801164DA; /* AUTHORED name */
+extern uint16_t SfFlags_8012D69E[]; /* AUTHORED name; unsized so it is addressed with lui */
+extern SfRecord12 SfRecords_80122328[8]; /* AUTHORED name */
+extern SfRecord12 *SfWord_80116870; /* AUTHORED name */
+extern SfRecord12 *SfWord_80116874; /* AUTHORED name */
+#ifdef SF_PS1_MATCHING
+/* byte view of the SIPHON.MAP gAmbientLight, addressed with lui (unsized) */
+extern uint8_t gAmbientLightBytes[] __asm__("gAmbientLight");
+#else
+#define gAmbientLightBytes ((uint8_t *)&gAmbientLight)
+#endif
+void sub_800CA750(void);
+int32_t sub_800D0028(uint8_t *object);
+void sub_800C6264(void);
+/* main-b batch 7 (port of the SF2/SF3 match) */
+int32_t EGSCollideGetTransformedBox(uint8_t *gobj, uint32_t unused, void *box);
 #endif
