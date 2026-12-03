@@ -506,4 +506,9 @@ extern uint32_t gFrameTicks[100];
 void EGSDisplayDraw(void);
 void EGSDeviceRender(void);
 int32_t EGSDisplayProjectionAngleToDistance(int32_t angle, int32_t *distance);
+typedef struct SfVec4 { int32_t v[4]; } SfVec4; /* authored 16-byte vector view */
+extern int32_t *pEGSMathIdentityMatrix;
+int32_t EGSFrameSetOrientation_WithReferenceUpDirection(void *frame, void *relative, int32_t *direction, void *a3, void *a4);
+int32_t EGSFrameLookAtPoint_WithReferenceUpDirection(void *frame, void *relative, int32_t *point, void *a3, void *a4);
+int32_t EGSMath_VectorApplyRotationMatrix(SfVec4 *vector, SfMatrix32 *matrix, SfVec4 *output);
 #endif

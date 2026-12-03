@@ -2022,3 +2022,52 @@ uint32 sf_EGSDeviceRender(void)
     (void)sf_draft_call(0x800CA7FCu, 0u, NULL); /* EGSDisplayDraw */
     return 0u;
 }
+
+sint32 sf_EGSFrameLookAtPoint_WithReferenceUpDirection(uint32 frame, uint32 relative, uint32 point, uint32 a3, uint32 a4)
+{
+    uint32 arguments[5];
+    sint32 position[4], direction[4];
+    sint32 result;
+
+    FUNCTION_MARKER(0x800DD508u, "SCUS_942.40");
+    arguments[0] = frame;
+    arguments[1] = relative;
+    arguments[2] = sf_draft_guest_address(position);
+    result = (sint32)sf_draft_call(0x800DC780u, 3u, arguments);
+    direction[0] = (sint32)(SF_DRAFT_PTR(uint32, point)[0] - (uint32)position[0]);
+    direction[1] = (sint32)(SF_DRAFT_PTR(uint32, point)[1] - (uint32)position[1]);
+    direction[2] = (sint32)(SF_DRAFT_PTR(uint32, point)[2] - (uint32)position[2]);
+    if (result == 0) {
+        arguments[0] = frame;
+        arguments[1] = relative;
+        arguments[2] = sf_draft_guest_address(direction);
+        arguments[3] = a3;
+        arguments[4] = a4;
+        result = (sint32)sf_draft_call(0x800DD290u, 5u, arguments);
+    }
+    return result;
+}
+
+sint32 sf_EGSMath_VectorApplyRotationMatrix(uint32 vector, uint32 matrix, uint32 output)
+{
+    uint32 identity;
+
+    FUNCTION_MARKER(0x800D9E9Cu, "SCUS_942.40");
+    identity = *SF_DRAFT_PTR(uint32, 0x801165CCu); /* pEGSMathIdentityMatrix */
+    if (SF_DRAFT_PTR(uint32, matrix)[0] == SF_DRAFT_PTR(uint32, identity)[0]
+        && SF_DRAFT_PTR(uint32, matrix)[1] == SF_DRAFT_PTR(uint32, identity)[1]
+        && SF_DRAFT_PTR(uint32, matrix)[2] == SF_DRAFT_PTR(uint32, identity)[2]
+        && SF_DRAFT_PTR(uint32, matrix)[3] == SF_DRAFT_PTR(uint32, identity)[3]
+        && SF_DRAFT_PTR(sint16, matrix)[8] == SF_DRAFT_PTR(sint16, identity)[8]) {
+        uint32 i;
+        for (i = 0u; i < 4u; i++)
+            SF_DRAFT_PTR(uint32, output)[i] = SF_DRAFT_PTR(uint32, vector)[i];
+    } else {
+        uint32 arguments[3];
+        arguments[0] = matrix;
+        arguments[1] = vector;
+        arguments[2] = output;
+        (void)sf_draft_call(0x800EADF4u, 3u, arguments); /* ApplyMatrixLV */
+    }
+    return 0;
+}

@@ -468,3 +468,36 @@ int32_t EGSCollideGetTransformedBox(uint8_t *gobj, uint32_t unused, void *box)
     sub_800DE958(local, matrix, box);
     return 0;
 }
+
+/* Point and reference-up variant of EGSFrameLookAtPoint (SIPHON.MAP). The
+ * point parameter is a plain pointer: const changes gcc 2.7.2's scheduling. */
+int32_t EGSFrameLookAtPoint_WithReferenceUpDirection(void *frame, void *relative, int32_t *point, void *a3, void *a4)
+{
+    int32_t position[4];
+    int32_t direction[4];
+    int32_t result;
+
+    result = EGSFrameGetPosition(frame, relative, (SfVector3 *)position);
+    direction[0] = point[0] - position[0];
+    direction[1] = point[1] - position[1];
+    direction[2] = point[2] - position[2];
+    if (result == 0)
+        result = EGSFrameSetOrientation_WithReferenceUpDirection(frame, relative, direction, a3, a4);
+    return result;
+}
+
+/* EGSMath_VectorApplyRotationMatrix (SIPHON.MAP): copy the vector through when
+ * the matrix is the identity (pEGSMathIdentityMatrix, SIPHON.MAP), else apply
+ * it with the SDK ApplyMatrixLV. Plain (non-const) pointers, as compiled. */
+int32_t EGSMath_VectorApplyRotationMatrix(SfVec4 *vector, SfMatrix32 *matrix, SfVec4 *output)
+{
+    int32_t *m = (int32_t *)matrix;
+    int32_t *id = pEGSMathIdentityMatrix;
+
+    if (m[0] == id[0] && m[1] == id[1] && m[2] == id[2] && m[3] == id[3]
+        && ((int16_t *)m)[8] == ((int16_t *)id)[8])
+        *output = *vector;
+    else
+        ApplyMatrixLV(matrix, (SfVector3 *)vector, (SfVector3 *)output);
+    return 0;
+}

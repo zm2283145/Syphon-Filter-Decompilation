@@ -1230,6 +1230,14 @@ case 0x800D9DE4u:
         if (argc < 2u || args == NULL) return -2;
         { uint32 value = (uint32)sf_EGSDisplayProjectionAngleToDistance((sint32)args[0], args[1]); if (result) *result = value; }
         return 1;
+    case 0x800DD508u:
+        if (argc < 5u || args == NULL) return -5;
+        { uint32 value = (uint32)sf_EGSFrameLookAtPoint_WithReferenceUpDirection((uint32)args[0], (uint32)args[1], (uint32)args[2], (uint32)args[3], (uint32)args[4]); if (result) *result = value; }
+        return 1;
+    case 0x800D9E9Cu:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSMath_VectorApplyRotationMatrix((uint32)args[0], (uint32)args[1], (uint32)args[2]); if (result) *result = value; }
+        return 1;
     case 0x800D769Cu:
         (void)sf_EGSDeviceRender();
         if (result) *result = 0u;

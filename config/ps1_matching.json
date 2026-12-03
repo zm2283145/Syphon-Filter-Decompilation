@@ -36,6 +36,28 @@
   "assembler_version": "2.77",
   "functions": [
     {
+      "name": "EGSMath_VectorApplyRotationMatrix",
+      "address": "0x800D9E9C",
+      "size": 180,
+      "target_sha256": "a3c55bac4e9a90116ca19c1cbfbc904cca89450374b17cb89b0c3f8130237d52",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSFrameLookAtPoint_WithReferenceUpDirection",
+      "address": "0x800DD508",
+      "size": 180,
+      "target_sha256": "0285348e168843e8a3fb00593a358da236387ace64371f066e8eff48ddf6a3c6",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
       "name": "EGSDisplayProjectionAngleToDistance",
       "address": "0x800CACF0",
       "size": 168,
@@ -4676,6 +4698,12 @@
   ],
   "external_functions": [
     {
+      "name": "EGSFrameSetOrientation_WithReferenceUpDirection",
+      "address": "0x800DD290",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
       "name": "EGSDisplayDraw",
       "address": "0x800CA7FC",
       "status": "unverified dependency",
@@ -5904,6 +5932,13 @@
   "global_pointer": "0x80115C68",
   "prototype_global_pointer": "0x8010F600",
   "global_symbols": [
+    {
+      "name": "pEGSMathIdentityMatrix",
+      "address": "0x801165CC",
+      "size": 4,
+      "identity_evidence": "Prototype SIPHON.MAP name (0x8010FF0C) at the paired prototype EGSMath_VectorApplyRotationMatrix access (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
     {
       "name": "gFrameTicks",
       "address": "0x8012269C",

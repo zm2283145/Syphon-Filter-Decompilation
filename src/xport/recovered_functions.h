@@ -107,6 +107,8 @@ void sf_sub_800D85A8(sint32 index);
 sint32 sf_EGSFrameUpdateNode(void);
 uint32 sf_EGSDeviceRender(void);
 sint32 sf_EGSDisplayProjectionAngleToDistance(sint32 a1, uint32 a2);
+sint32 sf_EGSFrameLookAtPoint_WithReferenceUpDirection(uint32 frame, uint32 relative, uint32 point, uint32 a3, uint32 a4);
+sint32 sf_EGSMath_VectorApplyRotationMatrix(uint32 vector, uint32 matrix, uint32 output);
 void sf_sub_800DF43C(void);
 sint32 sf_sub_80088244(sint32 a1);
 void sf_sub_8008B44C(sint32 a1);
