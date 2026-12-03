@@ -6543,6 +6543,35 @@
         "--dont-force-G0"
       ],
       "target_sha256": "2ad5ccab68cb4976dd69d6e4a2adb1825a36cddb7b555b289195737f40d5a5a7"
+    },
+    {
+      "name": "PlayerShootCASAnimCB",
+      "address": "0x80025D04",
+      "size": 248,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerOffset,gameObjectsInfo"
+      ],
+      "target_sha256": "b0a8faa5fade5b76b31849b79089c81e3d02c3b26d365052ccd6f19ee8238b13",
+      "prototype": "0x80027738"
+    },
+    {
+      "name": "ObjectBigExplosionFX",
+      "address": "0x8002A9A8",
+      "size": 268,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "e33c5ae3a7e66d94c9f0c02da21b953ce14c239c883238c1aad96d7c4fad9b88",
+      "prototype": "0x8002BC38"
+    },
+    {
+      "name": "ObjectRefMultiSYSPOSTMSG0",
+      "address": "0x8002A890",
+      "size": 280,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "cc69a0a43eaa76b29ccb003e6c6167945964329cca862e2a78b17d8e7b8e941e",
+      "prototype": "0x8002BB20"
     }
   ],
   "external_functions": [
@@ -8098,6 +8127,21 @@
       "name": "SfGameCameraModeConfigure",
       "address": "0x8001D29C",
       "status": "AUTHORED name: static camera mode configuration routine (prototype 0x8001D26C has no SIPHON.MAP symbol) called by GameCameraSetMode. Reference only, no matching credit."
+    },
+    {
+      "name": "iWeaponShootCB",
+      "address": "0x80025C04",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "ParticleExplosion",
+      "address": "0x8004F6DC",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "EGSDisplaySetFlashTime",
+      "address": "0x800CC790",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     }
   ],
   "global_pointer": "0x80115C68",
@@ -10774,6 +10818,30 @@
       "address": "0x801169B0",
       "prototype": "0x801102F0",
       "size": 4,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "mShootReqFlag",
+      "address": "0x80116A94",
+      "prototype": "0x801103BA",
+      "size": 1,
+      "access_width": 1,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "gExploShakeVector",
+      "address": "0x8010B770",
+      "prototype": "0x801052FC",
+      "size": 16,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "gExploDir",
+      "address": "0x8010B780",
+      "prototype": "0x8010530C",
+      "size": 16,
       "access_width": 4,
       "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
     }

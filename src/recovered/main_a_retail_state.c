@@ -47,6 +47,9 @@ int16_t mTargetCursorPosition[4];
 uint32_t SfTargetCursorPolys[216];
 int32_t SfTargetCursorActive;
 int32_t gTerrSectorCount;
+uint8_t mShootReqFlag;
+int32_t gExploShakeVector[4];
+int32_t gExploDir[4];
 void *losBlocker;
 void (*drawFunc[5])(void *);
 void (*updateFunc[9])(void *);
@@ -1014,4 +1017,24 @@ void EGSDisplayToLetterbox(void (*callback)(void))
     uint32_t args[1];
     args[0] = (uint32_t)(uintptr_t)callback;
     (void)sf_draft_call(0x800CDA34u, 1u, args);
+}
+void iWeaponShootCB(void)
+{
+    (void)sf_draft_call(0x80025C04u, 0u, NULL);
+}
+void ParticleExplosion(int32_t particle_group, int32_t *position, int32_t *direction, int32_t radius, int32_t count)
+{
+    uint32_t args[5];
+    args[0] = (uint32_t)particle_group;
+    args[1] = (uint32_t)(uintptr_t)position;
+    args[2] = (uint32_t)(uintptr_t)direction;
+    args[3] = (uint32_t)radius;
+    args[4] = (uint32_t)count;
+    (void)sf_draft_call(0x8004F6DCu, 5u, args);
+}
+void EGSDisplaySetFlashTime(int32_t frames)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)frames;
+    (void)sf_draft_call(0x800CC790u, 1u, args);
 }

@@ -4796,3 +4796,74 @@ void SfInterfaceCountdownStartCallback(void)
     extern void InterfaceStartCountdown(int16_t a, int16_t b, int32_t c);
     InterfaceStartCountdown((int16_t)SfCountdownStartA, (int16_t)SfCountdownStartB, SfCountdownStartC);
 }
+
+/* PlayerShootCASAnimCB: retail 0x80025D04, 248 bytes; prototype 0x80027738 (SIPHON.MAP). */
+void PlayerShootCASAnimCB(int16_t id)
+{
+    extern int32_t gPlayerOffset;
+    extern uint8_t mShootReqFlag;
+    extern void iWeaponShootCB(void);
+    uint8_t *gobj;
+    uint32_t flags;
+    int32_t delay;
+    if (id != gPlayerOffset)
+        return;
+    gobj = *(uint8_t **)((uint8_t *)&gameObjectsInfo[id] + 52);
+    flags = **(uint32_t **)(gobj + 16);
+    delay = 20;
+    if (flags & 2)
+        delay = 5;
+    else if (flags & 4)
+        delay = 20;
+    else if (flags & 8)
+        delay = 10;
+    if (**(uint32_t **)(gobj + 16) & 0x100000)
+        delay += 3;
+    if (mShootReqFlag == 1) {
+        EGSDisplayQueueInterrupt((uint32_t)(uintptr_t)iWeaponShootCB, delay, 0);
+        mShootReqFlag = 2;
+    } else if (mShootReqFlag == 0) {
+        EGSDisplayQueueInterrupt((uint32_t)(uintptr_t)iWeaponShootCB, delay, 0);
+        mShootReqFlag = 3;
+    }
+}
+
+/* ObjectBigExplosionFX: retail 0x8002A9A8, 268 bytes; prototype 0x8002BC38 (SIPHON.MAP). */
+void ObjectBigExplosionFX(int16_t id, int32_t *position, int32_t radius, int32_t shake, int32_t flash)
+{
+    extern int32_t gExploShakeVector[4];
+    extern int32_t gExploDir[4];
+    extern void ParticleExplosion(int32_t particle_group, int32_t *position, int32_t *direction, int32_t radius, int32_t count);
+    extern void EGSDisplaySetFlashTime(int32_t frames);
+#define SF_EXPLO_MATRIX (*(uint8_t **)(*(uint8_t **)(*(uint8_t **)((uint8_t *)record + 52) + 8) + 12))
+    if (position != 0) {
+        uint8_t *record = (uint8_t *)((uintptr_t)(id * 76) + (uintptr_t)gameObjectsInfo);
+        position[0] = *(int32_t *)(SF_EXPLO_MATRIX + 20);
+        position[1] = *(int32_t *)(SF_EXPLO_MATRIX + 24);
+        position[2] = *(int32_t *)(SF_EXPLO_MATRIX + 28);
+        position[1] = -position[1];
+        ParticleExplosion(-1, position, gExploDir, radius, 1);
+    }
+#undef SF_EXPLO_MATRIX
+    GameCameraShakeStart(0, shake, 1, gExploShakeVector, 0, position);
+    EGSDisplaySetFlashTime(flash);
+}
+
+/* ObjectRefMultiSYSPOSTMSG0: retail 0x8002A890, 280 bytes; prototype 0x8002BB20 (SIPHON.MAP). */
+void ObjectRefMultiSYSPOSTMSG0(int16_t id, uint8_t type, uint8_t message)
+{
+    extern void SysPostMessage(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f, int32_t g, int32_t h);
+    int16_t ref = id;
+    uint8_t more = 1;
+    do {
+        ref = (int16_t)*(int32_t *)((uint8_t *)&gameObjectsInfo[ref] + 48);
+        if (ref != -1) {
+            uint8_t *gobj = *(uint8_t **)((uint8_t *)&gameObjectsInfo[ref] + 52);
+            if (gobj != 0 && gobj[34] == 4)
+                more = 0;
+            SysPostMessage(type, message, id, ref, 0, 0, 0, 0);
+        } else {
+            more = 0;
+        }
+    } while (more);
+}
