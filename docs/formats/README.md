@@ -56,6 +56,10 @@ python docs/formats/tools/rff.py local/assets/sf1/fogx/PARK/DLF.RFF -x local/ass
 | STR / XA | standard | - | - |
 
 ## Tools (`docs/formats/tools/`)
+
+The tools live under `docs/formats/tools/` so that changing them never touches the
+provenance digest of `tools/`. `tools/assets/` is a frozen first version kept only because
+removing it would change that digest; use the copies here.
 | Tool | Purpose |
 |---|---|
 | `psxdisc.py` | ISO9660 reader for raw/cooked PS1 images; list / extract |
