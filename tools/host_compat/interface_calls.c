@@ -16,6 +16,7 @@ SfUiMulti sf_ui_groups[7];
 uint32_t sf_ui_window;
 typedef uintptr_t (*SfInterfaceHook)(uint32_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t);
 static SfInterfaceHook interface_hook;
+static SfActorCallHook actor_hook;
 static uint32_t interface_errors;
 static uintptr_t invoke(uint32_t kind, uintptr_t a, uintptr_t b, uintptr_t c, uintptr_t d)
 {
@@ -25,6 +26,7 @@ static uintptr_t invoke(uint32_t kind, uintptr_t a, uintptr_t b, uintptr_t c, ui
 uint32_t sf_test_interface_errors(void) { return interface_errors; }
 
 void sf_test_interface_set_hook(SfInterfaceHook hook) { interface_hook = hook; interface_errors = 0; }
+void sf_test_actor_set_hook(SfActorCallHook hook) { actor_hook = hook; }
 uintptr_t sf_test_interface_global(uint32_t index)
 {
     switch (index) {
@@ -61,6 +63,12 @@ uint32_t sf_draft_call(uint32_t target, uint32_t argc, const uint32_t *args)
 {
     uint32_t kind, required;
     uintptr_t a=0, b=0, c=0, d=0;
+    /* Explicit caller contract; inactive leaves the existing fixture unchanged. */
+    if (actor_hook != NULL) {
+        if (argc != 0u && args == NULL)
+            abort();
+        return actor_hook(target, argc, args);
+    }
     switch (target) {
     /* Authored test-only three-word callback, not an actual executable entry. */
     case 0x7FFE0100u: kind=10; required=3; break;

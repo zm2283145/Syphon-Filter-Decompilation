@@ -48,4 +48,25 @@ uint32_t sf_lower_sniper_mode_request(uint32_t enabled);
 uint32_t sf_lower_radar_remove_request(void);
 uint32_t sf_lower_radar_add_request(void);
 
+#ifdef SF_PS1_MATCHING
+uint32_t sf_lower_player_jump_request(uint32_t state, uint32_t first,
+                                      uint32_t second, uint32_t third);
+#else
+uint32_t sf_draft_call(uint32_t target, uint32_t argc, const uint32_t *args);
+static __inline uint32_t sf_lower_player_jump_request(uint32_t state, uint32_t first,
+                                                      uint32_t second, uint32_t third)
+{
+    uint32_t words[4];
+    words[0] = state;
+    words[1] = first;
+    words[2] = second;
+    words[3] = third;
+#ifdef SF_PROTOTYPE_19981111
+    return sf_draft_call(0x800265fcu, 4u, words);
+#else
+    return sf_draft_call(0x800246c0u, 4u, words);
+#endif
+}
+#endif
+
 #endif

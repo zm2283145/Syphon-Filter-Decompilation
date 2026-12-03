@@ -3,7 +3,12 @@
 [![ByteMatch](https://bytematch.dev/zm2283145/SyphonFilter-xport.svg?version=SCUS_942.40_MAIN&category=core&label=Main%20core%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/SyphonFilter-xport/SCUS_942.40_MAIN?category=core)
 
 The PS1 matching build produces a genuine objdiff report for ByteMatch.
-Current main-core coverage: **22,344 / 975,656 bytes (2.2902%)**, from 237
+The authenticated supplied US retail executable is the required target.
+Prototype MAP names and existing prototype proofs remain useful reference
+evidence, but a prototype counterpart, byte match or runtime/API qualification
+is not required for retail acceptance. Existing certified regional and prototype
+support is retained, not inferred for new retail-only routines.
+Current main-core coverage: **22,540 / 975,656 bytes (2.3102%)**, from 239
 exactly matching C routines. The `core` category retains this main-executable scope.
 The two supplied US builds also report separate Code/Data categories for all
 18 overlays; mission categories explicitly contain partial supported scopes.
@@ -16,8 +21,8 @@ Each has independent fingerprints, regional linker bindings and a CI report.
 
 | Supplied build | Tracker version | Exact C routines | Main-core exact bytes |
 | --- | --- | ---: | ---: |
-| US supplied base | `SCUS_942.40_MAIN` | 237 | 22,344 / 975,656 (2.2902%) |
-| US v1.1 (identical executable) | `SCUS_942.40_REV1_MAIN` | 237 | 22,344 / 975,656 (2.2902%) |
+| US supplied base | `SCUS_942.40_MAIN` | 239 | 22,540 / 975,656 (2.3102%) |
+| US v1.1 (identical executable) | `SCUS_942.40_REV1_MAIN` | 239 | 22,540 / 975,656 (2.3102%) |
 | Japan | `SLPS_022.16_MAIN` | 189 | 18,292 / 975,968 (1.8742%) |
 | PAL English | `SCES_019.10_MAIN` | 187 | 18,200 / 977,116 (1.8626%) |
 | PAL French | `SCES_019.11_MAIN` | 188 | 18,220 / 975,400 (1.8680%) |
@@ -75,6 +80,20 @@ typedefs, complete allocations or additional Data matching. Prototype proofs,
 the identical US alias and emitted padding add no unique reconstruction credit;
 non-US regional totals remain unchanged.
 
+Two further callers add 196 unique US bytes: `DamageDestroyImmediately`
+(120 bytes, US `8006A2B8`, prototype `80069470`) and `PlayerJumpCASAnimCB`
+(76 bytes, US `80024C40`, prototype `80026898`). Their authored source groupings
+are `damage_controls.c` and `character_animation_controls.c`. Damage receives
+reason then fullword index, marks the state byte, reloads the health token,
+captures the callback before the health halfword store, and passes signed-low16
+index then reason to that opaque callback. Jump selects signed-low16 index and
+forwards the state token and all three remaining words without root writes.
+Both preserve fullword results and provider mutations. The canonical object
+table and 76-byte stride are reused; no provider algorithm, original callback
+typedef, complete layout, storage allocation or Data matching is claimed.
+The complete 128/80-byte emitted sections remain guarded, without padding credit.
+See `config/actor_control_callers.json` for whole-original pins and API limits.
+
 The [matching workflow](docs/MATCHING_WORKFLOW.md) documents cached development
 builds, focused checks, compiler trials and batch integration.
 It also covers [automated C drafts](docs/LEAF_DRAFTS.md) and
@@ -105,15 +124,15 @@ not every regional release or disc bearing the same version label.
   existing functions now occupy files identified by bounded original assertions.
 - All 35 confirmed original relative source paths represented; unassigned paths
   are explicitly labeled, uncompiled placeholders.
-- 237 camera, joystick, animation, frame, interface, texture, text,
+- 239 camera, joystick, animation, frame, interface, texture, text,
   pickup, target, physics, file, archive, list, memory, music, math, display, save and SDK
   routines reconstructed or reused and compared with original MIPS code,
-  including adapters and dispatch. 236 have prototype counterparts; one transform wrapper
+  including adapters and dispatch. 238 have prototype counterparts; one transform wrapper
   is verified only in the supplied retail builds.
-- All 237 compile and link to the exact supplied retail bytes at their
+- All 239 compile and link to the exact supplied retail bytes at their
   original addresses using the pinned PS1 toolchain.
-- The report lists 1,988 provisional main-core code spans: 237 matched
-  and 1,751 unmatched. Twenty-three spans begin at explicitly unidentified boundaries
+- The report lists 1,989 provisional main-core code spans: 239 matched
+  and 1,750 unmatched. Twenty-four spans begin at explicitly unidentified boundaries
   after reconstructed functions. This is not the final game function count.
 - Report units are build groups, not a count of original source files or tasks.
   Build groups include unknown ranges containing many function spans.

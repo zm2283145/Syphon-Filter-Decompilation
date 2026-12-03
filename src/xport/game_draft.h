@@ -13,6 +13,8 @@ void sf_CASGetCurrentAnim(sint32 index, uint32 animation, uint32 frame);
 sint32 sf_EGSDisplayGetHAWithType(sint32 object, sint32 type);
 sint32 sf_PlayerRightFootCASAnimCB(sint16 first, sint32 second, sint32 third);
 sint32 sf_PlayerLeftFootCASAnimCB(sint16 first, sint32 second, sint32 third);
+uint32 sf_PlayerJumpCASAnimCB(sint16 index, uint32 first, uint32 second, uint32 third);
+uint32 sf_DamageDestroyImmediately(sint32 reason, sint32 index);
 sint32 sf_GSAddAnim(uint32 animation);
 uint32 sf_SniperToggleMode(void);
 uint32 sf_iElectronicStopShockSnd(uint32 channel);

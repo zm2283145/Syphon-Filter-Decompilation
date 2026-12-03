@@ -21,3 +21,9 @@ sint32 sf_PlayerLeftFootCASAnimCB(int16_t first, sint32 second, sint32 third)
     FUNCTION_MARKER(0x8002462Cu, "SCUS_942.40");
     return sf_lower_player_foot_request(first, second, third, 0u);
 }
+
+uint32 sf_PlayerJumpCASAnimCB(int16_t index, uint32 first, uint32 second, uint32 third)
+{
+    FUNCTION_MARKER(0x80024C40u, "SCUS_942.40");
+    return sf_lower_player_jump_request(SF_CAS_GUEST_OBJECT_STATE((int32_t)index), first, second, third);
+}

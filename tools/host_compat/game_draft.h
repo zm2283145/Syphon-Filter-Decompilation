@@ -23,6 +23,8 @@ typedef int8_t sint8;
 SF_TEST_EXPORT void sf_CASGetCurrentAnim(sint32 index, uint32 animation, uint32 frame);
 SF_TEST_EXPORT sint32 sf_PlayerRightFootCASAnimCB(int16_t first, sint32 second, sint32 third);
 SF_TEST_EXPORT sint32 sf_PlayerLeftFootCASAnimCB(int16_t first, sint32 second, sint32 third);
+SF_TEST_EXPORT uint32 sf_PlayerJumpCASAnimCB(int16_t index, uint32 first, uint32 second, uint32 third);
+SF_TEST_EXPORT uint32 sf_DamageDestroyImmediately(sint32 reason, sint32 index);
 SF_TEST_EXPORT sint32 sf_GSAddAnim(uint32 animation);
 SF_TEST_EXPORT uint32 sf_SniperToggleMode(void);
 SF_TEST_EXPORT uint32 sf_iElectronicStopShockSnd(uint32 channel);
@@ -180,6 +182,8 @@ SF_TEST_EXPORT uint32 sf_draft_guest_address(const void *pointer);
 #endif
 SF_TEST_EXPORT sint32 sf_sub_80040328(uint32 weapon);
 uint32 sf_draft_call(uint32 target, uint32 argc, const uint32 *args);
+typedef uint32 (*SfActorCallHook)(uint32, uint32, const uint32 *);
+SF_TEST_EXPORT void sf_test_actor_set_hook(SfActorCallHook hook);
 typedef uintptr_t (*SfInterfaceTestHook)(uint32, uintptr_t, uintptr_t, uintptr_t, uintptr_t);
 SF_TEST_EXPORT void sf_test_interface_set_hook(SfInterfaceTestHook hook);
 SF_TEST_EXPORT uintptr_t sf_test_interface_global(uint32 index);

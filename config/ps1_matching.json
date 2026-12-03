@@ -2293,6 +2293,27 @@
       "assembler_flags": ["-G8", "--dont-force-G0"],
       "target_sha256": "5ff4d54df00cd77df7a140d3a19c67afe9771f80243ceb08adc838d6cfa6c7eb",
       "prototype_target_sha256": "2f44a64484a785d4303273528b5ff15c8f8a1c17a5ed99ef3215986f8d361903"
+    },
+    {
+      "name": "DamageDestroyImmediately",
+      "address": "0x8006A2B8",
+      "prototype": "0x80069470",
+      "size": 120,
+      "prototype_size": 120,
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": ["-G8", "--dont-force-G0"],
+      "target_sha256": "794fe52eaf55d71e8cf3bec48cc1685a7922e86378c8ce6037985e978628b6d7",
+      "prototype_target_sha256": "19a1416c585217b26b8e3586f43335bfc2f5bc6be5ff7abf4cc9aa667dcd24fb"
+    },
+    {
+      "name": "PlayerJumpCASAnimCB",
+      "address": "0x80024C40",
+      "prototype": "0x80026898",
+      "size": 76,
+      "prototype_size": 76,
+      "compiler": "gcc-2.7.2-cdk",
+      "target_sha256": "b43d6b5c323e3ccb71ce8aaf1dfbd2938cc9c09a38f86353a03a9adc22404a8d",
+      "prototype_target_sha256": "ef35e4afbabfb32807cdc74891a65c3cdd65c62df54990360b8b64e7fcd3ea20"
     }
   ],
   "external_functions": [
@@ -2701,6 +2722,12 @@
       "address": "0x800C818C",
       "prototype": "0x800C30E8",
       "status": "Existing guest word-carrier API for the same unverified provider; not another implementation or matching slot."
+    },
+    {
+      "name": "sf_lower_player_jump_request",
+      "address": "0x800246C0",
+      "prototype": "0x800265FC",
+      "status": "Opaque four-register caller transport only. Provider identity, extent, original C formals and algorithm remain unknown."
     },
     {
       "name": "sf_lower_player_foot_request",
@@ -3412,6 +3439,13 @@
       "prototype": "0x8010F7F8",
       "size": 4,
       "status": "Original MAP name and fullword references; one shared word owner for GSAddAnim and SniperToggleMode."
+    },
+    {
+      "name": "sf_lower_damage_destroy_hook_word",
+      "address": "0x80116010",
+      "prototype": "0x8010F984",
+      "size": 4,
+      "status": "Observed runtime callback address word through the canonical RAM owner. Original global name, callback identity, full declaration and allocation remain unknown; no Data matching credit."
     },
     {
       "name": "sf_lower_radar_enabled_byte",

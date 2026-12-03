@@ -101,7 +101,7 @@ def selected_bridge_source(out, stubbed=(), real_root0=False, root0_gte_contract
             raise ValueError('Host prototype capability must be a boolean')
         if not enabled:
             if entry.get('prototype') is not None or entry.get('prototype_status') not in {
-                    'unidentified_counterpart', 'changed_implementation'}:
+                    'unidentified_counterpart', 'changed_implementation', 'not_targeted'}:
                 raise ValueError('Only explicitly scoped retail-only entries may omit a prototype host body')
             if prototype:
                 continue

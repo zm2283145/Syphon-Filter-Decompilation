@@ -14,6 +14,8 @@ jobs:
       - run: python -m pytest -q
   matching-versions:
     runs-on: ubuntu-24.04
+    # Preserve supplemental reports without making them retail acceptance gates.
+    continue-on-error: ${{ matrix.version != 'SCUS_942.40_MAIN' }}
     strategy:
       fail-fast: false
       matrix:

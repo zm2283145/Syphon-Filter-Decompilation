@@ -4,11 +4,38 @@ Keep editing iterations small and integrate related ready functions in batches.
 Three matching workers prepare separate ignored packages; the main worker owns
 shared headers, adapters, build profiles, progress metadata and publication.
 
+## Required target
+
+The authenticated supplied US retail executable is the required target.
+Retail native C, guest code, production dispatch and behavior must be qualified
+against that input, with complete original and emitted-allocation guards.
+Prototype MAP/symbols are optional naming/reference evidence. A missing,
+unmatched or unqualified prototype counterpart does not block retail acceptance;
+neither does the lack of new non-US regional verification. Independent retail
+failures, unknown input ownership and held ranges remain blocking.
+
+Existing certified prototype and regional bodies, metadata and checks are
+preserved. Supplemental CI reports remain visible but are not retail-publication
+gates. Do not copy retail addresses, results or ABI assumptions into another
+image, delete an existing failing check, or turn a retail failure into success
+by relabeling its target.
+
+The ordinary matching configuration already accepts retail entries without
+prototype fields, and handoffs may contain only the retail PS1 variant.
+For a new guest implementation with no qualified prototype host body, record
+`prototype: null`, `host_prototype_enabled: false` and
+`prototype_status: "not_targeted"` in `config/recovered_functions.json`.
+Guard its prototype native definition and dispatch case consistently so the
+prototype build neither imports retail-only bindings nor exposes unsupported
+dispatch. This is explicit absence of support, not proof that no counterpart
+exists. Existing explicitly scoped `unidentified_counterpart` and
+`changed_implementation` records remain valid.
+
 ## Editing a function
 
 1. Recover its boundary, original identity, calling convention and dependencies
-   from independently checked executable/MAP evidence. Record unknown names and
-   hooked math explicitly.
+   from the independently authenticated retail executable. Use optional MAP
+   evidence for names; record unknown names and hooked math explicitly.
 2. Compare a candidate with the pinned compilers in one WSL invocation:
 
    ```powershell
@@ -128,7 +155,9 @@ or a reviewed smaller handoff. Known explicit dependency contracts remain visibl
 Planning targets the retail-1.0 report only. The unit comes from config.version;
 the historical dot-to-underscore spelling in some handoffs is accepted as an
 explicit alias. Prototype proof records are validated by the handoff checker but
-are not compared against retail addresses by this planner.
+are not compared against retail addresses by this planner or required for a
+retail-only handoff. Preserve any supplied nonmatches as diagnostics, without
+making an optional prototype result a retail acceptance condition.
 
 Data/dependency symbol disagreements across packages or the current configuration
 block batching, as do bindings into another function identity. Compatible data

@@ -1,14 +1,14 @@
 {
   "measures": {
-    "fuzzy_match_percent": 2.0840456,
+    "fuzzy_match_percent": 2.1022584,
     "total_code": "1076176",
-    "matched_code": "22428",
-    "matched_code_percent": 2.0840456,
+    "matched_code": "22624",
+    "matched_code_percent": 2.1022584,
     "total_data": "58564",
-    "total_functions": 2015,
-    "matched_functions": 242,
-    "matched_functions_percent": 12.009926,
-    "total_units": 414
+    "total_functions": 2016,
+    "matched_functions": 244,
+    "matched_functions_percent": 12.103174,
+    "total_units": 418
   },
   "units": [
     {
@@ -3512,16 +3512,16 @@
     {
       "name": "core/__unrecovered_range_80024654",
       "measures": {
-        "total_code": "17612",
+        "total_code": "1516",
         "matched_data_percent": 100.0,
-        "total_functions": 29,
+        "total_functions": 1,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "17612",
+          "size": "1516",
           "metadata": {}
         }
       ],
@@ -3531,174 +3531,233 @@
           "size": "1516",
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/PlayerJumpCASAnimCB",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "76",
+        "matched_code": "76",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_80024C40",
+          "name": ".text",
           "size": "76",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "PlayerJumpCASAnimCB",
+          "size": "76",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "1516"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/character_animation_controls.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_80024C8C",
+      "measures": {
+        "total_code": "16020",
+        "matched_data_percent": 100.0,
+        "total_functions": 27,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "16020",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_80024C8C",
           "size": "504",
           "metadata": {},
-          "address": "1592"
+          "address": "0"
         },
         {
           "name": "sub_80024E84",
           "size": "272",
           "metadata": {},
-          "address": "2096"
+          "address": "504"
         },
         {
           "name": "sub_80024F94",
           "size": "624",
           "metadata": {},
-          "address": "2368"
+          "address": "776"
         },
         {
           "name": "sub_80025204",
           "size": "1712",
           "metadata": {},
-          "address": "2992"
+          "address": "1400"
         },
         {
           "name": "sub_800258B4",
           "size": "732",
           "metadata": {},
-          "address": "4704"
+          "address": "3112"
         },
         {
           "name": "sub_80025B90",
           "size": "116",
           "metadata": {},
-          "address": "5436"
+          "address": "3844"
         },
         {
           "name": "sub_80025C04",
           "size": "256",
           "metadata": {},
-          "address": "5552"
+          "address": "3960"
         },
         {
           "name": "PlayerShootCASAnimCB",
           "size": "248",
           "metadata": {},
-          "address": "5808"
+          "address": "4216"
         },
         {
           "name": "sub_80025DFC",
           "size": "4760",
           "metadata": {},
-          "address": "6056"
+          "address": "4464"
         },
         {
           "name": "sub_80027094",
           "size": "2488",
           "metadata": {},
-          "address": "10816"
+          "address": "9224"
         },
         {
           "name": "PlayerChangeSniperWpnCAS",
           "size": "108",
           "metadata": {},
-          "address": "13304"
+          "address": "11712"
         },
         {
           "name": "sub_80027AB8",
           "size": "404",
           "metadata": {},
-          "address": "13412"
+          "address": "11820"
         },
         {
           "name": "sub_80027C4C",
           "size": "8",
           "metadata": {},
-          "address": "13816"
+          "address": "12224"
         },
         {
           "name": "sub_80027C54",
           "size": "232",
           "metadata": {},
-          "address": "13824"
+          "address": "12232"
         },
         {
           "name": "PlayerConfirmOrders",
           "size": "144",
           "metadata": {},
-          "address": "14056"
+          "address": "12464"
         },
         {
           "name": "sub_80027DCC",
           "size": "44",
           "metadata": {},
-          "address": "14200"
+          "address": "12608"
         },
         {
           "name": "sub_80027DF8",
           "size": "52",
           "metadata": {},
-          "address": "14244"
+          "address": "12652"
         },
         {
           "name": "sub_80027E2C",
           "size": "36",
           "metadata": {},
-          "address": "14296"
+          "address": "12704"
         },
         {
           "name": "sub_80027E50",
           "size": "1140",
           "metadata": {},
-          "address": "14332"
+          "address": "12740"
         },
         {
           "name": "CASGetAnimSequence",
           "size": "120",
           "metadata": {},
-          "address": "15472"
+          "address": "13880"
         },
         {
           "name": "sub_8002833C",
           "size": "164",
           "metadata": {},
-          "address": "15592"
+          "address": "14000"
         },
         {
           "name": "sub_800283E0",
           "size": "232",
           "metadata": {},
-          "address": "15756"
+          "address": "14164"
         },
         {
           "name": "sub_800284C8",
           "size": "600",
           "metadata": {},
-          "address": "15988"
+          "address": "14396"
         },
         {
           "name": "sub_80028720",
           "size": "140",
           "metadata": {},
-          "address": "16588"
+          "address": "14996"
         },
         {
           "name": "sub_800287AC",
           "size": "272",
           "metadata": {},
-          "address": "16728"
+          "address": "15136"
         },
         {
           "name": "sub_800288BC",
           "size": "476",
           "metadata": {},
-          "address": "17000"
+          "address": "15408"
         },
         {
           "name": "CASReset",
           "size": "136",
           "metadata": {},
-          "address": "17476"
+          "address": "15884"
         }
       ],
       "metadata": {
@@ -8775,16 +8834,16 @@
     {
       "name": "core/__unrecovered_range_80066F90",
       "measures": {
-        "total_code": "20976",
+        "total_code": "13096",
         "matched_data_percent": 100.0,
-        "total_functions": 39,
+        "total_functions": 19,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "20976",
+          "size": "13096",
           "metadata": {}
         }
       ],
@@ -8902,126 +8961,191 @@
           "size": "328",
           "metadata": {},
           "address": "12768"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/DamageDestroyImmediately",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "120",
+        "matched_code": "120",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_8006A2B8",
-          "size": "512",
+          "name": ".text",
+          "size": "120",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "DamageDestroyImmediately",
+          "size": "120",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "13096"
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/damage_controls.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_8006A330",
+      "measures": {
+        "total_code": "7760",
+        "matched_data_percent": 100.0,
+        "total_functions": 20,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "7760",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "unidentified_code_8006A330",
+          "size": "392",
+          "metadata": {},
+          "address": "0"
         },
         {
           "name": "sub_8006A4B8",
           "size": "1592",
           "metadata": {},
-          "address": "13608"
+          "address": "392"
         },
         {
           "name": "sub_8006AAF0",
           "size": "1156",
           "metadata": {},
-          "address": "15200"
+          "address": "1984"
         },
         {
           "name": "WhereIsThisFilePlease",
           "size": "92",
           "metadata": {},
-          "address": "16356"
+          "address": "3140"
         },
         {
           "name": "sub_8006AFD0",
           "size": "8",
           "metadata": {},
-          "address": "16448"
+          "address": "3232"
         },
         {
           "name": "sub_8006AFD8",
           "size": "764",
           "metadata": {},
-          "address": "16456"
+          "address": "3240"
         },
         {
           "name": "sub_8006B2D4",
           "size": "836",
           "metadata": {},
-          "address": "17220"
+          "address": "4004"
         },
         {
           "name": "sub_8006B618",
           "size": "468",
           "metadata": {},
-          "address": "18056"
+          "address": "4840"
         },
         {
           "name": "sub_8006B7EC",
           "size": "56",
           "metadata": {},
-          "address": "18524"
+          "address": "5308"
         },
         {
           "name": "sub_8006B824",
           "size": "48",
           "metadata": {},
-          "address": "18580"
+          "address": "5364"
         },
         {
           "name": "sub_8006B854",
           "size": "20",
           "metadata": {},
-          "address": "18628"
+          "address": "5412"
         },
         {
           "name": "sub_8006B868",
           "size": "164",
           "metadata": {},
-          "address": "18648"
+          "address": "5432"
         },
         {
           "name": "sub_8006B90C",
           "size": "908",
           "metadata": {},
-          "address": "18812"
+          "address": "5596"
         },
         {
           "name": "sub_8006BC98",
           "size": "376",
           "metadata": {},
-          "address": "19720"
+          "address": "6504"
         },
         {
           "name": "sub_8006BE10",
           "size": "268",
           "metadata": {},
-          "address": "20096"
+          "address": "6880"
         },
         {
           "name": "sub_8006BF1C",
           "size": "212",
           "metadata": {},
-          "address": "20364"
+          "address": "7148"
         },
         {
           "name": "SysSetSongVolPan",
           "size": "204",
           "metadata": {},
-          "address": "20576"
+          "address": "7360"
         },
         {
           "name": "sub_8006C0BC",
           "size": "44",
           "metadata": {},
-          "address": "20780"
+          "address": "7564"
         },
         {
           "name": "sub_8006C0E8",
           "size": "68",
           "metadata": {},
-          "address": "20824"
+          "address": "7608"
         },
         {
           "name": "sub_8006C12C",
           "size": "84",
           "metadata": {},
-          "address": "20892"
+          "address": "7676"
         }
       ],
       "metadata": {
@@ -24593,16 +24717,16 @@
       "id": "core",
       "name": "Main executable",
       "measures": {
-        "fuzzy_match_percent": 2.2901514,
+        "fuzzy_match_percent": 2.3102405,
         "total_code": "975656",
-        "matched_code": "22344",
-        "matched_code_percent": 2.2901514,
+        "matched_code": "22540",
+        "matched_code_percent": 2.3102405,
         "matched_data_percent": 100.0,
-        "total_functions": 1988,
-        "matched_functions": 237,
-        "matched_functions_percent": 11.92153,
+        "total_functions": 1989,
+        "matched_functions": 239,
+        "matched_functions_percent": 12.0160885,
         "complete_data_percent": 100.0,
-        "total_units": 348
+        "total_units": 352
       }
     },
     {

@@ -1330,10 +1330,13 @@ SF_API int32_t sf_NPCPathDeltaToAction(uint32_t unused, uint32_t context,
 SF_API int32_t GTEMath_VectorNormal(uint32_t vector, uint32_t output);
 
 #include "sf/game_control_callers.h"
+#include "sf/damage_controls.h"
 
 SF_API void CASGetCurrentAnim(int32_t index, int32_t *animation, uint32_t *frame);
 SF_API uint32_t PlayerRightFootCASAnimCB(int16_t first, uint32_t second, uint32_t third);
 SF_API uint32_t PlayerLeftFootCASAnimCB(int16_t first, uint32_t second, uint32_t third);
+SF_API uint32_t PlayerJumpCASAnimCB(int16_t index, uint32_t first, uint32_t second, uint32_t third);
+SF_API uint32_t DamageDestroyImmediately(int32_t reason, int32_t index);
 #ifdef SF_PS1_MATCHING
 #define SF_CAS_OBJECT_STATE(index) (*(uint32_t *)((uint8_t *)&gameObjectsInfo[(index)] + 0x34u))
 #else

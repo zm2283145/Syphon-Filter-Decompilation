@@ -52,5 +52,14 @@ def test_supported_or_unexplained_scope_cannot_be_hidden(bridge_scope,changes):
     with pytest.raises(ValueError,match='explicitly scoped retail-only'):
         bridge_scope([retail(**changes)],prototype=True)
 
-def test_changed_counterpart_is_explicitly_retail_only(bridge_scope):
-    assert 'sf_retail'not in bridge_scope([retail(prototype_status='changed_implementation')],prototype=True)
+@pytest.mark.parametrize('status',['changed_implementation','not_targeted'])
+def test_optional_counterpart_is_explicitly_retail_only(bridge_scope,status):
+    entries=[dict(name='known',prototype='0x80010000'),retail(prototype_status=status)]
+    selected=bridge_scope(entries,prototype=True)
+    assert 'sf_retail'not in selected and 'sf_known'in selected
+    assert 'RETAIL_ONLY_OFFSET'in bridge_scope(entries)
+
+def test_original_comparison_does_not_require_an_unclaimed_prototype():
+    from test_recovered import test_against_mips
+    with pytest.raises(pytest.skip.Exception,match='not claimed'):
+        test_against_mips(None,None,'prototype-1998-11-11',retail(),'native_layout')

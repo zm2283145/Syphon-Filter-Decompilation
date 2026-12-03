@@ -20,6 +20,16 @@ sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const uint32 *args, ui
         if (result) *result = (uint32)sf_PlayerLeftFootCASAnimCB((int16_t)args[0], (sint32)args[1], (sint32)args[2]);
         else (void)sf_PlayerLeftFootCASAnimCB((int16_t)args[0], (sint32)args[1], (sint32)args[2]);
         return 1;
+    case 0x80024c40u:
+        if (argc < 4u || args == NULL) return -4;
+        if (result) *result = sf_PlayerJumpCASAnimCB((int16_t)args[0], args[1], args[2], args[3]);
+        else (void)sf_PlayerJumpCASAnimCB((int16_t)args[0], args[1], args[2], args[3]);
+        return 1;
+    case 0x8006a2b8u:
+        if (argc < 2u || args == NULL) return -2;
+        if (result) *result = sf_DamageDestroyImmediately((sint32)args[0], (sint32)args[1]);
+        else (void)sf_DamageDestroyImmediately((sint32)args[0], (sint32)args[1]);
+        return 1;
     case 0x80081dbcu:
         if (argc < 1u || args == NULL) return -1;
         if (result) *result = (uint32)sf_GSAddAnim(args[0]);

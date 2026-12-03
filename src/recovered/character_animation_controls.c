@@ -18,3 +18,8 @@ uint32_t PlayerLeftFootCASAnimCB(int16_t first, uint32_t second, uint32_t third)
 {
     return sf_lower_player_foot_request(first, second, third, 0u);
 }
+
+uint32_t PlayerJumpCASAnimCB(int16_t index, uint32_t first, uint32_t second, uint32_t third)
+{
+    return sf_lower_player_jump_request(SF_CAS_OBJECT_STATE((int32_t)index), first, second, third);
+}

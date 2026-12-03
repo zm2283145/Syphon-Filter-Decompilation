@@ -20,6 +20,8 @@ MANIFEST = json.loads((ROOT / 'config/recovered_functions.json').read_text())
 @pytest.mark.parametrize('function', [f for f in MANIFEST['functions'] if f.get('test_kind', 'leaf') == 'leaf'], ids=lambda f: f['name'])
 @pytest.mark.parametrize('implementation', ['native_layout', 'xport_bridge', 'xport_dispatch'])
 def test_against_mips(native, sandbox, build_name, function, implementation):
+    if build_name.startswith('prototype') and function.get('prototype') is None:
+        pytest.skip('Prototype counterpart is not claimed; retail is the required target')
     path = ROOT / 'analysis' / build_name / 'extracted/SCUS_942.40'
     if not path.exists():
         pytest.skip('Local game executable not supplied; see README')

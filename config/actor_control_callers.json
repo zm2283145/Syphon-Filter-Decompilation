@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "scope": "Two independently verified MAIN callers; 196 unique US code bytes, no new Data or provider credit.",
+  "required_target": "retail-1.0",
+  "prototype_evidence": "Existing independently passing counterpart proofs are preserved as optional reference evidence, not a retail acceptance or publication gate.",
+  "name_evidence": {
+    "path": "analysis/prototype-1998-11-11/extracted/SIPHON.MAP",
+    "sha256": "b9a37cd5c91c29698b4f7fc35dd3bc712b360125f5c804678f53601b988eb85f",
+    "limit": "Prototype names and independently paired whole originals, not original source-file ownership or original C declarations."
+  },
+  "inputs": {
+    "retail-1.0": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+    "prototype-1998-11-11": "ef0a77527287f287140f99b67fbbd9b34aaf09b89832e2e4dd12b00ed779ad85"
+  },
+  "functions": [
+    {
+      "name": "DamageDestroyImmediately",
+      "native_source": "src/recovered/damage_controls.c",
+      "guest_source": "src/xport/recovered/damage_controls.c",
+      "retail": "0x8006A2B8",
+      "prototype": "0x80069470",
+      "whole_size": 120,
+      "retail_sha256": "794fe52eaf55d71e8cf3bec48cc1685a7922e86378c8ce6037985e978628b6d7",
+      "prototype_sha256": "19a1416c585217b26b8e3586f43335bfc2f5bc6be5ff7abf4cc9aa667dcd24fb",
+      "full_allocated_text_size": 128,
+      "retained_guard_ends_exclusive": ["0x8006A338", "0x800694F0"],
+      "prelocked_profile": {
+        "compiler": "gcc-2.7.2-cdk",
+        "compiler_extra_flags": [],
+        "assembler_flags": ["-G8", "--dont-force-G0"]
+      },
+      "consumed_contract": {
+        "incoming": "A0 reason, A1 full32 index; order is not callback order.",
+        "selection": "Canonical object-table word plus76*index modulo32; record word52 is a state token.",
+        "ordered_effects": [
+          "OR state byte35 with2.",
+          "Reload state word24 as a health token.",
+          "Capture the runtime hook word before storing signed halfword-1 to health token+8.",
+          "If captured hook is zero, return allones32 without a call.",
+          "Otherwise request signed-low16 index then signed-low16 reason and return fullV0."
+        ],
+        "runtime_hook_words": {
+          "retail": "0x80116010",
+          "prototype": "0x8010F984",
+          "size": 4,
+          "limit": "Observed runtime word only; original name, callback typedef, provider identity and algorithm unknown."
+        }
+      }
+    },
+    {
+      "name": "PlayerJumpCASAnimCB",
+      "native_source": "src/recovered/character_animation_controls.c",
+      "guest_source": "src/xport/recovered/character_animation_controls.c",
+      "retail": "0x80024C40",
+      "prototype": "0x80026898",
+      "whole_size": 76,
+      "retail_sha256": "b43d6b5c323e3ccb71ce8aaf1dfbd2938cc9c09a38f86353a03a9adc22404a8d",
+      "prototype_sha256": "ef35e4afbabfb32807cdc74891a65c3cdd65c62df54990360b8b64e7fcd3ea20",
+      "full_allocated_text_size": 80,
+      "retained_guard_ends_exclusive": ["0x80024C90", "0x800268E8"],
+      "prelocked_profile": {
+        "compiler": "gcc-2.7.2-cdk",
+        "compiler_extra_flags": [],
+        "assembler_flags": []
+      },
+      "consumed_contract": {
+        "incoming": "Signed-low16 A0 selection; preserve incoming full32 A1,A2,A3.",
+        "selection": "Reuse canonical76-byte record and state token at word52.",
+        "request": "Raw four-word caller view: state token, incomingA1,A2,A3; return fullV0; no root writes.",
+        "provider_points": {"retail": "0x800246C0", "prototype": "0x800265FC"},
+        "limit": "Points and consumed raw caller slots only; no provider extent, algorithm or original formal-arity claim."
+      }
+    }
+  ],
+  "integration": {
+    "canonical_record_type": "SfLevelObjectRecord76",
+    "canonical_table_words": {"retail": "0x80115CCC", "prototype": "0x8010F660"},
+    "dispatch": "Canonical US MAIN addresses, guarded raw2/raw4, optional result storage; no overlay routing.",
+    "host_contract": "Existing sf_draft_call owner with an explicit test-only actor hook; no host execution of raw guest function pointers.",
+    "provider_runtime_limit": "Caller-contract comparisons do not implement opaque providers. Production requests use the canonical address-call transport; unsupported native callbacks still fail explicitly rather than simulating success.",
+    "production_project": "src/xport/platform/win/SF.vcxproj",
+    "tests": "tests/test_actor_control_callers.py",
+    "source_attribution_limit": "Recovered module groupings are authored; original source files, full layouts and allocations remain unknown."
+  },
+  "credit_limits": "Only original whole120+76 code bytes count. Native/guest/prototype/identical-US repetitions, emitted tails, providers, observed data words and all pending or held families add zero unique credit."
+}
