@@ -254,3 +254,11 @@ Region-specific code is concentrated in a few areas:
 Regional core denominators already include every region-only byte. Published
 US matches are reused in a region only after the same C is linked at that
 region's addresses and compared with its original bytes.
+Japanese and PAL overlay scopes in `config/overlay_scopes.json` are derived
+from the root-reviewed US partitions by the same alignment. Most overlays keep
+the full code/data partition; where small US data islands could not be placed
+exactly (BASEEXT, PARK, PARK2, WHOUSE) only the code ranges are mapped and the
+remaining bytes stay explicitly unclassified. Japanese `MOVIE.OVL` code grows
+from 16,800 to 20,684 bytes. Published US overlay routines are listed per
+version in `config/overlay_matching.json` and earn credit only through each
+version's own native and guest compiler ledger.
