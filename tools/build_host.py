@@ -116,6 +116,8 @@ def selected_bridge_source(out, stubbed=(), real_root0=False, root0_gte_contract
     if 'sf_SysSoundIsXAPlaying' in requested:
         # Reference-only existing getter, not another exact matching entry.
         requested.add('sub_800C60B4')
+    if 'sf_CollisionNegateYValues' in requested:
+        requested.add('sub_80087FE4')
     if 'sf_EGSMathINT_SolveLinear3VectorEquationForParameters' in requested and not linear3_contract:
         # Existing production backend and its local helpers, not exact solver C.
         requested.update({'sf_math_linear3_provider', 'sub_800DA628',

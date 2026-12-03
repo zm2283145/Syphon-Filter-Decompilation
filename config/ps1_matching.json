@@ -2341,6 +2341,15 @@
       "compiler_extra_flags": [],
       "assembler_flags": [],
       "target_sha256": "889a51b2cd5d1695da55e80bf3198aacbe0cb90b61ab57705ebc56dad29712d6"
+    },
+    {
+      "name": "CollisionNegateYValues",
+      "address": "0x80087FE4",
+      "size": 368,
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": ["-G8", "--dont-force-G0"],
+      "target_sha256": "33901250de0703a1bb84bceebb4ff12c654c7c0e88bed2e404392983d30cfcf6"
     }
   ],
   "external_functions": [
@@ -2810,6 +2819,20 @@
   "global_pointer": "0x80115C68",
   "prototype_global_pointer": "0x8010F600",
   "global_symbols": [
+    {
+      "name": "SfNegatedYCount",
+      "address": "0x8011613C",
+      "size": 4,
+      "access_width": 4,
+      "status": "Authored native signed count; original name and ownership unknown. No Data matching credit."
+    },
+    {
+      "name": "SfNegatedYValues",
+      "address": "0x80121098",
+      "size": 1600,
+      "access_width": 4,
+      "status": "Authored 400-pointer view: 1600B on PS1, 3200B on native64; not an original allocation declaration. No Data matching credit."
+    },
     {
       "name": "gAmbientLight",
       "address": "0x800D37F4",

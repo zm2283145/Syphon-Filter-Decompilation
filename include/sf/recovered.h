@@ -1365,5 +1365,6 @@ SF_API uint32_t InterfaceRadarTurnOn(void);
 #endif
 #include "sf/path_point.h"
 #include "sf/sprite_super_xy.h"
+#include "sf/collision_face_y.h"
 
 #endif

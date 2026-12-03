@@ -14,6 +14,7 @@ typedef uint32_t uint32;
 typedef int32_t sint32;
 typedef int8_t sint8;
 #define SF_DRAFT_PTR(type, address) ((type *)sf_draft_guest_ptr((uint32)(address)))
+#define SF_DRAFT_GP 0x80115C68u
 #define r_u32(address) (*SF_DRAFT_PTR(uint32, (address)))
 #define FUNCTION_MARKER(address, binary) ((void)0)
 #if defined(_WIN32)
@@ -99,6 +100,7 @@ SF_TEST_EXPORT sint32 sf_GameSysJoystickSetMode(sint32 mode);
 SF_TEST_EXPORT sint32 sf_GameSysJoystickGetMode(void);
 SF_TEST_EXPORT sint32 sf_PathSetPositionToPoint(sint32 actor, sint32 point);
 SF_TEST_EXPORT sint32 sf_SpriteSuperSetXY(uint32 sprites, sint32 count, sint32 x, int16_t y);
+SF_TEST_EXPORT sint32 sf_CollisionNegateYValues(uint32 source, uint32 mode);
 sint32 sub_800229F0(sint32 actor, sint32 point, uint32 output);
 #ifndef SF_PROTOTYPE_19981111
 SF_TEST_EXPORT void sf_JoystickSetDirectionalInputType(uint32 index, uint32 value);

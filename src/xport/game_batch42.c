@@ -40,7 +40,7 @@ sint32 sub_80087FE4(sint32 a1, sint8 a2)
             do
             {
                 ++v6;
-                *SF_DRAFT_PTR(_WORD, (*v7 + 2)) = -*SF_DRAFT_PTR(_WORD, (*v7 + 2));
+                *SF_DRAFT_PTR(_WORD, (*v7 + 2)) = (uint16)-*SF_DRAFT_PTR(_WORD, (*v7 + 2));
                 result = v6 < v5;
                 ++v7;
             } while (v6 < v5);
@@ -49,7 +49,7 @@ sint32 sub_80087FE4(sint32 a1, sint8 a2)
         {
             v8 = v3[4];
             result = -*SF_DRAFT_PTR(uint16, (v8 + 2));
-            *SF_DRAFT_PTR(_WORD, (v8 + 2)) = result;
+            *SF_DRAFT_PTR(_WORD, (v8 + 2)) = (uint16)result;
         }
     }
     else
@@ -84,7 +84,7 @@ sint32 sub_80087FE4(sint32 a1, sint8 a2)
                         if (v16 >= 400)
                             return result;
                         *SF_DRAFT_PTR(_DWORD, (v2 + 1236)) = result;
-                        *SF_DRAFT_PTR(_WORD, (v13 + 2)) = -*SF_DRAFT_PTR(_WORD, (v13 + 2));
+                        *SF_DRAFT_PTR(_WORD, (v13 + 2)) = (uint16)-*SF_DRAFT_PTR(_WORD, (v13 + 2));
                         SF_DRAFT_PTR(uint32, 0x80121098u)[v16] = v13;
                     }
                     ++v10;
@@ -93,7 +93,7 @@ sint32 sub_80087FE4(sint32 a1, sint8 a2)
             }
             v17 = v3[4];
             result = -*SF_DRAFT_PTR(uint16, (v17 + 2));
-            *SF_DRAFT_PTR(_WORD, (v17 + 2)) = result;
+            *SF_DRAFT_PTR(_WORD, (v17 + 2)) = (uint16)result;
         }
     }
     return result;

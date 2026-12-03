@@ -1,0 +1,41 @@
+{
+  "name": "CollisionNegateYValues",
+  "name_status": "Authored descriptive name; original symbol and physical source attribution unknown.",
+  "retail_address": "0x80087FE4",
+  "size": 368,
+  "retained_exclusion_size": 368,
+  "retail_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+  "target_sha256": "33901250de0703a1bb84bceebb4ff12c654c7c0e88bed2e404392983d30cfcf6",
+  "native_source": "src/recovered/collision_y.c",
+  "retained_guest_source": "src/xport/game_batch42.c",
+  "guest_adapter": "src/xport/recovered/collision_y.c",
+  "consumed_contract": {
+    "native_input": "Valid genuine source/model pointers and acyclic node chain. Source+8 selects model; model+40 selects first node on PS1. Partial authored views are not complete original object declarations.",
+    "node": "Read next+4, signed member_count+8, primary value pointer+16, and variable pointer tail+28. Each value exposes only its halfword Y+2. No four-member limit is imposed.",
+    "native_layout": "Previous+0 and byte-data+12 are independently observed real pointer roles, retained at native pointer width even though this routine does not consume them. Native64 primary/member offsets are32/48; PS1 primary/member offsets remain16/28. No constructor body or API imported.",
+    "mode": "Only low8 is consumed. Mode1 flips active cached Y values, resets count to0, then flips each primary. Other modes flip and append previously uncached members before flipping each primary.",
+    "capacity": "Valid active cache entries/count0..400. At capacity400, encountering an uncached member returns immediately, retaining all prior effects and skipping that member and subsequent primaries. Restore with a negative count skips cached iteration and resets0.",
+    "aliasing": "Values may alias primaries or each other. Preserve pointer identity, duplicate-cache behavior and ordered modular uint16 negation. No mixed-type structural alias promise.",
+    "dependencies": "No callees, callback invocations or SDK stubs."
+  },
+  "storage": {
+    "count": "Owned native int32 SfNegatedYCount, initially0; PS1 binding8011613C.",
+    "cache": "Owned native array of400 genuine SfYValue pointers, initially null; PS1 binding80121098/1600B, native64 backing3200B. Not guest-address carriers or an original allocation claim.",
+    "initialization": "Authenticated original count4 and table1600 are zero; host state source is not target-compiled. No Data matching credit."
+  },
+  "compatibility": {
+    "native_API": "Authored void genuine-pointer API; no original formal-return ABI claim.",
+    "guest_API": "Retain existing int32 sub_80087FE4(sint32,sint8), its authored scratch result, four dependent callers and page3 transport unchanged. Canonical sf_CollisionNegateYValues and recovered dispatch forward that result.",
+    "manifest_returns_value": "Describes existing guest transport, not native void ABI.",
+    "guest_PS1_matching": "Not claimed or compiled for the compatibility wrapper/retained legacy body. Historical worker void guest368 remains separate evidence."
+  },
+  "qualification_limits": {
+    "shared_native": "First valid shared linked fixed-PSX/G8 check exactly92/92 words, complete allocated.text368 only; no source/profile variants or machine nonmatches.",
+    "shared_host": "Windows and Linux production builds each pass5 tests/512 whole-original comparisons across native/guest/real dispatch/discard. Corrected48B native node with genuine high previous/byte-data/member pointers, full400-pointer cache, flexible five-member tails, aliases, capacity exits, preserved guest results and register/scratch state.",
+    "compiler_history": "Worker initially hit unsupported C99 flexible-array syntax, emitting unassembled invalid2308B assembly; corrected only to GNU[0] for the stock target compiler. Integrator initially omitted the new SDK header from canonical recovered.h, emitting unassembled invalid701B assembly; corrected only SDK visibility. Neither failed compile emitted object/ELF; not first-compiler-invocation exact.",
+    "object_metadata": "Complete relocatable objects additionally retain typed nonexecuted VMA0 .reginfo24 and .MIPS.abiflags24. These are not function code or mapped overhang; linked allocated.text is368.",
+    "reservations": "Original and complete linked MAX368 through80088154. Twelve exact content-pinned text-window data observations independently resolved to their foreign prototype/Japanese inputs; raw immutable unknown rows remain unchanged, no blanket unknown waiver.",
+    "prototype": "Not targeted; no new counterpart, behavior, API or compiler obligation.",
+    "data": "Zero Data matching credit."
+  }
+}
