@@ -8,7 +8,7 @@ Prototype MAP names and existing prototype proofs remain useful reference
 evidence, but a prototype counterpart, byte match or runtime/API qualification
 is not required for retail acceptance. Existing certified regional and prototype
 support is retained, not inferred for new retail-only routines.
-Current main-core coverage: **22,540 / 975,656 bytes (2.3102%)**, from 239
+Current main-core coverage: **22,572 / 975,656 bytes (2.3135%)**, from 240
 exactly matching C routines. The `core` category retains this main-executable scope.
 The two supplied US builds also report separate Code/Data categories for all
 18 overlays; mission categories explicitly contain partial supported scopes.
@@ -18,10 +18,12 @@ See [overlay scope inventory and limits](docs/OVERLAY_SCOPES.md).
 See [matching build](docs/MATCHING.md) and [tracker setup](docs/BYTEMATCH.md).
 Eight retail build entries share this code under the same ByteMatch project.
 Each has independent fingerprints, regional linker bindings and a CI report.
+Supplemental rows below retain their last certified totals; they are not new
+retail-publication prerequisites or additional unique reconstruction credit.
 
 | Supplied build | Tracker version | Exact C routines | Main-core exact bytes |
 | --- | --- | ---: | ---: |
-| US supplied base | `SCUS_942.40_MAIN` | 239 | 22,540 / 975,656 (2.3102%) |
+| US supplied base | `SCUS_942.40_MAIN` | 240 | 22,572 / 975,656 (2.3135%) |
 | US v1.1 (identical executable) | `SCUS_942.40_REV1_MAIN` | 239 | 22,540 / 975,656 (2.3102%) |
 | Japan | `SLPS_022.16_MAIN` | 189 | 18,292 / 975,968 (1.8742%) |
 | PAL English | `SCES_019.10_MAIN` | 187 | 18,200 / 977,116 (1.8626%) |
@@ -124,15 +126,15 @@ not every regional release or disc bearing the same version label.
   existing functions now occupy files identified by bounded original assertions.
 - All 35 confirmed original relative source paths represented; unassigned paths
   are explicitly labeled, uncompiled placeholders.
-- 239 camera, joystick, animation, frame, interface, texture, text,
+- 240 camera, joystick, animation, frame, interface, texture, text,
   pickup, target, physics, file, archive, list, memory, music, math, display, save and SDK
   routines reconstructed or reused and compared with original MIPS code,
-  including adapters and dispatch. 238 have prototype counterparts; one transform wrapper
-  is verified only in the supplied retail builds.
-- All 239 compile and link to the exact supplied retail bytes at their
+  including adapters and dispatch. 238 have prototype counterparts; the transform
+  wrapper and raw-word joystick direction setter have retail-only evidence.
+- All 240 compile and link to the exact supplied retail bytes at their
   original addresses using the pinned PS1 toolchain.
-- The report lists 1,989 provisional main-core code spans: 239 matched
-  and 1,750 unmatched. Twenty-four spans begin at explicitly unidentified boundaries
+- The report lists 1,990 provisional main-core code spans: 240 matched
+  and 1,750 unmatched. Twenty-five spans begin at explicitly unidentified boundaries
   after reconstructed functions. This is not the final game function count.
 - Report units are build groups, not a count of original source files or tasks.
   Build groups include unknown ranges containing many function spans.

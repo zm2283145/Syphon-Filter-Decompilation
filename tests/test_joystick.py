@@ -40,7 +40,7 @@ def test_joystick_and_full_camera_chains(request, sandbox, psx_globals, build_na
     key, symbol_key = ('prototype', 'prototype') if prototype else ('retail', 'address')
     assert image['gp'] == int(MATCHING['prototype_global_pointer' if prototype else 'global_pointer'], 16)
     symbols = {s['name']: s for s in MATCHING['global_symbols']}
-    addresses = {n: int(s[symbol_key], 16) for n, s in symbols.items()}
+    addresses = {n: int(s[symbol_key], 16) for n, s in symbols.items() if s.get(symbol_key) is not None}
     guest_addresses = {n: int(s['address'], 16) for n, s in symbols.items()}
     caller = FUNCTIONS[name]
     apply_fn = next(f for f in MATCHING['external_functions'] if f['name'] == 'sub_8001B584')

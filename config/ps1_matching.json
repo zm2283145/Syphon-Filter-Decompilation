@@ -2314,6 +2314,15 @@
       "compiler": "gcc-2.7.2-cdk",
       "target_sha256": "b43d6b5c323e3ccb71ce8aaf1dfbd2938cc9c09a38f86353a03a9adc22404a8d",
       "prototype_target_sha256": "ef35e4afbabfb32807cdc74891a65c3cdd65c62df54990360b8b64e7fcd3ea20"
+    },
+    {
+      "name": "JoystickSetDirectionalInputType",
+      "address": "0x800396D8",
+      "size": 32,
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "target_sha256": "43ab41416a155cf5de5855692f6e71274732fea6f7e60ee65bbcce2d184d3439"
     }
   ],
   "external_functions": [
@@ -3446,6 +3455,12 @@
       "prototype": "0x8010F984",
       "size": 4,
       "status": "Observed runtime callback address word through the canonical RAM owner. Original global name, callback identity, full declaration and allocation remain unknown; no Data matching credit."
+    },
+    {
+      "name": "sf_lower_joy_direction_base",
+      "address": "0x8010BB9C",
+      "size": 4,
+      "status": "Observed raw pointer word through the existing RAM owner. No native28-byte record, complete array, initializer or new storage owner; prototype not targeted and no Data matching credit."
     },
     {
       "name": "sf_lower_radar_enabled_byte",

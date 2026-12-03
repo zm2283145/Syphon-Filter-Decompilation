@@ -20,6 +20,9 @@ uint32 sf_SniperToggleMode(void);
 uint32 sf_iElectronicStopShockSnd(uint32 channel);
 uint32 sf_InterfaceRadarTurnOff(void);
 uint32 sf_InterfaceRadarTurnOn(void);
+#ifndef SF_PROTOTYPE_19981111
+void sf_JoystickSetDirectionalInputType(uint32 index, uint32 value);
+#endif
 
 /* TODO Resolve guest memory adapters during integration */
 uint32 sf_debug_fast_path_enabled(void);

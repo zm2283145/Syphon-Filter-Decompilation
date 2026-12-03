@@ -15,3 +15,11 @@ int32_t GameSysJoystickGetMode(void)
 {
     return sf_joystick_control.mode;
 }
+
+#ifndef SF_PROTOTYPE_19981111
+void JoystickSetDirectionalInputType(uint32_t index, uint32_t value)
+{
+    uint32_t base = SF_JOY_DIRECTION_BASE;
+    SF_JOY_DIRECTION_WORD(base + 28u * index + 24u) = value;
+}
+#endif

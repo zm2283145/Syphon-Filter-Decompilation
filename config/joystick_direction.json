@@ -1,0 +1,22 @@
+{
+  "scope": "Authenticated US retail only; authored joystick grouping, original translation unit and declarations unknown.",
+  "name": "JoystickSetDirectionalInputType",
+  "retail_entry": "0x800396D8",
+  "whole_original_size": 32,
+  "whole_original_sha256": "43ab41416a155cf5de5855692f6e71274732fea6f7e60ee65bbcce2d184d3439",
+  "whole_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+  "retained_complete_emitted_size": 32,
+  "retained_end_exclusive": "0x800396F8",
+  "observed_behavior": [
+    "Load one raw32 word from 0x8010BB9C.",
+    "Compute uint32(base_word + 28 * raw_index + 24) before mapping the final address.",
+    "Store the full raw32 value once. No bounds check, argument narrowing or calls."
+  ],
+  "runtime_owner": "Existing canonical guest RAM and native-window mapping. No new storage or initializer.",
+  "layout_limits": "Only a four-byte pointer-word view; no inferred complete28-byte record or array, and no reuse of the unrelated SfJoystickBinding layout.",
+  "return_limits": "Void authored API. Dispatcher result0 is a protocol convention, not a hardware V0 or original formal-return declaration.",
+  "prototype_status": "not_targeted",
+  "data_matching_credit": 0,
+  "first_shared_context": "Native and guest first actual completed US checks each exact32/full32, fixed CDK with no extra compiler or assembler flags.",
+  "tests": "tests/test_joystick_direction.py"
+}

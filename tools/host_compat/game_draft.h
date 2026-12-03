@@ -96,6 +96,9 @@ sint32 sf_sub_8001B584(sint32 context, sint32 enabled, sint8 option);
 SF_TEST_EXPORT sint32 sf_sub_8001C838(sint32 mode, sint8 enabled);
 SF_TEST_EXPORT sint32 sf_GameSysJoystickSetMode(sint32 mode);
 SF_TEST_EXPORT sint32 sf_GameSysJoystickGetMode(void);
+#ifndef SF_PROTOTYPE_19981111
+SF_TEST_EXPORT void sf_JoystickSetDirectionalInputType(uint32 index, uint32 value);
+#endif
 SF_TEST_EXPORT sint32 sf_GameCameraGetMode(void);
 SF_TEST_EXPORT sint32 sf_GameCameraGetAction(void);
 SF_TEST_EXPORT uintptr_t sf_test_joystick_control_address(void);

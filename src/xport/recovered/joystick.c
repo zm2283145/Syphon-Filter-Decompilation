@@ -1,6 +1,7 @@
 #include "game_draft.h"
 #include "symbol_addresses.h"
 #include "recovered_addresses.h"
+#include "sf/joystick_direction.h"
 
 /* Descriptive module grouping; original translation-unit ownership unresolved.
  * The prototype records are 28 bytes with the preserved word at 0x14; retail
@@ -33,3 +34,13 @@ sint32 sf_GameSysJoystickGetMode(void)
     FUNCTION_MARKER(0x800354D8u, "SCUS_942.40");
     return *SF_DRAFT_PTR(sint32, SF_RECOVERED_JOYSTICK_CONTROL_ADDR);
 }
+
+#ifndef SF_PROTOTYPE_19981111
+void sf_JoystickSetDirectionalInputType(uint32 index, uint32 value)
+{
+    uint32 base;
+    FUNCTION_MARKER(0x800396D8u, "SCUS_942.40");
+    base = SF_JOY_DIRECTION_BASE;
+    SF_JOY_DIRECTION_WORD(base + 28u * index + 24u) = value;
+}
+#endif

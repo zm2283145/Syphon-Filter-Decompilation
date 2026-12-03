@@ -38,7 +38,7 @@ def test_requested_modes_and_real_default_chains(request, sandbox, psx_globals, 
     assert image['gp'] == int(MATCHING['prototype_global_pointer' if prototype else 'global_pointer'], 16)
     key, symbol_key = ('prototype', 'prototype') if prototype else ('retail', 'address')
     symbols = {s['name']: s for s in MATCHING['global_symbols']}
-    addresses = {n: int(s[symbol_key], 16) for n, s in symbols.items()}
+    addresses = {n: int(s[symbol_key], 16) for n, s in symbols.items() if s.get(symbol_key) is not None}
     guest_addresses = {n: int(s['address'], 16) for n, s in symbols.items()}
     externals = {f['name']: f for f in MATCHING['external_functions']}
     apply_entry = int(externals['sub_8001B584'][symbol_key], 16)

@@ -3,6 +3,7 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include "sf/joystick_direction.h"
 
 #if defined(_WIN32) && defined(SF_HOST_TEST)
 #define SF_API __declspec(dllexport)
@@ -398,6 +399,9 @@ extern SfJoystickBinding (*mJoyBtnInfo)[16];
 #endif
 SF_API int32_t GameSysJoystickSetMode(int32_t mode);
 SF_API int32_t GameSysJoystickGetMode(void);
+#ifndef SF_PROTOTYPE_19981111
+SF_API void JoystickSetDirectionalInputType(uint32_t index, uint32_t value);
+#endif
 
 /* R3000 variable shifts use the low five bits. The PS1 source retains the
  * original shift expression; the host form makes out-of-range shifts defined.

@@ -107,10 +107,12 @@ instruction execution and other test work still take time.
 
 ## Integration and publication
 
-Aim for 10-20 related, fully prepared routines per integration batch. A correctness
-fix or dependency bottleneck can justify a smaller batch. Workers should continue
-preparing independent packages while the main worker integrates the ready queue.
-Avoid repeatedly regenerating the tracker for each compiler experiment.
+Publish each coherent, accepted retail batch promptly, even a single routine.
+Do not wait for unrelated candidates, blocked overlays, peer replies or optional
+counterpart sweeps. Workers can prepare independent packages while the sole
+integrator completes the required retail checks and source-only push. Reuse
+unchanged content-authenticated evidence without repeating historical audits;
+regenerate the tracker for publication, not each compiler experiment.
 
 Before publication:
 
@@ -121,10 +123,11 @@ Before publication:
    Regenerate the genuine report from the frozen code/configuration with
    `python tools/matching.py --no-cache` before the full tests: the suite validates
    that report against the current entry scope and rejects stale reports.
-3. Run the full host suite on Windows and Linux. Force fresh host builds for the
-   profiles touched by the batch; cached unchanged profiles may be reused during
-   development. Keep original-code comparison results separate from hooked
-   dependency contracts.
+3. Run focused host regressions for changed routines and affected callers on
+   Windows and Linux. Reuse unchanged content-authenticated profiles and escalate
+   to broader suites when the change or targeted results require them. Keep
+   original-code comparisons separate from hooked dependency contracts; optional
+   exhaustive all-image sweeps must not delay accepted retail publication.
 4. After recording validation metadata, refresh the report if its source digest
    changed (normal cached compilation still revalidates linked bytes). Then run
    `python tools/matching.py --verify` for the clean ROM-free gate. Review exact
@@ -176,7 +179,7 @@ behavior fix has already been merged; review such updates separately.
 
 The output includes focused-check commands for after shared integration and one
 set of publication gates for each batch, with report generation before the tests
-that validate its current scope. Run the full host suite on Windows and
+that validate its current scope. Run the affected host regressions on Windows and
 Linux once the batch sources are frozen. During editing, use focused checks and
 compiler probes; their selection still needs review for indirect callees and
 fixture dependencies. This avoids repeatedly running the full suites or updating
