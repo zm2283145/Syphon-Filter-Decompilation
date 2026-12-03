@@ -3,13 +3,23 @@
 
 int16_t gMoveRequestCount;
 int16_t SfCameraInitHalfword;
+uint32_t sf_lower_damage_destroy_hook_word;
+int16_t gLevelSpecificNpcID;
+int16_t gLevelSpecificNpcID2;
+int32_t npcList[64];
+uint8_t gCobjDummySector_Gobj[64];
+uint8_t SfDamageInitByte_801167E4;
+uint8_t SfDamageInitByte_801167E0;
+int16_t SfRadarNpcIds[8];
+int32_t SfRadarNpcWords[8];
+int32_t gPhysicsGravityAcceleration[3];
 void * SfLevelEOLCallback;
 void * SfLevelObjectiveInstructionsCallback;
 void * gObjectMovieDoneCallback;
 void * SfObjectQuipObjectCallback;
 void * SfObjectSpecialObjectCallback;
 void * SfObjectSpecialAmbientCallback;
-int32_t SfMovementInitWord;
+uint8_t *SfMovementInitWord;
 int32_t SfNpcDebugNoDamageFlag;
 uint8_t SfSoundExciteShootByte;
 SfOffset4 SfVelocityResetTemplate;
@@ -236,13 +246,6 @@ void TextRemoveString(int32_t a0)
     args[0] = (uint32_t)(uintptr_t)a0;
     (void)sf_draft_call(0x80086018u, 1u, args);
 }
-int32_t ObjectInvisibleMatchToRefID(int32_t a0, int32_t a1)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    return (int32_t)(uintptr_t)sf_draft_call(0x8002A528u, 2u, args);
-}
 int32_t JoystickGobjIsInPureStrafe(void * a0)
 {
     uint32_t args[1];
@@ -373,12 +376,6 @@ void EGSDisplayGetSectorRotBoxList(void * a0, uint32_t * a1, uint8_t ** a2)
     args[1] = (uint32_t)(uintptr_t)a1;
     args[2] = (uint32_t)(uintptr_t)a2;
     (void)sf_draft_call(0x800CCA38u, 3u, args);
-}
-void NPCInitHotBoxGenerator(int32_t a0)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    (void)sf_draft_call(0x8005FCC8u, 1u, args);
 }
 void TextAddMarker(int32_t a0, void * a1, int32_t a2, int32_t a3)
 {
@@ -674,12 +671,6 @@ void CobjAddBulletCollisionBoxGobj(void * a0, int32_t a1, int32_t a2, int32_t a3
     args[3] = (uint32_t)(uintptr_t)a3;
     (void)sf_draft_call(0x80073CD8u, 4u, args);
 }
-void CobjRemoveBulletCollisionBoxGobj(void * a0)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    (void)sf_draft_call(0x80073DF8u, 1u, args);
-}
 void WeaponAddAmmo(int32_t a0, int32_t a1)
 {
     uint32_t args[2];
@@ -757,13 +748,6 @@ void CollisionDetectorInitParams(void * a0, int32_t a1, int32_t a2)
     args[1] = (uint32_t)(uintptr_t)a1;
     args[2] = (uint32_t)(uintptr_t)a2;
     (void)sf_draft_call(0x8006E28Cu, 3u, args);
-}
-uint8_t CollisionGobjGetInfo(void * a0, void * a1)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    return (uint8_t)(uintptr_t)sf_draft_call(0x8006E084u, 2u, args);
 }
 void SysSoundQueueXA(int32_t a0, int32_t a1)
 {
@@ -848,4 +832,82 @@ void iTextDeleteString(void * a0)
     uint32_t args[1];
     args[0] = (uint32_t)(uintptr_t)a0;
     (void)sf_draft_call(0x80087660u, 1u, args);
+}
+
+/* Host call boundaries for the movement update callees (SIPHON.MAP iMovementUpdate*, AnimateProcess). */
+int32_t sub_800498B4(void)
+{
+    return (int32_t)sf_draft_call(0x800498B4u, 0u, 0);
+}
+void sub_80049B24(void)
+{
+    (void)sf_draft_call(0x80049B24u, 0u, 0);
+}
+int32_t sub_80049DCC(void)
+{
+    return (int32_t)sf_draft_call(0x80049DCCu, 0u, 0);
+}
+void sub_80049E1C(void)
+{
+    (void)sf_draft_call(0x80049E1Cu, 0u, 0);
+}
+int32_t sub_8007E314(uint8_t mode)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)mode;
+    return (int32_t)sf_draft_call(0x8007E314u, 1u, args);
+}
+int32_t npcRequestKneel(uint8_t *gobj)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)gobj;
+    return (int32_t)sf_draft_call(0x80058FC0u, 1u, args);
+}
+int32_t npcRequestKneelRelease(uint8_t *gobj)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)gobj;
+    return (int32_t)sf_draft_call(0x80059108u, 1u, args);
+}
+void SfCobjRemoveGobjFromList(void *gobj, void *list)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)gobj;
+    args[1] = (uint32_t)(uintptr_t)list;
+    (void)sf_draft_call(0x80073C44u, 2u, args);
+}
+void NPCInitSlot(uint8_t *gobj, int32_t slot)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)gobj;
+    args[1] = (uint32_t)slot;
+    (void)sf_draft_call(0x800654F4u, 2u, args);
+}
+uint8_t *ParticlePoolAllocate(int32_t count, int32_t flags)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)count;
+    args[1] = (uint32_t)flags;
+    return (uint8_t *)(uintptr_t)sf_draft_call(0x8004C0E8u, 2u, args);
+}
+void ParticleStart(uint8_t *particle, int32_t count)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)particle;
+    args[1] = (uint32_t)count;
+    (void)sf_draft_call(0x8004C7B0u, 2u, args);
+}
+void sub_80048B0C(uint8_t *gobj)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)gobj;
+    (void)sf_draft_call(0x80048B0Cu, 1u, args);
+}
+int32_t MovementGobjUpdatePosition(uint8_t *gobj, int32_t first, int32_t second)
+{
+    uint32_t args[3];
+    args[0] = (uint32_t)(uintptr_t)gobj;
+    args[1] = (uint32_t)first;
+    args[2] = (uint32_t)second;
+    return (int32_t)sf_draft_call(0x80048F3Cu, 3u, args);
 }
