@@ -1,0 +1,71 @@
+# Audio - VH/VB sound banks, MIDI blocks, XA index, movies (SF1)
+
+**Confidence:** VH header/patching high (`SoundRegisterVABPartly` prototype 0x800BA524),
+MIDI block high (`SoundRegisterMIDI` 0x800BA8E0), XA index medium, sound-event entry
+fields low. Engine source file: `s/sound.c` (Eidetic sound layer over libsnd).
+
+## Files
+| Where | Content |
+|---|---|
+| `SLF.RFF` (each FOG) | level sound banks, chained HOGs - layout in [RFF.md](RFF.md) |
+| `COMMON\BEEPSX.VH` + `BEEPSX.VB` | menu/UI bank (`SysInitMenuSoundBank`) |
+| `COMMON\INGAME.XH` | index of `XA\INGAME.XA` |
+| `XA\INGAME.XA` | XA-ADPCM speech/music, Mode 2 Form 2, multi-channel interleave (standard) |
+| `CUT\*.STR`, `SOL\*.STR`, `EOL\*.STR` | MDEC video with XA audio (standard STR v2, `MOVIE.OVL`); SOL = start of level, EOL = end of level, CUT = cut-scenes |
+| `COMMON\*.DEM` | attract-mode demo recordings (controller input, 3960 bytes each) - not audio |
+
+Bank names inside SLF: `AM` (ambient), `MUSIC`, `PL` (player), `RC` (radio/comms?),
+plus level-specific ones; `SysInitSound` puts `PL/AM/RC/MUSIC` into slots 0/1/2/3.
+
+## .VB
+Plain VAB body (SPU ADPCM sample data, 16-byte blocks), uploaded with
+`SsVabTransBody` / `SsVabTransBodyPartly`. Standard - not re-derived.
+
+## .VH - VAB header with an Eidetic prefix and event table
+A standard Sony VAB header (`pBAV`, 0x20 bytes + programs + tones + VAG size table) whose
+first 16 bytes are re-used:
+
+| Off | On disc | Patched before `SsVabOpenHeadSticky` |
+|---|---|---|
+| 0x00 | 4-char bank tag (`AM03`, `PL03`, `RC03`, `BEEP`, level name for MUSIC e.g. `park`) | `'pBAV'` (0x56414270) |
+| 0x04 | offset of the sound-event table (from VH start) | 7 (VAB version) |
+| 0x08 | VAB id, -1 = take a free slot 8..15 | VAB id returned by libsnd |
+| 0x0C | u8 number of sound events | (VAB `fsize`, unused) |
+| 0x10.. | standard VAB header (`0xEEEE`, ps, ts, vs, mvol, pan, ...) | unchanged |
+
+Sound-event table: `count` entries of 24 bytes, saved and restored around the libsnd
+call. Byte 0 bits 0-4 = event type; after registration byte 2 is set to the VAB slot and,
+except for types 2 and 7-10, byte 3 = byte 7. The remaining fields (program/tone, volume,
+pitch, priority?) are used by `PlaySoundVolPan*`, `SetSound*` - not decoded.
+
+## .MMD / MIDI section - sequence block
+Used for `MI.MMD` in the VH HOG and for the third section of `SLF.RFF`
+(`SoundRegisterMIDI`):
+
+| Off | Field |
+|---|---|
+| 0x00 | 4-char tag (`MI03`, `park`) |
+| 0x04 | s16: 0 = single SEQ (`SsSeqOpen`), else SEP (`SsSepOpen`) |
+| 0x06 | s16 number of sequences in the SEP |
+| 0x08 | 4-char tag of the VAB bank the sequences play on (`FindSoundBlockByID`) |
+| 0x0C | runtime: libsnd access number |
+| 0x10 | standard Sony SEQ/SEP data (`pQES`) |
+
+Every sequence gets `SoundSeqCallback` as libsnd mark callback (music excite levels,
+`SysSetMusicExciteLevel`).
+
+## INGAME.XH - XA index
+| Off | Field |
+|---|---|
+| 0x00 | u32 tag (`MGNI` on disc = "INGM") |
+| 0x04 | char[] path of the XA file (`\XA\INGAME.XA;1`), resolved by `WhereIsThisFilePlease` |
+| 0x84 | runtime: CD position of the XA file |
+| 0x88 | u32[34] offsets (sectors, ascending) into the XA file - one per clip group |
+
+Clip selection uses `xaLevelStartIndex` (per-level base) plus channel numbers
+(`SysPlayXA`, `PlayXA`, `NPCPlayRandXA`); exact clip/channel table not decoded.
+
+## Open questions
+- Sound-event entry fields; mapping of `PlaySoundVolPanByID` IDs to events.
+- XH table semantics (sector start per channel group?) and the 0x80-byte gap.
+- DEM record layout.

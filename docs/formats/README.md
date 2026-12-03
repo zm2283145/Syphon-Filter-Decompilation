@@ -27,12 +27,12 @@ python tools/assets/rff.py local/assets/sf1/fogx/PARK/DLF.RFF -x local/assets/sf
 | - `DLF.RFF` | level data image (overlay, levdata, world BIN, models, anims, terrain cache) | [RFF.md](RFF.md) | header done |
 | - `WLDEMD.HOG` | world sectors `*.EMD` | [HOG.md](HOG.md), [EMD.md](EMD.md) | done |
 | - `VRAM.HOG`, `VRAM1.HOG` | streamed texture pages | [VRAM.md](VRAM.md) | done |
-| - `<LEVEL>.BIN`, `<LEVEL>.DAT` | world/object tables, level parameters | [LEVEL.md](LEVEL.md) | in progress |
+| - `<LEVEL>.BIN`, `<LEVEL>.DAT` | world/object tables, level parameters | [LEVEL.md](LEVEL.md) | partial |
 | - `MENU.HOG` | TIMs + `WEAPDESC.TXT` | [HOG.md](HOG.md), [TIM.md](TIM.md) | done |
 | - `*.OVL` | code overlays | - | code |
 | `COMMON\INTRFACE.HOG`, `SPFX.HOG`, `TITLE.HOG` | TIM archives | [TIM.md](TIM.md) | done |
 | `COMMON\PCHAN.HOG` | player animations `*.HAN/*.UPR/*.LWR` | [ANIM.md](ANIM.md) | done |
-| `COMMON\BEEPSX.VH/.VB` | menu sound bank (Eidetic VH + SPU ADPCM VB) | [AUDIO.md](AUDIO.md) | in progress |
+| `COMMON\BEEPSX.VH/.VB` | menu sound bank (Eidetic VH + SPU ADPCM VB) | [AUDIO.md](AUDIO.md) | done (events open) |
 | `COMMON\*.DEM` | attract-mode demo input recordings (3960 bytes) | [AUDIO.md](AUDIO.md) (misc) | identified |
 | `COMMON\INGAME.XH` | XA index for `XA\INGAME.XA` | [AUDIO.md](AUDIO.md) | identified |
 | `XA\INGAME.XA` | interleaved XA-ADPCM (Form 2) | Sony XA | standard |
@@ -51,8 +51,8 @@ python tools/assets/rff.py local/assets/sf1/fogx/PARK/DLF.RFF -x local/assets/sf
 | World sectors EMD | high (tables partly open) | - | - |
 | Models GMD / HMD | high | - | - |
 | Animations HAN/UPR/LWR | high | - | - |
-| Level BIN / DAT | partial | - | - |
-| Audio VH/VB/MMD/XA | partial | - | - |
+| Level BIN / DAT | medium (header high, records partial) | - | - |
+| Audio VH/VB/MMD/XA | medium (bank structure high, event fields open) | - | - |
 | STR / XA | standard | - | - |
 
 ## Tools (`tools/assets/`)
@@ -67,5 +67,6 @@ python tools/assets/rff.py local/assets/sf1/fogx/PARK/DLF.RFF -x local/assets/sf
 | `tim.py` | TIM listing and PNG conversion |
 | `vram.py` | rebuild level VRAM from VLF/VRAM HOG, render pages |
 | `psximg.py` | shared colour / TIM / PNG helpers |
+
 
 
