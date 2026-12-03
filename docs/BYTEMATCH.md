@@ -87,6 +87,79 @@ the main-core byte denominator remain unchanged.
   and relocation-masked signatures. It is a second category on existing core
   units, so `core` totals and percentages are unchanged.
 
+SDK library runs in link order (start-end exclusive, library, functions):
+
+```text
+800E3D80-800E3F24 LIBSN         4 fns  PClseek .. __do_global_dtors
+800E3F24-800E3F54 LIBAPI        3 fns  InitHeap .. ExitCriticalSection
+800E3F54-800E4164 LIBETC        1 fns  VSync .. VSync
+800E4164-800E4184 LIBAPI        2 fns  ChangeClearPAD .. ChangeClearRCnt
+800E4184-800E484C LIBETC       10 fns  ResetCallback .. SetIntrMask
+800E484C-800E4894 LIBAPI        4 fns  _96_remove .. HookEntryInt
+800E4894-800E4C84 LIBETC        4 fns  startIntrVSync .. GetVideoMode
+800E4C84-800E8024 LIBGPU       41 fns  ResetGraph .. SetDrawMove
+800E8024-800EA3A4 LIBGS        37 fns  GsSortGLine .. GsGetLw
+800EA3A4-800EC384 LIBGTE       65 fns  rsin .. _patch_gte
+800EC384-800EC394 LIBAPI        1 fns  FlushCache .. FlushCache
+800EC394-800EC84C LIBGTE        4 fns  TransRot_32 .. ApplyTransposeMatrixLV
+800EC84C-800ED284 LIBC2        15 fns  puts .. memmove
+800ED284-800ED404 LIBCD         2 fns  StSetRing .. CdInit
+800ED404-800ED414 LIBAPI        1 fns  DeliverEvent .. DeliverEvent
+800ED414-800EFC74 LIBCD        34 fns  CdStatus .. CdSearchFile
+800EFC74-800F01E4 LIBC2         1 fns  strncmp .. strncmp
+800F01E4-800F1624 LIBCD        16 fns  CdReadBreak .. StCdInterrupt
+800F1624-800F17C4 LIBSPU        1 fns  SpuClearReverbWorkArea .. SpuClearReverbWorkArea
+800F17C4-800F17D4 LIBAPI        1 fns  WaitEvent .. WaitEvent
+800F17D4-800F2474 LIBSPU       13 fns  _spu_init .. SpuStart
+800F2474-800F2494 LIBAPI        2 fns  OpenEvent .. EnableEvent
+800F2494-800F2750 LIBSPU        3 fns  _SpuDataCallback .. _SpuIsInAllocateArea_
+800F2750-800F2BC4 LIBSND       10 fns  SsSeqClose .. SsInit
+800F2BC4-800F2BE4 LIBSPU        1 fns  SpuInit .. SpuInit
+800F2BE4-800F59B4 LIBSND       53 fns  SsSetLoop .. SsQuit
+800F59B4-800F5A34 LIBSPU        1 fns  SpuQuit .. SpuQuit
+800F5A34-800F5A54 LIBAPI        2 fns  CloseEvent .. DisableEvent
+800F5A54-800F5D24 LIBSND        5 fns  _SsSndSetReplayMode .. SsSetSerialAttr
+800F5D24-800F60A4 LIBSPU        1 fns  SpuSetCommonAttr .. SpuSetCommonAttr
+800F60A4-800F6404 LIBSND        3 fns  SsSetMVol .. SsStart2
+800F6404-800F67E4 LIBAPI        5 fns  SetRCnt .. ResetRCnt
+800F67E4-800F7F94 LIBSND       23 fns  _SsSndCrescendo .. SsUtAllKeyOff
+800F7F94-800F8794 LIBSPU        3 fns  SpuSetVoiceAttr .. _spu_pitch2note
+800F8794-800F90F4 LIBSND        7 fns  SsUtChangeADSR .. SsUtSetReverbDelay
+800F90F4-800F9AA4 LIBSPU        2 fns  SpuSetReverbModeParam .. _spu_setReverbAttr
+800F9AA4-800F9BE4 LIBSND        3 fns  SsUtSetReverbDepth .. SsUtGetReverbType
+800F9BE4-800F9CB4 LIBSPU        1 fns  SpuSetReverb .. SpuSetReverb
+800F9CB4-800FA0D4 LIBSND        8 fns  SsUtSetReverbFeedback .. SsUtSetVVol
+800FA0D4-800FA134 LIBSPU        1 fns  SpuGetVoiceVolume .. SpuGetVoiceVolume
+800FA134-800FA7B4 LIBSND        4 fns  _SsVmDoAllocate .. _SsVmFlush
+800FA7B4-800FACB4 LIBSPU        5 fns  SpuSetNoiseVoice .. SpuGetVoiceEnvelope
+800FACB4-800FB004 LIBSND        1 fns  _SsVmInit .. _SsVmInit
+800FB004-800FB0A4 LIBSPU        3 fns  SpuInitMalloc .. _spu_getInTransfer
+800FB0A4-800FC264 LIBSND       10 fns  _SsVmKeyOn .. vmNoiseOn
+800FC264-800FC2B4 LIBSPU        1 fns  SpuSetNoiseClock .. SpuSetNoiseClock
+800FC2B4-800FDC14 LIBSND       19 fns  vmNoiseOff .. SsVabClose
+800FDC14-800FDF94 LIBSPU        2 fns  SpuFree .. _spu_gcSPU
+800FDF94-800FE4A4 LIBSND        4 fns  SsVabOpenHeadSticky .. SsVabTransBody
+800FE4A4-800FE594 LIBSPU        3 fns  SpuWrite .. SpuSetTransferMode
+800FE594-800FE724 LIBSND        1 fns  SsVabTransBodyPartly .. SsVabTransBodyPartly
+800FE724-800FE7B4 LIBSPU        1 fns  SpuWritePartly .. SpuWritePartly
+800FE7B4-800FE7E4 LIBSND        1 fns  SsVabTransCompleted .. SsVabTransCompleted
+800FE7E4-800FE894 LIBSPU        1 fns  SpuIsTransferCompleted .. SpuIsTransferCompleted
+800FE894-800FE8A4 LIBAPI        1 fns  TestEvent .. TestEvent
+800FE8A4-800FEDD4 LIBSND-MOD    6 fns  SsQueueKeyOn .. SsVoiceCheck
+800FEDD4-800FEF24 LIBMATH       2 fns  (retail-only double compare 0x800FEDD4) .. __fixdfsi
+800FEF24-800FF3D4 LIBMATH       6 fns  _dbl_shift .. _err_math
+800FF3D4-800FF434 LIBDS         4 fns  DsSyncCallback .. DsDataCallback
+800FF434-801005E4 LIBPAD       21 fns  PadChkVsync .. _padWaitRXready
+801005E4-80100604 LIBAPI        2 fns  SysEnqIntRP .. SysDeqIntRP
+80100604-80101BB4 LIBPAD       10 fns  _padSetAct .. PadInitDirect
+80101BB4-80101BC4 LIBC2         1 fns  bzero .. bzero
+80101BC4-80102114 LIBPAD        4 fns  _padInitDirSeq .. chkRC2wait
+80102114-801028A4 LIBAPI       25 fns  open .. _remove_ChgclrPAD
+```
+
+LIBSND-MOD marks six non-standard `Ss*` sound routines linked inside the
+libsnd/libspu block (probably a developer-modified libsnd object).
+
 Overlay Data remains in the per-overlay categories above.
 
 ## Regenerate and publish

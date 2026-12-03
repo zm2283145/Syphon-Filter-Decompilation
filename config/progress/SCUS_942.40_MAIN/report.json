@@ -4,11 +4,13 @@
     "total_code": "1076312",
     "matched_code": "25252",
     "matched_code_percent": 2.34616,
-    "total_data": "58564",
+    "total_data": "157636",
+    "matched_data": "21920",
+    "matched_data_percent": 13.905454,
     "total_functions": 2039,
     "matched_functions": 281,
     "matched_functions_percent": 13.781266,
-    "total_units": 472
+    "total_units": 501
   },
   "units": [
     {
@@ -20986,16 +20988,16 @@
     {
       "name": "core/__unrecovered_range_800E2360",
       "measures": {
-        "total_code": "8056",
+        "total_code": "6688",
         "matched_data_percent": 100.0,
-        "total_functions": 31,
+        "total_functions": 14,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "8056",
+          "size": "6688",
           "metadata": {}
         }
       ],
@@ -21083,108 +21085,6 @@
           "size": "1932",
           "metadata": {},
           "address": "4756"
-        },
-        {
-          "name": "sub_800E3D80",
-          "size": "36",
-          "metadata": {},
-          "address": "6688"
-        },
-        {
-          "name": "sub_800E3DA4",
-          "size": "168",
-          "metadata": {},
-          "address": "6724"
-        },
-        {
-          "name": "sub_800E3E4C",
-          "size": "112",
-          "metadata": {},
-          "address": "6892"
-        },
-        {
-          "name": "sub_800E3EBC",
-          "size": "120",
-          "metadata": {},
-          "address": "7004"
-        },
-        {
-          "name": "EnterCriticalSection",
-          "size": "16",
-          "metadata": {},
-          "address": "7124"
-        },
-        {
-          "name": "ExitCriticalSection",
-          "size": "16",
-          "metadata": {},
-          "address": "7140"
-        },
-        {
-          "name": "VSync",
-          "size": "528",
-          "metadata": {},
-          "address": "7156"
-        },
-        {
-          "name": "sub_800E4164",
-          "size": "16",
-          "metadata": {},
-          "address": "7684"
-        },
-        {
-          "name": "ChangeClearRCnt",
-          "size": "16",
-          "metadata": {},
-          "address": "7700"
-        },
-        {
-          "name": "ResetCallback",
-          "size": "48",
-          "metadata": {},
-          "address": "7716"
-        },
-        {
-          "name": "InterruptCallback",
-          "size": "48",
-          "metadata": {},
-          "address": "7764"
-        },
-        {
-          "name": "DMACallback",
-          "size": "48",
-          "metadata": {},
-          "address": "7812"
-        },
-        {
-          "name": "VSyncCallback",
-          "size": "52",
-          "metadata": {},
-          "address": "7860"
-        },
-        {
-          "name": "VSyncCallbacks",
-          "size": "8",
-          "metadata": {},
-          "address": "7912"
-        },
-        {
-          "name": "sub_800E4250",
-          "size": "40",
-          "metadata": {},
-          "address": "7920"
-        },
-        {
-          "name": "sub_800E4278",
-          "size": "48",
-          "metadata": {},
-          "address": "7960"
-        },
-        {
-          "name": "sub_800E42A8",
-          "size": "48",
-          "metadata": {},
-          "address": "8008"
         }
       ],
       "metadata": {
@@ -21192,6 +21092,135 @@
         "source_path": "src/xport",
         "progress_categories": [
           "core"
+        ]
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_800E3D80",
+      "measures": {
+        "total_code": "1368",
+        "matched_data_percent": 100.0,
+        "total_functions": 17,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1368",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "sub_800E3D80",
+          "size": "36",
+          "metadata": {},
+          "address": "0"
+        },
+        {
+          "name": "sub_800E3DA4",
+          "size": "168",
+          "metadata": {},
+          "address": "36"
+        },
+        {
+          "name": "sub_800E3E4C",
+          "size": "112",
+          "metadata": {},
+          "address": "204"
+        },
+        {
+          "name": "sub_800E3EBC",
+          "size": "120",
+          "metadata": {},
+          "address": "316"
+        },
+        {
+          "name": "EnterCriticalSection",
+          "size": "16",
+          "metadata": {},
+          "address": "436"
+        },
+        {
+          "name": "ExitCriticalSection",
+          "size": "16",
+          "metadata": {},
+          "address": "452"
+        },
+        {
+          "name": "VSync",
+          "size": "528",
+          "metadata": {},
+          "address": "468"
+        },
+        {
+          "name": "sub_800E4164",
+          "size": "16",
+          "metadata": {},
+          "address": "996"
+        },
+        {
+          "name": "ChangeClearRCnt",
+          "size": "16",
+          "metadata": {},
+          "address": "1012"
+        },
+        {
+          "name": "ResetCallback",
+          "size": "48",
+          "metadata": {},
+          "address": "1028"
+        },
+        {
+          "name": "InterruptCallback",
+          "size": "48",
+          "metadata": {},
+          "address": "1076"
+        },
+        {
+          "name": "DMACallback",
+          "size": "48",
+          "metadata": {},
+          "address": "1124"
+        },
+        {
+          "name": "VSyncCallback",
+          "size": "52",
+          "metadata": {},
+          "address": "1172"
+        },
+        {
+          "name": "VSyncCallbacks",
+          "size": "8",
+          "metadata": {},
+          "address": "1224"
+        },
+        {
+          "name": "sub_800E4250",
+          "size": "40",
+          "metadata": {},
+          "address": "1232"
+        },
+        {
+          "name": "sub_800E4278",
+          "size": "48",
+          "metadata": {},
+          "address": "1272"
+        },
+        {
+          "name": "sub_800E42A8",
+          "size": "48",
+          "metadata": {},
+          "address": "1320"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport",
+        "progress_categories": [
+          "core",
+          "sdk"
         ]
       }
     },
@@ -21230,7 +21259,8 @@
         "complete": false,
         "source_path": "src/recovered/sdk_scalar_getters.c",
         "progress_categories": [
-          "core"
+          "core",
+          "sdk"
         ]
       }
     },
@@ -21292,7 +21322,8 @@
         "complete": false,
         "source_path": "src/xport",
         "progress_categories": [
-          "core"
+          "core",
+          "sdk"
         ]
       }
     },
@@ -21331,7 +21362,8 @@
         "complete": false,
         "source_path": "src/recovered/audio_video_scalars.c",
         "progress_categories": [
-          "core"
+          "core",
+          "sdk"
         ]
       }
     },
@@ -21639,7 +21671,8 @@
         "complete": false,
         "source_path": "src/xport",
         "progress_categories": [
-          "core"
+          "core",
+          "sdk"
         ]
       }
     },
@@ -21678,7 +21711,8 @@
         "complete": false,
         "source_path": "src/recovered/sdk_frame.c",
         "progress_categories": [
-          "core"
+          "core",
+          "sdk"
         ]
       }
     },
@@ -22190,7 +22224,8 @@
         "complete": false,
         "source_path": "src/xport",
         "progress_categories": [
-          "core"
+          "core",
+          "sdk"
         ]
       }
     },
@@ -22229,7 +22264,8 @@
         "complete": false,
         "source_path": "src/recovered/sdk_scalar_getters.c",
         "progress_categories": [
-          "core"
+          "core",
+          "sdk"
         ]
       }
     },
@@ -23197,7 +23233,8 @@
         "complete": false,
         "source_path": "src/xport",
         "progress_categories": [
-          "core"
+          "core",
+          "sdk"
         ]
       }
     },
@@ -23236,7 +23273,8 @@
         "complete": false,
         "source_path": "src/recovered/upstream_named_reuse.c",
         "progress_categories": [
-          "core"
+          "core",
+          "sdk"
         ]
       }
     },
@@ -23730,7 +23768,8 @@
         "complete": false,
         "source_path": "src/xport",
         "progress_categories": [
-          "core"
+          "core",
+          "sdk"
         ]
       }
     },
@@ -26532,6 +26571,757 @@
           "overlay_whouse"
         ]
       }
+    },
+    {
+      "name": "main_data/rdata_80010000",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "14604",
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".rdata",
+          "size": "14604",
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport",
+        "progress_categories": [
+          "main_data"
+        ]
+      }
+    },
+    {
+      "name": "main_data/gEGSMathIdentityMatrix",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "32",
+        "matched_data": "32",
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".rdata",
+          "size": "32",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/data/egs_math_identity.c",
+        "progress_categories": [
+          "main_data"
+        ]
+      }
+    },
+    {
+      "name": "main_data/rdata_8001392C",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "16",
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".rdata",
+          "size": "16",
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport",
+        "progress_categories": [
+          "main_data"
+        ]
+      }
+    },
+    {
+      "name": "main_data/gEGSZeroVector",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "16",
+        "matched_data": "16",
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".rdata",
+          "size": "16",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/data/egs_math_vectors.c",
+        "progress_categories": [
+          "main_data"
+        ]
+      }
+    },
+    {
+      "name": "main_data/gEGSUnitVectorX",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "16",
+        "matched_data": "16",
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".rdata",
+          "size": "16",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/data/egs_math_vectors.c",
+        "progress_categories": [
+          "main_data"
+        ]
+      }
+    },
+    {
+      "name": "main_data/gEGSUnitVectorY",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "16",
+        "matched_data": "16",
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".rdata",
+          "size": "16",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/data/egs_math_vectors.c",
+        "progress_categories": [
+          "main_data"
+        ]
+      }
+    },
+    {
+      "name": "main_data/gEGSUnitVectorZ",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "16",
+        "matched_data": "16",
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".rdata",
+          "size": "16",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/data/egs_math_vectors.c",
+        "progress_categories": [
+          "main_data"
+        ]
+      }
+    },
+    {
+      "name": "main_data/rdata_8001397C",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "3072",
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".rdata",
+          "size": "3072",
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport",
+        "progress_categories": [
+          "main_data"
+        ]
+      }
+    },
+    {
+      "name": "main_data/data_801028A4",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "5728",
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".data",
+          "size": "5728",
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport",
+        "progress_categories": [
+          "main_data"
+        ]
+      }
+    },
+    {
+      "name": "main_data/gPhysicsGravityAcceleration",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "16",
+        "matched_data": "16",
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".data",
+          "size": "16",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/data/physics_boxes.c",
+        "progress_categories": [
+          "main_data"
+        ]
+      }
+    },
+    {
+      "name": "main_data/gBoxStand",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "32",
+        "matched_data": "32",
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".data",
+          "size": "32",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/data/physics_boxes.c",
+        "progress_categories": [
+          "main_data"
+        ]
+      }
+    },
+    {
+      "name": "main_data/gBoxKneel",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "32",
+        "matched_data": "32",
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".data",
+          "size": "32",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/data/physics_boxes.c",
+        "progress_categories": [
+          "main_data"
+        ]
+      }
+    },
+    {
+      "name": "main_data/gBoxCrouch",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "32",
+        "matched_data": "32",
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".data",
+          "size": "32",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/data/physics_boxes.c",
+        "progress_categories": [
+          "main_data"
+        ]
+      }
+    },
+    {
+      "name": "main_data/gBoxRoll",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "32",
+        "matched_data": "32",
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".data",
+          "size": "32",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/data/physics_boxes.c",
+        "progress_categories": [
+          "main_data"
+        ]
+      }
+    },
+    {
+      "name": "main_data/data_80103F94",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "46612",
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".data",
+          "size": "46612",
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport",
+        "progress_categories": [
+          "main_data"
+        ]
+      }
+    },
+    {
+      "name": "main_data/rsin_tbl",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "2064",
+        "matched_data": "2064",
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".data",
+          "size": "2064",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/data/libgte_rsin_tbl.c",
+        "progress_categories": [
+          "main_data"
+        ]
+      }
+    },
+    {
+      "name": "main_data/SQRT",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "384",
+        "matched_data": "384",
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".data",
+          "size": "384",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/data/libgte_sqrt.c",
+        "progress_categories": [
+          "main_data"
+        ]
+      }
+    },
+    {
+      "name": "main_data/data_8010FF38",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "1216",
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".data",
+          "size": "1216",
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport",
+        "progress_categories": [
+          "main_data"
+        ]
+      }
+    },
+    {
+      "name": "main_data/rcossin_tbl",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "16384",
+        "matched_data": "16384",
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".data",
+          "size": "16384",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/data/libgte_rcossin_tbl.c",
+        "progress_categories": [
+          "main_data"
+        ]
+      }
+    },
+    {
+      "name": "main_data/ratan_tbl",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "2064",
+        "matched_data": "2064",
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".data",
+          "size": "2064",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/data/libgte_ratan_tbl.c",
+        "progress_categories": [
+          "main_data"
+        ]
+      }
+    },
+    {
+      "name": "main_data/data_80114C08",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "1420",
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".data",
+          "size": "1420",
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport",
+        "progress_categories": [
+          "main_data"
+        ]
+      }
+    },
+    {
+      "name": "main_data/_spu_voice_centerNote",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "48",
+        "matched_data": "48",
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".data",
+          "size": "48",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/data/libspu_voice_center_note.c",
+        "progress_categories": [
+          "main_data"
+        ]
+      }
+    },
+    {
+      "name": "main_data/data_801151C4",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "1060",
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".data",
+          "size": "1060",
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport",
+        "progress_categories": [
+          "main_data"
+        ]
+      }
+    },
+    {
+      "name": "main_data/_spu_rev_startaddr",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "48",
+        "matched_data": "48",
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".data",
+          "size": "48",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/data/libspu_rev_startaddr.c",
+        "progress_categories": [
+          "main_data"
+        ]
+      }
+    },
+    {
+      "name": "main_data/data_80115618",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "416",
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".data",
+          "size": "416",
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport",
+        "progress_categories": [
+          "main_data"
+        ]
+      }
+    },
+    {
+      "name": "main_data/_spu_rev_param",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "688",
+        "matched_data": "688",
+        "matched_data_percent": 100.0,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".data",
+          "size": "688",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/data/libspu_rev_param.c",
+        "progress_categories": [
+          "main_data"
+        ]
+      }
+    },
+    {
+      "name": "main_data/data_80115A68",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "512",
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".data",
+          "size": "512",
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport",
+        "progress_categories": [
+          "main_data"
+        ]
+      }
+    },
+    {
+      "name": "main_data/sdata_80115C68",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "2496",
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".sdata",
+          "size": "2496",
+          "metadata": {}
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport",
+        "progress_categories": [
+          "main_data"
+        ]
+      }
     }
   ],
   "version": 2,
@@ -26549,7 +27339,7 @@
         "matched_functions": 257,
         "matched_functions_percent": 12.914573,
         "complete_data_percent": 100.0,
-        "total_units": 384
+        "total_units": 385
       }
     },
     {
@@ -26772,6 +27562,36 @@
         "matched_functions": 3,
         "matched_functions_percent": 75.0,
         "total_units": 7
+      }
+    },
+    {
+      "id": "main_data",
+      "name": "Main executable data",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code_percent": 100.0,
+        "total_data": "99072",
+        "matched_data": "21920",
+        "matched_data_percent": 22.125322,
+        "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
+        "total_units": 28
+      }
+    },
+    {
+      "id": "sdk",
+      "name": "Sony PsyQ SDK library code (main executable)",
+      "measures": {
+        "fuzzy_match_percent": 0.14634302,
+        "total_code": "125732",
+        "matched_code": "184",
+        "matched_code_percent": 0.14634301,
+        "matched_data_percent": 100.0,
+        "total_functions": 391,
+        "matched_functions": 5,
+        "matched_functions_percent": 1.2787724,
+        "complete_data_percent": 100.0,
+        "total_units": 11
       }
     }
   ]

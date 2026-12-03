@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "c9c96818fcc563dd281511789a25e0e7cacac4061096d983bb84571c83ef68b6",
+  "source_digest": "3973db9be13c8618626e8cc2cf02a2e0b577475d10408fe1f9a8caec98d73fac",
   "functions": [
     {
       "name": "CameraGetDisplay",
@@ -3382,7 +3382,7 @@
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "c9c96818fcc563dd281511789a25e0e7cacac4061096d983bb84571c83ef68b6",
+    "source_digest": "3973db9be13c8618626e8cc2cf02a2e0b577475d10408fe1f9a8caec98d73fac",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
@@ -3921,7 +3921,7 @@
       "maspsx_commit": "2ef6e9cdd32a08d63955bd1982cb07d2c9e912fc",
       "worker": {
         "overlay_matching.py": "6a7c22ab30651b78d2f48459f74b7f7bd5e53dc7445e18bc275bca57de1d29f7",
-        "matching.py": "262fa0fd3348876fccda1d8fd788e3fe7de759792a27d25aee8c29948eea1f3b",
+        "matching.py": "17c9887e5590194061ee09d7550bcdc869a481794eda909028e68b9f0c27b9d5",
         "matching_cache.py": "aedef9e9ed28b8d37ff572f53f02d065c32e6ab0a7993b347e2bdc5b976bef0f",
         "elf32.py": "9d7b9609bd332f61aceaf1bcf42b4a312b2a4837a5723bc0848b96f3820b9b2c",
         "maspsx_adapter.py": "d24837207719df5f8a12b462c470e3945edd9760fda41093046066c200a541c4"
@@ -5658,5 +5658,196 @@
       }
     ],
     "complete": true
+  },
+  "main_data": {
+    "objects": [
+      {
+        "name": "gEGSMathIdentityMatrix",
+        "source_path": "src/data/egs_math_identity.c",
+        "address": "0x8001390C",
+        "target_size": 32,
+        "compiled_address": "0x8001390C",
+        "compiled_size": 32,
+        "compiled_sha256": "9f6665a8cdb2980ee185f3e931a1872ef4400ec18f79fd05036db36fbe7a1278",
+        "exact": true,
+        "compiled_artifact": "local/build/ps1/main_data/egs_math_identity/gEGSMathIdentityMatrix.bin"
+      },
+      {
+        "name": "gEGSZeroVector",
+        "source_path": "src/data/egs_math_vectors.c",
+        "address": "0x8001393C",
+        "target_size": 16,
+        "compiled_address": "0x8001393C",
+        "compiled_size": 16,
+        "compiled_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+        "exact": true,
+        "compiled_artifact": "local/build/ps1/main_data/egs_math_vectors/gEGSZeroVector.bin"
+      },
+      {
+        "name": "gEGSUnitVectorX",
+        "source_path": "src/data/egs_math_vectors.c",
+        "address": "0x8001394C",
+        "target_size": 16,
+        "compiled_address": "0x8001394C",
+        "compiled_size": 16,
+        "compiled_sha256": "0b7b95d56b8b82adcc8fc76349bd1dbbfcdf3857515e9045523ce70ec1436050",
+        "exact": true,
+        "compiled_artifact": "local/build/ps1/main_data/egs_math_vectors/gEGSUnitVectorX.bin"
+      },
+      {
+        "name": "gEGSUnitVectorY",
+        "source_path": "src/data/egs_math_vectors.c",
+        "address": "0x8001395C",
+        "target_size": 16,
+        "compiled_address": "0x8001395C",
+        "compiled_size": 16,
+        "compiled_sha256": "babe6c808271fe64a7dfbbbace8ad2af8d06bc89875c721edee6af2831802c4a",
+        "exact": true,
+        "compiled_artifact": "local/build/ps1/main_data/egs_math_vectors/gEGSUnitVectorY.bin"
+      },
+      {
+        "name": "gEGSUnitVectorZ",
+        "source_path": "src/data/egs_math_vectors.c",
+        "address": "0x8001396C",
+        "target_size": 16,
+        "compiled_address": "0x8001396C",
+        "compiled_size": 16,
+        "compiled_sha256": "a0e6a709ec7216fa2ecb33d85e628865e5d5b739802f7f2666569282692e405f",
+        "exact": true,
+        "compiled_artifact": "local/build/ps1/main_data/egs_math_vectors/gEGSUnitVectorZ.bin"
+      },
+      {
+        "name": "gPhysicsGravityAcceleration",
+        "source_path": "src/data/physics_boxes.c",
+        "address": "0x80103F04",
+        "target_size": 16,
+        "compiled_address": "0x80103F04",
+        "compiled_size": 16,
+        "compiled_sha256": "dd505cd014de734db4aa4500b839741a39b904e6b4ee872e82cb52e93058852d",
+        "exact": true,
+        "compiled_artifact": "local/build/ps1/main_data/physics_boxes/gPhysicsGravityAcceleration.bin"
+      },
+      {
+        "name": "gBoxStand",
+        "source_path": "src/data/physics_boxes.c",
+        "address": "0x80103F14",
+        "target_size": 32,
+        "compiled_address": "0x80103F14",
+        "compiled_size": 32,
+        "compiled_sha256": "b2d7de2427407f2b20c66da7ecc8190a3b034f43fb3c1e7bfdaf31a174b85b4e",
+        "exact": true,
+        "compiled_artifact": "local/build/ps1/main_data/physics_boxes/gBoxStand.bin"
+      },
+      {
+        "name": "gBoxKneel",
+        "source_path": "src/data/physics_boxes.c",
+        "address": "0x80103F34",
+        "target_size": 32,
+        "compiled_address": "0x80103F34",
+        "compiled_size": 32,
+        "compiled_sha256": "abbec19d899d9a41543cdf487a0091a83d7773380e07975e47aebf52206ee7fb",
+        "exact": true,
+        "compiled_artifact": "local/build/ps1/main_data/physics_boxes/gBoxKneel.bin"
+      },
+      {
+        "name": "gBoxCrouch",
+        "source_path": "src/data/physics_boxes.c",
+        "address": "0x80103F54",
+        "target_size": 32,
+        "compiled_address": "0x80103F54",
+        "compiled_size": 32,
+        "compiled_sha256": "a85d6f25347962a451e153b0f910202a7558079d0a9bdfe80701aa0d7165da97",
+        "exact": true,
+        "compiled_artifact": "local/build/ps1/main_data/physics_boxes/gBoxCrouch.bin"
+      },
+      {
+        "name": "gBoxRoll",
+        "source_path": "src/data/physics_boxes.c",
+        "address": "0x80103F74",
+        "target_size": 32,
+        "compiled_address": "0x80103F74",
+        "compiled_size": 32,
+        "compiled_sha256": "1a3a4923ab5c75aa35d1687934b756d54d518ebab5715751450bf78ef9dc622c",
+        "exact": true,
+        "compiled_artifact": "local/build/ps1/main_data/physics_boxes/gBoxRoll.bin"
+      },
+      {
+        "name": "rsin_tbl",
+        "source_path": "src/data/libgte_rsin_tbl.c",
+        "address": "0x8010F5A8",
+        "target_size": 2064,
+        "compiled_address": "0x8010F5A8",
+        "compiled_size": 2064,
+        "compiled_sha256": "f3c96402945a33c125f918b4487421c4798141c8b958927fd8437eecadc601d7",
+        "exact": true,
+        "compiled_artifact": "local/build/ps1/main_data/libgte_rsin_tbl/rsin_tbl.bin"
+      },
+      {
+        "name": "SQRT",
+        "source_path": "src/data/libgte_sqrt.c",
+        "address": "0x8010FDB8",
+        "target_size": 384,
+        "compiled_address": "0x8010FDB8",
+        "compiled_size": 384,
+        "compiled_sha256": "45ca1b7b619b33961c03c82243b8baf59fc50c49b4d7eefc94b76edbd417a5c8",
+        "exact": true,
+        "compiled_artifact": "local/build/ps1/main_data/libgte_sqrt/SQRT.bin"
+      },
+      {
+        "name": "rcossin_tbl",
+        "source_path": "src/data/libgte_rcossin_tbl.c",
+        "address": "0x801103F8",
+        "target_size": 16384,
+        "compiled_address": "0x801103F8",
+        "compiled_size": 16384,
+        "compiled_sha256": "b40c47b014ca8650c539760fd4c519cabce6f091628566ca0dd22318bb2c5b7a",
+        "exact": true,
+        "compiled_artifact": "local/build/ps1/main_data/libgte_rcossin_tbl/rcossin_tbl.bin"
+      },
+      {
+        "name": "ratan_tbl",
+        "source_path": "src/data/libgte_ratan_tbl.c",
+        "address": "0x801143F8",
+        "target_size": 2064,
+        "compiled_address": "0x801143F8",
+        "compiled_size": 2064,
+        "compiled_sha256": "423668b6164114405675398f08d4623fee2dad1a203d0e4958d4b70341969d02",
+        "exact": true,
+        "compiled_artifact": "local/build/ps1/main_data/libgte_ratan_tbl/ratan_tbl.bin"
+      },
+      {
+        "name": "_spu_voice_centerNote",
+        "source_path": "src/data/libspu_voice_center_note.c",
+        "address": "0x80115194",
+        "target_size": 48,
+        "compiled_address": "0x80115194",
+        "compiled_size": 48,
+        "compiled_sha256": "902f030d37a31c2e82d3f2758fa9af33f54df202dd9e39a7de2330f55b269255",
+        "exact": true,
+        "compiled_artifact": "local/build/ps1/main_data/libspu_voice_center_note/_spu_voice_centerNote.bin"
+      },
+      {
+        "name": "_spu_rev_startaddr",
+        "source_path": "src/data/libspu_rev_startaddr.c",
+        "address": "0x801155E8",
+        "target_size": 48,
+        "compiled_address": "0x801155E8",
+        "compiled_size": 48,
+        "compiled_sha256": "b03666c0d4596eaa8785785c5a7d71d458c5aa50c40a539c3ff67e9dbeb26112",
+        "exact": true,
+        "compiled_artifact": "local/build/ps1/main_data/libspu_rev_startaddr/_spu_rev_startaddr.bin"
+      },
+      {
+        "name": "_spu_rev_param",
+        "source_path": "src/data/libspu_rev_param.c",
+        "address": "0x801157B8",
+        "target_size": 688,
+        "compiled_address": "0x801157B8",
+        "compiled_size": 688,
+        "compiled_sha256": "f3b9a666c8361ebe2b3760f874955a70d2a232452446dce79c51c6f27f6217d5",
+        "exact": true,
+        "compiled_artifact": "local/build/ps1/main_data/libspu_rev_param/_spu_rev_param.bin"
+      }
+    ]
   }
 }

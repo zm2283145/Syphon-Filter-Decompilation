@@ -299,6 +299,10 @@ def compile_data_objects(config, spec, build, defines):
             if name not in bounds:
                 raise ValueError(f'{name}: expected one compiled data object label')
             value, length = bounds[name]
+            # The assembler pads each section to 16 bytes; that zero tail is not the object.
+            if item is group[-1] and size < length < size + 16 and value + length == start + section['size'] \
+                    and not any(section['data'][value - start + size:value - start + length]):
+                length = size
             data = section['data'][value - start:value - start + length]
             artifact = directory / (name + '.bin')
             artifact.write_bytes(data)

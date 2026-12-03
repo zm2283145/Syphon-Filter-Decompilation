@@ -60,8 +60,145 @@
         "LIBDS",
         "LIBPAD"
       ],
-      "evidence": "541 prototype SIPHON.MAP functions from PClseek/__SN_ENTRY_POINT through _remove_ChgclrPAD located in retail by relocation-masked signatures (457 unique, the rest placed by contiguity); per-library ranges in agents/_claims/SDK-RANGES.txt is the working list. Retail entry point 0x800E3DA4 is __SN_ENTRY_POINT. $Id strings: intr.c 1.75 (1997-02-07), sys.c 1.140 (1998-01-12), bios.c 1.86 (1997-03-28)."
+      "evidence": "541 prototype SIPHON.MAP functions from PClseek/__SN_ENTRY_POINT through _remove_ChgclrPAD located in retail by relocation-masked signatures (457 unique, the rest placed by contiguity); per-library ranges are listed in docs/BYTEMATCH.md. Retail entry point 0x800E3DA4 is __SN_ENTRY_POINT. $Id strings: intr.c 1.75 (1997-02-07), sys.c 1.140 (1998-01-12), bios.c 1.86 (1997-03-28)."
     }
   ],
-  "objects": []
+  "objects": [
+    {
+      "name": "gEGSMathIdentityMatrix",
+      "section": ".rdata",
+      "address": "0x8001390C",
+      "size": 32,
+      "target_sha256": "9f6665a8cdb2980ee185f3e931a1872ef4400ec18f79fd05036db36fbe7a1278",
+      "source_path": "src/data/egs_math_identity.c"
+    },
+    {
+      "name": "gEGSZeroVector",
+      "section": ".rdata",
+      "address": "0x8001393C",
+      "size": 16,
+      "target_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "source_path": "src/data/egs_math_vectors.c"
+    },
+    {
+      "name": "gEGSUnitVectorX",
+      "section": ".rdata",
+      "address": "0x8001394C",
+      "size": 16,
+      "target_sha256": "0b7b95d56b8b82adcc8fc76349bd1dbbfcdf3857515e9045523ce70ec1436050",
+      "source_path": "src/data/egs_math_vectors.c"
+    },
+    {
+      "name": "gEGSUnitVectorY",
+      "section": ".rdata",
+      "address": "0x8001395C",
+      "size": 16,
+      "target_sha256": "babe6c808271fe64a7dfbbbace8ad2af8d06bc89875c721edee6af2831802c4a",
+      "source_path": "src/data/egs_math_vectors.c"
+    },
+    {
+      "name": "gEGSUnitVectorZ",
+      "section": ".rdata",
+      "address": "0x8001396C",
+      "size": 16,
+      "target_sha256": "a0e6a709ec7216fa2ecb33d85e628865e5d5b739802f7f2666569282692e405f",
+      "source_path": "src/data/egs_math_vectors.c"
+    },
+    {
+      "name": "gPhysicsGravityAcceleration",
+      "section": ".data",
+      "address": "0x80103F04",
+      "size": 16,
+      "target_sha256": "dd505cd014de734db4aa4500b839741a39b904e6b4ee872e82cb52e93058852d",
+      "source_path": "src/data/physics_boxes.c"
+    },
+    {
+      "name": "gBoxStand",
+      "section": ".data",
+      "address": "0x80103F14",
+      "size": 32,
+      "target_sha256": "b2d7de2427407f2b20c66da7ecc8190a3b034f43fb3c1e7bfdaf31a174b85b4e",
+      "source_path": "src/data/physics_boxes.c"
+    },
+    {
+      "name": "gBoxKneel",
+      "section": ".data",
+      "address": "0x80103F34",
+      "size": 32,
+      "target_sha256": "abbec19d899d9a41543cdf487a0091a83d7773380e07975e47aebf52206ee7fb",
+      "source_path": "src/data/physics_boxes.c"
+    },
+    {
+      "name": "gBoxCrouch",
+      "section": ".data",
+      "address": "0x80103F54",
+      "size": 32,
+      "target_sha256": "a85d6f25347962a451e153b0f910202a7558079d0a9bdfe80701aa0d7165da97",
+      "source_path": "src/data/physics_boxes.c"
+    },
+    {
+      "name": "gBoxRoll",
+      "section": ".data",
+      "address": "0x80103F74",
+      "size": 32,
+      "target_sha256": "1a3a4923ab5c75aa35d1687934b756d54d518ebab5715751450bf78ef9dc622c",
+      "source_path": "src/data/physics_boxes.c"
+    },
+    {
+      "name": "rsin_tbl",
+      "section": ".data",
+      "address": "0x8010F5A8",
+      "size": 2064,
+      "target_sha256": "f3c96402945a33c125f918b4487421c4798141c8b958927fd8437eecadc601d7",
+      "source_path": "src/data/libgte_rsin_tbl.c"
+    },
+    {
+      "name": "SQRT",
+      "section": ".data",
+      "address": "0x8010FDB8",
+      "size": 384,
+      "target_sha256": "45ca1b7b619b33961c03c82243b8baf59fc50c49b4d7eefc94b76edbd417a5c8",
+      "source_path": "src/data/libgte_sqrt.c"
+    },
+    {
+      "name": "rcossin_tbl",
+      "section": ".data",
+      "address": "0x801103F8",
+      "size": 16384,
+      "target_sha256": "b40c47b014ca8650c539760fd4c519cabce6f091628566ca0dd22318bb2c5b7a",
+      "source_path": "src/data/libgte_rcossin_tbl.c"
+    },
+    {
+      "name": "ratan_tbl",
+      "section": ".data",
+      "address": "0x801143F8",
+      "size": 2064,
+      "target_sha256": "423668b6164114405675398f08d4623fee2dad1a203d0e4958d4b70341969d02",
+      "source_path": "src/data/libgte_ratan_tbl.c"
+    },
+    {
+      "name": "_spu_voice_centerNote",
+      "section": ".data",
+      "address": "0x80115194",
+      "size": 48,
+      "target_sha256": "902f030d37a31c2e82d3f2758fa9af33f54df202dd9e39a7de2330f55b269255",
+      "source_path": "src/data/libspu_voice_center_note.c"
+    },
+    {
+      "name": "_spu_rev_startaddr",
+      "section": ".data",
+      "address": "0x801155E8",
+      "size": 48,
+      "target_sha256": "b03666c0d4596eaa8785785c5a7d71d458c5aa50c40a539c3ff67e9dbeb26112",
+      "source_path": "src/data/libspu_rev_startaddr.c"
+    },
+    {
+      "name": "_spu_rev_param",
+      "section": ".data",
+      "address": "0x801157B8",
+      "size": 688,
+      "target_sha256": "f3b9a666c8361ebe2b3760f874955a70d2a232452446dce79c51c6f27f6217d5",
+      "source_path": "src/data/libspu_rev_param.c"
+    }
+  ]
 }
