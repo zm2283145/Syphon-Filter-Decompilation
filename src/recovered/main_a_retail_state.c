@@ -311,15 +311,6 @@ void * DataStream(uint32_t a0, int32_t a1, uint32_t a2, uint32_t a3, uint32_t a4
     args[4] = (uint32_t)(uintptr_t)a4;
     return (void *)(uintptr_t)sf_draft_call(0x80082568u, 5u, args);
 }
-int32_t EGSHogGetBlockInfoFromHeader(void * a0, const char * a1, uint32_t * a2, uint32_t * a3)
-{
-    uint32_t args[4];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    args[3] = (uint32_t)(uintptr_t)a3;
-    return (int32_t)(uintptr_t)sf_draft_call(0x800E0070u, 4u, args);
-}
 int32_t _LOSPoint2Point(void * a0)
 {
     uint32_t args[1];

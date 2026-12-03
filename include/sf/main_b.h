@@ -559,4 +559,11 @@ uint32_t EGSMemGetHeap(void);
 void EGSDisplayRegisterSectorFaceCollisionArray(void *array);
 int32_t EGSDeviceGraphicsSetColorMode(int32_t mode);
 int32_t EGSDeviceGraphicsGetColorMode(int32_t *mode);
+typedef struct SfHogSectorHeaderView { SfHogHeaderView20 prefix; uint8_t unknown_14[2020]; int32_t start_sector; uint32_t tail_size_word; } SfHogSectorHeaderView; /* authored 2048-byte HOG sector header view */
+#ifndef SF_PS1_MATCHING
+#define strcmp sf_main_b_strcmp /* host: no C library */
+#endif
+int strcmp(const char *a, const char *b);
+int32_t EGSHogGetIdByName(SfHog *hog, const char *name);
+int32_t EGSHogGetBlockName(SfHog *hog, int32_t index, SfAddress *name);
 #endif

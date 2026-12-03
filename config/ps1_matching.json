@@ -36,6 +36,27 @@
   "assembler_version": "2.77",
   "functions": [
     {
+      "name": "EGSHogGetBlockInfoFromHeader",
+      "address": "0x800E0070",
+      "size": 304,
+      "target_sha256": "100892c20bf9ef4cacfe59aa42cc899c6b956f828f0a99e4d6f5e405f7f5238b",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSHogGetBlockName",
+      "address": "0x800DFF9C",
+      "size": 212,
+      "target_sha256": "2c49c274ce635ab86dcd9069a8ce47d78bbd86629b1c4ffd98ba8a09988c11a4",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSHogGetIdByName",
+      "address": "0x800DFEB0",
+      "size": 236,
+      "target_sha256": "c587ee4decf76dbbeb9a917a6ce28b01341c91a7bcafd0cc65b92edec88f0caa",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
       "name": "EGSGeometryINT_VectorGetAngleFromXZPlane",
       "address": "0x800E0B8C",
       "size": 116,
@@ -4928,6 +4949,12 @@
     }
   ],
   "external_functions": [
+    {
+      "name": "strcmp",
+      "address": "0x800EC884",
+      "status": "unverified dependency",
+      "identity_evidence": "PsyQ libc strcmp called by EGSHogGetIdByName/EGSHogGetBlockInfoFromHeader (SIPHON.MAP strcmp) (main-b)"
+    },
     {
       "name": "EGSFrameSetOrientation_WithReferenceUpDirection",
       "address": "0x800DD290",

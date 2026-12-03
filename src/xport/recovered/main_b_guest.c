@@ -2186,3 +2186,49 @@ void sf_EGSDisplayRedFlashEffect(void)
 {
     FUNCTION_MARKER(0x800CC7BCu, "SCUS_942.40");
 }
+
+sint32 sf_EGSHogGetIdByName(uint32 hog, uint32 name)
+{
+    uint32 header, names, offset;
+    sint32 index, count;
+
+    FUNCTION_MARKER(0x800DFEB0u, "SCUS_942.40");
+    header = *SF_DRAFT_PTR(uint32, hog);
+    count = *SF_DRAFT_PTR(sint32, header + 4u);
+    names = header + *SF_DRAFT_PTR(uint32, header + 12u);
+    for (index = 0, offset = 0u; index < count; ++index) {
+        const uint8 *a = SF_DRAFT_PTR(uint8, name), *b = SF_DRAFT_PTR(uint8, names + offset);
+        while (*a != 0u && *a == *b) { a++; b++; }
+        if (*a == *b)
+            break;
+        while (*SF_DRAFT_PTR(uint8, names + offset++) != 0u) {
+        }
+    }
+    return index < count ? index : -1;
+}
+
+sint32 sf_EGSHogGetBlockInfoFromHeader(uint32 header, uint32 name, uint32 offset, uint32 size)
+{
+    uint32 count = *SF_DRAFT_PTR(uint32, header + 4u);
+    uint32 entries = header + *SF_DRAFT_PTR(uint32, header + 8u);
+    uint32 current = header + *SF_DRAFT_PTR(uint32, header + 12u);
+    uint32 index;
+
+    FUNCTION_MARKER(0x800E0070u, "SCUS_942.40");
+    for (index = 0u; index < count; ++index) {
+        const uint8 *a = SF_DRAFT_PTR(uint8, name), *b = SF_DRAFT_PTR(uint8, current);
+        while (*a != 0u && *a == *b) { a++; b++; }
+        if (*a == *b)
+            break;
+        while (*SF_DRAFT_PTR(uint8, current++) != 0u) {
+        }
+    }
+    if (index >= count)
+        return 0;
+    *SF_DRAFT_PTR(uint32, offset) = *SF_DRAFT_PTR(uint32, header + 16u) + SF_DRAFT_PTR(uint32, entries)[index];
+    if (index == count - 1u)
+        *SF_DRAFT_PTR(uint32, size) = *SF_DRAFT_PTR(uint32, header + 2048u) - SF_DRAFT_PTR(uint32, entries)[index] - 2048u;
+    else
+        *SF_DRAFT_PTR(uint32, size) = SF_DRAFT_PTR(uint32, entries)[index + 1u] - SF_DRAFT_PTR(uint32, entries)[index];
+    return 1;
+}

@@ -49,6 +49,7 @@ uint8_t gCallbacksInitialized;
 uint32_t gCallbackArray[5][4];
 void *gSectorsCollidedArray;
 uint32_t gStaticChunkCurrent;
+int strcmp(const char *a, const char *b) { while (*a != 0 && *a == *b) { a++; b++; } return (int)(unsigned char)*a - (int)(unsigned char)*b; }
 static int32_t main_b_identity_words[8] = { 4096, 0, 4096, 0, 4096, 0, 0, 0 };
 int32_t *pEGSMathIdentityMatrix = main_b_identity_words;
 int32_t EGSFrameSetOrientation_WithReferenceUpDirection(void *frame, void *relative, int32_t *direction, void *a3, void *a4) { (void)frame; (void)relative; (void)direction; (void)a3; (void)a4; main_b_calls++; return 0; }

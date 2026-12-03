@@ -1345,6 +1345,18 @@ case 0x800D9DE4u:
         if (argc < 2u || args == NULL) return -2;
         { uint32 value = (uint32)sf_EGSGeometryINT_VectorGetAngleFromXZPlane((uint32)args[0], (uint32)args[1]); if (result) *result = value; }
         return 1;
+    case 0x800DFEB0u:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = (uint32)sf_EGSHogGetIdByName((uint32)args[0], (uint32)args[1]); if (result) *result = value; }
+        return 1;
+    case 0x800DFF9Cu:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSHogGetBlockName((uint32)args[0], (sint32)args[1], (uint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800E0070u:
+        if (argc < 4u || args == NULL) return -4;
+        { uint32 value = (uint32)sf_EGSHogGetBlockInfoFromHeader((uint32)args[0], (uint32)args[1], (uint32)args[2], (uint32)args[3]); if (result) *result = value; }
+        return 1;
     case 0x800D769Cu:
         (void)sf_EGSDeviceRender();
         if (result) *result = 0u;
