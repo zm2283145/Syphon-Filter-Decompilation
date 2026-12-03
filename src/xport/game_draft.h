@@ -22,6 +22,7 @@ uint32 sf_InterfaceRadarTurnOff(void);
 uint32 sf_InterfaceRadarTurnOn(void);
 #ifndef SF_PROTOTYPE_19981111
 void sf_JoystickSetDirectionalInputType(uint32 index, uint32 value);
+sint32 sf_CollisionNegateYValues(uint32 source, uint32 mode);
 #endif
 
 /* TODO Resolve guest memory adapters during integration */
