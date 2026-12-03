@@ -205,3 +205,146 @@ int32_t EGSDeviceCounterSetPeriodicCallback(void *callback, int32_t period, SfCo
     sf_counter_lock = lock;
     return 0;
 }
+
+void nullsub_9(void)
+{
+}
+
+void nullsub_10(void)
+{
+}
+
+int32_t sub_8008A3BC(int32_t a0, int32_t a1)
+{
+    return sub_80089684(a0, a1, a1 + 216);
+}
+
+int32_t sub_8008A3DC(int32_t a0, int32_t a1)
+{
+    return sub_80089684(a0, a1, a1 + 324);
+}
+
+int32_t sub_8008A3FC(int32_t a0, int32_t a1)
+{
+    return sub_80089684(a0, a1, a1 + 432);
+}
+
+void sub_8008B3F0(void)
+{
+    sub_80088244();
+}
+
+void FriendlyGobjNegateFaceListYs(void *object)
+{
+    SF_SPAD_STACK_ENTER();
+    sub_80087FE4((int32_t)(uintptr_t)object, 0);
+    SF_SPAD_STACK_LEAVE_WAIT();
+}
+
+void FriendlyGobjUnNegateFaceListYs(void *object)
+{
+    SF_SPAD_STACK_ENTER();
+    sub_80087FE4((int32_t)(uintptr_t)object, 1);
+    SF_SPAD_STACK_LEAVE_WAIT();
+}
+
+void sub_8008B410(void)
+{
+    SF_SPAD_STACK_ENTER();
+    sub_8008A41C();
+    SF_SPAD_STACK_LEAVE_WAIT();
+}
+
+SfMainBCallback SetLockedStringCallback(SfMainBCallback callback)
+{
+    SfMainBCallback old = SfLockedStringCallback;
+    SfLockedStringCallback = callback;
+    return old;
+}
+
+SfMainBCallback SetUseStringCallback(SfMainBCallback callback)
+{
+    SfMainBCallback old = SfUseStringCallback;
+    SfUseStringCallback = callback;
+    return old;
+}
+
+SfMainBCallback PickupSetKeyCallback(SfMainBCallback callback)
+{
+    SfMainBCallback old = SfKeyCallback;
+    SfKeyCallback = callback;
+    return old;
+}
+
+SfMainBCallback UseSetBombCallback(SfMainBCallback callback)
+{
+    SfMainBCallback old = SfBombCallback;
+    SfBombCallback = callback;
+    return old;
+}
+
+SfMainBCallback UseSetLevSpecObjCallback(SfMainBCallback callback)
+{
+    SfMainBCallback old = gObjectInteractionCallback;
+    gObjectInteractionCallback = callback;
+    return old;
+}
+
+SfMainBCallback UseSetComputerCallback(SfMainBCallback callback)
+{
+    SfMainBCallback old = SfComputerCallback;
+    SfComputerCallback = callback;
+    return old;
+}
+
+SfMainBCallback UseSetSwitchCallback(SfMainBCallback callback)
+{
+    SfMainBCallback old = SfSwitchCallback;
+    SfSwitchCallback = callback;
+    return old;
+}
+
+int32_t SaveIsPlayerVirginal(void)
+{
+    return SfSaveGameState == 0;
+}
+
+uint32_t ShadowRequestDraw(uint32_t shadow)
+{
+    return EGSListAdd(&mShadowRequestList, shadow);
+}
+
+int32_t sub_800BED04(int32_t a0, int32_t a1)
+{
+    return sub_800BED9C(a0, a1, 0);
+}
+
+void sub_800CA6EC(void)
+{
+    SfMainBCallback callback = SfPendingDisplayCallback;
+    if (callback != 0) {
+        SfPendingDisplayCallback = 0;
+        callback();
+    }
+}
+
+int32_t EGSDeviceGraphicsSetResolution(int32_t width, int32_t height)
+{
+    return EGSDeviceGraphicsReInit(width, height, SfGraphicsColorMode);
+}
+
+void sub_800D85A8(int32_t index)
+{
+    SfByteFlags[index] = 0;
+}
+
+int32_t EGSFrameUpdateNode(void)
+{
+    return sub_800DB41C();
+}
+
+void sub_800DF43C(void)
+{
+    if (SfFileCallback != 0)
+        SfFileCallback();
+}

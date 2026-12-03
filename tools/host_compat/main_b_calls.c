@@ -105,7 +105,7 @@ int32_t EGSGeometryINT_VectorGetAngleFromXZPlane(const int32_t *vector, int32_t 
 int32_t EGSFrameCreate(void **frame, void *a1) { (void)frame; (void)a1; main_b_calls++; return 0; }
 int32_t EGSFrameCreateNode(void *frame, void *a1) { (void)frame; (void)a1; main_b_calls++; return 0; }
 int32_t EGSMathINT_VectorModulus(int32_t *vector, int32_t *output) { (void)vector; (void)output; main_b_calls++; return 0; }
-void FriendlyGobjUnNegateFaceListYs(void *object) { (void)object; main_b_calls++; }
+
 sint32 sf_EGSAnimInitBox(uint32 a1, uint32 a2) { main_b_record(a1, a2, 0, 0, 0); return 0; }
 int16_t gCurrentMovieVol;
 int16_t gRevType;
@@ -146,3 +146,24 @@ uint8_t sf_counter_lock;
 void *sf_counter_list;
 void *FindFreeCallback(void) { main_b_calls++; return 0; }
 uint32_t gVabBlock[16];
+
+/* Batch B4 host storage and stubs. */
+SfMainBCallback SfLockedStringCallback;
+SfMainBCallback SfUseStringCallback;
+SfMainBCallback SfKeyCallback;
+SfMainBCallback SfBombCallback;
+SfMainBCallback SfComputerCallback;
+SfMainBCallback SfSwitchCallback;
+SfMainBCallback gObjectInteractionCallback;
+int32_t SfSaveGameState;
+uint32_t mShadowRequestList;
+SfMainBCallback SfPendingDisplayCallback;
+int32_t SfGraphicsColorMode;
+uint8_t SfByteFlags[256];
+SfMainBCallback SfFileCallback;
+int32_t sub_80089684(int32_t a0, int32_t a1, int32_t a2) { (void)a0; (void)a1; (void)a2; main_b_calls++; return 0; }
+int32_t sub_80088244(void) { main_b_calls++; return 0; }
+void sub_8008A41C(void) { main_b_calls++; }
+int32_t sub_800BED9C(int32_t a0, int32_t a1, int32_t a2) { (void)a0; (void)a1; (void)a2; main_b_calls++; return 0; }
+int32_t EGSDeviceGraphicsReInit(int32_t width, int32_t height, int32_t mode) { (void)width; (void)height; (void)mode; main_b_calls++; return 0; }
+int32_t sub_800DB41C(void) { main_b_calls++; return 0; }

@@ -643,4 +643,28 @@ sint32 sf_EGSGeometry_ScalarInterpolate(sint32 from, sint32 to, sint32 step, uin
 sint32 sf_EGSGeometry_VectorInterpolate(uint32 from, uint32 to, uint32 step, uint32 linear, uint32 out, uint32 remain);
 sint32 sf_EGSFrameLookAt(uint32 frame, uint32 target, uint32 a2);
 sint32 sf_EGSDisplayFindSectorWithLight(uint32 object, sint32 identity);
+void sf_nullsub_9(void);
+void sf_nullsub_10(void);
+sint32 sf_sub_8008A3BC(sint32 a0, sint32 a1);
+sint32 sf_sub_8008A3DC(sint32 a0, sint32 a1);
+sint32 sf_sub_8008A3FC(sint32 a0, sint32 a1);
+void sf_sub_8008B3F0(void);
+sint32 sf_FriendlyGobjNegateFaceListYs(sint32 a1);
+sint32 sf_FriendlyGobjUnNegateFaceListYs(sint32 a1);
+void sf_sub_8008B410(void);
+uint32 sf_SetLockedStringCallback(uint32 callback);
+uint32 sf_SetUseStringCallback(uint32 callback);
+uint32 sf_PickupSetKeyCallback(uint32 callback);
+uint32 sf_UseSetBombCallback(uint32 callback);
+uint32 sf_UseSetLevSpecObjCallback(uint32 callback);
+uint32 sf_UseSetComputerCallback(uint32 callback);
+uint32 sf_UseSetSwitchCallback(uint32 callback);
+sint32 sf_SaveIsPlayerVirginal(void);
+sint32 sf_ShadowRequestDraw(sint32 a1);
+sint32 sf_sub_800BED04(sint32 a0, sint32 a1);
+void sf_sub_800CA6EC(void);
+sint32 sf_EGSDeviceGraphicsSetResolution(sint32 width, sint32 height);
+void sf_sub_800D85A8(sint32 index);
+sint32 sf_EGSFrameUpdateNode(void);
+void sf_sub_800DF43C(void);
 #endif

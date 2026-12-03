@@ -1621,6 +1621,101 @@ case 0x800D9DE4u:
         if (argc < 2u || args == NULL) return -2;
         { uint32 value = (uint32)sf_EGSDisplayFindSectorWithLight((uint32)args[0], (sint32)args[1]); if (result) *result = value; }
         return 1;
+    case 0x8008A3B4u:
+        sf_nullsub_9();
+        if (result) *result = 0u;
+        return 1;
+    case 0x8008AD28u:
+        sf_nullsub_10();
+        if (result) *result = 0u;
+        return 1;
+    case 0x8008A3BCu:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = (uint32)sf_sub_8008A3BC((sint32)args[0], (sint32)args[1]); if (result) *result = value; }
+        return 1;
+    case 0x8008A3DCu:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = (uint32)sf_sub_8008A3DC((sint32)args[0], (sint32)args[1]); if (result) *result = value; }
+        return 1;
+    case 0x8008A3FCu:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = (uint32)sf_sub_8008A3FC((sint32)args[0], (sint32)args[1]); if (result) *result = value; }
+        return 1;
+    case 0x8008B3F0u:
+        sf_sub_8008B3F0();
+        if (result) *result = 0u;
+        return 1;
+    case 0x8008B378u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_FriendlyGobjNegateFaceListYs((sint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x8008B3B4u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_FriendlyGobjUnNegateFaceListYs((sint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x8008B410u:
+        sf_sub_8008B410();
+        if (result) *result = 0u;
+        return 1;
+    case 0x8008BE80u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_SetLockedStringCallback((uint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x8008BE90u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_SetUseStringCallback((uint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x8008D624u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_PickupSetKeyCallback((uint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x8008DE18u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_UseSetBombCallback((uint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x80090614u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_UseSetLevSpecObjCallback((uint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x80091220u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_UseSetComputerCallback((uint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x80091CF8u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_UseSetSwitchCallback((uint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x80093530u:
+        { uint32 value = (uint32)sf_SaveIsPlayerVirginal(); if (result) *result = value; }
+        return 1;
+    case 0x80094DC0u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_ShadowRequestDraw((sint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x800BED04u:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = (uint32)sf_sub_800BED04((sint32)args[0], (sint32)args[1]); if (result) *result = value; }
+        return 1;
+    case 0x800CA6ECu:
+        sf_sub_800CA6EC();
+        if (result) *result = 0u;
+        return 1;
+    case 0x800D7A28u:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = (uint32)sf_EGSDeviceGraphicsSetResolution((sint32)args[0], (sint32)args[1]); if (result) *result = value; }
+        return 1;
+    case 0x800D85A8u:
+        if (argc < 1u || args == NULL) return -1;
+        sf_sub_800D85A8((sint32)args[0]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x800DB9C0u:
+        { uint32 value = (uint32)sf_EGSFrameUpdateNode(); if (result) *result = value; }
+        return 1;
+    case 0x800DF43Cu:
+        sf_sub_800DF43C();
+        if (result) *result = 0u;
+        return 1;
 #endif
     default:
         return 0;

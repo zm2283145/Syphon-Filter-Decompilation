@@ -370,4 +370,51 @@ int32_t EGSGeometry_ScalarInterpolate(int32_t from, int32_t to, int32_t step, ui
 int32_t EGSGeometry_VectorInterpolate(const int32_t *from, const int32_t *to, const int32_t *step, uint8_t linear, int32_t *out, int32_t *remain);
 int32_t EGSFrameLookAt(void *frame, void *target, void *a2);
 
+/* main-b batch 4 (scratchpad stack macros live in sf/psx_inline.h) */
+#include "sf/psx_inline.h"
+typedef void (*SfMainBCallback)(void);
+int32_t sub_80089684(int32_t a0, int32_t a1, int32_t a2);
+int32_t sub_80088244(void);
+int32_t sub_80087FE4(int32_t gobj, int8_t negate);
+void sub_8008A41C(void);
+int32_t sub_800BED9C(int32_t a0, int32_t a1, int32_t a2);
+int32_t EGSDeviceGraphicsReInit(int32_t width, int32_t height, int32_t mode);
+int32_t sub_800DB41C(void);
+extern SfMainBCallback SfLockedStringCallback; /* AUTHORED name */
+extern SfMainBCallback SfUseStringCallback; /* AUTHORED name */
+extern SfMainBCallback SfKeyCallback; /* AUTHORED name */
+extern SfMainBCallback SfBombCallback; /* AUTHORED name */
+extern SfMainBCallback SfComputerCallback; /* AUTHORED name */
+extern SfMainBCallback SfSwitchCallback; /* AUTHORED name */
+extern SfMainBCallback gObjectInteractionCallback;
+extern int32_t SfSaveGameState; /* AUTHORED name */
+extern uint32_t mShadowRequestList;
+extern SfMainBCallback SfPendingDisplayCallback; /* AUTHORED name */
+extern int32_t SfGraphicsColorMode; /* AUTHORED name */
+extern uint8_t SfByteFlags[]; /* AUTHORED name */
+extern SfMainBCallback SfFileCallback; /* AUTHORED name */
+void nullsub_9(void);
+void nullsub_10(void);
+int32_t sub_8008A3BC(int32_t a0, int32_t a1);
+int32_t sub_8008A3DC(int32_t a0, int32_t a1);
+int32_t sub_8008A3FC(int32_t a0, int32_t a1);
+void sub_8008B3F0(void);
+void FriendlyGobjNegateFaceListYs(void *object);
+void sub_8008B410(void);
+SfMainBCallback SetLockedStringCallback(SfMainBCallback callback);
+SfMainBCallback SetUseStringCallback(SfMainBCallback callback);
+SfMainBCallback PickupSetKeyCallback(SfMainBCallback callback);
+SfMainBCallback UseSetBombCallback(SfMainBCallback callback);
+SfMainBCallback UseSetLevSpecObjCallback(SfMainBCallback callback);
+SfMainBCallback UseSetComputerCallback(SfMainBCallback callback);
+SfMainBCallback UseSetSwitchCallback(SfMainBCallback callback);
+int32_t SaveIsPlayerVirginal(void);
+uint32_t ShadowRequestDraw(uint32_t shadow);
+int32_t sub_800BED04(int32_t a0, int32_t a1);
+void sub_800CA6EC(void);
+int32_t EGSDeviceGraphicsSetResolution(int32_t width, int32_t height);
+void sub_800D85A8(int32_t index);
+int32_t EGSFrameUpdateNode(void);
+void sub_800DF43C(void);
+
 #endif
