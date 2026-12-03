@@ -38,6 +38,10 @@ def overlay_host_entries():
                 candidate = (ROOT / entry[key]).resolve()
                 if not candidate.is_relative_to((ROOT / folder).resolve()) or not candidate.is_file():
                     raise ValueError('Overlay host source is outside its authored source folder')
+            if entry.get('external_functions'):
+                # Host bridge adapters for overlay callees are not reviewed yet;
+                # such guests remain PS1-matching-only until an adapter exists.
+                continue
             entries.append(entry)
     if len({entry['name'] for entry in entries}) != len(entries):
         raise ValueError('Duplicate overlay host function')
