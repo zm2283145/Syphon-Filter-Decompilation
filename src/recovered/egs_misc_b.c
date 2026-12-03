@@ -340,7 +340,7 @@ void sub_800D85A8(int32_t index)
 
 int32_t EGSFrameUpdateNode(void)
 {
-    return sub_800DB41C();
+    return iEGSFrameUpdateHierarchyAbove();
 }
 
 void sub_800DF43C(void)

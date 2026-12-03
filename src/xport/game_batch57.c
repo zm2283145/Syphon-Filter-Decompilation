@@ -52,7 +52,7 @@ sint32 sub_800C64C0(unsigned __int8 a1, sint32 a2)
     int v5 = SF_DRAFT_GP;
     char v6[8];
 
-    sub_800C618C(a2, sf_draft_guest_address(v6));
+    sf_CDLongToPos(a2, sf_draft_guest_address(v6));
     *SF_DRAFT_PTR(_DWORD, (v3 + 1980)) = 0;
     *SF_DRAFT_PTR(_WORD, (v3 + 2000)) = 0;
     sf_CdControlF(a1, sf_draft_guest_address(v6));

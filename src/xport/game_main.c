@@ -105,7 +105,7 @@ uint32 sub_800C973C(uint32 a1, sint32 a2);
 uint32 sub_800CB000(sint32 a1);
 uint32 sub_800CCB40();
 uint32 sf_EGSDisplayNoSort();
-uint32 sub_800D769C();
+uint32 sf_EGSDeviceRender();
 uint32 sub_800D7AAC();
 uint32 sub_800D837C();
 uint32 sf_EGSMemAvail();
@@ -354,8 +354,8 @@ uint32 sub_80014D6C(uint32 requested_phase)
     {
         sub_800C794C();
         sub_800CCB40();
-        sub_800D769C();
-        sub_800D769C();
+        sf_EGSDeviceRender();
+        sf_EGSDeviceRender();
         sub_80082DE0();
         sf_UnpauseTerrainStream();
         sf_BreakDraw();
@@ -401,23 +401,6 @@ uint32 sf_EGSMemInit(uint32 address)
     return difference;
 }
 
-uint32 sf_EGSDeviceGraphicsInit(uint32 width, uint32 height, uint32 mode)
-{
-    FUNCTION_MARKER(0x800D77A0u, "SCUS_942.40");
-    if ((sint32)width <= 0 || (sint32)height <= 0 || mode >= 2u)
-        return 1u;
-    sf_native_init_graph(width & 0xFFFFu, height & 0xFFFFu, 4u, 1u, mode == 1u);
-    sf_native_define_display(0u, 0u, 0u, height & 0xFFFFu);
-    sf_native_init_3d();
-    w_u16(0x80116890u, width);
-    w_u16(0x80116894u, height);
-    w_u32(0x8011656Cu, mode);
-    sf_EGSDeviceGraphicsClearScreen(0u);
-    return 0u;
-}
-
-
-
 uint32 sf_EnterCriticalSection(void)
 {
     FUNCTION_MARKER(0x800E3F34u, "SCUS_942.40");
@@ -428,27 +411,6 @@ void sf_SetGeomOffset(uint32 x, uint32 y)
 {
     FUNCTION_MARKER(0x800EB904u, "SCUS_942.40");
     SetGeomOffset((sint32)(sint16)x, (sint32)(sint16)y);
-}
-
-uint32 sf_EGSDeviceGraphicsClearScreen(uint32 color)
-{
-    FUNCTION_MARKER(0x800D7930u, "SCUS_942.40");
-    uint32 mode = r_u32(0x8011656Cu);
-    PSX_RECT rectangle = {0, 0, 0, 0};
-    if (mode == 0u)
-        rectangle.w = (sint16)r_u16(0x80116890u);
-    else if (mode == 1u)
-        rectangle.w = (sint16)((3 * (sint32)(sint16)r_u16(0x80116890u)) / 2);
-    else
-        return 1u;
-    rectangle.h = (sint16)(2u * (uint32)(sint32)(sint16)r_u16(0x80116894u));
-    sf_VSync(0u);
-    ResetGraph(1);
-    uint8 red = color ? r_u8(color) : 0u;
-    uint8 green = color ? r_u8(color + 1u) : 0u;
-    uint8 blue = color ? r_u8(color + 2u) : 0u;
-    ClearImage(&rectangle, red, green, blue);
-    return 0u;
 }
 
 uint32 sf_EGSDeviceCounterInitSystemClock(void)

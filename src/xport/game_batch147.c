@@ -465,7 +465,7 @@ void sub_8014EED8(uint32 entity)
     }
 }
 
-uint32 sub_8008E22C(uint32 entity)
+uint32 sf_IsWideDoor(uint32 entity)
 {
     uint32 node, maximum, minimum;
     FUNCTION_MARKER(0x8008E22Cu, "SCUS_942.40");

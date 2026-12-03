@@ -5240,12 +5240,6 @@ uint32 sub_800CCABC(void)
     abort();
 }
 
-sint32 sf_EGSDisplayRegisterFootprint(sint32 a1, uint32 a2, sint32 a3)
-{
-    fprintf(stderr, "Untranslated native boundary sub_800CD15C (SCUS_942.40)\n");
-    abort();
-}
-
 uint32 sf_EGSDisplayFlashlightOn(void)
 {
     fprintf(stderr, "Untranslated native boundary sub_800CD734 (SCUS_942.40)\n");
@@ -5258,10 +5252,32 @@ uint32 sub_800CDB80(void)
     abort();
 }
 
-uint32 sf_BillboardAnimate(void)
+uint32 sf_BillboardAnimate(uint32 billboard)
 {
-    fprintf(stderr, "Untranslated native boundary sub_800CDD04 (SCUS_942.40)\n");
-    abort();
+    uint32 anim = *SF_DRAFT_PTR(uint32, billboard + 24u), poly, uv;
+    uint32 delay = *SF_DRAFT_PTR(uint8, anim + 1u), ticks = *SF_DRAFT_PTR(uint32, 0x80116488u);
+    uint16 frame;
+    sint32 u, v;
+
+    FUNCTION_MARKER(0x800CDD04u, "SCUS_942.40");
+    if (delay == 0u || (sint32)ticks < (sint32)(*SF_DRAFT_PTR(uint32, anim + 4u) + delay))
+        return 0u;
+    *SF_DRAFT_PTR(uint32, anim + 4u) = ticks;
+    poly = *SF_DRAFT_PTR(uint32, *SF_DRAFT_PTR(uint32, billboard + 16u) + 32u);
+    frame = *SF_DRAFT_PTR(uint16, anim + 2u);
+    *SF_DRAFT_PTR(uint16, anim + 2u) = (uint16)(frame + 1u);
+    uv = *SF_DRAFT_PTR(uint32, anim + 8u) + (uint32)((sint32)(sint16)frame * 4);
+    u = (sint32)(sint16)*SF_DRAFT_PTR(uint16, uv) * 2;
+    v = (sint32)(sint16)*SF_DRAFT_PTR(uint16, uv + 2u);
+    *SF_DRAFT_PTR(uint32, poly + 40u) = (uint32)(((v + 31) << 8) + u + 31);
+    *SF_DRAFT_PTR(uint32, poly + 68u) = (uint32)((v << 8) + u);
+    *SF_DRAFT_PTR(uint32, poly + 32u) = ((uint32)*SF_DRAFT_PTR(uint16, poly + 34u) << 16) + (uint32)(((v + 31) << 8) + u);
+    *SF_DRAFT_PTR(uint32, poly + 36u) = ((uint32)*SF_DRAFT_PTR(uint16, poly + 38u) << 16) + (uint32)((v << 8) + u);
+    *SF_DRAFT_PTR(uint32, poly + 60u) = ((uint32)*SF_DRAFT_PTR(uint16, poly + 62u) << 16) + (uint32)((v << 8) + u + 31);
+    *SF_DRAFT_PTR(uint32, poly + 64u) = ((uint32)*SF_DRAFT_PTR(uint16, poly + 66u) << 16) + (uint32)(((v + 31) << 8) + u + 31);
+    if (*SF_DRAFT_PTR(uint16, anim + 2u) == *SF_DRAFT_PTR(uint8, anim))
+        *SF_DRAFT_PTR(uint16, anim + 2u) = 0u;
+    return 0u;
 }
 
 uint32 sub_800CDE04(void)
@@ -5432,43 +5448,6 @@ void sf_EGSDebugAssert(sint8 a1, uint32 a2, uint32 a3, sint32 a4)
     fprintf(stderr, "Untranslated native boundary sub_800DDC34 (SCUS_942.40)\n");
     abort();
 }
-
-uint32 sf_EGSGeometry_GetFuzzyXZDistancePoint2Point(uint32 first, uint32 second, uint32 output)
-{
-    const uint32 *a = SF_DRAFT_PTR(uint32, first);
-    const uint32 *b = SF_DRAFT_PTR(uint32, second);
-    uint32 *destination = SF_DRAFT_PTR(uint32, output);
-    uint32 ax, bx, az, bz, dx, dz, sum, difference;
-    sint32 half, quarter;
-    FUNCTION_MARKER(0x800E02DCu, "SCUS_942.40");
-    ax = a[0];
-    bx = b[0];
-    dx = ax - bx;
-    if ((sint32)dx < 0)
-        dx = bx - ax;
-    az = a[2];
-    bz = b[2];
-    dz = az - bz;
-    sum = dx + dz;
-    if ((sint32)dz < 0)
-    {
-        dz = bz - az;
-        sum = dx + dz;
-    }
-    difference = dx - dz;
-    half = (sint32)sum >> 1;
-    quarter = (sint32)sum >> 2;
-    if ((sint32)difference < 0)
-        difference = dz - dx;
-    if ((sint32)difference < half)
-        sum -= (uint32)quarter;
-    else if ((sint32)((uint32)half + (uint32)quarter) >= (sint32)difference)
-        sum -= (uint32)((sint32)sum >> 3);
-    destination[0] = sum;
-    return 0u;
-}
-
-
 
 sint32 sf_EGSGeometry_GetBoundingBox(uint32 a1, sint32 a2, uint32 a3)
 {

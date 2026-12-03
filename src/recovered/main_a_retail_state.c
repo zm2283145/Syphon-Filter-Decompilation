@@ -573,12 +573,6 @@ void * iParticleExplosion(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_
     args[6] = (uint32_t)(uintptr_t)a6;
     return (void *)(uintptr_t)sf_draft_call(0x8004F378u, 7u, args);
 }
-int32_t EGSTextureLoad(SfSpriteRecord44 * a0)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    return (int32_t)(uintptr_t)sf_draft_call(0x800DDF84u, 1u, args);
-}
 uint32_t iCASRequest(uint8_t * a0, int32_t a1)
 {
     uint32_t args[2];
@@ -629,25 +623,11 @@ uint32_t * StreamRequest(uint32_t a0, int32_t a1, uint32_t a2, int32_t a3, void 
     args[5] = (uint32_t)(uintptr_t)a5;
     return (uint32_t *)(uintptr_t)sf_draft_call(0x800823B0u, 6u, args);
 }
-void EGSDisplayRemoveDamage(void * a0)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    (void)sf_draft_call(0x800CD1ECu, 1u, args);
-}
 int32_t TerrainGetOriginalId(int32_t a0)
 {
     uint32_t args[1];
     args[0] = (uint32_t)(uintptr_t)a0;
     return (int32_t)(uintptr_t)sf_draft_call(0x800820B8u, 1u, args);
-}
-void EGSDisplayQueueInterrupt(void * a0, int32_t a1, int32_t a2)
-{
-    uint32_t args[3];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    (void)sf_draft_call(0x800C8A9Cu, 3u, args);
 }
 void FlushSectorFromCache(int32_t a0)
 {
@@ -703,12 +683,6 @@ void EGSDisplayHASetCurrentFrame(void * a0, int32_t a1, int32_t a2)
     args[1] = (uint32_t)(uintptr_t)a1;
     args[2] = (uint32_t)(uintptr_t)a2;
     (void)sf_draft_call(0x800CD230u, 3u, args);
-}
-void EGSDisplayAnimateHMD(void * a0)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    (void)sf_draft_call(0x800D0DA8u, 1u, args);
 }
 void EGSFrameUpdateHierarchy(void * a0)
 {

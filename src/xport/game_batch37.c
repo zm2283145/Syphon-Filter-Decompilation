@@ -562,7 +562,7 @@ uint32 sub_800C973C(uint32 a1, sint32 a2)
         }
         sf_DrawSync(0);
         sf_VSync(0);
-        sub_800D769C();
+        sf_EGSDeviceRender();
         return 1;
     }
     else
@@ -593,7 +593,7 @@ uint32 sub_800C973C(uint32 a1, sint32 a2)
         }
         else
         {
-            sub_800D769C();
+            sf_EGSDeviceRender();
         }
         result = 0;
         ++*SF_DRAFT_PTR(_DWORD, (SF_ADDR_dTicks));

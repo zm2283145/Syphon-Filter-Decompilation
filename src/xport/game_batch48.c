@@ -332,7 +332,7 @@ void sub_800C77F4(uint32 target, sint32 mode, sint32 cancellation, sint32 argume
 
 // FUNCTION_MARKER 0x800C618Cu 0x800c618c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-uint32 sub_800C618C(sint32 a1, uint32 a2)
+uint32 sf_CDLongToPos(sint32 a1, uint32 a2)
 {
     _BYTE *native_a2 = SF_DRAFT_PTR(_BYTE, a2);
     FUNCTION_MARKER(0x800C618Cu, "SCUS_942.40");
@@ -341,9 +341,9 @@ uint32 sub_800C618C(sint32 a1, uint32 a2)
 
     v2 = a1 + 150;
     result = native_a2;
-    native_a2[2] = 16 * (v2 % 0x4B / 0xA) + v2 % 0x4B % 0xA;
-    native_a2[1] = 16 * (v2 / 0x4B % 0x3C / 0xA) + v2 / 0x4B % 0x3C % 0xA;
-    *native_a2 = 16 * (v2 / 0x4B / 0x3C / 0xA) + v2 / 0x4B / 0x3C % 0xA;
+    native_a2[2] = (_BYTE)(16 * (v2 % 0x4B / 0xA) + v2 % 0x4B % 0xA);
+    native_a2[1] = (_BYTE)(16 * (v2 / 0x4B % 0x3C / 0xA) + v2 / 0x4B % 0x3C % 0xA);
+    *native_a2 = (_BYTE)(16 * (v2 / 0x4B / 0x3C / 0xA) + v2 / 0x4B / 0x3C % 0xA);
     return sf_draft_guest_address(result);
 }
 
@@ -750,36 +750,6 @@ sint32 sf_InterfaceAnimate(void)
 
 // FUNCTION_MARKER 0x800DB558u 0x800db558
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sf_EGSFrameCreate(sint32 a1)
-{
-    uint32 output = (uint32)a1;
-    uint32 object, first, second, third;
-    FUNCTION_MARKER(0x800DB558u, "SCUS_942.40");
-    object = (uint32)sf_EGSMemMalloc(36);
-    sf_character_event_write(output, object, 4u);
-    if (!object)
-        return 3;
-    first = r_u32(SF_ADDR_gEGSIdentityMatrix);
-    second = r_u32(0x8010E1F0u);
-    third = r_u32(0x8010E1F4u);
-    w_u32(object, first);
-    w_u32(object + 4u, second);
-    w_u32(object + 8u, third);
-    first = r_u32(0x8010E1F8u);
-    second = r_u32(0x8010E1FCu);
-    third = r_u32(0x8010E200u);
-    w_u32(object + 12u, first);
-    w_u32(object + 16u, second);
-    w_u32(object + 20u, third);
-    first = r_u32(0x8010E204u);
-    second = r_u32(0x8010E208u);
-    w_u32(object + 24u, first);
-    w_u32(object + 28u, second);
-    object = sf_character_event_read(output, 4u);
-    w_u32(object + 32u, 0u);
-    return 0;
-}
-
 // FUNCTION_MARKER 0x800CBBD8u 0x800cbbd8
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
 sint32 sf_EGSDisplayRegisterHMD(uint32 a1)

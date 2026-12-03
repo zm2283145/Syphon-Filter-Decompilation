@@ -80,8 +80,8 @@ sint32 sub_800C5ED4(void);
 uint32 sub_800C5F18(sint32 a1, sint32 a2, sint32 a3, sint32 a4);
 sint32 sub_800C6058(void);
 sint32 sub_800C60B4(void);
-sint32 sub_800C610C(uint32 a1);
-uint32 sub_800C618C(sint32 a1, uint32 a2);
+sint32 sf_CDPosToLong(uint32 a1);
+uint32 sf_CDLongToPos(sint32 a1, uint32 a2);
 uint32 sub_800C6264(void);
 uint32 sub_800C6298(sint32 a1);
 sint32 sub_800C64C0(unsigned __int8 a1, sint32 a2);
@@ -513,11 +513,11 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800C610Cu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_800C610C((uint32)args[0]);
+        *result = (uint32)sf_CDPosToLong((uint32)args[0]);
         return 1;
     case 0x800C618Cu:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_800C618C((sint32)args[0], (uint32)args[1]);
+        *result = (uint32)sf_CDLongToPos((sint32)args[0], (uint32)args[1]);
         return 1;
     case 0x800C6264u:
         *result = (uint32)sub_800C6264();

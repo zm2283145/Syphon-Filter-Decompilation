@@ -160,7 +160,7 @@ extern SfOrderingTable gOtbl[];
 
 void EGSDisplaySetupGTE(void *frame);
 int32_t EGSFastCalculateZ(int32_t x, int32_t y, int32_t z);
-int32_t EGSAnimGunFlash(SfGunFlashOwner *owner, int32_t a1, uint32_t color);
+void EGSAnimGunFlash(SfGunFlashOwner *owner, int32_t a1, uint32_t color);
 
 
 
@@ -356,7 +356,7 @@ int32_t EGSMath_VectorScaleDownByPowerOf2(const int32_t *input, int32_t shift, i
 int32_t EGSGeometry_TransformSegment(const SfVector3 *segment, SfMatrix32 *matrix, SfVector3 *output);
 int32_t HMDInitOT(void);
 void EGSDisplaySetupTransformWorldToScreen(SfWorldCamera2 *camera);
-int32_t EGSFileRewind(SfFileR *file);
+/* EGSFileRewind(SfFileR *) is defined in egs_misc_b.c; overlay_movie.h declares its own call view. */
 int32_t EGSDisplayFindSectorWithLight(SfLightAnim *anim, int32_t light);
 typedef struct SfCounterCallback { void *callback; int32_t period; int32_t remain; struct SfCounterCallback *next; } SfCounterCallback;
 extern uint8_t sf_counter_lock;
@@ -384,7 +384,10 @@ int32_t sub_80087FE4(int32_t gobj, int8_t negate);
 void sub_8008A41C(void);
 int32_t sub_800BED9C(int32_t a0, int32_t a1, int32_t a2);
 int32_t EGSDeviceGraphicsReInit(int32_t width, int32_t height, int32_t mode);
-int32_t sub_800DB41C(void);
+typedef struct SfMatrix32Words { int32_t w[8]; } SfMatrix32Words;
+typedef struct SfHierFrame { SfMatrix32Words matrix; struct SfHierNode *node; } SfHierFrame;
+typedef struct SfHierNode { SfMatrix32Words matrix; SfHierFrame *parent; SfHierFrame *next_sibling; SfHierFrame *first_child; uint8_t dirty; } SfHierNode;
+int32_t iEGSFrameUpdateHierarchyAbove(); /* unprototyped: EGSFrameUpdateNode passes its a0 through */
 extern SfMainBCallback SfLockedStringCallback; /* AUTHORED name */
 extern SfMainBCallback SfUseStringCallback; /* AUTHORED name */
 extern SfMainBCallback SfKeyCallback; /* AUTHORED name */
@@ -441,4 +444,87 @@ int32_t sub_800D0028(uint8_t *object);
 void sub_800C6264(void);
 /* main-b batch 7 (port of the SF2/SF3 match) */
 int32_t EGSCollideGetTransformedBox(uint8_t *gobj, uint32_t unused, void *box);
+/* main-b batch 8 (ports of SF2/SF3 shared-engine matches) */
+typedef struct SfLocalScreenMatrix { int16_t m[3][3]; int32_t t[3]; } SfLocalScreenMatrix;
+typedef struct SfClearRect { int16_t x, y, w, h; } SfClearRect;
+typedef struct SfTextureInfo { uint32_t flags; SfClearRect image; uint32_t *pixels; SfClearRect clut; uint32_t *palette; } SfTextureInfo;
+typedef struct SfScreenXY { uint16_t x, y; } SfScreenXY;
+typedef struct SfPosition12 { int16_t x, y; uint8_t unknown_04[8]; } SfPosition12;
+extern SfScreenXY SfScreenOffset; /* AUTHORED name (static in SIPHON.MAP) */
+extern uint32_t gHADoneCallback;
+extern long gDLA_npc_gun_flash[];
+#ifdef SF_PS1_MATCHING
+/* signed views of the display resolution words (gp-relative) and the 12-byte
+ * SIPHON.MAP POSITION record that the multi-sprite code calls sf_multi_origin */
+extern int16_t SfScreenWidth __asm__("sf_device_resolution_width");
+extern int16_t SfScreenHeight __asm__("sf_device_resolution_height");
+extern SfPosition12 POSITION __asm__("sf_multi_origin");
+#define gte_ldbkdir(r0, r1, r2) __asm__ volatile ("ctc2 %0, $13\n\tctc2 %1, $14\n\tctc2 %2, $15" : : "r" (r0), "r" (r1), "r" (r2))
+#else
+#define SfScreenWidth (*(int16_t *)&sf_device_resolution_width)
+#define SfScreenHeight (*(int16_t *)&sf_device_resolution_height)
+#define POSITION (*(SfPosition12 *)(void *)&sf_multi_origin)
+#define gte_ldbkdir(r0, r1, r2) ((void)(r0), (void)(r1), (void)(r2))
+#endif
+void GsInitGraph(int32_t width, int32_t height, int32_t mode, int32_t dither, int32_t vram);
+void GsInitGraph2(int32_t width, int32_t height, int32_t mode, int32_t dither, int32_t vram);
+void GsDefDispBuff(int32_t x0, int32_t y0, int32_t x1, int32_t y1);
+void GsInit3D(void);
+int32_t VSync(int32_t mode);
+int32_t ResetGraph(int32_t mode);
+int32_t ClearImage(SfClearRect *rect, int32_t r, int32_t g, int32_t b);
+int32_t LoadImage(SfClearRect *rect, uint32_t *pixels);
+void EGSDisplayQueueInterrupt(uint32_t callback, int32_t delay, uint32_t argument);
+void EGSDisplayHAnimate(uint8_t *display, uint8_t *object, int32_t a2);
+int32_t EGSDisplayGetSectorBox(int16_t *definition, int32_t *box);
+int32_t EGSMath_VectorModulus(void *vector, int32_t *modulus);
+int32_t EGSFrameAddNode(void *frame, void *parent);
+int32_t EGSGeometry_VectorReverseRotateYXZ(int32_t *vector, int32_t *angles, int32_t *output);
+int32_t iFriendlySolveForYOn2dLine(int32_t x1, int32_t y1, int32_t dx, int32_t dy, int32_t x);
+void EGSDisplaySetupTransformLocalToScreen(uint8_t *camera, SfLocalScreenMatrix *m);
+void EGSDisplayRemoveDamage(void *object);
+int32_t FuzzyXZDistancePoint2Point(const int32_t *left, const int32_t *right);
+void EGSDisplayAnimateHMD(uint8_t *view);
+void EGSDisplaySetGTEAmbient(int32_t red, int32_t green, int32_t blue);
+int32_t EGSDeviceGraphicsInit(int32_t width, int32_t height, uint32_t mode);
+int32_t EGSDeviceGraphicsClearScreen(uint8_t *color);
+int32_t EGSMathINT_VectorScaleToLength(const int32_t *in, int32_t length, int32_t *out);
+void EGSFrameSetLocalAxes(void *frame, void *relative, int32_t *x, int32_t *y, int32_t *z);
+int32_t EGSTextureLoad(uint8_t *texture);
+int32_t EGSGeometry_RotationMatrixToAngleYXZ(const int16_t *m, int32_t *angles);
+int32_t EGSGeometry_PointProjectOnPlane(int32_t *point, int32_t *plane, int32_t *out);
+typedef struct SfBillboardAnim { uint8_t count; uint8_t delay; int16_t frame; int32_t last; int16_t *uv; } SfBillboardAnim;
+extern int32_t dTicks[]; /* unsized: BillboardAnimate addresses it with lui */
+void BillboardAnimate(uint8_t *billboard);
+/* EGSDeviceRender frame globals (gGlobalFrameCounter: SIPHON.MAP; others: SF2 SYPHON.MAP statics; gFrameTicks authored) */
+extern int32_t gFrameCounter;
+extern int32_t gFrameTickCount;
+extern int32_t gGlobalFrameCounter;
+extern uint32_t gSystemCounter;
+extern int32_t gLastFrameCount;
+extern uint32_t gFrameTicks[100];
+void EGSDisplayDraw(void);
+void EGSDeviceRender(void);
+int32_t EGSDisplayProjectionAngleToDistance(int32_t angle, int32_t *distance);
+typedef struct SfVec4 { int32_t v[4]; } SfVec4; /* authored 16-byte vector view */
+extern int32_t *pEGSMathIdentityMatrix;
+int32_t EGSFrameSetOrientation_WithReferenceUpDirection(void *frame, void *relative, int32_t *direction, void *a3, void *a4);
+int32_t EGSFrameLookAtPoint_WithReferenceUpDirection(void *frame, void *relative, int32_t *point, void *a3, void *a4);
+int32_t EGSMath_VectorApplyRotationMatrix(SfVec4 *vector, SfMatrix32 *matrix, SfVec4 *output);
+#ifdef SF_PS1_MATCHING
+#define SF_REG(r) __asm__(r)
+#define SF_ASM(...) __asm__(__VA_ARGS__)
+#define SF_ASM_VOLATILE(...) __asm__ volatile(__VA_ARGS__)
+#else
+#define SF_REG(r)
+#define SF_ASM(...) ((void)0)
+#define SF_ASM_VOLATILE(...) ((void)0)
+#endif
+int32_t CDPosToLong(const uint8_t *position);
+uint8_t *CDLongToPos(uint32_t sector, uint8_t *position);
+uint32_t EGSGeometry_VectorProjectOnPlane(const uint32_t *vector, const uint32_t *normal, uint32_t *output);
+uint32_t EGSGeometry_VectorReflectAboutUnitNormal(const uint32_t *vector, const uint32_t *normal, uint32_t *output);
+uint32_t IsWideDoor(const uint8_t *gobj);
+void a_prim(uint32_t *primitive, uint32_t *head);
+void EGSDisplayRegisterFootprint(uint8_t *footprint, int texture, int sector);
 #endif
