@@ -36,6 +36,48 @@
   "assembler_version": "2.77",
   "functions": [
     {
+      "name": "SaveCreateContinue",
+      "address": "0x80092808",
+      "size": 44,
+      "target_sha256": "61643a1d0dfd8afe59f86eb93b19a9845f036abdb75d9d5880ee39ad3543f6e7",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "EGSCameraView",
+      "address": "0x800CADDC",
+      "size": 8,
+      "target_sha256": "207819bf4ebe30789debac4affc1a07c833e14f530eef04dc87a6cf369209b43",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "EGSCameraSetProjectionAngle",
+      "address": "0x800CAD98",
+      "size": 68,
+      "target_sha256": "df6db93f01b90f46299e6553b4031303ba46eef50ef747c33809fbca20bf392b",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSMathINT_VectorClipToLength",
+      "address": "0x800D9AD0",
+      "size": 264,
+      "target_sha256": "53a94c5256d45f43e70a0e5972f6555b16b282598a4ea603a61d445ec58de3f2",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSMathFIX_VectorClipToLength",
+      "address": "0x800D99C8",
+      "size": 264,
+      "target_sha256": "f1601a821d2e396f54c43bc12bc4fb4da38b4474f2cb0a3d3dc01c7107967389",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSMathFIX_VectorScaleToLength",
+      "address": "0x800D990C",
+      "size": 188,
+      "target_sha256": "ec2c340c4795e1c442874ac0966b8fd77e1dbd9788a2663fe0887c669cffaeb0",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
       "name": "EGSHogGetBlockInfoFromHeader",
       "address": "0x800E0070",
       "size": 304,
@@ -4949,6 +4991,12 @@
     }
   ],
   "external_functions": [
+    {
+      "name": "iSaveCreateContinue",
+      "address": "0x80092834",
+      "status": "unverified dependency",
+      "identity_evidence": "SF2/SF3 SYPHON.MAP name of the static interrupt routine whose address SaveCreateContinue queues (no SIPHON.MAP entry) (main-b)"
+    },
     {
       "name": "strcmp",
       "address": "0x800EC884",

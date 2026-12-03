@@ -5437,12 +5437,6 @@ sint32 sf_EGSDeviceUnhang(void)
 
 /* Verified canonical sf_EGSAnimHideDetailDef is retained in recovered/main_b_guest.c. */
 
-uint32 sf_EGSMathFIX_VectorScaleToLength(void)
-{
-    fprintf(stderr, "Untranslated native boundary sub_800D990C (SCUS_942.40)\n");
-    abort();
-}
-
 void sf_EGSDebugAssert(sint8 a1, uint32 a2, uint32 a3, sint32 a4)
 {
     fprintf(stderr, "Untranslated native boundary sub_800DDC34 (SCUS_942.40)\n");

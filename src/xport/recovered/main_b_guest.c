@@ -2232,3 +2232,110 @@ sint32 sf_EGSHogGetBlockInfoFromHeader(uint32 header, uint32 name, uint32 offset
         *SF_DRAFT_PTR(uint32, size) = SF_DRAFT_PTR(uint32, entries)[index + 1u] - SF_DRAFT_PTR(uint32, entries)[index];
     return 1;
 }
+
+sint32 sf_EGSMathFIX_VectorScaleToLength(uint32 vec, uint32 length, uint32 out)
+{
+    uint32 arguments[2];
+    sint32 modulus, unit[3];
+    uint32 i;
+
+    FUNCTION_MARKER(0x800D990Cu, "SCUS_942.40");
+    arguments[0] = vec;
+    arguments[1] = sf_draft_guest_address(&modulus);
+    (void)sf_draft_call(0x800D9580u, 2u, arguments); /* EGSMath_VectorModulus */
+    if (modulus == 0)
+        return 7;
+    for (i = 0u; i < 3u; i++) {
+        arguments[0] = SF_DRAFT_PTR(uint32, vec)[i];
+        arguments[1] = (uint32)modulus;
+        unit[i] = (sint32)sf_draft_call(0x800C6D90u, 2u, arguments); /* EGSMathFIXDiv */
+    }
+    for (i = 0u; i < 3u; i++) {
+        arguments[0] = (uint32)unit[i];
+        arguments[1] = length;
+        SF_DRAFT_PTR(uint32, out)[i] = sf_draft_call(0x800C6D4Cu, 2u, arguments); /* EGSMathFIXMul */
+    }
+    return 0;
+}
+
+sint32 sf_EGSMathFIX_VectorClipToLength(uint32 v, sint32 max, uint32 out)
+{
+    uint32 arguments[2];
+    sint32 len;
+    uint32 i;
+
+    FUNCTION_MARKER(0x800D99C8u, "SCUS_942.40");
+    if (max == 0) {
+        for (i = 0u; i < 3u; i++)
+            SF_DRAFT_PTR(uint32, out)[i] = 0u;
+        return 0;
+    }
+    arguments[0] = v;
+    arguments[1] = sf_draft_guest_address(&len);
+    (void)sf_draft_call(0x800D9580u, 2u, arguments); /* EGSMath_VectorModulus */
+    if (max < 0)
+        max = -max;
+    if (max < len) {
+        for (i = 0u; i < 3u; i++) {
+            arguments[0] = SF_DRAFT_PTR(uint32, v)[i];
+            arguments[1] = (uint32)len;
+            arguments[0] = sf_draft_call(0x800C6D90u, 2u, arguments); /* EGSMathFIXDiv */
+            arguments[1] = (uint32)max;
+            SF_DRAFT_PTR(uint32, out)[i] = sf_draft_call(0x800C6D4Cu, 2u, arguments); /* EGSMathFIXMul */
+        }
+    } else {
+        for (i = 0u; i < 4u; i++)
+            SF_DRAFT_PTR(uint32, out)[i] = SF_DRAFT_PTR(uint32, v)[i];
+    }
+    return 0;
+}
+
+sint32 sf_EGSMathINT_VectorClipToLength(uint32 v, sint32 max, uint32 out)
+{
+    uint32 arguments[2];
+    sint32 len;
+    uint32 i;
+
+    FUNCTION_MARKER(0x800D9AD0u, "SCUS_942.40");
+    if (max == 0) {
+        for (i = 0u; i < 3u; i++)
+            SF_DRAFT_PTR(uint32, out)[i] = 0u;
+        return 0;
+    }
+    arguments[0] = v;
+    arguments[1] = sf_draft_guest_address(&len);
+    (void)sf_draft_call(0x800D9580u, 2u, arguments); /* EGSMath_VectorModulus */
+    if (max < 0)
+        max = -max;
+    if (max < len) {
+        for (i = 0u; i < 3u; i++) {
+            arguments[0] = SF_DRAFT_PTR(uint32, v)[i];
+            arguments[1] = (uint32)len;
+            arguments[0] = sf_draft_call(0x800C6D90u, 2u, arguments); /* EGSMathFIXDiv */
+            arguments[1] = (uint32)max;
+            SF_DRAFT_PTR(uint32, out)[i] = sf_draft_call(0x800C6D4Cu, 2u, arguments); /* EGSMathFIXMul */
+        }
+    } else {
+        for (i = 0u; i < 4u; i++)
+            SF_DRAFT_PTR(uint32, out)[i] = SF_DRAFT_PTR(uint32, v)[i];
+    }
+    return 0;
+}
+
+sint32 sf_EGSCameraView(void)
+{
+    FUNCTION_MARKER(0x800CADDCu, "SCUS_942.40");
+    return 0;
+}
+
+sint32 sf_SaveCreateContinue(void)
+{
+    uint32 arguments[3];
+
+    FUNCTION_MARKER(0x80092808u, "SCUS_942.40");
+    arguments[0] = 0x80092834u; /* iSaveCreateContinue */
+    arguments[1] = 2u;
+    arguments[2] = 0xE0C00000u;
+    (void)sf_draft_call(0x800C8A9Cu, 3u, arguments); /* EGSDisplayQueueInterrupt */
+    return 1;
+}

@@ -355,21 +355,6 @@ sint32 sub_8007EC08(sint32 a1, sint8 a2, sint8 a3)
 
 /* Verified canonical sf_EGSDisplayAddPoly is retained in recovered/main_b_guest.c. */
 
-sint32 sf_EGSCameraSetProjectionAngle(sint32 a1, sint32 a2)
-{
-    FUNCTION_MARKER(0x800CAD98u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    int result;
-    int v4;
-    result = sf_EGSDisplayProjectionAngleToDistance(a2, sf_draft_guest_address(&v4));
-    if (!result)
-    {
-        result = 0;
-        *SF_DRAFT_PTR(_WORD, (a1 + 4)) = v4;
-    }
-    return result;
-}
-
 sint32 sub_80074D08(sint32 a1, sint32 a2, uint32 a3)
 {
     FUNCTION_MARKER(0x80074D08u, "SCUS_942.40");

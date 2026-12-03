@@ -36,6 +36,7 @@ int32_t EGSFrameSetMatrix(void *frame, void *reference, void *matrix) { (void)fr
 void SoundSeqCallback(int32_t a, int32_t b, int32_t c) { (void)a; (void)b; (void)c; main_b_calls++; }
 void EGSDisplayPacketAreaFree(void) { main_b_calls++; }
 void EGSDisplayDraw(void) { main_b_calls++; }
+void iSaveCreateContinue(void) { main_b_calls++; }
 int32_t gCollideXZ;
 int32_t gFineCollideXZ;
 int16_t gCollideY;

@@ -566,4 +566,13 @@ typedef struct SfHogSectorHeaderView { SfHogHeaderView20 prefix; uint8_t unknown
 int strcmp(const char *a, const char *b);
 int32_t EGSHogGetIdByName(SfHog *hog, const char *name);
 int32_t EGSHogGetBlockName(SfHog *hog, int32_t index, SfAddress *name);
+typedef struct SfClipVector { int32_t vx, vy, vz, pad; } SfClipVector; /* authored */
+int32_t EGSMathFIXMul(int32_t a, int32_t b);
+void iSaveCreateContinue(void);
+int32_t EGSMathFIX_VectorScaleToLength(int32_t *vec, int32_t length, int32_t *out);
+int32_t EGSMathFIX_VectorClipToLength(SfClipVector *v, int32_t max, SfClipVector *out);
+int32_t EGSMathINT_VectorClipToLength(SfClipVector *v, int32_t max, SfClipVector *out);
+int32_t EGSCameraSetProjectionAngle(uint8_t *camera, int32_t angle);
+int32_t EGSCameraView(void);
+int32_t SaveCreateContinue(void);
 #endif

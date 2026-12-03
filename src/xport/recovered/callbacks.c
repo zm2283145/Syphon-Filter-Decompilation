@@ -1357,6 +1357,28 @@ case 0x800D9DE4u:
         if (argc < 4u || args == NULL) return -4;
         { uint32 value = (uint32)sf_EGSHogGetBlockInfoFromHeader((uint32)args[0], (uint32)args[1], (uint32)args[2], (uint32)args[3]); if (result) *result = value; }
         return 1;
+    case 0x800D990Cu:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSMathFIX_VectorScaleToLength((uint32)args[0], (uint32)args[1], (uint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800D99C8u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSMathFIX_VectorClipToLength((uint32)args[0], (sint32)args[1], (uint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800D9AD0u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSMathINT_VectorClipToLength((uint32)args[0], (sint32)args[1], (uint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800CAD98u:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = (uint32)sf_EGSCameraSetProjectionAngle((sint32)args[0], (sint32)args[1]); if (result) *result = value; }
+        return 1;
+    case 0x800CADDCu:
+        { uint32 value = (uint32)sf_EGSCameraView(); if (result) *result = value; }
+        return 1;
+    case 0x80092808u:
+        { uint32 value = (uint32)sf_SaveCreateContinue(); if (result) *result = value; }
+        return 1;
     case 0x800D769Cu:
         (void)sf_EGSDeviceRender();
         if (result) *result = 0u;

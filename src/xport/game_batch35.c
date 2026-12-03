@@ -406,7 +406,7 @@ sint32 sf_EGSCameraSetProjectionAngle(sint32 a1, sint32 a2)
     if (!result)
     {
         result = 0;
-        *SF_DRAFT_PTR(_WORD, (a1 + 4)) = v4;
+        *SF_DRAFT_PTR(_WORD, (a1 + 4)) = (_WORD)v4;
     }
     return result;
 }
