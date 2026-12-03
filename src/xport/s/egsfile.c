@@ -119,7 +119,7 @@ sint32 sf_EGSFileOpen(sint32 a1, uint32 a2)
         if (result)
             return result;
     }
-    handle = sub_800DED2C();
+    handle = sf_FindFreeFile();
     *output_slot = handle;
     if (!handle)
         return 3;

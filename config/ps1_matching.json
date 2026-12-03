@@ -36,6 +36,57 @@
   "assembler_version": "2.77",
   "functions": [
     {
+      "name": "EGSFaceListHead",
+      "address": "0x800CC6D0",
+      "size": 48,
+      "target_sha256": "620c49461a3f12a1e4254e7aa288e8b667f0225bac033acdf605ad2e828b4c01",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "GetXAPos",
+      "address": "0x800C60CC",
+      "size": 12,
+      "target_sha256": "620cb9c5b2ea2e83e1dc9ba5c2cabbfc645ec34b7845a0aaea6fd27e746b1bf7",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "GetXAStatus",
+      "address": "0x800C60C0",
+      "size": 12,
+      "target_sha256": "f230ef323160ab1f253c97a90aefa4cde7b5696ed1b4f8111f025e5bfc6e1844",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "PlayingXA",
+      "address": "0x800C60B4",
+      "size": 12,
+      "target_sha256": "94cd31f94d88175ccccaf301fc2040dc1dc1ee4ba12a1e806e1ff077374a9c60",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "FindFreeFile",
+      "address": "0x800DED2C",
+      "size": 136,
+      "target_sha256": "20117dc2abbd833b572d7c4925e350169930b7c534bb13348ec04eb944922308",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
       "name": "EGSFileSearchCD",
       "address": "0x800DEB50",
       "size": 248,
@@ -5469,13 +5520,6 @@
       "target_sha256": "1b7e650078c5a0fdfd6b27f54170d5687fb3a0de35385c59ab6de9f5a0fa49c2"
     },
     {
-      "name": "EGSFaceListHead",
-      "address": "0x800CC6D0",
-      "size": 48,
-      "asm_source": "src/asm/egs_face_list_head.s",
-      "target_sha256": "620c49461a3f12a1e4254e7aa288e8b667f0225bac033acdf605ad2e828b4c01"
-    },
-    {
       "name": "StreamVramPage",
       "address": "0x8008040C",
       "size": 136,
@@ -6096,6 +6140,24 @@
     }
   ],
   "external_functions": [
+    {
+      "name": "CdReadSync",
+      "address": "0x800F0520",
+      "status": "unverified dependency",
+      "identity_evidence": "PsyQ libcd CdReadSync called by EGSFileRead (SIPHON.MAP CdReadSync) (main-b)"
+    },
+    {
+      "name": "CdRead",
+      "address": "0x800F0384",
+      "status": "unverified dependency",
+      "identity_evidence": "PsyQ libcd CdRead called by EGSFileRead (SIPHON.MAP CdRead) (main-b)"
+    },
+    {
+      "name": "CdControl",
+      "address": "0x800ED5C0",
+      "status": "unverified dependency",
+      "identity_evidence": "PsyQ libcd CdControl called by EGSFileRead (SIPHON.MAP CdControl at proto 800E71B0) (main-b)"
+    },
     {
       "name": "CdSearchFile",
       "address": "0x800EF304",
@@ -7662,6 +7724,49 @@
   "global_pointer": "0x80115C68",
   "prototype_global_pointer": "0x8010F600",
   "global_symbols": [
+    {
+      "name": "gXAPos",
+      "address": "0x80116424",
+      "size": 4,
+      "identity_evidence": "Returned by GetXAPos (prototype 0x8010FD84, AUTHORED name) (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gXAStatus",
+      "address": "0x80116428",
+      "size": 4,
+      "identity_evidence": "Returned by GetXAStatus (prototype 0x8010FD88, AUTHORED name) (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gXAPlaying",
+      "address": "0x8011642C",
+      "size": 4,
+      "identity_evidence": "Returned by PlayingXA (prototype 0x8010FD8C, AUTHORED name) (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gFileArray",
+      "address": "0x80125260",
+      "size": 100,
+      "identity_evidence": "FindFreeFile 5 x 20-byte file slots; SF2/SF3 name gFileArray (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gFilesInitialized",
+      "address": "0x80116620",
+      "size": 1,
+      "identity_evidence": "FindFreeFile one-shot init flag (AUTHORED name; prototype 0x8010FF60 has no SIPHON.MAP entry) (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "access_width": 1
+    },
+    {
+      "name": "gStreamFilePointer",
+      "address": "0x80116600",
+      "size": 4,
+      "identity_evidence": "EGSFileClose compares the closed handle with this gp word before pausing the stream; SF2/SF3 map name gStreamFilePointer at the same position after gIsStreamingFlag (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
     {
       "name": "gDLA_none",
       "address": "0x8010E02C",

@@ -2351,3 +2351,48 @@ sint32 sf_EGSDisplayClearRegion(void)
     FUNCTION_MARKER(0x800C8314u, "SCUS_942.40");
     return 0;
 }
+
+uint32 sf_FindFreeFile(void)
+{
+    uint32 i;
+
+    FUNCTION_MARKER(0x800DED2Cu, "SCUS_942.40");
+    if (*SF_DRAFT_PTR(uint8, SF_DRAFT_GP + 2488u) == 0u) {
+        *SF_DRAFT_PTR(uint8, SF_DRAFT_GP + 2488u) = 1u;
+        for (i = 0u; i < 5u; ++i)
+            *SF_DRAFT_PTR(uint32, 0x80125264u + i * 20u) = 0xCACACACAu;
+    }
+    for (i = 0u; i < 5u; ++i) {
+        if (*SF_DRAFT_PTR(uint32, 0x80125264u + i * 20u) == 0xCACACACAu) {
+            *SF_DRAFT_PTR(uint32, 0x80125264u + i * 20u) = 0u;
+            return 0x80125260u + i * 20u;
+        }
+    }
+    return 0u;
+}
+
+sint32 sf_PlayingXA(void)
+{
+    FUNCTION_MARKER(0x800C60B4u, "SCUS_942.40");
+    return *SF_DRAFT_PTR(sint32, SF_DRAFT_GP + 1988u);
+}
+
+sint32 sf_GetXAStatus(void)
+{
+    FUNCTION_MARKER(0x800C60C0u, "SCUS_942.40");
+    return *SF_DRAFT_PTR(sint32, SF_DRAFT_GP + 1984u);
+}
+
+sint32 sf_GetXAPos(void)
+{
+    FUNCTION_MARKER(0x800C60CCu, "SCUS_942.40");
+    return *SF_DRAFT_PTR(sint32, SF_DRAFT_GP + 1980u);
+}
+
+uint32 sf_EGSFaceListHead(uint32 list)
+{
+    FUNCTION_MARKER(0x800CC6D0u, "SCUS_942.40");
+    while (*SF_DRAFT_PTR(uint32, list) != 0u)
+        list = *SF_DRAFT_PTR(uint32, list);
+    return list;
+}

@@ -400,7 +400,7 @@ extern uint32_t mShadowRequestList;
 extern SfMainBCallback SfPendingDisplayCallback; /* AUTHORED name */
 extern int32_t SfGraphicsColorMode; /* AUTHORED name */
 extern uint8_t SfByteFlags[]; /* AUTHORED name */
-extern SfMainBCallback SfFileCallback; /* AUTHORED name */
+extern void (*SfFileCallback)(int32_t error); /* AUTHORED name */
 void nullsub_9(void);
 void nullsub_10(void);
 int32_t sub_8008A3BC(int32_t a0, int32_t a1);
@@ -423,7 +423,7 @@ void sub_800CA6EC(void);
 int32_t EGSDeviceGraphicsSetResolution(int32_t width, int32_t height);
 void sub_800D85A8(int32_t index);
 int32_t EGSFrameUpdateNode(void);
-void sub_800DF43C(void);
+void sub_800DF43C(int32_t error);
 
 /* main-b batch 6 */
 typedef struct SfRecord12 { int32_t word0; int32_t word4; int32_t word8; } SfRecord12;
@@ -600,4 +600,24 @@ uint32_t EGSDisplayGetFuzzyFoggedOutDistance(void);
 void EGSDisplayClear(void);
 int32_t EGSDisplayFlushClearRegions(void);
 int32_t EGSDisplayClearRegion(void);
+
+/* main-b round 5: file group (SF2 core_round46/48/49 ports). */
+extern uint32_t gStreamFilePointer;
+extern uint8_t gFilesInitialized; /* AUTHORED name (static; no map entry) */
+extern SfFileR gFileArray[5];
+int32_t CdControl(uint8_t com, uint8_t *param, uint8_t *result);
+int32_t CdRead(int32_t sectors, uint32_t *buf, int32_t mode);
+int32_t CdReadSync(int32_t mode, uint8_t *result);
+int32_t CdPosToInt(void *position);
+uint32_t FindFreeFile(void);
+int32_t EGSFileOpen(const char *name, uint32_t *file);
+int32_t EGSFileRead(SfFileR *file, void *buffer, uint32_t size, uint32_t *read);
+int abs(int value);
+extern int32_t gXAPlaying; /* AUTHORED name (prototype static 0x8010FD8C, no map entry) */
+extern int32_t gXAStatus; /* AUTHORED name (prototype static 0x8010FD88) */
+extern int32_t gXAPos; /* AUTHORED name (prototype static 0x8010FD84) */
+int32_t PlayingXA(void);
+int32_t GetXAStatus(void);
+int32_t GetXAPos(void);
+void *EGSFaceListHead(void **list);
 #endif

@@ -73,3 +73,33 @@ SfCdFileInfo *EGSFileSearchCD(SfCdFileInfo *entry, const char *name)
     }
     return CdSearchFile(entry, name);
 }
+
+/* main-b round 5: FindFreeFile (SF2 core_round46 source adapted to SF1 SfFileR). */
+uint32_t FindFreeFile(void)
+{
+    int32_t i;
+    int32_t offset;
+    uint32_t marker;
+    if (!gFilesInitialized) {
+        gFilesInitialized = 1;
+        marker = 0xcacacacau;
+        for (offset = 80; offset >= 0; offset -= 20)
+            *(uint32_t *)((uint8_t *)gFileArray + offset + 4) = marker;
+    }
+    for (i = 0; i < 5; ++i) {
+        if (gFileArray[i].length_04 == (int32_t)0xcacacacau) {
+            gFileArray[i].length_04 = 0;
+            return (uint32_t)(uintptr_t)&gFileArray[i];
+        }
+    }
+    return 0;
+}
+
+/* EGSFaceListHead (SIPHON.MAP): returns the last node of a singly linked face list. Compiled C
+ * (integrator 2026-12-03: exact with gcc 2.7.2 cdk and psx), replacing the earlier .s source. */
+void *EGSFaceListHead(void **list)
+{
+    while (*list != 0)
+        list = (void **)*list;
+    return list;
+}

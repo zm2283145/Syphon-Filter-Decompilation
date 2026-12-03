@@ -4060,7 +4060,7 @@ sint32 sub_8006C328(sint32 a1)
         lower = ranges[a1][0];
         upper = ranges[a1][1];
     }
-    result = sub_800C60B4();
+    result = sf_PlayingXA();
     if (!result)
         return result;
     current = r_s16(0x80128DA8u);

@@ -343,10 +343,10 @@ int32_t EGSFrameUpdateNode(void)
     return iEGSFrameUpdateHierarchyAbove();
 }
 
-void sub_800DF43C(void)
+void sub_800DF43C(int32_t error)
 {
     if (SfFileCallback != 0)
-        SfFileCallback();
+        SfFileCallback(error);
 }
 
 int32_t sub_80088244(void *gobj)

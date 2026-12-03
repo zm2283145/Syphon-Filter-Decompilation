@@ -35,6 +35,12 @@ int32_t EGSFrameSetMatrix(void *frame, void *reference, void *matrix) { (void)fr
 void SoundSeqCallback(int32_t a, int32_t b, int32_t c) { (void)a; (void)b; (void)c; main_b_calls++; }
 void EGSDisplayPacketAreaFree(void) { main_b_calls++; }
 void EGSDisplayDraw(void) { main_b_calls++; }
+uint32_t gStreamFilePointer;
+uint8_t gFilesInitialized;
+SfFileR gFileArray[5];
+int32_t gXAPlaying;
+int32_t gXAStatus;
+int32_t gXAPos;
 char *strrchr(const char *s, int c) { const char *r = 0; for (;; s++) { if (*s == (char)c) r = s; if (*s == 0) return (char *)r; } }
 char *strchr(const char *s, int c) { for (;; s++) { if (*s == (char)c) return (char *)s; if (*s == 0) return 0; } }
 int CdIntToPos(int i, uint8_t *p) { (void)i; (void)p; main_b_calls++; return 0; }
@@ -121,7 +127,6 @@ int32_t gPacketAreaMallocSize, gPacketAreaSize, gPacketAreaSafeSize;
 uint8_t *gOutPacket;
 uint8_t *sf_packet_area_end;
 
-int32_t EGSFileClose(uint32_t *file) { (void)file; main_b_calls++; return 0; }
 int32_t EGSFrameRevolveYXZ(void *frame, void *reference, void *angles) { (void)frame; (void)reference; (void)angles; main_b_calls++; return 0; }
 void EGSDisplaySetupGTE(void *frame) { (void)frame; main_b_calls++; }
 int32_t EGSFastCalculateZ(int32_t x, int32_t y, int32_t z) { (void)x; (void)y; (void)z; main_b_calls++; return 0; }
@@ -164,6 +169,7 @@ uint8_t gIsStreamingFlag;
 void GsSetView2(void *view) { (void)view; main_b_calls++; }
 void GsClearOt(int32_t a, int32_t b, void *ot) { (void)a; (void)b; (void)ot; main_b_calls++; }
 void *EGSMemMalloc(int32_t size) { (void)size; main_b_calls++; return 0; }
+int32_t EGSFileClose(uint32_t *file) { (void)file; main_b_calls++; return 0; }
 void EGSFileStreamPause(int32_t pause) { (void)pause; main_b_calls++; }
 int32_t sub_800DEDB4(SfFileR *file) { (void)file; main_b_calls++; return 0; }
 uint16_t *EGSDisplayGetSectorLightArray(int32_t sector) { (void)sector; main_b_calls++; return 0; }
@@ -184,7 +190,7 @@ uint32_t mShadowRequestList;
 SfMainBCallback SfPendingDisplayCallback;
 int32_t SfGraphicsColorMode;
 uint8_t SfByteFlags[256];
-SfMainBCallback SfFileCallback;
+void (*SfFileCallback)(int32_t error);
 int32_t sub_80089684(int32_t a0, int32_t a1, int32_t a2) { (void)a0; (void)a1; (void)a2; main_b_calls++; return 0; }
 void sub_8008A41C(void) { main_b_calls++; }
 int32_t sub_800BED9C(int32_t a0, int32_t a1, int32_t a2) { (void)a0; (void)a1; (void)a2; main_b_calls++; return 0; }

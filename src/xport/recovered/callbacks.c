@@ -1412,6 +1412,22 @@ case 0x800D9DE4u:
         if (argc < 2u || args == NULL) return -2;
         { uint32 value = (uint32)sf_EGSFileSearchCD((sint32)args[0], (sint32)args[1]); if (result) *result = value; }
         return 1;
+    case 0x800DED2Cu:
+        { uint32 value = (uint32)sf_FindFreeFile(); if (result) *result = value; }
+        return 1;
+    case 0x800C60B4u:
+        { uint32 value = (uint32)sf_PlayingXA(); if (result) *result = value; }
+        return 1;
+    case 0x800C60C0u:
+        { uint32 value = (uint32)sf_GetXAStatus(); if (result) *result = value; }
+        return 1;
+    case 0x800C60CCu:
+        { uint32 value = (uint32)sf_GetXAPos(); if (result) *result = value; }
+        return 1;
+    case 0x800CC6D0u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_EGSFaceListHead((uint32)args[0]); if (result) *result = value; }
+        return 1;
     case 0x800D769Cu:
         (void)sf_EGSDeviceRender();
         if (result) *result = 0u;

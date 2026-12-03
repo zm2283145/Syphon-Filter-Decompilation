@@ -61,17 +61,17 @@ int32_t EGSHogGetBlockInfoFromHeader(SfHogSectorHeaderView *header,
     uint32_t *offsets = (uint32_t *)(
         (const uint8_t *)header + header->prefix.entries);
     uint32_t index;
-    for (index = 0; index < header->prefix.count; ++index) {
+    for (index = 0; index < (uint32_t)header->prefix.count; ++index) {
         if (!strcmp(name, (const char *)current))
             break;
         while (*current++) {
         }
     }
-    if (index >= header->prefix.count)
+    if (index >= (uint32_t)header->prefix.count)
         return 0;
     /* Outputs can alias the header or offset table. */
     *offset = header->prefix.payload + offsets[index];
-    if (index == header->prefix.count - 1)
+    if (index == (uint32_t)header->prefix.count - 1)
         *size = header->tail_size_word - offsets[index] - 2048;
     else
         *size = offsets[index + 1] - offsets[index];
