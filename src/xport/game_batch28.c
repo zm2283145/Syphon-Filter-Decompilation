@@ -510,30 +510,37 @@ sint32 sub_800D87E0(void)
     return result;
 }
 
-sint32 sub_800D8CDC(uint32 a1, sint32 a2, sint32 a3, sint32 a4)
+sint32 sf_EGSAnimSimpleCreate(uint32 a1, sint32 a2, sint32 a3, sint32 a4)
 {
-    uint32 object, model;
-    uint32 *slot;
+    uint32 arguments[3];
+    uint32 anim, master;
+
     FUNCTION_MARKER(0x800D8CDCu, "SCUS_942.40");
     if (a1 == 0u)
         return 1;
-    slot = SF_DRAFT_PTR(uint32, (uint32)a4);
-    object = sf_EGSMemMalloc(28);
-    *slot = object;
-    model = sf_FindMasterAnim(a1, (sint32)object, a3);
-    w_u32(*slot + 16u, model);
-    if (((uint32)a3 & 0x1000000u) == 0u)
-        sf_EGSAnimInitBox(model, a1);
-    w_u32(model + 32u, a1);
-    w_u8(*slot + 8u, 0u);
-    w_u8(*slot + 9u, 64u);
-    w_u8(*slot + 10u, 0u);
-    w_u8(*slot + 11u, 0u);
-    w_u32(*slot + 12u, (uint32)a2);
-    w_u32(*slot, 0u);
-    w_u32(*slot + 4u, 0u);
-    w_u16(*slot + 20u, 0u);
-    w_u32(*slot + 24u, 0u);
+    arguments[0] = 28u;
+    anim = sf_draft_call(0x800DE414u, 1u, arguments); /* EGSMemMalloc */
+    *SF_DRAFT_PTR(uint32, (uint32)a4) = anim;
+    arguments[0] = a1;
+    arguments[1] = anim;
+    arguments[2] = (uint32)a3;
+    master = sf_draft_call(0x800D8B9Cu, 3u, arguments); /* FindMasterAnim */
+    *SF_DRAFT_PTR(uint32, anim + 16u) = master;
+    if (((uint32)a3 & 0x1000000u) == 0u) {
+        arguments[0] = master;
+        arguments[1] = a1;
+        (void)sf_draft_call(0x800D8ED0u, 2u, arguments); /* EGSAnimInitBox */
+    }
+    *SF_DRAFT_PTR(uint32, master + 32u) = a1;
+    *SF_DRAFT_PTR(uint8, anim + 8u) = 0u;
+    *SF_DRAFT_PTR(uint8, anim + 9u) = 64u;
+    *SF_DRAFT_PTR(uint8, anim + 10u) = 0u;
+    *SF_DRAFT_PTR(uint8, anim + 11u) = 0u;
+    *SF_DRAFT_PTR(uint32, anim + 12u) = (uint32)a2;
+    *SF_DRAFT_PTR(uint32, anim) = 0u;
+    *SF_DRAFT_PTR(uint32, anim + 4u) = 0u;
+    *SF_DRAFT_PTR(uint16, anim + 20u) = 0u;
+    *SF_DRAFT_PTR(uint32, anim + 24u) = 0u;
     return 0;
 }
 

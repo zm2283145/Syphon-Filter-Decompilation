@@ -1,0 +1,117 @@
+#include "sf/recovered.h"
+
+/* Retail MAIN display/device/memory setters and getters above 0x80088000 (main-b batch 12).
+ * Several were located by compiling the matched SF2 sources with the SF1 toolchain and
+ * searching SF1 retail (relocation-masked); all are written against SF1's own globals.
+ * Names: SIPHON.MAP (functions; gCollideXZ, gFineCollideXZ, gFogInfo, gFrameRate,
+ * gTerrainFog, gFlashEffect, gFlashIntensity, gCallbackArray, gSectorsCollidedArray,
+ * gStaticChunkCurrent). gCollideY is the SF2 SYPHON.MAP name; gEGSDebugFlag and
+ * gCallbacksInitialized are authored (statics without a map name). */
+
+void EGSDisplaySetCollideXZ(int32_t collide, int32_t fine)
+{
+    gCollideXZ = collide;
+    gFineCollideXZ = fine;
+}
+
+void EGSDisplaySetCollideY(int16_t collide)
+{
+    gCollideY = collide;
+}
+
+void EGSDisplayRegisterFogScrim(int32_t info)
+{
+    gFogInfo = info;
+    gFrameRate = 1;
+}
+
+void EGSDisplaySetFrameRate(int32_t rate)
+{
+    gFrameRate = (uint8_t)rate;
+}
+
+void EGSDisplaySetTerrainFog(int32_t first, int32_t second)
+{
+    gTerrainFog = (second << 16) + (int16_t)first;
+}
+
+int32_t EGSDisplaySetFogDepth(uint8_t *display, int16_t start, int32_t depth)
+{
+    *(int16_t *)(display + 228) = start;
+    *(int32_t *)(display + 232) = depth;
+    return 0;
+}
+
+int32_t EGSDisplaySetAmbient(uint8_t *display, uint8_t red, uint8_t green, uint8_t blue)
+{
+    display[224] = red;
+    display[225] = green;
+    display[226] = blue;
+    return 0;
+}
+
+int32_t EGSDebugInit(int32_t flag)
+{
+    gEGSDebugFlag = (uint8_t)flag;
+    return 0;
+}
+
+void EGSDisplaySetFlashTime(int32_t time)
+{
+    gFlashEffect = time;
+    gFlashIntensity[0] = 120;
+}
+
+void EGSDisplayFlashEffect(int32_t time, int32_t intensity)
+{
+    gFlashEffect = time;
+    gFlashIntensity[0] = intensity;
+}
+
+void EGSDisplayRedFlashEffect(void)
+{
+}
+
+void *FindFreeCallback(void)
+{
+    int32_t index;
+
+    if (!gCallbacksInitialized) {
+        gCallbacksInitialized = 1;
+        for (index = 4; index >= 0; --index)
+            gCallbackArray[index][1] = 0xCACACACAu;
+    }
+    for (index = 0; index < 5; ++index) {
+        if (gCallbackArray[index][1] == 0xCACACACAu) {
+            gCallbackArray[index][1] = 0;
+            return gCallbackArray[index];
+        }
+    }
+    return 0;
+}
+
+void EGSMemSetHeap(uint32_t address)
+{
+    gStaticChunkCurrent = address;
+}
+
+uint32_t EGSMemGetHeap(void)
+{
+    return gStaticChunkCurrent;
+}
+
+void EGSDisplayRegisterSectorFaceCollisionArray(void *array)
+{
+    gSectorsCollidedArray = array;
+}
+
+int32_t EGSDeviceGraphicsSetColorMode(int32_t mode)
+{
+    return EGSDeviceGraphicsReInit(SfScreenWidth, SfScreenHeight, mode);
+}
+
+int32_t EGSDeviceGraphicsGetColorMode(int32_t *mode)
+{
+    *mode = SfGraphicsColorMode;
+    return 0;
+}

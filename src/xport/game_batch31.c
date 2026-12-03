@@ -1082,42 +1082,23 @@ sint32 sub_80045A84(sint32 a1)
     return i;
 }
 
-uint32 sub_800D7614(void)
+uint32 sf_FindFreeCallback(void)
 {
+    sint32 index;
+
     FUNCTION_MARKER(0x800D7614u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-
-    int v1;
-    int i;
-    int *v3;
-    int *v4;
-    int *result;
-
-    v1 = 0;
-    if (!*SF_DRAFT_PTR(_BYTE, (SF_DRAFT_GP + 2344)))
-    {
-        *SF_DRAFT_PTR(_BYTE, (SF_DRAFT_GP + 2344)) = 1;
-        for (i = 16; i >= 0; i -= 4)
-        {
-            SF_DRAFT_PTR(uint32, 0x801341E4u)[i] = -892679478;
-            v1 = 0;
+    if (*SF_DRAFT_PTR(uint8, 0x80116590u) == 0u) { /* gCallbacksInitialized */
+        *SF_DRAFT_PTR(uint8, 0x80116590u) = 1u;
+        for (index = 4; index >= 0; --index)
+            SF_DRAFT_PTR(uint32, 0x801341E0u)[index * 4 + 1] = 0xCACACACAu; /* gCallbackArray */
+    }
+    for (index = 0; index < 5; ++index) {
+        if (SF_DRAFT_PTR(uint32, 0x801341E0u)[index * 4 + 1] == 0xCACACACAu) {
+            SF_DRAFT_PTR(uint32, 0x801341E0u)[index * 4 + 1] = 0u;
+            return 0x801341E0u + (uint32)index * 16u;
         }
     }
-    v3 = &(*SF_DRAFT_PTR(uint32, 0x801341E0u));
-    v4 = SF_DRAFT_PTR(int, 0x801341E4u);
-    do
-    {
-        result = v3;
-        if (*v4 == -892679478)
-        {
-            *v4 = 0;
-            return sf_draft_guest_address(result);
-        }
-        v3 += 4;
-        ++v1;
-        v4 += 4;
-    } while (v1 < 5);
-    return 0;
+    return 0u;
 }
 
 sint32 sub_800189FC(sint32 a1, sint32 a2, sint32 a3, sint32 a4)
@@ -1176,13 +1157,15 @@ sint32 sf_FriendlyPreparePlayerAndCameraFaceListsBeforeUse(uint32 a1)
 sint32 sf_EGSGeometryINT_VectorGetAngleFromXZPlane(uint32 a1, uint32 a2)
 {
     uint32 *vector = SF_DRAFT_PTR(uint32, a1);
-    uint32 x, z, horizontal, pitch;
+    uint32 arguments[2];
+    uint32 horizontal;
+
     FUNCTION_MARKER(0x800E0B8Cu, "SCUS_942.40");
-    x = vector[0];
-    z = vector[2];
-    horizontal = (uint32)sub_800EA904((sint32)(x * x + z * z));
-    pitch = (uint32)sub_800EC124((sint32)vector[1], (sint32)horizontal);
-    *SF_DRAFT_PTR(uint32, a2) = 0u - pitch;
+    arguments[0] = vector[0] * vector[0] + vector[2] * vector[2];
+    horizontal = sf_draft_call(0x800EA904u, 1u, arguments); /* SquareRoot0 */
+    arguments[0] = vector[1];
+    arguments[1] = horizontal;
+    *SF_DRAFT_PTR(uint32, a2) = 0u - sf_draft_call(0x800EC124u, 2u, arguments); /* ratan2 */
     return 0;
 }
 

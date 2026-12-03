@@ -10,7 +10,7 @@ extern uint32 sub_80089440(uint32 unused, uint32 buckets, uint32 bounds);
 extern uint32 sub_8008A3BC(sint32 owner, uint32 state);
 extern uint32 sub_8008A3FC(sint32 owner, uint32 state);
 extern uint32 sub_8008C464(sint16 identity);
-extern uint32 sf_EGSMathFIX_VectorScaleToLength();
+extern sint32 sf_EGSMathFIX_VectorScaleToLength();
 
 extern uint32 sf_VSync();
 sint32 sub_800E4C84(sint32 mode);

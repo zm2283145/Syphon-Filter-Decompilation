@@ -527,4 +527,61 @@ uint32_t EGSGeometry_VectorReflectAboutUnitNormal(const uint32_t *vector, const 
 uint32_t IsWideDoor(const uint8_t *gobj);
 void a_prim(uint32_t *primitive, uint32_t *head);
 void EGSDisplayRegisterFootprint(uint8_t *footprint, int texture, int sector);
+/* batch 12 setters/getters */
+extern int32_t gCollideXZ;
+extern int32_t gFineCollideXZ;
+extern int16_t gCollideY;
+extern int32_t gFogInfo;
+extern uint8_t gFrameRate;
+extern int32_t gTerrainFog;
+extern uint8_t gEGSDebugFlag;
+extern int32_t gFlashEffect;
+extern int32_t gFlashIntensity[];
+extern uint8_t gCallbacksInitialized;
+extern uint32_t gCallbackArray[][4];
+extern void *gSectorsCollidedArray;
+#ifndef SF_PS1_MATCHING
+extern uint32_t gStaticChunkCurrent; /* PS1: sf/upstream_reuse_addresses.h */
+#endif
+void EGSDisplaySetCollideXZ(int32_t collide, int32_t fine);
+void EGSDisplaySetCollideY(int16_t collide);
+void EGSDisplayRegisterFogScrim(int32_t info);
+void EGSDisplaySetFrameRate(int32_t rate);
+void EGSDisplaySetTerrainFog(int32_t first, int32_t second);
+int32_t EGSDisplaySetFogDepth(uint8_t *display, int16_t start, int32_t depth);
+int32_t EGSDisplaySetAmbient(uint8_t *display, uint8_t red, uint8_t green, uint8_t blue);
+int32_t EGSDebugInit(int32_t flag);
+void EGSDisplaySetFlashTime(int32_t time);
+void EGSDisplayFlashEffect(int32_t time, int32_t intensity);
+void EGSDisplayRedFlashEffect(void);
+void EGSMemSetHeap(uint32_t address);
+uint32_t EGSMemGetHeap(void);
+void EGSDisplayRegisterSectorFaceCollisionArray(void *array);
+int32_t EGSDeviceGraphicsSetColorMode(int32_t mode);
+int32_t EGSDeviceGraphicsGetColorMode(int32_t *mode);
+typedef struct SfHogSectorHeaderView { SfHogHeaderView20 prefix; uint8_t unknown_14[2020]; int32_t start_sector; uint32_t tail_size_word; } SfHogSectorHeaderView; /* authored 2048-byte HOG sector header view */
+#ifndef SF_PS1_MATCHING
+#define strcmp sf_main_b_strcmp /* host: no C library */
+#endif
+int strcmp(const char *a, const char *b);
+int32_t EGSHogGetIdByName(SfHog *hog, const char *name);
+int32_t EGSHogGetBlockName(SfHog *hog, int32_t index, SfAddress *name);
+typedef struct SfClipVector { int32_t vx, vy, vz, pad; } SfClipVector; /* authored */
+int32_t EGSMathFIXMul(int32_t a, int32_t b);
+void iSaveCreateContinue(void);
+int32_t EGSMathFIX_VectorScaleToLength(int32_t *vec, int32_t length, int32_t *out);
+int32_t EGSMathFIX_VectorClipToLength(SfClipVector *v, int32_t max, SfClipVector *out);
+int32_t EGSMathINT_VectorClipToLength(SfClipVector *v, int32_t max, SfClipVector *out);
+int32_t EGSCameraSetProjectionAngle(uint8_t *camera, int32_t angle);
+int32_t EGSCameraView(void);
+int32_t SaveCreateContinue(void);
+void EGSFrameUpdateHierarchy(void *frame);
+void egsDisplaySetupDamage(uint32_t *flags, uint8_t *hmd);
+int32_t EGSDisplaySortSmallHMD(uint32_t *flags, void *ot, void *pri, uint8_t *hmd);
+int32_t EGSDisplaySortHMD(uint32_t *flags, void *ot, void *pri, uint8_t *hmd);
+int GetTPage(int tp, int abr, int x, int y);
+void EGSDisplayHASetCurrentFrame(uint8_t *obj, int anim, int frame);
+int32_t EGSAnimSimpleCreate(SfAddress model, SfAddress source, uint32_t flags, uint8_t **out);
+int32_t DoSortHMD(uint32_t *flags, void *ot, void *pri, uint8_t *hmd);
+int32_t EGSTextureCreateSprite(uint8_t *tex, uint8_t *spr, int x, int y, int16_t w, uint16_t h);
 #endif

@@ -55,15 +55,15 @@ uint32 sub_80152D6C(void)
     return 0u;
 }
 
-void sub_800CD808(sint32 first, sint32 second)
+void sf_EGSDisplaySetCollideXZ(sint32 first, sint32 second)
 {
-    FUNCTION_MARKER(0x800CD808u, "SCUS_942.40.DEP");
-    w_u32(0x801164B8u, (uint32)first);
-    w_u32(0x801164C0u, (uint32)second);
+    FUNCTION_MARKER(0x800CD808u, "SCUS_942.40");
+    *SF_DRAFT_PTR(uint32, 0x801164B8u) = (uint32)first; /* gCollideXZ */
+    *SF_DRAFT_PTR(uint32, 0x801164C0u) = (uint32)second; /* gFineCollideXZ */
 }
 
-void sub_800CD818(sint16 value)
+void sf_EGSDisplaySetCollideY(sint16 value)
 {
-    FUNCTION_MARKER(0x800CD818u, "SCUS_942.40.DEP");
-    w_u16(0x801164BCu, (uint16)value);
+    FUNCTION_MARKER(0x800CD818u, "SCUS_942.40");
+    *SF_DRAFT_PTR(uint16, 0x801164BCu) = (uint16)value; /* gCollideY */
 }

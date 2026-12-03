@@ -118,7 +118,7 @@ sint32 sf_EGSDisplayBuildLineF(uint32 a1, sint32 a2, sint32 a3, sint32 a4);
 sint32 sf_EGSDisplayAddAnim(sint32 a1, sint32 a2);
 sint32 sub_800C8218(sint32 a1, uint32 a2);
 sint32 sf_EGSDisplayClear(void);
-void sub_800C831C(sint32 a1);
+void sf_EGSDisplayRegisterSectorFaceCollisionArray(sint32 a1);
 sint32 sf_EGSDisplayFindSectorWithLight(uint32 object, sint32 identity);
 void sf_EGSDisplayRunTextureAnimations(void);
 uint32 sf_a_prim(uint32 a1, uint32 a2);
@@ -155,7 +155,7 @@ uint32 sub_800CB61C(void);
 sint32 sf_EGSDisplayGetHA(sint32 a1, sint32 a2);
 sint32 sf_EGSDisplayGetHAWithType(sint32 a1, sint32 a2);
 uint32 sf_EGSDisplayHAGetHipMotionArray(sint32 a1);
-uint32 sub_800CB7B0(sint32 a1, sint32 a2, sint32 a3, sint32 a4, sint16 a9);
+uint32 sf_EGSDisplayHAStart3(sint32 a1, sint32 a2, sint32 a3, sint32 a4, sint16 a9);
 sint32 sf_EGSDisplayHAStop(sint32 a1, sint32 a2);
 sint32 sub_800CBA34(uint32 a1, sint32 a2);
 sint32 sf_EGSDisplayRegisterHMD(uint32 a1);
@@ -186,15 +186,15 @@ uint32 sf_EGSDisplayPointSourceOff(uint32 slot);
 sint32 sf_EGSDisplayFlashlightInit(uint32 a1);
 void sf_EGSDisplayFlashlightFrame(sint32 a1, sint32 a2, uint32 a3);
 void sf_EGSDisplayFlashlightParams(uint32 a1, sint32 a2, sint32 a3, sint32 a4);
-void sub_800CD808(sint32 first, sint32 second);
-void sub_800CD818(sint16 value);
+void sf_EGSDisplaySetCollideXZ(sint32 first, sint32 second);
+void sf_EGSDisplaySetCollideY(sint16 value);
 sint32 sub_800CD824(uint32 arg0);
 sint32 sub_800CD90C(uint32 arg0);
 sint32 sub_800CD9F4(uint32 callback);
 sint32 sub_800CDA34(uint32 arg0);
 sint32 sf_EGSDisplayTextOverMovies(sint8 a1);
 sint32 sf_EGSDisplayGetFuzzyFoggedOutDistance(void);
-uint32 sub_800CDB34(uint32 callback);
+uint32 sf_EGSDisplayRegisterFogScrim(uint32 callback);
 uint32 sf_EGSDisplayNoSort(void);
 uint32 sub_800CDBC8(uint32 primitive, sint32 depth);
 sint32 sub_800CDE88(sint32 a1, uint32 a2, sint32 a3);
@@ -662,7 +662,7 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800C831Cu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        sub_800C831C((sint32)args[0]); *result = 0;
+        sf_EGSDisplayRegisterSectorFaceCollisionArray((sint32)args[0]); *result = 0;
         return 1;
     case 0x800C8328u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
@@ -804,7 +804,7 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800CB7B0u:
         if (argc < 5u) sf_callback_arity_error(target, 5u, argc);
-        *result = (uint32)sub_800CB7B0((sint32)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3], (sint16)args[4]);
+        *result = (uint32)sf_EGSDisplayHAStart3((sint32)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3], (sint16)args[4]);
         return 1;
     case 0x800CB994u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
@@ -927,11 +927,11 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800CD808u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        sub_800CD808((sint32)args[0], (sint32)args[1]); *result = 0;
+        sf_EGSDisplaySetCollideXZ((sint32)args[0], (sint32)args[1]); *result = 0;
         return 1;
     case 0x800CD818u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        sub_800CD818((sint16)args[0]); *result = 0;
+        sf_EGSDisplaySetCollideY((sint16)args[0]); *result = 0;
         return 1;
     case 0x800CD824u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
@@ -958,7 +958,7 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800CDB34u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_800CDB34((uint32)args[0]);
+        *result = (uint32)sf_EGSDisplayRegisterFogScrim((uint32)args[0]);
         return 1;
     case 0x800CDB60u:
         *result = (uint32)sf_EGSDisplayNoSort();

@@ -2037,7 +2037,6 @@ void WeaponSpecialUse(int32_t weapon)
 void CASSetAnimFrame(int32_t id, int32_t anim, int32_t frame)
 {
     extern SfLevelObjectRecord76 * gameObjectsInfo;
-    extern void EGSDisplayHASetCurrentFrame(void *animation, int32_t anim, int32_t frame);
     extern void EGSFrameUpdateHierarchy(void *frame);
     uint8_t *gobj = *(uint8_t **)((uint8_t *)&gameObjectsInfo[id] + 52);
     EGSDisplayHAStartUnique((void *)(*(uint8_t **)(gobj + 8)), (void *)(uintptr_t)(anim), 0);
@@ -2227,6 +2226,7 @@ void SysLoadTextureCacheOverlay(const char * name, uint32_t flags)
     extern int strcmp(const char *a, const char *b);
     extern char *strcpy(char *dest, const char *source);
 #else
+#undef strcmp
 #define strcmp sf_main_a_host_strcmp
 #define strcpy sf_main_a_host_strcpy
 #endif

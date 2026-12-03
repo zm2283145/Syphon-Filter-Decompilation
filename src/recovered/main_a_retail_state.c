@@ -363,15 +363,6 @@ int32_t CdPosToInt(void * a0)
     args[0] = (uint32_t)(uintptr_t)a0;
     return (int32_t)(uintptr_t)sf_draft_call(0x800EDB24u, 1u, args);
 }
-int32_t EGSHogGetBlockInfoFromHeader(void * a0, const char * a1, uint32_t * a2, uint32_t * a3)
-{
-    uint32_t args[4];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    args[3] = (uint32_t)(uintptr_t)a3;
-    return (int32_t)(uintptr_t)sf_draft_call(0x800E0070u, 4u, args);
-}
 int32_t _LOSPoint2Point(void * a0)
 {
     uint32_t args[1];
@@ -669,14 +660,6 @@ void WeaponSelect(void * a0, int32_t a1, int32_t a2)
 void InterfaceWeaponDisplayUpdate(void)
 {
     (void)sf_draft_call(0x8003FDD0u, 0u, 0);
-}
-void EGSDisplayHASetCurrentFrame(void * a0, int32_t a1, int32_t a2)
-{
-    uint32_t args[3];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    (void)sf_draft_call(0x800CD230u, 3u, args);
 }
 void EGSFrameUpdateHierarchy(void * a0)
 {

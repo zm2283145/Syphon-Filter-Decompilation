@@ -26,14 +26,14 @@ sint32 sf_EGSDisplaySectorOnScreen(sint32 a1);
 sint32 sub_800D6C14(sint32 a1, sint32 a2, sint32 a3);
 sint32 sf_EGSDisplaySortFog(uint32 a1, sint32 a2);
 void sub_800D7110(uint32 polygon, uint32 *cursor, uint32 ordering_table, uint32 depth_flags);
-uint32 sub_800D7614(void);
+uint32 sf_FindFreeCallback(void);
 uint32 sf_EGSDeviceRender(void);
 uint32 sf_EGSDeviceSetVideoType(uint32 value);
 uint32 sf_EGSDeviceGraphicsInit(uint32 width, uint32 height, uint32 mode);
 sint32 sub_800D7854(sint32 a1, sint32 a2, uint32 a3);
 uint32 sf_EGSDeviceGraphicsClearScreen(uint32 color);
 sint32 sf_EGSDeviceGraphicsSetColorMode(uint32 a1);
-sint32 sub_800D7A14(uint32 result);
+sint32 sf_EGSDeviceGraphicsGetColorMode(uint32 result);
 sint32 sub_800D7A28(sint32 a1, sint32 a2);
 uint32 sf_EGSDeviceGraphicsGetResolution(uint16 *screen_x, uint16 *screen_y);
 uint32 sub_800D7AAC(void);
@@ -49,7 +49,7 @@ sint32 sf_EGSDeviceCounterUnsetPeriodicCallback(sint32 a1);
 sint32 sf_EGSDeviceGraphicsGetDrawingEnvironment(uint32 *descriptor_output);
 uint32 sf_EGSDeviceCdInit(void);
 uint32 sf_FindMasterAnim(uint32 a1, sint32 a2, sint32 a3);
-sint32 sub_800D8CDC(uint32 a1, sint32 a2, sint32 a3, sint32 a4);
+sint32 sf_EGSAnimSimpleCreate(uint32 a1, sint32 a2, sint32 a3, sint32 a4);
 uint32 sf_EGSAnimCreateMasterAnim(uint32 a1, sint32 a2);
 sint32 sf_EGSAnimInitBox(uint32 a1, uint32 a2);
 sint32 sf_EGSAnimShowDetailDef(sint32 object);
@@ -85,7 +85,7 @@ sint32 sf_EGSFrameSetLocalAxes(sint32 a1, uint32 a2, uint32 a3, uint32 a4, uint3
 sint32 sf_EGSFrameSetOrientation(sint32 a1, uint32 a2, uint32 a3, sint32 a4);
 sint32 sf_EGSFrameTransformPoint(sint32 a1, uint32 a2, uint32 a3, uint32 a4);
 sint32 sf_EGSFrameTransformVector(sint32 a1, uint32 a2, uint32 a3, sint32 a4);
-uint32 sub_800DDB88(uint32 value);
+uint32 sf_EGSDebugInit(uint32 value);
 sint32 sf_EGSTextureLoad(sint32 a1);
 sint32 sf_EGSTextureCreateSprite(sint32 a1, sint32 a2, sint16 a3, sint16 a4, sint32 a9, sint16 a10);
 uint32 sf_EGSMemInit(uint32 address);
@@ -93,8 +93,8 @@ void sf_EGSMemRegisterVariableOverlayEnd(sint32 a1);
 uint32 sf_EGSMemAvail(void);
 uint32 sf_EGSMemMalloc(sint32 a1);
 void sf_EGSMemFree(sint32 a1);
-void sub_800DE4EC(sint32 a1);
-sint32 sub_800DE4F8(void);
+void sf_EGSMemSetHeap(sint32 a1);
+sint32 sf_EGSMemGetHeap(void);
 uint32 sub_800DE504(void);
 uint32 sub_800DE6E0(uint32 head, uint32 node);
 uint32 sf_EGSCollideGetUntransformedBox(uint32 object, uint32 output);
@@ -299,7 +299,7 @@ sint32 sf_callbacks_page_5(uint32 target, uint32 argc, const uint32 *args, uint3
         sub_800D7110((uint32)args[0], SF_DRAFT_PTR(uint32, args[1]), (uint32)args[2], (uint32)args[3]); *result = 0;
         return 1;
     case 0x800D7614u:
-        *result = (uint32)sub_800D7614();
+        *result = (uint32)sf_FindFreeCallback();
         return 1;
     case 0x800D769Cu:
         *result = (uint32)sf_EGSDeviceRender();
@@ -322,7 +322,7 @@ sint32 sf_callbacks_page_5(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800D7A14u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_800D7A14((uint32)args[0]);
+        *result = (uint32)sf_EGSDeviceGraphicsGetColorMode((uint32)args[0]);
         return 1;
     case 0x800D7A28u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
@@ -381,7 +381,7 @@ sint32 sf_callbacks_page_5(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800D8CDCu:
         if (argc < 4u) sf_callback_arity_error(target, 4u, argc);
-        *result = (uint32)sub_800D8CDC((uint32)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3]);
+        *result = (uint32)sf_EGSAnimSimpleCreate((uint32)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3]);
         return 1;
     case 0x800D8DE8u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
@@ -567,7 +567,7 @@ sint32 sf_callbacks_page_5(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800DDB88u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_800DDB88((uint32)args[0]);
+        *result = (uint32)sf_EGSDebugInit((uint32)args[0]);
         return 1;
     case 0x800DDD24u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
@@ -610,10 +610,10 @@ sint32 sf_callbacks_page_5(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800DE4ECu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        sub_800DE4EC((sint32)args[0]); *result = 0;
+        sf_EGSMemSetHeap((sint32)args[0]); *result = 0;
         return 1;
     case 0x800DE4F8u:
-        *result = (uint32)sub_800DE4F8();
+        *result = (uint32)sf_EGSMemGetHeap();
         return 1;
     case 0x800DE504u:
         *result = (uint32)sub_800DE504();

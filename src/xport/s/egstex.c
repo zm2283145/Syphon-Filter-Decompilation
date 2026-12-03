@@ -95,57 +95,40 @@ sint32 sf_EGSTextureSetSpriteTransparency(uint32 sprite, sint32 mode)
  * Moved from game_batch39.c; upstream implementation remains unverified. */
 sint32 sf_EGSTextureCreateSprite(sint32 a1, sint32 a2, sint16 a3, sint16 a4, sint32 a9, sint16 a10)
 {
-    FUNCTION_MARKER(0x800DE120u, "SCUS_942.40");
-    int result;
-    int v15;
-    char v16;
-    char v17;
-    unsigned int v18;
-    unsigned int v19;
-    unsigned int v20;
-    int v21;
-    __int16 v22;
+    uint32 arguments[4];
+    uint32 tex = (uint32)a1, spr = (uint32)a2, fmt, shift, tpage, column;
 
-    if (!a1)
+    FUNCTION_MARKER(0x800DE120u, "SCUS_942.40");
+    if (tex == 0u)
         return 19;
-    v15 = *SF_DRAFT_PTR(_DWORD, (a1 + 12)) & 3;
-    v16 = 2 - v15;
-    v17 = sf_GetTPage(v15, 0, *SF_DRAFT_PTR(__int16, (a1 + 16)), *SF_DRAFT_PTR(__int16, (a1 + 18)));
-    *SF_DRAFT_PTR(_DWORD, a2) = v15 << 24;
-    v18 = v17 & 0x1F;
-    *SF_DRAFT_PTR(_WORD, (a2 + 4)) = a3 - (*SF_DRAFT_PTR(uint16, SF_ADDR_POSITION));
-    *SF_DRAFT_PTR(_WORD, (a2 + 6)) = a4 - (*SF_DRAFT_PTR(uint16, 0x8012C7B2u));
-    if (a9 << 16)
-        *SF_DRAFT_PTR(_WORD, (a2 + 8)) = a9;
-    else
-        *SF_DRAFT_PTR(_WORD, (a2 + 8)) = *SF_DRAFT_PTR(uint16, (a1 + 20)) << v16;
-    if (a10)
-        *SF_DRAFT_PTR(_WORD, (a2 + 10)) = a10;
-    else
-        *SF_DRAFT_PTR(_WORD, (a2 + 10)) = *SF_DRAFT_PTR(_WORD, (a1 + 22));
-    v19 = *SF_DRAFT_PTR(uint16, (a2 + 8));
-    v20 = *SF_DRAFT_PTR(uint16, (a2 + 10));
-    *SF_DRAFT_PTR(_WORD, (a2 + 12)) = v18;
-    *SF_DRAFT_PTR(_WORD, (a2 + 24)) = v19 >> 1;
-    *SF_DRAFT_PTR(_WORD, (a2 + 26)) = v20 >> 1;
-    if (v18 >= 0x10)
-        v21 = (v18 - 16) << 6;
-    else
-        v21 = v18 << 6;
-    *SF_DRAFT_PTR(_BYTE, (a2 + 14)) = (*SF_DRAFT_PTR(__int16, (a1 + 16)) - v21) << v16;
-    *SF_DRAFT_PTR(_BYTE, (a2 + 15)) = (uint8)*SF_DRAFT_PTR(_WORD, (a1 + 18));
-    result = 0;
-    *SF_DRAFT_PTR(_WORD, (a2 + 16)) = *SF_DRAFT_PTR(_WORD, (a1 + 28));
-    v22 = *SF_DRAFT_PTR(_WORD, (a1 + 30));
-    *SF_DRAFT_PTR(_BYTE, (a2 + 20)) = 0x80;
-    *SF_DRAFT_PTR(_BYTE, (a2 + 21)) = 0x80;
-    *SF_DRAFT_PTR(_BYTE, (a2 + 22)) = 0x80;
-    *SF_DRAFT_PTR(_DWORD, (a2 + 32)) = 0;
-    *SF_DRAFT_PTR(_WORD, (a2 + 28)) = 4096;
-    *SF_DRAFT_PTR(_WORD, (a2 + 30)) = 4096;
-    *SF_DRAFT_PTR(_DWORD, (a2 + 36)) = 0;
-    *SF_DRAFT_PTR(_WORD, (a2 + 18)) = v22;
-    return result;
+    fmt = *SF_DRAFT_PTR(uint32, tex + 12u) & 3u;
+    shift = 2u - fmt;
+    arguments[0] = fmt;
+    arguments[1] = 0u;
+    arguments[2] = (uint32)(sint32)*SF_DRAFT_PTR(sint16, tex + 16u);
+    arguments[3] = (uint32)(sint32)*SF_DRAFT_PTR(sint16, tex + 18u);
+    tpage = sf_draft_call(0x800E7F14u, 4u, arguments) & 0x1Fu; /* GetTPage */
+    *SF_DRAFT_PTR(uint32, spr) = fmt << 24;
+    *SF_DRAFT_PTR(uint16, spr + 4u) = (uint16)(a3 - *SF_DRAFT_PTR(uint16, 0x8012C7B0u)); /* POSITION */
+    *SF_DRAFT_PTR(uint16, spr + 6u) = (uint16)(a4 - *SF_DRAFT_PTR(uint16, 0x8012C7B2u));
+    *SF_DRAFT_PTR(uint16, spr + 8u) = a9 == 0 ? (uint16)(*SF_DRAFT_PTR(uint16, tex + 20u) << shift) : (uint16)a9;
+    *SF_DRAFT_PTR(uint16, spr + 10u) = a10 == 0 ? *SF_DRAFT_PTR(uint16, tex + 22u) : (uint16)a10;
+    *SF_DRAFT_PTR(uint16, spr + 12u) = (uint16)tpage;
+    *SF_DRAFT_PTR(uint16, spr + 24u) = (uint16)(*SF_DRAFT_PTR(uint16, spr + 8u) >> 1);
+    *SF_DRAFT_PTR(uint16, spr + 26u) = (uint16)(*SF_DRAFT_PTR(uint16, spr + 10u) >> 1);
+    column = tpage < 16u ? tpage : tpage - 16u;
+    *SF_DRAFT_PTR(uint8, spr + 14u) = (uint8)(((uint32)(sint32)*SF_DRAFT_PTR(sint16, tex + 16u) - column * 64u) << shift);
+    *SF_DRAFT_PTR(uint8, spr + 15u) = (uint8)*SF_DRAFT_PTR(uint16, tex + 18u);
+    *SF_DRAFT_PTR(uint16, spr + 16u) = *SF_DRAFT_PTR(uint16, tex + 28u);
+    *SF_DRAFT_PTR(uint16, spr + 18u) = *SF_DRAFT_PTR(uint16, tex + 30u);
+    *SF_DRAFT_PTR(uint8, spr + 20u) = 128u;
+    *SF_DRAFT_PTR(uint8, spr + 21u) = 128u;
+    *SF_DRAFT_PTR(uint8, spr + 22u) = 128u;
+    *SF_DRAFT_PTR(uint32, spr + 32u) = 0u;
+    *SF_DRAFT_PTR(uint16, spr + 28u) = 4096u;
+    *SF_DRAFT_PTR(uint16, spr + 30u) = 4096u;
+    *SF_DRAFT_PTR(uint32, spr + 36u) = 0u;
+    return 0;
 }
 
 /* EGSTextureCreate reconstruction appears below; existing placement remains
