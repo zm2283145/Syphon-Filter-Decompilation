@@ -2598,3 +2598,56 @@ sint32 sf_EGSFrameSetRotationYXZ(sint32 a1, sint32 a2, sint32 a3)
     h[7] = (uint16)-(sint32)h[7];
     return sf_EGSFrameSetRotationMatrix(a1, (uint32)a2, (uint32)sf_draft_guest_address(m));
 }
+
+uint32 sf_EGSDisplayInitTextureAnimation(uint32 first_field, uint32 second_field, uint8 mode, uint8 kind, sint32 priority)
+{
+    uint32 args[2];
+    uint32 anim;
+
+    FUNCTION_MARKER(0x800CC7C4u, "SCUS_942.40");
+    args[0] = 24u;
+    anim = sf_draft_call(0x800DE414u, 1u, args); /* EGSMemMalloc */
+    *SF_DRAFT_PTR(uint8, anim + 8u) = 16u;
+    *SF_DRAFT_PTR(uint32, anim + 16u) = first_field;
+    *SF_DRAFT_PTR(uint32, anim + 20u) = second_field;
+    *SF_DRAFT_PTR(uint8, anim + 4u) = mode;
+    *SF_DRAFT_PTR(uint8, anim + 9u) = 64u;
+    *SF_DRAFT_PTR(sint16, anim + 6u) = (sint16)(priority >= 0 ? priority : 0);
+    *SF_DRAFT_PTR(uint8, anim + 5u) = kind;
+    *SF_DRAFT_PTR(uint32, anim + 12u) = 0u;
+    args[0] = 0x8011647Cu; /* gTextureAnimationList */
+    args[1] = anim;
+    *SF_DRAFT_PTR(uint32, anim) = sf_draft_call(0x800DE5E0u, 2u, args); /* EGSListAdd */
+    return anim;
+}
+
+sint32 sf_EGSDisplayGetSectorRotBoxList(uint32 a1, uint32 a2, uint32 a3)
+{
+    uint32 sector;
+    uint32 list = 0u;
+
+    FUNCTION_MARKER(0x800CCA38u, "SCUS_942.40");
+    sector = *SF_DRAFT_PTR(uint32, *SF_DRAFT_PTR(uint32, a1 + 16u) + 0x20u);
+    if (sector != 0xFFFFFFFFu)
+        list = *SF_DRAFT_PTR(uint32, sector + 0x84u);
+    if (list == 0u || *SF_DRAFT_PTR(uint32, a1) == 0u) {
+        *SF_DRAFT_PTR(uint32, a2) = 0u;
+        *SF_DRAFT_PTR(uint32, a3) = 0u;
+    } else {
+        *SF_DRAFT_PTR(uint32, a2) = *SF_DRAFT_PTR(uint32, list);
+        *SF_DRAFT_PTR(uint32, a3) = list + 4u;
+    }
+    return 0;
+}
+
+uint32 sf_EGSDisplayGetMovieHeap(void)
+{
+    FUNCTION_MARKER(0x800CCA98u, "SCUS_942.40");
+    return *SF_DRAFT_PTR(uint32, 0x80116AA4u); /* gTextureCache */
+}
+
+void sf_EGSDisplayForceUpdate(uint32 anim)
+{
+    FUNCTION_MARKER(0x800CCAA8u, "SCUS_942.40");
+    *SF_DRAFT_PTR(uint8, anim + 8u) |= 0x80u;
+}

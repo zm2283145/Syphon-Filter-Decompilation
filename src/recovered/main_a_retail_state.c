@@ -353,14 +353,6 @@ int32_t _LOSPoint2Point(void * a0)
     args[0] = (uint32_t)(uintptr_t)a0;
     return (int32_t)(uintptr_t)sf_draft_call(0x8003A3C8u, 1u, args);
 }
-void EGSDisplayGetSectorRotBoxList(void * a0, uint32_t * a1, uint8_t ** a2)
-{
-    uint32_t args[3];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    (void)sf_draft_call(0x800CCA38u, 3u, args);
-}
 void TextAddMarker(int32_t a0, void * a1, int32_t a2, int32_t a3)
 {
     uint32_t args[4];

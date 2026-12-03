@@ -642,4 +642,8 @@ typedef struct SfRotAngles { int16_t vx, vy, vz, pad; } SfRotAngles; /* SVECTOR 
 SfMatrix32 *RotMatrixYXZ(SfRotAngles *r, SfMatrix32 *m);
 int32_t EGSGeometry_VectorRotateYXZ(int32_t *vector, int32_t *angles, int32_t *output);
 int32_t EGSGeometry_AngleToVectorYX(int32_t *angles, int32_t *output);
+uint8_t *EGSDisplayInitTextureAnimation(void *frames, void *info, int32_t count, int32_t delay, int32_t mode);
+void EGSDisplayGetSectorRotBoxList(void *animation, uint32_t *count, uint8_t **boxes);
+uint32_t EGSDisplayGetMovieHeap(void);
+void EGSDisplayForceUpdate(uint8_t *anim);
 #endif

@@ -1,4 +1,7 @@
 #include "sf/recovered.h"
+#ifdef _MSC_VER
+#pragma warning(disable: 4244) /* byte/halfword field stores narrow as compiled */
+#endif
 
 /* Retail MAIN display/file helpers shared with Syphon Filter 2 (main-b batch 16). SF1 differs
  * from the SF2 matches in small ways: the fogged-out distance adds 1/8 (not 1/4), EGSDisplayClear
@@ -132,4 +135,57 @@ void EGSDisplayRunTextureAnimations(void)
         if (anim->frame_06 == anim->count_04)
             anim->frame_06 = 0;
     }
+}
+
+/* EGSDisplayInitTextureAnimation (SIPHON.MAP): SF2 match on the SF1 24-byte texture-animation record (SfTexAnim). */
+uint8_t *EGSDisplayInitTextureAnimation(void *frames, void *info, int32_t count, int32_t delay, int32_t mode)
+{
+    SfTexAnim *anim = EGSMemMalloc(24);
+
+    anim->width_08 = 16;
+    anim->dest_10 = frames;
+    anim->frames_14 = info;
+    anim->count_04 = count;
+    anim->height_09 = 64;
+    if (mode >= 0)
+        anim->frame_06 = mode;
+    else
+        anim->frame_06 = 0;
+    anim->delay_05 = delay;
+    anim->last_0c = 0;
+    anim->unknown_00 = EGSListAdd(gTextureAnimationList, (uint32_t)(uintptr_t)anim);
+    return (uint8_t *)anim;
+}
+
+/* EGSDisplayGetSectorRotBoxList / EGSDisplayGetMovieHeap / EGSDisplayForceUpdate (SIPHON.MAP): three routines of one
+ * former inventory span; the box-list lookup is the SF2 match without its null check. */
+void EGSDisplayGetSectorRotBoxList(void *animation, uint32_t *count, uint8_t **boxes)
+{
+#define anim ((int32_t *)animation)
+    int32_t *list = 0;
+    uint8_t *sector;
+
+    sector = *(uint8_t **)(uintptr_t)(anim[4] + 0x20);
+    if (sector != (uint8_t *)-1)
+        list = *(int32_t **)(sector + 0x84);
+    if (list == 0 || anim[0] == 0) {
+        *count = 0;
+        *boxes = 0;
+    } else {
+        *count = list[0];
+        *boxes = (uint8_t *)(list + 1);
+    }
+#undef anim
+}
+
+uint32_t EGSDisplayGetMovieHeap(void)
+{
+    extern uint32_t gTextureCache;
+
+    return gTextureCache;
+}
+
+void EGSDisplayForceUpdate(uint8_t *anim)
+{
+    anim[8] |= 0x80;
 }

@@ -1463,6 +1463,22 @@ case 0x800D9DE4u:
         if (argc < 3u || args == NULL) return -3;
         { uint32 value = (uint32)sf_EGSFrameSetRotationYXZ((sint32)args[0], (sint32)args[1], (sint32)args[2]); if (result) *result = value; }
         return 1;
+    case 0x800CC7C4u:
+        if (argc < 5u || args == NULL) return -5;
+        { uint32 value = (uint32)sf_EGSDisplayInitTextureAnimation((uint32)args[0], (uint32)args[1], (uint8)args[2], (uint8)args[3], (sint32)args[4]); if (result) *result = value; }
+        return 1;
+    case 0x800CCA38u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSDisplayGetSectorRotBoxList((uint32)args[0], (uint32)args[1], (uint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800CCA98u:
+        { uint32 value = (uint32)sf_EGSDisplayGetMovieHeap(); if (result) *result = value; }
+        return 1;
+    case 0x800CCAA8u:
+        if (argc < 1u || args == NULL) return -1;
+        sf_EGSDisplayForceUpdate((uint32)args[0]);
+        if (result) *result = 0u;
+        return 1;
     case 0x800D769Cu:
         (void)sf_EGSDeviceRender();
         if (result) *result = 0u;

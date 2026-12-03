@@ -60,31 +60,6 @@ sint32 sub_80081E20(uint32 a1)
 
 /* sf_ParticleInitLifeColor moved to s/particle.c. */
 
-sint32 sf_EGSDisplayGetSectorRotBoxList(uint32 a1, uint32 a2, uint32 a3)
-{
-    uint32 data, table = 0u, result = 0xFFFFFFFFu;
-    uint32 *count = SF_DRAFT_PTR(uint32, a2);
-    uint32 *entries = SF_DRAFT_PTR(uint32, a3);
-    FUNCTION_MARKER(0x800CCA38u, "SCUS_942.40");
-    data = r_u32(r_u32(a1 + 16u) + 32u);
-    if (data != 0xFFFFFFFFu)
-        table = r_u32(data + 132u);
-    if (table != 0u)
-        result = r_u32(a1);
-    if (table != 0u && result != 0u)
-    {
-        *count = r_u32(table);
-        result = table + 4u;
-        *entries = result;
-    }
-    else
-    {
-        *count = 0u;
-        *entries = 0u;
-    }
-    return (sint32)result;
-}
-
 sint32 sub_800C6058(void)
 {
     FUNCTION_MARKER(0x800C6058u, "SCUS_942.40");
