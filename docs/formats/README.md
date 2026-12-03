@@ -52,9 +52,9 @@ game, and a tool in `docs/formats/tools/` does it (or the format is a Sony stand
 | SLF / VLF / DLF images | [RFF.md](RFF.md) | high (DLF +0x1C..0x24 open) | yes | `rff.py` |
 | VRAM pages, VLF, ZCLUT | [VRAM.md](VRAM.md) | high | yes | `vram.py` |
 | TIM | [TIM.md](TIM.md) | high (Sony) | yes | `tim.py` |
-| EMD world sectors | [EMD.md](EMD.md) | high (light/rot-box entries, poly word 3 open) | yes (geometry, UVs, page/CLUT) | `models.py` |
-| GMD / HMD models | [MODELS.md](MODELS.md) | high (HMD part matrices open) | yes (rest pose) | `models.py` |
-| HAN / UPR / LWR animations | [ANIM.md](ANIM.md) | high | yes (keys) | `anim.py` |
+| EMD world sectors | [EMD.md](EMD.md) | high (light/rot-box entries, poly word 3 open) | yes: textured glTF / OBJ+MTL (per-sector VRAM pages, vertex colours) | `gltf.py`, `models.py` |
+| GMD / HMD models | [MODELS.md](MODELS.md) | high (skeleton / part matrices resolved) | yes: skinned glTF with skeleton + textures; GMD glTF | `gltf.py`, `models.py` |
+| HAN / UPR / LWR animations | [ANIM.md](ANIM.md) | high (root-motion steps medium) | yes: glTF animations on the HMD skeleton | `gltf.py`, `anim.py` |
 | Level BIN / DAT | [LEVEL.md](LEVEL.md) | high (object parameter words medium; SF1 levdata header medium) | yes (JSON: objects, paths, generators, activation, visibility) | `level.py` |
 | VH / VB / MMD / XH audio | [AUDIO.md](AUDIO.md) | high for VAB/SEQ/SEP (sound-event fields and XH low) | yes: WAV per sample (loops, unity note), MIDI per sequence; XA/STR standard | `rff.py` (split), `sound.py` |
 | Text / fonts | [TEXT.md](TEXT.md) | medium | yes (plain text, font TIMs) | `hog.py`, `tim.py` |
@@ -74,6 +74,7 @@ removing it would change that digest; use the copies here.
 | `fog.py` | list / extract FOG containers (SF1 16-char names, SF2/3 20-char) |
 | `hog.py` | list / extract HOG archives |
 | `models.py` | EMD / GMD / HMD parsing and OBJ export |
+| `gltf.py` | glTF 2.0 export: skinned characters + animations, GMD objects, textured world; `check` re-parses an export |
 | `anim.py` | HAN/UPR/LWR animation decoder |
 | `rff.py` | split DLF/SLF images, report VLF page mask |
 | `tim.py` | TIM listing and PNG conversion |

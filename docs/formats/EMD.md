@@ -64,7 +64,24 @@ width W = 31 (flag bit 3 clear) or 15 (bit 3 set), height H = 63 (bit 0 clear) o
 (0-1-2, 1-3-2). Triangles are `POLY_GT3`. Texture pages 0-5 / 16-21 are remapped like the
 VRAM pages ([VRAM.md](VRAM.md)).
 
+## Which texture a polygon sees
+Polygon tpages are physical VRAM pages (6-15, 22-31). The page mask at +0x88 is in
+*logical* page numbers: bit `n` = HOG block `TPnn`, and logical pages 0-5 / 16-21 are
+uploaded to physical pages 6-11 / 22-27 (`VramSwap`). Over all 20 SF1 levels the mask is
+exactly the set of pages the sector's polygons use under that remap: never both `n` and
+`n + 6`, no unused bits. So, while a sector is active, physical page `P` holds logical
+`P - 6` if that bit is in the mask, otherwise logical `P`; a logical page comes from
+`VLF.RFF` when resident there (VLF mask), else from the `VRAM.HOG` / `VRAM1.HOG` named by
+byte 0. All SF1 world polygons are 8-bit with u < 128 (one page). `gltf.py world` builds
+this per-sector VRAM and writes one PNG per distinct (page image, CLUT) pair - PARK: 75
+sectors, 40 783 triangles, 40 textures.
+
+Vertex colours are pre-lit RGB555; the GPU modulates texels by `colour / 128`, so exports
+write `COLOR_0 = min(1, c8 / 128)` (over-bright values are clipped).
+
 ## Tools
+`python docs/formats/tools/gltf.py world WLDEMD.HOG --vlf VLF.RFF --vram VRAM.HOG --vram1 VRAM1.HOG -o level.gltf [--obj]`
+(textured glTF with one node per sector, or OBJ + MTL with the same PNGs);
 `python docs/formats/tools/models.py obj --hog WLDEMD.HOG -o level.obj` (whole level, verified to
 give a coherent top-down layout for PARK) or `models.py info/obj FILE.EMD`.
 
