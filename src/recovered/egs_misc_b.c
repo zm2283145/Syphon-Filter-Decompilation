@@ -169,3 +169,39 @@ SfMasterAnim *EGSAnimCreateMasterAnim(void *source, uint32_t flags)
     master->source_20 = source;
     return master;
 }
+
+int32_t EGSFileRewind(SfFileR *file)
+{
+    if (file == 0)
+        return 1;
+    if (file->size_08 < 0)
+        return 4;
+    if (gIsStreamingFlag == 1)
+        EGSFileStreamPause(0);
+    file->current = file->start;
+    file->remain_10 = file->length_04;
+    return sub_800DEDB4(file);
+}
+
+int32_t EGSDeviceCounterSetPeriodicCallback(void *callback, int32_t period, SfCounterCallback **handle)
+{
+    uint8_t lock = sf_counter_lock;
+    SfCounterCallback *entry;
+
+    if (callback == 0 || period == 0)
+        return 1;
+    sf_counter_lock = 1;
+    entry = FindFreeCallback();
+    if (entry == 0 || entry == (SfCounterCallback *)-1) {
+        sf_counter_lock = lock;
+        return 3;
+    }
+    entry->callback = callback;
+    entry->period = period;
+    entry->remain = period;
+    entry->next = sf_counter_list;
+    sf_counter_list = entry;
+    *handle = entry;
+    sf_counter_lock = lock;
+    return 0;
+}

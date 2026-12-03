@@ -1011,3 +1011,281 @@ sint32 sf_EGSGeometry_IsIntersectXZBoundingBox2BoundingBox(uint32 a, uint32 b, u
     (void)sf_draft_call(0x800E2814u, 3u, arguments);
     return sf_EGSGeometry_IsIntersectXZUnrotBox2UnrotBox(sf_draft_guest_address(first), sf_draft_guest_address(second), (sint32)margin, hit);
 }
+
+uint32 sf_EGSMath_VectorScaleDownByPowerOf2(uint32 input, uint32 shift, uint32 output)
+{
+    sint32 i, value;
+
+    FUNCTION_MARKER(0x800D9C10u, "SCUS_942.40");
+    for (i = 0; i < 3; i++) {
+        value = SF_DRAFT_PTR(sint32, input)[i];
+        if (value >= 0)
+            SF_DRAFT_PTR(sint32, output)[i] = value >> (shift & 31u);
+        else
+            SF_DRAFT_PTR(sint32, output)[i] = (sint32)(0u - (uint32)((sint32)(0u - (uint32)value) >> (shift & 31u)));
+    }
+    return 0u;
+}
+
+sint32 sf_EGSGeometry_TransformSegment(uint32 segment, uint32 matrix, uint32 output)
+{
+    FUNCTION_MARKER(0x800E2360u, "SCUS_942.40");
+    sf_ApplyMatrixLV(matrix, segment, output);
+    SF_DRAFT_PTR(uint32, output)[0] += SF_DRAFT_PTR(uint32, matrix)[5];
+    SF_DRAFT_PTR(uint32, output)[1] += SF_DRAFT_PTR(uint32, matrix)[6];
+    SF_DRAFT_PTR(uint32, output)[2] += SF_DRAFT_PTR(uint32, matrix)[7];
+    sf_ApplyMatrixLV(matrix, segment + 16u, output + 16u);
+    return 0;
+}
+
+sint32 sf_HMDInitOT(void)
+{
+    uint32 arguments[3];
+    sint32 i;
+    uint32 ot;
+
+    FUNCTION_MARKER(0x800CFC08u, "SCUS_942.40");
+    for (i = 0; i < 24; i++) {
+        ot = 0x8012EE58u + (uint32)i * 20u;
+        *SF_DRAFT_PTR(uint32, ot) = 8u;
+        arguments[0] = 1024u;
+        *SF_DRAFT_PTR(uint32, ot + 4u) = sf_draft_call(0x800DE414u, 1u, arguments);
+        arguments[0] = 0u;
+        arguments[1] = 0u;
+        arguments[2] = ot;
+        (void)sf_draft_call(0x800E9C44u, 3u, arguments);
+    }
+    return 24 * 1024;
+}
+
+void sf_EGSDisplaySetupTransformWorldToScreen(sint32 a1)
+{
+    uint32 camera = (uint32)a1, frame, arguments[1];
+    sint32 i;
+
+    FUNCTION_MARKER(0x800C8D98u, "SCUS_942.40");
+    frame = *SF_DRAFT_PTR(uint32, camera);
+    *SF_DRAFT_PTR(uint32, camera + 24u) = 0u;
+    for (i = 0; i < 8; i++)
+        SF_DRAFT_PTR(uint32, camera + 28u)[i] = SF_DRAFT_PTR(uint32, frame)[i];
+    arguments[0] = *SF_DRAFT_PTR(uint16, camera + 4u);
+    (void)sf_draft_call(0x800E95B4u, 1u, arguments);
+    arguments[0] = camera + 104u;
+    (void)sf_draft_call(0x800E9F84u, 1u, arguments);
+    arguments[0] = 0x8010E1ECu;
+    (void)sf_draft_call(0x800C6F44u, 1u, arguments);
+}
+
+sint32 sf_EGSFileRewind(uint32 a1)
+{
+    uint32 arguments[1];
+
+    FUNCTION_MARKER(0x800DF32Cu, "SCUS_942.40");
+    if (a1 == 0u)
+        return 1;
+    if (*SF_DRAFT_PTR(sint32, a1 + 8u) < 0)
+        return 4;
+    if (*SF_DRAFT_PTR(uint8, 0x80116604u) == 1u) {
+        arguments[0] = 0u;
+        (void)sf_draft_call(0x800DF6ECu, 1u, arguments);
+    }
+    *SF_DRAFT_PTR(uint8, a1 + 12u) = *SF_DRAFT_PTR(uint8, a1);
+    *SF_DRAFT_PTR(uint8, a1 + 13u) = *SF_DRAFT_PTR(uint8, a1 + 1u);
+    *SF_DRAFT_PTR(uint8, a1 + 14u) = *SF_DRAFT_PTR(uint8, a1 + 2u);
+    *SF_DRAFT_PTR(uint8, a1 + 15u) = *SF_DRAFT_PTR(uint8, a1 + 3u);
+    *SF_DRAFT_PTR(uint32, a1 + 16u) = *SF_DRAFT_PTR(uint32, a1 + 4u);
+    arguments[0] = a1;
+    return (sint32)sf_draft_call(0x800DEDB4u, 1u, arguments);
+}
+
+sint32 sf_EGSDisplayFindSectorWithLight(uint32 object, sint32 identity)
+{
+    uint32 arguments[1];
+    sint32 sector, i;
+    uint32 lights;
+    uint16 entry;
+
+    FUNCTION_MARKER(0x800C8328u, "SCUS_942.40");
+    sector = *SF_DRAFT_PTR(sint32, *SF_DRAFT_PTR(uint32, object + 16u) + 32u);
+    if ((sector >> 24) != -128)
+        return 25;
+    arguments[0] = (uint32)sector;
+    lights = sf_draft_call(0x800C6A94u, 1u, arguments);
+    if (lights != 0u) {
+        for (i = 0; i < 32; i += 2) {
+            entry = SF_DRAFT_PTR(uint16, lights)[i];
+            if ((sint32)(entry & 0x7FFFu) == identity)
+                return 0;
+            if ((sint16)entry == -1)
+                return 9;
+        }
+    }
+    return 9;
+}
+
+sint32 sf_EGSGeometry_IsIntersectUnrotBox2UnrotBox(uint32 a, uint32 b, sint32 margin, uint32 hit)
+{
+    sint32 *first = SF_DRAFT_PTR(sint32, a), *second = SF_DRAFT_PTR(sint32, b);
+
+    FUNCTION_MARKER(0x800E25D4u, "SCUS_942.40");
+    if (second[4] + margin < first[0] || first[4] < second[0] - margin || second[5] + margin < first[1] || first[5] < second[1] - margin || second[6] + margin < first[2] || first[6] < second[2] - margin)
+        *SF_DRAFT_PTR(uint8, hit) = 0u;
+    else
+        *SF_DRAFT_PTR(uint8, hit) = 1u;
+    return 0;
+}
+
+sint32 sf_EGSGeometry_IsIntersectPoint2UnrotBox(uint32 point, uint32 box, sint32 margin, uint32 hit)
+{
+    sint32 *p = SF_DRAFT_PTR(sint32, point), *b = SF_DRAFT_PTR(sint32, box);
+
+    FUNCTION_MARKER(0x800E26F4u, "SCUS_942.40");
+    if (p[0] < b[0] - margin || b[4] + margin < p[0] || p[1] < b[1] - margin || b[5] + margin < p[1] || p[2] < b[2] - margin || b[6] + margin < p[2])
+        *SF_DRAFT_PTR(uint8, hit) = 0u;
+    else
+        *SF_DRAFT_PTR(uint8, hit) = 1u;
+    return 0;
+}
+
+sint32 sf_EGSFrameLookAtPoint(uint32 frame, uint32 relative, uint32 point, uint32 a3)
+{
+    uint32 arguments[4];
+    sint32 position[4], direction[4];
+    sint32 result;
+
+    FUNCTION_MARKER(0x800DD464u, "SCUS_942.40");
+    arguments[0] = frame;
+    arguments[1] = relative;
+    arguments[2] = sf_draft_guest_address(position);
+    result = (sint32)sf_draft_call(0x800DC780u, 3u, arguments);
+    direction[0] = (sint32)(SF_DRAFT_PTR(uint32, point)[0] - (uint32)position[0]);
+    direction[1] = (sint32)(SF_DRAFT_PTR(uint32, point)[1] - (uint32)position[1]);
+    direction[2] = (sint32)(SF_DRAFT_PTR(uint32, point)[2] - (uint32)position[2]);
+    if (result == 0) {
+        arguments[0] = frame;
+        arguments[1] = relative;
+        arguments[2] = sf_draft_guest_address(direction);
+        arguments[3] = a3;
+        result = (sint32)sf_draft_call(0x800DD0DCu, 4u, arguments);
+    }
+    return result;
+}
+
+sint32 sf_EGSDeviceCounterSetPeriodicCallback(sint32 a1, sint32 a2, uint32 a3)
+{
+    uint8 previous;
+    uint32 node;
+
+    FUNCTION_MARKER(0x800D8930u, "SCUS_942.40");
+    previous = *SF_DRAFT_PTR(uint8, 0x801168A4u);
+    if (a1 == 0 || a2 == 0)
+        return 1;
+    *SF_DRAFT_PTR(uint8, 0x801168A4u) = 1u;
+    node = sf_draft_call(0x800D7614u, 0u, NULL);
+    if (node == 0u || node == 0xFFFFFFFFu) {
+        *SF_DRAFT_PTR(uint8, 0x801168A4u) = previous;
+        return 3;
+    }
+    SF_DRAFT_PTR(uint32, node)[0] = (uint32)a1;
+    SF_DRAFT_PTR(uint32, node)[1] = (uint32)a2;
+    SF_DRAFT_PTR(uint32, node)[2] = (uint32)a2;
+    SF_DRAFT_PTR(uint32, node)[3] = *SF_DRAFT_PTR(uint32, 0x801168A0u);
+    *SF_DRAFT_PTR(uint32, 0x801168A0u) = node;
+    *SF_DRAFT_PTR(uint32, a3) = node;
+    *SF_DRAFT_PTR(uint8, 0x801168A4u) = previous;
+    return 0;
+}
+
+sint32 sf_EGSGeometry_GetDistancePoint2Plane(uint32 point, uint32 plane, uint32 distance)
+{
+    uint32 arguments[2];
+    sint32 i, sum = 0;
+    static const uint32 normal_index[3] = {4u, 5u, 6u};
+
+    FUNCTION_MARKER(0x800E055Cu, "SCUS_942.40");
+    for (i = 0; i < 3; i++) {
+        arguments[0] = SF_DRAFT_PTR(uint32, point)[i] - SF_DRAFT_PTR(uint32, plane)[i];
+        arguments[1] = SF_DRAFT_PTR(uint32, plane)[normal_index[i]];
+        sum += (sint32)sf_draft_call(0x800C6D4Cu, 2u, arguments);
+    }
+    *SF_DRAFT_PTR(sint32, distance) = sum;
+    return 0;
+}
+
+sint32 sf_EGSGeometry_GetDistancePointToPlane(uint32 point, uint32 origin, uint32 normal, uint32 distance)
+{
+    uint32 arguments[2];
+    sint32 i, sum = 0;
+
+    FUNCTION_MARKER(0x800E060Cu, "SCUS_942.40");
+    for (i = 0; i < 3; i++) {
+        arguments[0] = SF_DRAFT_PTR(uint32, point)[i] - SF_DRAFT_PTR(uint32, origin)[i];
+        arguments[1] = SF_DRAFT_PTR(uint32, normal)[i];
+        sum += (sint32)sf_draft_call(0x800C6D4Cu, 2u, arguments);
+    }
+    *SF_DRAFT_PTR(sint32, distance) = sum;
+    return 0;
+}
+
+sint32 sf_EGSGeometry_ScalarInterpolate(sint32 from, sint32 to, sint32 step, uint32 linear, uint32 out, uint32 remain)
+{
+    uint32 arguments[2];
+    sint32 delta = (sint32)((uint32)to - (uint32)from), value;
+
+    FUNCTION_MARKER(0x800E130Cu, "SCUS_942.40");
+    if ((linear & 0xFFu) == 1u) {
+        arguments[0] = (uint32)delta;
+        arguments[1] = (uint32)step;
+        value = (sint32)sf_draft_call(0x800C6D4Cu, 2u, arguments);
+    } else {
+        if (step < 0)
+            step = -step;
+        if (delta >= 0)
+            value = delta < step ? delta : step;
+        else
+            value = -delta < step ? delta : -step;
+    }
+    *SF_DRAFT_PTR(sint32, out) = value;
+    *SF_DRAFT_PTR(sint32, remain) = (sint32)((uint32)delta - (uint32)value);
+    return 0;
+}
+
+sint32 sf_EGSGeometry_VectorInterpolate(uint32 from, uint32 to, uint32 step, uint32 linear, uint32 out, uint32 remain)
+{
+    sint32 i;
+
+    FUNCTION_MARKER(0x800E13B8u, "SCUS_942.40");
+    for (i = 0; i < 3; i++)
+        (void)sf_EGSGeometry_ScalarInterpolate(SF_DRAFT_PTR(sint32, from)[i], SF_DRAFT_PTR(sint32, to)[i], SF_DRAFT_PTR(sint32, step)[i], linear & 0xFFu, out + (uint32)i * 4u, remain + (uint32)i * 4u);
+    return 0;
+}
+
+sint32 sf_EGSFrameLookAt(uint32 frame, uint32 target, uint32 a2)
+{
+    uint32 arguments[4];
+    sint32 from[4], to[4], direction[4];
+    sint32 result;
+
+    FUNCTION_MARKER(0x800DCF64u, "SCUS_942.40");
+    arguments[0] = frame;
+    arguments[1] = 0u;
+    arguments[2] = sf_draft_guest_address(from);
+    result = (sint32)sf_draft_call(0x800DC780u, 3u, arguments);
+    if (result == 0) {
+        arguments[0] = target;
+        arguments[1] = 0u;
+        arguments[2] = sf_draft_guest_address(to);
+        result = (sint32)sf_draft_call(0x800DC780u, 3u, arguments);
+    }
+    if (result == 0) {
+        direction[0] = (sint32)((uint32)to[0] - (uint32)from[0]);
+        direction[1] = (sint32)((uint32)to[1] - (uint32)from[1]);
+        direction[2] = (sint32)((uint32)to[2] - (uint32)from[2]);
+        arguments[0] = frame;
+        arguments[1] = 0u;
+        arguments[2] = sf_draft_guest_address(direction);
+        arguments[3] = a2;
+        result = (sint32)sf_draft_call(0x800DD0DCu, 4u, arguments);
+    }
+    return result;
+}

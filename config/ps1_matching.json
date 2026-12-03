@@ -26,6 +26,121 @@
   "assembler_version": "2.77",
   "functions": [
     {
+      "name": "EGSDisplayFindSectorWithLight",
+      "address": "0x800C8328",
+      "size": 156,
+      "target_sha256": "1d1d085d9c16b57252d995a214dd59e746ef3b3751f93eead871a90d2ad55179"
+    },
+    {
+      "name": "EGSFrameLookAt",
+      "address": "0x800DCF64",
+      "size": 180,
+      "target_sha256": "ba11bdcfc2badf421efb79f8a82b80b5b283b7377d49306d49eff9a3786303a0"
+    },
+    {
+      "name": "EGSGeometry_VectorInterpolate",
+      "address": "0x800E13B8",
+      "size": 200,
+      "target_sha256": "68e050a0cb586471e1804c0f4fd7ce6ae051241eeb17fdf8f6e9eedf1c48a698"
+    },
+    {
+      "name": "EGSGeometry_ScalarInterpolate",
+      "address": "0x800E130C",
+      "size": 172,
+      "target_sha256": "a2a78e436a53f52359d3e24502a9a2762c2dcb32bdf3ae39821f95d84d913db3",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSGeometry_GetDistancePointToPlane",
+      "address": "0x800E060C",
+      "size": 172,
+      "target_sha256": "0ed588c12ebe83930396dd93712014b85fe8de3412e79b44c84682dc1696e03f"
+    },
+    {
+      "name": "EGSGeometry_GetDistancePoint2Plane",
+      "address": "0x800E055C",
+      "size": 176,
+      "target_sha256": "b30c664d713ee3d758760f67509c16360f320168bd114a5dc3dfa15b6b13e6a9"
+    },
+    {
+      "name": "EGSDeviceCounterSetPeriodicCallback",
+      "address": "0x800D8930",
+      "size": 168,
+      "target_sha256": "f144365f2d6174e0364df220694492cc2379ac77b6cee815594253285eefa888",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSFrameLookAtPoint",
+      "address": "0x800DD464",
+      "size": 164,
+      "target_sha256": "ad4b0cea433f39284e9576971e492d8c7634f931376f428473fec2416f46aca6"
+    },
+    {
+      "name": "EGSGeometry_IsIntersectPoint2UnrotBox",
+      "address": "0x800E26F4",
+      "size": 168,
+      "target_sha256": "051d42f1926f405e9341e2ac492d93c47d09badc1447546db85d36f40db93c5d"
+    },
+    {
+      "name": "EGSGeometry_IsIntersectUnrotBox2UnrotBox",
+      "address": "0x800E25D4",
+      "size": 168,
+      "target_sha256": "819cf50e4801c5afff6458b07406f1df2b3dab4bd0c895fa23cdd926987ad4dd"
+    },
+    {
+      "name": "EGSFileRewind",
+      "address": "0x800DF32C",
+      "size": 132,
+      "target_sha256": "4fb15f6cfa51030a69f35a32d8d17302660c39ab253c3ca3c491d6f03dd601c4",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDisplaySetupTransformWorldToScreen",
+      "address": "0x800C8D98",
+      "size": 144,
+      "target_sha256": "f5f50080210c7cfe75e6672d42b81670a41ccee12c61904c1ab2ae6cef3afa36",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "HMDInitOT",
+      "address": "0x800CFC08",
+      "size": 148,
+      "target_sha256": "2d758bf5aeb7a5d541e9fe8043e8578b5aab798d30785974cf830877a15fada9",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSGeometry_TransformSegment",
+      "address": "0x800E2360",
+      "size": 140,
+      "target_sha256": "0c760fba5b4fd757ed6acc7695ae1361e35a584fad7fbfe9c035044d4bfc0922"
+    },
+    {
+      "name": "EGSMath_VectorScaleDownByPowerOf2",
+      "address": "0x800D9C10",
+      "size": 128,
+      "target_sha256": "58dc13934ca9923f6e07d1fe5eac37576c221ef19e21db26c0556cc43b846baa"
+    },
+    {
       "name": "EGSGeometry_IsIntersectXZBoundingBox2BoundingBox",
       "address": "0x800E2D54",
       "size": 124,
@@ -4040,8 +4155,44 @@
   ],
   "external_functions": [
     {
-      "name": "EGSGeometry_IsIntersectUnrotBox2UnrotBox",
-      "address": "0x800E25D4",
+      "name": "FindFreeCallback",
+      "address": "0x800D7614",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "EGSDisplayGetSectorLightArray",
+      "address": "0x800C6A94",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "sub_800DEDB4",
+      "address": "0x800DEDB4",
+      "status": "unverified dependency",
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)"
+    },
+    {
+      "name": "EGSFileStreamPause",
+      "address": "0x800DF6EC",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "EGSMemMalloc",
+      "address": "0x800DE414",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "GsClearOt",
+      "address": "0x800E9C44",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+    },
+    {
+      "name": "GsSetView2",
+      "address": "0x800E9F84",
       "status": "unverified dependency",
       "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
     },
@@ -4156,12 +4307,6 @@
     {
       "name": "FindSoundEvent",
       "address": "0x800C484C",
-      "status": "unverified dependency",
-      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
-    },
-    {
-      "name": "EGSGeometry_IsIntersectPoint2UnrotBox",
-      "address": "0x800E26F4",
       "status": "unverified dependency",
       "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
     },
@@ -5120,6 +5265,36 @@
   "global_pointer": "0x80115C68",
   "prototype_global_pointer": "0x8010F600",
   "global_symbols": [
+    {
+      "name": "sf_counter_list",
+      "address": "0x801168A0",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "sf_counter_lock",
+      "address": "0x801168A4",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gIsStreamingFlag",
+      "address": "0x80116604",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Prototype SIPHON.MAP name at the paired prototype access in the same routine (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "hmdOtbl",
+      "address": "0x8012EE58",
+      "size": 480,
+      "identity_evidence": "Prototype SIPHON.MAP name at the paired prototype access in the same routine (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
     {
       "name": "gHasCD",
       "address": "0x80116404",

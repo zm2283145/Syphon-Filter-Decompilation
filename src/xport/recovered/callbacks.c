@@ -1561,6 +1561,66 @@ case 0x800D9DE4u:
         if (argc < 6u || args == NULL) return -6;
         { uint32 value = (uint32)sf_EGSGeometry_IsIntersectXZBoundingBox2BoundingBox((uint32)args[0], (uint32)args[1], (uint32)args[2], (uint32)args[3], (uint32)args[4], (uint32)args[5]); if (result) *result = value; }
         return 1;
+    case 0x800D9C10u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSMath_VectorScaleDownByPowerOf2((uint32)args[0], (uint32)args[1], (uint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800E2360u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSGeometry_TransformSegment((uint32)args[0], (uint32)args[1], (uint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800CFC08u:
+        { uint32 value = (uint32)sf_HMDInitOT(); if (result) *result = value; }
+        return 1;
+    case 0x800C8D98u:
+        if (argc < 1u || args == NULL) return -1;
+        sf_EGSDisplaySetupTransformWorldToScreen((sint32)args[0]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x800DF32Cu:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_EGSFileRewind((uint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x800E25D4u:
+        if (argc < 4u || args == NULL) return -4;
+        { uint32 value = (uint32)sf_EGSGeometry_IsIntersectUnrotBox2UnrotBox((uint32)args[0], (uint32)args[1], (sint32)args[2], (uint32)args[3]); if (result) *result = value; }
+        return 1;
+    case 0x800E26F4u:
+        if (argc < 4u || args == NULL) return -4;
+        { uint32 value = (uint32)sf_EGSGeometry_IsIntersectPoint2UnrotBox((uint32)args[0], (uint32)args[1], (sint32)args[2], (uint32)args[3]); if (result) *result = value; }
+        return 1;
+    case 0x800DD464u:
+        if (argc < 4u || args == NULL) return -4;
+        { uint32 value = (uint32)sf_EGSFrameLookAtPoint((uint32)args[0], (uint32)args[1], (uint32)args[2], (uint32)args[3]); if (result) *result = value; }
+        return 1;
+    case 0x800D8930u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSDeviceCounterSetPeriodicCallback((sint32)args[0], (sint32)args[1], (uint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800E055Cu:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSGeometry_GetDistancePoint2Plane((uint32)args[0], (uint32)args[1], (uint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800E060Cu:
+        if (argc < 4u || args == NULL) return -4;
+        { uint32 value = (uint32)sf_EGSGeometry_GetDistancePointToPlane((uint32)args[0], (uint32)args[1], (uint32)args[2], (uint32)args[3]); if (result) *result = value; }
+        return 1;
+    case 0x800E130Cu:
+        if (argc < 6u || args == NULL) return -6;
+        { uint32 value = (uint32)sf_EGSGeometry_ScalarInterpolate((sint32)args[0], (sint32)args[1], (sint32)args[2], (uint32)args[3], (uint32)args[4], (uint32)args[5]); if (result) *result = value; }
+        return 1;
+    case 0x800E13B8u:
+        if (argc < 6u || args == NULL) return -6;
+        { uint32 value = (uint32)sf_EGSGeometry_VectorInterpolate((uint32)args[0], (uint32)args[1], (uint32)args[2], (uint32)args[3], (uint32)args[4], (uint32)args[5]); if (result) *result = value; }
+        return 1;
+    case 0x800DCF64u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSFrameLookAt((uint32)args[0], (uint32)args[1], (uint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800C8328u:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = (uint32)sf_EGSDisplayFindSectorWithLight((uint32)args[0], (sint32)args[1]); if (result) *result = value; }
+        return 1;
 #endif
     default:
         return 0;

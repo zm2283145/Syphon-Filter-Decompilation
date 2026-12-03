@@ -112,7 +112,6 @@ int16_t gRevType;
 int32_t gHasCD;
 int32_t PlayMusicUnderscoreVolPan(void *block, int16_t a, int16_t b, int16_t c) { (void)block; (void)a; (void)b; (void)c; main_b_calls++; return 0; }
 int32_t EGSGeometry_GetBoundingBox(void *a, void *b, int32_t *box) { (void)a; (void)b; (void)box; main_b_calls++; return 0; }
-int32_t EGSGeometry_IsIntersectPoint2UnrotBox(void *p, int32_t *box, void *a2, void *a3) { (void)p; (void)box; (void)a2; (void)a3; main_b_calls++; return 0; }
 void *FindSoundEvent(int32_t a, int32_t b, int32_t c) { (void)a; (void)b; (void)c; main_b_calls++; return 0; }
 int32_t RemoveSoundEvent(void *event) { (void)event; main_b_calls++; return 0; }
 void SsSetSerialAttr(int8_t s, int8_t attr, int8_t mode) { (void)s; (void)attr; (void)mode; main_b_calls++; }
@@ -132,5 +131,18 @@ void SetSoundNote(void *block, int16_t a, int16_t b, int16_t c, int16_t d) { (vo
 void PickupAddUseMsg(int16_t id, int32_t kind) { (void)id; (void)kind; main_b_calls++; }
 
 void *FindMasterAnim(void *a, int32_t b, uint32_t c) { static uint8_t master[64]; (void)a; (void)b; (void)c; main_b_calls++; return master; }
-int32_t EGSGeometry_IsIntersectUnrotBox2UnrotBox(int32_t *a, int32_t *b, int32_t c, uint8_t *d) { (void)a; (void)b; (void)c; (void)d; main_b_calls++; return 0; }uint32_t gVabBlock[16];
 uint32_t gMIDIDesc[6];
+
+/* Batch B3 host storage and stubs. */
+SfHmdOt hmdOtbl[24];
+uint8_t gIsStreamingFlag;
+void GsSetView2(void *view) { (void)view; main_b_calls++; }
+void GsClearOt(int32_t a, int32_t b, void *ot) { (void)a; (void)b; (void)ot; main_b_calls++; }
+void *EGSMemMalloc(int32_t size) { (void)size; main_b_calls++; return 0; }
+void EGSFileStreamPause(int32_t pause) { (void)pause; main_b_calls++; }
+int32_t sub_800DEDB4(SfFileR *file) { (void)file; main_b_calls++; return 0; }
+uint16_t *EGSDisplayGetSectorLightArray(int32_t sector) { (void)sector; main_b_calls++; return 0; }
+uint8_t sf_counter_lock;
+void *sf_counter_list;
+void *FindFreeCallback(void) { main_b_calls++; return 0; }
+uint32_t gVabBlock[16];

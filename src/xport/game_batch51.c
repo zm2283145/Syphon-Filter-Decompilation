@@ -152,37 +152,7 @@ void sub_80049D20(void)
 
 // FUNCTION_MARKER 0x800C8D98u 0x800c8d98
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-void sf_EGSDisplaySetupTransformWorldToScreen(sint32 a1)
-{
-    FUNCTION_MARKER(0x800C8D98u, "SCUS_942.40");
-    _DWORD *v2;
-    int v3;
-    int v4;
-    int v5;
-    int v6;
-    int v7;
-    int v8;
-
-    v2 = SF_DRAFT_PTR(_DWORD, r_u32(a1));
-    *SF_DRAFT_PTR(_DWORD, (a1 + 24)) = 0;
-    v3 = v2[1];
-    v4 = v2[2];
-    v5 = v2[3];
-    *SF_DRAFT_PTR(_DWORD, (a1 + 28)) = *v2;
-    *SF_DRAFT_PTR(_DWORD, (a1 + 32)) = v3;
-    *SF_DRAFT_PTR(_DWORD, (a1 + 36)) = v4;
-    *SF_DRAFT_PTR(_DWORD, (a1 + 40)) = v5;
-    v6 = v2[5];
-    v7 = v2[6];
-    v8 = v2[7];
-    *SF_DRAFT_PTR(_DWORD, (a1 + 44)) = v2[4];
-    *SF_DRAFT_PTR(_DWORD, (a1 + 48)) = v6;
-    *SF_DRAFT_PTR(_DWORD, (a1 + 52)) = v7;
-    *SF_DRAFT_PTR(_DWORD, (a1 + 56)) = v8;
-    sf_GsSetProjection(*SF_DRAFT_PTR(uint16, (a1 + 4)));
-    sf_GsSetView2(a1 + 104);
-    sf_EGSDisplaySetupGTE(sf_draft_guest_address((uint16 *)SF_DRAFT_PTR(uint32, SF_ADDR_gEGSIdentityMatrix)));
-}
+/* Verified canonical sf_EGSDisplaySetupTransformWorldToScreen is retained in recovered/main_b_guest.c. */
 
 sint32 sf_EGSGeometry_GetFuzzyDistancePoint2Point(uint32 a1, uint32 a2, uint32 a3)
 {

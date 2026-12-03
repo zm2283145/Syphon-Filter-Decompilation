@@ -336,4 +336,38 @@ int32_t EGSGeometry_TransformPoint(const SfVector3 *point, SfMatrix32 *matrix, S
 int32_t EGSGeometry_IsIntersectBoundingBox2BoundingBox(void *a, void *b, void *c, void *d, int32_t margin, uint8_t *hit);
 int32_t EGSGeometry_IsIntersectXZUnrotBox2UnrotBox(const int32_t *a, const int32_t *b, int32_t margin, uint8_t *hit);
 int32_t EGSGeometry_IsIntersectXZBoundingBox2BoundingBox(void *a, void *b, void *c, void *d, int32_t margin, uint8_t *hit);
+/* Batch B3 views and callees. */
+typedef struct SfMatrixCopy { int32_t m[8]; } SfMatrixCopy;
+typedef struct SfWorldCamera2 { SfMatrixCopy *frame_00; uint16_t unknown_04; uint16_t projection_06; uint8_t unknown_08[16]; uint32_t zero_18; SfMatrixCopy matrix_1c; uint8_t unknown_3c[44]; uint8_t view_68[4]; } SfWorldCamera2;
+typedef struct SfHmdOt { uint32_t length; void *org; uint8_t unknown_08[12]; } SfHmdOt;
+typedef struct SfCdLoc { uint8_t b[4]; } SfCdLoc;
+typedef struct SfFileR { SfCdLoc start; int32_t length_04; int32_t size_08; SfCdLoc current; int32_t remain_10; } SfFileR;
+typedef struct SfLightModel { uint8_t unknown_00[32]; int32_t sector_20; } SfLightModel;
+typedef struct SfLightAnim { uint8_t unknown_00[16]; SfLightModel *model_10; } SfLightAnim;
+extern SfHmdOt hmdOtbl[24];
+extern uint8_t gIsStreamingFlag;
+void GsSetView2(void *view);
+void GsClearOt(int32_t a, int32_t b, void *ot);
+void *EGSMemMalloc(int32_t size);
+void EGSFileStreamPause(int32_t pause);
+int32_t sub_800DEDB4(SfFileR *file);
+uint16_t *EGSDisplayGetSectorLightArray(int32_t sector);
+int32_t EGSMath_VectorScaleDownByPowerOf2(const int32_t *input, int32_t shift, int32_t *output);
+int32_t EGSGeometry_TransformSegment(const SfVector3 *segment, SfMatrix32 *matrix, SfVector3 *output);
+int32_t HMDInitOT(void);
+void EGSDisplaySetupTransformWorldToScreen(SfWorldCamera2 *camera);
+int32_t EGSFileRewind(SfFileR *file);
+int32_t EGSDisplayFindSectorWithLight(SfLightAnim *anim, int32_t light);
+typedef struct SfCounterCallback { void *callback; int32_t period; int32_t remain; struct SfCounterCallback *next; } SfCounterCallback;
+extern uint8_t sf_counter_lock;
+extern void *sf_counter_list;
+void *FindFreeCallback(void);
+int32_t EGSFrameLookAtPoint(void *frame, void *relative, const int32_t *point, void *a3);
+int32_t EGSDeviceCounterSetPeriodicCallback(void *callback, int32_t period, SfCounterCallback **handle);
+int32_t EGSGeometry_GetDistancePoint2Plane(const int32_t *point, const int32_t *plane, int32_t *distance);
+int32_t EGSGeometry_GetDistancePointToPlane(const int32_t *point, const int32_t *origin, const int32_t *normal, int32_t *distance);
+int32_t EGSGeometry_ScalarInterpolate(int32_t from, int32_t to, int32_t step, uint8_t linear, int32_t *out, int32_t *remain);
+int32_t EGSGeometry_VectorInterpolate(const int32_t *from, const int32_t *to, const int32_t *step, uint8_t linear, int32_t *out, int32_t *remain);
+int32_t EGSFrameLookAt(void *frame, void *target, void *a2);
+
 #endif

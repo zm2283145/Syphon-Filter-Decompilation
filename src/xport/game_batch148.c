@@ -816,27 +816,7 @@ sint32 sf_getPointActionLink(uint32 table, uint32 object)
     return last;
 }
 
-sint32 sf_EGSDisplayFindSectorWithLight(uint32 object, sint32 identity)
-{
-    uint32 resource, table, index, entry;
-    FUNCTION_MARKER(0x800C8328u, "SCUS_942.40");
-    resource = r_u32(r_u32(object + 16u) + 32u);
-    if ((resource >> 24) != 0x80u)
-        return 25;
-    table = (uint32)sf_EGSDisplayGetSectorLightArray((sint32)resource);
-    if (!table)
-        return 9;
-    for (index = 0u; index < 16u; ++index)
-    {
-        entry = r_u16(table);
-        if ((entry & 0x7FFFu) == (uint32)identity)
-            return 0;
-        if (entry == 0xFFFFu)
-            return 9;
-        table += 4u;
-    }
-    return 9;
-}
+/* Verified canonical sf_EGSDisplayFindSectorWithLight is retained in recovered/main_b_guest.c. */
 
 sint32 sub_80048A70(sint32 object)
 {

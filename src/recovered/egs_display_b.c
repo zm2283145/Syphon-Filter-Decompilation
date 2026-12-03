@@ -137,3 +137,44 @@ void EGSDisplayResetOTs(void)
     for (i = 0; i < gCameraID * 2; i++)
         gOtbl[i].first = 0;
 }
+
+int32_t HMDInitOT(void)
+{
+    int32_t i;
+
+    for (i = 0; i < 24; i++) {
+        hmdOtbl[i].length = 8;
+        hmdOtbl[i].org = EGSMemMalloc(1024);
+        GsClearOt(0, 0, &hmdOtbl[i]);
+    }
+    return 24 * 1024;
+}
+
+void EGSDisplaySetupTransformWorldToScreen(SfWorldCamera2 *camera)
+{
+    camera->zero_18 = 0;
+    camera->matrix_1c = *camera->frame_00;
+    GsSetProjection(camera->unknown_04);
+    GsSetView2(camera->view_68);
+    EGSDisplaySetupGTE(&gEGSIdentityMatrix);
+}
+
+int32_t EGSDisplayFindSectorWithLight(SfLightAnim *anim, int32_t light)
+{
+    int32_t sector = anim->model_10->sector_20;
+    uint16_t *lights;
+    int32_t i;
+
+    if ((sector >> 24) != -128)
+        return 25;
+    lights = EGSDisplayGetSectorLightArray(sector);
+    if (lights != 0) {
+        for (i = 0; i < 32; i += 2) {
+            if ((lights[i] & 0x7FFF) == light)
+                return 0;
+            if ((int16_t)lights[i] == -1)
+                return 9;
+        }
+    }
+    return 9;
+}

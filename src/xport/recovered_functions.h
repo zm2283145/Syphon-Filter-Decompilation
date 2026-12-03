@@ -71,6 +71,17 @@ sint32 sf_EGSGeometry_IsIntersectXZUnrotBox2UnrotBox(uint32 a, uint32 b, sint32 
 sint32 sf_EGSGeometry_IsIntersectXZPoint2UnrotBox(uint32 point, uint32 box, sint32 margin, uint32 hit);
 sint32 sf_EGSGeometry_IsIntersectXZBoundingBox2BoundingBox(uint32 a, uint32 b, uint32 c, uint32 d, uint32 margin, uint32 hit);
 
+uint32 sf_EGSMath_VectorScaleDownByPowerOf2(uint32 input, uint32 shift, uint32 output);
+sint32 sf_EGSGeometry_TransformSegment(uint32 segment, uint32 matrix, uint32 output);
+sint32 sf_HMDInitOT(void);
+sint32 sf_EGSGeometry_IsIntersectUnrotBox2UnrotBox(uint32 a, uint32 b, sint32 margin, uint32 hit);
+sint32 sf_EGSGeometry_IsIntersectPoint2UnrotBox(uint32 point, uint32 box, sint32 margin, uint32 hit);
+sint32 sf_EGSFrameLookAtPoint(uint32 frame, uint32 relative, uint32 point, uint32 a3);
+sint32 sf_EGSGeometry_GetDistancePoint2Plane(uint32 point, uint32 plane, uint32 distance);
+sint32 sf_EGSGeometry_GetDistancePointToPlane(uint32 point, uint32 origin, uint32 normal, uint32 distance);
+sint32 sf_EGSGeometry_ScalarInterpolate(sint32 from, sint32 to, sint32 step, uint32 linear, uint32 out, uint32 remain);
+sint32 sf_EGSGeometry_VectorInterpolate(uint32 from, uint32 to, uint32 step, uint32 linear, uint32 out, uint32 remain);
+sint32 sf_EGSFrameLookAt(uint32 frame, uint32 target, uint32 a2);
 sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const uint32 *args, uint32 *result);
 sint32 sf_sub_80018BCC(sint32 command, uint32 value, uint32 auxiliary, uint32 word, uint32 scratch);
 void sf_TargetClear(uint32 owner);

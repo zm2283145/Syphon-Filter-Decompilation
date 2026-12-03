@@ -1,4 +1,5 @@
 #include "sf/recovered.h"
+#pragma warning(disable: 4210) /* block-scope callee declarations mirror the original units */
 
 /* Retail MAIN frame/geometry/device wrappers (main-b). Names from prototype SIPHON.MAP. */
 
@@ -311,4 +312,145 @@ int32_t EGSGeometry_IsIntersectXZBoundingBox2BoundingBox(void *a, void *b, void 
     EGSGeometry_GetBoundingBox(c, d, second);
     EGSGeometry_IsIntersectXZUnrotBox2UnrotBox(first, second, margin, hit);
     return 0;
+}
+
+int32_t EGSMath_VectorScaleDownByPowerOf2(const int32_t *input, int32_t shift, int32_t *output)
+{
+    if (input[0] >= 0)
+        output[0] = input[0] >> shift;
+    else
+        output[0] = -(-input[0] >> shift);
+    if (input[1] >= 0)
+        output[1] = input[1] >> shift;
+    else
+        output[1] = -(-input[1] >> shift);
+    if (input[2] >= 0)
+        output[2] = input[2] >> shift;
+    else
+        output[2] = -(-input[2] >> shift);
+    return 0;
+}
+
+int32_t EGSGeometry_TransformSegment(const SfVector3 *segment, SfMatrix32 *matrix, SfVector3 *output)
+{
+    ApplyMatrixLV(matrix, segment, output);
+    ((int32_t *)output)[0] += ((int32_t *)matrix)[5];
+    ((int32_t *)output)[1] += ((int32_t *)matrix)[6];
+    ((int32_t *)output)[2] += ((int32_t *)matrix)[7];
+    ApplyMatrixLV(matrix, (const SfVector3 *)((uint8_t *)segment + 16), (SfVector3 *)((uint8_t *)output + 16));
+    return 0;
+}
+
+int32_t EGSGeometry_IsIntersectUnrotBox2UnrotBox(int32_t *a, int32_t *b, int32_t margin, uint8_t *hit)
+{
+    if (b[4] + margin < a[0] || a[4] < b[0] - margin || b[5] + margin < a[1] || a[5] < b[1] - margin || b[6] + margin < a[2] || a[6] < b[2] - margin)
+        goto miss;
+    *hit = 1;
+    return 0;
+miss:
+    *hit = 0;
+    return 0;
+}
+
+int32_t EGSGeometry_IsIntersectPoint2UnrotBox(void *point, int32_t *box, void *a2, void *a3)
+{
+    const int32_t *p = point;
+    int32_t margin = (int32_t)(uintptr_t)a2;
+    uint8_t *hit = a3;
+
+    if (p[0] < box[0] - margin || box[4] + margin < p[0] || p[1] < box[1] - margin || box[5] + margin < p[1] || p[2] < box[2] - margin || box[6] + margin < p[2])
+        goto miss;
+    *hit = 1;
+    return 0;
+miss:
+    *hit = 0;
+    return 0;
+}
+
+int32_t EGSFrameLookAtPoint(void *frame, void *relative, const int32_t *point, void *a3)
+{
+    extern int32_t EGSFrameSetOrientation(void *frame, void *relative, int32_t *direction, void *a3);
+    int32_t position[4];
+    int32_t direction[4];
+    int32_t result;
+
+    result = EGSFrameGetPosition(frame, relative, (SfVector3 *)position);
+    direction[0] = point[0] - position[0];
+    direction[1] = point[1] - position[1];
+    direction[2] = point[2] - position[2];
+    if (result == 0)
+        result = EGSFrameSetOrientation(frame, relative, direction, a3);
+    return result;
+}
+
+int32_t EGSGeometry_GetDistancePoint2Plane(const int32_t *point, const int32_t *plane, int32_t *distance)
+{
+    int32_t d[3];
+
+    d[0] = point[0] - plane[0];
+    d[1] = point[1] - plane[1];
+    d[2] = point[2] - plane[2];
+    *distance = EGSMathFIXMul(d[0], plane[4]) + EGSMathFIXMul(d[1], plane[5]) + EGSMathFIXMul(d[2], plane[6]);
+    return 0;
+}
+
+int32_t EGSGeometry_GetDistancePointToPlane(const int32_t *point, const int32_t *origin, const int32_t *normal, int32_t *distance)
+{
+    int32_t d[3];
+
+    d[0] = point[0] - origin[0];
+    d[1] = point[1] - origin[1];
+    d[2] = point[2] - origin[2];
+    *distance = EGSMathFIXMul(d[0], normal[0]) + EGSMathFIXMul(d[1], normal[1]) + EGSMathFIXMul(d[2], normal[2]);
+    return 0;
+}
+
+int32_t EGSGeometry_ScalarInterpolate(int32_t from, int32_t to, int32_t step, uint8_t linear, int32_t *out, int32_t *remain)
+{
+    int32_t delta = to - from;
+
+    if (linear == 1) {
+        *out = EGSMathFIXMul(delta, step);
+    } else {
+        if (step < 0)
+            step = -step;
+        if (delta >= 0) {
+            if (delta < step)
+                *out = delta;
+            else
+                *out = step;
+        } else {
+            if (-delta < step)
+                *out = delta;
+            else
+                *out = -step;
+        }
+    }
+    *remain = delta - *out;
+    return 0;
+}
+
+int32_t EGSGeometry_VectorInterpolate(const int32_t *from, const int32_t *to, const int32_t *step, uint8_t linear, int32_t *out, int32_t *remain)
+{
+    EGSGeometry_ScalarInterpolate(from[0], to[0], step[0], linear, &out[0], &remain[0]);
+    EGSGeometry_ScalarInterpolate(from[1], to[1], step[1], linear, &out[1], &remain[1]);
+    EGSGeometry_ScalarInterpolate(from[2], to[2], step[2], linear, &out[2], &remain[2]);
+    return 0;
+}
+
+int32_t EGSFrameLookAt(void *frame, void *target, void *a2)
+{
+    extern int32_t EGSFrameSetOrientation(void *frame, void *relative, int32_t *direction, void *a3);
+    int32_t from[4], to[4], direction[4];
+    int32_t result;
+
+    result = EGSFrameGetPosition(frame, 0, (SfVector3 *)from);
+    if (result == 0)
+        result = EGSFrameGetPosition(target, 0, (SfVector3 *)to);
+    direction[0] = to[0] - from[0];
+    direction[1] = to[1] - from[1];
+    direction[2] = to[2] - from[2];
+    if (result == 0)
+        result = EGSFrameSetOrientation(frame, 0, direction, a2);
+    return result;
 }
