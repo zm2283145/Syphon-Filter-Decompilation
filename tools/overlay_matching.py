@@ -161,12 +161,14 @@ def load_matching(config, root=ROOT, authenticate=False):
             main_text = (integer(config['text_start']), integer(config['text_end_exclusive']))
             for call in externals:
                 label, target = call.get('name'), integer(call.get('address'))
-                if not isinstance(label, str) or not IDENTIFIER.fullmatch(label) or label in names or label == '_gp':
+                self_binding = label == name and target == address  # guest body naming its native twin
+                if not isinstance(label, str) or not IDENTIFIER.fullmatch(label) or (label in names and not self_binding) or label == '_gp':
                     raise ValueError('Conflicting overlay external function')
                 names.add(label)
                 # Call targets are entry bindings only: permanent MAIN code or
-                # another entry inside this same overlay's qualified code.
-                if target % 4 or target == address or not any(a <= target < b for a, b in ranges + [main_text]):
+                # another entry inside this same overlay bank image.
+                bank = (load, load + integer(scope['file_size']))
+                if target % 4 or (target == address and not self_binding) or not any(a <= target < b for a, b in [bank, main_text]):
                     raise ValueError('Overlay external function outside MAIN/same-bank code')
             if authenticate and digest(original[address - load:address - load + size]) != fn['target_sha256']:
                 raise ValueError('Original overlay whole-function fingerprint mismatch')
@@ -283,7 +285,7 @@ def _compile_variant(config, unit, fn, variant, build, root, tools, use_cache):
                          functions=[dict(name=symbol, address=fn['address'], size=fn['size'])],
                          global_symbols=fn['global_symbols'], global_pointer=config['global_pointer'])
     linker = ''.join(f'PROVIDE({c["name"]} = 0x{integer(c["address"]):08X});\n'
-                     for c in fn.get('external_functions', [])) + linker_script(linker_config, address)
+                     for c in fn.get('external_functions', []) if c['name'] != symbol) + linker_script(linker_config, address)
     header = PurePosixPath(unit['header']).relative_to('include').as_posix()
     source.write_text('#include "' + header + '"\n' + body + '\n', encoding='utf-8', newline='\n')
     relative = lambda p: p.relative_to(root).as_posix()
