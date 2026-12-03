@@ -42,19 +42,27 @@ python docs/formats/tools/rff.py local/assets/sf1/fogx/PARK/DLF.RFF -x local/ass
 
 ## Coverage
 
-| Format | SF1 | SF2 | SF3 |
-|---|---|---|---|
-| FOG container | high | - | - |
-| HOG archive | high | - | - |
-| RFF (SLF/VLF/DLF) | high / medium | - | - |
-| VRAM pages / TIM | high | - | - |
-| World sectors EMD | high (tables partly open) | - | - |
-| Models GMD / HMD | high | - | - |
-| Animations HAN/UPR/LWR | high | - | - |
-| Level BIN / DAT | medium (header high, records partial) | - | - |
-| Audio VH/VB/MMD/XA | medium (bank structure high, event fields open) | - | - |
-| STR / XA | standard | - | - |
+"Extractor-ready" = the layout is known well enough to convert the data without running the
+game, and a tool in `docs/formats/tools/` does it (or the format is a Sony standard).
 
+| Format | Doc | SF1 confidence | Extractor-ready | Tool |
+|---|---|---|---|---|
+| FOG container | [FOG.md](FOG.md) | high | yes | `fog.py` |
+| HOG archive | [HOG.md](HOG.md) | high | yes | `hog.py` |
+| SLF / VLF / DLF images | [RFF.md](RFF.md) | high (DLF +0x1C..0x24 open) | yes | `rff.py` |
+| VRAM pages, VLF, ZCLUT | [VRAM.md](VRAM.md) | high | yes | `vram.py` |
+| TIM | [TIM.md](TIM.md) | high (Sony) | yes | `tim.py` |
+| EMD world sectors | [EMD.md](EMD.md) | high (light/rot-box entries, poly word 3 open) | yes (geometry, UVs, page/CLUT) | `models.py` |
+| GMD / HMD models | [MODELS.md](MODELS.md) | high (HMD part matrices open) | yes (rest pose) | `models.py` |
+| HAN / UPR / LWR animations | [ANIM.md](ANIM.md) | high | yes (keys) | `anim.py` |
+| Level BIN / DAT | [LEVEL.md](LEVEL.md) | medium | partial (objects, positions, paths) | - |
+| VH / VB / MMD / XH audio | [AUDIO.md](AUDIO.md) | medium (event fields low) | yes for VB+VH via the restored `pBAV` header and SEQ/SEP; XA/STR standard | `rff.py` (split) |
+| Text / fonts | [TEXT.md](TEXT.md) | medium | yes (plain text, font TIMs) | `hog.py`, `tim.py` |
+| DEM demo input | [MISC.md](MISC.md) | low | no | - |
+| STR / XA | - | Sony standard | yes (standard tools) | `psxdisc.py --raw-xa` |
+
+Level scripts (`.SS`) exist only in SF2/SF3 and are documented by the data agents
+(SF2/SF3 `docs/LEVEL_SCRIPTS.md`).
 ## Tools (`docs/formats/tools/`)
 
 The tools live under `docs/formats/tools/` so that changing them never touches the

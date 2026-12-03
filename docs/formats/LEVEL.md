@@ -23,8 +23,10 @@ own fill pattern) or `0xCDCDCDCD`.
 | 0x20 | u32 | `gNPCGeneratorCount` | number of NPC generators |
 | 0x24 | off | `generatorInfo` | 0x10-byte records (`+4` u8 count, `+8` off -> off[count], `+0xC` off); each is passed to `NPCInitTerrainGenerator` |
 | 0x28 | off | `generatorActivationList` | per sector `{u32 count; off list}` |
-| 0x2C | u32 | ? | small int |
-| 0x34.. | | | per-sector 8-byte records (not decoded) followed by the tables above |
+| 0x2C | u32 | - | number of 8-byte position records at 0x34 |
+| 0x30 | u32 | - | 0 |
+| 0x34 | 8 x n | - | position records `s16 x, y, z; u16 0xCACA` (5 in PARK; restart/checkpoint positions - **unverified**) |
+| .. | | | path node area (see below), then the tables above |
 
 ### Model info (0x14 bytes)
 | Off | Field |
@@ -36,17 +38,32 @@ own fill pattern) or `0xCDCDCDCD`.
 | 0x10 | 0 |
 
 ### Game object (0x4C bytes)
-| Off | Field | Read by |
-|---|---|---|
-| 0x00 | u32 class / model index | `LevelGameObjectIsInvisibleClass` |
-| 0x04 | `MATRIX`: s16 m[3][3] (4096 = 1.0), pad, s32 t[3] at +0x18 | `LevelGetGameObjectMatrix` (32 bytes) |
-| 0x18 | s32 x, y, z start position | `LevelGetGameObjectStartPosition` |
-| 0x28 | path info | `LevelGetPathInfo` |
-| 0x2C | off -> path (0 = none) | `LevelGetPathInfo`, relocated by INIT |
-| 0x30 | u32 (sector?) | |
-| 0x34 | u32 | passed to `GameCameraActivateAndDisplay` for the player object |
-| 0x38-0x4B | | not decoded |
+Field meanings from `LevelCreateGOBJ` / `LevelGet*` (INIT.OVL, prototype 0x801463A4) and
+from comparing all 248 PARK records:
 
+| Off | Field | Evidence |
+|---|---|---|
+| 0x00 | u32 model-info index (x 0x14 into model info) | `LevelCreateGOBJ` |
+| 0x04 | `MATRIX`: s16 m[3][3] (4096 = 1.0), pad, s32 t[3] at +0x18 | `LevelGetGameObjectMatrix` copies 32 bytes |
+| 0x18 | s32 x, y, z start position | `LevelGetGameObjectStartPosition` |
+| 0x24 | u32 behaviour flags (NPCs: 0x10C, 0x8104, 0x8307...; 0 for props) | data |
+| 0x28 | u32 path parameter (NPC patrol mode / speed class: 0x02, 0x0C, 0x32, 0x50, 0x63) | `LevelGetPathInfo` returns it |
+| 0x2C | off -> first path node, 0 = none (relocated by INIT) | `LevelGetPathInfo` |
+| 0x30 | s32 reference id (-1 = none) used by `ObjectMatchToRefID*` | data (bombs 3..6, CHEMO 0..3) |
+| 0x34 | runtime: pointer to the created GOBJ (0 on disc) | `LevelCreateGOBJ` writes through it |
+| 0x38 | u16 1 / 0, u16 class sub-type (0x0F bombs, 0x01 people, 0x04 dish) | data |
+| 0x3C | u16 0xFFFF, u16 hit points | 100 NPCs, 250 bombs, 300 CHEMO, 400 dish |
+| 0x40 | u16 max hit points, u16 0xFFFF | data |
+| 0x44 | u32 0 | |
+| 0x48 | u16 0, u16 0xCACA pad | |
+
+Class-specific behaviour is in the `*ObjInit` functions of INIT.OVL (`DOORObjInit`,
+`PICKUPObjInit`, ...) and, in SF2/SF3, the `OBJ_*.BNR` modules.
+
+### Path nodes (12 bytes)
+`s32 x; s32 z; u8 node index; u8 next / branch (0xFF = none); u8 flag; u8 0xCA` - an XZ
+patrol graph (no Y). Object +0x2C points at its first node. **Confidence: medium-low**
+(layout from the data; reader is `MovementGobj*` / NPC path code, not traced).
 ## <LEVEL>.DAT - `levdata` (0x800-byte global, `gLevData`)
 | Off | Type | Use |
 |---|---|---|

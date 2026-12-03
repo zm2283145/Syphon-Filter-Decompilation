@@ -49,4 +49,4 @@ The level's resident pages + CLUT, uploaded once at level start. Layout in
 ## Open questions
 - Which CLUT row each page/polygon uses is decided by the model/sector polygon data
   ([EMD.md](EMD.md), [MODELS.md](MODELS.md)); not tabulated here.
-- Exact policy that picks VRAM vs VRAM1 pages (per-sector table in the world BIN?).
+- Resolved: each world sector names its page set (EMD byte 0 high nibble: 0 = VRAM, 1 = VRAM1) and its page mask (EMD +0x88); `SectorActivated` streams the missing pages when the sector becomes active ([EMD.md](EMD.md)).
