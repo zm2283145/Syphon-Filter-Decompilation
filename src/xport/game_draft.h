@@ -23,6 +23,20 @@ uint32 sf_InterfaceRadarTurnOn(void);
 #ifndef SF_PROTOTYPE_19981111
 void sf_JoystickSetDirectionalInputType(uint32 index, uint32 value);
 sint32 sf_CollisionNegateYValues(uint32 source, uint32 mode);
+sint32 sf_MovementGobjUpdateVelocity(sint32 a1, sint8 a2, uint8 a3);
+sint32 sf_SfSelectLinkedEntry(uint32 actor_, uint32 mode_);
+sint32 sf_SfListPrependUnique(uint32 node_, uint32 head_);
+sint32 sf_iSndExciteShootCB(void);
+sint32 sf_NPCDebugGetNoDamageFlag(void);
+sint32 sf_SYSMovementInit(void);
+sint32 sf_ObjectSetSpecialAmbientCallback(uint32 callback_);
+sint32 sf_ObjectSetSpecialObjectCallback(uint32 callback_);
+sint32 sf_ObjectSetQuipObjectCallback(uint32 callback_);
+sint32 sf_ObjectSetMovieDoneCallback(uint32 callback_);
+sint32 sf_LevelSetObjectiveInstructionsCallback(uint32 callback_);
+sint32 sf_LevelSetEOLCallback(uint32 callback_);
+sint32 sf_SYSCameraInit(void);
+sint32 sf_SYSGameInit(void);
 #endif
 
 /* TODO Resolve guest memory adapters during integration */
