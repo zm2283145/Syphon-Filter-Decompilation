@@ -28,10 +28,17 @@ def dlf_sections(d):
             ('overlay.ovl', h['overlay'], h['overlay'] + h['overlay_size']),
             ('levdata.dat', h['levdata'], h['world_bin']),
             ('world.bin', h['world_bin'], h['perm_hog'])]
+    # SF2/SF3: +0x6C offset / +0x70 size of the BNR (object code module) HOG
+    bnr, bnr_size = struct.unpack_from('<2I', d, 0x6C)
+    if bnr in (0, 0xCDCDCDCD) or bnr_size in (0, 0xCDCDCDCD) or bnr + bnr_size > len(d):
+        bnr = None
+    h['bnr_hog'] = bnr
     perm_end = h['menu_hog_dir'] or h['han_hog']
     secs.append(('perm.hog', h['perm_hog'], perm_end))
     if h['menu_hog_dir']:
-        secs.append(('menudir.hog', h['menu_hog_dir'], h['han_hog']))
+        secs.append(('menudir.hog', h['menu_hog_dir'], bnr or h['han_hog']))
+    if bnr:
+        secs.append(('bnr.hog', bnr, bnr + bnr_size))
     if h['han_hog_end'] != h['han_hog']:
         secs.append(('levelhan.hog', h['han_hog'], h['han_hog_end']))
     secs.append(('terrain_cache.bin', h['han_hog_end'], min(h['size'], len(d))))
@@ -100,4 +107,5 @@ def main(argv=None):
 
 if __name__ == '__main__':
     main()
+
 
