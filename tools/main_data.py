@@ -120,7 +120,7 @@ def load_main_data(config, root=ROOT, image=None):
     return spec
 
 def data_units(spec):
-    """Partition every tracked section exactly once around matched objects."""
+    """Partition every tracked section exactly once; one unit per data source file."""
     units = []
     for section in spec['sections']:
         start = _int(section['address'])
@@ -129,17 +129,27 @@ def data_units(spec):
 
         def gap(cursor, stop):
             return dict(name=f'main_data/{tag}_{cursor:08X}', section=section['name'], kind=kind,
-                        address=cursor, size=stop - cursor, recovered=False,
+                        address=cursor, size=stop - cursor, recovered=False, objects=[],
                         symbol=f'__unrecovered_{tag}_{cursor:08X}')
+        groups = {}
+        for item in spec.get('objects', []):
+            if item['section'] == section['name']:
+                groups.setdefault(item['source_path'], []).append(item)
         cursor = start
-        inside = [o for o in spec.get('objects', []) if o['section'] == section['name']]
-        for item in sorted(inside, key=lambda o: _int(o['address'])):
-            address, size = _int(item['address']), _int(item['size'])
+        for source, items in sorted(groups.items(), key=lambda g: min(_int(o['address']) for o in g[1])):
+            items = sorted(items, key=lambda o: _int(o['address']))
+            address = _int(items[0]['address'])
+            if any(_int(a['address']) + _int(a['size']) != _int(b['address']) for a, b in zip(items, items[1:])):
+                raise ValueError(f'{source}: data objects of one source must be contiguous')
+            size = sum(_int(o['size']) for o in items)
+            if address < cursor:
+                raise ValueError(f'{source}: data sources overlap')
             if cursor < address:
                 units.append(gap(cursor, address))
-            units.append(dict(name=f'main_data/{item["name"]}', section=section['name'], kind=kind,
-                              address=address, size=size, recovered=True, symbol=item['name'],
-                              source_path=item['source_path']))
+            stem = PurePosixPath(source).stem
+            units.append(dict(name=f'main_data/{stem}', section=section['name'], kind=kind, address=address,
+                              size=size, recovered=True, symbol=stem, source_path=source,
+                              objects=[o['name'] for o in items]))
             cursor = address + size
         if cursor < end:
             units.append(gap(cursor, end))
@@ -190,12 +200,17 @@ def build_data_units(spec, image, build, root=ROOT, data_ledger=None):
                       metadata=dict(source_path=unit.get('source_path', 'src/xport'), complete=False,
                                     progress_categories=['main_data']))
         if unit['recovered']:
-            row = rows.get(unit['symbol'])
-            if not row or not row['exact'] or hashlib.sha256(content).hexdigest() != row['compiled_sha256']:
-                raise ValueError('Data object lacks a verified exact compiled match: ' + unit['symbol'])
-            compiled = (root / row['compiled_artifact']).read_bytes()
-            if hashlib.sha256(compiled).hexdigest() != row['compiled_sha256']:
-                raise ValueError('Compiled data artifact changed: ' + unit['symbol'])
+            compiled = b''
+            for name in unit['objects']:
+                row = rows.get(name)
+                if not row or not row['exact']:
+                    raise ValueError('Data object lacks a verified exact compiled match: ' + name)
+                part = (root / row['compiled_artifact']).read_bytes()
+                if hashlib.sha256(part).hexdigest() != row['compiled_sha256']:
+                    raise ValueError('Compiled data artifact changed: ' + name)
+                compiled += part
+            if compiled != content:
+                raise ValueError('Compiled data differs from the original: ' + unit['symbol'])
             base = target.with_name(target.name.replace('.target.elf', '.base.elf'))
             write_data_elf(base, unit, compiled)
             record['base_path'] = base.relative_to(root).as_posix()
@@ -226,7 +241,8 @@ def check_data_report(report, spec, data_ledger=None):
         if unit.get('functions'):
             raise ValueError('Main data units cannot invent code functions')
         credited = int(measures.get('matched_data', 0))
-        want = spec_unit['size'] if spec_unit['recovered'] and spec_unit['symbol'] in exact else 0
+        verified = spec_unit['recovered'] and all(name in exact for name in spec_unit['objects'])
+        want = spec_unit['size'] if verified else 0
         if credited != want:
             raise ValueError('Objdiff main data credit differs from verified compiled data')
         total += spec_unit['size']

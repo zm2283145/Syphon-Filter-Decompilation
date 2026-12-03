@@ -81,6 +81,13 @@ the main-core byte denominator remain unchanged.
   PS1 compiler/assembler and linked at its original address with original symbol
   bindings, reproduces its fingerprinted bytes (`tools/main_data.py`); the
   ledger records each compiled object and CI recompiles it ROM-free.
+  `src/data/` now rebuilds all 99,072 bytes. Named constant tables (EGS math,
+  physics boxes, LIBGTE/LIBSPU tables) have typed sources; the rest is
+  transcribed per object as 32-bit word arrays whose pointers name their
+  targets (prototype map names where the object start matches, otherwise
+  address-based `D_`/`sub_` names). Object starts come from code and data
+  references plus the prototype map; recovering element types and string
+  literals is follow-up work and does not change the bytes.
 * `sdk` - core units inside the Sony PsyQ library block `0x800E3D80`-`0x801028A4`
   (125,732 bytes; LIBSN, LIBAPI, LIBETC, LIBGPU, LIBGS, LIBGTE, LIBC2, LIBCD,
   LIBSPU, LIBSND, LIBMATH, LIBDS, LIBPAD), identified from prototype map names
