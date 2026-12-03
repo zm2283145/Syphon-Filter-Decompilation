@@ -2310,7 +2310,10 @@
       "size": 120,
       "prototype_size": 120,
       "compiler": "gcc-2.7.2-cdk",
-      "assembler_flags": ["-G8", "--dont-force-G0"],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
       "target_sha256": "794fe52eaf55d71e8cf3bec48cc1685a7922e86378c8ce6037985e978628b6d7",
       "prototype_target_sha256": "19a1416c585217b26b8e3586f43335bfc2f5bc6be5ff7abf4cc9aa667dcd24fb"
     },
@@ -2323,6 +2326,45 @@
       "compiler": "gcc-2.7.2-cdk",
       "target_sha256": "b43d6b5c323e3ccb71ce8aaf1dfbd2938cc9c09a38f86353a03a9adc22404a8d",
       "prototype_target_sha256": "ef35e4afbabfb32807cdc74891a65c3cdd65c62df54990360b8b64e7fcd3ea20"
+    },
+    {
+      "name": "JoystickSetDirectionalInputType",
+      "address": "0x800396D8",
+      "size": 32,
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "target_sha256": "43ab41416a155cf5de5855692f6e71274732fea6f7e60ee65bbcce2d184d3439"
+    },
+    {
+      "name": "PathSetPositionToPoint",
+      "address": "0x80022AA8",
+      "size": 64,
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "target_sha256": "5ba73d31a327c167347a911fcd266e36b1604026e4a385f24a136d663d1b1f3f"
+    },
+    {
+      "name": "SpriteSuperSetXY",
+      "address": "0x80039B44",
+      "size": 432,
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "target_sha256": "889a51b2cd5d1695da55e80bf3198aacbe0cb90b61ab57705ebc56dad29712d6"
+    },
+    {
+      "name": "CollisionNegateYValues",
+      "address": "0x80087FE4",
+      "size": 368,
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "33901250de0703a1bb84bceebb4ff12c654c7c0e88bed2e404392983d30cfcf6"
     }
   ],
   "external_functions": [
@@ -2772,6 +2814,21 @@
       "prototype": "0x8003CF64",
       "original_prototype_name": "iInterfaceRadarAdd",
       "status": "Existing no-argument request boundary; preserve full32 result bits, with no provider algorithm credit."
+    },
+    {
+      "name": "sf_lower_path_coordinate",
+      "address": "0x800229F0",
+      "status": "Reference-only raw3 call boundary; no provider body, original formal declaration or extent qualification."
+    },
+    {
+      "name": "sub_800229F0",
+      "address": "0x800229F0",
+      "status": "Retained guest raw3 call boundary; same reference-only original, no additional function credit."
+    },
+    {
+      "name": "sf_EGSFrameSetPosition",
+      "address": "0x800DC8AC",
+      "status": "Existing guest word-ABI alias of the independently matched canonical frame routine; no additional function credit."
     }
   ],
   "global_pointer": "0x80115C68",
@@ -3463,6 +3520,26 @@
       "size": 1,
       "access_width": 1,
       "status": "Authored name for the observed minimum byte view. Original global name, full declaration and allocation remain unknown; no Data matching credit."
+    },
+    {
+      "name": "SfNegatedYCount",
+      "address": "0x8011613C",
+      "size": 4,
+      "access_width": 4,
+      "status": "Authored native signed count; original name and ownership unknown. No Data matching credit."
+    },
+    {
+      "name": "SfNegatedYValues",
+      "address": "0x80121098",
+      "size": 1600,
+      "access_width": 4,
+      "status": "Authored 400-pointer view: 1600B on PS1, 3200B on native64; not an original allocation declaration. No Data matching credit."
+    },
+    {
+      "name": "sf_lower_joy_direction_base",
+      "address": "0x8010BB9C",
+      "size": 4,
+      "status": "Observed raw pointer word through the existing RAM owner. No native28-byte record, complete array, initializer or new storage owner; prototype not targeted and no Data matching credit."
     }
   ],
   "identity_alias_of": "SCUS_942.40_MAIN",

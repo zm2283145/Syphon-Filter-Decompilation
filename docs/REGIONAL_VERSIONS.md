@@ -221,3 +221,36 @@ CI uses a version matrix to perform a fresh PS1 build and publish one
 Regional functional lists include only routines with that version's exact C
 proof. The service imports successful default-branch workflow runs; a published
 artifact alone does not prove the site has ingested that commit yet.
+
+## Regional code differences (2026-12-03 survey)
+
+A relocation-masked alignment of each whole executable against US 1.0 (1,990
+provisional US spans, 975,656 bytes) gives the following research picture.
+It is not matching credit; only linked C in each version's report counts.
+
+| Build | Same code (raw or relocated only) | Immediate-only changes | Changed | US-only | Region-only bytes in core |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| US v1.1 | 1,990 / 975,656 B (byte-identical EXE and overlays) | 0 | 0 | 0 | 0 |
+| Japan | 1,936 / 922,196 B | 14 / 12,560 B | 37 / 40,492 B | 3 / 408 B | 5,912 B |
+| PAL English | 1,923 / 913,040 B | 29 / 25,776 B | 35 / 36,432 B | 3 / 408 B | 6,240 B |
+| PAL French/German/Italian/Spanish | 1,920-1,922 / ~910-913 KB | 29 / 25,776 B | 36-38 / 36.9-39.2 KB | 3 / 408 B | 5.0-6.2 KB |
+
+Region-specific code is concentrated in a few areas:
+
+- Localized text: the US `StringTakeAmmoMsg`/`StringTakeObjectMsg` family is
+  replaced, neighbouring string/objective routines change and four new small
+  routines follow them; HUD/interface layout routines change with the text.
+- PAL video: `main` selects PAL mode, the US `EGSDeviceSetVideoType` wrapper is
+  absent, graphics initialization changes, and twelve routines differ only by
+  240/256-line screen constants.
+- Assertion line numbers: 14 Japanese and 17 PAL routines differ only by the
+  `__LINE__` value passed to their assertion helper. Shared C selects these
+  through `include/sf/regional_source_lines.h`.
+- Japan keeps a different SDK tail plus extra BIOS file-I/O thunks.
+- Overlays: all 18 retail overlays exist in every region. PAL overlay code is
+  about 99% the same as US; Japan adds about 6 KB of new code to `MOVIE.OVL`
+  (the extra 20 KB in Japanese `INIT.OVL` is zero fill).
+
+Regional core denominators already include every region-only byte. Published
+US matches are reused in a region only after the same C is linked at that
+region's addresses and compared with its original bytes.
