@@ -5,7 +5,7 @@ from pathlib import PurePosixPath
 import subprocess
 
 ROOT_FILES = {'.gitignore', '.gitattributes', 'README.md', 'LICENSE', 'pyproject.toml'}
-DIRECTORIES = {'src', 'include', 'tools', 'tests', 'docs', 'config', '.github', '.githooks'}
+DIRECTORIES = {'src', 'include', 'tools', 'tests', 'docs', 'config', 'regional', '.github', '.githooks'}
 EXTENSIONS = {'.c', '.h', '.py', '.md', '.toml', '.json', '.yml', '.yaml', '.sln', '.vcxproj', '.sh'}
 
 
