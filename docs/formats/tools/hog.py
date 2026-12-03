@@ -12,6 +12,7 @@ Header (little-endian):
 Usage:
   python docs/formats/tools/hog.py FILE.HOG [...]          list blocks
   python docs/formats/tools/hog.py FILE.HOG -x OUTDIR      extract blocks to OUTDIR/<file stem>/
+  python docs/formats/tools/hog.py --scan SCUS_944.51      list HOGs embedded in a file (FILE@0xOFFSET)
 """
 import argparse
 import os
@@ -37,6 +38,22 @@ def parse(data):
     return stamp, blocks
 
 
+def scan(data):
+    """Find HOG images embedded in a larger file (the SF2/SF3 executables link five):
+    yields (offset, blocks)."""
+    o = data.find(b'\x14\0\0\0', 8)
+    while o != -1:
+        s = o - 8
+        if s % 4 == 0:
+            try:
+                _, bl = parse(data[s:])
+                if 1 < len(bl) < 4096 and all(nm and nm.isprintable() for nm, _, _ in bl[:8]):
+                    yield s, bl
+            except (ValueError, struct.error, UnicodeDecodeError):
+                pass
+        o = data.find(b'\x14\0\0\0', o + 4)
+
+
 def is_hog(data):
     try:
         parse(data)
@@ -49,7 +66,14 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('files', nargs='+')
     ap.add_argument('-x', '--extract')
+    ap.add_argument('--scan', action='store_true', help='list HOGs embedded in the files (e.g. an executable)')
     a = ap.parse_args(argv)
+    if a.scan:
+        for f in a.files:
+            data = open(f, 'rb').read()
+            for off, bl in scan(data):
+                print(f'{f}@0x{off:X}: {len(bl)} blocks, first {", ".join(nm for nm, _, _ in bl[:4])}')
+        return
     for f in a.files:
         data = open(f, 'rb').read()
         stamp, blocks = parse(data)
