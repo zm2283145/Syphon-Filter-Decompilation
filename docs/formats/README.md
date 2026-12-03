@@ -31,7 +31,7 @@ python tools/assets/rff.py local/assets/sf1/fogx/PARK/DLF.RFF -x local/assets/sf
 | - `MENU.HOG` | TIMs + `WEAPDESC.TXT` | [HOG.md](HOG.md), [TIM.md](TIM.md) | done |
 | - `*.OVL` | code overlays | - | code |
 | `COMMON\INTRFACE.HOG`, `SPFX.HOG`, `TITLE.HOG` | TIM archives | [TIM.md](TIM.md) | done |
-| `COMMON\PCHAN.HOG` | player animations `*.HAN/*.UPR/*.LWR` | [ANIM.md](ANIM.md) | in progress |
+| `COMMON\PCHAN.HOG` | player animations `*.HAN/*.UPR/*.LWR` | [ANIM.md](ANIM.md) | done |
 | `COMMON\BEEPSX.VH/.VB` | menu sound bank (Eidetic VH + SPU ADPCM VB) | [AUDIO.md](AUDIO.md) | in progress |
 | `COMMON\*.DEM` | attract-mode demo input recordings (3960 bytes) | [AUDIO.md](AUDIO.md) (misc) | identified |
 | `COMMON\INGAME.XH` | XA index for `XA\INGAME.XA` | [AUDIO.md](AUDIO.md) | identified |
@@ -50,7 +50,7 @@ python tools/assets/rff.py local/assets/sf1/fogx/PARK/DLF.RFF -x local/assets/sf
 | VRAM pages / TIM | high | - | - |
 | World sectors EMD | high (tables partly open) | - | - |
 | Models GMD / HMD | high | - | - |
-| Animations HAN/UPR/LWR | - | - | - |
+| Animations HAN/UPR/LWR | high | - | - |
 | Level BIN / DAT | partial | - | - |
 | Audio VH/VB/MMD/XA | partial | - | - |
 | STR / XA | standard | - | - |
@@ -62,8 +62,10 @@ python tools/assets/rff.py local/assets/sf1/fogx/PARK/DLF.RFF -x local/assets/sf
 | `fog.py` | list / extract FOG containers (SF1 16-char names, SF2/3 20-char) |
 | `hog.py` | list / extract HOG archives |
 | `models.py` | EMD / GMD / HMD parsing and OBJ export |
+| `anim.py` | HAN/UPR/LWR animation decoder |
 | `rff.py` | split DLF/SLF images, report VLF page mask |
 | `tim.py` | TIM listing and PNG conversion |
 | `vram.py` | rebuild level VRAM from VLF/VRAM HOG, render pages |
 | `psximg.py` | shared colour / TIM / PNG helpers |
+
 
