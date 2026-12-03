@@ -2587,3 +2587,60 @@ void InterfaceChasePointerOff(void)
     if (*tag != 0)
         EGSDisplayDeletePoly((void *)(gInterfaceWindow), (void *)tag);
 }
+
+/* InterfaceAnimate: retail 0x8003B1FC, 168 bytes; prototype 0x8003B90C (SIPHON.MAP). */
+uint8_t InterfaceAnimate(void)
+{
+    extern uint8_t SfInterfaceAnimating;
+    extern int32_t SfInterfaceMode;
+    extern int32_t gInterfaceCurrentModeWord;
+    typedef int32_t (*Animator)(int32_t active);
+    extern Animator SfInterfaceAnimators[7];
+    extern void SfInterfaceUpdate(void);
+    uint8_t busy = 0;
+    int32_t i;
+    if (SfInterfaceAnimating) {
+        for (i = 1; i < 8; i++) {
+            if (i == SfInterfaceMode)
+                busy |= SfInterfaceAnimators[i - 1](1);
+            else
+                busy |= SfInterfaceAnimators[i - 1](0);
+        }
+        if (!busy) {
+            SfInterfaceAnimating = 0;
+            gInterfaceCurrentModeWord = SfInterfaceMode;
+        }
+    }
+    SfInterfaceUpdate();
+    return busy;
+}
+
+/* CASProcess: retail 0x80029D88, 184 bytes; prototype 0x8002B1FC (SIPHON.MAP). */
+void CASProcess(void)
+{
+    extern uint32_t SfCASPendingList;
+    extern int32_t gPlayerOffsetWords[];
+    extern void SfCASApply_800297A8(void *object, void *matrix);
+    extern void SfCASFinish_80029CC4(void *matrix);
+    extern void SfCASNotify_80029924(void *object, void *data);
+    extern uint8_t SfCASNotifyData[16];
+    /* retail takes the list address with lui/addiu while the head load is gp-relative */
+#ifdef SF_PS1_MATCHING
+    extern uint32_t SfCASListHead[] __asm__("mCASGobjList");
+#else
+    uint32_t *const SfCASListHead = &SfCASPendingList;
+#endif
+    uint32_t *node = (uint32_t *)(uintptr_t)SfCASPendingList;
+    while (node != 0) {
+        uint8_t *object = (uint8_t *)(uintptr_t)node[0];
+        void *matrix = *(void **)(*(uint8_t **)(object + 16) + 12);
+        uint32_t *next = (uint32_t *)(uintptr_t)node[2];
+        EGSListRemove(SfCASListHead, (uint32_t)(uintptr_t)node);
+        node = next;
+        if (*(int16_t *)(object + 2) == gPlayerOffsetWords[0] || (*(uint32_t *)(*(uint8_t **)(object + 28) + 32) & 0x200)) {
+            SfCASApply_800297A8(object, matrix);
+            SfCASFinish_80029CC4(matrix);
+            SfCASNotify_80029924(object, SfCASNotifyData);
+        }
+    }
+}
