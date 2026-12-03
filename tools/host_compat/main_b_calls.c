@@ -35,6 +35,11 @@ int32_t EGSFrameSetMatrix(void *frame, void *reference, void *matrix) { (void)fr
 void SoundSeqCallback(int32_t a, int32_t b, int32_t c) { (void)a; (void)b; (void)c; main_b_calls++; }
 void EGSDisplayPacketAreaFree(void) { main_b_calls++; }
 void EGSDisplayDraw(void) { main_b_calls++; }
+char *strrchr(const char *s, int c) { const char *r = 0; for (;; s++) { if (*s == (char)c) r = s; if (*s == 0) return (char *)r; } }
+char *strchr(const char *s, int c) { for (;; s++) { if (*s == (char)c) return (char *)s; if (*s == 0) return 0; } }
+char *strcpy(char *d, const char *s) { char *r = d; while ((*d++ = *s++) != 0) { } return r; }
+int CdIntToPos(int i, uint8_t *p) { (void)i; (void)p; main_b_calls++; return 0; }
+SfCdFileInfo *CdSearchFile(SfCdFileInfo *fp, const char *name) { (void)name; main_b_calls++; return fp; }
 uint8_t *gHMDDLA;
 int16_t GsLIGHTWSMATRIX[16];
 uint8_t gDLA_none[4];

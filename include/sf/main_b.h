@@ -584,4 +584,20 @@ void EGSDisplayHASetCurrentFrame(uint8_t *obj, int anim, int frame);
 int32_t EGSAnimSimpleCreate(SfAddress model, SfAddress source, uint32_t flags, uint8_t **out);
 int32_t DoSortHMD(uint32_t *flags, void *ot, void *pri, uint8_t *hmd);
 int32_t EGSTextureCreateSprite(uint8_t *tex, uint8_t *spr, int x, int y, int16_t w, uint16_t h);
+typedef struct SfCdLocation { uint8_t byte[4]; } SfCdLocation; /* CdlLOC */
+typedef struct SfCdFileInfo { SfCdLocation location; uint32_t size; char name[16]; } SfCdFileInfo; /* CdlFILE */
+#ifndef SF_PS1_MATCHING
+#define strrchr sf_main_b_strrchr
+#define strchr sf_main_b_strchr
+#define strcpy sf_main_b_strcpy
+#endif
+char *strrchr(const char *s, int c);
+char *strchr(const char *s, int c);
+char *strcpy(char *d, const char *s);
+int CdIntToPos(int i, uint8_t *p);
+SfCdFileInfo *CdSearchFile(SfCdFileInfo *fp, const char *name);
+uint32_t EGSDisplayGetFuzzyFoggedOutDistance(void);
+void EGSDisplayClear(void);
+int32_t EGSDisplayFlushClearRegions(void);
+int32_t EGSDisplayClearRegion(void);
 #endif

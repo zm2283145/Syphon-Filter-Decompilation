@@ -36,6 +36,49 @@
   "assembler_version": "2.77",
   "functions": [
     {
+      "name": "EGSFileSearchCD",
+      "address": "0x800DEB50",
+      "size": 248,
+      "target_sha256": "9fc1f99c1b9ff1f795d6a09c9cd9dccd51d533cb874cb35580df72b3b1988c39",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDisplayClearRegion",
+      "address": "0x800C8314",
+      "size": 8,
+      "target_sha256": "207819bf4ebe30789debac4affc1a07c833e14f530eef04dc87a6cf369209b43",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "EGSDisplayFlushClearRegions",
+      "address": "0x800C830C",
+      "size": 8,
+      "target_sha256": "5ce5ad86d452c4d2422bd63e15223d5d6b3dfb77f224a88c1f476e9fb34e359d",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "EGSDisplayClear",
+      "address": "0x800C82B8",
+      "size": 84,
+      "target_sha256": "29ff2994113cb55e009ac4d2f524ef8709758bd85ea055e5f0c37b0b5fbf623f",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSDisplayGetFuzzyFoggedOutDistance",
+      "address": "0x800CDAB0",
+      "size": 64,
+      "target_sha256": "ce98307db67624bc25b1a991bba54c03062b003dfd2fdab9ab0e120b99e57dc8",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
       "name": "EGSTextureCreateSprite",
       "address": "0x800DE120",
       "size": 412,
@@ -5023,6 +5066,36 @@
     }
   ],
   "external_functions": [
+    {
+      "name": "CdSearchFile",
+      "address": "0x800EF304",
+      "status": "unverified dependency",
+      "identity_evidence": "PsyQ libcd CdSearchFile called by EGSFileSearchCD (SIPHON.MAP CdSearchFile) (main-b)"
+    },
+    {
+      "name": "CdIntToPos",
+      "address": "0x800EDA20",
+      "status": "unverified dependency",
+      "identity_evidence": "PsyQ libcd CdIntToPos called by EGSFileSearchCD (SIPHON.MAP CdIntToPos) (main-b)"
+    },
+    {
+      "name": "strchr",
+      "address": "0x800EC8B4",
+      "status": "unverified dependency",
+      "identity_evidence": "PsyQ libc strchr called by EGSFileSearchCD (SIPHON.MAP strchr) (main-b)"
+    },
+    {
+      "name": "strcpy",
+      "address": "0x800EC894",
+      "status": "unverified dependency",
+      "identity_evidence": "PsyQ libc strcpy called by EGSFileSearchCD (SIPHON.MAP strcpy) (main-b)"
+    },
+    {
+      "name": "strrchr",
+      "address": "0x800EC8C4",
+      "status": "unverified dependency",
+      "identity_evidence": "PsyQ libc strrchr called by EGSFileSearchCD (SIPHON.MAP strrchr) (main-b)"
+    },
     {
       "name": "EGSDisplayHASetCurrentFrame",
       "address": "0x800CD230",

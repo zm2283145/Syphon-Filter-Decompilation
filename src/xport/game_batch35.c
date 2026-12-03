@@ -472,15 +472,15 @@ sint32 sf_FindSoundBlockByNum(sint32 a1)
 
 sint32 sf_EGSDisplayGetFuzzyFoggedOutDistance(void)
 {
+    uint32 fog, near, dist;
+
     FUNCTION_MARKER(0x800CDAB0u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    unsigned int v1;
-    unsigned int v2;
-    v1 = (uint16)*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2032));
-    if (v1 >= 0x1000)
+    fog = *SF_DRAFT_PTR(uint32, SF_DRAFT_GP + 2032u); /* gTerrainFog */
+    near = fog & 0xFFFFu;
+    if (near >= 4096u)
         return 15000;
-    v2 = v1 + ((4096 - v1) >> (HIWORD(*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2032))) - 1));
-    return v2 + (v2 >> 3);
+    dist = near + ((4096u - near) >> ((fog >> 16) - 1u));
+    return (sint32)(dist + (dist >> 3));
 }
 
 sint32 sub_8004BE10(sint32 a1)

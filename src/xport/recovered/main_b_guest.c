@@ -2339,3 +2339,15 @@ sint32 sf_SaveCreateContinue(void)
     (void)sf_draft_call(0x800C8A9Cu, 3u, arguments); /* EGSDisplayQueueInterrupt */
     return 1;
 }
+
+sint32 sf_EGSDisplayFlushClearRegions(void)
+{
+    FUNCTION_MARKER(0x800C830Cu, "SCUS_942.40");
+    return 1;
+}
+
+sint32 sf_EGSDisplayClearRegion(void)
+{
+    FUNCTION_MARKER(0x800C8314u, "SCUS_942.40");
+    return 0;
+}

@@ -488,17 +488,24 @@ sint32 sf_EGSFrameUpdateHierarchy(uint32 a1)
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
 sint32 sf_EGSDisplayClear(void)
 {
-    FUNCTION_MARKER(0x800C82B8u, "SCUS_942.40");
-    __int16 v1[4];
-    __int16 v2;
-    __int16 v3[3];
+    uint32 arguments[4];
+    uint16 width, height;
+    sint16 rect[4];
 
-    sf_EGSDeviceGraphicsGetResolution(&v2, v3);
-    v1[1] = 0;
-    v1[0] = 0;
-    v1[2] = v2;
-    v1[3] = 2 * v3[0];
-    return sf_ClearImage(sf_draft_guest_address(v1), 0, 0, 0);
+    FUNCTION_MARKER(0x800C82B8u, "SCUS_942.40");
+    arguments[0] = sf_draft_guest_address(&width);
+    arguments[1] = sf_draft_guest_address(&height);
+    (void)sf_draft_call(0x800D7A4Cu, 2u, arguments); /* EGSDeviceGraphicsGetResolution */
+    rect[0] = 0;
+    rect[1] = 0;
+    rect[2] = (sint16)width;
+    rect[3] = (sint16)(height * 2u);
+    arguments[0] = sf_draft_guest_address(rect);
+    arguments[1] = 0u;
+    arguments[2] = 0u;
+    arguments[3] = 0u;
+    (void)sf_draft_call(0x800E5184u, 4u, arguments); /* ClearImage */
+    return 0;
 }
 
 // FUNCTION_MARKER 0x800CC678u 0x800cc678

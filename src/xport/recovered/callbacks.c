@@ -1396,6 +1396,22 @@ case 0x800D9DE4u:
         if (argc < 6u || args == NULL) return -6;
         { uint32 value = (uint32)sf_EGSTextureCreateSprite((sint32)args[0], (sint32)args[1], (sint16)args[2], (sint16)args[3], (sint32)args[4], (sint16)args[5]); if (result) *result = value; }
         return 1;
+    case 0x800CDAB0u:
+        { uint32 value = (uint32)sf_EGSDisplayGetFuzzyFoggedOutDistance(); if (result) *result = value; }
+        return 1;
+    case 0x800C82B8u:
+        { uint32 value = (uint32)sf_EGSDisplayClear(); if (result) *result = value; }
+        return 1;
+    case 0x800C830Cu:
+        { uint32 value = (uint32)sf_EGSDisplayFlushClearRegions(); if (result) *result = value; }
+        return 1;
+    case 0x800C8314u:
+        { uint32 value = (uint32)sf_EGSDisplayClearRegion(); if (result) *result = value; }
+        return 1;
+    case 0x800DEB50u:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = (uint32)sf_EGSFileSearchCD((sint32)args[0], (sint32)args[1]); if (result) *result = value; }
+        return 1;
     case 0x800D769Cu:
         (void)sf_EGSDeviceRender();
         if (result) *result = 0u;

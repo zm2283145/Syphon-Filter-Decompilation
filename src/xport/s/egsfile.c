@@ -147,47 +147,14 @@ sint32 sf_EGSFileOpen(sint32 a1, uint32 a2)
 
 /* EGSFileSearchCD: relocation_edge_corroborated_candidate; file: name_prefix_inference.
  * Moved from game_batch28.c; upstream implementation remains unverified. */
-sint32 sf_EGSFileSearchCD(sint32 a1, sint32 a2)
+sint32 sf_EGSFileSearchCD(sint32 entry, sint32 name)
 {
+    uint32 arguments[2];
+
     FUNCTION_MARKER(0x800DEB50u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-
-    int v5;
-    _BYTE *v6;
-
-    int v8;
-    int i;
-    int v10;
-    int v11;
-    bool v12; // dc
-    int v13;
-    char v15[16];
-
-    if (!*SF_DRAFT_PTR(_DWORD, (SF_ADDR_gFogHeader)))
-        return sub_800EF304(a1, a2);
-    v5 = sf_strrchr(a2, 92);
-    if (v5)
-        sf_strcpy(sf_draft_guest_address(v15), v5 + 1);
-    v6 = SF_DRAFT_PTR(uint8, sf_strchr(sf_draft_guest_address(v15), 59));
-    v8 = 0;
-    if (v6)
-        *v6 = 0;
-    for (i = 16;; i += 24)
-    {
-        v10 = *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gFogHeader)) + i;
-        if (!sf_strcmp(v10, sf_draft_guest_address(v15)))
-            break;
-        if (++v8 >= 16)
-            return sub_800EF304(a1, a2);
-    }
-    sf_CdIntToPos(*SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, (SF_ADDR_gFogHeader)) + 8)) + *SF_DRAFT_PTR(_DWORD, (v10 + 16)), a1);
-    v11 = *SF_DRAFT_PTR(_DWORD, (v10 + 20));
-    v12 = v11 != 0;
-    v13 = v11 << 11;
-    if (!v12)
-        return 0;
-    *SF_DRAFT_PTR(_DWORD, (a1 + 4)) = v13;
-    return a1;
+    arguments[0] = (uint32)entry;
+    arguments[1] = (uint32)name;
+    return (sint32)sf_draft_call(0x800EF304u, 2u, arguments); /* CdSearchFile; the fog-header lookup is not modelled on host */
 }
 
 /* Duplicate draft from game_batch35.c consolidated into the verified body above. */
