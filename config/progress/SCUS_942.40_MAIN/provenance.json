@@ -1,6 +1,6 @@
 {
-  "report_sha256": "2387c21b64be9f6717a3ff83dcf012a37e938040f073c96e25eefd59729ba830",
-  "source_digest": "9a72a239a4d59a1db2f013de9585a5d6876451b90a832c840fbff071e0dafd6a",
+  "report_sha256": "3aea2d76b5cf3acc5c9eb728c699234dc15fe7f3b9c94a3641610c1839b19bc8",
+  "source_digest": "0f27a78ae6ee4690cefa2653bead7ab8755862e65f6a84b0b1a29f309f17204a",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "fac303d1cb7e5c1085724264a74747eb12a4b2dab3ec0bb02329e20b0d1544b4",
+      "inventory_sha256": "1cf45205beb7f7a902260e7150445988ce66d7d9f51538b4c6443be287107167",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -158,8 +158,45 @@
           "file_sha256": "cea353514219ffa9784215af6cb2cda7cbd3e0f9acc68ac1930a6b935aa531ab",
           "load_address": "0x8013D630",
           "header": "include/sf/overlay_movie.h",
-          "header_sha256": "fa799ea9ef9964bcccf8a433da05e88114752567eb7f2ca760612d1e0611a8fd",
+          "header_sha256": "b0aa05c0481ef49b6065b5d7114c0bf26fb07a2ab8192e6231f4420d0dfbc84a",
           "functions": [
+            {
+              "name": "MovieSetLoopFlag",
+              "guest_name": "sf_MovieSetLoopFlag",
+              "address": "0x8013e248",
+              "size": 16,
+              "target_sha256": "44df8912983983289e6fe9990cd9f395f500056b7ff0a542121dfd2176f82bf1",
+              "native_source": "src/recovered/overlay_movie.c",
+              "native_body_sha256": "70e2e1acf9c4acd6f6c23effb53d31553d0cbf18706d40638d2679b73037d809",
+              "guest_source": "src/xport/overlays/movie/leaves.c",
+              "guest_body_sha256": "0f58ed6f8af64ece2e4c2292c379fc5b5853879508cb6205cf3de44a2c6587ff",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": []
+            },
+            {
+              "name": "MovieSetDoubleDecodeBuffers",
+              "guest_name": "sf_MovieSetDoubleDecodeBuffers",
+              "address": "0x8013e258",
+              "size": 36,
+              "target_sha256": "5a6ea223c4b7e4cd69647cd63d578ac8bd088f24d1df9ec741814beaaa463d11",
+              "native_source": "src/recovered/overlay_movie.c",
+              "native_body_sha256": "843b49e74476d2e38c183233f8ce6edcacde7f42088883ba7e384a1a27f6f426",
+              "guest_source": "src/xport/overlays/movie/leaves.c",
+              "guest_body_sha256": "f21cd8449950becf8d109bb80f7de553d11adbf979652531ed823e5e623adabe",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_movie_decode_buffer_count",
+                  "address": "0x801419fc",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ]
+            },
             {
               "name": "MovieSetStreamBufferNumSectors",
               "guest_name": "sf_MovieSetStreamBufferNumSectors",
@@ -176,6 +213,40 @@
               "global_symbols": []
             },
             {
+              "name": "MovieUnpause",
+              "guest_name": "sf_MovieUnpause",
+              "address": "0x8013e8a8",
+              "size": 76,
+              "target_sha256": "e47ef4d52f74e405e95407c60a27e3ef0f08f183637c70661ad34b01ec486eb4",
+              "native_source": "src/recovered/overlay_movie.c",
+              "native_body_sha256": "fe27db162fef65cff16e1f54de996b81192ce87db8a7363afa1b1042e503f43f",
+              "guest_source": "src/xport/overlays/movie/leaves.c",
+              "guest_body_sha256": "267e70e831cadab1d2f625edc4d7a89579de8b4660846c936f41a157383a9854",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_movie_open",
+                  "address": "0x80141a20",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_movie_paused",
+                  "address": "0x80141a2c",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_movie_unpause_request",
+                  "address": "0x80141a2e",
+                  "size": 1,
+                  "access_width": 1
+                }
+              ]
+            },
+            {
               "name": "Movie_DecDCTBufSize",
               "guest_name": "sf_Movie_DecDCTBufSize",
               "address": "0x8013eb28",
@@ -185,6 +256,21 @@
               "native_body_sha256": "0ae606185f0bc23d35db5729e434a0edcda2c98ff5e37b0b47600862b811d328",
               "guest_source": "src/xport/overlays/movie/leaves.c",
               "guest_body_sha256": "4cf316fa74c7bbc2e263c4bb4f45e6bf276166ad3d11e4ea8260a8b40ff3d6a0",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": []
+            },
+            {
+              "name": "MovieGetDecodeWord",
+              "guest_name": "sf_MovieGetDecodeWord",
+              "address": "0x8013efc4",
+              "size": 24,
+              "target_sha256": "5ee69caf613c53248ea022f45f53d8045c85d3792dcc211791ebd0fa5ff41b12",
+              "native_source": "src/recovered/overlay_movie.c",
+              "native_body_sha256": "495bbb16cae5c82c16b4a6e7a5512ba033b8073b567337a5e0763e48be9ce408",
+              "guest_source": "src/xport/overlays/movie/leaves.c",
+              "guest_body_sha256": "1a00bcb893777bec245796e5b98c03e3faa14b49f4b162eaccd261a38822734a",
               "compiler": "gcc-2.7.2-cdk",
               "compiler_extra_flags": [],
               "assembler_flags": [],
@@ -324,11 +410,107 @@
               "compiler_extra_flags": [],
               "assembler_flags": [],
               "global_symbols": []
+            },
+            {
+              "name": "_chk_card_event",
+              "guest_name": "sf__chk_card_event",
+              "address": "0x80141618",
+              "size": 60,
+              "target_sha256": "bcf030cbaed18215cb45431bf97b453bb72eeb43e40424058c8af77512aa9e2f",
+              "native_source": "src/recovered/overlay_movie.c",
+              "native_body_sha256": "2931aac083c9df1cfda69d86ee9dafcb3b51d4596676d4642f2e47dce25355ae",
+              "guest_source": "src/xport/overlays/movie/leaves.c",
+              "guest_body_sha256": "6638dea99159c1970e970741a306b565a9931c21f6209fd765e1c7fe7e024c29",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": []
+            },
+            {
+              "name": "_chk_card_event_x",
+              "guest_name": "sf__chk_card_event_x",
+              "address": "0x80141654",
+              "size": 60,
+              "target_sha256": "162b6174cb314dd0081ec59ead28a2345dcb9ce26fd5cac5edc245cd1ba0c9e7",
+              "native_source": "src/recovered/overlay_movie.c",
+              "native_body_sha256": "4851d628484b03682cdec9b16d58b2b9605f69af9750dc5033397cb1a6198903",
+              "guest_source": "src/xport/overlays/movie/leaves.c",
+              "guest_body_sha256": "6fa84665e55dad014a781b06ab006284215ca808d1fe82a056ef026325f695b2",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": []
+            }
+          ]
+        },
+        {
+          "id": "LEVSPEC",
+          "input": "analysis/retail-1.0/extracted/BIN/LEVSPEC.OVL",
+          "file_sha256": "48a06d35166d6c99fbb53da2618495b73be6a7438f24cdbcfd00a8bd33aeab9c",
+          "load_address": "0x80146630",
+          "header": "include/sf/overlay_levspec.h",
+          "header_sha256": "16c8d0de8637613d0a262bcbaca3f298dcfa72391e690c13ba3ffb716bed3804",
+          "functions": [
+            {
+              "name": "LevspecLockedMessage",
+              "guest_name": "sf_LevspecLockedMessage",
+              "address": "0x80146fd4",
+              "size": 52,
+              "target_sha256": "262964b797a4fc4362897b056e141f3c4113ef92746ab9ac1611b2c3e110befa",
+              "native_source": "src/recovered/overlay_levspec.c",
+              "native_body_sha256": "1ef2a4cd0b99cbc7742a17fcea043b30c9bb7364358633d0ba6619648b312da7",
+              "guest_source": "src/xport/overlays/levspec/leaves.c",
+              "guest_body_sha256": "83887912190439b825d1af7fceb32132a68d6ce6cd98d7447c1187e5cc98f47f",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "gElectronicallyLockedMsg",
+                  "address": "0x80116300",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "gLockCodeRequiredMsg",
+                  "address": "0x80116304",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ]
+            },
+            {
+              "name": "LevspecSelectWord",
+              "guest_name": "sf_LevspecSelectWord",
+              "address": "0x80147008",
+              "size": 52,
+              "target_sha256": "9b4e089ee840a33ebd3f2cdf21c750b3a802d278e06366cf8c046c815e1efbe8",
+              "native_source": "src/recovered/overlay_levspec.c",
+              "native_body_sha256": "67267985730a432e7ab3c6d23d58c46d7728d0454f0b6d3e20f5639b12a174d4",
+              "guest_source": "src/xport/overlays/levspec/leaves.c",
+              "guest_body_sha256": "de9b24db82627ca58c9cec7ceca92be624c63302077f3b7eb86ff4d42a3f3f63",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_levspec_selected_word",
+                  "address": "0x801475fc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_levspec_default_word",
+                  "address": "0x80147600",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ]
             }
           ]
         }
       ]
     },
-    "compiler_ledger_sha256": "3800bb9be75934dee0b51025f4ac47539ad449bf064eb33b334d487918f5afdc"
+    "compiler_ledger_sha256": "9abfb2c754f773b4ce918e73f6f29840fe6c7e0e9cdc73356f18c8e9c88a36cf"
   }
 }

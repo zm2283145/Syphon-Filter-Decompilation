@@ -14,6 +14,14 @@
 #define SF_MOVIE_EVENT_IOEX_WORD_ADDRESS 0x80142B14u
 #define SF_MOVIE_EVENT_TIMEOUTX_WORD_ADDRESS 0x80142B1Cu
 #define SF_MOVIE_EVENT_NEWCARDX_WORD_ADDRESS 0x80142B20u
+#define SF_MOVIE_LOOP_FLAG_BYTE_ADDRESS 0x80141A2Du
+#define SF_MOVIE_DECODE_POINTER_WORD_ADDRESS 0x80141B80u
+
+/* Authored names: the prototype MAP has no symbols for these MOVIE statics. */
+extern sint32 sf_movie_decode_buffer_count;
+extern uint8 sf_movie_open;
+extern uint8 sf_movie_paused;
+extern uint8 sf_movie_unpause_request;
 
 #ifndef SF_PROTOTYPE_19981111
 SF_API sint32 MovieSetStreamBufferNumSectors(sint32 sectors);
@@ -38,5 +46,17 @@ SF_API uint32 sf_funcEvSpNewcard(void);
 SF_API uint32 sf_funcEvSpIOEx(void);
 SF_API uint32 sf_funcEvSpTimeoutx(void);
 SF_API uint32 sf_funcEvSpNewcardx(void);
+SF_API uint32 MovieSetLoopFlag(uint8 flag);
+SF_API uint32 MovieSetDoubleDecodeBuffers(uint8 enable);
+SF_API uint32 MovieUnpause(void);
+SF_API uint32 MovieGetDecodeWord(void);
+SF_API uint32 _chk_card_event(void);
+SF_API uint32 _chk_card_event_x(void);
+SF_API uint32 sf_MovieSetLoopFlag(uint8 flag);
+SF_API uint32 sf_MovieSetDoubleDecodeBuffers(uint8 enable);
+SF_API uint32 sf_MovieUnpause(void);
+SF_API uint32 sf_MovieGetDecodeWord(void);
+SF_API uint32 sf__chk_card_event(void);
+SF_API uint32 sf__chk_card_event_x(void);
 #endif
 #endif
