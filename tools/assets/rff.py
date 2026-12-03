@@ -46,7 +46,7 @@ def slf_sections(d):
         try:
             stamp, blocks = hog.parse(d[o:])
         except ValueError:
-            secs.append(('midi.bin', o, len(d), []))
+            secs.append(('midi', o, len(d), []))
             break
         nxt = o + stamp * 4 if stamp else len(d)
         secs.append(('hog%d' % n, o, nxt, blocks))
@@ -100,3 +100,4 @@ def main(argv=None):
 
 if __name__ == '__main__':
     main()
+
