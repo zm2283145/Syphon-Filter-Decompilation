@@ -13,6 +13,15 @@ uint8_t SfDamageInitByte_801167E0;
 int16_t SfRadarNpcIds[8];
 int32_t SfRadarNpcWords[8];
 int32_t gPhysicsGravityAcceleration[3];
+uint8_t SfWeaponNextIDTable[28];
+uint8_t SfWeaponPreviousIDTable[28];
+uint32_t gCameraOriginalMatrices[16];
+int32_t gCameraOriginalProjections[2];
+int16_t gVramHogCount;
+uint8_t gTexturePageMap[16][32];
+const char SfTerrainSourceFile[28] = "s/terrain.c";
+uint8_t SfTargetAcquireNonePending;
+uint8_t *levelLoadHeader;
 void * SfLevelEOLCallback;
 void * SfLevelObjectiveInstructionsCallback;
 void * gObjectMovieDoneCallback;
@@ -662,27 +671,12 @@ void ActivateSector(int32_t a0, int32_t a1)
     args[1] = (uint32_t)(uintptr_t)a1;
     (void)sf_draft_call(0x80081A30u, 2u, args);
 }
-void CobjAddBulletCollisionBoxGobj(void * a0, int32_t a1, int32_t a2, int32_t a3)
-{
-    uint32_t args[4];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    args[3] = (uint32_t)(uintptr_t)a3;
-    (void)sf_draft_call(0x80073CD8u, 4u, args);
-}
 void WeaponAddAmmo(int32_t a0, int32_t a1)
 {
     uint32_t args[2];
     args[0] = (uint32_t)(uintptr_t)a0;
     args[1] = (uint32_t)(uintptr_t)a1;
     (void)sf_draft_call(0x80045554u, 2u, args);
-}
-int32_t WeaponGetNextID(int32_t a0)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    return (int32_t)(uintptr_t)sf_draft_call(0x80045A84u, 1u, args);
 }
 void WeaponSelect(void * a0, int32_t a1, int32_t a2)
 {
@@ -781,12 +775,6 @@ void SysLoadOverlay(const char * a0, void * a1, int32_t a2)
     args[2] = (uint32_t)(uintptr_t)a2;
     (void)sf_draft_call(0x80015A00u, 3u, args);
 }
-void SectorActivated(int32_t a0)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    (void)sf_draft_call(0x80080494u, 1u, args);
-}
 void DeactivateCurrentTerrain(void)
 {
     (void)sf_draft_call(0x800818D8u, 0u, 0);
@@ -868,6 +856,30 @@ int32_t npcRequestKneelRelease(uint8_t *gobj)
     uint32_t args[1];
     args[0] = (uint32_t)(uintptr_t)gobj;
     return (int32_t)sf_draft_call(0x80059108u, 1u, args);
+}
+void DamageGOBJ(int32_t attacker, int32_t damage, int32_t id, int32_t kind, int32_t type)
+{
+    uint32_t args[5];
+    args[0] = (uint32_t)attacker;
+    args[1] = (uint32_t)damage;
+    args[2] = (uint32_t)id;
+    args[3] = (uint32_t)kind;
+    args[4] = (uint32_t)type;
+    (void)sf_draft_call(0x80069CB0u, 5u, args);
+}
+void TargetAcquire(void *gobj, int32_t mode)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)gobj;
+    args[1] = (uint32_t)mode;
+    (void)sf_draft_call(0x8003320Cu, 2u, args);
+}
+void SfCobjAddGobjToList(void *entry, void *list)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)entry;
+    args[1] = (uint32_t)(uintptr_t)list;
+    (void)sf_draft_call(0x80073B78u, 2u, args);
 }
 void SfCobjRemoveGobjFromList(void *gobj, void *list)
 {

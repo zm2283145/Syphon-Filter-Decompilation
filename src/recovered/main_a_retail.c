@@ -842,16 +842,15 @@ void iDamageShowParticleGlassSpark(void * gobj, void * point, void * normal)
 /* AnimateGobjRequestShotRecoil: retail 0x8007EAA8, 144 bytes; prototype 0x8007DAA8 (SIPHON.MAP). */
 void AnimateGobjRequestShotRecoil(void * gobj, uint8_t heavy)
 {
-    typedef struct Recoil { uint8_t active; uint8_t opaque_01[3]; int32_t ticks; uint8_t opaque_08[88]; } Recoil;
     extern int32_t SfAnimateGobjRecoilSlot(void *gobj, uint8_t *heavy);
-    extern Recoil SfAnimateRecoilTable[];
+    extern SfAnimateRecoilEntry SfAnimateRecoilTable[];
     int32_t slot = SfAnimateGobjRecoilSlot(gobj, &heavy);
     if (slot >= 0) {
         if (heavy)
-            SfAnimateRecoilTable[slot].ticks = 10;
+            SfAnimateRecoilTable[slot].recoil_ticks_04 = 10;
         else
-            SfAnimateRecoilTable[slot].ticks = 0;
-        SfAnimateRecoilTable[slot].active = 1;
+            SfAnimateRecoilTable[slot].recoil_ticks_04 = 0;
+        SfAnimateRecoilTable[slot].recoil_active_00 = 1;
     }
 }
 
@@ -1973,7 +1972,6 @@ void TerrainReplaceSector(int32_t sector, int32_t id)
 void GENObjDispatch(uint8_t * message)
 {
     extern SfLevelObjectRecord76 * gameObjectsInfo;
-    extern void CobjAddBulletCollisionBoxGobj(void *gobj, int32_t a, int32_t b, int32_t c);
     extern int32_t CobjRemoveBulletCollisionBoxGobj(void *gobj);
     extern void GENObjInit(void *gobj);
     uint8_t *gobj = *(uint8_t **)((uint8_t *)&gameObjectsInfo[*(int32_t *)(message + 8)] + 52);
@@ -3253,4 +3251,256 @@ void iMovementUpdate1(void)
             MovementBasicInfoReset((uint32_t)(uintptr_t)(cm + 128), 0);
         }
     }
+}
+
+/* SfTargetCameraReturnTrueA: retail 0x80030CB8, 8 bytes; AUTHORED name. */
+int32_t SfTargetCameraReturnTrueA(void)
+{
+    return 1;
+}
+
+/* SfTargetCameraReturnTrueB: retail 0x80030CC0, 8 bytes; AUTHORED name. */
+int32_t SfTargetCameraReturnTrueB(void)
+{
+    return 1;
+}
+
+/* SfGameCameraModeReturnTrue: retail 0x8001D5A4, 8 bytes; AUTHORED name. */
+int32_t SfGameCameraModeReturnTrue(void)
+{
+    return 1;
+}
+
+/* CobjAddBulletCollisionBoxGobj: retail 0x80073CD8, 88 bytes; prototype 0x8007384C (SIPHON.MAP). */
+int32_t CobjAddBulletCollisionBoxGobj(void *gobj, uint8_t kind, int32_t box, uint8_t enabled)
+{
+    typedef struct {
+        void *gobj;
+        uint8_t type, kind, flags, pad17;
+        uint8_t b18;
+        uint8_t pad19[3];
+        int32_t box;
+        int32_t zero;
+    } SfCobjEntry;
+    extern void SfCobjAddGobjToList(void *entry, void *list);
+    extern uint8_t gCobjDummySector_Gobj[];
+    SfCobjEntry entry;
+    uint8_t f;
+    f = (enabled != 0) << 1;
+    entry.gobj = gobj;
+    entry.kind = kind;
+    entry.type = 2;
+    entry.flags = f;
+    entry.pad17 = 0;
+    entry.box = box;
+    entry.b18 = 0;
+    entry.zero = 0;
+    SfCobjAddGobjToList(&entry, gCobjDummySector_Gobj + 44);
+    return 1;
+}
+
+/* CobjAddWindowGobj: retail 0x80073D30, 88 bytes; prototype 0x800738A4 (SIPHON.MAP). */
+int32_t CobjAddWindowGobj(void *gobj, uint8_t kind, int32_t box, uint8_t enabled)
+{
+    typedef struct {
+        void *gobj;
+        uint8_t type, kind, flags, pad17;
+        uint8_t b18;
+        uint8_t pad19[3];
+        int32_t box;
+        int32_t zero;
+    } SfCobjEntry;
+    extern void SfCobjAddGobjToList(void *entry, void *list);
+    extern uint8_t gCobjDummySector_Gobj[];
+    SfCobjEntry entry;
+    uint8_t f;
+    f = (enabled != 0) << 1;
+    entry.gobj = gobj;
+    entry.kind = kind;
+    entry.type = 2;
+    entry.flags = f;
+    entry.pad17 = 0;
+    entry.box = box;
+    entry.b18 = 0;
+    entry.zero = 0;
+    SfCobjAddGobjToList(&entry, gCobjDummySector_Gobj + 48);
+    return 1;
+}
+
+/* WeaponGetPreviousID: retail 0x800459F8, 140 bytes; prototype 0x800469F8 (SIPHON.MAP). */
+int32_t WeaponGetPreviousID(int32_t weapon)
+{
+    extern uint8_t SfWeaponPreviousIDTable[];
+    extern uint32_t gWeaponsAvailable[];
+#ifdef SF_PS1_MATCHING
+    extern int32_t sfCurrentWeaponWord __asm__("gCurrentWeapon");
+#define SF_CURRENT_WEAPON sfCurrentWeaponWord
+#else
+#define SF_CURRENT_WEAPON gCurrentWeapon[0]
+#endif
+    int32_t id = SfWeaponPreviousIDTable[weapon];
+    while (id != SF_CURRENT_WEAPON) {
+        if (SF_BIT_ARRAY_TEST(gWeaponsAvailable, id)) {
+            break;
+        }
+        id = SfWeaponPreviousIDTable[id];
+    }
+    return id;
+#undef SF_CURRENT_WEAPON
+}
+
+/* WeaponGetNextID: retail 0x80045A84, 140 bytes; prototype 0x80046A84 (SIPHON.MAP). */
+int32_t WeaponGetNextID(int32_t weapon)
+{
+    extern uint8_t SfWeaponNextIDTable[];
+    extern uint32_t gWeaponsAvailable[];
+#ifdef SF_PS1_MATCHING
+    extern int32_t sfCurrentWeaponWord __asm__("gCurrentWeapon");
+#define SF_CURRENT_WEAPON sfCurrentWeaponWord
+#else
+#define SF_CURRENT_WEAPON gCurrentWeapon[0]
+#endif
+    int32_t id = SfWeaponNextIDTable[weapon];
+    while (id != SF_CURRENT_WEAPON) {
+        if (SF_BIT_ARRAY_TEST(gWeaponsAvailable, id)) {
+            break;
+        }
+        id = SfWeaponNextIDTable[id];
+    }
+    return id;
+#undef SF_CURRENT_WEAPON
+}
+
+/* NPCDamaged: retail 0x80057B14, 160 bytes; prototype 0x800590D8 (SIPHON.MAP). */
+void NPCDamaged(int32_t npc, int32_t attacker)
+{
+    extern SfLevelObjectRecord76 * gameObjectsInfo;
+    uint8_t *gobj;
+    uint8_t *other;
+    if (npc >= 0 && attacker >= 0) {
+        gobj = *(uint8_t **)((uint8_t *)&gameObjectsInfo[npc] + 52);
+        other = *(uint8_t **)((uint8_t *)&gameObjectsInfo[attacker] + 52);
+        if (gobj[34] == 2 && (uint8_t)(other[34] - 1) < 2) {
+            **(int16_t **)(gobj + 20) = (int16_t)attacker;
+            *(int32_t *)(*(uint8_t **)(gobj + 28) + 32) |= 0x100000;
+        }
+    }
+}
+
+/* DamageGOBJHierarchy: retail 0x8006A080, 240 bytes; prototype 0x80069238 (SIPHON.MAP). */
+void DamageGOBJHierarchy(int16_t id, int16_t damage)
+{
+    extern SfLevelObjectRecord76 * gameObjectsInfo;
+    extern void DamageGOBJ(int32_t attacker, int32_t damage, int32_t id, int32_t kind, int32_t type);
+    SfLevelObjectRecord76 *info;
+    uint8_t *gobj;
+    int16_t child;
+    info = gameObjectsInfo;
+    gobj = *(uint8_t **)((uint8_t *)&info[id] + 52);
+    child = (int16_t)*(int32_t *)((uint8_t *)&info[id] + 48);
+    while (child != -1) {
+        if (*(uint8_t **)((uint8_t *)&info[child] + 52) != 0) {
+            DamageGOBJ(-1, damage, child, *(int16_t *)(*(uint8_t **)(gobj + 24) + 12), 15);
+        }
+        info = gameObjectsInfo;
+        child = (int16_t)*(int32_t *)((uint8_t *)&info[child] + 48);
+    }
+}
+
+/* AnimateGobjRequestHit: retail 0x8007EB38, 208 bytes; prototype 0x8007DB38 (SIPHON.MAP). */
+void AnimateGobjRequestHit(void * gobj, SfAnimateHitDirection *direction, uint8_t hit)
+{
+    extern int32_t SfAnimateGobjRecoilSlot(void *gobj, uint8_t *heavy);
+    extern SfAnimateRecoilEntry SfAnimateRecoilTable[];
+    int32_t slot = SfAnimateGobjRecoilSlot(gobj, &hit);
+    if (slot >= 0) {
+        if (hit)
+            SfAnimateRecoilTable[slot].hit_ticks_0c = 10;
+        else
+            SfAnimateRecoilTable[slot].hit_ticks_0c = 0;
+        SfAnimateRecoilTable[slot].hit_active_08 = 1;
+        SfAnimateRecoilTable[slot].hit_direction_10 = *direction;
+        GTEMath_VectorNormal((uint32_t)(uintptr_t)&SfAnimateRecoilTable[slot].hit_direction_10,
+                             (uint32_t)(uintptr_t)&SfAnimateRecoilTable[slot].hit_direction_10);
+    }
+}
+
+/* SectorActivated: retail 0x80080494, 236 bytes; prototype 0x8007FC14 (SIPHON.MAP). */
+void SectorActivated(int32_t index)
+{
+    typedef struct { uint8_t flags; uint8_t pad; int16_t index; } SfTerrSectorData;
+    extern uint8_t *gTerrSector;
+    extern int16_t gVramHogCount;
+    extern uint8_t gTexturePageMap[][32];
+    extern const char SfTerrainSourceFile[];
+    extern void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
+    extern void StreamVramPage(int32_t page, int32_t clut);
+    uint8_t *sector = gTerrSector + index * 60;
+    uint8_t *terr = *(uint8_t **)(sector + 0);
+    uint8_t *data = *(uint8_t **)(sector + 4);
+    uint32_t pages = *(uint32_t *)(data + 136);
+    int32_t clut;
+    int32_t i;
+    *(uint8_t **)(*(uint8_t **)(terr + 16) + 32) = data;
+    ((SfTerrSectorData *)data)->index = (int16_t)index;
+    clut = data[0] >> 4;
+    if (clut >= gVramHogCount)
+        EGSDebugAssert(1, 0, SfTerrainSourceFile, 345);
+    for (i = 0; i < 32; i++, pages >>= 1) {
+        if ((pages & 1) && gTexturePageMap[clut][i] == 0)
+            StreamVramPage(i, clut);
+    }
+    GSAddAnim((uint32_t)(uintptr_t)terr);
+}
+
+/* ClearTerrainCachePending: retail 0x80080674, 212 bytes; prototype 0x8007FDF4 (SIPHON.MAP). */
+void ClearTerrainCachePending(int32_t sector)
+{
+    typedef struct { uint8_t opaque_00[12]; int32_t sector; int32_t pending; } SfTerrainCacheBlock;
+    extern int32_t gNumTerrainDataBlocks;
+    extern uint8_t *gTerrainCache;
+    extern int32_t gTerrainCacheFreeBlocks;
+    extern const char SfTerrainSourceFile[];
+    extern void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
+    int32_t i;
+    for (i = 0; i < gNumTerrainDataBlocks; i++) {
+        if (((SfTerrainCacheBlock *)gTerrainCache)[i].sector == sector) {
+            if (((SfTerrainCacheBlock *)gTerrainCache)[i].pending >= 0)
+                EGSDebugAssert(1, 0, SfTerrainSourceFile, 387);
+            if (((SfTerrainCacheBlock *)gTerrainCache)[i].pending == 1)
+                gTerrainCacheFreeBlocks--;
+            ((SfTerrainCacheBlock *)gTerrainCache)[i].pending = 0;
+        }
+    }
+}
+
+/* SfTargetAcquireNoneInterrupt: retail 0x800329E8, 52 bytes; AUTHORED name. */
+void SfTargetAcquireNoneInterrupt(void)
+{
+    extern uint8_t SfTargetAcquireNonePending;
+    extern void TargetAcquire(void *gobj, int32_t mode);
+#ifdef SF_PS1_MATCHING
+    extern void *sfObjPlayerWord[] __asm__("gObjPlayer");
+#define SF_OBJ_PLAYER sfObjPlayerWord[0]
+#else
+#define SF_OBJ_PLAYER ((void *)gObjPlayer)
+#endif
+    if (SfTargetAcquireNonePending)
+        TargetAcquire(SF_OBJ_PLAYER, 2);
+    SfTargetAcquireNonePending = 0;
+#undef SF_OBJ_PLAYER
+}
+
+/* CollisionGobjSetMode: retail 0x8006E0B8, 32 bytes; prototype 0x8006E450 (SIPHON.MAP). */
+int32_t CollisionGobjSetMode(uint8_t *gobj, int32_t *mode)
+{
+    **(int32_t **)(*(uint8_t **)(gobj + 12) + 416) = *mode;
+    return 1;
+}
+
+/* SfLevelGetLoadHeader: retail 0x80017FFC, 12 bytes; AUTHORED name (sits where prototype LevelGetMenuHogHeader 0x80017BEC sits, but the body differs). */
+uint8_t *SfLevelGetLoadHeader(void)
+{
+    extern uint8_t *levelLoadHeader;
+    return levelLoadHeader;
 }

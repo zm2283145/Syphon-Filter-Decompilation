@@ -3,6 +3,19 @@
 #ifndef SF_MAIN_A_INLINE_H
 #define SF_MAIN_A_INLINE_H
 
+/* Animate recoil/hit request table (retail 0x8011F398, 96-byte entries). AUTHORED partial view shared by
+ * AnimateGobjRequestShotRecoil and AnimateGobjRequestHit. */
+typedef struct SfAnimateHitDirection { int32_t word[4]; } SfAnimateHitDirection;
+typedef struct SfAnimateRecoilEntry {
+    uint8_t recoil_active_00;
+    uint8_t opaque_01[3];
+    int32_t recoil_ticks_04;
+    uint8_t hit_active_08;
+    uint8_t opaque_09[3];
+    int32_t hit_ticks_0c;
+    SfAnimateHitDirection hit_direction_10;
+    uint8_t opaque_20[64];
+} SfAnimateRecoilEntry;
 typedef struct SfVelocityChannel {
     uint8_t opaque_00[32];
     SfOffset4 previous_value_20;
@@ -118,6 +131,21 @@ static __inline int32_t SfVelocityStateUpdate(SfVelocityState *state, uint32_t f
         mask_ = 1u << (index_ & 0x1f); \
         update; \
     } while (0)
+#endif
+#ifdef SF_PS1_MATCHING
+#define SF_BIT_ARRAY_TEST(ptr, idx) SF_BIT_ARRAY_UPDATE(ptr, idx, (bits_[word_] & mask_) != 0)
+#else
+static inline int sf_bit_array_test(const void *ptr, int32_t idx)
+{
+    const uint32_t *bits = (const uint32_t *)ptr;
+    uintptr_t tag = (uintptr_t)bits & 3;
+    if (tag) {
+        idx += (int32_t)(tag << 3);
+        bits = (const uint32_t *)((uintptr_t)bits & ~(uintptr_t)3);
+    }
+    return (bits[idx >> 5] & (1u << (idx & 0x1f))) != 0;
+}
+#define SF_BIT_ARRAY_TEST(ptr, idx) sf_bit_array_test((ptr), (idx))
 #endif
 #define SF_BIT_ARRAY_SET(ptr, idx) SF_BIT_ARRAY_UPDATE(ptr, idx, bits_[word_] |= mask_)
 #define SF_BIT_ARRAY_CLEAR(ptr, idx) SF_BIT_ARRAY_UPDATE(ptr, idx, bits_[word_] &= ~mask_)
