@@ -304,5 +304,7 @@ SF_API int16_t * CASGetAnimSequence(uint8_t * obj, int32_t action, int32_t varia
 SF_API void ParticleFireHide(int16_t id);
 SF_API void ParticleNPCFireHide(int32_t id);
 SF_API int32_t FindSectorInNewMap(int16_t sector, uint8_t * map, uint8_t flag);
+SF_API int32_t GameCameraSetModeFixedDirection(uint8_t enabled, SfAddress object, int8_t option);
+SF_API void InterfaceChasePointerOff(void);
 
 #endif

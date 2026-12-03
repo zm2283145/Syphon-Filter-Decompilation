@@ -2558,3 +2558,32 @@ int32_t FindSectorInNewMap(int16_t sector, uint8_t * map, uint8_t flag)
         i++;
     }
 }
+
+/* GameCameraSetModeFixedDirection: retail 0x8001CA84, 156 bytes; prototype 0x8001C5D0 (SIPHON.MAP). */
+int32_t GameCameraSetModeFixedDirection(uint8_t enabled, SfAddress object, int8_t option)
+{
+    uint8_t checked_option = (uint8_t)option;
+    uint32_t context;
+    int32_t mode = 1;
+    if ((uint8_t)sub_8001C780(1, enabled, &checked_option, &context) == mode) {
+        if (object != 0)
+            sf_game_camera_control.activation_object = object;
+        sub_8001B584(context, enabled, checked_option);
+    }
+    sub_8001C838(mode, enabled);
+    return 1;
+}
+
+/* InterfaceChasePointerOff: retail 0x8003FCD4, 80 bytes; prototype 0x800400D8 (SIPHON.MAP). */
+void InterfaceChasePointerOff(void)
+{
+    extern void * gInterfaceWindow;
+    typedef struct Chase { int32_t x, y, z; uint8_t opaque_0c[40]; uint32_t poly_tag; } Chase;
+    extern Chase SfInterfaceChasePointer;
+    uint32_t *tag = &SfInterfaceChasePointer.poly_tag;
+    SfInterfaceChasePointer.x = 0;
+    SfInterfaceChasePointer.y = 0;
+    SfInterfaceChasePointer.z = 0;
+    if (*tag != 0)
+        EGSDisplayDeletePoly((void *)(gInterfaceWindow), (void *)tag);
+}
