@@ -6363,6 +6363,103 @@
       ],
       "target_sha256": "db9151f474c450ae92ebf379e76e3dba75915c21e7c659c1c6c6ab6b17500d04",
       "prototype": "0x800812D8"
+    },
+    {
+      "name": "GameCameraSetModeRail",
+      "address": "0x8001D1F0",
+      "size": 172,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "927fc54b333aaa27f9a5fd61c342b307865349614f7cf750f0df4ac867363409",
+      "prototype": "0x8001CBBC"
+    },
+    {
+      "name": "GameCameraSetModeFirstPerson",
+      "address": "0x8001D0AC",
+      "size": 324,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "414fd5d376605111177d354e61ad0c4800688670f61f81ce7bcb487d2616928d",
+      "prototype": "0x8001CB28"
+    },
+    {
+      "name": "MovementRemoveGobj",
+      "address": "0x80048A70",
+      "size": 156,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "d760ea378363da3772acd9272ce0e62e62eeaa267e617a3dfdfa5740b721e724",
+      "prototype": "0x800495D0"
+    },
+    {
+      "name": "InterfaceDeleteBomb",
+      "address": "0x8003CE88",
+      "size": 72,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "89fa713c37f38409c47a044facf290223d20c0e235a589742fa1ffa3e68e8ff6",
+      "prototype": "0x8003D4F4"
+    },
+    {
+      "name": "InterfaceRadarIsOn",
+      "address": "0x8003CA68",
+      "size": 12,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "a43fded63395022490bab9b3ba5fc9d2ecc5181bac51b64acf1cb85fef74259e",
+      "prototype": "0x8003D0DC"
+    },
+    {
+      "name": "SYSCasInit",
+      "address": "0x80027E2C",
+      "size": 36,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "c4851d578df178155e6af4a0072a9508db77a793930bdd87577ce2cb53b70af8",
+      "prototype": "0x80029274"
+    },
+    {
+      "name": "AnimateGobj",
+      "address": "0x8007EC08",
+      "size": 80,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "e4e63f9e4543b157cf86aee90f773664f4cead583fd5e2734cc5bf6e34410cf3",
+      "prototype": "0x8007DC08"
+    },
+    {
+      "name": "iDeleteTargetCursor",
+      "address": "0x8003E87C",
+      "size": 140,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gCamera,mTargetCursorPosition"
+      ],
+      "target_sha256": "425aeb35abca614b5c3d1a2ec61759fa7992459c954d919f0394412b1c88f613",
+      "prototype": "0x8003EE40"
+    },
+    {
+      "name": "iAnimateDirectionSprites",
+      "address": "0x80040F04",
+      "size": 216,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "6520e34bfbc8170e3bb04d5ff46831aeb289948adb68061e66ec4c7ec5b80043",
+      "prototype": "0x800412A0"
     }
   ],
   "external_functions": [
@@ -10561,6 +10658,28 @@
       "size": 1,
       "access_width": 1,
       "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "mTargetCursorPosition",
+      "address": "0x801169E8",
+      "prototype": "0x80110318",
+      "size": 8,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfTargetCursorPolys",
+      "address": "0x8011C138",
+      "size": 864,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfTargetCursorActive",
+      "address": "0x80116674",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

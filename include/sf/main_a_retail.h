@@ -183,6 +183,9 @@ SF_API extern void *losBlocker;
 SF_API extern int32_t losWindowArray[6];
 SF_API extern int32_t gSectorsPerBlock;
 SF_API extern uint8_t gUsePCFiles;
+SF_API extern int16_t mTargetCursorPosition[4];
+SF_API extern uint32_t SfTargetCursorPolys[216]; /* AUTHORED name */
+SF_API extern int32_t SfTargetCursorActive; /* AUTHORED name */
 SF_API void SYSGameInit(void);
 SF_API void SYSCameraInit(void);
 SF_API void * LevelSetEOLCallback(void * callback);
@@ -465,5 +468,14 @@ SF_API uint8_t CameraSetMode(uint8_t *cam, uint8_t *mode, uint8_t *info);
 SF_API void ActivateSector(int32_t index, uint8_t kind);
 SF_API int32_t AllocateFromTerrainCache(uint8_t *sector, uint8_t *map, SfAddress **blocks);
 SF_API void TerrainStreamCallback(uint8_t *request);
+SF_API void GameCameraSetModeRail(uint8_t enabled, SfAddress object, SfAddress watch, int8_t option);
+SF_API void GameCameraSetModeFirstPerson(uint8_t enabled, SfAddress object, SfVector3 *position, int32_t extra, uint8_t option);
+SF_API int32_t MovementRemoveGobj(uint8_t *gobj);
+SF_API void InterfaceDeleteBomb(void);
+SF_API uint8_t InterfaceRadarIsOn(void);
+SF_API void SYSCasInit(void);
+SF_API void AnimateGobj(void *gobj, uint8_t animation, uint8_t heavy);
+SF_API void iDeleteTargetCursor(void);
+SF_API void iAnimateDirectionSprites(int32_t frame);
 
 #endif
