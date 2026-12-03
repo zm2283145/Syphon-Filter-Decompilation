@@ -25,7 +25,7 @@ python tools/assets/rff.py local/assets/sf1/fogx/PARK/DLF.RFF -x local/assets/sf
 | - `SLF.RFF` | sound bank chain (VB / VH / MIDI) | [RFF.md](RFF.md), [AUDIO.md](AUDIO.md) | container done |
 | - `VLF.RFF` | resident VRAM pages | [RFF.md](RFF.md), [VRAM.md](VRAM.md) | done |
 | - `DLF.RFF` | level data image (overlay, levdata, world BIN, models, anims, terrain cache) | [RFF.md](RFF.md) | header done |
-| - `WLDEMD.HOG` | world sectors `*.EMD` | [HOG.md](HOG.md), [EMD.md](EMD.md) | in progress |
+| - `WLDEMD.HOG` | world sectors `*.EMD` | [HOG.md](HOG.md), [EMD.md](EMD.md) | done |
 | - `VRAM.HOG`, `VRAM1.HOG` | streamed texture pages | [VRAM.md](VRAM.md) | done |
 | - `<LEVEL>.BIN`, `<LEVEL>.DAT` | world/object tables, level parameters | [LEVEL.md](LEVEL.md) | in progress |
 | - `MENU.HOG` | TIMs + `WEAPDESC.TXT` | [HOG.md](HOG.md), [TIM.md](TIM.md) | done |
@@ -48,8 +48,8 @@ python tools/assets/rff.py local/assets/sf1/fogx/PARK/DLF.RFF -x local/assets/sf
 | HOG archive | high | - | - |
 | RFF (SLF/VLF/DLF) | high / medium | - | - |
 | VRAM pages / TIM | high | - | - |
-| World sectors EMD | - | - | - |
-| Models GMD / HMD | - | - | - |
+| World sectors EMD | high (tables partly open) | - | - |
+| Models GMD / HMD | high | - | - |
 | Animations HAN/UPR/LWR | - | - | - |
 | Level BIN / DAT | partial | - | - |
 | Audio VH/VB/MMD/XA | partial | - | - |
@@ -61,7 +61,9 @@ python tools/assets/rff.py local/assets/sf1/fogx/PARK/DLF.RFF -x local/assets/sf
 | `psxdisc.py` | ISO9660 reader for raw/cooked PS1 images; list / extract |
 | `fog.py` | list / extract FOG containers (SF1 16-char names, SF2/3 20-char) |
 | `hog.py` | list / extract HOG archives |
+| `models.py` | EMD / GMD / HMD parsing and OBJ export |
 | `rff.py` | split DLF/SLF images, report VLF page mask |
 | `tim.py` | TIM listing and PNG conversion |
 | `vram.py` | rebuild level VRAM from VLF/VRAM HOG, render pages |
 | `psximg.py` | shared colour / TIM / PNG helpers |
+
