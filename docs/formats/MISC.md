@@ -11,7 +11,10 @@ no demo code. **Confidence: low** - reader not traced; treat as raw controller s
 ## TIM flag notes
 All SF1 TIMs use standard flags 8 (4 bpp + CLUT) or 9 (8 bpp + CLUT). SF3's
 `MPTITLE2.HOG` TIMs carry `0x80000009`: bit 31 is not a Sony flag; `GsGetTimInfo` only looks
-at the low bits, so they load as normal 8-bit TIMs. Its purpose (tool marker?) is unknown.
+at the low bits, so they load as normal 8-bit TIMs. The `MG*` pictures in the same HOG use
+`0x84000009`. Every one of the 33 is otherwise a standard TIM (CLUT and image block sizes
+consistent; `tim.py` converts all). No code testing bits 26/31 was found in `TITLE2.OVL` (the only
+module naming `MPTITLE2`) or the SF3 EXE, so it is most likely a converter-tool marker.
 
 ## Padding / junk
 `*\LOG.BAK` (CD-burner logs), `*\BUFFERn.DUM` (VRAM HOG copies), `DUMMY1-3.DAT` (STR

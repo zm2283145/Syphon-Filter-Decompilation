@@ -4807,6 +4807,41 @@
       "prototype": "0x80040128"
     },
     {
+      "name": "EGSMath_VectorSubtract",
+      "address": "0x800C6CD0",
+      "size": 56,
+      "asm_source": "src/asm/egs_math_vector_subtract.s",
+      "target_sha256": "b9168cf8029be5e82a345410b986c603c134e214549bcac36f08753e24341e4b"
+    },
+    {
+      "name": "EGSMath_VectorAdd",
+      "address": "0x800C6D08",
+      "size": 68,
+      "asm_source": "src/asm/egs_math_vector_add.s",
+      "target_sha256": "0737870c8ebafe1ff39dce5d4afa5c84a16e4d460c26bfb62a8b7055979f76aa"
+    },
+    {
+      "name": "EGSMathFIXMul",
+      "address": "0x800C6D4C",
+      "size": 68,
+      "asm_source": "src/asm/egs_math_fix_mul.s",
+      "target_sha256": "e3e08755e0d607774e70f3b91d05fb5970999f033185da0a62ccce722239d5ca"
+    },
+    {
+      "name": "EGSDisplayGetSectorLightArray",
+      "address": "0x800C6A94",
+      "size": 44,
+      "asm_source": "src/asm/egs_display_get_sector_light_array.s",
+      "target_sha256": "1b7e650078c5a0fdfd6b27f54170d5687fb3a0de35385c59ab6de9f5a0fa49c2"
+    },
+    {
+      "name": "EGSFaceListHead",
+      "address": "0x800CC6D0",
+      "size": 48,
+      "asm_source": "src/asm/egs_face_list_head.s",
+      "target_sha256": "620c49461a3f12a1e4254e7aa288e8b667f0225bac033acdf605ad2e828b4c01"
+    },
+    {
       "name": "StreamVramPage",
       "address": "0x8008040C",
       "size": 136,
@@ -4986,41 +5021,6 @@
       ],
       "target_sha256": "63761defc5df36c032e0cbf8bedb66202f87d9b8519218c90ae706d874019328",
       "prototype": "0x8002B1FC"
-    },
-    {
-      "name": "EGSMath_VectorSubtract",
-      "address": "0x800C6CD0",
-      "size": 56,
-      "asm_source": "src/asm/egs_math_vector_subtract.s",
-      "target_sha256": "b9168cf8029be5e82a345410b986c603c134e214549bcac36f08753e24341e4b"
-    },
-    {
-      "name": "EGSMath_VectorAdd",
-      "address": "0x800C6D08",
-      "size": 68,
-      "asm_source": "src/asm/egs_math_vector_add.s",
-      "target_sha256": "0737870c8ebafe1ff39dce5d4afa5c84a16e4d460c26bfb62a8b7055979f76aa"
-    },
-    {
-      "name": "EGSMathFIXMul",
-      "address": "0x800C6D4C",
-      "size": 68,
-      "asm_source": "src/asm/egs_math_fix_mul.s",
-      "target_sha256": "e3e08755e0d607774e70f3b91d05fb5970999f033185da0a62ccce722239d5ca"
-    },
-    {
-      "name": "EGSDisplayGetSectorLightArray",
-      "address": "0x800C6A94",
-      "size": 44,
-      "asm_source": "src/asm/egs_display_get_sector_light_array.s",
-      "target_sha256": "1b7e650078c5a0fdfd6b27f54170d5687fb3a0de35385c59ab6de9f5a0fa49c2"
-    },
-    {
-      "name": "EGSFaceListHead",
-      "address": "0x800CC6D0",
-      "size": 48,
-      "asm_source": "src/asm/egs_face_list_head.s",
-      "target_sha256": "620c49461a3f12a1e4254e7aa288e8b667f0225bac033acdf605ad2e828b4c01"
     },
     {
       "name": "MovementUpdateBeforeDisplay",
@@ -5307,6 +5307,126 @@
       "compiler": "gcc-2.7.2-psx",
       "target_sha256": "ff7b521834d41b477e02ca62a92878238f3355711243799ec7e06c9582ae761f",
       "prototype": "0x80073994"
+    },
+    {
+      "name": "ParticleNPCFireHide",
+      "address": "0x8005042C",
+      "size": 160,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "6a081195a9b132562dec92d984503fa82aa22e452ce8a851531c149cb16ce736",
+      "prototype": "0x80050E60"
+    },
+    {
+      "name": "DamageInit",
+      "address": "0x80068704",
+      "size": 28,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "bf584f5377f213b4a7591dc735c2fcc6a16aee30f3826df810273e42dc36e22e",
+      "prototype": "0x80067AB4"
+    },
+    {
+      "name": "GameSysInitMoveInfo",
+      "address": "0x80016A64",
+      "size": 124,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "a441a86ee57b6049cc7b27387aadff8098aeaaadbe5be2ffbebd57cb9cff457b",
+      "prototype": "0x8001655C"
+    },
+    {
+      "name": "NPCListAdd",
+      "address": "0x8006590C",
+      "size": 108,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "0b41ea8d86ae8f1ef3a4ac8d07d95db6e3419ec6ecc024dddd105d7ce12a222f",
+      "prototype": "0x8006523C"
+    },
+    {
+      "name": "CollisionGobjSetPushDetectorList",
+      "address": "0x8006E4FC",
+      "size": 80,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "c4396f64634a6bf3c26c746549593e7766ca798b6e028100a9f302f88ce8c019",
+      "prototype": "0x8006E864"
+    },
+    {
+      "name": "iMovementUpdate1_1",
+      "address": "0x80049854",
+      "size": 96,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "c89c5fa1fa969d2b9d75d7f385b604e2da4a01733d22f53d7ef18fd6352ff32d",
+      "prototype": "0x8004A3A0"
+    },
+    {
+      "name": "iMovementUpdate2",
+      "address": "0x80049ACC",
+      "size": 88,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "c3dfc47f9d5214e05c0eb624a3c3105bbee1886041020741e6081027e7925f3c",
+      "prototype": "0x8004A618"
+    },
+    {
+      "name": "MovementGobjRegisterCharacterMovement",
+      "address": "0x8004A18C",
+      "size": 180,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "3604949e23ff1775939f0283c57db3fae00bd1436b72bf389b0b656d6f074a9f",
+      "prototype": "0x8004ACAC"
+    },
+    {
+      "name": "ParticleHitChopper",
+      "address": "0x80051104",
+      "size": 156,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "e85de5a92bde767c7a6ba51e483c57cfb9d57180d0a624b55307bb8e0a342175",
+      "prototype": "0x80051B68"
+    },
+    {
+      "name": "NPCRecordPlayerSighting",
+      "address": "0x80059F4C",
+      "size": 128,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "b07397edd42c0c144331b89834769191b8068cbe61a5e6fbc4dc34c00a7b6e8f",
+      "prototype": "0x8005B274"
+    },
+    {
+      "name": "InterfaceRemoveNPC",
+      "address": "0x8003CCD8",
+      "size": 120,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "f12a19c45f8f0bc906257617c7b455658bc6be162efef083cae0963d6debaf48",
+      "prototype": "0x8003D344"
+    },
+    {
+      "name": "CollisionGobjBasicInit",
+      "address": "0x8006E0D8",
+      "size": 120,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "182111ab9809f3712734898bd70fc92fac81f089bca75153f898d930f21220bb",
+      "prototype": "0x8006E470"
+    },
+    {
+      "name": "PhysicsGobjInit",
+      "address": "0x80022418",
+      "size": 148,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "309fd375ea3219de9735c293d6408340423dd7e17e3b95ac739417fcaf092231",
+      "prototype": "0x80024010"
     }
   ],
   "external_functions": [
@@ -6687,19 +6807,9 @@
       "status": "Retail binding (SIPHON.MAP iMovementUpdate1); reference only, no matching credit."
     },
     {
-      "name": "sub_80049854",
-      "address": "0x80049854",
-      "status": "Retail binding (SIPHON.MAP iMovementUpdate1_1); reference only, no matching credit."
-    },
-    {
       "name": "sub_800498B4",
       "address": "0x800498B4",
       "status": "Retail binding (SIPHON.MAP iMovementUpdate1_2); reference only, no matching credit."
-    },
-    {
-      "name": "sub_80049ACC",
-      "address": "0x80049ACC",
-      "status": "Retail binding (SIPHON.MAP iMovementUpdate2); reference only, no matching credit."
     },
     {
       "name": "sub_80049B24",
@@ -6755,6 +6865,26 @@
       "name": "SfCobjRemoveGobjFromList",
       "address": "0x80073C44",
       "status": "AUTHORED name (no SIPHON.MAP symbol at prototype 0x800737B8); reference only, no matching credit."
+    },
+    {
+      "name": "NPCInitSlot",
+      "address": "0x800654F4",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "SfCobjAddGobjToList",
+      "address": "0x80073B78",
+      "status": "AUTHORED name (no SIPHON.MAP symbol at prototype 0x800736EC); reference only, no matching credit."
+    },
+    {
+      "name": "ParticlePoolAllocate",
+      "address": "0x8004C0E8",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "ParticleStart",
+      "address": "0x8004C7B0",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     }
   ],
   "global_pointer": "0x80115C68",
@@ -9018,6 +9148,38 @@
       "size": 64,
       "access_width": 4,
       "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfDamageInitByte_801167E4",
+      "address": "0x801167E4",
+      "prototype": "0x80110184",
+      "size": 1,
+      "access_width": 1,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfDamageInitByte_801167E0",
+      "address": "0x801167E0",
+      "prototype": "0x80110180",
+      "size": 1,
+      "access_width": 1,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfRadarNpcIds",
+      "address": "0x8011BA00",
+      "prototype": "0x80117B2C",
+      "size": 2,
+      "access_width": 2,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfRadarNpcWords",
+      "address": "0x8011BB2C",
+      "prototype": "0x80117C58",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

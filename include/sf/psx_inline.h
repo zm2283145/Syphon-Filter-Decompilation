@@ -36,7 +36,9 @@
 #define SF_SPAD_CALL0(func) __asm__ volatile(".set noat\n\tlui $1, 0x1f80\n\tsw $29, 0($1)\n\t.set at\n\tlui $29, 0x1f80\n\tori $29, $29, 0x3e0\n\tjal " #func "\n\tlui $29, 0x1f80\n\tlw $29, 0($29)" : : : SF_SPAD_CALL_CLOBBERS)
 #define SF_SPAD_CALL0_WAIT(func) __asm__ volatile(".set noat\n\tlui $1, 0x1f80\n\tsw $29, 0($1)\n\t.set at\n\tlui $29, 0x1f80\n\tori $29, $29, 0x3e0\n\tjal " #func "\n\tlui $29, 0x1f80\n\tlw $29, 0($29)\n\tnop" : : : SF_SPAD_CALL_CLOBBERS)
 #else
-#define SF_SPAD_CALL1(func, arg) (((void (*)(void *))(func))((void *)(arg)))
+/* Host: call through an unprototyped pointer type (compatible with every callee here); the
+ * original passes a0 even to callees that take no argument (nullsub_10). */
+#define SF_SPAD_CALL1(func, arg) (((void (*)())(func))((void *)(arg)))
 #define SF_SPAD_CALL0(func) ((void)func())
 #define SF_SPAD_CALL0_WAIT(func) ((void)func())
 #endif

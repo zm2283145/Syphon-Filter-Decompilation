@@ -142,4 +142,10 @@ static __inline char *sf_main_a_host_strcpy(char *dest, const char *source)
 }
 #endif
 
+
+/* Partial views of two globals shared by several main-a routines. One type per translation unit
+ * keeps host compilers happy when two routines declare the same extern (no code impact). */
+typedef struct SfMainAParticle { uint8_t opaque_00[38]; int16_t next_26; uint8_t opaque_28[64]; } SfMainAParticle;
+typedef struct SfMainAChase { int32_t x, y, z; uint8_t opaque_0c[40]; uint32_t poly_tag; } SfMainAChase;
+
 #endif

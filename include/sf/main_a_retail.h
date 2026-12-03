@@ -13,7 +13,7 @@ SF_API extern void * gObjectMovieDoneCallback;
 SF_API extern void * SfObjectQuipObjectCallback; /* AUTHORED name */
 SF_API extern void * SfObjectSpecialObjectCallback; /* AUTHORED name */
 SF_API extern void * SfObjectSpecialAmbientCallback; /* AUTHORED name */
-SF_API extern int32_t SfMovementInitWord; /* AUTHORED name */
+SF_API extern uint8_t *SfMovementInitWord; /* AUTHORED name */
 SF_API extern int32_t SfNpcDebugNoDamageFlag; /* AUTHORED name */
 SF_API extern uint8_t SfSoundExciteShootByte; /* AUTHORED name */
 SF_API extern SfOffset4 SfVelocityResetTemplate; /* AUTHORED name */
@@ -145,6 +145,10 @@ SF_API extern int16_t gLevelSpecificNpcID;
 SF_API extern int16_t gLevelSpecificNpcID2;
 SF_API extern int32_t npcList[];
 SF_API extern uint8_t gCobjDummySector_Gobj[];
+SF_API extern uint8_t SfDamageInitByte_801167E4; /* AUTHORED name */
+SF_API extern uint8_t SfDamageInitByte_801167E0; /* AUTHORED name */
+SF_API extern int16_t SfRadarNpcIds[]; /* AUTHORED name */
+SF_API extern int32_t SfRadarNpcWords[]; /* AUTHORED name */
 SF_API void SYSGameInit(void);
 SF_API void SYSCameraInit(void);
 SF_API void * LevelSetEOLCallback(void * callback);
@@ -344,5 +348,17 @@ SF_API uint32_t DamageSetDestroyedCallback(uint32_t callback);
 SF_API uint8_t CollisionGobjGetInfo(void *gobj, uint8_t **info);
 SF_API int32_t CobjRemoveBulletCollisionBoxGobj(void *gobj);
 SF_API int32_t CobjRemoveWindowGobj(void *gobj);
+SF_API void DamageInit(void);
+SF_API int32_t GameSysInitMoveInfo(uint8_t **info);
+SF_API void NPCListAdd(uint8_t *gobj);
+SF_API int32_t CollisionGobjSetPushDetectorList(void *gobj, void *list);
+SF_API void iMovementUpdate1_1(void);
+SF_API void iMovementUpdate2(void);
+SF_API int32_t MovementGobjRegisterCharacterMovement(uint8_t *gobj, int32_t *movement, int32_t speed);
+SF_API uint8_t *ParticleHitChopper(int32_t unused, const SfOffset4 *point, const SfVector3 *direction);
+SF_API void NPCRecordPlayerSighting(uint8_t *gobj);
+SF_API void InterfaceRemoveNPC(int32_t index);
+SF_API int32_t CollisionGobjBasicInit(uint8_t *gobj, int32_t mode, int32_t min_x, int32_t max_x, int32_t min_y, int32_t max_y);
+SF_API int32_t PhysicsGobjInit(uint8_t *gobj, int32_t mass, uint8_t flags);
 
 #endif

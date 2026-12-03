@@ -3,17 +3,22 @@
 
 int16_t gMoveRequestCount;
 int16_t SfCameraInitHalfword;
+uint32_t sf_lower_damage_destroy_hook_word;
 int16_t gLevelSpecificNpcID;
 int16_t gLevelSpecificNpcID2;
 int32_t npcList[64];
 uint8_t gCobjDummySector_Gobj[64];
+uint8_t SfDamageInitByte_801167E4;
+uint8_t SfDamageInitByte_801167E0;
+int16_t SfRadarNpcIds[8];
+int32_t SfRadarNpcWords[8];
 void * SfLevelEOLCallback;
 void * SfLevelObjectiveInstructionsCallback;
 void * gObjectMovieDoneCallback;
 void * SfObjectQuipObjectCallback;
 void * SfObjectSpecialObjectCallback;
 void * SfObjectSpecialAmbientCallback;
-int32_t SfMovementInitWord;
+uint8_t *SfMovementInitWord;
 int32_t SfNpcDebugNoDamageFlag;
 uint8_t SfSoundExciteShootByte;
 SfOffset4 SfVelocityResetTemplate;
@@ -833,17 +838,9 @@ void sub_80049774(void)
 {
     (void)sf_draft_call(0x80049774u, 0u, 0);
 }
-int32_t sub_80049854(void)
-{
-    return (int32_t)sf_draft_call(0x80049854u, 0u, 0);
-}
 int32_t sub_800498B4(void)
 {
     return (int32_t)sf_draft_call(0x800498B4u, 0u, 0);
-}
-int32_t sub_80049ACC(void)
-{
-    return (int32_t)sf_draft_call(0x80049ACCu, 0u, 0);
 }
 void sub_80049B24(void)
 {
@@ -885,4 +882,25 @@ void SfCobjRemoveGobjFromList(void *gobj, void *list)
     args[0] = (uint32_t)(uintptr_t)gobj;
     args[1] = (uint32_t)(uintptr_t)list;
     (void)sf_draft_call(0x80073C44u, 2u, args);
+}
+void NPCInitSlot(uint8_t *gobj, int32_t slot)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)gobj;
+    args[1] = (uint32_t)slot;
+    (void)sf_draft_call(0x800654F4u, 2u, args);
+}
+uint8_t *ParticlePoolAllocate(int32_t count, int32_t flags)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)count;
+    args[1] = (uint32_t)flags;
+    return (uint8_t *)(uintptr_t)sf_draft_call(0x8004C0E8u, 2u, args);
+}
+void ParticleStart(uint8_t *particle, int32_t count)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)particle;
+    args[1] = (uint32_t)count;
+    (void)sf_draft_call(0x8004C7B0u, 2u, args);
 }
