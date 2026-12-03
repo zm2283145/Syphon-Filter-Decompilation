@@ -224,9 +224,9 @@ def compile_slots(config, use_cache=True):
     if requested - compilers:
         raise ValueError('Matching compiler must identify a pinned toolchain')
     tools = tool_fingerprints(ROOT, requested)
-    rows, rebuilt, reused = [], 0, 0
     started = time.perf_counter()
-    for fn in config['functions']:
+
+    def build_one(fn):
         name, address = fn['name'], int(fn['address'], 16)
         compiler = fn.get('compiler', config['compiler'])
         if compiler not in compilers:
@@ -243,17 +243,17 @@ def compile_slots(config, use_cache=True):
         subprocess.run(['cpp', '-P', *defines, '-nostdinc', '-Itools/ps1_compat', '-Iinclude', relative(source), '-o', relative(pp)], cwd=ROOT, check=True)
         # SUBALIGN is essential: original function starts need only 4-byte alignment.
         script.write_text(linker_script(config, address), newline='\n')
-        key = cache_key(name, pp.read_bytes(), script.read_text(), compiler, compiler_flags,
+        # The cache covers only compile+assemble (function.o). The object is
+        # always relinked with the complete current linker script, so config
+        # bindings never invalidate unrelated slots and never go stale.
+        key = cache_key(name, pp.read_bytes(), 'object-only', compiler, compiler_flags,
                         config['assembler_version'], assembler_flags, tools)
-        hit = use_cache and reusable(directory, key)
+        hit = use_cache and reusable(directory, key, 'function.o')
         if not hit:
             subprocess.run(['local/toolchain/' + compiler + '/cc1', *compiler_flags, relative(pp), '-o', relative(asm)], cwd=ROOT, check=True)
             with asm.open('rb') as input_file:
                 subprocess.run(['python3', 'tools/maspsx_adapter.py', '--aspsx-version=' + config['assembler_version'], '--run-assembler', *assembler_flags, '-o', relative(obj)], cwd=ROOT, stdin=input_file, check=True)
-            subprocess.run(['mipsel-linux-gnu-ld', '-T', relative(script), '-e', name, '-o', relative(elf), relative(obj)], cwd=ROOT, check=True)
-            rebuilt += 1
-        else:
-            reused += 1
+        subprocess.run(['mipsel-linux-gnu-ld', '-T', relative(script), '-e', name, '-o', relative(elf), relative(obj)], cwd=ROOT, check=True)
         linked = read_elf(elf)
         symbols = [s for s in linked['symbols'] if s['name'] == name and s['type'] == 2]
         if len(symbols) != 1 or symbols[0]['value'] != address:
@@ -267,14 +267,27 @@ def compile_slots(config, use_cache=True):
         if exact and rodata and not rodata['exact']:
             raise ValueError(f'{name}: code matches but compiler-generated read-only data differs')
         if not hit:
-            remember(directory, key)
+            remember(directory, key, 'function.o')
         row = dict(name=name, source_path=source_path, compiler=compiler, compiler_extra_flags=fn.get('compiler_extra_flags', []), assembler_flags=assembler_flags, address=fn['address'], target_size=fn['size'], compiled_size=len(code), compiled_sha256=compiled_sha, exact=exact)
         if rodata:
             row['rodata'] = rodata
-        rows.append(row)
         # Objdiff sees the full function symbol, without alignment padding.
         write_text_elf(directory / 'base.elf', code, address, name)
-        print(f'{name}: {len(code)} bytes, {"EXACT" if exact else "nonmatching"}{" (cached)" if hit else ""}', flush=True)
+        return row, hit, f'{name}: {len(code)} bytes, {"EXACT" if exact else "nonmatching"}{" (cached)" if hit else ""}'
+
+    # Independent slots (one directory each); results keep config order.
+    import concurrent.futures
+    import os
+    jobs = max(1, int(os.environ.get('SF_MATCHING_JOBS', '3')))
+    rows, rebuilt, reused = [], 0, 0
+    with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
+        for row, hit, line in pool.map(build_one, config['functions']):
+            rows.append(row)
+            if hit:
+                reused += 1
+            else:
+                rebuilt += 1
+            print(line, flush=True)
     ledger = dict(version=config['version'], source_digest=source_digest(), functions=rows)
     from overlay_matching import compile_matching
     overlay = compile_matching(config, build, use_cache=use_cache)
