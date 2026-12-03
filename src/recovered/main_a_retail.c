@@ -1569,7 +1569,6 @@ void DeactivateSector(int32_t index)
 /* MovementGobjLookAtPoint: retail 0x80048108, 264 bytes; prototype 0x80048C44 (SIPHON.MAP). */
 int32_t MovementGobjLookAtPoint(uint8_t * gobj, int32_t * point, int32_t speed)
 {
-    extern void EGSFrameLookAtPoint(void *frame, int32_t mode, int32_t *point, int32_t speed);
     SfOffset4 position;
     SfOffset4 delta;
     uint8_t *movement;
@@ -1577,7 +1576,7 @@ int32_t MovementGobjLookAtPoint(uint8_t * gobj, int32_t * point, int32_t speed)
         return 0;
     movement = *(uint8_t **)(gobj + 12);
     if (movement == 0) {
-        EGSFrameLookAtPoint(*(void **)(*(uint8_t **)(gobj + 8) + 12), 0, point, speed);
+        EGSFrameLookAtPoint(*(void **)(*(uint8_t **)(gobj + 8) + 12), 0, point, (void *)(uintptr_t)speed);
     } else {
     position = *(SfOffset4 *)movement;
     delta.word[0] = point[0] - position.word[0];
@@ -1594,7 +1593,6 @@ int32_t MovementGobjLookAtPoint(uint8_t * gobj, int32_t * point, int32_t speed)
 uint8_t SetupMultiTextures(void * archive, int16_t count, void * list)
 {
     typedef struct TextureSet { int16_t count; int16_t pad; uint8_t **names; SfSpriteRecord44 *sprites; } TextureSet;
-    extern int32_t EGSTextureLoad(SfSpriteRecord44 *sprite);
     TextureSet *set = (TextureSet *)list;
     uint8_t ok = 1;
     int32_t i, j, n;
@@ -1605,7 +1603,7 @@ uint8_t SetupMultiTextures(void * archive, int16_t count, void * list)
             if (*entry->names[i] != 0) {
                 ok = (uint8_t)SpriteInitTextureRam((uint32_t)(uintptr_t)archive, (uint32_t)(uintptr_t)entry->names[i], &entry->sprites[i]);
                 if (ok) {
-                    if (EGSTextureLoad(&entry->sprites[i]))
+                    if (EGSTextureLoad((uint8_t *)&entry->sprites[i]))
                         ok = 0;
                 }
             }
@@ -1617,7 +1615,6 @@ uint8_t SetupMultiTextures(void * archive, int16_t count, void * list)
 /* MovementGobjLookAtFrame: retail 0x80047FF4, 276 bytes; prototype 0x80048B30 (SIPHON.MAP). */
 int32_t MovementGobjLookAtFrame(uint8_t * gobj, int32_t * frame, int32_t speed)
 {
-    extern void EGSFrameLookAt(void *frame, int32_t *target, int32_t speed);
     SfOffset4 position;
     SfOffset4 target;
     SfOffset4 delta;
@@ -1626,7 +1623,7 @@ int32_t MovementGobjLookAtFrame(uint8_t * gobj, int32_t * frame, int32_t speed)
         return 0;
     movement = *(uint8_t **)(gobj + 12);
     if (movement == 0) {
-        EGSFrameLookAt(*(void **)(*(uint8_t **)(gobj + 8) + 12), frame, speed);
+        EGSFrameLookAt(*(void **)(*(uint8_t **)(gobj + 8) + 12), frame, (void *)(uintptr_t)speed);
     } else {
     position = *(SfOffset4 *)movement;
     target.word[0] = frame[5];

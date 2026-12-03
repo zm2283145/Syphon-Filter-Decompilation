@@ -356,7 +356,7 @@ int32_t EGSMath_VectorScaleDownByPowerOf2(const int32_t *input, int32_t shift, i
 int32_t EGSGeometry_TransformSegment(const SfVector3 *segment, SfMatrix32 *matrix, SfVector3 *output);
 int32_t HMDInitOT(void);
 void EGSDisplaySetupTransformWorldToScreen(SfWorldCamera2 *camera);
-int32_t EGSFileRewind(SfFileR *file);
+/* EGSFileRewind(SfFileR *) is defined in egs_misc_b.c; overlay_movie.h declares its own call view. */
 int32_t EGSDisplayFindSectorWithLight(SfLightAnim *anim, int32_t light);
 typedef struct SfCounterCallback { void *callback; int32_t period; int32_t remain; struct SfCounterCallback *next; } SfCounterCallback;
 extern uint8_t sf_counter_lock;
@@ -491,7 +491,6 @@ int32_t EGSDeviceGraphicsClearScreen(uint8_t *color);
 int32_t EGSMathINT_VectorScaleToLength(const int32_t *in, int32_t length, int32_t *out);
 void EGSFrameSetLocalAxes(void *frame, void *relative, int32_t *x, int32_t *y, int32_t *z);
 int32_t EGSTextureLoad(uint8_t *texture);
-int32_t EGSGeometry_GetFuzzyXZDistancePoint2Point(const int32_t *left, const int32_t *right, int32_t *distance);
 int32_t EGSGeometry_RotationMatrixToAngleYXZ(const int16_t *m, int32_t *angles);
 int32_t EGSGeometry_PointProjectOnPlane(int32_t *point, int32_t *plane, int32_t *out);
 typedef struct SfBillboardAnim { uint8_t count; uint8_t delay; int16_t frame; int32_t last; int16_t *uv; } SfBillboardAnim;
