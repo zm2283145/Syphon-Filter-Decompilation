@@ -575,23 +575,6 @@ void * iParticleExplosion(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_
     args[6] = (uint32_t)(uintptr_t)a6;
     return (void *)(uintptr_t)sf_draft_call(0x8004F378u, 7u, args);
 }
-void EGSFrameLookAtPoint(void * a0, int32_t a1, int32_t * a2, int32_t a3)
-{
-    uint32_t args[4];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    args[3] = (uint32_t)(uintptr_t)a3;
-    (void)sf_draft_call(0x800DD464u, 4u, args);
-}
-void EGSFrameLookAt(void * a0, int32_t * a1, int32_t a2)
-{
-    uint32_t args[3];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    (void)sf_draft_call(0x800DCF64u, 3u, args);
-}
 int32_t EGSTextureLoad(SfSpriteRecord44 * a0)
 {
     uint32_t args[1];
@@ -721,14 +704,6 @@ void InterfaceWeaponDisplayUpdate(void)
 {
     (void)sf_draft_call(0x8003FDD0u, 0u, 0);
 }
-void EGSDisplayHAStartUnique(void * a0, int32_t a1, int32_t a2)
-{
-    uint32_t args[3];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    (void)sf_draft_call(0x800CB664u, 3u, args);
-}
 void EGSDisplayHASetCurrentFrame(void * a0, int32_t a1, int32_t a2)
 {
     uint32_t args[3];
@@ -773,12 +748,6 @@ void TextStatusMessage(const char * a0, int32_t a1)
     args[0] = (uint32_t)(uintptr_t)a0;
     args[1] = (uint32_t)(uintptr_t)a1;
     (void)sf_draft_call(0x80085D04u, 2u, args);
-}
-void * EGSMemMalloc(uint32_t a0)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    return (void *)(uintptr_t)sf_draft_call(0x800DE414u, 1u, args);
 }
 void CollisionDetectorInitParams(void * a0, int32_t a1, int32_t a2)
 {

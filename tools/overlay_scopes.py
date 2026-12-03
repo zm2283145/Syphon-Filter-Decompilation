@@ -153,9 +153,12 @@ def scope_provenance(config, root=ROOT):
                                    for s in scopes])
 
 
-def progress_categories(scopes, data_spec=None):
+ASM_CATEGORY = dict(id='main_asm', name='Main executable: hand-written assembly')
+
+
+def progress_categories(scopes, data_spec=None, asm=False):
     from main_data import categories as data_categories
-    categories = [dict(id='core', name='Main executable')]
+    categories = [dict(id='core', name='Main executable')] + ([ASM_CATEGORY] if asm else [])
     if scopes:
         categories.append(dict(id='overlays', name='Supported overlays'))
         categories.extend(dict(id=scope['category_id'], name=scope['name']) for scope in scopes)
@@ -282,7 +285,8 @@ def check_scoped_report(report, config, root, core_units, core_slots, exact_name
     if not scopes and data_spec is None and not report.get('categories'):
         return  # Legacy synthetic configurations remain usable without categories.
     categories = report.get('categories', [])
-    identities = progress_categories(scopes, data_spec)
+    asm = {fn['name'] for fn in config['functions'] if fn.get('asm_source')}
+    identities = progress_categories(scopes, data_spec, asm=bool(asm))
     if len(categories) != len(identities) or {c['id'] for c in categories} != {c['id'] for c in identities}:
         raise ValueError('Objdiff categories differ from supported nonempty scopes')
     sizes = {s['name']: s['size'] for s in core_slots}
@@ -293,6 +297,8 @@ def check_scoped_report(report, config, root, core_units, core_slots, exact_name
             first = next(slot for slot in core_slots if slot['name'] == functions[0]['name'])
             expected_categories = core_unit_categories(data_spec, first['address'],
                                                        sum(sizes[f['name']] for f in functions))
+        if len(functions) == 1 and functions[0]['name'] in asm:
+            expected_categories = expected_categories + ['main_asm']
         if unit.get('metadata', {}).get('progress_categories') != expected_categories:
             raise ValueError('Core unit missing its independent core category or SDK category')
     for identity in identities:
@@ -301,6 +307,7 @@ def check_scoped_report(report, config, root, core_units, core_slots, exact_name
             raise ValueError('Objdiff category name differs from supported scope')
         selected = (core_units if identity['id'] == 'core' else data_units if identity['id'] == 'main_data'
                     else [u for u in core_units if 'sdk' in u['metadata']['progress_categories']] if identity['id'] == 'sdk'
+                    else [u for u in core_units if 'main_asm' in u['metadata']['progress_categories']] if identity['id'] == 'main_asm'
                     else [u for u in extra if identity['id'] in u['metadata']['progress_categories']])
         expected_measures = dict(total_code=0, total_data=0, matched_code=0, matched_data=0, total_functions=0, matched_functions=0, total_units=len(selected))
         for unit in selected:

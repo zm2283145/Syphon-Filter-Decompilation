@@ -36,7 +36,8 @@ def test_registry_versions_have_complete_independent_scope_and_shared_source():
         assert f'version: {version}\n' in workflow
         assert f'config: {path}\n' in workflow
         assert config['text_size'] > 900000  # unknown code remains in scope
-        assert set(f['name'] for f in config['functions']) <= bodies.keys()
+        # Hand-written assembly routines (src/asm/*.s) have no C body.
+        assert set(f['name'] for f in config['functions'] if not f.get('asm_source')) <= bodies.keys()
         slots = matching.function_spans(config)
         assert len(slots) > 1500  # avoid the original misleading coarse census
         assert sum(s['size'] for s in slots) == core_code_size(config)

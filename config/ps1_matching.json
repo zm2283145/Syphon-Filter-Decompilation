@@ -4790,6 +4790,41 @@
       ],
       "target_sha256": "52d97da0ac2c3667d9c5f7d4429e159a4f03ca9eeba597efa9d4144c0121d380",
       "prototype": "0x80040128"
+    },
+    {
+      "name": "EGSMath_VectorSubtract",
+      "address": "0x800C6CD0",
+      "size": 56,
+      "asm_source": "src/asm/egs_math_vector_subtract.s",
+      "target_sha256": "b9168cf8029be5e82a345410b986c603c134e214549bcac36f08753e24341e4b"
+    },
+    {
+      "name": "EGSMath_VectorAdd",
+      "address": "0x800C6D08",
+      "size": 68,
+      "asm_source": "src/asm/egs_math_vector_add.s",
+      "target_sha256": "0737870c8ebafe1ff39dce5d4afa5c84a16e4d460c26bfb62a8b7055979f76aa"
+    },
+    {
+      "name": "EGSMathFIXMul",
+      "address": "0x800C6D4C",
+      "size": 68,
+      "asm_source": "src/asm/egs_math_fix_mul.s",
+      "target_sha256": "e3e08755e0d607774e70f3b91d05fb5970999f033185da0a62ccce722239d5ca"
+    },
+    {
+      "name": "EGSDisplayGetSectorLightArray",
+      "address": "0x800C6A94",
+      "size": 44,
+      "asm_source": "src/asm/egs_display_get_sector_light_array.s",
+      "target_sha256": "1b7e650078c5a0fdfd6b27f54170d5687fb3a0de35385c59ab6de9f5a0fa49c2"
+    },
+    {
+      "name": "EGSFaceListHead",
+      "address": "0x800CC6D0",
+      "size": 48,
+      "asm_source": "src/asm/egs_face_list_head.s",
+      "target_sha256": "620c49461a3f12a1e4254e7aa288e8b667f0225bac033acdf605ad2e828b4c01"
     }
   ],
   "external_functions": [
@@ -4862,12 +4897,6 @@
     {
       "name": "FindFreeCallback",
       "address": "0x800D7614",
-      "status": "unverified dependency",
-      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
-    },
-    {
-      "name": "EGSDisplayGetSectorLightArray",
-      "address": "0x800C6A94",
       "status": "unverified dependency",
       "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
     },
@@ -5373,12 +5402,6 @@
       "prototype": "0x800D8384",
       "argument_count": 2,
       "status": "Alias of exact canonical void EGSListRemove; old isolated caller contracts remain separately tested"
-    },
-    {
-      "name": "EGSMathFIXMul",
-      "address": "0x800c6d4c",
-      "prototype": "0x800c1e10",
-      "status": "External original SDK binding for exact wrapper slots; scalar behavior candidates are separate and NONMATCHING"
     },
     {
       "name": "SquareRoot0",
