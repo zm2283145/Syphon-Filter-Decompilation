@@ -562,43 +562,6 @@ sint32 sub_8001B120(uint32 a1)
 /* sf_sub_8001C838 moved to recovered/camera.c; original name unavailable. */
 // FUNCTION_MARKER 0x800E0A8Cu 0x800e0a8c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sf_EGSGeometry_VectorReverseRotateYXZ(uint32 a1, sint32 a2, uint32 a3)
-{
-    _DWORD *native_a1 = SF_DRAFT_PTR(_DWORD, a1);
-    _DWORD *native_a3 = SF_DRAFT_PTR(_DWORD, a3);
-    FUNCTION_MARKER(0x800E0A8Cu, "SCUS_942.40");
-    int v5;
-    int v6;
-    int v7;
-    uint32 rotation_matrix[8];
-    __int16 v13[4];
-
-    if (*native_a1 || native_a1[1] || native_a1[2])
-    {
-        v13[0] = (0u - *SF_DRAFT_PTR(_WORD, a2));
-        v13[1] = *SF_DRAFT_PTR(_DWORD, (a2 + 4));
-        v13[2] = -(__int16)*SF_DRAFT_PTR(_DWORD, (a2 + 8));
-        sub_800EBE94(sf_draft_guest_address(v13), sf_draft_guest_address(rotation_matrix));
-        ((sint16 *)rotation_matrix)[1] = -((sint16 *)rotation_matrix)[1];
-        ((sint16 *)rotation_matrix)[3] = -((sint16 *)rotation_matrix)[3];
-        ((sint16 *)rotation_matrix)[5] = -((sint16 *)rotation_matrix)[5];
-        ((sint16 *)rotation_matrix)[7] = -((sint16 *)rotation_matrix)[7];
-        sf_ApplyTransposeMatrixLV(sf_draft_guest_address(rotation_matrix), a1, a3);
-        return 0;
-    }
-    else
-    {
-        v5 = native_a1[1];
-        v6 = native_a1[2];
-        v7 = native_a1[3];
-        *native_a3 = *native_a1;
-        native_a3[1] = v5;
-        native_a3[2] = v6;
-        native_a3[3] = v7;
-        return 0;
-    }
-}
-
 // FUNCTION_MARKER 0x80057DD4u 0x80057dd4
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
 sint32 sub_80057DD4(sint8 a1, sint32 a2)

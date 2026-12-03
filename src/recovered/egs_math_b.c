@@ -101,3 +101,41 @@ int32_t SaveCreateContinue(void)
     return 1;
 }
 
+/* EGSMath_MatrixInvert / EGSMath_VectorApplyReverseMatrix (SIPHON.MAP), the SF2 math_matrix_inverse.c
+ * bodies on SF1 declarations. Host builds keep the registered GetMatrix dependency boundary
+ * (tools/host_compat/frame_matrix_dependencies.c and its contract variants) as the native
+ * EGSMath_MatrixInvert owner, so the matched body is compiled for the PS1 build only. */
+#ifdef SF_PS1_MATCHING
+int32_t EGSMath_MatrixInvert(const SfFrame *input, SfMatrix32 *output)
+{
+    SfVector3 translation;
+
+    TransposeMatrix((SfMatrix32 *)(uintptr_t)input, output);
+    output->translation[0] = input->x_14;
+    output->translation[1] = input->y_18;
+    output->translation[2] = input->z_1c;
+    translation.word[0] = input->x_14;
+    translation.word[1] = input->y_18;
+    translation.word[2] = input->z_1c;
+    translation.word[0] = 0u - translation.word[0];
+    translation.word[1] = 0u - translation.word[1];
+    translation.word[2] = 0u - translation.word[2];
+    ApplyMatrixLV(output, &translation, &translation);
+    output->translation[0] = translation.word[0];
+    output->translation[1] = translation.word[1];
+    output->translation[2] = translation.word[2];
+    return 0;
+}
+#endif
+
+int32_t EGSMath_VectorApplyReverseMatrix(void *vector, void *matrix, void *output)
+{
+    SfMatrix32 inverse;
+
+    EGSMath_MatrixInvert((const SfFrame *)matrix, &inverse);
+    ApplyMatrixLV(&inverse, (const SfVector3 *)vector, (SfVector3 *)output);
+    ((SfVector3 *)output)->word[0] += inverse.translation[0];
+    ((SfVector3 *)output)->word[1] += inverse.translation[1];
+    ((SfVector3 *)output)->word[2] += inverse.translation[2];
+    return 0;
+}

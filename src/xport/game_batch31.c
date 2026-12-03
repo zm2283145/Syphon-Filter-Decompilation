@@ -342,29 +342,6 @@ sint32 sub_80029CC4(uint32 a1)
 
 /* sub_800DEC7C moved unchanged to s/egsfile.c; direct compiled assertion path. */
 
-sint32 sf_EGSGeometry_AngleToVectorYX(sint32 a1, uint32 a2)
-{
-    FUNCTION_MARKER(0x800E0FE8u, "SCUS_942.40");
-    const uint32 *input = SF_DRAFT_PTR(uint32, (uint32)a1);
-    uint32 *output = SF_DRAFT_PTR(uint32, a2);
-    sint16 angles[3];
-    MATRIX matrix;
-    uint16 flipped_y;
-    angles[0] = (sint16)(0u - input[0]);
-    angles[1] = (sint16)input[1];
-    angles[2] = (sint16)(0u - input[2]);
-    sub_800EBE94(sf_draft_guest_address(angles), sf_draft_guest_address(&matrix));
-    flipped_y = (uint16)matrix.m[1][2];
-    matrix.m[0][1] = (sint16)(0u - (uint32)(uint16)matrix.m[0][1]);
-    matrix.m[1][2] = (sint16)(0u - (uint32)flipped_y);
-    matrix.m[1][0] = (sint16)(0u - (uint32)(uint16)matrix.m[1][0]);
-    matrix.m[2][1] = (sint16)(0u - (uint32)(uint16)matrix.m[2][1]);
-    output[0] = (uint32)(sint32)matrix.m[0][2];
-    output[1] = (uint32)(sint32)matrix.m[1][2];
-    output[2] = (uint32)(sint32)matrix.m[2][2];
-    return 0;
-}
-
 sint32 sub_80030EEC(sint32 a1)
 {
     uint32 actor = (uint32)a1;
@@ -760,26 +737,6 @@ sint32 sub_800463D0(sint32 a1)
 }
 
 /* Reconstructed in recovered/; sole implementation moved. */
-
-sint32 sf_EGSMath_VectorApplyReverseMatrix(sint32 a1, sint32 a2, uint32 a3)
-{
-    FUNCTION_MARKER(0x800DA080u, "SCUS_942.40");
-
-    union
-    {
-        uint8 bytes[32];
-        uint32 words[8];
-    } matrix;
-
-    uint32 z;
-    sf_EGSMath_MatrixInvert(a2, sf_draft_guest_address(&matrix));
-    sf_ApplyMatrixLV(sf_draft_guest_address(&matrix), a1, a3);
-    w_u32(a3, r_u32(a3) + matrix.words[5]);
-    z = r_u32(a3 + 8u);
-    w_u32(a3 + 4u, r_u32(a3 + 4u) + matrix.words[6]);
-    w_u32(a3 + 8u, z + matrix.words[7]);
-    return 0;
-}
 
 uint32 sub_8004BE50(sint32 a1)
 {

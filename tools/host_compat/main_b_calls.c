@@ -27,14 +27,15 @@ SF_TEST_EXPORT uint32_t sf_test_main_b_calls(void) { return main_b_calls; }
 int32_t DrawSync(int32_t mode) { (void)mode; main_b_calls++; return 0; }
 void PadStopCom(void) { main_b_calls++; }
 void SsUtSetReverbDepth(int16_t left, int16_t right) { (void)left; (void)right; main_b_calls++; }
-int32_t EGSMath_VectorApplyReverseMatrix(void *a, void *b, void *c) { (void)a; (void)b; (void)c; main_b_calls++; return 0; }
 int32_t EGSFrameRotateYXZ(void *frame, void *reference, void *angles) { (void)frame; (void)reference; (void)angles; main_b_calls++; return 0; }
-int32_t EGSFrameSetRotationYXZ(void *frame, void *reference, void *angles) { (void)frame; (void)reference; (void)angles; main_b_calls++; return 0; }
 int32_t EGSFrameSetRotationMatrix(void *frame, void *reference, void *matrix) { (void)frame; (void)reference; (void)matrix; main_b_calls++; return 0; }
 int32_t EGSFrameSetMatrix(void *frame, void *reference, void *matrix) { (void)frame; (void)reference; (void)matrix; main_b_calls++; return 0; }
 void SoundSeqCallback(int32_t a, int32_t b, int32_t c) { (void)a; (void)b; (void)c; main_b_calls++; }
 void EGSDisplayPacketAreaFree(void) { main_b_calls++; }
 void EGSDisplayDraw(void) { main_b_calls++; }
+SfMatrix32 *RotMatrixYXZ(SfRotAngles *r, SfMatrix32 *m) { (void)r; main_b_calls++; return m; }
+SfLevelDataBits mLevelData[1];
+void MoveImage(SfTexAnimRect *rect, int x, int y) { (void)rect; (void)x; (void)y; main_b_calls++; }
 uint32_t gStreamFilePointer;
 uint8_t gFilesInitialized;
 SfFileR gFileArray[5];
@@ -82,9 +83,7 @@ static void main_b_record(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32
     main_b_guest_last[3] = d; main_b_guest_last[4] = e;
 }
 sint32 sf_DrawSync(sint32 mode) { main_b_record((uint32)mode, 0, 0, 0, 0); return 0; }
-sint32 sf_EGSMath_VectorApplyReverseMatrix(sint32 a1, sint32 a2, uint32 a3) { main_b_record((uint32)a1, (uint32)a2, a3, 0, 0); return 0; }
 sint32 sf_SsUtSetReverbDepth(sint16 left, sint16 right) { main_b_record((uint32)(sint32)left, (uint32)(sint32)right, 0, 0, 0); return 0; }
-sint32 sf_EGSFrameSetRotationYXZ(sint32 a1, sint32 a2, sint32 a3) { main_b_record((uint32)a1, (uint32)a2, (uint32)a3, 0, 0); return 7; }
 sint32 sf_EGSFrameSetRotationMatrix(sint32 a1, uint32 a2, uint32 a3) { main_b_record((uint32)a1, a2, a3, 0, 0); return 7; }
 sint32 sf_EGSFrameSetMatrix(uint32 a1, uint32 a2, sint32 a3) { main_b_record(a1, a2, (uint32)a3, 0, 0); return 7; }
 sint32 sub_800C4B1C(sint16 a1, sint32 a2, sint32 a3) { main_b_record((uint32)(sint32)a1, (uint32)a2, (uint32)a3, 0, 0); return 0; }
@@ -228,4 +227,3 @@ void EGSDisplayQueueInterrupt(uint32_t callback, int32_t delay, uint32_t argumen
 void EGSDisplayHAnimate(uint8_t *display, uint8_t *object, int32_t a2) { (void)display; (void)object; (void)a2; main_b_calls++; }
 int32_t EGSDisplayGetSectorBox(int16_t *definition, int32_t *box) { (void)definition; (void)box; main_b_calls++; return 0; }
 int32_t EGSFrameAddNode(void *frame, void *parent) { (void)frame; (void)parent; main_b_calls++; return 0; }
-int32_t EGSGeometry_VectorReverseRotateYXZ(int32_t *vector, int32_t *angles, int32_t *output) { (void)vector; (void)angles; (void)output; main_b_calls++; return 0; }

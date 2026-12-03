@@ -36,6 +36,416 @@
   "assembler_version": "2.77",
   "functions": [
     {
+      "name": "EGSDisplayForceUpdate",
+      "address": "0x800CCAA8",
+      "size": 20,
+      "target_sha256": "9621f36ccab7579e2b8f181e9c7767a8063ca2d5bf0f43547387ec909082558a",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "EGSDisplayGetMovieHeap",
+      "address": "0x800CCA98",
+      "size": 16,
+      "target_sha256": "615439751640f7d8653244aab4a32675594b47c525262462eae82c8ea1e0c106",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "EGSDisplayGetSectorRotBoxList",
+      "address": "0x800CCA38",
+      "size": 96,
+      "target_sha256": "0ea5d08cbaeda2f5d0bad5a3513f550206fb12f046698424536e5fefcf224449",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "EGSDisplayInitTextureAnimation",
+      "address": "0x800CC7C4",
+      "size": 180,
+      "target_sha256": "6ea8ed57815d8ded7e327c3b07b3d3f2b6c3ed22a0e0b549cdd2fd2c09882e18",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "EGSFrameSetRotationYXZ",
+      "address": "0x800DBFD4",
+      "size": 168,
+      "target_sha256": "8f2899653a7f420974271da2c9d6fe496ce72b4dd619e19a88674596f713a45c",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSGeometry_AngleToVectorYX",
+      "address": "0x800E0FE8",
+      "size": 160,
+      "target_sha256": "390e15aca158a3f5cd95550ca0a4be63c0d1671e9ce9c6c74d611cdc09eb987c",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSGeometry_VectorReverseRotateYXZ",
+      "address": "0x800E0A8C",
+      "size": 256,
+      "target_sha256": "761a4aacde968d19020cb14b77e2d513ee0f2bfa42b7d462df318e88180fe6f5",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSGeometry_VectorRotateYXZ",
+      "address": "0x800E098C",
+      "size": 256,
+      "target_sha256": "2578d40437578dd55dcdef2d4e46944860567f7f8f23cf6ee08e0626919cabc8",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "SaveGetHighestLevel",
+      "address": "0x800934DC",
+      "size": 84,
+      "target_sha256": "efb64cec12fc6677dd732be52669ebe528adbbf12fcf9954fd3d022441649a8d",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "collideTransformBox",
+      "address": "0x800DE958",
+      "size": 400,
+      "target_sha256": "c9c2254e8cca6c29d2047d6f638d6043853100d34efc0442241b635441999edd",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "EGSEmergencyBreak",
+      "address": "0x800C77DC",
+      "size": 24,
+      "asm_source": "src/asm/egs_emergency_break.s",
+      "target_sha256": "ead56e96670e9b4beb0fc9e5fba0a1ddb2850a651cfb2800343059135d982bc8"
+    },
+    {
+      "name": "EGSDisplayKillAnimatedLight",
+      "address": "0x800C67CC",
+      "size": 712,
+      "asm_source": "src/asm/egs_display_kill_animated_light.s",
+      "target_sha256": "2a9fc42a7140b42ab3ea953bad00e1b0ac9cf1327caec419f3a8a99470adf271"
+    },
+    {
+      "name": "EGSDisplayRunAnimatedLights",
+      "address": "0x800C6510",
+      "size": 700,
+      "asm_source": "src/asm/egs_display_run_animated_lights.s",
+      "target_sha256": "8c8f07f01bba4bb318fbe9ee47d45c0160c0054802b63e98cb2d8732eb6fa831"
+    },
+    {
+      "name": "iegsDisplay_800D7110",
+      "address": "0x800D7110",
+      "size": 1284,
+      "asm_source": "src/asm/iegs_display_800d7110.s",
+      "target_sha256": "d8cbd1021aacb9062dd4fe62003e6276d45e96fbf11ad775332eb1a745007aef"
+    },
+    {
+      "name": "iegsDisplay_800D5B50",
+      "address": "0x800D5B50",
+      "size": 3596,
+      "asm_source": "src/asm/iegs_display_800d5b50.s",
+      "target_sha256": "9c18102d165c024721efa752927cadbd1597088c5bfc0d7a2c64f6c573dcb1f1"
+    },
+    {
+      "name": "EGSDisplayPointColor",
+      "address": "0x800D298C",
+      "size": 584,
+      "asm_source": "src/asm/egs_display_point_color.s",
+      "target_sha256": "c7d2c102ebba76b88bf8a2c72cfa4a82b1a04dbeaedab7d6b027390805da9d97"
+    },
+    {
+      "name": "EGSDisplaySortHMD",
+      "address": "0x800D1BE0",
+      "size": 1416,
+      "asm_source": "src/asm/egs_display_sort_hmd.s",
+      "target_sha256": "a2b5a42767712a0710e8b67a5c980e193b17e5a6c1a7b0635e7b36421e90ed28"
+    },
+    {
+      "name": "iegsDisplay_800CF5AC",
+      "address": "0x800CF5AC",
+      "size": 464,
+      "asm_source": "src/asm/iegs_display_800cf5ac.s",
+      "target_sha256": "eebc2fb968a4a750a226d361ea5c156d6dcdf8935bf48ece3da84ceaed3c112a"
+    },
+    {
+      "name": "EGSDisplaySortGMD",
+      "address": "0x800CF0E4",
+      "size": 1220,
+      "asm_source": "src/asm/egs_display_sort_gmd.s",
+      "target_sha256": "a2af22194402a0d065aefe28e32751fdaf74ad03859f4ae88ef66ab970f8132a"
+    },
+    {
+      "name": "EGSDisplaySectorLight",
+      "address": "0x800C6AC0",
+      "size": 528,
+      "asm_source": "src/asm/egs_display_sector_light.s",
+      "target_sha256": "0e7c84560f3dee3cb94cebaf723aa7509098ed732e9c03f066a13ce6c3abc09a"
+    },
+    {
+      "name": "iegsGetFaceUVs",
+      "address": "0x800D5624",
+      "size": 92,
+      "asm_source": "src/asm/iegs_get_face_uvs.s",
+      "target_sha256": "3e486a0b67c478598ff1725463c22504ed8b8411ac3af5e98181499f4fe82fa9"
+    },
+    {
+      "name": "iegsCheckScreenSplit",
+      "address": "0x800D57A4",
+      "size": 128,
+      "asm_source": "src/asm/iegs_check_screen_split.s",
+      "target_sha256": "add6c40cc707592a3c6aea8d1a6af007068d8fd3f6fd2c35107709fba7ebaf71"
+    },
+    {
+      "name": "iegsDisplay_800D59CC",
+      "address": "0x800D59CC",
+      "size": 388,
+      "asm_source": "src/asm/iegs_display_800d59cc.s",
+      "target_sha256": "dd900c8254c2a5010c8e6938b83e7e7dfe1a29e2633c5cb965c76782a9a7508b"
+    },
+    {
+      "name": "EGSDisplayLOSSectorPolys",
+      "address": "0x800D6C14",
+      "size": 828,
+      "asm_source": "src/asm/egs_display_los_sector_polys.s",
+      "target_sha256": "1e8cb0fd2f053e2d498e212c83a6883bd21ff8763a4da4c408ac6a20a8dd1492"
+    },
+    {
+      "name": "EGSDisplaySortSmallHMD",
+      "address": "0x800D2424",
+      "size": 1068,
+      "asm_source": "src/asm/egs_display_sort_small_hmd.s",
+      "target_sha256": "beb71ddf71cb5de09b460d6476a46bccdc460e762c236cff03720147f73c5146"
+    },
+    {
+      "name": "iegsDisplay_800D5680",
+      "address": "0x800D5680",
+      "size": 292,
+      "asm_source": "src/asm/iegs_display_800d5680.s",
+      "target_sha256": "8eb9781407ea1d564de96dd43d40f8ae3000f932028bd38f975607924ba648b7"
+    },
+    {
+      "name": "EGSDisplayRunTextureAnimations",
+      "address": "0x800C83C4",
+      "size": 240,
+      "target_sha256": "7478389fe8ab21b28c8b35c4409f1a525e76445bdb52c512406dcb43d9cca91b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "iegsDisplay_800D3D50",
+      "address": "0x800D3D50",
+      "size": 420,
+      "asm_source": "src/asm/iegs_display_800d3d50.s",
+      "target_sha256": "ec88e54086482a4874011a11a82d1deeffa851d1fa82f697d978a8eb11de606d"
+    },
+    {
+      "name": "EGSDisplaySectorOnScreen",
+      "address": "0x800D6B04",
+      "size": 272,
+      "asm_source": "src/asm/egs_display_sector_on_screen.s",
+      "target_sha256": "6bbfcb011d6ad00ad1be5c558a2d8d1b45a0a00dcab540e61ac02a66db37ef02"
+    },
+    {
+      "name": "EGSDisplaySortDamage",
+      "address": "0x800D69D8",
+      "size": 300,
+      "asm_source": "src/asm/egs_display_sort_damage.s",
+      "target_sha256": "80aee5dc30b4006f1f3df0db2f3a6f0e0d724b0c9376193eff12ed37bb631218"
+    },
+    {
+      "name": "EGSDisplayFindAnimBoneVertexNearAndFacing",
+      "address": "0x800D2DD4",
+      "size": 632,
+      "asm_source": "src/asm/egs_display_find_anim_bone_vertex_near_and_facing.s",
+      "target_sha256": "d24b076cb77d492710a158c1affb83fbb48b98d7fca2a82d084f41c25fa806b8"
+    },
+    {
+      "name": "EGSDisplaySortFog",
+      "address": "0x800D6F50",
+      "size": 448,
+      "asm_source": "src/asm/egs_display_sort_fog.s",
+      "target_sha256": "502b043f641e68778c491c0a9c8156f2330e9ebbe724c01833f357f5534a524d"
+    },
+    {
+      "name": "GTEMath_VectorNormal",
+      "address": "0x800C720C",
+      "size": 304,
+      "asm_source": "src/asm/gte_math_vector_normal.s",
+      "target_sha256": "1e8aae604d6a5a065313914c5a28a2d3bb0d0ea7ef17a8bca6d8532f21252e82"
+    },
+    {
+      "name": "iegsDisplay_800D3EF4",
+      "address": "0x800D3EF4",
+      "size": 432,
+      "asm_source": "src/asm/iegs_display_800d3ef4.s",
+      "target_sha256": "a9657446cd89ebaf2a0be728eef994066a279bcb2ad19ea6d46b5923f74c1e66"
+    },
+    {
+      "name": "iegsDisplay_800D39D8",
+      "address": "0x800D39D8",
+      "size": 436,
+      "asm_source": "src/asm/iegs_display_800d39d8.s",
+      "target_sha256": "11e745be6a37e4dbcbb668e89d28be51376cec6d80ce9ae559e22e128fe93299"
+    },
+    {
+      "name": "EGSDisplayTMDSetupGTE",
+      "address": "0x800CEDA4",
+      "size": 712,
+      "asm_source": "src/asm/egs_display_tmd_setup_gte.s",
+      "target_sha256": "64b4eb77a3c1702cffc74887f7944d0046f5486b39cd31f6539bbc9edbad5a5e"
+    },
+    {
+      "name": "EGSDisplayFindHMDBoneNormalFacing",
+      "address": "0x800D2BF0",
+      "size": 484,
+      "asm_source": "src/asm/egs_display_find_hmd_bone_normal_facing.s",
+      "target_sha256": "fe60659658e109ef104dd57af0802f5c71edb76c6cf9bdd3575adedde7e6e634"
+    },
+    {
+      "name": "EGSDisplaySetupGTE_SP",
+      "address": "0x800D1924",
+      "size": 700,
+      "asm_source": "src/asm/egs_display_setup_gte_sp.s",
+      "target_sha256": "7b37f9440be0f787ed987f11ca7b3e38d4026a56f3e7e307af82fe7e0a49e877"
+    },
+    {
+      "name": "EGSDisplaySetupGTE",
+      "address": "0x800C6F44",
+      "size": 712,
+      "asm_source": "src/asm/egs_display_setup_gte.s",
+      "target_sha256": "64b4eb77a3c1702cffc74887f7944d0046f5486b39cd31f6539bbc9edbad5a5e"
+    },
+    {
+      "name": "iegsSetupGTE_800D2168",
+      "address": "0x800D2168",
+      "size": 700,
+      "asm_source": "src/asm/iegs_setup_gte_800d2168.s",
+      "target_sha256": "b9a28387065628e7b47b8f47cc90dbc3e5af26b3cf6c6db48d84f60b095b7d01"
+    },
+    {
+      "name": "iegsLoadGTEMatrix",
+      "address": "0x800D3C6C",
+      "size": 72,
+      "asm_source": "src/asm/iegs_load_gte_matrix.s",
+      "target_sha256": "f2a4dcb1f85cdd8d32975b70bef8b3806afc288dbd528edd9ba7fe56ce7b506d"
+    },
+    {
+      "name": "iegsDisplay_800D5824",
+      "address": "0x800D5824",
+      "size": 424,
+      "asm_source": "src/asm/iegs_display_800d5824.s",
+      "target_sha256": "4bd630d000982a38715309bffdc7ccd8b93449ca841bb3846010671e135e8468"
+    },
+    {
+      "name": "iegsDisplay_800D3B8C",
+      "address": "0x800D3B8C",
+      "size": 224,
+      "asm_source": "src/asm/iegs_display_800d3b8c.s",
+      "target_sha256": "408dae5fe3b8a3fa24c58ee768e8a34cb0b5289db2ee089d01f21504a6cc2b1d"
+    },
+    {
+      "name": "EGSDisplaySetupGTENoLight",
+      "address": "0x800D37FC",
+      "size": 476,
+      "asm_source": "src/asm/egs_display_setup_gte_no_light.s",
+      "target_sha256": "857d49e266cc8fd40588092b8a3fcdb45404b1e8690e29f38a0f5e1855c6625b"
+    },
+    {
+      "name": "iegsAddColorSaturate",
+      "address": "0x800D3CB4",
+      "size": 156,
+      "asm_source": "src/asm/iegs_add_color_saturate.s",
+      "target_sha256": "8906e45eb434d5086b78502f4b10280b8e2eee751527e7878cc40bec7be54b18"
+    },
+    {
+      "name": "EGSMiscMemcpy",
+      "address": "0x800C6E48",
+      "size": 100,
+      "asm_source": "src/asm/egs_misc_memcpy.s",
+      "target_sha256": "56355dc16bf36eab106acab6b98865bd20e2c9ca50ff07575e639acba66f91ff"
+    },
+    {
+      "name": "EGSMathFIXDiv",
+      "address": "0x800C6D90",
+      "size": 148,
+      "asm_source": "src/asm/egs_math_fix_div.s",
+      "target_sha256": "9f61f72e629938923f50a809ee71ab408f950e1c1e7b6eb149f7a68bd62b7bee"
+    },
+    {
+      "name": "EGSFrameUpdateHierarchyDown",
+      "address": "0x800C7628",
+      "size": 340,
+      "asm_source": "src/asm/egs_frame_update_hierarchy_down.s",
+      "target_sha256": "b30538197b2dda8585c2e92b3eb480492ddc7bb998ae2fb72e9f109f5308ddfd"
+    },
+    {
+      "name": "EGSFrameUpdateHierarchy",
+      "address": "0x800C777C",
+      "size": 92,
+      "asm_source": "src/asm/egs_frame_update_hierarchy.s",
+      "target_sha256": "454198b69d27d8aa79c57e90da944d854f0414a495923f9e5dcf51556e72ccf7"
+    },
+    {
+      "name": "EGSFastCalculateZ",
+      "address": "0x800C6F08",
+      "size": 60,
+      "asm_source": "src/asm/egs_fast_calculate_z.s",
+      "target_sha256": "5a1178a901c0acb7df54f99459aa2475216263871eb4a8a9e1d7607e39fbba38"
+    },
+    {
+      "name": "EGSDisplayTransformWorldToScreen",
+      "address": "0x800C6EAC",
+      "size": 92,
+      "asm_source": "src/asm/egs_display_transform_world_to_screen.s",
+      "target_sha256": "2bae882cda2de156361d32c1407d46fcc2732bda6a720303f0c15423955fe384"
+    },
+    {
+      "name": "EGSDisplayEMDOnScreen",
+      "address": "0x800D6960",
+      "size": 120,
+      "asm_source": "src/asm/egs_display_emd_on_screen.s",
+      "target_sha256": "12ba1bd3a06a37d0025dd7fe30e6df3c1ee39846903c5f0ee23699058482c5aa"
+    },
+    {
+      "name": "EGSDisplayOnScreen",
+      "address": "0x800D1898",
+      "size": 120,
+      "asm_source": "src/asm/egs_display_on_screen.s",
+      "target_sha256": "12ba1bd3a06a37d0025dd7fe30e6df3c1ee39846903c5f0ee23699058482c5aa"
+    },
+    {
+      "name": "EGSDisplayTMDOnScreen",
+      "address": "0x800CF06C",
+      "size": 120,
+      "asm_source": "src/asm/egs_display_tmd_on_screen.s",
+      "target_sha256": "12ba1bd3a06a37d0025dd7fe30e6df3c1ee39846903c5f0ee23699058482c5aa"
+    },
+    {
+      "name": "EGSDisplayGetSectorBox",
+      "address": "0x800D2850",
+      "size": 316,
+      "asm_source": "src/asm/egs_display_get_sector_box.s",
+      "target_sha256": "10e7994ca2bca2063a2a23fd4c8942d5a54a3013527bec12e124c897f3aa5425"
+    },
+    {
+      "name": "EGSCompMatrixLV",
+      "address": "0x800C733C",
+      "size": 748,
+      "asm_source": "src/asm/egs_comp_matrix_lv.s",
+      "target_sha256": "c9df187563e65e095efa5ce1148931b590b620e02e94d5349f3443f05b61bb26"
+    },
+    {
+      "name": "EGSMath_VectorApplyReverseMatrix",
+      "address": "0x800DA080",
+      "size": 136,
+      "target_sha256": "a5940bf1bef0f9e85ecf1089389ae0af5996a5e7923abdfe6c6398a43aa489d2",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "EGSMath_MatrixInvert",
+      "address": "0x800DA474",
+      "size": 184,
+      "target_sha256": "07b2d9efaa27ec14d622cb255de09b7b7e72bdcb377d1bce2a57d28d116d5366",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
       "name": "EGSFaceListHead",
       "address": "0x800CC6D0",
       "size": 48,
@@ -6982,6 +7392,24 @@
   ],
   "external_functions": [
     {
+      "name": "RotMatrixYXZ",
+      "address": "0x800EBE94",
+      "status": "unverified dependency",
+      "identity_evidence": "PsyQ libgte RotMatrixYXZ called by EGSGeometry_VectorRotateYXZ (SIPHON.MAP RotMatrixYXZ) (main-b)"
+    },
+    {
+      "name": "GsSetFlatLight",
+      "address": "0x800E95D4",
+      "status": "unverified dependency",
+      "identity_evidence": "PsyQ libgs GsSetFlatLight called by EGSDisplayFindHMDBoneNormalFacing (SIPHON.MAP GsSetFlatLight at the paired prototype call) (main-b)"
+    },
+    {
+      "name": "MoveImage",
+      "address": "0x800E536C",
+      "status": "unverified dependency",
+      "identity_evidence": "PsyQ libgpu MoveImage called by EGSDisplayRunTextureAnimations (SIPHON.MAP MoveImage) (main-b)"
+    },
+    {
       "name": "CdReadSync",
       "address": "0x800F0520",
       "status": "unverified dependency",
@@ -8659,6 +9087,27 @@
   "global_pointer": "0x80115C68",
   "prototype_global_pointer": "0x8010F600",
   "global_symbols": [
+    {
+      "name": "mLevelData",
+      "address": "0x801217BC",
+      "size": 4,
+      "identity_evidence": "Level-progress bit field read/written by SaveGetHighestLevel; SF2/SF3 SYPHON.MAP name mLevelData (prototype 0x80121A0C has no SIPHON.MAP entry) (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "GsOUT_PACKET_P",
+      "address": "0x8012C8A0",
+      "size": 4,
+      "identity_evidence": "libgs packet pointer read/written by EGSDisplaySortDamage/EGSDisplaySortFog (SIPHON.MAP GsOUT_PACKET_P at the paired prototype access) (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "GsWSMATRIX",
+      "address": "0x80130CD8",
+      "size": 32,
+      "identity_evidence": "libgs world-to-screen matrix loaded by EGSDisplaySetupGTE (SIPHON.MAP GsWSMATRIX at the paired prototype access) (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
     {
       "name": "gXAPos",
       "address": "0x80116424",

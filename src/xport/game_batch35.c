@@ -776,7 +776,7 @@ void sf_SpuInit(void)
 sint32 sf_SysSoundIsXAPlaying(void)
 {
     FUNCTION_MARKER(0x8006C180u, "SCUS_942.40");
-    return (uint8)sf_PlayingXA();
+    return (uint8)sub_800C60B4();
 }
 
 sint32 sub_8006F8A0(sint32 a1)

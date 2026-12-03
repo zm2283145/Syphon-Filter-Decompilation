@@ -674,7 +674,7 @@ sint32 sub_8006C620(uint32 a1, sint32 a2, sint32 a3)
         }
         return sub_800C8A9C(0x8006C440u, 5, -524288000);
     }
-    result = sf_PlayingXA();
+    result = sub_800C60B4();
     if (result)
     {
         if (!a3)

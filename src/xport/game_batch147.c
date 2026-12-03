@@ -1365,24 +1365,6 @@ uint32 sf_subway_80148ED0(void)
     return 11u;
 }
 
-uint32 sf_EGSDisplayInitTextureAnimation(uint32 first_field, uint32 second_field, uint8 mode, uint8 kind, sint32 priority)
-{
-    FUNCTION_MARKER(0x800CC7C4u, "SCUS_942.40");
-    uint32 object = sf_EGSMemMalloc(24);
-    uint32 node;
-    w_u8(object + 8u, 16u);
-    w_u32(object + 16u, first_field);
-    w_u32(object + 20u, second_field);
-    w_u8(object + 4u, mode);
-    w_u8(object + 9u, 64u);
-    w_u16(object + 6u, priority < 0 ? 0u : (uint16)priority);
-    w_u8(object + 5u, kind);
-    w_u32(object + 12u, 0u);
-    node = (uint32)sf_EGSListAdd(SF_ADDR_gTextureAnimationList, (sint32)object);
-    w_u32(object, node);
-    return object;
-}
-
 sint32 sub_8005A17C(void)
 {
     FUNCTION_MARKER(0x8005A17Cu, "SCUS_942.40");

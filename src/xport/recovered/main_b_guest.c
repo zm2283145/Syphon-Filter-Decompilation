@@ -2396,3 +2396,258 @@ uint32 sf_EGSFaceListHead(uint32 list)
         list = *SF_DRAFT_PTR(uint32, list);
     return list;
 }
+
+sint32 sf_EGSMath_MatrixInvert(uint32 input, uint32 output)
+{
+    FUNCTION_MARKER(0x800DA474u, "SCUS_942.40");
+    /* Host: forwards to the registered native GetMatrix dependency boundary. */
+    return EGSMath_MatrixInvert(SF_DRAFT_PTR(SfFrame, input), SF_DRAFT_PTR(SfMatrix32, output));
+}
+
+sint32 sf_EGSMath_VectorApplyReverseMatrix(sint32 a1, sint32 a2, uint32 a3)
+{
+    uint32 inverse[8];
+
+    FUNCTION_MARKER(0x800DA080u, "SCUS_942.40");
+    sf_EGSMath_MatrixInvert((uint32)a2, (uint32)sf_draft_guest_address(inverse));
+    sf_ApplyMatrixLV((uint32)sf_draft_guest_address(inverse), (uint32)a1, a3);
+    *SF_DRAFT_PTR(uint32, a3) += inverse[5];
+    *SF_DRAFT_PTR(uint32, a3 + 4u) += inverse[6];
+    *SF_DRAFT_PTR(uint32, a3 + 8u) += inverse[7];
+    return 0;
+}
+
+void sf_EGSDisplayRunTextureAnimations(void)
+{
+    uint32 node;
+    uint32 anim;
+    uint32 delay;
+    uint32 pos;
+    uint32 dest;
+    uint32 args[3];
+    sint32 ticks;
+    uint16 frame;
+    sint16 rect[4];
+
+    FUNCTION_MARKER(0x800C83C4u, "SCUS_942.40");
+    for (node = *SF_DRAFT_PTR(uint32, SF_DRAFT_GP + 2068u); node != 0u; node = *SF_DRAFT_PTR(uint32, node + 8u)) {
+        anim = *SF_DRAFT_PTR(uint32, node);
+        rect[2] = (sint16)*SF_DRAFT_PTR(uint8, anim + 8u);
+        rect[3] = (sint16)*SF_DRAFT_PTR(uint8, anim + 9u);
+        delay = *SF_DRAFT_PTR(uint8, anim + 5u);
+        if (delay == 0u)
+            return;
+        ticks = *SF_DRAFT_PTR(sint32, SF_DRAFT_GP + 2080u);
+        if (ticks < *SF_DRAFT_PTR(sint32, anim + 12u) + (sint32)delay)
+            return;
+        frame = *SF_DRAFT_PTR(uint16, anim + 6u);
+        *SF_DRAFT_PTR(sint32, anim + 12u) = ticks;
+        pos = *SF_DRAFT_PTR(uint32, anim + 20u) + (uint32)((sint32)(sint16)frame * 4);
+        *SF_DRAFT_PTR(uint16, anim + 6u) = (uint16)(frame + 1u);
+        rect[0] = *SF_DRAFT_PTR(sint16, pos);
+        rect[1] = *SF_DRAFT_PTR(sint16, pos + 2u);
+        dest = *SF_DRAFT_PTR(uint32, anim + 16u);
+        args[0] = (uint32)sf_draft_guest_address(rect);
+        args[1] = (uint32)(sint32)*SF_DRAFT_PTR(sint16, dest);
+        args[2] = (uint32)(sint32)*SF_DRAFT_PTR(sint16, dest + 2u);
+        sf_draft_call(0x800E536Cu, 3u, args); /* MoveImage */
+        if (*SF_DRAFT_PTR(sint16, anim + 6u) == (sint16)*SF_DRAFT_PTR(uint8, anim + 4u))
+            *SF_DRAFT_PTR(sint16, anim + 6u) = 0;
+    }
+}
+
+sint32 sf_collideTransformBox(uint32 bounds, uint32 matrix, uint32 output)
+{
+    uint32 args[3];
+    sint32 extent[3];
+    uint32 i;
+    uint32 j;
+
+    FUNCTION_MARKER(0x800DE958u, "SCUS_942.40");
+    for (i = 0u; i < 3u; ++i)
+        extent[i] = *SF_DRAFT_PTR(sint32, bounds + 16u + 4u * i) - *SF_DRAFT_PTR(sint32, bounds + 4u * i);
+    for (i = 0u; i < 3u; ++i) {
+        for (j = 0u; j < 3u; ++j) {
+            args[0] = (uint32)(sint32)*SF_DRAFT_PTR(sint16, matrix + 6u * j + 2u * i);
+            args[1] = (uint32)extent[i];
+            *SF_DRAFT_PTR(uint32, output + 16u + 16u * i + 4u * j) = sf_draft_call(0x800C6D4Cu, 2u, args); /* EGSMathFIXMul */
+        }
+    }
+    args[0] = bounds;
+    args[1] = matrix;
+    args[2] = output;
+    sf_draft_call(0x800E2274u, 3u, args); /* EGSGeometry_TransformPoint */
+    return 0;
+}
+
+uint32 sf_SaveGetHighestLevel(void)
+{
+    uint32 word = *SF_DRAFT_PTR(uint32, 0x801217BCu);
+    sint32 level = *SF_DRAFT_PTR(sint16, 0x80130C88u); /* gSysInfo */
+
+    FUNCTION_MARKER(0x800934DCu, "SCUS_942.40");
+    if ((sint32)((word >> 18) & 31u) < level)
+        *SF_DRAFT_PTR(uint32, 0x801217BCu) = (word & 0xFF83FFFFu) | (((uint32)level & 31u) << 18);
+    return (*SF_DRAFT_PTR(uint32, 0x801217BCu) >> 18) & 31u;
+}
+
+sint32 sf_EGSGeometry_VectorRotateYXZ(uint32 vector, sint32 angles, uint32 output)
+{
+    uint32 m[8];
+    sint16 rot[4];
+    uint32 args[3];
+    uint16 *h = (uint16 *)m;
+    uint32 i;
+
+    FUNCTION_MARKER(0x800E098Cu, "SCUS_942.40");
+    if (*SF_DRAFT_PTR(sint32, vector) != 0 || *SF_DRAFT_PTR(sint32, vector + 4u) != 0 || *SF_DRAFT_PTR(sint32, vector + 8u) != 0) {
+        rot[0] = (sint16)-*SF_DRAFT_PTR(sint32, (uint32)angles);
+        rot[1] = (sint16)*SF_DRAFT_PTR(sint32, (uint32)angles + 4u);
+        rot[2] = (sint16)-*SF_DRAFT_PTR(sint32, (uint32)angles + 8u);
+        rot[3] = 0;
+        args[0] = (uint32)sf_draft_guest_address(rot);
+        args[1] = (uint32)sf_draft_guest_address(m);
+        sf_draft_call(0x800EBE94u, 2u, args); /* RotMatrixYXZ */
+        h[1] = (uint16)-(sint32)h[1];
+        h[3] = (uint16)-(sint32)h[3];
+        h[5] = (uint16)-(sint32)h[5];
+        h[7] = (uint16)-(sint32)h[7];
+        args[0] = (uint32)sf_draft_guest_address(m);
+        args[1] = vector;
+        args[2] = output;
+        sf_draft_call(0x800EADF4u, 3u, args); /* ApplyMatrixLV */
+        return 0;
+    }
+    for (i = 0u; i < 4u; ++i)
+        *SF_DRAFT_PTR(uint32, output + 4u * i) = *SF_DRAFT_PTR(uint32, vector + 4u * i);
+    return 0;
+}
+
+sint32 sf_EGSGeometry_VectorReverseRotateYXZ(uint32 vector, sint32 angles, uint32 output)
+{
+    uint32 m[8];
+    sint16 rot[4];
+    uint32 args[3];
+    uint16 *h = (uint16 *)m;
+    uint32 i;
+
+    FUNCTION_MARKER(0x800E0A8Cu, "SCUS_942.40");
+    if (*SF_DRAFT_PTR(sint32, vector) != 0 || *SF_DRAFT_PTR(sint32, vector + 4u) != 0 || *SF_DRAFT_PTR(sint32, vector + 8u) != 0) {
+        rot[0] = (sint16)-*SF_DRAFT_PTR(sint32, (uint32)angles);
+        rot[1] = (sint16)*SF_DRAFT_PTR(sint32, (uint32)angles + 4u);
+        rot[2] = (sint16)-*SF_DRAFT_PTR(sint32, (uint32)angles + 8u);
+        rot[3] = 0;
+        args[0] = (uint32)sf_draft_guest_address(rot);
+        args[1] = (uint32)sf_draft_guest_address(m);
+        sf_draft_call(0x800EBE94u, 2u, args); /* RotMatrixYXZ */
+        h[1] = (uint16)-(sint32)h[1];
+        h[3] = (uint16)-(sint32)h[3];
+        h[5] = (uint16)-(sint32)h[5];
+        h[7] = (uint16)-(sint32)h[7];
+        args[0] = (uint32)sf_draft_guest_address(m);
+        args[1] = vector;
+        args[2] = output;
+        sf_draft_call(0x800EC68Cu, 3u, args); /* ApplyTransposeMatrixLV */
+        return 0;
+    }
+    for (i = 0u; i < 4u; ++i)
+        *SF_DRAFT_PTR(uint32, output + 4u * i) = *SF_DRAFT_PTR(uint32, vector + 4u * i);
+    return 0;
+}
+
+sint32 sf_EGSGeometry_AngleToVectorYX(sint32 a1, uint32 a2)
+{
+    uint32 m[8];
+    sint16 rot[4];
+    uint32 args[2];
+    uint16 *h = (uint16 *)m;
+
+    FUNCTION_MARKER(0x800E0FE8u, "SCUS_942.40");
+    rot[0] = (sint16)-*SF_DRAFT_PTR(sint32, (uint32)a1);
+    rot[1] = (sint16)*SF_DRAFT_PTR(sint32, (uint32)a1 + 4u);
+    rot[2] = (sint16)-*SF_DRAFT_PTR(sint32, (uint32)a1 + 8u);
+    rot[3] = 0;
+    args[0] = (uint32)sf_draft_guest_address(rot);
+    args[1] = (uint32)sf_draft_guest_address(m);
+    sf_draft_call(0x800EBE94u, 2u, args); /* RotMatrixYXZ */
+    h[5] = (uint16)-(sint32)h[5];
+    *SF_DRAFT_PTR(sint32, a2) = (sint16)h[2];
+    *SF_DRAFT_PTR(sint32, a2 + 4u) = (sint16)h[5];
+    *SF_DRAFT_PTR(sint32, a2 + 8u) = (sint16)h[8];
+    return 0;
+}
+
+sint32 sf_EGSFrameSetRotationYXZ(sint32 a1, sint32 a2, sint32 a3)
+{
+    uint32 m[8];
+    sint16 rot[4];
+    uint32 args[2];
+    uint16 *h = (uint16 *)m;
+
+    FUNCTION_MARKER(0x800DBFD4u, "SCUS_942.40");
+    rot[0] = (sint16)-*SF_DRAFT_PTR(sint32, (uint32)a3);
+    rot[1] = (sint16)*SF_DRAFT_PTR(sint32, (uint32)a3 + 4u);
+    rot[2] = (sint16)-*SF_DRAFT_PTR(sint32, (uint32)a3 + 8u);
+    rot[3] = 0;
+    args[0] = (uint32)sf_draft_guest_address(rot);
+    args[1] = (uint32)sf_draft_guest_address(m);
+    sf_draft_call(0x800EBE94u, 2u, args); /* RotMatrixYXZ */
+    h[1] = (uint16)-(sint32)h[1];
+    h[3] = (uint16)-(sint32)h[3];
+    h[5] = (uint16)-(sint32)h[5];
+    h[7] = (uint16)-(sint32)h[7];
+    return sf_EGSFrameSetRotationMatrix(a1, (uint32)a2, (uint32)sf_draft_guest_address(m));
+}
+
+uint32 sf_EGSDisplayInitTextureAnimation(uint32 first_field, uint32 second_field, uint8 mode, uint8 kind, sint32 priority)
+{
+    uint32 args[2];
+    uint32 anim;
+
+    FUNCTION_MARKER(0x800CC7C4u, "SCUS_942.40");
+    args[0] = 24u;
+    anim = sf_draft_call(0x800DE414u, 1u, args); /* EGSMemMalloc */
+    *SF_DRAFT_PTR(uint8, anim + 8u) = 16u;
+    *SF_DRAFT_PTR(uint32, anim + 16u) = first_field;
+    *SF_DRAFT_PTR(uint32, anim + 20u) = second_field;
+    *SF_DRAFT_PTR(uint8, anim + 4u) = mode;
+    *SF_DRAFT_PTR(uint8, anim + 9u) = 64u;
+    *SF_DRAFT_PTR(sint16, anim + 6u) = (sint16)(priority >= 0 ? priority : 0);
+    *SF_DRAFT_PTR(uint8, anim + 5u) = kind;
+    *SF_DRAFT_PTR(uint32, anim + 12u) = 0u;
+    args[0] = 0x8011647Cu; /* gTextureAnimationList */
+    args[1] = anim;
+    *SF_DRAFT_PTR(uint32, anim) = sf_draft_call(0x800DE5E0u, 2u, args); /* EGSListAdd */
+    return anim;
+}
+
+sint32 sf_EGSDisplayGetSectorRotBoxList(uint32 a1, uint32 a2, uint32 a3)
+{
+    uint32 sector;
+    uint32 list = 0u;
+
+    FUNCTION_MARKER(0x800CCA38u, "SCUS_942.40");
+    sector = *SF_DRAFT_PTR(uint32, *SF_DRAFT_PTR(uint32, a1 + 16u) + 0x20u);
+    if (sector != 0xFFFFFFFFu)
+        list = *SF_DRAFT_PTR(uint32, sector + 0x84u);
+    if (list == 0u || *SF_DRAFT_PTR(uint32, a1) == 0u) {
+        *SF_DRAFT_PTR(uint32, a2) = 0u;
+        *SF_DRAFT_PTR(uint32, a3) = 0u;
+    } else {
+        *SF_DRAFT_PTR(uint32, a2) = *SF_DRAFT_PTR(uint32, list);
+        *SF_DRAFT_PTR(uint32, a3) = list + 4u;
+    }
+    return 0;
+}
+
+uint32 sf_EGSDisplayGetMovieHeap(void)
+{
+    FUNCTION_MARKER(0x800CCA98u, "SCUS_942.40");
+    return *SF_DRAFT_PTR(uint32, 0x80116AA4u); /* gTextureCache */
+}
+
+void sf_EGSDisplayForceUpdate(uint32 anim)
+{
+    FUNCTION_MARKER(0x800CCAA8u, "SCUS_942.40");
+    *SF_DRAFT_PTR(uint8, anim + 8u) |= 0x80u;
+}

@@ -1,5 +1,8 @@
 #include "sf/recovered.h"
 #ifdef _MSC_VER
+#pragma warning(disable: 4244) /* angle words narrowed to SVECTOR halfwords as compiled */
+#endif
+#ifdef _MSC_VER
 #pragma warning(disable: 4210) /* block-scope callee declarations mirror the original units */
 #endif
 
@@ -502,4 +505,23 @@ int32_t EGSMath_VectorApplyRotationMatrix(SfVec4 *vector, SfMatrix32 *matrix, Sf
     else
         ApplyMatrixLV(matrix, (SfVector3 *)vector, (SfVector3 *)output);
     return 0;
+}
+
+/* EGSFrameSetRotationYXZ (SIPHON.MAP): same YXZ angle-to-matrix step as EGSGeometry_VectorRotateYXZ. */
+int32_t EGSFrameSetRotationYXZ(void *frame, void *reference, void *angles)
+{
+    SfMatrix32 m;
+    SfRotAngles rot;
+    SfMatrix32 *mp;
+
+    rot.vx = -((int32_t *)angles)[0];
+    rot.vy = ((int32_t *)angles)[1];
+    rot.vz = -((int32_t *)angles)[2];
+    mp = &m;
+    RotMatrixYXZ(&rot, mp);
+    mp->rotation[1] = -mp->rotation[1];
+    mp->rotation[3] = -mp->rotation[3];
+    mp->rotation[5] = -mp->rotation[5];
+    mp->rotation[7] = -mp->rotation[7];
+    return EGSFrameSetRotationMatrix(frame, reference, mp);
 }

@@ -98,7 +98,7 @@ sint32 sf_EGSMemGetHeap(void);
 uint32 sub_800DE504(void);
 uint32 sub_800DE6E0(uint32 head, uint32 node);
 uint32 sf_EGSCollideGetUntransformedBox(uint32 object, uint32 output);
-sint32 sub_800DE958(uint32 bounds, uint32 matrix, uint32 output);
+sint32 sf_collideTransformBox(uint32 bounds, uint32 matrix, uint32 output);
 sint32 sf_EGSCollideGetTransformedBox(sint32 object, sint32 unused, uint32 output);
 sint32 sf_EGSFileSearchCD(sint32 a1, sint32 a2);
 sint32 sf_FileCloseFog(void);
@@ -640,7 +640,7 @@ sint32 sf_callbacks_page_5(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800DE958u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        *result = (uint32)sub_800DE958((uint32)args[0], (uint32)args[1], (uint32)args[2]);
+        *result = (uint32)sf_collideTransformBox((uint32)args[0], (uint32)args[1], (uint32)args[2]);
         return 1;
     case 0x800DEAE8u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
