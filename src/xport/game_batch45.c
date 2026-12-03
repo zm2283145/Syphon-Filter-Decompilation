@@ -910,8 +910,8 @@ uint32 sub_800C794C(void)
     sub_800DE504();
     sub_800CB5F8();
     sub_800E8D4C(0, 0, 0, 0x8013D560u + 20u * (uint32)(sint32)*SF_DRAFT_PTR(sint16, v0 + 2038));
-    sub_800D769C();
-    sub_800D769C();
+    sf_EGSDeviceRender();
+    sf_EGSDeviceRender();
     v1 = 45;
     *SF_DRAFT_PTR(_WORD, (v2 + 2020)) = 0;
     do

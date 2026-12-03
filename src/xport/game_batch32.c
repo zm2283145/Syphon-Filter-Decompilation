@@ -282,31 +282,6 @@ sint32 sub_8006D610(sint32 a1)
     return result;
 }
 
-uint32 sub_800D769C(void)
-{
-    FUNCTION_MARKER(0x800D769Cu, "SCUS_942.40");
-    uint32 index = r_u32(0x80116584u) + 1u;
-    uint32 frames = r_u32(0x8011657Cu) + 1u;
-    uint32 elapsed;
-    w_u32(0x8011657Cu, frames);
-    w_u32(0x80116584u, index);
-    w_u32(0x80116580u, r_u32(0x80116580u) + 1u);
-    if (index == 100u)
-    {
-        index = 0u;
-        w_u32(0x80116584u, 0u);
-    }
-    w_u32(0x8012269Cu + index * 4u, r_u32(0x8011689Cu));
-    elapsed = r_u32(0x8011689Cu) - r_u32(0x80116574u);
-    if (elapsed >= (sf_GetVideoMode() ? 50u : 60u))
-    {
-        w_u32(0x8011657Cu, 0u);
-        w_u32(0x80116574u, r_u32(0x8011689Cu));
-        w_u32(0x80116578u, frames);
-    }
-    return (uint32)sub_800CA7FC();
-}
-
 sint32 sf_EGSFrameSetRotationYXZ(sint32 a1, sint32 a2, sint32 a3)
 {
     sint16 rotation[4];

@@ -546,7 +546,7 @@ sint32 sub_80027C54(sint32 a1);
 sint32 sf_CameraActivate(sint32 a1, unsigned __int8 a2);
 sint32 sub_80073B78(uint32 a1, uint32 a2);
 sint32 sub_8006D610(sint32 a1);
-uint32 sub_800D769C(void);
+uint32 sf_EGSDeviceRender(void);
 sint32 sf_EGSFrameSetRotationYXZ(sint32 a1, sint32 a2, sint32 a3);
 sint32 sf_EGSFrameGetLocalAxes(uint32 a1, uint32 a2, uint32 a3, uint32 a4, uint32 a9);
 sint32 sub_80083750(sint32 a1, sint16 a2, sint16 a3);

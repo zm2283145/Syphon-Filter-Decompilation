@@ -1226,6 +1226,14 @@ case 0x800D9DE4u:
         sf_EGSDisplayBuildTile1(args[0], args[1], args[2]);
         if (result) *result = 0u;
         return 1;
+    case 0x800CACF0u:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = (uint32)sf_EGSDisplayProjectionAngleToDistance((sint32)args[0], args[1]); if (result) *result = value; }
+        return 1;
+    case 0x800D769Cu:
+        (void)sf_EGSDeviceRender();
+        if (result) *result = 0u;
+        return 1;
     case 0x800CDB60u:
         (void)sf_EGSDisplayNoSort();
         if (result) *result = 0u;

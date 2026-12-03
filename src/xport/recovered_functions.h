@@ -105,6 +105,8 @@ void sf_sub_800CA6EC(void);
 sint32 sf_EGSDeviceGraphicsSetResolution(sint32 width, sint32 height);
 void sf_sub_800D85A8(sint32 index);
 sint32 sf_EGSFrameUpdateNode(void);
+uint32 sf_EGSDeviceRender(void);
+sint32 sf_EGSDisplayProjectionAngleToDistance(sint32 a1, uint32 a2);
 void sf_sub_800DF43C(void);
 sint32 sf_sub_80088244(sint32 a1);
 void sf_sub_8008B44C(sint32 a1);

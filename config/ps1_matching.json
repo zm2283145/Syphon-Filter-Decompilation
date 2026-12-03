@@ -36,6 +36,28 @@
   "assembler_version": "2.77",
   "functions": [
     {
+      "name": "EGSDisplayProjectionAngleToDistance",
+      "address": "0x800CACF0",
+      "size": 168,
+      "target_sha256": "a35003a8e2f47469fe992128c5ccb5b4c6923f558fbda25e3862c95bba920af5",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "EGSDeviceRender",
+      "address": "0x800D769C",
+      "size": 188,
+      "target_sha256": "735e27635605e63c79c2b7cb188f27b5b21b3383fc00d4eef5eecce1a4448b0c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [
+        "-fno-schedule-insns"
+      ],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "prototype": "0x800D0EFC"
+    },
+    {
       "name": "BillboardAnimate",
       "address": "0x800CDD04",
       "size": 256,
@@ -4654,6 +4676,12 @@
   ],
   "external_functions": [
     {
+      "name": "EGSDisplayDraw",
+      "address": "0x800CA7FC",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP EGSDisplayDraw (0x800C50B0) is the paired prototype call target of EGSDeviceRender (main-b); callee body not reconstructed"
+    },
+    {
       "name": "EGSDisplayQueueInterrupt",
       "address": "0x800C8A9C",
       "status": "unverified dependency",
@@ -5876,6 +5904,48 @@
   "global_pointer": "0x80115C68",
   "prototype_global_pointer": "0x8010F600",
   "global_symbols": [
+    {
+      "name": "gFrameTicks",
+      "address": "0x8012269C",
+      "size": 400,
+      "identity_evidence": "Authored name (no map counterpart): 100-word clock history indexed by gFrameTickCount in EGSDeviceRender",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gFrameTickCount",
+      "address": "0x80116584",
+      "size": 4,
+      "identity_evidence": "SF2 SYPHON.MAP name of the identically ordered static; history index wrapped at 100 by EGSDeviceRender",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gGlobalFrameCounter",
+      "address": "0x80116580",
+      "size": 4,
+      "identity_evidence": "Prototype SIPHON.MAP name (0x8010FED4) at the paired prototype EGSDeviceRender access",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gFrameCounter",
+      "address": "0x8011657C",
+      "size": 4,
+      "identity_evidence": "SF2 SYPHON.MAP name of the identically ordered static; incremented by EGSDeviceRender",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gLastFrameCount",
+      "address": "0x80116578",
+      "size": 4,
+      "identity_evidence": "SF2 SYPHON.MAP name of the identically ordered static; written by EGSDeviceRender",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gSystemCounter",
+      "address": "0x80116574",
+      "size": 4,
+      "identity_evidence": "SF2 SYPHON.MAP name of the identically ordered static (SF1 map has it static); same gp slot read/written by the prototype EGSDeviceRender",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
     {
       "name": "dTicks",
       "address": "0x80116488",

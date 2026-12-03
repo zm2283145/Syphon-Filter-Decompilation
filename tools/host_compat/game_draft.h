@@ -683,6 +683,8 @@ sint32 sf_EGSGeometry_PointProjectOnPlane(uint32 point, uint32 plane, uint32 out
 sint32 sf_EGSDisplaySetupTransformLocalToScreen(sint32 a1, sint32 a2);
 uint32 sf_EGSDisplayAnimateHMD(uint32 arg0);
 uint32 sf_EGSDeviceGraphicsInit(uint32 width, uint32 height, uint32 mode);
+uint32 sf_EGSDeviceRender(void);
+sint32 sf_EGSDisplayProjectionAngleToDistance(sint32 a1, uint32 a2);
 uint32 sf_EGSDeviceGraphicsClearScreen(uint32 color);
 sint32 sf_EGSMathINT_VectorScaleToLength(uint32 a1, sint32 a2, uint32 a3);
 sint32 sf_EGSFrameCreate(sint32 a1);

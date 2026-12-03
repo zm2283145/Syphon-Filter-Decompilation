@@ -105,7 +105,7 @@ uint32 sub_800C973C(uint32 a1, sint32 a2);
 uint32 sub_800CB000(sint32 a1);
 uint32 sub_800CCB40();
 uint32 sf_EGSDisplayNoSort();
-uint32 sub_800D769C();
+uint32 sf_EGSDeviceRender();
 uint32 sub_800D7AAC();
 uint32 sub_800D837C();
 uint32 sf_EGSMemAvail();
@@ -354,8 +354,8 @@ uint32 sub_80014D6C(uint32 requested_phase)
     {
         sub_800C794C();
         sub_800CCB40();
-        sub_800D769C();
-        sub_800D769C();
+        sf_EGSDeviceRender();
+        sf_EGSDeviceRender();
         sub_80082DE0();
         sf_UnpauseTerrainStream();
         sf_BreakDraw();

@@ -1995,3 +1995,30 @@ sint32 sf_EGSGeometry_RotationMatrixToAngleYXZ(uint32 a1, uint32 a2)
     *SF_DRAFT_PTR(uint32, a2 + 8u) = sf_draft_call(0x800EC124u, 2u, arguments);
     return 0;
 }
+
+uint32 sf_EGSDeviceRender(void)
+{
+    uint32 index;
+    uint32 elapsed;
+
+    FUNCTION_MARKER(0x800D769Cu, "SCUS_942.40");
+    *SF_DRAFT_PTR(uint32, 0x8011657Cu) += 1u; /* gFrameCounter */
+    index = *SF_DRAFT_PTR(uint32, 0x80116584u) + 1u; /* gFrameTickCount */
+    *SF_DRAFT_PTR(uint32, 0x80116584u) = index;
+    *SF_DRAFT_PTR(uint32, 0x80116580u) += 1u; /* gGlobalFrameCounter */
+    if (index == 100u)
+        *SF_DRAFT_PTR(uint32, 0x80116584u) = 0u;
+    index = *SF_DRAFT_PTR(uint32, 0x80116584u);
+    SF_DRAFT_PTR(uint32, 0x8012269Cu)[index] = *SF_DRAFT_PTR(uint32, 0x8011689Cu); /* gFrameTicks[] = clock */
+    elapsed = *SF_DRAFT_PTR(uint32, 0x8011689Cu) - *SF_DRAFT_PTR(uint32, 0x80116574u);
+    if (sf_GetVideoMode() ? elapsed >= 50u : elapsed >= 60u)
+    {
+        uint32 now = *SF_DRAFT_PTR(uint32, 0x8011689Cu);
+        uint32 count = *SF_DRAFT_PTR(uint32, 0x8011657Cu);
+        *SF_DRAFT_PTR(uint32, 0x8011657Cu) = 0u;
+        *SF_DRAFT_PTR(uint32, 0x80116574u) = now; /* gSystemCounter */
+        *SF_DRAFT_PTR(uint32, 0x80116578u) = count; /* gLastFrameCount */
+    }
+    (void)sf_draft_call(0x800CA7FCu, 0u, NULL); /* EGSDisplayDraw */
+    return 0u;
+}

@@ -496,4 +496,14 @@ int32_t EGSGeometry_PointProjectOnPlane(int32_t *point, int32_t *plane, int32_t 
 typedef struct SfBillboardAnim { uint8_t count; uint8_t delay; int16_t frame; int32_t last; int16_t *uv; } SfBillboardAnim;
 extern int32_t dTicks[]; /* unsized: BillboardAnimate addresses it with lui */
 void BillboardAnimate(uint8_t *billboard);
+/* EGSDeviceRender frame globals (gGlobalFrameCounter: SIPHON.MAP; others: SF2 SYPHON.MAP statics; gFrameTicks authored) */
+extern int32_t gFrameCounter;
+extern int32_t gFrameTickCount;
+extern int32_t gGlobalFrameCounter;
+extern uint32_t gSystemCounter;
+extern int32_t gLastFrameCount;
+extern uint32_t gFrameTicks[100];
+void EGSDisplayDraw(void);
+void EGSDeviceRender(void);
+int32_t EGSDisplayProjectionAngleToDistance(int32_t angle, int32_t *distance);
 #endif

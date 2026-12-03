@@ -27,7 +27,7 @@ sint32 sub_800D6C14(sint32 a1, sint32 a2, sint32 a3);
 sint32 sf_EGSDisplaySortFog(uint32 a1, sint32 a2);
 void sub_800D7110(uint32 polygon, uint32 *cursor, uint32 ordering_table, uint32 depth_flags);
 uint32 sub_800D7614(void);
-uint32 sub_800D769C(void);
+uint32 sf_EGSDeviceRender(void);
 uint32 sf_EGSDeviceSetVideoType(uint32 value);
 uint32 sf_EGSDeviceGraphicsInit(uint32 width, uint32 height, uint32 mode);
 sint32 sub_800D7854(sint32 a1, sint32 a2, uint32 a3);
@@ -302,7 +302,7 @@ sint32 sf_callbacks_page_5(uint32 target, uint32 argc, const uint32 *args, uint3
         *result = (uint32)sub_800D7614();
         return 1;
     case 0x800D769Cu:
-        *result = (uint32)sub_800D769C();
+        *result = (uint32)sf_EGSDeviceRender();
         return 1;
     case 0x800D77A0u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);

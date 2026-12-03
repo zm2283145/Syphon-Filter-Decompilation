@@ -14,6 +14,12 @@ void *gFaceCache;
 int16_t gRevDepth;
 int16_t gReverbOn;
 int16_t gReverbWaiting;
+int32_t gFrameCounter;
+int32_t gFrameTickCount;
+int32_t gGlobalFrameCounter;
+uint32_t gSystemCounter;
+int32_t gLastFrameCount;
+uint32_t gFrameTicks[100];
 
 static uint32_t main_b_calls;
 SF_TEST_EXPORT uint32_t sf_test_main_b_calls(void) { return main_b_calls; }
@@ -29,6 +35,7 @@ int32_t EGSFrameSetRotationMatrix(void *frame, void *reference, void *matrix) { 
 int32_t EGSFrameSetMatrix(void *frame, void *reference, void *matrix) { (void)frame; (void)reference; (void)matrix; main_b_calls++; return 0; }
 void SoundSeqCallback(int32_t a, int32_t b, int32_t c) { (void)a; (void)b; (void)c; main_b_calls++; }
 void EGSDisplayPacketAreaFree(void) { main_b_calls++; }
+void EGSDisplayDraw(void) { main_b_calls++; }
 
 /* Guest-side callee stubs for the main-b guest wrappers (host tests only). */
 static uint32_t main_b_guest_calls;
