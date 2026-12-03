@@ -250,10 +250,10 @@ sint32 sub_80094668(sint32 a1, sint32 a2, sint32 a3)
 }
 
 // FUNCTION_MARKER 0x80039B44u 0x80039b44
-/* TODO Unverified semantic draft; resolve SDK and guest object adapters */
+/* Legacy word API and authored scratch result; no original return ABI claim. */
 sint32 sf_SpriteSuperSetXY(uint32 a1, sint32 a2, sint32 a3, sint16 a4)
 {
-    _WORD *native_a1 = SF_DRAFT_PTR(_WORD, a1);
+    _WORD *native_a1;
     FUNCTION_MARKER(0x80039B44u, "SCUS_942.40");
     unsigned int v5;
     unsigned int v6;
@@ -272,36 +272,39 @@ sint32 sf_SpriteSuperSetXY(uint32 a1, sint32 a2, sint32 a3, sint16 a4)
     uint32 v19;
     int v20;
 
+    if (a2 < 1 || a2 > 5)
+        return 5;
+    native_a1 = SF_DRAFT_PTR(_WORD, a1);
     if (a2 == 2)
     {
         v5 = (uint16)native_a1[4];
         v6 = (uint16)native_a1[26];
-        native_a1[3] = a4;
-        native_a1[25] = a4;
-        result = a3 + (v6 >> 1);
-        native_a1[2] = a3 - (v5 >> 1);
-        native_a1[24] = result;
+        native_a1[3] = (uint16)a4;
+        native_a1[25] = (uint16)a4;
+        result = (sint32)((uint32)a3 + (v6 >> 1));
+        native_a1[2] = (uint16)(a3 - (v5 >> 1));
+        native_a1[24] = (uint16)result;
     }
     else if (a2 == 3)
     {
         v8 = (uint16)native_a1[26];
         v9 = (uint16)native_a1[4];
         v10 = (uint16)native_a1[48];
-        native_a1[3] = a4;
-        native_a1[24] = a3;
-        native_a1[25] = a4;
-        native_a1[47] = a4;
+        native_a1[3] = (uint16)a4;
+        native_a1[24] = (uint16)a3;
+        native_a1[25] = (uint16)a4;
+        native_a1[47] = (uint16)a4;
         result = v8 >> 1;
-        native_a1[2] = a3 - (v9 >> 1) - result;
-        native_a1[46] = a3 + (v10 >> 1) + result;
+        native_a1[2] = (uint16)(a3 - (v9 >> 1) - result);
+        native_a1[46] = (uint16)(a3 + (v10 >> 1) + result);
     }
     else
     {
         result = 4;
         if (a2 == 1)
         {
-            native_a1[2] = a3;
-            native_a1[3] = a4;
+            native_a1[2] = (uint16)a3;
+            native_a1[3] = (uint16)a4;
         }
         else
         {
@@ -311,36 +314,36 @@ sint32 sf_SpriteSuperSetXY(uint32 a1, sint32 a2, sint32 a3, sint16 a4)
                 v11 = (uint16)native_a1[4];
                 v12 = (uint16)native_a1[26];
                 v13 = (uint16)native_a1[26];
-                native_a1[3] = a4;
-                native_a1[25] = a4;
-                native_a1[47] = a4;
-                native_a1[69] = a4;
-                native_a1[2] = a3 - (v11 >> 1) - v12;
+                native_a1[3] = (uint16)a4;
+                native_a1[25] = (uint16)a4;
+                native_a1[47] = (uint16)a4;
+                native_a1[69] = (uint16)a4;
+                native_a1[2] = (uint16)(a3 - (v11 >> 1) - v12);
                 v14 = (uint16)native_a1[48];
-                native_a1[24] = a3 - (v13 >> 1);
+                native_a1[24] = (uint16)(a3 - (v13 >> 1));
                 v15 = (uint16)native_a1[70] >> 1;
-                native_a1[46] = a3 + (v14 >> 1);
-                result = (uint16)native_a1[48] + a3 + v15;
-                native_a1[68] = result;
+                native_a1[46] = (uint16)(a3 + (v14 >> 1));
+                result = (sint32)((uint32)(uint16)native_a1[48] + (uint32)a3 + (uint32)v15);
+                native_a1[68] = (uint16)result;
             }
             else if (a2 == 5)
             {
                 v16 = (uint32)a3 - ((uint16)native_a1[4] >> 1) - (uint16)native_a1[26] - ((uint16)native_a1[48] >> 1);
                 v17 = (uint16)native_a1[26];
                 v18 = (uint16)native_a1[48];
-                native_a1[3] = a4;
-                native_a1[25] = a4;
-                native_a1[46] = a3;
-                native_a1[47] = a4;
-                native_a1[69] = a4;
-                native_a1[91] = a4;
-                native_a1[2] = v16;
+                native_a1[3] = (uint16)a4;
+                native_a1[25] = (uint16)a4;
+                native_a1[46] = (uint16)a3;
+                native_a1[47] = (uint16)a4;
+                native_a1[69] = (uint16)a4;
+                native_a1[91] = (uint16)a4;
+                native_a1[2] = (uint16)v16;
                 v19 = (uint32)a3 + ((uint16)native_a1[70] >> 1);
-                native_a1[24] = a3 - (v17 >> 1) - (v18 >> 1);
-                v20 = a3 + ((uint16)native_a1[48] >> 1);
-                native_a1[68] = v19 + ((uint16)native_a1[48] >> 1);
+                native_a1[24] = (uint16)(a3 - (v17 >> 1) - (v18 >> 1));
+                v20 = (sint32)((uint32)a3 + ((uint16)native_a1[48] >> 1));
+                native_a1[68] = (uint16)(v19 + ((uint16)native_a1[48] >> 1));
                 result = (uint16)native_a1[92] >> 1;
-                native_a1[90] = (uint16)native_a1[70] + (uint32)v20 + (uint32)result;
+                native_a1[90] = (uint16)((uint16)native_a1[70] + (uint32)v20 + (uint32)result);
             }
         }
     }

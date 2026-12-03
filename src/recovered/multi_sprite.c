@@ -1,5 +1,48 @@
 #include "sf/recovered.h"
 
+#ifndef SF_PROTOTYPE_19981111
+void SpriteSuperSetXY(SfMultiRecord44 *sprites, int32_t count, uint32_t x, uint32_t y)
+{
+    if (count == 2) {
+        SF_SUPER_SPRITE(sprites,0).field.x = (int16_t)(x - (SF_SUPER_WIDTH(sprites,0) >> 1));
+        SF_SUPER_SPRITE(sprites,1).field.x = (int16_t)(x + (SF_SUPER_WIDTH(sprites,1) >> 1));
+        SF_SUPER_SPRITE(sprites,0).field.y = (int16_t)y;
+        SF_SUPER_SPRITE(sprites,1).field.y = (int16_t)y;
+    } else if (count == 3) {
+        uint32_t center_half_width = SF_SUPER_WIDTH(sprites,1) >> 1;
+        SF_SUPER_SPRITE(sprites,0).field.x = (int16_t)(x - (SF_SUPER_WIDTH(sprites,0) >> 1) - center_half_width);
+        SF_SUPER_SPRITE(sprites,2).field.x = (int16_t)(x + (SF_SUPER_WIDTH(sprites,2) >> 1) + center_half_width);
+        SF_SUPER_SPRITE(sprites,0).field.y = (int16_t)y;
+        SF_SUPER_SPRITE(sprites,1).field.x = (int16_t)x;
+        SF_SUPER_SPRITE(sprites,1).field.y = (int16_t)y;
+        SF_SUPER_SPRITE(sprites,2).field.y = (int16_t)y;
+    } else if (count == 1) {
+        SF_SUPER_SPRITE(sprites,0).field.x = (int16_t)x;
+        SF_SUPER_SPRITE(sprites,0).field.y = (int16_t)y;
+    } else if (count == 4) {
+        SF_SUPER_SPRITE(sprites,0).field.x = (int16_t)(x - (SF_SUPER_WIDTH(sprites,0) >> 1) - SF_SUPER_WIDTH(sprites,1));
+        SF_SUPER_SPRITE(sprites,1).field.x = (int16_t)(x - (SF_SUPER_WIDTH(sprites,1) >> 1));
+        SF_SUPER_SPRITE(sprites,2).field.x = (int16_t)(x + (SF_SUPER_WIDTH(sprites,2) >> 1));
+        SF_SUPER_SPRITE(sprites,3).field.x = (int16_t)(x + (SF_SUPER_WIDTH(sprites,3) >> 1) + SF_SUPER_WIDTH(sprites,2));
+        SF_SUPER_SPRITE(sprites,0).field.y = (int16_t)y;
+        SF_SUPER_SPRITE(sprites,1).field.y = (int16_t)y;
+        SF_SUPER_SPRITE(sprites,2).field.y = (int16_t)y;
+        SF_SUPER_SPRITE(sprites,3).field.y = (int16_t)y;
+    } else if (count == 5) {
+        SF_SUPER_SPRITE(sprites,0).field.x = (int16_t)(x - (SF_SUPER_WIDTH(sprites,0) >> 1) - SF_SUPER_WIDTH(sprites,1) - (SF_SUPER_WIDTH(sprites,2) >> 1));
+        SF_SUPER_SPRITE(sprites,1).field.x = (int16_t)(x - (SF_SUPER_WIDTH(sprites,1) >> 1) - (SF_SUPER_WIDTH(sprites,2) >> 1));
+        SF_SUPER_SPRITE(sprites,3).field.x = (int16_t)(x + (SF_SUPER_WIDTH(sprites,3) >> 1) + (SF_SUPER_WIDTH(sprites,2) >> 1));
+        SF_SUPER_SPRITE(sprites,4).field.x = (int16_t)(x + (SF_SUPER_WIDTH(sprites,2) >> 1) + SF_SUPER_WIDTH(sprites,3) + (SF_SUPER_WIDTH(sprites,4) >> 1));
+        SF_SUPER_SPRITE(sprites,0).field.y = (int16_t)y;
+        SF_SUPER_SPRITE(sprites,1).field.y = (int16_t)y;
+        SF_SUPER_SPRITE(sprites,2).field.x = (int16_t)x;
+        SF_SUPER_SPRITE(sprites,2).field.y = (int16_t)y;
+        SF_SUPER_SPRITE(sprites,3).field.y = (int16_t)y;
+        SF_SUPER_SPRITE(sprites,4).field.y = (int16_t)y;
+    }
+}
+#endif
+
 void SpriteCreateMulti(SfSpriteMulti *multi,int32_t count,SfMultiRecord44 *sprites)
 {
     SfMultiXY position;

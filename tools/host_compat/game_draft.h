@@ -98,6 +98,7 @@ SF_TEST_EXPORT sint32 sf_sub_8001C838(sint32 mode, sint8 enabled);
 SF_TEST_EXPORT sint32 sf_GameSysJoystickSetMode(sint32 mode);
 SF_TEST_EXPORT sint32 sf_GameSysJoystickGetMode(void);
 SF_TEST_EXPORT sint32 sf_PathSetPositionToPoint(sint32 actor, sint32 point);
+SF_TEST_EXPORT sint32 sf_SpriteSuperSetXY(uint32 sprites, sint32 count, sint32 x, int16_t y);
 sint32 sub_800229F0(sint32 actor, sint32 point, uint32 output);
 #ifndef SF_PROTOTYPE_19981111
 SF_TEST_EXPORT void sf_JoystickSetDirectionalInputType(uint32 index, uint32 value);

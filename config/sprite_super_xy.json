@@ -1,0 +1,34 @@
+{
+  "name": "SpriteSuperSetXY",
+  "retail_address": "0x80039B44",
+  "size": 432,
+  "retained_exclusion_size": 448,
+  "retail_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+  "target_sha256": "889a51b2cd5d1695da55e80bf3198aacbe0cb90b61ab57705ebc56dad29712d6",
+  "native_source": "src/recovered/multi_sprite.c",
+  "retained_guest_source": "src/xport/game_batch39.c",
+  "consumed_contract": {
+    "native_input": "Genuine native pointer using the existing SfMultiRecord44 stride44/XY view; not a new complete record schema or allocation-extent claim.",
+    "count": "Full32 equality with 1 through5 only. All other bit patterns leave memory untouched; no pointer resolution is needed.",
+    "width": "Read only the unsigned two-byte width at record offset8.",
+    "position": "Store the low16 bits of computed x and raw y at offsets4 and6. Coordinate arithmetic is modulo32.",
+    "centered_geometry": "Odd counts share the center record's half-width. Five records place the outer right center using the entire adjacent width, not its half-width.",
+    "dependencies": "No callees, callback invocations, globals or new storage owners."
+  },
+  "compatibility": {
+    "native_API": "Void with genuine pointer, signed32 count and raw32 x/y. This consumed-output API does not assert an original formal return declaration.",
+    "guest_API": "Keep the existing authored int32 scratch result, signed32 x and signed16 y. Explicit halfword casts preserve bits; unsigned intermediates preserve modulo32 scratch-result behavior without signed overflow.",
+    "manifest_returns_value": "Describes the retained guest/callback transport, not the native void API.",
+    "dispatch": "Forward the retained guest result and signed16-y conversion, including null output and aliased output.",
+    "guest_PS1_matching": "Not claimed or compiled for this batch. The retained legacy guest body is not the worker's independently exact void guest candidate."
+  },
+  "qualification_limits": {
+    "shared_native": "First shared fixed-CDK/default-G0/no-extra-flags retail check: all108 words and entire allocated .text432 exactly match. No other allocated section. No source/profile retry.",
+    "shared_host": "Windows and Linux each6 focused tests pass, including1536 original-MIPS position comparisons across genuine high native pointers, retained guest and actual production dispatch, plus protected-page exact2B width reads and no-access unsupported counts.",
+    "worker_history": "Five fixed-profile attempts: initial native440/full448 nonmatch; one observed-geometry refinement then native/guest432 exact; host-only exact2B width bridge tightened, both exact checks repeated. One nonmatch plus four exact checks; no type/profile search.",
+    "retained_MAX": "Keep all448 bytes [80039B44,80039D04), including16 bytes beyond original432; later exact432 does not shrink the exclusion.",
+    "prototype": "Not targeted; no new counterpart or prototype API/matching credit.",
+    "source_attribution": "Sprite name and grouping are attribution hints, not proof of the original translation unit.",
+    "data": "No Data matching credit."
+  }
+}

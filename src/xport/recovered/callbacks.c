@@ -127,6 +127,11 @@ sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const uint32 *args, ui
         sf_JoystickSetDirectionalInputType(args[0], args[1]);
         if (result) *result = 0u;
         return 1;
+    case 0x80039b44u:
+        if (argc < 4u || args == NULL) return -4;
+        if (result) *result = (uint32)sf_SpriteSuperSetXY(args[0], (sint32)args[1], (sint32)args[2], (int16_t)args[3]);
+        else (void)sf_SpriteSuperSetXY(args[0], (sint32)args[1], (sint32)args[2], (int16_t)args[3]);
+        return 1;
     case 0x80019B94u:
         if (argc < 3u || args == NULL) return -3;
         *result = (uint32)sf_sub_80019B94((sint32)args[0], (sint32)args[1], args[2]);

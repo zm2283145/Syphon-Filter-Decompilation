@@ -8,7 +8,7 @@ Prototype MAP names and existing prototype proofs remain useful reference
 evidence, but a prototype counterpart, byte match or runtime/API qualification
 is not required for retail acceptance. Existing certified regional and prototype
 support is retained, not inferred for new retail-only routines.
-Current main-core coverage: **22,636 / 975,656 bytes (2.3201%)**, from 241
+Current main-core coverage: **23,068 / 975,656 bytes (2.3644%)**, from 242
 exactly matching C routines. The `core` category retains this main-executable scope.
 The two supplied US builds also report separate Code/Data categories for all
 18 overlays; mission categories explicitly contain partial supported scopes.
@@ -23,7 +23,7 @@ retail-publication prerequisites or additional unique reconstruction credit.
 
 | Supplied build | Tracker version | Exact C routines | Main-core exact bytes |
 | --- | --- | ---: | ---: |
-| US supplied base | `SCUS_942.40_MAIN` | 241 | 22,636 / 975,656 (2.3201%) |
+| US supplied base | `SCUS_942.40_MAIN` | 242 | 23,068 / 975,656 (2.3644%) |
 | US v1.1 (identical executable) | `SCUS_942.40_REV1_MAIN` | 239 | 22,540 / 975,656 (2.3102%) |
 | Japan | `SLPS_022.16_MAIN` | 189 | 18,292 / 975,968 (1.8742%) |
 | PAL English | `SCES_019.10_MAIN` | 187 | 18,200 / 977,116 (1.8626%) |
@@ -126,19 +126,25 @@ not every regional release or disc bearing the same version label.
   existing functions now occupy files identified by bounded original assertions.
 - All 35 confirmed original relative source paths represented; unassigned paths
   are explicitly labeled, uncompiled placeholders.
-- 241 camera, joystick, path, animation, frame, interface, texture, text,
+- 242 camera, joystick, path, animation, frame, interface, texture, text,
   pickup, target, physics, file, archive, list, memory, music, math, display, save and SDK
   routines reconstructed or reused and compared with original MIPS code,
   including adapters and dispatch. 238 have prototype counterparts; the transform
-  wrapper, raw-word joystick direction setter and path-point position caller
+  wrapper, raw-word joystick direction setter, path-point position caller and
+  multi-sprite position helper
   have retail-only evidence.
-- All 241 compile and link to the exact supplied retail bytes at their
+- All 242 compile and link to the exact supplied retail bytes at their
   original addresses using the pinned PS1 toolchain.
-- The report lists 1,990 provisional main-core code spans: 241 matched
-  and 1,749 unmatched. Twenty-five spans begin at explicitly unidentified boundaries
+- The report lists 1,990 provisional main-core code spans: 242 matched
+  and 1,748 unmatched. Twenty-five spans begin at explicitly unidentified boundaries
   after reconstructed functions. This is not the final game function count.
 - Report units are build groups, not a count of original source files or tasks.
   Build groups include unknown ranges containing many function spans.
+
+The multi-sprite position helper has a separately exact432-byte native body and
+two-byte width access. Its retained guest keeps the authored scratch result and
+signed16-y API; guest PS1 matching and an original return ABI are not claimed.
+The full448-byte historical exclusion, including16 overhang bytes, is retained.
 
 The upstream-first audit has verified 64 existing main implementations, adding 4,100
 exact bytes. The [source census](docs/UPSTREAM_SOURCE_CENSUS.md) separately

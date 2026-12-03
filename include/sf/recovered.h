@@ -1364,5 +1364,6 @@ SF_API uint32_t InterfaceRadarTurnOn(void);
 #include "sf/upstream_reuse_context.h"
 #endif
 #include "sf/path_point.h"
+#include "sf/sprite_super_xy.h"
 
 #endif
