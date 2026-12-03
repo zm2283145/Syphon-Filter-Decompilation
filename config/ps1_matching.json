@@ -6497,6 +6497,52 @@
       "compiler": "gcc-2.7.2-psx",
       "target_sha256": "a2048bf2c9ce1cff892f4eda05816457a7789696da35899057a1e2e006cbe2a1",
       "prototype": "0x80081970"
+    },
+    {
+      "name": "SfGameSysLetterBoxCallback",
+      "address": "0x80016F88",
+      "size": 8,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1"
+    },
+    {
+      "name": "GameSysSetLetterBoxMode",
+      "address": "0x80016F90",
+      "size": 188,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "832264faad24be4a6c6ca89c81e54d6e0d4707f7cb011288e272b1265b5b63b4",
+      "prototype": "0x80016C60"
+    },
+    {
+      "name": "GameCameraSetMode",
+      "address": "0x8001D384",
+      "size": 272,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "a3974b77ffdc7957e4e355ab00d1ff228c63f9a9fccdc5f2d8b974136ad6806c",
+      "prototype": "0x8001D354"
+    },
+    {
+      "name": "InterfaceCountdownUpdate",
+      "address": "0x80040088",
+      "size": 160,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "65be3405e23f4ded8f6853f064c08bb8e74c30413308d751476216d77104c6b6",
+      "prototype": "0x80040494"
+    },
+    {
+      "name": "SfInterfaceCountdownStartCallback",
+      "address": "0x80040128",
+      "size": 44,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "2ad5ccab68cb4976dd69d6e4a2adb1825a36cddb7b555b289195737f40d5a5a7"
     }
   ],
   "external_functions": [
@@ -7534,11 +7580,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "SfInterfaceCountdownStartCallback",
-      "address": "0x80040128",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "EGSMiscMemcpy",
       "address": "0x800C6E48",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -7761,11 +7802,6 @@
     {
       "name": "SetStereoMode",
       "address": "0x800C3A8C",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "GameSysSetLetterBoxMode",
-      "address": "0x80016F90",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
@@ -8042,6 +8078,26 @@
       "name": "TerrainStreamCallback",
       "address": "0x80080758",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "InterfaceSetMode",
+      "address": "0x80044848",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "EGSDisplayFromLetterbox",
+      "address": "0x800CD9F4",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "EGSDisplayToLetterbox",
+      "address": "0x800CDA34",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "SfGameCameraModeConfigure",
+      "address": "0x8001D29C",
+      "status": "AUTHORED name: static camera mode configuration routine (prototype 0x8001D26C has no SIPHON.MAP symbol) called by GameCameraSetMode. Reference only, no matching credit."
     }
   ],
   "global_pointer": "0x80115C68",

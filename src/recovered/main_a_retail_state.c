@@ -409,10 +409,6 @@ void TextAddMarker(int32_t a0, void * a1, int32_t a2, int32_t a3)
     args[3] = (uint32_t)(uintptr_t)a3;
     (void)sf_draft_call(0x80085EB0u, 4u, args);
 }
-void SfInterfaceCountdownStartCallback(void)
-{
-    (void)sf_draft_call(0x80040128u, 0u, 0);
-}
 void EGSMiscMemcpy(void * a0, void * a1, int32_t a2)
 {
     uint32_t args[3];
@@ -686,12 +682,6 @@ void SetStereoMode(int32_t a0)
     uint32_t args[1];
     args[0] = (uint32_t)(uintptr_t)a0;
     (void)sf_draft_call(0x800C3A8Cu, 1u, args);
-}
-void GameSysSetLetterBoxMode(int32_t a0)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    (void)sf_draft_call(0x80016F90u, 1u, args);
 }
 void TextStatusMessage(const char * a0, int32_t a1)
 {
@@ -994,4 +984,34 @@ void TerrainStreamCallback(uint8_t *request)
     uint32_t args[1];
     args[0] = (uint32_t)(uintptr_t)request;
     (void)sf_draft_call(0x80080758u, 1u, args);
+}
+void SfGameCameraModeConfigure(SfAddress context, int32_t kind, int32_t a2, int32_t a3, SfVector3 *position, int32_t a5, int32_t option)
+{
+    uint32_t args[7];
+    args[0] = (uint32_t)context;
+    args[1] = (uint32_t)kind;
+    args[2] = (uint32_t)a2;
+    args[3] = (uint32_t)a3;
+    args[4] = (uint32_t)(uintptr_t)position;
+    args[5] = (uint32_t)a5;
+    args[6] = (uint32_t)option;
+    (void)sf_draft_call(0x8001D29Cu, 7u, args);
+}
+void InterfaceSetMode(int32_t mode)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)mode;
+    (void)sf_draft_call(0x80044848u, 1u, args);
+}
+void EGSDisplayFromLetterbox(void (*callback)(void))
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)callback;
+    (void)sf_draft_call(0x800CD9F4u, 1u, args);
+}
+void EGSDisplayToLetterbox(void (*callback)(void))
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)callback;
+    (void)sf_draft_call(0x800CDA34u, 1u, args);
 }

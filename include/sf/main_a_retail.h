@@ -482,5 +482,13 @@ SF_API int32_t GameCameraSetModeStrafe(uint8_t enabled, SfAddress object, int8_t
 SF_API int32_t GameCameraSetModeTarget(uint8_t enabled, SfAddress object, int8_t option);
 SF_API int32_t TerrainGetSectorIdByName(char *name);
 SF_API int32_t TerrainGetOriginalId(int32_t sector);
+SF_API void SfGameSysLetterBoxCallback(void);
+SF_API void GameSysSetLetterBoxMode(int32_t mode);
+SF_API void GameCameraSetMode(int32_t mode, int32_t kind, int32_t a2, int32_t a3, SfVector3 *position, int32_t a5, int32_t extra, uint8_t enabled, int8_t option);
+SF_API void SfGameCameraModeConfigure(SfAddress context, int32_t kind, int32_t a2, int32_t a3, SfVector3 *position, int32_t a5, int32_t option); /* AUTHORED name */
+SF_API void EGSDisplayFromLetterbox(void (*callback)(void));
+SF_API void EGSDisplayToLetterbox(void (*callback)(void));
+SF_API void InterfaceCountdownUpdate(void);
+SF_API void SfInterfaceCountdownStartCallback(void);
 
 #endif

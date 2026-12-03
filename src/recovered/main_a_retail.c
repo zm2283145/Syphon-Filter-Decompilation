@@ -4714,3 +4714,85 @@ int32_t TerrainGetOriginalId(int32_t sector)
     extern uint8_t *gSectorMap;
     return ((SfSectorMapEntry *)gSectorMap)[sector].original_id;
 }
+
+/* SfGameSysLetterBoxCallback: retail 0x80016F88, 8 bytes; AUTHORED name. */
+void SfGameSysLetterBoxCallback(void)
+{
+}
+
+/* GameSysSetLetterBoxMode: retail 0x80016F90, 188 bytes; prototype 0x80016C60 (SIPHON.MAP). */
+void GameSysSetLetterBoxMode(int32_t mode)
+{
+    extern void InterfaceSetMode(int32_t mode);
+    extern void EGSDisplayFromLetterbox(void (*callback)(void));
+    extern void EGSDisplayToLetterbox(void (*callback)(void));
+    extern int32_t gInterfaceCurrentMode[];
+    extern void SfGameSysLetterBoxCallback(void);
+    switch ((uint32_t)mode) {
+    case 0:
+        InterfaceSetMode(1);
+        EGSDisplayFromLetterbox(SfGameSysLetterBoxCallback);
+        break;
+    case 1:
+        InterfaceSetMode(0);
+        EGSDisplayToLetterbox(SfGameSysLetterBoxCallback);
+        break;
+    case 2:
+        InterfaceSetMode(0);
+        EGSDisplayToLetterbox(0);
+        break;
+    case 3:
+        EGSDisplayFromLetterbox(0);
+        if (gInterfaceCurrentMode[0] == 0)
+            InterfaceSetMode(1);
+        break;
+    }
+}
+
+/* GameCameraSetMode: retail 0x8001D384, 272 bytes; prototype 0x8001D354 (SIPHON.MAP). */
+void GameCameraSetMode(int32_t mode, int32_t kind, int32_t a2, int32_t a3, SfVector3 *position, int32_t a5, int32_t extra, uint8_t enabled, int8_t option)
+{
+    extern int32_t SfGameCameraModeRequest(uint8_t *enabled, int32_t mode, SfVector3 *position, int32_t extra);
+    extern void SfGameCameraModeConfigure(SfAddress context, int32_t kind, int32_t a2, int32_t a3, SfVector3 *position, int32_t a5, int32_t option);
+    uint32_t context;
+    if (kind == 2 && (uint8_t)SfGameCameraModeRequest(&enabled, mode, position, extra) == 0)
+        return;
+    SfGameCameraModeConfigure(((SfAddress *)(uintptr_t)sf_game_camera_control.mode_contexts_78)[mode], kind, a2, a3, position, a5, (uint8_t)option);
+    if ((uint8_t)sub_8001C780(mode, enabled, (uint8_t *)&option, &context) == 1)
+        sub_8001B584(context, enabled, (uint8_t)option);
+    sub_8001C838(mode, enabled);
+}
+
+/* InterfaceCountdownUpdate: retail 0x80040088, 160 bytes; prototype 0x80040494 (SIPHON.MAP). */
+void InterfaceCountdownUpdate(void)
+{
+    extern int32_t SfCountdownPaused;
+    extern int32_t SfCountdownStep;
+    extern int32_t SfCountdownTimer;
+    extern int32_t SfCountdownCallback;
+    extern uint16_t SfCountdownTextId;
+    extern void InterfaceCountdownDisplay(void);
+    extern void SysPostMessage(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f, int32_t g, int32_t h);
+    if (SfCountdownPaused == 0)
+        return;
+    if (SfCountdownStep > SfCountdownTimer) {
+        ((void (*)(void))(uintptr_t)SfCountdownCallback)();
+        SfCountdownStep = SfCountdownTimer = 0x7FFFFFFF;
+    } else {
+        SfCountdownTimer = SfCountdownTimer - 1;
+        if (SfCountdownTextId != 0xFFFF) {
+            InterfaceCountdownDisplay();
+            SysPostMessage(15, 4, 0xFFFE, 0xFFFE, 0, 0, 0, 0);
+        }
+    }
+}
+
+/* SfInterfaceCountdownStartCallback: retail 0x80040128, 44 bytes; AUTHORED name. */
+void SfInterfaceCountdownStartCallback(void)
+{
+    extern int32_t SfCountdownStartA;
+    extern int32_t SfCountdownStartB;
+    extern int32_t SfCountdownStartC;
+    extern void InterfaceStartCountdown(int16_t a, int16_t b, int32_t c);
+    InterfaceStartCountdown((int16_t)SfCountdownStartA, (int16_t)SfCountdownStartB, SfCountdownStartC);
+}
