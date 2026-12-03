@@ -682,7 +682,7 @@ sint32 sub_8006C440(void)
     result = -2;
     if ((*SF_DRAFT_PTR(uint32, 0x80128DA0u)) == -1)
     {
-        if (sf_PlayingXA())
+        if (sub_800C60B4())
         {
             if ((*SF_DRAFT_PTR(sint16, 0x80128DA6u)) != -1 && (*SF_DRAFT_PTR(sint16, 0x80128DA8u)) != -1)
             {

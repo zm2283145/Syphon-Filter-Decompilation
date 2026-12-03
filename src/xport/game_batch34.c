@@ -1006,8 +1006,9 @@ void sub_80017FE4(uint32 a1)
 
 sint32 sub_800C60B4(void)
 {
-    /* Host alias of the verified PlayingXA guest body for SF_UPSTREAM_PLAYING_XA. */
-    return sf_PlayingXA();
+    /* Host reference getter used by sf_SysSoundIsXAPlaying (retail and prototype builds); the exact
+     * PlayingXA guest body is sf_PlayingXA. */
+    return SF_UPSTREAM_R32(SF_UPSTREAM_PLAYING_XA_WORD_ADDR);
 }
 
 void sub_80035F44(sint32 a1)

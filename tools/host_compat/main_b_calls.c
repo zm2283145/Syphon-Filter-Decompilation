@@ -34,6 +34,8 @@ int32_t EGSFrameSetMatrix(void *frame, void *reference, void *matrix) { (void)fr
 void SoundSeqCallback(int32_t a, int32_t b, int32_t c) { (void)a; (void)b; (void)c; main_b_calls++; }
 void EGSDisplayPacketAreaFree(void) { main_b_calls++; }
 void EGSDisplayDraw(void) { main_b_calls++; }
+SfLevelDataBits mLevelData[1];
+void MoveImage(SfTexAnimRect *rect, int x, int y) { (void)rect; (void)x; (void)y; main_b_calls++; }
 uint32_t gStreamFilePointer;
 uint8_t gFilesInitialized;
 SfFileR gFileArray[5];

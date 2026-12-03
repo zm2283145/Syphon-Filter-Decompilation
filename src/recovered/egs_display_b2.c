@@ -103,3 +103,33 @@ void *EGSFaceListHead(void **list)
         list = (void **)*list;
     return list;
 }
+
+/* EGSDisplayRunTextureAnimations (SIPHON.MAP): SF2 match adapted to SF1 (byte width/height, one delay byte,
+ * frame advanced before MoveImage). */
+void EGSDisplayRunTextureAnimations(void)
+{
+    SfTexAnimNode *node;
+    SfTexAnim *anim;
+    SfTexAnimRect r;
+    int16_t *pos;
+    uint16_t frame;
+
+    for (node = sfTextureAnimationHead; node; node = node->next_08) {
+        anim = node->anim;
+        r.w = anim->width_08;
+        r.h = anim->height_09;
+        if (!anim->delay_05)
+            return;
+        if (sfTicks < anim->last_0c + anim->delay_05)
+            return;
+        frame = anim->frame_06;
+        anim->last_0c = sfTicks;
+        pos = &anim->frames_14[(int16_t)frame * 2];
+        anim->frame_06 = frame + 1;
+        r.x = pos[0];
+        r.y = pos[1];
+        MoveImage(&r, anim->dest_10[0], anim->dest_10[1]);
+        if (anim->frame_06 == anim->count_04)
+            anim->frame_06 = 0;
+    }
+}

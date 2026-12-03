@@ -7,6 +7,13 @@ sint32 sf_EGSFrameTransformPoint(sint32 input,uint32 from,uint32 to,uint32 outpu
     return EGSFrameTransformPoint(SF_DRAFT_PTR(SfVector3,(uint32)input),from,to,SF_DRAFT_PTR(SfVector3,output));
 }
 #endif
+#ifdef SF_PROTOTYPE_19981111
+/* Prototype builds: the retail-only exact guest (src/xport/recovered/main_b_guest.c) is not linked. */
+sint32 sf_EGSMath_MatrixInvert(uint32 input,uint32 output)
+{
+    return EGSMath_MatrixInvert(SF_DRAFT_PTR(SfFrame,input),SF_DRAFT_PTR(SfMatrix32,output));
+}
+#endif
 uint32 sf_ApplyMatrixLV(uint32 matrix,uint32 input,uint32 output)
 {
     return (uint32)ApplyMatrixLV(SF_DRAFT_PTR(SfMatrix32,matrix),SF_DRAFT_PTR(SfVector3,input),SF_DRAFT_PTR(SfVector3,output));

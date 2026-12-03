@@ -620,4 +620,21 @@ int32_t PlayingXA(void);
 int32_t GetXAStatus(void);
 int32_t GetXAPos(void);
 void *EGSFaceListHead(void **list);
+/* main-b round 5: EGSDisplayRunTextureAnimations views (AUTHORED names). */
+typedef struct SfTexAnimRect { int16_t x, y, w, h; } SfTexAnimRect; /* RECT */
+typedef struct SfTexAnim { int32_t unknown_00; uint8_t count_04; uint8_t delay_05; int16_t frame_06; uint8_t width_08; uint8_t height_09; int16_t pad_0a; int32_t last_0c; int16_t *dest_10; int16_t *frames_14; } SfTexAnim;
+typedef struct SfTexAnimNode { SfTexAnim *anim; uint32_t prev_04; struct SfTexAnimNode *next_08; } SfTexAnimNode;
+#ifdef SF_PS1_MATCHING
+extern SfTexAnimNode *sfTextureAnimationHead __asm__("gTextureAnimationList"); /* gp-addressed word view of gTextureAnimationList */
+extern int32_t sfTicks __asm__("dTicks"); /* gp-addressed word view of dTicks */
+#else
+#define sfTextureAnimationHead ((SfTexAnimNode *)(uintptr_t)gTextureAnimationList[0])
+#define sfTicks (dTicks[0])
+#endif
+void MoveImage(SfTexAnimRect *rect, int x, int y);
+void EGSDisplayRunTextureAnimations(void);
+int32_t collideTransformBox(uint8_t *box_, uint8_t *matrix_, uint8_t *out_);
+typedef struct SfLevelDataBits { uint32_t unknown_00 : 18; uint32_t highest_level : 5; uint32_t unknown_23 : 9; } SfLevelDataBits; /* AUTHORED view */
+extern SfLevelDataBits mLevelData[]; /* unsized: SaveGetHighestLevel keeps its address in a register */
+uint32_t SaveGetHighestLevel(void);
 #endif

@@ -2416,3 +2416,77 @@ sint32 sf_EGSMath_VectorApplyReverseMatrix(sint32 a1, sint32 a2, uint32 a3)
     *SF_DRAFT_PTR(uint32, a3 + 8u) += inverse[7];
     return 0;
 }
+
+void sf_EGSDisplayRunTextureAnimations(void)
+{
+    uint32 node;
+    uint32 anim;
+    uint32 delay;
+    uint32 pos;
+    uint32 dest;
+    uint32 args[3];
+    sint32 ticks;
+    uint16 frame;
+    sint16 rect[4];
+
+    FUNCTION_MARKER(0x800C83C4u, "SCUS_942.40");
+    for (node = *SF_DRAFT_PTR(uint32, SF_DRAFT_GP + 2068u); node != 0u; node = *SF_DRAFT_PTR(uint32, node + 8u)) {
+        anim = *SF_DRAFT_PTR(uint32, node);
+        rect[2] = (sint16)*SF_DRAFT_PTR(uint8, anim + 8u);
+        rect[3] = (sint16)*SF_DRAFT_PTR(uint8, anim + 9u);
+        delay = *SF_DRAFT_PTR(uint8, anim + 5u);
+        if (delay == 0u)
+            return;
+        ticks = *SF_DRAFT_PTR(sint32, SF_DRAFT_GP + 2080u);
+        if (ticks < *SF_DRAFT_PTR(sint32, anim + 12u) + (sint32)delay)
+            return;
+        frame = *SF_DRAFT_PTR(uint16, anim + 6u);
+        *SF_DRAFT_PTR(sint32, anim + 12u) = ticks;
+        pos = *SF_DRAFT_PTR(uint32, anim + 20u) + (uint32)((sint32)(sint16)frame * 4);
+        *SF_DRAFT_PTR(uint16, anim + 6u) = (uint16)(frame + 1u);
+        rect[0] = *SF_DRAFT_PTR(sint16, pos);
+        rect[1] = *SF_DRAFT_PTR(sint16, pos + 2u);
+        dest = *SF_DRAFT_PTR(uint32, anim + 16u);
+        args[0] = (uint32)sf_draft_guest_address(rect);
+        args[1] = (uint32)(sint32)*SF_DRAFT_PTR(sint16, dest);
+        args[2] = (uint32)(sint32)*SF_DRAFT_PTR(sint16, dest + 2u);
+        sf_draft_call(0x800E536Cu, 3u, args); /* MoveImage */
+        if (*SF_DRAFT_PTR(sint16, anim + 6u) == (sint16)*SF_DRAFT_PTR(uint8, anim + 4u))
+            *SF_DRAFT_PTR(sint16, anim + 6u) = 0;
+    }
+}
+
+sint32 sf_collideTransformBox(uint32 bounds, uint32 matrix, uint32 output)
+{
+    uint32 args[3];
+    sint32 extent[3];
+    uint32 i;
+    uint32 j;
+
+    FUNCTION_MARKER(0x800DE958u, "SCUS_942.40");
+    for (i = 0u; i < 3u; ++i)
+        extent[i] = *SF_DRAFT_PTR(sint32, bounds + 16u + 4u * i) - *SF_DRAFT_PTR(sint32, bounds + 4u * i);
+    for (i = 0u; i < 3u; ++i) {
+        for (j = 0u; j < 3u; ++j) {
+            args[0] = (uint32)(sint32)*SF_DRAFT_PTR(sint16, matrix + 6u * j + 2u * i);
+            args[1] = (uint32)extent[i];
+            *SF_DRAFT_PTR(uint32, output + 16u + 16u * i + 4u * j) = sf_draft_call(0x800C6D4Cu, 2u, args); /* EGSMathFIXMul */
+        }
+    }
+    args[0] = bounds;
+    args[1] = matrix;
+    args[2] = output;
+    sf_draft_call(0x800E2274u, 3u, args); /* EGSGeometry_TransformPoint */
+    return 0;
+}
+
+uint32 sf_SaveGetHighestLevel(void)
+{
+    uint32 word = *SF_DRAFT_PTR(uint32, 0x801217BCu);
+    sint32 level = *SF_DRAFT_PTR(sint16, 0x80130C88u); /* gSysInfo */
+
+    FUNCTION_MARKER(0x800934DCu, "SCUS_942.40");
+    if ((sint32)((word >> 18) & 31u) < level)
+        *SF_DRAFT_PTR(uint32, 0x801217BCu) = (word & 0xFF83FFFFu) | (((uint32)level & 31u) << 18);
+    return (*SF_DRAFT_PTR(uint32, 0x801217BCu) >> 18) & 31u;
+}

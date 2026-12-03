@@ -4060,7 +4060,7 @@ sint32 sub_8006C328(sint32 a1)
         lower = ranges[a1][0];
         upper = ranges[a1][1];
     }
-    result = sf_PlayingXA();
+    result = sub_800C60B4();
     if (!result)
         return result;
     current = r_s16(0x80128DA8u);
@@ -5194,44 +5194,6 @@ uint32 sub_800C6AC0(void)
 {
     fprintf(stderr, "Untranslated native boundary sub_800C6AC0 (SCUS_942.40)\n");
     abort();
-}
-
-void sf_EGSDisplayRunTextureAnimations(void)
-{
-    uint32 node;
-    FUNCTION_MARKER(0x800C83C4u, "SCUS_942.40");
-    node = r_u32(SF_ADDR_gTextureAnimationList);
-    while (node)
-    {
-        uint32 animation = r_u32(node), period, timer, index, frame, destination;
-        sint32 x, y, updated;
-        uint32 count;
-        PSX_RECT rectangle;
-        rectangle.w = (sint16)r_u8(animation + 8u);
-        rectangle.h = (sint16)r_u8(animation + 9u);
-        period = r_u8(animation + 5u);
-        if (!period)
-            return;
-        frame = r_u32(animation + 12u);
-        timer = r_u32(SF_ADDR_dTicks);
-        if ((sint32)timer < (sint32)(frame + period))
-            return;
-        index = r_u16(animation + 6u);
-        w_u32(animation + 12u, timer);
-        frame = r_u32(animation + 20u) + 4u * (uint32)(sint32)(sint16)index;
-        w_u16(animation + 6u, (uint16)(index + 1u));
-        rectangle.x = (sint16)r_u16(frame);
-        rectangle.y = (sint16)r_u16(frame + 2u);
-        destination = r_u32(animation + 16u);
-        x = r_s16(destination);
-        y = r_s16(destination + 2u);
-        MoveImage(&rectangle, x, y);
-        updated = r_s16(animation + 6u);
-        count = r_u8(animation + 4u);
-        if (updated == (sint32)count)
-            w_u16(animation + 6u, 0u);
-        node = r_u32(node + 8u);
-    }
 }
 
 uint32 sub_800CCABC(void)
