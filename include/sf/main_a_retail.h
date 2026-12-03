@@ -184,8 +184,8 @@ SF_API int32_t _LOSGobj2Gobj(void ** los);
 SF_API int32_t GameCameraSetModeGetBehind(uint8_t enabled, SfAddress object, int8_t option);
 SF_API int32_t GameCameraSetModeWaist(uint8_t enabled, SfAddress object, int8_t option);
 SF_API int32_t GameCameraSetModeHead(uint8_t enabled, SfAddress object, int8_t option);
-SF_API int32_t MovementGobjLookAtGobj(void * gobj, uint8_t * target);
-SF_API int32_t MovementGobjLookAtAnim(void * gobj, uint8_t * anim);
+SF_API int32_t MovementGobjLookAtGobj(void * gobj, uint8_t * target, int32_t speed);
+SF_API int32_t MovementGobjLookAtAnim(void * gobj, uint8_t * anim, int32_t speed);
 SF_API void InterfaceStartCountdownAfterGameCam(int16_t a, int16_t b, int32_t c);
 SF_API void CopyMsgToSysQueue(void * message);
 SF_API void GameCamCheckScriptCamDoneCallback(void * callback);
@@ -215,5 +215,8 @@ SF_API int32_t ParticleFireFade(int16_t id);
 SF_API void ParticleSmoke(int32_t x, int32_t y, int32_t unused, int32_t scale, int32_t count);
 SF_API void doPointAction(int16_t * npc, int32_t index);
 SF_API void DeactivateSector(int32_t index);
+SF_API int32_t MovementGobjLookAtPoint(uint8_t * gobj, int32_t * point, int32_t speed);
+SF_API uint8_t SetupMultiTextures(void * archive, int16_t count, void * list);
+SF_API int32_t MovementGobjLookAtFrame(uint8_t * gobj, int32_t * frame, int32_t speed);
 
 #endif
