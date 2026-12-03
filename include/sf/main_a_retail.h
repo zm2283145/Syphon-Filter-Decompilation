@@ -167,6 +167,8 @@ SF_API extern uint8_t SfCameraShakeTable[340]; /* AUTHORED name */
 SF_API extern int32_t SfGrenadeLauncherLight[12]; /* AUTHORED name */
 SF_API extern int32_t SfParticleEmitterEnd[4]; /* AUTHORED name */
 SF_API extern int32_t SfParticleEmitterLineSlope; /* AUTHORED name */
+SF_API extern int32_t gSHCount;
+SF_API extern uint8_t SfSHRequestList[500]; /* AUTHORED name */
 SF_API void SYSGameInit(void);
 SF_API void SYSCameraInit(void);
 SF_API void * LevelSetEOLCallback(void * callback);
@@ -401,6 +403,7 @@ SF_API void HotboxInit(void *root);
 SF_API void LevelPlaySOLMovie(void);
 #ifndef SF_PS1_MATCHING
 int sf_host_sprintf_s(char *out, const char *format, const char *text); /* host stand-in for the PS1 sprintf call in LevelPlaySOLMovie */
+int sf_host_printf_s(const char *format, const char *text); /* host stand-in for the PS1 printf call in WhereIsThisFilePlease */
 #endif
 SF_API void GameSysClearMoveRequests(void);
 SF_API int32_t PathGetVelocity(int16_t *path);
@@ -411,5 +414,9 @@ SF_API void MovementGobjMoveCAS(int16_t id, void *arg);
 SF_API void GameCameraShakeStart(uint8_t *shake, int32_t magnitude, int32_t duration, int32_t *amplitude, uint8_t *frame, int32_t *position);
 SF_API void ParticleUpdateGrenadeLauncher(uint8_t *particle);
 SF_API void ParticleInitEmitterXZPlane(int32_t *p1, int32_t *p2, int32_t *size);
+SF_API void FindBadCacheEntries(void);
+SF_API int32_t GetFuzzyDistancePoint2Point(const int32_t *left, const int32_t *right);
+SF_API int32_t GameSysFuzzyDistPt2Pt(const int32_t *left, const int32_t *right);
+SF_API void SHReq(int32_t id, uint32_t active);
 
 #endif

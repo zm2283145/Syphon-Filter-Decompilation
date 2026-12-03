@@ -30,6 +30,8 @@ uint8_t SfCameraShakeTable[340];
 int32_t SfGrenadeLauncherLight[12];
 int32_t SfParticleEmitterEnd[4];
 int32_t SfParticleEmitterLineSlope;
+int32_t gSHCount;
+uint8_t SfSHRequestList[500];
 void * SfLevelEOLCallback;
 void * SfLevelObjectiveInstructionsCallback;
 void * gObjectMovieDoneCallback;
@@ -196,13 +198,6 @@ uint16_t mUseInfo;
 int16_t SfUseInfoTarget[1];
 int16_t gNullSequence[12];
 uint32_t sf_draft_call(uint32_t target, uint32_t argc, const uint32_t *args);
-void SHReq(int32_t a0, uint32_t a1)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    (void)sf_draft_call(0x80081790u, 2u, args);
-}
 void StringReplaceContactMeiXingMsg(int32_t a0)
 {
     uint32_t args[1];
@@ -893,6 +888,12 @@ int32_t rsin(int32_t angle)
     uint32_t args[1];
     args[0] = (uint32_t)angle;
     return (int32_t)sf_draft_call(0x800EA3A4u, 1u, args);
+}
+int sf_host_printf_s(const char *format, const char *text)
+{
+    (void)format;
+    (void)text;
+    return 0;
 }
 void SfCobjAddGobjToList(void *entry, void *list)
 {

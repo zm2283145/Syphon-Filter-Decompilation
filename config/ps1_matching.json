@@ -6064,6 +6064,59 @@
       ],
       "target_sha256": "1096031320d77166a30b4d6f48ebfa954f4779daec0fd13962658f8cde18622c",
       "prototype": "0x8004CCE8"
+    },
+    {
+      "name": "FindBadCacheEntries",
+      "address": "0x8008005C",
+      "size": 208,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "7d66279ff940574b62a99d489441dc07cc0f72c26d2bd5b2cf98a7c8f6ae06b6",
+      "prototype": "0x8007F7DC"
+    },
+    {
+      "name": "GetFuzzyDistancePoint2Point",
+      "address": "0x80079A70",
+      "size": 140,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "55e0adedae0692350b8d7d74776cedf6793d6e95d89b28276c41d0907f7b6d6d",
+      "prototype": "0x80079220"
+    },
+    {
+      "name": "GameSysFuzzyDistPt2Pt",
+      "address": "0x8007FFD0",
+      "size": 140,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "55e0adedae0692350b8d7d74776cedf6793d6e95d89b28276c41d0907f7b6d6d",
+      "prototype": "0x8007F750"
+    },
+    {
+      "name": "WhereIsThisFilePlease",
+      "address": "0x8006AF74",
+      "size": 92,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "906cf53ae547c4de81746439b1846aa953ae9f4c442d6ab0ab90109b2cf6a8ae",
+      "prototype": "0x80069EAC",
+      "rodata": {
+        "address": "0x80012144",
+        "size": 48,
+        "target_sha256": "5ce267f11073dd719d5840881f7d160753edb7c4fe74d44bf594c69270111bb2"
+      }
+    },
+    {
+      "name": "SHReq",
+      "address": "0x80081790",
+      "size": 236,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "698bc7ae25490cd88748ad311ba09848b9fa154ee103a4f40a6f71a07dc869df",
+      "prototype": "0x80081038"
     }
   ],
   "external_functions": [
@@ -6274,12 +6327,6 @@
     {
       "name": "StopSound",
       "address": "0x800C2900",
-      "status": "unverified dependency",
-      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
-    },
-    {
-      "name": "WhereIsThisFilePlease",
-      "address": "0x8006AF74",
       "status": "unverified dependency",
       "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
     },
@@ -6962,11 +7009,6 @@
       "status": "Existing no-argument request boundary; preserve full32 result bits, with no provider algorithm credit."
     },
     {
-      "name": "SHReq",
-      "address": "0x80081790",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "StringReplaceContactMeiXingMsg",
       "address": "0x8008BCAC",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -7594,6 +7636,11 @@
     {
       "name": "rsin",
       "address": "0x800EA3A4",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "printf",
+      "address": "0x800EC914",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     }
   ],
@@ -10110,6 +10157,22 @@
       "name": "SfParticleEmitterLineSlope",
       "address": "0x80116710",
       "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "gSHCount",
+      "address": "0x8011606C",
+      "prototype": "0x8010F9D4",
+      "size": 4,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfSHRequestList",
+      "address": "0x8012FD70",
+      "prototype": "0x8012FF28",
+      "size": 500,
       "access_width": 4,
       "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
     }

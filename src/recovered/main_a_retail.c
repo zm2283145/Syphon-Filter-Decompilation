@@ -3808,3 +3808,144 @@ void ParticleInitEmitterXZPlane(int32_t *p1, int32_t *p2, int32_t *size)
         SfParticleEmitterLineSlope = slope;
     }
 }
+
+/* FindBadCacheEntries: retail 0x8008005C, 208 bytes; prototype 0x8007F7DC (SIPHON.MAP). */
+void FindBadCacheEntries(void)
+{
+    typedef struct { uint8_t opaque_00[12]; int32_t sector; int32_t pending; } SfTerrainCacheBlock;
+    extern int32_t gNumTerrainDataBlocks;
+    extern uint8_t *gTerrainCache;
+#ifdef SF_PS1_MATCHING
+    extern int16_t sfGabeSectorFar[] __asm__("gGabeSector");
+    extern uint8_t *sfLevDataFar[] __asm__("gLevData");
+#define SF_GABE_SECTOR sfGabeSectorFar[0]
+#define SF_LEV_DATA sfLevDataFar[0]
+#else
+#define SF_GABE_SECTOR gGabeSector
+#define SF_LEV_DATA gLevData
+#endif
+    int32_t i;
+    int32_t sector;
+    uint8_t *map = SF_LEV_DATA + (SF_GABE_SECTOR * 15 + 144);
+    for (i = 0; i < gNumTerrainDataBlocks; i++) {
+        SfTerrainCacheBlock *block = &((SfTerrainCacheBlock *)gTerrainCache)[i];
+        sector = block->sector;
+        if (block->pending <= 0 && sector != SF_GABE_SECTOR && !(uint8_t)FindSectorInNewMap((int16_t)sector, map, 1))
+            DeactivateSector(sector);
+    }
+#undef SF_GABE_SECTOR
+#undef SF_LEV_DATA
+}
+
+/* GetFuzzyDistancePoint2Point: retail 0x80079A70, 140 bytes; prototype 0x80079220 (SIPHON.MAP). */
+int32_t GetFuzzyDistancePoint2Point(const int32_t *left, const int32_t *right)
+{
+    int32_t x = left[0] - right[0];
+    int32_t y;
+    int32_t z;
+    int32_t temp;
+    if (x < 0)
+        x = right[0] - left[0];
+    y = left[1] - right[1];
+    if (y < 0)
+        y = right[1] - left[1];
+    z = left[2] - right[2];
+    if (z < 0)
+        z = right[2] - left[2];
+    if (x < y) {
+        temp = x;
+        x = y;
+        y = temp;
+    }
+    if (x < z) {
+        temp = x;
+        x = z;
+        z = temp;
+    }
+    return x + ((y + z) >> 2);
+}
+
+/* GameSysFuzzyDistPt2Pt: retail 0x8007FFD0, 140 bytes; prototype 0x8007F750 (SIPHON.MAP). */
+int32_t GameSysFuzzyDistPt2Pt(const int32_t *left, const int32_t *right)
+{
+    int32_t x = left[0] - right[0];
+    int32_t y;
+    int32_t z;
+    int32_t temp;
+    if (x < 0)
+        x = right[0] - left[0];
+    y = left[1] - right[1];
+    if (y < 0)
+        y = right[1] - left[1];
+    z = left[2] - right[2];
+    if (z < 0)
+        z = right[2] - left[2];
+    if (x < y) {
+        temp = x;
+        x = y;
+        y = temp;
+    }
+    if (x < z) {
+        temp = x;
+        x = z;
+        z = temp;
+    }
+    return x + ((y + z) >> 2);
+}
+
+/* WhereIsThisFilePlease: retail 0x8006AF74, 92 bytes; prototype 0x80069EAC (SIPHON.MAP). */
+int32_t WhereIsThisFilePlease(char *name)
+{
+    typedef struct { uint8_t pos[4]; uint32_t size; char name[16]; } SfCdFile;
+    extern int32_t EGSFileSearchCD(void *entry, const char *name);
+    extern int32_t CDPosToLong(const uint8_t *position);
+#ifdef SF_PS1_MATCHING
+    extern int printf(const char *format, ...);
+#define SF_WHERE_PRINTF printf
+#else
+#define SF_WHERE_PRINTF sf_host_printf_s
+#endif
+    SfCdFile file;
+    int32_t position;
+    if (EGSFileSearchCD(&file, name) != 0) {
+        position = CDPosToLong(file.pos);
+    } else {
+        SF_WHERE_PRINTF("WhereIsThisFilePlease: Error finding file ->%s\n", name);
+        position = 0;
+    }
+    return position;
+#undef SF_WHERE_PRINTF
+}
+
+/* SHReq: retail 0x80081790, 236 bytes; prototype 0x80081038 (SIPHON.MAP). */
+void SHReq(int32_t id, uint32_t active)
+{
+    typedef struct { int16_t id; uint8_t active; uint8_t pad; } SfSHRequest;
+#ifdef SF_PS1_MATCHING
+    extern SfLevelObjectRecord76 *sfObjectsInfoWord[] __asm__("gameObjectsInfo");
+#define SF_OBJECTS_INFO sfObjectsInfoWord[0]
+#else
+#define SF_OBJECTS_INFO gameObjectsInfo
+#endif
+    extern int32_t gSHCount;
+    extern uint8_t SfSHRequestList[];
+    extern const char SfTerrainSourceFile[];
+    extern void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
+    uint8_t *gobj = *(uint8_t **)((uint8_t *)&SF_OBJECTS_INFO[id] + 52);
+    SfSHRequest *request;
+    int32_t i;
+    if ((uint8_t)active == 0 && (gobj[35] & 1))
+        return;
+    for (i = 0; i < gSHCount; i++) {
+        if (((SfSHRequest *)SfSHRequestList)[i].id == id) {
+            ((SfSHRequest *)SfSHRequestList)[i].active = (uint8_t)active;
+            return;
+        }
+    }
+    request = &((SfSHRequest *)SfSHRequestList)[gSHCount++];
+    request->active = (uint8_t)active;
+    request->id = (int16_t)id;
+    if (gSHCount == 125)
+        EGSDebugAssert(1, 0, SfTerrainSourceFile, 919);
+#undef SF_OBJECTS_INFO
+}
