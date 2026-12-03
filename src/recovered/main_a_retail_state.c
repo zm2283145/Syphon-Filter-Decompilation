@@ -1001,12 +1001,6 @@ void ParticleExplosion(int32_t particle_group, int32_t *position, int32_t *direc
     args[4] = (uint32_t)count;
     (void)sf_draft_call(0x8004F6DCu, 5u, args);
 }
-void EGSDisplaySetFlashTime(int32_t frames)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)frames;
-    (void)sf_draft_call(0x800CC790u, 1u, args);
-}
 void CollisionGobjReleaseModeGrabCAS(int16_t id, int32_t message)
 {
     uint32_t args[2];

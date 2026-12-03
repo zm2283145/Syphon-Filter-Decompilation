@@ -504,7 +504,6 @@ SF_API void PlayerShootCASAnimCB(int16_t id);
 SF_API void iWeaponShootCB(void);
 SF_API void ObjectBigExplosionFX(int16_t id, int32_t *position, int32_t radius, int32_t shake, int32_t flash);
 SF_API void ParticleExplosion(int32_t particle_group, int32_t *position, int32_t *direction, int32_t radius, int32_t count);
-SF_API void EGSDisplaySetFlashTime(int32_t frames);
 SF_API void ObjectRefMultiSYSPOSTMSG0(int16_t id, uint8_t type, uint8_t message);
 SF_API void PlayerClimbDownCAS(int16_t id, int32_t message);
 SF_API void SniperUpdate(void);
