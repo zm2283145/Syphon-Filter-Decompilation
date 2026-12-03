@@ -14,8 +14,9 @@ its published history is preserved.
 ## Coverage
 
 The `core` category of `SCUS_942.40_MAIN` covers the supplied retail executable's main core
-`.text`, from `0x8001457C` to `0x801028A4` exclusive: 975,656 bytes. Unknown
-code ranges remain in this category's denominator. Startup before this core
+`.text`, from `0x8001457C` to `0x801028A4` exclusive (975,656 bytes), minus documented
+embedded assets that are not code: 817,856 bytes. Unknown code ranges remain in this
+category's denominator. Startup before this core
 and main-executable data remain outside it. This is not whole-game completion.
 Boundary evidence and hashes are in `config/ps1_matching.json`.
 
@@ -63,6 +64,25 @@ coarse placeholder ranges, producing a misleading 20-function total and 60%
 function-match measure. Those function metrics were unusable as a census.
 The entry inventory corrects that representation; exact matched bytes and
 the main-core byte denominator remain unchanged.
+
+## Embedded assets excluded from the denominators
+
+User decision 2026-12-03: embedded asset archives that are not compiled code are excluded
+from the code and data denominators and listed in `embedded_assets` of
+`config/ps1_matching.json` (range, size, sha256, evidence); `tools/matching.py` verifies each
+hash and leaves the range out of the objdiff units. Compiled data tables are not archives.
+
+| Range | Size | Content | sha256 |
+|---|---|---|---|
+| `0x800982FC`-`0x800BEB64` | 157,800 | embedded copy of `COMMON\PCHAN.HOG` (151 player-animation `.HAN/.UPR/.LWR` blocks) | `e98a5798d9b798bf368ded5bd24dfd2b51026201362c07e3e51cfb93fc43f8e8` |
+
+Evidence: byte-identical to the disc file; HOG header (stamp `0x369860F6`, 151 blocks, see
+[HOG format](formats/HOG.md)); preceding code ends with `jr ra` at `0x800982F4` and a function
+prologue starts at `0x800BEB64`; nothing in `.text` calls, jumps to or loads an address in the
+range; it is the only HOG header in `.rdata`, `.text`, `.data` and `.sdata`. Main code
+denominator: 975,656 bytes before, 817,856 bytes after. Main data (157,636 bytes) is
+unchanged: the overlay/asset load area after `0x8013D630` (`INTRFACEHog`/`SPFXHog`) was
+already excluded and no other archive lies in `.rdata`, `.data` or `.sdata`.
 
 ## Main executable data and SDK categories
 

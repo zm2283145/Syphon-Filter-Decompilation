@@ -10,6 +10,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import matching
 from bytematch import prepare, source_digest
 from test_bytematch import example
+from embedded_assets import core_code_size
 
 
 def test_versions_have_independent_linked_objects_and_keep_default_workspace():
@@ -38,8 +39,8 @@ def test_registry_versions_have_complete_independent_scope_and_shared_source():
         assert set(f['name'] for f in config['functions']) <= bodies.keys()
         slots = matching.function_spans(config)
         assert len(slots) > 1500  # avoid the original misleading coarse census
-        assert sum(s['size'] for s in slots) == config['text_size']
-        assert sum(s['size'] for s in matching.coverage(config)) == config['text_size']
+        assert sum(s['size'] for s in slots) == core_code_size(config)
+        assert sum(s['size'] for s in matching.coverage(config)) == core_code_size(config)
         matching.preprocessor_defines(config)
         hashes[version] = config['original_executable_sha256']
     # Regional builds are tracked by regional/ (tests/test_regional_builds.py).

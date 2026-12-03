@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "a3eb01a385dd6d50f0babeee3849e7a6d47468d05a0f270b09d8a0b51781f4ae",
+  "source_digest": "47ceece66e6b057b95554133733e2f98a11f32971b516327ea246305c2da913d",
   "functions": [
     {
       "name": "EGSGeometry_IsIntersectXZBoundingBox2BoundingBox",
@@ -5734,12 +5734,48 @@
       "compiled_size": 264,
       "compiled_sha256": "163117d42178ba77eb89608def6eb2276cbb2e597eb854e75c2b615aa7e1bb18",
       "exact": true
+    },
+    {
+      "name": "MovementGobjLookAtPoint",
+      "source_path": "src/recovered/main_a_retail.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80048108",
+      "target_size": 264,
+      "compiled_size": 264,
+      "compiled_sha256": "1d8d018e42a8dc3873ac86a0e40cd2d0813c29cff739cc406454434fc2e1641d",
+      "exact": true
+    },
+    {
+      "name": "SetupMultiTextures",
+      "source_path": "src/recovered/main_a_retail.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80039E38",
+      "target_size": 296,
+      "compiled_size": 296,
+      "compiled_sha256": "4fed6b3ee1a721031f5ac06906b7d6472bfc067fefeddd73e82afef383a8e4c7",
+      "exact": true
+    },
+    {
+      "name": "MovementGobjLookAtFrame",
+      "source_path": "src/recovered/main_a_retail.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80047FF4",
+      "target_size": 276,
+      "compiled_size": 276,
+      "compiled_sha256": "f2ed11a5e4d8c0c2e02e5a347fb47ca8116abc1e1bbe3a1d5d752f920d5a74dc",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "a3eb01a385dd6d50f0babeee3849e7a6d47468d05a0f270b09d8a0b51781f4ae",
+    "source_digest": "47ceece66e6b057b95554133733e2f98a11f32971b516327ea246305c2da913d",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
@@ -13963,7 +13999,7 @@
       "maspsx_commit": "2ef6e9cdd32a08d63955bd1982cb07d2c9e912fc",
       "worker": {
         "overlay_matching.py": "df4b17f7db7d0d63b3da2ad24031ebe26c4891ab3c3a104c59e0270b14f53a85",
-        "matching.py": "cf7ef35750e76123f1c8f3fe37dba31302d710ab26abf16b079ce4658a54f06f",
+        "matching.py": "471620fbccb48f3e0b2409fdebe73e613c8f3745c78e2647d54d235b78a60e36",
         "matching_cache.py": "2fe72a14c102cabbc36b9fd018f8c54592f9752682d3e45a592bedaf21853fca",
         "elf32.py": "9d7b9609bd332f61aceaf1bcf42b4a312b2a4837a5723bc0848b96f3820b9b2c",
         "maspsx_adapter.py": "d24837207719df5f8a12b462c470e3945edd9760fda41093046066c200a541c4"

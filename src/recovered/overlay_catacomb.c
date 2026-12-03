@@ -1,6 +1,10 @@
 /* Authored CATACOMB overlay grouping; original translation units/types unknown. */
 #include "sf/overlay_catacomb.h"
 
+/* Called before their definitions (the header declares them only outside prototype builds). */
+void CatacombShowStatus(void);
+void CatacombMarkObjective(void);
+
 /* Authored name; no prototype MAP counterpart. */
 void CatacombStopChannel(void)
 {

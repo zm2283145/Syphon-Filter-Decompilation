@@ -10,6 +10,7 @@ import json
 from pathlib import Path, PurePosixPath
 import re
 
+from embedded_assets import core_code_size
 from overlay_report_elf import placeholder_name, write_scope_elf
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -270,7 +271,7 @@ def check_scoped_report(report, config, root, core_units, core_slots, exact_name
     overlay_data = sum(r['size'] for r in expected.values() if r['kind'] == 'data')
     placeholder_count = sum(r['kind'] == 'code' for r in expected.values())
     measures = report['measures']
-    if int(measures.get('total_code', 0)) != config['text_size'] + overlay_code or int(measures.get('total_data', 0)) != overlay_data + data_total:
+    if int(measures.get('total_code', 0)) != core_code_size(config) + overlay_code or int(measures.get('total_data', 0)) != overlay_data + data_total:
         raise ValueError('Objdiff omitted scoped Code/Data from the denominator')
     if int(measures.get('matched_code', 0)) != expected_matched + overlay_matched or int(measures.get('matched_data', 0)) != data_matched:
         raise ValueError('Objdiff matching totals differ from independent raw-byte hashes')
@@ -307,7 +308,7 @@ def check_scoped_report(report, config, root, core_units, core_slots, exact_name
                 if key != 'total_units':
                     expected_measures[key] += int(unit.get('measures', {}).get(key, 0))
         if identity['id'] == 'core':
-            expected_measures.update(total_code=config['text_size'], total_data=0,
+            expected_measures.update(total_code=core_code_size(config), total_data=0,
                                      matched_code=expected_matched, matched_data=0,
                                      total_functions=len(core_slots), matched_functions=len(exact_names))
         actual = category.get('measures', {})

@@ -1,6 +1,10 @@
 /* Authored CHOPPER overlay grouping; original translation units/types unknown. */
 #include "sf/overlay_chopper.h"
 
+/* Called before their definitions (the header declares them only outside prototype builds). */
+void ChopperTimerTick(void);
+void ChopperResumeState(void);
+
 /* Authored name; no prototype MAP counterpart. */
 sint32 ChopperGetWord(void)
 {
