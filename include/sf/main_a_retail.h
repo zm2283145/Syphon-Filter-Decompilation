@@ -214,6 +214,9 @@ SF_API extern uint32_t SfRadarPlayerPoly[9]; /* AUTHORED name */
 SF_API extern uint32_t SfInterfaceChasePoly[9]; /* AUTHORED name */
 SF_API extern uint32_t exeTickTimerList;
 SF_API extern uint16_t SfParticleDefaultFloor; /* AUTHORED name */
+SF_API extern uint8_t *mCobjInfoUnusedList; /* AUTHORED name */
+SF_API extern uint8_t mCobjInfoAllocation[2300]; /* AUTHORED name */
+SF_API extern uint8_t gCobjDummySector_RotBox[64];
 SF_API void SYSGameInit(void);
 SF_API void SYSCameraInit(void);
 SF_API void * LevelSetEOLCallback(void * callback);
@@ -568,5 +571,7 @@ SF_API void NPCSoundFromPC(int32_t type, int32_t value);
 SF_API void NPCSound(int32_t type, void * position, int32_t value, int32_t id);
 SF_API uint8_t *ParticleSparkSphere(const SfOffset4 * point, uint32_t color);
 SF_API void NPCActionDoneCAS(int16_t id, int32_t action);
+SF_API int32_t CollisionDetectorInitParams(void * detector_view, const void * params_view, const void * gobj);
+SF_API int32_t CobjInit(void);
 
 #endif

@@ -7688,6 +7688,32 @@
         "size": 304,
         "target_sha256": "dd7861d770ebabb4894b0f86a6e6e13e93fa226cdac374741262f034943189a4"
       }
+    },
+    {
+      "name": "CollisionDetectorInitParams",
+      "address": "0x8006E28C",
+      "size": 428,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "29705372491cf63caa78b2b4d0769b6fa9d6acdc62ffb7b6c624cae5e1f68947",
+      "prototype": "0x8006E5F4",
+      "rodata": {
+        "address": "0x800122B4",
+        "size": 16,
+        "target_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+      }
+    },
+    {
+      "name": "CobjInit",
+      "address": "0x80073E48",
+      "size": 384,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gTerrSector,gTerrSectorCount"
+      ],
+      "target_sha256": "2e4dd221ff987d6ace8e7b98055c64dd90e70edcab9d9a95cb26f17841a26e45",
+      "prototype": "0x800739BC"
     }
   ],
   "external_functions": [
@@ -12460,6 +12486,38 @@
       "size": 2,
       "access_width": 2,
       "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfCobjInfoUnusedListAddr",
+      "address": "0x80116058",
+      "prototype": "0x8010F9C0",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED address-only view of mCobjInfoUnusedList (retail builds its address with lui/addiu while the store is gp-relative). Access view only; no Data matching credit."
+    },
+    {
+      "name": "mCobjInfoUnusedList",
+      "address": "0x80116058",
+      "prototype": "0x8010F9C0",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "mCobjInfoAllocation",
+      "address": "0x8011E998",
+      "prototype": "0x8011EB98",
+      "size": 2300,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "gCobjDummySector_RotBox",
+      "address": "0x801301F8",
+      "prototype": "0x801302D0",
+      "size": 64,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

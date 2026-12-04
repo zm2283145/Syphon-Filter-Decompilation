@@ -2112,11 +2112,11 @@ void LevelObjectivesIncomplete(const char * message)
 /* CollisionDetectorCreate: retail 0x8006E438, 108 bytes; prototype 0x8006E7A0 (SIPHON.MAP). */
 int32_t CollisionDetectorCreate(void ** detector, int32_t a, int32_t b)
 {
-    extern void CollisionDetectorInitParams(void *detector, int32_t a, int32_t b);
+    extern int32_t CollisionDetectorInitParams(void * detector_view, const void * params_view, const void * gobj);
     if (detector != 0) {
         *detector = EGSMemMalloc(376);
         if (*detector != 0) {
-            CollisionDetectorInitParams(*detector, a, b);
+            CollisionDetectorInitParams(*detector, (const void *)(uintptr_t)a, (const void *)(uintptr_t)b);
             return 1;
         }
     }
@@ -5839,4 +5839,125 @@ void NPCActionDoneCAS(int16_t id, int32_t action)
         *(int32_t *)(*(uint8_t **)(gobj + 28) + 60) = 0;
         break;
     }
+}
+
+/* CollisionDetectorInitParams: retail 0x8006E28C, 428 bytes; prototype 0x8006E5F4 (SIPHON.MAP). */
+int32_t CollisionDetectorInitParams(void * detector_view, const void * params_view, const void * gobj)
+{
+    typedef struct { int32_t word[4]; } SfCdiQuad;
+    typedef struct {
+        SfAddress frame_00; SfCdiQuad offset_04; int32_t w_14; int32_t pad_18; int32_t w_1c[8];
+        uint8_t move_3c[128]; uint8_t rot_bc[128];
+        int32_t z_13c[3]; int32_t pad_148; int32_t z_14c[3]; int32_t pad_158; int32_t z_15c[3]; int32_t pad_168;
+        int32_t w_16c; int32_t w_170; int32_t z_174;
+    } SfCdiDetector;
+    typedef struct { SfAddress frame_00; SfCdiQuad offset_04; int32_t w_14; int32_t w_18[8]; int32_t w_38; } SfCdiParams;
+    SfVector3 offset;
+    SfOffset4 position;
+    SfOffset4 zero = { { 0, 0, 0, 0 } };
+    SfCdiDetector *det = (SfCdiDetector *)detector_view;
+    SfCdiParams *params = (SfCdiParams *)params_view;
+    if (det == 0)
+        return 0;
+    det->frame_00 = params->frame_00;
+    det->offset_04 = params->offset_04;
+    det->w_14 = params->w_14;
+    det->w_1c[0] = params->w_18[0];
+    det->w_1c[1] = params->w_18[1];
+    det->w_1c[2] = params->w_18[2];
+    det->w_1c[3] = params->w_18[3];
+    det->w_1c[4] = params->w_18[4];
+    det->w_1c[5] = params->w_18[5];
+    det->w_1c[6] = params->w_18[6];
+    det->w_1c[7] = params->w_18[7];
+    EGSFrameTransformPoint((const SfVector3 *)&det->offset_04, det->frame_00, 0, &offset);
+    if (gobj != 0) {
+        MovementGobjGetPosition(gobj, (int32_t *)position.word);
+        offset.word[0] -= position.word[0];
+        offset.word[1] -= position.word[1];
+        offset.word[2] -= position.word[2];
+    }
+    MovementBasicInfoReset((uint32_t)(uintptr_t)det->move_3c, (uint32_t)(uintptr_t)&offset);
+    MovementBasicInfoReset((uint32_t)(uintptr_t)det->rot_bc, (uint32_t)(uintptr_t)&zero);
+    det->z_13c[0] = 0; det->z_13c[1] = 0; det->z_13c[2] = 0;
+    det->z_14c[0] = 0; det->z_14c[1] = 0; det->z_14c[2] = 0;
+    det->z_15c[0] = 0; det->z_15c[1] = 0; det->z_15c[2] = 0;
+    det->w_16c = 0;
+    det->w_170 = params->w_38;
+    det->z_174 = 0;
+    return 1;
+}
+
+/* CobjInit: retail 0x80073E48, 384 bytes; prototype 0x800739BC (SIPHON.MAP). */
+int32_t CobjInit(void)
+{
+    typedef struct SfCiInfo { uint8_t data_00[20]; } SfCiInfo;
+    typedef struct SfCiSector {
+        SfAddress w_00;
+        uint8_t pad_04[0x10];
+        SfAddress w_14;
+        uint8_t b_18;
+        uint8_t b_19;
+        uint8_t b_1a;
+        uint8_t b_1b;
+        uint8_t b_1c;
+        uint8_t pad_1d[3];
+        int32_t w_20;
+        int32_t w_24;
+        int32_t list_28[5];
+    } SfCiSector;
+    extern uint8_t *mCobjInfoUnusedList;
+#ifdef SF_PS1_MATCHING
+    /* retail passes the unused-list address with lui/addiu while the store is gp-relative */
+    extern SfCiInfo cobjInfoAllocation[] __asm__("mCobjInfoAllocation");
+    extern SfCiSector cobjDummyRotBox __asm__("gCobjDummySector_RotBox");
+    extern SfCiSector cobjDummyGobj __asm__("gCobjDummySector_Gobj");
+    extern SfCiSector *terrSector __asm__("gTerrSector");
+    extern uint8_t *cobjUnusedListAddr[] __asm__("SfCobjInfoUnusedListAddr");
+#else
+#define cobjInfoAllocation ((SfCiInfo *)mCobjInfoAllocation)
+#define cobjDummyRotBox (*(SfCiSector *)gCobjDummySector_RotBox)
+#define cobjDummyGobj (*(SfCiSector *)gCobjDummySector_Gobj)
+#define terrSector ((SfCiSector *)gTerrSector)
+#define cobjUnusedListAddr (&mCobjInfoUnusedList)
+#endif
+    extern int32_t gTerrSectorCount;
+    int32_t i;
+    int32_t j;
+
+    mCobjInfoUnusedList = 0;
+    for (i = 1; i < 115; i++) {
+        SfListPrependUnique(cobjInfoAllocation[i].data_00, cobjUnusedListAddr);
+    }
+    cobjDummyRotBox.w_00 = 0;
+    cobjDummyRotBox.w_14 = 0;
+    for (i = 4; i >= 0; i--) {
+        cobjDummyRotBox.list_28[i] = 0;
+    }
+    cobjDummyGobj.w_00 = 0;
+    cobjDummyGobj.w_14 = 0;
+    for (i = 4; i >= 0; i--) {
+        cobjDummyGobj.list_28[i] = 0;
+    }
+    for (i = 0; i < gTerrSectorCount; i++) {
+        terrSector[i].w_14 = terrSector[i].w_00;
+        terrSector[i].b_18 = 3;
+        terrSector[i].b_19 = 1;
+        terrSector[i].b_1a = 0;
+        terrSector[i].b_1b = 0;
+        terrSector[i].w_20 = 0;
+        terrSector[i].b_1c = 0;
+        terrSector[i].w_24 = 0;
+        for (j = 4; j >= 0; j--) {
+            terrSector[i].list_28[j] = 0;
+        }
+    }
+    return 1;
+#ifndef SF_PS1_MATCHING
+#undef cobjInfoAllocation
+#undef cobjDummyRotBox
+#undef cobjDummyGobj
+#undef terrSector
+#undef cobjUnusedListAddr
+#endif
 }

@@ -74,6 +74,9 @@ uint32_t SfRadarPlayerPoly[9];
 uint32_t SfInterfaceChasePoly[9];
 uint32_t exeTickTimerList;
 uint16_t SfParticleDefaultFloor;
+uint8_t *mCobjInfoUnusedList;
+uint8_t mCobjInfoAllocation[2300];
+uint8_t gCobjDummySector_RotBox[64];
 void *losBlocker;
 void (*drawFunc[5])(void *);
 void (*updateFunc[9])(void *);
@@ -644,14 +647,6 @@ void TextStatusMessage(const char * a0, int32_t a1)
     args[0] = (uint32_t)(uintptr_t)a0;
     args[1] = (uint32_t)(uintptr_t)a1;
     (void)sf_draft_call(0x80085D04u, 2u, args);
-}
-void CollisionDetectorInitParams(void * a0, int32_t a1, int32_t a2)
-{
-    uint32_t args[3];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    (void)sf_draft_call(0x8006E28Cu, 3u, args);
 }
 void SysSoundQueueXA(int32_t a0, int32_t a1)
 {
