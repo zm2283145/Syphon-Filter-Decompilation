@@ -94,3 +94,31 @@ uint32_t EGSDeviceFrameRateLastNFrames(int16_t n)
     fps = (uint32_t)(n * rate) / (now - gFrameTicks[index]);
     return (fps > (uint32_t)(rate >> 1)) ? (uint32_t)(rate >> 1) : fps;
 }
+
+/* EGSDeviceControllerRead (SIPHON.MAP; SF2/SF3 match plus SF1's debug assert): hand back the 60-byte
+ * gControllerInfo record of 'port' (asserts and returns 1 when port >= 8). */
+int32_t EGSDeviceControllerRead(void *out_arg, uint32_t port)
+{
+    typedef struct { uint8_t data[60]; } ControllerState;
+    ControllerState **out = out_arg;
+
+    if (port < 8) {
+        *out = &((ControllerState *)gControllerInfo)[port];
+        return 0;
+    }
+    EGSDebugAssert(1, 0, SfEgsdevSourceFile, 692);
+    return 1;
+}
+
+/* EGSDeviceControllerGetStatus (SIPHON.MAP): status byte (first byte) of the port's gControllerInfo record. */
+int32_t EGSDeviceControllerGetStatus(uint32_t port, uint8_t *status)
+{
+    typedef struct { uint8_t data[60]; } ControllerState;
+
+    if (port < 8) {
+        *status = ((ControllerState *)gControllerInfo)[port].data[0];
+        return 0;
+    }
+    EGSDebugAssert(1, 0, SfEgsdevSourceFile, 718);
+    return 1;
+}

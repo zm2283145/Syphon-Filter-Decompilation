@@ -276,3 +276,112 @@ void EGSDisplayCheckInterruptQueue(uint8_t force)
         node = next;
     }
 }
+
+/* EGSDisplayPacketAreaMalloc (SIPHON.MAP; SF2/SF3 match plus SF1's two asserts): take half of an 8-byte-rounded
+ * block from the end of each packet buffer (gPacketAreaSize / gPacketAreaSafeSize shrink, gPacketAreaMallocSize
+ * records the half), move the second buffer pointer and return the zeroed block behind it. */
+void *EGSDisplayPacketAreaMalloc(int32_t size)
+{
+    int32_t half;
+    int32_t *p;
+    int32_t *q;
+    int32_t i;
+
+    DrawSync(0);
+    size = (size + 8) & ~7;
+    half = size >> 1;
+    if (gPacketAreaSize < half)
+        EGSDebugAssert(1, 0, SfEgsdispSourceFile, 2107);
+    if (gPacketAreaMallocSize != 0)
+        EGSDebugAssert(1, 0, SfEgsdispSourceFile, 2108);
+    gPacketAreaMallocSize = half;
+    gPacketAreaSize -= half;
+    gPacketAreaSafeSize -= half;
+    sf_packet_area_end[0] = gOutPacket + gPacketAreaSize;
+    p = (int32_t *)(sf_packet_area_end[0] + gPacketAreaSize);
+    q = p;
+    for (i = 0; i < size >> 2; i++)
+        *q++ = 0;
+    return p;
+}
+
+/* EGSDisplayHMDCache (SIPHON.MAP; SF2/SF3 match plus SF1's asserts): maintain the model's display cache
+ * (hmd+16 -> +32 -> +16: count + 60-byte entries): drop entries whose owner no longer validates, then claim a
+ * free entry for hmd (linking its frame under the entry's frame node) or release hmd's entry. */
+void EGSDisplayHMDCache(uint8_t *hmd, int32_t add)
+{
+    typedef struct { uint8_t *owner; uint8_t *frame; int32_t data; int32_t used; uint8_t pad[44]; } SfHMDCacheEntry;
+    typedef struct { int32_t count; SfHMDCacheEntry *entries; } SfHMDCache;
+    SfHMDCache *cache = *(SfHMDCache **)(*(uint8_t **)(*(uint8_t **)(hmd + 16) + 32) + 16);
+    uint8_t *self = hmd;
+    int32_t i;
+
+    if (cache == 0)
+        EGSDebugAssert(1, 0, SfEgsdispSourceFile, 2485);
+    for (i = 0; i < cache->count; i++) {
+        uint8_t *owner = cache->entries[i].owner;
+        if (owner != 0 && !ValidateHMD(*(uint16_t *)(owner + 20) & 0x3FF))
+            cache->entries[i].owner = 0;
+    }
+    for (i = 0; i < cache->count; i++) {
+        SfHMDCacheEntry *e = &cache->entries[i];
+        if (add) {
+            if (e->owner == 0) {
+                e->owner = hmd;
+                *(uint8_t **)(self + 24) = e->frame;
+                *(int32_t *)(self + 36) = e->data;
+                e->used = 0;
+                EGSFrameAddNode(*(void **)(e->frame + 56), *(void **)(hmd + 12));
+                return;
+            }
+        } else if (e->owner == hmd) {
+            e->owner = 0;
+            *(uint8_t **)(self + 24) = 0;
+            *(int32_t *)(self + 36) = 0;
+            return;
+        }
+    }
+    EGSDebugAssert(1, 0, SfEgsdispSourceFile, 2518);
+}
+
+/* EGSDisplayMalloc (SIPHON.MAP; SF1 form of the SF2 match): allocate the sort info ((gHMDVertTriplets + 4) * 36
+ * bytes), each camera's ordering tables (244-byte cameras; the HMD ordering table before the last one), then split
+ * what is left of size (less 2 KB) into the two packet buffers. Returns the packet count (bytes per buffer / 40),
+ * also stored in gMaxPackets. */
+int32_t EGSDisplayMalloc(int32_t size)
+{
+    int32_t used;
+    int32_t half;
+    int32_t count;
+    int32_t i;
+
+    gInitHeap = 0;
+    used = (gHMDVertTriplets + 4) * 36;
+    gSortInfo[0] = EGSMemMalloc(used);
+    for (i = 0; i < gCameraID; i++) {
+        if (i == gCameraID - 1)
+            used += HMDInitOT();
+        used += EGSDisplayCameraMalloc((uint8_t *)&gCameraArray + i * 244, 0);
+    }
+    half = (size - used - 2048) >> 1;
+    gPacketAreaSize = half & ~7;
+    sfPacketAreaReady = 1;
+    gPacketAreaSafeSize = half & ~7;
+    count = half / 40;
+    sf_packet_area_end[0] = EGSMemMalloc(gPacketAreaSize);
+    gOutPacket = EGSMemMalloc(gPacketAreaSize);
+    gMaxPackets = count;
+    return count;
+}
+
+/* EGSDisplayPacketAreaFree (SIPHON.MAP): give a EGSDisplayPacketAreaMalloc block back to both packet buffers. */
+void EGSDisplayPacketAreaFree(void)
+{
+    if (gPacketAreaMallocSize != 0) {
+        gPacketAreaSize += gPacketAreaMallocSize;
+        gPacketAreaSafeSize += gPacketAreaMallocSize;
+        gPacketAreaMallocSize = 0;
+        sf_packet_area_end[0] = gOutPacket + gPacketAreaSize;
+        DrawSync(0);
+    }
+}

@@ -30,8 +30,20 @@ void SsUtSetReverbDepth(int16_t left, int16_t right) { (void)left; (void)right; 
 int32_t EGSFrameSetRotationMatrix(void *frame, void *reference, void *matrix) { (void)frame; (void)reference; (void)matrix; main_b_calls++; return 0; }
 int32_t EGSFrameSetMatrix(void *frame, void *reference, void *matrix) { (void)frame; (void)reference; (void)matrix; main_b_calls++; return 0; }
 void SoundSeqCallback(int32_t a, int32_t b, int32_t c) { (void)a; (void)b; (void)c; main_b_calls++; }
-void EGSDisplayPacketAreaFree(void) { main_b_calls++; }
 void EGSDisplayDraw(void) { main_b_calls++; }
+const char SfEgshmdSourceFile[12] = "s/egshmd.c";
+int32_t gInfraredColor;
+int32_t gInfraredModes[2];
+uint8_t *gInitHeap;
+int16_t gHMDVertTriplets;
+void *gSortInfo[1];
+int16_t gMaxPackets;
+uint8_t sfPacketAreaReady;
+int32_t EGSDisplayCameraMalloc(uint8_t *camera, int32_t packet_size) { (void)camera; (void)packet_size; main_b_calls++; return 0; }
+uint8_t ValidateHMD(int32_t id) { (void)id; main_b_calls++; return 1; }
+const char SfEgsdispSourceFile[12] = "s/egsdisp.c";
+uint8_t gControllerInfo[480];
+const char SfEgsdevSourceFile[12] = "s/egsdev.c";
 void *gDisplayInterruptList;
 uint8_t sfDisplayInterruptReset;
 uint32_t gDisplayInterruptArray[36];
@@ -131,7 +143,7 @@ SfOrderingTable gOtbl[4];
 SfCameraAnimView gCameraAnim;
 int32_t gPacketAreaMallocSize, gPacketAreaSize, gPacketAreaSafeSize;
 uint8_t *gOutPacket;
-uint8_t *sf_packet_area_end;
+uint8_t *sf_packet_area_end[1];
 
 void EGSDisplaySetupGTE(void *frame) { (void)frame; main_b_calls++; }
 int32_t EGSFastCalculateZ(int32_t x, int32_t y, int32_t z) { (void)x; (void)y; (void)z; main_b_calls++; return 0; }

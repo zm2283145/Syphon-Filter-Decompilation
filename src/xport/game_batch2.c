@@ -246,7 +246,7 @@ sint32 sub_80036A1C(sint32 a1)
         w_u32((uint32)a1 + 372u, 0u);
         goto LABEL_34;
     }
-    sub_800D84E8(SF_DRAFT_PTR(uint32, sf_draft_guest_address(&v133)), 0);
+    sf_EGSDeviceControllerRead(SF_DRAFT_PTR(uint32, sf_draft_guest_address(&v133)), 0);
     v9 = (sint32)r_u32((uint32)a1 + 32u);
     v10 = (sint32)((uint32)v133 + 4u);
     v11 = (sint32)(((uint32)v133 + 4u) & 3u);

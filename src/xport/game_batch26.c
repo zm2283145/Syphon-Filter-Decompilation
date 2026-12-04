@@ -80,7 +80,7 @@ sint32 sub_80039410(sint32 a1)
     unsigned int v16;
     int v17;
     uint8 *v19;
-    sub_800D84E8(SF_DRAFT_PTR(uint32, sf_draft_guest_address(&v19)), 0);
+    sf_EGSDeviceControllerRead(SF_DRAFT_PTR(uint32, sf_draft_guest_address(&v19)), 0);
     v3 = 0;
     if (*SF_DRAFT_PTR(uint16, (SF_DRAFT_GP + 630)) != *((uint16 *)v19 + 2))
     {
@@ -732,7 +732,7 @@ void sub_800D3EF4(sint32 record_count, sint32 vertical_radius, uint32 packed_xy0
     } while (index != (uint32)record_count);
 }
 
-/* sub_800CBA34 moved unchanged to s/egsdisp.c; direct compiled assertion path. */
+/* sf_EGSDisplayHMDCache moved unchanged to s/egsdisp.c; direct compiled assertion path. */
 
 uint32 sub_80086830()
 {

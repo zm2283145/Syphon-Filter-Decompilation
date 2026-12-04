@@ -1003,50 +1003,6 @@ uint32 sub_80086EA0(uint32 a1, uint32 a2)
     return (v5 << 8) | v22;
 }
 
-uint32 sub_800CB000(sint32 a1)
-{
-    FUNCTION_MARKER(0x800CB000u, "SCUS_942.40");
-    uint32 used = 36u * (uint32)((sint32)(sint16)r_u16(SF_DRAFT_GP + 3290u) + 4);
-    uint32 count;
-    uint32 index = 0u;
-    uint32 record = 0x8012D698u;
-    uint32 remaining;
-    uint32 block_size;
-    sint32 half;
-    sint32 capacity;
-    uint32 allocation;
-
-    w_u32(SF_DRAFT_GP + 2120u, 0u);
-    allocation = sf_EGSMemMalloc(used);
-    count = r_u16(SF_DRAFT_GP + 2020u);
-    w_u32(0x800D304Cu, allocation);
-    if (count)
-    {
-        do
-        {
-            if (index == count - 1u)
-                used += (uint32)sub_800CFC08();
-            used += (uint32)sub_800CAED0(record, 0);
-            count = r_u16(SF_DRAFT_GP + 2020u);
-            ++index;
-            record += 244u;
-        } while (index < count);
-    }
-    remaining = (uint32)a1 - used - 2048u;
-    half = (sint32)remaining >> 1;
-    block_size = (uint32)half & 0xFFFFFFF8u;
-    w_u32(SF_DRAFT_GP + 2108u, block_size);
-    w_u8(SF_DRAFT_GP + 3260u, 1u);
-    w_u32(SF_DRAFT_GP + 2112u, block_size);
-    capacity = half / 40;
-    allocation = sf_EGSMemMalloc(block_size);
-    w_u32(0x801168BCu, allocation);
-    allocation = sf_EGSMemMalloc(r_u32(SF_DRAFT_GP + 2108u));
-    w_u32(SF_DRAFT_GP + 3152u, allocation);
-    w_u16(SF_DRAFT_GP + 3328u, (uint16)capacity);
-    return (uint32)capacity;
-}
-
 sint32 sub_800CD90C(uint32 arg0)
 {
     uint32 index, rectangle, changed = 0u;

@@ -3691,7 +3691,7 @@ uint32 sub_80065FA0(sint32 identity)
                 if (r_s16(value + 20u * definition) == 28 && r_s16(r_u32(entity + 24u) + 8u) <= 0)
                     sf_draft_call(0x8008D6E8u, 1u, &entity);
             }
-            sub_800CBA34(r_u32(entity + 8u), 0);
+            sf_EGSDisplayHMDCache(r_u32(entity + 8u), 0);
             sub_80048A70((sint32)entity);
             sub_80045F84((sint32)entity, 0u);
             sub_80073DF8((sint32)entity);
@@ -5216,18 +5216,6 @@ uint32 sub_800CDE04(void)
 }
 
 /* Verified canonical sf_EGSDisplayGetAnimSector is retained in recovered/main_b_guest.c. */
-
-uint32 sub_800CFC9C(void)
-{
-    fprintf(stderr, "Untranslated native boundary sub_800CFC9C (SCUS_942.40)\n");
-    abort();
-}
-
-uint32 sf_EGSDisplayInfraredOff(void)
-{
-    fprintf(stderr, "Untranslated native boundary sub_800CFD84 (SCUS_942.40)\n");
-    abort();
-}
 
 uint32 sf_Fooble(void)
 {

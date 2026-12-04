@@ -1015,7 +1015,7 @@ void sub_80015E80(uint32 a1, sint32 a2)
                     sf_EGSMemSetHeap((*SF_DRAFT_PTR(uint32, 0x80115CD4u)));
                     sub_800CDB80();
                     v5 = sf_EGSMemAvail();
-                    sub_800CB000(v5);
+                    sf_EGSDisplayMalloc(v5);
                 }
             }
             break;

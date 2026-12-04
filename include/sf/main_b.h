@@ -204,7 +204,7 @@ extern int32_t gPacketAreaMallocSize;
 extern int32_t gPacketAreaSize;
 extern int32_t gPacketAreaSafeSize;
 extern uint8_t *gOutPacket;
-extern uint8_t *sf_packet_area_end;
+extern uint8_t *sf_packet_area_end[]; /* unsized: EGSDisplayPacketAreaMalloc stores it with lui/sw */
 
 void StopAllSoundsInBlock(SfSoundBlock *block);
 int32_t SsVabClose(int16_t vab);
@@ -683,4 +683,30 @@ extern uint8_t sfDisplayInterruptListAddr[]; /* AUTHORED address-only alias of g
 #define sfDisplayInterruptListAddr ((uint8_t *)&gDisplayInterruptList)
 #endif
 void EGSDisplayCheckInterruptQueue(uint8_t force);
+extern uint8_t gControllerInfo[]; /* SF2/SF3 SYPHON.MAP name: 8 x 60-byte controller records */
+extern const char SfEgsdevSourceFile[]; /* AUTHORED: "s/egsdev.c" assert file string */
+void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
+int32_t EGSDeviceControllerRead(void *out_arg, uint32_t port);
+int32_t EGSDeviceControllerGetStatus(uint32_t port, uint8_t *status);
+extern const char SfEgsdispSourceFile[]; /* AUTHORED: "s/egsdisp.c" assert file string */
+void *EGSDisplayPacketAreaMalloc(int32_t size);
+uint8_t ValidateHMD(int32_t id); /* SF2/SF3 SYPHON.MAP name, main-a range */
+void EGSDisplayHMDCache(uint8_t *hmd, int32_t add);
+extern uint8_t *gInitHeap;
+extern int16_t gHMDVertTriplets;
+extern void *gSortInfo[]; /* word inside the hand-written display module, reached with lui */
+extern int16_t gMaxPackets;
+extern uint8_t sfPacketAreaReady; /* AUTHORED (no SIPHON.MAP pairing) */
+int32_t EGSDisplayCameraMalloc(uint8_t *camera, int32_t packet_size);
+int32_t EGSDisplayMalloc(int32_t size);
+extern const char SfEgshmdSourceFile[]; /* AUTHORED: "s/egshmd.c" assert file string */
+extern int32_t gInfraredColor;
+extern int32_t gInfraredModes[];
+typedef struct SfImageView { int32_t unknown_00; int32_t active_04; int32_t unknown_08; uint32_t data_0c; uint8_t unknown_10[48]; int32_t unknown_40; } SfImageView; /* AUTHORED 68-byte view of a gImages entry */
+#ifdef SF_PS1_MATCHING
+extern SfImageView sfImagesView[5] __asm__("gImages"); /* typed view: EGSDisplayInfraredOn indexes it directly */
+#else
+#define sfImagesView ((SfImageView *)(void *)gImages)
+#endif
+void EGSDisplayInfraredOn(SfInfraredPacket *packet, int32_t mode);
 #endif

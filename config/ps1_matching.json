@@ -36,6 +36,89 @@
   "assembler_version": "2.77",
   "functions": [
     {
+      "name": "EGSDisplayInfraredOn",
+      "address": "0x800CFC9C",
+      "size": 232,
+      "target_sha256": "e8422e6c174ec7047d711d81adeef5a36d0fc6fc8a4abc77ad940b56631f62d8",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDisplayInfraredOff",
+      "address": "0x800CFD84",
+      "size": 44,
+      "target_sha256": "485f17852dfda0db9638337c53336197e03bbd67bd709de3c6384be39a2a6b53",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "EGSDisplayPacketAreaFree",
+      "address": "0x800CB1FC",
+      "size": 84,
+      "target_sha256": "614308d576ed90a6aa13c778e99f29112a9ef4a400f24e606b75ba93a8809b1a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDisplayMalloc",
+      "address": "0x800CB000",
+      "size": 280,
+      "target_sha256": "cafef2247f0bad16f6698ef992f12dfa96665ff639830c0bd49ae7a2c9298c57",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDisplayHMDCache",
+      "address": "0x800CBA34",
+      "size": 420,
+      "target_sha256": "f19e8b6ef2bd4d7cc76163f742abce0979d11c0fe3372e2cbad6103178047cb8",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSDisplayPacketAreaMalloc",
+      "address": "0x800CB118",
+      "size": 228,
+      "target_sha256": "ae11464439975864f4bd71a81e4c081b0a5b9c16b39c06e9ae217a01990cd34e",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDeviceControllerGetStatus",
+      "address": "0x800D8548",
+      "size": 96,
+      "target_sha256": "81432cd2a0c39ff88cc04fddf570bc87de69bd6c793f3dfef99dfbe611659376",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDeviceControllerRead",
+      "address": "0x800D84E8",
+      "size": 96,
+      "target_sha256": "ca683b3fe55e00132fa06fcec268323e750bf86495f93c9fb03d45f80ba9db4e",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "compiler_extra_flags": [
+        "-fno-schedule-insns"
+      ]
+    },
+    {
       "name": "EGSDisplayCheckInterruptQueue",
       "address": "0x800C8BB0",
       "size": 220,
@@ -6670,6 +6753,18 @@
   ],
   "external_functions": [
     {
+      "name": "EGSDisplayCameraMalloc",
+      "address": "0x800CAED0",
+      "status": "unverified dependency",
+      "identity_evidence": "SIPHON.MAP EGSDisplayCameraMalloc (proto 0x800C56C8) (main-b)"
+    },
+    {
+      "name": "ValidateHMD",
+      "address": "0x80016A14",
+      "status": "unverified dependency",
+      "identity_evidence": "SF2/SF3 SYPHON.MAP ValidateHMD (no SIPHON.MAP entry); called by EGSDisplayHMDCache with an HMD id (main-b)"
+    },
+    {
       "name": "OuterProduct12",
       "address": "0x800EBA78",
       "status": "unverified dependency",
@@ -8277,6 +8372,86 @@
   "global_pointer": "0x80115C68",
   "prototype_global_pointer": "0x8010F600",
   "global_symbols": [
+    {
+      "name": "gInfraredModes",
+      "address": "0x80116544",
+      "size": 8,
+      "identity_evidence": "SIPHON.MAP gInfraredModes (proto 0x8010FE98 paired by EGSDisplayInfraredOn) (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gInfraredColor",
+      "address": "0x80116B28",
+      "size": 4,
+      "identity_evidence": "SIPHON.MAP gInfraredColor (proto 0x80110434 paired by EGSDisplayInfraredOn) (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfEgshmdSourceFile",
+      "address": "0x800138D0",
+      "size": 12,
+      "identity_evidence": "AUTHORED name: the s/egshmd.c source-file string passed to EGSDebugAssert (no SIPHON.MAP symbol). Access view only; no Data matching credit (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "sfPacketAreaReady",
+      "address": "0x80116924",
+      "size": 1,
+      "identity_evidence": "AUTHORED name (no SIPHON.MAP pairing): flag EGSDisplayMalloc sets once the packet buffers exist (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "access_width": 1
+    },
+    {
+      "name": "gMaxPackets",
+      "address": "0x80116968",
+      "size": 2,
+      "identity_evidence": "SIPHON.MAP gMaxPackets (proto 0x801102B8 paired by EGSDisplayMalloc) (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "access_width": 2
+    },
+    {
+      "name": "gSortInfo",
+      "address": "0x800D304C",
+      "size": 4,
+      "identity_evidence": "SIPHON.MAP gSortInfo (proto 0x800CD2F8 paired by EGSDisplayMalloc; word inside the hand-written display module) (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gHMDVertTriplets",
+      "address": "0x80116942",
+      "size": 2,
+      "identity_evidence": "SIPHON.MAP gHMDVertTriplets (proto 0x8011029A paired by EGSDisplayMalloc) (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "access_width": 2
+    },
+    {
+      "name": "gInitHeap",
+      "address": "0x801164B0",
+      "size": 4,
+      "identity_evidence": "SIPHON.MAP gInitHeap (proto 0x8010FE08 paired by EGSDisplayCameraMalloc/EGSDisplayMalloc gp refs) (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfEgsdispSourceFile",
+      "address": "0x800138A4",
+      "size": 12,
+      "identity_evidence": "AUTHORED name: the s/egsdisp.c source-file string passed to EGSDebugAssert (no SIPHON.MAP symbol). Access view only; no Data matching credit (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfEgsdevSourceFile",
+      "address": "0x800138DC",
+      "size": 12,
+      "identity_evidence": "AUTHORED name: the s/egsdev.c source-file string passed to EGSDebugAssert (no SIPHON.MAP symbol). Access view only; no Data matching credit (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gControllerInfo",
+      "address": "0x80122478",
+      "size": 480,
+      "identity_evidence": "SF2/SF3 SYPHON.MAP name (no SIPHON.MAP symbol; proto 0x80122684): 8 x 60-byte controller records read by EGSDeviceControllerRead/GetStatus (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
     {
       "name": "sfLevelSerial",
       "address": "0x8012D734",

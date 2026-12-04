@@ -957,7 +957,7 @@ void sub_80057EF0(sint32 a1, sint32 a2, sint32 a3, sint16 a4)
 
 // FUNCTION_MARKER 0x800CB118u 0x800cb118
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-/* sub_800CB118 moved unchanged to s/egsdisp.c; direct compiled assertion path. */
+/* sf_EGSDisplayPacketAreaMalloc moved unchanged to s/egsdisp.c; direct compiled assertion path. */
 
 // FUNCTION_MARKER 0x800D7854u 0x800d7854
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */

@@ -3203,3 +3203,231 @@ void sf_EGSDisplayCheckInterruptQueue(uint8 force)
         node = next;
     }
 }
+
+uint32 sf_EGSDeviceControllerRead(uint32 *output, uint32 port)
+{
+    uint32 args[4];
+
+    FUNCTION_MARKER(0x800D84E8u, "SCUS_942.40");
+    if (port < 8u) {
+        *output = 0x80122478u + 60u * port; /* gControllerInfo */
+        return 0u;
+    }
+    args[0] = 1u;
+    args[1] = 0u;
+    args[2] = 0x800138DCu; /* "s/egsdev.c" */
+    args[3] = 692u;
+    sf_draft_call(0x800DDC34u, 4u, args); /* EGSDebugAssert */
+    return 1u;
+}
+
+uint32 sf_EGSDeviceControllerGetStatus(uint32 port, uint32 status)
+{
+    uint32 args[4];
+
+    FUNCTION_MARKER(0x800D8548u, "SCUS_942.40");
+    if (port < 8u) {
+        *SF_DRAFT_PTR(uint8, status) = *SF_DRAFT_PTR(uint8, 0x80122478u + 60u * port); /* gControllerInfo */
+        return 0u;
+    }
+    args[0] = 1u;
+    args[1] = 0u;
+    args[2] = 0x800138DCu; /* "s/egsdev.c" */
+    args[3] = 718u;
+    sf_draft_call(0x800DDC34u, 4u, args); /* EGSDebugAssert */
+    return 1u;
+}
+
+sint32 sf_EGSDisplayPacketAreaMalloc(sint32 a1)
+{
+    sint32 size;
+    sint32 half;
+    sint32 area;
+    sint32 i;
+    uint32 end;
+    uint32 block;
+    uint32 args[4];
+
+    FUNCTION_MARKER(0x800CB118u, "SCUS_942.40");
+    args[0] = 0u;
+    sf_draft_call(0x800E5000u, 1u, args); /* DrawSync */
+    size = (a1 + 8) & ~7;
+    half = size >> 1;
+    args[0] = 1u;
+    args[1] = 0u;
+    args[2] = 0x800138A4u; /* "s/egsdisp.c" */
+    if (*SF_DRAFT_PTR(sint32, 0x801164A4u) < half) { /* gPacketAreaSize */
+        args[3] = 2107u;
+        sf_draft_call(0x800DDC34u, 4u, args); /* EGSDebugAssert */
+    }
+    if (*SF_DRAFT_PTR(sint32, 0x801164ACu) != 0) { /* gPacketAreaMallocSize */
+        args[0] = 1u;
+        args[1] = 0u;
+        args[2] = 0x800138A4u;
+        args[3] = 2108u;
+        sf_draft_call(0x800DDC34u, 4u, args); /* EGSDebugAssert */
+    }
+    *SF_DRAFT_PTR(sint32, 0x801164ACu) = half;
+    area = *SF_DRAFT_PTR(sint32, 0x801164A4u) - half;
+    *SF_DRAFT_PTR(sint32, 0x801164A4u) = area;
+    *SF_DRAFT_PTR(sint32, 0x801164A8u) -= half; /* gPacketAreaSafeSize */
+    end = *SF_DRAFT_PTR(uint32, 0x801168B8u) + (uint32)area; /* gOutPacket */
+    *SF_DRAFT_PTR(uint32, 0x801168BCu) = end; /* sf_packet_area_end */
+    block = end + (uint32)area;
+    for (i = 0; i < size >> 2; i++)
+        *SF_DRAFT_PTR(uint32, block + 4u * (uint32)i) = 0u;
+    return (sint32)block;
+}
+
+sint32 sf_EGSDisplayHMDCache(uint32 a1, sint32 a2)
+{
+    uint32 hmd = a1;
+    uint32 cache;
+    uint32 entries;
+    uint32 e;
+    uint32 owner;
+    uint32 args[4];
+    sint32 i;
+
+    FUNCTION_MARKER(0x800CBA34u, "SCUS_942.40");
+    cache = *SF_DRAFT_PTR(uint32, *SF_DRAFT_PTR(uint32, *SF_DRAFT_PTR(uint32, hmd + 16u) + 32u) + 16u);
+    if (cache == 0u) {
+        args[0] = 1u;
+        args[1] = 0u;
+        args[2] = 0x800138A4u; /* "s/egsdisp.c" */
+        args[3] = 2485u;
+        sf_draft_call(0x800DDC34u, 4u, args); /* EGSDebugAssert */
+    }
+    for (i = 0; i < *SF_DRAFT_PTR(sint32, cache); i++) {
+        entries = *SF_DRAFT_PTR(uint32, cache + 4u);
+        owner = *SF_DRAFT_PTR(uint32, entries + 60u * (uint32)i);
+        if (owner != 0u) {
+            args[0] = (uint32)(*SF_DRAFT_PTR(uint16, owner + 20u) & 0x3FFu);
+            if ((sf_draft_call(0x80016A14u, 1u, args) & 0xFFu) == 0u) /* ValidateHMD */
+                *SF_DRAFT_PTR(uint32, *SF_DRAFT_PTR(uint32, cache + 4u) + 60u * (uint32)i) = 0u;
+        }
+    }
+    for (i = 0; i < *SF_DRAFT_PTR(sint32, cache); i++) {
+        e = *SF_DRAFT_PTR(uint32, cache + 4u) + 60u * (uint32)i;
+        if (a2 != 0) {
+            if (*SF_DRAFT_PTR(uint32, e) == 0u) {
+                *SF_DRAFT_PTR(uint32, e) = hmd;
+                *SF_DRAFT_PTR(uint32, hmd + 24u) = *SF_DRAFT_PTR(uint32, e + 4u);
+                *SF_DRAFT_PTR(uint32, hmd + 36u) = *SF_DRAFT_PTR(uint32, e + 8u);
+                *SF_DRAFT_PTR(uint32, e + 12u) = 0u;
+                args[0] = *SF_DRAFT_PTR(uint32, *SF_DRAFT_PTR(uint32, e + 4u) + 56u);
+                args[1] = *SF_DRAFT_PTR(uint32, hmd + 12u);
+                sf_draft_call(0x800DB730u, 2u, args); /* EGSFrameAddNode */
+                return 0;
+            }
+        } else if (*SF_DRAFT_PTR(uint32, e) == hmd) {
+            *SF_DRAFT_PTR(uint32, e) = 0u;
+            *SF_DRAFT_PTR(uint32, hmd + 24u) = 0u;
+            *SF_DRAFT_PTR(uint32, hmd + 36u) = 0u;
+            return 0;
+        }
+    }
+    args[0] = 1u;
+    args[1] = 0u;
+    args[2] = 0x800138A4u;
+    args[3] = 2518u;
+    sf_draft_call(0x800DDC34u, 4u, args); /* EGSDebugAssert */
+    return 0;
+}
+
+uint32 sf_EGSDisplayMalloc(sint32 a1)
+{
+    sint32 used;
+    sint32 half;
+    sint32 count;
+    sint32 i;
+    sint32 cameras;
+    uint32 args[2];
+
+    FUNCTION_MARKER(0x800CB000u, "SCUS_942.40");
+    *SF_DRAFT_PTR(uint32, 0x801164B0u) = 0u; /* gInitHeap */
+    used = (*SF_DRAFT_PTR(sint16, 0x80116942u) + 4) * 36; /* gHMDVertTriplets */
+    args[0] = (uint32)used;
+    *SF_DRAFT_PTR(uint32, 0x800D304Cu) = sf_draft_call(0x800DE414u, 1u, args); /* gSortInfo = EGSMemMalloc */
+    for (i = 0; i < (sint32)*SF_DRAFT_PTR(uint16, 0x8011644Cu); i++) { /* gCameraID */
+        cameras = (sint32)*SF_DRAFT_PTR(uint16, 0x8011644Cu);
+        if (i == cameras - 1)
+            used += (sint32)sf_draft_call(0x800CFC08u, 0u, args); /* HMDInitOT */
+        args[0] = 0x8012D698u + 244u * (uint32)i; /* gCameraArray */
+        args[1] = 0u;
+        used += (sint32)sf_draft_call(0x800CAED0u, 2u, args); /* EGSDisplayCameraMalloc */
+    }
+    half = (a1 - used - 2048) >> 1;
+    *SF_DRAFT_PTR(sint32, 0x801164A4u) = half & ~7; /* gPacketAreaSize */
+    *SF_DRAFT_PTR(uint8, 0x80116924u) = 1u; /* sfPacketAreaReady */
+    *SF_DRAFT_PTR(sint32, 0x801164A8u) = half & ~7; /* gPacketAreaSafeSize */
+    count = half / 40;
+    args[0] = (uint32)(half & ~7);
+    *SF_DRAFT_PTR(uint32, 0x801168BCu) = sf_draft_call(0x800DE414u, 1u, args); /* sf_packet_area_end */
+    args[0] = (uint32)*SF_DRAFT_PTR(sint32, 0x801164A4u);
+    *SF_DRAFT_PTR(uint32, 0x801168B8u) = sf_draft_call(0x800DE414u, 1u, args); /* gOutPacket */
+    *SF_DRAFT_PTR(sint16, 0x80116968u) = (sint16)count; /* gMaxPackets */
+    return (uint32)count;
+}
+
+void sf_EGSDisplayPacketAreaFree(void)
+{
+    sint32 malloc_size;
+    sint32 size;
+    uint32 args[1];
+
+    FUNCTION_MARKER(0x800CB1FCu, "SCUS_942.40");
+    malloc_size = *SF_DRAFT_PTR(sint32, 0x801164ACu); /* gPacketAreaMallocSize */
+    if (malloc_size != 0) {
+        size = *SF_DRAFT_PTR(sint32, 0x801164A4u) + malloc_size; /* gPacketAreaSize */
+        *SF_DRAFT_PTR(sint32, 0x801164A8u) += malloc_size; /* gPacketAreaSafeSize */
+        *SF_DRAFT_PTR(sint32, 0x801164ACu) = 0;
+        *SF_DRAFT_PTR(uint32, 0x801168BCu) = *SF_DRAFT_PTR(uint32, 0x801168B8u) + (uint32)size; /* sf_packet_area_end */
+        *SF_DRAFT_PTR(sint32, 0x801164A4u) = size;
+        args[0] = 0u;
+        sf_draft_call(0x800E5000u, 1u, args); /* DrawSync */
+    }
+}
+
+uint32 sf_EGSDisplayInfraredOff(uint32 packet)
+{
+    FUNCTION_MARKER(0x800CFD84u, "SCUS_942.40");
+    *SF_DRAFT_PTR(uint16, packet + 6u) &= 0xFFEFu;
+    sf_EGSDisplayPacketAreaFree();
+    return 0u;
+}
+
+uint32 sf_EGSDisplayInfraredOn(uint32 packet, sint32 mode)
+{
+    uint32 mem;
+    uint32 args[4];
+    sint32 i;
+
+    FUNCTION_MARKER(0x800CFC9Cu, "SCUS_942.40");
+    mem = (uint32)sf_EGSDisplayPacketAreaMalloc(40000);
+    args[0] = 1u;
+    args[1] = 0u;
+    args[2] = 0x800138D0u; /* "s/egshmd.c" */
+    if (mem == 0u) {
+        args[3] = 262u;
+        sf_draft_call(0x800DDC34u, 4u, args); /* EGSDebugAssert */
+    }
+    if (mode >= 2) {
+        args[0] = 1u;
+        args[1] = 0u;
+        args[2] = 0x800138D0u;
+        args[3] = 263u;
+        sf_draft_call(0x800DDC34u, 4u, args);
+    }
+    *SF_DRAFT_PTR(uint16, packet + 6u) |= 0x10u;
+    *SF_DRAFT_PTR(sint32, 0x80116B28u) = *SF_DRAFT_PTR(sint32, 0x80116544u + 4u * (uint32)mode); /* gInfraredColor = gInfraredModes[mode] */
+    for (i = 0; i < 5; i++) {
+        uint32 image = 0x8012DFD8u + 68u * (uint32)i; /* gImages */
+        *SF_DRAFT_PTR(uint32, image + 12u) = mem;
+        mem += 8000u;
+        *SF_DRAFT_PTR(uint32, image + 4u) = 0u;
+        *SF_DRAFT_PTR(uint32, image + 64u) = 0u;
+    }
+    *SF_DRAFT_PTR(uint32, 0x80116538u) = 0u; /* gImagePtr */
+    return 0u;
+}

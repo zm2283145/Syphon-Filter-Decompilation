@@ -39,7 +39,7 @@ uint32 sf_EGSDeviceGraphicsGetResolution(uint16 *screen_x, uint16 *screen_y);
 uint32 sub_800D7AAC(void);
 sint32 sub_800D7AEC(sint32 a1, uint32 a2, sint32 a3);
 uint32 sub_800D837C(void);
-uint32 sub_800D84E8(uint32 *output, uint32 port);
+uint32 sf_EGSDeviceControllerRead(uint32 *output, uint32 port);
 void sub_800D85A8(uint32 index);
 sint32 sub_800D85BC(sint32 a1, uint32 a2, uint32 a3);
 sint32 sub_800D87E0(void);
@@ -344,7 +344,7 @@ sint32 sf_callbacks_page_5(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800D84E8u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_800D84E8(SF_DRAFT_PTR(uint32, args[0]), (uint32)args[1]);
+        *result = (uint32)sf_EGSDeviceControllerRead(SF_DRAFT_PTR(uint32, args[0]), (uint32)args[1]);
         return 1;
     case 0x800D85A8u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);

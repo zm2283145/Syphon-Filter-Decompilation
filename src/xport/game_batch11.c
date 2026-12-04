@@ -252,7 +252,7 @@ sint32 sub_80034C30(sint32 entity_index)
     result = r_u32(SF_ADDR_gSystemTick) < 4u;
     if (result || !actor)
         return (sint32)result;
-    sub_800D84E8(&pad, 0u);
+    sf_EGSDeviceControllerRead(&pad, 0u);
     if (r_u8(0x80116AF0u))
     {
         result = r_u32(0x801169C4u);
