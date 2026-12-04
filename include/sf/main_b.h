@@ -165,7 +165,8 @@ void EGSAnimGunFlash(SfGunFlashOwner *owner, int32_t a1, uint32_t color);
 
 
 typedef struct SfSoundBlock {
-    uint8_t unknown_00[8];
+    uint8_t unknown_00[4];
+    uint32_t tones_address_04;
     int32_t vab_08;
     uint8_t count_0c;
 } SfSoundBlock;
@@ -837,4 +838,20 @@ void PadInitDirect(uint8_t *pad1, uint8_t *pad2);
 void PadStartCom(void);
 int32_t EGSDeviceGraphicsReset(int32_t mode);
 int32_t EGSDeviceControllerInit(void);
+void ReleaseXA(SfXABlock *block);
+void EGSMemFree(uint32_t address);
+void EGSMemRegisterVariableOverlayEnd(uint32_t address);
+extern int16_t gStereoMode;
+void SsSetMono(void);
+void SsSetStereo(void);
+void SetStereoMode(int32_t value);
+int32_t GetStereoMode(void);
+#ifdef SF_PS1_MATCHING
+#define SF_SOUND_PTR(address) ((void *)(uintptr_t)(address))
+#else
+#define SF_SOUND_PTR(address) sf_stream_native_pointer((uintptr_t)(address))
+#endif
+int16_t GetSoundVol(void *block, int16_t index, int16_t which);
+int16_t GetSoundVolByID(int32_t id, int16_t index, int16_t which);
+int16_t GetSoundVolByNum(uint32_t bank, int16_t index, int16_t which);
 #endif

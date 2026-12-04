@@ -36,6 +36,78 @@
   "assembler_version": "2.77",
   "functions": [
     {
+      "name": "GetSoundVol",
+      "address": "0x800C19D0",
+      "size": 200,
+      "target_sha256": "da1995848d7ad7c39da6e3b2233e5686291eaff7663230032841c2466f4a1ff4",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "GetSoundVolByNum",
+      "address": "0x800C1AF8",
+      "size": 92,
+      "target_sha256": "1aa5ab73cf375c1ab46c4b206b9fe44cd59e1367173831cb90f7e3f31b046388",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "GetSoundVolByID",
+      "address": "0x800C1A98",
+      "size": 96,
+      "target_sha256": "a4feb04d3da94076e3d8ff18ea0cec0de054abd2359ea794ca6635729a2784e9",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "GetStereoMode",
+      "address": "0x800C3AD0",
+      "size": 12,
+      "target_sha256": "cc798e52155fcdfe261d2597ff1530c64a9f63f4d53dabfca1300b20aaa3a250",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "SetStereoMode",
+      "address": "0x800C3A8C",
+      "size": 68,
+      "target_sha256": "51318c9b278e44f9a8a257bd33cfc0819e705d83c22388c0aabbc65aafda412a",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSMemRegisterVariableOverlayEnd",
+      "address": "0x800DE3B4",
+      "size": 72,
+      "target_sha256": "2dee9ed8d9e0e1e7688b1b67df24be339c68116492732423dcb7696363a156d7",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSMemFree",
+      "address": "0x800DE4A4",
+      "size": 72,
+      "target_sha256": "6313cf2b92829c175f115a0cd89ad116692c34e5b15dfed09df715e02e71c503",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "ReleaseXA",
+      "address": "0x800BF108",
+      "size": 60,
+      "target_sha256": "0cba38a478b3304301c6e73e56c767d05598b9c7d0aee72ae962feb1b4b41948",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
       "name": "EGSDeviceControllerInit",
       "address": "0x800D7AAC",
       "size": 64,
@@ -8408,6 +8480,18 @@
   ],
   "external_functions": [
     {
+      "name": "SsSetStereo",
+      "address": "0x800FDB84",
+      "status": "unverified dependency",
+      "identity_evidence": "Paired SIPHON.MAP caller and SDK entrypoints"
+    },
+    {
+      "name": "SsSetMono",
+      "address": "0x800FDB74",
+      "status": "unverified dependency",
+      "identity_evidence": "Paired SIPHON.MAP caller and SDK entrypoints"
+    },
+    {
       "name": "PadStartCom",
       "address": "0x800FF454",
       "status": "unverified dependency",
@@ -9824,11 +9908,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "SetStereoMode",
-      "address": "0x800C3A8C",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "strlen",
       "address": "0x800EC8A4",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -10217,6 +10296,21 @@
   "global_pointer": "0x80115C68",
   "prototype_global_pointer": "0x8010F600",
   "global_symbols": [
+    {
+      "name": "gStereoMode",
+      "address": "0x801163C0",
+      "size": 2,
+      "identity_evidence": "SIPHON.MAP names the signed halfword written by SetStereoMode and read by the adjacent GetStereoMode.",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "access_width": 2
+    },
+    {
+      "name": "SfEgsmemSourceFile",
+      "address": "0x800139C8",
+      "size": 11,
+      "identity_evidence": "Authored label for the NUL-terminated s/egsmem.c string used by both assertions.",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
     {
       "name": "MemCardInit",
       "address": "0x8013F4E0",

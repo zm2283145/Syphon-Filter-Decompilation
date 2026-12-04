@@ -365,3 +365,69 @@ void StopXA(void)
         sub_800C6264();
     }
 }
+
+/* SIPHON.MAP ReleaseXA and gXABlock. Release the first slot holding this block. */
+void ReleaseXA(SfXABlock *block)
+{
+    int32_t index;
+    for (index = 0; index < 6; index++) {
+        if (gXABlock[index] == block) {
+            gXABlock[index] = 0;
+            break;
+        }
+    }
+}
+
+void SetStereoMode(int32_t value)
+{
+    int16_t mode = (int16_t)value;
+    gStereoMode = mode;
+    if (mode == 1)
+        SsSetStereo();
+    else
+        SsSetMono();
+}
+
+int32_t GetStereoMode(void)
+{
+    return gStereoMode;
+}
+
+int16_t GetSoundVol(void *block, int16_t index, int16_t which)
+{
+    typedef struct { uint16_t flags; uint8_t reserved_02[7]; uint8_t volume_09; uint8_t reserved_0a[2]; uint8_t volume_0c; uint8_t reserved_0d[11]; } SfToneVolume;
+    SfToneVolume *tones;
+
+    if (index == -1)
+        return -1;
+    if (((SfSoundBlock *)block)->count_0c - 1 < index)
+        return 0;
+    tones = (SfToneVolume *)SF_SOUND_PTR(((SfSoundBlock *)block)->tones_address_04);
+    if ((tones[index].flags & 0x1F) == 11) {
+        index++;
+        which = -1;
+    }
+    switch (which) {
+    case -1:
+        return tones[index].volume_0c;
+    case -2:
+        return tones[index].volume_09;
+    }
+    return 0;
+}
+
+int16_t GetSoundVolByID(int32_t id, int16_t a, int16_t b)
+{
+    uint32_t block = FindSoundBlockByID(id);
+
+    if (block == 0)
+        return 0;
+    return GetSoundVol(SF_SOUND_PTR(block), a, b);
+}
+
+int16_t GetSoundVolByNum(uint32_t num, int16_t a, int16_t b)
+{
+    if (num < 16 && gVabBlock[num] != 0)
+        return GetSoundVol(SF_SOUND_PTR(gVabBlock[num]), a, b);
+    return -1;
+}

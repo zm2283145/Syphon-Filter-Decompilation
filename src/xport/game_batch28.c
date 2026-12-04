@@ -1284,29 +1284,6 @@ sint32 sub_800CA618(void)
     return sf_DrawSync(0);
 }
 
-sint32 sf_GetSoundVol(sint32 a1, uint32 a2, sint32 a3)
-{
-    uint32 bank = (uint32)a1, entries;
-    sint32 index = (sint16)a2;
-    sint16 selected = (sint16)a2, field = (sint16)a3;
-    FUNCTION_MARKER(0x800C19D0u, "SCUS_942.40");
-    if (index == -1)
-        return -1;
-    if ((sint32)r_u8(bank + 12u) - 1 < index)
-        return 0;
-    entries = r_u32(bank + 4u);
-    if ((r_u16(entries + 24u * (uint32)index) & 0x1Fu) == 11u)
-    {
-        selected = (sint16)(a2 + 1u);
-        field = -1;
-    }
-    if (field == -2)
-        return r_u8(entries + 24u * (uint32)(sint32)selected + 9u);
-    if (field == -1)
-        return r_u8(entries + 24u * (uint32)(sint32)selected + 12u);
-    return 0;
-}
-
 static uint32 sf_3a7fc_read32(uint32 address)
 {
     return *SF_DRAFT_PTR(uint32, address);

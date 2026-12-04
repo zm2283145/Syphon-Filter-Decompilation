@@ -4,6 +4,94 @@
   "retail_exe_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
   "functions": [
     {
+      "name": "GetSoundVol",
+      "retail": "0x800C19D0",
+      "prototype": null,
+      "size": 200,
+      "returns_value": true,
+      "argument_count": 3,
+      "prototype_status": "not_targeted",
+      "host_prototype_enabled": false,
+      "test_kind": "main_b"
+    },
+    {
+      "name": "GetSoundVolByNum",
+      "retail": "0x800C1AF8",
+      "prototype": null,
+      "size": 92,
+      "returns_value": true,
+      "argument_count": 3,
+      "prototype_status": "not_targeted",
+      "host_prototype_enabled": false,
+      "test_kind": "main_b"
+    },
+    {
+      "name": "GetSoundVolByID",
+      "retail": "0x800C1A98",
+      "prototype": null,
+      "size": 96,
+      "returns_value": true,
+      "argument_count": 3,
+      "prototype_status": "not_targeted",
+      "host_prototype_enabled": false,
+      "test_kind": "main_b"
+    },
+    {
+      "name": "GetStereoMode",
+      "retail": "0x800C3AD0",
+      "prototype": null,
+      "size": 12,
+      "returns_value": true,
+      "argument_count": 0,
+      "prototype_status": "not_targeted",
+      "host_prototype_enabled": false,
+      "test_kind": "main_b"
+    },
+    {
+      "name": "SetStereoMode",
+      "retail": "0x800C3A8C",
+      "prototype": null,
+      "size": 68,
+      "returns_value": false,
+      "argument_count": 1,
+      "prototype_status": "not_targeted",
+      "host_prototype_enabled": false,
+      "test_kind": "main_b"
+    },
+    {
+      "name": "EGSMemRegisterVariableOverlayEnd",
+      "retail": "0x800DE3B4",
+      "prototype": null,
+      "size": 72,
+      "returns_value": false,
+      "argument_count": 1,
+      "prototype_status": "not_targeted",
+      "host_prototype_enabled": false,
+      "test_kind": "main_b"
+    },
+    {
+      "name": "EGSMemFree",
+      "retail": "0x800DE4A4",
+      "prototype": null,
+      "size": 72,
+      "returns_value": false,
+      "argument_count": 1,
+      "prototype_status": "not_targeted",
+      "host_prototype_enabled": false,
+      "test_kind": "main_b"
+    },
+    {
+      "name": "ReleaseXA",
+      "retail": "0x800BF108",
+      "prototype": null,
+      "size": 60,
+      "returns_value": false,
+      "argument_count": 1,
+      "prototype_status": "not_targeted",
+      "host_prototype_enabled": false,
+      "test_kind": "main_b"
+    },
+    {
       "name": "EGSDeviceControllerInit",
       "retail": "0x800D7AAC",
       "prototype": null,

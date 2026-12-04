@@ -4035,3 +4035,82 @@ uint32 sf_EGSDeviceControllerInit(void)
     SF_DRAFT_PTR(uint8, 0x8011688Cu)[0] = 1u;
     return 0u;
 }
+
+sint32 sf_ReleaseXA(sint32 block)
+{
+    sint32 index;
+
+    FUNCTION_MARKER(0x800BF108u, "SCUS_942.40");
+    for (index = 0; index < 6; ++index) {
+        if (SF_DRAFT_PTR(uint32, 0x8012FBF0u)[index] == (uint32)block) {
+            SF_DRAFT_PTR(uint32, 0x8012FBF0u)[index] = 0;
+            break;
+        }
+    }
+    return 0;
+}
+
+sint32 sf_SetStereoMode(sint16 mode)
+{
+    FUNCTION_MARKER(0x800C3A8Cu, "SCUS_942.40");
+    SF_DRAFT_PTR(sint16, 0x801163C0u)[0] = mode;
+    (void)sf_draft_call(mode == 1 ? 0x800FDB84u : 0x800FDB74u, 0u, 0);
+    return 1;
+}
+
+sint32 sf_GetStereoMode(void)
+{
+    FUNCTION_MARKER(0x800C3AD0u, "SCUS_942.40");
+    return SF_DRAFT_PTR(sint16, 0x801163C0u)[0];
+}
+
+sint32 sf_GetSoundVolByID(sint32 id, sint32 a, sint32 b)
+{
+    uint32 args[3];
+
+    FUNCTION_MARKER(0x800C1A98u, "SCUS_942.40");
+    args[0] = sf_FindSoundBlockByID(id);
+    if (args[0] == 0u)
+        return 0;
+    args[1] = (uint32)(sint32)(sint16)a;
+    args[2] = (uint32)(sint32)(sint16)b;
+    return (sint32)(sint16)sf_draft_call(0x800C19D0u, 3u, args); /* GetSoundVol */
+}
+
+sint32 sf_GetSoundVolByNum(uint32 num, sint32 a, sint32 b)
+{
+    uint32 args[3];
+
+    FUNCTION_MARKER(0x800C1AF8u, "SCUS_942.40");
+    if (num < 16u && SF_DRAFT_PTR(uint32, 0x801311B0u)[num] != 0u) {
+        args[0] = SF_DRAFT_PTR(uint32, 0x801311B0u)[num]; /* gVabBlock */
+        args[1] = (uint32)(sint32)(sint16)a;
+        args[2] = (uint32)(sint32)(sint16)b;
+        return (sint32)(sint16)sf_draft_call(0x800C19D0u, 3u, args); /* GetSoundVol */
+    }
+    return -1;
+}
+
+sint32 sf_GetSoundVol(sint32 block, uint32 input_index, sint32 selector)
+{
+    uint32 base;
+    uint32 resource = (uint32)block;
+    sint32 i = (sint16)input_index;
+
+    FUNCTION_MARKER(0x800C19D0u, "SCUS_942.40");
+    if (i == -1)
+        return -1;
+    if ((sint32)SF_DRAFT_PTR(uint8, resource + 12u)[0] - 1 < i)
+        return 0;
+    base = SF_DRAFT_PTR(uint32, resource + 4u)[0];
+    if ((SF_DRAFT_PTR(uint16, base + 24u * (uint32)i)[0] & 31u) == 11u) {
+        i = (sint32)(sint16)(i + 1);
+        selector = -1;
+    }
+    selector = (sint16)selector;
+    if (selector == -1)
+        return SF_DRAFT_PTR(uint8, base + 24u * (uint32)i + 12u)[0];
+    if (selector == -2)
+        return SF_DRAFT_PTR(uint8, base + 24u * (uint32)i + 9u)[0];
+    return 0;
+}

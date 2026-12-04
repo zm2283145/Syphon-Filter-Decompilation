@@ -38,26 +38,24 @@ uint32 sf_EGSMemMalloc(sint32 a1)
     return v5;
 }
 
-/* EGSMemFree: relocation_unique_candidate; file: direct_compiled_path_reference.
- * Moved from game_batch34.c; upstream implementation remains unverified. */
-void sf_EGSMemFree(sint32 a1)
+/* s/egsmem.c, identified by the assert filename. */
+void sf_EGSMemFree(sint32 address)
 {
     FUNCTION_MARKER(0x800DE4A4u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-
-    if (!*SF_DRAFT_PTR(_DWORD, (SF_ADDR_gStaticChunkCurrent)))
-        sf_EGSDebugAssert(1, 0, 0x800139C8u, 108);
-    *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gStaticChunkCurrent)) = a1;
+    if (!SF_DRAFT_PTR(uint32, SF_ADDR_gStaticChunkCurrent)[0]) {
+        uint32 args[4] = {1u, 0u, 0x800139C8u, 108u};
+        (void)sf_draft_call(0x800DDC34u, 4u, args);
+    }
+    SF_DRAFT_PTR(uint32, SF_ADDR_gStaticChunkCurrent)[0] = (uint32)address;
 }
 
-/* EGSMemRegisterVariableOverlayEnd: relocation_unique_candidate; file: direct_compiled_path_reference.
- * Moved from game_batch34.c; upstream implementation remains unverified. */
-void sf_EGSMemRegisterVariableOverlayEnd(sint32 a1)
+/* s/egsmem.c, identified by the assert filename. */
+void sf_EGSMemRegisterVariableOverlayEnd(sint32 address)
 {
     FUNCTION_MARKER(0x800DE3B4u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-
-    if ((a1 & 3) != 0)
-        sf_EGSDebugAssert(1, 0, 0x800139C8u, 71);
-    *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gStaticChunk)) = a1;
+    if (address & 3) {
+        uint32 args[4] = {1u, 0u, 0x800139C8u, 71u};
+        (void)sf_draft_call(0x800DDC34u, 4u, args);
+    }
+    SF_DRAFT_PTR(uint32, SF_ADDR_gStaticChunk)[0] = (uint32)address;
 }

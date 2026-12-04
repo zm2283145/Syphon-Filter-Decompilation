@@ -31,6 +31,11 @@ int32_t EGSFrameSetRotationMatrix(void *frame, void *reference, void *matrix) { 
 int32_t EGSFrameSetMatrix(void *frame, void *reference, void *matrix) { (void)frame; (void)reference; (void)matrix; main_b_calls++; return 0; }
 void SoundSeqCallback(int32_t a, int32_t b, int32_t c) { (void)a; (void)b; (void)c; main_b_calls++; }
 void EGSDisplayDraw(void) { main_b_calls++; }
+int16_t gStereoMode;
+void SsSetMono(void) { (void)sf_draft_call(0x800FDB74u, 0u, 0); }
+void SsSetStereo(void) { (void)sf_draft_call(0x800FDB84u, 0u, 0); }
+uint32_t gStaticChunk;
+const char SfEgsmemSourceFile[] = "s/egsmem.c";
 uint8_t sfPadBuffers[68];
 uint8_t sfControllerInitFlag;
 void MemCardInit(int32_t val) { (void)val; main_b_calls++; }

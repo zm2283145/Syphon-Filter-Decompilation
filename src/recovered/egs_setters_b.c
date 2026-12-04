@@ -153,3 +153,21 @@ int32_t EGSFileSetErrorCallback(void (*callback)(int32_t error))
     SfFileCallback = callback;
     return 0;
 }
+
+/* Both routines pass s/egsmem.c to EGSDebugAssert. Names and heap cursor symbols are in SIPHON.MAP. */
+void EGSMemFree(uint32_t address)
+{
+    extern const char SfEgsmemSourceFile[];
+    if (!gStaticChunkCurrent)
+        EGSDebugAssert(1, 0, SfEgsmemSourceFile, 108);
+    gStaticChunkCurrent = address;
+}
+
+void EGSMemRegisterVariableOverlayEnd(uint32_t address)
+{
+    extern uint32_t gStaticChunk;
+    extern const char SfEgsmemSourceFile[];
+    if (address & 3)
+        EGSDebugAssert(1, 0, SfEgsmemSourceFile, 71);
+    gStaticChunk = address;
+}

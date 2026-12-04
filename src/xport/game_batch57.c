@@ -209,19 +209,6 @@ sint32 sf_EGSDisplayGetHA(sint32 a1, sint32 a2)
 
 // FUNCTION_MARKER 0x800C3A8Cu 0x800c3a8c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sf_SetStereoMode(sint16 a1)
-{
-    FUNCTION_MARKER(0x800C3A8Cu, "SCUS_942.40");
-    int v1 = SF_DRAFT_GP;
-
-    *SF_DRAFT_PTR(_WORD, (v1 + 1880)) = a1;
-    if (a1 == 1)
-        sub_800FDB84();
-    else
-        sub_800FDB74();
-    return 1;
-}
-
 // FUNCTION_MARKER 0x800C2EE0u 0x800c2ee0
 uint32 sf_FindSoundBlockByID(sint32 a1)
 {

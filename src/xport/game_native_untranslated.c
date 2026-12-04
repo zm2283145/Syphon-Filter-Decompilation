@@ -4944,12 +4944,6 @@ uint32 sub_800932DC(void)
     abort();
 }
 
-sint32 sf_ReleaseXA(sint32 a1)
-{
-    fprintf(stderr, "Untranslated native boundary sub_800BF108 (SCUS_942.40)\n");
-    abort();
-}
-
 sint32 sub_800BF9E4(sint32 a1)
 {
     fprintf(stderr, "Untranslated native boundary sub_800BF9E4 (SCUS_942.40)\n");

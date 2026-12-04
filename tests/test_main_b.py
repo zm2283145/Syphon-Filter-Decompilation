@@ -100,3 +100,32 @@ def test_guest_wrappers_forward_arguments(native, address, args, expected, resul
     assert dispatch(native, address, args) == result
     assert calls() == before + 1
     assert [arg(i) for i in range(5)] == expected
+
+def test_get_sound_vol_selects_tone_fields(native, sandbox):
+    base, _ = sandbox
+    block, tones = base + 0x100, base + 0x200
+    ctypes.c_uint32.from_address(block + 4).value = tones
+    ctypes.c_uint8.from_address(block + 12).value = 3
+    for index, (kind, stored, current) in enumerate(((1, 24, 63), (11, 5, 99), (2, 37, 81))):
+        row = tones + index * 24
+        ctypes.c_uint16.from_address(row).value = kind
+        ctypes.c_uint8.from_address(row + 9).value = current
+        ctypes.c_uint8.from_address(row + 12).value = stored
+
+    address = int(MANIFEST['GetSoundVol']['retail'], 16)
+    cases = [(-1, 0, 0xffffffff), (3, -1, 0), (0, -2, 63), (0, -1, 24),
+             (0, 1, 0), (1, -2, 37), (1, 7, 37), (2, -2, 81)]
+    for index, selector, expected in cases:
+        assert dispatch(native, address, [block, index, selector]) == expected
+
+
+def test_release_xa_clears_only_the_first_matching_slot(native, guest_globals):
+    slots = (ctypes.c_uint32 * 6).from_address(0x8012FBF0)
+    block = 0x80131000
+    initial = [0x80132000, block, 0, block, 0x80133000, 0]
+    slots[:] = initial
+    address = int(MANIFEST['ReleaseXA']['retail'], 16)
+    dispatch(native, address, [0x80134000])
+    assert list(slots) == initial
+    dispatch(native, address, [block])
+    assert list(slots) == [initial[0], 0, 0, block, initial[4], 0]
