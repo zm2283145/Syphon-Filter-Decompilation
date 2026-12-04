@@ -44,24 +44,6 @@ void sf_EGSDisplayTransformWorldToScreen(uint32 A0, uint32 a2)
 
 // FUNCTION_MARKER 0x800C64C0u 0x800c64c0
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_800C64C0(unsigned __int8 a1, sint32 a2)
-{
-    FUNCTION_MARKER(0x800C64C0u, "SCUS_942.40");
-    int v3 = SF_DRAFT_GP;
-    int result;
-    int v5 = SF_DRAFT_GP;
-    char v6[8];
-
-    sf_CDLongToPos(a2, sf_draft_guest_address(v6));
-    *SF_DRAFT_PTR(_DWORD, (v3 + 1980)) = 0;
-    *SF_DRAFT_PTR(_WORD, (v3 + 2000)) = 0;
-    sf_CdControlF(a1, sf_draft_guest_address(v6));
-    result = 1;
-    *SF_DRAFT_PTR(_DWORD, (v5 + 1992)) = 0;
-    *SF_DRAFT_PTR(_DWORD, (v5 + 1988)) = 1;
-    return result;
-}
-
 // FUNCTION_MARKER 0x800DCB1Cu 0x800dcb1c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
 
@@ -140,8 +122,8 @@ sint32 sub_8006C7CC(void)
     FUNCTION_MARKER(0x8006C7CCu, "SCUS_942.40");
     int result;
 
-    sub_800C6058();
-    sub_800C5ED4();
+    sf_StopXA();
+    sf_UnprepareXA();
     sf_UnpauseTerrainStream();
     (*SF_DRAFT_PTR(uint32, 0x80128DA0u)) = -1;
     result = -1;
@@ -227,19 +209,6 @@ sint32 sf_EGSDisplayGetHA(sint32 a1, sint32 a2)
 
 // FUNCTION_MARKER 0x800C3A8Cu 0x800c3a8c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sf_SetStereoMode(sint16 a1)
-{
-    FUNCTION_MARKER(0x800C3A8Cu, "SCUS_942.40");
-    int v1 = SF_DRAFT_GP;
-
-    *SF_DRAFT_PTR(_WORD, (v1 + 1880)) = a1;
-    if (a1 == 1)
-        sub_800FDB84();
-    else
-        sub_800FDB74();
-    return 1;
-}
-
 // FUNCTION_MARKER 0x800C2EE0u 0x800c2ee0
 uint32 sf_FindSoundBlockByID(sint32 a1)
 {

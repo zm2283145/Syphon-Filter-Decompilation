@@ -36,6 +36,209 @@
   "assembler_version": "2.77",
   "functions": [
     {
+      "name": "GetSoundVol",
+      "address": "0x800C19D0",
+      "size": 200,
+      "target_sha256": "da1995848d7ad7c39da6e3b2233e5686291eaff7663230032841c2466f4a1ff4",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "GetSoundVolByNum",
+      "address": "0x800C1AF8",
+      "size": 92,
+      "target_sha256": "1aa5ab73cf375c1ab46c4b206b9fe44cd59e1367173831cb90f7e3f31b046388",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "GetSoundVolByID",
+      "address": "0x800C1A98",
+      "size": 96,
+      "target_sha256": "a4feb04d3da94076e3d8ff18ea0cec0de054abd2359ea794ca6635729a2784e9",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "GetStereoMode",
+      "address": "0x800C3AD0",
+      "size": 12,
+      "target_sha256": "cc798e52155fcdfe261d2597ff1530c64a9f63f4d53dabfca1300b20aaa3a250",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "SetStereoMode",
+      "address": "0x800C3A8C",
+      "size": 68,
+      "target_sha256": "51318c9b278e44f9a8a257bd33cfc0819e705d83c22388c0aabbc65aafda412a",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSMemRegisterVariableOverlayEnd",
+      "address": "0x800DE3B4",
+      "size": 72,
+      "target_sha256": "2dee9ed8d9e0e1e7688b1b67df24be339c68116492732423dcb7696363a156d7",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSMemFree",
+      "address": "0x800DE4A4",
+      "size": 72,
+      "target_sha256": "6313cf2b92829c175f115a0cd89ad116692c34e5b15dfed09df715e02e71c503",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "ReleaseXA",
+      "address": "0x800BF108",
+      "size": 60,
+      "target_sha256": "0cba38a478b3304301c6e73e56c767d05598b9c7d0aee72ae962feb1b4b41948",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSDeviceControllerInit",
+      "address": "0x800D7AAC",
+      "size": 64,
+      "target_sha256": "50b4f6ac2aba8f7a26a0d6b5f096f3b04b7c19787c31a135de62dbe485026e4a",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDeviceGraphicsReset",
+      "address": "0x800D7A6C",
+      "size": 64,
+      "target_sha256": "9276a0fe5bac3402a94170db5bac35d12f19c2821136dca5d43a68cf75d64ba3",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "EGSDisplayTextOverMovies",
+      "address": "0x800CDA74",
+      "size": 60,
+      "target_sha256": "dbb20242686cc0d3c2b29ba6f915c7ca4b368fc7d2e9ebeefc911b0802727418",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSDisplaySetFlashlightParameters",
+      "address": "0x800CC754",
+      "size": 60,
+      "target_sha256": "eef2fae733ded932c7ea450af4d19633bf71d57b8791b0c45dfc3cbaa7acb41e",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "StopXA",
+      "address": "0x800C6058",
+      "size": 92,
+      "target_sha256": "5765a51d3b033d156f019771458f5a1d4620ef7e5ad68d86dd69571b281a74d5",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "PauseXA",
+      "address": "0x800C5FF4",
+      "size": 56,
+      "target_sha256": "ead264bf8d964a6d492564defe3fa4f8f9fd0b1e0d2c0c7c4597d83887e61a68",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "UnprepareXA",
+      "address": "0x800C5ED4",
+      "size": 68,
+      "target_sha256": "192e6d0c0f8b3b6ca4a03e1719542fb64948ef48dd4151609a6c12f0c8536670",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "PrepareXA",
+      "address": "0x800C5E64",
+      "size": 112,
+      "target_sha256": "85c12aeffa6e8cc6dbf0face26e065f11a6e2eecaf608a64b76a8acd16acd965",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSFileStreamPlay",
+      "address": "0x800DF600",
+      "size": 236,
+      "target_sha256": "925fa443255ab87d1182aa1a2a6d8c98bd639ad4c7d990acf349fbb84859d4cb",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "checkStreamReadyCallback",
+      "address": "0x800DF464",
+      "size": 292,
+      "target_sha256": "03221e2f869debb5dd234471033cce640fe3c7b96ba66db7e1893ae25a27ca20",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "checkEndOfStreamCallback",
+      "address": "0x800DF588",
+      "size": 120,
+      "target_sha256": "8135347704827f431703e37d50ed8c3ea50d0cfc37a81d4412e87e546267cd43",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "ContinueXA",
+      "address": "0x800C602C",
+      "size": 44,
+      "target_sha256": "8f648fa36bccd9373530030e929c2e4008f7b9a57df9dce2369dd4b0af96a96e",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "iXAPlayAt",
+      "address": "0x800C64C0",
+      "size": 80,
+      "target_sha256": "50f44fad7d973e706ab89a38ce5657894da8cea47a197bef7764d022182b2b76",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
       "name": "EGSFileSetErrorCallback",
       "address": "0x800DF430",
       "size": 12,
@@ -8550,6 +8753,60 @@
   ],
   "external_functions": [
     {
+      "name": "SsSetStereo",
+      "address": "0x800FDB84",
+      "status": "unverified dependency",
+      "identity_evidence": "Paired SIPHON.MAP caller and SDK entrypoints"
+    },
+    {
+      "name": "SsSetMono",
+      "address": "0x800FDB74",
+      "status": "unverified dependency",
+      "identity_evidence": "Paired SIPHON.MAP caller and SDK entrypoints"
+    },
+    {
+      "name": "PadStartCom",
+      "address": "0x800FF454",
+      "status": "unverified dependency",
+      "identity_evidence": "SIPHON.MAP PadStartCom 0x800F9494"
+    },
+    {
+      "name": "PadInitDirect",
+      "address": "0x80101554",
+      "status": "unverified dependency",
+      "identity_evidence": "SIPHON.MAP PadInitDirect 0x800FB594"
+    },
+    {
+      "name": "sub_800C6298",
+      "address": "0x800C6298",
+      "status": "unverified dependency",
+      "identity_evidence": "XA CD ready callback installed by PrepareXA (prototype static 0x800C13B4, no map entry)"
+    },
+    {
+      "name": "CdControlB",
+      "address": "0x800ED830",
+      "status": "unverified dependency",
+      "identity_evidence": "SIPHON.MAP CdControlB 0x800E7420 (+0x6410)"
+    },
+    {
+      "name": "CdReadyCallback",
+      "address": "0x800ED5AC",
+      "status": "unverified dependency",
+      "identity_evidence": "SIPHON.MAP CdReadyCallback 0x800E719C (+0x6410 libcd shift)"
+    },
+    {
+      "name": "CdRead2",
+      "address": "0x800F0654",
+      "status": "unverified dependency",
+      "identity_evidence": "SIPHON.MAP CdRead2 0x800EA244 (+0x6410)"
+    },
+    {
+      "name": "CdSync",
+      "address": "0x800ED558",
+      "status": "unverified dependency",
+      "identity_evidence": "SIPHON.MAP CdSync 0x800E7148 (+0x6410 libcd shift, as SsSeqStop)"
+    },
+    {
       "name": "SsSepStop",
       "address": "0x800F74BC",
       "status": "unverified dependency",
@@ -9914,11 +10171,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "SetStereoMode",
-      "address": "0x800C3A8C",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "strlen",
       "address": "0x800EC8A4",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -10358,6 +10610,122 @@
   "global_pointer": "0x80115C68",
   "prototype_global_pointer": "0x8010F600",
   "global_symbols": [
+    {
+      "name": "gStereoMode",
+      "address": "0x801163C0",
+      "size": 2,
+      "identity_evidence": "SIPHON.MAP names the signed halfword written by SetStereoMode and read by the adjacent GetStereoMode.",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "access_width": 2
+    },
+    {
+      "name": "SfEgsmemSourceFile",
+      "address": "0x800139C8",
+      "size": 11,
+      "identity_evidence": "Authored label for the NUL-terminated s/egsmem.c string used by both assertions.",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "MemCardInit",
+      "address": "0x8013F4E0",
+      "size": 4,
+      "identity_evidence": "SIPHON.MAP MemCardInit 0x80139680: memory card library code outside the main text, bound as a symbol for EGSDeviceControllerInit",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "sfControllerInitFlag",
+      "address": "0x8011688C",
+      "size": 1,
+      "identity_evidence": "AUTHORED name (prototype 0x80110204, no map entry): set to 1 by EGSDeviceControllerInit",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "access_width": 1
+    },
+    {
+      "name": "sfPadBuffers",
+      "address": "0x80122658",
+      "size": 68,
+      "identity_evidence": "AUTHORED name (prototype 0x80122864, no map entry): EGSDeviceControllerInit passes it and +34 to PadInitDirect",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gFlashlightShift",
+      "address": "0x800D37E8",
+      "size": 4,
+      "identity_evidence": "SIPHON.MAP gFlashlightShift 0x800CDAEC (EGSDisplaySetFlashlightParameters store 2)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gFlashlightIntensity",
+      "address": "0x800D37EC",
+      "size": 4,
+      "identity_evidence": "SIPHON.MAP gFlashlightIntensity 0x800CDAF0 (EGSDisplaySetFlashlightParameters store 1; a word inside the hand-written display text)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "oldreadycallback",
+      "address": "0x80116440",
+      "size": 4,
+      "identity_evidence": "SIPHON.MAP oldreadycallback 0x8010FD9C (PrepareXA keeps the previous CdReadyCallback)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "sfCheckEndOfStreamCallbackIDAddr",
+      "address": "0x8011660C",
+      "size": 4,
+      "identity_evidence": "Authored address-only alias of gCheckEndOfStreamCallbackID: checkStreamReadyCallback passes its address with lui/addiu while the load stays gp-relative (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "sfCheckStreamReadyCallbackIDAddr",
+      "address": "0x80116610",
+      "size": 4,
+      "identity_evidence": "Authored address-only alias of gCheckStreamReadyCallbackID: EGSFileStreamPlay passes its address with lui/addiu while the loads stay gp-relative (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gCheckStreamReadyCallbackID",
+      "address": "0x80116610",
+      "size": 4,
+      "identity_evidence": "SF2 SYPHON.MAP gCheckStreamReadyCallbackID: handle of the checkStreamReadyCallback periodic callback",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gCheckEndOfStreamCallbackID",
+      "address": "0x8011660C",
+      "size": 4,
+      "identity_evidence": "SF2 SYPHON.MAP gCheckEndOfStreamCallbackID: handle of the checkEndOfStreamCallback periodic callback",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gEndOfStreamCallback",
+      "address": "0x80116608",
+      "size": 4,
+      "identity_evidence": "SF2 SYPHON.MAP gEndOfStreamCallback: EGSFileStreamPlay stores its end-callback argument",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gPlaySoundOnlyFlag",
+      "address": "0x80116605",
+      "size": 1,
+      "identity_evidence": "SF2 SYPHON.MAP gPlaySoundOnlyFlag (prototype static, not in SIPHON.MAP): EGSFileStreamPlay stores its sound-only argument in the byte after gIsStreamingFlag",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "access_width": 1
+    },
+    {
+      "name": "gXAStopFrame",
+      "address": "0x80116438",
+      "size": 2,
+      "identity_evidence": "AUTHORED name (prototype static 0x8010FD98, no map entry): halfword cleared by iXAPlayAt",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "access_width": 2
+    },
+    {
+      "name": "gXAPaused",
+      "address": "0x80116430",
+      "size": 4,
+      "identity_evidence": "AUTHORED name (prototype static 0x8010FD90, no map entry): ContinueXA (SIPHON.MAP) restarts XA only when it is set; iXAPlayAt clears it",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
     {
       "name": "gUserXACallbackData",
       "address": "0x80116AA0",

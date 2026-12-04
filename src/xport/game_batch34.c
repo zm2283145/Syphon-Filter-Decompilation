@@ -60,24 +60,6 @@ sint32 sub_80081E20(uint32 a1)
 
 /* sf_ParticleInitLifeColor moved to s/particle.c. */
 
-sint32 sub_800C6058(void)
-{
-    FUNCTION_MARKER(0x800C6058u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-
-    int result;
-
-    if (*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 1988)) || (result = *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 1992))) != 0)
-    {
-        *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 1992)) = 0;
-        *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 1988)) = 0;
-        sf_CdControlF(9, 0);
-        sf_SsSetSerialVol(0, 0, 0);
-        return sub_800C6264();
-    }
-    return result;
-}
-
 uint32 sub_80020514(sint32 a1, uint32 a2)
 {
     FUNCTION_MARKER(0x80020514u, "SCUS_942.40");

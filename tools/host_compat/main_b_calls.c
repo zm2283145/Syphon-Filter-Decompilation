@@ -31,6 +31,30 @@ int32_t EGSFrameSetRotationMatrix(void *frame, void *reference, void *matrix) { 
 int32_t EGSFrameSetMatrix(void *frame, void *reference, void *matrix) { (void)frame; (void)reference; (void)matrix; main_b_calls++; return 0; }
 void SoundSeqCallback(int32_t a, int32_t b, int32_t c) { (void)a; (void)b; (void)c; main_b_calls++; }
 void EGSDisplayDraw(void) { main_b_calls++; }
+int16_t gStereoMode;
+void SsSetMono(void) { (void)sf_draft_call(0x800FDB74u, 0u, 0); }
+void SsSetStereo(void) { (void)sf_draft_call(0x800FDB84u, 0u, 0); }
+uint32_t gStaticChunk;
+const char SfEgsmemSourceFile[] = "s/egsmem.c";
+uint8_t sfPadBuffers[68];
+uint8_t sfControllerInitFlag;
+void MemCardInit(int32_t val) { (void)val; main_b_calls++; }
+void PadInitDirect(uint8_t *pad1, uint8_t *pad2) { (void)pad1; (void)pad2; main_b_calls++; }
+void PadStartCom(void) { main_b_calls++; }
+int32_t gFlashlightIntensity;
+int32_t gFlashlightShift;
+void *oldreadycallback;
+void *CdReadyCallback(void *callback) { (void)callback; main_b_calls++; return 0; }
+int32_t CdControlB(uint8_t com, uint8_t *param, uint8_t *result) { (void)com; (void)param; (void)result; main_b_calls++; return 0; }
+void sub_800C6298(void) { main_b_calls++; }
+uint8_t gPlaySoundOnlyFlag;
+void *gEndOfStreamCallback;
+SfCounterCallback *gCheckEndOfStreamCallbackID;
+SfCounterCallback *gCheckStreamReadyCallbackID;
+int32_t CdSync(int32_t mode, uint8_t *result) { (void)mode; if (result) result[0] = 0; main_b_calls++; return 0; }
+int32_t CdRead2(int32_t mode) { (void)mode; main_b_calls++; return 0; }
+int32_t gXAPaused;
+int16_t gXAStopFrame;
 void *gVABDoneCallback;
 int32_t gVABDoneCallbackData_1;
 int32_t gVABDoneCallbackData_2;
@@ -60,6 +84,8 @@ uint8_t ValidateHMD(int32_t id) { (void)id; main_b_calls++; return 1; }
 const char SfEgsdispSourceFile[12] = "s/egsdisp.c";
 uint8_t gControllerInfo[480];
 const char SfEgsdevSourceFile[12] = "s/egsdev.c";
+const char SfEgsfileSourceFile[12] = "s/egsfile.c";
+int32_t CdControl(uint8_t com, uint8_t *param, uint8_t *result) { (void)com; (void)param; if (result) result[0] = 0; main_b_calls++; return 0; }
 void *gDisplayInterruptList;
 uint8_t sfDisplayInterruptReset;
 uint32_t gDisplayInterruptArray[36];
@@ -71,7 +97,7 @@ void OuterProduct12(void *a, void *b, void *c) { (void)a; (void)b; (void)c; main
 SfMatrix32 *RotMatrixYXZ(SfRotAngles *r, SfMatrix32 *m) { (void)r; main_b_calls++; return m; }
 SfLevelDataBits mLevelData[1];
 void MoveImage(SfTexAnimRect *rect, int x, int y) { (void)rect; (void)x; (void)y; main_b_calls++; }
-uint32_t gStreamFilePointer;
+uint8_t *gStreamFilePointer;
 uint8_t gFilesInitialized;
 SfFileR gFileArray[5];
 int32_t gXAPlaying;
@@ -183,7 +209,6 @@ void SsUtReverbOff(void) { main_b_calls++; }
 int16_t SsUtSetReverbType(int16_t type) { (void)type; main_b_calls++; return 0; }
 void SpuClearReverbWorkArea(int32_t mode) { (void)mode; main_b_calls++; }
 void ReleaseAllSoundBlocks(void) { main_b_calls++; }
-void UnprepareXA(void) { main_b_calls++; }
 void SsEnd(void) { main_b_calls++; }
 void SsQuit(void) { main_b_calls++; }
 void SetSoundNote(void *block, int16_t a, int16_t b, int16_t c, int16_t d) { (void)block; (void)a; (void)b; (void)c; (void)d; main_b_calls++; }

@@ -165,7 +165,8 @@ void EGSAnimGunFlash(SfGunFlashOwner *owner, int32_t a1, uint32_t color);
 
 
 typedef struct SfSoundBlock {
-    uint8_t unknown_00[8];
+    uint8_t unknown_00[4];
+    uint32_t tones_address_04;
     int32_t vab_08;
     uint8_t count_0c;
 } SfSoundBlock;
@@ -600,7 +601,7 @@ int32_t EGSDisplayFlushClearRegions(void);
 int32_t EGSDisplayClearRegion(void);
 
 /* main-b round 5: file group (SF2 core_round46/48/49 ports). */
-extern uint32_t gStreamFilePointer;
+extern uint8_t *gStreamFilePointer;
 extern uint8_t gFilesInitialized; /* AUTHORED name (static; no map entry) */
 extern SfFileR gFileArray[5];
 int32_t CdControl(uint8_t com, uint8_t *param, uint8_t *result);
@@ -793,4 +794,64 @@ int32_t EGSDisplayDeleteAllSprites(void);
 void EGSDisplaySetFlashlightFrame(void *frame);
 void EGSMemDumpHeap(void);
 int32_t EGSFileSetErrorCallback(void (*callback)(int32_t error));
+extern int32_t gXAPaused; /* AUTHORED name (prototype static 0x8010FD90) */
+extern int16_t gXAStopFrame; /* AUTHORED name (prototype static 0x8010FD98) */
+#ifdef SF_PS1_MATCHING
+#define sfXAControlWithPosition(mode, position) sf_stream_cd_control((mode), (uint32_t)(uintptr_t)(position))
+#else
+int32_t sfXAControlWithPosition(uint8_t mode, uint8_t *position);
+#endif
+void iXAPlayAt(int32_t mode, int32_t pos);
+void ContinueXA(void);
+extern uint8_t gPlaySoundOnlyFlag;
+extern void *gEndOfStreamCallback;
+extern SfCounterCallback *gCheckEndOfStreamCallbackID;
+extern SfCounterCallback *gCheckStreamReadyCallbackID;
+int32_t CdSync(int32_t mode, uint8_t *result);
+int32_t CdRead2(int32_t mode);
+void checkEndOfStreamCallback(void);
+void checkStreamReadyCallback(void);
+#ifdef SF_PS1_MATCHING
+extern SfCounterCallback *sfCheckStreamReadyCallbackIDAddr[]; /* AUTHORED address-only alias (lui/addiu) */
+extern SfCounterCallback *sfCheckEndOfStreamCallbackIDAddr[]; /* AUTHORED address-only alias (lui/addiu) */
+extern int32_t sfEGSFileStreamPauseStatus(int32_t pause) __asm__("EGSFileStreamPause"); /* EGSFileStreamPause returns a status */
+#else
+#define sfCheckStreamReadyCallbackIDAddr (&gCheckStreamReadyCallbackID)
+#define sfCheckEndOfStreamCallbackIDAddr (&gCheckEndOfStreamCallbackID)
+#define sfEGSFileStreamPauseStatus(pause) (EGSFileStreamPause(pause), 0)
+#endif
+extern void *oldreadycallback;
+void *CdReadyCallback(void *callback);
+int32_t CdControlB(uint8_t com, uint8_t *param, uint8_t *result);
+void sub_800C6298(void);
+void PrepareXA(void);
+void PauseXA(void);
+void StopXA(void);
+extern int32_t gFlashlightIntensity;
+extern int32_t gFlashlightShift;
+void EGSDisplaySetFlashlightParameters(int16_t intensity, int16_t shift, int16_t base);
+void EGSDisplayTextOverMovies(uint8_t on);
+extern uint8_t sfPadBuffers[]; /* AUTHORED name: the two 34-byte PadInitDirect buffers */
+extern uint8_t sfControllerInitFlag; /* AUTHORED name */
+void MemCardInit(int32_t val);
+void PadInitDirect(uint8_t *pad1, uint8_t *pad2);
+void PadStartCom(void);
+int32_t EGSDeviceGraphicsReset(int32_t mode);
+int32_t EGSDeviceControllerInit(void);
+void ReleaseXA(SfXABlock *block);
+void EGSMemFree(uint32_t address);
+void EGSMemRegisterVariableOverlayEnd(uint32_t address);
+extern int16_t gStereoMode;
+void SsSetMono(void);
+void SsSetStereo(void);
+void SetStereoMode(int32_t value);
+int32_t GetStereoMode(void);
+#ifdef SF_PS1_MATCHING
+#define SF_SOUND_PTR(address) ((void *)(uintptr_t)(address))
+#else
+#define SF_SOUND_PTR(address) sf_stream_native_pointer((uintptr_t)(address))
+#endif
+int16_t GetSoundVol(void *block, int16_t index, int16_t which);
+int16_t GetSoundVolByID(int32_t id, int16_t index, int16_t which);
+int16_t GetSoundVolByNum(uint32_t bank, int16_t index, int16_t which);
 #endif

@@ -106,7 +106,7 @@ uint32 sf_EGSDisplayMalloc(sint32 a1);
 uint32 sub_800CCB40();
 uint32 sf_EGSDisplayNoSort();
 uint32 sf_EGSDeviceRender();
-uint32 sub_800D7AAC();
+uint32 sf_EGSDeviceControllerInit();
 uint32 sub_800D837C();
 uint32 sf_EGSMemAvail();
 uint32 sf_VSync();
@@ -345,7 +345,7 @@ uint32 sub_80014D6C(uint32 requested_phase)
         sf_EGSDeviceCounterInitSystemClock();
         sf_EGSDeviceCdInit();
         sf_SysLoadTextureCacheOverlay((const char *)psx_addr(0x80010050u, 1u), 0u);
-        sub_800D7AAC();
+        sf_EGSDeviceControllerInit();
         sub_800C794C();
         if (r_u32(0x80115C74u) != 1u)
             w_u32(0x80115C74u, 1u);

@@ -289,3 +289,145 @@ int32_t SoundIsLooping(void *block, int16_t index)
     }
     return looping;
 }
+
+/* iXAPlayAt (AUTHORED name; prototype static 0x800C1590, no map entry): start XA playback at sector 'pos' with CD
+ * command 'mode' (CdControlF), resetting the play position and the paused flag. */
+void iXAPlayAt(int32_t mode, int32_t pos)
+{
+    uint8_t position[4];
+
+    CDLongToPos(pos, position);
+    gXAPos = 0;
+    gXAStopFrame = 0;
+    sfXAControlWithPosition((uint8_t)mode, position);
+    gXAPaused = 0;
+    gXAPlaying = 1;
+}
+
+/* ContinueXA (SIPHON.MAP): resume a paused XA stream (CdlReadS from the saved position). */
+void ContinueXA(void)
+{
+    if (gXAPaused)
+        iXAPlayAt(6, gXAPos);
+}
+
+/* PrepareXA / UnprepareXA / PauseXA / StopXA (SIPHON.MAP): XA streaming control. PrepareXA installs the XA CD
+ * ready callback (keeping the previous one in oldreadycallback), sets CD mode 0xC8 and resets the XA state;
+ * UnprepareXA stops a playing stream and clears the ready callback; PauseXA/StopXA pause the CD (CdlPause) and
+ * update gXAPlaying/gXAPaused, StopXA also mutes the serial (CD) volume. */
+void PrepareXA(void)
+{
+    uint8_t param[8];
+    void *old;
+
+    if (gXAStatus == 0) {
+        old = CdReadyCallback((void *)sub_800C6298);
+        if (old != (void *)sub_800C6298)
+            oldreadycallback = old;
+        param[0] = 200;
+        CdControlB(14, param, 0);
+        sub_800C6264();
+        gXAPlaying = 0;
+        gXAPaused = 0;
+        gXAStatus = 1;
+    }
+}
+
+void UnprepareXA(void)
+{
+    uint8_t param[8]; /* unused; keeps the retail 32-byte frame */
+
+    (void)param;
+    if (gXAStatus) {
+        if (gXAPlaying)
+            StopXA();
+        CdReadyCallback(0);
+        gXAStatus = 0;
+    }
+}
+
+void PauseXA(void)
+{
+    if (gXAPlaying) {
+        sf_stream_cd_control(9, 0);
+        gXAPaused = 1;
+        gXAPlaying = 0;
+    }
+}
+
+void StopXA(void)
+{
+    if (gXAPlaying || gXAPaused) {
+        gXAPaused = 0;
+        gXAPlaying = 0;
+        sf_stream_cd_control(9, 0);
+        SsSetSerialVol(0, 0, 0);
+        sub_800C6264();
+    }
+}
+
+/* SIPHON.MAP ReleaseXA and gXABlock. Release the first slot holding this block. */
+void ReleaseXA(SfXABlock *block)
+{
+    int32_t index;
+    for (index = 0; index < 6; index++) {
+        if (gXABlock[index] == block) {
+            gXABlock[index] = 0;
+            break;
+        }
+    }
+}
+
+void SetStereoMode(int32_t value)
+{
+    int16_t mode = (int16_t)value;
+    gStereoMode = mode;
+    if (mode == 1)
+        SsSetStereo();
+    else
+        SsSetMono();
+}
+
+int32_t GetStereoMode(void)
+{
+    return gStereoMode;
+}
+
+int16_t GetSoundVol(void *block, int16_t index, int16_t which)
+{
+    typedef struct { uint16_t flags; uint8_t reserved_02[7]; uint8_t volume_09; uint8_t reserved_0a[2]; uint8_t volume_0c; uint8_t reserved_0d[11]; } SfToneVolume;
+    SfToneVolume *tones;
+
+    if (index == -1)
+        return -1;
+    if (((SfSoundBlock *)block)->count_0c - 1 < index)
+        return 0;
+    tones = (SfToneVolume *)SF_SOUND_PTR(((SfSoundBlock *)block)->tones_address_04);
+    if ((tones[index].flags & 0x1F) == 11) {
+        index++;
+        which = -1;
+    }
+    switch (which) {
+    case -1:
+        return tones[index].volume_0c;
+    case -2:
+        return tones[index].volume_09;
+    }
+    return 0;
+}
+
+int16_t GetSoundVolByID(int32_t id, int16_t a, int16_t b)
+{
+    uint32_t block = FindSoundBlockByID(id);
+
+    if (block == 0)
+        return 0;
+    return GetSoundVol(SF_SOUND_PTR(block), a, b);
+}
+
+int16_t GetSoundVolByNum(uint32_t num, int16_t a, int16_t b)
+{
+    if (num < 16 && gVabBlock[num] != 0)
+        return GetSoundVol(SF_SOUND_PTR(gVabBlock[num]), a, b);
+    return -1;
+}

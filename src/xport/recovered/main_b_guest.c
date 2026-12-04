@@ -3780,3 +3780,337 @@ uint32 sf_EGSFileSetErrorCallback(uint32 callback)
     SF_DRAFT_PTR(uint32, 0x80116614u)[0] = callback; /* SfFileCallback */
     return 0u;
 }
+
+sint32 sf_iXAPlayAt(uint8 mode, sint32 pos)
+{
+    uint8 position[4];
+    uint32 args[2];
+
+    FUNCTION_MARKER(0x800C64C0u, "SCUS_942.40");
+    args[0] = (uint32)pos;
+    args[1] = sf_draft_guest_address(position);
+    (void)sf_draft_call(0x800C618Cu, 2u, args); /* CDLongToPos */
+    SF_DRAFT_PTR(uint32, 0x80116424u)[0] = 0u; /* gXAPos */
+    SF_DRAFT_PTR(uint16, 0x80116438u)[0] = 0u; /* gXAStopFrame */
+    args[0] = (uint32)mode;
+    args[1] = sf_draft_guest_address(position);
+    (void)sf_draft_call(0x800ED6FCu, 2u, args); /* CdControlF */
+    SF_DRAFT_PTR(uint32, 0x80116430u)[0] = 0u; /* gXAPaused */
+    SF_DRAFT_PTR(uint32, 0x8011642Cu)[0] = 1u; /* gXAPlaying */
+    return 0;
+}
+
+void sf_ContinueXA(void)
+{
+    uint32 args[2];
+
+    FUNCTION_MARKER(0x800C602Cu, "SCUS_942.40");
+    if (SF_DRAFT_PTR(uint32, 0x80116430u)[0] != 0u) { /* gXAPaused */
+        args[0] = 6u;
+        args[1] = SF_DRAFT_PTR(uint32, 0x80116424u)[0]; /* gXAPos */
+        (void)sf_draft_call(0x800C64C0u, 2u, args); /* iXAPlayAt */
+    }
+}
+
+void sf_checkEndOfStreamCallback(void)
+{
+    uint8 result[8];
+    uint8 position[4];
+    uint32 args[3], file;
+
+    FUNCTION_MARKER(0x800DF588u, "SCUS_942.40");
+    args[0] = 16u;
+    args[1] = 0u;
+    args[2] = sf_draft_guest_address(result);
+    if (sf_draft_call(0x800ED5C0u, 3u, args) == 1u) { /* CdControl */
+        position[0] = result[0];
+        position[1] = result[1];
+        position[2] = result[2];
+        args[0] = sf_draft_guest_address(position);
+        file = SF_DRAFT_PTR(uint32, 0x80116600u)[0]; /* gStreamFilePointer */
+        if ((sint32)sf_draft_call(0x800EDB24u, 1u, args) > (sint32)SF_DRAFT_PTR(uint32, file + 8u)[0] - 12) {
+            args[0] = 1u;
+            (void)sf_draft_call(0x800DF6ECu, 1u, args); /* EGSFileStreamPause */
+        }
+    }
+}
+
+sint32 sf_checkStreamReadyCallback(void)
+{
+    uint8 result[8];
+    uint32 args[3];
+    sint32 status = 0, tries = 0;
+
+    FUNCTION_MARKER(0x800DF464u, "SCUS_942.40");
+    args[0] = 1u;
+    args[1] = sf_draft_guest_address(result);
+    (void)sf_draft_call(0x800ED558u, 2u, args); /* CdSync */
+    if (result[0] != 2u)
+        return 0;
+    if (SF_DRAFT_PTR(uint32, 0x80116610u)[0] != 0u) {
+        args[0] = SF_DRAFT_PTR(uint32, 0x80116610u)[0];
+        (void)sf_draft_call(0x800D89D8u, 1u, args); /* EGSDeviceCounterUnsetPeriodicCallback */
+    }
+    SF_DRAFT_PTR(uint32, 0x80116610u)[0] = 0u;
+    while (status == 0) {
+        if (++tries > 10)
+            break;
+        args[0] = 2u;
+        args[1] = SF_DRAFT_PTR(uint32, 0x80116600u)[0] + 12u;
+        args[2] = 0u;
+        status = (sint32)sf_draft_call(0x800ED5C0u, 3u, args); /* CdControl */
+        if (status == 1) {
+            args[0] = SF_DRAFT_PTR(uint8, 0x80116605u)[0] == 1u ? 192u : 448u;
+            status = (sint32)sf_draft_call(0x800F0654u, 1u, args); /* CdRead2 */
+        }
+    }
+    if (status == 0) {
+        args[0] = 37u;
+        (void)sf_draft_call(0x800DF43Cu, 1u, args);
+        args[0] = 1u;
+        (void)sf_draft_call(0x800DF6ECu, 1u, args); /* EGSFileStreamPause */
+        return 0;
+    }
+    if (SF_DRAFT_PTR(uint8, 0x80116605u)[0] == 1u && SF_DRAFT_PTR(uint32, 0x8011660Cu)[0] == 0u) {
+        args[0] = 0x800DF588u; /* checkEndOfStreamCallback */
+        args[1] = 3u;
+        args[2] = 0x8011660Cu;
+        (void)sf_draft_call(0x800D8930u, 3u, args); /* EGSDeviceCounterSetPeriodicCallback */
+    }
+    return 0;
+}
+
+sint32 sf_EGSFileStreamPlay(sint32 file_, sint8 soundOnly, sint32 endCallback)
+{
+    uint32 file = (uint32)file_, args[4];
+    sint32 status;
+
+    FUNCTION_MARKER(0x800DF600u, "SCUS_942.40");
+    if (file == 0u)
+        return 1;
+    if ((sint32)SF_DRAFT_PTR(uint32, file + 8u)[0] < 0) {
+        args[0] = 1u; args[1] = 0u; args[2] = 0x800139D4u; args[3] = 540u;
+        (void)sf_draft_call(0x800DDC34u, 4u, args); /* EGSDebugAssert */
+    }
+    if (SF_DRAFT_PTR(uint8, 0x80116604u)[0] == 1u) { /* gIsStreamingFlag */
+        args[0] = 0u;
+        status = (sint32)sf_draft_call(0x800DF6ECu, 1u, args); /* EGSFileStreamPause */
+        if (status != 0)
+            return status;
+    }
+    SF_DRAFT_PTR(uint32, 0x80116600u)[0] = file;
+    SF_DRAFT_PTR(uint32, 0x80116608u)[0] = (uint32)endCallback;
+    SF_DRAFT_PTR(uint8, 0x80116605u)[0] = (uint8)soundOnly;
+    SF_DRAFT_PTR(uint8, 0x80116604u)[0] = 1u;
+    if (SF_DRAFT_PTR(uint32, 0x80116610u)[0] != 0u) {
+        args[0] = 1u; args[1] = 0u; args[2] = 0x800139D4u; args[3] = 555u;
+        (void)sf_draft_call(0x800DDC34u, 4u, args); /* EGSDebugAssert */
+    }
+    args[0] = 0x800DF464u; /* checkStreamReadyCallback */
+    args[1] = 1u;
+    args[2] = 0x80116610u;
+    status = (sint32)sf_draft_call(0x800D8930u, 3u, args); /* EGSDeviceCounterSetPeriodicCallback */
+    if (status != 0)
+        return status;
+    return 0;
+}
+
+sint32 sf_PrepareXA(void)
+{
+    uint8 param[8];
+    uint32 args[3], old;
+
+    FUNCTION_MARKER(0x800C5E64u, "SCUS_942.40");
+    if (SF_DRAFT_PTR(uint32, 0x80116428u)[0] == 0u) { /* gXAStatus */
+        args[0] = 0x800C6298u;
+        old = sf_draft_call(0x800ED5ACu, 1u, args); /* CdReadyCallback */
+        if (old != 0x800C6298u)
+            SF_DRAFT_PTR(uint32, 0x80116440u)[0] = old; /* oldreadycallback */
+        param[0] = 200u;
+        args[0] = 14u;
+        args[1] = sf_draft_guest_address(param);
+        args[2] = 0u;
+        (void)sf_draft_call(0x800ED830u, 3u, args); /* CdControlB */
+        (void)sf_draft_call(0x800C6264u, 0u, args);
+        SF_DRAFT_PTR(uint32, 0x8011642Cu)[0] = 0u;
+        SF_DRAFT_PTR(uint32, 0x80116430u)[0] = 0u;
+        SF_DRAFT_PTR(uint32, 0x80116428u)[0] = 1u;
+    }
+    return 0;
+}
+
+sint32 sf_UnprepareXA(void)
+{
+    uint32 args[1];
+
+    FUNCTION_MARKER(0x800C5ED4u, "SCUS_942.40");
+    if (SF_DRAFT_PTR(uint32, 0x80116428u)[0] != 0u) {
+        if (SF_DRAFT_PTR(uint32, 0x8011642Cu)[0] != 0u)
+            (void)sf_draft_call(0x800C6058u, 0u, args); /* StopXA */
+        args[0] = 0u;
+        (void)sf_draft_call(0x800ED5ACu, 1u, args); /* CdReadyCallback */
+        SF_DRAFT_PTR(uint32, 0x80116428u)[0] = 0u;
+    }
+    return 0;
+}
+
+void sf_PauseXA(void)
+{
+    uint32 args[2];
+
+    FUNCTION_MARKER(0x800C5FF4u, "SCUS_942.40");
+    if (SF_DRAFT_PTR(uint32, 0x8011642Cu)[0] != 0u) {
+        args[0] = 9u;
+        args[1] = 0u;
+        (void)sf_draft_call(0x800ED6FCu, 2u, args); /* CdControlF */
+        SF_DRAFT_PTR(uint32, 0x80116430u)[0] = 1u;
+        SF_DRAFT_PTR(uint32, 0x8011642Cu)[0] = 0u;
+    }
+}
+
+sint32 sf_StopXA(void)
+{
+    uint32 args[3];
+
+    FUNCTION_MARKER(0x800C6058u, "SCUS_942.40");
+    if (SF_DRAFT_PTR(uint32, 0x8011642Cu)[0] != 0u || SF_DRAFT_PTR(uint32, 0x80116430u)[0] != 0u) {
+        SF_DRAFT_PTR(uint32, 0x80116430u)[0] = 0u;
+        SF_DRAFT_PTR(uint32, 0x8011642Cu)[0] = 0u;
+        args[0] = 9u;
+        args[1] = 0u;
+        (void)sf_draft_call(0x800ED6FCu, 2u, args); /* CdControlF */
+        args[0] = 0u;
+        args[1] = 0u;
+        args[2] = 0u;
+        (void)sf_draft_call(0x800F74F4u, 3u, args); /* SsSetSerialVol */
+        (void)sf_draft_call(0x800C6264u, 0u, args);
+    }
+    return 0;
+}
+
+void sf_EGSDisplaySetFlashlightParameters(sint32 intensity, sint32 shift, sint32 base)
+{
+    sint32 value = (sint16)intensity;
+
+    FUNCTION_MARKER(0x800CC754u, "SCUS_942.40");
+    if (value > 128)
+        value = 128;
+    SF_DRAFT_PTR(uint32, 0x800D37ECu)[0] = (uint32)value; /* gFlashlightIntensity */
+    SF_DRAFT_PTR(uint32, 0x800D37E8u)[0] = ((uint32)base << 16) + (uint32)(sint32)(sint16)shift; /* gFlashlightShift */
+}
+
+sint32 sf_EGSDisplayTextOverMovies(sint8 a1)
+{
+    FUNCTION_MARKER(0x800CDA74u, "SCUS_942.40");
+    if ((uint8)a1 != 0u)
+        SF_DRAFT_PTR(uint16, 0x8012D792u)[0] |= 4u;
+    else
+        SF_DRAFT_PTR(uint16, 0x8012D792u)[0] &= 0xfffbu;
+    return 0;
+}
+
+sint32 sf_EGSDeviceGraphicsReset(sint32 mode)
+{
+    uint32 args[1];
+
+    FUNCTION_MARKER(0x800D7A6Cu, "SCUS_942.40");
+    if (mode >= 4 || mode == 2)
+        return 1;
+    args[0] = (uint32)mode;
+    (void)sf_draft_call(0x800E4C84u, 1u, args); /* ResetGraph */
+    return 0;
+}
+
+uint32 sf_EGSDeviceControllerInit(void)
+{
+    uint32 args[2];
+
+    FUNCTION_MARKER(0x800D7AACu, "SCUS_942.40");
+    args[0] = 0u;
+    (void)sf_draft_call(0x8013F4E0u, 1u, args); /* MemCardInit */
+    args[0] = 0x80122658u;
+    args[1] = 0x80122658u + 34u;
+    (void)sf_draft_call(0x80101554u, 2u, args); /* PadInitDirect */
+    (void)sf_draft_call(0x800FF454u, 0u, args); /* PadStartCom */
+    SF_DRAFT_PTR(uint8, 0x8011688Cu)[0] = 1u;
+    return 0u;
+}
+
+sint32 sf_ReleaseXA(sint32 block)
+{
+    sint32 index;
+
+    FUNCTION_MARKER(0x800BF108u, "SCUS_942.40");
+    for (index = 0; index < 6; ++index) {
+        if (SF_DRAFT_PTR(uint32, 0x8012FBF0u)[index] == (uint32)block) {
+            SF_DRAFT_PTR(uint32, 0x8012FBF0u)[index] = 0;
+            break;
+        }
+    }
+    return 0;
+}
+
+sint32 sf_SetStereoMode(sint16 mode)
+{
+    FUNCTION_MARKER(0x800C3A8Cu, "SCUS_942.40");
+    SF_DRAFT_PTR(sint16, 0x801163C0u)[0] = mode;
+    (void)sf_draft_call(mode == 1 ? 0x800FDB84u : 0x800FDB74u, 0u, 0);
+    return 1;
+}
+
+sint32 sf_GetStereoMode(void)
+{
+    FUNCTION_MARKER(0x800C3AD0u, "SCUS_942.40");
+    return SF_DRAFT_PTR(sint16, 0x801163C0u)[0];
+}
+
+sint32 sf_GetSoundVolByID(sint32 id, sint32 a, sint32 b)
+{
+    uint32 args[3];
+
+    FUNCTION_MARKER(0x800C1A98u, "SCUS_942.40");
+    args[0] = sf_FindSoundBlockByID(id);
+    if (args[0] == 0u)
+        return 0;
+    args[1] = (uint32)(sint32)(sint16)a;
+    args[2] = (uint32)(sint32)(sint16)b;
+    return (sint32)(sint16)sf_draft_call(0x800C19D0u, 3u, args); /* GetSoundVol */
+}
+
+sint32 sf_GetSoundVolByNum(uint32 num, sint32 a, sint32 b)
+{
+    uint32 args[3];
+
+    FUNCTION_MARKER(0x800C1AF8u, "SCUS_942.40");
+    if (num < 16u && SF_DRAFT_PTR(uint32, 0x801311B0u)[num] != 0u) {
+        args[0] = SF_DRAFT_PTR(uint32, 0x801311B0u)[num]; /* gVabBlock */
+        args[1] = (uint32)(sint32)(sint16)a;
+        args[2] = (uint32)(sint32)(sint16)b;
+        return (sint32)(sint16)sf_draft_call(0x800C19D0u, 3u, args); /* GetSoundVol */
+    }
+    return -1;
+}
+
+sint32 sf_GetSoundVol(sint32 block, uint32 input_index, sint32 selector)
+{
+    uint32 base;
+    uint32 resource = (uint32)block;
+    sint32 i = (sint16)input_index;
+
+    FUNCTION_MARKER(0x800C19D0u, "SCUS_942.40");
+    if (i == -1)
+        return -1;
+    if ((sint32)SF_DRAFT_PTR(uint8, resource + 12u)[0] - 1 < i)
+        return 0;
+    base = SF_DRAFT_PTR(uint32, resource + 4u)[0];
+    if ((SF_DRAFT_PTR(uint16, base + 24u * (uint32)i)[0] & 31u) == 11u) {
+        i = (sint32)(sint16)(i + 1);
+        selector = -1;
+    }
+    selector = (sint16)selector;
+    if (selector == -1)
+        return SF_DRAFT_PTR(uint8, base + 24u * (uint32)i + 12u)[0];
+    if (selector == -2)
+        return SF_DRAFT_PTR(uint8, base + 24u * (uint32)i + 9u)[0];
+    return 0;
+}

@@ -6,8 +6,8 @@
   "status": "Provisional main-core code spans; includes evidenced entries and explicitly unidentified boundaries after reconstructed functions. Overlays excluded.",
   "source_entry_count": 1464,
   "prototype_candidate_only_count": 495,
-  "reconstructed_only_count": 60,
-  "unidentified_boundary_count": 54,
+  "reconstructed_only_count": 63,
+  "unidentified_boundary_count": 55,
   "entries": [
     {
       "address": "0x8001457C",
@@ -7452,10 +7452,12 @@
     },
     {
       "address": "0x8008B164",
-      "name": "sub_8008B164",
+      "name": "FriendlyGobjGetFoundEdge",
       "evidence": [
         "source_definition"
-      ]
+      ],
+      "prototype_address": "0x80089888",
+      "identity_evidence": "SIPHON.MAP names the prototype routine. MovementGobjCrouchCAS calls each candidate at +0x7C. Both use a five-way selector (3 through 7) to fetch an edge pointer, then copy 16-byte records from offsets 0, 32 and 48 to offsets 124, 140 and 156. The table stride changed from 100 to 108 bytes. US retail added selector variants and a third argument to suppress the copy. The 532-byte retail routine and 268-byte prototype routine have different code; this attribution does not award a match."
     },
     {
       "address": "0x8008B378",
@@ -8144,7 +8146,7 @@
       "name": "ReleaseXA",
       "evidence": [
         "prototype_relocation_unique_candidate",
-        "source_link_stub"
+        "source_definition"
       ]
     },
     {
@@ -8285,6 +8287,13 @@
       "name": "sub_800C1A98",
       "evidence": [
         "prototype_short_span_callee_corroborated_candidate"
+      ]
+    },
+    {
+      "address": "0x800C1AF8",
+      "name": "GetSoundVolByNum",
+      "evidence": [
+        "reconstructed_function_start"
       ]
     },
     {
@@ -8548,6 +8557,20 @@
       ]
     },
     {
+      "address": "0x800C3AD0",
+      "name": "GetStereoMode",
+      "evidence": [
+        "reconstructed_function_start"
+      ]
+    },
+    {
+      "address": "0x800C3ADC",
+      "name": "unidentified_code_800C3ADC",
+      "evidence": [
+        "unidentified_code_after_reconstructed_function"
+      ]
+    },
+    {
       "address": "0x800C46F0",
       "name": "NewSoundEvent",
       "evidence": [
@@ -8656,7 +8679,7 @@
     },
     {
       "address": "0x800C5ED4",
-      "name": "sub_800C5ED4",
+      "name": "UnprepareXA",
       "evidence": [
         "source_definition"
       ]
@@ -8670,21 +8693,21 @@
     },
     {
       "address": "0x800C5FF4",
-      "name": "sub_800C5FF4",
+      "name": "PauseXA",
       "evidence": [
         "prototype_relocation_unique_candidate"
       ]
     },
     {
       "address": "0x800C602C",
-      "name": "sub_800C602C",
+      "name": "ContinueXA",
       "evidence": [
         "prototype_relocation_unique_candidate"
       ]
     },
     {
       "address": "0x800C6058",
-      "name": "sub_800C6058",
+      "name": "StopXA",
       "evidence": [
         "source_definition"
       ]
@@ -8747,7 +8770,7 @@
     },
     {
       "address": "0x800C64C0",
-      "name": "sub_800C64C0",
+      "name": "iXAPlayAt",
       "evidence": [
         "source_definition"
       ]
@@ -9593,7 +9616,7 @@
     },
     {
       "address": "0x800CC754",
-      "name": "sub_800CC754",
+      "name": "EGSDisplaySetFlashlightParameters",
       "evidence": [
         "prototype_relocation_unique_candidate"
       ]
@@ -10518,14 +10541,14 @@
     },
     {
       "address": "0x800D7A6C",
-      "name": "sub_800D7A6C",
+      "name": "EGSDeviceGraphicsReset",
       "evidence": [
         "prototype_relocation_unique_candidate"
       ]
     },
     {
       "address": "0x800D7AAC",
-      "name": "sub_800D7AAC",
+      "name": "EGSDeviceControllerInit",
       "evidence": [
         "source_definition"
       ]
@@ -11775,14 +11798,21 @@
     },
     {
       "address": "0x800DF464",
-      "name": "sub_800DF464",
+      "name": "checkStreamReadyCallback",
       "evidence": [
         "source_definition"
       ]
     },
     {
+      "address": "0x800DF588",
+      "name": "checkEndOfStreamCallback",
+      "evidence": [
+        "reconstructed_function_start"
+      ]
+    },
+    {
       "address": "0x800DF600",
-      "name": "sub_800DF600",
+      "name": "EGSFileStreamPlay",
       "evidence": [
         "source_definition"
       ]

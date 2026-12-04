@@ -350,22 +350,6 @@ sint32 sub_80074D08(sint32 a1, sint32 a2, uint32 a3)
     return 1;
 }
 
-sint32 sub_800C5ED4(void)
-{
-    FUNCTION_MARKER(0x800C5ED4u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    int result;
-    result = *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 1984));
-    if (result)
-    {
-        if (*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 1988)))
-            sub_800C6058();
-        result = sf_CdReadyCallback(0);
-        *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 1984)) = 0;
-    }
-    return result;
-}
-
 BOOL sub_8003559C(sint32 a1)
 {
     FUNCTION_MARKER(0x8003559Cu, "SCUS_942.40");
@@ -390,17 +374,6 @@ sint32 sub_8004BE10(sint32 a1)
     *SF_DRAFT_PTR(_WORD, (SF_DRAFT_GP + 2688)) = result;
     *SF_DRAFT_PTR(_WORD, (SF_DRAFT_GP + 2696)) = v3;
     return result;
-}
-
-uint32 sub_800D7AAC()
-{
-    FUNCTION_MARKER(0x800D7AACu, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    ((void (*)(_DWORD))loc_8013F4E0)(0);
-    sf_PadInitDirect(&(*SF_DRAFT_PTR(uint8, 0x80122658u)), &(*SF_DRAFT_PTR(uint16, 0x8012267Au)));
-    sf_PadStartCom();
-    *SF_DRAFT_PTR(_BYTE, (SF_DRAFT_GP + 3108)) = 1;
-    return 0;
 }
 
 uint32 sub_800CB61C(void)
@@ -449,19 +422,6 @@ sint32 sf_LOSOverride(uint32 a1)
 }
 
 /* Verified canonical sf_EGSFrameSetRotationParentYXZ is retained in recovered/main_b_guest.c. */
-
-sint32 sf_EGSDisplayTextOverMovies(sint8 a1)
-{
-    FUNCTION_MARKER(0x800CDA74u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    int result;
-    if (a1)
-        result = (uint16)(*SF_DRAFT_PTR(uint16, 0x8012D792u)) | 4;
-    else
-        result = (*SF_DRAFT_PTR(uint16, 0x8012D792u)) & 0xFFFB;
-    (*SF_DRAFT_PTR(uint16, 0x8012D792u)) = result;
-    return result;
-}
 
 sint32 sf_WindowLOSLoop(sint32 a1)
 {

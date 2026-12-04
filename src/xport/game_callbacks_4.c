@@ -76,15 +76,15 @@ uint32 sf_ClearMIDIMuteStatus(void);
 void sf_SetMIDIVolPan(uint32 a1, uint32 a2);
 sint32 sf_ResetMIDICallback(void);
 sint32 sf_PrepareXA(void);
-sint32 sub_800C5ED4(void);
+sint32 sf_UnprepareXA(void);
 uint32 sub_800C5F18(sint32 a1, sint32 a2, sint32 a3, sint32 a4);
-sint32 sub_800C6058(void);
+sint32 sf_StopXA(void);
 sint32 sub_800C60B4(void);
 sint32 sf_CDPosToLong(uint32 a1);
 uint32 sf_CDLongToPos(sint32 a1, uint32 a2);
 uint32 sub_800C6264(void);
 uint32 sub_800C6298(sint32 a1);
-sint32 sub_800C64C0(unsigned __int8 a1, sint32 a2);
+sint32 sf_iXAPlayAt(uint8 a1, sint32 a2);
 void sub_800C6510(sint32 a1, uint32 initial_palette, sint32 accumulator);
 void sub_800C67CC(uint32 object, sint32 identity);
 sint32 sf_EGSDisplayGetSectorLightArray(sint32 a1);
@@ -499,14 +499,14 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         *result = (uint32)sf_PrepareXA();
         return 1;
     case 0x800C5ED4u:
-        *result = (uint32)sub_800C5ED4();
+        *result = (uint32)sf_UnprepareXA();
         return 1;
     case 0x800C5F18u:
         if (argc < 4u) sf_callback_arity_error(target, 4u, argc);
         *result = (uint32)sub_800C5F18((sint32)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3]);
         return 1;
     case 0x800C6058u:
-        *result = (uint32)sub_800C6058();
+        *result = (uint32)sf_StopXA();
         return 1;
     case 0x800C60B4u:
         *result = (uint32)sub_800C60B4();
@@ -528,7 +528,7 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800C64C0u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_800C64C0((unsigned __int8)args[0], (sint32)args[1]);
+        *result = (uint32)sf_iXAPlayAt((uint8)args[0], (sint32)args[1]);
         return 1;
     case 0x800C6510u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);

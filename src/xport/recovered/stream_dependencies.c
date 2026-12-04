@@ -14,6 +14,10 @@ int32_t sf_stream_cd_control(uint32_t command,uint32_t parameter)
 {
     return (int32_t)sf_CdControlF((uint8)command,parameter);
 }
+int32_t sfXAControlWithPosition(uint8_t mode, uint8_t *position)
+{
+    return sf_stream_cd_control(mode, sf_draft_guest_address(position));
+}
 #ifndef SF_STREAM_REMOVE_CONTRACT_TEST
 void sf_stream_list_remove(uint32_t *head,uint32_t node)
 {

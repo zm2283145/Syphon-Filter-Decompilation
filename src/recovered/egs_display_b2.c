@@ -493,3 +493,24 @@ void InitGabeDamage(void)
     gGabeCacheEntry[0].frame = *(uint8_t **)(hmd + 24);
     gGabeCacheEntry[0].owner = hmd;
 }
+
+/* EGSDisplaySetFlashlightParameters (SIPHON.MAP): intensity clamped to 128 into gFlashlightIntensity; gFlashlightShift
+ * packs (base << 16) + shift. Both words live inside the hand-written display text (like lowColor). */
+void EGSDisplaySetFlashlightParameters(int16_t intensity, int16_t shift, int16_t base)
+{
+    int32_t value = intensity;
+
+    if (value > 128)
+        value = 128;
+    gFlashlightIntensity = value;
+    gFlashlightShift = (int32_t)(((uint32_t)base << 16) + (uint32_t)shift);
+}
+
+/* EGSDisplayTextOverMovies (SIPHON.MAP): set or clear flag 4 in camera 1's halfword at +6 (gCameraArray + 250). */
+void EGSDisplayTextOverMovies(uint8_t on)
+{
+    if (on)
+        gCameraArray.second_camera_flags_fa |= 4;
+    else
+        gCameraArray.second_camera_flags_fa &= ~4;
+}
