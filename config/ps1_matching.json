@@ -1499,7 +1499,8 @@
       "assembler_flags": [
         "-G8",
         "--dont-force-G0"
-      ]
+      ],
+      "prototype": "0x800D6AFC"
     },
     {
       "name": "EGSTextureLoad",
@@ -6329,7 +6330,8 @@
       "address": "0x800C6D4C",
       "size": 68,
       "asm_source": "src/asm/egs_math_fix_mul.s",
-      "target_sha256": "e3e08755e0d607774e70f3b91d05fb5970999f033185da0a62ccce722239d5ca"
+      "target_sha256": "e3e08755e0d607774e70f3b91d05fb5970999f033185da0a62ccce722239d5ca",
+      "prototype": "0x800C1E10"
     },
     {
       "name": "EGSDisplayGetSectorLightArray",
@@ -8582,6 +8584,31 @@
       "target_sha256": "79fd083e9f30b759495d08b12926941979c0372eb87185e5e04e2b1536ce069e",
       "prototype": "0x8007DD18",
       "prototype_target_sha256": "93ac089006bb929e99d5aacd9b161799a5763e54cdea85abe6ac33d124ec3c1b"
+    },
+    {
+      "name": "iCameraScale",
+      "address": "0x8001B120",
+      "size": 260,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "073b0c679580653ede222e1d365f95dc0d442095da5a37934ad6446594f94111",
+      "prototype": "0x8001AB9C",
+      "prototype_target_sha256": "48d601edf349f95e97711a92109ba67ef51e77a8e5409a6730020245e0269326"
+    },
+    {
+      "name": "NPCPickRandomPoint",
+      "address": "0x80059488",
+      "size": 236,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "5240f5a157319d600fba9881fb18be66bc64ca8b72dd22153b9245cc65fc93c6"
+    },
+    {
+      "name": "iCollisionPhysicsVectorProjectOnFaces",
+      "address": "0x80072F84",
+      "size": 524,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "cdca76ae64d8f02d6a4156d0dc969a98dc6168908ba7416238cff2172d2b4c62",
+      "prototype": "0x80072AE0",
+      "prototype_target_sha256": "7707759456526daee74d319e6b8f0f59922496cda06b1ca93863e752bc2b580b"
     }
   ],
   "external_functions": [
@@ -9663,7 +9690,8 @@
     {
       "name": "EGSMath_VectorModulus",
       "address": "0x800D9580",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit.",
+      "prototype": "0x800D313C"
     },
     {
       "name": "ParticleHitWall",

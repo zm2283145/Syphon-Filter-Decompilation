@@ -668,5 +668,9 @@ SF_API void iSysCloseWindows(void);
 SF_API void iSndQueueXACB(void);
 SF_API void iLevelAddingObjectiveMsgDelayed(int32_t argument);
 SF_API uint32_t iAnimateFrameRestoreLocalMatrix(uint8_t *frame, SfTransformMatrix *saved, SfTransformMatrix *current);
+SF_API int32_t iCameraScale(uint32_t *camera);
+SF_API int32_t NPCPickRandomPoint(uint8_t *points, int32_t current, int32_t previous);
+SF_API void iCollisionPhysicsVectorProjectOnFaces(int32_t *vector, uint8_t **faces, int32_t count,
+                                          SfTransformVector4 *direction, int32_t *result, int32_t *modulus);
 
 #endif

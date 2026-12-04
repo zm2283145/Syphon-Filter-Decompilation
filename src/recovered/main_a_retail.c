@@ -7496,3 +7496,111 @@ uint32_t iAnimateFrameRestoreLocalMatrix(uint8_t *frame, SfTransformMatrix *save
     current->t[2] = pos.z;
     return current->t[2];
 }
+
+/* iCameraScale: retail 0x8001B120, 260 bytes. Name from SF2 SYPHON.MAP at 0x800313F4.
+ * SF1 prototype 0x8001AB9C has the same body after relocating calls and jumps. */
+int32_t iCameraScale(uint32_t *camera)
+{
+    extern int32_t EGSFrameGetLocalAxes(SfAddress frame, SfAddress relative, SfVector3 *x, SfVector3 *y, SfVector3 *z);
+    int x[4];
+    int y[4];
+    int z[4];
+#ifdef SF_HOST_TEST
+    extern void *sf_draft_guest_ptr(uint32_t address);
+#define SF_CAMERA_ADDRESS(a) ((uint8_t *)sf_draft_guest_ptr(a))
+#else
+#define SF_CAMERA_ADDRESS(a) ((uint8_t *)(uintptr_t)(a))
+#endif
+    uint32_t frame = *(uint32_t *)SF_CAMERA_ADDRESS(*camera);
+    EGSFrameGetLocalAxes(frame, 0, (SfVector3 *)x, (SfVector3 *)y, (SfVector3 *)z);
+    x[0] = EGSMathFIXMul(x[0], 27648);
+    x[1] = EGSMathFIXMul(x[1], 27648);
+    x[2] = EGSMathFIXMul(x[2], 27648);
+    y[0] = EGSMathFIXMul(y[0], 27648);
+    y[1] = EGSMathFIXMul(y[1], 27648);
+    y[2] = EGSMathFIXMul(y[2], 27648);
+    EGSFrameSetLocalAxes(SF_CAMERA_ADDRESS(frame), 0, x, y, z);
+    *(uint16_t *)(SF_CAMERA_ADDRESS(*camera) + 4) = (uint16_t)((*(uint16_t *)(SF_CAMERA_ADDRESS(*camera) + 4) << 12) / 27648);
+#undef SF_CAMERA_ADDRESS
+    return 1;
+}
+
+/* NPCPickRandomPoint: retail 0x80059488, 236 bytes. Name from SF2 SYPHON.MAP at 0x800791A0. */
+int32_t NPCPickRandomPoint(uint8_t *points, int32_t current, int32_t previous)
+{
+    struct point {
+        int16_t position[3];
+        uint16_t flags;
+        int8_t links[3];
+        uint8_t pad;
+    };
+    extern int rand(void);
+    int result = current;
+    int start = rand() & 3;
+    int i;
+    for (i = 0; i < 3; i++) {
+        int k = start + i;
+        int next;
+        int type;
+        if (k >= 3)
+            k -= 3;
+        next = *(k + ((struct point *)points)[current].links);
+#ifdef SF_HOST_TEST
+        /* The PS1 reads the candidate flags before checking a negative link. */
+        if (next < 0)
+            continue;
+#endif
+        type = (((struct point *)points)[next].flags & 0xf00) >> 8;
+        if (next >= 0 && next != current && next != previous && type != 1 && type != 7) {
+            result = next;
+            break;
+        }
+    }
+    return result;
+}
+
+/* iCollisionPhysicsVectorProjectOnFaces: retail 0x80072F84, 524 bytes. Name from SF2 SYPHON.MAP at 0x800949BC.
+ * SF1 prototype 0x80072AE0 has the same body after relocating calls and jumps. */
+void iCollisionPhysicsVectorProjectOnFaces(int32_t *vector, uint8_t **faces, int32_t count,
+                                          SfTransformVector4 *direction, int32_t *result, int32_t *modulus)
+{
+    extern int32_t EGSMath_VectorModulus(void *vector, int32_t *modulus);
+#define SF_PROJECT_DOT(a, b, output) { \
+    int32_t *destination = (output); \
+    *destination = (int32_t)((uint32_t)EGSMathFIXMul((a)[0], (b)[0]) + \
+                             (uint32_t)EGSMathFIXMul((a)[1], (b)[1]) + \
+                             (uint32_t)EGSMathFIXMul((a)[2], (b)[2])); \
+    }
+    int32_t proj[3];
+    int32_t dot;
+    int32_t dot2;
+
+    if (count == 1) {
+        SF_PROJECT_DOT(vector, (int32_t *)(*faces + 0x44), &dot);
+        proj[0] = EGSMathFIXMul(*(int32_t *)(*faces + 0x44), dot);
+        proj[1] = EGSMathFIXMul(*(int32_t *)(*faces + 0x48), dot);
+        proj[2] = EGSMathFIXMul(*(int32_t *)(*faces + 0x4C), dot);
+        result[0] = (int32_t)((uint32_t)vector[0] - (uint32_t)proj[0]);
+        result[1] = (int32_t)((uint32_t)vector[1] - (uint32_t)proj[1]);
+        result[2] = (int32_t)((uint32_t)vector[2] - (uint32_t)proj[2]);
+        if (modulus) {
+            EGSMath_VectorModulus(result, modulus);
+        }
+    } else if (count == 2) {
+        SF_PROJECT_DOT(vector, &direction->x, &dot2);
+        result[0] = EGSMathFIXMul(direction->x, dot2);
+        result[1] = EGSMathFIXMul(direction->y, dot2);
+        result[2] = EGSMathFIXMul(direction->z, dot2);
+        if (modulus) {
+            *modulus = dot2 < 0 ? (int32_t)(0u - (uint32_t)dot2) : dot2;
+        }
+    } else if (count == 3) {
+        result[0] = 0;
+        result[1] = 0;
+        result[2] = 0;
+        if (modulus) {
+            *modulus = 0;
+        }
+    }
+#undef SF_PROJECT_DOT
+}
