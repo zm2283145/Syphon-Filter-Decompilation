@@ -236,6 +236,19 @@ SF_API extern int32_t mBoneHitTorso[4]; /* AUTHORED name */
 SF_API extern int32_t mBoneHitRight[4]; /* AUTHORED name */
 SF_API extern int32_t mBoneHitLeft[4]; /* AUTHORED name */
 SF_API extern int32_t mBoneHitFrontBack[4]; /* AUTHORED name */
+SF_API extern int32_t SfWeaponGetTipM[8]; /* AUTHORED name */
+SF_API extern uint8_t *SfTracerGroup; /* AUTHORED name */
+SF_API extern uint8_t SfDamagePacketList[512]; /* AUTHORED name */
+SF_API extern int32_t SfNpcFaceDelta[4]; /* AUTHORED name */
+SF_API extern int32_t losAnimFace[8];
+SF_API extern uint8_t losRay[32];
+SF_API extern uint8_t *SfFireLightGroup; /* AUTHORED name */
+SF_API extern uint8_t *SfPrevFireLightGroup; /* AUTHORED name */
+SF_API extern int16_t SfFireLightScale; /* AUTHORED name */
+SF_API extern uint8_t SfFireLightFader; /* AUTHORED name */
+SF_API extern uint8_t SfFireLightBlastMark; /* AUTHORED name */
+SF_API extern uint8_t SfFireLight[48]; /* AUTHORED name */
+SF_API extern int32_t SfFireLightPos[4]; /* AUTHORED name */
 SF_API void SYSGameInit(void);
 SF_API void SYSCameraInit(void);
 SF_API void * LevelSetEOLCallback(void * callback);
@@ -601,7 +614,6 @@ SF_API int32_t TextReplaceString(uint16_t id, char *text);
 SF_API void TextSetStringIntensity(uint16_t id, uint8_t r, uint8_t g, uint8_t b);
 SF_API void iMovementGobjUpdateExtendedBodyInfo(uint8_t *gobj); /* AUTHORED name (SF2 SYPHON.MAP) */
 SF_API void ParticleGrenadeLauncher(int32_t id, int32_t *target);
-SF_API void WeaponGetTip(void *gobj, int32_t *tip);
 SF_API int32_t SniperSetupCamera(void);
 SF_API uint8_t CameraInit(uint8_t *cam, uint8_t *camera, SfOffset4 *position, SfOffset4 *angle, int32_t fov, void *view, uint8_t priority, int32_t a7, uint8_t *mode, uint8_t *params, uint8_t activate, uint8_t display);
 SF_API int32_t AllocateFromTerrainCache(uint8_t *owner_view, uint8_t *sector, SfAddress **blocks);
@@ -609,5 +621,15 @@ SF_API int32_t WhichBoneIsHit(uint8_t *gobj, SfOffset4 *hitDir, int32_t **bones,
 SF_API int32_t rcos(int32_t angle);
 SF_API void NPCRollTowardPath(uint8_t *obj);
 SF_API void NPCRollAwayFromPath(uint8_t *obj);
+SF_API int32_t PhysicsApplyFrictionToVelocity(int32_t friction, int32_t *vel, int32_t mode, int32_t *plane, int32_t *out);
+SF_API int32_t WeaponGetTip(uint8_t *gobj, int32_t *tip);
+SF_API void ParticleUpdateTracer(uint8_t *group);
+SF_API void iDamagePacketFree(uint8_t *packet, int32_t prev);
+SF_API void DamagePacketUpdate(void);
+SF_API void SfDamageGobjRelativePoint(int32_t *point, uint8_t *gobj, int32_t *out);
+SF_API int32_t NPCFaceDirection(uint8_t *gobj, int32_t *target);
+SF_API uint32_t HMDLOSLoop(uint8_t *gobj);
+SF_API void NPCSetLOSFirstSeen(uint8_t *gobj, int32_t seen, int32_t arg);
+SF_API void ParticleUpdateFireLight(void);
 
 #endif

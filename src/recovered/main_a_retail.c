@@ -6235,7 +6235,7 @@ void ParticleGrenadeLauncher(int32_t id, int32_t *target)
     extern SfMainAParticle SfParticlePool[];
     extern int32_t SfGrenadeLauncherLight[];
     extern uint8_t *ParticlePoolAllocate(int32_t count, int32_t flags);
-    extern void WeaponGetTip(void *gobj, int32_t *tip);
+    extern int32_t WeaponGetTip(uint8_t *gobj, int32_t *tip);
     extern void EGSDisplayPointSourceParams(int32_t a1, int16_t a2, int32_t a3);
     SfOffset4 dir;
     int32_t tip[4];
@@ -6243,7 +6243,7 @@ void ParticleGrenadeLauncher(int32_t id, int32_t *target)
     int32_t steps;
     uint8_t *particle;
     uint8_t *data;
-    WeaponGetTip(*(void **)((uint8_t *)(uintptr_t)gameObjectsInfoWords[0] + id * 76 + 52), tip);
+    WeaponGetTip(*(uint8_t **)((uint8_t *)(uintptr_t)gameObjectsInfoWords[0] + id * 76 + 52), tip);
     dir.word[0] = target[0] - tip[0];
     dir.word[1] = target[1] - tip[1];
     dir.word[2] = target[2] - tip[2];
@@ -6559,4 +6559,510 @@ void NPCRollAwayFromPath(uint8_t *obj)
             }
         }
     }
+}
+
+/* PhysicsApplyFrictionToVelocity: retail 0x80022674, 716 bytes; prototype 0x8002426C (SIPHON.MAP). */
+int32_t PhysicsApplyFrictionToVelocity(int32_t friction, int32_t *vel, int32_t mode, int32_t *plane, int32_t *out)
+{
+    extern int32_t EGSMathFIXDiv(int32_t dividend, int32_t divisor);
+    int32_t mag;
+#ifdef SF_PS1_MATCHING
+    /* GNU statement expression: the original inlined a zero-vector test here (no SIPHON.MAP name). */
+#define SF_PHYSICS_VECTOR_IS_ZERO(v) ({ int32_t *_v = (v); _v[0] == 0 && _v[1] == 0 && _v[2] == 0; })
+#else
+#define SF_PHYSICS_VECTOR_IS_ZERO(v) ((v)[0] == 0 && (v)[1] == 0 && (v)[2] == 0)
+#endif
+    if (friction <= 0 || (plane != 0 && SF_PHYSICS_VECTOR_IS_ZERO(plane) == 1) || (vel != 0 && SF_PHYSICS_VECTOR_IS_ZERO(vel) == 1)) {
+        out[0] = 0;
+        out[1] = 0;
+        out[2] = 0;
+    } else {
+        switch (mode) {
+        case 0:
+            EGSMath_VectorModulus(vel, &mag);
+            if (friction < mag) {
+                friction = -friction;
+                out[0] = EGSMathFIXMul(vel[0], friction);
+                out[1] = EGSMathFIXMul(vel[1], friction);
+                out[2] = EGSMathFIXMul(vel[2], friction);
+                out[0] = EGSMathFIXDiv(out[0], mag);
+                out[1] = EGSMathFIXDiv(out[1], mag);
+                out[2] = EGSMathFIXDiv(out[2], mag);
+            } else {
+                EGSMath_VectorNegate((const SfVector3 *)vel, (SfVector3 *)out);
+            }
+            break;
+        case 1:
+            if (friction < 4096) {
+                friction = -friction;
+                out[0] = EGSMathFIXMul(vel[0], friction);
+                out[1] = EGSMathFIXMul(vel[1], friction);
+                out[2] = EGSMathFIXMul(vel[2], friction);
+            } else {
+                EGSMath_VectorNegate((const SfVector3 *)vel, (SfVector3 *)out);
+            }
+            break;
+        case 2: {
+            int32_t scale;
+            EGSMath_VectorModulus(vel, &mag);
+            /* the scale lives in its own stack slot (taken by address) and is negated per call */
+            *&scale = EGSMathFIXMul(friction, mag);
+            if (scale < 4096) {
+                out[0] = EGSMathFIXMul(vel[0], -*&scale);
+                out[1] = EGSMathFIXMul(vel[1], -*&scale);
+                out[2] = EGSMathFIXMul(vel[2], -*&scale);
+            } else {
+                EGSMath_VectorNegate((const SfVector3 *)vel, (SfVector3 *)out);
+            }
+            break;
+        }
+        }
+        if (out[0] == 0)
+            out[0] = vel[0] > 0 ? -1 : (int32_t)((uint32_t)vel[0] >> 31);
+        if (out[1] == 0)
+            out[1] = vel[1] > 0 ? -1 : (int32_t)((uint32_t)vel[1] >> 31);
+        if (out[2] == 0)
+            out[2] = vel[2] > 0 ? -1 : (int32_t)((uint32_t)vel[2] >> 31);
+        if (plane != 0)
+            EGSGeometry_VectorProjectOnPlane((const uint32_t *)out, (const uint32_t *)plane, (uint32_t *)out);
+    }
+#undef SF_PHYSICS_VECTOR_IS_ZERO
+    return 1;
+}
+
+/* WeaponGetTip: retail 0x800456D0, 808 bytes; prototype 0x800466D0 (SIPHON.MAP). */
+int32_t WeaponGetTip(uint8_t *gobj, int32_t *tip)
+{
+    typedef struct { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfTipMatrix;
+    extern uint8_t gWeaponInfo[32];
+#ifdef SF_PS1_MATCHING
+    /* the function's static matrix: stores go through lui per field, the call takes its address */
+    extern SfTipMatrix tipm __asm__("SfWeaponGetTipM");
+    extern SfTipMatrix tipmcall[] __asm__("SfWeaponGetTipM");
+#else
+    SfTipMatrix *const tipmcall = (SfTipMatrix *)(void *)SfWeaponGetTipM;
+#define tipm (*tipmcall)
+#endif
+    uint8_t *w;
+    int32_t type = *((uint8_t *)&gameObjectsInfo[*(int16_t *)(gobj + 2)] + 36);
+
+    if (type != 0 && type >= 26)
+        return 0;
+    if (type != 0) {
+        w = gWeaponInfo + type * 32;
+    } else {
+        uint32_t f = *(uint32_t *)((uint8_t *)&gameObjectsInfo[*(int16_t *)(gobj + 2)] + 36) & 0x3000;
+        if (f != 0x1000) {
+            w = gWeaponInfo;
+            if (f == 0x2000)
+                w = gWeaponInfo + 640;
+        } else {
+            w = gWeaponInfo + 608;
+        }
+    }
+    tip[0] = 0;
+    tip[1] = (int8_t)w[26];
+    tip[2] = (int8_t)w[27];
+#define SF_TIP_FRAME (*(SfTipMatrix **)(*(uint8_t **)(*(uint8_t **)(gobj + 8) + 24) + 32))
+    tipmcall->m[0][0] = SF_TIP_FRAME->m[0][0];
+    tipm.m[0][1] = -SF_TIP_FRAME->m[0][1];
+    tipm.m[0][2] = SF_TIP_FRAME->m[0][2];
+    tipm.m[1][0] = -SF_TIP_FRAME->m[1][0];
+    tipm.m[1][1] = SF_TIP_FRAME->m[1][1];
+    tipm.m[1][2] = -SF_TIP_FRAME->m[1][2];
+    tipm.m[2][0] = SF_TIP_FRAME->m[2][0];
+    tipm.m[2][1] = -SF_TIP_FRAME->m[2][1];
+    tipm.m[2][2] = SF_TIP_FRAME->m[2][2];
+    tipm.t[0] = SF_TIP_FRAME->t[0];
+    tipm.t[1] = -SF_TIP_FRAME->t[1];
+    tipm.t[2] = SF_TIP_FRAME->t[2];
+#undef SF_TIP_FRAME
+    ApplyMatrixLV((SfMatrix32 *)tipmcall, (const SfVector3 *)tip, (SfVector3 *)tip);
+    tip[0] += tipm.t[0];
+    tip[1] += tipm.t[1];
+    tip[2] += tipm.t[2];
+#ifndef SF_PS1_MATCHING
+#undef tipm
+#endif
+    return 1;
+}
+
+/* ParticleUpdateTracer: retail 0x800558C0, 524 bytes; prototype 0x8005732C (SIPHON.MAP). */
+void ParticleUpdateTracer(uint8_t *tracers)
+{
+    typedef SfMainAParticle Particle;
+    typedef struct { int32_t x; int32_t y; int32_t z; } SfTracerVec;
+    extern Particle SfParticlePool[];
+    extern uint8_t *SfTracerGroup;
+    extern void ParticleFree(void *owner, void *particle, int32_t flags, int32_t index);
+    extern void EGSDisplayTransformWorldToScreen(void *world, void *screen);
+    SfTracerVec scr;
+    SfTracerVec tail;
+    int32_t index = *(int16_t *)(tracers + 30);
+    int32_t prev = 0;
+#define SF_FIX_SHR(v) ((v) >= 0 ? (v) >> 12 : -(-(v) >> 12))
+
+    while (index >= 0) {
+        uint8_t *p = (uint8_t *)&SfParticlePool[index];
+        int32_t next = ((Particle *)p)->next_26;
+        if (--*(int16_t *)(p + 36) == 0) {
+            ParticleFree(tracers, p, prev, index);
+        } else {
+            int32_t c;
+            tail.x = *(int16_t *)(p + 80);
+            tail.y = *(int16_t *)(p + 82);
+            tail.z = *(int16_t *)(p + 84);
+            EGSDisplayTransformWorldToScreen(p, &scr);
+            if (scr.z > 0) {
+                *(int32_t *)(p + 64) = (uint16_t)scr.x - (scr.y << 16);
+                EGSDisplayTransformWorldToScreen(&tail, &scr);
+                if (scr.z > 0) {
+                    *(int32_t *)(p + 56) = (uint16_t)scr.x - (scr.y << 16);
+                    {
+                        int32_t z = scr.z;
+                        int32_t b = *(int8_t *)(tracers + 38) - 16;
+                        c = (z >> 2) - (z >> 4);
+                        c += b;
+                    }
+                    if (c >= 0)
+                        *(int32_t *)(p + 44) = c;
+                    else
+                        *(int32_t *)(p + 44) = 0;
+                } else {
+                    *(int32_t *)(p + 64) = 0x04000400;
+                    *(int32_t *)(p + 56) = 0x04000400;
+                }
+            } else {
+                *(int32_t *)(p + 64) = 0x04000400;
+                *(int32_t *)(p + 56) = 0x04000400;
+            }
+            *(int32_t *)(p + 0) += *(int32_t *)(p + 16);
+            *(int16_t *)(p + 80) = (int16_t)(*(int16_t *)(p + 80) + *(int32_t *)(p + 16));
+            c = SF_FIX_SHR(*(int32_t *)(p + 20));
+            *(int32_t *)(p + 4) += c;
+            *(int16_t *)(p + 82) = (int16_t)(*(int16_t *)(p + 82) + c);
+            *(int32_t *)(p + 8) += *(int32_t *)(p + 24);
+            *(int16_t *)(p + 84) = (int16_t)(*(int16_t *)(p + 84) + *(int32_t *)(p + 24));
+            prev = index;
+        }
+        index = next;
+    }
+#undef SF_FIX_SHR
+    if (*(int16_t *)(tracers + 30) < 0)
+        SfTracerGroup = 0;
+}
+
+/* iDamagePacketFree: retail 0x8006725C, 56 bytes; AUTHORED name. */
+void iDamagePacketFree(uint8_t *packet, int32_t prev)
+{
+    extern uint8_t SfDamageInitByte_801167E0;
+    extern uint8_t SfDamagePacketList[];
+    if (prev != 16)
+        SfDamagePacketList[prev * 32 + 29] = packet[29];
+    else
+        SfDamageInitByte_801167E0 = packet[29];
+}
+
+/* DamagePacketUpdate: retail 0x80067294, 436 bytes; prototype 0x800667FC (SIPHON.MAP). */
+void DamagePacketUpdate(void)
+{
+    typedef struct SfDamagePacket {
+        int32_t x_00;
+        int32_t z_04;
+        int16_t y_08;
+        int16_t dir_0a[3];
+        int16_t target_10;
+        int16_t part_12;
+        int16_t owner_14;
+        int16_t type_16;
+        int32_t damage_18;
+        uint8_t timer_1c;
+        uint8_t next_1d;
+        uint8_t flag_1e;
+        uint8_t pad_1f;
+    } SfDamagePacket;
+    typedef struct SfDamageVec {
+        int32_t x;
+        int32_t y;
+        int32_t z;
+        int32_t pad;
+    } SfDamageVec;
+#ifdef SF_PS1_MATCHING
+    extern SfDamagePacket sfDamagePacketView[] __asm__("SfDamagePacketList");
+#else
+    SfDamagePacket *const sfDamagePacketView = (SfDamagePacket *)(void *)SfDamagePacketList;
+#endif
+    extern uint8_t SfDamageInitByte_801167E0;
+    extern int32_t gPlayerOffset;
+    extern void iDamageShowParticle(int32_t index, int32_t a1, int32_t effect, int32_t *pos, int32_t *dir);
+    extern void DamageGobjCAS2(int32_t target, int32_t owner, int32_t type, int32_t part, int32_t damage, int32_t flag,
+                               SfDamageVec *pos, SfDamageVec *dir);
+    extern void iDamagePacketFree(uint8_t *packet, int32_t prev);
+    SfDamageVec pos;
+    SfDamageVec dir;
+    int32_t prev = 16;
+    int32_t index = SfDamageInitByte_801167E0;
+
+    while (index != 16) {
+        SfDamagePacket *packet = &sfDamagePacketView[index];
+
+        if (--packet->timer_1c == 0) {
+            int32_t target;
+
+            pos.x = packet->x_00;
+            pos.y = packet->y_08;
+            pos.z = packet->z_04;
+            dir.x = packet->dir_0a[0];
+            dir.y = packet->dir_0a[1];
+            dir.z = packet->dir_0a[2];
+            target = packet->target_10;
+            if (target < 0) {
+                iDamageShowParticle(packet->owner_14, 0, packet->damage_18, (int32_t *)&pos, (int32_t *)&dir);
+            } else {
+                uint8_t *gobj = *(uint8_t **)((uint8_t *)&gameObjectsInfo[target] + 52);
+
+                if (**(int32_t **)(gobj + 8) != 0 || target == gPlayerOffset) {
+                    if (gobj[34] != 2 || (*(uint32_t *)(*(uint8_t **)(gobj + 28) + 32) & 0x200)) {
+                        DamageGobjCAS2(packet->target_10, packet->owner_14, packet->type_16, packet->part_12,
+                                       packet->damage_18, packet->flag_1e, &pos, &dir);
+                    }
+                }
+            }
+            iDamagePacketFree((uint8_t *)packet, prev);
+        } else {
+            prev = index;
+        }
+        index = packet->next_1d;
+    }
+}
+
+/* SfDamageGobjRelativePoint: retail 0x80067448, 156 bytes; AUTHORED name. */
+void SfDamageGobjRelativePoint(int32_t *point, uint8_t *gobj, int32_t *out)
+{
+    int32_t t[3];
+    t[0] = *(int32_t *)(*(uint8_t **)(*(uint8_t **)(gobj + 8) + 12) + 20);
+    t[1] = *(int32_t *)(*(uint8_t **)(*(uint8_t **)(gobj + 8) + 12) + 24);
+    t[2] = *(int32_t *)(*(uint8_t **)(*(uint8_t **)(gobj + 8) + 12) + 28);
+    t[1] = -t[1];
+    out[0] = point[0] - t[0];
+    out[1] = point[1] - t[1];
+    out[2] = point[2] - t[2];
+}
+
+/* NPCFaceDirection: retail 0x8005DC08, 528 bytes; prototype 0x8005EB20 (SIPHON.MAP). */
+int32_t NPCFaceDirection(uint8_t *gobj, int32_t *target)
+{
+    extern int32_t SfNpcFaceDelta[4];
+    extern int32_t rsin(int32_t angle);
+    uint8_t *npc = *(uint8_t **)(gobj + 28);
+    int32_t fwd[4];
+    int32_t result = 1;
+    int32_t cur;
+    int32_t diff;
+#define SF_FACE_M (*(int16_t **)(*(uint8_t **)(gobj + 8) + 12))
+#define SF_SET_ORIENTATION_XZ(dir) \
+    EGSGeometryFIX_VectorGetAngleFromXZPlane((SfOffset4 *)(dir), (uint32_t *)(*(uint8_t **)(gobj + 12) + 192)); \
+    *(int32_t *)(*(uint8_t **)(gobj + 12) + 196) = ratan2((dir)[0], (dir)[2]); \
+    *(int32_t *)(*(uint8_t **)(gobj + 12) + 200) = 0
+
+    fwd[0] = SF_FACE_M[2];
+    fwd[1] = SF_FACE_M[5];
+    fwd[2] = SF_FACE_M[8];
+    fwd[1] = -fwd[1];
+    cur = ratan2(fwd[2], fwd[0]);
+    diff = ratan2(target[2], target[0]) - cur;
+    if (diff > 2048)
+        diff -= 4096;
+    if (diff < -2048)
+        diff += 4096;
+    if ((diff >= 0 ? diff : -diff) < 819) {
+        *(uint32_t *)(npc + 32) &= ~0x1000;
+        SF_SET_ORIENTATION_XZ(target);
+        MovementGobjRegisterCharacterMovement(gobj, 0, 5);
+    } else {
+        if (diff > 0)
+            cur += 819;
+        else
+            cur -= 819;
+        SfNpcFaceDelta[0] = rcos(cur);
+        SfNpcFaceDelta[1] = 0;
+        SfNpcFaceDelta[2] = rsin(cur);
+        SF_SET_ORIENTATION_XZ(SfNpcFaceDelta);
+        MovementGobjRegisterCharacterMovement(gobj, 0, 5);
+        if (!(*(uint32_t *)(npc + 32) & 0x1000)) {
+            *(SfOffset4 *)npc = *(SfOffset4 *)target;
+            *(uint32_t *)(npc + 32) |= 0x1000;
+        }
+        result = 0;
+    }
+#undef SF_SET_ORIENTATION_XZ
+#undef SF_FACE_M
+    return result;
+}
+
+/* HMDLOSLoop: retail 0x80075F98, 516 bytes; prototype 0x800759F4 (SIPHON.MAP). */
+uint32_t HMDLOSLoop(uint8_t *gobj)
+{
+    typedef struct SfLosVec4 { int32_t x, y, z, w; } SfLosVec4;
+    typedef struct SfLosBox {
+        uint8_t pad_00[0x48];
+        uint8_t out_48[0x10];
+        SfLosVec4 normal_58;
+        SfLosVec4 point_68;
+        uint8_t pad_78[0x18];
+        uint8_t *sub_90;
+        uint8_t pad_94[4];
+        uint8_t sub_98[0x0C];
+        uint8_t *frame_a4;
+        uint8_t pad_a8[0x10];
+    } SfLosBox;
+    typedef struct SfLosHitRec {
+        uint8_t pad_00[0x10];
+        SfLosVec4 normal_10;
+        SfLosVec4 point_20;
+    } SfLosHitRec;
+    extern int16_t losEndPointZ;
+    extern void *losBlocker;
+    extern int32_t losAnimFace[];
+    extern uint8_t losRay[];
+    extern uint8_t gWeaponInfo[32];
+    extern void InitBxv2(SfLosBox *box, uint8_t *faces, int32_t damage, uint32_t flags);
+    extern void LOSSetupGTE(uint8_t *frame);
+    extern int32_t LOSRotBoxV(SfLosBox *box, int32_t dist, void *out, void *result);
+    SfLosBox box;
+    int32_t last;
+    int32_t i;
+    uint32_t mask;
+
+    last = *(int32_t *)(*(uint8_t **)(*(uint8_t **)(gobj + 16) + 32) + 4);
+    box.sub_90 = box.sub_98;
+    losAnimFace[0] = 3;
+    losAnimFace[2] = (int32_t)(uintptr_t)&losAnimFace[3];
+    mask = 0;
+    for (i = last; i >= 0; i--) {
+        uint8_t *frame = ((uint8_t **)*(uint8_t **)(gobj + 24))[i];
+        uint8_t *hmd = *(uint8_t **)(*(uint8_t **)(gobj + 16) + 32);
+        uint8_t *faces = hmd + *(int32_t *)(hmd + 20) + i * 32;
+        if (i == last) {
+            uint8_t *g = *(uint8_t **)((uint8_t *)&gameObjectsInfo[*(uint16_t *)(gobj + 20) & 0x3FF] + 52);
+#define SF_HMD_OWNER_INFO ((uint8_t *)&gameObjectsInfo[*(int16_t *)(g + 2)])
+            int32_t off;
+            if (SF_HMD_OWNER_INFO[36] != 0) {
+                off = SF_HMD_OWNER_INFO[36] * 32;
+            } else {
+                uint32_t f = *(uint32_t *)(SF_HMD_OWNER_INFO + 36) & 0x3000;
+                if (f != 0x1000)
+                    off = f == 0x2000 ? 640 : 0;
+                else
+                    off = 608;
+            }
+#undef SF_HMD_OWNER_INFO
+            faces = *(uint8_t **)(gWeaponInfo + off + 4);
+            if (faces == 0) {
+                mask <<= 1;
+                continue;
+            }
+            frame = ((uint8_t **)*(uint8_t **)(gobj + 24))[8];
+        }
+        box.frame_a4 = frame;
+        InitBxv2(&box, faces, 0, 0);
+        LOSSetupGTE(frame);
+        mask <<= 1;
+        if (LOSRotBoxV(&box, losEndPointZ, box.out_48, losRay)) {
+            ((SfLosHitRec *)losBlocker)->point_20 = box.point_68;
+            mask |= 1;
+            ((SfLosHitRec *)losBlocker)->normal_10 = box.normal_58;
+        }
+    }
+    return mask;
+}
+
+/* NPCSetLOSFirstSeen: retail 0x8005AD04, 284 bytes; prototype 0x8005BF34 (SIPHON.MAP). */
+void NPCSetLOSFirstSeen(uint8_t *gobj, int32_t seen, int32_t arg)
+{
+    typedef struct { uint32_t word_00; uint32_t pad : 3; uint32_t first_seen : 1; } SfNpcSeenFlags;
+    extern SfLevelModelRecord20 *gameObjectsModelInfo;
+    extern int32_t gNpcAllOnRadarFlag;
+    extern void InterfaceAddNPC(int32_t index);
+    int32_t id;
+
+    (void)arg;
+    if ((int32_t)(*(SfNpcSeenFlags **)(gobj + 20))->first_seen == seen)
+        return;
+    id = *(int16_t *)(gobj + 2);
+    if (id != 666 && gameObjectsModelInfo[gameObjectsInfo[id].definition_00].class_00 == 3)
+        return;
+    if (!gNpcAllOnRadarFlag) {
+        if (seen) {
+            if (*(int16_t *)(*(uint8_t **)(gobj + 24) + 8) > 0) {
+                InterfaceAddNPC(*(int16_t *)(gobj + 2));
+                NPCRecordPlayerSighting(gobj);
+            }
+        } else {
+            InterfaceRemoveNPC(*(int16_t *)(gobj + 2));
+        }
+    }
+    (*(SfNpcSeenFlags **)(gobj + 20))->first_seen = seen;
+}
+
+/* ParticleUpdateFireLight: retail 0x80055D90, 460 bytes; prototype 0x800578D4 (SIPHON.MAP). */
+void ParticleUpdateFireLight(void)
+{
+    extern uint8_t *SfFireLightGroup;
+    extern uint8_t *SfPrevFireLightGroup;
+    extern int16_t SfFireLightScale;
+    extern uint8_t SfFireLightFader;
+    extern uint8_t SfFireLightBlastMark;
+    extern uint8_t SfFireLight[48];
+    extern int32_t SfFireLightPos[4];
+    extern int32_t rand(void);
+#ifdef SF_PS1_MATCHING
+    extern void SfFireLightParams(uint8_t *light, int32_t radius, uint32_t color) __asm__("EGSDisplayPointSourceParams");
+#else
+    extern void EGSDisplayPointSourceParams(int32_t a1, int16_t a2, int32_t a3);
+#define SfFireLightParams(light, radius, color) EGSDisplayPointSourceParams((int32_t)(uintptr_t)(light), (int16_t)(radius), (int32_t)(color))
+#endif
+    int32_t v;
+    uint32_t color;
+
+    if (SfFireLightGroup != SfPrevFireLightGroup) {
+        SfFireLightBlastMark = 0;
+        if (SfFireLightGroup != 0) {
+            if (SfPrevFireLightGroup == 0) {
+                if (*(int32_t *)SfFireLight == 0)
+                    EGSDisplayPointSourceOn((uint32_t)(uintptr_t)SfFireLight);
+                SfFireLightFader = 4;
+            }
+        } else {
+            SfFireLightFader = 16;
+        }
+        SfPrevFireLightGroup = SfFireLightGroup;
+    }
+    if (SfFireLightGroup != 0) {
+        if (SfFireLightFader != 0)
+            SfFireLightFader--;
+        v = ((4 - SfFireLightFader) << 5) + (rand() & 0x1F);
+        color = ((v / 2 + (rand() & 0x1F)) << 8) + v;
+        SfFireLightFader = 4;
+        if (*(uint32_t *)(SfFireLightGroup + 4) & 0x80000) {
+            color |= 0x80000000;
+            *(uint32_t *)(SfFireLightGroup + 4) &= ~0x80000;
+            SfFireLightBlastMark = 1;
+        }
+        SfFireLightParams(SfFireLight, SfFireLightScale * 2 + 100, color);
+        EGSFrameSetPosition((SfFrame *)(uintptr_t)*(uint32_t *)(SfFireLight + 44), 0, (const SfVector3 *)SfFireLightPos);
+    } else {
+        if (SfFireLightFader != 0) {
+            v = SfFireLightFader * 8 + 15;
+            SfFireLightFader--;
+            SfFireLightParams(SfFireLight, SfFireLightScale * 2 + 100, (((uint32_t)v >> 1) << 8) + v);
+        }
+        if (SfFireLightFader == 0 && *(int32_t *)SfFireLight != 0) {
+            EGSDisplayPointSourceOff((uint32_t)(uintptr_t)SfFireLight);
+            SfPrevFireLightGroup = 0;
+        }
+    }
+#ifndef SF_PS1_MATCHING
+#undef SfFireLightParams
+#endif
 }

@@ -96,6 +96,19 @@ int32_t mBoneHitTorso[4];
 int32_t mBoneHitRight[4];
 int32_t mBoneHitLeft[4];
 int32_t mBoneHitFrontBack[4];
+int32_t SfWeaponGetTipM[8];
+uint8_t *SfTracerGroup;
+uint8_t SfDamagePacketList[512];
+int32_t SfNpcFaceDelta[4];
+int32_t losAnimFace[8];
+uint8_t losRay[32];
+uint8_t *SfFireLightGroup;
+uint8_t *SfPrevFireLightGroup;
+int16_t SfFireLightScale;
+uint8_t SfFireLightFader;
+uint8_t SfFireLightBlastMark;
+uint8_t SfFireLight[48];
+int32_t SfFireLightPos[4];
 void *losBlocker;
 void (*drawFunc[5])(void *);
 void (*updateFunc[9])(void *);
@@ -1052,7 +1065,50 @@ int32_t TextReplaceString(uint16_t id, char *text)
     args[1] = (uint32_t)(uintptr_t)text;
     return (int32_t)sf_draft_call(0x80086EA0u, 2u, args);
 }
-void TextSetStringIntensity(uint16_t id, uint8_t r, uint8_t g, uint8_t b)
+void EGSDisplayTransformWorldToScreen(void *world, void *screen)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)world;
+    args[1] = (uint32_t)(uintptr_t)screen;
+    (void)sf_draft_call(0x800C6EACu, 2u, args);
+}
+void DamageGobjCAS2(int32_t target, int32_t owner, int32_t type, int32_t part, int32_t damage, int32_t flag, void *pos, void *dir)
+{
+    uint32_t args[8];
+    args[0] = (uint32_t)target;
+    args[1] = (uint32_t)owner;
+    args[2] = (uint32_t)type;
+    args[3] = (uint32_t)part;
+    args[4] = (uint32_t)damage;
+    args[5] = (uint32_t)flag;
+    args[6] = (uint32_t)(uintptr_t)pos;
+    args[7] = (uint32_t)(uintptr_t)dir;
+    (void)sf_draft_call(0x80068770u, 8u, args);
+}
+void InitBxv2(void *box, uint8_t *faces, int32_t damage, uint32_t flags)
+{
+    uint32_t args[4];
+    args[0] = (uint32_t)(uintptr_t)box;
+    args[1] = (uint32_t)(uintptr_t)faces;
+    args[2] = (uint32_t)damage;
+    args[3] = flags;
+    (void)sf_draft_call(0x80076630u, 4u, args);
+}
+void LOSSetupGTE(uint8_t *frame)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)frame;
+    (void)sf_draft_call(0x80077BFCu, 1u, args);
+}
+int32_t LOSRotBoxV(void *box, int32_t dist, void *out, void *result)
+{
+    uint32_t args[4];
+    args[0] = (uint32_t)(uintptr_t)box;
+    args[1] = (uint32_t)dist;
+    args[2] = (uint32_t)(uintptr_t)out;
+    args[3] = (uint32_t)(uintptr_t)result;
+    return (int32_t)sf_draft_call(0x80077278u, 4u, args);
+}void TextSetStringIntensity(uint16_t id, uint8_t r, uint8_t g, uint8_t b)
 {
     uint32_t args[4];
     args[0] = (uint32_t)id;
@@ -1066,13 +1122,6 @@ void iMovementGobjUpdateExtendedBodyInfo(uint8_t *gobj)
     uint32_t args[1];
     args[0] = (uint32_t)(uintptr_t)gobj;
     (void)sf_draft_call(0x80048D58u, 1u, args);
-}
-void WeaponGetTip(void *gobj, int32_t *tip)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)(uintptr_t)gobj;
-    args[1] = (uint32_t)(uintptr_t)tip;
-    (void)sf_draft_call(0x800456D0u, 2u, args);
 }
 uint8_t CameraInit(uint8_t *cam, uint8_t *camera, SfOffset4 *position, SfOffset4 *angle, int32_t fov, void *view, uint8_t priority, int32_t a7, uint8_t *mode, uint8_t *params, uint8_t activate, uint8_t display)
 {
