@@ -106,6 +106,8 @@ sint32 sf_EGSDeviceGraphicsSetResolution(sint32 width, sint32 height);
 void sf_sub_800D85A8(sint32 index);
 sint32 sf_EGSFrameUpdateNode(void);
 uint32 sf_EGSDeviceRender(void);
+sint32 sf_PlaySoundVolPanByID(sint32 key, sint32 sound, sint32 volume, sint32 pan);
+sint32 sf_PlaySoundVolPanByNum(uint32 key, sint32 sound, sint32 volume, sint32 pan);
 sint32 sf_EGSDisplayHASetCurrentFrame(sint32 display, sint32 id, sint32 frame);
 sint32 sf_EGSMath_VectorModulus(uint32 vector, uint32 output);
 sint32 sf_EGSFrameSetMatrix(uint32 a1, uint32 a2, sint32 a3);

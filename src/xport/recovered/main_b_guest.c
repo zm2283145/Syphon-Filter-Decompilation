@@ -4372,3 +4372,37 @@ sint32 sf_EGSDisplayHASetCurrentFrame(sint32 display, sint32 id, sint32 frame)
     FUNCTION_MARKER(0x800CD230u, "SCUS_942.40");
     return EGSDisplayHASetCurrentFrame(SF_DRAFT_PTR(uint8, display), id, (uint32)frame);
 }
+
+sint32 sf_PlaySoundVolPanByID(sint32 key, sint32 sound, sint32 volume, sint32 pan)
+{
+    uint32 block;
+    uint32 args[4];
+
+    FUNCTION_MARKER(0x800C03CCu, "SCUS_942.40");
+    block = sf_FindSoundBlockByID(key);
+    if (block == 0u)
+        return -1;
+    args[0] = block;
+    args[1] = (uint32)(sint32)(sint16)sound;
+    args[2] = (uint32)(sint32)(sint16)volume;
+    args[3] = (uint32)(sint32)(sint16)pan;
+    return (sint16)sf_draft_call(0x800BFC68u, 4u, args);
+}
+
+sint32 sf_PlaySoundVolPanByNum(uint32 key, sint32 sound, sint32 volume, sint32 pan)
+{
+    uint32 block;
+    uint32 args[4];
+
+    FUNCTION_MARKER(0x800C0440u, "SCUS_942.40");
+    if (key >= 16u)
+        return -1;
+    block = SF_DRAFT_PTR(uint32, 0x801311B0u)[key];
+    if (block == 0u)
+        return -1;
+    args[0] = block;
+    args[1] = (uint32)(sint32)(sint16)sound;
+    args[2] = (uint32)(sint32)(sint16)volume;
+    args[3] = (uint32)(sint32)(sint16)pan;
+    return (sint16)sf_draft_call(0x800BFC68u, 4u, args);
+}

@@ -684,6 +684,8 @@ sint32 sf_EGSDisplaySetupTransformLocalToScreen(sint32 a1, sint32 a2);
 uint32 sf_EGSDisplayAnimateHMD(uint32 arg0);
 uint32 sf_EGSDeviceGraphicsInit(uint32 width, uint32 height, uint32 mode);
 uint32 sf_EGSDeviceRender(void);
+sint32 sf_PlaySoundVolPanByID(sint32 key, sint32 sound, sint32 volume, sint32 pan);
+sint32 sf_PlaySoundVolPanByNum(uint32 key, sint32 sound, sint32 volume, sint32 pan);
 sint32 sf_EGSDisplayHASetCurrentFrame(sint32 display, sint32 id, sint32 frame);
 sint32 sf_EGSMath_VectorModulus(uint32 vector, uint32 output);
 sint32 sf_EGSDisplayDeleteAnim(sint32 display, uint32 animation);

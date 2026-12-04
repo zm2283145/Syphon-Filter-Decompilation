@@ -456,3 +456,18 @@ void SetSoundVolByNum(uint32_t bank, int16_t sound, int16_t value, int16_t durat
     if (bank < 16 && gVabBlock[bank] != 0)
         SetSoundVol(gVabBlock[bank], sound, value, duration, mode);
 }
+
+int32_t PlaySoundVolPanByID(int32_t id, int16_t sound, int16_t volume, int16_t pan)
+{
+    uint32_t block = FindSoundBlockByID(id);
+    if (block == 0u)
+        return -1;
+    return (int16_t)PlaySoundVolPan(block, sound, volume, pan);
+}
+
+int32_t PlaySoundVolPanByNum(uint32_t bank, int16_t sound, int16_t volume, int16_t pan)
+{
+    if (bank < 16u && gVabBlock[bank] != 0u)
+        return (int16_t)PlaySoundVolPan(gVabBlock[bank], sound, volume, pan);
+    return -1;
+}

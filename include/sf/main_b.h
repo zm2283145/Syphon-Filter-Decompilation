@@ -903,4 +903,7 @@ static inline int32_t sfModulusAbs(int32_t value)
     return value < 0 ? (int32_t)(0u - (uint32_t)value) : value;
 }
 #endif
+int32_t PlaySoundVolPan(uint32_t block, int32_t sound, int32_t volume, int32_t pan);
+SF_API int32_t PlaySoundVolPanByID(int32_t id, int16_t sound, int16_t volume, int16_t pan);
+SF_API int32_t PlaySoundVolPanByNum(uint32_t bank, int16_t sound, int16_t volume, int16_t pan);
 #endif

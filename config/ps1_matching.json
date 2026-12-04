@@ -36,6 +36,20 @@
   "assembler_version": "2.77",
   "functions": [
     {
+      "name": "PlaySoundVolPanByNum",
+      "address": "0x800C0440",
+      "size": 100,
+      "target_sha256": "8d5cdcb0f1a92b4fcbc5b1ae94390611d10305c0c50f0be0cdedab856f053675",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "PlaySoundVolPanByID",
+      "address": "0x800C03CC",
+      "size": 116,
+      "target_sha256": "296afad3a2a3face52e44ef1266870fe36b04347bb0597d3200ad3bbaaa06afe",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
       "name": "EGSDisplayHASetCurrentFrame",
       "address": "0x800CD230",
       "size": 300,
@@ -8600,6 +8614,12 @@
     }
   ],
   "external_functions": [
+    {
+      "name": "PlaySoundVolPan",
+      "address": "0x800BFC68",
+      "status": "unverified dependency",
+      "identity_evidence": "Both bank and ID playback entry points call this target with a sound block, signed sound number, volume, and pan. The prototype counterpart precedes the same matched wrappers in SIPHON.MAP."
+    },
     {
       "name": "ScaleMatrix",
       "address": "0x800EB5D4",

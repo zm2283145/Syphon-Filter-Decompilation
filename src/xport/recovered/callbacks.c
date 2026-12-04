@@ -1840,6 +1840,14 @@ case 0x800D9DE4u:
         if (argc < 3u || args == NULL) return -3;
         { uint32 value = (uint32)sf_EGSDisplayHASetCurrentFrame((sint32)args[0], (sint32)args[1], (sint32)args[2]); if (result) *result = value; }
         return 1;
+    case 0x800C03CCu:
+        if (argc < 4u || args == NULL) return -4;
+        { uint32 value = (uint32)sf_PlaySoundVolPanByID((sint32)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3]); if (result) *result = value; }
+        return 1;
+    case 0x800C0440u:
+        if (argc < 4u || args == NULL) return -4;
+        { uint32 value = (uint32)sf_PlaySoundVolPanByNum((uint32)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3]); if (result) *result = value; }
+        return 1;
     case 0x800D769Cu:
         (void)sf_EGSDeviceRender();
         if (result) *result = 0u;

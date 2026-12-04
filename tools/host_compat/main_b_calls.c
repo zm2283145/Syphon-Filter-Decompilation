@@ -29,6 +29,11 @@ void PadStopCom(void) { main_b_calls++; }
 void SsUtSetReverbDepth(int16_t left, int16_t right) { (void)left; (void)right; main_b_calls++; }
 void SoundSeqCallback(int32_t a, int32_t b, int32_t c) { (void)a; (void)b; (void)c; main_b_calls++; }
 void EGSDisplayDraw(void) { main_b_calls++; }
+int32_t PlaySoundVolPan(uint32_t block, int32_t sound, int32_t volume, int32_t pan)
+{
+    uint32_t args[4] = {block, (uint32_t)sound, (uint32_t)volume, (uint32_t)pan};
+    return (int32_t)sf_draft_call(0x800BFC68u, 4u, args);
+}
 /* Host-side SDK dependencies for the retail box corner calculation. */
 SfRotAngles *ApplyMatrixSV(SfMatrix32 *matrix, SfRotAngles *input, SfRotAngles *output)
 {
