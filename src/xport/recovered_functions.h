@@ -106,6 +106,8 @@ sint32 sf_EGSDeviceGraphicsSetResolution(sint32 width, sint32 height);
 void sf_sub_800D85A8(sint32 index);
 sint32 sf_EGSFrameUpdateNode(void);
 uint32 sf_EGSDeviceRender(void);
+sint32 sf_EGSDisplayRegisterHMD(uint32 a1);
+sint32 sf_egsDisplaySetupDamage(sint32 a1, sint32 a2);
 uint32 sf_EGSDisplayInfraredOn(uint32 packet, sint32 mode);
 uint32 sf_EGSDisplayInfraredOff(uint32 packet);
 void sf_EGSDisplayPacketAreaFree(void);

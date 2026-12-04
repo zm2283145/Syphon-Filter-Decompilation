@@ -684,6 +684,8 @@ sint32 sf_EGSDisplaySetupTransformLocalToScreen(sint32 a1, sint32 a2);
 uint32 sf_EGSDisplayAnimateHMD(uint32 arg0);
 uint32 sf_EGSDeviceGraphicsInit(uint32 width, uint32 height, uint32 mode);
 uint32 sf_EGSDeviceRender(void);
+sint32 sf_EGSDisplayRegisterHMD(uint32 a1);
+sint32 sf_egsDisplaySetupDamage(sint32 a1, sint32 a2);
 uint32 sf_EGSDisplayInfraredOn(uint32 packet, sint32 mode);
 uint32 sf_EGSDisplayInfraredOff(uint32 packet);
 void sf_EGSDisplayPacketAreaFree(void);

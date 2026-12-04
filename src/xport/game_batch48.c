@@ -695,41 +695,6 @@ sint32 sf_InterfaceAnimate(void)
 
 // FUNCTION_MARKER 0x800DB558u 0x800db558
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-// FUNCTION_MARKER 0x800CBBD8u 0x800cbbd8
-/* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sf_EGSDisplayRegisterHMD(uint32 a1)
-{
-    uint32 index = 0u, total = 0u, entry, result;
-    sint32 count;
-    FUNCTION_MARKER(0x800CBBD8u, "SCUS_942.40");
-    count = r_s32(a1 + 4u);
-    entry = a1 + 4u * r_u32(a1 + 8u) + 36u;
-    if (count > 0)
-    {
-        do
-        {
-            uint32 amount = r_u32(entry + 8u);
-            uint32 stride = r_u32(entry);
-            ++index;
-            total += amount;
-            entry += stride;
-        } while ((sint32)index < count);
-    }
-    if ((sint32)r_s16(0x80116942u) < (sint32)total)
-        w_u16(0x80116942u, (uint16)total);
-    result = 15u;
-    if (r_u32(a1 + 4u) == 15u)
-    {
-        result = a1 + r_u32(a1 + 20u);
-        w_u32(result + 420u, (uint32)-51);
-        w_u32(result + 436u, (uint32)-10);
-        result = a1 + r_u32(a1 + 20u);
-        w_u32(result + 452u, (uint32)-20);
-        w_u32(result + 468u, 20u);
-    }
-    return (sint32)result;
-}
-
 // FUNCTION_MARKER 0x80031E7Cu 0x80031e7c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
 sint32 sub_80031E7C(void)

@@ -47,7 +47,6 @@ const char SfEgsdevSourceFile[12] = "s/egsdev.c";
 void *gDisplayInterruptList;
 uint8_t sfDisplayInterruptReset;
 uint32_t gDisplayInterruptArray[36];
-int32_t sfLevelSerial[1];
 uint32_t gFlashlightList[1];
 int16_t maxMasterAnims;
 int32_t *masterAnims;

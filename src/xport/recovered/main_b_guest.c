@@ -3180,7 +3180,7 @@ void sf_EGSDisplayCheckInterruptQueue(uint8 force)
 
     FUNCTION_MARKER(0x800C8BB0u, "SCUS_942.40");
     node = *SF_DRAFT_PTR(uint32, 0x801164CCu); /* gDisplayInterruptList */
-    serial = *SF_DRAFT_PTR(sint32, 0x8012D734u); /* sfLevelSerial */
+    serial = *SF_DRAFT_PTR(sint32, 0x8012D734u); /* gCameraArray + 156 */
     while (node != 0u) {
         item = *SF_DRAFT_PTR(uint32, node);
         next = *SF_DRAFT_PTR(uint32, node + 8u);
@@ -3430,4 +3430,61 @@ uint32 sf_EGSDisplayInfraredOn(uint32 packet, sint32 mode)
     }
     *SF_DRAFT_PTR(uint32, 0x80116538u) = 0u; /* gImagePtr */
     return 0u;
+}
+
+sint32 sf_egsDisplaySetupDamage(sint32 a1, sint32 a2)
+{
+    uint32 out = 0x1F8000C0u;
+    uint32 cache;
+    uint32 e;
+    sint32 i;
+    sint32 j;
+    sint32 n;
+
+    FUNCTION_MARKER(0x800CFDB0u, "SCUS_942.40");
+    cache = *SF_DRAFT_PTR(uint32, (uint32)a1 + 16u);
+    if ((uint32)a2 == *SF_DRAFT_PTR(uint32, 0x8012D734u)) /* gCameraArray + 156 */
+        cache = 0x8011650Cu; /* gGabeCache */
+    if (cache != 0u) {
+        for (i = 0; i < *SF_DRAFT_PTR(sint32, cache); i++) {
+            e = *SF_DRAFT_PTR(uint32, cache + 4u) + 60u * (uint32)i;
+            if (*SF_DRAFT_PTR(uint32, e) == (uint32)a2) {
+                n = *SF_DRAFT_PTR(sint32, e + 12u);
+                for (j = 0; j < n; j++) {
+                    *SF_DRAFT_PTR(uint32, out) = *SF_DRAFT_PTR(uint32, e + 16u + 4u * (uint32)j);
+                    out += 4u;
+                }
+                break;
+            }
+        }
+    }
+    *SF_DRAFT_PTR(uint32, out) = 0u;
+    return 0;
+}
+
+sint32 sf_EGSDisplayRegisterHMD(uint32 a1)
+{
+    uint32 p;
+    sint32 count;
+    sint32 total = 0;
+    sint32 i;
+    uint32 q;
+
+    FUNCTION_MARKER(0x800CBBD8u, "SCUS_942.40");
+    p = a1 + 4u * *SF_DRAFT_PTR(uint32, a1 + 8u) + 36u;
+    count = *SF_DRAFT_PTR(sint32, a1 + 4u);
+    for (i = 0; i < count; i++) {
+        total += *SF_DRAFT_PTR(sint32, p + 8u);
+        p += *SF_DRAFT_PTR(uint32, p);
+    }
+    if (*SF_DRAFT_PTR(sint16, 0x80116942u) < total) /* gHMDVertTriplets */
+        *SF_DRAFT_PTR(sint16, 0x80116942u) = (sint16)total;
+    if (*SF_DRAFT_PTR(sint32, a1 + 4u) == 15) {
+        q = a1 + *SF_DRAFT_PTR(uint32, a1 + 20u) + 416u;
+        *SF_DRAFT_PTR(sint32, q + 4u) = -51;
+        *SF_DRAFT_PTR(sint32, q + 20u) = -10;
+        *SF_DRAFT_PTR(sint32, q + 36u) = -20;
+        *SF_DRAFT_PTR(sint32, q + 52u) = 20;
+    }
+    return 0;
 }

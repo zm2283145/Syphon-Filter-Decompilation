@@ -257,7 +257,7 @@ void EGSDisplayCheckInterruptQueue(uint8_t force)
     InterruptNode *next;
     DisplayInterrupt *item;
     void (*callback)(int32_t);
-    int32_t serial = sfLevelSerial[0];
+    int32_t serial = sfCameraWord9C;
     int32_t count;
 
     while (node != 0) {
@@ -270,7 +270,7 @@ void EGSDisplayCheckInterruptQueue(uint8_t force)
             callback = item->callback;
             item->callback = 0;
             EGSListRemove((uint32_t *)sfDisplayInterruptListAddr, (uint32_t)(uintptr_t)node);
-            if (sfLevelSerial[0] == serial)
+            if (sfCameraWord9C == serial)
                 callback(item->arg);
         }
         node = next;
@@ -383,5 +383,60 @@ void EGSDisplayPacketAreaFree(void)
         gPacketAreaMallocSize = 0;
         sf_packet_area_end[0] = gOutPacket + gPacketAreaSize;
         DrawSync(0);
+    }
+}
+
+/* egsDisplaySetupDamage (SIPHON.MAP): copy the damage-poly list of the model's cache entry (gGabeCache when the
+ * model is camera 0's subject) into the scratchpad (0x1F8000C0), zero terminated. PS1-only body: it writes the
+ * scratchpad directly, so the host keeps its native stub (tools/host_compat/main_b_calls.c). */
+#ifdef SF_PS1_MATCHING
+void egsDisplaySetupDamage(uint32_t *flags, uint8_t *hmd)
+{
+    typedef struct { uint8_t *owner; int32_t unknown_04[2]; int32_t count; int32_t list[11]; } SfDamageEntry;
+    typedef struct { int32_t count; SfDamageEntry *entries; } SfDamageCache;
+    int32_t *out = (int32_t *)0x1F8000C0;
+    SfDamageCache *cache = (SfDamageCache *)flags[4];
+    int32_t i;
+    int32_t j;
+
+    if (hmd == (uint8_t *)sfCameraWord9C)
+        cache = (SfDamageCache *)gGabeCache;
+    if (cache != 0) {
+        for (i = 0; i < cache->count; i++) {
+            SfDamageEntry *e = &cache->entries[i];
+            if (e->owner == hmd) {
+                int32_t n = e->count;
+                for (j = 0; j < n; j++)
+                    *out++ = e->list[j];
+                break;
+            }
+        }
+    }
+    *out = 0;
+}
+#endif
+
+/* EGSDisplayRegisterHMD (SIPHON.MAP): grow gHMDVertTriplets to the model's total vertex-triplet count; models of
+ * type 15 get four fixed offsets in their primitive header. */
+void EGSDisplayRegisterHMD(uint8_t *hmd)
+{
+    int32_t *p = (int32_t *)(((int32_t *)hmd)[2] * 4 + (uintptr_t)hmd + 36);
+    int32_t count = ((int32_t *)hmd)[1];
+    int32_t total = 0;
+    int32_t i;
+
+    for (i = 0; i < count; i++) {
+        total += p[2];
+        p = (int32_t *)((uint8_t *)p + p[0]);
+    }
+    if (gHMDVertTriplets < total)
+        gHMDVertTriplets = total;
+    if (((int32_t *)hmd)[1] == 15) {
+        SfRotVec *q = (SfRotVec *)(hmd + ((int32_t *)hmd)[5] + 416);
+        q[0].vy = -51;
+        q[1].vy = -10;
+        q = (SfRotVec *)(hmd + ((int32_t *)hmd)[5] + 416);
+        q[2].vy = -20;
+        q[3].vy = 20;
     }
 }

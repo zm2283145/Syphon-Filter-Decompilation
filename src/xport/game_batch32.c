@@ -401,65 +401,6 @@ sint32 sf_EGSDisplayProjectionAngleToDistance(sint32 a1, uint32 a2)
     return result;
 }
 
-sint32 sf_egsDisplaySetupDamage(sint32 a1, sint32 a2)
-{
-    FUNCTION_MARKER(0x800CFDB0u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    int result;
-    int *v3;
-    int v4;
-    int v5;
-    int v6;
-    int *v7;
-    int v8;
-    int v9;
-    int v10;
-    result = (*SF_DRAFT_PTR(uint32, 0x8012D734u));
-    v3 = SF_DRAFT_PTR(int, *SF_DRAFT_PTR(uint32, (a1 + 16)));
-    v4 = 528482496;
-    if (a2 == (*SF_DRAFT_PTR(uint32, 0x8012D734u)))
-        v3 = SF_DRAFT_PTR(int, 0x8011650Cu);
-    if (!v3)
-        goto LABEL_11;
-    result = *v3;
-    v5 = 0;
-    if (*v3 <= 0)
-        goto LABEL_11;
-    v6 = 0;
-    while (1)
-    {
-        v7 = SF_DRAFT_PTR(int, (v3[1] + v6));
-        result = *v7;
-        if (*v7 == a2)
-            break;
-        result = ++v5 < *v3;
-        v6 += 60;
-        if (v5 >= *v3)
-            goto LABEL_11;
-    }
-    v8 = v7[3];
-    v9 = 0;
-    if (v8 > 0)
-    {
-        do
-        {
-            v10 = v7[4];
-            ++v7;
-            ++v9;
-            *SF_DRAFT_PTR(_DWORD, v4) = v10;
-            result = v9 < v8;
-            v4 += 4;
-        } while (v9 < v8);
-        *SF_DRAFT_PTR(_DWORD, v4) = 0;
-    }
-    else
-    {
-    LABEL_11:
-        (*SF_DRAFT_PTR(uint32, 0x1F8000C0)) = 0;
-    }
-    return result;
-}
-
 sint32 sub_80091AF0(sint16 a1, sint32 status)
 {
     FUNCTION_MARKER(0x80091AF0u, "SCUS_942.40");

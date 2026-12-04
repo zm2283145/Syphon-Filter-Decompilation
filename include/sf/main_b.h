@@ -676,7 +676,9 @@ int32_t EGSDisplayIsFlashlightOn(uint32_t *light);
 extern void *gDisplayInterruptList;
 extern uint8_t sfDisplayInterruptReset; /* AUTHORED (no SIPHON.MAP symbol): interrupt-pool reset flag */
 extern uint32_t gDisplayInterruptArray[];
-extern int32_t sfLevelSerial[]; /* AUTHORED (no SIPHON.MAP pairing): level serial checked before a due callback */
+/* word +156 of gCameraArray (camera 0; SIPHON.MAP gCameraArray+0x9C): EGSDisplayCheckInterruptQueue skips a due
+ * callback when it changed, egsDisplaySetupDamage compares it with the model. */
+#define sfCameraWord9C (*(int32_t *)((uint8_t *)&gCameraArray + 156))
 #ifdef SF_PS1_MATCHING
 extern uint8_t sfDisplayInterruptListAddr[]; /* AUTHORED address-only alias of gDisplayInterruptList (lui/addiu) */
 #else
@@ -709,4 +711,6 @@ extern SfImageView sfImagesView[5] __asm__("gImages"); /* typed view: EGSDisplay
 #define sfImagesView ((SfImageView *)(void *)gImages)
 #endif
 void EGSDisplayInfraredOn(SfInfraredPacket *packet, int32_t mode);
+extern uint8_t gGabeCache[];
+void EGSDisplayRegisterHMD(uint8_t *hmd);
 #endif
