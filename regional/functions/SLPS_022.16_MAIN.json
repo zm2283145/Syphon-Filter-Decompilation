@@ -1,7 +1,7 @@
 {
  "version": "SLPS_022.16_MAIN",
  "executable_sha256": "779c18903711f46795734a33f658ff517ae48eac6197d29ced4c9e703bb155d2",
- "verified_us_commit": "81435ddd60c402ac1ebe099c9e1b45770dcc1e48",
+ "verified_us_commit": "d7f36da2bde8eabeac539b529be9de1292c78204",
  "functions": [
   {
    "name": "ReverbOn",
@@ -3502,6 +3502,42 @@
    "size": 108,
    "target_sha256": "f97a7ed74f5f916b9cfbf7188b28b1c98ca56f69b4cff4d708ed231ac0cd96a5",
    "assembler_flags": []
+  },
+  {
+   "name": "a_prim",
+   "size": 64,
+   "target_sha256": "e5226fee361ccf9844d03796174780accf8aafe9f9d8e21e1a70650a52059e04",
+   "compiler": "gcc-2.7.2-cdk",
+   "source_path": "src/recovered/egs_ports_b2.c",
+   "us_address": "0x800C84B4",
+   "address": "0x800C8A58"
+  },
+  {
+   "name": "IsWideDoor",
+   "size": 84,
+   "target_sha256": "624216b9feb16d5976c4801d921b25d6ff4d3978da27e3b38de586cf135beaff",
+   "compiler": "gcc-2.7.2-cdk",
+   "source_path": "src/recovered/egs_ports_b2.c",
+   "us_address": "0x8008E22C",
+   "address": "0x8008E76C"
+  },
+  {
+   "name": "NPCUninitSlot",
+   "size": 24,
+   "target_sha256": "9a1af88376818e4ba1aedb3bd19bb8546ad5ce68b540ac6e10043384b13094e1",
+   "compiler": "gcc-2.7.2-psx",
+   "source_path": "src/recovered/main_a_retail.c",
+   "us_address": "0x800658F4",
+   "address": "0x80065F48"
+  },
+  {
+   "name": "CollisionGobjSetMode",
+   "size": 32,
+   "target_sha256": "20b032bc9f0b65745e25afb6d463fa47f3a3af03cad6a65ea0820579805d8629",
+   "compiler": "gcc-2.7.2-psx",
+   "source_path": "src/recovered/main_a_retail.c",
+   "us_address": "0x8006E0B8",
+   "address": "0x8006E714"
   }
  ],
  "external_functions": [
@@ -4916,6 +4952,6 @@
    "size": 4
   }
  ],
- "verified_functions": 346,
- "verified_bytes": 31848
+ "verified_functions": 350,
+ "verified_bytes": 32052
 }

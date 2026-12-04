@@ -16,15 +16,16 @@ its published history is preserved.
 The `core` category of `SCUS_942.40_MAIN` covers the supplied retail executable's main core
 `.text`, from `0x8001457C` to `0x801028A4` exclusive (975,656 bytes), minus documented
 embedded assets that are not code: 817,856 bytes. Unknown code ranges remain in this
-category's denominator. Startup before this core
-and main-executable data remain outside it. This is not whole-game completion.
+category's denominator. Startup before this core and main-executable data are outside it.
 Boundary evidence and hashes are in `config/ps1_matching.json`.
 
-The two supplied US versions additionally report `overlays` and 18 individual
+The primary US 1.0 report includes `overlays` and 18 individual
 `overlay_*` categories, each with independent Code/Data measures. Mission-bank
 categories are explicitly partial supported scopes; their unknown complements
 remain excluded and documented. See [overlay scope inventory](OVERLAY_SCOPES.md).
-The other six versions currently report their main executable only. Select
+The seven supplemental CI artifacts, including the US v1.1 identity alias,
+report the main executable through the [regional registry](../regional/versions.json)
+and [regional reports](../regional/progress). Select
 `core` for the project's primary display and badge so overlay scope additions
 do not change the main-executable percentage.
 
@@ -49,7 +50,7 @@ The inventory is provisional; it is **not the final whole-game function census**
 Overlay spans are tracked in separate categories. Unknown main spans are grouped into local target objects,
 without collapsing their separate function symbols. Unit totals still describe
 build/report groupings rather than original compilation units.
-The main report covers 1,981 provisional spans in separately reported build groups. An unknown
+The primary report records the current span count in the `core` category's `total_functions`. An unknown
 range unit can contain many functions. The unit count changes as functions are
 split out for compilation and does not estimate remaining tasks or source files.
 Use `matched_code_percent` in category `core` for main progress. No data is in
@@ -121,8 +122,19 @@ already excluded and no other archive lies in `.rdata`, `.data` or `.sdata`.
   links it at its original address with the same linker script as C slots and
   requires the original size and SHA-256 (`asm_source` entries in
   `config/ps1_matching.json`). Like `sdk` it is a second category on core units,
-  so `core` totals are unchanged; C-matched bytes are `core` minus `sdk` minus
-  `main_asm`. The commit hook allows `.s` files only directly under `src/asm/`.
+  so each matched byte counts once in `core`. The commit hook allows `.s` files
+  only directly under `src/asm/`.
+
+To count all reconstructed C, sum the sizes of verified MAIN function slots
+without an `asm_source` entry in the [matching configuration](../config/ps1_matching.json).
+The `sdk` category groups by **address range**, so it includes any C reconstructions
+inside that range. For example, at [d7f36da](https://github.com/zm2283145/Syphon-Filter-Decompilation/commit/d7f36da2bde8eabeac539b529be9de1292c78204),
+104,068 bytes came from reconstructed C, including 184 bytes in five SDK routines
+(`GetVideoMode`, `CheckCallback`, `CdStatus`, `_spu_getInTransfer`, and
+`GsInitCoordinate2`). Another 30,128 bytes came from hand-written assembly and
+107,936 from library objects. Together they account for all 242,132 matched
+bytes in `core`. The SDK category displays 108,120 bytes because it also includes
+those five C routines.
 
 SDK code credit: the linked libraries are Sony PsyQ Runtime Library 4.3
 (per-function, relocation-masked comparison inside the SDK range: 4.3 matches

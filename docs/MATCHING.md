@@ -3173,3 +3173,20 @@ counts, MOVIE5/84 per US entry, partial overlay scopes and unmatched Data are
 unchanged. The61 report/ByteMatch/regional/overlay guards also pass on both hosts;
 all157 Linux matching/probe/cache/GP/load-delay checks pass. These local proofs
 do not establish remote CI completion or public ByteMatch service ingestion.
+## Source filenames in US 1.0 assertions
+
+The US 1.0 executable retains these filename and line arguments inside already matched MAIN routines. At each call site below, the instructions immediately before the call load the filename address into `a2`. The delay slot of the call to `0x800DDC34` sets the line number in `a3`. Addresses are PS1 virtual addresses. The filename identifies the location of the assertion in the original build.
+
+| Original file | Retail routine and entry | Assertion call site → source line | Filename address | Same name in prototype MAP |
+| --- | --- | --- | --- | --- |
+| `s/egsdev.c` | `EGSDeviceControllerGetStatus` (`0x800D8548`) | `0x800D8568` → 718 | `0x800138DC` | `0x800D1D90` |
+| `s/egsdev.c` | `EGSDeviceControllerRead` (`0x800D84E8`) | `0x800D8508` → 692 | `0x800138DC` | `0x800D1D30` |
+| `s/egsfile.c` | `EGSFileAccess` (`0x800DEE4C`) | `0x800DEEAC` → 204 | `0x800139D4` | `0x800D8AD8` |
+| `s/egshmd.c` | `EGSDisplayInfraredOn` (`0x800CFC9C`) | `0x800CFCDC` → 262, `0x800CFCFC` → 263 | `0x800138D0` | `0x800C9F34` |
+| `s/egshog.c` | `EGSHogOpen_Common` (`0x800DF83C`) | `0x800DF8C4` → 216 | `0x800139E0` | `0x800D94C8` |
+| `s/path.c` | `PathGetVelocity` (`0x80022940`) | `0x80022978` → 284 | `0x8001026C` | `0x8002463C` |
+| `s/stream.c` | `DataStream` (`0x80082568`) | `0x800825B8` → 138 | `0x8001236C` | `0x80081DD4` |
+| `s/terrain.c` | `AllocateFromTerrainCache` (`0x8008012C`) | `0x80080300` → 274 | `0x80012350` | `0x8007F8AC` |
+| `s/terrain.c` | `SfTerrainZoomToSector` (`0x800820D4`) | `0x80082108` → 1213 | `0x80012350` | Authored retail name |
+
+The prototype column records the address listed under that spelling in the November 11 map. The file and line evidence comes from retail. See the [assertion argument analysis](../config/source_layout.json) for the calling convention and the [US matching configuration](../config/ps1_matching.json) for the executable and function fingerprints.

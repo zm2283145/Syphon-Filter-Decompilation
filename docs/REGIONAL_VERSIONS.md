@@ -6,16 +6,16 @@ Each version has its own executable fingerprint, code scope, entry inventory,
 linker bindings, build ledger, objdiff report and CI artifact. An address shift
 or a normalized instruction match alone earns no exact-byte credit.
 
-| Version | Supplied release | Matching configuration |
+| Version | Supplied release | Matching configuration or regional ledger |
 | --- | --- | --- |
 | `SCUS_942.40_MAIN` | Original US inputs | `config/ps1_matching.json` |
-| `SCUS_942.40_REV1_MAIN` | Newly supplied US v1.1 | `config/versions/ntsc-u-v1.1.json` |
-| `SLPS_022.16_MAIN` | Japan | `config/versions/ntsc-j.json` |
-| `SCES_019.10_MAIN` | PAL English | `config/versions/pal-e.json` |
-| `SCES_019.11_MAIN` | PAL French | `config/versions/pal-f.json` |
-| `SCES_019.12_MAIN` | PAL German | `config/versions/pal-g.json` |
-| `SCES_019.13_MAIN` | PAL Italian | `config/versions/pal-i.json` |
-| `SCES_019.14_MAIN` | PAL Spanish | `config/versions/pal-s.json` |
+| `SCUS_942.40_REV1_MAIN` | Newly supplied US v1.1 | [Shared C ledger](../regional/functions/SCUS_942.40_REV1_MAIN.json) |
+| `SLPS_022.16_MAIN` | Japan | [Shared C ledger](../regional/functions/SLPS_022.16_MAIN.json) |
+| `SCES_019.10_MAIN` | PAL English | [Shared C ledger](../regional/functions/SCES_019.10_MAIN.json) |
+| `SCES_019.11_MAIN` | PAL French | [Shared C ledger](../regional/functions/SCES_019.11_MAIN.json) |
+| `SCES_019.12_MAIN` | PAL German | [Shared C ledger](../regional/functions/SCES_019.12_MAIN.json) |
+| `SCES_019.13_MAIN` | PAL Italian | [Shared C ledger](../regional/functions/SCES_019.13_MAIN.json) |
+| `SCES_019.14_MAIN` | PAL Spanish | [Shared C ledger](../regional/functions/SCES_019.14_MAIN.json) |
 
 The newly supplied US v1.1 main executable has SHA256
 `bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e`,
