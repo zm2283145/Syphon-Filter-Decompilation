@@ -72,10 +72,16 @@ def source_body(root, path, name, folder):
 
 def load_matching(config, root=ROOT, authenticate=False):
     """Load explicit C slots without promoting any normalized/native lead."""
+    units, _ = _load_matching_with_scopes(config, root, authenticate)
+    return units
+
+
+def _load_matching_with_scopes(config, root, authenticate):
+    """Return matching units together with the bank scopes used to validate them."""
     root = Path(root).resolve()
     inventory = config.get('overlay_matching_inventory')
     if inventory is None:
-        return []
+        return [], {}
     path = _path(root, inventory, 'config', '.json')
     catalog = _read(path)
     if catalog.get('schema_version') != 1 or not isinstance(catalog.get('versions'), dict):
@@ -172,7 +178,7 @@ def load_matching(config, root=ROOT, authenticate=False):
                     raise ValueError('Overlay external function outside MAIN/same-bank code')
             if authenticate and digest(original[address - load:address - load + size]) != fn['target_sha256']:
                 raise ValueError('Original overlay whole-function fingerprint mismatch')
-    return units
+    return units, scopes
 
 
 def matching_provenance(config, root=ROOT):
@@ -270,7 +276,7 @@ def _authenticate_tools(root, pins):
         raise ValueError('Overlay assembler must be pinned and unmodified')
 
 
-def _compile_variant(config, unit, fn, variant, build, root, tools, use_cache):
+def _compile_variant(config, unit, fn, variant, build, root, tools, use_cache, scope):
     from matching import linker_script
     from matching_cache import cache_key, remember, reusable
     profile = _profile(config, fn)
@@ -280,7 +286,6 @@ def _compile_variant(config, unit, fn, variant, build, root, tools, use_cache):
     directory = build / 'overlay-matching' / unit['id'] / fn['name'] / variant
     directory.mkdir(parents=True, exist_ok=True)
     source, pp, asm, obj, elf, script = [directory / ('function.' + suffix) for suffix in ['c', 'i', 's', 'o', 'elf', 'ld']]
-    scope = next(s for s in load_scopes(config, root) if s['id'] == unit['id'])
     load, address = integer(scope['load_address']), integer(fn['address'])
     start, end = next((load + integer(r['file_offset']), load + integer(r['file_offset']) + integer(r['size']))
                       for r in scope['code'] if load + integer(r['file_offset']) <= address
@@ -336,7 +341,7 @@ def _compile_variant(config, unit, fn, variant, build, root, tools, use_cache):
 
 def compile_matching(config, build, root=ROOT, use_cache=True):
     """Compile tracked native AND guest C. Verification does not need originals."""
-    units = load_matching(config, root)
+    units, scopes = _load_matching_with_scopes(config, root, authenticate=False)
     if not units:
         return None
     from bytematch import source_digest
@@ -358,7 +363,11 @@ def compile_matching(config, build, root=ROOT, use_cache=True):
     import os
     tasks = [(unit, fn, kind) for unit in units for fn in unit['functions'] for kind in ['native', 'guest']]
     jobs = max(1, int(os.environ.get('SF_MATCHING_JOBS', '3')))
-    run = lambda task: _compile_variant(config, task[0], task[1], task[2], build, root, tools, use_cache)
+
+    def run(task):
+        unit, fn, kind = task
+        return _compile_variant(config, unit, fn, kind, build, root, tools, use_cache, scopes[unit['id']])
+
     if jobs == 1 or len(tasks) <= 2:
         built = [run(task) for task in tasks]
     else:
