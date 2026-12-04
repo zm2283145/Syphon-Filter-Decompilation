@@ -984,7 +984,7 @@ sint32 sub_800CCC08(sint32 a1, sint32 a2)
         *v3 = (int)(*SF_DRAFT_PTR(uint32, 0x8010E0E0u));
         *SF_DRAFT_PTR(_BYTE, (a1 + 10)) |= 0x10u;
         if (a2 != 666)
-            sub_800C8A9C(0x800CCBE8u, a2, a1);
+            sf_EGSDisplayQueueInterrupt(0x800CCBE8u, a2, a1);
         result = *SF_DRAFT_PTR(_DWORD, (a1 + 16));
         *SF_DRAFT_PTR(_DWORD, (result + 28)) = 3162192;
     }

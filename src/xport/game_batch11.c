@@ -252,7 +252,7 @@ sint32 sub_80034C30(sint32 entity_index)
     result = r_u32(SF_ADDR_gSystemTick) < 4u;
     if (result || !actor)
         return (sint32)result;
-    sub_800D84E8(&pad, 0u);
+    sf_EGSDeviceControllerRead(&pad, 0u);
     if (r_u8(0x80116AF0u))
     {
         result = r_u32(0x801169C4u);
@@ -384,7 +384,7 @@ sint32 sub_80034C30(sint32 entity_index)
                     if (value < 0)
                         value = -value;
                     w_u16(record + 20u, (uint16)value);
-                    sub_800C8A9C(0x800346D0u, (sint16)value, r_u32(0x8010BB48u) + offset);
+                    sf_EGSDisplayQueueInterrupt(0x800346D0u, (sint16)value, r_u32(0x8010BB48u) + offset);
                 }
                 else
                     sf_CASRequestAction(r_s16(actor + 2u), r_u32(record + 4u));

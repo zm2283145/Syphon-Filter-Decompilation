@@ -1479,6 +1479,95 @@ case 0x800D9DE4u:
         sf_EGSDisplayForceUpdate((uint32)args[0]);
         if (result) *result = 0u;
         return 1;
+    case 0x800DBD18u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSFrameRotateYXZ((uint32)args[0], (uint32)args[1], (uint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800DBDF8u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSFrameRevolveYXZ((uint32)args[0], (uint32)args[1], (uint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800DD0DCu:
+        if (argc < 4u || args == NULL) return -4;
+        { uint32 value = (uint32)sf_EGSFrameSetOrientation((sint32)args[0], (uint32)args[1], (uint32)args[2], (sint32)args[3]); if (result) *result = value; }
+        return 1;
+    case 0x800DD290u:
+        if (argc < 5u || args == NULL) return -5;
+        { uint32 value = (uint32)sf_EGSFrameSetOrientation_WithReferenceUpDirection((uint32)args[0], (uint32)args[1], (uint32)args[2], (uint32)args[3], (sint32)args[4]); if (result) *result = value; }
+        return 1;
+    case 0x800E1088u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSGeometry_UnitVectorToRotationMatrix((uint32)args[0], (sint32)args[1], (uint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800D9284u:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = (uint32)sf_EGSAnimHMDLinkModel((uint32)args[0], (uint32)args[1]); if (result) *result = value; }
+        return 1;
+    case 0x800DB8D4u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_EGSFrameRemoveNode((sint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x800DB730u:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = (uint32)sf_EGSFrameAddNode((sint32)args[0], (sint32)args[1]); if (result) *result = value; }
+        return 1;
+    case 0x800D89D8u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_EGSDeviceCounterUnsetPeriodicCallback((sint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x800D8A70u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_EGSDeviceFrameRateLastNFrames((sint16)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x800CD734u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_EGSDisplayFlashlightOn((uint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x800CD7DCu:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_EGSDisplayIsFlashlightOn((uint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x800C8A9Cu:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSDisplayQueueInterrupt((sint32)args[0], (sint32)args[1], (sint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800C8BB0u:
+        if (argc < 1u || args == NULL) return -1;
+        sf_EGSDisplayCheckInterruptQueue((uint8)args[0]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x800D84E8u:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = (uint32)sf_EGSDeviceControllerRead(SF_DRAFT_PTR(uint32, args[0]), (uint32)args[1]); if (result) *result = value; }
+        return 1;
+    case 0x800D8548u:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = (uint32)sf_EGSDeviceControllerGetStatus((uint32)args[0], (uint32)args[1]); if (result) *result = value; }
+        return 1;
+    case 0x800CB118u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_EGSDisplayPacketAreaMalloc((sint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x800CBA34u:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = (uint32)sf_EGSDisplayHMDCache((uint32)args[0], (sint32)args[1]); if (result) *result = value; }
+        return 1;
+    case 0x800CB000u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_EGSDisplayMalloc((sint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x800CB1FCu:
+        sf_EGSDisplayPacketAreaFree();
+        if (result) *result = 0u;
+        return 1;
+    case 0x800CFD84u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_EGSDisplayInfraredOff((uint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x800CFC9Cu:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = (uint32)sf_EGSDisplayInfraredOn((uint32)args[0], (sint32)args[1]); if (result) *result = value; }
+        return 1;
     case 0x800D769Cu:
         (void)sf_EGSDeviceRender();
         if (result) *result = 0u;

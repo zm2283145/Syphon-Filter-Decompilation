@@ -56,7 +56,7 @@ uint32 sub_80014D6C(uint32 requested_phase);
 uint32 sf_main(void);
 uint32 sf_EnterCriticalSection(void);
 void sf_ExitCriticalSection(void);
-uint32 sub_800D84E8(uint32 *output, uint32 port);
+uint32 sf_EGSDeviceControllerRead(uint32 *output, uint32 port);
 uint32 sf_EGSDeviceGraphicsGetResolution(uint16 *screen_x, uint16 *screen_y);
 uint32 sub_80015850(const char *filename, uint32 destination_slot_guest, uint32 size);
 uint32 sub_80015A00(const char *filename, uint32 destination, uint32 buffered);
@@ -102,7 +102,7 @@ uint32 sub_80086E44(unsigned __int16 a1, sint8 a2, sint8 a3, sint8 a4);
 uint32 sub_80086EA0(uint32 a1, uint32 a2);
 uint32 sub_80093540();
 uint32 sub_800C973C(uint32 a1, sint32 a2);
-uint32 sub_800CB000(sint32 a1);
+uint32 sf_EGSDisplayMalloc(sint32 a1);
 uint32 sub_800CCB40();
 uint32 sf_EGSDisplayNoSort();
 uint32 sf_EGSDeviceRender();
@@ -195,7 +195,7 @@ initialize:
                 }
                 break;
             case 8u:
-                sub_800D84E8(&pad_address, 0u);
+                sf_EGSDeviceControllerRead(&pad_address, 0u);
                 {
                     uint32 aligned = pad_address + 4u;
                     uint32 active = 0u;
@@ -217,7 +217,7 @@ initialize:
                         sub_8003B030();
                         w_u16(0x8015469Cu, 0xFFFFu);
                         w_u8(0x80115F16u, 0xFFu);
-                        sub_800CB000(sf_EGSMemAvail());
+                        sf_EGSDisplayMalloc(sf_EGSMemAvail());
                         uint32 demo = r_u8(0x80116AF0u);
                         w_u32(0x801169C4u, 0u);
                         if (demo != 0u)

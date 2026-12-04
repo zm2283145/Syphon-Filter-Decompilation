@@ -81,7 +81,7 @@ sint32 sf_SysSoundSetShootingExciteLevel(void)
     int v0 = SF_DRAFT_GP;
 
     *SF_DRAFT_PTR(_BYTE, (v0 + 2964)) = 1;
-    return sub_800C8A9C(0x8006D37Cu, 10, 0);
+    return sf_EGSDisplayQueueInterrupt(0x8006D37Cu, 10, 0);
 }
 
 // FUNCTION_MARKER 0x8006725Cu 0x8006725c

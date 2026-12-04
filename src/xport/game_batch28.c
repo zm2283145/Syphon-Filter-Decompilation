@@ -1071,7 +1071,7 @@ sint32 sub_800D85BC(sint32 a1, uint32 a2, uint32 a3)
                 goto LABEL_13;
             SF_DRAFT_PTR(uint8, 0x80116888u)[a1] = a2;
         LABEL_8:
-            sub_800C8A9C(0x800D85A8u, (uint8)a3, a1);
+            sf_EGSDisplayQueueInterrupt(0x800D85A8u, (uint8)a3, a1);
             break;
         case 2:
             goto LABEL_11;

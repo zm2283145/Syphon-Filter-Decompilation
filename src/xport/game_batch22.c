@@ -1443,7 +1443,7 @@ sint32 sub_8006D408(sint32 a1)
             (*SF_DRAFT_PTR(uint8, 0x8011645Cu)) = 1;
             sf_rand();
             v10 = sf_rand();
-            sub_800C8A9C(0x8006D3C8u, v10 % 40 + 2, 0);
+            sf_EGSDisplayQueueInterrupt(0x8006D3C8u, v10 % 40 + 2, 0);
         }
         else
         {
@@ -1524,53 +1524,3 @@ void sub_80049B24(void)
     }
 }
 
-sint32 sf_EGSGeometry_UnitVectorToRotationMatrix(uint32 a1, sint32 a2, uint32 a3)
-{
-    FUNCTION_MARKER(0x800E1088u, "SCUS_942.40");
-    sint32 forward[4], side[3], up[3];
-    sint16 angles[4];
-    MATRIX rotation;
-    const sint32 *input = a1 ? SF_DRAFT_PTR(sint32, a1) : NULL;
-    uint32 forward_address, side_address, up_address, rotation_address;
-    if (a1 && (input[0] || input[1] || input[2]))
-    {
-        uint16 *output = SF_DRAFT_PTR(uint16, a3);
-        forward[0] = input[0];
-        forward[1] = input[1];
-        forward[2] = input[2];
-        forward[3] = input[3];
-        side[0] = forward[2];
-        side[1] = 0;
-        side[2] = (sint32)(0u - (uint32)forward[0]);
-        if (!forward[2] && !forward[0])
-            side[2] = 4096;
-        forward_address = sf_draft_guest_address(forward);
-        side_address = sf_draft_guest_address(side);
-        up_address = sf_draft_guest_address(up);
-        sub_800C720C(side_address, side_address);
-        sf_OuterProduct12(forward_address, side_address, up_address);
-        output[0] = (uint16)side[0];
-        output[3] = (uint16)side[1];
-        output[6] = (uint16)side[2];
-        output[1] = (uint16)up[0];
-        output[4] = (uint16)up[1];
-        output[7] = (uint16)up[2];
-        output[2] = (uint16)forward[0];
-        output[5] = (uint16)forward[1];
-        output[8] = (uint16)forward[2];
-        if (a2)
-        {
-            angles[0] = 0;
-            angles[1] = 0;
-            angles[2] = (sint16)(0u - (uint32)a2);
-            rotation_address = sf_draft_guest_address(&rotation);
-            sub_800EBE94(sf_draft_guest_address(angles), rotation_address);
-            rotation.m[0][1] = (sint16)(0u - (uint16)rotation.m[0][1]);
-            rotation.m[1][0] = (sint16)(0u - (uint16)rotation.m[1][0]);
-            rotation.m[1][2] = (sint16)(0u - (uint16)rotation.m[1][2]);
-            rotation.m[2][1] = (sint16)(0u - (uint16)rotation.m[2][1]);
-            sf_MulMatrix0(a3, rotation_address, a3);
-        }
-    }
-    return 1;
-}

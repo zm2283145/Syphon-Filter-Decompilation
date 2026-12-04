@@ -907,7 +907,7 @@ sint32 sub_800659B8(sint32 a1)
         return sub_8005F090();
     if (*SF_DRAFT_PTR(uint8, (v3 + 67)) == 255)
         *SF_DRAFT_PTR(_BYTE, (v3 + 67)) = 0;
-    sub_800CBA34(*SF_DRAFT_PTR(_DWORD, (v2 + 8)), 1);
+    sf_EGSDisplayHMDCache(*SF_DRAFT_PTR(_DWORD, (v2 + 8)), 1);
     sub_8006590C(v2);
     *SF_DRAFT_PTR(_DWORD, (v3 + 32)) |= 0x200u;
     sub_800489F8(v2);

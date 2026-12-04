@@ -40,50 +40,6 @@ uint32 sf_SysDeqIntRP();
 
 /* EGSDeviceCounterUnsetPeriodicCallback: relocation_unique_candidate; file: name_prefix_inference.
  * Moved from game_batch31.c; upstream implementation remains unverified. */
-sint32 sf_EGSDeviceCounterUnsetPeriodicCallback(sint32 a1)
-{
-    FUNCTION_MARKER(0x800D89D8u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-
-    int result;
-    int v3;
-    char v4;
-    int v5;
-
-    if (!a1)
-        return 1;
-    v3 = *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3128));
-    v4 = *SF_DRAFT_PTR(_BYTE, (SF_DRAFT_GP + 3132));
-    *SF_DRAFT_PTR(_BYTE, (SF_DRAFT_GP + 3132)) = 1;
-    v5 = 0;
-    if (!v3)
-        goto LABEL_7;
-    do
-    {
-        if (v3 == a1)
-            break;
-        v5 = v3;
-        v3 = *SF_DRAFT_PTR(_DWORD, (v3 + 12));
-    } while (v3);
-    if (v3)
-    {
-        if (v5)
-            *SF_DRAFT_PTR(_DWORD, (v5 + 12)) = *SF_DRAFT_PTR(_DWORD, (v3 + 12));
-        else
-            *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3128)) = *SF_DRAFT_PTR(_DWORD, (v3 + 12));
-        result = 0;
-        *SF_DRAFT_PTR(_DWORD, (v3 + 4)) = -892679478;
-        *SF_DRAFT_PTR(_BYTE, (SF_DRAFT_GP + 3132)) = v4;
-    }
-    else
-    {
-    LABEL_7:
-        *SF_DRAFT_PTR(_BYTE, (SF_DRAFT_GP + 3132)) = v4;
-        return 1;
-    }
-    return result;
-}
-
 /* EGSDeviceCounterSetPeriodicCallback: relocation_unique_candidate; file: name_prefix_inference.
  * Moved from game_batch32.c; upstream implementation remains unverified. */
 /* Verified canonical sf_EGSDeviceCounterSetPeriodicCallback is retained in recovered/main_b_guest.c. */

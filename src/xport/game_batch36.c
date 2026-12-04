@@ -1083,7 +1083,7 @@ LABEL_13:
     if ((*SF_DRAFT_PTR(uint8, 0x8013D549u)))
     {
         if ((*SF_DRAFT_PTR(uint8, 0x8013D549u)) == 33)
-            sub_800C8A9C(0x80016BFCu, 2, 0);
+            sf_EGSDisplayQueueInterrupt(0x80016BFCu, 2, 0);
         else
             sub_80015364((*SF_DRAFT_PTR(uint8, 0x8013D549u)), 3u, (*SF_DRAFT_PTR(uint32, 0x8013D54Cu)), (*SF_DRAFT_PTR(uint32, 0x8013D550u)), 0, 0, 0, 0);
     }

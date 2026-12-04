@@ -447,15 +447,6 @@ void InterfaceCountdownDisplay(void)
 {
     (void)sf_draft_call(0x8003FE58u, 0u, 0);
 }
-void EGSFrameSetOrientation(void * a0, int32_t a1, void * a2, int32_t a3)
-{
-    uint32_t args[4];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    args[3] = (uint32_t)(uintptr_t)a3;
-    (void)sf_draft_call(0x800DD0DCu, 4u, args);
-}
 void EGSDisplayRegisterDamage(void * a0, void * a1, void * a2, void * a3, void * a4)
 {
     uint32_t args[5];

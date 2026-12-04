@@ -11,7 +11,7 @@ sint32 sub_80149880(void)
     uint32 callback;
     uint32 result;
 
-    sub_800D84E8(&pad_address, 0u);
+    sf_EGSDeviceControllerRead(&pad_address, 0u);
     held = *SF_DRAFT_PTR(uint16, pad_address + 4u);
     /* The original loop executes exactly one four-byte record */
     if (r_u32(0x8014A8B0u) == r_u8(0x8014A8FCu) && r_u32(0x8014A8F0u) == r_u8(0x8014A8FDu) && held == r_u16(0x8014A8FEu) && r_u32(0x8014A924u) != held)

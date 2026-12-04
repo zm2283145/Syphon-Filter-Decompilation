@@ -178,3 +178,26 @@ int32_t EGSDisplayFindSectorWithLight(SfLightAnim *anim, int32_t light)
     }
     return 9;
 }
+
+/* EGSDisplayInfraredOn (SIPHON.MAP; SF1 form of the SF2 match): carve five 8000-byte image buffers out of the
+ * packet area (asserting the allocation and the mode), flag the camera packet (+6 bit 0x10), select the mode's
+ * colour from gInfraredModes and reset the image pointer. */
+void EGSDisplayInfraredOn(SfInfraredPacket *packet, int32_t mode)
+{
+    uint8_t *mem = EGSDisplayPacketAreaMalloc(40000);
+    int32_t i;
+
+    if (mem == 0)
+        EGSDebugAssert(1, 0, SfEgshmdSourceFile, 262);
+    if (mode >= 2)
+        EGSDebugAssert(1, 0, SfEgshmdSourceFile, 263);
+    packet->flags |= 0x10;
+    gInfraredColor = gInfraredModes[mode];
+    for (i = 0; i < 5; i++) {
+        sfImagesView[i].data_0c = (uint32_t)(uintptr_t)mem;
+        mem += 8000;
+        sfImagesView[i].active_04 = 0;
+        sfImagesView[i].unknown_40 = 0;
+    }
+    gImagePtr = 0;
+}

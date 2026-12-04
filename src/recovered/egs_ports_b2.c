@@ -299,3 +299,77 @@ int32_t EGSGeometry_AngleToVectorYX(int32_t *angles, int32_t *output)
     output[2] = (int16_t)m.rotation[8];
     return 0;
 }
+
+/* EGSAnimHMDLinkModel (SIPHON.MAP; SF2 match): find tmd in the zero-terminated masterAnimTMDs list (at most
+ * maxMasterAnims entries) and link the matching masterAnims entry into the anim (+16); 0, or 15 when not found. */
+int32_t EGSAnimHMDLinkModel(uint8_t *anim, int32_t tmd)
+{
+    struct anim_hmd { int32_t pad[4]; int32_t model; };
+    int32_t i;
+    int16_t count = maxMasterAnims;
+
+    for (i = 0; i < count; i++) {
+        if (masterAnimTMDs[i] == 0)
+            break;
+        if (masterAnimTMDs[i] == tmd) {
+            ((struct anim_hmd *)anim)->model = masterAnims[i];
+            return 0;
+        }
+    }
+    return 15;
+}
+
+/* EGSFrameRemoveNode (SIPHON.MAP; SF2 match): unlink a frame from its parent's child list (frame node at +32:
+ * parent +32, next sibling +36, first child +40, dirty flag +44). 0 on success or when there is nothing to
+ * unlink, 43 on a broken link. */
+int32_t EGSFrameRemoveNode(uint8_t *frame)
+{
+    struct node { int32_t m[8]; uint8_t *parent; uint8_t *next; uint8_t *child; unsigned char dirty; };
+#define NODE(f) (*(struct node **)((uint8_t *)(f) + 32))
+    struct node *pnode;
+    struct node *n;
+    uint8_t *parent;
+    uint8_t *child;
+    uint8_t *prev;
+
+    if (!frame)
+        return 0;
+    if (!NODE(frame))
+        return 43;
+    parent = NODE(frame)->parent;
+    if (!parent)
+        return 0;
+    pnode = NODE(parent);
+    if (!pnode)
+        return 43;
+    child = pnode->child;
+    if (!child)
+        return 43;
+    if (frame == child) {
+        pnode->child = NODE(frame)->next;
+    } else {
+        goto body;
+    test:
+        if (child == frame)
+            goto done;
+    body:
+        prev = child;
+        n = NODE(prev);
+        if (!n)
+            return 43;
+        child = n->next;
+        if (child)
+            goto test;
+    done:
+        n = NODE(prev);
+        if (!n)
+            return 43;
+        if (!n->next)
+            return 43;
+        n->next = NODE(frame)->next;
+    }
+    NODE(frame)->parent = 0;
+    NODE(frame)->dirty = 1;
+    return 0;
+#undef NODE
+}

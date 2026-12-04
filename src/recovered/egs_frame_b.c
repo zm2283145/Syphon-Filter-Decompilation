@@ -145,7 +145,7 @@ int32_t EGSGeometry_VectorToRotationMatrix(uint32_t vector, void *a1, void *a2)
     int32_t unit[4];
 
     GTEMath_VectorNormal(vector, (uint32_t)(uintptr_t)unit);
-    EGSGeometry_UnitVectorToRotationMatrix(unit, a1, a2);
+    EGSGeometry_UnitVectorToRotationMatrix((SfRotVec *)unit, (int32_t)(uintptr_t)a1, (SfMatrix32 *)a2);
     return 1;
 }
 
@@ -261,7 +261,7 @@ int32_t EGSGeometry_RayToMatrix(SfRay *ray, void *a1, SfRayMatrix *matrix)
     int32_t unit[4];
 
     GTEMath_VectorNormal((uint32_t)(uintptr_t)ray->direction, (uint32_t)(uintptr_t)unit);
-    EGSGeometry_UnitVectorToRotationMatrix(unit, a1, matrix);
+    EGSGeometry_UnitVectorToRotationMatrix((SfRotVec *)unit, (int32_t)(uintptr_t)a1, (SfMatrix32 *)matrix);
     matrix->t[0] = ray->origin[0];
     matrix->t[1] = ray->origin[1];
     matrix->t[2] = ray->origin[2];
@@ -374,7 +374,7 @@ miss:
 
 int32_t EGSFrameLookAtPoint(void *frame, void *relative, const int32_t *point, void *a3)
 {
-    extern int32_t EGSFrameSetOrientation(void *frame, void *relative, int32_t *direction, void *a3);
+    extern int32_t EGSFrameSetOrientation(void *frame, void *relative, SfRotVec *direction, int32_t roll);
     int32_t position[4];
     int32_t direction[4];
     int32_t result;
@@ -384,7 +384,7 @@ int32_t EGSFrameLookAtPoint(void *frame, void *relative, const int32_t *point, v
     direction[1] = point[1] - position[1];
     direction[2] = point[2] - position[2];
     if (result == 0)
-        result = EGSFrameSetOrientation(frame, relative, direction, a3);
+        result = EGSFrameSetOrientation(frame, relative, (SfRotVec *)direction, (int32_t)(uintptr_t)a3);
     return result;
 }
 
@@ -445,7 +445,7 @@ int32_t EGSGeometry_VectorInterpolate(const int32_t *from, const int32_t *to, co
 
 int32_t EGSFrameLookAt(void *frame, void *target, void *a2)
 {
-    extern int32_t EGSFrameSetOrientation(void *frame, void *relative, int32_t *direction, void *a3);
+    extern int32_t EGSFrameSetOrientation(void *frame, void *relative, SfRotVec *direction, int32_t roll);
     int32_t from[4], to[4], direction[4];
     int32_t result;
 
@@ -456,7 +456,7 @@ int32_t EGSFrameLookAt(void *frame, void *target, void *a2)
     direction[1] = to[1] - from[1];
     direction[2] = to[2] - from[2];
     if (result == 0)
-        result = EGSFrameSetOrientation(frame, 0, direction, a2);
+        result = EGSFrameSetOrientation(frame, 0, (SfRotVec *)direction, (int32_t)(uintptr_t)a2);
     return result;
 }
 
@@ -487,7 +487,7 @@ int32_t EGSFrameLookAtPoint_WithReferenceUpDirection(void *frame, void *relative
     direction[1] = point[1] - position[1];
     direction[2] = point[2] - position[2];
     if (result == 0)
-        result = EGSFrameSetOrientation_WithReferenceUpDirection(frame, relative, direction, a3, a4);
+        result = EGSFrameSetOrientation_WithReferenceUpDirection(frame, relative, (SfRotVec *)direction, (SfRotVec *)a3, (int32_t)(uintptr_t)a4);
     return result;
 }
 
@@ -524,4 +524,202 @@ int32_t EGSFrameSetRotationYXZ(void *frame, void *reference, void *angles)
     mp->rotation[5] = -mp->rotation[5];
     mp->rotation[7] = -mp->rotation[7];
     return EGSFrameSetRotationMatrix(frame, reference, mp);
+}
+
+/* EGSFrameRotateYXZ / EGSFrameRevolveYXZ (SIPHON.MAP): apply a YXZ angle rotation to a frame's
+ * rotation matrix (MulMatrix0) or full matrix (CompMatrixLV), then re-orthonormalize. */
+int32_t EGSFrameRotateYXZ(void *frame, void *reference, void *angles)
+{
+    SfMatrix32 current;
+    SfMatrix32 rotation;
+    int32_t result;
+
+    result = EGSFrameGetRotationMatrix((SfMatrix32 *)frame, (SfMatrix32 *)reference, &current);
+    sfAngleToMatrixYXZ((int32_t *)angles, &rotation);
+    MulMatrix0(&rotation, &current, &current);
+    if (result == 0)
+        result = EGSFrameSetRotationMatrix(frame, reference, &current);
+    EGSFrameRotationMatrixOrthonormalize((SfOrthoFrame *)frame);
+    return result;
+}
+
+int32_t EGSFrameRevolveYXZ(void *frame, void *reference, void *angles)
+{
+    SfMatrix32 current;
+    SfMatrix32 rotation;
+    int32_t result;
+
+    result = EGSFrameGetMatrix((SfAddress)(uintptr_t)frame, (SfAddress)(uintptr_t)reference, (uint32_t *)&current);
+    sfAngleToMatrixYXZ((int32_t *)angles, &rotation);
+    CompMatrixLV(&rotation, (const SfFrame *)&current, &current);
+    if (result == 0)
+        result = EGSFrameSetMatrix(frame, reference, &current);
+    EGSFrameRotationMatrixOrthonormalize((SfOrthoFrame *)frame);
+    return result;
+}
+
+/* EGSFrameSetOrientation (SIPHON.MAP): build a rotation matrix whose third column is the unit
+ * direction, first column the horizontal perpendicular (z, 0, -x) (or +Z when vertical), second their
+ * cross product; apply an optional roll about Z and set it as the frame's rotation. */
+int32_t EGSFrameSetOrientation(void *frame, void *relative, SfRotVec *direction, int32_t roll)
+{
+    SfRotVec up;
+    SfRotVec side;
+    SfRotVec dir;
+    SfMatrix32 m;
+    SfMatrix32 rotation;
+    SfRotVec angles;
+
+    if (frame == 0 || direction == 0
+        || (direction->vx == 0 && direction->vy == 0 && direction->vz == 0) == 1)
+        return 1;
+    GTEMath_VectorNormal((uint32_t)(uintptr_t)direction, (uint32_t)(uintptr_t)&dir);
+    up.vx = dir.vz;
+    up.vy = 0;
+    up.vz = -dir.vx;
+    if ((up.vx == 0 && up.vy == 0 && up.vz == 0) == 1)
+        up.vz = 4096;
+    GTEMath_VectorNormal((uint32_t)(uintptr_t)&up, (uint32_t)(uintptr_t)&up);
+    OuterProduct12(&dir, &up, &side);
+    m.rotation[0] = up.vx;
+    m.rotation[3] = up.vy;
+    m.rotation[6] = up.vz;
+    m.rotation[1] = side.vx;
+    m.rotation[4] = side.vy;
+    m.rotation[7] = side.vz;
+    m.rotation[2] = dir.vx;
+    m.rotation[5] = dir.vy;
+    m.rotation[8] = dir.vz;
+    if (roll != 0) {
+        angles.vx = 0;
+        angles.vy = 0;
+        angles.vz = roll;
+        sfAngleToMatrixYXZ(&angles.vx, &rotation);
+        MulMatrix0(&m, &rotation, &m);
+    }
+    return EGSFrameSetRotationMatrix(frame, relative, &m);
+}
+
+/* EGSFrameSetOrientation_WithReferenceUpDirection (SIPHON.MAP): as EGSFrameSetOrientation, but the
+ * first column is reference x direction. */
+int32_t EGSFrameSetOrientation_WithReferenceUpDirection(void *frame, void *relative, SfRotVec *direction, SfRotVec *up_reference, int32_t roll)
+{
+    SfRotVec up;
+    SfRotVec side;
+    SfRotVec dir;
+    SfMatrix32 m;
+    SfMatrix32 rotation;
+    SfRotVec angles;
+
+    if (frame == 0 || direction == 0
+        || (direction->vx == 0 && direction->vy == 0 && direction->vz == 0) == 1)
+        return 1;
+    GTEMath_VectorNormal((uint32_t)(uintptr_t)direction, (uint32_t)(uintptr_t)&dir);
+    OuterProduct12(up_reference, &dir, &up);
+    if ((up.vx == 0 && up.vy == 0 && up.vz == 0) == 1)
+        up.vz = 4096;
+    GTEMath_VectorNormal((uint32_t)(uintptr_t)&up, (uint32_t)(uintptr_t)&up);
+    OuterProduct12(&dir, &up, &side);
+    m.rotation[0] = up.vx;
+    m.rotation[3] = up.vy;
+    m.rotation[6] = up.vz;
+    m.rotation[1] = side.vx;
+    m.rotation[4] = side.vy;
+    m.rotation[7] = side.vz;
+    m.rotation[2] = dir.vx;
+    m.rotation[5] = dir.vy;
+    m.rotation[8] = dir.vz;
+    if (roll != 0) {
+        angles.vx = 0;
+        angles.vy = 0;
+        angles.vz = roll;
+        sfAngleToMatrixYXZ(&angles.vx, &rotation);
+        MulMatrix0(&m, &rotation, &m);
+    }
+    return EGSFrameSetRotationMatrix(frame, relative, &m);
+}
+
+/* EGSGeometry_UnitVectorToRotationMatrix (SIPHON.MAP): EGSFrameSetOrientation's matrix build for an
+ * already-unit vector, written straight into the caller's matrix; always returns 1. */
+int32_t EGSGeometry_UnitVectorToRotationMatrix(SfRotVec *unit, int32_t roll, SfMatrix32 *matrix)
+{
+    SfRotVec up;
+    SfRotVec side;
+    SfRotVec dir;
+    SfMatrix32 rotation;
+    SfRotVec angles;
+
+    if (unit == 0 || (unit->vx == 0 && unit->vy == 0 && unit->vz == 0) == 1)
+        return 1;
+    dir = *unit;
+    up.vx = dir.vz;
+    up.vy = 0;
+    up.vz = -dir.vx;
+    if ((up.vx == 0 && up.vy == 0 && up.vz == 0) == 1)
+        up.vz = 4096;
+    GTEMath_VectorNormal((uint32_t)(uintptr_t)&up, (uint32_t)(uintptr_t)&up);
+    OuterProduct12(&dir, &up, &side);
+    matrix->rotation[0] = up.vx;
+    matrix->rotation[3] = up.vy;
+    matrix->rotation[6] = up.vz;
+    matrix->rotation[1] = side.vx;
+    matrix->rotation[4] = side.vy;
+    matrix->rotation[7] = side.vz;
+    matrix->rotation[2] = dir.vx;
+    matrix->rotation[5] = dir.vy;
+    matrix->rotation[8] = dir.vz;
+    if (roll != 0) {
+        angles.vx = 0;
+        angles.vy = 0;
+        angles.vz = roll;
+        sfAngleToMatrixYXZ(&angles.vx, &rotation);
+        MulMatrix0(matrix, &rotation, matrix);
+    }
+    return 1;
+}
+
+/* EGSFrameAddNode (SIPHON.MAP; SF2 EGSFrameAddNode without the UpdateNode call): link a frame under a new parent
+ * (creating nodes on demand); unless the node is dirty, re-set its matrix from the frame's own copy with the
+ * Y-axis terms negated. */
+int32_t EGSFrameAddNode(void *frame, void *parent)
+{
+    typedef struct { int16_t m[3][3]; int16_t pad; int32_t t[3]; } Mat;
+    Mat mat;
+    int32_t err;
+
+    if (frame == 0 && parent == 0)
+        return 24;
+    if (parent != 0 && *(uint8_t **)((uint8_t *)parent + 32) == 0
+        && (err = EGSFrameCreateNode(parent, 0)) != 0)
+        return err;
+    if (frame == 0)
+        return 0;
+    if (*(uint8_t **)((uint8_t *)frame + 32) == 0) {
+        if ((err = EGSFrameCreateNode(frame, parent)) != 0)
+            return err;
+    } else {
+        if (*(uint8_t **)(*(uint8_t **)((uint8_t *)frame + 32) + 32) != 0)
+            EGSFrameRemoveNode(frame);
+        *(uint8_t **)(*(uint8_t **)((uint8_t *)frame + 32) + 32) = (uint8_t *)parent;
+        if (parent != 0) {
+            *(uint8_t **)(*(uint8_t **)((uint8_t *)frame + 32) + 36) = *(uint8_t **)(*(uint8_t **)((uint8_t *)parent + 32) + 40);
+            *(uint8_t **)(*(uint8_t **)((uint8_t *)parent + 32) + 40) = (uint8_t *)frame;
+        }
+        if (*(*(uint8_t **)((uint8_t *)frame + 32) + 44) != 0)
+            return 0;
+        mat.m[0][0] = ((Mat *)frame)->m[0][0];
+        mat.m[0][1] = -((Mat *)frame)->m[0][1];
+        mat.m[0][2] = ((Mat *)frame)->m[0][2];
+        mat.m[1][0] = -((Mat *)frame)->m[1][0];
+        mat.m[1][1] = ((Mat *)frame)->m[1][1];
+        mat.m[1][2] = -((Mat *)frame)->m[1][2];
+        mat.m[2][0] = ((Mat *)frame)->m[2][0];
+        mat.m[2][1] = -((Mat *)frame)->m[2][1];
+        mat.m[2][2] = ((Mat *)frame)->m[2][2];
+        mat.t[0] = ((Mat *)frame)->t[0];
+        mat.t[1] = -((Mat *)frame)->t[1];
+        mat.t[2] = ((Mat *)frame)->t[2];
+        EGSFrameSetMatrix(frame, 0, &mat);
+    }
+    return 0;
 }

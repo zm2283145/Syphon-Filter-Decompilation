@@ -204,13 +204,12 @@ extern int32_t gPacketAreaMallocSize;
 extern int32_t gPacketAreaSize;
 extern int32_t gPacketAreaSafeSize;
 extern uint8_t *gOutPacket;
-extern uint8_t *sf_packet_area_end;
+extern uint8_t *sf_packet_area_end[]; /* unsized: EGSDisplayPacketAreaMalloc stores it with lui/sw */
 
 void StopAllSoundsInBlock(SfSoundBlock *block);
 int32_t SsVabClose(int16_t vab);
 void GsSetProjection(uint16_t h);
 int32_t EGSDisplayOnScreen(int32_t a, int32_t b);
-int32_t EGSGeometry_UnitVectorToRotationMatrix(int32_t *unit, void *a1, void *a2);
 int32_t EGSGeometry_FaceGetNonUnitNormal(SfNormalFace *face);
 int32_t EGSGeometryINT_VectorGetAngleFromXZPlane(const int32_t *vector, int32_t *angles);
 int32_t EGSFrameCreate(void **frame, void *a1);
@@ -508,7 +507,6 @@ void EGSDeviceRender(void);
 int32_t EGSDisplayProjectionAngleToDistance(int32_t angle, int32_t *distance);
 typedef struct SfVec4 { int32_t v[4]; } SfVec4; /* authored 16-byte vector view */
 extern int32_t *pEGSMathIdentityMatrix;
-int32_t EGSFrameSetOrientation_WithReferenceUpDirection(void *frame, void *relative, int32_t *direction, void *a3, void *a4);
 int32_t EGSFrameLookAtPoint_WithReferenceUpDirection(void *frame, void *relative, int32_t *point, void *a3, void *a4);
 int32_t EGSMath_VectorApplyRotationMatrix(SfVec4 *vector, SfMatrix32 *matrix, SfVec4 *output);
 #ifdef SF_PS1_MATCHING
@@ -646,4 +644,69 @@ uint8_t *EGSDisplayInitTextureAnimation(void *frames, void *info, int32_t count,
 void EGSDisplayGetSectorRotBoxList(void *animation, uint32_t *count, uint8_t **boxes);
 uint32_t EGSDisplayGetMovieHeap(void);
 void EGSDisplayForceUpdate(uint8_t *anim);
+void OuterProduct12(SfRotVec *a, SfRotVec *b, SfRotVec *c);
+int32_t EGSGeometry_UnitVectorToRotationMatrix(SfRotVec *unit, int32_t roll, SfMatrix32 *matrix);
+int32_t EGSFrameSetOrientation_WithReferenceUpDirection(void *frame, void *relative, SfRotVec *direction, SfRotVec *up, int32_t roll);
+/* AUTHORED (inlined in retail, no map symbol): SF1's YXZ angle-to-matrix step - RotMatrixYXZ on (-x, y, -z),
+ * then negate the four off-diagonal terms. An inline function (not open code) keeps the matrix address
+ * rematerialized at each use, as in EGSFrameRotateYXZ / EGSFrameSetOrientation. */
+static inline void sfAngleToMatrixYXZ(int32_t *angles, SfMatrix32 *m)
+{
+    SfRotAngles rot;
+
+    rot.vx = (int16_t)-angles[0];
+    rot.vy = (int16_t)angles[1];
+    rot.vz = (int16_t)-angles[2];
+    RotMatrixYXZ(&rot, m);
+    m->rotation[1] = (uint16_t)-m->rotation[1];
+    m->rotation[3] = (uint16_t)-m->rotation[3];
+    m->rotation[5] = (uint16_t)-m->rotation[5];
+    m->rotation[7] = (uint16_t)-m->rotation[7];
+}
+extern int16_t maxMasterAnims; /* SF2 SYPHON.MAP static name */
+extern int32_t *masterAnims; /* SF2 SYPHON.MAP static name */
+extern int32_t *masterAnimTMDs; /* SF2 SYPHON.MAP static name */
+int32_t EGSAnimHMDLinkModel(uint8_t *anim, int32_t tmd);
+int32_t EGSFrameRemoveNode(uint8_t *frame);
+int32_t EGSDeviceCounterUnsetPeriodicCallback(int32_t *callback);
+uint32_t EGSDeviceFrameRateLastNFrames(int16_t n);
+extern uint32_t gFlashlightList[]; /* unsized: reached with lui */
+int32_t EGSDisplayFlashlightOn(uint32_t *light);
+int32_t EGSDisplayIsFlashlightOn(uint32_t *light);
+extern void *gDisplayInterruptList;
+extern uint8_t sfDisplayInterruptReset; /* AUTHORED (no SIPHON.MAP symbol): interrupt-pool reset flag */
+extern uint32_t gDisplayInterruptArray[];
+extern int32_t sfLevelSerial[]; /* AUTHORED (no SIPHON.MAP pairing): level serial checked before a due callback */
+#ifdef SF_PS1_MATCHING
+extern uint8_t sfDisplayInterruptListAddr[]; /* AUTHORED address-only alias of gDisplayInterruptList (lui/addiu) */
+#else
+#define sfDisplayInterruptListAddr ((uint8_t *)&gDisplayInterruptList)
+#endif
+void EGSDisplayCheckInterruptQueue(uint8_t force);
+extern uint8_t gControllerInfo[]; /* SF2/SF3 SYPHON.MAP name: 8 x 60-byte controller records */
+extern const char SfEgsdevSourceFile[]; /* AUTHORED: "s/egsdev.c" assert file string */
+void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
+int32_t EGSDeviceControllerRead(void *out_arg, uint32_t port);
+int32_t EGSDeviceControllerGetStatus(uint32_t port, uint8_t *status);
+extern const char SfEgsdispSourceFile[]; /* AUTHORED: "s/egsdisp.c" assert file string */
+void *EGSDisplayPacketAreaMalloc(int32_t size);
+uint8_t ValidateHMD(int32_t id); /* SF2/SF3 SYPHON.MAP name, main-a range */
+void EGSDisplayHMDCache(uint8_t *hmd, int32_t add);
+extern uint8_t *gInitHeap;
+extern int16_t gHMDVertTriplets;
+extern void *gSortInfo[]; /* word inside the hand-written display module, reached with lui */
+extern int16_t gMaxPackets;
+extern uint8_t sfPacketAreaReady; /* AUTHORED (no SIPHON.MAP pairing) */
+int32_t EGSDisplayCameraMalloc(uint8_t *camera, int32_t packet_size);
+int32_t EGSDisplayMalloc(int32_t size);
+extern const char SfEgshmdSourceFile[]; /* AUTHORED: "s/egshmd.c" assert file string */
+extern int32_t gInfraredColor;
+extern int32_t gInfraredModes[];
+typedef struct SfImageView { int32_t unknown_00; int32_t active_04; int32_t unknown_08; uint32_t data_0c; uint8_t unknown_10[48]; int32_t unknown_40; } SfImageView; /* AUTHORED 68-byte view of a gImages entry */
+#ifdef SF_PS1_MATCHING
+extern SfImageView sfImagesView[5] __asm__("gImages"); /* typed view: EGSDisplayInfraredOn indexes it directly */
+#else
+#define sfImagesView ((SfImageView *)(void *)gImages)
+#endif
+void EGSDisplayInfraredOn(SfInfraredPacket *packet, int32_t mode);
 #endif

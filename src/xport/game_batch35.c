@@ -184,22 +184,6 @@ BOOL sub_8003566C(sint32 a1)
     return result;
 }
 
-uint32 sub_800D84E8(uint32 *output, uint32 port)
-{
-    FUNCTION_MARKER(0x800D84E8u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    if (port < 8)
-    {
-        *output = sf_draft_guest_address(&SF_DRAFT_PTR(uint8, 0x80122478u)[60 * port]);
-        return 0;
-    }
-    else
-    {
-        sf_EGSDebugAssert(1, 0, sf_draft_guest_address(SF_DRAFT_PTR(char, 0x800138DCu)), 692);
-        return 1;
-    }
-}
-
 sint32 sf_CollisionDetectorAddToList(sint32 a1, sint32 a2, uint32 a3)
 {
     FUNCTION_MARKER(0x8006E54Cu, "SCUS_942.40");

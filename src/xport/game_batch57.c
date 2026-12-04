@@ -62,33 +62,6 @@ sint32 sub_800C64C0(unsigned __int8 a1, sint32 a2)
     return result;
 }
 
-// FUNCTION_MARKER 0x800CB1FCu 0x800cb1fc
-/* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-void sf_EGSDisplayPacketAreaFree(void)
-{
-    FUNCTION_MARKER(0x800CB1FCu, "SCUS_942.40");
-    _DWORD *v0 = SF_DRAFT_PTR(_DWORD, SF_DRAFT_GP);
-    int v1;
-    int v2;
-    int v3;
-    int v4;
-    int v5;
-
-    v1 = v0[529];
-    if (v1)
-    {
-        v2 = v0[527];
-        v3 = v0[528];
-        v4 = v0[788];
-        v0[529] = 0;
-        v5 = v2 + v1;
-        (*SF_DRAFT_PTR(uint32, 0x801168BCu)) = v4 + v5;
-        v0[527] = v5;
-        v0[528] = v3 + v1;
-        sf_DrawSync(0);
-    }
-}
-
 // FUNCTION_MARKER 0x800DCB1Cu 0x800dcb1c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
 
@@ -313,7 +286,7 @@ sint32 sub_80016A14(sint32 a1)
 sint32 sub_800CDA34(uint32 arg0)
 {
     FUNCTION_MARKER(0x800CDA34u, "SCUS_942.40");
-    sub_800C8A9C((int)0x800CD824u, 0, (int)arg0);
+    sf_EGSDisplayQueueInterrupt((int)0x800CD824u, 0, (int)arg0);
     return sub_800CD90C(arg0);
 }
 
