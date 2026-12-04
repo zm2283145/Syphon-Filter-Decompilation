@@ -6235,7 +6235,7 @@ void ParticleGrenadeLauncher(int32_t id, int32_t *target)
     extern SfMainAParticle SfParticlePool[];
     extern int32_t SfGrenadeLauncherLight[];
     extern uint8_t *ParticlePoolAllocate(int32_t count, int32_t flags);
-    extern void WeaponGetTip(void *gobj, int32_t *tip);
+    extern int32_t WeaponGetTip(uint8_t *gobj, int32_t *tip);
     extern void EGSDisplayPointSourceParams(int32_t a1, int16_t a2, int32_t a3);
     SfOffset4 dir;
     int32_t tip[4];
@@ -6243,7 +6243,7 @@ void ParticleGrenadeLauncher(int32_t id, int32_t *target)
     int32_t steps;
     uint8_t *particle;
     uint8_t *data;
-    WeaponGetTip(*(void **)((uint8_t *)(uintptr_t)gameObjectsInfoWords[0] + id * 76 + 52), tip);
+    WeaponGetTip(*(uint8_t **)((uint8_t *)(uintptr_t)gameObjectsInfoWords[0] + id * 76 + 52), tip);
     dir.word[0] = target[0] - tip[0];
     dir.word[1] = target[1] - tip[1];
     dir.word[2] = target[2] - tip[2];
@@ -6559,4 +6559,130 @@ void NPCRollAwayFromPath(uint8_t *obj)
             }
         }
     }
+}
+
+/* PhysicsApplyFrictionToVelocity: retail 0x80022674, 716 bytes; prototype 0x8002426C (SIPHON.MAP). */
+int32_t PhysicsApplyFrictionToVelocity(int32_t friction, int32_t *vel, int32_t mode, int32_t *plane, int32_t *out)
+{
+    extern int32_t EGSMathFIXDiv(int32_t dividend, int32_t divisor);
+    int32_t mag;
+#ifdef SF_PS1_MATCHING
+    /* GNU statement expression: the original inlined a zero-vector test here (no SIPHON.MAP name). */
+#define SF_PHYSICS_VECTOR_IS_ZERO(v) ({ int32_t *_v = (v); _v[0] == 0 && _v[1] == 0 && _v[2] == 0; })
+#else
+#define SF_PHYSICS_VECTOR_IS_ZERO(v) ((v)[0] == 0 && (v)[1] == 0 && (v)[2] == 0)
+#endif
+    if (friction <= 0 || (plane != 0 && SF_PHYSICS_VECTOR_IS_ZERO(plane) == 1) || (vel != 0 && SF_PHYSICS_VECTOR_IS_ZERO(vel) == 1)) {
+        out[0] = 0;
+        out[1] = 0;
+        out[2] = 0;
+    } else {
+        switch (mode) {
+        case 0:
+            EGSMath_VectorModulus(vel, &mag);
+            if (friction < mag) {
+                friction = -friction;
+                out[0] = EGSMathFIXMul(vel[0], friction);
+                out[1] = EGSMathFIXMul(vel[1], friction);
+                out[2] = EGSMathFIXMul(vel[2], friction);
+                out[0] = EGSMathFIXDiv(out[0], mag);
+                out[1] = EGSMathFIXDiv(out[1], mag);
+                out[2] = EGSMathFIXDiv(out[2], mag);
+            } else {
+                EGSMath_VectorNegate((const SfVector3 *)vel, (SfVector3 *)out);
+            }
+            break;
+        case 1:
+            if (friction < 4096) {
+                friction = -friction;
+                out[0] = EGSMathFIXMul(vel[0], friction);
+                out[1] = EGSMathFIXMul(vel[1], friction);
+                out[2] = EGSMathFIXMul(vel[2], friction);
+            } else {
+                EGSMath_VectorNegate((const SfVector3 *)vel, (SfVector3 *)out);
+            }
+            break;
+        case 2: {
+            int32_t scale;
+            EGSMath_VectorModulus(vel, &mag);
+            /* the scale lives in its own stack slot (taken by address) and is negated per call */
+            *&scale = EGSMathFIXMul(friction, mag);
+            if (scale < 4096) {
+                out[0] = EGSMathFIXMul(vel[0], -*&scale);
+                out[1] = EGSMathFIXMul(vel[1], -*&scale);
+                out[2] = EGSMathFIXMul(vel[2], -*&scale);
+            } else {
+                EGSMath_VectorNegate((const SfVector3 *)vel, (SfVector3 *)out);
+            }
+            break;
+        }
+        }
+        if (out[0] == 0)
+            out[0] = vel[0] > 0 ? -1 : (int32_t)((uint32_t)vel[0] >> 31);
+        if (out[1] == 0)
+            out[1] = vel[1] > 0 ? -1 : (int32_t)((uint32_t)vel[1] >> 31);
+        if (out[2] == 0)
+            out[2] = vel[2] > 0 ? -1 : (int32_t)((uint32_t)vel[2] >> 31);
+        if (plane != 0)
+            EGSGeometry_VectorProjectOnPlane((const uint32_t *)out, (const uint32_t *)plane, (uint32_t *)out);
+    }
+#undef SF_PHYSICS_VECTOR_IS_ZERO
+    return 1;
+}
+
+/* WeaponGetTip: retail 0x800456D0, 808 bytes; prototype 0x800466D0 (SIPHON.MAP). */
+int32_t WeaponGetTip(uint8_t *gobj, int32_t *tip)
+{
+    typedef struct { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfTipMatrix;
+    extern uint8_t gWeaponInfo[32];
+#ifdef SF_PS1_MATCHING
+    /* the function's static matrix: stores go through lui per field, the call takes its address */
+    extern SfTipMatrix tipm __asm__("SfWeaponGetTipM");
+    extern SfTipMatrix tipmcall[] __asm__("SfWeaponGetTipM");
+#else
+    SfTipMatrix *const tipmcall = (SfTipMatrix *)(void *)SfWeaponGetTipM;
+#define tipm (*tipmcall)
+#endif
+    uint8_t *w;
+    int32_t type = *((uint8_t *)&gameObjectsInfo[*(int16_t *)(gobj + 2)] + 36);
+
+    if (type != 0 && type >= 26)
+        return 0;
+    if (type != 0) {
+        w = gWeaponInfo + type * 32;
+    } else {
+        uint32_t f = *(uint32_t *)((uint8_t *)&gameObjectsInfo[*(int16_t *)(gobj + 2)] + 36) & 0x3000;
+        if (f != 0x1000) {
+            w = gWeaponInfo;
+            if (f == 0x2000)
+                w = gWeaponInfo + 640;
+        } else {
+            w = gWeaponInfo + 608;
+        }
+    }
+    tip[0] = 0;
+    tip[1] = (int8_t)w[26];
+    tip[2] = (int8_t)w[27];
+#define SF_TIP_FRAME (*(SfTipMatrix **)(*(uint8_t **)(*(uint8_t **)(gobj + 8) + 24) + 32))
+    tipmcall->m[0][0] = SF_TIP_FRAME->m[0][0];
+    tipm.m[0][1] = -SF_TIP_FRAME->m[0][1];
+    tipm.m[0][2] = SF_TIP_FRAME->m[0][2];
+    tipm.m[1][0] = -SF_TIP_FRAME->m[1][0];
+    tipm.m[1][1] = SF_TIP_FRAME->m[1][1];
+    tipm.m[1][2] = -SF_TIP_FRAME->m[1][2];
+    tipm.m[2][0] = SF_TIP_FRAME->m[2][0];
+    tipm.m[2][1] = -SF_TIP_FRAME->m[2][1];
+    tipm.m[2][2] = SF_TIP_FRAME->m[2][2];
+    tipm.t[0] = SF_TIP_FRAME->t[0];
+    tipm.t[1] = -SF_TIP_FRAME->t[1];
+    tipm.t[2] = SF_TIP_FRAME->t[2];
+#undef SF_TIP_FRAME
+    ApplyMatrixLV((SfMatrix32 *)tipmcall, (const SfVector3 *)tip, (SfVector3 *)tip);
+    tip[0] += tipm.t[0];
+    tip[1] += tipm.t[1];
+    tip[2] += tipm.t[2];
+#ifndef SF_PS1_MATCHING
+#undef tipm
+#endif
+    return 1;
 }

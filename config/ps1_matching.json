@@ -8065,6 +8065,26 @@
       ],
       "target_sha256": "1b9af4981c1cccd20f3ad53241288c575c4c396b65f41033baf77eff269a3c64",
       "prototype": "0x8005D070"
+    },
+    {
+      "name": "PhysicsApplyFrictionToVelocity",
+      "address": "0x80022674",
+      "size": 716,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "2912aec88d2f9805386cfad8803a6fc82f51d26f5e6b0580029249f3f201b2a0",
+      "prototype": "0x8002426C"
+    },
+    {
+      "name": "WeaponGetTip",
+      "address": "0x800456D0",
+      "size": 808,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "f539052e3106aa45c044c901f7aa6664fb8864c5f48f1ac72cd2f311b3b89f1f",
+      "prototype": "0x800466D0"
     }
   ],
   "external_functions": [
@@ -13224,6 +13244,14 @@
       "address": "0x8010CE78",
       "prototype": "0x80106A20",
       "size": 16,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfWeaponGetTipM",
+      "address": "0x8011C948",
+      "prototype": "0x80118A58",
+      "size": 32,
       "access_width": 4,
       "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
     }

@@ -96,6 +96,7 @@ int32_t mBoneHitTorso[4];
 int32_t mBoneHitRight[4];
 int32_t mBoneHitLeft[4];
 int32_t mBoneHitFrontBack[4];
+int32_t SfWeaponGetTipM[8];
 void *losBlocker;
 void (*drawFunc[5])(void *);
 void (*updateFunc[9])(void *);
@@ -1066,13 +1067,6 @@ void iMovementGobjUpdateExtendedBodyInfo(uint8_t *gobj)
     uint32_t args[1];
     args[0] = (uint32_t)(uintptr_t)gobj;
     (void)sf_draft_call(0x80048D58u, 1u, args);
-}
-void WeaponGetTip(void *gobj, int32_t *tip)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)(uintptr_t)gobj;
-    args[1] = (uint32_t)(uintptr_t)tip;
-    (void)sf_draft_call(0x800456D0u, 2u, args);
 }
 uint8_t CameraInit(uint8_t *cam, uint8_t *camera, SfOffset4 *position, SfOffset4 *angle, int32_t fov, void *view, uint8_t priority, int32_t a7, uint8_t *mode, uint8_t *params, uint8_t activate, uint8_t display)
 {
