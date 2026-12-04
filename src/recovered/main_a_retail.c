@@ -3925,7 +3925,7 @@ void SHReq(int32_t id, uint32_t active)
 #define SF_OBJECTS_INFO gameObjectsInfo
 #endif
     extern int32_t gSHCount;
-    extern uint8_t SfSHRequestList[];
+    extern uint8_t gSHArray[];
     extern const char SfTerrainSourceFile[];
     extern void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
     uint8_t *gobj = *(uint8_t **)((uint8_t *)&SF_OBJECTS_INFO[id] + 52);
@@ -3934,12 +3934,12 @@ void SHReq(int32_t id, uint32_t active)
     if ((uint8_t)active == 0 && (gobj[35] & 1))
         return;
     for (i = 0; i < gSHCount; i++) {
-        if (((SfSHRequest *)SfSHRequestList)[i].id == id) {
-            ((SfSHRequest *)SfSHRequestList)[i].active = (uint8_t)active;
+        if (((SfSHRequest *)gSHArray)[i].id == id) {
+            ((SfSHRequest *)gSHArray)[i].active = (uint8_t)active;
             return;
         }
     }
-    request = &((SfSHRequest *)SfSHRequestList)[gSHCount++];
+    request = &((SfSHRequest *)gSHArray)[gSHCount++];
     request->active = (uint8_t)active;
     request->id = (int16_t)id;
     if (gSHCount == 125)
@@ -4251,7 +4251,7 @@ void TargetAcquireNoneCAS(int16_t id, int32_t message)
 void NPCDeadContactTheLiving(uint8_t *dead)
 {
     extern int32_t npcList[];
-    extern int16_t SfNpcListIndex;
+    extern int16_t getNPCIndex;
     extern void NPCSetAwarenessLevel(uint8_t *npc, int32_t level, int32_t mode, int32_t force);
 #ifdef SF_PS1_MATCHING
     extern SfLevelObjectRecord76 *sfObjectsInfoWord[] __asm__("gameObjectsInfo");
@@ -4265,13 +4265,13 @@ void NPCDeadContactTheLiving(uint8_t *dead)
     uint8_t *npc;
     uint8_t *ai;
     int32_t dist;
-    SfNpcListIndex = 0;
+    getNPCIndex = 0;
     {
         int32_t k;
         for (k = 0; k < 6; k++) {
             id = npcList[k];
             if (id >= 0) {
-                SfNpcListIndex = (int16_t)(k + 1);
+                getNPCIndex = (int16_t)(k + 1);
                 break;
             }
         }
@@ -4284,10 +4284,10 @@ void NPCDeadContactTheLiving(uint8_t *dead)
                 NPCSetAwarenessLevel(npc, 1, 0, 1);
         }
         id = -1;
-        for (i = SfNpcListIndex; i < 6; i++) {
+        for (i = getNPCIndex; i < 6; i++) {
             id = npcList[i];
             if (id >= 0) {
-                SfNpcListIndex = (int16_t)(i + 1);
+                getNPCIndex = (int16_t)(i + 1);
                 break;
             }
         }
@@ -4922,7 +4922,7 @@ void SniperUpdate(void)
 void NPCPutAllOnRadar(int32_t on)
 {
     extern int32_t npcList[];
-    extern int16_t SfNpcListIndex;
+    extern int16_t getNPCIndex;
     extern int32_t gNpcAllOnRadarFlag;
     extern void InterfaceAddNPC(int32_t index);
     int32_t id;
@@ -4931,13 +4931,13 @@ void NPCPutAllOnRadar(int32_t on)
     if (on == gNpcAllOnRadarFlag)
         return;
     gNpcAllOnRadarFlag = on;
-    SfNpcListIndex = 0;
+    getNPCIndex = 0;
     {
         int32_t k;
         for (k = 0; k < 6; k++) {
             id = npcList[k];
             if (id >= 0) {
-                SfNpcListIndex = (int16_t)(k + 1);
+                getNPCIndex = (int16_t)(k + 1);
                 break;
             }
         }
@@ -4951,10 +4951,10 @@ void NPCPutAllOnRadar(int32_t on)
                 InterfaceRemoveNPC(*(int16_t *)(gobj + 2));
         }
         id = -1;
-        for (i = SfNpcListIndex; i < 6; i++) {
+        for (i = getNPCIndex; i < 6; i++) {
             id = npcList[i];
             if (id >= 0) {
-                SfNpcListIndex = (int16_t)(i + 1);
+                getNPCIndex = (int16_t)(i + 1);
                 break;
             }
         }
@@ -5696,19 +5696,19 @@ void NPCSoundGobj(int32_t type, int32_t id, void * position, int32_t value)
 void NPCSoundFromPC(int32_t type, int32_t value)
 {
     extern int32_t npcList[];
-    extern int16_t SfNpcListIndex;
+    extern int16_t getNPCIndex;
     int32_t id;
     int32_t i;
     uint8_t *npc;
     if (value > 35000)
         value = 35000;
-    SfNpcListIndex = 0;
+    getNPCIndex = 0;
     {
         int32_t k;
         for (k = 0; k < 6; k++) {
             id = npcList[k];
             if (id >= 0) {
-                SfNpcListIndex = (int16_t)(k + 1);
+                getNPCIndex = (int16_t)(k + 1);
                 break;
             }
         }
@@ -5720,10 +5720,10 @@ void NPCSoundFromPC(int32_t type, int32_t value)
             npc[64] = (uint8_t)type;
         }
         id = -1;
-        for (i = SfNpcListIndex; i < 6; i++) {
+        for (i = getNPCIndex; i < 6; i++) {
             id = npcList[i];
             if (id >= 0) {
-                SfNpcListIndex = (int16_t)(i + 1);
+                getNPCIndex = (int16_t)(i + 1);
                 break;
             }
         }
@@ -5734,7 +5734,7 @@ void NPCSoundFromPC(int32_t type, int32_t value)
 void NPCSound(int32_t type, void * position, int32_t value, int32_t id)
 {
     extern int32_t npcList[];
-    extern int16_t SfNpcListIndex;
+    extern int16_t getNPCIndex;
     int32_t npcId;
     int32_t i;
     uint8_t *gobj;
@@ -5745,17 +5745,17 @@ void NPCSound(int32_t type, void * position, int32_t value, int32_t id)
     for (i = (start); i < 6; i++) { \
         npcId = npcList[i]; \
         if (npcId >= 0) { \
-            SfNpcListIndex = (int16_t)(i + 1); \
+            getNPCIndex = (int16_t)(i + 1); \
             break; \
         } \
     }
-    SfNpcListIndex = 0;
+    getNPCIndex = 0;
     {
         int32_t k;
         for (k = 0; k < 6; k++) {
             npcId = npcList[k];
             if (npcId >= 0) {
-                SfNpcListIndex = (int16_t)(k + 1);
+                getNPCIndex = (int16_t)(k + 1);
                 break;
             }
         }
@@ -5767,7 +5767,7 @@ void NPCSound(int32_t type, void * position, int32_t value, int32_t id)
                 *(int16_t *)(npc + 54) = (int16_t)value;
                 npc[64] = (uint8_t)type;
             }
-            SF_NPC_LIST_NEXT(SfNpcListIndex)
+            SF_NPC_LIST_NEXT(getNPCIndex)
         }
     } else {
         while (npcId >= 0) {
@@ -5782,7 +5782,7 @@ void NPCSound(int32_t type, void * position, int32_t value, int32_t id)
                     }
                 }
             }
-            SF_NPC_LIST_NEXT(SfNpcListIndex)
+            SF_NPC_LIST_NEXT(getNPCIndex)
         }
     }
 #undef SF_NPC_LIST_NEXT

@@ -168,7 +168,8 @@ SF_API extern int32_t SfGrenadeLauncherLight[12]; /* AUTHORED name */
 SF_API extern int32_t SfParticleEmitterEnd[4]; /* AUTHORED name */
 SF_API extern int32_t SfParticleEmitterLineSlope; /* AUTHORED name */
 SF_API extern int32_t gSHCount;
-SF_API extern uint8_t SfSHRequestList[500]; /* AUTHORED name */
+SF_API extern uint8_t gSHArray[500]; /* Authored extent for host storage. */
+#define SfSHRequestList gSHArray
 SF_API extern int32_t mSystemStateDepth;
 SF_API extern int32_t mSystemStateStack[10];
 SF_API extern const char SfSystemSourceFile[12]; /* AUTHORED name */
@@ -176,7 +177,9 @@ SF_API extern void (*updateFunc[9])(void *);
 SF_API extern void (*drawFunc[5])(void *);
 SF_API extern int32_t SfSysExeTickQueue[48]; /* AUTHORED name */
 SF_API extern const char SfGameSourceFile[12]; /* AUTHORED name */
-SF_API extern int16_t SfNpcListIndex; /* AUTHORED name */
+SF_API extern int16_t getNPCIndex;
+/* Source compatibility for the earlier authored spelling. */
+#define SfNpcListIndex getNPCIndex
 SF_API extern int32_t losWindowCount;
 SF_API extern int16_t losEndPointZ;
 SF_API extern void *losBlocker;

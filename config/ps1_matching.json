@@ -12872,12 +12872,12 @@
       "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
     },
     {
-      "name": "SfSHRequestList",
+      "name": "gSHArray",
       "address": "0x8012FD70",
       "prototype": "0x8012FF28",
       "size": 500,
       "access_width": 4,
-      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+      "status": "SIPHON.MAP name. SHReq indexes the list by gSHCount. The 500-byte host storage extent is authored; no Data matching credit."
     },
     {
       "name": "mSystemStateDepth",
@@ -12940,11 +12940,12 @@
       "status": "AUTHORED name: address-only view of SfTargetAcquireNonePending (TargetAcquireNoneCAS builds the address with lui/addiu while its byte store is gp-relative). Access view only; no Data matching credit."
     },
     {
-      "name": "SfNpcListIndex",
+      "name": "getNPCIndex",
       "address": "0x8011690E",
       "size": 2,
       "access_width": 2,
-      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+      "status": "SIPHON.MAP name. Corresponding GP-relative halfword accesses in NPCDeadContactTheLiving and NPCPutAllOnRadar identify the retail cursor. Access view only; no Data matching credit.",
+      "prototype": "0x8011026C"
     },
     {
       "name": "losWindowCount",
