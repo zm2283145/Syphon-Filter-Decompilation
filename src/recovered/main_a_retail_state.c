@@ -82,6 +82,20 @@ int16_t SfNpcStrafeGobjId;
 int32_t SfCountdownBlink;
 uint8_t SfCountdownColorA[3];
 uint8_t SfCountdownColorB[3];
+uint8_t gSniperView[4];
+uint8_t SfSniperCamMode[264];
+uint8_t SfSniperCamParams[16];
+int32_t SfSniperViewFov;
+int32_t SfSniperViewFovTarget;
+int32_t rightHitMinCos;
+int32_t leftHitMinCos;
+int32_t frontHitMinCos;
+int32_t backHitMinCos;
+uint8_t mWhichBoneIsHitInit;
+int32_t mBoneHitTorso[4];
+int32_t mBoneHitRight[4];
+int32_t mBoneHitLeft[4];
+int32_t mBoneHitFrontBack[4];
 void *losBlocker;
 void (*drawFunc[5])(void *);
 void (*updateFunc[9])(void *);
@@ -666,13 +680,6 @@ void SysLoadOverlay(const char * a0, void * a1, int32_t a2)
     args[2] = (uint32_t)(uintptr_t)a2;
     (void)sf_draft_call(0x80015A00u, 3u, args);
 }
-void ParticleGrenadeLauncher(int32_t a0, int32_t * a1)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    (void)sf_draft_call(0x80050724u, 2u, args);
-}
 void ParticleTracer(uint8_t * a0, int32_t * a1, int32_t a2)
 {
     uint32_t args[3];
@@ -896,14 +903,6 @@ void NPCSetAwarenessLevel(uint8_t *npc, int32_t level, int32_t mode, int32_t for
     args[3] = (uint32_t)force;
     (void)sf_draft_call(0x80059FCCu, 4u, args);
 }
-int32_t AllocateFromTerrainCache(uint8_t *sector, uint8_t *map, SfAddress **blocks)
-{
-    uint32_t args[3];
-    args[0] = (uint32_t)(uintptr_t)sector;
-    args[1] = (uint32_t)(uintptr_t)map;
-    args[2] = (uint32_t)(uintptr_t)blocks;
-    return (int32_t)sf_draft_call(0x8008012Cu, 3u, args);
-}
 void TerrainStreamCallback(uint8_t *request)
 {
     uint32_t args[1];
@@ -1067,4 +1066,34 @@ void iMovementGobjUpdateExtendedBodyInfo(uint8_t *gobj)
     uint32_t args[1];
     args[0] = (uint32_t)(uintptr_t)gobj;
     (void)sf_draft_call(0x80048D58u, 1u, args);
+}
+void WeaponGetTip(void *gobj, int32_t *tip)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)gobj;
+    args[1] = (uint32_t)(uintptr_t)tip;
+    (void)sf_draft_call(0x800456D0u, 2u, args);
+}
+uint8_t CameraInit(uint8_t *cam, uint8_t *camera, SfOffset4 *position, SfOffset4 *angle, int32_t fov, void *view, uint8_t priority, int32_t a7, uint8_t *mode, uint8_t *params, uint8_t activate, uint8_t display)
+{
+    uint32_t args[12];
+    args[0] = (uint32_t)(uintptr_t)cam;
+    args[1] = (uint32_t)(uintptr_t)camera;
+    args[2] = (uint32_t)(uintptr_t)position;
+    args[3] = (uint32_t)(uintptr_t)angle;
+    args[4] = (uint32_t)fov;
+    args[5] = (uint32_t)(uintptr_t)view;
+    args[6] = (uint32_t)priority;
+    args[7] = (uint32_t)a7;
+    args[8] = (uint32_t)(uintptr_t)mode;
+    args[9] = (uint32_t)(uintptr_t)params;
+    args[10] = (uint32_t)activate;
+    args[11] = (uint32_t)display;
+    return (uint8_t)sf_draft_call(0x80018014u, 12u, args);
+}
+int32_t rcos(int32_t angle)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)angle;
+    return (int32_t)sf_draft_call(0x800EA474u, 1u, args);
 }

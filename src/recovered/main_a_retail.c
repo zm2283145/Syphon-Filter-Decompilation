@@ -6227,3 +6227,336 @@ uint8_t *ParticleWood(int32_t unused, const SfOffset4 *point, const SfVector3 *n
     }
     return particle;
 }
+
+/* ParticleGrenadeLauncher: retail 0x80050724, 604 bytes; prototype 0x80051178 (SIPHON.MAP). */
+void ParticleGrenadeLauncher(int32_t id, int32_t *target)
+{
+    extern uint32_t gameObjectsInfoWords[];
+    extern SfMainAParticle SfParticlePool[];
+    extern int32_t SfGrenadeLauncherLight[];
+    extern uint8_t *ParticlePoolAllocate(int32_t count, int32_t flags);
+    extern void WeaponGetTip(void *gobj, int32_t *tip);
+    extern void EGSDisplayPointSourceParams(int32_t a1, int16_t a2, int32_t a3);
+    SfOffset4 dir;
+    int32_t tip[4];
+    int32_t dist;
+    int32_t steps;
+    uint8_t *particle;
+    uint8_t *data;
+    WeaponGetTip(*(void **)((uint8_t *)(uintptr_t)gameObjectsInfoWords[0] + id * 76 + 52), tip);
+    dir.word[0] = target[0] - tip[0];
+    dir.word[1] = target[1] - tip[1];
+    dir.word[2] = target[2] - tip[2];
+    GTEMath_VectorNormal((uint32_t)(uintptr_t)&dir, (uint32_t)(uintptr_t)&dir);
+    EGSGeometry_GetFuzzyDistancePoint2Point((uint32_t)(uintptr_t)tip, (uint32_t)(uintptr_t)target, (uint32_t)(uintptr_t)&dist);
+    steps = dist / 128;
+    if (steps <= 0)
+        steps = 1;
+    dir.word[0] <<= 7;
+    dir.word[1] <<= 7;
+    dir.word[2] <<= 7;
+    particle = ParticlePoolAllocate(1, 0);
+    if (particle != 0) {
+        *(int16_t *)(particle + 8) = (int16_t)target[0];
+        *(int16_t *)(particle + 10) = (int16_t)target[1];
+        *(int16_t *)(particle + 12) = (int16_t)target[2];
+        *(int16_t *)(particle + 22) = -1;
+        *(int32_t *)(particle + 44) = 8;
+        *(int32_t *)(particle + 48) = 5;
+        *(int16_t *)(particle + 24) = (int16_t)id;
+        particle[39] = (uint8_t)steps;
+        data = (uint8_t *)&SfParticlePool[*(int16_t *)(particle + 30)];
+        ((int32_t *)data)[0] = tip[0] << 12;
+        ((int32_t *)data)[1] = tip[1] << 12;
+        ((int32_t *)data)[2] = tip[2] << 12;
+        *(SfOffset4 *)(data + 16) = dir;
+        *(int16_t *)(data + 36) = 1;
+        EGSFrameSetPosition((SfFrame *)(uintptr_t)SfGrenadeLauncherLight[11], 0, (const SfVector3 *)tip);
+        EGSDisplayPointSourceParams((int32_t)(uintptr_t)SfGrenadeLauncherLight, 100, 0xffff);
+        if (SfGrenadeLauncherLight[0] == 0)
+            EGSDisplayPointSourceOn((uint32_t)(uintptr_t)SfGrenadeLauncherLight);
+        *(int16_t *)(particle + 26) = (int16_t)(dist >> 5);
+        *(int16_t *)(data + 98) = 0;
+        *(int16_t *)(data + 100) = (int16_t)(2048 / steps);
+    }
+}
+
+/* SniperSetupCamera: retail 0x8002FB1C, 252 bytes; prototype 0x800308B0 (SIPHON.MAP). */
+int32_t SniperSetupCamera(void)
+{
+    typedef struct { uint8_t pad[3356]; int32_t fov; uint8_t pad2[32]; uint8_t flag; } SfSniperCamView;
+#ifdef SF_PS1_MATCHING
+    extern SfSniperCamView sniperCam __asm__("gSniperCam");
+#else
+    /* host builds: launder the pointer; the host gSniperCam view is smaller than the camera */
+    SfSniperCamView *volatile sniperCamHost = (SfSniperCamView *)(void *)&gSniperCam;
+#define sniperCam (*sniperCamHost)
+#endif
+    extern uint8_t gSniperView[];
+    extern uint8_t SfSniperCamMode[];
+    extern uint8_t SfSniperCamParams[];
+    extern int32_t SfSniperViewFov;
+    extern int32_t SfSniperViewFovTarget;
+    extern SfCamera *gCamera;
+    extern uint8_t CameraInit(uint8_t *cam, uint8_t *camera, SfOffset4 *position, SfOffset4 *angle, int32_t fov,
+                              void *view, uint8_t priority, int32_t a7, uint8_t *mode, uint8_t *params, uint8_t activate, uint8_t display);
+    CameraInit((uint8_t *)&sniperCam, 0, 0, 0, 827, gSniperView, 2, 1000, SfSniperCamMode, SfSniperCamParams, 0, 0);
+    CameraSetParent((SfCamera *)&sniperCam, (const SfParentLink *)gCamera);
+    sniperCam.fov = 137;
+    sniperCam.flag = 1;
+    CameraAccessMoveInfo((SfCamera *)&sniperCam, 1, 8, 2);
+    sniperCam.fov = 827;
+    sniperCam.flag = 1;
+    CameraAccessMoveInfo((SfCamera *)&sniperCam, 1, 8, 3);
+    SfSniperViewFov = 827;
+    SfSniperViewFovTarget = 827;
+    return 1;
+#ifndef SF_PS1_MATCHING
+#undef sniperCam
+#endif
+}
+
+/* AllocateFromTerrainCache: retail 0x8008012C, 736 bytes; prototype 0x8007F8AC (SIPHON.MAP). */
+int32_t AllocateFromTerrainCache(uint8_t *owner_view, uint8_t *sector, SfAddress **blocks)
+{
+#ifdef SF_PS1_MATCHING
+#define TERRAIN_CACHE_ASSERT_BREAK() __asm__ volatile("break 255")
+#else
+#define TERRAIN_CACHE_ASSERT_BREAK() ((void)0)
+#endif
+    typedef struct SfTerrainCacheBlock {
+        int32_t opaque_00;
+        int32_t owner_04;
+        uint8_t *sector_08;
+        int32_t vram_0c;
+        int32_t time_10;
+    } SfTerrainCacheBlock;
+    extern int32_t gSectorsPerBlock;
+    extern int32_t gNumTerrainDataBlocks;
+    extern uint8_t *gTerrainCache;
+    extern int32_t gTerrainCacheInactiveBlocks;
+    extern int32_t gTerrainCacheFreeBlocks;
+    extern const char SfTerrainSourceFile[];
+    extern void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
+    extern void FindBadCacheEntries(void);
+    SfTerrainCacheBlock **out = (SfTerrainCacheBlock **)blocks;
+    SfTerrainCacheBlock *b;
+    int32_t i;
+    int32_t count;
+    int32_t needed;
+    int32_t left;
+    int32_t oldest;
+    uint8_t found;
+
+    found = 0;
+    needed = sector[8] / gSectorsPerBlock;
+    count = 0;
+    for (i = 0; i < gNumTerrainDataBlocks; i++) {
+        if (((SfTerrainCacheBlock *)gTerrainCache)[i].owner_04 == (int32_t)(uintptr_t)owner_view) {
+            if (((SfTerrainCacheBlock *)gTerrainCache)[i].time_10 <= 0) return 0;
+            if (((SfTerrainCacheBlock *)gTerrainCache)[i].time_10 >= 2) {
+                found = 1;
+                ((SfTerrainCacheBlock *)gTerrainCache)[i].time_10 = 0;
+                gTerrainCacheInactiveBlocks--;
+            }
+        }
+    }
+    if (found) return -1;
+    if (gTerrainCacheInactiveBlocks < needed) {
+        FindBadCacheEntries();
+        if (gTerrainCacheInactiveBlocks < needed) TERRAIN_CACHE_ASSERT_BREAK();
+    }
+    while (gTerrainCacheFreeBlocks < needed) {
+        oldest = 0x7FFFFFFF;
+        for (i = 0; i < gNumTerrainDataBlocks; i++) {
+            if (((SfTerrainCacheBlock *)gTerrainCache)[i].time_10 >= 2 && ((SfTerrainCacheBlock *)gTerrainCache)[i].time_10 < oldest) oldest = ((SfTerrainCacheBlock *)gTerrainCache)[i].time_10;
+        }
+        for (i = 0; i < gNumTerrainDataBlocks; i++) {
+            b = &((SfTerrainCacheBlock *)gTerrainCache)[i];
+            if (b->time_10 == oldest) {
+                if (b->time_10 == -1)
+                    EGSDebugAssert(1, 0, SfTerrainSourceFile, 274);
+                b->time_10 = 1;
+                b->owner_04 = 0;
+                b->vram_0c = -1;
+                gTerrainCacheFreeBlocks++;
+            }
+        }
+    }
+    left = needed;
+    for (i = 0; left > 0; i++) {
+        if (i >= gNumTerrainDataBlocks) return count;
+        if (((SfTerrainCacheBlock *)gTerrainCache)[i].time_10 == 1) {
+            left--;
+            ((SfTerrainCacheBlock *)gTerrainCache)[i].owner_04 = (int32_t)(uintptr_t)owner_view;
+            ((SfTerrainCacheBlock *)gTerrainCache)[i].sector_08 = sector;
+            ((SfTerrainCacheBlock *)gTerrainCache)[i].vram_0c = sector[9];
+            ((SfTerrainCacheBlock *)gTerrainCache)[i].time_10 = -1;
+            out[count++] = &((SfTerrainCacheBlock *)gTerrainCache)[i];
+            gTerrainCacheFreeBlocks--;
+            gTerrainCacheInactiveBlocks--;
+        }
+    }
+    return count;
+#undef TERRAIN_CACHE_ASSERT_BREAK
+}
+
+/* WhichBoneIsHit: retail 0x800674E4, 768 bytes; prototype 0x80066A4C (SIPHON.MAP). */
+int32_t WhichBoneIsHit(uint8_t *gobj, SfOffset4 *hitDir, int32_t **bones, int32_t *part)
+{
+#define SF_BONE_DOT(a, b, d) (*(d) = (int32_t)(a).word[0] * (int32_t)(b).word[0] + (int32_t)(a).word[1] * (int32_t)(b).word[1] + (int32_t)(a).word[2] * (int32_t)(b).word[2], *(d) = *(d) >= 0 ? *(d) >> 12 : -(-*(d) >> 12))
+    extern int32_t rightHitMinCos;
+    extern int32_t leftHitMinCos;
+    extern int32_t frontHitMinCos;
+    extern int32_t backHitMinCos;
+    extern uint8_t mWhichBoneIsHitInit;
+    extern int32_t mBoneHitTorso[];
+    extern int32_t mBoneHitRight[];
+    extern int32_t mBoneHitLeft[];
+    extern int32_t mBoneHitFrontBack[];
+    extern int rand(void);
+    extern int32_t rcos(int32_t angle);
+    SfOffset4 dir;
+    SfOffset4 side;
+    SfOffset4 facing;
+    int32_t dot;
+    int32_t pick;
+    uint32_t flags;
+
+    pick = rand();
+    flags = 0;
+    facing.word[0] = (*(int16_t **)(gobj + 12))[2];
+    facing.word[1] = (*(int16_t **)(gobj + 12))[5];
+    facing.word[2] = (*(int16_t **)(gobj + 12))[8];
+    facing.word[1] = (uint32_t)-(int32_t)facing.word[1];
+    pick &= 3;
+    if (mWhichBoneIsHitInit) {
+        rightHitMinCos = rcos(455);
+        leftHitMinCos = rcos(455);
+        frontHitMinCos = rcos(739);
+        backHitMinCos = rcos(739);
+        mWhichBoneIsHitInit = 0;
+    }
+    dir = *hitDir;
+    dir.word[1] = 0;
+    GTEMath_VectorNormal((uint32_t)(uintptr_t)&dir, (uint32_t)(uintptr_t)&dir);
+    facing.word[1] = 0;
+    GTEMath_VectorNormal((uint32_t)(uintptr_t)&facing, (uint32_t)(uintptr_t)&facing);
+    side.word[0] = facing.word[2];
+    side.word[1] = 0;
+    side.word[2] = (uint32_t)-(int32_t)facing.word[0];
+    *part = 4;
+    SF_BONE_DOT(dir, side, &dot);
+    if (dot >= leftHitMinCos) {
+        flags |= 2;
+    } else if (dot <= -rightHitMinCos) {
+        flags |= 1;
+    }
+    SF_BONE_DOT(dir, facing, &dot);
+    if (dot >= backHitMinCos) {
+        flags |= 8;
+    } else if (dot <= -frontHitMinCos) {
+        flags |= 4;
+    }
+    if (flags & 2) {
+        *bones = mBoneHitRight;
+        return (pick & 1) ? 5 : 6;
+    }
+    if (flags & 1) {
+        *bones = mBoneHitLeft;
+        return (pick & 1) ? 11 : 12;
+    }
+    if (flags & 0xC) {
+        *bones = mBoneHitFrontBack;
+        *part = 2;
+        return (pick & 1) ? 14 : 13;
+    }
+    *bones = mBoneHitTorso;
+    return mBoneHitTorso[pick];
+#undef SF_BONE_DOT
+}
+
+/* NPCRollTowardPath: retail 0x8005BEB4, 488 bytes; prototype 0x8005CE84 (SIPHON.MAP). */
+void NPCRollTowardPath(uint8_t *obj)
+{
+    typedef struct { int16_t x, y, z; int16_t pad[3]; } PathPt;
+    extern uint8_t *pathInfo;
+    extern int16_t pointActionMoveMode;
+    extern void CASRequestAction(int32_t id, int32_t action);
+    uint8_t *npc = *(uint8_t **)(obj + 28);
+    SfOffset4 delta;
+    SfOffset4 end;
+    int32_t link;
+
+    if (*(int16_t *)(npc + 48) == 32766) {
+        link = getPointActionLink(pathInfo, obj);
+        delta.word[0] = ((PathPt *)pathInfo)[link].x;
+        delta.word[1] = ((PathPt *)pathInfo)[link].y;
+        delta.word[2] = ((PathPt *)pathInfo)[link].z;
+        NPCPathDeltaToAction((uint32_t)(uintptr_t)pathInfo, (uint32_t)(uintptr_t)obj, (uint32_t)(uintptr_t)&delta, (uint32_t)(uintptr_t)npc);
+        end.word[0] = ((PathPt *)pathInfo)[npc[67]].x;
+        end.word[1] = ((PathPt *)pathInfo)[npc[67]].y;
+        end.word[2] = ((PathPt *)pathInfo)[npc[67]].z;
+        (*(uint8_t **)(*(uint8_t **)(obj + 12) + 408))[68] = 1;
+        *(SfOffset4 *)(*(uint8_t **)(*(uint8_t **)(obj + 12) + 408) + 72) = end;
+        *(SfOffset4 *)(*(uint8_t **)(*(uint8_t **)(obj + 12) + 408) + 88) = delta;
+        {
+            uint32_t flags = *(uint32_t *)(npc + 32);
+            *(int16_t *)(npc + 48) = 32767;
+            npc[73] = (uint8_t)(link | 0x80);
+            pointActionMoveMode = 5;
+            npc[65] = 0;
+            *(uint32_t *)(npc + 32) = flags | 0x1000;
+        }
+    } else if (!(*(uint32_t *)(npc + 32) & 0x1000)) {
+        if (npc[73] & 0x80) {
+            CASRequestAction(*(int16_t *)(obj + 2), 46);
+            npc[73] &= 0x7f;
+        } else {
+            *(int16_t *)(npc + 48) = 0;
+        }
+    }
+}
+
+/* NPCRollAwayFromPath: retail 0x8005C09C, 528 bytes; prototype 0x8005D070 (SIPHON.MAP). */
+void NPCRollAwayFromPath(uint8_t *obj)
+{
+    typedef struct { int16_t x, y, z; int16_t pad[3]; } PathPt;
+    extern uint8_t *pathInfo;
+    extern int16_t pointActionMoveMode;
+    extern void CASRequestAction(int32_t id, int32_t action);
+    uint8_t *npc = *(uint8_t **)(obj + 28);
+    SfOffset4 delta;
+    SfOffset4 end;
+
+    if (*(int16_t *)(npc + 48) == 32766) {
+        delta.word[0] = ((PathPt *)pathInfo)[npc[67]].x;
+        delta.word[1] = ((PathPt *)pathInfo)[npc[67]].y;
+        delta.word[2] = ((PathPt *)pathInfo)[npc[67]].z;
+        NPCPathDeltaToAction((uint32_t)(uintptr_t)pathInfo, (uint32_t)(uintptr_t)obj, (uint32_t)(uintptr_t)&delta, (uint32_t)(uintptr_t)npc);
+        end.word[0] = ((PathPt *)pathInfo)[npc[73]].x;
+        end.word[1] = ((PathPt *)pathInfo)[npc[73]].y;
+        end.word[2] = ((PathPt *)pathInfo)[npc[73]].z;
+        (*(uint8_t **)(*(uint8_t **)(obj + 12) + 408))[68] = 1;
+        *(SfOffset4 *)(*(uint8_t **)(*(uint8_t **)(obj + 12) + 408) + 72) = end;
+        *(SfOffset4 *)(*(uint8_t **)(*(uint8_t **)(obj + 12) + 408) + 88) = delta;
+        {
+            uint32_t flags = *(uint32_t *)(npc + 32);
+            *(int16_t *)(npc + 48) = 32767;
+            pointActionMoveMode = 5;
+            npc[65] = 0;
+            *(uint32_t *)(npc + 32) = flags | 0x1000;
+        }
+    } else if (!(*(uint32_t *)(npc + 32) & 0x1000)) {
+        uint32_t bits = (*(uint32_t **)(obj + 16))[0];
+        pointActionMoveMode = 5;
+        if (!(bits & 0x400)) {
+            if (npc[73] != npc[67]) {
+                npc[73] = npc[67];
+                CASRequestAction(*(int16_t *)(obj + 2), 46);
+            } else {
+                *(int16_t *)(npc + 48) = 0;
+            }
+        }
+    }
+}
