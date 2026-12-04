@@ -203,6 +203,10 @@ SF_API extern uint32_t SfRadarBlipPolys[2][9]; /* AUTHORED name */
 SF_API extern uint32_t SfRadarCenterPoly[9]; /* AUTHORED name */
 SF_API extern uint32_t SfRadarLinePolys[5][6]; /* AUTHORED name */
 SF_API extern uint16_t SfStreamFlags; /* AUTHORED name */
+SF_API extern uint8_t * groupUpdateList;
+SF_API extern int16_t groupUpdateListIndex; /* SF2 SYPHON.MAP name */
+SF_API extern int16_t numActiveGroups; /* SF2 SYPHON.MAP name */
+SF_API extern int16_t particleTaserState;
 SF_API void SYSGameInit(void);
 SF_API void SYSCameraInit(void);
 SF_API void * LevelSetEOLCallback(void * callback);
@@ -543,5 +547,12 @@ SF_API void LOSSortHits(void);
 SF_API int32_t MovementGobjInit(uint8_t * gobj, void * matrix, void * rotation, void * position, uint8_t add);
 SF_API void MovementGobjReset(uint8_t *gobj, void *reset);
 SF_API void MovementAddGobj(uint8_t *gobj);
+SF_API void particleGroupAdd(uint8_t * grp);
+SF_API void particleGroupDelete(uint8_t * grp);
+SF_API void iMovementUpdate5(void);
+SF_API void sub_8004A55C(uint8_t *gobj, uint8_t *cm); /* unnamed routine */
+SF_API void PauseTerrainStream(void);
+SF_API void WeaponGetRounds(int32_t weapon, int32_t * clip, int32_t * reserve);
+SF_API void CheckStreamRequests(int32_t wait);
 
 #endif

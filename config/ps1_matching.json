@@ -6749,6 +6749,62 @@
       "compiler": "gcc-2.7.2-psx",
       "target_sha256": "1cb466acc25d31f74df989d47fdf7007b7f4349601d690bbd5748cdbdadd3820",
       "prototype": "0x800493C0"
+    },
+    {
+      "name": "particleGroupAdd",
+      "address": "0x8004BE10",
+      "size": 64,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "a8c18ba1091f913d436c7507236e2d761a0af9ef721e1c25d571ab96122fe339",
+      "prototype": "0x8004C704"
+    },
+    {
+      "name": "particleGroupDelete",
+      "address": "0x8004BE50",
+      "size": 140,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "8519f109846ac171f424b4d246c241fe532200748ca292d7a16b6bfa77a28875",
+      "prototype": "0x8004C744"
+    },
+    {
+      "name": "iMovementUpdate5",
+      "address": "0x80049DCC",
+      "size": 80,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "d0080c57eea715a4ea93b94b981730b288e6c0c26f3c6cd127463ac7ff30bec0",
+      "prototype": "0x8004A8EC"
+    },
+    {
+      "name": "PauseTerrainStream",
+      "address": "0x80082DE0",
+      "size": 96,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "3d571903c526f82014faa6bc650e2af7988d91fe29b507916f84da6dee82f24f",
+      "prototype": "0x800825E4"
+    },
+    {
+      "name": "WeaponGetRounds",
+      "address": "0x800469B8",
+      "size": 132,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "5ad421923c7cbeb2ca88f96f927ccdb37c982c732caa7e41be1955a32bd3720b",
+      "prototype": "0x800478CC"
     }
   ],
   "external_functions": [
@@ -7656,11 +7712,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "PauseTerrainStream",
-      "address": "0x80082DE0",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "iTextRemoveWindow",
       "address": "0x80084B58",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -8368,6 +8419,16 @@
     {
       "name": "MovementAddGobj",
       "address": "0x800489F8",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "sub_8004A55C",
+      "address": "0x8004A55C",
+      "status": "Unnamed callee (no SIPHON.MAP symbol at prototype 0x8004B058); reference only, no matching credit."
+    },
+    {
+      "name": "CheckStreamRequests",
+      "address": "0x8008294C",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     }
   ],
@@ -11168,6 +11229,38 @@
       "size": 2,
       "access_width": 2,
       "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "groupUpdateList",
+      "address": "0x80116930",
+      "prototype": "0x80110288",
+      "size": 4,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "groupUpdateListIndex",
+      "address": "0x801166E8",
+      "prototype": "0x80110070",
+      "size": 2,
+      "access_width": 2,
+      "status": "Name from the SF2 prototype SYPHON.MAP (same particle group list code); SIPHON.MAP has only an unnamed static here. Access view only; no Data matching credit."
+    },
+    {
+      "name": "numActiveGroups",
+      "address": "0x801166F0",
+      "prototype": "0x80110078",
+      "size": 2,
+      "access_width": 2,
+      "status": "Name from the SF2 prototype SYPHON.MAP (same particle group list code); SIPHON.MAP has only an unnamed static here. Access view only; no Data matching credit."
+    },
+    {
+      "name": "particleTaserState",
+      "address": "0x80116AE6",
+      "prototype": "0x801103FC",
+      "size": 2,
+      "access_width": 2,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

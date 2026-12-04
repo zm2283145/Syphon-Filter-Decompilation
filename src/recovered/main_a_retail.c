@@ -5409,3 +5409,84 @@ int32_t MovementGobjInit(uint8_t * gobj, void * matrix, void * rotation, void * 
     }
     return 1;
 }
+
+/* particleGroupAdd: retail 0x8004BE10, 64 bytes; prototype 0x8004C704 (SIPHON.MAP). */
+void particleGroupAdd(uint8_t * grp)
+{
+    extern uint8_t * groupUpdateList;
+    extern int16_t groupUpdateListIndex;
+    extern int16_t numActiveGroups;
+    groupUpdateList[groupUpdateListIndex] = grp[40];
+    grp[41] = (uint8_t)groupUpdateListIndex;
+    groupUpdateListIndex++;
+    numActiveGroups++;
+}
+
+/* particleGroupDelete: retail 0x8004BE50, 140 bytes; prototype 0x8004C744 (SIPHON.MAP). */
+void particleGroupDelete(uint8_t * grp)
+{
+    extern uint8_t * groupUpdateList;
+    extern int16_t groupUpdateListIndex;
+    extern int16_t numActiveGroups;
+    extern uint8_t * group;
+    groupUpdateListIndex--;
+    numActiveGroups--;
+    groupUpdateList[grp[41]] = groupUpdateList[groupUpdateListIndex];
+    group[groupUpdateList[groupUpdateListIndex] * 52 + 41] = grp[41];
+    groupUpdateList[groupUpdateListIndex] = 255;
+}
+
+/* iMovementUpdate5: retail 0x80049DCC, 80 bytes; prototype 0x8004A8EC (SIPHON.MAP). */
+void iMovementUpdate5(void)
+{
+    extern uint8_t *SfMovementInitWord;
+    extern void sub_8004A55C(uint8_t *gobj, uint8_t *cm);
+    uint8_t *gobj;
+    uint8_t *cm;
+    for (gobj = SfMovementInitWord; gobj != 0; gobj = *(uint8_t **)(cm + 420)) {
+        cm = *(uint8_t **)(gobj + 12);
+        if (*(int32_t *)(gobj + 16) != 0)
+            sub_8004A55C(gobj, cm);
+    }
+}
+
+/* PauseTerrainStream: retail 0x80082DE0, 96 bytes; prototype 0x800825E4 (SIPHON.MAP). */
+void PauseTerrainStream(void)
+{
+    extern uint8_t gTerrainStreamPause;
+    extern uint32_t gCurrentStreamReq;
+    extern void CheckStreamRequests(int32_t wait);
+    uint32_t req = gCurrentStreamReq;
+    if (gTerrainStreamPause)
+        return;
+    if (req == 0xCACACACA)
+        return;
+    if (req != 0) {
+        do {
+            CheckStreamRequests(1);
+        } while (gCurrentStreamReq == req);
+    }
+    gTerrainStreamPause = 1;
+}
+
+/* WeaponGetRounds: retail 0x800469B8, 132 bytes; prototype 0x800478CC (SIPHON.MAP). */
+void WeaponGetRounds(int32_t weapon, int32_t * clip, int32_t * reserve)
+{
+    extern int16_t particleTaserState;
+    extern uint16_t gWeaponState[][2];
+    if (weapon == 14) {
+        if (clip) {
+            if (particleTaserState == 0)
+                *clip = 1;
+            else
+                *clip = 0;
+        }
+        if (reserve)
+            *reserve = 0;
+    } else {
+        if (clip)
+            *clip = gWeaponState[weapon][1];
+        if (reserve)
+            *reserve = gWeaponState[weapon][0];
+    }
+}

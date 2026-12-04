@@ -63,6 +63,10 @@ uint32_t SfRadarBlipPolys[2][9];
 uint32_t SfRadarCenterPoly[9];
 uint32_t SfRadarLinePolys[5][6];
 uint16_t SfStreamFlags;
+uint8_t * groupUpdateList;
+int16_t groupUpdateListIndex;
+int16_t numActiveGroups;
+int16_t particleTaserState;
 void *losBlocker;
 void (*drawFunc[5])(void *);
 void (*updateFunc[9])(void *);
@@ -250,10 +254,6 @@ void SysExeTickQueueTimer(void * a0, int32_t a1, int32_t a2)
 void SfLevelContactDelayedCallback(void)
 {
     (void)sf_draft_call(0x80017E18u, 0u, 0);
-}
-void PauseTerrainStream(void)
-{
-    (void)sf_draft_call(0x80082DE0u, 0u, 0);
 }
 uint32_t iTextRemoveWindow(void * a0)
 {
@@ -1119,4 +1119,17 @@ void MovementAddGobj(uint8_t *gobj)
     uint32_t args[1];
     args[0] = (uint32_t)(uintptr_t)gobj;
     (void)sf_draft_call(0x800489F8u, 1u, args);
+}
+void sub_8004A55C(uint8_t *gobj, uint8_t *cm)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)gobj;
+    args[1] = (uint32_t)(uintptr_t)cm;
+    (void)sf_draft_call(0x8004A55Cu, 2u, args);
+}
+void CheckStreamRequests(int32_t wait)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)wait;
+    (void)sf_draft_call(0x8008294Cu, 1u, args);
 }
