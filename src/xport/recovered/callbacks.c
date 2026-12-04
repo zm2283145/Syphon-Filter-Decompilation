@@ -1654,6 +1654,44 @@ case 0x800D9DE4u:
         if (argc < 3u || args == NULL) return -3;
         { uint32 value = (uint32)sf_GetSoundNoteByNum((uint32)args[0], (sint32)args[1], (sint32)args[2]); if (result) *result = value; }
         return 1;
+    case 0x800C277Cu:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_GetSoundNote((uint32)args[0], (sint16)args[1], (sint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800C2900u:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = (uint32)sf_StopSound((sint32)args[0], (sint16)args[1]); if (result) *result = value; }
+        return 1;
+    case 0x800C2B84u:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = (uint32)sf_SoundIsLooping((sint32)args[0], (sint32)args[1]); if (result) *result = value; }
+        return 1;
+    case 0x800BF088u:
+        if (argc < 3u || args == NULL) return -3;
+        sf_SoundRegisterVABCompleteCallback((uint32)args[0], (uint32)args[1], (uint32)args[2]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x800BF144u:
+        if (argc < 3u || args == NULL) return -3;
+        sf_SetXACallbackFunction((uint32)args[0], (uint32)args[1], (uint32)args[2]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x800C7A84u:
+        { uint32 value = (uint32)sf_EGSDisplayDeleteAllSprites(); if (result) *result = value; }
+        return 1;
+    case 0x800CC74Cu:
+        if (argc < 1u || args == NULL) return -1;
+        sf_EGSDisplaySetFlashlightFrame((uint32)args[0]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x800DE40Cu:
+        sf_EGSMemDumpHeap();
+        if (result) *result = 0u;
+        return 1;
+    case 0x800DF430u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_EGSFileSetErrorCallback((uint32)args[0]); if (result) *result = value; }
+        return 1;
     case 0x800D769Cu:
         (void)sf_EGSDeviceRender();
         if (result) *result = 0u;
@@ -2074,7 +2112,7 @@ case 0x800D9DE4u:
         { uint32 value = (uint32)sf_sub_8008A3FC((sint32)args[0], (sint32)args[1]); if (result) *result = value; }
         return 1;
     case 0x8008B3F0u:
-        sf_sub_8008B3F0();
+        sf_FriendlyGobjCollectGameObjectBoxFaces();
         if (result) *result = 0u;
         return 1;
     case 0x8008B378u:

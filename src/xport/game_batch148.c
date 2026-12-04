@@ -442,31 +442,6 @@ uint32 sub_80030CC8(uint32 object)
     return 1u;
 }
 
-sint32 sf_GetSoundNote(uint32 resource, sint16 index, sint32 selector)
-{
-    uint32 base, entry;
-    sint16 effective_index = index;
-    FUNCTION_MARKER(0x800C277Cu, "SCUS_942.40");
-    if (index == -1)
-        return -1;
-    if ((sint32)r_u8(resource + 12u) - 1 < (sint32)index)
-        return 0;
-    base = r_u32(resource + 4u);
-    entry = base + 24u * (uint32)(sint32)index;
-    if ((r_u16(entry) & 31u) == 11u)
-    {
-        effective_index = (sint16)((uint32)(sint32)index + 1u);
-        selector = -1;
-    }
-    selector = (sint16)selector;
-    entry = base + 24u * (uint32)(sint32)effective_index;
-    if (selector == -2)
-        return r_u8(entry + 7u);
-    if (selector == -1)
-        return r_u8(entry + 3u);
-    return 0;
-}
-
 sint32 sub_80029FD4(uint32 queue, sint32 channel, sint32 unused, uint32 entity)
 {
     uint32 count, index = 0u, scan, source, destination, value;

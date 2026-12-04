@@ -47,9 +47,9 @@ sint32 sub_800C1B54(sint32 a1);
 void sub_800C1CE0(uint32 owner, sint16 channel, sint16 desired, sint16 duration, sint16 steps);
 void sf_SetSoundNote(uint32 owner, sint16 channel, sint16 desired, sint16 duration, sint16 mode);
 sint32 sf_GetSoundNote(uint32 resource, sint16 index, sint32 selector);
-sint32 sub_800C2900(sint32 a1, sint16 a2);
+sint32 sf_StopSound(sint32 a1, sint16 a2);
 void sf_StopAllSoundsInBlock(uint32 resource);
-sint32 sub_800C2B84(sint32 a1, sint32 a2);
+sint32 sf_SoundIsLooping(sint32 a1, sint32 a2);
 sint32 sf_ReverbOn(void);
 sint32 sf_ReverbOff(void);
 sint32 sf_ReverbSet(sint16 a1, sint16 a2);
@@ -397,7 +397,7 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800C2900u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_800C2900((sint32)args[0], (sint16)args[1]);
+        *result = (uint32)sf_StopSound((sint32)args[0], (sint16)args[1]);
         return 1;
     case 0x800C2AA8u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
@@ -405,7 +405,7 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800C2B84u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_800C2B84((sint32)args[0], (sint32)args[1]);
+        *result = (uint32)sf_SoundIsLooping((sint32)args[0], (sint32)args[1]);
         return 1;
     case 0x800C2C38u:
         *result = (uint32)sf_ReverbOn();

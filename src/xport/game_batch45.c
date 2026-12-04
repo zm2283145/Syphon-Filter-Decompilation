@@ -265,59 +265,6 @@ sint32 sub_80019768(sint32 a1, uint32 a2, sint32 a3, uint32 a4)
 
 // FUNCTION_MARKER 0x800C2900u 0x800c2900
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_800C2900(sint32 a1, sint16 a2)
-{
-    FUNCTION_MARKER(0x800C2900u, "SCUS_942.40");
-    int v3;
-    int result;
-    int v5;
-    int v6;
-    int v7;
-    int v8;
-
-    v3 = a2;
-    if (a2 != -1)
-    {
-        result = 2 * a2;
-        if (*SF_DRAFT_PTR(uint8, (a1 + 12)) - 1 >= a2)
-        {
-            v5 = 24 * a2 + *SF_DRAFT_PTR(_DWORD, (a1 + 4));
-            v6 = *SF_DRAFT_PTR(_WORD, v5) & 0x1F;
-            if (v6 == 1)
-            {
-                result = *SF_DRAFT_PTR(char, (v5 + 16));
-                if (result != -1)
-                {
-                    SsVoKeyOff((*SF_DRAFT_PTR(uint8, (v5 + 2)) << 8) | *SF_DRAFT_PTR(uint8, (v5 + 5)), (*SF_DRAFT_PTR(uint8, (v5 + 17)) << 8) | *SF_DRAFT_PTR(uint8, (v5 + 8)));
-                    *SF_DRAFT_PTR(_BYTE, (v5 + 16)) = -1;
-                    return sf_KillAllEventsForSound(a1, v3);
-                }
-            }
-            else
-            {
-                result = 2;
-                if ((*SF_DRAFT_PTR(_WORD, v5) & 0x1Fu) >= 2)
-                {
-                    result = 99;
-                    if (v6 == 2)
-                    {
-                        v7 = *SF_DRAFT_PTR(uint8, (v5 + 3));
-                        if (v7 != 99)
-                        {
-                            v8 = *SF_DRAFT_PTR(char, (v5 + 4));
-                            if (v8 == -1)
-                                return sf_SsSeqStop(v7);
-                            else
-                                return sf_SsSepStop(v7, v8);
-                        }
-                    }
-                }
-            }
-        }
-    }
-    return result;
-}
-
 // FUNCTION_MARKER 0x8007E6CCu 0x8007e6cc
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
 sint32 sub_8007E6CC(sint32 a1, uint32 a2)

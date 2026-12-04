@@ -24,7 +24,7 @@ sint32 sub_8006BC98(sint32 a1, uint32 a2, sint32 a3, uint32 a4)
     voice = sub_800BFC68(r_u32(bank_slot), (sint16)a2, (sint16)output[0], (sint16)output[1]);
     if ((sint16)voice == -1)
         voice = (sint32)a2;
-    if (a3 != 0 && sub_800C2B84(r_u32(bank_slot), (sint16)voice) != 0)
+    if (a3 != 0 && sf_SoundIsLooping(r_u32(bank_slot), (sint16)voice) != 0)
     {
         for (index = 0; index < 10; ++index)
         {
@@ -1014,8 +1014,8 @@ sint32 sub_8006BE10(sint32 a1, sint32 a2)
     if (a1 == 3)
         return (sint32)sf_native_clear_sequence(3);
     v6 = &SF_DRAFT_PTR(uint32, 0x8011E8A0u)[a1];
-    sub_800C2900((uint32)*v6, (__int16)a2);
-    result = sub_800C2B84((uint32)*v6, (__int16)a2);
+    sf_StopSound((uint32)*v6, (__int16)a2);
+    result = sf_SoundIsLooping((uint32)*v6, (__int16)a2);
     v8 = 0;
     if (result)
     {

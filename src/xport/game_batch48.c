@@ -476,41 +476,6 @@ sint32 sub_80097ED8(sint32 a1, sint32 a2)
 
 // FUNCTION_MARKER 0x800C2B84u 0x800c2b84
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_800C2B84(sint32 a1, sint32 a2)
-{
-    FUNCTION_MARKER(0x800C2B84u, "SCUS_942.40");
-    int result;
-    int v3;
-    int v4;
-    int v5;
-    int v6;
-
-    result = -1;
-    if ((__int16)a2 != -1)
-    {
-        result = 0;
-        if (*SF_DRAFT_PTR(uint8, (a1 + 12)) - 1 >= (__int16)a2)
-        {
-            v3 = *SF_DRAFT_PTR(_DWORD, (a1 + 4));
-            v4 = a2 << 16;
-            if ((*SF_DRAFT_PTR(_WORD, (24 * (__int16)a2 + v3)) & 0x1F) == 11)
-                v4 = (a2 + 1) << 16;
-            v5 = 24 * (v4 >> 16) + v3;
-            v6 = *SF_DRAFT_PTR(_WORD, v5) & 0x1F;
-            if (v6 == 1)
-                return 1;
-            result = 0;
-            if (v6 == 2)
-            {
-                result = 0;
-                if (!*SF_DRAFT_PTR(_BYTE, (v5 + 5)))
-                    return 1;
-            }
-        }
-    }
-    return result;
-}
-
 // FUNCTION_MARKER 0x80019954u 0x80019954
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
 sint32 sub_80019954(sint32 a1)
