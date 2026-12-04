@@ -667,5 +667,6 @@ SF_API int32_t TextInitialize(int32_t mode);
 SF_API void iSysCloseWindows(void);
 SF_API void iSndQueueXACB(void);
 SF_API void iLevelAddingObjectiveMsgDelayed(int32_t argument);
+SF_API uint32_t iAnimateFrameRestoreLocalMatrix(uint8_t *frame, SfTransformMatrix *saved, SfTransformMatrix *current);
 
 #endif

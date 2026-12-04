@@ -7419,3 +7419,80 @@ void iLevelAddingObjectiveMsgDelayed(int32_t argument)
 #undef SF_LEVEL_SET_STRING_NOISE
     gAddingObjectiveViaQuip = 0;
 }
+
+/* iAnimateFrameRestoreLocalMatrix: retail 0x8007ED18, 696 bytes. The SF1 prototype body
+ * at 0x8007DD18 differs only in two calls and two jumps. The name comes from the
+ * SF2 disc 8.1 SYPHON.MAP at 0x8009EEC8. */
+uint32_t iAnimateFrameRestoreLocalMatrix(uint8_t *frame, SfTransformMatrix *saved, SfTransformMatrix *current)
+{
+    SfTransformMatrix m;
+    SfTransformVector4 pos;
+    SfTransformVector4 savedPos;
+    SfTransformVector4 currentPos;
+
+#ifdef SF_HOST_TEST
+    extern void *sf_draft_guest_ptr(uint32_t address);
+    m = *(SfTransformMatrix *)sf_draft_guest_ptr(*(uint32_t *)(frame + 0x20));
+#else
+    m = **(SfTransformMatrix **)(frame + 0x20);
+#endif
+    /* Mirror Y, retaining the original stores to unchanged components. */
+    m.m[0][0] = m.m[0][0];
+    m.m[0][1] = (int16_t)-m.m[0][1];
+    m.m[0][2] = m.m[0][2];
+    m.m[1][0] = (int16_t)-m.m[1][0];
+    m.m[1][1] = m.m[1][1];
+    m.m[1][2] = (int16_t)-m.m[1][2];
+    m.m[2][0] = m.m[2][0];
+    m.m[2][1] = (int16_t)-m.m[2][1];
+    m.m[2][2] = m.m[2][2];
+    m.t[0] = m.t[0];
+    m.t[1] = 0u - m.t[1];
+    m.t[2] = m.t[2];
+#ifdef SF_PS1_MATCHING
+    /* The PS1 code compares the first eight rotation components in pairs. */
+    if (*(int32_t *)&m.m[0][0] == *(int32_t *)&saved->m[0][0] &&
+        *(int32_t *)&m.m[0][2] == *(int32_t *)&saved->m[0][2] &&
+        *(int32_t *)&m.m[1][1] == *(int32_t *)&saved->m[1][1] &&
+        *(int32_t *)&m.m[2][0] == *(int32_t *)&saved->m[2][0] &&
+        m.m[2][2] == saved->m[2][2])
+#else
+    if (m.m[0][0] == saved->m[0][0] && m.m[0][1] == saved->m[0][1] &&
+        m.m[0][2] == saved->m[0][2] && m.m[1][0] == saved->m[1][0] &&
+        m.m[1][1] == saved->m[1][1] && m.m[1][2] == saved->m[1][2] &&
+        m.m[2][0] == saved->m[2][0] && m.m[2][1] == saved->m[2][1] &&
+        m.m[2][2] == saved->m[2][2])
+#endif
+    {
+        EGSFrameSetRotationMatrixParent((SfFrame *)frame, current);
+    } else {
+        current->m[0][0] = m.m[0][0];
+        current->m[0][1] = m.m[0][1];
+        current->m[0][2] = m.m[0][2];
+        current->m[1][0] = m.m[1][0];
+        current->m[1][1] = m.m[1][1];
+        current->m[1][2] = m.m[1][2];
+        current->m[2][0] = m.m[2][0];
+        current->m[2][1] = m.m[2][1];
+        current->m[2][2] = m.m[2][2];
+    }
+    pos.x = m.t[0];
+    pos.y = m.t[1];
+    pos.z = m.t[2];
+    savedPos.x = saved->t[0];
+    savedPos.y = saved->t[1];
+    savedPos.z = saved->t[2];
+    currentPos.x = current->t[0];
+    currentPos.y = current->t[1];
+    currentPos.z = current->t[2];
+    if (pos.x == savedPos.x || pos.y == savedPos.y || pos.z == savedPos.z) {
+        if (pos.x == savedPos.x) pos.x = currentPos.x;
+        if (pos.y == savedPos.y) pos.y = currentPos.y;
+        if (pos.z == savedPos.z) pos.z = currentPos.z;
+        EGSFrameSetPositionParent((SfFrame *)frame, (const SfVector3 *)&pos);
+    }
+    current->t[0] = pos.x;
+    current->t[1] = pos.y;
+    current->t[2] = pos.z;
+    return current->t[2];
+}
