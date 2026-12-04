@@ -249,6 +249,7 @@ SF_API extern uint8_t SfFireLightFader; /* AUTHORED name */
 SF_API extern uint8_t SfFireLightBlastMark; /* AUTHORED name */
 SF_API extern uint8_t SfFireLight[48]; /* AUTHORED name */
 SF_API extern int32_t SfFireLightPos[4]; /* AUTHORED name */
+SF_API extern int32_t gObjectiveAddedMsg;
 SF_API void SYSGameInit(void);
 SF_API void SYSCameraInit(void);
 SF_API void * LevelSetEOLCallback(void * callback);
@@ -634,5 +635,7 @@ SF_API void ParticleUpdateFireLight(void);
 SF_API void MovementGobjCrouchCAS(int16_t id, int32_t action);
 SF_API void debug(void);
 SF_API uint8_t *ObjectMatchToRefID(int16_t refID, int16_t type);
+SF_API SfCamera *SniperGetCam(void);
+SF_API void LevelRemoveContactMeiXingMsgForAddingObjectiveMsg(void);
 
 #endif

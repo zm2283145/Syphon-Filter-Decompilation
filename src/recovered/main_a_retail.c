@@ -7119,3 +7119,30 @@ uint8_t *ObjectMatchToRefID(int16_t refID, int16_t type)
 #undef SF_LEVEL_OBJECT_GOBJ_INACTIVE
     return *(uint8_t **)((uint8_t *)&gameObjectsInfo[refID] + 52);
 }
+
+/* SniperGetCam: retail 0x8002FC18, 68 bytes; prototype 0x800309AC (SIPHON.MAP). */
+SfCamera *SniperGetCam(void)
+{
+    switch (gSniperMode) {
+    case 2:
+        return (SfCamera *)&gSniperCam;
+    case 3:
+    case 4:
+        return gCamera;
+    default:
+        return 0;
+    }
+}
+
+/* LevelRemoveContactMeiXingMsgForAddingObjectiveMsg: retail 0x80017EA4, 52 bytes; prototype 0x80017AAC (SIPHON.MAP). */
+void LevelRemoveContactMeiXingMsgForAddingObjectiveMsg(void)
+{
+    extern uint8_t gAddingObjectiveViaQuip;
+    extern int32_t gObjectiveAddedMsg;
+    extern void StringReplaceContactMeiXingMsg(int32_t message);
+    if (gAddingObjectiveViaQuip) {
+        int32_t message = gObjectiveAddedMsg;
+        gAddingObjectiveViaQuip = 0;
+        StringReplaceContactMeiXingMsg(message);
+    }
+}

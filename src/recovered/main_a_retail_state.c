@@ -109,6 +109,7 @@ uint8_t SfFireLightFader;
 uint8_t SfFireLightBlastMark;
 uint8_t SfFireLight[48];
 int32_t SfFireLightPos[4];
+int32_t gObjectiveAddedMsg;
 void *losBlocker;
 void (*drawFunc[5])(void *);
 void (*updateFunc[9])(void *);

@@ -8200,6 +8200,32 @@
       "compiler": "gcc-2.7.2-psx",
       "target_sha256": "bd7d5e9a8731728bc60836527027a7d04294ac9f31747154164566721abbfd64",
       "prototype": "0x8002B668"
+    },
+    {
+      "name": "SniperGetCam",
+      "address": "0x8002FC18",
+      "size": 68,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gCamera,gSniperCam"
+      ],
+      "target_sha256": "7031e60ffc6ad0e4f3edea972b715a524e1985dc018e69da7c558c85a73d0232",
+      "prototype": "0x800309AC"
+    },
+    {
+      "name": "LevelRemoveContactMeiXingMsgForAddingObjectiveMsg",
+      "address": "0x80017EA4",
+      "size": 52,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gObjectiveAddedMsg"
+      ],
+      "target_sha256": "90e7e1665853c6c995e84f5007e8c62b901f1aa24845c2265f5405961ba8a711",
+      "prototype": "0x80017AAC"
     }
   ],
   "external_functions": [
@@ -13490,6 +13516,14 @@
       "size": 16,
       "access_width": 4,
       "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "gObjectiveAddedMsg",
+      "address": "0x801162E8",
+      "prototype": "0x8010FC54",
+      "size": 4,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",
