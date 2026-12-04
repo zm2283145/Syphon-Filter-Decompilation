@@ -239,6 +239,16 @@ SF_API extern int32_t mBoneHitFrontBack[4]; /* AUTHORED name */
 SF_API extern int32_t SfWeaponGetTipM[8]; /* AUTHORED name */
 SF_API extern uint8_t *SfTracerGroup; /* AUTHORED name */
 SF_API extern uint8_t SfDamagePacketList[512]; /* AUTHORED name */
+SF_API extern int32_t SfNpcFaceDelta[4]; /* AUTHORED name */
+SF_API extern int32_t losAnimFace[8];
+SF_API extern uint8_t losRay[32];
+SF_API extern uint8_t *SfFireLightGroup; /* AUTHORED name */
+SF_API extern uint8_t *SfPrevFireLightGroup; /* AUTHORED name */
+SF_API extern int16_t SfFireLightScale; /* AUTHORED name */
+SF_API extern uint8_t SfFireLightFader; /* AUTHORED name */
+SF_API extern uint8_t SfFireLightBlastMark; /* AUTHORED name */
+SF_API extern uint8_t SfFireLight[48]; /* AUTHORED name */
+SF_API extern int32_t SfFireLightPos[4]; /* AUTHORED name */
 SF_API void SYSGameInit(void);
 SF_API void SYSCameraInit(void);
 SF_API void * LevelSetEOLCallback(void * callback);
@@ -617,5 +627,9 @@ SF_API void ParticleUpdateTracer(uint8_t *group);
 SF_API void iDamagePacketFree(uint8_t *packet, int32_t prev);
 SF_API void DamagePacketUpdate(void);
 SF_API void SfDamageGobjRelativePoint(int32_t *point, uint8_t *gobj, int32_t *out);
+SF_API int32_t NPCFaceDirection(uint8_t *gobj, int32_t *target);
+SF_API uint32_t HMDLOSLoop(uint8_t *gobj);
+SF_API void NPCSetLOSFirstSeen(uint8_t *gobj, int32_t seen, int32_t arg);
+SF_API void ParticleUpdateFireLight(void);
 
 #endif

@@ -8130,6 +8130,52 @@
       "compiler": "gcc-2.7.2-psx",
       "target_sha256": "d01230780120b7525e3e43e1fadbdb533e5cfda546aec09c03ee719f73ceefa6",
       "prototype": "0x800669B0"
+    },
+    {
+      "name": "NPCFaceDirection",
+      "address": "0x8005DC08",
+      "size": 528,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "9c638209c658cf69ae1c3e0988a0a4deabeb646cb19a42ca5ff988acf0a69dc5",
+      "prototype": "0x8005EB20"
+    },
+    {
+      "name": "HMDLOSLoop",
+      "address": "0x80075F98",
+      "size": 516,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo"
+      ],
+      "target_sha256": "16f11e0e234f39c29968a837b23c8f0dd07cc24281984e8e423ce92d32a14c24",
+      "prototype": "0x800759F4"
+    },
+    {
+      "name": "NPCSetLOSFirstSeen",
+      "address": "0x8005AD04",
+      "size": 284,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo"
+      ],
+      "target_sha256": "837d4be16f81119e800232a330c366ab6eddc472a798e2e0365db78be0b51861",
+      "prototype": "0x8005BF34"
+    },
+    {
+      "name": "ParticleUpdateFireLight",
+      "address": "0x80055D90",
+      "size": 460,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "b681c1632f2c2240863f727d93452ddb03feef618688950ecfde128120634f59",
+      "prototype": "0x800578D4"
     }
   ],
   "external_functions": [
@@ -9891,6 +9937,21 @@
     {
       "name": "DamageGobjCAS2",
       "address": "0x80068770",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "InitBxv2",
+      "address": "0x80076630",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "LOSSetupGTE",
+      "address": "0x80077BFC",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "LOSRotBoxV",
+      "address": "0x80077278",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     }
   ],
@@ -13318,6 +13379,86 @@
       "address": "0x8011E680",
       "prototype": "0x8011E8E8",
       "size": 512,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfNpcFaceDelta",
+      "address": "0x8011CEE8",
+      "prototype": "0x8011D200",
+      "size": 16,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "losAnimFace",
+      "address": "0x80128E20",
+      "prototype": "0x801289C8",
+      "size": 32,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "losRay",
+      "address": "0x8012C7B8",
+      "prototype": "0x8012C800",
+      "size": 32,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfFireLightGroup",
+      "address": "0x80116700",
+      "prototype": "0x80110094",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfPrevFireLightGroup",
+      "address": "0x80116704",
+      "prototype": "0x80110098",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfFireLightScale",
+      "address": "0x80116708",
+      "prototype": "0x8011009C",
+      "size": 2,
+      "access_width": 2,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfFireLightFader",
+      "address": "0x801166C8",
+      "prototype": "0x80110058",
+      "size": 1,
+      "access_width": 1,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfFireLightBlastMark",
+      "address": "0x801166CC",
+      "prototype": "0x8011005C",
+      "size": 1,
+      "access_width": 1,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfFireLight",
+      "address": "0x8011CE08",
+      "prototype": "0x80119010",
+      "size": 48,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfFireLightPos",
+      "address": "0x8011CE38",
+      "prototype": "0x8012D140",
+      "size": 16,
       "access_width": 4,
       "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
     }

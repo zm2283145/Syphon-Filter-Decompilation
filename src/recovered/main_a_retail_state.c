@@ -99,6 +99,16 @@ int32_t mBoneHitFrontBack[4];
 int32_t SfWeaponGetTipM[8];
 uint8_t *SfTracerGroup;
 uint8_t SfDamagePacketList[512];
+int32_t SfNpcFaceDelta[4];
+int32_t losAnimFace[8];
+uint8_t losRay[32];
+uint8_t *SfFireLightGroup;
+uint8_t *SfPrevFireLightGroup;
+int16_t SfFireLightScale;
+uint8_t SfFireLightFader;
+uint8_t SfFireLightBlastMark;
+uint8_t SfFireLight[48];
+int32_t SfFireLightPos[4];
 void *losBlocker;
 void (*drawFunc[5])(void *);
 void (*updateFunc[9])(void *);
@@ -1075,7 +1085,30 @@ void DamageGobjCAS2(int32_t target, int32_t owner, int32_t type, int32_t part, i
     args[7] = (uint32_t)(uintptr_t)dir;
     (void)sf_draft_call(0x80068770u, 8u, args);
 }
-void TextSetStringIntensity(uint16_t id, uint8_t r, uint8_t g, uint8_t b)
+void InitBxv2(void *box, uint8_t *faces, int32_t damage, uint32_t flags)
+{
+    uint32_t args[4];
+    args[0] = (uint32_t)(uintptr_t)box;
+    args[1] = (uint32_t)(uintptr_t)faces;
+    args[2] = (uint32_t)damage;
+    args[3] = flags;
+    (void)sf_draft_call(0x80076630u, 4u, args);
+}
+void LOSSetupGTE(uint8_t *frame)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)frame;
+    (void)sf_draft_call(0x80077BFCu, 1u, args);
+}
+int32_t LOSRotBoxV(void *box, int32_t dist, void *out, void *result)
+{
+    uint32_t args[4];
+    args[0] = (uint32_t)(uintptr_t)box;
+    args[1] = (uint32_t)dist;
+    args[2] = (uint32_t)(uintptr_t)out;
+    args[3] = (uint32_t)(uintptr_t)result;
+    return (int32_t)sf_draft_call(0x80077278u, 4u, args);
+}void TextSetStringIntensity(uint16_t id, uint8_t r, uint8_t g, uint8_t b)
 {
     uint32_t args[4];
     args[0] = (uint32_t)id;
