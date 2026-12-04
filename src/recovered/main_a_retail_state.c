@@ -73,6 +73,15 @@ uint32_t SfRadarNpcArrowPolys[6][12];
 uint32_t SfRadarPlayerPoly[9];
 uint32_t SfInterfaceChasePoly[9];
 uint32_t exeTickTimerList;
+uint16_t SfParticleDefaultFloor;
+uint8_t *mCobjInfoUnusedList;
+uint8_t mCobjInfoAllocation[2300];
+uint8_t gCobjDummySector_RotBox[64];
+int16_t pointActionMoveMode;
+int16_t SfNpcStrafeGobjId;
+int32_t SfCountdownBlink;
+uint8_t SfCountdownColorA[3];
+uint8_t SfCountdownColorB[3];
 void *losBlocker;
 void (*drawFunc[5])(void *);
 void (*updateFunc[9])(void *);
@@ -443,10 +452,6 @@ void TextSetStringJustification(int32_t a0, int32_t a1)
     args[1] = (uint32_t)(uintptr_t)a1;
     (void)sf_draft_call(0x80086254u, 2u, args);
 }
-void InterfaceCountdownDisplay(void)
-{
-    (void)sf_draft_call(0x8003FE58u, 0u, 0);
-}
 void EGSDisplayRegisterDamage(void * a0, void * a1, void * a2, void * a3, void * a4)
 {
     uint32_t args[5];
@@ -634,14 +639,6 @@ void TextStatusMessage(const char * a0, int32_t a1)
     args[0] = (uint32_t)(uintptr_t)a0;
     args[1] = (uint32_t)(uintptr_t)a1;
     (void)sf_draft_call(0x80085D04u, 2u, args);
-}
-void CollisionDetectorInitParams(void * a0, int32_t a1, int32_t a2)
-{
-    uint32_t args[3];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    (void)sf_draft_call(0x8006E28Cu, 3u, args);
 }
 void SysSoundQueueXA(int32_t a0, int32_t a1)
 {
@@ -983,20 +980,6 @@ void WeaponDrop(void *weapon, int32_t mode)
     args[1] = (uint32_t)mode;
     (void)sf_draft_call(0x80045F84u, 2u, args);
 }
-void EGSDisplayHASetCurrentFrame(void * a0, int32_t a1, int32_t a2)
-{
-    uint32_t args[3];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    (void)sf_draft_call(0x800CD230u, 3u, args);
-}
-void EGSFrameUpdateHierarchy(void * a0)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    (void)sf_draft_call(0x800C777Cu, 1u, args);
-}
 void JoystickGobjTeleport(void *gobj, int32_t *position, void *orientation, int32_t flags)
 {
     uint32_t args[4];
@@ -1024,13 +1007,6 @@ void LOSSortHits(void)
 {
     (void)sf_draft_call(0x80078DF4u, 0u, NULL);
 }
-void MovementGobjReset(uint8_t *gobj, void *reset)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)(uintptr_t)gobj;
-    args[1] = (uint32_t)(uintptr_t)reset;
-    (void)sf_draft_call(0x80048628u, 2u, args);
-}
 void MovementAddGobj(uint8_t *gobj)
 {
     uint32_t args[1];
@@ -1049,4 +1025,46 @@ void CheckStreamRequests(int32_t wait)
     uint32_t args[1];
     args[0] = (uint32_t)wait;
     (void)sf_draft_call(0x8008294Cu, 1u, args);
+}
+void EGSDisplayHASetCurrentFrame(void * a0, int32_t a1, int32_t a2)
+{
+    uint32_t args[3];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    (void)sf_draft_call(0x800CD230u, 3u, args);
+}
+void EGSFrameUpdateHierarchy(void * a0)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    (void)sf_draft_call(0x800C777Cu, 1u, args);
+}
+void NPCNavigateActionPath(uint8_t *obj)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)obj;
+    (void)sf_draft_call(0x8005C2ACu, 1u, args);
+}
+int32_t TextReplaceString(uint16_t id, char *text)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)id;
+    args[1] = (uint32_t)(uintptr_t)text;
+    return (int32_t)sf_draft_call(0x80086EA0u, 2u, args);
+}
+void TextSetStringIntensity(uint16_t id, uint8_t r, uint8_t g, uint8_t b)
+{
+    uint32_t args[4];
+    args[0] = (uint32_t)id;
+    args[1] = (uint32_t)r;
+    args[2] = (uint32_t)g;
+    args[3] = (uint32_t)b;
+    (void)sf_draft_call(0x80086E44u, 4u, args);
+}
+void iMovementGobjUpdateExtendedBodyInfo(uint8_t *gobj)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)gobj;
+    (void)sf_draft_call(0x80048D58u, 1u, args);
 }
