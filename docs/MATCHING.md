@@ -3190,4 +3190,3 @@ The US 1.0 executable retains these filename and line arguments inside already m
 | `s/terrain.c` | `SfTerrainZoomToSector` (`0x800820D4`) | `0x80082108` → 1213 | `0x80012350` | Authored retail name |
 
 The prototype column records the address listed under that spelling in the November 11 map. The file and line evidence comes from retail. See the [assertion argument analysis](../config/source_layout.json) for the calling convention and the [US matching configuration](../config/ps1_matching.json) for the executable and function fingerprints.
-
