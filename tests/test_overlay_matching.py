@@ -235,7 +235,8 @@ def test_compile_runner_calls_each_native_and_guest_without_originals(fixture, m
     import matching_cache
     monkeypatch.setattr(matching_cache, 'tool_fingerprints', lambda *a: dict(compilers={}))
     calls = []
-    def compile_variant(config, unit, fn, variant, build, root, tools, use_cache):
+    def compile_variant(config, unit, fn, variant, build, root, tools, use_cache, scope):
+        assert scope['id'] == unit['id']
         calls.append((unit['id'], fn['name'], variant, use_cache))
         return expected['functions'][0][variant]
     monkeypatch.setattr(om, '_compile_variant', compile_variant)
@@ -250,7 +251,8 @@ def test_nonmatching_guest_preserves_failed_ledger_and_stops_report_promotion(fi
     monkeypatch.setattr(om, '_authenticate_tools', lambda *a: None)
     import matching_cache
     monkeypatch.setattr(matching_cache, 'tool_fingerprints', lambda *a: dict(compilers={}))
-    def compile_variant(config, unit, fn, variant, build, root, tools, use_cache):
+    def compile_variant(config, unit, fn, variant, build, root, tools, use_cache, scope):
+        assert scope['id'] == unit['id']
         row = copy.deepcopy(expected['functions'][0][variant])
         row['exact'] = variant == 'native'
         return row
@@ -338,7 +340,9 @@ def test_compiler_frontend_uses_authored_C_and_writes_independent_actual_artifac
             write_text_elf(root / command[command.index('-o') + 1], leaf, int(fn['address'], 16), symbol)
     monkeypatch.setattr(om.subprocess, 'run', run)
     tools = dict(compilers={'gcc-2.7.2-cdk': 'e' * 64})
-    row = om._compile_variant(config, unit, fn, variant, root / 'local/report', root, tools, False)
+    scope = next(s for s in load_scopes(config, root) if s['id'] == unit['id'])
+    monkeypatch.setattr(om, 'load_scopes', lambda *a, **kw: pytest.fail('variant reloaded the scope catalog'))
+    row = om._compile_variant(config, unit, fn, variant, root / 'local/report', root, tools, False, scope)
     assert len(commands) == 4 and row['exact'] and row['compiled_size'] == 8
     assert row['base_artifact'] != row['linked_artifact']
     assert '/overlay-matching/FIXTURE/OverlayLeaf/' + variant + '/' in row['base_artifact']
