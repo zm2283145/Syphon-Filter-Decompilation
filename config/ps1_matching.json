@@ -6850,6 +6850,40 @@
       ],
       "target_sha256": "db34799dd1f40ba1711705ef0e25c6e3ac0aba73958b56e733919a9f6b350734",
       "prototype": "0x80016370"
+    },
+    {
+      "name": "NPCSoundGobj",
+      "address": "0x80057EF0",
+      "size": 252,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "ee7af87b7070b02cdecca24c6cf8d496b37a06b322ec506e2e78425afed7b559",
+      "prototype": "0x800594B4"
+    },
+    {
+      "name": "NPCSoundFromPC",
+      "address": "0x80057DD4",
+      "size": 284,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo"
+      ],
+      "target_sha256": "3d5be8313d48cdfdf8c7cb8a72816e52e3ebb2fbf80661b49e1145179cb44792",
+      "prototype": "0x80059398"
+    },
+    {
+      "name": "NPCSound",
+      "address": "0x80057BB4",
+      "size": 544,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo"
+      ],
+      "target_sha256": "dde8ec8b6cddddc95b1242b35d0a84173acfbbf3a64766f682f67e1548bdd0e9",
+      "prototype": "0x80059178"
     }
   ],
   "external_functions": [
@@ -7807,11 +7841,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "NPCSoundGobj",
-      "address": "0x80057EF0",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "ParticleHitWall",
       "address": "0x80050D1C",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -7879,11 +7908,6 @@
     {
       "name": "SfGameSysProcessMoveRequest",
       "address": "0x80016DA0",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "NPCSoundFromPC",
-      "address": "0x80057DD4",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {

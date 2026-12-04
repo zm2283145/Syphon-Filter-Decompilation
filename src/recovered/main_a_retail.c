@@ -831,9 +831,9 @@ int32_t PathObjectIsAtPoint(uint8_t * gobj, int32_t point)
 /* iDamageShowParticleGlassSpark: retail 0x800677E4, 104 bytes; prototype 0x80066D4C (SIPHON.MAP). */
 void iDamageShowParticleGlassSpark(void * gobj, void * point, void * normal)
 {
-    extern void NPCSoundGobj(int32_t sound, void *gobj, void *point, int32_t volume);
+    extern void NPCSoundGobj(int32_t type, int32_t id, void *position, int32_t value);
     extern void ParticleHitWall(void *gobj, void *point, void *normal, uint32_t color);
-    NPCSoundGobj(1, gobj, point, 480);
+    NPCSoundGobj(1, (int32_t)(uintptr_t)gobj, point, 480);
     ParticleHitWall(gobj, point, normal, 0xc0ffff);
 }
 
@@ -5658,4 +5658,133 @@ void SysExeTickQueueTimer(void * callback, int32_t ticks, int32_t data)
     tick->ticks = ticks;
     tick->data = data;
     EGSListAdd(sfExeTickListHead, (uint32_t)(uintptr_t)tick);
+}
+
+/* NPCSoundGobj: retail 0x80057EF0, 252 bytes; prototype 0x800594B4 (SIPHON.MAP). */
+void NPCSoundGobj(int32_t type, int32_t id, void * position, int32_t value)
+{
+    extern int32_t gPlayerOffset;
+    extern void NPCSound(int32_t type, void *position, int32_t value, int32_t id);
+    extern void NPCSoundFromPC(int32_t type, int32_t value);
+    uint8_t *gobj;
+    uint8_t *npc;
+    if (id < 0)
+        return;
+    gobj = *(uint8_t **)((uint8_t *)&gameObjectsInfo[id] + 52);
+    if (id == gPlayerOffset) {
+        if (type != 1) {
+            NPCSoundFromPC(3, value);
+            return;
+        }
+        type = 3;
+    } else if (type == 4) {
+        *(int16_t *)(*(uint8_t **)(gobj + 28) + 54) = (int16_t)value;
+        *(*(uint8_t **)(gobj + 28) + 64) = (uint8_t)type;
+    }
+    if (id != gPlayerOffset) {
+        npc = *(uint8_t **)(gobj + 28);
+        if (npc == 0)
+            return;
+        if ((*(uint32_t *)(npc + 32) & 1) && **(int16_t **)(gobj + 20) != gPlayerOffset)
+            return;
+    }
+    if (position == 0)
+        position = *(void **)(gobj + 12);
+    NPCSound(type, position, value, id);
+}
+
+/* NPCSoundFromPC: retail 0x80057DD4, 284 bytes; prototype 0x80059398 (SIPHON.MAP). */
+void NPCSoundFromPC(int32_t type, int32_t value)
+{
+    extern int32_t npcList[];
+    extern int16_t SfNpcListIndex;
+    int32_t id;
+    int32_t i;
+    uint8_t *npc;
+    if (value > 35000)
+        value = 35000;
+    SfNpcListIndex = 0;
+    {
+        int32_t k;
+        for (k = 0; k < 6; k++) {
+            id = npcList[k];
+            if (id >= 0) {
+                SfNpcListIndex = (int16_t)(k + 1);
+                break;
+            }
+        }
+    }
+    while (id >= 0) {
+        npc = *(uint8_t **)(*(uint8_t **)((uint8_t *)&gameObjectsInfo[id] + 52) + 28);
+        if (npc != 0 && *(int16_t *)(npc + 54) < value && *(int16_t *)(npc + 44) < value) {
+            *(int16_t *)(npc + 54) = (int16_t)value;
+            npc[64] = (uint8_t)type;
+        }
+        id = -1;
+        for (i = SfNpcListIndex; i < 6; i++) {
+            id = npcList[i];
+            if (id >= 0) {
+                SfNpcListIndex = (int16_t)(i + 1);
+                break;
+            }
+        }
+    }
+}
+
+/* NPCSound: retail 0x80057BB4, 544 bytes; prototype 0x80059178 (SIPHON.MAP). */
+void NPCSound(int32_t type, void * position, int32_t value, int32_t id)
+{
+    extern int32_t npcList[];
+    extern int16_t SfNpcListIndex;
+    int32_t npcId;
+    int32_t i;
+    uint8_t *gobj;
+    uint8_t *npc;
+    int32_t distance;
+#define SF_NPC_LIST_NEXT(start) \
+    npcId = -1; \
+    for (i = (start); i < 6; i++) { \
+        npcId = npcList[i]; \
+        if (npcId >= 0) { \
+            SfNpcListIndex = (int16_t)(i + 1); \
+            break; \
+        } \
+    }
+    SfNpcListIndex = 0;
+    {
+        int32_t k;
+        for (k = 0; k < 6; k++) {
+            npcId = npcList[k];
+            if (npcId >= 0) {
+                SfNpcListIndex = (int16_t)(k + 1);
+                break;
+            }
+        }
+    }
+    if (value >= 3200 || type == 0) {
+        while (npcId >= 0) {
+            if (npcId != id) {
+                npc = *(uint8_t **)(*(uint8_t **)((uint8_t *)&gameObjectsInfo[npcId] + 52) + 28);
+                *(int16_t *)(npc + 54) = (int16_t)value;
+                npc[64] = (uint8_t)type;
+            }
+            SF_NPC_LIST_NEXT(SfNpcListIndex)
+        }
+    } else {
+        while (npcId >= 0) {
+            if (npcId != id) {
+                gobj = *(uint8_t **)((uint8_t *)&gameObjectsInfo[npcId] + 52);
+                npc = *(uint8_t **)(gobj + 28);
+                if (*(int16_t *)(npc + 54) == 0 && npc != 0) {
+                    EGSGeometry_GetFuzzyDistancePoint2Point((uint32_t)(uintptr_t)position, *(uint32_t *)(gobj + 12), (uint32_t)(uintptr_t)&distance);
+                    if (distance < value) {
+                        *(int16_t *)(npc + 54) = (int16_t)value;
+                        npc[64] = (uint8_t)type;
+                    }
+                }
+            }
+            SF_NPC_LIST_NEXT(SfNpcListIndex)
+        }
+    }
+#undef SF_NPC_LIST_NEXT
 }

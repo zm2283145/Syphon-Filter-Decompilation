@@ -564,5 +564,8 @@ SF_API void DeactivateCurrentTerrain(void);
 SF_API void VramSwap(void * request);
 SF_API void iInterfaceRadarRemove(void);
 SF_API void SysExeTickQueueTimer(void * callback, int32_t ticks, int32_t data);
+SF_API void NPCSoundGobj(int32_t type, int32_t id, void * position, int32_t value);
+SF_API void NPCSoundFromPC(int32_t type, int32_t value);
+SF_API void NPCSound(int32_t type, void * position, int32_t value, int32_t id);
 
 #endif
