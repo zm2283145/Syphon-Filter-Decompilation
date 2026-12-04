@@ -8450,6 +8450,30 @@
       "size": 376,
       "asm_source": "src/asm/los_test_box_face.s",
       "target_sha256": "8cea0a28adf4a5821ee5bcdff25d71cf631c14175a6f1de774cf95d6f6913c2f"
+    },
+    {
+      "name": "InterfaceSetMode",
+      "address": "0x80044848",
+      "size": 40,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "a5af39dc3b207b2d5ea19638a30c6090bf83e9646d6cb3eafb9f7a22ff8d5602",
+      "prototype": "0x8004545C"
+    },
+    {
+      "name": "InterfaceWeaponDisplayUpdate",
+      "address": "0x8003FDD0",
+      "size": 48,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "7e77228a053aa3c2ca4a6966b06d4a58e8d44b0a3c6e7208389645aa5753eb5f",
+      "prototype": "0x800401D4"
     }
   ],
   "external_functions": [
@@ -9784,11 +9808,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "InterfaceWeaponDisplayUpdate",
-      "address": "0x8003FDD0",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "EGSDisplayAnimateHMD",
       "address": "0x800D0DA8",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -10059,11 +10078,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "InterfaceSetMode",
-      "address": "0x80044848",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "EGSDisplayFromLetterbox",
       "address": "0x800CD9F4",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -10233,6 +10247,12 @@
       "address": "0x80078724",
       "prototype": "0x80078070",
       "status": "Reference from the line-of-sight box-face helper. The counterpart in the prototype calls this SIPHON.MAP routine with the ray, face, and two outputs."
+    },
+    {
+      "name": "WeaponMakeRoundsString",
+      "address": "0x80047D34",
+      "prototype": "0x8004888C",
+      "status": "SIPHON.MAP callee binding. Both versions read the weapon ammunition counters and format them through TextReplaceString."
     }
   ],
   "global_pointer": "0x80115C68",
@@ -12866,14 +12886,6 @@
       "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
     },
     {
-      "name": "gInterfaceCurrentModeWord",
-      "address": "0x80116984",
-      "prototype": "0x801102C8",
-      "size": 4,
-      "access_width": 4,
-      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
-    },
-    {
       "name": "SfInterfaceAnimators",
       "address": "0x80011B8C",
       "size": 28,
@@ -13808,6 +13820,14 @@
       "size": 4,
       "access_width": 4,
       "status": "SIPHON.MAP name. A runtime pointer in the MAIN text section; no Data matching credit."
+    },
+    {
+      "name": "SfWeaponRoundsStringId",
+      "address": "0x80115F20",
+      "prototype": "0x8010F890",
+      "size": 2,
+      "access_width": 2,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

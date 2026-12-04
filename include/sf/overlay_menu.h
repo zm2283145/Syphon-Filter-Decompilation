@@ -32,7 +32,7 @@ extern uint8 MenuJoyCopy[];
 extern uint32 gJoyMap[];
 void sub_8013EB30(sint32 x, sint32 y, sint32 w, sint32 h);
 void sub_80145418(void);
-void InterfaceSetMode(sint32 mode);
+sint32 InterfaceSetMode(sint32 mode);
 void SysHalt(sint32 code);
 void LevelDoRestart(void);
 void SaveReturnToSOL(void);

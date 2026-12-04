@@ -2581,7 +2581,7 @@ uint8_t InterfaceAnimate(void)
 {
     extern uint8_t SfInterfaceAnimating;
     extern int32_t SfInterfaceMode;
-    extern int32_t gInterfaceCurrentModeWord;
+    extern int32_t gInterfaceCurrentMode[1];
     typedef int32_t (*Animator)(int32_t active);
     extern Animator SfInterfaceAnimators[7];
     extern void SfInterfaceUpdate(void);
@@ -2596,7 +2596,7 @@ uint8_t InterfaceAnimate(void)
         }
         if (!busy) {
             SfInterfaceAnimating = 0;
-            gInterfaceCurrentModeWord = SfInterfaceMode;
+            gInterfaceCurrentMode[0] = SfInterfaceMode;
         }
     }
     SfInterfaceUpdate();
@@ -4722,7 +4722,7 @@ void SfGameSysLetterBoxCallback(void)
 /* GameSysSetLetterBoxMode: retail 0x80016F90, 188 bytes; prototype 0x80016C60 (SIPHON.MAP). */
 void GameSysSetLetterBoxMode(int32_t mode)
 {
-    extern void InterfaceSetMode(int32_t mode);
+    extern int32_t InterfaceSetMode(int32_t mode);
     extern void EGSDisplayFromLetterbox(void (*callback)(void));
     extern void EGSDisplayToLetterbox(void (*callback)(void));
     extern int32_t gInterfaceCurrentMode[];
@@ -7202,4 +7202,29 @@ uint32_t SfObjectStopSong(uint32_t kind, uint8_t *gobj)
     remaining = gobj[1] & 0x80;
     gobj[1] = (uint8_t)remaining;
     return remaining;
+}
+
+/* InterfaceSetMode: retail 0x80044848, 40 bytes; prototype 0x8004545C (SIPHON.MAP). */
+int32_t InterfaceSetMode(int32_t mode)
+{
+    extern int32_t SfInterfaceMode;
+    extern uint8_t SfInterfaceAnimating;
+    extern int32_t gInterfaceCurrentMode[1];
+    int32_t previous = SfInterfaceMode;
+    if (mode != previous) {
+        SfInterfaceAnimating = 1;
+        SfInterfaceMode = mode;
+        gInterfaceCurrentMode[0] = 9;
+        return previous;
+    }
+    return mode;
+}
+
+/* InterfaceWeaponDisplayUpdate: retail 0x8003FDD0, 48 bytes; prototype 0x800401D4 (SIPHON.MAP). */
+void InterfaceWeaponDisplayUpdate(void)
+{
+    extern uint16_t SfWeaponRoundsStringId;
+    extern int32_t gCurrentWeapon[];
+    extern uint16_t WeaponMakeRoundsString(uint16_t previous, int32_t weapon);
+    SfWeaponRoundsStringId = WeaponMakeRoundsString(SfWeaponRoundsStringId, gCurrentWeapon[0]);
 }
