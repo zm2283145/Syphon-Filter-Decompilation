@@ -31,6 +31,12 @@ int32_t EGSFrameSetRotationMatrix(void *frame, void *reference, void *matrix) { 
 int32_t EGSFrameSetMatrix(void *frame, void *reference, void *matrix) { (void)frame; (void)reference; (void)matrix; main_b_calls++; return 0; }
 void SoundSeqCallback(int32_t a, int32_t b, int32_t c) { (void)a; (void)b; (void)c; main_b_calls++; }
 void EGSDisplayDraw(void) { main_b_calls++; }
+void *gVABDoneCallback;
+int32_t gVABDoneCallbackData_1;
+int32_t gVABDoneCallbackData_2;
+void *gUserXACallback;
+int32_t gUserXACallbackFrame;
+int32_t gUserXACallbackData;
 void SsVoKeyOff(int32_t voice, int32_t note) { (void)voice; (void)note; main_b_calls++; }
 void KillAllEventsForSound(void *block, int16_t index) { (void)block; (void)index; main_b_calls++; }
 void SsSeqStop(int16_t seq) { (void)seq; main_b_calls++; }

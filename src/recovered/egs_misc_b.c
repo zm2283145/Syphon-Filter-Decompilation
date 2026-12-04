@@ -229,7 +229,7 @@ int32_t sub_8008A3FC(int32_t a0, int32_t a1)
     return sub_80089684(a0, a1, a1 + 432);
 }
 
-void sub_8008B3F0(void *object)
+void FriendlyGobjCollectGameObjectBoxFaces(void *object)
 {
     sub_80088244(object);
 }
@@ -391,13 +391,13 @@ void sub_800C6264(void)
 /* FriendlyPreparePlayerAndCameraFaceListsBeforeUse / FriendlyRevertPlayerAndCameraFaceListsAfterUse (SIPHON.MAP):
  * negate (prepare) or restore (revert) the Y of the player's face lists and of the camera animation's model
  * (gCameraAnim, when its model word is set) around friendly collision use; prepare optionally also collects the
- * player's box faces (sub_8008B3F0, SIPHON.MAP FriendlyGobjCollectGameObjectBoxFaces by layout). */
+ * player's box faces (FriendlyGobjCollectGameObjectBoxFaces, SIPHON.MAP name by layout). */
 void FriendlyPreparePlayerAndCameraFaceListsBeforeUse(uint8_t collect)
 {
     if (gObjPlayer != 0) {
         FriendlyGobjNegateFaceListYs(gObjPlayer);
         if (collect)
-            sub_8008B3F0(gObjPlayer);
+            FriendlyGobjCollectGameObjectBoxFaces(gObjPlayer);
     }
     sfFriendlyCameraFaceLists(&gCameraAnim, FriendlyGobjNegateFaceListYs);
 }

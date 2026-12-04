@@ -4,10 +4,10 @@
   "text_start": "0x8001457c",
   "text_end_exclusive": "0x801028a4",
   "status": "Provisional main-core code spans; includes evidenced entries and explicitly unidentified boundaries after reconstructed functions. Overlays excluded.",
-  "source_entry_count": 1465,
+  "source_entry_count": 1464,
   "prototype_candidate_only_count": 496,
-  "reconstructed_only_count": 51,
-  "unidentified_boundary_count": 51,
+  "reconstructed_only_count": 53,
+  "unidentified_boundary_count": 52,
   "entries": [
     {
       "address": "0x8001457C",
@@ -7461,7 +7461,7 @@
     },
     {
       "address": "0x8008B3F0",
-      "name": "sub_8008B3F0",
+      "name": "FriendlyGobjCollectGameObjectBoxFaces",
       "evidence": [
         "source_definition"
       ]
@@ -8112,6 +8112,13 @@
       ]
     },
     {
+      "address": "0x800BF088",
+      "name": "SoundRegisterVABCompleteCallback",
+      "evidence": [
+        "reconstructed_function_start"
+      ]
+    },
+    {
       "address": "0x800BF09C",
       "name": "sub_800BF09C",
       "evidence": [
@@ -8124,6 +8131,13 @@
       "evidence": [
         "prototype_relocation_unique_candidate",
         "source_link_stub"
+      ]
+    },
+    {
+      "address": "0x800BF144",
+      "name": "SetXACallbackFunction",
+      "evidence": [
+        "reconstructed_function_start"
       ]
     },
     {
@@ -8869,16 +8883,23 @@
     },
     {
       "address": "0x800C77F4",
-      "name": "sub_800C77F4",
+      "name": "EGSDeviceProtectedCall",
       "evidence": [
         "source_definition"
       ]
     },
     {
       "address": "0x800C78C8",
-      "name": "sub_800C78C8",
+      "name": "EGSDeviceProtectReturn",
       "evidence": [
         "source_definition"
+      ]
+    },
+    {
+      "address": "0x800C7940",
+      "name": "unidentified_code_800C7940",
+      "evidence": [
+        "unidentified_code_after_reconstructed_function"
       ]
     },
     {
@@ -8898,7 +8919,7 @@
     },
     {
       "address": "0x800C7A84",
-      "name": "unidentified_code_800C7A84",
+      "name": "EGSDisplayDeleteAllSprites",
       "evidence": [
         "unidentified_code_after_reconstructed_function"
       ]
@@ -9551,7 +9572,7 @@
     },
     {
       "address": "0x800CC74C",
-      "name": "unidentified_code_800CC74C",
+      "name": "EGSDisplaySetFlashlightFrame",
       "evidence": [
         "unidentified_code_after_reconstructed_function"
       ]
@@ -9832,7 +9853,7 @@
     },
     {
       "address": "0x800CD808",
-      "name": "unidentified_code_800CD808",
+      "name": "EGSDisplaySetCollideXZ",
       "evidence": [
         "unidentified_code_after_reconstructed_function"
       ]
@@ -9897,7 +9918,7 @@
     },
     {
       "address": "0x800CDB34",
-      "name": "sub_800CDB34",
+      "name": "EGSDisplayRegisterFogScrim",
       "evidence": [
         "source_definition"
       ]
@@ -10133,7 +10154,7 @@
     },
     {
       "address": "0x800D1608",
-      "name": "sub_800D1608",
+      "name": "EGSRotMatYXZ",
       "evidence": [
         "source_definition"
       ]
@@ -10300,14 +10321,7 @@
     },
     {
       "address": "0x800D40A4",
-      "name": "sub_800D40A4",
-      "evidence": [
-        "source_definition"
-      ]
-    },
-    {
-      "address": "0x800D5100",
-      "name": "sub_800D5100",
+      "name": "iegsDisplay_800D40A4",
       "evidence": [
         "source_definition"
       ]
@@ -11512,7 +11526,7 @@
     },
     {
       "address": "0x800DE40C",
-      "name": "unidentified_code_800DE40C",
+      "name": "EGSMemDumpHeap",
       "evidence": [
         "unidentified_code_after_reconstructed_function"
       ]
@@ -11732,7 +11746,7 @@
     },
     {
       "address": "0x800DF430",
-      "name": "sub_800DF430",
+      "name": "EGSFileSetErrorCallback",
       "evidence": [
         "prototype_relocation_edge_corroborated_candidate"
       ]

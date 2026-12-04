@@ -115,3 +115,41 @@ int32_t EGSDeviceGraphicsGetColorMode(int32_t *mode)
     *mode = SfGraphicsColorMode;
     return 0;
 }
+
+/* SoundRegisterVABCompleteCallback / SetXACallbackFunction (SIPHON.MAP): store a callback and its two data words
+ * (prototype globals gVABDoneCallback/Data_1/Data_2 and gUserXACallback/Frame/Data). */
+void SoundRegisterVABCompleteCallback(void *callback, int32_t data_1, int32_t data_2)
+{
+    gVABDoneCallback = callback;
+    gVABDoneCallbackData_1 = data_1;
+    gVABDoneCallbackData_2 = data_2;
+}
+
+void SetXACallbackFunction(void *callback, int32_t frame, int32_t data)
+{
+    gUserXACallback = callback;
+    gUserXACallbackFrame = frame;
+    gUserXACallbackData = data;
+}
+
+/* EGSDisplayDeleteAllSprites / EGSDisplaySetFlashlightFrame / EGSMemDumpHeap (SIPHON.MAP): empty in the retail build. */
+int32_t EGSDisplayDeleteAllSprites(void)
+{
+    return 0;
+}
+
+void EGSDisplaySetFlashlightFrame(void *frame)
+{
+    (void)frame;
+}
+
+void EGSMemDumpHeap(void)
+{
+}
+
+/* EGSFileSetErrorCallback (SIPHON.MAP): install the file error callback that fileCallErrorCallback invokes. */
+int32_t EGSFileSetErrorCallback(void (*callback)(int32_t error))
+{
+    SfFileCallback = callback;
+    return 0;
+}

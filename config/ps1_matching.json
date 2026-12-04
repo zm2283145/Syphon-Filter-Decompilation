@@ -36,6 +36,81 @@
   "assembler_version": "2.77",
   "functions": [
     {
+      "name": "EGSFileSetErrorCallback",
+      "address": "0x800DF430",
+      "size": 12,
+      "target_sha256": "8cb0651fa853f8587a6919273b8edb3dc6d4e26831797688c160a58eb2230e5a",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSMemDumpHeap",
+      "address": "0x800DE40C",
+      "size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "EGSDisplaySetFlashlightFrame",
+      "address": "0x800CC74C",
+      "size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "EGSDisplayDeleteAllSprites",
+      "address": "0x800C7A84",
+      "size": 8,
+      "target_sha256": "207819bf4ebe30789debac4affc1a07c833e14f530eef04dc87a6cf369209b43",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "SetXACallbackFunction",
+      "address": "0x800BF144",
+      "size": 20,
+      "target_sha256": "48cda1cf0675798068226df91150e833d7cb1dd6b2a0d5c4a75677da078f937c",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "SoundRegisterVABCompleteCallback",
+      "address": "0x800BF088",
+      "size": 20,
+      "target_sha256": "be9adbc4091c74987d94f8d6fe53fcf4ba048573c496213c4c227df4a0c7eb08",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSRotMatYXZ",
+      "address": "0x800D1608",
+      "size": 656,
+      "asm_source": "src/asm/egs_rot_mat_yxz.s",
+      "target_sha256": "49e39d5a864f114dacceac8c011394105db35ea943960ef2986c57fba51effc9"
+    },
+    {
+      "name": "EGSDeviceProtectReturn",
+      "address": "0x800C78C8",
+      "size": 120,
+      "asm_source": "src/asm/egs_device_protect_return.s",
+      "target_sha256": "8ef40dd04cb7efc9bffa9e95a3595c9ed60d1b16e78ec8aa082c2b92e6d05377"
+    },
+    {
+      "name": "EGSDeviceProtectedCall",
+      "address": "0x800C77F4",
+      "size": 212,
+      "asm_source": "src/asm/egs_device_protected_call.s",
+      "target_sha256": "bade980f2a278d17dfea2c59445be007082f3f980a3b738132e5eb42fd2286cc"
+    },
+    {
       "name": "SoundIsLooping",
       "address": "0x800C2B84",
       "size": 180,
@@ -1767,7 +1842,7 @@
       "target_sha256": "fa44b7230724a3ea890cf9de8e2dbcbbdba7d52743bc29520998d826d427a1cb"
     },
     {
-      "name": "sub_8008B3F0",
+      "name": "FriendlyGobjCollectGameObjectBoxFaces",
       "address": "0x8008B3F0",
       "size": 32,
       "target_sha256": "de866a9846f21d29588dbc6d3cc48ad0f9911b48f4bf0e3772bd3a91a7a25715"
@@ -9969,6 +10044,48 @@
   "global_pointer": "0x80115C68",
   "prototype_global_pointer": "0x8010F600",
   "global_symbols": [
+    {
+      "name": "gUserXACallbackData",
+      "address": "0x80116AA0",
+      "size": 4,
+      "identity_evidence": "SIPHON.MAP gUserXACallbackData 0x801103C4 (SetXACallbackFunction store 3)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gUserXACallbackFrame",
+      "address": "0x80116B40",
+      "size": 4,
+      "identity_evidence": "SIPHON.MAP gUserXACallbackFrame 0x8011044C (SetXACallbackFunction store 2)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gUserXACallback",
+      "address": "0x8011640C",
+      "size": 4,
+      "identity_evidence": "SIPHON.MAP gUserXACallback 0x8010FD70 (SetXACallbackFunction, prototype 0x800BA8CC, store 1)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gVABDoneCallbackData_2",
+      "address": "0x801163E4",
+      "size": 4,
+      "identity_evidence": "SIPHON.MAP gVABDoneCallbackData_2 0x8010FD48 (SoundRegisterVABCompleteCallback store 3)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gVABDoneCallbackData_1",
+      "address": "0x801163E0",
+      "size": 4,
+      "identity_evidence": "SIPHON.MAP gVABDoneCallbackData_1 0x8010FD44 (SoundRegisterVABCompleteCallback store 2)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gVABDoneCallback",
+      "address": "0x801163DC",
+      "size": 4,
+      "identity_evidence": "SIPHON.MAP gVABDoneCallback 0x8010FD40 (SoundRegisterVABCompleteCallback, prototype 0x800BA810, store 1)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
     {
       "name": "SfEgsfileSourceFile",
       "address": "0x800139D4",

@@ -1333,7 +1333,7 @@ sint32 sf_sub_8008A3FC(sint32 a0, sint32 a1)
     return (sint32)sf_draft_call(0x80089684u, 3u, arguments);
 }
 
-void sf_sub_8008B3F0(void)
+void sf_FriendlyGobjCollectGameObjectBoxFaces(void)
 {
     FUNCTION_MARKER(0x8008B3F0u, "SCUS_942.40");
     (void)sf_draft_call(0x80088244u, 0u, NULL);
@@ -3738,4 +3738,45 @@ sint32 sf_SoundIsLooping(sint32 a1, sint32 a2)
     if (type == 2u && SF_DRAFT_PTR(uint8, base + 24u * (uint32)i + 5u)[0] == 0u)
         return 1;
     return 0;
+}
+
+void sf_SoundRegisterVABCompleteCallback(uint32 callback, uint32 data_1, uint32 data_2)
+{
+    FUNCTION_MARKER(0x800BF088u, "SCUS_942.40");
+    SF_DRAFT_PTR(uint32, 0x801163DCu)[0] = callback; /* gVABDoneCallback */
+    SF_DRAFT_PTR(uint32, 0x801163E0u)[0] = data_1;
+    SF_DRAFT_PTR(uint32, 0x801163E4u)[0] = data_2;
+}
+
+void sf_SetXACallbackFunction(uint32 callback, uint32 frame, uint32 data)
+{
+    FUNCTION_MARKER(0x800BF144u, "SCUS_942.40");
+    SF_DRAFT_PTR(uint32, 0x8011640Cu)[0] = callback; /* gUserXACallback */
+    SF_DRAFT_PTR(uint32, 0x80116B40u)[0] = frame;
+    SF_DRAFT_PTR(uint32, 0x80116AA0u)[0] = data;
+}
+
+uint32 sf_EGSDisplayDeleteAllSprites(void)
+{
+    FUNCTION_MARKER(0x800C7A84u, "SCUS_942.40");
+    return 0u;
+}
+
+void sf_EGSDisplaySetFlashlightFrame(uint32 frame)
+{
+    FUNCTION_MARKER(0x800CC74Cu, "SCUS_942.40");
+    (void)frame;
+}
+
+void sf_EGSMemDumpHeap(void)
+{
+    FUNCTION_MARKER(0x800DE40Cu, "SCUS_942.40");
+
+}
+
+uint32 sf_EGSFileSetErrorCallback(uint32 callback)
+{
+    FUNCTION_MARKER(0x800DF430u, "SCUS_942.40");
+    SF_DRAFT_PTR(uint32, 0x80116614u)[0] = callback; /* SfFileCallback */
+    return 0u;
 }

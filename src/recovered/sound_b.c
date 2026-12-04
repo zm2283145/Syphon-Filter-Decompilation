@@ -283,6 +283,7 @@ int32_t SoundIsLooping(void *block, int16_t index)
     case 2:
         if (tones[index].loop_05 != 0)
             break;
+        /* fall through */
     case 1:
         looping = 1;
     }

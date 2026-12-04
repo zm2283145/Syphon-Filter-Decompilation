@@ -373,7 +373,7 @@ int32_t EGSFrameLookAt(void *frame, void *target, void *a2);
 #include "sf/psx_inline.h"
 typedef void (*SfMainBCallback)(void);
 int32_t sub_80089684(int32_t a0, int32_t a1, int32_t a2);
-int32_t sub_80088244(); /* unprototyped: sub_8008B3F0 passes its a0 through */
+int32_t sub_80088244(); /* unprototyped: FriendlyGobjCollectGameObjectBoxFaces passes its a0 through */
 void sub_80088154(void *gobj);
 void sub_80088770(void *gobj); /* called only from scratchpad call macros */
 void sub_80087E64(void);
@@ -405,7 +405,7 @@ void nullsub_10(void);
 int32_t sub_8008A3BC(int32_t a0, int32_t a1);
 int32_t sub_8008A3DC(int32_t a0, int32_t a1);
 int32_t sub_8008A3FC(int32_t a0, int32_t a1);
-void sub_8008B3F0(void *object);
+void FriendlyGobjCollectGameObjectBoxFaces(void *object);
 void FriendlyGobjNegateFaceListYs(void *object);
 void sub_8008B410(void);
 SfMainBCallback SetLockedStringCallback(SfMainBCallback callback);
@@ -781,4 +781,16 @@ void KillAllEventsForSound(void *block, int16_t index);
 void SsSeqStop(int16_t seq);
 void SsSepStop(int16_t seq, int16_t sep);
 int32_t SoundIsLooping(void *block, int16_t index);
+extern void *gVABDoneCallback;
+extern int32_t gVABDoneCallbackData_1;
+extern int32_t gVABDoneCallbackData_2;
+extern void *gUserXACallback;
+extern int32_t gUserXACallbackFrame;
+extern int32_t gUserXACallbackData;
+void SoundRegisterVABCompleteCallback(void *callback, int32_t data_1, int32_t data_2);
+void SetXACallbackFunction(void *callback, int32_t frame, int32_t data);
+int32_t EGSDisplayDeleteAllSprites(void);
+void EGSDisplaySetFlashlightFrame(void *frame);
+void EGSMemDumpHeap(void);
+int32_t EGSFileSetErrorCallback(void (*callback)(int32_t error));
 #endif
