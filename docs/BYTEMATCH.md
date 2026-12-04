@@ -15,7 +15,7 @@ its published history is preserved.
 
 The `core` category of `SCUS_942.40_MAIN` covers the supplied retail executable's main core
 `.text`, from `0x8001457C` to `0x801028A4` exclusive (975,656 bytes), minus documented
-embedded assets that are not code: 817,856 bytes. Unknown code ranges remain in this
+the embedded HOG archive and three writable words, leaving 817,844 code bytes. Unknown code ranges remain in this
 category's denominator. Startup before this core
 and main-executable data remain outside it. This is not whole-game completion.
 Boundary evidence and hashes are in `config/ps1_matching.json`.
@@ -79,10 +79,16 @@ hash and leaves the range out of the objdiff units. Compiled data tables are not
 Evidence: byte-identical to the disc file; HOG header (stamp `0x369860F6`, 151 blocks, see
 [HOG format](formats/HOG.md)); preceding code ends with `jr ra` at `0x800982F4` and a function
 prologue starts at `0x800BEB64`; nothing in `.text` calls, jumps to or loads an address in the
-range; it is the only HOG header in `.rdata`, `.text`, `.data` and `.sdata`. Main code
-denominator: 975,656 bytes before, 817,856 bytes after. Main data (157,636 bytes) is
-unchanged: the overlay/asset load area after `0x8013D630` (`INTRFACEHog`/`SPFXHog`) was
+range; it is the only HOG header in `.rdata`, `.text`, `.data` and `.sdata`. The archive exclusion reduced the original 975,656-byte scope to 817,856 bytes. The overlay/asset load area after `0x8013D630` (`INTRFACEHog`/`SPFXHog`) was
 already excluded and no other archive lies in `.rdata`, `.data` or `.sdata`.
+
+Three words in the US 1.0 MAIN text section move 12 bytes from core Code into
+`main_data` Data. The prototype map names them `gLOSFace` (retail `0x800770F4`),
+`gTestHit` (`0x80077270`) and `gTestRay` (`0x80077274`). The first holds a face
+index. The other two hold pointers that the box intersection routine writes and
+the face helper reads. The 376 bytes between the slots, starting at `0x800770F8`,
+are hand-written assembly. Each word has zero matched data bytes. The regional
+builds retain their own scope definitions.
 
 ## Main executable data and SDK categories
 
@@ -92,7 +98,7 @@ already excluded and no other archive lies in `.rdata`, `.data` or `.sdata`.
 * `main_data` - the retail executable's initialized data: `.rdata`
   `0x80010000`-`0x8001457C` (17,788 bytes: strings, switch tables, constants),
   `.data` `0x801028A4`-`0x80115C68` (78,788 bytes) and `.sdata`
-  `0x80115C68`-`0x80116628` (2,496 bytes), 99,072 bytes in all. Boundaries come
+  `0x80115C68`-`0x80116628` (2,496 bytes), 99,072 section bytes, plus the 12 writable text-section bytes above. Boundaries come
   from the core code end, the startup `gp` and the range `__SN_ENTRY_POINT`
   clears, cross-checked against the prototype map's section table. `.sbss`/`.bss`
   (zero-filled) and the overlay/asset-hog area after `0x8013D630` are listed as

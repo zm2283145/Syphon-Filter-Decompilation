@@ -8443,6 +8443,13 @@
       "size": 64,
       "compiler": "gcc-2.7.2-psx",
       "target_sha256": "144f599832d85b6ef12eab1d4299ce3bc874a05327f748b89c0a3ed12208cec6"
+    },
+    {
+      "name": "SfLosTestBoxFace",
+      "address": "0x800770F8",
+      "size": 376,
+      "asm_source": "src/asm/los_test_box_face.s",
+      "target_sha256": "8cea0a28adf4a5821ee5bcdff25d71cf631c14175a6f1de774cf95d6f6913c2f"
     }
   ],
   "external_functions": [
@@ -10220,6 +10227,12 @@
       "name": "MovementGobjInitCAS",
       "address": "0x8004A240",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "LOSGeometry_GetIntersectLine2AnimFacePlane",
+      "address": "0x80078724",
+      "prototype": "0x80078070",
+      "status": "Reference from the line-of-sight box-face helper. The counterpart in the prototype calls this SIPHON.MAP routine with the ray, face, and two outputs."
     }
   ],
   "global_pointer": "0x80115C68",
@@ -13779,11 +13792,50 @@
       "size": 4,
       "access_width": 4,
       "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "gTestHit",
+      "address": "0x80077270",
+      "prototype": "0x80076C14",
+      "size": 4,
+      "access_width": 4,
+      "status": "SIPHON.MAP name. A runtime pointer in the MAIN text section; no Data matching credit."
+    },
+    {
+      "name": "gTestRay",
+      "address": "0x80077274",
+      "prototype": "0x80076C18",
+      "size": 4,
+      "access_width": 4,
+      "status": "SIPHON.MAP name. A runtime pointer in the MAIN text section; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",
   "overlay_matching_inventory": "config/overlay_matching.json",
   "main_data_inventory": "config/main_data.json",
   "overlay_data_inventory": "config/overlay_data.json",
-  "sdk_function_manifest": "config/sdk_functions.json"
+  "sdk_function_manifest": "config/sdk_functions.json",
+  "text_data": [
+    {
+      "name": "gLOSFace",
+      "address": "0x800770F4",
+      "size": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "evidence": "SIPHON.MAP selector. LOSRotBoxV stores successive face indices here at 0x80077604 through 0x80077814 before its twelve direct calls to the separate entry at 0x800770F8."
+    },
+    {
+      "name": "gTestHit",
+      "address": "0x80077270",
+      "size": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "evidence": "SIPHON.MAP label. LOSRotBoxV stores its hit pointer at 0x800772A4. The box-face helper loads the pointer at 0x800771F4 and 0x8007723C. This slot follows the return delay slot at 0x8007726C."
+    },
+    {
+      "name": "gTestRay",
+      "address": "0x80077274",
+      "size": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "evidence": "SIPHON.MAP label. LOSRotBoxV stores its ray pointer at 0x800772AC. The box-face helper loads it at 0x80077234 for the face-plane intersection call. This slot precedes the separate LOSRotBoxV entry at 0x80077278."
+    }
+  ]
 }

@@ -7,7 +7,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
-from embedded_assets import core_code_size, embedded_asset_ranges
+from embedded_assets import core_code_size, embedded_asset_ranges, noncode_ranges
 import matching
 
 
@@ -32,13 +32,14 @@ def test_assets_reduce_the_denominator_and_must_stay_inside_scope():
         embedded_asset_ranges(fixture(embedded_assets=[dict(asset('0x80010040', 64), evidence='')]))
 
 
-def test_retail_pchan_hog_copy_is_excluded_from_core_coverage():
+def test_retail_pchan_and_three_writable_words_are_excluded_from_core_coverage():
     config = matching.load_config(ROOT / 'config/ps1_matching.json')
     assert embedded_asset_ranges(config) == [(0x800982FC, 0x800BEB64)]
-    assert core_code_size(config) == 975656 - 157800 == 817856
+    assert core_code_size(config) == 975656 - 157800 - 12 == 817844
     slots = matching.coverage(config)
     spans = matching.function_spans(config)
-    assert sum(s['size'] for s in slots) == sum(s['size'] for s in spans) == 817856
+    assert sum(s['size'] for s in slots) == sum(s['size'] for s in spans) == 817844
     for item in slots + spans:
-        assert item['address'] + item['size'] <= 0x800982FC or item['address'] >= 0x800BEB64
+        for first, end in noncode_ranges(config):
+            assert item['address'] + item['size'] <= first or item['address'] >= end
     assert any(s['address'] == 0x800BEB64 for s in spans)
