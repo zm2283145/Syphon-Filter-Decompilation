@@ -7770,6 +7770,19 @@
       ],
       "target_sha256": "b0d7a2e5a2960cb5ab8ea2cbe8cd48d7bd2fa93cf9baaee40cb56c8f110c1fa0",
       "prototype": "0x80051F78"
+    },
+    {
+      "name": "ParticleGrenadeLauncher",
+      "address": "0x80050724",
+      "size": 604,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "target_sha256": "0aec2af8a07eb74b5917c059312ada24d53af60a7408557eb5851ffde1567c20",
+      "prototype": "0x80051178"
     }
   ],
   "external_functions": [
@@ -9494,6 +9507,11 @@
       "name": "iMovementGobjUpdateExtendedBodyInfo",
       "address": "0x80048D58",
       "status": "AUTHORED name (SF2 SYPHON.MAP iMovementGobjUpdateExtendedBodyInfo; static in SIPHON.MAP); callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "WeaponGetTip",
+      "address": "0x800456D0",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     }
   ],
   "global_pointer": "0x80115C68",

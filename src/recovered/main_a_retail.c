@@ -6227,3 +6227,56 @@ uint8_t *ParticleWood(int32_t unused, const SfOffset4 *point, const SfVector3 *n
     }
     return particle;
 }
+
+/* ParticleGrenadeLauncher: retail 0x80050724, 604 bytes; prototype 0x80051178 (SIPHON.MAP). */
+void ParticleGrenadeLauncher(int32_t id, int32_t *target)
+{
+    extern uint32_t gameObjectsInfoWords[];
+    extern SfMainAParticle SfParticlePool[];
+    extern int32_t SfGrenadeLauncherLight[];
+    extern uint8_t *ParticlePoolAllocate(int32_t count, int32_t flags);
+    extern void WeaponGetTip(void *gobj, int32_t *tip);
+    extern void EGSDisplayPointSourceParams(int32_t a1, int16_t a2, int32_t a3);
+    SfOffset4 dir;
+    int32_t tip[4];
+    int32_t dist;
+    int32_t steps;
+    uint8_t *particle;
+    uint8_t *data;
+    WeaponGetTip(*(void **)((uint8_t *)(uintptr_t)gameObjectsInfoWords[0] + id * 76 + 52), tip);
+    dir.word[0] = target[0] - tip[0];
+    dir.word[1] = target[1] - tip[1];
+    dir.word[2] = target[2] - tip[2];
+    GTEMath_VectorNormal((uint32_t)(uintptr_t)&dir, (uint32_t)(uintptr_t)&dir);
+    EGSGeometry_GetFuzzyDistancePoint2Point((uint32_t)(uintptr_t)tip, (uint32_t)(uintptr_t)target, (uint32_t)(uintptr_t)&dist);
+    steps = dist / 128;
+    if (steps <= 0)
+        steps = 1;
+    dir.word[0] <<= 7;
+    dir.word[1] <<= 7;
+    dir.word[2] <<= 7;
+    particle = ParticlePoolAllocate(1, 0);
+    if (particle != 0) {
+        *(int16_t *)(particle + 8) = (int16_t)target[0];
+        *(int16_t *)(particle + 10) = (int16_t)target[1];
+        *(int16_t *)(particle + 12) = (int16_t)target[2];
+        *(int16_t *)(particle + 22) = -1;
+        *(int32_t *)(particle + 44) = 8;
+        *(int32_t *)(particle + 48) = 5;
+        *(int16_t *)(particle + 24) = (int16_t)id;
+        particle[39] = (uint8_t)steps;
+        data = (uint8_t *)&SfParticlePool[*(int16_t *)(particle + 30)];
+        ((int32_t *)data)[0] = tip[0] << 12;
+        ((int32_t *)data)[1] = tip[1] << 12;
+        ((int32_t *)data)[2] = tip[2] << 12;
+        *(SfOffset4 *)(data + 16) = dir;
+        *(int16_t *)(data + 36) = 1;
+        EGSFrameSetPosition((SfFrame *)(uintptr_t)SfGrenadeLauncherLight[11], 0, (const SfVector3 *)tip);
+        EGSDisplayPointSourceParams((int32_t)(uintptr_t)SfGrenadeLauncherLight, 100, 0xffff);
+        if (SfGrenadeLauncherLight[0] == 0)
+            EGSDisplayPointSourceOn((uint32_t)(uintptr_t)SfGrenadeLauncherLight);
+        *(int16_t *)(particle + 26) = (int16_t)(dist >> 5);
+        *(int16_t *)(data + 98) = 0;
+        *(int16_t *)(data + 100) = (int16_t)(2048 / steps);
+    }
+}

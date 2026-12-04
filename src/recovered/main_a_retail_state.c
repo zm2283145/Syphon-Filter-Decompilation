@@ -675,13 +675,6 @@ void SysLoadOverlay(const char * a0, void * a1, int32_t a2)
     args[2] = (uint32_t)(uintptr_t)a2;
     (void)sf_draft_call(0x80015A00u, 3u, args);
 }
-void ParticleGrenadeLauncher(int32_t a0, int32_t * a1)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    (void)sf_draft_call(0x80050724u, 2u, args);
-}
 void ParticleTracer(uint8_t * a0, int32_t * a1, int32_t a2)
 {
     uint32_t args[3];
@@ -1084,4 +1077,11 @@ void iMovementGobjUpdateExtendedBodyInfo(uint8_t *gobj)
     uint32_t args[1];
     args[0] = (uint32_t)(uintptr_t)gobj;
     (void)sf_draft_call(0x80048D58u, 1u, args);
+}
+void WeaponGetTip(void *gobj, int32_t *tip)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)gobj;
+    args[1] = (uint32_t)(uintptr_t)tip;
+    (void)sf_draft_call(0x800456D0u, 2u, args);
 }

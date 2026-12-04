@@ -587,5 +587,7 @@ SF_API uint8_t *ParticleWood(int32_t unused, const SfOffset4 *point, const SfVec
 SF_API int32_t TextReplaceString(uint16_t id, char *text);
 SF_API void TextSetStringIntensity(uint16_t id, uint8_t r, uint8_t g, uint8_t b);
 SF_API void iMovementGobjUpdateExtendedBodyInfo(uint8_t *gobj); /* AUTHORED name (SF2 SYPHON.MAP) */
+SF_API void ParticleGrenadeLauncher(int32_t id, int32_t *target);
+SF_API void WeaponGetTip(void *gobj, int32_t *tip);
 
 #endif
