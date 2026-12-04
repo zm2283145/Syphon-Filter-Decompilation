@@ -5006,7 +5006,7 @@ int32_t WeaponRestoreSaveInfo(int16_t *data_words)
     extern uint8_t gWeaponInfo[32];
     extern int32_t SfWeaponPickupDefaultData;
     extern int rand(void);
-    extern void OuterProduct12(int32_t *a, int32_t *b, int32_t *out);
+    extern void OuterProduct12(void *a, void *b, void *out);
     int32_t i;
     for (i = 0; i < 30; i++) {
         uint8_t *info = SfWeaponPickupInfo[i];
@@ -5064,13 +5064,13 @@ int32_t WeaponRestoreSaveInfo(int16_t *data_words)
 int32_t _LOSPointAlongAngleDirectionYXZ(void * los_view)
 {
     typedef struct Los { int32_t *from; int32_t *to; void *source; int32_t target; int32_t *direction; void *angle; int32_t distance; } Los;
-    extern void EGSGeometry_VectorRotateYXZ(void *v, void *angle, void *out);
+    extern int32_t EGSGeometry_VectorRotateYXZ(int32_t *vector, int32_t *angles, int32_t *output);
     extern int32_t _LOSPoint2Point(void *los);
     Los *los = (Los *)los_view;
     int32_t end[3];
     SfOffset4 dir = { { 0, 0, 4096, 0 } };
     int32_t *p = (int32_t *)dir.word;
-    EGSGeometry_VectorRotateYXZ(&dir, los->angle, &dir);
+    EGSGeometry_VectorRotateYXZ((int32_t *)&dir, (int32_t *)los->angle, (int32_t *)&dir);
     p[0] = EGSMathFIXMul(dir.word[0], los->distance);
     p[1] = EGSMathFIXMul(dir.word[1], los->distance);
     p[2] = EGSMathFIXMul(dir.word[2], los->distance);
@@ -5087,7 +5087,7 @@ int32_t _LOSGobjAlongAngleDirectionYXZ(void * los_view)
 {
     typedef struct Los { int32_t *from; int32_t *to; void *source; int32_t target; int32_t *direction; void *angle; int32_t distance; } Los;
     extern void LOSGetGobjLOSTestPoint(void *gobj, void *point);
-    extern void EGSGeometry_VectorRotateYXZ(void *v, void *angle, void *out);
+    extern int32_t EGSGeometry_VectorRotateYXZ(int32_t *vector, int32_t *angles, int32_t *output);
     extern int32_t _LOSPoint2Point(void *los);
     Los *los = (Los *)los_view;
     SfOffset4 start;
@@ -5098,7 +5098,7 @@ int32_t _LOSGobjAlongAngleDirectionYXZ(void * los_view)
     if (gobj == 0 || *(void **)(gobj + 8) == 0)
         return 0;
     LOSGetGobjLOSTestPoint(gobj, &start);
-    EGSGeometry_VectorRotateYXZ(&dir, los->angle, &dir);
+    EGSGeometry_VectorRotateYXZ((int32_t *)&dir, (int32_t *)los->angle, (int32_t *)&dir);
     p[0] = EGSMathFIXMul(p[0], los->distance);
     p[1] = EGSMathFIXMul(p[1], los->distance);
     p[2] = EGSMathFIXMul(p[2], los->distance);

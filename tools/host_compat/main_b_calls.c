@@ -52,7 +52,7 @@ uint32_t gFlashlightList[1];
 int16_t maxMasterAnims;
 int32_t *masterAnims;
 int32_t *masterAnimTMDs;
-void OuterProduct12(SfRotVec *a, SfRotVec *b, SfRotVec *c) { (void)a; (void)b; (void)c; main_b_calls++; }
+void OuterProduct12(void *a, void *b, void *c) { (void)a; (void)b; (void)c; main_b_calls++; }
 SfMatrix32 *RotMatrixYXZ(SfRotAngles *r, SfMatrix32 *m) { (void)r; main_b_calls++; return m; }
 SfLevelDataBits mLevelData[1];
 void MoveImage(SfTexAnimRect *rect, int x, int y) { (void)rect; (void)x; (void)y; main_b_calls++; }

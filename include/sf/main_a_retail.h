@@ -529,8 +529,6 @@ SF_API void InterfaceAddNPC(int32_t index);
 SF_API int32_t WeaponGetSaveInfo(int16_t *data);
 SF_API void WeaponDrop(void *weapon, int32_t mode);
 SF_API int32_t WeaponRestoreSaveInfo(int16_t *data_words);
-SF_API void OuterProduct12(int32_t *a, int32_t *b, int32_t *out);
-SF_API void EGSGeometry_VectorRotateYXZ(void *v, void *angle, void *out);
 SF_API int32_t _LOSPointAlongAngleDirectionYXZ(void * los_view);
 SF_API int32_t _LOSGobjAlongAngleDirectionYXZ(void * los_view);
 SF_API void DamageDestroyAssociatedObjects(int16_t refID, int16_t damage, int16_t type);

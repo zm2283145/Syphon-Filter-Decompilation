@@ -997,22 +997,6 @@ void EGSFrameUpdateHierarchy(void * a0)
     args[0] = (uint32_t)(uintptr_t)a0;
     (void)sf_draft_call(0x800C777Cu, 1u, args);
 }
-void OuterProduct12(int32_t *a, int32_t *b, int32_t *out)
-{
-    uint32_t args[3];
-    args[0] = (uint32_t)(uintptr_t)a;
-    args[1] = (uint32_t)(uintptr_t)b;
-    args[2] = (uint32_t)(uintptr_t)out;
-    (void)sf_draft_call(0x800EBA78u, 3u, args);
-}
-void EGSGeometry_VectorRotateYXZ(void *v, void *angle, void *out)
-{
-    uint32_t args[3];
-    args[0] = (uint32_t)(uintptr_t)v;
-    args[1] = (uint32_t)(uintptr_t)angle;
-    args[2] = (uint32_t)(uintptr_t)out;
-    (void)sf_draft_call(0x800E098Cu, 3u, args);
-}
 void JoystickGobjTeleport(void *gobj, int32_t *position, void *orientation, int32_t flags)
 {
     uint32_t args[4];
