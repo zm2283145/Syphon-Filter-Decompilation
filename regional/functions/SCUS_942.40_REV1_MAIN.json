@@ -1,7 +1,7 @@
 {
  "version": "SCUS_942.40_REV1_MAIN",
  "executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
- "verified_us_commit": "81435ddd60c402ac1ebe099c9e1b45770dcc1e48",
+ "verified_us_commit": "d7f36da2bde8eabeac539b529be9de1292c78204",
  "functions": [
   {
    "name": "ReverbOn",
@@ -3519,6 +3519,59 @@
    "size": 108,
    "target_sha256": "5e32465502a83e8e92e628bcf5011e9345ca834d55ed4a41bf809002c9911a06",
    "assembler_flags": []
+  },
+  {
+   "name": "a_prim",
+   "size": 64,
+   "target_sha256": "e5226fee361ccf9844d03796174780accf8aafe9f9d8e21e1a70650a52059e04",
+   "compiler": "gcc-2.7.2-cdk",
+   "source_path": "src/recovered/egs_ports_b2.c",
+   "us_address": "0x800C84B4",
+   "address": "0x800C84B4"
+  },
+  {
+   "name": "IsWideDoor",
+   "size": 84,
+   "target_sha256": "624216b9feb16d5976c4801d921b25d6ff4d3978da27e3b38de586cf135beaff",
+   "compiler": "gcc-2.7.2-cdk",
+   "source_path": "src/recovered/egs_ports_b2.c",
+   "us_address": "0x8008E22C",
+   "address": "0x8008E22C"
+  },
+  {
+   "name": "EGSMath_VectorScaleByPowerOf2",
+   "size": 56,
+   "target_sha256": "e1014cae0c9fef477310150d3a75dbe68a0fda081d6bb9425164f114464527af",
+   "source_path": "src/recovered/egs_frame_b.c",
+   "us_address": "0x800D9BD8",
+   "address": "0x800D9BD8"
+  },
+  {
+   "name": "MovementGobjGetCASInfo",
+   "size": 36,
+   "target_sha256": "a1dbac11974f0ed345f9f458f9ce8b69b322cf42e353e0e78e9f86cfd2909062",
+   "compiler": "gcc-2.7.2-psx",
+   "source_path": "src/recovered/main_a_retail.c",
+   "us_address": "0x8004A0F0",
+   "address": "0x8004A0F0"
+  },
+  {
+   "name": "NPCUninitSlot",
+   "size": 24,
+   "target_sha256": "9a1af88376818e4ba1aedb3bd19bb8546ad5ce68b540ac6e10043384b13094e1",
+   "compiler": "gcc-2.7.2-psx",
+   "source_path": "src/recovered/main_a_retail.c",
+   "us_address": "0x800658F4",
+   "address": "0x800658F4"
+  },
+  {
+   "name": "CollisionGobjSetMode",
+   "size": 32,
+   "target_sha256": "20b032bc9f0b65745e25afb6d463fa47f3a3af03cad6a65ea0820579805d8629",
+   "compiler": "gcc-2.7.2-psx",
+   "source_path": "src/recovered/main_a_retail.c",
+   "us_address": "0x8006E0B8",
+   "address": "0x8006E0B8"
   }
  ],
  "external_functions": [
@@ -5041,6 +5094,6 @@
    "access_width": 4
   }
  ],
- "verified_functions": 347,
- "verified_bytes": 31884
+ "verified_functions": 353,
+ "verified_bytes": 32180
 }
