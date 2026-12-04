@@ -3439,33 +3439,6 @@ sint32 sub_8005EEA4(sint32 a1)
     return -1;
 }
 
-sint32 sf_EGSAnimHMDLinkModel(uint32 a1, uint32 a2)
-{
-    sint32 count, index;
-    uint32 models, identities, identity;
-    FUNCTION_MARKER(0x800D9284u, "SCUS_942.40");
-    /* Unverified native dependency draft */
-    count = r_s16(SF_DRAFT_GP + 2400u);
-    if (count <= 0)
-        return 15;
-    models = r_u32(SF_DRAFT_GP + 3140u);
-    identities = r_u32(SF_DRAFT_GP + 3136u);
-    for (index = 0; index < count; ++index)
-    {
-        identity = r_u32(identities);
-        if (identity == 0u)
-            return 15;
-        if (identity == a2)
-        {
-            w_u32(a1 + 16u, r_u32(models));
-            return 0;
-        }
-        models += 4u;
-        identities += 4u;
-    }
-    return 15;
-}
-
 sint32 sf_GSActivateGameObject(uint32 actor)
 {
     FUNCTION_MARKER(0x8008187Cu, "SCUS_942.40");
@@ -4090,7 +4063,7 @@ uint32 sub_8006C9D4(sint32 mode, sint32 entity_index)
     w_u32(0x80128DACu, 0xFFFFFFFDu);
     w_u16(0x80128DB0u, 0xFFFFu);
     w_u16(0x80128DB2u, 0xFFFFu);
-    return (uint32)sub_800C8A9C((sint32)0x8006C5F0u, 100, 0);
+    return (uint32)sf_EGSDisplayQueueInterrupt((sint32)0x8006C5F0u, 100, 0);
 }
 
 sint32 sf_SysPlayWpnSnd(sint32 a1, sint32 a2, sint32 a3, sint32 a4)
@@ -5199,12 +5172,6 @@ uint32 sub_800C6AC0(void)
 uint32 sub_800CCABC(void)
 {
     fprintf(stderr, "Untranslated native boundary sub_800CCABC (SCUS_942.40)\n");
-    abort();
-}
-
-uint32 sf_EGSDisplayFlashlightOn(void)
-{
-    fprintf(stderr, "Untranslated native boundary sub_800CD734 (SCUS_942.40)\n");
     abort();
 }
 

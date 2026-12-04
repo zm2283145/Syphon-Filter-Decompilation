@@ -384,7 +384,7 @@ sint32 sub_80034C30(sint32 entity_index)
                     if (value < 0)
                         value = -value;
                     w_u16(record + 20u, (uint16)value);
-                    sub_800C8A9C(0x800346D0u, (sint16)value, r_u32(0x8010BB48u) + offset);
+                    sf_EGSDisplayQueueInterrupt(0x800346D0u, (sint16)value, r_u32(0x8010BB48u) + offset);
                 }
                 else
                     sf_CASRequestAction(r_s16(actor + 2u), r_u32(record + 4u));

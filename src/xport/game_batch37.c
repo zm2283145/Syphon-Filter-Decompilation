@@ -230,7 +230,7 @@ uint32 sub_800C973C(uint32 a1, sint32 a2)
     }
     if (!v124)
     {
-        sub_800C8BB0(v123);
+        sf_EGSDisplayCheckInterruptQueue(v123);
         v124 = (*SF_DRAFT_PTR(uint16, 0x8012D69Eu)) & 2;
     }
     sub_800E9F74((SF_DRAFT_PTR(uint32, 0x801168B8u)[*SF_DRAFT_PTR(__int16, (SF_DRAFT_GP + 2040))]));
@@ -476,7 +476,7 @@ uint32 sub_800C973C(uint32 a1, sint32 a2)
             sf_EGSDisplayFlashlightParams(0x80135DB8u, v74 % 30 + 60, 31, 31);
             sf_EGSDisplayFlashlightOn(0x80135DB8u);
             v76 = sf_rand();
-            sub_800C8A9C(0x800C9714u, v76 % 2 + 2, 0);
+            sf_EGSDisplayQueueInterrupt(0x800C9714u, v76 % 2 + 2, 0);
         }
     }
     v77 = *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2016));
@@ -1085,7 +1085,7 @@ sint32 sub_800CD90C(uint32 arg0)
     if (arg0 != 0u)
     {
         if (changed != 0u)
-            return sub_800C8A9C((sint32)0x800CD90Cu, 2, (sint32)arg0);
+            return sf_EGSDisplayQueueInterrupt((sint32)0x800CD90Cu, 2, (sint32)arg0);
         return (sint32)sf_draft_call(arg0, 0u, NULL);
     }
     return (sint32)changed;

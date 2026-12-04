@@ -6,8 +6,8 @@
   "status": "Provisional main-core code spans; includes evidenced entries and explicitly unidentified boundaries after reconstructed functions. Overlays excluded.",
   "source_entry_count": 1466,
   "prototype_candidate_only_count": 496,
-  "reconstructed_only_count": 37,
-  "unidentified_boundary_count": 41,
+  "reconstructed_only_count": 39,
+  "unidentified_boundary_count": 42,
   "entries": [
     {
       "address": "0x8001457C",
@@ -9655,6 +9655,20 @@
       ]
     },
     {
+      "address": "0x800CD790",
+      "name": "unidentified_code_800CD790",
+      "evidence": [
+        "unidentified_code_after_reconstructed_function"
+      ]
+    },
+    {
+      "address": "0x800CD7DC",
+      "name": "EGSDisplayIsFlashlightOn",
+      "evidence": [
+        "reconstructed_function_start"
+      ]
+    },
+    {
       "address": "0x800CD7E8",
       "name": "EGSDisplaySetAmbientLight",
       "evidence": [
@@ -10413,6 +10427,13 @@
       "evidence": [
         "prototype_relocation_unique_candidate",
         "source_definition"
+      ]
+    },
+    {
+      "address": "0x800D8A70",
+      "name": "EGSDeviceFrameRateLastNFrames",
+      "evidence": [
+        "reconstructed_function_start"
       ]
     },
     {

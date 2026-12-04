@@ -189,3 +189,90 @@ void EGSDisplayForceUpdate(uint8_t *anim)
 {
     anim[8] |= 0x80;
 }
+
+/* EGSDisplayFlashlightOn (SIPHON.MAP; SF2 match): add an idle, configured flashlight to gFlashlightList. */
+int32_t EGSDisplayFlashlightOn(uint32_t *light)
+{
+    if (light[0] != 0 || light[2] == 0)
+        return 0;
+    light[0] = EGSListAdd(gFlashlightList, (uint32_t)(uintptr_t)light);
+    return 1;
+}
+
+/* EGSDisplayIsFlashlightOn (SIPHON.MAP): a flashlight is on while it holds its list node. */
+int32_t EGSDisplayIsFlashlightOn(uint32_t *light)
+{
+    return light[0] != 0;
+}
+
+/* EGSDisplayQueueInterrupt (SIPHON.MAP; SF1 form of the SF2/SF3 match): queue a display-frame callback in the
+ * 12-entry gDisplayInterruptArray pool linked on gDisplayInterruptList, re-arm a queued (callback, argument) pair,
+ * or (delay 0) cancel it. */
+void EGSDisplayQueueInterrupt(uint32_t callback, int32_t delay, uint32_t argument)
+{
+    typedef struct { uint32_t callback; int32_t count; uint32_t arg; } DisplayInterrupt;
+    typedef struct InterruptNode { DisplayInterrupt *item; int32_t pad; struct InterruptNode *next; } InterruptNode;
+    InterruptNode *node = (InterruptNode *)gDisplayInterruptList;
+    DisplayInterrupt *slot;
+    int32_t i;
+
+    if (sfDisplayInterruptReset) {
+        int32_t offset;
+        for (offset = (int32_t)(11 * sizeof(DisplayInterrupt)); offset >= 0; offset -= (int32_t)sizeof(DisplayInterrupt))
+            *(uint32_t *)((uint8_t *)gDisplayInterruptArray + offset) = 0;
+        sfDisplayInterruptReset = 0;
+    }
+    for (; node != 0; node = node->next) {
+        DisplayInterrupt *item = node->item;
+        if (item->callback == callback && item->arg == argument) {
+            if (delay == 0) {
+                EGSListRemove((uint32_t *)sfDisplayInterruptListAddr, (uint32_t)(uintptr_t)node);
+                item->callback = 0;
+            } else
+                item->count = delay;
+            return;
+        }
+    }
+    if (delay == 0)
+        return;
+    for (i = 0; i < 12; i++) {
+        slot = &((DisplayInterrupt *)gDisplayInterruptArray)[i];
+        if (slot->callback == 0)
+            break;
+    }
+    if (i < 12) {
+        slot->callback = callback;
+        slot->count = delay;
+        slot->arg = argument;
+        EGSListAdd((uint32_t *)sfDisplayInterruptListAddr, (uint32_t)(uintptr_t)slot);
+    }
+}
+/* EGSDisplayCheckInterruptQueue (SIPHON.MAP): count down queued callbacks (every frame when forced, else only
+ * the 0xE0C00000 always-tick entries) and run each that reaches zero unless the level serial changed. */
+void EGSDisplayCheckInterruptQueue(uint8_t force)
+{
+    typedef struct { void (*callback)(int32_t); int32_t count; int32_t arg; } DisplayInterrupt;
+    typedef struct InterruptNode { DisplayInterrupt *item; int32_t pad; struct InterruptNode *next; } InterruptNode;
+    InterruptNode *node = (InterruptNode *)gDisplayInterruptList;
+    InterruptNode *next;
+    DisplayInterrupt *item;
+    void (*callback)(int32_t);
+    int32_t serial = sfLevelSerial[0];
+    int32_t count;
+
+    while (node != 0) {
+        item = node->item;
+        next = node->next;
+        count = 666;
+        if (force || item->arg == (int32_t)0xE0C00000)
+            count = --item->count;
+        if (count == 0) {
+            callback = item->callback;
+            item->callback = 0;
+            EGSListRemove((uint32_t *)sfDisplayInterruptListAddr, (uint32_t)(uintptr_t)node);
+            if (sfLevelSerial[0] == serial)
+                callback(item->arg);
+        }
+        node = next;
+    }
+}

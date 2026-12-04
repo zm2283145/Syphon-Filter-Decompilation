@@ -231,7 +231,7 @@ sint32 sf_EGSDisplayFindHMDBoneNormalFacing(sint32 model, sint32 index, sint32 o
 sint32 sub_800CD9F4(uint32 callback)
 {
     FUNCTION_MARKER(0x800CD9F4u, "SCUS_942.40");
-    sub_800C8A9C((sint32)0x800CD90Cu, 0, (sint32)callback);
+    sf_EGSDisplayQueueInterrupt((sint32)0x800CD90Cu, 0, (sint32)callback);
     return sub_800CD824(callback);
 }
 

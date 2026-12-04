@@ -123,8 +123,8 @@ sint32 sf_EGSDisplayFindSectorWithLight(uint32 object, sint32 identity);
 void sf_EGSDisplayRunTextureAnimations(void);
 uint32 sf_a_prim(uint32 a1, uint32 a2);
 sint32 sub_800C84F4(sint32 a1, sint8 a2);
-sint32 sub_800C8A9C(sint32 a1, sint32 a2, sint32 a3);
-void sub_800C8BB0(uint8 a1);
+sint32 sf_EGSDisplayQueueInterrupt(sint32 a1, sint32 a2, sint32 a3);
+void sf_EGSDisplayCheckInterruptQueue(uint8 a1);
 sint32 sf_EGSDisplaySetupTransformLocalToScreen(sint32 a1, sint32 a2);
 void sf_EGSDisplaySetupTransformWorldToScreen(sint32 a1);
 uint32 sub_800C8EE8(sint32 a1);
@@ -681,11 +681,11 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800C8A9Cu:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        *result = (uint32)sub_800C8A9C((sint32)args[0], (sint32)args[1], (sint32)args[2]);
+        *result = (uint32)sf_EGSDisplayQueueInterrupt((sint32)args[0], (sint32)args[1], (sint32)args[2]);
         return 1;
     case 0x800C8BB0u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        sub_800C8BB0((uint8)args[0]); *result = 0;
+        sf_EGSDisplayCheckInterruptQueue((uint8)args[0]); *result = 0;
         return 1;
     case 0x800C8C8Cu:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);

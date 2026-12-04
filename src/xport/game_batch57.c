@@ -313,7 +313,7 @@ sint32 sub_80016A14(sint32 a1)
 sint32 sub_800CDA34(uint32 arg0)
 {
     FUNCTION_MARKER(0x800CDA34u, "SCUS_942.40");
-    sub_800C8A9C((int)0x800CD824u, 0, (int)arg0);
+    sf_EGSDisplayQueueInterrupt((int)0x800CD824u, 0, (int)arg0);
     return sub_800CD90C(arg0);
 }
 

@@ -98,14 +98,14 @@ sint32 sf_PlayerShootCASAnimCB(uint32 a1)
         result = 1;
         if (*SF_DRAFT_PTR(_BYTE, (SF_DRAFT_GP + 3628)) == 1)
         {
-            sub_800C8A9C(0x80025C04u, v5, 0);
+            sf_EGSDisplayQueueInterrupt(0x80025C04u, v5, 0);
             result = 2;
         }
         else
         {
             if (*SF_DRAFT_PTR(_BYTE, (SF_DRAFT_GP + 3628)))
                 return result;
-            sub_800C8A9C(0x80025C04u, v5, 0);
+            sf_EGSDisplayQueueInterrupt(0x80025C04u, v5, 0);
             result = 3;
         }
         *SF_DRAFT_PTR(_BYTE, (SF_DRAFT_GP + 3628)) = result;

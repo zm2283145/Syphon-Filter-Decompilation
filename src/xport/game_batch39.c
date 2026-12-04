@@ -690,7 +690,7 @@ sint32 sub_8006C440(void)
                 sub_800C1234(*SF_DRAFT_PTR(_DWORD, (v1 + 2960)), (*SF_DRAFT_PTR(sint16, 0x80128DA8u)), volume_pan[0], volume_pan[1]);
             }
             (*SF_DRAFT_PTR(uint32, 0x80128DA0u)) = -1;
-            return sub_800C8A9C(0x8006C440u, 1, -524288000);
+            return sf_EGSDisplayQueueInterrupt(0x8006C440u, 1, -524288000);
         }
         else
         {
