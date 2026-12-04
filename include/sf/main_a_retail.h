@@ -213,6 +213,7 @@ SF_API extern uint32_t SfRadarNpcArrowPolys[6][12]; /* AUTHORED name */
 SF_API extern uint32_t SfRadarPlayerPoly[9]; /* AUTHORED name */
 SF_API extern uint32_t SfInterfaceChasePoly[9]; /* AUTHORED name */
 SF_API extern uint32_t exeTickTimerList;
+SF_API extern uint16_t SfParticleDefaultFloor; /* AUTHORED name */
 SF_API void SYSGameInit(void);
 SF_API void SYSCameraInit(void);
 SF_API void * LevelSetEOLCallback(void * callback);
@@ -567,5 +568,6 @@ SF_API void SysExeTickQueueTimer(void * callback, int32_t ticks, int32_t data);
 SF_API void NPCSoundGobj(int32_t type, int32_t id, void * position, int32_t value);
 SF_API void NPCSoundFromPC(int32_t type, int32_t value);
 SF_API void NPCSound(int32_t type, void * position, int32_t value, int32_t id);
+SF_API uint8_t *ParticleSparkSphere(const SfOffset4 * point, uint32_t color);
 
 #endif

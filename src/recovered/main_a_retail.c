@@ -5788,3 +5788,33 @@ void NPCSound(int32_t type, void * position, int32_t value, int32_t id)
     }
 #undef SF_NPC_LIST_NEXT
 }
+
+/* ParticleSparkSphere: retail 0x80051430, 256 bytes; prototype 0x80051E78 (SIPHON.MAP). */
+uint8_t *ParticleSparkSphere(const SfOffset4 * point, uint32_t color)
+{
+    extern int32_t gParticleSmokeSize;
+    extern uint16_t SfParticleDefaultFloor;
+    extern uint8_t *ParticlePoolAllocate(int32_t count, int32_t flags);
+    extern void ParticleStart(uint8_t *particle, int32_t count);
+    extern int rand(void);
+    SfOffset4 direction = { { 0, 0, 0, 0 } };
+    typedef struct { uint8_t pad00[26]; int16_t speed_1a; int16_t floor_1c; uint8_t pad1e[5]; uint8_t kind_23; uint8_t pad24[8]; int32_t life_2c; int32_t flags_30; } SfSparkView;
+    uint8_t *particle;
+    gParticleSmokeSize = 16528;
+    ParticleInitEmitterPoint(point);
+    ParticleInitAngle(1365, 0, 255);
+    ParticleInitLifeColorFade(40, color);
+    ParticleInitDirection((const SfVector3 *)&direction, ((rand() & 3) << 15) | 0x7fff, 0);
+    particle = ParticlePoolAllocate((rand() & 15) + 4, 0);
+    if (particle != 0) {
+        SfSparkView *view = (SfSparkView *)particle;
+        view->kind_23 = 8;
+        view->speed_1a = -5259;
+        view->life_2c = 9;
+        view->flags_30 = 0;
+        view->floor_1c = (int16_t)SfParticleDefaultFloor;
+        ParticleStart(particle, (rand() & 15) + 4);
+        particle[36] = 3;
+    }
+    return particle;
+}

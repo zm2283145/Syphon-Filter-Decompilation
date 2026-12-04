@@ -73,6 +73,7 @@ uint32_t SfRadarNpcArrowPolys[6][12];
 uint32_t SfRadarPlayerPoly[9];
 uint32_t SfInterfaceChasePoly[9];
 uint32_t exeTickTimerList;
+uint16_t SfParticleDefaultFloor;
 void *losBlocker;
 void (*drawFunc[5])(void *);
 void (*updateFunc[9])(void *);
