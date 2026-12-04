@@ -217,6 +217,8 @@ SF_API extern uint16_t SfParticleDefaultFloor; /* AUTHORED name */
 SF_API extern uint8_t *mCobjInfoUnusedList; /* AUTHORED name */
 SF_API extern uint8_t mCobjInfoAllocation[2300]; /* AUTHORED name */
 SF_API extern uint8_t gCobjDummySector_RotBox[64];
+SF_API extern int16_t pointActionMoveMode;
+SF_API extern int16_t SfNpcStrafeGobjId; /* AUTHORED name */
 SF_API void SYSGameInit(void);
 SF_API void SYSCameraInit(void);
 SF_API void * LevelSetEOLCallback(void * callback);
@@ -573,5 +575,8 @@ SF_API uint8_t *ParticleSparkSphere(const SfOffset4 * point, uint32_t color);
 SF_API void NPCActionDoneCAS(int16_t id, int32_t action);
 SF_API int32_t CollisionDetectorInitParams(void * detector_view, const void * params_view, const void * gobj);
 SF_API int32_t CobjInit(void);
+SF_API void NPCNavigateActionPath(uint8_t *obj);
+SF_API void NPCStrafeTowardPath(uint8_t *obj);
+SF_API int32_t LOSGetCameraBlocker(SfOffset4 *point, SfOffset4 *normal);
 
 #endif

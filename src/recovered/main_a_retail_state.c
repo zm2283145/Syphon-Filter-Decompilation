@@ -77,6 +77,8 @@ uint16_t SfParticleDefaultFloor;
 uint8_t *mCobjInfoUnusedList;
 uint8_t mCobjInfoAllocation[2300];
 uint8_t gCobjDummySector_RotBox[64];
+int16_t pointActionMoveMode;
+int16_t SfNpcStrafeGobjId;
 void *losBlocker;
 void (*drawFunc[5])(void *);
 void (*updateFunc[9])(void *);
@@ -1062,4 +1064,10 @@ void EGSFrameUpdateHierarchy(void * a0)
     uint32_t args[1];
     args[0] = (uint32_t)(uintptr_t)a0;
     (void)sf_draft_call(0x800C777Cu, 1u, args);
+}
+void NPCNavigateActionPath(uint8_t *obj)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)obj;
+    (void)sf_draft_call(0x8005C2ACu, 1u, args);
 }

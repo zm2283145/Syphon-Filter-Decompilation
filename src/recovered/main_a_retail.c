@@ -5961,3 +5961,95 @@ int32_t CobjInit(void)
 #undef cobjUnusedListAddr
 #endif
 }
+
+/* NPCStrafeTowardPath: retail 0x8005C55C, 460 bytes; prototype 0x8005D538 (SIPHON.MAP). */
+void NPCStrafeTowardPath(uint8_t *obj)
+{
+    typedef struct { int16_t x, y, z; int16_t pad[3]; } PathPt;
+    extern uint8_t *pathInfo;
+    extern int16_t pointActionMoveMode;
+    extern int16_t SfNpcStrafeGobjId;
+    extern void NPCNavigateActionPath(uint8_t *obj);
+    uint8_t *npc = *(uint8_t **)(obj + 28);
+    SfOffset4 delta;
+    SfOffset4 end;
+    int32_t link;
+
+    if (*(int16_t *)(npc + 48) == 32766) {
+        link = getPointActionLink(pathInfo, obj);
+        delta.word[0] = ((PathPt *)pathInfo)[link].x;
+        delta.word[1] = ((PathPt *)pathInfo)[link].y;
+        delta.word[2] = ((PathPt *)pathInfo)[link].z;
+        NPCPathDeltaToAction((uint32_t)(uintptr_t)pathInfo, (uint32_t)(uintptr_t)obj, (uint32_t)(uintptr_t)&delta, (uint32_t)(uintptr_t)npc);
+        end.word[0] = ((PathPt *)pathInfo)[npc[67]].x;
+        end.word[1] = ((PathPt *)pathInfo)[npc[67]].y;
+        end.word[2] = ((PathPt *)pathInfo)[npc[67]].z;
+        (*(uint8_t **)(*(uint8_t **)(obj + 12) + 408))[68] = 1;
+        *(SfOffset4 *)(*(uint8_t **)(*(uint8_t **)(obj + 12) + 408) + 72) = end;
+        *(SfOffset4 *)(*(uint8_t **)(*(uint8_t **)(obj + 12) + 408) + 88) = delta;
+        *(int16_t *)(npc + 48) = 32767;
+        {
+            uint32_t flags = *(uint32_t *)(npc + 32);
+            npc[73] = (uint8_t)link;
+            pointActionMoveMode = 5;
+            *(uint32_t *)(npc + 32) = flags | 0x1000;
+        }
+    } else if (!(*(uint32_t *)(npc + 32) & 0x1000)) {
+        pointActionMoveMode = 7;
+        NPCNavigateActionPath(obj);
+    }
+    SfNpcStrafeGobjId = *(int16_t *)(obj + 2);
+    npc[65] = 127;
+    npc[76] = 0;
+}
+
+/* LOSGetCameraBlocker: retail 0x8007619C, 484 bytes; prototype 0x80075BF4 (SIPHON.MAP). */
+int32_t LOSGetCameraBlocker(SfOffset4 *point, SfOffset4 *normal)
+{
+    extern uint32_t losSortedCount[1];
+    extern uint8_t *losHitsSorted[];
+    extern int16_t losEndPointZ;
+    extern uint32_t gameObjectsInfoWords[];
+    extern uint32_t gameObjectsModelInfoWords[];
+    uint32_t i;
+    uint8_t *blocker = 0;
+    for (i = 0; i < losSortedCount[0]; i++) {
+        uint8_t *hit = losHitsSorted[i];
+        int32_t type;
+        if (!(*(uint32_t *)(hit + 4) < (uint32_t)losEndPointZ))
+            break;
+        type = *(int32_t *)(hit + 8);
+        if (type == 0) {
+            blocker = hit;
+            break;
+        }
+        if (type == 1) {
+            int16_t id = *(int16_t *)(*(uint8_t **)(hit + 72) + 20);
+            if (id != 0) {
+                uint8_t *gobj = *(uint8_t **)((uint8_t *)(uintptr_t)gameObjectsInfoWords[0] + (id & 0x3ff) * 76 + 52);
+                int32_t index = *(int16_t *)(gobj + 2);
+                int32_t model;
+                int32_t kind;
+                int32_t found;
+                if (index != 666)
+                    model = *(int16_t *)((uint8_t *)(uintptr_t)gameObjectsModelInfoWords[0] + *(int32_t *)((uint8_t *)(uintptr_t)gameObjectsInfoWords[0] + index * 76) * 20);
+                else
+                    model = 666;
+                kind = (*(uint8_t **)((uint8_t *)(uintptr_t)gameObjectsInfoWords[0] + (*(uint16_t *)(*(uint8_t **)(hit + 72) + 20) & 0x3ff) * 76 + 52))[34];
+                found = 0;
+                if (model == 44 || model == 98 || model == 56 || model == 30 || kind == 9)
+                    found = 1;
+                if (found) {
+                    blocker = hit;
+                    break;
+                }
+            }
+        }
+    }
+    if (blocker != 0) {
+        *point = *(SfOffset4 *)(blocker + 32);
+        *normal = *(SfOffset4 *)(blocker + 16);
+        return 1;
+    }
+    return 0;
+}

@@ -7714,6 +7714,30 @@
       ],
       "target_sha256": "2e4dd221ff987d6ace8e7b98055c64dd90e70edcab9d9a95cb26f17841a26e45",
       "prototype": "0x800739BC"
+    },
+    {
+      "name": "NPCStrafeTowardPath",
+      "address": "0x8005C55C",
+      "size": 460,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "e505a459bb23c91cef843362c0c59aafbb7aced56cbf54c036a7972fc3dfa072",
+      "prototype": "0x8005D538"
+    },
+    {
+      "name": "LOSGetCameraBlocker",
+      "address": "0x8007619C",
+      "size": 484,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "9ba418dbafa34c02a39b1b5f5d6cb16a97f1969fe21889daad9a6883c0d4a45e",
+      "prototype": "0x80075BF4"
     }
   ],
   "external_functions": [
@@ -9417,6 +9441,11 @@
     {
       "name": "CheckStreamRequests",
       "address": "0x8008294C",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "NPCNavigateActionPath",
+      "address": "0x8005C2AC",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     }
   ],
@@ -12518,6 +12547,29 @@
       "size": 64,
       "access_width": 4,
       "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "pointActionMoveMode",
+      "address": "0x80116B50",
+      "prototype": "0x80110464",
+      "size": 2,
+      "access_width": 2,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfNpcStrafeGobjId",
+      "address": "0x8011679C",
+      "prototype": "0x80110138",
+      "size": 2,
+      "access_width": 2,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "gameObjectsModelInfoWords",
+      "address": "0x80116B98",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED word view of gameObjectsModelInfo (unsized declaration for lui-addressed access). Access view only; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",
