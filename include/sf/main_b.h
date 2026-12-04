@@ -644,7 +644,7 @@ uint8_t *EGSDisplayInitTextureAnimation(void *frames, void *info, int32_t count,
 void EGSDisplayGetSectorRotBoxList(void *animation, uint32_t *count, uint8_t **boxes);
 uint32_t EGSDisplayGetMovieHeap(void);
 void EGSDisplayForceUpdate(uint8_t *anim);
-void OuterProduct12(SfRotVec *a, SfRotVec *b, SfRotVec *c);
+void OuterProduct12(void *a, void *b, void *c);
 int32_t EGSGeometry_UnitVectorToRotationMatrix(SfRotVec *unit, int32_t roll, SfMatrix32 *matrix);
 int32_t EGSFrameSetOrientation_WithReferenceUpDirection(void *frame, void *relative, SfRotVec *direction, SfRotVec *up, int32_t roll);
 /* AUTHORED (inlined in retail, no map symbol): SF1's YXZ angle-to-matrix step - RotMatrixYXZ on (-x, y, -z),
