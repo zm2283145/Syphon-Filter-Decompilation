@@ -3,6 +3,8 @@
   "scope": "Main executable core .text only; excludes overlays and data",
   "function_inventory": "config/retail_function_inventory.json",
   "original_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+  "prototype_text_start": "0x80014408",
+  "prototype_text_end_exclusive": "0x800FC8E4",
   "text_start": "0x8001457c",
   "text_end_exclusive": "0x801028a4",
   "text_size": 975656,
@@ -8459,6 +8461,23 @@
       ],
       "target_sha256": "b681c1632f2c2240863f727d93452ddb03feef618688950ecfde128120634f59",
       "prototype": "0x800578D4"
+    },
+    {
+      "name": "SfTextLookupStringHandle",
+      "address": "0x80083584",
+      "size": 68,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "bdd197fb2c9d9eceb643eff4c14e71dbd02995e142df3beb5d41a6d4978435e1"
+    },
+    {
+      "name": "TextStringMakeNoise",
+      "address": "0x800861AC",
+      "size": 92,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "4857944398eba49b4bced68b5189098000eb1e0519462497ed53518f6dd36969",
+      "prototype": "0x80085118",
+      "prototype_size": 96,
+      "prototype_target_sha256": "c876fe31e25b079647576f52f173669b76e46a1b49748646341648469ae50ec1"
     }
   ],
   "external_functions": [
@@ -13852,6 +13871,17 @@
       "size": 16,
       "access_width": 4,
       "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "sf_text_string_records",
+      "original_name": null,
+      "address": "0x80120A98",
+      "prototype": "0x80120BE0",
+      "size": 1120,
+      "prototype_view_size": 1400,
+      "access_width": 1,
+      "identity_evidence": "US handle lookup computes a 28-byte stride and accepts 40 slots. The prototype TextStringMakeNoise directly indexes 50 records of the same stride and updates the same flag at offset 20.",
+      "inferred_type": "Authored byte-array view of string records. Original type and variable names unknown."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

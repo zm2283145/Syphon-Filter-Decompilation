@@ -92,7 +92,7 @@ static __inline uint32 sf_subway2_b2_call8(uint32 target, uint32 argc, uint32 a,
 #endif
 #endif
 
-/* Call boundaries: prototype SIPHON.MAP ObjectInvisibleMatchToRefID/TextStatusMessage; sub_8006C620/sub_800861AC have no MAP counterpart. */
+/* Prototype MAP names ObjectInvisibleMatchToRefID, TextStatusMessage and TextStringMakeNoise (retail 0x800861AC). */
 #ifdef SF_PS1_MATCHING
 extern sint32 ObjectInvisibleMatchToRefID(sint16 ref, sint32 cls);
 extern void sub_8006C620(sint32 a, sint32 b, sint32 c);

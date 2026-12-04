@@ -4595,20 +4595,8 @@ uint32 sf_TextSetWindowJustification(uint8 window, sint32 mode)
 
 uint32 sub_800861AC(uint16 item, uint8 enabled)
 {
-    uint32 object, result;
     FUNCTION_MARKER(0x800861ACu, "SCUS_942.40");
-    object = sub_80083584(item);
-    result = enabled;
-    if (object)
-    {
-        result = r_u8(object + 20u);
-        if (enabled)
-            result |= 4u;
-        else
-            result &= 0xFBu;
-        w_u8(object + 20u, (uint8)result);
-    }
-    return result;
+    return sf_TextStringMakeNoise(item, enabled);
 }
 
 /* sub_80085EB0 moved unchanged to s/text.c; direct compiled assertion path. */
