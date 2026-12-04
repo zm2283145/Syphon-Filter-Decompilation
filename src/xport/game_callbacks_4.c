@@ -116,7 +116,7 @@ sint32 sf_EGSDisplayBuildPoly4G(uint32 a1, sint32 a2, sint32 a3, sint32 a4, sint
 sint32 sf_EGSDisplayBuildLineG(uint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 a9);
 sint32 sf_EGSDisplayBuildLineF(uint32 a1, sint32 a2, sint32 a3, sint32 a4);
 sint32 sf_EGSDisplayAddAnim(sint32 a1, sint32 a2);
-sint32 sub_800C8218(sint32 a1, uint32 a2);
+sint32 sf_EGSDisplayDeleteAnim(sint32 a1, uint32 a2);
 sint32 sf_EGSDisplayClear(void);
 void sf_EGSDisplayRegisterSectorFaceCollisionArray(sint32 a1);
 sint32 sf_EGSDisplayFindSectorWithLight(uint32 object, sint32 identity);
@@ -655,7 +655,7 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800C8218u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_800C8218((sint32)args[0], (uint32)args[1]);
+        *result = (uint32)sf_EGSDisplayDeleteAnim((sint32)args[0], (uint32)args[1]);
         return 1;
     case 0x800C82B8u:
         *result = (uint32)sf_EGSDisplayClear();

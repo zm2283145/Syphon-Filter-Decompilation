@@ -246,7 +246,7 @@ sint32 sf_EGSGeometry_AngleToVectorYX(sint32 a1, uint32 a2);
 sint32 sub_80030EEC(sint32 a1);
 void sub_80086050(uint32 head);
 sint32 sf_MovementBasicInfoReset(uint32 a1, uint32 a2);
-sint32 sub_800C8218(sint32 a1, uint32 a2);
+sint32 sf_EGSDisplayDeleteAnim(sint32 a1, uint32 a2);
 uint32 sub_8002833C(sint32 a1, sint32 a2, sint32 a3, sint32 a4);
 sint32 sf_LevelLoadHMD(uint32 a1, sint32 a2, sint32 a3);
 sint32 sf_MovementGobjGetPosition(sint32 a1, uint32 a2);

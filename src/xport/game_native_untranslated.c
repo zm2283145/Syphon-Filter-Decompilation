@@ -5386,12 +5386,6 @@ sint32 sf_EGSGeometry_GetBoundingBox(uint32 a1, sint32 a2, uint32 a3)
     return 0;
 }
 
-uint32 sf_EGSGeometry_GetBoxPoints(void)
-{
-    fprintf(stderr, "Untranslated native boundary sub_800E29B0 (SCUS_942.40)\n");
-    abort();
-}
-
 uint32 sf_SsSepPause(void)
 {
     fprintf(stderr, "Untranslated native boundary sub_800F58E8 (SCUS_942.40)\n");

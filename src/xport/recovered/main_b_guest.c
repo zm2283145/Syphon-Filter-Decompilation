@@ -4229,3 +4229,36 @@ sint32 sf_EGSGeometry_ReverseTransformRay(uint32 input, uint32 matrix, uint32 ou
     sf_EGSGeometry_ReverseTransformSegment(input, matrix, output);
     return 0;
 }
+
+sint32 sf_EGSGeometry_GetBoxPoints(uint32 box, uint32 points, uint32 matrix)
+{
+    FUNCTION_MARKER(0x800E29B0u, "SCUS_942.40");
+    if (box == 0u || points == 0u)
+        return 1;
+    return EGSGeometry_GetBoxPoints(SF_DRAFT_PTR(sint32, box),
+                                    SF_DRAFT_PTR(SfRotAngles, points),
+                                    matrix == 0u ? NULL : SF_DRAFT_PTR(SfMatrix32, matrix));
+}
+
+sint32 sf_EGSDisplayDeleteAnim(sint32 display, uint32 animation)
+{
+    uint32 definition, flags, list, active;
+
+    FUNCTION_MARKER(0x800C8218u, "SCUS_942.40");
+    if (*SF_DRAFT_PTR(uint32, (uint32)display + 20u) != 0u)
+        return 0;
+    if (animation == 0u)
+        return 1;
+    definition = *SF_DRAFT_PTR(uint32, animation + 16u);
+    flags = *SF_DRAFT_PTR(uint32, definition + 40u);
+    list = *SF_DRAFT_PTR(uint32, animation);
+    if (list != 0u) {
+        if (flags & 0x400000u) {
+            while ((active = (uint32)sf_EGSDisplayGetHA((sint32)animation, -1)) != 0u)
+                sf_EGSDisplayHAStop((sint32)animation, *SF_DRAFT_PTR(sint16, active + 4u));
+        }
+        sf_EGSListRemove((uint32)display + 140u, *SF_DRAFT_PTR(uint32, animation));
+        *SF_DRAFT_PTR(uint32, animation) = 0u;
+    }
+    return 0;
+}

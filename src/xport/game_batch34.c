@@ -51,10 +51,10 @@ sint32 sub_80081E20(uint32 a1)
     int result;
 
     v2 = (*SF_DRAFT_PTR(uint32, SF_ADDR_gSniperCam));
-    sub_800C8218((*SF_DRAFT_PTR(uint32, (*SF_DRAFT_PTR(uint32, SF_ADDR_gCamera)))), sf_draft_guest_address(a1_view));
+    sf_EGSDisplayDeleteAnim((*SF_DRAFT_PTR(uint32, (*SF_DRAFT_PTR(uint32, SF_ADDR_gCamera)))), sf_draft_guest_address(a1_view));
     result = *a1_view;
     if (*a1_view)
-        return sub_800C8218(v2, sf_draft_guest_address(a1_view));
+        return sf_EGSDisplayDeleteAnim(v2, sf_draft_guest_address(a1_view));
     return result;
 }
 

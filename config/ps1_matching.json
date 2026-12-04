@@ -36,6 +36,20 @@
   "assembler_version": "2.77",
   "functions": [
     {
+      "name": "EGSDisplayDeleteAnim",
+      "address": "0x800C8218",
+      "size": 160,
+      "target_sha256": "90b5f43e6bff475296b6d38c4148960846d26b71687a2f3912171713b4486075",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "EGSGeometry_GetBoxPoints",
+      "address": "0x800E29B0",
+      "size": 808,
+      "target_sha256": "881b5debd48db6a320f53532d984790762ad54020f0f23fda15a5ffd859e1b2c",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
       "name": "EGSGeometry_ReverseTransformRay",
       "address": "0x800E25B4",
       "size": 32,
@@ -8553,6 +8567,18 @@
     }
   ],
   "external_functions": [
+    {
+      "name": "ScaleMatrix",
+      "address": "0x800EB5D4",
+      "status": "unverified dependency",
+      "identity_evidence": "BoxPoints call at 0x800E2AD0. Callee scales the three matrix columns with signed 12-bit fractional shifts."
+    },
+    {
+      "name": "ApplyMatrixSV",
+      "address": "0x800EB544",
+      "status": "unverified dependency",
+      "identity_evidence": "BoxPoints call at 0x800E2A10. Callee loads rotation into the GTE, applies it to an SVECTOR and returns the saturated short-vector result."
+    },
     {
       "name": "SsSetStereo",
       "address": "0x800FDB84",

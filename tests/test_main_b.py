@@ -129,3 +129,33 @@ def test_release_xa_clears_only_the_first_matching_slot(native, guest_globals):
     assert list(slots) == initial
     dispatch(native, address, [block])
     assert list(slots) == [initial[0], 0, 0, block, initial[4], 0]
+
+@pytest.mark.parametrize("rotated", [False, True])
+def test_geometry_box_corners_and_padding(native, sandbox, rotated):
+    address, _ = sandbox
+    box, points, matrix = address + 64, address + 128, address + 256
+    minimum, maximum = (-5, 2, 8), (11, 6, 18)
+    native_get = native.EGSGeometry_GetBoxPoints
+    native_get.argtypes = [ctypes.c_void_p] * 3
+    native_get.restype = ctypes.c_int32
+    identity = native.sf_test_sdk_rotation_identity_address
+    identity.restype = ctypes.c_size_t
+    identity_address = identity()
+    previous_identity = ctypes.string_at(identity_address, 32)
+    rotation = (0, -4096, 0, 4096, 0, 0, 0, 0, 4096)
+    unit = (4096, 0, 0, 0, 4096, 0, 0, 0, 4096)
+    try:
+        ctypes.memmove(identity_address, struct.pack("<10h3i", *unit, 0, 0, 0, 0), 32)
+        ctypes.memmove(box, struct.pack("<8i", *minimum, 0, *maximum, 0), 32)
+        ctypes.memmove(matrix, struct.pack("<10h3i", *rotation, 0, 3, 4, 5), 32)
+        for invoke in (native_get, lambda *args: dispatch(native, 0x800E29B0, args)):
+            assert invoke(0, points, 0) == 1
+            assert invoke(box, 0, 0) == 1
+            ctypes.memset(points, 0x5A, 64)
+            assert invoke(box, points, matrix if rotated else 0) == 0
+            for corner in range(8):
+                x, y, z = [maximum[j] if corner & (1 << j) else minimum[j] for j in range(3)]
+                expected = (3 - y, 4 + x, 5 + z) if rotated else (x, y, z)
+                assert struct.unpack("<4h", ctypes.string_at(points + 8 * corner, 8)) == (*expected, 0x5A5A)
+    finally:
+        ctypes.memmove(identity_address, previous_identity, 32)

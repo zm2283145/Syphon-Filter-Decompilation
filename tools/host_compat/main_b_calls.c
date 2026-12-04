@@ -31,6 +31,38 @@ int32_t EGSFrameSetRotationMatrix(void *frame, void *reference, void *matrix) { 
 int32_t EGSFrameSetMatrix(void *frame, void *reference, void *matrix) { (void)frame; (void)reference; (void)matrix; main_b_calls++; return 0; }
 void SoundSeqCallback(int32_t a, int32_t b, int32_t c) { (void)a; (void)b; (void)c; main_b_calls++; }
 void EGSDisplayDraw(void) { main_b_calls++; }
+/* Host-side SDK dependencies for the retail box corner calculation. */
+SfRotAngles *ApplyMatrixSV(SfMatrix32 *matrix, SfRotAngles *input, SfRotAngles *output)
+{
+    const int16_t vector[3] = {input->vx, input->vy, input->vz};
+    int16_t result[3];
+    int row, axis;
+    for (row = 0; row < 3; ++row) {
+        SfVectorProduct64 sum = 0;
+        for (axis = 0; axis < 3; ++axis)
+            sum += (SfVectorProduct64)(int16_t)matrix->rotation[3 * row + axis] * vector[axis];
+        sum >>= 12;
+        result[row] = (int16_t)(sum > 32767 ? 32767 : sum < -32768 ? -32768 : sum);
+    }
+    output->vx = result[0];
+    output->vy = result[1];
+    output->vz = result[2];
+    return output;
+}
+
+SfMatrix32 *ScaleMatrix(SfMatrix32 *matrix, SfRotVec *scale)
+{
+    const uint32_t factor[3] = {(uint32_t)scale->vx, (uint32_t)scale->vy, (uint32_t)scale->vz};
+    int32_t shifted = 0;
+    int component;
+    for (component = 0; component < 9; ++component) {
+        uint32_t rotation = (uint32_t)(int32_t)(int16_t)matrix->rotation[component];
+        shifted = (int32_t)(rotation * factor[component % 3]) >> 12;
+        matrix->rotation[component] = (uint16_t)shifted;
+    }
+    matrix->padding_12 = (uint16_t)((uint32_t)shifted >> 16);
+    return matrix;
+}
 int32_t lastCounterTick;
 uint8_t HANG;
 int32_t HANGra;

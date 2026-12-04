@@ -55,7 +55,7 @@ sint32 sub_80045C04(sint32 a1)
     w_u32(0x8012B828u + 4u * count, 0xFFFFFFFFu);
     context = r_u32(context_slot);
     w_u32(0x80115FC0u, count - 1u);
-    return sub_800C8218((sint32)context, object);
+    return sf_EGSDisplayDeleteAnim((sint32)context, object);
 }
 
 /* sub_80032784 moved unchanged to s/target.c; direct compiled assertion path. */

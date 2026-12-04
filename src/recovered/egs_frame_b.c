@@ -786,3 +786,66 @@ int32_t EGSGeometry_ReverseTransformRay(const uint8_t *input, const SfFrame *mat
     EGSGeometry_ReverseTransformSegment(input, matrix, output);
     return 0;
 }
+
+int32_t EGSGeometry_GetBoxPoints(int32_t *box, SfRotAngles *points, SfMatrix32 *matrix)
+{
+    SfRotVec size;
+    SfMatrix32 m;
+    SfRotVec col;
+    SfRotAngles *p;
+    int i;
+
+    if (box == 0 || points == 0)
+        return 1;
+    points[0].vx = box[0];
+    points[0].vy = box[1];
+    points[0].vz = box[2];
+    if (matrix != 0) {
+        ApplyMatrixSV(matrix, points, points);
+        points[0].vx += matrix->translation[0];
+        points[0].vy += matrix->translation[1];
+        points[0].vz += matrix->translation[2];
+        size.vx = (int32_t)((uint32_t)box[4] - (uint32_t)box[0]);
+        size.vy = (int32_t)((uint32_t)box[5] - (uint32_t)box[1]);
+        size.vz = (int32_t)((uint32_t)box[6] - (uint32_t)box[2]);
+        m = *matrix;
+        ScaleMatrix(&m, &size);
+    } else {
+        m = gEGSIdentityMatrix;
+        size.vx = (int32_t)((uint32_t)box[4] - (uint32_t)box[0]);
+        size.vy = (int32_t)((uint32_t)box[5] - (uint32_t)box[1]);
+        size.vz = (int32_t)((uint32_t)box[6] - (uint32_t)box[2]);
+        m.rotation[0] = size.vx;
+        m.rotation[4] = size.vy;
+        m.rotation[8] = size.vz;
+    }
+    for (i = 1; i < 8; i++) {
+        p = &points[i];
+        *p = *points;
+        if (i & 1) {
+            col.vx = (int16_t)m.rotation[0];
+            col.vy = (int16_t)m.rotation[3];
+            col.vz = (int16_t)m.rotation[6];
+            p->vx += col.vx;
+            p->vy += col.vy;
+            p->vz += col.vz;
+        }
+        if (i & 2) {
+            col.vx = (int16_t)m.rotation[1];
+            col.vy = (int16_t)m.rotation[4];
+            col.vz = (int16_t)m.rotation[7];
+            p->vx += col.vx;
+            p->vy += col.vy;
+            p->vz += col.vz;
+        }
+        if (i & 4) {
+            col.vx = (int16_t)m.rotation[2];
+            col.vy = (int16_t)m.rotation[5];
+            col.vz = (int16_t)m.rotation[8];
+            p->vx += col.vx;
+            p->vy += col.vy;
+            p->vz += col.vz;
+        }
+    }
+    return 0;
+}

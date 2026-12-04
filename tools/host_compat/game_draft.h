@@ -684,6 +684,8 @@ sint32 sf_EGSDisplaySetupTransformLocalToScreen(sint32 a1, sint32 a2);
 uint32 sf_EGSDisplayAnimateHMD(uint32 arg0);
 uint32 sf_EGSDeviceGraphicsInit(uint32 width, uint32 height, uint32 mode);
 uint32 sf_EGSDeviceRender(void);
+sint32 sf_EGSDisplayDeleteAnim(sint32 display, uint32 animation);
+sint32 sf_EGSGeometry_GetBoxPoints(uint32 box, uint32 points, uint32 matrix);
 sint32 sf_EGSGeometry_ReverseTransformSegment(uint32 input, uint32 matrix, uint32 output);
 sint32 sf_EGSGeometry_TransformLine(uint32 input, uint32 matrix, uint32 output);
 sint32 sf_EGSGeometry_ReverseTransformLine(uint32 input, uint32 matrix, uint32 output);

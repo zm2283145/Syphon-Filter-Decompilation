@@ -8,7 +8,6 @@ uint32 sub_8006D3C8();
 /* TODO Resolve external dependency signatures */
 uint32 sub_800224AC();
 uint32 sub_80070F74(uint32 entity);
-uint32 sf_EGSGeometry_GetBoxPoints();
 
 sint32 sub_800769CC(sint32 a1, uint32 a2, uint32 a3)
 {

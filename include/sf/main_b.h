@@ -882,4 +882,8 @@ int32_t EGSGeometry_TransformLine(const uint8_t *input, SfMatrix32 *matrix, uint
 int32_t EGSGeometry_ReverseTransformLine(const uint8_t *input, const SfFrame *matrix, uint8_t *output);
 int32_t EGSGeometry_TransformRay(const uint8_t *input, SfMatrix32 *matrix, uint8_t *output);
 int32_t EGSGeometry_ReverseTransformRay(const uint8_t *input, const SfFrame *matrix, uint8_t *output);
+SfRotAngles *ApplyMatrixSV(SfMatrix32 *matrix, SfRotAngles *input, SfRotAngles *output);
+SfMatrix32 *ScaleMatrix(SfMatrix32 *matrix, SfRotVec *scale);
+SF_API int32_t EGSGeometry_GetBoxPoints(int32_t *box, SfRotAngles *points, SfMatrix32 *matrix);
+SF_API int32_t EGSDisplayDeleteAnim(uint8_t *display, uint8_t *animation);
 #endif
