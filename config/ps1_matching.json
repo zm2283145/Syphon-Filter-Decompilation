@@ -7738,6 +7738,38 @@
       ],
       "target_sha256": "9ba418dbafa34c02a39b1b5f5d6cb16a97f1969fe21889daad9a6883c0d4a45e",
       "prototype": "0x80075BF4"
+    },
+    {
+      "name": "MovementGobjReset",
+      "address": "0x80048628",
+      "size": 604,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "94731500446a66a5a6ebe43ee050d7d0262a690941d9e894c81fe6be1c3fc4d6",
+      "prototype": "0x80049164"
+    },
+    {
+      "name": "InterfaceCountdownDisplay",
+      "address": "0x8003FE58",
+      "size": 560,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "c0cbd0673709992940c9ebeaa8a7e512ba01f0dace63b96efb00d1a36db9dc4c",
+      "prototype": "0x80040264"
+    },
+    {
+      "name": "ParticleWood",
+      "address": "0x80051530",
+      "size": 340,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "b0d7a2e5a2960cb5ab8ea2cbe8cd48d7bd2fa93cf9baaee40cb56c8f110c1fa0",
+      "prototype": "0x80051F78"
     }
   ],
   "external_functions": [
@@ -9447,6 +9479,21 @@
       "name": "NPCNavigateActionPath",
       "address": "0x8005C2AC",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "TextReplaceString",
+      "address": "0x80086EA0",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "TextSetStringIntensity",
+      "address": "0x80086E44",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "iMovementGobjUpdateExtendedBodyInfo",
+      "address": "0x80048D58",
+      "status": "AUTHORED name (SF2 SYPHON.MAP iMovementGobjUpdateExtendedBodyInfo; static in SIPHON.MAP); callee binding for main-a reconstructions; reference only, no matching credit."
     }
   ],
   "global_pointer": "0x80115C68",
@@ -12570,6 +12617,30 @@
       "size": 4,
       "access_width": 4,
       "status": "AUTHORED word view of gameObjectsModelInfo (unsized declaration for lui-addressed access). Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfCountdownBlink",
+      "address": "0x80115F70",
+      "prototype": "0x8010F8E0",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfCountdownColorA",
+      "address": "0x80115F08",
+      "prototype": "0x8010F878",
+      "size": 3,
+      "access_width": 1,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfCountdownColorB",
+      "address": "0x80115F40",
+      "prototype": "0x8010F8B0",
+      "size": 3,
+      "access_width": 1,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

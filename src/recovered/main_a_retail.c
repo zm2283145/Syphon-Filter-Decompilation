@@ -6053,3 +6053,177 @@ int32_t LOSGetCameraBlocker(SfOffset4 *point, SfOffset4 *normal)
     }
     return 0;
 }
+
+/* MovementGobjReset: retail 0x80048628, 604 bytes; prototype 0x80049164 (SIPHON.MAP). */
+void MovementGobjReset(uint8_t *gobj, void *reset_view)
+{
+    typedef struct { uint32_t type; void *a; void *b; void *c; } SfMoveReset;
+    extern void EGSFrameSetOrientation(void *frame, int32_t mode, void *direction, int32_t roll);
+
+    extern void iMovementGobjUpdateExtendedBodyInfo(uint8_t *gobj);
+    SfMoveReset *reset = (SfMoveReset *)reset_view;
+    uint8_t *move;
+    uint8_t *frame;
+    int32_t pos[4];
+    int32_t ang[4];
+    int16_t mat[16];
+
+    if (gobj == 0 || *(uint8_t **)(gobj + 12) == 0)
+        return;
+    move = *(uint8_t **)(gobj + 12);
+    frame = *(uint8_t **)(*(uint8_t **)(gobj + 8) + 12);
+    switch (reset->type) {
+    case 0:
+        if (reset->a != 0)
+            EGSFrameSetMatrix(frame, 0, reset->a);
+        break;
+    case 1:
+        if (reset->a != 0)
+            EGSFrameSetPosition((SfFrame *)frame, 0, (const SfVector3 *)reset->a);
+        if (reset->b != 0)
+            EGSFrameSetRotationMatrix(frame, 0, reset->b);
+        break;
+    case 2:
+        if (reset->a != 0)
+            EGSFrameSetPosition((SfFrame *)frame, 0, (const SfVector3 *)reset->a);
+        if (reset->b != 0)
+            EGSFrameSetRotationYXZ(frame, 0, reset->b);
+        break;
+    case 3:
+        if (reset->a != 0)
+            EGSFrameSetPosition((SfFrame *)frame, 0, (const SfVector3 *)reset->a);
+        if (reset->b != 0)
+            EGSFrameSetOrientation(frame, 0, reset->b, (int32_t)(uintptr_t)reset->c);
+        break;
+    }
+    if (*(uint8_t **)(frame + 32) != 0)
+        EGSFrameUpdateHierarchy(frame);
+    pos[0] = *(int32_t *)(frame + 20);
+    pos[1] = *(int32_t *)(frame + 24);
+    pos[2] = *(int32_t *)(frame + 28);
+    pos[1] = -pos[1];
+    MovementBasicInfoReset((uint32_t)(uintptr_t)move, (uint32_t)(uintptr_t)pos);
+    mat[0] = ((int16_t *)frame)[0];
+    mat[1] = (int16_t)-((int16_t *)frame)[1];
+    mat[2] = ((int16_t *)frame)[2];
+    mat[3] = (int16_t)-((int16_t *)frame)[3];
+    mat[4] = ((int16_t *)frame)[4];
+    mat[5] = (int16_t)-((int16_t *)frame)[5];
+    mat[6] = ((int16_t *)frame)[6];
+    mat[7] = (int16_t)-((int16_t *)frame)[7];
+    mat[8] = ((int16_t *)frame)[8];
+    EGSGeometry_RotationMatrixToAngleYXZ(mat, ang);
+    MovementBasicInfoReset((uint32_t)(uintptr_t)(move + 128), (uint32_t)(uintptr_t)ang);
+    move[256] = 0;
+    iMovementGobjUpdateExtendedBodyInfo(gobj);
+    move[264] = 0;
+    *(int32_t *)(move + 404) = 0;
+    *(int32_t *)(move + 320) = 0;
+    *(int32_t *)(move + 324) = 0;
+    *(int32_t *)(move + 328) = 0;
+    *(int32_t *)(move + 336) = 0;
+    *(int32_t *)(move + 340) = 4096;
+    *(int32_t *)(move + 344) = 0;
+    *(uint32_t *)(move + 300) = 0x80000001;
+}
+
+/* InterfaceCountdownDisplay: retail 0x8003FE58, 560 bytes; prototype 0x80040264 (SIPHON.MAP). */
+void InterfaceCountdownDisplay(void)
+{
+    extern int32_t SfCountdownTimer;
+    extern uint16_t SfCountdownTextId;
+    extern int32_t SfCountdownState;
+    extern int32_t SfInterfaceMode;
+    extern int32_t SfCountdownBlink;
+    extern uint8_t SfCountdownColorA[3];
+    extern uint8_t SfCountdownColorB[3];
+    extern int32_t TextReplaceString(uint16_t id, char *text);
+    extern void TextSetStringIntensity(uint16_t id, uint8_t r, uint8_t g, uint8_t b);
+    char text[9];
+    int32_t minutes;
+    int32_t seconds;
+    int32_t ticks;
+
+    if (SfCountdownTimer > 0) {
+        minutes = SfCountdownTimer / 1200;
+        seconds = SfCountdownTimer % 1200;
+        ticks = seconds % 20 / 3;
+        seconds = seconds / 20;
+        if (ticks == 0 && seconds == 0) {
+            SfCountdownBlink = 0;
+        } else {
+            int32_t blink = SfCountdownBlink;
+            SfCountdownBlink = blink - 7;
+            if (SfCountdownBlink < 0)
+                SfCountdownBlink = blink + 3;
+        }
+    } else {
+        SfCountdownBlink = 0;
+        minutes = 0;
+        seconds = 0;
+        ticks = 0;
+    }
+    text[0] = (char)(minutes / 10 + '0');
+    text[1] = (char)(minutes % 10 + '0');
+    text[2] = ':';
+    text[3] = (char)(seconds / 10 + '0');
+    text[4] = (char)(seconds % 10 + '0');
+    text[5] = ':';
+    text[6] = (char)(ticks + '0');
+    text[7] = (char)(SfCountdownBlink + '0');
+    text[8] = 0;
+    SfCountdownTextId = (uint16_t)TextReplaceString(SfCountdownTextId, text);
+    if (minutes > 0) {
+        if (SfCountdownState != 2) {
+            SfCountdownState = 2;
+            if (SfInterfaceMode == 1)
+                TextSetStringIntensity(SfCountdownTextId, (uint8_t)(SfCountdownColorA[0] + 20), (uint8_t)(SfCountdownColorA[1] + 30), (uint8_t)(SfCountdownColorA[2] + 40));
+            else
+                TextSetStringIntensity(SfCountdownTextId, SfCountdownColorB[0], SfCountdownColorB[1], SfCountdownColorB[2]);
+        }
+    } else if (SfCountdownState != 1) {
+        SfCountdownState = 1;
+        TextSetStringIntensity(SfCountdownTextId, 192, 80, 96);
+    }
+}
+
+/* ParticleWood: retail 0x80051530, 340 bytes; prototype 0x80051F78 (SIPHON.MAP). */
+uint8_t *ParticleWood(int32_t unused, const SfOffset4 *point, const SfVector3 *normal, uint32_t color)
+{
+    extern int32_t gParticleSmokeSize;
+    extern uint8_t *ParticlePoolAllocate(int32_t count, int32_t flags);
+    extern void ParticleStart(uint8_t *particle, int32_t count);
+    extern int rand(void);
+    SfOffset4 n;
+    uint8_t *particle;
+    (void)unused;
+    ParticleInitEmitterPoint(point);
+    GTEMath_VectorNormal((uint32_t)(uintptr_t)normal, (uint32_t)(uintptr_t)&n);
+    ParticleInitEmitterPoint(point);
+    ParticleInitLifeColorFade(5, color);
+    gParticleSmokeSize = 32;
+    ParticleInitNegativeDirection((const SfVector3 *)&n, 32767, 0);
+    particle = ParticlePoolAllocate(8, 0);
+    if (particle != 0) {
+        particle[35] = 3;
+        *(int32_t *)(particle + 44) = 7;
+        *(int16_t *)(particle + 28) = 0;
+        *(int16_t *)(particle + 26) = 0;
+        *(int32_t *)(particle + 48) = 3;
+        ParticleStart(particle, 8);
+        ParticleInitAngle(1365, 0, 255);
+        ParticleInitLifeColorFade(10, color);
+        ParticleInitNegativeDirection((const SfVector3 *)&n, ((rand() & 3) << 16) | 0xfff, 0);
+        particle = ParticlePoolAllocate((rand() & 3) + 1, 0);
+        if (particle != 0) {
+            particle[35] = 10;
+            *(int16_t *)(particle + 26) = -10518;
+            *(int16_t *)(particle + 28) = 0;
+            *(int32_t *)(particle + 44) = 9;
+            *(int32_t *)(particle + 48) = 0;
+            ParticleStart(particle, (rand() & 3) + 1);
+            particle[36] = 3;
+        }
+    }
+    return particle;
+}

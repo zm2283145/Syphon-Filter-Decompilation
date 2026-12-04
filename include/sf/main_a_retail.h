@@ -219,6 +219,9 @@ SF_API extern uint8_t mCobjInfoAllocation[2300]; /* AUTHORED name */
 SF_API extern uint8_t gCobjDummySector_RotBox[64];
 SF_API extern int16_t pointActionMoveMode;
 SF_API extern int16_t SfNpcStrafeGobjId; /* AUTHORED name */
+SF_API extern int32_t SfCountdownBlink; /* AUTHORED name */
+SF_API extern uint8_t SfCountdownColorA[3]; /* AUTHORED name */
+SF_API extern uint8_t SfCountdownColorB[3]; /* AUTHORED name */
 SF_API void SYSGameInit(void);
 SF_API void SYSCameraInit(void);
 SF_API void * LevelSetEOLCallback(void * callback);
@@ -578,5 +581,11 @@ SF_API int32_t CobjInit(void);
 SF_API void NPCNavigateActionPath(uint8_t *obj);
 SF_API void NPCStrafeTowardPath(uint8_t *obj);
 SF_API int32_t LOSGetCameraBlocker(SfOffset4 *point, SfOffset4 *normal);
+SF_API void MovementGobjReset(uint8_t *gobj, void *reset_view);
+SF_API void InterfaceCountdownDisplay(void);
+SF_API uint8_t *ParticleWood(int32_t unused, const SfOffset4 *point, const SfVector3 *normal, uint32_t color);
+SF_API int32_t TextReplaceString(uint16_t id, char *text);
+SF_API void TextSetStringIntensity(uint16_t id, uint8_t r, uint8_t g, uint8_t b);
+SF_API void iMovementGobjUpdateExtendedBodyInfo(uint8_t *gobj); /* AUTHORED name (SF2 SYPHON.MAP) */
 
 #endif
