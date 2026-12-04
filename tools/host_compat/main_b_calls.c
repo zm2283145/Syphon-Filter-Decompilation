@@ -31,6 +31,7 @@ int32_t EGSFrameSetRotationMatrix(void *frame, void *reference, void *matrix) { 
 int32_t EGSFrameSetMatrix(void *frame, void *reference, void *matrix) { (void)frame; (void)reference; (void)matrix; main_b_calls++; return 0; }
 void SoundSeqCallback(int32_t a, int32_t b, int32_t c) { (void)a; (void)b; (void)c; main_b_calls++; }
 void EGSDisplayDraw(void) { main_b_calls++; }
+int32_t EGSFileAccess(SfFileR *file, uint32_t offset) { (void)file; (void)offset; main_b_calls++; return 0; }
 SfGabeCache sfGabeCache8;
 SfGabeEntry gGabeCacheEntry[1];
 uint8_t *sfMovieSavedBase;
@@ -190,7 +191,7 @@ void GsClearOt(int32_t a, int32_t b, void *ot) { (void)a; (void)b; (void)ot; mai
 void *EGSMemMalloc(int32_t size) { (void)size; main_b_calls++; return 0; }
 int32_t EGSFileClose(uint32_t *file) { (void)file; main_b_calls++; return 0; }
 void EGSFileStreamPause(int32_t pause) { (void)pause; main_b_calls++; }
-int32_t sub_800DEDB4(SfFileR *file) { (void)file; main_b_calls++; return 0; }
+int32_t fileSetCdLocation(SfFileR *file) { (void)file; main_b_calls++; return 0; }
 uint16_t *EGSDisplayGetSectorLightArray(int32_t sector) { (void)sector; main_b_calls++; return 0; }
 uint8_t sf_counter_lock;
 void *sf_counter_list;

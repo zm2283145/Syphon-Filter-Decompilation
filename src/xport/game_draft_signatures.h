@@ -563,7 +563,7 @@ sint32 sub_80091AF0(sint16 entity, sint32 status);
 uint32 sub_800DE6E0(uint32 head, uint32 node);
 sint32 sub_800D3050(sint32 a1);
 uint32 sub_800671AC(void);
-sint32 sub_800DEDB4(sint32 a1);
+sint32 sf_fileSetCdLocation(sint32 a1);
 sint32 sub_8006B868(void);
 sint32 sf_GameCameraSetModeDefault(unsigned __int8 a1, sint32 a2, sint8 a3);
 sint32 sf_NPCLosToPCProcess(sint32 a1, sint32 a2);

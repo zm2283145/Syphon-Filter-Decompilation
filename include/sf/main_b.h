@@ -349,7 +349,7 @@ void GsSetView2(void *view);
 void GsClearOt(int32_t a, int32_t b, void *ot);
 void *EGSMemMalloc(int32_t size);
 void EGSFileStreamPause(int32_t pause);
-int32_t sub_800DEDB4(SfFileR *file);
+int32_t fileSetCdLocation(SfFileR *file);
 uint16_t *EGSDisplayGetSectorLightArray(int32_t sector);
 int32_t EGSMath_VectorScaleDownByPowerOf2(const int32_t *input, int32_t shift, int32_t *output);
 int32_t EGSGeometry_TransformSegment(const SfVector3 *segment, SfMatrix32 *matrix, SfVector3 *output);
@@ -405,7 +405,7 @@ void nullsub_10(void);
 int32_t sub_8008A3BC(int32_t a0, int32_t a1);
 int32_t sub_8008A3DC(int32_t a0, int32_t a1);
 int32_t sub_8008A3FC(int32_t a0, int32_t a1);
-void sub_8008B3F0(void);
+void sub_8008B3F0(void *object);
 void FriendlyGobjNegateFaceListYs(void *object);
 void sub_8008B410(void);
 SfMainBCallback SetLockedStringCallback(SfMainBCallback callback);
@@ -751,4 +751,22 @@ static inline void sfVectorDotFIX(const int32_t *a, const int32_t *b, int32_t *o
 int32_t EGSGeometry_VectorProjectOnUnitVector(const int32_t *vector, SfFixVector3 *unit, SfFixVector3 *output);
 int32_t EGSMathFIX_VectorModulus(int32_t *v, int32_t *out);
 void SetSoundNoteByID(int32_t id, int16_t a, int16_t b, int16_t c, int16_t d);
+/* AUTHORED helper for the Friendly prepare/revert pair: run fn on a GOBJ view whose animation is the camera's */
+static inline void sfFriendlyCameraFaceLists(SfCameraAnimView *anim, void (*fn)(void *))
+{
+    struct { uint8_t unknown_00[8]; void *anim_08; uint8_t unknown_0c[28]; } user;
+
+    if (anim->model_28 > 0x80000000u) {
+        user.anim_08 = anim;
+        fn(&user);
+    }
+}
+void FriendlyPreparePlayerAndCameraFaceListsBeforeUse(uint8_t collect);
+void FriendlyRevertPlayerAndCameraFaceListsAfterUse(void);
+int32_t EGSDeviceCdIsStreaming(uint8_t *streaming);
+int32_t EGSDevicePlatformInit(void);
+int32_t EGSMath_VectorApplyMatrix(const SfVector3 *input, SfMatrix32 *matrix, SfVector3 *output);
+int PClseek(int fd, int offset, int mode);
+extern const char SfEgsfileSourceFile[]; /* AUTHORED: "s/egsfile.c" assert file string */
+int32_t EGSFileAccess(SfFileR *file, uint32_t offset);
 #endif

@@ -104,7 +104,7 @@ sint32 sf_EGSFileSearchCD(sint32 a1, sint32 a2);
 sint32 sf_FileCloseFog(void);
 sint32 sub_800DEC7C(sint32 a1);
 uint32 sf_FindFreeFile(void);
-sint32 sub_800DEDB4(sint32 a1);
+sint32 sf_fileSetCdLocation(sint32 a1);
 sint32 sf_EGSFileOpen(sint32 a1, uint32 a2);
 sint32 sf_EGSFileRead(sint32 a1, sint32 a2, uint32 a3, uint32 a4);
 sint32 sf_EGSFileRewind(uint32 a1);
@@ -662,7 +662,7 @@ sint32 sf_callbacks_page_5(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800DEDB4u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_800DEDB4((sint32)args[0]);
+        *result = (uint32)sf_fileSetCdLocation((sint32)args[0]);
         return 1;
     case 0x800DEEF4u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);

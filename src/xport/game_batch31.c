@@ -1101,7 +1101,10 @@ sint32 sf_FriendlyPreparePlayerAndCameraFaceListsBeforeUse(uint32 a1)
     {
         sf_FriendlyGobjNegateFaceListYs(((*SF_DRAFT_PTR(uint32, SF_ADDR_gObjPlayer))));
         if ((uint8)a1)
-            sub_8008B3F0(((*SF_DRAFT_PTR(uint32, SF_ADDR_gObjPlayer))));
+        {
+            uint32 player = *SF_DRAFT_PTR(uint32, SF_ADDR_gObjPlayer);
+            (void)sf_draft_call(0x8008B3F0u, 1u, &player); /* sub_8008B3F0 */
+        }
     }
     result = (unsigned int)(*SF_DRAFT_PTR(uint32, 0x80128DE8u)) > 0x80000000;
     if ((unsigned int)(*SF_DRAFT_PTR(uint32, 0x80128DE8u)) > 0x80000000)

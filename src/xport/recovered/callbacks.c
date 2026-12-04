@@ -1600,6 +1600,32 @@ case 0x800D9DE4u:
         sf_SetSoundNoteByID((sint32)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3], (sint32)args[4]);
         if (result) *result = 0u;
         return 1;
+    case 0x8008B4E0u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_FriendlyPreparePlayerAndCameraFaceListsBeforeUse((uint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x8008B564u:
+        { uint32 value = (uint32)sf_FriendlyRevertPlayerAndCameraFaceListsAfterUse(); if (result) *result = value; }
+        return 1;
+    case 0x800D8B7Cu:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_EGSDeviceCdIsStreaming((uint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x800D8B94u:
+        { uint32 value = (uint32)sf_EGSDevicePlatformInit(); if (result) *result = value; }
+        return 1;
+    case 0x800DA004u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSMath_VectorApplyMatrix((uint32)args[0], (uint32)args[1], (uint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800DEDB4u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_fileSetCdLocation((sint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x800DEE4Cu:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = (uint32)sf_EGSFileAccess((uint32)args[0], (uint32)args[1]); if (result) *result = value; }
+        return 1;
     case 0x800D769Cu:
         (void)sf_EGSDeviceRender();
         if (result) *result = 0u;

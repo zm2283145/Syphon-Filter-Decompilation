@@ -36,6 +36,63 @@
   "assembler_version": "2.77",
   "functions": [
     {
+      "name": "EGSFileAccess",
+      "address": "0x800DEE4C",
+      "size": 168,
+      "target_sha256": "f75413415498626da40e9574e53fb7706fda4376f7ce41abe72fc92208d9bc48",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "fileSetCdLocation",
+      "address": "0x800DEDB4",
+      "size": 152,
+      "target_sha256": "348e25a0c2aaec6cad64ecb3f96b6a06f564929e5814a81efe2221126e803137",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSMath_VectorApplyMatrix",
+      "address": "0x800DA004",
+      "size": 124,
+      "target_sha256": "2cb203d37d57737901509d1363b5833889812bce899ec6c7073a443d1edbf9ce",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSDevicePlatformInit",
+      "address": "0x800D8B94",
+      "size": 8,
+      "target_sha256": "207819bf4ebe30789debac4affc1a07c833e14f530eef04dc87a6cf369209b43",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSDeviceCdIsStreaming",
+      "address": "0x800D8B7C",
+      "size": 24,
+      "target_sha256": "0dc043966b3879cfe9db7e5075ac2743f037810b28180aba1747dc08a6211a87",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "FriendlyRevertPlayerAndCameraFaceListsAfterUse",
+      "address": "0x8008B564",
+      "size": 88,
+      "target_sha256": "05a02a67eeb9e9908b15525d6e3f6014afd718a743a002b8947591df846559e5",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "FriendlyPreparePlayerAndCameraFaceListsBeforeUse",
+      "address": "0x8008B4E0",
+      "size": 132,
+      "target_sha256": "03b5b98502eedd6838cc5e499d6679892713abc1368d231ee251a637d5e54296",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
       "name": "iegsDisplay_800D40A4",
       "address": "0x800D40A4",
       "size": 5504,
@@ -7688,6 +7745,12 @@
   ],
   "external_functions": [
     {
+      "name": "PClseek",
+      "address": "0x800E3D80",
+      "status": "unverified dependency",
+      "identity_evidence": "SIPHON.MAP PClseek (PsyQ LIBSN; first routine of the SDK range in agents/_claims/SDK-RANGES.txt)"
+    },
+    {
       "name": "EGSDisplayCameraMalloc",
       "address": "0x800CAED0",
       "status": "unverified dependency",
@@ -7968,12 +8031,6 @@
       "address": "0x800D7614",
       "status": "unverified dependency",
       "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
-    },
-    {
-      "name": "sub_800DEDB4",
-      "address": "0x800DEDB4",
-      "status": "unverified dependency",
-      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)"
     },
     {
       "name": "EGSFileStreamPause",
@@ -9401,6 +9458,13 @@
   "global_pointer": "0x80115C68",
   "prototype_global_pointer": "0x8010F600",
   "global_symbols": [
+    {
+      "name": "SfEgsfileSourceFile",
+      "address": "0x800139D4",
+      "size": 12,
+      "identity_evidence": "AUTHORED name: \"s/egsfile.c\" assert file string used by EGSFileAccess (main-b; no data credit)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
     {
       "name": "gGabeCacheEntry",
       "address": "0x8013B948",

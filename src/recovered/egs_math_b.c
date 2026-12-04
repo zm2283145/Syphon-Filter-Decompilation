@@ -165,3 +165,14 @@ int32_t EGSMathFIX_VectorModulus(int32_t *v, int32_t *out)
     *out = t[0] + ((t[1] + t[2]) >> 2);
     return 1;
 }
+
+/* EGSMath_VectorApplyMatrix (SIPHON.MAP; SF2 EGSGeometry_TransformPoint source): rotate the vector by the matrix
+ * (ApplyMatrixLV) and add its translation. */
+int32_t EGSMath_VectorApplyMatrix(const SfVector3 *input, SfMatrix32 *matrix, SfVector3 *output)
+{
+    ApplyMatrixLV(matrix, input, output);
+    output->word[0] += matrix->translation[0];
+    output->word[1] += matrix->translation[1];
+    output->word[2] += matrix->translation[2];
+    return 0;
+}
