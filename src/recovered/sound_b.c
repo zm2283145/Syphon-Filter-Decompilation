@@ -154,3 +154,53 @@ void SetSoundNoteByID(int32_t id, int16_t a, int16_t b, int16_t c, int16_t d)
     if (block != 0)
         SetSoundNote(block, a, b, c, d);
 }
+
+/* StopAllSoundsInBlockByID / StopAllSoundsInBlockByNum (SIPHON.MAP): StopAllSoundsInBlock on the VAB block
+ * found by id, or held in gVabBlock[num] (no range check in SF1). */
+void StopAllSoundsInBlockByID(int32_t id)
+{
+    SfSoundBlock *block = (SfSoundBlock *)(uintptr_t)FindSoundBlockByID(id);
+
+    if (block != 0)
+        StopAllSoundsInBlock(block);
+}
+
+void StopAllSoundsInBlockByNum(uint32_t num)
+{
+    SfSoundBlock *block = (SfSoundBlock *)(uintptr_t)gVabBlock[num];
+
+    if (block != 0)
+        StopAllSoundsInBlock(block);
+}
+
+/* StopSoundByID / StopSoundByNum / GetSoundNoteByID / GetSoundNoteByNum (SIPHON.MAP): StopSound / GetSoundNote on
+ * the VAB block found by id or held in gVabBlock[num] (num < 16); a missing block reads as 0 (by id) or -1 (by num). */
+void StopSoundByID(int32_t id, int16_t sound)
+{
+    SfSoundBlock *block = (SfSoundBlock *)(uintptr_t)FindSoundBlockByID(id);
+
+    if (block != 0)
+        StopSound(block, sound);
+}
+
+void StopSoundByNum(uint32_t num, int16_t sound)
+{
+    if (num < 16 && gVabBlock[num] != 0)
+        StopSound((SfSoundBlock *)(uintptr_t)gVabBlock[num], sound);
+}
+
+int16_t GetSoundNoteByID(int32_t id, int16_t a, int16_t b)
+{
+    void *block = (void *)(uintptr_t)FindSoundBlockByID(id);
+
+    if (block == 0)
+        return 0;
+    return GetSoundNote(block, a, b);
+}
+
+int16_t GetSoundNoteByNum(uint32_t num, int16_t a, int16_t b)
+{
+    if (num < 16 && gVabBlock[num] != 0)
+        return GetSoundNote((void *)(uintptr_t)gVabBlock[num], a, b);
+    return -1;
+}

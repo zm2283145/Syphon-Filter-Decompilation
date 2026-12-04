@@ -36,6 +36,60 @@
   "assembler_version": "2.77",
   "functions": [
     {
+      "name": "GetSoundNoteByNum",
+      "address": "0x800C28A4",
+      "size": 92,
+      "target_sha256": "debcd22ef20eb5c81f3d7a525c6d32b76717141f9f2e0eaefefd9f3faedd921e",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "GetSoundNoteByID",
+      "address": "0x800C2844",
+      "size": 96,
+      "target_sha256": "fe8c95eb4da25c4543c2e89dd09a493cb9788a70d23e5b374f1c53c32b1ee2be",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "StopSoundByNum",
+      "address": "0x800C2A64",
+      "size": 68,
+      "target_sha256": "d38ac06dffeef546267d764dc3900766eebaa145c4eb80a1fd2f9588e128312d",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "StopSoundByID",
+      "address": "0x800C2A28",
+      "size": 60,
+      "target_sha256": "7251197113d41255c731850e5bb78d54ceb05c7c94d8e1ad4ca769185a938482",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "StopAllSoundsInBlockByNum",
+      "address": "0x800C2B48",
+      "size": 60,
+      "target_sha256": "6c1b617f1764ca7adbb79d1fcdc422a88d268101dd7947d02d2fda802c858938",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "StopAllSoundsInBlockByID",
+      "address": "0x800C2B18",
+      "size": 48,
+      "target_sha256": "845c4ce1a7c5a65734b0ef8752c120c06399a2929c5f04bf0e3f71f0c2cbb242",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
       "name": "EGSFileAccess",
       "address": "0x800DEE4C",
       "size": 168,

@@ -1626,6 +1626,34 @@ case 0x800D9DE4u:
         if (argc < 2u || args == NULL) return -2;
         { uint32 value = (uint32)sf_EGSFileAccess((uint32)args[0], (uint32)args[1]); if (result) *result = value; }
         return 1;
+    case 0x800C2B18u:
+        if (argc < 1u || args == NULL) return -1;
+        sf_StopAllSoundsInBlockByID((sint32)args[0]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x800C2B48u:
+        if (argc < 1u || args == NULL) return -1;
+        sf_StopAllSoundsInBlockByNum((uint32)args[0]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x800C2A28u:
+        if (argc < 2u || args == NULL) return -2;
+        sf_StopSoundByID((sint32)args[0], (sint32)args[1]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x800C2A64u:
+        if (argc < 2u || args == NULL) return -2;
+        sf_StopSoundByNum((uint32)args[0], (sint32)args[1]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x800C2844u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_GetSoundNoteByID((sint32)args[0], (sint32)args[1], (sint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800C28A4u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_GetSoundNoteByNum((uint32)args[0], (sint32)args[1], (sint32)args[2]); if (result) *result = value; }
+        return 1;
     case 0x800D769Cu:
         (void)sf_EGSDeviceRender();
         if (result) *result = 0u;

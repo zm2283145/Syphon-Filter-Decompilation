@@ -3587,3 +3587,74 @@ uint32 sf_EGSFileAccess(uint32 file, uint32 offset)
     }
     return 0u;
 }
+
+void sf_StopAllSoundsInBlockByID(sint32 id)
+{
+    uint32 block;
+
+    FUNCTION_MARKER(0x800C2B18u, "SCUS_942.40");
+    block = sf_FindSoundBlockByID(id);
+    if (block != 0u)
+        (void)sf_draft_call(0x800C2AA8u, 1u, &block); /* StopAllSoundsInBlock */
+}
+
+void sf_StopAllSoundsInBlockByNum(uint32 num)
+{
+    uint32 block;
+
+    FUNCTION_MARKER(0x800C2B48u, "SCUS_942.40");
+    block = SF_DRAFT_PTR(uint32, 0x801311B0u)[num]; /* gVabBlock */
+    if (block != 0u)
+        (void)sf_draft_call(0x800C2AA8u, 1u, &block); /* StopAllSoundsInBlock */
+}
+
+void sf_StopSoundByID(sint32 id, sint32 sound)
+{
+    uint32 args[2];
+
+    FUNCTION_MARKER(0x800C2A28u, "SCUS_942.40");
+    args[0] = sf_FindSoundBlockByID(id);
+    if (args[0] != 0u) {
+        args[1] = (uint32)(sint32)(sint16)sound;
+        (void)sf_draft_call(0x800C2900u, 2u, args); /* StopSound */
+    }
+}
+
+void sf_StopSoundByNum(uint32 num, sint32 sound)
+{
+    uint32 args[2];
+
+    FUNCTION_MARKER(0x800C2A64u, "SCUS_942.40");
+    if (num < 16u && SF_DRAFT_PTR(uint32, 0x801311B0u)[num] != 0u) {
+        args[0] = SF_DRAFT_PTR(uint32, 0x801311B0u)[num]; /* gVabBlock */
+        args[1] = (uint32)(sint32)(sint16)sound;
+        (void)sf_draft_call(0x800C2900u, 2u, args); /* StopSound */
+    }
+}
+
+sint32 sf_GetSoundNoteByID(sint32 id, sint32 a, sint32 b)
+{
+    uint32 args[3];
+
+    FUNCTION_MARKER(0x800C2844u, "SCUS_942.40");
+    args[0] = sf_FindSoundBlockByID(id);
+    if (args[0] == 0u)
+        return 0;
+    args[1] = (uint32)(sint32)(sint16)a;
+    args[2] = (uint32)(sint32)(sint16)b;
+    return (sint32)(sint16)sf_draft_call(0x800C277Cu, 3u, args); /* GetSoundNote */
+}
+
+sint32 sf_GetSoundNoteByNum(uint32 num, sint32 a, sint32 b)
+{
+    uint32 args[3];
+
+    FUNCTION_MARKER(0x800C28A4u, "SCUS_942.40");
+    if (num < 16u && SF_DRAFT_PTR(uint32, 0x801311B0u)[num] != 0u) {
+        args[0] = SF_DRAFT_PTR(uint32, 0x801311B0u)[num]; /* gVabBlock */
+        args[1] = (uint32)(sint32)(sint16)a;
+        args[2] = (uint32)(sint32)(sint16)b;
+        return (sint32)(sint16)sf_draft_call(0x800C277Cu, 3u, args); /* GetSoundNote */
+    }
+    return -1;
+}

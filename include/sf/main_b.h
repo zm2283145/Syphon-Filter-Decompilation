@@ -769,4 +769,11 @@ int32_t EGSMath_VectorApplyMatrix(const SfVector3 *input, SfMatrix32 *matrix, Sf
 int PClseek(int fd, int offset, int mode);
 extern const char SfEgsfileSourceFile[]; /* AUTHORED: "s/egsfile.c" assert file string */
 int32_t EGSFileAccess(SfFileR *file, uint32_t offset);
+void StopAllSoundsInBlockByID(int32_t id);
+void StopAllSoundsInBlockByNum(uint32_t num);
+int16_t GetSoundNote(void *block, int16_t a, int16_t b);
+void StopSoundByID(int32_t id, int16_t sound);
+void StopSoundByNum(uint32_t num, int16_t sound);
+int16_t GetSoundNoteByID(int32_t id, int16_t a, int16_t b);
+int16_t GetSoundNoteByNum(uint32_t num, int16_t a, int16_t b);
 #endif
