@@ -8085,6 +8085,51 @@
       "compiler": "gcc-2.7.2-psx",
       "target_sha256": "f539052e3106aa45c044c901f7aa6664fb8864c5f48f1ac72cd2f311b3b89f1f",
       "prototype": "0x800466D0"
+    },
+    {
+      "name": "ParticleUpdateTracer",
+      "address": "0x800558C0",
+      "size": 524,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "d10695afe3e093b64b7d58af2e5aa98065ae185c19e671c7270dead5c22e3824",
+      "prototype": "0x8005732C"
+    },
+    {
+      "name": "iDamagePacketFree",
+      "address": "0x8006725C",
+      "size": 56,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "71f4c1ac357bd009b646d2efd65ecb62958a3a0882a5dae123d3c6f1938f3524",
+      "prototype": "0x800667C4"
+    },
+    {
+      "name": "DamagePacketUpdate",
+      "address": "0x80067294",
+      "size": 436,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerOffset,gameObjectsInfo"
+      ],
+      "target_sha256": "71a47228401e3e1ac5fd762349d3f7928c850a0782e86865b8e64b59058abf2a",
+      "prototype": "0x800667FC"
+    },
+    {
+      "name": "SfDamageGobjRelativePoint",
+      "address": "0x80067448",
+      "size": 156,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "d01230780120b7525e3e43e1fadbdb533e5cfda546aec09c03ee719f73ceefa6",
+      "prototype": "0x800669B0"
     }
   ],
   "external_functions": [
@@ -9842,6 +9887,11 @@
       "name": "rcos",
       "address": "0x800EA474",
       "status": "PsyQ libgte rcos (SIPHON.MAP); callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "DamageGobjCAS2",
+      "address": "0x80068770",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     }
   ],
   "global_pointer": "0x80115C68",
@@ -13252,6 +13302,22 @@
       "address": "0x8011C948",
       "prototype": "0x80118A58",
       "size": 32,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfTracerGroup",
+      "address": "0x801166E4",
+      "prototype": "0x80110068",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfDamagePacketList",
+      "address": "0x8011E680",
+      "prototype": "0x8011E8E8",
+      "size": 512,
       "access_width": 4,
       "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
     }

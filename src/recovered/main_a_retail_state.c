@@ -97,6 +97,8 @@ int32_t mBoneHitRight[4];
 int32_t mBoneHitLeft[4];
 int32_t mBoneHitFrontBack[4];
 int32_t SfWeaponGetTipM[8];
+uint8_t *SfTracerGroup;
+uint8_t SfDamagePacketList[512];
 void *losBlocker;
 void (*drawFunc[5])(void *);
 void (*updateFunc[9])(void *);
@@ -1052,6 +1054,26 @@ int32_t TextReplaceString(uint16_t id, char *text)
     args[0] = (uint32_t)id;
     args[1] = (uint32_t)(uintptr_t)text;
     return (int32_t)sf_draft_call(0x80086EA0u, 2u, args);
+}
+void EGSDisplayTransformWorldToScreen(void *world, void *screen)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)world;
+    args[1] = (uint32_t)(uintptr_t)screen;
+    (void)sf_draft_call(0x800C6EACu, 2u, args);
+}
+void DamageGobjCAS2(int32_t target, int32_t owner, int32_t type, int32_t part, int32_t damage, int32_t flag, void *pos, void *dir)
+{
+    uint32_t args[8];
+    args[0] = (uint32_t)target;
+    args[1] = (uint32_t)owner;
+    args[2] = (uint32_t)type;
+    args[3] = (uint32_t)part;
+    args[4] = (uint32_t)damage;
+    args[5] = (uint32_t)flag;
+    args[6] = (uint32_t)(uintptr_t)pos;
+    args[7] = (uint32_t)(uintptr_t)dir;
+    (void)sf_draft_call(0x80068770u, 8u, args);
 }
 void TextSetStringIntensity(uint16_t id, uint8_t r, uint8_t g, uint8_t b)
 {

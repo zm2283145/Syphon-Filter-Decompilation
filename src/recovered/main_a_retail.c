@@ -6686,3 +6686,165 @@ int32_t WeaponGetTip(uint8_t *gobj, int32_t *tip)
 #endif
     return 1;
 }
+
+/* ParticleUpdateTracer: retail 0x800558C0, 524 bytes; prototype 0x8005732C (SIPHON.MAP). */
+void ParticleUpdateTracer(uint8_t *tracers)
+{
+    typedef SfMainAParticle Particle;
+    typedef struct { int32_t x; int32_t y; int32_t z; } SfTracerVec;
+    extern Particle SfParticlePool[];
+    extern uint8_t *SfTracerGroup;
+    extern void ParticleFree(void *owner, void *particle, int32_t flags, int32_t index);
+    extern void EGSDisplayTransformWorldToScreen(void *world, void *screen);
+    SfTracerVec scr;
+    SfTracerVec tail;
+    int32_t index = *(int16_t *)(tracers + 30);
+    int32_t prev = 0;
+#define SF_FIX_SHR(v) ((v) >= 0 ? (v) >> 12 : -(-(v) >> 12))
+
+    while (index >= 0) {
+        uint8_t *p = (uint8_t *)&SfParticlePool[index];
+        int32_t next = ((Particle *)p)->next_26;
+        if (--*(int16_t *)(p + 36) == 0) {
+            ParticleFree(tracers, p, prev, index);
+        } else {
+            int32_t c;
+            tail.x = *(int16_t *)(p + 80);
+            tail.y = *(int16_t *)(p + 82);
+            tail.z = *(int16_t *)(p + 84);
+            EGSDisplayTransformWorldToScreen(p, &scr);
+            if (scr.z > 0) {
+                *(int32_t *)(p + 64) = (uint16_t)scr.x - (scr.y << 16);
+                EGSDisplayTransformWorldToScreen(&tail, &scr);
+                if (scr.z > 0) {
+                    *(int32_t *)(p + 56) = (uint16_t)scr.x - (scr.y << 16);
+                    {
+                        int32_t z = scr.z;
+                        int32_t b = *(int8_t *)(tracers + 38) - 16;
+                        c = (z >> 2) - (z >> 4);
+                        c += b;
+                    }
+                    if (c >= 0)
+                        *(int32_t *)(p + 44) = c;
+                    else
+                        *(int32_t *)(p + 44) = 0;
+                } else {
+                    *(int32_t *)(p + 64) = 0x04000400;
+                    *(int32_t *)(p + 56) = 0x04000400;
+                }
+            } else {
+                *(int32_t *)(p + 64) = 0x04000400;
+                *(int32_t *)(p + 56) = 0x04000400;
+            }
+            *(int32_t *)(p + 0) += *(int32_t *)(p + 16);
+            *(int16_t *)(p + 80) = (int16_t)(*(int16_t *)(p + 80) + *(int32_t *)(p + 16));
+            c = SF_FIX_SHR(*(int32_t *)(p + 20));
+            *(int32_t *)(p + 4) += c;
+            *(int16_t *)(p + 82) = (int16_t)(*(int16_t *)(p + 82) + c);
+            *(int32_t *)(p + 8) += *(int32_t *)(p + 24);
+            *(int16_t *)(p + 84) = (int16_t)(*(int16_t *)(p + 84) + *(int32_t *)(p + 24));
+            prev = index;
+        }
+        index = next;
+    }
+#undef SF_FIX_SHR
+    if (*(int16_t *)(tracers + 30) < 0)
+        SfTracerGroup = 0;
+}
+
+/* iDamagePacketFree: retail 0x8006725C, 56 bytes; AUTHORED name. */
+void iDamagePacketFree(uint8_t *packet, int32_t prev)
+{
+    extern uint8_t SfDamageInitByte_801167E0;
+    extern uint8_t SfDamagePacketList[];
+    if (prev != 16)
+        SfDamagePacketList[prev * 32 + 29] = packet[29];
+    else
+        SfDamageInitByte_801167E0 = packet[29];
+}
+
+/* DamagePacketUpdate: retail 0x80067294, 436 bytes; prototype 0x800667FC (SIPHON.MAP). */
+void DamagePacketUpdate(void)
+{
+    typedef struct SfDamagePacket {
+        int32_t x_00;
+        int32_t z_04;
+        int16_t y_08;
+        int16_t dir_0a[3];
+        int16_t target_10;
+        int16_t part_12;
+        int16_t owner_14;
+        int16_t type_16;
+        int32_t damage_18;
+        uint8_t timer_1c;
+        uint8_t next_1d;
+        uint8_t flag_1e;
+        uint8_t pad_1f;
+    } SfDamagePacket;
+    typedef struct SfDamageVec {
+        int32_t x;
+        int32_t y;
+        int32_t z;
+        int32_t pad;
+    } SfDamageVec;
+#ifdef SF_PS1_MATCHING
+    extern SfDamagePacket sfDamagePacketView[] __asm__("SfDamagePacketList");
+#else
+    SfDamagePacket *const sfDamagePacketView = (SfDamagePacket *)(void *)SfDamagePacketList;
+#endif
+    extern uint8_t SfDamageInitByte_801167E0;
+    extern int32_t gPlayerOffset;
+    extern void iDamageShowParticle(int32_t index, int32_t a1, int32_t effect, int32_t *pos, int32_t *dir);
+    extern void DamageGobjCAS2(int32_t target, int32_t owner, int32_t type, int32_t part, int32_t damage, int32_t flag,
+                               SfDamageVec *pos, SfDamageVec *dir);
+    extern void iDamagePacketFree(uint8_t *packet, int32_t prev);
+    SfDamageVec pos;
+    SfDamageVec dir;
+    int32_t prev = 16;
+    int32_t index = SfDamageInitByte_801167E0;
+
+    while (index != 16) {
+        SfDamagePacket *packet = &sfDamagePacketView[index];
+
+        if (--packet->timer_1c == 0) {
+            int32_t target;
+
+            pos.x = packet->x_00;
+            pos.y = packet->y_08;
+            pos.z = packet->z_04;
+            dir.x = packet->dir_0a[0];
+            dir.y = packet->dir_0a[1];
+            dir.z = packet->dir_0a[2];
+            target = packet->target_10;
+            if (target < 0) {
+                iDamageShowParticle(packet->owner_14, 0, packet->damage_18, (int32_t *)&pos, (int32_t *)&dir);
+            } else {
+                uint8_t *gobj = *(uint8_t **)((uint8_t *)&gameObjectsInfo[target] + 52);
+
+                if (**(int32_t **)(gobj + 8) != 0 || target == gPlayerOffset) {
+                    if (gobj[34] != 2 || (*(uint32_t *)(*(uint8_t **)(gobj + 28) + 32) & 0x200)) {
+                        DamageGobjCAS2(packet->target_10, packet->owner_14, packet->type_16, packet->part_12,
+                                       packet->damage_18, packet->flag_1e, &pos, &dir);
+                    }
+                }
+            }
+            iDamagePacketFree((uint8_t *)packet, prev);
+        } else {
+            prev = index;
+        }
+        index = packet->next_1d;
+    }
+}
+
+/* SfDamageGobjRelativePoint: retail 0x80067448, 156 bytes; AUTHORED name. */
+void SfDamageGobjRelativePoint(int32_t *point, uint8_t *gobj, int32_t *out)
+{
+    int32_t t[3];
+    t[0] = *(int32_t *)(*(uint8_t **)(*(uint8_t **)(gobj + 8) + 12) + 20);
+    t[1] = *(int32_t *)(*(uint8_t **)(*(uint8_t **)(gobj + 8) + 12) + 24);
+    t[2] = *(int32_t *)(*(uint8_t **)(*(uint8_t **)(gobj + 8) + 12) + 28);
+    t[1] = -t[1];
+    out[0] = point[0] - t[0];
+    out[1] = point[1] - t[1];
+    out[2] = point[2] - t[2];
+}

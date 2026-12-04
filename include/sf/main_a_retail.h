@@ -237,6 +237,8 @@ SF_API extern int32_t mBoneHitRight[4]; /* AUTHORED name */
 SF_API extern int32_t mBoneHitLeft[4]; /* AUTHORED name */
 SF_API extern int32_t mBoneHitFrontBack[4]; /* AUTHORED name */
 SF_API extern int32_t SfWeaponGetTipM[8]; /* AUTHORED name */
+SF_API extern uint8_t *SfTracerGroup; /* AUTHORED name */
+SF_API extern uint8_t SfDamagePacketList[512]; /* AUTHORED name */
 SF_API void SYSGameInit(void);
 SF_API void SYSCameraInit(void);
 SF_API void * LevelSetEOLCallback(void * callback);
@@ -611,5 +613,9 @@ SF_API void NPCRollTowardPath(uint8_t *obj);
 SF_API void NPCRollAwayFromPath(uint8_t *obj);
 SF_API int32_t PhysicsApplyFrictionToVelocity(int32_t friction, int32_t *vel, int32_t mode, int32_t *plane, int32_t *out);
 SF_API int32_t WeaponGetTip(uint8_t *gobj, int32_t *tip);
+SF_API void ParticleUpdateTracer(uint8_t *group);
+SF_API void iDamagePacketFree(uint8_t *packet, int32_t prev);
+SF_API void DamagePacketUpdate(void);
+SF_API void SfDamageGobjRelativePoint(int32_t *point, uint8_t *gobj, int32_t *out);
 
 #endif
