@@ -198,6 +198,11 @@ SF_API extern uint32_t SfWeaponPickupList[30]; /* AUTHORED name */
 SF_API extern uint8_t SfWeaponPickupFrames[1080]; /* AUTHORED name */
 SF_API extern uint8_t *SfWeaponPickupInfo[30]; /* AUTHORED name */
 SF_API extern int32_t SfWeaponPickupDefaultData; /* AUTHORED name */
+SF_API extern uint32_t SfRadarFramePolys[2][9]; /* AUTHORED name */
+SF_API extern uint32_t SfRadarBlipPolys[2][9]; /* AUTHORED name */
+SF_API extern uint32_t SfRadarCenterPoly[9]; /* AUTHORED name */
+SF_API extern uint32_t SfRadarLinePolys[5][6]; /* AUTHORED name */
+SF_API extern uint16_t SfStreamFlags; /* AUTHORED name */
 SF_API void SYSGameInit(void);
 SF_API void SYSCameraInit(void);
 SF_API void * LevelSetEOLCallback(void * callback);
@@ -470,7 +475,6 @@ SF_API void GameSysRequestMove(uint32_t gobj);
 SF_API void LevelZoom2(uint8_t *level);
 SF_API uint8_t CameraAccessFrameInfo(uint8_t *camera, int32_t frame, int32_t which, int32_t access);
 SF_API void GameCameraSetScrimScrollRate(int32_t rate);
-SF_API void TerrainZoom(uint8_t *level, uint32_t terrain);
 SF_API int32_t SfCameraAccessInfo(int32_t frame, uint8_t *info, int32_t access, uint8_t *current); /* AUTHORED name */
 SF_API void TargetAcquireNoneCAS(int16_t id, int32_t message);
 SF_API void NPCDeadContactTheLiving(uint8_t *dead);
@@ -517,5 +521,27 @@ SF_API int32_t WeaponGetSaveInfo(int16_t *data);
 SF_API void WeaponDrop(void *weapon, int32_t mode);
 SF_API int32_t WeaponRestoreSaveInfo(int16_t *data_words);
 SF_API void OuterProduct12(int32_t *a, int32_t *b, int32_t *out);
+SF_API void EGSGeometry_VectorRotateYXZ(void *v, void *angle, void *out);
+SF_API int32_t _LOSPointAlongAngleDirectionYXZ(void * los_view);
+SF_API int32_t _LOSGobjAlongAngleDirectionYXZ(void * los_view);
+SF_API void DamageDestroyAssociatedObjects(int16_t refID, int16_t damage, int16_t type);
+SF_API void iInterfaceRadarAdd(void);
+SF_API void ObjectUpdateAmbientSndObjectSetting(int32_t index, int32_t type);
+SF_API void SfObjectRestoreAnimRateCB(int32_t data);
+SF_API void SfNullObjDispatch(void);
+SF_API void WeaponUnlimitedAmmo(void);
+SF_API void WeaponTorchCASAnimCB(void);
+SF_API void SfTerrainZoomToSector(int32_t sector);
+SF_API void TerrainZoom(int32_t * position, int32_t sector);
+SF_API void TerrainZoomAndOrient(int32_t * position, void * orientation, int32_t sector);
+SF_API void JoystickGobjTeleport(void *gobj, int32_t *position, void *orientation, int32_t flags);
+SF_API void TerrainUpdateActivation(int32_t flag);
+SF_API void sub_80075E80(void); /* unnamed retail-only routine */
+SF_API void sub_80082724(void); /* unnamed retail-only routine */
+SF_API void LOSVerifyHits(void * los_view);
+SF_API void LOSSortHits(void);
+SF_API int32_t MovementGobjInit(uint8_t * gobj, void * matrix, void * rotation, void * position, uint8_t add);
+SF_API void MovementGobjReset(uint8_t *gobj, void *reset);
+SF_API void MovementAddGobj(uint8_t *gobj);
 
 #endif

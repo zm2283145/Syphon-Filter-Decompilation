@@ -58,6 +58,11 @@ uint32_t SfWeaponPickupList[30];
 uint8_t SfWeaponPickupFrames[1080];
 uint8_t *SfWeaponPickupInfo[30];
 int32_t SfWeaponPickupDefaultData;
+uint32_t SfRadarFramePolys[2][9];
+uint32_t SfRadarBlipPolys[2][9];
+uint32_t SfRadarCenterPoly[9];
+uint32_t SfRadarLinePolys[5][6];
+uint16_t SfStreamFlags;
 void *losBlocker;
 void (*drawFunc[5])(void *);
 void (*updateFunc[9])(void *);
@@ -301,12 +306,6 @@ void GobjLOSLoop(void * a0, int32_t a1, int32_t a2)
     args[1] = (uint32_t)(uintptr_t)a1;
     args[2] = (uint32_t)(uintptr_t)a2;
     (void)sf_draft_call(0x80077FD8u, 3u, args);
-}
-void LOSVerifyHits(void * a0)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    (void)sf_draft_call(0x8007903Cu, 1u, args);
 }
 void SysPostMessage(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6, int32_t a7)
 {
@@ -957,13 +956,6 @@ int32_t SfGameCameraModeRequest(uint8_t *enabled, int32_t mode, SfVector3 *posit
     args[3] = (uint32_t)extra;
     return (int32_t)sf_draft_call(0x80020990u, 4u, args);
 }
-void TerrainZoom(uint8_t *level, uint32_t terrain)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)(uintptr_t)level;
-    args[1] = (uint32_t)terrain;
-    (void)sf_draft_call(0x80082178u, 2u, args);
-}
 int32_t SfCameraAccessInfo(int32_t frame, uint8_t *info, int32_t access, uint8_t *current)
 {
     uint32_t args[4];
@@ -1079,4 +1071,52 @@ void OuterProduct12(int32_t *a, int32_t *b, int32_t *out)
     args[1] = (uint32_t)(uintptr_t)b;
     args[2] = (uint32_t)(uintptr_t)out;
     (void)sf_draft_call(0x800EBA78u, 3u, args);
+}
+void EGSGeometry_VectorRotateYXZ(void *v, void *angle, void *out)
+{
+    uint32_t args[3];
+    args[0] = (uint32_t)(uintptr_t)v;
+    args[1] = (uint32_t)(uintptr_t)angle;
+    args[2] = (uint32_t)(uintptr_t)out;
+    (void)sf_draft_call(0x800E098Cu, 3u, args);
+}
+void JoystickGobjTeleport(void *gobj, int32_t *position, void *orientation, int32_t flags)
+{
+    uint32_t args[4];
+    args[0] = (uint32_t)(uintptr_t)gobj;
+    args[1] = (uint32_t)(uintptr_t)position;
+    args[2] = (uint32_t)(uintptr_t)orientation;
+    args[3] = (uint32_t)flags;
+    (void)sf_draft_call(0x80039600u, 4u, args);
+}
+void TerrainUpdateActivation(int32_t flag)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)flag;
+    (void)sf_draft_call(0x80080930u, 1u, args);
+}
+void sub_80075E80(void)
+{
+    (void)sf_draft_call(0x80075E80u, 0u, NULL);
+}
+void sub_80082724(void)
+{
+    (void)sf_draft_call(0x80082724u, 0u, NULL);
+}
+void LOSSortHits(void)
+{
+    (void)sf_draft_call(0x80078DF4u, 0u, NULL);
+}
+void MovementGobjReset(uint8_t *gobj, void *reset)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)gobj;
+    args[1] = (uint32_t)(uintptr_t)reset;
+    (void)sf_draft_call(0x80048628u, 2u, args);
+}
+void MovementAddGobj(uint8_t *gobj)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)gobj;
+    (void)sf_draft_call(0x800489F8u, 1u, args);
 }
