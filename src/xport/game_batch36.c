@@ -1048,7 +1048,7 @@ uint32 sub_8001629C(void)
     sf_EGSDisplayDeleteMovie(v1);
     sub_800D7A28(384, 240);
     sf_EGSDeviceGraphicsSetColorMode(0);
-    sub_800CADE4(0, 0);
+    sf_EGSDisplayMovieMalloc(0, 0);
     sub_8013E8F4();
     sf_UnpauseTerrainStream();
     sf_UnpauseTerrainStream();

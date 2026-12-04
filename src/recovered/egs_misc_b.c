@@ -180,7 +180,7 @@ int32_t EGSFileRewind(SfFileR *file)
         EGSFileStreamPause(0);
     file->current = file->start;
     file->remain_10 = file->length_04;
-    return sub_800DEDB4(file);
+    return fileSetCdLocation(file);
 }
 
 int32_t EGSDeviceCounterSetPeriodicCallback(void *callback, int32_t period, SfCounterCallback **handle)
@@ -229,9 +229,9 @@ int32_t sub_8008A3FC(int32_t a0, int32_t a1)
     return sub_80089684(a0, a1, a1 + 432);
 }
 
-void sub_8008B3F0(void)
+void sub_8008B3F0(void *object)
 {
-    sub_80088244();
+    sub_80088244(object);
 }
 
 void FriendlyGobjNegateFaceListYs(void *object)
@@ -387,3 +387,67 @@ void sub_800C6264(void)
     SfWord_80116870 = SfRecords_80122328;
     SfWord_80116874 = SfRecords_80122328;
 }
+
+/* FriendlyPreparePlayerAndCameraFaceListsBeforeUse / FriendlyRevertPlayerAndCameraFaceListsAfterUse (SIPHON.MAP):
+ * negate (prepare) or restore (revert) the Y of the player's face lists and of the camera animation's model
+ * (gCameraAnim, when its model word is set) around friendly collision use; prepare optionally also collects the
+ * player's box faces (sub_8008B3F0, SIPHON.MAP FriendlyGobjCollectGameObjectBoxFaces by layout). */
+void FriendlyPreparePlayerAndCameraFaceListsBeforeUse(uint8_t collect)
+{
+    if (gObjPlayer != 0) {
+        FriendlyGobjNegateFaceListYs(gObjPlayer);
+        if (collect)
+            sub_8008B3F0(gObjPlayer);
+    }
+    sfFriendlyCameraFaceLists(&gCameraAnim, FriendlyGobjNegateFaceListYs);
+}
+
+void FriendlyRevertPlayerAndCameraFaceListsAfterUse(void)
+{
+    if (gObjPlayer != 0)
+        FriendlyGobjUnNegateFaceListYs(gObjPlayer);
+    sfFriendlyCameraFaceLists(&gCameraAnim, FriendlyGobjUnNegateFaceListYs);
+}
+
+/* fileSetCdLocation (SF2 SYPHON.MAP name; a static without a SIPHON.MAP entry): seek the CD to the file's
+ * location (CdlSetloc, then CdlSeekL when it is accepted), up to 10 tries; reports error 37 on failure.
+ * PS1-only body: the host keeps its native stub (tools/host_compat/main_b_calls.c). */
+#ifdef SF_PS1_MATCHING
+int32_t fileSetCdLocation(SfFileR *file)
+{
+    int32_t attempt = 0;
+    int32_t status = 0;
+
+    while (!status && attempt++ < 10) {
+        status = CdControl(2, (uint8_t *)file + 12, 0);
+        if (status == 1)
+            status = CdControl(21, 0, 0);
+    }
+    if (!status) {
+        sub_800DF43C(37);
+        return 37;
+    }
+    return 0;
+}
+#endif
+
+/* EGSFileAccess (SIPHON.MAP): position the file at byte offset (sector-aligned on CD): PC files (size word <= 0
+ * holds the negated PC handle) seek with PClseek; CD files set the current CD location to start + offset / 2048
+ * and the remaining length. PS1-only body (CD/PC SDK calls); the host keeps its native stub. */
+#ifdef SF_PS1_MATCHING
+int32_t EGSFileAccess(SfFileR *file, uint32_t offset)
+{
+    int32_t sector;
+
+    if (file->size_08 <= 0) {
+        PClseek(-file->size_08, offset, 0);
+    } else {
+        sector = CdPosToInt(&file->start);
+        if (offset & 0x7FF)
+            EGSDebugAssert(1, 0, SfEgsfileSourceFile, 204);
+        CdIntToPos(sector + (offset >> 11), (uint8_t *)&file->current);
+        file->remain_10 = file->length_04 - offset;
+    }
+    return 0;
+}
+#endif

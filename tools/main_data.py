@@ -17,6 +17,8 @@ import json
 from pathlib import Path, PurePosixPath
 import re
 
+from embedded_assets import noncode_ranges
+
 ROOT = Path(__file__).resolve().parents[1]
 HASH = re.compile(r'[0-9a-f]{64}\Z')
 NAME = re.compile(r'[A-Za-z_][A-Za-z_0-9]*\Z')
@@ -49,6 +51,8 @@ def load_main_data(config, root=ROOT, image=None):
     """Validate metadata ROM-free; with image, authenticate every range."""
     relative = config.get('main_data_inventory')
     if relative is None:
+        if config.get('text_data'):
+            raise ValueError('Data inside .text requires main data tracking')
         return None
     if not isinstance(relative, str) or '\\' in relative or '..' in PurePosixPath(relative).parts:
         raise ValueError('Unsafe main data inventory path')
@@ -62,7 +66,14 @@ def load_main_data(config, root=ROOT, image=None):
     if spec.get('original_executable_sha256') != config['original_executable_sha256']:
         raise ValueError('Main data inventory belongs to a different executable')
     text = (int(config['text_start'], 16), int(config['text_end_exclusive'], 16))
+    if 'text_data' in spec:
+        raise ValueError('Declare data inside .text in the main code configuration')
     claims, names = [], set()
+    if config.get('text_data'):
+        noncode_ranges(config)
+        spec['text_data'] = config['text_data']
+        claims.extend((_int(row['address']), _int(row['address']) + _int(row['size']))
+                      for row in spec['text_data'])
     for section in spec['sections']:
         name, address, size = section.get('name'), _int(section['address']), _int(section['size'])
         if name not in SECTIONS or name in names:
@@ -113,7 +124,7 @@ def load_main_data(config, root=ROOT, image=None):
     if image is not None:
         if hashlib.sha256(image).hexdigest() != spec['original_executable_sha256']:
             raise ValueError('Supply the hash-checked retail PS-X executable')
-        for row in spec['sections'] + objects:
+        for row in spec['sections'] + objects + spec.get('text_data', []):
             digest = row.get('sha256', row.get('target_sha256'))
             if hashlib.sha256(extract(image, _int(row['address']), _int(row['size']))).hexdigest() != digest:
                 raise ValueError('Original main data fingerprint mismatch: ' + row['name'])
@@ -153,6 +164,11 @@ def data_units(spec):
             cursor = address + size
         if cursor < end:
             units.append(gap(cursor, end))
+    for row in spec.get('text_data', []):
+        address = _int(row['address'])
+        units.append(dict(name=f'main_data/text_data/{address:08X}', section='.data', kind='data',
+                          address=address, size=_int(row['size']), recovered=False, objects=[],
+                          symbol=row['name']))
     return units
 
 

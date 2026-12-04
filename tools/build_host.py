@@ -10,6 +10,13 @@ from frame_matrix_profiles import frame_matrix_profile
 
 ROOT = Path(__file__).resolve().parents[1]
 
+# Host test hooks that stay in place when the real body is matched (integrator, 2026-12-03).
+# tools/host_compat/hog_sdk_dependencies.c owns sf_EGSFileOpen/Read/Close (hog hook kinds 6/4/5) and
+# tools/host_compat/game_control_calls.c owns EGSDisplayAddAnim/sf_EGSDisplayAddAnim (game-control hook
+# kind 5). The matched bodies are PS1 (ByteMatch) sources only: the host build drops them and never
+# selects their sf_ guest wrappers, so every hog/game-control test keeps its hook.
+HOST_TEST_HOOKS = frozenset({'EGSFileOpen', 'EGSFileRead', 'EGSFileClose', 'EGSDisplayAddAnim'})
+
 
 def write_generated(path, text):
     # Avoid truncating identical generated inputs while another process reads
@@ -123,7 +130,7 @@ def selected_bridge_source(out, stubbed=(), real_root0=False, root0_gte_contract
     if overlay_owners.keys() & (all_exact_names | overrides.keys() | production_behavior.keys()):
         raise ValueError('Overlay and core host classifications overlap')
     requested = exact_names | overrides.keys() | production_behavior.keys() | overlay_owners.keys()
-    requested -= {'sf_' + name for name in stubbed}
+    requested -= {'sf_' + name for name in set(stubbed) | HOST_TEST_HOOKS}
     requested.add('sf_recovered_callbacks')
     # Verified callers reach the retail-only PlayingXA guest body (main-b) directly and through the
     # sub_800C60B4 host alias; link it in every mode, including the prototype build.
@@ -302,11 +309,12 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
         if prototype and path.resolve() in retail_overlay_sources:
             continue
         text = path.read_text()
-        excluded = [f for f in functions(text) if f['name'] in stubbed]
+        excluded = [f for f in functions(text) if f['name'] in stubbed or f['name'] in HOST_TEST_HOOKS]
         if excluded:
             for fn in reversed(excluded):
                 text = text[:fn['start']] + text[fn['end']:]
-                removed.append(fn['name'])
+                if fn['name'] in stubbed:
+                    removed.append(fn['name'])
             target = out / path.name
             write_generated(target, text)
             sources.append(str(target))

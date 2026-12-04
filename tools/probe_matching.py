@@ -27,7 +27,7 @@ from organize_xport import functions
 
 PINNED_COMPILERS = ('gcc-2.7.2-cdk', 'gcc-2.7.2-psx')
 SAFE_COMPILER_FLAGS = frozenset({
-    '-mmips-as', '-mgas', '-O0', '-O1', '-O2', '-O3', '-G0', '-G8',
+    '-mmips-as', '-mgas', '-O0', '-O1', '-O2', '-O3', '-G0', '-G8', '-G16',
     '-fdelayed-branch', '-fno-delayed-branch',
     '-fschedule-insns', '-fno-schedule-insns',
     '-fschedule-insns2', '-fno-schedule-insns2',
@@ -73,7 +73,7 @@ def reviewed_flags(values, allowed, label):
         raise ValueError('Unreviewed ' + label + ' flag')
     if len(values) != len(set(values)):
         raise ValueError('Duplicate ' + label + ' flag')
-    families = [{'-O0', '-O1', '-O2', '-O3'}, {'-G0', '-G8'}, {'-mmips-as', '-mgas'}]
+    families = [{'-O0', '-O1', '-O2', '-O3'}, {'-G0', '-G8', '-G16'}, {'-mmips-as', '-mgas'}]
     families += [{f, '-fno-' + f[2:]} for f in SAFE_COMPILER_FLAGS if f.startswith('-f') and not f.startswith('-fno-')]
     if any(len(set(values) & group) > 1 for group in families):
         raise ValueError('Conflicting ' + label + ' flags')

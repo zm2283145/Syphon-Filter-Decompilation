@@ -21,6 +21,13 @@ def test_reviewed_matching_scheduler_flag_is_per_function_and_keeps_baseline():
     assert config['compiler_flags'] == ['-quiet','-O2','-G8','-mips1']
 
 
+def test_reviewed_small_data_threshold_flag_overrides_baseline_g8():
+    # -G16 makes cc1 treat 9..16-byte views as small (macro access) while GNU as keeps -G8.
+    config = dict(compiler_flags=['-quiet','-O2','-G8','-mips1'])
+    assert compiler_flags_for(config,dict(compiler_extra_flags=['-G16'])) == [*config['compiler_flags'],'-G16']
+    assert compiler_flags_for(config,dict(compiler_extra_flags=['-G8'])) == [*config['compiler_flags'],'-G8']
+
+
 @pytest.mark.parametrize('extra',[
     ['-fno-schedule-insns','-fno-schedule-insns'],
     ['-fno-schedule-insns2'], ['-O0'], ['-DSF_FAKE_TARGET'], ['-fno-schedule-insns',None],

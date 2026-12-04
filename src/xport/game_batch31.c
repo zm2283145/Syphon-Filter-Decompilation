@@ -578,7 +578,7 @@ sint32 sf_MovementGobjGetPosition(sint32 a1, uint32 a2)
     return 1;
 }
 
-sint32 sub_800D9738(uint32 a1, uint32 a2)
+sint32 sf_EGSMathFIX_VectorModulus(uint32 a1, uint32 a2)
 {
     FUNCTION_MARKER(0x800D9738u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -653,7 +653,7 @@ uint32 sub_800CCB40()
     (*SF_DRAFT_PTR(uint16, 0x80128DD4u)) = 0;
     (*SF_DRAFT_PTR(uint32, 0x80128DE8u)) = 0;
     (*SF_DRAFT_PTR(uint16, SF_ADDR_masterAnimCount)) = -1;
-    sub_800CBC7C();
+    sf_InitGabeDamage();
     sub_800D0000();
     return sub_800CCDA8();
 }
@@ -1101,7 +1101,10 @@ sint32 sf_FriendlyPreparePlayerAndCameraFaceListsBeforeUse(uint32 a1)
     {
         sf_FriendlyGobjNegateFaceListYs(((*SF_DRAFT_PTR(uint32, SF_ADDR_gObjPlayer))));
         if ((uint8)a1)
-            sub_8008B3F0(((*SF_DRAFT_PTR(uint32, SF_ADDR_gObjPlayer))));
+        {
+            uint32 player = *SF_DRAFT_PTR(uint32, SF_ADDR_gObjPlayer);
+            (void)sf_draft_call(0x8008B3F0u, 1u, &player); /* sub_8008B3F0 */
+        }
     }
     result = (unsigned int)(*SF_DRAFT_PTR(uint32, 0x80128DE8u)) > 0x80000000;
     if ((unsigned int)(*SF_DRAFT_PTR(uint32, 0x80128DE8u)) > 0x80000000)

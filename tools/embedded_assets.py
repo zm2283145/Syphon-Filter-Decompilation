@@ -1,5 +1,6 @@
 """Embedded non-code assets inside a configured main code scope (excluded from the denominator)."""
 import hashlib
+import re
 
 
 def _int(value):
@@ -23,9 +24,39 @@ def embedded_asset_ranges(config):
     return ranges
 
 
+def noncode_ranges(config):
+    """Return continuous non-code intervals, including tracked data inside .text."""
+    ranges = embedded_asset_ranges(config)
+    start, end = _int(config['text_start']), _int(config['text_end_exclusive'])
+    names = set()
+    for row in config.get('text_data', []):
+        if not config.get('main_data_inventory'):
+            raise ValueError('Data inside .text requires main data tracking')
+        name = row.get('name')
+        if (not isinstance(name, str) or not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*', name)
+                or name in names or not isinstance(row.get('sha256'), str)
+                or not re.fullmatch(r'[0-9a-f]{64}', row['sha256'])
+                or not isinstance(row.get('evidence'), str) or not row['evidence'].strip()):
+            raise ValueError('Data inside .text needs a unique name, SHA256 and reference evidence')
+        address, size = _int(row['address']), _int(row['size'])
+        if size <= 0 or address % 4 or size % 4 or not start <= address < address + size <= end:
+            raise ValueError('Data inside .text must be aligned and inside the code scope')
+        names.add(name)
+        ranges.append((address, address + size))
+    merged = []
+    for begin, stop in sorted(ranges):
+        if merged and begin < merged[-1][1]:
+            raise ValueError('Tracked non-code ranges overlap')
+        if merged and begin == merged[-1][1]:
+            merged[-1] = (merged[-1][0], stop)
+        else:
+            merged.append((begin, stop))
+    return merged
+
+
 def core_code_size(config):
-    """Main code denominator: the code scope minus documented embedded assets."""
-    return config['text_size'] - sum(b - a for a, b in embedded_asset_ranges(config))
+    """Main code denominator: the code scope minus assets and tracked inline data."""
+    return config['text_size'] - sum(b - a for a, b in noncode_ranges(config))
 
 
 def verify_embedded_assets(config, extract):
