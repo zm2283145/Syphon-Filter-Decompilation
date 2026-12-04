@@ -8176,6 +8176,30 @@
       ],
       "target_sha256": "b681c1632f2c2240863f727d93452ddb03feef618688950ecfde128120634f59",
       "prototype": "0x800578D4"
+    },
+    {
+      "name": "MovementGobjCrouchCAS",
+      "address": "0x8004BAA8",
+      "size": 256,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "24bde8fe8c4479536b7f46d2fa1aa8dce46260d9376081b46cb92b922e93cf9f",
+      "prototype": "0x8004C3A8"
+    },
+    {
+      "name": "debug",
+      "address": "0x8004BBA8",
+      "size": 8,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "prototype": "0x8004C4A4"
+    },
+    {
+      "name": "ObjectMatchToRefID",
+      "address": "0x8002A634",
+      "size": 336,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "bd7d5e9a8731728bc60836527027a7d04294ac9f31747154164566721abbfd64",
+      "prototype": "0x8002B668"
     }
   ],
   "external_functions": [
@@ -9953,6 +9977,11 @@
       "name": "LOSRotBoxV",
       "address": "0x80077278",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "sub_8008B164",
+      "address": "0x8008B164",
+      "status": "Unnamed main-b routine (inventory sub_8008B164) called by MovementGobjCrouchCAS; reference only, no matching credit."
     }
   ],
   "global_pointer": "0x80115C68",

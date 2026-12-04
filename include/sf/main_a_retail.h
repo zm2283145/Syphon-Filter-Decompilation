@@ -631,5 +631,8 @@ SF_API int32_t NPCFaceDirection(uint8_t *gobj, int32_t *target);
 SF_API uint32_t HMDLOSLoop(uint8_t *gobj);
 SF_API void NPCSetLOSFirstSeen(uint8_t *gobj, int32_t seen, int32_t arg);
 SF_API void ParticleUpdateFireLight(void);
+SF_API void MovementGobjCrouchCAS(int16_t id, int32_t action);
+SF_API void debug(void);
+SF_API uint8_t *ObjectMatchToRefID(int16_t refID, int16_t type);
 
 #endif

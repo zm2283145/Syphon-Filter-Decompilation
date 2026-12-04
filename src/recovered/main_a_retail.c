@@ -7066,3 +7066,56 @@ void ParticleUpdateFireLight(void)
 #undef SfFireLightParams
 #endif
 }
+
+/* MovementGobjCrouchCAS: retail 0x8004BAA8, 256 bytes; prototype 0x8004C3A8 (SIPHON.MAP). */
+void MovementGobjCrouchCAS(int16_t id, int32_t action)
+{
+    extern uint8_t sub_8008B164(uint8_t *gobj, int32_t a, int32_t b);
+    uint8_t *gobj = *(uint8_t **)((uint8_t *)&gameObjectsInfo[id] + 52);
+    int32_t state;
+
+    if (action == 78) {
+        if ((*(uint32_t **)(gobj + 16))[0] & 0x2) {
+            if (GameSysJoystickGetMode() != 6 && sub_8008B164(gobj, 3, 1))
+                CASRequestAction(id, 27);
+        } else if (!((*(uint32_t **)(gobj + 16))[0] & 0x100000)) {
+            CASRequestAction(id, 11);
+        }
+    } else {
+        state = *(int32_t *)(*(uint8_t **)(*(uint8_t **)(gobj + 12) + 408) + 60);
+        if (state == 5 || (uint32_t)(state - 8) < 2)
+            CASRequestAction(id, 78);
+    }
+}
+
+/* debug: retail 0x8004BBA8, 8 bytes; prototype 0x8004C4A4 (SIPHON.MAP). */
+void debug(void)
+{
+}
+
+/* ObjectMatchToRefID: retail 0x8002A634, 336 bytes; prototype 0x8002B668 (SIPHON.MAP). */
+uint8_t *ObjectMatchToRefID(int16_t refID, int16_t type)
+{
+    int32_t i;
+#ifdef SF_PS1_MATCHING
+    /* GNU statement expression: the original inlined a helper here (no SIPHON.MAP name). */
+#define SF_LEVEL_OBJECT_GOBJ_INACTIVE(index) ({ int16_t _i = (index); int16_t _r = 0; \
+    uint8_t *_g = *(uint8_t **)((uint8_t *)&gameObjectsInfo[_i] + 52); \
+    if (_g == 0 || *(int32_t *)(_g + 8) == 0) _r = 1; _r; })
+#else
+#define SF_LEVEL_OBJECT_GOBJ_INACTIVE(index) \
+    (*(uint8_t **)((uint8_t *)&gameObjectsInfo[(int16_t)(index)] + 52) == 0 || \
+     *(int32_t *)(*(uint8_t **)((uint8_t *)&gameObjectsInfo[(int16_t)(index)] + 52) + 8) == 0)
+#endif
+    for (i = 0; i < gLevelGameObjCount; i++) {
+        if (!SF_LEVEL_OBJECT_GOBJ_INACTIVE(i)
+            && ((i != 666) ? (type == gameObjectsModelInfo[gameObjectsInfo[i].definition_00].class_00) : (type == i))
+            && *(int32_t *)((uint8_t *)&gameObjectsInfo[i] + 48) == refID) {
+            uint8_t *gobj = *(uint8_t **)((uint8_t *)&gameObjectsInfo[i] + 52);
+            if (gobj != 0 && gobj[34] != 4)
+                return gobj;
+        }
+    }
+#undef SF_LEVEL_OBJECT_GOBJ_INACTIVE
+    return *(uint8_t **)((uint8_t *)&gameObjectsInfo[refID] + 52);
+}
