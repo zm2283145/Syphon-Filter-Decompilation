@@ -145,66 +145,11 @@ sint32 sub_800CD824(uint32 arg0)
     if (arg0)
     {
         if (v2)
-            return sub_800C8A9C((int)0x800CD824u, 2, (int)arg0);
+            return sf_EGSDisplayQueueInterrupt((int)0x800CD824u, 2, (int)arg0);
         else
             return (sint32)sf_draft_call(arg0, 0u, NULL);
     }
     return result;
-}
-
-// FUNCTION_MARKER 0x800C8BB0u 0x800c8bb0
-/* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-void sub_800C8BB0(uint8 a1)
-{
-    FUNCTION_MARKER(0x800C8BB0u, "SCUS_942.40");
-    int v1 = SF_DRAFT_GP;
-    int *v2;
-    int v3;
-    int v4;
-    int v5;
-    int *v6;
-    int v7;
-    int result;
-    uint32 callback;
-
-    v2 = SF_DRAFT_PTR(int, r_u32((v1 + 2148)));
-    v3 = (*SF_DRAFT_PTR(uint32, 0x8012D734u));
-    if (v2)
-    {
-        v4 = a1;
-        while (1)
-        {
-            v5 = *v2;
-            v6 = SF_DRAFT_PTR(int, v2[2]);
-            v7 = 666;
-            if (v4 || (result = *SF_DRAFT_PTR(_DWORD, (v5 + 8)), result == -524288000))
-            {
-                result = *SF_DRAFT_PTR(_DWORD, (v5 + 4)) - 1;
-                v7 = result;
-                *SF_DRAFT_PTR(_DWORD, (v5 + 4)) = result;
-            }
-            if (v7)
-                goto LABEL_9;
-            callback = r_u32((uint32)v5);
-            *SF_DRAFT_PTR(_DWORD, v5) = 0;
-            sf_EGSListRemove(0x801164CCu, sf_draft_guest_address(v2));
-            result = (*SF_DRAFT_PTR(uint32, 0x8012D734u));
-            v2 = v6;
-            if ((*SF_DRAFT_PTR(uint32, 0x8012D734u)) == v3)
-                break;
-        LABEL_10:
-            if (!v2)
-                return;
-        }
-        {
-            uint32 argument = r_u32((uint32)v5 + 8u);
-            sf_draft_call(callback, 1u, &argument);
-        }
-    LABEL_9:
-        v2 = v6;
-        goto LABEL_10;
-    }
-    return;
 }
 
 // FUNCTION_MARKER 0x80080674u 0x80080674
@@ -750,41 +695,6 @@ sint32 sf_InterfaceAnimate(void)
 
 // FUNCTION_MARKER 0x800DB558u 0x800db558
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-// FUNCTION_MARKER 0x800CBBD8u 0x800cbbd8
-/* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sf_EGSDisplayRegisterHMD(uint32 a1)
-{
-    uint32 index = 0u, total = 0u, entry, result;
-    sint32 count;
-    FUNCTION_MARKER(0x800CBBD8u, "SCUS_942.40");
-    count = r_s32(a1 + 4u);
-    entry = a1 + 4u * r_u32(a1 + 8u) + 36u;
-    if (count > 0)
-    {
-        do
-        {
-            uint32 amount = r_u32(entry + 8u);
-            uint32 stride = r_u32(entry);
-            ++index;
-            total += amount;
-            entry += stride;
-        } while ((sint32)index < count);
-    }
-    if ((sint32)r_s16(0x80116942u) < (sint32)total)
-        w_u16(0x80116942u, (uint16)total);
-    result = 15u;
-    if (r_u32(a1 + 4u) == 15u)
-    {
-        result = a1 + r_u32(a1 + 20u);
-        w_u32(result + 420u, (uint32)-51);
-        w_u32(result + 436u, (uint32)-10);
-        result = a1 + r_u32(a1 + 20u);
-        w_u32(result + 452u, (uint32)-20);
-        w_u32(result + 468u, 20u);
-    }
-    return (sint32)result;
-}
-
 // FUNCTION_MARKER 0x80031E7Cu 0x80031e7c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
 sint32 sub_80031E7C(void)

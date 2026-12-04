@@ -142,7 +142,7 @@ sint32 sub_80032BA8(sint16 a1, sint32 a2)
     if (a2 != 66)
         return sub_8003320C(v3, 2);
     *SF_DRAFT_PTR(_BYTE, (v2 + 580)) = 1;
-    return sub_800C8A9C(0x800329E8u, 5, sf_draft_guest_address(SF_DRAFT_PTR(uint32, 0x80115EACu)));
+    return sf_EGSDisplayQueueInterrupt(0x800329E8u, 5, sf_draft_guest_address(SF_DRAFT_PTR(uint32, 0x80115EACu)));
 }
 
 // FUNCTION_MARKER 0x8008BAB8u 0x8008bab8

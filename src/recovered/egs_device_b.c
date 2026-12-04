@@ -48,3 +48,77 @@ int32_t EGSDisplayProjectionAngleToDistance(int32_t angle, int32_t *distance)
     *distance = sf_EGSMathFIXDiv(width >= 0 ? width >> 1 : -(-width >> 1), (uint32_t)tangent);
     return 0;
 }
+
+/* EGSDeviceCounterUnsetPeriodicCallback (SIPHON.MAP; SF2 match): unlink a periodic counter callback node
+ * (next at +12) from sf_counter_list under the sf_counter_lock flag and poison its routine word (+4). */
+int32_t EGSDeviceCounterUnsetPeriodicCallback(int32_t *callback)
+{
+    int32_t *node;
+    int32_t *previous;
+    uint8_t saved;
+
+    if (callback == 0)
+        return 1;
+    node = (int32_t *)sf_counter_list;
+    saved = sf_counter_lock;
+    sf_counter_lock = 1;
+    previous = 0;
+    while (node && node != callback) {
+        previous = node;
+        node = (int32_t *)(uintptr_t)node[3];
+    }
+    if (node == 0) {
+        sf_counter_lock = saved;
+        return 1;
+    }
+    if (previous == 0)
+        sf_counter_list = (void *)(uintptr_t)node[3];
+    else
+        previous[3] = node[3];
+    node[1] = (int32_t)0xcacacaca;
+    sf_counter_lock = saved;
+    return 0;
+}
+
+/* EGSDeviceFrameRateLastNFrames (SIPHON.MAP): frames per second over the last n frames of the gFrameTicks
+ * ring (100 entries), capped at half the video rate (60 NTSC / 50 PAL). */
+uint32_t EGSDeviceFrameRateLastNFrames(int16_t n)
+{
+    int32_t index = gFrameTickCount - n;
+    uint32_t now = gFrameTicks[gFrameTickCount];
+    int32_t rate = GetVideoMode() ? 50 : 60;
+    uint32_t fps;
+
+    if (index < 0)
+        index += 100;
+    fps = (uint32_t)(n * rate) / (now - gFrameTicks[index]);
+    return (fps > (uint32_t)(rate >> 1)) ? (uint32_t)(rate >> 1) : fps;
+}
+
+/* EGSDeviceControllerRead (SIPHON.MAP; SF2/SF3 match plus SF1's debug assert): hand back the 60-byte
+ * gControllerInfo record of 'port' (asserts and returns 1 when port >= 8). */
+int32_t EGSDeviceControllerRead(void *out_arg, uint32_t port)
+{
+    typedef struct { uint8_t data[60]; } ControllerState;
+    ControllerState **out = out_arg;
+
+    if (port < 8) {
+        *out = &((ControllerState *)gControllerInfo)[port];
+        return 0;
+    }
+    EGSDebugAssert(1, 0, SfEgsdevSourceFile, 692);
+    return 1;
+}
+
+/* EGSDeviceControllerGetStatus (SIPHON.MAP): status byte (first byte) of the port's gControllerInfo record. */
+int32_t EGSDeviceControllerGetStatus(uint32_t port, uint8_t *status)
+{
+    typedef struct { uint8_t data[60]; } ControllerState;
+
+    if (port < 8) {
+        *status = ((ControllerState *)gControllerInfo)[port].data[0];
+        return 0;
+    }
+    EGSDebugAssert(1, 0, SfEgsdevSourceFile, 718);
+    return 1;
+}

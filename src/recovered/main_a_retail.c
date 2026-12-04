@@ -5006,7 +5006,7 @@ int32_t WeaponRestoreSaveInfo(int16_t *data_words)
     extern uint8_t gWeaponInfo[32];
     extern int32_t SfWeaponPickupDefaultData;
     extern int rand(void);
-    extern void OuterProduct12(int32_t *a, int32_t *b, int32_t *out);
+    extern void OuterProduct12(void *a, void *b, void *out);
     int32_t i;
     for (i = 0; i < 30; i++) {
         uint8_t *info = SfWeaponPickupInfo[i];

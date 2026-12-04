@@ -189,3 +189,254 @@ void EGSDisplayForceUpdate(uint8_t *anim)
 {
     anim[8] |= 0x80;
 }
+
+/* EGSDisplayFlashlightOn (SIPHON.MAP; SF2 match): add an idle, configured flashlight to gFlashlightList. */
+int32_t EGSDisplayFlashlightOn(uint32_t *light)
+{
+    if (light[0] != 0 || light[2] == 0)
+        return 0;
+    light[0] = EGSListAdd(gFlashlightList, (uint32_t)(uintptr_t)light);
+    return 1;
+}
+
+/* EGSDisplayIsFlashlightOn (SIPHON.MAP): a flashlight is on while it holds its list node. */
+int32_t EGSDisplayIsFlashlightOn(uint32_t *light)
+{
+    return light[0] != 0;
+}
+
+/* EGSDisplayQueueInterrupt (SIPHON.MAP; SF1 form of the SF2/SF3 match): queue a display-frame callback in the
+ * 12-entry gDisplayInterruptArray pool linked on gDisplayInterruptList, re-arm a queued (callback, argument) pair,
+ * or (delay 0) cancel it. */
+void EGSDisplayQueueInterrupt(uint32_t callback, int32_t delay, uint32_t argument)
+{
+    typedef struct { uint32_t callback; int32_t count; uint32_t arg; } DisplayInterrupt;
+    typedef struct InterruptNode { DisplayInterrupt *item; int32_t pad; struct InterruptNode *next; } InterruptNode;
+    InterruptNode *node = (InterruptNode *)gDisplayInterruptList;
+    DisplayInterrupt *slot;
+    int32_t i;
+
+    if (sfDisplayInterruptReset) {
+        int32_t offset;
+        for (offset = (int32_t)(11 * sizeof(DisplayInterrupt)); offset >= 0; offset -= (int32_t)sizeof(DisplayInterrupt))
+            *(uint32_t *)((uint8_t *)gDisplayInterruptArray + offset) = 0;
+        sfDisplayInterruptReset = 0;
+    }
+    for (; node != 0; node = node->next) {
+        DisplayInterrupt *item = node->item;
+        if (item->callback == callback && item->arg == argument) {
+            if (delay == 0) {
+                EGSListRemove((uint32_t *)sfDisplayInterruptListAddr, (uint32_t)(uintptr_t)node);
+                item->callback = 0;
+            } else
+                item->count = delay;
+            return;
+        }
+    }
+    if (delay == 0)
+        return;
+    for (i = 0; i < 12; i++) {
+        slot = &((DisplayInterrupt *)gDisplayInterruptArray)[i];
+        if (slot->callback == 0)
+            break;
+    }
+    if (i < 12) {
+        slot->callback = callback;
+        slot->count = delay;
+        slot->arg = argument;
+        EGSListAdd((uint32_t *)sfDisplayInterruptListAddr, (uint32_t)(uintptr_t)slot);
+    }
+}
+/* EGSDisplayCheckInterruptQueue (SIPHON.MAP): count down queued callbacks (every frame when forced, else only
+ * the 0xE0C00000 always-tick entries) and run each that reaches zero unless the level serial changed. */
+void EGSDisplayCheckInterruptQueue(uint8_t force)
+{
+    typedef struct { void (*callback)(int32_t); int32_t count; int32_t arg; } DisplayInterrupt;
+    typedef struct InterruptNode { DisplayInterrupt *item; int32_t pad; struct InterruptNode *next; } InterruptNode;
+    InterruptNode *node = (InterruptNode *)gDisplayInterruptList;
+    InterruptNode *next;
+    DisplayInterrupt *item;
+    void (*callback)(int32_t);
+    int32_t serial = sfCameraWord9C;
+    int32_t count;
+
+    while (node != 0) {
+        item = node->item;
+        next = node->next;
+        count = 666;
+        if (force || item->arg == (int32_t)0xE0C00000)
+            count = --item->count;
+        if (count == 0) {
+            callback = item->callback;
+            item->callback = 0;
+            EGSListRemove((uint32_t *)sfDisplayInterruptListAddr, (uint32_t)(uintptr_t)node);
+            if (sfCameraWord9C == serial)
+                callback(item->arg);
+        }
+        node = next;
+    }
+}
+
+/* EGSDisplayPacketAreaMalloc (SIPHON.MAP; SF2/SF3 match plus SF1's two asserts): take half of an 8-byte-rounded
+ * block from the end of each packet buffer (gPacketAreaSize / gPacketAreaSafeSize shrink, gPacketAreaMallocSize
+ * records the half), move the second buffer pointer and return the zeroed block behind it. */
+void *EGSDisplayPacketAreaMalloc(int32_t size)
+{
+    int32_t half;
+    int32_t *p;
+    int32_t *q;
+    int32_t i;
+
+    DrawSync(0);
+    size = (size + 8) & ~7;
+    half = size >> 1;
+    if (gPacketAreaSize < half)
+        EGSDebugAssert(1, 0, SfEgsdispSourceFile, 2107);
+    if (gPacketAreaMallocSize != 0)
+        EGSDebugAssert(1, 0, SfEgsdispSourceFile, 2108);
+    gPacketAreaMallocSize = half;
+    gPacketAreaSize -= half;
+    gPacketAreaSafeSize -= half;
+    sf_packet_area_end[0] = gOutPacket + gPacketAreaSize;
+    p = (int32_t *)(sf_packet_area_end[0] + gPacketAreaSize);
+    q = p;
+    for (i = 0; i < size >> 2; i++)
+        *q++ = 0;
+    return p;
+}
+
+/* EGSDisplayHMDCache (SIPHON.MAP; SF2/SF3 match plus SF1's asserts): maintain the model's display cache
+ * (hmd+16 -> +32 -> +16: count + 60-byte entries): drop entries whose owner no longer validates, then claim a
+ * free entry for hmd (linking its frame under the entry's frame node) or release hmd's entry. */
+void EGSDisplayHMDCache(uint8_t *hmd, int32_t add)
+{
+    typedef struct { uint8_t *owner; uint8_t *frame; int32_t data; int32_t used; uint8_t pad[44]; } SfHMDCacheEntry;
+    typedef struct { int32_t count; SfHMDCacheEntry *entries; } SfHMDCache;
+    SfHMDCache *cache = *(SfHMDCache **)(*(uint8_t **)(*(uint8_t **)(hmd + 16) + 32) + 16);
+    uint8_t *self = hmd;
+    int32_t i;
+
+    if (cache == 0)
+        EGSDebugAssert(1, 0, SfEgsdispSourceFile, 2485);
+    for (i = 0; i < cache->count; i++) {
+        uint8_t *owner = cache->entries[i].owner;
+        if (owner != 0 && !ValidateHMD(*(uint16_t *)(owner + 20) & 0x3FF))
+            cache->entries[i].owner = 0;
+    }
+    for (i = 0; i < cache->count; i++) {
+        SfHMDCacheEntry *e = &cache->entries[i];
+        if (add) {
+            if (e->owner == 0) {
+                e->owner = hmd;
+                *(uint8_t **)(self + 24) = e->frame;
+                *(int32_t *)(self + 36) = e->data;
+                e->used = 0;
+                EGSFrameAddNode(*(void **)(e->frame + 56), *(void **)(hmd + 12));
+                return;
+            }
+        } else if (e->owner == hmd) {
+            e->owner = 0;
+            *(uint8_t **)(self + 24) = 0;
+            *(int32_t *)(self + 36) = 0;
+            return;
+        }
+    }
+    EGSDebugAssert(1, 0, SfEgsdispSourceFile, 2518);
+}
+
+/* EGSDisplayMalloc (SIPHON.MAP; SF1 form of the SF2 match): allocate the sort info ((gHMDVertTriplets + 4) * 36
+ * bytes), each camera's ordering tables (244-byte cameras; the HMD ordering table before the last one), then split
+ * what is left of size (less 2 KB) into the two packet buffers. Returns the packet count (bytes per buffer / 40),
+ * also stored in gMaxPackets. */
+int32_t EGSDisplayMalloc(int32_t size)
+{
+    int32_t used;
+    int32_t half;
+    int32_t count;
+    int32_t i;
+
+    gInitHeap = 0;
+    used = (gHMDVertTriplets + 4) * 36;
+    gSortInfo[0] = EGSMemMalloc(used);
+    for (i = 0; i < gCameraID; i++) {
+        if (i == gCameraID - 1)
+            used += HMDInitOT();
+        used += EGSDisplayCameraMalloc((uint8_t *)&gCameraArray + i * 244, 0);
+    }
+    half = (size - used - 2048) >> 1;
+    gPacketAreaSize = half & ~7;
+    sfPacketAreaReady = 1;
+    gPacketAreaSafeSize = half & ~7;
+    count = half / 40;
+    sf_packet_area_end[0] = EGSMemMalloc(gPacketAreaSize);
+    gOutPacket = EGSMemMalloc(gPacketAreaSize);
+    gMaxPackets = count;
+    return count;
+}
+
+/* EGSDisplayPacketAreaFree (SIPHON.MAP): give a EGSDisplayPacketAreaMalloc block back to both packet buffers. */
+void EGSDisplayPacketAreaFree(void)
+{
+    if (gPacketAreaMallocSize != 0) {
+        gPacketAreaSize += gPacketAreaMallocSize;
+        gPacketAreaSafeSize += gPacketAreaMallocSize;
+        gPacketAreaMallocSize = 0;
+        sf_packet_area_end[0] = gOutPacket + gPacketAreaSize;
+        DrawSync(0);
+    }
+}
+
+/* egsDisplaySetupDamage (SIPHON.MAP): copy the damage-poly list of the model's cache entry (gGabeCache when the
+ * model is camera 0's subject) into the scratchpad (0x1F8000C0), zero terminated. PS1-only body: it writes the
+ * scratchpad directly, so the host keeps its native stub (tools/host_compat/main_b_calls.c). */
+#ifdef SF_PS1_MATCHING
+void egsDisplaySetupDamage(uint32_t *flags, uint8_t *hmd)
+{
+    typedef struct { uint8_t *owner; int32_t unknown_04[2]; int32_t count; int32_t list[11]; } SfDamageEntry;
+    typedef struct { int32_t count; SfDamageEntry *entries; } SfDamageCache;
+    int32_t *out = (int32_t *)0x1F8000C0;
+    SfDamageCache *cache = (SfDamageCache *)flags[4];
+    int32_t i;
+    int32_t j;
+
+    if (hmd == (uint8_t *)sfCameraWord9C)
+        cache = (SfDamageCache *)gGabeCache;
+    if (cache != 0) {
+        for (i = 0; i < cache->count; i++) {
+            SfDamageEntry *e = &cache->entries[i];
+            if (e->owner == hmd) {
+                int32_t n = e->count;
+                for (j = 0; j < n; j++)
+                    *out++ = e->list[j];
+                break;
+            }
+        }
+    }
+    *out = 0;
+}
+#endif
+
+/* EGSDisplayRegisterHMD (SIPHON.MAP): grow gHMDVertTriplets to the model's total vertex-triplet count; models of
+ * type 15 get four fixed offsets in their primitive header. */
+void EGSDisplayRegisterHMD(uint8_t *hmd)
+{
+    int32_t *p = (int32_t *)(((int32_t *)hmd)[2] * 4 + (uintptr_t)hmd + 36);
+    int32_t count = ((int32_t *)hmd)[1];
+    int32_t total = 0;
+    int32_t i;
+
+    for (i = 0; i < count; i++) {
+        total += p[2];
+        p = (int32_t *)((uint8_t *)p + p[0]);
+    }
+    if (gHMDVertTriplets < total)
+        gHMDVertTriplets = total;
+    if (((int32_t *)hmd)[1] == 15) {
+        SfRotVec *q = (SfRotVec *)(hmd + ((int32_t *)hmd)[5] + 416);
+        q[0].vy = -51;
+        q[1].vy = -10;
+        q = (SfRotVec *)(hmd + ((int32_t *)hmd)[5] + 416);
+        q[2].vy = -20;
+        q[3].vy = 20;
+    }
+}

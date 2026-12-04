@@ -20,7 +20,7 @@ sint32 sub_80147924(void)
     w_u32(0x8014A818u, 7u);
     /* TODO Original callee export unavailable; preserve explicit incoming a0 */
     sf_draft_call(0x80147B0Cu, 1u, &argument);
-    allocation = (uint32)sub_800CB118(0xF000);
+    allocation = (uint32)sf_EGSDisplayPacketAreaMalloc(0xF000);
     w_u32(0x8014B5A0u, allocation);
     sf_TextSpriteInitialize(allocation, 210);
     sf_TextSpriteInitialize(0x8014B088u, 10);

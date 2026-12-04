@@ -34,7 +34,7 @@ uint32 sub_800834D8(void)
     if (!(current + 1u < cached && flag == 0u))
         cached = r_u32(SF_DRAFT_GP + 0xBC0u);
     if (cached != 0xFFFFFFFFu)
-        sub_800C8A9C((sint32)0x80086830u, 0, 0);
+        sf_EGSDisplayQueueInterrupt((sint32)0x80086830u, 0, 0);
     sub_80015364(0x1Fu, 4u, 65534, 65534, 0, 0, 0, 0);
     current = r_u32(SF_ADDR_gSystemTick) + 1u;
     w_u32(SF_DRAFT_GP + 0xBC0u, current);

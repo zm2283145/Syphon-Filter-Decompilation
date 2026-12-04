@@ -18,7 +18,7 @@ uint32 sub_80088E58(uint32 unused, uint32 owner, uint32 bounds, uint8 force);
 uint32 sub_8008C5E0();
 void sub_8008C6A4(void);
 uint32 sub_80092808();
-uint32 sub_800CFC9C();
+uint32 sf_EGSDisplayInfraredOn();
 uint32 sf_EGSDisplayInfraredOff();
 uint32 sf_SsSeqPlay();
 uint32 sf_SsVoKeyOn(uint32 bank_program, uint32 note_fine, uint32 left, uint32 right);
@@ -398,7 +398,7 @@ sint32 sub_800426A0(uint32 a1)
                 v49 = v47;
             } while (v46 < 2);
             v50 = 25;
-            sub_800CFC9C(*SF_DRAFT_PTR(uint32, (*SF_DRAFT_PTR(uint32, SF_ADDR_gCamera))), 0);
+            sf_EGSDisplayInfraredOn(*SF_DRAFT_PTR(uint32, (*SF_DRAFT_PTR(uint32, SF_ADDR_gCamera))), 0);
             sub_8003CA74(2641968, 4259648, 2150432);
             *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 700)) = 5;
             do

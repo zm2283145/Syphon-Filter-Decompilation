@@ -563,75 +563,6 @@ sint32 sub_80059FCC(sint32 a1, sint32 a2, sint32 a3, sint32 a4)
     return result;
 }
 
-sint32 sf_EGSFrameAddNode(sint32 a1, sint32 a2)
-{
-    FUNCTION_MARKER(0x800DB730u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-
-    int result;
-    int v5;
-    __int16 v6[10];
-    int v7;
-    int v8;
-    int v9;
-
-    if (!a1)
-    {
-        result = 24;
-        if (!a2)
-            return result;
-    LABEL_5:
-        if (!*SF_DRAFT_PTR(_DWORD, (a2 + 32)))
-        {
-            result = sf_EGSFrameCreateNode(a2, 0);
-            if (result)
-                return result;
-        }
-        goto LABEL_7;
-    }
-    if (a2)
-        goto LABEL_5;
-LABEL_7:
-    result = 0;
-    if (!a1)
-        return result;
-    v5 = *SF_DRAFT_PTR(_DWORD, (a1 + 32));
-    if (!v5)
-    {
-        result = sf_EGSFrameCreateNode(a1, a2);
-        if (result)
-            return result;
-        return 0;
-    }
-    if (*SF_DRAFT_PTR(_DWORD, (v5 + 32)))
-        sf_EGSFrameRemoveNode(a1);
-    *SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, (a1 + 32)) + 32)) = a2;
-    if (a2)
-    {
-        *SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, (a1 + 32)) + 36)) = *SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, (a2 + 32)) + 40));
-        *SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, (a2 + 32)) + 40)) = a1;
-    }
-    result = 0;
-    if (!*SF_DRAFT_PTR(_BYTE, (*SF_DRAFT_PTR(_DWORD, (a1 + 32)) + 44)))
-    {
-        v6[0] = *SF_DRAFT_PTR(_WORD, a1);
-        v6[1] = -*SF_DRAFT_PTR(_WORD, (a1 + 2));
-        v6[2] = *SF_DRAFT_PTR(_WORD, (a1 + 4));
-        v6[3] = -*SF_DRAFT_PTR(_WORD, (a1 + 6));
-        v6[4] = *SF_DRAFT_PTR(_WORD, (a1 + 8));
-        v6[5] = -*SF_DRAFT_PTR(_WORD, (a1 + 10));
-        v6[6] = *SF_DRAFT_PTR(_WORD, (a1 + 12));
-        v6[7] = -*SF_DRAFT_PTR(_WORD, (a1 + 14));
-        v6[8] = *SF_DRAFT_PTR(_WORD, (a1 + 16));
-        v7 = *SF_DRAFT_PTR(_DWORD, (a1 + 20));
-        v8 = (0u - *SF_DRAFT_PTR(_DWORD, (a1 + 24)));
-        v9 = *SF_DRAFT_PTR(_DWORD, (a1 + 28));
-        sf_EGSFrameSetMatrix(a1, 0, sf_draft_guest_address(v6));
-        return 0;
-    }
-    return result;
-}
-
 sint32 sub_8006C620(uint32 a1, sint32 a2, sint32 a3)
 {
     FUNCTION_MARKER(0x8006C620u, "SCUS_942.40");
@@ -672,7 +603,7 @@ sint32 sub_8006C620(uint32 a1, sint32 a2, sint32 a3)
             (*SF_DRAFT_PTR(uint16, 0x80128DA4u)) = v10;
             (*SF_DRAFT_PTR(uint16, 0x80128DA6u)) = v11;
         }
-        return sub_800C8A9C(0x8006C440u, 5, -524288000);
+        return sf_EGSDisplayQueueInterrupt(0x8006C440u, 5, -524288000);
     }
     result = sub_800C60B4();
     if (result)
@@ -690,7 +621,7 @@ sint32 sub_8006C620(uint32 a1, sint32 a2, sint32 a3)
     (*SF_DRAFT_PTR(uint16, 0x80128DA6u)) = -1;
     if (a2)
         (*SF_DRAFT_PTR(uint16, 0x80128DA6u)) = *SF_DRAFT_PTR(_WORD, (a2 + 2));
-    return sub_800C8A9C(0x8006C440u, 5, -524288000);
+    return sf_EGSDisplayQueueInterrupt(0x8006C440u, 5, -524288000);
 }
 
 sint32 sf_ObjectSetSectorLighting(sint32 a1)

@@ -466,15 +466,6 @@ void TextSetStringJustification(int32_t a0, int32_t a1)
     args[1] = (uint32_t)(uintptr_t)a1;
     (void)sf_draft_call(0x80086254u, 2u, args);
 }
-void EGSFrameSetOrientation(void * a0, int32_t a1, void * a2, int32_t a3)
-{
-    uint32_t args[4];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    args[3] = (uint32_t)(uintptr_t)a3;
-    (void)sf_draft_call(0x800DD0DCu, 4u, args);
-}
 void EGSDisplayRegisterDamage(void * a0, void * a1, void * a2, void * a3, void * a4)
 {
     uint32_t args[5];
@@ -987,14 +978,6 @@ void WeaponDrop(void *weapon, int32_t mode)
     args[0] = (uint32_t)(uintptr_t)weapon;
     args[1] = (uint32_t)mode;
     (void)sf_draft_call(0x80045F84u, 2u, args);
-}
-void OuterProduct12(int32_t *a, int32_t *b, int32_t *out)
-{
-    uint32_t args[3];
-    args[0] = (uint32_t)(uintptr_t)a;
-    args[1] = (uint32_t)(uintptr_t)b;
-    args[2] = (uint32_t)(uintptr_t)out;
-    (void)sf_draft_call(0x800EBA78u, 3u, args);
 }
 void JoystickGobjTeleport(void *gobj, int32_t *position, void *orientation, int32_t flags)
 {

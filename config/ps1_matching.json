@@ -36,6 +36,226 @@
   "assembler_version": "2.77",
   "functions": [
     {
+      "name": "EGSDisplayRegisterHMD",
+      "address": "0x800CBBD8",
+      "size": 164,
+      "target_sha256": "689d016786fb8a656d7983e4253722950f16d64dfe53fb82e583a6a291bcb100",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "egsDisplaySetupDamage",
+      "address": "0x800CFDB0",
+      "size": 180,
+      "target_sha256": "e5e6c1ce340523a489b4bef689b412340b3d6a51536d2c66e44858afbf7ac114",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSDisplayInfraredOn",
+      "address": "0x800CFC9C",
+      "size": 232,
+      "target_sha256": "e8422e6c174ec7047d711d81adeef5a36d0fc6fc8a4abc77ad940b56631f62d8",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDisplayInfraredOff",
+      "address": "0x800CFD84",
+      "size": 44,
+      "target_sha256": "485f17852dfda0db9638337c53336197e03bbd67bd709de3c6384be39a2a6b53",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "EGSDisplayPacketAreaFree",
+      "address": "0x800CB1FC",
+      "size": 84,
+      "target_sha256": "614308d576ed90a6aa13c778e99f29112a9ef4a400f24e606b75ba93a8809b1a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDisplayMalloc",
+      "address": "0x800CB000",
+      "size": 280,
+      "target_sha256": "cafef2247f0bad16f6698ef992f12dfa96665ff639830c0bd49ae7a2c9298c57",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDisplayHMDCache",
+      "address": "0x800CBA34",
+      "size": 420,
+      "target_sha256": "f19e8b6ef2bd4d7cc76163f742abce0979d11c0fe3372e2cbad6103178047cb8",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSDisplayPacketAreaMalloc",
+      "address": "0x800CB118",
+      "size": 228,
+      "target_sha256": "ae11464439975864f4bd71a81e4c081b0a5b9c16b39c06e9ae217a01990cd34e",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDeviceControllerGetStatus",
+      "address": "0x800D8548",
+      "size": 96,
+      "target_sha256": "81432cd2a0c39ff88cc04fddf570bc87de69bd6c793f3dfef99dfbe611659376",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDeviceControllerRead",
+      "address": "0x800D84E8",
+      "size": 96,
+      "target_sha256": "ca683b3fe55e00132fa06fcec268323e750bf86495f93c9fb03d45f80ba9db4e",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "compiler_extra_flags": [
+        "-fno-schedule-insns"
+      ]
+    },
+    {
+      "name": "EGSDisplayCheckInterruptQueue",
+      "address": "0x800C8BB0",
+      "size": 220,
+      "target_sha256": "2b213538ae578489136a376c2ea2ceb72365df6452f988edea738574746d569b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDisplayQueueInterrupt",
+      "address": "0x800C8A9C",
+      "size": 276,
+      "target_sha256": "3bc4c05c85f24c6cabb1da9be37e0c67e016dff7e65217636329fa553c1421e0",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDisplayIsFlashlightOn",
+      "address": "0x800CD7DC",
+      "size": 12,
+      "target_sha256": "e71a85b441313a5b5b20acba30ee5e504186ff1b673a24368fcebd1955074088",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "EGSDisplayFlashlightOn",
+      "address": "0x800CD734",
+      "size": 92,
+      "target_sha256": "f5b8ee573f486c5f5282cfe381b8d8d367c7437f494056be89c729e8c5b9c983",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSDeviceFrameRateLastNFrames",
+      "address": "0x800D8A70",
+      "size": 200,
+      "target_sha256": "4691ff611303bfb81924e6f84167b14b1ddb57c7348b3a683d91955db91461ec",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ]
+    },
+    {
+      "name": "EGSDeviceCounterUnsetPeriodicCallback",
+      "address": "0x800D89D8",
+      "size": 152,
+      "target_sha256": "b3e8eb925315814d997fc0fb173c53e853d0804b4488247e0432e7fa3a498126",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSFrameAddNode",
+      "address": "0x800DB730",
+      "size": 420,
+      "target_sha256": "3722b1d65a5beb87770f23130a20e766beb0e19fdbb6191c5f42282bb87cb651",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "EGSFrameRemoveNode",
+      "address": "0x800DB8D4",
+      "size": 236,
+      "target_sha256": "519aa2bf61e449218c452092ba9ef3abc3e1a6a172dc399362563ecc491dd9ce",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "EGSAnimHMDLinkModel",
+      "address": "0x800D9284",
+      "size": 108,
+      "target_sha256": "f5fda1858647fc13598c6a74cba0a11811a5f783c8adfd010ffcd03d2e9ab958",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSGeometry_UnitVectorToRotationMatrix",
+      "address": "0x800E1088",
+      "size": 444,
+      "target_sha256": "dc55b9e94abd7339b6c806f3400a6a0786fcd55ac3f6451679338edc4b99898a",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSFrameSetOrientation_WithReferenceUpDirection",
+      "address": "0x800DD290",
+      "size": 468,
+      "target_sha256": "40dc93a56e8c3b3bb7d63e2f3ba0537362a914e5a6fcdad199350b2a00d84402",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSFrameSetOrientation",
+      "address": "0x800DD0DC",
+      "size": 436,
+      "target_sha256": "9b470c08c271b2b92ba2f67a3fd04d99554b9ec0854218fd3e77972e37201bd0",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSFrameRevolveYXZ",
+      "address": "0x800DBDF8",
+      "size": 224,
+      "target_sha256": "a6a2923c0b3e3a04232d182df1904e1c9b60b22d9af4e2659d87fc4e6776d37e",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSFrameRotateYXZ",
+      "address": "0x800DBD18",
+      "size": 224,
+      "target_sha256": "2d4641042daa5bd369ffc3d04a893bccfdca61a4c43b104e592da8cb03d98938",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
       "name": "EGSDisplayForceUpdate",
       "address": "0x800CCAA8",
       "size": 20,
@@ -7849,6 +8069,24 @@
   ],
   "external_functions": [
     {
+      "name": "EGSDisplayCameraMalloc",
+      "address": "0x800CAED0",
+      "status": "unverified dependency",
+      "identity_evidence": "SIPHON.MAP EGSDisplayCameraMalloc (proto 0x800C56C8) (main-b)"
+    },
+    {
+      "name": "ValidateHMD",
+      "address": "0x80016A14",
+      "status": "unverified dependency",
+      "identity_evidence": "SF2/SF3 SYPHON.MAP ValidateHMD (no SIPHON.MAP entry); called by EGSDisplayHMDCache with an HMD id (main-b)"
+    },
+    {
+      "name": "OuterProduct12",
+      "address": "0x800EBA78",
+      "status": "unverified dependency",
+      "identity_evidence": "PsyQ libgte OuterProduct12 called by EGSFrameSetOrientation (SIPHON.MAP OuterProduct12) (main-b)"
+    },
+    {
       "name": "RotMatrixYXZ",
       "address": "0x800EBE94",
       "status": "unverified dependency",
@@ -9589,6 +9827,151 @@
   "global_pointer": "0x80115C68",
   "prototype_global_pointer": "0x8010F600",
   "global_symbols": [
+    {
+      "name": "gGabeCache",
+      "address": "0x8011650C",
+      "size": 8,
+      "identity_evidence": "SIPHON.MAP gGabeCache (proto 0x80110458 paired by egsDisplaySetupDamage) (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gInfraredModes",
+      "address": "0x80116544",
+      "size": 8,
+      "identity_evidence": "SIPHON.MAP gInfraredModes (proto 0x8010FE98 paired by EGSDisplayInfraredOn) (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gInfraredColor",
+      "address": "0x80116B28",
+      "size": 4,
+      "identity_evidence": "SIPHON.MAP gInfraredColor (proto 0x80110434 paired by EGSDisplayInfraredOn) (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfEgshmdSourceFile",
+      "address": "0x800138D0",
+      "size": 12,
+      "identity_evidence": "AUTHORED name: the s/egshmd.c source-file string passed to EGSDebugAssert (no SIPHON.MAP symbol). Access view only; no Data matching credit (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "sfPacketAreaReady",
+      "address": "0x80116924",
+      "size": 1,
+      "identity_evidence": "AUTHORED name (no SIPHON.MAP pairing): flag EGSDisplayMalloc sets once the packet buffers exist (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "access_width": 1
+    },
+    {
+      "name": "gMaxPackets",
+      "address": "0x80116968",
+      "size": 2,
+      "identity_evidence": "SIPHON.MAP gMaxPackets (proto 0x801102B8 paired by EGSDisplayMalloc) (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "access_width": 2
+    },
+    {
+      "name": "gSortInfo",
+      "address": "0x800D304C",
+      "size": 4,
+      "identity_evidence": "SIPHON.MAP gSortInfo (proto 0x800CD2F8 paired by EGSDisplayMalloc; word inside the hand-written display module) (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gHMDVertTriplets",
+      "address": "0x80116942",
+      "size": 2,
+      "identity_evidence": "SIPHON.MAP gHMDVertTriplets (proto 0x8011029A paired by EGSDisplayMalloc) (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "access_width": 2
+    },
+    {
+      "name": "gInitHeap",
+      "address": "0x801164B0",
+      "size": 4,
+      "identity_evidence": "SIPHON.MAP gInitHeap (proto 0x8010FE08 paired by EGSDisplayCameraMalloc/EGSDisplayMalloc gp refs) (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfEgsdispSourceFile",
+      "address": "0x800138A4",
+      "size": 12,
+      "identity_evidence": "AUTHORED name: the s/egsdisp.c source-file string passed to EGSDebugAssert (no SIPHON.MAP symbol). Access view only; no Data matching credit (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfEgsdevSourceFile",
+      "address": "0x800138DC",
+      "size": 12,
+      "identity_evidence": "AUTHORED name: the s/egsdev.c source-file string passed to EGSDebugAssert (no SIPHON.MAP symbol). Access view only; no Data matching credit (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gControllerInfo",
+      "address": "0x80122478",
+      "size": 480,
+      "identity_evidence": "SF2/SF3 SYPHON.MAP name (no SIPHON.MAP symbol; proto 0x80122684): 8 x 60-byte controller records read by EGSDeviceControllerRead/GetStatus (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "sfDisplayInterruptListAddr",
+      "address": "0x801164CC",
+      "size": 4,
+      "identity_evidence": "Authored address-only alias of gDisplayInterruptList (SIPHON.MAP): EGSDisplayQueueInterrupt passes &gDisplayInterruptList with lui/addiu while it loads the list head gp-relative (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gDisplayInterruptArray",
+      "address": "0x80130078",
+      "size": 144,
+      "identity_evidence": "SIPHON.MAP gDisplayInterruptArray (proto 0x80130170) (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "sfDisplayInterruptReset",
+      "address": "0x801164EC",
+      "size": 1,
+      "identity_evidence": "Authored name (no SIPHON.MAP symbol; proto 0x8010FE40); EGSDisplayQueueInterrupt pool-reset flag (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "access_width": 1
+    },
+    {
+      "name": "gDisplayInterruptList",
+      "address": "0x801164CC",
+      "size": 4,
+      "identity_evidence": "SIPHON.MAP gDisplayInterruptList (proto 0x8010FE20 paired by EGSDisplayQueueInterrupt refs) (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gFlashlightList",
+      "address": "0x80116464",
+      "size": 4,
+      "identity_evidence": "SIPHON.MAP gFlashlightList (proto 0x8010FDC0 paired by EGSDisplayFlashlightOn/Off lui refs) (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "masterAnims",
+      "address": "0x801168AC",
+      "size": 4,
+      "identity_evidence": "SF2 SYPHON.MAP static name (no SIPHON.MAP symbol); EGSAnimHMDLinkModel anim list gp+3140 (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "masterAnimTMDs",
+      "address": "0x801168A8",
+      "size": 4,
+      "identity_evidence": "SF2 SYPHON.MAP static name (no SIPHON.MAP symbol); EGSAnimHMDLinkModel TMD list gp+3136 (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "maxMasterAnims",
+      "address": "0x801165C8",
+      "size": 2,
+      "identity_evidence": "SF2 SYPHON.MAP static name (no SIPHON.MAP symbol); EGSAnimHMDLinkModel loop bound gp+2400 (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "access_width": 2
+    },
     {
       "name": "mLevelData",
       "address": "0x801217BC",

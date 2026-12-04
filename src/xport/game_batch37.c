@@ -230,7 +230,7 @@ uint32 sub_800C973C(uint32 a1, sint32 a2)
     }
     if (!v124)
     {
-        sub_800C8BB0(v123);
+        sf_EGSDisplayCheckInterruptQueue(v123);
         v124 = (*SF_DRAFT_PTR(uint16, 0x8012D69Eu)) & 2;
     }
     sub_800E9F74((SF_DRAFT_PTR(uint32, 0x801168B8u)[*SF_DRAFT_PTR(__int16, (SF_DRAFT_GP + 2040))]));
@@ -476,7 +476,7 @@ uint32 sub_800C973C(uint32 a1, sint32 a2)
             sf_EGSDisplayFlashlightParams(0x80135DB8u, v74 % 30 + 60, 31, 31);
             sf_EGSDisplayFlashlightOn(0x80135DB8u);
             v76 = sf_rand();
-            sub_800C8A9C(0x800C9714u, v76 % 2 + 2, 0);
+            sf_EGSDisplayQueueInterrupt(0x800C9714u, v76 % 2 + 2, 0);
         }
     }
     v77 = *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2016));
@@ -1003,50 +1003,6 @@ uint32 sub_80086EA0(uint32 a1, uint32 a2)
     return (v5 << 8) | v22;
 }
 
-uint32 sub_800CB000(sint32 a1)
-{
-    FUNCTION_MARKER(0x800CB000u, "SCUS_942.40");
-    uint32 used = 36u * (uint32)((sint32)(sint16)r_u16(SF_DRAFT_GP + 3290u) + 4);
-    uint32 count;
-    uint32 index = 0u;
-    uint32 record = 0x8012D698u;
-    uint32 remaining;
-    uint32 block_size;
-    sint32 half;
-    sint32 capacity;
-    uint32 allocation;
-
-    w_u32(SF_DRAFT_GP + 2120u, 0u);
-    allocation = sf_EGSMemMalloc(used);
-    count = r_u16(SF_DRAFT_GP + 2020u);
-    w_u32(0x800D304Cu, allocation);
-    if (count)
-    {
-        do
-        {
-            if (index == count - 1u)
-                used += (uint32)sub_800CFC08();
-            used += (uint32)sub_800CAED0(record, 0);
-            count = r_u16(SF_DRAFT_GP + 2020u);
-            ++index;
-            record += 244u;
-        } while (index < count);
-    }
-    remaining = (uint32)a1 - used - 2048u;
-    half = (sint32)remaining >> 1;
-    block_size = (uint32)half & 0xFFFFFFF8u;
-    w_u32(SF_DRAFT_GP + 2108u, block_size);
-    w_u8(SF_DRAFT_GP + 3260u, 1u);
-    w_u32(SF_DRAFT_GP + 2112u, block_size);
-    capacity = half / 40;
-    allocation = sf_EGSMemMalloc(block_size);
-    w_u32(0x801168BCu, allocation);
-    allocation = sf_EGSMemMalloc(r_u32(SF_DRAFT_GP + 2108u));
-    w_u32(SF_DRAFT_GP + 3152u, allocation);
-    w_u16(SF_DRAFT_GP + 3328u, (uint16)capacity);
-    return (uint32)capacity;
-}
-
 sint32 sub_800CD90C(uint32 arg0)
 {
     uint32 index, rectangle, changed = 0u;
@@ -1085,7 +1041,7 @@ sint32 sub_800CD90C(uint32 arg0)
     if (arg0 != 0u)
     {
         if (changed != 0u)
-            return sub_800C8A9C((sint32)0x800CD90Cu, 2, (sint32)arg0);
+            return sf_EGSDisplayQueueInterrupt((sint32)0x800CD90Cu, 2, (sint32)arg0);
         return (sint32)sf_draft_call(arg0, 0u, NULL);
     }
     return (sint32)changed;

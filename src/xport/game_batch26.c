@@ -80,7 +80,7 @@ sint32 sub_80039410(sint32 a1)
     unsigned int v16;
     int v17;
     uint8 *v19;
-    sub_800D84E8(SF_DRAFT_PTR(uint32, sf_draft_guest_address(&v19)), 0);
+    sf_EGSDeviceControllerRead(SF_DRAFT_PTR(uint32, sf_draft_guest_address(&v19)), 0);
     v3 = 0;
     if (*SF_DRAFT_PTR(uint16, (SF_DRAFT_GP + 630)) != *((uint16 *)v19 + 2))
     {
@@ -151,67 +151,6 @@ sint32 sub_80039410(sint32 a1)
     }
     sub_800405F4(v13, v3);
     return 1;
-}
-
-sint32 sf_EGSFrameSetOrientation(sint32 a1, uint32 a2, uint32 a3, sint32 a4)
-{
-    FUNCTION_MARKER(0x800DD0DCu, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    char *a2_view = SF_DRAFT_PTR(char, a2);
-    int *a3_view = SF_DRAFT_PTR(int, a3);
-    int result;
-    sint32 v8;
-    sint32 v9;
-    sint32 tangent[3];
-    sint32 cross_product[3];
-    sint32 normal[3];
-    __int16 v19[16];
-    uint32 rotation_matrix[8];
-
-    __int16 v28[4];
-    if (!a1)
-        return 1;
-    result = 1;
-    if (!a3_view)
-        return result;
-    v8 = 0;
-    if (!*a3_view && !a3_view[1])
-        v8 = a3_view[2] == 0;
-    if (v8)
-        return 1;
-    sub_800C720C(sf_draft_guest_address(a3_view), sf_draft_guest_address(&normal[0]));
-    v9 = 0;
-    tangent[1] = 0;
-    tangent[0] = normal[2];
-    tangent[2] = -normal[0];
-    if (!normal[2])
-        v9 = normal[0] == 0;
-    if (v9)
-        tangent[2] = 4096;
-    sub_800C720C(sf_draft_guest_address(&tangent[0]), sf_draft_guest_address(&tangent[0]));
-    sf_OuterProduct12(sf_draft_guest_address(&normal[0]), sf_draft_guest_address(&tangent[0]), sf_draft_guest_address(&cross_product[0]));
-    v19[0] = tangent[0];
-    v19[3] = tangent[1];
-    v19[6] = tangent[2];
-    v19[1] = cross_product[0];
-    v19[4] = cross_product[1];
-    v19[7] = cross_product[2];
-    v19[2] = normal[0];
-    v19[5] = normal[1];
-    v19[8] = normal[2];
-    if (a4)
-    {
-        v28[0] = 0;
-        v28[1] = 0;
-        v28[2] = -(__int16)a4;
-        sub_800EBE94(sf_draft_guest_address(v28), sf_draft_guest_address(rotation_matrix));
-        ((sint16 *)rotation_matrix)[1] = -((sint16 *)rotation_matrix)[1];
-        ((sint16 *)rotation_matrix)[3] = -((sint16 *)rotation_matrix)[3];
-        ((sint16 *)rotation_matrix)[5] = -((sint16 *)rotation_matrix)[5];
-        ((sint16 *)rotation_matrix)[7] = -((sint16 *)rotation_matrix)[7];
-        sf_MulMatrix0(sf_draft_guest_address(v19), sf_draft_guest_address(rotation_matrix), sf_draft_guest_address(v19));
-    }
-    return sf_EGSFrameSetRotationMatrix(a1, sf_draft_guest_address(a2_view), sf_draft_guest_address(v19));
 }
 
 sint32 sub_8001FB0C(uint32 a1)
@@ -793,7 +732,7 @@ void sub_800D3EF4(sint32 record_count, sint32 vertical_radius, uint32 packed_xy0
     } while (index != (uint32)record_count);
 }
 
-/* sub_800CBA34 moved unchanged to s/egsdisp.c; direct compiled assertion path. */
+/* sf_EGSDisplayHMDCache moved unchanged to s/egsdisp.c; direct compiled assertion path. */
 
 uint32 sub_80086830()
 {
@@ -850,7 +789,7 @@ uint32 sub_80086830()
         if (v1 != *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3008)))
         {
             if (v1 != -1)
-                result = sub_800C8A9C(0x80086830u, (v1 - (*SF_DRAFT_PTR(uint32, SF_ADDR_gSystemTick)) + 1), 0);
+                result = sf_EGSDisplayQueueInterrupt(0x80086830u, (v1 - (*SF_DRAFT_PTR(uint32, SF_ADDR_gSystemTick)) + 1), 0);
             *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3008)) = v1;
         }
     }

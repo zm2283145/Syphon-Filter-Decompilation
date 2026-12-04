@@ -7,7 +7,7 @@ uint32 sf_draft_call(uint32 target, uint32 argc, const uint32 *args);
 extern uint32 sub_80056D40();
 extern uint32 sf_TextSetWindowJustification(uint8 window, sint32 mode);
 extern uint32 sf_TextSetWindowMini(uint8 index, uint8 enabled);
-extern uint32 sub_800CFC9C();
+extern uint32 sf_EGSDisplayInfraredOn();
 extern uint32 sf_EGSDisplayInfraredOff();
 extern uint32 sf_Fooble();
 
@@ -622,7 +622,7 @@ sint32 sub_80044008(unsigned __int8 a1)
         {
             v17 = SF_DRAFT_PTR(int, 0x8011C138u);
             v18 = 0;
-            sub_800CFC9C((*SF_DRAFT_PTR(uint32, r_u32(SF_ADDR_gCamera))), 1);
+            sf_EGSDisplayInfraredOn((*SF_DRAFT_PTR(uint32, r_u32(SF_ADDR_gCamera))), 1);
             sub_8003CA74(1986688, 5091071, 2150608);
             sub_8006BC98(2, 35, 0, 0);
             v19 = SF_DRAFT_PTR(int, 0x8011C138u);
