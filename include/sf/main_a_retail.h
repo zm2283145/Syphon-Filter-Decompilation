@@ -222,6 +222,20 @@ SF_API extern int16_t SfNpcStrafeGobjId; /* AUTHORED name */
 SF_API extern int32_t SfCountdownBlink; /* AUTHORED name */
 SF_API extern uint8_t SfCountdownColorA[3]; /* AUTHORED name */
 SF_API extern uint8_t SfCountdownColorB[3]; /* AUTHORED name */
+SF_API extern uint8_t gSniperView[];
+SF_API extern uint8_t SfSniperCamMode[]; /* AUTHORED name */
+SF_API extern uint8_t SfSniperCamParams[]; /* AUTHORED name */
+SF_API extern int32_t SfSniperViewFov; /* AUTHORED name */
+SF_API extern int32_t SfSniperViewFovTarget; /* AUTHORED name */
+SF_API extern int32_t rightHitMinCos; /* AUTHORED name */
+SF_API extern int32_t leftHitMinCos; /* AUTHORED name */
+SF_API extern int32_t frontHitMinCos; /* AUTHORED name */
+SF_API extern int32_t backHitMinCos; /* AUTHORED name */
+SF_API extern uint8_t mWhichBoneIsHitInit; /* AUTHORED name */
+SF_API extern int32_t mBoneHitTorso[4]; /* AUTHORED name */
+SF_API extern int32_t mBoneHitRight[4]; /* AUTHORED name */
+SF_API extern int32_t mBoneHitLeft[4]; /* AUTHORED name */
+SF_API extern int32_t mBoneHitFrontBack[4]; /* AUTHORED name */
 SF_API void SYSGameInit(void);
 SF_API void SYSCameraInit(void);
 SF_API void * LevelSetEOLCallback(void * callback);
@@ -589,5 +603,10 @@ SF_API void TextSetStringIntensity(uint16_t id, uint8_t r, uint8_t g, uint8_t b)
 SF_API void iMovementGobjUpdateExtendedBodyInfo(uint8_t *gobj); /* AUTHORED name (SF2 SYPHON.MAP) */
 SF_API void ParticleGrenadeLauncher(int32_t id, int32_t *target);
 SF_API void WeaponGetTip(void *gobj, int32_t *tip);
+SF_API int32_t SniperSetupCamera(void);
+SF_API uint8_t CameraInit(uint8_t *cam, uint8_t *camera, SfOffset4 *position, SfOffset4 *angle, int32_t fov, void *view, uint8_t priority, int32_t a7, uint8_t *mode, uint8_t *params, uint8_t activate, uint8_t display);
+SF_API int32_t AllocateFromTerrainCache(uint8_t *owner_view, uint8_t *sector, SfAddress **blocks);
+SF_API int32_t WhichBoneIsHit(uint8_t *gobj, SfOffset4 *hitDir, int32_t **bones, int32_t *part);
+SF_API int32_t rcos(int32_t angle);
 
 #endif

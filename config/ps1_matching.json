@@ -7783,6 +7783,44 @@
       ],
       "target_sha256": "0aec2af8a07eb74b5917c059312ada24d53af60a7408557eb5851ffde1567c20",
       "prototype": "0x80051178"
+    },
+    {
+      "name": "SniperSetupCamera",
+      "address": "0x8002FB1C",
+      "size": 252,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gCamera"
+      ],
+      "target_sha256": "5d56baf0a2558e0f4b25b1d763abac1456f98166ce79293129d18073aedca171",
+      "prototype": "0x800308B0"
+    },
+    {
+      "name": "AllocateFromTerrainCache",
+      "address": "0x8008012C",
+      "size": 736,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "target_sha256": "733bd58d52d3f7e8f578553b0d124ee9c80216ec1185359d588c42861797fb68",
+      "prototype": "0x8007F8AC"
+    },
+    {
+      "name": "WhichBoneIsHit",
+      "address": "0x800674E4",
+      "size": 768,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "c7803a6343dbaaf0f27b2e273687c1ad45b1ff0cd7d07c2691b1eac8ffa8f43b",
+      "prototype": "0x80066A4C"
     }
   ],
   "external_functions": [
@@ -9512,6 +9550,16 @@
       "name": "WeaponGetTip",
       "address": "0x800456D0",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "CameraInit",
+      "address": "0x80018014",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "rcos",
+      "address": "0x800EA474",
+      "status": "PsyQ libgte rcos (SIPHON.MAP); callee binding for main-a reconstructions; reference only, no matching credit."
     }
   ],
   "global_pointer": "0x80115C68",
@@ -12658,6 +12706,118 @@
       "prototype": "0x8010F8B0",
       "size": 3,
       "access_width": 1,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "gSniperView",
+      "address": "0x80115E84",
+      "prototype": "0x8010F7FC",
+      "size": 4,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfSniperCamMode",
+      "address": "0x8010B790",
+      "prototype": "0x8010531C",
+      "size": 264,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfSniperCamParams",
+      "address": "0x8010B898",
+      "prototype": "0x80105424",
+      "size": 16,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfSniperViewFov",
+      "address": "0x80115E9C",
+      "prototype": "0x8010F814",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfSniperViewFovTarget",
+      "address": "0x80115EA0",
+      "prototype": "0x8010F818",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "rightHitMinCos",
+      "address": "0x801167D0",
+      "prototype": "0x80110170",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "leftHitMinCos",
+      "address": "0x801167D4",
+      "prototype": "0x80110174",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "frontHitMinCos",
+      "address": "0x801167D8",
+      "prototype": "0x80110178",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "backHitMinCos",
+      "address": "0x801167DC",
+      "prototype": "0x8011017C",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "mWhichBoneIsHitInit",
+      "address": "0x80116014",
+      "prototype": "0x8010F988",
+      "size": 1,
+      "access_width": 1,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "mBoneHitTorso",
+      "address": "0x8010CE48",
+      "prototype": "0x801069F0",
+      "size": 16,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "mBoneHitRight",
+      "address": "0x8010CE58",
+      "prototype": "0x80106A00",
+      "size": 16,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "mBoneHitLeft",
+      "address": "0x8010CE68",
+      "prototype": "0x80106A10",
+      "size": 16,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "mBoneHitFrontBack",
+      "address": "0x8010CE78",
+      "prototype": "0x80106A20",
+      "size": 16,
+      "access_width": 4,
       "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
     }
   ],
