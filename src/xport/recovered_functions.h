@@ -106,6 +106,8 @@ sint32 sf_EGSDeviceGraphicsSetResolution(sint32 width, sint32 height);
 void sf_sub_800D85A8(sint32 index);
 sint32 sf_EGSFrameUpdateNode(void);
 uint32 sf_EGSDeviceRender(void);
+sint32 sf_EGSDisplayHASetCurrentFrame(sint32 display, sint32 id, sint32 frame);
+sint32 sf_EGSMath_VectorModulus(uint32 vector, uint32 output);
 sint32 sf_EGSFrameSetMatrix(uint32 a1, uint32 a2, sint32 a3);
 sint32 sf_EGSFrameSetRotationMatrix(sint32 frame_word, uint32 relative, uint32 matrix);
 sint32 sf_EGSDisplayDeleteAnim(sint32 display, uint32 animation);

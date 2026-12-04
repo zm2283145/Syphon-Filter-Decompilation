@@ -1832,6 +1832,14 @@ case 0x800D9DE4u:
         if (argc < 3u || args == NULL) return -3;
         { uint32 value = (uint32)sf_EGSFrameSetRotationMatrix((sint32)args[0], (uint32)args[1], (uint32)args[2]); if (result) *result = value; }
         return 1;
+    case 0x800D9580u:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = (uint32)sf_EGSMath_VectorModulus((uint32)args[0], (uint32)args[1]); if (result) *result = value; }
+        return 1;
+    case 0x800CD230u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSDisplayHASetCurrentFrame((sint32)args[0], (sint32)args[1], (sint32)args[2]); if (result) *result = value; }
+        return 1;
     case 0x800D769Cu:
         (void)sf_EGSDeviceRender();
         if (result) *result = 0u;

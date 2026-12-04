@@ -485,7 +485,7 @@ int32_t LoadImage(SfClearRect *rect, uint32_t *pixels);
 void EGSDisplayQueueInterrupt(uint32_t callback, int32_t delay, uint32_t argument);
 void EGSDisplayHAnimate(uint8_t *display, uint8_t *object, int32_t a2);
 int32_t EGSDisplayGetSectorBox(int16_t *definition, int32_t *box);
-int32_t EGSMath_VectorModulus(void *vector, int32_t *modulus);
+SF_API int32_t EGSMath_VectorModulus(void *vector, int32_t *modulus);
 int32_t EGSFrameAddNode(void *frame, void *parent);
 int32_t EGSGeometry_VectorReverseRotateYXZ(int32_t *vector, int32_t *angles, int32_t *output);
 int32_t iFriendlySolveForYOn2dLine(int32_t x1, int32_t y1, int32_t dx, int32_t dy, int32_t x);
@@ -587,7 +587,7 @@ void egsDisplaySetupDamage(uint32_t *flags, uint8_t *hmd);
 int32_t EGSDisplaySortSmallHMD(uint32_t *flags, void *ot, void *pri, uint8_t *hmd);
 int32_t EGSDisplaySortHMD(uint32_t *flags, void *ot, void *pri, uint8_t *hmd);
 int GetTPage(int tp, int abr, int x, int y);
-void EGSDisplayHASetCurrentFrame(void *animation, int32_t anim, int32_t frame);
+SF_API int32_t EGSDisplayHASetCurrentFrame(uint8_t *display, int32_t id, uint32_t frame);
 int32_t EGSAnimSimpleCreate(SfAddress model, SfAddress source, uint32_t flags, uint8_t **out);
 int32_t DoSortHMD(uint32_t *flags, void *ot, void *pri, uint8_t *hmd);
 int32_t EGSTextureCreateSprite(uint8_t *tex, uint8_t *spr, int x, int y, int16_t w, uint16_t h);
@@ -894,4 +894,13 @@ SfRotAngles *ApplyMatrixSV(SfMatrix32 *matrix, SfRotAngles *input, SfRotAngles *
 SfMatrix32 *ScaleMatrix(SfMatrix32 *matrix, SfRotVec *scale);
 SF_API int32_t EGSGeometry_GetBoxPoints(int32_t *box, SfRotAngles *points, SfMatrix32 *matrix);
 SF_API int32_t EGSDisplayDeleteAnim(uint8_t *display, uint8_t *animation);
+#ifdef SF_PS1_MATCHING
+extern int abs(int value);
+#define sfModulusAbs(x) abs(x)
+#else
+static inline int32_t sfModulusAbs(int32_t value)
+{
+    return value < 0 ? (int32_t)(0u - (uint32_t)value) : value;
+}
+#endif
 #endif

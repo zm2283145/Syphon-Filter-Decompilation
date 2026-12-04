@@ -1,4 +1,5 @@
 #include "sf/recovered.h"
+#include "sf/upstream_reuse_context.h"
 #ifndef SF_PS1_MATCHING
 #ifndef abs
 #define abs(x) ((x) < 0 ? -(x) : (x)) /* host: no C library; gcc 2.7.2 treats abs as a builtin */
@@ -174,5 +175,30 @@ int32_t EGSMath_VectorApplyMatrix(const SfVector3 *input, SfMatrix32 *matrix, Sf
     output->word[0] += matrix->translation[0];
     output->word[1] += matrix->translation[1];
     output->word[2] += matrix->translation[2];
+    return 0;
+}
+
+int32_t EGSMath_VectorModulus(void *source, int32_t *out)
+{
+#define SF_MODULUS_COMPONENT(i) (((int32_t *)source)[i])
+    SfRotVec sq = { 0, 0, 0, 0 };
+    SfRotVec origin = { 0, 0, 0, 0 };
+
+    if (sfModulusAbs(SF_MODULUS_COMPONENT(0)) > 1712317 || sfModulusAbs(SF_MODULUS_COMPONENT(1)) > 1712317 || sfModulusAbs(SF_MODULUS_COMPONENT(2)) > 1712317) {
+        EGSGeometry_GetFuzzyDistancePoint2Point(SF_UPSTREAM_GUEST_ADDRESS(&origin), SF_UPSTREAM_GUEST_ADDRESS(source), SF_UPSTREAM_GUEST_ADDRESS(out));
+        return 0;
+    }
+    if (sfModulusAbs(SF_MODULUS_COMPONENT(0)) >= 26755 || sfModulusAbs(SF_MODULUS_COMPONENT(1)) >= 26755 || sfModulusAbs(SF_MODULUS_COMPONENT(2)) >= 26755) {
+        if (SF_MODULUS_COMPONENT(0) != 0)
+            sq.vx = EGSMathFIXMul(SF_MODULUS_COMPONENT(0), SF_MODULUS_COMPONENT(0));
+        if (SF_MODULUS_COMPONENT(1) != 0)
+            sq.vy = EGSMathFIXMul(SF_MODULUS_COMPONENT(1), SF_MODULUS_COMPONENT(1));
+        if (SF_MODULUS_COMPONENT(2) != 0)
+            sq.vz = EGSMathFIXMul(SF_MODULUS_COMPONENT(2), SF_MODULUS_COMPONENT(2));
+        *out = SquareRoot12((int32_t)((uint32_t)sq.vx + (uint32_t)sq.vy + (uint32_t)sq.vz));
+    } else {
+        *out = SquareRoot0((int32_t)((uint32_t)SF_MODULUS_COMPONENT(0) * (uint32_t)SF_MODULUS_COMPONENT(0) + (uint32_t)SF_MODULUS_COMPONENT(1) * (uint32_t)SF_MODULUS_COMPONENT(1) + (uint32_t)SF_MODULUS_COMPONENT(2) * (uint32_t)SF_MODULUS_COMPONENT(2)));
+    }
+#undef SF_MODULUS_COMPONENT
     return 0;
 }

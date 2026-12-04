@@ -327,13 +327,6 @@ void SysPostMessage(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, 
     args[7] = (uint32_t)(uintptr_t)a7;
     (void)sf_draft_call(0x80015364u, 8u, args);
 }
-int32_t EGSMath_VectorModulus(void * a0, int32_t * a1)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    return (int32_t)(uintptr_t)sf_draft_call(0x800D9580u, 2u, args);
-}
 void ParticleHitWall(void * a0, void * a1, void * a2, uint32_t a3)
 {
     uint32_t args[4];
@@ -1019,14 +1012,6 @@ void CheckStreamRequests(int32_t wait)
     uint32_t args[1];
     args[0] = (uint32_t)wait;
     (void)sf_draft_call(0x8008294Cu, 1u, args);
-}
-void EGSDisplayHASetCurrentFrame(void * a0, int32_t a1, int32_t a2)
-{
-    uint32_t args[3];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    (void)sf_draft_call(0x800CD230u, 3u, args);
 }
 void EGSFrameUpdateHierarchy(void * a0)
 {

@@ -193,3 +193,48 @@ def test_set_frame_matrix_restores_input_and_updates_owner(native, sandbox, targ
 @pytest.mark.parametrize("wrapper", [0x800DC6E0, 0x800DC708])
 def test_identity_matrix_wrappers_reject_null_frame(native, wrapper):
     assert dispatch(native, wrapper, [0, 0]) == 24
+
+
+@pytest.mark.parametrize("components", [
+    (2_000_000, -12, 40), (12, -2_000_000, 40), (12, 40, -2_000_000)
+])
+def test_vector_modulus_uses_fuzzy_distance_for_large_components(native, sandbox, components):
+    base, _ = sandbox
+    vector, out = base + 128, base + 224
+    ctypes.memmove(vector, struct.pack("<4i", *components, 99), 16)
+    native_modulus = native.EGSMath_VectorModulus
+    native_modulus.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+    native_modulus.restype = ctypes.c_int32
+    first, second, third = sorted(map(abs, components), reverse=True)
+    for invoke in (native_modulus, lambda *args: dispatch(native, 0x800D9580, args)):
+        ctypes.c_int32.from_address(out).value = -1
+        assert invoke(vector, out) == 0
+        assert ctypes.c_int32.from_address(out).value == first + ((second + third) >> 2)
+
+
+def test_animation_frame_cursor_decodes_mask_and_stores_frame(native, sandbox):
+    base, _ = sandbox
+    display, definition, model = base + 32, base + 96, base + 176
+    node, animation, stream = base + 256, base + 320, base + 400
+    word = ctypes.c_uint32.from_address
+    ctypes.memset(display, 0, 480)
+    word(display + 16).value = definition
+    word(definition + 32).value = model
+    word(model + 4).value = 1
+    word(node).value = animation
+    ctypes.c_int16.from_address(animation + 4).value = 8
+    word(animation + 12).value = stream
+    # Frame 1 carries one four-byte encoded bone and three position bytes.
+    encoded = bytes([0xF0, 1, 0, 1, 0xC0, 0, 0, 0, 0, 0, 0, 0xF0, 7, 0, 0, 0xF0, 252])
+    native_frame = native.EGSDisplayHASetCurrentFrame
+    native_frame.argtypes = [ctypes.c_void_p, ctypes.c_int32, ctypes.c_uint32]
+    native_frame.restype = ctypes.c_int32
+    for invoke in (native_frame, lambda *args: dispatch(native, 0x800CD230, args)):
+        word(display + 32).value = 0
+        assert invoke(display, 8, 7) == 45
+        word(display + 32).value = node
+        ctypes.memmove(stream, encoded, len(encoded))
+        assert invoke(display, 8, 7) == 0
+        assert word(animation + 16).value == stream + 11
+        assert word(animation + 20).value == 7
+        assert invoke(display, 8, 9) == 46

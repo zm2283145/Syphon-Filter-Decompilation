@@ -4360,3 +4360,15 @@ sint32 sf_EGSFrameSetRotationMatrix(sint32 frame_word, uint32 relative, uint32 m
     sf_get_matrix_adjust(SF_DRAFT_PTR(SfMatrix32, matrix));
     return 0;
 }
+
+sint32 sf_EGSMath_VectorModulus(uint32 vector, uint32 output)
+{
+    FUNCTION_MARKER(0x800D9580u, "SCUS_942.40");
+    return EGSMath_VectorModulus(SF_DRAFT_PTR(sint32, vector), SF_DRAFT_PTR(sint32, output));
+}
+
+sint32 sf_EGSDisplayHASetCurrentFrame(sint32 display, sint32 id, sint32 frame)
+{
+    FUNCTION_MARKER(0x800CD230u, "SCUS_942.40");
+    return EGSDisplayHASetCurrentFrame(SF_DRAFT_PTR(uint8, display), id, (uint32)frame);
+}

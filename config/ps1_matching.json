@@ -36,6 +36,25 @@
   "assembler_version": "2.77",
   "functions": [
     {
+      "name": "EGSDisplayHASetCurrentFrame",
+      "address": "0x800CD230",
+      "size": 300,
+      "target_sha256": "a79c496e1fcfe24d6f6c0dcc762a5cadc2602a202094263c2c7e96df63fdaad5",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSMath_VectorModulus",
+      "address": "0x800D9580",
+      "size": 440,
+      "target_sha256": "3512ee138016042116619d6817020a0eb2a02f0bc2ace2371a47929f4887e3d8",
+      "compiler": "gcc-2.7.2-psx",
+      "rodata": {
+        "address": "0x8001392C",
+        "size": 16,
+        "target_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+      }
+    },
+    {
       "name": "EGSFrameSetRotationMatrix",
       "address": "0x800DC0B8",
       "size": 792,
@@ -8762,12 +8781,6 @@
       "identity_evidence": "PsyQ libc strrchr called by EGSFileSearchCD (SIPHON.MAP strrchr) (main-b)"
     },
     {
-      "name": "EGSDisplayHASetCurrentFrame",
-      "address": "0x800CD230",
-      "status": "unverified dependency",
-      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype EGSDisplayHAStart3 call target (main-b)"
-    },
-    {
       "name": "GetTPage",
       "address": "0x800E7F14",
       "status": "unverified dependency",
@@ -9737,11 +9750,6 @@
     {
       "name": "SysPostMessage",
       "address": "0x80015364",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "EGSMath_VectorModulus",
-      "address": "0x800D9580",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
