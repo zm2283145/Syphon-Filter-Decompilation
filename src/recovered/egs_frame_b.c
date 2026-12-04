@@ -748,3 +748,41 @@ int32_t EGSGeometry_VectorProjectOnUnitVector(const int32_t *vector, SfFixVector
     output->z = EGSMathFIXMul(unit->z, dot);
     return 0;
 }
+
+int32_t EGSGeometry_ReverseTransformSegment(const uint8_t *segment, const SfFrame *matrix, uint8_t *output)
+{
+    SfMatrix32 inverse;
+    SfVector3 *origin = (SfVector3 *)output;
+
+    EGSMath_MatrixInvert(matrix, &inverse);
+    ApplyMatrixLV(&inverse, (const SfVector3 *)segment, origin);
+    origin->word[0] += inverse.translation[0];
+    origin->word[1] += inverse.translation[1];
+    origin->word[2] += inverse.translation[2];
+    ApplyMatrixLV(&inverse, (const SfVector3 *)(segment + 16), (SfVector3 *)(output + 16));
+    return 1;
+}
+
+int32_t EGSGeometry_TransformLine(const uint8_t *input, SfMatrix32 *matrix, uint8_t *output)
+{
+    sfTransformOriginDirection(input, matrix, output);
+    return 0;
+}
+
+int32_t EGSGeometry_ReverseTransformLine(const uint8_t *input, const SfFrame *matrix, uint8_t *output)
+{
+    EGSGeometry_ReverseTransformSegment(input, matrix, output);
+    return 0;
+}
+
+int32_t EGSGeometry_TransformRay(const uint8_t *input, SfMatrix32 *matrix, uint8_t *output)
+{
+    sfTransformOriginDirection(input, matrix, output);
+    return 0;
+}
+
+int32_t EGSGeometry_ReverseTransformRay(const uint8_t *input, const SfFrame *matrix, uint8_t *output)
+{
+    EGSGeometry_ReverseTransformSegment(input, matrix, output);
+    return 0;
+}

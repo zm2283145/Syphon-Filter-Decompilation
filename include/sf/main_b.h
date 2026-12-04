@@ -867,4 +867,19 @@ extern int32_t HANGsp;
 extern int32_t HANGpc;
 extern int32_t lastCounterTickSort;
 int32_t EGSDeviceUnhang(void);
+static inline void sfTransformOriginDirection(const uint8_t *input, SfMatrix32 *matrix, uint8_t *output)
+{
+    SfVector3 *origin = (SfVector3 *)output;
+    ApplyMatrixLV(matrix, (const SfVector3 *)input, origin);
+    origin->word[0] += matrix->translation[0];
+    origin->word[1] += matrix->translation[1];
+    origin->word[2] += matrix->translation[2];
+    ApplyMatrixLV(matrix, (const SfVector3 *)(input + 16), (SfVector3 *)(output + 16));
+}
+
+int32_t EGSGeometry_ReverseTransformSegment(const uint8_t *segment, const SfFrame *matrix, uint8_t *output);
+int32_t EGSGeometry_TransformLine(const uint8_t *input, SfMatrix32 *matrix, uint8_t *output);
+int32_t EGSGeometry_ReverseTransformLine(const uint8_t *input, const SfFrame *matrix, uint8_t *output);
+int32_t EGSGeometry_TransformRay(const uint8_t *input, SfMatrix32 *matrix, uint8_t *output);
+int32_t EGSGeometry_ReverseTransformRay(const uint8_t *input, const SfFrame *matrix, uint8_t *output);
 #endif

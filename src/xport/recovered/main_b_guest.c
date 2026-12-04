@@ -4191,3 +4191,41 @@ sint32 sf_EGSDeviceUnhang(void)
     SF_DRAFT_PTR(sint32, 0x80116594u)[0] = tick;
     return tick;
 }
+
+sint32 sf_EGSGeometry_ReverseTransformSegment(uint32 input, uint32 matrix, uint32 output)
+{
+    SfMatrix32 inverse;
+    uint32 temporary;
+
+    FUNCTION_MARKER(0x800E23ECu, "SCUS_942.40");
+    temporary = (uint32)sf_draft_guest_address(&inverse);
+    sf_EGSMath_MatrixInvert(matrix, temporary);
+    sf_EGSGeometry_TransformSegment(input, temporary, output);
+    return 1;
+}
+
+sint32 sf_EGSGeometry_TransformLine(uint32 input, uint32 matrix, uint32 output)
+{
+    FUNCTION_MARKER(0x800E247Cu, "SCUS_942.40");
+    return sf_EGSGeometry_TransformSegment(input, matrix, output);
+}
+
+sint32 sf_EGSGeometry_ReverseTransformLine(uint32 input, uint32 matrix, uint32 output)
+{
+    FUNCTION_MARKER(0x800E2508u, "SCUS_942.40");
+    sf_EGSGeometry_ReverseTransformSegment(input, matrix, output);
+    return 0;
+}
+
+sint32 sf_EGSGeometry_TransformRay(uint32 input, uint32 matrix, uint32 output)
+{
+    FUNCTION_MARKER(0x800E2528u, "SCUS_942.40");
+    return sf_EGSGeometry_TransformSegment(input, matrix, output);
+}
+
+sint32 sf_EGSGeometry_ReverseTransformRay(uint32 input, uint32 matrix, uint32 output)
+{
+    FUNCTION_MARKER(0x800E25B4u, "SCUS_942.40");
+    sf_EGSGeometry_ReverseTransformSegment(input, matrix, output);
+    return 0;
+}
