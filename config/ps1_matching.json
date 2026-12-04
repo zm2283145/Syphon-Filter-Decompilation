@@ -36,6 +36,45 @@
   "assembler_version": "2.77",
   "functions": [
     {
+      "name": "EGSDeviceUnhang",
+      "address": "0x800D86C4",
+      "size": 32,
+      "target_sha256": "90cd7def0a0cde8999bf799e66d9f5bb2d635dd239df29df26fdc0613e6a096d",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "SetSoundPanByNum",
+      "address": "0x800C21C8",
+      "size": 108,
+      "target_sha256": "cb2528bbbdf92f0c4f361e3bf950310b6eb3c6311b4903c2694c4ea2d923cba2",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "SetSoundPanByID",
+      "address": "0x800C214C",
+      "size": 124,
+      "target_sha256": "77177315474462ead6fcf86cadba45b60ffe45ca7d847f53b248425f5426edfe",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "SetSoundVolByNum",
+      "address": "0x800C1964",
+      "size": 108,
+      "target_sha256": "5f9968dc972c4db360a63a1ebf4fbf71a8f0dbce48207c0080ef11bf5e83808b",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "SetSoundVolByID",
+      "address": "0x800C18E8",
+      "size": 124,
+      "target_sha256": "e0ea7d7480c75f5a71583080889d1f2c2c8a80e413d99757618da6159bef02d7",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
       "name": "GetSoundVol",
       "address": "0x800C19D0",
       "size": 200,
@@ -10296,6 +10335,49 @@
   "global_pointer": "0x80115C68",
   "prototype_global_pointer": "0x8010F600",
   "global_symbols": [
+    {
+      "name": "lastCounterTickSort",
+      "address": "0x80116594",
+      "size": 4,
+      "identity_evidence": "SIPHON.MAP global paired at the corresponding load/store in EGSDeviceUnhang (prototype 0x800D1F0C).",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "HANGpc",
+      "address": "0x8011659C",
+      "size": 4,
+      "identity_evidence": "SIPHON.MAP global paired at the corresponding load/store in EGSDeviceUnhang (prototype 0x800D1F0C).",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "HANGsp",
+      "address": "0x801165A4",
+      "size": 4,
+      "identity_evidence": "SIPHON.MAP global paired at the corresponding load/store in EGSDeviceUnhang (prototype 0x800D1F0C).",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "HANGra",
+      "address": "0x801165A0",
+      "size": 4,
+      "identity_evidence": "SIPHON.MAP global paired at the corresponding load/store in EGSDeviceUnhang (prototype 0x800D1F0C).",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "HANG",
+      "address": "0x801165B8",
+      "size": 1,
+      "identity_evidence": "SIPHON.MAP global paired at the corresponding load/store in EGSDeviceUnhang (prototype 0x800D1F0C).",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "access_width": 1
+    },
+    {
+      "name": "lastCounterTick",
+      "address": "0x80116598",
+      "size": 4,
+      "identity_evidence": "SIPHON.MAP global paired at the corresponding load/store in EGSDeviceUnhang (prototype 0x800D1F0C).",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
     {
       "name": "gStereoMode",
       "address": "0x801163C0",

@@ -854,4 +854,17 @@ int32_t GetStereoMode(void);
 int16_t GetSoundVol(void *block, int16_t index, int16_t which);
 int16_t GetSoundVolByID(int32_t id, int16_t index, int16_t which);
 int16_t GetSoundVolByNum(uint32_t bank, int16_t index, int16_t which);
+void SetSoundVol(int32_t, int32_t, int32_t, int32_t, int32_t);
+void SetSoundPan(int32_t, int32_t, int32_t, int32_t, int32_t);
+void SetSoundVolByID(int32_t id, int16_t sound, int16_t value, int16_t duration, int16_t mode);
+void SetSoundVolByNum(uint32_t bank, int16_t sound, int16_t value, int16_t duration, int16_t mode);
+void SetSoundPanByID(int32_t id, int16_t sound, int16_t value, int16_t duration, int16_t mode);
+void SetSoundPanByNum(uint32_t bank, int16_t sound, int16_t value, int16_t duration, int16_t mode);
+extern int32_t lastCounterTick;
+extern uint8_t HANG;
+extern int32_t HANGra;
+extern int32_t HANGsp;
+extern int32_t HANGpc;
+extern int32_t lastCounterTickSort;
+int32_t EGSDeviceUnhang(void);
 #endif

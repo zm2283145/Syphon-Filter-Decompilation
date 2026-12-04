@@ -4114,3 +4114,80 @@ sint32 sf_GetSoundVol(sint32 block, uint32 input_index, sint32 selector)
         return SF_DRAFT_PTR(uint8, base + 24u * (uint32)i + 9u)[0];
     return 0;
 }
+
+void sf_SetSoundVolByID(sint32 id, sint32 a, sint32 b, sint32 c, sint32 d)
+{
+    uint32 arguments[5];
+    uint32 block;
+
+    FUNCTION_MARKER(0x800C18E8u, "SCUS_942.40");
+    block = sf_FindSoundBlockByID(id);
+    if (block != 0u) {
+        arguments[0] = block;
+        arguments[1] = (uint32)(sint32)(sint16)a;
+        arguments[2] = (uint32)(sint32)(sint16)b;
+        arguments[3] = (uint32)(sint32)(sint16)c;
+        arguments[4] = (uint32)(sint32)(sint16)d;
+        (void)sf_draft_call(0x800C12E4u, 5u, arguments);
+    }
+}
+
+void sf_SetSoundVolByNum(uint32 num, sint32 a, sint32 b, sint32 c, sint32 d)
+{
+    uint32 arguments[5];
+
+    FUNCTION_MARKER(0x800C1964u, "SCUS_942.40");
+    if (num < 16u && SF_DRAFT_PTR(uint32, 0x801311B0u)[num] != 0u) {
+        arguments[0] = SF_DRAFT_PTR(uint32, 0x801311B0u)[num];
+        arguments[1] = (uint32)(sint32)(sint16)a;
+        arguments[2] = (uint32)(sint32)(sint16)b;
+        arguments[3] = (uint32)(sint32)(sint16)c;
+        arguments[4] = (uint32)(sint32)(sint16)d;
+        (void)sf_draft_call(0x800C12E4u, 5u, arguments);
+    }
+}
+
+void sf_SetSoundPanByID(sint32 id, sint32 a, sint32 b, sint32 c, sint32 d)
+{
+    uint32 arguments[5];
+    uint32 block;
+
+    FUNCTION_MARKER(0x800C214Cu, "SCUS_942.40");
+    block = sf_FindSoundBlockByID(id);
+    if (block != 0u) {
+        arguments[0] = block;
+        arguments[1] = (uint32)(sint32)(sint16)a;
+        arguments[2] = (uint32)(sint32)(sint16)b;
+        arguments[3] = (uint32)(sint32)(sint16)c;
+        arguments[4] = (uint32)(sint32)(sint16)d;
+        (void)sf_draft_call(0x800C1CE0u, 5u, arguments);
+    }
+}
+
+void sf_SetSoundPanByNum(uint32 num, sint32 a, sint32 b, sint32 c, sint32 d)
+{
+    uint32 arguments[5];
+
+    FUNCTION_MARKER(0x800C21C8u, "SCUS_942.40");
+    if (num < 16u && SF_DRAFT_PTR(uint32, 0x801311B0u)[num] != 0u) {
+        arguments[0] = SF_DRAFT_PTR(uint32, 0x801311B0u)[num];
+        arguments[1] = (uint32)(sint32)(sint16)a;
+        arguments[2] = (uint32)(sint32)(sint16)b;
+        arguments[3] = (uint32)(sint32)(sint16)c;
+        arguments[4] = (uint32)(sint32)(sint16)d;
+        (void)sf_draft_call(0x800C1CE0u, 5u, arguments);
+    }
+}
+
+sint32 sf_EGSDeviceUnhang(void)
+{
+    sint32 tick;
+    FUNCTION_MARKER(0x800D86C4u, "SCUS_942.40");
+    tick = SF_DRAFT_PTR(sint32, 0x80116598u)[0];
+    SF_DRAFT_PTR(uint8, 0x801165B8u)[0] = 0;
+    SF_DRAFT_PTR(uint32, 0x801165A0u)[0] = 0;
+    SF_DRAFT_PTR(uint32, 0x801165A4u)[0] = 0;
+    SF_DRAFT_PTR(uint32, 0x8011659Cu)[0] = 0;
+    SF_DRAFT_PTR(sint32, 0x80116594u)[0] = tick;
+    return tick;
+}

@@ -1773,6 +1773,29 @@ case 0x800D9DE4u:
         if (argc < 3u || args == NULL) return -3;
         { uint32 value = (uint32)sf_GetSoundVol((sint32)args[0], (uint32)args[1], (sint32)args[2]); if (result) *result = value; }
         return 1;
+    case 0x800C18E8u:
+        if (argc < 5u || args == NULL) return -5;
+        sf_SetSoundVolByID((sint32)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3], (sint32)args[4]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x800C1964u:
+        if (argc < 5u || args == NULL) return -5;
+        sf_SetSoundVolByNum((uint32)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3], (sint32)args[4]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x800C214Cu:
+        if (argc < 5u || args == NULL) return -5;
+        sf_SetSoundPanByID((sint32)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3], (sint32)args[4]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x800C21C8u:
+        if (argc < 5u || args == NULL) return -5;
+        sf_SetSoundPanByNum((uint32)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3], (sint32)args[4]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x800D86C4u:
+        { uint32 value = (uint32)sf_EGSDeviceUnhang(); if (result) *result = value; }
+        return 1;
     case 0x800D769Cu:
         (void)sf_EGSDeviceRender();
         if (result) *result = 0u;

@@ -431,3 +431,28 @@ int16_t GetSoundVolByNum(uint32_t num, int16_t a, int16_t b)
         return GetSoundVol(SF_SOUND_PTR(gVabBlock[num]), a, b);
     return -1;
 }
+
+
+void SetSoundPanByID(int32_t id, int16_t sound, int16_t value, int16_t duration, int16_t mode)
+{
+    uint32_t block = FindSoundBlockByID(id);
+    if (block)
+        SetSoundPan(block, sound, value, duration, mode);
+}
+void SetSoundPanByNum(uint32_t bank, int16_t sound, int16_t value, int16_t duration, int16_t mode)
+{
+    if (bank < 16 && gVabBlock[bank] != 0)
+        SetSoundPan(gVabBlock[bank], sound, value, duration, mode);
+}
+
+void SetSoundVolByID(int32_t id, int16_t sound, int16_t value, int16_t duration, int16_t mode)
+{
+    uint32_t block = FindSoundBlockByID(id);
+    if (block)
+        SetSoundVol(block, sound, value, duration, mode);
+}
+void SetSoundVolByNum(uint32_t bank, int16_t sound, int16_t value, int16_t duration, int16_t mode)
+{
+    if (bank < 16 && gVabBlock[bank] != 0)
+        SetSoundVol(gVabBlock[bank], sound, value, duration, mode);
+}
