@@ -6805,6 +6805,51 @@
       "compiler": "gcc-2.7.2-psx",
       "target_sha256": "5ad421923c7cbeb2ca88f96f927ccdb37c982c732caa7e41be1955a32bd3720b",
       "prototype": "0x800478CC"
+    },
+    {
+      "name": "DeactivateCurrentTerrain",
+      "address": "0x800818D8",
+      "size": 344,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "06cd894f690e62faed957565449c5adecea5b8d37e256a120e7db3d2ae1d7501",
+      "prototype": "0x80081180"
+    },
+    {
+      "name": "VramSwap",
+      "address": "0x8007FEC8",
+      "size": 264,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=mVramSwapRect"
+      ],
+      "target_sha256": "566cbaa659a4c618b29498b3821beb4ada23f3162589122ad98c0b39c7411bb5",
+      "prototype": "0x8007EEC0"
+    },
+    {
+      "name": "iInterfaceRadarRemove",
+      "address": "0x8003C718",
+      "size": 428,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "fc6888ad9501ed9b3d48b470065298274e975b4cd18eed0d1ab668584c46fe4a",
+      "prototype": "0x8003CD8C"
+    },
+    {
+      "name": "SysExeTickQueueTimer",
+      "address": "0x80016834",
+      "size": 284,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "db34799dd1f40ba1711705ef0e25c6e3ac0aba73958b56e733919a9f6b350734",
+      "prototype": "0x80016370"
     }
   ],
   "external_functions": [
@@ -7702,11 +7747,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "SysExeTickQueueTimer",
-      "address": "0x80016834",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "SfLevelContactDelayedCallback",
       "address": "0x80017E18",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -8102,11 +8142,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "VramSwap",
-      "address": "0x8007FEC8",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "SysLoadOverlay",
       "address": "0x80015A00",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -8119,11 +8154,6 @@
     {
       "name": "strcpy",
       "address": "0x800EC894",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "DeactivateCurrentTerrain",
-      "address": "0x800818D8",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
@@ -11261,6 +11291,62 @@
       "size": 2,
       "access_width": 2,
       "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "mVramSwapRect",
+      "address": "0x80116078",
+      "prototype": "0x8010F9E0",
+      "size": 8,
+      "access_width": 4,
+      "status": "Name from the SF2 prototype SYPHON.MAP (same VramSwap code); SIPHON.MAP has it as vramLoaded+4. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfRadarNpcBlipPolys",
+      "address": "0x8011B904",
+      "prototype": "0x80117A30",
+      "size": 216,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfRadarNpcArrowPolys",
+      "address": "0x8011BA0C",
+      "prototype": "0x80117B38",
+      "size": 288,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfRadarPlayerPoly",
+      "address": "0x8011B9DC",
+      "prototype": "0x80117B08",
+      "size": 36,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfInterfaceChasePoly",
+      "address": "0x8011B318",
+      "prototype": "0x801174A0",
+      "size": 36,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "exeTickTimerList",
+      "address": "0x80116990",
+      "prototype": "0x801102D4",
+      "size": 4,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfExeTickTimerListAddr",
+      "address": "0x80116990",
+      "prototype": "0x801102D4",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED address-only view of exeTickTimerList (retail builds its address with lui/addiu while the head load is gp-relative). Access view only; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

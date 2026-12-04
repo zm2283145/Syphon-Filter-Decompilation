@@ -5490,3 +5490,172 @@ void WeaponGetRounds(int32_t weapon, int32_t * clip, int32_t * reserve)
             *reserve = gWeaponState[weapon][0];
     }
 }
+
+/* DeactivateCurrentTerrain: retail 0x800818D8, 344 bytes; prototype 0x80081180 (SIPHON.MAP). */
+void DeactivateCurrentTerrain(void)
+{
+    typedef struct { int32_t count; uint8_t **objects; } SfActivation;
+    extern uint8_t * gLevData;
+    extern int16_t gGabeSector;
+    extern uint8_t * objActivationList;
+    extern int32_t gPlayerOffset;
+    extern uint8_t mFaceCollisionSectors[];
+    extern void DeactivateSector(int32_t index);
+    int32_t k = 0;
+    int32_t n = 0;
+    int32_t sector;
+    int32_t i;
+    SfActivation *list;
+    uint8_t *gobj;
+    uint8_t *adjacent = gLevData + 108;
+
+    do {
+        sector = (adjacent + gGabeSector * 15 + k)[36];
+        if (sector == 255 || n == 14)
+            sector = gGabeSector;
+        if (sector != 254) {
+            list = &((SfActivation *)objActivationList)[sector];
+            DeactivateSector(sector);
+            for (i = 0; i < list->count; i++) {
+                gobj = *(uint8_t **)(list->objects[i] + 52);
+                if (gobj && *(int16_t *)(gobj + 2) != gPlayerOffset && **(int32_t **)(gobj + 8))
+                    SHReq(*(int16_t *)(gobj + 2), 0);
+            }
+            mFaceCollisionSectors[sector] = 0;
+        }
+        k++;
+        n++;
+    } while (sector != gGabeSector);
+}
+
+/* VramSwap: retail 0x8007FEC8, 264 bytes; prototype 0x8007EEC0 (SIPHON.MAP). */
+void VramSwap(void * request)
+{
+    extern SfClearRect mVramSwapRect;
+    extern uint8_t gTexturePageMap[16][32];
+    extern uint32_t gTextureCache;
+    uint8_t *texture = (uint8_t *)request;
+    SfClearRect rect = mVramSwapRect;
+    int32_t page = *(int32_t *)(texture + 24);
+    int32_t x = page & 0x1F;
+    int32_t y = page >> 5;
+    int32_t other;
+
+    if ((x & 0xF) < 6)
+        other = x + 6;
+    else
+        other = x - 6;
+    gTexturePageMap[y][x] = 1;
+    gTexturePageMap[y == 0][x] = 0;
+    gTexturePageMap[0][other] = 0;
+    gTexturePageMap[1][other] = 0;
+    if ((x & 0xF) < 6)
+        x += 6;
+    if (x >= 28)
+        rect.h -= 32;
+    rect.x = (x & 0xF) << 6;
+    if (x >= 16)
+        rect.y = 256;
+    else
+        rect.y = 0;
+    LoadImage(&rect, (uint32_t *)(uintptr_t)gTextureCache);
+}
+
+/* iInterfaceRadarRemove: retail 0x8003C718, 428 bytes; prototype 0x8003CD8C (SIPHON.MAP). */
+void iInterfaceRadarRemove(void)
+{
+    extern void * gInterfaceWindow;
+    extern SfMainAChase SfInterfaceChasePointer;
+    extern uint32_t SfRadarFramePolys[2][9];
+    extern uint32_t SfRadarBlipPolys[2][9];
+    extern uint32_t SfRadarCenterPoly[9];
+    extern uint32_t SfRadarLinePolys[5][6];
+    extern uint32_t SfRadarNpcBlipPolys[6][9];
+    extern uint32_t SfRadarNpcArrowPolys[6][12];
+    extern uint32_t SfRadarPlayerPoly[9];
+    extern SfBombPoly mBombPoly;
+    extern uint32_t SfInterfaceChasePoly[9];
+    int32_t i;
+    EGSDisplayDeletePoly((void *)(gInterfaceWindow), (void *)(SfRadarFramePolys[0]));
+    EGSDisplayDeletePoly((void *)(gInterfaceWindow), (void *)(SfRadarFramePolys[1]));
+    EGSDisplayDeletePoly((void *)(gInterfaceWindow), (void *)(SfRadarCenterPoly));
+    for (i = 0; i < 5; i++)
+        EGSDisplayDeletePoly((void *)(gInterfaceWindow), (void *)(SfRadarLinePolys[i]));
+    i = 0;
+    {
+        uint32_t *arrow = SfRadarNpcArrowPolys[0];
+        uint32_t *blip = SfRadarNpcBlipPolys[0];
+        for (; i < 6; i++, blip += 9) {
+            if (*blip != 0)
+                EGSDisplayDeletePoly((void *)(gInterfaceWindow), (void *)(blip));
+            if (*arrow != 0)
+                EGSDisplayDeletePoly((void *)(gInterfaceWindow), (void *)(arrow));
+            arrow += 12;
+        }
+    }
+    i = 0;
+    {
+        uint32_t *poly = SfRadarBlipPolys[0];
+        for (; i < 2; i++, poly += 9) {
+            if (*poly != 0)
+                EGSDisplayDeletePoly((void *)(gInterfaceWindow), (void *)(poly));
+        }
+    }
+    if (SfRadarPlayerPoly[0] != 0)
+        EGSDisplayDeletePoly((void *)(gInterfaceWindow), (void *)(SfRadarPlayerPoly));
+    EGSDisplayDeletePoly((void *)(gInterfaceWindow), (void *)(SfInterfaceChasePoly));
+    if (SfInterfaceChasePointer.poly_tag != 0)
+        EGSDisplayDeletePoly((void *)(gInterfaceWindow), (void *)(&SfInterfaceChasePointer.poly_tag));
+    mBombPoly.xy[0] = 0x04000400;
+    mBombPoly.xy[1] = 0x04000400;
+    mBombPoly.xy[2] = 0x04000400;
+    mBombPoly.xy[3] = 0x04000400;
+}
+
+/* SysExeTickQueueTimer: retail 0x80016834, 284 bytes; prototype 0x80016370 (SIPHON.MAP). */
+void SysExeTickQueueTimer(void * callback, int32_t ticks, int32_t data)
+{
+    typedef struct { uint32_t callback; int32_t ticks; int32_t data; } SfExeTick;
+    extern uint32_t exeTickTimerList;
+    extern int32_t SfSysExeTickQueue[];
+    extern const char SfSystemSourceFile[];
+    extern void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
+    /* retail takes the list address with lui/addiu while the head load is gp-relative */
+#ifdef SF_PS1_MATCHING
+    extern uint32_t sfExeTickListHead[] __asm__("SfExeTickTimerListAddr");
+#else
+    uint32_t *const sfExeTickListHead = &exeTickTimerList;
+#endif
+    uint32_t *node;
+    SfExeTick *tick;
+    int32_t i;
+    for (node = (uint32_t *)(uintptr_t)exeTickTimerList; node != 0; node = (uint32_t *)(uintptr_t)node[2]) {
+        tick = (SfExeTick *)(uintptr_t)node[0];
+        if (tick->callback == (uint32_t)(uintptr_t)callback && tick->data == data) {
+            if (ticks == 0) {
+                EGSListRemove(sfExeTickListHead, (uint32_t)(uintptr_t)node);
+                tick->callback = 0;
+            } else {
+                tick->ticks = ticks;
+            }
+            return;
+        }
+    }
+    if (ticks == 0)
+        return;
+    {
+        SfExeTick *next = (SfExeTick *)SfSysExeTickQueue;
+        for (i = 0; i < 16; i++) {
+            tick = next;
+            if (tick->callback == 0)
+                break;
+            next = tick + 1;
+        }
+    }
+    if (i >= 16)
+        EGSDebugAssert(1, 0, SfSystemSourceFile, 1967);
+    tick->callback = (uint32_t)(uintptr_t)callback;
+    tick->ticks = ticks;
+    tick->data = data;
+    EGSListAdd(sfExeTickListHead, (uint32_t)(uintptr_t)tick);
+}

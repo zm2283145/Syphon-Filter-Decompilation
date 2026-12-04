@@ -67,6 +67,12 @@ uint8_t * groupUpdateList;
 int16_t groupUpdateListIndex;
 int16_t numActiveGroups;
 int16_t particleTaserState;
+SfClearRect mVramSwapRect;
+uint32_t SfRadarNpcBlipPolys[6][9];
+uint32_t SfRadarNpcArrowPolys[6][12];
+uint32_t SfRadarPlayerPoly[9];
+uint32_t SfInterfaceChasePoly[9];
+uint32_t exeTickTimerList;
 void *losBlocker;
 void (*drawFunc[5])(void *);
 void (*updateFunc[9])(void *);
@@ -242,14 +248,6 @@ void StringReplaceContactMeiXingMsg(int32_t a0)
     uint32_t args[1];
     args[0] = (uint32_t)(uintptr_t)a0;
     (void)sf_draft_call(0x8008BCACu, 1u, args);
-}
-void SysExeTickQueueTimer(void * a0, int32_t a1, int32_t a2)
-{
-    uint32_t args[3];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    (void)sf_draft_call(0x80016834u, 3u, args);
 }
 void SfLevelContactDelayedCallback(void)
 {
@@ -726,12 +724,6 @@ uint16_t StringContactMeiXingMsg(void)
 {
     return (uint16_t)(uintptr_t)sf_draft_call(0x8008BBCCu, 0u, 0);
 }
-void VramSwap(void * a0)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    (void)sf_draft_call(0x8007FEC8u, 1u, args);
-}
 void SysLoadOverlay(const char * a0, void * a1, int32_t a2)
 {
     uint32_t args[3];
@@ -739,10 +731,6 @@ void SysLoadOverlay(const char * a0, void * a1, int32_t a2)
     args[1] = (uint32_t)(uintptr_t)a1;
     args[2] = (uint32_t)(uintptr_t)a2;
     (void)sf_draft_call(0x80015A00u, 3u, args);
-}
-void DeactivateCurrentTerrain(void)
-{
-    (void)sf_draft_call(0x800818D8u, 0u, 0);
 }
 void ParticleGrenadeLauncher(int32_t a0, int32_t * a1)
 {
