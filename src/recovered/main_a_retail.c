@@ -2097,7 +2097,7 @@ void LevelObjectivesIncomplete(const char * message)
     extern uint32_t gExeTick;
     extern uint32_t mNextTickAllowMsgIncompleteObjectives;
     extern size_t strlen(const char *text);
-    extern void TextStatusMessage(const char *text, int32_t duration);
+    extern uint32_t TextStatusMessage(const char *text, int32_t duration);
     SF_FAR_ALIAS(uint32_t, tick, gExeTick);
     if (*tick > mNextTickAllowMsgIncompleteObjectives) {
         SF_FAR_ALIAS(uint32_t, now, gExeTick);
@@ -7227,4 +7227,195 @@ void InterfaceWeaponDisplayUpdate(void)
     extern int32_t gCurrentWeapon[];
     extern uint16_t WeaponMakeRoundsString(uint16_t previous, int32_t weapon);
     SfWeaponRoundsStringId = WeaponMakeRoundsString(SfWeaponRoundsStringId, gCurrentWeapon[0]);
+}
+
+/* iCASRequest: retail 0x80028F04, 56 bytes. Name from SF2 disc 8.1 SYPHON.MAP
+ * at 0x800427A8. The same 56 bytes occur once in the SF1 prototype, at 0x8002A35C, immediately before CASRequestAction. */
+uint32_t iCASRequest(uint8_t *queue, int32_t action)
+{
+    uint32_t current = queue[0];
+    uint32_t slot = (uint8_t)current;
+    if (slot < queue[1]) {
+        uint32_t next = current + 1;
+        uint32_t base = *(uint32_t *)(queue + 4);
+        queue[0] = (uint8_t)next;
+#ifdef SF_HOST_TEST
+        extern void *sf_draft_guest_ptr(uint32_t address);
+        *(uint32_t *)sf_draft_guest_ptr(base + slot * 4) = (uint32_t)action;
+#else
+        *(uint32_t *)(uintptr_t)(base + slot * 4) = (uint32_t)action;
+#endif
+    }
+    return 1;
+}
+
+/* ObjectSoundBlockInit: retail 0x80029E48, 40 bytes. Name from SF2 disc 8.1 SYPHON.MAP
+ * at 0x80044A70. The retail SF1, SF2 and SF3 routines have identical instruction bytes. */
+int32_t ObjectSoundBlockInit(uint32_t *block)
+{
+    int32_t slot;
+    uint32_t empty;
+    block[1] = 0;
+    empty = (uint32_t)-1;
+    for (slot = 11; slot >= 0; --slot)
+        block[2 + slot] = empty;
+    return slot;
+}
+
+/* iAnimateFrameSaveOffLocalMatrix: retail 0x8007EC58, 192 bytes. Name from SF2 disc 8.1 SYPHON.MAP
+ * at 0x8009EE08. The same 192 bytes occur once in the SF1 prototype, at 0x8007DC58. */
+uint32_t iAnimateFrameSaveOffLocalMatrix(const uint8_t *frame, uint8_t *output)
+{
+    typedef struct MatrixChunk { uint32_t words[4]; } MatrixChunk;
+#ifdef SF_HOST_TEST
+    extern void *sf_draft_guest_ptr(uint32_t address);
+    const uint8_t *source = (const uint8_t *)sf_draft_guest_ptr(*(const uint32_t *)(frame + 0x20));
+#else
+    const uint8_t *source = (const uint8_t *)(uintptr_t)*(const uint32_t *)(frame + 0x20);
+#endif
+    uint16_t *rotation = (uint16_t *)output;
+#ifdef SF_PS1_MATCHING
+    register uint32_t current __asm__("$2");
+    register uint32_t even __asm__("$3");
+    register uint32_t translation_x __asm__("$4");
+#else
+    uint32_t current, even, translation_x;
+#endif
+    *(MatrixChunk *)output = *(const MatrixChunk *)source;
+    *(MatrixChunk *)(output + 0x10) = *(const MatrixChunk *)(source + 0x10);
+#ifdef SF_PS1_MATCHING
+    __asm__ volatile ("" : : : "memory");
+#endif
+    current = rotation[0];
+    even = rotation[2];
+    translation_x = *(const uint32_t *)(output + 0x14);
+    *(volatile uint16_t *)(output + 0) = (uint16_t)current;
+    current = rotation[1];
+    *(volatile uint16_t *)(output + 4) = (uint16_t)even;
+    even = rotation[4];
+    current = 0u - current;
+    *(volatile uint16_t *)(output + 2) = (uint16_t)current;
+    current = rotation[3];
+    *(volatile uint16_t *)(output + 8) = (uint16_t)even;
+    even = rotation[6];
+    current = 0u - current;
+    *(volatile uint16_t *)(output + 6) = (uint16_t)current;
+    current = rotation[5];
+    *(volatile uint16_t *)(output + 0x0c) = (uint16_t)even;
+    even = rotation[8];
+    current = 0u - current;
+    *(volatile uint16_t *)(output + 0x0a) = (uint16_t)current;
+    current = rotation[7];
+    *(volatile uint16_t *)(output + 0x10) = (uint16_t)even;
+    even = *(const uint32_t *)(output + 0x1c);
+    current = 0u - current;
+    *(volatile uint16_t *)(output + 0x0e) = (uint16_t)current;
+    current = *(const uint32_t *)(output + 0x18);
+    *(volatile uint32_t *)(output + 0x14) = translation_x;
+    *(volatile uint32_t *)(output + 0x1c) = even;
+    current = 0u - current;
+    *(uint32_t *)(output + 0x18) = current;
+    return current;
+}
+
+/* SfLevelContactDelayedCallback: retail 0x80017E18, 72 bytes. Authored SF1 name.
+ * SF2 SYPHON.MAP names the counterpart iLevelAddingObjectiveMsgDelayedByXA. */
+void SfLevelContactDelayedCallback(void)
+{
+    extern uint8_t gPlayerRadioFlag;
+    extern void SysExeTickQueueTimer(void *callback, int32_t ticks, int32_t data);
+    extern void iLevelAddingObjectiveMsgDelayed(int32_t argument);
+    if (gPlayerRadioFlag) {
+        SysExeTickQueueTimer((void *)SfLevelContactDelayedCallback, 1, 0);
+    } else {
+        iLevelAddingObjectiveMsgDelayed(0);
+    }
+}
+
+/* SysSoundClearQueuedInterrupt: retail 0x8006CA48, 44 bytes. Name from SF2 disc 8.1 SYPHON.MAP
+ * at 0x8008C730. The SF1 routine schedules the matching queued XA callback with delay and argument zero. */
+void SysSoundClearQueuedInterrupt(void)
+{
+    extern void iSndQueueXACB(void);
+    EGSDisplayQueueInterrupt((uint32_t)(uintptr_t)iSndQueueXACB, 0, 0);
+}
+
+/* SysHalt: retail 0x80016184, 156 bytes; prototype 0x80015D38 (SIPHON.MAP). */
+int32_t SysHalt(uint8_t mode)
+{
+    extern void EGSDeviceControllerVibrate(int32_t port, int32_t small, int32_t large);
+    extern void SysStopAllSongs(void);
+    extern void SysStopSound(void);
+    extern uint16_t SfStreamFlags;
+    extern void iSysCloseWindows(void);
+    extern int32_t TextInitialize(int32_t mode);
+    extern uint8_t gSysHaltState;
+    int32_t result;
+    EGSDeviceControllerVibrate(2, 0, 0);
+    SfStreamFlags &= 0xfffeu;
+    if (mode == 3) {
+        SysStopAllSongs();
+    } else {
+        SysStopSound();
+    }
+    if (mode == 5) {
+        iSysCloseWindows();
+    }
+    SysStatePush(2);
+    result = TextInitialize(0);
+    gSysHaltState = mode;
+    return result;
+}
+
+/* iJoystickFadeCB: retail 0x80034C00, 40 bytes. Name from SF2 disc 8.1 SYPHON.MAP
+ * at 0x8004F098. The callback pops the previous system state and returns the result of SysHalt(5). */
+int32_t iJoystickFadeCB(void)
+{
+    extern int32_t SysHalt(uint8_t mode);
+    SysStatePop();
+    return SysHalt(5);
+}
+
+/* iSysCloseWindows: retail 0x80014CF0, 52 bytes. SF2 disc 8.1 SYPHON.MAP name at 0x8002A564. */
+void iSysCloseWindows(void)
+{
+    extern uint8_t SfDemoWindowId;
+    if (SfDemoWindowId != 255) {
+        TextRemoveWindow(SfDemoWindowId);
+        SfDemoWindowId = 255;
+    }
+}
+
+/* iSndQueueXACB: retail 0x8006C5F0, 48 bytes. SF2 disc 8.1 SYPHON.MAP name at 0x8008C150. */
+void iSndQueueXACB(void)
+{
+    extern int16_t SfQueuedXaFieldB4;
+    extern int16_t SfQueuedXaFieldB0;
+    extern int16_t SfQueuedXaFieldB2;
+    SF_ENGINE_XA_QUEUE_WORD = 0xffffffffu;
+    SfQueuedXaFieldB4 = -1;
+    SfQueuedXaFieldB0 = -1;
+    SfQueuedXaFieldB2 = -1;
+}
+
+/* iLevelAddingObjectiveMsgDelayed: retail 0x80017DD4, 68 bytes. SF2 disc 8.1 SYPHON.MAP name at 0x8002E870. */
+void iLevelAddingObjectiveMsgDelayed(int32_t argument)
+{
+    extern int32_t gObjectiveAddedMsg;
+    extern uint8_t gAddingObjectiveViaQuip;
+    extern uint32_t TextStatusMessage(const char *message, int32_t duration);
+#ifdef SF_HOST_TEST
+    extern uint32_t SfLevelSetStringNoiseHost(uint16_t handle, uint8_t enabled);
+#define SF_LEVEL_SET_STRING_NOISE SfLevelSetStringNoiseHost
+#else
+    extern uint32_t TextStringMakeNoise(uint16_t handle, uint8_t enabled);
+#define SF_LEVEL_SET_STRING_NOISE TextStringMakeNoise
+#endif
+    uint16_t item = (uint16_t)TextStatusMessage((const char *)(uintptr_t)(uint32_t)gObjectiveAddedMsg, 0);
+    (void)argument;
+    if (item != 65535) {
+        SF_LEVEL_SET_STRING_NOISE(item, 1);
+    }
+#undef SF_LEVEL_SET_STRING_NOISE
+    gAddingObjectiveViaQuip = 0;
 }

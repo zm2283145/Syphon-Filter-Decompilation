@@ -8474,6 +8474,103 @@
       ],
       "target_sha256": "7e77228a053aa3c2ca4a6966b06d4a58e8d44b0a3c6e7208389645aa5753eb5f",
       "prototype": "0x800401D4"
+    },
+    {
+      "name": "iCASRequest",
+      "address": "0x80028F04",
+      "size": 56,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "7de04bd47f613a3f7697b291554c9435f85f743c1182b8c192559f1c31285eef",
+      "prototype": "0x8002A35C",
+      "prototype_target_sha256": "7de04bd47f613a3f7697b291554c9435f85f743c1182b8c192559f1c31285eef"
+    },
+    {
+      "name": "ObjectSoundBlockInit",
+      "address": "0x80029E48",
+      "size": 40,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "290f8289d445b534aeae58e46cd6bc4b074034d2dcc4b870f9e1d39a49ca3a5a"
+    },
+    {
+      "name": "iAnimateFrameSaveOffLocalMatrix",
+      "address": "0x8007EC58",
+      "size": 192,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "5e189e1b3658402d597acf583fef690cb38cba3339068eb1d388408adf6735f2",
+      "prototype": "0x8007DC58",
+      "prototype_target_sha256": "5e189e1b3658402d597acf583fef690cb38cba3339068eb1d388408adf6735f2"
+    },
+    {
+      "name": "SfLevelContactDelayedCallback",
+      "address": "0x80017E18",
+      "size": 72,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "ae856a1bd3e7c123f849edfc3b43217e4fc99363e307efd6ba9242567b579946"
+    },
+    {
+      "name": "SysSoundClearQueuedInterrupt",
+      "address": "0x8006CA48",
+      "size": 44,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "452d40e983f363c7f8ce0c7d850ec4ca7c3618d110160773237eea377f848bab"
+    },
+    {
+      "name": "SysHalt",
+      "address": "0x80016184",
+      "size": 156,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfStreamFlags"
+      ],
+      "target_sha256": "7373e0747410d2239a919d3fcfc9755ae868afcead651cabc682a2770d9194f2",
+      "prototype": "0x80015D38"
+    },
+    {
+      "name": "iJoystickFadeCB",
+      "address": "0x80034C00",
+      "size": 40,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "d5b8e2ceb2626e4022eac14564f852379e4c0777f5e30e7125b09b6733033b25"
+    },
+    {
+      "name": "iSysCloseWindows",
+      "address": "0x80014CF0",
+      "size": 52,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "target_sha256": "ded272f6d266fb8ef8661f99b68c6f6fb8283cdc716a0d730ece041de9dc4dc0"
+    },
+    {
+      "name": "iSndQueueXACB",
+      "address": "0x8006C5F0",
+      "size": 48,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "e103fbcac9c63f35a20b24b14f762dad29da98a1ff041793ae480b0895c77d45"
+    },
+    {
+      "name": "iLevelAddingObjectiveMsgDelayed",
+      "address": "0x80017DD4",
+      "size": 68,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gObjectiveAddedMsg"
+      ],
+      "target_sha256": "068a0d5acdf6b74230ca3c8bd2a2d78dd6bd3ad3e212d96ec0f0a3bb3353d324"
     }
   ],
   "external_functions": [
@@ -9503,11 +9600,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "SfLevelContactDelayedCallback",
-      "address": "0x80017E18",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "iTextRemoveWindow",
       "address": "0x80084B58",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -9745,11 +9837,6 @@
     {
       "name": "EGSTextureLoad",
       "address": "0x800DDF84",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "iCASRequest",
-      "address": "0x80028F04",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
@@ -10253,6 +10340,36 @@
       "address": "0x80047D34",
       "prototype": "0x8004888C",
       "status": "SIPHON.MAP callee binding. Both versions read the weapon ammunition counters and format them through TextReplaceString."
+    },
+    {
+      "name": "EGSDeviceControllerVibrate",
+      "address": "0x800D85BC",
+      "prototype": "0x800D1E04",
+      "status": "SIPHON.MAP callee corroborated by the SysHalt call path and corresponding prototype body."
+    },
+    {
+      "name": "SysStopAllSongs",
+      "address": "0x8006BF1C",
+      "prototype": "0x8006A93C",
+      "status": "SIPHON.MAP callee corroborated by the SysHalt call path and corresponding prototype body."
+    },
+    {
+      "name": "SysStopSound",
+      "address": "0x8006B868",
+      "prototype": "0x8006A514",
+      "status": "SIPHON.MAP callee corroborated by the SysHalt call path and corresponding prototype body."
+    },
+    {
+      "name": "TextInitialize",
+      "address": "0x80084698",
+      "prototype": "0x800835F4",
+      "status": "SIPHON.MAP callee corroborated by the SysHalt call path and corresponding prototype body."
+    },
+    {
+      "name": "TextStringMakeNoise",
+      "address": "0x800861AC",
+      "prototype": "0x80085118",
+      "status": "SIPHON.MAP callee. Replaces the sound flag on a validated text handle."
     }
   ],
   "global_pointer": "0x80115C68",
@@ -13828,6 +13945,34 @@
       "size": 2,
       "access_width": 2,
       "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfDemoWindowId",
+      "address": "0x80115C89",
+      "size": 1,
+      "access_width": 1,
+      "status": "Authored byte view for the window handle tested against 255 by the close helper."
+    },
+    {
+      "name": "SfQueuedXaFieldB0",
+      "address": "0x80128DB0",
+      "size": 2,
+      "access_width": 2,
+      "status": "Authored halfword view in the queued XA state. The callback resets all three halfwords to -1."
+    },
+    {
+      "name": "SfQueuedXaFieldB2",
+      "address": "0x80128DB2",
+      "size": 2,
+      "access_width": 2,
+      "status": "Authored halfword view in the queued XA state. The callback resets all three halfwords to -1."
+    },
+    {
+      "name": "SfQueuedXaFieldB4",
+      "address": "0x80128DB4",
+      "size": 2,
+      "access_width": 2,
+      "status": "Authored halfword view in the queued XA state. The callback resets all three halfwords to -1."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

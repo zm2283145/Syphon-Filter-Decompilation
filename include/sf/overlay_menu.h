@@ -33,7 +33,7 @@ extern uint32 gJoyMap[];
 void sub_8013EB30(sint32 x, sint32 y, sint32 w, sint32 h);
 void sub_80145418(void);
 sint32 InterfaceSetMode(sint32 mode);
-void SysHalt(sint32 code);
+sint32 SysHalt(uint8 mode);
 void LevelDoRestart(void);
 void SaveReturnToSOL(void);
 void SysChangeLevel(sint32 level);

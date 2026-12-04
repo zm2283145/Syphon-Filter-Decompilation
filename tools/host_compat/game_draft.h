@@ -115,6 +115,12 @@ SF_TEST_EXPORT sint32 sf_MovementGobjRotationInfoReset(uint32 gobj_view_, uint32
 SF_TEST_EXPORT sint32 sf_MovementGobjTranslationInfoReset(uint32 gobj_view_, uint32 passthrough_);
 SF_TEST_EXPORT sint32 sf_TextRemoveWindow(uint32 index_);
 SF_TEST_EXPORT sint32 sf_LevelRemoveContactMeiXingMsgForRadio(void);
+SF_TEST_EXPORT sint32 sf_iLevelAddingObjectiveMsgDelayed(void);
+SF_TEST_EXPORT sint32 sf_iSysCloseWindows(void);
+SF_TEST_EXPORT sint32 sf_iSndQueueXACB(void);
+SF_TEST_EXPORT sint32 sf_SfLevelContactDelayedCallback(void);
+SF_TEST_EXPORT sint32 sf_iJoystickFadeCB(void);
+SF_TEST_EXPORT sint32 sf_SysSoundClearQueuedInterrupt(void);
 SF_TEST_EXPORT sint32 sf_CollisionDetectorRemoveFromList(uint32 node_view_, uint32 head_view_);
 SF_TEST_EXPORT sint32 sf_WeaponGetDeathAction(uint32 weapon_);
 SF_TEST_EXPORT sint32 sf_SysSoundGetMasterVolume(uint32 index_);

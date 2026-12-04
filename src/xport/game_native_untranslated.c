@@ -228,8 +228,7 @@ uint32 sub_80148804(void)
 
 sint32 sub_80014CF0(void)
 {
-    fprintf(stderr, "Untranslated native boundary sub_80014CF0 (SCUS_942.40)\n");
-    abort();
+    return sf_iSysCloseWindows();
 }
 
 sint32 sub_80015CF0(uint32 a1, sint32 a2, sint32 a3)
@@ -4046,11 +4045,7 @@ sint32 sub_8006C328(sint32 a1)
 sint32 sub_8006C5F0(void)
 {
     FUNCTION_MARKER(0x8006C5F0u, "SCUS_942.40");
-    w_u32(0x80128DACu, 0xFFFFFFFFu);
-    w_u16(0x80128DB4u, 0xFFFFu);
-    w_u16(0x80128DB0u, 0xFFFFu);
-    w_u16(0x80128DB2u, 0xFFFFu);
-    return -1;
+    return sf_iSndQueueXACB();
 }
 
 uint32 sub_8006C9D4(sint32 mode, sint32 entity_index)
@@ -5531,14 +5526,12 @@ uint32 sub_80146DE8(void)
 
 uint32 sub_80017DD4(void)
 {
-    fprintf(stderr, "Untranslated native boundary sub_80017DD4 (SCUS_942.40)\n");
-    abort();
+    return (uint32)sf_iLevelAddingObjectiveMsgDelayed();
 }
 
 uint32 sub_80017E18(void)
 {
-    fprintf(stderr, "Untranslated native boundary sub_80017E18 (SCUS_942.40)\n");
-    abort();
+    return (uint32)sf_SfLevelContactDelayedCallback();
 }
 
 sint32 sf_GameCameraSetMode(sint32 kind, sint32 a1, sint32 a2, sint32 a3, sint32 extra16, sint32 extra20, sint32 extra24, uint8 mode, uint8 flag)

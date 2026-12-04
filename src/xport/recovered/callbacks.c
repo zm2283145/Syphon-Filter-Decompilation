@@ -117,6 +117,42 @@ sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const uint32 *args, ui
         return 1;
 
 #ifndef SF_PROTOTYPE_19981111
+    case 0x80014CF0u:
+    {
+        sint32 value = sf_iSysCloseWindows();
+        if (result) *result = (uint32)value;
+        return 1;
+    }
+    case 0x8006C5F0u:
+    {
+        sint32 value = sf_iSndQueueXACB();
+        if (result) *result = (uint32)value;
+        return 1;
+    }
+    case 0x80017DD4u:
+    {
+        sint32 value = sf_iLevelAddingObjectiveMsgDelayed();
+        if (result) *result = (uint32)value;
+        return 1;
+    }
+    case 0x80017E18u:
+    {
+        sint32 value = sf_SfLevelContactDelayedCallback();
+        if (result) *result = (uint32)value;
+        return 1;
+    }
+    case 0x80034C00u:
+    {
+        sint32 value = sf_iJoystickFadeCB();
+        if (result) *result = (uint32)value;
+        return 1;
+    }
+    case 0x8006CA48u:
+    {
+        sint32 value = sf_SysSoundClearQueuedInterrupt();
+        if (result) *result = (uint32)value;
+        return 1;
+    }
     case 0x80016a58u: /* SYSGameInit */
         { sint32 value = sf_SYSGameInit(); if (result) *result = (uint32)value; }
         return 1;

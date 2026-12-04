@@ -409,3 +409,60 @@ sint32 sf_InterfaceCountdownPause(uint32 paused_)
         (void)sf_draft_call(0x80015364u, 8u, args);
     return 0;
 }
+
+sint32 sf_iLevelAddingObjectiveMsgDelayed(void)
+{
+    uint32 args[2];
+    uint32 result;
+    args[0] = *SF_DRAFT_PTR(uint32, 0x801162E8u);
+    args[1] = 0;
+    result = (uint16_t)sf_draft_call(0x80085D04u, 2, args);
+    if ((uint16_t)result != 0xffffu) {
+        args[0] = (uint16_t)result;
+        args[1] = 1;
+        result = sf_draft_call(0x800861ACu, 2, args);
+    }
+    *SF_DRAFT_PTR(uint8, 0x80116A91u) = 0;
+    return (sint32)result;
+}
+
+sint32 sf_SfLevelContactDelayedCallback(void)
+{
+    if (*SF_DRAFT_PTR(uint8, 0x80116944u)) {
+        uint32 args[3] = {0x80017E18u, 1u, 0u};
+        return (sint32)sf_draft_call(0x80016834u, 3, args);
+    }
+    return sf_iLevelAddingObjectiveMsgDelayed();
+}
+
+sint32 sf_iJoystickFadeCB(void)
+{
+    uint32 mode = 5;
+    (void)sf_draft_call(0x80016094u, 0, NULL);
+    return (sint32)sf_draft_call(0x80016184u, 1, &mode);
+}
+
+sint32 sf_SysSoundClearQueuedInterrupt(void)
+{
+    uint32 args[3] = {0x8006C5F0u, 0u, 0u};
+    return (sint32)sf_draft_call(0x800C8A9Cu, 3, args);
+}
+
+sint32 sf_iSysCloseWindows(void)
+{
+    uint8 *window = SF_DRAFT_PTR(uint8, 0x80115C89u);
+    if (*window != 255u) {
+        (void)sf_TextRemoveWindow(*window);
+        *window = 255u;
+    }
+    return 255;
+}
+
+sint32 sf_iSndQueueXACB(void)
+{
+    *SF_DRAFT_PTR(uint32, 0x80128DACu) = 0xffffffffu;
+    *SF_DRAFT_PTR(uint16, 0x80128DB4u) = 0xffffu;
+    *SF_DRAFT_PTR(uint16, 0x80128DB0u) = 0xffffu;
+    *SF_DRAFT_PTR(uint16, 0x80128DB2u) = 0xffffu;
+    return -1;
+}

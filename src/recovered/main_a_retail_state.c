@@ -130,6 +130,10 @@ uint8_t SfFireLight[48];
 int32_t SfFireLightPos[4];
 int32_t gObjectiveAddedMsg;
 uint16_t SfWeaponRoundsStringId;
+uint8_t SfDemoWindowId;
+int16_t SfQueuedXaFieldB0;
+int16_t SfQueuedXaFieldB2;
+int16_t SfQueuedXaFieldB4;
 void *losBlocker;
 void (*drawFunc[5])(void *);
 void (*updateFunc[9])(void *);
@@ -304,10 +308,6 @@ void StringReplaceContactMeiXingMsg(int32_t a0)
     uint32_t args[1];
     args[0] = (uint32_t)(uintptr_t)a0;
     (void)sf_draft_call(0x8008BCACu, 1u, args);
-}
-void SfLevelContactDelayedCallback(void)
-{
-    (void)sf_draft_call(0x80017E18u, 0u, 0);
 }
 uint32_t iTextRemoveWindow(void * a0)
 {
@@ -587,13 +587,6 @@ void * iParticleExplosion(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_
     args[6] = (uint32_t)(uintptr_t)a6;
     return (void *)(uintptr_t)sf_draft_call(0x8004F378u, 7u, args);
 }
-uint32_t iCASRequest(uint8_t * a0, int32_t a1)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    return (uint32_t)(uintptr_t)sf_draft_call(0x80028F04u, 2u, args);
-}
 void SysStopXA(void)
 {
     (void)sf_draft_call(0x8006C7CCu, 0u, 0);
@@ -660,12 +653,12 @@ void SetStereoMode(int32_t a0)
     args[0] = (uint32_t)(uintptr_t)a0;
     (void)sf_draft_call(0x800C3A8Cu, 1u, args);
 }
-void TextStatusMessage(const char * a0, int32_t a1)
+uint32_t TextStatusMessage(const char * a0, int32_t a1)
 {
     uint32_t args[2];
     args[0] = (uint32_t)(uintptr_t)a0;
     args[1] = (uint32_t)(uintptr_t)a1;
-    (void)sf_draft_call(0x80085D04u, 2u, args);
+    return sf_draft_call(0x80085D04u, 2u, args);
 }
 void SysSoundQueueXA(int32_t a0, int32_t a1)
 {
@@ -1169,4 +1162,32 @@ uint16_t WeaponMakeRoundsString(uint16_t previous, int32_t weapon)
     args[0] = (uint32_t)previous;
     args[1] = (uint32_t)weapon;
     return (uint16_t)sf_draft_call(0x80047D34u, 2u, args);
+}
+void EGSDeviceControllerVibrate(int32_t port, int32_t small, int32_t large)
+{
+    uint32_t args[3];
+    args[0] = (uint32_t)port;
+    args[1] = (uint32_t)small;
+    args[2] = (uint32_t)large;
+    (void)sf_draft_call(0x800D85BCu, 3u, args);
+}
+void SysStopAllSongs(void)
+{
+    (void)sf_draft_call(0x8006BF1Cu, 0u, NULL);
+}
+void SysStopSound(void)
+{
+    (void)sf_draft_call(0x8006B868u, 0u, NULL);
+}
+int32_t TextInitialize(int32_t mode)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)mode;
+    return (int32_t)sf_draft_call(0x80084698u, 1u, args);
+}
+
+uint32_t SfLevelSetStringNoiseHost(uint16_t handle, uint8_t enabled)
+{
+    uint32_t args[2] = {handle, enabled};
+    return sf_draft_call(0x800861ACu, 2u, args);
 }

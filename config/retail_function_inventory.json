@@ -4,9 +4,9 @@
   "text_start": "0x8001457c",
   "text_end_exclusive": "0x801028a4",
   "status": "Provisional main-core code spans; includes evidenced entries and explicitly unidentified boundaries after reconstructed functions. Overlays excluded.",
-  "source_entry_count": 1464,
+  "source_entry_count": 1465,
   "prototype_candidate_only_count": 495,
-  "reconstructed_only_count": 58,
+  "reconstructed_only_count": 62,
   "unidentified_boundary_count": 52,
   "entries": [
     {
@@ -33,7 +33,7 @@
     },
     {
       "address": "0x80014CF0",
-      "name": "sub_80014CF0",
+      "name": "iSysCloseWindows",
       "evidence": [
         "source_link_stub"
       ]
@@ -167,7 +167,7 @@
     },
     {
       "address": "0x80016184",
-      "name": "sub_80016184",
+      "name": "SysHalt",
       "evidence": [
         "source_definition"
       ]
@@ -504,6 +504,20 @@
       "name": "sub_80017D7C",
       "evidence": [
         "source_definition"
+      ]
+    },
+    {
+      "address": "0x80017DD4",
+      "name": "iLevelAddingObjectiveMsgDelayed",
+      "evidence": [
+        "reconstructed_function_start"
+      ]
+    },
+    {
+      "address": "0x80017E18",
+      "name": "SfLevelContactDelayedCallback",
+      "evidence": [
+        "reconstructed_function_start"
       ]
     },
     {
@@ -1868,7 +1882,7 @@
     },
     {
       "address": "0x80028F04",
-      "name": "sub_80028F04",
+      "name": "iCASRequest",
       "evidence": [
         "source_definition"
       ]
@@ -1933,7 +1947,7 @@
     },
     {
       "address": "0x80029E48",
-      "name": "sub_80029E48",
+      "name": "ObjectSoundBlockInit",
       "evidence": [
         "source_definition"
       ]
@@ -2661,6 +2675,20 @@
     {
       "address": "0x80034A58",
       "name": "sub_80034A58",
+      "evidence": [
+        "source_definition"
+      ]
+    },
+    {
+      "address": "0x80034C00",
+      "name": "iJoystickFadeCB",
+      "evidence": [
+        "reconstructed_function_start"
+      ]
+    },
+    {
+      "address": "0x80034C28",
+      "name": "sub_80034C28",
       "evidence": [
         "source_definition"
       ]
@@ -5790,7 +5818,7 @@
     },
     {
       "address": "0x8006C5F0",
-      "name": "sub_8006C5F0",
+      "name": "iSndQueueXACB",
       "evidence": [
         "source_definition"
       ]
@@ -5836,6 +5864,13 @@
       "evidence": [
         "source_definition",
         "source_link_stub"
+      ]
+    },
+    {
+      "address": "0x8006CA48",
+      "name": "SysSoundClearQueuedInterrupt",
+      "evidence": [
+        "reconstructed_function_start"
       ]
     },
     {
@@ -6565,7 +6600,7 @@
     },
     {
       "address": "0x8007EC58",
-      "name": "sub_8007EC58",
+      "name": "iAnimateFrameSaveOffLocalMatrix",
       "evidence": [
         "source_definition"
       ]
