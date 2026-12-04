@@ -170,7 +170,6 @@ void ReleaseAllSoundBlocks(void) { main_b_calls++; }
 void UnprepareXA(void) { main_b_calls++; }
 void SsEnd(void) { main_b_calls++; }
 void SsQuit(void) { main_b_calls++; }
-int32_t WhereIsThisFilePlease(char *name) { (void)name; main_b_calls++; return 0; }
 void StopSound(void *block, int16_t index) { (void)block; (void)index; main_b_calls++; }
 void SetSoundNote(void *block, int16_t a, int16_t b, int16_t c, int16_t d) { (void)block; (void)a; (void)b; (void)c; (void)d; main_b_calls++; }
 void PickupAddUseMsg(int16_t id, int32_t kind) { (void)id; (void)kind; main_b_calls++; }

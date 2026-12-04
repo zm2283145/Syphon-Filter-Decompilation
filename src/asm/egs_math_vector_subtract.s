@@ -3,6 +3,8 @@
 # Judged hand-written assembly: no compiler prologue, all six loads issued first into t0-t5, the trapping 'sub' (gcc only emits subu) and v0 cleared in the jr delay slot.
 # Matched as an assembly source file (user decision 2026-12-03 10:44, second).
 # Register copies are written as addu rd, rs, $zero: the original assembler encoded move that way.
+# Integrator evidence review 2026-12-03 (calibrated over 620 C-matched SF1 MAIN functions; agents/_wip/integrator/asm/EVIDENCE.md):
+# - 3 trapping sub (0x800C6CE8, 0x800C6CF0, 0x800C6CF8) - 0 of 620 C-matched functions; t0/t1 only, v1 never written.
 
 	.set	noreorder
 	.set	noat

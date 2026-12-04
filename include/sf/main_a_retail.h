@@ -150,6 +150,53 @@ SF_API extern uint8_t SfDamageInitByte_801167E0; /* AUTHORED name */
 SF_API extern int16_t SfRadarNpcIds[]; /* AUTHORED name */
 SF_API extern int32_t SfRadarNpcWords[]; /* AUTHORED name */
 SF_API extern int32_t gPhysicsGravityAcceleration[3];
+SF_API extern uint8_t SfWeaponNextIDTable[28]; /* AUTHORED name */
+SF_API extern uint8_t SfWeaponPreviousIDTable[28]; /* AUTHORED name */
+SF_API extern uint32_t gCameraOriginalMatrices[16];
+SF_API extern int32_t gCameraOriginalProjections[2];
+SF_API extern int16_t gVramHogCount;
+SF_API extern uint8_t gTexturePageMap[16][32];
+SF_API extern const char SfTerrainSourceFile[28]; /* AUTHORED name */
+SF_API extern uint8_t SfTargetAcquireNonePending; /* AUTHORED name */
+SF_API extern uint8_t *levelLoadHeader;
+SF_API extern char *gLevelNames[32];
+SF_API extern char SfSOLMovieFormat[8]; /* AUTHORED name */
+SF_API extern const char SfPathSourceFile[12]; /* AUTHORED name */
+SF_API extern SfAddress SfCameraShakeList[]; /* AUTHORED name */
+SF_API extern uint8_t SfCameraShakeTable[340]; /* AUTHORED name */
+SF_API extern int32_t SfGrenadeLauncherLight[12]; /* AUTHORED name */
+SF_API extern int32_t SfParticleEmitterEnd[4]; /* AUTHORED name */
+SF_API extern int32_t SfParticleEmitterLineSlope; /* AUTHORED name */
+SF_API extern int32_t gSHCount;
+SF_API extern uint8_t SfSHRequestList[500]; /* AUTHORED name */
+SF_API extern int32_t mSystemStateDepth;
+SF_API extern int32_t mSystemStateStack[10];
+SF_API extern const char SfSystemSourceFile[12]; /* AUTHORED name */
+SF_API extern void (*updateFunc[9])(void *);
+SF_API extern void (*drawFunc[5])(void *);
+SF_API extern int32_t SfSysExeTickQueue[48]; /* AUTHORED name */
+SF_API extern const char SfGameSourceFile[12]; /* AUTHORED name */
+SF_API extern int16_t SfNpcListIndex; /* AUTHORED name */
+SF_API extern int32_t losWindowCount;
+SF_API extern int16_t losEndPointZ;
+SF_API extern void *losBlocker;
+SF_API extern int32_t losWindowArray[6];
+SF_API extern int32_t gSectorsPerBlock;
+SF_API extern uint8_t gUsePCFiles;
+SF_API extern int16_t mTargetCursorPosition[4];
+SF_API extern uint32_t SfTargetCursorPolys[216]; /* AUTHORED name */
+SF_API extern int32_t SfTargetCursorActive; /* AUTHORED name */
+SF_API extern int32_t gTerrSectorCount;
+SF_API extern uint8_t mShootReqFlag;
+SF_API extern int32_t gExploShakeVector[4];
+SF_API extern int32_t gExploDir[4];
+SF_API extern uint8_t mSniperCameraIsActive;
+SF_API extern int16_t SfSniperViewFlagA; /* AUTHORED name */
+SF_API extern int16_t SfSniperViewFlagB; /* AUTHORED name */
+SF_API extern int32_t gNpcAllOnRadarFlag;
+SF_API extern uint32_t SfWeaponPickupList[30]; /* AUTHORED name */
+SF_API extern uint8_t SfWeaponPickupFrames[1080]; /* AUTHORED name */
+SF_API extern uint8_t *SfWeaponPickupInfo[30]; /* AUTHORED name */
 SF_API void SYSGameInit(void);
 SF_API void SYSCameraInit(void);
 SF_API void * LevelSetEOLCallback(void * callback);
@@ -364,5 +411,107 @@ SF_API int32_t PhysicsGobjInit(uint8_t *gobj, int32_t mass, uint8_t flags);
 SF_API int32_t PhysicsGobjUpdate(uint8_t *gobj);
 SF_API void iMovementUpdate4(void);
 SF_API void iMovementUpdate1(void);
+SF_API int32_t SfTargetCameraReturnTrueA(void);
+SF_API int32_t SfTargetCameraReturnTrueB(void);
+SF_API int32_t SfGameCameraModeReturnTrue(void);
+SF_API int32_t CobjAddBulletCollisionBoxGobj(void *gobj, uint8_t kind, int32_t box, uint8_t enabled);
+SF_API int32_t CobjAddWindowGobj(void *gobj, uint8_t kind, int32_t box, uint8_t enabled);
+SF_API int32_t WeaponGetPreviousID(int32_t weapon);
+SF_API int32_t WeaponGetNextID(int32_t weapon);
+SF_API void NPCDamaged(int32_t npc, int32_t attacker);
+SF_API void DamageGOBJHierarchy(int16_t id, int16_t damage);
+SF_API void AnimateGobjRequestHit(void * gobj, SfAnimateHitDirection *direction, uint8_t hit);
+SF_API void SectorActivated(int32_t index);
+SF_API void ClearTerrainCachePending(int32_t sector);
+SF_API void SfTargetAcquireNoneInterrupt(void);
+SF_API int32_t CollisionGobjSetMode(uint8_t *gobj, int32_t *mode);
+SF_API uint8_t *SfLevelGetLoadHeader(void);
+SF_API int32_t WeaponReload(int32_t weapon);
+SF_API void HotboxInit(void *root);
+SF_API void LevelPlaySOLMovie(void);
+#ifndef SF_PS1_MATCHING
+int sf_host_sprintf_s(char *out, const char *format, const char *text); /* host stand-in for the PS1 sprintf call in LevelPlaySOLMovie */
+int sf_host_printf_s(const char *format, const char *text); /* host stand-in for the PS1 printf call in WhereIsThisFilePlease */
+#endif
+SF_API void GameSysClearMoveRequests(void);
+SF_API int32_t PathGetVelocity(int16_t *path);
+SF_API int32_t PathGetNumPoints(int16_t *path);
+SF_API void PathGetPoint(void *path, int32_t index, int32_t *point);
+SF_API uint8_t PathHandleOneWay(void *gobj, int32_t speed, int32_t mode, uint8_t *done, uint8_t *reached);
+SF_API void MovementGobjMoveCAS(int16_t id, void *arg);
+SF_API void GameCameraShakeStart(uint8_t *shake, int32_t magnitude, int32_t duration, int32_t *amplitude, uint8_t *frame, int32_t *position);
+SF_API void ParticleUpdateGrenadeLauncher(uint8_t *particle);
+SF_API void ParticleInitEmitterXZPlane(int32_t *p1, int32_t *p2, int32_t *size);
+SF_API void FindBadCacheEntries(void);
+SF_API int32_t GetFuzzyDistancePoint2Point(const int32_t *left, const int32_t *right);
+SF_API int32_t GameSysFuzzyDistPt2Pt(const int32_t *left, const int32_t *right);
+SF_API void SHReq(int32_t id, uint32_t active);
+SF_API void SysStatePush(int32_t state);
+SF_API void SysStatePop(void);
+SF_API void SysSetState(int32_t state);
+SF_API void SfSysStateApply(int32_t state, int32_t push); /* AUTHORED name */
+SF_API int32_t GameCameraSetModeFollowAndWatch(uint8_t enabled, SfAddress object, SfAddress watch, int8_t option);
+SF_API int32_t GameCameraSetModeHang(uint8_t enabled, SfAddress object, SfAddress watch, int8_t option);
+SF_API void ssUpdateAndDisplay(uint8_t *ss);
+SF_API int32_t CollisionDetectorReorderInList(void *node_view, int32_t index, void *head_view);
+SF_API int32_t CollisionGobjGetMode(uint8_t *gobj, int32_t *mode);
+SF_API void PlayerCameraModeCAS(int16_t id, int32_t event);
+SF_API int32_t GameCameraSetModeSnapToWall(uint8_t enabled, SfAddress object, SfVector3 *position, int32_t extra, uint8_t option);
+SF_API int32_t SfGameCameraModeRequest(uint8_t *enabled, int32_t mode, SfVector3 *position, int32_t extra); /* AUTHORED name */
+SF_API void GameSysTableHook(void);
+SF_API int32_t GameCameraSetCollision(uint8_t collision);
+SF_API int32_t GameCameraToggleCollision(void);
+SF_API void GameCameraShakeStop(int32_t *shake);
+SF_API int32_t GameCameraGetTransitionTime(void);
+SF_API void GameCameraSetTransitionTime(int32_t time);
+SF_API int32_t SysExeTickGetTimerTicks(int32_t id);
+SF_API void GameSysRequestMove(uint32_t gobj);
+SF_API void LevelZoom2(uint8_t *level);
+SF_API uint8_t CameraAccessFrameInfo(uint8_t *camera, int32_t frame, int32_t which, int32_t access);
+SF_API void GameCameraSetScrimScrollRate(int32_t rate);
+SF_API void TerrainZoom(uint8_t *level, uint32_t terrain);
+SF_API int32_t SfCameraAccessInfo(int32_t frame, uint8_t *info, int32_t access, uint8_t *current); /* AUTHORED name */
+SF_API void TargetAcquireNoneCAS(int16_t id, int32_t message);
+SF_API void NPCDeadContactTheLiving(uint8_t *dead);
+SF_API void NPCSetAwarenessLevel(uint8_t *npc, int32_t level, int32_t mode, int32_t force);
+SF_API void LosTransformFaceToWorld(uint8_t *face, SfMatrix32 *matrix);
+SF_API uint8_t CameraSetMode(uint8_t *cam, uint8_t *mode, uint8_t *info);
+SF_API void ActivateSector(int32_t index, uint8_t kind);
+SF_API int32_t AllocateFromTerrainCache(uint8_t *sector, uint8_t *map, SfAddress **blocks);
+SF_API void TerrainStreamCallback(uint8_t *request);
+SF_API void GameCameraSetModeRail(uint8_t enabled, SfAddress object, SfAddress watch, int8_t option);
+SF_API void GameCameraSetModeFirstPerson(uint8_t enabled, SfAddress object, SfVector3 *position, int32_t extra, uint8_t option);
+SF_API int32_t MovementRemoveGobj(uint8_t *gobj);
+SF_API void InterfaceDeleteBomb(void);
+SF_API uint8_t InterfaceRadarIsOn(void);
+SF_API void SYSCasInit(void);
+SF_API void AnimateGobj(void *gobj, uint8_t animation, uint8_t heavy);
+SF_API void iDeleteTargetCursor(void);
+SF_API void iAnimateDirectionSprites(int32_t frame);
+SF_API int32_t GameCameraSetModeStrafe(uint8_t enabled, SfAddress object, int8_t option);
+SF_API int32_t GameCameraSetModeTarget(uint8_t enabled, SfAddress object, int8_t option);
+SF_API int32_t TerrainGetSectorIdByName(char *name);
+SF_API int32_t TerrainGetOriginalId(int32_t sector);
+SF_API void SfGameSysLetterBoxCallback(void);
+SF_API void GameSysSetLetterBoxMode(int32_t mode);
+SF_API void GameCameraSetMode(int32_t mode, int32_t kind, int32_t a2, int32_t a3, SfVector3 *position, int32_t a5, int32_t extra, uint8_t enabled, int8_t option);
+SF_API void SfGameCameraModeConfigure(SfAddress context, int32_t kind, int32_t a2, int32_t a3, SfVector3 *position, int32_t a5, int32_t option); /* AUTHORED name */
+SF_API void EGSDisplayFromLetterbox(void (*callback)(void));
+SF_API void EGSDisplayToLetterbox(void (*callback)(void));
+SF_API void InterfaceCountdownUpdate(void);
+SF_API void SfInterfaceCountdownStartCallback(void);
+SF_API void PlayerShootCASAnimCB(int16_t id);
+SF_API void iWeaponShootCB(void);
+SF_API void ObjectBigExplosionFX(int16_t id, int32_t *position, int32_t radius, int32_t shake, int32_t flash);
+SF_API void ParticleExplosion(int32_t particle_group, int32_t *position, int32_t *direction, int32_t radius, int32_t count);
+SF_API void ObjectRefMultiSYSPOSTMSG0(int16_t id, uint8_t type, uint8_t message);
+SF_API void PlayerClimbDownCAS(int16_t id, int32_t message);
+SF_API void SniperUpdate(void);
+SF_API void CollisionGobjReleaseModeGrabCAS(int16_t id, int32_t message);
+SF_API void SniperCheckLOS(void *gobj);
+SF_API void NPCPutAllOnRadar(int32_t on);
+SF_API void InterfaceAddNPC(int32_t index);
+SF_API int32_t WeaponGetSaveInfo(int16_t *data);
+SF_API void WeaponDrop(void *weapon, int32_t mode);
 
 #endif

@@ -144,7 +144,7 @@ void sf_Museum2ObjectMovie(sint16 index)
 {
     if (index != 0x29A && SF_LEVEL_INVISIBLE_MODEL(SF_LEVEL_INVISIBLE_OBJECT(index)->definition_00)->class_00 == 0x22) {
         ObjectDoMovieEx(sf_museum2_movie_8014682C, 0x2D, index, index);
-        sf_EGSDisplaySetCollideY(0x188);
+        sub_800CD818(0x188);
     } else {
         sub_8006C2E4(sf_museum2_data_80147C4C);
         SysExeTickQueueTimer((void *)Museum2StartAlarm, 0x17C, 0);

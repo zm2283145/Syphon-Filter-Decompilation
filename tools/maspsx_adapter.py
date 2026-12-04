@@ -10,8 +10,18 @@ TOOL=ROOT/'local/toolchain/maspsx'
 sys.path.insert(0,str(TOOL))
 import maspsx
 
+ABSOLUTE_EXTERNS=()
+
 class ExternAwareProcessor(maspsx.MaspsxProcessor):
     def preprocess_lines(self):
+        if ABSOLUTE_EXTERNS:
+            # Symbols that the original module reached with absolute (lui)
+            # addressing although the compiler saw a small extern: drop their
+            # size directive so neither GP selection nor GNU as treats them as small.
+            # Ported from SF2 tools/maspsx_adapter.py (claude/sf2-main-b 81548c3).
+            self.lines=[line for line in self.lines if not re.fullmatch(
+                r'\s*\.extern\s+('+'|'.join(map(re.escape,ABSOLUTE_EXTERNS))+r')\s*,.*',
+                line.split('#',1)[0].rstrip())]
         super().preprocess_lines()
         # The CLI otherwise appends a trailing-G0 for GNU as. Do not enable
         # extern GP selection when the effective backend threshold is zero.
@@ -59,6 +69,14 @@ class ExternAwareProcessor(maspsx.MaspsxProcessor):
                     raise ValueError('Unsupported small-extern operand form: '+operand)
 
 def main():
+    global ABSOLUTE_EXTERNS
+    for arg in list(sys.argv):
+        if arg.startswith('--absolute-externs='):
+            sys.argv.remove(arg)
+            names=tuple(arg.split('=',1)[1].split(','))
+            if not all(re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]*',name) for name in names):
+                raise ValueError('Invalid --absolute-externs name list: '+arg)
+            ABSOLUTE_EXTERNS=names
     maspsx.MaspsxProcessor=ExternAwareProcessor
     runpy.run_path(str(TOOL/'maspsx.py'),run_name='__main__')
 

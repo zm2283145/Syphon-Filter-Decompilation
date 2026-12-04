@@ -1,4 +1,9 @@
 #include "sf/recovered.h"
+#ifndef SF_PS1_MATCHING
+#ifndef abs
+#define abs(x) ((x) < 0 ? -(x) : (x)) /* host: no C library; gcc 2.7.2 treats abs as a builtin */
+#endif
+#endif
 
 /* Retail MAIN vector-length helpers, camera projection setters and SaveCreateContinue
  * (main-b batch 14). Same bodies as the SF2/SF3 matches, written with SF1 declarations;

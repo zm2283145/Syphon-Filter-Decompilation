@@ -4,7 +4,8 @@
 #include "symbol_addresses.h"
 #include "game_draft.h"
 
-/* sub_80016020: direct original assertion filename/line ownership of
+/* sub_80016020 (= SysStatePush, matched byte-exact in src/recovered/main_a_retail.c;
+ * this host draft only serves the xport callers): direct original assertion filename/line ownership of
  * s/system.c; moved unchanged from game_batch32.c.
  * Original function/local/type names remain unknown; C behavior is unverified. */
 void sub_80016020(uint32 a1)
@@ -20,7 +21,8 @@ void sub_80016020(uint32 a1)
     sub_80015E80(a1, 1);
 }
 
-/* sub_80016094: direct original assertion filename/line ownership of
+/* sub_80016094 (= SysStatePop, matched byte-exact in src/recovered/main_a_retail.c;
+ * this host draft only serves the xport callers): direct original assertion filename/line ownership of
  * s/system.c; moved unchanged from game_batch34.c.
  * Original function/local/type names remain unknown; C behavior is unverified. */
 void sub_80016094(void)

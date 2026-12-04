@@ -38,6 +38,8 @@ SAFE_COMPILER_FLAGS = frozenset({
 })
 BASE_COMPILER_FLAGS = SAFE_COMPILER_FLAGS | {'-quiet', '-mips1', '-mcpu=3000', '-msoft-float'}
 ASSEMBLER_FLAGS = frozenset({'-G0', '-G8', '--dont-force-G0', '--expand-div'})
+# maspsx_adapter --absolute-externs=NAME[,NAME...] (symbols the original reached with lui).
+ABSOLUTE_EXTERNS_FLAG = re.compile(r'--absolute-externs=[A-Za-z_][A-Za-z_0-9]*(?:,[A-Za-z_][A-Za-z_0-9]*)*')
 IDENTIFIER = re.compile(r'[A-Za-z_][A-Za-z_0-9]*\Z')
 FINGERPRINT = re.compile(r'[0-9a-f]{64}\Z')
 
@@ -67,7 +69,7 @@ def checked_hash(value, label):
 
 
 def reviewed_flags(values, allowed, label):
-    if not isinstance(values, list) or any(not isinstance(x, str) or x not in allowed for x in values):
+    if not isinstance(values, list) or any(not isinstance(x, str) or (x not in allowed and not (allowed is ASSEMBLER_FLAGS and ABSOLUTE_EXTERNS_FLAG.fullmatch(x))) for x in values):
         raise ValueError('Unreviewed ' + label + ' flag')
     if len(values) != len(set(values)):
         raise ValueError('Duplicate ' + label + ' flag')
