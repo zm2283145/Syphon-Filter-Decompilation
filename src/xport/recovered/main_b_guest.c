@@ -3488,3 +3488,173 @@ sint32 sf_EGSDisplayRegisterHMD(uint32 a1)
     }
     return 0;
 }
+
+sint32 sf_EGSGeometryINT_VectorGetAngleFromYZPlane(uint32 vector, uint32 angle)
+{
+    uint32 y;
+    uint32 z;
+    sint32 yz;
+
+    FUNCTION_MARKER(0x800E0C54u, "SCUS_942.40");
+    y = SF_DRAFT_PTR(uint32, vector)[1];
+    z = SF_DRAFT_PTR(uint32, vector)[2];
+    yz = sf_SquareRoot0((sint32)(y * y + z * z));
+    *SF_DRAFT_PTR(sint32, angle) = sf_ratan2(SF_DRAFT_PTR(sint32, vector)[0], yz);
+    return 0;
+}
+
+sint32 sf_EGSGeometry_VectorProjectOnUnitVector(uint32 vector, uint32 unit, uint32 output)
+{
+    sint32 dot;
+
+    FUNCTION_MARKER(0x800E1708u, "SCUS_942.40");
+    dot = sf_EGSMathFIXMul(SF_DRAFT_PTR(sint32, vector)[0], SF_DRAFT_PTR(sint32, unit)[0])
+        + sf_EGSMathFIXMul(SF_DRAFT_PTR(sint32, vector)[1], SF_DRAFT_PTR(sint32, unit)[1])
+        + sf_EGSMathFIXMul(SF_DRAFT_PTR(sint32, vector)[2], SF_DRAFT_PTR(sint32, unit)[2]);
+    SF_DRAFT_PTR(sint32, output)[0] = sf_EGSMathFIXMul(SF_DRAFT_PTR(sint32, unit)[0], dot);
+    SF_DRAFT_PTR(sint32, output)[1] = sf_EGSMathFIXMul(SF_DRAFT_PTR(sint32, unit)[1], dot);
+    SF_DRAFT_PTR(sint32, output)[2] = sf_EGSMathFIXMul(SF_DRAFT_PTR(sint32, unit)[2], dot);
+    return 0;
+}
+
+void sf_SetSoundNoteByID(sint32 id, sint32 a, sint32 b, sint32 c, sint32 d)
+{
+    uint32 arguments[5];
+    uint32 block;
+
+    FUNCTION_MARKER(0x800C2694u, "SCUS_942.40");
+    block = sf_FindSoundBlockByID(id);
+    if (block != 0u) {
+        arguments[0] = block;
+        arguments[1] = (uint32)(sint32)(sint16)a;
+        arguments[2] = (uint32)(sint32)(sint16)b;
+        arguments[3] = (uint32)(sint32)(sint16)c;
+        arguments[4] = (uint32)(sint32)(sint16)d;
+        (void)sf_draft_call(0x800C2234u, 5u, arguments);
+    }
+}
+
+uint32 sf_EGSDeviceCdIsStreaming(uint32 streaming)
+{
+    FUNCTION_MARKER(0x800D8B7Cu, "SCUS_942.40");
+    *SF_DRAFT_PTR(uint8, streaming) = *SF_DRAFT_PTR(uint8, 0x80116604u); /* gIsStreamingFlag */
+    return 0u;
+}
+
+uint32 sf_EGSDevicePlatformInit(void)
+{
+    FUNCTION_MARKER(0x800D8B94u, "SCUS_942.40");
+    return 0u;
+}
+
+uint32 sf_EGSMath_VectorApplyMatrix(uint32 input, uint32 matrix, uint32 output)
+{
+    FUNCTION_MARKER(0x800DA004u, "SCUS_942.40");
+    sf_ApplyMatrixLV(matrix, input, output);
+    SF_DRAFT_PTR(uint32, output)[0] += SF_DRAFT_PTR(uint32, matrix)[5];
+    SF_DRAFT_PTR(uint32, output)[1] += SF_DRAFT_PTR(uint32, matrix)[6];
+    SF_DRAFT_PTR(uint32, output)[2] += SF_DRAFT_PTR(uint32, matrix)[7];
+    return 0u;
+}
+
+uint32 sf_EGSFileAccess(uint32 file, uint32 offset)
+{
+    uint32 args[4];
+    sint32 handle;
+    uint32 sector;
+
+    FUNCTION_MARKER(0x800DEE4Cu, "SCUS_942.40");
+    handle = SF_DRAFT_PTR(sint32, file)[2];
+    if (handle <= 0) {
+        args[0] = 0u - (uint32)handle;
+        args[1] = offset;
+        args[2] = 0u;
+        (void)sf_draft_call(0x800E3D80u, 3u, args); /* PClseek */
+    } else {
+        args[0] = file;
+        sector = sf_draft_call(0x800EDB24u, 1u, args); /* CdPosToInt */
+        if (offset & 0x7FFu) {
+            args[0] = 1u;
+            args[1] = 0u;
+            args[2] = 0x800139D4u; /* SfEgsfileSourceFile */
+            args[3] = 204u;
+            (void)sf_draft_call(0x800DDC34u, 4u, args); /* EGSDebugAssert */
+        }
+        args[0] = sector + (offset >> 11);
+        args[1] = file + 12u;
+        (void)sf_draft_call(0x800EDA20u, 2u, args); /* CdIntToPos */
+        SF_DRAFT_PTR(uint32, file)[4] = SF_DRAFT_PTR(uint32, file)[1] - offset;
+    }
+    return 0u;
+}
+
+void sf_StopAllSoundsInBlockByID(sint32 id)
+{
+    uint32 block;
+
+    FUNCTION_MARKER(0x800C2B18u, "SCUS_942.40");
+    block = sf_FindSoundBlockByID(id);
+    if (block != 0u)
+        (void)sf_draft_call(0x800C2AA8u, 1u, &block); /* StopAllSoundsInBlock */
+}
+
+void sf_StopAllSoundsInBlockByNum(uint32 num)
+{
+    uint32 block;
+
+    FUNCTION_MARKER(0x800C2B48u, "SCUS_942.40");
+    block = SF_DRAFT_PTR(uint32, 0x801311B0u)[num]; /* gVabBlock */
+    if (block != 0u)
+        (void)sf_draft_call(0x800C2AA8u, 1u, &block); /* StopAllSoundsInBlock */
+}
+
+void sf_StopSoundByID(sint32 id, sint32 sound)
+{
+    uint32 args[2];
+
+    FUNCTION_MARKER(0x800C2A28u, "SCUS_942.40");
+    args[0] = sf_FindSoundBlockByID(id);
+    if (args[0] != 0u) {
+        args[1] = (uint32)(sint32)(sint16)sound;
+        (void)sf_draft_call(0x800C2900u, 2u, args); /* StopSound */
+    }
+}
+
+void sf_StopSoundByNum(uint32 num, sint32 sound)
+{
+    uint32 args[2];
+
+    FUNCTION_MARKER(0x800C2A64u, "SCUS_942.40");
+    if (num < 16u && SF_DRAFT_PTR(uint32, 0x801311B0u)[num] != 0u) {
+        args[0] = SF_DRAFT_PTR(uint32, 0x801311B0u)[num]; /* gVabBlock */
+        args[1] = (uint32)(sint32)(sint16)sound;
+        (void)sf_draft_call(0x800C2900u, 2u, args); /* StopSound */
+    }
+}
+
+sint32 sf_GetSoundNoteByID(sint32 id, sint32 a, sint32 b)
+{
+    uint32 args[3];
+
+    FUNCTION_MARKER(0x800C2844u, "SCUS_942.40");
+    args[0] = sf_FindSoundBlockByID(id);
+    if (args[0] == 0u)
+        return 0;
+    args[1] = (uint32)(sint32)(sint16)a;
+    args[2] = (uint32)(sint32)(sint16)b;
+    return (sint32)(sint16)sf_draft_call(0x800C277Cu, 3u, args); /* GetSoundNote */
+}
+
+sint32 sf_GetSoundNoteByNum(uint32 num, sint32 a, sint32 b)
+{
+    uint32 args[3];
+
+    FUNCTION_MARKER(0x800C28A4u, "SCUS_942.40");
+    if (num < 16u && SF_DRAFT_PTR(uint32, 0x801311B0u)[num] != 0u) {
+        args[0] = SF_DRAFT_PTR(uint32, 0x801311B0u)[num]; /* gVabBlock */
+        args[1] = (uint32)(sint32)(sint16)a;
+        args[2] = (uint32)(sint32)(sint16)b;
+        return (sint32)(sint16)sf_draft_call(0x800C277Cu, 3u, args); /* GetSoundNote */
+    }
+    return -1;
+}

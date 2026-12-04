@@ -562,7 +562,7 @@ sint32 sub_800329E8(void)
 
 /* Verified canonical sf_ReverbOn is retained in recovered/main_b_guest.c. */
 
-sint32 sub_800CBC7C(void)
+sint32 sf_InitGabeDamage(void)
 {
     FUNCTION_MARKER(0x800CBC7Cu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */

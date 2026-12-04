@@ -759,7 +759,7 @@ sint32 sub_800CBCB8(sint32 a1, sint32 a2, sint32 a3, uint32 a4, sint8 a9)
     if (a1 == (*SF_DRAFT_PTR(uint32, 0x8012D734u)))
     {
         if (!*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2212)) || (*SF_DRAFT_PTR(uint32, 0x8013B94Cu)) != *SF_DRAFT_PTR(_DWORD, (a1 + 24)))
-            sub_800CBC7C();
+            sf_InitGabeDamage();
         v14 = SF_DRAFT_PTR(int, (*SF_DRAFT_PTR(uint32, 0x8011650Cu)));
     }
     sf_GsSetProjection(300);

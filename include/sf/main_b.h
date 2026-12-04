@@ -349,7 +349,7 @@ void GsSetView2(void *view);
 void GsClearOt(int32_t a, int32_t b, void *ot);
 void *EGSMemMalloc(int32_t size);
 void EGSFileStreamPause(int32_t pause);
-int32_t sub_800DEDB4(SfFileR *file);
+int32_t fileSetCdLocation(SfFileR *file);
 uint16_t *EGSDisplayGetSectorLightArray(int32_t sector);
 int32_t EGSMath_VectorScaleDownByPowerOf2(const int32_t *input, int32_t shift, int32_t *output);
 int32_t EGSGeometry_TransformSegment(const SfVector3 *segment, SfMatrix32 *matrix, SfVector3 *output);
@@ -405,7 +405,7 @@ void nullsub_10(void);
 int32_t sub_8008A3BC(int32_t a0, int32_t a1);
 int32_t sub_8008A3DC(int32_t a0, int32_t a1);
 int32_t sub_8008A3FC(int32_t a0, int32_t a1);
-void sub_8008B3F0(void);
+void sub_8008B3F0(void *object);
 void FriendlyGobjNegateFaceListYs(void *object);
 void sub_8008B410(void);
 SfMainBCallback SetLockedStringCallback(SfMainBCallback callback);
@@ -713,4 +713,67 @@ extern SfImageView sfImagesView[5] __asm__("gImages"); /* typed view: EGSDisplay
 void EGSDisplayInfraredOn(SfInfraredPacket *packet, int32_t mode);
 extern uint8_t gGabeCache[];
 void EGSDisplayRegisterHMD(uint8_t *hmd);
+/* EGSDisplayMovieMalloc saved packet-area state (AUTHORED names, no SIPHON.MAP symbols) */
+extern uint8_t *sfMovieSavedBase;
+extern uint8_t *sfMovieSavedCurrent;
+extern int32_t sfMovieSavedSize;
+extern char SfMovieMallocMessage[];
+#ifdef SF_PS1_MATCHING
+/* 12-byte view of sf_packet_area_end: small for cc1 -G16 (no address CSE), lui-addressed by GNU as -G8 */
+extern uint8_t *sfPacketAreaEnd12[3] __asm__("sf_packet_area_end");
+#else
+#define sfPacketAreaEnd12 sf_packet_area_end
+#endif
+int32_t EGSDisplayMovieMalloc(uint8_t *buffer, int32_t size);
+/* gGabeCache / gGabeCacheEntry (SIPHON.MAP): the player-model damage cache */
+typedef struct SfGabeEntry { uint8_t *owner; uint8_t *frame; int32_t unknown_08; int32_t count; int32_t list[11]; } SfGabeEntry;
+typedef struct SfGabeCache { int32_t count; SfGabeEntry *entries; } SfGabeCache;
+extern SfGabeEntry gGabeCacheEntry[];
+#ifdef SF_PS1_MATCHING
+/* sized (gp-relative) view of gGabeCache for InitGabeDamage; egsDisplaySetupDamage keeps the unsized gGabeCache (lui) */
+extern SfGabeCache sfGabeCache8 __asm__("gGabeCache");
+#else
+extern SfGabeCache sfGabeCache8;
+#endif
+void InitGabeDamage(void);
+/* AUTHORED helper: integer YZ length into an addressable local (EGSGeometryINT_VectorGetAngleFromYZPlane) */
+static inline void sfVectorYZLength(const int32_t *vector, int32_t *out)
+{
+    *out = SquareRoot0(vector[1] * vector[1] + vector[2] * vector[2]);
+}
+int32_t EGSGeometryINT_VectorGetAngleFromYZPlane(const int32_t *vector, int32_t *angle);
+/* AUTHORED helper and view for EGSGeometry_VectorProjectOnUnitVector: fixed-point dot product into an addressable local */
+typedef struct SfFixVector3 { int32_t x, y, z; } SfFixVector3;
+static inline void sfVectorDotFIX(const int32_t *a, const int32_t *b, int32_t *out)
+{
+    *out = EGSMathFIXMul(a[0], b[0]) + EGSMathFIXMul(a[1], b[1]) + EGSMathFIXMul(a[2], b[2]);
+}
+int32_t EGSGeometry_VectorProjectOnUnitVector(const int32_t *vector, SfFixVector3 *unit, SfFixVector3 *output);
+int32_t EGSMathFIX_VectorModulus(int32_t *v, int32_t *out);
+void SetSoundNoteByID(int32_t id, int16_t a, int16_t b, int16_t c, int16_t d);
+/* AUTHORED helper for the Friendly prepare/revert pair: run fn on a GOBJ view whose animation is the camera's */
+static inline void sfFriendlyCameraFaceLists(SfCameraAnimView *anim, void (*fn)(void *))
+{
+    struct { uint8_t unknown_00[8]; void *anim_08; uint8_t unknown_0c[28]; } user;
+
+    if (anim->model_28 > 0x80000000u) {
+        user.anim_08 = anim;
+        fn(&user);
+    }
+}
+void FriendlyPreparePlayerAndCameraFaceListsBeforeUse(uint8_t collect);
+void FriendlyRevertPlayerAndCameraFaceListsAfterUse(void);
+int32_t EGSDeviceCdIsStreaming(uint8_t *streaming);
+int32_t EGSDevicePlatformInit(void);
+int32_t EGSMath_VectorApplyMatrix(const SfVector3 *input, SfMatrix32 *matrix, SfVector3 *output);
+int PClseek(int fd, int offset, int mode);
+extern const char SfEgsfileSourceFile[]; /* AUTHORED: "s/egsfile.c" assert file string */
+int32_t EGSFileAccess(SfFileR *file, uint32_t offset);
+void StopAllSoundsInBlockByID(int32_t id);
+void StopAllSoundsInBlockByNum(uint32_t num);
+int16_t GetSoundNote(void *block, int16_t a, int16_t b);
+void StopSoundByID(int32_t id, int16_t sound);
+void StopSoundByNum(uint32_t num, int16_t sound);
+int16_t GetSoundNoteByID(int32_t id, int16_t a, int16_t b);
+int16_t GetSoundNoteByNum(uint32_t num, int16_t a, int16_t b);
 #endif

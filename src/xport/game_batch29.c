@@ -1175,7 +1175,7 @@ BOOL sub_800283E0(sint32 a1, uint32 a2, uint32 a3)
     return result;
 }
 
-sint32 sub_800CADE4(sint32 a1, sint32 a2)
+sint32 sf_EGSDisplayMovieMalloc(sint32 a1, sint32 a2)
 {
     FUNCTION_MARKER(0x800CADE4u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -1200,7 +1200,7 @@ sint32 sub_800CADE4(sint32 a1, sint32 a2)
         result = v5 >> 1;
         if (v4 < v3)
         {
-            sf_printf(SF_DRAFT_PTR(const char, sf_draft_guest_address(SF_DRAFT_PTR(char, 0x800138C0u))));
+            /* the PS1 build prints SfMovieMallocMessage (0x800138C0) here; the host omits it */
             result = v6;
         }
         v11 = v2[788];

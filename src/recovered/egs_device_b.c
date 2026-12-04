@@ -122,3 +122,16 @@ int32_t EGSDeviceControllerGetStatus(uint32_t port, uint8_t *status)
     EGSDebugAssert(1, 0, SfEgsdevSourceFile, 718);
     return 1;
 }
+
+/* EGSDeviceCdIsStreaming (SIPHON.MAP): report the CD streaming flag (gIsStreamingFlag) through *streaming. */
+int32_t EGSDeviceCdIsStreaming(uint8_t *streaming)
+{
+    *streaming = gIsStreamingFlag;
+    return 0;
+}
+
+/* EGSDevicePlatformInit (SIPHON.MAP): nothing to initialise on the PlayStation. */
+int32_t EGSDevicePlatformInit(void)
+{
+    return 0;
+}

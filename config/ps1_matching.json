@@ -36,6 +36,193 @@
   "assembler_version": "2.77",
   "functions": [
     {
+      "name": "GetSoundNoteByNum",
+      "address": "0x800C28A4",
+      "size": 92,
+      "target_sha256": "debcd22ef20eb5c81f3d7a525c6d32b76717141f9f2e0eaefefd9f3faedd921e",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "GetSoundNoteByID",
+      "address": "0x800C2844",
+      "size": 96,
+      "target_sha256": "fe8c95eb4da25c4543c2e89dd09a493cb9788a70d23e5b374f1c53c32b1ee2be",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "StopSoundByNum",
+      "address": "0x800C2A64",
+      "size": 68,
+      "target_sha256": "d38ac06dffeef546267d764dc3900766eebaa145c4eb80a1fd2f9588e128312d",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "StopSoundByID",
+      "address": "0x800C2A28",
+      "size": 60,
+      "target_sha256": "7251197113d41255c731850e5bb78d54ceb05c7c94d8e1ad4ca769185a938482",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "StopAllSoundsInBlockByNum",
+      "address": "0x800C2B48",
+      "size": 60,
+      "target_sha256": "6c1b617f1764ca7adbb79d1fcdc422a88d268101dd7947d02d2fda802c858938",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "StopAllSoundsInBlockByID",
+      "address": "0x800C2B18",
+      "size": 48,
+      "target_sha256": "845c4ce1a7c5a65734b0ef8752c120c06399a2929c5f04bf0e3f71f0c2cbb242",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSFileAccess",
+      "address": "0x800DEE4C",
+      "size": 168,
+      "target_sha256": "f75413415498626da40e9574e53fb7706fda4376f7ce41abe72fc92208d9bc48",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "fileSetCdLocation",
+      "address": "0x800DEDB4",
+      "size": 152,
+      "target_sha256": "348e25a0c2aaec6cad64ecb3f96b6a06f564929e5814a81efe2221126e803137",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSMath_VectorApplyMatrix",
+      "address": "0x800DA004",
+      "size": 124,
+      "target_sha256": "2cb203d37d57737901509d1363b5833889812bce899ec6c7073a443d1edbf9ce",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSDevicePlatformInit",
+      "address": "0x800D8B94",
+      "size": 8,
+      "target_sha256": "207819bf4ebe30789debac4affc1a07c833e14f530eef04dc87a6cf369209b43",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSDeviceCdIsStreaming",
+      "address": "0x800D8B7C",
+      "size": 24,
+      "target_sha256": "0dc043966b3879cfe9db7e5075ac2743f037810b28180aba1747dc08a6211a87",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "FriendlyRevertPlayerAndCameraFaceListsAfterUse",
+      "address": "0x8008B564",
+      "size": 88,
+      "target_sha256": "05a02a67eeb9e9908b15525d6e3f6014afd718a743a002b8947591df846559e5",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "FriendlyPreparePlayerAndCameraFaceListsBeforeUse",
+      "address": "0x8008B4E0",
+      "size": 132,
+      "target_sha256": "03b5b98502eedd6838cc5e499d6679892713abc1368d231ee251a637d5e54296",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "iegsDisplay_800D40A4",
+      "address": "0x800D40A4",
+      "size": 5504,
+      "asm_source": "src/asm/iegs_display_800d40a4.s",
+      "target_sha256": "43213027175a98cfc4a313030ed0b310f4776d3a0f1c3b530eb260ba68c04a2d"
+    },
+    {
+      "name": "SetSoundNoteByID",
+      "address": "0x800C2694",
+      "size": 124,
+      "target_sha256": "a9e8193d4259dbc3725781602163f982f1a22a3974a7a0e3e9617d858c670ab0",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSMathFIX_VectorModulus",
+      "address": "0x800D9738",
+      "size": 156,
+      "target_sha256": "376c56fd57556aaa613406a26efeb2da6f48fc171c3cc12e137635f4ace50e12",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSGeometry_VectorProjectOnUnitVector",
+      "address": "0x800E1708",
+      "size": 184,
+      "target_sha256": "1e28022938ffc982bdd75e261ce513d34c9d8defe1a58b8316b4b61673333a64",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSGeometryINT_VectorGetAngleFromYZPlane",
+      "address": "0x800E0C54",
+      "size": 112,
+      "target_sha256": "22b0bc6331d002b3d298ca26d2e94cab6490d3f461d71fed34f99067caf978fd",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "InitGabeDamage",
+      "address": "0x800CBC7C",
+      "size": 60,
+      "target_sha256": "b05b9c35430ad6ec70ac30c27d4fa39dc2ee175413020dd1a700601fbf0d3358",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDisplayMovieMalloc",
+      "address": "0x800CADE4",
+      "size": 236,
+      "target_sha256": "5ea30ec64c03c132ac966fc3a4d4a515e8d769305b94a2733a14d1ad8dd49d44",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "compiler_extra_flags": [
+        "-G16"
+      ]
+    },
+    {
       "name": "EGSDisplayRegisterHMD",
       "address": "0x800CBBD8",
       "size": 164,
@@ -8069,6 +8256,12 @@
   ],
   "external_functions": [
     {
+      "name": "PClseek",
+      "address": "0x800E3D80",
+      "status": "unverified dependency",
+      "identity_evidence": "SIPHON.MAP PClseek (PsyQ LIBSN; first routine of the SDK range in agents/_claims/SDK-RANGES.txt)"
+    },
+    {
       "name": "EGSDisplayCameraMalloc",
       "address": "0x800CAED0",
       "status": "unverified dependency",
@@ -8349,12 +8542,6 @@
       "address": "0x800D7614",
       "status": "unverified dependency",
       "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
-    },
-    {
-      "name": "sub_800DEDB4",
-      "address": "0x800DEDB4",
-      "status": "unverified dependency",
-      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)"
     },
     {
       "name": "EGSFileStreamPause",
@@ -9827,6 +10014,48 @@
   "global_pointer": "0x80115C68",
   "prototype_global_pointer": "0x8010F600",
   "global_symbols": [
+    {
+      "name": "SfEgsfileSourceFile",
+      "address": "0x800139D4",
+      "size": 12,
+      "identity_evidence": "AUTHORED name: \"s/egsfile.c\" assert file string used by EGSFileAccess (main-b; no data credit)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gGabeCacheEntry",
+      "address": "0x8013B948",
+      "size": 60,
+      "identity_evidence": "SIPHON.MAP gGabeCacheEntry; retail address from the lui/addiu pair in InitGabeDamage (first 60-byte damage cache entry)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfMovieMallocMessage",
+      "address": "0x800138C0",
+      "size": 16,
+      "identity_evidence": "Authored name (no SIPHON.MAP symbol): message string printed by EGSDisplayMovieMalloc when the movie buffer overlaps the packet area (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "sfMovieSavedSize",
+      "address": "0x80116508",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP symbol): gPacketAreaSize saved by EGSDisplayMovieMalloc (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "sfMovieSavedCurrent",
+      "address": "0x80116504",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP symbol): packet-area current pointer saved by EGSDisplayMovieMalloc (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "sfMovieSavedBase",
+      "address": "0x80116500",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP symbol): packet-area base saved by EGSDisplayMovieMalloc (gp-relative word, main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
     {
       "name": "gGabeCache",
       "address": "0x8011650C",

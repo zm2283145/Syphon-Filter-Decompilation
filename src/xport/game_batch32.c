@@ -498,7 +498,7 @@ uint32 sub_800671AC(void)
     return sf_draft_guest_address(v2);
 }
 
-sint32 sub_800DEDB4(sint32 a1)
+sint32 sf_fileSetCdLocation(sint32 a1)
 {
     FUNCTION_MARKER(0x800DEDB4u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */

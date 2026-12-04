@@ -723,3 +723,28 @@ int32_t EGSFrameAddNode(void *frame, void *parent)
     }
     return 0;
 }
+
+/* EGSGeometryINT_VectorGetAngleFromYZPlane (SIPHON.MAP): angle of the integer vector out of the YZ plane,
+ * ratan2(x, |yz|). The YZ length goes through an addressable local (sfVectorYZLength), as the original kept it on
+ * the stack. */
+int32_t EGSGeometryINT_VectorGetAngleFromYZPlane(const int32_t *vector, int32_t *angle)
+{
+    int32_t yz;
+
+    sfVectorYZLength(vector, &yz);
+    *angle = ratan2(vector[0], yz);
+    return 0;
+}
+
+/* EGSGeometry_VectorProjectOnUnitVector (SIPHON.MAP): project the vector onto the unit vector (fixed point):
+ * output = unit * dot(vector, unit). The dot product goes through an addressable local (sfVectorDotFIX). */
+int32_t EGSGeometry_VectorProjectOnUnitVector(const int32_t *vector, SfFixVector3 *unit, SfFixVector3 *output)
+{
+    int32_t dot;
+
+    sfVectorDotFIX(vector, &unit->x, &dot);
+    output->x = EGSMathFIXMul(unit->x, dot);
+    output->y = EGSMathFIXMul(unit->y, dot);
+    output->z = EGSMathFIXMul(unit->z, dot);
+    return 0;
+}

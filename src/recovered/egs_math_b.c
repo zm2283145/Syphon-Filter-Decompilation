@@ -139,3 +139,40 @@ int32_t EGSMath_VectorApplyReverseMatrix(void *vector, void *matrix, void *outpu
     ((SfVector3 *)output)->word[2] += inverse.translation[2];
     return 0;
 }
+
+/* EGSMathFIX_VectorModulus (SIPHON.MAP): fast fixed-point vector length estimate: sort the absolute components
+ * so the largest is first, then largest + (other two) / 4. */
+int32_t EGSMathFIX_VectorModulus(int32_t *v, int32_t *out)
+{
+    int32_t t[3];
+    int32_t b, c;
+
+    t[0] = v[0] >= 0 ? v[0] : -v[0];
+    b = v[1] >= 0 ? v[1] : -v[1];
+    c = v[2] >= 0 ? v[2] : -v[2];
+    t[1] = b;
+    t[2] = c;
+    if (t[0] < t[1]) {
+        int32_t s = t[0];
+        t[0] = t[1];
+        t[1] = s;
+    }
+    if (t[0] < t[2]) {
+        int32_t s = t[0];
+        t[0] = t[2];
+        t[2] = s;
+    }
+    *out = t[0] + ((t[1] + t[2]) >> 2);
+    return 1;
+}
+
+/* EGSMath_VectorApplyMatrix (SIPHON.MAP; SF2 EGSGeometry_TransformPoint source): rotate the vector by the matrix
+ * (ApplyMatrixLV) and add its translation. */
+int32_t EGSMath_VectorApplyMatrix(const SfVector3 *input, SfMatrix32 *matrix, SfVector3 *output)
+{
+    ApplyMatrixLV(matrix, input, output);
+    output->word[0] += matrix->translation[0];
+    output->word[1] += matrix->translation[1];
+    output->word[2] += matrix->translation[2];
+    return 0;
+}

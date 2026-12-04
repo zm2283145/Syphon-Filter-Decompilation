@@ -142,7 +142,7 @@ sint32 sf_EGSFileOpen(sint32 a1, uint32 a2)
     w_u32(*output_slot + 8u, (uint32)result + ((file.words[1] + 2047u) >> 11) - 1u);
     w_u32(*output_slot + 12u, file.words[0]);
     w_u32(*output_slot + 16u, file.words[1]);
-    return sub_800DEDB4(*output_slot);
+    return sf_fileSetCdLocation(*output_slot);
 }
 
 /* EGSFileSearchCD: relocation_edge_corroborated_candidate; file: name_prefix_inference.
