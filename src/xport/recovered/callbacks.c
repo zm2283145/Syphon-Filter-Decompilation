@@ -1576,6 +1576,30 @@ case 0x800D9DE4u:
         if (argc < 1u || args == NULL) return -1;
         { uint32 value = (uint32)sf_EGSDisplayRegisterHMD((uint32)args[0]); if (result) *result = value; }
         return 1;
+    case 0x800CADE4u:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = (uint32)sf_EGSDisplayMovieMalloc((sint32)args[0], (sint32)args[1]); if (result) *result = value; }
+        return 1;
+    case 0x800CBC7Cu:
+        { uint32 value = (uint32)sf_InitGabeDamage(); if (result) *result = value; }
+        return 1;
+    case 0x800E0C54u:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = (uint32)sf_EGSGeometryINT_VectorGetAngleFromYZPlane((uint32)args[0], (uint32)args[1]); if (result) *result = value; }
+        return 1;
+    case 0x800E1708u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSGeometry_VectorProjectOnUnitVector((uint32)args[0], (uint32)args[1], (uint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800D9738u:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = (uint32)sf_EGSMathFIX_VectorModulus((uint32)args[0], (uint32)args[1]); if (result) *result = value; }
+        return 1;
+    case 0x800C2694u:
+        if (argc < 5u || args == NULL) return -5;
+        sf_SetSoundNoteByID((sint32)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3], (sint32)args[4]);
+        if (result) *result = 0u;
+        return 1;
     case 0x800D769Cu:
         (void)sf_EGSDeviceRender();
         if (result) *result = 0u;

@@ -140,7 +140,7 @@ sint32 sub_800CA780(uint32 a1, uint32 a2, sint32 a3);
 sint32 sub_800CA7FC(void);
 sint32 sf_EGSDisplayProjectionAngleToDistance(sint32 a1, uint32 a2);
 sint32 sf_EGSCameraSetProjectionAngle(sint32 a1, sint32 a2);
-sint32 sub_800CADE4(sint32 a1, sint32 a2);
+sint32 sf_EGSDisplayMovieMalloc(sint32 a1, sint32 a2);
 sint32 sub_800CAED0(sint32 a1, sint32 a2);
 uint32 sf_EGSDisplayMalloc(sint32 a1);
 sint32 sf_EGSDisplayPacketAreaMalloc(sint32 a1);
@@ -159,7 +159,7 @@ uint32 sf_EGSDisplayHAStart3(sint32 a1, sint32 a2, sint32 a3, sint32 a4, sint16 
 sint32 sf_EGSDisplayHAStop(sint32 a1, sint32 a2);
 sint32 sf_EGSDisplayHMDCache(uint32 a1, sint32 a2);
 sint32 sf_EGSDisplayRegisterHMD(uint32 a1);
-sint32 sub_800CBC7C(void);
+sint32 sf_InitGabeDamage(void);
 sint32 sub_800CBCB8(sint32 a1, sint32 a2, sint32 a3, uint32 a4, sint8 a9);
 sint32 sf_EGSAnimHMDLink(uint32 a1, uint32 a2, sint32 a3, sint32 a4);
 sint32 sub_800CC214(sint32 a1);
@@ -743,7 +743,7 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800CADE4u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_800CADE4((sint32)args[0], (sint32)args[1]);
+        *result = (uint32)sf_EGSDisplayMovieMalloc((sint32)args[0], (sint32)args[1]);
         return 1;
     case 0x800CAED0u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
@@ -819,7 +819,7 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         *result = (uint32)sf_EGSDisplayRegisterHMD((uint32)args[0]);
         return 1;
     case 0x800CBC7Cu:
-        *result = (uint32)sub_800CBC7C();
+        *result = (uint32)sf_InitGabeDamage();
         return 1;
     case 0x800CBCB8u:
         if (argc < 5u) sf_callback_arity_error(target, 5u, argc);

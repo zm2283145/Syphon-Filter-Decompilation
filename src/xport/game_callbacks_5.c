@@ -58,7 +58,7 @@ sint32 sub_800D9110(uint32 a1, sint32 a2, sint32 a3, uint32 a4, uint32 a9, sint3
 sint32 sf_EGSAnimHMDLinkModel(uint32 a1, uint32 a2);
 sint32 sf_EGSMath_ValueTan(sint32 a1, uint32 a2);
 sint32 sf_EGSMath_VectorModulus(uint32 a1, uint32 a2);
-sint32 sub_800D9738(uint32 a1, uint32 a2);
+sint32 sf_EGSMathFIX_VectorModulus(uint32 a1, uint32 a2);
 sint32 sf_EGSMathINT_VectorScaleToLength(uint32 a1, sint32 a2, uint32 a3);
 sint32 sf_EGSMath_VectorApplyReverseMatrix(sint32 a1, sint32 a2, uint32 a3);
 sint32 sf_EGSMath_MatrixInvert(uint32 a1, uint32 a2);
@@ -431,7 +431,7 @@ sint32 sf_callbacks_page_5(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800D9738u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_800D9738((uint32)args[0], (uint32)args[1]);
+        *result = (uint32)sf_EGSMathFIX_VectorModulus((uint32)args[0], (uint32)args[1]);
         return 1;
     case 0x800D97D4u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);

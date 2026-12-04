@@ -145,3 +145,12 @@ int32_t GetXAPos(void)
 {
     return gXAPos;
 }
+
+/* SetSoundNoteByID (SIPHON.MAP): SetSoundNote on the VAB block found by id, if any. */
+void SetSoundNoteByID(int32_t id, int16_t a, int16_t b, int16_t c, int16_t d)
+{
+    void *block = (void *)(uintptr_t)FindSoundBlockByID(id);
+
+    if (block != 0)
+        SetSoundNote(block, a, b, c, d);
+}

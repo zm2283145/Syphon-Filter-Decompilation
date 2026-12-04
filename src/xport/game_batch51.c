@@ -16,7 +16,7 @@ sint32 sub_800164AC(void)
     int v0 = SF_DRAFT_GP;
 
     sub_800D85BC(2, 0, 0);
-    sub_800CADE4(0x8014C0A8u, (*SF_DRAFT_PTR(uint32, 0x8013D554u)) + 69632);
+    sf_EGSDisplayMovieMalloc(0x8014C0A8u, (*SF_DRAFT_PTR(uint32, 0x8013D554u)) + 69632);
     if (*SF_DRAFT_PTR(_DWORD, (v0 + 16)) != 4)
     {
         sub_80016020(3u);

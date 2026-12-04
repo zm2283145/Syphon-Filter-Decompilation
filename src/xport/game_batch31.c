@@ -578,7 +578,7 @@ sint32 sf_MovementGobjGetPosition(sint32 a1, uint32 a2)
     return 1;
 }
 
-sint32 sub_800D9738(uint32 a1, uint32 a2)
+sint32 sf_EGSMathFIX_VectorModulus(uint32 a1, uint32 a2)
 {
     FUNCTION_MARKER(0x800D9738u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -653,7 +653,7 @@ uint32 sub_800CCB40()
     (*SF_DRAFT_PTR(uint16, 0x80128DD4u)) = 0;
     (*SF_DRAFT_PTR(uint32, 0x80128DE8u)) = 0;
     (*SF_DRAFT_PTR(uint16, SF_ADDR_masterAnimCount)) = -1;
-    sub_800CBC7C();
+    sf_InitGabeDamage();
     sub_800D0000();
     return sub_800CCDA8();
 }

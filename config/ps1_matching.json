@@ -36,6 +36,75 @@
   "assembler_version": "2.77",
   "functions": [
     {
+      "name": "SetSoundNoteByID",
+      "address": "0x800C2694",
+      "size": 124,
+      "target_sha256": "a9e8193d4259dbc3725781602163f982f1a22a3974a7a0e3e9617d858c670ab0",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSMathFIX_VectorModulus",
+      "address": "0x800D9738",
+      "size": 156,
+      "target_sha256": "376c56fd57556aaa613406a26efeb2da6f48fc171c3cc12e137635f4ace50e12",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSGeometry_VectorProjectOnUnitVector",
+      "address": "0x800E1708",
+      "size": 184,
+      "target_sha256": "1e28022938ffc982bdd75e261ce513d34c9d8defe1a58b8316b4b61673333a64",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSGeometryINT_VectorGetAngleFromYZPlane",
+      "address": "0x800E0C54",
+      "size": 112,
+      "target_sha256": "22b0bc6331d002b3d298ca26d2e94cab6490d3f461d71fed34f99067caf978fd",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "InitGabeDamage",
+      "address": "0x800CBC7C",
+      "size": 60,
+      "target_sha256": "b05b9c35430ad6ec70ac30c27d4fa39dc2ee175413020dd1a700601fbf0d3358",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDisplayMovieMalloc",
+      "address": "0x800CADE4",
+      "size": 236,
+      "target_sha256": "5ea30ec64c03c132ac966fc3a4d4a515e8d769305b94a2733a14d1ad8dd49d44",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "compiler_extra_flags": [
+        "-G16"
+      ]
+    },
+    {
       "name": "EGSDisplayRegisterHMD",
       "address": "0x800CBBD8",
       "size": 164,
@@ -9325,6 +9394,41 @@
   "global_pointer": "0x80115C68",
   "prototype_global_pointer": "0x8010F600",
   "global_symbols": [
+    {
+      "name": "gGabeCacheEntry",
+      "address": "0x8013B948",
+      "size": 60,
+      "identity_evidence": "SIPHON.MAP gGabeCacheEntry; retail address from the lui/addiu pair in InitGabeDamage (first 60-byte damage cache entry)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfMovieMallocMessage",
+      "address": "0x800138C0",
+      "size": 16,
+      "identity_evidence": "Authored name (no SIPHON.MAP symbol): message string printed by EGSDisplayMovieMalloc when the movie buffer overlaps the packet area (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "sfMovieSavedSize",
+      "address": "0x80116508",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP symbol): gPacketAreaSize saved by EGSDisplayMovieMalloc (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "sfMovieSavedCurrent",
+      "address": "0x80116504",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP symbol): packet-area current pointer saved by EGSDisplayMovieMalloc (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "sfMovieSavedBase",
+      "address": "0x80116500",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP symbol): packet-area base saved by EGSDisplayMovieMalloc (gp-relative word, main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
     {
       "name": "gGabeCache",
       "address": "0x8011650C",

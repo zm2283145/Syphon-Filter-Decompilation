@@ -3488,3 +3488,48 @@ sint32 sf_EGSDisplayRegisterHMD(uint32 a1)
     }
     return 0;
 }
+
+sint32 sf_EGSGeometryINT_VectorGetAngleFromYZPlane(uint32 vector, uint32 angle)
+{
+    uint32 y;
+    uint32 z;
+    sint32 yz;
+
+    FUNCTION_MARKER(0x800E0C54u, "SCUS_942.40");
+    y = SF_DRAFT_PTR(uint32, vector)[1];
+    z = SF_DRAFT_PTR(uint32, vector)[2];
+    yz = sf_SquareRoot0((sint32)(y * y + z * z));
+    *SF_DRAFT_PTR(sint32, angle) = sf_ratan2(SF_DRAFT_PTR(sint32, vector)[0], yz);
+    return 0;
+}
+
+sint32 sf_EGSGeometry_VectorProjectOnUnitVector(uint32 vector, uint32 unit, uint32 output)
+{
+    sint32 dot;
+
+    FUNCTION_MARKER(0x800E1708u, "SCUS_942.40");
+    dot = sf_EGSMathFIXMul(SF_DRAFT_PTR(sint32, vector)[0], SF_DRAFT_PTR(sint32, unit)[0])
+        + sf_EGSMathFIXMul(SF_DRAFT_PTR(sint32, vector)[1], SF_DRAFT_PTR(sint32, unit)[1])
+        + sf_EGSMathFIXMul(SF_DRAFT_PTR(sint32, vector)[2], SF_DRAFT_PTR(sint32, unit)[2]);
+    SF_DRAFT_PTR(sint32, output)[0] = sf_EGSMathFIXMul(SF_DRAFT_PTR(sint32, unit)[0], dot);
+    SF_DRAFT_PTR(sint32, output)[1] = sf_EGSMathFIXMul(SF_DRAFT_PTR(sint32, unit)[1], dot);
+    SF_DRAFT_PTR(sint32, output)[2] = sf_EGSMathFIXMul(SF_DRAFT_PTR(sint32, unit)[2], dot);
+    return 0;
+}
+
+void sf_SetSoundNoteByID(sint32 id, sint32 a, sint32 b, sint32 c, sint32 d)
+{
+    uint32 arguments[5];
+    uint32 block;
+
+    FUNCTION_MARKER(0x800C2694u, "SCUS_942.40");
+    block = sf_FindSoundBlockByID(id);
+    if (block != 0u) {
+        arguments[0] = block;
+        arguments[1] = (uint32)(sint32)(sint16)a;
+        arguments[2] = (uint32)(sint32)(sint16)b;
+        arguments[3] = (uint32)(sint32)(sint16)c;
+        arguments[4] = (uint32)(sint32)(sint16)d;
+        (void)sf_draft_call(0x800C2234u, 5u, arguments);
+    }
+}

@@ -440,3 +440,56 @@ void EGSDisplayRegisterHMD(uint8_t *hmd)
         q[3].vy = 20;
     }
 }
+
+/* EGSDisplayMovieMalloc (SIPHON.MAP; SF2/SF3 match): move the packet area (gOutPacket / sf_packet_area_end,
+ * gPacketAreaSize) behind the movie buffer, saving the old settings; a null buffer restores them. Built with
+ * cc1 -G16: the 12-byte sfPacketAreaEnd12 view is small for cc1 (macro access) but lui-addressed by GNU as -G8. */
+int32_t EGSDisplayMovieMalloc(uint8_t *buffer, int32_t size)
+{
+    uint8_t *start = (uint8_t *)(((uintptr_t)(buffer + size) + 7) & ~7);
+    uint8_t *end = sfPacketAreaEnd12[0] + gPacketAreaSize + 16376;
+    uint32_t half = (uint32_t)(end - start - 8) >> 1;
+    uint8_t *oldBase;
+    uint8_t *oldCurrent;
+    int32_t oldSize;
+
+    if (buffer == 0) {
+        if (sfMovieSavedSize == 0)
+            return 0;
+        gPacketAreaSize = sfMovieSavedSize;
+        sfMovieSavedSize = 0;
+        gOutPacket = sfMovieSavedBase;
+        sfPacketAreaEnd12[0] = sfMovieSavedCurrent;
+        return 1;
+    }
+    if (end < start) {
+#ifdef SF_PS1_MATCHING
+        extern int printf(const char *format, ...);
+        printf(SfMovieMallocMessage);
+#endif
+    }
+    oldBase = gOutPacket;
+    oldSize = gPacketAreaSize;
+    oldCurrent = sfPacketAreaEnd12[0];
+    gPacketAreaSize = half;
+    gOutPacket = start;
+    sfPacketAreaEnd12[0] = (uint8_t *)((uintptr_t)(start + half + 3) & ~3);
+    sfMovieSavedBase = oldBase;
+    sfMovieSavedCurrent = oldCurrent;
+    sfMovieSavedSize = oldSize;
+    return half;
+}
+
+/* InitGabeDamage (SIPHON.MAP): reset the player-model damage cache (gGabeCache) to the single entry
+ * gGabeCacheEntry[0], owned by camera 0's subject model. */
+void InitGabeDamage(void)
+{
+    uint8_t *hmd;
+
+    sfGabeCache8.count = 1;
+    sfGabeCache8.entries = gGabeCacheEntry;
+    hmd = (uint8_t *)(uintptr_t)sfCameraWord9C;
+    gGabeCacheEntry[0].count = 0;
+    gGabeCacheEntry[0].frame = *(uint8_t **)(hmd + 24);
+    gGabeCacheEntry[0].owner = hmd;
+}

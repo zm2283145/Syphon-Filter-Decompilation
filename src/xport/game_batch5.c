@@ -1233,7 +1233,7 @@ sint32 sub_800959EC(uint32 a1, uint32 a2, uint32 a3, uint32 a4)
                                 v103[0] = *SF_DRAFT_PTR(__int16, v55[5]) - *SF_DRAFT_PTR(__int16, v56[5]);
                                 v103[1] = *SF_DRAFT_PTR(__int16, (v55[5] + 2)) - *SF_DRAFT_PTR(__int16, (v56[5] + 2));
                                 v103[2] = *SF_DRAFT_PTR(__int16, (v55[5] + 4)) - *SF_DRAFT_PTR(__int16, (v56[5] + 4));
-                                sub_800D9738(sf_draft_guest_address(v103), sf_draft_guest_address(&v104));
+                                sf_EGSMathFIX_VectorModulus(sf_draft_guest_address(v103), sf_draft_guest_address(&v104));
                                 ++v53;
                                 if ((unsigned int)(v104 - 1) < 0x17)
                                     break;

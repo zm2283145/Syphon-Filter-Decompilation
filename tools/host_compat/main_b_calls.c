@@ -31,6 +31,11 @@ int32_t EGSFrameSetRotationMatrix(void *frame, void *reference, void *matrix) { 
 int32_t EGSFrameSetMatrix(void *frame, void *reference, void *matrix) { (void)frame; (void)reference; (void)matrix; main_b_calls++; return 0; }
 void SoundSeqCallback(int32_t a, int32_t b, int32_t c) { (void)a; (void)b; (void)c; main_b_calls++; }
 void EGSDisplayDraw(void) { main_b_calls++; }
+SfGabeCache sfGabeCache8;
+SfGabeEntry gGabeCacheEntry[1];
+uint8_t *sfMovieSavedBase;
+uint8_t *sfMovieSavedCurrent;
+int32_t sfMovieSavedSize;
 const char SfEgshmdSourceFile[12] = "s/egshmd.c";
 int32_t gInfraredColor;
 int32_t gInfraredModes[2];
