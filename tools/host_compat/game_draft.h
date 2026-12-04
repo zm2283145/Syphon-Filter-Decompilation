@@ -64,6 +64,8 @@ uint32 sf_character_event_read(uint32 address, uint32 width);
 void sf_character_event_write(uint32 address, uint32 value, uint32 width);
 SF_TEST_EXPORT uint32 sf_SfTextLookupStringHandle(uint16 handle);
 SF_TEST_EXPORT uint32 sf_TextStringMakeNoise(uint16 handle, uint8 enabled);
+SF_TEST_EXPORT uint32 sf_TextSetStringSpeed(uint16 handle, uint16 speed);
+SF_TEST_EXPORT uint32 sf_TextStringLength(uint16 handle, sint32 include_chain);
 SF_TEST_EXPORT sint32 sf_TextComputeChecksum(uint32 text);
 SF_TEST_EXPORT sint32 sf_PickupSetDataIDs(uint32 packed_id, uint32 category_id, uint32 item_id);
 SF_TEST_EXPORT sint32 sf_PhysicsGobjBasicInit(sint32 object, sint32 parameter, sint8 mode);

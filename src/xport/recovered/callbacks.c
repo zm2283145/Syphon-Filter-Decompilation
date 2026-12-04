@@ -19,6 +19,24 @@ sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const uint32 *args, ui
         if (result) *result = sf_TextStringMakeNoise((uint16)args[0], (uint8)args[1]);
         else (void)sf_TextStringMakeNoise((uint16)args[0], (uint8)args[1]);
         return 1;
+#ifdef SF_PROTOTYPE_19981111
+    case 0x800850d4u:
+#else
+    case 0x8008616cu:
+#endif
+        if (argc < 2u || args == NULL) return -2;
+        if (result) *result = sf_TextSetStringSpeed((uint16)args[0], (uint16)args[1]);
+        else (void)sf_TextSetStringSpeed((uint16)args[0], (uint16)args[1]);
+        return 1;
+#ifdef SF_PROTOTYPE_19981111
+    case 0x80085268u:
+#else
+    case 0x800862dcu:
+#endif
+        if (argc < 2u || args == NULL) return -2;
+        if (result) *result = sf_TextStringLength((uint16)args[0], (sint32)args[1]);
+        else (void)sf_TextStringLength((uint16)args[0], (sint32)args[1]);
+        return 1;
     case 0x80028b20u:
         if (argc < 3u || args == NULL) return -3;
         sf_CASGetCurrentAnim((sint32)args[0], args[1], args[2]);

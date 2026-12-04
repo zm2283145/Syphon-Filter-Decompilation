@@ -82,3 +82,74 @@ def test_original_string_handle_accesses(build, entry, size, base, limit):
             assert data == expected
             assert result == (expected[20] if valid else enabled)
             assert (("read", record + 21, 1) in accesses) == retail
+
+@pytest.mark.parametrize("prototype", [False, True], ids=["retail", "prototype"])
+def test_speed_and_chained_length(request, guest_globals, prototype):
+    import json
+    import struct
+    from pathlib import Path
+    from compare_builds import exe_info
+    from mips_leaf import execute
+
+    library = request.getfixturevalue("prototype_native" if prototype else "native")
+    dispatch = library.sf_recovered_callbacks
+    dispatch.argtypes = [ctypes.c_uint32, ctypes.c_uint32, ctypes.POINTER(ctypes.c_uint32),
+                         ctypes.POINTER(ctypes.c_uint32)]
+    root = Path(__file__).resolve().parents[1]
+    build = "prototype-1998-11-11" if prototype else "retail-1.0"
+    path = root / "analysis" / build / "extracted/SCUS_942.40"
+    exe = exe_info(path) if path.is_file() else None
+    if exe:
+        config = json.loads((root / "config/recovered_functions.json").read_text())
+        assert exe["sha256"] == config["prototype_exe_sha256" if prototype else "retail_exe_sha256"]
+    base = 0x80120BE0 if prototype else 0x80120A98
+    low_half = ctypes.c_uint16.from_address(0x8000000C)
+    old_half = low_half.value
+    try:
+        low_half.value = 0x23AC
+        for name, entry, size in [
+            ("TextSetStringSpeed", 0x800850D4 if prototype else 0x8008616C, 68 if prototype else 64),
+            ("TextStringLength", 0x80085268 if prototype else 0x800862DC, 100 if prototype else 112),
+        ]:
+            for handle in (0x7700, 0x7600, 0x7732):
+                for argument in ((0, 0xF123) if name == "TextSetStringSpeed" else (0, 1, -1)):
+                    initial = bytearray(28 * 51)
+                    initial[21] = 0x77
+                    struct.pack_into("<H", initial, 22, 0x8123)
+                    struct.pack_into("<H", initial, 12, 0xFF80)
+                    struct.pack_into("<I", initial, 24, base + 28)
+                    struct.pack_into("<H", initial, 40, 0x402)
+                    expected = initial.copy()
+                    valid = handle == 0x7700 or (prototype and handle == 0x7600)
+                    if name == "TextSetStringSpeed":
+                        value = 0x8123 if valid else 0
+                        if valid:
+                            struct.pack_into("<H", expected, 22, argument)
+                    elif valid:
+                        value = 0x10382 if argument else 0xFF80
+                    else:
+                        value = 0x23AC if prototype and not argument else 0
+                    if exe:
+                        offset = entry - exe["load"]
+                        lookup = 0x80083584 - exe["load"]
+                        code_regions = {} if prototype else {0x80083584: exe["data"][lookup:lookup + 68]}
+                        ram = bytearray(32)
+                        struct.pack_into("<H", ram, 12, low_half.value)
+                        memory = initial.copy()
+                        result, _ = execute(exe["data"][offset:offset + size], entry, [handle, argument],
+                                            memory, base, stack_pointer=0x10100, code_regions=code_regions,
+                                            data_regions={0: ram, 0x10000: bytearray(256)})
+                        assert result == value and memory == expected
+                    for api in (name, "sf_" + name, "dispatch"):
+                        ctypes.memmove(base, bytes(initial), len(initial))
+                        if api == "dispatch":
+                            args = (ctypes.c_uint32 * 2)(handle, argument)
+                            out = ctypes.c_uint32()
+                            assert dispatch(entry, 2, args, ctypes.byref(out)) == 1
+                            actual = out.value
+                        else:
+                            actual = getattr(library, api)(handle, argument)
+                        assert actual == value
+                        assert ctypes.string_at(base, len(initial)) == expected
+    finally:
+        low_half.value = old_half

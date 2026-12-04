@@ -341,6 +341,8 @@ sint32 sf_InitGabeDamage(void);
 sint32 sf_MovementUpdateBeforeDisplay(void);
 uint32 sf_SfTextLookupStringHandle(uint16 handle);
 uint32 sf_TextStringMakeNoise(uint16 handle, uint8 enabled);
+uint32 sf_TextSetStringSpeed(uint16 handle, uint16 speed);
+uint32 sf_TextStringLength(uint16 handle, sint32 include_chain);
 sint32 sf_TextComputeChecksum(uint32 a1);
 sint32 sf_EGSDisplayBuildPoly3F(uint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 a9);
 sint32 sub_8003FDD0(void);

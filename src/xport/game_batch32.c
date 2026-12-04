@@ -1134,37 +1134,10 @@ void sf_StUnSetRing(void)
     sf_ExitCriticalSection();
 }
 
-sint32 sub_800862DC(uint16 a1, sint32 a2)
+sint32 sub_800862DC(uint16 handle, sint32 include_chain)
 {
     FUNCTION_MARKER(0x800862DCu, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    int *v3;
-    int v4;
-    int result;
-    int v6;
-    v3 = SF_DRAFT_PTR(int, sub_80083584(a1));
-    v4 = 0;
-    if (a2)
-    {
-        result = 0;
-        if (v3)
-        {
-            do
-            {
-                v6 = *((uint16 *)v3 + 6);
-                v3 = SF_DRAFT_PTR(int, v3[6]);
-                v4 += v6;
-            } while (v3);
-            return v4;
-        }
-    }
-    else
-    {
-        result = 0;
-        if (v3)
-            return *((uint16 *)v3 + 6);
-    }
-    return result;
+    return (sint32)sf_TextStringLength(handle, include_chain);
 }
 
 void sub_8008B44C(sint32 a1)

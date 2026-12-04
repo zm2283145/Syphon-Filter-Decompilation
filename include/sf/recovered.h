@@ -1007,10 +1007,14 @@ _Static_assert(sizeof(SfMidiVolPanView4)==4 && offsetof(SfMidiVolPanView4,pan_wo
 /* The prototype uses slot indices. Retail encodes a generation in the high byte. */
 SF_API SfAddress SfTextLookupStringHandle(uint16_t handle);
 SF_API uint32_t TextStringMakeNoise(uint16_t handle, uint8_t enabled);
+SF_API uint32_t TextSetStringSpeed(uint16_t handle, uint16_t speed);
+SF_API uint32_t TextStringLength(uint16_t handle, int32_t include_chain);
 #ifdef SF_PS1_MATCHING
 extern uint8_t sf_text_string_records[];
 #define SF_TEXT_RECORD_BASE ((SfAddress)(uintptr_t)sf_text_string_records)
 #define SF_TEXT_BYTE(address) (*(uint8_t *)(uintptr_t)(address))
+#define SF_TEXT_HALF(address) (*(uint16_t *)(uintptr_t)(address))
+#define SF_TEXT_WORD(address) (*(SfAddress *)(uintptr_t)(address))
 #else
 #ifdef SF_PROTOTYPE_19981111
 #define SF_TEXT_RECORD_BASE 0x80120be0u
@@ -1018,6 +1022,8 @@ extern uint8_t sf_text_string_records[];
 #define SF_TEXT_RECORD_BASE 0x80120a98u
 #endif
 #define SF_TEXT_BYTE(address) (*(uint8_t *)sf_draft_guest_ptr(address))
+#define SF_TEXT_HALF(address) (*(uint16_t *)sf_draft_guest_ptr(address))
+#define SF_TEXT_WORD(address) (*(SfAddress *)sf_draft_guest_ptr(address))
 #endif
 
 SF_API uint32_t SetVideoMode(uint32_t value);

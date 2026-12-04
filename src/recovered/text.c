@@ -47,3 +47,62 @@ uint32_t TextStringMakeNoise(uint16_t handle, uint8_t enabled)
     }
     return enabled;
 }
+
+uint32_t TextSetStringSpeed(uint16_t handle, uint16_t speed)
+{
+    uint32_t previous;
+#ifdef SF_PROTOTYPE_19981111
+    uint32_t slot = (uint8_t)handle;
+    SfAddress record;
+    if (slot >= 50)
+        record = 0;
+    else
+        record = SF_TEXT_RECORD_BASE + 28 * slot;
+#else
+    SfAddress record = SfTextLookupStringHandle(handle);
+#endif
+    previous = 0;
+    if (record) {
+        previous = SF_TEXT_HALF(record + 22);
+        SF_TEXT_HALF(record + 22) = speed;
+    }
+    return previous;
+}
+
+uint32_t TextStringLength(uint16_t handle, int32_t include_chain)
+{
+    uint32_t length;
+#ifdef SF_PROTOTYPE_19981111
+    uint32_t slot = (uint8_t)handle;
+    SfAddress record;
+    if (slot >= 50)
+        record = 0;
+    else
+        record = SF_TEXT_RECORD_BASE + 28 * slot;
+#else
+    SfAddress record = SfTextLookupStringHandle(handle);
+#endif
+#ifndef SF_PROTOTYPE_19981111
+    length = 0;
+#endif
+    if (include_chain) {
+#ifdef SF_PROTOTYPE_19981111
+        length = 0;
+#endif
+        while (record) {
+            length += SF_TEXT_HALF(record + 12);
+            record = SF_TEXT_WORD(record + 24);
+        }
+    } else {
+#if defined(SF_PROTOTYPE_19981111) && !defined(SF_PS1_MATCHING)
+        /* The prototype reads physical RAM at 0xC for an invalid slot. */
+        if (!record)
+            record = 0x80000000u;
+#endif
+#ifndef SF_PROTOTYPE_19981111
+        if (record)
+#endif
+            length = SF_TEXT_HALF(record + 12);
+    }
+    return length;
+}
