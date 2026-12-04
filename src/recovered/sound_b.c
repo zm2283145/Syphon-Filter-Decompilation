@@ -204,3 +204,87 @@ int16_t GetSoundNoteByNum(uint32_t num, int16_t a, int16_t b)
         return GetSoundNote((void *)(uintptr_t)gVabBlock[num], a, b);
     return -1;
 }
+
+/* GetSoundNote (SIPHON.MAP): note byte of a VAB block tone; a type-11 tone redirects to the next entry as which = -1.
+ * which -2 reads byte 7, -1 reads byte 3 (switch with case -1 first gives the retail block order). */
+int16_t GetSoundNote(void *block, int16_t index, int16_t which)
+{
+    typedef struct { uint16_t flags; uint8_t unknown_02; uint8_t note_03; uint8_t unknown_04[3]; uint8_t note_07; uint8_t unknown_08[16]; } SfToneAttr;
+    SfToneAttr *tones;
+
+    if (index == -1)
+        return -1;
+    if (((SfSoundBlock *)block)->count_0c - 1 < index)
+        return 0;
+    tones = *(SfToneAttr **)((uint8_t *)block + 4);
+    if ((tones[index].flags & 0x1F) == 11) {
+        index++;
+        which = -1;
+    }
+    switch (which) {
+    case -1:
+        return tones[index].note_03;
+    case -2:
+        return tones[index].note_07;
+    }
+    return 0;
+}
+
+/* StopSound (SIPHON.MAP): type-1 tones key their voice off and kill pending events; type-2 tones stop their
+ * sequence (SsSeqStop) or SEP track (SsSepStop) unless the sequence slot is 99 (none). */
+void StopSound(void *block, int16_t index)
+{
+    typedef struct { uint16_t flags; uint8_t prog_02; uint8_t seq_03; int8_t sep_04; uint8_t tone_05; uint8_t unknown_06[2]; uint8_t note_08; uint8_t unknown_09[7]; int8_t voice_10; uint8_t voice_hi_11; uint8_t unknown_12[6]; } SfToneAttr;
+    SfToneAttr *tone;
+
+    if (index == -1)
+        return;
+    if (((SfSoundBlock *)block)->count_0c - 1 < index)
+        return;
+    tone = (SfToneAttr *)(index * 24 + *(uintptr_t *)((uint8_t *)block + 4));
+    switch (tone->flags & 0x1F) {
+    case 0:
+        break;
+    case 1:
+        if (tone->voice_10 != -1) {
+            SsVoKeyOff((tone->prog_02 << 8) | tone->tone_05, (tone->voice_hi_11 << 8) | tone->note_08);
+            tone->voice_10 = -1;
+            KillAllEventsForSound(block, index);
+        }
+        break;
+    case 2:
+        if (tone->seq_03 != 99) {
+            if (tone->sep_04 == -1)
+                SsSeqStop(tone->seq_03);
+            else
+                SsSepStop(tone->seq_03, tone->sep_04);
+        }
+        break;
+    }
+}
+
+/* SoundIsLooping (authored name; retail-only, not in the prototype map; called by SysPlaySong): -1 for index -1,
+ * otherwise 1 for a type-1 tone or a type-2 tone whose byte 5 (loop count) is 0, else 0. */
+int32_t SoundIsLooping(void *block, int16_t index)
+{
+    typedef struct { uint16_t flags; uint8_t unknown_02[3]; uint8_t loop_05; uint8_t unknown_06[18]; } SfToneAttr;
+    SfToneAttr *tones;
+    int32_t looping;
+
+    if (index == -1)
+        return -1;
+    if (((SfSoundBlock *)block)->count_0c - 1 < index)
+        return 0;
+    tones = *(SfToneAttr **)((uint8_t *)block + 4);
+    if ((tones[index].flags & 0x1F) == 11)
+        index++;
+    looping = 0;
+    switch (tones[index].flags & 0x1F) {
+    case 2:
+        if (tones[index].loop_05 != 0)
+            break;
+    case 1:
+        looping = 1;
+    }
+    return looping;
+}

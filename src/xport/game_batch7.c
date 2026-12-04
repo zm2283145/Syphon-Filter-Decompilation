@@ -1438,7 +1438,7 @@ sint32 sub_800BFC68(sint32 a1, sint32 a2, uint32 a3, uint32 a4)
             sub_800C34C0(r_u8((uint32)(v46 + 9)), (*SF_DRAFT_PTR(__int16, (v46 + 10))), sf_draft_guest_address(&v48), sf_draft_guest_address(v49), (sint16)r_u8(v46 + 18u));
             if (!v48 && !v49[0])
                 goto LABEL_59;
-            sub_800C2900(a1, (__int16)a2);
+            sf_StopSound(a1, (__int16)a2);
             v47 = *SF_DRAFT_PTR(char, (v46 + 4));
             if (v47 == -1)
             {

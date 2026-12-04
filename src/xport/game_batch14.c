@@ -793,7 +793,7 @@ void sub_800C12E4(sint32 a1, sint16 a2, sint32 a3, sint16 a4, sint32 a9)
             sub_800C34C0((sint16)(uint8)desired, pan, sf_draft_guest_address(&left), sf_draft_guest_address(&right), (sint16)bank);
             sf_SetLoopingVolume((sint32)record, left, right);
             if (special != 0u)
-                sub_800C2900(a1, a2);
+                sf_StopSound(a1, a2);
             return;
         }
         delta = (sint16)(uint16)((uint32)(uint16)desired - r_u8(record + 9u));
@@ -813,7 +813,7 @@ void sub_800C12E4(sint32 a1, sint16 a2, sint32 a3, sint16 a4, sint32 a9)
                 sf_SetLoopingVolume((sint32)record, left, right);
                 sf_RemoveSoundEvent((sint32)task_address);
                 if (special != 0u)
-                    sub_800C2900(a1, a2);
+                    sf_StopSound(a1, a2);
                 return;
             }
             product = (sint32)delta * (sint32)duration;

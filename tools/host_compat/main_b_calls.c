@@ -31,6 +31,10 @@ int32_t EGSFrameSetRotationMatrix(void *frame, void *reference, void *matrix) { 
 int32_t EGSFrameSetMatrix(void *frame, void *reference, void *matrix) { (void)frame; (void)reference; (void)matrix; main_b_calls++; return 0; }
 void SoundSeqCallback(int32_t a, int32_t b, int32_t c) { (void)a; (void)b; (void)c; main_b_calls++; }
 void EGSDisplayDraw(void) { main_b_calls++; }
+void SsVoKeyOff(int32_t voice, int32_t note) { (void)voice; (void)note; main_b_calls++; }
+void KillAllEventsForSound(void *block, int16_t index) { (void)block; (void)index; main_b_calls++; }
+void SsSeqStop(int16_t seq) { (void)seq; main_b_calls++; }
+void SsSepStop(int16_t seq, int16_t sep) { (void)seq; (void)sep; main_b_calls++; }
 int32_t EGSFileAccess(SfFileR *file, uint32_t offset) { (void)file; (void)offset; main_b_calls++; return 0; }
 SfGabeCache sfGabeCache8;
 SfGabeEntry gGabeCacheEntry[1];
@@ -176,8 +180,6 @@ void ReleaseAllSoundBlocks(void) { main_b_calls++; }
 void UnprepareXA(void) { main_b_calls++; }
 void SsEnd(void) { main_b_calls++; }
 void SsQuit(void) { main_b_calls++; }
-void StopSound(void *block, int16_t index) { (void)block; (void)index; main_b_calls++; }
-int16_t GetSoundNote(void *block, int16_t a, int16_t b) { (void)block; (void)a; (void)b; main_b_calls++; return 0; }
 void SetSoundNote(void *block, int16_t a, int16_t b, int16_t c, int16_t d) { (void)block; (void)a; (void)b; (void)c; (void)d; main_b_calls++; }
 void PickupAddUseMsg(int16_t id, int32_t kind) { (void)id; (void)kind; main_b_calls++; }
 

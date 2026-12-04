@@ -36,6 +36,27 @@
   "assembler_version": "2.77",
   "functions": [
     {
+      "name": "SoundIsLooping",
+      "address": "0x800C2B84",
+      "size": 180,
+      "target_sha256": "239a19c5a3e730bc1a5ca9d14cb95e4ec74edef4aadfd52caa175f68906e5f32",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "StopSound",
+      "address": "0x800C2900",
+      "size": 296,
+      "target_sha256": "22185b68cd4191b5ebdeb0384ec6b5b363bc6cf538e1b1b1481e15babc7cacda",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "GetSoundNote",
+      "address": "0x800C277C",
+      "size": 200,
+      "target_sha256": "58ae1e4c55cae4a803a3441c8f1eb3e5fc936815b0881d9b5d5fbace587593f8",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
       "name": "GetSoundNoteByNum",
       "address": "0x800C28A4",
       "size": 92,
@@ -8180,6 +8201,30 @@
     }
   ],
   "external_functions": [
+    {
+      "name": "SsSepStop",
+      "address": "0x800F74BC",
+      "status": "unverified dependency",
+      "identity_evidence": "SIPHON.MAP SsSepStop 0x800F10AC (+0x6410)"
+    },
+    {
+      "name": "SsSeqStop",
+      "address": "0x800F7494",
+      "status": "unverified dependency",
+      "identity_evidence": "SIPHON.MAP SsSeqStop 0x800F1084 (+0x6410)"
+    },
+    {
+      "name": "KillAllEventsForSound",
+      "address": "0x800C49DC",
+      "status": "unverified dependency",
+      "identity_evidence": "SIPHON.MAP KillAllEventsForSound 0x800BFB84; StopSound (proto 0x800BDED8) calls it after SsVoKeyOff"
+    },
+    {
+      "name": "SsVoKeyOff",
+      "address": "0x800F7974",
+      "status": "unverified dependency",
+      "identity_evidence": "SIPHON.MAP SsVoKeyOff 0x800F1564; same +0x6410 shift as SsSeqStop/SsSepStop pair"
+    },
     {
       "name": "PClseek",
       "address": "0x800E3D80",

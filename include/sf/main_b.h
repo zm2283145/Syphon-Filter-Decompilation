@@ -776,4 +776,9 @@ void StopSoundByID(int32_t id, int16_t sound);
 void StopSoundByNum(uint32_t num, int16_t sound);
 int16_t GetSoundNoteByID(int32_t id, int16_t a, int16_t b);
 int16_t GetSoundNoteByNum(uint32_t num, int16_t a, int16_t b);
+void SsVoKeyOff(int32_t voice, int32_t note);
+void KillAllEventsForSound(void *block, int16_t index);
+void SsSeqStop(int16_t seq);
+void SsSepStop(int16_t seq, int16_t sep);
+int32_t SoundIsLooping(void *block, int16_t index);
 #endif

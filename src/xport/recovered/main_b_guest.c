@@ -3658,3 +3658,84 @@ sint32 sf_GetSoundNoteByNum(uint32 num, sint32 a, sint32 b)
     }
     return -1;
 }
+
+sint32 sf_GetSoundNote(uint32 resource, sint16 index, sint32 selector)
+{
+    uint32 base;
+    sint32 i = index;
+
+    FUNCTION_MARKER(0x800C277Cu, "SCUS_942.40");
+    if (i == -1)
+        return -1;
+    if ((sint32)SF_DRAFT_PTR(uint8, resource + 12u)[0] - 1 < i)
+        return 0;
+    base = SF_DRAFT_PTR(uint32, resource + 4u)[0];
+    if ((SF_DRAFT_PTR(uint16, base + 24u * (uint32)i)[0] & 31u) == 11u) {
+        i = (sint32)(sint16)(i + 1);
+        selector = -1;
+    }
+    selector = (sint16)selector;
+    if (selector == -1)
+        return SF_DRAFT_PTR(uint8, base + 24u * (uint32)i + 3u)[0];
+    if (selector == -2)
+        return SF_DRAFT_PTR(uint8, base + 24u * (uint32)i + 7u)[0];
+    return 0;
+}
+
+sint32 sf_StopSound(sint32 a1, sint16 a2)
+{
+    uint32 block = (uint32)a1, tone, args[2];
+    sint32 i = a2;
+
+    FUNCTION_MARKER(0x800C2900u, "SCUS_942.40");
+    if (i == -1 || (sint32)SF_DRAFT_PTR(uint8, block + 12u)[0] - 1 < i)
+        return 0;
+    tone = SF_DRAFT_PTR(uint32, block + 4u)[0] + 24u * (uint32)i;
+    switch (SF_DRAFT_PTR(uint16, tone)[0] & 31u) {
+    case 1u:
+        if (SF_DRAFT_PTR(sint8, tone + 16u)[0] != -1) {
+            args[0] = ((uint32)SF_DRAFT_PTR(uint8, tone + 2u)[0] << 8) | SF_DRAFT_PTR(uint8, tone + 5u)[0];
+            args[1] = ((uint32)SF_DRAFT_PTR(uint8, tone + 17u)[0] << 8) | SF_DRAFT_PTR(uint8, tone + 8u)[0];
+            (void)sf_draft_call(0x800F7974u, 2u, args); /* SsVoKeyOff */
+            SF_DRAFT_PTR(sint8, tone + 16u)[0] = -1;
+            args[0] = block;
+            args[1] = (uint32)i;
+            (void)sf_draft_call(0x800C49DCu, 2u, args); /* KillAllEventsForSound */
+        }
+        break;
+    case 2u:
+        if (SF_DRAFT_PTR(uint8, tone + 3u)[0] != 99u) {
+            args[0] = SF_DRAFT_PTR(uint8, tone + 3u)[0];
+            args[1] = (uint32)(sint32)SF_DRAFT_PTR(sint8, tone + 4u)[0];
+            if ((sint32)args[1] == -1)
+                (void)sf_draft_call(0x800F7494u, 1u, args); /* SsSeqStop */
+            else
+                (void)sf_draft_call(0x800F74BCu, 2u, args); /* SsSepStop */
+        }
+        break;
+    default:
+        break;
+    }
+    return 0;
+}
+
+sint32 sf_SoundIsLooping(sint32 a1, sint32 a2)
+{
+    uint32 block = (uint32)a1, base, type;
+    sint32 i = (sint16)a2;
+
+    FUNCTION_MARKER(0x800C2B84u, "SCUS_942.40");
+    if (i == -1)
+        return -1;
+    if ((sint32)SF_DRAFT_PTR(uint8, block + 12u)[0] - 1 < i)
+        return 0;
+    base = SF_DRAFT_PTR(uint32, block + 4u)[0];
+    if ((SF_DRAFT_PTR(uint16, base + 24u * (uint32)i)[0] & 31u) == 11u)
+        i = (sint16)(i + 1);
+    type = SF_DRAFT_PTR(uint16, base + 24u * (uint32)i)[0] & 31u;
+    if (type == 1u)
+        return 1;
+    if (type == 2u && SF_DRAFT_PTR(uint8, base + 24u * (uint32)i + 5u)[0] == 0u)
+        return 1;
+    return 0;
+}
