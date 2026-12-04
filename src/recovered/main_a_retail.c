@@ -7184,11 +7184,22 @@ void MovementGobjTeleport_ByXZLookAtPoint(uint8_t *gobj, SfTransformVector4 *pos
     MovementGobjTeleport(gobj, position, 0, roll);
 }
 
-/* iObjectDoMovieEx: retail 0x80029EF4, 64 bytes; prototype 0x8002B328 (SIPHON.MAP). */
-int32_t iObjectDoMovieEx(int32_t channel, int32_t song, uint8_t *gobj)
+/* SfObjectStartSong: authored name, retail 0x80029EF4. Stores the voice ID returned by SysPlaySong. */
+int32_t SfObjectStartSong(int32_t channel, int32_t song, uint8_t *gobj)
 {
     extern int32_t SysPlaySong(int32_t channel, int32_t song, void *gobj, int32_t flags);
     int32_t voice = SysPlaySong(channel, song, gobj, 0) & 0x7f;
     gobj[1] = (uint8_t)((gobj[1] & 0x80) | voice);
     return voice;
+}
+
+/* SfObjectStopSong: retail 0x80029F34, 64 bytes; AUTHORED name. */
+uint32_t SfObjectStopSong(uint32_t kind, uint8_t *gobj)
+{
+    extern uint32_t sf_lower_stop_song_request(uint32_t kind, uint32_t channel);
+    uint32_t remaining;
+    sf_lower_stop_song_request(kind, gobj[1] & 0x7f);
+    remaining = gobj[1] & 0x80;
+    gobj[1] = (uint8_t)remaining;
+    return remaining;
 }

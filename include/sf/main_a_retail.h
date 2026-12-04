@@ -643,6 +643,7 @@ SF_API void LevelRemoveContactMeiXingMsgForAddingObjectiveMsg(void);
 SF_API void MovementGobjInitCAS(uint8_t *gobj, int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f);
 SF_API void MovementGobjTeleport(uint8_t *gobj, void *position, void *direction, int32_t roll);
 SF_API void MovementGobjTeleport_ByXZLookAtPoint(uint8_t *gobj, SfTransformVector4 *position, SfTransformVector4 *lookAt, int32_t roll);
-SF_API int32_t iObjectDoMovieEx(int32_t channel, int32_t song, uint8_t *gobj);
+SF_API int32_t SfObjectStartSong(int32_t channel, int32_t song, uint8_t *gobj);
+SF_API uint32_t SfObjectStopSong(uint32_t kind, uint8_t *gobj);
 
 #endif
