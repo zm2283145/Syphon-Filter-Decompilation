@@ -487,7 +487,7 @@ uint32 sub_800C6298(sint32 event)
                 filter[1] = r_u8(cue + 4u);
                 w_u32(SF_DRAFT_GP + 3096u, filter[1]);
                 sf_CdControlF(13, sf_draft_guest_address(filter));
-                sub_800C64C0(6, (sint32)r_u32(SF_DRAFT_GP + 3088u));
+                sf_iXAPlayAt(6, (sint32)r_u32(SF_DRAFT_GP + 3088u));
                 cue = r_u32(SF_DRAFT_GP + 3080u);
                 w_u32(cue, 0u);
                 next = cue + 12u;

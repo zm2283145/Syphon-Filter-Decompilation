@@ -289,3 +289,79 @@ int32_t SoundIsLooping(void *block, int16_t index)
     }
     return looping;
 }
+
+/* iXAPlayAt (AUTHORED name; prototype static 0x800C1590, no map entry): start XA playback at sector 'pos' with CD
+ * command 'mode' (CdControlF), resetting the play position and the paused flag. */
+void iXAPlayAt(int32_t mode, int32_t pos)
+{
+    uint8_t position[4];
+
+    CDLongToPos(pos, position);
+    gXAPos = 0;
+    gXAStopFrame = 0;
+    sfXAControlWithPosition((uint8_t)mode, position);
+    gXAPaused = 0;
+    gXAPlaying = 1;
+}
+
+/* ContinueXA (SIPHON.MAP): resume a paused XA stream (CdlReadS from the saved position). */
+void ContinueXA(void)
+{
+    if (gXAPaused)
+        iXAPlayAt(6, gXAPos);
+}
+
+/* PrepareXA / UnprepareXA / PauseXA / StopXA (SIPHON.MAP): XA streaming control. PrepareXA installs the XA CD
+ * ready callback (keeping the previous one in oldreadycallback), sets CD mode 0xC8 and resets the XA state;
+ * UnprepareXA stops a playing stream and clears the ready callback; PauseXA/StopXA pause the CD (CdlPause) and
+ * update gXAPlaying/gXAPaused, StopXA also mutes the serial (CD) volume. */
+void PrepareXA(void)
+{
+    uint8_t param[8];
+    void *old;
+
+    if (gXAStatus == 0) {
+        old = CdReadyCallback((void *)sub_800C6298);
+        if (old != (void *)sub_800C6298)
+            oldreadycallback = old;
+        param[0] = 200;
+        CdControlB(14, param, 0);
+        sub_800C6264();
+        gXAPlaying = 0;
+        gXAPaused = 0;
+        gXAStatus = 1;
+    }
+}
+
+void UnprepareXA(void)
+{
+    uint8_t param[8]; /* unused; keeps the retail 32-byte frame */
+
+    (void)param;
+    if (gXAStatus) {
+        if (gXAPlaying)
+            StopXA();
+        CdReadyCallback(0);
+        gXAStatus = 0;
+    }
+}
+
+void PauseXA(void)
+{
+    if (gXAPlaying) {
+        sf_stream_cd_control(9, 0);
+        gXAPaused = 1;
+        gXAPlaying = 0;
+    }
+}
+
+void StopXA(void)
+{
+    if (gXAPlaying || gXAPaused) {
+        gXAPaused = 0;
+        gXAPlaying = 0;
+        sf_stream_cd_control(9, 0);
+        SsSetSerialVol(0, 0, 0);
+        sub_800C6264();
+    }
+}

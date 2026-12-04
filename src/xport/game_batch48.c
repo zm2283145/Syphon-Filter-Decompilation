@@ -54,7 +54,7 @@ uint32 sub_800C5F18(sint32 a1, sint32 a2, sint32 a3, sint32 a4)
             v4[774] = (uint8)a2;
             v4[499] = 0;
             sf_CdControlF(13, sf_draft_guest_address(v10));
-            return sub_800C64C0(6, *SF_DRAFT_PTR(_DWORD, (v7 + 3088)));
+            return sf_iXAPlayAt(6, *SF_DRAFT_PTR(_DWORD, (v7 + 3088)));
         }
     }
     return sf_draft_guest_address(result);

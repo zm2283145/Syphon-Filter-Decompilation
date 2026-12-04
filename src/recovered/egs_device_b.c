@@ -135,3 +135,22 @@ int32_t EGSDevicePlatformInit(void)
 {
     return 0;
 }
+
+/* EGSDeviceGraphicsReset (SIPHON.MAP): ResetGraph(mode) for modes 0, 1 and 3; returns 1 (rejected) for 2 or >= 4. */
+int32_t EGSDeviceGraphicsReset(int32_t mode)
+{
+    if (mode >= 4 || mode == 2)
+        return 1;
+    ResetGraph(mode);
+    return 0;
+}
+
+/* EGSDeviceControllerInit (SIPHON.MAP): MemCardInit(0), PadInitDirect on the two 34-byte pad buffers, PadStartCom. */
+int32_t EGSDeviceControllerInit(void)
+{
+    MemCardInit(0);
+    PadInitDirect(sfPadBuffers, sfPadBuffers + 34);
+    PadStartCom();
+    sfControllerInitFlag = 1;
+    return 0;
+}

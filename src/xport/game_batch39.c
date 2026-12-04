@@ -696,7 +696,7 @@ sint32 sub_8006C440(void)
         {
             if ((*SF_DRAFT_PTR(sint16, 0x80128DA4u)) != -1 && (*SF_DRAFT_PTR(sint16, 0x80128DA6u)) != -1)
                 sub_80015364((*SF_DRAFT_PTR(sint16, 0x80128DA4u)), 4u, 0xFFFF, (*SF_DRAFT_PTR(sint16, 0x80128DA6u)), 0, 0, 0, 0);
-            sub_800C5ED4();
+            sf_UnprepareXA();
             sf_UnpauseTerrainStream();
             result = -1;
             (*SF_DRAFT_PTR(sint16, 0x80128DA4u)) = -1;

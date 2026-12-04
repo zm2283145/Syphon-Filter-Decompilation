@@ -1692,6 +1692,54 @@ case 0x800D9DE4u:
         if (argc < 1u || args == NULL) return -1;
         { uint32 value = (uint32)sf_EGSFileSetErrorCallback((uint32)args[0]); if (result) *result = value; }
         return 1;
+    case 0x800C64C0u:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = (uint32)sf_iXAPlayAt((uint8)args[0], (sint32)args[1]); if (result) *result = value; }
+        return 1;
+    case 0x800C602Cu:
+        sf_ContinueXA();
+        if (result) *result = 0u;
+        return 1;
+    case 0x800DF588u:
+        sf_checkEndOfStreamCallback();
+        if (result) *result = 0u;
+        return 1;
+    case 0x800DF464u:
+        { uint32 value = (uint32)sf_checkStreamReadyCallback(); if (result) *result = value; }
+        return 1;
+    case 0x800DF600u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSFileStreamPlay((sint32)args[0], (sint8)args[1], (sint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800C5E64u:
+        { uint32 value = (uint32)sf_PrepareXA(); if (result) *result = value; }
+        return 1;
+    case 0x800C5ED4u:
+        { uint32 value = (uint32)sf_UnprepareXA(); if (result) *result = value; }
+        return 1;
+    case 0x800C5FF4u:
+        sf_PauseXA();
+        if (result) *result = 0u;
+        return 1;
+    case 0x800C6058u:
+        { uint32 value = (uint32)sf_StopXA(); if (result) *result = value; }
+        return 1;
+    case 0x800CC754u:
+        if (argc < 3u || args == NULL) return -3;
+        sf_EGSDisplaySetFlashlightParameters((sint32)args[0], (sint32)args[1], (sint32)args[2]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x800CDA74u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_EGSDisplayTextOverMovies((sint8)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x800D7A6Cu:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_EGSDeviceGraphicsReset((sint32)args[0]); if (result) *result = value; }
+        return 1;
+    case 0x800D7AACu:
+        { uint32 value = (uint32)sf_EGSDeviceControllerInit(); if (result) *result = value; }
+        return 1;
     case 0x800D769Cu:
         (void)sf_EGSDeviceRender();
         if (result) *result = 0u;

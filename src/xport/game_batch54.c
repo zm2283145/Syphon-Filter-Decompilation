@@ -35,33 +35,6 @@ sint32 sub_8002C378(sint32 a1)
 
 // FUNCTION_MARKER 0x800C5E64u 0x800c5e64
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sf_PrepareXA(void)
-{
-    FUNCTION_MARKER(0x800C5E64u, "SCUS_942.40");
-    int v0 = SF_DRAFT_GP;
-    int result;
-    uint32 v2;
-    int v3 = SF_DRAFT_GP;
-    _DWORD *v4 = SF_DRAFT_PTR(_DWORD, SF_DRAFT_GP);
-    char v5[8];
-
-    result = *SF_DRAFT_PTR(_DWORD, (v0 + 1984));
-    if (!result)
-    {
-        v2 = sf_CdReadyCallback(0x800C6298u);
-        if (v2 != 0x800C6298u)
-            *SF_DRAFT_PTR(_DWORD, (v3 + 2008)) = v2;
-        v5[0] = -56;
-        sf_CdControlB(14, sf_draft_guest_address(v5), 0);
-        sub_800C6264();
-        result = 1;
-        v4[497] = 0;
-        v4[498] = 0;
-        v4[496] = 1;
-    }
-    return result;
-}
-
 // FUNCTION_MARKER 0x80087194u 0x80087194
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
 void sub_80087194(sint32 a1)

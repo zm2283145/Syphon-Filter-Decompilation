@@ -302,32 +302,6 @@ sint32 sub_800DEC7C(sint32 a1)
     return 1;
 }
 
-/* sub_800DF600: direct original assertion filename/line ownership of
+/* sf_EGSFileStreamPlay: direct original assertion filename/line ownership of
  * s/egsfile.c; moved unchanged from game_batch45.c.
  * Original function/local/type names remain unknown; C behavior is unverified. */
-sint32 sub_800DF600(sint32 a1, sint8 a2, sint32 a3)
-{
-    FUNCTION_MARKER(0x800DF600u, "SCUS_942.40");
-    uint32 descriptor = (uint32)a1;
-    sint32 result;
-    uint32 pending;
-
-    if (descriptor == 0u)
-        return 1;
-    if (*SF_DRAFT_PTR(sint32, descriptor + 8u) < 0)
-        sf_EGSDebugAssert(1, 0u, 0x800139D4u, 540);
-    if (r_u8(SF_ADDR_gIsStreamingFlag) == 1u)
-    {
-        result = sf_EGSFileStreamPause(0);
-        if (result != 0)
-            return result;
-    }
-    pending = r_u32(SF_DRAFT_GP + 0x9A8u);
-    w_u32(SF_DRAFT_GP + 0x998u, descriptor);
-    w_u32(SF_DRAFT_GP + 0x9A0u, (uint32)a3);
-    w_u8(SF_DRAFT_GP + 0x99Du, (uint8)a2);
-    w_u8(SF_ADDR_gIsStreamingFlag, 1u);
-    if (pending != 0u)
-        sf_EGSDebugAssert(1, 0u, 0x800139D4u, 555);
-    return sf_EGSDeviceCounterSetPeriodicCallback((sint32)0x800DF464u, 1, 0x80116610u);
-}

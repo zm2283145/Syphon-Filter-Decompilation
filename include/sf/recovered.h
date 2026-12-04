@@ -764,12 +764,14 @@ SF_API int32_t EGSFrameMoveLocal(SfFrame*,const SfVector3*);
 #define SF_MOVE_ACCESS(type,pointer) ((volatile type *)(pointer))
 #endif
 
-/* Authored160-byte prefix view of named gCameraArray, not its full extent or
- * original camera type. Only the two named words are interpreted here. */
+/* Observed prefix of gCameraArray, including flags at offset 6 in its second
+ * 244-byte camera record. The extent of the full array is unknown. */
 typedef struct SfDefaultCameraPrefix {
     SfAddress frame_00;
     uint8_t opaque_04[0x98];
     uint32_t reference_animation_9c;
+    uint8_t opaque_a0[0x5a];
+    uint16_t second_camera_flags_fa;
 } SfDefaultCameraPrefix;
 extern SfDefaultCameraPrefix gCameraArray;
 extern uint32_t gScrimModel;
@@ -780,7 +782,7 @@ SF_API void EGSAnimSetReferenceAnim(uint32_t reference_animation);
 SF_API SfDefaultCameraPrefix *EGSDisplayGetDefaultCamera(void);
 SF_API void EGSDisplayRegisterScrimModel(uint32_t model);
 #ifndef SF_PS1_MATCHING
-_Static_assert(sizeof(SfDefaultCameraPrefix)==0xa0 && offsetof(SfDefaultCameraPrefix,reference_animation_9c)==0x9c,"bounded camera-array prefix view");
+_Static_assert(offsetof(SfDefaultCameraPrefix,second_camera_flags_fa)==0xfa && offsetof(SfDefaultCameraPrefix,reference_animation_9c)==0x9c,"bounded camera-array prefix view");
 #endif
 
 /* Authored bounded offset views, not original game object/type names. */

@@ -451,3 +451,78 @@ int32_t EGSFileAccess(SfFileR *file, uint32_t offset)
     return 0;
 }
 #endif
+
+/* checkEndOfStreamCallback (SF2 SYPHON.MAP name; prototype static): periodic callback for sound-only streams; reads
+ * the CD position (CdlGetlocP) and pauses the stream 12 sectors before the stream file's end. */
+void checkEndOfStreamCallback(void)
+{
+    uint8_t result[8];
+    uint8_t position[4];
+
+    if (CdControl(16, 0, result) == 1) {
+        position[0] = result[0];
+        position[1] = result[1];
+        position[2] = result[2];
+        if (CdPosToInt(position) > *(int32_t *)(gStreamFilePointer + 8) - 12)
+            EGSFileStreamPause(1);
+    }
+}
+
+/* checkStreamReadyCallback (SF2/SF3 SYPHON.MAP name; prototype static): once the CD is ready (CdSync status 2) it
+ * unregisters itself, seeks to the stream start (CdlSetloc) and starts CdRead2 (0xC0 sound-only, else 0x1C0), up to 10
+ * tries; on failure raises file error 37 and pauses the stream, else sound-only streams get checkEndOfStreamCallback. */
+void checkStreamReadyCallback(void)
+{
+    uint8_t result[8];
+    int32_t status = 0;
+    int32_t tries = 0;
+
+    CdSync(1, result);
+    if (result[0] != 2)
+        return;
+    if (gCheckStreamReadyCallbackID != 0)
+        EGSDeviceCounterUnsetPeriodicCallback((int32_t *)gCheckStreamReadyCallbackID);
+    gCheckStreamReadyCallbackID = 0;
+    while (status == 0) {
+        if (++tries > 10)
+            break;
+        status = CdControl(2, gStreamFilePointer + 12, 0);
+        if (status == 1)
+            status = CdRead2(gPlaySoundOnlyFlag == 1 ? 192 : 448);
+    }
+    if (status == 0) {
+        sub_800DF43C(37);
+        EGSFileStreamPause(1);
+        return;
+    }
+    if (gPlaySoundOnlyFlag == 1 && gCheckEndOfStreamCallbackID == 0)
+        EGSDeviceCounterSetPeriodicCallback((void *)checkEndOfStreamCallback, 3, sfCheckEndOfStreamCallbackIDAddr);
+}
+
+/* EGSFileStreamPlay (SIPHON.MAP): start streaming 'file' (pausing a running stream first), record the end callback and
+ * sound-only flag and register checkStreamReadyCallback every tick. Returns 1 for no file, else the first non-zero
+ * status, else 0. The handle addresses are passed through lui-addressed aliases (the loads stay gp-relative). */
+int32_t EGSFileStreamPlay(uint8_t *file, uint8_t soundOnly, void *endCallback)
+{
+    int32_t status;
+
+    if (file == 0)
+        return 1;
+    if (*(int32_t *)(file + 8) < 0)
+        EGSDebugAssert(1, 0, SfEgsfileSourceFile, 540);
+    if (gIsStreamingFlag == 1) {
+        status = sfEGSFileStreamPauseStatus(0);
+        if (status)
+            return status;
+    }
+    gStreamFilePointer = file;
+    gEndOfStreamCallback = endCallback;
+    gPlaySoundOnlyFlag = soundOnly;
+    gIsStreamingFlag = 1;
+    if (gCheckStreamReadyCallbackID != 0)
+        EGSDebugAssert(1, 0, SfEgsfileSourceFile, 555);
+    status = EGSDeviceCounterSetPeriodicCallback((void *)checkStreamReadyCallback, 1, sfCheckStreamReadyCallbackIDAddr);
+    if (status)
+        return status;
+    return 0;
+}

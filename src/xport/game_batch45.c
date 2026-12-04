@@ -349,60 +349,6 @@ sint32 sub_8007E6CC(sint32 a1, uint32 a2)
 
 // FUNCTION_MARKER 0x800DF464u 0x800df464
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_800DF464(void)
-{
-    FUNCTION_MARKER(0x800DF464u, "SCUS_942.40");
-    int v0;
-    int v1 = SF_DRAFT_GP;
-    int result;
-    int v3;
-    int v4;
-    int v5;
-    char v6[8];
-
-    v0 = 0;
-    sf_CdSync(1, sf_draft_guest_address(v6));
-    result = 2;
-    if (v6[0] == 2)
-    {
-        v3 = *SF_DRAFT_PTR(_DWORD, (v1 + 2472));
-        if (v3)
-            sf_EGSDeviceCounterUnsetPeriodicCallback(v3);
-        *SF_DRAFT_PTR(_DWORD, (v1 + 2472)) = 0;
-        v4 = 1;
-        do
-        {
-            if (v4 >= 11)
-                break;
-            v0 = sf_CdControl(2, *SF_DRAFT_PTR(_DWORD, (v1 + 2456)) + 12, 0);
-            if (v0 == 1)
-            {
-                v5 = 448;
-                if (*SF_DRAFT_PTR(_BYTE, (v1 + 2461)) == 1)
-                    v5 = 192;
-                v0 = sf_CdRead2(v5);
-            }
-            ++v4;
-        } while (!v0);
-        result = 1;
-        if (v0)
-        {
-            if (*SF_DRAFT_PTR(_BYTE, (v1 + 2461)) == 1)
-            {
-                result = *SF_DRAFT_PTR(_DWORD, (v1 + 2468));
-                if (!result)
-                    return sf_EGSDeviceCounterSetPeriodicCallback((int)0x800DF588u, 3, 0x8011660Cu);
-            }
-        }
-        else
-        {
-            sub_800DF43C(37u);
-            return sf_EGSFileStreamPause(1);
-        }
-    }
-    return result;
-}
-
 /* Geometry operation preserves canonical SDK state */
 extern void sf_draft_geometry_800C720C_stage1(sint32 input1, sint32 *output2);
 /* Geometry operation preserves canonical SDK state */
@@ -900,7 +846,7 @@ void sub_80057EF0(sint32 a1, sint32 a2, sint32 a3, sint16 a4)
 
 // FUNCTION_MARKER 0x800DF600u 0x800df600
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-/* sub_800DF600 moved unchanged to s/egsfile.c; direct compiled assertion path. */
+/* sf_EGSFileStreamPlay moved unchanged to s/egsfile.c; direct compiled assertion path. */
 
 // FUNCTION_MARKER 0x800CB118u 0x800cb118
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
