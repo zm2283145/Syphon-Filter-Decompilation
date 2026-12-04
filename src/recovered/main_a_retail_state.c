@@ -31,13 +31,28 @@ int32_t SfGrenadeLauncherLight[12];
 int32_t SfParticleEmitterEnd[4];
 int32_t SfParticleEmitterLineSlope;
 int32_t gSHCount;
-uint8_t SfSHRequestList[500];
+uint8_t gSHArray[500];
 int32_t mSystemStateDepth;
 int32_t mSystemStateStack[10];
 const char SfSystemSourceFile[12] = "s/system.c";
 int32_t SfSysExeTickQueue[48];
 const char SfGameSourceFile[12] = "s/game.c";
-int16_t SfNpcListIndex;
+int16_t getNPCIndex;
+#ifdef SF_HOST_TEST
+/* Keep the former exported names bound to the same host storage. */
+#undef SfSHRequestList
+#undef SfNpcListIndex
+#if defined(_MSC_VER) && defined(_M_IX86)
+#pragma comment(linker, "/export:SfNpcListIndex=_getNPCIndex,DATA")
+#pragma comment(linker, "/export:SfSHRequestList=_gSHArray,DATA")
+#elif defined(_MSC_VER)
+#pragma comment(linker, "/export:SfNpcListIndex=getNPCIndex,DATA")
+#pragma comment(linker, "/export:SfSHRequestList=gSHArray,DATA")
+#elif defined(__ELF__) && defined(__GNUC__)
+extern int16_t SfNpcListIndex __attribute__((alias("getNPCIndex")));
+extern uint8_t SfSHRequestList[500] __attribute__((alias("gSHArray")));
+#endif
+#endif
 int32_t losWindowCount;
 int16_t losEndPointZ;
 int32_t losWindowArray[6];
@@ -109,6 +124,7 @@ uint8_t SfFireLightFader;
 uint8_t SfFireLightBlastMark;
 uint8_t SfFireLight[48];
 int32_t SfFireLightPos[4];
+int32_t gObjectiveAddedMsg;
 void *losBlocker;
 void (*drawFunc[5])(void *);
 void (*updateFunc[9])(void *);
@@ -391,14 +407,6 @@ int32_t NPCPointIQ(void * a0)
     args[0] = (uint32_t)(uintptr_t)a0;
     return (int32_t)(uintptr_t)sf_draft_call(0x80059574u, 1u, args);
 }
-void MovementGobjTeleport(void * a0, void * a1, void * a2)
-{
-    uint32_t args[3];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    (void)sf_draft_call(0x8004AB0Cu, 3u, args);
-}
 int32_t CdPosToInt(void * a0)
 {
     uint32_t args[1];
@@ -439,14 +447,6 @@ void SniperSetMode(int32_t a0)
     uint32_t args[1];
     args[0] = (uint32_t)(uintptr_t)a0;
     (void)sf_draft_call(0x8002FA48u, 1u, args);
-}
-void MovementGobjTeleport_ByXZLookAtPoint(void * a0, void * a1, void * a2)
-{
-    uint32_t args[3];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    (void)sf_draft_call(0x8004ABB4u, 3u, args);
 }
 void ParticleFree(void * a0, void * a1, int32_t a2, int32_t a3)
 {
@@ -600,14 +600,14 @@ void SysSoundPlayRandXA(void * a0)
     args[0] = (uint32_t)(uintptr_t)a0;
     (void)sf_draft_call(0x8006CB54u, 1u, args);
 }
-void SysPlaySong(int32_t a0, int32_t a1, void * a2, int32_t a3)
+int32_t SysPlaySong(int32_t a0, int32_t a1, void * a2, int32_t a3)
 {
     uint32_t args[4];
     args[0] = (uint32_t)(uintptr_t)a0;
     args[1] = (uint32_t)(uintptr_t)a1;
     args[2] = (uint32_t)(uintptr_t)a2;
     args[3] = (uint32_t)(uintptr_t)a3;
-    (void)sf_draft_call(0x8006BC98u, 4u, args);
+    return (int32_t)sf_draft_call(0x8006BC98u, 4u, args);
 }
 void EGSDebugAssert(int32_t a0, int32_t a1, const char * a2, int32_t a3)
 {
@@ -1108,7 +1108,18 @@ int32_t LOSRotBoxV(void *box, int32_t dist, void *out, void *result)
     args[2] = (uint32_t)(uintptr_t)out;
     args[3] = (uint32_t)(uintptr_t)result;
     return (int32_t)sf_draft_call(0x80077278u, 4u, args);
-}void TextSetStringIntensity(uint16_t id, uint8_t r, uint8_t g, uint8_t b)
+}
+
+uint8_t sub_8008B164(uint8_t *gobj, int32_t a, int32_t b)
+{
+    uint32_t args[3];
+    args[0] = (uint32_t)(uintptr_t)gobj;
+    args[1] = (uint32_t)a;
+    args[2] = (uint32_t)b;
+    return (uint8_t)sf_draft_call(0x8008B164u, 3u, args);
+}
+
+void TextSetStringIntensity(uint16_t id, uint8_t r, uint8_t g, uint8_t b)
 {
     uint32_t args[4];
     args[0] = (uint32_t)id;
@@ -1145,4 +1156,16 @@ int32_t rcos(int32_t angle)
     uint32_t args[1];
     args[0] = (uint32_t)angle;
     return (int32_t)sf_draft_call(0x800EA474u, 1u, args);
+}
+void MovementGobjInitCAS(uint8_t *gobj, int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f)
+{
+    uint32_t args[7];
+    args[0] = (uint32_t)(uintptr_t)gobj;
+    args[1] = (uint32_t)a;
+    args[2] = (uint32_t)b;
+    args[3] = (uint32_t)c;
+    args[4] = (uint32_t)d;
+    args[5] = (uint32_t)e;
+    args[6] = (uint32_t)f;
+    (void)sf_draft_call(0x8004A240u, 7u, args);
 }

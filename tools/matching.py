@@ -21,7 +21,7 @@ from organize_xport import functions
 from overlay_scopes import build_report_units, check_scoped_report, progress_categories
 from main_data import build_data_units, core_split_points, core_unit_categories, load_main_data
 from sdk_functions import build_sdk_bases, load_sdk_functions
-from embedded_assets import core_code_size, embedded_asset_ranges, verify_embedded_assets
+from embedded_assets import core_code_size, embedded_asset_ranges, noncode_ranges, verify_embedded_assets
 from matching_cache import cache_key, remember, reusable, tool_fingerprints
 
 BUILD = ROOT / 'local/build/ps1'
@@ -74,22 +74,22 @@ def coverage(config):
         raise ValueError('Invalid main code boundaries')
     cursor, slots = start, []
     # Category boundaries (SDK library code) split unknown ranges, never functions.
-    assets = embedded_asset_ranges(config)
+    noncode = noncode_ranges(config)
     splits = sorted({a for a in core_split_points(load_main_data(config)) if start < a < end}
-                    | {a for r in assets for a in r if start < a < end})
+                    | {a for r in noncode for a in r if start < a < end})
 
     def unknown(begin, stop):
         for point in [p for p in splits if begin < p < stop] + [stop]:
-            # Documented embedded assets (not code) are outside the code denominator.
-            if not any(a <= begin and point <= b for a, b in assets):
+            # These ranges are assets or are counted separately in main data.
+            if not any(a <= begin and point <= b for a, b in noncode):
                 slots.append(dict(name=f'__unrecovered_range_{begin:08X}', address=begin, size=point-begin, recovered=False))
             begin = point
     for item in sorted(config['functions'] + load_sdk_functions(config), key=lambda f: int(f['address'], 16)):
         address, size = int(item['address'], 16), item['size']
         if address < cursor or address + size > end or size <= 0 or size % 4 or address % 4:
             raise ValueError('Overlapping, unaligned or out-of-scope function')
-        if any(address < p < address + size for p in splits) or any(a < address + size and address < b for a, b in assets):
-            raise ValueError('A reconstructed function straddles a category boundary or an embedded asset')
+        if any(address < p < address + size for p in splits) or any(a < address + size and address < b for a, b in noncode):
+            raise ValueError('A reconstructed function straddles a category boundary or non-code data')
         if cursor < address:
             unknown(cursor, address)
         slots.append(dict(item, address=address, recovered=True))
@@ -140,21 +140,26 @@ def function_spans(config, root=None):
     entries = inventory['entries']
     addresses = [int(e['address'], 16) for e in entries]
     start, end = int(config['text_start'], 16), int(config['text_end_exclusive'], 16)
-    if not addresses or addresses[0] != start or addresses != sorted(set(addresses)) or any(a % 4 or not start <= a < end for a in addresses):
+    noncode = noncode_ranges(config)
+    first_code = noncode[0][1] if noncode and noncode[0][0] == start else start
+    if not addresses or addresses[0] != first_code or addresses != sorted(set(addresses)) or any(a % 4 or not start <= a < end for a in addresses):
         raise ValueError('Function inventory must start at the core boundary and have unique aligned entries')
     recovered = {int(f['address'], 16): f for f in config['functions'] + load_sdk_functions(config, root)}
     if recovered.keys() - set(addresses):
         raise ValueError('Function inventory omitted reconstructed entries')
-    assets = embedded_asset_ranges(config)
-    if any(a <= x < b for x in addresses for a, b in assets):
-        raise ValueError('Function inventory places an entry inside an embedded asset')
+    if any(a <= x < b for x in addresses for a, b in noncode):
+        raise ValueError('Function inventory places an entry inside non-code data')
+    # A data reference alone cannot establish a function start at the next word.
+    asset_ends = {stop for _, stop in embedded_asset_ranges(config)}
+    if any(stop not in asset_ends and stop < end and stop not in addresses for _, stop in noncode):
+        raise ValueError('Inventory must identify the code entry following data inside .text')
     # Code resumes after each embedded asset: a provisional entry at its end unless one exists.
-    resumes = {b: dict(name=f'sub_{b:08X}') for _, b in assets if b < end and b not in addresses}
+    resumes = {b: dict(name=f'sub_{b:08X}') for _, b in noncode if b < end and b not in addresses}
     merged = sorted([(a, e) for a, e in zip(addresses, entries)] + list(resumes.items()), key=lambda item: item[0])
     addresses, entries = [a for a, _ in merged], [e for _, e in merged]
     spans, names = [], set()
     for entry, address, following in zip(entries, addresses, addresses[1:] + [end]):
-        following = min([following] + [a for a, _ in assets if address < a < following])
+        following = min([following] + [a for a, _ in noncode if address < a < following])
         size = following - address
         fn = recovered.get(address)
         if fn and fn['size'] != size:

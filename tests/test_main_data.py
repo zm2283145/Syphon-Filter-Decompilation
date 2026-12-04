@@ -91,3 +91,33 @@ def test_inventory_rejects_invalid_scopes(fixture, mutate, reason):
     (root / 'config/main_data.json').write_text(json.dumps(spec))
     with pytest.raises(ValueError, match=reason):
         load_main_data(config, root)
+
+def test_writable_text_words_transfer_bytes_to_unmatched_data(fixture):
+    from embedded_assets import core_code_size
+    from matching import function_spans
+
+    root, config, _, image = fixture
+    config.update(text_size=64, functions=[], function_inventory='config/functions.json')
+    word = dict(size=4, sha256=sha(bytes(4)), evidence='fixture stores to this address')
+    config['text_data'] = [dict(word, name='counter', address='0x80010020'),
+                           dict(word, name='state', address='0x80010024')]
+    inventory = {key: config[key] for key in ('version', 'original_executable_sha256', 'text_start',
+                                              'text_end_exclusive')}
+    inventory['entries'] = [dict(address='0x80010010', name='before'), dict(address='0x80010028', name='after')]
+    inventory_path = root / config['function_inventory']
+    inventory_path.write_text(json.dumps(inventory))
+    spans = function_spans(config, root)
+    assert [(s['name'], s['size']) for s in spans] == [('before', 16), ('after', 40)]
+    assert core_code_size(config) == sum(s['size'] for s in spans) == 56
+    spec = load_main_data(config, root, image)
+    units = data_units(spec)
+    assert check_data_report(data_report(units), spec)[:2] == (40, 0)
+    with pytest.raises(ValueError, match='credit'):
+        check_data_report(data_report(units, {'main_data/text_data/80010020': 4}), spec)
+    inventory['entries'].pop()
+    inventory_path.write_text(json.dumps(inventory))
+    with pytest.raises(ValueError, match='entry following data'):
+        function_spans(config, root)
+    config['text_data'][0]['sha256'] = '1' * 64
+    with pytest.raises(ValueError, match='fingerprint'):
+        load_main_data(config, root, image)

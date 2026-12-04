@@ -168,7 +168,8 @@ SF_API extern int32_t SfGrenadeLauncherLight[12]; /* AUTHORED name */
 SF_API extern int32_t SfParticleEmitterEnd[4]; /* AUTHORED name */
 SF_API extern int32_t SfParticleEmitterLineSlope; /* AUTHORED name */
 SF_API extern int32_t gSHCount;
-SF_API extern uint8_t SfSHRequestList[500]; /* AUTHORED name */
+SF_API extern uint8_t gSHArray[500]; /* Authored extent for host storage. */
+#define SfSHRequestList gSHArray
 SF_API extern int32_t mSystemStateDepth;
 SF_API extern int32_t mSystemStateStack[10];
 SF_API extern const char SfSystemSourceFile[12]; /* AUTHORED name */
@@ -176,7 +177,9 @@ SF_API extern void (*updateFunc[9])(void *);
 SF_API extern void (*drawFunc[5])(void *);
 SF_API extern int32_t SfSysExeTickQueue[48]; /* AUTHORED name */
 SF_API extern const char SfGameSourceFile[12]; /* AUTHORED name */
-SF_API extern int16_t SfNpcListIndex; /* AUTHORED name */
+SF_API extern int16_t getNPCIndex;
+/* Source compatibility for the earlier authored spelling. */
+#define SfNpcListIndex getNPCIndex
 SF_API extern int32_t losWindowCount;
 SF_API extern int16_t losEndPointZ;
 SF_API extern void *losBlocker;
@@ -249,6 +252,7 @@ SF_API extern uint8_t SfFireLightFader; /* AUTHORED name */
 SF_API extern uint8_t SfFireLightBlastMark; /* AUTHORED name */
 SF_API extern uint8_t SfFireLight[48]; /* AUTHORED name */
 SF_API extern int32_t SfFireLightPos[4]; /* AUTHORED name */
+SF_API extern int32_t gObjectiveAddedMsg;
 SF_API void SYSGameInit(void);
 SF_API void SYSCameraInit(void);
 SF_API void * LevelSetEOLCallback(void * callback);
@@ -337,7 +341,7 @@ SF_API void GameSysProcessMoveRequests(void);
 SF_API void NPCRegPCSound(int16_t id);
 SF_API void PlayerChangeSniperWpnCAS(int16_t index);
 SF_API void iScrimRemoveVRAMScroll(void);
-SF_API void JoystickGobjTeleport_ByXZLookAtPoint(void * gobj, void * position, void * look);
+SF_API void JoystickGobjTeleport_ByXZLookAtPoint(void * gobj, void * position, void * look, int32_t roll);
 SF_API int32_t SfSysStateIsPlaying_80016160(void); /* AUTHORED name */
 SF_API int32_t SfWeaponPlayerValue_800456AC(void * gobj); /* AUTHORED name */
 SF_API void InterfaceViralRadarInit(void);
@@ -631,5 +635,15 @@ SF_API int32_t NPCFaceDirection(uint8_t *gobj, int32_t *target);
 SF_API uint32_t HMDLOSLoop(uint8_t *gobj);
 SF_API void NPCSetLOSFirstSeen(uint8_t *gobj, int32_t seen, int32_t arg);
 SF_API void ParticleUpdateFireLight(void);
+SF_API void MovementGobjCrouchCAS(int16_t id, int32_t action);
+SF_API void debug(void);
+SF_API uint8_t *ObjectMatchToRefID(int16_t refID, int16_t type);
+SF_API SfCamera *SniperGetCam(void);
+SF_API void LevelRemoveContactMeiXingMsgForAddingObjectiveMsg(void);
+SF_API void MovementGobjInitCAS(uint8_t *gobj, int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f);
+SF_API void MovementGobjTeleport(uint8_t *gobj, void *position, void *direction, int32_t roll);
+SF_API void MovementGobjTeleport_ByXZLookAtPoint(uint8_t *gobj, SfTransformVector4 *position, SfTransformVector4 *lookAt, int32_t roll);
+SF_API int32_t SfObjectStartSong(int32_t channel, int32_t song, uint8_t *gobj);
+SF_API uint32_t SfObjectStopSong(uint32_t kind, uint8_t *gobj);
 
 #endif
