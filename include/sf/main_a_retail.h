@@ -338,7 +338,7 @@ SF_API void GameSysProcessMoveRequests(void);
 SF_API void NPCRegPCSound(int16_t id);
 SF_API void PlayerChangeSniperWpnCAS(int16_t index);
 SF_API void iScrimRemoveVRAMScroll(void);
-SF_API void JoystickGobjTeleport_ByXZLookAtPoint(void * gobj, void * position, void * look);
+SF_API void JoystickGobjTeleport_ByXZLookAtPoint(void * gobj, void * position, void * look, int32_t roll);
 SF_API int32_t SfSysStateIsPlaying_80016160(void); /* AUTHORED name */
 SF_API int32_t SfWeaponPlayerValue_800456AC(void * gobj); /* AUTHORED name */
 SF_API void InterfaceViralRadarInit(void);
@@ -637,5 +637,9 @@ SF_API void debug(void);
 SF_API uint8_t *ObjectMatchToRefID(int16_t refID, int16_t type);
 SF_API SfCamera *SniperGetCam(void);
 SF_API void LevelRemoveContactMeiXingMsgForAddingObjectiveMsg(void);
+SF_API void MovementGobjInitCAS(uint8_t *gobj, int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f);
+SF_API void MovementGobjTeleport(uint8_t *gobj, void *position, void *direction, int32_t roll);
+SF_API void MovementGobjTeleport_ByXZLookAtPoint(uint8_t *gobj, SfTransformVector4 *position, SfTransformVector4 *lookAt, int32_t roll);
+SF_API int32_t iObjectDoMovieEx(int32_t channel, int32_t song, uint8_t *gobj);
 
 #endif

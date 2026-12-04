@@ -392,14 +392,6 @@ int32_t NPCPointIQ(void * a0)
     args[0] = (uint32_t)(uintptr_t)a0;
     return (int32_t)(uintptr_t)sf_draft_call(0x80059574u, 1u, args);
 }
-void MovementGobjTeleport(void * a0, void * a1, void * a2)
-{
-    uint32_t args[3];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    (void)sf_draft_call(0x8004AB0Cu, 3u, args);
-}
 int32_t CdPosToInt(void * a0)
 {
     uint32_t args[1];
@@ -440,14 +432,6 @@ void SniperSetMode(int32_t a0)
     uint32_t args[1];
     args[0] = (uint32_t)(uintptr_t)a0;
     (void)sf_draft_call(0x8002FA48u, 1u, args);
-}
-void MovementGobjTeleport_ByXZLookAtPoint(void * a0, void * a1, void * a2)
-{
-    uint32_t args[3];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    (void)sf_draft_call(0x8004ABB4u, 3u, args);
 }
 void ParticleFree(void * a0, void * a1, int32_t a2, int32_t a3)
 {
@@ -601,14 +585,14 @@ void SysSoundPlayRandXA(void * a0)
     args[0] = (uint32_t)(uintptr_t)a0;
     (void)sf_draft_call(0x8006CB54u, 1u, args);
 }
-void SysPlaySong(int32_t a0, int32_t a1, void * a2, int32_t a3)
+int32_t SysPlaySong(int32_t a0, int32_t a1, void * a2, int32_t a3)
 {
     uint32_t args[4];
     args[0] = (uint32_t)(uintptr_t)a0;
     args[1] = (uint32_t)(uintptr_t)a1;
     args[2] = (uint32_t)(uintptr_t)a2;
     args[3] = (uint32_t)(uintptr_t)a3;
-    (void)sf_draft_call(0x8006BC98u, 4u, args);
+    return (int32_t)sf_draft_call(0x8006BC98u, 4u, args);
 }
 void EGSDebugAssert(int32_t a0, int32_t a1, const char * a2, int32_t a3)
 {
@@ -1157,4 +1141,16 @@ int32_t rcos(int32_t angle)
     uint32_t args[1];
     args[0] = (uint32_t)angle;
     return (int32_t)sf_draft_call(0x800EA474u, 1u, args);
+}
+void MovementGobjInitCAS(uint8_t *gobj, int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f)
+{
+    uint32_t args[7];
+    args[0] = (uint32_t)(uintptr_t)gobj;
+    args[1] = (uint32_t)a;
+    args[2] = (uint32_t)b;
+    args[3] = (uint32_t)c;
+    args[4] = (uint32_t)d;
+    args[5] = (uint32_t)e;
+    args[6] = (uint32_t)f;
+    (void)sf_draft_call(0x8004A240u, 7u, args);
 }

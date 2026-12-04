@@ -1170,13 +1170,12 @@ void iScrimRemoveVRAMScroll(void)
 }
 
 /* JoystickGobjTeleport_ByXZLookAtPoint: retail 0x8003966C, 108 bytes; prototype 0x80039D40 (SIPHON.MAP). */
-void JoystickGobjTeleport_ByXZLookAtPoint(void * gobj, void * position, void * look)
+void JoystickGobjTeleport_ByXZLookAtPoint(void * gobj, void * position, void * look, int32_t roll)
 {
     extern SfLevelObjectRecord76 * gameObjectsInfo;
     extern int32_t gCASJoystickGobjID;
-    extern void MovementGobjTeleport_ByXZLookAtPoint(void *gobj, void *position, void *look);
     if (gobj == *(void **)((uint8_t *)&gameObjectsInfo[gCASJoystickGobjID] + 52)) {
-        MovementGobjTeleport_ByXZLookAtPoint(gobj, position, look);
+        MovementGobjTeleport_ByXZLookAtPoint(gobj, position, look, roll);
         GameCameraRequestGetBehind();
         JoystickDirInputDeactivate(5, 0);
     }
@@ -1772,7 +1771,7 @@ void WeaponPlayReloadSndCASAnimCB(int16_t id, int32_t unused, int32_t empty)
     extern SfLevelObjectRecord76 * gameObjectsInfo;
     extern int32_t gPlayerOffset;
     extern int32_t gCurrentWeapon[];
-    extern void SysPlaySong(int32_t channel, int32_t song, void *gobj, int32_t flags);
+    extern int32_t SysPlaySong(int32_t channel, int32_t song, void *gobj, int32_t flags);
     SF_FAR_ALIAS(SfLevelObjectRecord76 *, records, gameObjectsInfo);
     SF_FAR_ALIAS(int32_t, player, gPlayerOffset);
     SF_NEAR_ALIAS(int32_t, weapon, gCurrentWeapon);
@@ -1932,7 +1931,7 @@ void SfSoundPlayExciteSong(void)
 {
     extern int32_t SfSoundExciteSongChannel;
     extern int32_t SfSoundExciteSongId;
-    extern void SysPlaySong(int32_t channel, int32_t song, void *gobj, int32_t flags);
+    extern int32_t SysPlaySong(int32_t channel, int32_t song, void *gobj, int32_t flags);
     SysPlaySong(SfSoundExciteSongChannel, SfSoundExciteSongId, 0, 0);
 }
 
@@ -7145,4 +7144,51 @@ void LevelRemoveContactMeiXingMsgForAddingObjectiveMsg(void)
         gAddingObjectiveViaQuip = 0;
         StringReplaceContactMeiXingMsg(message);
     }
+}
+
+/* MovementGobjTeleport: retail 0x8004AB0C, 168 bytes; prototype 0x8004B578 (SIPHON.MAP). */
+void MovementGobjTeleport(uint8_t *gobj, void *position, void *direction, int32_t roll)
+{
+    struct { uint32_t type; void *position; void *direction; void *roll; } reset;
+    extern void MovementGobjInitCAS(uint8_t *gobj, int32_t a, int32_t b, int32_t c,
+                                    int32_t d, int32_t e, int32_t f);
+    if (gobj && *(uint8_t **)(gobj + 12) && *(uint8_t **)(*(uint8_t **)(gobj + 12) + 408)) {
+        reset.type = 3;
+        reset.position = position;
+        reset.direction = direction;
+        reset.roll = (void *)(uintptr_t)(uint32_t)roll;
+        MovementGobjReset(gobj, &reset);
+        MovementGobjInitCAS(gobj, 0, 0, 0, 0, 0, 0);
+        CollisionGobjBasicInit(gobj, 0x80000001, -1, -1, -1, -1);
+    }
+}
+
+/* MovementGobjTeleport_ByXZLookAtPoint: retail 0x8004ABB4, 176 bytes; prototype 0x8004B620 (SIPHON.MAP). */
+void MovementGobjTeleport_ByXZLookAtPoint(uint8_t *gobj, SfTransformVector4 *position, SfTransformVector4 *lookAt, int32_t roll)
+{
+    extern void MovementGobjTeleport(uint8_t *gobj, void *position, void *direction, int32_t roll);
+    SfTransformVector4 current;
+    SfTransformVector4 direction;
+    if (lookAt != 0) {
+        if (position == 0) {
+            current = **(SfTransformVector4 **)(gobj + 12);
+            position = &current;
+        }
+        direction.x = lookAt->x - position->x;
+        direction.y = lookAt->y - position->y;
+        direction.z = lookAt->z - position->z;
+        direction.y = 0;
+        MovementGobjTeleport(gobj, position, &direction, roll);
+        return;
+    }
+    MovementGobjTeleport(gobj, position, 0, roll);
+}
+
+/* iObjectDoMovieEx: retail 0x80029EF4, 64 bytes; prototype 0x8002B328 (SIPHON.MAP). */
+int32_t iObjectDoMovieEx(int32_t channel, int32_t song, uint8_t *gobj)
+{
+    extern int32_t SysPlaySong(int32_t channel, int32_t song, void *gobj, int32_t flags);
+    int32_t voice = SysPlaySong(channel, song, gobj, 0) & 0x7f;
+    gobj[1] = (uint8_t)((gobj[1] & 0x80) | voice);
+    return voice;
 }
