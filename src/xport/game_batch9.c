@@ -127,7 +127,7 @@ uint32 sub_80080930(uint8 a1)
     {
         for (i = 0; i < *SF_DRAFT_PTR(sint32, (v3 + 3400)); ++i)
             SF_DRAFT_PTR(uint8, 0x8012C7D8u)[i] = 0;
-        sub_800C831C(0x8012C7D8u);
+        sf_EGSDisplayRegisterSectorFaceCollisionArray(0x8012C7D8u);
         v5 = (*SF_DRAFT_PTR(sint16, 0x80116946u));
         sf_ActivateSector((*SF_DRAFT_PTR(sint16, 0x80116946u)), *SF_DRAFT_PTR(uint8, (v15 + 1056)));
         (*SF_DRAFT_PTR(sint16, 0x80116946u)) = -1;

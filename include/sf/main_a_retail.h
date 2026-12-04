@@ -520,7 +520,6 @@ SF_API void PlayerShootCASAnimCB(int16_t id);
 SF_API void iWeaponShootCB(void);
 SF_API void ObjectBigExplosionFX(int16_t id, int32_t *position, int32_t radius, int32_t shake, int32_t flash);
 SF_API void ParticleExplosion(int32_t particle_group, int32_t *position, int32_t *direction, int32_t radius, int32_t count);
-SF_API void EGSDisplaySetFlashTime(int32_t frames);
 SF_API void ObjectRefMultiSYSPOSTMSG0(int16_t id, uint8_t type, uint8_t message);
 SF_API void PlayerClimbDownCAS(int16_t id, int32_t message);
 SF_API void SniperUpdate(void);
@@ -532,7 +531,6 @@ SF_API int32_t WeaponGetSaveInfo(int16_t *data);
 SF_API void WeaponDrop(void *weapon, int32_t mode);
 SF_API int32_t WeaponRestoreSaveInfo(int16_t *data_words);
 SF_API void OuterProduct12(int32_t *a, int32_t *b, int32_t *out);
-SF_API void EGSGeometry_VectorRotateYXZ(void *v, void *angle, void *out);
 SF_API int32_t _LOSPointAlongAngleDirectionYXZ(void * los_view);
 SF_API int32_t _LOSGobjAlongAngleDirectionYXZ(void * los_view);
 SF_API void DamageDestroyAssociatedObjects(int16_t refID, int16_t damage, int16_t type);
@@ -569,5 +567,6 @@ SF_API void NPCSoundGobj(int32_t type, int32_t id, void * position, int32_t valu
 SF_API void NPCSoundFromPC(int32_t type, int32_t value);
 SF_API void NPCSound(int32_t type, void * position, int32_t value, int32_t id);
 SF_API uint8_t *ParticleSparkSphere(const SfOffset4 * point, uint32_t color);
+SF_API void NPCActionDoneCAS(int16_t id, int32_t action);
 
 #endif

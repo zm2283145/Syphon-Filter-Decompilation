@@ -1822,28 +1822,6 @@ uint32 sub_8005123C(uint32 position, sint32 size, sint32 mode)
     return effect;
 }
 
-sint32 sub_800DE958(uint32 bounds, uint32 matrix, uint32 output)
-{
-    sint32 components[9], result;
-    uint32 column, row, end, start;
-    FUNCTION_MARKER(0x800DE958u, "SCUS_942.40");
-    for (column = 0u; column < 3u; ++column)
-        for (row = 0u; row < 3u; ++row)
-            components[3u * column + row] = (sint16)sf_character_event_read(matrix + 2u * column + 6u * row, 2u);
-    for (column = 0u; column < 3u; ++column)
-    {
-        for (row = 0u; row < 3u; ++row)
-        {
-            end = sf_character_event_read(bounds + 16u + 4u * column, 4u);
-            start = sf_character_event_read(bounds + 4u * column, 4u);
-            result = sf_EGSMathFIXMul(components[3u * column + row], (sint32)(end - start));
-            sf_character_event_write(output + 16u + 16u * column + 4u * row, (uint32)result, 4u);
-        }
-    }
-    sub_800E2274(bounds, matrix, output);
-    return 0;
-}
-
 void sub_800549DC(uint32 effect)
 {
     uint32 point[3], projected[3], packed[3], record, colour, mode, vertex, parameter, value, code;

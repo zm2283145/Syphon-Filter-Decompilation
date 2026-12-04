@@ -77,7 +77,7 @@ uint32 sub_8014C94C(sint16 index, uint32 animation)
         }
         else if (extension == 'E')
         {
-            sub_800D8CDC(resource, (sint32)(r_u32(SF_ADDR_gameObjectsInfo) + level_offset + 4u), 0x01100000, (sint32)sf_draft_guest_address(&object));
+            sf_EGSAnimSimpleCreate(resource, (sint32)(r_u32(SF_ADDR_gameObjectsInfo) + level_offset + 4u), 0x01100000, (sint32)sf_draft_guest_address(&object));
             sf_draft_call(0x80082234u, 2u, (uint32[]){resource, object});
             if (alternate != 0u)
                 sf_draft_call(0x80082234u, 2u, (uint32[]){alternate, object});
@@ -86,7 +86,7 @@ uint32 sub_8014C94C(sint16 index, uint32 animation)
         {
             uint32 level = r_u32(SF_ADDR_gameObjectsInfo) + level_offset;
             w_u32(level + 36u, 0u);
-            sub_800D8CDC(resource, (sint32)(level + 4u), 0x04000000, (sint32)sf_draft_guest_address(&object));
+            sf_EGSAnimSimpleCreate(resource, (sint32)(level + 4u), 0x04000000, (sint32)sf_draft_guest_address(&object));
         }
         if (object != 0u)
         {

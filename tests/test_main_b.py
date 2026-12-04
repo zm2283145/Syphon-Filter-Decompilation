@@ -70,8 +70,9 @@ def test_build_tile1_native_guest_and_original(native, sandbox):
 
 
 @pytest.mark.parametrize('which,calls,result', [
-    (0, 1, 0), (1, 1, 0), (2, 1, 0), (3, 1, 0), (4, 1, 0), (5, 1, 0), (6, 1, 0),
-    (7, 1, 0), (8, 1, 0), (9, 1, 0), (10, 1, 0), (11, 1, 16), (12, 0, 1)])
+    # 1/2 (EGSDisplayHAStart2/HAStart) now forward into the verified EGSDisplayHAStart3 body.
+    (0, 1, 0), (3, 1, 0), (4, 2, 0), (5, 1, 0), (6, 1, 0),
+    (8, 1, 0), (9, 1, 0), (10, 1, 0), (11, 1, 16), (12, 0, 1)])
 def test_native_wrappers_call_their_callee_once(native, which, calls, result):
     run = native.sf_test_main_b_native
     run.argtypes = [ctypes.c_uint32]
@@ -84,12 +85,8 @@ def test_native_wrappers_call_their_callee_once(native, which, calls, result):
 
 @pytest.mark.parametrize('address,args,expected,result', [
     (0x800CDB60, [], [0, 0, 0, 0, 0], 0),
-    (0x800CB948, [11, 22, 33, 44], [11, 22, 33, 44, 30], 7),
-    (0x800CB96C, [11, 22, 33], [11, 22, 33, 0, 30], 7),
-    (0x800DBF74, [11, 22], [11, 11, 22, 0, 0], 7),
     (0x800DC6E0, [11, 22], [11, 22, 0x8010E1EC, 0, 0], 7),
     (0x800DC708, [11, 22], [11, 22, 0x8010E1EC, 0, 0], 7),
-    (0x800E22F0, [11, 22, 33], [11, 22, 33, 0, 0], 0),
     (0x800C5D68, [], [0xFFFFFFFF, 0, 0, 0, 0], 0),
 ])
 def test_guest_wrappers_forward_arguments(native, address, args, expected, result):

@@ -219,32 +219,6 @@ sint32 sub_80073B78(uint32 a1, uint32 a2)
     return 1;
 }
 
-sint32 sf_EGSMath_MatrixInvert(uint32 a1, uint32 a2)
-{
-    FUNCTION_MARKER(0x800DA474u, "SCUS_942.40");
-    /* Unverified native draft with contiguous inverse translation */
-    _DWORD *a1_view = SF_DRAFT_PTR(_DWORD, a1);
-    _DWORD *a2_view = SF_DRAFT_PTR(_DWORD, a2);
-    uint32 translation[3];
-    uint32 token;
-    sf_TransposeMatrix(sf_draft_guest_address(a1_view), sf_draft_guest_address(a2_view));
-    a2_view[5] = a1_view[5];
-    a2_view[6] = a1_view[6];
-    a2_view[7] = a1_view[7];
-    translation[0] = a1_view[5];
-    translation[1] = a1_view[6];
-    translation[2] = a1_view[7];
-    translation[0] = 0u - translation[0];
-    translation[1] = 0u - translation[1];
-    translation[2] = 0u - translation[2];
-    token = sf_draft_guest_address(translation);
-    sf_ApplyMatrixLV(sf_draft_guest_address(a2_view), token, token);
-    a2_view[5] = translation[0];
-    a2_view[6] = translation[1];
-    a2_view[7] = translation[2];
-    return 0;
-}
-
 sint32 sub_8006D610(sint32 a1)
 {
     FUNCTION_MARKER(0x8006D610u, "SCUS_942.40");
@@ -280,23 +254,6 @@ sint32 sub_8006D610(sint32 a1)
             return sub_8006D408(v5);
     }
     return result;
-}
-
-sint32 sf_EGSFrameSetRotationYXZ(sint32 a1, sint32 a2, sint32 a3)
-{
-    sint16 rotation[4];
-    uint8 matrix[32];
-    sint16 *elements = (sint16 *)matrix;
-    FUNCTION_MARKER(0x800DBFD4u, "SCUS_942.40");
-    rotation[0] = (sint16)(0u - *SF_DRAFT_PTR(uint32, a3));
-    rotation[1] = (sint16)*SF_DRAFT_PTR(uint32, a3 + 4);
-    rotation[2] = (sint16)(0u - *SF_DRAFT_PTR(uint32, a3 + 8));
-    sub_800EBE94(sf_draft_guest_address(rotation), sf_draft_guest_address(matrix));
-    elements[1] = (sint16)(0u - (uint16)elements[1]);
-    elements[3] = (sint16)(0u - (uint16)elements[3]);
-    elements[5] = (sint16)(0u - (uint16)elements[5]);
-    elements[7] = (sint16)(0u - (uint16)elements[7]);
-    return sf_EGSFrameSetRotationMatrix(a1, (uint32)a2, sf_draft_guest_address(matrix));
 }
 
 /* Accepted implementation has its single owner in recovered/frame_local_axes.c. */

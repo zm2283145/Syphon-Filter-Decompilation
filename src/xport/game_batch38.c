@@ -355,21 +355,6 @@ sint32 sub_8007EC08(sint32 a1, sint8 a2, sint8 a3)
 
 /* Verified canonical sf_EGSDisplayAddPoly is retained in recovered/main_b_guest.c. */
 
-sint32 sf_EGSCameraSetProjectionAngle(sint32 a1, sint32 a2)
-{
-    FUNCTION_MARKER(0x800CAD98u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    int result;
-    int v4;
-    result = sf_EGSDisplayProjectionAngleToDistance(a2, sf_draft_guest_address(&v4));
-    if (!result)
-    {
-        result = 0;
-        *SF_DRAFT_PTR(_WORD, (a1 + 4)) = v4;
-    }
-    return result;
-}
-
 sint32 sub_80074D08(sint32 a1, sint32 a2, uint32 a3)
 {
     FUNCTION_MARKER(0x80074D08u, "SCUS_942.40");
@@ -406,19 +391,6 @@ BOOL sub_8003559C(sint32 a1)
     if (*SF_DRAFT_PTR(__int16, (a1 + 2)) == (*SF_DRAFT_PTR(uint32, SF_ADDR_gCASJoystickGobjID)))
         return (*SF_DRAFT_PTR(uint32, 0x8010BB40u)) != 5 && (unsigned int)((*SF_DRAFT_PTR(uint32, 0x8010BCA0u)) - 2) < 2;
     return result;
-}
-
-sint32 sf_EGSDisplayGetFuzzyFoggedOutDistance(void)
-{
-    FUNCTION_MARKER(0x800CDAB0u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    unsigned int v1;
-    unsigned int v2;
-    v1 = (uint16)*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2032));
-    if (v1 >= 0x1000)
-        return 15000;
-    v2 = v1 + ((4096 - v1) >> (HIWORD(*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2032))) - 1));
-    return v2 + (v2 >> 3);
 }
 
 sint32 sub_8004BE10(sint32 a1)
@@ -799,9 +771,3 @@ void sub_8006D37C(void)
     *SF_DRAFT_PTR(_BYTE, (SF_DRAFT_GP + 2964)) = 0;
 }
 
-void sub_800DE4EC(sint32 a1)
-{
-    FUNCTION_MARKER(0x800DE4ECu, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    *SF_DRAFT_PTR(_DWORD, (SF_ADDR_gStaticChunkCurrent)) = a1;
-}

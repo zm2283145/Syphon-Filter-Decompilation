@@ -193,7 +193,7 @@ void sub_800489EC(void)
 
 // FUNCTION_MARKER 0x800DE4F8u 0x800de4f8
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_800DE4F8(void)
+sint32 sf_EGSMemGetHeap(void)
 {
     FUNCTION_MARKER(0x800DE4F8u, "SCUS_942.40");
     int v0 = SF_DRAFT_GP;
@@ -203,7 +203,7 @@ sint32 sub_800DE4F8(void)
 
 // FUNCTION_MARKER 0x800C831Cu 0x800c831c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-void sub_800C831C(sint32 a1)
+void sf_EGSDisplayRegisterSectorFaceCollisionArray(sint32 a1)
 {
     FUNCTION_MARKER(0x800C831Cu, "SCUS_942.40");
     int v1 = SF_DRAFT_GP;

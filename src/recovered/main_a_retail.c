@@ -2035,7 +2035,6 @@ void WeaponSpecialUse(int32_t weapon)
 void CASSetAnimFrame(int32_t id, int32_t anim, int32_t frame)
 {
     extern SfLevelObjectRecord76 * gameObjectsInfo;
-    extern void EGSDisplayHASetCurrentFrame(void *animation, int32_t anim, int32_t frame);
     extern void EGSFrameUpdateHierarchy(void *frame);
     uint8_t *gobj = *(uint8_t **)((uint8_t *)&gameObjectsInfo[id] + 52);
     EGSDisplayHAStartUnique((void *)(*(uint8_t **)(gobj + 8)), (void *)(uintptr_t)(anim), 0);
@@ -2225,6 +2224,7 @@ void SysLoadTextureCacheOverlay(const char * name, uint32_t flags)
     extern int strcmp(const char *a, const char *b);
     extern char *strcpy(char *dest, const char *source);
 #else
+#undef strcmp
 #define strcmp sf_main_a_host_strcmp
 #define strcpy sf_main_a_host_strcpy
 #endif
@@ -5064,13 +5064,13 @@ int32_t WeaponRestoreSaveInfo(int16_t *data_words)
 int32_t _LOSPointAlongAngleDirectionYXZ(void * los_view)
 {
     typedef struct Los { int32_t *from; int32_t *to; void *source; int32_t target; int32_t *direction; void *angle; int32_t distance; } Los;
-    extern void EGSGeometry_VectorRotateYXZ(void *v, void *angle, void *out);
+    extern int32_t EGSGeometry_VectorRotateYXZ(int32_t *vector, int32_t *angles, int32_t *output);
     extern int32_t _LOSPoint2Point(void *los);
     Los *los = (Los *)los_view;
     int32_t end[3];
     SfOffset4 dir = { { 0, 0, 4096, 0 } };
     int32_t *p = (int32_t *)dir.word;
-    EGSGeometry_VectorRotateYXZ(&dir, los->angle, &dir);
+    EGSGeometry_VectorRotateYXZ((int32_t *)&dir, (int32_t *)los->angle, (int32_t *)&dir);
     p[0] = EGSMathFIXMul(dir.word[0], los->distance);
     p[1] = EGSMathFIXMul(dir.word[1], los->distance);
     p[2] = EGSMathFIXMul(dir.word[2], los->distance);
@@ -5087,7 +5087,7 @@ int32_t _LOSGobjAlongAngleDirectionYXZ(void * los_view)
 {
     typedef struct Los { int32_t *from; int32_t *to; void *source; int32_t target; int32_t *direction; void *angle; int32_t distance; } Los;
     extern void LOSGetGobjLOSTestPoint(void *gobj, void *point);
-    extern void EGSGeometry_VectorRotateYXZ(void *v, void *angle, void *out);
+    extern int32_t EGSGeometry_VectorRotateYXZ(int32_t *vector, int32_t *angles, int32_t *output);
     extern int32_t _LOSPoint2Point(void *los);
     Los *los = (Los *)los_view;
     SfOffset4 start;
@@ -5098,7 +5098,7 @@ int32_t _LOSGobjAlongAngleDirectionYXZ(void * los_view)
     if (gobj == 0 || *(void **)(gobj + 8) == 0)
         return 0;
     LOSGetGobjLOSTestPoint(gobj, &start);
-    EGSGeometry_VectorRotateYXZ(&dir, los->angle, &dir);
+    EGSGeometry_VectorRotateYXZ((int32_t *)&dir, (int32_t *)los->angle, (int32_t *)&dir);
     p[0] = EGSMathFIXMul(p[0], los->distance);
     p[1] = EGSMathFIXMul(p[1], los->distance);
     p[2] = EGSMathFIXMul(p[2], los->distance);
@@ -5817,4 +5817,26 @@ uint8_t *ParticleSparkSphere(const SfOffset4 * point, uint32_t color)
         particle[36] = 3;
     }
     return particle;
+}
+
+/* NPCActionDoneCAS: retail 0x800232E0, 156 bytes; prototype 0x80024FDC (SIPHON.MAP). */
+void NPCActionDoneCAS(int16_t id, int32_t action)
+{
+    extern int32_t gPlayerOffsetWords[];
+    extern uint32_t gameObjectsInfoWords[];
+    uint8_t *gobj;
+    uint8_t *npc;
+    if (id == gPlayerOffsetWords[0])
+        return;
+    gobj = *(uint8_t **)((uint8_t *)(uintptr_t)gameObjectsInfoWords[0] + id * 76 + 52);
+    switch (action) {
+    case 10: case 11: case 46: case 47: case 48: case 62: case 72: case 76: case 85:
+        npc = *(uint8_t **)(gobj + 28);
+        if (npc != 0 && *(int32_t *)(npc + 60) == action)
+            *(int32_t *)(npc + 60) = 0;
+        break;
+    case 51:
+        *(int32_t *)(*(uint8_t **)(gobj + 28) + 60) = 0;
+        break;
+    }
 }

@@ -364,41 +364,17 @@ void MovementGobjTeleport(void * a0, void * a1, void * a2)
     args[2] = (uint32_t)(uintptr_t)a2;
     (void)sf_draft_call(0x8004AB0Cu, 3u, args);
 }
-int32_t EGSFileSearchCD(void * a0, const char * a1)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    return (int32_t)(uintptr_t)sf_draft_call(0x800DEB50u, 2u, args);
-}
 int32_t CdPosToInt(void * a0)
 {
     uint32_t args[1];
     args[0] = (uint32_t)(uintptr_t)a0;
     return (int32_t)(uintptr_t)sf_draft_call(0x800EDB24u, 1u, args);
 }
-int32_t EGSHogGetBlockInfoFromHeader(void * a0, const char * a1, uint32_t * a2, uint32_t * a3)
-{
-    uint32_t args[4];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    args[3] = (uint32_t)(uintptr_t)a3;
-    return (int32_t)(uintptr_t)sf_draft_call(0x800E0070u, 4u, args);
-}
 int32_t _LOSPoint2Point(void * a0)
 {
     uint32_t args[1];
     args[0] = (uint32_t)(uintptr_t)a0;
     return (int32_t)(uintptr_t)sf_draft_call(0x8003A3C8u, 1u, args);
-}
-void EGSDisplayGetSectorRotBoxList(void * a0, uint32_t * a1, uint8_t ** a2)
-{
-    uint32_t args[3];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    (void)sf_draft_call(0x800CCA38u, 3u, args);
 }
 void TextAddMarker(int32_t a0, void * a1, int32_t a2, int32_t a3)
 {
@@ -655,20 +631,6 @@ void WeaponSelect(void * a0, int32_t a1, int32_t a2)
 void InterfaceWeaponDisplayUpdate(void)
 {
     (void)sf_draft_call(0x8003FDD0u, 0u, 0);
-}
-void EGSDisplayHASetCurrentFrame(void * a0, int32_t a1, int32_t a2)
-{
-    uint32_t args[3];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    (void)sf_draft_call(0x800CD230u, 3u, args);
-}
-void EGSFrameUpdateHierarchy(void * a0)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    (void)sf_draft_call(0x800C777Cu, 1u, args);
 }
 void SetStereoMode(int32_t a0)
 {
@@ -1005,12 +967,6 @@ void ParticleExplosion(int32_t particle_group, int32_t *position, int32_t *direc
     args[4] = (uint32_t)count;
     (void)sf_draft_call(0x8004F6DCu, 5u, args);
 }
-void EGSDisplaySetFlashTime(int32_t frames)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)frames;
-    (void)sf_draft_call(0x800CC790u, 1u, args);
-}
 void CollisionGobjReleaseModeGrabCAS(int16_t id, int32_t message)
 {
     uint32_t args[2];
@@ -1044,14 +1000,6 @@ void OuterProduct12(int32_t *a, int32_t *b, int32_t *out)
     args[1] = (uint32_t)(uintptr_t)b;
     args[2] = (uint32_t)(uintptr_t)out;
     (void)sf_draft_call(0x800EBA78u, 3u, args);
-}
-void EGSGeometry_VectorRotateYXZ(void *v, void *angle, void *out)
-{
-    uint32_t args[3];
-    args[0] = (uint32_t)(uintptr_t)v;
-    args[1] = (uint32_t)(uintptr_t)angle;
-    args[2] = (uint32_t)(uintptr_t)out;
-    (void)sf_draft_call(0x800E098Cu, 3u, args);
 }
 void JoystickGobjTeleport(void *gobj, int32_t *position, void *orientation, int32_t flags)
 {
@@ -1105,4 +1053,18 @@ void CheckStreamRequests(int32_t wait)
     uint32_t args[1];
     args[0] = (uint32_t)wait;
     (void)sf_draft_call(0x8008294Cu, 1u, args);
+}
+void EGSDisplayHASetCurrentFrame(void * a0, int32_t a1, int32_t a2)
+{
+    uint32_t args[3];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    (void)sf_draft_call(0x800CD230u, 3u, args);
+}
+void EGSFrameUpdateHierarchy(void * a0)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    (void)sf_draft_call(0x800C777Cu, 1u, args);
 }

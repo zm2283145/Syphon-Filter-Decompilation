@@ -400,7 +400,7 @@ extern uint32_t mShadowRequestList;
 extern SfMainBCallback SfPendingDisplayCallback; /* AUTHORED name */
 extern int32_t SfGraphicsColorMode; /* AUTHORED name */
 extern uint8_t SfByteFlags[]; /* AUTHORED name */
-extern SfMainBCallback SfFileCallback; /* AUTHORED name */
+extern void (*SfFileCallback)(int32_t error); /* AUTHORED name */
 void nullsub_9(void);
 void nullsub_10(void);
 int32_t sub_8008A3BC(int32_t a0, int32_t a1);
@@ -423,7 +423,7 @@ void sub_800CA6EC(void);
 int32_t EGSDeviceGraphicsSetResolution(int32_t width, int32_t height);
 void sub_800D85A8(int32_t index);
 int32_t EGSFrameUpdateNode(void);
-void sub_800DF43C(void);
+void sub_800DF43C(int32_t error);
 
 /* main-b batch 6 */
 typedef struct SfRecord12 { int32_t word0; int32_t word4; int32_t word8; } SfRecord12;
@@ -527,4 +527,123 @@ uint32_t EGSGeometry_VectorReflectAboutUnitNormal(const uint32_t *vector, const 
 uint32_t IsWideDoor(const uint8_t *gobj);
 void a_prim(uint32_t *primitive, uint32_t *head);
 void EGSDisplayRegisterFootprint(uint8_t *footprint, int texture, int sector);
+/* batch 12 setters/getters */
+extern int32_t gCollideXZ;
+extern int32_t gFineCollideXZ;
+extern int16_t gCollideY;
+extern int32_t gFogInfo;
+extern uint8_t gFrameRate;
+extern int32_t gTerrainFog;
+extern uint8_t gEGSDebugFlag;
+extern int32_t gFlashEffect;
+extern int32_t gFlashIntensity[];
+extern uint8_t gCallbacksInitialized;
+extern uint32_t gCallbackArray[][4];
+extern void *gSectorsCollidedArray;
+#ifndef SF_PS1_MATCHING
+extern uint32_t gStaticChunkCurrent; /* PS1: sf/upstream_reuse_addresses.h */
+#endif
+void EGSDisplaySetCollideXZ(int32_t collide, int32_t fine);
+void EGSDisplaySetCollideY(int16_t collide);
+void EGSDisplayRegisterFogScrim(int32_t info);
+void EGSDisplaySetFrameRate(int32_t rate);
+void EGSDisplaySetTerrainFog(int32_t first, int32_t second);
+int32_t EGSDisplaySetFogDepth(uint8_t *display, int16_t start, int32_t depth);
+int32_t EGSDisplaySetAmbient(uint8_t *display, uint8_t red, uint8_t green, uint8_t blue);
+int32_t EGSDebugInit(int32_t flag);
+void EGSDisplaySetFlashTime(int32_t time);
+void EGSDisplayFlashEffect(int32_t time, int32_t intensity);
+void EGSDisplayRedFlashEffect(void);
+void EGSMemSetHeap(uint32_t address);
+uint32_t EGSMemGetHeap(void);
+void EGSDisplayRegisterSectorFaceCollisionArray(void *array);
+int32_t EGSDeviceGraphicsSetColorMode(int32_t mode);
+int32_t EGSDeviceGraphicsGetColorMode(int32_t *mode);
+typedef struct SfHogSectorHeaderView { SfHogHeaderView20 prefix; uint8_t unknown_14[2020]; int32_t start_sector; uint32_t tail_size_word; } SfHogSectorHeaderView; /* authored 2048-byte HOG sector header view */
+#ifndef SF_PS1_MATCHING
+#define strcmp sf_main_a_host_strcmp /* host: no C library; same name as main-a's mapping */
+#endif
+int strcmp(const char *a, const char *b);
+int32_t EGSHogGetIdByName(SfHog *hog, const char *name);
+int32_t EGSHogGetBlockName(SfHog *hog, int32_t index, SfAddress *name);
+typedef struct SfClipVector { int32_t vx, vy, vz, pad; } SfClipVector; /* authored */
+int32_t EGSMathFIXMul(int32_t a, int32_t b);
+void iSaveCreateContinue(void);
+int32_t EGSMathFIX_VectorScaleToLength(int32_t *vec, int32_t length, int32_t *out);
+int32_t EGSMathFIX_VectorClipToLength(SfClipVector *v, int32_t max, SfClipVector *out);
+int32_t EGSMathINT_VectorClipToLength(SfClipVector *v, int32_t max, SfClipVector *out);
+int32_t EGSCameraSetProjectionAngle(uint8_t *camera, int32_t angle);
+int32_t EGSCameraView(void);
+int32_t SaveCreateContinue(void);
+void EGSFrameUpdateHierarchy(void *frame);
+void egsDisplaySetupDamage(uint32_t *flags, uint8_t *hmd);
+int32_t EGSDisplaySortSmallHMD(uint32_t *flags, void *ot, void *pri, uint8_t *hmd);
+int32_t EGSDisplaySortHMD(uint32_t *flags, void *ot, void *pri, uint8_t *hmd);
+int GetTPage(int tp, int abr, int x, int y);
+void EGSDisplayHASetCurrentFrame(void *animation, int32_t anim, int32_t frame);
+int32_t EGSAnimSimpleCreate(SfAddress model, SfAddress source, uint32_t flags, uint8_t **out);
+int32_t DoSortHMD(uint32_t *flags, void *ot, void *pri, uint8_t *hmd);
+int32_t EGSTextureCreateSprite(uint8_t *tex, uint8_t *spr, int x, int y, int16_t w, uint16_t h);
+typedef struct SfCdLocation { uint8_t byte[4]; } SfCdLocation; /* CdlLOC */
+typedef struct SfCdFileInfo { SfCdLocation location; uint32_t size; char name[16]; } SfCdFileInfo; /* CdlFILE */
+#ifndef SF_PS1_MATCHING
+#define strrchr sf_main_b_strrchr
+#define strchr sf_main_b_strchr
+#define strcpy sf_main_a_host_strcpy
+#endif
+char *strrchr(const char *s, int c);
+char *strchr(const char *s, int c);
+char *strcpy(char *d, const char *s);
+int CdIntToPos(int i, uint8_t *p);
+SfCdFileInfo *CdSearchFile(SfCdFileInfo *fp, const char *name);
+uint32_t EGSDisplayGetFuzzyFoggedOutDistance(void);
+void EGSDisplayClear(void);
+int32_t EGSDisplayFlushClearRegions(void);
+int32_t EGSDisplayClearRegion(void);
+
+/* main-b round 5: file group (SF2 core_round46/48/49 ports). */
+extern uint32_t gStreamFilePointer;
+extern uint8_t gFilesInitialized; /* AUTHORED name (static; no map entry) */
+extern SfFileR gFileArray[5];
+int32_t CdControl(uint8_t com, uint8_t *param, uint8_t *result);
+int32_t CdRead(int32_t sectors, uint32_t *buf, int32_t mode);
+int32_t CdReadSync(int32_t mode, uint8_t *result);
+int32_t CdPosToInt(void *position);
+uint32_t FindFreeFile(void);
+int32_t EGSFileOpen(const char *name, uint32_t *file);
+int32_t EGSFileRead(SfFileR *file, void *buffer, uint32_t size, uint32_t *read);
+int abs(int value);
+extern int32_t gXAPlaying; /* AUTHORED name (prototype static 0x8010FD8C, no map entry) */
+extern int32_t gXAStatus; /* AUTHORED name (prototype static 0x8010FD88) */
+extern int32_t gXAPos; /* AUTHORED name (prototype static 0x8010FD84) */
+int32_t PlayingXA(void);
+int32_t GetXAStatus(void);
+int32_t GetXAPos(void);
+void *EGSFaceListHead(void **list);
+/* main-b round 5: EGSDisplayRunTextureAnimations views (AUTHORED names). */
+typedef struct SfTexAnimRect { int16_t x, y, w, h; } SfTexAnimRect; /* RECT */
+typedef struct SfTexAnim { int32_t unknown_00; uint8_t count_04; uint8_t delay_05; int16_t frame_06; uint8_t width_08; uint8_t height_09; int16_t pad_0a; int32_t last_0c; int16_t *dest_10; int16_t *frames_14; } SfTexAnim;
+typedef struct SfTexAnimNode { SfTexAnim *anim; uint32_t prev_04; struct SfTexAnimNode *next_08; } SfTexAnimNode;
+#ifdef SF_PS1_MATCHING
+extern SfTexAnimNode *sfTextureAnimationHead __asm__("gTextureAnimationList"); /* gp-addressed word view of gTextureAnimationList */
+extern int32_t sfTicks __asm__("dTicks"); /* gp-addressed word view of dTicks */
+#else
+#define sfTextureAnimationHead ((SfTexAnimNode *)(uintptr_t)gTextureAnimationList[0])
+#define sfTicks (dTicks[0])
+#endif
+void MoveImage(SfTexAnimRect *rect, int x, int y);
+void EGSDisplayRunTextureAnimations(void);
+int32_t collideTransformBox(uint8_t *box_, uint8_t *matrix_, uint8_t *out_);
+typedef struct SfLevelDataBits { uint32_t unknown_00 : 18; uint32_t highest_level : 5; uint32_t unknown_23 : 9; } SfLevelDataBits; /* AUTHORED view */
+extern SfLevelDataBits mLevelData[]; /* unsized: SaveGetHighestLevel keeps its address in a register */
+uint32_t SaveGetHighestLevel(void);
+typedef struct SfRotVec { int32_t vx, vy, vz, pad; } SfRotVec; /* AUTHORED VECTOR view */
+typedef struct SfRotAngles { int16_t vx, vy, vz, pad; } SfRotAngles; /* SVECTOR */
+SfMatrix32 *RotMatrixYXZ(SfRotAngles *r, SfMatrix32 *m);
+int32_t EGSGeometry_VectorRotateYXZ(int32_t *vector, int32_t *angles, int32_t *output);
+int32_t EGSGeometry_AngleToVectorYX(int32_t *angles, int32_t *output);
+uint8_t *EGSDisplayInitTextureAnimation(void *frames, void *info, int32_t count, int32_t delay, int32_t mode);
+void EGSDisplayGetSectorRotBoxList(void *animation, uint32_t *count, uint8_t **boxes);
+uint32_t EGSDisplayGetMovieHeap(void);
+void EGSDisplayForceUpdate(uint8_t *anim);
 #endif

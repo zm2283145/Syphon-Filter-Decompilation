@@ -164,3 +164,138 @@ void EGSDisplayRegisterFootprint(uint8_t *footprint, int texture, int sector)
     normal.z = -normal.z;
     EGSDisplayRegisterDamage(&position, sector, &normal, texture, 666);
 }
+
+/* EGSGeometryINT_VectorGetAngleFromXZPlane (SIPHON.MAP; same body as the SF2 match):
+ * the horizontal length goes through a 2-word local addressed via a pointer. */
+int32_t EGSGeometryINT_VectorGetAngleFromXZPlane(const int32_t *vector, int32_t *angle)
+{
+    int32_t length[2];
+    int32_t *p = length;
+
+    p[0] = SquareRoot0(vector[0] * vector[0] + vector[2] * vector[2]);
+    *angle = -ratan2(vector[1], length[0]);
+    return 0;
+}
+
+/* collideTransformBox (SF2/SF3 SYPHON.MAP name; prototype static, no SIPHON.MAP entry): SF2 collide_transform_box.c. */
+int32_t collideTransformBox(uint8_t *box_, uint8_t *matrix_, uint8_t *out_)
+{
+    typedef struct SfBoxVector {
+        int32_t vx, vy, vz, pad;
+    } SfBoxVector;
+    typedef struct SfCollideBox {
+        SfBoxVector min;
+        SfBoxVector max;
+    } SfCollideBox;
+    typedef struct SfCollideMatrix16 {
+        int16_t m[3][3];
+    } SfCollideMatrix16;
+    typedef struct SfCollideBoxAxes {
+        SfBoxVector origin;
+        int32_t axis[3][4];
+    } SfCollideBoxAxes;
+#define box ((SfCollideBox *)box_)
+#define matrix ((SfCollideMatrix16 *)matrix_)
+#define out ((SfCollideBoxAxes *)out_)
+    int32_t axis[3][4];
+
+    axis[0][0] = matrix->m[0][0];
+    axis[0][1] = matrix->m[1][0];
+    axis[0][2] = matrix->m[2][0];
+    axis[1][0] = matrix->m[0][1];
+    axis[1][1] = matrix->m[1][1];
+    axis[1][2] = matrix->m[2][1];
+    axis[2][0] = matrix->m[0][2];
+    axis[2][1] = matrix->m[1][2];
+    axis[2][2] = matrix->m[2][2];
+    out->axis[0][0] = EGSMathFIXMul(axis[0][0], box->max.vx - box->min.vx);
+    out->axis[0][1] = EGSMathFIXMul(axis[0][1], box->max.vx - box->min.vx);
+    out->axis[0][2] = EGSMathFIXMul(axis[0][2], box->max.vx - box->min.vx);
+    out->axis[1][0] = EGSMathFIXMul(axis[1][0], box->max.vy - box->min.vy);
+    out->axis[1][1] = EGSMathFIXMul(axis[1][1], box->max.vy - box->min.vy);
+    out->axis[1][2] = EGSMathFIXMul(axis[1][2], box->max.vy - box->min.vy);
+    out->axis[2][0] = EGSMathFIXMul(axis[2][0], box->max.vz - box->min.vz);
+    out->axis[2][1] = EGSMathFIXMul(axis[2][1], box->max.vz - box->min.vz);
+    out->axis[2][2] = EGSMathFIXMul(axis[2][2], box->max.vz - box->min.vz);
+    EGSGeometry_TransformPoint((const SfVector3 *)box_, (SfMatrix32 *)matrix_, (SfVector3 *)out_);
+    return 0;
+#undef box
+#undef matrix
+#undef out
+}
+
+/* SaveGetHighestLevel (SIPHON.MAP): SF1 keeps the highest level in a 5-bit field of mLevelData (SF2/SF3 SYPHON.MAP name). */
+uint32_t SaveGetHighestLevel(void)
+{
+    extern int16_t gSysInfo;
+
+    if ((int32_t)mLevelData->highest_level < gSysInfo)
+        mLevelData->highest_level = gSysInfo;
+    return mLevelData->highest_level;
+}
+
+/* EGSGeometry_VectorRotateYXZ / EGSGeometry_VectorReverseRotateYXZ (SIPHON.MAP): SF1 negates X/Z angles and four
+ * off-diagonal matrix terms instead of SF2's plain rotation. */
+int32_t EGSGeometry_VectorRotateYXZ(int32_t *vector, int32_t *angles, int32_t *output)
+{
+    SfMatrix32 m;
+    SfRotAngles rot;
+    SfMatrix32 *mp;
+
+    if (vector[0] != 0 || vector[1] != 0 || vector[2] != 0) {
+        rot.vx = -angles[0];
+        rot.vy = angles[1];
+        rot.vz = -angles[2];
+        mp = &m;
+        RotMatrixYXZ(&rot, mp);
+        mp->rotation[1] = -mp->rotation[1];
+        mp->rotation[3] = -mp->rotation[3];
+        mp->rotation[5] = -mp->rotation[5];
+        mp->rotation[7] = -mp->rotation[7];
+        ApplyMatrixLV(mp, (const SfVector3 *)vector, (SfVector3 *)output);
+        return 0;
+    }
+    *(SfRotVec *)output = *(SfRotVec *)vector;
+    return 0;
+}
+
+int32_t EGSGeometry_VectorReverseRotateYXZ(int32_t *vector, int32_t *angles, int32_t *output)
+{
+    SfMatrix32 m;
+    SfRotAngles rot;
+    SfMatrix32 *mp;
+
+    if (vector[0] != 0 || vector[1] != 0 || vector[2] != 0) {
+        rot.vx = -angles[0];
+        rot.vy = angles[1];
+        rot.vz = -angles[2];
+        mp = &m;
+        RotMatrixYXZ(&rot, mp);
+        mp->rotation[1] = -mp->rotation[1];
+        mp->rotation[3] = -mp->rotation[3];
+        mp->rotation[5] = -mp->rotation[5];
+        mp->rotation[7] = -mp->rotation[7];
+        ApplyTransposeMatrixLV((uint32_t *)mp, (SfOffset4 *)vector, (SfOffset4 *)output);
+        return 0;
+    }
+    *(SfRotVec *)output = *(SfRotVec *)vector;
+    return 0;
+}
+int32_t EGSGeometry_AngleToVectorYX(int32_t *angles, int32_t *output)
+{
+    SfMatrix32 m;
+    SfRotAngles rot;
+
+    rot.vx = -angles[0];
+    rot.vy = angles[1];
+    rot.vz = -angles[2];
+    RotMatrixYXZ(&rot, &m);
+    m.rotation[1] = -m.rotation[1];
+    m.rotation[3] = -m.rotation[3];
+    m.rotation[5] = -m.rotation[5];
+    m.rotation[7] = -m.rotation[7];
+    output[0] = (int16_t)m.rotation[2];
+    output[1] = (int16_t)m.rotation[5];
+    output[2] = (int16_t)m.rotation[8];
+    return 0;
+}

@@ -9,6 +9,9 @@
 # SQRT is the PsyQ libgte square-root table (main data, 0x8010FDB8); LOSVectorNormal indexes
 # it as SQRT+420 + 2*(n-64), exactly as the prototype does (prototype SQRT+420).
 # Verified byte-exact at its retail address by tools/matching.py (asm_source, GNU as R3000).
+# Integrator evidence review 2026-12-03 (calibrated over 620 C-matched SF1 MAIN functions; agents/_wip/integrator/asm/EVIDENCE.md):
+# - leaf using only t0-t2 with v0/v1 never written (0 of 620 C functions);
+# - six copies of the same hand macro (mult; mfhi into the source register; mflo; sll 20; srl 12; addu) - gcc 2.7.2 lowers a 64-bit >>12 to paired mfhi/mflo + srl/sll/or + a dead sra (C experiment on the sibling DotProduct).
 
 	.set	noreorder
 	.set	noat

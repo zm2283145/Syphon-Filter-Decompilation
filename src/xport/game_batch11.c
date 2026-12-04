@@ -879,7 +879,7 @@ sint32 sub_80029048(sint32 a1, sint32 a2, uint32 a3, sint32 a4)
                 {
                     v21 = *SF_DRAFT_PTR(_DWORD, (a1 + 8));
                     v45 = 1;
-                    sub_800CB7B0(v21, (__int16)v18, v7, v16, 20);
+                    sf_EGSDisplayHAStart3(v21, (__int16)v18, v7, v16, 20);
                     if (v16 == 0x8000 && v42 == 255)
                     {
                         if (*((uint8 *)v10 + 7) == 255)

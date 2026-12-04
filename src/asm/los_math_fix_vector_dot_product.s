@@ -9,6 +9,10 @@
 # SQRT is the PsyQ libgte square-root table (main data, 0x8010FDB8); LOSVectorNormal indexes
 # it as SQRT+420 + 2*(n-64), exactly as the prototype does (prototype SQRT+420).
 # Verified byte-exact at its retail address by tools/matching.py (asm_source, GNU as R3000).
+# Integrator evidence review 2026-12-03 (calibrated over 620 C-matched SF1 MAIN functions; agents/_wip/integrator/asm/EVIDENCE.md):
+# - leaf using only t0-t2 with v0/v1 never written (0 of 620 C functions);
+# - the accumulator is zeroed first (addu t2,zero,zero at entry) and each 20.12 product is combined with sll 20 / srl 12 / addu straight out of mfhi/mflo into the source registers;
+# - the same C compiled with gcc-2.7.2 psx and cdk gives a different routine (paired mfhi/mflo into fresh registers, 'or' instead of 'addu', dead sra of the high word, an 8-byte stack spill).
 
 	.set	noreorder
 	.set	noat

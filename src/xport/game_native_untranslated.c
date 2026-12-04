@@ -207,11 +207,11 @@ void sub_8014C834(void)
     sub_800EC924(sf_draft_guest_address(overlay_path), 0x8014C22Cu, name);
     sub_80015A00(overlay_path, 0x80146630u, 1u);
     data = r_u32(SF_ADDR_gLevData);
-    sub_800CD808(r_s16(data + 78u), r_s16(data + 80u));
+    sf_EGSDisplaySetCollideXZ(r_s16(data + 78u), r_s16(data + 80u));
     level = r_s16(SF_ADDR_gSysInfo);
     if (level == 6 || (uint16)(level - 11) < 2u || level == 13)
         value = 456;
-    sub_800CD818(value);
+    sf_EGSDisplaySetCollideY(value);
 }
 
 uint32 sub_80145ACC(void)
@@ -5196,44 +5196,6 @@ uint32 sub_800C6AC0(void)
     abort();
 }
 
-void sf_EGSDisplayRunTextureAnimations(void)
-{
-    uint32 node;
-    FUNCTION_MARKER(0x800C83C4u, "SCUS_942.40");
-    node = r_u32(SF_ADDR_gTextureAnimationList);
-    while (node)
-    {
-        uint32 animation = r_u32(node), period, timer, index, frame, destination;
-        sint32 x, y, updated;
-        uint32 count;
-        PSX_RECT rectangle;
-        rectangle.w = (sint16)r_u8(animation + 8u);
-        rectangle.h = (sint16)r_u8(animation + 9u);
-        period = r_u8(animation + 5u);
-        if (!period)
-            return;
-        frame = r_u32(animation + 12u);
-        timer = r_u32(SF_ADDR_dTicks);
-        if ((sint32)timer < (sint32)(frame + period))
-            return;
-        index = r_u16(animation + 6u);
-        w_u32(animation + 12u, timer);
-        frame = r_u32(animation + 20u) + 4u * (uint32)(sint32)(sint16)index;
-        w_u16(animation + 6u, (uint16)(index + 1u));
-        rectangle.x = (sint16)r_u16(frame);
-        rectangle.y = (sint16)r_u16(frame + 2u);
-        destination = r_u32(animation + 16u);
-        x = r_s16(destination);
-        y = r_s16(destination + 2u);
-        MoveImage(&rectangle, x, y);
-        updated = r_s16(animation + 6u);
-        count = r_u8(animation + 4u);
-        if (updated == (sint32)count)
-            w_u16(animation + 6u, 0u);
-        node = r_u32(node + 8u);
-    }
-}
-
 uint32 sub_800CCABC(void)
 {
     fprintf(stderr, "Untranslated native boundary sub_800CCABC (SCUS_942.40)\n");
@@ -5436,12 +5398,6 @@ sint32 sf_EGSDeviceUnhang(void)
 }
 
 /* Verified canonical sf_EGSAnimHideDetailDef is retained in recovered/main_b_guest.c. */
-
-uint32 sf_EGSMathFIX_VectorScaleToLength(void)
-{
-    fprintf(stderr, "Untranslated native boundary sub_800D990C (SCUS_942.40)\n");
-    abort();
-}
 
 void sf_EGSDebugAssert(sint8 a1, uint32 a2, uint32 a3, sint32 a4)
 {
