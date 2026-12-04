@@ -55,3 +55,74 @@ sint32 sub_80085EB0(uint16 a1, uint32 a2, sint32 a3, sint32 a4)
     w_u8(object + 18u, 224u);
     return item;
 }
+
+/* The US lookup helper has an authored name. SIPHON.MAP names TextStringMakeNoise. */
+uint32 sf_SfTextLookupStringHandle(uint16 handle)
+{
+    uint32 slot = (uint8)handle;
+    uint32 record = 0x80120a98u + 28u * slot;
+    if ((uint32)(handle >> 8) != *SF_DRAFT_PTR(uint8, record + 21u))
+        return 0;
+    return slot < 40u ? record : 0;
+}
+
+uint32 sf_TextStringMakeNoise(uint16 handle, uint8 enabled)
+{
+#ifdef SF_PROTOTYPE_19981111
+    uint32 slot = (uint8)handle;
+    uint32 record = slot < 50u ? 0x80120be0u + 28u * slot : 0u;
+#else
+    uint32 record = sf_SfTextLookupStringHandle(handle);
+#endif
+    if (record) {
+        uint8 flags = *SF_DRAFT_PTR(uint8, record + 20u);
+        if (enabled)
+            flags |= 4u;
+        else
+            flags &= 0xfbu;
+        *SF_DRAFT_PTR(uint8, record + 20u) = flags;
+        return flags;
+    }
+    return enabled;
+}
+
+uint32 sf_TextSetStringSpeed(uint16 handle, uint16 speed)
+{
+#ifdef SF_PROTOTYPE_19981111
+    uint32 slot = (uint8)handle;
+    uint32 record = slot < 50u ? 0x80120be0u + 28u * slot : 0u;
+#else
+    uint32 record = sf_SfTextLookupStringHandle(handle);
+#endif
+    uint32 previous = 0;
+    if (record) {
+        previous = *SF_DRAFT_PTR(uint16, record + 22u);
+        *SF_DRAFT_PTR(uint16, record + 22u) = speed;
+    }
+    return previous;
+}
+
+uint32 sf_TextStringLength(uint16 handle, sint32 include_chain)
+{
+#ifdef SF_PROTOTYPE_19981111
+    uint32 slot = (uint8)handle;
+    uint32 record = slot < 50u ? 0x80120be0u + 28u * slot : 0u;
+#else
+    uint32 record = sf_SfTextLookupStringHandle(handle);
+#endif
+    uint32 length = 0;
+    if (include_chain) {
+        while (record) {
+            length += *SF_DRAFT_PTR(uint16, record + 12u);
+            record = *SF_DRAFT_PTR(uint32, record + 24u);
+        }
+    } else {
+#ifdef SF_PROTOTYPE_19981111
+        if (!record)
+            record = 0x80000000u;
+#endif
+        if (record)
+            length = *SF_DRAFT_PTR(uint16, record + 12u);
+    }
+    return length;
+}

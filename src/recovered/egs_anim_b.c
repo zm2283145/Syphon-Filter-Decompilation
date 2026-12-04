@@ -1,4 +1,5 @@
 #include "sf/recovered.h"
+#include "sf/upstream_reuse_context.h"
 #ifdef _MSC_VER
 #pragma warning(disable: 4244) /* narrowing stores mirror the original halfword/byte writes */
 #endif
@@ -190,3 +191,54 @@ int32_t EGSTextureCreateSprite(uint8_t *tex, uint8_t *spr, int x, int y, int16_t
     return 0;
 }
 
+int32_t EGSDisplayHASetCurrentFrame(uint8_t *display, int32_t id, uint32_t frame)
+{
+    uint8_t *ha = SF_DRAFT_PTR(uint8_t, EGSDisplayGetHA((int32_t)SF_UPSTREAM_GUEST_ADDRESS(display), id));
+    uint8_t *model = SF_DRAFT_PTR(uint8_t, *SF_DRAFT_PTR(uint32_t, *(uint32_t *)(display + 16) + 32u));
+    uint8_t *p;
+
+    if (ha == 0)
+        return 45;
+    p = SF_DRAFT_PTR(uint8_t, *(uint32_t *)(ha + 12));
+    for (;;) {
+        uint32_t f;
+        uint32_t mask;
+        int32_t i;
+        uint8_t c;
+
+        if ((p[0] >> 4) != 15)
+            return 0;
+        f = p[1];
+        if (f == frame) {
+            *(uint32_t *)(ha + 16) = (uint32_t)SF_UPSTREAM_GUEST_ADDRESS(p);
+            *(uint32_t *)(ha + 20) = f;
+            return 0;
+        }
+        p += 2;
+        if (f == 252)
+            return 46;
+        {
+            const volatile uint8_t *bytes = p;
+            uint32_t high = bytes[0];
+            uint32_t low = bytes[1];
+            mask = low | (high << 8);
+        }
+        p += 2;
+        for (i = 0; i < *(int32_t *)(model + 4); i++) {
+            c = p[0];
+            if (mask & 1) {
+                if (!(c & 0x80))
+                    p += 2;
+                else if (c & 0x40)
+                    p += 4;
+                else if (!(c & 0x20))
+                    p += 3;
+                else
+                    p += 6;
+                if (f == 1 || i == 0)
+                    p += 3;
+            }
+            mask >>= 1;
+        }
+    }
+}

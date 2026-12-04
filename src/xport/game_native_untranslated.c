@@ -228,8 +228,7 @@ uint32 sub_80148804(void)
 
 sint32 sub_80014CF0(void)
 {
-    fprintf(stderr, "Untranslated native boundary sub_80014CF0 (SCUS_942.40)\n");
-    abort();
+    return sf_iSysCloseWindows();
 }
 
 sint32 sub_80015CF0(uint32 a1, sint32 a2, sint32 a3)
@@ -4046,11 +4045,7 @@ sint32 sub_8006C328(sint32 a1)
 sint32 sub_8006C5F0(void)
 {
     FUNCTION_MARKER(0x8006C5F0u, "SCUS_942.40");
-    w_u32(0x80128DACu, 0xFFFFFFFFu);
-    w_u16(0x80128DB4u, 0xFFFFu);
-    w_u16(0x80128DB0u, 0xFFFFu);
-    w_u16(0x80128DB2u, 0xFFFFu);
-    return -1;
+    return sf_iSndQueueXACB();
 }
 
 uint32 sub_8006C9D4(sint32 mode, sint32 entity_index)
@@ -4595,20 +4590,8 @@ uint32 sf_TextSetWindowJustification(uint8 window, sint32 mode)
 
 uint32 sub_800861AC(uint16 item, uint8 enabled)
 {
-    uint32 object, result;
     FUNCTION_MARKER(0x800861ACu, "SCUS_942.40");
-    object = sub_80083584(item);
-    result = enabled;
-    if (object)
-    {
-        result = r_u8(object + 20u);
-        if (enabled)
-            result |= 4u;
-        else
-            result &= 0xFBu;
-        w_u8(object + 20u, (uint8)result);
-    }
-    return result;
+    return sf_TextStringMakeNoise(item, enabled);
 }
 
 /* sub_80085EB0 moved unchanged to s/text.c; direct compiled assertion path. */
@@ -5340,12 +5323,6 @@ uint32 sub_800D3C6C(void)
     abort();
 }
 
-sint32 sf_EGSDeviceUnhang(void)
-{
-    fprintf(stderr, "Untranslated native boundary sub_800D86C4 (SCUS_942.40)\n");
-    abort();
-}
-
 /* Verified canonical sf_EGSAnimHideDetailDef is retained in recovered/main_b_guest.c. */
 
 void sf_EGSDebugAssert(sint8 a1, uint32 a2, uint32 a3, sint32 a4)
@@ -5390,12 +5367,6 @@ sint32 sf_EGSGeometry_GetBoundingBox(uint32 a1, sint32 a2, uint32 a3)
     for (axis = 0u; axis < 4u; ++axis)
         sf_character_event_write(a3 + 16u + 4u * axis, maximum[axis], 4u);
     return 0;
-}
-
-uint32 sf_EGSGeometry_GetBoxPoints(void)
-{
-    fprintf(stderr, "Untranslated native boundary sub_800E29B0 (SCUS_942.40)\n");
-    abort();
 }
 
 uint32 sf_SsSepPause(void)
@@ -5525,8 +5496,7 @@ uint32 sub_80146DE8(void)
 
 uint32 sub_80017DD4(void)
 {
-    fprintf(stderr, "Untranslated native boundary sub_80017DD4 (SCUS_942.40)\n");
-    abort();
+    return (uint32)sf_iLevelAddingObjectiveMsgDelayed();
 }
 
 uint32 sub_80017E18(void)

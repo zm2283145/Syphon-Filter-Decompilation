@@ -201,3 +201,28 @@ void EGSDisplayInfraredOn(SfInfraredPacket *packet, int32_t mode)
     }
     gImagePtr = 0;
 }
+
+int32_t EGSDisplayDeleteAnim(uint8_t *display, uint8_t *animation)
+{
+    uint32_t flags;
+    uint32_t active;
+
+    if (*(uint32_t *)(display + 20) == 0u) {
+        if (animation == 0)
+            return 1;
+        flags = *(uint32_t *)((uintptr_t)*(uint32_t *)(animation + 16) + 40u);
+        if (*(uint32_t *)animation != 0u) {
+            if (flags & 0x400000u) {
+                goto find_active;
+                do {
+                    EGSDisplayHAStop((int32_t)(uintptr_t)animation, *(int16_t *)((uintptr_t)active + 4));
+                find_active:
+                    active = (uint32_t)EGSDisplayGetHA((int32_t)(uintptr_t)animation, -1);
+                } while (active != 0u);
+            }
+            EGSListRemove((uint32_t *)(display + 140), *(uint32_t *)animation);
+            *(uint32_t *)animation = 0u;
+        }
+    }
+    return 0;
+}

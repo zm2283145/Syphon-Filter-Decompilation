@@ -319,7 +319,7 @@ void EGSFrameSetLocalAxes(void *frame, void *relative, int32_t *x, int32_t *y, i
     m[2] = z[0];
     m[5] = z[1];
     m[8] = z[2];
-    EGSFrameSetRotationMatrix(frame, relative, m);
+    EGSFrameSetRotationMatrix(frame, relative, (SfMatrix32 *)m);
 }
 
 int32_t EGSTextureLoad(uint8_t *texture)

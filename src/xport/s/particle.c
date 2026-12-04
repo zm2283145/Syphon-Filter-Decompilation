@@ -33,7 +33,6 @@ __declspec(noreturn) void sf_draft_unbound_stack_field(uint32 function, uint32 o
 #include "game_draft.h"
 /* TODO Resolve exact missing SDK declarations and adapters */
 
-extern uint32 sf_EGSGeometry_GetBoxPoints();
 extern uint32 sf_VSyncCallback();
 
 extern uint32 sf_GsInitCoordinate2(uint32 parent, uint32 output);

@@ -92,7 +92,7 @@ SF_API extern char SfCountdownText[]; /* AUTHORED name */
 SF_API extern char *gCountdownFmt[];
 SF_API extern uint8_t SfInterfaceAnimating; /* AUTHORED name */
 SF_API extern int32_t SfInterfaceMode; /* AUTHORED name */
-SF_API extern int32_t gInterfaceCurrentModeWord; /* AUTHORED name */
+#define gInterfaceCurrentModeWord (gInterfaceCurrentMode[0])
 SF_API extern uint32_t SfCASPendingList; /* AUTHORED name */
 SF_API extern int32_t gPlayerOffsetWords[]; /* AUTHORED name */
 SF_API extern int32_t SfSongHandles[]; /* AUTHORED name */
@@ -253,6 +253,10 @@ SF_API extern uint8_t SfFireLightBlastMark; /* AUTHORED name */
 SF_API extern uint8_t SfFireLight[48]; /* AUTHORED name */
 SF_API extern int32_t SfFireLightPos[4]; /* AUTHORED name */
 SF_API extern int32_t gObjectiveAddedMsg;
+SF_API extern uint8_t SfDemoWindowId; /* AUTHORED name */
+SF_API extern int16_t SfQueuedXaFieldB0; /* AUTHORED name */
+SF_API extern int16_t SfQueuedXaFieldB2; /* AUTHORED name */
+SF_API extern int16_t SfQueuedXaFieldB4; /* AUTHORED name */
 SF_API void SYSGameInit(void);
 SF_API void SYSCameraInit(void);
 SF_API void * LevelSetEOLCallback(void * callback);
@@ -645,5 +649,22 @@ SF_API void MovementGobjTeleport(uint8_t *gobj, void *position, void *direction,
 SF_API void MovementGobjTeleport_ByXZLookAtPoint(uint8_t *gobj, SfTransformVector4 *position, SfTransformVector4 *lookAt, int32_t roll);
 SF_API int32_t SfObjectStartSong(int32_t channel, int32_t song, uint8_t *gobj);
 SF_API uint32_t SfObjectStopSong(uint32_t kind, uint8_t *gobj);
+SF_API int32_t InterfaceSetMode(int32_t mode);
+SF_API uint32_t iCASRequest(uint8_t *queue, int32_t action);
+SF_API int32_t ObjectSoundBlockInit(uint32_t *block);
+SF_API uint32_t iAnimateFrameSaveOffLocalMatrix(const uint8_t *frame, uint8_t *output);
+SF_API void SysSoundClearQueuedInterrupt(void);
+SF_API int32_t SysHalt(uint8_t mode);
+SF_API int32_t iJoystickFadeCB(void);
+SF_API void EGSDeviceControllerVibrate(int32_t port, int32_t small, int32_t large);
+SF_API void SysStopAllSongs(void);
+SF_API void SysStopSound(void);
+SF_API int32_t TextInitialize(int32_t mode);
+SF_API void iSysCloseWindows(void);
+SF_API void iSndQueueXACB(void);
+SF_API void iLevelAddingObjectiveMsgDelayed(int32_t argument);
+SF_API uint32_t iAnimateFrameRestoreLocalMatrix(uint8_t *frame, SfTransformMatrix *saved, SfTransformMatrix *current);
+SF_API int32_t iCameraScale(uint32_t *camera);
+SF_API int32_t NPCPickRandomPoint(uint8_t *points, int32_t current, int32_t previous);
 
 #endif

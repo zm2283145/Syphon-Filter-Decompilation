@@ -429,7 +429,7 @@ LABEL_31:
                 v75 = *(__int16 *)v70;
                 if (v75 != (*SF_DRAFT_PTR(sint32, SF_ADDR_gPlayerOffset)) && v75 >= 0 && v75 < (*SF_DRAFT_PTR(sint32, SF_ADDR_gLevelGameObjCount)))
                 {
-                    sub_800C8218(v120, sf_draft_guest_address(v73));
+                    sf_EGSDisplayDeleteAnim(v120, sf_draft_guest_address(v73));
                     if ((*SF_DRAFT_PTR(_BYTE, (v72 + 35)) & 8) != 0)
                         *SF_DRAFT_PTR(_BYTE, (v72 + 35)) = *SF_DRAFT_PTR(_BYTE, (v72 + 35)) & 0xF7 | 2;
                 }

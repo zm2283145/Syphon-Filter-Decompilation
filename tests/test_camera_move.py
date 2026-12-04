@@ -36,11 +36,12 @@ def test_movement_commands_against_original(move_contract_native, sandbox, build
     assert image['sha256'] == MANIFEST['prototype_exe_sha256' if prototype else 'retail_exe_sha256']
     key, symbol_key = ('prototype', 'prototype') if prototype else ('retail', 'address')
     caller, entry = FUNCTIONS[name], int(FUNCTIONS[name][key], 16)
+    dependency_names = ['sub_80018CFC', 'sub_80018D68', 'sub_80018C6C']
     bindings = {f['name']: f for f in MATCHING['external_functions']}
     bindings.update({f['name']: dict(f, prototype=FUNCTIONS[f['name']]['prototype'])
-                     for f in MATCHING['functions']})
+                     for f in MATCHING['functions'] if f['name'] in dependency_names})
     dependencies = {name: int(bindings[name][symbol_key], 16)
-                    for name in ['sub_80018CFC', 'sub_80018D68', 'sub_80018C6C']}
+                    for name in dependency_names}
     table_address = 0x8001019c if prototype else 0x80010178
     table_offset = table_address - image['load']
     table = image['data'][table_offset:table_offset+32]

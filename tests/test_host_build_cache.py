@@ -8,7 +8,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from host_build_cache import LibraryCache, input_key
-from build_host import write_generated
+from build_host import run_msvc_link, write_generated
 
 
 def example(root):
@@ -186,3 +186,22 @@ def test_unchanged_generated_translation_unit_is_not_rewritten(tmp_path):
     assert path.stat().st_mtime_ns == before
     write_generated(path, 'new authored input\n')
     assert path.read_text() == 'new authored input\n'
+
+
+def test_msvc_link_uses_a_response_file_for_long_object_lists(tmp_path, monkeypatch):
+    import subprocess
+    import build_host
+
+    objects = [str(tmp_path / ('long owned workspace ' * 5) / f'unit_{i}.obj') for i in range(300)]
+    arguments = ['/nologo', '/DLL', '/OUT:' + str(tmp_path / 'authored library.dll'),
+                 *objects, str(tmp_path / 'authored imports.lib')]
+    assert len(subprocess.list2cmdline(arguments)) > 32767
+    calls = []
+    monkeypatch.setattr(build_host.subprocess, 'run', lambda args, **kwargs: calls.append((args, kwargs)))
+    environment = {'PATH': 'pinned compiler'}
+    run_msvc_link(tmp_path / 'link.exe', arguments, tmp_path, environment)
+    command, options = calls[0]
+    assert command == [str(tmp_path / 'link.exe'), '@' + str(tmp_path / 'link.rsp')]
+    assert options == dict(cwd=build_host.ROOT, env=environment, check=True)
+    assert (tmp_path / 'link.rsp').read_text().splitlines() == [
+        subprocess.list2cmdline([argument]) for argument in arguments]

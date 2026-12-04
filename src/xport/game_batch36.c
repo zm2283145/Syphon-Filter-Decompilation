@@ -4,7 +4,6 @@ __declspec(noreturn) void sf_draft_unbound_stack_field(uint32 function, uint32 o
 #include "game_draft.h"
 /* TODO Resolve exact missing SDK declarations and adapters */
 
-extern uint32 sf_EGSGeometry_GetBoxPoints();
 extern uint32 sf_VSyncCallback();
 
 extern uint32 sf_GsInitCoordinate2(uint32 parent, uint32 output);
@@ -1015,7 +1014,7 @@ sint32 sub_80045138(void)
                     *v1 = -1;
                     v12 = *v11;
                 LABEL_15:
-                    sub_800C8218(v12, v4);
+                    sf_EGSDisplayDeleteAnim(v12, v4);
                 }
             }
         }

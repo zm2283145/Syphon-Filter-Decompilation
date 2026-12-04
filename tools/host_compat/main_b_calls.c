@@ -27,10 +27,46 @@ SF_TEST_EXPORT uint32_t sf_test_main_b_calls(void) { return main_b_calls; }
 int32_t DrawSync(int32_t mode) { (void)mode; main_b_calls++; return 0; }
 void PadStopCom(void) { main_b_calls++; }
 void SsUtSetReverbDepth(int16_t left, int16_t right) { (void)left; (void)right; main_b_calls++; }
-int32_t EGSFrameSetRotationMatrix(void *frame, void *reference, void *matrix) { (void)frame; (void)reference; (void)matrix; main_b_calls++; return 0; }
-int32_t EGSFrameSetMatrix(void *frame, void *reference, void *matrix) { (void)frame; (void)reference; (void)matrix; main_b_calls++; return 0; }
 void SoundSeqCallback(int32_t a, int32_t b, int32_t c) { (void)a; (void)b; (void)c; main_b_calls++; }
 void EGSDisplayDraw(void) { main_b_calls++; }
+/* Host-side SDK dependencies for the retail box corner calculation. */
+SfRotAngles *ApplyMatrixSV(SfMatrix32 *matrix, SfRotAngles *input, SfRotAngles *output)
+{
+    const int16_t vector[3] = {input->vx, input->vy, input->vz};
+    int16_t result[3];
+    int row, axis;
+    for (row = 0; row < 3; ++row) {
+        SfVectorProduct64 sum = 0;
+        for (axis = 0; axis < 3; ++axis)
+            sum += (SfVectorProduct64)(int16_t)matrix->rotation[3 * row + axis] * vector[axis];
+        sum >>= 12;
+        result[row] = (int16_t)(sum > 32767 ? 32767 : sum < -32768 ? -32768 : sum);
+    }
+    output->vx = result[0];
+    output->vy = result[1];
+    output->vz = result[2];
+    return output;
+}
+
+SfMatrix32 *ScaleMatrix(SfMatrix32 *matrix, SfRotVec *scale)
+{
+    const uint32_t factor[3] = {(uint32_t)scale->vx, (uint32_t)scale->vy, (uint32_t)scale->vz};
+    int32_t shifted = 0;
+    int component;
+    for (component = 0; component < 9; ++component) {
+        uint32_t rotation = (uint32_t)(int32_t)(int16_t)matrix->rotation[component];
+        shifted = (int32_t)(rotation * factor[component % 3]) >> 12;
+        matrix->rotation[component] = (uint16_t)shifted;
+    }
+    matrix->padding_12 = (uint16_t)((uint32_t)shifted >> 16);
+    return matrix;
+}
+int32_t lastCounterTick;
+uint8_t HANG;
+int32_t HANGra;
+int32_t HANGsp;
+int32_t HANGpc;
+int32_t lastCounterTickSort;
 int16_t gStereoMode;
 void SsSetMono(void) { (void)sf_draft_call(0x800FDB74u, 0u, 0); }
 void SsSetStereo(void) { (void)sf_draft_call(0x800FDB84u, 0u, 0); }
@@ -144,8 +180,6 @@ static void main_b_record(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32
 }
 sint32 sf_DrawSync(sint32 mode) { main_b_record((uint32)mode, 0, 0, 0, 0); return 0; }
 sint32 sf_SsUtSetReverbDepth(sint16 left, sint16 right) { main_b_record((uint32)(sint32)left, (uint32)(sint32)right, 0, 0, 0); return 0; }
-sint32 sf_EGSFrameSetRotationMatrix(sint32 a1, uint32 a2, uint32 a3) { main_b_record((uint32)a1, a2, a3, 0, 0); return 7; }
-sint32 sf_EGSFrameSetMatrix(uint32 a1, uint32 a2, sint32 a3) { main_b_record(a1, a2, (uint32)a3, 0, 0); return 7; }
 sint32 sub_800C4B1C(sint16 a1, sint32 a2, sint32 a3) { main_b_record((uint32)(sint32)a1, (uint32)a2, (uint32)a3, 0, 0); return 0; }
 /* Exported trampolines so tests can drive the native reconstructions. */
 SF_TEST_EXPORT void sf_test_main_b_tile1(uint32_t *packet, uint32_t color, uint32_t xy) { EGSDisplayBuildTile1(packet, color, xy); }
@@ -160,7 +194,7 @@ SF_TEST_EXPORT int32_t sf_test_main_b_native(uint32_t which)
     case 3: return EGSFrameRotateLocalYXZ(scratch, scratch);
     case 4: return EGSFrameSetRotationLocalYXZ(scratch, scratch);
     case 5: return EGSFrameSetIdentityRotationMatrix(scratch, scratch);
-    case 6: return EGSFrameSetIdentityMatrix(scratch, scratch);
+    case 6: return EGSFrameSetIdentityMatrix(scratch, 0);
     case 7: return EGSGeometry_ReverseTransformPoint(scratch, scratch, scratch);
     case 8: return EGSDeviceControllerStop();
     case 9: ResetMIDICallback(); return 0;

@@ -719,7 +719,7 @@ int32_t EGSFrameAddNode(void *frame, void *parent)
         mat.t[0] = ((Mat *)frame)->t[0];
         mat.t[1] = -((Mat *)frame)->t[1];
         mat.t[2] = ((Mat *)frame)->t[2];
-        EGSFrameSetMatrix(frame, 0, &mat);
+        EGSFrameSetMatrix(frame, 0, (SfMatrix32 *)&mat);
     }
     return 0;
 }
@@ -747,4 +747,212 @@ int32_t EGSGeometry_VectorProjectOnUnitVector(const int32_t *vector, SfFixVector
     output->y = EGSMathFIXMul(unit->y, dot);
     output->z = EGSMathFIXMul(unit->z, dot);
     return 0;
+}
+
+int32_t EGSGeometry_ReverseTransformSegment(const uint8_t *segment, const SfFrame *matrix, uint8_t *output)
+{
+    SfMatrix32 inverse;
+    SfVector3 *origin = (SfVector3 *)output;
+
+    EGSMath_MatrixInvert(matrix, &inverse);
+    ApplyMatrixLV(&inverse, (const SfVector3 *)segment, origin);
+    origin->word[0] += inverse.translation[0];
+    origin->word[1] += inverse.translation[1];
+    origin->word[2] += inverse.translation[2];
+    ApplyMatrixLV(&inverse, (const SfVector3 *)(segment + 16), (SfVector3 *)(output + 16));
+    return 1;
+}
+
+int32_t EGSGeometry_TransformLine(const uint8_t *input, SfMatrix32 *matrix, uint8_t *output)
+{
+    sfTransformOriginDirection(input, matrix, output);
+    return 0;
+}
+
+int32_t EGSGeometry_ReverseTransformLine(const uint8_t *input, const SfFrame *matrix, uint8_t *output)
+{
+    EGSGeometry_ReverseTransformSegment(input, matrix, output);
+    return 0;
+}
+
+int32_t EGSGeometry_TransformRay(const uint8_t *input, SfMatrix32 *matrix, uint8_t *output)
+{
+    sfTransformOriginDirection(input, matrix, output);
+    return 0;
+}
+
+int32_t EGSGeometry_ReverseTransformRay(const uint8_t *input, const SfFrame *matrix, uint8_t *output)
+{
+    EGSGeometry_ReverseTransformSegment(input, matrix, output);
+    return 0;
+}
+
+int32_t EGSGeometry_GetBoxPoints(int32_t *box, SfRotAngles *points, SfMatrix32 *matrix)
+{
+    SfRotVec size;
+    SfMatrix32 m;
+    SfRotVec col;
+    SfRotAngles *p;
+    int i;
+
+    if (box == 0 || points == 0)
+        return 1;
+    points[0].vx = box[0];
+    points[0].vy = box[1];
+    points[0].vz = box[2];
+    if (matrix != 0) {
+        ApplyMatrixSV(matrix, points, points);
+        points[0].vx += matrix->translation[0];
+        points[0].vy += matrix->translation[1];
+        points[0].vz += matrix->translation[2];
+        size.vx = (int32_t)((uint32_t)box[4] - (uint32_t)box[0]);
+        size.vy = (int32_t)((uint32_t)box[5] - (uint32_t)box[1]);
+        size.vz = (int32_t)((uint32_t)box[6] - (uint32_t)box[2]);
+        m = *matrix;
+        ScaleMatrix(&m, &size);
+    } else {
+        m = gEGSIdentityMatrix;
+        size.vx = (int32_t)((uint32_t)box[4] - (uint32_t)box[0]);
+        size.vy = (int32_t)((uint32_t)box[5] - (uint32_t)box[1]);
+        size.vz = (int32_t)((uint32_t)box[6] - (uint32_t)box[2]);
+        m.rotation[0] = size.vx;
+        m.rotation[4] = size.vy;
+        m.rotation[8] = size.vz;
+    }
+    for (i = 1; i < 8; i++) {
+        p = &points[i];
+        *p = *points;
+        if (i & 1) {
+            col.vx = (int16_t)m.rotation[0];
+            col.vy = (int16_t)m.rotation[3];
+            col.vz = (int16_t)m.rotation[6];
+            p->vx += col.vx;
+            p->vy += col.vy;
+            p->vz += col.vz;
+        }
+        if (i & 2) {
+            col.vx = (int16_t)m.rotation[1];
+            col.vy = (int16_t)m.rotation[4];
+            col.vz = (int16_t)m.rotation[7];
+            p->vx += col.vx;
+            p->vy += col.vy;
+            p->vz += col.vz;
+        }
+        if (i & 4) {
+            col.vx = (int16_t)m.rotation[2];
+            col.vy = (int16_t)m.rotation[5];
+            col.vz = (int16_t)m.rotation[8];
+            p->vx += col.vx;
+            p->vy += col.vy;
+            p->vz += col.vz;
+        }
+    }
+    return 0;
+}
+
+int32_t EGSFrameSetMatrix(SfFrame *frame, SfMatrix32 *parent_matrix, SfMatrix32 *m)
+{
+    SfMatrix32 inv;
+    SfMatrix32 tmp;
+    SfFrameMatrixNode *node;
+    int32_t ret;
+
+    if (frame == 0)
+        return 24;
+    m->rotation[1] = -m->rotation[1];
+    m->rotation[3] = -m->rotation[3];
+    m->rotation[5] = -m->rotation[5];
+    m->rotation[7] = -m->rotation[7];
+    m->translation[1] = 0u - m->translation[1];
+    node = (SfFrameMatrixNode *)(uintptr_t)frame->node;
+    if (node != 0) {
+        if ((uintptr_t)parent_matrix == node->parent) {
+            node->matrix = *m;
+        } else if (parent_matrix == 0 && node->parent != 0) {
+            EGSMath_MatrixInvert((const SfFrame *)(uintptr_t)node->parent, &inv);
+            CompMatrixLV(&inv, (const SfFrame *)m, (SfMatrix32 *)(uintptr_t)frame->node);
+        } else if (parent_matrix != 0 && node->parent == 0) {
+            CompMatrixLV(parent_matrix, (const SfFrame *)m, (SfMatrix32 *)node);
+        } else {
+            CompMatrixLV(parent_matrix, (const SfFrame *)m, &tmp);
+            EGSMath_MatrixInvert((const SfFrame *)(uintptr_t)((SfFrameMatrixNode *)(uintptr_t)frame->node)->parent, &inv);
+            CompMatrixLV(&inv, (const SfFrame *)&tmp, (SfMatrix32 *)(uintptr_t)frame->node);
+        }
+        ((SfFrameMatrixNode *)(uintptr_t)frame->node)->dirty_2c = 1;
+    } else if (parent_matrix != 0) {
+        CompMatrixLV(parent_matrix, (const SfFrame *)m, (SfMatrix32 *)frame);
+    } else {
+        *(SfMatrix32 *)frame = *m;
+    }
+    ret = 0;
+    m->rotation[1] = -m->rotation[1];
+    m->rotation[3] = -m->rotation[3];
+    m->rotation[5] = -m->rotation[5];
+    m->rotation[7] = -m->rotation[7];
+    m->translation[1] = 0u - m->translation[1];
+    return ret;
+}
+int32_t EGSFrameSetRotationMatrix(SfFrame *frame, SfMatrix32 *parent, SfMatrix32 *m)
+{
+    SfMatrix32 inv;
+    SfMatrix32 tmp;
+    SfFrameMatrixNode *node;
+    int32_t ret;
+
+    if (frame == 0)
+        return 24;
+    m->rotation[1] = -m->rotation[1];
+    m->rotation[3] = -m->rotation[3];
+    m->rotation[5] = -m->rotation[5];
+    m->rotation[7] = -m->rotation[7];
+    m->translation[1] = 0u - m->translation[1];
+    node = (SfFrameMatrixNode *)(uintptr_t)frame->node;
+    if (node != 0) {
+        if ((uintptr_t)parent == node->parent) {
+            node->matrix.rotation[0] = m->rotation[0];
+            ((SfFrameMatrixNode *)(uintptr_t)frame->node)->matrix.rotation[1] = m->rotation[1];
+            ((SfFrameMatrixNode *)(uintptr_t)frame->node)->matrix.rotation[2] = m->rotation[2];
+            ((SfFrameMatrixNode *)(uintptr_t)frame->node)->matrix.rotation[3] = m->rotation[3];
+            ((SfFrameMatrixNode *)(uintptr_t)frame->node)->matrix.rotation[4] = m->rotation[4];
+            ((SfFrameMatrixNode *)(uintptr_t)frame->node)->matrix.rotation[5] = m->rotation[5];
+            ((SfFrameMatrixNode *)(uintptr_t)frame->node)->matrix.rotation[6] = m->rotation[6];
+            ((SfFrameMatrixNode *)(uintptr_t)frame->node)->matrix.rotation[7] = m->rotation[7];
+            ((SfFrameMatrixNode *)(uintptr_t)frame->node)->matrix.rotation[8] = m->rotation[8];
+        } else if (parent == 0 && node->parent != 0) {
+            TransposeMatrix((SfMatrix32 *)(uintptr_t)node->parent, &inv);
+            inv.translation[0] = ((SfMatrix32 *)(uintptr_t)((SfFrameMatrixNode *)(uintptr_t)frame->node)->parent)->translation[0];
+            inv.translation[1] = ((SfMatrix32 *)(uintptr_t)((SfFrameMatrixNode *)(uintptr_t)frame->node)->parent)->translation[1];
+            inv.translation[2] = ((SfMatrix32 *)(uintptr_t)((SfFrameMatrixNode *)(uintptr_t)frame->node)->parent)->translation[2];
+            MulMatrix0(&inv, m, (SfMatrix32 *)(uintptr_t)frame->node);
+        } else if (parent != 0 && node->parent == 0) {
+            MulMatrix0(parent, m, (SfMatrix32 *)node);
+        } else {
+            MulMatrix0(parent, m, &tmp);
+            TransposeMatrix((SfMatrix32 *)(uintptr_t)((SfFrameMatrixNode *)(uintptr_t)frame->node)->parent, &inv);
+            inv.translation[0] = ((SfMatrix32 *)(uintptr_t)((SfFrameMatrixNode *)(uintptr_t)frame->node)->parent)->translation[0];
+            inv.translation[1] = ((SfMatrix32 *)(uintptr_t)((SfFrameMatrixNode *)(uintptr_t)frame->node)->parent)->translation[1];
+            inv.translation[2] = ((SfMatrix32 *)(uintptr_t)((SfFrameMatrixNode *)(uintptr_t)frame->node)->parent)->translation[2];
+            MulMatrix0(&inv, &tmp, (SfMatrix32 *)(uintptr_t)frame->node);
+        }
+        ((SfFrameMatrixNode *)(uintptr_t)frame->node)->dirty_2c = 1;
+    } else if (parent != 0) {
+        MulMatrix0(parent, m, (SfMatrix32 *)frame);
+    } else {
+        ((SfMatrix32 *)frame)->rotation[0] = m->rotation[0];
+        ((SfMatrix32 *)frame)->rotation[1] = m->rotation[1];
+        ((SfMatrix32 *)frame)->rotation[2] = m->rotation[2];
+        ((SfMatrix32 *)frame)->rotation[3] = m->rotation[3];
+        ((SfMatrix32 *)frame)->rotation[4] = m->rotation[4];
+        ((SfMatrix32 *)frame)->rotation[5] = m->rotation[5];
+        ((SfMatrix32 *)frame)->rotation[6] = m->rotation[6];
+        ((SfMatrix32 *)frame)->rotation[7] = m->rotation[7];
+        ((SfMatrix32 *)frame)->rotation[8] = m->rotation[8];
+    }
+    ret = 0;
+    m->rotation[1] = -m->rotation[1];
+    m->rotation[3] = -m->rotation[3];
+    m->rotation[5] = -m->rotation[5];
+    m->rotation[7] = -m->rotation[7];
+    m->translation[1] = 0u - m->translation[1];
+    return ret;
 }

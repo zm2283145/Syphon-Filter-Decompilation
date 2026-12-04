@@ -1175,7 +1175,7 @@ uint32 sub_8002F5D8(sint32 mode)
             }
             else
                 return 2u;
-            sub_800C8218((sint32)first, (sint32)second);
+            sf_EGSDisplayDeleteAnim((sint32)first, (sint32)second);
         }
     }
     if ((uint32)mode < 3u)

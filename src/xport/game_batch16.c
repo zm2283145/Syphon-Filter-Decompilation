@@ -342,7 +342,7 @@ sint32 sub_80045F84(sint32 a1, uint32 a2)
                 v11 = SF_DRAFT_PTR(int, (*SF_DRAFT_PTR(uint32, SF_ADDR_gCamera)));
                 *v8 = (-1);
                 *SF_DRAFT_PTR(_DWORD, (v9 + 12)) = 0;
-                sub_800C8218((*v11), v9);
+                sf_EGSDisplayDeleteAnim((*v11), v9);
                 v6 += 9;
                 goto LABEL_16;
             }
@@ -392,7 +392,7 @@ sint32 sub_80045F84(sint32 a1, uint32 a2)
                 v22 = SF_DRAFT_PTR(int, (*SF_DRAFT_PTR(uint32, SF_ADDR_gCamera)));
                 *v8 = (-1);
                 *SF_DRAFT_PTR(_DWORD, (v9 + 12)) = 0;
-                sub_800C8218((*v22), v9);
+                sf_EGSDisplayDeleteAnim((*v22), v9);
             }
             *SF_DRAFT_PTR(_BYTE, (76 * *SF_DRAFT_PTR(__int16, (a1 + 2)) + (*SF_DRAFT_PTR(uint32, SF_ADDR_gameObjectsInfo)) + 36)) = 0;
         }

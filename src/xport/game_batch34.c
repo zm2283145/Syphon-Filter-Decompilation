@@ -51,10 +51,10 @@ sint32 sub_80081E20(uint32 a1)
     int result;
 
     v2 = (*SF_DRAFT_PTR(uint32, SF_ADDR_gSniperCam));
-    sub_800C8218((*SF_DRAFT_PTR(uint32, (*SF_DRAFT_PTR(uint32, SF_ADDR_gCamera)))), sf_draft_guest_address(a1_view));
+    sf_EGSDisplayDeleteAnim((*SF_DRAFT_PTR(uint32, (*SF_DRAFT_PTR(uint32, SF_ADDR_gCamera)))), sf_draft_guest_address(a1_view));
     result = *a1_view;
     if (*a1_view)
-        return sub_800C8218(v2, sf_draft_guest_address(a1_view));
+        return sf_EGSDisplayDeleteAnim(v2, sf_draft_guest_address(a1_view));
     return result;
 }
 
@@ -354,19 +354,10 @@ sint32 sf_EGSMathFIXMul(sint32 left, sint32 right)
     return (sint32)(0u - scaled);
 }
 
-uint32 sub_80083584(uint32 a1)
+uint32 sub_80083584(uint32 handle)
 {
     FUNCTION_MARKER(0x80083584u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-
-    int *v1;
-    int *result;
-
-    v1 = &SF_DRAFT_PTR(uint32, 0x80120A98u)[7 * (uint8)a1];
-    result = 0;
-    if ((uint8)(a1 >> 8) == *((uint8 *)v1 + 21))
-        return (uint8)a1 < 0x28u ? sf_draft_guest_address(v1) : 0;
-    return sf_draft_guest_address(result);
+    return sf_SfTextLookupStringHandle((uint16)handle);
 }
 
 /* sf_NPCInitData moved to s/npc.c. */

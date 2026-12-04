@@ -38,7 +38,9 @@ def test_activation_and_real_callee_chains(default_mode_contract_native, sandbox
     key = 'prototype' if prototype else 'retail'
     symbol_key = 'prototype' if prototype else 'address'
     assert image['gp'] == int(MATCHING['prototype_global_pointer' if prototype else 'global_pointer'], 16)
-    symbols = {s['name']: s for s in MATCHING['global_symbols']}
+    all_symbols = {s['name']: s for s in MATCHING['global_symbols']}
+    symbols = {name: all_symbols[name]
+               for name in ('gCamera', 'gCameraList', 'sf_game_camera_control')}
     caller = FUNCTIONS[name]
     entry = int(caller[key], 16)
     default_entry = int(FUNCTIONS['GameCameraSetModeDefault'][key], 16)

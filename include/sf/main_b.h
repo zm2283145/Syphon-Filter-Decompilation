@@ -46,8 +46,16 @@ int32_t EGSMath_VectorApplyReverseMatrix(void *a, void *b, void *c);
 int32_t EGSDisplayHAStart3(void *a, void *b, int32_t c, int32_t d, int32_t e);
 int32_t EGSFrameRotateYXZ(void *frame, void *reference, void *angles);
 int32_t EGSFrameSetRotationYXZ(void *frame, void *reference, void *angles);
-int32_t EGSFrameSetRotationMatrix(void *frame, void *reference, void *matrix);
-int32_t EGSFrameSetMatrix(void *frame, void *reference, void *matrix);
+/* Matrix node prefix observed by the frame matrix setters. */
+typedef struct SfFrameMatrixNode {
+    SfMatrix32 matrix;
+    SfAddress parent;
+    uint8_t unknown_24[8];
+    uint8_t dirty_2c;
+} SfFrameMatrixNode;
+
+SF_API int32_t EGSFrameSetRotationMatrix(SfFrame *frame, SfMatrix32 *reference, SfMatrix32 *matrix);
+SF_API int32_t EGSFrameSetMatrix(SfFrame *frame, SfMatrix32 *reference, SfMatrix32 *matrix);
 void SoundSeqCallback(int32_t a, int32_t b, int32_t c);
 void EGSFaceListInit(void *list, int32_t count);
 void EGSDisplayPacketAreaFree(void);
@@ -477,7 +485,7 @@ int32_t LoadImage(SfClearRect *rect, uint32_t *pixels);
 void EGSDisplayQueueInterrupt(uint32_t callback, int32_t delay, uint32_t argument);
 void EGSDisplayHAnimate(uint8_t *display, uint8_t *object, int32_t a2);
 int32_t EGSDisplayGetSectorBox(int16_t *definition, int32_t *box);
-int32_t EGSMath_VectorModulus(void *vector, int32_t *modulus);
+SF_API int32_t EGSMath_VectorModulus(void *vector, int32_t *modulus);
 int32_t EGSFrameAddNode(void *frame, void *parent);
 int32_t EGSGeometry_VectorReverseRotateYXZ(int32_t *vector, int32_t *angles, int32_t *output);
 int32_t iFriendlySolveForYOn2dLine(int32_t x1, int32_t y1, int32_t dx, int32_t dy, int32_t x);
@@ -579,7 +587,7 @@ void egsDisplaySetupDamage(uint32_t *flags, uint8_t *hmd);
 int32_t EGSDisplaySortSmallHMD(uint32_t *flags, void *ot, void *pri, uint8_t *hmd);
 int32_t EGSDisplaySortHMD(uint32_t *flags, void *ot, void *pri, uint8_t *hmd);
 int GetTPage(int tp, int abr, int x, int y);
-void EGSDisplayHASetCurrentFrame(void *animation, int32_t anim, int32_t frame);
+SF_API int32_t EGSDisplayHASetCurrentFrame(uint8_t *display, int32_t id, uint32_t frame);
 int32_t EGSAnimSimpleCreate(SfAddress model, SfAddress source, uint32_t flags, uint8_t **out);
 int32_t DoSortHMD(uint32_t *flags, void *ot, void *pri, uint8_t *hmd);
 int32_t EGSTextureCreateSprite(uint8_t *tex, uint8_t *spr, int x, int y, int16_t w, uint16_t h);
@@ -854,4 +862,45 @@ int32_t GetStereoMode(void);
 int16_t GetSoundVol(void *block, int16_t index, int16_t which);
 int16_t GetSoundVolByID(int32_t id, int16_t index, int16_t which);
 int16_t GetSoundVolByNum(uint32_t bank, int16_t index, int16_t which);
+void SetSoundVol(int32_t, int32_t, int32_t, int32_t, int32_t);
+void SetSoundPan(int32_t, int32_t, int32_t, int32_t, int32_t);
+void SetSoundVolByID(int32_t id, int16_t sound, int16_t value, int16_t duration, int16_t mode);
+void SetSoundVolByNum(uint32_t bank, int16_t sound, int16_t value, int16_t duration, int16_t mode);
+void SetSoundPanByID(int32_t id, int16_t sound, int16_t value, int16_t duration, int16_t mode);
+void SetSoundPanByNum(uint32_t bank, int16_t sound, int16_t value, int16_t duration, int16_t mode);
+extern int32_t lastCounterTick;
+extern uint8_t HANG;
+extern int32_t HANGra;
+extern int32_t HANGsp;
+extern int32_t HANGpc;
+extern int32_t lastCounterTickSort;
+int32_t EGSDeviceUnhang(void);
+static inline void sfTransformOriginDirection(const uint8_t *input, SfMatrix32 *matrix, uint8_t *output)
+{
+    SfVector3 *origin = (SfVector3 *)output;
+    ApplyMatrixLV(matrix, (const SfVector3 *)input, origin);
+    origin->word[0] += matrix->translation[0];
+    origin->word[1] += matrix->translation[1];
+    origin->word[2] += matrix->translation[2];
+    ApplyMatrixLV(matrix, (const SfVector3 *)(input + 16), (SfVector3 *)(output + 16));
+}
+
+int32_t EGSGeometry_ReverseTransformSegment(const uint8_t *segment, const SfFrame *matrix, uint8_t *output);
+int32_t EGSGeometry_TransformLine(const uint8_t *input, SfMatrix32 *matrix, uint8_t *output);
+int32_t EGSGeometry_ReverseTransformLine(const uint8_t *input, const SfFrame *matrix, uint8_t *output);
+int32_t EGSGeometry_TransformRay(const uint8_t *input, SfMatrix32 *matrix, uint8_t *output);
+int32_t EGSGeometry_ReverseTransformRay(const uint8_t *input, const SfFrame *matrix, uint8_t *output);
+SfRotAngles *ApplyMatrixSV(SfMatrix32 *matrix, SfRotAngles *input, SfRotAngles *output);
+SfMatrix32 *ScaleMatrix(SfMatrix32 *matrix, SfRotVec *scale);
+SF_API int32_t EGSGeometry_GetBoxPoints(int32_t *box, SfRotAngles *points, SfMatrix32 *matrix);
+SF_API int32_t EGSDisplayDeleteAnim(uint8_t *display, uint8_t *animation);
+#ifdef SF_PS1_MATCHING
+extern int abs(int value);
+#define sfModulusAbs(x) abs(x)
+#else
+static inline int32_t sfModulusAbs(int32_t value)
+{
+    return value < 0 ? (int32_t)(0u - (uint32_t)value) : value;
+}
+#endif
 #endif

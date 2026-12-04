@@ -70,6 +70,10 @@ alternative preprocessor tokens or non-ASCII encoding inputs disable reuse.
 Library contents are hashed before reuse and concurrent builds share a lock.
 Unchanged generated bridge files retain their timestamps.
 
+Windows host linking uses an MSVC response file for the unchanged linker options,
+object list and libraries, avoiding the process command-line limit in long
+worktree paths.
+
 Keep ordinary shared macros on one line when possible. A continued macro
 activates the conservative line-splicing safeguard for the whole scanned
 header and disables host reuse. Batch22 folded two such macros into equivalent

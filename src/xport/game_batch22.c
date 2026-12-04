@@ -8,7 +8,6 @@ uint32 sub_8006D3C8();
 /* TODO Resolve external dependency signatures */
 uint32 sub_800224AC();
 uint32 sub_80070F74(uint32 entity);
-uint32 sf_EGSGeometry_GetBoxPoints();
 
 sint32 sub_800769CC(sint32 a1, uint32 a2, uint32 a3)
 {
@@ -1002,92 +1001,6 @@ sint32 sub_80072F84(uint32 a1, sint32 a2, sint32 a3, uint32 a4, uint32 a9, uint3
         }
     }
     return result;
-}
-
-static void sf_matrix_flip_axis(uint32 matrix)
-{
-    uint16 *halves = SF_DRAFT_PTR(uint16, matrix);
-    uint32 *words = SF_DRAFT_PTR(uint32, matrix);
-    uint16 second = halves[1], tenth = halves[5], sixth, fourteenth;
-    uint32 position;
-    halves[1] = (uint16)(0u - (uint32)second);
-    sixth = halves[3];
-    halves[5] = (uint16)(0u - (uint32)tenth);
-    position = words[6];
-    halves[3] = (uint16)(0u - (uint32)sixth);
-    fourteenth = halves[7];
-    words[6] = 0u - position;
-    halves[7] = (uint16)(0u - (uint32)fourteenth);
-}
-
-static void sf_matrix_copy_words(uint32 destination, uint32 source)
-{
-    uint32 *output = SF_DRAFT_PTR(uint32, destination);
-    uint32 *input = SF_DRAFT_PTR(uint32, source);
-    uint32 first, second, third, fourth;
-    first = input[0];
-    second = input[1];
-    third = input[2];
-    fourth = input[3];
-    output[0] = first;
-    output[1] = second;
-    output[2] = third;
-    output[3] = fourth;
-    first = input[4];
-    second = input[5];
-    third = input[6];
-    fourth = input[7];
-    output[4] = first;
-    output[5] = second;
-    output[6] = third;
-    output[7] = fourth;
-}
-
-sint32 sf_EGSFrameSetMatrix(uint32 a1, uint32 a2, sint32 a3)
-{
-    uint32 matrix = (uint32)a3, owner, parent;
-    uint32 inverse[8], composed[8];
-    FUNCTION_MARKER(0x800DC40Cu, "SCUS_942.40");
-    if (a1 == 0u)
-        return 24;
-    sf_matrix_flip_axis(matrix);
-    owner = r_u32(a1 + 32u);
-    if (owner != 0u)
-    {
-        parent = r_u32(owner + 32u);
-        if (a2 == parent)
-        {
-            sf_matrix_copy_words(owner, matrix);
-        }
-        else if (a2 != 0u && parent == 0u)
-        {
-            sf_CompMatrixLV(a2, matrix, owner);
-        }
-        else if (a2 == 0u && parent != 0u)
-        {
-            sf_EGSMath_MatrixInvert(parent, sf_draft_guest_address(inverse));
-            owner = r_u32(a1 + 32u);
-            sf_CompMatrixLV(sf_draft_guest_address(inverse), matrix, owner);
-        }
-        else
-        {
-            sf_CompMatrixLV(a2, matrix, sf_draft_guest_address(composed));
-            sf_EGSMath_MatrixInvert(r_u32(r_u32(a1 + 32u) + 32u), sf_draft_guest_address(inverse));
-            owner = r_u32(a1 + 32u);
-            sf_CompMatrixLV(sf_draft_guest_address(inverse), sf_draft_guest_address(composed), owner);
-        }
-        w_u8(r_u32(a1 + 32u) + 44u, 1u);
-    }
-    else if (a2 == 0u)
-    {
-        sf_matrix_copy_words(a1, matrix);
-    }
-    else
-    {
-        sf_CompMatrixLV(a2, matrix, a1);
-    }
-    sf_matrix_flip_axis(matrix);
-    return 0;
 }
 
 sint32 sub_80057BB4(sint32 a1, sint32 a2, sint32 a3, sint32 a4)

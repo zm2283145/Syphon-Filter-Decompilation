@@ -28,6 +28,12 @@ def write_generated(path, text):
     temporary.replace(path)
 
 
+def run_msvc_link(linker, arguments, directory, environment):
+    response = directory / 'link.rsp'
+    write_generated(response, '\n'.join(subprocess.list2cmdline([argument]) for argument in arguments) + '\n')
+    subprocess.run([str(linker), '@' + str(response)], cwd=ROOT, env=environment, check=True)
+
+
 def overlay_host_entries():
     """US overlay host selection stays separate from the core/prototype registry."""
     path = ROOT / 'config/overlay_matching.json'
@@ -447,8 +453,9 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
                 subprocess.run([str(compiler.parent / 'lib.exe'), '/nologo', '/machine:x64',
                                 '/def:'+str(definition), '/out:'+str(imports)], cwd=ROOT, env=env, check=True)
                 libraries = [str(runtime), str(imports)]
-            subprocess.run([str(compiler.parent / 'link.exe'), *link_options,
-                            '/OUT:' + str(cache.target), *objects, *libraries], cwd=ROOT, env=env, check=True)
+            run_msvc_link(compiler.parent / 'link.exe',
+                          [*link_options, '/OUT:' + str(cache.target), *objects, *libraries],
+                          cache.directory, env)
             cache.remember()
         return cache.target
     compiler = shutil.which('cc') or shutil.which('clang') or shutil.which('gcc')

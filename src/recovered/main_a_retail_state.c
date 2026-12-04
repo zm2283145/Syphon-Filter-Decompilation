@@ -42,13 +42,17 @@ int16_t getNPCIndex;
 /* Keep the former exported names bound to the same host storage. */
 #undef SfSHRequestList
 #undef SfNpcListIndex
+#undef gInterfaceCurrentModeWord
 #if defined(_MSC_VER) && defined(_M_IX86)
+#pragma comment(linker, "/export:gInterfaceCurrentModeWord=_gInterfaceCurrentMode,DATA")
 #pragma comment(linker, "/export:SfNpcListIndex=_getNPCIndex,DATA")
 #pragma comment(linker, "/export:SfSHRequestList=_gSHArray,DATA")
 #elif defined(_MSC_VER)
+#pragma comment(linker, "/export:gInterfaceCurrentModeWord=gInterfaceCurrentMode,DATA")
 #pragma comment(linker, "/export:SfNpcListIndex=getNPCIndex,DATA")
 #pragma comment(linker, "/export:SfSHRequestList=gSHArray,DATA")
 #elif defined(__ELF__) && defined(__GNUC__)
+extern int32_t gInterfaceCurrentModeWord __attribute__((alias("gInterfaceCurrentMode")));
 extern int16_t SfNpcListIndex __attribute__((alias("getNPCIndex")));
 extern uint8_t SfSHRequestList[500] __attribute__((alias("gSHArray")));
 #endif
@@ -125,6 +129,10 @@ uint8_t SfFireLightBlastMark;
 uint8_t SfFireLight[48];
 int32_t SfFireLightPos[4];
 int32_t gObjectiveAddedMsg;
+uint8_t SfDemoWindowId;
+int16_t SfQueuedXaFieldB0;
+int16_t SfQueuedXaFieldB2;
+int16_t SfQueuedXaFieldB4;
 void *losBlocker;
 void (*drawFunc[5])(void *);
 void (*updateFunc[9])(void *);
@@ -225,7 +233,6 @@ char *gCountdownFmt[1];
 uint8_t SfBulletHoleDamage[16];
 uint8_t SfInterfaceAnimating;
 int32_t SfInterfaceMode;
-int32_t gInterfaceCurrentModeWord;
 uint32_t SfInterfaceAnimators[7];
 uint32_t SfCASPendingList;
 uint8_t SfCASNotifyData[16];
@@ -369,13 +376,6 @@ void SysPostMessage(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, 
     args[6] = (uint32_t)(uintptr_t)a6;
     args[7] = (uint32_t)(uintptr_t)a7;
     (void)sf_draft_call(0x80015364u, 8u, args);
-}
-int32_t EGSMath_VectorModulus(void * a0, int32_t * a1)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    return (int32_t)(uintptr_t)sf_draft_call(0x800D9580u, 2u, args);
 }
 void ParticleHitWall(void * a0, void * a1, void * a2, uint32_t a3)
 {
@@ -583,13 +583,6 @@ void * iParticleExplosion(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_
     args[6] = (uint32_t)(uintptr_t)a6;
     return (void *)(uintptr_t)sf_draft_call(0x8004F378u, 7u, args);
 }
-uint32_t iCASRequest(uint8_t * a0, int32_t a1)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    return (uint32_t)(uintptr_t)sf_draft_call(0x80028F04u, 2u, args);
-}
 void SysStopXA(void)
 {
     (void)sf_draft_call(0x8006C7CCu, 0u, 0);
@@ -654,12 +647,12 @@ void InterfaceWeaponDisplayUpdate(void)
 {
     (void)sf_draft_call(0x8003FDD0u, 0u, 0);
 }
-void TextStatusMessage(const char * a0, int32_t a1)
+uint32_t TextStatusMessage(const char * a0, int32_t a1)
 {
     uint32_t args[2];
     args[0] = (uint32_t)(uintptr_t)a0;
     args[1] = (uint32_t)(uintptr_t)a1;
-    (void)sf_draft_call(0x80085D04u, 2u, args);
+    return sf_draft_call(0x80085D04u, 2u, args);
 }
 void SysSoundQueueXA(int32_t a0, int32_t a1)
 {
@@ -928,12 +921,6 @@ void SfGameCameraModeConfigure(SfAddress context, int32_t kind, int32_t a2, int3
     args[6] = (uint32_t)option;
     (void)sf_draft_call(0x8001D29Cu, 7u, args);
 }
-void InterfaceSetMode(int32_t mode)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)mode;
-    (void)sf_draft_call(0x80044848u, 1u, args);
-}
 void EGSDisplayFromLetterbox(void (*callback)(void))
 {
     uint32_t args[1];
@@ -1031,14 +1018,6 @@ void CheckStreamRequests(int32_t wait)
     uint32_t args[1];
     args[0] = (uint32_t)wait;
     (void)sf_draft_call(0x8008294Cu, 1u, args);
-}
-void EGSDisplayHASetCurrentFrame(void * a0, int32_t a1, int32_t a2)
-{
-    uint32_t args[3];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    (void)sf_draft_call(0x800CD230u, 3u, args);
 }
 void EGSFrameUpdateHierarchy(void * a0)
 {
@@ -1162,4 +1141,39 @@ void MovementGobjInitCAS(uint8_t *gobj, int32_t a, int32_t b, int32_t c, int32_t
     args[5] = (uint32_t)e;
     args[6] = (uint32_t)f;
     (void)sf_draft_call(0x8004A240u, 7u, args);
+}
+uint16_t WeaponMakeRoundsString(uint16_t previous, int32_t weapon)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)previous;
+    args[1] = (uint32_t)weapon;
+    return (uint16_t)sf_draft_call(0x80047D34u, 2u, args);
+}
+void EGSDeviceControllerVibrate(int32_t port, int32_t small, int32_t large)
+{
+    uint32_t args[3];
+    args[0] = (uint32_t)port;
+    args[1] = (uint32_t)small;
+    args[2] = (uint32_t)large;
+    (void)sf_draft_call(0x800D85BCu, 3u, args);
+}
+void SysStopAllSongs(void)
+{
+    (void)sf_draft_call(0x8006BF1Cu, 0u, NULL);
+}
+void SysStopSound(void)
+{
+    (void)sf_draft_call(0x8006B868u, 0u, NULL);
+}
+int32_t TextInitialize(int32_t mode)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)mode;
+    return (int32_t)sf_draft_call(0x80084698u, 1u, args);
+}
+
+uint32_t SfLevelSetStringNoiseHost(uint16_t handle, uint8_t enabled)
+{
+    uint32_t args[2] = {handle, enabled};
+    return sf_draft_call(0x800861ACu, 2u, args);
 }

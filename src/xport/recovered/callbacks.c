@@ -10,6 +10,38 @@ sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const uint32 *args, ui
         sf_CASGetCurrentAnim((sint32)args[0], args[1], args[2]);
         if (result) *result = 0u;
         return 1;
+#ifndef SF_PROTOTYPE_19981111
+    case 0x80083584u:
+        if (argc < 1u || args == NULL) return -1;
+        if (result) *result = sf_SfTextLookupStringHandle((uint16)args[0]);
+        else (void)sf_SfTextLookupStringHandle((uint16)args[0]);
+        return 1;
+    case 0x800861acu:
+#else
+    case 0x80085118u:
+#endif
+        if (argc < 2u || args == NULL) return -2;
+        if (result) *result = sf_TextStringMakeNoise((uint16)args[0], (uint8)args[1]);
+        else (void)sf_TextStringMakeNoise((uint16)args[0], (uint8)args[1]);
+        return 1;
+#ifdef SF_PROTOTYPE_19981111
+    case 0x800850d4u:
+#else
+    case 0x8008616cu:
+#endif
+        if (argc < 2u || args == NULL) return -2;
+        if (result) *result = sf_TextSetStringSpeed((uint16)args[0], (uint16)args[1]);
+        else (void)sf_TextSetStringSpeed((uint16)args[0], (uint16)args[1]);
+        return 1;
+#ifdef SF_PROTOTYPE_19981111
+    case 0x80085268u:
+#else
+    case 0x800862dcu:
+#endif
+        if (argc < 2u || args == NULL) return -2;
+        if (result) *result = sf_TextStringLength((uint16)args[0], (sint32)args[1]);
+        else (void)sf_TextStringLength((uint16)args[0], (sint32)args[1]);
+        return 1;
     case 0x80024604u:
         if (argc < 3u || args == NULL) return -3;
         if (result) *result = (uint32)sf_PlayerRightFootCASAnimCB((int16_t)args[0], (sint32)args[1], (sint32)args[2]);
@@ -117,6 +149,36 @@ sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const uint32 *args, ui
         return 1;
 
 #ifndef SF_PROTOTYPE_19981111
+    case 0x80014CF0u:
+    {
+        sint32 value = sf_iSysCloseWindows();
+        if (result) *result = (uint32)value;
+        return 1;
+    }
+    case 0x8006C5F0u:
+    {
+        sint32 value = sf_iSndQueueXACB();
+        if (result) *result = (uint32)value;
+        return 1;
+    }
+    case 0x80017DD4u:
+    {
+        sint32 value = sf_iLevelAddingObjectiveMsgDelayed();
+        if (result) *result = (uint32)value;
+        return 1;
+    }
+    case 0x80034C00u:
+    {
+        sint32 value = sf_iJoystickFadeCB();
+        if (result) *result = (uint32)value;
+        return 1;
+    }
+    case 0x8006CA48u:
+    {
+        sint32 value = sf_SysSoundClearQueuedInterrupt();
+        if (result) *result = (uint32)value;
+        return 1;
+    }
     case 0x80016a58u: /* SYSGameInit */
         { sint32 value = sf_SYSGameInit(); if (result) *result = (uint32)value; }
         return 1;
@@ -1772,6 +1834,73 @@ case 0x800D9DE4u:
     case 0x800C19D0u:
         if (argc < 3u || args == NULL) return -3;
         { uint32 value = (uint32)sf_GetSoundVol((sint32)args[0], (uint32)args[1], (sint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800C18E8u:
+        if (argc < 5u || args == NULL) return -5;
+        sf_SetSoundVolByID((sint32)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3], (sint32)args[4]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x800C1964u:
+        if (argc < 5u || args == NULL) return -5;
+        sf_SetSoundVolByNum((uint32)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3], (sint32)args[4]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x800C214Cu:
+        if (argc < 5u || args == NULL) return -5;
+        sf_SetSoundPanByID((sint32)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3], (sint32)args[4]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x800C21C8u:
+        if (argc < 5u || args == NULL) return -5;
+        sf_SetSoundPanByNum((uint32)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3], (sint32)args[4]);
+        if (result) *result = 0u;
+        return 1;
+    case 0x800D86C4u:
+        { uint32 value = (uint32)sf_EGSDeviceUnhang(); if (result) *result = value; }
+        return 1;
+    case 0x800E23ECu:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSGeometry_ReverseTransformSegment((uint32)args[0], (uint32)args[1], (uint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800E247Cu:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSGeometry_TransformLine((uint32)args[0], (uint32)args[1], (uint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800E2508u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSGeometry_ReverseTransformLine((uint32)args[0], (uint32)args[1], (uint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800E2528u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSGeometry_TransformRay((uint32)args[0], (uint32)args[1], (uint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800E25B4u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSGeometry_ReverseTransformRay((uint32)args[0], (uint32)args[1], (uint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800E29B0u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSGeometry_GetBoxPoints((uint32)args[0], (uint32)args[1], (uint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800C8218u:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = (uint32)sf_EGSDisplayDeleteAnim((sint32)args[0], (uint32)args[1]); if (result) *result = value; }
+        return 1;
+    case 0x800DC40Cu:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSFrameSetMatrix((uint32)args[0], (uint32)args[1], (sint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800DC0B8u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSFrameSetRotationMatrix((sint32)args[0], (uint32)args[1], (uint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800D9580u:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = (uint32)sf_EGSMath_VectorModulus((uint32)args[0], (uint32)args[1]); if (result) *result = value; }
+        return 1;
+    case 0x800CD230u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSDisplayHASetCurrentFrame((sint32)args[0], (sint32)args[1], (sint32)args[2]); if (result) *result = value; }
         return 1;
     case 0x800D769Cu:
         (void)sf_EGSDeviceRender();

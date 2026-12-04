@@ -154,3 +154,12 @@ int32_t EGSDeviceControllerInit(void)
     sfControllerInitFlag = 1;
     return 0;
 }
+
+int32_t EGSDeviceUnhang(void)
+{
+    HANG = 0;
+    HANGra = 0;
+    HANGsp = 0;
+    HANGpc = 0;
+    return lastCounterTickSort = lastCounterTick;
+}

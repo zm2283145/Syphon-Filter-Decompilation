@@ -457,41 +457,6 @@ sint32 sf_MovementBasicInfoReset(uint32 a1, uint32 a2)
     return result;
 }
 
-sint32 sub_800C8218(sint32 a1, uint32 a2)
-{
-    FUNCTION_MARKER(0x800C8218u, "SCUS_942.40");
-    /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    _DWORD *a2_view = SF_DRAFT_PTR(_DWORD, a2);
-    int result;
-    _DWORD *v5;
-    int v6;
-
-    if (!*SF_DRAFT_PTR(_DWORD, (a1 + 20)))
-    {
-        result = 1;
-        if (!a2_view)
-            return result;
-        if (*a2_view)
-        {
-            v5 = (_DWORD *)(a2_view);
-            if ((r_u32(a2_view[4] + 40u) & 0x400000u) != 0)
-            {
-                while (1)
-                {
-                    v6 = sf_EGSDisplayGetHA(sf_draft_guest_address(v5), -1);
-                    if (!v6)
-                        break;
-                    sf_EGSDisplayHAStop(sf_draft_guest_address(a2_view), (*SF_DRAFT_PTR(__int16, (v6 + 4))));
-                    v5 = (_DWORD *)(a2_view);
-                }
-            }
-            sf_EGSListRemove(a1 + 140, *a2_view);
-            *a2_view = 0;
-        }
-    }
-    return 0;
-}
-
 uint32 sub_8002833C(sint32 a1, sint32 a2, sint32 a3, sint32 a4)
 {
     uint8 *state = SF_DRAFT_PTR(uint8, (uint32)a3);

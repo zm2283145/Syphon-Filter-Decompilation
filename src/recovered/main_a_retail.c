@@ -2097,7 +2097,7 @@ void LevelObjectivesIncomplete(const char * message)
     extern uint32_t gExeTick;
     extern uint32_t mNextTickAllowMsgIncompleteObjectives;
     extern size_t strlen(const char *text);
-    extern void TextStatusMessage(const char *text, int32_t duration);
+    extern uint32_t TextStatusMessage(const char *text, int32_t duration);
     SF_FAR_ALIAS(uint32_t, tick, gExeTick);
     if (*tick > mNextTickAllowMsgIncompleteObjectives) {
         SF_FAR_ALIAS(uint32_t, now, gExeTick);
@@ -2581,7 +2581,7 @@ uint8_t InterfaceAnimate(void)
 {
     extern uint8_t SfInterfaceAnimating;
     extern int32_t SfInterfaceMode;
-    extern int32_t gInterfaceCurrentModeWord;
+    extern int32_t gInterfaceCurrentMode[1];
     typedef int32_t (*Animator)(int32_t active);
     extern Animator SfInterfaceAnimators[7];
     extern void SfInterfaceUpdate(void);
@@ -2596,7 +2596,7 @@ uint8_t InterfaceAnimate(void)
         }
         if (!busy) {
             SfInterfaceAnimating = 0;
-            gInterfaceCurrentModeWord = SfInterfaceMode;
+            gInterfaceCurrentMode[0] = SfInterfaceMode;
         }
     }
     SfInterfaceUpdate();
@@ -4722,7 +4722,7 @@ void SfGameSysLetterBoxCallback(void)
 /* GameSysSetLetterBoxMode: retail 0x80016F90, 188 bytes; prototype 0x80016C60 (SIPHON.MAP). */
 void GameSysSetLetterBoxMode(int32_t mode)
 {
-    extern void InterfaceSetMode(int32_t mode);
+    extern int32_t InterfaceSetMode(int32_t mode);
     extern void EGSDisplayFromLetterbox(void (*callback)(void));
     extern void EGSDisplayToLetterbox(void (*callback)(void));
     extern int32_t gInterfaceCurrentMode[];
@@ -6074,13 +6074,13 @@ void MovementGobjReset(uint8_t *gobj, void *reset_view)
     switch (reset->type) {
     case 0:
         if (reset->a != 0)
-            EGSFrameSetMatrix(frame, 0, reset->a);
+            EGSFrameSetMatrix((SfFrame *)frame, 0, reset->a);
         break;
     case 1:
         if (reset->a != 0)
             EGSFrameSetPosition((SfFrame *)frame, 0, (const SfVector3 *)reset->a);
         if (reset->b != 0)
-            EGSFrameSetRotationMatrix(frame, 0, reset->b);
+            EGSFrameSetRotationMatrix((SfFrame *)frame, 0, reset->b);
         break;
     case 2:
         if (reset->a != 0)
@@ -7202,4 +7202,336 @@ uint32_t SfObjectStopSong(uint32_t kind, uint8_t *gobj)
     remaining = gobj[1] & 0x80;
     gobj[1] = (uint8_t)remaining;
     return remaining;
+}
+
+/* InterfaceSetMode: retail 0x80044848, 40 bytes; prototype 0x8004545C (SIPHON.MAP). */
+int32_t InterfaceSetMode(int32_t mode)
+{
+    extern int32_t SfInterfaceMode;
+    extern uint8_t SfInterfaceAnimating;
+    extern int32_t gInterfaceCurrentMode[1];
+    int32_t previous = SfInterfaceMode;
+    if (mode != previous) {
+        SfInterfaceAnimating = 1;
+        SfInterfaceMode = mode;
+        gInterfaceCurrentMode[0] = 9;
+        return previous;
+    }
+    return mode;
+}
+
+/* iCASRequest: retail 0x80028F04, 56 bytes. Name from SF2 disc 8.1 SYPHON.MAP
+ * at 0x800427A8. The same 56 bytes occur once in the SF1 prototype, at 0x8002A35C, immediately before CASRequestAction. */
+uint32_t iCASRequest(uint8_t *queue, int32_t action)
+{
+    uint32_t current = queue[0];
+    uint32_t slot = (uint8_t)current;
+    if (slot < queue[1]) {
+        uint32_t next = current + 1;
+        uint32_t base = *(uint32_t *)(queue + 4);
+        queue[0] = (uint8_t)next;
+#ifdef SF_HOST_TEST
+        extern void *sf_draft_guest_ptr(uint32_t address);
+        *(uint32_t *)sf_draft_guest_ptr(base + slot * 4) = (uint32_t)action;
+#else
+        *(uint32_t *)(uintptr_t)(base + slot * 4) = (uint32_t)action;
+#endif
+    }
+    return 1;
+}
+
+/* ObjectSoundBlockInit: retail 0x80029E48, 40 bytes. Name from SF2 disc 8.1 SYPHON.MAP
+ * at 0x80044A70. The retail SF1, SF2 and SF3 routines have identical instruction bytes. */
+int32_t ObjectSoundBlockInit(uint32_t *block)
+{
+    int32_t slot;
+    uint32_t empty;
+    block[1] = 0;
+    empty = (uint32_t)-1;
+    for (slot = 11; slot >= 0; --slot)
+        block[2 + slot] = empty;
+    return slot;
+}
+
+/* iAnimateFrameSaveOffLocalMatrix: retail 0x8007EC58, 192 bytes. Name from SF2 disc 8.1 SYPHON.MAP
+ * at 0x8009EE08. The same 192 bytes occur once in the SF1 prototype, at 0x8007DC58. */
+uint32_t iAnimateFrameSaveOffLocalMatrix(const uint8_t *frame, uint8_t *output)
+{
+    typedef struct MatrixChunk { uint32_t words[4]; } MatrixChunk;
+#ifdef SF_HOST_TEST
+    extern void *sf_draft_guest_ptr(uint32_t address);
+    const uint8_t *source = (const uint8_t *)sf_draft_guest_ptr(*(const uint32_t *)(frame + 0x20));
+#else
+    const uint8_t *source = (const uint8_t *)(uintptr_t)*(const uint32_t *)(frame + 0x20);
+#endif
+    uint16_t *rotation = (uint16_t *)output;
+#ifdef SF_PS1_MATCHING
+    register uint32_t current __asm__("$2");
+    register uint32_t even __asm__("$3");
+    register uint32_t translation_x __asm__("$4");
+#else
+    uint32_t current, even, translation_x;
+#endif
+    *(MatrixChunk *)output = *(const MatrixChunk *)source;
+    *(MatrixChunk *)(output + 0x10) = *(const MatrixChunk *)(source + 0x10);
+#ifdef SF_PS1_MATCHING
+    __asm__ volatile ("" : : : "memory");
+#endif
+    current = rotation[0];
+    even = rotation[2];
+    translation_x = *(const uint32_t *)(output + 0x14);
+    *(volatile uint16_t *)(output + 0) = (uint16_t)current;
+    current = rotation[1];
+    *(volatile uint16_t *)(output + 4) = (uint16_t)even;
+    even = rotation[4];
+    current = 0u - current;
+    *(volatile uint16_t *)(output + 2) = (uint16_t)current;
+    current = rotation[3];
+    *(volatile uint16_t *)(output + 8) = (uint16_t)even;
+    even = rotation[6];
+    current = 0u - current;
+    *(volatile uint16_t *)(output + 6) = (uint16_t)current;
+    current = rotation[5];
+    *(volatile uint16_t *)(output + 0x0c) = (uint16_t)even;
+    even = rotation[8];
+    current = 0u - current;
+    *(volatile uint16_t *)(output + 0x0a) = (uint16_t)current;
+    current = rotation[7];
+    *(volatile uint16_t *)(output + 0x10) = (uint16_t)even;
+    even = *(const uint32_t *)(output + 0x1c);
+    current = 0u - current;
+    *(volatile uint16_t *)(output + 0x0e) = (uint16_t)current;
+    current = *(const uint32_t *)(output + 0x18);
+    *(volatile uint32_t *)(output + 0x14) = translation_x;
+    *(volatile uint32_t *)(output + 0x1c) = even;
+    current = 0u - current;
+    *(uint32_t *)(output + 0x18) = current;
+    return current;
+}
+
+/* SysSoundClearQueuedInterrupt: retail 0x8006CA48, 44 bytes. Name from SF2 disc 8.1 SYPHON.MAP
+ * at 0x8008C730. The SF1 routine schedules the matching queued XA callback with delay and argument zero. */
+void SysSoundClearQueuedInterrupt(void)
+{
+    extern void iSndQueueXACB(void);
+    EGSDisplayQueueInterrupt((uint32_t)(uintptr_t)iSndQueueXACB, 0, 0);
+}
+
+/* SysHalt: retail 0x80016184, 156 bytes; prototype 0x80015D38 (SIPHON.MAP). */
+int32_t SysHalt(uint8_t mode)
+{
+    extern void EGSDeviceControllerVibrate(int32_t port, int32_t small, int32_t large);
+    extern void SysStopAllSongs(void);
+    extern void SysStopSound(void);
+    extern uint16_t SfStreamFlags;
+    extern void iSysCloseWindows(void);
+    extern int32_t TextInitialize(int32_t mode);
+    extern uint8_t gSysHaltState;
+    int32_t result;
+    EGSDeviceControllerVibrate(2, 0, 0);
+    SfStreamFlags &= 0xfffeu;
+    if (mode == 3) {
+        SysStopAllSongs();
+    } else {
+        SysStopSound();
+    }
+    if (mode == 5) {
+        iSysCloseWindows();
+    }
+    SysStatePush(2);
+    result = TextInitialize(0);
+    gSysHaltState = mode;
+    return result;
+}
+
+/* iJoystickFadeCB: retail 0x80034C00, 40 bytes. Name from SF2 disc 8.1 SYPHON.MAP
+ * at 0x8004F098. The callback pops the previous system state and returns the result of SysHalt(5). */
+int32_t iJoystickFadeCB(void)
+{
+    extern int32_t SysHalt(uint8_t mode);
+    SysStatePop();
+    return SysHalt(5);
+}
+
+/* iSysCloseWindows: retail 0x80014CF0, 52 bytes. SF2 disc 8.1 SYPHON.MAP name at 0x8002A564. */
+void iSysCloseWindows(void)
+{
+    extern uint8_t SfDemoWindowId;
+    if (SfDemoWindowId != 255) {
+        TextRemoveWindow(SfDemoWindowId);
+        SfDemoWindowId = 255;
+    }
+}
+
+/* iSndQueueXACB: retail 0x8006C5F0, 48 bytes. SF2 disc 8.1 SYPHON.MAP name at 0x8008C150. */
+void iSndQueueXACB(void)
+{
+    extern int16_t SfQueuedXaFieldB4;
+    extern int16_t SfQueuedXaFieldB0;
+    extern int16_t SfQueuedXaFieldB2;
+    SF_ENGINE_XA_QUEUE_WORD = 0xffffffffu;
+    SfQueuedXaFieldB4 = -1;
+    SfQueuedXaFieldB0 = -1;
+    SfQueuedXaFieldB2 = -1;
+}
+
+/* iLevelAddingObjectiveMsgDelayed: retail 0x80017DD4, 68 bytes. SF2 disc 8.1 SYPHON.MAP name at 0x8002E870. */
+void iLevelAddingObjectiveMsgDelayed(int32_t argument)
+{
+    extern int32_t gObjectiveAddedMsg;
+    extern uint8_t gAddingObjectiveViaQuip;
+    extern uint32_t TextStatusMessage(const char *message, int32_t duration);
+#ifdef SF_HOST_TEST
+    extern uint32_t SfLevelSetStringNoiseHost(uint16_t handle, uint8_t enabled);
+#define SF_LEVEL_SET_STRING_NOISE SfLevelSetStringNoiseHost
+#else
+    extern uint32_t TextStringMakeNoise(uint16_t handle, uint8_t enabled);
+#define SF_LEVEL_SET_STRING_NOISE TextStringMakeNoise
+#endif
+    uint16_t item = (uint16_t)TextStatusMessage((const char *)(uintptr_t)(uint32_t)gObjectiveAddedMsg, 0);
+    (void)argument;
+    if (item != 65535) {
+        SF_LEVEL_SET_STRING_NOISE(item, 1);
+    }
+#undef SF_LEVEL_SET_STRING_NOISE
+    gAddingObjectiveViaQuip = 0;
+}
+
+/* iAnimateFrameRestoreLocalMatrix: retail 0x8007ED18, 696 bytes. The SF1 prototype body
+ * at 0x8007DD18 differs only in two calls and two jumps. The name comes from the
+ * SF2 disc 8.1 SYPHON.MAP at 0x8009EEC8. */
+uint32_t iAnimateFrameRestoreLocalMatrix(uint8_t *frame, SfTransformMatrix *saved, SfTransformMatrix *current)
+{
+    SfTransformMatrix m;
+    SfTransformVector4 pos;
+    SfTransformVector4 savedPos;
+    SfTransformVector4 currentPos;
+
+#ifdef SF_HOST_TEST
+    extern void *sf_draft_guest_ptr(uint32_t address);
+    m = *(SfTransformMatrix *)sf_draft_guest_ptr(*(uint32_t *)(frame + 0x20));
+#else
+    m = **(SfTransformMatrix **)(frame + 0x20);
+#endif
+    /* Mirror Y, retaining the original stores to unchanged components. */
+    m.m[0][0] = m.m[0][0];
+    m.m[0][1] = (int16_t)-m.m[0][1];
+    m.m[0][2] = m.m[0][2];
+    m.m[1][0] = (int16_t)-m.m[1][0];
+    m.m[1][1] = m.m[1][1];
+    m.m[1][2] = (int16_t)-m.m[1][2];
+    m.m[2][0] = m.m[2][0];
+    m.m[2][1] = (int16_t)-m.m[2][1];
+    m.m[2][2] = m.m[2][2];
+    m.t[0] = m.t[0];
+    m.t[1] = 0u - m.t[1];
+    m.t[2] = m.t[2];
+#ifdef SF_PS1_MATCHING
+    /* The PS1 code compares the first eight rotation components in pairs. */
+    if (*(int32_t *)&m.m[0][0] == *(int32_t *)&saved->m[0][0] &&
+        *(int32_t *)&m.m[0][2] == *(int32_t *)&saved->m[0][2] &&
+        *(int32_t *)&m.m[1][1] == *(int32_t *)&saved->m[1][1] &&
+        *(int32_t *)&m.m[2][0] == *(int32_t *)&saved->m[2][0] &&
+        m.m[2][2] == saved->m[2][2])
+#else
+    if (m.m[0][0] == saved->m[0][0] && m.m[0][1] == saved->m[0][1] &&
+        m.m[0][2] == saved->m[0][2] && m.m[1][0] == saved->m[1][0] &&
+        m.m[1][1] == saved->m[1][1] && m.m[1][2] == saved->m[1][2] &&
+        m.m[2][0] == saved->m[2][0] && m.m[2][1] == saved->m[2][1] &&
+        m.m[2][2] == saved->m[2][2])
+#endif
+    {
+        EGSFrameSetRotationMatrixParent((SfFrame *)frame, current);
+    } else {
+        current->m[0][0] = m.m[0][0];
+        current->m[0][1] = m.m[0][1];
+        current->m[0][2] = m.m[0][2];
+        current->m[1][0] = m.m[1][0];
+        current->m[1][1] = m.m[1][1];
+        current->m[1][2] = m.m[1][2];
+        current->m[2][0] = m.m[2][0];
+        current->m[2][1] = m.m[2][1];
+        current->m[2][2] = m.m[2][2];
+    }
+    pos.x = m.t[0];
+    pos.y = m.t[1];
+    pos.z = m.t[2];
+    savedPos.x = saved->t[0];
+    savedPos.y = saved->t[1];
+    savedPos.z = saved->t[2];
+    currentPos.x = current->t[0];
+    currentPos.y = current->t[1];
+    currentPos.z = current->t[2];
+    if (pos.x == savedPos.x || pos.y == savedPos.y || pos.z == savedPos.z) {
+        if (pos.x == savedPos.x) pos.x = currentPos.x;
+        if (pos.y == savedPos.y) pos.y = currentPos.y;
+        if (pos.z == savedPos.z) pos.z = currentPos.z;
+        EGSFrameSetPositionParent((SfFrame *)frame, (const SfVector3 *)&pos);
+    }
+    current->t[0] = pos.x;
+    current->t[1] = pos.y;
+    current->t[2] = pos.z;
+    return current->t[2];
+}
+
+/* iCameraScale: retail 0x8001B120, 260 bytes. Name from SF2 SYPHON.MAP at 0x800313F4.
+ * SF1 prototype 0x8001AB9C has the same body after relocating calls and jumps. */
+int32_t iCameraScale(uint32_t *camera)
+{
+    extern int32_t EGSFrameGetLocalAxes(SfAddress frame, SfAddress relative, SfVector3 *x, SfVector3 *y, SfVector3 *z);
+    int x[4];
+    int y[4];
+    int z[4];
+#ifdef SF_HOST_TEST
+    extern void *sf_draft_guest_ptr(uint32_t address);
+#define SF_CAMERA_ADDRESS(a) ((uint8_t *)sf_draft_guest_ptr(a))
+#else
+#define SF_CAMERA_ADDRESS(a) ((uint8_t *)(uintptr_t)(a))
+#endif
+    uint32_t frame = *(uint32_t *)SF_CAMERA_ADDRESS(*camera);
+    EGSFrameGetLocalAxes(frame, 0, (SfVector3 *)x, (SfVector3 *)y, (SfVector3 *)z);
+    x[0] = EGSMathFIXMul(x[0], 27648);
+    x[1] = EGSMathFIXMul(x[1], 27648);
+    x[2] = EGSMathFIXMul(x[2], 27648);
+    y[0] = EGSMathFIXMul(y[0], 27648);
+    y[1] = EGSMathFIXMul(y[1], 27648);
+    y[2] = EGSMathFIXMul(y[2], 27648);
+    EGSFrameSetLocalAxes(SF_CAMERA_ADDRESS(frame), 0, x, y, z);
+    *(uint16_t *)(SF_CAMERA_ADDRESS(*camera) + 4) = (uint16_t)((*(uint16_t *)(SF_CAMERA_ADDRESS(*camera) + 4) << 12) / 27648);
+#undef SF_CAMERA_ADDRESS
+    return 1;
+}
+
+/* NPCPickRandomPoint: retail 0x80059488, 236 bytes. Name from SF2 SYPHON.MAP at 0x800791A0. */
+int32_t NPCPickRandomPoint(uint8_t *points, int32_t current, int32_t previous)
+{
+    struct point {
+        int16_t position[3];
+        uint16_t flags;
+        int8_t links[3];
+        uint8_t pad;
+    };
+    extern int rand(void);
+    int result = current;
+    int start = rand() & 3;
+    int i;
+    for (i = 0; i < 3; i++) {
+        int k = start + i;
+        int next;
+        int type;
+        if (k >= 3)
+            k -= 3;
+        next = *(k + ((struct point *)points)[current].links);
+#ifdef SF_HOST_TEST
+        /* The PS1 reads the candidate flags before checking a negative link. */
+        if (next < 0)
+            continue;
+#endif
+        type = (((struct point *)points)[next].flags & 0xf00) >> 8;
+        if (next >= 0 && next != current && next != previous && type != 1 && type != 7) {
+            result = next;
+            break;
+        }
+    }
+    return result;
 }

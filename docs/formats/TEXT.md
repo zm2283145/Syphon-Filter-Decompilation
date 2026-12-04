@@ -24,5 +24,30 @@ SF2 `src/data/text_letter_coords.c`; SF1 has the same scheme). Text is drawn as 
 the `Text*` system (`TextInitialize`, `TextSpriteInitialize`, `TextAddWindow`,
 `TextAddString`, `TextStringRect`; `s/text.c`).
 
+## String handles and records
+
+US 1.0 uses the low byte of a handle as a slot and the high byte as a generation.
+The lookup at `0x80083584` reads the generation at record offset 21, compares
+it with the handle, then checks that the slot is below 40. The table starts at
+`0x80120A98` and its records are 28 bytes apart. In the November prototype,
+`TextStringMakeNoise`, `TextSetStringSpeed`, and `TextStringLength` select
+one of 50 records at `0x80120BE0` by slot alone. Other text APIs can apply
+different validation rules.
+
+| Record offset | Observed use |
+| --- | --- |
+| 12 | Unsigned 16-bit string length. Chain mode sums this field across records. |
+| 20 | Flags byte. `TextStringMakeNoise` sets or clears bit 2. |
+| 21 | Generation used by the retail lookup. |
+| 22 | Unsigned 16-bit speed. `TextSetStringSpeed` returns the previous value. |
+| 24 | Address of the next string record, with zero ending the chain. |
+
+The SF1 prototype map names all three public routines. The SF2 prototype map
+also names a corresponding lookup `iGetString` at `0x800A39FC` and its table
+`mStringCache` at `0x801390A4`. That lookup uses the same 28-byte stride,
+generation offset, and order of checks, with a limit of 64 slots. These two
+spellings are cross-game evidence. The SF1 lookup and table currently have
+authored identifiers in the matching source.
+
 ## Open questions
 - Exact SF1 addresses/layout of the letter-coordinate tables (port from SF2's matched data).

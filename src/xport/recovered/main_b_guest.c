@@ -4114,3 +4114,261 @@ sint32 sf_GetSoundVol(sint32 block, uint32 input_index, sint32 selector)
         return SF_DRAFT_PTR(uint8, base + 24u * (uint32)i + 9u)[0];
     return 0;
 }
+
+void sf_SetSoundVolByID(sint32 id, sint32 a, sint32 b, sint32 c, sint32 d)
+{
+    uint32 arguments[5];
+    uint32 block;
+
+    FUNCTION_MARKER(0x800C18E8u, "SCUS_942.40");
+    block = sf_FindSoundBlockByID(id);
+    if (block != 0u) {
+        arguments[0] = block;
+        arguments[1] = (uint32)(sint32)(sint16)a;
+        arguments[2] = (uint32)(sint32)(sint16)b;
+        arguments[3] = (uint32)(sint32)(sint16)c;
+        arguments[4] = (uint32)(sint32)(sint16)d;
+        (void)sf_draft_call(0x800C12E4u, 5u, arguments);
+    }
+}
+
+void sf_SetSoundVolByNum(uint32 num, sint32 a, sint32 b, sint32 c, sint32 d)
+{
+    uint32 arguments[5];
+
+    FUNCTION_MARKER(0x800C1964u, "SCUS_942.40");
+    if (num < 16u && SF_DRAFT_PTR(uint32, 0x801311B0u)[num] != 0u) {
+        arguments[0] = SF_DRAFT_PTR(uint32, 0x801311B0u)[num];
+        arguments[1] = (uint32)(sint32)(sint16)a;
+        arguments[2] = (uint32)(sint32)(sint16)b;
+        arguments[3] = (uint32)(sint32)(sint16)c;
+        arguments[4] = (uint32)(sint32)(sint16)d;
+        (void)sf_draft_call(0x800C12E4u, 5u, arguments);
+    }
+}
+
+void sf_SetSoundPanByID(sint32 id, sint32 a, sint32 b, sint32 c, sint32 d)
+{
+    uint32 arguments[5];
+    uint32 block;
+
+    FUNCTION_MARKER(0x800C214Cu, "SCUS_942.40");
+    block = sf_FindSoundBlockByID(id);
+    if (block != 0u) {
+        arguments[0] = block;
+        arguments[1] = (uint32)(sint32)(sint16)a;
+        arguments[2] = (uint32)(sint32)(sint16)b;
+        arguments[3] = (uint32)(sint32)(sint16)c;
+        arguments[4] = (uint32)(sint32)(sint16)d;
+        (void)sf_draft_call(0x800C1CE0u, 5u, arguments);
+    }
+}
+
+void sf_SetSoundPanByNum(uint32 num, sint32 a, sint32 b, sint32 c, sint32 d)
+{
+    uint32 arguments[5];
+
+    FUNCTION_MARKER(0x800C21C8u, "SCUS_942.40");
+    if (num < 16u && SF_DRAFT_PTR(uint32, 0x801311B0u)[num] != 0u) {
+        arguments[0] = SF_DRAFT_PTR(uint32, 0x801311B0u)[num];
+        arguments[1] = (uint32)(sint32)(sint16)a;
+        arguments[2] = (uint32)(sint32)(sint16)b;
+        arguments[3] = (uint32)(sint32)(sint16)c;
+        arguments[4] = (uint32)(sint32)(sint16)d;
+        (void)sf_draft_call(0x800C1CE0u, 5u, arguments);
+    }
+}
+
+sint32 sf_EGSDeviceUnhang(void)
+{
+    sint32 tick;
+    FUNCTION_MARKER(0x800D86C4u, "SCUS_942.40");
+    tick = SF_DRAFT_PTR(sint32, 0x80116598u)[0];
+    SF_DRAFT_PTR(uint8, 0x801165B8u)[0] = 0;
+    SF_DRAFT_PTR(uint32, 0x801165A0u)[0] = 0;
+    SF_DRAFT_PTR(uint32, 0x801165A4u)[0] = 0;
+    SF_DRAFT_PTR(uint32, 0x8011659Cu)[0] = 0;
+    SF_DRAFT_PTR(sint32, 0x80116594u)[0] = tick;
+    return tick;
+}
+
+sint32 sf_EGSGeometry_ReverseTransformSegment(uint32 input, uint32 matrix, uint32 output)
+{
+    SfMatrix32 inverse;
+    uint32 temporary;
+
+    FUNCTION_MARKER(0x800E23ECu, "SCUS_942.40");
+    temporary = (uint32)sf_draft_guest_address(&inverse);
+    sf_EGSMath_MatrixInvert(matrix, temporary);
+    sf_EGSGeometry_TransformSegment(input, temporary, output);
+    return 1;
+}
+
+sint32 sf_EGSGeometry_TransformLine(uint32 input, uint32 matrix, uint32 output)
+{
+    FUNCTION_MARKER(0x800E247Cu, "SCUS_942.40");
+    return sf_EGSGeometry_TransformSegment(input, matrix, output);
+}
+
+sint32 sf_EGSGeometry_ReverseTransformLine(uint32 input, uint32 matrix, uint32 output)
+{
+    FUNCTION_MARKER(0x800E2508u, "SCUS_942.40");
+    sf_EGSGeometry_ReverseTransformSegment(input, matrix, output);
+    return 0;
+}
+
+sint32 sf_EGSGeometry_TransformRay(uint32 input, uint32 matrix, uint32 output)
+{
+    FUNCTION_MARKER(0x800E2528u, "SCUS_942.40");
+    return sf_EGSGeometry_TransformSegment(input, matrix, output);
+}
+
+sint32 sf_EGSGeometry_ReverseTransformRay(uint32 input, uint32 matrix, uint32 output)
+{
+    FUNCTION_MARKER(0x800E25B4u, "SCUS_942.40");
+    sf_EGSGeometry_ReverseTransformSegment(input, matrix, output);
+    return 0;
+}
+
+sint32 sf_EGSGeometry_GetBoxPoints(uint32 box, uint32 points, uint32 matrix)
+{
+    FUNCTION_MARKER(0x800E29B0u, "SCUS_942.40");
+    if (box == 0u || points == 0u)
+        return 1;
+    return EGSGeometry_GetBoxPoints(SF_DRAFT_PTR(sint32, box),
+                                    SF_DRAFT_PTR(SfRotAngles, points),
+                                    matrix == 0u ? NULL : SF_DRAFT_PTR(SfMatrix32, matrix));
+}
+
+sint32 sf_EGSDisplayDeleteAnim(sint32 display, uint32 animation)
+{
+    uint32 definition, flags, list, active;
+
+    FUNCTION_MARKER(0x800C8218u, "SCUS_942.40");
+    if (*SF_DRAFT_PTR(uint32, (uint32)display + 20u) != 0u)
+        return 0;
+    if (animation == 0u)
+        return 1;
+    definition = *SF_DRAFT_PTR(uint32, animation + 16u);
+    flags = *SF_DRAFT_PTR(uint32, definition + 40u);
+    list = *SF_DRAFT_PTR(uint32, animation);
+    if (list != 0u) {
+        if (flags & 0x400000u) {
+            while ((active = (uint32)sf_EGSDisplayGetHA((sint32)animation, -1)) != 0u)
+                sf_EGSDisplayHAStop((sint32)animation, *SF_DRAFT_PTR(sint16, active + 4u));
+        }
+        sf_EGSListRemove((uint32)display + 140u, *SF_DRAFT_PTR(uint32, animation));
+        *SF_DRAFT_PTR(uint32, animation) = 0u;
+    }
+    return 0;
+}
+
+sint32 sf_EGSFrameSetMatrix(uint32 a1, uint32 a2, sint32 a3)
+{
+    uint32 matrix = (uint32)a3, owner, parent;
+    uint32 inverse[8], composed[8];
+    FUNCTION_MARKER(0x800DC40Cu, "SCUS_942.40");
+    if (a1 == 0u)
+        return 24;
+    sf_get_matrix_adjust(SF_DRAFT_PTR(SfMatrix32, matrix));
+    owner = *SF_DRAFT_PTR(uint32, a1 + 32u);
+    if (owner != 0u)
+    {
+        parent = *SF_DRAFT_PTR(uint32, owner + 32u);
+        if (a2 == parent)
+        {
+            sf_get_matrix_copy(SF_DRAFT_PTR(SfMatrix32, owner), SF_DRAFT_PTR(SfMatrix32, matrix), 4u);
+        }
+        else if (a2 != 0u && parent == 0u)
+        {
+            sf_CompMatrixLV(a2, matrix, owner);
+        }
+        else if (a2 == 0u && parent != 0u)
+        {
+            sf_EGSMath_MatrixInvert(parent, (uint32)sf_draft_guest_address(inverse));
+            owner = *SF_DRAFT_PTR(uint32, a1 + 32u);
+            sf_CompMatrixLV((uint32)sf_draft_guest_address(inverse), matrix, owner);
+        }
+        else
+        {
+            sf_CompMatrixLV(a2, matrix, (uint32)sf_draft_guest_address(composed));
+            sf_EGSMath_MatrixInvert(*SF_DRAFT_PTR(uint32, *SF_DRAFT_PTR(uint32, a1 + 32u) + 32u), (uint32)sf_draft_guest_address(inverse));
+            owner = *SF_DRAFT_PTR(uint32, a1 + 32u);
+            sf_CompMatrixLV((uint32)sf_draft_guest_address(inverse), (uint32)sf_draft_guest_address(composed), owner);
+        }
+        *SF_DRAFT_PTR(uint8, *SF_DRAFT_PTR(uint32, a1 + 32u) + 44u) = 1u;
+    }
+    else if (a2 == 0u)
+    {
+        sf_get_matrix_copy(SF_DRAFT_PTR(SfMatrix32, a1), SF_DRAFT_PTR(SfMatrix32, matrix), 4u);
+    }
+    else
+    {
+        sf_CompMatrixLV(a2, matrix, a1);
+    }
+    sf_get_matrix_adjust(SF_DRAFT_PTR(SfMatrix32, matrix));
+    return 0;
+}
+
+sint32 sf_EGSFrameSetRotationMatrix(sint32 frame_word, uint32 relative, uint32 matrix)
+{
+    uint32 frame = (uint32)frame_word, owner, parent, source, destination, i;
+    SfMatrix32 inverse, product;
+    uint32 inverse_address, product_address;
+
+    FUNCTION_MARKER(0x800DC0B8u, "SCUS_942.40");
+    if (frame == 0u)
+        return 24;
+    sf_get_matrix_adjust(SF_DRAFT_PTR(SfMatrix32, matrix));
+    owner = *SF_DRAFT_PTR(uint32, frame + 32u);
+    if (owner != 0u) {
+        parent = *SF_DRAFT_PTR(uint32, owner + 32u);
+        if (relative == parent) {
+            for (i = 0u; i < 9u; ++i) {
+                owner = *SF_DRAFT_PTR(uint32, frame + 32u);
+                SF_DRAFT_PTR(uint16, owner)[i] = SF_DRAFT_PTR(uint16, matrix)[i];
+            }
+        } else if (parent == 0u) {
+            sf_MulMatrix0(relative, matrix, owner);
+        } else {
+            source = matrix;
+            if (relative != 0u) {
+                product_address = (uint32)sf_draft_guest_address(&product);
+                sf_MulMatrix0(relative, matrix, product_address);
+                source = product_address;
+                owner = *SF_DRAFT_PTR(uint32, frame + 32u);
+                parent = *SF_DRAFT_PTR(uint32, owner + 32u);
+            }
+            inverse_address = (uint32)sf_draft_guest_address(&inverse);
+            sf_TransposeMatrix(parent, (sint32)inverse_address);
+            for (i = 0u; i < 3u; ++i) {
+                owner = *SF_DRAFT_PTR(uint32, frame + 32u);
+                parent = *SF_DRAFT_PTR(uint32, owner + 32u);
+                inverse.translation[i] = SF_DRAFT_PTR(uint32, parent)[5u + i];
+            }
+            destination = *SF_DRAFT_PTR(uint32, frame + 32u);
+            sf_MulMatrix0(inverse_address, source, destination);
+        }
+        owner = *SF_DRAFT_PTR(uint32, frame + 32u);
+        *SF_DRAFT_PTR(uint8, owner + 44u) = 1u;
+    } else if (relative != 0u) {
+        sf_MulMatrix0(relative, matrix, frame);
+    } else {
+        for (i = 0u; i < 9u; ++i)
+            SF_DRAFT_PTR(uint16, frame)[i] = SF_DRAFT_PTR(uint16, matrix)[i];
+    }
+    sf_get_matrix_adjust(SF_DRAFT_PTR(SfMatrix32, matrix));
+    return 0;
+}
+
+sint32 sf_EGSMath_VectorModulus(uint32 vector, uint32 output)
+{
+    FUNCTION_MARKER(0x800D9580u, "SCUS_942.40");
+    return EGSMath_VectorModulus(SF_DRAFT_PTR(sint32, vector), SF_DRAFT_PTR(sint32, output));
+}
+
+sint32 sf_EGSDisplayHASetCurrentFrame(sint32 display, sint32 id, sint32 frame)
+{
+    FUNCTION_MARKER(0x800CD230u, "SCUS_942.40");
+    return EGSDisplayHASetCurrentFrame(SF_DRAFT_PTR(uint8, display), id, (uint32)frame);
+}
