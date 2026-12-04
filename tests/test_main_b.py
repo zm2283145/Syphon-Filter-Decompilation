@@ -71,8 +71,8 @@ def test_build_tile1_native_guest_and_original(native, sandbox):
 
 @pytest.mark.parametrize('which,calls,result', [
     # 1/2 (EGSDisplayHAStart2/HAStart) now forward into the verified EGSDisplayHAStart3 body.
-    # 3 (EGSFrameRotateLocalYXZ) now runs the verified EGSFrameRotateYXZ body (three stub callees).
-    (0, 1, 0), (3, 3, 0), (4, 2, 0), (5, 1, 0), (6, 1, 0),
+    # The frame wrappers now enter the verified matrix setters. Only the remaining dependencies increment this fixture counter.
+    (0, 1, 0), (3, 2, 0), (4, 1, 0), (5, 0, 0), (6, 0, 0),
     (8, 1, 0), (9, 1, 0), (10, 1, 0), (11, 1, 16), (12, 0, 1)])
 def test_native_wrappers_call_their_callee_once(native, which, calls, result):
     run = native.sf_test_main_b_native
@@ -86,8 +86,6 @@ def test_native_wrappers_call_their_callee_once(native, which, calls, result):
 
 @pytest.mark.parametrize('address,args,expected,result', [
     (0x800CDB60, [], [0, 0, 0, 0, 0], 0),
-    (0x800DC6E0, [11, 22], [11, 22, 0x8010E1EC, 0, 0], 7),
-    (0x800DC708, [11, 22], [11, 22, 0x8010E1EC, 0, 0], 7),
     (0x800C5D68, [], [0xFFFFFFFF, 0, 0, 0, 0], 0),
 ])
 def test_guest_wrappers_forward_arguments(native, address, args, expected, result):
@@ -159,3 +157,39 @@ def test_geometry_box_corners_and_padding(native, sandbox, rotated):
                 assert struct.unpack("<4h", ctypes.string_at(points + 8 * corner, 8)) == (*expected, 0x5A5A)
     finally:
         ctypes.memmove(identity_address, previous_identity, 32)
+
+
+@pytest.mark.parametrize("target,rotation_only", [
+    (0x800DC0B8, True),
+    (0x800DC40C, False),
+])
+def test_set_frame_matrix_restores_input_and_updates_owner(native, sandbox, target, rotation_only):
+    base, _ = sandbox
+    frame, owner, matrix = base + 128, base + 256, base + 384
+    values = (100, 201, -38, 42, 7, -6, 521, 31, 900, 123, 1000, -4000, 1820)
+    initial = struct.pack("<10h3i", *values)
+    changed = list(values)
+    for index in (1, 3, 5, 7, 11):
+        changed[index] = -changed[index]
+    expected = struct.pack("<10h3i", *changed)
+    operation = native.EGSFrameSetRotationMatrix if rotation_only else native.EGSFrameSetMatrix
+    operation.argtypes = [ctypes.c_void_p] * 3
+    operation.restype = ctypes.c_int32
+    for invoke in (operation, lambda *args: dispatch(native, target, args)):
+        assert invoke(0, 0, 0) == 24
+        for node in (0, owner):
+            ctypes.memset(frame, 0, 48)
+            ctypes.memset(owner, 0, 48)
+            ctypes.memmove(matrix, initial, len(initial))
+            ctypes.c_uint32.from_address(frame + 32).value = node
+            assert invoke(frame, 0, matrix) == 0
+            assert ctypes.string_at(matrix, 32) == initial
+            dest = node or frame
+            assert ctypes.string_at(dest, 32) == (expected[:18] + bytes(14) if rotation_only else expected)
+            if node:
+                assert ctypes.c_uint8.from_address(node + 44).value == 1
+
+
+@pytest.mark.parametrize("wrapper", [0x800DC6E0, 0x800DC708])
+def test_identity_matrix_wrappers_reject_null_frame(native, wrapper):
+    assert dispatch(native, wrapper, [0, 0]) == 24

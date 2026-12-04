@@ -1824,6 +1824,14 @@ case 0x800D9DE4u:
         if (argc < 2u || args == NULL) return -2;
         { uint32 value = (uint32)sf_EGSDisplayDeleteAnim((sint32)args[0], (uint32)args[1]); if (result) *result = value; }
         return 1;
+    case 0x800DC40Cu:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSFrameSetMatrix((uint32)args[0], (uint32)args[1], (sint32)args[2]); if (result) *result = value; }
+        return 1;
+    case 0x800DC0B8u:
+        if (argc < 3u || args == NULL) return -3;
+        { uint32 value = (uint32)sf_EGSFrameSetRotationMatrix((sint32)args[0], (uint32)args[1], (uint32)args[2]); if (result) *result = value; }
+        return 1;
     case 0x800D769Cu:
         (void)sf_EGSDeviceRender();
         if (result) *result = 0u;

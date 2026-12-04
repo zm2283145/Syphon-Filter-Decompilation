@@ -4262,3 +4262,101 @@ sint32 sf_EGSDisplayDeleteAnim(sint32 display, uint32 animation)
     }
     return 0;
 }
+
+sint32 sf_EGSFrameSetMatrix(uint32 a1, uint32 a2, sint32 a3)
+{
+    uint32 matrix = (uint32)a3, owner, parent;
+    uint32 inverse[8], composed[8];
+    FUNCTION_MARKER(0x800DC40Cu, "SCUS_942.40");
+    if (a1 == 0u)
+        return 24;
+    sf_get_matrix_adjust(SF_DRAFT_PTR(SfMatrix32, matrix));
+    owner = *SF_DRAFT_PTR(uint32, a1 + 32u);
+    if (owner != 0u)
+    {
+        parent = *SF_DRAFT_PTR(uint32, owner + 32u);
+        if (a2 == parent)
+        {
+            sf_get_matrix_copy(SF_DRAFT_PTR(SfMatrix32, owner), SF_DRAFT_PTR(SfMatrix32, matrix), 4u);
+        }
+        else if (a2 != 0u && parent == 0u)
+        {
+            sf_CompMatrixLV(a2, matrix, owner);
+        }
+        else if (a2 == 0u && parent != 0u)
+        {
+            sf_EGSMath_MatrixInvert(parent, (uint32)sf_draft_guest_address(inverse));
+            owner = *SF_DRAFT_PTR(uint32, a1 + 32u);
+            sf_CompMatrixLV((uint32)sf_draft_guest_address(inverse), matrix, owner);
+        }
+        else
+        {
+            sf_CompMatrixLV(a2, matrix, (uint32)sf_draft_guest_address(composed));
+            sf_EGSMath_MatrixInvert(*SF_DRAFT_PTR(uint32, *SF_DRAFT_PTR(uint32, a1 + 32u) + 32u), (uint32)sf_draft_guest_address(inverse));
+            owner = *SF_DRAFT_PTR(uint32, a1 + 32u);
+            sf_CompMatrixLV((uint32)sf_draft_guest_address(inverse), (uint32)sf_draft_guest_address(composed), owner);
+        }
+        *SF_DRAFT_PTR(uint8, *SF_DRAFT_PTR(uint32, a1 + 32u) + 44u) = 1u;
+    }
+    else if (a2 == 0u)
+    {
+        sf_get_matrix_copy(SF_DRAFT_PTR(SfMatrix32, a1), SF_DRAFT_PTR(SfMatrix32, matrix), 4u);
+    }
+    else
+    {
+        sf_CompMatrixLV(a2, matrix, a1);
+    }
+    sf_get_matrix_adjust(SF_DRAFT_PTR(SfMatrix32, matrix));
+    return 0;
+}
+
+sint32 sf_EGSFrameSetRotationMatrix(sint32 frame_word, uint32 relative, uint32 matrix)
+{
+    uint32 frame = (uint32)frame_word, owner, parent, source, destination, i;
+    SfMatrix32 inverse, product;
+    uint32 inverse_address, product_address;
+
+    FUNCTION_MARKER(0x800DC0B8u, "SCUS_942.40");
+    if (frame == 0u)
+        return 24;
+    sf_get_matrix_adjust(SF_DRAFT_PTR(SfMatrix32, matrix));
+    owner = *SF_DRAFT_PTR(uint32, frame + 32u);
+    if (owner != 0u) {
+        parent = *SF_DRAFT_PTR(uint32, owner + 32u);
+        if (relative == parent) {
+            for (i = 0u; i < 9u; ++i) {
+                owner = *SF_DRAFT_PTR(uint32, frame + 32u);
+                SF_DRAFT_PTR(uint16, owner)[i] = SF_DRAFT_PTR(uint16, matrix)[i];
+            }
+        } else if (parent == 0u) {
+            sf_MulMatrix0(relative, matrix, owner);
+        } else {
+            source = matrix;
+            if (relative != 0u) {
+                product_address = (uint32)sf_draft_guest_address(&product);
+                sf_MulMatrix0(relative, matrix, product_address);
+                source = product_address;
+                owner = *SF_DRAFT_PTR(uint32, frame + 32u);
+                parent = *SF_DRAFT_PTR(uint32, owner + 32u);
+            }
+            inverse_address = (uint32)sf_draft_guest_address(&inverse);
+            sf_TransposeMatrix(parent, (sint32)inverse_address);
+            for (i = 0u; i < 3u; ++i) {
+                owner = *SF_DRAFT_PTR(uint32, frame + 32u);
+                parent = *SF_DRAFT_PTR(uint32, owner + 32u);
+                inverse.translation[i] = SF_DRAFT_PTR(uint32, parent)[5u + i];
+            }
+            destination = *SF_DRAFT_PTR(uint32, frame + 32u);
+            sf_MulMatrix0(inverse_address, source, destination);
+        }
+        owner = *SF_DRAFT_PTR(uint32, frame + 32u);
+        *SF_DRAFT_PTR(uint8, owner + 44u) = 1u;
+    } else if (relative != 0u) {
+        sf_MulMatrix0(relative, matrix, frame);
+    } else {
+        for (i = 0u; i < 9u; ++i)
+            SF_DRAFT_PTR(uint16, frame)[i] = SF_DRAFT_PTR(uint16, matrix)[i];
+    }
+    sf_get_matrix_adjust(SF_DRAFT_PTR(SfMatrix32, matrix));
+    return 0;
+}

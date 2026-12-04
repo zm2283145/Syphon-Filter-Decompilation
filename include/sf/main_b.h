@@ -46,8 +46,16 @@ int32_t EGSMath_VectorApplyReverseMatrix(void *a, void *b, void *c);
 int32_t EGSDisplayHAStart3(void *a, void *b, int32_t c, int32_t d, int32_t e);
 int32_t EGSFrameRotateYXZ(void *frame, void *reference, void *angles);
 int32_t EGSFrameSetRotationYXZ(void *frame, void *reference, void *angles);
-int32_t EGSFrameSetRotationMatrix(void *frame, void *reference, void *matrix);
-int32_t EGSFrameSetMatrix(void *frame, void *reference, void *matrix);
+/* Matrix node prefix observed by the frame matrix setters. */
+typedef struct SfFrameMatrixNode {
+    SfMatrix32 matrix;
+    SfAddress parent;
+    uint8_t unknown_24[8];
+    uint8_t dirty_2c;
+} SfFrameMatrixNode;
+
+SF_API int32_t EGSFrameSetRotationMatrix(SfFrame *frame, SfMatrix32 *reference, SfMatrix32 *matrix);
+SF_API int32_t EGSFrameSetMatrix(SfFrame *frame, SfMatrix32 *reference, SfMatrix32 *matrix);
 void SoundSeqCallback(int32_t a, int32_t b, int32_t c);
 void EGSFaceListInit(void *list, int32_t count);
 void EGSDisplayPacketAreaFree(void);

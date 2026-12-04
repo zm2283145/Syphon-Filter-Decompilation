@@ -6075,13 +6075,13 @@ void MovementGobjReset(uint8_t *gobj, void *reset_view)
     switch (reset->type) {
     case 0:
         if (reset->a != 0)
-            EGSFrameSetMatrix(frame, 0, reset->a);
+            EGSFrameSetMatrix((SfFrame *)frame, 0, reset->a);
         break;
     case 1:
         if (reset->a != 0)
             EGSFrameSetPosition((SfFrame *)frame, 0, (const SfVector3 *)reset->a);
         if (reset->b != 0)
-            EGSFrameSetRotationMatrix(frame, 0, reset->b);
+            EGSFrameSetRotationMatrix((SfFrame *)frame, 0, reset->b);
         break;
     case 2:
         if (reset->a != 0)
