@@ -608,5 +608,7 @@ SF_API uint8_t CameraInit(uint8_t *cam, uint8_t *camera, SfOffset4 *position, Sf
 SF_API int32_t AllocateFromTerrainCache(uint8_t *owner_view, uint8_t *sector, SfAddress **blocks);
 SF_API int32_t WhichBoneIsHit(uint8_t *gobj, SfOffset4 *hitDir, int32_t **bones, int32_t *part);
 SF_API int32_t rcos(int32_t angle);
+SF_API void NPCRollTowardPath(uint8_t *obj);
+SF_API void NPCRollAwayFromPath(uint8_t *obj);
 
 #endif

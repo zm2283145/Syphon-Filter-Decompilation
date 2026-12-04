@@ -6475,3 +6475,88 @@ int32_t WhichBoneIsHit(uint8_t *gobj, SfOffset4 *hitDir, int32_t **bones, int32_
     return mBoneHitTorso[pick];
 #undef SF_BONE_DOT
 }
+
+/* NPCRollTowardPath: retail 0x8005BEB4, 488 bytes; prototype 0x8005CE84 (SIPHON.MAP). */
+void NPCRollTowardPath(uint8_t *obj)
+{
+    typedef struct { int16_t x, y, z; int16_t pad[3]; } PathPt;
+    extern uint8_t *pathInfo;
+    extern int16_t pointActionMoveMode;
+    extern void CASRequestAction(int32_t id, int32_t action);
+    uint8_t *npc = *(uint8_t **)(obj + 28);
+    SfOffset4 delta;
+    SfOffset4 end;
+    int32_t link;
+
+    if (*(int16_t *)(npc + 48) == 32766) {
+        link = getPointActionLink(pathInfo, obj);
+        delta.word[0] = ((PathPt *)pathInfo)[link].x;
+        delta.word[1] = ((PathPt *)pathInfo)[link].y;
+        delta.word[2] = ((PathPt *)pathInfo)[link].z;
+        NPCPathDeltaToAction((uint32_t)(uintptr_t)pathInfo, (uint32_t)(uintptr_t)obj, (uint32_t)(uintptr_t)&delta, (uint32_t)(uintptr_t)npc);
+        end.word[0] = ((PathPt *)pathInfo)[npc[67]].x;
+        end.word[1] = ((PathPt *)pathInfo)[npc[67]].y;
+        end.word[2] = ((PathPt *)pathInfo)[npc[67]].z;
+        (*(uint8_t **)(*(uint8_t **)(obj + 12) + 408))[68] = 1;
+        *(SfOffset4 *)(*(uint8_t **)(*(uint8_t **)(obj + 12) + 408) + 72) = end;
+        *(SfOffset4 *)(*(uint8_t **)(*(uint8_t **)(obj + 12) + 408) + 88) = delta;
+        {
+            uint32_t flags = *(uint32_t *)(npc + 32);
+            *(int16_t *)(npc + 48) = 32767;
+            npc[73] = (uint8_t)(link | 0x80);
+            pointActionMoveMode = 5;
+            npc[65] = 0;
+            *(uint32_t *)(npc + 32) = flags | 0x1000;
+        }
+    } else if (!(*(uint32_t *)(npc + 32) & 0x1000)) {
+        if (npc[73] & 0x80) {
+            CASRequestAction(*(int16_t *)(obj + 2), 46);
+            npc[73] &= 0x7f;
+        } else {
+            *(int16_t *)(npc + 48) = 0;
+        }
+    }
+}
+
+/* NPCRollAwayFromPath: retail 0x8005C09C, 528 bytes; prototype 0x8005D070 (SIPHON.MAP). */
+void NPCRollAwayFromPath(uint8_t *obj)
+{
+    typedef struct { int16_t x, y, z; int16_t pad[3]; } PathPt;
+    extern uint8_t *pathInfo;
+    extern int16_t pointActionMoveMode;
+    extern void CASRequestAction(int32_t id, int32_t action);
+    uint8_t *npc = *(uint8_t **)(obj + 28);
+    SfOffset4 delta;
+    SfOffset4 end;
+
+    if (*(int16_t *)(npc + 48) == 32766) {
+        delta.word[0] = ((PathPt *)pathInfo)[npc[67]].x;
+        delta.word[1] = ((PathPt *)pathInfo)[npc[67]].y;
+        delta.word[2] = ((PathPt *)pathInfo)[npc[67]].z;
+        NPCPathDeltaToAction((uint32_t)(uintptr_t)pathInfo, (uint32_t)(uintptr_t)obj, (uint32_t)(uintptr_t)&delta, (uint32_t)(uintptr_t)npc);
+        end.word[0] = ((PathPt *)pathInfo)[npc[73]].x;
+        end.word[1] = ((PathPt *)pathInfo)[npc[73]].y;
+        end.word[2] = ((PathPt *)pathInfo)[npc[73]].z;
+        (*(uint8_t **)(*(uint8_t **)(obj + 12) + 408))[68] = 1;
+        *(SfOffset4 *)(*(uint8_t **)(*(uint8_t **)(obj + 12) + 408) + 72) = end;
+        *(SfOffset4 *)(*(uint8_t **)(*(uint8_t **)(obj + 12) + 408) + 88) = delta;
+        {
+            uint32_t flags = *(uint32_t *)(npc + 32);
+            *(int16_t *)(npc + 48) = 32767;
+            pointActionMoveMode = 5;
+            npc[65] = 0;
+            *(uint32_t *)(npc + 32) = flags | 0x1000;
+        }
+    } else if (!(*(uint32_t *)(npc + 32) & 0x1000)) {
+        uint32_t bits = (*(uint32_t **)(obj + 16))[0];
+        pointActionMoveMode = 5;
+        if (!(bits & 0x400)) {
+            if (npc[73] != npc[67]) {
+                npc[73] = npc[67];
+                CASRequestAction(*(int16_t *)(obj + 2), 46);
+            } else {
+                *(int16_t *)(npc + 48) = 0;
+            }
+        }
+    }
+}
