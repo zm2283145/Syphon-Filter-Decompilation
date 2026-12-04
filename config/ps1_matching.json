@@ -36,6 +36,24 @@
   "assembler_version": "2.77",
   "functions": [
     {
+      "name": "EGSDisplayRegisterHMD",
+      "address": "0x800CBBD8",
+      "size": 164,
+      "target_sha256": "689d016786fb8a656d7983e4253722950f16d64dfe53fb82e583a6a291bcb100",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "egsDisplaySetupDamage",
+      "address": "0x800CFDB0",
+      "size": 180,
+      "target_sha256": "e5e6c1ce340523a489b4bef689b412340b3d6a51536d2c66e44858afbf7ac114",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
       "name": "EGSDisplayInfraredOn",
       "address": "0x800CFC9C",
       "size": 232,
@@ -9720,6 +9738,13 @@
   "prototype_global_pointer": "0x8010F600",
   "global_symbols": [
     {
+      "name": "gGabeCache",
+      "address": "0x8011650C",
+      "size": 8,
+      "identity_evidence": "SIPHON.MAP gGabeCache (proto 0x80110458 paired by egsDisplaySetupDamage) (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
       "name": "gInfraredModes",
       "address": "0x80116544",
       "size": 8,
@@ -9797,13 +9822,6 @@
       "address": "0x80122478",
       "size": 480,
       "identity_evidence": "SF2/SF3 SYPHON.MAP name (no SIPHON.MAP symbol; proto 0x80122684): 8 x 60-byte controller records read by EGSDeviceControllerRead/GetStatus (main-b)",
-      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
-    },
-    {
-      "name": "sfLevelSerial",
-      "address": "0x8012D734",
-      "size": 4,
-      "identity_evidence": "Authored name (no SIPHON.MAP pairing; SF3 sf_level_serial_8012099c analogue): EGSDisplayCheckInterruptQueue skips due callbacks when it changes (main-b)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {

@@ -1568,6 +1568,14 @@ case 0x800D9DE4u:
         if (argc < 2u || args == NULL) return -2;
         { uint32 value = (uint32)sf_EGSDisplayInfraredOn((uint32)args[0], (sint32)args[1]); if (result) *result = value; }
         return 1;
+    case 0x800CFDB0u:
+        if (argc < 2u || args == NULL) return -2;
+        { uint32 value = (uint32)sf_egsDisplaySetupDamage((sint32)args[0], (sint32)args[1]); if (result) *result = value; }
+        return 1;
+    case 0x800CBBD8u:
+        if (argc < 1u || args == NULL) return -1;
+        { uint32 value = (uint32)sf_EGSDisplayRegisterHMD((uint32)args[0]); if (result) *result = value; }
+        return 1;
     case 0x800D769Cu:
         (void)sf_EGSDeviceRender();
         if (result) *result = 0u;
