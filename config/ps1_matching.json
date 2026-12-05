@@ -10968,6 +10968,35 @@
         "--dont-force-G0",
         "--absolute-externs=gLevData,gTerrSectorCount,gTerrSector"
       ]
+    },
+    {
+      "name": "iKeyRestore",
+      "address": "0x8008D8F0",
+      "size": 160,
+      "target_sha256": "43d2d3eac5cbccbc9ebe8ca766ca02cb5fc4142c9e37b2adcc428dd84caa3dab",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo"
+      ]
+    },
+    {
+      "name": "AUTOPICKUPObjDispatch",
+      "address": "0x8008D990",
+      "size": 1160,
+      "target_sha256": "7e0941cfc60b0346bfe23143dd347ec70626fe23e104312f626a430313a8c3eb",
+      "compiler": "gcc-2.7.2-psx",
+      "rodata": {
+        "address": "0x80012D58",
+        "size": 168,
+        "target_sha256": "7c4fda710b0e14fb3585cca3ab6a0b95f2efdc1167164fa81bd657061c9bdda2"
+      },
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gObjPlayer"
+      ]
     }
   ],
   "external_functions": [
@@ -13157,6 +13186,10 @@
     {
       "name": "sub_800CD35C",
       "address": "0x800CD35C"
+    },
+    {
+      "name": "sub_8008D6E8",
+      "address": "0x8008D6E8"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -18673,6 +18706,13 @@
       "address": "0x80128040",
       "size": 20,
       "identity_evidence": "main_data.json data symbol name; retail address binding only (counterpart reconstruction)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfOvlEntry_8014EDBC",
+      "address": "0x8014EDBC",
+      "size": 4,
+      "identity_evidence": "Authored name; overlay code outside the main text called by AUTOPICKUPObjDispatch message 2, bound as a symbol (as MemCardInit)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

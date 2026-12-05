@@ -11394,3 +11394,192 @@ void GTELOSLoop(void *query, uint8_t windows, uint8_t arg2)
 #undef SF_GLL_FINISH
 #undef SF_GLL_HITS
 }
+
+/* 0x8008D8F0: iKeyRestore (name from the SCUS-94362 demo SIPHON.MAP, sha256 a53e94af...853c, by order alignment: it sits 0xA0 before AUTOPICKUPObjDispatch and 0x208 after KeyDroppedByNPC/sub_8008D6E8 in both builds). Tick-timer callback for a restored key: when the object referenced by the key's level record has flag 0x10 the key is cleared of the taken bit 0x20, otherwise it is marked taken and the keycard counter SfWord_80116B20 (demo MAP gLevelKeycardsTaken) is incremented. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void iKeyRestore(uint8_t *obj)
+{
+    typedef struct SfKeyInfo {
+        uint8_t pad00[48];
+        int32_t ref;
+        uint8_t *runtime;
+        uint8_t pad38[20];
+    } SfKeyInfo;
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+    extern uint32_t SfWord_80116B20;
+    uint8_t *key = obj;
+    SfKeyInfo *infos = (SfKeyInfo *)gameObjectsInfo;
+
+    if (*infos[infos[*(int16_t *)(key + 2)].ref].runtime & 0x10) {
+        *key &= ~0x20;
+        return;
+    }
+    *key |= 0x20;
+    SfWord_80116B20++;
+}
+
+/* 0x8008D990: AUTOPICKUPObjDispatch (prototype and demo MAP name). Auto-pickup key dispatcher: message 10 collects the key when the player is within fuzzy distance 192 (PickupObjectSet/PickupObjectTake via sub_8008CC68/sub_8008CF8C, keycard count, optional key callback) or re-posts itself; 41 lets a dead carrier NPC drop it (sub_8008D6E8, demo MAP KeyDroppedByNPC) and saves its packed position (0x7FFF when not placed); 42 restores that position or queues iKeyRestore; 6/5 set and clear the active bit; 2 calls the overlay entry at 0x8014EDBC. The 41-entry jump table at 0x80012D58 is bound with its alignment word. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void AUTOPICKUPObjDispatch(uint8_t *message)
+{
+    typedef struct SfApuVec {
+        int32_t x;
+        int32_t y;
+        int32_t z;
+        int32_t pad;
+    } SfApuVec;
+    typedef struct SfApuSVec {
+        int16_t x;
+        int16_t y;
+        int16_t z;
+    } SfApuSVec;
+    typedef struct SfApuFrame {
+        uint8_t pad00[20];
+        int32_t x;
+        int32_t y;
+        int32_t z;
+    } SfApuFrame;
+    typedef struct SfApuAnim {
+        uint8_t pad00[8];
+        uint8_t flags;
+        uint8_t pad09[3];
+        SfApuFrame *frame;
+    } SfApuAnim;
+    typedef struct SfApuHealth {
+        uint8_t pad00[8];
+        int16_t health;
+    } SfApuHealth;
+    typedef struct SfApuObj {
+        uint8_t flags;
+        uint8_t pad01;
+        int16_t id;
+        uint8_t pad04[4];
+        SfApuAnim *anim;
+        uint8_t pad0c[12];
+        SfApuHealth *health;
+    } SfApuObj;
+    typedef struct SfApuInfo {
+        uint8_t pad00[48];
+        int32_t ref;
+        SfApuObj *runtime;
+        uint8_t pad38[20];
+    } SfApuInfo;
+    typedef struct SfApuMsg {
+        uint16_t id;
+        uint16_t priority;
+        int32_t from;
+        int32_t to;
+        void *data0;
+        void *data1;
+    } SfApuMsg;
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+    extern uint8_t *gObjPlayer;
+    extern uint32_t SfWord_80116B20;
+    extern int32_t EGSGeometry_GetFuzzyDistancePoint2Point(uint32_t a1, uint32_t a2, uint32_t a3);
+    extern void sub_8008CC68(int32_t slot, int32_t category, int32_t item, uint32_t amount, int32_t flags);
+    extern uint8_t sub_8008CF8C(int32_t slot);
+    extern uint8_t *ObjectMatchToRefIDByCatID(int16_t ref, int16_t category);
+    extern void sub_8008D6E8(SfApuObj *npc);
+    extern void iKeyRestore(uint8_t *key);
+    extern void SysExeTickQueueTimer(void *callback, int32_t ticks, int32_t data);
+    extern int32_t EGSFrameSetOrientation(void *frame, void *relative, void *direction, int32_t roll);
+    extern void SysPostMessage(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f, int32_t g, int32_t h);
+    extern void SfOvlEntry_8014EDBC(SfApuObj *key);
+    SfApuMsg *msg = (SfApuMsg *)message;
+    SfApuObj *key = ((SfApuInfo *)gameObjectsInfo)[msg->to].runtime;
+    SfApuObj *npc;
+    int32_t ref;
+
+    switch (msg->id) {
+    case 10: {
+        SfApuVec player_pos;
+        SfApuVec key_pos;
+        int32_t dist;
+
+        if ((*(uint32_t *)key & 0x62) == 0x42) {
+            player_pos = **(SfApuVec **)(gObjPlayer + 12);
+            key_pos.x = key->anim->frame->x;
+            key_pos.y = key->anim->frame->y;
+            key_pos.z = key->anim->frame->z;
+            key_pos.y = -key_pos.y;
+            EGSGeometry_GetFuzzyDistancePoint2Point((uint32_t)(uintptr_t)&player_pos, (uint32_t)(uintptr_t)&key_pos,
+                                                    (uint32_t)(uintptr_t)&dist);
+            if (dist <= 192) {
+                key->flags = (key->flags & ~2) | 0x20;
+                key->anim->flags |= 8;
+                sub_8008CC68(key->id, 2, 0, 0, 0);
+                sub_8008CF8C(0);
+                SfWord_80116B20++;
+                if (SfKeyCallback != 0) {
+                    ((void (*)(int32_t))SfKeyCallback)(key->id);
+                }
+            } else {
+                SysPostMessage(10, 4, key->id, key->id, 0, 0, 0, 0);
+            }
+        }
+        break;
+    }
+    case 41: {
+        SfApuSVec saved;
+        SfApuVec pos;
+        SfApuVec up;
+
+        ref = ((SfApuInfo *)gameObjectsInfo)[key->id].ref;
+        if (ref != -1) {
+            npc = (SfApuObj *)ObjectMatchToRefIDByCatID(ref, 2);
+            if (key->id != npc->id && !(*(uint32_t *)key & 0x22) && npc->health->health <= 0) {
+                sub_8008D6E8(npc);
+            }
+        }
+        if ((*(uint32_t *)key & 0x22) == 2) {
+            pos.x = key->anim->frame->x;
+            pos.y = key->anim->frame->y;
+            pos.z = key->anim->frame->z;
+            pos.y = -pos.y;
+            saved.x = pos.x;
+            saved.y = pos.y;
+            saved.z = pos.z;
+        } else {
+            saved.x = 0x7FFF;
+            saved.y = 0x7FFF;
+            saved.z = 0x7FFF;
+        }
+        *(int32_t *)msg->data0 = (uint16_t)saved.x | ((uint16_t)saved.y << 16);
+        *(int16_t *)msg->data1 = saved.z;
+        break;
+    case 42:
+        saved.x = ((int16_t *)msg->data0)[0];
+        saved.y = ((int16_t *)msg->data0)[1];
+        saved.z = *(int16_t *)msg->data1;
+        if (saved.x == 0x7FFF && saved.y == saved.x && saved.z == saved.y) {
+            key->flags &= ~2;
+            if (((SfApuInfo *)gameObjectsInfo)[key->id].ref != -1) {
+                SysExeTickQueueTimer((void *)(uintptr_t)iKeyRestore, 1, (int32_t)(uintptr_t)key);
+            }
+            key->anim->flags |= 8;
+            break;
+        }
+        up.x = 0;
+        up.y = 4096;
+        up.z = 0;
+        EGSFrameSetOrientation(key->anim->frame, 0, &up, 0);
+        pos.x = saved.x;
+        pos.y = saved.y;
+        pos.z = saved.z;
+        EGSFrameSetPosition((SfFrame *)key->anim->frame, 0, (const SfVector3 *)&pos);
+        key->flags = (key->flags | 2) & ~0x20;
+        key->anim->flags &= ~8;
+    }
+    /* fall through */
+    case 6:
+        key->flags |= 0x40;
+        if ((*(uint32_t *)key & 0x22) == 2) {
+            SysPostMessage(10, 4, key->id, key->id, 0, 0, 0, 0);
+        }
+        break;
+    case 5:
+        key->flags &= ~0x40;
+        break;
+    case 2:
+        SfOvlEntry_8014EDBC(key);
+        break;
+    }
+}

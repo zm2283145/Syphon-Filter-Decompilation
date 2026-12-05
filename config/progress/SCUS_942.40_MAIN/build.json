@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "a8ffe0216e6096ea59aa46a82b6a591c7aba64792e47a2f401456d9df24d23b3",
+  "source_digest": "83fac6a648e7b9d3fee4c97ab3a675baa0f038d428017c5566ee74186aae79dd",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -16157,12 +16157,52 @@
       "compiled_size": 1180,
       "compiled_sha256": "9073da55f1b51b89728e1900a65e35351f530e2281e7e818e7bed18c55a5ce12",
       "exact": true
+    },
+    {
+      "name": "iKeyRestore",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo"
+      ],
+      "address": "0x8008D8F0",
+      "target_size": 160,
+      "compiled_size": 160,
+      "compiled_sha256": "43d2d3eac5cbccbc9ebe8ca766ca02cb5fc4142c9e37b2adcc428dd84caa3dab",
+      "exact": true
+    },
+    {
+      "name": "AUTOPICKUPObjDispatch",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gObjPlayer"
+      ],
+      "address": "0x8008D990",
+      "target_size": 1160,
+      "compiled_size": 1160,
+      "compiled_sha256": "7e0941cfc60b0346bfe23143dd347ec70626fe23e104312f626a430313a8c3eb",
+      "exact": true,
+      "rodata": {
+        "address": "0x80012D58",
+        "target_size": 168,
+        "compiled_address": "0x80012D58",
+        "compiled_size": 168,
+        "compiled_sha256": "7c4fda710b0e14fb3585cca3ab6a0b95f2efdc1167164fa81bd657061c9bdda2",
+        "exact": true
+      }
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "a8ffe0216e6096ea59aa46a82b6a591c7aba64792e47a2f401456d9df24d23b3",
+    "source_digest": "83fac6a648e7b9d3fee4c97ab3a675baa0f038d428017c5566ee74186aae79dd",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

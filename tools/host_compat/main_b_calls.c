@@ -774,3 +774,7 @@ uint32_t D_80128040[5];
 int32_t LOSVectorNormal(void *v, void *out) { (void)v; (void)out; main_b_calls++; return 0; }
 void sub_800CD35C(void *frame) { (void)frame; main_b_calls++; }
 void EGSDisplayLOSSectorPolys(int32_t sector, uint8_t steep, uint8_t arg2) { (void)sector; (void)steep; (void)arg2; main_b_calls++; }
+
+/* Round 53 stand-ins */
+void sub_8008D6E8(void *npc) { (void)npc; main_b_calls++; }
+void SfOvlEntry_8014EDBC(void *key) { (void)key; main_b_calls++; }
