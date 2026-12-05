@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "8deef911b1e5b8a241a3f96a41d50b5f5cde22fc8371654a9e55b968e4c86dcd",
+  "source_digest": "f31ab1084b8b7274b1dbc73ac194b9ed980e0b94b9705b134cc79f18606c306a",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -16077,12 +16077,28 @@
       "compiled_size": 988,
       "compiled_sha256": "201a551a460ac10bf01265379cf87f4aecad66d8af36fb0f729ecc351e09b9d7",
       "exact": true
+    },
+    {
+      "name": "ParticleHitGobj",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gCamera,gPlayerOffset"
+      ],
+      "address": "0x8004EC5C",
+      "target_size": 1004,
+      "compiled_size": 1004,
+      "compiled_sha256": "ca5965f212fa1955c133e438112b2a4f9f0edb377ec44f08b9dcc518b4b9a7cd",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "8deef911b1e5b8a241a3f96a41d50b5f5cde22fc8371654a9e55b968e4c86dcd",
+    "source_digest": "f31ab1084b8b7274b1dbc73ac194b9ed980e0b94b9705b134cc79f18606c306a",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

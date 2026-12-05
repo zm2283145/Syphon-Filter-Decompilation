@@ -10908,6 +10908,18 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "ParticleHitGobj",
+      "address": "0x8004EC5C",
+      "size": 1004,
+      "target_sha256": "ca5965f212fa1955c133e438112b2a4f9f0edb377ec44f08b9dcc518b4b9a7cd",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gCamera,gPlayerOffset"
+      ]
     }
   ],
   "external_functions": [

@@ -10651,3 +10651,140 @@ void doShootingLogic(uint8_t *obj, int32_t dist)
 #undef SF_DSL_HEALTH
 #undef SF_DSL_FRAME
 }
+
+/* 0x8004EC5C: ParticleHitGobj (prototype MAP name). Emits the 20-particle spark burst for a bullet hitting an object, along the impact normal, skipped for the player while scoped. Retail takes the side offset from sub_800D0028 for live objects, biases it by the camera facing for the player and widens the smoke size for objects. Non-player objects above the default particle floor that are not badly hurt add a heavier debris burst; the player instead adds a dust burst when in CAS state 2. gCamera and gPlayerOffset are reached absolutely (--absolute-externs). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+uint8_t *ParticleHitGobj(int32_t chain, int32_t id, const int32_t *pos, const int32_t *normal)
+{
+    typedef struct SfHitVec { int32_t x, y, z, pad; } SfHitVec;
+    typedef struct SfHitGroup { uint8_t pad_00[20]; int16_t id; } SfHitGroup;
+#ifdef SF_PS1_MATCHING
+    extern uint8_t *sfHitObjects[] __asm__("gameObjectsInfo");
+    extern uint32_t sfHitSniper[] __asm__("gSniperMode");
+#define SF_HIT_OBJECTS sfHitObjects[0]
+#define SF_HIT_SNIPER sfHitSniper[0]
+#else
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+    extern uint32_t gSniperMode;
+#define SF_HIT_OBJECTS ((uint8_t *)gameObjectsInfo)
+#define SF_HIT_SNIPER gSniperMode
+#endif
+    extern int32_t gPlayerOffset;
+#define SF_HIT_PLAYER gPlayerOffset
+#define SF_HIT_FRAME (**(uint8_t ***)gCamera)
+    extern int32_t gParticleSmokeSize;
+    extern int16_t SfParticleDefaultFloor;
+    extern void ParticleInitAngle(int32_t x, int32_t y, int32_t z);
+    extern void ParticleInitLifeColorFade(int32_t life, uint32_t color);
+    extern void ParticleInitLifeColor(uint32_t life, uint32_t color);
+    extern uint8_t *ParticlePoolAllocate(int32_t count, int32_t flags);
+    extern void ParticleStart(uint8_t *group, int32_t count);
+    SfHitVec n;
+    SfHitVec at;
+    SfHitVec view;
+    uint8_t *gobj;
+    int32_t side;
+    int32_t behind;
+    uint8_t *group;
+    uint8_t *dust;
+    int32_t life;
+    int32_t kind;
+    int32_t hp;
+
+    side = -16;
+    behind = 0;
+    gobj = 0;
+    if (id >= 0) {
+        gobj = *(uint8_t **)(SF_HIT_OBJECTS + id * 76 + 52);
+    }
+    if (SF_HIT_SNIPER && id == SF_HIT_PLAYER) {
+        return 0;
+    }
+    if (gobj != 0) {
+        side = (int16_t)sub_800D0028(*(uint8_t **)(gobj + 8));
+    }
+    GTEMath_VectorNormal((uint32_t)(uintptr_t)normal, (uint32_t)(uintptr_t)&n);
+    at.x = pos[0] + (n.x >> 10);
+    at.y = pos[1] + (n.y >> 10);
+    at.z = pos[2] + (n.z >> 10);
+    ParticleInitEmitterPoint((const SfOffset4 *)&at);
+    ParticleInitAngle(1365, 0, 255);
+    ParticleInitLifeColorFade(15, 200);
+    if (id == SF_HIT_PLAYER) {
+        view.x = *(int16_t *)(SF_HIT_FRAME + 4);
+        view.y = *(int16_t *)(SF_HIT_FRAME + 10);
+        view.z = *(int16_t *)(SF_HIT_FRAME + 16);
+        view.y = -view.y;
+        behind = 8;
+        if (n.x * view.x + n.z * view.z > 0) {
+            side += 50;
+        } else {
+            side -= 20;
+        }
+    }
+    ParticleInitDirection((const SfVector3 *)&n, 8191, 1);
+    gParticleSmokeSize = behind | (gobj != 0 ? 0x10430 : 0x430);
+    group = ParticlePoolAllocate(20, 0);
+    if (group != 0) {
+        group[35] = 8;
+        *(int16_t *)(group + 26) = -1024;
+        life = 7;
+        kind = 3;
+        *(int16_t *)(group + 28) = SfParticleDefaultFloor;
+        *(int32_t *)(group + 44) = life;
+        *(int32_t *)(group + 48) = kind;
+        ParticleStart(group, 20);
+        if (chain < 0 || gobj == 0) {
+            return group;
+        }
+        ((SfHitGroup *)group)->id = (int16_t)id;
+        if (id != SF_HIT_PLAYER) {
+            hp = *(int16_t *)(*(uint8_t **)(gobj + 24) + 12);
+            group[38] = (uint8_t)side;
+            if (hp < 51 && hp < *(int16_t *)(*(uint8_t **)(gobj + 24) + 8)) {
+                return group;
+            }
+            if (SfParticleDefaultFloor < at.y) {
+                ParticleInitLifeColor(12, 200);
+                gParticleSmokeSize = 0x10490;
+                ParticleInitDirection((const SfVector3 *)&n, 32767, 0);
+                dust = ParticlePoolAllocate(8, 0);
+                if (dust != 0) {
+                    dust[35] = 3;
+                    *(int16_t *)(dust + 28) = SfParticleDefaultFloor;
+                    *(int16_t *)(dust + 26) = -5259;
+                    *(int32_t *)(dust + 44) = life;
+                    *(int32_t *)(dust + 48) = kind;
+                    ParticleStart(dust, 8);
+                    dust[38] = (uint8_t)side;
+                    *(int16_t *)(dust + 20) = (int16_t)id;
+                }
+            }
+        } else {
+            group[38] = (uint8_t)side;
+            if (!(**(uint32_t **)(gobj + 16) & 2)) {
+                return group;
+            }
+            ParticleInitEmitterPoint((const SfOffset4 *)&at);
+            ParticleInitAngle(1365, 0, 255);
+            ParticleInitLifeColorFade(8, 128);
+            gParticleSmokeSize = 0x20228;
+            ParticleInitDirection((const SfVector3 *)&n, 511, 0);
+            dust = ParticlePoolAllocate(6, 0);
+            if (dust != 0) {
+                dust[35] = 6;
+                *(int16_t *)(dust + 26) = -16;
+                *(int16_t *)(dust + 28) = 0;
+                *(int32_t *)(dust + 44) = 9;
+                *(int32_t *)(dust + 48) = 0;
+                ParticleStart(dust, 6);
+                dust[38] = (uint8_t)side;
+                *(int16_t *)(dust + 20) = (int16_t)id;
+            }
+        }
+    }
+    return group;
+#undef SF_HIT_OBJECTS
+#undef SF_HIT_SNIPER
+#undef SF_HIT_PLAYER
+#undef SF_HIT_FRAME
+}
