@@ -422,6 +422,24 @@ void EGSDisplaySectorLight(uint32_t sector, int32_t light, uint8_t on) { (void)s
 void EGSDisplayKillAnimatedLight(uint32_t sector, int32_t light) { (void)sector; (void)light; main_b_calls++; }
 const int32_t SfCollisionZeroQuad[4] = { 0, 0, 0, 0 };
 void sub_8006FC48(uint8_t *gobj) { (void)gobj; main_b_calls++; }
+void sub_800834D8(void) { main_b_calls++; }
+void GsSortClear(int32_t red, int32_t green, int32_t blue, void *ot) { (void)red; (void)green; (void)blue; (void)ot; main_b_calls++; }
+uint8_t SfParticleFloorCounts[21];
+int16_t SfParticleFloorHeights[21][7];
+char *SfWord_80116194;
+char *SfWord_8011619C;
+char *SfWord_801161A8;
+char *SfWord_801161AC;
+char *SfWord_801161B0;
+char *SfWord_801161BC;
+char *SfWord_801161C0;
+int32_t SfWord_8011643C;
+int32_t SfWord_8011687C;
+int32_t SfXAStartPosition;
+int32_t SfXAChannel;
+int32_t SfWord_80116434;
+int16_t SfDisplayBufferIndex;
+void *SfDisplayGammaOts[8]; /* two host-sized 20-byte PS1 ordering tables */
 #ifdef SF_PROTOTYPE_19981111
 int32_t PathSetPositionToPoint(void *actor, uint32_t point) { (void)actor; (void)point; main_b_calls++; return 0; }
 #endif

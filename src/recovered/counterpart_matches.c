@@ -2703,3 +2703,222 @@ int32_t CobjHandleHotBoxLosXZ(void *node_view, void *query_view, uint8_t *hit)
 #undef node
 #undef q
 }
+
+/* 0x80020514: GameCameraModeGetDefaultLeadOffset (prototype MAP name). Copies the default lead offset vector for a camera mode: the mode table
+   (60-byte entries) selects a lead-table entry (168-byte entries). */
+void GameCameraModeGetDefaultLeadOffset(int32_t mode, void *out)
+{
+    typedef struct LeadVec {
+        int32_t x;
+        int32_t y;
+        int32_t z;
+        int32_t pad;
+    } LeadVec;
+    typedef struct LeadMode {
+        int32_t lead;
+        uint8_t opaque04[56];
+    } LeadMode;
+    typedef struct LeadEntry {
+        LeadVec offset;
+        uint8_t opaque10[152];
+    } LeadEntry;
+    LeadEntry *leads = (LeadEntry *)(uintptr_t)*(uint32_t *)&sf_game_camera_control.unknown_70[0];
+    LeadMode *modes = (LeadMode *)(uintptr_t)*(uint32_t *)&sf_game_camera_control.unknown_70[4];
+
+    *(LeadVec *)out = leads[modes[mode].lead].offset;
+}
+
+/* 0x800511A0: ParticleFindFloor (prototype MAP name). Returns the first per-level floor height (minus 96) whose height-128 lies
+   below y; levels 21+ use the default floor. */
+int32_t ParticleFindFloor(int32_t y)
+{
+    extern uint16_t gSysInfo[];
+    extern int16_t SfParticleDefaultFloor;
+    extern uint8_t SfParticleFloorCounts[];
+    extern int16_t SfParticleFloorHeights[][7];
+    int32_t floor;
+    int32_t i;
+    int32_t count;
+    int16_t *heights;
+
+    if (gSysInfo[0] < 21) {
+        count = SfParticleFloorCounts[(int16_t)gSysInfo[0]];
+        floor = y;
+        i = 0;
+        heights = SfParticleFloorHeights[(int16_t)gSysInfo[0]];
+        for (; i < count; i++) {
+            if (heights[i] - 128 < y) {
+                floor = heights[i] - 96;
+                break;
+            }
+        }
+    } else {
+        floor = SfParticleDefaultFloor;
+    }
+    return floor;
+}
+
+/* 0x80084C30: TextRemoveWindowNow (prototype MAP name). Deletes every string attached to a text window, clears its flags and
+   refreshes the window state. */
+int32_t TextRemoveWindowNow(uint32_t index)
+{
+    extern uint8_t SfTextWindows[];
+    extern void iTextDeleteString(void *string);
+    extern void sub_800834D8(void);
+    typedef struct Window {
+        uint32_t flags;
+        uint8_t opaque_04[12];
+        uint32_t strings;
+    } Window;
+    uint8_t slot = (uint8_t)index;
+    Window *window;
+    if (slot >= 7)
+        window = 0;
+    else
+        window = (Window *)SfTextWindows + slot;
+    if (window == 0)
+        return 0;
+    while (window->strings != 0) {
+        iTextDeleteString((void *)(uintptr_t)*(uint32_t *)(uintptr_t)window->strings);
+        EGSListRemove(&window->strings, window->strings);
+    }
+    window->flags = 0;
+    sub_800834D8();
+    return 1;
+}
+
+/* 0x8008B8DC: StringObjectiveMsg (prototype MAP name). Formats the objective status line from two completion flags. */
+void StringObjectiveMsg(char *buffer, int32_t unused, uint32_t primary, uint32_t secondary)
+{
+#ifdef SF_PS1_MATCHING
+    extern int sprintf(char *buffer, const char *format, ...);
+#define SF_OBJECTIVE_SPRINTF3(out, format, a, b, c) sprintf(out, format, a, b, c)
+#define SF_OBJECTIVE_SPRINTF2(out, format, a, b) sprintf(out, format, a, b)
+#else
+    extern int sf_host_sprintf6(char *out, const char *format, uint32_t a, uint32_t b, uint32_t c, uint32_t d);
+#define SF_OBJECTIVE_SPRINTF3(out, format, a, b, c) \
+    sf_host_sprintf6(out, format, (uint32_t)(uintptr_t)(a), (uint32_t)(uintptr_t)(b), (uint32_t)(uintptr_t)(c), 0)
+#define SF_OBJECTIVE_SPRINTF2(out, format, a, b) \
+    sf_host_sprintf6(out, format, (uint32_t)(uintptr_t)(a), (uint32_t)(uintptr_t)(b), 0, 0)
+#endif
+    extern char *SfWord_80116194;
+    extern char *SfWord_8011619C;
+    extern char *SfWord_801161A8;
+    extern char *SfWord_801161AC;
+    extern char *SfWord_801161B0;
+    extern char *SfWord_801161BC;
+    extern char *SfWord_801161C0;
+    (void)unused;
+    if ((uint8_t)primary && (uint8_t)secondary) {
+        SF_OBJECTIVE_SPRINTF2(buffer, SfWord_80116194, SfWord_801161AC, SfWord_801161C0);
+        return;
+    }
+    SF_OBJECTIVE_SPRINTF3(buffer, SfWord_8011619C, SfWord_801161A8, (uint8_t)primary ? SfWord_801161AC : SfWord_801161B0,
+                          (uint8_t)secondary ? SfWord_801161C0 : SfWord_801161BC);
+#undef SF_OBJECTIVE_SPRINTF3
+#undef SF_OBJECTIVE_SPRINTF2
+}
+
+/* 0x800C2DB4: FadeDownMovieSound (prototype MAP name). Starts (or cancels, for rate 0) the movie sound fade event. */
+void FadeDownMovieSound(int32_t rate)
+{
+    typedef struct FadeEvent {
+        uint8_t opaque00[8];
+        uint16_t span;
+        int16_t step;
+        int16_t remaining;
+        int16_t slow;
+        uint16_t value;
+    } FadeEvent;
+    FadeEvent *event = (FadeEvent *)FindSoundEvent(11, 0, 100);
+    int32_t limit;
+
+    if (rate == 0) {
+        RemoveSoundEvent(event);
+        SsSetSerialVol(0, 0, 0);
+        return;
+    }
+    limit = -127;
+    if (event == 0)
+        event = (FadeEvent *)NewSoundEvent(11, 0, 100);
+    if (rate > -limit) {
+        int32_t step = rate / limit;
+
+        event->slow = 1;
+        event->span = (uint16_t)abs(step);
+        event->step = -1;
+        event->remaining = (int16_t)event->span;
+    } else {
+        event->slow = 0;
+        event->step = (int16_t)(limit / rate);
+    }
+    event->value = 0;
+}
+
+/* 0x800C5F18: PlayXA (prototype MAP name). Starts an XA track immediately when idle; otherwise queues the request
+   in the 8-entry ring when forced. */
+void PlayXA(int32_t position, int32_t channel, int32_t force, int32_t argument)
+{
+    extern int32_t SfWord_8011643C;
+    extern int32_t SfWord_8011687C;
+    extern int32_t SfXAStartPosition;
+    extern int32_t SfXAChannel;
+    extern int32_t SfWord_80116434;
+    uint8_t param[2];
+
+    if ((gXAPlaying == 0 && gXAPaused == 0) || force != 0) {
+        SfWord_8011643C = 0;
+        if (gXAPlaying == 0 && gXAPaused == 0) {
+            SfWord_8011687C = 0x40;
+            param[0] = 1;
+            SfXAStartPosition = position;
+            gXAPos = 0;
+            SfXAChannel = param[1] = (uint8_t)channel;
+            SfWord_80116434 = 0;
+            sf_stream_cd_control(13, (uint32_t)(uintptr_t)param);
+            iXAPlayAt(6, SfXAStartPosition);
+        } else {
+            SfWord_80116874->word0 = position;
+            SfWord_80116874->word4 = channel;
+            SfWord_80116874->word8 = argument;
+            SfWord_80116874++;
+            if (SfWord_80116874 > &SfRecords_80122328[7])
+                SfWord_80116874 = SfRecords_80122328;
+        }
+    }
+}
+
+/* 0x800C794C: EGSDisplayInit (prototype MAP name). Initialises display lists, clears the ordering tables and allocates the
+   two gamma ordering tables. */
+int32_t EGSDisplayInit(void)
+{
+    typedef struct DisplayOt {
+        uint32_t length;
+        void *org;
+        uint8_t opaque08[12];
+    } DisplayOt;
+    extern void EGSListInit(void);
+    extern void GsSortClear(int32_t red, int32_t green, int32_t blue, void *ot);
+    extern int16_t SfDisplayBufferIndex;
+    extern DisplayOt SfDisplayGammaOts[];
+    int32_t i;
+    int32_t offset;
+
+    EGSListInit();
+    EGSHAnimationInit();
+    GsSortClear(0, 0, 0, &gOtbl[SfDisplayBufferIndex]);
+    EGSDeviceRender();
+    EGSDeviceRender();
+    gCameraID = 0;
+    for (offset = 9 * (int32_t)sizeof(SfOrderingTable); offset >= 0; offset -= (int32_t)sizeof(SfOrderingTable))
+        ((SfOrderingTable *)((uint8_t *)gOtbl + offset))->first = 0;
+    for (i = 0; i < 2; i++) {
+        SfDisplayGammaOts[i].length = 2;
+        SfDisplayGammaOts[i].org = EGSMemMalloc(16);
+        GsClearOt(0, 0, &SfDisplayGammaOts[i]);
+    }
+    gHMDVertTriplets = 0;
+    *(int16_t *)&gCameraAnim.unknown_00[20] = 0;
+    gCameraAnim.model_28 = 0;
+    return 0;
+}

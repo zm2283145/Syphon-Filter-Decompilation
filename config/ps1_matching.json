@@ -9840,6 +9840,72 @@
       "target_sha256": "5f17f24f7d2cd18731424272bbe268bb5e9d2355681b4a84cc68d1e8ff052ea5",
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": []
+    },
+    {
+      "name": "GameCameraModeGetDefaultLeadOffset",
+      "address": "0x80020514",
+      "size": 100,
+      "target_sha256": "a3b93c7b5fed38a118e4749b4332faa753aed21843002b2f9063282608bd9857",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
+      "name": "ParticleFindFloor",
+      "address": "0x800511A0",
+      "size": 156,
+      "target_sha256": "534334f8042d0f9267ea5e02cb6bc0bd25dc991559824324ef7fbc8f17f6fb74",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "TextRemoveWindowNow",
+      "address": "0x80084C30",
+      "size": 144,
+      "target_sha256": "d80a4cce34d1b388035eeccddbf2b2f3d208cb903fe1b814795b83a4fbd913c0",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
+      "name": "StringObjectiveMsg",
+      "address": "0x8008B8DC",
+      "size": 144,
+      "target_sha256": "d2b4435932de9c2de0475b77b0b20c95460ac97169220bc868fe3d1500a0931e",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "FadeDownMovieSound",
+      "address": "0x800C2DB4",
+      "size": 288,
+      "target_sha256": "41806ade8742a4c3e128d6b576309f1e1b74bafd0169ccc25ab76695f2a12bda",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ]
+    },
+    {
+      "name": "PlayXA",
+      "address": "0x800C5F18",
+      "size": 220,
+      "target_sha256": "4d35bd68ca2039c321885cdd8f9a3283085b0049a5ecf03ca5b5be04561af861",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDisplayInit",
+      "address": "0x800C794C",
+      "size": 268,
+      "target_sha256": "a5fdfda89d5ac91c042bd08642b5d78e5fca1e0a78f498c1a57a040cfe44e207",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -11877,6 +11943,14 @@
     {
       "name": "sub_8006FC48",
       "address": "0x8006FC48"
+    },
+    {
+      "name": "sub_800834D8",
+      "address": "0x800834D8"
+    },
+    {
+      "name": "GsSortClear",
+      "address": "0x800E8D4C"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -16086,6 +16160,121 @@
       "address": "0x800122B4",
       "size": 16,
       "status": "AUTHORED name: 16-byte zero quad copied by CollisionGobjBasicUpdate_NonHuman; bytes are owned by the CollisionDetectorInitParams rodata entry, not a second allocation. Authored access view only; no original declaration, allocation or data matching claim."
+    },
+    {
+      "name": "SfParticleFloorCounts",
+      "address": "0x8010C6FC",
+      "size": 21,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "access_width": 1
+    },
+    {
+      "name": "SfParticleFloorHeights",
+      "address": "0x8010C714",
+      "size": 294,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "access_width": 2
+    },
+    {
+      "name": "SfXAStartPosition",
+      "address": "0x80116878",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfXAChannel",
+      "address": "0x80116880",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_8011643C",
+      "address": "0x8011643C",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_8011687C",
+      "address": "0x8011687C",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_80116434",
+      "address": "0x80116434",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfDisplayBufferIndex",
+      "address": "0x8011645E",
+      "size": 2,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "access_width": 2
+    },
+    {
+      "name": "SfDisplayGammaOts",
+      "address": "0x8012CD10",
+      "size": 40,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_80116194",
+      "address": "0x80116194",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_8011619C",
+      "address": "0x8011619C",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_801161A8",
+      "address": "0x801161A8",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_801161AC",
+      "address": "0x801161AC",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_801161B0",
+      "address": "0x801161B0",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_801161BC",
+      "address": "0x801161BC",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_801161C0",
+      "address": "0x801161C0",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",
