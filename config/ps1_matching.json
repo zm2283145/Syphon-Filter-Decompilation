@@ -9600,6 +9600,38 @@
       "size": 364,
       "target_sha256": "f84eef49d14c31fce43e67e363b357d7b8c02fb5b43850da7d81250193dc7d8f",
       "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSDisplayCameraMalloc",
+      "address": "0x800CAED0",
+      "size": 304,
+      "target_sha256": "6f7778692eeaf92ba3df07c2a8db819b4de6120b0644102a8ac97e4af8943d3f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDisplayInitBillboardAnimation",
+      "address": "0x800CC908",
+      "size": 304,
+      "target_sha256": "b1edc9408fc937aab482a107ad88e026d72395344fffd1fa322a40394e6046aa",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--expand-div"
+      ]
+    },
+    {
+      "name": "EGSGeometryFIX_VectorProjectOnPlaneAlongY",
+      "address": "0x800E18B4",
+      "size": 316,
+      "target_sha256": "7ea7141bf87e5323b79aa4ebef87f7d8b3c2621c63625151885f5341b0aacef5",
+      "compiler": "gcc-2.7.2-psx",
+      "rodata": {
+        "address": "0x800139EC",
+        "size": 16,
+        "target_sha256": "babe6c808271fe64a7dfbbbace8ad2af8d06bc89875c721edee6af2831802c4a"
+      }
     }
   ],
   "external_functions": [
@@ -9703,12 +9735,6 @@
       "address": "0x800E3D80",
       "status": "unverified dependency",
       "identity_evidence": "SIPHON.MAP PClseek (PsyQ LIBSN; first routine of the SDK range in agents/_claims/SDK-RANGES.txt)"
-    },
-    {
-      "name": "EGSDisplayCameraMalloc",
-      "address": "0x800CAED0",
-      "status": "unverified dependency",
-      "identity_evidence": "SIPHON.MAP EGSDisplayCameraMalloc (proto 0x800C56C8) (main-b)"
     },
     {
       "name": "ValidateHMD",
@@ -15716,6 +15742,22 @@
       "size": 732,
       "access_width": 4,
       "identity_evidence": "Authored address-only alias of gCameraArray: the letterbox routines index 244-byte camera records and read the rect pointer at +12 (counterpart reconstruction)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfData_8013D560",
+      "address": "0x8013D560",
+      "size": 20,
+      "access_width": 4,
+      "identity_evidence": "Authored address-only alias of gOtbl, viewed as an array of GsOT headers by EGSDisplayCameraMalloc",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfData_801550E0",
+      "address": "0x801550E0",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Packet-area base address taken by EGSDisplayCameraMalloc (lui/addiu pair in retail 0x800CAED0)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

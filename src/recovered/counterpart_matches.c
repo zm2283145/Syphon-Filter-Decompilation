@@ -655,3 +655,121 @@ int32_t EGSDeviceControllerPoll(void)
     }
     return 0;
 }
+
+/* 0x800CAED0 */
+int32_t EGSDisplayCameraMalloc(uint8_t *camera, int32_t packet_size)
+{
+    typedef struct SfGsOT {
+        uint32_t length;
+        void *org;
+        uint32_t offset;
+        uint32_t point;
+        void *tag;
+    } SfGsOT;
+    /* SfData_8013D560 is an address-only view of gOtbl as an array of GsOT headers. */
+    extern SfGsOT SfData_8013D560[];
+    extern uint8_t SfData_801550E0[];
+    int32_t i;
+    int32_t bits;
+    int32_t size;
+    int32_t j;
+
+    i = camera[9] * 2;
+    bits = camera[10];
+    size = 0;
+    if (SfData_8013D560[i].length != 0) {
+        return 0;
+    }
+    for (j = i; j < i + 2; j++) {
+        size = 4 << bits;
+        SfData_8013D560[j].length = bits;
+        SfData_8013D560[j].org = EGSMemMalloc(size);
+        GsClearOt(0, 0, &SfData_8013D560[j]);
+    }
+    if (packet_size > 0) {
+        sf_packet_area_end[0] = SfData_801550E0;
+        gOutPacket = SfData_801550E0 + packet_size * 64;
+        gPacketAreaSize = packet_size * 64;
+        gPacketAreaSafeSize = packet_size * 64;
+        gInitHeap = gOutPacket + packet_size * 64;
+    }
+    return size * 2;
+}
+
+/* 0x800CC908 */
+void EGSDisplayInitBillboardAnimation(uint8_t *billboard, int16_t *frames, int32_t count)
+{
+    typedef struct SfBillboardAnim {
+        uint8_t count;
+        uint8_t speed;
+        int16_t frame;
+        int32_t timer;
+        int16_t *frames;
+    } SfBillboardAnimState;
+    extern int rand(void);
+    SfBillboardAnimState *anim;
+    int16_t *table;
+    int32_t i;
+    int16_t u;
+    int16_t v;
+    /* Never referenced; retail still reserves its 8-byte stack slot. */
+    int16_t unused[4];
+
+    (void)unused;
+    anim = EGSMemMalloc(12);
+    table = EGSMemMalloc(count * 4);
+    for (i = 0; i < count; i++) {
+        u = frames[i * 2];
+        v = frames[i * 2 + 1];
+        table[i * 2] = u - ((u >> 6) << 6);
+        table[i * 2 + 1] = v & 0xFF;
+    }
+    anim->frames = table;
+    anim->count = count;
+    anim->frame = rand() % count;
+    anim->speed = rand() % 3 + 4;
+    anim->timer = 0;
+    *(uint32_t *)(*(uint8_t **)(billboard + 16) + 40) |= 0x10000000;
+    *(SfBillboardAnimState **)(billboard + 24) = anim;
+}
+
+/* 0x800E18B4 */
+int32_t EGSGeometryFIX_VectorProjectOnPlaneAlongY(int32_t *point, int32_t *normal, int32_t *out)
+{
+    typedef struct SfFixVector { int32_t x; int32_t y; int32_t z; int32_t pad; } SfFixVector;
+    extern void OuterProduct12(void *a, void *b, void *c);
+    extern int32_t EGSMathFIXDiv(int32_t a, int32_t b);
+    SfFixVector up = { 0, 0x1000, 0, 0 };
+    SfFixVector across;
+    SfFixVector slope;
+    int32_t scaled;
+    int32_t ax;
+    int32_t product;
+    int32_t divisor;
+    int32_t az;
+
+    OuterProduct12(&up, point, &across);
+    OuterProduct12(&across, normal, &slope);
+    out[0] = point[0];
+    out[2] = point[2];
+    ax = slope.x;
+    if (ax != 0 || slope.z != 0) {
+        az = slope.z;
+        if (ax < 0) ax = -ax;
+        if (az < 0) az = -az;
+        ax = ax < az;
+        if (!ax) {
+            product = EGSMathFIXMul(out[0], slope.y);
+            divisor = slope.x;
+        } else {
+            product = EGSMathFIXMul(out[2], slope.y);
+            divisor = slope.z;
+        }
+        /* Retail keeps the product in an addressable stack slot. */
+        *(&scaled) = product;
+        out[1] = EGSMathFIXDiv(scaled, divisor);
+    } else {
+        out[1] = 0;
+    }
+    return 0;
+}

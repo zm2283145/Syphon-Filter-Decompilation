@@ -114,7 +114,6 @@ int16_t gHMDVertTriplets;
 void *gSortInfo[1];
 int16_t gMaxPackets;
 uint8_t sfPacketAreaReady;
-int32_t EGSDisplayCameraMalloc(uint8_t *camera, int32_t packet_size) { (void)camera; (void)packet_size; main_b_calls++; return 0; }
 uint8_t ValidateHMD(int32_t id) { (void)id; main_b_calls++; return 1; }
 const char SfEgsdispSourceFile[12] = "s/egsdisp.c";
 uint8_t gControllerInfo[480];
@@ -399,3 +398,5 @@ void SsInit(void) { main_b_calls++; }
 void SsSetTableSize(uint8_t *table, int16_t s_max, int16_t t_max) { (void)table; (void)s_max; (void)t_max; main_b_calls++; }
 void SsSetMVol(int16_t left, int16_t right) { (void)left; (void)right; main_b_calls++; }
 void SsSetTickMode(int32_t mode) { (void)mode; main_b_calls++; }
+uint8_t SfData_8013D560[20 * 16];
+uint8_t SfData_801550E0[4096];

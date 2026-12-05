@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "70976081a353ecb6b5a02e1c01d9bf82f66f1a2fef8f1d4407e7def15f600b52",
+  "source_digest": "6cfdea4fbe7c2d37726c1a8f982d6471feb7525baae5bdb3af46c5068929f1c8",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -14232,12 +14232,60 @@
       "compiled_size": 364,
       "compiled_sha256": "f84eef49d14c31fce43e67e363b357d7b8c02fb5b43850da7d81250193dc7d8f",
       "exact": true
+    },
+    {
+      "name": "EGSDisplayCameraMalloc",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "address": "0x800CAED0",
+      "target_size": 304,
+      "compiled_size": 304,
+      "compiled_sha256": "6f7778692eeaf92ba3df07c2a8db819b4de6120b0644102a8ac97e4af8943d3f",
+      "exact": true
+    },
+    {
+      "name": "EGSDisplayInitBillboardAnimation",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "address": "0x800CC908",
+      "target_size": 304,
+      "compiled_size": 304,
+      "compiled_sha256": "b1edc9408fc937aab482a107ad88e026d72395344fffd1fa322a40394e6046aa",
+      "exact": true
+    },
+    {
+      "name": "EGSGeometryFIX_VectorProjectOnPlaneAlongY",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800E18B4",
+      "target_size": 316,
+      "compiled_size": 316,
+      "compiled_sha256": "7ea7141bf87e5323b79aa4ebef87f7d8b3c2621c63625151885f5341b0aacef5",
+      "exact": true,
+      "rodata": {
+        "address": "0x800139EC",
+        "target_size": 16,
+        "compiled_address": "0x800139EC",
+        "compiled_size": 16,
+        "compiled_sha256": "babe6c808271fe64a7dfbbbace8ad2af8d06bc89875c721edee6af2831802c4a",
+        "exact": true
+      }
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "70976081a353ecb6b5a02e1c01d9bf82f66f1a2fef8f1d4407e7def15f600b52",
+    "source_digest": "6cfdea4fbe7c2d37726c1a8f982d6471feb7525baae5bdb3af46c5068929f1c8",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
