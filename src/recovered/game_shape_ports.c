@@ -55,6 +55,9 @@ void sub_8001E314(void)
     extern SfCameraOffset16 SfByte_800101D0;
     SfCameraOffset16 offsets[7];
     offsets[1] = SfByte_800101D0;
+#ifndef SF_PS1_MATCHING
+    (void)offsets;
+#endif
 }
 
 /* 0x80024278: same instruction shape as this executable EGSMemSetHeap at 0x800DE4EC. Name aligned by demo SIPHON.MAP sha256 a53e94af (order). */
@@ -243,7 +246,7 @@ uint32_t SfCobjAddGobjToList(uint8_t *info_, uint8_t *list_)
         uint8_t pad_08[8];
         struct SfCobjNode *next_10;
     } SfCobjNode;
-    extern SfCobjNode *SfCobjInfoUnusedListAddr;
+    extern void *SfCobjInfoUnusedListAddr;
     extern uint32_t SfListPrependUnique(SfCobjNode *info, SfCobjNode **list);
     SfCobjNode *info = (SfCobjNode *)info_;
     SfCobjNode **list = (SfCobjNode **)list_;
@@ -268,7 +271,7 @@ uint32_t SfCobjAddGobjToList(uint8_t *info_, uint8_t *list_)
 /* 0x80073C44: same instruction shape as Syphon Filter 2 (SCUS-94451) iCobjRemove at 0x80097468. Retail name unknown. */
 int32_t SfCobjRemoveGobjFromList(SfAddress gobj, uint8_t **list)
 {
-    extern uint8_t *SfCobjInfoUnusedListAddr;
+    extern void *SfCobjInfoUnusedListAddr;
     uint8_t *entry = *list;
     uint8_t *previous = 0;
     uint8_t *unused;

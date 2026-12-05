@@ -25,17 +25,17 @@ int32_t EGSDisplayTransformWorldPointToScreen(int32_t *world, void *camera_, int
 #ifdef SF_PS1_MATCHING
     extern uint32_t GetResolution_l(int16_t *w, int16_t *h) __asm__("EGSDeviceGraphicsGetResolution");
 #else
-    uint32_t (*const GetResolution_l)(int16_t *w, int16_t *h) = (uint32_t (*)(int16_t *w, int16_t *h))EGSDeviceGraphicsGetResolution;
+#define GetResolution_l(w, h) EGSDeviceGraphicsGetResolution((uint16_t *)(w), (uint16_t *)(h))
 #endif
 #ifdef SF_PS1_MATCHING
     extern int32_t GetMatrix_l(void *frame, void *relative, SfMat *m) __asm__("EGSFrameGetMatrix");
 #else
-    int32_t (*const GetMatrix_l)(void *frame, void *relative, SfMat *m) = (int32_t (*)(void *frame, void *relative, SfMat *m))EGSFrameGetMatrix;
+#define GetMatrix_l(frame, relative, m) EGSFrameGetMatrix((SfAddress)(uintptr_t)(frame), (SfAddress)(uintptr_t)(relative), (uint32_t *)(uintptr_t)(m))
 #endif
 #ifdef SF_PS1_MATCHING
     extern int ReverseTransform_l(int32_t *point, SfMat *m, int32_t *out) __asm__("EGSGeometry_ReverseTransformPoint");
 #else
-    int (*const ReverseTransform_l)(int32_t *point, SfMat *m, int32_t *out) = (int (*)(int32_t *point, SfMat *m, int32_t *out))EGSGeometry_ReverseTransformPoint;
+#define ReverseTransform_l(point, m, out) EGSGeometry_ReverseTransformPoint((point), (m), (out))
 #endif
 #define camera ((SfProjCam *)camera_)
     SfMat m;
@@ -54,6 +54,11 @@ int32_t EGSDisplayTransformWorldPointToScreen(int32_t *world, void *camera_, int
     out[1] = EGSMathFIXMul(v, camera->focal);
     return 1;
 #undef camera
+#ifndef SF_PS1_MATCHING
+#undef GetResolution_l
+#undef GetMatrix_l
+#undef ReverseTransform_l
+#endif
 }
 
 /* 0x800CD790: same instruction shape as this executable EGSDisplayPointSourceOff at 0x800cd68c. Name aligned by demo SIPHON.MAP sha256 a53e94af (order), prototype SIPHON.MAP (order). */
@@ -97,7 +102,7 @@ int32_t EGSMath_RotationMatrixOrthonormalizeYXZ(void *matrix, void *result)
 #ifdef SF_PS1_MATCHING
     extern void OuterProduct12_l(int32_t *a, int32_t *b, int32_t *r) __asm__("OuterProduct12");
 #else
-    void (*const OuterProduct12_l)(int32_t *a, int32_t *b, int32_t *r) = (void (*)(int32_t *a, int32_t *b, int32_t *r))OuterProduct12;
+#define OuterProduct12_l(a, b, r) OuterProduct12((a), (b), (r))
 #endif
     int32_t c0[4];
     int32_t c1[4];
