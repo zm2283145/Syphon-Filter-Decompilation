@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "a80df98157db21084d769472205f78b07c22aa9f846d37c4dc55a8761219a922",
+  "source_digest": "fe38882b497ce2f2130d67480fbf9c4b78c3398e801e132f945d5750e8bc3e1c",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -16300,12 +16300,27 @@
       "compiled_size": 1504,
       "compiled_sha256": "40425bcefa99089131dc74ec56640fd4222584940b23b83c6a7b4393606f0337",
       "exact": true
+    },
+    {
+      "name": "NPCPointIQ",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80059574",
+      "target_size": 1920,
+      "compiled_size": 1920,
+      "compiled_sha256": "2e1200ae2d7ac776cb4fac41b56d59c15b0f3d5467f1be5dcb59fc50ca109a7a",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "a80df98157db21084d769472205f78b07c22aa9f846d37c4dc55a8761219a922",
+    "source_digest": "fe38882b497ce2f2130d67480fbf9c4b78c3398e801e132f945d5750e8bc3e1c",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

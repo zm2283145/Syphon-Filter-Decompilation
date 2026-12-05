@@ -12668,3 +12668,218 @@ uint8_t PickupObjectTake(uint8_t manual)
 #undef sfPtAddAmmo
 #undef sfPtRemove
 }
+
+/* 0x80059574: NPCPointIQ (prototype MAP name). Picks the NPC's next path point by
+   ranking each linked point, and its own links, against the goal range. Grenade and
+   scream alerts override the goal. */
+int32_t NPCPointIQ(uint8_t *obj, uint8_t *path)
+{
+    typedef struct SfNpqVec { int32_t vx, vy, vz, pad; } SfNpqVec;
+    typedef struct SfNpqPoint { int16_t x, y, z; uint16_t flags; int8_t links[3]; uint8_t pad; } SfNpqPoint;
+    typedef struct SfNpqNpc {
+        uint8_t pad0[16];
+        SfNpqVec goal;
+        uint32_t flags;
+        uint8_t pad24[31];
+        uint8_t cur;
+        uint8_t next;
+        uint8_t pad45[2];
+        uint8_t name;
+        uint8_t awareness;
+        uint8_t pad49;
+        uint8_t alert;
+    } SfNpqNpc;
+    typedef struct SfNpqTarget { int16_t id; int16_t pad; uint32_t flags; } SfNpqTarget;
+    typedef struct SfNpqObject { uint8_t pad[52]; uint8_t *runtime; uint8_t pad2[20]; } SfNpqObject;
+    extern uint8_t SfByte_8011691C;
+    extern uint8_t SfByte_80116961;
+    extern uint8_t *SfNpcGrenadeGobjs[];
+    extern uint16_t gSysInfo[];
+#define SF_NPQ_PATH ((SfNpqPoint *)path)
+#ifdef SF_PS1_MATCHING
+    extern SfNpqVec sfNpqMid __asm__("SfNpcIqMidGoal");
+    extern SfNpqVec sfNpqPc __asm__("pcPos");
+    extern SfNpqVec sfNpqOrigin __asm__("SfNpcViewOrigin");
+    extern SfNpqVec sfNpqGrenade __asm__("grenadePos");
+    extern SfNpqObject *sfNpqObjects[] __asm__("gameObjectsInfo");
+    extern int32_t sfNpqPlayer[] __asm__("gPlayerOffset");
+#define SF_NPQ_MID sfNpqMid
+#define SF_NPQ_PC sfNpqPc
+#define SF_NPQ_ORIGIN sfNpqOrigin
+#define SF_NPQ_GRENADE sfNpqGrenade
+#define SF_NPQ_OBJECTS sfNpqObjects[0]
+#define SF_NPQ_PLAYER sfNpqPlayer[0]
+#else
+    extern int32_t SfNpcIqMidGoal[4];
+    extern int32_t pcPos[4];
+    extern int32_t grenadePos[4];
+    extern int32_t *sf_host_npc_view_origin(void);
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+    extern int32_t gPlayerOffset;
+#define SF_NPQ_MID (*(SfNpqVec *)(void *)SfNpcIqMidGoal)
+#define SF_NPQ_PC (*(SfNpqVec *)(void *)pcPos)
+#define SF_NPQ_ORIGIN (*(SfNpqVec *)(void *)sf_host_npc_view_origin())
+#define SF_NPQ_GRENADE (*(SfNpqVec *)(void *)grenadePos)
+#define SF_NPQ_OBJECTS ((SfNpqObject *)(void *)gameObjectsInfo)
+#define SF_NPQ_PLAYER gPlayerOffset
+#endif
+    extern int32_t EGSGeometry_GetFuzzyDistancePoint2Point(uint32_t a1, uint32_t a2, uint32_t a3);
+    extern void DamageGOBJ(int32_t attacker, int32_t damage, int32_t id, int32_t kind, int32_t type);
+    extern void NPCSetAwarenessLevel(uint8_t *npc, int32_t level, int32_t mode, int32_t force);
+    extern int32_t NPCPickRandomPoint(uint8_t *points, int32_t current, int32_t previous);
+    SfNpqVec pt;
+    int32_t dist;
+    int32_t best;
+    int32_t d2;
+    SfNpqNpc *npc = *(SfNpqNpc **)(obj + 28);
+    SfNpqVec *goal = &npc->goal;
+    int32_t range = 0;
+    int32_t skip = -1;
+    int32_t next;
+    int32_t cur;
+    uint32_t kind;
+    int32_t i;
+    int32_t j;
+    int32_t link;
+    int32_t link2;
+    uint8_t name;
+
+    if (SfByte_8011691C) {
+        if (SfByte_8011691C & 1) {
+            EGSGeometry_GetFuzzyDistancePoint2Point((uint32_t)(uintptr_t)*(SfNpqVec **)(SfNpcGrenadeGobjs[0] + 12),
+                                                    (uint32_t)(uintptr_t)&SF_NPQ_ORIGIN, (uint32_t)(uintptr_t)&dist);
+            if (dist < 2560) {
+                goal = *(SfNpqVec **)(SfNpcGrenadeGobjs[0] + 12);
+                range = 1920;
+            }
+        } else if (SfByte_8011691C & 2) {
+            EGSGeometry_GetFuzzyDistancePoint2Point((uint32_t)(uintptr_t)*(SfNpqVec **)(SfNpcGrenadeGobjs[1] + 12),
+                                                    (uint32_t)(uintptr_t)&SF_NPQ_ORIGIN, (uint32_t)(uintptr_t)&dist);
+            if (dist < 1280) {
+                goal = *(SfNpqVec **)(SfNpcGrenadeGobjs[1] + 12);
+                range = 960;
+            }
+        }
+    } else if (SfByte_80116961) {
+        EGSGeometry_GetFuzzyDistancePoint2Point((uint32_t)(uintptr_t)&SF_NPQ_GRENADE, (uint32_t)(uintptr_t)&SF_NPQ_ORIGIN,
+                                                (uint32_t)(uintptr_t)&dist);
+        if (dist < 960) {
+            range = 32000;
+            goal = &SF_NPQ_GRENADE;
+        }
+    }
+    if (range == 0) {
+        name = npc->name;
+        if (name < 10) {
+            range = 32000;
+        } else if (npc->flags & 1) {
+            if ((int16_t)gSysInfo[0] == 13) {
+                return SF_NPQ_PATH[npc->cur].links[0];
+            }
+            if ((*(SfNpqTarget **)(obj + 20))->id >= 0) {
+                goal = *(SfNpqVec **)(SF_NPQ_OBJECTS[(*(SfNpqTarget **)(obj + 20))->id].runtime + 12);
+                range = 32;
+            } else {
+                range = 32000;
+            }
+        } else {
+            range = 32;
+            if (npc->awareness != 1
+                && *(int16_t *)(*(uint8_t **)(SF_NPQ_OBJECTS[SF_NPQ_PLAYER].runtime + 24) + 8) > 0) {
+                range = (100 - name) << 5;
+            }
+        }
+    } else {
+        SF_NPQ_MID.vx = (goal->vx + SF_NPQ_PC.vx) >> 1;
+        SF_NPQ_MID.vy = goal->vy;
+        SF_NPQ_MID.vz = (goal->vz + SF_NPQ_PC.vz) >> 1;
+        goal = &SF_NPQ_MID;
+    }
+    next = npc->cur;
+    pt.vx = SF_NPQ_PATH[next].x;
+    pt.vy = SF_NPQ_PATH[next].y;
+    pt.vz = SF_NPQ_PATH[next].z;
+    EGSGeometry_GetFuzzyDistancePoint2Point((uint32_t)(uintptr_t)&pt, (uint32_t)(uintptr_t)goal, (uint32_t)(uintptr_t)&best);
+    best = abs(best - range);
+    cur = next;
+    if (((SF_NPQ_PATH[next].flags & 0xF00) >> 8) == 7) {
+        skip = 7;
+    }
+    for (i = 0; i < 3; i++) {
+        link = *(SF_NPQ_PATH[cur].links + i);
+        kind = (SF_NPQ_PATH[link].flags & 0xF00) >> 8;
+        if (link >= 0 && link != cur && kind != 1 && kind != (uint32_t)skip) {
+            pt.vx = SF_NPQ_PATH[link].x;
+            pt.vy = SF_NPQ_PATH[link].y;
+            pt.vz = SF_NPQ_PATH[link].z;
+            EGSGeometry_GetFuzzyDistancePoint2Point((uint32_t)(uintptr_t)&pt, (uint32_t)(uintptr_t)goal, (uint32_t)(uintptr_t)&dist);
+            dist = abs(dist - range);
+            for (j = 0; j < 3; j++) {
+                link2 = *(SF_NPQ_PATH[link].links + j);
+                if (link2 >= 0 && link2 != cur && link2 != link && link2 != 1 && link2 != skip) {
+                    pt.vx = SF_NPQ_PATH[link2].x;
+                    pt.vy = SF_NPQ_PATH[link2].y;
+                    pt.vz = SF_NPQ_PATH[link2].z;
+                    EGSGeometry_GetFuzzyDistancePoint2Point((uint32_t)(uintptr_t)&pt, (uint32_t)(uintptr_t)goal, (uint32_t)(uintptr_t)&d2);
+                    d2 = abs(d2 - range);
+                    if (d2 < dist) {
+                        dist = d2;
+                    }
+                }
+            }
+            if (dist < best) {
+                next = link;
+                best = dist;
+                npc->flags &= ~0x4000;
+            }
+        }
+    }
+    if (next == cur || next == npc->next) {
+        if (npc->flags & 2) {
+            DamageGOBJ(-1, -1, *(int16_t *)(obj + 2), 0x7FFF, 77);
+            return next;
+        }
+        if (npc->awareness == 1
+            || ((npc->flags & 1) && (*(SfNpqTarget **)(obj + 20))->id >= 0 && !((*(SfNpqTarget **)(obj + 20))->flags & 2)
+                && npc->alert >= 41 && ((int16_t)gSysInfo[0] == 0 || (int16_t)gSysInfo[0] == 3))) {
+            next = NPCPickRandomPoint(path, cur, -1);
+            if (npc->awareness != 1) {
+                npc->alert = 0;
+            }
+            NPCSetAwarenessLevel(obj, 2, 1, 0);
+            npc->flags |= 0x4000;
+        } else if (npc->awareness == 2 && range <= 960 && !((*(SfNpqTarget **)(obj + 20))->flags & 2)) {
+            SfNpqVec away;
+            SfNpqVec to;
+
+            away.vx = goal->vx - SF_NPQ_ORIGIN.vx;
+            away.vy = goal->vy - SF_NPQ_ORIGIN.vy;
+            away.vz = goal->vz - SF_NPQ_ORIGIN.vz;
+            for (i = 0; i < 3; i++) {
+                link = *(SF_NPQ_PATH[cur].links + i);
+                kind = (SF_NPQ_PATH[link].flags & 0xF00) >> 8;
+                if (link >= 0 && link != cur && kind != 1 && kind != (uint32_t)skip) {
+                    pt.vx = SF_NPQ_PATH[link].x;
+                    pt.vy = SF_NPQ_PATH[link].y;
+                    pt.vz = SF_NPQ_PATH[link].z;
+                    to.vx = goal->vx - pt.vx;
+                    to.vy = goal->vy - pt.vy;
+                    to.vz = goal->vz - pt.vz;
+                    if (to.vx * away.vx + to.vz * away.vz < 0) {
+                        next = link;
+                        npc->flags |= 0x4000;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    return next;
+#undef SF_NPQ_PATH
+#undef SF_NPQ_MID
+#undef SF_NPQ_PC
+#undef SF_NPQ_ORIGIN
+#undef SF_NPQ_GRENADE
+#undef SF_NPQ_OBJECTS
+#undef SF_NPQ_PLAYER
+}

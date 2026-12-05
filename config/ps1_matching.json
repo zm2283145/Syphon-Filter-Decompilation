@@ -11073,6 +11073,17 @@
         "--dont-force-G0",
         "--absolute-externs=gObjPlayer"
       ]
+    },
+    {
+      "name": "NPCPointIQ",
+      "address": "0x80059574",
+      "size": 1920,
+      "target_sha256": "2e1200ae2d7ac776cb4fac41b56d59c15b0f3d5467f1be5dcb59fc50ca109a7a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -12192,11 +12203,6 @@
     {
       "name": "ParticleSparkShower",
       "address": "0x8005123C",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "NPCPointIQ",
-      "address": "0x80059574",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
@@ -19005,6 +19011,30 @@
       "size": 11,
       "access_width": 1,
       "identity_evidence": "Authored name; retail bytes are the assert source filename \"s/pickup.c\" used by PickupObjectTake",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfNpcIqMidGoal",
+      "address": "0x8011CEC8",
+      "size": 12,
+      "access_width": 4,
+      "identity_evidence": "Authored name; NPCPointIQ stores the goal/player midpoint here and ranks path points against it",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfNpcGrenadeGobjs",
+      "address": "0x801169D8",
+      "size": 8,
+      "access_width": 4,
+      "identity_evidence": "Authored name; NPCPointIQ reads two live grenade object pointers whose position is at +12",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_80116961",
+      "address": "0x80116961",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored name; NPCPointIQ steers NPCs toward grenadePos when this alert flag is set",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

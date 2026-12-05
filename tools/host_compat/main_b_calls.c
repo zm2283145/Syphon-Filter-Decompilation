@@ -814,3 +814,8 @@ void sub_8008B8B0(char *buffer) { (void)buffer; main_b_calls++; }
 void sub_8008CD00(char *buffer, int32_t item) { (void)buffer; (void)item; main_b_calls++; }
 void sub_8008CB5C(int32_t id) { (void)id; main_b_calls++; }
 void sub_8008CF34(int32_t mode) { (void)mode; main_b_calls++; }
+
+/* Round 59 stand-ins */
+int32_t SfNpcIqMidGoal[4];
+uint8_t *SfNpcGrenadeGobjs[2];
+uint8_t SfByte_80116961;

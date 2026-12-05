@@ -370,12 +370,6 @@ uint8_t * ParticleSparkShower(void * a0, void * a1, void * a2)
     args[2] = (uint32_t)(uintptr_t)a2;
     return (uint8_t *)(uintptr_t)sf_draft_call(0x8005123Cu, 3u, args);
 }
-int32_t NPCPointIQ(void * a0)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    return (int32_t)(uintptr_t)sf_draft_call(0x80059574u, 1u, args);
-}
 int32_t CdPosToInt(void * a0)
 {
     uint32_t args[1];
