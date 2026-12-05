@@ -263,3 +263,187 @@ int32_t EGSFileReadHogDirectory(SfFileR *file, uint8_t *directory)
     *(int32_t *)(directory + 0x7FC) = *(int32_t *)((uint8_t *)file + 4);
     return 1;
 }
+
+/* 0x800DE058 */
+int32_t EGSTextureMove(uint8_t *texture)
+{
+    SfTexAnimRect rect;
+    uint8_t *image;
+    uint8_t move;
+
+    image = texture + 0xC;
+    move = 1;
+    if (image == 0) {
+        return 19;
+    }
+    if (texture[9] != 1) {
+        return 25;
+    }
+    if (*(uint8_t **)(texture + 4) != 0 && (*(uint8_t **)(texture + 4))[4] == 1) {
+        move = 0;
+    }
+    if (move == 1) {
+        (*(uint8_t **)(texture + 4))[4] = 1;
+        rect.x = *(int16_t *)(image + 4);
+        rect.y = *(int16_t *)(image + 6);
+        rect.w = *(int16_t *)(image + 8);
+        rect.h = *(int16_t *)(image + 10);
+        MoveImage(&rect, *(int16_t *)*(uint8_t **)(texture + 4), *(int16_t *)(*(uint8_t **)(texture + 4) + 2));
+    }
+    return 0;
+}
+
+/* 0x8008D634 */
+int32_t UseKey(void)
+{
+    typedef struct SfKeyRecord {
+        int16_t ref_id;
+        int16_t kind;
+        int16_t unknown_04;
+    } SfKeyRecord;
+    extern uint8_t *ObjectMatchToRefID(int16_t refID, int16_t type);
+    extern void sub_80025204(int16_t player, int32_t message);
+    extern int32_t SfWord_8011683C;
+    extern int32_t gPlayerOffsetWords[];
+    extern SfKeyRecord SfHalf_8012175A[];
+    int32_t i;
+
+    for (i = 0; i < SfWord_8011683C; i++) {
+        if (SfHalf_8012175A[i].kind == 4) {
+            if (*(int16_t *)(ObjectMatchToRefID(SfHalf_8012175A[i].ref_id, 99) + 2) != SfHalf_8012175A[i].ref_id) {
+                sub_80025204((int16_t)gPlayerOffsetWords[0], 34);
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+/* 0x800DD018 */
+int32_t EGSFrameLookAt_WithReferenceUpDirection(void *frame, void *target, SfRotVec *up, int32_t roll)
+{
+    SfVector3 from;
+    SfVector3 to;
+    SfRotVec direction;
+    int32_t result;
+
+    result = EGSFrameGetPosition(frame, NULL, &from);
+    if (result == 0) {
+        result = EGSFrameGetPosition(target, NULL, &to);
+    }
+    direction.vx = to.word[0] - from.word[0];
+    direction.vy = to.word[1] - from.word[1];
+    direction.vz = to.word[2] - from.word[2];
+    if (result == 0) {
+        result = EGSFrameSetOrientation_WithReferenceUpDirection(frame, NULL, &direction, up, roll);
+    }
+    return result;
+}
+
+/* 0x800E03F8 */
+int32_t EGSGeometryINT_GetDistancePoint2Line(int32_t *point, int32_t *line, int32_t *distance)
+{
+    int32_t delta[4];
+    int32_t direction[4];
+    int32_t along[4];
+    int32_t foot[4];
+    int32_t offset[4];
+    int32_t dot;
+
+    delta[0] = point[0] - line[0];
+    delta[1] = point[1] - line[1];
+    delta[2] = point[2] - line[2];
+    GTEMath_VectorNormal((uint32_t)(uintptr_t)(line + 4), (uint32_t)(uintptr_t)direction);
+    sfVectorDotFIX(delta, direction, &dot);
+    along[0] = EGSMathFIXMul(direction[0], dot);
+    along[1] = EGSMathFIXMul(direction[1], dot);
+    along[2] = EGSMathFIXMul(direction[2], dot);
+    foot[0] = line[0] + along[0];
+    foot[1] = line[1] + along[1];
+    foot[2] = line[2] + along[2];
+    offset[0] = point[0] - foot[0];
+    offset[1] = point[1] - foot[1];
+    offset[2] = point[2] - foot[2];
+    EGSMath_VectorModulus(offset, distance);
+    return 0;
+}
+
+/* 0x800E06B8 */
+int32_t EGSGeometry_GetOrientationPoint2Plane(int32_t *point, int32_t *plane, int32_t *side)
+{
+    extern void sub_800D9C90(int32_t *in, int32_t *out);
+    int32_t delta[4];
+    int32_t normal[4];
+    int32_t scaled[4];
+    int32_t dot;
+    int32_t sign;
+
+    delta[0] = point[0] - plane[0];
+    delta[1] = point[1] - plane[1];
+    delta[2] = point[2] - plane[2];
+    sub_800D9C90(delta, scaled);
+    sub_800D9C90(plane + 4, normal);
+    dot = EGSMathFIXMul(scaled[0], normal[0]) + EGSMathFIXMul(scaled[1], normal[1]) + EGSMathFIXMul(scaled[2], normal[2]);
+    *side = dot;
+    if (dot != 0) {
+        sign = 1;
+        if (dot < 0) {
+            sign = -1;
+        }
+    } else {
+        sign = 0;
+    }
+    *side = sign;
+    return 0;
+}
+
+/* 0x800E0890 */
+int32_t EGSGeometryFIX_VectorReflect(int32_t *vector, void *plane_normal, int32_t *reflected)
+{
+    int32_t normal[4];
+    int32_t projected[4];
+    int32_t dot;
+
+    GTEMath_VectorNormal((uint32_t)(uintptr_t)plane_normal, (uint32_t)(uintptr_t)normal);
+    sfVectorDotFIX(vector, normal, &dot);
+    projected[0] = EGSMathFIXMul(normal[0], dot * 2);
+    projected[1] = EGSMathFIXMul(normal[1], dot * 2);
+    projected[2] = EGSMathFIXMul(normal[2], dot * 2);
+    reflected[0] = vector[0] - projected[0];
+    reflected[1] = vector[1] - projected[1];
+    reflected[2] = vector[2] - projected[2];
+    return 0;
+}
+
+/* 0x800E1D6C */
+int32_t EGSGeometry_FaceGetNonUnitNormal(SfNormalFace *normal_face)
+{
+    extern void sub_800D9C90(int32_t *in, int32_t *out);
+    extern void OuterProduct12(void *a, void *b, void *c);
+    uint8_t *face = (uint8_t *)normal_face;
+    int32_t *v0 = (int32_t *)(face + 4);
+    int32_t *v1 = (int32_t *)(face + 0x14);
+    int32_t *v2 = (int32_t *)(face + 0x24);
+    int32_t edge_a[4];
+    int32_t edge_b[4];
+    int32_t scaled_a[4];
+    int32_t scaled_b[4];
+    int32_t result;
+
+    if ((uint32_t)(*(int32_t *)face - 3) < 2) {
+        edge_a[0] = v2[0] - v1[0];
+        edge_a[1] = v2[1] - v1[1];
+        edge_a[2] = v2[2] - v1[2];
+        edge_b[0] = v0[0] - v1[0];
+        edge_b[1] = v0[1] - v1[1];
+        edge_b[2] = v0[2] - v1[2];
+        sub_800D9C90(edge_a, scaled_a);
+        sub_800D9C90(edge_b, scaled_b);
+        OuterProduct12(scaled_a, scaled_b, face + 0x44);
+        face[0x54] = 0;
+        result = 0;
+    } else {
+        result = 1;
+    }
+    return result;
+}

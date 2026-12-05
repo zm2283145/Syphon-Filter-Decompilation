@@ -9500,6 +9500,58 @@
       "size": 128,
       "target_sha256": "8105bdd4cd74aba39acce1336445d18ef7bcbb705880a6d9c71bf0bdc73913a8",
       "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSTextureMove",
+      "address": "0x800DE058",
+      "size": 200,
+      "target_sha256": "6d7c28b87a46f455a2278c09646b2700487bc6b77cdd05b57377604de9835b75",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "UseKey",
+      "address": "0x8008D634",
+      "size": 180,
+      "target_sha256": "fb27b032c85a8826da192f2f3d2acfff97ddd2acc8ddc93058f00193358e1c4b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSFrameLookAt_WithReferenceUpDirection",
+      "address": "0x800DD018",
+      "size": 196,
+      "target_sha256": "f5604985e6f7aa697ebd3226db02c16d1e33387681a342f016b3e4e64f9a8bef",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSGeometryINT_GetDistancePoint2Line",
+      "address": "0x800E03F8",
+      "size": 356,
+      "target_sha256": "141aaa51552cfa1043be93f59765f1f4419327bc87cc844f6e90c05f64725159",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSGeometry_GetOrientationPoint2Plane",
+      "address": "0x800E06B8",
+      "size": 224,
+      "target_sha256": "c7c1216d241a50b5d333e137b136cc6a839c6df821649541448ea3d6bfac6995",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSGeometryFIX_VectorReflect",
+      "address": "0x800E0890",
+      "size": 252,
+      "target_sha256": "9f87498ac1c27af71247a92750891c8222a54221f9b0ee6983f81814c8966614",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSGeometry_FaceGetNonUnitNormal",
+      "address": "0x800E1D6C",
+      "size": 248,
+      "target_sha256": "a0d6c769f29ce16e1e48c029d99cc348e6e9d0c1a87e669c65dea96a181f89c7",
+      "compiler": "gcc-2.7.2-psx"
     }
   ],
   "external_functions": [
@@ -10027,12 +10079,6 @@
     {
       "name": "EGSGeometryINT_VectorGetAngleFromXZPlane",
       "address": "0x800E0B8C",
-      "status": "unverified dependency",
-      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
-    },
-    {
-      "name": "EGSGeometry_FaceGetNonUnitNormal",
-      "address": "0x800E1D6C",
       "status": "unverified dependency",
       "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
     },
@@ -11451,6 +11497,18 @@
       "address": "0x800FE7B4",
       "status": "unverified dependency",
       "identity_evidence": "SDK entrypoint (config/sdk_functions.json LIBSND VS_VTC)"
+    },
+    {
+      "name": "sub_800D9C90",
+      "address": "0x800D9C90",
+      "status": "unverified dependency",
+      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)"
+    },
+    {
+      "name": "sub_80025204",
+      "address": "0x80025204",
+      "status": "unverified dependency",
+      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -15493,6 +15551,22 @@
       "address": "0x80122A88",
       "size": 10200,
       "access_width": 4,
+      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_8011683C",
+      "address": "0x8011683C",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHalf_8012175A",
+      "address": "0x8012175A",
+      "size": 6,
+      "access_width": 2,
       "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }

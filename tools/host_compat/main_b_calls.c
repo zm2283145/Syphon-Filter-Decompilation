@@ -224,7 +224,6 @@ int32_t EGSFastCalculateZ(int32_t x, int32_t y, int32_t z) { (void)x; (void)y; (
 int32_t SsVabClose(int16_t vab) { (void)vab; main_b_calls++; return 0; }
 void GsSetProjection(uint16_t h) { (void)h; main_b_calls++; }
 int32_t EGSDisplayOnScreen(int32_t a, int32_t b) { (void)a; (void)b; main_b_calls++; return 0; }
-int32_t EGSGeometry_FaceGetNonUnitNormal(SfNormalFace *face) { (void)face; main_b_calls++; return 0; }
 int32_t EGSMathINT_VectorModulus(int32_t *vector, int32_t *output) { (void)vector; (void)output; main_b_calls++; return 0; }
 
 int16_t gCurrentMovieVol;
@@ -382,3 +381,7 @@ int16_t SsVabTransCompleted(int16_t immediate) { (void)immediate; main_b_calls++
 void iEGSDisplayFromLetterbox(void (*callback)(void)) { (void)callback; main_b_calls++; }
 void iEGSDisplayToLetterbox(void (*callback)(void)) { (void)callback; main_b_calls++; }
 int32_t EGSFileOpenPC(int32_t a0, const char *name, uint32_t *file) { (void)a0; (void)name; (void)file; main_b_calls++; return 1; }
+int32_t SfWord_8011683C;
+int16_t SfHalf_8012175A[3 * 64];
+void sub_800D9C90(int32_t *in, int32_t *out) { (void)in; (void)out; main_b_calls++; }
+void sub_80025204(int16_t player, int32_t message) { (void)player; (void)message; main_b_calls++; }

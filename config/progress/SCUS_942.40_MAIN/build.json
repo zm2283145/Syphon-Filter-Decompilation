@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "2a7e6791ea50613f79395122babd80066799caff923e3da946f254d939f97660",
+  "source_digest": "06bd8428b040131ae37cc51fa69252ea76f115127d5551c8476acf1f08a0a104",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -14070,12 +14070,98 @@
       "compiled_size": 128,
       "compiled_sha256": "8105bdd4cd74aba39acce1336445d18ef7bcbb705880a6d9c71bf0bdc73913a8",
       "exact": true
+    },
+    {
+      "name": "EGSTextureMove",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800DE058",
+      "target_size": 200,
+      "compiled_size": 200,
+      "compiled_sha256": "6d7c28b87a46f455a2278c09646b2700487bc6b77cdd05b57377604de9835b75",
+      "exact": true
+    },
+    {
+      "name": "UseKey",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "address": "0x8008D634",
+      "target_size": 180,
+      "compiled_size": 180,
+      "compiled_sha256": "fb27b032c85a8826da192f2f3d2acfff97ddd2acc8ddc93058f00193358e1c4b",
+      "exact": true
+    },
+    {
+      "name": "EGSFrameLookAt_WithReferenceUpDirection",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800DD018",
+      "target_size": 196,
+      "compiled_size": 196,
+      "compiled_sha256": "f5604985e6f7aa697ebd3226db02c16d1e33387681a342f016b3e4e64f9a8bef",
+      "exact": true
+    },
+    {
+      "name": "EGSGeometryINT_GetDistancePoint2Line",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800E03F8",
+      "target_size": 356,
+      "compiled_size": 356,
+      "compiled_sha256": "141aaa51552cfa1043be93f59765f1f4419327bc87cc844f6e90c05f64725159",
+      "exact": true
+    },
+    {
+      "name": "EGSGeometry_GetOrientationPoint2Plane",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800E06B8",
+      "target_size": 224,
+      "compiled_size": 224,
+      "compiled_sha256": "c7c1216d241a50b5d333e137b136cc6a839c6df821649541448ea3d6bfac6995",
+      "exact": true
+    },
+    {
+      "name": "EGSGeometryFIX_VectorReflect",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800E0890",
+      "target_size": 252,
+      "compiled_size": 252,
+      "compiled_sha256": "9f87498ac1c27af71247a92750891c8222a54221f9b0ee6983f81814c8966614",
+      "exact": true
+    },
+    {
+      "name": "EGSGeometry_FaceGetNonUnitNormal",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800E1D6C",
+      "target_size": 248,
+      "compiled_size": 248,
+      "compiled_sha256": "a0d6c769f29ce16e1e48c029d99cc348e6e9d0c1a87e669c65dea96a181f89c7",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "2a7e6791ea50613f79395122babd80066799caff923e3da946f254d939f97660",
+    "source_digest": "06bd8428b040131ae37cc51fa69252ea76f115127d5551c8476acf1f08a0a104",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
