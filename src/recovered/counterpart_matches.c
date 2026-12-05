@@ -4389,3 +4389,117 @@ int32_t NPCCheckGenerators(void)
     }
     return 0;
 }
+
+/* 0x8005A2B0: NPCViewConeCheck (prototype and demo MAP name). Chooses the NPC view
+   cone and range from its awareness state, then checks whether the
+   player is visible from the NPC eye position. */
+int32_t NPCViewConeCheck(uint8_t *obj)
+{
+    typedef struct SfVccVec { int32_t vx, vy, vz, pad; } SfVccVec;
+    typedef struct SfVccTarget { int16_t id; int16_t pad02; uint32_t flags; } SfVccTarget;
+    typedef struct SfVccNpc {
+        uint8_t pad_00[16];
+        int32_t seen_x, seen_y, seen_z;
+        uint8_t pad_1c[4];
+        uint32_t flags;
+        uint8_t pad_24[8];
+        int16_t dist;
+        uint8_t pad_2e[26];
+        uint8_t awareness;
+    } SfVccNpc;
+    typedef struct SfVccInfo { uint8_t pad_00[52]; uint8_t *runtime; uint8_t pad_38[20]; } SfVccInfo;
+    typedef struct SfVccAnim { uint8_t pad_00[12]; int16_t *frame; uint8_t pad_10[8]; int16_t **frames; } SfVccAnim;
+#ifdef SF_PS1_MATCHING
+    extern int32_t sfVccPlayer[] __asm__("gPlayerOffset");
+    extern uint8_t *sfVccInfo[] __asm__("gameObjectsInfo");
+    extern int16_t sfVccLevel[] __asm__("gSysInfo");
+    extern int32_t sfVccFlashlight[] __asm__("gPlayerFlashlight");
+    extern SfVccVec sfVccEye[] __asm__("pcPos");
+#define SF_VCC_PLAYER sfVccPlayer[0]
+#define SF_VCC_INFO sfVccInfo[0]
+#define SF_VCC_LEVEL sfVccLevel[0]
+#define SF_VCC_FLASHLIGHT sfVccFlashlight[0]
+#define SF_VCC_EYE sfVccEye
+#else
+    extern int32_t gPlayerOffset;
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+    extern uint16_t gSysInfo[];
+    extern int32_t gPlayerFlashlight;
+    extern int32_t pcPos[4];
+#define SF_VCC_PLAYER gPlayerOffset
+#define SF_VCC_INFO ((uint8_t *)(void *)gameObjectsInfo)
+#define SF_VCC_LEVEL ((int16_t)gSysInfo[0])
+#define SF_VCC_FLASHLIGHT gPlayerFlashlight
+#define SF_VCC_EYE ((SfVccVec *)(void *)pcPos)
+#endif
+    extern int32_t npcVisibilityDistance;
+    extern SfVccVec SfNpcViewOrigin;
+    extern void TargetAcquire(uint8_t *gobj, int32_t mode);
+    extern int32_t TargetViewConeCheck(int32_t id, SfVccVec *origin, SfVccVec *dir, int32_t range, int32_t cone, SfVccVec *eye);
+    extern void NPCRecordPlayerSighting(uint8_t *gobj);
+    int32_t seen = 0;
+    SfVccVec *eye = SF_VCC_EYE;
+    SfVccNpc *npc = *(SfVccNpc **)(obj + 28);
+    SfVccTarget *target;
+    SfVccVec dir;
+    SfVccVec tpos;
+    int32_t dist;
+    int32_t range;
+    int32_t cone;
+    int32_t tid;
+    int32_t near;
+
+    TargetAcquire(obj, 0);
+    dist = npc->dist;
+    if ((dist < npcVisibilityDistance - 160 || ((npc->flags & 1) && (*(SfVccTarget **)(obj + 20))->id != SF_VCC_PLAYER))
+        && ((target = *(SfVccTarget **)(obj + 20))->id != SF_VCC_PLAYER || !SF_VCC_FLASHLIGHT || dist >= 2560
+            || (seen = 1, !(target->flags & 2)))) {
+        if (npc->awareness == 0) {
+            cone = 682;
+            if (SF_VCC_LEVEL != 18) {
+                near = (((npcVisibilityDistance - 160) * 6) >> 4) + 160;
+                range = npcVisibilityDistance - near;
+            } else {
+                range = 1184;
+            }
+        } else {
+            cone = 1934;
+            range = npcVisibilityDistance - 160;
+        }
+        if (npc->awareness == 2) {
+            tid = (*(SfVccTarget **)(obj + 20))->id;
+            if (tid == SF_VCC_PLAYER) {
+                dir.vx = npc->seen_x - SfNpcViewOrigin.vx;
+                dir.vy = npc->seen_y - SfNpcViewOrigin.vy;
+                dir.vz = npc->seen_z - SfNpcViewOrigin.vz;
+            } else if (tid >= 0) {
+                dir.vx = (*(SfVccVec **)(((SfVccInfo *)SF_VCC_INFO)[tid].runtime + 12))->vx - SfNpcViewOrigin.vx;
+                dir.vy = (*(SfVccVec **)(((SfVccInfo *)SF_VCC_INFO)[tid].runtime + 12))->vy - SfNpcViewOrigin.vy;
+                dir.vz = (*(SfVccVec **)(((SfVccInfo *)SF_VCC_INFO)[tid].runtime + 12))->vz - SfNpcViewOrigin.vz;
+                tpos = **(SfVccVec **)(((SfVccInfo *)SF_VCC_INFO)[tid].runtime + 12);
+                eye = &tpos;
+            } else {
+                dir.vx = (*(*(SfVccAnim **)(obj + 8))->frames)[2];
+                dir.vy = (*(*(SfVccAnim **)(obj + 8))->frames)[5];
+                dir.vz = (*(*(SfVccAnim **)(obj + 8))->frames)[8];
+                dir.vy = -dir.vy;
+                dir.vx = -dir.vx;
+                dir.vz = -dir.vz;
+            }
+        } else {
+            dir.vx = (*(SfVccAnim **)(obj + 8))->frame[2];
+            dir.vy = (*(SfVccAnim **)(obj + 8))->frame[5];
+            dir.vz = (*(SfVccAnim **)(obj + 8))->frame[8];
+            dir.vy = 0;
+        }
+        GTEMath_VectorNormal((uint32_t)(uintptr_t)&dir, (uint32_t)(uintptr_t)&dir);
+        seen = TargetViewConeCheck(*(int16_t *)(obj + 2), &SfNpcViewOrigin, &dir, range, cone, eye);
+    }
+    if (seen) {
+        if ((*(SfVccTarget **)(obj + 20))->flags & 2)
+            NPCRecordPlayerSighting(obj);
+        else
+            seen = 0;
+    }
+    return seen;
+}

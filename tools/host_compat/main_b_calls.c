@@ -500,3 +500,7 @@ uint8_t direction;
 uint8_t NPCLevelAlertGenDelay;
 int32_t NPCGenerate(int32_t generator) { (void)generator; return 0; }
 int32_t ParticleUpdateMovement(uint8_t *group, void *particle) { (void)group; (void)particle; return 1; }
+int32_t npcVisibilityDistance;
+int32_t gPlayerFlashlight;
+int32_t SfNpcViewOrigin[4];
+int32_t TargetViewConeCheck(int32_t id, void *origin, void *dir, int32_t range, int32_t cone, void *eye) { (void)id; (void)origin; (void)dir; (void)range; (void)cone; (void)eye; return 0; }
