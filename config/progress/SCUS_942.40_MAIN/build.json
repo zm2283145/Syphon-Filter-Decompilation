@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "76f1e258e944c2a8ab5ad2d5a7e166456f49d0c41b997454eedfbd1a20986d95",
+  "source_digest": "8b4c8ee02d05d3a5b08527546a5ba59bf4ff314864d2498827334a32a7dbe7a2",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -15990,12 +15990,35 @@
       "compiled_size": 2124,
       "compiled_sha256": "aa73bcdc699c41dd72a95183eff0d863c1b17e4c5d028d12040e0a62ac177572",
       "exact": true
+    },
+    {
+      "name": "PlaySoundVolPan",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800BFC68",
+      "target_size": 1892,
+      "compiled_size": 1892,
+      "compiled_sha256": "bc41b551210b61a544547c0ad6a06191e5f071c21d06e9646fc86f2a2a8571b0",
+      "exact": true,
+      "rodata": {
+        "address": "0x800135D4",
+        "target_size": 64,
+        "compiled_address": "0x800135D4",
+        "compiled_size": 64,
+        "compiled_sha256": "83c9dd155e37f4f3a1d66ed687d23f98344e7f9e9ff6ee4d82f90a92724e7110",
+        "exact": true
+      }
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "76f1e258e944c2a8ab5ad2d5a7e166456f49d0c41b997454eedfbd1a20986d95",
+    "source_digest": "8b4c8ee02d05d3a5b08527546a5ba59bf4ff314864d2498827334a32a7dbe7a2",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

@@ -9995,3 +9995,172 @@ void NPCGobjInit(uint8_t *gobj)
 #undef SF_NG_MODELS
 #undef SF_NG_OBJECTS
 }
+
+/* 0x800BFC68: PlaySoundVolPan (prototype MAP name). Starts a sound-table entry at an explicit volume and pan: keyed voices go through SsVoKeyOn with per-voice ADSR and looping-volume bookkeeping, sequence and SEP entries through SsSeqSetVol and SsSeqPlay/SsSepPlay. Retail adds the seq==99 guard and a StopSound before sequence/SEP playback. The mode switch jump table is the 64-byte rodata slot at 0x800135D4 (60-byte table plus retail zero padding). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+int16_t PlaySoundVolPan(void *block, int16_t sound, int16_t vol, int16_t pan)
+{
+    typedef struct SfPvEntry {
+        uint16_t flags;
+        uint8_t vab;
+        uint8_t seq;
+        int8_t sep;
+        uint8_t prog;
+        uint8_t pad_06;
+        uint8_t tone;
+        uint8_t note;
+        uint8_t vol;
+        int16_t pan;
+        uint8_t def_vol;
+        uint8_t pad_0d;
+        int16_t def_pan;
+        int8_t voice_count;
+        uint8_t play_tone;
+        uint8_t mode;
+        uint8_t pad_13;
+        int32_t voices;
+    } SfPvEntry;
+    typedef struct SfPvBlock { uint8_t pad_00[4]; SfPvEntry *sounds; int32_t vab; uint8_t count; } SfPvBlock;
+    extern int16_t gLoopsPaused;
+    extern void EnterCriticalSection(void);
+    extern void ExitCriticalSection(void);
+    extern int32_t SsVoKeyOn(int32_t vab_prog, int32_t pitch, uint16_t left, uint16_t right);
+    extern int16_t SsVoiceCheck(int32_t voice, int32_t vab_prog, int16_t note);
+    extern void SsUtChangeADSR(int16_t voice, int16_t vab, int16_t prog, int16_t note, uint16_t adsr1, uint16_t adsr2);
+    extern void SsUtKeyOffV(int16_t voice);
+    extern void SsSeqSetVol(int16_t seq, int16_t left, int16_t right);
+    extern void SsSeqPlay(int16_t seq, int8_t mode, int16_t count);
+    extern void SsSepPlay(int16_t seq, int16_t sep, int8_t mode, int16_t count);
+    SfPvEntry *sounds;
+    int16_t left;
+    int16_t right;
+    int16_t i;
+    int16_t ret;
+
+    sounds = ((SfPvBlock *)block)->sounds;
+    ret = sound;
+    if (sound == -1) {
+        return -1;
+    }
+    if (((SfPvBlock *)block)->count - 1 < sound) {
+        return -1;
+    }
+    if (gVabBlock[((SfPvBlock *)block)->vab] == 0) {
+        return -1;
+    }
+    if (gVabBlock[sounds[sound].vab] == 0) {
+        return -1;
+    }
+    if ((sounds[sound].flags & 0x1F) == 11) {
+        for (i = 0; i < sounds[sound].prog; i++) {
+            if (sounds[i + sound + 1].voice_count == -1) {
+                return PlaySoundVolPan(block, sound + (int16_t)(i + 1), vol, pan);
+            }
+            if ((sounds[i + sound + 1].flags & 0x1F) == 14
+                && SsVoiceCheck((int16_t)GetVoiceFromField(sounds[sound].voices, i),
+                                (sounds[sound].vab << 8) | sounds[sound].prog, sounds[sound].tone) != 0) {
+                return PlaySoundVolPan(block, sound + (int16_t)(i + 1), vol, pan);
+            }
+        }
+        return -1;
+    }
+    if (vol != -2) {
+        if (vol == -1) {
+            sounds[sound].vol = sounds[sound].def_vol;
+        } else {
+            sounds[sound].vol = vol;
+        }
+    }
+    if (pan != -2) {
+        if (pan == -1) {
+            sounds[sound].pan = sounds[sound].def_pan;
+        } else {
+            sounds[sound].pan = pan;
+        }
+    }
+    if (gReverbWaiting != 0) {
+        ReverbOn();
+    }
+    switch (sounds[sound].flags & 0x1F) {
+    case 0:
+        sub_800C34C0(sounds[sound].vol, sounds[sound].pan, &left, &right, sounds[sound].mode);
+        if (left != 0 || right != 0) {
+            EnterCriticalSection();
+            SsVoKeyOn((sounds[sound].vab << 8) | sounds[sound].prog, (sounds[sound].tone << 8) | sounds[sound].note, left, right);
+            ExitCriticalSection();
+        }
+        break;
+    case 14:
+        sub_800C34C0(sounds[sound].vol, sounds[sound].pan, &left, &right, sounds[sound].mode);
+        if (left != 0 || right != 0) {
+            if (sounds[sound].voice_count != -1) {
+                for (i = 0; i < sounds[sound].voice_count; i++) {
+                    if (SsVoiceCheck((int16_t)GetVoiceFromField(sounds[sound].voices, i),
+                                     (sounds[sound].vab << 8) | sounds[sound].prog, sounds[sound].tone) == 0) {
+                        SsUtChangeADSR((int16_t)GetVoiceFromField(sounds[sound].voices, i), sounds[sound].vab,
+                                       sounds[sound].prog, sounds[sound].tone, 0, 0);
+                        SsUtKeyOffV((int16_t)GetVoiceFromField(sounds[sound].voices, i));
+                    }
+                }
+            }
+            EnterCriticalSection();
+            sounds[sound].voices = SsVoKeyOn((sounds[sound].vab << 8) | sounds[sound].prog,
+                                             (sounds[sound].tone << 8) | sounds[sound].note, left, right);
+            ExitCriticalSection();
+            sounds[sound].voice_count = 0;
+            for (i = 0; i < 24; i++) {
+                if ((sounds[sound].voices >> i) & 1) {
+                    sounds[sound].voice_count++;
+                }
+            }
+            if (sounds[sound].voice_count == 0) {
+                sounds[sound].voice_count = -1;
+            }
+        }
+        break;
+    case 1:
+        gLoopsPaused = 0;
+        if (sounds[sound].voice_count != -1) {
+            return -1;
+        }
+        sub_800C34C0(sounds[sound].vol, sounds[sound].pan, &left, &right, sounds[sound].mode);
+        EnterCriticalSection();
+        sounds[sound].voices = SsVoKeyOn((sounds[sound].vab << 8) | sounds[sound].prog,
+                                         (sounds[sound].tone << 8) | sounds[sound].note, 1, 1);
+        ExitCriticalSection();
+        sounds[sound].voice_count = 0;
+        sounds[sound].play_tone = sounds[sound].tone;
+        for (i = 0; i < 24; i++) {
+            if ((sounds[sound].voices >> i) & 1) {
+                sounds[sound].voice_count++;
+            }
+        }
+        if (sounds[sound].voice_count == 0) {
+            sounds[sound].voice_count = -1;
+        }
+        SetLoopingVolume((SfLoopSound *)(void *)&sounds[sound], left, right);
+        break;
+    case 2:
+        if (sounds[sound].seq != 99) {
+            sub_800C34C0(sounds[sound].vol, sounds[sound].pan, &left, &right, sounds[sound].mode);
+            if (left != 0 || right != 0) {
+                StopSound(block, sound);
+                if (sounds[sound].sep == -1) {
+                    SsSeqSetVol(sounds[sound].seq, left, right);
+                    SsSeqPlay(sounds[sound].seq, 1, sounds[sound].prog);
+                } else {
+                    sub_800F7AFC(sounds[sound].seq, sounds[sound].sep, left, right);
+                    SsSepPlay(sounds[sound].seq, sounds[sound].sep, 1, sounds[sound].prog);
+                }
+                break;
+            }
+        }
+        /* fall through */
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+        ret = -1;
+        break;
+    }
+    return ret;
+}

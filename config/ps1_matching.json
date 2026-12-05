@@ -10844,6 +10844,22 @@
         "--absolute-externs=gameObjectsInfo",
         "--absolute-la"
       ]
+    },
+    {
+      "name": "PlaySoundVolPan",
+      "address": "0x800BFC68",
+      "size": 1892,
+      "target_sha256": "bc41b551210b61a544547c0ad6a06191e5f071c21d06e9646fc86f2a2a8571b0",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "rodata": {
+        "address": "0x800135D4",
+        "size": 64,
+        "target_sha256": "83c9dd155e37f4f3a1d66ed687d23f98344e7f9e9ff6ee4d82f90a92724e7110"
+      }
     }
   ],
   "external_functions": [
@@ -12992,6 +13008,48 @@
       "name": "sub_8008D56C",
       "address": "0x8008D56C",
       "status": "Unnamed MAIN callee binding for ELEVATORObjDispatch; reference only, no matching credit."
+    },
+    {
+      "name": "SsVoKeyOn",
+      "address": "0x800F79B4",
+      "status": "unverified dependency",
+      "identity_evidence": "PsyQ LIBSND.LIB SSVKON entry in config/sdk_functions.json; PlaySoundVolPan callee binding, no matching credit"
+    },
+    {
+      "name": "SsVoiceCheck",
+      "address": "0x800FED54",
+      "status": "unverified dependency",
+      "identity_evidence": "PsyQ LIBSND.LIB Q_KEYON entry in config/sdk_functions.json; PlaySoundVolPan callee binding, no matching credit"
+    },
+    {
+      "name": "SsUtChangeADSR",
+      "address": "0x800F8794",
+      "status": "unverified dependency",
+      "identity_evidence": "PsyQ LIBSND.LIB UT_CADSR entry in config/sdk_functions.json; PlaySoundVolPan callee binding, no matching credit"
+    },
+    {
+      "name": "SsUtKeyOffV",
+      "address": "0x800F903C",
+      "status": "unverified dependency",
+      "identity_evidence": "PsyQ LIBSND.LIB UT_KEYV entry in config/sdk_functions.json; PlaySoundVolPan callee binding, no matching credit"
+    },
+    {
+      "name": "SsSeqSetVol",
+      "address": "0x800F7A94",
+      "status": "unverified dependency",
+      "identity_evidence": "PsyQ LIBSND.LIB SSVOL entry in config/sdk_functions.json; PlaySoundVolPan callee binding, no matching credit"
+    },
+    {
+      "name": "SsSeqPlay",
+      "address": "0x800F5914",
+      "status": "unverified dependency",
+      "identity_evidence": "PsyQ LIBSND.LIB SSPLAY entry in config/sdk_functions.json; PlaySoundVolPan callee binding, no matching credit"
+    },
+    {
+      "name": "SsSepPlay",
+      "address": "0x800F594C",
+      "status": "unverified dependency",
+      "identity_evidence": "PsyQ LIBSND.LIB SSPLAY entry in config/sdk_functions.json; PlaySoundVolPan callee binding, no matching credit"
     }
   ],
   "global_pointer": "0x80115C68",

@@ -577,6 +577,15 @@ void sub_8004FBA0(int32_t owner, int32_t *position, int32_t radius, uint32_t col
     main_b_calls++;
 }
 
+/* Round 43 stand-ins (PsyQ libsnd names, host only) */
+int32_t SsVoKeyOn(int32_t vab_prog, int32_t pitch, uint16_t left, uint16_t right) { (void)vab_prog; (void)pitch; (void)left; (void)right; main_b_calls++; return 0; }
+int16_t SsVoiceCheck(int32_t voice, int32_t vab_prog, int16_t note) { (void)voice; (void)vab_prog; (void)note; main_b_calls++; return 0; }
+void SsUtChangeADSR(int16_t voice, int16_t vab, int16_t prog, int16_t note, uint16_t adsr1, uint16_t adsr2) { (void)voice; (void)vab; (void)prog; (void)note; (void)adsr1; (void)adsr2; main_b_calls++; }
+void SsUtKeyOffV(int16_t voice) { (void)voice; main_b_calls++; }
+void SsSeqSetVol(int16_t seq, int16_t left, int16_t right) { (void)seq; (void)left; (void)right; main_b_calls++; }
+void SsSeqPlay(int16_t seq, int8_t mode, int16_t count) { (void)seq; (void)mode; (void)count; main_b_calls++; }
+void SsSepPlay(int16_t seq, int16_t sep, int8_t mode, int16_t count) { (void)seq; (void)sep; (void)mode; (void)count; main_b_calls++; }
+
 /* Round 41 stand-ins */
 void UseObject(int32_t id) { (void)id; main_b_calls++; }
 void SysPlayXA(int32_t track, int32_t a1, int32_t a2) { (void)track; (void)a1; (void)a2; main_b_calls++; }
