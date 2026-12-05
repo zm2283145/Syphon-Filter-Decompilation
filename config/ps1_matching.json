@@ -10795,6 +10795,18 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "ParticleUpdateExplosion",
+      "address": "0x800536C0",
+      "size": 2588,
+      "target_sha256": "fb28f227a9b72b8df926d8d20c4dadeae78708f6dcc129ab0c20e2d3c018c2c5",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ]
     }
   ],
   "external_functions": [
@@ -18285,6 +18297,13 @@
       "size": 6,
       "access_width": 1,
       "status": "AUTHORED name: no SIPHON.MAP symbol; DualShock actuator alignment table passed to PadSetActAlign by sub_800D7AEC. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfParticleViewMatrixRef",
+      "address": "0x801166F8",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; pointer to the current view matrix pointer, read by ParticleUpdateExplosion for camera-anchored particles. Access view only; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

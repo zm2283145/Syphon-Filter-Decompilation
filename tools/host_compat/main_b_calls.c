@@ -577,6 +577,10 @@ void sub_8004FBA0(int32_t owner, int32_t *position, int32_t radius, uint32_t col
     main_b_calls++;
 }
 
+/* Round 39 stand-ins */
+void *SfParticleViewMatrixRef;
+int32_t *sf_host_fire_light_pos(void) { extern int32_t SfFireLightPos[4]; return SfFireLightPos; }
+
 /* Round 38 stand-ins */
 uint8_t SfData_80116564[6];
 int32_t PadGetState(int32_t port) { (void)port; main_b_calls++; return 0; }

@@ -8998,3 +8998,282 @@ void sub_800D7AEC(void *device, uint8_t *packet, int32_t port)
 #undef sf_pad_button_clear
 #endif
 }
+
+/* 0x800536C0: ParticleUpdateExplosion (prototype MAP name). Per-frame update for an explosion/fire particle group: steps the three-stage fade word (stage counters in bits 16-23, 8-15 and 0-7), hands the scene fire light to the group while its middle stage burns and releases it at the end, drifts moving groups toward the floor with a darkening smoke tint, respawns expired particles with a random lifetime around the group origin (camera-anchored, directional or radial velocity by group flags), selects the animation frame texture for each sprite, and integrates velocity with optional drag. The camera-anchored branch reads the view matrix through the pointer at 0x801166F8 (AUTHORED name SfParticleViewMatrixRef). Retail builds the frame division with the assembler divide checks (--expand-div). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void ParticleUpdateExplosion(uint8_t *group)
+{
+    typedef struct SfExpVec { int32_t x, y, z, pad; } SfExpVec;
+    typedef struct SfExpSprite {
+        uint32_t attribute;
+        int16_t x, y;
+        uint16_t w, h;
+        uint16_t tpage;
+        uint8_t u, v;
+        int16_t cx, cy;
+        uint8_t r, g, b, pad_17;
+        int16_t mx, my;
+    } SfExpSprite;
+    typedef struct SfExpParticle {
+        SfExpVec pos;
+        int32_t vx, vy, vz;
+        uint8_t pad_1c[4];
+        uint32_t color;
+        int16_t life;
+        int16_t next;
+        uint8_t prim[56];
+        int16_t span;
+        int16_t set;
+        int16_t frames;
+        uint8_t pad_66[2];
+    } SfExpParticle;
+    typedef struct SfExpGroup {
+        uint32_t fade;
+        uint32_t flags;
+        int16_t x, y, z;
+        int16_t dx, dy, dz;
+        uint8_t pad_14[6];
+        int16_t wind;
+        int16_t kind;
+        int16_t head;
+        int16_t id;
+        uint8_t pad_22;
+        uint8_t size;
+    } SfExpGroup;
+    typedef struct SfExpTexture {
+        uint8_t pad_00[12];
+        uint32_t pmode;
+        int16_t px, py;
+        uint16_t pw, ph;
+        uint8_t pad_18[4];
+        uint16_t cx, cy;
+        uint8_t pad_20[12];
+    } SfExpTexture;
+    typedef struct SfExpMulti { int16_t frames; uint8_t pad_02[6]; SfExpTexture *tex; } SfExpMulti;
+    typedef struct SfExpMatrix { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfExpMatrix;
+    extern int rand(void);
+    extern void ParticleFree(void *owner, void *particle, int32_t prev, int32_t index);
+    extern int16_t SfFireLightScale;
+    extern int16_t SfParticleDefaultFloor;
+    extern SfExpMatrix **SfParticleViewMatrixRef;
+#ifdef SF_PS1_MATCHING
+    extern SfExpParticle sfExpPool[] __asm__("SfParticlePool");
+#define SF_EXP_POOL sfExpPool
+    extern SfExpGroup *sfExpFireGroup __asm__("SfFireLightGroup");
+#define SF_EXP_FIRE_GROUP sfExpFireGroup
+    extern SfExpVec sfExpFirePos __asm__("SfFireLightPos");
+#define SF_EXP_FIRE_POS sfExpFirePos
+    extern SfExpMulti sfExpMulti[] __asm__("gMultiTextures");
+#define SF_EXP_MULTI sfExpMulti
+#else
+    extern uint8_t *SfHostParticlePool(void);
+#define SF_EXP_POOL ((SfExpParticle *)(void *)SfHostParticlePool())
+    extern uint8_t **sf_host_fire_light_group(void);
+#define SF_EXP_FIRE_GROUP (*(SfExpGroup **)(void *)sf_host_fire_light_group())
+    extern int32_t *sf_host_fire_light_pos(void);
+#define SF_EXP_FIRE_POS (*(SfExpVec *)(void *)sf_host_fire_light_pos())
+    extern long gMultiTextures[];
+#define SF_EXP_MULTI ((SfExpMulti *)gMultiTextures)
+#endif
+#define g ((SfExpGroup *)group)
+    SfExpVec cam;
+    SfExpVec dir;
+    SfExpParticle *p;
+    int32_t prev = 0;
+    int32_t set = 0;
+    int32_t i = g->head;
+    uint32_t fade = g->fade;
+    int32_t next;
+    int32_t j;
+    int32_t c;
+    int32_t min;
+    int32_t col;
+    int32_t range;
+    int32_t spread;
+    int32_t offset;
+    int32_t frame;
+    int32_t mode;
+    int32_t shift;
+    int32_t tpage;
+    int32_t vy;
+    int32_t drag;
+    SfExpSprite *sprite;
+    SfExpTexture *tex;
+
+    if ((int32_t)fade < 0) {
+        if (fade & 0xFF0000) {
+            set = 3;
+            g->fade = fade - 0x10000;
+        } else if (fade & 0xFF00) {
+            set = 2;
+            if ((fade & 0xFF00) != 0xFF00) {
+                g->fade = fade - 0x100;
+            }
+            if (!(g->flags & 0x800)) {
+                if ((g->id & 0x3FFF) < 0xFFF && SF_EXP_FIRE_GROUP != g
+                    && (SF_EXP_FIRE_GROUP == 0 || !(SF_EXP_FIRE_GROUP->flags & 0x80000))) {
+                    SF_EXP_FIRE_GROUP = g;
+                    SfFireLightScale = g->size;
+                    SF_EXP_FIRE_POS = SF_EXP_POOL[i].pos;
+                }
+                if (g->id == 0) {
+                    SF_EXP_FIRE_POS = SF_EXP_POOL[i].pos;
+                }
+            }
+        } else {
+            set = 3;
+            if ((fade & 0xFF) != 0xFF && fade != 0x80000000) {
+                g->fade = fade - 1;
+            }
+            if (SF_EXP_FIRE_GROUP == g) {
+                SF_EXP_FIRE_GROUP = 0;
+            }
+        }
+    }
+    if ((g->flags & 0x800) && g->kind != 1) {
+        g->x += g->dx >= 0 ? g->dx >> 6 : -(-g->dx >> 6);
+        g->y += g->dy >= 0 ? g->dy >> 6 : -(-g->dy >> 6);
+        g->z += g->dz >= 0 ? g->dz >> 6 : -(-g->dz >> 6);
+        g->dy += g->wind >> 7;
+        if (g->y < SfParticleDefaultFloor) {
+            g->fade = 0x80000000;
+            g->y = SfParticleDefaultFloor;
+        }
+        min = 100;
+        for (c = j = g->head; c >= 0; c = p->next) {
+            p = &SF_EXP_POOL[c];
+            if (--p->life < min) {
+                j = c;
+                min = p->life;
+            }
+        }
+        SF_EXP_POOL[j].life = 0;
+        col = (g->y - SfParticleDefaultFloor) >> 1;
+        if (col >= 256) {
+            col = 255;
+        }
+        SF_EXP_POOL[j].color = (col << 16) | (col << 8) | col;
+    }
+    while (i >= 0) {
+        p = &SF_EXP_POOL[i];
+        p->life--;
+        next = p->next;
+        if (g->id >= 0) {
+            if (p->life > 0) {
+                goto show;
+            }
+            if (g->fade == 0x80000000) {
+                ParticleFree(g, p, prev, i);
+                i = next;
+                continue;
+            }
+            if ((int32_t)g->fade < 0) {
+                p->set = set;
+                if (set == 3) {
+                    EGSTextureSetSpriteTransparency((SfSprite *)p->prim, 3);
+                    p->frames = SF_EXP_MULTI[3].frames - 1;
+                } else {
+                    if (!(g->flags & 0x800)) {
+                        EGSTextureSetSpriteTransparency((SfSprite *)p->prim, 1);
+                    } else {
+                        EGSTextureSetSpriteTransparency((SfSprite *)p->prim, 3);
+                    }
+                    p->frames = SF_EXP_MULTI[set].frames - 5;
+                }
+                if (!(g->fade & 0xFFFF00)) {
+                    g->size -= g->size >> 4;
+                }
+            }
+            p->life = p->span = p->frames + (rand() & 7);
+            range = g->size * 127;
+            spread = range >> 7;
+            p->pos.x = (spread & rand()) - (offset = range >> 8) + g->x;
+            p->pos.z = (spread & rand()) - offset + g->z;
+            if (g->flags & 0x2000) {
+                cam.x = (*SfParticleViewMatrixRef)->t[0];
+                cam.y = (*SfParticleViewMatrixRef)->t[1];
+                cam.z = (*SfParticleViewMatrixRef)->t[2];
+                cam.y = -cam.y;
+                dir.x = (*SfParticleViewMatrixRef)->m[0][2];
+                dir.y = (*SfParticleViewMatrixRef)->m[1][2];
+                dir.z = (*SfParticleViewMatrixRef)->m[2][2];
+                dir.y = -dir.y;
+                p->pos.x = cam.x + (dir.x >> 4);
+                p->pos.z = cam.z + (dir.z >> 4);
+                p->pos.y = cam.y + (dir.y >> 4);
+                if (g->x < 0) {
+                    p->pos.x -= dir.z >> 5;
+                    p->pos.z += dir.x >> 5;
+                }
+                if (g->x > 0) {
+                    p->pos.x += dir.z >> 5;
+                    p->pos.z -= dir.x >> 5;
+                }
+                p->vx = (rand() & 0xF) - 7;
+                p->vy = ((rand() & 0xF) - 7) << 12;
+                p->vz = (rand() & 0xF) - 7;
+            } else if (g->flags & 0x40000) {
+                if (g->kind != 1) {
+                    p->pos.y = (spread & rand()) - offset + g->y;
+                    spread = range >> 9;
+                    p->vx = g->dx + (spread & rand()) - (range >> 10);
+                    p->vy = (g->dy + (spread & rand()) - (range >> 10)) << 12;
+                    p->vz = g->dz + (spread & rand()) - (range >> 10);
+                }
+            } else {
+                range >>= 9;
+                p->pos.y = (spread & rand()) + g->y;
+                p->vx = (offset & rand()) - range;
+                p->vy = (offset & rand()) << 10;
+                p->vz = (offset & rand()) - range;
+            }
+        } else if (p->life <= 0) {
+            ParticleFree(g, p, prev, i);
+            i = next;
+            continue;
+        }
+    show:
+        frame = p->frames * p->life / p->span;
+        sprite = (SfExpSprite *)p->prim;
+        if ((int32_t)g->fade >= 0) {
+            set = g->kind;
+        } else {
+            set = p->set;
+        }
+        tex = &SF_EXP_MULTI[set].tex[p->frames - frame];
+        mode = tex->pmode & 3;
+        shift = 2 - mode;
+        tpage = GetTPage(mode, 0, tex->px, tex->py) & 0x1F;
+        if (tpage < 16) {
+            sprite->u = (tex->px - tpage * 64) << shift;
+        } else {
+            sprite->u = (tex->px - (tpage - 16) * 64) << shift;
+        }
+        sprite->v = tex->py;
+        sprite->tpage = tpage;
+        sprite->w = tex->pw << shift;
+        sprite->h = tex->ph;
+        sprite->mx = sprite->w >> 1;
+        sprite->my = sprite->h >> 1;
+        sprite->cx = tex->cx;
+        sprite->cy = tex->cy;
+        sprite->attribute |= 0x80000000 | (mode << 24);
+        if (!(g->flags & 0x800) && g->kind != 1) {
+            p->pos.x += p->vx;
+            p->pos.y += (vy = p->vy + g->wind) >= 0 ? vy >> 12 : -(-vy >> 12);
+            p->pos.z += p->vz;
+            if (g->flags & 0x10) {
+                drag = (g->flags & 0x1000) ? 4 : 2;
+                p->vx -= (p->vx + 1) >> drag;
+                p->vy -= (p->vy + 1) >> drag;
+                p->vz -= (p->vz + 1) >> drag;
+            }
+        }
+        prev = i;
+        i = next;
+    }
+#undef g
+#undef SF_EXP_MULTI
+#undef SF_EXP_POOL
+#undef SF_EXP_FIRE_GROUP
+#undef SF_EXP_FIRE_POS
+}
