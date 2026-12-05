@@ -1,16 +1,16 @@
 {
   "measures": {
-    "fuzzy_match_percent": 36.511322,
+    "fuzzy_match_percent": 36.708405,
     "total_code": "935644",
-    "matched_code": "341616",
-    "matched_code_percent": 36.511322,
+    "matched_code": "343460",
+    "matched_code_percent": 36.708405,
     "total_data": "153548",
     "matched_data": "153536",
     "matched_data_percent": 99.99219,
     "total_functions": 2512,
-    "matched_functions": 1818,
-    "matched_functions_percent": 72.37261,
-    "total_units": 2312
+    "matched_functions": 1821,
+    "matched_functions_percent": 72.49204,
+    "total_units": 2315
   },
   "units": [
     {
@@ -17258,11 +17258,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_8004BBB0",
+      "name": "core/ParticleInit",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "608",
+        "matched_code": "608",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -17270,20 +17275,22 @@
         {
           "name": ".text",
           "size": "608",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_8004BBB0",
+          "name": "ParticleInit",
           "size": "608",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/recovered/counterpart_matches.c",
         "progress_categories": [
           "core"
         ]
@@ -17370,16 +17377,16 @@
     {
       "name": "core/__unrecovered_range_8004BEDC",
       "measures": {
-        "total_code": "1144",
+        "total_code": "524",
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "1144",
+          "size": "524",
           "metadata": {}
         }
       ],
@@ -17389,17 +17396,50 @@
           "size": "524",
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "sub_8004C0E8",
-          "size": "620",
-          "metadata": {},
-          "address": "524"
         }
       ],
       "metadata": {
         "complete": false,
         "source_path": "src/xport",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/ParticlePoolAllocate",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "620",
+        "matched_code": "620",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "620",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "ParticlePoolAllocate",
+          "size": "620",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/counterpart_matches.c",
         "progress_categories": [
           "core"
         ]
@@ -40193,16 +40233,16 @@
     {
       "name": "core/__unrecovered_range_800CBF44",
       "measures": {
-        "total_code": "1844",
+        "total_code": "720",
         "matched_data_percent": 100.0,
-        "total_functions": 3,
+        "total_functions": 1,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "1844",
+          "size": "720",
           "metadata": {}
         }
       ],
@@ -40212,18 +40252,77 @@
           "size": "720",
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/InitPointSources",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "616",
+        "matched_code": "616",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_800CC214",
+          "name": ".text",
           "size": "616",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "InitPointSources",
+          "size": "616",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "720"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/counterpart_matches.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_800CC47C",
+      "measures": {
+        "total_code": "508",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "508",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_800CC47C",
           "size": "508",
           "metadata": {},
-          "address": "1336"
+          "address": "0"
         }
       ],
       "metadata": {
@@ -89083,16 +89182,16 @@
       "id": "core",
       "name": "Main executable",
       "measures": {
-        "fuzzy_match_percent": 39.208946,
+        "fuzzy_match_percent": 39.434414,
         "total_code": "817844",
-        "matched_code": "320668",
-        "matched_code_percent": 39.208946,
+        "matched_code": "322512",
+        "matched_code_percent": 39.434414,
         "matched_data_percent": 100.0,
         "total_functions": 2245,
-        "matched_functions": 1601,
-        "matched_functions_percent": 71.31403,
+        "matched_functions": 1604,
+        "matched_functions_percent": 71.44766,
         "complete_data_percent": 100.0,
-        "total_units": 1897
+        "total_units": 1900
       }
     },
     {

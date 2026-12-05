@@ -706,13 +706,6 @@ void NPCInitSlot(uint8_t *gobj, int32_t slot)
     args[1] = (uint32_t)slot;
     (void)sf_draft_call(0x800654F4u, 2u, args);
 }
-uint8_t *ParticlePoolAllocate(int32_t count, int32_t flags)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)count;
-    args[1] = (uint32_t)flags;
-    return (uint8_t *)(uintptr_t)sf_draft_call(0x8004C0E8u, 2u, args);
-}
 void sub_80048B0C(uint8_t *gobj)
 {
     uint32_t args[1];

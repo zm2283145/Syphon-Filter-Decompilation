@@ -7292,3 +7292,304 @@ void TextInitialize(int32_t createCamera)
 }
 #undef SF_TIN_CAMERA_ADDRESS
 #undef SF_TIN_RECORDS
+
+/* 0x8004BBB0: ParticleInit (prototype and demo MAP name). Sizes the particle group pool by level (80 groups for level 16, 88 for level 1, otherwise 40), allocates and asserts it, links each group into the free state, marks all 160 particles free, resets the particle counters and retail-only state words, creates the grenade-launcher light frames and point sources, and posts the particle-ready message. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void ParticleInit(void)
+{
+    typedef struct SfPiGroup {
+        uint8_t pad_00[22];
+        int16_t unk16;
+        uint8_t pad_18[6];
+        int16_t head;
+        int16_t id;
+        uint8_t pad_22[2];
+        uint8_t unk24;
+        uint8_t unk25;
+        uint8_t unk26;
+        uint8_t unk27;
+        uint8_t index;
+        uint8_t pad_29[11];
+    } SfPiGroup;
+    typedef struct SfPiParticle {
+        uint8_t pad_00[36];
+        int16_t state;
+        uint8_t pad_26[66];
+    } SfPiParticle;
+    typedef struct SfPiLight {
+        uint8_t pad_00[44];
+        int32_t frame;
+    } SfPiLight;
+    extern uint16_t gSysInfo[];
+    extern int32_t SfParticleGroupCount;
+    extern uint8_t *group;
+    extern uint8_t *groupUpdateList;
+    extern int16_t groupUpdateListIndex;
+    extern int16_t numActiveGroups;
+    extern int16_t SfParticleActiveCount;
+    extern int16_t SfParticleDefaultFloor;
+    extern int16_t particleTaserState;
+    extern uint8_t *SfTracerGroup;
+#ifdef SF_PS1_MATCHING
+    extern uint8_t *sfPiFireLight __asm__("SfFireLightGroup");
+#else
+    extern uint8_t **sf_host_fire_light_group(void);
+#define sfPiFireLight (*sf_host_fire_light_group())
+#endif
+    extern uint8_t *SfPrevFireLightGroup;
+    extern const char SfParticleSourceFile[];
+    extern int16_t SfHalf_801166EC;
+    extern int16_t SfHalf_801166FC;
+    extern int16_t particleBreathFlag;
+    extern uint8_t particleFireWaveFlag;
+    extern int32_t SfWord_801166E0;
+    extern int32_t SfWord_80116B80;
+    extern uint8_t SfByte_80116ACE;
+#ifdef SF_PS1_MATCHING
+    extern SfPiParticle sfPiPool[] __asm__("SfParticlePool");
+    extern SfPiLight sfPiLights[] __asm__("SfGrenadeLauncherLight");
+    extern int32_t sfPiFrameCreate(int32_t *frame) __asm__("EGSFrameCreate");
+#else
+#define sfPiPool ((SfPiParticle *)sf_draft_guest_ptr(0x80137740u))
+#define sfPiLights ((SfPiLight *)sf_draft_guest_ptr(0x8011CDD8u))
+#define sfPiFrameCreate(frame) EGSFrameCreate((void **)(void *)(frame), 0)
+#endif
+    int32_t i;
+
+    SfParticleGroupCount = 40;
+    if ((int16_t)gSysInfo[0] == 16) {
+        SfParticleGroupCount = 80;
+    } else if ((int16_t)gSysInfo[0] == 1) {
+        SfParticleGroupCount = 88;
+    }
+    group = EGSMemMalloc(SfParticleGroupCount * sizeof(SfPiGroup));
+    if (group == 0) {
+        sf_ui_assert(1, 0, SfParticleSourceFile, 242);
+    }
+    groupUpdateList = EGSMemMalloc(SfParticleGroupCount + 1);
+    if (groupUpdateList == 0) {
+        sf_ui_assert(1, 0, SfParticleSourceFile, 244);
+    }
+    for (i = 0; i < SfParticleGroupCount; i++) {
+        ((SfPiGroup *)group)[i].head = -1;
+        ((SfPiGroup *)group)[i].unk24 = 0xFF;
+        ((SfPiGroup *)group)[i].unk27 = 0;
+        ((SfPiGroup *)group)[i].unk25 = 0;
+        ((SfPiGroup *)group)[i].unk26 = 0;
+        ((SfPiGroup *)group)[i].id = -1;
+        ((SfPiGroup *)group)[i].unk16 = 0;
+        ((SfPiGroup *)group)[i].index = i;
+        groupUpdateList[i] = 0xFF;
+    }
+    groupUpdateList[SfParticleGroupCount] = 0xFF;
+    groupUpdateListIndex = 0;
+    SfHalf_801166EC = 0;
+    for (i = 0; i < 160; i++) {
+        sfPiPool[i].state = -0x8000;
+    }
+    SfHalf_801166FC = 0;
+    numActiveGroups = 0;
+    SfParticleActiveCount = 0;
+    SfParticleDefaultFloor = 0;
+    particleBreathFlag = 0;
+    particleFireWaveFlag = 0;
+    sfPiFireLight = 0;
+    SfPrevFireLightGroup = 0;
+    particleTaserState = 0;
+    SfTracerGroup = 0;
+    SfWord_801166E0 = 0;
+    SfWord_80116B80 = 0;
+    SfByte_80116ACE = 0;
+    for (i = 0; i < 2; i++) {
+        EGSDisplayPointSourceInit((int32_t)(uintptr_t)&sfPiLights[i]);
+        sfPiFrameCreate(&sfPiLights[i].frame);
+        EGSDisplayPointSourceFrame((int32_t)(uintptr_t)&sfPiLights[i], sfPiLights[i].frame);
+        EGSDisplayPointSourceParams((int32_t)(uintptr_t)&sfPiLights[i], 100, 0x20FFFFFF);
+    }
+    SysPostMessage(16, 4, 0xFFFE, 0xFFFE, 0, 0, 0, 0);
+}
+#ifndef SF_PS1_MATCHING
+#undef sfPiPool
+#undef sfPiLights
+#undef sfPiFrameCreate
+#undef sfPiFireLight
+#endif
+
+/* 0x8004C0E8: ParticlePoolAllocate (prototype and demo MAP name). Finds a free particle group, applies the per-frame count throttles unless the retail-only smoke flag bit is set, claims the requested number of free particles from the 160-entry pool, links them into the group and returns it (or the caller-supplied group). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+uint8_t *ParticlePoolAllocate(int32_t count, int32_t flags)
+{
+    typedef struct SfPpGroup {
+        uint8_t pad_00[30];
+        int16_t head;
+        uint8_t pad_20[20];
+    } SfPpGroup;
+    typedef struct SfPpParticle {
+        uint8_t pad_00[36];
+        int16_t state;
+        int16_t next;
+        uint8_t pad_28[64];
+    } SfPpParticle;
+    extern int32_t SfParticleGroupCount;
+    extern uint8_t *group;
+    extern int16_t numActiveGroups;
+    extern int16_t SfParticleActiveCount;
+    extern int32_t gParticleSmokeSize;
+    extern int16_t SfHalf_801166EC;
+    extern int16_t SfHalf_801166FC;
+    extern void particleGroupAdd(uint8_t *grp);
+#ifdef SF_PS1_MATCHING
+    extern SfPpParticle sfPpPool[] __asm__("SfParticlePool");
+#else
+#define sfPpPool ((SfPpParticle *)sf_draft_guest_ptr(0x80137740u))
+#endif
+    SfPpGroup *found = 0;
+    int32_t n = 0;
+    int32_t first = -1;
+    int32_t last = 0;
+    int32_t i;
+
+    if (flags == 0) {
+        if (numActiveGroups < SfParticleGroupCount) {
+            for (i = 0; i < SfParticleGroupCount; i++) {
+                if (++SfHalf_801166FC >= SfParticleGroupCount) {
+                    SfHalf_801166FC = 0;
+                }
+                if (((SfPpGroup *)group)[SfHalf_801166FC].head == -1) {
+                    found = &((SfPpGroup *)group)[SfHalf_801166FC];
+                    break;
+                }
+            }
+        }
+    } else {
+        found = (SfPpGroup *)(uintptr_t)flags;
+    }
+    if (found != 0) {
+        if (!(gParticleSmokeSize & 0x100000)) {
+            if (count > 8 && SfParticleActiveCount + count > 128) {
+                count >>= 2;
+            }
+            if (count > 3 && SfParticleActiveCount + count > 120) {
+                count >>= 1;
+            }
+        }
+        for (i = SfHalf_801166EC; i < 160; i++) {
+            if (sfPpPool[i].state == -0x8000) {
+                if (first < 0) {
+                    first = i;
+                } else {
+                    sfPpPool[last].next = i;
+                }
+                n++;
+                SfParticleActiveCount++;
+                last = i;
+                if (n == count) {
+                    break;
+                }
+            }
+        }
+        if (first >= 0) {
+            if (flags == 0) {
+                sfPpPool[last].next = -1;
+                particleGroupAdd((uint8_t *)found);
+            } else {
+                sfPpPool[last].next = found->head;
+            }
+            found->head = first;
+            if (SfHalf_801166EC < last) {
+                SfHalf_801166EC = last;
+            }
+        } else {
+            return 0;
+        }
+    }
+    return (uint8_t *)found;
+}
+#ifndef SF_PS1_MATCHING
+#undef sfPpPool
+#endif
+
+/* 0x800CC214: InitPointSources (prototype and demo MAP name). Walks the point-source list, skipping nodes without a frame, and fills the point-source array with the frame position relative to the camera, the colour and the falloff, records whether Gabe is in camera and stores the active count in gPointSourceHMD. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void InitPointSources(void *anim)
+{
+    typedef struct SfIpsFrame { int16_t m[9]; int16_t pad; int32_t t[3]; } SfIpsFrame;
+    typedef struct SfIpsAnim {
+        uint8_t pad_00[12];
+        SfIpsFrame *frame;
+        uint8_t pad_10[4];
+        int16_t unk14;
+        uint8_t pad_16[6];
+        int16_t *color;
+    } SfIpsAnim;
+    typedef struct SfIpsSource {
+        uint32_t pad_0;
+        SfIpsFrame *frame;
+        void *anim;
+        int32_t color;
+        int16_t pos[3];
+        int16_t radius;
+        int32_t count;
+        int32_t sum[3];
+        SfIpsAnim *anim2;
+    } SfIpsSource;
+    typedef struct SfIpsNode { SfIpsSource *data; uint32_t pad; struct SfIpsNode *next; } SfIpsNode;
+    extern SfIpsSource gPointSourceArray[];
+#ifdef SF_PS1_MATCHING
+    extern int32_t sfIpsCount __asm__("gPointSourceCount");
+    extern SfIpsNode *sfIpsList __asm__("gPointSourceList");
+    extern SfIpsAnim sfIpsCameraAnim __asm__("gCameraAnim");
+    extern SfIpsFrame *sfIpsCameraFrame[] __asm__("gCameraArray");
+#else
+#define sfIpsCount (*(int32_t *)sf_draft_guest_ptr(0x801164C4u))
+#define sfIpsList (*(SfIpsNode **)sf_draft_guest_ptr(0x80116478u))
+#define sfIpsCameraAnim (*(SfIpsAnim *)sf_draft_guest_ptr(0x80128DC0u))
+#define sfIpsCameraFrame ((SfIpsFrame **)sf_draft_guest_ptr(0x8012D698u))
+#endif
+    extern uint8_t gGabeInCamera;
+    extern int32_t gPointSourceHMD;
+    SfIpsNode *node = sfIpsList;
+    SfIpsSource *p;
+    SfIpsSource *ps;
+    SfIpsFrame *frame;
+    int16_t *color;
+    int32_t cnt;
+    int32_t i;
+
+    for (i = 0; i < sfIpsCount; i++) {
+        p = &gPointSourceArray[i];
+        if (p->anim2 != 0) {
+            cnt = p->count;
+            color = p->anim2->color;
+            if (cnt != 0 && (i != 0 || gGabeInCamera)) {
+                color[2] = p->sum[0] / cnt * 8 + 500;
+                color[3] = p->sum[1] / cnt * 8 + 500;
+                color[4] = p->sum[2] / cnt * 8 + 500;
+            }
+        }
+    }
+    gPointSourceArray[0].anim = anim;
+    sfIpsCount = 2;
+    gPointSourceArray[0].anim2 = anim;
+    gPointSourceArray[1].anim = &sfIpsCameraAnim;
+    gPointSourceArray[1].anim2 = 0;
+    sfIpsCameraAnim.unk14 = 0;
+    sfIpsCameraAnim.frame = sfIpsCameraFrame[0];
+    while (node != 0 && sfIpsCount + 1 < 10) {
+        ps = node->data;
+        frame = ps->frame;
+        if (frame != 0) {
+            ps->pos[0] = frame->t[0];
+            ps->pos[1] = frame->t[1];
+            ps->pos[2] = frame->t[2];
+            ps->anim = 0;
+            ps->anim2 = 0;
+            gPointSourceArray[sfIpsCount++] = *ps;
+        }
+        node = node->next;
+    }
+    gPointSourceHMD = sfIpsCount;
+}
+#ifndef SF_PS1_MATCHING
+#undef sfIpsCount
+#undef sfIpsList
+#undef sfIpsCameraAnim
+#undef sfIpsCameraFrame
+#endif

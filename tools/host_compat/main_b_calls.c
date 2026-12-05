@@ -580,6 +580,20 @@ void sub_8004FBA0(int32_t owner, int32_t *position, int32_t radius, uint32_t col
     main_b_calls++;
 }
 
+/* Round 32 stand-ins */
+const char SfParticleSourceFile[13] = "s/particle.c";
+int16_t SfHalf_801166EC;
+int16_t SfHalf_801166FC;
+int16_t particleBreathFlag;
+uint8_t particleFireWaveFlag;
+int32_t SfWord_801166E0;
+int32_t SfWord_80116B80;
+uint8_t SfByte_80116ACE;
+int32_t gPointSourceArray[110];
+uint8_t gGabeInCamera;
+int32_t gPointSourceHMD;
+extern uint8_t *SfFireLightGroup;
+uint8_t **sf_host_fire_light_group(void) { return &SfFireLightGroup; }
 /* Round 31 stand-ins */
 uint32_t SfSaveBlockView[64];
 uint32_t gJoyMap[8];

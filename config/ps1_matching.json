@@ -10607,6 +10607,41 @@
         "--dont-force-G0",
         "--absolute-externs=SfTextCameraView,SfTextCameraAddress"
       ]
+    },
+    {
+      "name": "ParticleInit",
+      "address": "0x8004BBB0",
+      "size": 608,
+      "target_sha256": "6ba781f66200b28a1672da603ddb7d82ba6ff6b7b61401fcd2c04fc31d20ff90",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "ParticlePoolAllocate",
+      "address": "0x8004C0E8",
+      "size": 620,
+      "target_sha256": "01fcd43c9ce9fbd7793671a37bd5b92eab6460b4e2f6d6b21e949a8485432a02",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "InitPointSources",
+      "address": "0x800CC214",
+      "size": 616,
+      "target_sha256": "920fc84b0d619926463f4c99ec33e027d770a25d94da3f5469df5320d45afa31",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gGabeInCamera,gCameraArray"
+      ]
     }
   ],
   "external_functions": [
@@ -12041,11 +12076,6 @@
     {
       "name": "NPCInitSlot",
       "address": "0x800654F4",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "ParticlePoolAllocate",
-      "address": "0x8004C0E8",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
@@ -17797,6 +17827,90 @@
       "address": "0x80116964",
       "size": 4,
       "status": "Alias of gTextCamera for the absolute address argument in TextInitialize; no independent storage and no Data matching credit."
+    },
+    {
+      "name": "SfParticleSourceFile",
+      "address": "0x80011F50",
+      "size": 12,
+      "access_width": 1,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; the particle source file name string passed to the ParticleInit assert. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfHalf_801166EC",
+      "address": "0x801166EC",
+      "size": 2,
+      "access_width": 2,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; a particle allocation counter reset by ParticleInit and throttled by ParticlePoolAllocate. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfHalf_801166FC",
+      "address": "0x801166FC",
+      "size": 2,
+      "access_width": 2,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; a particle allocation counter reset by ParticleInit and throttled by ParticlePoolAllocate. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfWord_801166E0",
+      "address": "0x801166E0",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; a particle state word cleared by ParticleInit. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfWord_80116B80",
+      "address": "0x80116B80",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; a retail-only particle state word cleared by ParticleInit. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfByte_80116ACE",
+      "address": "0x80116ACE",
+      "size": 1,
+      "access_width": 1,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; a retail-only particle state byte cleared by ParticleInit. Access view only; no Data matching credit."
+    },
+    {
+      "name": "particleBreathFlag",
+      "address": "0x80116A9C",
+      "prototype": "0x801103C0",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "prototype SIPHON.MAP name at 0x801103C0; demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c name at 0x80115B24 (address-order alignment)",
+      "status": "MAP name; particle breath flag cleared by ParticleInit. Access view only; no Data matching credit."
+    },
+    {
+      "name": "particleFireWaveFlag",
+      "address": "0x80116BA0",
+      "prototype": "0x80110498",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "prototype SIPHON.MAP name at 0x80110498; demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c name at 0x80115C28 (address-order alignment)",
+      "status": "MAP name; particle fire-wave flag cleared by ParticleInit. Access view only; no Data matching credit."
+    },
+    {
+      "name": "gGabeInCamera",
+      "address": "0x80116A14",
+      "prototype": "0x80110340",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "prototype SIPHON.MAP name at 0x80110340; demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c name at 0x80115AA0 (address-order alignment)",
+      "status": "MAP name; Gabe-in-camera flag tested by InitPointSources. Access view only; no Data matching credit."
+    },
+    {
+      "name": "gPointSourceHMD",
+      "address": "0x80116B68",
+      "prototype": "0x80110474",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "prototype SIPHON.MAP name at 0x80110474; demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c name at 0x80115BF0 (address-order alignment)",
+      "status": "MAP name; active point-source count stored by InitPointSources. Access view only; no Data matching credit."
+    },
+    {
+      "name": "gPointSourceArray",
+      "address": "0x8012FA38",
+      "size": 440,
+      "status": "MAP name (prototype SIPHON.MAP 0x8012FBC0; demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c 0x8012E9B0; address-order alignment). Whole-array view of the point-source array filled by InitPointSources; it contains the existing sf_face_collision_animation_a/b views. Access view only; no independent storage claim and no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "c6169d277848ff02cb671ae37b62d9ca1bca14b421661a39c208e73bcc6ab179",
+  "source_digest": "2ca58f793b36e9bc8d4e999ba295afb82881188c548e811d8c9ba6b4c6f21cdb",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -15661,12 +15661,59 @@
       "compiled_size": 572,
       "compiled_sha256": "cf58a138bbb70be721e436e1ea5594a02777e64f07734db35b3b2de9ab19c3ed",
       "exact": true
+    },
+    {
+      "name": "ParticleInit",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8004BBB0",
+      "target_size": 608,
+      "compiled_size": 608,
+      "compiled_sha256": "6ba781f66200b28a1672da603ddb7d82ba6ff6b7b61401fcd2c04fc31d20ff90",
+      "exact": true
+    },
+    {
+      "name": "ParticlePoolAllocate",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8004C0E8",
+      "target_size": 620,
+      "compiled_size": 620,
+      "compiled_sha256": "01fcd43c9ce9fbd7793671a37bd5b92eab6460b4e2f6d6b21e949a8485432a02",
+      "exact": true
+    },
+    {
+      "name": "InitPointSources",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gGabeInCamera,gCameraArray"
+      ],
+      "address": "0x800CC214",
+      "target_size": 616,
+      "compiled_size": 616,
+      "compiled_sha256": "920fc84b0d619926463f4c99ec33e027d770a25d94da3f5469df5320d45afa31",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "c6169d277848ff02cb671ae37b62d9ca1bca14b421661a39c208e73bcc6ab179",
+    "source_digest": "2ca58f793b36e9bc8d4e999ba295afb82881188c548e811d8c9ba6b4c6f21cdb",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
