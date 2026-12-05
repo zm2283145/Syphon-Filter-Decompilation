@@ -382,6 +382,8 @@ uint8_t SfData_80122658[2 * 34];
 uint8_t SfData_80132BE0[256];
 int16_t SfHalf_80116858[3];
 uint8_t SfData_8012D698[3 * 256];
+void *sf_host_display_cameras(void);
+void *sf_host_display_cameras(void) { return SfData_8012D698; }
 void sub_8008BF10(int32_t index) { (void)index; main_b_calls++; }
 void sub_8008BFEC(int32_t index, int16_t id) { (void)index; (void)id; main_b_calls++; }
 void sub_800D7AEC(void *device, uint8_t *packet, int32_t port) { (void)device; (void)packet; (void)port; main_b_calls++; }
@@ -405,3 +407,8 @@ int16_t SsVabOpenHeadSticky(uint8_t *header, int16_t vab, uint32_t spu_address) 
 int16_t SsVabTransBody(uint8_t *body, int16_t vab) { (void)body; main_b_calls++; return vab; }
 int16_t SsVabTransBodyPartly(uint8_t *body, uint32_t size, int16_t vab) { (void)body; (void)size; main_b_calls++; return vab; }
 uint32_t SfWord_8010DECC[16];
+
+const char SfEgstexSourceFile[11] = "s/egstex.c";
+void *SfWord_801165E0;
+int16_t SfHalf_801165E4;
+uint32_t SfData_80122830[200]; /* 50 slots at host pointer width */

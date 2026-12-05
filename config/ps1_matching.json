@@ -9676,6 +9676,26 @@
       "size": 772,
       "target_sha256": "37a9871125c616df264d339dfe3012b3e6583b7174f2f47984cc7f7d824d715d",
       "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSTextureCreateAnimated",
+      "address": "0x800DDD88",
+      "size": 508,
+      "target_sha256": "704ca7d3bb7394939268c3d924d29da947922cfdf3112cf5cf35c099bf830e11",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDisplayStopLevel",
+      "address": "0x800CCABC",
+      "size": 132,
+      "target_sha256": "1b033db4e82db62a3e4e2dd1f4a02e886411d447e64866cc317fd96cb67d509c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -15868,6 +15888,38 @@
       "size": 60,
       "access_width": 4,
       "identity_evidence": "Authored name; retail address binding only (per-VAB SPU address table indexed by VAB id, bounded by sf_upstream_midi_mute_view 0x8010DF08)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfEgstexSourceFile",
+      "address": "0x800139BC",
+      "size": 11,
+      "access_width": 1,
+      "identity_evidence": "Authored name; retail bytes are the assert source filename \"s/egstex.c\"",
+      "inferred_type": "const char[11] assert filename"
+    },
+    {
+      "name": "SfWord_801165E0",
+      "address": "0x801165E0",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored name; retail address binding only (head of the animated-texture slot list, gp-addressed)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHalf_801165E4",
+      "address": "0x801165E4",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Authored name; retail address binding only (animated-texture slot pool counter, gp-addressed)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfData_80122830",
+      "address": "0x80122830",
+      "size": 600,
+      "access_width": 4,
+      "identity_evidence": "Authored name; retail address binding only (50 x 12-byte animated-texture slot pool, bounded by SfData_80122A88)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

@@ -1052,3 +1052,119 @@ int32_t EGSFrameScale(int16_t *matrix, int32_t *scale)
     elements[8] = SF_FRAME_CLAMP(product);
     return 0;
 }
+
+/* 0x800DDD88: EGSTextureCreateAnimated (prototype MAP name). Links a texture to
+   the shared animation slot for its size, allocating a new slot from the
+   50-entry pool when none matches. */
+int32_t EGSTextureCreateAnimated(uint8_t *texture, int16_t *size)
+{
+    typedef struct SfTexAnimSlot {
+        int16_t x;
+        int16_t y;
+        uint8_t used;
+        uint8_t pad5[3];
+        struct SfTexAnimSlot *next;
+    } SfTexAnimSlot;
+    extern SfTexAnimSlot *SfWord_801165E0;
+    extern int16_t SfHalf_801165E4;
+    extern SfTexAnimSlot SfData_80122830[];
+    extern const char SfEgstexSourceFile[];
+    SfTexAnimSlot *slot;
+    SfTexAnimSlot *entry;
+
+    if (texture == 0) {
+        return 19;
+    }
+    if ((uint16_t)size[0] >= 1024) {
+        return 14;
+    }
+    if ((uint16_t)size[1] >= 512) {
+        return 14;
+    }
+    texture[8] = 1;
+    slot = SfWord_801165E0;
+    if (slot != 0) {
+        do {
+            if (slot->x == size[0] && slot->y == size[1]) {
+                *(SfTexAnimSlot **)(texture + 4) = slot;
+                slot = 0;
+            } else if (slot->next == 0) {
+                entry = &SfData_80122830[SfHalf_801165E4++];
+                if (SfHalf_801165E4 >= 50) {
+                    EGSDebugAssert(1, 0, SfEgstexSourceFile, 158);
+                }
+                if (entry != 0) {
+                    entry->x = size[0];
+                    entry->y = size[1];
+                    entry->used = 0;
+                    entry->next = 0;
+                    *(SfTexAnimSlot **)(texture + 4) = entry;
+                    slot->next = entry;
+                    slot = 0;
+                }
+            } else {
+                slot = slot->next;
+            }
+        } while (slot != 0);
+    } else {
+        entry = &SfData_80122830[SfHalf_801165E4++];
+        if (SfHalf_801165E4 >= 50) {
+            EGSDebugAssert(1, 0, SfEgstexSourceFile, 182);
+        }
+        if (entry != 0) {
+            entry->x = size[0];
+            entry->y = size[1];
+            entry->used = 0;
+            entry->next = 0;
+            SfWord_801165E0 = entry;
+            *(SfTexAnimSlot **)(texture + 4) = entry;
+        }
+    }
+    return 0;
+}
+
+/* 0x800CCABC: EGSDisplayStopLevel (prototype MAP name). Clears per-level
+   display lists and state, then flushes the three cameras. */
+void EGSDisplayStopLevel(void)
+{
+    typedef struct SfStopLevelCamera {
+        uint8_t head[6];
+        uint16_t flags_6;
+        uint8_t mid[0x9C - 8];
+        int32_t word_9c;
+        uint8_t tail[244 - 0xA0];
+    } SfStopLevelCamera;
+#ifdef SF_PS1_MATCHING
+    extern SfStopLevelCamera sfStopLevelCameras[] __asm__("SfData_8012D698");
+#define SF_STOP_CAMERAS sfStopLevelCameras
+    extern int32_t sfStopTexAnimHead __asm__("gTextureAnimationList");
+    extern int32_t sfStopFlashlightHead __asm__("gFlashlightList");
+    extern int32_t sfStopPointSourceHead __asm__("gPointSourceList");
+#define SF_STOP_TEXANIM sfStopTexAnimHead
+#define SF_STOP_FLASHLIGHT sfStopFlashlightHead
+#define SF_STOP_POINTSOURCE sfStopPointSourceHead
+#else
+    extern void *sf_host_display_cameras(void);
+#define SF_STOP_CAMERAS ((SfStopLevelCamera *)sf_host_display_cameras())
+#define SF_STOP_TEXANIM gTextureAnimationList[0]
+#define SF_STOP_FLASHLIGHT gFlashlightList[0]
+#define SF_STOP_POINTSOURCE gPointSourceList[0]
+#endif
+    int32_t i;
+
+    gFrameRate = 0;
+    SF_STOP_TEXANIM = 0;
+    SF_STOP_CAMERAS[0].word_9c = 0;
+    SF_STOP_FLASHLIGHT = 0;
+    SF_STOP_POINTSOURCE = 0;
+    gFlashEffect = 0;
+    SF_STOP_CAMERAS[0].flags_6 &= 0xFF2E;
+    for (i = 0; i < 3; i++) {
+        EGSDisplayFlushCamera((SfDisplayView *)&SF_STOP_CAMERAS[i]);
+    }
+    sub_800CA750();
+#undef SF_STOP_CAMERAS
+#undef SF_STOP_TEXANIM
+#undef SF_STOP_FLASHLIGHT
+#undef SF_STOP_POINTSOURCE
+}
