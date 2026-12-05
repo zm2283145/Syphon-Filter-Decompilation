@@ -11089,3 +11089,120 @@ void GameCamDeathViewCASAnimCB(int16_t id, uint32_t anim, int32_t flag)
     }
 #undef SF_DEATH_LAND_CB
 }
+
+/* 0x80032C24: TargetAimCAS (prototype MAP name). Aim callback for a character animation: skips the aim entirely for record kind 18 (and kind 21 while the flashlight is off), aims at the current target when it is a valid, live, unhidden object, and otherwise aims 10 units ahead along the joystick camera view (camera modes 0 and 2 only in retail) or the object's flattened facing. gameObjectsInfo, gPlayerFlashlight, SfByte_80116B7C and gCASJoystickGobjID are reached absolutely (--absolute-externs). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void TargetAimCAS(int16_t id)
+{
+    typedef struct SfAimVec {
+        int32_t x;
+        int32_t y;
+        int32_t z;
+        int32_t pad;
+    } SfAimVec;
+    typedef struct SfAimMatrix {
+        int16_t m[3][3];
+        int32_t t[3];
+    } SfAimMatrix;
+    typedef struct SfAimTarget {
+        int16_t id;
+        int16_t pad02;
+        uint32_t flags;
+    } SfAimTarget;
+    typedef struct SfAimAnim {
+        uint8_t pad00[8];
+        uint8_t flags08;
+        uint8_t pad09[3];
+        int16_t *frame;
+        uint8_t *model;
+    } SfAimAnim;
+    typedef struct SfAimGobj {
+        uint16_t pad00;
+        int16_t id;
+        uint8_t pad04[4];
+        SfAimAnim *anim;
+        SfAimVec *move;
+        uint32_t *cas;
+        SfAimTarget *target;
+        uint8_t pad18[10];
+        uint8_t npc_state;
+    } SfAimGobj;
+#ifdef SF_PS1_MATCHING
+    extern int16_t ***sfAimCamera[] __asm__("gCamera");
+#define SF_AIM_CAMERA sfAimCamera[0]
+#else
+#define SF_AIM_CAMERA ((int16_t ***)(void *)gCamera)
+#endif
+#define SF_AIM_ROT (**SF_AIM_CAMERA)
+#define SF_AIM_RUNTIME(i) (*(SfAimGobj **)((uint8_t *)&gameObjectsInfo[i] + 52))
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+    extern int32_t gPlayerFlashlight;
+    extern uint8_t SfByte_80116B7C;
+    extern int32_t gCASJoystickGobjID;
+    extern void AnimateGobjRequestAim(uint8_t *gobj, void *point, uint8_t mode, uint8_t heavy);
+    extern int32_t GameCameraCheckMode(int32_t mode);
+    SfAimVec dir;
+    SfAimVec aim;
+    SfAimVec side;
+    SfAimMatrix m;
+    SfAimGobj *gobj;
+    SfAimGobj *t;
+    uint8_t kind;
+
+    gobj = SF_AIM_RUNTIME(id);
+    kind = *((uint8_t *)&gameObjectsInfo[gobj->id] + 36);
+    t = 0;
+    if (kind != 0 && kind == 18) {
+        return;
+    }
+    if (kind != 0 && kind == 21 && gPlayerFlashlight == 0) {
+        return;
+    }
+    if (((gobj->target->id >= 0 && (t = SF_AIM_RUNTIME(gobj->target->id), !(*gobj->cas & 0x200)) && gPlayerFlashlight == 0)
+         || (SfByte_80116B7C != 0 && gobj->target->id >= 0 && (gobj->target->flags & 8)))
+        && (!(t->npc_state == 1 || t->npc_state == 2)
+            || ((*(uint32_t *)(t->anim->model + 40) & 0x400000) && !(t->anim->flags08 & 0x10) && t->move != 0))
+        && t->target != 0 && t->move != 0) {
+        AnimateGobjRequestAim((uint8_t *)gobj, 0, 0, 0);
+        return;
+    }
+    if ((*gobj->cas & 0x300) == 0x100) {
+        if (gobj->id == gCASJoystickGobjID && (int32_t)(uintptr_t)gobj == GameCameraGetPrimaryGobj()
+            && ((uint8_t)GameCameraCheckMode(0) || (uint8_t)GameCameraCheckMode(2))) {
+            m.m[0][0] = SF_AIM_ROT[0];
+            m.m[0][1] = -SF_AIM_ROT[1];
+            m.m[0][2] = SF_AIM_ROT[2];
+            m.m[1][0] = -SF_AIM_ROT[3];
+            m.m[1][1] = SF_AIM_ROT[4];
+            m.m[1][2] = -SF_AIM_ROT[5];
+            m.m[2][0] = SF_AIM_ROT[6];
+            m.m[2][1] = -SF_AIM_ROT[7];
+            m.m[2][2] = SF_AIM_ROT[8];
+            side.x = m.m[0][0];
+            side.y = m.m[1][0];
+            side.z = m.m[2][0];
+            dir.x = -side.z;
+            dir.y = 0;
+            dir.z = side.x;
+        } else {
+            SfAimVec *pd = &dir;
+            dir.x = gobj->anim->frame[2];
+            dir.y = gobj->anim->frame[5];
+            dir.z = gobj->anim->frame[8];
+            dir.y = -dir.y;
+            if (dir.y != 0) {
+                dir.y = 0;
+                GTEMath_VectorNormal((uint32_t)(uintptr_t)pd, (uint32_t)(uintptr_t)pd);
+            }
+        }
+        aim.x = EGSMathFIXMul(dir.x, 0xA0000);
+        aim.y = EGSMathFIXMul(dir.y, 0xA0000);
+        aim.z = EGSMathFIXMul(dir.z, 0xA0000);
+        aim.x = gobj->move->x + aim.x;
+        aim.y = gobj->move->y + aim.y;
+        aim.z = gobj->move->z + aim.z;
+        AnimateGobjRequestAim((uint8_t *)gobj, &aim, 1, 0);
+    }
+#undef SF_AIM_CAMERA
+#undef SF_AIM_ROT
+#undef SF_AIM_RUNTIME
+}

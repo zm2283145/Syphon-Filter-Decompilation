@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "4d1d625be28b5143e3a5dee2f23910cf2abac672a8d46a035b47e2d44196d000",
+  "source_digest": "3c63ae430b827636898b646fd344d3e1ad01a2096daa3c4522ce37efbe795561",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -16125,12 +16125,28 @@
       "compiled_size": 1116,
       "compiled_sha256": "b408691b5f7ea073a0b144b76622cf9235aeafae18818fd4a19b9ffbee334759",
       "exact": true
+    },
+    {
+      "name": "TargetAimCAS",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerFlashlight,SfByte_80116B7C,gCASJoystickGobjID"
+      ],
+      "address": "0x80032C24",
+      "target_size": 1132,
+      "compiled_size": 1132,
+      "compiled_sha256": "392716719bd37aaddd943e00b6fca3e0af3a066f147edbe956d80c6e7db1cef6",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "4d1d625be28b5143e3a5dee2f23910cf2abac672a8d46a035b47e2d44196d000",
+    "source_digest": "3c63ae430b827636898b646fd344d3e1ad01a2096daa3c4522ce37efbe795561",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
