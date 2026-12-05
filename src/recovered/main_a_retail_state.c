@@ -308,12 +308,6 @@ void StringReplaceContactMeiXingMsg(int32_t a0)
     args[0] = (uint32_t)(uintptr_t)a0;
     (void)sf_draft_call(0x8008BCACu, 1u, args);
 }
-uint32_t iTextRemoveWindow(void * a0)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    return (uint32_t)(uintptr_t)sf_draft_call(0x80084B58u, 1u, args);
-}
 void doShootingLogic(void * a0, int32_t a1)
 {
     uint32_t args[2];
@@ -331,12 +325,6 @@ void SetMasterVolume(int32_t a0, int32_t a1)
 void FriendlyInit(void)
 {
     (void)sf_draft_call(0x80087B10u, 0u, 0);
-}
-void TextRemoveString(int32_t a0)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    (void)sf_draft_call(0x80086018u, 1u, args);
 }
 int32_t JoystickGobjIsInPureStrafe(void * a0)
 {
@@ -459,13 +447,6 @@ int32_t TextAddPersistentString(void * a0, void * a1, int32_t a2, int32_t a3)
     args[2] = (uint32_t)(uintptr_t)a2;
     args[3] = (uint32_t)(uintptr_t)a3;
     return (int32_t)(uintptr_t)sf_draft_call(0x80085E04u, 4u, args);
-}
-void TextSetStringJustification(int32_t a0, int32_t a1)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    (void)sf_draft_call(0x80086254u, 2u, args);
 }
 void EGSDisplayRegisterDamage(void * a0, void * a1, void * a2, void * a3, void * a4)
 {
@@ -590,10 +571,6 @@ void WeaponSelect(void * a0, int32_t a1, int32_t a2)
     args[1] = (uint32_t)(uintptr_t)a1;
     args[2] = (uint32_t)(uintptr_t)a2;
     (void)sf_draft_call(0x80045E24u, 3u, args);
-}
-void InterfaceWeaponDisplayUpdate(void)
-{
-    (void)sf_draft_call(0x8003FDD0u, 0u, 0);
 }
 uint32_t TextStatusMessage(const char * a0, int32_t a1)
 {

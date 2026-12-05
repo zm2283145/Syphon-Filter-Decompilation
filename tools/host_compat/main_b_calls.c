@@ -340,7 +340,6 @@ int32_t LoadImage(SfClearRect *rect, uint32_t *pixels) { (void)rect; (void)pixel
 SfShadowPacket mShadowPool[6];
 uint32_t mShadowTexture[128];
 uint8_t sub_80094668(uint32_t object, SfShadowPacket *packet, int32_t mode) { (void)object; (void)packet; (void)mode; main_b_calls++; return 0; }
-void sub_80094820(SfShadowPacket *packet) { (void)packet; main_b_calls++; }
 void EGSDisplayHAnimate(uint8_t *display, uint8_t *object, int32_t a2) { (void)display; (void)object; (void)a2; main_b_calls++; }
 int32_t EGSDisplayGetSectorBox(int16_t *definition, int32_t *box) { (void)definition; (void)box; main_b_calls++; return 0; }
 
@@ -543,7 +542,20 @@ void sub_80058BC0(int32_t id) { (void)id; main_b_calls++; }
 /* SysInit (0x80014D6C) host stand-ins. */
 uint8_t sf_upstream_heap_boundary[4];
 uint8_t gLevelReady;
-void EGSDisplayReinitCameras(void) {}
 void BreakDraw(void) {}
 void ShadowInit(void) {}
 void SfInitOvl_8014D7AC(uint8_t mode) { (void)mode; }
+
+/* Round 25 global stand-ins. */
+uint32_t SfWord_80116468;
+uint8_t SfByte_8011646C;
+uint8_t SfByte_8011646D;
+int16_t SfHalf_801165CA[1];
+int16_t SfHalf_801168C4;
+int16_t SfHalf_80116A92;
+void sub_8003B030(void) { main_b_calls++; }
+int32_t sub_8006C874(int32_t a, int32_t b) { (void)a; (void)b; main_b_calls++; return 0; }
+void sub_80086050(uint32_t text) { (void)text; main_b_calls++; }
+void sub_80083750(uint32_t text, int32_t a, int32_t b) { (void)text; (void)a; (void)b; main_b_calls++; }
+void sub_800835C8(uint8_t *text) { (void)text; main_b_calls++; }
+void sub_800CA618(void) { main_b_calls++; }

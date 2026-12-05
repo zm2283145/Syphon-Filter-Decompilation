@@ -10212,14 +10212,116 @@
         "size": 24,
         "target_sha256": "45db157a8ef83465f98d4d2b4be60a266eac14ca1f71598116025fb2772cd623"
       }
-    }
-  ],
-  "external_functions": [
+    },
+    {
+      "name": "LevelDoRestart",
+      "address": "0x80017778",
+      "size": 48,
+      "target_sha256": "fd6eb42024d35aaf90b9ad1ecc19fb349d56f1e485c7c768daafeeee458e1d55",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
+      "name": "PlayerRollSndCASAnimCB",
+      "address": "0x80027DF8",
+      "size": 52,
+      "target_sha256": "d51f139af08c1bb26af598d9a467741837e2cdfdf2dd531bec6b6846d6098dd2",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
     {
       "name": "InterfaceWeaponDisplayUpdate",
       "address": "0x8003FDD0",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+      "size": 48,
+      "target_sha256": "7e77228a053aa3c2ca4a6966b06d4a58e8d44b0a3c6e7208389645aa5753eb5f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
     },
+    {
+      "name": "NPCFindGobjIDForGenerator",
+      "address": "0x8005EE00",
+      "size": 164,
+      "target_sha256": "6bf56a7ccec5e943dfab38bc4bebea8b5a1cbfc59343e0895288c7f5f5d49d74",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo"
+      ]
+    },
+    {
+      "name": "SysSoundIsThisRightQuip",
+      "address": "0x8006C9A0",
+      "size": 52,
+      "target_sha256": "16f65b0a2aae1744ba8313d95395f195a7976bcbcd3f2b1553b5bbff7767e3ec",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
+      "name": "iTextRemoveWindow",
+      "address": "0x80084B58",
+      "size": 128,
+      "target_sha256": "49baabe2ea0fd71dee3c774784faf8d332d7f1e6a07ed6ac9942ebc37f3ba34b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
+      "name": "TextRemoveString",
+      "address": "0x80086018",
+      "size": 56,
+      "target_sha256": "64bfafe86f846428cba78569a9a0c318d1bc17e8f0bab7736ed9fbfa36eaf1ac",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
+      "name": "TextMoveString",
+      "address": "0x80086208",
+      "size": 76,
+      "target_sha256": "cab7b13c997f6d80d9160b7eb0e22a19dd8c3c2e30561f8a1e06afb47826fa3c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
+      "name": "TextSetStringJustification",
+      "address": "0x80086254",
+      "size": 136,
+      "target_sha256": "b700a15e0c12861193bc2c0bc0bca0a80011f6e60c31d4bb8d080ddb7df8efee",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
+      "name": "sub_80094820",
+      "address": "0x80094820",
+      "size": 104,
+      "target_sha256": "d9ae11031dbf5570c6a863abf41f6f98ed2852ce47e7c8fbebf1b62d90923294",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
+      "name": "EGSDisplayFadeFull",
+      "address": "0x800CA718",
+      "size": 56,
+      "target_sha256": "c7b197e7a037a0f3cbba0e9e12c783a294dfc45251126647d19e8f0162c98edb",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDisplayReinitCameras",
+      "address": "0x800CCB40",
+      "size": 168,
+      "target_sha256": "bbca51612e34a6528b1af3384e9d004c6d41a71367652ac92b8d2a675b783bec",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    }
+  ],
+  "external_functions": [
     {
       "name": "ScaleMatrix",
       "address": "0x800EB5D4",
@@ -11294,11 +11396,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "iTextRemoveWindow",
-      "address": "0x80084B58",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "doShootingLogic",
       "address": "0x8005AE20",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -11311,11 +11408,6 @@
     {
       "name": "FriendlyInit",
       "address": "0x80087B10",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "TextRemoveString",
-      "address": "0x80086018",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
@@ -11421,11 +11513,6 @@
     {
       "name": "TextAddPersistentString",
       "address": "0x80085E04",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "TextSetStringJustification",
-      "address": "0x80086254",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
@@ -12016,11 +12103,6 @@
       "status": "unverified dependency. Retail callee of ShadowProcess; no SIPHON.MAP name resolved. Builds one shadow packet for a requested object and returns nonzero on success."
     },
     {
-      "name": "sub_80094820",
-      "address": "0x80094820",
-      "status": "unverified dependency. Retail callee of ShadowProcess; no SIPHON.MAP name resolved. Clears an unused shadow packet."
-    },
-    {
       "name": "EGSFileOpen",
       "address": "0x800DEEF4",
       "status": "unverified dependency",
@@ -12285,16 +12367,36 @@
       "address": "0x80058BC0"
     },
     {
-      "name": "EGSDisplayReinitCameras",
-      "address": "0x800CCB40"
-    },
-    {
       "name": "BreakDraw",
       "address": "0x800E7CA4"
     },
     {
       "name": "ShadowInit",
       "address": "0x80093540"
+    },
+    {
+      "name": "sub_8003B030",
+      "address": "0x8003B030"
+    },
+    {
+      "name": "sub_8006C874",
+      "address": "0x8006C874"
+    },
+    {
+      "name": "sub_80086050",
+      "address": "0x80086050"
+    },
+    {
+      "name": "sub_80083750",
+      "address": "0x80083750"
+    },
+    {
+      "name": "sub_800835C8",
+      "address": "0x800835C8"
+    },
+    {
+      "name": "sub_800CA618",
+      "address": "0x800CA618"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -17059,6 +17161,48 @@
       "size": 4,
       "access_width": 4,
       "status": "AUTHORED name: INIT.OVL entry point called by retail SysInit. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfWord_80116468",
+      "address": "0x80116468",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; cleared by EGSDisplayReinitCameras. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfByte_8011646C",
+      "address": "0x8011646C",
+      "size": 1,
+      "access_width": 1,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; set to 1 by EGSDisplayReinitCameras. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfByte_8011646D",
+      "address": "0x8011646D",
+      "size": 1,
+      "access_width": 1,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; cleared by EGSDisplayReinitCameras. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfHalf_801165CA",
+      "address": "0x801165CA",
+      "size": 2,
+      "access_width": 2,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; set to -1 by EGSDisplayReinitCameras. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfHalf_801168C4",
+      "address": "0x801168C4",
+      "size": 2,
+      "access_width": 2,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; first generator object index read by NPCFindGobjIDForGenerator. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfHalf_80116A92",
+      "address": "0x80116A92",
+      "size": 2,
+      "access_width": 2,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; round-robin generator cursor of NPCFindGobjIDForGenerator. Access view only; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

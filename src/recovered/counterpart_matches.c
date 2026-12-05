@@ -5681,3 +5681,223 @@ void SysInit(uint8_t mode)
 #undef SF_SYSI_QUEUE
 #undef SF_SYSI_OBJECTS
 }
+
+/* 0x80017778: LevelDoRestart (prototype and demo MAP name: the slot before LevelZoom2 in both maps). Stops XA, runs the restart hook and halts in mode 3. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void LevelDoRestart(void)
+{
+    extern void SysStopXA(void);
+    extern int32_t SysHalt(uint8_t mode);
+    extern void sub_8003B030(void);
+
+    SysStopXA();
+    sub_8003B030();
+    SysHalt(3);
+}
+
+/* 0x80027DF8: PlayerRollSndCASAnimCB (demo MAP name only: the slot between PlayerFailMission and SYSCasInit). Requests CAS action 13 for the player while sniper mode is active. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void PlayerRollSndCASAnimCB(void)
+{
+    extern uint32_t gSniperMode;
+    extern int32_t gPlayerOffset;
+    extern void CASRequestAction(int32_t id, int32_t action);
+
+    if (gSniperMode != 0) {
+        CASRequestAction(gPlayerOffset, 13);
+    }
+}
+
+/* 0x8003FDD0: InterfaceWeaponDisplayUpdate (prototype MAP name). Rebuilds the weapon rounds string for the current weapon. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void InterfaceWeaponDisplayUpdate(void)
+{
+    extern uint16_t SfWeaponRoundsStringId;
+    extern int32_t gCurrentWeapon[];
+    extern uint16_t WeaponMakeRoundsString(uint16_t previous, int32_t weapon);
+
+    SfWeaponRoundsStringId = WeaponMakeRoundsString(SfWeaponRoundsStringId, gCurrentWeapon[0]);
+}
+
+/* 0x8005EE00: NPCFindGobjIDForGenerator (prototype and demo MAP name, placed by order after the NPCIQEveryFrame slot; the retail neighbourhood is merged, so the binding is probable rather than certain). Steps a 5-slot round-robin cursor and returns the id of the first generator object whose 0x200 flag is clear, or -1. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+int32_t NPCFindGobjIDForGenerator(void)
+{
+#ifdef SF_PS1_MATCHING
+    extern SfLevelObjectRecord76 *sfGeneratorObjects[] __asm__("gameObjectsInfo");
+#define SF_GENERATOR_OBJECTS sfGeneratorObjects[0]
+#else
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+#define SF_GENERATOR_OBJECTS gameObjectsInfo
+#endif
+    extern int16_t SfHalf_801168C4;
+    extern int16_t SfHalf_80116A92;
+    uint8_t *object;
+    int32_t i;
+
+    for (i = 0; i < 5; i++) {
+        if (++SfHalf_80116A92 >= 5) {
+            SfHalf_80116A92 = 0;
+        }
+        object = *(uint8_t **)((uint8_t *)&SF_GENERATOR_OBJECTS[SfHalf_801168C4 + SfHalf_80116A92] + 52);
+        if ((*(uint32_t *)(*(uint8_t **)(object + 28) + 32) & 0x200) == 0) {
+            return *(int16_t *)(object + 2);
+        }
+    }
+    return -1;
+}
+
+/* 0x8006C9A0: SysSoundIsThisRightQuip (demo MAP name only; same 52-byte size and slot after iSndGetLevelQuip). Tests whether the level quip lookup returns the expected id. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+int32_t SysSoundIsThisRightQuip(int32_t a, int32_t expected, int32_t b)
+{
+    extern int32_t sub_8006C874(int32_t a, int32_t b);
+
+    return sub_8006C874(a, b) == expected;
+}
+
+/* 0x80084B58: iTextRemoveWindow (prototype and demo MAP name). Deletes every string attached to one of the first six text windows, or clears its active bit when it has none. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+int32_t iTextRemoveWindow(uint32_t *window)
+{
+    extern uint8_t SfTextWindows[];
+    extern void sub_80086050(SfAddress text);
+    typedef struct SfTextNode {
+        SfAddress text;
+        uint32_t unknown_04;
+        struct SfTextNode *next;
+    } SfTextNode;
+    SfTextNode *node;
+
+    if (window >= (uint32_t *)(SfTextWindows + 120)) {
+        return 0;
+    }
+    if (window[4] != 0) {
+        node = (SfTextNode *)(uintptr_t)window[4];
+        while (node != 0) {
+            sub_80086050(node->text);
+            node = node->next;
+        }
+    } else {
+        window[0] &= ~1;
+    }
+    return 1;
+}
+
+/* 0x80086018: TextRemoveString (prototype and demo MAP name). Deletes a text string by handle and refreshes the text state. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void TextRemoveString(int32_t id)
+{
+    extern SfAddress SfTextLookupStringHandle(uint16_t handle);
+    extern void sub_80086050(SfAddress text);
+    extern void sub_800834D8(void);
+    SfAddress text;
+
+    text = SfTextLookupStringHandle(id);
+    if (text != 0) {
+        sub_80086050(text);
+        sub_800834D8();
+    }
+}
+
+/* 0x80086208: TextMoveString (prototype and demo MAP name: the slot between TextStringMakeNoise and TextSetStringJustification). Moves a text string by handle. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void TextMoveString(int32_t id, int32_t a, int32_t b)
+{
+    extern SfAddress SfTextLookupStringHandle(uint16_t handle);
+    extern void sub_80083750(SfAddress text, int32_t a, int32_t b);
+    SfAddress text;
+
+    text = SfTextLookupStringHandle(id);
+    if (text != 0) {
+        sub_80083750(text, a, b);
+    }
+}
+
+/* 0x80086254: TextSetStringJustification (prototype and demo MAP name). Sets the left, centre or default justification bits of a text string and refreshes it. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void TextSetStringJustification(int32_t id, int32_t mode)
+{
+    extern SfAddress SfTextLookupStringHandle(uint16_t handle);
+    extern void sub_800835C8(uint8_t *text);
+    uint8_t *text;
+
+    text = (uint8_t *)(uintptr_t)SfTextLookupStringHandle(id);
+    if (text == 0) {
+        return;
+    }
+    if (mode == 0) {
+        text[20] = (text[20] | 0x08) & 0xBF;
+    } else if (mode == 1) {
+        text[20] = (text[20] | 0x40) & 0xF7;
+    } else {
+        text[20] &= 0xB7;
+    }
+    sub_800835C8(text);
+}
+
+/* 0x80094820: Shadow pool helper with no MAP symbol (the prototype ShadowInit covers this span). Deletes the four display polys of a shadow packet. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void sub_80094820(SfShadowPacket *packet)
+{
+    int32_t i;
+    uint32_t *poly;
+
+    i = 0;
+    poly = (uint32_t *)packet;
+    for (; i < 4; i++) {
+        if (poly[0] != 0) {
+            EGSDisplayDeletePoly(*(SfDisplayView **)gCamera, poly);
+        }
+        poly += 12;
+    }
+}
+
+/* 0x800CA718: EGSDisplayFadeFull (prototype and demo MAP name; the demo map gives the same 56-byte size after DoFadeCallback). Sets the full fade level and applies it. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void EGSDisplayFadeFull(void)
+{
+    extern void sub_800CA618(void);
+
+    SfHalf_801164D8 = 1;
+    SfHalf_801164DA = 255;
+    sub_800CA618();
+    sub_800CA6EC();
+}
+
+/* 0x800CCB40: EGSDisplayReinitCameras (prototype and demo MAP name). Resets the camera, display-list, flash, point-source and fade state, clears the 12 display interrupts and reinitializes the damage and image tables. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void EGSDisplayReinitCameras(void)
+{
+#ifdef SF_PS1_MATCHING
+    extern uint32_t sfReinitTexAnim __asm__("gTextureAnimationList");
+    extern uint32_t sfReinitFlashlight __asm__("gFlashlightList");
+    extern uint32_t sfReinitPointSource __asm__("gPointSourceList");
+#else
+#define sfReinitTexAnim gTextureAnimationList[0]
+#define sfReinitFlashlight gFlashlightList[0]
+#define sfReinitPointSource gPointSourceList[0]
+#endif
+    extern uint32_t SfWord_80116468;
+    extern uint8_t SfByte_8011646C;
+    extern uint8_t SfByte_8011646D;
+    extern int16_t SfHalf_801165CA[];
+    extern void InitGabeDamage(void);
+    extern void InitImages(void);
+    extern void InitDamagePolys(void);
+    int32_t i;
+
+    gCameraID = 0;
+    gHMDVertTriplets = 0;
+    gDisplayInterruptList = 0;
+    sfReinitTexAnim = 0;
+    sfReinitFlashlight = 0;
+    SfWord_80116468 = 0;
+    SfByte_8011646C = 1;
+    gFlashEffect = 0;
+    sfReinitPointSource = 0;
+    gScrimModel = 0;
+    SfByte_8011646D = 0;
+    gFrameRate = 0;
+    SfHalf_801164D8 = 0;
+    SfHalf_801164DA = 0;
+    SfPendingDisplayCallback = 0;
+    for (i = 132; i >= 0; i -= 12) {
+        *(uint32_t *)((uint8_t *)gDisplayInterruptArray + i) = 0;
+    }
+    gPointSourceCount = 0;
+    *(int16_t *)(gCameraAnim.unknown_00 + 20) = 0;
+    gCameraAnim.model_28 = 0;
+    SfHalf_801165CA[0] = -1;
+    InitGabeDamage();
+    InitImages();
+    InitDamagePolys();
+}

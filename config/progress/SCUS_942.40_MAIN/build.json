@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "fc5471e1450ab7d343e06539d97cb00566ab7f39da140b271f7b3efa02cbc327",
+  "source_digest": "021c35bb782a8d0eef712af01ad1a9d316e0174bb50df7b33485b3cf0399006f",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -15102,12 +15102,167 @@
         "compiled_sha256": "45db157a8ef83465f98d4d2b4be60a266eac14ca1f71598116025fb2772cd623",
         "exact": true
       }
+    },
+    {
+      "name": "LevelDoRestart",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80017778",
+      "target_size": 48,
+      "compiled_size": 48,
+      "compiled_sha256": "fd6eb42024d35aaf90b9ad1ecc19fb349d56f1e485c7c768daafeeee458e1d55",
+      "exact": true
+    },
+    {
+      "name": "PlayerRollSndCASAnimCB",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80027DF8",
+      "target_size": 52,
+      "compiled_size": 52,
+      "compiled_sha256": "d51f139af08c1bb26af598d9a467741837e2cdfdf2dd531bec6b6846d6098dd2",
+      "exact": true
+    },
+    {
+      "name": "InterfaceWeaponDisplayUpdate",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "address": "0x8003FDD0",
+      "target_size": 48,
+      "compiled_size": 48,
+      "compiled_sha256": "7e77228a053aa3c2ca4a6966b06d4a58e8d44b0a3c6e7208389645aa5753eb5f",
+      "exact": true
+    },
+    {
+      "name": "NPCFindGobjIDForGenerator",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo"
+      ],
+      "address": "0x8005EE00",
+      "target_size": 164,
+      "compiled_size": 164,
+      "compiled_sha256": "6bf56a7ccec5e943dfab38bc4bebea8b5a1cbfc59343e0895288c7f5f5d49d74",
+      "exact": true
+    },
+    {
+      "name": "SysSoundIsThisRightQuip",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x8006C9A0",
+      "target_size": 52,
+      "compiled_size": 52,
+      "compiled_sha256": "16f65b0a2aae1744ba8313d95395f195a7976bcbcd3f2b1553b5bbff7767e3ec",
+      "exact": true
+    },
+    {
+      "name": "iTextRemoveWindow",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80084B58",
+      "target_size": 128,
+      "compiled_size": 128,
+      "compiled_sha256": "49baabe2ea0fd71dee3c774784faf8d332d7f1e6a07ed6ac9942ebc37f3ba34b",
+      "exact": true
+    },
+    {
+      "name": "TextRemoveString",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80086018",
+      "target_size": 56,
+      "compiled_size": 56,
+      "compiled_sha256": "64bfafe86f846428cba78569a9a0c318d1bc17e8f0bab7736ed9fbfa36eaf1ac",
+      "exact": true
+    },
+    {
+      "name": "TextMoveString",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80086208",
+      "target_size": 76,
+      "compiled_size": 76,
+      "compiled_sha256": "cab7b13c997f6d80d9160b7eb0e22a19dd8c3c2e30561f8a1e06afb47826fa3c",
+      "exact": true
+    },
+    {
+      "name": "TextSetStringJustification",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80086254",
+      "target_size": 136,
+      "compiled_size": 136,
+      "compiled_sha256": "b700a15e0c12861193bc2c0bc0bca0a80011f6e60c31d4bb8d080ddb7df8efee",
+      "exact": true
+    },
+    {
+      "name": "sub_80094820",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80094820",
+      "target_size": 104,
+      "compiled_size": 104,
+      "compiled_sha256": "d9ae11031dbf5570c6a863abf41f6f98ed2852ce47e7c8fbebf1b62d90923294",
+      "exact": true
+    },
+    {
+      "name": "EGSDisplayFadeFull",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "address": "0x800CA718",
+      "target_size": 56,
+      "compiled_size": 56,
+      "compiled_sha256": "c7b197e7a037a0f3cbba0e9e12c783a294dfc45251126647d19e8f0162c98edb",
+      "exact": true
+    },
+    {
+      "name": "EGSDisplayReinitCameras",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800CCB40",
+      "target_size": 168,
+      "compiled_size": 168,
+      "compiled_sha256": "bbca51612e34a6528b1af3384e9d004c6d41a71367652ac92b8d2a675b783bec",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "fc5471e1450ab7d343e06539d97cb00566ab7f39da140b271f7b3efa02cbc327",
+    "source_digest": "021c35bb782a8d0eef712af01ad1a9d316e0174bb50df7b33485b3cf0399006f",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
