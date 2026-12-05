@@ -1408,6 +1408,11 @@ void ObjectSetLights(int32_t state)
     }
 }
 
+/* nullsub_15: retail 0x80062218, 8 bytes; empty routine (jr ra; nop). */
+void nullsub_15(void)
+{
+}
+
 /* LOSOverride: retail 0x800628C8, 80 bytes; prototype 0x80062B90 (SIPHON.MAP). */
 void LOSOverride(int32_t * vector)
 {

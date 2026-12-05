@@ -492,6 +492,7 @@ SF_API void LevelPlaySOLMovie(void);
 #ifndef SF_PS1_MATCHING
 int sf_host_sprintf_s(char *out, const char *format, const char *text); /* host stand-in for the PS1 sprintf call in LevelPlaySOLMovie */
 int sf_host_printf_s(const char *format, const char *text); /* host stand-in for the PS1 printf call in WhereIsThisFilePlease */
+int sf_host_sprintf6(char *out, const char *format, uint32_t a, uint32_t b, uint32_t c, uint32_t d); /* host stand-in for the PS1 sprintf calls in the pickup use-message strings */
 #endif
 SF_API void GameSysClearMoveRequests(void);
 SF_API int32_t PathGetVelocity(int16_t *path);

@@ -456,3 +456,156 @@ void SetSoundVolByNum(uint32_t bank, int16_t sound, int16_t value, int16_t durat
     if (bank < 16 && gVabBlock[bank] != 0)
         SetSoundVol(gVabBlock[bank], sound, value, duration, mode);
 }
+
+/* Retail MAIN 0x800C087C-0x800C4AC4 underscore/event routines. Names from prototype SIPHON.MAP. */
+
+/* PlayMusicUnderscoreVolPan: -2 keeps the stored level, -1 restores the record default. */
+void PlayMusicUnderscoreVolPan(void *block, int16_t id, int16_t volume, int16_t pan)
+{
+    SfUnderscoreRecord *records;
+
+    if (gPlayingMIDIUnderscore != 0)
+        StopMusicUnderscore();
+    records = ((SfUnderscoreBlock *)block)->records;
+    if (volume != -2)
+    {
+        if (volume == -1)
+            records[id].volume = records[id].default_volume;
+        else
+            records[id].volume = (uint8_t)volume;
+    }
+    if (pan != -2)
+    {
+        if (pan == -1)
+            records[id].pan = records[id].default_pan;
+        else
+            records[id].pan = pan;
+    }
+    ResetMIDICallback();
+    SetMIDIVolPan(records[id].volume, records[id].pan);
+    gPlayingMIDIUnderscore = records;
+    gPlayingMIDIUnderscoreBlock = block;
+    gUnderscoreID = id;
+    gMusicPaused = 0;
+    gMusicNumPaused = 0;
+    if (sub_800BFC68(block, id, records[id].volume, records[id].pan) == -1)
+        gMusicPaused = 1;
+}
+
+void StopMusicUnderscore(void)
+{
+    int32_t midi;
+    int32_t i;
+
+    if (gPlayingMIDIUnderscore == 0)
+        return;
+    if (gPlayingMIDIUnderscore[gUnderscoreID].state == -1)
+        return;
+    midi = FindMIDIByID(gPlayingMIDIUnderscore[gUnderscoreID].seq);
+    for (i = 0; i < ((SfMidiDescView *)SF_SOUND_PTR(gMIDIDesc[midi]))->sep_count; i++)
+        SsSepStop(gPlayingMIDIUnderscore[gUnderscoreID].seq, (int16_t)i);
+    gPlayingMIDIUnderscore = 0;
+}
+
+/* AdjustRunningMusicVol: the if/else call form (not a computed flag) gives the retail cross-jump. */
+void AdjustRunningMusicVol(void)
+{
+    int32_t midi;
+    int32_t i;
+    int16_t left;
+    int16_t right;
+
+    if (gPlayingMIDIUnderscore == 0)
+        return;
+    SetMIDIVolPan(gPlayingMIDIUnderscore[gUnderscoreID].volume, gPlayingMIDIUnderscore[gUnderscoreID].pan);
+    sub_800C34C0(gPlayingMIDIUnderscore[gUnderscoreID].volume, gPlayingMIDIUnderscore[gUnderscoreID].pan, &left, &right, gPlayingMIDIUnderscore[gUnderscoreID].mode);
+    midi = FindMIDIByID(gPlayingMIDIUnderscore[gUnderscoreID].seq);
+    if (midi != -1)
+    {
+        for (i = 0; i < ((SfMidiDescView *)SF_SOUND_PTR(gMIDIDesc[midi]))->sep_count; i++)
+            sub_800F7AFC(gPlayingMIDIUnderscore[gUnderscoreID].seq, (int16_t)i, left, right);
+    }
+    if (left == 0 && right == 0)
+        sub_800C0A78(1);
+    else
+        sub_800C0A78(0);
+}
+
+void SetLoopingVolume(SfLoopSound *sound, int16_t volume, int16_t pan)
+{
+    int16_t i;
+    int16_t voice;
+    int16_t left;
+    int16_t right;
+
+    for (i = 0; i < sound->voice_count; i++)
+    {
+        voice = (int16_t)GetVoiceFromField(sound->voice_field, i);
+        GetVoiceVolume(gVabBlock[sound->vab], sound->program, sound->tone + i, volume, pan, &left, &right);
+        SsUtSetDetVVol(voice, left, right);
+    }
+}
+
+/* NewSoundEvent: reuse a queued event with the same index/type/sound, else append one from the pool. */
+SfSoundEvent *NewSoundEvent(int16_t type, int32_t sound, int16_t index)
+{
+    SfSoundEvent *event;
+
+    if (gSEvent == 0)
+    {
+        gSEvent = &gEventQue[0];
+        gEventQue[0].next = 0;
+        gEventQue[0].type = type;
+        gEventQue[0].index = index;
+        gEventQue[0].sound = sound;
+        return gSEvent;
+    }
+    event = gSEvent;
+    if (event->index == index && event->type == type && event->sound == sound)
+        return event;
+    while (event->next != 0)
+    {
+        event = event->next;
+        if (event != 0 && event->index == index && event->type == type && event->sound == sound)
+            return event;
+    }
+    event->next = GetUnusedEvent();
+    if (event->next != 0)
+    {
+        event->next->next = 0;
+        event->next->type = type;
+        event->next->index = index;
+        event->next->sound = sound;
+    }
+    return event->next;
+}
+
+/* KillAllEventsForSound: settle pending volume (4), pan (3) and pitch (0) events of a type-1 tone. */
+void KillAllEventsForSound(void *block, int16_t index)
+{
+    SfSoundRecord *record;
+    SfSoundEvent *event;
+
+    record = SF_SOUND_PTR(index * 24 + ((SfSoundBlock *)block)->tones_address_04);
+    if ((record->flags & 0x1F) != 1)
+        return;
+    event = FindSoundEvent(4, (int32_t)(uintptr_t)block, index);
+    if (event != 0)
+    {
+        record->volume = (uint8_t)event->value;
+        RemoveSoundEvent(event);
+    }
+    event = FindSoundEvent(3, (int32_t)(uintptr_t)block, index);
+    if (event != 0)
+    {
+        record->pan = event->value;
+        RemoveSoundEvent(event);
+    }
+    event = FindSoundEvent(0, (int32_t)(uintptr_t)block, index);
+    if (event != 0)
+    {
+        record->pitch_hi = event->value >> 8;
+        record->pitch_lo = (uint8_t)event->value;
+        RemoveSoundEvent(event);
+    }
+}

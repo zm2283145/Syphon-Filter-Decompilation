@@ -98,7 +98,6 @@ void *gUserXACallback;
 int32_t gUserXACallbackFrame;
 int32_t gUserXACallbackData;
 void SsVoKeyOff(int32_t voice, int32_t note) { (void)voice; (void)note; main_b_calls++; }
-void KillAllEventsForSound(void *block, int16_t index) { (void)block; (void)index; main_b_calls++; }
 void SsSeqStop(int16_t seq) { (void)seq; main_b_calls++; }
 void SsSepStop(int16_t seq, int16_t sep) { (void)seq; (void)sep; main_b_calls++; }
 int32_t EGSFileAccess(SfFileR *file, uint32_t offset) { (void)file; (void)offset; main_b_calls++; return 0; }
@@ -231,7 +230,39 @@ int32_t EGSMathINT_VectorModulus(int32_t *vector, int32_t *output) { (void)vecto
 int16_t gCurrentMovieVol;
 int16_t gRevType;
 int32_t gHasCD;
-int32_t PlayMusicUnderscoreVolPan(void *block, int16_t a, int16_t b, int16_t c) { (void)block; (void)a; (void)b; (void)c; main_b_calls++; return 0; }
+/* Underscore/event state and dependencies of the verified sound_b.c and pickup.c bodies. */
+SfUnderscoreRecord *gPlayingMIDIUnderscore;
+void *gPlayingMIDIUnderscoreBlock;
+int16_t gUnderscoreID;
+int32_t gMusicPaused;
+int32_t gMusicNumPaused;
+SfSoundEvent *gSEvent;
+SfSoundEvent gEventQue[8];
+const char SfEgsanimSourceFile[12] = "s/egsanim.c";
+char SfEmptyString[1];
+char SfPluralSuffix[2] = "s";
+char *SfTakeAmmoFormat;
+char *SfTakenText;
+static SfSoundEvent *sf_test_unused_event;
+SF_TEST_EXPORT void sf_test_main_b_set_unused_event(SfSoundEvent *event) { sf_test_unused_event = event; }
+SfSoundEvent *GetUnusedEvent(void) { main_b_calls++; return sf_test_unused_event; }
+void GetVoiceVolume(uint32_t vab, int32_t program, int16_t tone, int16_t volume, int16_t pan, int16_t *left, int16_t *right)
+{
+    (void)vab; (void)program; (void)tone; main_b_calls++;
+    *left = volume;
+    *right = pan;
+}
+void SsUtSetDetVVol(int16_t voice, int16_t left, int16_t right) { (void)voice; (void)left; (void)right; main_b_calls++; }
+void sub_800C34C0(int32_t volume, int32_t pan, int16_t *left, int16_t *right, int32_t mode)
+{
+    (void)mode; main_b_calls++;
+    *left = (int16_t)volume;
+    *right = (int16_t)pan;
+}
+void sub_800F7AFC(int16_t seq, int16_t sep, int16_t left, int16_t right) { (void)seq; (void)sep; (void)left; (void)right; main_b_calls++; }
+void sub_800C0A78(int32_t muted) { (void)muted; main_b_calls++; }
+int16_t sub_800BFC68(void *block, int16_t id, int32_t volume, int16_t pan) { (void)block; (void)id; (void)volume; (void)pan; main_b_calls++; return 0; }
+char *sub_8008B668(int16_t item, uint8_t named, uint8_t plural) { (void)item; (void)named; (void)plural; main_b_calls++; return SfEmptyString; }
 int32_t EGSGeometry_GetBoundingBox(void *a, void *b, int32_t *box) { (void)a; (void)b; (void)box; main_b_calls++; return 0; }
 void *FindSoundEvent(int32_t a, int32_t b, int32_t c) { (void)a; (void)b; (void)c; main_b_calls++; return 0; }
 int32_t RemoveSoundEvent(void *event) { (void)event; main_b_calls++; return 0; }

@@ -9041,6 +9041,111 @@
       "size": 236,
       "compiler": "gcc-2.7.2-psx",
       "target_sha256": "5240f5a157319d600fba9881fb18be66bc64ca8b72dd22153b9245cc65fc93c6"
+    },
+    {
+      "name": "EGSAnimShowDetailDef",
+      "address": "0x800D8F60",
+      "size": 116,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "0ad1415d3a4afe574ebd8dc9567580a0163f0f28a7f3ff05555456c0d9a825fe"
+    },
+    {
+      "name": "PickupGetData",
+      "address": "0x8008C844",
+      "size": 188,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "f9247d64b9c4319b37a486be14193a366c4f4e132bbfacae02587f9723ad4fa4"
+    },
+    {
+      "name": "StringObjectiveObjectsRemaining2",
+      "address": "0x8008BAB8",
+      "size": 116,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "81857aeaa654c92bc5c75b7205dc7a54c79627b7ce4e011615fdb84a4faa372c"
+    },
+    {
+      "name": "StringTakeAmmoMsg",
+      "address": "0x8008B718",
+      "size": 176,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "db501b412c4762965fbdf452fe7e3815878e46cdcf80dc098fc9e22c6b0831b9",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "nullsub_15",
+      "address": "0x80062218",
+      "size": 8,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1"
+    },
+    {
+      "name": "StopMusicUnderscore",
+      "address": "0x800C0C74",
+      "size": 216,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "f08eaea9f478c11fee4bbcfdc12eeed2e527e4dbf29ded43d86be3a618d72faf",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "KillAllEventsForSound",
+      "address": "0x800C49DC",
+      "size": 232,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "33ad7571f0d62435a5d8bf85960504ee3303df0c330ced77310f8bc8c678389e",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "SetLoopingVolume",
+      "address": "0x800C30EC",
+      "size": 252,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "83685b58f2485cd5e86e14ecdafea549ca8218185d18486e0c53f3c36459900d",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "AdjustRunningMusicVol",
+      "address": "0x800C0D4C",
+      "size": 356,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "639290c035cc991ea555365bf539956a55238df44d199ec35baec7d8be57710a",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "PlayMusicUnderscoreVolPan",
+      "address": "0x800C087C",
+      "size": 408,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "932032f9b637bfb81cee562c78948784519901b5a53b6b5d90ccb3170e8ccf1b",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "NewSoundEvent",
+      "address": "0x800C46F0",
+      "size": 348,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "3cd1c1fb88ebf41fb53a1bfe82dc8fbe0978f2526a19dc92b78d8a43bf7b35e2",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -10912,6 +11017,46 @@
       "address": "0x800861AC",
       "prototype": "0x80085118",
       "status": "SIPHON.MAP callee. Replaces the sound flag on a validated text handle."
+    },
+    {
+      "name": "sub_8008B668",
+      "address": "0x8008B668",
+      "status": "unverified dependency. Retail callee of StringTakeAmmoMsg; returns the ammo-kind text for an item."
+    },
+    {
+      "name": "GetVoiceVolume",
+      "address": "0x800C31E8",
+      "status": "unverified dependency. Retail callee of SetLoopingVolume; prototype SIPHON.MAP name at the matching relative position."
+    },
+    {
+      "name": "SsUtSetDetVVol",
+      "address": "0x800F9F40",
+      "status": "unverified dependency. PsyQ libsnd SsUtSetDetVVol, called by SetLoopingVolume."
+    },
+    {
+      "name": "sub_800C34C0",
+      "address": "0x800C34C0",
+      "status": "unverified dependency. Retail callee of AdjustRunningMusicVol; converts volume/pan to left/right levels."
+    },
+    {
+      "name": "sub_800F7AFC",
+      "address": "0x800F7AFC",
+      "status": "unverified dependency. Retail callee of AdjustRunningMusicVol; applies per-separator sequence volume."
+    },
+    {
+      "name": "sub_800C0A78",
+      "address": "0x800C0A78",
+      "status": "unverified dependency. Retail callee of AdjustRunningMusicVol; toggles music pause state."
+    },
+    {
+      "name": "sub_800BFC68",
+      "address": "0x800BFC68",
+      "status": "unverified dependency. Retail callee of PlayMusicUnderscoreVolPan; starts the underscore sequence."
+    },
+    {
+      "name": "GetUnusedEvent",
+      "address": "0x800C4910",
+      "status": "unverified dependency. Retail callee of NewSoundEvent; prototype SIPHON.MAP name. Returns a free gEventQue slot."
     }
   ],
   "global_pointer": "0x80115C68",
@@ -14727,6 +14872,78 @@
       "size": 2,
       "access_width": 2,
       "status": "Authored halfword view in the queued XA state. The callback resets all three halfwords to -1."
+    },
+    {
+      "name": "SfEgsanimSourceFile",
+      "address": "0x80013900",
+      "size": 12,
+      "status": "Assert file string passed by EGSAnimShowDetailDef. Authored access view only; no original declaration, allocation or data matching claim."
+    },
+    {
+      "name": "SfEmptyString",
+      "address": "0x80116140",
+      "size": 1,
+      "status": "Empty string selected by the pickup use-message formatters. Authored access view only; no original declaration, allocation or data matching claim."
+    },
+    {
+      "name": "SfPluralSuffix",
+      "address": "0x80116378",
+      "size": 2,
+      "status": "Plural suffix string selected by the pickup use-message formatters. Authored access view only; no original declaration, allocation or data matching claim."
+    },
+    {
+      "name": "SfTakeAmmoFormat",
+      "address": "0x80116150",
+      "size": 4,
+      "status": "Format pointer loaded by StringTakeAmmoMsg. Authored access view only; no original declaration, allocation or data matching claim."
+    },
+    {
+      "name": "SfTakenText",
+      "address": "0x80116170",
+      "size": 4,
+      "status": "Trailing text pointer loaded by StringTakeAmmoMsg. Authored access view only; no original declaration, allocation or data matching claim."
+    },
+    {
+      "name": "gPlayingMIDIUnderscore",
+      "address": "0x801163C4",
+      "size": 4,
+      "status": "Prototype MAP 0x8010FD28 maps to retail by relative sound-state layout. Authored access view only; no original declaration, allocation or data matching claim."
+    },
+    {
+      "name": "gPlayingMIDIUnderscoreBlock",
+      "address": "0x801163C8",
+      "size": 4,
+      "status": "Prototype MAP 0x8010FD2C maps to retail by relative sound-state layout. Authored access view only; no original declaration, allocation or data matching claim."
+    },
+    {
+      "name": "gUnderscoreID",
+      "address": "0x801163CC",
+      "size": 2,
+      "status": "Prototype MAP 0x8010FD30 maps to retail by relative sound-state layout. Authored access view only; no original declaration, allocation or data matching claim."
+    },
+    {
+      "name": "gMusicPaused",
+      "address": "0x801163D0",
+      "size": 4,
+      "status": "Prototype MAP 0x8010FD34 maps to retail by relative sound-state layout. Authored access view only; no original declaration, allocation or data matching claim."
+    },
+    {
+      "name": "gMusicNumPaused",
+      "address": "0x801163D4",
+      "size": 4,
+      "status": "Prototype MAP 0x8010FD38 maps to retail by relative sound-state layout. Authored access view only; no original declaration, allocation or data matching claim."
+    },
+    {
+      "name": "gSEvent",
+      "address": "0x801163F0",
+      "size": 4,
+      "status": "Prototype MAP 0x8010FD54 maps to retail by relative sound-state layout. Authored access view only; no original declaration, allocation or data matching claim."
+    },
+    {
+      "name": "gEventQue",
+      "address": "0x80135E20",
+      "size": 224,
+      "status": "Retail address inferred from the GetUnusedEvent pool base (8 x 28-byte events). Authored access view only; no original declaration, allocation or data matching claim."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

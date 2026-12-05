@@ -70,6 +70,7 @@ typedef struct SfAnimDetail {
 typedef struct SfAnimDetailOwner {
     uint8_t unknown_00[32];
     void *box;
+    void *detail_box; /* AUTHORED name: EGSAnimShowDetailDef box source (+36) */
 } SfAnimDetailOwner;
 
 typedef struct SfFrameLink {
@@ -271,7 +272,7 @@ int32_t EGSFrameCreateWithNode(void **frame, void *a1);
 int32_t EGSGeometryINT_GetDistancePointToPoint(const int32_t *a, const int32_t *b, int32_t *distance);
 int32_t EGSGeometryINT_GetXZDistancePoint2Point(const int32_t *a, const int32_t *b, int32_t *distance);
 /* Batch 5-6 views and callees. */
-int32_t PlayMusicUnderscoreVolPan(void *block, int16_t a, int16_t b, int16_t c);
+void PlayMusicUnderscoreVolPan(void *block, int16_t id, int16_t volume, int16_t pan);
 int32_t EGSGeometry_GetBoundingBox(void *a, void *b, int32_t *box);
 int32_t EGSGeometry_IsIntersectPoint2UnrotBox(void *p, int32_t *box, void *a2, void *a3);
 int32_t EGSGeometry_IsIntersectXZPoint2UnrotBox(const int32_t *p, const int32_t *box, int32_t margin, uint8_t *hit);
@@ -894,6 +895,80 @@ SfRotAngles *ApplyMatrixSV(SfMatrix32 *matrix, SfRotAngles *input, SfRotAngles *
 SfMatrix32 *ScaleMatrix(SfMatrix32 *matrix, SfRotVec *scale);
 SF_API int32_t EGSGeometry_GetBoxPoints(int32_t *box, SfRotAngles *points, SfMatrix32 *matrix);
 SF_API int32_t EGSDisplayDeleteAnim(uint8_t *display, uint8_t *animation);
+
+/* MIDI underscore and sound-event views (authored layouts; retail access offsets only). */
+typedef struct SfUnderscoreRecord {
+    uint8_t unknown_00[3];
+    uint8_t seq;            /* +3 */
+    int8_t state;           /* +4, -1 = idle */
+    uint8_t unknown_05[4];
+    uint8_t volume;         /* +9 */
+    int16_t pan;            /* +10 */
+    uint8_t default_volume; /* +12 */
+    uint8_t unknown_0d;
+    int16_t default_pan;    /* +14 */
+    uint8_t unknown_10[2];
+    uint8_t mode;           /* +18 */
+    uint8_t unknown_13[5];
+} SfUnderscoreRecord;
+typedef struct SfUnderscoreBlock { uint8_t unknown_00[4]; SfUnderscoreRecord *records; } SfUnderscoreBlock;
+typedef struct SfMidiDescView { uint8_t unknown_00[6]; int16_t sep_count; } SfMidiDescView;
+typedef struct SfSoundRecord {
+    uint16_t flags;   /* low 5 bits: tone kind */
+    uint8_t unknown_02[5];
+    uint8_t pitch_hi; /* +7 */
+    uint8_t pitch_lo; /* +8 */
+    uint8_t volume;   /* +9 */
+    uint16_t pan;     /* +10 */
+    uint8_t unknown_0c[12];
+} SfSoundRecord;
+typedef struct SfSoundEvent {
+    int16_t type;
+    int16_t index;
+    int32_t sound;
+    uint8_t unknown_08[8];
+    uint16_t value;   /* +16 */
+    uint8_t unknown_12[6];
+    struct SfSoundEvent *next; /* +24 on PS1 */
+} SfSoundEvent;
+typedef struct SfLoopSound {
+    uint8_t unknown_00[2];
+    uint8_t vab;          /* +2 */
+    uint8_t unknown_03[2];
+    uint8_t program;      /* +5 */
+    uint8_t tone;         /* +6 */
+    uint8_t unknown_07[9];
+    int8_t voice_count;   /* +16 */
+    uint8_t unknown_11[3];
+    int32_t voice_field;  /* +20 */
+} SfLoopSound;
+extern SfUnderscoreRecord *gPlayingMIDIUnderscore;
+extern void *gPlayingMIDIUnderscoreBlock;
+extern int16_t gUnderscoreID;
+extern int32_t gMusicPaused;
+extern int32_t gMusicNumPaused;
+extern SfSoundEvent *gSEvent;
+extern SfSoundEvent gEventQue[8];
+void StopMusicUnderscore(void);
+void AdjustRunningMusicVol(void);
+void SetLoopingVolume(SfLoopSound *sound, int16_t volume, int16_t pan);
+SfSoundEvent *NewSoundEvent(int16_t type, int32_t sound, int16_t index);
+SfSoundEvent *GetUnusedEvent(void);
+void GetVoiceVolume(uint32_t vab, int32_t program, int16_t tone, int16_t volume, int16_t pan, int16_t *left, int16_t *right);
+void SsUtSetDetVVol(int16_t voice, int16_t left, int16_t right);
+void sub_800C34C0(int32_t volume, int32_t pan, int16_t *left, int16_t *right, int32_t mode);
+void sub_800F7AFC(int16_t seq, int16_t sep, int16_t left, int16_t right);
+void sub_800C0A78(int32_t muted);
+int16_t sub_800BFC68(void *block, int16_t id, int32_t volume, int16_t pan);
+int32_t EGSAnimShowDetailDef(SfAnimDetail *detail);
+extern const char SfEgsanimSourceFile[]; /* AUTHORED: "s/egsanim.c" assert file string */
+extern char SfEmptyString[];   /* AUTHORED: "" */
+extern char SfPluralSuffix[];  /* AUTHORED: "s" */
+extern char *SfTakeAmmoFormat; /* AUTHORED: StringTakeAmmoMsg format pointer */
+extern char *SfTakenText;      /* AUTHORED: StringTakeAmmoMsg trailing text pointer */
+char *sub_8008B668(int16_t item, uint8_t named, uint8_t plural);
+int32_t StringTakeAmmoMsg(char *output, int16_t count, int16_t item, uint8_t named, uint8_t plural);
+uint8_t PickupGetData(int16_t *pickup);
 #ifdef SF_PS1_MATCHING
 extern int abs(int value);
 #define sfModulusAbs(x) abs(x)

@@ -16,6 +16,16 @@ int32_t EGSAnimHideDetailDef(SfAnimDetail *detail)
     return EGSAnimInitBox(detail->owner, detail->owner->box);
 }
 
+int32_t EGSAnimShowDetailDef(SfAnimDetail *detail)
+{
+    SfAnimDetailOwner *owner = detail->owner;
+
+    if (owner->detail_box == 0)
+        EGSDebugAssert(1, 0, SfEgsanimSourceFile, 419);
+    detail->flags |= 4;
+    return EGSAnimInitBox(owner, owner->detail_box);
+}
+
 void EGSDisplayGetLoad(uint16_t *c, uint16_t *g, uint16_t *p, char **error)
 {
     *c = gLoadC;

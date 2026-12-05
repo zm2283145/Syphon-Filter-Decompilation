@@ -776,6 +776,17 @@ int sf_host_sprintf_s(char *out, const char *format, const char *text)
     args[2] = (uint32_t)(uintptr_t)text;
     return (int)sf_draft_call(0x800EC924u, 3u, args);
 }
+int sf_host_sprintf6(char *out, const char *format, uint32_t a, uint32_t b, uint32_t c, uint32_t d)
+{
+    uint32_t args[6];
+    args[0] = (uint32_t)(uintptr_t)out;
+    args[1] = (uint32_t)(uintptr_t)format;
+    args[2] = a;
+    args[3] = b;
+    args[4] = c;
+    args[5] = d;
+    return (int)sf_draft_call(0x800EC924u, 6u, args);
+}
 void SysPlayMovie(void *request)
 {
     uint32_t args[1];
