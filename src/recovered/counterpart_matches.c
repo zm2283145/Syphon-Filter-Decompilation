@@ -4729,6 +4729,8 @@ void InterfaceSetSniperDoodads(int32_t angle, int32_t pitch, int32_t zoom)
         SfSniperZoom = zoom;
         SfSniperZoomShown = 0;
     }
+#undef SF_TIS_TICK
+#undef SF_TIS_RECORDS
 }
 #undef SF_ISD_WIDTH
 #undef SF_ISD_HEIGHT
@@ -5357,4 +5359,208 @@ void ParticleDisplayPolyFlat4(uint8_t *group)
 #undef SfGlowOriginY
 #undef SfGlowOriginX
 #endif
+}
+
+/* 0x80050ED8: ParticleHitSnow (prototype MAP name). Spawns a burst of
+ * snow flecks and a fading puff at the hit point; class-3 models get the
+ * larger burst. Reconstructed from the US retail code (which drops the
+ * prototype's floor-height test and parks the first burst 32 units above
+ * the hit) with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the
+ * author's permission) as orientation. The mask and direction vectors are
+ * compiler-generated .rodata copies. */
+void *ParticleHitSnow(int32_t id, int32_t *pos, int32_t unused)
+{
+    typedef struct SfSnowVec { int32_t x, y, z, pad; } SfSnowVec;
+    typedef struct SfSnowGroup { uint8_t pad_00[26]; int16_t wind; int16_t floor; uint8_t pad_1e[5]; uint8_t kind; uint8_t pad_24[8]; int32_t update; int32_t draw; } SfSnowGroup;
+    extern int32_t gParticleSmokeSize;
+#ifndef SF_PS1_MATCHING
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+    extern SfLevelModelRecord20 *gameObjectsModelInfo;
+#endif
+    extern void ParticleInitEmitterMask(const int32_t *origin, const int32_t *mask);
+    extern void ParticleInitLifeColor(uint32_t life, uint32_t color);
+    extern void ParticleInitLifeColorFade(int32_t life, uint32_t color);
+    extern uint8_t *ParticlePoolAllocate(int32_t count, int32_t flags);
+    extern void ParticleStart(uint8_t *group, int32_t count);
+    int32_t big = 0;
+    SfSnowVec mask = { 7, 7, 7, 0 };
+    SfSnowVec dir = { 0, 4096, 0, 0 };
+    SfSnowVec *pMask = &mask;
+    SfSnowVec *pDir = &dir;
+    int32_t speed;
+    int32_t count;
+    SfSnowGroup *g;
+
+    (void)unused;
+    if (id != 666) {
+        big = gameObjectsModelInfo[gameObjectsInfo[id].definition_00].class_00 == 3;
+    }
+    ParticleInitEmitterPoint((const SfOffset4 *)pos);
+    ParticleInitLifeColor(16, 0xA08282);
+    gParticleSmokeSize = 0x692;
+    speed = big + 3;
+    ParticleInitDirection((const SfVector3 *)pDir, 0x1FFF, speed);
+    count = big * 8 + 8;
+    g = (SfSnowGroup *)ParticlePoolAllocate(count, 0);
+    if (g != 0) {
+        g->kind = 3;
+        g->floor = pos[1] - 32;
+        g->wind = -0x1000;
+        g->update = 7;
+        g->draw = 3;
+        ParticleStart((uint8_t *)g, count);
+    }
+    ParticleInitEmitterMask(pos, (const int32_t *)pMask);
+    gParticleSmokeSize = 0x630;
+    ParticleInitDirection((const SfVector3 *)pDir, 0x1FFF, speed);
+    ParticleInitLifeColorFade(4, 0xFFFFFF);
+    g = (SfSnowGroup *)ParticlePoolAllocate(count, 0);
+    if (g != 0) {
+        g->kind = 3;
+        g->update = 7;
+        g->floor = 0;
+        g->wind = 0;
+        g->draw = 3;
+        ParticleStart((uint8_t *)g, count);
+    }
+    return g;
+}
+
+/* 0x8006075C: NPCDoAction (prototype MAP name). Per-frame NPC action
+ * step: refreshes the shared view origin from the model matrix, runs the
+ * NPC action helpers for live, non-tasered NPCs, and ages the two NPC
+ * counter bytes. Reconstructed from US retail with MrSapps/UnfilteredSyphon
+ * (upstream 8950f27, used with the author's permission) as orientation. */
+void NPCDoAction(uint8_t *gobj)
+{
+    typedef struct SfNdaVec { int32_t vx, vy, vz, pad; } SfNdaVec;
+    typedef struct SfNdaMatrix { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfNdaMatrix;
+#ifdef SF_PS1_MATCHING
+    extern SfNdaVec sfNdaOrigin[] __asm__("SfNpcViewOrigin");
+#define SF_NDA_ORIGIN sfNdaOrigin[0]
+    extern int16_t sfNdaTaser[] __asm__("gTaserGobjID");
+    extern int32_t sfNdaPathInfo[] __asm__("pathInfo");
+#define SF_NDA_TASER sfNdaTaser[0]
+#define SF_NDA_PATH_INFO sfNdaPathInfo
+#else
+    extern int32_t gTaserGobjID;
+    extern uint8_t *pathInfo;
+#define SF_NDA_TASER ((int16_t)gTaserGobjID)
+#define SF_NDA_PATH_INFO ((int32_t *)(void *)&pathInfo)
+    extern int32_t *sf_host_npc_view_origin(void);
+#define SF_NDA_ORIGIN (*(SfNdaVec *)(void *)sf_host_npc_view_origin())
+#endif
+    extern int32_t LevelGetPathInfo(int32_t index, int32_t *first, int32_t *second);
+    extern void sub_8005DE18(uint8_t *gobj);
+    extern void sub_80062220(uint8_t *gobj);
+    extern void sub_80066F90(uint8_t *gobj);
+    extern void sub_80058BC0(int32_t id);
+#ifndef SF_PS1_MATCHING
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+    extern SfLevelModelRecord20 *gameObjectsModelInfo;
+#endif
+    uint8_t *npc = *(uint8_t **)(gobj + 28);
+    int32_t path;
+
+    LevelGetPathInfo(*(int16_t *)(gobj + 2), &path, SF_NDA_PATH_INFO);
+    SF_NDA_ORIGIN.vx = (*(SfNdaMatrix **)(*(uint8_t **)(gobj + 8) + 12))->t[0];
+    SF_NDA_ORIGIN.vy = (*(SfNdaMatrix **)(*(uint8_t **)(gobj + 8) + 12))->t[1];
+    SF_NDA_ORIGIN.vz = (*(SfNdaMatrix **)(*(uint8_t **)(gobj + 8) + 12))->t[2];
+    SF_NDA_ORIGIN.vy = -SF_NDA_ORIGIN.vy;
+    if (npc != 0 && (*(uint32_t *)(npc + 32) & 0x200)) {
+        if ((*(int16_t **)(gobj + 24))[4] > 0 && *(int16_t *)(gobj + 2) != SF_NDA_TASER) {
+            sub_8005DE18(gobj);
+            sub_80062220(gobj);
+            if (*(int16_t *)(gobj + 2) != 666
+                && gameObjectsModelInfo[gameObjectsInfo[*(int16_t *)(gobj + 2)].definition_00].class_00 == 92) {
+                sub_80066F90(gobj);
+            }
+        }
+        if (*(uint32_t *)(npc + 32) & 4) {
+            sub_80058BC0(*(int16_t *)(gobj + 2));
+        }
+        if (npc[79] < 255) {
+            npc[79]++;
+        }
+        if (npc[78] != 0) {
+            npc[78]--;
+        }
+    }
+#undef SF_NDA_TASER
+#undef SF_NDA_PATH_INFO
+#undef SF_NDA_ORIGIN
+}
+
+/* 0x80069980: DamageDeathCAS (prototype MAP name). CAS death hook: marks
+ * health -1, clears the player's armour and sniper mode, and re-shows the
+ * detail model unless the state byte is 1 or 2. Reconstructed from US
+ * retail, which drops the prototype's pickup drop, with
+ * MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's
+ * permission) as orientation. */
+void DamageDeathCAS(int16_t id, int32_t action)
+{
+#ifdef SF_PS1_MATCHING
+    extern int32_t sfDdcPlayer[] __asm__("gPlayerOffset");
+    extern uint32_t sfDdcSniper[] __asm__("gSniperMode");
+#define SF_DDC_PLAYER sfDdcPlayer[0]
+#define SF_DDC_SNIPER sfDdcSniper[0]
+#else
+    extern int32_t gPlayerOffset;
+#define SF_DDC_PLAYER gPlayerOffset
+#define SF_DDC_SNIPER gSniperMode
+#endif
+    extern uint32_t sf_lower_sniper_mode_request(uint32_t enabled);
+#ifndef SF_PS1_MATCHING
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+#endif
+    uint8_t *gobj = *(uint8_t **)((uint8_t *)&gameObjectsInfo[id] + 52);
+    int32_t player = SF_DDC_PLAYER;
+
+    (void)action;
+    (*(int16_t **)(gobj + 24))[4] = -1;
+    if (id == player) {
+        uint32_t sniper = SF_DDC_SNIPER;
+
+        (*(int16_t **)(gobj + 24))[3] = 0;
+        if (sniper) {
+            sf_lower_sniper_mode_request(0);
+        }
+    }
+    if ((uint32_t)(gobj[34] - 1) >= 2 && ((*(uint8_t **)(gobj + 8))[10] & 8)) {
+        EGSAnimShowDetailDef(*(SfAnimDetail **)(gobj + 8));
+    }
+#undef SF_DDC_PLAYER
+#undef SF_DDC_SNIPER
+}
+
+/* 0x80086104: TextIsStringShowing (prototype MAP name). True while the
+ * handle's serial still owns its text record and the record has not
+ * expired. Reconstructed from US retail (no prototype +8 grace ticks) with
+ * MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's
+ * permission) as orientation. */
+int32_t TextIsStringShowing(uint16_t id)
+{
+#ifdef SF_PS1_MATCHING
+    extern uint32_t sfTisTick[] __asm__("gSystemTick");
+#define SF_TIS_TICK sfTisTick[0]
+#define SF_TIS_RECORDS sf_text_string_records
+#else
+    extern uint32_t gSystemTick[];
+#define SF_TIS_TICK gSystemTick[0]
+#define SF_TIS_RECORDS ((uint8_t *)sf_draft_guest_ptr(SF_TEXT_RECORD_BASE))
+#endif
+    uint8_t *record;
+    int32_t showing;
+
+    if (id != 0xFFFF) {
+        record = SF_TIS_RECORDS + (uint8_t)id * 28;
+        showing = record[21] == (id >> 8);
+        if (*(uint32_t *)(record + 8) != (uint32_t)-1) {
+            showing &= SF_TIS_TICK < *(uint32_t *)(record + 8);
+        }
+    } else {
+        showing = 0;
+    }
+    return showing;
+#undef SF_TIS_TICK
 }

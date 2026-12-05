@@ -332,14 +332,6 @@ void FriendlyInit(void)
 {
     (void)sf_draft_call(0x80087B10u, 0u, 0);
 }
-void ParticleHitSnow(void * a0, void * a1, int32_t a2)
-{
-    uint32_t args[3];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    (void)sf_draft_call(0x80050ED8u, 3u, args);
-}
 void TextRemoveString(int32_t a0)
 {
     uint32_t args[1];

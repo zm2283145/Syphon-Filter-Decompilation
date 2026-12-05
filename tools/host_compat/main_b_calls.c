@@ -507,6 +507,7 @@ int32_t ParticleUpdateMovement(uint8_t *group, void *particle) { (void)group; (v
 int32_t npcVisibilityDistance;
 int32_t gPlayerFlashlight;
 int32_t SfNpcViewOrigin[4];
+int32_t *sf_host_npc_view_origin(void) { return SfNpcViewOrigin; }
 int32_t TargetViewConeCheck(int32_t id, void *origin, void *dir, int32_t range, int32_t cone, void *eye) { (void)id; (void)origin; (void)dir; (void)range; (void)cone; (void)eye; return 0; }
 
 uint32_t SfSniperZoomBars[72];
@@ -535,8 +536,7 @@ uint16_t TextAddString(uint8_t window, char *text, int32_t time, int32_t flags)
     return 0;
 }
 
-int32_t TextIsStringShowing(uint16_t id)
-{
-    (void)id;
-    return 0;
-}
+void sub_8005DE18(uint8_t *gobj) { (void)gobj; main_b_calls++; }
+void sub_80062220(uint8_t *gobj) { (void)gobj; main_b_calls++; }
+void sub_80066F90(uint8_t *gobj) { (void)gobj; main_b_calls++; }
+void sub_80058BC0(int32_t id) { (void)id; main_b_calls++; }

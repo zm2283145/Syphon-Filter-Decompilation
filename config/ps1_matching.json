@@ -10143,6 +10143,58 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "ParticleHitSnow",
+      "address": "0x80050ED8",
+      "size": 524,
+      "target_sha256": "bb5a735075a1c17d010c847c00143e7df59b1de2dfc076fb4190cca23dfc40c1",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo"
+      ],
+      "rodata": {
+        "address": "0x80011F70",
+        "size": 32,
+        "target_sha256": "0449747529266d8dbcb350e264ff84a9526702810beae477d9fc7699ecbc823c"
+      }
+    },
+    {
+      "name": "NPCDoAction",
+      "address": "0x8006075C",
+      "size": 432,
+      "target_sha256": "4c14d2c8b66121ce1e6815a9a9fa69a45edaf6f1d0e9c08e0e4e4fe1066fc2b0",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo"
+      ]
+    },
+    {
+      "name": "DamageDeathCAS",
+      "address": "0x80069980",
+      "size": 192,
+      "target_sha256": "c69c95cb3c58c3ead0bde724bb62974fd1b78ce069cd2164dd69a19f6cc1f7cc",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo"
+      ]
+    },
+    {
+      "name": "TextIsStringShowing",
+      "address": "0x80086104",
+      "size": 104,
+      "target_sha256": "f4700ae0f7527394f1ee80f8aab81d211742af13ee0b0039fbff663b4c3fc7a6",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -11245,11 +11297,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "ParticleHitSnow",
-      "address": "0x80050ED8",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "TextRemoveString",
       "address": "0x80086018",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -12201,12 +12248,24 @@
       "address": "0x8008582C"
     },
     {
-      "name": "TextIsStringShowing",
-      "address": "0x80086104"
-    },
-    {
       "name": "sub_800CDBC8",
       "address": "0x800CDBC8"
+    },
+    {
+      "name": "sub_8005DE18",
+      "address": "0x8005DE18"
+    },
+    {
+      "name": "sub_80062220",
+      "address": "0x80062220"
+    },
+    {
+      "name": "sub_80066F90",
+      "address": "0x80066F90"
+    },
+    {
+      "name": "sub_80058BC0",
+      "address": "0x80058BC0"
     }
   ],
   "global_pointer": "0x80115C68",
