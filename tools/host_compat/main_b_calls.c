@@ -577,6 +577,11 @@ void sub_8004FBA0(int32_t owner, int32_t *position, int32_t radius, uint32_t col
     main_b_calls++;
 }
 
+/* Round 45 stand-ins */
+uint16_t D_8010C898[22] = {100, 100, 100, 100, 100, 100, 100, 150, 150, 150, 150, 150, 150, 150, 200, 200, 200, 200, 200, 200, 100, 0};
+uint8_t SfNpcLiveCountSide0;
+uint8_t SfNpcLiveCountSide1;
+
 /* Round 44 stand-ins */
 int8_t mExciteLevelModTable[12] = {10, 6, 6, 6, 10, 0, 1, 25, 25, 75, 25, 0};
 

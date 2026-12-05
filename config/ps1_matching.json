@@ -10873,6 +10873,18 @@
         "--absolute-externs=gameObjectsInfo",
         "--expand-div"
       ]
+    },
+    {
+      "name": "NPCCreateGenerator",
+      "address": "0x8005F204",
+      "size": 904,
+      "target_sha256": "1a3663b153718d5c37011ceb568e60f015d5f0d50f8f9d7803021f7f3298ddcc",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSniperMode"
+      ]
     }
   ],
   "external_functions": [
@@ -18460,6 +18472,30 @@
       "size": 12,
       "access_width": 1,
       "identity_evidence": "Prototype SIPHON.MAP name; byte-table reads in SoundProcessThreat (src/data/m_excite_level_mod_table.c owns the data)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "D_8010C898",
+      "address": "0x8010C898",
+      "size": 44,
+      "access_width": 2,
+      "identity_evidence": "Per-level NPC health halfword table read in NPCCreateGenerator (src/data/data_data_8010_c714.c owns the data)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfNpcLiveCountSide0",
+      "address": "0x801167B8",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored name: unnamed small-data static (prototype 0x80110158) counting live active NPCs with nameMsgId bit 0 clear; gp-relative byte read in NPCCreateGenerator",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfNpcLiveCountSide1",
+      "address": "0x801167BC",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored name: unnamed small-data static (prototype 0x8011015C) counting live active NPCs with nameMsgId bit 0 set; gp-relative byte read in NPCCreateGenerator",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

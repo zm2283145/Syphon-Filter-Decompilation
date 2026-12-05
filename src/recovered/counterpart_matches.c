@@ -10296,3 +10296,127 @@ void SoundProcessThreat(uint8_t *player)
 #undef sfExciteMod
 #endif
 }
+
+/* 0x8005F204: NPCCreateGenerator (prototype and demo MAP name). Spawns a generator NPC into a gameObjectsInfo slot: records the path and model, chooses the spawn kind by level (level 14 rolls rand() between 6 and 8), and for side-0/side-1 generator types caps levels 0, 14 and 15 by the live per-side NPC counts before setting the path start, with retail-only level 15 kinds 16 and 10. Type 3 spawns an elite with 500 health. It then links the model animation, applies the per-level health from D_8010C898, initialises the NPC and activates it with the sniper camera when a scope weapon is up. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+int32_t NPCCreateGenerator(uint8_t *gen, int32_t id, int32_t path, int32_t variant)
+{
+#ifdef SF_PS1_MATCHING
+    extern uint8_t *sfNcgObjects[] __asm__("gameObjectsInfo");
+    extern uint8_t *sfNcgModels[] __asm__("gameObjectsModelInfo");
+    extern int16_t sfNcgLevel[] __asm__("gSysInfo");
+    extern uint16_t sfNcgHealth[] __asm__("D_8010C898");
+    extern int32_t sfNcgWeapon[] __asm__("gCurrentWeapon");
+    extern void *sfNcgSniperCam[] __asm__("gSniperCam");
+    extern void **sfNcgCamera[] __asm__("gCamera");
+    extern void sfNcgActivate(uint8_t *gobj, void *camera, void *sniper) __asm__("GSActivateGameObject");
+#define SF_NCG_OBJECTS sfNcgObjects[0]
+#define SF_NCG_MODELS sfNcgModels[0]
+#define SF_NCG_LEVEL sfNcgLevel[0]
+#define SF_NCG_HEALTH sfNcgHealth
+#define SF_NCG_WEAPON sfNcgWeapon[0]
+#define SF_NCG_SNIPER_CAM sfNcgSniperCam[0]
+#define SF_NCG_ACTIVATE(o, s) sfNcgActivate((o), sfNcgCamera[0][0], (s))
+#else
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+    extern SfLevelModelRecord20 *gameObjectsModelInfo;
+    extern uint16_t gSysInfo[];
+    extern uint16_t D_8010C898[];
+    extern int32_t gCurrentWeapon[];
+    extern void GSActivateGameObject(const uint8_t *object);
+#define SF_NCG_OBJECTS ((uint8_t *)gameObjectsInfo)
+#define SF_NCG_MODELS ((uint8_t *)gameObjectsModelInfo)
+#define SF_NCG_LEVEL ((int16_t)gSysInfo[0])
+#define SF_NCG_HEALTH D_8010C898
+#define SF_NCG_WEAPON gCurrentWeapon[0]
+#define SF_NCG_SNIPER_CAM ((void *)gSniperCamHostView)
+#define SF_NCG_ACTIVATE(o, s) ((void)(s), GSActivateGameObject(o))
+    static const uint8_t gSniperCamHostView[1] = { 0 };
+#endif
+    typedef struct SfNcgNpc { uint8_t pad_00[32]; uint32_t flags; } SfNcgNpc;
+    extern uint32_t gSniperMode;
+    extern uint8_t SfNpcLiveCountSide0;
+    extern uint8_t SfNpcLiveCountSide1;
+    extern int rand(void);
+    extern int32_t EGSAnimHMDLinkModel(uint8_t *anim, int32_t tmd);
+    extern void NPCGobjInit(uint8_t *gobj);
+    uint8_t *info;
+    int32_t pathValue;
+    uint8_t *obj;
+    uint8_t model;
+    int32_t elite;
+    int32_t kind;
+    uint32_t flags;
+    uint8_t *health;
+    uint16_t hp;
+    void *sniper;
+
+    info = (uint8_t *)(id * 76 + (uintptr_t)SF_NCG_OBJECTS);
+    pathValue = (*(int32_t **)(gen + 8))[path];
+    obj = *(uint8_t **)(info + 52);
+    model = (*(uint8_t **)(gen + 12))[variant];
+    *(int32_t *)(info + 40) = 99;
+    *(int32_t *)(info + 44) = pathValue;
+    *(uint32_t *)info = model;
+    elite = 0;
+    if (SF_NCG_LEVEL == 14) {
+        kind = !(rand() & 1) ? 6 : 8;
+    } else {
+        kind = 9;
+    }
+    if ((*(uint16_t *)(gen + 2) & 0x1F) == 1) {
+        if ((SF_NCG_LEVEL == 14 || SF_NCG_LEVEL == 15) && SfNpcLiveCountSide0 >= 3) {
+            return 0;
+        }
+        if (SF_NCG_LEVEL == 0 && SfNpcLiveCountSide0 >= 2) {
+            return 0;
+        }
+        if (SF_NCG_LEVEL == 15) {
+            kind = 16;
+        }
+        *(int32_t *)(SF_NCG_OBJECTS + id * 76 + 40) = 0;
+        flags = (*(uint16_t *)(gen + 2) & 0xFFE0) | kind;
+    } else if ((*(uint16_t *)(gen + 2) & 0x1F) == 15) {
+        if ((SF_NCG_LEVEL == 14 || SF_NCG_LEVEL == 15) && SfNpcLiveCountSide1 >= 3) {
+            return 0;
+        }
+        if (SF_NCG_LEVEL == 0 && SfNpcLiveCountSide1 >= 3) {
+            return 0;
+        }
+        *(int32_t *)(SF_NCG_OBJECTS + id * 76 + 40) = 1;
+        if (SF_NCG_LEVEL == 3) {
+            kind = 4;
+        } else if (SF_NCG_LEVEL == 0) {
+            kind = 2;
+        }
+        if (SF_NCG_LEVEL == 15) {
+            kind = 10;
+        }
+        flags = (*(uint16_t *)(gen + 2) & 0xFFE0) | kind;
+    } else if ((*(uint16_t *)(gen + 2) & 0x1F) == 3) {
+        elite = 1;
+        flags = *(uint16_t *)(gen + 2) & 0xFFE0;
+    } else {
+        flags = *(uint16_t *)(gen + 2);
+    }
+    *(uint32_t *)(SF_NCG_OBJECTS + id * 76 + 36) = flags & 0x7FFF;
+    EGSAnimHMDLinkModel(*(uint8_t **)(obj + 8), *(int32_t *)(SF_NCG_MODELS + model * 20 + 8));
+    health = *(uint8_t **)(obj + 24);
+    hp = SF_NCG_HEALTH[SF_NCG_LEVEL];
+    *(uint16_t *)(health + 6) = hp;
+    *(uint16_t *)(health + 8) = hp;
+    NPCGobjInit(obj);
+    if (elite) {
+        health = *(uint8_t **)(obj + 24);
+        *(uint16_t *)(health + 6) = 500;
+        *(uint16_t *)(health + 8) = 500;
+        (*(SfNcgNpc **)(obj + 28))->flags |= 2;
+    }
+    (*(SfNcgNpc **)(obj + 28))->flags |= 0x20;
+    sniper = 0;
+    if (gSniperMode && (SF_NCG_WEAPON == 12 || SF_NCG_WEAPON == 13 || SF_NCG_WEAPON == 18)) {
+        sniper = SF_NCG_SNIPER_CAM;
+    }
+    obj[35] &= ~2;
+    SF_NCG_ACTIVATE(obj, sniper);
+    return 1;
+}
