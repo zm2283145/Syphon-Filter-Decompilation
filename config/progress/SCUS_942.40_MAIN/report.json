@@ -1,16 +1,16 @@
 {
   "measures": {
-    "fuzzy_match_percent": 31.758661,
+    "fuzzy_match_percent": 31.983532,
     "total_code": "935644",
-    "matched_code": "297148",
-    "matched_code_percent": 31.75866,
+    "matched_code": "299252",
+    "matched_code_percent": 31.983534,
     "total_data": "153548",
     "matched_data": "153536",
     "matched_data_percent": 99.99219,
     "total_functions": 2505,
-    "matched_functions": 1731,
-    "matched_functions_percent": 69.1018,
-    "total_units": 2231
+    "matched_functions": 1735,
+    "matched_functions_percent": 69.26148,
+    "total_units": 2235
   },
   "units": [
     {
@@ -13592,16 +13592,16 @@
     {
       "name": "core/__unrecovered_range_80044870",
       "measures": {
-        "total_code": "2748",
+        "total_code": "2248",
         "matched_data_percent": 100.0,
-        "total_functions": 5,
+        "total_functions": 4,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "2748",
+          "size": "2248",
           "metadata": {}
         }
       ],
@@ -13629,17 +13629,50 @@
           "size": "720",
           "metadata": {},
           "address": "1528"
-        },
-        {
-          "name": "sub_80045138",
-          "size": "500",
-          "metadata": {},
-          "address": "2248"
         }
       ],
       "metadata": {
         "complete": false,
         "source_path": "src/xport",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/WeaponUpdate",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "500",
+        "matched_code": "500",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "500",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "WeaponUpdate",
+          "size": "500",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/counterpart_matches.c",
         "progress_categories": [
           "core"
         ]
@@ -13996,39 +14029,72 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_80045C04",
+      "name": "core/WeaponReplace",
       "measures": {
-        "total_code": "1996",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "544",
+        "matched_code": "544",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 3,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "1996",
+          "size": "544",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_80045C04",
+          "name": "WeaponReplace",
           "size": "544",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/counterpart_matches.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_80045E24",
+      "measures": {
+        "total_code": "1452",
+        "matched_data_percent": 100.0,
+        "total_functions": 2,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1452",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_80045E24",
           "size": "352",
           "metadata": {},
-          "address": "544"
+          "address": "0"
         },
         {
           "name": "sub_80045F84",
           "size": "1100",
           "metadata": {},
-          "address": "896"
+          "address": "352"
         }
       ],
       "metadata": {
@@ -19532,33 +19598,66 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_8005C2AC",
+      "name": "core/NPCNavigateActionPath",
       "measures": {
-        "total_code": "688",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "452",
+        "matched_code": "452",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "688",
+          "size": "452",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_8005C2AC",
+          "name": "NPCNavigateActionPath",
           "size": "452",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/counterpart_matches.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_8005C470",
+      "measures": {
+        "total_code": "236",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "236",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_8005C470",
           "size": "236",
           "metadata": {},
-          "address": "452"
+          "address": "0"
         }
       ],
       "metadata": {
@@ -24942,16 +25041,16 @@
     {
       "name": "core/__unrecovered_range_80079AFC",
       "measures": {
-        "total_code": "20396",
+        "total_code": "19788",
         "matched_data_percent": 100.0,
-        "total_functions": 6,
+        "total_functions": 5,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "20396",
+          "size": "19788",
           "metadata": {}
         }
       ],
@@ -24985,17 +25084,50 @@
           "size": "380",
           "metadata": {},
           "address": "19408"
-        },
-        {
-          "name": "sub_8007E848",
-          "size": "608",
-          "metadata": {},
-          "address": "19788"
         }
       ],
       "metadata": {
         "complete": false,
         "source_path": "src/xport",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/AnimateGobjRequestAim",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "608",
+        "matched_code": "608",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "608",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "AnimateGobjRequestAim",
+          "size": "608",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/counterpart_matches.c",
         "progress_categories": [
           "core"
         ]
@@ -86326,16 +86458,16 @@
       "id": "core",
       "name": "Main executable",
       "measures": {
-        "fuzzy_match_percent": 33.77172,
+        "fuzzy_match_percent": 34.028984,
         "total_code": "817844",
-        "matched_code": "276200",
-        "matched_code_percent": 33.77172,
+        "matched_code": "278304",
+        "matched_code_percent": 34.028984,
         "matched_data_percent": 100.0,
         "total_functions": 2238,
-        "matched_functions": 1514,
-        "matched_functions_percent": 67.64969,
+        "matched_functions": 1518,
+        "matched_functions_percent": 67.828415,
         "complete_data_percent": 100.0,
-        "total_units": 1816
+        "total_units": 1820
       }
     },
     {

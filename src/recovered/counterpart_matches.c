@@ -1448,3 +1448,259 @@ count:
     }
 #undef SF_OBJECTS_INFO
 }
+
+/* 0x80045138: WeaponUpdate (prototype MAP name). Shows dropped weapon pickups
+   while their sector is visible and lets the player collect them within 192
+   units. Built without --dont-force-G0, so every global is lui-addressed. */
+void WeaponUpdate(void)
+{
+    typedef struct SfWeaponPickupAnim {
+        uint8_t opaque00[12];
+        uint32_t frame_0c;
+        uint8_t opaque10[6];
+        uint8_t pickup_16;
+    } SfWeaponPickupAnim;
+    typedef struct SfWeaponPickupVec {
+        int32_t w[4];
+    } SfWeaponPickupVec;
+    extern uint8_t *gTerrSector;
+    extern uint8_t *gObjPlayer;
+    extern uint32_t SfWeaponPickupList[];
+    extern uint8_t *SfWeaponPickupInfo[];
+    extern uint8_t SfWeaponPickupFrames[];
+    extern uint8_t gWeaponInfo[];
+    extern void sub_8008CC68(int32_t slot, int32_t category, int32_t item, uint32_t amount, int32_t flags);
+    extern uint8_t sub_8008CF8C(int32_t slot);
+    extern int32_t EGSDisplayDeleteAnim(uint8_t *display, uint8_t *animation);
+    int32_t i;
+
+    for (i = 0; i < 30; i++) {
+        SfWeaponPickupAnim *anim = (SfWeaponPickupAnim *)SfWeaponPickupInfo[i];
+        int32_t sector = (int32_t)SfWeaponPickupList[i];
+        if (sector >= 0) {
+            if (**(int32_t **)(gTerrSector + sector * 60) != 0) {
+                SfWeaponPickupVec pos;
+                int32_t dist;
+                int16_t category;
+                int16_t item;
+                uint8_t amount;
+
+                if (anim->frame_0c == 0) {
+                    anim->frame_0c = (uint32_t)(uintptr_t)(SfWeaponPickupFrames + i * 36);
+                    EGSDisplayAddAnim(*(uint32_t *)gCamera, (uint32_t)(uintptr_t)anim);
+                }
+                pos = *(SfWeaponPickupVec *)(uintptr_t)*(uint32_t *)(gObjPlayer + 12);
+                pos.w[1] = -pos.w[1];
+                EGSGeometry_GetFuzzyDistancePoint2Point((uint32_t)(uintptr_t)&pos,
+                    anim->frame_0c + 20, (uint32_t)(uintptr_t)&dist);
+                if (dist < 192) {
+                    PickupSetDataIDs(anim->pickup_16, (uint16_t *)&category, (uint16_t *)&item);
+                    if (item != 0) {
+                        amount = gWeaponInfo[item * 32 + 11];
+                    } else {
+                        amount = 0;
+                    }
+                    if (item != 15) {
+                        sub_8008CC68(-1, category, item, amount, 0);
+                        if (sub_8008CF8C(0)) {
+                            SfWeaponPickupList[i] = (uint32_t)-1;
+                            EGSDisplayDeleteAnim((uint8_t *)(uintptr_t)*(uint32_t *)gCamera, (uint8_t *)anim);
+                        }
+                    }
+                }
+            } else if (anim->frame_0c != 0) {
+                anim->frame_0c = 0;
+                EGSDisplayDeleteAnim((uint8_t *)(uintptr_t)*(uint32_t *)gCamera, (uint8_t *)anim);
+            }
+        }
+    }
+}
+
+/* 0x80045C04: WeaponReplace (prototype MAP name). Re-attaches an NPC's weapon
+   animation for its current weapon, or releases the pickup slot when the
+   weapon has no master animation. The incomplete-struct asm aliases give
+   lui-addressed scalar loads that may still be scheduled across stores. */
+void WeaponReplace(uint8_t *gobj)
+{
+    typedef struct SfWeaponReplaceAnim {
+        uint8_t opaque00[9];
+        uint8_t kind_09;
+        uint8_t opaque0a[2];
+        uint32_t frame_0c;
+        uint32_t master_10;
+        uint8_t opaque14[2];
+        uint16_t weapon_16;
+        uint32_t source_18;
+    } SfWeaponReplaceAnim;
+#ifdef SF_PS1_MATCHING
+    extern struct SfWeaponReplaceObjectsWord sfWeaponReplaceObjects __asm__("gameObjectsInfo");
+    extern struct SfWeaponReplaceCameraWord sfWeaponReplaceCamera __asm__("gCamera");
+#define SF_WPN_REPL_OBJECTS (*(uint8_t **)&sfWeaponReplaceObjects)
+#define SF_WPN_REPL_CAMERA (*(uint32_t **)&sfWeaponReplaceCamera)
+#else
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+#define SF_WPN_REPL_OBJECTS ((uint8_t *)gameObjectsInfo)
+#define SF_WPN_REPL_CAMERA ((uint32_t *)gCamera)
+#endif
+#define SF_WPN_REPL_RECORD(g) (SF_WPN_REPL_OBJECTS + *(int16_t *)((g) + 2) * 76)
+#define SF_WPN_REPL_INDEX(r) ((r)[36] != 0 ? (r)[36] \
+    : ((*(uint32_t *)((r) + 36) & 0x3000) == 0x1000 ? 19 \
+    : ((*(uint32_t *)((r) + 36) & 0x3000) == 0x2000 ? 20 : 0)))
+    extern uint32_t SfWeaponPickupList[];
+    extern uint8_t *SfWeaponPickupInfo[];
+    extern uint8_t gWeaponInfo[];
+    extern int32_t mCurWeaponAnimIdx;
+    extern uint8_t *iWeaponAllocateAnim(uint8_t *gobj, uint8_t *source);
+    extern int32_t EGSDisplayDeleteAnim(uint8_t *display, uint8_t *animation);
+    uint8_t *info;
+    SfWeaponReplaceAnim *anim;
+    int32_t i;
+
+    info = gWeaponInfo + SF_WPN_REPL_INDEX(SF_WPN_REPL_RECORD(gobj)) * 32;
+    for (i = 30; i >= 0; i--) {
+        if (SfWeaponPickupList[i] == (uint32_t)(uintptr_t)gobj) {
+            break;
+        }
+    }
+    if (i >= 0) {
+        anim = (SfWeaponReplaceAnim *)SfWeaponPickupInfo[i];
+    } else {
+        anim = (SfWeaponReplaceAnim *)iWeaponAllocateAnim(gobj, 0);
+    }
+    if (*(uint32_t *)(info + 4) != 0) {
+        uint8_t *frames;
+        anim->source_18 = 0;
+        anim->kind_09 = 17;
+        anim->source_18 = *(uint32_t *)(gobj + 8);
+        frames = (uint8_t *)(uintptr_t)*(uint32_t *)((uintptr_t)*(uint32_t *)(gobj + 8) + 24);
+        anim->frame_0c = *(uint32_t *)(gobj[34] != 8 ? frames + 32 : frames + 16);
+        anim->master_10 = *(uint32_t *)(info + 4);
+        anim->weapon_16 = (uint8_t)SF_WPN_REPL_INDEX(SF_WPN_REPL_RECORD(gobj));
+        EGSDisplayAddAnim(*SF_WPN_REPL_CAMERA, (uint32_t)(uintptr_t)anim);
+    } else {
+        uint32_t display;
+        anim->frame_0c = 0;
+        SfWeaponPickupList[mCurWeaponAnimIdx] = (uint32_t)-1;
+        display = *SF_WPN_REPL_CAMERA;
+        mCurWeaponAnimIdx--;
+        EGSDisplayDeleteAnim((uint8_t *)(uintptr_t)display, (uint8_t *)anim);
+    }
+#undef SF_WPN_REPL_OBJECTS
+#undef SF_WPN_REPL_CAMERA
+#undef SF_WPN_REPL_RECORD
+#undef SF_WPN_REPL_INDEX
+}
+
+/* 0x8005C2AC: NPCNavigateActionPath (prototype MAP name). Stops the NPC's
+   forward drive once its facing no longer points toward its current action
+   path point. */
+void NPCNavigateActionPath(uint8_t *gobj)
+{
+    typedef struct SfNavigateVec {
+        int32_t x;
+        int32_t y;
+        int32_t z;
+        int32_t pad;
+    } SfNavigateVec;
+    extern uint8_t *pathInfo;
+#ifdef SF_PS1_MATCHING
+    extern void sfNavigateNormal(SfNavigateVec *in, SfNavigateVec *out) __asm__("GTEMath_VectorNormal");
+#define SF_NAV_NORMAL(v) sfNavigateNormal((v), (v))
+#else
+#define SF_NAV_NORMAL(v) GTEMath_VectorNormal((uint32_t)(uintptr_t)(v), (uint32_t)(uintptr_t)(v))
+#endif
+    uint8_t *npc = (uint8_t *)(uintptr_t)*(uint32_t *)(gobj + 28);
+    SfNavigateVec target;
+    SfNavigateVec pos;
+    SfNavigateVec dir;
+    SfNavigateVec offset;
+#define SF_NAV_FIX_TO_INT(v) ((v) >= 0 ? (v) >> 12 : -(-(v) >> 12))
+
+    target.x = *(int16_t *)(pathInfo + npc[73] * 12);
+    target.y = *(int16_t *)(pathInfo + npc[73] * 12 + 2);
+    target.z = *(int16_t *)(pathInfo + npc[73] * 12 + 4);
+    offset.x = SF_NAV_FIX_TO_INT(*(int32_t *)((uintptr_t)*(uint32_t *)(gobj + 12) + 80));
+    offset.y = SF_NAV_FIX_TO_INT(*(int32_t *)((uintptr_t)*(uint32_t *)(gobj + 12) + 84));
+    offset.z = SF_NAV_FIX_TO_INT(*(int32_t *)((uintptr_t)*(uint32_t *)(gobj + 12) + 88));
+    pos.x = *(int32_t *)((uintptr_t)*(uint32_t *)(gobj + 12) + 64) + offset.x;
+    pos.y = *(int32_t *)((uintptr_t)*(uint32_t *)(gobj + 12) + 68) + offset.y;
+    pos.z = *(int32_t *)((uintptr_t)*(uint32_t *)(gobj + 12) + 72) + offset.z;
+    dir.x = target.x - pos.x;
+    dir.y = 0;
+    dir.z = target.z - pos.z;
+    SF_NAV_NORMAL(&dir);
+    if (*(int32_t *)npc * dir.x + *(int32_t *)(npc + 8) * dir.z <= 0) {
+        *(int16_t *)(npc + 48) = 0;
+    }
+#undef SF_NAV_FIX_TO_INT
+#undef SF_NAV_NORMAL
+}
+
+/* 0x8007E848: AnimateGobjRequestAim (prototype MAP name). Fills the object's
+   aim request with an explicit point, the target's LOS test point, or a point
+   1600 units along its own facing. */
+void AnimateGobjRequestAim(uint8_t *gobj, void *point, uint8_t mode, uint8_t heavy)
+{
+    typedef struct SfAnimateAimVec {
+        int32_t x;
+        int32_t y;
+        int32_t z;
+        int32_t pad;
+    } SfAnimateAimVec;
+#ifdef SF_PS1_MATCHING
+    extern uint8_t *sfAnimateAimObjects[] __asm__("gameObjectsInfo");
+#define SF_AIM_OBJECTS sfAnimateAimObjects[0]
+#else
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+#define SF_AIM_OBJECTS ((uint8_t *)gameObjectsInfo)
+#endif
+    typedef struct SfAnimateAimRequest {
+        int32_t active_00;
+        uint8_t mode_04;
+        uint8_t opaque05[3];
+        int32_t state_08;
+        SfAnimateAimVec aim_0c;
+        uint8_t opaque1c[68];
+    } SfAnimateAimRequest;
+    extern SfAnimateAimRequest SfAnimateAimRequests[];
+    extern int32_t SfAnimateGobjRecoilSlot(void *gobj, uint8_t *heavy);
+    extern void LOSGetGobjLOSTestPoint(void *gobj, void *point);
+    SfAnimateAimVec aim;
+    SfAnimateAimVec pos;
+    SfAnimateAimVec offset;
+    int32_t slot = SfAnimateGobjRecoilSlot(gobj, &heavy);
+
+    if (slot >= 0) {
+        SfAnimateAimRequests[slot].active_00 = 1;
+        SfAnimateAimRequests[slot].mode_04 = mode;
+        SfAnimateAimRequests[slot].state_08 = 2;
+        if (point != 0) {
+            aim = *(SfAnimateAimVec *)point;
+        } else {
+            uint8_t *target = (uint8_t *)(uintptr_t)*(uint32_t *)(gobj + 20);
+            if (target != 0 && *(int16_t *)target >= 0) {
+                LOSGetGobjLOSTestPoint((void *)(uintptr_t)*(uint32_t *)(SF_AIM_OBJECTS
+                    + *(int16_t *)target * 76 + 52), &aim);
+            } else {
+#define SF_AIM_MOVE ((uint8_t *)(uintptr_t)*(uint32_t *)((uintptr_t)*(uint32_t *)(gobj + 8) + 12))
+                pos.x = *(int32_t *)(SF_AIM_MOVE + 20);
+                pos.y = *(int32_t *)(SF_AIM_MOVE + 24);
+                pos.z = *(int32_t *)(SF_AIM_MOVE + 28);
+                pos.y = -pos.y;
+                offset.x = *(int16_t *)(SF_AIM_MOVE + 4);
+                offset.y = *(int16_t *)(SF_AIM_MOVE + 10);
+                offset.z = *(int16_t *)(SF_AIM_MOVE + 16);
+                offset.y = -offset.y;
+#undef SF_AIM_MOVE
+                offset.x = EGSMathFIXMul(offset.x, 1600);
+                offset.y = EGSMathFIXMul(offset.y, 1600);
+                offset.z = EGSMathFIXMul(offset.z, 1600);
+                aim.x = pos.x + offset.x;
+                aim.y = pos.y + offset.y;
+                aim.z = pos.z + offset.z;
+            }
+        }
+        SfAnimateAimRequests[slot].aim_0c = aim;
+    }
+#undef SF_AIM_OBJECTS
+}

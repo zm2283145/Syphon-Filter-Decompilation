@@ -981,12 +981,6 @@ void EGSFrameUpdateHierarchy(void * a0)
     args[0] = (uint32_t)(uintptr_t)a0;
     (void)sf_draft_call(0x800C777Cu, 1u, args);
 }
-void NPCNavigateActionPath(uint8_t *obj)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)obj;
-    (void)sf_draft_call(0x8005C2ACu, 1u, args);
-}
 int32_t TextReplaceString(uint16_t id, char *text)
 {
     uint32_t args[2];

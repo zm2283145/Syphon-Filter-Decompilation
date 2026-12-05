@@ -414,3 +414,6 @@ int16_t SfHalf_801165E4;
 uint32_t SfData_80122830[200]; /* 50 slots at host pointer width */
 const char SfCasSourceFile[8] = "s/cas.c";
 void sub_8005FBCC(uint8_t *npc) { (void)npc; main_b_calls++; }
+uint8_t SfAnimateAimRequests[96 * 16];
+void sub_8008CC68(int32_t slot, int32_t category, int32_t item, uint32_t amount, int32_t flags) { (void)slot; (void)category; (void)item; (void)amount; (void)flags; main_b_calls++; }
+uint8_t sub_8008CF8C(int32_t slot) { (void)slot; main_b_calls++; return 0; }

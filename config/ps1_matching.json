@@ -9736,6 +9736,42 @@
       "assembler_flags": [
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "WeaponUpdate",
+      "address": "0x80045138",
+      "size": 500,
+      "target_sha256": "b38fa699902d1c86a77599aacb1dbbd3e8e6ad54a3500f05808c5e96e3cc1e9e",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
+      "name": "WeaponReplace",
+      "address": "0x80045C04",
+      "size": 544,
+      "target_sha256": "16cc055faaa5c9c301a5be13f41833d2b4c4cb08faac993821e3dfb2a775c241",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "NPCNavigateActionPath",
+      "address": "0x8005C2AC",
+      "size": 452,
+      "target_sha256": "946e217c67ea3bbf0876cb4c41040defcf16e0cae8e30afd7cc124edaea00254",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "AnimateGobjRequestAim",
+      "address": "0x8007E848",
+      "size": 608,
+      "target_sha256": "bbe857085b8a5956abcad35c770b60858478d0a304baefb34db0781f8250641b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
     }
   ],
   "external_functions": [
@@ -11443,11 +11479,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "NPCNavigateActionPath",
-      "address": "0x8005C2AC",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "TextReplaceString",
       "address": "0x80086EA0",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -11772,6 +11803,14 @@
     {
       "name": "sub_8005FBCC",
       "address": "0x8005FBCC"
+    },
+    {
+      "name": "sub_8008CC68",
+      "address": "0x8008CC68"
+    },
+    {
+      "name": "sub_8008CF8C",
+      "address": "0x8008CF8C"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -15968,6 +16007,13 @@
       "access_width": 1,
       "identity_evidence": "Authored name; retail bytes are the assert source filename \"s/cas.c\"",
       "inferred_type": "const char[8] assert filename"
+    },
+    {
+      "name": "SfAnimateAimRequests",
+      "address": "0x8011F364",
+      "size": 52,
+      "access_width": 4,
+      "status": "AUTHORED name: aim-request head of the 96-byte per-object animation request records whose recoil fields start at SfAnimateRecoilTable. Access view only; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",
