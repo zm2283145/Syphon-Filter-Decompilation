@@ -9798,6 +9798,40 @@
       "assembler_flags": [
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "CollisionGobjBasicUpdate_NonHuman",
+      "address": "0x80070F74",
+      "size": 1040,
+      "target_sha256": "272e00715729baf5ef9788ce41f6394971bc6cc30a91d89ac74954103195d68d",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSGeometry_GetIntersectRaySegment2UnrotBox",
+      "address": "0x800E2E98",
+      "size": 1884,
+      "target_sha256": "3e9cd14a9991b9ec2e8bd7137869309d7d7c0fff4605b3f33f87d54b7e28252f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ]
+    },
+    {
+      "name": "EGSGeometry_IsIntersectLineSegment2UnrotBox",
+      "address": "0x800E35F4",
+      "size": 1932,
+      "target_sha256": "4f6a4fe2a257d943dbb7dffd8a33248778561bd8d1bf18fc5e7cc87ae0b556da",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ]
     }
   ],
   "external_functions": [
@@ -11831,6 +11865,10 @@
     {
       "name": "sub_80076C58",
       "address": "0x80076C58"
+    },
+    {
+      "name": "sub_8006FC48",
+      "address": "0x8006FC48"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -16034,6 +16072,12 @@
       "size": 52,
       "access_width": 4,
       "status": "AUTHORED name: aim-request head of the 96-byte per-object animation request records whose recoil fields start at SfAnimateRecoilTable. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfCollisionZeroQuad",
+      "address": "0x800122B4",
+      "size": 16,
+      "status": "AUTHORED name: 16-byte zero quad copied by CollisionGobjBasicUpdate_NonHuman; bytes are owned by the CollisionDetectorInitParams rodata entry, not a second allocation. Authored access view only; no original declaration, allocation or data matching claim."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

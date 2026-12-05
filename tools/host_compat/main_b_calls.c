@@ -420,3 +420,8 @@ uint8_t sub_8008CF8C(int32_t slot) { (void)slot; main_b_calls++; return 0; }
 void sub_80076C58(void *ctx, int32_t mode, int32_t flags) { (void)ctx; (void)mode; (void)flags; main_b_calls++; }
 void EGSDisplaySectorLight(uint32_t sector, int32_t light, uint8_t on) { (void)sector; (void)light; (void)on; main_b_calls++; }
 void EGSDisplayKillAnimatedLight(uint32_t sector, int32_t light) { (void)sector; (void)light; main_b_calls++; }
+const int32_t SfCollisionZeroQuad[4] = { 0, 0, 0, 0 };
+void sub_8006FC48(uint8_t *gobj) { (void)gobj; main_b_calls++; }
+#ifdef SF_PROTOTYPE_19981111
+int32_t PathSetPositionToPoint(void *actor, uint32_t point) { (void)actor; (void)point; main_b_calls++; return 0; }
+#endif

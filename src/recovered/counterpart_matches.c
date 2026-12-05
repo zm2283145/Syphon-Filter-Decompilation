@@ -3,6 +3,7 @@
 #pragma warning(disable: 4210) /* block-scope callee declarations mirror the original units */
 #pragma warning(disable: 4146) /* frame axis components are negated as words */
 #pragma warning(disable: 4244) /* narrowing stores mirror the original halfword writes */
+#pragma warning(disable: 4701) /* box-face hit points are only read after the face test assigns them */
 #endif
 
 /* Retail routines with a prototype counterpart, reconstructed independently
@@ -1940,6 +1941,9 @@ int32_t PathHandleEx(uint8_t *gobj, int32_t unused, int32_t orient, uint8_t ping
     extern int32_t LevelGetPathInfo(int32_t index, int32_t *first, int32_t *second);
     extern void GameSysRequestMove(uint32_t gobj);
     extern int32_t EGSFrameSetOrientation(void *frame, void *relative, void *direction, int32_t roll);
+#ifdef SF_PROTOTYPE_19981111
+    extern int32_t PathSetPositionToPoint(void *actor, uint32_t point);
+#endif
     int32_t cur[4];
     int32_t target[4];
     int32_t dir[4];
@@ -2036,4 +2040,352 @@ int32_t PathHandleEx(uint8_t *gobj, int32_t unused, int32_t orient, uint8_t ping
         GameSysRequestMove((uint32_t)(uintptr_t)gobj);
     }
     return 1;
+}
+
+/* 0x80070F74: CollisionGobjBasicUpdate_NonHuman (prototype MAP name). Floor
+   collision for non-human objects: pushes the pending move back above the
+   floor height, flags ground contact, applies bounce and friction to the
+   acceleration, then runs the position/velocity/movement updates. The zero
+   quad is the 16-byte constant at 0x800122B4. */
+void CollisionGobjBasicUpdate_NonHuman(uint8_t *gobj)
+{
+    typedef struct SfCollisionBasicQuad {
+        int32_t x;
+        int32_t y;
+        int32_t z;
+        int32_t pad;
+    } SfCollisionBasicQuad;
+    typedef struct SfCollisionBasicMove {
+        SfCollisionBasicQuad pos_000;
+        uint8_t opaque010[64];
+        int32_t delta_050[3];
+        int32_t pad_05c;
+        SfCollisionBasicQuad vel_060;
+        SfCollisionBasicQuad acc_070;
+        uint8_t opaque080[137];
+        uint8_t mode_109;
+        uint8_t pad_10a[2];
+        SfCollisionBasicQuad lowest_10c;
+        uint8_t opaque11c[16];
+        int32_t floor_12c;
+        int32_t bounce_130;
+        int32_t friction_134;
+        uint8_t opaque138[92];
+        uint32_t flags_194;
+    } SfCollisionBasicMove;
+#define SF_COLL_BASIC_MOVE ((SfCollisionBasicMove *)*(uint8_t **)(gobj + 12))
+#define SF_COLL_BASIC_FIX(v) ((v) >= 0 ? (v) >> 12 : -(-(v) >> 12))
+    extern const SfCollisionBasicQuad SfCollisionZeroQuad;
+    extern int32_t MovementGobjUpdatePosition(uint8_t *gobj, int32_t first, int32_t second);
+    extern int32_t MovementGobjUpdateVelocity(const void *gobj, uint32_t first, uint32_t second);
+    extern void sub_8006FC48(uint8_t *gobj);
+    SfCollisionBasicQuad push;
+    SfCollisionBasicQuad base;
+    SfCollisionBasicQuad v;
+    SfCollisionBasicQuad vel;
+    SfCollisionBasicQuad acc;
+    int32_t bounce;
+    int32_t friction;
+    SfCollisionBasicMove *move = SF_COLL_BASIC_MOVE;
+
+    (void)&bounce;
+    push = SfCollisionZeroQuad;
+    SF_COLL_BASIC_MOVE->flags_194 &= ~4;
+    SF_COLL_BASIC_MOVE->flags_194 &= ~0x100000;
+    if (move->mode_109 == 3) {
+        base = move->lowest_10c;
+    } else {
+        base = move->pos_000;
+    }
+    push.y = move->floor_12c - base.y - SF_COLL_BASIC_FIX(move->delta_050[1]);
+    if ((push.y < 0 ? -push.y : push.y) <= 0x7FFFE) {
+        push.y <<= 12;
+        if (push.y >= -0x4CC0 && move->delta_050[1] <= 0x54C0) {
+            v.x = SF_COLL_BASIC_MOVE->vel_060.x + SF_COLL_BASIC_MOVE->acc_070.x;
+            v.y = SF_COLL_BASIC_MOVE->vel_060.y + SF_COLL_BASIC_MOVE->acc_070.y;
+            v.z = SF_COLL_BASIC_MOVE->vel_060.z + SF_COLL_BASIC_MOVE->acc_070.z;
+            if (v.y <= 0x54C0) {
+                SF_COLL_BASIC_MOVE->flags_194 |= 4;
+                SF_COLL_BASIC_MOVE->flags_194 |= 0x100000;
+            }
+            move->delta_050[0] += push.x;
+            move->delta_050[1] += push.y;
+            move->delta_050[2] += push.z;
+            if (SF_COLL_BASIC_MOVE->flags_194 & 4) {
+                v = SfCollisionZeroQuad;
+                vel = move->vel_060;
+                acc = move->acc_070;
+                vel.x += acc.x;
+                vel.y += acc.y;
+                vel.z += acc.z;
+                bounce = move->bounce_130;
+                friction = move->friction_134;
+                v.y = 0;
+                if (vel.y < 0) {
+                    v.y = -vel.y;
+                }
+                if (bounce != 0 && vel.y < 0) {
+                    bounce = EGSMathFIXMul(vel.y, -bounce);
+                    v.y += bounce;
+                }
+                if (friction != 0 && vel.y < 0) {
+                    vel.y = 0;
+                    acc.x = EGSMathFIXMul(vel.x, -friction);
+                    acc.y = EGSMathFIXMul(vel.y, -friction);
+                    acc.z = EGSMathFIXMul(vel.z, -friction);
+                    v.x += acc.x;
+                    v.y += acc.y;
+                    v.z += acc.z;
+                }
+                move->acc_070.x += v.x;
+                move->acc_070.y += v.y;
+                move->acc_070.z += v.z;
+            }
+        }
+    }
+    MovementGobjUpdatePosition(gobj, 1, 0);
+    MovementGobjUpdateVelocity(gobj, 1, 0);
+    MovementGobjUpdateMovement((int32_t)(uintptr_t)gobj, 1, 0);
+    sub_8006FC48(gobj);
+#undef SF_COLL_BASIC_MOVE
+#undef SF_COLL_BASIC_FIX
+}
+
+/* 0x800E2E98: EGSGeometry_GetIntersectRaySegment2UnrotBox (prototype MAP name).
+   Intersects a ray segment (origin + direction) with an axis-aligned box,
+   returning the entry point and face normal of the first face hit. Built with
+   --expand-div (zero/overflow divide traps). */
+int32_t EGSGeometry_GetIntersectRaySegment2UnrotBox(void *ray_view, int32_t *box_view, int32_t margin, uint8_t *hit, void *point_view, void *normal_view)
+{
+    typedef struct SfRayBoxVec { int32_t x; int32_t y; int32_t z; int32_t w; } SfRayBoxVec;
+    typedef struct SfRayBoxPair { SfRayBoxVec a; SfRayBoxVec b; } SfRayBoxPair;
+    SfRayBoxPair *ray_in = (SfRayBoxPair *)ray_view;
+    SfRayBoxPair *box_in = (SfRayBoxPair *)box_view;
+    SfRayBoxVec *out_point = (SfRayBoxVec *)point_view;
+    SfRayBoxVec *out_normal = (SfRayBoxVec *)normal_view;
+    SfRayBoxPair ray;
+    SfRayBoxPair box;
+    SfRayBoxVec tip;
+    SfRayBoxVec ends[2];
+    SfRayBoxPair bounds;
+    SfRayBoxVec at;
+    uint8_t side;
+    int32_t inner;
+    int32_t num;
+    int32_t den;
+
+    ray = *ray_in;
+    box = *box_in;
+    tip.x = ray.a.x + ray.b.x;
+    tip.y = ray.a.y + ray.b.y;
+    tip.z = ray.a.z + ray.b.z;
+    out_point->x = out_point->y = out_point->z = 0;
+    ends[0] = ray.a;
+    ends[1] = tip;
+    EGSGeometry_GetBoundingBox(ends, (void *)2, (int32_t *)&bounds);
+    inner = abs(margin);
+    EGSGeometry_IsIntersectUnrotBox2UnrotBox((int32_t *)&bounds, (int32_t *)box_in, margin, hit);
+    if (*hit == 0)
+        return 0;
+    *hit = 0;
+    if (box_in->a.x + inner < ray.a.x && ray.a.x < box_in->b.x - inner
+        && box_in->a.y + inner < ray.a.y && ray.a.y < box_in->b.y - inner
+        && box_in->a.z + inner < ray.a.z && ray.a.z < box_in->b.z - inner)
+        return 0;
+
+    if (ray.b.x > 0 && box.a.x + margin >= ray.a.x && tip.x >= box.a.x - margin) {
+        at.x = box.a.x;
+        out_normal->x = -0x1000;
+        out_normal->y = 0;
+        out_normal->z = 0;
+        side = 1;
+    } else if (ray.b.x < 0 && ray.a.x >= box.b.x - margin && box.b.x + margin >= tip.x) {
+        at.x = box.b.x;
+        out_normal->x = 0x1000;
+        out_normal->y = 0;
+        out_normal->z = 0;
+        side = 1;
+    } else {
+        side = 0;
+    }
+    if (side == 1) {
+        num = at.x - ray.a.x;
+        den = ray.b.x;
+        at.y = ray.a.y + ray.b.y * num / den;
+        at.z = ray.a.z + ray.b.z * num / den;
+        if (at.y >= box.a.y - margin && box.b.y + margin >= at.y
+            && at.z >= box.a.z - margin && box.b.z + margin >= at.z)
+            goto hit_found;
+    }
+
+    if (ray.b.y > 0 && box.a.y + margin >= ray.a.y && tip.y >= box.a.y - margin) {
+        at.y = box.a.y;
+        out_normal->x = 0;
+        out_normal->y = -0x1000;
+        out_normal->z = 0;
+        side = 1;
+    } else if (ray.b.y < 0 && ray.a.y >= box.b.y - margin && box.b.y + margin >= tip.y) {
+        at.y = box.b.y;
+        out_normal->x = 0;
+        out_normal->y = 0x1000;
+        out_normal->z = 0;
+        side = 1;
+    } else {
+        side = 0;
+    }
+    if (side == 1) {
+        num = at.y - ray.a.y;
+        den = ray.b.y;
+        at.x = ray.a.x + ray.b.x * num / den;
+        at.z = ray.a.z + ray.b.z * num / den;
+        if (at.x >= box.a.x - margin && box.b.x + margin >= at.x
+            && at.z >= box.a.z - margin && box.b.z + margin >= at.z)
+            goto hit_found;
+    }
+
+    if (ray.b.z > 0 && box.a.z + margin >= ray.a.z && tip.z >= box.a.z - margin) {
+        at.z = box.a.z;
+        out_normal->x = 0;
+        out_normal->y = 0;
+        out_normal->z = -0x1000;
+        side = 1;
+    } else if (ray.b.z < 0 && ray.a.z >= box.b.z - margin && box.b.z + margin >= tip.z) {
+        at.z = box.b.z;
+        out_normal->x = 0;
+        out_normal->y = 0;
+        out_normal->z = 0x1000;
+        side = 1;
+    } else {
+        side = 0;
+    }
+    if (side == 1) {
+        num = at.z - ray.a.z;
+        den = ray.b.z;
+        at.x = ray.a.x + ray.b.x * num / den;
+        at.y = ray.a.y + ray.b.y * num / den;
+        if (at.x >= box.a.x - margin && box.b.x + margin >= at.x
+            && at.y >= box.a.y - margin && box.b.y + margin >= at.y)
+            goto hit_found;
+    }
+    return 0;
+
+hit_found:
+    *hit = 1;
+    *out_point = at;
+    return 0;
+}
+
+/* 0x800E35F4: EGSGeometry_IsIntersectLineSegment2UnrotBox (prototype MAP name).
+   Tests whether a line segment touches an axis-aligned box (with an absolute
+   margin), checking both endpoints and then each pair of box faces. Built with
+   --expand-div. */
+int32_t EGSGeometry_IsIntersectLineSegment2UnrotBox(void *segment_view, int32_t *box_view, int32_t margin, uint8_t *hit)
+{
+    typedef struct SfLineBoxVec { int32_t x; int32_t y; int32_t z; int32_t w; } SfLineBoxVec;
+    typedef struct SfLineBoxPair { SfLineBoxVec a; SfLineBoxVec b; } SfLineBoxPair;
+    SfLineBoxPair seg;
+    SfLineBoxPair box;
+    SfLineBoxVec tip;
+    SfLineBoxVec ends[2];
+    SfLineBoxPair bounds;
+    SfLineBoxVec at;
+    uint8_t side;
+    int32_t num;
+    int32_t den;
+
+    seg = *(SfLineBoxPair *)segment_view;
+    box = *(SfLineBoxPair *)box_view;
+    margin = abs(margin);
+    tip.x = seg.a.x + seg.b.x;
+    tip.y = seg.a.y + seg.b.y;
+    tip.z = seg.a.z + seg.b.z;
+    ends[0] = seg.a;
+    ends[1] = tip;
+    EGSGeometry_GetBoundingBox(ends, (void *)2, (int32_t *)&bounds);
+    EGSGeometry_IsIntersectUnrotBox2UnrotBox((int32_t *)&bounds, box_view, margin, hit);
+    if (*hit == 0)
+        return 0;
+    *hit = 0;
+    EGSGeometry_IsIntersectPoint2UnrotBox(&seg.a, box_view, (void *)(uintptr_t)margin, hit);
+    if (*hit == 1)
+        return 0;
+    EGSGeometry_IsIntersectPoint2UnrotBox(&tip, box_view, (void *)(uintptr_t)margin, hit);
+    if (*hit == 1)
+        return 0;
+
+    if (seg.b.x > 0
+        && ((box.a.x + margin >= seg.a.x && tip.x >= box.a.x - margin)
+            || (box.a.x + margin >= tip.x && seg.a.x >= box.a.x - margin))) {
+        at.x = box.a.x;
+        side = 1;
+    } else if (seg.b.x < 0
+        && ((seg.a.x >= box.b.x - margin && box.b.x + margin >= tip.x)
+            || (tip.x >= box.b.x - margin && box.b.x + margin >= seg.a.x))) {
+        at.x = box.b.x;
+        side = 1;
+    } else {
+        side = 0;
+    }
+    if (side == 1) {
+        num = at.x - seg.a.x;
+        den = seg.b.x;
+        at.y = seg.a.y + seg.b.y * num / den;
+        at.z = seg.a.z + seg.b.z * num / den;
+        if (at.y >= box.a.y - margin && box.b.y + margin >= at.y
+            && at.z >= box.a.z - margin && box.b.z + margin >= at.z) {
+            *hit = 1;
+            return 0;
+        }
+    }
+
+    if (seg.b.y > 0
+        && ((box.a.y + margin >= seg.a.y && tip.y >= box.a.y - margin)
+            || (box.a.y + margin >= tip.y && seg.a.y >= box.a.y - margin))) {
+        at.y = box.a.y;
+        side = 1;
+    } else if (seg.b.y < 0
+        && ((seg.a.y >= box.b.y - margin && box.b.y + margin >= tip.y)
+            || (tip.y >= box.b.y - margin && box.b.y + margin >= seg.a.y))) {
+        at.y = box.b.y;
+        side = 1;
+    } else {
+        side = 0;
+    }
+    if (side == 1) {
+        num = at.y - seg.a.y;
+        den = seg.b.y;
+        at.x = seg.a.x + seg.b.x * num / den;
+        at.z = seg.a.z + seg.b.z * num / den;
+        if (at.x >= box.a.x - margin && box.b.x + margin >= at.x
+            && at.z >= box.a.z - margin && box.b.z + margin >= at.z) {
+            *hit = 1;
+            return 0;
+        }
+    }
+
+    if (seg.b.z > 0
+        && ((box.a.z + margin >= seg.a.z && tip.z >= box.a.z - margin)
+            || (box.a.z + margin >= tip.z && seg.a.z >= box.a.z - margin))) {
+        at.z = box.a.z;
+        side = 1;
+    } else if (seg.b.z < 0
+        && ((seg.a.z >= box.b.z - margin && box.b.z + margin >= tip.z)
+            || (tip.z >= box.b.z - margin && box.b.z + margin >= seg.a.z))) {
+        at.z = box.b.z;
+        side = 1;
+    } else {
+        side = 0;
+    }
+    if (side == 1) {
+        num = at.z - seg.a.z;
+        den = seg.b.z;
+        at.x = seg.a.x + seg.b.x * num / den;
+        at.y = seg.a.y + seg.b.y * num / den;
+        if (at.x >= box.a.x - margin && box.b.x + margin >= at.x
+            && at.y >= box.a.y - margin && box.b.y + margin >= at.y) {
+            *hit = 1;
+            return 0;
+        }
+    }
+    return 0;
 }

@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "3cf8ee8cf0e5bf378fe2e7008e5cf7a2e9bb57c3ef9c5953ac00592126a5443e",
+  "source_digest": "ffe4068d4d2889ba0f7a2b1bc5dc65d7790090c91950343cc82a43c899660714",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -14520,12 +14520,58 @@
       "compiled_size": 1056,
       "compiled_sha256": "5356cf02c2107bd901c86b27320e82145fd2410b31b3d914a1adfcd0504d365a",
       "exact": true
+    },
+    {
+      "name": "CollisionGobjBasicUpdate_NonHuman",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "address": "0x80070F74",
+      "target_size": 1040,
+      "compiled_size": 1040,
+      "compiled_sha256": "272e00715729baf5ef9788ce41f6394971bc6cc30a91d89ac74954103195d68d",
+      "exact": true
+    },
+    {
+      "name": "EGSGeometry_GetIntersectRaySegment2UnrotBox",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "address": "0x800E2E98",
+      "target_size": 1884,
+      "compiled_size": 1884,
+      "compiled_sha256": "3e9cd14a9991b9ec2e8bd7137869309d7d7c0fff4605b3f33f87d54b7e28252f",
+      "exact": true
+    },
+    {
+      "name": "EGSGeometry_IsIntersectLineSegment2UnrotBox",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "address": "0x800E35F4",
+      "target_size": 1932,
+      "compiled_size": 1932,
+      "compiled_sha256": "4f6a4fe2a257d943dbb7dffd8a33248778561bd8d1bf18fc5e7cc87ae0b556da",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "3cf8ee8cf0e5bf378fe2e7008e5cf7a2e9bb57c3ef9c5953ac00592126a5443e",
+    "source_digest": "ffe4068d4d2889ba0f7a2b1bc5dc65d7790090c91950343cc82a43c899660714",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
