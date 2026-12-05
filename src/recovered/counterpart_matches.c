@@ -3081,3 +3081,120 @@ int32_t EGSAnimHMDCreate(void *model, int32_t animations, int32_t unused, uint8_
     *out = anim;
     return 0;
 }
+
+/* 0x80066B10: NPCCopKilledWashington (prototype MAP name). Handles a police/innocent kill on the Washington levels: the first player
+   kill of an innocent fails the objective, and NPC kills of model-46 targets
+   trigger the second objective message. */
+void NPCCopKilledWashington(int16_t id, int16_t by, int32_t ref, int32_t objective, int32_t objective2)
+{
+    extern uint32_t *SfNpcObjectiveState;
+    extern int32_t SfNpcInnocentKills;
+    extern uint32_t gameObjectsModelInfoWords[];
+    extern void sub_800669F4(int16_t id, int16_t by);
+    extern int32_t SysSoundIsXAPlaying(void);
+    extern void SysStopXA(void);
+    extern void sub_80017970(int16_t objective, int32_t message, int32_t mode);
+#ifdef SF_PS1_MATCHING
+    /* Retail compares by against an unset register here; keep that shape. */
+    int32_t player;
+#else
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+    int32_t player = 0;
+#endif
+
+    if (by == player) {
+        if (SfNpcObjectiveState == 0 || !(SfNpcObjectiveState[8] & (1 << objective))) {
+            if (++SfNpcInnocentKills == 1) {
+                if (ref != -1) {
+                    if (!(((uint8_t *)(uintptr_t)*(uint32_t *)((uint8_t *)&gameObjectsInfo[ref] + 52))[1] & 0x80) && ref != 666
+                        && *(int16_t *)((uint8_t *)(uintptr_t)gameObjectsModelInfoWords[0] + gameObjectsInfo[ref].definition_00 * 20) == 46) {
+                        sub_800669F4(id, by);
+                        if (SfNpcObjectiveState != 0)
+                            SfNpcObjectiveState[5] |= 1 << objective2;
+                    }
+                }
+                if ((uint8_t)SysSoundIsXAPlaying())
+                    SysStopXA();
+                sub_80017970(objective, 105, 0);
+            }
+        }
+    } else if (ref != -1) {
+        if (!(((uint8_t *)(uintptr_t)*(uint32_t *)((uint8_t *)&gameObjectsInfo[ref] + 52))[1] & 0x80) && ref != 666
+            && *(int16_t *)((uint8_t *)(uintptr_t)gameObjectsModelInfoWords[0] + gameObjectsInfo[ref].definition_00 * 20) == 46
+            && (SfNpcObjectiveState == 0 || !(SfNpcObjectiveState[5] & (1 << objective2)))) {
+            if ((uint8_t)SysSoundIsXAPlaying())
+                SysStopXA();
+            sub_800669F4(id, by);
+            sub_80017970(objective2, 100, 1);
+        }
+    }
+}
+
+/* 0x8002CFAC: ObjectTeleportPlayer (prototype MAP name). Teleports the player to an object position and facing; for negative
+   sectors it keeps the player height, mirrors through a linked door when the
+   player is on its other side, and uses the current sector. */
+void ObjectTeleportPlayer(int16_t id, int32_t sector)
+{
+    typedef struct { int32_t x, y, z, pad; } SfTeleportVector;
+    typedef struct { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfTeleportMatrix;
+#ifndef SF_PS1_MATCHING
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+#endif
+    extern uint8_t *gObjPlayer;
+    extern int16_t gGabeSector;
+    extern uint8_t *ObjectMatchToRefIDByCatID(int16_t ref, int16_t category);
+    extern void TerrainZoom(int32_t *position, int32_t sector);
+    extern void TerrainZoomAndOrient(int32_t *position, void *orientation, int32_t sector);
+    SfTeleportVector dir;
+    SfTeleportVector door_dir;
+    SfTeleportVector pos;
+    SfTeleportVector door_pos;
+    SfTeleportVector local;
+    SfTeleportVector player;
+    SfTeleportMatrix *frame;
+    uint8_t *door;
+    uint8_t orient = 1;
+
+    dir.x = ((SfTeleportMatrix *)(void *)((uint8_t *)gameObjectsInfo + id * (int32_t)sizeof(SfLevelObjectRecord76) + 4))->m[0][2];
+    dir.y = ((SfTeleportMatrix *)(void *)((uint8_t *)gameObjectsInfo + id * (int32_t)sizeof(SfLevelObjectRecord76) + 4))->m[1][2];
+    dir.z = ((SfTeleportMatrix *)(void *)((uint8_t *)gameObjectsInfo + id * (int32_t)sizeof(SfLevelObjectRecord76) + 4))->m[2][2];
+    pos.x = ((SfTeleportMatrix *)(void *)((uint8_t *)gameObjectsInfo + id * (int32_t)sizeof(SfLevelObjectRecord76) + 4))->t[0];
+    pos.y = ((SfTeleportMatrix *)(void *)((uint8_t *)gameObjectsInfo + id * (int32_t)sizeof(SfLevelObjectRecord76) + 4))->t[1];
+    pos.z = ((SfTeleportMatrix *)(void *)((uint8_t *)gameObjectsInfo + id * (int32_t)sizeof(SfLevelObjectRecord76) + 4))->t[2];
+    if (sector < 0) {
+        player = *(SfTeleportVector *)*(uint8_t **)(gObjPlayer + 12);
+        pos.y = player.y;
+        if (sector < -1) {
+            orient = 0;
+        } else {
+            door = ObjectMatchToRefIDByCatID(id, 9);
+            if (door != 0 && id != *(int16_t *)(door + 2)) {
+                frame = *(SfTeleportMatrix **)(*(uint8_t **)(door + 8) + 12);
+                door_dir.x = frame->m[0][2];
+                door_dir.y = frame->m[1][2];
+                door_dir.z = frame->m[2][2];
+                door_dir.y = -door_dir.y;
+                door_pos.x = frame->t[0];
+                door_pos.y = frame->t[1];
+                door_pos.z = frame->t[2];
+                door_pos.y = -door_pos.y;
+                if (((player.x - door_pos.x) * door_dir.x + (player.z - door_pos.z) * door_dir.z > 0)
+                    != ((pos.x - door_pos.x) * door_dir.x + (pos.z - door_pos.z) * door_dir.z > 0)) {
+                    EGSFrameTransformPoint((SfVector3 *)&pos, 0,
+                                           (SfAddress)*(uint32_t *)(*(uint8_t **)(door + 8) + 12), (SfVector3 *)&local);
+                    local.z = -local.z;
+                    EGSFrameTransformPoint((SfVector3 *)&local,
+                                           (SfAddress)*(uint32_t *)(*(uint8_t **)(door + 8) + 12), 0, (SfVector3 *)&pos);
+                    dir.x = -dir.x;
+                    dir.y = -dir.y;
+                    dir.z = -dir.z;
+                }
+            }
+        }
+        sector = gGabeSector;
+    }
+    if (orient)
+        TerrainZoomAndOrient(&pos.x, &dir, sector);
+    else
+        TerrainZoom(&pos.x, sector);
+}

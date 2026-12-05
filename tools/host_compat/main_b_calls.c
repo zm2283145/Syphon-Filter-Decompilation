@@ -449,3 +449,8 @@ uint32_t SfSpriteInterfaceNames[64];
 struct { uint8_t r, g, b, pad; } SfSpriteInterfaceColor;
 struct { int32_t x, y, z, pad; } SfHmdDefaultBoxMin, SfHmdDefaultBoxMax;
 void sub_800CBF44(void *anim, void *model, int32_t animations, int32_t link) { (void)anim; (void)model; (void)animations; (void)link; main_b_calls++; }
+/* Counterpart round 14 host storage and stubs. */
+uint32_t *SfNpcObjectiveState;
+int32_t SfNpcInnocentKills;
+void sub_800669F4(int16_t id, int16_t by) { (void)id; (void)by; main_b_calls++; }
+void sub_80017970(int16_t objective, int32_t message, int32_t mode) { (void)objective; (void)message; (void)mode; main_b_calls++; }
