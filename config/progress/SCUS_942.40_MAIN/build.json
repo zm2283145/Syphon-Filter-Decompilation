@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "b6f66fa9e874ca181fc0bd15bd6dea9a5ab2fdbb68300fa3a6fe49f0a8e706e9",
+  "source_digest": "360e1bd683d866023e997dc4fa4d2ca795c1506c603f3ff26e5ccfde6f3b9bbf",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -14961,12 +14961,28 @@
       "compiled_size": 1280,
       "compiled_sha256": "fac2ac36ccd8744820fbdc42f9b747e5d1f55f1305a800a5d74d8c112b7eeb81",
       "exact": true
+    },
+    {
+      "name": "ParticleStart",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "address": "0x8004C7B0",
+      "target_size": 1396,
+      "compiled_size": 1396,
+      "compiled_sha256": "aeccabb85521fe1d8159c2803fde48a07bfe72bed30a918d7366e30fb9714165",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "b6f66fa9e874ca181fc0bd15bd6dea9a5ab2fdbb68300fa3a6fe49f0a8e706e9",
+    "source_digest": "360e1bd683d866023e997dc4fa4d2ca795c1506c603f3ff26e5ccfde6f3b9bbf",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

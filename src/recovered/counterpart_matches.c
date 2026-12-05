@@ -4748,3 +4748,233 @@ void InterfaceSetSniperDoodads(int32_t angle, int32_t pitch, int32_t zoom)
 #undef SF_ISD_TARGET_FMT
 #undef SF_ISD_ZOOM_FMT
 #undef SF_ISD_SPRINTF
+
+/* 0x8004C7B0: ParticleStart (prototype MAP name). Spawns every particle of
+ * a group from the emitter, direction, life and colour words set up by the
+ * ParticleInit* calls. Structure adapted from MrSapps/UnfilteredSyphon
+ * (upstream 8950f27, used with the author's permission) and re-derived
+ * against US retail: retail reads the group flags from gParticleSmokeSize
+ * and does not clear bit 0x40 of the sprite packet. gCamera is read through
+ * a cast so gcc 2.7 treats it as a scalar load (sched1 may hoist it above
+ * the group stores); the empty asm keeps the LineF colour load after the
+ * 400 argument, as upstream also needed. */
+void ParticleStart(uint8_t *group, int32_t count)
+{
+    typedef struct SfPsVec { int32_t x, y, z, pad; } SfPsVec;
+    typedef struct SfPsDir { int32_t x, y, z; } SfPsDir;
+    typedef struct SfPsParticle {
+        SfPsVec pos;
+        int32_t vx, vy, vz;
+        uint8_t pad_1c[4];
+        uint32_t color;
+        int16_t life;
+        int16_t next;
+        uint32_t prim[11];
+        uint8_t pad_54[2];
+        int16_t size;
+        uint8_t pad_58[4];
+        int16_t half;
+        uint8_t pad_5e[4];
+        int16_t spin;
+        int16_t drift;
+        uint8_t pad_66[2];
+    } SfPsParticle;
+    typedef struct SfPsGroup {
+        uint32_t fade;
+        uint32_t flags;
+        uint8_t pad_08[22];
+        int16_t head;
+        uint8_t pad_20[2];
+        uint8_t life_half;
+        uint8_t pad_23[13];
+        uint32_t draw_type;
+    } SfPsGroup;
+    extern int rand(void);
+#ifdef SF_PS1_MATCHING
+    extern int32_t SfParticleLife;
+    extern uint32_t SfParticleColor;
+    extern uint32_t SfParticleColorAux;
+    extern int32_t gParticleSmokeSize;
+    extern int32_t SfParticleEmitterLineSlope;
+    extern int32_t SfParticleEmitterMaskFlag;
+    extern int32_t SfParticleAngle0;
+    extern int32_t SfParticleAngle1;
+    extern int32_t SfParticleAngle2;
+    extern int32_t sfPsSpread __asm__("sf_particle_spread_word");
+    extern int32_t sfPsShift __asm__("sf_particle_direction_mode");
+    extern SfPsVec sfPsOrigin __asm__("SfParticleEmitterOrigin");
+    extern SfPsVec sfPsEnd __asm__("SfParticleEmitterEnd");
+    extern SfPsVec sfPsMask __asm__("SfParticleEmitterMask");
+    extern SfPsDir sfPsDir __asm__("sf_particle_direction");
+    extern SfPsParticle sfPsPool[] __asm__("SfParticlePool");
+    extern SfCamera *sfPsCamera[] __asm__("gCamera");
+    extern uint8_t *sfPsTextures[] __asm__("gMultiTextures");
+    extern void sfPsBuildPoly3F(uint32_t *packet, uint32_t color, int32_t a, int32_t b, int32_t c) __asm__("EGSDisplayBuildPoly3F");
+    extern void sfPsBuildLineF(uint32_t *packet, uint32_t color, int32_t a, int32_t b) __asm__("EGSDisplayBuildLineF");
+    extern void sfPsBuildLineG(uint32_t *packet, uint32_t color, int32_t a, int32_t b, uint32_t c) __asm__("EGSDisplayBuildLineG");
+#define SF_PS_LIFE SfParticleLife
+#define SF_PS_COLOR SfParticleColor
+#define SF_PS_FADE SfParticleColorAux
+#define SF_PS_FLAGS gParticleSmokeSize
+#define SF_PS_SLOPE SfParticleEmitterLineSlope
+#define SF_PS_KIND SfParticleEmitterMaskFlag
+#define SF_PS_ANGLE0 SfParticleAngle0
+#define SF_PS_ANGLE1 SfParticleAngle1
+#define SF_PS_ANGLE2 SfParticleAngle2
+#define SF_PS_SPREAD sfPsSpread
+#define SF_PS_SHIFT sfPsShift
+#define SF_PS_ORIGIN sfPsOrigin
+#define SF_PS_END sfPsEnd
+#define SF_PS_MASK sfPsMask
+#define SF_PS_DIR sfPsDir
+#define SF_PS_POOL sfPsPool
+#define SF_PS_CAMERA (*(SfCamera **)&sfPsCamera)
+#define SF_PS_TEXTURE sfPsTextures[5]
+#define SF_PS_POLY3F(prim, c, a, b, d) sfPsBuildPoly3F(prim, c, a, b, d)
+#define SF_PS_LINEF(prim, c, a, b) sfPsBuildLineF(prim, c, a, b)
+#define SF_PS_LINEG(prim, c, a, b, d) sfPsBuildLineG(prim, c, a, b, d)
+#define SF_PS_BARRIER() __asm__("" : "=m"(display))
+#else
+    extern uint8_t *SfHostParticlePool(void);
+    extern long gMultiTextures[];
+#define SF_PS_WORD(address) ((int32_t)PARTICLE_HOST_WORD(address))
+#define SF_PS_HOST_VEC(type, address) (*(type *)(void *)&sf_particle_host_words[((address) - 0x80100000u) / 4u])
+#define SF_PS_LIFE SF_PS_WORD(0x801166D0u)
+#define SF_PS_COLOR ((uint32_t)SF_PS_WORD(0x801166D4u))
+#define SF_PS_FADE ((uint32_t)SF_PS_WORD(0x801166D8u))
+#define SF_PS_FLAGS SF_PS_WORD(0x8011697Cu)
+#define SF_PS_SLOPE SF_PS_WORD(0x80116710u)
+#define SF_PS_KIND SF_PS_WORD(0x80116714u)
+#define SF_PS_ANGLE0 SF_PS_WORD(0x80116718u)
+#define SF_PS_ANGLE1 SF_PS_WORD(0x8011671Cu)
+#define SF_PS_ANGLE2 SF_PS_WORD(0x80116720u)
+#define SF_PS_SPREAD SF_PS_WORD(0x80116724u)
+#define SF_PS_SHIFT SF_PS_WORD(0x80116728u)
+#define SF_PS_ORIGIN SF_PS_HOST_VEC(SfPsVec, 0x8011CE48u)
+#define SF_PS_END SF_PS_HOST_VEC(SfPsVec, 0x8011CE58u)
+#define SF_PS_MASK SF_PS_HOST_VEC(SfPsVec, 0x8011CE68u)
+#define SF_PS_DIR SF_PS_HOST_VEC(SfPsDir, 0x8011CE78u)
+#define SF_PS_POOL ((SfPsParticle *)(void *)SfHostParticlePool())
+#define SF_PS_CAMERA gCamera
+#define SF_PS_TEXTURE ((uint8_t *)&gMultiTextures[5])
+#define SF_PS_POLY3F(prim, c, a, b, d) EGSDisplayBuildPoly3F((uint32_t)(uintptr_t)(prim), (int32_t)(c), a, b, d)
+#define SF_PS_LINEF(prim, c, a, b) EGSDisplayBuildLineF((uint32_t)(uintptr_t)(prim), (int32_t)(c), a, b)
+#define SF_PS_LINEG(prim, c, a, b, d) EGSDisplayBuildLineG((uint32_t)(uintptr_t)(prim), (int32_t)(c), a, b, (int32_t)(d))
+#define SF_PS_BARRIER() ((void)0)
+#endif
+#define g ((SfPsGroup *)group)
+    SfAddress display;
+    int32_t shift;
+    uint32_t *prim;
+    int32_t i;
+    SfPsParticle *p;
+    int16_t size;
+    int32_t odd = rand() & 1;
+    int32_t n = count;
+
+    i = g->head;
+    g->flags = SF_PS_FLAGS;
+    g->life_half = SF_PS_LIFE >> 1;
+    g->fade = SF_PS_FADE;
+    shift = odd + 2;
+    CameraGetDisplay(SF_PS_CAMERA, &display);
+    while (i >= 0) {
+        p = &SF_PS_POOL[i];
+        if (SF_PS_KIND == 1) {
+            p->pos.x = SF_PS_ORIGIN.x + (SF_PS_MASK.x & rand());
+            p->pos.y = SF_PS_ORIGIN.y + (SF_PS_MASK.y & rand());
+            p->pos.z = SF_PS_ORIGIN.z + (SF_PS_MASK.z & rand());
+        } else if (SF_PS_KIND == 0) {
+            p->pos = SF_PS_ORIGIN;
+        } else {
+            p->pos.x = SF_PS_ORIGIN.x + (rand() & SF_PS_MASK.x) * (SF_PS_END.x - SF_PS_ORIGIN.x) / SF_PS_MASK.x;
+            p->pos.y = SF_PS_ORIGIN.y - (SF_PS_MASK.y & rand());
+            p->pos.z = SF_PS_ORIGIN.z + (((p->pos.x - SF_PS_ORIGIN.x) * SF_PS_SLOPE) >> 8);
+        }
+        if (SF_PS_SPREAD != 0) {
+            p->vx = SF_PS_DIR.x + ((SF_PS_SPREAD & rand()) << 8) >= 0
+                ? (SF_PS_DIR.x + ((SF_PS_SPREAD & rand()) << 8)) >> (12 - SF_PS_SHIFT)
+                : -(-(SF_PS_DIR.x + ((SF_PS_SPREAD & rand()) << 8)) >> (12 - SF_PS_SHIFT));
+            p->vy = (SF_PS_DIR.y + ((SF_PS_SPREAD & rand()) << 8)) << SF_PS_SHIFT;
+            p->vz = SF_PS_DIR.z + ((SF_PS_SPREAD & rand()) << 8) >= 0
+                ? (SF_PS_DIR.z + ((SF_PS_SPREAD & rand()) << 8)) >> (12 - SF_PS_SHIFT)
+                : -(-(SF_PS_DIR.z + ((SF_PS_SPREAD & rand()) << 8)) >> (12 - SF_PS_SHIFT));
+        } else {
+            p->vx = SF_PS_DIR.x >> (12 - SF_PS_SHIFT);
+            p->vy = SF_PS_DIR.y << SF_PS_SHIFT;
+            p->vz = SF_PS_DIR.z >> (12 - SF_PS_SHIFT);
+        }
+        p->pos.x += p->vx;
+        p->pos.y += p->vy >> 12;
+        p->pos.z += p->vz;
+        p->life = SF_PS_LIFE + (n >> shift);
+        n--;
+        if (g->draw_type < 2) {
+            p->color = SF_PS_COLOR;
+            p->spin = rand();
+            size = (SF_PS_ANGLE1 & rand()) - (SF_PS_ANGLE1 >> 1) + SF_PS_ANGLE0;
+            p->size = size;
+            p->half = (size >> 1) + 0x800;
+            p->drift = (SF_PS_ANGLE2 & rand()) - (SF_PS_ANGLE2 >> 1);
+            prim = p->prim;
+            if (g->flags & 0x8000) {
+                do {
+                    EGSDisplayBuildPoly3FT(prim, SF_PS_COLOR, 400, 0, 400, 0, 400, 0);
+                } while (0);
+            } else {
+                do {
+                    SF_PS_POLY3F(prim, SF_PS_COLOR, 400, 400, 400);
+                } while (0);
+            }
+        } else if (g->draw_type == 4) {
+            EGSTextureCreateSprite(SF_PS_TEXTURE, (uint8_t *)p->prim, 128, 128, 0, 0);
+            p->color = SF_PS_COLOR;
+            goto next;
+        } else if (g->draw_type == 2) {
+            int32_t c = SF_PS_COLOR;
+            SF_PS_BARRIER();
+            prim = p->prim;
+            SF_PS_LINEF(prim, c, 400, 400);
+        } else if (g->draw_type == 3) {
+            prim = p->prim;
+            p->color = SF_PS_COLOR;
+            SF_PS_LINEG(prim, 0, 400, 400, SF_PS_COLOR);
+        } else {
+            goto next;
+        }
+        do { do { do { do {
+            EGSDisplayAddPoly((SfDisplayView *)(uintptr_t)display, prim);
+        } while (0); } while (0); } while (0); } while (0);
+    next:
+        do { do { do { do {
+            i = p->next;
+        } while (0); } while (0); } while (0); } while (0);
+    }
+#undef g
+#undef SF_PS_LIFE
+#undef SF_PS_COLOR
+#undef SF_PS_FADE
+#undef SF_PS_FLAGS
+#undef SF_PS_SLOPE
+#undef SF_PS_KIND
+#undef SF_PS_ANGLE0
+#undef SF_PS_ANGLE1
+#undef SF_PS_ANGLE2
+#undef SF_PS_SPREAD
+#undef SF_PS_SHIFT
+#undef SF_PS_ORIGIN
+#undef SF_PS_END
+#undef SF_PS_MASK
+#undef SF_PS_DIR
+#undef SF_PS_POOL
+#undef SF_PS_CAMERA
+#undef SF_PS_TEXTURE
+#undef SF_PS_POLY3F
+#undef SF_PS_LINEF
+#undef SF_PS_LINEG
+#undef SF_PS_BARRIER
+#ifndef SF_PS1_MATCHING
+#undef SF_PS_WORD
+#undef SF_PS_HOST_VEC
+#endif
+}

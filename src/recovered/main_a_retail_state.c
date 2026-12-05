@@ -781,13 +781,6 @@ uint8_t *ParticlePoolAllocate(int32_t count, int32_t flags)
     args[1] = (uint32_t)flags;
     return (uint8_t *)(uintptr_t)sf_draft_call(0x8004C0E8u, 2u, args);
 }
-void ParticleStart(uint8_t *particle, int32_t count)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)(uintptr_t)particle;
-    args[1] = (uint32_t)count;
-    (void)sf_draft_call(0x8004C7B0u, 2u, args);
-}
 void sub_80048B0C(uint8_t *gobj)
 {
     uint32_t args[1];
