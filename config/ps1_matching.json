@@ -10064,6 +10064,28 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "ParticleDisplayPolyFlat",
+      "address": "0x8005554C",
+      "size": 884,
+      "target_sha256": "b3c92428510e36f04129d287c37c604259f8ccffff72e6a286cc5d27f691a558",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "NPCCheckGenerators",
+      "address": "0x8005F834",
+      "size": 920,
+      "target_sha256": "9d9993ce69b42ac9bf79d31c6a4c99b380858fbc52801e51e3552f2c3b7e1e45",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -12109,6 +12131,14 @@
     {
       "name": "sub_80071384",
       "address": "0x80071384"
+    },
+    {
+      "name": "ParticleUpdateMovement",
+      "address": "0x80054FBC"
+    },
+    {
+      "name": "NPCGenerate",
+      "address": "0x8005F58C"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -16657,6 +16687,48 @@
       "size": 324,
       "access_width": 2,
       "status": "Demo SIPHON.MAP name (sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c, anchored on gWeaponInfo). Access view only; data owned by src/data/g_multi_textures.c; no extra Data matching credit."
+    },
+    {
+      "name": "SfParticleShift",
+      "address": "0x801166C4",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfNpcGenLastId",
+      "address": "0x801167A4",
+      "size": 2,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfNpcGenLastTick",
+      "address": "0x801167A8",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gNPCLevelAlertFlag",
+      "address": "0x801169FC",
+      "size": 1,
+      "identity_evidence": "demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c address-order alignment",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "direction",
+      "address": "0x80116B64",
+      "size": 1,
+      "identity_evidence": "demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c address-order alignment",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "NPCLevelAlertGenDelay",
+      "address": "0x80116B90",
+      "size": 1,
+      "identity_evidence": "demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c address-order alignment",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

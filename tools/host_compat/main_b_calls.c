@@ -492,3 +492,11 @@ uint8_t SfTaserPlayerAnim;
 uint8_t SfTaserSniperMode;
 uint8_t *SfHostParticlePool(void) { extern uint8_t SfParticlePool[]; return SfParticlePool; }
 long gMultiTextures[81];
+int32_t SfParticleShift;
+int16_t SfNpcGenLastId;
+uint32_t SfNpcGenLastTick;
+uint8_t gNPCLevelAlertFlag;
+uint8_t direction;
+uint8_t NPCLevelAlertGenDelay;
+int32_t NPCGenerate(int32_t generator) { (void)generator; return 0; }
+int32_t ParticleUpdateMovement(uint8_t *group, void *particle) { (void)group; (void)particle; return 1; }

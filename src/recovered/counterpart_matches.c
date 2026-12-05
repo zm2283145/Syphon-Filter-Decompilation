@@ -4113,3 +4113,279 @@ uint8_t *ParticleExplosion(int32_t id, int32_t *pos, int32_t unused, int32_t siz
 #undef SF_BLAST_CAMERA
 #undef SF_BLAST_POOL
 }
+
+/* 0x8005554C: ParticleDisplayPolyFlat (prototype and demo MAP name). Advances each
+   live flat particle, frees expired ones and emits its depth-sorted
+   flat-shaded triangle. */
+void ParticleDisplayPolyFlat(uint8_t *group)
+{
+    typedef struct SfFlatParticle {
+        int32_t x, y, z;
+        uint8_t pad_0c[20];
+        uint32_t color;
+        uint8_t pad_24[2];
+        int16_t next;
+        uint32_t tag;
+        int32_t depth;
+        uint8_t pad_30[4];
+        uint32_t rgb;
+        int32_t xy0;
+        int32_t xy1;
+        int32_t xy2;
+        uint8_t pad_44[18];
+        int16_t spread1;
+        uint8_t pad_58[4];
+        int16_t spread2;
+        uint8_t pad_5e[4];
+        int16_t angle;
+        uint8_t pad_64[4];
+    } SfFlatParticle;
+    typedef struct SfFlatPoly { uint32_t tag; int32_t depth; uint8_t pad_08[4]; uint32_t rgb; int32_t xy0, xy1, xy2; } SfFlatPoly;
+    typedef struct SfFlatVec { int32_t x, y, z, pad; } SfFlatVec;
+#ifdef SF_PS1_MATCHING
+    extern SfFlatParticle sfFlatPool[] __asm__("SfParticlePool");
+    extern uint32_t sfFlatTick[] __asm__("gSystemTick");
+    extern uint32_t sfFlatSniper[] __asm__("gSniperMode");
+    extern int32_t sfFlatWeapon[] __asm__("gCurrentWeapon");
+#define SF_FLAT_POOL sfFlatPool
+#define SF_FLAT_TICK sfFlatTick[0]
+#define SF_FLAT_SNIPER sfFlatSniper[0]
+#define SF_FLAT_WEAPON sfFlatWeapon[0]
+#else
+    extern uint8_t *SfHostParticlePool(void);
+#define SF_FLAT_POOL ((SfFlatParticle *)(void *)SfHostParticlePool())
+    extern uint32_t gSystemTick[];
+    extern int32_t gCurrentWeapon[];
+#define SF_FLAT_TICK gSystemTick[0]
+#define SF_FLAT_SNIPER gSniperMode
+#define SF_FLAT_WEAPON gCurrentWeapon[0]
+#endif
+    extern int32_t SfParticleShift;
+    extern int32_t getShift(int32_t size);
+    extern int32_t ParticleUpdateMovement(uint8_t *group, SfFlatParticle *p);
+    extern void ParticleFree(void *owner, void *particle, int32_t prev, int32_t index);
+    extern void EGSDisplayTransformWorldToScreen(const void *world, int32_t *screen);
+    extern int32_t rcos(int32_t angle);
+    extern int32_t rsin(int32_t angle);
+    SfFlatVec top;
+    SfFlatVec screen;
+    SfFlatVec center;
+    int32_t i = *(int16_t *)(group + 30);
+    int32_t prev;
+    int32_t next;
+    int32_t size = *(uint8_t *)(group + 35);
+    int32_t depth;
+    int32_t bias;
+    int32_t color;
+    int32_t angle;
+    int32_t x;
+    int32_t y;
+    SfFlatParticle *p;
+    SfFlatPoly *poly;
+    SfFlatParticle *first = &SF_FLAT_POOL[i];
+
+    EGSDisplayTransformWorldToScreen(first, (int32_t *)&screen);
+    top.x = first->x;
+    prev = 0;
+    top.y = first->y + size;
+    size = screen.y;
+    top.z = first->z;
+    EGSDisplayTransformWorldToScreen(&top, (int32_t *)&screen);
+    size = screen.y - size;
+    if (*(uint8_t *)(group + 36) < size)
+        size = *(uint8_t *)(group + 36);
+    SfParticleShift = getShift(size);
+    while (i >= 0) {
+        p = &SF_FLAT_POOL[i];
+        angle = p->angle;
+        next = p->next;
+        if (*(int32_t *)(group + 44) == 9 && !ParticleUpdateMovement(group, p)) {
+            ParticleFree(group, p, prev, i);
+            goto cont;
+        }
+        poly = (SfFlatPoly *)&p->tag;
+        if (p->color & 0xFF000000)
+            poly->rgb = (p->color & 0xFFFFFF) | 0x20000000;
+        else {
+            do {
+                poly->rgb = p->color | 0x20000000;
+            } while (0);
+        }
+        if ((*(uint32_t *)(group + 4) & 2) && !((SF_FLAT_TICK + i) & 0xF)) {
+            color = 0xFFFFFF;
+            if (SF_FLAT_SNIPER && SF_FLAT_WEAPON == 12)
+                color = 0xFF00;
+            poly->rgb = color | 0x20000000;
+        }
+        EGSDisplayTransformWorldToScreen(p, (int32_t *)&center);
+        if (center.z <= 0) {
+            ParticleFree(group, p, prev, i);
+        } else {
+            if (!(*(uint32_t *)(group + 4) & 0x100)) {
+                depth = (center.z >> 2) - (center.z >> 4) + (bias = *(int8_t *)(group + 38) - 16);
+                if (depth >= 0)
+                    poly->depth = depth;
+                else
+                    poly->depth = 0;
+            }
+            x = center.x + (rcos(angle) >> (12 - SfParticleShift));
+            y = center.y + (rsin(angle) >> (12 - SfParticleShift));
+            poly->xy0 = -(y << 16) + (uint16_t)x;
+            x = center.x + (rcos(angle + p->spread1) >> (12 - SfParticleShift));
+            y = center.y + (rsin(angle + p->spread1) >> (12 - SfParticleShift));
+            poly->xy1 = -(y << 16) + (uint16_t)x;
+            x = center.x + (rcos(angle + p->spread2) >> (12 - SfParticleShift));
+            y = center.y + (rsin(angle + p->spread2) >> (12 - SfParticleShift));
+            poly->xy2 = -(y << 16) + (uint16_t)x;
+            if (*(uint32_t *)(group + 4) & 0x200)
+                ((uint8_t *)&poly->rgb)[3] |= 2;
+            prev = i;
+        }
+    cont:
+        i = next;
+    }
+}
+
+/* 0x8005F834: NPCCheckGenerators (prototype and demo MAP name). Walks the player
+   sector and its neighbours, alternating direction each spawn, and
+   fires the first eligible generator. */
+int32_t NPCCheckGenerators(void)
+{
+    typedef struct SfGenBits {
+        uint16_t count : 11;
+        uint16_t pad : 3;
+        uint16_t enabled : 1;
+        uint16_t perm : 1;
+    } SfGenBits;
+    typedef struct SfGenLevel { uint8_t pad_00[144]; uint8_t adj[1][15]; } SfGenLevel;
+    typedef struct SfGenActivation { int32_t count; uint8_t *gens; } SfGenActivation;
+#ifdef SF_PS1_MATCHING
+    extern uint32_t sfGenExeTick[] __asm__("gExeTick");
+    extern int32_t sfGenSectorCount[] __asm__("gTerrSectorCount");
+    extern int16_t sfGenGabeSector[] __asm__("gGabeSector");
+    extern uint8_t *sfGenTerrSector[] __asm__("gTerrSector");
+    extern uint8_t *sfGenLevData[] __asm__("gLevData");
+    extern SfGenActivation *sfGenActivation[] __asm__("generatorActivationList");
+    extern uint8_t *sfGenInfo[] __asm__("generatorInfo");
+    extern uint8_t sfGenAlertFlag[] __asm__("gNPCLevelAlertFlag");
+#define SF_GEN_TICK sfGenExeTick[0]
+#define SF_GEN_SECTOR_COUNT sfGenSectorCount[0]
+#define SF_GEN_GABE sfGenGabeSector[0]
+#define SF_GEN_TERR sfGenTerrSector[0]
+#define SF_GEN_LEVDATA sfGenLevData[0]
+#define SF_GEN_ACTIVATION sfGenActivation[0]
+#define SF_GEN_INFO sfGenInfo[0]
+#define SF_GEN_ALERT sfGenAlertFlag[0]
+#else
+    extern uint32_t gExeTick;
+    extern int32_t gTerrSectorCount;
+    extern int16_t gGabeSector;
+    extern uint8_t *gTerrSector;
+    extern uint8_t *gLevData;
+    extern uint8_t *generatorActivationList;
+    extern uint8_t gNPCLevelAlertFlag;
+#define SF_GEN_TICK gExeTick
+#define SF_GEN_SECTOR_COUNT gTerrSectorCount
+#define SF_GEN_GABE gGabeSector
+#define SF_GEN_TERR gTerrSector
+#define SF_GEN_LEVDATA gLevData
+#define SF_GEN_ACTIVATION ((SfGenActivation *)(void *)generatorActivationList)
+#define SF_GEN_INFO ((uint8_t *)(uintptr_t)generatorInfo[0])
+#define SF_GEN_ALERT gNPCLevelAlertFlag
+#endif
+#define SF_GEN_GET_SECTOR(id) ((id) < SF_GEN_SECTOR_COUNT && (id) >= 0 ? SF_GEN_TERR + (id) * 60 : 0)
+    extern int16_t SfNpcGenLastId;
+    extern uint32_t SfNpcGenLastTick;
+    extern uint8_t direction;
+    extern uint8_t NPCLevelAlertGenDelay;
+    extern int32_t NPCGenerate(int32_t generator);
+    int32_t tried;
+    int32_t n;
+    uint8_t *adj;
+    int32_t i;
+    int32_t end;
+    int32_t step;
+    uint8_t *sector;
+    uint8_t *terr;
+    int32_t cnt;
+    int32_t sectorId;
+    SfGenActivation *act;
+    int32_t j;
+    int32_t g;
+    int32_t bit;
+    SfGenBits *gen;
+    uint16_t w;
+
+    if (SfNpcGenLastId >= 0 && SF_GEN_TICK - SfNpcGenLastTick < 21)
+        return 0;
+    tried = 0;
+    i = 0;
+    adj = ((SfGenLevel *)SF_GEN_LEVDATA)->adj[SF_GEN_GABE];
+    cnt = SF_GEN_SECTOR_COUNT;
+    terr = SF_GEN_TERR;
+    for (;;) {
+        int32_t id = adj[i];
+        if (id >= cnt || id < 0 || (uintptr_t)(terr + id * 60) == 0)
+            break;
+        i++;
+    }
+    if (!(direction & 1)) {
+        n = -1;
+        end = i;
+        step = 1;
+    } else {
+        n = i - 1;
+        end = -2;
+        step = -1;
+    }
+    for (i = n; i != end; i += step) {
+        if (i == -1) {
+            sector = SF_GEN_GET_SECTOR(SF_GEN_GABE);
+            sectorId = SF_GEN_GABE;
+        } else {
+            int32_t s = adj[i];
+            sector = SF_GEN_GET_SECTOR(s);
+            sectorId = adj[i];
+        }
+        if (sector == 0)
+            break;
+        act = &SF_GEN_ACTIVATION[sectorId];
+        for (j = 0; j < act->count; j++) {
+            if (!(direction & 1))
+                g = act->gens[j];
+            else
+                g = act->gens[act->count - j - 1];
+            bit = 1 << (g & 0x1F);
+            if (!(tried & bit)) {
+                gen = (SfGenBits *)(SF_GEN_INFO + g * 16);
+                tried |= bit;
+                if (gen->perm) {
+                    if (gen->enabled && NPCGenerate(g)) {
+                                                w = (*(uint16_t *)gen & 0xF800) | (((*(uint16_t *)gen & 0x7FF) - 1) & 0x7FF);
+                        *(uint16_t *)gen = w;
+                        if ((w & 0x7FF) == 0) {
+                            if (!(w & 0x8000))
+                                *(uint16_t *)gen = w & 0xBFFF;
+                            else
+                                NPCDisableGenerator(g);
+                        }
+                        direction++;
+                        return 1;
+                    }
+                } else if (SF_GEN_ALERT && gen->count && !NPCLevelAlertGenDelay && NPCGenerate(g)) {
+                                        w = (*(uint16_t *)gen & 0xF800) | (((*(uint16_t *)gen & 0x7FF) - 1) & 0x7FF);
+                    *(uint16_t *)gen = w;
+                    if ((w & 0x7FF) == 0) {
+                        if (!(w & 0x8000))
+                            *(uint16_t *)gen = w & 0xBFFF;
+                        else
+                            NPCDisableGenerator(g);
+                    }
+                    direction++;
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
