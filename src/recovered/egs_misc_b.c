@@ -324,6 +324,44 @@ uint32_t ShadowRequestDraw(uint32_t shadow)
     return EGSListAdd(&mShadowRequestList, shadow);
 }
 
+/* ShadowProcess: retail 0x80094888, 260 bytes; prototype 0x80092688 (SIPHON.MAP). */
+void ShadowProcess(void)
+{
+    SfClearRect rect;
+    int32_t count;
+    SfShadowNode *node;
+    SfShadowNode *next;
+    SfShadowPacket *packet;
+    /* retail takes the list address with lui/addiu while the head load is gp-relative */
+#ifdef SF_PS1_MATCHING
+    extern uint32_t SfShadowRequestListHead[] __asm__("SfShadowRequestListAddr");
+#else
+    uint32_t *const SfShadowRequestListHead = &mShadowRequestList;
+#endif
+
+    rect.x = 768;
+    rect.y = 160;
+    rect.w = 16;
+    rect.h = 32;
+    LoadImage(&rect, mShadowTexture);
+    node = (SfShadowNode *)(uintptr_t)mShadowRequestList;
+    count = 0;
+    if (node != 0) {
+        packet = mShadowPool;
+        do {
+            next = node->next;
+            if (count < 6 && sub_80094668(node->object, packet, 4)) {
+                packet++;
+                count++;
+            }
+            EGSListRemove(SfShadowRequestListHead, (uint32_t)(uintptr_t)node);
+            node = next;
+        } while (node != 0);
+    }
+    for (; count < 6; count++)
+        sub_80094820(&mShadowPool[count]);
+}
+
 int32_t sub_800BED04(int32_t a0, int32_t a1)
 {
     return sub_800BED9C(a0, a1, 0);

@@ -483,6 +483,13 @@ int32_t VSync(int32_t mode);
 int32_t ResetGraph(int32_t mode);
 int32_t ClearImage(SfClearRect *rect, int32_t r, int32_t g, int32_t b);
 int32_t LoadImage(SfClearRect *rect, uint32_t *pixels);
+typedef struct SfShadowNode { uint32_t object; uint32_t unknown_04; struct SfShadowNode *next; } SfShadowNode; /* AUTHORED layout */
+typedef struct SfShadowPacket { uint8_t data[192]; } SfShadowPacket; /* AUTHORED layout */
+extern SfShadowPacket mShadowPool[6];
+extern uint32_t mShadowTexture[];
+uint8_t sub_80094668(uint32_t object, SfShadowPacket *packet, int32_t mode);
+void sub_80094820(SfShadowPacket *packet);
+void ShadowProcess(void);
 void EGSDisplayQueueInterrupt(uint32_t callback, int32_t delay, uint32_t argument);
 void EGSDisplayHAnimate(uint8_t *display, uint8_t *object, int32_t a2);
 int32_t EGSDisplayGetSectorBox(int16_t *definition, int32_t *box);

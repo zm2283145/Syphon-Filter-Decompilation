@@ -344,5 +344,9 @@ int32_t VSync(int32_t mode) { (void)mode; main_b_calls++; return 0; }
 int32_t ResetGraph(int32_t mode) { (void)mode; main_b_calls++; return 0; }
 int32_t ClearImage(SfClearRect *rect, int32_t r, int32_t g, int32_t b) { (void)rect; (void)r; (void)g; (void)b; main_b_calls++; return 0; }
 int32_t LoadImage(SfClearRect *rect, uint32_t *pixels) { (void)rect; (void)pixels; main_b_calls++; return 0; }
+SfShadowPacket mShadowPool[6];
+uint32_t mShadowTexture[128];
+uint8_t sub_80094668(uint32_t object, SfShadowPacket *packet, int32_t mode) { (void)object; (void)packet; (void)mode; main_b_calls++; return 0; }
+void sub_80094820(SfShadowPacket *packet) { (void)packet; main_b_calls++; }
 void EGSDisplayHAnimate(uint8_t *display, uint8_t *object, int32_t a2) { (void)display; (void)object; (void)a2; main_b_calls++; }
 int32_t EGSDisplayGetSectorBox(int16_t *definition, int32_t *box) { (void)definition; (void)box; main_b_calls++; return 0; }

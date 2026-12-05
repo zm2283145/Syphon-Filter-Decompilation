@@ -9146,6 +9146,18 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "ShadowProcess",
+      "address": "0x80094888",
+      "size": 260,
+      "compiler": "gcc-2.7.2-psx",
+      "target_sha256": "b778092b1f71b8edb55200361151de6611322a6cdb12397c9e3390bda2017c9a",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "prototype": "0x80092688"
     }
   ],
   "external_functions": [
@@ -11057,6 +11069,16 @@
       "name": "GetUnusedEvent",
       "address": "0x800C4910",
       "status": "unverified dependency. Retail callee of NewSoundEvent; prototype SIPHON.MAP name. Returns a free gEventQue slot."
+    },
+    {
+      "name": "sub_80094668",
+      "address": "0x80094668",
+      "status": "unverified dependency. Retail callee of ShadowProcess; no SIPHON.MAP name resolved. Builds one shadow packet for a requested object and returns nonzero on success."
+    },
+    {
+      "name": "sub_80094820",
+      "address": "0x80094820",
+      "status": "unverified dependency. Retail callee of ShadowProcess; no SIPHON.MAP name resolved. Clears an unused shadow packet."
     }
   ],
   "global_pointer": "0x80115C68",
@@ -14944,6 +14966,24 @@
       "address": "0x80135E20",
       "size": 224,
       "status": "Retail address inferred from the GetUnusedEvent pool base (8 x 28-byte events). Authored access view only; no original declaration, allocation or data matching claim."
+    },
+    {
+      "name": "mShadowPool",
+      "address": "0x8012B8A8",
+      "size": 1152,
+      "status": "Prototype SIPHON.MAP name (prototype 0x8012B710) at the paired ShadowProcess access; 6 x 192-byte packets. Authored access view only; no original declaration, allocation or data matching claim."
+    },
+    {
+      "name": "mShadowTexture",
+      "address": "0x8013C190",
+      "size": 4,
+      "status": "Prototype SIPHON.MAP name (prototype 0x80136378) at the paired ShadowProcess LoadImage source. Authored access view only; no original declaration, allocation or data matching claim."
+    },
+    {
+      "name": "SfShadowRequestListAddr",
+      "address": "0x80116AE8",
+      "size": 4,
+      "status": "AUTHORED name: lui/addiu address view of mShadowRequestList used by ShadowProcess; not a second allocation. Authored access view only; no original declaration, allocation or data matching claim."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",
