@@ -3748,3 +3748,368 @@ void ParticleUpdateGlass(uint8_t *group)
         index = next;
     }
 }
+
+/* 0x8004D278: ParticleTaser (prototype and demo MAP name). Updates the taser wire:
+   tracks the shooter tip and target bone, extends or retracts the wire
+   and emits its spark segments. */
+void ParticleTaser(int32_t *pos)
+{
+    typedef struct SfTaserVec { int32_t x, y, z, pad; } SfTaserVec;
+    typedef struct SfTaserBone { uint8_t pad_00[20]; int32_t x, y, z; } SfTaserBone;
+#ifdef SF_PS1_MATCHING
+    extern int16_t sfTaserTargetId[] __asm__("gTaserGobjID");
+    extern uint8_t *sfTaserObjects[] __asm__("gameObjectsInfo");
+    extern uint8_t *sfTaserPlayer[] __asm__("gObjPlayer");
+    extern uint8_t *sfTaserShooterSrc[] __asm__("gObjPlayer");
+    extern uint8_t *sfTaserAnimSrc[] __asm__("gObjPlayer");
+    extern uint32_t sfTaserSniper[] __asm__("gSniperMode");
+#define SF_TASER_TARGET sfTaserTargetId[0]
+#define SF_TASER_OBJECTS sfTaserObjects[0]
+#define SF_TASER_PLAYER sfTaserPlayer[0]
+#define SF_TASER_PLAYER2 sfTaserShooterSrc[0]
+#define SF_TASER_PLAYER3 sfTaserAnimSrc[0]
+#define SF_TASER_SNIPER sfTaserSniper[0]
+#else
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+    extern int32_t gTaserGobjID;
+    extern uint8_t *gObjPlayer;
+#define SF_TASER_TARGET ((int16_t)gTaserGobjID)
+#define SF_TASER_OBJECTS ((uint8_t *)gameObjectsInfo)
+#define SF_TASER_PLAYER gObjPlayer
+#define SF_TASER_PLAYER2 gObjPlayer
+#define SF_TASER_PLAYER3 gObjPlayer
+#define SF_TASER_SNIPER gSniperMode
+#endif
+    extern SfTaserVec SfTaserTip;
+    extern SfTaserVec SfTaserTipStart;
+    extern int32_t SfTaserDirection[];
+    extern int16_t SfTaserLength;
+    extern int16_t SfTaserLengthStart;
+    extern int16_t SfTaserSegments;
+    extern uint8_t *SfTaserGroup;
+    extern uint8_t *SfTaserShooter;
+    extern uint8_t SfTaserPlayerAnim;
+    extern uint8_t SfTaserSniperMode;
+    extern uint8_t taserTargetBone;
+    extern int16_t particleTaserState;
+    extern int32_t gParticleSmokeSize;
+    extern int32_t SfGrenadeLauncherLight[];
+    extern int32_t WeaponGetTip(uint8_t *gobj, int32_t *tip);
+    extern int32_t EGSGeometry_GetFuzzyDistancePoint2Point(uint32_t a1, uint32_t a2, uint32_t a3);
+    extern void EGSDisplayPointSourceParams(int32_t a1, int16_t a2, int32_t a3);
+    extern void ParticleInitLifeColor(uint32_t life, uint32_t color);
+    extern uint8_t *ParticlePoolAllocate(int32_t count, int32_t flags);
+    extern void ParticleStart(uint8_t *group, int32_t count);
+    SfTaserVec dir;
+    SfTaserVec target;
+    int32_t dist;
+    uint8_t *gobj = 0;
+    uint8_t *group;
+    if (SF_TASER_TARGET >= 0)
+        gobj = *(uint8_t **)(SF_TASER_OBJECTS + SF_TASER_TARGET * 76 + 52);
+    WeaponGetTip(SF_TASER_PLAYER, &SfTaserTip.x);
+    SfTaserShooter = SF_TASER_PLAYER2;
+    SfTaserSniperMode = SF_TASER_SNIPER;
+    if (gobj != 0) {
+        target.x = (*(SfTaserBone ***)(*(uint8_t **)(gobj + 8) + 24))[taserTargetBone]->x;
+        target.y = (*(SfTaserBone ***)(*(uint8_t **)(gobj + 8) + 24))[taserTargetBone]->y;
+        target.z = (*(SfTaserBone ***)(*(uint8_t **)(gobj + 8) + 24))[taserTargetBone]->z;
+        target.y = -target.y;
+    } else {
+        target = *(SfTaserVec *)pos;
+    }
+    dir.x = SfTaserTip.x - target.x;
+    dir.y = SfTaserTip.y - target.y;
+    dir.z = SfTaserTip.z - target.z;
+    GTEMath_VectorNormal((uint32_t)(uintptr_t)&dir, (uint32_t)(uintptr_t)&dir);
+    EGSGeometry_GetFuzzyDistancePoint2Point((uint32_t)(uintptr_t)&SfTaserTip, (uint32_t)(uintptr_t)&target,
+                                            (uint32_t)(uintptr_t)&dist);
+    if (dist > 2560)
+        SfTaserSegments = 128;
+    else
+        SfTaserSegments = dist / 20;
+    SfTaserDirection[0] = -dir.x >> 4;
+    SfTaserDirection[1] = -dir.y >> 4;
+    SfTaserDirection[2] = -dir.z >> 4;
+    SfTaserLength = dist >> 8;
+    if (SfTaserLength < 0)
+        SfTaserLength = 0;
+    gParticleSmokeSize = 0x100000;
+    SfTaserLengthStart = SfTaserLength;
+    ParticleInitEmitterPoint((const SfOffset4 *)&target);
+    ParticleInitLifeColor(1, 0xFFFFFF);
+    ParticleInitDirection((const SfVector3 *)SfTaserDirection, 0, 0);
+    group = ParticlePoolAllocate(32, 0);
+    if (group != 0) {
+        group[35] = 10;
+        *(int32_t *)(group + 44) = 5;
+        *(int16_t *)(group + 28) = 0;
+        *(int16_t *)(group + 26) = 0;
+        *(int32_t *)(group + 48) = 3;
+        ParticleStart(group, 32);
+        group[39] = 0;
+        *(int8_t *)(group + 38) = -5;
+        SfTaserTipStart = SfTaserTip;
+        particleTaserState = 1;
+        SfTaserGroup = group;
+        EGSFrameSetPosition((SfFrame *)(uintptr_t)SfGrenadeLauncherLight[11], 0, (const SfVector3 *)&SfTaserTip);
+        EGSDisplayPointSourceParams((int32_t)(uintptr_t)SfGrenadeLauncherLight, 100, 0xFF0000);
+        if (SfGrenadeLauncherLight[0] == 0)
+            EGSDisplayPointSourceOn((uint32_t)(uintptr_t)SfGrenadeLauncherLight);
+    }
+    SfTaserPlayerAnim = *(uint16_t *)(*(uint8_t **)(SF_TASER_PLAYER3 + 20) + 96);
+#undef SF_TASER_TARGET
+#undef SF_TASER_OBJECTS
+#undef SF_TASER_PLAYER
+#undef SF_TASER_PLAYER2
+#undef SF_TASER_PLAYER3
+#undef SF_TASER_SNIPER
+}
+
+/* 0x8004F378: iParticleExplosion (prototype MAP name). Allocates and seeds a burst
+   particle group around a world position. */
+uint8_t *iParticleExplosion(int32_t unused, int32_t *pos, int32_t count, int32_t type, int32_t id, int32_t size, int32_t range)
+{
+    typedef struct SfBurstParticle
+    {
+        uint8_t pad_00[4];
+        int32_t y;
+        uint8_t pad_08[12];
+        int32_t vel_y;
+        uint8_t pad_18[12];
+        int16_t frame;
+        int16_t next;
+        uint8_t sprite[56];
+        int16_t frame_start;
+        int16_t texture;
+        int16_t frame_base;
+        uint8_t pad_66[2];
+    } SfBurstParticle;
+    extern long gMultiTextures[];
+    extern int rand(void);
+    extern void ParticleInitEmitterMask(const int32_t *origin, const int32_t *mask);
+    extern uint8_t *ParticlePoolAllocate(int32_t count, int32_t flags);
+    extern void ParticleStart(uint8_t *group, int32_t count);
+#ifdef SF_PS1_MATCHING
+    extern SfBurstParticle sfBurstPool[] __asm__("SfParticlePool");
+#define SF_BURST_POOL sfBurstPool
+#else
+    extern uint8_t *SfHostParticlePool(void);
+#define SF_BURST_POOL ((SfBurstParticle *)(void *)SfHostParticlePool())
+#endif
+#define SF_BURST_FRAMES(t) (*(int16_t *)((uint8_t *)gMultiTextures + (t) * 12))
+    int32_t mask[3];
+    int32_t cam[3];
+    int32_t dir[4] = { 0, 0, 0, 0 };
+    uint8_t *group;
+    SfBurstParticle *p;
+    int32_t index;
+    int32_t next;
+    int32_t base;
+    int32_t mode;
+    int32_t size64;
+
+    (void)unused;
+    cam[0] = *(int32_t *)(**(uint8_t ***)gCamera + 20);
+    cam[1] = *(int32_t *)(**(uint8_t ***)gCamera + 24);
+    cam[2] = *(int32_t *)(**(uint8_t ***)gCamera + 28);
+    cam[1] = -cam[1];
+    if (id < 0)
+    {
+        dir[0] = pos[0] - cam[0];
+        dir[1] = pos[1] - cam[1];
+        dir[2] = pos[2] - cam[2];
+        GTEMath_VectorNormal((uint32_t)(uintptr_t)dir, (uint32_t)(uintptr_t)dir);
+        range = 1023;
+        dir[0] = -dir[0] >> 5;
+        dir[1] = -dir[1] >> 5;
+        dir[2] = -dir[2] >> 5;
+    }
+    size64 = size << 6;
+    mask[2] = mask[1] = mask[0] = (size64 - size) >> 12;
+    ParticleInitEmitterMask(pos, mask);
+    ParticleInitDirection((const SfVector3 *)dir, range, 0);
+    group = ParticlePoolAllocate(count, 0);
+    if (group != 0)
+    {
+        group[35] = 0x80;
+        *(int16_t *)(group + 26) = -size << 8;
+        *(int16_t *)(group + 28) = 0;
+        *(int32_t *)(group + 44) = 0;
+        *(int32_t *)(group + 48) = 4;
+        ParticleStart(group, count);
+        index = *(int16_t *)(group + 30);
+        group[35] = (size64 + (size << 5)) >> 12;
+        group[37] = 0;
+        if (type == 0)
+        {
+            if (id < 0)
+            {
+                *(int16_t *)(group + 28) = 2;
+                base = SF_BURST_FRAMES(2) - 1;
+            }
+            else
+            {
+                *(int16_t *)(group + 28) = 2;
+                base = SF_BURST_FRAMES(2) - 5;
+            }
+            mode = 1;
+        }
+        else if (type == 3)
+        {
+            *(int16_t *)(group + 28) = 1;
+            base = SF_BURST_FRAMES(1) - 1;
+            mode = 1;
+            *(int16_t *)(group + 26) = 0;
+        }
+        else
+        {
+            *(int16_t *)(group + 28) = type == 1 ? 3 : 4;
+            base = SF_BURST_FRAMES(*(int16_t *)(group + 28)) - 1;
+            mode = 3;
+        }
+        for (; index >= 0; index = next)
+        {
+            p = &SF_BURST_POOL[index];
+            next = p->next;
+            if (p->y < pos[1])
+                p->y = pos[1] * 2 - p->y;
+            p->vel_y = p->vel_y < 0 ? -p->vel_y : p->vel_y;
+            p->frame = (rand() & 7) + base;
+            p->frame_start = p->frame;
+            EGSTextureSetSpriteTransparency((SfSprite *)p->sprite, mode);
+            p->frame_base = base;
+            p->texture = *(int16_t *)(group + 28);
+        }
+        *(int16_t *)(group + 8) = PARTICLE_POINT(0);
+        *(int16_t *)(group + 10) = PARTICLE_POINT(1);
+        *(int16_t *)(group + 12) = PARTICLE_POINT(2);
+        *(int16_t *)(group + 32) = id;
+        *(int32_t *)group = 0;
+        *(int8_t *)(group + 38) = -16;
+    }
+    return group;
+#undef SF_BURST_FRAMES
+#undef SF_BURST_POOL
+}
+
+/* 0x8004F6DC: ParticleExplosion (prototype MAP name). Spawns the explosion smoke and
+   fire groups for an object or world position and plays its sound. */
+uint8_t *ParticleExplosion(int32_t id, int32_t *pos, int32_t unused, int32_t size, int32_t big)
+{
+    typedef struct SfExplosionParticle
+    {
+        int32_t x;
+        int32_t y;
+        int32_t z;
+        uint8_t pad_0c[4];
+        int32_t vx;
+        int32_t vy;
+        int32_t vz;
+        uint8_t pad_1c[76];
+    } SfExplosionParticle;
+    extern int32_t gParticleSmokeSize;
+    extern int16_t SfParticleActiveCount;
+    extern int rand(void);
+    extern void SysPlaySong(int32_t song, int32_t channel, int32_t first, int32_t second);
+    extern uint8_t *iParticleExplosion(int32_t unused, int32_t *pos, int32_t count, int32_t type, int32_t id, int32_t size, int32_t range);
+#ifdef SF_PS1_MATCHING
+    extern SfLevelObjectRecord76 *sfBlastObjects[] __asm__("gameObjectsInfo");
+    extern SfLevelModelRecord20 *sfBlastModels[] __asm__("gameObjectsModelInfo");
+    extern uint8_t ***sfBlastCamera[] __asm__("gCamera");
+    extern SfExplosionParticle sfBlastPool[] __asm__("SfParticlePool");
+#define SF_BLAST_OBJECTS sfBlastObjects[0]
+#define SF_BLAST_MODELS sfBlastModels[0]
+#define SF_BLAST_CAMERA sfBlastCamera[0]
+#define SF_BLAST_POOL sfBlastPool
+#else
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+    extern SfLevelModelRecord20 *gameObjectsModelInfo;
+    extern uint8_t *SfHostParticlePool(void);
+#define SF_BLAST_OBJECTS gameObjectsInfo
+#define SF_BLAST_MODELS gameObjectsModelInfo
+#define SF_BLAST_CAMERA ((uint8_t ***)gCamera)
+#define SF_BLAST_POOL ((SfExplosionParticle *)(void *)SfHostParticlePool())
+#endif
+    int32_t v[3];
+    uint8_t *group;
+    int32_t obj;
+    int32_t on_object = 0;
+    int32_t count;
+    int32_t i;
+    uint8_t ***cam;
+
+    (void)unused;
+    obj = id;
+    if (id == 666)
+        obj = -1;
+    ParticleInitLifeColorNoInfrared(16, 0x808080);
+    gParticleSmokeSize = 16;
+    count = 1;
+    if (big)
+        count = 3;
+    if (obj >= 0 && obj != 666
+        && *(int16_t *)&SF_BLAST_MODELS[*(int32_t *)&SF_BLAST_OBJECTS[obj]] == 108)
+    {
+        on_object = 1;
+        obj = -1;
+    }
+    group = iParticleExplosion(obj, pos, count, 0, 0, size, 0);
+    if (group != 0)
+    {
+        *(uint32_t *)group = 0x80000F00;
+        if (on_object)
+        {
+            SF_BLAST_POOL[*(int16_t *)(group + 30)].x = pos[0];
+            SF_BLAST_POOL[*(int16_t *)(group + 30)].y = pos[1];
+            SF_BLAST_POOL[*(int16_t *)(group + 30)].z = pos[2];
+            SF_BLAST_POOL[*(int16_t *)(group + 30)].vx = 0;
+            SF_BLAST_POOL[*(int16_t *)(group + 30)].vy = -0x8000;
+            SF_BLAST_POOL[*(int16_t *)(group + 30)].vz = 0;
+        }
+        if (big)
+        {
+            SysPlaySong(0, 0, 0, (int32_t)(uintptr_t)pos);
+            *(uint32_t *)(group + 4) |= 0x80000;
+            if (id == 666 && SfParticleActiveCount + 24 < 120)
+            {
+                ParticleInitLifeColorNoInfrared(16, 0xFFFFFF);
+                gParticleSmokeSize = 0x810;
+                for (i = 0; i < (rand() & 1) + 2; i++)
+                {
+                    group = iParticleExplosion(-1, pos, 9, 0, 666, 256, 0);
+                    if (group != 0)
+                    {
+                        v[0] = (rand() & 0xFFF) - 2047;
+                        v[2] = (rand() & 0xFFF) - 2047;
+                        v[1] = 0;
+                        GTEMath_VectorNormal((uint32_t)(uintptr_t)v, (uint32_t)(uintptr_t)v);
+                        *(int16_t *)(group + 14) = v[0] >> 2;
+                        cam = SF_BLAST_CAMERA;
+                        *(int16_t *)(group + 18) = v[2] >> 2;
+                        v[0] = *(int32_t *)(**cam + 20);
+                        v[1] = *(int32_t *)(**cam + 24);
+                        v[2] = *(int32_t *)(**cam + 28);
+                        v[1] = -v[1];
+                        v[0] -= pos[0];
+                        v[1] -= pos[1];
+                        v[2] -= pos[2];
+                        GTEMath_VectorNormal((uint32_t)(uintptr_t)v, (uint32_t)(uintptr_t)v);
+                        *(int16_t *)(group + 14) += v[0] >> 1;
+                        *(int16_t *)(group + 18) += v[2] >> 1;
+                        *(int16_t *)(group + 14) >>= 1;
+                        *(int16_t *)(group + 18) >>= 1;
+                        *(int16_t *)(group + 16) = ((rand() & 0x1FF) + 700) * 2;
+                        *(int16_t *)(group + 26) = -10518;
+                        *(uint32_t *)group = 0x800007FF;
+                    }
+                }
+            }
+        }
+    }
+    return group;
+#undef SF_BLAST_OBJECTS
+#undef SF_BLAST_MODELS
+#undef SF_BLAST_CAMERA
+#undef SF_BLAST_POOL
+}

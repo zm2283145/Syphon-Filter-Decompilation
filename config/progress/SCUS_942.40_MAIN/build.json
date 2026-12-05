@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "d43072ce8f093353d9bb8421440697d48b8a62a6a507c1bbe572dcbae7192a02",
+  "source_digest": "41579f20c23697d2930325b1935e4cdccdc9a3da50e6de054fb927f08ca2179e",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -14850,12 +14850,62 @@
         "compiled_sha256": "863fa2451a24254d0f2d616003e36c9fe51eab3dafceed2e17e30c80a51a7067",
         "exact": true
       }
+    },
+    {
+      "name": "ParticleTaser",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8004D278",
+      "target_size": 844,
+      "compiled_size": 844,
+      "compiled_sha256": "a256b004bd7816c442f4e00d9adf50c2fa2c863744c2fa7bb0182794d469457f",
+      "exact": true
+    },
+    {
+      "name": "iParticleExplosion",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x8004F378",
+      "target_size": 868,
+      "compiled_size": 868,
+      "compiled_sha256": "52a3bdffaa76e07197f556d5945eb9aedcda1cf1c91e6692b49e6a5b55e6bac4",
+      "exact": true,
+      "rodata": {
+        "address": "0x80011F60",
+        "target_size": 16,
+        "compiled_address": "0x80011F60",
+        "compiled_size": 16,
+        "compiled_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+        "exact": true
+      }
+    },
+    {
+      "name": "ParticleExplosion",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8004F6DC",
+      "target_size": 1088,
+      "compiled_size": 1088,
+      "compiled_sha256": "bc67ac353f8230dbf96cf03e01e5f273d2a0c3fbf02e41adbae5f3a72dbd829b",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "d43072ce8f093353d9bb8421440697d48b8a62a6a507c1bbe572dcbae7192a02",
+    "source_digest": "41579f20c23697d2930325b1935e4cdccdc9a3da50e6de054fb927f08ca2179e",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

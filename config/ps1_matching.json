@@ -10029,6 +10029,41 @@
         "size": 16,
         "target_sha256": "863fa2451a24254d0f2d616003e36c9fe51eab3dafceed2e17e30c80a51a7067"
       }
+    },
+    {
+      "name": "ParticleTaser",
+      "address": "0x8004D278",
+      "size": 844,
+      "target_sha256": "a256b004bd7816c442f4e00d9adf50c2fa2c863744c2fa7bb0182794d469457f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "iParticleExplosion",
+      "address": "0x8004F378",
+      "size": 868,
+      "target_sha256": "52a3bdffaa76e07197f556d5945eb9aedcda1cf1c91e6692b49e6a5b55e6bac4",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "rodata": {
+        "address": "0x80011F60",
+        "size": 16,
+        "target_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+      }
+    },
+    {
+      "name": "ParticleExplosion",
+      "address": "0x8004F6DC",
+      "size": 1088,
+      "target_sha256": "bc67ac353f8230dbf96cf03e01e5f273d2a0c3fbf02e41adbae5f3a72dbd829b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -11311,11 +11346,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "iParticleExplosion",
-      "address": "0x8004F378",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "EGSFrameLookAtPoint",
       "address": "0x800DD464",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -11633,11 +11663,6 @@
     {
       "name": "iWeaponShootCB",
       "address": "0x80025C04",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "ParticleExplosion",
-      "address": "0x8004F6DC",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
@@ -16548,6 +16573,90 @@
       "size": 2,
       "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gTaserGobjID",
+      "address": "0x801169A0",
+      "size": 4,
+      "identity_evidence": "demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c address-order alignment",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfTaserTip",
+      "address": "0x8011CE88",
+      "size": 16,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfTaserTipStart",
+      "address": "0x8011CE98",
+      "size": 16,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfTaserDirection",
+      "address": "0x8011CEA8",
+      "size": 12,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfTaserLength",
+      "address": "0x8011672C",
+      "size": 2,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfTaserLengthStart",
+      "address": "0x80116730",
+      "size": 2,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfTaserSegments",
+      "address": "0x80116734",
+      "size": 2,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfTaserGroup",
+      "address": "0x8011673C",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfTaserShooter",
+      "address": "0x80116740",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfTaserPlayerAnim",
+      "address": "0x80116748",
+      "size": 1,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfTaserSniperMode",
+      "address": "0x8011674C",
+      "size": 1,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gMultiTextures",
+      "address": "0x8010C240",
+      "size": 324,
+      "access_width": 2,
+      "status": "Demo SIPHON.MAP name (sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c, anchored on gWeaponInfo). Access view only; data owned by src/data/g_multi_textures.c; no extra Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

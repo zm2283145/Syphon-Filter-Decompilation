@@ -479,3 +479,16 @@ int32_t LOSGeometry_GetIntersectLine2AnimFacePlane(void *ray, void *face, void *
 {
     (void)ray; (void)face; (void)point; (void)normal; main_b_calls++; return 0;
 }uint8_t *SfHostLosHitArray(void) { return losHitArray; }
+int32_t gTaserGobjID;
+int32_t SfTaserTip[4];
+int32_t SfTaserTipStart[4];
+int32_t SfTaserDirection[3];
+int16_t SfTaserLength;
+int16_t SfTaserLengthStart;
+int16_t SfTaserSegments;
+uint8_t *SfTaserGroup;
+uint8_t *SfTaserShooter;
+uint8_t SfTaserPlayerAnim;
+uint8_t SfTaserSniperMode;
+uint8_t *SfHostParticlePool(void) { extern uint8_t SfParticlePool[]; return SfParticlePool; }
+long gMultiTextures[81];

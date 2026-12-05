@@ -545,18 +545,6 @@ int32_t rand(void)
 {
     return (int32_t)(uintptr_t)sf_draft_call(0x800EC8F4u, 0u, 0);
 }
-void * iParticleExplosion(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6)
-{
-    uint32_t args[7];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    args[3] = (uint32_t)(uintptr_t)a3;
-    args[4] = (uint32_t)(uintptr_t)a4;
-    args[5] = (uint32_t)(uintptr_t)a5;
-    args[6] = (uint32_t)(uintptr_t)a6;
-    return (void *)(uintptr_t)sf_draft_call(0x8004F378u, 7u, args);
-}
 void SysStopXA(void)
 {
     (void)sf_draft_call(0x8006C7CCu, 0u, 0);
@@ -869,16 +857,6 @@ void SfGameCameraModeConfigure(SfAddress context, int32_t kind, int32_t a2, int3
 void iWeaponShootCB(void)
 {
     (void)sf_draft_call(0x80025C04u, 0u, NULL);
-}
-void ParticleExplosion(int32_t particle_group, int32_t *position, int32_t *direction, int32_t radius, int32_t count)
-{
-    uint32_t args[5];
-    args[0] = (uint32_t)particle_group;
-    args[1] = (uint32_t)(uintptr_t)position;
-    args[2] = (uint32_t)(uintptr_t)direction;
-    args[3] = (uint32_t)radius;
-    args[4] = (uint32_t)count;
-    (void)sf_draft_call(0x8004F6DCu, 5u, args);
 }
 void CollisionGobjReleaseModeGrabCAS(int16_t id, int32_t message)
 {
