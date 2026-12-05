@@ -11583,3 +11583,427 @@ void AUTOPICKUPObjDispatch(uint8_t *message)
         break;
     }
 }
+
+/* 0x80068770: DamageGobjCAS2 (prototype MAP name). Applies one hit: works out the shooter's weapon, shows the bullet hole and impact particle, switches the hit to flak-jacket damage (kind 23) when armour absorbs it, subtracts armour or health, and on a kill requests the death CAS action (with a random 101..106 variant for some hit types), pushes the body away from the shooter or the blast origin, and calls the destroy or damaged callback before posting message 13. Retail differs from the prototype in the weapon/flak tests, the alive check and the kill impulse. SfDamageBlastOrigin (0x80135D78) is an AUTHORED name. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void DamageGobjCAS2(int16_t id, int16_t from, int16_t by, int32_t amount, int32_t kind, int32_t aimed, int32_t *pos, int32_t *normal)
+{
+    typedef struct SfDgc2Vec {
+        int32_t x;
+        int32_t y;
+        int32_t z;
+        int32_t pad;
+    } SfDgc2Vec;
+    typedef struct SfDgc2Health {
+        uint8_t pad00[6];
+        int16_t armor;
+        int16_t health;
+        uint8_t pad0a[4];
+        int16_t type;
+    } SfDgc2Health;
+    typedef struct SfDgc2Move {
+        uint8_t pad00[96];
+        SfDgc2Vec velocity;
+        SfDgc2Vec impulse;
+    } SfDgc2Move;
+    typedef struct SfDgc2Ctrl {
+        uint8_t pad00[82];
+        uint8_t mode;
+    } SfDgc2Ctrl;
+    typedef struct SfDgc2Obj {
+        uint8_t pad00[2];
+        int16_t id;
+        uint8_t pad04[8];
+        SfDgc2Move *move;
+        uint32_t *cas;
+        uint8_t pad14[4];
+        SfDgc2Health *health;
+        SfDgc2Ctrl *ctrl;
+        uint8_t pad20[2];
+        uint8_t state;
+    } SfDgc2Obj;
+    typedef struct SfDgc2Info {
+        uint8_t pad00[36];
+        uint32_t flags;
+        uint8_t pad28[12];
+        SfDgc2Obj *runtime;
+        uint8_t pad38[20];
+    } SfDgc2Info;
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+    extern uint32_t gSniperMode;
+    extern int32_t gCurrentWeapon[];
+    extern uint8_t gPlayerOnFireFlag;
+    extern SfDgc2Vec SfDamageBlastOrigin;
+    extern void *SfDamageDamagedCallback;
+    extern uint32_t sf_lower_damage_destroy_hook_word;
+    extern void sub_80066D74(int32_t id);
+    extern int32_t sub_8006090C(int32_t id, int32_t from, SfDgc2Vec *dir);
+    extern void sub_8007EFD0(SfDgc2Obj *gobj);
+    extern void DamageShowObjectBulletHole(int16_t id, int32_t *pos, int32_t *normal);
+    extern void iDamageShowParticle(int32_t index, int32_t a1, int32_t effect, int32_t *pos, int32_t *dir);
+    extern void DamageShowFlakJacketMsg(int16_t id);
+    extern int32_t NPCDebugGetNoDamageFlag(void);
+    extern void CASRequestAction(int32_t id, int32_t action);
+    extern int rand(void);
+    extern uint8_t SfByte_801168D1;
+    extern uint8_t SfByte_80116B7C;
+    extern int32_t EGSMathFIXMul(int32_t a, int32_t b);
+    extern void SfDamageGobjRelativePoint(int32_t *point, uint8_t *gobj, int32_t *out);
+    extern void DamageDeathCAS(int16_t id, int32_t action);
+    extern void SysPlaySong(int32_t song, int32_t channel, int32_t first, int32_t second);
+    extern void AnimateGobjRequestHit(SfDgc2Obj *gobj, SfDgc2Vec *dir, uint8_t mode);
+    extern void SysPostMessage(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f, int32_t g, int32_t h);
+    static const SfDgc2Vec zero = { 0, 0, 0, 0 };
+    SfDgc2Vec dir;
+    SfDgc2Vec push;
+    SfDgc2Vec hit_dir;
+    SfDgc2Info *info = (SfDgc2Info *)gameObjectsInfo;
+    SfDgc2Obj *gobj = info[id].runtime;
+    SfDgc2Health *health = gobj->health;
+    int32_t type = health->type;
+    uint8_t hurt = 1;
+    int32_t weapon;
+    uint8_t live;
+    int32_t armor;
+    int32_t killed;
+    int32_t action;
+    void (*cb)(int32_t, int32_t);
+
+    if (from == gPlayerOffset && gobj->state == 2) {
+        sub_80066D74(id);
+    }
+#define SF_DGC2_REC(i) (((SfDgc2Info *)gameObjectsInfo)[i])
+#define SF_DGC2_WEAPON(r) (*(uint8_t *)&(r).flags != 0 ? *(uint8_t *)&(r).flags \
+    : (((r).flags & 0x3000) == 0x1000 ? 19 : (((r).flags & 0x3000) == 0x2000 ? 20 : 0)))
+    if (from >= 0) {
+        if (SF_DGC2_REC(from).runtime->id != gPlayerOffset) {
+            weapon = SF_DGC2_WEAPON(SF_DGC2_REC(SF_DGC2_REC(from).runtime->id));
+        } else {
+            weapon = gCurrentWeapon[0];
+        }
+    } else {
+        weapon = 0;
+    }
+    if (aimed != 0 && weapon != 16) {
+        DamageShowObjectBulletHole(id, pos, normal);
+    }
+    if ((gobj->health->health == 0x7FFF && gobj->state == 2 && type != 18)
+        || (gobj->health->armor != 0
+            && (gobj->id == gPlayerOffset || (((SfDgc2Info *)gameObjectsInfo)[gobj->id].flags & 0x4000) || id == gPlayerOffset)
+            && (from != gPlayerOffset || gSniperMode == 0 || amount < 0)
+            && (from != -1 || type == 77)
+            && (uint32_t)(weapon - 16) >= 2 && weapon != 19 && amount != 0x7FFF)) {
+        kind = 23;
+    } else if (gobj->state == 2
+               && (gobj->id == gPlayerOffset || (((SfDgc2Info *)gameObjectsInfo)[gobj->id].flags & 0x4000))
+               && type == 17) {
+        gobj->health->armor = 0;
+    }
+    if (type != 77 && type != 18 && type != 82) {
+        iDamageShowParticle(from, (int32_t)(uintptr_t)gobj, kind, pos, normal);
+    }
+    if ((uint16_t)(gobj->health->health + 1) < 2) {
+        return;
+    }
+    live = 0;
+    if (gobj->health->health != 0x7FFF || (type == 18 && gobj->ctrl != 0 && gobj->ctrl->mode == 9)) {
+        live = 1;
+    }
+    if (live) {
+        if (amount < 0) {
+            amount = -amount;
+        }
+        if (kind == 23) {
+            armor = gobj->health->armor;
+            if (from == gPlayerOffset) {
+                DamageShowFlakJacketMsg(id);
+            }
+            if (from != gPlayerOffset || SfByte_801168D1 == 0) {
+                hurt = 0;
+                armor -= amount;
+            }
+            if (armor <= 0) {
+                armor = 0;
+                if (gobj->state == 2) {
+                    ((SfDgc2Info *)gameObjectsInfo)[gobj->id].flags &= ~0x4000;
+                }
+            }
+            gobj->health->armor = armor;
+        }
+        if (hurt) {
+            if (amount < gobj->health->health && gobj->health->health != 0x7FFF) {
+                health->health -= amount;
+            } else if (NPCDebugGetNoDamageFlag() && id == gPlayerOffset) {
+                gobj->health->health = 150;
+            } else {
+                health->health = 0;
+            }
+        }
+        if (gobj->health->health == 0) {
+            if (gobj->cas != 0) {
+                killed = 0;
+                if (id != gPlayerOffset) {
+                    action = sub_8006090C(id, from, &dir);
+                    if (action) {
+                        type = action;
+                        killed = 1;
+                    }
+                } else {
+                    CASRequestAction(id, 13);
+                    SfByte_80116B7C = 0;
+                }
+                if (id != gPlayerOffset && !killed && (*gobj->cas & 2)
+                    && ((uint32_t)(type - 15) < 2 || type == 18) && rand() % 100 > 40) {
+                    CASRequestAction(id, rand() % 6 + 101);
+                } else {
+                    CASRequestAction(id, type);
+                }
+                if ((killed || type == 17) && (uint32_t)(gobj->state - 1) < 2) {
+                    if (killed) {
+                        push = dir;
+                        gobj->move->velocity.x = 0;
+                        gobj->move->velocity.y = 0;
+                        gobj->move->velocity.z = 0;
+                    } else if (from != -1) {
+                        SfDamageGobjRelativePoint(pos, (uint8_t *)((SfDgc2Info *)gameObjectsInfo)[from].runtime, &dir.x);
+                        dir.x = -dir.x;
+                        dir.y = -dir.y;
+                        dir.z = -dir.z;
+                        dir.y = 0;
+                        GTEMath_VectorNormal((uint32_t)(uintptr_t)&dir, (uint32_t)(uintptr_t)&dir);
+                        push.x = EGSMathFIXMul(dir.x, -0x18000);
+                        push.y = EGSMathFIXMul(dir.y, -0x18000);
+                        push.z = EGSMathFIXMul(dir.z, -0x18000);
+                        push.y += 0x1C000;
+                    } else {
+                        SfDamageGobjRelativePoint(&SfDamageBlastOrigin.x, (uint8_t *)gobj, &dir.x);
+                        dir.y = 0;
+                        GTEMath_VectorNormal((uint32_t)(uintptr_t)&dir, (uint32_t)(uintptr_t)&dir);
+                        push.x = EGSMathFIXMul(dir.x, -0x18000);
+                        push.y = EGSMathFIXMul(dir.y, -0x18000);
+                        push.z = EGSMathFIXMul(dir.z, -0x18000);
+                        push.y += 0x20000;
+                    }
+                    gobj->move->impulse.x += push.x;
+                    gobj->move->impulse.y += push.y;
+                    gobj->move->impulse.z += push.z;
+                }
+            } else {
+                DamageDeathCAS(id, type);
+            }
+            cb = (void (*)(int32_t, int32_t))(uintptr_t)sf_lower_damage_destroy_hook_word;
+        } else {
+            if ((uint32_t)(gobj->state - 1) < 2) {
+                hit_dir = zero;
+                if (from != -1) {
+                    SfDamageGobjRelativePoint(pos, (uint8_t *)((SfDgc2Info *)gameObjectsInfo)[from].runtime, &hit_dir.x);
+                }
+                if (gobj->id == gPlayerOffset && !gPlayerOnFireFlag) {
+                    SysPlaySong(1, rand() % 5 + 53, (int32_t)(uintptr_t)gobj, 0);
+                }
+                if (gobj->id == gPlayerOffset) {
+                    if (!gPlayerOnFireFlag) {
+                        if (hit_dir.x != 0 || hit_dir.y != 0 || hit_dir.z != 0) {
+                            AnimateGobjRequestHit(gobj, &hit_dir, 0);
+                        } else {
+                            sub_8007EFD0(gobj);
+                        }
+                    }
+                } else if (hit_dir.x != 0 || hit_dir.y != 0 || hit_dir.z != 0) {
+                    AnimateGobjRequestHit(gobj, &hit_dir, 1);
+                }
+            }
+            cb = (void (*)(int32_t, int32_t))(uintptr_t)SfDamageDamagedCallback;
+        }
+        if (cb != 0) {
+            cb(id, by);
+        }
+    }
+    if (live || gobj->state == 14) {
+        SysPostMessage(13, 4, by, id, 0, 0, 0, 0);
+    }
+}
+#undef SF_DGC2_REC
+#undef SF_DGC2_WEAPON
+
+/* 0x80069224: DamageGobjCAS (prototype MAP name). Hit-animation callback: picks the hit point (SfDamageHitPoint, AUTHORED name, 0x8011E670) and direction from the attacker's aim target, the sniper target or the object frame, then fires the taser effect, applies the damage now through DamageGobjCAS2 or queues a delayed packet, and clears the pending attacker ids. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void DamageGobjCAS(int16_t id, int32_t action)
+{
+    typedef struct SfDgcVec {
+        int32_t x;
+        int32_t y;
+        int32_t z;
+        int32_t pad;
+    } SfDgcVec;
+    typedef struct SfDgcFrame {
+        uint8_t pad00[20];
+        int32_t x;
+        int32_t y;
+        int32_t z;
+    } SfDgcFrame;
+    typedef struct SfDgcAnim {
+        int32_t visible;
+        uint8_t pad04[8];
+        SfDgcFrame *frame;
+        uint8_t pad10[8];
+        SfDgcFrame **frames;
+    } SfDgcAnim;
+    typedef struct SfDgcHealth {
+        uint8_t pad00[2];
+        int16_t material;
+        int16_t from;
+        uint8_t pad06[4];
+        int16_t by;
+        int16_t part;
+        int16_t type;
+    } SfDgcHealth;
+    typedef struct SfDgcTarget {
+        int16_t id;
+        uint8_t pad02[90];
+        int16_t id2;
+        uint8_t pad5e[6];
+        SfDgcVec pos;
+        SfDgcVec aim_pos;
+        SfDgcVec dir;
+        SfDgcVec aim_dir;
+    } SfDgcTarget;
+    typedef struct SfDgcObj {
+        uint8_t pad00[2];
+        int16_t id;
+        uint8_t pad04[4];
+        SfDgcAnim *anim;
+        uint8_t pad0c[8];
+        SfDgcTarget *target;
+        SfDgcHealth *health;
+        uint8_t pad1c[6];
+        uint8_t state;
+    } SfDgcObj;
+    typedef struct SfDgcInfo {
+        uint8_t pad00[52];
+        SfDgcObj *runtime;
+        uint8_t pad38[20];
+    } SfDgcInfo;
+    typedef struct SfDgcPacket {
+        int32_t x;
+        int32_t z;
+        int16_t y;
+        int16_t nx;
+        int16_t ny;
+        int16_t nz;
+        int16_t target;
+        int16_t part;
+        int16_t from;
+        int16_t by;
+        int32_t kind;
+        uint8_t delay;
+        uint8_t pad1d;
+        uint8_t aimed;
+    } SfDgcPacket;
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+    extern SfDgcVec SfDamageHitPoint;
+    extern int16_t particleTaserState;
+    extern uint32_t gSniperMode;
+    extern int32_t gCurrentWeapon[];
+    extern SfCamera *gCamera;
+    extern void *SniperGetTarget(int32_t *out);
+    extern void SfDamageGobjRelativePoint(int32_t *point, uint8_t *gobj, int32_t *out);
+    extern int rand(void);
+    extern void ParticleTaser(int32_t *pos);
+    extern int32_t ParticleDamageDelay(int32_t index, int32_t *pos);
+    extern uint8_t *iDamagePacketAlloc(void);
+    extern void ParticleTracer(uint8_t *gobj, int32_t *target, int32_t unused);
+    SfDgcVec dir;
+    uint8_t aimed = 0;
+    SfDgcPacket *packet = 0;
+    SfDgcObj *gobj = ((SfDgcInfo *)gameObjectsInfo)[id].runtime;
+    SfDgcHealth *health = gobj->health;
+    int32_t from = health->from;
+    int32_t by = health->by;
+    SfDgcObj *attacker;
+    SfDgcTarget *target;
+    int32_t delay;
+
+    (void)action;
+    if (gobj->anim->visible != 0 || gobj->id == gPlayerOffset) {
+        if (health->type == 0x892) {
+            SfDamageHitPoint.x = gobj->anim->frame->x;
+            SfDamageHitPoint.y = gobj->anim->frame->y;
+            SfDamageHitPoint.z = gobj->anim->frame->z;
+            SfDamageHitPoint.y = -SfDamageHitPoint.y;
+            dir = gobj->target->dir;
+        } else if (from != -1) {
+            attacker = ((SfDgcInfo *)gameObjectsInfo)[from].runtime;
+            target = attacker->target;
+            aimed = 1;
+            if (from == gPlayerOffset && gSniperMode != 0) {
+                SfDamageHitPoint = *(SfDgcVec *)SniperGetTarget(0);
+                dir = target->dir;
+            } else if (id == target->id) {
+                SfDamageHitPoint = target->pos;
+                dir = target->dir;
+            } else if (id == target->id2) {
+                SfDamageHitPoint = target->aim_pos;
+                dir = target->aim_dir;
+            } else {
+                SfDamageHitPoint.x = gobj->anim->frame->x;
+                SfDamageHitPoint.y = gobj->anim->frame->y;
+                SfDamageHitPoint.z = gobj->anim->frame->z;
+                SfDamageHitPoint.y = -SfDamageHitPoint.y;
+                SfDamageGobjRelativePoint(&SfDamageHitPoint.x, (uint8_t *)attacker, &dir.x);
+                aimed = 0;
+            }
+        } else {
+            if ((uint32_t)(gobj->state - 1) < 2) {
+                SfDamageHitPoint.x = gobj->anim->frames[rand() % 15]->x;
+                SfDamageHitPoint.y = gobj->anim->frames[rand() % 15]->y;
+                SfDamageHitPoint.z = gobj->anim->frames[rand() % 15]->z;
+                SfDamageHitPoint.y = -SfDamageHitPoint.y;
+            } else {
+                SfDamageHitPoint.x = gobj->anim->frame->x;
+                SfDamageHitPoint.y = gobj->anim->frame->y;
+                SfDamageHitPoint.z = gobj->anim->frame->z;
+                SfDamageHitPoint.y = -SfDamageHitPoint.y;
+            }
+            if (by != -1) {
+                SfDamageGobjRelativePoint(&SfDamageHitPoint.x, (uint8_t *)((SfDgcInfo *)gameObjectsInfo)[by].runtime, &dir.x);
+            } else {
+                dir.x = (**(SfDgcFrame ***)gCamera)->x;
+                dir.y = (**(SfDgcFrame ***)gCamera)->y;
+                dir.z = (**(SfDgcFrame ***)gCamera)->z;
+                dir.y = -dir.y;
+                dir.x -= SfDamageHitPoint.x;
+                dir.y -= SfDamageHitPoint.y;
+                dir.z -= SfDamageHitPoint.z;
+            }
+        }
+        if (from == gPlayerOffset && gCurrentWeapon[0] == 14 && particleTaserState == 0) {
+            ParticleTaser(&SfDamageHitPoint.x);
+        } else if (from < 0) {
+            DamageGobjCAS2(id, from, by, health->part, gobj->health->material, aimed, &SfDamageHitPoint.x, &dir.x);
+        } else {
+            delay = ParticleDamageDelay(from, &SfDamageHitPoint.x);
+            if (delay > 0) {
+                packet = (SfDgcPacket *)iDamagePacketAlloc();
+            }
+            if (packet != 0) {
+                packet->delay = delay + 1;
+                packet->kind = gobj->health->material;
+                packet->target = id;
+                packet->from = from;
+                packet->by = by;
+                packet->part = health->part;
+                packet->aimed = aimed;
+                packet->x = SfDamageHitPoint.x;
+                packet->y = SfDamageHitPoint.y;
+                packet->z = SfDamageHitPoint.z;
+                packet->nx = dir.x;
+                packet->ny = dir.y;
+                packet->nz = dir.z;
+            } else {
+                DamageGobjCAS2(id, from, by, health->part, gobj->health->material, aimed, &SfDamageHitPoint.x, &dir.x);
+            }
+            ParticleTracer((uint8_t *)((SfDgcInfo *)gameObjectsInfo)[from].runtime, &SfDamageHitPoint.x, 0);
+        }
+        health->by = -1;
+        health->from = -1;
+    }
+}

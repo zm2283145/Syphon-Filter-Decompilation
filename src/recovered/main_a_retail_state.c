@@ -837,19 +837,6 @@ void EGSDisplayTransformWorldToScreen(void *world, void *screen)
     args[1] = (uint32_t)(uintptr_t)screen;
     (void)sf_draft_call(0x800C6EACu, 2u, args);
 }
-void DamageGobjCAS2(int32_t target, int32_t owner, int32_t type, int32_t part, int32_t damage, int32_t flag, void *pos, void *dir)
-{
-    uint32_t args[8];
-    args[0] = (uint32_t)target;
-    args[1] = (uint32_t)owner;
-    args[2] = (uint32_t)type;
-    args[3] = (uint32_t)part;
-    args[4] = (uint32_t)damage;
-    args[5] = (uint32_t)flag;
-    args[6] = (uint32_t)(uintptr_t)pos;
-    args[7] = (uint32_t)(uintptr_t)dir;
-    (void)sf_draft_call(0x80068770u, 8u, args);
-}
 void InitBxv2(void *box, uint8_t *faces, int32_t damage, uint32_t flags)
 {
     uint32_t args[4];

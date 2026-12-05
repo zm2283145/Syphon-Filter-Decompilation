@@ -10997,6 +10997,35 @@
         "--dont-force-G0",
         "--absolute-externs=gameObjectsInfo,gObjPlayer"
       ]
+    },
+    {
+      "name": "DamageGobjCAS2",
+      "address": "0x80068770",
+      "size": 2740,
+      "target_sha256": "e0809875eb18efcfa2107d9adcbcd16f109f648d3cf1f08f51713dc0b00c2185",
+      "compiler": "gcc-2.7.2-psx",
+      "rodata": {
+        "address": "0x800120A4",
+        "size": 16,
+        "target_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+      },
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerOffset,gSniperMode,gCurrentWeapon,gPlayerOnFireFlag,SfByte_801168D1,SfByte_80116B7C,SfDamageBlastOrigin"
+      ]
+    },
+    {
+      "name": "DamageGobjCAS",
+      "address": "0x80069224",
+      "size": 1884,
+      "target_sha256": "e1f20403fb2adbab863089b1772ec43d61754cd16ac8bd1db2e12d2d68b21111",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerOffset,gSniperMode,gCurrentWeapon,particleTaserState,gCamera,SfDamageHitPoint"
+      ]
     }
   ],
   "external_functions": [
@@ -13190,6 +13219,18 @@
     {
       "name": "sub_8008D6E8",
       "address": "0x8008D6E8"
+    },
+    {
+      "name": "sub_80066D74",
+      "address": "0x80066D74"
+    },
+    {
+      "name": "sub_8006090C",
+      "address": "0x8006090C"
+    },
+    {
+      "name": "sub_8007EFD0",
+      "address": "0x8007EFD0"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -18714,6 +18755,28 @@
       "size": 4,
       "identity_evidence": "Authored name; overlay code outside the main text called by AUTOPICKUPObjDispatch message 2, bound as a symbol (as MemCardInit)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfDamageHitPoint",
+      "address": "0x8011E670",
+      "size": 16,
+      "identity_evidence": "Authored name; 16-byte hit point vector written by DamageGobjCAS before the damage call or packet",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfDamageBlastOrigin",
+      "address": "0x80135D78",
+      "size": 16,
+      "identity_evidence": "Authored name; explosion origin vector DamageGobjCAS2 pushes killed bodies away from",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_801168D1",
+      "address": "0x801168D1",
+      "size": 1,
+      "identity_evidence": "Address-derived name; byte flag that stops the player's flak-jacket armour from being reduced in DamageGobjCAS2",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "access_width": 1
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

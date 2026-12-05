@@ -778,3 +778,11 @@ void EGSDisplayLOSSectorPolys(int32_t sector, uint8_t steep, uint8_t arg2) { (vo
 /* Round 53 stand-ins */
 void sub_8008D6E8(void *npc) { (void)npc; main_b_calls++; }
 void SfOvlEntry_8014EDBC(void *key) { (void)key; main_b_calls++; }
+
+/* Round 54 stand-ins */
+void sub_80066D74(int32_t id) { (void)id; main_b_calls++; }
+int32_t sub_8006090C(int32_t id, int32_t from, void *dir) { (void)id; (void)from; (void)dir; main_b_calls++; return 0; }
+void sub_8007EFD0(void *gobj) { (void)gobj; main_b_calls++; }
+uint32_t SfDamageHitPoint[4];
+uint32_t SfDamageBlastOrigin[4];
+uint8_t SfByte_801168D1;

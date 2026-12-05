@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "83fac6a648e7b9d3fee4c97ab3a675baa0f038d428017c5566ee74186aae79dd",
+  "source_digest": "df3350773248939df1c1119783d03a5210e21123590888dfed804038085d3ce2",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -16197,12 +16197,52 @@
         "compiled_sha256": "7c4fda710b0e14fb3585cca3ab6a0b95f2efdc1167164fa81bd657061c9bdda2",
         "exact": true
       }
+    },
+    {
+      "name": "DamageGobjCAS2",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerOffset,gSniperMode,gCurrentWeapon,gPlayerOnFireFlag,SfByte_801168D1,SfByte_80116B7C,SfDamageBlastOrigin"
+      ],
+      "address": "0x80068770",
+      "target_size": 2740,
+      "compiled_size": 2740,
+      "compiled_sha256": "e0809875eb18efcfa2107d9adcbcd16f109f648d3cf1f08f51713dc0b00c2185",
+      "exact": true,
+      "rodata": {
+        "address": "0x800120A4",
+        "target_size": 16,
+        "compiled_address": "0x800120A4",
+        "compiled_size": 16,
+        "compiled_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+        "exact": true
+      }
+    },
+    {
+      "name": "DamageGobjCAS",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerOffset,gSniperMode,gCurrentWeapon,particleTaserState,gCamera,SfDamageHitPoint"
+      ],
+      "address": "0x80069224",
+      "target_size": 1884,
+      "compiled_size": 1884,
+      "compiled_sha256": "e1f20403fb2adbab863089b1772ec43d61754cd16ac8bd1db2e12d2d68b21111",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "83fac6a648e7b9d3fee4c97ab3a675baa0f038d428017c5566ee74186aae79dd",
+    "source_digest": "df3350773248939df1c1119783d03a5210e21123590888dfed804038085d3ce2",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
