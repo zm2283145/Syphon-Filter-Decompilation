@@ -4978,3 +4978,383 @@ void ParticleStart(uint8_t *group, int32_t count)
 #undef SF_PS_HOST_VEC
 #endif
 }
+
+/* 0x800549DC: ParticleDisplayPolyWorld (prototype MAP name). Draws debris
+ * particles as world-space triangles spinning in the XY (mode 3) or ZY
+ * (mode 6) plane, freeing a particle when any vertex falls behind the
+ * camera. Structure adapted from MrSapps/UnfilteredSyphon (upstream
+ * 8950f27, used with the author's permission) and re-derived against US
+ * retail, which drops the prototype's per-particle frame counter. The
+ * do/while(0) around the colour load keeps it ahead of the mode test. */
+void ParticleDisplayPolyWorld(uint8_t *group)
+{
+    typedef struct SfWorldVertex { int16_t angle; int16_t radius; int16_t offset; } SfWorldVertex;
+    typedef struct SfWorldParticle {
+        int32_t x, y, z;
+        uint8_t pad_0c[20];
+        uint32_t color;
+        int16_t life;
+        int16_t next;
+        uint8_t prim[40];
+        SfWorldVertex verts[3];
+        int16_t angle;
+        uint8_t pad_64[4];
+    } SfWorldParticle;
+    typedef struct SfWorldPoly { uint32_t tag; int32_t depth; uint8_t pad_08[4]; uint32_t rgb; int32_t xy[6]; } SfWorldPoly;
+    typedef struct SfWorldVec { int32_t x, y, z, pad; } SfWorldVec;
+#ifdef SF_PS1_MATCHING
+    extern SfWorldParticle sfWorldPool[] __asm__("SfParticlePool");
+#define SF_WORLD_POOL sfWorldPool
+#else
+    extern uint8_t *SfHostParticlePool(void);
+#define SF_WORLD_POOL ((SfWorldParticle *)(void *)SfHostParticlePool())
+#endif
+    extern void ParticleFree(void *owner, void *particle, int32_t prev, int32_t index);
+    extern void EGSDisplayTransformWorldToScreen(const void *world, int32_t *screen);
+    extern int32_t rcos(int32_t angle);
+    extern int32_t rsin(int32_t angle);
+    SfWorldVec screen;
+    SfWorldVec v;
+    SfWorldVec w;
+    SfWorldParticle *p;
+    SfWorldPoly *poly;
+    int32_t angle;
+    int32_t i;
+    int32_t prev;
+    uint32_t color;
+    int32_t xy2;
+    int32_t xy0;
+    int32_t xy1;
+    int32_t depth;
+    int32_t bias;
+
+    prev = 0;
+    i = *(int16_t *)(group + 30);
+    xy2 = 0x7FFFFFFF;
+    while (i >= 0) {
+        p = &SF_WORLD_POOL[i];
+        angle = p->angle;
+        if (p->life > 0) {
+            if (p->life < *(uint8_t *)(group + 34))
+                p->color -= *(uint32_t *)group;
+            do {
+                color = p->color;
+            } while (0);
+            if (*(uint8_t *)(group + 37) == 3) {
+                v.x = p->x + ((p->verts[0].radius * rcos(angle + p->verts[0].angle)) >> 12);
+                v.y = p->y + ((p->verts[0].radius * rsin(angle + p->verts[0].angle)) >> 12);
+                v.z = p->z + p->verts[0].offset;
+                EGSDisplayTransformWorldToScreen(&v, (int32_t *)&screen);
+                if (screen.z <= 0) {
+                    ParticleFree(group, p, prev, i);
+                    goto done;
+                }
+                xy0 = (uint16_t)screen.x - (screen.y << 16);
+                v.x = p->x + ((p->verts[1].radius * rcos(angle + p->verts[1].angle)) >> 12);
+                v.y = p->y + ((p->verts[1].radius * rsin(angle + p->verts[1].angle)) >> 12);
+                v.z = p->z + p->verts[1].offset;
+                EGSDisplayTransformWorldToScreen(&v, (int32_t *)&screen);
+                if (screen.z <= 0) {
+                    ParticleFree(group, p, prev, i);
+                    goto done;
+                }
+                xy1 = (uint16_t)screen.x - (screen.y << 16);
+                v.x = p->x + ((p->verts[2].radius * rcos(angle + p->verts[2].angle)) >> 12);
+                v.y = p->y + ((p->verts[2].radius * rsin(angle + p->verts[2].angle)) >> 12);
+                v.z = p->z + p->verts[2].offset;
+                EGSDisplayTransformWorldToScreen(&v, (int32_t *)&screen);
+                if (screen.z <= 0) {
+                    ParticleFree(group, p, prev, i);
+                    goto done;
+                }
+                prev = i;
+                xy2 = (uint16_t)screen.x - (screen.y << 16);
+            } else if (*(uint8_t *)(group + 37) == 6) {
+                w.z = p->z + ((p->verts[0].radius * rcos(angle + p->verts[0].angle)) >> 12);
+                w.y = p->y + ((p->verts[0].radius * rsin(angle + p->verts[0].angle)) >> 12);
+                w.x = p->x + p->verts[0].offset;
+                EGSDisplayTransformWorldToScreen(&w, (int32_t *)&screen);
+                xy0 = (uint16_t)screen.x - (screen.y << 16);
+                if (screen.z <= 0) {
+                    ParticleFree(group, p, prev, i);
+                    goto done;
+                }
+                w.z = p->z + ((p->verts[1].radius * rcos(angle + p->verts[1].angle)) >> 12);
+                w.y = p->y + ((p->verts[1].radius * rsin(angle + p->verts[1].angle)) >> 12);
+                w.x = p->x + p->verts[1].offset;
+                EGSDisplayTransformWorldToScreen(&w, (int32_t *)&screen);
+                if (screen.z <= 0) {
+                    ParticleFree(group, p, prev, i);
+                    goto done;
+                }
+                xy1 = (uint16_t)screen.x - (screen.y << 16);
+                w.z = p->z + ((p->verts[2].radius * rcos(angle + p->verts[2].angle)) >> 12);
+                w.y = p->y + ((p->verts[2].radius * rsin(angle + p->verts[2].angle)) >> 12);
+                w.x = p->x + p->verts[2].offset;
+                EGSDisplayTransformWorldToScreen(&w, (int32_t *)&screen);
+                if (screen.z <= 0) {
+                    ParticleFree(group, p, prev, i);
+                } else {
+                    prev = i;
+                    xy2 = (uint16_t)screen.x - (screen.y << 16);
+                }
+            }
+        done:
+            if (xy2 != 0x7FFFFFFF) {
+                if (*(uint32_t *)(group + 4) & 0x8000) {
+                    poly = (SfWorldPoly *)p->prim;
+                    if (color & 0xFF000000)
+                        poly->rgb = (color & 0xFFFFFF) | 0x24000000;
+                    else
+                        poly->rgb = color | 0x24000000;
+                    if (*(uint32_t *)(group + 4) & 0x200)
+                        ((uint8_t *)&poly->rgb)[3] |= 2;
+                    poly->xy[0] = xy0;
+                    poly->xy[2] = xy1;
+                    poly->xy[4] = xy2;
+                    depth = (screen.z >> 2) - (screen.z >> 4);
+                    depth += (bias = *(int8_t *)(group + 38) - 16);
+                    if (depth >= 0)
+                        poly->depth = depth;
+                    else
+                        poly->depth = 0;
+                } else {
+                    poly = (SfWorldPoly *)p->prim;
+                    if (color & 0xFF000000)
+                        poly->rgb = (color & 0xFFFFFF) | 0x20000000;
+                    else
+                        poly->rgb = color | 0x20000000;
+                    if (*(uint32_t *)(group + 4) & 0x200)
+                        ((uint8_t *)&poly->rgb)[3] |= 2;
+                    poly->xy[0] = xy0;
+                    poly->xy[1] = xy1;
+                    poly->xy[2] = xy2;
+                    depth = (screen.z >> 2) - (screen.z >> 4);
+                    depth += (bias = *(int8_t *)(group + 38) - 16);
+                    if (depth >= 0)
+                        poly->depth = depth;
+                    else
+                        poly->depth = 0;
+                }
+            }
+        }
+        i = p->next;
+    }
+#undef SF_WORLD_POOL
+}
+
+/* 0x800540DC: ParticleDisplayPolyFlat4 (prototype MAP name). Draws glows
+ * as camera-facing sprites sized by the group's projected height, adding or
+ * deleting the sprites when the glow comes into or leaves view. Structure
+ * adapted from MrSapps/UnfilteredSyphon (upstream 8950f27, used with the
+ * author's permission) and re-derived against US retail, which halves the
+ * flicker height, scales it by the camera height word and applies the
+ * depth-fog helper sub_800CDBC8 under group flag 0x200000. The inline
+ * origin helpers (GNU nested inline functions on the PS1 build) keep gcc 2.7's
+ * loop pass from hoisting the origin address. */
+void ParticleDisplayPolyFlat4(uint8_t *group)
+{
+#ifdef SF_PS1_MATCHING
+    auto inline int16_t SfGlowOriginX(void) { return POSITION.x - 0xC0; }
+    auto inline int16_t SfGlowOriginY(void) { return POSITION.y - 0x78; }
+    auto inline int16_t SfGlowScreenY(int32_t y) { y = -y; return y - SfGlowOriginY(); }
+#else
+#define SfGlowOriginX() ((int16_t)(POSITION.x - 0xC0))
+#define SfGlowOriginY() ((int16_t)(POSITION.y - 0x78))
+#define SfGlowScreenY(y) ((int16_t)(-(int32_t)(y) - SfGlowOriginY()))
+#endif
+    typedef struct SfGlowSprite {
+        uint32_t tag;
+        int16_t x, y;
+        uint8_t pad_08[12];
+        uint8_t r, g, b;
+        uint8_t pad_17[5];
+        int16_t w, h;
+        uint8_t pad_20[4];
+        int32_t depth;
+    } SfGlowSprite;
+    typedef struct SfGlowParticle {
+        int32_t x, y, z;
+        uint8_t pad_0c[20];
+        uint32_t color;
+        int16_t life;
+        int16_t next;
+        uint8_t prim[58];
+        int16_t angle;
+        uint8_t pad_64[4];
+    } SfGlowParticle;
+    typedef struct SfGlowVec { int32_t x, y, z, pad; } SfGlowVec;
+    typedef struct SfGlowMatrix { int16_t m[3][3]; int32_t t[3]; } SfGlowMatrix;
+#ifdef SF_PS1_MATCHING
+    extern SfGlowParticle sfGlowPool[] __asm__("SfParticlePool");
+    extern int16_t ***sfGlowCamera[] __asm__("gCamera");
+    extern int32_t sfGlowTick[] __asm__("gSystemTick");
+#define SF_GLOW_POOL sfGlowPool
+#define SF_GLOW_CAMERA sfGlowCamera[0]
+#define SF_GLOW_TICK sfGlowTick[0]
+#else
+    extern uint8_t *SfHostParticlePool(void);
+    extern uint32_t gSystemTick[];
+#define SF_GLOW_POOL ((SfGlowParticle *)(void *)SfHostParticlePool())
+#define SF_GLOW_CAMERA ((int16_t ***)(void *)gCamera)
+#define SF_GLOW_TICK ((int32_t)gSystemTick[0])
+#endif
+#define SF_GLOW_MATRIX (*SF_GLOW_CAMERA[0])
+#define SF_GLOW_SPRITE(q) ((SfGlowSprite *)(q)->prim)
+    extern int32_t SfParticleGlowPhase;
+    extern int32_t SfParticleGlowCount;
+    extern int16_t SfCameraHeightAbs;
+    extern void ParticleFree(void *owner, void *particle, int32_t prev, int32_t index);
+    extern void EGSDisplayTransformWorldToScreen(const void *world, int32_t *screen);
+    extern int32_t rcos(int32_t angle);
+    extern uint32_t sub_800CDBC8(uint32_t primitive, int32_t depth);
+    SfGlowVec screen;
+    SfAddress display[2];
+    SfGlowVec pos;
+    SfGlowVec up;
+    SfGlowMatrix m;
+    SfAddress display2[6];
+    int32_t i;
+    int32_t height;
+    int32_t infrared;
+    int32_t prev;
+    int32_t added;
+    int32_t scale;
+    int32_t top;
+    int32_t w;
+    int32_t depth;
+    int32_t bias;
+    int16_t h;
+    int32_t dy;
+    SfGlowParticle *p;
+    SfGlowParticle *q;
+    SfGlowParticle *e;
+    SfGlowParticle *f;
+    SfGlowSprite *sprite;
+
+    CameraGetDisplay((const SfCamera *)SF_GLOW_CAMERA, display);
+    i = *(int16_t *)(group + 30);
+    height = *(uint8_t *)(group + 35);
+    infrared = ((uint8_t *)(uintptr_t)display[0])[6] & 0x10;
+    m.m[0][0] = SF_GLOW_MATRIX[0];
+    m.m[0][1] = -SF_GLOW_MATRIX[1];
+    m.m[0][2] = SF_GLOW_MATRIX[2];
+    m.m[1][0] = -SF_GLOW_MATRIX[3];
+    m.m[1][1] = SF_GLOW_MATRIX[4];
+    m.m[1][2] = -SF_GLOW_MATRIX[5];
+    m.m[2][0] = SF_GLOW_MATRIX[6];
+    m.m[2][1] = -SF_GLOW_MATRIX[7];
+    m.m[2][2] = SF_GLOW_MATRIX[8];
+    prev = 0;
+    added = 0;
+    height *= 16;
+    up.x = m.m[0][1];
+    up.y = m.m[1][1];
+    up.z = m.m[2][1];
+    p = &SF_GLOW_POOL[i];
+    pos.x = p->x + ((up.x * height) >> 12);
+    pos.y = p->y + ((up.y * height) >> 12);
+    pos.z = p->z + ((up.z * height) >> 12);
+    EGSDisplayTransformWorldToScreen(&pos, (int32_t *)&screen);
+    scale = 0;
+    if (screen.z > 0 && (uint32_t)(screen.x + 0xFF) < 0x1FF) {
+        scale = screen.y;
+        EGSDisplayTransformWorldToScreen(p, (int32_t *)&screen);
+        if (screen.y >= scale) {
+            scale = 0;
+        } else {
+            top = scale - screen.y;
+            scale = top << 6;
+            if (*(int32_t *)group >= 0 && *(int16_t *)(group + 28) == 3)
+                scale = top << 7;
+            if (scale > 0x7FFF)
+                scale = 0x7FFF;
+        }
+    }
+    if (*(uint8_t *)(group + 37) == 0) {
+        if (scale != 0) {
+            added = 1;
+            *(uint8_t *)(group + 37) = 1;
+        }
+    } else if (scale == 0) {
+        CameraGetDisplay((const SfCamera *)SF_GLOW_CAMERA, display2);
+        for (i = *(int16_t *)(group + 30); i >= 0; i = e->next) {
+            e = &SF_GLOW_POOL[i];
+            EGSDisplayDeleteSprite((SfDisplayView *)(uintptr_t)display2[0], (SfDisplaySprite *)e->prim);
+        }
+        *(uint8_t *)(group + 37) = 0;
+        return;
+    }
+    while (i >= 0) {
+        q = &SF_GLOW_POOL[i];
+        sprite = SF_GLOW_SPRITE(q);
+        if (i != *(int16_t *)(group + 30))
+            EGSDisplayTransformWorldToScreen(q, (int32_t *)&screen);
+        if (screen.z <= 0) {
+            if (*(int16_t *)(group + 32) < 0) {
+                ParticleFree(group, q, prev, i);
+                goto next;
+            }
+        } else {
+            if (*(int16_t *)(group + 28) == 1) {
+                SfParticleGlowCount++;
+                SfParticleGlowPhase += (rcos(SF_GLOW_TICK) + 0x2000) >> 6;
+                SF_GLOW_SPRITE(q)->w = scale + ((scale * rcos(SfParticleGlowPhase * ((SfParticleGlowCount + 1) & 1))) >> 14);
+                h = (scale + ((scale * rcos(SfParticleGlowPhase * ((SfParticleGlowCount + 1) & 3))) >> 15)) >> 1;
+                SF_GLOW_SPRITE(q)->h = h;
+                h += (h * (4096 - SfCameraHeightAbs)) >> 12;
+                SF_GLOW_SPRITE(q)->h = h;
+                dy = (h >> 8) - 0x78;
+                SF_GLOW_SPRITE(q)->x = screen.x - SfGlowOriginX();
+                SF_GLOW_SPRITE(q)->y = -screen.y - dy - POSITION.y;
+            } else {
+                w = scale;
+                if (*(int32_t *)group < 0 && q->angle == 3 && w < 0x4000)
+                    w *= 2;
+                sprite->x = screen.x - SfGlowOriginX();
+                sprite->y = SfGlowScreenY(screen.y);
+                sprite->w = w;
+                sprite->h = w;
+            }
+            depth = (screen.z >> 2) - (screen.z >> 4);
+            depth += (bias = *(int8_t *)(group + 38) - 16);
+            if (depth >= 0)
+                sprite->depth = depth;
+            else
+                sprite->depth = 0;
+            do {
+                sprite->tag &= 0x7FFFFFFF;
+            } while (0);
+            if (infrared) {
+                sprite->r = 0;
+                sprite->g = (uint32_t)(((uint8_t *)&q->color)[2] + ((uint8_t *)&q->color)[1] + ((uint8_t *)&q->color)[0]) >> 2;
+                sprite->b = 0;
+            } else {
+                sprite->r = q->color;
+                sprite->g = q->color >> 8;
+                sprite->b = ((uint16_t *)&q->color)[1];
+            }
+            if (*(uint32_t *)(group + 4) & 0x200000)
+                sub_800CDBC8((uint32_t)(uintptr_t)sprite, screen.z);
+        }
+        prev = i;
+    next:
+        i = q->next;
+    }
+    if (added) {
+        for (i = *(int16_t *)(group + 30); i >= 0; i = f->next) {
+            f = &SF_GLOW_POOL[i];
+            EGSDisplayAddSprite((SfDisplayView *)(uintptr_t)display[0], (SfDisplaySprite *)f->prim);
+        }
+    }
+#undef SF_GLOW_SPRITE
+#undef SF_GLOW_MATRIX
+#undef SF_GLOW_TICK
+#undef SF_GLOW_CAMERA
+#undef SF_GLOW_POOL
+#ifndef SF_PS1_MATCHING
+#undef SfGlowScreenY
+#undef SfGlowOriginY
+#undef SfGlowOriginX
+#endif
+}

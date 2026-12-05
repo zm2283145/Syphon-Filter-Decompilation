@@ -475,6 +475,10 @@ uint32_t losSectorHitCount;
 uint8_t losSectorHitArray[160];
 uint8_t NPCNumEnemyAlive;
 int16_t SfParticleActiveCount;
+int32_t SfParticleGlowPhase;
+int32_t SfParticleGlowCount;
+int16_t SfCameraHeightAbs;
+uint32_t sub_800CDBC8(uint32_t primitive, int32_t depth) { (void)primitive; (void)depth; main_b_calls++; return 0; }
 int32_t LOSGeometry_GetIntersectLine2AnimFacePlane(void *ray, void *face, void *point, void *normal)
 {
     (void)ray; (void)face; (void)point; (void)normal; main_b_calls++; return 0;

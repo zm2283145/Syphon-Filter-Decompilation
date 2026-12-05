@@ -10121,6 +10121,28 @@
         "--dont-force-G0",
         "--expand-div"
       ]
+    },
+    {
+      "name": "ParticleDisplayPolyWorld",
+      "address": "0x800549DC",
+      "size": 1504,
+      "target_sha256": "ce069414b71cab44d29c9f9e4115729e111a5ffe0d045b4b983122754d822acb",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "ParticleDisplayPolyFlat4",
+      "address": "0x800540DC",
+      "size": 1556,
+      "target_sha256": "1f957f823291024f9ccea5530400dd557403fbc5f00963f70acfdc9cd23c8f8c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -12181,6 +12203,10 @@
     {
       "name": "TextIsStringShowing",
       "address": "0x80086104"
+    },
+    {
+      "name": "sub_800CDBC8",
+      "address": "0x800CDBC8"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -16909,6 +16935,27 @@
       "address": "0x801162D8",
       "size": 4,
       "identity_evidence": "demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c address-order alignment",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfParticleGlowPhase",
+      "address": "0x801166BC",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfParticleGlowCount",
+      "address": "0x801166C0",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfCameraHeightAbs",
+      "address": "0x8011670C",
+      "size": 2,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],
