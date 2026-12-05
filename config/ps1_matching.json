@@ -10583,6 +10583,30 @@
       "target_sha256": "650c5d9a31604368889ab09e03a1091501af60ea3b6988da5c552c5a1b425950",
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": []
+    },
+    {
+      "name": "SaveMemoryCardLoaded",
+      "address": "0x800932DC",
+      "size": 512,
+      "target_sha256": "af14a56a972026994f929ef073d9752d2ac079f42ca83a8fe85364af6691de48",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfByte_801168D0,SfScreenOffset,gAmbientLight,SfSaveGameState,mLevelData"
+      ]
+    },
+    {
+      "name": "TextInitialize",
+      "address": "0x80084698",
+      "size": 572,
+      "target_sha256": "cf58a138bbb70be721e436e1ea5594a02777e64f07734db35b3b2de9ab19c3ed",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfTextCameraView,SfTextCameraAddress"
+      ]
     }
   ],
   "external_functions": [
@@ -12284,12 +12308,6 @@
       "status": "SIPHON.MAP callee corroborated by the SysHalt call path and corresponding prototype body."
     },
     {
-      "name": "TextInitialize",
-      "address": "0x80084698",
-      "prototype": "0x800835F4",
-      "status": "SIPHON.MAP callee corroborated by the SysHalt call path and corresponding prototype body."
-    },
-    {
       "name": "TextStringMakeNoise",
       "address": "0x800861AC",
       "prototype": "0x80085118",
@@ -12657,6 +12675,22 @@
     {
       "name": "sub_80040294",
       "address": "0x80040294"
+    },
+    {
+      "name": "sub_800924D0",
+      "address": "0x800924D0"
+    },
+    {
+      "name": "sub_80014D24",
+      "address": "0x80014D24"
+    },
+    {
+      "name": "sub_800CB250",
+      "address": "0x800CB250"
+    },
+    {
+      "name": "sub_800848D4",
+      "address": "0x800848D4"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -17663,6 +17697,106 @@
       "address": "0x80116820",
       "size": 8,
       "status": "Alias of SfTextStringRectBox used for the absolute address return in SfTextStringRectOf; no independent storage and no Data matching credit."
+    },
+    {
+      "name": "SfByte_801168D0",
+      "address": "0x801168D0",
+      "size": 1,
+      "access_width": 1,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; the retail-only save flag (bit 30 of the save bits) restored by SaveMemoryCardLoaded. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfWord_801163B4",
+      "address": "0x801163B4",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; the retail-only save word (save block +0x80) restored by SaveMemoryCardLoaded. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfTextCameraParamsInit",
+      "address": "0x800124DC",
+      "size": 16,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; the zero camera parameter initialiser copied by TextInitialize. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfTextCameraView",
+      "address": "0x80116128",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; the view argument passed by address to the text camera create call (extent unknown). Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfTextLines",
+      "address": "0x80120F84",
+      "size": 240,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; the ten 24-byte text line primitives built by TextInitialize. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfTextBackdropPoly",
+      "address": "0x80121074",
+      "size": 24,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; the retail-only text backdrop polygon built by TextInitialize. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfTextSprites",
+      "address": "0x8011F5F8",
+      "size": 5280,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; the 120 44-byte text sprite records initialised by TextInitialize. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfWord_801160D0",
+      "address": "0x801160D0",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; a text state word cleared by TextInitialize. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfHalf_801160D4",
+      "address": "0x801160D4",
+      "size": 2,
+      "access_width": 2,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; a text state halfword cleared by TextInitialize. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfWord_80116828",
+      "address": "0x80116828",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; a text state word set to -1 by TextInitialize. Access view only; no Data matching credit."
+    },
+    {
+      "name": "gJoyMap",
+      "address": "0x8010BAF4",
+      "prototype": "0x80105680",
+      "size": 32,
+      "access_width": 4,
+      "identity_evidence": "prototype SIPHON.MAP name at 0x80105680; demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c name at 0x8010AB24 (address-order alignment)",
+      "status": "MAP name; joystick button map restored by SaveMemoryCardLoaded. Access view only; no Data matching credit."
+    },
+    {
+      "name": "gTextCamera",
+      "address": "0x80116964",
+      "prototype": "0x801102B4",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "prototype SIPHON.MAP name at 0x801102B4; demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c name at 0x801159FC (address-order alignment)",
+      "status": "MAP name; text camera created by TextInitialize. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfSaveBlockView",
+      "address": "0x801217B8",
+      "size": 256,
+      "status": "AUTHORED whole-block view of the 0x100-byte memory-card save block (contains mLevelData at +4); used by SaveMemoryCardLoaded for the checksum walk. Access view only; no independent storage claim and no Data matching credit."
+    },
+    {
+      "name": "SfTextCameraAddress",
+      "address": "0x80116964",
+      "size": 4,
+      "status": "Alias of gTextCamera for the absolute address argument in TextInitialize; no independent storage and no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

@@ -978,13 +978,6 @@ void SysStopSound(void)
 {
     (void)sf_draft_call(0x8006B868u, 0u, NULL);
 }
-int32_t TextInitialize(int32_t mode)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)mode;
-    return (int32_t)sf_draft_call(0x80084698u, 1u, args);
-}
-
 uint32_t SfLevelSetStringNoiseHost(uint16_t handle, uint8_t enabled)
 {
     uint32_t args[2] = {handle, enabled};

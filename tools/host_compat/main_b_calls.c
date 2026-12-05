@@ -580,6 +580,24 @@ void sub_8004FBA0(int32_t owner, int32_t *position, int32_t radius, uint32_t col
     main_b_calls++;
 }
 
+/* Round 31 stand-ins */
+uint32_t SfSaveBlockView[64];
+uint32_t gJoyMap[8];
+uint8_t SfByte_801168D0;
+int32_t SfWord_801163B4;
+uint32_t SfTextCameraParamsInit[4];
+uint32_t SfTextCameraView;
+void *gTextCamera;
+uint32_t SfTextLines[60];
+uint32_t SfTextBackdropPoly[6];
+uint32_t SfTextSprites[1320];
+int32_t SfWord_801160D0;
+int16_t SfHalf_801160D4;
+int32_t SfWord_80116828;
+void sub_800924D0(void) {}
+void sub_80014D24(int32_t level) { (void)level; }
+int32_t sub_800CB250(int32_t a0, void *params, int32_t a2, void *view, int32_t a4, int32_t a5, int32_t a6, void **camera) { (void)a0; (void)params; (void)a2; (void)view; (void)a4; (void)a5; (void)a6; (void)camera; return 0; }
+void sub_800848D4(uint8_t *sprites, int32_t count) { (void)sprites; (void)count; }
 /* Round 30 stand-ins */
 struct { int16_t x, y, w, h; } SfTextStringRectBox;
 

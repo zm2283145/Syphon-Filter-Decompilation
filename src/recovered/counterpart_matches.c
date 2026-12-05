@@ -7099,3 +7099,196 @@ int16_t *TextStringRect(uint16_t id, int32_t all)
     }
     return SfTextStringRectOf(s, all);
 }
+
+/* 0x800932DC: SaveMemoryCardLoaded (prototype and demo MAP name). Verifies the additive and XOR checksums of the 0x100-byte memory-card save block, then restores the continue weapon state, health and armour, the joystick map, flight controls, ambient light, master volumes, stereo flag, screen offset and the retail-only flag and word, and changes to the saved level. Returns 0 on a checksum mismatch, otherwise 1. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+int32_t SaveMemoryCardLoaded(void)
+{
+    typedef struct SfSaveSlot { uint8_t b[4]; } SfSaveSlot;
+    typedef struct SfSaveBits { uint32_t level : 8; uint32_t weapon : 8; uint32_t radar : 1; uint32_t flight : 1; uint32_t highest : 5; uint32_t stereo : 1; uint32_t ambient : 6; uint32_t flag30 : 1; uint32_t unk31 : 1; } SfSaveBits;
+    typedef struct SfSaveBlock {
+        uint16_t health;
+        uint16_t armor;
+        uint32_t bits;
+        uint8_t volume[3];
+        uint8_t joyMap[8];
+        uint8_t unk13;
+        uint32_t weaponsAvailable;
+        SfSaveSlot weapons[25];
+        uint16_t screen[2];
+        uint32_t unk80;
+        uint8_t pad_84[0x74];
+        uint32_t xorSum;
+        uint32_t sum;
+    } SfSaveBlock;
+    typedef struct SfContinueBlock {
+        int32_t weapon;
+        uint32_t weaponsAvailable;
+        SfSaveSlot weapons[26];
+        uint8_t pad_70[0x44];
+        uint16_t health;
+        uint16_t armor;
+    } SfContinueBlock;
+    extern int32_t gJoyMap[];
+    extern uint8_t SfByte_801168D0;
+    extern int32_t SfWord_801163B4;
+    extern void sub_800924D0(void);
+    extern void sub_80014D24(int32_t level);
+    extern void JoystickSetFlightControls(int32_t on);
+    extern void SysSoundSetMasterVolume(int32_t channel, int32_t volume);
+    extern void SysSoundSetStereoFlag(int32_t on);
+    extern SfSaveBlock SfSaveBlockView;
+#define SF_SAVE (&SfSaveBlockView)
+#ifdef SF_PS1_MATCHING
+    extern SfSaveBits sfSaveBits[] __asm__("mLevelData");
+    extern SfContinueBlock sfContinue __asm__("SfSaveGameState");
+#define SF_CONT (&sfContinue)
+#else
+#define sfSaveBits ((SfSaveBits *)sf_draft_guest_ptr(0x801217BCu))
+#define SF_CONT ((SfContinueBlock *)sf_draft_guest_ptr(0x801218C0u))
+#endif
+    uint32_t sum = 0;
+    uint32_t xorSum = 0;
+    int32_t i;
+    uint32_t *p;
+
+    for (p = (uint32_t *)SF_SAVE; p < &SF_SAVE->xorSum; p++) {
+        sum += *p;
+        xorSum ^= *p;
+    }
+    if (SF_SAVE->xorSum != xorSum) {
+        return 0;
+    }
+    if (SF_SAVE->sum != sum) {
+        return 0;
+    }
+    SF_CONT->weapon = sfSaveBits[0].weapon;
+    SF_CONT->weaponsAvailable = SF_SAVE->weaponsAvailable;
+    for (i = 0; i < 25; i++) {
+        SF_CONT->weapons[i + 1] = SF_SAVE->weapons[i];
+    }
+    SF_CONT->health = SF_SAVE->health;
+    SF_CONT->armor = SF_SAVE->armor;
+    for (i = 0; i < 8; i++) {
+        gJoyMap[i] = SF_SAVE->joyMap[i];
+    }
+    JoystickSetFlightControls(sfSaveBits[0].flight);
+    gAmbientLight = (sfSaveBits[0].ambient << 16) + (sfSaveBits[0].ambient << 8) + sfSaveBits[0].ambient;
+    SysSoundSetMasterVolume(0, SF_SAVE->volume[0]);
+    SysSoundSetMasterVolume(1, SF_SAVE->volume[1]);
+    SysSoundSetMasterVolume(2, SF_SAVE->volume[2]);
+    SysSoundSetStereoFlag(sfSaveBits[0].stereo);
+    SfByte_801168D0 = sfSaveBits[0].flag30;
+    SfScreenOffset.x = SF_SAVE->screen[0];
+    SfScreenOffset.y = SF_SAVE->screen[1];
+    sub_800924D0();
+    sub_80014D24(sfSaveBits[0].level);
+    SfWord_801163B4 = SF_SAVE->unk80;
+    return 1;
+#undef SF_SAVE
+#undef SF_CONT
+#ifndef SF_PS1_MATCHING
+#undef sfSaveBits
+#endif
+}
+
+/* 0x80084698: TextInitialize (prototype and demo MAP name). Optionally creates the text camera, resets the six text windows and the spare window, clears the 40 text string records and the marker list, initialises the 120 text sprites, builds the ten text lines and the retail-only backdrop polygon. Defined void here (retail leaves 3 in v0); the shared declaration still says int32_t. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void TextInitialize(int32_t createCamera)
+{
+    typedef struct SfTxtParams { int32_t v[4]; } SfTxtParams;
+    typedef struct SfTxtWindow {
+        uint32_t flags;
+        uint8_t r, g, b;
+        int8_t yAdjust;
+        int16_t x, y, w, h;
+        void *strings;
+    } SfTxtWindow;
+    typedef struct SfTxtString {
+        void *chars;
+        int32_t startTick;
+        int32_t endTick;
+        uint16_t length;
+        uint8_t pad_e[6];
+        uint8_t flags;
+        uint8_t pad_15[3];
+        void *next;
+    } SfTxtString;
+    typedef struct SfTxtLine { uint32_t tag; uint8_t pad_4[20]; } SfTxtLine;
+    typedef struct SfTxtPoly { uint32_t tag; int32_t mode; } SfTxtPoly;
+    extern SfTxtParams SfTextCameraParamsInit;
+    extern uint8_t SfTextCameraView;
+    extern void *gTextCamera;
+#ifdef SF_PS1_MATCHING
+    extern void *SfTextCameraAddress[];
+#define SF_TIN_CAMERA_ADDRESS SfTextCameraAddress
+#define SF_TIN_RECORDS sf_text_string_records
+#else
+#define SF_TIN_CAMERA_ADDRESS (&gTextCamera)
+#define SF_TIN_RECORDS ((uint8_t *)sf_draft_guest_ptr(SF_TEXT_RECORD_BASE))
+#endif
+    extern SfTxtLine SfTextLines[];
+    extern SfTxtPoly SfTextBackdropPoly[];
+    extern uint8_t SfTextSprites[];
+    extern uint8_t SfTextWindows[];
+    extern uint32_t SfWord_801160D8;
+    extern int32_t SfWord_801160D0;
+    extern int16_t SfHalf_801160D4;
+    extern int32_t SfWord_80116828;
+    extern int32_t sub_800CB250(int32_t a0, SfTxtParams *params, int32_t a2, void *view, int32_t a4, int32_t a5, int32_t a6, void **camera);
+    extern void sub_800848D4(uint8_t *sprites, int32_t count);
+    SfTxtParams params = SfTextCameraParamsInit;
+    SfTxtWindow *w;
+    SfTxtString *s;
+    int32_t i;
+
+    w = (SfTxtWindow *)SfTextWindows;
+    s = (SfTxtString *)SF_TIN_RECORDS;
+    if (createCamera) {
+        sub_800CB250(0, &params, 1, &SfTextCameraView, 4, 2, 0, SF_TIN_CAMERA_ADDRESS);
+        ((uint16_t *)gTextCamera)[3] |= 1;
+    }
+    SfWord_801160D0 = 0;
+    SfHalf_801160D4 = 0;
+    SfWord_80116828 = -1;
+    for (i = 0; i < 6; i++, w++) {
+        w->y = 0;
+        w->x = 0;
+        w->h = 0;
+        w->w = 0;
+        w->strings = 0;
+        w->flags = 0;
+        w->b = 0x80;
+        w->g = 0x80;
+        w->r = 0x80;
+        w->yAdjust = 0;
+    }
+    w->x = -0x7A;
+    w->y = 0x5A;
+    w->w = 0xD2;
+    w->h = 0x3C;
+    w->strings = 0;
+    w->b = 0x80;
+    w->g = 0x80;
+    w->r = 0x80;
+    w->yAdjust = 0;
+    w[1].strings = 0;
+    w->flags |= 4;
+    for (i = 0; i < 40; i++, s++) {
+        s->length = 0;
+        s->endTick = 0;
+        s->startTick = 0;
+        s->chars = 0;
+        s->next = 0;
+        s->flags = 0;
+    }
+    SfWord_801160D8 = 0;
+    sub_800848D4(SfTextSprites, 120);
+    for (i = 0; i < 10; i++) {
+        EGSDisplayBuildLineF((uint32_t)(uintptr_t)&SfTextLines[i], 0, 0x4000400, 0x4000400);
+        SfTextLines[i].tag = 0;
+    }
+    EGSDisplayBuildPoly4F((uint32_t)(uintptr_t)SfTextBackdropPoly, 0x503028, 0x4000400, 0x4000400, 0x4000400, 0x4000400);
+    SfTextBackdropPoly[0].tag = 0;
+    SfTextBackdropPoly[0].mode = 3;
+}
+#undef SF_TIN_CAMERA_ADDRESS
+#undef SF_TIN_RECORDS
