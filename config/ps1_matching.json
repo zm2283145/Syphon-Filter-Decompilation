@@ -9994,6 +9994,41 @@
       "assembler_flags": [
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "GTELOSFinish",
+      "address": "0x800769CC",
+      "size": 652,
+      "target_sha256": "4fdfa257f560254be1e61a602a18fdbc4ad04ed96f02bbe9398f8d8a1ae9aba1",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "NPCPickAimer",
+      "address": "0x80061F78",
+      "size": 672,
+      "target_sha256": "dac1c111a4412f6b8829074151e020b5204c8f94a69629e2e8df41ec668f39ac",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "ParticleUpdateGlass",
+      "address": "0x800546F0",
+      "size": 748,
+      "target_sha256": "e4738c16c150f13c64aa4c641073721322048b4f48db21eb9cede729d169849e",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "rodata": {
+        "address": "0x80011FB0",
+        "size": 16,
+        "target_sha256": "863fa2451a24254d0f2d616003e36c9fe51eab3dafceed2e17e30c80a51a7067"
+      }
     }
   ],
   "external_functions": [
@@ -16483,6 +16518,34 @@
       "name": "SfCasHipTable",
       "address": "0x80119408",
       "size": 56,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "losSectorHitCount",
+      "address": "0x80116A38",
+      "size": 4,
+      "identity_evidence": "demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c address-order alignment",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "losSectorHitArray",
+      "address": "0x8012FC08",
+      "size": 160,
+      "identity_evidence": "demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c address-order alignment",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "NPCNumEnemyAlive",
+      "address": "0x801168E4",
+      "size": 1,
+      "identity_evidence": "demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c address-order alignment",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfParticleActiveCount",
+      "address": "0x80116AE4",
+      "size": 2,
       "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }

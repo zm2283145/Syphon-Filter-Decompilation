@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "c4eb48cb62ff1195bf32af91bfd92aafe4f34338e554ada3d25d1eab2e3529a2",
+  "source_digest": "d43072ce8f093353d9bb8421440697d48b8a62a6a507c1bbe572dcbae7192a02",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -14800,12 +14800,62 @@
       "compiled_size": 648,
       "compiled_sha256": "53e4691243c2a8228a67af19a22e73963e33eb9ea01db86602a03a8c6453c718",
       "exact": true
+    },
+    {
+      "name": "GTELOSFinish",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "address": "0x800769CC",
+      "target_size": 652,
+      "compiled_size": 652,
+      "compiled_sha256": "4fdfa257f560254be1e61a602a18fdbc4ad04ed96f02bbe9398f8d8a1ae9aba1",
+      "exact": true
+    },
+    {
+      "name": "NPCPickAimer",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "address": "0x80061F78",
+      "target_size": 672,
+      "compiled_size": 672,
+      "compiled_sha256": "dac1c111a4412f6b8829074151e020b5204c8f94a69629e2e8df41ec668f39ac",
+      "exact": true
+    },
+    {
+      "name": "ParticleUpdateGlass",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "address": "0x800546F0",
+      "target_size": 748,
+      "compiled_size": 748,
+      "compiled_sha256": "e4738c16c150f13c64aa4c641073721322048b4f48db21eb9cede729d169849e",
+      "exact": true,
+      "rodata": {
+        "address": "0x80011FB0",
+        "target_size": 16,
+        "compiled_address": "0x80011FB0",
+        "compiled_size": 16,
+        "compiled_sha256": "863fa2451a24254d0f2d616003e36c9fe51eab3dafceed2e17e30c80a51a7067",
+        "exact": true
+      }
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "c4eb48cb62ff1195bf32af91bfd92aafe4f34338e554ada3d25d1eab2e3529a2",
+    "source_digest": "d43072ce8f093353d9bb8421440697d48b8a62a6a507c1bbe572dcbae7192a02",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

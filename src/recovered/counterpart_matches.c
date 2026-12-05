@@ -3487,3 +3487,264 @@ uint8_t *CASGetHipMotion(int32_t id)
 #undef SF_CAS_OBJECTS
 #undef SF_CAS_MODELS
 }
+
+/* 0x800769CC: GTELOSFinish (prototype MAP name). Resolves the queued LOS sector hits
+   against animated face planes and records the resulting hits; retail
+   caps the hit count instead of asserting. */
+void GTELOSFinish(void *query, uint8_t windows, uint8_t flags)
+{
+    typedef struct SfLosSectorHit {
+        uint8_t *face;
+        int32_t verts;
+    } SfLosSectorHit;
+    typedef struct SfLosHitRecord {
+        uint8_t pad_00[8];
+        int32_t type;
+        void *box;
+        int32_t normal[4];
+        int32_t point[4];
+        uint8_t pad_30[28];
+        uint8_t *window;
+    } SfLosHitRecord;
+    extern uint32_t losSectorHitCount;
+    extern SfLosSectorHit losSectorHitArray[];
+    extern int32_t losAnimFace[];
+    extern int32_t losRay[];
+    extern uint32_t losHitCount;
+#ifdef SF_PS1_MATCHING
+    extern SfLosHitRecord losHitArray[];
+#define SF_GLF_HITS losHitArray
+#else
+    /* Host: LOSSortHits declares losHitArray with its own view in this file. */
+    extern uint8_t *SfHostLosHitArray(void);
+#define SF_GLF_HITS ((SfLosHitRecord *)(void *)SfHostLosHitArray())
+#endif
+    extern int32_t LOSGeometry_GetIntersectLine2AnimFacePlane(void *ray, void *face, void *point, void *normal);
+    extern void GobjLOSLoop(void *gobj, int32_t mode, int32_t flags);
+    extern void LOSVerifyHits(void *gobj);
+    uint32_t i;
+    SfLosSectorHit *sh;
+    uint8_t *face;
+    SfLosHitRecord *hit;
+    int32_t kind;
+
+    for (i = 0; i < losSectorHitCount; i++) {
+        sh = &losSectorHitArray[i];
+        face = sh->face;
+        kind = 3;
+        if (*(int32_t *)face < 0)
+            kind = 4;
+        losAnimFace[0] = kind;
+        losAnimFace[2] = (int32_t)(uintptr_t)&losAnimFace[3];
+        hit = &SF_GLF_HITS[losHitCount];
+        if (kind == 3) {
+            losAnimFace[5] = sh->verts + (face[7] << 3) / 3;
+            losAnimFace[6] = sh->verts + (face[10] << 3) / 3;
+            losAnimFace[7] = sh->verts + (face[11] << 3) / 3;
+        } else if (kind == 4) {
+            losAnimFace[5] = sh->verts + (face[7] << 3) / 3;
+            losAnimFace[6] = sh->verts + (face[10] << 3) / 3;
+            losAnimFace[7] = sh->verts + (face[8] << 3) / 3;
+#ifdef SF_PS1_MATCHING
+            /* Retail losAnimFace spans 36 bytes; the host view stops at 32. */
+            losAnimFace[8] = sh->verts + (face[11] << 3) / 3;
+#endif
+        }
+        if (LOSGeometry_GetIntersectLine2AnimFacePlane(losRay, losAnimFace, hit->point, hit->normal) == 0) {
+            hit->window = face;
+            hit->type = 0;
+            hit->box = 0;
+            if (losHitCount < 19)
+                losHitCount++;
+        }
+    }
+    GobjLOSLoop(query, 1, flags);
+    if (windows)
+        GobjLOSLoop(query, 2, 0);
+    LOSVerifyHits(query);
+#undef SF_GLF_HITS
+}
+
+/* 0x80061F78: NPCPickAimer (prototype MAP name). Chooses which NPC may aim at the
+   player this frame and sets or clears the in-range flag from the
+   weapon range limit. */
+void NPCPickAimer(int32_t id, int32_t dist)
+{
+    typedef struct { uint8_t pad_00[12]; uint32_t flags; uint8_t pad_10[16]; } SfAimWeaponInfo;
+#ifdef SF_PS1_MATCHING
+    extern SfAimWeaponInfo sfAimWeapons[] __asm__("gWeaponInfo");
+#define SF_AIM_WEAPONS sfAimWeapons
+    extern int16_t sfAimSysLevel[] __asm__("gSysInfo");
+    extern uint8_t *sfAimObjects[] __asm__("gameObjectsInfo");
+    extern SfLevelModelRecord20 *sfAimModels[] __asm__("gameObjectsModelInfo");
+    extern int32_t sfAimPlayerOffset[] __asm__("gPlayerOffset");
+    extern int32_t sfAimCurrentWeapon[] __asm__("gCurrentWeapon");
+#define SF_AIM_LEVEL sfAimSysLevel[0]
+#define SF_AIM_OBJECTS sfAimObjects[0]
+#define SF_AIM_MODELS sfAimModels[0]
+#define SF_AIM_PLAYER sfAimPlayerOffset[0]
+#define SF_AIM_WEAPON sfAimCurrentWeapon[0]
+#else
+    extern uint8_t gWeaponInfo[];
+#define SF_AIM_WEAPONS ((SfAimWeaponInfo *)(void *)gWeaponInfo)
+    extern uint16_t gSysInfo[];
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+    extern SfLevelModelRecord20 *gameObjectsModelInfo;
+    extern int32_t gPlayerOffset;
+    extern int32_t gCurrentWeapon[];
+#define SF_AIM_LEVEL ((int16_t)gSysInfo[0])
+#define SF_AIM_OBJECTS ((uint8_t *)gameObjectsInfo)
+#define SF_AIM_MODELS gameObjectsModelInfo
+#define SF_AIM_PLAYER gPlayerOffset
+#define SF_AIM_WEAPON gCurrentWeapon[0]
+#endif
+#define SF_AIM_RECORD(i) (SF_AIM_OBJECTS + (i) * 76)
+#define SF_AIM_INDEX(r) ((r)[36] != 0 ? (r)[36] \
+    : ((*(uint32_t *)((r) + 36) & 0x3000) == 0x1000 ? 19 \
+    : ((*(uint32_t *)((r) + 36) & 0x3000) == 0x2000 ? 20 : 0)))
+    extern int16_t SfNpcStrafeGobjId;
+    extern uint8_t NPCNumEnemyAlive;
+    uint8_t *obj;
+    uint8_t *npc;
+    int32_t limit;
+
+    if (SF_AIM_LEVEL != 4) {
+        obj = *(uint8_t **)(SF_AIM_RECORD(id) + 52);
+        npc = *(uint8_t **)(obj + 28);
+        limit = 1024;
+        if (*(uint32_t *)(npc + 32) & 0x10) {
+            SfNpcStrafeGobjId = id;
+        } else if (SfNpcStrafeGobjId < 0
+                   && (!(**(uint32_t **)(obj + 16) & 2) || NPCNumEnemyAlive == 1)
+                   && *(int16_t *)(*(uint8_t **)(obj + 24) + 8) > 0 && npc[72] == 2) {
+            if ((*(int16_t *)(obj + 2) != SF_AIM_PLAYER
+                    ? (SF_AIM_RECORD(*(int16_t *)(obj + 2))[36] != 0
+                       || (*(uint32_t *)(SF_AIM_RECORD(*(int16_t *)(obj + 2)) + 36) & 0x3000) == 0x1000
+                       || (*(uint32_t *)(SF_AIM_RECORD(*(int16_t *)(obj + 2)) + 36) & 0x3000) == 0x2000)
+                    : SF_AIM_WEAPON != 0)
+                && (id == 666 || SF_AIM_MODELS[*(uint32_t *)SF_AIM_RECORD(id)].class_00 != 76))
+                SfNpcStrafeGobjId = id;
+        } else if (id == SfNpcStrafeGobjId) {
+            if (dist < 819 && (**(uint32_t **)(obj + 16) & 2) && NPCNumEnemyAlive >= 2)
+                SfNpcStrafeGobjId = -1;
+            limit = 8192;
+        }
+        if (((SF_AIM_WEAPONS[SF_AIM_INDEX(SF_AIM_RECORD(*(int16_t *)(obj + 2)))].flags >> 3) & 7) == 2)
+            limit = 819;
+        if (dist <= limit)
+            *(uint32_t *)(npc + 32) |= 0x2000;
+        else
+            *(uint32_t *)(npc + 32) &= ~0x2000;
+    }
+#undef SF_AIM_LEVEL
+#undef SF_AIM_OBJECTS
+#undef SF_AIM_MODELS
+#undef SF_AIM_PLAYER
+#undef SF_AIM_WEAPON
+#undef SF_AIM_RECORD
+#undef SF_AIM_INDEX
+#undef SF_AIM_WEAPONS
+}
+
+/* 0x800546F0: ParticleUpdateGlass (prototype MAP name). Moves falling glass particles;
+   particles that reach the floor spawn a small shard burst and are freed. */
+void ParticleUpdateGlass(uint8_t *group)
+{
+    typedef struct SfGlassParticle {
+        int32_t x, y, z, pad_0c;
+        int32_t vx, vy, vz;
+        uint8_t pad_1c[10];
+        int16_t next;
+        uint8_t pad_28[4];
+        int32_t depth;
+        uint8_t pad_30[46];
+        int16_t fade;
+        uint8_t pad_60[2];
+        int16_t spin;
+        int16_t spin_rate;
+        uint8_t pad_66[2];
+    } SfGlassParticle;
+    extern SfGlassParticle SfParticlePool[];
+    extern int16_t SfParticleActiveCount;
+    extern int rand(void);
+    extern int32_t gParticleSmokeSize;
+    extern int32_t sub_800EA474(int32_t angle);
+    extern int32_t rsin(int32_t angle);
+    extern void ParticleInitAngle(int32_t x, int32_t y, int32_t z);
+    extern void ParticleInitEmitterMask(const int32_t *origin, const int32_t *mask);
+    extern void ParticleInitLifeColor(uint32_t life, uint32_t color);
+    extern uint8_t *ParticlePoolAllocate(int32_t count, int32_t flags);
+    extern void ParticleStart(uint8_t *group, int32_t count);
+    extern void ParticleFree(void *owner, void *particle, int32_t prev, int32_t index);
+    extern void EGSDisplayTransformWorldToScreen(const void *world, int32_t *screen);
+    int32_t mask[4] = { 31, 31, 31 };
+    int32_t pos[4];
+    int32_t screen[4];
+    int32_t prev = 0;
+    int32_t index = *(int16_t *)(group + 30);
+    while (index >= 0) {
+        SfGlassParticle *p = &SfParticlePool[index];
+        int32_t next = p->next;
+        if (p->y < *(int16_t *)(group + 28)) {
+            if (!(index & 1) && SfParticleActiveCount + 12 < 120) {
+                uint8_t *shards;
+                p->vy = ~p->vy >> 3;
+                pos[0] = p->x;
+                pos[1] = *(int16_t *)(group + 28);
+                pos[2] = p->z;
+                ParticleInitEmitterMask(pos, mask);
+                ParticleInitAngle(1365, 3, 0);
+                ParticleInitLifeColor(8, 0xEF9F9F);
+                gParticleSmokeSize = 802;
+                ParticleInitDirection((const SfVector3 *)&p->vx, 2047, 0);
+                shards = ParticlePoolAllocate(6, 0);
+                if (shards != 0) {
+                    int32_t j;
+                    shards[35] = 4;
+                    *(int16_t *)(shards + 26) = -10518;
+                    *(int16_t *)(shards + 28) = 0;
+                    *(int32_t *)(shards + 44) = 9;
+                    *(int32_t *)(shards + 48) = 0;
+                    ParticleStart(shards, 6);
+                    *(int16_t *)(shards + 26) = 0;
+                    shards[38] = group[38];
+                    j = *(int16_t *)(shards + 30);
+                    while (j >= 0) {
+                        int32_t angle = rand();
+                        SfGlassParticle *q = &SfParticlePool[j];
+                        int32_t depth;
+                        q->vx = sub_800EA474(angle) >> 8;
+                        q->vy = 0;
+                        q->vz = rsin(angle) >> 8;
+                        EGSDisplayTransformWorldToScreen(q, screen);
+                        {
+                        int32_t z = screen[2];
+                        int32_t bias;
+                        depth = (z >> 2) - (z >> 4);
+                        bias = *(int8_t *)(group + 38) - 16;
+                        depth += bias;
+                        if (depth >= 0)
+                            q->depth = depth;
+                        else
+                            q->depth = 0;
+                        }
+                        j = q->next;
+                    }
+                }
+            }
+            ParticleFree(group, p, prev, index);
+        } else {
+            prev = index;
+            if (p->vy >= 0)
+                p->y += p->vy >> 12;
+            else
+                p->y -= -p->vy >> 12;
+            p->spin += p->spin_rate;
+            p->fade -= 3;
+            p->x += p->vx;
+            p->z += p->vz;
+            p->vy += *(int16_t *)(group + 26);
+        }
+        index = next;
+    }
+}

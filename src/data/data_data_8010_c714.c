@@ -9,13 +9,13 @@ extern char D_8005BB74[];
 extern char D_801480E4[];
 extern char D_8014A5D0[];
 extern char NPCShoot[];
+extern char ParticleUpdateGlass[];
 extern char ParticleUpdateGrenadeLauncher[];
 extern char ParticleUpdateLineMeter[];
 extern char ParticleUpdateTracer[];
 extern char sub_8004D5C4[];
 extern char sub_800536C0[];
 extern char sub_800540DC[];
-extern char sub_800546F0[];
 extern char sub_800549DC[];
 extern char sub_8005554C[];
 extern char sub_8005B484[];
@@ -45,7 +45,7 @@ long levelFloorY[74] = {
     0xfc0afe48, 0x0000fb89
 };
 long D_8010C83C[11] = {
-    (long)sub_800536C0, (long)D_801480E4, (long)D_8014A5D0, (long)sub_800546F0, (long)ParticleUpdateTracer, (long)sub_8004D5C4,
+    (long)sub_800536C0, (long)D_801480E4, (long)D_8014A5D0, (long)ParticleUpdateGlass, (long)ParticleUpdateTracer, (long)sub_8004D5C4,
     (long)D_80055ACC, (long)ParticleUpdateLineMeter, (long)ParticleUpdateGrenadeLauncher, (long)sub_8005554C, (long)sub_800549DC
 };
 long D_8010C868[8] = {

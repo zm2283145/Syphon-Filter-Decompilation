@@ -469,3 +469,13 @@ uint8_t SfCasHipTable[14][4];
 void sub_8006FED0(uint8_t *gobj) { (void)gobj; main_b_calls++; }
 void sub_80071384(uint8_t *gobj) { (void)gobj; main_b_calls++; }
 uint32_t LOSCalculateZ(int32_t x, int32_t y, int32_t z) { (void)x; (void)y; (void)z; main_b_calls++; return 0; }
+
+/* Counterpart round 16 host storage and stubs. */
+uint32_t losSectorHitCount;
+uint8_t losSectorHitArray[160];
+uint8_t NPCNumEnemyAlive;
+int16_t SfParticleActiveCount;
+int32_t LOSGeometry_GetIntersectLine2AnimFacePlane(void *ray, void *face, void *point, void *normal)
+{
+    (void)ray; (void)face; (void)point; (void)normal; main_b_calls++; return 0;
+}uint8_t *SfHostLosHitArray(void) { return losHitArray; }
