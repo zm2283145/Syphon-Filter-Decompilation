@@ -251,14 +251,7 @@ void GetVoiceVolume(uint32_t vab, int32_t program, int16_t tone, int16_t volume,
     *right = pan;
 }
 void SsUtSetDetVVol(int16_t voice, int16_t left, int16_t right) { (void)voice; (void)left; (void)right; main_b_calls++; }
-void sub_800C34C0(int32_t volume, int32_t pan, int16_t *left, int16_t *right, int32_t mode)
-{
-    (void)mode; main_b_calls++;
-    *left = (int16_t)volume;
-    *right = (int16_t)pan;
-}
 void sub_800F7AFC(int16_t seq, int16_t sep, int16_t left, int16_t right) { (void)seq; (void)sep; (void)left; (void)right; main_b_calls++; }
-void sub_800C0A78(int32_t muted) { (void)muted; main_b_calls++; }
 int16_t sub_800BFC68(void *block, int16_t id, int32_t volume, int16_t pan) { (void)block; (void)id; (void)volume; (void)pan; main_b_calls++; return 0; }
 char *sub_8008B668(int16_t item, uint8_t named, uint8_t plural) { (void)item; (void)named; (void)plural; main_b_calls++; return SfEmptyString; }
 int32_t EGSGeometry_GetBoundingBox(void *a, void *b, int32_t *box) { (void)a; (void)b; (void)box; main_b_calls++; return 0; }
@@ -400,3 +393,12 @@ void SsSetMVol(int16_t left, int16_t right) { (void)left; (void)right; main_b_ca
 void SsSetTickMode(int32_t mode) { (void)mode; main_b_calls++; }
 uint8_t SfData_8013D560[20 * 16];
 uint8_t SfData_801550E0[4096];
+void SsSeqClose(int16_t access) { (void)access; main_b_calls++; }
+void SsSepClose(int16_t access) { (void)access; main_b_calls++; }
+void SsSetMarkCallback(int16_t access, int16_t sep, void *callback) { (void)access; (void)sep; (void)callback; main_b_calls++; }
+int16_t SsIsEos(int16_t access, int16_t sep) { (void)access; (void)sep; main_b_calls++; return 0; }
+void SsSepPause(int16_t access, int16_t sep) { (void)access; (void)sep; main_b_calls++; }
+void SsSepReplay(int16_t access, int16_t sep) { (void)access; (void)sep; main_b_calls++; }
+void EnterCriticalSection(void) { main_b_calls++; }
+void ExitCriticalSection(void) { main_b_calls++; }
+uint8_t SfByte_80130D08[32];

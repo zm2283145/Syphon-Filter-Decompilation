@@ -773,3 +773,151 @@ int32_t EGSGeometryFIX_VectorProjectOnPlaneAlongY(int32_t *point, int32_t *norma
     }
     return 0;
 }
+
+/* 0x800BFA30: ReleaseMIDI (demo MAP name). Stops and closes a loaded
+   MIDI descriptor, then compacts the six-entry descriptor table. */
+void ReleaseMIDI(void *midi)
+{
+    typedef struct SfMidiDescriptor {
+        uint8_t unknown_00[4];
+        int16_t is_sep;
+        int16_t sep_count;
+        uint8_t unknown_08[4];
+        int16_t access;
+    } SfMidiDescriptor;
+    extern void SsSeqClose(int16_t access);
+    extern void SsSepClose(int16_t access);
+    extern void SsSetMarkCallback(int16_t access, int16_t sep, void *callback);
+    int16_t i;
+    int16_t j;
+
+    for (i = 0; SF_SOUND_PTR(gMIDIDesc[i]) != midi && i < 6; i++) {
+    }
+    if (i == 6) {
+        return;
+    }
+    if (((SfMidiDescriptor *)SF_SOUND_PTR(gMIDIDesc[i]))->is_sep == 0) {
+        SsSeqStop(((SfMidiDescriptor *)SF_SOUND_PTR(gMIDIDesc[i]))->access);
+        SsSeqClose(((SfMidiDescriptor *)SF_SOUND_PTR(gMIDIDesc[i]))->access);
+    } else {
+        for (j = 0; j < ((SfMidiDescriptor *)SF_SOUND_PTR(gMIDIDesc[i]))->sep_count; j++) {
+            SsSepStop(((SfMidiDescriptor *)SF_SOUND_PTR(gMIDIDesc[i]))->access, j);
+            SsSetMarkCallback(((SfMidiDescriptor *)SF_SOUND_PTR(gMIDIDesc[i]))->access, j, 0);
+        }
+        SsSepClose(((SfMidiDescriptor *)SF_SOUND_PTR(gMIDIDesc[i]))->access);
+    }
+    for (; i < 5; i++) {
+        gMIDIDesc[i] = gMIDIDesc[i + 1];
+    }
+    gMIDIDesc[i] = 0;
+}
+
+/* 0x800C0A78: PauseMusicUnderscore (demo MAP name). Pauses the playing
+   underscore separators, or replays the paused ones on resume. */
+void sub_800C0A78(int32_t muted)
+{
+    extern int16_t SsIsEos(int16_t access, int16_t sep);
+    extern void SsSepPause(int16_t access, int16_t sep);
+    extern void SsSepReplay(int16_t access, int16_t sep);
+    extern void EnterCriticalSection(void);
+    extern void ExitCriticalSection(void);
+    extern uint8_t SfByte_80130D08[];
+    int32_t n;
+    int32_t i;
+
+    if (gPlayingMIDIUnderscore == 0) {
+        return;
+    }
+    if (gPlayingMIDIUnderscore[gUnderscoreID].state == -1) {
+        return;
+    }
+    if (gMusicPaused == muted) {
+        return;
+    }
+    if (muted) {
+        gMusicNumPaused = 0;
+        n = FindMIDIByID(gPlayingMIDIUnderscore[gUnderscoreID].seq);
+        for (i = 0; i < ((SfMidiDescView *)SF_SOUND_PTR(gMIDIDesc[n]))->sep_count; i++) {
+            if (SsIsEos(gPlayingMIDIUnderscore[gUnderscoreID].seq, i)) {
+                gMusicPaused = 1;
+                SfByte_80130D08[gMusicNumPaused] = i;
+                gMusicNumPaused++;
+                SsSepPause(gPlayingMIDIUnderscore[gUnderscoreID].seq, i);
+            }
+        }
+    } else {
+        gMusicPaused = 0;
+        if (gMusicNumPaused != 0) {
+            EnterCriticalSection();
+            for (i = 0; i < gMusicNumPaused; i++) {
+                SsSepReplay(gPlayingMIDIUnderscore[gUnderscoreID].seq, SfByte_80130D08[i]);
+            }
+            gMusicNumPaused = 0;
+            ExitCriticalSection();
+        } else if (sub_800BFC68(gPlayingMIDIUnderscoreBlock, gUnderscoreID,
+                                gPlayingMIDIUnderscore[gUnderscoreID].volume,
+                                gPlayingMIDIUnderscore[gUnderscoreID].pan) == -1) {
+            gMusicPaused = 1;
+        }
+    }
+}
+
+/* 0x800C34C0: GetVolumesFromPan (demo MAP name). Splits a volume into
+   left/right levels from a 0-359 degree pan, attenuating sounds behind. */
+void sub_800C34C0(int32_t volume, int32_t pan, int16_t *left, int16_t *right, int32_t mode)
+{
+    extern int16_t SfHalf_80116858[];
+    extern int16_t gStereoMode;
+    int16_t level;
+    int16_t angle;
+    int16_t position;
+    int32_t behind;
+
+    level = (int16_t)volume * SfHalf_80116858[(int16_t)mode] / 127;
+    if (level == 0) {
+        *right = 0;
+        *left = 0;
+        return;
+    }
+    angle = pan;
+    behind = 0;
+    if (angle >= 91 && angle <= 269) {
+        behind = 90 - abs(angle - 180);
+        angle = 180 - angle;
+        if (angle < 0) {
+            angle += 360;
+        }
+    }
+    if (angle > 90) {
+        angle -= 360;
+    }
+    position = (angle + 91) * 127 / 180;
+    if (gStereoMode == 0) {
+        if (behind) {
+            *left = *right = level * 95 / 100;
+        } else {
+            *left = *right = level;
+        }
+    } else {
+        if (position == 64) {
+            *left = level;
+            *right = level;
+        } else if (position < 64) {
+            *left = level;
+            *right = level * position / 64;
+        } else {
+            *left = level * (127 - position) / 64;
+            *right = level;
+        }
+        if (behind) {
+            *left = *left - *left / 4 * behind / 90;
+            *right = *right - *right / 4 * behind / 90;
+        }
+    }
+    if (*left == 0) {
+        *left = 1;
+    }
+    if (*right == 0) {
+        *right = 1;
+    }
+}

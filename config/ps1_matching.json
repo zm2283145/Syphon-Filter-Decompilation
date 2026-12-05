@@ -9632,6 +9632,33 @@
         "size": 16,
         "target_sha256": "babe6c808271fe64a7dfbbbace8ad2af8d06bc89875c721edee6af2831802c4a"
       }
+    },
+    {
+      "name": "ReleaseMIDI",
+      "address": "0x800BFA30",
+      "size": 460,
+      "target_sha256": "df355d570283c11b968e872efbf40338fe3ec1f38221744fa3ee38514d8671f9",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "sub_800C0A78",
+      "address": "0x800C0A78",
+      "size": 508,
+      "target_sha256": "01db27406f8ae0612fdf4c7563e8668c5d78f69e285905e2991d0e471dd1e6d1",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_800C34C0",
+      "address": "0x800C34C0",
+      "size": 660,
+      "target_sha256": "3be6463aefacc787f5898c99d8fa9823c985530031da7914c53dbf8f95550bf6",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -11472,19 +11499,9 @@
       "status": "unverified dependency. PsyQ libsnd SsUtSetDetVVol, called by SetLoopingVolume."
     },
     {
-      "name": "sub_800C34C0",
-      "address": "0x800C34C0",
-      "status": "unverified dependency. Retail callee of AdjustRunningMusicVol; converts volume/pan to left/right levels."
-    },
-    {
       "name": "sub_800F7AFC",
       "address": "0x800F7AFC",
       "status": "unverified dependency. Retail callee of AdjustRunningMusicVol; applies per-separator sequence volume."
-    },
-    {
-      "name": "sub_800C0A78",
-      "address": "0x800C0A78",
-      "status": "unverified dependency. Retail callee of AdjustRunningMusicVol; toggles music pause state."
     },
     {
       "name": "sub_800BFC68",
@@ -11619,6 +11636,54 @@
       "address": "0x800F7824",
       "status": "unverified dependency",
       "identity_evidence": "Demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c names the SDK call target (address-order alignment); callee body not reconstructed"
+    },
+    {
+      "name": "SsSeqClose",
+      "address": "0x800F2750",
+      "status": "unverified dependency",
+      "identity_evidence": "demo SIPHON.MAP sha256 a53e94af...853c SsSeqClose 0x800F1AB0 (+0xCA0)"
+    },
+    {
+      "name": "SsSepClose",
+      "address": "0x800F2774",
+      "status": "unverified dependency",
+      "identity_evidence": "demo SIPHON.MAP sha256 a53e94af...853c SsSepClose 0x800F1AD4 (+0xCA0)"
+    },
+    {
+      "name": "SsSetMarkCallback",
+      "address": "0x800F2C64",
+      "status": "unverified dependency",
+      "identity_evidence": "demo SIPHON.MAP sha256 a53e94af...853c SsSetMarkCallback 0x800F1FC4 (+0xCA0)"
+    },
+    {
+      "name": "SsIsEos",
+      "address": "0x800F2C24",
+      "status": "unverified dependency",
+      "identity_evidence": "demo SIPHON.MAP sha256 a53e94af...853c SsIsEos 0x800F1F84 (+0xCA0)"
+    },
+    {
+      "name": "SsSepPause",
+      "address": "0x800F58E8",
+      "status": "unverified dependency",
+      "identity_evidence": "demo SIPHON.MAP sha256 a53e94af...853c SsSepPause 0x800F4C48 (+0xCA0)"
+    },
+    {
+      "name": "SsSepReplay",
+      "address": "0x800F5B18",
+      "status": "unverified dependency",
+      "identity_evidence": "demo SIPHON.MAP sha256 a53e94af...853c SsSepReplay 0x800F4E78 (+0xCA0)"
+    },
+    {
+      "name": "EnterCriticalSection",
+      "address": "0x800E3F34",
+      "status": "unverified dependency",
+      "identity_evidence": "Retail body is a syscall(1) stub; demo SIPHON.MAP sha256 a53e94af...853c EnterCriticalSection 0x800E3254 (+0xCE0 local offset)"
+    },
+    {
+      "name": "ExitCriticalSection",
+      "address": "0x800E3F44",
+      "status": "unverified dependency",
+      "identity_evidence": "Retail body is a syscall(2) stub; demo SIPHON.MAP sha256 a53e94af...853c ExitCriticalSection 0x800E3264 (+0xCE0 local offset)"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -15758,6 +15823,14 @@
       "size": 4,
       "access_width": 4,
       "identity_evidence": "Packet-area base address taken by EGSDisplayCameraMalloc (lui/addiu pair in retail 0x800CAED0)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_80130D08",
+      "address": "0x80130D08",
+      "size": 32,
+      "access_width": 1,
+      "identity_evidence": "Authored name; retail address binding only (paused underscore separator indices, bounded by mBombPosition 0x80130D28)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],
