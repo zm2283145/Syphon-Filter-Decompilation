@@ -10420,3 +10420,110 @@ int32_t NPCCreateGenerator(uint8_t *gen, int32_t id, int32_t path, int32_t varia
     SF_NCG_ACTIVATE(obj, sniper);
     return 1;
 }
+
+/* 0x8004F048: ParticleHitFlakJacket (prototype MAP name). Emits a spark burst off a hit object's flak jacket along the impact normal, skipped for the player while scoped. Retail takes the side offset from sub_800D0028 for live objects, biases it by the camera facing for the player, widens the smoke size for objects, and records the object id, type and side before the chain test; a dust burst follows when the object is in CAS state 2. gCamera is reached absolutely (--absolute-externs). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+uint8_t *ParticleHitFlakJacket(int32_t chain, int32_t id, const int32_t *pos, const int32_t *normal)
+{
+    typedef struct SfFlakVec { int32_t x, y, z, pad; } SfFlakVec;
+#ifdef SF_PS1_MATCHING
+    extern uint8_t *sfFlakObjects[] __asm__("gameObjectsInfo");
+    extern uint32_t sfFlakSniper[] __asm__("gSniperMode");
+    extern int32_t sfFlakPlayer[] __asm__("gPlayerOffset");
+#define SF_FLAK_OBJECTS sfFlakObjects[0]
+#define SF_FLAK_SNIPER sfFlakSniper[0]
+#define SF_FLAK_PLAYER sfFlakPlayer[0]
+#else
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+    extern uint32_t gSniperMode;
+    extern int32_t gPlayerOffset;
+#define SF_FLAK_OBJECTS ((uint8_t *)gameObjectsInfo)
+#define SF_FLAK_SNIPER gSniperMode
+#define SF_FLAK_PLAYER gPlayerOffset
+#endif
+#define SF_FLAK_FRAME (**(uint8_t ***)gCamera)
+    extern int32_t gParticleSmokeSize;
+    extern void ParticleInitAngle(int32_t x, int32_t y, int32_t z);
+    extern void ParticleInitLifeColorFade(int32_t life, uint32_t color);
+    extern uint8_t *ParticlePoolAllocate(int32_t count, int32_t flags);
+    extern void ParticleStart(uint8_t *group, int32_t count);
+    SfFlakVec at;
+    SfFlakVec n;
+    SfFlakVec view;
+    uint8_t *gobj;
+    int32_t side;
+    int32_t behind;
+    uint8_t *group;
+    uint8_t *dust;
+
+    side = 0;
+    behind = 0;
+    gobj = 0;
+    if (id >= 0) {
+        gobj = *(uint8_t **)(SF_FLAK_OBJECTS + id * 76 + 52);
+    }
+    if (SF_FLAK_SNIPER && id == SF_FLAK_PLAYER) {
+        return 0;
+    }
+    GTEMath_VectorNormal((uint32_t)(uintptr_t)normal, (uint32_t)(uintptr_t)&n);
+    at.x = pos[0] + (n.x >> 10);
+    at.y = pos[1] + (n.y >> 10);
+    at.z = pos[2] + (n.z >> 10);
+    ParticleInitEmitterPoint((const SfOffset4 *)&at);
+    ParticleInitAngle(1365, 0, 255);
+    ParticleInitLifeColorFade(8, 0x406080);
+    if (gobj != 0) {
+        side = (int16_t)sub_800D0028(*(uint8_t **)(gobj + 8));
+    }
+    if (id == SF_FLAK_PLAYER) {
+        view.x = *(int16_t *)(SF_FLAK_FRAME + 4);
+        view.y = *(int16_t *)(SF_FLAK_FRAME + 10);
+        view.z = *(int16_t *)(SF_FLAK_FRAME + 16);
+        view.y = -view.y;
+        behind = 8;
+        if (n.x * view.x + n.z * view.z > 0) {
+            side += 50;
+        } else {
+            side -= 20;
+        }
+    }
+    gParticleSmokeSize = behind | (gobj != 0 ? 0x10420 : 0x420);
+    ParticleInitDirection((const SfVector3 *)&n, 8191, 2);
+    group = ParticlePoolAllocate(8, 0);
+    if (group != 0) {
+        group[35] = 5;
+        *(int16_t *)(group + 26) = -64;
+        *(int32_t *)(group + 44) = 7;
+        *(int16_t *)(group + 28) = 0;
+        *(int32_t *)(group + 48) = 3;
+        ParticleStart(group, 8);
+        *(int16_t *)(group + 20) = (int16_t)id;
+        group[36] = 3;
+        group[38] = (uint8_t)side;
+        if (chain >= 0) {
+            if (!(**(uint32_t **)(gobj + 16) & 2)) {
+                return group;
+            }
+            ParticleInitEmitterPoint((const SfOffset4 *)&at);
+            ParticleInitAngle(1365, 0, 255);
+            ParticleInitLifeColorFade(5, 0x808080);
+            gParticleSmokeSize = behind | (gobj != 0 ? 0x20220 : 0x220);
+            ParticleInitDirection((const SfVector3 *)&n, 511, 0);
+            dust = ParticlePoolAllocate(6, 0);
+            if (dust != 0) {
+                dust[35] = 6;
+                *(int16_t *)(dust + 26) = -16;
+                *(int16_t *)(dust + 28) = 0;
+                *(int32_t *)(dust + 44) = 9;
+                *(int32_t *)(dust + 48) = 0;
+                ParticleStart(dust, 6);
+                dust[38] = (uint8_t)side;
+                *(int16_t *)(dust + 20) = (int16_t)id;
+            }
+        }
+    }
+    return group;
+#undef SF_FLAK_OBJECTS
+#undef SF_FLAK_SNIPER
+#undef SF_FLAK_PLAYER
+#undef SF_FLAK_FRAME
+}
