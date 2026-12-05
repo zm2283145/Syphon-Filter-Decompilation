@@ -507,7 +507,6 @@ int32_t npcVisibilityDistance;
 int32_t gPlayerFlashlight;
 int32_t SfNpcViewOrigin[4];
 int32_t *sf_host_npc_view_origin(void) { return SfNpcViewOrigin; }
-int32_t TargetViewConeCheck(int32_t id, void *origin, void *dir, int32_t range, int32_t cone, void *eye) { (void)id; (void)origin; (void)dir; (void)range; (void)cone; (void)eye; return 0; }
 
 uint32_t SfSniperZoomBars[72];
 int16_t gSniperGobjHit = -1;
@@ -579,6 +578,13 @@ void sub_8004FBA0(int32_t owner, int32_t *position, int32_t radius, uint32_t col
     (void)a6;
     main_b_calls++;
 }
+
+/* Round 36 stand-ins */
+uint8_t SfByte_80116B7C;
+int32_t SfWord_80127DA0;
+void sub_80046A74(void *obj, int32_t arg) { (void)obj; (void)arg; main_b_calls++; }
+void sub_80024190(int32_t on) { (void)on; main_b_calls++; }
+void sub_80031918(void *target) { (void)target; main_b_calls++; }
 
 /* Round 35 stand-ins */
 uint8_t gPlayerOnFireFlag;

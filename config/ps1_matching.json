@@ -10727,6 +10727,30 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "TargetViewConeCheck",
+      "address": "0x80034450",
+      "size": 640,
+      "target_sha256": "188d9d7d5943cb6d0e95ce5989631b3705401176da04cf14acfc17e8a5dfffb9",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
+      "name": "PlayerChangeWpnCAS",
+      "address": "0x800258B4",
+      "size": 732,
+      "target_sha256": "00fdd9448f78d411206ffaf3556f8e693400a0aeaf6f80f8dc199c046ce4df84",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
+      "name": "TargetCalcProb",
+      "address": "0x8003194C",
+      "size": 948,
+      "target_sha256": "f375d1ffed04cb2aff09e291587a967c19bb0da5ffa54a8b7dff6faa387c49f0",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
     }
   ],
   "external_functions": [
@@ -12695,10 +12719,6 @@
       "address": "0x8005F58C"
     },
     {
-      "name": "TargetViewConeCheck",
-      "address": "0x80034450"
-    },
-    {
       "name": "TextAddString",
       "address": "0x8008582C"
     },
@@ -12825,6 +12845,18 @@
     {
       "name": "sub_8001629C",
       "address": "0x8001629C"
+    },
+    {
+      "name": "sub_80046A74",
+      "address": "0x80046A74"
+    },
+    {
+      "name": "sub_80024190",
+      "address": "0x80024190"
+    },
+    {
+      "name": "sub_80031918",
+      "address": "0x80031918"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -18159,6 +18191,20 @@
       "address": "0x8013E28C",
       "size": 4,
       "status": "MOVIE overlay entry point (named in config/overlay_matching.json); call-target address binding only, no MAIN code, data or matching credit."
+    },
+    {
+      "name": "SfByte_80116B7C",
+      "address": "0x80116B7C",
+      "size": 1,
+      "access_width": 1,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; target-mode flag read by TargetViewConeCheck and TargetCalcProb. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfWord_80127DA0",
+      "address": "0x80127DA0",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; sniper zoom state cleared by PlayerChangeWpnCAS when leaving sniper mode (inside the declared 512-byte gTexturePageMap span, which already overlaps SfPlayerWeaponValue and grenadePos). Access view only; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",
