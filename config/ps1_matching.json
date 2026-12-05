@@ -10956,6 +10956,18 @@
         "--dont-force-G0",
         "--absolute-externs=gameObjectsInfo,gPlayerFlashlight,SfByte_80116B7C,gCASJoystickGobjID"
       ]
+    },
+    {
+      "name": "GTELOSLoop",
+      "address": "0x80076C58",
+      "size": 1180,
+      "target_sha256": "9073da55f1b51b89728e1900a65e35351f530e2281e7e818e7bed18c55a5ce12",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gLevData,gTerrSectorCount,gTerrSector"
+      ]
     }
   ],
   "external_functions": [
@@ -13141,6 +13153,10 @@
       "name": "sub_8001D494",
       "address": "0x8001D494",
       "status": "Retail callee binding for counterpart reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "sub_800CD35C",
+      "address": "0x800CD35C"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -18610,6 +18626,53 @@
       "size": 68,
       "access_width": 4,
       "identity_evidence": "main_data.json data symbol name; retail address binding only (counterpart reconstruction); prototype MAP mQuipDeaths",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfData_80130C98",
+      "address": "0x80130C98",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfData_8012DB60",
+      "address": "0x8012DB60",
+      "size": 32,
+      "access_width": 4,
+      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfData_80116A34",
+      "address": "0x80116A34",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfData_8012C160",
+      "address": "0x8012C160",
+      "size": 12,
+      "access_width": 4,
+      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHalf_80116B38",
+      "address": "0x80116B38",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "D_80128040",
+      "address": "0x80128040",
+      "size": 20,
+      "identity_evidence": "main_data.json data symbol name; retail address binding only (counterpart reconstruction)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

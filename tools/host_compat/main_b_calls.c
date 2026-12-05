@@ -763,3 +763,14 @@ uint8_t D_80103E7C[68];
 uint8_t D_80103EC0[68];
 void sub_8001D494(int32_t mode, int32_t view, uint8_t *gobj, int32_t a3, void *eye, void *look, uint8_t *slot, int32_t flag)
 { (void)mode; (void)view; (void)gobj; (void)a3; (void)eye; (void)look; (void)slot; (void)flag; main_b_calls++; }
+
+/* Round 52 stand-ins */
+uint8_t SfData_80130C98[4];
+uint8_t SfData_8012DB60[32];
+void *SfData_80116A34;
+int32_t SfData_8012C160[3];
+int16_t SfHalf_80116B38;
+uint32_t D_80128040[5];
+int32_t LOSVectorNormal(void *v, void *out) { (void)v; (void)out; main_b_calls++; return 0; }
+void sub_800CD35C(void *frame) { (void)frame; main_b_calls++; }
+void EGSDisplayLOSSectorPolys(int32_t sector, uint8_t steep, uint8_t arg2) { (void)sector; (void)steep; (void)arg2; main_b_calls++; }

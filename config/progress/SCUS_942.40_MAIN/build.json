@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "3c63ae430b827636898b646fd344d3e1ad01a2096daa3c4522ce37efbe795561",
+  "source_digest": "a8ffe0216e6096ea59aa46a82b6a591c7aba64792e47a2f401456d9df24d23b3",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -16141,12 +16141,28 @@
       "compiled_size": 1132,
       "compiled_sha256": "392716719bd37aaddd943e00b6fca3e0af3a066f147edbe956d80c6e7db1cef6",
       "exact": true
+    },
+    {
+      "name": "GTELOSLoop",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gLevData,gTerrSectorCount,gTerrSector"
+      ],
+      "address": "0x80076C58",
+      "target_size": 1180,
+      "compiled_size": 1180,
+      "compiled_sha256": "9073da55f1b51b89728e1900a65e35351f530e2281e7e818e7bed18c55a5ce12",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "3c63ae430b827636898b646fd344d3e1ad01a2096daa3c4522ce37efbe795561",
+    "source_digest": "a8ffe0216e6096ea59aa46a82b6a591c7aba64792e47a2f401456d9df24d23b3",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

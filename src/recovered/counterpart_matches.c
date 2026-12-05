@@ -11206,3 +11206,191 @@ void TargetAimCAS(int16_t id)
 #undef SF_AIM_ROT
 #undef SF_AIM_RUNTIME
 }
+
+/* 0x80076C58: GTELOSLoop (prototype MAP name; callers in this file still use the configured alias sub_80076C58). Sector line-of-sight walk: normalises the ray direction, nudges the origin back along it when an ignore object is set (not the 666 sentinel) and windows are off, picks the projection, points the LOS frame along the ray, records the end point and its view-space Z, then, when that Z is nonzero, visits the query sector and each sector in its level link list, tests each active terrain model's bounds against both ray ends or its rotated box, and draws the hit sector's LOS polygons before finishing on the scratchpad stack. gLevData, gTerrSectorCount and gTerrSector are reached absolutely (--absolute-externs). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void GTELOSLoop(void *query, uint8_t windows, uint8_t arg2)
+{
+    typedef struct SfGllVec {
+        int32_t x;
+        int32_t y;
+        int32_t z;
+        int32_t pad;
+    } SfGllVec;
+    typedef struct SfGllQuery {
+        int16_t sector;
+        uint8_t pad002[158];
+        void *ignore;
+        int32_t flag;
+        uint8_t pad0a8[4];
+        SfGllVec origin;
+        SfGllVec dir;
+    } SfGllQuery;
+    typedef struct SfGllRay {
+        int32_t w[8];
+    } SfGllRay;
+    typedef struct SfGllBounds {
+        int32_t min_x;
+        int32_t pad04;
+        int32_t min_z;
+        int32_t pad0c;
+        int32_t max_x;
+        int32_t pad14;
+        int32_t max_z;
+        int32_t pad1c;
+        int32_t sector;
+        uint8_t pad24[12];
+        uint8_t box[1];
+    } SfGllBounds;
+    typedef struct SfGllModel {
+        int32_t active;
+        uint8_t pad04[12];
+        SfGllBounds *bounds;
+    } SfGllModel;
+    typedef struct SfGllTerrSector {
+        SfGllModel *model;
+        uint8_t pad04[56];
+    } SfGllTerrSector;
+    typedef struct SfGllHit {
+        uint8_t pad00[72];
+        SfGllModel *owner;
+        uint8_t pad4c[4];
+    } SfGllHit;
+    typedef struct SfGllLevData {
+        uint8_t pad00[144];
+        uint8_t links[1][15];
+    } SfGllLevData;
+    typedef struct SfGllSectorInfo {
+        int32_t info;
+        uint8_t b4;
+        uint8_t b5;
+        uint8_t b6;
+        uint8_t b7;
+        uint8_t b8;
+        uint8_t pad9[3];
+        int32_t wc;
+        int32_t w10;
+    } SfGllSectorInfo;
+#ifdef SF_PS1_MATCHING
+#define SF_GLL_FINISH(q, w, f) __asm__ volatile(".set noat\n\tlui $1, 0x1f80\n\tsw $29, 0($1)\n\t.set at\n\tlui $29, 0x1f80\n\tori $29, $29, 0x3e0\n\tmove $4, %0\n\tmove $5, %1\n\tmove $6, %2\n\tjal GTELOSFinish\n\tlui $29, 0x1f80\n\tlw $29, 0($29)" : : "r"(q), "r"(w), "r"(f) : SF_SPAD_CALL_CLOBBERS)
+    extern SfGllHit losHitArray[];
+#define SF_GLL_HITS losHitArray
+#else
+#define SF_GLL_FINISH(q, w, f) GTELOSFinish((q), (w), (f))
+    extern uint8_t *SfHostLosHitArray(void);
+#define SF_GLL_HITS ((SfGllHit *)(void *)SfHostLosHitArray())
+#endif
+    extern uint32_t losSectorHitCount;
+    extern uint8_t SfLosSkipNearStatic;
+    extern uint8_t SfData_80130C98[];
+    extern uint8_t SfData_8012DB60[];
+    extern void *SfData_80116A34;
+    extern int32_t SfData_8012C160[3];
+    extern int16_t losEndPointZ;
+    extern uint32_t losHitCount;
+    extern int16_t SfHalf_80116B38;
+    extern int32_t losRay[];
+    extern void *losBlocker;
+    extern uint8_t *gLevData;
+    extern int32_t gTerrSectorCount;
+    extern uint8_t *gTerrSector;
+    extern SfGllSectorInfo D_80128040;
+    extern int32_t LOSVectorNormal(void *v, void *out);
+    extern void sub_800CD35C(void *frame);
+    extern int32_t EGSFrameSetOrientation(void *frame, void *relative, void *direction, int32_t roll);
+    extern int32_t LOSRotBoxV(void *box, int32_t dist, void *out, void *result);
+    extern void EGSDisplayLOSSectorPolys(int32_t sector, uint8_t steep, uint8_t arg2);
+    extern void GTELOSFinish(void *query, uint8_t windows, uint8_t flags);
+#define SF_GLL_QUERY ((SfGllQuery *)query)
+    SfGllVec normal;
+    uint8_t steep = 0;
+    void *ignore;
+    int32_t flag;
+    SfGllVec *origin;
+    uint8_t *link;
+    int32_t i;
+    int32_t sector;
+    SfGllModel *model;
+    SfGllBounds *b;
+    SfGllHit *hit;
+    int32_t ox;
+    int32_t oz;
+    int32_t ex;
+    int32_t ez;
+
+    ignore = SF_GLL_QUERY->ignore;
+    flag = SF_GLL_QUERY->flag;
+    losSectorHitCount = 0;
+    SfLosSkipNearStatic = 0;
+    origin = &SF_GLL_QUERY->origin;
+    LOSVectorNormal(&origin[1], &normal);
+    if (ignore != 0 && ignore != (void *)666 && windows == 0) {
+        SF_GLL_QUERY->origin.x -= (normal.x >> 6) + (normal.x >> 8);
+        SF_GLL_QUERY->origin.y -= (normal.y >> 6) + (normal.y >> 8);
+        SfLosSkipNearStatic = 1;
+        SF_GLL_QUERY->origin.z -= (normal.z >> 6) + (normal.z >> 8);
+        GsSetProjection(500);
+    } else {
+        GsSetProjection(100);
+    }
+    EGSFrameSetPosition((SfFrame *)(void *)SfData_80130C98, 0, (const SfVector3 *)(void *)origin);
+    EGSFrameSetOrientation(SfData_80130C98, 0, &origin[1], 0);
+    sub_800CD35C(SfData_80130C98);
+    SfData_80116A34 = SfData_8012DB60;
+    SfData_8012C160[0] = origin->x + origin[1].x;
+    SfData_8012C160[1] = origin->y + origin[1].y;
+    SfData_8012C160[2] = origin->z + origin[1].z;
+    losEndPointZ = EGSFastCalculateZ((int16_t)SfData_8012C160[0], (int16_t)SfData_8012C160[1], (int16_t)SfData_8012C160[2]);
+    losHitCount = 0;
+    SfHalf_80116B38 = 0;
+    *(SfGllRay *)losRay = *(SfGllRay *)origin;
+    losBlocker = 0;
+    if ((normal.y >= 0 ? normal.y : -normal.y) >= 2601 || (flag == 0 && losEndPointZ < 192)) {
+        steep = 1;
+    }
+    ex = SfData_8012C160[0];
+    ez = SfData_8012C160[2];
+    ox = origin->x;
+    oz = origin->z;
+    if (losEndPointZ != 0) {
+        int16_t x = ox;
+        int16_t z = oz;
+        int16_t end_x = ex;
+        int16_t end_z = ez;
+        link = ((SfGllLevData *)gLevData)->links[SF_GLL_QUERY->sector] - 1;
+        D_80128040.info = 0;
+        D_80128040.b4 = 1;
+        D_80128040.b5 = 1;
+        D_80128040.b6 = 0;
+        D_80128040.b7 = 0;
+        D_80128040.wc = 0;
+        D_80128040.b8 = 0;
+        D_80128040.w10 = 0;
+        for (i = -1;; link++, i++) {
+            if (i < 0) {
+                sector = SF_GLL_QUERY->sector;
+            } else {
+                sector = *link;
+            }
+            if (sector > gTerrSectorCount) {
+                break;
+            }
+            model = ((SfGllTerrSector *)gTerrSector)[sector].model;
+            if (model->active != 0) {
+                b = model->bounds;
+                if ((b->min_x < x && x < b->max_x && b->min_z < z && z < b->max_z)
+                    || (b->min_x < end_x && end_x < b->max_x && b->min_z < end_z && end_z < b->max_z)
+                    || (hit = &SF_GLL_HITS[losHitCount], hit->owner = model,
+                        LOSRotBoxV(model->bounds->box, losEndPointZ, hit, origin))) {
+                    EGSDisplayLOSSectorPolys(model->bounds->sector, steep, arg2);
+                }
+            }
+        }
+        SF_GLL_FINISH(SF_GLL_QUERY, windows, 0);
+    }
+#ifdef SF_PS1_MATCHING
+    __asm__ volatile("nop");
+#endif
+#undef SF_GLL_QUERY
+#undef SF_GLL_FINISH
+#undef SF_GLL_HITS
+}
