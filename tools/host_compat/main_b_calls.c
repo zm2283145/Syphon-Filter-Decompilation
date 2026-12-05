@@ -306,7 +306,6 @@ uint8_t SfByteFlags[256];
 void (*SfFileCallback)(int32_t error);
 int32_t sub_80089684(int32_t a0, int32_t a1, int32_t a2) { (void)a0; (void)a1; (void)a2; main_b_calls++; return 0; }
 void sub_8008A41C(void) { main_b_calls++; }
-int32_t sub_800BED9C(int32_t a0, int32_t a1, int32_t a2) { (void)a0; (void)a1; (void)a2; main_b_calls++; return 0; }
 
 /* Batch B5 host stubs (scratchpad-call callees). */
 void sub_80088154(void *gobj) { (void)gobj; main_b_calls++; }
@@ -402,3 +401,7 @@ void SsSepReplay(int16_t access, int16_t sep) { (void)access; (void)sep; main_b_
 void EnterCriticalSection(void) { main_b_calls++; }
 void ExitCriticalSection(void) { main_b_calls++; }
 uint8_t SfByte_80130D08[32];
+int16_t SsVabOpenHeadSticky(uint8_t *header, int16_t vab, uint32_t spu_address) { (void)header; (void)spu_address; main_b_calls++; return vab; }
+int16_t SsVabTransBody(uint8_t *body, int16_t vab) { (void)body; main_b_calls++; return vab; }
+int16_t SsVabTransBodyPartly(uint8_t *body, uint32_t size, int16_t vab) { (void)body; (void)size; main_b_calls++; return vab; }
+uint32_t SfWord_8010DECC[16];

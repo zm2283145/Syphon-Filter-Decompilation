@@ -9659,6 +9659,23 @@
       "assembler_flags": [
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "sub_800BED9C",
+      "address": "0x800BED9C",
+      "size": 656,
+      "target_sha256": "4df918d1689ed53d7977026438e64b6614bc9883d2a22fc8346f465612eb4942",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSFrameScale",
+      "address": "0x800DD5BC",
+      "size": 772,
+      "target_sha256": "37a9871125c616df264d339dfe3012b3e6583b7174f2f47984cc7f7d824d715d",
+      "compiler": "gcc-2.7.2-psx"
     }
   ],
   "external_functions": [
@@ -10000,12 +10017,6 @@
     {
       "name": "sub_80079AFC",
       "address": "0x80079AFC",
-      "status": "unverified dependency",
-      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)"
-    },
-    {
-      "name": "sub_800BED9C",
-      "address": "0x800BED9C",
       "status": "unverified dependency",
       "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)"
     },
@@ -11638,6 +11649,18 @@
       "identity_evidence": "Demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c names the SDK call target (address-order alignment); callee body not reconstructed"
     },
     {
+      "name": "SsVabTransBody",
+      "address": "0x800FE3E4",
+      "status": "unverified dependency",
+      "identity_evidence": "demo SIPHON.MAP sha256 a53e94af...853c SsVabTransBody 0x800FD744 (+0xCA0)"
+    },
+    {
+      "name": "SsVabTransBodyPartly",
+      "address": "0x800FE594",
+      "status": "unverified dependency",
+      "identity_evidence": "demo SIPHON.MAP sha256 a53e94af...853c SsVabTransBodyPartly 0x800FD8F4 (+0xCA0)"
+    },
+    {
       "name": "SsSeqClose",
       "address": "0x800F2750",
       "status": "unverified dependency",
@@ -11684,6 +11707,12 @@
       "address": "0x800E3F44",
       "status": "unverified dependency",
       "identity_evidence": "Retail body is a syscall(2) stub; demo SIPHON.MAP sha256 a53e94af...853c ExitCriticalSection 0x800E3264 (+0xCE0 local offset)"
+    },
+    {
+      "name": "SsVabOpenHeadSticky",
+      "address": "0x800FDF94",
+      "status": "unverified dependency",
+      "identity_evidence": "demo SIPHON.MAP sha256 a53e94af...853c SsVabOpenHeadSticky 0x800FD2F4 (+0xCA0)"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -15831,6 +15860,14 @@
       "size": 32,
       "access_width": 1,
       "identity_evidence": "Authored name; retail address binding only (paused underscore separator indices, bounded by mBombPosition 0x80130D28)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_8010DECC",
+      "address": "0x8010DECC",
+      "size": 60,
+      "access_width": 4,
+      "identity_evidence": "Authored name; retail address binding only (per-VAB SPU address table indexed by VAB id, bounded by sf_upstream_midi_mute_view 0x8010DF08)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

@@ -921,3 +921,134 @@ void sub_800C34C0(int32_t volume, int32_t pan, int16_t *left, int16_t *right, in
         *right = 1;
     }
 }
+
+/* 0x800BED9C: SoundRegisterVABPartly (prototype MAP name). Opens a VAB header
+   in the next free slot 8-15, transfers its body (whole or partly) and
+   restores the game sound records the header carries. */
+int32_t sub_800BED9C(int32_t a0, int32_t a1, int32_t a2)
+{
+    typedef struct SfVabRecordView {
+        uint16_t kind;
+        uint8_t vab;
+        uint8_t seq;
+        uint8_t unk4[3];
+        uint8_t tone;
+        uint32_t unk8[4];
+    } SfVabRecordView;
+
+    typedef struct SfVabHeaderView {
+        uint32_t tag;
+        uint32_t records;
+        int32_t vab_id;
+        uint8_t count;
+    } SfVabHeaderView;
+
+    extern int16_t SsVabOpenHeadSticky(uint8_t *header, int16_t vab, uint32_t spu_address);
+    extern int16_t SsVabTransBody(uint8_t *body, int16_t vab);
+    extern int16_t SsVabTransBodyPartly(uint8_t *body, uint32_t size, int16_t vab);
+    extern uint32_t SfWord_8010DECC[];
+    extern int32_t SfWord_801163E8;
+    extern uint32_t SfWord_801163EC;
+    SfVabRecordView saved[69];
+    SfVabRecordView *records;
+    uint32_t offset;
+    uint32_t tag;
+    int32_t count;
+    int32_t vab;
+    int32_t result;
+    int32_t kind;
+    int32_t i;
+
+    if (((SfVabHeaderView *)SF_SOUND_PTR(a0))->vab_id == -1) {
+        for (result = 8; result < 16; result++) {
+            if (gVabBlock[result] == 0) {
+                break;
+            }
+        }
+        if (result == 16) {
+            return 0;
+        }
+        ((SfVabHeaderView *)SF_SOUND_PTR(a0))->vab_id = result;
+    }
+    vab = ((SfVabHeaderView *)SF_SOUND_PTR(a0))->vab_id;
+    if (SfWord_8010DECC[vab] == 0) {
+        return 0;
+    }
+    offset = ((SfVabHeaderView *)SF_SOUND_PTR(a0))->records;
+    count = ((SfVabHeaderView *)SF_SOUND_PTR(a0))->count;
+    tag = ((SfVabHeaderView *)SF_SOUND_PTR(a0))->tag;
+    records = (SfVabRecordView *)((uint8_t *)SF_SOUND_PTR(a0) + offset);
+    for (i = 0; i < count; i++) {
+        saved[i] = records[i];
+    }
+    ((SfVabHeaderView *)SF_SOUND_PTR(a0))->tag = 0x56414270;
+    ((SfVabHeaderView *)SF_SOUND_PTR(a0))->records = 7;
+    result = SsVabOpenHeadSticky((uint8_t *)SF_SOUND_PTR(a0), ((SfVabHeaderView *)SF_SOUND_PTR(a0))->vab_id, SfWord_8010DECC[((SfVabHeaderView *)SF_SOUND_PTR(a0))->vab_id]);
+    if (result == -1) {
+        return 0;
+    }
+    ((SfVabHeaderView *)SF_SOUND_PTR(a0))->vab_id = result;
+    if (a2 == 0) {
+        result = SsVabTransBody((uint8_t *)SF_SOUND_PTR(a1), ((SfVabHeaderView *)SF_SOUND_PTR(a0))->vab_id);
+    } else {
+        result = SsVabTransBodyPartly((uint8_t *)SF_SOUND_PTR(a1), a2, ((SfVabHeaderView *)SF_SOUND_PTR(a0))->vab_id);
+    }
+    SfWord_801163EC = a0;
+    ((SfVabHeaderView *)SF_SOUND_PTR(a0))->tag = tag;
+    ((SfVabHeaderView *)SF_SOUND_PTR(a0))->records = (uint32_t)(uintptr_t)records;
+    SfWord_801163E8 = ((SfVabHeaderView *)SF_SOUND_PTR(a0))->vab_id;
+    for (i = 0; i < count; i++) {
+        records[i] = saved[i];
+        kind = records[i].kind & 0x1F;
+        if (!(kind == 7 || kind == 8) && !(kind == 9 || kind == 10)) {
+            records[i].vab = vab;
+            if (kind != 2) {
+                records[i].seq = records[i].tone;
+            }
+        }
+    }
+    if (result == -1) {
+        ((SfVabHeaderView *)SF_SOUND_PTR(a0))->records = offset;
+        SfWord_801163E8 = result;
+        SfWord_801163EC = 0;
+        return 0;
+    }
+    if (a2 == 0 || result >= 0) {
+        return a0;
+    }
+    return 0;
+}
+
+/* 0x800DD5BC: EGSFrameScale (prototype MAP name). Scales each matrix column
+   by the matching vector component, clamping to +/-32767. */
+int32_t EGSFrameScale(int16_t *matrix, int32_t *scale)
+{
+#define SF_FRAME_FIXMUL(a, b, out) (*(out) = EGSMathFIXMul((a), (b)))
+#define SF_FRAME_MIN(a, b) ((a) < (b) ? (a) : (b))
+#define SF_FRAME_MAX(a, b) ((a) < (b) ? (b) : (a))
+#define SF_FRAME_CLAMP(v) SF_FRAME_MAX(SF_FRAME_MIN((v), 32767), -32767)
+    int32_t product;
+    int16_t *elements;
+
+    elements = matrix;
+
+    SF_FRAME_FIXMUL(elements[0], scale[0], &product);
+    elements[0] = SF_FRAME_CLAMP(product);
+    SF_FRAME_FIXMUL(elements[3], scale[0], &product);
+    elements[3] = SF_FRAME_CLAMP(product);
+    SF_FRAME_FIXMUL(elements[6], scale[0], &product);
+    elements[6] = SF_FRAME_CLAMP(product);
+    SF_FRAME_FIXMUL(elements[1], scale[1], &product);
+    elements[1] = SF_FRAME_CLAMP(product);
+    SF_FRAME_FIXMUL(elements[4], scale[1], &product);
+    elements[4] = SF_FRAME_CLAMP(product);
+    SF_FRAME_FIXMUL(elements[7], scale[1], &product);
+    elements[7] = SF_FRAME_CLAMP(product);
+    SF_FRAME_FIXMUL(elements[2], scale[2], &product);
+    elements[2] = SF_FRAME_CLAMP(product);
+    SF_FRAME_FIXMUL(elements[5], scale[2], &product);
+    elements[5] = SF_FRAME_CLAMP(product);
+    SF_FRAME_FIXMUL(elements[8], scale[2], &product);
+    elements[8] = SF_FRAME_CLAMP(product);
+    return 0;
+}
