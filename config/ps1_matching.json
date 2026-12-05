@@ -11061,6 +11061,18 @@
         "--dont-force-G0",
         "--absolute-externs=gCamera,losBlocker,losWindowCount"
       ]
+    },
+    {
+      "name": "PickupObjectTake",
+      "address": "0x8008CF8C",
+      "size": 1504,
+      "target_sha256": "40425bcefa99089131dc74ec56640fd4222584940b23b83c6a7b4393606f0337",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gObjPlayer"
+      ]
     }
   ],
   "external_functions": [
@@ -12955,10 +12967,6 @@
       "address": "0x8008CC68"
     },
     {
-      "name": "sub_8008CF8C",
-      "address": "0x8008CF8C"
-    },
-    {
       "name": "sub_80076C58",
       "address": "0x80076C58"
     },
@@ -13265,6 +13273,42 @@
     {
       "name": "sub_800404D0",
       "address": "0x800404D0"
+    },
+    {
+      "name": "sub_800454C4",
+      "address": "0x800454C4",
+      "status": "unverified dependency",
+      "identity_evidence": "PickupObjectTake call at 0x8008D1C4; returns nonzero when the weapon ammunition is already at maximum (prototype counterpart WeaponMaxedAmmo-style check; name unconfirmed)"
+    },
+    {
+      "name": "sub_8008B82C",
+      "address": "0x8008B82C",
+      "status": "unverified dependency",
+      "identity_evidence": "PickupObjectTake calls; formats the taken-object message (prototype counterpart StringTakeObjectMsg)"
+    },
+    {
+      "name": "sub_8008B8B0",
+      "address": "0x8008B8B0",
+      "status": "unverified dependency",
+      "identity_evidence": "PickupObjectTake call; formats the undamaged flak jacket message (prototype counterpart StringUndamagedFlakJacket)"
+    },
+    {
+      "name": "sub_8008CD00",
+      "address": "0x8008CD00",
+      "status": "unverified dependency",
+      "identity_evidence": "PickupObjectTake calls; shows a taken-pickup message (prototype counterpart iPickupObjectTakenMsg)"
+    },
+    {
+      "name": "sub_8008CB5C",
+      "address": "0x8008CB5C",
+      "status": "unverified dependency",
+      "identity_evidence": "PickupObjectTake call for manual takes; records the inventory pickup (prototype counterpart PickUpInventory)"
+    },
+    {
+      "name": "sub_8008CF34",
+      "address": "0x8008CF34",
+      "status": "unverified dependency",
+      "identity_evidence": "PickupObjectTake call after the slot loop when a consumed slot was taken; name unconfirmed"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -18953,6 +18997,14 @@
       "size": 16,
       "access_width": 4,
       "identity_evidence": "Alias inside SfSniperData: LOS window info pointer target in SniperCheckLOS",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfPickupSourceFile",
+      "address": "0x80012D48",
+      "size": 11,
+      "access_width": 1,
+      "identity_evidence": "Authored name; retail bytes are the assert source filename \"s/pickup.c\" used by PickupObjectTake",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

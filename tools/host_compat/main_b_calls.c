@@ -414,7 +414,6 @@ const char SfCasSourceFile[8] = "s/cas.c";
 void sub_8005FBCC(uint8_t *npc) { (void)npc; main_b_calls++; }
 uint8_t SfAnimateAimRequests[96 * 16];
 void sub_8008CC68(int32_t slot, int32_t category, int32_t item, uint32_t amount, int32_t flags) { (void)slot; (void)category; (void)item; (void)amount; (void)flags; main_b_calls++; }
-uint8_t sub_8008CF8C(int32_t slot) { (void)slot; main_b_calls++; return 0; }
 void sub_80076C58(void *ctx, int32_t mode, int32_t flags) { (void)ctx; (void)mode; (void)flags; main_b_calls++; }
 void EGSDisplaySectorLight(uint32_t sector, int32_t light, uint8_t on) { (void)sector; (void)light; (void)on; main_b_calls++; }
 void EGSDisplayKillAnimatedLight(uint32_t sector, int32_t light) { (void)sector; (void)light; main_b_calls++; }
@@ -806,3 +805,12 @@ int32_t SfWord_80115EA4;
 int32_t SfWord_80116658;
 uint8_t SfByte_8011665C;
 int32_t SfData_80116660[1];
+
+/* Round 58 stand-ins */
+const char SfPickupSourceFile[11] = "s/pickup.c";
+uint8_t sub_800454C4(int32_t weapon) { (void)weapon; main_b_calls++; return 0; }
+void sub_8008B82C(char *buffer, int32_t count, int32_t item) { (void)buffer; (void)count; (void)item; main_b_calls++; }
+void sub_8008B8B0(char *buffer) { (void)buffer; main_b_calls++; }
+void sub_8008CD00(char *buffer, int32_t item) { (void)buffer; (void)item; main_b_calls++; }
+void sub_8008CB5C(int32_t id) { (void)id; main_b_calls++; }
+void sub_8008CF34(int32_t mode) { (void)mode; main_b_calls++; }

@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "d1ca5cfc6fb3d32431d9068c00821e855b358ab5395c1726fd71ce1424a61252",
+  "source_digest": "a80df98157db21084d769472205f78b07c22aa9f846d37c4dc55a8761219a922",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -16284,12 +16284,28 @@
       "compiled_size": 1544,
       "compiled_sha256": "8813c273ef7cf588f71568e52de419e85b24ba9450851bca2e32e0dce4e9c24a",
       "exact": true
+    },
+    {
+      "name": "PickupObjectTake",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gObjPlayer"
+      ],
+      "address": "0x8008CF8C",
+      "target_size": 1504,
+      "compiled_size": 1504,
+      "compiled_sha256": "40425bcefa99089131dc74ec56640fd4222584940b23b83c6a7b4393606f0337",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "d1ca5cfc6fb3d32431d9068c00821e855b358ab5395c1726fd71ce1424a61252",
+    "source_digest": "a80df98157db21084d769472205f78b07c22aa9f846d37c4dc55a8761219a922",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

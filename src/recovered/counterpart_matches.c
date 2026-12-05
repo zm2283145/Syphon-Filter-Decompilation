@@ -1476,7 +1476,7 @@ void WeaponUpdate(void)
     extern uint8_t SfWeaponPickupFrames[];
     extern uint8_t gWeaponInfo[];
     extern void sub_8008CC68(int32_t slot, int32_t category, int32_t item, uint32_t amount, int32_t flags);
-    extern uint8_t sub_8008CF8C(int32_t slot);
+    extern uint8_t PickupObjectTake(uint8_t manual);
     extern int32_t EGSDisplayDeleteAnim(uint8_t *display, uint8_t *animation);
     int32_t i;
 
@@ -1508,7 +1508,7 @@ void WeaponUpdate(void)
                     }
                     if (item != 15) {
                         sub_8008CC68(-1, category, item, amount, 0);
-                        if (sub_8008CF8C(0)) {
+                        if (PickupObjectTake(0)) {
                             SfWeaponPickupList[i] = (uint32_t)-1;
                             EGSDisplayDeleteAnim((uint8_t *)(uintptr_t)*(uint32_t *)gCamera, (uint8_t *)anim);
                         }
@@ -11475,7 +11475,7 @@ void AUTOPICKUPObjDispatch(uint8_t *message)
     extern uint32_t SfWord_80116B20;
     extern int32_t EGSGeometry_GetFuzzyDistancePoint2Point(uint32_t a1, uint32_t a2, uint32_t a3);
     extern void sub_8008CC68(int32_t slot, int32_t category, int32_t item, uint32_t amount, int32_t flags);
-    extern uint8_t sub_8008CF8C(int32_t slot);
+    extern uint8_t PickupObjectTake(uint8_t manual);
     extern uint8_t *ObjectMatchToRefIDByCatID(int16_t ref, int16_t category);
     extern void sub_8008D6E8(SfApuObj *npc);
     extern void iKeyRestore(uint8_t *key);
@@ -11506,7 +11506,7 @@ void AUTOPICKUPObjDispatch(uint8_t *message)
                 key->flags = (key->flags & ~2) | 0x20;
                 key->anim->flags |= 8;
                 sub_8008CC68(key->id, 2, 0, 0, 0);
-                sub_8008CF8C(0);
+                PickupObjectTake(0);
                 SfWord_80116B20++;
                 if (SfKeyCallback != 0) {
                     ((void (*)(int32_t))SfKeyCallback)(key->id);
@@ -12466,4 +12466,205 @@ void SniperCheckLOS(void *gobj)
 #undef SF_SCL_REQUEST
 #undef SF_SCL_NO_HIT
 #undef SF_SCL_WINDOW_INFO
+}
+
+/* 0x8008CF8C: PickupObjectTake (prototype and demo MAP name). Takes every pending pickup slot (automatic ones, or manual ones whose object is usable): adds new weapons or ammunition and their taken/maxed messages, flak jacket armor (+250 capped at 600, or a full 600 when the source object persists) and keycards (posting message 27 to the key owner), records inventory pickups for manual takes and removes consumed slots, then refreshes the slot list. Retail calls sub_8008BFEC with only the slot index. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+uint8_t PickupObjectTake(uint8_t manual)
+{
+    struct SfPtSlot {
+        int16_t ref_id;
+        uint8_t armor;
+        uint8_t weapon;
+        int16_t amount;
+        int16_t auto_msg;
+    };
+    struct SfPtWeaponInfo {
+        uint8_t unknown_00[24];
+        int16_t name;
+        uint8_t unknown_1a[6];
+    };
+    struct SfPtRuntime {
+        uint8_t flags0;
+        uint8_t unknown_01;
+        int16_t id;
+        uint8_t unknown_04[30];
+        uint8_t state;
+    };
+    struct SfPtObject {
+        int32_t definition_00;
+        uint8_t unknown_04[44];
+        int16_t ref_id;
+        int16_t unknown_32;
+        struct SfPtRuntime *runtime;
+        uint8_t unknown_38[20];
+    };
+    struct SfPtHealth {
+        uint8_t unknown_00[6];
+        int16_t armor;
+        int16_t health;
+    };
+    extern int32_t SfWord_80116840;
+    extern uint32_t gWeaponsAvailable[];
+    extern uint32_t gameObjectsModelInfoWords[];
+    extern const char SfPickupSourceFile[];
+    extern uint8_t *gObjPlayer;
+    extern void WeaponAdd(int32_t weapon, int32_t ammo);
+    extern int32_t StringTakeAmmoMsg(char *output, int16_t count, int16_t item, uint8_t named, uint8_t plural);
+    extern void StringMaxedAmmoMsg(char *buffer, int16_t item, uint8_t named, uint8_t plural);
+    extern void SysPlayXA(int32_t track, int32_t a1, int32_t a2);
+    extern void SysPostMessage(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f, int32_t g, int32_t h);
+    extern void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
+    extern uint32_t TextStatusMessage(const char *text, int32_t duration);
+    extern uint8_t sub_800454C4(int32_t weapon);
+    extern void sub_8008B82C(char *buffer, int32_t count, int32_t item);
+    extern void sub_8008B8B0(char *buffer);
+    extern void sub_8008CD00(char *buffer, int32_t item);
+    extern void sub_8008CB5C(int32_t id);
+    extern void sub_8008CF34(int32_t mode);
+#ifdef SF_PS1_MATCHING
+    extern struct SfPtSlot sfPtSlots[] __asm__("SfHalf_80121738");
+    extern struct SfPtWeaponInfo sfPtWeapons[] __asm__("gWeaponInfo");
+    extern struct SfPtObject *sfPtObjects[] __asm__("gameObjectsInfo");
+#define SF_PT_OBJECTS sfPtObjects[0]
+    extern int16_t sfPtAddAmmo(int32_t weapon, int32_t ammo) __asm__("WeaponAddAmmo");
+    extern void sfPtRemove(int32_t index) __asm__("sub_8008BFEC");
+#else
+    extern uint8_t gWeaponInfo[];
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+    extern void WeaponAddAmmo(int32_t weapon, int32_t ammo);
+    extern void sub_8008BFEC(int32_t index, int16_t id);
+#define sfPtSlots ((struct SfPtSlot *)sf_draft_guest_ptr(0x80121738u))
+#define sfPtWeapons ((struct SfPtWeaponInfo *)(void *)gWeaponInfo)
+#define SF_PT_OBJECTS ((struct SfPtObject *)(void *)gameObjectsInfo)
+#define sfPtAddAmmo(weapon, ammo) (WeaponAddAmmo((weapon), (ammo)), (int16_t)0)
+#define sfPtRemove(index) sub_8008BFEC((index), 0)
+#endif
+    char flak_msg[64];
+    char taken_msg[64];
+    uint8_t took;
+    uint8_t any = 0;
+    uint8_t notify = 0;
+    int32_t i;
+    struct SfPtSlot *slot;
+    int32_t type;
+    uint8_t consumed;
+    uint8_t armor_taken;
+    int32_t weapon;
+    int16_t added;
+    uint8_t not_grenade;
+    uint8_t not_pistol;
+    int16_t key;
+    int32_t wpn;
+
+    if ((*(struct SfPtHealth **)(gObjPlayer + 24))->health <= 0) {
+        return 0;
+    }
+    i = SfWord_80116840 - 1;
+    if (i >= 0) {
+        slot = &sfPtSlots[i];
+        do {
+            if (!manual ? !sfPtSlots[i].auto_msg
+                        : (slot->ref_id == -1 || !(SF_PT_OBJECTS[slot->ref_id].runtime->flags0 & 0x20))) {
+                armor_taken = 0;
+                took = 0;
+                type = slot->ref_id != -1
+                    ? (slot->ref_id != 666
+                           ? *(int16_t *)((uint8_t *)(uintptr_t)gameObjectsModelInfoWords[0] + SF_PT_OBJECTS[slot->ref_id].definition_00 * 20)
+                           : 666)
+                    : -1;
+                consumed = 0;
+                if (type == -1 || SF_PT_OBJECTS[slot->ref_id].runtime->state == 2 || type == 99) {
+                    consumed = 1;
+                }
+                wpn = sfPtSlots[i].weapon;
+                weapon = 1;
+                if (wpn != 2) {
+                    weapon = wpn;
+                }
+                if (weapon != 0) {
+                    if (SF_BIT_ARRAY_TEST(gWeaponsAvailable, weapon)) {
+                        not_grenade = weapon != 19 && weapon != 20;
+                        not_pistol = weapon != 6 && weapon != 7;
+                        if (!sub_800454C4(weapon)) {
+                            added = sfPtAddAmmo(weapon, sfPtSlots[i].amount);
+                            took = 1;
+                            StringTakeAmmoMsg(taken_msg, added, sfPtWeapons[wpn].name, not_grenade, not_pistol);
+                        } else {
+                            StringMaxedAmmoMsg(taken_msg, sfPtWeapons[wpn].name, not_grenade, not_pistol);
+                        }
+                    } else {
+                        took = 1;
+                        WeaponAdd(weapon, sfPtSlots[i].amount);
+                        sub_8008B82C(taken_msg, sfPtSlots[i].amount, sfPtWeapons[wpn].name);
+                        if (weapon == 18) {
+                            SysPlayXA(130, 0, 1);
+                        }
+                    }
+                    sub_8008CD00(taken_msg, wpn);
+                }
+                if (sfPtSlots[i].armor) switch (sfPtSlots[i].armor) {
+                case 1:
+                    if ((*(struct SfPtHealth **)(gObjPlayer + 24))->armor < 600) {
+                        armor_taken = 1;
+                        sub_8008B82C(flak_msg, 1, 24);
+                        if (consumed) {
+                            struct SfPtHealth *health = *(struct SfPtHealth **)(gObjPlayer + 24);
+                            int32_t armor = health->armor;
+
+                            armor += 250;
+
+                            if (armor > 600) {
+                                armor = 600;
+                            }
+                            health->armor = armor;
+                        } else {
+                            (*(struct SfPtHealth **)(gObjPlayer + 24))->armor = 600;
+                        }
+                    } else {
+                        sub_8008B8B0(flak_msg);
+                    }
+                    sub_8008CD00(flak_msg, 26);
+                    break;
+                case 2:
+                    if (sfPtSlots[i].ref_id == -1) {
+                        EGSDebugAssert(1, 0, SfPickupSourceFile, 883);
+                    }
+                    key = SF_PT_OBJECTS[SF_PT_OBJECTS[sfPtSlots[i].ref_id].runtime->id].ref_id;
+                    if (key == -1) {
+                        EGSDebugAssert(1, 0, SfPickupSourceFile, 886);
+                    }
+                    armor_taken = 1;
+                    sub_8008B82C(flak_msg, 1, 25);
+                    WeaponAdd(23, 0);
+                    if (key != -1) {
+                        SysPostMessage(27, 5, sfPtSlots[i].ref_id, key, 0, 0, 0, 0);
+                    }
+                    TextStatusMessage(flak_msg, 0);
+                    break;
+                }
+                if (took || armor_taken) {
+                    if (manual && slot->ref_id != -1) {
+                        sub_8008CB5C(slot->ref_id);
+                    }
+                    any = 1;
+                    if (consumed) {
+                        notify = 1;
+                    }
+                }
+                if (consumed) {
+                    sfPtRemove(i);
+                }
+            }
+            slot--;
+        } while (--i >= 0);
+    }
+    if (notify) {
+        sub_8008CF34(0);
+    }
+    return any;
+#undef sfPtSlots
+#undef sfPtWeapons
+#undef SF_PT_OBJECTS
+#undef sfPtAddAmmo
+#undef sfPtRemove
 }
