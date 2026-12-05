@@ -308,13 +308,6 @@ void StringReplaceContactMeiXingMsg(int32_t a0)
     args[0] = (uint32_t)(uintptr_t)a0;
     (void)sf_draft_call(0x8008BCACu, 1u, args);
 }
-void doShootingLogic(void * a0, int32_t a1)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    (void)sf_draft_call(0x8005AE20u, 2u, args);
-}
 void SetMasterVolume(int32_t a0, int32_t a1)
 {
     uint32_t args[2];

@@ -10527,3 +10527,127 @@ uint8_t *ParticleHitFlakJacket(int32_t chain, int32_t id, const int32_t *pos, co
 #undef SF_FLAK_PLAYER
 #undef SF_FLAK_FRAME
 }
+
+/* 0x8005AE20: doShootingLogic (prototype MAP name). Decides whether an armed NPC (or the armed player object) fires this frame: it bails for dead targets, pending shot timers, kneel mode 1, level state 4, dead shooters and the stand-down timer; mode 2 always fires, a flagged NPC fires on a live player, and otherwise it fires when the target's victim is more than 640 units from the shared NPC view origin. A firing shooter leaves kneel, requests CAS action 43 and arms its shot timer with a burst multiplier (3 for burst weapons, else 1) times 1-4. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void doShootingLogic(uint8_t *obj, int32_t dist)
+{
+    typedef struct SfDslVec { int32_t vx, vy, vz, pad; } SfDslVec;
+    typedef struct SfDslWeapon { uint8_t pad_00[12]; uint32_t flags; uint8_t pad_10[16]; } SfDslWeapon;
+#ifdef SF_PS1_MATCHING
+    extern uint8_t *sfDslObjects[] __asm__("gameObjectsInfo");
+    extern int32_t sfDslPlayer[] __asm__("gPlayerOffset");
+    extern int32_t sfDslWeapon[] __asm__("gCurrentWeapon");
+    extern int16_t sfDslLevel[] __asm__("gSysInfo");
+    extern SfDslWeapon sfDslWeapons[] __asm__("gWeaponInfo");
+    extern SfDslVec sfDslOrigin[] __asm__("SfNpcViewOrigin");
+#define SF_DSL_OBJECTS sfDslObjects[0]
+#define SF_DSL_PLAYER sfDslPlayer[0]
+#define SF_DSL_WEAPON sfDslWeapon[0]
+#define SF_DSL_LEVEL sfDslLevel[0]
+#define SF_DSL_WEAPONS sfDslWeapons
+#define SF_DSL_ORIGIN sfDslOrigin
+#else
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+    extern int32_t gPlayerOffset;
+    extern int32_t gCurrentWeapon[];
+    extern uint16_t gSysInfo[];
+    extern uint8_t gWeaponInfo[];
+    extern int32_t *sf_host_npc_view_origin(void);
+#define SF_DSL_OBJECTS ((uint8_t *)gameObjectsInfo)
+#define SF_DSL_PLAYER gPlayerOffset
+#define SF_DSL_WEAPON gCurrentWeapon[0]
+#define SF_DSL_LEVEL ((int16_t)gSysInfo[0])
+#define SF_DSL_WEAPONS ((SfDslWeapon *)(void *)gWeaponInfo)
+#define SF_DSL_ORIGIN ((SfDslVec *)(void *)sf_host_npc_view_origin())
+#endif
+#define SF_DSL_REC(i) ((uint8_t *)((uintptr_t)((i) * 76) + (uintptr_t)SF_DSL_OBJECTS))
+#define SF_DSL_INDEX(r) ((r)[36] != 0 ? (r)[36] \
+    : ((*(uint32_t *)((r) + 36) & 0x3000) == 0x1000 ? 19 \
+    : ((*(uint32_t *)((r) + 36) & 0x3000) == 0x2000 ? 20 : 0)))
+#define SF_DSL_RUNTIME(i) (*(uint8_t **)(SF_DSL_REC(i) + 52))
+#define SF_DSL_HEALTH(o) (*(int16_t *)(*(uint8_t **)((o) + 24) + 8))
+#define SF_DSL_FRAME(o) (*(uint8_t **)(*(uint8_t **)((o) + 8) + 12))
+    extern int32_t EGSGeometry_GetFuzzyDistancePoint2Point(uint32_t a1, uint32_t a2, uint32_t a3);
+    extern int32_t npcRequestKneelRelease(uint8_t *gobj);
+    extern void CASRequestAction(int32_t id, int32_t action);
+    extern int rand(void);
+    uint8_t *npc;
+    int32_t shoot;
+    uint8_t *rec;
+    uint8_t *target;
+    uint8_t *victim;
+    uint8_t *cas;
+    uint8_t mode;
+    SfDslVec pos;
+    int32_t d;
+
+    (void)dist;
+    npc = *(uint8_t **)(obj + 28);
+    shoot = 0;
+    if (**(int16_t **)(obj + 20) < 0 || npc[65] != 0) {
+        return;
+    }
+    if (*(int16_t *)(obj + 2) != SF_DSL_PLAYER) {
+        rec = SF_DSL_REC(*(int16_t *)(obj + 2));
+        if (rec[36] == 0 && (*(uint32_t *)(rec + 36) & 0x3000) != 0x1000
+            && (*(uint32_t *)(rec + 36) & 0x3000) != 0x2000) {
+            return;
+        }
+    } else if (SF_DSL_WEAPON == 0) {
+        return;
+    }
+    mode = npc[75];
+    if (mode == 1 || SF_DSL_LEVEL == 4 || SF_DSL_HEALTH(obj) <= 0 || npc[76] != 0) {
+        return;
+    }
+    if (mode == 2) {
+        shoot = 1;
+    }
+    if ((*(uint32_t *)(npc + 32) & 0x100) && *(int16_t *)(*(uint8_t **)(obj + 20) + 88) > 0) {
+        if (SF_DSL_HEALTH(SF_DSL_RUNTIME(SF_DSL_PLAYER)) > 0) {
+            shoot = 1;
+        }
+    } else {
+        target = *(uint8_t **)(obj + 20);
+        if (*(int16_t *)target >= 0 && *(int16_t *)(target + 92) >= 0 && (*(uint32_t *)(target + 4) & 8)) {
+            victim = SF_DSL_RUNTIME(*(int16_t *)(target + 92));
+            if (SF_DSL_HEALTH(victim) > 0 && *(uint8_t **)(victim + 28) == 0) {
+                pos.vx = *(int32_t *)(SF_DSL_FRAME(victim) + 20);
+                pos.vy = *(int32_t *)(SF_DSL_FRAME(victim) + 24);
+                pos.vz = *(int32_t *)(SF_DSL_FRAME(victim) + 28);
+                pos.vy = -pos.vy;
+                EGSGeometry_GetFuzzyDistancePoint2Point((uint32_t)(uintptr_t)SF_DSL_ORIGIN, (uint32_t)(uintptr_t)&pos,
+                                                        (uint32_t)(uintptr_t)&d);
+                if (d > 640) {
+                    shoot = 1;
+                }
+            }
+        }
+    }
+    if (!shoot) {
+        return;
+    }
+    shoot = !((SF_DSL_WEAPONS[*(int16_t *)(obj + 2) != SF_DSL_PLAYER
+                              ? SF_DSL_INDEX(SF_DSL_REC(*(int16_t *)(obj + 2)))
+                              : SF_DSL_WEAPON].flags >> 8) & 7) ? 1 : 3;
+    if (!(**(uint32_t **)(obj + 16) & 0x20)) {
+        npcRequestKneelRelease(obj);
+    }
+    cas = *(uint8_t **)(obj + 16);
+    if (!(*(uint32_t *)cas & 0x100) && cas != 0) {
+        CASRequestAction(*(int16_t *)(obj + 2), 43);
+        npc[76] = 10;
+    }
+    npc[65] = (uint8_t)(shoot * ((rand() & 3) + 1));
+#undef SF_DSL_OBJECTS
+#undef SF_DSL_PLAYER
+#undef SF_DSL_WEAPON
+#undef SF_DSL_LEVEL
+#undef SF_DSL_WEAPONS
+#undef SF_DSL_ORIGIN
+#undef SF_DSL_REC
+#undef SF_DSL_INDEX
+#undef SF_DSL_RUNTIME
+#undef SF_DSL_HEALTH
+#undef SF_DSL_FRAME
+}
