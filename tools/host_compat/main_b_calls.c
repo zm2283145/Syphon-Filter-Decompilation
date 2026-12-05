@@ -580,6 +580,9 @@ void sub_8004FBA0(int32_t owner, int32_t *position, int32_t radius, uint32_t col
     main_b_calls++;
 }
 
+/* Round 30 stand-ins */
+struct { int16_t x, y, w, h; } SfTextStringRectBox;
+
 /* Round 29 stand-ins. */
 const char SfCommonPathFormat[16] = "\\COMMON\\%s;1";
 const char SfLevelPathFormat[12] = "\\%s\\%s;1";

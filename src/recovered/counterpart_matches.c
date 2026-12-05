@@ -6967,3 +6967,135 @@ void PauseAllLoops(int32_t pause)
     }
 }
 #undef SF_PAL_BLOCK
+
+/* 0x80048D58: iMovementGobjUpdateExtendedBodyInfo (AUTHORED name from the SF2 SYPHON.MAP; unnamed func_800498A4 in the prototype MAP, which iMovementUpdate1_2 inlines). Delegates object kinds 1-2 to sub_80048B0C; for movement mode 3 it builds the Y-mirrored animation matrix, takes the Y-flipped animation box, expands it to eight box points and stores the lowest point at movement+268. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void iMovementGobjUpdateExtendedBodyInfo(uint8_t *gobj)
+{
+    extern void sub_80048B0C(uint8_t *gobj);
+    typedef struct { int16_t m[9]; int16_t pad; int32_t t[3]; } SfLowMatrix;
+    typedef struct { int16_t x, y, z, w; } SfLowPoint;
+    typedef struct { int32_t x, y, z, w; } SfLowVec;
+    uint8_t *move = *(uint8_t **)(gobj + 12);
+    SfLowVec lowest;
+    struct { int32_t box[8]; SfLowPoint points[8]; } bp;
+    SfLowMatrix m;
+    SfLowMatrix *src;
+    SfLowVec *low;
+    int32_t *box;
+    int32_t t;
+    int32_t i;
+
+    if ((uint8_t)(gobj[34] - 1) < 2) {
+        sub_80048B0C(gobj);
+        return;
+    }
+    if (move[265] != 3) {
+        return;
+    }
+    low = &lowest;
+    src = *(SfLowMatrix **)(*(uint8_t **)(gobj + 8) + 12);
+    m.m[0] = src->m[0];
+    m.m[1] = -src->m[1];
+    m.m[2] = src->m[2];
+    m.m[3] = -src->m[3];
+    m.m[4] = src->m[4];
+    m.m[5] = -src->m[5];
+    m.m[6] = src->m[6];
+    m.m[7] = -src->m[7];
+    m.m[8] = src->m[8];
+    m.t[0] = src->t[0];
+    m.t[1] = -src->t[1];
+    m.t[2] = src->t[2];
+    box = bp.box;
+    EGSAnimGetBox((void *)*(uint8_t **)(gobj + 8), 0, (void *)box);
+    t = bp.box[1];
+    bp.box[1] = -bp.box[5];
+    bp.box[5] = -t;
+    EGSGeometry_GetBoxPoints(box, (void *)bp.points, (void *)&m);
+    lowest.x = bp.points[0].x;
+    lowest.y = bp.points[0].y;
+    lowest.z = bp.points[0].z;
+    for (i = 1; i < 8; i++) {
+        if ((bp.points + i)->y < low->y) {
+            low->x = bp.points[i].x;
+            low->y = bp.points[i].y;
+            low->z = bp.points[i].z;
+        }
+    }
+    *(SfLowVec *)(move + 268) = lowest;
+}
+
+/* 0x8008634C: SfTextStringRectOf (AUTHORED name; no SIPHON.MAP symbol, the prototype inlines it into TextStringRect). Measures the screen rectangle covered by a text string (all lines, or the first only) into the shared static box and returns its address. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+int16_t *SfTextStringRectOf(uint8_t *s, int32_t all)
+{
+    typedef struct SfTextRectBox { int16_t x; int16_t y; int16_t w; int16_t h; } SfTextRectBox;
+    typedef struct SfTextRectChar { uint8_t pad_0[4]; int16_t x; int16_t y; uint16_t w; uint8_t pad_a[34]; } SfTextRectChar;
+    typedef struct SfTextRectString {
+        SfTextRectChar *chars;
+        uint8_t pad_4[8];
+        uint16_t length;
+        uint8_t pad_e[6];
+        uint8_t flags;
+        uint8_t pad_15[3];
+        uint8_t *next;
+    } SfTextRectString;
+    extern SfTextRectBox SfTextStringRectBox;
+#ifdef SF_PS1_MATCHING
+    extern int16_t SfTextStringRectBoxAddress[];
+#define SF_TSR_BOX_ADDRESS SfTextStringRectBoxAddress
+#else
+#define SF_TSR_BOX_ADDRESS (&SfTextStringRectBox.x)
+#endif
+    SfTextRectString *str = (SfTextRectString *)s;
+    SfTextRectChar *ch;
+    int32_t i;
+    int32_t lineHeight;
+
+    if (str == 0) {
+        return 0;
+    }
+    lineHeight = 8;
+    if (str->flags & 0x80) {
+        lineHeight = 6;
+    }
+    ch = str->chars;
+    SfTextStringRectBox.x = ch->x;
+    SfTextStringRectBox.y = ch->y;
+    SfTextStringRectBox.w = ch->w;
+    SfTextStringRectBox.h = lineHeight;
+    if (all && str->next != 0) {
+        SfTextStringRectOf(str->next, 1);
+    }
+    for (i = 0; i < str->length; i++, ch++) {
+        if (SfTextStringRectBox.x > ch->x) {
+            SfTextStringRectBox.w += SfTextStringRectBox.x - ch->x;
+            SfTextStringRectBox.x = ch->x;
+        }
+        if (SfTextStringRectBox.y > ch->y) {
+            SfTextStringRectBox.h += SfTextStringRectBox.y - ch->y;
+            SfTextStringRectBox.y = ch->y;
+        }
+        if (SfTextStringRectBox.w + SfTextStringRectBox.x < ch->x + ch->w) {
+            SfTextStringRectBox.w = ch->x + ch->w - SfTextStringRectBox.x;
+        }
+        if (SfTextStringRectBox.h + SfTextStringRectBox.y < ch->y + lineHeight) {
+            SfTextStringRectBox.h = ch->y + lineHeight - SfTextStringRectBox.y;
+        }
+    }
+    return SF_TSR_BOX_ADDRESS;
+}
+#undef SF_TSR_BOX_ADDRESS
+
+/* 0x800864F8: TextStringRect (prototype MAP name; demo MAP 0x800891BC). Looks up a text handle and returns its string rectangle, or 0 when the handle is unused. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+int16_t *TextStringRect(uint16_t id, int32_t all)
+{
+    extern SfAddress SfTextLookupStringHandle(uint16_t handle);
+    extern int16_t *SfTextStringRectOf(uint8_t *s, int32_t all);
+    uint8_t *s;
+
+    s = (uint8_t *)(uintptr_t)SfTextLookupStringHandle(id);
+    if (s == 0) {
+        return 0;
+    }
+    return SfTextStringRectOf(s, all);
+}

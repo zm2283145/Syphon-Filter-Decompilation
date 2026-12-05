@@ -927,12 +927,6 @@ void TextSetStringIntensity(uint16_t id, uint8_t r, uint8_t g, uint8_t b)
     args[3] = (uint32_t)b;
     (void)sf_draft_call(0x80086E44u, 4u, args);
 }
-void iMovementGobjUpdateExtendedBodyInfo(uint8_t *gobj)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)gobj;
-    (void)sf_draft_call(0x80048D58u, 1u, args);
-}
 uint8_t CameraInit(uint8_t *cam, uint8_t *camera, SfOffset4 *position, SfOffset4 *angle, int32_t fov, void *view, uint8_t priority, int32_t a7, uint8_t *mode, uint8_t *params, uint8_t activate, uint8_t display)
 {
     uint32_t args[12];

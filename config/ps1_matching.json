@@ -10556,6 +10556,33 @@
         "--dont-force-G0",
         "--absolute-externs=SfHalf_80116858"
       ]
+    },
+    {
+      "name": "iMovementGobjUpdateExtendedBodyInfo",
+      "address": "0x80048D58",
+      "size": 484,
+      "target_sha256": "90caf99503574dcc19b9db71f904ae612a36098d54a82565ec409ddc0a0b0ddc",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
+      "name": "SfTextStringRectOf",
+      "address": "0x8008634C",
+      "size": 428,
+      "target_sha256": "e972d395c3c15c85a26cf12856ce252a9a71c2a3dec656dbe084c57dc8423eec",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "TextStringRect",
+      "address": "0x800864F8",
+      "size": 72,
+      "target_sha256": "650c5d9a31604368889ab09e03a1091501af60ea3b6988da5c552c5a1b425950",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
     }
   ],
   "external_functions": [
@@ -12186,11 +12213,6 @@
       "name": "TextSetStringIntensity",
       "address": "0x80086E44",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "iMovementGobjUpdateExtendedBodyInfo",
-      "address": "0x80048D58",
-      "status": "AUTHORED name (SF2 SYPHON.MAP iMovementGobjUpdateExtendedBodyInfo; static in SIPHON.MAP); callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
       "name": "WeaponGetTip",
@@ -17628,6 +17650,19 @@
       "access_width": 2,
       "identity_evidence": "prototype SIPHON.MAP name at 0x8010FD3C; demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c name at 0x80115448 (address-order alignment)",
       "status": "MAP name; pause state remembered by PauseAllLoops. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfTextStringRectBox",
+      "address": "0x80116820",
+      "size": 8,
+      "access_width": 2,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; the static rectangle returned by SfTextStringRectOf/TextStringRect. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfTextStringRectBoxAddress",
+      "address": "0x80116820",
+      "size": 8,
+      "status": "Alias of SfTextStringRectBox used for the absolute address return in SfTextStringRectOf; no independent storage and no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",
