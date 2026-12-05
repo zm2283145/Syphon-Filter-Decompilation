@@ -10097,6 +10097,18 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "InterfaceSetSniperDoodads",
+      "address": "0x80044968",
+      "size": 1280,
+      "target_sha256": "fac2ac36ccd8744820fbdc42f9b747e5d1f55f1305a800a5d74d8c112b7eeb81",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ]
     }
   ],
   "external_functions": [
@@ -12154,6 +12166,14 @@
     {
       "name": "TargetViewConeCheck",
       "address": "0x80034450"
+    },
+    {
+      "name": "TextAddString",
+      "address": "0x8008582C"
+    },
+    {
+      "name": "TextIsStringShowing",
+      "address": "0x80086104"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -16764,6 +16784,124 @@
       "address": "0x8011E660",
       "size": 16,
       "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfSniperZoomBars",
+      "address": "0x8011C5B8",
+      "size": 288,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gSniperGobjHit",
+      "address": "0x80115E94",
+      "size": 2,
+      "identity_evidence": "demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c address-order alignment",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "access_width": 2
+    },
+    {
+      "name": "SfSniperLockTick",
+      "address": "0x80115F80",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfSniperTextId",
+      "address": "0x80115F84",
+      "size": 2,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "access_width": 2
+    },
+    {
+      "name": "SfSniperZoom",
+      "address": "0x80115F86",
+      "size": 2,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "access_width": 2
+    },
+    {
+      "name": "SfSniperZoomShown",
+      "address": "0x80115F88",
+      "size": 1,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "access_width": 1
+    },
+    {
+      "name": "SfSniperLastPart",
+      "address": "0x80115F89",
+      "size": 1,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "access_width": 1
+    },
+    {
+      "name": "gSpareTextWindow",
+      "address": "0x80115F16",
+      "size": 1,
+      "identity_evidence": "demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c address-order alignment",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "access_width": 1
+    },
+    {
+      "name": "gTargetLockMsg",
+      "address": "0x80116288",
+      "size": 4,
+      "identity_evidence": "demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c address-order alignment",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gHeadMsg",
+      "address": "0x80116298",
+      "size": 4,
+      "identity_evidence": "demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c address-order alignment",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gWeaponMsg",
+      "address": "0x801162A4",
+      "size": 4,
+      "identity_evidence": "demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c address-order alignment",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gHandMsg",
+      "address": "0x801162B0",
+      "size": 4,
+      "identity_evidence": "demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c address-order alignment",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gBodyMsg",
+      "address": "0x801162BC",
+      "size": 4,
+      "identity_evidence": "demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c address-order alignment",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gLimbMsg",
+      "address": "0x801162C8",
+      "size": 4,
+      "identity_evidence": "demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c address-order alignment",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gTargetFmt",
+      "address": "0x801162D4",
+      "size": 4,
+      "identity_evidence": "demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c address-order alignment",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gZoomFmt",
+      "address": "0x801162D8",
+      "size": 4,
+      "identity_evidence": "demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c address-order alignment",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

@@ -4503,3 +4503,248 @@ int32_t NPCViewConeCheck(uint8_t *obj)
     }
     return seen;
 }
+
+/* 0x80044968: InterfaceSetSniperDoodads (prototype and demo MAP name). Positions the
+   sniper-scope direction sprites from the view angle and pitch, updates
+   the zoom bars in scope mode 3, and shows the target-lock, hit-part
+   and zoom-factor text strings. */
+void InterfaceSetSniperDoodads(int32_t angle, int32_t pitch, int32_t zoom)
+{
+    typedef struct SfIsdSprite { uint32_t pad_00; int16_t x, y; uint8_t pad_08[36]; } SfIsdSprite;
+    typedef struct SfIsdBar { uint8_t pad_00[12]; uint32_t color; uint8_t pad_10[20]; } SfIsdBar;
+    typedef struct SfIsdInfo { uint8_t pad_00[52]; uint8_t *runtime; uint8_t pad_38[20]; } SfIsdInfo;
+#ifdef SF_PS1_MATCHING
+    typedef struct SfIsdView { int16_t x, y; uint16_t width; int16_t height; } SfIsdView;
+    extern SfIsdView sfIsdView __asm__("sf_ui_direction_view");
+    extern SfIsdSprite *sfIsdFirst __asm__("sf_ui_direction_first");
+    extern SfIsdSprite *sfIsdSecond __asm__("sf_ui_direction_second");
+    extern SfIsdBar SfSniperZoomBars[8];
+    extern int16_t sfIsdGobjHit[] __asm__("gSniperGobjHit");
+    extern int32_t sfIsdBonesHit[] __asm__("gSniperBonesHit");
+    extern SfIsdInfo *sfIsdInfo[] __asm__("gameObjectsInfo");
+    extern uint32_t sfIsdTick[] __asm__("gSystemTick");
+    extern char *sfIsdLockMsg[] __asm__("gTargetLockMsg");
+    extern char *sfIsdHeadMsg[] __asm__("gHeadMsg");
+    extern char *sfIsdWeaponMsg[] __asm__("gWeaponMsg");
+    extern char *sfIsdHandMsg[] __asm__("gHandMsg");
+    extern char *sfIsdBodyMsg[] __asm__("gBodyMsg");
+    extern char *sfIsdLimbMsg[] __asm__("gLimbMsg");
+    extern char *sfIsdTargetFmt[] __asm__("gTargetFmt");
+    extern char *sfIsdZoomFmt[] __asm__("gZoomFmt");
+#define SF_ISD_WIDTH sfIsdView.width
+#define SF_ISD_HEIGHT sfIsdView.height
+#define SF_ISD_FIRST sfIsdFirst
+#define SF_ISD_SECOND sfIsdSecond
+#define SF_ISD_BARS SfSniperZoomBars
+#define SF_ISD_GOBJ sfIsdGobjHit[0]
+#define SF_ISD_BONES sfIsdBonesHit[0]
+#define SF_ISD_INFO sfIsdInfo[0]
+#define SF_ISD_TICK sfIsdTick[0]
+#define SF_ISD_LOCK_MSG sfIsdLockMsg[0]
+#define SF_ISD_HEAD_MSG sfIsdHeadMsg[0]
+#define SF_ISD_WEAPON_MSG sfIsdWeaponMsg[0]
+#define SF_ISD_HAND_MSG sfIsdHandMsg[0]
+#define SF_ISD_BODY_MSG sfIsdBodyMsg[0]
+#define SF_ISD_LIMB_MSG sfIsdLimbMsg[0]
+#define SF_ISD_TARGET_FMT sfIsdTargetFmt[0]
+#define SF_ISD_ZOOM_FMT sfIsdZoomFmt[0]
+#else
+    extern uint32_t SfSniperZoomBars[];
+    extern int16_t gSniperGobjHit;
+    extern int32_t gSniperBonesHit;
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+    extern uint32_t gSystemTick[];
+    extern char *gTargetLockMsg;
+    extern char *gHeadMsg;
+    extern char *gWeaponMsg;
+    extern char *gHandMsg;
+    extern char *gBodyMsg;
+    extern char *gLimbMsg;
+    extern char *gTargetFmt;
+    extern char *gZoomFmt;
+#define SF_ISD_WIDTH ((uint16_t)sf_ui_direction_view.width)
+#define SF_ISD_HEIGHT sf_ui_direction_view.height
+#define SF_ISD_FIRST ((SfIsdSprite *)(void *)sf_ui_direction_first)
+#define SF_ISD_SECOND ((SfIsdSprite *)(void *)sf_ui_direction_second)
+#define SF_ISD_BARS ((SfIsdBar *)(void *)SfSniperZoomBars)
+#define SF_ISD_GOBJ gSniperGobjHit
+#define SF_ISD_BONES gSniperBonesHit
+#define SF_ISD_INFO ((SfIsdInfo *)(void *)gameObjectsInfo)
+#define SF_ISD_TICK gSystemTick[0]
+#define SF_ISD_LOCK_MSG gTargetLockMsg
+#define SF_ISD_HEAD_MSG gHeadMsg
+#define SF_ISD_WEAPON_MSG gWeaponMsg
+#define SF_ISD_HAND_MSG gHandMsg
+#define SF_ISD_BODY_MSG gBodyMsg
+#define SF_ISD_LIMB_MSG gLimbMsg
+#define SF_ISD_TARGET_FMT gTargetFmt
+#define SF_ISD_ZOOM_FMT gZoomFmt
+#endif
+    extern int32_t SfInterfaceMode;
+    extern int32_t SfSniperLockTick;
+    extern uint16_t SfSniperTextId;
+    extern uint16_t SfSniperZoom;
+    extern uint8_t SfSniperZoomShown;
+    extern uint8_t SfSniperLastPart;
+    extern uint8_t gSpareTextWindow;
+    extern uint16_t TextAddString(uint8_t window, char *text, int32_t time, int32_t flags);
+    extern int32_t TextIsStringShowing(uint16_t id);
+    extern void TextRemoveString(int32_t id);
+#ifdef SF_PS1_MATCHING
+    extern int sprintf(char *buf, const char *fmt, ...);
+#define SF_ISD_SPRINTF(out, format, a) sprintf(out, format, a)
+#else
+    extern int sf_host_sprintf6(char *out, const char *format, uint32_t a, uint32_t b, uint32_t c, uint32_t d);
+#define SF_ISD_SPRINTF(out, format, a) sf_host_sprintf6(out, format, (uint32_t)(uintptr_t)(a), 0, 0, 0)
+#endif
+    char buf[16];
+    int32_t hi, lo, h, step, mid, n, i, y;
+    char *msg;
+    SfIsdSprite *sp;
+
+    switch (SfInterfaceMode) {
+    case 2:
+        h = SF_ISD_HEIGHT;
+        hi = (int16_t)SF_ISD_WIDTH / 2;
+        lo = -(int16_t)SF_ISD_WIDTH / 2;
+        break;
+    case 3:
+        hi = 0;
+        lo = -140;
+        h = 100;
+        break;
+    default:
+        return;
+    }
+    step = (hi - lo) * 3 / 10;
+    angle *= 60;
+    mid = (hi + lo) / 2;
+    angle /= 1024;
+    angle = -angle;
+    sp = SF_ISD_FIRST;
+    if (sp != 0) {
+        for (i = 0; i < 5; i++) {
+            y = i * 30 - 60;
+            n = y + angle;
+            if (n <= h / 2 && n >= -h / 2) {
+                sp[i].y = n;
+            } else {
+                sp[i].y = -256;
+            }
+        }
+    }
+    {
+        int32_t t = pitch * 8;
+        pitch = t * step;
+    }
+    pitch /= 4096;
+    pitch = -pitch;
+    sp = SF_ISD_SECOND;
+    for (i = 0; i < 8; i++) {
+        n = pitch + i * step + mid;
+        if (n > hi) {
+            n -= step * 8;
+            pitch -= step * 8;
+            if (n > hi) {
+                sp[i].x = -256;
+                continue;
+            }
+        }
+        if (n >= lo) {
+            sp[i].x = n;
+        } else {
+            sp[i].x = -256;
+        }
+    }
+    if (SfInterfaceMode == 3) {
+        h = (zoom - 215) * 8;
+        h /= 612;
+        h = 8 - h;
+        for (i = 0; i < 8; i++) {
+            SfIsdBar *bar = &SF_ISD_BARS[i];
+            if (i < h) {
+                bar->color = 0x2840FF40;
+            } else {
+                bar->color = 0x28106010;
+            }
+        }
+        return;
+    }
+    if (SF_ISD_GOBJ >= 0 && SF_ISD_INFO[SF_ISD_GOBJ].runtime[34] == 2) {
+        if (SfSniperLockTick == -1) {
+            SfSniperLockTick = SF_ISD_TICK + 10;
+        } else if ((uint32_t)SfSniperLockTick == SF_ISD_TICK) {
+            TextAddString(gSpareTextWindow, SF_ISD_LOCK_MSG, 60, 0);
+        } else if (SF_ISD_TICK >= (uint32_t)(SfSniperLockTick + 10)) {
+            msg = 0;
+            if (SF_ISD_BONES & 1) {
+                if (SfSniperLastPart != 1) {
+                    msg = SF_ISD_HEAD_MSG;
+                    SfSniperLastPart = 1;
+                }
+            } else if (SF_ISD_BONES & 0x8000) {
+                if (SfSniperLastPart != 5) {
+                    msg = SF_ISD_WEAPON_MSG;
+                    SfSniperLastPart = 5;
+                }
+            } else if (SF_ISD_BONES & 0x104) {
+                if (SfSniperLastPart != 3) {
+                    msg = SF_ISD_HAND_MSG;
+                    SfSniperLastPart = 3;
+                }
+            } else if (SF_ISD_BONES & 0x6000) {
+                if (SfSniperLastPart != 2) {
+                    msg = SF_ISD_BODY_MSG;
+                    SfSniperLastPart = 2;
+                }
+            } else if (SfSniperLastPart != 4) {
+                msg = SF_ISD_LIMB_MSG;
+                SfSniperLastPart = 4;
+            }
+            if (msg != 0) {
+                SF_ISD_SPRINTF(buf, SF_ISD_TARGET_FMT, msg);
+                if (TextIsStringShowing(SfSniperTextId)) {
+                    TextRemoveString(SfSniperTextId);
+                }
+                SfSniperTextId = TextAddString(gSpareTextWindow, buf, -1, 0);
+            }
+            SfSniperLockTick = -2;
+        }
+    } else {
+        if (TextIsStringShowing(SfSniperTextId)) {
+            TextRemoveString(SfSniperTextId);
+        }
+        SfSniperTextId = 0xFFFF;
+        SfSniperLockTick = -1;
+        SfSniperLastPart = 0;
+    }
+    if (zoom == SfSniperZoom) {
+        if (!SfSniperZoomShown) {
+            SfSniperZoomShown = 1;
+            h = 0xA6F99 / (zoom * zoom);
+            SF_ISD_SPRINTF(buf, SF_ISD_ZOOM_FMT, h);
+            TextAddString(gSpareTextWindow, buf, 50, 0);
+        }
+    } else {
+        SfSniperZoom = zoom;
+        SfSniperZoomShown = 0;
+    }
+}
+#undef SF_ISD_WIDTH
+#undef SF_ISD_HEIGHT
+#undef SF_ISD_FIRST
+#undef SF_ISD_SECOND
+#undef SF_ISD_BARS
+#undef SF_ISD_GOBJ
+#undef SF_ISD_BONES
+#undef SF_ISD_INFO
+#undef SF_ISD_TICK
+#undef SF_ISD_LOCK_MSG
+#undef SF_ISD_HEAD_MSG
+#undef SF_ISD_WEAPON_MSG
+#undef SF_ISD_HAND_MSG
+#undef SF_ISD_BODY_MSG
+#undef SF_ISD_LIMB_MSG
+#undef SF_ISD_TARGET_FMT
+#undef SF_ISD_ZOOM_FMT
+#undef SF_ISD_SPRINTF

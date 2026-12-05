@@ -504,3 +504,35 @@ int32_t npcVisibilityDistance;
 int32_t gPlayerFlashlight;
 int32_t SfNpcViewOrigin[4];
 int32_t TargetViewConeCheck(int32_t id, void *origin, void *dir, int32_t range, int32_t cone, void *eye) { (void)id; (void)origin; (void)dir; (void)range; (void)cone; (void)eye; return 0; }
+
+uint32_t SfSniperZoomBars[72];
+int16_t gSniperGobjHit = -1;
+int32_t SfSniperLockTick;
+uint16_t SfSniperTextId;
+uint16_t SfSniperZoom;
+uint8_t SfSniperZoomShown;
+uint8_t SfSniperLastPart;
+uint8_t gSpareTextWindow;
+char *gTargetLockMsg;
+char *gHeadMsg;
+char *gWeaponMsg;
+char *gHandMsg;
+char *gBodyMsg;
+char *gLimbMsg;
+char *gTargetFmt;
+char *gZoomFmt;
+
+uint16_t TextAddString(uint8_t window, char *text, int32_t time, int32_t flags)
+{
+    (void)window;
+    (void)text;
+    (void)time;
+    (void)flags;
+    return 0;
+}
+
+int32_t TextIsStringShowing(uint16_t id)
+{
+    (void)id;
+    return 0;
+}
