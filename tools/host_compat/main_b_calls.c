@@ -587,6 +587,11 @@ void sub_80024190(int32_t on) { (void)on; main_b_calls++; }
 void sub_80031918(void *target) { (void)target; main_b_calls++; }
 
 /* Round 35 stand-ins */
+#ifdef SF_PROTOTYPE_19981111
+/* overlay_movie.c is not linked into the prototype host build. */
+int32_t MovieSetStreamBufferNumSectors(int32_t sectors) { (void)sectors; main_b_calls++; return 0; }
+uint32_t MovieSetDoubleDecodeBuffers(uint8_t enable) { (void)enable; main_b_calls++; return 0; }
+#endif
 uint8_t gPlayerOnFireFlag;
 uint32_t SfData_8013D4C0[39];
 char SfData_80010050[4];
