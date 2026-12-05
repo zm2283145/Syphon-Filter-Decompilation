@@ -580,6 +580,20 @@ void sub_8004FBA0(int32_t owner, int32_t *position, int32_t radius, uint32_t col
     main_b_calls++;
 }
 
+/* Round 35 stand-ins */
+uint8_t gPlayerOnFireFlag;
+uint32_t SfData_8013D4C0[39];
+char SfData_80010050[4];
+char SfData_800100A8[4];
+char SfData_800100B4[4];
+char SfData_80115C70[1];
+uint16_t SfHalf_80115F8A;
+char *SfWord_80116370[1];
+void sub_8005898C(int32_t id) { (void)id; main_b_calls++; }
+int32_t sub_800501F8(int16_t id) { (void)id; main_b_calls++; return 0; }
+void sub_800405F4(int32_t a, int32_t b) { (void)a; (void)b; main_b_calls++; }
+void sub_8001629C(void) { main_b_calls++; }
+int32_t MovieOpen(char *path, int32_t channel, int32_t halfSize, int32_t a3, void (*done)(void), uint8_t *buf, int32_t size) { (void)path; (void)channel; (void)halfSize; (void)a3; (void)done; (void)buf; (void)size; main_b_calls++; return 0; }
 /* Round 34 stand-ins */
 int16_t gSniperGobjBoxHit;
 uint16_t SfHalf_80115E98;
@@ -675,3 +689,6 @@ uint32_t sub_8008507C(uint8_t *window, char *str, int32_t ticks, void *sprites, 
 }
 void sub_8001748C(int32_t movie) { (void)movie; main_b_calls++; }
 void sub_80040294(void) { main_b_calls++; }
+
+/* Round 35 stand-in kept last: earlier helpers use 'bone' as a parameter name. */
+uint8_t bone[4][4];

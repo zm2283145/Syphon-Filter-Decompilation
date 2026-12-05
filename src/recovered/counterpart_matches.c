@@ -7841,3 +7841,345 @@ void SniperCheckHits(int32_t weapon)
 #undef sfSchWeapon
 #undef sfSchSorted
 #endif
+
+/* 0x80058BC0: NPCPutFireOnNPCMove (prototype and demo MAP name). Per-tick update of the flames on a burning character: for a character with an NPC block it shows the flames once (sub_8005898C, demo MAP NPCPutFireOnNPCShow), posts the on-fire alert message when the player is not burning, the character still has fire particles (sub_800501F8, demo MAP ParticleIsNPCOnFire) and its heat is below 128, refreshes the fire timer of a living character and moves one tick-selected flame; otherwise it moves all four. Each flame follows a random bone from its bone-table row, and flames of dead characters (or of a player whose fire is going out) are faded. When the last move reports done the NPC burning flag is cleared. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void NPCPutFireOnNPCMove(int32_t id)
+{
+    typedef struct SfFireFrame { uint8_t pad_0[20]; int32_t x; int32_t y; int32_t z; } SfFireFrame;
+    typedef struct SfFireAnim { uint8_t pad_0[24]; SfFireFrame **frames; } SfFireAnim;
+    typedef struct SfFireHealth { uint8_t pad_0[8]; int16_t health; } SfFireHealth;
+    typedef struct SfFireNpc { uint8_t pad_0[32]; uint32_t flags; uint8_t pad_24[8]; int16_t heat; uint8_t pad_2e[6]; int16_t timer; } SfFireNpc;
+    typedef struct SfFireGobj { uint8_t pad_0[8]; SfFireAnim *anim; uint8_t pad_c[12]; SfFireHealth *healthInfo; SfFireNpc *npc; } SfFireGobj;
+    typedef struct SfFirePos { int32_t x; int32_t y; int32_t z; } SfFirePos;
+#ifdef SF_PS1_MATCHING
+    extern uint8_t *sfFireObjects[] __asm__("gameObjectsInfo");
+#define SF_FIRE_OBJECTS sfFireObjects[0]
+#else
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+#define SF_FIRE_OBJECTS ((uint8_t *)gameObjectsInfo)
+#endif
+    extern uint8_t gPlayerOnFireFlag;
+    extern uint8_t bone[][4];
+    extern int32_t gPlayerOffset;
+    extern uint32_t gExeTick;
+    extern int rand(void);
+    extern void sub_8005898C(int32_t id);
+    extern int32_t sub_800501F8(int16_t id);
+    extern void SysPostMessage(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f, int32_t g, int32_t h);
+#ifdef SF_PS1_MATCHING
+    extern int32_t ParticleNPCFireMove(int16_t id, SfFirePos *pos, int32_t size);
+#else
+#define ParticleNPCFireMove(id, pos, size) ParticleNPCFireMove((uint16_t)(id), (int32_t *)(void *)(pos))
+#endif
+    extern void ParticleNPCFireFade(int32_t id);
+    SfFireGobj *obj = *(SfFireGobj **)(SF_FIRE_OBJECTS + id * 76 + 52);
+    int32_t done = 0;
+    int32_t i;
+    int32_t last;
+    SfFirePos pos;
+    int16_t pid;
+
+    if (obj->npc != NULL) {
+        if (!(obj->npc->flags & 4)) {
+            sub_8005898C(id);
+        }
+        if (!gPlayerOnFireFlag && sub_800501F8(id) && obj->npc->heat < 128) {
+            SysPostMessage(13, 4, 666, gPlayerOffset, 0, 0, 0, 0);
+        }
+        if (obj->healthInfo->health != -1) {
+            obj->npc->timer = 100;
+        }
+        last = (gExeTick + id) & 3;
+        i = last;
+    } else {
+        i = 0;
+        last = 3;
+    }
+    for (; i <= last; i++) {
+        pos.x = obj->anim->frames[bone[i][rand() & 3]]->x;
+        pos.y = obj->anim->frames[bone[i][rand() & 3]]->y;
+        pos.z = obj->anim->frames[bone[i][rand() & 3]]->z;
+        pos.y = -pos.y;
+        pid = id | (i << 12);
+        done = ParticleNPCFireMove(pid, &pos, 0);
+        if (obj->healthInfo->health == -1 || (id == gPlayerOffset && gPlayerOnFireFlag == 2)) {
+            ParticleNPCFireFade(pid);
+        }
+    }
+    if (done && obj->npc != NULL) {
+        obj->npc->flags &= ~2;
+    }
+}
+
+/* 0x80056994: NPCInitHostageTaker (prototype and demo MAP name). Toggles the hostage-taker state of a character: entering sets the hostage flags and fog level, leaving clears them and plays the release sound. Then it names the taker, targets its linked object and walks the linked object chain, toggling each living linked character between held (armoured, health 50) and released (release animation and fog by NPC kind), resetting its awareness and marking it activated. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void NPCInitHostageTaker(int32_t id)
+{
+    typedef struct SfHtHealth { uint8_t pad_0[6]; int16_t armor; int16_t health; } SfHtHealth;
+    typedef struct SfHtNpc { uint8_t pad_0[32]; uint32_t flags; uint8_t pad_24[33]; uint8_t b45; uint8_t pad_46; uint8_t nameMsgId; uint8_t awareness; uint8_t pad_49[9]; uint8_t kind; } SfHtNpc;
+    typedef struct SfHtTarget { int16_t targetId; } SfHtTarget;
+    typedef struct SfHtGobj { uint8_t pad_0[2]; int16_t id; uint8_t pad_4[8]; void *move; uint8_t pad_10[4]; SfHtTarget *target; SfHtHealth *healthInfo; SfHtNpc *npc; uint8_t pad_20; uint8_t fog; uint8_t pad_22; uint8_t flags23; } SfHtGobj;
+    typedef struct SfHtRecord { uint8_t pad_0[48]; int32_t refId; SfHtGobj *runtime; uint8_t pad_38[20]; } SfHtRecord;
+#ifdef SF_PS1_MATCHING
+    extern SfHtRecord *sfHtObjects[] __asm__("gameObjectsInfo");
+#define SF_HT_OBJECTS sfHtObjects[0]
+#else
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+#define SF_HT_OBJECTS ((SfHtRecord *)(void *)gameObjectsInfo)
+#endif
+    extern void NPCSound(int32_t sound, void *pos, int32_t volume, int32_t id);
+    extern void CASRequestAction(int32_t id, int32_t action);
+    SfHtGobj *cur = SF_HT_OBJECTS[id].runtime;
+    SfHtNpc *npc = cur->npc;
+    uint32_t flags = npc->flags;
+    int32_t ref;
+    SfHtHealth *health;
+    SfHtGobj *taker = cur;
+
+    if (!(flags & 0x80000)) {
+        npc->flags = flags | 0x10;
+        cur->npc->flags |= 0x80000;
+        cur->fog = 100;
+    } else {
+        npc->flags = flags & ~0x10;
+        cur->npc->flags &= ~0x80000;
+        NPCSound(5, cur->move, 32000, cur->id);
+    }
+    taker->npc->nameMsgId = 99;
+    taker->target->targetId = SF_HT_OBJECTS[cur->id].refId;
+do {
+next:
+    ref = SF_HT_OBJECTS[cur->id].refId;
+    if (ref >= 0) {
+        cur = SF_HT_OBJECTS[ref].runtime;
+        npc = cur->npc;
+        if (npc != NULL) {
+        if (cur->healthInfo->health > 0) {
+            if (!(npc->flags & 0x80000)) {
+                npc->flags |= 0x80000;
+            } else {
+                npc->flags &= ~0x80000;
+            }
+            if (cur->npc->flags & 0x80000) {
+                cur->npc->flags |= 0x400000;
+                health = cur->healthInfo;
+                cur->fog = 1;
+                health->armor = 50;
+                health->health = 50;
+            } else {
+                cur->npc->flags &= ~0x400000;
+                CASRequestAction(cur->id, 87);
+                if (cur->npc->kind != 4) {
+                    cur->fog = 0;
+                } else {
+                    cur->fog = 80;
+                }
+                cur->flags23 |= 8;
+            }
+            cur->npc->nameMsgId &= ~1;
+            cur->npc->awareness = 0;
+            cur->npc->b45 = 0;
+            cur->npc->flags |= 8;
+            cur->npc->flags |= 0x8000;
+        }
+        goto next;
+        }
+    }
+    } while (0);
+}
+
+/* 0x80016568: SysPlayMovie (prototype and demo MAP name). Starts an FMV: hides movie text, releases the stream lock (stopping XA or cycling the terrain stream), loads MOVIE.OVL, sets the stream sector count, stops a movie already playing, builds the CD path (adding the MOVIES directory to bare names), copies the request into the movie state, sizes the decode heap for half or full size and opens the movie from the CD. On success it fades and starts playback through SysPlayMovieCB; on failure it clears the playing flag, fades, pops the movie system state and runs the stop routine. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void SysPlayMovie(uint8_t *info)
+{
+    typedef struct SfMovieRequest { char name[128]; int16_t width; int16_t height; int16_t channel; int16_t halfSize; uint8_t trueColor; uint8_t pad_89[11]; int32_t bufferSize; uint8_t playing; uint8_t pad_99[3]; } SfMovieRequest;
+    extern SfMovieRequest SfData_8013D4C0;
+    extern uint8_t sf_upstream_heap_boundary[];
+    extern uint8_t gUsePCFiles;
+    extern char SfData_80010050[];
+    extern char SfData_800100A8[];
+    extern char SfData_800100B4[];
+    extern char SfData_80115C70[];
+#ifdef SF_PS1_MATCHING
+    extern int sprintf(char *buffer, const char *format, ...);
+#define SF_MOVIE_SPRINTF(out, format, a, b) sprintf(out, format, a, b)
+#else
+    extern int sf_host_sprintf6(char *out, const char *format, uint32_t a, uint32_t b, uint32_t c, uint32_t d);
+#define SF_MOVIE_SPRINTF(out, format, a, b) sf_host_sprintf6(out, format, (uint32_t)(uintptr_t)(a), (uint32_t)(uintptr_t)(b), 0, 0)
+#endif
+    extern void EGSDisplayTextOverMovies(uint8_t on);
+    extern void sub_800405F4(int32_t a, int32_t b);
+    extern int32_t StreamLock(void);
+    extern int32_t SysSoundIsXAPlaying(void);
+    extern void SysStopXA(void);
+    extern void PauseTerrainStream(void);
+    extern void UnpauseTerrainStream(void);
+    extern void SysLoadTextureCacheOverlay(const char *name, uint32_t flags);
+    extern int32_t EGSDeviceGraphicsSetColorMode(int32_t mode);
+    extern void SysStatePop(void);
+    extern int32_t MovieSetStreamBufferNumSectors(int32_t sectors);
+    extern void sub_8001629C(void);
+    extern int32_t EGSFileSearchCD(int32_t *pos, char *path);
+    extern uint32_t MovieSetDoubleDecodeBuffers(uint8_t enable);
+    extern int32_t MovieOpen(char *path, int32_t channel, int32_t halfSize, int32_t a3, void (*done)(void), uint8_t *buf, int32_t size);
+    extern void EGSDisplayFadeFull(void);
+    extern void SysPlayMovieCB(void);
+#ifdef SF_PS1_MATCHING
+    extern int32_t sfPlayState __asm__("sf_stream_system_state");
+#else
+#define sfPlayState ((int32_t)sf_stream_system_state[0])
+#endif
+    SfMovieRequest *req = (SfMovieRequest *)info;
+    int32_t pos[6];
+    char path[56];
+    uint8_t *buf;
+    int32_t err;
+
+    err = 5;
+    EGSDisplayTextOverMovies(0);
+    sub_800405F4(0, 0);
+    buf = sf_upstream_heap_boundary;
+    if (!(uint8_t)StreamLock()) {
+        if ((uint8_t)SysSoundIsXAPlaying()) {
+            SysStopXA();
+        } else {
+            PauseTerrainStream();
+            UnpauseTerrainStream();
+            StreamLock();
+        }
+    }
+    SysLoadTextureCacheOverlay(SfData_80010050, 0);
+    MovieSetStreamBufferNumSectors(25);
+    if (SfData_8013D4C0.playing) {
+        sub_8001629C();
+        SfData_8013D4C0.playing = 0;
+    }
+    SF_MOVIE_SPRINTF(path, SfData_800100A8, (req->name[0] != '\\' && req->name[0] != '/') ? SfData_800100B4 : SfData_80115C70, req);
+    SfData_8013D4C0 = *req;
+    if (gUsePCFiles) {
+        err = 5;
+    } else if (EGSFileSearchCD(pos, path) != 0) {
+        MovieSetDoubleDecodeBuffers(0);
+        if (req->trueColor) {
+            EGSDeviceGraphicsSetColorMode(1);
+        }
+        if (req->halfSize) {
+            SfData_8013D4C0.bufferSize = 0x20F58;
+        } else {
+            SfData_8013D4C0.bufferSize = 0x25D78;
+        }
+        err = MovieOpen(path, req->channel, req->halfSize, -1, sub_8001629C, buf, SfData_8013D4C0.bufferSize);
+    }
+    if (err == 0) {
+        if (sfPlayState != 4) {
+            EGSDisplayFadeFull();
+        }
+        SysPlayMovieCB();
+        return;
+    }
+    SfData_8013D4C0.playing = 0;
+    if (sfPlayState != 4) {
+        EGSDisplayFadeFull();
+    }
+    if (sfPlayState == 3) {
+        SysStatePop();
+    }
+    sub_8001629C();
+}
+
+/* 0x800167EC: SysExeTickQueueInit (prototype and demo MAP name). Clears the exe-tick timer list and all 16 timer slots (callback, ticks and argument). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void SysExeTickQueueInit(void)
+{
+    typedef struct SfExeTickTimer { void *callback; int32_t ticks; int32_t arg; } SfExeTickTimer;
+    extern void *exeTickTimerList;
+    extern SfExeTickTimer SfSysExeTickQueue[];
+    int32_t i;
+
+    exeTickTimerList = NULL;
+    for (i = 0; i < 16; i++) {
+        SfSysExeTickQueue[i].callback = NULL;
+        SfSysExeTickQueue[i].ticks = 0;
+        SfSysExeTickQueue[i].arg = 0;
+    }
+}
+
+/* 0x80044E68: iInterfaceDoSniffer (prototype and demo MAP name). Bomb sniffer HUD update: projects the bomb position to the screen and derives a lock distance when it is near the centre, clamps it around the current bracket half-width, shows the sniffer-lock text (with noise) while locked and flashes the bracket colour, removes the text otherwise, recolours all 18 bracket lines (inside SfTargetCursorPolys) when the colour changes and slides the two bracket halves and their end caps by the change. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void iInterfaceDoSniffer(void)
+{
+    typedef struct SfSniffLine { uint8_t pad_0[12]; int32_t color; union { int32_t w; uint16_t h; } x0; uint16_t x1; uint8_t pad_16[2]; } SfSniffLine;
+    typedef struct SfSniffVec { int32_t x; int32_t y; int32_t z; int32_t pad; } SfSniffVec;
+    extern SfSniffVec mBombPosition;
+    extern uint16_t SfHalf_80115F8A;
+    extern char *SfWord_80116370[];
+    extern uint8_t gSpareTextWindow;
+    extern uint16_t TextAddString(uint8_t window, char *text, int32_t time, int32_t flags);
+    extern void TextRemoveString(int32_t id);
+    extern void EGSDisplayTransformWorldPointToScreen(SfSniffVec *point, uint32_t camera, SfSniffVec *out);
+#ifdef SF_PS1_MATCHING
+    extern SfSniffLine sfSniffPolys[] __asm__("SfTargetCursorPolys");
+    extern uint32_t *sfSniffCamera[] __asm__("gCamera");
+    extern uint32_t sfSniffTick[] __asm__("gSystemTick");
+#define SF_SNIFF_CAMERA (*sfSniffCamera[0])
+#define SF_SNIFF_TICK sfSniffTick[0]
+#else
+    extern uint32_t SfTargetCursorPolys[];
+    extern uint32_t gSystemTick[];
+#define sfSniffPolys ((SfSniffLine *)(void *)SfTargetCursorPolys)
+#define SF_SNIFF_CAMERA (*(uint32_t *)(void *)gCamera)
+#define SF_SNIFF_TICK gSystemTick[0]
+#endif
+    SfSniffVec scr;
+    int32_t color = 0x404DAEFF;
+    int32_t dist;
+    int32_t half;
+    int32_t i;
+    SfSniffLine *lines;
+
+    if (mBombPosition.x != 0 || mBombPosition.y != 0 || mBombPosition.z != 0) {
+        EGSDisplayTransformWorldPointToScreen(&mBombPosition, SF_SNIFF_CAMERA, &scr);
+        dist = 0;
+        if (scr.z > 0 && (scr.x < 0 ? -scr.x : scr.x) < 51) {
+            dist = -((scr.y < 0 ? -scr.y : scr.y) < 21) & 30;
+        }
+    } else {
+        dist = 0;
+    }
+    lines = &sfSniffPolys[10];
+    half = (int16_t)(sfSniffPolys[10].x0.w - sfSniffPolys[17].x0.w) / 2;
+    if (half + 5 < dist) {
+        dist = half + 5;
+    }
+    dist = (dist < half - 5) ? half - 5 : dist;
+    if (dist == 30) {
+        if (SF_SNIFF_TICK & 4) {
+            color = 0x40070EDB;
+        }
+        if (SfHalf_80115F8A == 0xFFFF) {
+            SfHalf_80115F8A = TextAddString(gSpareTextWindow, SfWord_80116370[0], -1, 0);
+            TextStringMakeNoise(SfHalf_80115F8A, 1);
+        }
+    } else if (SfHalf_80115F8A != 0xFFFF) {
+        TextRemoveString(SfHalf_80115F8A);
+        SfHalf_80115F8A = 0xFFFF;
+    }
+    dist -= half;
+    if (lines->color != color) {
+        for (i = 17; i >= 0; i--) {
+            lines[i].color = color;
+        }
+    }
+    if (dist != 0) {
+        for (i = 0; i < 5; i++) {
+            lines[i].x0.h += dist;
+            lines[i].x1 += dist;
+        }
+        for (i = 5; i < 10; i++) {
+            lines[i].x0.h -= dist;
+            lines[i].x1 -= dist;
+        }
+        ((SfSniffLine *)((uint8_t *)sfSniffPolys + 144))->x1 += dist;
+        sfSniffPolys[7].x1 -= dist;
+        sfSniffPolys[8].x0.h += dist;
+        sfSniffPolys[8].x1 += dist;
+        sfSniffPolys[9].x0.h -= dist;
+        sfSniffPolys[9].x1 -= dist;
+    }
+}

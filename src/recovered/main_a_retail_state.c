@@ -667,12 +667,6 @@ int sf_host_sprintf6(char *out, const char *format, uint32_t a, uint32_t b, uint
     args[5] = d;
     return (int)sf_draft_call(0x800EC924u, 6u, args);
 }
-void SysPlayMovie(void *request)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)request;
-    (void)sf_draft_call(0x80016568u, 1u, args);
-}
 void MovementCharacterRelative(int16_t id, void *arg)
 {
     uint32_t args[2];

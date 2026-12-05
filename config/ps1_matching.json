@@ -10678,6 +10678,55 @@
         "--dont-force-G0",
         "--absolute-externs=gameObjectsInfo,losBlocker"
       ]
+    },
+    {
+      "name": "NPCPutFireOnNPCMove",
+      "address": "0x80058BC0",
+      "size": 664,
+      "target_sha256": "681ebe6fde63e014014a9884f4d193dbdc53652876eb2b4cdfd0fc95f4f38f4c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
+      "name": "NPCInitHostageTaker",
+      "address": "0x80056994",
+      "size": 680,
+      "target_sha256": "62af304b2d03e141c1086ccf50fd8328870fa0f0bf92046ddcbacafa04849e24",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
+      "name": "SysPlayMovie",
+      "address": "0x80016568",
+      "size": 644,
+      "target_sha256": "06cb5f747d26fc2a1f9fb0f9a1c4001bc9549da6c1f6368761e4a8529dbec751",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "SysExeTickQueueInit",
+      "address": "0x800167EC",
+      "size": 72,
+      "target_sha256": "e8de6cf9d364fe8449f85e18322ed05e70e2c05cbc2824fa0a33a94c5eb107c3",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "iInterfaceDoSniffer",
+      "address": "0x80044E68",
+      "size": 720,
+      "target_sha256": "12a24f6ddbc4e31b33da56ab289628c323f6de3137e715308bf53a19db565493",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -12135,11 +12184,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "SysPlayMovie",
-      "address": "0x80016568",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "sprintf",
       "address": "0x800EC924",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -12765,6 +12809,22 @@
     {
       "name": "sub_80086540",
       "address": "0x80086540"
+    },
+    {
+      "name": "sub_8005898C",
+      "address": "0x8005898C"
+    },
+    {
+      "name": "sub_800501F8",
+      "address": "0x800501F8"
+    },
+    {
+      "name": "sub_800405F4",
+      "address": "0x800405F4"
+    },
+    {
+      "name": "sub_8001629C",
+      "address": "0x8001629C"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -18014,6 +18074,91 @@
       "access_width": 4,
       "identity_evidence": "prototype SIPHON.MAP name at 0x8010FC00; demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c name at 0x80115300 (address-order alignment)",
       "status": "MAP name; pointer to the head-shot message text. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfData_8013D4C0",
+      "address": "0x8013D4C0",
+      "size": 156,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; the 156-byte movie request state that SysPlayMovie copies the caller request into (prototype SIPHON.MAP puts gMovieInfo at the paired start 0x80137670; the existing gMovieInfo entry at 0x8013D540 and SfMovieStatus at 0x8013D558 view its +0x80 and +0x98 fields). Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfData_80010050",
+      "address": "0x80010050",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; MOVIE.OVL overlay file name passed to SysLoadTextureCacheOverlay by SysPlayMovie. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfData_800100A8",
+      "address": "0x800100A8",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; movie CD path format string used by SysPlayMovie. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfData_800100B4",
+      "address": "0x800100B4",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; movie directory prefix used by SysPlayMovie for bare movie names. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfData_80115C70",
+      "address": "0x80115C70",
+      "size": 1,
+      "access_width": 1,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; empty path prefix used by SysPlayMovie for absolute movie names. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfHalf_80115F8A",
+      "address": "0x80115F8A",
+      "size": 2,
+      "access_width": 2,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; the sniffer-lock text handle kept by iInterfaceDoSniffer (0xFFFF when no text is shown). Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfWord_80116370",
+      "address": "0x80116370",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; pointer to the sniffer-lock message text shown by iInterfaceDoSniffer. Access view only; no Data matching credit."
+    },
+    {
+      "name": "gPlayerOnFireFlag",
+      "address": "0x801169C0",
+      "prototype": "0x801102F8",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "prototype SIPHON.MAP name at 0x801102F8; demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c name at 0x80115A54 (address-order alignment)",
+      "status": "MAP name; player on-fire state byte (2 while the fire is going out). Access view only; no Data matching credit."
+    },
+    {
+      "name": "bone",
+      "address": "0x8010CE28",
+      "prototype": "0x801069D0",
+      "size": 16,
+      "access_width": 1,
+      "identity_evidence": "prototype SIPHON.MAP name at 0x801069D0; demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c name at 0x8010BE6C (address-order alignment)",
+      "status": "MAP name; fire bone table: four rows of four bone indices used to place the character flames. Access view only; no Data matching credit."
+    },
+    {
+      "name": "MovieSetStreamBufferNumSectors",
+      "address": "0x8013E27C",
+      "size": 4,
+      "status": "MOVIE overlay entry point (named in config/overlay_matching.json); call-target address binding only, no MAIN code, data or matching credit."
+    },
+    {
+      "name": "MovieSetDoubleDecodeBuffers",
+      "address": "0x8013E258",
+      "size": 4,
+      "status": "MOVIE overlay entry point (named in config/overlay_matching.json); call-target address binding only, no MAIN code, data or matching credit."
+    },
+    {
+      "name": "MovieOpen",
+      "address": "0x8013E28C",
+      "size": 4,
+      "status": "MOVIE overlay entry point (named in config/overlay_matching.json); call-target address binding only, no MAIN code, data or matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",
