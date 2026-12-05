@@ -10751,6 +10751,39 @@
       "target_sha256": "f375d1ffed04cb2aff09e291587a967c19bb0da5ffa54a8b7dff6faa387c49f0",
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": []
+    },
+    {
+      "name": "CollisionGobjBasicUpdate_Human",
+      "address": "0x8006FED0",
+      "size": 4260,
+      "target_sha256": "25a0eb5e481bee66383db2d322072c12cd19b0e96378173c7785c0c72c36dea9",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--expand-div"
+      ]
+    },
+    {
+      "name": "SetMIDIRegister",
+      "address": "0x800C5CB0",
+      "size": 64,
+      "target_sha256": "fb838632f6ac30ead77aece5ed7d4189b691232e6c5fdf2149cc3a8f68349d17",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "GetMIDIRegister",
+      "address": "0x800C5CF0",
+      "size": 20,
+      "target_sha256": "91f8bd7cd71023af15c3f48f6d9f735fe70a3ff751f2024d5ca47ed8af05d919",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -12703,10 +12736,6 @@
       "address": "0x80017970"
     },
     {
-      "name": "sub_8006FED0",
-      "address": "0x8006FED0"
-    },
-    {
       "name": "sub_80071384",
       "address": "0x80071384"
     },
@@ -12857,6 +12886,22 @@
     {
       "name": "sub_80031918",
       "address": "0x80031918"
+    },
+    {
+      "name": "OuterProduct0",
+      "address": "0x800EBAD0"
+    },
+    {
+      "name": "sub_8009498C",
+      "address": "0x8009498C"
+    },
+    {
+      "name": "sub_8006F8C0",
+      "address": "0x8006F8C0"
+    },
+    {
+      "name": "sub_8006FB70",
+      "address": "0x8006FB70"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -18205,6 +18250,13 @@
       "size": 4,
       "access_width": 4,
       "status": "AUTHORED name: no SIPHON.MAP symbol; sniper zoom state cleared by PlayerChangeWpnCAS when leaving sniper mode (inside the declared 512-byte gTexturePageMap span, which already overlaps SfPlayerWeaponValue and grenadePos). Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfByte_80116868",
+      "address": "0x80116868",
+      "size": 8,
+      "access_width": 1,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; sequencer MIDI register table written by SetMIDIRegister and SoundSeqCallback and read by GetMIDIRegister. Access view only; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

@@ -3218,7 +3218,7 @@ void iMovementUpdate3(void)
 #define SfGravZ (&gPhysicsGravityAcceleration[2])
 #endif
     extern int32_t PhysicsGobjUpdate(uint8_t *gobj);
-    extern void sub_8006FED0(uint8_t *gobj);
+    extern void CollisionGobjBasicUpdate_Human(uint8_t *gobj);
     extern void sub_80071384(uint8_t *gobj);
     uint8_t *gobj;
     uint8_t *move;
@@ -3233,7 +3233,7 @@ void iMovementUpdate3(void)
             if (move[265]) {
                 if (*(int32_t *)(move + 416) == 0) {
                     if (gobj[34] == 1 || gobj[34] == 2)
-                        sub_8006FED0(gobj);
+                        CollisionGobjBasicUpdate_Human(gobj);
                     else
                         CollisionGobjBasicUpdate_NonHuman(gobj);
                 } else {
@@ -8440,4 +8440,380 @@ void TargetCalcProb(int32_t id)
 #undef SF_PROB_CURRENT
 #undef sfProbWeapon
 #undef sfProbTaser
+}
+
+/* 0x8006FED0: CollisionGobjBasicUpdate_Human (prototype and demo MAP name). Floor and wall collision for human characters: clamps the pending move against the floor (using the hip motion of the current animation frame), derives the ground normal from two edge samples (OuterProduct0) and refreshes the shadow matrix (sub_8009498C), applies slope push, bounce and friction to the acceleration, then runs the position/velocity/movement updates and the post-collision helpers sub_8006F8C0 and sub_8006FB70. The zero quad is the 16-byte constant at 0x800122B4. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void CollisionGobjBasicUpdate_Human(uint8_t *gobj)
+{
+    typedef struct SfHumQuad { int32_t x; int32_t y; int32_t z; int32_t w; } SfHumQuad;
+    typedef struct SfHumChar {
+        uint8_t opaque000[68];
+        uint8_t dirty_044;
+        uint8_t pad_045[3];
+        SfHumQuad end0_048;
+        SfHumQuad end1_058;
+        int32_t len_068;
+        SfHumQuad dir_06c;
+        uint8_t opaque07c[48];
+        int32_t push_z_0ac;
+        int32_t push_y_0b0;
+        uint8_t opaque0b4[128];
+        uint8_t shadow_ok_134;
+        uint8_t pad_135[3];
+        int16_t shadow_138[16];
+    } SfHumChar;
+    typedef struct SfHumMove {
+        SfHumQuad pos_000;
+        uint8_t opaque010[64];
+        SfHumQuad delta_050;
+        SfHumQuad vel_060;
+        SfHumQuad acc_070;
+        uint8_t opaque080[140];
+        SfHumQuad lowest_10c;
+        uint8_t opaque11c[16];
+        int32_t height_12c;
+        uint8_t opaque130[16];
+        SfHumQuad edge_base_140;
+        SfHumQuad edge_normal_150;
+        uint8_t opaque160[52];
+        uint32_t flags_194;
+        SfHumChar *chr_198;
+    } SfHumMove;
+    typedef struct SfHumFrame { int16_t m[9]; } SfHumFrame;
+    typedef struct SfHumAnim { uint8_t opaque0[12]; SfHumFrame *frame; } SfHumAnim;
+    typedef struct SfHumGobj { uint8_t pad_0[2]; int16_t id; uint8_t pad_4[4]; SfHumAnim *anim; SfHumMove *move; } SfHumGobj;
+#define SF_HUM_MOVE (((SfHumGobj *)gobj)->move)
+#define SF_HUM_FRAME (((SfHumGobj *)gobj)->anim->frame->m)
+#define SF_HUM_FIX(v) ((v) >= 0 ? (v) >> 12 : -(-(v) >> 12))
+#define SF_HUM_ABS(v) ((v) >= 0 ? (v) : -(v))
+#define SF_HUM_MIN(a, b) ((a) < (b) ? (a) : (b))
+#define SF_HUM_DOT(a, b) (EGSMathFIXMul((a).x, (b).x) + EGSMathFIXMul((a).y, (b).y) + EGSMathFIXMul((a).z, (b).z))
+    /* The zero quad is the 16-byte constant at 0x800122B4. */
+#ifdef SF_PS1_MATCHING
+    extern const SfHumQuad sfHumZeroQuad __asm__("SfCollisionZeroQuad");
+#else
+    static const SfHumQuad sfHumZeroQuad = { 0, 0, 0, 0 };
+#endif
+    extern uint8_t *CASGetHipMotion(int32_t id);
+    extern void OuterProduct0(void *a, void *b, void *out);
+    extern int32_t EGSMathFIXDiv(int32_t a, int32_t b);
+    extern int32_t MovementGobjUpdatePosition(uint8_t *gobj, int32_t first, int32_t second);
+    extern int32_t MovementGobjUpdateVelocity(const void *gobj, uint32_t first, uint32_t second);
+    extern int32_t sub_8009498C(void *normal, void *matrix);
+    extern void sub_8006F8C0(uint8_t *gobj);
+    extern void sub_8006FB70(uint8_t *gobj, int32_t height);
+    extern void sub_8006FC48(uint8_t *gobj);
+    SfHumQuad pos;
+    SfHumQuad push;
+    SfHumQuad e0;
+    SfHumQuad e1;
+    SfHumQuad base;
+    SfHumQuad nrm;
+    SfHumQuad dir;
+    SfHumQuad tmp;
+    SfHumQuad d;
+    SfHumQuad q;
+    int32_t dist0;
+    int32_t dist1;
+    int32_t len;
+    SfHumMove *move;
+    SfHumChar *chr;
+    int8_t *hip;
+    int32_t k;
+    int32_t y;
+
+    push = sfHumZeroQuad;
+    if (gobj != 0 && SF_HUM_MOVE != 0 && SF_HUM_MOVE->chr_198 != 0) {
+        move = SF_HUM_MOVE;
+        chr = move->chr_198;
+        pos = move->pos_000;
+        hip = (int8_t *)CASGetHipMotion(((SfHumGobj *)gobj)->id);
+        if (hip != 0) {
+            push.z -= hip[2] << 12;
+            push.x -= hip[0] << 12;
+            pos.y -= hip[1];
+        } else {
+            d = sfHumZeroQuad;
+            q = move->lowest_10c;
+            q.y -= 9;
+            pos.y = q.y + d.y;
+        }
+        e0 = move->chr_198->end0_048;
+        e1 = move->chr_198->end1_058;
+        if (chr->dirty_044) {
+            d.x = e1.x - e0.x;
+            d.y = e1.y - e0.y;
+            d.z = e1.z - e0.z;
+            if (d.x == 0 && d.z == 0) {
+                nrm.y = 0x1000;
+                nrm.x = 0;
+                nrm.z = 0;
+                base.x = e0.x;
+                base.y = SF_HUM_MIN(e0.y, e1.y);
+                base.z = e0.z;
+            } else {
+                q.y = 0;
+                q.x = d.z;
+                q.z = -d.x;
+                OuterProduct0(&d, &q, &nrm);
+                GTEMath_VectorNormal((uint32_t)(uintptr_t)&nrm, (uint32_t)(uintptr_t)&nrm);
+                EGSGeometry_GetFuzzyDistancePoint2Point((uint32_t)(uintptr_t)&e0, (uint32_t)(uintptr_t)&pos, (uint32_t)(uintptr_t)&dist0);
+                EGSGeometry_GetFuzzyDistancePoint2Point((uint32_t)(uintptr_t)&e1, (uint32_t)(uintptr_t)&pos, (uint32_t)(uintptr_t)&dist1);
+                if (dist0 <= dist1) {
+                    base = e0;
+                } else {
+                    base = e1;
+                }
+            }
+            dir.y = 0;
+            dir.x = d.x;
+            dir.z = d.z;
+            EGSMath_VectorModulus(&dir, &len);
+            if (len != 0) {
+                dir.x = EGSMathFIXDiv(dir.x, len);
+                dir.y = dir.y;
+                dir.z = EGSMathFIXDiv(dir.z, len);
+            } else {
+                dir.x = 0;
+                dir.y = 0;
+                dir.z = 0;
+            }
+            len <<= 12;
+            move->edge_base_140 = base;
+            move->edge_normal_150 = nrm;
+            chr->len_068 = len;
+            chr->dir_06c = dir;
+            chr->dirty_044 = 0;
+            chr->shadow_ok_134 = sub_8009498C(&nrm, chr->shadow_138);
+        } else {
+            base = move->edge_base_140;
+            nrm = move->edge_normal_150;
+            len = chr->len_068;
+            dir = chr->dir_06c;
+        }
+        {
+            SfHumQuad acc;
+            SfHumQuad fwd;
+            SfHumQuad right;
+            SfHumQuad tmp2;
+            int32_t dot;
+            int32_t dot2;
+            int32_t h;
+            int32_t h2;
+
+            if (SF_HUM_MOVE->flags_194 & 4) {
+                acc = sfHumZeroQuad;
+                if (SF_HUM_MOVE->flags_194 & 0x100000) {
+                    push.z -= chr->push_z_0ac;
+                    push.y -= chr->push_y_0b0;
+                    fwd.x = SF_HUM_FRAME[2];
+                    fwd.y = SF_HUM_FRAME[5];
+                    fwd.z = SF_HUM_FRAME[8];
+                    fwd.y = -fwd.y;
+                    right.x = fwd.z;
+                    right.y = 0;
+                    right.z = -fwd.x;
+                    if (push.x != 0) {
+                        tmp.x = EGSMathFIXMul(right.x, push.x);
+                        tmp.y = EGSMathFIXMul(right.y, push.x);
+                        tmp.z = EGSMathFIXMul(right.z, push.x);
+                        acc.x += tmp.x;
+                        acc.y += tmp.y;
+                        acc.z += tmp.z;
+                    }
+                    if (push.z != 0) {
+                        tmp.x = EGSMathFIXMul(fwd.x, push.z);
+                        tmp.y = EGSMathFIXMul(fwd.y, push.z);
+                        tmp.z = EGSMathFIXMul(fwd.z, push.z);
+                        acc.x += tmp.x;
+                        acc.y += tmp.y;
+                        acc.z += tmp.z;
+                    }
+                    (void)&dot;
+                    dot = SF_HUM_DOT(acc, nrm);
+                    tmp2.x = EGSMathFIXMul(nrm.x, dot);
+                    tmp2.y = EGSMathFIXMul(nrm.y, dot);
+                    tmp2.z = EGSMathFIXMul(nrm.z, dot);
+                    acc.x -= tmp2.x;
+                    acc.y -= tmp2.y;
+                    acc.z -= tmp2.z;
+                    acc.y += push.y;
+                }
+                fwd = move->vel_060;
+                acc.x += fwd.x;
+                acc.y += fwd.y;
+                acc.z += fwd.z;
+                right = move->acc_070;
+                acc.x += right.x;
+                acc.y += right.y;
+                acc.z += right.z;
+                (void)&dot2;
+                dot2 = SF_HUM_DOT(acc, nrm);
+                if (dot2 < 0) {
+                    if (chr->push_y_0b0 == 0) {
+                        k = 0xCCCC;
+                        if (SF_HUM_MOVE->flags_194 & 0x100000) {
+                            fwd.x = EGSMathFIXMul(nrm.x, 0xCCCC);
+                            fwd.y = EGSMathFIXMul(nrm.y, 0xCCCC);
+                            fwd.z = EGSMathFIXMul(nrm.z, 0xCCCC);
+                            acc.x += fwd.x;
+                            acc.y += fwd.y;
+                            acc.z += fwd.z;
+                        } else {
+                            acc.x = EGSMathFIXMul(nrm.x, dot2 + k);
+                            acc.y = EGSMathFIXMul(nrm.y, dot2 + k);
+                            acc.z = EGSMathFIXMul(nrm.z, dot2 + k);
+                        }
+                    }
+                    acc.x = -acc.x;
+                    acc.y = -acc.y;
+                    acc.z = -acc.z;
+                    SF_HUM_MOVE->acc_070.x += acc.x;
+                    SF_HUM_MOVE->acc_070.y += acc.y;
+                    SF_HUM_MOVE->acc_070.z += acc.z;
+                }
+            }
+            MovementGobjUpdateVelocity(gobj, 1, 0);
+            MovementGobjUpdateMovement((int32_t)(uintptr_t)gobj, 1, 0);
+            SF_HUM_MOVE->flags_194 &= ~0x100;
+            SF_HUM_MOVE->flags_194 &= ~4;
+            SF_HUM_MOVE->flags_194 &= ~0x100000;
+            right = sfHumZeroQuad;
+            fwd = SF_HUM_MOVE->delta_050;
+            tmp.x = pos.x - base.x;
+            tmp.y = pos.y - base.y;
+            tmp.z = pos.z - base.z;
+            tmp.x <<= 12;
+            tmp.y <<= 12;
+            tmp.z <<= 12;
+            tmp.x += fwd.x;
+            tmp.y += fwd.y;
+            tmp.z += fwd.z;
+            (void)&h;
+            h = SF_HUM_DOT(tmp, nrm);
+            if (h <= 0x4CC0) {
+                (void)&h2;
+                h2 = -SF_HUM_DOT(fwd, nrm);
+                SF_HUM_MOVE->flags_194 |= 4;
+                if (nrm.y >= 0xB50) {
+                    SF_HUM_MOVE->flags_194 |= 0x100000;
+                }
+                right.x = EGSMathFIXMul(nrm.x, -h);
+                right.y = EGSMathFIXMul(nrm.y, -h);
+                right.z = EGSMathFIXMul(nrm.z, -h);
+            }
+            SF_HUM_MOVE->delta_050.x += right.x;
+            SF_HUM_MOVE->delta_050.y += right.y;
+            SF_HUM_MOVE->delta_050.z += right.z;
+            chr->push_z_0ac = 0;
+            chr->push_y_0b0 = 0;
+            {
+                SfHumQuad dl;
+                SfHumQuad p;
+                SfHumQuad r;
+                SfHumQuad perp;
+                int32_t cross;
+                int32_t side;
+
+                if (len != 0 || e0.y == e1.y) {
+                    tmp2 = sfHumZeroQuad;
+                    dl = SF_HUM_MOVE->delta_050;
+                    dl.x = SF_HUM_FIX(dl.x);
+                    dl.y = SF_HUM_FIX(dl.y);
+                    dl.z = SF_HUM_FIX(dl.z);
+                    p.x = pos.x + dl.x;
+                    p.y = pos.y + dl.y;
+                    p.z = pos.z + dl.z;
+                    r.x = p.x - e0.x;
+                    r.y = p.y - e0.y;
+                    r.z = p.z - e0.z;
+                    if (e0.x != e1.x || e0.y != e1.y || e0.z != e1.z) {
+                        (void)&cross;
+                        cross = r.x * dir.x + r.z * dir.z;
+                        if (cross < -6) {
+                            tmp2.x = -(r.x << 12);
+                            tmp2.y = r.y > 0 ? 0 : -(r.y << 12);
+                            tmp2.z = -(r.z << 12);
+                            if (nrm.y < 0xB50 && e0.y <= e1.y) {
+                                SF_HUM_MOVE->chr_198->dirty_044 = 1;
+                                SF_HUM_MOVE->chr_198->end0_048 = e0;
+                                SF_HUM_MOVE->chr_198->end1_058 = e0;
+                            }
+                        } else if (cross > len + 6) {
+                            tmp2.x = (e1.x - p.x) << 12;
+                            tmp2.y = ((e1.y - p.y) > 0 ? (e1.y - p.y) : 0) << 12;
+                            tmp2.z = (e1.z - p.z) << 12;
+                            if (nrm.y < 0xB50 && e0.y >= e1.y) {
+                                SF_HUM_MOVE->chr_198->dirty_044 = 1;
+                                SF_HUM_MOVE->chr_198->end0_048 = e1;
+                                SF_HUM_MOVE->chr_198->end1_058 = e1;
+                            }
+                        } else {
+                            perp.x = dir.z;
+                            perp.y = 0;
+                            perp.z = -dir.x;
+                            (void)&side;
+                            side = r.x * perp.x + r.z * perp.z;
+                            if (SF_HUM_ABS(side) > 0x6660) {
+                                tmp2.x = EGSMathFIXMul(perp.x, -side);
+                                tmp2.y = EGSMathFIXMul(perp.y, -side);
+                                tmp2.z = EGSMathFIXMul(perp.z, -side);
+                            }
+                        }
+                    } else {
+                        tmp2.x = -(r.x << 12);
+                        tmp2.y = 0;
+                        tmp2.z = -(r.z << 12);
+                    }
+                    SF_HUM_MOVE->delta_050.x += tmp2.x;
+                    SF_HUM_MOVE->delta_050.y += tmp2.y;
+                    SF_HUM_MOVE->delta_050.z += tmp2.z;
+                }
+                MovementGobjUpdatePosition(gobj, 1, 0);
+                dl = SF_HUM_MOVE->pos_000;
+                p.x = e1.x - e0.x;
+                p.y = e1.y - e0.y;
+                p.z = e1.z - e0.z;
+                if (p.x == 0 && p.z == 0) {
+                    y = SF_HUM_MIN(e0.y, e1.y);
+                } else if (SF_HUM_ABS(p.x) > SF_HUM_ABS(p.z)) {
+                    y = e0.y + p.y * (dl.x - e0.x) / p.x;
+                } else {
+                    y = e0.y + p.y * (dl.z - e0.z) / p.z;
+                }
+                SF_HUM_MOVE->height_12c = y;
+                sub_8006F8C0(gobj);
+                sub_8006FB70(gobj, h);
+                sub_8006FC48(gobj);
+            }
+        }
+    }
+#undef SF_HUM_MOVE
+#undef SF_HUM_FRAME
+#undef SF_HUM_FIX
+#undef SF_HUM_ABS
+#undef SF_HUM_MIN
+#undef SF_HUM_DOT
+}
+
+/* 0x800C5CB0: SetMIDIRegister (prototype and demo MAP name). Stores a value clamped to 0..127 into the sequencer MIDI register table at 0x80116868. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void SetMIDIRegister(int32_t reg, int16_t value)
+{
+    extern uint8_t SfByte_80116868[];
+
+    if (value >= 128) {
+        value = 127;
+    }
+    if (value < 0) {
+        value = 0;
+    }
+    SfByte_80116868[reg] = value;
+}
+
+/* 0x800C5CF0: GetMIDIRegister (prototype and demo MAP name). Reads a sequencer MIDI register from the table at 0x80116868. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+uint8_t GetMIDIRegister(int32_t reg)
+{
+    extern uint8_t SfByte_80116868[];
+
+    return SfByte_80116868[reg];
 }

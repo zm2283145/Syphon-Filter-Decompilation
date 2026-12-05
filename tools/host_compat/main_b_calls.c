@@ -465,7 +465,6 @@ uint16_t SfRadarTextIds[3];
 uint16_t SfWeaponRoundsStringId;
 uint8_t SfCasHipTableDirty;
 uint8_t SfCasHipTable[14][4];
-void sub_8006FED0(uint8_t *gobj) { (void)gobj; main_b_calls++; }
 void sub_80071384(uint8_t *gobj) { (void)gobj; main_b_calls++; }
 uint32_t LOSCalculateZ(int32_t x, int32_t y, int32_t z) { (void)x; (void)y; (void)z; main_b_calls++; return 0; }
 
@@ -578,6 +577,13 @@ void sub_8004FBA0(int32_t owner, int32_t *position, int32_t radius, uint32_t col
     (void)a6;
     main_b_calls++;
 }
+
+/* Round 37 stand-ins */
+uint8_t SfByte_80116868[8];
+void OuterProduct0(void *a, void *b, void *out) { (void)a; (void)b; (void)out; main_b_calls++; }
+int32_t sub_8009498C(void *normal, void *matrix) { (void)normal; (void)matrix; main_b_calls++; return 0; }
+void sub_8006F8C0(uint8_t *gobj) { (void)gobj; main_b_calls++; }
+void sub_8006FB70(uint8_t *gobj, int32_t height) { (void)gobj; (void)height; main_b_calls++; }
 
 /* Round 36 stand-ins */
 uint8_t SfByte_80116B7C;
