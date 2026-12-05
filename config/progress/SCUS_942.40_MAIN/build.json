@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "9d58bed10415a6754a55b50cdd7f97805874d8bbe928b3a9db9589429c1fe9eb",
+  "source_digest": "d1ca5cfc6fb3d32431d9068c00821e855b358ab5395c1726fd71ce1424a61252",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -16268,12 +16268,28 @@
       "compiled_size": 1372,
       "compiled_sha256": "c3e6c214e59d0f58a28cf817a429031d1867605f8cbb9c87831bcb8ebdf1f176",
       "exact": true
+    },
+    {
+      "name": "SniperCheckLOS",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gCamera,losBlocker,losWindowCount"
+      ],
+      "address": "0x8002FF6C",
+      "target_size": 1544,
+      "compiled_size": 1544,
+      "compiled_sha256": "8813c273ef7cf588f71568e52de419e85b24ba9450851bca2e32e0dce4e9c24a",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "9d58bed10415a6754a55b50cdd7f97805874d8bbe928b3a9db9589429c1fe9eb",
+    "source_digest": "d1ca5cfc6fb3d32431d9068c00821e855b358ab5395c1726fd71ce1424a61252",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

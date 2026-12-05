@@ -756,12 +756,6 @@ void CollisionGobjReleaseModeGrabCAS(int16_t id, int32_t message)
     args[1] = (uint32_t)message;
     (void)sf_draft_call(0x8006F854u, 2u, args);
 }
-void SniperCheckLOS(void *gobj)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)gobj;
-    (void)sf_draft_call(0x8002FF6Cu, 1u, args);
-}
 void InterfaceAddNPC(int32_t index)
 {
     uint32_t args[1];

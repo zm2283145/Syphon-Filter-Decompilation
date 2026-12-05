@@ -11049,6 +11049,18 @@
         "--dont-force-G0",
         "--absolute-externs=gObjPlayer,gPlayerOffset"
       ]
+    },
+    {
+      "name": "SniperCheckLOS",
+      "address": "0x8002FF6C",
+      "size": 1544,
+      "target_sha256": "8813c273ef7cf588f71568e52de419e85b24ba9450851bca2e32e0dce4e9c24a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gCamera,losBlocker,losWindowCount"
+      ]
     }
   ],
   "external_functions": [
@@ -12578,11 +12590,6 @@
     {
       "name": "CollisionGobjReleaseModeGrabCAS",
       "address": "0x8006F854",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "SniperCheckLOS",
-      "address": "0x8002FF6C",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
@@ -18875,6 +18882,77 @@
       "address": "0x8011C8F0",
       "size": 84,
       "identity_evidence": "Authored second access view of sf_ui_groups (same address); seven 12-byte strip entries read for their x position",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "sWindowArray",
+      "address": "0x8012FCC8",
+      "size": 24,
+      "access_width": 4,
+      "identity_evidence": "SCUS-94362 demo MAP (sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c) name, aligned by role: receives the losWindowArray copy in SniperCheckLOS; extent mirrors losWindowArray",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_80115EA4",
+      "address": "0x80115EA4",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "gp+572 word stored from losWindowCount in SniperCheckLOS; sWindowCount by demo MAP neighbourhood",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_80116658",
+      "address": "0x80116658",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "gp+2544 word: blocker material bits (poly flags & 0x3F) in SniperCheckLOS",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_8011665C",
+      "address": "0x8011665C",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "gp+2548 byte: LOS no-hit flag stored in SniperCheckLOS",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfSniperNoHit",
+      "address": "0x8011665C",
+      "size": 1,
+      "identity_evidence": "Absolute address alias of SfByte_8011665C passed as the LOS no-hit pointer in SniperCheckLOS",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfData_80116660",
+      "address": "0x80116660",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Address passed as the LOS window-hit pointer in SniperCheckLOS",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfSniperHitNormal",
+      "address": "0x80119560",
+      "size": 16,
+      "access_width": 4,
+      "identity_evidence": "Alias inside SfSniperData: LOS hit normal in SniperCheckLOS",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfSniperLastHit",
+      "address": "0x80119570",
+      "size": 80,
+      "access_width": 4,
+      "identity_evidence": "Alias inside SfSniperData: copy of the last blocker hit in SniperCheckLOS",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfSniperWindowInfo",
+      "address": "0x801195C0",
+      "size": 16,
+      "access_width": 4,
+      "identity_evidence": "Alias inside SfSniperData: LOS window info pointer target in SniperCheckLOS",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

@@ -799,3 +799,10 @@ uint32_t SfWeaponSelectBoxes[18];
 uint32_t SfWeaponSelectLines[12];
 SfSpriteMulti SfWeaponIconMultis[256];
 SfSpriteMulti SfWeaponStripMultis[7];
+
+/* Round 57 stand-ins */
+int32_t sWindowArray[6];
+int32_t SfWord_80115EA4;
+int32_t SfWord_80116658;
+uint8_t SfByte_8011665C;
+int32_t SfData_80116660[1];

@@ -12278,3 +12278,192 @@ done:
             SfWeaponSelectSavedJoyMode = GameSysJoystickSetMode(SfWeaponSelectSavedJoyMode);
     }
 }
+
+/* 0x8002FF6C: SniperCheckLOS (prototype and demo MAP name). Casts the sniper line of sight for the frame. Outside the non-scope modes 2-4 it builds the view from the camera parameters (weapons 19 and 20 use the camera frame info and the scope eye, others the difference of the two camera parameter vectors and the camera matrix origin), runs _LOSPointAlongAngleDirectionYXZ and requests the aim; in modes 2-4 it casts along the camera forward axis with _LOSPointAlongDirection. It then runs SniperCheckHits, drops the head-shot marker when its text is gone or the head is no longer hit, records the blocker hit (position, normal, the whole hit and its material bits) and, new in retail, also drops the marker when the blocker object differs from the previous blocker, sets the no-hit flag when nothing blocks, and copies the LOS window list. SfWord_80115EA4 is sWindowCount by SCUS-94362 demo MAP (sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c) neighbourhood (gSniperBonesHit + 0x14 in both builds); the data transcription currently labels 0x80115EAC with that name, so the address name is kept here. sWindowArray follows the same demo MAP name. The SfSniper* names are authored aliases inside SfSniperData and the no-hit byte so retail's separate address forms are kept. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void SniperCheckLOS(void *gobj)
+{
+    typedef struct SfSclVec {
+        int32_t x;
+        int32_t y;
+        int32_t z;
+        int32_t pad;
+    } SfSclVec;
+    typedef struct SfSclMatrix {
+        int16_t m[3][3];
+        int16_t pad;
+        int32_t t[3];
+    } SfSclMatrix;
+    typedef struct SfSclRequest {
+        SfSclVec *from;
+        SfSclVec *to;
+        uint8_t *ignore;
+        int32_t ignore_target;
+        SfSclVec *dir;
+        SfSclVec *angles;
+        int32_t length;
+        uint8_t *no_hit;
+        SfSclVec *hit_pos;
+        SfSclVec *hit_normal;
+        int32_t hit_info;
+        int32_t *window_hit;
+        void *window_info;
+    } SfSclRequest;
+    typedef struct SfSclHit {
+        int32_t pad_00[2];
+        int32_t kind;
+        int32_t pad_0c;
+        SfSclVec normal;
+        SfSclVec pos;
+        uint8_t pad_30[24];
+        uint8_t *owner;
+        int16_t *poly;
+    } SfSclHit;
+    extern int32_t gCurrentWeapon[];
+    extern uint32_t gSniperMode;
+    extern void *losBlocker;
+    extern int32_t losWindowCount;
+    extern int32_t losWindowArray[];
+    extern int32_t sWindowArray[];
+    extern int32_t SfWord_80115EA4;
+    extern int32_t gSniperBonesHit;
+    extern int16_t gSniperGobjHit;
+    extern uint16_t SfHalf_80115E98;
+    extern uint8_t SfSniperData[];
+    extern int32_t SfWord_80116658;
+    extern uint8_t SfByte_8011665C;
+    extern int32_t SfData_80116660[];
+#ifdef SF_PS1_MATCHING
+    extern uint8_t SfSniperNoHit[];
+    extern SfSclVec SfSniperHitNormal;
+    extern SfSclHit SfSniperLastHit;
+    extern uint8_t SfSniperWindowInfo[];
+#define SF_SCL_NO_HIT SfSniperNoHit
+#define SF_SCL_HIT_NORMAL (&SfSniperHitNormal)
+#define SF_SCL_LAST_HIT (&SfSniperLastHit)
+#define SF_SCL_WINDOW_INFO SfSniperWindowInfo
+#else
+#define SF_SCL_NO_HIT (&SfByte_8011665C)
+#define SF_SCL_HIT_NORMAL ((SfSclVec *)(SfSniperData + 16))
+#define SF_SCL_LAST_HIT ((SfSclHit *)(SfSniperData + 32))
+#define SF_SCL_WINDOW_INFO (SfSniperData + 112)
+#endif
+    extern uint8_t CameraAccessFrameInfo(uint8_t *camera, int32_t frame, int32_t which, int32_t access);
+    extern int32_t _LOSPointAlongDirection(void *los_view);
+    extern int32_t _LOSPointAlongAngleDirectionYXZ(void *los_view);
+    extern void AnimateGobjRequestAim(uint8_t *gobj, void *point, uint8_t mode, uint8_t heavy);
+    extern void SniperCheckHits(int32_t weapon);
+    extern int32_t TextIsStringShowing(uint16_t id);
+    extern void TextRemoveString(int32_t id);
+#define SF_SCL_CAM ((uint8_t *)gCamera)
+#define SF_SCL_MATRIX (**(SfSclMatrix ***)SF_SCL_CAM)
+#define SF_SCL_PARAM(flag, src, dst)                      \
+    if (*(int32_t *)(SF_SCL_CAM + (flag)) == 0) {         \
+        (dst).x = ((SfSclVec *)(SF_SCL_CAM + (src)))->x;  \
+    } else {                                              \
+        (dst) = *(SfSclVec *)(SF_SCL_CAM + (src));        \
+    }
+#define SF_SCL_HIT_POS ((SfSclVec *)SfSniperData)
+#define SF_SCL_HIT_ID(h) ((h) != 0 ? ((h)->kind == 1 ? *(uint16_t *)((h)->owner + 20) & 0x3FF : -1) : -1)
+#define SF_SCL_REQUEST(req, fromv, field, dirv)        \
+    (req).from = &(fromv);                             \
+    (req).ignore = gobj;                              \
+    (req).ignore_target = 0;                           \
+    (req).field = &(dirv);                             \
+    (req).length = 6400;                               \
+    (req).no_hit = SF_SCL_NO_HIT;                      \
+    (req).hit_pos = SF_SCL_HIT_POS;                    \
+    (req).hit_normal = SF_SCL_HIT_NORMAL;              \
+    (req).hit_info = 0;                                \
+    (req).window_hit = SfData_80116660;                \
+    (req).window_info = SF_SCL_WINDOW_INFO;
+    int32_t weapon = gCurrentWeapon[0];
+    uint32_t i;
+    SfSclHit *blocker;
+    SfSclVec dir;
+    SfSclVec pos;
+    SfSclVec spare; /* reserves the original stack frame layout */
+
+    (void)spare;
+    if (gSniperMode != 2 && gSniperMode != 3 && gSniperMode != 4) {
+        if (weapon == 19 || weapon == 20) {
+            SF_SCL_PARAM(2380, 2436, dir)
+            CameraAccessFrameInfo(SF_SCL_CAM, 0, 1, 1);
+            pos = *(SfSclVec *)(SF_SCL_CAM + 3356);
+        } else {
+            SfSclVec a;
+            SfSclVec b;
+            int32_t spare_words[2]; /* reserves the original stack frame layout */
+
+            (void)spare_words;
+            SF_SCL_PARAM(2380, 2436, a)
+            SF_SCL_PARAM(2704, 2760, b)
+            dir.x = a.x - b.x;
+            dir.y = a.y - b.y;
+            dir.z = a.z - b.z;
+            pos.x = SF_SCL_MATRIX->t[0];
+            pos.y = SF_SCL_MATRIX->t[1];
+            pos.z = SF_SCL_MATRIX->t[2];
+            pos.y = -pos.y;
+        }
+        {
+            SfSclRequest req;
+
+            SF_SCL_REQUEST(req, pos, angles, dir)
+            _LOSPointAlongAngleDirectionYXZ(&req);
+        }
+        AnimateGobjRequestAim(gobj, SF_SCL_HIT_POS, 0, 0);
+    } else {
+        SfSclVec eye;
+        SfSclVec fwd;
+        SfSclRequest req;
+
+        eye.x = SF_SCL_MATRIX->t[0];
+        eye.y = SF_SCL_MATRIX->t[1];
+        eye.z = SF_SCL_MATRIX->t[2];
+        eye.y = -eye.y;
+        fwd.x = SF_SCL_MATRIX->m[0][2];
+        fwd.y = SF_SCL_MATRIX->m[1][2];
+        fwd.z = SF_SCL_MATRIX->m[2][2];
+        fwd.y = -fwd.y;
+        SF_SCL_REQUEST(req, eye, dir, fwd)
+        _LOSPointAlongDirection(&req);
+    }
+    SniperCheckHits(weapon);
+    if (SfHalf_80115E98 != 0xFFFF) {
+        if (TextIsStringShowing(SfHalf_80115E98) == 0) {
+            SfHalf_80115E98 = 0xFFFF;
+        } else if (gSniperGobjHit == -1 || !(gSniperBonesHit & 1)) {
+            TextRemoveString(SfHalf_80115E98);
+            SfHalf_80115E98 = 0xFFFF;
+        }
+    }
+    if (losBlocker != 0) {
+        blocker = losBlocker;
+        *SF_SCL_HIT_POS = blocker->pos;
+        *SF_SCL_HIT_NORMAL = blocker->normal;
+        if (SfHalf_80115E98 != 0xFFFF && SF_SCL_LAST_HIT->kind == 1
+            && SF_SCL_HIT_ID(blocker) != SF_SCL_HIT_ID(SF_SCL_LAST_HIT)) {
+            TextRemoveString(SfHalf_80115E98);
+            SfHalf_80115E98 = 0xFFFF;
+        }
+        *SF_SCL_LAST_HIT = *blocker;
+        SfWord_80116658 = ((SfSclHit *)losBlocker)->poly[1];
+        SfWord_80116658 &= 0x3F;
+    } else {
+        SfByte_8011665C = 1;
+    }
+    for (i = 0; i < (uint32_t)losWindowCount; i++) {
+        sWindowArray[i] = losWindowArray[i];
+    }
+    SfWord_80115EA4 = losWindowCount;
+#undef SF_SCL_CAM
+#undef SF_SCL_MATRIX
+#undef SF_SCL_PARAM
+#undef SF_SCL_HIT_POS
+#undef SF_SCL_HIT_NORMAL
+#undef SF_SCL_LAST_HIT
+#undef SF_SCL_HIT_ID
+#undef SF_SCL_REQUEST
+#undef SF_SCL_NO_HIT
+#undef SF_SCL_WINDOW_INFO
+}
