@@ -7754,3 +7754,90 @@ int32_t EGSDisplayRegisterHMDDamage(void *anim, int32_t bone, int32_t *in, int32
 #undef sfRhCamera
 #undef SfGabeCacheAddress
 #endif
+
+/* 0x8002FD18: SniperCheckHits (prototype and demo MAP name). Walks the sorted LOS hits for the sniper shot: records the first non-object blocker, stops at the first hit that is not a live character, and for a character hit runs the bone LOS test; on a bone hit it records the hit bones and object, shows or refreshes the head-shot marker for a head hit with a head-shot-capable weapon, and flags the object as shot. Characters whose boxes were hit without a bone hit are recorded as the box hit and have their shot flags cleared. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void SniperCheckHits(int32_t weapon)
+{
+    extern uint32_t losSortedCount[];
+#ifdef SF_PS1_MATCHING
+    extern uint8_t *sfSchSorted[] __asm__("losHitsSorted");
+#else
+    extern uint8_t **SfHostLosHitsSorted(void);
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+#define sfSchSorted (SfHostLosHitsSorted())
+#endif
+    extern int32_t gSniperBonesHit;
+    extern void *losBlocker;
+    extern uint32_t gSniperMode;
+    extern uint32_t HMDLOSLoop(uint8_t *gobj);
+    extern uint16_t TextAddMarker(uint16_t marker, char *str, int32_t ticks, void *sprites);
+    extern int16_t gSniperGobjHit;
+    extern int16_t gSniperGobjBoxHit;
+    extern uint16_t SfHalf_80115E98;
+    extern char *gHeadShotMsg[];
+    typedef struct SfSchWeapon { uint8_t pad_0[9]; uint8_t headshot; uint8_t pad_a[22]; } SfSchWeapon;
+#ifdef SF_PS1_MATCHING
+    extern SfSchWeapon sfSchWeapon[] __asm__("gWeaponInfo");
+#else
+    extern uint8_t gWeaponInfo[];
+#define sfSchWeapon ((SfSchWeapon *)(void *)gWeaponInfo)
+#endif
+    extern void sub_80086540(uint16_t marker, int32_t ticks);
+    int32_t count = losSortedCount[0];
+    int32_t i;
+    uint8_t *hit;
+    uint8_t *obj;
+    int32_t id;
+    uint32_t bones;
+
+    gSniperBonesHit = 0;
+    gSniperGobjHit = -1;
+    gSniperGobjBoxHit = -1;
+    for (i = 0; i < count; i++) {
+        hit = sfSchSorted[i];
+        id = -1;
+        if (hit != 0 && *(int32_t *)(hit + 8) == 1) {
+            id = *(uint16_t *)(*(uint8_t **)(hit + 72) + 20) & 0x3FF;
+        }
+        if (*(int32_t *)(hit + 8) != 2) {
+            losBlocker = hit;
+        }
+        if (id == -1) {
+            if (*(int32_t *)(hit + 8) == 2) {
+                continue;
+            }
+            break;
+        }
+        obj = *(uint8_t **)((uint8_t *)&gameObjectsInfo[id] + 52);
+        if (obj[34] != 2) {
+            break;
+        }
+        *(uint32_t *)(*(uint8_t **)(obj + 20) + 212) &= 0xFFFF3FFF;
+        bones = HMDLOSLoop(*(uint8_t **)(obj + 8));
+        if (bones != 0) {
+            gSniperBonesHit = bones;
+            gSniperGobjHit = id;
+            if ((bones & 1) && *(int16_t *)(*(uint8_t **)(obj + 24) + 8) > 0 && gSniperMode == 1
+                && sfSchWeapon[weapon].headshot != 0 && *(int16_t *)(*(uint8_t **)(obj + 24) + 8) != 32767) {
+                if (SfHalf_80115E98 == 0xFFFF) {
+                    SfHalf_80115E98 = TextAddMarker((uint16_t)id, gHeadShotMsg[0], 8, 0);
+                } else {
+                    sub_80086540(SfHalf_80115E98, 8);
+                }
+                *(uint32_t *)(*(uint8_t **)(obj + 20) + 212) |= 0x8000;
+            }
+            *(uint32_t *)(*(uint8_t **)(obj + 20) + 212) |= 0x4000;
+            break;
+        }
+        {
+            uint32_t *flags = (uint32_t *)(*(uint8_t **)(obj + 20) + 212);
+            uint32_t value = *flags;
+            gSniperGobjBoxHit = id;
+            *flags = value & 0xFFFF3FFF;
+        }
+    }
+}
+#ifndef SF_PS1_MATCHING
+#undef sfSchWeapon
+#undef sfSchSorted
+#endif

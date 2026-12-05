@@ -10666,6 +10666,18 @@
         "--dont-force-G0",
         "--absolute-externs=SfGabeCacheAddress"
       ]
+    },
+    {
+      "name": "SniperCheckHits",
+      "address": "0x8002FD18",
+      "size": 596,
+      "target_sha256": "3ea6a69f7c48638fb4448387ec7980f6e9e2bb3565d73a1644c8fa0b5a437543",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,losBlocker"
+      ]
     }
   ],
   "external_functions": [
@@ -12749,6 +12761,10 @@
     {
       "name": "SetDrawMode",
       "address": "0x800E5ED4"
+    },
+    {
+      "name": "sub_80086540",
+      "address": "0x80086540"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -17973,6 +17989,31 @@
       "address": "0x8011650C",
       "size": 8,
       "status": "AUTHORED name: absolute-address view of gGabeCache used by EGSDisplayRegisterHMDDamage so the cache address is formed with lui/addiu. Access view only; no independent storage claim and no Data matching credit."
+    },
+    {
+      "name": "SfHalf_80115E98",
+      "address": "0x80115E98",
+      "size": 2,
+      "access_width": 2,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; the sniper head-shot text marker id kept by SniperCheckHits (0xFFFF when no marker is shown). Access view only; no Data matching credit."
+    },
+    {
+      "name": "gSniperGobjBoxHit",
+      "address": "0x80115E96",
+      "prototype": "0x8010F80E",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "prototype SIPHON.MAP name at 0x8010F80E; demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c name at 0x80114EFA (address-order alignment)",
+      "status": "MAP name; game object whose LOS box (but no bone) was hit by the last sniper shot. Access view only; no Data matching credit."
+    },
+    {
+      "name": "gHeadShotMsg",
+      "address": "0x8011628C",
+      "prototype": "0x8010FC00",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "prototype SIPHON.MAP name at 0x8010FC00; demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c name at 0x80115300 (address-order alignment)",
+      "status": "MAP name; pointer to the head-shot message text. Access view only; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

@@ -580,6 +580,12 @@ void sub_8004FBA0(int32_t owner, int32_t *position, int32_t radius, uint32_t col
     main_b_calls++;
 }
 
+/* Round 34 stand-ins */
+int16_t gSniperGobjBoxHit;
+uint16_t SfHalf_80115E98;
+char *gHeadShotMsg[1];
+void sub_80086540(uint16_t marker, int32_t ticks) { (void)marker; (void)ticks; main_b_calls++; }
+uint8_t **SfHostLosHitsSorted(void) { extern uint8_t *losHitsSorted[]; return losHitsSorted; }
 /* Round 33 stand-ins */
 uint8_t SfByte_801164ED;
 int32_t SfWord_80116448;

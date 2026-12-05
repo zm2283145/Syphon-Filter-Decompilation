@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "8300ad7946c414259252a96df46480d28b811e71fbb125285e08c15ee60e759c",
+  "source_digest": "8adaa5e27da11aa3583e41911843615270aeb289acaed51b4ca18fa938f2d61d",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -15740,12 +15740,28 @@
       "compiled_size": 600,
       "compiled_sha256": "372e9d50447f598d74c7fce17317a31c68491f8a26b9d492e6a8c18aa67018df",
       "exact": true
+    },
+    {
+      "name": "SniperCheckHits",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,losBlocker"
+      ],
+      "address": "0x8002FD18",
+      "target_size": 596,
+      "compiled_size": 596,
+      "compiled_sha256": "3ea6a69f7c48638fb4448387ec7980f6e9e2bb3565d73a1644c8fa0b5a437543",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "8300ad7946c414259252a96df46480d28b811e71fbb125285e08c15ee60e759c",
+    "source_digest": "8adaa5e27da11aa3583e41911843615270aeb289acaed51b4ca18fa938f2d61d",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
