@@ -417,3 +417,6 @@ void sub_8005FBCC(uint8_t *npc) { (void)npc; main_b_calls++; }
 uint8_t SfAnimateAimRequests[96 * 16];
 void sub_8008CC68(int32_t slot, int32_t category, int32_t item, uint32_t amount, int32_t flags) { (void)slot; (void)category; (void)item; (void)amount; (void)flags; main_b_calls++; }
 uint8_t sub_8008CF8C(int32_t slot) { (void)slot; main_b_calls++; return 0; }
+void sub_80076C58(void *ctx, int32_t mode, int32_t flags) { (void)ctx; (void)mode; (void)flags; main_b_calls++; }
+void EGSDisplaySectorLight(uint32_t sector, int32_t light, uint8_t on) { (void)sector; (void)light; (void)on; main_b_calls++; }
+void EGSDisplayKillAnimatedLight(uint32_t sector, int32_t light) { (void)sector; (void)light; main_b_calls++; }

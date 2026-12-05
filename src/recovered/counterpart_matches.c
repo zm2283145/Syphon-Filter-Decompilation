@@ -1704,3 +1704,336 @@ void AnimateGobjRequestAim(uint8_t *gobj, void *point, uint8_t mode, uint8_t hea
     }
 #undef SF_AIM_OBJECTS
 }
+
+/* 0x8002BA08: ObjectSetLightState (prototype MAP name). Toggles a light object's
+   lit flag and animation state, then switches (or, for animated light types,
+   kills) its light in the player's sector and each linked sector. Built
+   without --dont-force-G0. */
+void ObjectSetLightState(uint8_t *gobj, int32_t on)
+{
+#ifdef SF_PS1_MATCHING
+    extern struct SfObjectLightObjectsWord sfObjectLightObjects __asm__("gameObjectsInfo");
+#define SF_OBJ_LIGHT_OBJECTS (*(uint8_t **)&sfObjectLightObjects)
+#else
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+    extern SfLevelModelRecord20 *gameObjectsModelInfo;
+#define SF_OBJ_LIGHT_OBJECTS ((uint8_t *)gameObjectsInfo)
+#endif
+#define SF_OBJ_LIGHT_SECTOR(s) ((s) < gTerrSectorCount && (s) >= 0 ? gTerrSector + (s) * 60 : 0)
+    extern int16_t gGabeSector;
+    extern uint8_t *gLevData;
+    extern int32_t gTerrSectorCount;
+    extern uint8_t *gTerrSector;
+    extern void EGSDisplaySectorLight(uint32_t sector, int32_t light, uint8_t on);
+    extern void EGSDisplayKillAnimatedLight(uint32_t sector, int32_t light);
+    int32_t ref;
+    uint8_t *links;
+    uint8_t *p;
+    uint8_t *ts;
+    uint8_t *model;
+    int32_t i;
+    int32_t s;
+    int16_t type;
+    int16_t id;
+
+    ref = *(int32_t *)(SF_OBJ_LIGHT_OBJECTS + *(int16_t *)(gobj + 2) * 76 + 48);
+    links = gLevData + (gGabeSector * 15 + 144);
+    if (on && (gobj[0] & 2)) {
+        return;
+    }
+    if (!on && !(gobj[0] & 2)) {
+        return;
+    }
+    if (on) {
+        gobj[0] |= 2;
+        *(uint32_t *)(*(uint8_t **)(gobj + 8) + 24) = 0;
+        (*(uint8_t **)(gobj + 8))[9] = 23;
+        if ((*(uint8_t **)(gobj + 8))[10] & 8) {
+            EGSAnimHideDetailDef(*(SfAnimDetail **)(gobj + 8));
+        }
+    } else {
+        gobj[0] &= ~2;
+        (*(uint8_t **)(gobj + 8))[9] = 64;
+        if ((*(uint8_t **)(gobj + 8))[10] & 8) {
+            EGSAnimShowDetailDef(*(SfAnimDetail **)(gobj + 8));
+        }
+    }
+    for (i = -1, p = links - 1;; p++, i++) {
+        if (i == -1) {
+            s = gGabeSector;
+            ts = SF_OBJ_LIGHT_SECTOR(s);
+        } else {
+            s = *p;
+            ts = SF_OBJ_LIGHT_SECTOR(s);
+        }
+        if (ts == 0) {
+            break;
+        }
+        model = *(uint8_t **)ts;
+        if (EGSDisplayFindSectorWithLight((SfLightAnim *)model, ref) == 0) {
+            id = *(int16_t *)(gobj + 2);
+            if (id != 666) {
+                type = *(uint16_t *)((uint8_t *)gameObjectsModelInfo
+                    + *(int32_t *)(SF_OBJ_LIGHT_OBJECTS + id * 76) * 20);
+            } else {
+                type = 666;
+            }
+            if (type != 20 && type != 40 && type != 109 && type != 52) {
+                EGSDisplaySectorLight(*(uint32_t *)(*(uint8_t **)(model + 16) + 32), ref, on);
+            } else {
+                EGSDisplayKillAnimatedLight(*(uint32_t *)(*(uint8_t **)(model + 16) + 32), ref);
+            }
+        }
+    }
+#undef SF_OBJ_LIGHT_OBJECTS
+#undef SF_OBJ_LIGHT_SECTOR
+}
+
+/* 0x8003ACA0: _LOSPoint2PointCollide (prototype MAP name). Builds a line-of-sight
+   context for the segment between two points, runs the LOS sweep
+   (sub_80076C58) and copies the requested hit results back. Built without
+   --dont-force-G0. */
+uint8_t _LOSPoint2PointCollide(uint8_t *req)
+{
+    typedef struct SfLosP2PVec {
+        int32_t x;
+        int32_t y;
+        int32_t z;
+        int32_t pad;
+    } SfLosP2PVec;
+    typedef struct SfLosP2PHit {
+        uint32_t obj;
+        uint8_t kind;
+        uint8_t b05;
+        uint8_t b06;
+        uint8_t b07;
+        uint8_t b08;
+        uint8_t pad09[3];
+        uint32_t w0c;
+        uint32_t w10;
+    } SfLosP2PHit;
+    typedef struct SfLosP2PRequest {
+        SfLosP2PVec *from;
+        SfLosP2PVec *to;
+        uint32_t from_obj;
+        uint32_t to_obj;
+        uint8_t opaque10[12];
+        uint8_t *no_hit;
+        SfLosP2PVec *hit_pos;
+        SfLosP2PVec *hit_normal;
+        SfLosP2PHit *hit_info;
+    } SfLosP2PRequest;
+    typedef struct SfLosP2PContext {
+        int16_t sector;
+        uint8_t pad02[2];
+        uint32_t w04;
+        uint8_t want_none;
+        uint8_t opaque09[151];
+        uint32_t ignore;
+        uint32_t target;
+        uint8_t first;
+        uint8_t pad_a9[3];
+        SfLosP2PVec from;
+        SfLosP2PVec delta;
+        SfLosP2PVec mid;
+        int32_t radius;
+        int32_t length;
+        int32_t half_length;
+        int32_t nearest;
+        uint8_t hit;
+        uint8_t pad_ed[3];
+        SfLosP2PVec hit_pos;
+        SfLosP2PVec hit_normal;
+        SfLosP2PHit hit_info;
+    } SfLosP2PContext;
+#define SF_LOS_P2P_HALF(v) ((v) >= 0 ? (v) >> 1 : -(-(v) >> 1))
+    extern int16_t gGabeSector;
+    extern void sub_80076C58(SfLosP2PContext *ctx, int32_t mode, int32_t flags);
+    SfLosP2PRequest *r = (SfLosP2PRequest *)req;
+    SfLosP2PVec from;
+    SfLosP2PVec delta;
+    SfLosP2PVec half;
+    SfLosP2PVec mid;
+    SfLosP2PContext ctx;
+    int32_t length;
+    int32_t half_length;
+
+    from = *r->from;
+    delta.x = r->to->x - r->from->x;
+    delta.y = r->to->y - r->from->y;
+    delta.z = r->to->z - r->from->z;
+    EGSMath_VectorModulus(&delta, &length);
+    half_length = SF_LOS_P2P_HALF(length);
+    half.x = SF_LOS_P2P_HALF(delta.x);
+    half.y = SF_LOS_P2P_HALF(delta.y);
+    half.z = SF_LOS_P2P_HALF(delta.z);
+    mid.x = from.x + half.x;
+    mid.y = from.y + half.y;
+    mid.z = from.z + half.z;
+    ctx.w04 = 0;
+    ctx.sector = gGabeSector;
+    ctx.want_none = r->hit_pos == 0 && r->hit_normal == 0 && r->hit_info == 0;
+    ctx.from = from;
+    ctx.delta = delta;
+    ctx.mid = mid;
+    ctx.ignore = r->from_obj;
+    ctx.target = r->to_obj;
+    ctx.radius = half_length + 0xF00;
+    ctx.length = length;
+    ctx.half_length = half_length;
+    ctx.first = 1;
+    ctx.nearest = 0x7FFFFFFF;
+    ctx.hit = 0;
+    ctx.hit_pos = *r->to;
+    if (r->to_obj != 0) {
+        ctx.hit_info.obj = r->to_obj;
+        ctx.hit_info.kind = 2;
+        ctx.hit_info.b05 = 0;
+        ctx.hit_info.b06 = 0;
+        ctx.hit_info.b07 = 0;
+        ctx.hit_info.w0c = 0;
+        ctx.hit_info.b08 = 0;
+        ctx.hit_info.w10 = 0;
+    } else {
+        ctx.hit_info.obj = 0;
+        ctx.hit_info.kind = 0;
+        ctx.hit_info.b05 = 0;
+        ctx.hit_info.b06 = 0;
+        ctx.hit_info.b07 = 0;
+        ctx.hit_info.w0c = 0;
+        ctx.hit_info.b08 = 0;
+        ctx.hit_info.w10 = 0;
+    }
+    sub_80076C58(&ctx, 1, 0);
+    if (r->no_hit != 0) {
+        *r->no_hit = ctx.hit != 1;
+    }
+    if (r->hit_pos != 0) {
+        *r->hit_pos = ctx.hit_pos;
+    }
+    if (r->hit_normal != 0 && ctx.hit == 1) {
+        *r->hit_normal = ctx.hit_normal;
+    }
+    if (r->hit_info != 0) {
+        *r->hit_info = ctx.hit_info;
+    }
+    return 0;
+#undef SF_LOS_P2P_HALF
+}
+
+/* 0x80022D10: PathHandleEx (prototype MAP name). Advances an object along its
+   level path (one-way or ping-pong between first and last points), sets the
+   pending move toward the current point and optionally faces along it. */
+int32_t PathHandleEx(uint8_t *gobj, int32_t unused, int32_t orient, uint8_t ping_pong,
+                     int16_t first, int16_t last, uint8_t *reached_end)
+{
+    typedef struct SfPathHandleMove {
+        uint8_t opaque000[356];
+        int32_t point_164;
+        int32_t stall_168;
+        int32_t reverse_16c;
+        uint8_t opaque170[16];
+        int32_t speed_180;
+        int32_t step_184[3];
+    } SfPathHandleMove;
+    extern const char SfPathSourceFile[12];
+    extern int32_t LevelGetPathInfo(int32_t index, int32_t *first, int32_t *second);
+    extern void GameSysRequestMove(uint32_t gobj);
+    extern int32_t EGSFrameSetOrientation(void *frame, void *relative, void *direction, int32_t roll);
+    int32_t cur[4];
+    int32_t target[4];
+    int32_t dir[4];
+    int32_t speed;
+    uint8_t *path = 0;
+    SfAddress frame = 0;
+    int32_t dist;
+    SfPathHandleMove *move = *(SfPathHandleMove **)(gobj + 12);
+    const SfAnim *anim;
+    int32_t lo;
+    int32_t hi;
+
+    (void)unused;
+    if (move == 0) {
+        sf_ui_assert(1, 0, SfPathSourceFile, 467);
+    }
+    if ((uint8_t)LevelGetPathInfo(*(int16_t *)(gobj + 2), &speed, (int32_t *)&path) != 1) {
+        sf_ui_assert(1, 0, SfPathSourceFile, 471);
+    }
+    anim = *(const SfAnim **)(gobj + 8);
+    speed = move->speed_180;
+    if (EGSAnimGetFrame(anim, &frame) != 0) {
+        return 0;
+    }
+    if (EGSFrameGetPosition((const SfFrame *)(uintptr_t)frame, 0, (SfVector3 *)cur) != 0) {
+        return 0;
+    }
+    target[0] = *(int16_t *)(*(uint8_t **)(path + 4) + move->point_164 * 8 + 0);
+    target[1] = *(int16_t *)(*(uint8_t **)(path + 4) + move->point_164 * 8 + 2);
+    target[2] = *(int16_t *)(*(uint8_t **)(path + 4) + move->point_164 * 8 + 4);
+    EGSGeometryINT_GetDistancePointToPoint(cur, target, &dist);
+    lo = first != -1 ? first : 0;
+    *reached_end = 0;
+    if (last == -1) {
+        hi = *(int32_t *)path - 1;
+    } else {
+        hi = last;
+    }
+    if (dist <= speed) {
+        if (ping_pong) {
+            if (move->reverse_16c == 0) {
+                if (++move->point_164 > hi) {
+                    *reached_end = 1;
+                    move->point_164 = hi;
+                    move->reverse_16c = 1;
+                }
+            } else {
+                if (--move->point_164 < lo) {
+                    *reached_end = 1;
+                    move->point_164 = lo;
+                    move->reverse_16c = 0;
+                }
+            }
+        } else {
+            if (move->reverse_16c == 0) {
+                if (++move->point_164 > hi) {
+                    *reached_end = 1;
+                    move->point_164 = lo;
+                    PathSetPositionToPoint(gobj, lo);
+                }
+            } else {
+                if (--move->point_164 < lo) {
+                    *reached_end = 1;
+                    move->point_164 = hi;
+                    PathSetPositionToPoint(gobj, hi);
+                }
+            }
+            if (EGSFrameGetPosition((const SfFrame *)(uintptr_t)frame, 0, (SfVector3 *)cur) != 0) {
+                return 0;
+            }
+        }
+        EGSGeometryINT_GetDistancePointToPoint(cur, target, &dist);
+        move->stall_168 = 0;
+    } else {
+        move->stall_168++;
+    }
+    if (*reached_end) {
+        move->step_184[0] = target[0] - cur[0];
+        move->step_184[1] = target[1] - cur[1];
+        move->step_184[2] = target[2] - cur[2];
+    } else {
+        dir[0] = target[0] - cur[0];
+        dir[1] = target[1] - cur[1];
+        dir[2] = target[2] - cur[2];
+        GTEMath_VectorNormal((uint32_t)(uintptr_t)dir, (uint32_t)(uintptr_t)dir);
+        move->step_184[0] = EGSMathFIXMul(dir[0], speed >= dist ? dist : speed);
+        move->step_184[1] = EGSMathFIXMul(dir[1], speed >= dist ? dist : speed);
+        move->step_184[2] = EGSMathFIXMul(dir[2], speed >= dist ? dist : speed);
+    }
+    if (move->step_184[0] != 0 || move->step_184[1] != 0 || move->step_184[2] != 0) {
+        if (orient == 2) {
+            EGSFrameSetOrientation(*(void **)(*(uint8_t **)(gobj + 8) + 12), 0, move->step_184, 0);
+        }
+        GameSysRequestMove((uint32_t)(uintptr_t)gobj);
+    }
+    return 1;
+}

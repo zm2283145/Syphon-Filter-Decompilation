@@ -9772,6 +9772,32 @@
       "target_sha256": "bbe857085b8a5956abcad35c770b60858478d0a304baefb34db0781f8250641b",
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": []
+    },
+    {
+      "name": "ObjectSetLightState",
+      "address": "0x8002BA08",
+      "size": 692,
+      "target_sha256": "2c125662f7ce0367ef867b3bf9608af6e18cfe5266cdafadbda24a1e32ba7b70",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
+      "name": "_LOSPoint2PointCollide",
+      "address": "0x8003ACA0",
+      "size": 896,
+      "target_sha256": "aa68f0ea5a1f8e9082bd0fd644b861a8ec1e5af0e6363270591991822a4c71f7",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
+      "name": "PathHandleEx",
+      "address": "0x80022D10",
+      "size": 1056,
+      "target_sha256": "5356cf02c2107bd901c86b27320e82145fd2410b31b3d914a1adfcd0504d365a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -11049,11 +11075,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "ObjectSetLightState",
-      "address": "0x8002BA08",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "rand",
       "address": "0x800EC8F4",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -11311,11 +11332,6 @@
     {
       "name": "sprintf",
       "address": "0x800EC924",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "PathHandleEx",
-      "address": "0x80022D10",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
@@ -11811,6 +11827,10 @@
     {
       "name": "sub_8008CF8C",
       "address": "0x8008CF8C"
+    },
+    {
+      "name": "sub_80076C58",
+      "address": "0x80076C58"
     }
   ],
   "global_pointer": "0x80115C68",

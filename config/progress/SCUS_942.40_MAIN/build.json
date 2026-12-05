@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "cf4fc2df6393f6f7f6b036d25bccc8f3aad5e44b94d75a1af00f093cffc0bf56",
+  "source_digest": "3cf8ee8cf0e5bf378fe2e7008e5cf7a2e9bb57c3ef9c5953ac00592126a5443e",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -14482,12 +14482,50 @@
       "compiled_size": 608,
       "compiled_sha256": "bbe857085b8a5956abcad35c770b60858478d0a304baefb34db0781f8250641b",
       "exact": true
+    },
+    {
+      "name": "ObjectSetLightState",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x8002BA08",
+      "target_size": 692,
+      "compiled_size": 692,
+      "compiled_sha256": "2c125662f7ce0367ef867b3bf9608af6e18cfe5266cdafadbda24a1e32ba7b70",
+      "exact": true
+    },
+    {
+      "name": "_LOSPoint2PointCollide",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x8003ACA0",
+      "target_size": 896,
+      "compiled_size": 896,
+      "compiled_sha256": "aa68f0ea5a1f8e9082bd0fd644b861a8ec1e5af0e6363270591991822a4c71f7",
+      "exact": true
+    },
+    {
+      "name": "PathHandleEx",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "address": "0x80022D10",
+      "target_size": 1056,
+      "compiled_size": 1056,
+      "compiled_sha256": "5356cf02c2107bd901c86b27320e82145fd2410b31b3d914a1adfcd0504d365a",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "cf4fc2df6393f6f7f6b036d25bccc8f3aad5e44b94d75a1af00f093cffc0bf56",
+    "source_digest": "3cf8ee8cf0e5bf378fe2e7008e5cf7a2e9bb57c3ef9c5953ac00592126a5443e",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

@@ -541,13 +541,6 @@ void SetSoundVol(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4)
     args[4] = (uint32_t)(uintptr_t)a4;
     (void)sf_draft_call(0x800C12E4u, 5u, args);
 }
-void ObjectSetLightState(void * a0, int32_t a1)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    (void)sf_draft_call(0x8002BA08u, 2u, args);
-}
 int32_t rand(void)
 {
     return (int32_t)(uintptr_t)sf_draft_call(0x800EC8F4u, 0u, 0);
@@ -763,18 +756,6 @@ void SysPlayMovie(void *request)
     uint32_t args[1];
     args[0] = (uint32_t)(uintptr_t)request;
     (void)sf_draft_call(0x80016568u, 1u, args);
-}
-int32_t PathHandleEx(void *gobj, int32_t speed, int32_t mode, int32_t direction, int32_t first, int32_t last, uint8_t *reached)
-{
-    uint32_t args[7];
-    args[0] = (uint32_t)(uintptr_t)gobj;
-    args[1] = (uint32_t)speed;
-    args[2] = (uint32_t)mode;
-    args[3] = (uint32_t)direction;
-    args[4] = (uint32_t)first;
-    args[5] = (uint32_t)last;
-    args[6] = (uint32_t)(uintptr_t)reached;
-    return (int32_t)sf_draft_call(0x80022D10u, 7u, args);
 }
 void MovementCharacterRelative(int16_t id, void *arg)
 {
