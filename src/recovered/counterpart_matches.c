@@ -5901,3 +5901,300 @@ void EGSDisplayReinitCameras(void)
     InitImages();
     InitDamagePolys();
 }
+
+/* 0x800164AC: SysPlayMovieCB (prototype and demo MAP name). Movie start callback: stops pad vibration, reserves the movie heap from gMovieInfo, pushes the movie system state when not already streaming, switches to the movie resolution and adds the movie display. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void SysPlayMovieCB(void)
+{
+    extern int16_t gMovieInfo[];
+    extern uint8_t sf_upstream_heap_boundary[];
+    extern void EGSDeviceControllerVibrate(int32_t port, int32_t small, int32_t large);
+    extern void SysStatePush(int32_t state);
+    extern void sub_800CA618(void);
+#ifdef SF_PS1_MATCHING
+    extern int32_t sfMovieState __asm__("sf_stream_system_state");
+    extern uint32_t *sfMovieCamera[] __asm__("gCamera");
+    extern uint8_t sfMovieStatus[] __asm__("SfMovieStatus");
+    extern uint32_t sfAddMovie(uint32_t display, int32_t mode) __asm__("EGSDisplayAddMovie");
+#define SF_MOVIE_HEAP_SIZE (*(int32_t *)&gMovieInfo[10])
+#define SF_MOVIE_DISPLAY (*sfMovieCamera[0])
+#else
+    extern uint8_t SfMovieStatus;
+    extern uint32_t EGSDisplayAddMovie(uint32_t display);
+#define sfMovieState ((int32_t)sf_stream_system_state[0])
+#define SF_MOVIE_HEAP_SIZE ((int32_t)((uint32_t)(uint16_t)gMovieInfo[10] | ((uint32_t)(uint16_t)gMovieInfo[11] << 16)))
+#define SF_MOVIE_DISPLAY (*(uint32_t *)(void *)gCamera)
+#define sfMovieStatus (&SfMovieStatus)
+#define sfAddMovie(display, mode) EGSDisplayAddMovie(display)
+#endif
+
+    EGSDeviceControllerVibrate(2, 0, 0);
+    EGSDisplayMovieMalloc(sf_upstream_heap_boundary, SF_MOVIE_HEAP_SIZE + 0x11000);
+    if (sfMovieState != 4) {
+        SysStatePush(3);
+        SysSetMusicExciteLevel(1);
+    }
+    sfMovieStatus[0] = 1;
+    sub_800CA618();
+    EGSDeviceGraphicsSetResolution(gMovieInfo[0], gMovieInfo[1]);
+    sub_800CA750();
+    sfAddMovie(SF_MOVIE_DISPLAY, 1);
+    PrepareMovieSound();
+}
+
+/* 0x8001B040: CameraUpdateBeforeDisplay (prototype and demo MAP name). Restores the saved matrix and projection of both cameras, then refreshes each active camera. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+int32_t CameraUpdateBeforeDisplay(void)
+{
+    extern uint32_t gCameraOriginalMatrices[16];
+    extern int32_t gCameraOriginalProjections[2];
+    extern void sub_80019954(SfAddress camera);
+    int32_t i;
+
+    for (i = 0; i < 2; i++) {
+        if (gCameraList[i] != 0) {
+            EGSFrameSetMatrix(**(SfFrame ***)(uintptr_t)gCameraList[i], 0,
+                              (SfMatrix32 *)&gCameraOriginalMatrices[i * 8]);
+            *(int16_t *)(*(uint8_t **)(uintptr_t)gCameraList[i] + 4) = gCameraOriginalProjections[i];
+        }
+    }
+    for (i = 0; i < 2; i++) {
+        if (gCameraList[i] != 0)
+            sub_80019954(gCameraList[i]);
+    }
+    return 1;
+}
+
+/* 0x8002FA48: SniperSetMode (prototype and demo MAP name). Enters scope mode 2 for the sniper weapons (12, 13, 18) when the player is not in state 8, otherwise mode 1 (mode 0 for weapons 19 and 20); clears the mode when switched off. Returns whether sniper mode is active. The retail body adds a call to sub_80082E40 on the scope path. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+uint8_t SniperSetMode(uint8_t on)
+{
+    extern int32_t gCurrentWeapon[];
+#ifdef SF_PS1_MATCHING
+    extern uint8_t *sfSniperPlayer[] __asm__("gObjPlayer");
+#else
+#define sfSniperPlayer (&gObjPlayer)
+#endif
+    extern void sub_80082E40(void);
+    extern void sub_8002F5D8(int32_t mode);
+    extern void sub_8002F804(void);
+    int32_t mode;
+
+    if (on == 1) {
+        if ((gCurrentWeapon[0] == 12 || gCurrentWeapon[0] == 13 || gCurrentWeapon[0] == 18)
+            && *(*(uint8_t **)(sfSniperPlayer[0] + 16) + 8) != 8) {
+            sub_80082E40();
+            mode = 2;
+        } else {
+            mode = 1;
+            if (gCurrentWeapon[0] == 19 || gCurrentWeapon[0] == 20)
+                mode = 0;
+        }
+        sub_8002F5D8(mode);
+    } else {
+        sub_8002F804();
+    }
+    return gSniperMode != 0;
+}
+
+/* 0x80058FC0: npcRequestKneel (prototype and demo MAP name). Requests CAS action 10 (kneel) for an NPC that is idle, not already kneeling, not of model type 92 and allowed to move; returns 1 when requested. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+int32_t npcRequestKneel(uint8_t *gobj)
+{
+#ifdef SF_PS1_MATCHING
+    extern uint8_t *sfKneelObjs __asm__("gameObjectsInfo");
+    extern uint8_t *sfKneelModels __asm__("gameObjectsModelInfo");
+#else
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+    extern SfLevelModelRecord20 *gameObjectsModelInfo;
+#define sfKneelObjs ((uint8_t *)gameObjectsInfo)
+#define sfKneelModels ((uint8_t *)gameObjectsModelInfo)
+#endif
+    extern uint8_t SfByte_8011691C;
+    extern void CASRequestAction(int32_t id, int32_t action);
+    uint8_t *state = *(uint8_t **)(gobj + 16);
+    uint8_t *npc = *(uint8_t **)(gobj + 28);
+    int32_t result = 0;
+
+    if (!(*(uint32_t *)state & 0x80) && npc[83] == 0 && npc[65] == 0 && state[8] != 2 &&
+        npc[71] >= 11 &&
+        (*(int16_t *)(gobj + 2) == 666 ||
+         *(int16_t *)(sfKneelModels + *(int32_t *)(sfKneelObjs + *(int16_t *)(gobj + 2) * 76) * 20) != 92) &&
+        SfByte_8011691C == 0 && !(*(uint32_t *)(npc + 32) & 0x10000) &&
+        **(int16_t **)(gobj + 20) >= 0) {
+        CASRequestAction(*(int16_t *)(gobj + 2), 10);
+        result = 1;
+        npc[83] = 100;
+        *(uint32_t *)(npc + 32) |= 0x10000;
+    }
+    return result;
+}
+
+/* 0x8005A17C: npcSetLevelAlert (prototype and demo MAP name). Walks npcList with the getNPCIndex cursor, makes every conscious NPC record a player sighting at awareness level 1, then raises gNPCLevelAlertFlag. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void npcSetLevelAlert(void)
+{
+#ifdef SF_PS1_MATCHING
+    extern uint8_t sfLvlAlertObjs[] __asm__("gameObjectsInfo");
+#define SF_LVL_ALERT_OBJS (*(uint8_t **)sfLvlAlertObjs)
+#else
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+#define SF_LVL_ALERT_OBJS ((uint8_t *)gameObjectsInfo)
+#endif
+    extern uint8_t gNPCLevelAlertFlag;
+    extern int32_t npcList[];
+    extern int16_t getNPCIndex;
+    extern void NPCRecordPlayerSighting(uint8_t *gobj);
+    extern void NPCSetAwarenessLevel(uint8_t *npc, int32_t level, int32_t mode, int32_t force);
+    int32_t idx;
+    int32_t i;
+    uint8_t *gobj;
+    uint8_t *npc;
+
+    getNPCIndex = 0;
+    idx = -1;
+    for (i = getNPCIndex; i < 6; i++) {
+        idx = npcList[i];
+        if (idx >= 0) {
+            getNPCIndex = i + 1;
+            break;
+        }
+    }
+    while (idx >= 0) {
+        gobj = *(uint8_t **)(SF_LVL_ALERT_OBJS + idx * 76 + 52);
+        npc = *(uint8_t **)(gobj + 28);
+        if (npc != 0 && npc[72] == 0) {
+            NPCRecordPlayerSighting(gobj);
+            NPCSetAwarenessLevel(gobj, 1, 0, 1);
+        }
+        idx = -1;
+        for (i = getNPCIndex; i < 6; i++) {
+            idx = npcList[i];
+            if (idx >= 0) {
+                getNPCIndex = i + 1;
+                break;
+            }
+        }
+    }
+    gNPCLevelAlertFlag = 1;
+}
+
+/* 0x8005C470: NPCWalkToPoint (prototype and demo MAP name). On the first step converts the current path point delta into an action and marks the NPC as walking; otherwise resumes path navigation unless it is already moving. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void NPCWalkToPoint(uint8_t *gobj)
+{
+    extern uint8_t *pathInfo;
+    extern int16_t pointActionMoveMode;
+    extern void NPCNavigateActionPath(uint8_t *obj);
+    uint8_t *npc = *(uint8_t **)(gobj + 28);
+    int32_t delta[3];
+
+    if (*(int16_t *)(npc + 48) == 32766) {
+        delta[0] = *(int16_t *)(pathInfo + npc[67] * 12 + 0);
+        delta[1] = *(int16_t *)(pathInfo + npc[67] * 12 + 2);
+        delta[2] = *(int16_t *)(pathInfo + npc[67] * 12 + 4);
+        NPCPathDeltaToAction((uint32_t)(uintptr_t)pathInfo, (uint32_t)(uintptr_t)gobj,
+                             (uint32_t)(uintptr_t)delta, (uint32_t)(uintptr_t)npc);
+        *(int16_t *)(npc + 48) = 32767;
+        {
+            uint32_t flags = *(uint32_t *)(npc + 32);
+            pointActionMoveMode = 5;
+            *(uint32_t *)(npc + 32) = flags | 0x1000;
+        }
+    } else if (!(*(uint32_t *)(npc + 32) & 0x1000)) {
+        npc[70] = 6;
+        NPCNavigateActionPath(gobj);
+    }
+}
+
+/* 0x8006E150: CollisionGobjInit (prototype and demo MAP name). Performs the basic collision setup, allocates and clears the 68-byte collision record and applies the requested mode; returns 0 on failure. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+int32_t CollisionGobjInit(uint8_t *gobj, int32_t mode)
+{
+    extern int32_t CollisionGobjBasicInit(uint8_t *gobj, int32_t mode, int32_t min_x, int32_t max_x, int32_t min_y, int32_t max_y);
+    extern int32_t CollisionGobjSetMode(uint8_t *gobj, int32_t *mode);
+    uint8_t *obj;
+    uint8_t *col;
+
+    if (gobj == 0 || *(uint8_t **)(gobj + 12) == 0) {
+        return 0;
+    }
+    CollisionGobjBasicInit(gobj, (int32_t)0x80000001, -1, -1, -1, -1);
+    obj = *(uint8_t **)(gobj + 12);
+    col = EGSMemMalloc(68);
+    *(uint8_t **)(obj + 416) = col;
+    if (col == 0) {
+        return 0;
+    }
+    *(int32_t *)(*(uint8_t **)(obj + 416) + 8) = 0;
+    *(int32_t *)(*(uint8_t **)(obj + 416) + 12) = 0;
+    *(int32_t *)(*(uint8_t **)(obj + 416) + 16) = 0;
+    *(int32_t *)(*(uint8_t **)(obj + 416) + 20) = 0;
+    (*(uint8_t **)(obj + 416))[28] = 1;
+    (*(uint8_t **)(obj + 416))[29] = 0;
+    (*(uint8_t **)(obj + 416))[30] = 0;
+    (*(uint8_t **)(obj + 416))[31] = 0;
+    *(int32_t *)(*(uint8_t **)(obj + 416) + 36) = 0;
+    *(int32_t *)(*(uint8_t **)(obj + 416) + 40) = 0;
+    *(int32_t *)(*(uint8_t **)(obj + 416) + 44) = 0;
+    *(int32_t *)(*(uint8_t **)(obj + 416) + 52) = 0;
+    *(int32_t *)(*(uint8_t **)(obj + 416) + 56) = 0;
+    *(int32_t *)(*(uint8_t **)(obj + 416) + 60) = 0;
+    (*(uint8_t **)(obj + 416))[64] = 0;
+    CollisionGobjSetMode(gobj, (int32_t *)(uintptr_t)mode);
+    return 1;
+}
+
+/* 0x8008C928: PickupObjectAddUseMsgs (prototype and demo MAP name). Adds the item and category use messages for a pickup and registers its ammunition count from gWeaponInfo. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void PickupObjectAddUseMsgs(uint8_t *obj, uint32_t id)
+{
+    struct SfPkWeaponInfo {
+        uint8_t pad0[9];
+        uint8_t perClip;
+        uint8_t single;
+        uint8_t pad1;
+        uint32_t flags;
+        uint8_t pad2[8];
+        int16_t useMsg;
+        uint8_t pad3[6];
+    };
+#ifdef SF_PS1_MATCHING
+    extern struct SfPkWeaponInfo sfPkWeapon[] __asm__("gWeaponInfo");
+#else
+    extern uint8_t gWeaponInfo[];
+#define sfPkWeapon ((struct SfPkWeaponInfo *)gWeaponInfo)
+#endif
+    extern int16_t SfHalf_80116384[];
+    extern void sub_8008CC68(int32_t slot, int32_t category, int32_t item, uint32_t amount, int32_t flags);
+    int16_t ids[2];
+    int32_t count;
+
+    PickupSetDataIDs(id & 0xff, (uint16_t *)&ids[0], (uint16_t *)&ids[1]);
+    count = 0;
+    if (ids[1] != 0) {
+        PickupAddUseMsg(*(int16_t *)(obj + 2), sfPkWeapon[ids[1]].useMsg);
+        if (ids[1] != 19 && ids[1] != 20 && ids[1] != 16) {
+            count = sfPkWeapon[ids[1]].perClip * ((sfPkWeapon[ids[1]].flags & 7) + 1);
+        } else {
+            count = sfPkWeapon[ids[1]].single;
+        }
+    }
+    if (ids[0] != 0) {
+        PickupAddUseMsg(*(int16_t *)(obj + 2), SfHalf_80116384[ids[0]]);
+    }
+    sub_8008CC68(*(int16_t *)(obj + 2), ids[0], ids[1], count, 1);
+}
+
+/* 0x80091C14: ObjectDetonateBomb (prototype and demo MAP name). Spawns the explosion at the bomb position, removes the bomb from the interface and use messages, zeroes its timer and shows its detail model. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void ObjectDetonateBomb(uint8_t *gobj)
+{
+    extern void sub_8004FBA0(int32_t owner, int32_t *position, int32_t radius, uint32_t color,
+                             int32_t a4, int32_t a5, int32_t a6);
+    extern void InterfaceDeleteBomb(void);
+    int32_t position[3];
+
+    position[0] = *(int32_t *)(*(uint8_t **)(*(uint8_t **)(gobj + 8) + 12) + 20);
+    position[1] = *(int32_t *)(*(uint8_t **)(*(uint8_t **)(gobj + 8) + 12) + 24);
+    position[2] = *(int32_t *)(*(uint8_t **)(*(uint8_t **)(gobj + 8) + 12) + 28);
+    position[1] = -position[1];
+    sub_8004FBA0(-1, position, 5120, 0x203C5A14, 100, 0, 100);
+    InterfaceDeleteBomb();
+    PickupRemoveUseMsg(*(int16_t *)(gobj + 2));
+    if (*(int16_t *)(*(uint8_t **)(gobj + 24) + 8) > 0)
+        *(int16_t *)(*(uint8_t **)(gobj + 24) + 8) = 0;
+    if (*(*(uint8_t **)(gobj + 8) + 10) & 8)
+        EGSAnimShowDetailDef(*(SfAnimDetail **)(gobj + 8));
+}

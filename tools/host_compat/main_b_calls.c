@@ -559,3 +559,23 @@ void sub_80086050(uint32_t text) { (void)text; main_b_calls++; }
 void sub_80083750(uint32_t text, int32_t a, int32_t b) { (void)text; (void)a; (void)b; main_b_calls++; }
 void sub_800835C8(uint8_t *text) { (void)text; main_b_calls++; }
 void sub_800CA618(void) { main_b_calls++; }
+
+/* Round 26 stand-ins. */
+int16_t gMovieInfo[12];
+uint8_t SfByte_8011691C;
+int16_t SfHalf_80116384[64];
+void sub_80019954(SfAddress camera) { (void)camera; main_b_calls++; }
+void sub_80082E40(void) { main_b_calls++; }
+void sub_8002F5D8(int32_t mode) { (void)mode; main_b_calls++; }
+void sub_8002F804(void) { main_b_calls++; }
+void sub_8004FBA0(int32_t owner, int32_t *position, int32_t radius, uint32_t color, int32_t a4, int32_t a5, int32_t a6)
+{
+    (void)owner;
+    (void)position;
+    (void)radius;
+    (void)color;
+    (void)a4;
+    (void)a5;
+    (void)a6;
+    main_b_calls++;
+}

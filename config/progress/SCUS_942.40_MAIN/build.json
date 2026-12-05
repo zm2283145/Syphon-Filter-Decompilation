@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "021c35bb782a8d0eef712af01ad1a9d316e0174bb50df7b33485b3cf0399006f",
+  "source_digest": "7967c28f1cc0bea7020bc4eb325cf3ab054da9319ac8a0d2c8c15feedee344b2",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -15257,12 +15257,136 @@
       "compiled_size": 168,
       "compiled_sha256": "bbca51612e34a6528b1af3384e9d004c6d41a71367652ac92b8d2a675b783bec",
       "exact": true
+    },
+    {
+      "name": "SysPlayMovieCB",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800164AC",
+      "target_size": 188,
+      "compiled_size": 188,
+      "compiled_sha256": "cbee29e7877e83448bd1c3bb459389ccbedc35d82bd3753759552a17494d95e2",
+      "exact": true
+    },
+    {
+      "name": "CameraUpdateBeforeDisplay",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x8001B040",
+      "target_size": 224,
+      "compiled_size": 224,
+      "compiled_sha256": "d6bd4c1bb7196c922d4c5b1c892a7b1c85d7b1606b8102d57e27ff550e750cbf",
+      "exact": true
+    },
+    {
+      "name": "SniperSetMode",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8002FA48",
+      "target_size": 176,
+      "compiled_size": 176,
+      "compiled_sha256": "5a9b7e59d46a9cc329d81bd8547c0801468a6df1be31a28263a6921156894ea9",
+      "exact": true
+    },
+    {
+      "name": "npcRequestKneel",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo"
+      ],
+      "address": "0x80058FC0",
+      "target_size": 328,
+      "compiled_size": 328,
+      "compiled_sha256": "c343f3b93f78040d6fb10e788ed8c9d2e5b69f882d70e2f489745225699e706a",
+      "exact": true
+    },
+    {
+      "name": "npcSetLevelAlert",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gNPCLevelAlertFlag"
+      ],
+      "address": "0x8005A17C",
+      "target_size": 308,
+      "compiled_size": 308,
+      "compiled_sha256": "3d41ed6c84d57f4f02ff052bb4a856dcdd9bfa3025ce03cfe7f85f2675dc152b",
+      "exact": true
+    },
+    {
+      "name": "NPCWalkToPoint",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "address": "0x8005C470",
+      "target_size": 236,
+      "compiled_size": 236,
+      "compiled_sha256": "87da8bcb5dbb144f659386d555b41de87b1c5a81ea0413cb30dbcfe73cc43051",
+      "exact": true
+    },
+    {
+      "name": "CollisionGobjInit",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x8006E150",
+      "target_size": 316,
+      "compiled_size": 316,
+      "compiled_sha256": "6a5702dae99bc184798b5374c9fea05a4ee7feb62338d189242522182adad981",
+      "exact": true
+    },
+    {
+      "name": "PickupObjectAddUseMsgs",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x8008C928",
+      "target_size": 284,
+      "compiled_size": 284,
+      "compiled_sha256": "61b7f0fca768d5612dec1c49368e11fa8ddab012dfbfa364c1b79a0403da04e4",
+      "exact": true
+    },
+    {
+      "name": "ObjectDetonateBomb",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80091C14",
+      "target_size": 228,
+      "compiled_size": 228,
+      "compiled_sha256": "2fcfaff24b9dc44fe1bbb82c07e71919f7fd0c912b83465c4b06904e9d4ab455",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "021c35bb782a8d0eef712af01ad1a9d316e0174bb50df7b33485b3cf0399006f",
+    "source_digest": "7967c28f1cc0bea7020bc4eb325cf3ab054da9319ac8a0d2c8c15feedee344b2",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
