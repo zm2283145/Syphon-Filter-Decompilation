@@ -10784,6 +10784,17 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "sub_800D7AEC",
+      "address": "0x800D7AEC",
+      "size": 2192,
+      "target_sha256": "fc2649db43c6b7e77d2309da0fe54dc9d8f6054427c4fead4cd5d24082109385",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -12594,12 +12605,6 @@
       "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)"
     },
     {
-      "name": "sub_800D7AEC",
-      "address": "0x800D7AEC",
-      "status": "unverified dependency",
-      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)"
-    },
-    {
       "name": "sub_800F6324",
       "address": "0x800F6324",
       "status": "unverified dependency",
@@ -12902,6 +12907,22 @@
     {
       "name": "sub_8006FB70",
       "address": "0x8006FB70"
+    },
+    {
+      "name": "PadGetState",
+      "address": "0x800FF4E0"
+    },
+    {
+      "name": "PadInfoMode",
+      "address": "0x800FF5A0"
+    },
+    {
+      "name": "PadSetActAlign",
+      "address": "0x800FF814"
+    },
+    {
+      "name": "PadSetAct",
+      "address": "0x800FF894"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -18257,6 +18278,13 @@
       "size": 8,
       "access_width": 1,
       "status": "AUTHORED name: no SIPHON.MAP symbol; sequencer MIDI register table written by SetMIDIRegister and SoundSeqCallback and read by GetMIDIRegister. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfData_80116564",
+      "address": "0x80116564",
+      "size": 6,
+      "access_width": 1,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; DualShock actuator alignment table passed to PadSetActAlign by sub_800D7AEC. Access view only; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

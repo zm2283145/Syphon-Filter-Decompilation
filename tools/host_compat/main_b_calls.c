@@ -385,7 +385,6 @@ void *sf_host_display_cameras(void);
 void *sf_host_display_cameras(void) { return SfData_8012D698; }
 void sub_8008BF10(int32_t index) { (void)index; main_b_calls++; }
 void sub_8008BFEC(int32_t index, int16_t id) { (void)index; (void)id; main_b_calls++; }
-void sub_800D7AEC(void *device, uint8_t *packet, int32_t port) { (void)device; (void)packet; (void)port; main_b_calls++; }
 void sub_800F6324(void) { main_b_calls++; }
 void SsInit(void) { main_b_calls++; }
 void SsSetTableSize(uint8_t *table, int16_t s_max, int16_t t_max) { (void)table; (void)s_max; (void)t_max; main_b_calls++; }
@@ -577,6 +576,13 @@ void sub_8004FBA0(int32_t owner, int32_t *position, int32_t radius, uint32_t col
     (void)a6;
     main_b_calls++;
 }
+
+/* Round 38 stand-ins */
+uint8_t SfData_80116564[6];
+int32_t PadGetState(int32_t port) { (void)port; main_b_calls++; return 0; }
+int32_t PadInfoMode(int32_t port, int32_t term, int32_t offs) { (void)port; (void)term; (void)offs; main_b_calls++; return 0; }
+int32_t PadSetActAlign(int32_t port, uint8_t *table) { (void)port; (void)table; main_b_calls++; return 0; }
+void PadSetAct(int32_t port, uint8_t *table, int32_t len) { (void)port; (void)table; (void)len; main_b_calls++; }
 
 /* Round 37 stand-ins */
 uint8_t SfByte_80116868[8];
