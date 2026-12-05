@@ -751,3 +751,6 @@ void sub_80040294(void) { main_b_calls++; }
 
 /* Round 35 stand-in kept last: earlier helpers use 'bone' as a parameter name. */
 uint8_t bone[4][4];
+
+/* Round 49 stand-ins */
+uint32_t dummyCobjInfo[5];

@@ -10920,6 +10920,18 @@
         "--dont-force-G0",
         "--absolute-externs=gCamera,gPlayerOffset"
       ]
+    },
+    {
+      "name": "_LOSPoint2Point",
+      "address": "0x8003A3C8",
+      "size": 1076,
+      "target_sha256": "17720695a768dfbd546d0eef88ffba5334f8e1fd8ddd70f8207dce10b21f63db",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gGabeSector"
+      ]
     }
   ],
   "external_functions": [
@@ -12059,11 +12071,6 @@
     {
       "name": "EGSHogGetBlockInfoFromHeader",
       "address": "0x800E0070",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "_LOSPoint2Point",
-      "address": "0x8003A3C8",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
@@ -18527,6 +18534,14 @@
       "access_width": 1,
       "identity_evidence": "Authored name: unnamed small-data static (prototype 0x8011015C) counting live active NPCs with nameMsgId bit 0 set; gp-relative byte read in NPCCreateGenerator",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "dummyCobjInfo",
+      "address": "0x80130CC0",
+      "prototype": "0x801312C0",
+      "size": 20,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

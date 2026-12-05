@@ -382,12 +382,6 @@ int32_t CdPosToInt(void * a0)
     args[0] = (uint32_t)(uintptr_t)a0;
     return (int32_t)(uintptr_t)sf_draft_call(0x800EDB24u, 1u, args);
 }
-int32_t _LOSPoint2Point(void * a0)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    return (int32_t)(uintptr_t)sf_draft_call(0x8003A3C8u, 1u, args);
-}
 void EGSMiscMemcpy(void * a0, void * a1, int32_t a2)
 {
     uint32_t args[3];

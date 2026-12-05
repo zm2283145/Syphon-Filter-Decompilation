@@ -10788,3 +10788,168 @@ uint8_t *ParticleHitGobj(int32_t chain, int32_t id, const int32_t *pos, const in
 #undef SF_HIT_PLAYER
 #undef SF_HIT_FRAME
 }
+
+/* 0x8003A3C8: _LOSPoint2Point (prototype MAP name). Point-to-point line-of-sight query: builds the segment context (origin, delta, midpoint, radius = half length + 0xF00) in the current gGabeSector, runs the collision walk (sub_80076C58, ignoring the source object when it is the 666 sentinel) and copies the hit flag, position, normal and info back to the request. Retail adds an optional window pass: WindowLOSLoop on the scratchpad stack, the window-hit flag from losWindowCount and a copy of dummyCobjInfo tagged with the first window object. The 16-byte stack slot below the context is unused in retail. gGabeSector is reached absolutely (--absolute-externs). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+int32_t _LOSPoint2Point(void *request)
+{
+    typedef struct SfLosVec {
+        int32_t x;
+        int32_t y;
+        int32_t z;
+        int32_t pad;
+    } SfLosVec;
+    typedef struct SfLosHitInfo {
+        uint32_t obj;
+        uint8_t kind;
+        uint8_t b05;
+        uint8_t b06;
+        uint8_t b07;
+        uint8_t b08;
+        uint8_t pad09[3];
+        uint32_t w0c;
+        uint32_t w10;
+    } SfLosHitInfo;
+    typedef struct SfLosRequest {
+        SfLosVec *from;
+        SfLosVec *to;
+        uint32_t from_obj;
+        uint32_t to_obj;
+        uint8_t opaque10[12];
+        uint8_t *no_hit;
+        SfLosVec *hit_pos;
+        SfLosVec *hit_normal;
+        SfLosHitInfo *hit_info;
+        uint8_t *window_hit;
+        SfLosHitInfo *window_info;
+    } SfLosRequest;
+    typedef struct SfLosContext {
+        int16_t sector;
+        uint8_t pad02[2];
+        uint32_t w04;
+        uint8_t want_none;
+        uint8_t opaque09[151];
+        uint32_t ignore;
+        uint32_t target;
+        uint8_t first;
+        uint8_t pad_a9[3];
+        SfLosVec from;
+        SfLosVec delta;
+        SfLosVec mid;
+        int32_t radius;
+        int32_t length;
+        int32_t half_length;
+        int32_t nearest;
+        uint8_t hit;
+        uint8_t pad_ed[3];
+        SfLosVec hit_pos;
+        SfLosVec hit_normal;
+        SfLosHitInfo hit_info;
+    } SfLosContext;
+#define SF_LOS_HALF(v) ((v) >= 0 ? (v) >> 1 : -(-(v) >> 1))
+#ifdef SF_PS1_MATCHING
+    extern int32_t sfLosWindowCount[] __asm__("losWindowCount");
+#define SF_LOS_WINDOW_COUNT sfLosWindowCount[0]
+#else
+    extern int32_t losWindowCount;
+#define SF_LOS_WINDOW_COUNT losWindowCount
+#endif
+    extern int32_t losWindowArray[];
+    extern SfLosHitInfo dummyCobjInfo;
+    extern int16_t gGabeSector;
+    extern void sub_80076C58();
+    extern void WindowLOSLoop(void *ctx);
+    SfLosRequest *r = (SfLosRequest *)request;
+    SfLosVec from;
+    SfLosVec delta;
+    SfLosVec half;
+    SfLosVec mid;
+    SfLosVec unused_view;
+    SfLosContext ctx;
+    int32_t length;
+    int32_t half_length;
+    SfLosContext *pctx;
+
+    (void)unused_view;
+    from = *r->from;
+    delta.x = r->to->x - r->from->x;
+    delta.y = r->to->y - r->from->y;
+    delta.z = r->to->z - r->from->z;
+    EGSMath_VectorModulus(&delta, &length);
+    half_length = SF_LOS_HALF(length);
+    half.x = SF_LOS_HALF(delta.x);
+    half.y = SF_LOS_HALF(delta.y);
+    half.z = SF_LOS_HALF(delta.z);
+    mid.x = from.x + half.x;
+    mid.y = from.y + half.y;
+    mid.z = from.z + half.z;
+    ctx.w04 = 0;
+    ctx.sector = gGabeSector;
+    ctx.want_none = r->hit_pos == 0;
+    ctx.from = from;
+    ctx.delta = delta;
+    ctx.mid = mid;
+    ctx.ignore = r->from_obj;
+    ctx.target = r->to_obj;
+    ctx.radius = half_length + 0xF00;
+    ctx.length = length;
+    ctx.half_length = half_length;
+    ctx.first = 1;
+    ctx.nearest = 0x7FFFFFFF;
+    ctx.hit = 0;
+    ctx.hit_pos = *r->to;
+    if (r->to_obj != 0) {
+        ctx.hit_info.obj = r->to_obj;
+        ctx.hit_info.kind = 2;
+        ctx.hit_info.b05 = 0;
+        ctx.hit_info.b06 = 0;
+        ctx.hit_info.b07 = 0;
+        ctx.hit_info.w0c = 0;
+        ctx.hit_info.b08 = 0;
+        ctx.hit_info.w10 = 0;
+    } else {
+        ctx.hit_info.obj = 0;
+        ctx.hit_info.kind = 0;
+        ctx.hit_info.b05 = 0;
+        ctx.hit_info.b06 = 0;
+        ctx.hit_info.b07 = 0;
+        ctx.hit_info.w0c = 0;
+        ctx.hit_info.b08 = 0;
+        ctx.hit_info.w10 = 0;
+    }
+    sub_80076C58((void *)&ctx, 0, r->from_obj == 666);
+    if (r->no_hit != 0) {
+        *r->no_hit = ctx.hit != 1;
+    }
+    if (r->hit_pos != 0) {
+        *r->hit_pos = ctx.hit_pos;
+        if (r->hit_normal != 0 && ctx.hit == 1) {
+            *r->hit_normal = ctx.hit_normal;
+        }
+        if (r->hit_info != 0) {
+            *r->hit_info = ctx.hit_info;
+        }
+    }
+    if (r->window_hit != 0 && r->window_info != 0) {
+        ctx.hit = 0;
+        ctx.hit_info.obj = 0;
+        ctx.hit_info.kind = 0;
+        ctx.hit_info.b05 = 0;
+        ctx.hit_info.b06 = 0;
+        ctx.hit_info.b07 = 0;
+        ctx.hit_info.w0c = 0;
+        ctx.hit_info.b08 = 0;
+        ctx.hit_info.w10 = 0;
+        pctx = &ctx;
+        SF_SPAD_CALL1(WindowLOSLoop, pctx);
+        *r->window_hit = SF_LOS_WINDOW_COUNT != 0;
+        {
+            SfLosHitInfo *dummy = &dummyCobjInfo;
+            dummy->kind = 2;
+            dummy->obj = (uint32_t)losWindowArray[0];
+            *r->window_info = *dummy;
+        }
+    }
+    return 0;
+#undef SF_LOS_HALF
+#undef SF_LOS_WINDOW_COUNT
+}
