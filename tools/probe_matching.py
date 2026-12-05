@@ -37,7 +37,8 @@ SAFE_COMPILER_FLAGS = frozenset({
     '-fcse-follow-jumps', '-fno-cse-follow-jumps',
 })
 BASE_COMPILER_FLAGS = SAFE_COMPILER_FLAGS | {'-quiet', '-mips1', '-mcpu=3000', '-msoft-float'}
-ASSEMBLER_FLAGS = frozenset({'-G0', '-G8', '--dont-force-G0', '--expand-div'})
+ASSEMBLER_FLAGS = frozenset({'-G0', '-G8', '--dont-force-G0', '--expand-div', '--absolute-la'})
+# maspsx_adapter --absolute-la: ASPSX < 2.80 la never uses GP; expand small-extern la absolutely.
 # maspsx_adapter --absolute-externs=NAME[,NAME...] (symbols the original reached with lui).
 ABSOLUTE_EXTERNS_FLAG = re.compile(r'--absolute-externs=[A-Za-z_][A-Za-z_0-9]*(?:,[A-Za-z_][A-Za-z_0-9]*)*')
 IDENTIFIER = re.compile(r'[A-Za-z_][A-Za-z_0-9]*\Z')

@@ -11,6 +11,7 @@ sys.path.insert(0,str(TOOL))
 import maspsx
 
 ABSOLUTE_EXTERNS=()
+ABSOLUTE_LA=False
 
 class ExternAwareProcessor(maspsx.MaspsxProcessor):
     def preprocess_lines(self):
@@ -46,6 +47,23 @@ class ExternAwareProcessor(maspsx.MaspsxProcessor):
                     if symbol in definitions and definitions[symbol]!=size:
                         raise ValueError('Extern/definition size conflict: '+symbol)
                 self.sdata_entries.setdefault(symbol,size)
+        if ABSOLUTE_LA and not self.gp_allow_la:
+            # ASPSX before 2.80 never selects GP addressing for la (maspsx
+            # gp_allow_la), but GNU as would from the small .extern size. Spell
+            # out its absolute expansion for plain small-extern la operands.
+            sized={symbol for symbol,size in externs.items() if 0<size<=self.sdata_limit}
+            lines=[];reorder=True
+            for line in self.lines:
+                text=maspsx.strip_comments(line).strip()
+                if text in ('.set\tnoreorder','.set noreorder'):reorder=False
+                elif text in ('.set\treorder','.set reorder'):reorder=True
+                match=re.fullmatch(r'la\s+(\$[0-9a-z]+)\s*,\s*([A-Za-z_.$][A-Za-z_0-9.$]*)',text)
+                if match and match[2] in sized:
+                    if not reorder:raise ValueError('Unsupported noreorder la: '+text)
+                    lines+=[f'lui\t{match[1]},%hi({match[2]})',f'addiu\t{match[1]},{match[1]},%lo({match[2]})']
+                    continue
+                lines.append(line)
+            self.lines=lines
         # Pinned _uses_gp understands symbol+N and symbol+-N, but not symbol-N.
         # Fail closed for that unresolved small-extern shape, rather than
         # silently emitting a store with the same load-delay defect.
@@ -69,7 +87,10 @@ class ExternAwareProcessor(maspsx.MaspsxProcessor):
                     raise ValueError('Unsupported small-extern operand form: '+operand)
 
 def main():
-    global ABSOLUTE_EXTERNS
+    global ABSOLUTE_EXTERNS,ABSOLUTE_LA
+    if '--absolute-la' in sys.argv:
+        sys.argv.remove('--absolute-la')
+        ABSOLUTE_LA=True
     for arg in list(sys.argv):
         if arg.startswith('--absolute-externs='):
             sys.argv.remove(arg)

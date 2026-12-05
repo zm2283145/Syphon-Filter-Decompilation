@@ -154,3 +154,25 @@ def test_unsupported_small_operand_spellings_fail_closed(operand):
     _,result=assemble(directory,asm,'extern_context',8,check=False)
     assert result.returncode!=0 and 'Unsupported small-extern' in result.stderr
     ROWS.append({'fixture':operand,'status':'rejected_unsupported_shape'})
+
+def test_absolute_la_spells_out_aspsx_expansion():
+    directory=OUT/'adapter_regression'/'absolute_la'
+    directory.mkdir(parents=True,exist_ok=True)
+    asm=directory/'fixture.s'
+    asm.write_text('.extern fixture_state,4\n.text\n.align 2\n.globl independent_store\n.ent independent_store\nindependent_store:\n\tla\t$2,fixture_state\n\tj\t$31\n\tnop\n.end independent_store\n')
+    words={}
+    for flags in ([],['--absolute-la']):
+        obj=directory/('abs.o' if flags else 'gp.o')
+        with asm.open('rb') as stream:
+            result=subprocess.run([sys.executable,str(ROOT/'tools/maspsx_adapter.py'),'--aspsx-version=2.77','--run-assembler','-G8','--dont-force-G0',*flags,'-o',str(obj)],cwd=ROOT,stdin=stream,capture_output=True,text=True)
+        assert result.returncode==0,result.stderr
+        ld=directory/(obj.stem+'.ld');elf=directory/(obj.stem+'.elf')
+        ld.write_text(f'PROVIDE(fixture_state = 0x{GP+0x100:08X});\n_gp = 0x{GP:08X};\nSECTIONS {{ .text 0x{ENTRY:08X} : SUBALIGN(4) {{ *(.text) }} /DISCARD/ : {{ *(.reginfo) *(.MIPS.abiflags) *(.comment) *(.note*) }} }}\n')
+        subprocess.run(['mipsel-linux-gnu-ld','-T',str(ld),'-e','independent_store','-o',str(elf),str(obj)],cwd=ROOT,check=True,capture_output=True)
+        code=function_bytes(elf,'independent_store')
+        words[bool(flags)]=[int.from_bytes(code[i:i+4],'little') for i in range(0,len(code),4)]
+    assert words[False][0]==0x27820000|0x100
+    address=GP+0x100
+    assert words[True][0]==0x3C020000|((address+0x8000)>>16)&0xFFFF
+    assert 0x24420000|(address&0xFFFF) in words[True] and all(w>>16!=0x2782 for w in words[True])
+    ROWS.append({'fixture':'absolute_la','status':'GP by default; absolute lui/addiu with --absolute-la'})

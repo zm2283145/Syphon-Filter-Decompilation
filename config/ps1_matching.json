@@ -10831,6 +10831,19 @@
         "size": 168,
         "target_sha256": "49f43b48498d3495665f5ff81b6b240cd55e3ba59ee37b52dc3a18d61f8ec12d"
       }
+    },
+    {
+      "name": "NPCGobjInit",
+      "address": "0x8005805C",
+      "size": 2124,
+      "target_sha256": "aa73bcdc699c41dd72a95183eff0d863c1b17e4c5d028d12040e0a62ac177572",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo",
+        "--absolute-la"
+      ]
     }
   ],
   "external_functions": [

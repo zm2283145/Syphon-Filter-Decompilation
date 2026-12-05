@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "1dc8c1be2ca23bb95bd75aaf006a5268559f94edd37a2a8a7d93895016d4cca5",
+  "source_digest": "76f1e258e944c2a8ab5ad2d5a7e166456f49d0c41b997454eedfbd1a20986d95",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -15973,12 +15973,29 @@
         "compiled_sha256": "49f43b48498d3495665f5ff81b6b240cd55e3ba59ee37b52dc3a18d61f8ec12d",
         "exact": true
       }
+    },
+    {
+      "name": "NPCGobjInit",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo",
+        "--absolute-la"
+      ],
+      "address": "0x8005805C",
+      "target_size": 2124,
+      "compiled_size": 2124,
+      "compiled_sha256": "aa73bcdc699c41dd72a95183eff0d863c1b17e4c5d028d12040e0a62ac177572",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "1dc8c1be2ca23bb95bd75aaf006a5268559f94edd37a2a8a7d93895016d4cca5",
+    "source_digest": "76f1e258e944c2a8ab5ad2d5a7e166456f49d0c41b997454eedfbd1a20986d95",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
@@ -24202,10 +24219,10 @@
       "maspsx_commit": "2ef6e9cdd32a08d63955bd1982cb07d2c9e912fc",
       "worker": {
         "overlay_matching.py": "52ec96bf62d526aaef9d47db5190b6bc4e11f79e0f7339312e9dc3d6e11368c9",
-        "matching.py": "a2a2f6ef7c46daf9fab4b04ea40468a2944507bcb5ac6caa388664f8534dbc73",
+        "matching.py": "8c1646984d76ec7e30e65e903327e56f8b5225fe4cfda37f7467585879dced3e",
         "matching_cache.py": "2fe72a14c102cabbc36b9fd018f8c54592f9752682d3e45a592bedaf21853fca",
         "elf32.py": "9d7b9609bd332f61aceaf1bcf42b4a312b2a4837a5723bc0848b96f3820b9b2c",
-        "maspsx_adapter.py": "6c329b1d1831509e3aa9bb8112c20f88246d8480cd634663c7cff71567fbca30"
+        "maspsx_adapter.py": "fc99175353a12fb94ccbaaea635447e8ac073814c9d086a5cef8aad73b62e48d"
       }
     },
     "functions": [

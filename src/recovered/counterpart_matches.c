@@ -9755,3 +9755,243 @@ void ELEVATORObjDispatch(uint8_t *message)
 #undef SF_EL_TYPE
 #undef SF_EL_RECORD
 }
+
+/* 0x8005805C: NPCGobjInit (prototype MAP name). Initialises an NPC game object: path start point and spawn position from pathInfo, armor for player-linked or flagged records, weapon reaction and CAS mode from gWeaponInfo, linked-object voice/flag rules, awareness level from record flags and the level-specific NPC IDs. Retail passes &pathInfo with an absolute lui/addiu (ASPSX 2.77 la), modelled by the adapter --absolute-la flag; gameObjectsInfo is reached absolutely (--absolute-externs). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void NPCGobjInit(uint8_t *gobj)
+{
+    typedef struct SfNgNpc {
+        int32_t dir[3];
+        uint8_t pad_0c[20];
+        uint32_t flags;
+        int32_t word_24;
+        uint8_t pad_28[4];
+        int16_t half_2c;
+        uint8_t pad_2e[2];
+        int16_t half_30;
+        int16_t floor_y;
+        int16_t half_34;
+        int16_t half_36;
+        int16_t reaction;
+        uint8_t pad_3a[2];
+        int32_t cas_action;
+        uint8_t pad_40;
+        uint8_t byte_41;
+        uint8_t byte_42;
+        uint8_t cur_point;
+        uint8_t byte_44;
+        uint8_t byte_45;
+        uint8_t byte_46;
+        uint8_t kind;
+        uint8_t awareness;
+        uint8_t byte_49;
+        uint8_t byte_4a;
+        uint8_t path_flags;
+        uint8_t byte_4c;
+        uint8_t pad_4d[3];
+        uint8_t xa_timer;
+        uint8_t pad_51;
+        uint8_t voice;
+        uint8_t byte_53;
+        uint8_t byte_54;
+    } SfNgNpc;
+    typedef struct SfNgFrame { uint8_t pad_00[20]; int32_t x, y, z, relative; } SfNgFrame;
+    typedef struct SfNgAnim { uint8_t pad_00[11]; uint8_t flags; SfNgFrame *frame; } SfNgAnim;
+    typedef struct SfNgHealth { uint8_t pad_0[6]; int16_t armor; } SfNgHealth;
+    typedef struct SfNgGobj {
+        uint8_t pad_00[2];
+        int16_t id;
+        uint8_t pad_04[4];
+        SfNgAnim *anim;
+        uint8_t pad_0c[12];
+        SfNgHealth *health;
+        SfNgNpc *npc;
+        uint8_t pad_20[2];
+        uint8_t npc_state;
+        uint8_t flags;
+    } SfNgGobj;
+    typedef struct SfNgRecord { int32_t model; uint8_t pad_04[20]; int32_t t[3]; int32_t flags; uint8_t pad_28[8]; int32_t ref; SfNgGobj *runtime; uint8_t pad_38[20]; } SfNgRecord;
+    typedef struct SfNgModel { int16_t type; uint8_t pad_02[18]; } SfNgModel;
+    typedef struct SfNgPath { int16_t x, y, z; uint8_t flags; } SfNgPath;
+    typedef struct SfNgWpn { uint8_t pad_0[9]; uint8_t reaction; uint8_t pad_a[2]; uint32_t flags; uint8_t pad_10[16]; } SfNgWpn;
+    extern uint8_t *pathInfo;
+    extern int32_t LevelGetPathInfo(int32_t index, int32_t *first, int32_t *second);
+    extern void NPCUninitSlot(uint8_t *slot);
+    extern void PlayerCASInit(uint8_t *gobj, int32_t mode);
+    extern void NPCSetAwarenessLevel(uint8_t *npc, int32_t level, int32_t mode, int32_t force);
+    extern void LevelSetLevelSpecificNpcID(int16_t id);
+    extern void LevelSetLevelSpecificNpcID2(int16_t id);
+    extern int rand(void);
+#ifdef SF_PS1_MATCHING
+    extern SfNgRecord *sfNgObjects __asm__("gameObjectsInfo");
+    extern SfNgModel *sfNgModels[] __asm__("gameObjectsModelInfo");
+    extern int32_t sfNgPlayer[] __asm__("gPlayerOffset");
+    extern int16_t sfNgLevel[] __asm__("gSysInfo");
+    extern SfNgWpn sfNgWpn[] __asm__("gWeaponInfo");
+    extern int32_t sfNgPathInfo[] __asm__("pathInfo");
+#define SF_NG_PATH_ADDR sfNgPathInfo
+#define SF_NG_OBJECTS sfNgObjects
+#define SF_NG_MODELS sfNgModels[0]
+#define SF_NG_PLAYER sfNgPlayer[0]
+#define SF_NG_LEVEL sfNgLevel[0]
+#define SF_NG_WPN sfNgWpn
+#else
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+    extern SfLevelModelRecord20 *gameObjectsModelInfo;
+    extern uint16_t gSysInfo[];
+    extern uint8_t gWeaponInfo[];
+#define SF_NG_OBJECTS ((SfNgRecord *)(void *)gameObjectsInfo)
+#define SF_NG_MODELS ((SfNgModel *)(void *)gameObjectsModelInfo)
+#define SF_NG_PLAYER gPlayerOffset
+#define SF_NG_LEVEL ((int16_t)gSysInfo[0])
+#define SF_NG_WPN ((SfNgWpn *)(void *)gWeaponInfo)
+#define SF_NG_PATH_ADDR ((int32_t *)(void *)&pathInfo)
+#endif
+#define SF_NG_PATH ((SfNgPath *)pathInfo)
+#define SF_NG_RECORD(i) (&SF_NG_OBJECTS[i])
+#define SF_NG_TYPE(i) ((i) != 666 ? SF_NG_MODELS[SF_NG_RECORD(i)->model].type : 666)
+#define SF_NG_INDEX(r) (((uint8_t *)(r))[36] != 0 ? ((uint8_t *)(r))[36] \
+    : ((*(uint32_t *)((uint8_t *)(r) + 36) & 0x3000) == 0x1000 ? 19 \
+    : ((*(uint32_t *)((uint8_t *)(r) + 36) & 0x3000) == 0x2000 ? 20 : 0)))
+#define g ((SfNgGobj *)gobj)
+    struct { int32_t x, y, z, pad; } pos;
+    SfNgNpc *npc;
+    SfNgGobj *ref;
+    int32_t start;
+    int32_t refId;
+    int32_t type;
+    int32_t level;
+    int32_t reaction;
+    int32_t w;
+    uint8_t kind;
+
+    npc = g->npc;
+    g->npc_state = 2;
+    npc->cur_point = 255;
+    npc->byte_49 = 255;
+    npc->byte_4c = 20;
+    npc->half_2c = 2400;
+    npc->flags = 0;
+    npc->byte_44 = 0;
+    npc->dir[2] = 0;
+    npc->dir[1] = 0;
+    npc->dir[0] = 0;
+    npc->byte_46 = 5;
+    LevelGetPathInfo(g->id, &start, SF_NG_PATH_ADDR);
+    if (pathInfo == 0) {
+        start = 99;
+    } else if (start < 0) {
+        start = 2;
+    } else if (start >= 99) {
+        start = 98;
+    }
+    npc->kind = start;
+    npc->awareness = 0;
+    npc->half_34 = 100;
+    npc->half_36 = 0;
+    npc->byte_4a = 0;
+    npc->byte_53 = 0;
+    npc->byte_54 = 0;
+    if (SF_NG_LEVEL < 7) {
+        npc->voice = 0;
+    } else {
+        npc->voice = 1;
+    }
+    w = SF_NG_INDEX(SF_NG_RECORD(g->id));
+    reaction = SF_NG_WPN[w].reaction;
+    npc->byte_41 = 0;
+    npc->word_24 = 0;
+    npc->reaction = reaction;
+    if (g->id == SF_NG_PLAYER || (SF_NG_RECORD(g->id)->flags & 0x4000)) {
+        if (SF_NG_TYPE(g->id) != 2) {
+            g->health->armor = 600;
+        } else {
+            g->health->armor = 2400;
+        }
+    }
+    npc->byte_45 = 0;
+    npc->half_30 = 0;
+    npc->byte_42 = 0;
+    npc->flags |= 0x800;
+    NPCUninitSlot(gobj);
+    pos.x = SF_NG_PATH->x;
+    pos.y = SF_NG_PATH->y;
+    pos.z = SF_NG_PATH->z;
+    SF_NG_RECORD(g->id)->t[0] = pos.x;
+    SF_NG_RECORD(g->id)->t[1] = -pos.y;
+    SF_NG_RECORD(g->id)->t[2] = pos.z;
+    if (g->anim->frame->relative == 0) {
+        g->anim->frame->x = pos.x;
+        g->anim->frame->y = -pos.y;
+        g->anim->frame->z = pos.z;
+    } else {
+        EGSFrameSetPosition((SfFrame *)(void *)g->anim->frame, 0, (const SfVector3 *)(void *)&pos);
+    }
+    EGSFrameUpdateHierarchy(g->anim->frame);
+    npc->floor_y = pos.y;
+    npc->path_flags = SF_NG_PATH->flags >> 4;
+    g->anim->flags &= ~0x20;
+    if ((SF_NG_RECORD(g->id)->flags & 0x8000) && SF_NG_TYPE(g->id) != 92) {
+        g->flags |= 2;
+    } else {
+        g->flags &= ~2;
+    }
+    npc->xa_timer = rand() | 0xC0;
+    if (SF_NG_TYPE(g->id) != 60) {
+        PlayerCASInit(gobj, (SF_NG_WPN[SF_NG_INDEX(SF_NG_RECORD(g->id))].flags >> 3) & 7);
+    }
+    npc->cas_action = 0;
+    refId = SF_NG_RECORD(g->id)->ref;
+    if (refId >= 0 && (ref = SF_NG_RECORD(refId)->runtime) != 0) {
+        type = SF_NG_TYPE(ref->id);
+        if (type == 46) {
+            npc->kind = 0;
+            npc->voice = 12;
+            npc->flags |= 8;
+        } else if (g->npc->kind != 2 && (type == 55 || type == 44 || type == 61 || type == 33)) {
+            npc->flags |= 0x1000000;
+        }
+    }
+    kind = npc->kind;
+    if (kind < 2) {
+        npc->kind = kind + 98;
+        npc->flags |= 1;
+        NPCSetAwarenessLevel(gobj, 2, 1, 0);
+        if (!(g->npc->kind & 1) && SF_NG_LEVEL == 0 && !(npc->flags & 8)) {
+            npc->voice = 2;
+        }
+    } else {
+        if (kind == 3) {
+            npc->kind = 90;
+            LevelSetLevelSpecificNpcID(g->id);
+        }
+        if (npc->kind == 4) {
+            npc->kind = 91;
+            LevelSetLevelSpecificNpcID2(g->id);
+        }
+        level = (SF_NG_RECORD(g->id)->flags & 0x300) >> 8;
+        if (level >= 2) {
+            NPCSetAwarenessLevel(gobj, level - 1, 1, 0);
+        }
+    }
+    if ((SF_NG_LEVEL == 11 || SF_NG_LEVEL == 12) && SF_NG_TYPE(g->id) == 92) {
+        npc->voice = 10;
+    }
+    if (SF_NG_TYPE(g->id) == 101) {
+        npc->voice = 11;
+        if (SF_NG_LEVEL != 13) {
+            npc->flags |= 0x8000000;
+            npc->flags |= 0x20000000;
+        }
+    }
+#undef g
+#undef SF_NG_INDEX
+#undef SF_NG_TYPE
+#undef SF_NG_RECORD
+#undef SF_NG_PATH
+#undef SF_NG_WPN
+#undef SF_NG_PATH_ADDR
+#undef SF_NG_LEVEL
+#undef SF_NG_PLAYER
+#undef SF_NG_MODELS
+#undef SF_NG_OBJECTS
+}
