@@ -8006,7 +8006,7 @@ void SysPlayMovie(uint8_t *info)
 #define SF_MOVIE_SPRINTF(out, format, a, b) sf_host_sprintf6(out, format, (uint32_t)(uintptr_t)(a), (uint32_t)(uintptr_t)(b), 0, 0)
 #endif
     extern void EGSDisplayTextOverMovies(uint8_t on);
-    extern void sub_800405F4(int32_t a, int32_t b);
+    extern void InterfaceWeaponSelect(uint8_t held, int32_t dir);
     extern int32_t StreamLock(void);
     extern int32_t SysSoundIsXAPlaying(void);
     extern void SysStopXA(void);
@@ -8035,7 +8035,7 @@ void SysPlayMovie(uint8_t *info)
 
     err = 5;
     EGSDisplayTextOverMovies(0);
-    sub_800405F4(0, 0);
+    InterfaceWeaponSelect(0, 0);
     buf = sf_upstream_heap_boundary;
     if (!(uint8_t)StreamLock()) {
         if ((uint8_t)SysSoundIsXAPlaying()) {
@@ -8253,7 +8253,7 @@ int32_t TargetViewConeCheck(int32_t id, SfFixVector3 *from, SfFixVector3 *dir, i
 #undef sfConeCurrent
 }
 
-/* 0x800258B4: PlayerChangeWpnCAS (prototype and demo MAP name). Weapon-change action callback: releases an active taser on the player (sub_80046A74, demo MAP WeaponTaser), then for the holster action (37) clears the weapon selection (sub_800405F4, InterfaceWeaponSelect), drops the flashlight (sub_80024190), swaps the weapon model and requests the draw action for the weapon hold type (38, 39, 40 or 41; the kind-21 weapon also drives its owner action 43 and relights the flashlight). For the sniper exit action (52) it leaves sniper mode when it is on, clears the zoom state and reselects the weapon. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x800258B4: PlayerChangeWpnCAS (prototype and demo MAP name). Weapon-change action callback: releases an active taser on the player (sub_80046A74, demo MAP WeaponTaser), then for the holster action (37) clears the weapon selection (InterfaceWeaponSelect), drops the flashlight (sub_80024190), swaps the weapon model and requests the draw action for the weapon hold type (38, 39, 40 or 41; the kind-21 weapon also drives its owner action 43 and relights the flashlight). For the sniper exit action (52) it leaves sniper mode when it is on, clears the zoom state and reselects the weapon. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void PlayerChangeWpnCAS(int16_t id, int32_t action)
 {
     typedef struct SfWpnGobj { uint8_t pad_0[2]; int16_t owner; uint8_t pad_4[12]; uint32_t *flags; } SfWpnGobj;
@@ -8281,7 +8281,7 @@ void PlayerChangeWpnCAS(int16_t id, int32_t action)
     extern int32_t SfWord_80127DA0;
     extern void sub_80046A74(SfWpnGobj *obj, int32_t arg);
     extern uint8_t SniperSetMode(uint8_t on);
-    extern void sub_800405F4(int32_t a, int32_t b);
+    extern void InterfaceWeaponSelect(uint8_t held, int32_t dir);
     extern void sub_80024190(int32_t on);
     extern void WeaponReplace(uint8_t *gobj);
     extern void CASRequestAction(int32_t id, int32_t action);
@@ -8305,12 +8305,12 @@ void PlayerChangeWpnCAS(int16_t id, int32_t action)
                 SniperSetMode(0);
             }
             SfWord_80127DA0 = 0;
-            sub_800405F4(1, 0);
+            InterfaceWeaponSelect(1, 0);
         }
         }
     } else {
         if (id == gPlayerOffset) {
-            sub_800405F4(0, 0);
+            InterfaceWeaponSelect(0, 0);
             if (gPlayerFlashlight != 0) {
                 sub_80024190(0);
             }
@@ -12005,5 +12005,276 @@ void DamageGobjCAS(int16_t id, int32_t action)
         }
         health->by = -1;
         health->from = -1;
+    }
+}
+
+/* 0x80078254: iLOSGeometry_IsIntersectPoint2CoplanarAnimFace (prototype MAP name). Tests whether a point lying in an animated face's plane is inside the face: drops the normal's major axis to project the point and the face corners to 2D, then checks the point against each edge, using either the octagonal length estimate (when SfLosQuickLength, AUTHORED name for byte 0x80116061, is set) or EGSMath_VectorModulus for the edge length and the tolerance. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+uint8_t iLOSGeometry_IsIntersectPoint2CoplanarAnimFace(int32_t *point, void *face_view, int32_t tolerance)
+{
+    typedef struct SfLosFaceVec {
+        int32_t x;
+        int32_t y;
+        int32_t z;
+        int32_t pad;
+    } SfLosFaceVec;
+    typedef struct SfLosFaceVertex {
+        int16_t x;
+        int16_t y;
+        int16_t z;
+        int16_t pad;
+    } SfLosFaceVertex;
+    typedef struct SfLosFace {
+        int32_t count;
+        int32_t pad04;
+        SfLosFaceVertex *normal;
+        SfLosFaceVertex normal_buffer;
+        SfLosFaceVertex *vertex[4];
+    } SfLosFace;
+#define SF_LOS_OCTAGON_LENGTH(out, ex, ez)          \
+    {                                               \
+        int32_t sf_ax = (ex) >= 0 ? (ex) : -(ex);   \
+        int32_t sf_az = (ez) >= 0 ? (ez) : -(ez);   \
+        int32_t sf_sum = sf_ax + sf_az;             \
+        int32_t sf_gap = sf_ax - sf_az;             \
+        int32_t sf_half = sf_sum >> 1;              \
+        int32_t sf_quarter = sf_sum >> 2;           \
+        if (sf_gap < 0)                             \
+            sf_gap = sf_az - sf_ax;                 \
+        if (sf_gap < sf_half)                       \
+            sf_sum -= sf_quarter;                   \
+        else if (sf_gap <= sf_half + sf_quarter)    \
+            sf_sum -= sf_sum >> 3;                  \
+        out = sf_sum;                               \
+    }
+    extern uint8_t SfLosQuickLength;
+    SfLosFace *face = (SfLosFace *)face_view;
+    SfLosFaceVec flat;
+    SfLosFaceVec corner[4];
+    SfLosFaceVec edge;
+    SfLosFaceVec offset;
+    SfLosFaceVec length;
+    SfLosFaceVertex *normal;
+    SfLosFaceVertex **vertex;
+    int32_t count;
+    int32_t nx;
+    int32_t ny;
+    int32_t nz;
+    int32_t major;
+    int32_t i;
+    int32_t next;
+    int32_t quick;
+
+    normal = face->normal;
+    count = face->count;
+    nx = normal->x >= 0 ? normal->x : -normal->x;
+    ny = normal->y >= 0 ? normal->y : -normal->y;
+    nz = normal->z >= 0 ? normal->z : -normal->z;
+    vertex = face->vertex;
+    major = nx < (ny < nz ? nz : ny) ? (ny < nz ? nz : ny) : nx;
+    if (major == nx) {
+        if (normal->x >= 0) {
+            flat.x = point[2];
+            flat.z = point[1];
+            for (i = 0; i < count; i++) {
+                corner[i].x = vertex[i]->z;
+                corner[i].z = vertex[i]->y;
+            }
+        } else {
+            flat.x = point[1];
+            flat.z = point[2];
+            for (i = 0; i < count; i++) {
+                corner[i].x = vertex[i]->y;
+                corner[i].z = vertex[i]->z;
+            }
+        }
+    } else if (major == ny) {
+        if (normal->y >= 0) {
+            flat.x = point[0];
+            flat.z = point[2];
+            for (i = 0; i < count; i++) {
+                corner[i].x = vertex[i]->x;
+                corner[i].z = vertex[i]->z;
+            }
+        } else {
+            flat.x = point[2];
+            flat.z = point[0];
+            for (i = 0; i < count; i++) {
+                corner[i].x = vertex[i]->z;
+                corner[i].z = vertex[i]->x;
+            }
+        }
+    } else {
+        if (normal->z >= 0) {
+            flat.x = point[1];
+            flat.z = point[0];
+            for (i = 0; i < count; i++) {
+                corner[i].x = vertex[i]->y;
+                corner[i].z = vertex[i]->x;
+            }
+        } else {
+            flat.x = point[0];
+            flat.z = point[1];
+            for (i = 0; i < count; i++) {
+                corner[i].x = vertex[i]->x;
+                corner[i].z = vertex[i]->y;
+            }
+        }
+    }
+    i = 0;
+    if (count > 0) do {
+        next = i + 1;
+        if (next == count)
+            next = 0;
+        edge.x = corner[i].z - corner[next].z;
+        edge.y = 0;
+        edge.z = corner[next].x - corner[i].x;
+        if (SfLosQuickLength != 0) {
+            SF_LOS_OCTAGON_LENGTH(quick, edge.x, edge.z);
+            if (quick < 2)
+                length.x = 1;
+            else
+                SF_LOS_OCTAGON_LENGTH(length.x, edge.x, edge.z);
+        } else {
+            EGSMath_VectorModulus(&edge, &length.x);
+            length.x = length.x > 0 ? length.x : 1;
+        }
+        offset.x = flat.x - corner[i].x;
+        offset.z = flat.z - corner[i].z;
+        length.y = offset.x * edge.x + offset.z * edge.z;
+        if (length.y > tolerance * length.x)
+            return 0;
+    } while (++i < count);
+    return 1;
+#undef SF_LOS_OCTAGON_LENGTH
+}
+
+/* 0x800405F4: InterfaceWeaponSelect (prototype MAP name). Weapon-select strip handler: while the select button is held it saves the joystick mode, builds and shows the selection boxes and lines, hides the current weapon icon, scrolls the seven strip entries and steps the weapon with WeaponSelect; on release it removes the strip and either reselects, or reloads and requests the draw action (37) when the weapon was moved, then restores the joystick mode. The hold counter, saved mode, moved flag, shown weapon and strip/box/line/icon views are AUTHORED names; SfWeaponStripMultis is a second access view of sf_ui_groups. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void InterfaceWeaponSelect(uint8_t held, int32_t dir)
+{
+    extern int32_t SfWeaponSelectHoldCount;
+    extern int32_t SfWeaponSelectSavedJoyMode;
+    extern uint8_t SfWeaponSelectMoved;
+    extern int32_t SfWeaponShownWeapon;
+    extern int32_t SfInterfaceMode;
+    extern int32_t gInterfaceCurrentMode[1];
+    extern void *gInterfaceWindow;
+    extern uint8_t *gObjPlayer;
+    extern int32_t gPlayerOffset;
+    extern int32_t gCurrentWeapon[];
+    extern uint16_t SfWeaponRoundsStringId;
+    extern uint32_t SfWeaponSelectBoxes[];
+    extern uint32_t SfWeaponSelectLines[];
+    extern SfSpriteMulti SfWeaponIconMultis[];
+    extern char SfWeaponSelectBlankText[];
+    extern SfSpriteMulti SfWeaponStripMultis[];
+    extern void WeaponSelect(uint8_t *gobj, int32_t weapon, int32_t quiet);
+    extern void InterfaceWeaponDisplayUpdate(void);
+    extern int32_t WeaponReload(int32_t weapon);
+    extern void CASRequestAction(int32_t id, int32_t action);
+    extern int32_t TextReplaceString(uint16_t id, char *text);
+    extern void sub_80040548(int32_t weapon, int32_t dir);
+    extern void sub_800404D0(void);
+    int32_t weapon;
+    int32_t step;
+    int32_t i;
+    uint8_t sprite;
+    int16_t x;
+
+    if (held) {
+        if (SfWeaponSelectHoldCount == -5) {
+            SfWeaponSelectSavedJoyMode = GameSysJoystickSetMode(6);
+        } else if (GameSysJoystickGetMode() != 6) {
+            SfWeaponSelectSavedJoyMode = GameSysJoystickGetMode();
+            GameSysJoystickSetMode(6);
+        }
+    }
+    if (SfInterfaceMode != 1 || gInterfaceCurrentMode[0] != 1) {
+        if (!held) {
+            if (SfWeaponSelectHoldCount >= -4) {
+                WeaponSelect(gObjPlayer, 27, 0);
+                SfWeaponShownWeapon = gCurrentWeapon[0];
+                InterfaceWeaponDisplayUpdate();
+                SfWeaponSelectHoldCount = -5;
+                if (SfWeaponSelectSavedJoyMode != 6)
+                    SfWeaponSelectSavedJoyMode = GameSysJoystickSetMode(SfWeaponSelectSavedJoyMode);
+            }
+        } else if (SfWeaponSelectHoldCount < 0) {
+            SfWeaponSelectHoldCount++;
+        }
+        return;
+    }
+    if (dir != 0 && !SfWeaponSelectMoved) {
+        if (SfWeaponSelectHoldCount < 0)
+            goto done;
+        SfWeaponSelectMoved = 1;
+    }
+    if (SfWeaponSelectHoldCount >= 0) {
+        if (held) {
+            if (SfWeaponSelectHoldCount == 0) {
+                EGSDisplayBuildLineF((uint32_t)(uintptr_t)&SfWeaponSelectLines[0], 0x808080, 0xFFA4FF38, 0xFFA400C8);
+                EGSDisplayBuildLineF((uint32_t)(uintptr_t)&SfWeaponSelectLines[6], 0x808080, 0xFFBCFF38, 0xFFBC00C8);
+                EGSDisplayBuildPoly4F((uint32_t)(uintptr_t)&SfWeaponSelectBoxes[0], 0x503028, 0xFFA6FF38, 0xFFA600C8, 0xFFBBFF38, 0xFFBB00C8);
+                EGSDisplayBuildPoly4F((uint32_t)(uintptr_t)&SfWeaponSelectBoxes[9], 0x503028, 0xFFA3FFCF, 0xFFA30031, 0xFFBEFFCF, 0xFFBE0031);
+                ((uint8_t *)SfWeaponSelectBoxes)[15] |= 2;
+                ((uint8_t *)SfWeaponSelectBoxes)[51] |= 2;
+                EGSDisplayAddPoly((SfDisplayView *)gInterfaceWindow, &SfWeaponSelectBoxes[0]);
+                EGSDisplayAddPoly((SfDisplayView *)gInterfaceWindow, &SfWeaponSelectBoxes[9]);
+                EGSDisplayAddPoly((SfDisplayView *)gInterfaceWindow, &SfWeaponSelectLines[0]);
+                EGSDisplayAddPoly((SfDisplayView *)gInterfaceWindow, &SfWeaponSelectLines[6]);
+                weapon = gCurrentWeapon[0];
+                SpriteHideMulti((uint32_t)(uintptr_t)gInterfaceWindow, &SfWeaponIconMultis[sf_ui_weapon_view[weapon << 5]]);
+                sub_80040328(weapon);
+                SfWeaponRoundsStringId = TextReplaceString(SfWeaponRoundsStringId, SfWeaponSelectBlankText);
+            }
+            x = SfWeaponStripMultis[3].x;
+            if (x != 0) {
+                step = x;
+                if ((uint32_t)(x + 32) > 64)
+                    step >>= 2;
+                else
+                    step >>= 1;
+                if (step == 0) {
+                    step = -1;
+                    if (SfWeaponStripMultis[3].x > 0)
+                        step = 1;
+                }
+                for (i = 0; i < 7; i++)
+                    sf_ui_multi_set_xy(&sf_ui_groups[i], SfWeaponStripMultis[i].x - step, -80);
+            }
+            if (dir != 0) {
+                sub_80040548(gCurrentWeapon[0], dir);
+                for (i = dir; i > 0; i--)
+                    WeaponSelect(gObjPlayer, 27, 1);
+                for (; i < 0; i++)
+                    WeaponSelect(gObjPlayer, 28, 1);
+            }
+        } else if (SfWeaponSelectHoldCount > 0) {
+            sprite = sf_ui_weapon_view[gCurrentWeapon[0] << 5];
+            sub_800404D0();
+            EGSDisplayDeletePoly((SfDisplayView *)gInterfaceWindow, &SfWeaponSelectBoxes[0]);
+            EGSDisplayDeletePoly((SfDisplayView *)gInterfaceWindow, &SfWeaponSelectBoxes[9]);
+            EGSDisplayDeletePoly((SfDisplayView *)gInterfaceWindow, &SfWeaponSelectLines[0]);
+            EGSDisplayDeletePoly((SfDisplayView *)gInterfaceWindow, &SfWeaponSelectLines[6]);
+            sf_ui_multi_show((uint32_t)(uintptr_t)gInterfaceWindow, (SfUiMulti *)&SfWeaponIconMultis[sprite]);
+        }
+    }
+done:
+    if (held) {
+        SfWeaponSelectHoldCount++;
+        return;
+    }
+    if (SfWeaponSelectHoldCount >= -4) {
+        if (SfWeaponSelectHoldCount < 2 && !SfWeaponSelectMoved) {
+            WeaponSelect(gObjPlayer, 27, 0);
+        } else if (SfWeaponSelectMoved) {
+            WeaponReload(gCurrentWeapon[0]);
+            CASRequestAction(gPlayerOffset, 37);
+        }
+        SfWeaponSelectHoldCount = -5;
+        SfWeaponSelectMoved = 0;
+        SfWeaponShownWeapon = gCurrentWeapon[0];
+        InterfaceWeaponDisplayUpdate();
+        if (SfWeaponSelectSavedJoyMode != 6)
+            SfWeaponSelectSavedJoyMode = GameSysJoystickSetMode(SfWeaponSelectSavedJoyMode);
     }
 }

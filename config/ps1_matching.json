@@ -11026,6 +11026,29 @@
         "--dont-force-G0",
         "--absolute-externs=gameObjectsInfo,gPlayerOffset,gSniperMode,gCurrentWeapon,particleTaserState,gCamera,SfDamageHitPoint"
       ]
+    },
+    {
+      "name": "iLOSGeometry_IsIntersectPoint2CoplanarAnimFace",
+      "address": "0x80078254",
+      "size": 1232,
+      "target_sha256": "00a69c129ad1a39c9c7ec954eed7704786b8093c129986b06f95e36ede0acc01",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "InterfaceWeaponSelect",
+      "address": "0x800405F4",
+      "size": 1372,
+      "target_sha256": "c3e6c214e59d0f58a28cf817a429031d1867605f8cbb9c87831bcb8ebdf1f176",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gObjPlayer,gPlayerOffset"
+      ]
     }
   ],
   "external_functions": [
@@ -13089,10 +13112,6 @@
       "address": "0x800501F8"
     },
     {
-      "name": "sub_800405F4",
-      "address": "0x800405F4"
-    },
-    {
       "name": "sub_8001629C",
       "address": "0x8001629C"
     },
@@ -13231,6 +13250,14 @@
     {
       "name": "sub_8007EFD0",
       "address": "0x8007EFD0"
+    },
+    {
+      "name": "sub_80040548",
+      "address": "0x80040548"
+    },
+    {
+      "name": "sub_800404D0",
+      "address": "0x800404D0"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -18777,6 +18804,78 @@
       "identity_evidence": "Address-derived name; byte flag that stops the player's flak-jacket armour from being reduced in DamageGobjCAS2",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
       "access_width": 1
+    },
+    {
+      "name": "SfLosQuickLength",
+      "address": "0x80116061",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored name; byte flag selecting the octagonal edge-length estimate in iLOSGeometry_IsIntersectPoint2CoplanarAnimFace",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWeaponSelectHoldCount",
+      "address": "0x80115F50",
+      "size": 4,
+      "identity_evidence": "Authored name; InterfaceWeaponSelect hold counter (reset to -5, counts frames while held)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWeaponSelectSavedJoyMode",
+      "address": "0x80115F78",
+      "size": 4,
+      "identity_evidence": "Authored name; joystick mode saved by InterfaceWeaponSelect and restored on release",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWeaponSelectMoved",
+      "address": "0x80115F74",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored name; byte flag set when the weapon strip was stepped",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWeaponShownWeapon",
+      "address": "0x80116688",
+      "size": 4,
+      "identity_evidence": "Authored name; weapon index last shown by the weapon display, written by InterfaceWeaponSelect",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWeaponSelectBlankText",
+      "address": "0x80115F7C",
+      "size": 4,
+      "identity_evidence": "Authored name; text passed to TextReplaceString to blank the rounds string while selecting",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWeaponSelectBoxes",
+      "address": "0x8011C878",
+      "size": 72,
+      "identity_evidence": "Authored name; two Poly4F selection boxes (9 words each) built and added by InterfaceWeaponSelect",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWeaponSelectLines",
+      "address": "0x8011C8C0",
+      "size": 48,
+      "identity_evidence": "Authored name; two LineF primitives (6 words each) built and added by InterfaceWeaponSelect",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWeaponIconMultis",
+      "address": "0x8011B38C",
+      "size": 12,
+      "identity_evidence": "Authored name; weapon icon sprite multis indexed by sf_ui_weapon_view; one 12-byte entry view, table extent unknown",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWeaponStripMultis",
+      "address": "0x8011C8F0",
+      "size": 84,
+      "identity_evidence": "Authored second access view of sf_ui_groups (same address); seven 12-byte strip entries read for their x position",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

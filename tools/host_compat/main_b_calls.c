@@ -650,7 +650,6 @@ uint16_t SfHalf_80115F8A;
 char *SfWord_80116370[1];
 void sub_8005898C(int32_t id) { (void)id; main_b_calls++; }
 int32_t sub_800501F8(int16_t id) { (void)id; main_b_calls++; return 0; }
-void sub_800405F4(int32_t a, int32_t b) { (void)a; (void)b; main_b_calls++; }
 void sub_8001629C(void) { main_b_calls++; }
 int32_t MovieOpen(char *path, int32_t channel, int32_t halfSize, int32_t a3, void (*done)(void), uint8_t *buf, int32_t size) { (void)path; (void)channel; (void)halfSize; (void)a3; (void)done; (void)buf; (void)size; main_b_calls++; return 0; }
 /* Round 34 stand-ins */
@@ -786,3 +785,17 @@ void sub_8007EFD0(void *gobj) { (void)gobj; main_b_calls++; }
 uint32_t SfDamageHitPoint[4];
 uint32_t SfDamageBlastOrigin[4];
 uint8_t SfByte_801168D1;
+
+/* Round 55 stand-ins */
+void sub_80040548(int32_t weapon, int32_t dir) { (void)weapon; (void)dir; main_b_calls++; }
+void sub_800404D0(void) { main_b_calls++; }
+uint8_t SfLosQuickLength;
+int32_t SfWeaponSelectHoldCount;
+int32_t SfWeaponSelectSavedJoyMode;
+uint8_t SfWeaponSelectMoved;
+int32_t SfWeaponShownWeapon;
+char SfWeaponSelectBlankText[4];
+uint32_t SfWeaponSelectBoxes[18];
+uint32_t SfWeaponSelectLines[12];
+SfSpriteMulti SfWeaponIconMultis[256];
+SfSpriteMulti SfWeaponStripMultis[7];

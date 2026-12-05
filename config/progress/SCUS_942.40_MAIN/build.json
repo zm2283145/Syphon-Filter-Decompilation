@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "df3350773248939df1c1119783d03a5210e21123590888dfed804038085d3ce2",
+  "source_digest": "9d58bed10415a6754a55b50cdd7f97805874d8bbe928b3a9db9589429c1fe9eb",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -16237,12 +16237,43 @@
       "compiled_size": 1884,
       "compiled_sha256": "e1f20403fb2adbab863089b1772ec43d61754cd16ac8bd1db2e12d2d68b21111",
       "exact": true
+    },
+    {
+      "name": "iLOSGeometry_IsIntersectPoint2CoplanarAnimFace",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80078254",
+      "target_size": 1232,
+      "compiled_size": 1232,
+      "compiled_sha256": "00a69c129ad1a39c9c7ec954eed7704786b8093c129986b06f95e36ede0acc01",
+      "exact": true
+    },
+    {
+      "name": "InterfaceWeaponSelect",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gObjPlayer,gPlayerOffset"
+      ],
+      "address": "0x800405F4",
+      "target_size": 1372,
+      "compiled_size": 1372,
+      "compiled_sha256": "c3e6c214e59d0f58a28cf817a429031d1867605f8cbb9c87831bcb8ebdf1f176",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "df3350773248939df1c1119783d03a5210e21123590888dfed804038085d3ce2",
+    "source_digest": "9d58bed10415a6754a55b50cdd7f97805874d8bbe928b3a9db9589429c1fe9eb",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
