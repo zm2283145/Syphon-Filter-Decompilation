@@ -2922,3 +2922,162 @@ int32_t EGSDisplayInit(void)
     gCameraAnim.model_28 = 0;
     return 0;
 }
+
+/* 0x80039CF4: SpriteSetupInterface (prototype MAP name). Loads the 64 interface sprite textures, creates their sprites, applies
+   the interface tint and sets transparency (opaque for slots 44-58). */
+uint8_t SpriteSetupInterface(uint32_t archive)
+{
+    typedef struct { uint8_t r, g, b, pad; } SfSpriteRgb;
+    extern uint32_t SfSpriteInterfaceNames[64];
+    extern SfSpriteRgb SfSpriteInterfaceColor;
+    extern void InterfaceHealthMeterTexture(uint8_t *texture);
+    SfSpriteRecord44 texture;
+    SfSpriteRgb color;
+    uint8_t *sprite;
+    uint8_t ok;
+    int32_t i;
+
+    for (i = 0; i < 64; i++) {
+        ok = SpriteInitTextureRam(archive, SfSpriteInterfaceNames[i], &texture);
+        if (ok) {
+            if (EGSTextureLoad((uint8_t *)&texture) != 0)
+                ok = 0;
+            sprite = (uint8_t *)&sf_sprite_templates[i];
+            if (EGSTextureCreateSprite((uint8_t *)&texture, sprite, 128, 128, 0, 0) != 0)
+                ok = 0;
+            color = SfSpriteInterfaceColor;
+            sprite[20] = color.r;
+            sprite[21] = color.g;
+            sprite[22] = color.b;
+            if (i == 0)
+                InterfaceHealthMeterTexture((uint8_t *)&texture);
+            if (i >= 44 && i < 59)
+                EGSTextureSetSpriteTransparency((SfSprite *)sprite, 0);
+            else
+                EGSTextureSetSpriteTransparency((SfSprite *)sprite, 4);
+        }
+    }
+    return ok;
+}
+
+/* 0x800CFA70: EGSDisplayHAInterpolate (prototype MAP name). Advances a hierarchical animation by the given step count while keeping
+   the displayed pose, then swaps saved and current poses and rewinds. */
+void EGSDisplayHAInterpolate(void *anim_pointer, void *motion_pointer, int32_t steps)
+{
+    typedef struct { int16_t value[4]; } SfHaPose;
+    typedef struct { uint8_t opaque00[4]; int32_t part_count; } SfHaModelInfo;
+    typedef struct { uint8_t opaque00[32]; SfHaModelInfo *info; } SfHaModel;
+    typedef struct {
+        uint8_t opaque00[16];
+        SfHaModel *model;
+        uint8_t opaque14[16];
+        SfHaPose *pose;
+    } SfHaAnim;
+    typedef struct {
+        uint8_t opaque00[8];
+        uint32_t flags;
+        uint32_t start;
+        uint32_t cursor;
+        int32_t frame;
+        uint8_t opaque18[28];
+        SfHaPose saved[1];
+    } SfHaMotion;
+    SfHaAnim *anim = anim_pointer;
+#define motion ((SfHaMotion *)motion_pointer)
+    int32_t parts = anim->model->info->part_count;
+    int32_t i;
+    SfHaPose swap;
+
+    for (i = 0; i < parts; i++)
+        motion->saved[i] = anim->pose[i];
+    for (i = 0; i < steps; i++)
+        EGSDisplayHAnimate((uint8_t *)anim_pointer, (uint8_t *)motion_pointer, 0);
+    for (i = 0; i < parts; i++) {
+        swap = anim->pose[i];
+        anim->pose[i] = motion->saved[i];
+        motion->saved[i] = swap;
+    }
+    motion->frame = 1;
+    motion->cursor = motion->start;
+    motion->flags |= steps + 0x20000000;
+}
+#undef motion
+
+/* 0x800CFBFC: EGSDisplayHADoneCallback (prototype MAP name). Stores the hierarchical-animation completion callback. */
+void EGSDisplayHADoneCallback(uint32_t callback)
+{
+    gHADoneCallback = callback;
+}
+
+/* 0x800D9110: EGSAnimHMDCreate (prototype MAP name). Allocates an HMD animation and its state, binds the master animation with
+   the default bounding box and links the model animations. */
+int32_t EGSAnimHMDCreate(void *model, int32_t animations, int32_t unused, uint8_t shaded, void **out, int32_t link)
+{
+    typedef struct { int32_t x, y, z, pad; } SfHmdBoxCorner;
+    typedef struct {
+        SfHmdBoxCorner min;
+        SfHmdBoxCorner max;
+        uint32_t opaque20[2];
+        uint32_t flags;
+    } SfHmdMaster;
+    typedef struct {
+        uint32_t word0;
+        int16_t scale[3];
+        int16_t pad0a;
+        int16_t rotation[3];
+        int16_t pad12;
+    } SfHmdState;
+    typedef struct {
+        uint32_t word0;
+        uint32_t word4;
+        uint8_t byte8;
+        uint8_t intensity;
+        uint8_t byte10;
+        uint8_t byte11;
+        void *frame;
+        SfHmdMaster *master;
+        int16_t half20;
+        int16_t half22;
+        uint32_t word24;
+        SfHmdState *hmd;
+        uint32_t opaque20[2];
+        uint32_t word40;
+    } SfHmdAnim;
+    extern SfHmdBoxCorner SfHmdDefaultBoxMin;
+    extern SfHmdBoxCorner SfHmdDefaultBoxMax;
+    extern void sub_800CBF44(SfHmdAnim *anim, void *model, int32_t animations, int32_t link);
+    SfHmdAnim *anim;
+    SfHmdState *hmd;
+    SfHmdMaster *master;
+
+    (void)unused;
+    anim = EGSMemMalloc(sizeof(SfHmdAnim));
+    hmd = EGSMemMalloc(sizeof(SfHmdState));
+    master = FindMasterAnim(model, (int32_t)(uintptr_t)anim, 0x400000);
+    if (!shaded)
+        master->flags |= 0x2000000;
+    master->min = SfHmdDefaultBoxMin;
+    master->max = SfHmdDefaultBoxMax;
+    EGSFrameCreateWithNode(&anim->frame, 0);
+    anim->intensity = 128;
+    anim->word0 = 0;
+    anim->word4 = 0;
+    anim->byte8 = 0;
+    anim->byte10 = 0;
+    anim->byte11 = 0;
+    anim->master = master;
+    anim->half20 = 0;
+    anim->half22 = 0;
+    anim->word40 = 0;
+    hmd->scale[2] = 500;
+    hmd->scale[1] = 500;
+    hmd->scale[0] = 500;
+    hmd->rotation[2] = 0;
+    hmd->rotation[1] = 0;
+    hmd->rotation[0] = 0;
+    hmd->word0 = 0;
+    anim->hmd = hmd;
+    sub_800CBF44(anim, model, animations, link);
+    *out = anim;
+    return 0;
+}

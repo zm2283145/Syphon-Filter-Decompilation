@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "58fab0f47996612f9c4c323a40aa225b9f6c306d522f789762199ad22d81415e",
+  "source_digest": "0dd31e92ca16370586616715f258767be13b28b8f1032db5739e7b69c7123168",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -14672,12 +14672,62 @@
       "compiled_size": 268,
       "compiled_sha256": "a5fdfda89d5ac91c042bd08642b5d78e5fca1e0a78f498c1a57a040cfe44e207",
       "exact": true
+    },
+    {
+      "name": "SpriteSetupInterface",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80039CF4",
+      "target_size": 324,
+      "compiled_size": 324,
+      "compiled_sha256": "6ca7e9e254e4bfef5fc0a69ed23ca977958030c364da64587fec790ec38e0f3b",
+      "exact": true
+    },
+    {
+      "name": "EGSDisplayHAInterpolate",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800CFA70",
+      "target_size": 396,
+      "compiled_size": 396,
+      "compiled_sha256": "7c719a5a3bd5da143cbc11b0519ba5a7717ec3f08cfcbf10e58cdf00ded3f59c",
+      "exact": true
+    },
+    {
+      "name": "EGSDisplayHADoneCallback",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "address": "0x800CFBFC",
+      "target_size": 12,
+      "compiled_size": 12,
+      "compiled_sha256": "374c52c1913a5a14d6a7f3e04e9750b17a1359e1d854787bf655add8d688450f",
+      "exact": true
+    },
+    {
+      "name": "EGSAnimHMDCreate",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800D9110",
+      "target_size": 372,
+      "compiled_size": 372,
+      "compiled_sha256": "cd6b60ee607a05092a8ef8a6f397e39f5783e108d986aa6517cd2834e154abb9",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "58fab0f47996612f9c4c323a40aa225b9f6c306d522f789762199ad22d81415e",
+    "source_digest": "0dd31e92ca16370586616715f258767be13b28b8f1032db5739e7b69c7123168",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

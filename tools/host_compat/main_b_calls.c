@@ -443,3 +443,9 @@ void *SfDisplayGammaOts[8]; /* two host-sized 20-byte PS1 ordering tables */
 #ifdef SF_PROTOTYPE_19981111
 int32_t PathSetPositionToPoint(void *actor, uint32_t point) { (void)actor; (void)point; main_b_calls++; return 0; }
 #endif
+
+/* Counterpart round 13 host storage and stubs. */
+uint32_t SfSpriteInterfaceNames[64];
+struct { uint8_t r, g, b, pad; } SfSpriteInterfaceColor;
+struct { int32_t x, y, z, pad; } SfHmdDefaultBoxMin, SfHmdDefaultBoxMax;
+void sub_800CBF44(void *anim, void *model, int32_t animations, int32_t link) { (void)anim; (void)model; (void)animations; (void)link; main_b_calls++; }

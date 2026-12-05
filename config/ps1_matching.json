@@ -9906,6 +9906,40 @@
       "assembler_flags": [
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "SpriteSetupInterface",
+      "address": "0x80039CF4",
+      "size": 324,
+      "target_sha256": "6ca7e9e254e4bfef5fc0a69ed23ca977958030c364da64587fec790ec38e0f3b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
+      "name": "EGSDisplayHAInterpolate",
+      "address": "0x800CFA70",
+      "size": 396,
+      "target_sha256": "7c719a5a3bd5da143cbc11b0519ba5a7717ec3f08cfcbf10e58cdf00ded3f59c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
+      "name": "EGSDisplayHADoneCallback",
+      "address": "0x800CFBFC",
+      "size": 12,
+      "target_sha256": "374c52c1913a5a14d6a7f3e04e9750b17a1359e1d854787bf655add8d688450f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSAnimHMDCreate",
+      "address": "0x800D9110",
+      "size": 372,
+      "target_sha256": "cd6b60ee607a05092a8ef8a6f397e39f5783e108d986aa6517cd2834e154abb9",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
     }
   ],
   "external_functions": [
@@ -11951,6 +11985,10 @@
     {
       "name": "GsSortClear",
       "address": "0x800E8D4C"
+    },
+    {
+      "name": "sub_800CBF44",
+      "address": "0x800CBF44"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -16273,6 +16311,34 @@
       "name": "SfWord_801161C0",
       "address": "0x801161C0",
       "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfSpriteInterfaceNames",
+      "address": "0x8010C058",
+      "size": 256,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfSpriteInterfaceColor",
+      "address": "0x80115EFC",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHmdDefaultBoxMin",
+      "address": "0x8010E1CC",
+      "size": 16,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHmdDefaultBoxMax",
+      "address": "0x8010E1DC",
+      "size": 16,
       "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
