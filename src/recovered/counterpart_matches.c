@@ -10164,3 +10164,135 @@ int16_t PlaySoundVolPan(void *block, int16_t sound, int16_t vol, int16_t pan)
     }
     return ret;
 }
+
+/* 0x8006CFBC: SoundProcessThreat (prototype MAP name). Scans the active NPC list for the highest threat and the nearest threatening NPCs, then derives the music excite level from mExciteLevelModTable (threat tier base, per-rank distance weights over the divisor byte, chase level and the shooting bonus), clamped to 1..100. Retail masks the threat word with 0xFFFF3FFF, forces 2744 for NPCs with state flag 2, and adds SfSoundExciteChaseLevel. The table is read bytewise through an access alias; getNPCIndex is reached absolutely through an unsized alias, as retail does. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void SoundProcessThreat(uint8_t *player)
+{
+#ifdef SF_PS1_MATCHING
+    extern uint8_t sfThreatObjs[] __asm__("gameObjectsInfo");
+#define SF_THREAT_OBJS (*(uint8_t **)sfThreatObjs)
+    extern int8_t sfExciteMod[] __asm__("mExciteLevelModTable");
+    extern int16_t sfThreatNpcIndex[] __asm__("getNPCIndex");
+#define SF_THREAT_NPC_INDEX (sfThreatNpcIndex[0])
+#else
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+#define SF_THREAT_OBJS ((uint8_t *)gameObjectsInfo)
+    extern int8_t mExciteLevelModTable[];
+#define sfExciteMod mExciteLevelModTable
+    extern int16_t getNPCIndex;
+#define SF_THREAT_NPC_INDEX getNPCIndex
+#endif
+    extern int32_t npcList[];
+    extern uint8_t SfSoundExciteShootByte;
+    extern int32_t SfSoundExciteChaseLevel;
+    extern int32_t EGSGeometry_GetFuzzyDistancePoint2Point(uint32_t a1, uint32_t a2, uint32_t a3);
+    extern int32_t SysUpdateMusicExciteLevel(int32_t a1);
+    int32_t me[3];
+    int32_t them[3];
+    int32_t dists[4];
+    int32_t dist;
+    int32_t count;
+    int32_t minDist;
+    int32_t maxThreat;
+    int32_t idx;
+    int32_t m;
+    int32_t n;
+    int32_t i;
+    int32_t threat;
+    int32_t total;
+    int32_t v;
+    int32_t level;
+    int32_t *t;
+    int32_t *f;
+    uint8_t *gobj;
+
+    count = 0;
+    minDist = 21312;
+    maxThreat = 0;
+    t = *(int32_t **)(*(uint8_t **)(player + 8) + 12);
+    me[0] = t[5];
+    SF_THREAT_NPC_INDEX = 0;
+    me[1] = t[6];
+    me[2] = t[7];
+    me[1] = -me[1];
+    dist = -1;
+    idx = -1;
+    for (m = SF_THREAT_NPC_INDEX; m < 6; m++) {
+        idx = npcList[m];
+        if (idx >= 0) {
+            SF_THREAT_NPC_INDEX = m + 1;
+            break;
+        }
+    }
+    while (idx >= 0) {
+        gobj = *(uint8_t **)(SF_THREAT_OBJS + idx * 76 + 52);
+        f = *(int32_t **)(*(uint8_t **)(gobj + 8) + 12);
+        them[0] = f[5];
+        them[1] = f[6];
+        them[2] = f[7];
+        them[1] = -them[1];
+        threat = *(int32_t *)(*(uint8_t **)(gobj + 20) + 212) & 0xFFFF3FFF;
+        if (*(int32_t *)(*(uint8_t **)(gobj + 28) + 32) & 2) {
+            threat = 2744;
+        }
+        if (maxThreat < threat) {
+            maxThreat = threat;
+        }
+        if (threat > 0 && *(int16_t *)(*(uint8_t **)(gobj + 24) + 8) > 0) {
+            EGSGeometry_GetFuzzyDistancePoint2Point((uint32_t)(uintptr_t)me, (uint32_t)(uintptr_t)them, (uint32_t)(uintptr_t)&dist);
+            if (dist < minDist) {
+                minDist = dist;
+                dists[count] = dists[0];
+                dists[0] = minDist;
+            } else {
+                dists[count] = dist;
+            }
+            if (count < 5) {
+                count++;
+            }
+        }
+        idx = -1;
+        for (n = SF_THREAT_NPC_INDEX; n < 6; n++) {
+            idx = npcList[n];
+            if (idx >= 0) {
+                SF_THREAT_NPC_INDEX = n + 1;
+                break;
+            }
+        }
+    }
+    threat = 0;
+    if (maxThreat == 0) {
+        threat = sfExciteMod[5];
+    } else if (maxThreat == 1) {
+        threat = sfExciteMod[6];
+    } else if (maxThreat >= 1351 && maxThreat < 2744) {
+        threat = sfExciteMod[7];
+    } else if (maxThreat >= 2744 && maxThreat < 4096) {
+        threat = sfExciteMod[8];
+    } else if (maxThreat == 4096) {
+        threat = sfExciteMod[9];
+    }
+    total = 0;
+    for (i = 0; i < count; i++) {
+        v = ((3200 - dists[i]) >> 5) / sfExciteMod[4];
+        if (v < 0) {
+            v = 0;
+        }
+        total += sfExciteMod[i] * v / sfExciteMod[4];
+    }
+    level = threat + total + SfSoundExciteChaseLevel;
+    if (SfSoundExciteShootByte) {
+        level += sfExciteMod[10];
+    }
+    if (level > 100) {
+        level = 100;
+    } else if (level < 1) {
+        level = 1;
+    }
+    SysUpdateMusicExciteLevel(level);
+#undef SF_THREAT_OBJS
+#undef SF_THREAT_NPC_INDEX
+#ifndef SF_PS1_MATCHING
+#undef sfExciteMod
+#endif
+}

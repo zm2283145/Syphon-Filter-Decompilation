@@ -577,6 +577,9 @@ void sub_8004FBA0(int32_t owner, int32_t *position, int32_t radius, uint32_t col
     main_b_calls++;
 }
 
+/* Round 44 stand-ins */
+int8_t mExciteLevelModTable[12] = {10, 6, 6, 6, 10, 0, 1, 25, 25, 75, 25, 0};
+
 /* Round 43 stand-ins (PsyQ libsnd names, host only) */
 int32_t SsVoKeyOn(int32_t vab_prog, int32_t pitch, uint16_t left, uint16_t right) { (void)vab_prog; (void)pitch; (void)left; (void)right; main_b_calls++; return 0; }
 int16_t SsVoiceCheck(int32_t voice, int32_t vab_prog, int16_t note) { (void)voice; (void)vab_prog; (void)note; main_b_calls++; return 0; }

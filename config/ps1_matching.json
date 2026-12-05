@@ -10860,6 +10860,19 @@
         "size": 64,
         "target_sha256": "83c9dd155e37f4f3a1d66ed687d23f98344e7f9e9ff6ee4d82f90a92724e7110"
       }
+    },
+    {
+      "name": "SoundProcessThreat",
+      "address": "0x8006CFBC",
+      "size": 960,
+      "target_sha256": "5c6f11c9c974e92a53577856b7cb580c285640780e87e850463f7d4024e718a7",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo",
+        "--expand-div"
+      ]
     }
   ],
   "external_functions": [
@@ -18440,6 +18453,14 @@
       "size": 4,
       "access_width": 4,
       "status": "SIPHON.MAP prototype name (prototype 0x801487D4); overlay-resident init bound for the call. Access view only; no Data matching credit."
+    },
+    {
+      "name": "mExciteLevelModTable",
+      "address": "0x8010D018",
+      "size": 12,
+      "access_width": 1,
+      "identity_evidence": "Prototype SIPHON.MAP name; byte-table reads in SoundProcessThreat (src/data/m_excite_level_mod_table.c owns the data)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

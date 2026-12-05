@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "8b4c8ee02d05d3a5b08527546a5ba59bf4ff314864d2498827334a32a7dbe7a2",
+  "source_digest": "78013fa84cec40f20d18abf4d7802f24b233336d19acf70da3bc946c3f19d1d7",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -16013,12 +16013,29 @@
         "compiled_sha256": "83c9dd155e37f4f3a1d66ed687d23f98344e7f9e9ff6ee4d82f90a92724e7110",
         "exact": true
       }
+    },
+    {
+      "name": "SoundProcessThreat",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo",
+        "--expand-div"
+      ],
+      "address": "0x8006CFBC",
+      "target_size": 960,
+      "compiled_size": 960,
+      "compiled_sha256": "5c6f11c9c974e92a53577856b7cb580c285640780e87e850463f7d4024e718a7",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "8b4c8ee02d05d3a5b08527546a5ba59bf4ff314864d2498827334a32a7dbe7a2",
+    "source_digest": "78013fa84cec40f20d18abf4d7802f24b233336d19acf70da3bc946c3f19d1d7",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
