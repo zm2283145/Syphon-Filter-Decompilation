@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "47f664a783ee77efa1e6bc595e8147fb090bf4af2769c2128e5a2953192f8455",
+  "source_digest": "c6169d277848ff02cb671ae37b62d9ca1bca14b421661a39c208e73bcc6ab179",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -15590,12 +15590,83 @@
       "compiled_size": 396,
       "compiled_sha256": "c0d57782a0fcad14616788a676e0235cd4f277a383b4ea5768aed0dc5ebc59a7",
       "exact": true
+    },
+    {
+      "name": "iMovementGobjUpdateExtendedBodyInfo",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80048D58",
+      "target_size": 484,
+      "compiled_size": 484,
+      "compiled_sha256": "90caf99503574dcc19b9db71f904ae612a36098d54a82565ec409ddc0a0b0ddc",
+      "exact": true
+    },
+    {
+      "name": "SfTextStringRectOf",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8008634C",
+      "target_size": 428,
+      "compiled_size": 428,
+      "compiled_sha256": "e972d395c3c15c85a26cf12856ce252a9a71c2a3dec656dbe084c57dc8423eec",
+      "exact": true
+    },
+    {
+      "name": "TextStringRect",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800864F8",
+      "target_size": 72,
+      "compiled_size": 72,
+      "compiled_sha256": "650c5d9a31604368889ab09e03a1091501af60ea3b6988da5c552c5a1b425950",
+      "exact": true
+    },
+    {
+      "name": "SaveMemoryCardLoaded",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfByte_801168D0,SfScreenOffset,gAmbientLight,SfSaveGameState,mLevelData"
+      ],
+      "address": "0x800932DC",
+      "target_size": 512,
+      "compiled_size": 512,
+      "compiled_sha256": "af14a56a972026994f929ef073d9752d2ac079f42ca83a8fe85364af6691de48",
+      "exact": true
+    },
+    {
+      "name": "TextInitialize",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfTextCameraView,SfTextCameraAddress"
+      ],
+      "address": "0x80084698",
+      "target_size": 572,
+      "compiled_size": 572,
+      "compiled_sha256": "cf58a138bbb70be721e436e1ea5594a02777e64f07734db35b3b2de9ab19c3ed",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "47f664a783ee77efa1e6bc595e8147fb090bf4af2769c2128e5a2953192f8455",
+    "source_digest": "c6169d277848ff02cb671ae37b62d9ca1bca14b421661a39c208e73bcc6ab179",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
