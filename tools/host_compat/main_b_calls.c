@@ -579,3 +579,31 @@ void sub_8004FBA0(int32_t owner, int32_t *position, int32_t radius, uint32_t col
     (void)a6;
     main_b_calls++;
 }
+
+/* Round 27 stand-ins. */
+uint16_t SfHalf_80121764[27];
+uint8_t SfByte_8012179C[27];
+uint32_t SfWord_80116B20;
+uint32_t SfWord_80116B2C;
+uint16_t SfHalf_80116834;
+uint8_t SfByte_80116838;
+uint8_t SfByte_80116844;
+uint8_t SfByte_80116848;
+uint8_t SfByte_80116960;
+uint8_t *SfWord_8012B8A0[1];
+uint32_t SfWord_801160D8;
+uint8_t SfByte_801168D8;
+const char SfTextSourceFile[12] = {0};
+uint32_t sub_8008507C(uint8_t *window, char *str, int32_t ticks, void *sprites, int16_t *x, int16_t *y)
+{
+    (void)window;
+    (void)str;
+    (void)ticks;
+    (void)sprites;
+    (void)x;
+    (void)y;
+    main_b_calls++;
+    return 0xFFFFu;
+}
+void sub_8001748C(int32_t movie) { (void)movie; main_b_calls++; }
+void sub_80040294(void) { main_b_calls++; }

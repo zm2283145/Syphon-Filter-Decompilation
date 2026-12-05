@@ -395,15 +395,6 @@ int32_t _LOSPoint2Point(void * a0)
     args[0] = (uint32_t)(uintptr_t)a0;
     return (int32_t)(uintptr_t)sf_draft_call(0x8003A3C8u, 1u, args);
 }
-void TextAddMarker(int32_t a0, void * a1, int32_t a2, int32_t a3)
-{
-    uint32_t args[4];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    args[3] = (uint32_t)(uintptr_t)a3;
-    (void)sf_draft_call(0x80085EB0u, 4u, args);
-}
 void EGSMiscMemcpy(void * a0, void * a1, int32_t a2)
 {
     uint32_t args[3];
@@ -557,14 +548,6 @@ void WeaponAddAmmo(int32_t a0, int32_t a1)
     args[0] = (uint32_t)(uintptr_t)a0;
     args[1] = (uint32_t)(uintptr_t)a1;
     (void)sf_draft_call(0x80045554u, 2u, args);
-}
-void WeaponSelect(void * a0, int32_t a1, int32_t a2)
-{
-    uint32_t args[3];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    (void)sf_draft_call(0x80045E24u, 3u, args);
 }
 uint32_t TextStatusMessage(const char * a0, int32_t a1)
 {

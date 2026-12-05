@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "7967c28f1cc0bea7020bc4eb325cf3ab054da9319ac8a0d2c8c15feedee344b2",
+  "source_digest": "3024ab13d6592b8b71357fca9036089bb772e0134e981b6311e54f9b2ffb402b",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -15381,12 +15381,98 @@
       "compiled_size": 228,
       "compiled_sha256": "2fcfaff24b9dc44fe1bbb82c07e71919f7fd0c912b83465c4b06904e9d4ab455",
       "exact": true
+    },
+    {
+      "name": "PickupInitData",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gExeTick"
+      ],
+      "address": "0x8008BD14",
+      "target_size": 332,
+      "compiled_size": 332,
+      "compiled_sha256": "393913a14018cb2d6869d5ea8ea9aaed9dd4942858e7709de3e430f2e15503df",
+      "exact": true
+    },
+    {
+      "name": "WeaponSelect",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80045E24",
+      "target_size": 352,
+      "compiled_size": 352,
+      "compiled_sha256": "d0e2c92cdd1804465b648e659b3a869c411fe1207430e63192b21cdd05fb2a31",
+      "exact": true
+    },
+    {
+      "name": "TextAddMarker",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80085EB0",
+      "target_size": 360,
+      "compiled_size": 360,
+      "compiled_sha256": "8266605abbd2d57680462e83d6971061e8593492a8725fb8508363440ad9cd08",
+      "exact": true
+    },
+    {
+      "name": "LevelMissionCtrMsg",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80017530",
+      "target_size": 152,
+      "compiled_size": 152,
+      "compiled_sha256": "e50eddd763f895d3daea7d8fc18a8a82e85d30aaa499e0d6e11a4d5a83746d3a",
+      "exact": true
+    },
+    {
+      "name": "sub_800175C8",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800175C8",
+      "target_size": 104,
+      "compiled_size": 104,
+      "compiled_sha256": "64d907f2f7c819c6a66100dc811fa289ccd44352760b11809f1e22a1a53fa84a",
+      "exact": true
+    },
+    {
+      "name": "sub_80017630",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gObjPlayer"
+      ],
+      "address": "0x80017630",
+      "target_size": 104,
+      "compiled_size": 104,
+      "compiled_sha256": "95d93ae2e0471932c699dd74339f3239bbe3056dc8891ab39eb161bdfc4252dc",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "7967c28f1cc0bea7020bc4eb325cf3ab054da9319ac8a0d2c8c15feedee344b2",
+    "source_digest": "3024ab13d6592b8b71357fca9036089bb772e0134e981b6311e54f9b2ffb402b",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

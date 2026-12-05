@@ -10407,6 +10407,68 @@
       "target_sha256": "2fcfaff24b9dc44fe1bbb82c07e71919f7fd0c912b83465c4b06904e9d4ab455",
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": []
+    },
+    {
+      "name": "PickupInitData",
+      "address": "0x8008BD14",
+      "size": 332,
+      "target_sha256": "393913a14018cb2d6869d5ea8ea9aaed9dd4942858e7709de3e430f2e15503df",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gExeTick"
+      ]
+    },
+    {
+      "name": "WeaponSelect",
+      "address": "0x80045E24",
+      "size": 352,
+      "target_sha256": "d0e2c92cdd1804465b648e659b3a869c411fe1207430e63192b21cdd05fb2a31",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "TextAddMarker",
+      "address": "0x80085EB0",
+      "size": 360,
+      "target_sha256": "8266605abbd2d57680462e83d6971061e8593492a8725fb8508363440ad9cd08",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "LevelMissionCtrMsg",
+      "address": "0x80017530",
+      "size": 152,
+      "target_sha256": "e50eddd763f895d3daea7d8fc18a8a82e85d30aaa499e0d6e11a4d5a83746d3a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
+      "name": "sub_800175C8",
+      "address": "0x800175C8",
+      "size": 104,
+      "target_sha256": "64d907f2f7c819c6a66100dc811fa289ccd44352760b11809f1e22a1a53fa84a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
+      "name": "sub_80017630",
+      "address": "0x80017630",
+      "size": 104,
+      "target_sha256": "95d93ae2e0471932c699dd74339f3239bbe3056dc8891ab39eb161bdfc4252dc",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gObjPlayer"
+      ]
     }
   ],
   "external_functions": [
@@ -11569,11 +11631,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "TextAddMarker",
-      "address": "0x80085EB0",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "EGSMiscMemcpy",
       "address": "0x800C6E48",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -11716,11 +11773,6 @@
     {
       "name": "WeaponAddAmmo",
       "address": "0x80045554",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "WeaponSelect",
-      "address": "0x80045E24",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
@@ -12495,6 +12547,18 @@
     {
       "name": "sub_80082E40",
       "address": "0x80082E40"
+    },
+    {
+      "name": "sub_8008507C",
+      "address": "0x8008507C"
+    },
+    {
+      "name": "sub_8001748C",
+      "address": "0x8001748C"
+    },
+    {
+      "name": "sub_80040294",
+      "address": "0x80040294"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -17322,6 +17386,103 @@
       "size": 24,
       "access_width": 2,
       "status": "SIPHON.MAP prototype and demo name (demo MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c). Access view of the fields read by SysPlayMovieCB only; no Data matching credit."
+    },
+    {
+      "name": "SfHalf_80121764",
+      "address": "0x80121764",
+      "size": 54,
+      "access_width": 2,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; the 27-entry key message table cleared by PickupInitData. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfByte_8012179C",
+      "address": "0x8012179C",
+      "size": 27,
+      "access_width": 1,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; the 27 key flags cleared by PickupInitData. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfWord_80116B20",
+      "address": "0x80116B20",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; pickup counter cleared by PickupInitData. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfWord_80116B2C",
+      "address": "0x80116B2C",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; pickup counter cleared by PickupInitData. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfHalf_80116834",
+      "address": "0x80116834",
+      "size": 2,
+      "access_width": 2,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; pickup message id reset by PickupInitData. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfByte_80116838",
+      "address": "0x80116838",
+      "size": 1,
+      "access_width": 1,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; pickup flag cleared by PickupInitData. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfByte_80116844",
+      "address": "0x80116844",
+      "size": 1,
+      "access_width": 1,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; pickup flag cleared by PickupInitData. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfByte_80116848",
+      "address": "0x80116848",
+      "size": 1,
+      "access_width": 1,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; pickup flag cleared by PickupInitData. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfByte_80116960",
+      "address": "0x80116960",
+      "size": 1,
+      "access_width": 1,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; pickup flag cleared by PickupInitData. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfWord_8012B8A0",
+      "address": "0x8012B8A0",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; object latched by WeaponSelect when still -1. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfWord_801160D8",
+      "address": "0x801160D8",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; head of the text marker list walked by TextAddMarker. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfByte_801168D8",
+      "address": "0x801168D8",
+      "size": 1,
+      "access_width": 1,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; end-of-level flag raised by sub_80017630. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfTextSourceFile",
+      "address": "0x800124EC",
+      "size": 12,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; the text.c source path passed to sf_ui_assert by TextAddMarker. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfTextMarkerListAddr",
+      "address": "0x801160D8",
+      "size": 4,
+      "status": "AUTHORED name: lui/addiu address view of SfWord_801160D8 passed to EGSListAdd by TextAddMarker; not a second allocation. Authored access view only; no original declaration, allocation or data matching claim."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

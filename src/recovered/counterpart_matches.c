@@ -6198,3 +6198,247 @@ void ObjectDetonateBomb(uint8_t *gobj)
     if (*(*(uint8_t **)(gobj + 8) + 10) & 8)
         EGSAnimShowDetailDef(*(SfAnimDetail **)(gobj + 8));
 }
+
+/* 0x8008BD14: PickupInitData (prototype and demo MAP name). Clears the two use-message slots, the four pickup slots and the 27-entry key table, zeroes the pickup counters, resyncs the long-text tick with gExeTick and clears the locked-string, use-string, key, switch, bomb, level-object and computer callbacks. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void PickupInitData(void)
+{
+    struct SfPickupSlot6 {
+        uint16_t id;
+        int16_t a;
+        int16_t b;
+    };
+    struct SfPickupSlot8 {
+        int16_t id;
+        uint8_t a;
+        uint8_t b;
+        int16_t c;
+        int16_t d;
+    };
+    extern uint16_t SfHalf_80121764[];
+    extern uint8_t SfByte_8012179C[];
+    extern int32_t SfWord_8011683C;
+    extern int32_t SfWord_80116840;
+    extern uint32_t SfWord_80116B2C;
+    extern uint32_t SfWord_80116B20;
+    extern uint16_t SfHalf_80116834;
+    extern uint8_t SfByte_80116838;
+    extern uint8_t SfByte_80116844;
+    extern uint8_t SfByte_80116848;
+    extern uint8_t SfByte_80116960;
+#ifdef SF_PS1_MATCHING
+    extern struct SfPickupSlot6 sfPickupSlots6[] __asm__("SfHalf_80121758");
+    extern struct SfPickupSlot8 sfPickupSlots8[] __asm__("SfHalf_80121738");
+    extern uint32_t sfPickupExeTick __asm__("gExeTick");
+    extern uint32_t sfPickupLongTextTick __asm__("gNextTickAllowMsgLongText");
+#else
+    extern uint32_t gExeTick;
+#define sfPickupSlots6 ((struct SfPickupSlot6 *)sf_draft_guest_ptr(0x80121758u))
+#define sfPickupSlots8 ((struct SfPickupSlot8 *)sf_draft_guest_ptr(0x80121738u))
+#define sfPickupExeTick gExeTick
+#define sfPickupLongTextTick gNextTickAllowMsgLongText
+#endif
+    int32_t i;
+
+    for (i = 0; i < 2; i++) {
+        sfPickupSlots6[i].id = 0xFFFF;
+        sfPickupSlots6[i].b = -1;
+        sfPickupSlots6[i].a = -1;
+    }
+    for (i = 0; i < 4; i++) {
+        sfPickupSlots8[i].id = -1;
+        sfPickupSlots8[i].a = 0;
+        sfPickupSlots8[i].b = 0;
+        sfPickupSlots8[i].c = 0;
+        sfPickupSlots8[i].d = 0;
+    }
+    SfWord_8011683C = 0;
+    SfWord_80116840 = 0;
+    SfWord_80116B2C = 0;
+    SfWord_80116B20 = 0;
+    sfPickupLongTextTick = sfPickupExeTick;
+    for (i = 0; i < 27; i++) {
+        SfHalf_80121764[i] = 0xFFFF;
+        SfByte_8012179C[i] = 0;
+    }
+    SfHalf_80116834 = 0xFFFF;
+    SfByte_80116838 = 0;
+    SfByte_80116844 = 0;
+    SfByte_80116848 = 0;
+    SfByte_80116960 = 0;
+    SetLockedStringCallback(0);
+    SetUseStringCallback(0);
+    PickupSetKeyCallback(0);
+    UseSetSwitchCallback(0);
+    UseSetBombCallback(0);
+    UseSetLevSpecObjCallback(0);
+    UseSetComputerCallback(0);
+}
+
+/* 0x80045E24: WeaponSelect (prototype and demo MAP name). For the player, weapons 28 and 27 step to the previous or next weapon (skipping empty ones unless quiet), the choice becomes gCurrentWeapon and, unless quiet, the weapon is reloaded and CAS action 37 requested; the first selecting object is latched. The weapon is then stored in the object record. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void WeaponSelect(uint8_t *gobj, int32_t weapon, int32_t quiet)
+{
+    struct SfSelWeaponInfo {
+        uint8_t pad0[9];
+        uint8_t perClip;
+        uint8_t pad1[22];
+    };
+#ifdef SF_PS1_MATCHING
+    extern struct SfSelWeaponInfo sfSelWeapon[] __asm__("gWeaponInfo");
+    extern uint16_t sfSelWeaponState[][2] __asm__("gWeaponState");
+    extern int32_t sfSelCurWeapon __asm__("gCurrentWeapon");
+    extern uint8_t *sfSelPlayer[] __asm__("gObjPlayer");
+    extern uint8_t *sfSelObjs[] __asm__("gameObjectsInfo");
+#define SF_SEL_OBJS (sfSelObjs[0])
+#else
+    extern uint8_t gWeaponInfo[];
+    extern uint16_t gWeaponState[][2];
+    extern int32_t gCurrentWeapon[];
+    extern uint8_t *gObjPlayer;
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+#define sfSelWeapon ((struct SfSelWeaponInfo *)(void *)gWeaponInfo)
+#define sfSelWeaponState gWeaponState
+#define sfSelCurWeapon (gCurrentWeapon[0])
+#define sfSelPlayer (&gObjPlayer)
+#define SF_SEL_OBJS ((uint8_t *)gameObjectsInfo)
+#endif
+    extern uint8_t *SfWord_8012B8A0[];
+    extern void sub_80040294(void);
+    extern int32_t WeaponGetPreviousID(int32_t weapon);
+    extern int32_t WeaponGetNextID(int32_t weapon);
+    extern int32_t WeaponReload(int32_t weapon);
+    extern void CASRequestAction(int32_t id, int32_t action);
+
+    if (gobj == sfSelPlayer[0]) {
+        if (weapon == 28) {
+            weapon = WeaponGetPreviousID(sfSelCurWeapon);
+            sfSelCurWeapon = weapon;
+        } else if (weapon == 27) {
+            int32_t next = WeaponGetNextID(sfSelCurWeapon);
+
+            if (!quiet) {
+                while (sfSelWeapon[next].perClip == 0 ||
+                       (sfSelWeaponState[next][1] == 0 && sfSelWeaponState[next][0] == 0)) {
+                    next = WeaponGetNextID(next);
+                }
+            }
+            sfSelCurWeapon = next;
+            weapon = next;
+        } else {
+            sfSelCurWeapon = weapon;
+        }
+        if (!quiet) {
+            sub_80040294();
+            WeaponReload(weapon);
+            CASRequestAction(*(int16_t *)(gobj + 2), 37);
+        }
+        if (SfWord_8012B8A0[0] == (uint8_t *)-1) {
+            SfWord_8012B8A0[0] = gobj;
+        }
+    }
+    *(SF_SEL_OBJS + *(int16_t *)(gobj + 2) * 76 + 36) = weapon;
+}
+
+/* 0x80085EB0: TextAddMarker (prototype and demo MAP name). Refuses a marker that is already shown (asserting fewer than five markers), adds the string, links it into the marker list, flags it as a marker and tints it grey. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+uint16_t TextAddMarker(uint16_t marker, char *str, int32_t ticks, void *sprites)
+{
+    extern const char SfTextSourceFile[12];
+    extern uint32_t SfWord_801160D8;
+#ifdef SF_PS1_MATCHING
+    extern uint32_t sfMarkerList[] __asm__("SfTextMarkerListAddr");
+#else
+#define sfMarkerList (&SfWord_801160D8)
+#endif
+    extern uint32_t sub_8008507C(uint8_t *window, char *str, int32_t ticks, void *sprites, int16_t *x, int16_t *y);
+    extern void sub_800834D8(void);
+    extern void sub_800835C8(uint8_t *string);
+    uint32_t *node;
+    uint8_t *s;
+    int16_t x;
+    int16_t y;
+    uint16_t id;
+
+    x = 0;
+    y = 300;
+    for (node = (uint32_t *)(uintptr_t)SfWord_801160D8; node != 0; node = (uint32_t *)(uintptr_t)node[2]) {
+        s = (uint8_t *)(uintptr_t)node[0];
+        if (s[20] & 2) {
+            if (*(uint16_t *)(s + 22) == marker) {
+                return 0xFFFF;
+            }
+            x++;
+        }
+    }
+    if (x >= 5) {
+        sf_ui_assert(1, 0, SfTextSourceFile, 2087);
+    }
+    x = 0;
+    id = sub_8008507C(0, str, ticks, sprites, &x, &y);
+    if (id != 0xFFFF) {
+        s = (uint8_t *)(uintptr_t)SfTextLookupStringHandle(id);
+        sub_800834D8();
+        EGSListAdd(sfMarkerList, (uint32_t)(uintptr_t)s);
+        s[20] = (s[20] & 0x7F) | 2;
+        sub_800835C8(s);
+        *(uint16_t *)(s + 22) = marker;
+        s[16] = 224;
+        s[17] = 224;
+        s[18] = 224;
+    }
+    return id;
+}
+
+/* 0x80017530: LevelMissionCtrMsg (prototype and demo MAP name). Opens the centred mission-message window, adds the string at full intensity with the typing noise and returns the display time. Retail takes the time from the caller instead of deriving it from the string length. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+int32_t LevelMissionCtrMsg(char *msg, int32_t ticks)
+{
+    extern uint8_t TextAddWindow(int16_t x, int16_t y, int16_t width, int16_t height);
+    extern void TextSetWindowJustification(uint32_t index, int32_t justification);
+    extern uint16_t TextAddString(uint8_t window, char *text, int32_t time, int32_t flags);
+    extern void TextSetStringIntensity(uint16_t id, uint8_t r, uint8_t g, uint8_t b);
+    uint8_t window;
+    uint16_t id;
+
+    window = TextAddWindow(-140, -6, 280, 25);
+    TextSetWindowJustification(window, 0);
+    id = TextAddString(window, msg, ticks, 0);
+    TextSetStringIntensity(id, 255, 255, 255);
+    TextStringMakeNoise(id, 1);
+    return ticks;
+}
+
+/* 0x800175C8: Static callback inside the demo MAP span of LevelMissionCtrMsg (no MAP symbol). Requeues itself while XA audio plays; then stops the song on level 19 and calls sub_8001748C(0) (LevelDoEOLMovie by demo MAP order; unconfirmed). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void sub_800175C8(void)
+{
+    extern int32_t SysSoundIsXAPlaying(void);
+    extern void EGSDisplayQueueInterrupt(uint32_t callback, int32_t delay, uint32_t argument);
+    extern uint32_t sf_lower_stop_song_request(uint32_t kind, uint32_t channel);
+    extern void sub_8001748C(int32_t movie);
+    extern uint16_t gSysInfo[];
+
+    if ((uint8_t)SysSoundIsXAPlaying()) {
+        EGSDisplayQueueInterrupt((uint32_t)(uintptr_t)sub_800175C8, 1, 0xE0C00000u);
+        return;
+    }
+    if ((int16_t)gSysInfo[0] == 19) {
+        sf_lower_stop_song_request(3, 0);
+    }
+    sub_8001748C(0);
+}
+
+/* 0x80017630: Static helper inside the demo MAP span of LevelMissionCtrMsg (no MAP symbol). When the player is alive it raises the end-of-level flag, pushes system state 5 and queues sub_800175C8; otherwise it restarts the level. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void sub_80017630(void)
+{
+    extern uint8_t *gObjPlayer;
+    extern uint8_t SfByte_801168D8;
+    extern void SysStatePush(int32_t state);
+    extern void EGSDisplayQueueInterrupt(uint32_t callback, int32_t delay, uint32_t argument);
+    extern void sub_800175C8(void);
+    extern void LevelDoRestart(void);
+
+    if (*(int16_t *)(*(uint8_t **)(gObjPlayer + 24) + 8) > 0) {
+        SfByte_801168D8 = 1;
+        SysStatePush(5);
+        EGSDisplayQueueInterrupt((uint32_t)(uintptr_t)sub_800175C8, 1, 0xE0C00000u);
+    } else {
+        LevelDoRestart();
+    }
+}
