@@ -9696,6 +9696,46 @@
       "assembler_flags": [
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "iMovementUpdate7",
+      "address": "0x80049E1C",
+      "size": 448,
+      "target_sha256": "98ddf19e2dfa8b904c6dae42fffe2b2afc58112e5d29588c3dfc7e3c9bf4cfcf",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "iMovementUpdate1_2",
+      "address": "0x800498B4",
+      "size": 536,
+      "target_sha256": "7920e86188bc6d41ccd732f0f271401c54a25da426e94533bf8537e4e7ad872b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "NPCRemoveDead",
+      "address": "0x80060334",
+      "size": 460,
+      "target_sha256": "02038147acbc06baab357a129b037f168516bb0549858fd3f02afe2ffb603d0d",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "CASInit",
+      "address": "0x800288BC",
+      "size": 476,
+      "target_sha256": "de56f851a8c8fa9691c9826231e5c842565496f3ce9c3147602545ae7747ba6e",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -10958,11 +10998,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "CASInit",
-      "address": "0x800288BC",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "iSndCalcVolPan",
       "address": "0x8006B90C",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -11733,6 +11768,10 @@
       "address": "0x800FDF94",
       "status": "unverified dependency",
       "identity_evidence": "demo SIPHON.MAP sha256 a53e94af...853c SsVabOpenHeadSticky 0x800FD2F4 (+0xCA0)"
+    },
+    {
+      "name": "sub_8005FBCC",
+      "address": "0x8005FBCC"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -15921,6 +15960,14 @@
       "access_width": 4,
       "identity_evidence": "Authored name; retail address binding only (50 x 12-byte animated-texture slot pool, bounded by SfData_80122A88)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfCasSourceFile",
+      "address": "0x80115E44",
+      "size": 8,
+      "access_width": 1,
+      "identity_evidence": "Authored name; retail bytes are the assert source filename \"s/cas.c\"",
+      "inferred_type": "const char[8] assert filename"
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

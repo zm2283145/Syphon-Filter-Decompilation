@@ -412,3 +412,5 @@ const char SfEgstexSourceFile[11] = "s/egstex.c";
 void *SfWord_801165E0;
 int16_t SfHalf_801165E4;
 uint32_t SfData_80122830[200]; /* 50 slots at host pointer width */
+const char SfCasSourceFile[8] = "s/cas.c";
+void sub_8005FBCC(uint8_t *npc) { (void)npc; main_b_calls++; }

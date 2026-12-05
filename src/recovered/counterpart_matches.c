@@ -1168,3 +1168,283 @@ void EGSDisplayStopLevel(void)
 #undef SF_STOP_FLASHLIGHT
 #undef SF_STOP_POINTSOURCE
 }
+
+/* 0x80049E1C: iMovementUpdate7 (prototype MAP name). Counts consecutive frames a
+   timed movement object has been settled (all velocities within +/-8192) and not
+   held, and removes it from movement once the count reaches its limit. On PS1 the
+   two GNU statement expressions stand in for small inlined tests in the original. */
+void iMovementUpdate7(void)
+{
+    extern uint8_t *SfMovementInitWord;
+    extern int32_t MovementRemoveGobj(uint8_t *gobj);
+#define SF_MOVE7_SMALL(v, offset) (*(int32_t *)((v) + (offset)) >= -8192 && *(int32_t *)((v) + (offset)) <= 8192)
+#define SF_MOVE7_SETTLED_TEST(v) \
+    (((v[264] != 0 && (*(uint32_t *)(v + 404) & 0x100000) != 0) || v[257] == 0) \
+        && SF_MOVE7_SMALL(v, 32) && SF_MOVE7_SMALL(v, 36) && SF_MOVE7_SMALL(v, 40) \
+        && SF_MOVE7_SMALL(v, 160) && SF_MOVE7_SMALL(v, 164) && SF_MOVE7_SMALL(v, 168))
+#define SF_MOVE7_HELD_TEST(owner) \
+    (((*(uint32_t *)(*(uint8_t **)((owner) + 16) + 40) & 0x400000) != 0 \
+        && (((owner)[8] & 0x10) != 0 || *(uint8_t **)(gobj + 12) == 0)) || cm[256] != 0)
+#ifdef SF_PS1_MATCHING
+#define SF_MOVE7_SETTLED ({ \
+        uint8_t *v = *(uint8_t **)(gobj + 12); \
+        uint8_t settled; \
+        if (SF_MOVE7_SETTLED_TEST(v)) \
+            settled = 1; \
+        else \
+            settled = 0; \
+        settled; \
+    })
+#define SF_MOVE7_HELD ({ \
+        uint8_t *owner = *(uint8_t **)(gobj + 8); \
+        int32_t held = 0; \
+        if (SF_MOVE7_HELD_TEST(owner)) \
+            held = 1; \
+        held; \
+    })
+#else
+#define SF_MOVE7_SETTLED ((uint8_t)(SF_MOVE7_SETTLED_TEST((*(uint8_t **)(gobj + 12))) ? 1 : 0))
+#define SF_MOVE7_HELD (SF_MOVE7_HELD_TEST((*(uint8_t **)(gobj + 8))) ? 1 : 0)
+#endif
+    uint8_t *gobj;
+    uint8_t *next;
+    uint8_t *cm;
+
+    for (gobj = SfMovementInitWord; gobj != 0; gobj = next) {
+        cm = *(uint8_t **)(gobj + 12);
+        next = *(uint8_t **)(cm + 420);
+        if (cm[352] != 0) {
+            if (SF_MOVE7_SETTLED && !(int16_t)SF_MOVE7_HELD) {
+                cm[353]++;
+            } else {
+                cm[353] = 0;
+            }
+            if (cm[353] >= cm[352]) {
+                MovementRemoveGobj(gobj);
+            }
+        }
+    }
+#undef SF_MOVE7_HELD
+#undef SF_MOVE7_SETTLED
+#undef SF_MOVE7_HELD_TEST
+#undef SF_MOVE7_SETTLED_TEST
+#undef SF_MOVE7_SMALL
+}
+
+/* 0x800498B4: iMovementUpdate1_2 (prototype MAP name). For each movement object,
+   refreshes humans via sub_80048B0C; for collision mode 3, finds the lowest of
+   the eight Y-mirrored bounding-box corners and caches it in the movement block. */
+void iMovementUpdate1_2(void)
+{
+    extern uint8_t *SfMovementInitWord;
+    extern void sub_80048B0C(uint8_t *gobj);
+    typedef struct { int16_t m[9]; int16_t pad; int32_t t[3]; } SfLowMatrix;
+    typedef struct { int16_t x, y, z, w; } SfLowPoint;
+    typedef struct { int32_t x, y, z, w; } SfLowVec;
+    uint8_t *gobj;
+    uint8_t *cm;
+
+    for (gobj = SfMovementInitWord; gobj != 0; gobj = *(uint8_t **)(cm + 420)) {
+        cm = *(uint8_t **)(gobj + 12);
+        {
+            uint8_t *move = *(uint8_t **)(gobj + 12);
+            SfLowVec lowest;
+            struct { int32_t box[8]; SfLowPoint points[8]; } bp;
+            SfLowMatrix m;
+            SfLowMatrix *src;
+            SfLowVec *low;
+            int32_t *box;
+            int32_t t;
+            int32_t i;
+
+            box = bp.box;
+            if ((uint8_t)(gobj[34] - 1) < 2) {
+                sub_80048B0C(gobj);
+            } else if (move[265] == 3) {
+                low = &lowest;
+                src = *(SfLowMatrix **)(*(uint8_t **)(gobj + 8) + 12);
+                m.m[0] = src->m[0];
+                m.m[1] = -src->m[1];
+                m.m[2] = src->m[2];
+                m.m[3] = -src->m[3];
+                m.m[4] = src->m[4];
+                m.m[5] = -src->m[5];
+                m.m[6] = src->m[6];
+                m.m[7] = -src->m[7];
+                m.m[8] = src->m[8];
+                m.t[0] = src->t[0];
+                m.t[1] = -src->t[1];
+                m.t[2] = src->t[2];
+                EGSAnimGetBox((void *)*(uint8_t **)(gobj + 8), 0, (void *)box);
+                t = bp.box[1];
+                bp.box[1] = -bp.box[5];
+                bp.box[5] = -t;
+                EGSGeometry_GetBoxPoints(box, (void *)bp.points, (void *)&m);
+                lowest.x = bp.points[0].x;
+                lowest.y = bp.points[0].y;
+                lowest.z = bp.points[0].z;
+                for (i = 1; i < 8; i++) {
+                    if ((bp.points + i)->y < low->y) {
+                        low->x = bp.points[i].x;
+                        low->y = bp.points[i].y;
+                        low->z = bp.points[i].z;
+                    }
+                }
+                *(SfLowVec *)(move + 268) = lowest;
+            }
+        }
+    }
+}
+
+/* 0x80060334: NPCRemoveDead (prototype MAP name). Picks the highest-scoring dead
+   NPC that is not the player's target and retires it (generated NPCs through
+   sub_8005FBCC, others by flagging the object). */
+void NPCRemoveDead(void)
+{
+    extern int32_t npcList[];
+    extern int16_t getNPCIndex;
+    extern void sub_8005FBCC(uint8_t *npc);
+#ifdef SF_PS1_MATCHING
+    extern SfLevelObjectRecord76 *sfRemoveDeadObjects[] __asm__("gameObjectsInfo");
+    extern uint8_t *sfRemoveDeadPlayer[] __asm__("gObjPlayer");
+#define SF_OBJECTS_INFO sfRemoveDeadObjects[0]
+#define SF_PLAYER sfRemoveDeadPlayer[0]
+#else
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+#define SF_OBJECTS_INFO gameObjectsInfo
+#define SF_PLAYER gObjPlayer
+#endif
+    int32_t best = 0;
+    uint8_t *victim = 0;
+    int32_t id;
+    int32_t i;
+    uint8_t *obj;
+    uint8_t *ai;
+    int32_t score;
+
+    getNPCIndex = 0;
+    {
+        int32_t k;
+        for (k = 0; k < 6; k++) {
+            id = npcList[k];
+            if (id >= 0) {
+                getNPCIndex = (int16_t)(k + 1);
+                break;
+            }
+        }
+    }
+    while (id >= 0) {
+        obj = *(uint8_t **)((uint8_t *)&SF_OBJECTS_INFO[id] + 52);
+        if (*(int16_t *)(*(uint8_t **)(obj + 24) + 8) == -1 && obj[34] != 8
+                && ((*(uint8_t **)(obj + 8))[8] & 0x40) == 0
+                && id != **(int16_t **)(SF_PLAYER + 20)) {
+            ai = *(uint8_t **)(obj + 28);
+            score = *(int16_t *)(ai + 44);
+            if (*(uint32_t *)(ai + 32) & 0x20) {
+                score += 100;
+            }
+            if (best < score) {
+                best = score;
+                victim = obj;
+            }
+        }
+        id = -1;
+        for (i = getNPCIndex; i < 6; i++) {
+            id = npcList[i];
+            if (id >= 0) {
+                getNPCIndex = (int16_t)(i + 1);
+                break;
+            }
+        }
+    }
+    if (victim != 0) {
+        (*(uint8_t **)(victim + 28))[65] = 0;
+        if (*(uint32_t *)(*(uint8_t **)(victim + 28) + 32) & 0x20) {
+            sub_8005FBCC(victim);
+        } else {
+            victim[35] |= 2;
+        }
+    }
+#undef SF_OBJECTS_INFO
+#undef SF_PLAYER
+}
+
+/* 0x800288BC: CASInit (prototype MAP name). Counts each animation set's
+   sequences, allocates the object's CAS state and request queue, and lazily
+   allocates the shared notify list. */
+void CASInit(int32_t id, uint8_t *sets, uint8_t *actions, int32_t maxRequests)
+{
+    extern const char SfCasSourceFile[];
+    extern uint8_t SfCASNotifyData[16];
+#ifdef SF_PS1_MATCHING
+    extern SfLevelObjectRecord76 *sfCasInitObjects[] __asm__("gameObjectsInfo");
+#define SF_OBJECTS_INFO sfCasInitObjects[0]
+#else
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+#define SF_OBJECTS_INFO gameObjectsInfo
+#endif
+    uint8_t *base = sets;
+    uint8_t *act = actions;
+    int32_t max = maxRequests;
+    uint8_t *runtime;
+    uint8_t *cas;
+    uint8_t *queue;
+    int16_t *seq;
+    int16_t n;
+    int32_t i;
+
+    runtime = *(uint8_t **)((uint8_t *)&SF_OBJECTS_INFO[id] + 52);
+    i = 0;
+next_set:
+    n = 0;
+    seq = *(int16_t **)(sets + 24);
+count:
+    if (*seq >= 0) {
+        seq += 12;
+        n++;
+        goto count;
+    }
+    *(int16_t *)(sets + 42) = n;
+    i++;
+    sets += 44;
+    if (i < 108) {
+        goto next_set;
+    }
+    cas = EGSMemMalloc(24);
+    if (cas == 0) {
+        EGSDebugAssert(1, 0, SfCasSourceFile, 615);
+    }
+    queue = EGSMemMalloc(172);
+    if (queue == 0) {
+        EGSDebugAssert(1, 0, SfCasSourceFile, 619);
+    }
+    *(void **)(queue + 4) = EGSMemMalloc(max * 4);
+    if (*(void **)(queue + 4) == 0) {
+        EGSDebugAssert(1, 0, SfCasSourceFile, 622);
+    }
+    queue[0] = 0;
+    queue[1] = max;
+    *(int32_t *)(queue + 8) = -1;
+    *(int16_t *)(queue + 108) = 0;
+    for (i = 0; i < 3; i++) {
+        ((int32_t *)(queue + 12))[i] = 255;
+        ((int32_t *)(queue + 24))[i] = 0;
+    }
+    cas[8] = 1;
+    cas[9] = 1;
+    *(uint8_t **)(cas + 12) = queue;
+    *(uint8_t **)(cas + 16) = base;
+    *(uint8_t **)(cas + 20) = act;
+    *(uint8_t **)(runtime + 16) = cas;
+    *(int32_t *)cas = 0;
+    *(int32_t *)(*(uint8_t **)(runtime + 16) + 4) = 0;
+    if (*(void **)(SfCASNotifyData + 4) == 0) {
+        SfCASNotifyData[0] = 0;
+        SfCASNotifyData[1] = 20;
+        *(void **)(SfCASNotifyData + 4) = EGSMemMalloc(172);
+        if (*(void **)(SfCASNotifyData + 4) == 0) {
+            EGSDebugAssert(1, 0, SfCasSourceFile, 663);
+        }
+    }
+#undef SF_OBJECTS_INFO
+}
