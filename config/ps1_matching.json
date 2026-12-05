@@ -9393,6 +9393,113 @@
       "size": 324,
       "target_sha256": "0386a2f4d25a55f1c0cb7f0c27a80cf8f90478fba8ed007fe791473a8bf1b688",
       "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "sub_80035F44",
+      "address": "0x80035F44",
+      "size": 8,
+      "target_sha256": "64f52fbe9e9459891ebdb5350f6e3096c3fb4951ff60f0e67eb93335d202a7f0",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "SoundRegisterVABComplete",
+      "address": "0x800BF02C",
+      "size": 92,
+      "target_sha256": "1fdeeb564cacb3da937ae5dc1550a3cd0df6982b3221744da7fe1187a2228623",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "GetGroupMember",
+      "address": "0x800C5D90",
+      "size": 92,
+      "target_sha256": "61d50c5c8a3fe00b2d8a4e9c317ce67720dd92740682548291e080801172cb4d",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "StringMaxedAmmoMsg",
+      "address": "0x8008B7C8",
+      "size": 100,
+      "target_sha256": "3703a33249d8dacc3cc5e2af157bc3ada0de7a3a26a13057cb7c928f30b84d7a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDisplaySetupTransformFrameToScreen",
+      "address": "0x800C8E28",
+      "size": 192,
+      "target_sha256": "bf63dbddaea55bebee362e11676c6256cf2b1d681326cf81fbb38fc9ea3b69ed",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSDisplayFromLetterbox",
+      "address": "0x800CD9F4",
+      "size": 64,
+      "target_sha256": "3c4081ee248f99469198c6ea21c7d749193b932db3dc9258f3c0b97d1fadce4f",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSDisplayToLetterbox",
+      "address": "0x800CDA34",
+      "size": 64,
+      "target_sha256": "0d390adb5a2eb160fb5c071457b559bdec83b330bfecd924fb361c481ffc45d5",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSFrameSetLocalX",
+      "address": "0x800DCC6C",
+      "size": 204,
+      "target_sha256": "2c93384659efbf52524a73478bcc78dcf8064e55bcbe6ddc4f77b2bb6634126b",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSFrameSetLocalY",
+      "address": "0x800DCD38",
+      "size": 216,
+      "target_sha256": "1daba090739dd83e4c8e79307135c31029ebfcecb60cee4364e8fb5d76da1b93",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSFrameSetLocalZ",
+      "address": "0x800DCE10",
+      "size": 204,
+      "target_sha256": "d49e110b3d387c091dd9727c4a6c64aa45d1838d46b35dfd62ada4be92e42156",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "DoAssertPrint",
+      "address": "0x800DDBE8",
+      "size": 76,
+      "target_sha256": "92d6c65f7a59651a3d16108a181217c5b0d997a499b3a1264314a4580c8734a0",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSListInit",
+      "address": "0x800DE504",
+      "size": 156,
+      "target_sha256": "38d3c2549d5add5b18207f4f5dc52e78e9e7720e3cfed47746ecfad7a071b09d",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSHogOpenPC",
+      "address": "0x800DFBEC",
+      "size": 120,
+      "target_sha256": "c5dd178f1db092f224432d4a07e5839cd9dc78c75387cb6a810263986d706b5b",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSFileReadHogDirectory",
+      "address": "0x800E01A0",
+      "size": 128,
+      "target_sha256": "8105bdd4cd74aba39acce1336445d18ef7bcbb705880a6d9c71bf0bdc73913a8",
+      "compiler": "gcc-2.7.2-psx"
     }
   ],
   "external_functions": [
@@ -11320,6 +11427,30 @@
       "address": "0x8006D708",
       "identity_evidence": "Shape-clone port binding: unnamed retail call target",
       "inferred_type": "unverified dependency"
+    },
+    {
+      "name": "iEGSDisplayFromLetterbox",
+      "address": "0x800CD824",
+      "status": "unverified dependency",
+      "identity_evidence": "demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c address-order alignment"
+    },
+    {
+      "name": "iEGSDisplayToLetterbox",
+      "address": "0x800CD90C",
+      "status": "unverified dependency",
+      "identity_evidence": "demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c address-order alignment"
+    },
+    {
+      "name": "EGSFileOpenPC",
+      "address": "0x800DF084",
+      "status": "unverified dependency",
+      "identity_evidence": "demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c address-order alignment"
+    },
+    {
+      "name": "SsVabTransCompleted",
+      "address": "0x800FE7B4",
+      "status": "unverified dependency",
+      "identity_evidence": "SDK entrypoint (config/sdk_functions.json LIBSND VS_VTC)"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -15307,6 +15438,62 @@
       "size": 2,
       "access_width": 2,
       "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (shape-clone port)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_801163E8",
+      "address": "0x801163E8",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_801163EC",
+      "address": "0x801163EC",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_80121FEA",
+      "address": "0x80121FEA",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_80116154",
+      "address": "0x80116154",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfText_8001397C",
+      "address": "0x8001397C",
+      "size": 41,
+      "access_width": 1,
+      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfText_801165D8",
+      "address": "0x801165D8",
+      "size": 5,
+      "access_width": 1,
+      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfData_80122A88",
+      "address": "0x80122A88",
+      "size": 10200,
+      "access_width": 4,
+      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

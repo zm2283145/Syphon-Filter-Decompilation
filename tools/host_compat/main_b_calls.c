@@ -370,3 +370,15 @@ void sub_80029FD4(char *name, int a1, int a2, int a3) { (void)name; (void)a1; (v
 int sub_80032340(char *target) { (void)target; main_b_calls++; return 0; }
 void sub_8006CB74(uint8_t *gobj, int32_t all) { (void)gobj; (void)all; main_b_calls++; }
 int32_t sub_8006D708(void) { main_b_calls++; return 0; }
+/* Counterpart reconstruction host storage and stubs. */
+int32_t SfWord_801163E8;
+uint32_t SfWord_801163EC;
+uint8_t SfByte_80121FEA[52 * 16];
+const char *SfWord_80116154 = "";
+const char SfText_8001397C[] = "";
+const char SfText_801165D8[] = "";
+SfListAddNode32 SfData_80122A88[850];
+int16_t SsVabTransCompleted(int16_t immediate) { (void)immediate; main_b_calls++; return 0; }
+void iEGSDisplayFromLetterbox(void (*callback)(void)) { (void)callback; main_b_calls++; }
+void iEGSDisplayToLetterbox(void (*callback)(void)) { (void)callback; main_b_calls++; }
+int32_t EGSFileOpenPC(int32_t a0, const char *name, uint32_t *file) { (void)a0; (void)name; (void)file; main_b_calls++; return 1; }

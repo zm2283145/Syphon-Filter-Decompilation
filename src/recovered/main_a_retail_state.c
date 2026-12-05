@@ -898,18 +898,6 @@ void SfGameCameraModeConfigure(SfAddress context, int32_t kind, int32_t a2, int3
     args[6] = (uint32_t)option;
     (void)sf_draft_call(0x8001D29Cu, 7u, args);
 }
-void EGSDisplayFromLetterbox(void (*callback)(void))
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)callback;
-    (void)sf_draft_call(0x800CD9F4u, 1u, args);
-}
-void EGSDisplayToLetterbox(void (*callback)(void))
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)callback;
-    (void)sf_draft_call(0x800CDA34u, 1u, args);
-}
 void iWeaponShootCB(void)
 {
     (void)sf_draft_call(0x80025C04u, 0u, NULL);

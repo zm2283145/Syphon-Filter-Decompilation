@@ -1,0 +1,265 @@
+#include "sf/recovered.h"
+#ifdef _MSC_VER
+#pragma warning(disable: 4210) /* block-scope callee declarations mirror the original units */
+#pragma warning(disable: 4146) /* frame axis components are negated as words */
+#pragma warning(disable: 4244) /* narrowing stores mirror the original halfword writes */
+#endif
+
+/* Retail routines with a prototype counterpart, reconstructed independently
+   from the US retail executable. Names come from address-order alignment with
+   the SCUS-94362 demo SIPHON.MAP (sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c)
+   where neighbouring routines and sizes agree; other slots keep sub_ names. */
+
+/* 0x80035F44: clears the camera shake magnitude word. */
+void sub_80035F44(uint8_t *camera)
+{
+    *(int32_t *)(camera + 0x168) = 0;
+}
+
+/* 0x800BF02C */
+int16_t SoundRegisterVABComplete(void)
+{
+    extern int16_t SsVabTransCompleted(int16_t immediate);
+    extern int32_t SfWord_801163E8;
+    extern uint32_t SfWord_801163EC;
+    int16_t result;
+
+    result = SsVabTransCompleted(0);
+    if (result != 0 && SfWord_801163E8 != -1) {
+        gVabBlock[SfWord_801163E8] = SfWord_801163EC;
+        SfWord_801163E8 = -1;
+    }
+    return result;
+}
+
+/* 0x800C5D90 */
+void GetGroupMember(int32_t group, int32_t member, int32_t *a, int32_t *b, int32_t *c)
+{
+    typedef struct SfGroupMembers {
+        uint8_t a[0x10];
+        uint8_t b[0x10];
+        uint8_t c[0x10];
+        uint8_t unknown_30[4];
+    } SfGroupMembers;
+    extern SfGroupMembers SfByte_80121FEA[];
+
+    *a = SfByte_80121FEA[group].a[member];
+    *b = SfByte_80121FEA[group].b[member];
+    *c = SfByte_80121FEA[group].c[member];
+}
+
+/* 0x8008B7C8 */
+void StringMaxedAmmoMsg(char *buffer, int16_t item, uint8_t named, uint8_t plural)
+{
+    extern char *gUseMsgs[];
+    extern const char *SfWord_80116154;
+#ifdef SF_PS1_MATCHING
+    extern int sprintf(char *buffer, const char *format, ...);
+#define SF_MAXED_SPRINTF(out, format, a, b) sprintf(out, format, a, b)
+#else
+    extern int sf_host_sprintf6(char *out, const char *format, uint32_t a, uint32_t b, uint32_t c, uint32_t d);
+#define SF_MAXED_SPRINTF(out, format, a, b) sf_host_sprintf6(out, format, (uint32_t)(uintptr_t)(a), (uint32_t)(uintptr_t)(b), 0, 0)
+#endif
+
+    SF_MAXED_SPRINTF(buffer, SfWord_80116154, gUseMsgs[item], sub_8008B668(item, named, plural));
+#undef SF_MAXED_SPRINTF
+}
+
+/* 0x800C8E28 */
+void EGSDisplaySetupTransformFrameToScreen(uint8_t *camera, SfLocalScreenMatrix *m)
+{
+    SfLocalScreenMatrix local;
+
+    local.m[0][0] = m->m[0][0];
+    local.m[0][1] = -m->m[0][1];
+    local.m[0][2] = m->m[0][2];
+    local.m[1][0] = -m->m[1][0];
+    local.m[1][1] = m->m[1][1];
+    local.m[1][2] = -m->m[1][2];
+    local.m[2][0] = m->m[2][0];
+    local.m[2][1] = -m->m[2][1];
+    local.m[2][2] = m->m[2][2];
+    local.t[0] = m->t[0];
+    local.t[1] = -m->t[1];
+    local.t[2] = m->t[2];
+    EGSDisplaySetupTransformLocalToScreen(camera, &local);
+}
+
+/* 0x800CD9F4 */
+void EGSDisplayFromLetterbox(void (*callback)(void))
+{
+    extern void iEGSDisplayFromLetterbox(void (*callback)(void));
+    extern void iEGSDisplayToLetterbox(void (*callback)(void));
+
+    EGSDisplayQueueInterrupt((uint32_t)(uintptr_t)iEGSDisplayToLetterbox, 0, (uint32_t)(uintptr_t)callback);
+    iEGSDisplayFromLetterbox(callback);
+}
+
+/* 0x800CDA34 */
+void EGSDisplayToLetterbox(void (*callback)(void))
+{
+    extern void iEGSDisplayFromLetterbox(void (*callback)(void));
+    extern void iEGSDisplayToLetterbox(void (*callback)(void));
+
+    EGSDisplayQueueInterrupt((uint32_t)(uintptr_t)iEGSDisplayFromLetterbox, 0, (uint32_t)(uintptr_t)callback);
+    iEGSDisplayToLetterbox(callback);
+}
+
+/* 0x800DCC6C: transforms an axis into the frame's space and writes matrix column 0. */
+int32_t EGSFrameSetLocalX(uint8_t *frame, SfAddress reference, const SfVector3 *axis)
+{
+    int32_t result;
+
+    if (*(uint8_t **)(frame + 0x20) != 0) {
+        SfVector3 v;
+
+        result = EGSFrameTransformVector(axis, reference, *(SfAddress *)(*(uint8_t **)(frame + 0x20) + 0x20), &v);
+        v.word[1] = -v.word[1];
+        *(int16_t *)(*(uint8_t **)(frame + 0x20) + 0x0) = v.word[0];
+        *(int16_t *)(*(uint8_t **)(frame + 0x20) + 0x6) = v.word[1];
+        *(int16_t *)(*(uint8_t **)(frame + 0x20) + 0xC) = v.word[2];
+        *(*(uint8_t **)(frame + 0x20) + 0x2C) = 1;
+    } else {
+        SfVector3 w;
+
+        result = EGSFrameTransformVector(axis, reference, 0, &w);
+        w.word[1] = -w.word[1];
+        *(int16_t *)(frame + 0x0) = w.word[0];
+        *(int16_t *)(frame + 0x6) = w.word[1];
+        *(int16_t *)(frame + 0xC) = w.word[2];
+    }
+    return result;
+}
+
+/* 0x800DCD38: as EGSFrameSetLocalX for matrix column 1. */
+int32_t EGSFrameSetLocalY(uint8_t *frame, SfAddress reference, const SfVector3 *axis)
+{
+    int32_t result;
+
+    if (*(uint8_t **)(frame + 0x20) != 0) {
+        SfVector3 v;
+
+        result = EGSFrameTransformVector(axis, reference, *(SfAddress *)(*(uint8_t **)(frame + 0x20) + 0x20), &v);
+        v.word[0] = -v.word[0];
+        v.word[2] = -v.word[2];
+        *(int16_t *)(*(uint8_t **)(frame + 0x20) + 0x2) = v.word[0];
+        *(int16_t *)(*(uint8_t **)(frame + 0x20) + 0x8) = v.word[1];
+        *(int16_t *)(*(uint8_t **)(frame + 0x20) + 0xE) = v.word[2];
+        *(*(uint8_t **)(frame + 0x20) + 0x2C) = 1;
+    } else {
+        SfVector3 w;
+
+        result = EGSFrameTransformVector(axis, reference, 0, &w);
+        w.word[0] = -w.word[0];
+        w.word[2] = -w.word[2];
+        *(int16_t *)(frame + 0x2) = w.word[0];
+        *(int16_t *)(frame + 0x8) = w.word[1];
+        *(int16_t *)(frame + 0xE) = w.word[2];
+    }
+    return result;
+}
+
+/* 0x800DCE10: as EGSFrameSetLocalX for matrix column 2. */
+int32_t EGSFrameSetLocalZ(uint8_t *frame, SfAddress reference, const SfVector3 *axis)
+{
+    int32_t result;
+
+    if (*(uint8_t **)(frame + 0x20) != 0) {
+        SfVector3 v;
+
+        result = EGSFrameTransformVector(axis, reference, *(SfAddress *)(*(uint8_t **)(frame + 0x20) + 0x20), &v);
+        v.word[1] = -v.word[1];
+        *(int16_t *)(*(uint8_t **)(frame + 0x20) + 0x4) = v.word[0];
+        *(int16_t *)(*(uint8_t **)(frame + 0x20) + 0xA) = v.word[1];
+        *(int16_t *)(*(uint8_t **)(frame + 0x20) + 0x10) = v.word[2];
+        *(*(uint8_t **)(frame + 0x20) + 0x2C) = 1;
+    } else {
+        SfVector3 w;
+
+        result = EGSFrameTransformVector(axis, reference, 0, &w);
+        w.word[1] = -w.word[1];
+        *(int16_t *)(frame + 0x4) = w.word[0];
+        *(int16_t *)(frame + 0xA) = w.word[1];
+        *(int16_t *)(frame + 0x10) = w.word[2];
+    }
+    return result;
+}
+
+/* 0x800DDBE8 */
+void DoAssertPrint(const char *message, const char *file, int32_t line)
+{
+    extern const char SfText_8001397C[];
+    extern const char SfText_801165D8[];
+#ifdef SF_PS1_MATCHING
+    extern int printf(const char *format, ...);
+#define SF_ASSERT_PRINT2(format, a) printf(format, a)
+#define SF_ASSERT_PRINT3(format, a, b) printf(format, a, b)
+#else
+#define SF_ASSERT_PRINT2(format, a) ((void)(format), (void)(a))
+#define SF_ASSERT_PRINT3(format, a, b) ((void)(format), (void)(a), (void)(b))
+#endif
+
+    SF_ASSERT_PRINT3(SfText_8001397C, file, line);
+    if (message != 0) {
+        SF_ASSERT_PRINT2(SfText_801165D8, message);
+    }
+#undef SF_ASSERT_PRINT2
+#undef SF_ASSERT_PRINT3
+}
+
+/* 0x800DE504: links the 850-node pool into the free list. */
+void EGSListInit(void)
+{
+    extern SfListAddNode32 SfData_80122A88[];
+    int32_t i;
+
+    sf_list_state.count = 0;
+    for (i = 0; i < 850; i++) {
+        if (i < 849) {
+            SfData_80122A88[i].next = (uint32_t)(uintptr_t)&SfData_80122A88[i + 1];
+        } else {
+            SfData_80122A88[i].next = 0;
+        }
+        if (i != 0) {
+            SfData_80122A88[i].previous = (uint32_t)(uintptr_t)&SfData_80122A88[i - 1];
+        } else {
+            SfData_80122A88[i].previous = 0;
+        }
+        SfData_80122A88[i].value = 0;
+    }
+    sf_list_state.free_head = (uint32_t)(uintptr_t)SfData_80122A88;
+}
+
+/* 0x800DFBEC */
+int32_t EGSHogOpenPC(int32_t a0, const char *name, uint32_t unused_word, uint32_t *output)
+{
+    extern int32_t EGSFileOpenPC(int32_t a0, const char *name, uint32_t *file);
+    uint32_t file;
+    int32_t result;
+
+    if (name == 0 || name == sf_hog_open_invalid_name || output == 0) {
+        return 1;
+    }
+    result = EGSFileOpenPC(a0, name, &file);
+    if (result == 0) {
+        result = EGSHogOpen_Common(file, unused_word, output, 0, 0);
+    }
+    return result;
+}
+
+/* 0x800E01A0 */
+int32_t EGSFileReadHogDirectory(SfFileR *file, uint8_t *directory)
+{
+    extern const char SfEgsHogSourceName[];
+    uint32_t read;
+
+    if (EGSFileRead(file, directory, 0x800, &read) != 0) {
+        return 0;
+    }
+    if (*(int32_t *)(directory + 0x10) != 0x800) {
+        EGSDebugAssert(1, 0, SfEgsHogSourceName, 597);
+    }
+    *(int32_t *)(directory + 0x7F8) = CdPosToInt(file);
+    *(int32_t *)(directory + 0x7FC) = *(int32_t *)((uint8_t *)file + 4);
+    return 1;
+}

@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "b72564d7990301446f6cf6f6f64c591d5b2e471e07796d7d60d3559740b8efe9",
+  "source_digest": "2a7e6791ea50613f79395122babd80066799caff923e3da946f254d939f97660",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -13896,12 +13896,186 @@
       "compiled_size": 324,
       "compiled_sha256": "0386a2f4d25a55f1c0cb7f0c27a80cf8f90478fba8ed007fe791473a8bf1b688",
       "exact": true
+    },
+    {
+      "name": "sub_80035F44",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80035F44",
+      "target_size": 8,
+      "compiled_size": 8,
+      "compiled_sha256": "64f52fbe9e9459891ebdb5350f6e3096c3fb4951ff60f0e67eb93335d202a7f0",
+      "exact": true
+    },
+    {
+      "name": "SoundRegisterVABComplete",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "address": "0x800BF02C",
+      "target_size": 92,
+      "compiled_size": 92,
+      "compiled_sha256": "1fdeeb564cacb3da937ae5dc1550a3cd0df6982b3221744da7fe1187a2228623",
+      "exact": true
+    },
+    {
+      "name": "GetGroupMember",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800C5D90",
+      "target_size": 92,
+      "compiled_size": 92,
+      "compiled_sha256": "61d50c5c8a3fe00b2d8a4e9c317ce67720dd92740682548291e080801172cb4d",
+      "exact": true
+    },
+    {
+      "name": "StringMaxedAmmoMsg",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "address": "0x8008B7C8",
+      "target_size": 100,
+      "compiled_size": 100,
+      "compiled_sha256": "3703a33249d8dacc3cc5e2af157bc3ada0de7a3a26a13057cb7c928f30b84d7a",
+      "exact": true
+    },
+    {
+      "name": "EGSDisplaySetupTransformFrameToScreen",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800C8E28",
+      "target_size": 192,
+      "compiled_size": 192,
+      "compiled_sha256": "bf63dbddaea55bebee362e11676c6256cf2b1d681326cf81fbb38fc9ea3b69ed",
+      "exact": true
+    },
+    {
+      "name": "EGSDisplayFromLetterbox",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800CD9F4",
+      "target_size": 64,
+      "compiled_size": 64,
+      "compiled_sha256": "3c4081ee248f99469198c6ea21c7d749193b932db3dc9258f3c0b97d1fadce4f",
+      "exact": true
+    },
+    {
+      "name": "EGSDisplayToLetterbox",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800CDA34",
+      "target_size": 64,
+      "compiled_size": 64,
+      "compiled_sha256": "0d390adb5a2eb160fb5c071457b559bdec83b330bfecd924fb361c481ffc45d5",
+      "exact": true
+    },
+    {
+      "name": "EGSFrameSetLocalX",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800DCC6C",
+      "target_size": 204,
+      "compiled_size": 204,
+      "compiled_sha256": "2c93384659efbf52524a73478bcc78dcf8064e55bcbe6ddc4f77b2bb6634126b",
+      "exact": true
+    },
+    {
+      "name": "EGSFrameSetLocalY",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800DCD38",
+      "target_size": 216,
+      "compiled_size": 216,
+      "compiled_sha256": "1daba090739dd83e4c8e79307135c31029ebfcecb60cee4364e8fb5d76da1b93",
+      "exact": true
+    },
+    {
+      "name": "EGSFrameSetLocalZ",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800DCE10",
+      "target_size": 204,
+      "compiled_size": 204,
+      "compiled_sha256": "d49e110b3d387c091dd9727c4a6c64aa45d1838d46b35dfd62ada4be92e42156",
+      "exact": true
+    },
+    {
+      "name": "DoAssertPrint",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800DDBE8",
+      "target_size": 76,
+      "compiled_size": 76,
+      "compiled_sha256": "92d6c65f7a59651a3d16108a181217c5b0d997a499b3a1264314a4580c8734a0",
+      "exact": true
+    },
+    {
+      "name": "EGSListInit",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "address": "0x800DE504",
+      "target_size": 156,
+      "compiled_size": 156,
+      "compiled_sha256": "38d3c2549d5add5b18207f4f5dc52e78e9e7720e3cfed47746ecfad7a071b09d",
+      "exact": true
+    },
+    {
+      "name": "EGSHogOpenPC",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800DFBEC",
+      "target_size": 120,
+      "compiled_size": 120,
+      "compiled_sha256": "c5dd178f1db092f224432d4a07e5839cd9dc78c75387cb6a810263986d706b5b",
+      "exact": true
+    },
+    {
+      "name": "EGSFileReadHogDirectory",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800E01A0",
+      "target_size": 128,
+      "compiled_size": 128,
+      "compiled_sha256": "8105bdd4cd74aba39acce1336445d18ef7bcbb705880a6d9c71bf0bdc73913a8",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "b72564d7990301446f6cf6f6f64c591d5b2e471e07796d7d60d3559740b8efe9",
+    "source_digest": "2a7e6791ea50613f79395122babd80066799caff923e3da946f254d939f97660",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
