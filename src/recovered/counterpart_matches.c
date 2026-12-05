@@ -4,6 +4,11 @@
 #pragma warning(disable: 4146) /* frame axis components are negated as words */
 #pragma warning(disable: 4244) /* narrowing stores mirror the original halfword writes */
 #pragma warning(disable: 4701) /* box-face hit points are only read after the face test assigns them */
+#pragma warning(disable: 4703) /* hot-box node-type switches have no default case, as compiled */
+#endif
+#if defined(__GNUC__) && __GNUC__ >= 5 && !defined(__clang__)
+/* Hot-box node-type switches have no default case, as compiled. */
+#pragma GCC diagnostic ignored "-Wmaybe-uninitialized"
 #endif
 
 /* Retail routines with a prototype counterpart, reconstructed independently
@@ -2388,4 +2393,313 @@ int32_t EGSGeometry_IsIntersectLineSegment2UnrotBox(void *segment_view, int32_t 
         }
     }
     return 0;
+}
+
+/* 0x80073FC8: CobjHandleHotBoxLosXZ (prototype MAP name). Hot-box line of sight
+   test in the XZ plane: rejects boxes outside the query radius/reach, moves the
+   query segment into the box frame (inverse matrix for rotated boxes, origin
+   offset for axis-aligned model bounds), then flags the query as blocked when
+   the segment start lies inside the box or the ray crosses it. Node types:
+   1 = rotated box, 2 = animated object, 3 = static model bounds. */
+int32_t CobjHandleHotBoxLosXZ(void *node_view, void *query_view, uint8_t *hit)
+{
+    typedef struct SfHbVec {
+        int32_t x;
+        int32_t y;
+        int32_t z;
+        int32_t pad;
+    } SfHbVec;
+    typedef struct SfHbMtx {
+        int16_t m[3][3];
+        int16_t pad;
+        int32_t t[3];
+    } SfHbMtx;
+    typedef struct SfHbBox {
+        SfHbVec lo;
+        SfHbVec hi;
+    } SfHbBox;
+    typedef struct SfHbSeg {
+        SfHbVec a;
+        SfHbVec b;
+    } SfHbSeg;
+    typedef struct SfHbRot {
+        uint8_t pad00[4];
+        SfHbVec center;
+        SfHbMtx frame;
+        SfHbVec size;
+    } SfHbRot;
+    typedef struct SfHbModel {
+        uint8_t pad00[12];
+        SfHbMtx *frame;
+        SfHbBox *bounds;
+    } SfHbModel;
+    typedef struct SfHbGobj {
+        uint8_t pad00[8];
+        SfHbModel *model;
+    } SfHbGobj;
+    typedef struct SfHbNode {
+        void *obj;
+        uint8_t type;
+    } SfHbNode;
+    typedef struct SfHbQuery {
+        int32_t unk00;
+        void *last;
+        void *self;
+        void *ignore;
+        int32_t unk10;
+        SfHbSeg seg;
+        SfHbVec point;
+        int32_t radius;
+        int32_t unk48;
+        int32_t margin;
+        int32_t unk50;
+        uint8_t blocked;
+    } SfHbQuery;
+    extern int32_t EGSGeometry_GetIntersectRaySegment2UnrotBox(void *ray_view, int32_t *box_view, int32_t margin, uint8_t *hit, void *point_view, void *normal_view);
+#define node ((SfHbNode *)node_view)
+#define q ((SfHbQuery *)query_view)
+    SfHbVec point;
+    SfHbVec center;
+    SfHbVec d;
+    SfHbVec half;
+    SfHbVec v;
+    int32_t radius;
+    int32_t adx;
+    int32_t adz;
+    int32_t reach;
+    int32_t span;
+    int32_t margin;
+    uint8_t type;
+
+    q->last = q->self;
+    *hit = 0;
+    type = node->type;
+    radius = q->radius;
+    point = q->point;
+    switch (type) {
+    case 1:
+        center = ((SfHbRot *)node->obj)->center;
+        break;
+    case 2:
+        center.x = ((SfHbGobj *)node->obj)->model->frame->t[0];
+        center.y = ((SfHbGobj *)node->obj)->model->frame->t[1];
+        center.z = ((SfHbGobj *)node->obj)->model->frame->t[2];
+        center.y = -center.y;
+        break;
+    case 3: {
+        SfHbBox *b = ((SfHbModel *)node->obj)->bounds;
+
+        center.x = b->hi.x + b->lo.x;
+        center.y = b->hi.y + b->lo.y;
+        center.z = b->hi.z + b->lo.z;
+        center.x = center.x >= 0 ? center.x >> 1 : -(-center.x >> 1);
+        center.y = center.y >= 0 ? center.y >> 1 : -(-center.y >> 1);
+        center.z = center.z >= 0 ? center.z >> 1 : -(-center.z >> 1);
+        break;
+    }
+    }
+    d.x = center.x - point.x;
+    adx = abs(d.x);
+    if (radius < adx) {
+        return 1;
+    }
+    d.z = center.z - point.z;
+    adz = abs(d.z);
+    if (radius < adz) {
+        return 1;
+    }
+    margin = q->margin;
+    switch (type) {
+    case 1:
+        v = ((SfHbRot *)node->obj)->size;
+        half.x = v.x >> 1;
+        half.y = v.y >> 1;
+        half.z = v.z >> 1;
+        break;
+    case 2: {
+        SfHbBox *b = ((SfHbGobj *)node->obj)->model->bounds;
+
+        half.x = b->hi.x - b->lo.x;
+        half.y = b->hi.y - b->lo.y;
+        half.z = b->hi.z - b->lo.z;
+        break;
+    }
+    case 3: {
+        SfHbBox *b = ((SfHbModel *)node->obj)->bounds;
+
+        half.x = b->hi.x - b->lo.x;
+        half.y = b->hi.y - b->lo.y;
+        half.z = b->hi.z - b->lo.z;
+        half.x >>= 1;
+        half.y >>= 1;
+        half.z >>= 1;
+        break;
+    }
+    }
+    reach = half.x + half.z + margin;
+    if (reach < adx || reach < adz) {
+        return 1;
+    }
+    span = adz;
+    if (span < adx) {
+        span = adx;
+    }
+    if (reach < span) {
+        return 1;
+    }
+    if (type == 2 && node->obj == q->self) {
+        return 1;
+    }
+    {
+        SfHbSeg seg;
+        SfHbMtx inv;
+        SfHbBox box;
+        SfHbVec at;
+        SfHbVec normal;
+        uint8_t aligned;
+        SfHbMtx *m;
+
+        (void)&aligned;
+        (void)&m;
+        seg = q->seg;
+        switch (type) {
+        case 1:
+            aligned = 0;
+            break;
+        case 2:
+            aligned = 0;
+            break;
+        case 3:
+            aligned = 1;
+            break;
+        }
+        if (!aligned) {
+            switch (type) {
+            case 1:
+                m = &((SfHbRot *)node->obj)->frame;
+                break;
+            case 2:
+                inv.m[0][0] = ((SfHbGobj *)node->obj)->model->frame->m[0][0];
+                inv.m[0][1] = -((SfHbGobj *)node->obj)->model->frame->m[0][1];
+                inv.m[0][2] = ((SfHbGobj *)node->obj)->model->frame->m[0][2];
+                inv.m[1][0] = -((SfHbGobj *)node->obj)->model->frame->m[1][0];
+                inv.m[1][1] = ((SfHbGobj *)node->obj)->model->frame->m[1][1];
+                inv.m[1][2] = -((SfHbGobj *)node->obj)->model->frame->m[1][2];
+                inv.m[2][0] = ((SfHbGobj *)node->obj)->model->frame->m[2][0];
+                inv.m[2][1] = -((SfHbGobj *)node->obj)->model->frame->m[2][1];
+                inv.m[2][2] = ((SfHbGobj *)node->obj)->model->frame->m[2][2];
+                inv.t[0] = ((SfHbGobj *)node->obj)->model->frame->t[0];
+                inv.t[1] = -((SfHbGobj *)node->obj)->model->frame->t[1];
+                inv.t[2] = ((SfHbGobj *)node->obj)->model->frame->t[2];
+                EGSMath_MatrixInvert((const SfFrame *)&inv, (SfMatrix32 *)&inv);
+                m = &inv;
+                break;
+            case 3:
+                inv.m[0][0] = ((SfHbModel *)node->obj)->frame->m[0][0];
+                inv.m[0][1] = -((SfHbModel *)node->obj)->frame->m[0][1];
+                inv.m[0][2] = ((SfHbModel *)node->obj)->frame->m[0][2];
+                inv.m[1][0] = -((SfHbModel *)node->obj)->frame->m[1][0];
+                inv.m[1][1] = ((SfHbModel *)node->obj)->frame->m[1][1];
+                inv.m[1][2] = -((SfHbModel *)node->obj)->frame->m[1][2];
+                inv.m[2][0] = ((SfHbModel *)node->obj)->frame->m[2][0];
+                inv.m[2][1] = -((SfHbModel *)node->obj)->frame->m[2][1];
+                inv.m[2][2] = ((SfHbModel *)node->obj)->frame->m[2][2];
+                inv.t[0] = ((SfHbModel *)node->obj)->frame->t[0];
+                inv.t[1] = -((SfHbModel *)node->obj)->frame->t[1];
+                inv.t[2] = ((SfHbModel *)node->obj)->frame->t[2];
+                EGSMath_MatrixInvert((const SfFrame *)&inv, (SfMatrix32 *)&inv);
+                m = &inv;
+                break;
+            }
+            EGSGeometry_TransformRay((const uint8_t *)&seg, (SfMatrix32 *)m, (uint8_t *)&seg);
+        } else {
+            switch (type) {
+            case 1:
+                v.x = -((SfHbRot *)node->obj)->frame.t[0];
+                v.y = -((SfHbRot *)node->obj)->frame.t[1];
+                v.z = -((SfHbRot *)node->obj)->frame.t[2];
+                break;
+            case 2:
+                v.x = ((SfHbGobj *)node->obj)->model->frame->t[0];
+                v.y = ((SfHbGobj *)node->obj)->model->frame->t[1];
+                v.z = ((SfHbGobj *)node->obj)->model->frame->t[2];
+                v.y = -v.y;
+                break;
+            case 3: {
+                SfHbBox *b = ((SfHbModel *)node->obj)->bounds;
+
+                v.x = b->hi.x + b->lo.x;
+                v.y = b->hi.y + b->lo.y;
+                v.z = b->hi.z + b->lo.z;
+                v.x = v.x >= 0 ? v.x >> 1 : -(-v.x >> 1);
+                v.y = v.y >= 0 ? v.y >> 1 : -(-v.y >> 1);
+                v.z = v.z >= 0 ? v.z >> 1 : -(-v.z >> 1);
+                break;
+            }
+            }
+            seg.a.x -= v.x;
+            seg.a.y -= v.y;
+            seg.a.z -= v.z;
+        }
+        switch (type) {
+        case 1:
+            box.lo.x = 0;
+            box.lo.y = 0;
+            box.lo.z = 0;
+            box.hi = ((SfHbRot *)node->obj)->size;
+            break;
+        case 2: {
+            int32_t swap;
+
+            box = *((SfHbGobj *)node->obj)->model->bounds;
+            swap = box.lo.y;
+            box.lo.y = box.hi.y;
+            box.hi.y = swap;
+            box.lo.y = -box.lo.y;
+            box.hi.y = -box.hi.y;
+            break;
+        }
+        case 3: {
+            int32_t swap;
+            SfHbVec c;
+
+            box = *((SfHbModel *)node->obj)->bounds;
+            swap = box.lo.y;
+            box.lo.y = box.hi.y;
+            box.hi.y = swap;
+            box.lo.y = -box.lo.y;
+            box.hi.y = -box.hi.y;
+            c.x = box.hi.x + box.lo.x;
+            c.y = box.hi.y + box.lo.y;
+            c.z = box.hi.z + box.lo.z;
+            c.x = c.x >= 0 ? c.x >> 1 : -(-c.x >> 1);
+            c.y = c.y >= 0 ? c.y >> 1 : -(-c.y >> 1);
+            c.z = c.z >= 0 ? c.z >> 1 : -(-c.z >> 1);
+            box.lo.x -= c.x;
+            box.lo.y -= c.y;
+            box.lo.z -= c.z;
+            box.hi.x -= c.x;
+            box.hi.y -= c.y;
+            box.hi.z -= c.z;
+            break;
+        }
+        }
+        if (seg.a.x >= box.lo.x && seg.a.x <= box.hi.x && seg.a.z >= box.lo.z && seg.a.z <= box.hi.z) {
+            *hit = 1;
+            at = seg.a;
+            normal.x = 0;
+            normal.y = 0;
+            normal.z = 0;
+        } else {
+            box.hi.y = 0x27100;
+            box.lo.y = -0x27100;
+            EGSGeometry_GetIntersectRaySegment2UnrotBox(&seg, (int32_t *)&box, 0, hit, &at, &normal);
+        }
+        if (*hit && (type != 2 || node->obj != q->ignore)) {
+            q->blocked = 1;
+        }
+    }
+    return 1;
+#undef node
+#undef q
 }
