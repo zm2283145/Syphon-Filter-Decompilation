@@ -10195,6 +10195,23 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "SysInit",
+      "address": "0x80014D6C",
+      "size": 560,
+      "target_sha256": "cf1cfd7a2696dcd7692bb3f562e888b7b8398813a721daeff2f443827abefb7f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gLevelGameObjCount,gSystemTick,gLevelReady"
+      ],
+      "rodata": {
+        "address": "0x80010050",
+        "size": 24,
+        "target_sha256": "45db157a8ef83465f98d4d2b4be60a266eac14ca1f71598116025fb2772cd623"
+      }
     }
   ],
   "external_functions": [
@@ -12266,6 +12283,18 @@
     {
       "name": "sub_80058BC0",
       "address": "0x80058BC0"
+    },
+    {
+      "name": "EGSDisplayReinitCameras",
+      "address": "0x800CCB40"
+    },
+    {
+      "name": "BreakDraw",
+      "address": "0x800E7CA4"
+    },
+    {
+      "name": "ShadowInit",
+      "address": "0x80093540"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -14519,9 +14548,9 @@
       "name": "SfSysMessageQueue",
       "address": "0x80116C68",
       "prototype": "0x80110560",
-      "size": 900,
+      "size": 2804,
       "access_width": 4,
-      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Size is the count word plus the 100 28-byte entries that retail SysInit clears. Access view only; no Data matching credit."
     },
     {
       "name": "SfMoveRequests",
@@ -17016,6 +17045,20 @@
       "size": 2,
       "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gLevelReady",
+      "address": "0x80116962",
+      "size": 1,
+      "access_width": 1,
+      "status": "SIPHON.MAP prototype and demo name, placed by SysInit's matching store order. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfInitOvl_8014D7AC",
+      "address": "0x8014D7AC",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: INIT.OVL entry point called by retail SysInit. Access view only; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

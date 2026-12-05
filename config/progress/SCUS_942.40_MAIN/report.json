@@ -1,16 +1,16 @@
 {
   "measures": {
-    "fuzzy_match_percent": 35.355328,
+    "fuzzy_match_percent": 35.41518,
     "total_code": "935644",
-    "matched_code": "330800",
-    "matched_code_percent": 35.355328,
+    "matched_code": "331360",
+    "matched_code_percent": 35.41518,
     "total_data": "153548",
     "matched_data": "153536",
     "matched_data_percent": 99.99219,
     "total_functions": 2509,
-    "matched_functions": 1776,
-    "matched_functions_percent": 70.78517,
-    "total_units": 2271
+    "matched_functions": 1777,
+    "matched_functions_percent": 70.82503,
+    "total_units": 2272
   },
   "units": [
     {
@@ -132,16 +132,16 @@
     {
       "name": "core/__unrecovered_range_80014D24",
       "measures": {
-        "total_code": "632",
+        "total_code": "72",
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "632",
+          "size": "72",
           "metadata": {}
         }
       ],
@@ -151,17 +151,50 @@
           "size": "72",
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "sub_80014D6C",
-          "size": "560",
-          "metadata": {},
-          "address": "72"
         }
       ],
       "metadata": {
         "complete": false,
         "source_path": "src/xport",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/SysInit",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "560",
+        "matched_code": "560",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "560",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SysInit",
+          "size": "560",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/counterpart_matches.c",
         "progress_categories": [
           "core"
         ]
@@ -87705,16 +87738,16 @@
       "id": "core",
       "name": "Main executable",
       "measures": {
-        "fuzzy_match_percent": 37.886444,
+        "fuzzy_match_percent": 37.954914,
         "total_code": "817844",
-        "matched_code": "309852",
-        "matched_code_percent": 37.886444,
+        "matched_code": "310412",
+        "matched_code_percent": 37.954914,
         "matched_data_percent": 100.0,
         "total_functions": 2242,
-        "matched_functions": 1559,
-        "matched_functions_percent": 69.536125,
+        "matched_functions": 1560,
+        "matched_functions_percent": 69.580734,
         "complete_data_percent": 100.0,
-        "total_units": 1856
+        "total_units": 1857
       }
     },
     {

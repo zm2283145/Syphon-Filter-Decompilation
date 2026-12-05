@@ -211,7 +211,7 @@ int32_t SfCountdownStartB;
 int32_t SfCountdownStartC;
 int32_t gInterfaceCurrentMode[1];
 int32_t SfScriptCamBusy;
-uint8_t SfSysMessageQueue[4 + 28 * 32];
+uint8_t SfSysMessageQueue[4 + 28 * 100];
 uint32_t SfMoveRequests[64];
 int32_t gPlayerOffset;
 uint32_t gExeTick;

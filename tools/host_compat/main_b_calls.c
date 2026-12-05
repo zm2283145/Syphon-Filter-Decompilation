@@ -540,3 +540,10 @@ void sub_8005DE18(uint8_t *gobj) { (void)gobj; main_b_calls++; }
 void sub_80062220(uint8_t *gobj) { (void)gobj; main_b_calls++; }
 void sub_80066F90(uint8_t *gobj) { (void)gobj; main_b_calls++; }
 void sub_80058BC0(int32_t id) { (void)id; main_b_calls++; }
+/* SysInit (0x80014D6C) host stand-ins. */
+uint8_t sf_upstream_heap_boundary[4];
+uint8_t gLevelReady;
+void EGSDisplayReinitCameras(void) {}
+void BreakDraw(void) {}
+void ShadowInit(void) {}
+void SfInitOvl_8014D7AC(uint8_t mode) { (void)mode; }

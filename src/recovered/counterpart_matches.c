@@ -5564,3 +5564,120 @@ int32_t TextIsStringShowing(uint16_t id)
     return showing;
 #undef SF_TIS_TICK
 }
+
+/* 0x80014D6C: SysInit (prototype and demo MAP name). System start-up for
+ * a mode: resets the tick, memory and debug state, quiets flagged object
+ * timers on mode 3, brings up the devices and MOVIE.OVL on mode 1 or
+ * reinitializes the display otherwise, loads INIT.OVL, runs the subsystem
+ * initializers and clears the 100-entry system message queue. Retail hands
+ * the mode to an INIT.OVL entry point where the prototype posted a
+ * message. Reconstructed from US retail with MrSapps/UnfilteredSyphon
+ * (upstream 8950f27, used with the author's permission) as orientation;
+ * the overlay names are compiler-generated .rodata strings. */
+void SysInit(uint8_t mode)
+{
+    typedef struct SfSysInitEntry { int16_t type; uint8_t pad_02[26]; } SfSysInitEntry;
+    typedef struct SfSysInitQueue { int32_t count; SfSysInitEntry entries[100]; } SfSysInitQueue;
+    typedef struct SfSysInitTimer { uint8_t pad_00[16]; int32_t active; } SfSysInitTimer;
+    typedef struct SfSysInitAnim { uint8_t pad_00[32]; SfSysInitTimer *timer; uint8_t pad_24[4]; uint32_t flags; } SfSysInitAnim;
+    typedef struct SfSysInitModel { uint8_t pad_00[16]; SfSysInitAnim *anim; } SfSysInitModel;
+    typedef struct SfSysInitRuntime { uint8_t pad_00[8]; SfSysInitModel *model; } SfSysInitRuntime;
+    typedef struct SfSysInitObject { uint8_t pad_00[52]; SfSysInitRuntime *runtime; uint8_t pad_38[20]; } SfSysInitObject;
+#ifdef SF_PS1_MATCHING
+    extern uint32_t gSystemTick;
+    extern SfSysInitQueue SfSysMessageQueue;
+#define SF_SYSI_TICK gSystemTick
+#define SF_SYSI_QUEUE SfSysMessageQueue
+#define SF_SYSI_OBJECTS ((SfSysInitObject *)gameObjectsInfo)
+#else
+    extern uint32_t gSystemTick[];
+    extern uint8_t SfSysMessageQueue[];
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+    extern int32_t gLevelGameObjCount;
+#define SF_SYSI_TICK gSystemTick[0]
+#define SF_SYSI_QUEUE (*(SfSysInitQueue *)(void *)SfSysMessageQueue)
+#define SF_SYSI_OBJECTS ((SfSysInitObject *)(void *)gameObjectsInfo)
+#endif
+    extern int32_t mSystemStateDepth;
+    extern uint8_t sf_upstream_heap_boundary[];
+    extern uint8_t gLevelReady;
+    extern uint8_t SfDemoWindowId;
+    extern void SysLoadTextureCacheOverlay(const char *name, uint32_t flags);
+    extern int32_t EGSDisplayInit(void);
+    extern void EGSDisplayReinitCameras(void);
+    extern void PauseTerrainStream(void);
+    extern void BreakDraw(void);
+    extern void SysLoadOverlay(const char *name, void *base, int32_t flags);
+    extern void SYSCasInit(void);
+    extern void SYSCameraInit(void);
+    extern void SYSMovementInit(void);
+    extern void SYSGameInit(void);
+    extern void ShadowInit(void);
+    extern void GameSysTableHook(void);
+    extern void SfInitOvl_8014D7AC(uint8_t mode);
+    extern void TerrainUpdateActivation(int32_t on);
+    extern void SysStatePush(int32_t state);
+    int32_t i;
+    int32_t offset;
+
+    SF_SYSI_TICK = 0;
+    EGSDebugInit(0);
+    EGSMemInit(0x801FF000);
+    EGSDebugInit(0);
+    if (mode == 3) {
+        for (i = 0; i < gLevelGameObjCount; i++) {
+            SfSysInitRuntime *rt = SF_SYSI_OBJECTS[i].runtime;
+            SfSysInitAnim *anim = 0;
+
+            if (rt != 0) {
+                if (rt->model != 0) {
+                    anim = rt->model->anim;
+                }
+                if (anim != 0 && (anim->flags & 0x400000)) {
+                    anim->timer->active = 0;
+                }
+            }
+        }
+    }
+    if (mode == 1) {
+        EGSDeviceGraphicsInit(384, 240, 0);
+        EGSDeviceCounterInitSystemClock();
+        EGSDeviceCdInit();
+        SysLoadTextureCacheOverlay("MOVIE.OVL", 0);
+        EGSDeviceControllerInit();
+        EGSDisplayInit();
+        if (mSystemStateDepth != mode) {
+            mSystemStateDepth = mode;
+        }
+    } else {
+        EGSDisplayInit();
+        EGSDisplayReinitCameras();
+        EGSDeviceRender();
+        EGSDeviceRender();
+        PauseTerrainStream();
+        UnpauseTerrainStream();
+        BreakDraw();
+    }
+    SysLoadOverlay("INIT.OVL", sf_upstream_heap_boundary, 0);
+    SYSCasInit();
+    SYSCameraInit();
+    SYSMovementInit();
+    SYSGameInit();
+    ShadowInit();
+    for (offset = 99 * 28; offset >= 0; offset -= 28) {
+        *(int16_t *)((uint8_t *)SF_SYSI_QUEUE.entries + offset) = 0;
+    }
+    SF_SYSI_QUEUE.count = 0;
+    GameSysTableHook();
+    gLevelReady = 0;
+    SfInitOvl_8014D7AC(mode);
+    if (mode != 1) {
+        TerrainUpdateActivation(1);
+    } else {
+        SysStatePush(4);
+    }
+    SfDemoWindowId = 255;
+#undef SF_SYSI_TICK
+#undef SF_SYSI_QUEUE
+#undef SF_SYSI_OBJECTS
+}
