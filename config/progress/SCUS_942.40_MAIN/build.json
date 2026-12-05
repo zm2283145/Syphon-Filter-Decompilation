@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "cbb991ae027b7f8fb70a39f99e7486b8dee24ce78b04ffe33b5b0b6525a4e7fe",
+  "source_digest": "4d1d625be28b5143e3a5dee2f23910cf2abac672a8d46a035b47e2d44196d000",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -16109,12 +16109,28 @@
       "compiled_size": 1076,
       "compiled_sha256": "17720695a768dfbd546d0eef88ffba5334f8e1fd8ddd70f8207dce10b21f63db",
       "exact": true
+    },
+    {
+      "name": "GameCamDeathViewCASAnimCB",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerOffset,SfWord_80116B4C"
+      ],
+      "address": "0x80021B68",
+      "target_size": 1116,
+      "compiled_size": 1116,
+      "compiled_sha256": "b408691b5f7ea073a0b144b76622cf9235aeafae18818fd4a19b9ffbee334759",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "cbb991ae027b7f8fb70a39f99e7486b8dee24ce78b04ffe33b5b0b6525a4e7fe",
+    "source_digest": "4d1d625be28b5143e3a5dee2f23910cf2abac672a8d46a035b47e2d44196d000",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

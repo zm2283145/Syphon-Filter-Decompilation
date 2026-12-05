@@ -10953,3 +10953,139 @@ int32_t _LOSPoint2Point(void *request)
 #undef SF_LOS_HALF
 #undef SF_LOS_WINDOW_COUNT
 }
+
+/* 0x80021B68: GameCamDeathViewCASAnimCB (prototype MAP name). Player death-animation callback: letterboxes the screen, takes a randomised side-on view direction from the player facing and, for the retail death animations 15-18, 77, 81 and 96, may place a close death camera (sub_8001D494) looking back at the body. Retail adds animation 20 (forwarded to PlayerLandCASAnimCB, with a view unless the camera is in mode 12), takes the camera flag as a third argument, and either stops a playing XA, plays the forced track in SfWord_80116B4C, or picks a random quip from the D_80103E38, D_80103E7C or D_80103EC0 (prototype mQuipDeaths) tables. gameObjectsInfo, gPlayerOffset and SfWord_80116B4C are reached absolutely (--absolute-externs). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void GameCamDeathViewCASAnimCB(int16_t id, uint32_t anim, int32_t flag)
+{
+    typedef struct SfDeathVec {
+        int32_t x;
+        int32_t y;
+        int32_t z;
+        int32_t pad;
+    } SfDeathVec;
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+    extern int32_t gPlayerOffset;
+    extern void GameSysSetLetterBoxMode(int32_t mode);
+    extern int rand(void);
+    extern int32_t GameCameraSetCollision(uint8_t collision);
+    extern int32_t SfWord_80116B4C;
+    extern uint8_t SfData_80118438[];
+    extern uint8_t D_80103E38[];
+    extern uint8_t D_80103E7C[];
+    extern uint8_t D_80103EC0[];
+    extern void sub_8001D494(int32_t mode, int32_t view, uint8_t *gobj, int32_t a3, SfDeathVec *eye, SfDeathVec *look,
+                             uint8_t *slot, int32_t flag);
+#ifdef SF_PS1_MATCHING
+    extern void PlayerLandCASAnimCB(int16_t id, int32_t anim, int32_t flag);
+#define SF_DEATH_LAND_CB PlayerLandCASAnimCB
+#else
+#define SF_DEATH_LAND_CB(i, a, f) ((void)(a), (void)(f), PlayerLandCASAnimCB(i))
+#endif
+    extern void SysStopXA(void);
+    extern void SysSoundPlayRandXA(uint8_t *table);
+    extern void SysPlayXA(int32_t track, int32_t a1, int32_t a2);
+    uint8_t *gobj;
+    SfDeathVec pos;
+    SfDeathVec dir;
+    SfDeathVec eye;
+    SfDeathVec look;
+    SfDeathVec side;
+    int32_t view;
+
+    gobj = *(uint8_t **)((uint8_t *)&gameObjectsInfo[id] + 52);
+    if (id != gPlayerOffset) {
+        return;
+    }
+    GameSysSetLetterBoxMode(1);
+    pos = **(SfDeathVec **)(gobj + 12);
+    dir.x = (*(int16_t **)(*(uint8_t **)(gobj + 8) + 12))[2];
+    dir.y = (*(int16_t **)(*(uint8_t **)(gobj + 8) + 12))[5];
+    dir.z = (*(int16_t **)(*(uint8_t **)(gobj + 8) + 12))[8];
+    dir.y = -dir.y;
+    if (anim == 17 && (rand() & 1)) {
+        dir.x = -dir.x;
+        dir.y = dir.y;
+        dir.z = -dir.z;
+    }
+    side.x = dir.z / 2;
+    side.y = 0;
+    side.z = -dir.x / 2;
+    if (rand() & 1) {
+        dir.x = dir.x + side.x;
+        dir.y = dir.y + side.y;
+        dir.z = dir.z + side.z;
+    } else {
+        dir.x = dir.x - side.x;
+        dir.y = dir.y - side.y;
+        dir.z = dir.z - side.z;
+    }
+    GTEMath_VectorNormal((uint32_t)(uintptr_t)&dir, (uint32_t)(uintptr_t)&dir);
+    switch (anim) {
+    case 15:
+    case 16:
+    case 17:
+    case 18:
+    case 77:
+    case 81:
+    case 96:
+        if ((rand() & 1) || anim == 96) {
+            view = 2;
+            flag = 1;
+            if (anim == 96) {
+                eye.x = EGSMathFIXMul(dir.x, 0);
+                eye.y = EGSMathFIXMul(dir.y, 0);
+                eye.z = EGSMathFIXMul(dir.z, 0);
+            } else {
+                eye.x = EGSMathFIXMul(dir.x, 320);
+                eye.y = EGSMathFIXMul(dir.y, 320);
+                eye.z = EGSMathFIXMul(dir.z, 320);
+            }
+            eye.x += pos.x;
+            eye.y += pos.y;
+            eye.z += pos.z;
+            if (anim == 96) {
+                eye.y += 624;
+            }
+            look.x = pos.x - eye.x;
+            look.y = pos.y - eye.y;
+            look.z = pos.z - eye.z;
+        } else {
+            view = 9;
+            flag = 0;
+        }
+        break;
+    case 20:
+        SF_DEATH_LAND_CB(id, 20, flag);
+        flag = 0;
+        view = sf_game_camera_control.mode_58 != 12 ? 9 : 0;
+        break;
+    case 19:
+        view = 9;
+        flag = 0;
+        break;
+    default:
+        view = 0;
+        flag = 0;
+        break;
+    }
+    if (view != 0) {
+        sub_8001D494(1, view, gobj, 0, &eye, &look, SfData_80118438, flag);
+    }
+    if (anim == 96) {
+        GameCameraSetCollision(0);
+    }
+    if (SysSoundIsXAPlaying() & 0xFF) {
+        SysStopXA();
+    } else if (SfWord_80116B4C == -1) {
+        if (anim == 20) {
+            SysSoundPlayRandXA(D_80103E7C);
+        } else if (anim == 18) {
+            SysSoundPlayRandXA(D_80103EC0);
+        } else if (anim != 19) {
+            SysSoundPlayRandXA(D_80103E38);
+        }
+    } else {
+        SysPlayXA(SfWord_80116B4C, 0, 1);
+    }
+#undef SF_DEATH_LAND_CB
+}

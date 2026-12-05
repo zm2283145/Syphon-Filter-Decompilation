@@ -10932,6 +10932,18 @@
         "--dont-force-G0",
         "--absolute-externs=gGabeSector"
       ]
+    },
+    {
+      "name": "GameCamDeathViewCASAnimCB",
+      "address": "0x80021B68",
+      "size": 1116,
+      "target_sha256": "b408691b5f7ea073a0b144b76622cf9235aeafae18818fd4a19b9ffbee334759",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerOffset,SfWord_80116B4C"
+      ]
     }
   ],
   "external_functions": [
@@ -13112,6 +13124,11 @@
       "address": "0x800F594C",
       "status": "unverified dependency",
       "identity_evidence": "PsyQ LIBSND.LIB SSPLAY entry in config/sdk_functions.json; PlaySoundVolPan callee binding, no matching credit"
+    },
+    {
+      "name": "sub_8001D494",
+      "address": "0x8001D494",
+      "status": "Retail callee binding for counterpart reconstructions; reference only, no matching credit."
     }
   ],
   "global_pointer": "0x80115C68",
@@ -18542,6 +18559,46 @@
       "size": 20,
       "access_width": 4,
       "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfWord_80116B4C",
+      "address": "0x80116B4C",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfData_80118438",
+      "address": "0x80118438",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "D_80103E38",
+      "address": "0x80103E38",
+      "size": 68,
+      "access_width": 4,
+      "identity_evidence": "main_data.json data symbol name; retail address binding only (counterpart reconstruction)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "D_80103E7C",
+      "address": "0x80103E7C",
+      "size": 68,
+      "access_width": 4,
+      "identity_evidence": "main_data.json data symbol name; retail address binding only (counterpart reconstruction)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "D_80103EC0",
+      "address": "0x80103EC0",
+      "size": 68,
+      "access_width": 4,
+      "identity_evidence": "main_data.json data symbol name; retail address binding only (counterpart reconstruction); prototype MAP mQuipDeaths",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",
