@@ -580,6 +580,16 @@ void sub_8004FBA0(int32_t owner, int32_t *position, int32_t radius, uint32_t col
     main_b_calls++;
 }
 
+/* Round 29 stand-ins. */
+const char SfCommonPathFormat[16] = "\\COMMON\\%s;1";
+const char SfLevelPathFormat[12] = "\\%s\\%s;1";
+char SfRoundsInfiniteText[2] = " ";
+int16_t gLoopsPaused;
+struct SfInterfaceSlideRowHost {
+    int32_t values[4];
+    uint8_t pad[20];
+} SfInterfaceSlideRows[4];
+
 /* Round 28 stand-ins. */
 const char SfOverlayPathFormat[12] = "\\BIN\\%s;1";
 uint8_t gSoundFootstep[32];

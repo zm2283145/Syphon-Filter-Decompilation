@@ -968,13 +968,6 @@ void MovementGobjInitCAS(uint8_t *gobj, int32_t a, int32_t b, int32_t c, int32_t
     args[6] = (uint32_t)f;
     (void)sf_draft_call(0x8004A240u, 7u, args);
 }
-uint16_t WeaponMakeRoundsString(uint16_t previous, int32_t weapon)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)previous;
-    args[1] = (uint32_t)weapon;
-    return (uint16_t)sf_draft_call(0x80047D34u, 2u, args);
-}
 void EGSDeviceControllerVibrate(int32_t port, int32_t small, int32_t large)
 {
     uint32_t args[3];

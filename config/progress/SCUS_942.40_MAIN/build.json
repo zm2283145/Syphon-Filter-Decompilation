@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "40c4f99452800afe64de11217ec870a3374b72004d59ebf2250c8605754e9046",
+  "source_digest": "47f664a783ee77efa1e6bc595e8147fb090bf4af2769c2128e5a2953192f8455",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -15522,12 +15522,80 @@
       "compiled_size": 380,
       "compiled_sha256": "4ba6bfbe9a01b672dd858575606d1c1406f45da3f7d6e5d46b002fabd4f7cfb6",
       "exact": true
+    },
+    {
+      "name": "SysLoadData",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80015850",
+      "target_size": 432,
+      "compiled_size": 432,
+      "compiled_sha256": "d3fac94165052de8618e1f4da3d025a1526e74572bc06ba5bda8f5d763e33112",
+      "exact": true
+    },
+    {
+      "name": "InterfaceForceOff",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x8003B030",
+      "target_size": 264,
+      "compiled_size": 264,
+      "compiled_sha256": "4288954e6628738aa8a4e02a881ef3d84653492d1957afb7f02cbf21d4d6d46f",
+      "exact": true
+    },
+    {
+      "name": "WeaponMakeRoundsString",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80047D34",
+      "target_size": 404,
+      "compiled_size": 404,
+      "compiled_sha256": "3c249bff602a15e8e5791ed1a6c6e6721e35d44b0040189e71ab2ed29b20039f",
+      "exact": true
+    },
+    {
+      "name": "ParticleNPCFireMove",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo"
+      ],
+      "address": "0x80050584",
+      "target_size": 416,
+      "compiled_size": 416,
+      "compiled_sha256": "39bfe0d0cdf9192763407c544be8b194da9a82a714bed2533c3f34ed07a0943e",
+      "exact": true
+    },
+    {
+      "name": "PauseAllLoops",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfHalf_80116858"
+      ],
+      "address": "0x800C1B54",
+      "target_size": 396,
+      "compiled_size": 396,
+      "compiled_sha256": "c0d57782a0fcad14616788a676e0235cd4f277a383b4ea5768aed0dc5ebc59a7",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "40c4f99452800afe64de11217ec870a3374b72004d59ebf2250c8605754e9046",
+    "source_digest": "47f664a783ee77efa1e6bc595e8147fb090bf4af2769c2128e5a2953192f8455",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

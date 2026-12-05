@@ -10508,6 +10508,54 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "SysLoadData",
+      "address": "0x80015850",
+      "size": 432,
+      "target_sha256": "d3fac94165052de8618e1f4da3d025a1526e74572bc06ba5bda8f5d763e33112",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
+      "name": "InterfaceForceOff",
+      "address": "0x8003B030",
+      "size": 264,
+      "target_sha256": "4288954e6628738aa8a4e02a881ef3d84653492d1957afb7f02cbf21d4d6d46f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
+      "name": "WeaponMakeRoundsString",
+      "address": "0x80047D34",
+      "size": 404,
+      "target_sha256": "3c249bff602a15e8e5791ed1a6c6e6721e35d44b0040189e71ab2ed29b20039f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
+      "name": "ParticleNPCFireMove",
+      "address": "0x80050584",
+      "size": 416,
+      "target_sha256": "39bfe0d0cdf9192763407c544be8b194da9a82a714bed2533c3f34ed07a0943e",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo"
+      ]
+    },
+    {
+      "name": "PauseAllLoops",
+      "address": "0x800C1B54",
+      "size": 396,
+      "target_sha256": "c0d57782a0fcad14616788a676e0235cd4f277a383b4ea5768aed0dc5ebc59a7",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfHalf_80116858"
+      ]
     }
   ],
   "external_functions": [
@@ -12194,12 +12242,6 @@
       "address": "0x80078724",
       "prototype": "0x80078070",
       "status": "Reference from the line-of-sight box-face helper. The counterpart in the prototype calls this SIPHON.MAP routine with the ray, face, and two outputs."
-    },
-    {
-      "name": "WeaponMakeRoundsString",
-      "address": "0x80047D34",
-      "prototype": "0x8004888C",
-      "status": "SIPHON.MAP callee binding. Both versions read the weapon ammunition counters and format them through TextReplaceString."
     },
     {
       "name": "EGSDeviceControllerVibrate",
@@ -17549,6 +17591,43 @@
       "access_width": 4,
       "identity_evidence": "prototype SIPHON.MAP name at 0x80110330; demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c name at 0x80115A90 (address-order alignment)",
       "status": "MAP name; footprint effect mode tested by PlayerLandCASAnimCB. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfCommonPathFormat",
+      "address": "0x80010068",
+      "size": 16,
+      "access_width": 1,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; the \\COMMON\\%s;1 path format used by SysLoadData. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfLevelPathFormat",
+      "address": "0x80010078",
+      "size": 12,
+      "access_width": 1,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; the level-directory path format used by SysLoadData. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfInterfaceSlideRows",
+      "address": "0x8011B4B0",
+      "size": 144,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; the four 36-byte interface slide rows reset by InterfaceForceOff. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfRoundsInfiniteText",
+      "address": "0x80115FCC",
+      "size": 2,
+      "access_width": 1,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; the blank reserve text used by WeaponMakeRoundsString. Access view only; no Data matching credit."
+    },
+    {
+      "name": "gLoopsPaused",
+      "address": "0x801163D8",
+      "prototype": "0x8010FD3C",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "prototype SIPHON.MAP name at 0x8010FD3C; demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c name at 0x80115448 (address-order alignment)",
+      "status": "MAP name; pause state remembered by PauseAllLoops. Access view only; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

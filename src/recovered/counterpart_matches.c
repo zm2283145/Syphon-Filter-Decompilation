@@ -6659,3 +6659,311 @@ void TargetSetCAS(int16_t id, int32_t action)
 #undef SF_CAS_PLAYER
 #undef SF_CAS_FLASHLIGHT
 }
+
+/* 0x80015850: SysLoadData (prototype and demo MAP name). Up to six tries: copies the name, opens it from \COMMON\ (or the current level directory while the game is playing, falling back to \COMMON\), allocates a buffer of the file size when none is supplied, reads the file and closes it. Returns the size read, or 0 after six failures. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+int32_t SysLoadData(const char *name, void **buf, int32_t size)
+{
+    extern const char SfCommonPathFormat[16];
+    extern const char SfLevelPathFormat[12];
+    extern char *gLevelNames[];
+    extern uint16_t gSysInfo[];
+    extern char *strcpy(char *dest, const char *source);
+    extern int32_t SfSysStateIsPlaying_80016160(void);
+#ifdef SF_PS1_MATCHING
+    extern int sprintf(char *buffer, const char *format, ...);
+#define SF_SLD_SPRINTF1(out, format, a) sprintf(out, format, a)
+#define SF_SLD_SPRINTF2(out, format, a, b) sprintf(out, format, a, b)
+#else
+    extern int sf_host_sprintf6(char *out, const char *format, uint32_t a, uint32_t b, uint32_t c, uint32_t d);
+#define SF_SLD_SPRINTF1(out, format, a) sf_host_sprintf6(out, format, (uint32_t)(uintptr_t)(a), 0, 0, 0)
+#define SF_SLD_SPRINTF2(out, format, a, b) sf_host_sprintf6(out, format, (uint32_t)(uintptr_t)(a), (uint32_t)(uintptr_t)(b), 0, 0)
+#endif
+    extern int32_t EGSFileRead(SfFileR *file, void *buffer, uint32_t size, uint32_t *read);
+    extern int32_t EGSFileClose(uint32_t *file);
+    char path[56];
+    uint32_t file;
+    uint32_t len;
+    uint32_t nread;
+    int32_t err;
+    int32_t tries;
+
+    tries = 0;
+retry:
+    if (tries++ >= 6) {
+        return 0;
+    }
+    strcpy(path, name);
+    if (sf_hog_open_file_open(path, &file) != 0) {
+        SF_SLD_SPRINTF1(path, SfCommonPathFormat, name);
+        if (sf_hog_open_file_open(path, &file) != 0) {
+            SF_SLD_SPRINTF2(path, SfLevelPathFormat, gLevelNames[(int16_t)gSysInfo[0]], name);
+            if (sf_hog_open_file_open(path, &file) != 0) {
+                SfSysStateIsPlaying_80016160();
+                goto retry;
+            }
+        }
+    }
+    if (size < 0) {
+        EGSFileGetBufferSize((const SfFile *)(uintptr_t)file, &len);
+        if (len < (uint32_t)(size < 0 ? -size : size)) {
+            len = size < 0 ? -size : size;
+        }
+        *buf = EGSMemMalloc(len);
+    } else if (size != 0) {
+        len = size;
+    } else {
+        EGSFileGetBufferSize((const SfFile *)(uintptr_t)file, &len);
+        *buf = EGSMemMalloc(len);
+    }
+    if (*buf == 0) {
+        EGSFileClose(&file);
+        goto retry;
+    }
+    err = EGSFileRead((SfFileR *)(uintptr_t)file, *buf, len, &nread);
+    EGSFileClose(&file);
+    if (err != 0) {
+        *buf = 0;
+        goto retry;
+    }
+    return len;
+#undef SF_SLD_SPRINTF1
+#undef SF_SLD_SPRINTF2
+}
+
+/* 0x8003B030: InterfaceForceOff (prototype and demo MAP name). Shortens every running interface fade timer (seven words at gMultiTextures+0x128, inside that MAP data span) to one tick, switches the interface mode to 0 and animates it twice, then parks the six radar line polygons off screen and snaps the four slide rows to their start positions. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void InterfaceForceOff(void)
+{
+    typedef struct SfIfaceLinePoly {
+        uint32_t pad_0[4];
+        uint32_t xy0;
+        uint32_t xy1;
+    } SfIfaceLinePoly;
+    typedef struct SfIfaceSlideRow {
+        int32_t from_a;
+        int32_t to_a;
+        int32_t from_b;
+        int32_t to_b;
+        uint8_t pad_10[20];
+    } SfIfaceSlideRow;
+    extern SfIfaceSlideRow SfInterfaceSlideRows[4];
+#ifdef SF_PS1_MATCHING
+    extern int32_t sfIfaceMulti[] __asm__("gMultiTextures");
+#define SF_IFO_FADE (sfIfaceMulti + 74)
+    extern SfIfaceLinePoly sfIfaceLinePolys[6] __asm__("SfRadarLinePolysC");
+#define SF_IFO_POLYS sfIfaceLinePolys
+#else
+    extern long gMultiTextures[];
+#define SF_IFO_FADE ((int32_t *)gMultiTextures + 74)
+    extern uint32_t SfRadarLinePolysC[6][6];
+#define SF_IFO_POLYS ((SfIfaceLinePoly *)SfRadarLinePolysC)
+#endif
+    extern int32_t InterfaceSetMode(int32_t mode);
+    extern uint8_t InterfaceAnimate(void);
+    int32_t i;
+    uint32_t off;
+    SfIfaceLinePoly *poly;
+
+    for (i = 1; i < 8; i++) {
+        if (SF_IFO_FADE[i - 1] > 0) {
+            SF_IFO_FADE[i - 1] = 1;
+        }
+    }
+    InterfaceSetMode(0);
+    InterfaceAnimate();
+    InterfaceAnimate();
+    i = 0;
+    off = 0x04000400;
+    poly = SF_IFO_POLYS;
+    for (; i < 6; i++) {
+        (poly++)->xy1 = off;
+        SF_IFO_POLYS[i].xy0 = off;
+    }
+    SfInterfaceSlideRows[1].from_a = SfInterfaceSlideRows[0].from_a;
+    SfInterfaceSlideRows[1].from_b = SfInterfaceSlideRows[0].from_b;
+    for (i = 0; i < 4; i++) {
+        SfInterfaceSlideRows[i].to_a = SfInterfaceSlideRows[i].from_a;
+        SfInterfaceSlideRows[i].to_b = SfInterfaceSlideRows[i].from_b;
+    }
+}
+#undef SF_IFO_FADE
+#undef SF_IFO_POLYS
+
+/* 0x80047D34: WeaponMakeRoundsString (prototype and demo MAP name). Builds the reserve/loaded rounds text for a weapon (blank for infinite reserve, single count for weapons without a clip) and replaces the previous text id; 0xFFFF passes through. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+uint16_t WeaponMakeRoundsString(uint16_t textId, int32_t weapon)
+{
+    typedef struct SfRoundsWeapon {
+        uint8_t pad_0[9];
+        uint8_t clip;
+        uint8_t pad_a[2];
+        uint32_t flags;
+        uint8_t pad_10[16];
+    } SfRoundsWeapon;
+#ifdef SF_PS1_MATCHING
+    extern SfRoundsWeapon sfRoundsWeapons[] __asm__("gWeaponInfo");
+#define SF_ROUNDS_WEAPONS sfRoundsWeapons
+#else
+    extern uint8_t gWeaponInfo[];
+#define SF_ROUNDS_WEAPONS ((SfRoundsWeapon *)gWeaponInfo)
+#endif
+    extern uint16_t gWeaponState[][2];
+    extern char SfRoundsInfiniteText[];
+    extern int32_t TextReplaceString(uint16_t id, char *text);
+    int32_t reserve = gWeaponState[weapon][0];
+    int32_t loaded = gWeaponState[weapon][1];
+    char buf[7];
+    char *p;
+
+    if (textId == 0xFFFF) {
+        return 0xFFFF;
+    }
+    if ((weapon != 24 && SF_ROUNDS_WEAPONS[weapon].clip * ((SF_ROUNDS_WEAPONS[weapon].flags & 7) + 1) == 0) || weapon == 14) {
+        return TextReplaceString(textId, SfRoundsInfiniteText);
+    }
+    if (loaded >= 100) {
+        loaded = 99;
+    }
+    buf[0] = loaded / 10 + '0';
+    buf[1] = loaded % 10 + '0';
+    if (reserve > 0) {
+        buf[2] = '/';
+        if (reserve >= 100) {
+            p = &buf[4];
+            buf[3] = reserve / 100 + '0';
+            reserve %= 100;
+        } else {
+            p = &buf[3];
+        }
+        p[2] = '\0';
+        p[0] = reserve / 10 + '0';
+        p[1] = reserve % 10 + '0';
+    } else {
+        buf[2] = '\0';
+    }
+    return TextReplaceString(textId, buf);
+}
+#undef SF_ROUNDS_WEAPONS
+
+/* 0x80050584: ParticleNPCFireMove (prototype and demo MAP name). Finds the NPC fire particle group, mirrors the new position into the fire light when it owns it, moves every particle by a quarter of the group displacement, refreshes the light level from the owner animation and stores the new group position. Returns 1 when no group exists. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+int32_t ParticleNPCFireMove(uint16_t id, int32_t *pos)
+{
+    typedef struct SfFireGroup {
+        uint8_t pad_0[8];
+        int16_t x;
+        int16_t y;
+        int16_t z;
+        uint8_t pad_e[16];
+        int16_t head;
+        uint8_t pad_20[6];
+        uint8_t light;
+    } SfFireGroup;
+    typedef struct SfFireParticle {
+        int32_t x;
+        int32_t y;
+        int32_t z;
+        uint8_t pad_c[26];
+        int16_t next;
+        uint8_t pad_28[64];
+    } SfFireParticle;
+    typedef struct SfFireRuntime { uint8_t pad_0[8]; uint8_t *anim; } SfFireRuntime;
+    typedef struct SfFireObject { uint8_t pad_0[52]; SfFireRuntime *runtime; uint8_t pad_38[20]; } SfFireObject;
+    extern void *ParticleFindGroup(int32_t id);
+    extern SfFireGroup *SfFireLightGroup;
+    typedef struct SfFireVec { int32_t vx; int32_t vy; int32_t vz; int32_t pad; } SfFireVec;
+    extern SfFireVec SfFireLightPos;
+#ifdef SF_PS1_MATCHING
+    extern SfFireParticle sfFirePool[] __asm__("SfParticlePool");
+#define SF_NFM_POOL sfFirePool
+    extern SfFireObject *sfFireObjects __asm__("gameObjectsInfo");
+#define SF_NFM_OBJECTS sfFireObjects
+#else
+    extern uint8_t *SfHostParticlePool(void);
+#define SF_NFM_POOL ((SfFireParticle *)(void *)SfHostParticlePool())
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+#define SF_NFM_OBJECTS ((SfFireObject *)gameObjectsInfo)
+#endif
+    int32_t notFound = 0;
+    SfFireGroup *g;
+    int32_t i;
+    SfFireParticle *p;
+    uint8_t *anim;
+
+    g = (SfFireGroup *)ParticleFindGroup((int16_t)(id | 0x4000));
+    if (g != 0) {
+        i = g->head;
+        if (g == SfFireLightGroup) {
+            SfFireLightPos = *(SfFireVec *)pos;
+        }
+        for (; i >= 0; i = p->next) {
+            p = &SF_NFM_POOL[i];
+            p->x += (pos[0] - g->x) >> 2;
+            p->y += (pos[1] - g->y) >> 2;
+            p->z += (pos[2] - g->z) >> 2;
+        }
+        anim = SF_NFM_OBJECTS[id & 0xFFF].runtime->anim;
+        if (anim != 0) {
+            g->light = sub_800D0028(anim) + 15;
+        }
+        g->x = pos[0];
+        g->y = pos[1];
+        g->z = pos[2];
+    } else {
+        notFound = 1;
+    }
+    return notFound;
+}
+#undef SF_NFM_POOL
+#undef SF_NFM_OBJECTS
+
+/* 0x800C1B54: PauseAllLoops (prototype and demo MAP name). Once per state change, walks the 16 VAB blocks and their voices and mutes (pause) or restores the volume of every active looping voice of loop kinds 1 and 3 and every kind-2 voice. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void PauseAllLoops(int32_t pause)
+{
+    typedef struct SfPalLoopSound {
+        uint16_t flags;
+        uint8_t pad_2[7];
+        uint8_t vol;
+        uint8_t pad_a[6];
+        int8_t voices;
+        uint8_t pad_11[7];
+    } SfPalLoopSound;
+    extern int16_t gLoopsPaused;
+    extern int16_t SfHalf_80116858[];
+#ifdef SF_PS1_MATCHING
+#define SF_PAL_BLOCK(i) ((uint8_t *)gVabBlock[i])
+#else
+#define SF_PAL_BLOCK(i) ((uint8_t *)sf_draft_guest_ptr(gVabBlock[i]))
+#endif
+    uint16_t saved[3];
+    SfPalLoopSound *sounds;
+    int32_t i;
+    int32_t j;
+    int16_t type;
+    uint8_t n;
+
+    if (pause != gLoopsPaused) {
+        if (pause) {
+            for (i = 0; i < 3; i++) {
+                saved[i] = SfHalf_80116858[i];
+                SfHalf_80116858[i] = 0;
+            }
+        }
+        for (i = 0; i < 16; i++) {
+            if (gVabBlock[i] != 0) {
+                n = SF_PAL_BLOCK(i)[12];
+                sounds = *(SfPalLoopSound **)(SF_PAL_BLOCK(i) + 4);
+                for (j = 0; j < n; j++) {
+                    type = sounds[j].flags & 0x1F;
+                    if (((type == 1 || type == 3) && sounds[j].voices != -1) || type == 2) {
+                        SetSoundVol((int32_t)gVabBlock[i], (int16_t)j, sounds[j].vol, 0, 2);
+                    }
+                }
+            }
+        }
+        if (pause) {
+            for (i = 0; i < 3; i++) {
+                SfHalf_80116858[i] = saved[i];
+            }
+        }
+        gLoopsPaused = pause;
+    }
+}
+#undef SF_PAL_BLOCK
