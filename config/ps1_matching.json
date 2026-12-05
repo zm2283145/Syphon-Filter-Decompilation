@@ -9158,14 +9158,244 @@
         "--dont-force-G0"
       ],
       "prototype": "0x80092688"
-    }
-  ],
-  "external_functions": [
+    },
+    {
+      "name": "EGSHogOpenDirectoryOnly",
+      "address": "0x800DF99C",
+      "size": 328,
+      "target_sha256": "a0b2e9ddd352958db21105de4cfbd03059b2ed4e3655ce6a9efef209689c1132",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSFileRead",
+      "address": "0x800DF198",
+      "size": 404,
+      "prototype": "0x800d8e24",
+      "target_sha256": "a2df67a97e1b044305c7385ae68fe36c4a9c32b7e135b4214853cc66fc3fda8f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_80016B14",
+      "address": "0x80016B14",
+      "size": 132,
+      "target_sha256": "038e00df7562692d31c1837866f0f000962aa336ef8b1657834ce562fc9fba81",
+      "compiler": "gcc-2.7.2-psx"
+    },
     {
       "name": "SfLevelContactDelayedCallback",
       "address": "0x80017E18",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+      "size": 72,
+      "target_sha256": "ae856a1bd3e7c123f849edfc3b43217e4fc99363e307efd6ba9242567b579946",
+      "compiler": "gcc-2.7.2-psx"
     },
+    {
+      "name": "sub_8001E314",
+      "address": "0x8001E314",
+      "size": 60,
+      "target_sha256": "fae622ce054eb4c84e5034d339273ab87e2b9eb72569b6d196301b128801d7b9",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "PlayerSetFlashlightChangeStateCallback",
+      "address": "0x80024278",
+      "size": 12,
+      "target_sha256": "7243cde8f0c3cf213bce88c2066daa9d5409c64bc13cca891e4f903a9d011fa6",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "SfCASFinish_80029CC4",
+      "address": "0x80029CC4",
+      "size": 196,
+      "target_sha256": "a1555aaea8aadbdceb506080500fc43d85082b1022af7833f3e21ad645f66307",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "sub_8002AF78",
+      "address": "0x8002AF78",
+      "size": 60,
+      "target_sha256": "aeac71325b7b7929256cc324e4fff70bfc91235c6991dfdf6b99dd1666b581e4",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "sub_8002AFB4",
+      "address": "0x8002AFB4",
+      "size": 60,
+      "target_sha256": "e15417c80c7cae68f5dc9aaf6f9c4720433383fa8d88ab096fecb0f50ad1daf9",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "sub_800329A4",
+      "address": "0x800329A4",
+      "size": 68,
+      "target_sha256": "846a79769f68c06935e7606747027f78fc048dc763c3a656bc3fdeb8aed1465c",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "iWeaponAllocateAnim",
+      "address": "0x80045B10",
+      "size": 244,
+      "target_sha256": "cf771db4cf3658d8e7b43ede03d124c2f0c409d77a897cb40c53814ed20d20d0",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "ParticleTaserRetract",
+      "address": "0x8004D0CC",
+      "size": 72,
+      "target_sha256": "65b251019082c3943957aba31a14a8322d886819421f6733fb14798c8553ab8c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "ParticleTaserSetTarget",
+      "address": "0x8004D114",
+      "size": 32,
+      "target_sha256": "122a155d073cbb82931fb1ca3c931a93adbd4bc819f48c2e427d1bcbce66d43f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "iDamagePacketAlloc",
+      "address": "0x800671AC",
+      "size": 176,
+      "target_sha256": "92614be01a07696d45c6624cd397d36825c6984e8aaefc14cdfd2a9c95515eb7",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "SysSoundGetSongVolPan",
+      "address": "0x8006C0BC",
+      "size": 44,
+      "target_sha256": "4be3e5ac993475e9dfbbc4a53ddd0af0c1ee9f475fa64b8e7cf67ac434f77958",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "SysSoundPlayRandXA",
+      "address": "0x8006CB54",
+      "size": 32,
+      "target_sha256": "822d71a721963f4c2e9c8f4e243235e9bf5b99dc0b71d493adf8a26bde8e396f",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "sub_8006F8A0",
+      "address": "0x8006F8A0",
+      "size": 32,
+      "target_sha256": "5a8cca2f05786ce67cd6f4f2e79391100fed374992a6e437f468e09d0b4bf1c5",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "SfCobjAddGobjToList",
+      "address": "0x80073B78",
+      "size": 204,
+      "target_sha256": "9ba89bc0a314ed612e6f1ec918436ee00218315552beea1a21ab482d8388b4d6",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8"
+      ]
+    },
+    {
+      "name": "SfCobjRemoveGobjFromList",
+      "address": "0x80073C44",
+      "size": 148,
+      "target_sha256": "526ba83b1373beae47106b831887e86e6bb437bc88c2b26f39e0cbe2c9a345c1",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "InitBxv",
+      "address": "0x80076990",
+      "size": 60,
+      "target_sha256": "996cf429e802f421e254b746aed1b896752f84877684e08a8ae34500777c1e28",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "Textstrlen",
+      "address": "0x80085024",
+      "size": 88,
+      "target_sha256": "087885a9c468acba931e5a37379159a2521dc558da58723d1ba512122af8e33a",
+      "compiler": "gcc-2.7.2-cdk"
+    },
+    {
+      "name": "unidentified_code_800C7940",
+      "address": "0x800C7940",
+      "size": 12,
+      "target_sha256": "506b6098edf91f5d548861df534a3bf92a2eea8f911cd9f891423c9398293af6",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDisplayTransformWorldPointToScreen",
+      "address": "0x800CB424",
+      "size": 288,
+      "target_sha256": "858685dd0b4bdc0231e58f90543f94a634fe598f29b9fdc58899fcdfffa0d4af",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ]
+    },
+    {
+      "name": "EGSDisplayFlashlightOff",
+      "address": "0x800CD790",
+      "size": 76,
+      "target_sha256": "bf43cba4fa0b8fcfaa99c2f6803370abf55049399d0a30792ab96956690366ea",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_800CDB54",
+      "address": "0x800CDB54",
+      "size": 12,
+      "target_sha256": "5ea8a137a5d8c8016347f76140aba783df7977ec184bbfe288bc41778b75a46d",
+      "compiler": "gcc-2.7.2-cdk",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSMath_VectorApplyReverseRotationMatrix",
+      "address": "0x800D9F50",
+      "size": 180,
+      "target_sha256": "d35504622a30734063dd0d4c41602bc82c6486eb66a53e23282295ca57893700",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSMath_RotationMatrixOrthonormalizeYXZ",
+      "address": "0x800DA330",
+      "size": 324,
+      "target_sha256": "0386a2f4d25a55f1c0cb7f0c27a80cf8f90478fba8ed007fe791473a8bf1b688",
+      "compiler": "gcc-2.7.2-psx"
+    }
+  ],
+  "external_functions": [
     {
       "name": "InterfaceWeaponDisplayUpdate",
       "address": "0x8003FDD0",
@@ -9642,12 +9872,6 @@
     {
       "name": "MatrixNormal_0",
       "address": "0x800EA514",
-      "status": "unverified dependency",
-      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
-    },
-    {
-      "name": "EGSMath_RotationMatrixOrthonormalizeYXZ",
-      "address": "0x800DA330",
       "status": "unverified dependency",
       "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
     },
@@ -10434,11 +10658,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "SfCASFinish_80029CC4",
-      "address": "0x80029CC4",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "SfCASNotify_80029924",
       "address": "0x80029924",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -10506,11 +10725,6 @@
     {
       "name": "SysStopXA",
       "address": "0x8006C7CC",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "SysSoundPlayRandXA",
-      "address": "0x8006CB54",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
@@ -10634,11 +10848,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "iDamagePacketAlloc",
-      "address": "0x800671AC",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "ParticleDamageDelay",
       "address": "0x8004CD24",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -10704,19 +10913,9 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "SfCobjRemoveGobjFromList",
-      "address": "0x80073C44",
-      "status": "AUTHORED name (no SIPHON.MAP symbol at prototype 0x800737B8); reference only, no matching credit."
-    },
-    {
       "name": "NPCInitSlot",
       "address": "0x800654F4",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "SfCobjAddGobjToList",
-      "address": "0x80073B78",
-      "status": "AUTHORED name (no SIPHON.MAP symbol at prototype 0x800736EC); reference only, no matching credit."
     },
     {
       "name": "ParticlePoolAllocate",
@@ -11079,6 +11278,48 @@
       "name": "sub_80094820",
       "address": "0x80094820",
       "status": "unverified dependency. Retail callee of ShadowProcess; no SIPHON.MAP name resolved. Clears an unused shadow packet."
+    },
+    {
+      "name": "EGSFileOpen",
+      "address": "0x800DEEF4",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name EGSFileOpen (prototype 0x800d8b80) for the EGSHogOpenDirectoryOnly call target; callee body not reconstructed"
+    },
+    {
+      "name": "EGSFileRead",
+      "address": "0x800DF198",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype SIPHON.MAP name EGSFileRead (prototype 0x800d8e24) for the EGSHogOpenDirectoryOnly call target"
+    },
+    {
+      "name": "sub_80029F74",
+      "address": "0x80029F74",
+      "identity_evidence": "Shape-clone port binding: unnamed retail call target",
+      "inferred_type": "unverified dependency"
+    },
+    {
+      "name": "sub_80029FD4",
+      "address": "0x80029FD4",
+      "identity_evidence": "Shape-clone port binding: unnamed retail call target",
+      "inferred_type": "unverified dependency"
+    },
+    {
+      "name": "sub_80032340",
+      "address": "0x80032340",
+      "identity_evidence": "Shape-clone port binding: unnamed retail call target",
+      "inferred_type": "unverified dependency"
+    },
+    {
+      "name": "sub_8006CB74",
+      "address": "0x8006CB74",
+      "identity_evidence": "Shape-clone port binding: unnamed retail call target",
+      "inferred_type": "unverified dependency"
+    },
+    {
+      "name": "sub_8006D708",
+      "address": "0x8006D708",
+      "identity_evidence": "Shape-clone port binding: unnamed retail call target",
+      "inferred_type": "unverified dependency"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -14984,6 +15225,89 @@
       "address": "0x80116AE8",
       "size": 4,
       "status": "AUTHORED name: lui/addiu address view of mShadowRequestList used by ShadowProcess; not a second allocation. Authored access view only; no original declaration, allocation or data matching claim."
+    },
+    {
+      "name": "SfEgsHogSourceName",
+      "address": "0x800139E0",
+      "size": 12,
+      "status": "AUTHORED name: \"s/egshog.c\" assert filename view used by EGSHogOpenDirectoryOnly; bytes are owned by the EGSHogOpen_Common rodata entry, not a second allocation. Authored access view only; no original declaration, allocation or data matching claim."
+    },
+    {
+      "name": "SfByte_800101D0",
+      "address": "0x800101D0",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (shape-clone port)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_8011694C",
+      "address": "0x8011694C",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (shape-clone port)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_80119440",
+      "address": "0x80119440",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (shape-clone port)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_8011692C",
+      "address": "0x8011692C",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (shape-clone port)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_8010B694",
+      "address": "0x8010B694",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (shape-clone port)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "mCurWeaponAnimIdx",
+      "address": "0x80115FC0",
+      "size": 4,
+      "identity_evidence": "Donor routine global name; retail address binding only (shape-clone port)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "mPointSrcLights",
+      "address": "0x8011CDD4",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Donor routine global name; retail address binding only (shape-clone port)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "taserTargetBone",
+      "address": "0x80116744",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Donor routine global name; retail address binding only (shape-clone port)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_80116474",
+      "address": "0x80116474",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (shape-clone port)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHalf_80116484",
+      "address": "0x80116484",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (shape-clone port)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

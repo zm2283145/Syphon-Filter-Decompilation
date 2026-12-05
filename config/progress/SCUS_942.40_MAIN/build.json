@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "180b75ce6b8d1b752ff0928c9b96ebf90dda4c17a82c719d601ec9ca0a151db9",
+  "source_digest": "7d5dda03086d17594fcdcbe495d06a45af7b81d8934a0a37b4a8b360c4b5f49f",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -13540,12 +13540,368 @@
       "compiled_size": 260,
       "compiled_sha256": "b778092b1f71b8edb55200361151de6611322a6cdb12397c9e3390bda2017c9a",
       "exact": true
+    },
+    {
+      "name": "EGSHogOpenDirectoryOnly",
+      "source_path": "src/recovered/hog_open.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800DF99C",
+      "target_size": 328,
+      "compiled_size": 328,
+      "compiled_sha256": "a0b2e9ddd352958db21105de4cfbd03059b2ed4e3655ce6a9efef209689c1132",
+      "exact": true
+    },
+    {
+      "name": "EGSFileRead",
+      "source_path": "src/recovered/egs_misc_b.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800DF198",
+      "target_size": 404,
+      "compiled_size": 404,
+      "compiled_sha256": "a2df67a97e1b044305c7385ae68fe36c4a9c32b7e135b4214853cc66fc3fda8f",
+      "exact": true
+    },
+    {
+      "name": "sub_80016B14",
+      "source_path": "src/recovered/game_shape_ports.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80016B14",
+      "target_size": 132,
+      "compiled_size": 132,
+      "compiled_sha256": "038e00df7562692d31c1837866f0f000962aa336ef8b1657834ce562fc9fba81",
+      "exact": true
+    },
+    {
+      "name": "SfLevelContactDelayedCallback",
+      "source_path": "src/recovered/game_shape_ports.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80017E18",
+      "target_size": 72,
+      "compiled_size": 72,
+      "compiled_sha256": "ae856a1bd3e7c123f849edfc3b43217e4fc99363e307efd6ba9242567b579946",
+      "exact": true
+    },
+    {
+      "name": "sub_8001E314",
+      "source_path": "src/recovered/game_shape_ports.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x8001E314",
+      "target_size": 60,
+      "compiled_size": 60,
+      "compiled_sha256": "fae622ce054eb4c84e5034d339273ab87e2b9eb72569b6d196301b128801d7b9",
+      "exact": true
+    },
+    {
+      "name": "PlayerSetFlashlightChangeStateCallback",
+      "source_path": "src/recovered/game_shape_ports.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80024278",
+      "target_size": 12,
+      "compiled_size": 12,
+      "compiled_sha256": "7243cde8f0c3cf213bce88c2066daa9d5409c64bc13cca891e4f903a9d011fa6",
+      "exact": true
+    },
+    {
+      "name": "SfCASFinish_80029CC4",
+      "source_path": "src/recovered/game_shape_ports.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80029CC4",
+      "target_size": 196,
+      "compiled_size": 196,
+      "compiled_sha256": "a1555aaea8aadbdceb506080500fc43d85082b1022af7833f3e21ad645f66307",
+      "exact": true
+    },
+    {
+      "name": "sub_8002AF78",
+      "source_path": "src/recovered/game_shape_ports.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x8002AF78",
+      "target_size": 60,
+      "compiled_size": 60,
+      "compiled_sha256": "aeac71325b7b7929256cc324e4fff70bfc91235c6991dfdf6b99dd1666b581e4",
+      "exact": true
+    },
+    {
+      "name": "sub_8002AFB4",
+      "source_path": "src/recovered/game_shape_ports.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x8002AFB4",
+      "target_size": 60,
+      "compiled_size": 60,
+      "compiled_sha256": "e15417c80c7cae68f5dc9aaf6f9c4720433383fa8d88ab096fecb0f50ad1daf9",
+      "exact": true
+    },
+    {
+      "name": "sub_800329A4",
+      "source_path": "src/recovered/game_shape_ports.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800329A4",
+      "target_size": 68,
+      "compiled_size": 68,
+      "compiled_sha256": "846a79769f68c06935e7606747027f78fc048dc763c3a656bc3fdeb8aed1465c",
+      "exact": true
+    },
+    {
+      "name": "iWeaponAllocateAnim",
+      "source_path": "src/recovered/game_shape_ports.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "address": "0x80045B10",
+      "target_size": 244,
+      "compiled_size": 244,
+      "compiled_sha256": "cf771db4cf3658d8e7b43ede03d124c2f0c409d77a897cb40c53814ed20d20d0",
+      "exact": true
+    },
+    {
+      "name": "ParticleTaserRetract",
+      "source_path": "src/recovered/game_shape_ports.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "address": "0x8004D0CC",
+      "target_size": 72,
+      "compiled_size": 72,
+      "compiled_sha256": "65b251019082c3943957aba31a14a8322d886819421f6733fb14798c8553ab8c",
+      "exact": true
+    },
+    {
+      "name": "ParticleTaserSetTarget",
+      "source_path": "src/recovered/game_shape_ports.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "address": "0x8004D114",
+      "target_size": 32,
+      "compiled_size": 32,
+      "compiled_sha256": "122a155d073cbb82931fb1ca3c931a93adbd4bc819f48c2e427d1bcbce66d43f",
+      "exact": true
+    },
+    {
+      "name": "iDamagePacketAlloc",
+      "source_path": "src/recovered/game_shape_ports.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "address": "0x800671AC",
+      "target_size": 176,
+      "compiled_size": 176,
+      "compiled_sha256": "92614be01a07696d45c6624cd397d36825c6984e8aaefc14cdfd2a9c95515eb7",
+      "exact": true
+    },
+    {
+      "name": "SysSoundGetSongVolPan",
+      "source_path": "src/recovered/game_shape_ports.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x8006C0BC",
+      "target_size": 44,
+      "compiled_size": 44,
+      "compiled_sha256": "4be3e5ac993475e9dfbbc4a53ddd0af0c1ee9f475fa64b8e7cf67ac434f77958",
+      "exact": true
+    },
+    {
+      "name": "SysSoundPlayRandXA",
+      "source_path": "src/recovered/game_shape_ports.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x8006CB54",
+      "target_size": 32,
+      "compiled_size": 32,
+      "compiled_sha256": "822d71a721963f4c2e9c8f4e243235e9bf5b99dc0b71d493adf8a26bde8e396f",
+      "exact": true
+    },
+    {
+      "name": "sub_8006F8A0",
+      "source_path": "src/recovered/game_shape_ports.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x8006F8A0",
+      "target_size": 32,
+      "compiled_size": 32,
+      "compiled_sha256": "5a8cca2f05786ce67cd6f4f2e79391100fed374992a6e437f468e09d0b4bf1c5",
+      "exact": true
+    },
+    {
+      "name": "SfCobjAddGobjToList",
+      "source_path": "src/recovered/game_shape_ports.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "--dont-force-G0",
+        "-G8"
+      ],
+      "address": "0x80073B78",
+      "target_size": 204,
+      "compiled_size": 204,
+      "compiled_sha256": "9ba89bc0a314ed612e6f1ec918436ee00218315552beea1a21ab482d8388b4d6",
+      "exact": true
+    },
+    {
+      "name": "SfCobjRemoveGobjFromList",
+      "source_path": "src/recovered/game_shape_ports.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "address": "0x80073C44",
+      "target_size": 148,
+      "compiled_size": 148,
+      "compiled_sha256": "526ba83b1373beae47106b831887e86e6bb437bc88c2b26f39e0cbe2c9a345c1",
+      "exact": true
+    },
+    {
+      "name": "InitBxv",
+      "source_path": "src/recovered/game_shape_ports.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80076990",
+      "target_size": 60,
+      "compiled_size": 60,
+      "compiled_sha256": "996cf429e802f421e254b746aed1b896752f84877684e08a8ae34500777c1e28",
+      "exact": true
+    },
+    {
+      "name": "Textstrlen",
+      "source_path": "src/recovered/game_shape_ports.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80085024",
+      "target_size": 88,
+      "compiled_size": 88,
+      "compiled_sha256": "087885a9c468acba931e5a37379159a2521dc558da58723d1ba512122af8e33a",
+      "exact": true
+    },
+    {
+      "name": "unidentified_code_800C7940",
+      "source_path": "src/recovered/egs_shape_ports.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800C7940",
+      "target_size": 12,
+      "compiled_size": 12,
+      "compiled_sha256": "506b6098edf91f5d548861df534a3bf92a2eea8f911cd9f891423c9398293af6",
+      "exact": true
+    },
+    {
+      "name": "EGSDisplayTransformWorldPointToScreen",
+      "source_path": "src/recovered/egs_shape_ports.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "address": "0x800CB424",
+      "target_size": 288,
+      "compiled_size": 288,
+      "compiled_sha256": "858685dd0b4bdc0231e58f90543f94a634fe598f29b9fdc58899fcdfffa0d4af",
+      "exact": true
+    },
+    {
+      "name": "EGSDisplayFlashlightOff",
+      "source_path": "src/recovered/egs_shape_ports.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800CD790",
+      "target_size": 76,
+      "compiled_size": 76,
+      "compiled_sha256": "bf43cba4fa0b8fcfaa99c2f6803370abf55049399d0a30792ab96956690366ea",
+      "exact": true
+    },
+    {
+      "name": "sub_800CDB54",
+      "source_path": "src/recovered/egs_shape_ports.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "address": "0x800CDB54",
+      "target_size": 12,
+      "compiled_size": 12,
+      "compiled_sha256": "5ea8a137a5d8c8016347f76140aba783df7977ec184bbfe288bc41778b75a46d",
+      "exact": true
+    },
+    {
+      "name": "EGSMath_VectorApplyReverseRotationMatrix",
+      "source_path": "src/recovered/egs_shape_ports.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800D9F50",
+      "target_size": 180,
+      "compiled_size": 180,
+      "compiled_sha256": "d35504622a30734063dd0d4c41602bc82c6486eb66a53e23282295ca57893700",
+      "exact": true
+    },
+    {
+      "name": "EGSMath_RotationMatrixOrthonormalizeYXZ",
+      "source_path": "src/recovered/egs_shape_ports.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800DA330",
+      "target_size": 324,
+      "compiled_size": 324,
+      "compiled_sha256": "0386a2f4d25a55f1c0cb7f0c27a80cf8f90478fba8ed007fe791473a8bf1b688",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "180b75ce6b8d1b752ff0928c9b96ebf90dda4c17a82c719d601ec9ca0a151db9",
+    "source_digest": "7d5dda03086d17594fcdcbe495d06a45af7b81d8934a0a37b4a8b360c4b5f49f",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

@@ -308,10 +308,6 @@ void StringReplaceContactMeiXingMsg(int32_t a0)
     args[0] = (uint32_t)(uintptr_t)a0;
     (void)sf_draft_call(0x8008BCACu, 1u, args);
 }
-void SfLevelContactDelayedCallback(void)
-{
-    (void)sf_draft_call(0x80017E18u, 0u, 0);
-}
 uint32_t iTextRemoveWindow(void * a0)
 {
     uint32_t args[1];
@@ -500,12 +496,6 @@ void SfCASApply_800297A8(void * a0, void * a1)
     args[1] = (uint32_t)(uintptr_t)a1;
     (void)sf_draft_call(0x800297A8u, 2u, args);
 }
-void SfCASFinish_80029CC4(void * a0)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    (void)sf_draft_call(0x80029CC4u, 1u, args);
-}
 void SfCASNotify_80029924(void * a0, void * a1)
 {
     uint32_t args[2];
@@ -586,12 +576,6 @@ void * iParticleExplosion(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_
 void SysStopXA(void)
 {
     (void)sf_draft_call(0x8006C7CCu, 0u, 0);
-}
-void SysSoundPlayRandXA(void * a0)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    (void)sf_draft_call(0x8006CB54u, 1u, args);
 }
 int32_t SysPlaySong(int32_t a0, int32_t a1, void * a2, int32_t a3)
 {
@@ -687,10 +671,6 @@ void ParticleTracer(uint8_t * a0, int32_t * a1, int32_t a2)
     args[1] = (uint32_t)(uintptr_t)a1;
     args[2] = (uint32_t)(uintptr_t)a2;
     (void)sf_draft_call(0x8004E1F0u, 3u, args);
-}
-uint8_t * iDamagePacketAlloc(void)
-{
-    return (uint8_t *)(uintptr_t)sf_draft_call(0x800671ACu, 0u, 0);
 }
 int32_t ParticleDamageDelay(int32_t a0, int32_t * a1)
 {
@@ -830,20 +810,6 @@ int sf_host_printf_s(const char *format, const char *text)
     (void)format;
     (void)text;
     return 0;
-}
-void SfCobjAddGobjToList(void *entry, void *list)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)(uintptr_t)entry;
-    args[1] = (uint32_t)(uintptr_t)list;
-    (void)sf_draft_call(0x80073B78u, 2u, args);
-}
-void SfCobjRemoveGobjFromList(void *gobj, void *list)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)(uintptr_t)gobj;
-    args[1] = (uint32_t)(uintptr_t)list;
-    (void)sf_draft_call(0x80073C44u, 2u, args);
 }
 void NPCInitSlot(uint8_t *gobj, int32_t slot)
 {

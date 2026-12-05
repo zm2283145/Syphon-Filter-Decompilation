@@ -193,6 +193,55 @@ int32_t EGSFileRewind(SfFileR *file)
     return fileSetCdLocation(file);
 }
 
+void sub_800DF43C(int32_t error);
+
+int32_t EGSFileRead(SfFileR *file, void *buffer, uint32_t size, uint32_t *read)
+{
+    int32_t status;
+    int32_t sectors;
+    uint32_t count;
+    int32_t tries;
+    int32_t ok;
+
+    if (file == 0 || buffer == 0 || (file->size_08 >= 0 && size < 2048) || read == 0) {
+        *read = 0;
+        return 1;
+    }
+    if (file->remain_10 == 0) {
+        *read = 0;
+        return 0;
+    }
+    if (gIsStreamingFlag == 1 && (status = sfEGSFileStreamPauseStatus(0)) != 0) {
+        *read = 0;
+        return status;
+    }
+    count = size >> 11;
+    if ((uint32_t)file->remain_10 >= count << 11) {
+        sectors = count;
+        *read = count << 11;
+    } else {
+        sectors = (uint32_t)(file->remain_10 + 2047) >> 11;
+        *read = file->remain_10;
+    }
+    tries = 0;
+    ok = 0;
+    while (!ok && tries++ < 10) {
+        ok = CdControl(2, (uint8_t *)&file->current, 0);
+        if (ok) {
+            CdRead(sectors, buffer, 128);
+            ok = CdReadSync(0, 0) != -1;
+        }
+    }
+    if (!ok) {
+        *read = 0;
+        sub_800DF43C(36);
+        return 36;
+    }
+    CdIntToPos(CdPosToInt(&file->current) + sectors, (uint8_t *)&file->current);
+    file->remain_10 -= *read;
+    return 0;
+}
+
 int32_t EGSDeviceCounterSetPeriodicCallback(void *callback, int32_t period, SfCounterCallback **handle)
 {
     uint8_t lock = sf_counter_lock;

@@ -61,3 +61,42 @@ uint32_t EGSHogOpen(const char *name,uint32_t passthrough_word,uint32_t *output)
         return status;
     return EGSHogOpen_Common(file,passthrough_word,output,0,0);
 }
+
+int32_t EGSFileRewind(SfFileR *file);
+
+uint32_t EGSHogOpenDirectoryOnly(const char *name, uint32_t unused_word, uint32_t *output)
+{
+    extern const char SfEgsHogSourceName[];
+    uint8_t *buffer;
+    int32_t size;
+    uint32_t file;
+    uint32_t read_count;
+    (void)unused_word;
+    buffer = EGSMemMalloc(2048);
+    if (buffer == 0)
+        EGSDebugAssert(1, 0, SfEgsHogSourceName, 254);
+    if (name == 0)
+        return 1;
+    if (EGSFileOpen(name, &file) != 0)
+        return 4;
+    if (EGSFileRead((SfFileR *)(uintptr_t)file, buffer, 2048, &read_count) != 0)
+        goto fail;
+    size = *(int32_t *)(buffer + 16);
+    if ((uint32_t)size < 2048)
+        size = 2048;
+    if (size > 2048) {
+        EGSMemFree((uint32_t)(uintptr_t)buffer);
+        buffer = EGSMemMalloc(size);
+        if (buffer == 0)
+            EGSDebugAssert(1, 0, SfEgsHogSourceName, 280);
+        if (EGSFileRewind((SfFileR *)(uintptr_t)file) != 0
+            || EGSFileRead((SfFileR *)(uintptr_t)file, buffer, (uint32_t)size, &read_count) != 0) {
+fail:
+            EGSFileClose(&file);
+            return 4;
+        }
+    }
+    *output = (uint32_t)(uintptr_t)buffer;
+    EGSFileClose(&file);
+    return 0;
+}

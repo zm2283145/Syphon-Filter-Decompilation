@@ -268,7 +268,6 @@ void *FindSoundEvent(int32_t a, int32_t b, int32_t c) { (void)a; (void)b; (void)
 int32_t RemoveSoundEvent(void *event) { (void)event; main_b_calls++; return 0; }
 void SsSetSerialAttr(int8_t s, int8_t attr, int8_t mode) { (void)s; (void)attr; (void)mode; main_b_calls++; }
 void SsSetSerialVol(int8_t s, int16_t l, int16_t r) { (void)s; (void)l; (void)r; main_b_calls++; }
-int32_t EGSMath_RotationMatrixOrthonormalizeYXZ(void *a, void *b) { (void)a; (void)b; main_b_calls++; return 0; }
 void *MatrixNormal_0(void *a, void *b) { (void)a; (void)b; main_b_calls++; return 0; }
 void SsUtReverbOff(void) { main_b_calls++; }
 int16_t SsUtSetReverbType(int16_t type) { (void)type; main_b_calls++; return 0; }
@@ -290,6 +289,10 @@ void GsClearOt(int32_t a, int32_t b, void *ot) { (void)a; (void)b; (void)ot; mai
 void *EGSMemMalloc(int32_t size) { (void)size; main_b_calls++; return 0; }
 int32_t EGSFileClose(uint32_t *file) { (void)file; main_b_calls++; return 0; }
 void EGSFileStreamPause(int32_t pause) { (void)pause; main_b_calls++; }
+int32_t EGSFileOpen(const char *name, uint32_t *file) { (void)name; (void)file; main_b_calls++; return 1; }
+int32_t EGSFileRead(SfFileR *file, void *buffer, uint32_t size, uint32_t *read) { (void)file; (void)buffer; (void)size; if (read) *read = 0; main_b_calls++; return 1; }
+extern const char SfEgsHogSourceName[];
+const char SfEgsHogSourceName[] = "s/egshog.c";
 int32_t fileSetCdLocation(SfFileR *file) { (void)file; main_b_calls++; return 0; }
 uint16_t *EGSDisplayGetSectorLightArray(int32_t sector) { (void)sector; main_b_calls++; return 0; }
 uint8_t sf_counter_lock;
@@ -350,3 +353,20 @@ uint8_t sub_80094668(uint32_t object, SfShadowPacket *packet, int32_t mode) { (v
 void sub_80094820(SfShadowPacket *packet) { (void)packet; main_b_calls++; }
 void EGSDisplayHAnimate(uint8_t *display, uint8_t *object, int32_t a2) { (void)display; (void)object; (void)a2; main_b_calls++; }
 int32_t EGSDisplayGetSectorBox(int16_t *definition, int32_t *box) { (void)definition; (void)box; main_b_calls++; return 0; }
+
+/* Shape-clone sweep A host storage and stubs. */
+uint32_t SfWord_80116474;
+int16_t SfHalf_80116484;
+uint32_t SfWord_8011694C;
+uint8_t SfByte_80119440[256];
+unsigned char SfByte_8011692C;
+char SfByte_8010B694[256];
+int32_t mCurWeaponAnimIdx;
+uint32_t mPointSrcLights[8];
+char taserTargetBone;
+void *SfCobjInfoUnusedListAddr;
+void sub_80029F74(char *name, int a1, int a2, int a3) { (void)name; (void)a1; (void)a2; (void)a3; main_b_calls++; }
+void sub_80029FD4(char *name, int a1, int a2, int a3) { (void)name; (void)a1; (void)a2; (void)a3; main_b_calls++; }
+int sub_80032340(char *target) { (void)target; main_b_calls++; return 0; }
+void sub_8006CB74(uint8_t *gobj, int32_t all) { (void)gobj; (void)all; main_b_calls++; }
+int32_t sub_8006D708(void) { main_b_calls++; return 0; }
