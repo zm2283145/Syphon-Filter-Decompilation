@@ -9277,3 +9277,320 @@ void ParticleUpdateExplosion(uint8_t *group)
 #undef SF_EXP_FIRE_GROUP
 #undef SF_EXP_FIRE_POS
 }
+
+/* 0x8004E1F0: ParticleTracer (prototype MAP name). Emits gunfire tracer particles: finds the muzzle tip (WeaponGetTip for the player, the gun model matrix for armed NPCs), aims a normalised direction at the target, spawns a gouraud tracer line every N shots by the weapon fire-rate bits, and for the player also ejects a lit shell-casing particle from the hand bone. SfTracerDir (0x8011CDB8) and SfTracerTip (0x8011CDC8) are AUTHORED names for the static direction and tip vectors. Retail builds the shot-rate modulo with the assembler divide checks (--expand-div). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void ParticleTracer(uint8_t *gobj, int32_t *target, int32_t unused)
+{
+    typedef struct SfTrVec { int32_t x, y, z, pad; } SfTrVec;
+    typedef struct SfTrMat { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfTrMat;
+    typedef struct SfTrAnim { int32_t active; uint8_t pad_04[20]; SfTrMat **frames; int16_t *light; } SfTrAnim;
+    typedef struct SfTrNpc { uint8_t pad_00[32]; uint32_t flags; uint8_t pad_24[20]; int16_t shots; } SfTrNpc;
+    typedef struct SfTrGobj {
+        uint8_t pad_00[2];
+        int16_t id;
+        uint8_t pad_04[4];
+        SfTrAnim *anim;
+        uint8_t pad_0c[16];
+        SfTrNpc *npc;
+        uint8_t pad_20[2];
+        uint8_t state;
+    } SfTrGobj;
+    typedef struct SfTrGroup {
+        uint8_t pad_00[26];
+        int16_t wind;
+        int16_t floor;
+        int16_t head;
+        uint8_t pad_20[6];
+        uint8_t fade;
+        uint8_t pad_27[5];
+        int32_t update;
+        int32_t draw;
+    } SfTrGroup;
+    typedef struct SfTrParticle {
+        SfTrVec pos;
+        int32_t vx, vy, vz;
+        uint8_t pad_1c[4];
+        uint32_t color;
+        int16_t life;
+        int16_t next;
+        uint32_t prim[10];
+        int16_t wx, wy, wz;
+        uint8_t pad_56[10];
+        int16_t frames;
+        int16_t seed;
+        int16_t scale;
+        uint8_t pad_66[2];
+    } SfTrParticle;
+    typedef struct SfTrWpn { uint8_t pad_0[12]; uint32_t flags; uint8_t pad_10[16]; } SfTrWpn;
+    extern int16_t SfParticleActiveCount;
+    extern int16_t SfParticleDefaultFloor;
+    extern uint8_t *SfTracerGroup;
+    extern int32_t SfWord_801166E0;
+    extern int32_t WeaponGetTip(uint8_t *gobj, int32_t *tip);
+    extern int32_t EGSGeometry_GetFuzzyDistancePoint2Point(uint32_t a1, uint32_t a2, uint32_t a3);
+    extern uint8_t *ParticlePoolAllocate(int32_t count, int32_t flags);
+    extern int rand(void);
+#ifdef SF_PS1_MATCHING
+    extern SfTrParticle sfTrPool[] __asm__("SfParticlePool");
+    extern uint8_t *sfTrObjects[] __asm__("gameObjectsInfo");
+    extern uint8_t *sfTrModels[] __asm__("gameObjectsModelInfo");
+    extern int32_t sfTrCurrent[] __asm__("gCurrentWeapon");
+    extern SfTrWpn sfTrWpn[] __asm__("gWeaponInfo");
+    extern SfTrVec sfTrDir __asm__("SfTracerDir");
+    extern SfTrVec sfTrTip __asm__("SfTracerTip");
+    extern void *sfTrCamera[] __asm__("gCamera");
+    extern uint32_t sfTrSniper[] __asm__("gSniperMode");
+    extern int32_t sfTrPlayer[] __asm__("gPlayerOffset");
+    extern void sfTrGetDisplay(void *camera, uint32_t *display) __asm__("CameraGetDisplay");
+    extern void sfTrNormal(SfTrVec *in, SfTrVec *out) __asm__("GTEMath_VectorNormal");
+    extern void sfTrLineG(uint32_t *packet, uint32_t color, int32_t a, int32_t b, uint32_t c) __asm__("EGSDisplayBuildLineG");
+    extern void sfTrLineF(uint32_t *packet, uint32_t color, int32_t a, int32_t b) __asm__("EGSDisplayBuildLineF");
+    extern void sfTrAddPoly(uint32_t display, uint32_t *poly) __asm__("EGSDisplayAddPoly");
+#define SF_TR_ABS(x) __builtin_abs(x)
+#define SF_TR_POOL sfTrPool
+#define SF_TR_OBJECTS sfTrObjects[0]
+#define SF_TR_MODELS sfTrModels[0]
+#define SF_TR_CURRENT sfTrCurrent[0]
+#define SF_TR_WPN sfTrWpn
+#define SF_TR_DIR sfTrDir
+#define SF_TR_TIP sfTrTip
+#define SF_TR_GET_DISPLAY(d) sfTrGetDisplay(sfTrCamera[0], (d))
+#define SF_TR_SNIPER sfTrSniper[0]
+#define SF_TR_PLAYER sfTrPlayer[0]
+#define SF_TR_NORMAL(v) sfTrNormal((v), (v))
+#define SF_TR_LINE_G(p, c) sfTrLineG((p), 0, 400, 400, (c))
+#define SF_TR_LINE_F(p, c) sfTrLineF((p), (c), 400, 400)
+#define SF_TR_ADD_POLY(d, p) sfTrAddPoly((d), (p))
+#else
+    extern uint8_t *SfHostParticlePool(void);
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+    extern SfLevelModelRecord20 *gameObjectsModelInfo;
+    extern int32_t gCurrentWeapon[];
+    extern uint8_t gWeaponInfo[];
+    extern uint32_t gSniperMode;
+    extern int32_t gPlayerOffset;
+    extern int32_t *sf_host_tracer_vec(int32_t which);
+    extern void sf_host_tracer_display(uint32_t *display);
+    extern void sf_host_tracer_line(uint32_t *packet, uint32_t color, int32_t gouraud);
+    extern void sf_host_tracer_add_poly(uint32_t display, uint32_t *poly);
+#define SF_TR_ABS(x) ((x) < 0 ? -(x) : (x))
+#define SF_TR_POOL ((SfTrParticle *)(void *)SfHostParticlePool())
+#define SF_TR_OBJECTS ((uint8_t *)gameObjectsInfo)
+#define SF_TR_MODELS ((uint8_t *)gameObjectsModelInfo)
+#define SF_TR_CURRENT gCurrentWeapon[0]
+#define SF_TR_WPN ((SfTrWpn *)(void *)gWeaponInfo)
+#define SF_TR_DIR (*(SfTrVec *)(void *)sf_host_tracer_vec(0))
+#define SF_TR_TIP (*(SfTrVec *)(void *)sf_host_tracer_vec(1))
+#define SF_TR_GET_DISPLAY(d) sf_host_tracer_display((d))
+#define SF_TR_SNIPER gSniperMode
+#define SF_TR_PLAYER gPlayerOffset
+#define SF_TR_NORMAL(v) GTEMath_VectorNormal((uint32_t)(uintptr_t)(v), (uint32_t)(uintptr_t)(v))
+#define SF_TR_LINE_G(p, c) sf_host_tracer_line((p), (c), 1)
+#define SF_TR_LINE_F(p, c) sf_host_tracer_line((p), (c), 0)
+#define SF_TR_ADD_POLY(d, p) sf_host_tracer_add_poly((d), (p))
+#endif
+#define SF_TR_RECORD(i) (SF_TR_OBJECTS + (i) * 76)
+#define SF_TR_INDEX(r) ((r)[36] != 0 ? (r)[36] \
+    : ((*(uint32_t *)((r) + 36) & 0x3000) == 0x1000 ? 19 \
+    : ((*(uint32_t *)((r) + 36) & 0x3000) == 0x2000 ? 20 : 0)))
+#define g ((SfTrGobj *)gobj)
+    uint32_t display;
+    int32_t dist;
+    int32_t id;
+    int32_t kind;
+    int32_t steps;
+    int32_t shots;
+    int32_t rate;
+#ifdef SF_PS1_MATCHING
+    /* Placement hint only (no instructions): retail keeps the light level in $20. */
+    register int32_t light __asm__("$20");
+#else
+    int32_t light;
+#endif
+    int32_t light9;
+    int32_t c;
+    int32_t tmp;
+    int32_t floor;
+    SfTrGroup *group;
+    SfTrParticle *line;
+    SfTrParticle *p;
+    SfTrMat *gun;
+    SfTrVec *tip;
+    uint32_t *prim;
+
+    (void)unused;
+    id = g->id;
+    kind = SF_TR_INDEX(SF_TR_RECORD(id));
+    if (SF_TR_SNIPER && id == SF_TR_PLAYER
+        && (kind == 12 || kind == 13 || kind == 18)) {
+        return;
+    }
+    if (kind == 6 || kind == 7) {
+        return;
+    }
+    SF_TR_GET_DISPLAY(&display);
+    if ((g->state == 1 || g->state == 2) && g->anim->active != 0 && (g->npc->flags & 0x200)) {
+        WeaponGetTip(gobj, &SF_TR_TIP.x);
+    } else if (id != 666 && *(int16_t *)(SF_TR_MODELS + *(int32_t *)SF_TR_RECORD(id) * 20) == 3) {
+        struct { int32_t x, y, z, pad; } dir;
+
+        gun = g->anim->frames[4];
+        SF_TR_TIP.x = gun->t[0];
+        SF_TR_TIP.y = gun->t[1];
+        SF_TR_TIP.z = gun->t[2];
+        SF_TR_TIP.y = -SF_TR_TIP.y;
+        dir.x = gun->m[0][2];
+        dir.y = gun->m[1][2];
+        dir.z = gun->m[2][2];
+        dir.y = -dir.y;
+        dir.x = EGSMathFIXMul(dir.x, 256);
+        dir.y = EGSMathFIXMul(dir.y, 256);
+        dir.z = EGSMathFIXMul(dir.z, 256);
+        SF_TR_TIP.x += dir.x;
+        SF_TR_TIP.y += dir.y;
+        SF_TR_TIP.z += dir.z;
+    } else {
+        return;
+    }
+    SF_TR_DIR.x = SF_TR_TIP.x - target[0];
+    SF_TR_DIR.y = SF_TR_TIP.y - target[1];
+    SF_TR_DIR.z = SF_TR_TIP.z - target[2];
+    SF_TR_NORMAL(&SF_TR_DIR);
+    EGSGeometry_GetFuzzyDistancePoint2Point((uint32_t)(uintptr_t)&SF_TR_TIP, (uint32_t)(uintptr_t)target, (uint32_t)(uintptr_t)&dist);
+    SF_TR_DIR.x = -SF_TR_DIR.x >> 3;
+    SF_TR_DIR.y = -SF_TR_DIR.y >> 3;
+    SF_TR_DIR.z = -SF_TR_DIR.z >> 3;
+    steps = (dist - 512) >> 9;
+    if (g->npc != 0) {
+        shots = SF_TR_ABS(g->npc->shots);
+        rate = SF_TR_WPN[SF_TR_INDEX(SF_TR_RECORD(g->id))].flags >> 11;
+    } else {
+        rate = SF_TR_WPN[SF_TR_CURRENT].flags >> 11;
+        shots = g->npc->shots;
+    }
+    rate &= 7;
+    if (steps >= 0 && id != SF_TR_PLAYER && rate > 0 && shots % rate == 0) {
+        group = (SfTrGroup *)ParticlePoolAllocate(1, (int32_t)(uintptr_t)SfTracerGroup);
+        if (group != 0) {
+            group->update = 4;
+            group->draw = 3;
+            line = &SF_TR_POOL[group->head];
+            line->vx = SF_TR_DIR.x;
+            line->vy = SF_TR_DIR.y << 12;
+            SfTracerGroup = (uint8_t *)group;
+            line->vz = SF_TR_DIR.z;
+            group->fade = 0;
+            SF_TR_TIP.x = target[0] - steps * SF_TR_DIR.x;
+            SF_TR_TIP.y = target[1] - steps * SF_TR_DIR.y;
+            SF_TR_TIP.z = target[2] - steps * SF_TR_DIR.z;
+            line->wx = SF_TR_TIP.x - SF_TR_DIR.x;
+            line->wy = SF_TR_TIP.y - SF_TR_DIR.y;
+            line->wz = SF_TR_TIP.z - SF_TR_DIR.z;
+            line->life = steps + 2;
+            line->pos = SF_TR_TIP;
+            line->color = 0x96C8;
+            prim = line->prim;
+            if (SF_TR_SNIPER && SF_TR_CURRENT == 12) {
+                line->color = 0x9600;
+            }
+            SF_TR_LINE_G(prim, line->color);
+            SF_TR_ADD_POLY(display, prim);
+        }
+    }
+    if (id == SF_TR_PLAYER && SfParticleActiveCount + 24 < 120 && !(SF_TR_SNIPER && SF_TR_CURRENT == 12)) {
+        c = g->anim->light[2] + g->anim->light[3] + g->anim->light[4];
+        light = c >> 1;
+        if (light > 4096) {
+            light = 4096;
+        }
+        {
+            struct { int16_t m[3][3]; int16_t pad; int32_t t[3]; } mt;
+
+            tip = &SF_TR_TIP;
+            tip->x = g->anim->frames[8]->t[0];
+            tip->y = g->anim->frames[8]->t[1];
+            tip->z = g->anim->frames[8]->t[2];
+            tip->y = -tip->y + 8;
+            mt.m[0][0] = g->anim->frames[8]->m[0][0];
+            mt.m[0][1] = -g->anim->frames[8]->m[0][1];
+            mt.m[0][2] = g->anim->frames[8]->m[0][2];
+            mt.m[1][0] = -g->anim->frames[8]->m[1][0];
+            mt.m[1][1] = g->anim->frames[8]->m[1][1];
+            mt.m[1][2] = -g->anim->frames[8]->m[1][2];
+            mt.m[2][0] = g->anim->frames[8]->m[2][0];
+            mt.m[2][1] = -g->anim->frames[8]->m[2][1];
+            mt.m[2][2] = g->anim->frames[8]->m[2][2];
+            SF_TR_DIR.x = mt.m[0][1];
+            SF_TR_DIR.y = mt.m[1][1];
+            SF_TR_DIR.z = mt.m[2][1];
+        }
+        SF_TR_DIR.x = -SF_TR_DIR.x;
+        SF_TR_DIR.y = -SF_TR_DIR.y;
+        SF_TR_DIR.z = -SF_TR_DIR.z;
+        tmp = SF_TR_DIR.z << 3;
+        light9 = light * 9;
+        SF_TR_DIR.y = (rand() & 0x1FFF) | 0x8000;
+        SF_TR_DIR.z = (rand() & 0x1FFF) - (SF_TR_DIR.x << 3);
+        light = light9 >> 8;
+        SF_TR_DIR.x = tmp + (rand() & 0x1FFF);
+        group = (SfTrGroup *)ParticlePoolAllocate(1, SfWord_801166E0);
+        if (group != 0) {
+            struct { int32_t x, y, z, pad; } hand;
+#ifdef SF_PS1_MATCHING
+            /* Placement hint only: retail forms the shell packet pointer in $a0 before the colour. */
+            register uint32_t *shell __asm__("$4");
+#else
+            uint32_t *shell;
+#endif
+
+            p = &SF_TR_POOL[group->head];
+            hand.x = g->anim->frames[7]->t[0];
+            hand.y = g->anim->frames[7]->t[1];
+            hand.z = g->anim->frames[7]->t[2];
+            hand.y = -hand.y;
+            SfWord_801166E0 = (int32_t)(uintptr_t)group;
+            floor = SfParticleDefaultFloor;
+            if (hand.y + 32 < floor) {
+                floor = hand.y + 32;
+            }
+            group->wind = -0x2000;
+            group->update = 6;
+            group->floor = floor;
+            group->draw = 2;
+            p->pos = *tip;
+            p->life = 60;
+            p->vx = SF_TR_DIR.x >> 12;
+            p->vy = SF_TR_DIR.y;
+            p->vz = SF_TR_DIR.z >> 12;
+            p->seed = rand() & 0x7FF;
+            p->scale = 256;
+            p->frames = 7;
+            shell = p->prim;
+            c = light9 >> 10;
+            SF_TR_LINE_F(shell, (c << 16) + ((light - c) << 8) + light);
+            SF_TR_ADD_POLY(display, p->prim);
+        }
+    }
+#ifdef SF_PS1_MATCHING
+    /* Empty barrier (no instructions): retail keeps the step count live to the end. */
+    __asm__("" : : "r"(steps));
+#endif
+#undef g
+#undef SF_TR_ADD_POLY
+#undef SF_TR_ABS
+#undef SF_TR_CURRENT
+#undef SF_TR_DIR
+#undef SF_TR_GET_DISPLAY
+#undef SF_TR_INDEX
+#undef SF_TR_LINE_F
+#undef SF_TR_LINE_G
+#undef SF_TR_MODELS
+#undef SF_TR_NORMAL
+#undef SF_TR_OBJECTS
+#undef SF_TR_PLAYER
+#undef SF_TR_POOL
+#undef SF_TR_RECORD
+#undef SF_TR_SNIPER
+#undef SF_TR_TIP
+#undef SF_TR_WPN
+}

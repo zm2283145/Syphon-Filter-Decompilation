@@ -10807,6 +10807,18 @@
         "--dont-force-G0",
         "--expand-div"
       ]
+    },
+    {
+      "name": "ParticleTracer",
+      "address": "0x8004E1F0",
+      "size": 2668,
+      "target_sha256": "d32e9dc2cbaea26360b7814d9f3ac8f672b74757c4caef2a2572de27421db6d1",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ]
     }
   ],
   "external_functions": [
@@ -12176,11 +12188,6 @@
     {
       "name": "ParticleGrenadeLauncher",
       "address": "0x80050724",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "ParticleTracer",
-      "address": "0x8004E1F0",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
@@ -18304,6 +18311,20 @@
       "size": 4,
       "access_width": 4,
       "status": "AUTHORED name: no SIPHON.MAP symbol; pointer to the current view matrix pointer, read by ParticleUpdateExplosion for camera-anchored particles. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfTracerDir",
+      "address": "0x8011CDB8",
+      "size": 12,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; static tracer direction vector used by ParticleTracer. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfTracerTip",
+      "address": "0x8011CDC8",
+      "size": 12,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; static muzzle tip vector used by ParticleTracer. Access view only; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

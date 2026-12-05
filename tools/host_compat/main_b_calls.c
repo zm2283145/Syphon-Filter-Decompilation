@@ -577,6 +577,13 @@ void sub_8004FBA0(int32_t owner, int32_t *position, int32_t radius, uint32_t col
     main_b_calls++;
 }
 
+/* Round 40 stand-ins */
+static int32_t sf_host_tracer_vecs[2][4];
+int32_t *sf_host_tracer_vec(int32_t which) { return sf_host_tracer_vecs[which & 1]; }
+void sf_host_tracer_display(uint32_t *display) { *display = 0; }
+void sf_host_tracer_line(uint32_t *packet, uint32_t color, int32_t gouraud) { (void)packet; (void)color; (void)gouraud; }
+void sf_host_tracer_add_poly(uint32_t display, uint32_t *poly) { (void)display; (void)poly; }
+
 /* Round 39 stand-ins */
 void *SfParticleViewMatrixRef;
 int32_t *sf_host_fire_light_pos(void) { extern int32_t SfFireLightPos[4]; return SfFireLightPos; }
