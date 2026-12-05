@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "2ca58f793b36e9bc8d4e999ba295afb82881188c548e811d8c9ba6b4c6f21cdb",
+  "source_digest": "8300ad7946c414259252a96df46480d28b811e71fbb125285e08c15ee60e759c",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -15708,12 +15708,44 @@
       "compiled_size": 616,
       "compiled_sha256": "920fc84b0d619926463f4c99ec33e027d770a25d94da3f5469df5320d45afa31",
       "exact": true
+    },
+    {
+      "name": "EGSDisplaySortFade",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gAmbientLight,SfFadeTiles,SfFadeModes"
+      ],
+      "address": "0x800C8EE8",
+      "target_size": 600,
+      "compiled_size": 600,
+      "compiled_sha256": "c4345298c75a9278f25fe4efc976a565768138da0b7afb1dc02ee99279cd06ce",
+      "exact": true
+    },
+    {
+      "name": "EGSDisplayRegisterHMDDamage",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfGabeCacheAddress"
+      ],
+      "address": "0x800CBCB8",
+      "target_size": 600,
+      "compiled_size": 600,
+      "compiled_sha256": "372e9d50447f598d74c7fce17317a31c68491f8a26b9d492e6a8c18aa67018df",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "2ca58f793b36e9bc8d4e999ba295afb82881188c548e811d8c9ba6b4c6f21cdb",
+    "source_digest": "8300ad7946c414259252a96df46480d28b811e71fbb125285e08c15ee60e759c",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

@@ -7593,3 +7593,164 @@ void InitPointSources(void *anim)
 #undef sfIpsCameraAnim
 #undef sfIpsCameraFrame
 #endif
+
+/* 0x800C8EE8: EGSDisplaySortFade (prototype and demo MAP name). On the first call after a fade request builds the two full-screen fade tiles and their draw-mode packets; then steps the fade level (gFadeRGB, demo MAP 0x80115542) by the fade rate (gFadeRate, demo MAP 0x80115540) between the ambient level and 255, invoking the fade callback when the fade completes, and links the current buffer's tile and draw-mode packet into the ordering table. Retail forces full white while the retail-only frame counter word is below 8. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void EGSDisplaySortFade(uint32_t **ot)
+{
+    typedef struct SfSfTile { uint32_t tag; uint8_t r0, g0, b0, code; int16_t x0, y0, w, h; } SfSfTile;
+    typedef struct SfSfMode { uint32_t tag; uint32_t code[2]; } SfSfMode;
+    extern int16_t SfDisplayBufferIndex;
+    extern uint8_t SfByte_801164ED;
+    extern int16_t SfHalf_801164DA;
+    extern int16_t SfHalf_801164D8;
+    extern int32_t SfWord_80116448;
+#ifdef SF_PS1_MATCHING
+    extern SfSfTile SfFadeTiles[];
+    extern SfSfMode SfFadeModes[];
+#else
+#define SfFadeTiles ((SfSfTile *)sf_draft_guest_ptr(0x801223C8u))
+#define SfFadeModes ((SfSfMode *)sf_draft_guest_ptr(0x801223E8u))
+#endif
+    extern void SetDrawMode(void *p, int dfe, int dtd, int tpage, void *tw);
+    extern void sub_800CA6EC(void);
+    uint32_t *otp = ot[1];
+    SfSfTile *tile = &SfFadeTiles[SfDisplayBufferIndex];
+    SfSfMode *mode = &SfFadeModes[SfDisplayBufferIndex];
+    int32_t ambient = gAmbientLightBytes[0];
+    int32_t i;
+    int32_t c;
+    SfSfTile *t;
+    SfSfMode *m;
+
+    if (SfByte_801164ED) {
+        SfByte_801164ED = 0;
+        SfHalf_801164DA = ambient;
+        for (i = 0; i < 2; i++) {
+            m = &SfFadeModes[i];
+            t = &SfFadeTiles[i];
+            *((uint8_t *)t + 3) = 3;
+            t->code = 0x60;
+            t->x0 = -0xD0;
+            t->y0 = -0x88;
+            t->w = 0x1A0;
+            t->h = 0x110;
+            t->code |= 2;
+            SetDrawMode(m, 0, 1, GetTPage(1, 2, 0, 0) & 0xFFFF, 0);
+        }
+    }
+    if ((SfHalf_801164DA == 0xFF && SfHalf_801164D8 > 0) || (SfHalf_801164DA == ambient && SfHalf_801164D8 < 0)) {
+        sub_800CA6EC();
+        c = SfHalf_801164DA;
+    } else {
+        SfHalf_801164DA += SfHalf_801164D8;
+        if (SfHalf_801164DA >= 0x100) {
+            SfHalf_801164DA = 0xFF;
+        } else if (SfHalf_801164DA < ambient) {
+            SfHalf_801164DA = ambient;
+        }
+        if (SfWord_80116448 < 8) {
+            c = 0xFF;
+        } else if (SfHalf_801164D8 == 0) {
+            c = ambient;
+        } else {
+            c = SfHalf_801164DA;
+        }
+    }
+    tile->r0 = c;
+    tile->g0 = c;
+    tile->b0 = c;
+    tile->tag = (tile->tag & 0xFF000000) | (*otp & 0xFFFFFF);
+    *otp = (*otp & 0xFF000000) | ((uint32_t)(uintptr_t)tile & 0xFFFFFF);
+    mode->tag = (mode->tag & 0xFF000000) | (*otp & 0xFFFFFF);
+    *otp = (*otp & 0xFF000000) | ((uint32_t)(uintptr_t)mode & 0xFFFFFF);
+}
+#ifndef SF_PS1_MATCHING
+#undef SfFadeTiles
+#undef SfFadeModes
+#endif
+
+/* 0x800CBCB8: EGSDisplayRegisterHMDDamage (prototype and demo MAP name). For the camera target it refreshes the Gabe damage cache when empty or stale; then finds the cache entry for the animation frame, locates the hit vertex (by vertex search or bone normal, transforming the hit point by the bone matrix in the latter case) and inserts its id into the entry's sorted ten-slot damage list, returning 1 when added. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+int32_t EGSDisplayRegisterHMDDamage(void *anim, int32_t bone, int32_t *in, int32_t *out, uint8_t byVertex)
+{
+    typedef struct SfRhMatrix { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfRhMatrix;
+    typedef struct SfRhHmd { uint8_t pad_0[16]; SfGabeCache *cache; } SfRhHmd;
+    typedef struct SfRhModel { uint8_t pad_0[32]; SfRhHmd *info; } SfRhModel;
+    typedef struct SfRhAnim { uint8_t pad_0[16]; SfRhModel *model; uint32_t pad_14; uint8_t *key; } SfRhAnim;
+    typedef struct SfRhCamera { uint8_t pad_0[0x9C]; SfRhAnim *ref; } SfRhCamera;
+#ifdef SF_PS1_MATCHING
+    extern SfRhCamera sfRhCamera[] __asm__("gCameraArray");
+#else
+#define sfRhCamera ((SfRhCamera *)sf_draft_guest_ptr(0x8012D698u))
+#endif
+#ifdef SF_PS1_MATCHING
+    extern SfGabeCache SfGabeCacheAddress[];
+#else
+#define SfGabeCacheAddress (&sfGabeCache8)
+#endif
+    extern uint32_t EGSDisplayFindAnimBoneVertexNearAndFacing(void *anim, int32_t bone, int32_t *in, int32_t *out);
+    extern uint32_t EGSDisplayFindHMDBoneNormalFacing(void *hmd, int32_t bone, int32_t *in, void *anim);
+    SfRhHmd *hmd = ((SfRhAnim *)anim)->model->info;
+    SfGabeCache *list = hmd->cache;
+    SfGabeEntry *e;
+    SfRhMatrix *m;
+    uint32_t found;
+    uint32_t id;
+    int32_t i;
+    int32_t j;
+    int32_t n;
+    int32_t k;
+
+    if (anim == (void *)sfRhCamera[0].ref) {
+        if (sfGabeCache8.count == 0 || gGabeCacheEntry[0].frame != ((SfRhAnim *)anim)->key) {
+            InitGabeDamage();
+        }
+        list = SfGabeCacheAddress;
+    }
+    GsSetProjection(300);
+    if (list == 0) {
+        return 0;
+    }
+    for (i = 0; i < list->count; i++) {
+        e = &list->entries[i];
+        if (e->frame == ((SfRhAnim *)anim)->key) {
+            m = ((SfRhMatrix **)e->frame)[bone];
+            found = byVertex ? EGSDisplayFindAnimBoneVertexNearAndFacing(anim, bone, in, out)
+                             : EGSDisplayFindHMDBoneNormalFacing(hmd, bone, in, anim);
+            if (found == 0) {
+                return 0;
+            }
+            id = found;
+            j = 0;
+            n = e->count;
+            if (!byVertex) {
+                ApplyMatrixLV((SfMatrix32 *)m, (const SfVector3 *)in, (SfVector3 *)out);
+                out[0] += m->t[0];
+                out[1] += m->t[1];
+                out[2] += m->t[2];
+                out[1] = -out[1];
+            }
+            if (n == 10) {
+                return 0;
+            }
+            for (; j < n; j++) {
+                if (id == (uint32_t)e->list[j]) {
+                    return 0;
+                }
+                if (id < (uint32_t)e->list[j]) {
+                    break;
+                }
+            }
+            for (k = n; j < k; k--) {
+                e->list[k] = e->list[k - 1];
+            }
+            e->list[j] = id;
+            e->count++;
+            return 1;
+        }
+    }
+    return 0;
+}
+#ifndef SF_PS1_MATCHING
+#undef sfRhCamera
+#undef SfGabeCacheAddress
+#endif

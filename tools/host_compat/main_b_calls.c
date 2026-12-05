@@ -580,6 +580,13 @@ void sub_8004FBA0(int32_t owner, int32_t *position, int32_t radius, uint32_t col
     main_b_calls++;
 }
 
+/* Round 33 stand-ins */
+uint8_t SfByte_801164ED;
+int32_t SfWord_80116448;
+void SetDrawMode(void *p, int dfe, int dtd, int tpage, void *tw) { (void)p; (void)dfe; (void)dtd; (void)tpage; (void)tw; main_b_calls++; }
+uint32_t EGSDisplayFindAnimBoneVertexNearAndFacing(void *anim, int32_t bone, int32_t *in, int32_t *out) { (void)anim; (void)bone; (void)in; (void)out; main_b_calls++; return 0; }
+uint32_t EGSDisplayFindHMDBoneNormalFacing(void *hmd, int32_t bone, int32_t *in, void *anim) { (void)hmd; (void)bone; (void)in; (void)anim; main_b_calls++; return 0; }
+
 /* Round 32 stand-ins */
 const char SfParticleSourceFile[13] = "s/particle.c";
 int16_t SfHalf_801166EC;

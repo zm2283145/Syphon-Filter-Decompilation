@@ -10642,6 +10642,30 @@
         "--expand-div",
         "--absolute-externs=gGabeInCamera,gCameraArray"
       ]
+    },
+    {
+      "name": "EGSDisplaySortFade",
+      "address": "0x800C8EE8",
+      "size": 600,
+      "target_sha256": "c4345298c75a9278f25fe4efc976a565768138da0b7afb1dc02ee99279cd06ce",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gAmbientLight,SfFadeTiles,SfFadeModes"
+      ]
+    },
+    {
+      "name": "EGSDisplayRegisterHMDDamage",
+      "address": "0x800CBCB8",
+      "size": 600,
+      "target_sha256": "372e9d50447f598d74c7fce17317a31c68491f8a26b9d492e6a8c18aa67018df",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfGabeCacheAddress"
+      ]
     }
   ],
   "external_functions": [
@@ -12721,6 +12745,10 @@
     {
       "name": "sub_800848D4",
       "address": "0x800848D4"
+    },
+    {
+      "name": "SetDrawMode",
+      "address": "0x800E5ED4"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -17911,6 +17939,40 @@
       "address": "0x8012FA38",
       "size": 440,
       "status": "MAP name (prototype SIPHON.MAP 0x8012FBC0; demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c 0x8012E9B0; address-order alignment). Whole-array view of the point-source array filled by InitPointSources; it contains the existing sf_face_collision_animation_a/b views. Access view only; no independent storage claim and no Data matching credit."
+    },
+    {
+      "name": "SfFadeTiles",
+      "address": "0x801223C8",
+      "size": 32,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; the two double-buffered 16-byte fade tile packets built by EGSDisplaySortFade. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfFadeModes",
+      "address": "0x801223E8",
+      "size": 24,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; the two double-buffered 12-byte draw-mode packets built by EGSDisplaySortFade. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfByte_801164ED",
+      "address": "0x801164ED",
+      "size": 1,
+      "access_width": 1,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; the fade packet initialisation request flag cleared by EGSDisplaySortFade. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfWord_80116448",
+      "address": "0x80116448",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; a retail-only counter word; EGSDisplaySortFade draws full white while it is below 8. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfGabeCacheAddress",
+      "address": "0x8011650C",
+      "size": 8,
+      "status": "AUTHORED name: absolute-address view of gGabeCache used by EGSDisplayRegisterHMDDamage so the cache address is formed with lui/addiu. Access view only; no independent storage claim and no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",
