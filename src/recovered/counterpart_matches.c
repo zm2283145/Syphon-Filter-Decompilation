@@ -447,3 +447,211 @@ int32_t EGSGeometry_FaceGetNonUnitNormal(SfNormalFace *normal_face)
     }
     return result;
 }
+
+/* 0x8008C464: drops the use-message for a removed pickup and frees its key slot. */
+void PickupRemoveUseMsg(int16_t id)
+{
+    typedef struct SfUseRecord {
+        uint16_t message;
+        int16_t ref_id;
+        int16_t kind;
+    } SfUseRecord;
+    typedef struct SfUseSlot {
+        int16_t ref_id;
+        int16_t unknown_02[3];
+    } SfUseSlot;
+    extern int32_t SfWord_8011683C;
+    extern int32_t SfWord_80116840;
+    extern SfUseRecord SfHalf_80121758[];
+    extern SfUseSlot SfHalf_80121738[];
+    extern uint32_t gameObjectsInfoWords[];
+    extern uint32_t gameObjectsModelInfoWords[];
+    extern void TextRemoveString(int32_t message);
+    extern void sub_8008BF10(int32_t index);
+    extern void sub_8008BFEC(int32_t index, int16_t id);
+    int32_t i;
+    int16_t kind;
+
+    for (i = 0; i < SfWord_8011683C; i++) {
+        if (id == SfHalf_80121758[i].ref_id) {
+            if (SfHalf_80121758[i].message != 0xFFFF) {
+                TextRemoveString(SfHalf_80121758[i].message);
+            }
+            sub_8008BF10(i);
+            break;
+        }
+    }
+    if (id != 666) {
+        kind = *(uint16_t *)((uint8_t *)(uintptr_t)gameObjectsModelInfoWords[0] + *(int32_t *)((uint8_t *)(uintptr_t)gameObjectsInfoWords[0] + id * 76) * 20);
+    } else {
+        kind = 666;
+    }
+    if (kind == 79 || kind == 80 || kind == 44) {
+        for (i = 0; i < SfWord_80116840; i++) {
+            if (id == SfHalf_80121738[i].ref_id) {
+                sub_8008BFEC(i, id);
+                break;
+            }
+        }
+    }
+}
+
+/* 0x800BEB64 */
+int32_t SetupSound(int32_t has_cd)
+{
+    extern void SsInit(void);
+    extern void SsSetTableSize(uint8_t *table, int16_t s_max, int16_t t_max);
+    extern void SsSetMVol(int16_t left, int16_t right);
+    extern void SsSetTickMode(int32_t mode);
+    extern void sub_800F6324(void);
+    extern uint8_t SfData_80132BE0[];
+    extern int16_t SfHalf_80116858[];
+    int16_t i;
+
+    SsInit();
+    gHasCD = has_cd;
+    SsSetTableSize(SfData_80132BE0, 2, 16);
+    for (i = 0; i < 8; i++) {
+        gEventQue[i].index = -1;
+    }
+    for (i = 0; i < 16; i++) {
+        gVabBlock[i] = 0;
+    }
+    for (i = 0; i < 6; i++) {
+        gMIDIDesc[i] = 0;
+    }
+    for (i = 0; i < 3; i++) {
+        SfHalf_80116858[i] = 127;
+    }
+    SsSetMVol(127, 127);
+    SsSetSerialAttr(0, 0, 1);
+    SsSetSerialVol(0, 127, 127);
+    gReverbOn = 0;
+    SsUtReverbOff();
+    SsUtSetReverbType(0);
+    SsUtSetReverbDepth(0, 0);
+    ClearMIDIMuteStatus();
+    SsSetTickMode(3);
+    sub_800F6324();
+    SetStereoMode(1);
+    return 1;
+}
+
+/* 0x800C7FB0: POLY_GT4 packet after a two-word link header; UVs from a texture record. */
+void EGSDisplayBuildPoly4GT(uint32_t *packet, uint32_t xy0, uint32_t xy1, uint32_t xy2, uint32_t xy3, uint32_t c0, uint32_t c1, uint32_t c2, uint32_t c3, uint8_t *tex, int32_t abr)
+{
+    int32_t mode;
+    int32_t shift;
+    int32_t tpage;
+    int32_t u;
+    int32_t v;
+    int32_t w;
+    int32_t h;
+    uint8_t *p = (uint8_t *)packet;
+
+    packet[1] = 0;
+    packet[2] = 0x0C000000;
+    packet[3] = c0 | 0x3C000000;
+    packet[4] = xy0;
+    packet[6] = c1;
+    packet[7] = xy1;
+    packet[9] = c2;
+    packet[10] = xy2;
+    packet[12] = c3;
+    packet[13] = xy3;
+    mode = *(uint32_t *)(tex + 12) & 3;
+    shift = 0;
+    if (mode == 0) {
+        shift = 2;
+    } else if (mode == 1) {
+        shift = 1;
+    }
+    tpage = GetTPage(mode, abr, *(int16_t *)(tex + 16), *(int16_t *)(tex + 18)) & 0xFFFF;
+    if (tpage < 16) {
+        u = (*(int16_t *)(tex + 16) - tpage * 64) << shift;
+    } else {
+        u = (*(int16_t *)(tex + 16) - (tpage - 16) * 64) << shift;
+    }
+    if (*(int16_t *)(tex + 18) < 256) {
+        v = *(int16_t *)(tex + 18);
+    } else {
+        v = *(int16_t *)(tex + 18) - 256;
+    }
+    w = (*(uint16_t *)(tex + 20) << shift) - 1;
+    h = *(uint16_t *)(tex + 22) - 1;
+    p[20] = u;
+    p[21] = v;
+    *(uint16_t *)(p + 22) = (*(uint16_t *)(tex + 30) << 6) | ((*(uint16_t *)(tex + 28) >> 4) & 0x3F);
+    p[32] = u + w;
+    p[33] = v;
+    *(uint16_t *)(p + 34) = tpage;
+    p[44] = u;
+    p[45] = v + h;
+    p[56] = u + w;
+    p[57] = v + h;
+}
+
+/* 0x800CD824 */
+void iEGSDisplayFromLetterbox(void (*callback)(void))
+{
+    typedef struct SfLetterboxCamera {
+        uint8_t unknown_00[12];
+        int16_t *rect;
+        uint8_t unknown_10[228];
+    } SfLetterboxCamera;
+    extern SfLetterboxCamera SfData_8012D698[];
+    uint8_t pending;
+    int32_t i;
+    int16_t *rect;
+
+    pending = 0;
+    for (i = 0; i < 3; i++) {
+        rect = SfData_8012D698[i].rect;
+        if (callback == 0) {
+            while (rect[3] < 240) {
+                rect[3] += 4;
+                rect[1] -= 2;
+            }
+        } else if (rect[3] < 240) {
+            pending = 1;
+            rect[3] += 4;
+            rect[1] -= 2;
+        }
+    }
+    if (callback != 0) {
+        if (pending) {
+            EGSDisplayQueueInterrupt((uint32_t)(uintptr_t)iEGSDisplayFromLetterbox, 2, (uint32_t)(uintptr_t)callback);
+        } else {
+            callback();
+        }
+    }
+}
+
+/* 0x800D837C */
+int32_t EGSDeviceControllerPoll(void)
+{
+    typedef struct SfPadDevice {
+        uint8_t unknown_00;
+        uint8_t present;
+        uint8_t unknown_02[58];
+    } SfPadDevice;
+    extern SfPadDevice SfData_80122478[8];
+    extern uint8_t SfData_80122658[2][34];
+    extern void sub_800D7AEC(SfPadDevice *device, uint8_t *packet, int32_t port);
+    int32_t port;
+
+    for (port = 0; port < 2; port++) {
+        if (SfData_80122658[port][1] == 0x80) {
+            sub_800D7AEC(&SfData_80122478[port * 4 + 0], &SfData_80122658[port][2], port);
+            sub_800D7AEC(&SfData_80122478[port * 4 + 1], &SfData_80122658[port][10], port);
+            sub_800D7AEC(&SfData_80122478[port * 4 + 2], &SfData_80122658[port][18], port);
+            sub_800D7AEC(&SfData_80122478[port * 4 + 3], &SfData_80122658[port][26], port);
+        } else {
+            sub_800D7AEC(&SfData_80122478[port * 4 + 0], &SfData_80122658[port][0], port);
+            SfData_80122478[port * 4 + 1].present = 0;
+            SfData_80122478[port * 4 + 2].present = 0;
+            SfData_80122478[port * 4 + 3].present = 0;
+        }
+    }
+    return 0;
+}

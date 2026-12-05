@@ -378,10 +378,24 @@ const char SfText_8001397C[] = "";
 const char SfText_801165D8[] = "";
 SfListAddNode32 SfData_80122A88[850];
 int16_t SsVabTransCompleted(int16_t immediate) { (void)immediate; main_b_calls++; return 0; }
-void iEGSDisplayFromLetterbox(void (*callback)(void)) { (void)callback; main_b_calls++; }
-void iEGSDisplayToLetterbox(void (*callback)(void)) { (void)callback; main_b_calls++; }
 int32_t EGSFileOpenPC(int32_t a0, const char *name, uint32_t *file) { (void)a0; (void)name; (void)file; main_b_calls++; return 1; }
 int32_t SfWord_8011683C;
 int16_t SfHalf_8012175A[3 * 64];
 void sub_800D9C90(int32_t *in, int32_t *out) { (void)in; (void)out; main_b_calls++; }
 void sub_80025204(int16_t player, int32_t message) { (void)player; (void)message; main_b_calls++; }
+int32_t SfWord_80116840;
+uint8_t SfHalf_80121758[6 * 64];
+uint8_t SfHalf_80121738[8 * 64];
+uint8_t SfData_80122478[64 * 8];
+uint8_t SfData_80122658[2 * 34];
+uint8_t SfData_80132BE0[256];
+int16_t SfHalf_80116858[3];
+uint8_t SfData_8012D698[3 * 256];
+void sub_8008BF10(int32_t index) { (void)index; main_b_calls++; }
+void sub_8008BFEC(int32_t index, int16_t id) { (void)index; (void)id; main_b_calls++; }
+void sub_800D7AEC(void *device, uint8_t *packet, int32_t port) { (void)device; (void)packet; (void)port; main_b_calls++; }
+void sub_800F6324(void) { main_b_calls++; }
+void SsInit(void) { main_b_calls++; }
+void SsSetTableSize(uint8_t *table, int16_t s_max, int16_t t_max) { (void)table; (void)s_max; (void)t_max; main_b_calls++; }
+void SsSetMVol(int16_t left, int16_t right) { (void)left; (void)right; main_b_calls++; }
+void SsSetTickMode(int32_t mode) { (void)mode; main_b_calls++; }

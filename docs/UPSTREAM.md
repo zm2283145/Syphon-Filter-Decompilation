@@ -64,3 +64,15 @@ remain separate from verified matching progress.
 `src/recovered/` contains newly authored small C reconstructions that can be
 tested independently against locally supplied executables. The full port still
 requires upstream's separate xport runtime and an appropriate Windows SDK.
+
+## Prototype counterpart reference
+
+The prototype-counterpart routines in `src/recovered/counterpart_*.c` are
+reconstructed from the US retail executable, with prototype and demo map names
+used only as naming evidence. MrSapps'
+[UnfilteredSyphon](https://github.com/MrSapps/UnfilteredSyphon) (upstream
+commit `8950f27`), a matching decompilation of the November 1998 prototype, may
+be consulted and adapted as a reference for these routines. Its author gave
+permission for this use (via Discord, per the repository owner). Commits that
+draw on it credit it. Every routine is accepted only when it is byte-exact
+against US retail, and prototype matching is not a target.

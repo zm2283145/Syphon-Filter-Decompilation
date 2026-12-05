@@ -9552,6 +9552,54 @@
       "size": 248,
       "target_sha256": "a0d6c769f29ce16e1e48c029d99cc348e6e9d0c1a87e669c65dea96a181f89c7",
       "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "PickupRemoveUseMsg",
+      "address": "0x8008C464",
+      "size": 380,
+      "target_sha256": "1997d4d4ab5ea3c90eeb20f32437c838509dd0a8a25808431cdcaef99342d028",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "SetupSound",
+      "address": "0x800BEB64",
+      "size": 416,
+      "target_sha256": "4669589c18de5860af7ce88a337f8a69a9b0302d8fdc069578c33c6f030d2f92",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDisplayBuildPoly4GT",
+      "address": "0x800C7FB0",
+      "size": 364,
+      "target_sha256": "ee15824865f23fd4daf47cfc7a347e8c24bb9ef3e944db238c29e444fb83b5fe",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "iEGSDisplayFromLetterbox",
+      "address": "0x800CD824",
+      "size": 232,
+      "target_sha256": "7364706fc98bd384310dc1fdcbed19c55c727777620e9d6bd5eac24b4f476677",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "iEGSDisplayToLetterbox",
+      "address": "0x800CD90C",
+      "size": 232,
+      "target_sha256": "eb2de44a1afd03a063a3edb6b61d9b5c8e156ab551402954c04b38e55f4ce6a7",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSDeviceControllerPoll",
+      "address": "0x800D837C",
+      "size": 364,
+      "target_sha256": "f84eef49d14c31fce43e67e363b357d7b8c02fb5b43850da7d81250193dc7d8f",
+      "compiler": "gcc-2.7.2-psx"
     }
   ],
   "external_functions": [
@@ -11475,18 +11523,6 @@
       "inferred_type": "unverified dependency"
     },
     {
-      "name": "iEGSDisplayFromLetterbox",
-      "address": "0x800CD824",
-      "status": "unverified dependency",
-      "identity_evidence": "demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c address-order alignment"
-    },
-    {
-      "name": "iEGSDisplayToLetterbox",
-      "address": "0x800CD90C",
-      "status": "unverified dependency",
-      "identity_evidence": "demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c address-order alignment"
-    },
-    {
       "name": "EGSFileOpenPC",
       "address": "0x800DF084",
       "status": "unverified dependency",
@@ -11509,6 +11545,54 @@
       "address": "0x80025204",
       "status": "unverified dependency",
       "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)"
+    },
+    {
+      "name": "sub_8008BF10",
+      "address": "0x8008BF10",
+      "status": "unverified dependency",
+      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)"
+    },
+    {
+      "name": "sub_8008BFEC",
+      "address": "0x8008BFEC",
+      "status": "unverified dependency",
+      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)"
+    },
+    {
+      "name": "sub_800D7AEC",
+      "address": "0x800D7AEC",
+      "status": "unverified dependency",
+      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)"
+    },
+    {
+      "name": "sub_800F6324",
+      "address": "0x800F6324",
+      "status": "unverified dependency",
+      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)"
+    },
+    {
+      "name": "SsInit",
+      "address": "0x800F2B84",
+      "status": "unverified dependency",
+      "identity_evidence": "Demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c names the SDK call target (address-order alignment); callee body not reconstructed"
+    },
+    {
+      "name": "SsSetTableSize",
+      "address": "0x800F7604",
+      "status": "unverified dependency",
+      "identity_evidence": "Demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c names the SDK call target (address-order alignment); callee body not reconstructed"
+    },
+    {
+      "name": "SsSetMVol",
+      "address": "0x800F60A4",
+      "status": "unverified dependency",
+      "identity_evidence": "Demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c names the SDK call target (address-order alignment); callee body not reconstructed"
+    },
+    {
+      "name": "SsSetTickMode",
+      "address": "0x800F7824",
+      "status": "unverified dependency",
+      "identity_evidence": "Demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c names the SDK call target (address-order alignment); callee body not reconstructed"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -15568,6 +15652,70 @@
       "size": 6,
       "access_width": 2,
       "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_80116840",
+      "address": "0x80116840",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHalf_80121758",
+      "address": "0x80121758",
+      "size": 6,
+      "access_width": 2,
+      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHalf_80121738",
+      "address": "0x80121738",
+      "size": 8,
+      "access_width": 2,
+      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfData_80122478",
+      "address": "0x80122478",
+      "size": 480,
+      "access_width": 1,
+      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfData_80122658",
+      "address": "0x80122658",
+      "size": 68,
+      "access_width": 1,
+      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfData_80132BE0",
+      "address": "0x80132BE0",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHalf_80116858",
+      "address": "0x80116858",
+      "size": 6,
+      "access_width": 2,
+      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfData_8012D698",
+      "address": "0x8012D698",
+      "size": 732,
+      "access_width": 4,
+      "identity_evidence": "Authored address-only alias of gCameraArray: the letterbox routines index 244-byte camera records and read the rect pointer at +12 (counterpart reconstruction)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],
