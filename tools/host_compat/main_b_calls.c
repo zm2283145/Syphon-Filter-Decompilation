@@ -577,6 +577,14 @@ void sub_8004FBA0(int32_t owner, int32_t *position, int32_t radius, uint32_t col
     main_b_calls++;
 }
 
+/* Round 41 stand-ins */
+void UseObject(int32_t id) { (void)id; main_b_calls++; }
+void SysPlayXA(int32_t track, int32_t a1, int32_t a2) { (void)track; (void)a1; (void)a2; main_b_calls++; }
+void ELEVATORObjInit(uint8_t *gobj, int32_t type) { (void)gobj; (void)type; main_b_calls++; }
+void sub_8008F964(uint8_t *gobj, int32_t type) { (void)gobj; (void)type; main_b_calls++; }
+void sub_8008F8B0(uint8_t *gobj, int32_t type) { (void)gobj; (void)type; main_b_calls++; }
+void sub_8008D56C(int32_t id, int32_t type) { (void)id; (void)type; main_b_calls++; }
+
 /* Round 40 stand-ins */
 static int32_t sf_host_tracer_vecs[2][4];
 int32_t *sf_host_tracer_vec(int32_t which) { return sf_host_tracer_vecs[which & 1]; }

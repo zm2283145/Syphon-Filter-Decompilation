@@ -10819,6 +10819,18 @@
         "--dont-force-G0",
         "--expand-div"
       ]
+    },
+    {
+      "name": "ELEVATORObjDispatch",
+      "address": "0x8008FD64",
+      "size": 1836,
+      "target_sha256": "5d9b738d489bd6b56dd7aa0524a25c5036fe27759e025b7966d776cc53107e29",
+      "compiler": "gcc-2.7.2-psx",
+      "rodata": {
+        "address": "0x80013140",
+        "size": 168,
+        "target_sha256": "49f43b48498d3495665f5ff81b6b240cd55e3ba59ee37b52dc3a18d61f8ec12d"
+      }
     }
   ],
   "external_functions": [
@@ -12942,6 +12954,31 @@
     {
       "name": "PadSetAct",
       "address": "0x800FF894"
+    },
+    {
+      "name": "UseObject",
+      "address": "0x8008CA44",
+      "status": "Prototype SIPHON.MAP name of the paired prototype call target (0x8008AEB8); reference only, no matching credit."
+    },
+    {
+      "name": "SysPlayXA",
+      "address": "0x8006C620",
+      "status": "Prototype SIPHON.MAP name of the paired prototype call target (0x8006AC84); reference only, no matching credit."
+    },
+    {
+      "name": "sub_8008F964",
+      "address": "0x8008F964",
+      "status": "Unnamed MAIN callee binding for ELEVATORObjDispatch; reference only, no matching credit."
+    },
+    {
+      "name": "sub_8008F8B0",
+      "address": "0x8008F8B0",
+      "status": "Unnamed MAIN callee binding for ELEVATORObjDispatch; reference only, no matching credit."
+    },
+    {
+      "name": "sub_8008D56C",
+      "address": "0x8008D56C",
+      "status": "Unnamed MAIN callee binding for ELEVATORObjDispatch; reference only, no matching credit."
     }
   ],
   "global_pointer": "0x80115C68",
@@ -18325,6 +18362,13 @@
       "size": 12,
       "access_width": 4,
       "status": "AUTHORED name: no SIPHON.MAP symbol; static muzzle tip vector used by ParticleTracer. Access view only; no Data matching credit."
+    },
+    {
+      "name": "ELEVATORObjInit",
+      "address": "0x8014F444",
+      "size": 4,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name (prototype 0x801487D4); overlay-resident init bound for the call. Access view only; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

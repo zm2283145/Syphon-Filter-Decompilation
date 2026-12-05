@@ -9594,3 +9594,164 @@ void ParticleTracer(uint8_t *gobj, int32_t *target, int32_t unused)
 #undef SF_TR_TIP
 #undef SF_TR_WPN
 }
+
+/* 0x8008FD64: ELEVATORObjDispatch (prototype MAP name). Message handler for elevator and lift objects: tick/use updates, collision box add/remove, player use prompts, rider-below reversal, lock text, the save/restore position messages (41/42) and init. Retail adds the type-13 XA cue (SysPlayXA 136). UseObject (0x8008CA44) and SysPlayXA (0x8006C620) are prototype SIPHON.MAP names of the paired call targets; ELEVATORObjInit is the overlay-resident init at 0x8014F444. The switch jump table is the 168-byte rodata slot at 0x80013140 (164-byte table plus retail zero padding). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void ELEVATORObjDispatch(uint8_t *message)
+{
+    typedef struct SfElMove { uint8_t pad_000[356]; int32_t stop; uint8_t pad_168[4]; int32_t up; } SfElMove;
+    typedef struct SfElFrame { uint8_t pad_00[20]; int32_t x, y, z; } SfElFrame;
+    typedef struct SfElAnim { uint8_t pad_00[12]; SfElFrame *frame; } SfElAnim;
+    typedef struct SfElGobj { uint8_t flags; uint8_t count; int16_t id; uint32_t tick; SfElAnim *anim; SfElMove *move; } SfElGobj;
+    typedef struct SfElMsg { uint16_t id; uint8_t pad_02[2]; int32_t from; int32_t to; void *data0; void *data1; } SfElMsg;
+    typedef struct SfElRecord { int32_t model; uint8_t pad_04[48]; SfElGobj *runtime; uint8_t pad_38[20]; } SfElRecord;
+    typedef struct SfElModel { int16_t type; uint8_t pad_02[18]; } SfElModel;
+    typedef struct SfElPos { int32_t x, y, z, pad; } SfElPos;
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+    extern SfLevelModelRecord20 *gameObjectsModelInfo;
+    extern uint32_t gExeTick;
+    extern int32_t PathObjectIsAtClosestPoint(uint8_t *path, uint8_t *object, int16_t first, int16_t second, uint8_t fallback);
+    extern int32_t PathObjectIsAtPoint(uint8_t *gobj, int32_t point);
+    extern int32_t PathGetNumPoints(int16_t *path);
+    extern void UseObject(int32_t id);
+    extern void SysPlayXA(int32_t track, int32_t a1, int32_t a2);
+    extern void ELEVATORObjInit(uint8_t *gobj, int32_t type);
+    extern void sub_8008F964(uint8_t *gobj, int32_t type);
+    extern void sub_8008F8B0(uint8_t *gobj, int32_t type);
+    extern void sub_8008D56C(int32_t id, int32_t type);
+#define SF_EL_RECORD(i) (&((SfElRecord *)(void *)gameObjectsInfo)[i])
+#define SF_EL_TYPE(i) ((i) != 666 ? ((SfElModel *)(void *)gameObjectsModelInfo)[SF_EL_RECORD(i)->model].type : 666)
+#define msg ((SfElMsg *)message)
+    SfElPos pos;
+    SfElPos rider;
+    SfElGobj *lift;
+    SfElGobj *other;
+    SfElMove *move;
+    int32_t type;
+    uint8_t recent;
+
+    lift = SF_EL_RECORD(msg->to)->runtime;
+    type = SF_EL_TYPE(lift->id);
+    switch (msg->id) {
+    case 10:
+        if (lift->move != 0 && *(int16_t *)(*(uint8_t **)(gObjPlayer + 24) + 8) > 0) {
+            sub_8008F964((uint8_t *)lift, type);
+        }
+        break;
+    case 6:
+        CobjAddCollisionBoxGobj((SfCollisionBoxOwner12 *)lift, 1, 0, 1, 1);
+        break;
+    case 5:
+        CobjRemoveCollisionBoxGobj((SfCollisionBoxOwner12 *)lift);
+        break;
+    case 18:
+        if ((uint8_t)PathObjectIsAtClosestPoint((uint8_t *)lift, gObjPlayer, 0, 1, 1)) {
+            PickupAddUseMsg(lift->id, 2);
+            SysPostMessage(35, 3, lift->id, gPlayerOffset, 0, 0, 0, 0);
+        }
+        break;
+    case 19:
+        SysPostMessage(25, 3, lift->id, gPlayerOffset, 0, 0, 0, 0);
+        PickupRemoveUseMsg(lift->id);
+        break;
+    case 26:
+        lift->tick = gExeTick;
+        if (type != 13 && (lift->flags & 8)) {
+            other = SF_EL_RECORD(msg->from)->runtime;
+            if (lift->flags & 1) {
+                pos.x = lift->anim->frame->x;
+                pos.y = lift->anim->frame->y;
+                pos.z = lift->anim->frame->z;
+                pos.y = -pos.y;
+                rider.x = other->anim->frame->x;
+                rider.y = other->anim->frame->y;
+                rider.z = other->anim->frame->z;
+                rider.y = -rider.y;
+                if (rider.y < pos.y) {
+                    move = lift->move;
+                    lift->tick = 0;
+                    lift->flags &= ~1;
+                    if (move->up == 0) {
+                        move->stop = 0;
+                        move->up = 1;
+                    } else {
+                        move->stop = 1;
+                        move->up = 0;
+                    }
+                }
+            }
+        }
+        break;
+    case 27:
+        if (lift->flags & 0x10) {
+            lift->flags &= ~0x10;
+        }
+        break;
+    case 20:
+        if (type != 13) {
+            if (!(*(uint32_t *)lift & 0x18)
+                && !(uint8_t)PathObjectIsAtClosestPoint((uint8_t *)lift, (uint8_t *)SF_EL_RECORD(msg->from)->runtime, 0, 1, 0)) {
+                sub_8008F8B0((uint8_t *)lift, type);
+            }
+        } else if (!(*(uint32_t *)lift & 0xC)) {
+            sub_8008F8B0((uint8_t *)lift, 13);
+        }
+        break;
+    case 35:
+    case 39:
+        if (!(lift->flags & 0x10)) {
+            if (!(lift->flags & 8)) {
+                UseObject(lift->id);
+                if (type == 64 && SF_EL_TYPE(msg->from) == 65) {
+                    lift->flags |= 0x80;
+                    lift->move->up = 0;
+                    lift->move->stop = (lift->count & 0x7F) - 1;
+                }
+                recent = lift->tick >= gExeTick;
+                if (recent) {
+                    if (type == 13) {
+                        SysPlayXA(136, 0, 1);
+                    }
+                    SysPostMessage(37, 5, lift->id, gPlayerOffset, 0, 0, 0, 0);
+                    lift->flags |= 2;
+                    sub_8008F8B0((uint8_t *)lift, type);
+                } else {
+                    sub_8008F8B0((uint8_t *)lift, type);
+                }
+            }
+        } else {
+            sub_8008D56C(lift->id, type);
+        }
+        break;
+    case 41:
+        pos.x = lift->anim->frame->x;
+        pos.y = lift->anim->frame->y;
+        pos.z = lift->anim->frame->z;
+        pos.y = -pos.y;
+        *(int32_t *)msg->data0 = pos.y;
+        *(int16_t *)msg->data1 = lift->flags | (lift->move->stop << 8);
+        break;
+    case 42:
+        pos.x = lift->anim->frame->x;
+        pos.y = lift->anim->frame->y;
+        pos.z = lift->anim->frame->z;
+        pos.y = -pos.y;
+        pos.y = *(int32_t *)msg->data0;
+        EGSFrameSetPosition((SfFrame *)lift->anim->frame, 0, (const SfVector3 *)&pos);
+        lift->flags = ((uint8_t *)msg->data1)[0];
+        lift->move->stop = ((uint8_t *)msg->data1)[1];
+        lift->move->up = lift->move->stop != 0;
+        if (type == 64 && (uint8_t)PathObjectIsAtPoint((uint8_t *)lift, PathGetNumPoints((int16_t *)lift) - 1)) {
+            lift->move->up = 1;
+        }
+        if (lift->flags & 8) {
+            SysPostMessage(10, 4, lift->id, lift->id, 0, 0, 0, 0);
+        }
+        break;
+    case 2:
+        ELEVATORObjInit((uint8_t *)lift, type);
+        break;
+    }
+#undef msg
+#undef SF_EL_TYPE
+#undef SF_EL_RECORD
+}
