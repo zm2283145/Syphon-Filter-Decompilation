@@ -574,14 +574,6 @@ uint16_t StringContactMeiXingMsg(void)
 {
     return (uint16_t)(uintptr_t)sf_draft_call(0x8008BBCCu, 0u, 0);
 }
-void SysLoadOverlay(const char * a0, void * a1, int32_t a2)
-{
-    uint32_t args[3];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    (void)sf_draft_call(0x80015A00u, 3u, args);
-}
 void ParticleTracer(uint8_t * a0, int32_t * a1, int32_t a2)
 {
     uint32_t args[3];

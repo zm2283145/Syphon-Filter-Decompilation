@@ -5607,7 +5607,7 @@ void SysInit(uint8_t mode)
     extern void EGSDisplayReinitCameras(void);
     extern void PauseTerrainStream(void);
     extern void BreakDraw(void);
-    extern void SysLoadOverlay(const char *name, void *base, int32_t flags);
+    extern int32_t SysLoadOverlay(const char *name, void *base, uint8_t flags);
     extern void SYSCasInit(void);
     extern void SYSCameraInit(void);
     extern void SYSMovementInit(void);
@@ -6441,4 +6441,221 @@ void sub_80017630(void)
     } else {
         LevelDoRestart();
     }
+}
+
+/* 0x80015A00: SysLoadOverlay (prototype and demo MAP name). Waits for DrawSync, then up to six times builds the \BIN\name;1 path, opens it through the HOG layer and reads it either straight to its destination or, for a buffered load, into the overlay load base; a buffered load is rounded to words, capped to the overlay region, copied to the destination, registered as the variable overlay end and clears tcOverlay. Returns the loaded size, or 0 after six failed tries. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+int32_t SysLoadOverlay(const char *name, void *base, uint8_t flags)
+{
+    extern const char SfOverlayPathFormat[12];
+    extern uint8_t SfOverlayLoadBase[];
+    extern uint8_t sf_upstream_heap_boundary[];
+    extern char tcOverlay[];
+    extern int32_t DrawSync(int32_t mode);
+#ifdef SF_PS1_MATCHING
+    extern int sprintf(char *buffer, const char *format, ...);
+#define SF_OVL_SPRINTF(out, format, a) sprintf(out, format, a)
+#define SF_OVL_COPY_END (SfOverlayLoadBase + 0x9000)
+#else
+    extern int sf_host_sprintf6(char *out, const char *format, uint32_t a, uint32_t b, uint32_t c, uint32_t d);
+#define SF_OVL_SPRINTF(out, format, a) sf_host_sprintf6(out, format, (uint32_t)(uintptr_t)(a), 0, 0, 0)
+#define SF_OVL_COPY_END ((uint8_t *)sf_draft_guest_ptr(0x80146630u))
+#endif
+    extern int32_t EGSFileRead(SfFileR *file, void *buffer, uint32_t size, uint32_t *read);
+    extern int32_t EGSFileClose(uint32_t *file);
+    extern void EGSMiscMemcpy(void *destination, void *source, int32_t words);
+    extern void EGSMemRegisterVariableOverlayEnd(uint32_t address);
+    char path[56];
+    uint32_t file;
+    uint32_t size;
+    uint32_t read;
+    uint32_t limit;
+    void *dst;
+    int32_t tries;
+
+    tries = 0;
+    DrawSync(0);
+retry:
+    if (tries++ >= 6) {
+        return 0;
+    }
+    {
+        SF_OVL_SPRINTF(path, SfOverlayPathFormat, name);
+        if (sf_hog_open_file_open(path, &file) != 0) {
+            goto retry;
+        }
+        EGSFileGetBufferSize((const SfFile *)(uintptr_t)file, &size);
+        dst = SfOverlayLoadBase;
+        if (!flags) {
+            dst = base;
+        }
+        if (EGSFileRead((SfFileR *)(uintptr_t)file, dst, size, &read) != 0) {
+            EGSFileClose(&file);
+            goto retry;
+        }
+        if (flags) {
+            size = (size + 3) & ~3;
+            limit = size < (uint32_t)(sf_upstream_heap_boundary - SF_OVL_COPY_END) ? size : (uint32_t)(sf_upstream_heap_boundary - SF_OVL_COPY_END);
+            size = limit;
+            EGSMiscMemcpy(base, SfOverlayLoadBase, limit >> 2);
+            EGSMemRegisterVariableOverlayEnd(size + (uint32_t)(uintptr_t)SF_OVL_COPY_END);
+            tcOverlay[0] = 0;
+        }
+        EGSFileClose(&file);
+        return size;
+    }
+#undef SF_OVL_SPRINTF
+#undef SF_OVL_COPY_END
+}
+
+/* 0x80024284: PlayerLandCASAnimCB (prototype and demo MAP name). Copies the ground position; for the player plays the footstep sound of the floor material (when there is a floor) and vibrates both pads, otherwise plays the default footstep; with footprint effect 2 it registers left and right footprints. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void PlayerLandCASAnimCB(int16_t id)
+{
+    struct SfLandPos {
+        int32_t v[4];
+    };
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+    extern int32_t gPlayerOffset;
+    extern uint8_t gSoundFootstep[];
+    extern int32_t mFootFx;
+    extern void SysPlaySong(int32_t song, int32_t channel, int32_t first, int32_t second);
+    extern void EGSDeviceControllerVibrate(int32_t port, int32_t small, int32_t large);
+    uint8_t *gobj;
+    struct SfLandPos pos;
+    int32_t *floor;
+    uint8_t *material;
+
+    gobj = *(uint8_t **)((uint8_t *)gameObjectsInfo + id * 76 + 52);
+    pos = *(struct SfLandPos *)(*(uint8_t **)(gobj + 12) + 336);
+    if (id == gPlayerOffset) {
+        floor = *(int32_t **)(*(uint8_t **)(*(uint8_t **)(gobj + 12) + 416) + 60);
+        if (floor != 0) {
+            material = (uint8_t *)(uintptr_t)(uint32_t)floor[1] - (floor[0] == 4 ? 2 : 13);
+            SysPlaySong(0, gSoundFootstep[*material & 0x1F] + 2, (int32_t)(uintptr_t)gobj, 0);
+        }
+        EGSDeviceControllerVibrate(0, 1, 3);
+        EGSDeviceControllerVibrate(1, 200, 3);
+    } else {
+        SysPlaySong(0, gSoundFootstep[0] + 2, (int32_t)(uintptr_t)gobj, 0);
+    }
+    if (mFootFx == 2) {
+        EGSDisplayRegisterFootprint(*(uint8_t **)(*(uint8_t **)(*(uint8_t **)(gobj + 8) + 24) + 28), (int)(uintptr_t)SpriteFootFxTextureGet(0), (int)(uintptr_t)&pos);
+        EGSDisplayRegisterFootprint(*(uint8_t **)(*(uint8_t **)(*(uint8_t **)(gobj + 8) + 24) + 4), (int)(uintptr_t)SpriteFootFxTextureGet(1), (int)(uintptr_t)&pos);
+    }
+}
+
+/* 0x80031D00: TargetSetThreatLevel (prototype and demo MAP name). Clears the threat when the target id is unset or the owner cannot threaten (an unflagged object of neither 0x1000 nor 0x2000 kind, or the unarmed player); otherwise scales the visibility percentage to 0..4096 (1 for alerted NPCs). The 0xC000 flag bits are preserved only in sniper mode. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void TargetSetThreatLevel(int32_t id)
+{
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+    extern int32_t gPlayerOffset;
+    extern int32_t gCurrentWeapon[];
+#ifdef SF_PS1_MATCHING
+    extern uint32_t sfThreatSniper[] __asm__("gSniperMode");
+#define SF_THREAT_SNIPER sfThreatSniper[0]
+#else
+    extern uint32_t gSniperMode;
+#define SF_THREAT_SNIPER gSniperMode
+#endif
+    uint8_t *rt;
+    uint8_t *target;
+    int32_t threat;
+    int32_t kind;
+    int32_t owner;
+
+    rt = *(uint8_t **)((uint8_t *)gameObjectsInfo + id * 76 + 52);
+    target = *(uint8_t **)(rt + 20);
+    threat = *(int32_t *)(target + 212) & 0xFFFF3FFF;
+    if (*(int16_t *)target < 0 ||
+        ((owner = *(int16_t *)(rt + 2)) != gPlayerOffset
+             ? (*((uint8_t *)gameObjectsInfo + owner * 76 + 36) == 0 &&
+                (kind = *(int32_t *)((uint8_t *)gameObjectsInfo + owner * 76 + 36) & 0x3000) != 0x1000 && kind != 0x2000)
+             : gCurrentWeapon[0] == 0)) {
+        threat = 0;
+        *(int32_t *)(target + 184) = 0;
+        *(uint32_t *)(target + 4) &= ~2;
+        *(int32_t *)(target + 176) = *(int32_t *)(target + 172);
+    } else if (rt[34] != 2 || (*(uint8_t **)(rt + 28))[72] == 2) {
+        if (threat < 2744) {
+            *(int32_t *)(target + 184) = 0;
+        }
+        threat = (*(int16_t *)(target + 88) << 12) / 100;
+        if (threat <= 0) {
+            threat = 1;
+        }
+    } else {
+        threat = 1;
+    }
+    if (threat > 4096) {
+        threat = 4096;
+    }
+    if (SF_THREAT_SNIPER != 0) {
+        threat |= *(int32_t *)(target + 212) & 0xC000;
+    }
+    *(int32_t *)(target + 212) = threat;
+#undef SF_THREAT_SNIPER
+}
+
+/* 0x80033090: TargetSetCAS (prototype and demo MAP name). Keeps an 8-slot table of target ids and request ticks: action 43 records or refreshes a slot, 44 frees it and 45 requests CAS action 44 once the slot is over 60 ticks old (not for the player while the flashlight is on) or when no slot exists for a non-player. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void TargetSetCAS(int16_t id, int32_t action)
+{
+    struct SfTargetCasSlot {
+        int16_t id;
+        int16_t pad;
+        uint32_t tick;
+    };
+    extern struct SfTargetCasSlot SfTargetCasSlots[8];
+#ifdef SF_PS1_MATCHING
+    extern uint32_t sfCasTick[] __asm__("gExeTick");
+    extern int32_t sfCasPlayer[] __asm__("gPlayerOffset");
+    extern int32_t sfCasFlashlight[] __asm__("gPlayerFlashlight");
+#define SF_CAS_TICK sfCasTick[0]
+#define SF_CAS_PLAYER sfCasPlayer[0]
+#define SF_CAS_FLASHLIGHT sfCasFlashlight[0]
+#else
+    extern uint32_t gExeTick;
+    extern int32_t gPlayerOffset;
+    extern int32_t gPlayerFlashlight;
+#define SF_CAS_TICK gExeTick
+#define SF_CAS_PLAYER gPlayerOffset
+#define SF_CAS_FLASHLIGHT gPlayerFlashlight
+#endif
+    extern void CASRequestAction(int32_t id, int32_t action);
+    int32_t i;
+    int32_t slot;
+    uint8_t found;
+
+    slot = -1;
+    found = 0;
+    for (i = 0; i < 8; i++) {
+        if (SfTargetCasSlots[i].id == id) {
+            if (action == 43) {
+                SfTargetCasSlots[i].tick = SF_CAS_TICK;
+            } else if (action == 44) {
+                SfTargetCasSlots[i].id = -1;
+            } else if (action == 45) {
+                if (SF_CAS_TICK - SfTargetCasSlots[i].tick >= 61 &&
+                    (id != SF_CAS_PLAYER || SF_CAS_FLASHLIGHT == 0)) {
+                    CASRequestAction(id, 44);
+                }
+            }
+            found = 1;
+            break;
+        }
+        if (SfTargetCasSlots[i].id == -1) {
+            slot = i;
+        }
+    }
+    if (!found) {
+        if (slot != -1 && action == 43) {
+            uint32_t t = SF_CAS_TICK;
+            SfTargetCasSlots[slot].id = id;
+            SfTargetCasSlots[slot].tick = t;
+        }
+        if (action == 45 && id != SF_CAS_PLAYER) {
+            CASRequestAction(id, 44);
+        }
+    }
+#undef SF_CAS_TICK
+#undef SF_CAS_PLAYER
+#undef SF_CAS_FLASHLIGHT
 }

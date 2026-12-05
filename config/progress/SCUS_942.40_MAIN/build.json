@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "3024ab13d6592b8b71357fca9036089bb772e0134e981b6311e54f9b2ffb402b",
+  "source_digest": "40c4f99452800afe64de11217ec870a3374b72004d59ebf2250c8605754e9046",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -15467,12 +15467,67 @@
       "compiled_size": 104,
       "compiled_sha256": "95d93ae2e0471932c699dd74339f3239bbe3056dc8891ab39eb161bdfc4252dc",
       "exact": true
+    },
+    {
+      "name": "SysLoadOverlay",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80015A00",
+      "target_size": 360,
+      "compiled_size": 360,
+      "compiled_sha256": "46716c86a53c1c61709867f90961b0a164a2225741a1b1ff1e47f13e4727bddf",
+      "exact": true
+    },
+    {
+      "name": "PlayerLandCASAnimCB",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerOffset"
+      ],
+      "address": "0x80024284",
+      "target_size": 376,
+      "compiled_size": 376,
+      "compiled_sha256": "bf15514c641530051f5092e8b23677c24209fc28117b40a0a9cbd117859fc586",
+      "exact": true
+    },
+    {
+      "name": "TargetSetThreatLevel",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x80031D00",
+      "target_size": 380,
+      "compiled_size": 380,
+      "compiled_sha256": "907641e4bf2495d344eb66956a11b98d9bb8cfd42ae7220f032b5c5a74347f65",
+      "exact": true
+    },
+    {
+      "name": "TargetSetCAS",
+      "source_path": "src/recovered/counterpart_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80033090",
+      "target_size": 380,
+      "compiled_size": 380,
+      "compiled_sha256": "4ba6bfbe9a01b672dd858575606d1c1406f45da3f7d6e5d46b002fabd4f7cfb6",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "3024ab13d6592b8b71357fca9036089bb772e0134e981b6311e54f9b2ffb402b",
+    "source_digest": "40c4f99452800afe64de11217ec870a3374b72004d59ebf2250c8605754e9046",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

@@ -10469,6 +10469,45 @@
         "--dont-force-G0",
         "--absolute-externs=gObjPlayer"
       ]
+    },
+    {
+      "name": "SysLoadOverlay",
+      "address": "0x80015A00",
+      "size": 360,
+      "target_sha256": "46716c86a53c1c61709867f90961b0a164a2225741a1b1ff1e47f13e4727bddf",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
+      "name": "PlayerLandCASAnimCB",
+      "address": "0x80024284",
+      "size": 376,
+      "target_sha256": "bf15514c641530051f5092e8b23677c24209fc28117b40a0a9cbd117859fc586",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerOffset"
+      ]
+    },
+    {
+      "name": "TargetSetThreatLevel",
+      "address": "0x80031D00",
+      "size": 380,
+      "target_sha256": "907641e4bf2495d344eb66956a11b98d9bb8cfd42ae7220f032b5c5a74347f65",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
+      "name": "TargetSetCAS",
+      "address": "0x80033090",
+      "size": 380,
+      "target_sha256": "4ba6bfbe9a01b672dd858575606d1c1406f45da3f7d6e5d46b002fabd4f7cfb6",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -11823,11 +11862,6 @@
     {
       "name": "memcpy",
       "address": "0x800EC8D4",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "SysLoadOverlay",
-      "address": "0x80015A00",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
@@ -17483,6 +17517,38 @@
       "address": "0x801160D8",
       "size": 4,
       "status": "AUTHORED name: lui/addiu address view of SfWord_801160D8 passed to EGSListAdd by TextAddMarker; not a second allocation. Authored access view only; no original declaration, allocation or data matching claim."
+    },
+    {
+      "name": "SfOverlayPathFormat",
+      "address": "0x80010084",
+      "size": 12,
+      "access_width": 1,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; the \\BIN\\%s;1 overlay path format used by SysLoadOverlay. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfTargetCasSlots",
+      "address": "0x8012C860",
+      "size": 64,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; the 8-entry id/tick table kept by TargetSetCAS. Access view only; no Data matching credit."
+    },
+    {
+      "name": "gSoundFootstep",
+      "address": "0x8013C590",
+      "prototype": "0x80136778",
+      "size": 32,
+      "access_width": 1,
+      "identity_evidence": "prototype SIPHON.MAP name at 0x80136778; demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c name at 0x8013B360 (address-order alignment)",
+      "status": "MAP name; footstep sound table indexed by floor material in PlayerLandCASAnimCB. Access view only; no Data matching credit."
+    },
+    {
+      "name": "mFootFx",
+      "address": "0x80116A00",
+      "prototype": "0x80110330",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "prototype SIPHON.MAP name at 0x80110330; demo SIPHON.MAP sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c name at 0x80115A90 (address-order alignment)",
+      "status": "MAP name; footprint effect mode tested by PlayerLandCASAnimCB. Access view only; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

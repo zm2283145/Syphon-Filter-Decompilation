@@ -580,6 +580,16 @@ void sub_8004FBA0(int32_t owner, int32_t *position, int32_t radius, uint32_t col
     main_b_calls++;
 }
 
+/* Round 28 stand-ins. */
+const char SfOverlayPathFormat[12] = "\\BIN\\%s;1";
+uint8_t gSoundFootstep[32];
+int32_t mFootFx;
+struct SfTargetCasSlotHost {
+    int16_t id;
+    int16_t pad;
+    uint32_t tick;
+} SfTargetCasSlots[8];
+
 /* Round 27 stand-ins. */
 uint16_t SfHalf_80121764[27];
 uint8_t SfByte_8012179C[27];
