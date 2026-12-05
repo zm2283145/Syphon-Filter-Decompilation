@@ -8190,8 +8190,15 @@ int32_t TargetViewConeCheck(int32_t id, SfFixVector3 *from, SfFixVector3 *dir, i
     typedef struct SfConeWeapon { uint8_t pad_0[12]; uint32_t flags; uint8_t pad_10[16]; } SfConeWeapon;
     typedef struct SfConeVec { int32_t x; int32_t y; int32_t z; } SfConeVec;
     typedef struct SfConeAngles { int32_t dirYaw; int32_t toYaw; int32_t dYaw; int32_t dirPitch; int32_t toPitch; int32_t dPitch; } SfConeAngles;
-    extern SfConeWeapon gWeaponInfo[];
-    extern int32_t gCurrentWeapon;
+#ifdef SF_PS1_MATCHING
+    extern SfConeWeapon sfConeWeapon[] __asm__("gWeaponInfo");
+    extern int32_t sfConeCurrent __asm__("gCurrentWeapon");
+#else
+    extern uint8_t gWeaponInfo[];
+    extern int32_t gCurrentWeapon[];
+#define sfConeWeapon ((SfConeWeapon *)(void *)gWeaponInfo)
+#define sfConeCurrent (gCurrentWeapon[0])
+#endif
     extern int32_t gPlayerOffset;
     extern uint8_t SfByte_80116B7C;
     int32_t dist;
@@ -8218,7 +8225,7 @@ int32_t TargetViewConeCheck(int32_t id, SfFixVector3 *from, SfFixVector3 *dir, i
         } else if (a.dYaw < -2048) {
             a.dYaw += 4096;
         }
-        if (id == gPlayerOffset && ((gWeaponInfo[gCurrentWeapon].flags >> 3) & 7) == 2 && !SfByte_80116B7C) {
+        if (id == gPlayerOffset && ((sfConeWeapon[sfConeCurrent].flags >> 3) & 7) == 2 && !SfByte_80116B7C) {
             EGSGeometryINT_VectorGetAngleFromXZPlane(&dir->x, &a.dirPitch);
             EGSGeometryINT_VectorGetAngleFromXZPlane(&diff.x, &a.toPitch);
             a.dPitch = a.toPitch - a.dirPitch;
@@ -8234,7 +8241,7 @@ int32_t TargetViewConeCheck(int32_t id, SfFixVector3 *from, SfFixVector3 *dir, i
         d = abs(a.dYaw);
         if (fov >> 1 >= d) {
             result = 1;
-        } else if (id == gPlayerOffset && (((gWeaponInfo[gCurrentWeapon].flags >> 3) & 7) == 1 || dist < 641) && d < 1025) {
+        } else if (id == gPlayerOffset && (((sfConeWeapon[sfConeCurrent].flags >> 3) & 7) == 1 || dist < 641) && d < 1025) {
             result = 2;
         }
     }
@@ -8242,6 +8249,8 @@ int32_t TargetViewConeCheck(int32_t id, SfFixVector3 *from, SfFixVector3 *dir, i
         result = 0;
     }
     return result;
+#undef sfConeWeapon
+#undef sfConeCurrent
 }
 
 /* 0x800258B4: PlayerChangeWpnCAS (prototype and demo MAP name). Weapon-change action callback: releases an active taser on the player (sub_80046A74, demo MAP WeaponTaser), then for the holster action (37) clears the weapon selection (sub_800405F4, InterfaceWeaponSelect), drops the flashlight (sub_80024190), swaps the weapon model and requests the draw action for the weapon hold type (38, 39, 40 or 41; the kind-21 weapon also drives its owner action 43 and relights the flashlight). For the sniper exit action (52) it leaves sniper mode when it is on, clears the zoom state and reselects the weapon. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
@@ -8260,7 +8269,12 @@ void PlayerChangeWpnCAS(int16_t id, int32_t action)
 #define SF_WPN_OBJECTS ((uint8_t *)gameObjectsInfo)
 #define SF_WPN_CURRENT gCurrentWeapon[0]
 #endif
-    extern SfWpnInfo gWeaponInfo[];
+#ifdef SF_PS1_MATCHING
+    extern SfWpnInfo sfWpnInfo[] __asm__("gWeaponInfo");
+#else
+    extern uint8_t gWeaponInfo[];
+#define sfWpnInfo ((SfWpnInfo *)(void *)gWeaponInfo)
+#endif
     extern int32_t gPlayerOffset;
     extern int16_t particleTaserState;
     extern int32_t gPlayerFlashlight;
@@ -8302,7 +8316,7 @@ void PlayerChangeWpnCAS(int16_t id, int32_t action)
             }
         }
         WeaponReplace((uint8_t *)obj);
-        kind = (gWeaponInfo[SF_WPN_INDEX(SF_WPN_RECORD(obj->owner))].flags >> 3);
+        kind = (sfWpnInfo[SF_WPN_INDEX(SF_WPN_RECORD(obj->owner))].flags >> 3);
         kind &= 7;
         switch (kind) {
         case 0:
@@ -8327,6 +8341,7 @@ void PlayerChangeWpnCAS(int16_t id, int32_t action)
 #undef SF_WPN_INDEX
 #undef SF_WPN_OBJECTS
 #undef SF_WPN_CURRENT
+#undef sfWpnInfo
 }
 
 /* 0x8003194C: TargetCalcProb (prototype and demo MAP name). Recomputes the hit probability of a character target: dropping the target (sub_80031918) when the character is dead or tased, clearing the 15 modifier slots and running the target modifier callbacks up to the first empty one, applying a darkness penalty against small dim targets (-20 for the player without the flashlight, -40 otherwise), adding the weapon accuracy and all modifiers, clamping at 0 and giving the player a floor of 15 in target mode with a kind-1 weapon. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
@@ -8360,9 +8375,16 @@ void TargetCalcProb(int32_t id)
 #define SF_PROB_INDEX(r) ((r)[36] != 0 ? (r)[36] \
     : ((*(uint32_t *)((r) + 36) & 0x3000) == 0x1000 ? 19 \
     : ((*(uint32_t *)((r) + 36) & 0x3000) == 0x2000 ? 20 : 0)))
-    extern SfProbWeapon gWeaponInfo[];
+#ifdef SF_PS1_MATCHING
+    extern SfProbWeapon sfProbWeapon[] __asm__("gWeaponInfo");
+    extern int16_t sfProbTaser __asm__("gTaserGobjID");
+#else
+    extern uint8_t gWeaponInfo[];
+    extern int32_t gTaserGobjID;
+#define sfProbWeapon ((SfProbWeapon *)(void *)gWeaponInfo)
+#define sfProbTaser ((int16_t)gTaserGobjID)
+#endif
     extern int32_t gPlayerOffset;
-    extern int16_t gTaserGobjID;
     extern int32_t gPlayerFlashlight;
     extern uint8_t SfByte_80116B7C;
     extern void sub_80031918(SfProbTarget *target);
@@ -8372,7 +8394,7 @@ void TargetCalcProb(int32_t id)
     int32_t penalty = 0;
     int16_t i;
 
-    if (obj->health->health <= 0 || gTaserGobjID == id) {
+    if (obj->health->health <= 0 || sfProbTaser == id) {
         sub_80031918(target);
         target->id = -1;
         return;
@@ -8401,7 +8423,7 @@ void TargetCalcProb(int32_t id)
             penalty = -40;
         }
     }
-    target->prob = (gWeaponInfo[obj->owner != gPlayerOffset ? SF_PROB_INDEX(SF_PROB_RECORD(obj->owner)) : SF_PROB_CURRENT].accuracy & 0x3F) + penalty;
+    target->prob = (sfProbWeapon[obj->owner != gPlayerOffset ? SF_PROB_INDEX(SF_PROB_RECORD(obj->owner)) : SF_PROB_CURRENT].accuracy & 0x3F) + penalty;
     for (i = 0; i < 15; i++) {
         target->prob += target->bonus[i];
     }
@@ -8409,11 +8431,13 @@ void TargetCalcProb(int32_t id)
         target->prob = 0;
     }
     if (id == gPlayerOffset && target->prob < 15 && (target->flags & 2) && SfByte_80116B7C
-        && ((gWeaponInfo[obj->owner != gPlayerOffset ? SF_PROB_INDEX(SF_PROB_RECORD(obj->owner)) : SF_PROB_CURRENT].flags >> 3) & 7) == 1) {
+        && ((sfProbWeapon[obj->owner != gPlayerOffset ? SF_PROB_INDEX(SF_PROB_RECORD(obj->owner)) : SF_PROB_CURRENT].flags >> 3) & 7) == 1) {
         target->prob = 15;
     }
 #undef SF_PROB_RECORD
 #undef SF_PROB_INDEX
 #undef SF_PROB_OBJECTS
 #undef SF_PROB_CURRENT
+#undef sfProbWeapon
+#undef sfProbTaser
 }
