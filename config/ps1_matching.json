@@ -9956,6 +9956,44 @@
       "target_sha256": "0e93fbfbdf198c9e408ebe0484df1731e53a0581c31bc71d01f906976e8b8245",
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": []
+    },
+    {
+      "name": "iMovementUpdate3",
+      "address": "0x80049B24",
+      "size": 508,
+      "target_sha256": "739db6e91ea60da0bcd871d68a71b7b4cddfe5c4835be49229db770c0a7d3135",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "LOSSortHits",
+      "address": "0x80078DF4",
+      "size": 584,
+      "target_sha256": "28569a8d6b2e05e2c2889149c7ddcf015f05daaf694cd21df9c35c20bbc62f92",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
+      "name": "InterfaceRadarSetColors",
+      "address": "0x8003CA74",
+      "size": 612,
+      "target_sha256": "fa37fbf1c44096c3bda6b22d9525837a00ed9255afc891b0e961e3c3972522b1",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "CASGetHipMotion",
+      "address": "0x80028C7C",
+      "size": 648,
+      "target_sha256": "53e4691243c2a8228a67af19a22e73963e33eb9ea01db86602a03a8c6453c718",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -11403,11 +11441,6 @@
       "status": "Retail binding (SIPHON.MAP iMovementUpdate1_2); reference only, no matching credit."
     },
     {
-      "name": "sub_80049B24",
-      "address": "0x80049B24",
-      "status": "Retail binding (SIPHON.MAP iMovementUpdate3); reference only, no matching credit."
-    },
-    {
       "name": "sub_80049DCC",
       "address": "0x80049DCC",
       "status": "Retail binding (SIPHON.MAP iMovementUpdate5); reference only, no matching credit."
@@ -11535,11 +11568,6 @@
     {
       "name": "NPCSetAwarenessLevel",
       "address": "0x80059FCC",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "LOSSortHits",
-      "address": "0x80078DF4",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
@@ -12013,6 +12041,14 @@
     {
       "name": "sub_80017970",
       "address": "0x80017970"
+    },
+    {
+      "name": "sub_8006FED0",
+      "address": "0x8006FED0"
+    },
+    {
+      "name": "sub_80071384",
+      "address": "0x80071384"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -16377,6 +16413,76 @@
       "name": "SfNpcInnocentKills",
       "address": "0x8011698C",
       "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "losHitCount",
+      "address": "0x801169AC",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "losHitArray",
+      "address": "0x8012C170",
+      "size": 1600,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfLosSkipNearStatic",
+      "address": "0x80116B88",
+      "size": 1,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfRadarLinePolysB",
+      "address": "0x8011BC70",
+      "size": 96,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfRadarLinePolysC",
+      "address": "0x8011B874",
+      "size": 144,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfRadarPolyColor",
+      "address": "0x801168E8",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfRadarLineColor",
+      "address": "0x80116918",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfRadarTextIds",
+      "address": "0x80115F10",
+      "size": 6,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfCasHipTableDirty",
+      "address": "0x80115E4C",
+      "size": 1,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfCasHipTable",
+      "address": "0x80119408",
+      "size": 56,
       "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }

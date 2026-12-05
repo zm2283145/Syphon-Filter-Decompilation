@@ -685,10 +685,6 @@ int32_t sub_800498B4(void)
 {
     return (int32_t)sf_draft_call(0x800498B4u, 0u, 0);
 }
-void sub_80049B24(void)
-{
-    (void)sf_draft_call(0x80049B24u, 0u, 0);
-}
 int32_t sub_80049DCC(void)
 {
     return (int32_t)sf_draft_call(0x80049DCCu, 0u, 0);
@@ -932,10 +928,6 @@ void sub_80075E80(void)
 void sub_80082724(void)
 {
     (void)sf_draft_call(0x80082724u, 0u, NULL);
-}
-void LOSSortHits(void)
-{
-    (void)sf_draft_call(0x80078DF4u, 0u, NULL);
 }
 void MovementAddGobj(uint8_t *gobj)
 {

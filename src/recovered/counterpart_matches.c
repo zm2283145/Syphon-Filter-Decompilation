@@ -3198,3 +3198,292 @@ void ObjectTeleportPlayer(int16_t id, int32_t sector)
     else
         TerrainZoom(&pos.x, sector);
 }
+
+/* 0x80049B24: iMovementUpdate3 (prototype MAP name). Per-frame movement pass over the
+   movement list: runs human/non-human or full collision, then gravity and the
+   position/velocity updates, or the physics update for physics-driven objects. */
+void iMovementUpdate3(void)
+{
+    extern int32_t MovementGobjUpdatePosition(uint8_t *gobj, int32_t first, int32_t second);
+    extern int32_t MovementGobjUpdateVelocity(const void *gobj, uint32_t first, uint32_t second);
+    extern uint8_t *SfMovementInitWord;
+#ifdef SF_PS1_MATCHING
+    extern int32_t SfGravX[] __asm__("gPhysicsGravityAcceleration");
+    extern int32_t SfGravY[] __asm__("gPhysicsGravityAcceleration+4");
+    extern int32_t SfGravZ[] __asm__("gPhysicsGravityAcceleration+8");
+#else
+    extern int32_t gPhysicsGravityAcceleration[3];
+#define SfGravX (&gPhysicsGravityAcceleration[0])
+#define SfGravY (&gPhysicsGravityAcceleration[1])
+#define SfGravZ (&gPhysicsGravityAcceleration[2])
+#endif
+    extern int32_t PhysicsGobjUpdate(uint8_t *gobj);
+    extern void sub_8006FED0(uint8_t *gobj);
+    extern void sub_80071384(uint8_t *gobj);
+    uint8_t *gobj;
+    uint8_t *move;
+    uint8_t *anim;
+    int16_t frozen;
+
+    for (gobj = SfMovementInitWord; gobj != 0; gobj = *(uint8_t **)(move + 420)) {
+        anim = *(uint8_t **)(gobj + 8);
+        move = *(uint8_t **)(gobj + 12);
+        frozen = ((*(uint32_t *)(*(uint8_t **)(anim + 16) + 40) & 0x400000) && ((anim[8] & 0x10) || move == 0)) || move[256];
+        if (!frozen) {
+            if (move[265]) {
+                if (*(int32_t *)(move + 416) == 0) {
+                    if (gobj[34] == 1 || gobj[34] == 2)
+                        sub_8006FED0(gobj);
+                    else
+                        CollisionGobjBasicUpdate_NonHuman(gobj);
+                } else {
+                    sub_80071384(gobj);
+                }
+            } else {
+                MovementGobjUpdatePosition(gobj, 1, 0);
+                MovementGobjUpdateVelocity(gobj, 1, 0);
+                MovementGobjUpdateMovement((int32_t)(uintptr_t)gobj, 1, 0);
+            }
+            move[264] = 1;
+        } else {
+            MovementBasicInfoReset((uint32_t)(uintptr_t)move, 0);
+            *(int32_t *)(move + 404) = 0;
+            move[264] = 0;
+        }
+        if (*(int32_t *)(move + 412) == 0) {
+            if (move[257]) {
+                if (*(int32_t *)(move + 416) == 0 || ((*(uint8_t **)(gobj + 8))[10] & 2)) {
+                    *(int32_t *)(*(uint8_t **)(gobj + 12) + 112) += SfGravX[0];
+                    *(int32_t *)(*(uint8_t **)(gobj + 12) + 116) += SfGravY[0];
+                    *(int32_t *)(*(uint8_t **)(gobj + 12) + 120) += SfGravZ[0];
+                }
+            }
+        } else {
+            PhysicsGobjUpdate(gobj);
+        }
+    }
+#ifndef SF_PS1_MATCHING
+#undef SfGravX
+#undef SfGravY
+#undef SfGravZ
+#endif
+}
+
+/* 0x80078DF4: LOSSortHits (prototype MAP name). Computes view depth for each LOS hit and
+   insertion-sorts the hit pointers; retail also skips near static hits when
+   the skip flag is set. */
+void LOSSortHits(void)
+{
+    typedef struct SfLosHit {
+        uint32_t pad_00;
+        uint32_t z;
+        int32_t type;
+        uint8_t pad_0c[20];
+        int32_t point[3];
+        uint8_t pad_2c[28];
+        uint8_t *owner;
+        uint8_t pad_4c[4];
+    } SfLosHit;
+#ifdef SF_PS1_MATCHING
+    extern uint32_t sfLosSortedCount __asm__("losSortedCount");
+#define SF_LOS_SORTED sfLosSortedCount
+#else
+    extern uint32_t losSortedCount[];
+#define SF_LOS_SORTED losSortedCount[0]
+#endif
+    extern SfLosHit *losHitsSorted[];
+    extern uint32_t losHitCount;
+    extern SfLosHit losHitArray[];
+    extern uint8_t SfLosSkipNearStatic;
+    extern void LOSSetupGTE(SfMatrix32 *matrix);
+    extern uint32_t LOSCalculateZ(int32_t x, int32_t y, int32_t z);
+#ifndef SF_PS1_MATCHING
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+#endif
+    SfLosHit *hit;
+    SfLosHit *a;
+    SfLosHit *b;
+    uint8_t *runtime;
+    int32_t *t;
+    uint32_t i;
+    uint32_t swapped;
+    uint8_t is_object;
+
+    SF_LOS_SORTED = 0;
+    LOSSetupGTE(&gEGSIdentityMatrix);
+    for (i = 0; i < losHitCount; i++) {
+        hit = &losHitArray[i];
+        is_object = hit->type == 1;
+        hit->z = LOSCalculateZ(hit->point[0], hit->point[1], hit->point[2]);
+        if (SfLosSkipNearStatic && hit->type == 0 && hit->z < 80)
+            continue;
+        if (is_object) {
+            runtime = *(uint8_t **)((uint8_t *)&gameObjectsInfo[*(uint16_t *)(hit->owner + 20) & 0x3FF] + 52);
+            if (runtime != 0 && (uint32_t)(runtime[34] - 1) < 2) {
+                t = (int32_t *)(*(uint8_t **)(*(uint8_t **)(runtime + 8) + 12) + 20);
+                hit->z = LOSCalculateZ(t[0], -t[1], t[2]);
+            }
+        }
+        if (hit->z > 32 && is_object)
+            hit->z -= 32;
+        if (hit->z != 0)
+            losHitsSorted[SF_LOS_SORTED++] = &losHitArray[i];
+    }
+    if (SF_LOS_SORTED < 2)
+        return;
+    swapped = SF_LOS_SORTED;
+    while (swapped != 0) {
+        swapped = 0;
+        for (i = 0; i < SF_LOS_SORTED - 1; i++) {
+            a = losHitsSorted[i];
+            b = losHitsSorted[i + 1];
+            if (a->z > b->z) {
+                swapped++;
+                losHitsSorted[i] = b;
+                losHitsSorted[i + 1] = a;
+            }
+        }
+    }
+}
+#undef SF_LOS_SORTED
+
+/* 0x8003CA74: Authored name (the SIPHON.MAP slot here is misaligned). Sets the radar
+   polygon, line and text colours and keeps the primitives semi-transparent. */
+void InterfaceRadarSetColors(int32_t poly_color, int32_t line_color, int32_t text_color)
+{
+    extern uint32_t SfRadarFramePolys[2][9];
+    extern uint32_t SfRadarBlipPolys[2][9];
+    extern uint32_t SfRadarCenterPoly[9];
+    extern uint32_t SfRadarLinePolys[5][6];
+    extern uint32_t SfRadarLinePolysB[4][6];
+    extern uint32_t SfRadarLinePolysC[6][6];
+    extern int32_t SfRadarPolyColor;
+    extern int32_t SfRadarLineColor;
+    extern uint16_t SfRadarTextIds[3];
+    extern uint16_t SfWeaponRoundsStringId;
+    extern int32_t SfCountdownState;
+    extern uint8_t SfCountdownColorB[3];
+    extern void TextSetStringIntensity(uint16_t id, uint8_t r, uint8_t g, uint8_t b);
+    typedef struct { uint32_t tag; uint8_t r, g, b, code; } SfRadarPrimTag;
+    int32_t i;
+    uint8_t r;
+    uint8_t g;
+    uint8_t b;
+
+    poly_color &= 0xFFFFFF;
+    SfRadarPolyColor = poly_color;
+    for (i = 0; i < 2; i++) {
+        SfRadarFramePolys[i][3] = poly_color | 0x28000000;
+        ((SfRadarPrimTag *)&SfRadarFramePolys[i][2])->code |= 2;
+    }
+    line_color &= 0xFFFFFF;
+    SfRadarCenterPoly[3] = 0x30000000;
+    SfRadarCenterPoly[5] = poly_color;
+    SfRadarCenterPoly[7] = poly_color;
+    SfRadarLineColor = line_color;
+    ((uint8_t *)&SfRadarCenterPoly[3])[3] |= 2;
+    for (i = 0; i < 5; i++) {
+        SfRadarLinePolys[i][3] = line_color | 0x40000000;
+        ((SfRadarPrimTag *)&SfRadarLinePolys[i][2])->code |= 2;
+    }
+    for (i = 0; i < 4; i++) {
+        SfRadarLinePolysB[i][3] = line_color | 0x40000000;
+        ((SfRadarPrimTag *)&SfRadarLinePolysB[i][2])->code |= 2;
+    }
+    for (i = 0; i < 6; i++) {
+        SfRadarLinePolysC[i][3] = line_color | 0x40000000;
+        ((SfRadarPrimTag *)&SfRadarLinePolysC[i][2])->code |= 2;
+    }
+    for (i = 0; i < 2; i++) {
+        SfRadarBlipPolys[i][3] = line_color | 0x28000000;
+        ((SfRadarPrimTag *)&SfRadarBlipPolys[i][2])->code |= 2;
+    }
+#ifdef SF_PS1_MATCHING
+    *(int32_t *)SfCountdownColorB = text_color;
+#else
+    SfCountdownColorB[0] = ((uint8_t *)&text_color)[0];
+    SfCountdownColorB[1] = ((uint8_t *)&text_color)[1];
+    SfCountdownColorB[2] = ((uint8_t *)&text_color)[2];
+#endif
+    r = ((uint8_t *)&text_color)[0];
+    g = ((uint8_t *)&text_color)[1];
+    b = ((uint8_t *)&text_color)[2];
+    if (SfRadarTextIds[0] != 0xFFFF)
+        TextSetStringIntensity(SfRadarTextIds[0], r, g, b);
+    if (SfRadarTextIds[1] != 0xFFFF)
+        TextSetStringIntensity(SfRadarTextIds[1], r, g, b);
+    if (SfRadarTextIds[2] != 0xFFFF)
+        TextSetStringIntensity(SfRadarTextIds[2], r, g, b);
+    TextSetStringIntensity(SfWeaponRoundsStringId, r, g, b);
+    SfCountdownState = 5;
+}
+
+/* 0x80028C7C: CASGetHipMotion (prototype MAP name). Returns the hip-motion entry for the
+   object animation frame, using a generated sway table for the default
+   human hierarchy. */
+uint8_t *CASGetHipMotion(int32_t id)
+{
+#ifdef SF_PS1_MATCHING
+    extern SfLevelObjectRecord76 *sfCasHipObjects[] __asm__("gameObjectsInfo");
+    extern SfLevelModelRecord20 *sfCasHipModels[] __asm__("gameObjectsModelInfo");
+#define SF_CAS_OBJECTS sfCasHipObjects[0]
+#define SF_CAS_MODELS sfCasHipModels[0]
+#else
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+    extern SfLevelModelRecord20 *gameObjectsModelInfo;
+#define SF_CAS_OBJECTS gameObjectsInfo
+#define SF_CAS_MODELS gameObjectsModelInfo
+#endif
+    extern uint8_t SfCasHipTableDirty;
+    extern uint8_t SfCasHipTable[14][4];
+    extern int32_t EGSDisplayGetHAWithType(int32_t a1, int32_t a2);
+    extern uint32_t EGSDisplayHAGetHipMotionArray(int32_t a1);
+    extern int32_t rcos(int32_t angle);
+    uint8_t *rt;
+    uint8_t *ha;
+    int32_t frame;
+    uint8_t *hips;
+    uint8_t *model;
+    uint8_t *data;
+    int32_t i;
+    int32_t t;
+
+    rt = *(uint8_t **)((uint8_t *)&SF_CAS_OBJECTS[id] + 52);
+    ha = (uint8_t *)(uintptr_t)EGSDisplayGetHAWithType(*(int32_t *)(rt + 8), 0x4000);
+    if (ha != 0 || (ha = (uint8_t *)(uintptr_t)EGSDisplayGetHAWithType(*(int32_t *)(rt + 8), 0)) != 0) {
+        frame = *(int32_t *)(ha + 20);
+        hips = (uint8_t *)(uintptr_t)EGSDisplayHAGetHipMotionArray((int32_t)(uintptr_t)ha);
+        if (hips != 0) {
+            if (id == 666 || SF_CAS_MODELS[SF_CAS_OBJECTS[id].definition_00].class_00 != 60) {
+                model = *(uint8_t **)(*(uint8_t **)(rt + 8) + 16);
+                if (*(uint32_t *)(model + 40) & 0x2000000) {
+                    data = *(uint8_t **)(model + 44);
+                } else {
+                    data = *(uint8_t **)(*(uint8_t **)(model + 44) + 348);
+                }
+                if (data[0] == 0xEA) {
+                    data += data[1] + (data[2] << 8);
+                }
+                if (*(uint8_t **)(ha + 12) == data) {
+                    if (SfCasHipTableDirty != 0) {
+                        for (i = 0; i < 14; i++) {
+                            t = (i + 1) * 4096;
+                            SfCasHipTable[i][0] = rcos(t / 14) / 4096;
+                            SfCasHipTable[i][1] = 98 - rcos(t / 7) / 2048;
+                            SfCasHipTable[i][2] = 25 - rcos(t / 7) / 1024;
+                        }
+                        SfCasHipTableDirty = 0;
+                    }
+                    return SfCasHipTable[frame - 1];
+                }
+            }
+            if (frame == 1 && *(int32_t *)(ha + 44) == 0) {
+                return hips + 4;
+            }
+            return hips + (frame * 4 - 4);
+        }
+    }
+    return 0;
+#undef SF_CAS_OBJECTS
+#undef SF_CAS_MODELS
+}

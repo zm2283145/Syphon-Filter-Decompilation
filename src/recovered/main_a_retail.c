@@ -2652,7 +2652,7 @@ int32_t MovementUpdateBeforeDisplay(void)
 int32_t MovementUpdateAfterDisplay(void)
 {
     extern int32_t sub_800498B4(void);
-    extern void sub_80049B24(void);
+    extern void iMovementUpdate3(void);
     extern int32_t sub_80049DCC(void);
     extern int32_t sub_8007E314(uint8_t mode);
     SF_SPAD_CALL0(iMovementUpdate1);
@@ -2660,7 +2660,7 @@ int32_t MovementUpdateAfterDisplay(void)
     SF_SPAD_CALL0(iMovementUpdate1_1);
     SF_SPAD_CALL0(sub_800498B4);
     iMovementUpdate2();
-    SF_SPAD_CALL0(sub_80049B24);
+    SF_SPAD_CALL0(iMovementUpdate3);
     iMovementUpdate4();
     SF_SPAD_CALL0(sub_80049DCC);
     sub_8007E314(0);

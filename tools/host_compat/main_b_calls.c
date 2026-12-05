@@ -454,3 +454,18 @@ uint32_t *SfNpcObjectiveState;
 int32_t SfNpcInnocentKills;
 void sub_800669F4(int16_t id, int16_t by) { (void)id; (void)by; main_b_calls++; }
 void sub_80017970(int16_t objective, int32_t message, int32_t mode) { (void)objective; (void)message; (void)mode; main_b_calls++; }
+/* Counterpart round 15 host storage and stubs. */
+uint32_t losHitCount;
+uint8_t losHitArray[1600];
+uint8_t SfLosSkipNearStatic;
+uint32_t SfRadarLinePolysB[4][6];
+uint32_t SfRadarLinePolysC[6][6];
+int32_t SfRadarPolyColor;
+int32_t SfRadarLineColor;
+uint16_t SfRadarTextIds[3];
+uint16_t SfWeaponRoundsStringId;
+uint8_t SfCasHipTableDirty;
+uint8_t SfCasHipTable[14][4];
+void sub_8006FED0(uint8_t *gobj) { (void)gobj; main_b_calls++; }
+void sub_80071384(uint8_t *gobj) { (void)gobj; main_b_calls++; }
+uint32_t LOSCalculateZ(int32_t x, int32_t y, int32_t z) { (void)x; (void)y; (void)z; main_b_calls++; return 0; }
