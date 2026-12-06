@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "9df6154ab34baee44fcedf637f160a0fd3498e4d150008cd61f8846f333e904a",
+  "source_digest": "d592aae7439464e248450aa26ca425b47a616e9d3aee95c88e675f3bfcf780b1",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -16719,12 +16719,135 @@
         "exact": true,
         "unowned_alignment_pad": 4
       }
+    },
+    {
+      "name": "sub_80014D24",
+      "source_path": "src/recovered/claude_main_r1.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfByte_801163B1"
+      ],
+      "address": "0x80014D24",
+      "target_size": 72,
+      "compiled_size": 72,
+      "compiled_sha256": "e297c01cd9cc4d085a738d47c3bdca9a599e4d2f03c0e2f0cda71664bee8cebb",
+      "exact": true
+    },
+    {
+      "name": "ValidateHMD",
+      "source_path": "src/recovered/claude_main_r1.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo"
+      ],
+      "address": "0x80016A14",
+      "target_size": 68,
+      "compiled_size": 68,
+      "compiled_sha256": "6ee1a307868cd0e4d4c630605b557da589300df7a459367e3f8bac3c5c4bdf05",
+      "exact": true
+    },
+    {
+      "name": "sub_80017844",
+      "source_path": "src/recovered/claude_main_r1.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80017844",
+      "target_size": 76,
+      "compiled_size": 76,
+      "compiled_sha256": "87637c40f5b19cd2d1eefacfdb10429adb7069ccdf0d9995f55f59ae291c948f",
+      "exact": true
+    },
+    {
+      "name": "sub_8002E344",
+      "source_path": "src/recovered/claude_main_r1.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8002E344",
+      "target_size": 76,
+      "compiled_size": 76,
+      "compiled_sha256": "5359e6cab50ac94fe36dd70e93536a0bd03b5e51a3f35379ef04f115924177c8",
+      "exact": true
+    },
+    {
+      "name": "sub_80034734",
+      "source_path": "src/recovered/claude_main_r1.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80034734",
+      "target_size": 72,
+      "compiled_size": 72,
+      "compiled_sha256": "09311913745b93fb62efff9ea0360a4f75fa8fe42bf28b690c3bd9ac67c735af",
+      "exact": true
+    },
+    {
+      "name": "sub_8006C0E8",
+      "source_path": "src/recovered/claude_main_r1.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8006C0E8",
+      "target_size": 68,
+      "compiled_size": 68,
+      "compiled_sha256": "2efbcef6f584fe0e566da8b929f21aeed1bced5fd9acd7b27d5744031e674d48",
+      "exact": true
+    },
+    {
+      "name": "sub_80020B70",
+      "source_path": "src/recovered/claude_main_r1.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80020B70",
+      "target_size": 80,
+      "compiled_size": 80,
+      "compiled_sha256": "496008e14e3c16e59e4f37df8f9766f651621af0b68e6b4cb7468210f75d26f5",
+      "exact": true
+    },
+    {
+      "name": "JoystickGobjIsInPureStrafe",
+      "source_path": "src/recovered/claude_main_r1.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gCASJoystickGobjID,SfWord_8010BCA0"
+      ],
+      "address": "0x8003559C",
+      "target_size": 80,
+      "compiled_size": 80,
+      "compiled_sha256": "6bb417b0a3a9e22459f34b8fe1fe820897a80e761e0ae2c84bbd6a8d0716f36e",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "9df6154ab34baee44fcedf637f160a0fd3498e4d150008cd61f8846f333e904a",
+    "source_digest": "d592aae7439464e248450aa26ca425b47a616e9d3aee95c88e675f3bfcf780b1",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

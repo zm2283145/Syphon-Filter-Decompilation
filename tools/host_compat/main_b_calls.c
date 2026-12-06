@@ -112,7 +112,6 @@ int16_t gHMDVertTriplets;
 void *gSortInfo[1];
 int16_t gMaxPackets;
 uint8_t sfPacketAreaReady;
-uint8_t ValidateHMD(int32_t id) { (void)id; main_b_calls++; return 1; }
 const char SfEgsdispSourceFile[12] = "s/egsdisp.c";
 uint8_t gControllerInfo[480];
 const char SfEgsdevSourceFile[12] = "s/egsdev.c";
@@ -690,7 +689,6 @@ int32_t SfWord_801160D0;
 int16_t SfHalf_801160D4;
 int32_t SfWord_80116828;
 void sub_800924D0(void) {}
-void sub_80014D24(int32_t level) { (void)level; }
 int32_t sub_800CB250(int32_t a0, void *params, int32_t a2, void *view, int32_t a4, int32_t a5, int32_t a6, void **camera) { (void)a0; (void)params; (void)a2; (void)view; (void)a4; (void)a5; (void)a6; (void)camera; return 0; }
 void sub_800848D4(uint8_t *sprites, int32_t count) { (void)sprites; (void)count; }
 /* Round 30 stand-ins */
@@ -892,9 +890,13 @@ int32_t SetDrawArea(void) { main_b_calls++; return 0; }
 int32_t SsChannelMute(void) { main_b_calls++; return 0; }
 int32_t sub_8002DEB8(void) { main_b_calls++; return 0; }
 int32_t sub_8002E230(void) { main_b_calls++; return 0; }
-int32_t sub_8002E344(void) { main_b_calls++; return 0; }
 int32_t sub_8002E55C(void) { main_b_calls++; return 0; }
 int32_t sub_8002E6F4(void) { main_b_calls++; return 0; }
 int32_t sub_8006A330(void) { main_b_calls++; return 0; }
-int32_t sub_8006C0E8(void) { main_b_calls++; return 0; }
 int32_t sub_800E9C14(void) { main_b_calls++; return 0; }
+uint8_t SfByte_801163B1;
+uint8_t SfByte_80115CCA;
+void sub_800CA780(int32_t a, int32_t b, void (*callback)(void)) { (void)a; (void)b; (void)callback; main_b_calls++; }
+uint32_t SfData_80119398[1];
+int32_t SfWord_8010BCA0;
+int32_t **sub_800208F4(void) { main_b_calls++; return 0; }
