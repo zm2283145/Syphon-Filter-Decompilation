@@ -528,6 +528,58 @@ void TitleCreateCardFileConfirm(sint32 yes)
     }
 }
 
+/* TITLE 0x801486A8; authored name (inventory sub_801486A8); stops the movie and deletes the four movie sprites. */
+void TitleStopMovieSprites(void)
+{
+    struct SfTiSprite { uint8 opaque00[20]; sint32 unk_14; uint8 opaque18[16]; sint32 used_28; };
+    extern uint32 sf_title_gTextCamera;
+    extern struct SfTiSprite sf_title_movie_sprites_8014B4F0[4];
+    extern void sf_title_SysStopMovie(void);
+    extern void sf_title_EGSDisplayDeleteSprite(uint32 camera, struct SfTiSprite *sprite);
+    struct SfTiSprite *sprite;
+    int i;
+
+    sf_title_SysStopMovie();
+    for (i = 0; i < 4; i++) {
+        sprite = &sf_title_movie_sprites_8014B4F0[i];
+        sprite->unk_14 = 0;
+        if (sprite->used_28) {
+            sf_title_EGSDisplayDeleteSprite(sf_title_gTextCamera, sprite);
+        }
+    }
+}
+
+/* TITLE 0x80149830; authored name; starts the title songs when none is playing. */
+void TitleStartMusic(sint32 playing)
+{
+    extern uint8 sf_title_music_on_801168D0;
+    extern void sf_title_SysPlaySong(sint32 song, sint32 channel, sint32 first, sint32 second);
+
+    if (!playing) {
+        sf_title_music_on_801168D0 = 1;
+        sf_title_SysPlaySong(5, 2, 0, 0);
+        sf_title_SysPlaySong(5, 0, 0, 0);
+    }
+}
+
+/* TITLE 0x8014A430; authored name (MAIN reaches this entry through its host stub TitleSaveScreen): open the memory-card save screen. */
+void TitleOpenSaveScreen(void)
+{
+    extern sint32 sf_title_cur_item_8014A8F0;
+    extern void sf_title_func_80147924(void);
+    extern void sf_title_func_8014775C(uint32 mode);
+    extern void sf_title_InterfaceForceOff(void);
+    extern sint32 sf_title_InterfaceSetMode(sint32 mode);
+    extern void sf_title_TitleQueueCardOp(sint32 op);
+
+    sf_title_func_80147924();
+    sf_title_func_8014775C(2);
+    sf_title_InterfaceForceOff();
+    sf_title_InterfaceSetMode(7);
+    sf_title_TitleQueueCardOp(0);
+    sf_title_cur_item_8014A8F0 = 1;
+}
+
 #else
 typedef int sf_overlay_title_counterparts_ps1_only;
 #endif
