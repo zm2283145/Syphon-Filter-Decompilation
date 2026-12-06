@@ -601,3 +601,374 @@ int32_t CobjHandleHotBox(void *node_view, void *query_view, uint8_t *hit)
 #undef CobjHotBoxGetBox
 }
 #endif
+
+/* 0x800C2C94: ReverbSet (prototype MAP name; UnfilteredSyphon snddrv.c). Switches the SPU reverb type (off, depth 0, new type, clear work area, wait flag, on) when it changes, stores the depth and turns reverb on unless a work-area clear is pending; type -1 turns it off. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+#ifdef SF_PS1_MATCHING
+void ReverbSet(int16_t type, int16_t depth)
+{
+    extern int16_t gRevType;
+    extern int16_t gRevDepth;
+    extern int16_t gReverbWaiting;
+    extern void SsUtReverbOn(void);
+
+    if (type != -1) {
+        if (type != gRevType) {
+            SsUtReverbOff();
+            SsUtSetReverbDepth(0, 0);
+            SsUtSetReverbType(type);
+            SpuClearReverbWorkArea(type);
+            gReverbWaiting = 1;
+            SsUtReverbOn();
+            gRevType = type;
+        }
+        gRevDepth = depth;
+        if (gReverbWaiting == 0)
+            ReverbOn();
+    } else {
+        ReverbOff();
+    }
+}
+#endif
+
+/* 0x8003566C: sub_8003566C (prototype MAP name JoystickGobjIsInFastWalkBack; UnfilteredSyphon joystick.c). True for the joystick-controlled object in CAS state 1 while JoystickGobjIsInFullRetreat holds; retail drops the prototype's walk-key test. JoystickGobjIsInFullRetreat is called through an alias declared with the prototype's byte return (retail masks the result; the header declares an int). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+#ifdef SF_PS1_MATCHING
+uint8_t sub_8003566C(uint8_t *gobjPtr)
+{
+    typedef struct SfJfCas {
+        uint8_t pad00[8];
+        uint8_t active;
+    } SfJfCas;
+    typedef struct SfJfGobj {
+        uint8_t pad00[2];
+        int16_t id;
+        uint8_t pad04[12];
+        SfJfCas *cas;
+    } SfJfGobj;
+    extern int32_t gCASJoystickGobjID;
+    extern uint8_t sfFullRetreat(uint8_t *gobj) __asm__("JoystickGobjIsInFullRetreat");
+#define gobj ((SfJfGobj *)gobjPtr)
+
+    if (gobj->id == gCASJoystickGobjID && gobj->cas->active == 1 && sfFullRetreat(gobjPtr)) {
+        return 1;
+    }
+    return 0;
+#undef gobj
+}
+#endif
+
+/* 0x800356CC: sub_800356CC (prototype MAP name JoystickGobjShouldCollideWithEdges; UnfilteredSyphon joystick.c; SF2/SF3 twins on claude/sf2- and sf3-match-main). For the joystick-controlled object in CAS states 4/10/12/2 or with CAS flags 0x1000/0x8000: no edge collision while fast-walking back (sub_8003566C), while movement flag 0x100 is set with vertical velocity above -94662, with flag 0x80000, or in CAS states 9 and 6. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+#ifdef SF_PS1_MATCHING
+uint8_t sub_800356CC(uint8_t *gobjPtr)
+{
+    typedef struct SfJeCas {
+        uint32_t flags;
+        uint8_t pad04[4];
+        uint8_t active;
+    } SfJeCas;
+    typedef struct SfJeMove {
+        uint8_t pad00[36];
+        int32_t velY;
+        uint8_t pad28[364];
+        uint32_t edgeFlags;
+    } SfJeMove;
+    typedef struct SfJeGobj {
+        uint8_t pad00[2];
+        int16_t id;
+        uint8_t pad04[8];
+        SfJeMove *move;
+        SfJeCas *cas;
+    } SfJeGobj;
+    extern int32_t gCASJoystickGobjID;
+    extern uint8_t sub_8003566C(uint8_t *gobj);
+#define gobj ((SfJeGobj *)gobjPtr)
+    SfJeMove *move;
+    uint8_t state;
+    uint32_t flags;
+
+    if (gobj->id != gCASJoystickGobjID) {
+        return 0;
+    }
+    state = gobj->cas->active;
+    if (state != 4 && !(gobj->cas->flags & 0x1000) && state != 10 && !(gobj->cas->flags & 0x8000) &&
+        state != 12 && state != 2) {
+        return 0;
+    }
+    if (sub_8003566C(gobjPtr)) {
+        return 0;
+    }
+    move = gobj->move;
+    flags = move->edgeFlags;
+    if ((flags & 0x100) && move->velY > -94662) {
+        return 0;
+    }
+    if (flags & 0x80000) {
+        return 0;
+    }
+    state = gobj->cas->active;
+    if (state == 9 || state == 6) {
+        return 0;
+    }
+    return 1;
+#undef gobj
+}
+#endif
+
+/* 0x800357CC: sub_800357CC (prototype static function at 0x8003642C, UnfilteredSyphon joystick.c func_8003642C, paired by content). Updates a two-button input: samples both bits of the pad bit array (address may be unaligned) while SfWeaponSelectHoldCount is negative, otherwise clears them, and sets the state to 1 (first pressed), 2 (second pressed) or 0. The bit test is the prototype's JoyTestBit inline, written as a statement-expression macro. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+#ifdef SF_PS1_MATCHING
+void sub_800357CC(uint8_t *inputPtr, uint32_t *pad)
+{
+    typedef struct SfJiInput {
+        uint8_t pad00[21];
+        uint8_t down0;
+        uint8_t down1;
+        uint8_t pad17;
+        int32_t state;
+        uint8_t pad1c[12];
+        int32_t bit1;
+        int32_t bit0;
+    } SfJiInput;
+    extern int32_t SfWeaponSelectHoldCount;
+#define input ((SfJiInput *)inputPtr)
+#define JoyTestBit(bitsArg, nArg) ({ \
+        uint8_t *bits_ = (bitsArg); \
+        int32_t n_ = (nArg); \
+        uint32_t misalign_ = (uint32_t)bits_ & 3; \
+        int32_t word_; \
+        int32_t bit_; \
+        if (misalign_ != 0) { \
+            n_ += misalign_ * 8; \
+            bits_ = (uint8_t *)((uint32_t)bits_ & ~3); \
+        } \
+        word_ = n_ >> 5; \
+        bit_ = 1 << (n_ & 0x1F); \
+        (((uint32_t *)bits_)[word_] & bit_) != 0; \
+    })
+    uint8_t *bits;
+    uint8_t was0;
+    uint8_t was1;
+
+    bits = (uint8_t *)(pad + 1);
+    was0 = input->down0;
+    was1 = input->down1;
+    if (SfWeaponSelectHoldCount < 0) {
+        input->down0 = JoyTestBit(bits, input->bit0);
+        input->down1 = JoyTestBit(bits, input->bit1);
+    } else {
+        input->down0 = 0;
+        input->down1 = 0;
+    }
+    if (input->down0) {
+        if (input->down1 && was0) {
+            if (!was1) {
+                input->state = 2;
+            }
+        } else {
+            input->state = 1;
+        }
+    } else if (input->down1) {
+        input->state = 2;
+    } else {
+        input->state = 0;
+    }
+#undef input
+#undef JoyTestBit
+}
+#endif
+
+/* 0x800DB244: sub_800DB244 (prototype MAP name EGSMathINT_SolveLinear2VectorEquationForParameters; ported from the SF2 claude/sf2-match-main twin with SF1 retail's nested MAX). Solves v2 = s*v0 + t*v1: takes the cross product of the first two vectors, drops the coordinate of its largest absolute component and passes the remaining two rows to EGSMathINT_Solve2LinearEquationsIn2Unknowns. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_800DB244(int32_t *input, uint32_t *output)
+{
+    extern void OuterProduct0(int32_t *a, int32_t *b, int32_t *out);
+#define ABS(x) ((x) >= 0 ? (x) : -(x))
+#define MAX(a, b) ((a) < (b) ? (b) : (a))
+    int32_t n[4];
+    int32_t c[2][3];
+    int32_t i;
+    int32_t m;
+
+    OuterProduct0(input, input + 4, n);
+    n[0] = ABS(n[0]);
+    n[1] = ABS(n[1]);
+    n[2] = ABS(n[2]);
+    m = MAX(n[0], MAX(n[1], n[2]));
+    if (m == n[2]) {
+        for (i = 0; i < 3; i++) {
+            c[0][i] = input[i * 4];
+            c[1][i] = input[i * 4 + 1];
+        }
+    } else if (m == n[0]) {
+        for (i = 0; i < 3; i++) {
+            c[0][i] = input[i * 4 + 1];
+            c[1][i] = input[i * 4 + 2];
+        }
+    } else {
+        for (i = 0; i < 3; i++) {
+            c[0][i] = input[i * 4 + 2];
+            c[1][i] = input[i * 4];
+        }
+    }
+    return EGSMathINT_Solve2LinearEquationsIn2Unknowns(&c[0][0], output);
+#undef ABS
+#undef MAX
+}
+#endif
+
+/* 0x8008CC68: sub_8008CC68 (prototype MAP name PickupObjectSet, shape 1.000; UnfilteredSyphon pickup.c). Queues a pickup (object, armour, weapon, amount, message flag) in the four-entry table at SfHalf_80121738 while the player is alive. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+#ifdef SF_PS1_MATCHING
+void sub_8008CC68(int16_t objId, uint8_t armor, uint8_t weapon, int16_t amount, uint8_t showMsg)
+{
+    typedef struct SfPsHealth {
+        uint8_t pad00[8];
+        int16_t health;
+    } SfPsHealth;
+    typedef struct SfPsPlayer {
+        uint8_t pad00[24];
+        SfPsHealth *healthInfo;
+    } SfPsPlayer;
+    typedef struct SfPsPending {
+        int16_t objId;
+        uint8_t armor;
+        uint8_t weapon;
+        int16_t amount;
+        int16_t showMsg;
+    } SfPsPending;
+    extern int32_t SfWord_80116840;
+    extern SfPsPending SfHalf_80121738[];
+
+    if (((SfPsPlayer *)gObjPlayer)->healthInfo->health > 0 && SfWord_80116840 < 4) {
+        SfHalf_80121738[SfWord_80116840].objId = objId;
+        SfHalf_80121738[SfWord_80116840].armor = armor;
+        SfHalf_80121738[SfWord_80116840].weapon = weapon;
+        SfHalf_80121738[SfWord_80116840].amount = amount;
+        SfHalf_80121738[SfWord_80116840].showMsg = showMsg;
+        SfWord_80116840++;
+    }
+}
+#endif
+
+/* 0x8008CA44: UseObject (prototype MAP name, shape 1.000; UnfilteredSyphon pickup.c). When the object has a pending use message, posts message 0x19 from it to the player (removing its use prompt) and 0x27 from the player to every other pending object. The parameter is 16-bit as in retail (the callers' block declarations pass an int). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+#ifdef SF_PS1_MATCHING
+void UseObject(int16_t objId)
+{
+    typedef struct SfUoMsg {
+        int16_t pad00;
+        int16_t objId;
+        int16_t msgId;
+    } SfUoMsg;
+    extern int32_t SfWord_8011683C;
+    extern SfUoMsg SfHalf_80121758[];
+    extern void PickupRemoveUseMsg(int16_t id);
+    uint8_t found = 0;
+    int32_t i;
+
+    for (i = SfWord_8011683C - 1; i >= 0; i--) {
+        if (objId == SfHalf_80121758[i].objId) {
+            found = 1;
+            break;
+        }
+    }
+    if (found) {
+        for (i = SfWord_8011683C - 1; i >= 0; i--) {
+            int32_t to = SfHalf_80121758[i].objId;
+            uint8_t msg = 0x27;
+            int32_t from;
+            uint8_t prio;
+
+            if (objId != (int16_t)to) {
+                prio = 3;
+                from = gPlayerOffset;
+            } else {
+                PickupRemoveUseMsg(objId);
+                msg = 0x19;
+                prio = 3;
+                to = gPlayerOffset;
+                from = objId;
+            }
+            SysPostMessage(msg, prio, from, to, 0, 0, 0, 0);
+        }
+    }
+}
+#endif
+
+/* 0x80025C04: iWeaponShootCB (prototype MAP name, shape 1.000; already bound under this name for its callers; UnfilteredSyphon player.c). Shoot callback: when the player's CAS has flag 0x100 requests action 70 and, for a pending shoot request 2 with a weapon other than the taser (14), action 21; clears mShootReqFlag. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+#ifdef SF_PS1_MATCHING
+void iWeaponShootCB(void)
+{
+    typedef struct SfWsCas {
+        uint32_t flags;
+    } SfWsCas;
+    typedef struct SfWsGobj {
+        uint8_t pad00[2];
+        int16_t id;
+        uint8_t pad04[12];
+        SfWsCas *cas;
+    } SfWsGobj;
+    typedef struct SfWsInfo {
+        uint8_t pad00[36];
+        uint8_t weapon;
+        uint8_t pad25[15];
+        SfWsGobj *runtime;
+    } SfWsInfo;
+    extern int32_t gCurrentWeapon;
+    extern uint8_t mShootReqFlag;
+    extern void CASRequestAction(int32_t id, int32_t action);
+#define INFO(id) ((SfWsInfo *)&gameObjectsInfo[id])
+#define GOBJ_WEAPON_NOT_TASER(g) \
+    ((g)->id != gPlayerOffset ? (INFO((g)->id)->weapon == 0 || INFO((g)->id)->weapon != 14) \
+                              : gCurrentWeapon != 14)
+    SfWsGobj *gobj = INFO(gPlayerOffset)->runtime;
+
+    if (gobj->cas->flags & 0x100) {
+        CASRequestAction(gobj->id, 70);
+        if (mShootReqFlag == 2 && GOBJ_WEAPON_NOT_TASER(gobj)) {
+            CASRequestAction(gobj->id, 21);
+        }
+    }
+    mShootReqFlag = 0;
+#undef INFO
+#undef GOBJ_WEAPON_NOT_TASER
+}
+#endif
+
+/* 0x800D9C90: sub_800D9C90 (prototype MAP name EGSMathFIX_VectorScaleForMultiplication, shape 1.000; UnfilteredSyphon egsmath.c). Rescales a vector by its largest absolute component so products fit: <<8 up to 0x1000, <<2 up to 0x40000, >>4 up to 0x1000000, else >>11. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_800D9C90(int32_t *inPtr, int32_t *outPtr)
+{
+    typedef struct SfVsVec {
+        int32_t vx, vy, vz, pad;
+    } SfVsVec;
+#define in ((SfVsVec *)inPtr)
+#define out ((SfVsVec *)outPtr)
+#define ABS(x) ((x) >= 0 ? (x) : -(x))
+#define MAX(a, b) ((a) < (b) ? (b) : (a))
+    int32_t ax, ay, az, max;
+
+    ax = ABS(in->vx);
+    ay = ABS(in->vy);
+    az = ABS(in->vz);
+    max = MAX(ax, MAX(ay, az));
+    if (max <= 0x1000) {
+        out->vx = in->vx << 8;
+        out->vy = in->vy << 8;
+        out->vz = in->vz << 8;
+    } else if (max <= 0x40000) {
+        out->vx = in->vx << 2;
+        out->vy = in->vy << 2;
+        out->vz = in->vz << 2;
+    } else if (max <= 0x1000000) {
+        out->vx = in->vx >> 4;
+        out->vy = in->vy >> 4;
+        out->vz = in->vz >> 4;
+    } else {
+        out->vx = in->vx >> 11;
+        out->vy = in->vy >> 11;
+        out->vz = in->vz >> 11;
+    }
+    return 0;
+#undef in
+#undef out
+#undef ABS
+#undef MAX
+}
+#endif
