@@ -168,7 +168,7 @@ The other retail versions retain their independent main-executable category.
 | MUSEUM2 | Partial minimum | 224 | 1 | 5,663 |
 | PARK | Partial minimum | 124 | 78 | 14,110 |
 | PARK2 | Partial minimum | 408 | 5 | 22,747 |
-| SUBWAY | Partial minimum | 112 | 10 | 13,406 |
+| SUBWAY | Supported partition | 11,188 | 2,340 | 0 |
 | SUBWAY2 | Partial minimum | 276 | 10 | 4,482 |
 | SUBWAY3 | Partial minimum | 176 | 12 | 9,704 |
 | WHOUSE | Partial minimum | 84 | 8 | 8,076 |
