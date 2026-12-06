@@ -90,11 +90,14 @@ def production_projection(root=ROOT):
     ledger = json.loads(read('config/overlay_matching.json'))
     units = ledger['versions']['SCUS_942.40_MAIN']
     movie = next(u for u in units if u['id'] == 'MOVIE')
-    manifest = {f['name']: int(f['address'], 16) for f in movie['functions']}
+    # Hash-pinned MOVIE rows: credited game functions plus the uncredited PsyQ library
+    # routines (library_routines), whose bodies stay pinned for this production harness.
+    pinned = movie['functions'] + movie.get('library_routines', [])
+    manifest = {f['name']: int(f['address'], 16) for f in pinned}
     if any(manifest.get(name) != address for name, address in EXPECTED.items()):
         raise ValueError('Harness certifies the reviewed five MOVIE targets; all must stay in the manifest')
     # Later byte-exact MOVIE leaves are not production-dispatch certified here.
-    rows = [f for f in movie['functions'] if f['name'] in EXPECTED]
+    rows = [f for f in pinned if f['name'] in EXPECTED]
     targets, owners = set(EXPECTED.values()), {a: [] for a in EXPECTED.values()}
     header = read(movie['header'])
     if digest((root / movie['header']).read_bytes()) != movie['header_sha256']:
