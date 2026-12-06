@@ -7540,3 +7540,49 @@ int32_t NPCPickRandomPoint(uint8_t *points, int32_t current, int32_t previous)
     }
     return result;
 }
+
+/* iCollisionPhysicsVectorProjectOnFaces: retail 0x80072F84, 524 bytes. Name from SF2 SYPHON.MAP at 0x800949BC.
+ * SF1 prototype 0x80072AE0 has the same body after relocating calls and jumps. Projects a vector onto the
+ * plane of one contact face, along a contact edge direction (two faces), or to zero (three faces). */
+void iCollisionPhysicsVectorProjectOnFaces(int32_t *vector, uint8_t **faces, int32_t count,
+                                          SfTransformVector4 *direction, int32_t *result, int32_t *modulus)
+{
+#define SF_PROJECT_DOT(a, b, output) { \
+    int32_t *destination = (output); \
+    *destination = (int32_t)((uint32_t)EGSMathFIXMul((a)[0], (b)[0]) + \
+                             (uint32_t)EGSMathFIXMul((a)[1], (b)[1]) + \
+                             (uint32_t)EGSMathFIXMul((a)[2], (b)[2])); \
+    }
+    int32_t proj[3];
+    int32_t dot;
+    int32_t dot2;
+
+    if (count == 1) {
+        SF_PROJECT_DOT(vector, (int32_t *)(*faces + 0x44), &dot);
+        proj[0] = EGSMathFIXMul(*(int32_t *)(*faces + 0x44), dot);
+        proj[1] = EGSMathFIXMul(*(int32_t *)(*faces + 0x48), dot);
+        proj[2] = EGSMathFIXMul(*(int32_t *)(*faces + 0x4C), dot);
+        result[0] = (int32_t)((uint32_t)vector[0] - (uint32_t)proj[0]);
+        result[1] = (int32_t)((uint32_t)vector[1] - (uint32_t)proj[1]);
+        result[2] = (int32_t)((uint32_t)vector[2] - (uint32_t)proj[2]);
+        if (modulus) {
+            EGSMath_VectorModulus(result, modulus);
+        }
+    } else if (count == 2) {
+        SF_PROJECT_DOT(vector, &direction->x, &dot2);
+        result[0] = EGSMathFIXMul(direction->x, dot2);
+        result[1] = EGSMathFIXMul(direction->y, dot2);
+        result[2] = EGSMathFIXMul(direction->z, dot2);
+        if (modulus) {
+            *modulus = dot2 < 0 ? (int32_t)(0u - (uint32_t)dot2) : dot2;
+        }
+    } else if (count == 3) {
+        result[0] = 0;
+        result[1] = 0;
+        result[2] = 0;
+        if (modulus) {
+            *modulus = 0;
+        }
+    }
+#undef SF_PROJECT_DOT
+}
