@@ -161,7 +161,7 @@ The other retail versions retain their independent main-executable category.
 | TITLE | Supported partition | 13,972 | 6,452 | 0 |
 | LEVSPEC | Supported partition | 2,616 | 1,624 | 0 |
 | BASEEXT | Supported partition | 15,756 | 5,912 | 0 |
-| CATACOMB | Partial minimum | 68 | 4 | 5,724 |
+| CATACOMB | Supported partition | 4,456 | 1,340 | 0 |
 | CAVE | Supported partition | 11,220 | 3,180 | 0 |
 | CHOPPER | Partial minimum | 148 | 28 | 21,808 |
 | MUSEUM | Supported partition | 4,620 | 1,276 | 0 |
