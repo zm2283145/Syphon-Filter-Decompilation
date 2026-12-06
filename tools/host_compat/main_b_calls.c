@@ -27,8 +27,6 @@ SF_TEST_EXPORT uint32_t sf_test_main_b_calls(void) { return main_b_calls; }
 int32_t DrawSync(int32_t mode) { (void)mode; main_b_calls++; return 0; }
 void PadStopCom(void) { main_b_calls++; }
 void SsUtSetReverbDepth(int16_t left, int16_t right) { (void)left; (void)right; main_b_calls++; }
-void SoundSeqCallback(int32_t a, int32_t b, int32_t c) { (void)a; (void)b; (void)c; main_b_calls++; }
-void EGSDisplayDraw(void) { main_b_calls++; }
 /* Host-side SDK dependencies for the retail box corner calculation. */
 SfRotAngles *ApplyMatrixSV(SfMatrix32 *matrix, SfRotAngles *input, SfRotAngles *output)
 {
@@ -853,6 +851,46 @@ uint8_t SfByte_80116925;
 int32_t SfWord_80116808;
 int32_t SfWord_8011680C;
 uint8_t SfByte_80116818;
+
+/* SF1 publisher header batch (2026-12-06): host stand-ins for SoundSeqCallback, SetSoundPan, RegisterBox,
+ * EGSDisplayDraw and TGTObjDispatch. Address views are inert byte storage; callees only count calls. */
+uint8_t mCollisionBoxVertices[640];
+uint8_t mCollisionBoxFaceFlags[60];
+uint8_t mCollisionBoxFaces[2640];
+uint8_t SfByte_8010DF8C[256];
+uint8_t SfByte_8010DFAC[256];
+uint8_t SfByte_8010DFCC[256];
+uint8_t SfByte_8010DFEC[256];
+uint8_t SfByte_80116422[256];
+uint8_t SfByte_80116423[256];
+uint8_t SfByte_801165BB[256];
+uint8_t SfByte_80116860[256];
+uint8_t SfByte_80116B70[256];
+uint8_t SfData_80121FE8[256];
+uint8_t SfData_80122400[256];
+uint8_t SfData_80134238[256];
+uint8_t SfHalf_80116420[256];
+uint8_t SfOvlEntry_8013E578[256];
+uint8_t SfOvlEntry_801468D8[256];
+uint8_t SfOvlEntry_80146958[256];
+uint8_t SfOvlEntry_80150C64[256];
+uint8_t SfWord_8010DF0C[256];
+uint8_t SfWord_80116540[256];
+int32_t AddPrim(void) { main_b_calls++; return 0; }
+int32_t EGSDeviceProtectedCall(void) { main_b_calls++; return 0; }
+int32_t GetDispEnv(void) { main_b_calls++; return 0; }
+int32_t GetPanChange(void) { main_b_calls++; return 0; }
+int32_t GsSortBoxFill(void) { main_b_calls++; return 0; }
+int32_t GsSwapDispBuff(void) { main_b_calls++; return 0; }
+int32_t SetDispMask(void) { main_b_calls++; return 0; }
+int32_t SetDrawArea(void) { main_b_calls++; return 0; }
+int32_t SsChannelMute(void) { main_b_calls++; return 0; }
+int32_t sub_8002DEB8(void) { main_b_calls++; return 0; }
+int32_t sub_8002E230(void) { main_b_calls++; return 0; }
+int32_t sub_8002E55C(void) { main_b_calls++; return 0; }
+int32_t sub_8002E6F4(void) { main_b_calls++; return 0; }
+int32_t sub_8006A330(void) { main_b_calls++; return 0; }
+int32_t sub_800E9C14(void) { main_b_calls++; return 0; }
 uint8_t SfByte_801163B1;
 uint8_t SfByte_80115CCA;
 void sub_800CA780(int32_t a, int32_t b, void (*callback)(void)) { (void)a; (void)b; (void)callback; main_b_calls++; }
@@ -874,3 +912,4 @@ void sub_8001793C(void) { main_b_calls++; }
 uint8_t SfByte_80115CC8;
 uint8_t SfByte_80115CC9;
 char *SfWord_801162DC;
+uint32_t SfStreamRequests[270]; /* StreamRequest: 30 x 36-byte request slots */

@@ -235,12 +235,37 @@ def rodata_status(function, sections):
     if len(actual) > 1:
         raise ValueError('Generated read-only data must occupy one declared output section')
     section = actual[0] if actual else dict(address=0, size=0, data=b'')
-    fingerprint = sha(section['data'])
-    exact = (section['address'] == int(expected['address'], 16) and section['size'] == expected['size'] == len(section['data'])
-             and fingerprint == expected['target_sha256'])
-    return dict(address=expected['address'], target_size=expected['size'],
-                compiled_address=f'0x{section["address"]:08X}', compiled_size=section['size'],
-                compiled_sha256=fingerprint, exact=exact)
+    pad = unowned_alignment_pad(expected)
+    data = section['data']
+    owned, tail = data[:expected['size']], data[expected['size']:]
+    # Without a reviewed pad flag the whole emitted section must be the slot.
+    fingerprint = sha(owned if pad else data)
+    exact = (section['address'] == int(expected['address'], 16) and section['size'] == expected['size'] + pad == len(data)
+             and tail == bytes(pad) and fingerprint == expected['target_sha256'])
+    status = dict(address=expected['address'], target_size=expected['size'],
+                  compiled_address=f'0x{section["address"]:08X}', compiled_size=section['size'],
+                  compiled_sha256=fingerprint, exact=exact)
+    if pad:
+        status['unowned_alignment_pad'] = pad
+    return status
+
+
+def unowned_alignment_pad(slot):
+    """Bytes of compiler alignment zero-fill after a read-only slot that the slot does not own.
+
+    gcc 2.7.2 rounds a jump table's .rodata up to 8 bytes; an odd-entry table (41 entries = 164 bytes)
+    is emitted as 168 although retail places the next item at +164. A reviewed slot may declare
+    "unowned_alignment_pad": {"bytes": N, "reason": "..."}; only then may the emitted section exceed the
+    slot, by exactly N zero bytes that complete 8-byte alignment. Credit stays with the slot's own bytes.
+    """
+    pad = slot.get('unowned_alignment_pad')
+    if pad is None:
+        return 0
+    if (not isinstance(pad, dict) or set(pad) != {'bytes', 'reason'} or type(pad['bytes']) is not int
+            or not 1 <= pad['bytes'] <= 7 or (slot['size'] + pad['bytes']) % 8
+            or not isinstance(pad['reason'], str) or not pad['reason'].strip()):
+        raise ValueError('Unowned alignment pad must be a reasoned 1-7 byte completion of 8-byte alignment')
+    return pad['bytes']
 
 
 def compiler_flags_for(config, function):
@@ -392,7 +417,7 @@ def check_report(report, config, ledger, root=None):
         spec = functions[row['name']].get('rodata')
         if spec and row['exact']:
             data = row.get('rodata', {})
-            if (not data.get('exact') or data.get('compiled_size') != spec['size']
+            if (not data.get('exact') or data.get('compiled_size') != spec['size'] + unowned_alignment_pad(spec)
                     or data.get('compiled_sha256') != spec['target_sha256']
                     or int(data.get('compiled_address', '0'), 16) != int(spec['address'], 16)):
                 raise ValueError('Matching code lacks verified compiler-generated read-only data')

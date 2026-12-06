@@ -2289,7 +2289,6 @@ void SysSetSongVolPan(int32_t bank, int32_t sound, int32_t a2, int32_t vol_overr
 {
     extern int32_t SfSongHandles[];
     extern void iSndCalcVolPan(int32_t bank, int32_t sound, int32_t a2, int32_t a3, int16_t *vol, int16_t *pan);
-    extern void SetSoundPan(int32_t handle, int32_t sound, int32_t pan, int32_t a3, int32_t a4);
     extern void SetSoundVol(int32_t handle, int32_t sound, int32_t vol, int32_t a3, int32_t a4);
     int16_t vol, pan;
     iSndCalcVolPan(bank, sound, a2, 0, &vol, &pan);
