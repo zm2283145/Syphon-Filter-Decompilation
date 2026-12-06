@@ -73,6 +73,30 @@ Code denominator remains 16,800 bytes, with zero matched Data bytes. Six unknown
 Code spans surround the five functions; these eleven spans are not a complete
 MOVIE function census. Other regional overlays remain unpromoted.
 
+### PsyQ library code inside overlays
+
+Library code can sit in an overlay under a game-side name, so credited overlay rows are
+audited byte-for-byte against the pinned PsyQ 4.3 libraries with
+`tools/audit_overlay_library.py` (local: needs the raw banks and `SF_PSYQ_LIB`). It
+finds every library module whose whole `.text` (64 bytes or more) is placed in a bank,
+relocation-aware with the `tools/sdk_functions.py` KEEP masks, and fails if a credited
+row lies inside one. Audit of 2026-12-06 (US 1.0): MOVIE.OVL holds LIBPRESS (LIBPRESS
+0x8013E9D0-0x8013F060, BUILD 0x8013F060-0x8013F150), LIBMCRD (LIBMCRD
+0x8013F4E0-0x80140E50, USERFUNC 0x80140ED0-0x80140FE0, BIOS 0x80140FE0-0x80141690)
+and LIBCARD (CARD, INIT 0x80141690-0x80141760, PATCH, END). 25 previously credited MOVIE
+rows (848 bytes: the DecDCT* routines, Movie_DecDCTBufSize, MovieGetDecodeWord,
+MemCardEnd/Stop/Callback, UserFuncComplete, the eight funcEvSp* stubs, _card_open,
+_card_close, _chk_card_event(_x), StartCARD, StopCARD) lie inside those modules; they
+are de-credited and kept, hash-pinned, under the unit's `library_routines` with their
+archive/module evidence, because the selected production-dispatch harness still
+executes four of them. The 18 remaining credited MOVIE rows (including MovieSetupDecode,
+MovieOpen, MoviePlayNextFrame and both WaitTillFinishDrawFrame routines) and every
+credited row of the other 16 banks lie outside any placed module (293 - 25 = 268 rows
+checked). A matching single-routine module under 64 bytes is not evidence: TITLE,
+CHOPPER and MOVIE have 16-48 byte call wrappers or setters whose relocation-masked
+shape equals SsInitHot, GsSetProjection or OpenTIM while their calls reach game code in
+the same bank.
+
 A successful private probe alone does not change reported progress. Recovered
 data likewise needs an authored,
 reproducible comparison; copying original bytes or zero-fill is not credit.
