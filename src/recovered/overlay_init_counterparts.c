@@ -738,8 +738,8 @@ void FIREObjInit(void *object_rt, sint32 type)
 #undef rt
 }
 
-/* INIT 0x8014F6D0; prototype SIPHON.MAP name GENObjInit. Retail checks level 8 for class 0x11. */
-void GENObjInit(void *object)
+/* INIT 0x8014F6D0; prototype SIPHON.MAP name GENObjInit (MAIN host stub already owns that C name). Retail checks level 8 for class 0x11. */
+void InitGENObjInit(void *object)
 {
     struct SfMoAnim { uint8 opaque00[9]; uint8 byte_09; uint8 byte_0a; uint8 flags_0b; uint8 opaque0c[12]; sint32 word_18; };
     struct SfMoRuntime { uint8 flags_00; uint8 flags_01; sint16 id_02; sint32 word_04; struct SfMoAnim *anim_08; uint8 opaque0c[20]; uint8 flags_20; uint8 byte_21; uint8 state_22; };
