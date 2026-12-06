@@ -189,6 +189,25 @@ report. These routines count in both `core` and `sdk`. Nothing from the SDK is
 committed. Inventory boundaries added for these routines carry the evidence
 `psyq_4.3_library_object_boundary`.
 
+Library code is never game C. The five C reconstructions above (`GetVideoMode`,
+`CheckCallback`, `CdStatus`, `_spu_getInTransfer`, `GsInitCoordinate2`; 184 bytes)
+are PsyQ routines and are credited in SDK scope only: they are linked from their
+4.3 objects like every other SDK routine (`GetVideoMode` as its whole 28-byte
+LIBETC `VMODE` `.text`: 16 bytes of code and the object's 12-byte zero tail, which
+ends where retail `ResetGraph` starts). Their C files stay as host behaviour models
+and earn no ByteMatch credit. `tools/audit_main_library.py` (run in CI through
+`tests/test_audit_main_library.py`) fails any `config/ps1_matching.json` row, C or
+authored assembly, that overlaps or is named like an SDK-scope routine or lies in a
+PsyQ code range. Locally, with `SF_PSYQ_LIB` and the retail executable, it also
+scans every row's retail bytes against the 4.3 objects (relocation-masked): same-name
+bodies, other-name full bodies of 16 bytes or more that start a library routine and
+whose calls reach the retail addresses of their SDK-scope callees, and library
+routines of 64 bytes or more inside a row all fail, and every whole PsyQ module
+placed in MAIN must lie in a PsyQ code range (223 do). Its one recorded exception is
+`CDPosToLong` 0x800C610C, a game-side copy of `CdPosToInt` (the library routine is
+linked separately at 0x800EDB24). Shorter or call-unverified matches (for example
+`EGSFrameUpdateNode` against `CdFlush`, both `jal` + `li a0` wrappers) are generic
+shapes, not identity.
 SDK library runs in link order (start-end exclusive, library, functions):
 
 ```text

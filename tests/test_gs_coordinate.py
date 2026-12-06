@@ -20,6 +20,7 @@ PATHS = ["native_layout", "xport_bridge", "xport_dispatch"]
 GB, GS = 0x80130000, 0x1000
 ENTRY = 0x800E90D4
 MANIFEST = json.loads((ROOT / "config/recovered_functions.json").read_text())
+PROTOTYPE_SHA256 = "9b4904648ff3fadbbab79d29b4109d139863b1dc7655d0a1f6171b5880fd8a62"
 
 
 def api(lib, name, args, result):
@@ -36,12 +37,13 @@ def original(version):
     prototype = version.startswith("prototype")
     image = exe_info(path)
     assert image["sha256"] == MANIFEST["prototype_exe_sha256" if prototype else "retail_exe_sha256"]
-    slot = next(row for row in json.loads((ROOT / "config/ps1_matching.json").read_text())["functions"]
+    # GsInitCoordinate2 is PsyQ LIBGS code credited in SDK scope (config/sdk_functions.json).
+    slot = next(row for row in json.loads((ROOT / "config/sdk_functions.json").read_text())["functions"]
                 if row["name"] == "GsInitCoordinate2")
-    entry = int(slot["prototype" if prototype else "address"], 16)
+    entry = 0x800E2D24 if prototype else int(slot["address"], 16)
     code = image["data"][entry - image["load"]:entry - image["load"] + 112]
-    assert len(code) == slot["prototype_size" if prototype else "size"] == 112
-    assert hashlib.sha256(code).hexdigest() == slot["prototype_target_sha256" if prototype else "target_sha256"]
+    assert len(code) == slot["size"] == 112
+    assert hashlib.sha256(code).hexdigest() == (PROTOTYPE_SHA256 if prototype else slot["target_sha256"])
     return entry, code, image["gp"], 0x80130208 if prototype else 0x80130110
 
 

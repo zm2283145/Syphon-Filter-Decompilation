@@ -847,10 +847,6 @@ void MovementGobjInitCAS(uint8_t *gobj, int32_t a, int32_t b, int32_t c, int32_t
     args[6] = (uint32_t)f;
     (void)sf_draft_call(0x8004A240u, 7u, args);
 }
-void SysStopAllSongs(void)
-{
-    (void)sf_draft_call(0x8006BF1Cu, 0u, NULL);
-}
 uint32_t SfLevelSetStringNoiseHost(uint16_t handle, uint8_t enabled)
 {
     uint32_t args[2] = {handle, enabled};
