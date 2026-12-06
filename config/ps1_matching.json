@@ -11216,6 +11216,255 @@
       "assembler_flags": [
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "sub_8001625C",
+      "address": "0x8001625C",
+      "size": 64,
+      "target_sha256": "c049f951c3c17054251b29a3265767480fbada6c38f090bd872840b8cabe8b52",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerRadioFlag"
+      ]
+    },
+    {
+      "name": "sub_8002EAF8",
+      "address": "0x8002EAF8",
+      "size": 64,
+      "target_sha256": "c5f841c46e2fd11fc2c3705dd58c1c9b121e6242082165d718fa9a3e86aff422",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_8002F568",
+      "address": "0x8002F568",
+      "size": 48,
+      "target_sha256": "a1e0dab66ecdff1ad6660f74b178b198e5c9a6b044c6bb45f38ebb07e1c52382",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_8002F598",
+      "address": "0x8002F598",
+      "size": 64,
+      "target_sha256": "d6b3a1ead855083a9dd41062538596a8490d5ac5a2e5160277996098a2fb9901",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_80031918",
+      "address": "0x80031918",
+      "size": 52,
+      "target_sha256": "2e58ddac6e0abb1681514451a313ac312c3d4c1aa2f3dfddcf225957b904bae0",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gExeTick"
+      ]
+    },
+    {
+      "name": "sub_8006D6E0",
+      "address": "0x8006D6E0",
+      "size": 40,
+      "target_sha256": "f91361016a9e8ddb5792f92b71c425ddc3c6809ccca090e543132816c8bba96b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSystemTick"
+      ]
+    },
+    {
+      "name": "SoundSeqCallback",
+      "address": "0x800C4B1C",
+      "size": 4500,
+      "target_sha256": "41f5e4525d7f16df85ffe5a7426525f9e20898e60d43f139f369b715ea3664ea",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "rodata": {
+        "address": "0x8001364C",
+        "size": 576,
+        "target_sha256": "37eb224fa1605ea0dacba6b18818655ad38580105c30b254e857f76de00c8edd"
+      }
+    },
+    {
+      "name": "SetSoundPan",
+      "address": "0x800C1CE0",
+      "size": 1132,
+      "target_sha256": "571afbfe57187fd1884d0a501169e029b78ad88574ff25f7c6f11e67ec5f578d",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--expand-div"
+      ]
+    },
+    {
+      "name": "iCobjHandleCollisionBox_RegisterBox",
+      "address": "0x80079228",
+      "size": 2120,
+      "target_sha256": "ebed176e2944f0b285fc020d832db61f46d2b5ca8cbd7c1ee9c77a4058430a6b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDisplayDraw",
+      "address": "0x800CA7FC",
+      "size": 1228,
+      "target_sha256": "2752e70e96da39361f974e484850401f3274cc52f015e19ede44e39a509d00af",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfByte_801165BB,gInfraredColor,SfWord_80116540,sf_multi_origin"
+      ]
+    },
+    {
+      "name": "TGTObjDispatch",
+      "address": "0x8002EB38",
+      "size": 2608,
+      "target_sha256": "db0aa512bcf25c5f792ff091529d70788650aee53d381368c42e3bcde725a93c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerOffset,gObjPlayer,gExeTick,gPlayerOnFireFlag"
+      ],
+      "rodata": {
+        "address": "0x80011370",
+        "size": 164,
+        "target_sha256": "0de038e3d601a9d0ddb12f2d66586870f254b91483efead1872f7ae3d64946d6",
+        "unowned_alignment_pad": {
+          "bytes": 4,
+          "reason": "gcc 2.7.2 pads the 41-entry jump table (164 bytes) to 8-byte alignment; retail places the next item at +164 (user decision 2026-12-06: unowned alignment pad accepted, credit stays at 164)"
+        }
+      }
+    },
+    {
+      "name": "EGSDeviceControllerVibrate",
+      "address": "0x800D85BC",
+      "size": 232,
+      "target_sha256": "63d813d01083c89692142fc0031e80afa9d72be6826274ae446b38a8b3e3dc8e",
+      "compiler": "gcc-2.7.2-psx",
+      "rodata": {
+        "address": "0x800138EC",
+        "size": 20,
+        "target_sha256": "ce5539ee266850b471d09f200d403d93386f986511128f12100a27a93a234b0a",
+        "unowned_alignment_pad": {
+          "bytes": 4,
+          "reason": "gcc 2.7.2 pads the 5-entry jump table (20 bytes) to 8-byte alignment; retail places the next item at +20 (user decision 2026-12-06: unowned alignment pad accepted, credit stays at 20)"
+        }
+      },
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_80014D24",
+      "address": "0x80014D24",
+      "size": 72,
+      "target_sha256": "e297c01cd9cc4d085a738d47c3bdca9a599e4d2f03c0e2f0cda71664bee8cebb",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfByte_801163B1"
+      ]
+    },
+    {
+      "name": "ValidateHMD",
+      "address": "0x80016A14",
+      "size": 68,
+      "target_sha256": "6ee1a307868cd0e4d4c630605b557da589300df7a459367e3f8bac3c5c4bdf05",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo"
+      ]
+    },
+    {
+      "name": "sub_80017844",
+      "address": "0x80017844",
+      "size": 76,
+      "target_sha256": "87637c40f5b19cd2d1eefacfdb10429adb7069ccdf0d9995f55f59ae291c948f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_8002E344",
+      "address": "0x8002E344",
+      "size": 76,
+      "target_sha256": "5359e6cab50ac94fe36dd70e93536a0bd03b5e51a3f35379ef04f115924177c8",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_80034734",
+      "address": "0x80034734",
+      "size": 72,
+      "target_sha256": "09311913745b93fb62efff9ea0360a4f75fa8fe42bf28b690c3bd9ac67c735af",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_8006C0E8",
+      "address": "0x8006C0E8",
+      "size": 68,
+      "target_sha256": "2efbcef6f584fe0e566da8b929f21aeed1bced5fd9acd7b27d5744031e674d48",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_80020B70",
+      "address": "0x80020B70",
+      "size": 80,
+      "target_sha256": "496008e14e3c16e59e4f37df8f9766f651621af0b68e6b4cb7468210f75d26f5",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "JoystickGobjIsInPureStrafe",
+      "address": "0x8003559C",
+      "size": 80,
+      "target_sha256": "6bb417b0a3a9e22459f34b8fe1fe820897a80e761e0ae2c84bbd6a8d0716f36e",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gCASJoystickGobjID,SfWord_8010BCA0"
+      ]
     }
   ],
   "external_functions": [
@@ -11314,12 +11563,6 @@
       "address": "0x800E3D80",
       "status": "unverified dependency",
       "identity_evidence": "SIPHON.MAP PClseek (PsyQ LIBSN; first routine of the SDK range in agents/_claims/SDK-RANGES.txt)"
-    },
-    {
-      "name": "ValidateHMD",
-      "address": "0x80016A14",
-      "status": "unverified dependency",
-      "identity_evidence": "SF2/SF3 SYPHON.MAP ValidateHMD (no SIPHON.MAP entry); called by EGSDisplayHMDCache with an HMD id (main-b)"
     },
     {
       "name": "OuterProduct12",
@@ -11440,12 +11683,6 @@
       "address": "0x800DD290",
       "status": "unverified dependency",
       "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
-    },
-    {
-      "name": "EGSDisplayDraw",
-      "address": "0x800CA7FC",
-      "status": "unverified dependency",
-      "identity_evidence": "Prototype SIPHON.MAP EGSDisplayDraw (0x800C50B0) is the paired prototype call target of EGSDeviceRender (main-b); callee body not reconstructed"
     },
     {
       "name": "EGSDisplayQueueInterrupt",
@@ -11810,12 +12047,6 @@
     {
       "name": "EGSDisplayHAStart3",
       "address": "0x800CB7B0",
-      "status": "unverified dependency",
-      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
-    },
-    {
-      "name": "SoundSeqCallback",
-      "address": "0x800C4B1C",
       "status": "unverified dependency",
       "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
     },
@@ -12308,11 +12539,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "JoystickGobjIsInPureStrafe",
-      "address": "0x8003559C",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "GobjLOSLoop",
       "address": "0x80077FD8",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -12430,11 +12656,6 @@
     {
       "name": "iSndCalcVolPan",
       "address": "0x8006B90C",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "SetSoundPan",
-      "address": "0x800C1CE0",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
@@ -12854,12 +13075,6 @@
       "status": "Reference from the line-of-sight box-face helper. The counterpart in the prototype calls this SIPHON.MAP routine with the ray, face, and two outputs."
     },
     {
-      "name": "EGSDeviceControllerVibrate",
-      "address": "0x800D85BC",
-      "prototype": "0x800D1E04",
-      "status": "SIPHON.MAP callee corroborated by the SysHalt call path and corresponding prototype body."
-    },
-    {
       "name": "SysStopAllSongs",
       "address": "0x8006BF1C",
       "prototype": "0x8006A93C",
@@ -13227,10 +13442,6 @@
       "address": "0x800924D0"
     },
     {
-      "name": "sub_80014D24",
-      "address": "0x80014D24"
-    },
-    {
       "name": "sub_800CB250",
       "address": "0x800CB250"
     },
@@ -13265,10 +13476,6 @@
     {
       "name": "sub_80024190",
       "address": "0x80024190"
-    },
-    {
-      "name": "sub_80031918",
-      "address": "0x80031918"
     },
     {
       "name": "OuterProduct0",
@@ -13497,6 +13704,102 @@
       "address": "0x80051878",
       "status": "unverified dependency",
       "identity_evidence": "Prototype MAP name ParticleGlassPoint (prototype 0x800522F4); retail address binding only: the callee at the same call site of iDamageShowParticle kind 10, same arguments as the prototype call"
+    },
+    {
+      "name": "SsChannelMute",
+      "address": "0x800F27A4",
+      "status": "unverified dependency",
+      "identity_evidence": "Call target of SoundSeqCallback (PsyQ/prototype MAP name), address binding only"
+    },
+    {
+      "name": "GetPanChange",
+      "address": "0x800C3754",
+      "status": "unverified dependency",
+      "identity_evidence": "Call target of SetSoundPan (PsyQ/prototype MAP name), address binding only"
+    },
+    {
+      "name": "GsSwapDispBuff",
+      "address": "0x800E9024",
+      "status": "unverified dependency",
+      "identity_evidence": "Call target of EGSDisplayDraw (PsyQ/prototype MAP name), address binding only"
+    },
+    {
+      "name": "GetDispEnv",
+      "address": "0x800E5D28",
+      "status": "unverified dependency",
+      "identity_evidence": "Call target of EGSDisplayDraw (PsyQ/prototype MAP name), address binding only"
+    },
+    {
+      "name": "SetDrawArea",
+      "address": "0x800E5DC4",
+      "status": "unverified dependency",
+      "identity_evidence": "Call target of EGSDisplayDraw (PsyQ/prototype MAP name), address binding only"
+    },
+    {
+      "name": "AddPrim",
+      "address": "0x800E7F54",
+      "status": "unverified dependency",
+      "identity_evidence": "Call target of EGSDisplayDraw (PsyQ/prototype MAP name), address binding only"
+    },
+    {
+      "name": "GsSortBoxFill",
+      "address": "0x800E81D4",
+      "status": "unverified dependency",
+      "identity_evidence": "Call target of EGSDisplayDraw (PsyQ/prototype MAP name), address binding only"
+    },
+    {
+      "name": "SetDispMask",
+      "address": "0x800E4F68",
+      "status": "unverified dependency",
+      "identity_evidence": "Call target of EGSDisplayDraw (PsyQ/prototype MAP name), address binding only"
+    },
+    {
+      "name": "sub_800E9C14",
+      "address": "0x800E9C14",
+      "status": "unverified dependency",
+      "identity_evidence": "Authored name; retail address binding only: call target of EGSDisplayDraw"
+    },
+    {
+      "name": "sub_8002DEB8",
+      "address": "0x8002DEB8",
+      "status": "unverified dependency",
+      "identity_evidence": "Authored name; retail address binding only: call target of TGTObjDispatch"
+    },
+    {
+      "name": "sub_8002E230",
+      "address": "0x8002E230",
+      "status": "unverified dependency",
+      "identity_evidence": "Authored name; retail address binding only: call target of TGTObjDispatch"
+    },
+    {
+      "name": "sub_8002E55C",
+      "address": "0x8002E55C",
+      "status": "unverified dependency",
+      "identity_evidence": "Authored name; retail address binding only: call target of TGTObjDispatch"
+    },
+    {
+      "name": "sub_8002E6F4",
+      "address": "0x8002E6F4",
+      "status": "unverified dependency",
+      "identity_evidence": "Authored name; retail address binding only: call target of TGTObjDispatch"
+    },
+    {
+      "name": "sub_8006A330",
+      "address": "0x8006A330",
+      "status": "unverified dependency",
+      "identity_evidence": "Authored name; retail address binding only: call target of TGTObjDispatch"
+    },
+    {
+      "name": "sub_800CA780",
+      "address": "0x800CA780",
+      "status": "unverified dependency",
+      "identity_evidence": "Authored name; retail address binding only (match-main): called by sub_80017844 as (1, 8, LevelDoRestart), queues a callback"
+    },
+    {
+      "name": "sub_800208F4",
+      "address": "0x800208F4",
+      "status": "unverified dependency",
+      "identity_evidence": "Authored name; retail address binding only (match-main): entry provider called by sub_80020B70"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -19360,6 +19663,279 @@
       "size": 2,
       "access_width": 2,
       "identity_evidence": "gp+2828 half: pane texture span v stored in ParticleGlassPaneWall (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_80116648",
+      "address": "0x80116648",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): word cleared by sub_8002F568",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_8011664C",
+      "address": "0x8011664C",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): word set to -1 by sub_8002F568",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_80116650",
+      "address": "0x80116650",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): word cleared by sub_8002F568",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_80116654",
+      "address": "0x80116654",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): bit mask cleared by sub_8002F568 and scanned by sub_8002F598",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_80116925",
+      "address": "0x80116925",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): byte flag set to 1 by sub_8002F568",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_80116808",
+      "address": "0x80116808",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): excite-song start tick stored by sub_8006D6E0",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_8011680C",
+      "address": "0x8011680C",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): excite-song delay (60) stored by sub_8006D6E0",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_80116818",
+      "address": "0x80116818",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): excite-song flag cleared by sub_8006D6E0",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_8010DF8C",
+      "address": "0x8010DF8C",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored address view used by SoundSeqCallback",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_8010DFAC",
+      "address": "0x8010DFAC",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored address view used by SoundSeqCallback",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_8010DFCC",
+      "address": "0x8010DFCC",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored address view used by SoundSeqCallback",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_8010DFEC",
+      "address": "0x8010DFEC",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored address view used by SoundSeqCallback",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_80116422",
+      "address": "0x80116422",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored address view used by SoundSeqCallback",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_80116423",
+      "address": "0x80116423",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored address view used by SoundSeqCallback",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_80116860",
+      "address": "0x80116860",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored address view used by SoundSeqCallback",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfData_80121FE8",
+      "address": "0x80121FE8",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored address view used by SoundSeqCallback",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfData_80134238",
+      "address": "0x80134238",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored address view used by SoundSeqCallback",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHalf_80116420",
+      "address": "0x80116420",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Authored address view used by SoundSeqCallback",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_8010DF0C",
+      "address": "0x8010DF0C",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored address view used by SoundSeqCallback",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "mCollisionBoxVertices",
+      "address": "0x8012CA90",
+      "size": 640,
+      "identity_evidence": "SCUS-94362 demo MAP name (sha256 a53e94af...853c), aligned by role in iCobjHandleCollisionBox_RegisterBox; retail address differs from the demo; extent is an access-view assumption",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "mCollisionBoxFaceFlags",
+      "address": "0x8012D648",
+      "size": 60,
+      "identity_evidence": "SCUS-94362 demo MAP name (sha256 a53e94af...853c), aligned by role in iCobjHandleCollisionBox_RegisterBox; retail address differs from the demo; extent is an access-view assumption",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "mCollisionBoxFaces",
+      "address": "0x80130238",
+      "size": 2640,
+      "identity_evidence": "SCUS-94362 demo MAP name (sha256 a53e94af...853c), aligned by role in iCobjHandleCollisionBox_RegisterBox; retail address differs from the demo; extent is an access-view assumption",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfOvlEntry_8013E578",
+      "address": "0x8013E578",
+      "size": 4,
+      "identity_evidence": "Authored name; overlay code outside the main text called by EGSDisplayDraw, bound as a symbol",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_801165BB",
+      "address": "0x801165BB",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored address view used by EGSDisplayDraw",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfData_80122400",
+      "address": "0x80122400",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored address view used by EGSDisplayDraw",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_80116540",
+      "address": "0x80116540",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored address view used by EGSDisplayDraw",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfOvlEntry_801468D8",
+      "address": "0x801468D8",
+      "size": 4,
+      "identity_evidence": "Authored name; overlay code outside the main text called by TGTObjDispatch, bound as a symbol",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfOvlEntry_80146958",
+      "address": "0x80146958",
+      "size": 4,
+      "identity_evidence": "Authored name; overlay code outside the main text called by TGTObjDispatch, bound as a symbol",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfOvlEntry_80150C64",
+      "address": "0x80150C64",
+      "size": 4,
+      "identity_evidence": "Authored name; overlay code outside the main text called by TGTObjDispatch, bound as a symbol",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_80116B70",
+      "address": "0x80116B70",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored address view used by TGTObjDispatch",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_80116888",
+      "address": "0x80116888",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored address view used by EGSDeviceControllerVibrate",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_80116889",
+      "address": "0x80116889",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored address view used by EGSDeviceControllerVibrate",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_801163B1",
+      "address": "0x801163B1",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): byte cleared by sub_80014D24 when the level is set",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_80115CCA",
+      "address": "0x80115CCA",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): one-shot restart latch of sub_80017844 (gp-relative)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfData_80119398",
+      "address": "0x80119398",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): list head passed to EGSListRemove by sub_80020B70 (address only)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_8010BCA0",
+      "address": "0x8010BCA0",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): joystick sub-mode word tested by JoystickGobjIsInPureStrafe",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

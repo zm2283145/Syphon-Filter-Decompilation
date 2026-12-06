@@ -27,8 +27,6 @@ SF_TEST_EXPORT uint32_t sf_test_main_b_calls(void) { return main_b_calls; }
 int32_t DrawSync(int32_t mode) { (void)mode; main_b_calls++; return 0; }
 void PadStopCom(void) { main_b_calls++; }
 void SsUtSetReverbDepth(int16_t left, int16_t right) { (void)left; (void)right; main_b_calls++; }
-void SoundSeqCallback(int32_t a, int32_t b, int32_t c) { (void)a; (void)b; (void)c; main_b_calls++; }
-void EGSDisplayDraw(void) { main_b_calls++; }
 /* Host-side SDK dependencies for the retail box corner calculation. */
 SfRotAngles *ApplyMatrixSV(SfMatrix32 *matrix, SfRotAngles *input, SfRotAngles *output)
 {
@@ -114,7 +112,6 @@ int16_t gHMDVertTriplets;
 void *gSortInfo[1];
 int16_t gMaxPackets;
 uint8_t sfPacketAreaReady;
-uint8_t ValidateHMD(int32_t id) { (void)id; main_b_calls++; return 1; }
 const char SfEgsdispSourceFile[12] = "s/egsdisp.c";
 uint8_t gControllerInfo[480];
 const char SfEgsdevSourceFile[12] = "s/egsdev.c";
@@ -631,7 +628,6 @@ uint8_t SfByte_80116B7C;
 int32_t SfWord_80127DA0;
 void sub_80046A74(void *obj, int32_t arg) { (void)obj; (void)arg; main_b_calls++; }
 void sub_80024190(int32_t on) { (void)on; main_b_calls++; }
-void sub_80031918(void *target) { (void)target; main_b_calls++; }
 
 /* Round 35 stand-ins */
 #ifdef SF_PROTOTYPE_19981111
@@ -693,7 +689,6 @@ int32_t SfWord_801160D0;
 int16_t SfHalf_801160D4;
 int32_t SfWord_80116828;
 void sub_800924D0(void) {}
-void sub_80014D24(int32_t level) { (void)level; }
 int32_t sub_800CB250(int32_t a0, void *params, int32_t a2, void *view, int32_t a4, int32_t a5, int32_t a6, void **camera) { (void)a0; (void)params; (void)a2; (void)view; (void)a4; (void)a5; (void)a6; (void)camera; return 0; }
 void sub_800848D4(uint8_t *sprites, int32_t count) { (void)sprites; (void)count; }
 /* Round 30 stand-ins */
@@ -851,3 +846,57 @@ void sub_800520B0(void *particle, void *pos, void *edge, void *center, int32_t p
 int32_t sub_80052448(int32_t extent) { main_b_calls++; return extent; }
 void ParticleGlassPaneCeiling(int32_t id, int32_t gobjId, void *min, void *max) { (void)id; (void)gobjId; (void)min; (void)max; main_b_calls++; }
 void ParticleGlassPoint(int32_t id, int32_t gobjId, void *point) { (void)id; (void)gobjId; (void)point; main_b_calls++; }
+int32_t SfWord_80116648;
+int32_t SfWord_8011664C;
+int32_t SfWord_80116650;
+int32_t SfWord_80116654;
+uint8_t SfByte_80116925;
+int32_t SfWord_80116808;
+int32_t SfWord_8011680C;
+uint8_t SfByte_80116818;
+
+/* SF1 publisher header batch (2026-12-06): host stand-ins for SoundSeqCallback, SetSoundPan, RegisterBox,
+ * EGSDisplayDraw and TGTObjDispatch. Address views are inert byte storage; callees only count calls. */
+uint8_t mCollisionBoxVertices[640];
+uint8_t mCollisionBoxFaceFlags[60];
+uint8_t mCollisionBoxFaces[2640];
+uint8_t SfByte_8010DF8C[256];
+uint8_t SfByte_8010DFAC[256];
+uint8_t SfByte_8010DFCC[256];
+uint8_t SfByte_8010DFEC[256];
+uint8_t SfByte_80116422[256];
+uint8_t SfByte_80116423[256];
+uint8_t SfByte_801165BB[256];
+uint8_t SfByte_80116860[256];
+uint8_t SfByte_80116B70[256];
+uint8_t SfData_80121FE8[256];
+uint8_t SfData_80122400[256];
+uint8_t SfData_80134238[256];
+uint8_t SfHalf_80116420[256];
+uint8_t SfOvlEntry_8013E578[256];
+uint8_t SfOvlEntry_801468D8[256];
+uint8_t SfOvlEntry_80146958[256];
+uint8_t SfOvlEntry_80150C64[256];
+uint8_t SfWord_8010DF0C[256];
+uint8_t SfWord_80116540[256];
+int32_t AddPrim(void) { main_b_calls++; return 0; }
+int32_t EGSDeviceProtectedCall(void) { main_b_calls++; return 0; }
+int32_t GetDispEnv(void) { main_b_calls++; return 0; }
+int32_t GetPanChange(void) { main_b_calls++; return 0; }
+int32_t GsSortBoxFill(void) { main_b_calls++; return 0; }
+int32_t GsSwapDispBuff(void) { main_b_calls++; return 0; }
+int32_t SetDispMask(void) { main_b_calls++; return 0; }
+int32_t SetDrawArea(void) { main_b_calls++; return 0; }
+int32_t SsChannelMute(void) { main_b_calls++; return 0; }
+int32_t sub_8002DEB8(void) { main_b_calls++; return 0; }
+int32_t sub_8002E230(void) { main_b_calls++; return 0; }
+int32_t sub_8002E55C(void) { main_b_calls++; return 0; }
+int32_t sub_8002E6F4(void) { main_b_calls++; return 0; }
+int32_t sub_8006A330(void) { main_b_calls++; return 0; }
+int32_t sub_800E9C14(void) { main_b_calls++; return 0; }
+uint8_t SfByte_801163B1;
+uint8_t SfByte_80115CCA;
+void sub_800CA780(int32_t a, int32_t b, void (*callback)(void)) { (void)a; (void)b; (void)callback; main_b_calls++; }
+uint32_t SfData_80119398[1];
+int32_t SfWord_8010BCA0;
+int32_t **sub_800208F4(void) { main_b_calls++; return 0; }

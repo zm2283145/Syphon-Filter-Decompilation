@@ -319,12 +319,6 @@ void FriendlyInit(void)
 {
     (void)sf_draft_call(0x80087B10u, 0u, 0);
 }
-int32_t JoystickGobjIsInPureStrafe(void * a0)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    return (int32_t)(uintptr_t)sf_draft_call(0x8003559Cu, 1u, args);
-}
 void GobjLOSLoop(void * a0, int32_t a1, int32_t a2)
 {
     uint32_t args[3];
@@ -459,16 +453,6 @@ void iSndCalcVolPan(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int16_t * a4
     args[4] = (uint32_t)(uintptr_t)a4;
     args[5] = (uint32_t)(uintptr_t)a5;
     (void)sf_draft_call(0x8006B90Cu, 6u, args);
-}
-void SetSoundPan(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4)
-{
-    uint32_t args[5];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    args[3] = (uint32_t)(uintptr_t)a3;
-    args[4] = (uint32_t)(uintptr_t)a4;
-    (void)sf_draft_call(0x800C1CE0u, 5u, args);
 }
 void SetSoundVol(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4)
 {
@@ -892,14 +876,6 @@ void MovementGobjInitCAS(uint8_t *gobj, int32_t a, int32_t b, int32_t c, int32_t
     args[5] = (uint32_t)e;
     args[6] = (uint32_t)f;
     (void)sf_draft_call(0x8004A240u, 7u, args);
-}
-void EGSDeviceControllerVibrate(int32_t port, int32_t small, int32_t large)
-{
-    uint32_t args[3];
-    args[0] = (uint32_t)port;
-    args[1] = (uint32_t)small;
-    args[2] = (uint32_t)large;
-    (void)sf_draft_call(0x800D85BCu, 3u, args);
 }
 void SysStopAllSongs(void)
 {

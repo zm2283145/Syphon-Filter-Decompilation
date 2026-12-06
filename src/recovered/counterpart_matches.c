@@ -14002,3 +14002,292 @@ uint8_t *ParticleGlassPaneWall(int32_t shooter, uint8_t *obj, int32_t *min, int3
 #undef SF_PANE_FIXED
 #undef SF_PANE_POOL
 }
+
+/* 0x800C1CE0: SetSoundPan (prototype MAP name). Sets or ramps the pan of a sound-table entry: immediately for keyed voices through SsUtSetDetVVol, or as a timed sound event (GetPanChange/NewSoundEvent). Takes int16 sound/pan/duration/mode as retail does (shared header updated). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void SetSoundPan(int32_t block_arg, int16_t snd_arg, int16_t pan_arg, int16_t dir_arg, int16_t time_arg)
+{
+#ifdef SF_PS1_MATCHING
+#define SF_SSP_ABS(x) __builtin_abs(x)
+#else
+#define SF_SSP_ABS(x) abs(x)
+#endif
+    typedef struct SfPanEntry {
+        uint16_t flags;
+        uint8_t vab;
+        uint8_t kind;
+        uint8_t pad_04;
+        uint8_t prog;
+        uint8_t pad_06[3];
+        uint8_t vol;
+        int16_t pan;
+        uint8_t pad_0c[2];
+        uint16_t def_pan;
+        int8_t voices;
+        uint8_t pad_11;
+        uint8_t mode;
+        uint8_t pad_13;
+        int32_t voice_field;
+    } SfPanEntry;
+    typedef struct SfPanEvent {
+        uint8_t pad_00[8];
+        int16_t count;
+        int16_t step;
+        int16_t reload;
+        int16_t counted;
+        int16_t value;
+        int16_t delta;
+    } SfPanEvent;
+    typedef struct SfPanBlock { uint8_t pad_00[4]; SfPanEntry *sounds; uint8_t pad_08[4]; uint8_t count; } SfPanBlock;
+    extern int16_t GetPanChange(int16_t dir, int16_t from, int16_t to);
+    SfPanEntry *sounds;
+    SfPanEvent *ev;
+    int16_t left, right;
+    int16_t vl, vr;
+    int16_t i;
+    int16_t change;
+    int16_t voice;
+    int16_t snd = (int16_t)snd_arg;
+    int32_t type;
+    if (snd != -1 && ((SfPanBlock *)(uintptr_t)block_arg)->count - 1 >= snd) {
+        sounds = ((SfPanBlock *)(uintptr_t)block_arg)->sounds;
+        if ((int16_t)pan_arg == -1)
+            pan_arg = sounds[snd].def_pan;
+        type = sounds[snd].flags & 0x1F;
+        if (type == 11) {
+            for (i = 0; i < sounds[snd].prog; i++) {
+                if (sounds[i + snd + 1].voices == -1)
+                    SetSoundPan(block_arg, snd_arg + (int16_t)(i + 1), (int16_t)pan_arg, 1, 0);
+            }
+        } else {
+            switch (type) {
+            case 0:
+            case 14:
+                sounds[(int16_t)snd_arg].pan = pan_arg;
+                break;
+            case 1:
+                if (sounds[snd].voices == -1) {
+                    sounds[snd].pan = pan_arg;
+                    return;
+                }
+                if ((int16_t)time_arg == 0) {
+                    sounds[snd].pan = pan_arg;
+                    sub_800C34C0(sounds[snd].vol, (int16_t)pan_arg, &left, &right, sounds[snd].mode);
+                    for (i = 0; i < sounds[snd].voices; i++) {
+                        voice = (int16_t)GetVoiceFromField(sounds[snd].voice_field, i);
+                        GetVoiceVolume(gVabBlock[sounds[snd].vab], sounds[snd].prog, i, left, right, &vl, &vr);
+                        SsUtSetDetVVol(voice, vl, vr);
+                    }
+                } else {
+                    change = GetPanChange((int16_t)dir_arg, sounds[snd].pan, (int16_t)pan_arg);
+                    if (change != 0) {
+                        ev = (SfPanEvent *)(void *)NewSoundEvent(3, block_arg, snd);
+                        if (SF_SSP_ABS(change) < (int16_t)time_arg) {
+                            ev->step = dir_arg;
+                            ev->count = SF_SSP_ABS((int16_t)time_arg / change);
+                            ev->counted = 1;
+                            ev->reload = ev->count;
+                        } else {
+                            ev->step = change / (int16_t)time_arg;
+                            ev->counted = 0;
+                        }
+                        ev->value = pan_arg;
+                        ev->delta = -change;
+                    }
+                }
+                break;
+            case 2:
+                if (sounds[snd].kind != 99 && (int16_t)pan_arg != sounds[snd].pan) {
+                    change = GetPanChange((int16_t)dir_arg, sounds[snd].pan, (int16_t)pan_arg);
+                    ev = (SfPanEvent *)(void *)NewSoundEvent(2, block_arg, snd);
+                    if ((int16_t)time_arg > SF_SSP_ABS(change)) {
+                        ev->step = dir_arg;
+                        ev->count = SF_SSP_ABS((int16_t)time_arg / change);
+                        ev->counted = 1;
+                        ev->reload = ev->count;
+                    } else if ((int16_t)time_arg != 0) {
+                        ev->step = change / (int16_t)time_arg;
+                        ev->counted = 0;
+                    }
+                    ev->value = pan_arg;
+                    ev->delta = -change;
+                }
+                break;
+            }
+        }
+    }
+#undef SF_SSP_ABS
+}
+
+/* 0x80079228: iCobjHandleCollisionBox_RegisterBox (prototype MAP name). Builds collision box `box` for a game object: flips the model bounds into world Y, projects the min/max extents onto the frame matrix axes with EGSMathFIXMul, writes the eight corner vertices and the six face normals (negated for the near face), stamps each face pad with the owner id (bits 4..13) and sets or clears bit 14 from the retail-only `solid` argument, then clears each face flag and adds the face to the owner with AddFaceToFaceList. The table names mCollisionBoxVertices, mCollisionBoxFaceFlags and mCollisionBoxFaces come from the SCUS-94362 demo MAP (sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c), aligned by role; their retail addresses differ. The owner and bit helpers (SfCobjBoxSetOwner, SfCobjBitSet, SfCobjBitClear in main_b.h) are inlined as retail does. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+int32_t iCobjHandleCollisionBox_RegisterBox(uint8_t *gobj_view, uint8_t *owner, int32_t box, uint8_t solid)
+{
+    typedef struct SfRbVec {
+        int32_t x;
+        int32_t y;
+        int32_t z;
+        int32_t pad;
+    } SfRbVec;
+    typedef struct SfRbSVec {
+        int16_t x;
+        int16_t y;
+        int16_t z;
+        uint16_t pad;
+    } SfRbSVec;
+    typedef struct SfRbMatrix {
+        int16_t m[3][3];
+        int16_t pad;
+        int32_t t[3];
+    } SfRbMatrix;
+    typedef struct SfRbBounds {
+        SfRbVec min;
+        SfRbVec max;
+    } SfRbBounds;
+    typedef struct SfRbAnim {
+        uint8_t pad00[12];
+        SfRbMatrix *frame;
+        SfRbBounds *model;
+    } SfRbAnim;
+    typedef struct SfRbGobj {
+        int16_t pad00;
+        int16_t id;
+        int32_t pad04;
+        SfRbAnim *anim;
+    } SfRbGobj;
+    typedef struct SfRbFace {
+        uint8_t head[20];
+        SfRbSVec normal;
+        uint8_t tail[16];
+    } SfRbFace;
+#define SF_RB_PUT3(v, ax, ay, az) (v)->x = (ax), (v)->y = (ay), (v)->z = (az)
+#define SF_RB_ADD3(v, d) (v)->x += (d)->x, (v)->y += (d)->y, (v)->z += (d)->z
+    extern SfRbSVec mCollisionBoxVertices[][2][2][2];
+    extern uint8_t mCollisionBoxFaceFlags[][3][2];
+    extern SfRbFace mCollisionBoxFaces[][3][2];
+    extern int32_t AddFaceToFaceList(uint32_t object, uint32_t node);
+    SfRbGobj *gobj = (SfRbGobj *)gobj_view;
+    SfRbBounds bounds;
+    SfRbMatrix m;
+    SfRbVec axis[3];
+    SfRbVec min_proj[3];
+    SfRbVec max_proj[3];
+    SfRbVec corner;
+    SfRbVec delta[3];
+    SfRbVec *axis_ptr[3];
+    int32_t t;
+    int32_t i;
+    int32_t j;
+    int32_t k;
+    int32_t a;
+    int32_t s;
+
+    bounds = *gobj->anim->model;
+    t = bounds.min.y;
+    bounds.min.y = bounds.max.y;
+    bounds.max.y = t;
+    bounds.min.y = -bounds.min.y;
+    bounds.max.y = -bounds.max.y;
+    m.m[0][0] = gobj->anim->frame->m[0][0];
+    m.m[0][1] = -gobj->anim->frame->m[0][1];
+    m.m[0][2] = gobj->anim->frame->m[0][2];
+    m.m[1][0] = -gobj->anim->frame->m[1][0];
+    m.m[1][1] = gobj->anim->frame->m[1][1];
+    m.m[1][2] = -gobj->anim->frame->m[1][2];
+    m.m[2][0] = gobj->anim->frame->m[2][0];
+    m.m[2][1] = -gobj->anim->frame->m[2][1];
+    m.m[2][2] = gobj->anim->frame->m[2][2];
+    m.t[0] = gobj->anim->frame->t[0];
+    m.t[1] = -gobj->anim->frame->t[1];
+    m.t[2] = gobj->anim->frame->t[2];
+    axis[0].x = m.m[0][0];
+    axis[0].y = m.m[1][0];
+    axis[0].z = m.m[2][0];
+    axis[1].x = m.m[0][1];
+    axis[1].y = m.m[1][1];
+    axis[1].z = m.m[2][1];
+    axis[2].x = m.m[0][2];
+    axis[2].y = m.m[1][2];
+    axis[2].z = m.m[2][2];
+    min_proj[0].x = EGSMathFIXMul(axis[0].x, bounds.min.x);
+    min_proj[0].y = EGSMathFIXMul(axis[0].y, bounds.min.x);
+    min_proj[0].z = EGSMathFIXMul(axis[0].z, bounds.min.x);
+    min_proj[1].x = EGSMathFIXMul(axis[1].x, bounds.min.y);
+    min_proj[1].y = EGSMathFIXMul(axis[1].y, bounds.min.y);
+    min_proj[1].z = EGSMathFIXMul(axis[1].z, bounds.min.y);
+    min_proj[2].x = EGSMathFIXMul(axis[2].x, bounds.min.z);
+    min_proj[2].y = EGSMathFIXMul(axis[2].y, bounds.min.z);
+    min_proj[2].z = EGSMathFIXMul(axis[2].z, bounds.min.z);
+    max_proj[0].x = EGSMathFIXMul(axis[0].x, bounds.max.x);
+    max_proj[0].y = EGSMathFIXMul(axis[0].y, bounds.max.x);
+    max_proj[0].z = EGSMathFIXMul(axis[0].z, bounds.max.x);
+    max_proj[1].x = EGSMathFIXMul(axis[1].x, bounds.max.y);
+    max_proj[1].y = EGSMathFIXMul(axis[1].y, bounds.max.y);
+    max_proj[1].z = EGSMathFIXMul(axis[1].z, bounds.max.y);
+    max_proj[2].x = EGSMathFIXMul(axis[2].x, bounds.max.z);
+    max_proj[2].y = EGSMathFIXMul(axis[2].y, bounds.max.z);
+    max_proj[2].z = EGSMathFIXMul(axis[2].z, bounds.max.z);
+    corner.x = m.t[0];
+    corner.y = m.t[1];
+    corner.z = m.t[2];
+    corner.x += min_proj[0].x;
+    corner.y += min_proj[0].y;
+    corner.z += min_proj[0].z;
+    corner.x += min_proj[1].x;
+    corner.y += min_proj[1].y;
+    corner.z += min_proj[1].z;
+    corner.x += min_proj[2].x;
+    corner.y += min_proj[2].y;
+    corner.z += min_proj[2].z;
+    delta[0].x = max_proj[0].x - min_proj[0].x;
+    delta[0].y = max_proj[0].y - min_proj[0].y;
+    delta[0].z = max_proj[0].z - min_proj[0].z;
+    delta[1].x = max_proj[1].x - min_proj[1].x;
+    delta[1].y = max_proj[1].y - min_proj[1].y;
+    delta[1].z = max_proj[1].z - min_proj[1].z;
+    delta[2].x = max_proj[2].x - min_proj[2].x;
+    delta[2].y = max_proj[2].y - min_proj[2].y;
+    delta[2].z = max_proj[2].z - min_proj[2].z;
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < 2; j++) {
+            for (k = 0; k < 2; k++) {
+                SF_RB_PUT3(&mCollisionBoxVertices[box][i][j][k], corner.x, corner.y, corner.z);
+                if (i == 1) {
+                    SF_RB_ADD3(&mCollisionBoxVertices[box][i][j][k], &delta[0]);
+                }
+                if (j == 1) {
+                    SF_RB_ADD3(&mCollisionBoxVertices[box][i][j][k], &delta[1]);
+                }
+                if (k == 1) {
+                    SF_RB_ADD3(&mCollisionBoxVertices[box][i][j][k], &delta[2]);
+                }
+            }
+        }
+    }
+    axis_ptr[0] = &axis[0];
+    axis_ptr[1] = &axis[1];
+    axis_ptr[2] = &axis[2];
+    for (a = 0; a < 3; a++) {
+        for (s = 0; s < 2; s++) {
+            if (s == 0) {
+                SF_RB_PUT3(&mCollisionBoxFaces[box][a][0].normal, -axis_ptr[a]->x, -axis_ptr[a]->y, -axis_ptr[a]->z);
+            } else {
+                SF_RB_PUT3(&mCollisionBoxFaces[box][a][s].normal, axis_ptr[a]->x, axis_ptr[a]->y, axis_ptr[a]->z);
+            }
+            mCollisionBoxFaces[box][a][s].normal.pad = 0;
+            SfCobjBoxSetOwner(&mCollisionBoxFaces[box][a][s].normal.pad, gobj->id + 1);
+            if (solid) {
+                SfCobjBitSet(&mCollisionBoxFaces[box][a][s].normal.pad, 14);
+            } else {
+                SfCobjBitClear(&mCollisionBoxFaces[box][a][s].normal.pad, 14);
+            }
+        }
+    }
+    for (a = 0; a < 3; a++) {
+        for (s = 0; s < 2; s++) {
+            mCollisionBoxFaceFlags[box][a][s] = 0;
+            AddFaceToFaceList((uint32_t)(uintptr_t)owner, (uint32_t)(uintptr_t)&mCollisionBoxFaces[box][a][s]);
+        }
+    }
+    return 1;
+#undef SF_RB_PUT3
+#undef SF_RB_ADD3
+}
