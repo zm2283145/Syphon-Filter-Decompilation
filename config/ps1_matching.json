@@ -12647,6 +12647,70 @@
         "--dont-force-G0"
       ],
       "prototype": "0x800D37F0"
+    },
+    {
+      "name": "ParticleGlassPaneCeiling",
+      "address": "0x80052EF8",
+      "size": 1992,
+      "target_sha256": "97c27fffbcf3bd1791aedc55850aa1176b679cd32a8bb0605cdbf8737c926aba",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo"
+      ],
+      "prototype": "0x80053820"
+    },
+    {
+      "name": "NPCGenerate",
+      "address": "0x8005F58C",
+      "size": 680,
+      "target_sha256": "baa04de76a6c05517225f09aaa808fe40483e11372b17ce9816e846daa696f1b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gExeTick,generatorInfo,gLevData,gameObjectsInfo,gSysInfo,chopperPos,gCamera"
+      ],
+      "prototype": "0x800602D8"
+    },
+    {
+      "name": "sub_800DEC7C",
+      "address": "0x800DEC7C",
+      "size": 176,
+      "target_sha256": "a56d6b76b6a413fb6f66bcc87e2e7737a921bc5a4dc55e7a64c2c47c3e087972",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-la"
+      ],
+      "prototype": "0x800D88EC"
+    },
+    {
+      "name": "EGSDisplayHMDInActiveSector",
+      "address": "0x800CF9E8",
+      "size": 56,
+      "target_sha256": "b2fbdb41a11194d3b8139f8a5842363b2f56935066e03204ef07cf98652af215",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "prototype": "0x800C9C80"
+    },
+    {
+      "name": "sub_80027DCC",
+      "address": "0x80027DCC",
+      "size": 44,
+      "target_sha256": "e9127773af918d99842fcd582c894dc31edcfc05b5d4c3e5437dff16a0daf1f7",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -14417,10 +14481,6 @@
       "address": "0x80071384"
     },
     {
-      "name": "NPCGenerate",
-      "address": "0x8005F58C"
-    },
-    {
       "name": "TextAddString",
       "address": "0x8008582C"
     },
@@ -14689,12 +14749,6 @@
       "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction): pane extent scaler called by ParticleGlassPaneWall"
     },
     {
-      "name": "ParticleGlassPaneCeiling",
-      "address": "0x80052EF8",
-      "status": "unverified dependency",
-      "identity_evidence": "Prototype MAP name ParticleGlassPaneCeiling (prototype 0x80053820, opcode-shape counterpart of retail 0x80052EF8); retail address binding only: ceiling glass shatter called by iDamageShowParticle kinds 5/17"
-    },
-    {
       "name": "ParticleGlassPoint",
       "address": "0x80051878",
       "status": "unverified dependency",
@@ -14925,6 +14979,12 @@
       "address": "0x800F9D14",
       "status": "unverified dependency",
       "name": "SsUtReverbOn"
+    },
+    {
+      "status": "unverified dependency",
+      "identity_evidence": "Retail call target of NPCGenerate in the position of the prototype NPCFindGeneratorPath call; callee body not reconstructed",
+      "name": "sub_8005EEA4",
+      "address": "0x8005EEA4"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -21439,6 +21499,68 @@
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
       "address": "0x80115D68",
       "name": "D_80115D68"
+    },
+    {
+      "name": "SfData_8010C888",
+      "access_width": 4,
+      "address": "0x8010C888",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "size": 16,
+      "identity_evidence": "Authored name; retail address binding only (match-main round 5): direction vector passed to ParticleInitDirection by ParticleGlassPaneCeiling (prototype D_80106428)"
+    },
+    {
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name (CHOPPER.OVL bss, prototype 0x801457A0). Retail NPCGenerate reads 0x8014BC04 where the prototype reads 0x801457A4 = chopperPos+4. Access view only; no Data matching credit.",
+      "size": 16,
+      "name": "chopperPos",
+      "address": "0x8014BC00"
+    },
+    {
+      "name": "SfByte_80116988",
+      "access_width": 1,
+      "address": "0x80116988",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "size": 1,
+      "identity_evidence": "Authored name; retail address binding only (match-main round 5): active generated NPC count compared with gLevData+82 and incremented by NPCGenerate"
+    },
+    {
+      "name": "SfWord_801168CC",
+      "access_width": 4,
+      "address": "0x801168CC",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "size": 4,
+      "identity_evidence": "Authored name; retail address binding only (match-main round 5): tick of the last NPC generation (prototype NPCNumActiveTick)"
+    },
+    {
+      "name": "SfData_8011CF08",
+      "access_width": 4,
+      "address": "0x8011CF08",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "size": 16,
+      "identity_evidence": "Authored name; retail address binding only (match-main round 5): generator spawn point vector of NPCGenerate"
+    },
+    {
+      "name": "SfData_8011CF18",
+      "access_width": 4,
+      "address": "0x8011CF18",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "size": 16,
+      "identity_evidence": "Authored name; retail address binding only (match-main round 5): screen-space spawn point of NPCGenerate"
+    },
+    {
+      "name": "SfData_8012D688",
+      "access_width": 1,
+      "address": "0x8012D688",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "size": 4,
+      "identity_evidence": "Authored name; retail address binding only (match-main round 5): 3-byte generator/path/variant records indexed by generated NPC (prototype genData)"
+    },
+    {
+      "access_width": 4,
+      "status": "Prototype UnfilteredSyphon egsfile.c name (static fogHeader, 100 words copied by EGSFileOpenFog). Access view only; no Data matching credit.",
+      "size": 400,
+      "name": "fogHeader",
+      "address": "0x80135BE8"
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

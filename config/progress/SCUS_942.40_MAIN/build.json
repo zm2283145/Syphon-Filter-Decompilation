@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "b34bae100cca56139de92f47af35a8c24c4cabce7bd85c593aa815c9585bcc87",
+  "source_digest": "64b35dbb31836e3c167094165a3a71b008feabdfa25e10dc35156ba62c241b18",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -18402,12 +18402,92 @@
       "compiled_size": 340,
       "compiled_sha256": "caa7842d182b59a65f6abbc320f5f052e80c99f3fe95619271db2c6f89143151",
       "exact": true
+    },
+    {
+      "name": "ParticleGlassPaneCeiling",
+      "source_path": "src/recovered/claude_main_r5.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo"
+      ],
+      "address": "0x80052EF8",
+      "target_size": 1992,
+      "compiled_size": 1992,
+      "compiled_sha256": "97c27fffbcf3bd1791aedc55850aa1176b679cd32a8bb0605cdbf8737c926aba",
+      "exact": true
+    },
+    {
+      "name": "NPCGenerate",
+      "source_path": "src/recovered/claude_main_r5.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gExeTick,generatorInfo,gLevData,gameObjectsInfo,gSysInfo,chopperPos,gCamera"
+      ],
+      "address": "0x8005F58C",
+      "target_size": 680,
+      "compiled_size": 680,
+      "compiled_sha256": "baa04de76a6c05517225f09aaa808fe40483e11372b17ce9816e846daa696f1b",
+      "exact": true
+    },
+    {
+      "name": "sub_800DEC7C",
+      "source_path": "src/recovered/claude_main_r5.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-la"
+      ],
+      "address": "0x800DEC7C",
+      "target_size": 176,
+      "compiled_size": 176,
+      "compiled_sha256": "a56d6b76b6a413fb6f66bcc87e2e7737a921bc5a4dc55e7a64c2c47c3e087972",
+      "exact": true
+    },
+    {
+      "name": "EGSDisplayHMDInActiveSector",
+      "source_path": "src/recovered/claude_main_r5.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800CF9E8",
+      "target_size": 56,
+      "compiled_size": 56,
+      "compiled_sha256": "b2fbdb41a11194d3b8139f8a5842363b2f56935066e03204ef07cf98652af215",
+      "exact": true
+    },
+    {
+      "name": "sub_80027DCC",
+      "source_path": "src/recovered/claude_main_r5.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80027DCC",
+      "target_size": 44,
+      "compiled_size": 44,
+      "compiled_sha256": "e9127773af918d99842fcd582c894dc31edcfc05b5d4c3e5437dff16a0daf1f7",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "b34bae100cca56139de92f47af35a8c24c4cabce7bd85c593aa815c9585bcc87",
+    "source_digest": "64b35dbb31836e3c167094165a3a71b008feabdfa25e10dc35156ba62c241b18",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

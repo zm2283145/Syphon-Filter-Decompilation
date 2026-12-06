@@ -972,3 +972,391 @@ int32_t sub_800D9C90(int32_t *inPtr, int32_t *outPtr)
 #undef MAX
 }
 #endif
+
+/* 0x80052EF8: ParticleGlassPaneCeiling (prototype MAP name, shape 0.998; UnfilteredSyphon particle.c). Shatters a ceiling glass pane: floor from the object's path (or ParticleFindFloor), texture mode for object type 0x56, a falling-shard group of 2*(rows+cols) particles plus two dust groups when the pool has room, then builds rows x cols shard pairs with sub_800520B0 (prototype ParticleBuildGlass). SF1 retail uses update types 3/9 and its own wind constants. --expand-div for the checked divisions. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+#ifdef SF_PS1_MATCHING
+uint8_t *ParticleGlassPaneCeiling(int32_t unused, int32_t id, int32_t *minPtr, int32_t *maxPtr)
+{
+    typedef struct SfGcVec {
+        int32_t vx, vy, vz, pad;
+    } SfGcVec;
+    typedef struct SfGcPoint {
+        int16_t x, y, z, pad;
+    } SfGcPoint;
+    typedef struct SfGcPath {
+        int32_t unk00;
+        SfGcPoint *points;
+    } SfGcPath;
+    typedef struct SfGcParticle {
+        uint8_t pad00[20];
+        int32_t velY;
+        uint8_t pad18[14];
+        int16_t next;
+        uint8_t pad28[60];
+        int16_t spin;
+        uint8_t pad66[2];
+    } SfGcParticle;
+    typedef struct SfGcGroup {
+        uint8_t pad00[26];
+        int16_t wind;
+        int16_t floor;
+        int16_t head;
+        uint8_t pad20[3];
+        uint8_t size;
+        uint8_t pad24;
+        uint8_t unk25;
+        uint8_t pad26[6];
+        int32_t updateType;
+        int32_t drawType;
+    } SfGcGroup;
+    extern int32_t LevelGetPathInfo(int32_t id, int32_t *velocity, SfGcPath **path);
+    extern int32_t ParticleFindFloor(int32_t y);
+    extern int32_t sub_80052448(int32_t value);
+    extern void ParticleInitEmitterMask(SfGcVec *origin, SfGcVec *mask);
+    extern void ParticleInitAngle(int32_t angle, int32_t a1, int32_t a2);
+    extern void ParticleInitLifeColor(int32_t life, int32_t color);
+    extern SfGcGroup *ParticlePoolAllocate(int32_t count, void *owner);
+    extern void ParticleStart(SfGcGroup *group, int32_t count);
+    extern void sub_800520B0(SfGcParticle *p, SfGcVec *pos, SfGcVec *edge, SfGcVec *center, int32_t type, int32_t textured);
+    extern int rand(void);
+    extern int16_t SfHalf_80116768;
+    extern int16_t SfHalf_8011676C;
+    extern int16_t SfHalf_80116770;
+    extern int16_t SfHalf_80116774;
+    extern int32_t gParticleSmokeSize;
+    extern int16_t SfParticleActiveCount;
+    extern SfGcVec SfData_8010C888;
+    extern SfGcParticle SfParticlePool[];
+#define min ((SfGcVec *)minPtr)
+#define max ((SfGcVec *)maxPtr)
+#define GOBJ_TYPE(i) ((i) == 666 ? 666 : gameObjectsModelInfo[gameObjectsInfo[i].definition_00].class_00)
+    SfGcVec center;
+    SfGcVec size;
+    int32_t velocity;
+    SfGcPath *path;
+    int32_t rows;
+    int32_t cols;
+    int32_t textured;
+    int32_t stepX;
+    int32_t stepY;
+    int32_t stepZ;
+    int32_t spin;
+    int32_t dx, dy, dz;
+    int32_t floor;
+    SfGcGroup *g;
+    SfGcGroup *dust;
+    SfGcParticle *p;
+    int32_t i;
+    int32_t n;
+    int32_t r;
+    int32_t s;
+    int32_t s2;
+
+    path = 0;
+    LevelGetPathInfo(id, &velocity, &path);
+    textured = 0;
+    if (path != 0) {
+        floor = path->points[1].y;
+    } else {
+        floor = ParticleFindFloor(min->vy);
+    }
+    if (GOBJ_TYPE(id) == 0x56) {
+        textured = 0x8000;
+        floor = -0x1BC;
+    }
+    dx = __builtin_abs(max->vx - min->vx);
+    dy = __builtin_abs(max->vy - min->vy);
+    dz = __builtin_abs(max->vz - min->vz);
+    size.vx = sub_80052448(dx);
+    size.vy = sub_80052448(dy);
+    size.vz = sub_80052448(dz);
+    center.vx = (min->vx + max->vx) >> 1;
+    center.vy = (min->vy + max->vy) >> 1;
+    center.vz = (min->vz + max->vz) >> 1;
+    if (textured) {
+        SfHalf_80116770 = dx;
+        SfHalf_80116774 = dz;
+        SfHalf_80116768 = min->vx;
+        SfHalf_8011676C = min->vz;
+    }
+    rows = (rand() & 3) + 1;
+    cols = (rand() & 3) + 1;
+    ParticleInitEmitterMask(&center, &size);
+    ParticleInitAngle(0x555, 0, 0);
+    ParticleInitLifeColor(1, 0xEF9F9F);
+    gParticleSmokeSize = textured | 0x202;
+    ParticleInitDirection((const SfVector3 *)&SfData_8010C888, 0, 0);
+    g = ParticlePoolAllocate((rows + cols) * 2, 0);
+    if (g != 0) {
+        g->size = 16;
+        g->wind = -0x2916;
+        g->updateType = 3;
+        g->floor = floor;
+        g->drawType = 1;
+        ParticleStart(g, (rows + cols) * 2);
+    }
+    if (SfParticleActiveCount + 12 < 0x78) {
+        ParticleInitEmitterMask(&center, &size);
+        ParticleInitAngle(0x200, 3, 0x1F);
+        gParticleSmokeSize = 0x282;
+        dust = ParticlePoolAllocate(6, 0);
+        if (dust != 0) {
+            dust->size = size.vx >> 4;
+            dust->wind = -0x2996;
+            dust->floor = floor;
+            dust->updateType = 9;
+            dust->drawType = 0;
+            ParticleStart(dust, 6);
+        }
+        dust = ParticlePoolAllocate(6, 0);
+        if (dust != 0) {
+            dust->size = size.vx >> 3;
+            dust->floor = floor;
+            dust->wind = -0x2816;
+            dust->updateType = 9;
+            dust->drawType = 0;
+            ParticleStart(dust, 6);
+        }
+    }
+    if (g != 0 && (i = g->head) >= 0) {
+        SfGcVec pos;
+        SfGcVec edge;
+
+        g->unk25 = 3;
+        spin = (rand() & 0x3F) - 0x1F;
+        stepY = (max->vy - min->vy) / rows;
+        stepX = (max->vx - min->vx) / rows;
+        pos.vx = min->vx;
+        pos.vy = min->vy;
+        for (n = 0; n < rows; n++) {
+            p = &SfParticlePool[i];
+            pos.vz = min->vz;
+            r = (rand() & 7) + 7;
+            edge.vz = 0;
+            edge.vx = r * stepX >> 4;
+            edge.vy = r * stepY >> 4;
+            sub_800520B0(p, &pos, &edge, &center, 3, textured);
+            p->velY = ((rand() & 0xF) + 1) << 11;
+            s = spin >> (r & 1);
+            p->spin = s;
+            pos.vz = max->vz;
+            i = SfParticlePool[i].next;
+            if (i < 0) {
+                return (uint8_t *)g;
+            }
+            p = &SfParticlePool[i];
+            sub_800520B0(p, &pos, &edge, &center, 3, textured);
+            pos.vx += stepX;
+            pos.vy += stepY;
+            p->velY = ((rand() & 0xF) + 1) << 11;
+            p->spin = s;
+            i = SfParticlePool[i].next;
+            if (i < 0) {
+                return (uint8_t *)g;
+            }
+        }
+        stepY = (max->vy - min->vy) / cols;
+        stepZ = (max->vz - min->vz) / cols;
+        pos.vy = min->vy;
+        pos.vz = min->vz;
+        for (n = 0; n < cols; n++) {
+            p = &SfParticlePool[i];
+            pos.vx = min->vx;
+            r = (rand() & 7) + 7;
+            edge.vx = 0;
+            edge.vy = r * stepY >> 4;
+            edge.vz = r * stepZ >> 4;
+            sub_800520B0(p, &pos, &edge, &center, 6, textured);
+            p->velY = ((rand() & 0xF) + 1) << 11;
+            s2 = spin >> (r & 1);
+            p->spin = s2;
+            pos.vx = max->vx;
+            i = SfParticlePool[i].next;
+            if (i < 0) {
+                return (uint8_t *)g;
+            }
+            p = &SfParticlePool[i];
+            sub_800520B0(p, &pos, &edge, &center, 6, textured);
+            pos.vy += stepY;
+            pos.vz += stepZ;
+            p->velY = ((rand() & 0xF) + 1) << 11;
+            p->spin = s2;
+            i = SfParticlePool[i].next;
+            if (i < 0) {
+                return (uint8_t *)g;
+            }
+        }
+    }
+    return (uint8_t *)g;
+#undef min
+#undef max
+#undef GOBJ_TYPE
+}
+#endif
+
+/* 0x8005F58C: NPCGenerate (prototype MAP name, shape 0.994; UnfilteredSyphon npc.c). Spawns an NPC from generator genIdx when fewer than gLevData's maximum are active: picks a free generator object and path, places the start point (level 9 at the chopper height), and creates it when forced (first 100 ticks, level 9) or when the point is in range and off screen (SF1 screen width 785); records the spawn tick, last id and the generator/path/variant record. generatorInfo is read through a pointer-typed alias (the header declares an array). --expand-div for the checked modulo. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+#ifdef SF_PS1_MATCHING
+int32_t NPCGenerate(int32_t genIdx)
+{
+    typedef struct SfNgPoint {
+        int16_t x, y, z;
+    } SfNgPoint;
+    typedef struct SfNgGen {
+        uint8_t pad00[5];
+        uint8_t variants;
+        uint8_t pad06[2];
+        SfNgPoint **paths;
+        uint8_t pad0C[4];
+    } SfNgGen;
+    typedef struct SfNgVec {
+        int32_t vx, vy, vz, pad;
+    } SfNgVec;
+    typedef struct SfNgNpc {
+        uint8_t pad00[44];
+        int16_t dist;
+    } SfNgNpc;
+    typedef struct SfNgGobj {
+        uint8_t pad00[2];
+        int16_t id;
+        uint8_t pad04[24];
+        SfNgNpc *npc;
+    } SfNgGobj;
+    typedef struct SfNgInfo {
+        uint8_t pad00[52];
+        SfNgGobj *runtime;
+        uint8_t pad38[20];
+    } SfNgInfo;
+    typedef struct SfNgLevel {
+        uint8_t pad00[82];
+        int16_t maxActiveNPCs;
+    } SfNgLevel;
+    typedef struct SfNgRecord {
+        uint8_t gen;
+        uint8_t path;
+        uint8_t variant;
+    } SfNgRecord;
+    extern SfNgGen *sfNgGenerators __asm__("generatorInfo");
+    extern SfNgLevel *gLevData;
+    extern int16_t gSysInfo;
+    extern SfNgVec chopperPos;
+    extern SfNgVec pcPos;
+    extern uint32_t gExeTick;
+    extern uint8_t SfByte_80116988;
+    extern int16_t SfHalf_801168C4;
+    extern int32_t SfWord_801168CC;
+    extern int32_t SfNpcGenLastTick;
+    extern int16_t SfNpcGenLastId;
+    extern SfNgVec SfData_8011CF08;
+    extern SfNgVec SfData_8011CF18;
+    extern SfNgRecord SfData_8012D688[];
+    extern int32_t NPCFindGobjIDForGenerator(void);
+    extern int32_t sub_8005EEA4(int32_t genIdx);
+    extern int32_t NPCCreateGenerator(SfNgGen *gen, int32_t id, int32_t path, int32_t variant);
+    extern void NPCRemoveDead(void);
+    extern void EGSDisplayTransformWorldPointToScreen(SfNgVec *point, void *camera, SfNgVec *screen);
+    extern int rand(void);
+    int32_t ret = 0;
+    int32_t dist;
+    int32_t force = gExeTick < 100;
+    SfNgGen *gen = &sfNgGenerators[genIdx];
+    int32_t id;
+    SfNgGobj *obj;
+    int32_t path;
+    SfNgPoint *pt;
+    int32_t r;
+    int32_t slot;
+
+    if (SfByte_80116988 < gLevData->maxActiveNPCs) {
+        id = NPCFindGobjIDForGenerator();
+        if (id >= 0) {
+            obj = ((SfNgInfo *)gameObjectsInfo)[id].runtime;
+            path = sub_8005EEA4(genIdx);
+            if (path >= 0) {
+                pt = gen->paths[path];
+                if (gSysInfo == 9) {
+                    force = 1;
+                    pt->y = chopperPos.vy;
+                }
+                SfData_8011CF08.vx = pt->x;
+                SfData_8011CF08.vy = pt->y;
+                SfData_8011CF08.vz = pt->z;
+                EGSGeometry_GetFuzzyDistancePoint2Point((uint32_t)&SfData_8011CF08, (uint32_t)&pcPos, (uint32_t)&dist);
+                if (force || (uint32_t)(dist - 0x3C1) < 0x1B7F) {
+                    EGSDisplayTransformWorldPointToScreen(&SfData_8011CF08, *(void **)gCamera, &SfData_8011CF18);
+                    if (force || dist > 0x640 || SfData_8011CF18.vz <= 0 || (uint32_t)(SfData_8011CF18.vx + 200) >= 0x311) {
+                        r = rand() % gen->variants;
+                        if (NPCCreateGenerator(gen, id, path, r)) {
+                            ret = 1;
+                            obj->npc->dist = dist;
+                            slot = id - SfHalf_801168C4;
+                            SfWord_801168CC = gExeTick;
+                            SfNpcGenLastTick = gExeTick;
+                            SfByte_80116988++;
+                            SfNpcGenLastId = obj->id;
+                            SfData_8012D688[slot].gen = genIdx;
+                            SfData_8012D688[slot].path = path;
+                            SfData_8012D688[slot].variant = r;
+                        } else {
+                            return 0;
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        NPCRemoveDead();
+    }
+    return ret;
+}
+#endif
+
+/* 0x800DEC7C: sub_800DEC7C (prototype MAP name EGSFileOpenFog; UnfilteredSyphon egsfile.c). Closes the old fog file, opens the named one into gFogFilePtr, reads its first 2048-byte sector into a stack buffer (asserting egsfile.c line 132 on a short read), copies the 100-word header to fogHeader and records its CD sector. gFogFilePtr is used through a scalar alias (the header declares an array); --absolute-la as retail takes its address with lui/addiu. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_800DEC7C(char *name)
+{
+    typedef struct SfFogHeader {
+        uint8_t pad00[8];
+        int32_t sector;
+        uint8_t pad0C[388];
+    } SfFogHeader;
+    extern SfFogHeader fogHeader;
+    extern uint32_t sfFogFile __asm__("gFogFilePtr");
+    extern void EGSMiscMemcpy(void *dst, void *src, int32_t words);
+    uint8_t buf[0x800];
+    uint32_t nread;
+
+    FileCloseFog();
+    if (EGSFileOpen(name, &sfFogFile) == 0) {
+        EGSFileRead((SfFileR *)sfFogFile, buf, 0x800, &nread);
+        if (nread != 0x800)
+            sf_ui_assert(1, 0, SfEgsfileSourceFile, 132);
+        EGSMiscMemcpy(&fogHeader, buf, sizeof(SfFogHeader) / 4);
+        gFogHeader = &fogHeader;
+        ((SfFogHeader *)gFogHeader)->sector = CdPosToInt((void *)sfFogFile);
+        return 1;
+    }
+    return 0;
+}
+#endif
+
+/* 0x800CF9E8: EGSDisplayHMDInActiveSector (prototype MAP name, shape 1.000; UnfilteredSyphon egsdisp.c). True when the HMD's sector (EGSDisplayGetHMDSector) exists and its first node is set. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+#ifdef SF_PS1_MATCHING
+int32_t EGSDisplayHMDInActiveSector(uint32_t hmd)
+{
+    int32_t *sector = (int32_t *)(uintptr_t)EGSDisplayGetHMDSector(hmd);
+
+    if (sector != 0 && *sector != 0)
+        return 1;
+    return 0;
+}
+#endif
+
+/* 0x80027DCC: sub_80027DCC (retail inventory name; referenced only from the callback table at 0x80104208). Plays song channel 2 (SysPlaySong(0, 2, 0, 0)). Reconstructed from the US retail executable. PS1-only: host builds keep their existing stand-in, if any. */
+#ifdef SF_PS1_MATCHING
+void sub_80027DCC(void)
+{
+    extern void SysPlaySong(int32_t song, int32_t channel, int32_t first, int32_t second);
+
+    SysPlaySong(0, 2, 0, 0);
+}
+#endif
