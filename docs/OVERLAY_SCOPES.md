@@ -53,6 +53,20 @@ toolchain and linked artifacts. Genuine objdiff base objects come only from
 these compiled functions. Unknown gaps stay target-only; Code partitions remain
 complete and disjoint. ROM-free CI recompiles and checks the same ledger.
 
+Overlay rows use the configured profile with no compiler extras. The only
+reviewed assembler variant is `--expand-div` (the maspsx divide trap expansion
+MAIN rows already use); retail must contain the `break 7` trap sequence and the
+row must still be exact. Call targets bind to MAIN `.text`, to an entry of the
+same bank, or, with an explicit `bank` and `identity_evidence`, to an entry in
+the qualified code of a named peer bank whose load range does not overlap the
+caller's (for example TITLE calling MOVIE memory-card routines while both are
+resident; MENU shares MOVIE's addresses and is never a valid peer for TITLE
+there). Local authentication additionally requires the peer target to follow a
+`jr ra` pair or start a qualified code interval, so a mid-function address cannot
+be named. `absolute_symbols` names evidenced link-time constants (non-zero,
+word-aligned, below 0x00200000) that retail loads with `la`; they can never
+name RAM or code.
+
 Five MOVIE routines contribute 84 exact Code bytes in each supplied US entry;
 the identical US v1.1 input has its own configured compiler/report gate. Their
 Code denominator remains 16,800 bytes, with zero matched Data bytes. Six unknown
