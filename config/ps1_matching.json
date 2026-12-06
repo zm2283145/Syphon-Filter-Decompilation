@@ -4204,20 +4204,6 @@
       "prototype_target_sha256": "ee03aa56085768afd254819d0dce1054d613a5ccb9c0cb68a198b52c7cf31b0f"
     },
     {
-      "name": "GetVideoMode",
-      "address": "0x800e4c68",
-      "size": 16,
-      "prototype": "0x800de878",
-      "prototype_size": 16,
-      "compiler": "gcc-2.7.2-cdk",
-      "assembler_flags": [
-        "-G8",
-        "--dont-force-G0"
-      ],
-      "target_sha256": "e983872397a0168d81f2fcef467dece3156b2b894f829043d7a8d2541a4f18f7",
-      "prototype_target_sha256": "c8f3fd84caf320983dbdcf449a7078d08fae35773d3391006b55052513b54941"
-    },
-    {
       "name": "SetNextTickAllowMsgLongText",
       "address": "0x8008be60",
       "size": 32,
@@ -4449,34 +4435,6 @@
       "prototype_target_sha256": "1ee171f1298bfab9bdc69d6a811f9cd5f6426f8e159162c24e9dfb8dc1339a41"
     },
     {
-      "name": "CheckCallback",
-      "address": "0x800e42d8",
-      "prototype": "0x800ddee8",
-      "size": 16,
-      "prototype_size": 16,
-      "compiler": "gcc-2.7.2-cdk",
-      "assembler_flags": [
-        "-G8",
-        "--dont-force-G0"
-      ],
-      "target_sha256": "d4be3027531057ff9a5e418495482c5f3a171f97d51a23d535a8d768a40f0aa3",
-      "prototype_target_sha256": "057453d845f120c1d00bcd6b80e9d2287624d005c168eb6523b93de932c579b0"
-    },
-    {
-      "name": "CdStatus",
-      "address": "0x800ed414",
-      "prototype": "0x800e7004",
-      "size": 16,
-      "prototype_size": 16,
-      "compiler": "gcc-2.7.2-cdk",
-      "assembler_flags": [
-        "-G8",
-        "--dont-force-G0"
-      ],
-      "target_sha256": "14e976eadba32bf6f9d0906d048c3685c31c0c02d7a478b03471bbc1cb9255c4",
-      "prototype_target_sha256": "826dd829a7d467c7baad1fe597dc87cdc3da815a6d79a115dfcb581b75edf166"
-    },
-    {
       "name": "EGSMath_VectorFIXtoINT",
       "address": "0x800d9500",
       "prototype": "0x800d30bc",
@@ -4656,13 +4614,6 @@
       "address": "0x8003550c",
       "size": 24,
       "target_sha256": "f95a40fdde09d1358e0dea2b1811ce649d16ff383281573b067e9fac3335b11c",
-      "compiler": "gcc-2.7.2-cdk"
-    },
-    {
-      "name": "_spu_getInTransfer",
-      "address": "0x800fb08c",
-      "size": 24,
-      "target_sha256": "8194f6711b91d49191f3ecdb4fb7efc9a322b99d475fdda769bb735b222a5058",
       "compiler": "gcc-2.7.2-cdk"
     },
     {
@@ -4925,20 +4876,6 @@
       ],
       "target_sha256": "0ae83c54ebec7cd012e1bc5cffdc16911be1fbced13bf34f7d1b1490031f1831",
       "prototype_target_sha256": "5d0b9e773e718154773584ad5f6618603a161ded94ef042d77493fcb336246e7"
-    },
-    {
-      "name": "GsInitCoordinate2",
-      "address": "0x800e90d4",
-      "prototype": "0x800e2d24",
-      "size": 112,
-      "prototype_size": 112,
-      "compiler": "gcc-2.7.2-psx",
-      "assembler_flags": [
-        "-G8",
-        "--dont-force-G0"
-      ],
-      "target_sha256": "23a51dfd71c4ae4c3d9dee0448e8eca8285df1f4a4b4c71c399ac2dacaafc854",
-      "prototype_target_sha256": "9b4904648ff3fadbbab79d29b4109d139863b1dc7655d0a1f6171b5880fd8a62"
     },
     {
       "name": "EGSDeviceCounterInitSystemClock",
@@ -14730,6 +14667,36 @@
       "address": "0x80086830",
       "status": "unverified dependency",
       "identity_evidence": "Authored name; retail address binding only (match-main): callee of sub_800834D8"
+    },
+    {
+      "name": "GetVideoMode",
+      "address": "0x800e4c68",
+      "status": "PsyQ 4.3 SDK routine credited in SDK scope (config/sdk_functions.json); call binding only, no C credit.",
+      "identity_evidence": "PsyQ 4.3 LIBETC VMODE GetVideoMode: the retail body links from that library object (tools/sdk_functions.py); prototype SIPHON.MAP names it inside the PsyQ block."
+    },
+    {
+      "name": "CheckCallback",
+      "address": "0x800e42d8",
+      "status": "PsyQ 4.3 SDK routine credited in SDK scope (config/sdk_functions.json); call binding only, no C credit.",
+      "identity_evidence": "PsyQ 4.3 LIBETC INTR CheckCallback: the retail body links from that library object (tools/sdk_functions.py); prototype SIPHON.MAP names it inside the PsyQ block."
+    },
+    {
+      "name": "CdStatus",
+      "address": "0x800ed414",
+      "status": "PsyQ 4.3 SDK routine credited in SDK scope (config/sdk_functions.json); call binding only, no C credit.",
+      "identity_evidence": "PsyQ 4.3 LIBCD SYS CdStatus: the retail body links from that library object (tools/sdk_functions.py); prototype SIPHON.MAP names it inside the PsyQ block."
+    },
+    {
+      "name": "_spu_getInTransfer",
+      "address": "0x800fb08c",
+      "status": "PsyQ 4.3 SDK routine credited in SDK scope (config/sdk_functions.json); call binding only, no C credit.",
+      "identity_evidence": "PsyQ 4.3 LIBSPU S_IT _spu_getInTransfer: the retail body links from that library object (tools/sdk_functions.py); prototype SIPHON.MAP names it inside the PsyQ block."
+    },
+    {
+      "name": "GsInitCoordinate2",
+      "address": "0x800e90d4",
+      "status": "PsyQ 4.3 SDK routine credited in SDK scope (config/sdk_functions.json); call binding only, no C credit.",
+      "identity_evidence": "PsyQ 4.3 LIBGS MATRIX GsInitCoordinate2: the retail body links from that library object (tools/sdk_functions.py); prototype SIPHON.MAP names it inside the PsyQ block."
     },
     {
       "name": "sub_8006D408",

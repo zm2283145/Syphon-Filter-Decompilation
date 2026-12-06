@@ -1117,7 +1117,7 @@ uint8_t CameraInit(uint8_t *camPtr, uint8_t *display, SfOffset4 *pos, SfOffset4 
     extern uint8_t gDefaultDisplayPriority;
     extern uint16_t sfCiNextId __asm__("SfCameraInitHalfword");
     extern int32_t sub_800CB250(int32_t a0, void *pos, int32_t dist, void *view, int32_t priority, int32_t a5, int32_t a6, void *cam);
-    extern void CameraSetMode(void *cam, uint8_t *mode, uint8_t *params);
+    extern uint8_t CameraSetMode(uint8_t *cam, uint8_t *mode, uint8_t *info);
 #define cam ((SfCiCam *)camPtr)
     uint8_t ret = 1;
     uint16_t dist;
@@ -1172,7 +1172,7 @@ uint8_t CameraInit(uint8_t *camPtr, uint8_t *display, SfOffset4 *pos, SfOffset4 
         cam->angle.accel.vz = 0;
         CameraSetLeadFrame((SfCamera *)cam, 0, 0);
         CameraSetWatchFrame((SfCamera *)cam, 0, 0);
-        CameraSetMode(cam, mode, params);
+        CameraSetMode(camPtr, mode, params);
         cam->accessVx = fov;
         CameraAccessMoveInfo((SfCamera *)cam, 1, 8, 0);
         cam->accessVx = fov;
