@@ -92,6 +92,32 @@ uint32 MuseumLockCodeMessage(sint16 id)
     return sf_museum_gLockCodeRequiredMsg;
 }
 
+/* MUSEUM 0x80146C10; authored name; prototype func_80141964 (level NPC destroyed; retail XA 0x2C, action 0x5C and the radio flag). */
+void MuseumNpcKilled(sint16 id, sint16 by)
+{
+    extern sint16 sf_museum_npc_id2_80116B00;
+    extern uint8 sf_museum_gPlayerRadioFlag_80116944;
+    extern uint8 sf_museum_SysSoundIsXAPlaying(void);
+    extern void sf_museum_SysStopXA(void);
+    extern void sf_museum_SysSoundQueueXA(sint32 entity, sint32 track);
+    extern void sf_museum_GameSysSetLetterBoxMode(sint32 mode);
+    extern void sf_museum_JoystickDeactivate(void);
+    extern void sf_museum_CASRequestAction(sint32 id, sint32 action);
+
+    if (!gMissionFailed && id == gLevelSpecificNpcID) {
+        MuseumNpcInteraction(0);
+    } else if (id == sf_museum_npc_id2_80116B00) {
+        if (sf_museum_SysSoundIsXAPlaying()) {
+            sf_museum_SysStopXA();
+        }
+        sf_museum_SysSoundQueueXA(-1, 0x2C);
+        sf_museum_GameSysSetLetterBoxMode(1);
+        sf_museum_JoystickDeactivate();
+        sf_museum_CASRequestAction(gPlayerOffset, 0x5C);
+        sf_museum_gPlayerRadioFlag_80116944 = 1;
+    }
+}
+
 #else
 typedef int sf_overlay_museum_counterparts_ps1_only;
 #endif
