@@ -801,6 +801,130 @@ void BaseextUseLevSpecObj(sint16 id)
     sf_baseext_LevelObjectiveComplete(0);
 }
 
+/* BASEEXT 0x801493CC; authored name; prototype iBunkerInit (bunker level init: texture animation, objectives, song stops, level callbacks, missile/switch census). */
+void BaseextBunkerInit(sint32 mode)
+{
+    struct SfBeTexAnim { uint8 opaque00[8]; uint8 rate_08; uint8 rate_09; };
+    struct SfBeObject { sint32 model_00; uint8 opaque04[48]; uint32 *gobj_34; uint8 opaque38[20]; };
+    struct SfBeModel { sint16 type_00; uint8 opaque02[18]; };
+    struct SfBeObjective { uint8 opaque00[24]; sint32 count_18; uint8 opaque1c[8]; uint32 flags_24; };
+    struct SfBeTexts { sint32 unk_00; void **texts_04; };
+    extern struct SfBeObject *sfBeInfo __asm__("gameObjectsInfo");
+    extern struct SfBeObjective *sf_baseext_objective_8011699C;
+    extern sint16 sf_baseext_half_80116A20;
+    extern sint32 sf_baseext_count_80116A5C;
+    extern struct SfBeModel *sf_baseext_models_80116B98;
+    extern void *sf_baseext_gObjPlayer_80116B9C;
+    extern uint8 sf_baseext_anim_8014AED8[];
+    extern uint8 sf_baseext_anim_8014AEDC[];
+    extern struct SfBeTexts sf_baseext_data_8014AF1C;
+    extern uint8 sf_baseext_text_8014B994[];
+    extern sint32 sf_baseext_switch_8014BAB0;
+    extern sint32 sf_baseext_missiles_8014BAB4;
+    extern sint32 sf_baseext_armed_8014BAB8;
+    extern uint8 sf_baseext_byte_8014BACC;
+    extern uint8 sf_baseext_byte_8014BAD0;
+    extern void sf_baseext_LevelSetObjectiveInstructionsCallback(void (*cb)());
+    extern void sf_baseext_LevelObjectiveAdd(sint32 a, sint32 b);
+    extern void sf_baseext_DamageSetDamagedCallback(void (*cb)());
+    extern void sf_baseext_DamageSetDestroyedCallback(void (*cb)());
+    extern void sf_baseext_StopSong(sint32 a, sint32 b);
+    extern void sf_baseext_func_8006D3BC(sint32 a);
+    extern void sf_baseext_SetLockedStringCallback(void (*cb)());
+    extern void sf_baseext_SetUseStringCallback(void (*cb)());
+    extern void sf_baseext_UseSetLevSpecObjCallback(void (*cb)());
+    extern void sf_baseext_UseSetComputerCallback(void (*cb)());
+    extern void sf_baseext_func_80092308(struct SfBeTexts *texts, sint32 *timer);
+    extern struct SfBeTexAnim *sf_baseext_EGSDisplayInitTextureAnimation(void *a, void *b, sint32 c, sint32 d, sint32 e);
+    extern void sf_baseext_func_801477E4();
+    extern void sf_baseext_cb_80147B58();
+    extern void sf_baseext_cb_80148E5C();
+    extern void sf_baseext_cb_80148F10();
+    extern void sf_baseext_cb_80148FFC();
+    extern void sf_baseext_cb_80149100();
+    extern void sf_baseext_cb_80149234();
+    extern void sf_baseext_cb_8014927C();
+    struct SfBeTexAnim *texAnim;
+    uint32 *rt;
+    uint32 flags;
+    int i;
+    int type;
+
+    texAnim = sf_baseext_EGSDisplayInitTextureAnimation(sf_baseext_anim_8014AED8, sf_baseext_anim_8014AEDC, 6, 3, 0);
+    texAnim->rate_09 = 0x10;
+    texAnim->rate_08 = 0x10;
+    sf_baseext_switch_8014BAB0 = -1;
+    sf_baseext_missiles_8014BAB4 = 0;
+    sf_baseext_armed_8014BAB8 = 0;
+    sf_baseext_byte_8014BACC = 0;
+    sf_baseext_data_8014AF1C.texts_04[0] = sf_baseext_text_8014B994;
+    sf_baseext_func_80092308(&sf_baseext_data_8014AF1C, 0);
+    sf_baseext_StopSong(0, 0x1C);
+    sf_baseext_StopSong(0, 0xF);
+    sf_baseext_byte_8014BAD0 = mode == 3;
+    sf_baseext_func_801477E4(sf_baseext_gObjPlayer_80116B9C);
+    if (sf_baseext_objective_8011699C->count_18 == 0) {
+        sf_baseext_LevelObjectiveAdd(0, -1);
+        sf_baseext_LevelObjectiveAdd(1, -1);
+        if (sf_baseext_objective_8011699C != 0) {
+            sf_baseext_objective_8011699C->flags_24 |= 1;
+        }
+    }
+    sf_baseext_DamageSetDamagedCallback(sf_baseext_cb_80148E5C);
+    sf_baseext_DamageSetDestroyedCallback(sf_baseext_cb_80148F10);
+    sf_baseext_LevelSetObjectiveInstructionsCallback(sf_baseext_cb_80147B58);
+    sf_baseext_UseSetLevSpecObjCallback(sf_baseext_cb_80148FFC);
+    sf_baseext_UseSetComputerCallback(sf_baseext_cb_80149100);
+    sf_baseext_SetLockedStringCallback(sf_baseext_cb_80149234);
+    sf_baseext_SetUseStringCallback(sf_baseext_cb_8014927C);
+    for (i = 0; i < sf_baseext_count_80116A5C; i++) {
+        rt = sfBeInfo[i].gobj_34;
+        type = i == 666 ? 666 : sf_baseext_models_80116B98[sfBeInfo[i].model_00].type_00;
+        if (type == 100) {
+            flags = *rt;
+            sf_baseext_missiles_8014BAB4++;
+            if ((flags & 0x28) == 0x20) {
+                sf_baseext_armed_8014BAB8++;
+            }
+        } else if (type == 12) {
+            sf_baseext_switch_8014BAB0 = i;
+        }
+    }
+    BaseextObjectivesRemainingB();
+    sf_baseext_half_80116A20 = 2;
+    sf_baseext_func_8006D3BC(100);
+}
+
+/* BASEEXT 0x80149100; authored name; prototype func_80143994 (switch-use callback: light trigger or alarm start by linked object type). */
+sint32 BaseextUseSwitch(sint16 id)
+{
+    struct SfBeObject { sint32 model_00; uint8 opaque04[44]; sint32 ref_30; void *gobj_34; uint8 opaque38[20]; };
+    struct SfBeModel { sint16 type_00; uint8 opaque02[18]; };
+    extern struct SfBeObject *sfBeInfo __asm__("gameObjectsInfo");
+    extern struct SfBeModel *sf_baseext_models_80116B98;
+    extern sint32 sf_baseext_sound_8014AECC;
+    extern void sf_baseext_func_80085D04(sint32 a, sint32 b);
+    extern void BaseextLightTrigger(sint32 id);
+    extern void BaseextAlarmStart(void *gobj);
+    sint32 ref;
+    sint32 type;
+
+    ref = sfBeInfo[id].ref_30;
+    if (ref != -1) {
+        type = ref == 666 ? 666 : sf_baseext_models_80116B98[sfBeInfo[ref].model_00].type_00;
+        if (type == 18) {
+            BaseextLightTrigger((sint32)sfBeInfo[id].gobj_34);
+            return 1;
+        }
+        if (type == 100) {
+            BaseextAlarmStart(sfBeInfo[ref].gobj_34);
+            sf_baseext_func_80085D04(sf_baseext_sound_8014AECC, 0);
+            return 0;
+        }
+    }
+    return 3;
+}
+
 #else
 typedef int sf_overlay_baseext_counterparts_ps1_only;
 #endif

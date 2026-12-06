@@ -1,6 +1,6 @@
 {
-  "report_sha256": "c14f33951bd392bea89e22f3f9d3e9df0cfce493be3967862c30b8d0502c4527",
-  "source_digest": "d0272ca814eaa05cfed50c955b7c177d326021cd0e2e07280985cec7cb9d18bd",
+  "report_sha256": "0ba271cf909345c81d312cb0bc2ccae9d395b5e5e278a1aa0a82df1609ec6b06",
+  "source_digest": "cb952b1c8e16c4406e6be1badbb8566599a997ce9998fa517ab566c950eae950",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "33c5049bd56a0e71456cfec5c498bae6064b440e63889adedeb71e01b20d46d3",
+      "inventory_sha256": "8fe4bc77c877f8d60ea081c3b2f030a7b2052a838132c13e900387e955d2dfc3",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -9810,6 +9810,54 @@
               ]
             },
             {
+              "name": "BaseextUseSwitch",
+              "guest_name": "sf_BaseextUseSwitch",
+              "address": "0x80149100",
+              "size": 308,
+              "target_sha256": "8766da4aa9b92f403cce5e982791c12f040593e1a816af5878113ef4d26b03cf",
+              "native_source": "src/recovered/overlay_baseext_counterparts.c",
+              "native_body_sha256": "bb77caa05c859ab325ef1c64ac216e72e96fa29a437d9ff7662daab9e0b8fe1f",
+              "guest_source": "src/xport/overlays/baseext/counterparts.c",
+              "guest_body_sha256": "250df318890749468114bf46ccc49f924ce7bc465523d3d95fa37287b92c53ad",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "gameObjectsInfo",
+                  "address": "0x80115ccc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_baseext_models_80116B98",
+                  "address": "0x80116b98",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_baseext_sound_8014AECC",
+                  "address": "0x8014aecc",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sf_baseext_func_80085D04",
+                  "address": "0x80085d04"
+                },
+                {
+                  "name": "BaseextLightTrigger",
+                  "address": "0x80147d50"
+                },
+                {
+                  "name": "BaseextAlarmStart",
+                  "address": "0x80148b58"
+                }
+              ]
+            },
+            {
               "name": "BaseextLockedMessage",
               "guest_name": "sf_BaseextLockedMessage",
               "address": "0x80149234",
@@ -9883,6 +9931,198 @@
                 }
               ],
               "external_functions": []
+            },
+            {
+              "name": "BaseextBunkerInit",
+              "guest_name": "sf_BaseextBunkerInit",
+              "address": "0x801493cc",
+              "size": 652,
+              "target_sha256": "ff9e03fb67fa333e1319182374a093f1780c1f6af884cb331bb9183353748547",
+              "native_source": "src/recovered/overlay_baseext_counterparts.c",
+              "native_body_sha256": "20ed1acba586c6ac21e246d4b998cb70609f6b905ea9743a1766eb2ac726ed2d",
+              "guest_source": "src/xport/overlays/baseext/counterparts.c",
+              "guest_body_sha256": "35b7af67ba32e10a550fd374f965bf6ff49ea88242f58a1fc05f4f83031f1dff",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "gameObjectsInfo",
+                  "address": "0x80115ccc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_baseext_objective_8011699C",
+                  "address": "0x8011699c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_baseext_half_80116A20",
+                  "address": "0x80116a20",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_baseext_count_80116A5C",
+                  "address": "0x80116a5c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_baseext_models_80116B98",
+                  "address": "0x80116b98",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_baseext_gObjPlayer_80116B9C",
+                  "address": "0x80116b9c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_baseext_anim_8014AED8",
+                  "address": "0x8014aed8",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_baseext_anim_8014AEDC",
+                  "address": "0x8014aedc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_baseext_data_8014AF1C",
+                  "address": "0x8014af1c",
+                  "size": 8,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_baseext_text_8014B994",
+                  "address": "0x8014b994",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_baseext_switch_8014BAB0",
+                  "address": "0x8014bab0",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_baseext_missiles_8014BAB4",
+                  "address": "0x8014bab4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_baseext_armed_8014BAB8",
+                  "address": "0x8014bab8",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_baseext_byte_8014BACC",
+                  "address": "0x8014bacc",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_baseext_byte_8014BAD0",
+                  "address": "0x8014bad0",
+                  "size": 1,
+                  "access_width": 1
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sf_baseext_LevelSetObjectiveInstructionsCallback",
+                  "address": "0x8001746c"
+                },
+                {
+                  "name": "sf_baseext_LevelObjectiveAdd",
+                  "address": "0x80017ed8"
+                },
+                {
+                  "name": "sf_baseext_DamageSetDamagedCallback",
+                  "address": "0x800686e4"
+                },
+                {
+                  "name": "sf_baseext_DamageSetDestroyedCallback",
+                  "address": "0x800686f4"
+                },
+                {
+                  "name": "sf_baseext_StopSong",
+                  "address": "0x8006be10"
+                },
+                {
+                  "name": "sf_baseext_func_8006D3BC",
+                  "address": "0x8006d3bc"
+                },
+                {
+                  "name": "sf_baseext_SetLockedStringCallback",
+                  "address": "0x8008be80"
+                },
+                {
+                  "name": "sf_baseext_SetUseStringCallback",
+                  "address": "0x8008be90"
+                },
+                {
+                  "name": "sf_baseext_UseSetLevSpecObjCallback",
+                  "address": "0x80090614"
+                },
+                {
+                  "name": "sf_baseext_UseSetComputerCallback",
+                  "address": "0x80091220"
+                },
+                {
+                  "name": "sf_baseext_func_80092308",
+                  "address": "0x80092308"
+                },
+                {
+                  "name": "sf_baseext_EGSDisplayInitTextureAnimation",
+                  "address": "0x800cc7c4"
+                },
+                {
+                  "name": "sf_baseext_func_801477E4",
+                  "address": "0x801477e4"
+                },
+                {
+                  "name": "sf_baseext_cb_80147B58",
+                  "address": "0x80147b58"
+                },
+                {
+                  "name": "BaseextObjectivesRemainingB",
+                  "address": "0x80148d1c"
+                },
+                {
+                  "name": "sf_baseext_cb_80148E5C",
+                  "address": "0x80148e5c"
+                },
+                {
+                  "name": "sf_baseext_cb_80148F10",
+                  "address": "0x80148f10"
+                },
+                {
+                  "name": "sf_baseext_cb_80148FFC",
+                  "address": "0x80148ffc"
+                },
+                {
+                  "name": "sf_baseext_cb_80149100",
+                  "address": "0x80149100"
+                },
+                {
+                  "name": "sf_baseext_cb_80149234",
+                  "address": "0x80149234"
+                },
+                {
+                  "name": "sf_baseext_cb_8014927C",
+                  "address": "0x8014927c"
+                }
+              ]
             },
             {
               "name": "BaseextConfigureFlashlight",
@@ -20074,6 +20314,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "c6e35109494a5485a13209965d219dab2f98776b22eadf869d5988e5d9afd0e8"
+    "compiler_ledger_sha256": "7ec3aba8fb042404a3ee8c6a0da4d79e11c2eaf8c7f163df70768f1459eea4bc"
   }
 }
