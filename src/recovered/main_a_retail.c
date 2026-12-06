@@ -988,9 +988,6 @@ int32_t OpenHogForStreaming(const char * name, void * header)
         status = 0;
     } else
         status = 5;
-#ifdef SF_PS1_MATCHING
-    __asm__("" : "=r"(status) : "0"(status));
-#endif
     return status;
 }
 
@@ -7278,9 +7275,6 @@ uint32_t iAnimateFrameSaveOffLocalMatrix(const uint8_t *frame, uint8_t *output)
 #endif
     *(MatrixChunk *)output = *(const MatrixChunk *)source;
     *(MatrixChunk *)(output + 0x10) = *(const MatrixChunk *)(source + 0x10);
-#ifdef SF_PS1_MATCHING
-    __asm__ volatile ("" : : : "memory");
-#endif
     current = rotation[0];
     even = rotation[2];
     translation_x = *(const uint32_t *)(output + 0x14);
