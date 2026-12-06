@@ -256,3 +256,65 @@ sint32 sf_ParkMeixingContact(void)
     }
     return 1;
 }
+
+/* PARK 0x801471D0; authored name; prototype func_80141C6C counterpart (bomb defused: a cop linked to the bomb plays XA 0x43 and starts the hazmat run; otherwise counts the defused bomb, with the retail checkpoint save gated on player health and state; the last bomb aborts the countdown, queues XA 0x4E and clears objective flag 4). */
+void sf_ParkBombDefused(sint16 id, sint16 by)
+{
+    struct SfPkObjectives { uint8 opaque00[32]; sint32 flags_20; sint32 active_24; };
+    struct SfPkHealth { uint8 opaque00[8]; sint16 health_08; };
+    struct SfPkState { uint8 opaque00[8]; uint8 mode_08; };
+    struct SfPkRuntime { uint8 flags_00; uint8 flags_01; sint16 id_02; uint8 opaque04[12]; struct SfPkState *state_10; uint8 opaque14[4]; struct SfPkHealth *health_18; };
+    extern struct SfPkObjectives *sf_park_gObjectives_8011699C;
+    extern uint8 sf_park_mission_failed_80116B24;
+    extern struct SfPkRuntime *sf_park_gObjPlayer_80116B9C;
+    extern char *sf_park_checkpoint_msg_801162E0;
+    extern uint32 sf_park_defuse_msg_80148BD4;
+    extern uint8 ParkRemainingTotal;
+    extern uint8 ParkRemainingDone;
+    extern struct SfPkRuntime *sf_park_ObjectMatchToRefID(sint32 id, sint32 type);
+    extern void sf_park_SysPlayXA(sint16 track, const void *entity, sint32 force);
+    extern void sf_park_NPCHazmatStart(sint16 id);
+    extern void sf_park_StringInteractObjectsRemaining(uint32 text, sint32 count);
+    extern void sf_park_ParkObjectivesRemaining(void);
+    extern sint32 sf_park_strlen(const char *text);
+    extern void sf_park_LevelMissionCtrMsg(char *text, sint32 time);
+    extern void sf_park_SaveCreateContinue(void);
+    extern void sf_park_InterfaceCountdownAbort(void);
+    extern void sf_park_SysSoundQueueXA(sint32 entity, sint32 track);
+    extern void sf_park_StringContactMeiXingMsg(void);
+    struct SfPkRuntime *cop;
+    sint16 linked;
+    uint8 defused;
+
+    cop = sf_park_ObjectMatchToRefID(id, 53);
+    if (by == gPlayerOffset) {
+        linked = cop->id_02;
+        if (linked != id && linked != 666
+            && gameObjectsModelInfo[gameObjectsInfo[linked].definition_00].class_00 == 53) {
+            sf_park_SysPlayXA(0x43, 0, 1);
+            sf_park_NPCHazmatStart(cop->id_02);
+            return;
+        }
+    }
+    defused = ++ParkRemainingDone;
+    if (sf_park_gObjectives_8011699C == 0 || !(sf_park_gObjectives_8011699C->flags_20 & 4)) {
+        if (defused < ParkRemainingTotal) {
+            sf_park_StringInteractObjectsRemaining(sf_park_defuse_msg_80148BD4, ParkRemainingTotal - defused);
+            sf_park_ParkObjectivesRemaining();
+            if (!sf_park_mission_failed_80116B24 && sf_park_gObjPlayer_80116B9C->health_18->health_08 > 0
+                && sf_park_gObjPlayer_80116B9C->state_10->mode_08 != 6) {
+                sf_park_LevelMissionCtrMsg(sf_park_checkpoint_msg_801162E0, sf_park_strlen(sf_park_checkpoint_msg_801162E0) * 2 + 24);
+                sf_park_SaveCreateContinue();
+            }
+        } else {
+            sf_park_InterfaceCountdownAbort();
+            sf_park_ParkObjectivesRemaining();
+            sf_park_SysSoundQueueXA(-1, 0x4E);
+            sf_park_StringContactMeiXingMsg();
+            if (sf_park_gObjectives_8011699C != 0) {
+                sf_park_gObjectives_8011699C->active_24 &= ~4;
+            }
+            LevelObjectiveComplete(0);
+        }
+    }
+}

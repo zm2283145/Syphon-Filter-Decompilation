@@ -454,6 +454,39 @@ void SubwayReleaseTrains(void)
     }
 }
 
+/* SUBWAY 0x801487C4; authored name; prototype func_80142934 counterpart (quip check: quip 0x61 schedules SubwayWatchPlayer, quip 0x6F sets objective flag 0x10; retail asks SysSoundIsThisRightQuip). */
+sint32 SubwayQuipCheck(sint16 id)
+{
+    struct SfSwSysInfo { sint16 level; uint8 opaque02[30]; };
+    struct SfSwObjectives { uint8 opaque00[28]; sint32 flags_1c; };
+    struct SfSwObject { uint8 opaque00[40]; sint32 xa_28; sint32 opaque2c; sint32 ref_30; uint8 opaque34[24]; };
+    extern struct SfSwSysInfo sf_subway_gSysInfo_80130C88;
+    extern struct SfSwObjectives *sf_subway_gObjectives_8011699C;
+    extern void *sf_subway_comm_8014990C;
+    extern uint8 sf_subway_SysSoundIsThisRightQuip(sint32 level, sint32 quip, sint32 xa);
+    extern void sf_subway_SysExeTickQueueTimer(void (*fn)(void *object), sint32 delay, void *object);
+    extern void sf_subway_SubwayWatchPlayer(void *object);
+    struct SfSwObject *info;
+    uint8 ret;
+    sint32 n;
+
+    ret = 1;
+    info = (struct SfSwObject *)(id * sizeof(struct SfSwObject) + (uint32)gameObjectsInfo);
+    if (info->ref_30 == -1) {
+        n = info->xa_28;
+        if (n >= 100) {
+            n -= 100;
+        }
+        if (sf_subway_SysSoundIsThisRightQuip(sf_subway_gSysInfo_80130C88.level, 0x61, n)) {
+            sf_subway_SysExeTickQueueTimer(sf_subway_SubwayWatchPlayer, 5, sf_subway_comm_8014990C);
+            ret = 1;
+        } else if (sf_subway_SysSoundIsThisRightQuip(sf_subway_gSysInfo_80130C88.level, 0x6F, n) && sf_subway_gObjectives_8011699C != 0) {
+            sf_subway_gObjectives_8011699C->flags_1c |= 0x10;
+        }
+    }
+    return ret;
+}
+
 #else
 typedef int sf_overlay_subway_counterparts_ps1_only;
 #endif

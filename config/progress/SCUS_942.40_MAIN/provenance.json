@@ -1,6 +1,6 @@
 {
-  "report_sha256": "723534d20e23beae3dfa78d633ae569c47aaf3330dcb56ede39fc79e2e76681e",
-  "source_digest": "87130c47523aa11c23dce9a8cdbdbf91cc856e2da350023298b4bb5b37afd39e",
+  "report_sha256": "70a1ef84bd2e4e1e94fccc78a14e86b95ffb6d7032d59196912f20ede22751ea",
+  "source_digest": "6ce5a25fa2f8c33a8808dc1063de44595afddc31142acca2b19314bd597852a5",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "8ee0cb00dc1d7f8ce459408d9ccfb4127e360ba3ae623b2910a05d7046c46b7c",
+      "inventory_sha256": "53b83bdfdfa7507ca761cfd0c065c30a6a7a863dedd6a02fcaf98c993b481a99",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -5098,6 +5098,41 @@
                   "access_width": 4
                 }
               ]
+            },
+            {
+              "name": "Museum2UseString",
+              "guest_name": "sf_Museum2UseString",
+              "address": "0x80146f2c",
+              "size": 188,
+              "target_sha256": "95af2f58f50697b6d560809ed946ed89ebfa75057ecef90a235542d36df61af1",
+              "native_source": "src/recovered/overlay_museum2_counterparts.c",
+              "native_body_sha256": "44ecddf45f454c9429f721f12d5261185914d1e62f0ca18fe12347c670e82ded",
+              "guest_source": "src/xport/overlays/museum2/counterparts.c",
+              "guest_body_sha256": "dfb918c8ee3db107e38acc5d40a22d732a765bff503f9eba6eaa0e352ed5a55a",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "gameObjectsInfo",
+                  "address": "0x80115ccc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "gameObjectsModelInfo",
+                  "address": "0x80116b98",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_museum2_msg_80147B20",
+                  "address": "0x80147b20",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": []
             },
             {
               "name": "Museum2UpdateObjective",
@@ -12523,6 +12558,132 @@
               ]
             },
             {
+              "name": "ParkBombDefused",
+              "guest_name": "sf_ParkBombDefused",
+              "address": "0x801471d0",
+              "size": 548,
+              "target_sha256": "1bbce218579ad4a17ecf2195bb1ddf2d1898084cb70b1c75ac330ecb1c8824d2",
+              "native_source": "src/recovered/overlay_park_counterparts.c",
+              "native_body_sha256": "3076abab08bf3985494813699fc8918f124a34c766e7bef6a5b0ddb7c1234698",
+              "guest_source": "src/xport/overlays/park/counterparts.c",
+              "guest_body_sha256": "9d4e7e61604a6c3587faea5bbf115a00a90fd857096b6a6571f38c06dc831b47",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "gameObjectsInfo",
+                  "address": "0x80115ccc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "gameObjectsModelInfo",
+                  "address": "0x80116b98",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "gPlayerOffset",
+                  "address": "0x80116ab0",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_park_gObjectives_8011699C",
+                  "address": "0x8011699c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_park_mission_failed_80116B24",
+                  "address": "0x80116b24",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_park_gObjPlayer_80116B9C",
+                  "address": "0x80116b9c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_park_checkpoint_msg_801162E0",
+                  "address": "0x801162e0",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_park_defuse_msg_80148BD4",
+                  "address": "0x80148bd4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "ParkRemainingTotal",
+                  "address": "0x80149e04",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "ParkRemainingDone",
+                  "address": "0x80149e08",
+                  "size": 1,
+                  "access_width": 1
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sf_park_ObjectMatchToRefID",
+                  "address": "0x8002a634"
+                },
+                {
+                  "name": "sf_park_SysPlayXA",
+                  "address": "0x8006c620"
+                },
+                {
+                  "name": "sf_park_NPCHazmatStart",
+                  "address": "0x80066934"
+                },
+                {
+                  "name": "sf_park_StringInteractObjectsRemaining",
+                  "address": "0x8008b9b4"
+                },
+                {
+                  "name": "sf_park_ParkObjectivesRemaining",
+                  "address": "0x801469e8"
+                },
+                {
+                  "name": "sf_park_strlen",
+                  "address": "0x800ec8a4"
+                },
+                {
+                  "name": "sf_park_LevelMissionCtrMsg",
+                  "address": "0x80017530"
+                },
+                {
+                  "name": "sf_park_SaveCreateContinue",
+                  "address": "0x80092808"
+                },
+                {
+                  "name": "sf_park_InterfaceCountdownAbort",
+                  "address": "0x8004024c"
+                },
+                {
+                  "name": "sf_park_SysSoundQueueXA",
+                  "address": "0x8006c9d4"
+                },
+                {
+                  "name": "sf_park_StringContactMeiXingMsg",
+                  "address": "0x8008bbcc"
+                },
+                {
+                  "name": "LevelObjectiveComplete",
+                  "address": "0x80017c24"
+                }
+              ]
+            },
+            {
               "name": "ParkMeixingContact",
               "guest_name": "sf_ParkMeixingContact",
               "address": "0x801473f4",
@@ -13488,6 +13649,60 @@
                 {
                   "name": "sf_subway_SysExeTickQueueTimer",
                   "address": "0x80016834"
+                }
+              ]
+            },
+            {
+              "name": "SubwayQuipCheck",
+              "guest_name": "sf_SubwayQuipCheck",
+              "address": "0x801487c4",
+              "size": 260,
+              "target_sha256": "14cf3f02d0cbd8a7709e1de7e61ff725f26adaf684a210b2c35a7d43531b5786",
+              "native_source": "src/recovered/overlay_subway_counterparts.c",
+              "native_body_sha256": "0db852476cd96554132ec52657fde67f6ac9636fdf7c4dac7f06584d144dce68",
+              "guest_source": "src/xport/overlays/subway/counterparts.c",
+              "guest_body_sha256": "dae9a2a20f127df62054eb2e9c1b7fc5fef6645ebb12220b5d7ba80bc12c203a",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "gameObjectsInfo",
+                  "address": "0x80115ccc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_subway_gSysInfo_80130C88",
+                  "address": "0x80130c88",
+                  "size": 32,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_subway_gObjectives_8011699C",
+                  "address": "0x8011699c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_subway_comm_8014990C",
+                  "address": "0x8014990c",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sf_subway_SysSoundIsThisRightQuip",
+                  "address": "0x8006c9a0"
+                },
+                {
+                  "name": "sf_subway_SysExeTickQueueTimer",
+                  "address": "0x80016834"
+                },
+                {
+                  "name": "sf_subway_SubwayWatchPlayer",
+                  "address": "0x801486dc"
                 }
               ]
             },
@@ -19609,6 +19824,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "51c4a35fe1105dc36f29b02a64a4a98cac39671641d5c8876e0058670364b9ff"
+    "compiler_ledger_sha256": "7f6b9abee532729baf2770bd6d77e87652b735e2c7f50593416010a5f3595631"
   }
 }
