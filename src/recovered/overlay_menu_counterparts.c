@@ -1060,6 +1060,97 @@ void MenuMainMoveCursor(sint32 cursor)
     sf_menu_func_8013EB30(60, sf_menu_cursor_80145DA4 * 16 + 12, 100, 11);
 }
 
+/* MENU 0x8013F020; authored name; prototype counterpart func_80138EE4 (menu stack pop; retail calls the mode-0 handler only). */
+void MenuPopMenu(void)
+{
+    struct SfMoMenuStack { uint8 menu; uint8 cursor; };
+    extern uint8 sf_menu_stack_depth_801462A0;
+    extern struct SfMoMenuStack sf_menu_stack_8014649C[11];
+    extern sint32 sf_menu_current_8014629C;
+    extern sint32 sf_menu_cursor_80145DA4;
+    extern void (*sf_menu_handlers_8013DD44[8])(sint32 delta);
+    extern void iMenuVolumeMusicStop(void);
+    extern void sf_menu_func_8013EC60(sint32 menu);
+    extern void sf_menu_MenuClose(void);
+
+    iMenuVolumeMusicStop();
+    if (sf_menu_stack_depth_801462A0 != 0) {
+        sf_menu_stack_depth_801462A0--;
+        sf_menu_func_8013EC60(sf_menu_stack_8014649C[sf_menu_stack_depth_801462A0].menu);
+        sf_menu_cursor_80145DA4 = sf_menu_stack_8014649C[sf_menu_stack_depth_801462A0].cursor;
+        if (sf_menu_current_8014629C == 0) {
+            sf_menu_handlers_8013DD44[sf_menu_current_8014629C](sf_menu_cursor_80145DA4);
+        }
+    } else {
+        sf_menu_MenuClose();
+    }
+}
+
+/* MENU 0x8013F558; authored name; prototype counterpart func_801393C4 (box highlight colours; retail colours differ). The host guest updates the same guest primitives. */
+void MenuBoxHighlight(void *object, sint32 selected)
+{
+    struct SfMoLine { uint8 opaque00[12]; uint8 r0; uint8 g0; uint8 b0; uint8 code; uint8 opaque10[8]; };
+    struct SfMoQuad { uint8 opaque00[12]; uint8 r0; uint8 g0; uint8 b0; uint8 code; uint8 opaque10[20]; };
+    struct SfMoBox { struct SfMoLine lines[2]; struct SfMoQuad quads[2]; };
+#define SF_MO_SET_COLOR_CODE(p, c) (*(uint32 *)&(p)->r0 = (c))
+#define SF_MO_SET_SEMI_TRANS(p, abe) ((abe) ? ((p)->code = (p)->code | 0x02) : ((p)->code = (p)->code & ~0x02))
+    struct SfMoBox *box = (struct SfMoBox *)object;
+    uint32 color = 0xC8826E;
+    struct SfMoLine *line;
+    sint32 trans;
+
+    if (selected) {
+        color = 0xF0B4B4;
+    }
+    line = box->lines;
+    trans = selected == 0;
+    SF_MO_SET_COLOR_CODE(line, color | 0x40000000);
+    SF_MO_SET_SEMI_TRANS(line, trans);
+    line++;
+    SF_MO_SET_COLOR_CODE(line, color | 0x40000000);
+    SF_MO_SET_SEMI_TRANS(line, 1);
+    SF_MO_SET_SEMI_TRANS(&box->quads[0], 1);
+    SF_MO_SET_COLOR_CODE(&box->quads[1], color | 0x28000000);
+    SF_MO_SET_SEMI_TRANS(&box->quads[1], trans);
+#undef SF_MO_SET_COLOR_CODE
+#undef SF_MO_SET_SEMI_TRANS
+}
+
+/* MENU 0x80144594; authored name; prototype counterpart func_8013DEEC (briefing item list; retail uses the briefing objectives pointer). The host guest writes the same guest RAM. */
+void MenuBuildBriefingList(void)
+{
+    struct SfMoMenuItem { sint32 count; char **strings; uint16 *textIds; };
+    struct SfMoBriefing { char *lines[3]; sint32 count_0c; char **objectives_10; };
+    struct SfMoStrings { uint8 opaque00[40]; sint32 unk_28; };
+    extern struct SfMoStrings *sf_menu_strings_80146454;
+    extern struct SfMoMenuItem sf_menu_objective_items_80145DAC[13];
+    extern uint16 sf_menu_objective_ids_80146408[32];
+    extern struct SfMoBriefing *sf_menu_gBriefings_801168D4;
+    extern uint8 sf_menu_item_counts_801462A7[13];
+    struct SfMoMenuItem *items = sf_menu_objective_items_80145DAC;
+    uint16 *ids;
+    char **names;
+    sint32 i;
+
+    if (sf_menu_strings_80146454->unk_28 == 0) {
+        sint32 one;
+
+        i = 0;
+        one = 1;
+        ids = sf_menu_objective_ids_80146408;
+        names = sf_menu_gBriefings_801168D4->lines;
+        for (; i < 3; i++) {
+            items[i].textIds = ids++;
+            items[i].strings = names++;
+            items[i].count = one;
+        }
+        items[3].count = 1;
+        items[3].strings = sf_menu_gBriefings_801168D4->objectives_10;
+        items[3].textIds = &sf_menu_objective_ids_80146408[3];
+        sf_menu_item_counts_801462A7[12] = 4;
+    }
+}
+
 #else
 typedef int sf_overlay_menu_counterparts_ps1_only;
 #endif

@@ -25,6 +25,210 @@ void ParkObjectivesRemaining(void)
                                      ParkRemainingDone, ParkRemainingTotal);
 }
 
+/* PARK 0x80146A64; authored name; prototype func_8014152C (detonate the visible bombs; retail ObjectBombDeath3(2, 0x3F, 0)). */
+void ParkDetonateBombs(void)
+{
+    struct SfPkObjectives { uint8 opaque00[32]; sint32 flags_20; };
+    struct SfPkDisplayObj { uint8 opaque00[20]; uint16 id_14; };
+    struct SfPkNode { struct SfPkDisplayObj *data_00; uint8 opaque04[4]; struct SfPkNode *next_08; };
+    struct SfPkCamera { uint8 opaque00[140]; struct SfPkNode *objects_8c; };
+    struct SfPkHealth { uint8 opaque00[8]; sint16 health_08; };
+    struct SfPkRuntime { uint8 flags_00; uint8 flags_01; uint8 opaque02[22]; struct SfPkHealth *health_18; };
+    struct SfPkObject { uint8 opaque00[52]; struct SfPkRuntime *gobj_34; uint8 opaque38[20]; };
+    extern struct SfPkObjectives *sf_park_gObjectives_8011699C;
+    extern struct SfPkCamera **sf_park_gCamera_80115D84;
+    extern void sf_park_ObjectDetonateBomb(struct SfPkRuntime *rt);
+    extern void sf_park_ObjectBombDeath3(sint32 a, sint32 b, sint32 c);
+    struct SfPkNode *node;
+    sint32 id;
+    struct SfPkRuntime *rt;
+
+    if (sf_park_gObjectives_8011699C == 0 || !(sf_park_gObjectives_8011699C->flags_20 & 2)) {
+        for (node = (*sf_park_gCamera_80115D84)->objects_8c; node != 0; node = node->next_08) {
+            id = node->data_00->id_14;
+            if ((id & 0x2000) && (id &= 0x3FF) != 666) {
+                if (gameObjectsModelInfo[gameObjectsInfo[id].definition_00].class_00 == 46) {
+                    rt = ((struct SfPkObject *)gameObjectsInfo)[id].gobj_34;
+                    if (!(rt->flags_01 & 0x80) && rt->health_18->health_08 > 0) {
+                        sf_park_ObjectDetonateBomb(rt);
+                    }
+                }
+            }
+        }
+        sf_park_ObjectBombDeath3(2, 0x3F, 0);
+    }
+}
+
+/* PARK 0x80146B94; authored name; prototype func_8014165C (object damaged by the player; retail XA 0x47). */
+void ParkObjectDamaged(sint16 id, sint16 by)
+{
+    struct SfPkObjectives { uint8 opaque00[16]; sint32 completed_10; };
+    extern uint8 sf_park_meixing_xa_80149E10;
+    extern struct SfPkObjectives *sf_park_gObjectives_8011699C;
+    extern void sf_park_SysPlayXA(sint16 track, const void *entity, sint32 force);
+    extern void sf_park_NPCCopDamagedCallback(sint16 id, sint16 by);
+    extern void sf_park_ObjectBombDamagedCallback(sint16 id, sint16 by);
+
+    if (by == gPlayerOffset) {
+        if (id != 666 && gameObjectsModelInfo[gameObjectsInfo[id].definition_00].class_00 == 4) {
+            if (!sf_park_meixing_xa_80149E10 && (sf_park_gObjectives_8011699C == 0 || !(sf_park_gObjectives_8011699C->completed_10 & 4))) {
+                sf_park_meixing_xa_80149E10 = 1;
+                sf_park_SysPlayXA(0x47, 0, 1);
+            }
+        } else {
+            sf_park_NPCCopDamagedCallback(id, by);
+            sf_park_ObjectBombDamagedCallback(id, by);
+        }
+    }
+}
+
+/* PARK 0x80147590; prototype SIPHON.MAP name iMuseumInit. */
+void iMuseumInit(sint16 id)
+{
+    struct SfPkObjectives { uint8 opaque00[28]; sint32 flags_1c; uint8 opaque20[4]; sint32 flags_24; };
+    struct SfPkObject { uint8 opaque00[48]; sint16 ref_30; uint8 opaque32[26]; };
+    extern struct SfPkObjectives *sf_park_gObjectives_8011699C;
+    extern void sf_park_LevelObjectiveAdd(sint32 objective, sint32 id);
+    sint16 ref;
+    sint16 type;
+
+    ref = ((struct SfPkObject *)gameObjectsInfo)[id].ref_30;
+    if (ref != -1) {
+        type = ref != 666 ? gameObjectsModelInfo[gameObjectsInfo[ref].definition_00].class_00 : 666;
+        if (type == 4) {
+            sf_park_LevelObjectiveAdd(2, id);
+            if (sf_park_gObjectives_8011699C != 0) {
+                sf_park_gObjectives_8011699C->flags_24 |= 8;
+                sf_park_gObjectives_8011699C->flags_1c &= ~4;
+            }
+        }
+    } else {
+        sf_park_LevelObjectiveAdd(1, id);
+    }
+}
+
+/* PARK 0x80146CF4; authored name; prototype func_801417C4 (hostage taker starts; retail XA 0x41, action 0x5C and the radio flag). */
+void ParkHostageTakerStart(void)
+{
+    struct SfPkObjectives { uint8 opaque00[16]; sint32 completed_10; };
+    extern void *sf_park_gHitNPCCallback_80116B0C;
+    extern struct SfPkObjectives *sf_park_gObjectives_8011699C;
+    extern uint8 sf_park_gPlayerRadioFlag_80116944;
+    extern void sf_park_NPCInitHostageTaker(sint16 id);
+    extern void sf_park_SysSoundQueueXA(sint32 entity, sint32 track);
+    extern void sf_park_GameSysSetLetterBoxMode(sint32 mode);
+    extern void sf_park_JoystickDeactivate(void);
+    extern void sf_park_CASRequestAction(sint32 id, sint32 action);
+
+    NPCCombatModeCallback(0);
+    sf_park_gHitNPCCallback_80116B0C = 0;
+    sf_park_NPCInitHostageTaker(SF_PARK_OBJECT_HALVES[1]);
+    if (!ParkBusy && (sf_park_gObjectives_8011699C == 0 || !(sf_park_gObjectives_8011699C->completed_10 & 2))) {
+        sf_park_SysSoundQueueXA(-1, 0x41);
+        sf_park_GameSysSetLetterBoxMode(1);
+        sf_park_JoystickDeactivate();
+        sf_park_CASRequestAction(gPlayerOffset, 0x5C);
+        sf_park_gPlayerRadioFlag_80116944 = 1;
+        ParkCompleteObjective1();
+    }
+}
+
+/* PARK 0x80146DAC; authored name; prototype func_80141870 (object destroyed: hostage, cop, bomb and Mei-Xing cases; retail XA/text ids differ). */
+void ParkObjectKilled(sint16 id, sint16 by)
+{
+    struct SfPkObjectives { uint8 opaque00[16]; sint32 completed_10; uint8 opaque14[12]; sint32 flags_20; };
+    struct SfPkRuntime { uint8 flags_00; uint8 flags_01; };
+    struct SfPkObject { uint8 opaque00[48]; sint32 ref_30; struct SfPkRuntime *gobj_34; uint8 opaque38[20]; };
+    extern uint8 sf_park_detonated_80116960;
+    extern sint16 sf_park_npc_id_80116AAE;
+    extern struct SfPkObjectives *sf_park_gObjectives_8011699C;
+    extern void sf_park_SysSoundQueueXA(sint32 entity, sint32 track);
+    extern void sf_park_StringContactMeiXingMsg(void);
+    extern void sf_park_ParkHostageTakerStart(void);
+    extern void sf_park_NPCCopKilledWashington(sint16 id, sint16 by, sint32 ref, sint32 zero, sint32 result);
+    extern void sf_park_LevelMissionFailed(sint32 reason, sint32 message, sint32 mode);
+    extern void sf_park_InterfaceCountdownReset(sint32 mode);
+    extern void sf_park_ObjectBombDeath3(sint32 a, sint32 b, sint32 c);
+    int type;
+    sint32 ref;
+
+    type = (sint16)id != 666 ? gameObjectsModelInfo[gameObjectsInfo[(sint16)id].definition_00].class_00 : 666;
+    if (type == 1) {
+        if (!sf_park_detonated_80116960) {
+            if ((sint16)id == sf_park_npc_id_80116AAE) {
+                sf_park_SysSoundQueueXA(-1, 0x4A);
+                sf_park_StringContactMeiXingMsg();
+                LevelObjectiveComplete(3);
+            } else if ((sint16)id == SF_PARK_OBJECT_HALVES[1]) {
+                sf_park_ParkHostageTakerStart();
+            }
+        }
+    } else if (type == 53) {
+        if (!sf_park_detonated_80116960) {
+            ref = ((struct SfPkObject *)gameObjectsInfo)[(sint16)id].ref_30;
+            if (ref != -1 && ref != 666
+                && gameObjectsModelInfo[gameObjectsInfo[ref].definition_00].class_00 == 46) {
+                sf_park_NPCCopKilledWashington(id, by, ref, 0, 0);
+            } else if (!ParkBusy) {
+                ParkBusy = 1;
+                sf_park_LevelMissionFailed(1, 0x42, 1);
+            }
+        }
+    } else if (type == 46) {
+        if (!(sf_park_gObjectives_8011699C != 0 ? (sf_park_gObjectives_8011699C->flags_20 & 2) : 0)
+            && !(sf_park_gObjectives_8011699C != 0 ? (sf_park_gObjectives_8011699C->flags_20 & 4) : 0)
+            && !(((struct SfPkObject *)gameObjectsInfo)[(sint16)id].gobj_34->flags_01 & 0x80)) {
+            sf_park_InterfaceCountdownReset(0);
+            sf_park_ObjectBombDeath3(1, 0x6B, 0);
+        }
+    } else if (type == 4) {
+        if (sf_park_gObjectives_8011699C == 0 || (!(sf_park_gObjectives_8011699C->completed_10 & 4) && !(sf_park_gObjectives_8011699C->flags_20 & 8))) {
+            sf_park_SysSoundQueueXA(-1, 0x48);
+            sf_park_StringContactMeiXingMsg();
+            sf_park_LevelMissionFailed(3, -1, 0);
+        }
+    }
+}
+
+/* PARK 0x8014708C; authored name; no prototype counterpart paired (level exit check: XA 0x4B when objectives 0, 1 and 3 are done). */
+sint32 ParkExitCheck(void)
+{
+    struct SfPkObjectives { uint8 opaque00[16]; sint32 completed_10; };
+    extern uint8 sf_park_mission_failed_80116B24;
+    extern struct SfPkObjectives *sf_park_gObjectives_8011699C;
+    extern void sf_park_SysPlayXA(sint16 track, const void *entity, sint32 force);
+    extern void sf_park_sub_80017BB0(void);
+
+#define SF_PK_DONE(n) (sf_park_gObjectives_8011699C != 0 ? (sf_park_gObjectives_8011699C->completed_10 & (1 << (n))) : 0)
+    if (!sf_park_mission_failed_80116B24 && SF_PK_DONE(0) && SF_PK_DONE(1) && SF_PK_DONE(3)) {
+        sf_park_SysPlayXA(0x4B, 0, 1);
+        return 1;
+    }
+    sf_park_sub_80017BB0();
+    return 0;
+#undef SF_PK_DONE
+}
+
+/* PARK 0x801474F8; authored name; prototype func_80141EFC (quip object check; retail asks SysSoundIsThisRightQuip). */
+sint32 ParkQuipCheck(sint16 id)
+{
+    struct SfPkObjectives { uint8 opaque00[28]; sint32 flags_1c; };
+    struct SfPkObject { uint8 opaque00[40]; sint32 xa_28; uint8 opaque2c[32]; };
+    extern sint16 sf_park_level_80130C88;
+    extern struct SfPkObjectives *sf_park_gObjectives_8011699C;
+    extern uint8 sf_park_SysSoundIsThisRightQuip(sint32 level, sint32 quip, sint32 xa);
+    sint32 xa;
+
+    xa = ((struct SfPkObject *)gameObjectsInfo)[id].xa_28;
+    if (xa >= 100) {
+        xa -= 100;
+    }
+    if (sf_park_SysSoundIsThisRightQuip(sf_park_level_80130C88, 0x46, xa) && sf_park_gObjectives_8011699C != 0) {
+        sf_park_gObjectives_8011699C->flags_1c |= 4;
+    }
+    return 1;
+}
+
 #else
 typedef int sf_overlay_park_counterparts_ps1_only;
 #endif

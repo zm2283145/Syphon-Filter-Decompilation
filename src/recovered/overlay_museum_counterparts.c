@@ -58,6 +58,66 @@ void MuseumNpcInteraction(sint16 event)
     }
 }
 
+/* MUSEUM 0x80146DA0; authored name; prototype func_80141AA0 (class-65 switch use posts message 0x23 to its target). */
+sint32 MuseumSwitchUse(sint16 id)
+{
+    struct SfMuRuntime { uint8 flags_00; uint8 opaque01; sint16 id_02; };
+    struct SfMuObject { uint8 opaque00[48]; sint32 link_30; struct SfMuRuntime *gobj_34; uint8 opaque38[20]; };
+    extern void sf_museum_SysPostMessage(sint32 msg, sint32 mode, sint32 from, sint32 a, sint32 b, sint32 c, sint32 d, sint32 e);
+    sint32 ref;
+
+    if (id != 666 && gameObjectsModelInfo[gameObjectsInfo[id].definition_00].class_00 == 65) {
+        ref = ((struct SfMuObject *)gameObjectsInfo)[((struct SfMuObject *)gameObjectsInfo)[id].gobj_34->id_02].link_30;
+        if (ref != -1 && !(((struct SfMuObject *)gameObjectsInfo)[ref].gobj_34->flags_00 & 8)) {
+            sf_museum_SysPostMessage(0x23, 3, id, ref, 0, 0, 0, 0);
+        }
+        return 2;
+    }
+    return 3;
+}
+
+/* MUSEUM 0x801470AC; authored name; prototype func_80141D34 (lock-code message; retail XA 0x2D). */
+uint32 MuseumLockCodeMessage(sint16 id)
+{
+    struct SfMuObject { uint8 opaque00[48]; sint32 link_30; uint8 opaque34[24]; };
+    extern sint16 sf_museum_npc_id2_80116B00;
+    extern uint8 sf_museum_lock_xa_80147D34;
+    extern uint32 sf_museum_gLockCodeRequiredMsg;
+    extern void sf_museum_SysPlayXA(sint16 track, const void *entity, sint32 force);
+
+    if (id == ((struct SfMuObject *)gameObjectsInfo)[sf_museum_npc_id2_80116B00].link_30 && !sf_museum_lock_xa_80147D34) {
+        sf_museum_lock_xa_80147D34 = 1;
+        sf_museum_SysPlayXA(0x2D, 0, 1);
+    }
+    return sf_museum_gLockCodeRequiredMsg;
+}
+
+/* MUSEUM 0x80146C10; authored name; prototype func_80141964 (level NPC destroyed; retail XA 0x2C, action 0x5C and the radio flag). */
+void MuseumNpcKilled(sint16 id, sint16 by)
+{
+    extern sint16 sf_museum_npc_id2_80116B00;
+    extern uint8 sf_museum_gPlayerRadioFlag_80116944;
+    extern uint8 sf_museum_SysSoundIsXAPlaying(void);
+    extern void sf_museum_SysStopXA(void);
+    extern void sf_museum_SysSoundQueueXA(sint32 entity, sint32 track);
+    extern void sf_museum_GameSysSetLetterBoxMode(sint32 mode);
+    extern void sf_museum_JoystickDeactivate(void);
+    extern void sf_museum_CASRequestAction(sint32 id, sint32 action);
+
+    if (!gMissionFailed && id == gLevelSpecificNpcID) {
+        MuseumNpcInteraction(0);
+    } else if (id == sf_museum_npc_id2_80116B00) {
+        if (sf_museum_SysSoundIsXAPlaying()) {
+            sf_museum_SysStopXA();
+        }
+        sf_museum_SysSoundQueueXA(-1, 0x2C);
+        sf_museum_GameSysSetLetterBoxMode(1);
+        sf_museum_JoystickDeactivate();
+        sf_museum_CASRequestAction(gPlayerOffset, 0x5C);
+        sf_museum_gPlayerRadioFlag_80116944 = 1;
+    }
+}
+
 #else
 typedef int sf_overlay_museum_counterparts_ps1_only;
 #endif

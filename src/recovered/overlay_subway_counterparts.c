@@ -26,6 +26,274 @@ void SubwayStartTextureAnimations(void)
     }
 }
 
+/* SUBWAY 0x80147D88; authored name (header overlay_subway.h); objective result from the objective object's frame Y (retail: 32-bit objective). The host guest reads the object chain from guest RAM. */
+sint16 SubwayObjectiveResult(sint32 objective)
+{
+    struct SfSwFrame { uint8 opaque00[20]; sint32 x_14; sint32 y_18; sint32 z_1c; };
+    struct SfSwAnim { uint8 opaque00[12]; struct SfSwFrame *frame_0c; };
+    struct SfSwRuntime { uint8 opaque00[8]; struct SfSwAnim *anim_08; };
+    struct SfSwObject { uint8 opaque00[52]; struct SfSwRuntime *gobj_34; uint8 opaque38[20]; };
+    sint32 pos[3];
+    sint32 ret;
+
+    if (objective == -1) {
+        return 0;
+    }
+    pos[0] = ((struct SfSwObject *)gameObjectsInfo)[objective].gobj_34->anim_08->frame_0c->x_14;
+    pos[1] = ((struct SfSwObject *)gameObjectsInfo)[objective].gobj_34->anim_08->frame_0c->y_18;
+    pos[2] = ((struct SfSwObject *)gameObjectsInfo)[objective].gobj_34->anim_08->frame_0c->z_1c;
+    ret = 3;
+    pos[1] = -pos[1];
+    if (pos[1] >= 0x4BA) {
+        ret = 1;
+    }
+    return ret;
+}
+
+/* SUBWAY 0x80146C88; authored name; prototype func_801416B8 (stop the two texture animations). */
+void SubwayStopTextureAnimations(void)
+{
+    extern SfTextureAnimation *SubwayTextureAnimA;
+    extern SfTextureAnimation *SubwayTextureAnimB;
+    extern uint8 SubwayTextureAnimAStarted;
+    extern uint8 SubwayTextureAnimBStarted;
+
+    if (SubwayTextureAnimAStarted) {
+        EGSDisplayStopTextureAnimation(SubwayTextureAnimA);
+        SubwayTextureAnimAStarted = 0;
+    }
+    if (SubwayTextureAnimBStarted) {
+        EGSDisplayStopTextureAnimation(SubwayTextureAnimB);
+        SubwayTextureAnimBStarted = 0;
+    }
+}
+
+/* SUBWAY 0x80146CF0; authored name; prototype func_80141720 (flashlight setup; fog bitfields cleared in one byte). */
+void SubwayFlashlightSetup(sint32 near, sint32 far, sint32 a, sint32 b, sint32 c)
+{
+    struct SfSwFog { uint8 count : 2; uint8 keep2 : 2; uint8 stopped : 1; uint8 rest : 3; uint8 opaque01[3]; };
+    extern uint32 sf_subway_light_80149A54[6];
+    extern sint32 sf_subway_light_param_80149A6C;
+    extern sint32 sf_subway_near_80149ADC;
+    extern sint32 sf_subway_far_80149AE0;
+    extern struct SfSwFog sf_subway_fog_80149B00[];
+    extern sint32 sf_subway_EGSDisplayFlashlightInit(uint32 *light);
+    extern void sf_subway_EGSDisplayFlashlightParams(uint32 *light, sint32 a, sint32 b, sint32 c);
+
+    sf_subway_EGSDisplayFlashlightInit(sf_subway_light_80149A54);
+    sf_subway_EGSDisplayFlashlightParams(sf_subway_light_80149A54, a, b, c);
+    sf_subway_light_param_80149A6C = 0x28;
+    sf_subway_near_80149ADC = near;
+    sf_subway_far_80149AE0 = far;
+    sf_subway_fog_80149B00[0].count = 0;
+    sf_subway_fog_80149B00[0].stopped = 0;
+}
+
+/* SUBWAY 0x8014860C; authored name; prototype func_8014277C (switch objective; retail XA 0x66). */
+sint32 SubwaySwitchObjectiveResult(sint16 id)
+{
+    struct SfSwState { uint8 keep0 : 2; uint8 switchUsed : 1; uint8 rest : 5; uint8 opaque01[3]; };
+    struct SfSwObject { uint8 opaque00[48]; sint32 link_30; uint8 opaque34[24]; };
+    extern struct SfSwState sf_subway_state_80149910[];
+    sint32 ref;
+
+    ref = ((struct SfSwObject *)gameObjectsInfo)[id].link_30;
+    if ((ref != 666 ? gameObjectsModelInfo[gameObjectsInfo[ref].definition_00].class_00 : 666) != 11) {
+        SysPlayXA(0x66, 0, 1);
+        sf_subway_state_80149910[0].switchUsed = 1;
+        LevelObjectiveComplete(2);
+        return 1;
+    }
+    return 3;
+}
+
+/* SUBWAY 0x801486DC; authored name; prototype func_8014284C (watch the player near the point; re-queued every 5 ticks). */
+void SubwayWatchPlayer(void *object)
+{
+    struct SfSwVec { sint32 vx; sint32 vy; sint32 vz; sint32 pad; };
+    struct SfSwMove { struct SfSwVec pos_00; };
+    struct SfSwHealth { uint8 opaque00[8]; sint16 health_08; };
+    struct SfSwRuntime { uint8 flags_00; uint8 opaque01[11]; struct SfSwMove *move_0c; uint8 opaque10[8]; struct SfSwHealth *health_18; };
+    extern struct SfSwRuntime *sf_subway_gObjPlayer_80116B9C;
+    extern struct SfSwVec sf_subway_point_801498FC;
+    extern void sf_subway_EGSGeometry_GetFuzzyXZDistancePoint2Point(struct SfSwVec *a, struct SfSwVec *b, sint32 *dist);
+    extern void sf_subway_func_80148CBC(struct SfSwRuntime *rt, struct SfSwVec *pos);
+    extern void sf_subway_SysExeTickQueueTimer(void (*fn)(void *object), sint32 delay, void *object);
+    struct SfSwRuntime *rt = (struct SfSwRuntime *)object;
+    struct SfSwVec pos;
+    sint32 dist;
+
+    if (!(rt->flags_00 & 0x20) && rt->health_18->health_08 > 0) {
+        if (rt->flags_00 & 0x40) {
+            pos = sf_subway_gObjPlayer_80116B9C->move_0c->pos_00;
+            sf_subway_EGSGeometry_GetFuzzyXZDistancePoint2Point(&pos, &sf_subway_point_801498FC, &dist);
+            if (dist < 0xA0) {
+                sf_subway_func_80148CBC(rt, &pos);
+            }
+        }
+        if (!(rt->flags_00 & 0x20)) {
+            sf_subway_SysExeTickQueueTimer(SubwayWatchPlayer, 5, rt);
+        }
+    }
+}
+
+/* SUBWAY 0x80146FF8; authored name; prototype func_80141DB8 (train flags of the head car vertically nearest the player). The host guest reads the same guest RAM. */
+uint8 SubwayNearestTrainFlags(void)
+{
+    struct SfSwFog { uint8 count : 2; uint8 keep2 : 2; uint8 stopped : 1; uint8 rest : 3; uint8 opaque01[3]; };
+    struct SfSwVec { sint32 vx; sint32 vy; sint32 vz; sint32 pad; };
+    struct SfSwMove { struct SfSwVec pos_00; };
+    struct SfSwFrame { uint8 opaque00[20]; sint32 x_14; sint32 y_18; sint32 z_1c; };
+    struct SfSwAnim { uint8 opaque00[12]; struct SfSwFrame *frame_0c; };
+    struct SfSwTrain { uint8 flags_00; uint8 flags_01; uint8 opaque02[6]; struct SfSwAnim *anim_08; };
+    struct SfSwPlayer { uint8 opaque00[12]; struct SfSwMove *move_0c; };
+    struct SfSwObject { uint8 opaque00[52]; struct SfSwTrain *gobj_34; uint8 opaque38[20]; };
+    extern struct SfSwPlayer *sf_subway_gObjPlayer_80116B9C;
+    extern uint16 sf_subway_train_ids_80149AF8[2];
+    extern struct SfSwFog sf_subway_fog_80149B00[];
+    struct SfSwVec pos;
+    struct SfSwVec heads[2];
+    struct SfSwTrain *head;
+    struct SfSwTrain *best;
+    sint32 bestDist;
+    sint32 dist;
+    int i;
+
+    bestDist = 0x7FFFFFFF;
+    i = 0;
+    best = 0;
+    pos = sf_subway_gObjPlayer_80116B9C->move_0c->pos_00;
+    for (; i < sf_subway_fog_80149B00[0].count; i++) {
+        head = ((struct SfSwObject *)gameObjectsInfo)[sf_subway_train_ids_80149AF8[i]].gobj_34;
+        (heads + i)->vx = head->anim_08->frame_0c->x_14;
+        (heads + i)->vy = head->anim_08->frame_0c->y_18;
+        (heads + i)->vz = head->anim_08->frame_0c->z_1c;
+        (heads + i)->vy = -(heads + i)->vy;
+        dist = pos.vy - heads[i].vy;
+        if (dist < 0) {
+            dist = -dist;
+        }
+        if (dist < bestDist) {
+            bestDist = dist;
+            best = head;
+        }
+    }
+    return best->flags_01;
+}
+
+/* SUBWAY 0x80147E48; authored name; prototype func_80141FC4 (player hits a cop: one-time CBDC agent marker; retail adds the 666 check). */
+void SubwayCopDamaged(sint16 id, sint16 by)
+{
+    struct SfSwFlags { uint8 npcDead : 1; uint8 crateDead : 1; uint8 switchUsed : 1; uint8 inTunnel : 1; uint8 agentMarked : 1; uint8 rest : 3; uint8 opaque01[3]; };
+    extern struct SfSwFlags sf_subway_flags_80149910[];
+    extern char *sf_subway_gCBCDAgentMsg_80116320;
+    extern sint16 sf_subway_level_80130C88;
+    extern uint16 sf_subway_TextAddMarker(uint16 marker, char *str, sint32 ticks, void *sprites);
+    extern void sf_subway_NPCCopDamagedCallback(sint16 id, sint16 by);
+    extern void sf_subway_ObjectBombDamagedCallback(sint16 id, sint16 by);
+
+    if (by == gPlayerOffset) {
+        if (!sf_subway_flags_80149910[0].agentMarked && sf_subway_level_80130C88 == 0
+            && (id != 666 ? gameObjectsModelInfo[gameObjectsInfo[id].definition_00].class_00 : 666) == 53) {
+            sf_subway_flags_80149910[0].agentMarked = 1;
+            sf_subway_TextAddMarker(id, sf_subway_gCBCDAgentMsg_80116320, 0x28, 0);
+        }
+        sf_subway_NPCCopDamagedCallback(id, by);
+        sf_subway_ObjectBombDamagedCallback(id, by);
+    }
+}
+
+/* SUBWAY 0x80147F5C; authored name; prototype func_801420D8 (a moving train kills the guards it touches). */
+void SubwayTrainHitGuards(void *object, sint16 by)
+{
+    struct SfSwVec { sint32 vx; sint32 vy; sint32 vz; sint32 pad; };
+    struct SfSwFrame { uint8 opaque00[20]; sint32 x_14; sint32 y_18; sint32 z_1c; };
+    struct SfSwAnim { uint8 opaque00[12]; struct SfSwFrame *frame_0c; };
+    struct SfSwHealth { uint8 opaque00[8]; sint16 health_08; };
+    struct SfSwRuntime { uint8 flags_00; uint8 opaque01; sint16 id_02; uint8 opaque04[4]; struct SfSwAnim *anim_08;
+                         uint8 opaque0c[12]; struct SfSwHealth *health_18; uint8 opaque1c[7]; uint8 flags_23; };
+    struct SfSwDisplayObj { uint8 opaque00[12]; struct SfSwFrame *frame_0c; uint8 opaque10[4]; uint16 idFlags_14; };
+    struct SfSwNode { struct SfSwDisplayObj *data_00; uint8 opaque04[4]; struct SfSwNode *next_08; };
+    struct SfSwDisplay { uint8 opaque00[140]; struct SfSwNode *objects_8c; };
+    struct SfSwObject { uint8 opaque00[52]; struct SfSwRuntime *gobj_34; uint8 opaque38[20]; };
+    extern void *sf_subway_gCamera_80115D84;
+    extern void sf_subway_CameraGetDisplay(void *camera, struct SfSwDisplay **display);
+    extern void sf_subway_EGSGeometry_GetFuzzyDistancePoint2Point(struct SfSwVec *a, struct SfSwVec *b, sint32 *dist);
+    extern void sf_subway_DamageGOBJ(sint32 a, sint16 by, sint16 id, sint32 health, sint32 kind);
+    struct SfSwRuntime *rt = (struct SfSwRuntime *)object;
+    struct SfSwVec pos;
+    struct SfSwVec other;
+    struct SfSwDisplay *display;
+    sint32 dist;
+    struct SfSwNode *node;
+    struct SfSwDisplayObj *obj;
+    struct SfSwFrame *frame;
+    struct SfSwRuntime *guard;
+    sint32 id;
+    uint16 flags;
+
+    if (!(rt->flags_00 & 0x80)) {
+        pos.vx = rt->anim_08->frame_0c->x_14;
+        pos.vy = rt->anim_08->frame_0c->y_18;
+        pos.vz = rt->anim_08->frame_0c->z_1c;
+        pos.vy = -pos.vy;
+        sf_subway_CameraGetDisplay(sf_subway_gCamera_80115D84, &display);
+        for (node = display->objects_8c; node != 0; node = node->next_08) {
+            obj = node->data_00;
+            flags = obj->idFlags_14;
+            frame = obj->frame_0c;
+            if ((flags & 0x2000) && rt->id_02 != (id = flags & 0x3FF) && id != 666
+                && gameObjectsModelInfo[gameObjectsInfo[id].definition_00].class_00 == 77) {
+                guard = ((struct SfSwObject *)gameObjectsInfo)[id].gobj_34;
+                if (guard->health_18->health_08 > 0) {
+                    other.vx = frame->x_14;
+                    other.vy = frame->y_18;
+                    other.vz = frame->z_1c;
+                    other.vy = -other.vy;
+                    sf_subway_EGSGeometry_GetFuzzyDistancePoint2Point(&other, &pos, &dist);
+                    if (dist < 0x20 && !(guard->flags_00 & 0x80)) {
+                        guard->flags_00 |= 0x80;
+                        sf_subway_DamageGOBJ(-1, by, id, guard->health_18->health_08, 0xF);
+                        guard->flags_23 |= 2;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* SUBWAY 0x80148BAC; authored name; prototype func_80142B6C (tunnel zone: fog, scrim and texture animations; retail calls 0x80147C68 / 0x80147B68(0)). */
+void SubwayTunnelZone(sint16 id, sint32 type)
+{
+    struct SfSwFlags { uint8 npcDead : 1; uint8 crateDead : 1; uint8 switchUsed : 1; uint8 inTunnel : 1; uint8 agentMarked : 1; uint8 rest : 3; uint8 opaque01[3]; };
+    struct SfSwLevData { uint8 opaque00; uint8 fogArg_01; sint16 fogDist_02; };
+    struct SfSwObject { uint8 opaque00[40]; sint32 pathStart_28; uint8 opaque2c[32]; };
+    extern struct SfSwLevData *sf_subway_gLevData_80116A60;
+    extern struct SfSwFlags sf_subway_flags_80149910[];
+    extern void sf_subway_GameCameraSetScrimOnFlag(uint8 on);
+    extern void sf_subway_GameCameraSetScrimScrollRate(sint32 rate);
+    extern void sf_subway_SubwayStartTextureAnimations(void);
+    extern void sf_subway_SubwayStopTextureAnimations(void);
+    extern void sf_subway_func_80147C68(void);
+    extern void sf_subway_func_80147B68(sint32 arg);
+
+    if (((struct SfSwObject *)gameObjectsInfo)[id].pathStart_28 == 1) {
+        sf_subway_flags_80149910[0].inTunnel = 0;
+        EGSDisplaySetTerrainFog(sf_subway_gLevData_80116A60->fogDist_02, sf_subway_gLevData_80116A60->fogArg_01);
+        sf_subway_GameCameraSetScrimOnFlag(1);
+        sf_subway_GameCameraSetScrimScrollRate(0);
+        sf_subway_SubwayStartTextureAnimations();
+        sf_subway_func_80147C68();
+    } else {
+        sf_subway_flags_80149910[0].inTunnel = 1;
+        EGSDisplaySetTerrainFog(0x384, sf_subway_gLevData_80116A60->fogArg_01);
+        sf_subway_GameCameraSetScrimOnFlag(0);
+        sf_subway_GameCameraSetScrimScrollRate(1);
+        sf_subway_SubwayStopTextureAnimations();
+        sf_subway_func_80147B68(0);
+    }
+}
+
 #else
 typedef int sf_overlay_subway_counterparts_ps1_only;
 #endif

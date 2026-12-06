@@ -46,6 +46,11 @@ checks to the frozen configuration. Existing synthetic configurations without
 an overlay field remain supported; newly generated projects always have `core`.
 
 `config/overlay_matching.json` separately records integrated whole functions.
+The inventory is one file per version, named by each matching config's
+`overlay_matching_inventory`: `config/overlay_matching.json` holds US 1.0
+(`SCUS_942.40_MAIN`) and `config/overlay_matching_ntsc-u-v1.1.json` holds US 1.1
+(`SCUS_942.40_REV1_MAIN`), so no single source file approaches the 1 MiB
+check_repo limit (`tests/test_overlay_matching_inventories.py`).
 The matching build compiles native and guest bodies independently with the pinned
 PS1 tools, links each at its authenticated raw-overlay address, and compares
 full sizes and hashes. A typed overlay ledger binds source, context, profile,
@@ -160,18 +165,26 @@ The other retail versions retain their independent main-executable category.
 | MENU | Supported partition | 31,912 | 4,576 | 0 |
 | TITLE | Supported partition | 13,972 | 6,452 | 0 |
 | LEVSPEC | Supported partition | 2,616 | 1,624 | 0 |
-| BASEEXT | Partial minimum | 84 | 16 | 21,568 |
-| CATACOMB | Partial minimum | 68 | 4 | 5,724 |
-| CAVE | Partial minimum | 368 | 2 | 14,030 |
-| CHOPPER | Partial minimum | 148 | 28 | 21,808 |
-| MUSEUM | Partial minimum | 136 | 2 | 5,758 |
-| MUSEUM2 | Partial minimum | 224 | 1 | 5,663 |
-| PARK | Partial minimum | 124 | 78 | 14,110 |
-| PARK2 | Partial minimum | 408 | 5 | 22,747 |
-| SUBWAY | Partial minimum | 112 | 10 | 13,406 |
-| SUBWAY2 | Partial minimum | 276 | 10 | 4,482 |
-| SUBWAY3 | Partial minimum | 176 | 12 | 9,704 |
-| WHOUSE | Partial minimum | 84 | 8 | 8,076 |
+| BASEEXT | Supported partition | 15,756 | 5,912 | 0 |
+| CATACOMB | Supported partition | 4,456 | 1,340 | 0 |
+| CAVE | Supported partition | 11,220 | 3,180 | 0 |
+| CHOPPER | Supported partition | 17,600 | 4,384 | 0 |
+| MUSEUM | Supported partition | 4,620 | 1,276 | 0 |
+| MUSEUM2 | Supported partition | 4,620 | 1,268 | 0 |
+| PARK | Supported partition | 8,608 | 5,704 | 0 |
+| PARK2 | Supported partition | 9,348 | 13,812 | 0 |
+| SUBWAY | Supported partition | 11,188 | 2,340 | 0 |
+| SUBWAY2 | Supported partition | 3,860 | 908 | 0 |
+| SUBWAY3 | Supported partition | 8,460 | 1,432 | 0 |
+| WHOUSE | Supported partition | 5,612 | 2,556 | 0 |
+
+Level banks are promoted one at a time from a partial minimum to a whole-.text partition (BASEEXT first,
+round 3): Code is the interval between the `.rdata` and `.data` sections that `config/overlay_data.json` already
+records for the bank, and the bank's `evidence.text_partition` records the checks: every word decodes, the
+interval splits into routines that each end in `jr ra` plus its delay slot with no data or padding words
+between them, the first routine starts with a stack prologue (WHOUSE: a leaf that begins with a global load), and every `j`/`jal` target lies in MAIN
+`.text`, the bank's own `.text` or the co-resident INIT bank (LevelCreateGOBJ, PathSetupEX). The prefix and
+suffix stay Data; unrecovered routines stay provisional range placeholders, not a function census.
 
 The Data column above is the original scope inventory. The data partition is now owned by
 `config/overlay_data.json` (id word + `.rdata`, `.data`, excluded zero BSS tail per overlay;

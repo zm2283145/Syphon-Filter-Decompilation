@@ -3,8 +3,9 @@
 Library code can sit in an overlay under a game-side name. For every bank this finds each
 PsyQ 4.3 LIB module whose whole .text (>= 64 bytes) is placed in the authenticated raw bank
 (relocation-aware, as tools/sdk_functions.py: unrelocated words equal retail, relocated words
-keep their instruction bits) and fails if any credited row in config/overlay_matching.json lies
-inside such a placement. Short single-routine modules (< 64 B, e.g. a generic call wrapper)
+keep their instruction bits) and fails if any credited overlay matching row lies
+inside such a placement (each version's rows are in the overlay_matching_inventory of its matching config).
+Short single-routine modules (< 64 B, e.g. a generic call wrapper)
 are not placement evidence. Rows recorded under a unit's library_routines are not credited.
 
 Usage (local; needs the raw banks under analysis/ and SF_PSYQ_LIB):
@@ -77,6 +78,14 @@ def library_rows(functions, found):
     return bad
 
 
+def matching_inventory(version):
+    """The overlay matching inventory of a version: one file per version, named by its matching config."""
+    for path in [ROOT / 'config/ps1_matching.json', *sorted((ROOT / 'config/versions').glob('*.json'))]:
+        config = json.loads(path.read_text())
+        if config.get('version') == version and config.get('overlay_matching_inventory'):
+            return config['overlay_matching_inventory']
+    sys.exit(f'{version} has no matching config with an overlay_matching_inventory')
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--version', default='SCUS_942.40_MAIN')
@@ -87,7 +96,7 @@ def main():
         sys.exit('SF_PSYQ_LIB must name the PsyQ 4.3 LIB directory')
     sections = library_sections(lib_dir)
     scopes = {s['id']: s for s in json.loads((ROOT / 'config/overlay_scopes.json').read_text())['versions'][args.version]}
-    units = json.loads((ROOT / 'config/overlay_matching.json').read_text())['versions'][args.version]
+    units = json.loads((ROOT / matching_inventory(args.version)).read_text())['versions'][args.version]
     failed = checked = 0
     for unit in units:
         if args.banks and unit['id'] not in args.banks:

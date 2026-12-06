@@ -519,3 +519,143 @@ void sf_TitleBuildMenu(void)
     }
     sf_title_new_menu_8014B468 = 0;
 }
+
+/* TITLE 0x80147A70; authored name; prototype func_80142324 (memory-card screen shutdown). MemCardStop is PsyQ LIBMCRD code placed in MOVIE.OVL (called, not credited). */
+void sf_TitleCardShutdown(void)
+{
+    extern uint32 sf_title_gTextCamera;
+    extern uint32 sf_title_gInterfaceWindow;
+    extern uint32 sf_title_poly_8014B064[];
+    extern uint32 sf_title_bkgd_8014B5A8[];
+    extern sint32 sf_title_card_state_8014A818;
+    extern uint8 sf_title_window_8014A810;
+    extern uint8 sf_title_window_8014A811;
+    extern void sf_title_MemCardStop(void);
+    extern sint32 sf_title_EGSDisplayDeletePoly(uint32 view, uint32 *poly);
+    extern sint32 sf_title_InterfaceSetMode(sint32 mode);
+    extern void TextRemoveWindowNow(sint32 window);
+
+    sf_title_MemCardStop();
+    sf_title_card_state_8014A818 = 8;
+    sf_title_EGSDisplayDeletePoly(sf_title_gTextCamera, sf_title_poly_8014B064);
+    sf_title_InterfaceSetMode(0);
+    TextRemoveWindowNow(sf_title_window_8014A810);
+    TextRemoveWindowNow(sf_title_window_8014A811);
+    EGSDisplayPacketAreaFree();
+    if (sf_title_bkgd_8014B5A8[0] != 0) {
+        sf_title_EGSDisplayDeletePoly(sf_title_gInterfaceWindow, sf_title_bkgd_8014B5A8);
+    }
+}
+
+/* TITLE 0x80147D78; authored name; prototype func_80142600 (format-card confirmation). MemCardSync/MemCardFormat are PsyQ LIBMCRD code placed in MOVIE.OVL (called, not credited). */
+void sf_TitleFormatCardConfirm(sint32 yes)
+{
+    extern sint16 sf_title_card_tail_8014A814;
+    extern sint16 sf_title_card_head_8014A816;
+    extern sint32 sf_title_card_state_8014A818;
+    extern sint32 sf_title_card_ops_8014A928[10];
+    extern sint32 sf_title_MemCardSync(sint32 mode, sint32 *cmd, sint32 *result);
+    extern sint32 sf_title_MemCardFormat(sint32 channel);
+    extern sint32 sf_title_func_80148070(sint32 result);
+    extern void sf_title_func_80148230(sint32 op);
+
+    if (yes) {
+        sf_title_MemCardSync(0, 0, 0);
+        if (sf_title_func_80148070(sf_title_MemCardFormat(0))) {
+            sf_title_card_state_8014A818 = 5;
+            sf_title_func_80148230(sf_title_card_tail_8014A814 < sf_title_card_head_8014A816 ? sf_title_card_ops_8014A928[sf_title_card_tail_8014A814] : 9);
+        }
+    }
+}
+
+/* TITLE 0x80147E00; authored name; prototype func_80142688 (create-save-file confirmation). MemCardSync/MemCardCreateFile/MemCardWriteFile are PsyQ LIBMCRD code placed in MOVIE.OVL (called, not credited). */
+void sf_TitleCreateCardFileConfirm(sint32 yes)
+{
+    extern sint16 sf_title_card_tail_8014A814;
+    extern sint16 sf_title_card_head_8014A816;
+    extern sint32 sf_title_card_state_8014A818;
+    extern sint32 sf_title_card_ops_8014A928[10];
+    extern char sf_title_save_name_80146D10[];
+    extern uint8 sf_title_file_header_801469A4[];
+    extern sint32 sf_title_slot_levels_8014B470[10];
+    extern sint16 sf_title_last_slot_8014B498;
+    extern sint16 sf_title_last_slot2_8014B49A;
+    extern sint32 sf_title_MemCardSync(sint32 mode, sint32 *cmd, sint32 *result);
+    extern sint32 sf_title_MemCardCreateFile(sint32 channel, char *name, sint32 blocks);
+    extern sint32 sf_title_MemCardWriteFile(sint32 channel, char *name, uint8 *data, sint32 offset, sint32 bytes);
+    extern sint32 sf_title_func_80148070(sint32 result);
+    extern void sf_title_func_80148230(sint32 op);
+    extern void sf_title_func_80147C08(void);
+    sint32 i;
+
+    if (yes) {
+        sf_title_MemCardSync(0, 0, 0);
+        if (sf_title_func_80148070(sf_title_MemCardCreateFile(0, sf_title_save_name_80146D10, 1))) {
+            sf_title_card_state_8014A818 = 0;
+            sf_title_MemCardWriteFile(0, sf_title_save_name_80146D10, sf_title_file_header_801469A4, 0, 0x280);
+            for (i = 0; i < 5; i++) {
+                sf_title_slot_levels_8014B470[i] = 0;
+                sf_title_slot_levels_8014B470[i + 5] = 0;
+            }
+            sf_title_last_slot_8014B498 = 0;
+            sf_title_last_slot2_8014B49A = 0;
+            TitleBuildSlotMenu();
+            sf_title_MemCardSync(0, 0, 0);
+            sf_title_func_80148230(sf_title_card_tail_8014A814 < sf_title_card_head_8014A816 ? sf_title_card_ops_8014A928[sf_title_card_tail_8014A814] : 9);
+        }
+    } else {
+        sf_title_func_80147C08();
+    }
+}
+
+/* TITLE 0x801486A8; authored name (inventory sub_801486A8); stops the movie and deletes the four movie sprites. */
+void sf_TitleStopMovieSprites(void)
+{
+    struct SfTiSprite { uint8 opaque00[20]; sint32 unk_14; uint8 opaque18[16]; sint32 used_28; };
+    extern uint32 sf_title_gTextCamera;
+    extern struct SfTiSprite sf_title_movie_sprites_8014B4F0[4];
+    extern void sf_title_SysStopMovie(void);
+    extern void sf_title_EGSDisplayDeleteSprite(uint32 camera, struct SfTiSprite *sprite);
+    struct SfTiSprite *sprite;
+    int i;
+
+    sf_title_SysStopMovie();
+    for (i = 0; i < 4; i++) {
+        sprite = &sf_title_movie_sprites_8014B4F0[i];
+        sprite->unk_14 = 0;
+        if (sprite->used_28) {
+            sf_title_EGSDisplayDeleteSprite(sf_title_gTextCamera, sprite);
+        }
+    }
+}
+
+/* TITLE 0x80149830; authored name; starts the title songs when none is playing. */
+void sf_TitleStartMusic(sint32 playing)
+{
+    extern uint8 sf_title_music_on_801168D0;
+    extern void sf_title_SysPlaySong(sint32 song, sint32 channel, sint32 first, sint32 second);
+
+    if (!playing) {
+        sf_title_music_on_801168D0 = 1;
+        sf_title_SysPlaySong(5, 2, 0, 0);
+        sf_title_SysPlaySong(5, 0, 0, 0);
+    }
+}
+
+/* TITLE 0x8014A430; authored name (MAIN reaches this entry through its host stub TitleSaveScreen): open the memory-card save screen. */
+void sf_TitleOpenSaveScreen(void)
+{
+    extern sint32 sf_title_cur_item_8014A8F0;
+    extern void sf_title_func_80147924(void);
+    extern void sf_title_func_8014775C(uint32 mode);
+    extern void sf_title_InterfaceForceOff(void);
+    extern sint32 sf_title_InterfaceSetMode(sint32 mode);
+    extern void sf_title_TitleQueueCardOp(sint32 op);
+
+    sf_title_func_80147924();
+    sf_title_func_8014775C(2);
+    sf_title_InterfaceForceOff();
+    sf_title_InterfaceSetMode(7);
+    sf_title_TitleQueueCardOp(0);
+    sf_title_cur_item_8014A8F0 = 1;
+}
