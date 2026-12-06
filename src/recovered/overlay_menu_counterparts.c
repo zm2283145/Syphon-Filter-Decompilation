@@ -372,7 +372,7 @@ void MenuBuildObjectiveList(void)
         sf_menu_objective_items_80145DAC[1].strings = &sf_menu_text_80145D54;
         sf_menu_objective_items_80145DAC[1].textIds = ids;
     }
-    sf_menu_item_counts_801462A7[11] = item - sf_menu_objective_items_80145DAC;
+    sf_menu_item_counts_801462A7[11] = (uint8)(item - sf_menu_objective_items_80145DAC);
 }
 
 /* MENU 0x80144004; authored name; prototype counterpart func_8013D95C (primary objective list). */
@@ -438,7 +438,7 @@ void MenuBuildPrimaryObjectiveList(void)
             SF_MO_ADD(i)
         }
     }
-    sf_menu_item_counts_801462A7[10] = item - sf_menu_objective_items_80145DAC;
+    sf_menu_item_counts_801462A7[10] = (uint8)(item - sf_menu_objective_items_80145DAC);
 #undef SF_MO_ADD
 #undef SF_MO_OBJ
 }

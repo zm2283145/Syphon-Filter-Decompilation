@@ -10,7 +10,9 @@ void sf_TitleSetSelectionTarget(sint32 x, sint32 y, sint32 w, sint32 h)
 #define SF_MO_WORD(field) (*(sint32 *)&sf_title_selection_8014B240[1].field)
 #else
 #define sf_title_selection_8014B240 SF_DRAFT_PTR(struct SfMoRect, 0x8014B240u)
-#define SF_MO_WORD(field) (*SF_DRAFT_PTR(sint32, 0x8014B248u + __builtin_offsetof(struct SfMoRect, field)))
+#define SF_MO_WORD_x (*SF_DRAFT_PTR(sint32, 0x8014B248u))
+#define SF_MO_WORD_w (*SF_DRAFT_PTR(sint32, 0x8014B24Cu))
+#define SF_MO_WORD(field) SF_MO_WORD_##field
 #endif
 
     SF_MO_WORD(x) = ((x << 6) & 0xFFFF) | (y << 22);
@@ -20,6 +22,10 @@ void sf_TitleSetSelectionTarget(sint32 x, sint32 y, sint32 w, sint32 h)
     sf_title_selection_8014B240[2].w = (sf_title_selection_8014B240[1].w - sf_title_selection_8014B240[0].w) / 8;
     sf_title_selection_8014B240[2].h = (sf_title_selection_8014B240[1].h - sf_title_selection_8014B240[0].h) / 8;
 #undef SF_MO_WORD
+#ifndef SF_PS1_MATCHING
+#undef SF_MO_WORD_x
+#undef SF_MO_WORD_w
+#endif
 #ifndef SF_PS1_MATCHING
 #undef sf_title_selection_8014B240
 #endif
@@ -33,12 +39,12 @@ void sf_TitleSlideSelection(void)
 #ifdef SF_PS1_MATCHING
     extern struct SfMoRect sf_title_selection_8014B240[3];
 #else
-#define sf_title_selection_8014B240 SF_DRAFT_PTR(struct SfMoRect, 0x8014B240u)
+#define sf_title_selection_8014B240 ((struct SfMoRect *)sf_draft_guest_ptr(0x8014B240u))
 #endif
 #ifdef SF_PS1_MATCHING
     extern struct SfMoPolyF4 sf_title_highlight_8014B06C;
 #else
-#define sf_title_highlight_8014B06C (*SF_DRAFT_PTR(struct SfMoPolyF4, 0x8014B06Cu))
+#define sf_title_highlight_8014B06C (*(struct SfMoPolyF4 *)sf_draft_guest_ptr(0x8014B06Cu))
 #endif
     sint32 x, y, x2, y2;
 
@@ -91,17 +97,17 @@ sint32 sf_TitleNextCardOp(void)
 #ifdef SF_PS1_MATCHING
     extern sint16 sf_title_card_tail_8014A814;
 #else
-#define sf_title_card_tail_8014A814 (*SF_DRAFT_PTR(sint16, 0x8014A814u))
+#define sf_title_card_tail_8014A814 (*(sint16 *)sf_draft_guest_ptr(0x8014A814u))
 #endif
 #ifdef SF_PS1_MATCHING
     extern sint16 sf_title_card_head_8014A816;
 #else
-#define sf_title_card_head_8014A816 (*SF_DRAFT_PTR(sint16, 0x8014A816u))
+#define sf_title_card_head_8014A816 (*(sint16 *)sf_draft_guest_ptr(0x8014A816u))
 #endif
 #ifdef SF_PS1_MATCHING
     extern sint32 sf_title_card_ops_8014A928[10];
 #else
-#define sf_title_card_ops_8014A928 SF_DRAFT_PTR(sint32, 0x8014A928u)
+#define sf_title_card_ops_8014A928 ((sint32 *)sf_draft_guest_ptr(0x8014A928u))
 #endif
 
     if (sf_title_card_tail_8014A814 == sf_title_card_head_8014A816) {
@@ -198,30 +204,42 @@ void sf_TitleBuildSlotMenu(void)
 #ifdef SF_PS1_MATCHING
     extern sint32 sf_title_card_state_8014A818;
 #else
-#define sf_title_card_state_8014A818 (*SF_DRAFT_PTR(sint32, 0x8014A818u))
+#define sf_title_card_state_8014A818 (*(sint32 *)sf_draft_guest_ptr(0x8014A818u))
 #endif
 #ifdef SF_PS1_MATCHING
     extern struct SfMoMenuEntry sf_title_slot_menu_8014A85C[7];
 #else
-#define sf_title_slot_menu_8014A85C SF_DRAFT_PTR(struct SfMoMenuEntry, 0x8014A85Cu)
+#define sf_title_slot_menu_8014A85C ((struct SfMoMenuEntry *)sf_draft_guest_ptr(0x8014A85Cu))
 #endif
 #ifdef SF_PS1_MATCHING
     extern uint16 sf_title_strings_8014B458[10];
 #else
-#define sf_title_strings_8014B458 SF_DRAFT_PTR(uint16, 0x8014B458u)
+#define sf_title_strings_8014B458 ((uint16 *)sf_draft_guest_ptr(0x8014B458u))
 #endif
 #ifdef SF_PS1_MATCHING
     extern sint32 sf_title_slot_levels_8014B470[5];
 #else
-#define sf_title_slot_levels_8014B470 SF_DRAFT_PTR(sint32, 0x8014B470u)
+#define sf_title_slot_levels_8014B470 ((sint32 *)sf_draft_guest_ptr(0x8014B470u))
 #endif
+#ifdef SF_PS1_MATCHING
     extern char *sf_title_level_names_8010DDCC[];
+#else
+#define sf_title_level_names_8010DDCC ((char * *)sf_draft_guest_ptr(0x8010DDCCu))
+#endif
+#ifdef SF_PS1_MATCHING
     extern char *sf_title_text_8014A4EC;
+#else
+#define sf_title_text_8014A4EC (*(char * *)sf_draft_guest_ptr(0x8014A4ECu))
+#endif
+#ifdef SF_PS1_MATCHING
     extern char *sf_title_text_8014A4E4;
+#else
+#define sf_title_text_8014A4E4 (*(char * *)sf_draft_guest_ptr(0x8014A4E4u))
+#endif
 #ifdef SF_PS1_MATCHING
     extern sint32 sf_title_menu_items_8014A8B4[7];
 #else
-#define sf_title_menu_items_8014A8B4 SF_DRAFT_PTR(sint32, 0x8014A8B4u)
+#define sf_title_menu_items_8014A8B4 ((sint32 *)sf_draft_guest_ptr(0x8014A8B4u))
 #endif
     sint32 i;
 
@@ -248,6 +266,9 @@ void sf_TitleBuildSlotMenu(void)
 #undef sf_title_slot_menu_8014A85C
 #undef sf_title_strings_8014B458
 #undef sf_title_slot_levels_8014B470
+#undef sf_title_level_names_8010DDCC
+#undef sf_title_text_8014A4EC
+#undef sf_title_text_8014A4E4
 #undef sf_title_menu_items_8014A8B4
 #endif
 }
