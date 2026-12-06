@@ -126,3 +126,78 @@ void sf_CaveHitXA(sint16 id, sint16 by)
         SysPlayXA(0x27, 0, 1);
     }
 }
+
+/* CAVE 0x801480D0; authored name; prototype func_8014217C (fade the fires and smoke of class 0x36 objects). */
+void sf_CaveFadeFires(sint32 unused)
+{
+    struct SfCvRuntime { uint8 opaque00[35]; uint8 flags_23; };
+    extern sint32 sf_cave_gLevelGameObjCount;
+    extern void sf_cave_LevelGetPathInfo(sint32 id, sint32 *start, sint32 *path);
+    extern sint32 sf_cave_ParticleFireFade(sint16 id);
+    extern sint32 sf_cave_ParticleSmokeFade(sint16 id);
+    int i;
+    int type;
+    sint32 start;
+    sint32 path;
+    sint32 burning;
+
+    for (i = 0; i < sf_cave_gLevelGameObjCount; i++) {
+        type = i != 666 ? gameObjectsModelInfo[gameObjectsInfo[i].definition_00].class_00 : 666;
+        if (type == 0x36) {
+            sf_cave_LevelGetPathInfo(i, &start, &path);
+            if (start == 1) {
+                burning = sf_cave_ParticleFireFade(i);
+            } else {
+                burning = sf_cave_ParticleSmokeFade(i);
+            }
+            if (burning == 0) {
+                ((struct SfCvRuntime *)((SfOverlayObject76 *)gameObjectsInfo)[i].gobj_34)->flags_23 |= 2;
+            }
+        }
+    }
+}
+
+/* CAVE 0x80148588; prototype SIPHON.MAP name SiloMissileAction (missile climb: exhaust particles, thrust, then stop; retail clears 0x8011692C). */
+void sf_SiloMissileAction(void *object)
+{
+    struct SfCvVec { sint32 vx; sint32 vy; sint32 vz; sint32 pad; };
+    struct SfCvVec3 { sint32 vx; sint32 vy; sint32 vz; };
+    struct SfCvFrame { uint8 opaque00[20]; sint32 x_14; sint32 y_18; sint32 z_1c; };
+    struct SfCvAnim { uint8 opaque00[12]; struct SfCvFrame *frame_0c; };
+    struct SfCvMove { uint8 opaque00[112]; struct SfCvVec3 vel_70; };
+    struct SfCvRuntime { uint8 flags_00; uint8 flags_01; sint16 id_02; sint32 unk_04; struct SfCvAnim *anim_08; struct SfCvMove *move_0c;
+                         uint8 opaque10[19]; uint8 flags_23; };
+    extern sint32 sf_cave_gExeTick_80116A88;
+    extern uint8 sf_cave_gExploDir_8010B780[];
+    extern struct SfCvVec3 sf_cave_missile_accel_80146F70;
+    extern uint8 sf_cave_byte_8011692C;
+    extern void sf_cave_ParticleExplosion(sint16 id, struct SfCvVec *pos, void *dir, sint32 size, sint32 arg4);
+    extern void sf_cave_SysPostMessage(sint32 msg, sint32 mode, sint32 from, sint32 a, sint32 b, sint32 c, sint32 d, sint32 e);
+    extern void sf_cave_MovementRemoveGobj(struct SfCvRuntime *rt);
+#define rt ((struct SfCvRuntime *)object)
+    struct SfCvVec pos;
+
+    pos.vx = rt->anim_08->frame_0c->x_14;
+    pos.vy = rt->anim_08->frame_0c->y_18;
+    pos.vz = rt->anim_08->frame_0c->z_1c;
+    pos.vy = -pos.vy;
+    if (!(sf_cave_gExeTick_80116A88 & 3)) {
+        pos.vy -= 0x7A0;
+        sf_cave_ParticleExplosion(rt->id_02, &pos, sf_cave_gExploDir_8010B780, 0x1000, 0);
+        pos.vy -= 0x120;
+        sf_cave_ParticleExplosion(rt->id_02, &pos, sf_cave_gExploDir_8010B780, 0x800, 0);
+    }
+    if (rt->unk_04 > pos.vy) {
+        rt->move_0c->vel_70.vx += sf_cave_missile_accel_80146F70.vx;
+        rt->move_0c->vel_70.vy += sf_cave_missile_accel_80146F70.vy;
+        rt->move_0c->vel_70.vz += sf_cave_missile_accel_80146F70.vz;
+        sf_cave_SysPostMessage(10, 4, rt->id_02, rt->id_02, 0, 0, 0, 0);
+    } else {
+        rt->flags_23 = (rt->flags_23 & ~4) | 2;
+        rt->flags_00 &= ~8;
+        sf_cave_MovementRemoveGobj(rt);
+        SysStopSong(0, 0x18);
+        sf_cave_byte_8011692C = 0;
+    }
+#undef rt
+}
