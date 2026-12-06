@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "90dbe146f8cb418a2f7b40e998350db978169d25b52818a7e2ad0fbe16b969e2",
+  "source_digest": "f4ede46c09ba67e3d2601eb293d45d69a0c74a2421b213366df1be2e7cfa1988",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -11333,6 +11333,24 @@
       "hand_written_assembly": true
     },
     {
+      "name": "LOSSetupGTE",
+      "source_path": "src/asm/los_setup_gte.s",
+      "compiler": "gnu-as",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-march=r3000",
+        "-mabi=32",
+        "-EL",
+        "-no-pad-sections"
+      ],
+      "address": "0x80077BFC",
+      "target_size": 436,
+      "compiled_size": 436,
+      "compiled_sha256": "11e745be6a37e4dbcbb668e89d28be51376cec6d80ce9ae559e22e128fe93299",
+      "exact": true,
+      "hand_written_assembly": true
+    },
+    {
       "name": "WeaponReload",
       "source_path": "src/recovered/main_a_retail.c",
       "compiler": "gcc-2.7.2-psx",
@@ -16445,7 +16463,7 @@
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "90dbe146f8cb418a2f7b40e998350db978169d25b52818a7e2ad0fbe16b969e2",
+    "source_digest": "f4ede46c09ba67e3d2601eb293d45d69a0c74a2421b213366df1be2e7cfa1988",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

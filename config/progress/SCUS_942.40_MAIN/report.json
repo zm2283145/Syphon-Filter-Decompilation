@@ -1,16 +1,16 @@
 {
   "measures": {
-    "fuzzy_match_percent": 42.754295,
+    "fuzzy_match_percent": 42.800896,
     "total_code": "935644",
-    "matched_code": "400028",
-    "matched_code_percent": 42.754295,
+    "matched_code": "400464",
+    "matched_code_percent": 42.800896,
     "total_data": "153548",
     "matched_data": "153536",
     "matched_data_percent": 99.99219,
     "total_functions": 2519,
-    "matched_functions": 1866,
-    "matched_functions_percent": 74.07702,
-    "total_units": 2355
+    "matched_functions": 1867,
+    "matched_functions_percent": 74.116714,
+    "total_units": 2356
   },
   "units": [
     {
@@ -27469,33 +27469,67 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_80077BFC",
+      "name": "core/LOSSetupGTE",
       "measures": {
-        "total_code": "932",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "436",
+        "matched_code": "436",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "932",
+          "size": "436",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_80077BFC",
+          "name": "LOSSetupGTE",
           "size": "436",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/asm/los_setup_gte.s",
+        "progress_categories": [
+          "core",
+          "main_asm"
+        ]
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_80077DB0",
+      "measures": {
+        "total_code": "496",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "496",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "LOSSetupGTEBoth",
           "size": "496",
           "metadata": {},
-          "address": "436"
+          "address": "0"
         }
       ],
       "metadata": {
@@ -90579,16 +90613,16 @@
       "id": "core",
       "name": "Main executable",
       "measures": {
-        "fuzzy_match_percent": 46.35114,
+        "fuzzy_match_percent": 46.40445,
         "total_code": "817844",
-        "matched_code": "379080",
-        "matched_code_percent": 46.35114,
+        "matched_code": "379516",
+        "matched_code_percent": 46.40445,
         "matched_data_percent": 100.0,
         "total_functions": 2252,
-        "matched_functions": 1649,
-        "matched_functions_percent": 73.2238,
+        "matched_functions": 1650,
+        "matched_functions_percent": 73.2682,
         "complete_data_percent": 100.0,
-        "total_units": 1940
+        "total_units": 1941
       }
     },
     {
@@ -90596,15 +90630,15 @@
       "name": "Main executable: hand-written assembly",
       "measures": {
         "fuzzy_match_percent": 100.0,
-        "total_code": "31492",
-        "matched_code": "31492",
+        "total_code": "31928",
+        "matched_code": "31928",
         "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 60,
-        "matched_functions": 60,
+        "total_functions": 61,
+        "matched_functions": 61,
         "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
-        "total_units": 60
+        "total_units": 61
       }
     },
     {
