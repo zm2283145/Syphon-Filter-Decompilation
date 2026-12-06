@@ -482,13 +482,6 @@ void FlushSectorFromCache(int32_t a0)
     args[0] = (uint32_t)(uintptr_t)a0;
     (void)sf_draft_call(0x80081E80u, 1u, args);
 }
-void WeaponAddAmmo(int32_t a0, int32_t a1)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    (void)sf_draft_call(0x80045554u, 2u, args);
-}
 uint32_t TextStatusMessage(const char * a0, int32_t a1)
 {
     uint32_t args[2];
@@ -724,10 +717,6 @@ void TerrainUpdateActivation(int32_t flag)
 void sub_80075E80(void)
 {
     (void)sf_draft_call(0x80075E80u, 0u, NULL);
-}
-void sub_80082724(void)
-{
-    (void)sf_draft_call(0x80082724u, 0u, NULL);
 }
 void MovementAddGobj(uint8_t *gobj)
 {

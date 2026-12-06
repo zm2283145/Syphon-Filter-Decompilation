@@ -12364,6 +12364,81 @@
         "--dont-force-G0"
       ],
       "prototype": "0x80017C54"
+    },
+    {
+      "name": "sub_80082724",
+      "address": "0x80082724",
+      "size": 128,
+      "target_sha256": "1bc07209ff3047ad7f2f13c93d089eb029acd1031e6dcd8efd290e430eb59a9b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfStreamFlags"
+      ],
+      "prototype": "0x80081F90"
+    },
+    {
+      "name": "PlayerReinit",
+      "address": "0x80027C54",
+      "size": 232,
+      "target_sha256": "0739cc692486b2ad80bccdbdf6645c47abc289a28586aafb793baafb3c4bcb26",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gObjPlayer,gSysInfo,SfByte_80116AF0"
+      ],
+      "prototype": "0x80029128"
+    },
+    {
+      "name": "WeaponAddAmmo",
+      "address": "0x80045554",
+      "size": 344,
+      "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "prototype": "0x80046540"
+    },
+    {
+      "name": "sub_8001747C",
+      "address": "0x8001747C",
+      "size": 16,
+      "target_sha256": "d66ffaca4809b1245a69f6aedca0c6930e8e43620ef5f63009dc3787e194bcc7",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_8001748C",
+      "address": "0x8001748C",
+      "size": 164,
+      "target_sha256": "aacfd3b49f5ebd300a0b4249cac6a228b52248d0417b015bab765243dadb172c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSysInfo"
+      ],
+      "prototype": "0x800171D8"
+    },
+    {
+      "name": "SetSoundNote",
+      "address": "0x800C2234",
+      "size": 1120,
+      "target_sha256": "23239dcb69a35f56eadcb5359ec4a3056ab0ec0b9795f8a5ec7f5164f43e7ecc",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "prototype": "0x800BD80C"
     }
   ],
   "external_functions": [
@@ -12742,12 +12817,6 @@
     {
       "name": "PickupAddUseMsg",
       "address": "0x8008C358",
-      "status": "unverified dependency",
-      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
-    },
-    {
-      "name": "SetSoundNote",
-      "address": "0x800C2234",
       "status": "unverified dependency",
       "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
     },
@@ -13590,11 +13659,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "WeaponAddAmmo",
-      "address": "0x80045554",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "EGSDisplayAnimateHMD",
       "address": "0x800D0DA8",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -13852,11 +13916,6 @@
     {
       "name": "sub_80075E80",
       "address": "0x80075E80",
-      "status": "Unnamed retail-only callee (no SIPHON.MAP counterpart); reference only, no matching credit."
-    },
-    {
-      "name": "sub_80082724",
-      "address": "0x80082724",
       "status": "Unnamed retail-only callee (no SIPHON.MAP counterpart); reference only, no matching credit."
     },
     {
@@ -14231,10 +14290,6 @@
     {
       "name": "sub_8008507C",
       "address": "0x8008507C"
-    },
-    {
-      "name": "sub_8001748C",
-      "address": "0x8001748C"
     },
     {
       "name": "sub_800924D0",
@@ -14664,6 +14719,18 @@
     {
       "name": "ParticleUpdateMovement",
       "address": "0x80054FBC"
+    },
+    {
+      "status": "unverified dependency",
+      "identity_evidence": "Authored name; retail address binding only (match-main): callee of PlayerReinit (prototype MAP SavePlayerPreserve)",
+      "address": "0x80092590",
+      "name": "sub_80092590"
+    },
+    {
+      "status": "unverified dependency",
+      "identity_evidence": "PsyQ libsnd SsUtChangePitch (SDK region), called by SetSoundNote",
+      "address": "0x800F8864",
+      "name": "SsUtChangePitch"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -21157,6 +21224,27 @@
       "name": "gDefaultDisplayPriority",
       "address": "0x80115D7C",
       "access_width": 1
+    },
+    {
+      "size": 4,
+      "identity_evidence": "Existing .sdata object D_80115CC4 (src/data owns the data): word swapped by sub_8001747C (gp+92)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "address": "0x80115CC4",
+      "name": "D_80115CC4"
+    },
+    {
+      "size": 4,
+      "identity_evidence": "Existing .sdata object D_80115CC0 (src/data owns the data; also bound as SfLevelObjectiveInstructionsCallback): optional callback run by sub_8001748C (gp+88)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "address": "0x80115CC0",
+      "name": "D_80115CC0"
+    },
+    {
+      "size": 4,
+      "identity_evidence": "Existing .sdata object D_80115D68 (src/data owns the data): end-of-level movie path format passed to sprintf by sub_8001748C",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "address": "0x80115D68",
+      "name": "D_80115D68"
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

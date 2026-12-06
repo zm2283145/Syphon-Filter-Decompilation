@@ -958,3 +958,16 @@ uint8_t CameraInit(uint8_t *cam, uint8_t *camera, SfOffset4 *position, SfOffset4
     args[11] = (uint32_t)display;
     return (uint8_t)sf_draft_call(0x80018014u, 12u, args);
 }
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/claude_main_r4.c). */
+void WeaponAddAmmo(int32_t a0, int32_t a1)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    (void)sf_draft_call(0x80045554u, 2u, args);
+}
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/claude_main_r4.c). */
+void sub_80082724(void)
+{
+    (void)sf_draft_call(0x80082724u, 0u, NULL);
+}

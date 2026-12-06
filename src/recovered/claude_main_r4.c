@@ -988,7 +988,7 @@ uint8_t CameraInit(uint8_t *camPtr, uint8_t *display, SfOffset4 *pos, SfOffset4 
     extern uint8_t gDefaultDisplayPriority;
     extern uint16_t sfCiNextId __asm__("SfCameraInitHalfword");
     extern int32_t sub_800CB250(int32_t a0, void *pos, int32_t dist, void *view, int32_t priority, int32_t a5, int32_t a6, void *cam);
-    extern void CameraSetMode(void *cam, uint8_t *mode, uint8_t *params);
+    extern uint8_t CameraSetMode(uint8_t *cam, uint8_t *mode, uint8_t *info);
 #define cam ((SfCiCam *)camPtr)
     uint8_t ret = 1;
     uint16_t dist;
@@ -1043,7 +1043,7 @@ uint8_t CameraInit(uint8_t *camPtr, uint8_t *display, SfOffset4 *pos, SfOffset4 
         cam->angle.accel.vz = 0;
         CameraSetLeadFrame((SfCamera *)cam, 0, 0);
         CameraSetWatchFrame((SfCamera *)cam, 0, 0);
-        CameraSetMode(cam, mode, params);
+        CameraSetMode(camPtr, mode, params);
         cam->accessVx = fov;
         CameraAccessMoveInfo((SfCamera *)cam, 1, 8, 0);
         cam->accessVx = fov;
@@ -1056,5 +1056,329 @@ uint8_t CameraInit(uint8_t *camPtr, uint8_t *display, SfOffset4 *pos, SfOffset4 
     }
     return ret;
 #undef cam
+}
+#endif
+
+/* 0x80082724: sub_80082724 (prototype MAP name StreamSynchronous; UnfilteredSyphon stream.c; kept under its existing binding name). Clears stream flag bit 0, then services stream requests (CheckStreamRequests twice per pass) until the active request list (gStreamReqListPause while the system state word is set, else gStreamReqListRun) is empty. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching; host builds keep their existing stand-in, if any. */
+#ifdef SF_PS1_MATCHING
+void sub_80082724(void)
+{
+    extern uint16_t SfStreamFlags;
+    extern int32_t sfSsState[] __asm__("gSystemStateWords");
+    extern int32_t sfSrPause __asm__("gStreamReqListPause");
+    extern int32_t sfSrRun __asm__("gStreamReqListRun");
+    extern void CheckStreamRequests(int32_t wait);
+
+    SfStreamFlags &= ~1;
+    while ((sfSsState[0] != 0 ? sfSrPause : sfSrRun) != 0) {
+        CheckStreamRequests(0);
+        CheckStreamRequests(0);
+    }
+}
+#endif
+
+/* 0x80027C54: PlayerReinit (prototype MAP name; UnfilteredSyphon player.c). Restores the player's health 150 and armour 600, re-adds the start weapons (pistol ammo x3, weapon 13, taser 99, weapon 21; weapon 18 from level 15 on), re-inits the CAS, selects and re-attaches the pistol, updates the weapon icon (sub_80040294) and, unless SfByte_80116AF0 is set, preserves the player state (sub_80092590). Retail takes the player object as its argument for the health record. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching; host builds keep their existing stand-in, if any. */
+#ifdef SF_PS1_MATCHING
+void PlayerReinit(uint8_t *player)
+{
+    typedef struct SfPrHealth {
+        uint8_t pad00[6];
+        int16_t armor;
+        int16_t health;
+    } SfPrHealth;
+    typedef struct SfPrObj {
+        uint8_t pad00[24];
+        SfPrHealth *healthInfo;
+    } SfPrObj;
+    typedef struct SfPrWeapon {
+        uint8_t pad00[10];
+        uint8_t startAmmo;
+        uint8_t pad0B[21];
+    } SfPrWeapon;
+    extern SfPrWeapon sfPrWeapons[] __asm__("gWeaponInfo");
+    extern int16_t sfPrLevel[] __asm__("gSysInfo");
+    extern uint8_t SfByte_80116AF0;
+    extern void PlayerCASInit(uint8_t *gobj, int32_t mode);
+    extern void WeaponAdd(int32_t weapon, int32_t ammo);
+    extern void WeaponSelect(uint8_t *gobj, int32_t weapon, int32_t quiet);
+    extern void WeaponReplace(uint8_t *gobj);
+    extern void sub_80040294(void);
+    extern void sub_80092590(void);
+
+    ((SfPrObj *)player)->healthInfo->health = 150;
+    ((SfPrObj *)player)->healthInfo->armor = 600;
+    WeaponAdd(1, sfPrWeapons[1].startAmmo * 3);
+    WeaponAdd(13, sfPrWeapons[13].startAmmo);
+    WeaponAdd(14, 99);
+    WeaponAdd(21, 0);
+    if (sfPrLevel[0] >= 15) {
+        WeaponAdd(18, 0);
+    }
+    PlayerCASInit(gObjPlayer, 1);
+    WeaponSelect(gObjPlayer, 1, 1);
+    WeaponReplace(gObjPlayer);
+    sub_80040294();
+    if (!SfByte_80116AF0) {
+        sub_80092590();
+    }
+}
+#endif
+
+/* 0x80045554: WeaponAddAmmo (prototype MAP name; UnfilteredSyphon weapon.c). Adds rounds to a weapon: clip weapons fill the reserve up to clip * extra-clip count (overflow tops up the loaded clip, reloading an empty one), clipless-reserve weapons fill the loaded count up to the clip, others just add; refreshes the weapon display for the current weapon and returns the rounds taken. Retail tests the clip size where the prototype tested the taser/no-ammo flag. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching; host builds keep their existing stand-in, if any. */
+#ifdef SF_PS1_MATCHING
+int32_t WeaponAddAmmo(int32_t weapon, int32_t rounds)
+{
+    typedef struct SfWaState {
+        uint16_t reserve;
+        uint16_t loaded;
+    } SfWaState;
+    typedef struct SfWaInfo {
+        uint8_t pad00[9];
+        uint8_t clipSize;
+        uint8_t pad0A[2];
+        uint32_t flags;
+        uint8_t pad10[16];
+    } SfWaInfo;
+    extern SfWaInfo sfWaInfo[] __asm__("gWeaponInfo");
+    extern SfWaState sfWaState[] __asm__("gWeaponState");
+    extern int32_t gCurrentWeapon;
+    extern int32_t WeaponReload(int32_t weapon);
+    extern void InterfaceWeaponDisplayUpdate(void);
+    SfWaState *state = &sfWaState[weapon];
+    int32_t shift;
+    int32_t clipSize;
+    int32_t reserve;
+    int32_t loaded;
+    int32_t max;
+    int32_t extra;
+
+    if (sfWaInfo[weapon].clipSize != 0) {
+        shift = sfWaInfo[weapon].flags & 7;
+        if (shift != 0) {
+            clipSize = sfWaInfo[weapon].clipSize;
+            reserve = state->reserve;
+            loaded = state->loaded;
+            if (reserve >= clipSize * (shift + 1)) {
+                return 0;
+            }
+            reserve += rounds;
+            max = clipSize * shift;
+            if (max < reserve) {
+                extra = reserve - max;
+                reserve = max;
+                if (extra != 0) {
+                    loaded += extra;
+                    if (clipSize < loaded) {
+                        rounds -= loaded - clipSize;
+                        loaded = clipSize;
+                    }
+                    state->loaded = loaded;
+                }
+            }
+            state->reserve = reserve;
+            if (state->loaded == 0) {
+                WeaponReload(weapon);
+            }
+        } else {
+            state->loaded += rounds;
+            if (sfWaInfo[weapon].clipSize < state->loaded) {
+                rounds -= state->loaded - sfWaInfo[weapon].clipSize;
+                state->loaded = sfWaInfo[weapon].clipSize;
+            }
+        }
+    } else {
+        state->loaded += rounds;
+    }
+    if (weapon == gCurrentWeapon) {
+        InterfaceWeaponDisplayUpdate();
+    }
+    return rounds;
+}
+#endif
+
+/* 0x8001747C: sub_8001747C (retail inventory name). Stores a new value in the sdata word D_80115CC4 and returns the previous one. Its 180-byte inventory span also held sub_8001748C (new inventory entry). */
+#ifdef SF_PS1_MATCHING
+int32_t sub_8001747C(int32_t value)
+{
+    extern int32_t D_80115CC4;
+    int32_t old = D_80115CC4;
+
+    D_80115CC4 = value;
+    return old;
+}
+#endif
+
+/* 0x8001748C: sub_8001748C (prototype MAP name LevelDoEOLMovie; UnfilteredSyphon level.c; kept under its existing binding name). Pops the system state, runs the optional callback D_80115CC0, formats the end-of-level movie path from gLevelNames[level] and plays it (320x240, half size 40, true colour, done message 33 to 0xFFFE/0xFFFE). Retail adds the callback to the prototype. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching; host builds keep their existing stand-in, if any. */
+#ifdef SF_PS1_MATCHING
+void sub_8001748C(int32_t movie)
+{
+    typedef struct SfEolInfo {
+        char name[128];
+        int16_t width;
+        int16_t height;
+        int16_t unk84;
+        int16_t halfSize;
+        uint8_t trueColor;
+        uint8_t doneMsgId;
+        uint8_t pad8A[2];
+        int32_t doneMsgFrom;
+        int32_t doneMsgTo;
+        uint8_t pad94[12];
+    } SfEolInfo;
+    extern void (*D_80115CC0)(void);
+    extern char D_80115D68[];
+    extern char *gLevelNames[];
+    extern int16_t sfEolLevel[] __asm__("gSysInfo");
+    extern void SysStatePop(void);
+    extern void SysPlayMovie(SfEolInfo *info);
+    SfEolInfo info;
+
+    SysStatePop();
+    if (D_80115CC0 != 0) {
+        D_80115CC0();
+    }
+    sprintf(info.name, D_80115D68, gLevelNames[sfEolLevel[0]]);
+    info.width = 320;
+    info.height = 240;
+    info.halfSize = 40;
+    info.trueColor = 1;
+    info.doneMsgId = 33;
+    info.unk84 = 0;
+    info.doneMsgFrom = 0xFFFE;
+    info.doneMsgTo = 0xFFFE;
+    SysPlayMovie(&info);
+}
+#endif
+
+/* 0x800C2234: SetSoundNote (prototype MAP name; UnfilteredSyphon snddrv.c). Sets the note of a bank sound: groups recurse over their idle members; one-shot/voiced sounds store it; looping sounds either retune their voices at once (SsUtChangePitch per voice) or schedule a SoundEvent slide over the given time (mode 3 rescales by the slide in progress). GetVoiceFromField is called with a 16-bit voice index, as retail truncates it. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching; host builds keep their existing stand-in, if any. */
+#ifdef SF_PS1_MATCHING
+void SetSoundNote(void *blockPtr, int16_t snd, int16_t note, int16_t time, int16_t mode)
+{
+    typedef struct SfSnEntry {
+        uint16_t flags;
+        uint8_t vab;
+        uint8_t seq;
+        int8_t sepNum;
+        uint8_t prog;
+        uint8_t firstTone;
+        uint8_t tone;
+        uint8_t note;
+        uint8_t vol;
+        int16_t pan;
+        uint8_t defVol;
+        uint8_t unk0D;
+        int16_t defPan;
+        int8_t numVoices;
+        uint8_t playTone;
+        uint8_t unk12;
+        uint8_t unk13;
+        int32_t voices;
+    } SfSnEntry;
+    typedef struct SfSnBlock {
+        int32_t id;
+        SfSnEntry *sounds;
+        int32_t vabId;
+        uint32_t numSounds;
+    } SfSnBlock;
+    typedef struct SfSnEvent {
+        int16_t kind;
+        int16_t id;
+        void *block;
+        uint16_t unk08;
+        int16_t step;
+        uint16_t unk0C;
+        int16_t unk0E;
+        int16_t value;
+    } SfSnEvent;
+    extern int32_t sfSnVoice(int32_t mask, int16_t index) __asm__("GetVoiceFromField");
+    extern void SsUtChangePitch(int16_t voice, int16_t vab, int16_t prog, int16_t oldNote, int16_t oldFine, int16_t newNote, int16_t newFine);
+#define block ((SfSnBlock *)blockPtr)
+#define abs(x) __builtin_abs(x)
+    SfSnEntry *sounds;
+    SfSnEvent *ev;
+    int32_t i;
+    int32_t diff;
+    int32_t target;
+    int32_t d;
+    int32_t type;
+
+    if (snd != -1 && (uint8_t)block->numSounds - 1 >= snd) {
+        sounds = block->sounds;
+        type = sounds[snd].flags & 0x1F;
+        if (type == 11) {
+            for (i = 0; i < sounds[snd].prog; i++) {
+                if (sounds[i + snd + 1].numVoices == -1) {
+                    SetSoundNote(block, snd + (int16_t)(i + 1), note, 0, 2);
+                }
+            }
+            return;
+        }
+        if (note == -1) {
+            note = sounds[snd].seq;
+        }
+        if (note >= 0x80) {
+            note = 0x7F;
+        }
+        switch (type) {
+        case 0:
+        case 14:
+            sounds[snd].tone = note;
+            break;
+        case 1:
+            if (sounds[snd].numVoices == -1) {
+                sounds[snd].tone = note;
+                return;
+            }
+            ev = (SfSnEvent *)FindSoundEvent(0, (int32_t)block, snd);
+            if (time == 0) {
+                RemoveSoundEvent(ev);
+                sounds[snd].tone = note;
+                for (i = 0; i < sounds[snd].numVoices; i++) {
+                    SsUtChangePitch(sfSnVoice(sounds[snd].voices, i), sounds[snd].vab, sounds[snd].prog,
+                                    sounds[snd].playTone, 0, sounds[snd].tone, sounds[snd].note);
+                }
+            } else {
+                target = note * 127;
+                diff = target - (sounds[snd].tone * 127 + sounds[snd].note);
+                if (diff == 0) {
+                    RemoveSoundEvent(ev);
+                    return;
+                }
+                if (mode == 3 && ev != 0) {
+                    d = target - ((ev->value >> 8) * 127 + (ev->value & 0xFF));
+                    if (d != 0) {
+                        time = abs(diff * time / d);
+                        if (time <= 0) {
+                            time = 1;
+                        }
+                    } else {
+                        time = 1;
+                    }
+                }
+                if (ev == 0) {
+                    ev = (SfSnEvent *)NewSoundEvent(0, (int32_t)block, snd);
+                }
+                if (time > abs(diff)) {
+                    ev->unk08 = abs(time / diff);
+                    ev->unk0E = 1;
+                    ev->unk0C = ev->unk08;
+                    if (note >= sounds[snd].tone) {
+                        ev->step = 1;
+                    } else {
+                        ev->step = -1;
+                    }
+                } else {
+                    ev->step = diff / time;
+                    ev->unk0E = 0;
+                }
+                ev->value = sounds[snd].note | (note << 8);
+            }
+            break;
+        case 2:
+            break;
+        }
+    }
+#undef block
+#undef abs
 }
 #endif
