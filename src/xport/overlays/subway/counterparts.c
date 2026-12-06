@@ -80,7 +80,7 @@ void sf_SubwayStopTextureAnimations(void)
 /* SUBWAY 0x80146CF0; authored name; prototype func_80141720 (flashlight setup; fog bitfields cleared in one byte). */
 void sf_SubwayFlashlightSetup(sint32 near, sint32 far, sint32 a, sint32 b, sint32 c)
 {
-    struct SfSwFog { uint8 count : 2; uint8 keep2 : 2; uint8 stopped : 1; uint8 rest : 3; uint8 opaque01[3]; };
+    struct SfSwFog { uint8 count : 2; uint8 current : 2; uint8 stopped : 1; uint8 reverse : 1; uint8 near : 1; uint8 shaking : 1; uint8 sound_01; uint8 opaque02[2]; };
     extern uint32 sf_subway_light_80149A54[6];
     extern sint32 sf_subway_light_param_80149A6C;
     extern sint32 sf_subway_near_80149ADC;
@@ -150,7 +150,7 @@ void sf_SubwayWatchPlayer(void *object)
 uint8 sf_SubwayNearestTrainFlags(void)
 {
 #ifdef SF_PS1_MATCHING
-    struct SfSwFog { uint8 count : 2; uint8 keep2 : 2; uint8 stopped : 1; uint8 rest : 3; uint8 opaque01[3]; };
+    struct SfSwFog { uint8 count : 2; uint8 current : 2; uint8 stopped : 1; uint8 reverse : 1; uint8 near : 1; uint8 shaking : 1; uint8 sound_01; uint8 opaque02[2]; };
     struct SfSwVec { sint32 vx; sint32 vy; sint32 vz; sint32 pad; };
     struct SfSwMove { struct SfSwVec pos_00; };
     struct SfSwFrame { uint8 opaque00[20]; sint32 x_14; sint32 y_18; sint32 z_1c; };
@@ -376,6 +376,152 @@ void sf_SubwayResetGroup(sint32 group, uint8 post)
         rt->move_0c->b_168 = 0;
         if (post) {
             sf_subway_SysPostMessage(10, 4, id, id, 0, 0, 0, 0);
+        }
+    }
+}
+
+/* SUBWAY 0x80146DA0; authored name; prototype MAP name AnimateMemCardScreen at the counterpart address is a stale label: builds a train from its head car, recording car ids and start positions for each linked car (state 7). */
+void sf_SubwayBuildTrain(void *object)
+{
+    struct SfSwFog { uint8 count : 2; uint8 current : 2; uint8 stopped : 1; uint8 rest : 3; uint8 opaque01[3]; };
+    struct SfSwPos { sint32 vx; sint32 vy; sint32 vz; sint32 pad; };
+    struct SfSwFrame { uint8 opaque00[20]; sint32 x_14; sint32 y_18; sint32 z_1c; };
+    struct SfSwAnim { uint8 opaque00[12]; struct SfSwFrame *frame_0c; };
+    struct SfSwRuntime { uint8 flags_00; uint8 flags_01; sint16 id_02; uint8 opaque04[4]; struct SfSwAnim *anim_08; uint8 opaque0c[22]; uint8 state_22; };
+    struct SfSwObject { uint8 opaque00[48]; sint16 link_30; uint8 opaque32[2]; struct SfSwRuntime *gobj_34; uint8 opaque38[20]; };
+#ifdef SF_PS1_MATCHING
+    extern struct SfSwObject *sfSwInfo __asm__("gameObjectsInfo");
+#else
+#define sfSwInfo (*(struct SfSwObject * *)sf_draft_guest_ptr(0x80115CCCu))
+#endif
+#ifdef SF_PS1_MATCHING
+    extern sint32 sf_subway_count_80116A5C;
+#else
+#define sf_subway_count_80116A5C (*(sint32 *)sf_draft_guest_ptr(0x80116A5Cu))
+#endif
+#ifdef SF_PS1_MATCHING
+    extern struct SfSwPos sf_subway_group_pos_801499B4[][5];
+#else
+#define sf_subway_group_pos_801499B4 ((struct SfSwPos (*)[5])sf_draft_guest_ptr(0x801499B4u))
+#endif
+#ifdef SF_PS1_MATCHING
+    extern uint16 sf_subway_group_ids_80149AE4[][5];
+#else
+#define sf_subway_group_ids_80149AE4 ((uint16 (*)[5])sf_draft_guest_ptr(0x80149AE4u))
+#endif
+#ifdef SF_PS1_MATCHING
+    extern uint16 sf_subway_train_ids_80149AF8[2];
+#else
+#define sf_subway_train_ids_80149AF8 ((uint16 *)sf_draft_guest_ptr(0x80149AF8u))
+#endif
+#ifdef SF_PS1_MATCHING
+    extern uint8 sf_subway_group_count_80149AFC[];
+#else
+#define sf_subway_group_count_80149AFC ((uint8 *)sf_draft_guest_ptr(0x80149AFCu))
+#endif
+#ifdef SF_PS1_MATCHING
+    extern struct SfSwFog sf_subway_fog_80149B00[];
+#else
+#define sf_subway_fog_80149B00 ((struct SfSwFog *)sf_draft_guest_ptr(0x80149B00u))
+#endif
+    struct SfSwRuntime *rt = (struct SfSwRuntime *)object;
+    struct SfSwRuntime *other;
+    struct SfSwObject *info;
+    int n;
+    int i;
+    sint16 ref;
+    uint8 found;
+
+    n = 0;
+    sf_subway_fog_80149B00[0].current = 0;
+    sf_subway_train_ids_80149AF8[sf_subway_fog_80149B00[0].count] = rt->id_02;
+    rt->flags_01 = sf_subway_fog_80149B00[0].count;
+    do {
+        sf_subway_group_ids_80149AE4[sf_subway_fog_80149B00[0].count][n] = rt->id_02;
+        (*(sf_subway_group_pos_801499B4[0] + sf_subway_fog_80149B00[0].count * 5 + n)).vx = rt->anim_08->frame_0c->x_14;
+        found = 0;
+        (*(sf_subway_group_pos_801499B4[0] + sf_subway_fog_80149B00[0].count * 5 + n)).vy = rt->anim_08->frame_0c->y_18;
+        (*(sf_subway_group_pos_801499B4[0] + sf_subway_fog_80149B00[0].count * 5 + n)).vz = rt->anim_08->frame_0c->z_1c;
+        (*(sf_subway_group_pos_801499B4[0] + sf_subway_fog_80149B00[0].count * 5 + n)).vy = -(*(sf_subway_group_pos_801499B4[0] + sf_subway_fog_80149B00[0].count * 5 + n)).vy;
+        info = sfSwInfo;
+        for (i = 0; i < sf_subway_count_80116A5C; i++, info++) {
+            other = info->gobj_34;
+            if (other != 0 && other->state_22 == 7) {
+                ref = sfSwInfo[other->id_02].link_30;
+                if (ref != -1 && sfSwInfo[ref].gobj_34 == rt) {
+                    rt = other;
+                    found = 1;
+                    rt->flags_01 = sf_subway_fog_80149B00[0].count;
+                    break;
+                }
+            }
+        }
+        n++;
+    } while (found);
+    sf_subway_group_count_80149AFC[sf_subway_fog_80149B00[0].count] = (uint8)n;
+    sf_subway_fog_80149B00[0].count++;
+#ifndef SF_PS1_MATCHING
+#undef sf_subway_count_80116A5C
+#undef sf_subway_group_pos_801499B4
+#undef sf_subway_group_ids_80149AE4
+#undef sf_subway_train_ids_80149AF8
+#undef sf_subway_group_count_80149AFC
+#undef sf_subway_fog_80149B00
+#undef sfSwInfo
+#endif
+}
+
+/* SUBWAY 0x80147B68; authored name; prototype func_80141B3C counterpart (marks the trains stopped and puts every train back at its start; retail adds the post argument and the car flag 8 test). */
+void sf_SubwayParkTrains(uint8 post)
+{
+    struct SfSwFog { uint8 count : 2; uint8 current : 2; uint8 stopped : 1; uint8 reverse : 1; uint8 near : 1; uint8 shaking : 1; uint8 sound_01; uint8 opaque02[2]; };
+    struct SfSwRuntime { uint8 flags_00; };
+    struct SfSwObject { uint8 opaque00[52]; struct SfSwRuntime *gobj_34; uint8 opaque38[20]; };
+    extern struct SfSwObject *sfSwInfo __asm__("gameObjectsInfo");
+    extern uint16 sf_subway_group_ids_80149AE4[][5];
+    extern struct SfSwFog sf_subway_fog_80149B00[];
+    extern void sf_subway_SubwayResetGroup(sint32 group, uint8 post);
+    int i;
+
+    if (!sf_subway_fog_80149B00[0].stopped) {
+        sf_subway_fog_80149B00[0].near = 0;
+        sf_subway_fog_80149B00[0].shaking = 0;
+        sf_subway_fog_80149B00[0].sound_01 &= ~1;
+        sf_subway_fog_80149B00[0].stopped = 1;
+        for (i = 0; i < sf_subway_fog_80149B00[0].count; i++) {
+            sf_subway_SubwayResetGroup(i, post || !(sfSwInfo[sf_subway_group_ids_80149AE4[i][0]].gobj_34->flags_00 & 8));
+        }
+    }
+}
+
+/* SUBWAY 0x80147C68; authored name; prototype func_80141BC8 counterpart (releases the trains: clears near/shake state, retail also clears car flag 8 on every car). */
+void sf_SubwayReleaseTrains(void)
+{
+    struct SfSwFog { uint8 count : 2; uint8 current : 2; uint8 stopped : 1; uint8 reverse : 1; uint8 near : 1; uint8 shaking : 1; uint8 sound_01; uint8 opaque02[2]; };
+    struct SfSwRuntime { uint8 flags_00; };
+    struct SfSwObject { uint8 opaque00[52]; struct SfSwRuntime *gobj_34; uint8 opaque38[20]; };
+    extern struct SfSwObject *sfSwInfo __asm__("gameObjectsInfo");
+    extern uint8 sf_subway_shake_80149A94[68];
+    extern uint16 sf_subway_group_ids_80149AE4[][5];
+    extern uint8 sf_subway_group_count_80149AFC[];
+    extern struct SfSwFog sf_subway_fog_80149B00[];
+    extern void sf_subway_GameCameraShakeStop(uint8 *shake);
+    int t;
+    int i;
+
+    if (sf_subway_fog_80149B00[0].stopped) {
+        if (sf_subway_fog_80149B00[0].near) {
+            sf_subway_fog_80149B00[0].near = 0;
+        }
+        if (sf_subway_fog_80149B00[0].shaking) {
+            sf_subway_fog_80149B00[0].shaking = 0;
+            sf_subway_GameCameraShakeStop(sf_subway_shake_80149A94);
+        }
+        sf_subway_fog_80149B00[0].stopped = 0;
+        for (t = 0; t < sf_subway_fog_80149B00[0].count; t++) {
+            for (i = 0; i < sf_subway_group_count_80149AFC[t]; i++) {
+                sfSwInfo[sf_subway_group_ids_80149AE4[t][i]].gobj_34->flags_00 &= ~8;
+            }
         }
     }
 }

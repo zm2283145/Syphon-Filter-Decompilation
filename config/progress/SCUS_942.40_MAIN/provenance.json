@@ -1,6 +1,6 @@
 {
-  "report_sha256": "5768ece966a5b18d1c62d1e5f5319d4fa60eae33205dcee8b7d51094133e2791",
-  "source_digest": "5f3cf18dba010fdbb2db1d28b1220385946eebd6dc24dfca2018a591501e512d",
+  "report_sha256": "723534d20e23beae3dfa78d633ae569c47aaf3330dcb56ede39fc79e2e76681e",
+  "source_digest": "87130c47523aa11c23dce9a8cdbdbf91cc856e2da350023298b4bb5b37afd39e",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "5c99da115cfbeb2508a9a1dbf8418844f65ebd5f68a6d6c924205834637c597a",
+      "inventory_sha256": "8ee0cb00dc1d7f8ce459408d9ccfb4127e360ba3ae623b2910a05d7046c46b7c",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -12841,9 +12841,9 @@
               "size": 176,
               "target_sha256": "b8fb5151fa09a21ae54cc5975573ad18bd649f3acafe6ab00b6e85f56b311b8e",
               "native_source": "src/recovered/overlay_subway_counterparts.c",
-              "native_body_sha256": "cbf86bb83c2a54aca050b4bbde5d8b5138accfe623d6e84e5630de08c58fb33c",
+              "native_body_sha256": "9075b6e637ce997320b7886c02ec4dac8035c2ec797dc16c37b4e58eda66d024",
               "guest_source": "src/xport/overlays/subway/counterparts.c",
-              "guest_body_sha256": "dcf9079f2adf447c8b24f65991374027e8c452299950d07a9a92d530e024609f",
+              "guest_body_sha256": "54a4b90f40f1fa0af9e0d8c14d9c2dfb3103e4bf5a0fe9da247f9ef17929bcc4",
               "compiler": "gcc-2.7.2-psx",
               "compiler_extra_flags": [],
               "assembler_flags": [],
@@ -12891,15 +12891,74 @@
               ]
             },
             {
+              "name": "SubwayBuildTrain",
+              "guest_name": "sf_SubwayBuildTrain",
+              "address": "0x80146da0",
+              "size": 600,
+              "target_sha256": "8b93a8fa04fabda6e17700f350606b281edbbdca280965b8fe4c387fb535f7f9",
+              "native_source": "src/recovered/overlay_subway_counterparts.c",
+              "native_body_sha256": "127a940d1e10a5feccc80f3deba20561c2d118d2972efc43afd29a39d7a18b35",
+              "guest_source": "src/xport/overlays/subway/counterparts.c",
+              "guest_body_sha256": "057a4fa6a1e510df43d47bb9fddaf1831c947375dc05f0af87b1405e1b3cc9cd",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "gameObjectsInfo",
+                  "address": "0x80115ccc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_subway_count_80116A5C",
+                  "address": "0x80116a5c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_subway_group_pos_801499B4",
+                  "address": "0x801499b4",
+                  "size": 160,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_subway_group_ids_80149AE4",
+                  "address": "0x80149ae4",
+                  "size": 20,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_subway_train_ids_80149AF8",
+                  "address": "0x80149af8",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_subway_group_count_80149AFC",
+                  "address": "0x80149afc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_subway_fog_80149B00",
+                  "address": "0x80149b00",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": []
+            },
+            {
               "name": "SubwayNearestTrainFlags",
               "guest_name": "sf_SubwayNearestTrainFlags",
               "address": "0x80146ff8",
               "size": 332,
               "target_sha256": "3a41e960eccd43ba39525f2fb22fa7a258c5dab51b8356342e0a40855fcd9125",
               "native_source": "src/recovered/overlay_subway_counterparts.c",
-              "native_body_sha256": "de820c7a157d1d008d3d88afd9a695317dbabdcf25a92c02372b0617bc0c3eae",
+              "native_body_sha256": "cae3c3995721361cdb045c65e274a87bad4127e2b19555642ab1bb393d705ed6",
               "guest_source": "src/xport/overlays/subway/counterparts.c",
-              "guest_body_sha256": "69b2720129a041f532907b748644b71e67db9355d5a3544b8505667ea52c6f02",
+              "guest_body_sha256": "20da7e0be888c1c8d059ad19aa3bb8f73680d6235d886ebfda74680646ebc360",
               "compiler": "gcc-2.7.2-psx",
               "compiler_extra_flags": [],
               "assembler_flags": [],
@@ -12978,6 +13037,98 @@
                 {
                   "name": "sf_subway_EGSFrameSetPosition",
                   "address": "0x800dc8ac"
+                }
+              ]
+            },
+            {
+              "name": "SubwayParkTrains",
+              "guest_name": "sf_SubwayParkTrains",
+              "address": "0x80147b68",
+              "size": 256,
+              "target_sha256": "0c6c7831fd74c392209cea876bda6ea0bdc5f9c15b4d1a8db7cd2c436fccae27",
+              "native_source": "src/recovered/overlay_subway_counterparts.c",
+              "native_body_sha256": "b122d8e22ef6e7730061e81a37625c44743169fbbc5fa7ac32a6b1c11bc23f9a",
+              "guest_source": "src/xport/overlays/subway/counterparts.c",
+              "guest_body_sha256": "1631f11be6f41a4cb82f24cf229458d982e09df0e33e86b09949bb78b78641b5",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "gameObjectsInfo",
+                  "address": "0x80115ccc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_subway_group_ids_80149AE4",
+                  "address": "0x80149ae4",
+                  "size": 20,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_subway_fog_80149B00",
+                  "address": "0x80149b00",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sf_subway_SubwayResetGroup",
+                  "address": "0x80147a18"
+                }
+              ]
+            },
+            {
+              "name": "SubwayReleaseTrains",
+              "guest_name": "sf_SubwayReleaseTrains",
+              "address": "0x80147c68",
+              "size": 288,
+              "target_sha256": "0944f54fcf108b667771e9c37820a993d0472ada4e145c8759483d23072299f4",
+              "native_source": "src/recovered/overlay_subway_counterparts.c",
+              "native_body_sha256": "f9016d25268d26f410b5a6643577d3396154481088a5756d7e7e81765787761c",
+              "guest_source": "src/xport/overlays/subway/counterparts.c",
+              "guest_body_sha256": "68129b6e75ac82ac5fd9c43900723fe5982aa013af2ab29ce5bc93fc03f77cda",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "gameObjectsInfo",
+                  "address": "0x80115ccc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_subway_shake_80149A94",
+                  "address": "0x80149a94",
+                  "size": 68,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_subway_group_ids_80149AE4",
+                  "address": "0x80149ae4",
+                  "size": 20,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_subway_group_count_80149AFC",
+                  "address": "0x80149afc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_subway_fog_80149B00",
+                  "address": "0x80149b00",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sf_subway_GameCameraShakeStop",
+                  "address": "0x800208cc"
                 }
               ]
             },
@@ -13562,6 +13713,65 @@
                   "address": "0x800cd724"
                 }
               ]
+            },
+            {
+              "name": "Subway3BuildTrain",
+              "guest_name": "sf_Subway3BuildTrain",
+              "address": "0x801469f8",
+              "size": 600,
+              "target_sha256": "fbf878dbd15ae3b7299212d0c54217770d1fa0b372859d152943e2da2789280a",
+              "native_source": "src/recovered/overlay_subway3_counterparts.c",
+              "native_body_sha256": "ae449dbc9c1ad66de1e5c244d8e17e348c3c20c6017f86c0b0e926a7dc2c4fbc",
+              "guest_source": "src/xport/overlays/subway3/counterparts.c",
+              "guest_body_sha256": "ac44606f4e17519a19aaa4efcf25f0b05bda66f7da42259be4edd7438570b198",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "gameObjectsInfo",
+                  "address": "0x80115ccc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_subway3_count_80116A5C",
+                  "address": "0x80116a5c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_subway3_car_pos_80148B84",
+                  "address": "0x80148b84",
+                  "size": 160,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_subway3_car_ids_80148CB4",
+                  "address": "0x80148cb4",
+                  "size": 20,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_subway3_train_ids_80148CC8",
+                  "address": "0x80148cc8",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_subway3_car_counts_80148CCC",
+                  "address": "0x80148ccc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "Subway3FlashlightPath",
+                  "address": "0x80148cd0",
+                  "size": 1,
+                  "access_width": 1
+                }
+              ],
+              "external_functions": []
             },
             {
               "name": "Subway3NearestCar",
@@ -19399,6 +19609,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "d969fb3066b2a58c1289a82bc636117633a7aab13eee89925d6a8adfb07d7bbc"
+    "compiler_ledger_sha256": "51c4a35fe1105dc36f29b02a64a4a98cac39671641d5c8876e0058670364b9ff"
   }
 }

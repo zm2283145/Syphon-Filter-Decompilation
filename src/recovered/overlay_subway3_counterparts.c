@@ -318,6 +318,60 @@ void Subway3TrainPlace(sint32 train, uint8 notify)
     }
 }
 
+/* SUBWAY3 0x801469F8; authored name; same body as SUBWAY 0x80146DA0 (prototype MAP label AnimateMemCardScreen is stale): builds a train from its head car, recording car ids and start positions. */
+void Subway3BuildTrain(void *object)
+{
+    struct SfS3Path { uint8 count : 2; uint8 current : 2; uint8 stopped : 1; uint8 reverse : 1; uint8 nearTrain : 1; uint8 shaking : 1; };
+    struct SfS3Pos { sint32 vx; sint32 vy; sint32 vz; sint32 pad; };
+    struct SfS3Frame { uint8 opaque00[20]; sint32 x_14; sint32 y_18; sint32 z_1c; };
+    struct SfS3Anim { uint8 opaque00[12]; struct SfS3Frame *frame_0c; };
+    struct SfS3Runtime { uint8 flags_00; uint8 flags_01; sint16 id_02; uint8 opaque04[4]; struct SfS3Anim *anim_08; uint8 opaque0c[22]; uint8 state_22; };
+    struct SfS3Object { uint8 opaque00[48]; sint16 link_30; uint8 opaque32[2]; struct SfS3Runtime *gobj_34; uint8 opaque38[20]; };
+    extern struct SfS3Object *sfS3Info __asm__("gameObjectsInfo");
+    extern sint32 sf_subway3_count_80116A5C;
+    extern struct SfS3Pos sf_subway3_car_pos_80148B84[][5];
+    extern uint16 sf_subway3_car_ids_80148CB4[][5];
+    extern uint16 sf_subway3_train_ids_80148CC8[2];
+    extern uint8 sf_subway3_car_counts_80148CCC[];
+    extern struct SfS3Path Subway3FlashlightPath[];
+    struct SfS3Runtime *rt = (struct SfS3Runtime *)object;
+    struct SfS3Runtime *other;
+    struct SfS3Object *info;
+    int n;
+    int i;
+    sint16 ref;
+    uint8 found;
+
+    n = 0;
+    Subway3FlashlightPath->current = 0;
+    sf_subway3_train_ids_80148CC8[Subway3FlashlightPath->count] = rt->id_02;
+    rt->flags_01 = Subway3FlashlightPath->count;
+    do {
+        sf_subway3_car_ids_80148CB4[Subway3FlashlightPath->count][n] = rt->id_02;
+        (*(sf_subway3_car_pos_80148B84[0] + Subway3FlashlightPath->count * 5 + n)).vx = rt->anim_08->frame_0c->x_14;
+        found = 0;
+        (*(sf_subway3_car_pos_80148B84[0] + Subway3FlashlightPath->count * 5 + n)).vy = rt->anim_08->frame_0c->y_18;
+        (*(sf_subway3_car_pos_80148B84[0] + Subway3FlashlightPath->count * 5 + n)).vz = rt->anim_08->frame_0c->z_1c;
+        (*(sf_subway3_car_pos_80148B84[0] + Subway3FlashlightPath->count * 5 + n)).vy = -(*(sf_subway3_car_pos_80148B84[0] + Subway3FlashlightPath->count * 5 + n)).vy;
+        info = sfS3Info;
+        for (i = 0; i < sf_subway3_count_80116A5C; i++, info++) {
+            other = info->gobj_34;
+            if (other != 0 && other->state_22 == 7) {
+                ref = sfS3Info[other->id_02].link_30;
+                if (ref != -1 && sfS3Info[ref].gobj_34 == rt) {
+                    rt = other;
+                    found = 1;
+                    rt->flags_01 = Subway3FlashlightPath->count;
+                    break;
+                }
+            }
+        }
+        n++;
+    } while (found);
+    sf_subway3_car_counts_80148CCC[Subway3FlashlightPath->count] = (uint8)n;
+    Subway3FlashlightPath->count++;
+}
+
 #else
 typedef int sf_overlay_subway3_counterparts_ps1_only;
 #endif
