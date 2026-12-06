@@ -72,8 +72,9 @@ def test_build_tile1_native_guest_and_original(native, sandbox):
 @pytest.mark.parametrize('which,calls,result', [
     # 1/2 (EGSDisplayHAStart2/HAStart) now forward into the verified EGSDisplayHAStart3 body.
     # The frame wrappers now enter the verified matrix setters. Only the remaining dependencies increment this fixture counter.
+    # 9 (ResetMIDICallback) now enters the verified SoundSeqCallback body, which returns at once for access -1.
     (0, 1, 0), (3, 2, 0), (4, 1, 0), (5, 0, 0), (6, 0, 0),
-    (8, 1, 0), (9, 1, 0), (10, 1, 0), (11, 1, 16), (12, 0, 1)])
+    (8, 1, 0), (9, 0, 0), (10, 1, 0), (11, 1, 16), (12, 0, 1)])
 def test_native_wrappers_call_their_callee_once(native, which, calls, result):
     configure = native.sf_test_sdk_rotation_configure
     configure.argtypes = [ctypes.c_void_p] * 3 + [ctypes.c_uint32] * 4
