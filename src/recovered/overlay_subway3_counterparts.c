@@ -249,6 +249,31 @@ void Subway3NpcKilled(sint16 id, sint16 by)
     }
 }
 
+/* SUBWAY3 0x80147E60; authored name; next path point of Aramov (follows the point link when set). */
+void Subway3AramovNextPoint(void *object)
+{
+    struct SfS3Point { sint16 x; sint16 y; sint16 z; uint8 opaque06[2]; sint8 next_08; uint8 opaque09[3]; };
+    struct SfS3Npc { uint8 opaque00[67]; uint8 point_43; };
+    struct SfS3Runtime { uint8 opaque00[2]; sint16 id_02; uint8 opaque04[24]; struct SfS3Npc *npc_1c; };
+    struct SfS3Vec { sint32 vx; sint32 vy; sint32 vz; };
+    extern struct SfS3Runtime *sf_subway3_aramov_80148B7C;
+    extern void sf_subway3_LevelGetPathInfo(sint32 id, sint32 *start, struct SfS3Point **path);
+    sint32 start;
+    struct SfS3Point *path;
+    sint32 point;
+#define out ((struct SfS3Vec *)object)
+
+    point = sf_subway3_aramov_80148B7C->npc_1c->point_43;
+    sf_subway3_LevelGetPathInfo(sf_subway3_aramov_80148B7C->id_02, &start, &path);
+    if (path[point].next_08 != -1) {
+        point = path[point].next_08;
+    }
+    out->vx = path[point].x;
+    out->vy = path[point].y;
+    out->vz = path[point].z;
+#undef out
+}
+
 #else
 typedef int sf_overlay_subway3_counterparts_ps1_only;
 #endif

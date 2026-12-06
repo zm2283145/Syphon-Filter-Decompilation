@@ -201,3 +201,76 @@ void sf_SiloMissileAction(void *object)
     }
 #undef rt
 }
+
+/* CAVE 0x80147668; authored name; adds objective 1 for unlinked objects, else objective 0. */
+void sf_CaveObjectiveTarget(sint16 id)
+{
+    extern void sf_cave_LevelObjectiveAdd(sint32 objective, sint32 arg);
+
+    if (((SfOverlayObject76 *)gameObjectsInfo)[id].link_30 != -1) {
+        sf_cave_LevelObjectiveAdd(0, id);
+    } else {
+        sf_cave_LevelObjectiveAdd(1, id);
+    }
+}
+
+/* CAVE 0x80147AB8; authored name; fog zone: distance 8000 in zone 1, else the level fog. */
+void sf_CaveFogZone(sint16 id)
+{
+    struct SfCvLevData { uint8 opaque00; uint8 fogArg_01; sint16 fogDist_02; };
+    extern struct SfCvLevData *sf_cave_gLevData_80116A60;
+
+    if (((SfOverlayObject76 *)gameObjectsInfo)[id].mode_28 == 1) {
+        EGSDisplaySetTerrainFog(8000, sf_cave_gLevData_80116A60->fogArg_01);
+    } else {
+        EGSDisplaySetTerrainFog(sf_cave_gLevData_80116A60->fogDist_02, sf_cave_gLevData_80116A60->fogArg_01);
+    }
+}
+
+/* CAVE 0x80147D48; authored name; kills every visible NPC in state 2. */
+void sf_CaveKillVisibleNpcs(void)
+{
+    struct SfCvHealth { uint8 opaque00[8]; sint16 health_08; };
+    struct SfCvRuntime { uint8 opaque00[2]; sint16 id_02; uint8 opaque04[20]; struct SfCvHealth *health_18; uint8 opaque1c[6]; uint8 npcState_22; };
+    struct SfCvDisplayObj { uint8 opaque00[20]; uint16 idFlags_14; };
+    struct SfCvNode { struct SfCvDisplayObj *data_00; uint8 opaque04[4]; struct SfCvNode *next_08; };
+    struct SfCvDisplay { uint8 opaque00[140]; struct SfCvNode *objects_8c; };
+    extern void *sf_cave_gCamera_80115D84;
+    extern sint16 sf_cave_killer_80149E60;
+    extern void sf_cave_CameraGetDisplay(void *camera, struct SfCvDisplay **display);
+    extern void sf_cave_DamageGOBJ(sint32 a, sint16 by, sint16 id, sint16 amount, sint32 kind);
+    struct SfCvDisplay *display;
+    struct SfCvNode *node;
+    struct SfCvRuntime *rt;
+    uint16 flags;
+
+    sf_cave_CameraGetDisplay(sf_cave_gCamera_80115D84, &display);
+    for (node = display->objects_8c; node != 0; node = node->next_08) {
+        flags = node->data_00->idFlags_14;
+        if (flags & 0x2000) {
+            rt = (struct SfCvRuntime *)((SfOverlayObject76 *)gameObjectsInfo)[flags & 0x3FF].gobj_34;
+            if (rt->npcState_22 == 2) {
+                sf_cave_DamageGOBJ(-1, sf_cave_killer_80149E60, rt->id_02, rt->health_18->health_08, 0x11);
+            }
+        }
+    }
+}
+
+/* CAVE 0x80147E68; authored name; missile failure: kills the player, fire wave, kills visible NPCs. */
+void sf_CaveKillPlayer(void)
+{
+    struct SfCvHealth { uint8 opaque00[6]; uint16 max_06; sint16 health_08; };
+    struct SfCvRuntime { uint8 opaque00[24]; struct SfCvHealth *health_18; };
+    extern struct SfCvRuntime *sf_cave_gObjPlayer_80116B9C;
+    extern void sf_cave_DamageGOBJ(sint32 a, sint16 by, sint16 id, sint16 amount, sint32 kind);
+    extern void sf_cave_ParticleFireWaveDeath(void);
+    extern void sf_cave_CaveKillVisibleNpcs(void);
+    struct SfCvHealth *health = sf_cave_gObjPlayer_80116B9C->health_18;
+
+    gMissionFailed = 1;
+    if (health->health_08 > 0) {
+        sf_cave_DamageGOBJ(-1, gPlayerOffset, gPlayerOffset, health->max_06 + health->health_08, 0x11);
+        sf_cave_ParticleFireWaveDeath();
+        sf_cave_CaveKillVisibleNpcs();
+    }
+}

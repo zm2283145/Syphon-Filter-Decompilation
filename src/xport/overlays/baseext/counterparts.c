@@ -275,3 +275,61 @@ void sf_BaseextSpinLightInit(void *object)
     rt->move_0c->spin_e0 = spin;
     sf_baseext_EGSDisplayFlashlightOn(((SfOverlayObject76 *)gameObjectsInfo)[rt->id_02].link_30);
 }
+
+/* BASEEXT 0x80147AF0; authored name; no prototype counterpart paired (level exit check: objectives 0, 1 and 2 done, else the incomplete-objectives path). */
+sint32 sf_BaseextExitCheck(void)
+{
+    struct SfBxObjectives { uint8 opaque00[16]; sint32 completed_10; };
+    extern struct SfBxObjectives *sf_baseext_gObjectives_8011699C;
+    extern void sf_baseext_sub_80017BB0(void);
+#define SF_BX_DONE(n) (sf_baseext_gObjectives_8011699C != 0 ? (sf_baseext_gObjectives_8011699C->completed_10 & (1 << (n))) : 0)
+
+    if (!gMissionFailed && SF_BX_DONE(0) && SF_BX_DONE(1) && SF_BX_DONE(2)) {
+        return 1;
+    }
+    sf_baseext_sub_80017BB0();
+    return 0;
+#undef SF_BX_DONE
+}
+
+/* BASEEXT 0x80147D50; authored name; finds the nearby light (class 0x6B) of an object and triggers it while it is alive and lit. */
+void sf_BaseextLightTrigger(sint32 id)
+{
+    struct SfBxHealth { uint8 opaque00[8]; sint16 health_08; };
+    struct SfBxRuntime { uint8 flags_00; uint8 opaque01[23]; struct SfBxHealth *health_18; };
+    extern struct SfBxRuntime *sf_baseext_iObjectFindNearbyLight(sint32 id, sint32 cls);
+    extern void sf_baseext_sub_8002C2E8(struct SfBxRuntime *rt, sint32 id, sint32 mode);
+    struct SfBxRuntime *rt;
+
+    rt = sf_baseext_iObjectFindNearbyLight(id, 0x6B);
+    if (rt != 0 && rt->health_18->health_08 > 0 && (rt->flags_00 & 8)) {
+        sf_baseext_sub_8002C2E8(rt, id, 0);
+    }
+}
+
+/* BASEEXT 0x80148B58; authored name; starts songs 13 and 11 on the object and posts message 10. */
+void sf_BaseextAlarmStart(void *object)
+{
+    struct SfBxRuntime { uint8 flags_00; uint8 opaque01; sint16 id_02; };
+    extern void sf_baseext_SysPlaySong(sint32 kind, sint32 song, void *from, sint32 mode);
+    extern void sf_baseext_SysPostMessage(sint32 msg, sint32 mode, sint32 from, sint32 a, sint32 b, sint32 c, sint32 d, sint32 e);
+#define rt ((struct SfBxRuntime *)object)
+
+    rt->flags_00 |= 8;
+    sf_baseext_SysPlaySong(0, 13, rt, 0);
+    sf_baseext_SysPlaySong(0, 11, rt, 0);
+    sf_baseext_SysPostMessage(10, 4, rt->id_02, rt->id_02, 0, 0, 0, 0);
+#undef rt
+}
+
+/* BASEEXT 0x80149234; authored name; locked-door string for action 12 (XA 0x4C). */
+uint32 sf_BaseextLockedMessage(sint32 entity, sint16 action)
+{
+    extern uint32 sf_baseext_msg_801162EC;
+
+    if (action == 12) {
+        SysPlayXA(0x4C, 0, 1);
+        return sf_baseext_msg_801162EC;
+    }
+    return 0;
+}
