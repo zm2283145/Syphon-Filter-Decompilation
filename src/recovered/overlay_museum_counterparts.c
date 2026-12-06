@@ -207,6 +207,157 @@ void MuseumUseLevSpecObj(sint16 id)
     }
 }
 
+/* MUSEUM 0x80147398; authored name; prototype func_80141F94 (level init: objective bits, alarm-mode callback, level callbacks, path-switch reset, named NPCs). */
+void MuseumLevelInit(sint32 mode)
+{
+    struct SfMuNpc { uint8 opaque00[71]; uint8 name_47; };
+    struct SfMuPath { uint8 opaque00[356]; sint32 point_164; uint8 opaque168[4]; sint32 active_16c; };
+    struct SfMuRuntime { uint8 flags_00; uint8 opaque01[11]; struct SfMuPath *path_0c; uint8 opaque10[12]; struct SfMuNpc *npc_1c; uint8 opaque20[2]; uint8 kind_22; uint8 flags_23; };
+    struct SfMuObject { sint32 model_00; uint8 opaque04[44]; sint16 ref_30; uint8 opaque32[2]; struct SfMuRuntime *gobj_34; uint8 opaque38[20]; };
+    struct SfMuModel { sint16 type_00; uint8 opaque02[18]; };
+    struct SfMuObjective { uint8 opaque00[8]; sint32 count_08; uint8 opaque0c[4]; uint32 done_10; uint8 opaque14[4]; sint32 count_18; uint8 opaque1c[8]; uint32 flags_24; };
+    struct SfMuTexts { sint32 unk_00; void **texts_04; };
+    extern struct SfMuObject *sfMuInfo __asm__("gameObjectsInfo");
+    extern void (*sf_museum_cb_80115C80)();
+    extern sint32 sf_museum_npc_text_80116330;
+    extern sint32 sf_museum_npc_name_80116934;
+    extern sint32 sf_museum_npc2_name_80116970;
+    extern struct SfMuObjective *sf_museum_objective_8011699C;
+    extern sint16 sf_museum_half_80116A20;
+    extern sint32 sf_museum_count_80116A5C;
+    extern sint16 sf_museum_npc_id_80116AAE;
+    extern sint16 sf_museum_npc2_id_80116B00;
+    extern struct SfMuModel *sf_museum_models_80116B98;
+    extern uint8 sf_museum_text_80130130[];
+    extern sint32 sf_museum_npc2_text_80147C28;
+    extern struct SfMuTexts sf_museum_data_80147C30;
+    extern sint16 sf_museum_switch_80147D30;
+    extern uint8 sf_museum_alarm_80147D34;
+    extern void sf_museum_LevelSetEOLCallback(void (*cb)());
+    extern void sf_museum_LevelSetObjectiveInstructionsCallback(void (*cb)());
+    extern void sf_museum_LevelObjectiveAdd(sint32 a, sint32 b);
+    extern sint32 sf_museum_PathGetNumPoints(struct SfMuRuntime *rt);
+    extern void sf_museum_PathSetPositionToPoint(struct SfMuRuntime *rt, sint32 point);
+    extern void sf_museum_ObjectSetMovieDoneCallback(void (*cb)());
+    extern void sf_museum_ObjectSetQuipObjectCallback(void (*cb)());
+    extern void sf_museum_ObjectSetSpecialObjectCallback(void (*cb)());
+    extern void sf_museum_ObjectSetAmbientSndIdxCallback(void (*cb)());
+    extern void sf_museum_WeaponSetWeaponFiredCallback(void (*cb)());
+    extern void sf_museum_npcSetLevelAlert(void);
+    extern void sf_museum_NPCCombatModeCallback(void (*cb)());
+    extern void sf_museum_DamageSetDamagedCallback(void (*cb)());
+    extern void sf_museum_DamageSetDestroyedCallback(void (*cb)());
+    extern void sf_museum_SetLockedStringCallback(void (*cb)());
+    extern void sf_museum_SetUseStringCallback(void (*cb)());
+    extern void sf_museum_PickupSetKeyCallback(void (*cb)());
+    extern void sf_museum_UseSetSwitchCallback(void (*cb)());
+    extern void sf_museum_SaveObjectivesNTimersReinit(struct SfMuTexts *texts, sint32 *timer);
+    extern void sf_museum_cb_80146BB4();
+    extern void sf_museum_cb_80146C10();
+    extern void sf_museum_cb_80146CCC();
+    extern void sf_museum_cb_80146CF8();
+    extern void sf_museum_cb_80146D1C();
+    extern void sf_museum_cb_80146D54();
+    extern void sf_museum_cb_80146DA0();
+    extern void sf_museum_cb_80146EA8();
+    extern void sf_museum_cb_80146F20();
+    extern void sf_museum_cb_80146F98();
+    extern void sf_museum_cb_80147068();
+    extern void sf_museum_cb_801470AC();
+    extern void sf_museum_cb_80147134();
+    extern void sf_museum_cb_80147200();
+    extern void sf_museum_cb_80147344();
+    int i;
+    sint16 type;
+    sint16 ref;
+    sint32 bit;
+    sint32 count;
+    sint32 point;
+    struct SfMuRuntime *rt;
+
+    sf_museum_switch_80147D30 = -1;
+    sf_museum_alarm_80147D34 = 0;
+    sf_museum_data_80147C30.texts_04[1] = sf_museum_text_80130130;
+    sf_museum_SaveObjectivesNTimersReinit(&sf_museum_data_80147C30, 0);
+    if (sf_museum_objective_8011699C->count_18 == 0) {
+        sf_museum_LevelObjectiveAdd(0, -1);
+        if (sf_museum_objective_8011699C != 0) {
+            count = sf_museum_objective_8011699C->count_08;
+            for (bit = 0; bit < count; bit++) {
+                if (sf_museum_objective_8011699C != 0) {
+                    sf_museum_objective_8011699C->flags_24 |= 1 << bit;
+                }
+            }
+        }
+    }
+    if (mode == 3) {
+        sf_museum_cb_80146CCC();
+    } else {
+        sf_museum_cb_80115C80 = sf_museum_cb_80146CCC;
+    }
+    sf_museum_DamageSetDestroyedCallback(sf_museum_cb_80146C10);
+    sf_museum_LevelSetObjectiveInstructionsCallback(sf_museum_cb_80146CF8);
+    if (sf_museum_objective_8011699C == 0 || !(sf_museum_objective_8011699C->done_10 & 1)) {
+        sf_museum_DamageSetDamagedCallback(sf_museum_cb_80146BB4);
+        sf_museum_NPCCombatModeCallback(sf_museum_cb_80146D54);
+        sf_museum_WeaponSetWeaponFiredCallback(sf_museum_cb_80147344);
+    } else {
+        sf_museum_npcSetLevelAlert();
+    }
+    sf_museum_LevelSetEOLCallback(sf_museum_cb_80146D1C);
+    sf_museum_UseSetSwitchCallback(sf_museum_cb_80146DA0);
+    sf_museum_ObjectSetQuipObjectCallback(sf_museum_cb_80146EA8);
+    sf_museum_ObjectSetSpecialObjectCallback(sf_museum_cb_80146F20);
+    sf_museum_ObjectSetMovieDoneCallback(sf_museum_cb_80146F98);
+    sf_museum_ObjectSetAmbientSndIdxCallback(sf_museum_cb_80147068);
+    sf_museum_SetLockedStringCallback(sf_museum_cb_801470AC);
+    sf_museum_SetUseStringCallback(sf_museum_cb_80147134);
+    sf_museum_PickupSetKeyCallback(sf_museum_cb_80147200);
+    for (i = 0; i < sf_museum_count_80116A5C; i++) {
+        type = i != 666 ? sf_museum_models_80116B98[sfMuInfo[i].model_00].type_00 : 666;
+        if (type == 0x22) {
+            ref = sfMuInfo[i].ref_30;
+            if (ref != -1 && (ref != 666 ? sf_museum_models_80116B98[sfMuInfo[ref].model_00].type_00 : 666) != 0x77 &&
+                (rt = sfMuInfo[ref].gobj_34) != 0 && rt->kind_22 == 9) {
+                if (sf_museum_objective_8011699C == 0 || !(sf_museum_objective_8011699C->done_10 & 1)) {
+                    rt->flags_00 |= 5;
+                    point = sf_museum_PathGetNumPoints(rt) - 1;
+                    if (rt->path_0c != 0) {
+                        rt->path_0c->active_16c = 1;
+                        rt->path_0c->point_164 = point;
+                    }
+                    sf_museum_PathSetPositionToPoint(rt, point);
+                } else {
+                    rt->flags_00 &= ~5;
+                    if (rt->path_0c != 0) {
+                        rt->path_0c->active_16c = 0;
+                        rt->path_0c->point_164 = 0;
+                    }
+                    sf_museum_PathSetPositionToPoint(rt, 0);
+                }
+                sf_museum_switch_80147D30 = i;
+            }
+        } else if (type == 0x63 && !sf_museum_alarm_80147D34 && (sfMuInfo[i].gobj_34->flags_00 & 0x20)) {
+            sf_museum_alarm_80147D34 = 1;
+        }
+    }
+    if (sf_museum_npc_id_80116AAE != -1) {
+        sf_museum_npc_name_80116934 = sf_museum_npc_text_80116330;
+        sfMuInfo[sf_museum_npc_id_80116AAE].gobj_34->npc_1c->name_47 = 9;
+        if (sf_museum_objective_8011699C != 0 && (sf_museum_objective_8011699C->done_10 & 1)) {
+            sfMuInfo[sf_museum_npc_id_80116AAE].gobj_34->flags_23 |= 2;
+        }
+    }
+    if (sf_museum_npc2_id_80116B00 != -1) {
+        sf_museum_npc2_name_80116970 = sf_museum_npc2_text_80147C28;
+        sfMuInfo[sf_museum_npc2_id_80116B00].gobj_34->npc_1c->name_47 = 0x32;
+        if (sf_museum_objective_8011699C == 0 || !(sf_museum_objective_8011699C->done_10 & 1)) {
+            sfMuInfo[sf_museum_npc2_id_80116B00].gobj_34->flags_23 |= 2;
+        }
+    }
+    sf_museum_half_80116A20 = 11;
+}
+
 #else
 typedef int sf_overlay_museum_counterparts_ps1_only;
 #endif

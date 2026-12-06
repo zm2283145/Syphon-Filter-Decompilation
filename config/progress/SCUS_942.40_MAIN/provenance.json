@@ -1,6 +1,6 @@
 {
-  "report_sha256": "70a1ef84bd2e4e1e94fccc78a14e86b95ffb6d7032d59196912f20ede22751ea",
-  "source_digest": "6ce5a25fa2f8c33a8808dc1063de44595afddc31142acca2b19314bd597852a5",
+  "report_sha256": "c14f33951bd392bea89e22f3f9d3e9df0cfce493be3967862c30b8d0502c4527",
+  "source_digest": "d0272ca814eaa05cfed50c955b7c177d326021cd0e2e07280985cec7cb9d18bd",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "53b83bdfdfa7507ca761cfd0c065c30a6a7a863dedd6a02fcaf98c993b481a99",
+      "inventory_sha256": "33c5049bd56a0e71456cfec5c498bae6064b440e63889adedeb71e01b20d46d3",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -12010,6 +12010,256 @@
               ]
             },
             {
+              "name": "MuseumLevelInit",
+              "guest_name": "sf_MuseumLevelInit",
+              "address": "0x80147398",
+              "size": 1500,
+              "target_sha256": "51e760d8f1bfeb27f591fe0c2602c7426131c92c1ba6c68bf818f7daa672714d",
+              "native_source": "src/recovered/overlay_museum_counterparts.c",
+              "native_body_sha256": "ae0b285beb84cad428428739ddafb797a11903dbfdc97419de8b9be0ddebbedb",
+              "guest_source": "src/xport/overlays/museum/counterparts.c",
+              "guest_body_sha256": "45dce39e9bf41ccbb16fc364bfeba994a7f56c4b7438bcb600be066f4c6ce20f",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "gameObjectsInfo",
+                  "address": "0x80115ccc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_museum_cb_80115C80",
+                  "address": "0x80115c80",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_museum_npc_text_80116330",
+                  "address": "0x80116330",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_museum_npc_name_80116934",
+                  "address": "0x80116934",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_museum_npc2_name_80116970",
+                  "address": "0x80116970",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_museum_objective_8011699C",
+                  "address": "0x8011699c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_museum_half_80116A20",
+                  "address": "0x80116a20",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_museum_count_80116A5C",
+                  "address": "0x80116a5c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_museum_npc_id_80116AAE",
+                  "address": "0x80116aae",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_museum_npc2_id_80116B00",
+                  "address": "0x80116b00",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_museum_models_80116B98",
+                  "address": "0x80116b98",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_museum_text_80130130",
+                  "address": "0x80130130",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_museum_npc2_text_80147C28",
+                  "address": "0x80147c28",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_museum_data_80147C30",
+                  "address": "0x80147c30",
+                  "size": 8,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_museum_switch_80147D30",
+                  "address": "0x80147d30",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_museum_alarm_80147D34",
+                  "address": "0x80147d34",
+                  "size": 1,
+                  "access_width": 1
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sf_museum_LevelSetEOLCallback",
+                  "address": "0x8001745c"
+                },
+                {
+                  "name": "sf_museum_LevelSetObjectiveInstructionsCallback",
+                  "address": "0x8001746c"
+                },
+                {
+                  "name": "sf_museum_LevelObjectiveAdd",
+                  "address": "0x80017ed8"
+                },
+                {
+                  "name": "sf_museum_PathGetNumPoints",
+                  "address": "0x80022994"
+                },
+                {
+                  "name": "sf_museum_PathSetPositionToPoint",
+                  "address": "0x80022aa8"
+                },
+                {
+                  "name": "sf_museum_ObjectSetMovieDoneCallback",
+                  "address": "0x8002a3f4"
+                },
+                {
+                  "name": "sf_museum_ObjectSetQuipObjectCallback",
+                  "address": "0x8002d2c8"
+                },
+                {
+                  "name": "sf_museum_ObjectSetSpecialObjectCallback",
+                  "address": "0x8002d2d8"
+                },
+                {
+                  "name": "sf_museum_ObjectSetAmbientSndIdxCallback",
+                  "address": "0x8002d56c"
+                },
+                {
+                  "name": "sf_museum_WeaponSetWeaponFiredCallback",
+                  "address": "0x80046a54"
+                },
+                {
+                  "name": "sf_museum_npcSetLevelAlert",
+                  "address": "0x8005a17c"
+                },
+                {
+                  "name": "sf_museum_NPCCombatModeCallback",
+                  "address": "0x80066f40"
+                },
+                {
+                  "name": "sf_museum_DamageSetDamagedCallback",
+                  "address": "0x800686e4"
+                },
+                {
+                  "name": "sf_museum_DamageSetDestroyedCallback",
+                  "address": "0x800686f4"
+                },
+                {
+                  "name": "sf_museum_SetLockedStringCallback",
+                  "address": "0x8008be80"
+                },
+                {
+                  "name": "sf_museum_SetUseStringCallback",
+                  "address": "0x8008be90"
+                },
+                {
+                  "name": "sf_museum_PickupSetKeyCallback",
+                  "address": "0x8008d624"
+                },
+                {
+                  "name": "sf_museum_UseSetSwitchCallback",
+                  "address": "0x80091220"
+                },
+                {
+                  "name": "sf_museum_SaveObjectivesNTimersReinit",
+                  "address": "0x80092308"
+                },
+                {
+                  "name": "sf_museum_cb_80146BB4",
+                  "address": "0x80146bb4"
+                },
+                {
+                  "name": "sf_museum_cb_80146C10",
+                  "address": "0x80146c10"
+                },
+                {
+                  "name": "sf_museum_cb_80146CCC",
+                  "address": "0x80146ccc"
+                },
+                {
+                  "name": "sf_museum_cb_80146CF8",
+                  "address": "0x80146cf8"
+                },
+                {
+                  "name": "sf_museum_cb_80146D1C",
+                  "address": "0x80146d1c"
+                },
+                {
+                  "name": "sf_museum_cb_80146D54",
+                  "address": "0x80146d54"
+                },
+                {
+                  "name": "sf_museum_cb_80146DA0",
+                  "address": "0x80146da0"
+                },
+                {
+                  "name": "sf_museum_cb_80146EA8",
+                  "address": "0x80146ea8"
+                },
+                {
+                  "name": "sf_museum_cb_80146F20",
+                  "address": "0x80146f20"
+                },
+                {
+                  "name": "sf_museum_cb_80146F98",
+                  "address": "0x80146f98"
+                },
+                {
+                  "name": "sf_museum_cb_80147068",
+                  "address": "0x80147068"
+                },
+                {
+                  "name": "sf_museum_cb_801470AC",
+                  "address": "0x801470ac"
+                },
+                {
+                  "name": "sf_museum_cb_80147134",
+                  "address": "0x80147134"
+                },
+                {
+                  "name": "sf_museum_cb_80147200",
+                  "address": "0x80147200"
+                },
+                {
+                  "name": "sf_museum_cb_80147344",
+                  "address": "0x80147344"
+                }
+              ]
+            },
+            {
               "name": "MuseumNoOp",
               "guest_name": "sf_MuseumNoOp",
               "address": "0x80147974",
@@ -19824,6 +20074,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "7f6b9abee532729baf2770bd6d77e87652b735e2c7f50593416010a5f3595631"
+    "compiler_ledger_sha256": "c6e35109494a5485a13209965d219dab2f98776b22eadf869d5988e5d9afd0e8"
   }
 }
