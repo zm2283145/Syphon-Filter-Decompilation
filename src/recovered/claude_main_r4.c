@@ -7,104 +7,6 @@
 #pragma warning(disable: 4244) /* narrowing stores mirror the original byte and halfword writes */
 #endif
 
-/* 0x8002AB34: EFFECTSObjDispatch (prototype MAP name; UnfilteredSyphon object.c). Message dispatcher of effect objects: activation (6) sets the active flag 0x40 and shows the fire of types 54/83 through sub_8004FD20 (ParticleFireShow) at the negated frame position, or for type 117 starts the scrim scroll at its rate byte on the first activation (counter SfWord_80116640); deactivation (5) hides the fire or stops the scrim when the counter drops to zero; message 2 calls overlay code 0x8014F344. Retail passes the type and object to ParticleFireHide as well (they are already in a1/a2), so the matching build calls it through a three-argument alias. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail object layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
-#ifdef SF_PS1_MATCHING
-void EFFECTSObjDispatch(uint8_t *message)
-{
-    typedef struct SfEfVec {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-    } SfEfVec;
-    typedef struct SfEfFrame {
-        uint8_t pad00[20];
-        SfEfVec pos;
-    } SfEfFrame;
-    typedef struct SfEfAnim {
-        uint8_t pad00[12];
-        SfEfFrame *frame;
-    } SfEfAnim;
-    typedef struct SfEfObj {
-        uint8_t flags;
-        uint8_t flags1;
-        int16_t id;
-        uint8_t pad04[4];
-        SfEfAnim *anim;
-    } SfEfObj;
-    typedef struct SfEfInfo {
-        int32_t type;
-        uint8_t pad04[48];
-        SfEfObj *runtime;
-        uint8_t pad38[20];
-    } SfEfInfo;
-    typedef struct SfEfModel {
-        int16_t kind;
-        uint8_t pad02[18];
-    } SfEfModel;
-    typedef struct SfEfMsg {
-        uint16_t id;
-        uint16_t priority;
-        int16_t from;
-        int16_t pad06;
-        int32_t to;
-    } SfEfMsg;
-#ifdef SF_PS1_MATCHING
-    extern SfEfInfo *sfEfInfos __asm__("gameObjectsInfo");
-    extern SfEfModel *sfEfModels __asm__("gameObjectsModelInfo");
-    /* Retail passes the type and object to ParticleFireHide as well (a1/a2 already hold them); the callee reads only the id. */
-    extern void sfEfFireHide(int16_t id, int32_t type, SfEfObj *obj) __asm__("ParticleFireHide");
-#define SF_EF_INFOS sfEfInfos
-#define SF_EF_MODELS sfEfModels
-#else
-#define SF_EF_INFOS ((SfEfInfo *)(void *)gameObjectsInfo)
-#define SF_EF_MODELS ((SfEfModel *)(void *)gameObjectsModelInfo)
-#define sfEfFireHide(id, type, obj) ParticleFireHide(id)
-#endif
-    extern int32_t SfWord_80116640;
-    extern void sub_8004FD20(int16_t id, SfEfVec *pos, int32_t size, int32_t kind);
-    extern void GameCameraSetScrimScrollRate(int32_t rate);
-    extern void SfOvlEntry_8014F344(SfEfObj *obj);
-    SfEfMsg *msg = (SfEfMsg *)(void *)message;
-    SfEfObj *obj = SF_EF_INFOS[msg->to].runtime;
-    int32_t type = obj->id == 666 ? 666 : SF_EF_MODELS[SF_EF_INFOS[obj->id].type].kind;
-    SfEfVec pos;
-
-    switch (msg->id) {
-    case 6:
-        obj->flags |= 0x40;
-        if (type != 117) {
-            pos.x = obj->anim->frame->pos.x;
-            pos.y = obj->anim->frame->pos.y;
-            pos.z = obj->anim->frame->pos.z;
-            pos.y = -pos.y;
-            if (type == 54) {
-                sub_8004FD20(obj->id, &pos, 3072, 1);
-            } else if (type == 83) {
-                sub_8004FD20(obj->id, &pos, 4096, 2);
-            }
-        } else {
-            if (SfWord_80116640 == 0) {
-                GameCameraSetScrimScrollRate(obj->flags1);
-            }
-            SfWord_80116640++;
-        }
-        break;
-    case 5:
-        obj->flags &= ~0x40;
-        if (type != 117) {
-            sfEfFireHide(obj->id, type, obj);
-        } else if (--SfWord_80116640 <= 0) {
-            GameCameraSetScrimScrollRate(0);
-            SfWord_80116640 = 0;
-        }
-        break;
-    case 2:
-        SfOvlEntry_8014F344(obj);
-        break;
-    }
-}
-#endif
-
 /* 0x800DF084: EGSFileOpenPC (prototype MAP name; UnfilteredSyphon egsfile.c). Joins directory and name into an 80-byte path, cuts it at the ';' version mark (asserting egsfile.c line 298 when there is none) and opens it through EGSFileOpen with the CD flag byte SfByte_80116606 cleared around the call. The directory keeps the int32_t parameter type of the existing EGSHogOpenPC caller. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail object layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING
 int32_t EGSFileOpenPC(int32_t dir, const char *name, uint32_t *file)
@@ -132,6 +34,9 @@ int32_t EGSFileOpenPC(int32_t dir, const char *name, uint32_t *file)
 #ifdef SF_PS1_MATCHING
 uint8_t *sub_8004FBA0(int32_t owner, int32_t *position, int32_t radius, int32_t color, int32_t red, int32_t green, int32_t blue)
 {
+    typedef struct SfPfGroup {
+        uint32_t fade;
+    } SfPfGroup;
     extern int32_t gParticleSmokeSize;
     extern uint8_t *iParticleExplosion(int32_t unused, int32_t *pos, int32_t count, int32_t type, int32_t id, int32_t size, int32_t range);
     int32_t flag = 1;
@@ -152,7 +57,7 @@ uint8_t *sub_8004FBA0(int32_t owner, int32_t *position, int32_t radius, int32_t 
             green = 254;
         if (blue >= 255)
             blue = 254;
-        *(uint32_t *)group = 0x80000000 | ((red & 0xFF) << 16) | ((green & 0xFF) << 8) | (blue & 0xFF);
+        ((SfPfGroup *)group)->fade = 0x80000000 | ((red & 0xFF) << 16) | ((green & 0xFF) << 8) | (blue & 0xFF);
     }
     return group;
 }
@@ -195,6 +100,10 @@ void *FindMasterAnim(void *model, int32_t anim, uint32_t flags)
         uint8_t pad30[68];
         int32_t unk74;
     } SfMaster;
+    typedef struct SfMasterUser {
+        uint8_t pad00[16];
+        SfMaster *master;
+    } SfMasterUser;
     extern int16_t SfHalf_801165CA;
     int32_t idx;
     int32_t i;
@@ -228,7 +137,7 @@ void *FindMasterAnim(void *model, int32_t anim, uint32_t flags)
     master->detailModel = 0;
     master->unk2C = 0;
     if (anim != 0)
-        ((SfMaster **)anim)[4] = master;
+        ((SfMasterUser *)anim)->master = master;
     return master;
 }
 #endif
@@ -426,9 +335,14 @@ void sub_8008D6E8(uint8_t *npcObj)
         int32_t unk12C;
     } SfKdMove;
     typedef struct SfKdObj {
-        uint8_t flags0;
-        uint8_t pad01;
-        int16_t id;
+        union {
+            uint32_t word;
+            struct {
+                uint8_t flags0;
+                uint8_t pad01;
+                int16_t id;
+            } b;
+        } u;
         uint8_t pad04[4];
         SfKdAnim *anim;
         SfKdMove *move;
@@ -456,14 +370,14 @@ void sub_8008D6E8(uint8_t *npcObj)
     SfKdVec pos;
     SfKdObj *key;
     SfKdInfo *info;
-    int32_t ref = SF_KD_INFOS[npc->id].refId;
+    int32_t ref = SF_KD_INFOS[npc->u.b.id].refId;
 
     if (ref != -1) {
         key = (SfKdObj *)ObjectMatchToRefID(ref, 99);
-        if (key->id != npc->id && !(*(uint32_t *)key & 0x22)) {
-            key->flags0 |= 2;
-            SF_KD_INFOS[key->id].matrix = *npc->anim->frames[2];
-            info = &SF_KD_INFOS[key->id];
+        if (key->u.b.id != npc->u.b.id && !(key->u.word & 0x22)) {
+            key->u.b.flags0 |= 2;
+            SF_KD_INFOS[key->u.b.id].matrix = *npc->anim->frames[2];
+            info = &SF_KD_INFOS[key->u.b.id];
             info->matrix.m[0][0] = 0;
             info->matrix.m[2][0] = 0;
             info->matrix.m[1][1] = 0;
@@ -476,7 +390,7 @@ void sub_8008D6E8(uint8_t *npcObj)
             pos.vz = info->matrix.t[2];
             EGSFrameSetPosition((SfFrame *)key->anim->frame, 0, (const SfVector3 *)&pos);
             key->anim->unk00[8] &= ~8;
-            SysPostMessage(6, 5, key->id, key->id, 0, 0, 0, 0);
+            SysPostMessage(6, 5, key->u.b.id, key->u.b.id, 0, 0, 0, 0);
         }
     }
 #undef SF_KD_INFOS
@@ -697,77 +611,6 @@ int32_t PhysicsGobjRegisterForce(uint8_t *gobj, int32_t *force)
 }
 #endif
 
-/* 0x800CF77C: EGSDisplayCalculateHMDTerrainLighting (prototype MAP name; UnfilteredSyphon egsdisp.c). Accumulates EGSDisplayPointColor over the sector models of a list whose x/z bounds contain the animation position and stores the averaged colour times 16 (450 grey when none). The empty asm use of the cleared result keeps it live in s2 as retail does. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail object layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
-#ifdef SF_PS1_MATCHING
-int32_t EGSDisplayCalculateHMDTerrainLighting(void *list, uint8_t *animPtr, int16_t *out)
-{
-    typedef struct SfTlAccum {
-        uint8_t pad00[16];
-        int16_t pos[3];
-        int16_t pad16;
-        int32_t count;
-        int32_t sum[3];
-    } SfTlAccum;
-    typedef struct SfTlModel {
-        int32_t min[4];
-        int32_t max[4];
-        void *info;
-        uint8_t pad24[4];
-        uint32_t flags;
-    } SfTlModel;
-    typedef struct SfTlFrame {
-        uint8_t pad00[20];
-        int32_t t[3];
-    } SfTlFrame;
-    typedef struct SfTlAnim {
-        uint8_t pad00[12];
-        SfTlFrame *frame;
-        SfTlModel *model;
-    } SfTlAnim;
-    typedef struct SfTlNode {
-        SfTlAnim *data;
-        uint8_t pad04[4];
-        struct SfTlNode *next;
-    } SfTlNode;
-    extern void EGSDisplayPointColor(void *info, SfTlAccum *acc);
-#define anim ((SfTlAnim *)animPtr)
-    SfTlAccum acc;
-    int16_t unused[4];
-    int32_t p[4];
-    SfTlModel *model;
-    SfTlFrame *frame;
-    int32_t count;
-    int32_t ret;
-
-    frame = anim->frame;
-    acc.pos[0] = frame->t[0];
-    acc.pos[1] = frame->t[1];
-    acc.pos[2] = frame->t[2];
-    acc.count = acc.sum[0] = acc.sum[1] = acc.sum[2] = 0;
-    EGSFrameGetPosition((const SfFrame *)anim->frame, 0, (SfVector3 *)p);
-    ret = 0;
-    for (; list != 0; list = ((SfTlNode *)list)->next) {
-        ret = 0;
-        model = ((SfTlNode *)list)->data->model;
-        if ((model->flags & 0x1000000) && p[0] > model->min[0] && p[0] < model->max[0] && p[2] > model->min[2]
-            && p[2] < model->max[2]) {
-            EGSDisplayPointColor(model->info, &acc);
-        }
-    }
-    count = acc.count;
-    if (count != 0) {
-        out[0] = acc.sum[0] / count * 16;
-        out[1] = acc.sum[1] / count * 16;
-        out[2] = acc.sum[2] / count * 16;
-        __asm__("" : : "r"(ret));
-        return 0;
-    }
-    out[0] = out[1] = out[2] = 450;
-    return 0;
-#undef anim
-}
-#endif
-
 /* 0x8002BF74: iObjectFindNearbyLight (prototype MAP name; UnfilteredSyphon object.c). Returns an object of the given type within fuzzy distance 128 of the object: first among the camera display's object animations (id flag 0x2000), then among all level objects; NULL when none. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail object layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING
 uint8_t *iObjectFindNearbyLight(uint8_t *gobjPtr, int32_t type)
@@ -869,126 +712,6 @@ uint8_t *iObjectFindNearbyLight(uint8_t *gobjPtr, int32_t type)
 }
 #endif
 
-/* 0x80054FBC: ParticleUpdateMovement (prototype MAP name; UnfilteredSyphon particle.c). Shared particle step: ages and fades the particle, follows the group's object, integrates velocity (wind SfData_8012FA20 for flag 0x4000, gravity, drag for 0x10) and below the floor either kills, bounces with random spread (0x40) or stops it; returns 0 when it died. The empty do-while keeps the rand() mask ahead of the velocity load as in retail. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail object layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
-#ifdef SF_PS1_MATCHING
-int32_t ParticleUpdateMovement(uint8_t *group, void *particle)
-{
-    typedef struct SfPmVec {
-        int32_t vx;
-        int32_t vy;
-        int32_t vz;
-        int32_t pad;
-    } SfPmVec;
-    typedef struct SfPmGroup {
-        uint32_t fade;
-        uint32_t flags;
-        uint8_t pad08[12];
-        int16_t gobjId;
-        uint8_t pad16[4];
-        int16_t wind;
-        int16_t unk1C;
-        uint8_t pad1E[4];
-        uint8_t unk22;
-    } SfPmGroup;
-    typedef struct SfPmParticle {
-        SfPmVec pos;
-        SfPmVec vel;
-        int32_t color;
-        int16_t state;
-    } SfPmParticle;
-    typedef struct SfPmMove {
-        SfPmVec pos;
-        SfPmVec vel;
-    } SfPmMove;
-    typedef struct SfPmObj {
-        uint8_t pad00[12];
-        SfPmMove *move;
-    } SfPmObj;
-    typedef struct SfPmInfo {
-        int32_t type;
-        uint8_t pad04[48];
-        SfPmObj *runtime;
-        uint8_t pad38[20];
-    } SfPmInfo;
-    extern SfPmInfo *sfPmInfos __asm__("gameObjectsInfo");
-    extern SfPmVec SfData_8012FA20;
-#define g ((SfPmGroup *)group)
-#define p ((SfPmParticle *)particle)
-    uint32_t flags = g->flags;
-    int32_t alive = 1;
-    SfPmMove *move;
-    int16_t life;
-    int32_t half;
-    int32_t quarter;
-    int32_t r0;
-    int32_t r1;
-    int32_t vy;
-
-    if (!(flags & 0x80)) {
-        p->state--;
-    }
-    if (p->state == 0) {
-        goto dead;
-    }
-    if (p->state < g->unk22) {
-        p->color -= g->fade;
-    }
-    if (g->flags & 0x20000) {
-        move = sfPmInfos[g->gobjId].runtime->move;
-        p->pos.vx += move->vel.vx >> 12;
-        p->pos.vy += move->vel.vy >> 12;
-        p->pos.vz += move->vel.vz >> 12;
-    }
-    p->pos.vy += p->vel.vy >= 0 ? p->vel.vy >> 12 : -(-p->vel.vy >> 12);
-    p->pos.vx += p->vel.vx;
-    p->pos.vz += p->vel.vz;
-    if (flags & 0x4000) {
-        p->pos.vx += SfData_8012FA20.vx >> 5;
-        p->pos.vz += SfData_8012FA20.vz >> 5;
-    }
-    p->vel.vy += g->wind;
-    if (flags & 0x10) {
-        p->vel.vx -= (p->vel.vx + 1) >> 4;
-        p->vel.vz -= (p->vel.vz + 1) >> 4;
-    }
-    if (!(flags & 0x20) && p->pos.vy < g->unk1C) {
-        if (flags & 0x80) {
-        dead:
-            alive = 0;
-        } else if (flags & 0x40) {
-            life = p->state;
-            {
-                int32_t rnd = rand() & life;
-
-                do {
-                } while (0);
-                vy = p->vel.vx;
-                half = life >> 1;
-                p->vel.vx = (vy >> 1) + rnd - half;
-            }
-            p->vel.vz = (p->vel.vz >> 1) + (rand() & life) - half;
-            r0 = rand();
-            r1 = rand() & half;
-            quarter = life >> 2;
-            vy = p->vel.vy >> ((r0 & 1) + 1);
-            vy = vy >= 0 ? vy : -vy;
-            vy += r1;
-            vy -= quarter;
-            p->vel.vy = vy;
-            p->pos.vy = g->unk1C;
-        } else {
-            p->pos.vy = g->unk1C;
-            p->vel.vx = 0;
-            p->vel.vy = 0;
-            p->vel.vz = 0;
-        }
-    }
-    return alive;
-#undef g
-#undef p
-}
-#endif
-
 /* 0x80055298: ParticleUpdateLineMeter (prototype MAP name; UnfilteredSyphon particle.c). Line-meter particle update: walks the group's particles in SfParticlePool, follows the group's object (flag 0x10000), projects the particle before and after ParticleUpdateMovement into the line primitive (depth biased by the group), frees particles that died or left the screen, and sets the line colours (white flash every 16 ticks for flag 2, halved second colour for 0x400, semi-transparency for 0x200). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail object layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING
 void ParticleUpdateLineMeter(uint8_t *group)
@@ -1013,7 +736,15 @@ void ParticleUpdateLineMeter(uint8_t *group)
         uint32_t tag;
         int32_t z;
         uint32_t pad08;
-        uint32_t rgbc0;
+        union {
+            uint32_t word;
+            struct {
+                uint8_t r;
+                uint8_t g;
+                uint8_t b;
+                uint8_t code;
+            } c;
+        } rgbc0;
         uint32_t xy0;
         uint32_t rgb1;
         uint32_t xy1;
@@ -1092,9 +823,9 @@ void ParticleUpdateLineMeter(uint8_t *group)
             }
             line->xy0 = (uint16_t)screen.vx - (screen.vy << 16);
             if (color & 0xFF000000) {
-                line->rgbc0 = (color & 0xFFFFFF) | 0x50000000;
+                line->rgbc0.word = (color & 0xFFFFFF) | 0x50000000;
             } else {
-                line->rgbc0 = color | 0x50000000;
+                line->rgbc0.word = color | 0x50000000;
             }
             if (g->flags & 0x400) {
                 line->rgb1 = (uint32_t)(p->color & 0xFEFEFE) >> 1;
@@ -1103,7 +834,7 @@ void ParticleUpdateLineMeter(uint8_t *group)
             }
             prev = i;
             if (g->flags & 0x200) {
-                ((uint8_t *)&line->rgbc0)[3] |= 2;
+                line->rgbc0.c.code |= 2;
             }
             i = next;
         }
@@ -1334,9 +1065,16 @@ int32_t SoundRegisterMIDI(uint8_t *desc)
 
 /* 0x800BF288: ClearVABsResolvedFlag (prototype MAP name, which follows SoundRegisterMIDI there too; UnfilteredSyphon snddrv.c). Clears bit 31 of a sound block's word at +12 (24 bytes, ending at SetupAllLoaded's entry 0x800BF2A0). New inventory entry: SoundRegisterMIDI returns at 0x800BF280 and this leaf starts at 0x800BF288. */
 #ifdef SF_PS1_MATCHING
-void ClearVABsResolvedFlag(uint8_t *block)
+void ClearVABsResolvedFlag(uint8_t *blockPtr)
 {
-    *(uint32_t *)(block + 12) &= 0x7FFFFFFF;
+    typedef struct SfCvBlock {
+        int32_t id;
+        void *sounds;
+        int32_t vabId;
+        uint32_t numSounds;
+    } SfCvBlock;
+
+    ((SfCvBlock *)blockPtr)->numSounds &= 0x7FFFFFFF;
 }
 #endif
 
