@@ -849,3 +849,5 @@ int16_t SfHalf_80116774;
 int32_t iegsDisplay_800CF5AC(int32_t texture, void *out) { (void)texture; (void)out; main_b_calls++; return 1; }
 void sub_800520B0(void *particle, void *pos, void *edge, void *center, int32_t plane, int32_t textured) { (void)particle; (void)pos; (void)edge; (void)center; (void)plane; (void)textured; main_b_calls++; }
 int32_t sub_80052448(int32_t extent) { main_b_calls++; return extent; }
+void ParticleGlassPaneCeiling(int32_t id, int32_t gobjId, void *min, void *max) { (void)id; (void)gobjId; (void)min; (void)max; main_b_calls++; }
+void ParticleGlassPoint(int32_t id, int32_t gobjId, void *point) { (void)id; (void)gobjId; (void)point; main_b_calls++; }
