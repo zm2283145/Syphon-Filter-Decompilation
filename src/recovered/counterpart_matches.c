@@ -12883,3 +12883,321 @@ int32_t NPCPointIQ(uint8_t *obj, uint8_t *path)
 #undef SF_NPQ_OBJECTS
 #undef SF_NPQ_PLAYER
 }
+
+/* 0x8002134C: CAMERAObjDispatch (prototype MAP name). Scripted-camera object messages:
+   18 starts the cut (letterbox, optional XA quip, rail camera on the object), 10 runs
+   the path until the camera settles and the quip ends, 19 ends it, 2 sets it up. */
+void CAMERAObjDispatch(uint8_t *message)
+{
+    typedef struct SfCamVec {
+        int32_t x;
+        int32_t y;
+        int32_t z;
+        int32_t pad;
+    } SfCamVec;
+    typedef struct SfCamParam {
+        int32_t mode;
+        int32_t pad04;
+        SfCamVec value;
+        uint8_t pad18[32];
+        SfCamVec target;
+    } SfCamParam;
+    typedef struct SfCamCtl {
+        uint8_t pad000[1084];
+        SfCamParam watch;
+        uint8_t pad478[252];
+        SfCamParam eye;
+    } SfCamCtl;
+    typedef struct SfCamPath {
+        uint8_t done;
+        uint8_t reachedEnd;
+    } SfCamPath;
+    typedef struct SfCamHealth {
+        uint8_t pad00[8];
+        int16_t health;
+    } SfCamHealth;
+    typedef struct SfCamAnim {
+        uint8_t pad00[12];
+        uint8_t *frame;
+        int32_t model;
+    } SfCamAnim;
+    typedef struct SfCamObj {
+        uint8_t scripted;
+        uint8_t pad01;
+        int16_t id;
+        uint8_t pad04[4];
+        SfCamAnim *anim;
+        uint8_t *move;
+        uint8_t pad10[8];
+        SfCamHealth *health;
+        uint8_t pad1c[6];
+        uint8_t npcState;
+        uint8_t flags23;
+    } SfCamObj;
+    typedef struct SfCamInfo {
+        int32_t type;
+        uint8_t matrix[32];
+        int32_t flags24;
+        int32_t pathStart;
+        uint8_t pad2c[4];
+        int32_t ref;
+        SfCamObj *runtime;
+        uint8_t pad38[20];
+    } SfCamInfo;
+    typedef struct SfCamModel {
+        int16_t kind;
+        uint8_t pad02[18];
+    } SfCamModel;
+    typedef struct SfCamMsg {
+        uint16_t id;
+        uint16_t priority;
+        int32_t from;
+        int32_t to;
+    } SfCamMsg;
+    extern int32_t gCASJoystickGobjID;
+    extern uint8_t SfByte_80116AF0;
+    extern void (*SfWord_80116B34)(void);
+    extern uint8_t SfByte_801168D0;
+    extern const char *SfWord_8011634C;
+    extern void sub_8008C5E0(void);
+    extern void sub_8008C6A4(void);
+    extern void sub_80020BC0(SfCamObj *gobj);
+    extern void sub_80020F48(SfCamObj *gobj, SfCamObj *target);
+    extern void SfOvlEntry_8015389C(SfCamObj *gobj, int32_t mode);
+    extern void GameSysSetLetterBoxMode(int32_t mode);
+    extern void SysPostMessage(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f, int32_t g, int32_t h);
+    extern uint32_t TextStatusMessage(const char *text, int32_t duration);
+#ifdef SF_PS1_MATCHING
+    extern SfCamInfo *sfCamInfos __asm__("gameObjectsInfo");
+    extern SfCamModel *sfCamModels __asm__("gameObjectsModelInfo");
+    extern SfCamCtl *sfCamCtl __asm__("gCamera");
+    extern int32_t sfCamBusy __asm__("SfScriptCamBusy");
+    extern uint32_t sfCamSniper __asm__("gSniperMode");
+    extern int32_t sfCamPlayer __asm__("gPlayerOffset");
+    extern int16_t sfCamSysInfo[] __asm__("gSysInfo");
+    extern void sfCamSetMode(int32_t enabled, SfCamObj *object, SfCamObj *watch, int32_t option) __asm__("GameCameraSetModeRail");
+    extern void sfCamAction(int32_t id, int32_t action) __asm__("CASRequestAction");
+    extern void sfCamQueueXA(int32_t level, int32_t xa) __asm__("SysSoundQueueXA");
+    extern uint8_t sfCamPathOneWay(SfCamObj *gobj, int32_t speed, int32_t mode, uint8_t *done, uint8_t *reached) __asm__("PathHandleOneWay");
+    extern uint8_t sfCamXAPlaying(void) __asm__("SysSoundIsXAPlaying");
+    extern SfCamAnim *sfCamMalloc(int32_t size) __asm__("EGSMemMalloc");
+    extern void sfCamFrameCreate(uint8_t **frame) __asm__("EGSFrameCreate");
+    extern void sfCamFrameSetMatrix(uint8_t *frame, int32_t reference, uint8_t *matrix) __asm__("EGSFrameSetMatrix");
+#define SF_CAM_INFOS sfCamInfos
+#define SF_CAM_MODELS sfCamModels
+#define SF_CAM_CTL sfCamCtl
+#define SF_CAM_BUSY sfCamBusy
+#define SF_CAM_SNIPER sfCamSniper
+#define SF_CAM_PLAYER sfCamPlayer
+#define SF_CAM_LEVEL sfCamSysInfo[0]
+#define SF_CAM_SET_MODE(e, o, w, b) sfCamSetMode((e), (o), (w), (b))
+#define SF_CAM_ACTION(id, a) sfCamAction((id), (a))
+#define SF_CAM_QUEUE_XA(l, x) sfCamQueueXA((l), (x))
+#define SF_CAM_PATH(g, d, r) sfCamPathOneWay((g), 0, 1, (d), (r))
+#define SF_CAM_XA_PLAYING() sfCamXAPlaying()
+#define SF_CAM_MALLOC(n) sfCamMalloc(n)
+#define SF_CAM_FRAME_CREATE(f) sfCamFrameCreate(f)
+#define SF_CAM_FRAME_SET_MATRIX(f, m) sfCamFrameSetMatrix((f), 0, (m))
+#else
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+    extern SfLevelModelRecord20 *gameObjectsModelInfo;
+    extern int32_t SfScriptCamBusy;
+    extern uint32_t gSniperMode;
+    extern uint16_t gSysInfo[];
+    extern void GameCameraSetModeRail(uint8_t enabled, SfAddress object, SfAddress watch, int8_t option);
+    extern void CASRequestAction(int32_t id, int32_t action);
+    extern void SysSoundQueueXA(int32_t level, int32_t quip);
+    extern uint8_t PathHandleOneWay(void *gobj, int32_t speed, int32_t mode, uint8_t *done, uint8_t *reached);
+    extern int32_t SysSoundIsXAPlaying(void);
+#define SF_CAM_INFOS ((SfCamInfo *)(void *)gameObjectsInfo)
+#define SF_CAM_MODELS ((SfCamModel *)(void *)gameObjectsModelInfo)
+#define SF_CAM_CTL ((SfCamCtl *)(void *)gCamera)
+#define SF_CAM_BUSY SfScriptCamBusy
+#define SF_CAM_SNIPER gSniperMode
+#define SF_CAM_PLAYER gPlayerOffset
+#define SF_CAM_LEVEL ((int16_t)gSysInfo[0])
+#define SF_CAM_SET_MODE(e, o, w, b)                                                                                  \
+    GameCameraSetModeRail((uint8_t)(e), (SfAddress)(uintptr_t)(o), (SfAddress)(uintptr_t)(w), (int8_t)(b))
+#define SF_CAM_ACTION(id, a) CASRequestAction((id), (a))
+#define SF_CAM_QUEUE_XA(l, x) SysSoundQueueXA((l), (x))
+#define SF_CAM_PATH(g, d, r) PathHandleOneWay((g), 0, 1, (d), (r))
+#define SF_CAM_XA_PLAYING() ((uint8_t)SysSoundIsXAPlaying())
+#define SF_CAM_MALLOC(n) ((SfCamAnim *)EGSMemMalloc(n))
+#define SF_CAM_FRAME_CREATE(f) EGSFrameCreate((void **)(void *)(f), 0)
+#define SF_CAM_FRAME_SET_MATRIX(f, m) EGSFrameSetMatrix((SfFrame *)(void *)(f), 0, (SfMatrix32 *)(void *)(m))
+#endif
+#define SF_CAM_MSG ((SfCamMsg *)(void *)message)
+#define SF_CAM_KIND(id) (SF_CAM_MODELS[SF_CAM_INFOS[id].type].kind)
+#define SF_CAM_NEAR(a, b) ((a) - (b) >= -3 && (a) - (b) <= 3)
+    SfCamPath path;
+    SfCamObj *gobj = SF_CAM_INFOS[SF_CAM_MSG->to].runtime;
+    SfCamObj *target;
+    SfCamObj *player;
+    int32_t ref;
+    int32_t xa;
+    int32_t kind;
+    uint8_t behind;
+
+    if (gobj == 0) {
+        return;
+    }
+    switch (SF_CAM_MSG->id) {
+    case 18:
+        if (gobj->id == 666 || SF_CAM_KIND(gobj->id) != 8 || gobj->health->health <= 0 || SfByte_80116AF0 != 0) {
+            break;
+        }
+        SF_CAM_BUSY = 1;
+        sub_8008C5E0();
+        GameSysSetLetterBoxMode(2);
+        if (SF_CAM_SNIPER != 0) {
+            SF_CAM_ACTION(SF_CAM_PLAYER, 13);
+        }
+        ref = SF_CAM_INFOS[gobj->id].ref;
+        if (ref == -1) {
+            target = gobj;
+        } else {
+            xa = -1;
+            target = SF_CAM_INFOS[ref].runtime;
+            if (gobj->id != 666 && SF_CAM_KIND(gobj->id) == 93) {
+                xa = SF_CAM_INFOS[ref].pathStart;
+                target = gobj;
+            } else {
+                int32_t r2 = SF_CAM_INFOS[target->id].ref;
+
+                if (r2 != -1 && r2 != 666 && SF_CAM_KIND(r2) == 93) {
+                    xa = SF_CAM_INFOS[r2].pathStart;
+                }
+            }
+            if (xa != -1) {
+                SF_CAM_QUEUE_XA(SF_CAM_LEVEL, xa);
+                if (SF_CAM_LEVEL == 0 || SF_CAM_LEVEL == 7) {
+                    SF_CAM_ACTION(SF_CAM_PLAYER, 92);
+                } else {
+                    SF_CAM_ACTION(SF_CAM_PLAYER, 98);
+                }
+            } else if (SF_CAM_LEVEL == 19) {
+                gobj->scripted = 1;
+            }
+        }
+        SF_CAM_SET_MODE(1, gobj, target, 1);
+        /* fall through */
+    case 10: {
+        SfCamVec eye;
+        SfCamVec eyeTarget;
+        SfCamVec watch;
+        SfCamVec watchTarget;
+
+        path.done = 1;
+        path.reachedEnd = 0;
+        if (gobj->scripted == 0) {
+            FriendlyPreparePlayerAndCameraFaceListsBeforeUse(0);
+            SF_SPAD_CALL1(sub_80020BC0, gobj);
+            FriendlyRevertPlayerAndCameraFaceListsAfterUse();
+        }
+        if (gobj->health->health <= 0) {
+            behind = 1;
+        } else {
+            if (gobj != 0 && gobj->move != 0) {
+                SF_CAM_PATH(gobj, &path.done, &path.reachedEnd);
+            }
+            ref = SF_CAM_INFOS[gobj->id].ref;
+            if (ref != -1) {
+                target = SF_CAM_INFOS[ref].runtime;
+                if (target != 0 && target->move != 0) {
+                    sub_80020F48(gobj, target);
+                }
+            }
+            behind = 0;
+        }
+        if (SF_CAM_CTL->eye.mode == 0) {
+            eye.x = SF_CAM_CTL->eye.value.x;
+        } else {
+            eye = SF_CAM_CTL->eye.value;
+        }
+        if (SF_CAM_CTL->eye.mode == 0) {
+            eyeTarget.x = SF_CAM_CTL->eye.target.x;
+        } else {
+            eyeTarget = SF_CAM_CTL->eye.target;
+        }
+        if (SF_CAM_CTL->watch.mode == 0) {
+            watch.x = SF_CAM_CTL->watch.value.x;
+        } else {
+            watch = SF_CAM_CTL->watch.value;
+        }
+        if (SF_CAM_CTL->watch.mode == 0) {
+            watchTarget.x = SF_CAM_CTL->watch.target.x;
+        } else {
+            watchTarget = SF_CAM_CTL->watch.target;
+        }
+        if (path.done && !SF_CAM_XA_PLAYING() && SF_CAM_NEAR(eye.x, eyeTarget.x) && SF_CAM_NEAR(eye.y, eyeTarget.y) &&
+            SF_CAM_NEAR(eye.z, eyeTarget.z) && SF_CAM_NEAR(watch.x, watchTarget.x) &&
+            SF_CAM_NEAR(watch.y, watchTarget.y) && SF_CAM_NEAR(watch.z, watchTarget.z)) {
+            gobj->health->health = 0;
+        }
+        if (gobj->health->health > 0) {
+            SysPostMessage(10, 4, gobj->id, gobj->id, 0, 0, 0, 0);
+        } else {
+            player = SF_CAM_INFOS[gCASJoystickGobjID].runtime;
+            if (gobj->scripted) {
+                behind = 1;
+            }
+            SF_CAM_SET_MODE(0, player, player, behind);
+            GameCameraRequestGetBehind();
+            GameSysSetLetterBoxMode(0);
+            SF_CAM_BUSY = 0;
+            sub_8008C6A4();
+            if (SfWord_80116B34 != 0) {
+                SfWord_80116B34();
+            }
+            if (SfByte_801168D0) {
+                TextStatusMessage(SfWord_8011634C, 80);
+            }
+        }
+        break;
+    }
+    case 19:
+        gobj->health->health = 0;
+        break;
+    case 2:
+        if (gobj->id == 666) {
+            break;
+        }
+        kind = SF_CAM_KIND(gobj->id);
+        if (kind == 8) {
+            goto setup;
+        }
+        if (kind != 9) {
+            break;
+        }
+    setup:
+        gobj->npcState = 0;
+        gobj->health->health = 10;
+        gobj->scripted = 0;
+        gobj->flags23 |= 2;
+        gobj->anim = SF_CAM_MALLOC(28);
+        gobj->anim->model = 0;
+        SF_CAM_FRAME_CREATE(&gobj->anim->frame);
+        SF_CAM_INFOS[gobj->id].flags24 = 0;
+        SF_CAM_FRAME_SET_MATRIX(gobj->anim->frame, SF_CAM_INFOS[gobj->id].matrix);
+        SfOvlEntry_8015389C(gobj, 1);
+        break;
+    }
+#undef SF_CAM_INFOS
+#undef SF_CAM_MODELS
+#undef SF_CAM_CTL
+#undef SF_CAM_BUSY
+#undef SF_CAM_SNIPER
+#undef SF_CAM_PLAYER
+#undef SF_CAM_LEVEL
+#undef SF_CAM_SET_MODE
+#undef SF_CAM_ACTION
+#undef SF_CAM_QUEUE_XA
+#undef SF_CAM_PATH
+#undef SF_CAM_XA_PLAYING
+#undef SF_CAM_MALLOC
+#undef SF_CAM_FRAME_CREATE
+#undef SF_CAM_FRAME_SET_MATRIX
+#undef SF_CAM_MSG
+#undef SF_CAM_KIND
+#undef SF_CAM_NEAR
+}

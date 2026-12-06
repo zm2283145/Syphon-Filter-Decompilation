@@ -819,3 +819,13 @@ void sub_8008CF34(int32_t mode) { (void)mode; main_b_calls++; }
 int32_t SfNpcIqMidGoal[4];
 uint8_t *SfNpcGrenadeGobjs[2];
 uint8_t SfByte_80116961;
+
+/* Round 60 stand-ins */
+uint8_t SfByte_80116AF0;
+void (*SfWord_80116B34)(void);
+const char *SfWord_8011634C;
+void sub_80020BC0(void *gobj) { (void)gobj; main_b_calls++; }
+void sub_80020F48(void *gobj, void *target) { (void)gobj; (void)target; main_b_calls++; }
+void sub_8008C5E0(void) { main_b_calls++; }
+void sub_8008C6A4(void) { main_b_calls++; }
+void SfOvlEntry_8015389C(void *gobj, int32_t mode) { (void)gobj; (void)mode; main_b_calls++; }
