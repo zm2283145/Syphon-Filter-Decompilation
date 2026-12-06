@@ -971,3 +971,8 @@ void sub_80082724(void)
 {
     (void)sf_draft_call(0x80082724u, 0u, NULL);
 }
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/claude_main_r5.c). */
+void iWeaponShootCB(void)
+{
+    (void)sf_draft_call(0x80025C04u, 0u, NULL);
+}

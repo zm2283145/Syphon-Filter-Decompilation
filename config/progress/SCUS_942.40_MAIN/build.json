@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "7e3d1000ae913a99323bc9d2f9e7ce3d920034d2cd5cc93d432d3cac473c444b",
+  "source_digest": "1d0327aa21e082fe95c8b4a4f896b633c4b8b3ec5d6b9edd26bfa5544cbdb72e",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -18230,12 +18230,233 @@
       "compiled_size": 3508,
       "compiled_sha256": "a58b9a5f1023b9fa2c0af32aa254425a56fff9612cba3f8dfefcecebebc95f64",
       "exact": true
+    },
+    {
+      "name": "ReverbSet",
+      "source_path": "src/recovered/claude_main_r5.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800C2C94",
+      "target_size": 184,
+      "compiled_size": 184,
+      "compiled_sha256": "ceb9c788d8fd8151ef2e0cbbac1cadb09ba427459fb6446bd29f3f5243738cf0",
+      "exact": true
+    },
+    {
+      "name": "sub_8003566C",
+      "source_path": "src/recovered/claude_main_r5.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gCASJoystickGobjID"
+      ],
+      "address": "0x8003566C",
+      "target_size": 96,
+      "compiled_size": 96,
+      "compiled_sha256": "825aab2fca3490859721763c4aee2c62597f6c130c4056291a9e60781ae42fa3",
+      "exact": true
+    },
+    {
+      "name": "sub_800356CC",
+      "source_path": "src/recovered/claude_main_r5.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gCASJoystickGobjID"
+      ],
+      "address": "0x800356CC",
+      "target_size": 256,
+      "compiled_size": 256,
+      "compiled_sha256": "5aff8cc9edbb52635cad8a9df92a62d079787c6dd1a4bf85388ffc9b95bd3fc3",
+      "exact": true
+    },
+    {
+      "name": "sub_800357CC",
+      "source_path": "src/recovered/claude_main_r5.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfWeaponSelectHoldCount"
+      ],
+      "address": "0x800357CC",
+      "target_size": 272,
+      "compiled_size": 272,
+      "compiled_sha256": "c7f31bbf96bc7f84a2502e9ac713d4914ad9107bd6a1d61da73fc1c89060e90e",
+      "exact": true
+    },
+    {
+      "name": "sub_800DB244",
+      "source_path": "src/recovered/claude_main_r5.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800DB244",
+      "target_size": 384,
+      "compiled_size": 384,
+      "compiled_sha256": "d27790eb385167c20370b3d6430a0f44ceaab2b0fddf932af4d2173496334406",
+      "exact": true
+    },
+    {
+      "name": "sub_8008CC68",
+      "source_path": "src/recovered/claude_main_r5.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gObjPlayer"
+      ],
+      "address": "0x8008CC68",
+      "target_size": 152,
+      "compiled_size": 152,
+      "compiled_sha256": "dd8d741ea81056fe5d9e7e845352e77c707bf7216b3bb7af83e65d2c2b303c91",
+      "exact": true
+    },
+    {
+      "name": "UseObject",
+      "source_path": "src/recovered/claude_main_r5.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerOffset"
+      ],
+      "address": "0x8008CA44",
+      "target_size": 280,
+      "compiled_size": 280,
+      "compiled_sha256": "cec6b67151622b1b1618e151ab3f325f085a3791c6a085f006a6d848ef6ac946",
+      "exact": true
+    },
+    {
+      "name": "iWeaponShootCB",
+      "source_path": "src/recovered/claude_main_r5.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerOffset,gameObjectsInfo,gCurrentWeapon"
+      ],
+      "address": "0x80025C04",
+      "target_size": 256,
+      "compiled_size": 256,
+      "compiled_sha256": "bd4e785c6d04b5a744e376af923747b8c3a5c0b92c27c3402bc648129b9b7dc1",
+      "exact": true
+    },
+    {
+      "name": "sub_800D9C90",
+      "source_path": "src/recovered/claude_main_r5.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800D9C90",
+      "target_size": 340,
+      "compiled_size": 340,
+      "compiled_sha256": "caa7842d182b59a65f6abbc320f5f052e80c99f3fe95619271db2c6f89143151",
+      "exact": true
+    },
+    {
+      "name": "ParticleGlassPaneCeiling",
+      "source_path": "src/recovered/claude_main_r5.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo"
+      ],
+      "address": "0x80052EF8",
+      "target_size": 1992,
+      "compiled_size": 1992,
+      "compiled_sha256": "97c27fffbcf3bd1791aedc55850aa1176b679cd32a8bb0605cdbf8737c926aba",
+      "exact": true
+    },
+    {
+      "name": "NPCGenerate",
+      "source_path": "src/recovered/claude_main_r5.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gExeTick,generatorInfo,gLevData,gameObjectsInfo,gSysInfo,chopperPos,gCamera"
+      ],
+      "address": "0x8005F58C",
+      "target_size": 680,
+      "compiled_size": 680,
+      "compiled_sha256": "baa04de76a6c05517225f09aaa808fe40483e11372b17ce9816e846daa696f1b",
+      "exact": true
+    },
+    {
+      "name": "sub_800DEC7C",
+      "source_path": "src/recovered/claude_main_r5.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-la"
+      ],
+      "address": "0x800DEC7C",
+      "target_size": 176,
+      "compiled_size": 176,
+      "compiled_sha256": "a56d6b76b6a413fb6f66bcc87e2e7737a921bc5a4dc55e7a64c2c47c3e087972",
+      "exact": true
+    },
+    {
+      "name": "EGSDisplayHMDInActiveSector",
+      "source_path": "src/recovered/claude_main_r5.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800CF9E8",
+      "target_size": 56,
+      "compiled_size": 56,
+      "compiled_sha256": "b2fbdb41a11194d3b8139f8a5842363b2f56935066e03204ef07cf98652af215",
+      "exact": true
+    },
+    {
+      "name": "sub_80027DCC",
+      "source_path": "src/recovered/claude_main_r5.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80027DCC",
+      "target_size": 44,
+      "compiled_size": 44,
+      "compiled_sha256": "e9127773af918d99842fcd582c894dc31edcfc05b5d4c3e5437dff16a0daf1f7",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "7e3d1000ae913a99323bc9d2f9e7ce3d920034d2cd5cc93d432d3cac473c444b",
+    "source_digest": "1d0327aa21e082fe95c8b4a4f896b633c4b8b3ec5d6b9edd26bfa5544cbdb72e",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

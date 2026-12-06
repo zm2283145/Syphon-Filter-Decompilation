@@ -675,10 +675,6 @@ void SfGameCameraModeConfigure(SfAddress context, int32_t kind, int32_t a2, int3
     args[6] = (uint32_t)option;
     (void)sf_draft_call(0x8001D29Cu, 7u, args);
 }
-void iWeaponShootCB(void)
-{
-    (void)sf_draft_call(0x80025C04u, 0u, NULL);
-}
 void CollisionGobjReleaseModeGrabCAS(int16_t id, int32_t message)
 {
     uint32_t args[2];
