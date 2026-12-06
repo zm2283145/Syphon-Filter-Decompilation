@@ -7432,6 +7432,139 @@
         "header_sha256": "842ee9d088b905c0f5bc95c6a1f6a2091ccb9b073aab865674500166a80b919f",
         "functions": [
           {
+            "name": "TitleSetSelectionTarget",
+            "guest_name": "sf_TitleSetSelectionTarget",
+            "address": "0x801473a4",
+            "size": 232,
+            "target_sha256": "359c71c8d9cd1de2d1a5ccfbfee9e5bd0355dcd9c5e15d4a322e4ed6355ba961",
+            "native_source": "src/recovered/overlay_title_counterparts.c",
+            "native_body_sha256": "dd015d0f6b346c6a02250bdf2a29b34b58aa580c800a4e856162163f5364f456",
+            "guest_source": "src/xport/overlays/title/counterparts.c",
+            "guest_body_sha256": "ec6d81c582bc0e5d8be2e939fbfebc17c4578a84ac31a3be84f0fb0ff675b90c",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "sf_title_selection_8014B240",
+                "address": "0x8014b240",
+                "size": 24,
+                "access_width": 2
+              }
+            ],
+            "external_functions": []
+          },
+          {
+            "name": "TitleSlideSelection",
+            "guest_name": "sf_TitleSlideSelection",
+            "address": "0x8014748c",
+            "size": 720,
+            "target_sha256": "efb2945085f2b9bce833621bd1b58ef36b3ad014a631997d958dcf2790585ddb",
+            "native_source": "src/recovered/overlay_title_counterparts.c",
+            "native_body_sha256": "e81c1bf90e6c1e9bdebcc4d70bc4ed22f3ea84549d930bc1774689ac571c03b4",
+            "guest_source": "src/xport/overlays/title/counterparts.c",
+            "guest_body_sha256": "d1682f74298add5e64a11d6ecf1cddffc35f361f859e6ccec50261f99a7a89ea",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "sf_title_selection_8014B240",
+                "address": "0x8014b240",
+                "size": 24,
+                "access_width": 2
+              },
+              {
+                "name": "sf_title_highlight_8014B06C",
+                "address": "0x8014b06c",
+                "size": 24,
+                "access_width": 4
+              }
+            ],
+            "external_functions": []
+          },
+          {
+            "name": "TitleQueueCardOp",
+            "guest_name": "sf_TitleQueueCardOp",
+            "address": "0x80147b0c",
+            "size": 132,
+            "target_sha256": "55f7cefb846b0c4eed838d2d60d042c25afc64fff912a9eb058c25141a9abb1d",
+            "native_source": "src/recovered/overlay_title_counterparts.c",
+            "native_body_sha256": "0f1e2152b7bed2435116e94336f10e6be0b1016b7ae90f58934f47626d419c7d",
+            "guest_source": "src/xport/overlays/title/counterparts.c",
+            "guest_body_sha256": "139aac3151ea0369f680cbb567dec2046823dc0b881ba148eb294646609780d2",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "sf_title_card_tail_8014A814",
+                "address": "0x8014a814",
+                "size": 2,
+                "access_width": 2
+              },
+              {
+                "name": "sf_title_card_head_8014A816",
+                "address": "0x8014a816",
+                "size": 2,
+                "access_width": 2
+              },
+              {
+                "name": "sf_title_card_ops_8014A928",
+                "address": "0x8014a928",
+                "size": 40,
+                "access_width": 4
+              },
+              {
+                "name": "sf_title_text_80146D04",
+                "address": "0x80146d04",
+                "size": 16,
+                "access_width": 1
+              }
+            ],
+            "external_functions": [
+              {
+                "name": "EGSDebugAssert",
+                "address": "0x800ddc34"
+              }
+            ]
+          },
+          {
+            "name": "TitleNextCardOp",
+            "guest_name": "sf_TitleNextCardOp",
+            "address": "0x80147b90",
+            "size": 120,
+            "target_sha256": "eaee378064e6fbdb19d1ae5838f89abf0bc866b54be5f8cd8cd8eb477b9cd32c",
+            "native_source": "src/recovered/overlay_title_counterparts.c",
+            "native_body_sha256": "cecab8e724c841ac125701e5e95ad03e6714d697d105d035d7e3e477a3ea5ed6",
+            "guest_source": "src/xport/overlays/title/counterparts.c",
+            "guest_body_sha256": "82c6340d4a8e7619b860078b26e831aa639484e19721307ae5ec8c71dcdc2f83",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "sf_title_card_tail_8014A814",
+                "address": "0x8014a814",
+                "size": 2,
+                "access_width": 2
+              },
+              {
+                "name": "sf_title_card_head_8014A816",
+                "address": "0x8014a816",
+                "size": 2,
+                "access_width": 2
+              },
+              {
+                "name": "sf_title_card_ops_8014A928",
+                "address": "0x8014a928",
+                "size": 40,
+                "access_width": 4
+              }
+            ],
+            "external_functions": []
+          },
+          {
             "name": "TitleResetState",
             "guest_name": "sf_TitleResetState",
             "address": "0x80147c08",
@@ -7546,6 +7679,70 @@
             ]
           },
           {
+            "name": "TitleAdvanceAttractMovie",
+            "guest_name": "sf_TitleAdvanceAttractMovie",
+            "address": "0x80148b1c",
+            "size": 228,
+            "target_sha256": "c5d5e48f1fb6ad9c63250dbd194786c0bee10df140d3cb7e54874ae52a6394fd",
+            "native_source": "src/recovered/overlay_title_counterparts.c",
+            "native_body_sha256": "317dee600a41222525b77dce283e997d16ec947ed517046e8eff71dc30ed9a44",
+            "guest_source": "src/xport/overlays/title/counterparts.c",
+            "guest_body_sha256": "96ea2e7c8051aa002b369c70b8de356747c0d4018ed8586b9484faa1648a054e",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "sf_title_gSystemTick",
+                "address": "0x801169a4",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_title_movie_interrupt_8014A80C",
+                "address": "0x8014a80c",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_title_cur_item_8014A8F0",
+                "address": "0x8014a8f0",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_title_movie_open_80141A20",
+                "address": "0x80141a20",
+                "size": 1,
+                "access_width": 1
+              },
+              {
+                "name": "sf_title_movies_8014A4F8",
+                "address": "0x8014a4f8",
+                "size": 468,
+                "access_width": 4
+              }
+            ],
+            "external_functions": [
+              {
+                "name": "SysStopMovie",
+                "address": "0x8001629c"
+              },
+              {
+                "name": "UnpauseTerrainStream",
+                "address": "0x80082ec0"
+              },
+              {
+                "name": "SysPlayMovie",
+                "address": "0x80016568"
+              },
+              {
+                "name": "sf_title_func_8014775C",
+                "address": "0x8014775c"
+              }
+            ]
+          },
+          {
             "name": "TitlePopMode",
             "guest_name": "sf_TitlePopMode",
             "address": "0x80148cb4",
@@ -7567,6 +7764,106 @@
               {
                 "name": "sf_sub_8014785C",
                 "address": "0x8014785c"
+              }
+            ]
+          },
+          {
+            "name": "TitleHighlightMenu",
+            "guest_name": "sf_TitleHighlightMenu",
+            "address": "0x80149048",
+            "size": 268,
+            "target_sha256": "9a16b87bac820e8fab745feff1365f070fbaa4a38bc997928a241ba90757791a",
+            "native_source": "src/recovered/overlay_title_counterparts.c",
+            "native_body_sha256": "32ca3da29c21257460d514fac258404eeffc195248863e8bc066578b584bd8c6",
+            "guest_source": "src/xport/overlays/title/counterparts.c",
+            "guest_body_sha256": "16ffe5b62c765fae3646fabcf744bedf2bd299a46d7204befe861c0420891227",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "sf_title_mode_8014A8B0",
+                "address": "0x8014a8b0",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_title_menu_items_8014A8B4",
+                "address": "0x8014a8b4",
+                "size": 28,
+                "access_width": 4
+              },
+              {
+                "name": "sf_title_menus_8014A8D0",
+                "address": "0x8014a8d0",
+                "size": 32,
+                "access_width": 4
+              },
+              {
+                "name": "sf_title_cur_item_8014A8F0",
+                "address": "0x8014a8f0",
+                "size": 4,
+                "access_width": 4
+              }
+            ],
+            "external_functions": [
+              {
+                "name": "TextSetStringIntensity",
+                "address": "0x80086e44"
+              }
+            ]
+          },
+          {
+            "name": "TitleStartAttractMovie",
+            "guest_name": "sf_TitleStartAttractMovie",
+            "address": "0x80149154",
+            "size": 100,
+            "target_sha256": "889e053959e6f14140b844b8437ce52a973f039b37bea044ee51b4094661182b",
+            "native_source": "src/recovered/overlay_title_counterparts.c",
+            "native_body_sha256": "2bff8bc13d1d1d6d8ae4d5e7c7a588122b6a73d1aa8ad40ba17461d1c77b5b55",
+            "guest_source": "src/xport/overlays/title/counterparts.c",
+            "guest_body_sha256": "293e1b1f598d7179e780d032d5b31ece3ef6220be7aff26d736b3ebc417cbddc",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "sf_title_gSystemTick",
+                "address": "0x801169a4",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_title_movie_interrupt_8014A80C",
+                "address": "0x8014a80c",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_title_cur_item_8014A8F0",
+                "address": "0x8014a8f0",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_title_movies_8014A4F8",
+                "address": "0x8014a4f8",
+                "size": 468,
+                "access_width": 4
+              }
+            ],
+            "external_functions": [
+              {
+                "name": "UnpauseTerrainStream",
+                "address": "0x80082ec0"
+              },
+              {
+                "name": "SysPlayMovie",
+                "address": "0x80016568"
+              },
+              {
+                "name": "TitleAdvanceAttractMovie",
+                "address": "0x80148b1c"
               }
             ]
           },
@@ -7633,6 +7930,71 @@
                 "address": "0x8014785c"
               }
             ]
+          },
+          {
+            "name": "TitleBuildSlotMenu",
+            "guest_name": "sf_TitleBuildSlotMenu",
+            "address": "0x80149bec",
+            "size": 264,
+            "target_sha256": "08790ef9c0d24ef1c9e0ddcbb9b68c834bb01433ec93c7ec815c700a1ea57373",
+            "native_source": "src/recovered/overlay_title_counterparts.c",
+            "native_body_sha256": "75cfeba0c75b92352ebedbf67332f504961c99ce2a0309b18a7881b248d223dc",
+            "guest_source": "src/xport/overlays/title/counterparts.c",
+            "guest_body_sha256": "1afaf41c1855c0fe9a779f36dbc2510d8f5fe557105437707faeddeef0c39642",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "sf_title_card_state_8014A818",
+                "address": "0x8014a818",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_title_slot_menu_8014A85C",
+                "address": "0x8014a85c",
+                "size": 84,
+                "access_width": 4
+              },
+              {
+                "name": "sf_title_strings_8014B458",
+                "address": "0x8014b458",
+                "size": 20,
+                "access_width": 2
+              },
+              {
+                "name": "sf_title_slot_levels_8014B470",
+                "address": "0x8014b470",
+                "size": 20,
+                "access_width": 4
+              },
+              {
+                "name": "sf_title_level_names_8010DDCC",
+                "address": "0x8010ddcc",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_title_text_8014A4EC",
+                "address": "0x8014a4ec",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_title_text_8014A4E4",
+                "address": "0x8014a4e4",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_title_menu_items_8014A8B4",
+                "address": "0x8014a8b4",
+                "size": 28,
+                "access_width": 4
+              }
+            ],
+            "external_functions": []
           },
           {
             "name": "TitleSetMode10",
@@ -7703,6 +8065,46 @@
               {
                 "name": "sf_TitleSetMode10",
                 "address": "0x8014a370"
+              }
+            ]
+          },
+          {
+            "name": "TitleSelectSlotMode",
+            "guest_name": "sf_TitleSelectSlotMode",
+            "address": "0x8014a3d0",
+            "size": 96,
+            "target_sha256": "0eedc85c1ed7dfbd9a9877bb4c5bd153b7cab8d44cf0b09771a3bf7f230c4d13",
+            "native_source": "src/recovered/overlay_title_counterparts.c",
+            "native_body_sha256": "8505cffb2af895e22ee17f64496fd45d4b68fbd06e2436a69fa883d2f6122646",
+            "guest_source": "src/xport/overlays/title/counterparts.c",
+            "guest_body_sha256": "ed62bc12bea61e1c9a607cb33c38ef39e594d26df31b0a9c394454b2aee65e31",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "sf_title_slot_8014A808",
+                "address": "0x8014a808",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_title_mode_8014A8B0",
+                "address": "0x8014a8b0",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_title_slot_levels_8014B470",
+                "address": "0x8014b470",
+                "size": 12,
+                "access_width": 4
+              }
+            ],
+            "external_functions": [
+              {
+                "name": "sf_title_func_80147A70",
+                "address": "0x80147a70"
               }
             ]
           }
