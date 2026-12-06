@@ -490,17 +490,6 @@ void EGSDebugAssert(int32_t a0, int32_t a1, const char * a2, int32_t a3)
     args[3] = (uint32_t)(uintptr_t)a3;
     (void)sf_draft_call(0x800DDC34u, 4u, args);
 }
-uint32_t * StreamRequest(uint32_t a0, int32_t a1, uint32_t a2, int32_t a3, void * a4, uint32_t a5)
-{
-    uint32_t args[6];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    args[3] = (uint32_t)(uintptr_t)a3;
-    args[4] = (uint32_t)(uintptr_t)a4;
-    args[5] = (uint32_t)(uintptr_t)a5;
-    return (uint32_t *)(uintptr_t)sf_draft_call(0x800823B0u, 6u, args);
-}
 void FlushSectorFromCache(int32_t a0)
 {
     uint32_t args[1];
