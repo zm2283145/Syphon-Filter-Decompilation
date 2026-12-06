@@ -11178,6 +11178,26 @@
       "size": 100,
       "target_sha256": "8d5cdcb0f1a92b4fcbc5b1ae94390611d10305c0c50f0be0cdedab856f053675",
       "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSFileOpen",
+      "address": "0x800DEEF4",
+      "size": 400,
+      "target_sha256": "e49ba86849fcd02e042ef41daef7d401f8643fb3f6bb171858d52bf88b061740",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSFileClose",
+      "address": "0x800DF3B0",
+      "size": 128,
+      "target_sha256": "6b35e908f46afa6b8d4acdd4025c920eb25aaacb72ac26084e4b0bc4f07f12b0",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
