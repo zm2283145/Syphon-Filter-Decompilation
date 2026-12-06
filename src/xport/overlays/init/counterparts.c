@@ -1061,3 +1061,21 @@ void sf_LevelLoadData(void)
     }
     EGSDisplaySetCollideY(y);
 }
+
+/* INIT 0x8014D744; prototype SIPHON.MAP name ClearHeapBelow. SfAbs_00009038 is the absolute link-time constant 0x9038 that retail loads with lui/addiu (prototype D_5EE8). */
+void sf_ClearHeapBelow(sint32 *top)
+{
+    extern sint32 sf_init_EGSMemAvail(void);
+    extern uint8 SfAbs_00009038[];
+    sint32 *p;
+    sint32 count;
+    sint32 i;
+
+    p = top - 1;
+    count = (sf_init_EGSMemAvail() >> 2) - 2;
+    count -= (uint32)SfAbs_00009038 >> 2;
+    count -= 0x1D4C0;
+    for (i = 0; i < count; i++) {
+        *p-- = 0;
+    }
+}

@@ -8219,6 +8219,29 @@
             ]
           },
           {
+            "name": "SubwayObjectiveResult",
+            "guest_name": "sf_SubwayObjectiveResult",
+            "address": "0x80147d88",
+            "size": 192,
+            "target_sha256": "4d6ac0ec34913ed09e67ea54c64fb182cc9a0575127f86407cf54e22a20185e9",
+            "native_source": "src/recovered/overlay_subway_counterparts.c",
+            "native_body_sha256": "676cefe4586b1afaa56a48f5f6ebba301e7a55059245fa42ffae003b4eac0983",
+            "guest_source": "src/xport/overlays/subway/counterparts.c",
+            "guest_body_sha256": "2f6cbf8b4a7c70fbbff1f754959c4ae30d6edf5c2686f191c2bead8fc2badf57",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "gameObjectsInfo",
+                "address": "0x80115ccc",
+                "size": 4,
+                "access_width": 4
+              }
+            ],
+            "external_functions": []
+          },
+          {
             "name": "SubwayStopSongs",
             "guest_name": "sf_SubwayStopSongs",
             "address": "0x80148548",
@@ -8802,6 +8825,88 @@
             ]
           },
           {
+            "name": "TitleCardShutdown",
+            "guest_name": "sf_TitleCardShutdown",
+            "address": "0x80147a70",
+            "size": 156,
+            "target_sha256": "1a3177b5d474a83a5c4b44508f4a920e21d0fb9316e0f9b67b4eb6a1dad22a53",
+            "native_source": "src/recovered/overlay_title_counterparts.c",
+            "native_body_sha256": "286ebd42f982d5f7035d20a8df2408a5433e2f635d57db57a6d02e2b0752a07b",
+            "guest_source": "src/xport/overlays/title/counterparts.c",
+            "guest_body_sha256": "225827912c29206b656dea33df6959de91c093a891ad8837e36cc57fef159a67",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "sf_title_gTextCamera",
+                "address": "0x80116964",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_title_poly_8014B064",
+                "address": "0x8014b064",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_title_card_state_8014A818",
+                "address": "0x8014a818",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_title_window_8014A810",
+                "address": "0x8014a810",
+                "size": 1,
+                "access_width": 1
+              },
+              {
+                "name": "sf_title_window_8014A811",
+                "address": "0x8014a811",
+                "size": 1,
+                "access_width": 1
+              },
+              {
+                "name": "sf_title_bkgd_8014B5A8",
+                "address": "0x8014b5a8",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_title_gInterfaceWindow",
+                "address": "0x80116998",
+                "size": 4,
+                "access_width": 4
+              }
+            ],
+            "external_functions": [
+              {
+                "name": "sf_title_MemCardStop",
+                "address": "0x8013f57c",
+                "bank": "MOVIE",
+                "identity_evidence": "TITLE (load 0x80146630) runs with MOVIE.OVL resident at 0x8013D630-0x80142B48 (non-overlapping); the jal target 0x8013f57c is the PsyQ LIBMCRD MemCardStop entry placed in MOVIE.OVL (prototype TITLE calls MemCardStop at the same site). Called only; the library routine is not credited."
+              },
+              {
+                "name": "sf_title_EGSDisplayDeletePoly",
+                "address": "0x800c7bf8"
+              },
+              {
+                "name": "sf_title_InterfaceSetMode",
+                "address": "0x80044848"
+              },
+              {
+                "name": "TextRemoveWindowNow",
+                "address": "0x80084c30"
+              },
+              {
+                "name": "EGSDisplayPacketAreaFree",
+                "address": "0x800cb1fc"
+              }
+            ]
+          },
+          {
             "name": "TitleQueueCardOp",
             "guest_name": "sf_TitleQueueCardOp",
             "address": "0x80147b0c",
@@ -9016,6 +9121,174 @@
               {
                 "name": "EGSDebugAssert",
                 "address": "0x800ddc34"
+              }
+            ]
+          },
+          {
+            "name": "TitleFormatCardConfirm",
+            "guest_name": "sf_TitleFormatCardConfirm",
+            "address": "0x80147d78",
+            "size": 136,
+            "target_sha256": "86d7dbdd575fe01327f0aba2eac1fe6b479c0e67f1098e32ed0933f5d57ac652",
+            "native_source": "src/recovered/overlay_title_counterparts.c",
+            "native_body_sha256": "f5c2c1f9c971082f409bc80123f6d6989d9106323b47b5326237bc688faba59c",
+            "guest_source": "src/xport/overlays/title/counterparts.c",
+            "guest_body_sha256": "314bbd59b7bd74ce5c5f3385d1a62e439119abe5d3783608b09c4dbed991d818",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "sf_title_card_tail_8014A814",
+                "address": "0x8014a814",
+                "size": 2,
+                "access_width": 2
+              },
+              {
+                "name": "sf_title_card_head_8014A816",
+                "address": "0x8014a816",
+                "size": 2,
+                "access_width": 2
+              },
+              {
+                "name": "sf_title_card_state_8014A818",
+                "address": "0x8014a818",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_title_card_ops_8014A928",
+                "address": "0x8014a928",
+                "size": 40,
+                "access_width": 4
+              }
+            ],
+            "external_functions": [
+              {
+                "name": "sf_title_MemCardSync",
+                "address": "0x801406fc",
+                "bank": "MOVIE",
+                "identity_evidence": "TITLE (load 0x80146630) runs with MOVIE.OVL resident at 0x8013D630-0x80142B48 (non-overlapping); the jal target 0x801406fc is the PsyQ LIBMCRD MemCardSync entry placed in MOVIE.OVL (prototype TITLE calls MemCardSync at the same site). Called only; the library routine is not credited."
+              },
+              {
+                "name": "sf_title_MemCardFormat",
+                "address": "0x80140bdc",
+                "bank": "MOVIE",
+                "identity_evidence": "TITLE (load 0x80146630) runs with MOVIE.OVL resident at 0x8013D630-0x80142B48 (non-overlapping); the jal target 0x80140bdc is the PsyQ LIBMCRD MemCardFormat entry placed in MOVIE.OVL (prototype TITLE calls MemCardFormat at the same site). Called only; the library routine is not credited."
+              },
+              {
+                "name": "sf_title_func_80148070",
+                "address": "0x80148070"
+              },
+              {
+                "name": "sf_title_func_80148230",
+                "address": "0x80148230"
+              }
+            ]
+          },
+          {
+            "name": "TitleCreateCardFileConfirm",
+            "guest_name": "sf_TitleCreateCardFileConfirm",
+            "address": "0x80147e00",
+            "size": 296,
+            "target_sha256": "46753a265d15798654b29767cc06e6315e2f07d11b7abde1c85544e7e075fa29",
+            "native_source": "src/recovered/overlay_title_counterparts.c",
+            "native_body_sha256": "ce754534b8680fb8a5e566eb3ad819d8e33547452c4a4ea261eeaec3a965e290",
+            "guest_source": "src/xport/overlays/title/counterparts.c",
+            "guest_body_sha256": "538113af65c09b16ab27ec7a8f616df9c1b501ccdf9dfe51102a57762cac5a2c",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "sf_title_card_tail_8014A814",
+                "address": "0x8014a814",
+                "size": 2,
+                "access_width": 2
+              },
+              {
+                "name": "sf_title_card_head_8014A816",
+                "address": "0x8014a816",
+                "size": 2,
+                "access_width": 2
+              },
+              {
+                "name": "sf_title_card_state_8014A818",
+                "address": "0x8014a818",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_title_card_ops_8014A928",
+                "address": "0x8014a928",
+                "size": 40,
+                "access_width": 4
+              },
+              {
+                "name": "sf_title_save_name_80146D10",
+                "address": "0x80146d10",
+                "size": 1,
+                "access_width": 1
+              },
+              {
+                "name": "sf_title_file_header_801469A4",
+                "address": "0x801469a4",
+                "size": 1,
+                "access_width": 1
+              },
+              {
+                "name": "sf_title_slot_levels_8014B470",
+                "address": "0x8014b470",
+                "size": 40,
+                "access_width": 4
+              },
+              {
+                "name": "sf_title_last_slot_8014B498",
+                "address": "0x8014b498",
+                "size": 2,
+                "access_width": 2
+              },
+              {
+                "name": "sf_title_last_slot2_8014B49A",
+                "address": "0x8014b49a",
+                "size": 2,
+                "access_width": 2
+              }
+            ],
+            "external_functions": [
+              {
+                "name": "sf_title_MemCardSync",
+                "address": "0x801406fc",
+                "bank": "MOVIE",
+                "identity_evidence": "TITLE (load 0x80146630) runs with MOVIE.OVL resident at 0x8013D630-0x80142B48 (non-overlapping); the jal target 0x801406fc is the PsyQ LIBMCRD MemCardSync entry placed in MOVIE.OVL (prototype TITLE calls MemCardSync at the same site). Called only; the library routine is not credited."
+              },
+              {
+                "name": "sf_title_MemCardCreateFile",
+                "address": "0x80140818",
+                "bank": "MOVIE",
+                "identity_evidence": "TITLE (load 0x80146630) runs with MOVIE.OVL resident at 0x8013D630-0x80142B48 (non-overlapping); the jal target 0x80140818 is the PsyQ LIBMCRD MemCardCreateFile entry placed in MOVIE.OVL (prototype TITLE calls MemCardCreateFile at the same site). Called only; the library routine is not credited."
+              },
+              {
+                "name": "sf_title_MemCardWriteFile",
+                "address": "0x80140268",
+                "bank": "MOVIE",
+                "identity_evidence": "TITLE (load 0x80146630) runs with MOVIE.OVL resident at 0x8013D630-0x80142B48 (non-overlapping); the jal target 0x80140268 is the PsyQ LIBMCRD MemCardWriteFile entry placed in MOVIE.OVL (prototype TITLE calls MemCardWriteFile at the same site). Called only; the library routine is not credited."
+              },
+              {
+                "name": "sf_title_func_80148070",
+                "address": "0x80148070"
+              },
+              {
+                "name": "sf_title_func_80148230",
+                "address": "0x80148230"
+              },
+              {
+                "name": "TitleBuildSlotMenu",
+                "address": "0x80149bec"
+              },
+              {
+                "name": "sf_title_func_80147C08",
+                "address": "0x80147c08"
               }
             ]
           },
@@ -10383,6 +10656,34 @@
               {
                 "name": "TextStringLength",
                 "address": "0x800862dc"
+              }
+            ]
+          },
+          {
+            "name": "ClearHeapBelow",
+            "guest_name": "sf_ClearHeapBelow",
+            "address": "0x8014d744",
+            "size": 104,
+            "target_sha256": "73d5a357f2bf4ca50bce933884c43dd4eccf44ca94763ce454395d1028f24c1a",
+            "native_source": "src/recovered/overlay_init_counterparts.c",
+            "native_body_sha256": "70843d8291976aa643213bc47f83af0ba9912229bc7f70791ce20c9fd007124a",
+            "guest_source": "src/xport/overlays/init/counterparts.c",
+            "guest_body_sha256": "f5dcc7852b1d25e6997dd1179eb667bbc3a0367e08cbd832fb503b74ed8d1062",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [],
+            "external_functions": [
+              {
+                "name": "sf_init_EGSMemAvail",
+                "address": "0x800de3fc"
+              }
+            ],
+            "absolute_symbols": [
+              {
+                "name": "SfAbs_00009038",
+                "value": "0x00009038",
+                "identity_evidence": "Retail INIT 0x8014D760 lui v0,0x1 / addiu v0,v0,-0x6FC8 materialises the link-time constant 0x9038 (absolute, not a RAM address) and shifts it right by 2 as a word count; the prototype ClearHeapBelow uses its absolute symbol D_5EE8 the same way."
               }
             ]
           },
