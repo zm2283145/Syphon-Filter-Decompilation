@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "14be80c8d3e5d2d7ff74a48fadf8c28cd79b973578dc697849335150e3773c55",
+  "source_digest": "9173a2cdd3602e8b338cf0d850dcad1b2a99b11d0d03543391676ac88be3a1d7",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -6678,21 +6678,6 @@
       "exact": true
     },
     {
-      "name": "GetVideoMode",
-      "source_path": "src/recovered/audio_video_scalars.c",
-      "compiler": "gcc-2.7.2-cdk",
-      "compiler_extra_flags": [],
-      "assembler_flags": [
-        "-G8",
-        "--dont-force-G0"
-      ],
-      "address": "0x800e4c68",
-      "target_size": 16,
-      "compiled_size": 16,
-      "compiled_sha256": "e983872397a0168d81f2fcef467dece3156b2b894f829043d7a8d2541a4f18f7",
-      "exact": true
-    },
-    {
       "name": "SetNextTickAllowMsgLongText",
       "source_path": "src/recovered/text_display_state.c",
       "compiler": "gcc-2.7.2-cdk",
@@ -6938,36 +6923,6 @@
       "target_size": 44,
       "compiled_size": 44,
       "compiled_sha256": "10a29bead65ea7738c0b33c554c70854ba51c7fbf259708f3768bc10980a5627",
-      "exact": true
-    },
-    {
-      "name": "CheckCallback",
-      "source_path": "src/recovered/sdk_scalar_getters.c",
-      "compiler": "gcc-2.7.2-cdk",
-      "compiler_extra_flags": [],
-      "assembler_flags": [
-        "-G8",
-        "--dont-force-G0"
-      ],
-      "address": "0x800e42d8",
-      "target_size": 16,
-      "compiled_size": 16,
-      "compiled_sha256": "d4be3027531057ff9a5e418495482c5f3a171f97d51a23d535a8d768a40f0aa3",
-      "exact": true
-    },
-    {
-      "name": "CdStatus",
-      "source_path": "src/recovered/sdk_scalar_getters.c",
-      "compiler": "gcc-2.7.2-cdk",
-      "compiler_extra_flags": [],
-      "assembler_flags": [
-        "-G8",
-        "--dont-force-G0"
-      ],
-      "address": "0x800ed414",
-      "target_size": 16,
-      "compiled_size": 16,
-      "compiled_sha256": "14e976eadba32bf6f9d0906d048c3685c31c0c02d7a478b03471bbc1cb9255c4",
       "exact": true
     },
     {
@@ -7262,18 +7217,6 @@
       "target_size": 24,
       "compiled_size": 24,
       "compiled_sha256": "f95a40fdde09d1358e0dea2b1811ce649d16ff383281573b067e9fac3335b11c",
-      "exact": true
-    },
-    {
-      "name": "_spu_getInTransfer",
-      "source_path": "src/recovered/upstream_named_reuse.c",
-      "compiler": "gcc-2.7.2-cdk",
-      "compiler_extra_flags": [],
-      "assembler_flags": [],
-      "address": "0x800fb08c",
-      "target_size": 24,
-      "compiled_size": 24,
-      "compiled_sha256": "8194f6711b91d49191f3ecdb4fb7efc9a322b99d475fdda769bb735b222a5058",
       "exact": true
     },
     {
@@ -7659,21 +7602,6 @@
       "target_size": 12,
       "compiled_size": 12,
       "compiled_sha256": "0ae83c54ebec7cd012e1bc5cffdc16911be1fbced13bf34f7d1b1490031f1831",
-      "exact": true
-    },
-    {
-      "name": "GsInitCoordinate2",
-      "source_path": "src/recovered/sdk_frame.c",
-      "compiler": "gcc-2.7.2-psx",
-      "compiler_extra_flags": [],
-      "assembler_flags": [
-        "-G8",
-        "--dont-force-G0"
-      ],
-      "address": "0x800e90d4",
-      "target_size": 112,
-      "compiled_size": 112,
-      "compiled_sha256": "23a51dfd71c4ae4c3d9dee0448e8eca8285df1f4a4b4c71c399ac2dacaafc854",
       "exact": true
     },
     {
@@ -17698,7 +17626,7 @@
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "14be80c8d3e5d2d7ff74a48fadf8c28cd79b973578dc697849335150e3773c55",
+    "source_digest": "9173a2cdd3602e8b338cf0d850dcad1b2a99b11d0d03543391676ac88be3a1d7",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
@@ -49271,6 +49199,14 @@
       "target_sha256": "94b8b25f15889c892dc00c114c10f92092d7bf898f167e2d2e64fe97e1c063ae"
     },
     {
+      "name": "CheckCallback",
+      "library": "LIBETC.LIB",
+      "module": "INTR",
+      "address": "0x800E42D8",
+      "target_size": 16,
+      "target_sha256": "d4be3027531057ff9a5e418495482c5f3a171f97d51a23d535a8d768a40f0aa3"
+    },
+    {
       "name": "GetIntrMask",
       "library": "LIBETC.LIB",
       "module": "INTR",
@@ -49325,6 +49261,14 @@
       "address": "0x800E49B4",
       "target_size": 672,
       "target_sha256": "d4406b1fe833598fb558eb247a73a13c763d83bdea0d482f43942063cd0d0fbc"
+    },
+    {
+      "name": "GetVideoMode",
+      "library": "LIBETC.LIB",
+      "module": "VMODE",
+      "address": "0x800E4C68",
+      "target_size": 28,
+      "target_sha256": "4bece9d165620afd2488dad056ed8229a17f0bd50ca01a98283b1044d970615f"
     },
     {
       "name": "ResetGraph",
@@ -49717,6 +49661,14 @@
       "address": "0x800E9024",
       "target_size": 176,
       "target_sha256": "23ae254294342fc193542aab627f54c6ee138226136d7b369c5417935f3e0a2d"
+    },
+    {
+      "name": "GsInitCoordinate2",
+      "library": "LIBGS.LIB",
+      "module": "MATRIX",
+      "address": "0x800E90D4",
+      "target_size": 112,
+      "target_sha256": "23a51dfd71c4ae4c3d9dee0448e8eca8285df1f4a4b4c71c399ac2dacaafc854"
     },
     {
       "name": "GsInitCoord2param",
@@ -50557,6 +50509,14 @@
       "address": "0x800ED404",
       "target_size": 16,
       "target_sha256": "1649362cdd2b6d2dbb17c6e881b19a2a2b4da5254ba5764cc1b9db5aee1677df"
+    },
+    {
+      "name": "CdStatus",
+      "library": "LIBCD.LIB",
+      "module": "SYS",
+      "address": "0x800ED414",
+      "target_size": 16,
+      "target_sha256": "14e976eadba32bf6f9d0906d048c3685c31c0c02d7a478b03471bbc1cb9255c4"
     },
     {
       "name": "CdReset",
@@ -51901,6 +51861,14 @@
       "address": "0x800FB064",
       "target_size": 40,
       "target_sha256": "b0a991aaed12f6dc65f93dbc352d6c10ee6d91bd528b881cb055d9c53217bba8"
+    },
+    {
+      "name": "_spu_getInTransfer",
+      "library": "LIBSPU.LIB",
+      "module": "S_IT",
+      "address": "0x800FB08C",
+      "target_size": 24,
+      "target_sha256": "8194f6711b91d49191f3ecdb4fb7efc9a322b99d475fdda769bb735b222a5058"
     },
     {
       "name": "_SsVmKeyOn",
