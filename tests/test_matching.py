@@ -301,6 +301,24 @@ def test_generated_rodata_needs_its_own_verified_slot():
         rodata_status({}, [dict(section, name='.other_constants')])
 
 
+def test_unowned_alignment_pad_needs_a_reviewed_flag_and_zero_fill():
+    table = bytes(range(1, 21))  # five-entry jump table, emitted as 24 bytes
+    section = dict(name='.rodata', address=0x80008000, size=24, data=table + bytes(4), flags=2)
+    spec = dict(address='0x80008000', size=20, target_sha256=sha(table))
+    assert not rodata_status(dict(rodata=spec), [section])['exact']
+    flagged = dict(spec, unowned_alignment_pad=dict(bytes=4, reason='gcc pads the 20-byte table to 8'))
+    status = rodata_status(dict(rodata=flagged), [section])
+    assert status['exact'] and status['compiled_sha256'] == sha(table) and status['unowned_alignment_pad'] == 4
+    assert status['target_size'] == 20 and status['compiled_size'] == 24
+    for changed in [dict(section, data=table + b'\0\0\0\1'), dict(section, size=20, data=table),
+                    dict(section, size=32, data=table + bytes(12)), dict(section, data=b'x' + table[1:] + bytes(4))]:
+        assert not rodata_status(dict(rodata=flagged), [changed])['exact']
+    for bad in [dict(bytes=4), dict(bytes=8, reason='r'), dict(bytes=0, reason='r'), dict(bytes=3, reason='r'),
+                dict(bytes=4, reason=' '), dict(bytes='4', reason='r'), 4]:
+        with pytest.raises(ValueError, match='Unowned alignment pad'):
+            rodata_status(dict(rodata=dict(spec, unowned_alignment_pad=bad)), [section])
+
+
 def test_readonly_linker_slot_cannot_replace_scoped_code():
     config = dict(text_start='0x80010000', text_end_exclusive='0x80020000',
                   functions=[dict(name='Switch', address='0x80010100',

@@ -67,6 +67,27 @@ function-match measure. Those function metrics were unusable as a census.
 The entry inventory corrects that representation; exact matched bytes and
 the main-core byte denominator remain unchanged.
 
+### Unowned alignment padding after a jump table (user decision 2026-12-06)
+
+gcc 2.7.2 rounds each function's `.rodata` up to 8 bytes. A jump table with an
+odd number of 4-byte entries (41 entries = 164 bytes, 5 entries = 20 bytes) is
+emitted as 168 or 24 bytes, while retail places the next item directly after
+the table. The extra 4 bytes are alignment zero-fill that the routine does not
+own. Such a routine is accepted as exact only when all of these hold:
+
+1. its code bytes and the table's own bytes are byte-identical to retail;
+2. the overrun is exactly the zero-fill that completes 8-byte alignment (1-7
+   bytes, checked as zero), never differing real content;
+3. credit covers only the bytes the routine owns: the slot `size` stays at the
+   table's real size (164, not 168), and the pad bytes stay with the next item;
+4. the row's `rodata` slot carries the explicit, greppable flag
+   `"unowned_alignment_pad": {"bytes": N, "reason": "..."}`, so the set can be
+   listed (`grep -n unowned_alignment_pad config/*.json`), audited or reversed;
+5. if neighbours later match so that the whole allocation is exact, the flag is
+   removed.
+
+`tools/matching.py` (`rodata_status`, `unowned_alignment_pad`) enforces this;
+without the flag a compiled section larger than its slot is never exact.
 ## Embedded assets excluded from the denominators
 
 User decision 2026-12-03: embedded asset archives that are not compiled code are excluded
