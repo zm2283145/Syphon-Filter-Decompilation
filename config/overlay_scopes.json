@@ -2021,7 +2021,7 @@
       {
         "id": "PARK",
         "category_id": "overlay_park",
-        "name": "PARK.OVL (partial scope)",
+        "name": "PARK.OVL",
         "input": "analysis/retail-1.0/extracted/BIN/PARK.OVL",
         "file_size": 14312,
         "file_sha256": "6fe79fa0b14478df949105cd8f1ec206e68a745d41300391115021c922e2da2b",
@@ -2029,200 +2029,32 @@
         "code": [
           {
             "file_offset": 952,
-            "size": 124,
-            "sha256": "bc71895691e66e7fe30f54c7a5e260805926ff7b1f08d6dce7f781c425067240",
-            "address": "0x801469e8",
-            "kind": "whole_native_routine_minimum",
-            "roles": [
-              "complete native routine; original declaration/name unknown; source unrecovered or held nonmatching"
-            ]
-          },
-          {
-            "file_offset": 1680,
-            "size": 52,
-            "sha256": "7d140296832fe437126821df4a8b82c0f315d3865b29bdc0741b394ac8c98193",
-            "address": "0x80146cc0",
-            "kind": "whole_native_routine_minimum",
-            "roles": [
-              "complete native routine reconstructed in tracked C; exact compiled bytes"
-            ]
-          },
-          {
-            "file_offset": 2776,
-            "size": 48,
-            "sha256": "9072bb994e25dd1a419f34048facb551c3e485ab5abe360a627fbc7db1d2ba7a",
-            "address": "0x80147108",
-            "kind": "whole_native_routine_minimum",
-            "roles": [
-              "complete native routine reconstructed in tracked C; exact compiled bytes"
-            ]
-          },
-          {
-            "file_offset": 2824,
-            "size": 56,
-            "sha256": "e810f85c8971bbd8dbd8ada963c061ad2f369c94b85c3b19df26563c4ca4b15d",
-            "address": "0x80147138",
-            "kind": "whole_native_routine_minimum",
-            "roles": [
-              "complete native routine reconstructed in tracked C; exact compiled bytes"
-            ]
-          },
-          {
-            "file_offset": 2880,
-            "size": 96,
-            "sha256": "987a1af146c70368a215a4badec445571432fb549fef5ae975710a2b0bf3e763",
-            "address": "0x80147170",
-            "kind": "whole_native_routine_minimum",
-            "roles": [
-              "complete native routine reconstructed in tracked C; exact compiled bytes"
-            ]
-          },
-          {
-            "file_offset": 4192,
-            "size": 32,
-            "sha256": "84387cb4744e39c539810b5455244e0b1f04c65535449e2c44db94c5b51ecff9",
-            "address": "0x80147690",
-            "kind": "whole_native_routine_minimum",
-            "roles": [
-              "complete native routine reconstructed in tracked C; exact compiled bytes"
-            ]
-          },
-          {
-            "file_offset": 4224,
-            "size": 36,
-            "sha256": "2ce30adc56e0352957eaab88f375e5376d69a3188b3cc9a4a4b84b3595560902",
-            "address": "0x801476b0",
-            "kind": "whole_native_routine_minimum",
-            "roles": [
-              "complete native routine reconstructed in tracked C; exact compiled bytes"
-            ]
+            "size": 8608,
+            "sha256": "b636585b905a7c38862edb047a6352d57656f6488e1e75cbbebdc61484905112",
+            "kind": "supported_native_code"
           }
         ],
         "data": [
           {
-            "file_offset": 9624,
-            "size": 12,
-            "sha256": "fab8d656384f39c6d0d918831c21b46a334d6dfdc6f0494af63295aeba42db98",
-            "address": "0x80148bc8",
-            "kind": "native_instruction_supported_minimum_data_view",
-            "roles": [
-              "format word read",
-              "default detail word read",
-              "last detail word read"
-            ]
-          },
-          {
-            "file_offset": 13576,
-            "size": 64,
-            "sha256": "5b07cd72d8e169b18054eb344ebd889953f8f6ca7f0209d8d6654a83d314e281",
-            "address": "0x80149b38",
-            "kind": "native_instruction_supported_minimum_data_view",
-            "roles": [
-              "native packed fog-index Data; independently registered descriptor and indexed consumer"
-            ]
-          },
-          {
-            "file_offset": 14292,
-            "size": 1,
-            "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
-            "address": "0x80149e04",
-            "kind": "native_instruction_supported_minimum_data_view",
-            "roles": [
-              "count byte read"
-            ]
-          },
-          {
-            "file_offset": 14296,
-            "size": 1,
-            "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
-            "address": "0x80149e08",
-            "kind": "native_instruction_supported_minimum_data_view",
-            "roles": [
-              "completed byte read"
-            ]
-          }
-        ],
-        "unclassified": [
-          {
             "file_offset": 0,
             "size": 952,
             "sha256": "665efd28701515ac5e39dc133be2328ff04b391c9b944e1ba9bf515f8dc49261",
-            "address": "0x80146630",
-            "kind": "unknown_excluded_from_code_and_data",
-            "roles": []
+            "kind": "supported_data_prefix"
           },
           {
-            "file_offset": 1076,
-            "size": 604,
-            "sha256": "11f639eb21896a403ff47dc00362ea72033fa8e28c5d3f08e77e59a03e2caa25",
-            "address": "0x80146a64",
-            "kind": "unknown_excluded_from_code_and_data",
-            "roles": []
-          },
-          {
-            "file_offset": 1732,
-            "size": 1044,
-            "sha256": "76a22534bcc8dd0f2764e35762be7b4958a14c0defd714e4728912afd6ec651e",
-            "address": "0x80146cf4",
-            "kind": "unknown_excluded_from_code_and_data",
-            "roles": []
-          },
-          {
-            "file_offset": 2976,
-            "size": 1216,
-            "sha256": "e2c146c1da0f86e9b03acaf59a6f0c38405995b11ee2b927d43d31388f1384bc",
-            "address": "0x801471d0",
-            "kind": "unknown_excluded_from_code_and_data",
-            "roles": []
-          },
-          {
-            "file_offset": 4260,
-            "size": 5364,
-            "sha256": "12bd64987bbe164b72212bd74b74ff571f8073b61ace10091dd1ddd1f0637c5b",
-            "address": "0x801476d4",
-            "kind": "unknown_excluded_from_code_and_data",
-            "roles": []
-          },
-          {
-            "file_offset": 9636,
-            "size": 3940,
-            "sha256": "52455ff6616759529ed644323e08e3ec1d80692f64b4b2b121e299c596ceda85",
-            "address": "0x80148bd4",
-            "kind": "unknown_excluded_from_code_and_data",
-            "roles": []
-          },
-          {
-            "file_offset": 13640,
-            "size": 652,
-            "sha256": "d0df122d22bbd4bb7c4bf7958bb28eae91a43c27bfac4c3db8b69a0e54dfc7b8",
-            "address": "0x80149b78",
-            "kind": "unknown_excluded_from_code_and_data",
-            "roles": []
-          },
-          {
-            "file_offset": 14293,
-            "size": 3,
-            "sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
-            "address": "0x80149e05",
-            "kind": "unknown_excluded_from_code_and_data",
-            "roles": []
-          },
-          {
-            "file_offset": 14297,
-            "size": 15,
-            "sha256": "5322fecfc92a5e3248a297a3df3eddfb9bd9049504272e4f572b87fa36d4b3bd",
-            "address": "0x80149e09",
-            "kind": "unknown_excluded_from_code_and_data",
-            "roles": []
+            "file_offset": 9560,
+            "size": 4752,
+            "sha256": "c5d2a47c11a683bae64f56f5201d79b5920522c596e33587ee14e846ec29fb4e",
+            "kind": "supported_data_storage_suffix"
           }
         ],
+        "unclassified": [],
         "scope_status": "root_reviewed_supported_native_partition",
         "source_path": "src/xport",
         "limits": [
-          "PARTIAL scope: supported Code/Data minima only; no complete bank denominator is claimed.",
-          "Only supported byte intervals contribute provisional Code/Data span counters; all complements remain unclassified.",
-          "__unrecovered placeholders are span counters and must not be reported as recovered/matching C functions.",
-          "Initialized Data versus BSS/rodata/padding boundaries remain unknown; native minimum RAM views do not establish full objects or allocations.",
+          "Native supported Code/Data partition: Code is the .text interval between the .rdata and .data sections of config/overlay_data.json; not recovered original linker section names or declarations.",
+          "Prefix/suffix Data includes unseparated readonly/initialized/BSS roles; no original layout or C credit.",
+          "Unrecovered code symbols are provisional range placeholders, not a function census.",
           "No C trial clearance is granted by native scope qualification; all existing original/emitted holds remain active."
         ],
         "evidence": {
@@ -2298,6 +2130,21 @@
           "stack_review": {
             "status": "balanced_all_enumerated_paths",
             "states": 27
+          },
+          "text_partition": {
+            "source": "config/overlay_data.json sections (.rdata ends / .data starts)",
+            "text_file_offset": 952,
+            "text_size": 8608,
+            "routines_jr_ra_delimited": 22,
+            "routines_with_stack_prologue": 13,
+            "zero_alignment_words": 0,
+            "all_words_decode": true,
+            "terminal_return_checked": true,
+            "first_prologue_checked": false,
+            "jal_j_targets_in_text": 39,
+            "transfers_outside_main_text_or_bank_text": 0,
+            "previous_qualified_code_intervals_inside": 7,
+            "transfers_into_coresident_INIT": []
           }
         }
       },

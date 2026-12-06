@@ -166,7 +166,7 @@ The other retail versions retain their independent main-executable category.
 | CHOPPER | Partial minimum | 148 | 28 | 21,808 |
 | MUSEUM | Partial minimum | 136 | 2 | 5,758 |
 | MUSEUM2 | Partial minimum | 224 | 1 | 5,663 |
-| PARK | Partial minimum | 124 | 78 | 14,110 |
+| PARK | Supported partition | 8,608 | 5,704 | 0 |
 | PARK2 | Partial minimum | 408 | 5 | 22,747 |
 | SUBWAY | Supported partition | 11,188 | 2,340 | 0 |
 | SUBWAY2 | Partial minimum | 276 | 10 | 4,482 |
