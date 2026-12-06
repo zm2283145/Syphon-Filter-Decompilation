@@ -29,9 +29,10 @@ def test_every_verified_guest_has_one_unconditional_project_source_owner():
             owners[function['name']].append((path, item))
     manifest = json.loads((ROOT / 'config/recovered_functions.json').read_text())
     expected = {'sf_' + function['name'] for function in manifest['functions']}
-    overlays = json.loads((ROOT / 'config/overlay_matching.json').read_text())
+    # One overlay matching inventory per version (config/overlay_matching*.json).
+    inventories = [json.loads(path.read_text()) for path in sorted((ROOT / 'config').glob('overlay_matching*.json'))]
     overlay_paths = {}
-    for units in overlays['versions'].values():
+    for units in (units for overlays in inventories for units in overlays['versions'].values()):
         for unit in units:
             for function in unit['functions']:
                 name = function['guest_name']

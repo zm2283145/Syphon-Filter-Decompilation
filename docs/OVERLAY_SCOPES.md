@@ -46,6 +46,11 @@ checks to the frozen configuration. Existing synthetic configurations without
 an overlay field remain supported; newly generated projects always have `core`.
 
 `config/overlay_matching.json` separately records integrated whole functions.
+The inventory is one file per version, named by each matching config's
+`overlay_matching_inventory`: `config/overlay_matching.json` holds US 1.0
+(`SCUS_942.40_MAIN`) and `config/overlay_matching_ntsc-u-v1.1.json` holds US 1.1
+(`SCUS_942.40_REV1_MAIN`), so no single source file approaches the 1 MiB
+check_repo limit (`tests/test_overlay_matching_inventories.py`).
 The matching build compiles native and guest bodies independently with the pinned
 PS1 tools, links each at its authenticated raw-overlay address, and compares
 full sizes and hashes. A typed overlay ledger binds source, context, profile,
