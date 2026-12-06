@@ -11096,6 +11096,23 @@
         "--dont-force-G0",
         "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gSniperMode,gPlayerOffset,SfByte_80116AF0,gCASJoystickGobjID,SfWord_80116B34,SfByte_801168D0,SfWord_8011634C"
       ]
+    },
+    {
+      "name": "SWITCHObjDispatch",
+      "address": "0x800912A4",
+      "size": 2120,
+      "target_sha256": "07a8b090ac31f24abddcefce88bd29ee519696e66d4896ef83a953aa3881d8bd",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerOffset"
+      ],
+      "rodata": {
+        "address": "0x80013338",
+        "size": 168,
+        "target_sha256": "90adb0daa8fc4fcfb5a3b3c4f8981d9381f0904bf8dd4d143cfa56b132e846d3"
+      }
     }
   ],
   "external_functions": [
@@ -13351,6 +13368,18 @@
       "address": "0x8008C6A4",
       "status": "unverified dependency",
       "identity_evidence": "CAMERAObjDispatch message 10 call when a scripted camera cut ends; name unconfirmed"
+    },
+    {
+      "name": "sub_8002AD54",
+      "address": "0x8002AD54",
+      "status": "unverified dependency",
+      "identity_evidence": "SWITCHObjDispatch messages 6 and 10 for switch type 65, passed the message; name unconfirmed"
+    },
+    {
+      "name": "sub_8002DE00",
+      "address": "0x8002DE00",
+      "status": "unverified dependency",
+      "identity_evidence": "SWITCHObjDispatch press path for shot activation (message 13) of kind-4 switches, passed the switch and sender; name unconfirmed"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -19099,6 +19128,13 @@
       "address": "0x8015389C",
       "size": 4,
       "identity_evidence": "Authored name; overlay code outside the main text called by CAMERAObjDispatch message 2 (prototype counterpart PathSetupEX), bound as a symbol (as SfOvlEntry_8014EDBC)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfOvlEntry_8015037C",
+      "address": "0x8015037C",
+      "size": 4,
+      "identity_evidence": "Authored name; overlay code outside the main text called by SWITCHObjDispatch message 2 with the switch and its type, bound as a symbol (as SfOvlEntry_8014EDBC)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

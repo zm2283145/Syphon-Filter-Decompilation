@@ -829,3 +829,6 @@ void sub_80020F48(void *gobj, void *target) { (void)gobj; (void)target; main_b_c
 void sub_8008C5E0(void) { main_b_calls++; }
 void sub_8008C6A4(void) { main_b_calls++; }
 void SfOvlEntry_8015389C(void *gobj, int32_t mode) { (void)gobj; (void)mode; main_b_calls++; }
+void sub_8002AD54(uint8_t *message) { (void)message; main_b_calls++; }
+void sub_8002DE00(void *gobj, int32_t from) { (void)gobj; (void)from; main_b_calls++; }
+void SfOvlEntry_8015037C(void *gobj, int16_t type) { (void)gobj; (void)type; main_b_calls++; }

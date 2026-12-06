@@ -13201,3 +13201,296 @@ void CAMERAObjDispatch(uint8_t *message)
 #undef SF_CAM_KIND
 #undef SF_CAM_NEAR
 }
+
+/* 0x800912A4: SWITCHObjDispatch (prototype MAP name). Switch/console object messages:
+   collision setup and teardown, use-prompt enter/leave (18/19), activation by press or
+   shot (13/20/39) with the optional computer callback and timed reactivation, save
+   (41) and restore (42) of the switch state, and overlay setup (2). */
+void SWITCHObjDispatch(uint8_t *message)
+{
+    typedef struct SfSwVec {
+        int32_t x;
+        int32_t y;
+        int32_t z;
+        int32_t pad;
+    } SfSwVec;
+    typedef struct SfSwFrame {
+        uint8_t pad00[20];
+        int32_t x;
+        int32_t y;
+        int32_t z;
+    } SfSwFrame;
+    typedef struct SfSwAnim {
+        uint8_t pad00[10];
+        uint8_t flags;
+        uint8_t pad0b;
+        SfSwFrame *frame;
+    } SfSwAnim;
+    typedef struct SfSwHealth {
+        uint8_t pad00[2];
+        int16_t kind;
+        uint8_t pad04[2];
+        int16_t maxHealth;
+        int16_t health;
+    } SfSwHealth;
+    typedef struct SfSwObj {
+        uint8_t flags;
+        uint8_t pad01;
+        int16_t id;
+        uint8_t pad04[4];
+        SfSwAnim *anim;
+        uint8_t pad0c[12];
+        SfSwHealth *health;
+        uint8_t pad1c[6];
+        uint8_t npcState;
+        uint8_t flags23;
+    } SfSwObj;
+    typedef struct SfSwInfo {
+        int32_t type;
+        uint8_t pad04[44];
+        int32_t ref;
+        SfSwObj *runtime;
+        uint8_t pad38[20];
+    } SfSwInfo;
+    typedef struct SfSwModel {
+        uint16_t kind;
+        uint8_t pad02[18];
+    } SfSwModel;
+    typedef struct SfSwMsg {
+        uint16_t id;
+        uint16_t priority;
+        int32_t from;
+        int32_t to;
+        int32_t *data0;
+        uint16_t *data1;
+    } SfSwMsg;
+    extern uint32_t gWeaponsAvailable[];
+    extern int rand(void);
+    extern void SysPlaySong(int32_t song, int32_t channel, int32_t first, int32_t second);
+    extern void UseObject(int32_t id);
+    extern void SysExeTickQueueTimer(void *callback, int32_t ticks, int32_t data);
+    extern void SysPostMessage(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f, int32_t g, int32_t h);
+    extern uint8_t *ObjectMatchToRefID(int16_t refID, int16_t type);
+    extern int32_t CobjAddBulletCollisionBoxGobj(void *gobj, uint8_t kind, int32_t box, uint8_t enabled);
+    extern int32_t CobjRemoveBulletCollisionBoxGobj(void *gobj);
+    extern void WeaponRemove(int32_t weapon);
+    extern void ObjectRefMultiSYSPOSTMSG0(int16_t id, uint8_t type, uint8_t message);
+    extern void sub_8002AD54(uint8_t *message);
+    extern void sub_8002DE00(SfSwObj *sw, int32_t from);
+    extern void sub_8008D56C(int32_t id, int32_t type);
+    extern void SfOvlEntry_8015037C(SfSwObj *sw, int16_t type);
+#ifdef SF_PS1_MATCHING
+    extern SfSwInfo *sfSwInfos __asm__("gameObjectsInfo");
+    extern SfSwModel *sfSwModels __asm__("gameObjectsModelInfo");
+    extern int32_t sfSwPlayer __asm__("gPlayerOffset");
+#define SF_SW_INFOS sfSwInfos
+#define SF_SW_MODELS sfSwModels
+#define SF_SW_PLAYER sfSwPlayer
+#else
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+    extern SfLevelModelRecord20 *gameObjectsModelInfo;
+    extern int32_t gPlayerOffset;
+#define SF_SW_INFOS ((SfSwInfo *)(void *)gameObjectsInfo)
+#define SF_SW_MODELS ((SfSwModel *)(void *)gameObjectsModelInfo)
+#define SF_SW_PLAYER gPlayerOffset
+#endif
+#define SF_SW_MSG ((SfSwMsg *)(void *)message)
+    SfSwVec pos;
+    SfSwObj *sw = SF_SW_INFOS[SF_SW_MSG->to].runtime;
+    int16_t type = sw->id == 666 ? 666 : SF_SW_MODELS[SF_SW_INFOS[sw->id].type].kind;
+    SfSwObj *other;
+    int32_t ref;
+    int32_t result;
+    uint8_t more;
+    uint8_t linked;
+
+    switch (SF_SW_MSG->id) {
+    case 6:
+        CobjAddBulletCollisionBoxGobj(sw, 1, 0, 1);
+        CobjAddCollisionBoxGobj((SfCollisionBoxOwner12 *)(void *)sw, 1, 0, 1, 0);
+        if (type == 65) {
+            sub_8002AD54(message);
+        }
+        break;
+    case 5:
+        CobjRemoveBulletCollisionBoxGobj(sw);
+        CobjRemoveCollisionBoxGobj((SfCollisionBoxOwner12 *)(void *)sw);
+        /* fall through */
+    case 10:
+        if (type == 65) {
+            sub_8002AD54(message);
+        }
+        break;
+    case 18:
+        if (type == 65) {
+            break;
+        }
+        sw->flags |= 0x40;
+        if (!(sw->flags & 0x20)) {
+            SysPostMessage(20, 3, sw->id, SF_SW_PLAYER, 0, 0, 0, 0);
+            PickupAddUseMsg(sw->id, 4);
+        }
+        break;
+    case 19:
+        if (type == 65) {
+            break;
+        }
+        sw->flags &= ~0x40;
+        if (!(sw->flags & 0x20)) {
+            SysPostMessage(25, 3, sw->id, SF_SW_PLAYER, 0, 0, 0, 0);
+            PickupRemoveUseMsg(sw->id);
+        }
+        break;
+    case 21:
+    case 27:
+        if (sw->flags & 0x10) {
+            sw->flags &= ~0x10;
+        }
+        break;
+    case 13:
+        if (type == 28 || type == 122 || type == 36 || type == 123 || type == 121 || type == 124 || type == 106) {
+            break;
+        }
+        if (type == 58) {
+            if (SF_SW_MSG->from != SF_SW_PLAYER) {
+                break;
+            }
+            more = 1;
+            ref = sw->id;
+            do {
+                ref = SF_SW_INFOS[ref].ref;
+                if (ref != -1) {
+                    other = SF_SW_INFOS[ref].runtime;
+                    if (other != 0) {
+                        if (other->npcState == 4) {
+                            more = 0;
+                        } else if (other->npcState == 9 && (other->anim->flags & 8)) {
+                            EGSAnimShowDetailDef((SfAnimDetail *)(void *)other->anim);
+                        }
+                    }
+                    SysPostMessage(20, 3, sw->id, ref, 0, 0, 0, 0);
+                } else {
+                    more = 0;
+                }
+            } while (more);
+            if (!(sw->anim->flags & 8)) {
+                sw->flags23 |= 2;
+            } else {
+                EGSAnimShowDetailDef((SfAnimDetail *)(void *)sw->anim);
+            }
+            break;
+        }
+        /* fall through */
+    case 20:
+    case 39:
+        if (!(sw->flags & 0x10)) {
+            if (sw->flags & 0x20) {
+                break;
+            }
+            sw->flags |= 0x20;
+            switch (type) {
+            case 58:
+                break;
+            case 106:
+                if (SF_SW_MSG->from == SF_SW_PLAYER) {
+                    sw->flags &= ~0x20;
+                    break;
+                }
+                /* fall through */
+            case 27:
+            case 28:
+            case 29:
+            case 36:
+            case 65:
+            case 121:
+            case 122:
+            case 123:
+            case 124:
+                if (*(int16_t *)(ObjectMatchToRefID(sw->id, 99) + 2) != sw->id) {
+                    if (SF_BIT_ARRAY_TEST(gWeaponsAvailable, 23)) {
+                        WeaponRemove(23);
+                    }
+                }
+                pos.x = sw->anim->frame->x;
+                pos.y = sw->anim->frame->y;
+                pos.z = sw->anim->frame->z;
+                pos.y = -pos.y;
+                if (sw->health->kind != 4) {
+                    SysPlaySong(0, 20, (int32_t)(uintptr_t)sw, 0);
+                } else if (SF_SW_MSG->id != 13) {
+                    SysPlaySong(2, (rand() & 1) ? 33 : 34, (int32_t)(uintptr_t)sw, 0);
+                } else {
+                    sub_8002DE00(sw, SF_SW_MSG->from);
+                }
+                result = 1;
+                if (type != 29 && type != 106) {
+                    result = 3;
+                }
+                if (SfComputerCallback != 0) {
+                    result = ((int32_t (*)(int32_t))SfComputerCallback)(sw->id);
+                }
+                if (sw->flags & 0x40) {
+                    UseObject(sw->id);
+                }
+                if (result & 1) {
+                    ObjectRefMultiSYSPOSTMSG0(sw->id, 20, 3);
+                }
+                if (result & 2) {
+                    if ((sw->flags & 0x40) && type != 65) {
+                        SysExeTickQueueTimer((void *)iSwitchReactivate, 20, (int32_t)(uintptr_t)sw);
+                    }
+                    if (SF_SW_MSG->id == 13) {
+                        sw->health->health = sw->health->maxHealth;
+                    }
+                    sw->flags &= ~0x20;
+                }
+                if (sw->anim->flags & 8) {
+                    sw->anim->flags ^= 4;
+                }
+                break;
+            }
+        } else {
+            sub_8008D56C(sw->id, type);
+        }
+        break;
+    case 41:
+        *SF_SW_MSG->data0 = (sw->flags23 >> 1) & 1;
+        *SF_SW_MSG->data1 = sw->flags;
+        break;
+    case 42:
+        sw->flags = *SF_SW_MSG->data1;
+        if ((sw->flags & 0x20) && (sw->anim->flags & 8)) {
+            EGSAnimShowDetailDef((SfAnimDetail *)(void *)sw->anim);
+        }
+        if (*SF_SW_MSG->data0 != 0) {
+            sw->flags23 |= 2;
+            if (type == 58) {
+                ref = sw->id;
+                linked = 1;
+                while (linked) {
+                    ref = SF_SW_INFOS[ref].ref;
+                    if (ref != -1) {
+                        other = SF_SW_INFOS[ref].runtime;
+                        if (other != 0) {
+                            if (other->npcState == 4) {
+                                linked = 0;
+                            } else if (other->npcState == 9 && (other->anim->flags & 8)) {
+                                EGSAnimShowDetailDef((SfAnimDetail *)(void *)other->anim);
+                            }
+                        }
+                    } else {
+                        linked = 0;
+                    }
+                }
+            }
+        }
+        break;
+    case 2:
+        SfOvlEntry_8015037C(sw, type);
+        break;
+    }
+#undef SF_SW_MSG
+#undef SF_SW_INFOS
+#undef SF_SW_MODELS
+#undef SF_SW_PLAYER
+}
