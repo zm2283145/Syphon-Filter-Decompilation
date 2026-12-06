@@ -171,13 +171,13 @@ The other retail versions retain their independent main-executable category.
 | SUBWAY | Supported partition | 11,188 | 2,340 | 0 |
 | SUBWAY2 | Supported partition | 3,860 | 908 | 0 |
 | SUBWAY3 | Supported partition | 8,460 | 1,432 | 0 |
-| WHOUSE | Partial minimum | 84 | 8 | 8,076 |
+| WHOUSE | Supported partition | 5,612 | 2,556 | 0 |
 
 Level banks are promoted one at a time from a partial minimum to a whole-.text partition (BASEEXT first,
 round 3): Code is the interval between the `.rdata` and `.data` sections that `config/overlay_data.json` already
 records for the bank, and the bank's `evidence.text_partition` records the checks: every word decodes, the
 interval splits into routines that each end in `jr ra` plus its delay slot with no data or padding words
-between them, the first routine starts with a stack prologue, and every `j`/`jal` target lies in MAIN
+between them, the first routine starts with a stack prologue (WHOUSE: a leaf that begins with a global load), and every `j`/`jal` target lies in MAIN
 `.text`, the bank's own `.text` or the co-resident INIT bank (LevelCreateGOBJ, PathSetupEX). The prefix and
 suffix stay Data; unrecovered routines stay provisional range placeholders, not a function census.
 
