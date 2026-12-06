@@ -164,7 +164,7 @@ The other retail versions retain their independent main-executable category.
 | CATACOMB | Partial minimum | 68 | 4 | 5,724 |
 | CAVE | Supported partition | 11,220 | 3,180 | 0 |
 | CHOPPER | Partial minimum | 148 | 28 | 21,808 |
-| MUSEUM | Partial minimum | 136 | 2 | 5,758 |
+| MUSEUM | Supported partition | 4,620 | 1,276 | 0 |
 | MUSEUM2 | Partial minimum | 224 | 1 | 5,663 |
 | PARK | Supported partition | 8,608 | 5,704 | 0 |
 | PARK2 | Partial minimum | 408 | 5 | 22,747 |
