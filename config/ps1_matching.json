@@ -11216,6 +11216,75 @@
       "assembler_flags": [
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "sub_8001625C",
+      "address": "0x8001625C",
+      "size": 64,
+      "target_sha256": "c049f951c3c17054251b29a3265767480fbada6c38f090bd872840b8cabe8b52",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerRadioFlag"
+      ]
+    },
+    {
+      "name": "sub_8002EAF8",
+      "address": "0x8002EAF8",
+      "size": 64,
+      "target_sha256": "c5f841c46e2fd11fc2c3705dd58c1c9b121e6242082165d718fa9a3e86aff422",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_8002F568",
+      "address": "0x8002F568",
+      "size": 48,
+      "target_sha256": "a1e0dab66ecdff1ad6660f74b178b198e5c9a6b044c6bb45f38ebb07e1c52382",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_8002F598",
+      "address": "0x8002F598",
+      "size": 64,
+      "target_sha256": "d6b3a1ead855083a9dd41062538596a8490d5ac5a2e5160277996098a2fb9901",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_80031918",
+      "address": "0x80031918",
+      "size": 52,
+      "target_sha256": "2e58ddac6e0abb1681514451a313ac312c3d4c1aa2f3dfddcf225957b904bae0",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gExeTick"
+      ]
+    },
+    {
+      "name": "sub_8006D6E0",
+      "address": "0x8006D6E0",
+      "size": 40,
+      "target_sha256": "f91361016a9e8ddb5792f92b71c425ddc3c6809ccca090e543132816c8bba96b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSystemTick"
+      ]
     }
   ],
   "external_functions": [
@@ -13265,10 +13334,6 @@
     {
       "name": "sub_80024190",
       "address": "0x80024190"
-    },
-    {
-      "name": "sub_80031918",
-      "address": "0x80031918"
     },
     {
       "name": "OuterProduct0",
@@ -19360,6 +19425,64 @@
       "size": 2,
       "access_width": 2,
       "identity_evidence": "gp+2828 half: pane texture span v stored in ParticleGlassPaneWall (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_80116648",
+      "address": "0x80116648",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): word cleared by sub_8002F568",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_8011664C",
+      "address": "0x8011664C",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): word set to -1 by sub_8002F568",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_80116650",
+      "address": "0x80116650",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): word cleared by sub_8002F568",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_80116654",
+      "address": "0x80116654",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): bit mask cleared by sub_8002F568 and scanned by sub_8002F598",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_80116925",
+      "address": "0x80116925",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): byte flag set to 1 by sub_8002F568",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_80116808",
+      "address": "0x80116808",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): excite-song start tick stored by sub_8006D6E0",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_8011680C",
+      "address": "0x8011680C",
+      "size": 4,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): excite-song delay (60) stored by sub_8006D6E0",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_80116818",
+      "address": "0x80116818",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): excite-song flag cleared by sub_8006D6E0",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],
