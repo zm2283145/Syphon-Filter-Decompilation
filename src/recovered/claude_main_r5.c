@@ -82,70 +82,7 @@ int32_t sub_800E1B60(int32_t *normal, int32_t *out)
 }
 #endif
 
-/* 0x800E1C18: sub_800E1C18 (prototype MAP name EGSGeometryINT_PlaneGetY, paired by opcode shape; UnfilteredSyphon egsgeom.c). Height of a plane given by an origin and two edge vectors at the XZ position of a point (Cramer's rule); returns 7 and the point's own y when the edges are parallel in XZ. --expand-div for the checked division. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
-#ifdef SF_PS1_MATCHING
-int32_t sub_800E1C18(int32_t *origin, int32_t *e0, int32_t *e1, int32_t *p, int32_t *y)
-{
-    int32_t ox = origin[0], oy = origin[1], oz = origin[2];
-    int32_t ax = e0[0], ay = e0[1], az = e0[2];
-    int32_t bx = e1[0], by = e1[1], bz = e1[2];
-    int32_t px = p[0], pz = p[2];
-    int32_t det = ax * bz - az * bx;
-    int32_t u, v;
 
-    if (det == 0) {
-        *y = p[1];
-        return 7;
-    }
-    u = -bx * (pz - oz) + bz * (px - ox);
-    v = ax * (pz - oz) - az * (px - ox);
-    *y = oy + (ay * u + by * v) / det;
-    return 0;
-}
-#endif
-
-/* 0x800E19F0: sub_800E19F0 (prototype MAP name EGSGeometry_VectorAlignAlongPlane, paired by opcode shape; UnfilteredSyphon egsgeom.c). Removes the normal component of a vector and rescales the remainder to the original length; returns 1 with a zero vector when nothing is left. The projection is written through an int pointer to its first component, as in the upstream source. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
-#ifdef SF_PS1_MATCHING
-int32_t sub_800E19F0(int32_t *vPtr, int32_t *normalPtr, int32_t *outPtr)
-{
-    typedef struct SfAlVec {
-        int32_t vx, vy, vz, pad;
-    } SfAlVec;
-#define v ((SfAlVec *)vPtr)
-#define normal ((SfAlVec *)normalPtr)
-#define out ((SfAlVec *)outPtr)
-#define EGSMathFIX_VectorDot(a, b, r) (*(r) = EGSMathFIXMul((a)->vx, (b)->vx) + EGSMathFIXMul((a)->vy, (b)->vy) + EGSMathFIXMul((a)->vz, (b)->vz))
-    SfAlVec d;
-    SfAlVec proj;
-    int32_t *o = &proj.vx;
-    int32_t dot;
-    int32_t len;
-
-    EGSMathFIX_VectorDot(v, normal, &dot);
-    o[0] = EGSMathFIXMul(normal->vx, dot);
-    o[1] = EGSMathFIXMul(normal->vy, dot);
-    o[2] = EGSMathFIXMul(normal->vz, dot);
-    d.vx = v->vx - proj.vx;
-    d.vy = v->vy - proj.vy;
-    d.vz = v->vz - proj.vz;
-    if (d.vx == 0 && d.vy == 0 && d.vz == 0) {
-        out->vx = 0;
-        out->vy = 0;
-        out->vz = 0;
-        return 1;
-    }
-    GTEMath_VectorNormal((uint32_t)&d, (uint32_t)&d);
-    EGSMath_VectorModulus(v, &len);
-    out->vx = EGSMathFIXMul(d.vx, len);
-    out->vy = EGSMathFIXMul(d.vy, len);
-    out->vz = EGSMathFIXMul(d.vz, len);
-    return 0;
-#undef EGSMathFIX_VectorDot
-#undef v
-#undef normal
-#undef out
-}
-#endif
 
 /* 0x8001AF64: sub_8001AF64 (prototype MAP name CameraUpdateBeforeDisplay, paired by opcode shape; UnfilteredSyphon camera.c; the existing binding of that name sits on the restoring twin at 0x8001B040). Saves the display frame matrix and projection of both cameras into gCameraOriginalMatrices/gCameraOriginalProjections, then rescales each active camera with iCameraScale. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING
