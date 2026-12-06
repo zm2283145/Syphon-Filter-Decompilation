@@ -170,7 +170,7 @@ The other retail versions retain their independent main-executable category.
 | PARK2 | Supported partition | 9,348 | 13,812 | 0 |
 | SUBWAY | Supported partition | 11,188 | 2,340 | 0 |
 | SUBWAY2 | Supported partition | 3,860 | 908 | 0 |
-| SUBWAY3 | Partial minimum | 176 | 12 | 9,704 |
+| SUBWAY3 | Supported partition | 8,460 | 1,432 | 0 |
 | WHOUSE | Partial minimum | 84 | 8 | 8,076 |
 
 Level banks are promoted one at a time from a partial minimum to a whole-.text partition (BASEEXT first,
