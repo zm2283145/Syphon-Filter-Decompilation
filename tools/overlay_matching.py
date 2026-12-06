@@ -21,6 +21,34 @@ HASH = re.compile(r'[0-9a-f]{64}\Z')
 IDENTIFIER = re.compile(r'[A-Za-z_][A-Za-z_0-9]*\Z')
 
 
+# Reviewed overlay assembler profiles: none, or maspsx --expand-div (the
+# divide-by-zero/overflow trap expansion MAIN already uses; retail decides).
+REVIEWED_ASSEMBLER_FLAGS = ([], ['--expand-div'])
+# Absolute (non-address) linker constants an overlay may name with `la`.
+ABSOLUTE_SYMBOL_LIMIT = 0x00200000
+JR_RA = 0x03E00008
+
+
+def _check_cross_bank_call(call, target, own_id, bank, scopes, root, authenticate):
+    """Validate a call from one overlay bank into an entry of a co-resident bank."""
+    peer = scopes.get(call.get('bank'))
+    evidence = call.get('identity_evidence')
+    if peer is None or call['bank'] == own_id or not isinstance(evidence, str) or len(evidence.strip()) < 16:
+        raise ValueError('Overlay cross-bank call needs a named peer bank and identity evidence')
+    load = integer(peer['load_address'])
+    if load < bank[1] and bank[0] < load + integer(peer['file_size']):
+        raise ValueError('Overlay cross-bank call into an overlapping (not co-resident) bank')
+    starts = [load + integer(r['file_offset']) for r in peer['code']]
+    ranges = [(s, s + integer(r['size'])) for s, r in zip(starts, peer['code'])]
+    if target % 4 or not any(a <= target < b for a, b in ranges):
+        raise ValueError('Overlay cross-bank call outside the peer bank qualified code')
+    if authenticate and target not in starts:
+        raw = (Path(root) / peer['input']).read_bytes()
+        offset = target - load
+        if offset < 8 or int.from_bytes(raw[offset - 8:offset - 4], 'little') != JR_RA:
+            raise ValueError('Overlay cross-bank call target is not a peer-bank function entry')
+
+
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
@@ -144,7 +172,7 @@ def _load_matching_with_scopes(config, root, authenticate):
                     raise ValueError('Tracked overlay ' + variant + ' body changed: ' + name)
             if fn.get('compiler') not in ('gcc-2.7.2-cdk', 'gcc-2.7.2-psx'):
                 raise ValueError('Overlay matching requires the reviewed pinned CDK compiler')
-            if fn.get('compiler_extra_flags') != [] or fn.get('assembler_flags') != []:
+            if fn.get('compiler_extra_flags') != [] or fn.get('assembler_flags') not in REVIEWED_ASSEMBLER_FLAGS:
                 raise ValueError('Overlay first matching profile forbids unreviewed flag variants')
             globals_ = fn.get('global_symbols')
             if not isinstance(globals_, list):
@@ -171,11 +199,30 @@ def _load_matching_with_scopes(config, root, authenticate):
                 if not isinstance(label, str) or not IDENTIFIER.fullmatch(label) or (label in names and not self_binding) or label == '_gp':
                     raise ValueError('Conflicting overlay external function')
                 names.add(label)
-                # Call targets are entry bindings only: permanent MAIN code or
-                # another entry inside this same overlay bank image.
+                # Call targets are entry bindings only: permanent MAIN code,
+                # another entry inside this same overlay bank image, or (with an
+                # explicit "bank" and identity evidence) an entry inside the
+                # qualified code of a co-resident bank whose load range does
+                # not overlap this bank's.
                 bank = (load, load + integer(scope['file_size']))
-                if target % 4 or (target == address and not self_binding) or not any(a <= target < b for a, b in [bank, main_text]):
+                peer = call.get('bank')
+                if peer is not None:
+                    _check_cross_bank_call(call, target, unit['id'], bank, scopes, root, authenticate)
+                elif target % 4 or (target == address and not self_binding) or not any(a <= target < b for a, b in [bank, main_text]):
                     raise ValueError('Overlay external function outside MAIN/same-bank code')
+            absolutes = fn.get('absolute_symbols', [])
+            if not isinstance(absolutes, list) or len(absolutes) > 4:
+                raise ValueError('Need explicit overlay absolute symbol list')
+            for symbol in absolutes:
+                label, value = symbol.get('name'), integer(symbol.get('value'))
+                if (not isinstance(label, str) or not IDENTIFIER.fullmatch(label) or label in names or label == '_gp'
+                        or set(symbol) != {'name', 'value', 'identity_evidence'}
+                        or not isinstance(symbol['identity_evidence'], str) or len(symbol['identity_evidence'].strip()) < 16):
+                    raise ValueError('Conflicting overlay absolute symbol')
+                names.add(label)
+                # Link-time constants only (sizes/offsets): never a KSEG0/KSEG1 RAM or code address.
+                if value % 4 or not 0 < value < ABSOLUTE_SYMBOL_LIMIT:
+                    raise ValueError('Overlay absolute symbol outside the link-constant range')
             if authenticate and digest(original[address - load:address - load + size]) != fn['target_sha256']:
                 raise ValueError('Original overlay whole-function fingerprint mismatch')
     return units, scopes
@@ -294,7 +341,9 @@ def _compile_variant(config, unit, fn, variant, build, root, tools, use_cache, s
                          functions=[dict(name=symbol, address=fn['address'], size=fn['size'])],
                          global_symbols=fn['global_symbols'], global_pointer=config['global_pointer'])
     linker = ''.join(f'PROVIDE({c["name"]} = 0x{integer(c["address"]):08X});\n'
-                     for c in fn.get('external_functions', []) if c['name'] != symbol) + linker_script(linker_config, address)
+                     for c in fn.get('external_functions', []) if c['name'] != symbol)
+    linker += ''.join(f'PROVIDE({c["name"]} = 0x{integer(c["value"]):08X});\n' for c in fn.get('absolute_symbols', []))
+    linker += linker_script(linker_config, address)
     header = PurePosixPath(unit['header']).relative_to('include').as_posix()
     source.write_text('#include "' + header + '"\n' + body + '\n', encoding='utf-8', newline='\n')
     relative = lambda p: p.relative_to(root).as_posix()

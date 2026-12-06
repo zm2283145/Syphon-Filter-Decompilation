@@ -49,7 +49,7 @@ void SysPlayXA(sint16 track, const void *entity, sint32 force);
 void SaveInternalTimer(uint32 value);
 void LevelObjectiveComplete(sint16 objective);
 void BaseextProcessObjects(sint32 mode);     /* authored; BASEEXT 0x801477E4 */
-void BaseextObjectAction(sint16 object, sint16 action, sint32 mode); /* authored; BASEEXT 0x8014731C */
+uint8 BaseextObjectAction(sint16 object, sint16 by, sint16 reason); /* authored; BASEEXT 0x8014731C (retail: u8 result, s16 reason) */
 void sub_8005653C(sint32 value, sint32 byte);
 void SysStopSong(sint32 kind, sint32 channel);
 void ParticleGroupFree(void *group);
@@ -78,7 +78,7 @@ void sf_SysPlayXA(sint16 track, uint32 entity, sint32 force);
 void sf_SaveInternalTimer(uint32 value);
 void sf_LevelObjectiveComplete(sint16 objective);
 void sf_BaseextProcessObjects(sint32 mode);
-void sf_BaseextObjectAction(sint16 object, sint16 action, sint32 mode);
+uint8 sf_BaseextObjectAction(sint16 object, sint16 by, sint16 reason);
 void sf_sub_8005653C(sint32 value, sint32 byte);
 void sf_SysStopSong(sint32 kind, sint32 channel);
 void sf_ParticleGroupFree(uint32 group);
