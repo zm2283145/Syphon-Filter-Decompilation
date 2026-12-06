@@ -531,12 +531,6 @@ int32_t ParticleDamageDelay(int32_t a0, int32_t * a1)
     args[1] = (uint32_t)(uintptr_t)a1;
     return (int32_t)(uintptr_t)sf_draft_call(0x8004CD24u, 2u, args);
 }
-void iTextDeleteString(void * a0)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    (void)sf_draft_call(0x80087660u, 1u, args);
-}
 
 /* Host call boundaries for the movement update callees (SIPHON.MAP iMovementUpdate*, AnimateProcess). */
 int32_t sub_800498B4(void)
@@ -856,10 +850,6 @@ void MovementGobjInitCAS(uint8_t *gobj, int32_t a, int32_t b, int32_t c, int32_t
 void SysStopAllSongs(void)
 {
     (void)sf_draft_call(0x8006BF1Cu, 0u, NULL);
-}
-void SysStopSound(void)
-{
-    (void)sf_draft_call(0x8006B868u, 0u, NULL);
 }
 uint32_t SfLevelSetStringNoiseHost(uint16_t handle, uint8_t enabled)
 {
