@@ -8732,6 +8732,38 @@
             "external_functions": []
           },
           {
+            "name": "EFFECTSObjInit",
+            "guest_name": "sf_EFFECTSObjInit",
+            "address": "0x8014f344",
+            "size": 188,
+            "target_sha256": "b1903a30a86b73f509a29b26cf770592ed93286cc56302de790bf64cac29c658",
+            "native_source": "src/recovered/overlay_init_counterparts.c",
+            "native_body_sha256": "e33eb02f800d3048f3315aad28346c8b59a032092c13f163eb1ffa15f627c44b",
+            "guest_source": "src/xport/overlays/init/counterparts.c",
+            "guest_body_sha256": "47589efd3b41193d03a7fd9b83a5d6c9fb662f89c193effaff7c9d75914d8383",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "sf_init_objects_80115CCC",
+                "address": "0x80115ccc",
+                "size": 4,
+                "access_width": 4
+              }
+            ],
+            "external_functions": [
+              {
+                "name": "LevelCreateGOBJ",
+                "address": "0x8014c94c"
+              },
+              {
+                "name": "sf_init_func_8015389C",
+                "address": "0x8015389c"
+              }
+            ]
+          },
+          {
             "name": "InitResetObject",
             "guest_name": "sf_InitResetObject",
             "address": "0x8014f400",
@@ -8753,6 +8785,175 @@
               {
                 "name": "sf_sub_8014C94C",
                 "address": "0x8014c94c"
+              }
+            ]
+          },
+          {
+            "name": "ELEVATORObjInit",
+            "guest_name": "sf_ELEVATORObjInit",
+            "address": "0x8014f444",
+            "size": 392,
+            "target_sha256": "df7f68525e4e679e335184b5637e9a7cb7987b505f049f54072c0363c63c7627",
+            "native_source": "src/recovered/overlay_init_counterparts.c",
+            "native_body_sha256": "c79a5433f3314bf0ac6e7a6ed48af4d392679ed8c5afa672a6df388b3848c4bd",
+            "guest_source": "src/xport/overlays/init/counterparts.c",
+            "guest_body_sha256": "6090b557fc13c80eb348e8f77933ea4fc4956d3f3c840d3cb97d8fff400ba3fd",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [],
+            "external_functions": [
+              {
+                "name": "LevelCreateGOBJ",
+                "address": "0x8014c94c"
+              },
+              {
+                "name": "sf_init_PathSetupEX",
+                "address": "0x8015389c"
+              },
+              {
+                "name": "sf_init_PathSetPositionToPoint",
+                "address": "0x80022aa8"
+              },
+              {
+                "name": "sf_init_PathGetNumPoints",
+                "address": "0x80022994"
+              }
+            ]
+          },
+          {
+            "name": "FIREObjInit",
+            "guest_name": "sf_FIREObjInit",
+            "address": "0x8014f5cc",
+            "size": 260,
+            "target_sha256": "3e0eff20b68941161e5ab068163bd14c68b6ca1abe96ad0396f4acd62d02a7dc",
+            "native_source": "src/recovered/overlay_init_counterparts.c",
+            "native_body_sha256": "d00ed5f02e30c9df2aafba10c0a4eb9f46797f5bb99d7d77901e663561d7aa03",
+            "guest_source": "src/xport/overlays/init/counterparts.c",
+            "guest_body_sha256": "9298176c840b6c7703c78dc8a55e139ba0449bfd101df5de5944ac45c7607c1e",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [],
+            "external_functions": [
+              {
+                "name": "LevelCreateGOBJ",
+                "address": "0x8014c94c"
+              },
+              {
+                "name": "sf_init_PathSetupEX",
+                "address": "0x8015389c"
+              }
+            ]
+          },
+          {
+            "name": "GENObjInit",
+            "guest_name": "sf_GENObjInit",
+            "address": "0x8014f6d0",
+            "size": 328,
+            "target_sha256": "ad329af0dd496ad9d2551a75ef816d9fab2fef7c60f3853bdcaf2410a980042b",
+            "native_source": "src/recovered/overlay_init_counterparts.c",
+            "native_body_sha256": "92c1d3c14fa249519529c06c4f452fc4f0217c1c1a96668bd5f8f5202965ae0b",
+            "guest_source": "src/xport/overlays/init/counterparts.c",
+            "guest_body_sha256": "0971e5a79182b2bcfea3c98dde6a474ef98adb52fe0243554d8174b8f18d8118",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "sf_init_objects_80115CCC",
+                "address": "0x80115ccc",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_init_models_80116B98",
+                "address": "0x80116b98",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_init_level_80130C88",
+                "address": "0x80130c88",
+                "size": 2,
+                "access_width": 2
+              }
+            ],
+            "external_functions": [
+              {
+                "name": "LevelCreateGOBJ",
+                "address": "0x8014c94c"
+              }
+            ]
+          },
+          {
+            "name": "LASERObjInit",
+            "guest_name": "sf_LASERObjInit",
+            "address": "0x8014fca0",
+            "size": 216,
+            "target_sha256": "46a2c05bfcebc6bcf0013530feb6239b5c7f0bf830e6870867f9c34178b81b1a",
+            "native_source": "src/recovered/overlay_init_counterparts.c",
+            "native_body_sha256": "89d62764e1da6e7cd50aebe7e47b7e7d4253cd457fc6f372aaea87d8cde93622",
+            "guest_source": "src/xport/overlays/init/counterparts.c",
+            "guest_body_sha256": "e8c99a077ce91fe24c5c911e79d947c71817817788fc3185067c651de5ff79fb",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [],
+            "external_functions": [
+              {
+                "name": "LevelCreateGOBJ",
+                "address": "0x8014c94c"
+              },
+              {
+                "name": "sf_init_PathSetupEX",
+                "address": "0x8015389c"
+              }
+            ]
+          },
+          {
+            "name": "PICKUPObjInit",
+            "guest_name": "sf_PICKUPObjInit",
+            "address": "0x80150148",
+            "size": 424,
+            "target_sha256": "c33f4449c8064564d5c07c82ceec81a54a97061759052bab367ea4f1466621f9",
+            "native_source": "src/recovered/overlay_init_counterparts.c",
+            "native_body_sha256": "fe59b7ebf7b1598b2c3f4e0e7dfe4464ad9f4e502067ffc3a52d03be70ca30e2",
+            "guest_source": "src/xport/overlays/init/counterparts.c",
+            "guest_body_sha256": "5aa65ecb44e2d05ebdb36be8a402695e69e7fa1c66ba2c07f93951c7874308c1",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "sf_init_objects_80115CCC",
+                "address": "0x80115ccc",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_init_models_80116B98",
+                "address": "0x80116b98",
+                "size": 4,
+                "access_width": 4
+              }
+            ],
+            "external_functions": [
+              {
+                "name": "sf_init_PickupGetData",
+                "address": "0x8008c844"
+              },
+              {
+                "name": "LevelCreateGOBJ",
+                "address": "0x8014c94c"
+              },
+              {
+                "name": "ObjectRaiseTopOfBoxIfTooShort",
+                "address": "0x8014e8c0"
+              },
+              {
+                "name": "UseObjectTeleportCameraSetup",
+                "address": "0x8014eb54"
               }
             ]
           },
@@ -8786,6 +8987,46 @@
               {
                 "name": "CollisionGobjBasicInit",
                 "address": "0x8006e0d8"
+              }
+            ]
+          },
+          {
+            "name": "SWITCHObjInit",
+            "guest_name": "sf_SWITCHObjInit",
+            "address": "0x8015037c",
+            "size": 400,
+            "target_sha256": "ad8d91f3355e522ecaaab746feb44b5bbfb1e7ab923cccfd7df783d8bf7f5223",
+            "native_source": "src/recovered/overlay_init_counterparts.c",
+            "native_body_sha256": "72ab6836f4d2794cb2561e022bd98f796ca10ed9f490e76f43bc41112d801f5c",
+            "guest_source": "src/xport/overlays/init/counterparts.c",
+            "guest_body_sha256": "dfe22d6d3cf2c047b303284dafbec9f9977389dc48d71bda7de00f26d8309aa4",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "sf_init_target_8012C8B0",
+                "address": "0x8012c8b0",
+                "size": 4,
+                "access_width": 4
+              }
+            ],
+            "external_functions": [
+              {
+                "name": "LevelCreateGOBJ",
+                "address": "0x8014c94c"
+              },
+              {
+                "name": "TargetInitGobj",
+                "address": "0x80032784"
+              },
+              {
+                "name": "ObjectMakeMinimumBox",
+                "address": "0x8014e748"
+              },
+              {
+                "name": "UseObjectTeleportCameraSetup",
+                "address": "0x8014eb54"
               }
             ]
           },

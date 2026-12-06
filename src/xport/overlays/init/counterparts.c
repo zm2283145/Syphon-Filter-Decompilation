@@ -624,3 +624,273 @@ void sf_ObjectSetupCar(sint16 id)
     }
 #undef SF_MO_ATTACH
 }
+
+/* INIT 0x8014F344; prototype SIPHON.MAP name EFFECTSObjInit. Retail adds the 0x36 path setup. */
+void sf_EFFECTSObjInit(void *object, sint32 type)
+{
+    struct SfMoAnim { uint8 opaque00[8]; uint8 flags_08; uint8 byte_09; };
+    struct SfMoRuntime { uint8 flags_00; uint8 flags_01; sint16 id_02; sint32 word_04; struct SfMoAnim *anim_08; uint8 opaque0c[22]; uint8 state_22; };
+    struct SfMoInfo76 { sint32 model_00; uint8 opaque04[36]; sint32 path_28; uint8 opaque2c[32]; };
+    extern struct SfMoInfo76 *sf_init_objects_80115CCC;
+    extern void LevelCreateGOBJ(sint16 id, sint32 hmd);
+    extern void sf_init_func_8015389C(void *object, sint32 mode);
+    struct SfMoRuntime *rt = object;
+    sint32 n;
+
+    rt->state_22 = 0;
+    LevelCreateGOBJ(rt->id_02, 0);
+    rt->anim_08->flags_08 |= 8;
+    if (type == 0x75) {
+        if (sf_init_objects_80115CCC[rt->id_02].path_28 != 0) {
+            n = sf_init_objects_80115CCC[rt->id_02].path_28;
+        } else {
+            n = 1;
+        }
+        rt->flags_01 = n;
+    } else if (type == 0x36) {
+        sf_init_func_8015389C(rt, 1);
+    }
+}
+
+/* INIT 0x8014F444; prototype SIPHON.MAP name ELEVATORObjInit. Retail path setup lives in INIT at 0x8015389C. */
+void sf_ELEVATORObjInit(void *object_rt, sint32 type)
+{
+    struct SfMoAnim { uint8 opaque00[9]; uint8 byte_09; uint8 byte_0a; uint8 flags_0b; uint8 opaque0c[4]; sint32 *box_10; };
+    struct SfMoRuntime { uint8 flags_00; uint8 flags_01; sint16 id_02; sint32 word_04; struct SfMoAnim *anim_08; sint32 *move_0c;
+        uint8 opaque10[18]; uint8 state_22; uint8 flags_23; };
+    extern void LevelCreateGOBJ(sint16 id, sint32 hmd);
+    extern void sf_init_PathSetupEX(void *object, sint32 mode);
+    extern void sf_init_PathSetPositionToPoint(void *object, sint32 point);
+    extern sint32 sf_init_PathGetNumPoints(void *object);
+#define rt ((struct SfMoRuntime *)object_rt)
+    sint16 hi;
+    sint32 t;
+
+    rt->state_22 = 0xD;
+    LevelCreateGOBJ(rt->id_02, 0);
+    rt->anim_08->byte_09 = 0x40;
+    rt->anim_08->flags_0b |= 1;
+    rt->anim_08->box_10[5] = 0xA6;
+    sf_init_PathSetupEX(rt, 1);
+    if (rt->move_0c != 0) {
+        rt->flags_01 |= 0x80;
+        if (type != 0x40) {
+            sf_init_PathSetPositionToPoint(rt, 0);
+        } else {
+            sf_init_PathSetPositionToPoint(rt, sf_init_PathGetNumPoints(rt) - 1);
+            rt->move_0c[0x164 / 4] = 0;
+            rt->move_0c[0x16C / 4] = 1;
+        }
+        t = rt->flags_01 & 0x80;
+        hi = t;
+        rt->flags_01 = t;
+        if (t) {
+            rt->flags_01 = hi | (sf_init_PathGetNumPoints(rt) & 0x7F);
+        } else {
+            rt->flags_01 = hi | 1;
+        }
+    } else {
+        rt->flags_01 &= ~0x80;
+    }
+    rt->flags_00 &= ~0x0A;
+    rt->flags_00 |= 1;
+    rt->flags_00 &= ~0x80;
+    if (type != 0xC) {
+        rt->flags_00 &= ~0x10;
+        if (type == 0xD) {
+            rt->flags_00 &= ~4;
+        }
+    } else {
+        rt->flags_00 |= 0x10;
+    }
+    rt->word_04 = 0;
+    rt->flags_23 |= 4;
+#undef rt
+}
+
+/* INIT 0x8014F5CC; prototype SIPHON.MAP name FIREObjInit. Retail body differs (path setup, flag bits). */
+void sf_FIREObjInit(void *object_rt, sint32 type)
+{
+    struct SfMoAnim { uint8 opaque00[8]; uint8 flags_08; uint8 byte_09; uint8 flags_0a; uint8 flags_0b; };
+    struct SfMoRuntime { uint8 flags_00; uint8 flags_01; sint16 id_02; sint32 word_04; struct SfMoAnim *anim_08; uint8 opaque0c[22]; uint8 state_22; };
+    extern void LevelCreateGOBJ(sint16 id, sint32 hmd);
+    extern void sf_init_PathSetupEX(void *object, sint32 mode);
+#define rt ((struct SfMoRuntime *)object_rt)
+
+    rt->state_22 = 0;
+    LevelCreateGOBJ(rt->id_02, 0);
+    rt->flags_00 &= ~0x80;
+    rt->anim_08->flags_0b |= 0x80;
+    switch (type) {
+    case 0x25:
+    case 0x27:
+    case 0x30:
+    case 0x5A:
+        rt->anim_08->flags_0b |= 0x10;
+        rt->anim_08->flags_08 |= 8;
+        rt->anim_08->flags_0b |= 8;
+        break;
+    }
+    {
+        uint8 keep = rt->flags_01 & 0x80;
+        rt->flags_00 &= ~0x40;
+        rt->flags_01 = keep;
+    }
+    sf_init_PathSetupEX(rt, 1);
+#undef rt
+}
+
+/* INIT 0x8014F6D0; prototype SIPHON.MAP name GENObjInit. Retail checks level 8 for class 0x11. */
+void sf_GENObjInit(void *object)
+{
+    struct SfMoAnim { uint8 opaque00[9]; uint8 byte_09; uint8 byte_0a; uint8 flags_0b; uint8 opaque0c[12]; sint32 word_18; };
+    struct SfMoRuntime { uint8 flags_00; uint8 flags_01; sint16 id_02; sint32 word_04; struct SfMoAnim *anim_08; uint8 opaque0c[20]; uint8 flags_20; uint8 byte_21; uint8 state_22; };
+    struct SfMoInfo76 { sint32 model_00; uint8 opaque04[72]; };
+    struct SfMoModel20 { sint16 type_00; uint8 opaque02[18]; };
+    extern struct SfMoInfo76 *sf_init_objects_80115CCC;
+    extern struct SfMoModel20 *sf_init_models_80116B98;
+    extern sint16 sf_init_level_80130C88;
+    extern void LevelCreateGOBJ(sint16 id, sint32 hmd);
+    struct SfMoRuntime *rt = object;
+    sint32 type;
+
+    type = rt->id_02 != 0x29A ? sf_init_models_80116B98[sf_init_objects_80115CCC[rt->id_02].model_00].type_00 : 0x29A;
+    rt->state_22 = 0;
+    LevelCreateGOBJ(rt->id_02, 0);
+    switch (type) {
+    case 0x11:
+        if (sf_init_level_80130C88 != 8) {
+            rt->anim_08->flags_0b |= 1;
+        }
+        rt->anim_08->byte_09 = 0x40;
+        rt->flags_20 |= 0x80;
+        break;
+    case 0x4E:
+        rt->anim_08->byte_09 = 0x40;
+        rt->flags_20 |= 0x20;
+        break;
+    case 0x19:
+        rt->anim_08->word_18 = 0;
+        rt->anim_08->byte_09 = 0x18;
+        rt->flags_20 |= 0x80;
+        break;
+    }
+}
+
+/* INIT 0x8014FCA0; prototype SIPHON.MAP name LASERObjInit. */
+void sf_LASERObjInit(void *object_rt)
+{
+    struct SfMoAnim { uint8 opaque00[9]; uint8 byte_09; uint8 flags_0a; uint8 flags_0b; uint8 opaque0c[4]; sint32 *box_10; uint8 opaque14[4]; sint32 word_18; };
+    struct SfMoHealth { uint8 opaque00[6]; sint16 armor_06; sint16 health_08; };
+    struct SfMoRuntime { uint8 flags_00; uint8 flags_01; sint16 id_02; sint32 word_04; struct SfMoAnim *anim_08; uint8 opaque0c[12];
+        struct SfMoHealth *health_18; uint8 opaque1c[6]; uint8 state_22; };
+    extern void LevelCreateGOBJ(sint16 id, sint32 hmd);
+    extern void sf_init_PathSetupEX(void *object, sint32 mode);
+    struct SfMoHealth *health;
+#define rt ((struct SfMoRuntime *)object_rt)
+
+    rt->state_22 = 5;
+    LevelCreateGOBJ(rt->id_02, 0);
+    sf_init_PathSetupEX(rt, 1);
+    health = rt->health_18;
+    rt->flags_00 &= 0x3F;
+    health->armor_06 = 0x7FFF;
+    health->health_08 = 0x7FFF;
+    rt->anim_08->word_18 = 0;
+    rt->anim_08->byte_09 = 0x17;
+    rt->anim_08->flags_0a |= 0x20;
+    rt->anim_08->box_10[10] |= 0x8000;
+    rt->anim_08->flags_0b |= 8;
+    rt->flags_01 &= 0x80;
+#undef rt
+}
+
+/* INIT 0x80150148; prototype SIPHON.MAP name PICKUPObjInit. LevelGameObjectHasModel is inline in retail. */
+void sf_PICKUPObjInit(void *object_rt)
+{
+    struct SfMoAnim { uint8 opaque00[9]; uint8 byte_09; uint8 opaque0a[14]; sint32 word_18; };
+    struct SfMoHealth { uint8 opaque00[6]; sint16 armor_06; sint16 health_08; };
+    struct SfMoRuntime { uint8 flags_00; uint8 flags_01; sint16 id_02; sint32 word_04; struct SfMoAnim *anim_08; uint8 opaque0c[12];
+        struct SfMoHealth *health_18; uint8 opaque1c[6]; uint8 state_22; };
+    struct SfMoInfo76 { sint32 model_00; uint8 opaque04[32]; sint32 word_24; uint8 opaque28[36]; };
+    struct SfMoModel20 { sint16 type_00; uint8 opaque02[2]; char *name_04; uint8 opaque08[12]; };
+    extern struct SfMoInfo76 *sf_init_objects_80115CCC;
+    extern struct SfMoModel20 *sf_init_models_80116B98;
+    extern uint8 sf_init_PickupGetData(void);
+    extern void LevelCreateGOBJ(sint16 id, sint32 hmd);
+    extern void ObjectRaiseTopOfBoxIfTooShort(void *object, sint32 h);
+    extern void UseObjectTeleportCameraSetup(void *object);
+    struct SfMoHealth *health;
+#define rt ((struct SfMoRuntime *)object_rt)
+
+    rt->state_22 = 0xB;
+    if (sf_init_objects_80115CCC[rt->id_02].word_24 != 0) {
+        rt->flags_01 = sf_init_PickupGetData();
+        sf_init_objects_80115CCC[rt->id_02].word_24 = 0;
+    }
+    if (*sf_init_models_80116B98[sf_init_objects_80115CCC[rt->id_02].model_00].name_04 != 0) {
+        LevelCreateGOBJ(rt->id_02, 0);
+        if ((rt->id_02 != 0x29A ? sf_init_models_80116B98[sf_init_objects_80115CCC[rt->id_02].model_00].type_00 : 0x29A) != 0x4F) {
+            rt->anim_08->byte_09 = 0x40;
+        } else {
+            rt->anim_08->word_18 = 0;
+            rt->anim_08->byte_09 = 0x10;
+        }
+        ObjectRaiseTopOfBoxIfTooShort(rt, 0x30);
+    }
+    health = rt->health_18;
+    rt->flags_00 &= ~0x20;
+    health->armor_06 = 0x7FFF;
+    health->health_08 = 0x7FFF;
+    UseObjectTeleportCameraSetup(rt);
+#undef rt
+}
+
+/* INIT 0x8015037C; prototype SIPHON.MAP name SWITCHObjInit. */
+void sf_SWITCHObjInit(void *object_rt, sint32 type)
+{
+    struct SfMoAnim { uint8 opaque00[9]; uint8 byte_09; uint8 byte_0a; uint8 flags_0b; uint8 opaque0c[12]; sint32 word_18; };
+    struct SfMoHealth { uint8 opaque00[6]; sint16 armor_06; sint16 health_08; };
+    struct SfMoRuntime { uint8 flags_00; uint8 flags_01; sint16 id_02; sint32 word_04; struct SfMoAnim *anim_08; uint8 opaque0c[12];
+        struct SfMoHealth *health_18; uint8 opaque1c[4]; uint8 flags_20; uint8 byte_21; uint8 state_22; uint8 flags_23; };
+    extern uint8 sf_init_target_8012C8B0;
+    extern void LevelCreateGOBJ(sint16 id, sint32 hmd);
+    extern void TargetInitGobj(void *object, void *target, sint32 a, sint32 b);
+    extern void ObjectMakeMinimumBox(void *object, sint32 w, sint32 h, sint32 d);
+    extern void UseObjectTeleportCameraSetup(void *object);
+#define rt ((struct SfMoRuntime *)object_rt)
+    struct SfMoHealth *health;
+
+    rt->state_22 = 0xE;
+    LevelCreateGOBJ(rt->id_02, 0);
+    if (type != 0x79 && type != 0x7A && type != 0x7B && type != 0x7C) {
+        rt->anim_08->byte_09 = 0x40;
+    } else {
+        rt->anim_08->word_18 = 0;
+        rt->anim_08->byte_09 = 0x10;
+    }
+    rt->anim_08->flags_0b |= 1;
+    rt->flags_00 &= 0x9F;
+    if (type != 0x1C && type != 0x7A) {
+        rt->flags_00 &= ~0x10;
+    } else {
+        rt->flags_00 |= 0x10;
+    }
+    if (type != 0x3A) {
+        health = rt->health_18;
+        rt->flags_20 |= 0x80;
+        health->armor_06 = 0x7FFF;
+        health->health_08 = 0x7FFF;
+    }
+    if (type == 0x3A || (type != 0x1C && type != 0x7A && type != 0x24 && type != 0x7B && type != 0x79 &&
+                         type != 0x7C && type != 0x6A)) {
+        TargetInitGobj(rt, &sf_init_target_8012C8B0, 0, 0);
+    }
+    ObjectMakeMinimumBox(rt, 0x20, 0x20, 0x10);
+    if (type != 0x41 && type != 0x6A && type != 0x3A) {
+        UseObjectTeleportCameraSetup(rt);
+    } else {
+        rt->word_04 = -1;
+    }
+#undef rt
+}
