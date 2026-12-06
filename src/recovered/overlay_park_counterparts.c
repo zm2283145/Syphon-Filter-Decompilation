@@ -229,6 +229,41 @@ sint32 ParkQuipCheck(sint16 id)
     return 1;
 }
 
+/* PARK 0x801473F4; authored name; prototype func_80141E30 (Mei-Xing contact; retail XA 0x49, action 0x5C, radio flag, objective 3 inactive). */
+sint32 ParkMeixingContact(void)
+{
+    struct SfPkObjectives { uint8 opaque00[32]; sint32 flags_20; sint32 active_24; };
+    struct SfPkRuntime { uint8 opaque00[35]; uint8 flags_23; };
+    struct SfPkObject { uint8 opaque00[52]; struct SfPkRuntime *gobj_34; uint8 opaque38[20]; };
+    extern struct SfPkObjectives *sf_park_gObjectives_8011699C;
+    extern uint8 sf_park_gPlayerRadioFlag_80116944;
+    extern sint16 sf_park_npc_id_80116AAE;
+    extern char *sf_park_msg_80148BD8;
+    extern void sf_park_SysSoundQueueXA(sint32 entity, sint32 track);
+    extern void sf_park_GameSysSetLetterBoxMode(sint32 mode);
+    extern void sf_park_JoystickDeactivate(void);
+    extern void sf_park_CASRequestAction(sint32 id, sint32 action);
+    extern void sf_park_LevelObjectiveAdd(sint32 objective, sint32 arg);
+    extern uint32 sf_park_TextStatusMessage(char *text, sint32 mode);
+
+    if (sf_park_gObjectives_8011699C == 0 || !(sf_park_gObjectives_8011699C->flags_20 & 8)) {
+        sf_park_SysSoundQueueXA(-1, 0x49);
+        sf_park_GameSysSetLetterBoxMode(1);
+        sf_park_JoystickDeactivate();
+        sf_park_CASRequestAction(gPlayerOffset, 0x5C);
+        sf_park_gPlayerRadioFlag_80116944 = 1;
+        sf_park_LevelObjectiveAdd(3, -1);
+        ((struct SfPkObject *)gameObjectsInfo)[sf_park_npc_id_80116AAE].gobj_34->flags_23 &= ~2;
+        if (sf_park_gObjectives_8011699C != 0) {
+            sf_park_gObjectives_8011699C->active_24 &= ~8;
+        }
+        LevelObjectiveComplete(2);
+    } else {
+        sf_park_TextStatusMessage(sf_park_msg_80148BD8, 0);
+    }
+    return 1;
+}
+
 #else
 typedef int sf_overlay_park_counterparts_ps1_only;
 #endif

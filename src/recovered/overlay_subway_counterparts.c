@@ -348,6 +348,25 @@ void SubwayTunnelZone(sint16 id, sint32 type)
     }
 }
 
+/* SUBWAY 0x801484CC; authored name; no prototype counterpart paired (level exit check: XA 0x10F when objectives 1, 0 and 3 are done). */
+sint32 SubwayExitCheck(void)
+{
+    struct SfSwObjectives { uint8 opaque00[16]; sint32 completed_10; };
+    extern uint8 sf_subway_mission_failed_80116B24;
+    extern struct SfSwObjectives *sf_subway_gObjectives_8011699C;
+    extern void sf_subway_SysPlayXA(sint32 track, sint32 entity, sint32 force);
+    extern void sf_subway_sub_80017BB0(void);
+#define SF_SW_DONE(n) (sf_subway_gObjectives_8011699C != 0 ? (sf_subway_gObjectives_8011699C->completed_10 & (1 << (n))) : 0)
+
+    if (!sf_subway_mission_failed_80116B24 && SF_SW_DONE(1) && SF_SW_DONE(0) && SF_SW_DONE(3)) {
+        sf_subway_SysPlayXA(0x10F, 0, 1);
+        return 1;
+    }
+    sf_subway_sub_80017BB0();
+    return 0;
+#undef SF_SW_DONE
+}
+
 #else
 typedef int sf_overlay_subway_counterparts_ps1_only;
 #endif
