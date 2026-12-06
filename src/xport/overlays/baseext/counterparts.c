@@ -756,3 +756,67 @@ sint32 sf_BaseextUseText(sint16 id)
 #undef sfBeInfo
 #endif
 }
+
+/* BASEEXT 0x80147B7C; authored name; prototype counterpart of the level-specific use callback (charge placement count, XA cues, objective completion). */
+void sf_BaseextUseLevSpecObj(sint16 id)
+{
+    struct SfBeObject { sint32 model_00; uint8 opaque04[72]; };
+    struct SfBeModel { sint16 type_00; uint8 opaque02[18]; };
+    struct SfBeHealth { uint8 opaque00[8]; sint16 value_08; };
+    struct SfBeState { uint8 opaque00[8]; uint8 mode_08; };
+    struct SfBePlayer { uint8 opaque00[16]; struct SfBeState *state_10; uint8 opaque14[4]; struct SfBeHealth *health_18; };
+    extern struct SfBeObject *sfBeInfo __asm__("gameObjectsInfo");
+    extern struct SfBeModel *sf_baseext_models_80116B98;
+    extern struct SfBePlayer *sf_baseext_gObjPlayer_80116B9C;
+    extern char *sf_baseext_text_801162E0;
+    extern uint8 sf_baseext_byte_80116B24;
+    extern sint32 sf_baseext_counter_8014AEC0;
+    extern sint32 sf_baseext_timer_8014BAAC;
+    extern sint32 sf_baseext_charges_8014BABC;
+    extern sint32 sf_baseext_set_8014BAC0;
+    extern void sf_baseext_sub_8008B9B4(sint32 counter, sint32 remaining);
+    extern void sf_baseext_func_801470A0(void);
+    extern void sf_baseext_SysPlayXA(sint32 track, sint32 a, sint32 b);
+    extern void sf_baseext_WeaponSpecialUse(sint32 weapon);
+    extern void sf_baseext_SaveInternalTimer(sint32 timer);
+    extern sint32 sf_baseext_strlen(char *text);
+    extern void sf_baseext_sub_80017530(char *text, sint32 width);
+    extern void sf_baseext_sub_80092808(void);
+    extern void sf_baseext_sub_800453A4(sint32 weapon);
+    extern void sf_baseext_LevelObjectiveComplete(sint32 objective);
+
+    if (id == 666 || sf_baseext_models_80116B98[sfBeInfo[id].model_00].type_00 != 0x58) {
+        return;
+    }
+    if (++sf_baseext_set_8014BAC0 < sf_baseext_charges_8014BABC) {
+        sf_baseext_sub_8008B9B4(sf_baseext_counter_8014AEC0, sf_baseext_charges_8014BABC - sf_baseext_set_8014BAC0);
+        sf_baseext_func_801470A0();
+        if (sf_baseext_set_8014BAC0 == 1) {
+            sf_baseext_SysPlayXA(0x20, 0, 1);
+        }
+        sf_baseext_WeaponSpecialUse(0x18);
+        if (sf_baseext_byte_80116B24) {
+            return;
+        }
+        sf_baseext_SaveInternalTimer(sf_baseext_timer_8014BAAC);
+        if (sf_baseext_byte_80116B24) {
+            return;
+        }
+        if (sf_baseext_gObjPlayer_80116B9C->health_18->value_08 <= 0) {
+            return;
+        }
+        if (sf_baseext_gObjPlayer_80116B9C->state_10->mode_08 == 6) {
+            return;
+        }
+        sf_baseext_sub_80017530(sf_baseext_text_801162E0, sf_baseext_strlen(sf_baseext_text_801162E0) * 2 + 24);
+        sf_baseext_sub_80092808();
+        return;
+    }
+    sf_baseext_func_801470A0();
+    sf_baseext_sub_800453A4(0x18);
+    sf_baseext_SysPlayXA(0x21, 0, 1);
+    if (!sf_baseext_byte_80116B24) {
+        sf_baseext_SaveInternalTimer(sf_baseext_timer_8014BAAC);
+    }
+    sf_baseext_LevelObjectiveComplete(0);
+}

@@ -119,6 +119,55 @@ void iWhouseInit(void)
     sf_whouse_half_80116A20 = 11;
 }
 
+/* WHOUSE 0x80146FBC; authored name; prototype counterpart of the level alert handler (objectives reset, countdown, generators). */
+void WhouseLevelAlert(sint32 mode)
+{
+    struct SfWhObjectives { uint8 opaque00[8]; sint32 count_08; uint8 opaque0c[12]; sint32 done_18; uint8 opaque1c[8]; uint32 flags_24; };
+    extern uint8 sf_whouse_alerted_80116A95;
+    extern struct SfWhObjectives *sf_whouse_objectives_8011699C;
+    extern uint8 sf_whouse_data_80148518[];
+    extern void (*sf_whouse_cb_80115C80)();
+    extern uint8 sf_whouse_byte_8011692C;
+    extern sint16 sf_whouse_gDefaultLevelDmgFX;
+    extern void sf_whouse_npcSetLevelAlert(void);
+    extern void sf_whouse_SaveObjectivesNTimersReinit(void *objectives, sint32 *timer);
+    extern void sf_whouse_sub_80017ED8(sint32 a, sint32 b);
+    extern sint32 sf_whouse_InterfaceCountdownGet(void);
+    extern void sf_whouse_InterfaceStartCountdownAfterGameCam(sint32 seconds, sint32 a, void (*done)());
+    extern void sf_whouse_LevelSetObjectiveInstructionsCallback(void (*cb)());
+    extern void sf_whouse_cb_80146EB0();
+    struct SfWhObjectives *obj;
+    sint32 count;
+    sint32 i;
+
+    sf_whouse_alerted_80116A95 = 1;
+    sf_whouse_npcSetLevelAlert();
+    sf_whouse_SaveObjectivesNTimersReinit(sf_whouse_data_80148518, 0);
+    if (sf_whouse_objectives_8011699C->done_18 == 0) {
+        sf_whouse_sub_80017ED8(0, -1);
+        if (sf_whouse_objectives_8011699C != 0) {
+            count = sf_whouse_objectives_8011699C->count_08;
+            for (i = 0; i < count; i++) {
+                obj = sf_whouse_objectives_8011699C;
+                if (obj != 0) {
+                    obj->flags_24 |= 1 << i;
+                }
+            }
+        }
+        sf_whouse_InterfaceStartCountdownAfterGameCam(900, 0, sf_whouse_cb_80146EB0);
+    } else {
+        sf_whouse_InterfaceStartCountdownAfterGameCam((sint16)((sint16)sf_whouse_InterfaceCountdownGet() / 20), 0, sf_whouse_cb_80146EB0);
+    }
+    if (mode == 3) {
+        WhouseStartGenerators();
+    } else {
+        sf_whouse_cb_80115C80 = WhouseStartGenerators;
+    }
+    sf_whouse_byte_8011692C = 1;
+    sf_whouse_LevelSetObjectiveInstructionsCallback(WhouseStopChannels);
+    sf_whouse_gDefaultLevelDmgFX = 20;
+}
+
 #else
 typedef int sf_overlay_whouse_counterparts_ps1_only;
 #endif

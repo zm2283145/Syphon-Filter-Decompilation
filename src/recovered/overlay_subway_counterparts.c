@@ -313,6 +313,38 @@ sint32 SubwayExitCheck(void)
 #undef SF_SW_DONE
 }
 
+/* SUBWAY 0x80147A18; authored name; prototype counterpart of the object group reset (positions restored, optional message 10). */
+void SubwayResetGroup(sint32 group, uint8 post)
+{
+    struct SfSwPos { sint32 v[4]; };
+    struct SfSwMove { uint8 opaque000[356]; sint32 a_164; sint32 b_168; sint32 c_16c; };
+    struct SfSwAnim { uint8 opaque00[12]; void *frame_0c; };
+    struct SfSwRuntime { uint8 flags_00; uint8 opaque01[7]; struct SfSwAnim *anim_08; struct SfSwMove *move_0c; };
+    struct SfSwObject { uint8 opaque00[52]; struct SfSwRuntime *gobj_34; uint8 opaque38[20]; };
+    extern struct SfSwObject *sfSwInfo __asm__("gameObjectsInfo");
+    extern uint16 sf_subway_group_ids_80149AE4[][5];
+    extern struct SfSwPos sf_subway_group_pos_801499B4[][5];
+    extern uint8 sf_subway_group_count_80149AFC[];
+    extern void sf_subway_SysPostMessage(sint32 a, sint32 b, sint32 c, sint32 d, sint32 e, sint32 f, sint32 g, sint32 h);
+    extern void sf_subway_EGSFrameSetPosition(void *frame, sint32 a, struct SfSwPos *pos);
+    struct SfSwRuntime *rt;
+    uint16 id;
+    sint32 i;
+
+    for (i = 0; i < sf_subway_group_count_80149AFC[group]; i++) {
+        id = sf_subway_group_ids_80149AE4[group][i];
+        rt = sfSwInfo[id].gobj_34;
+        rt->flags_00 |= 8;
+        sf_subway_EGSFrameSetPosition(rt->anim_08->frame_0c, 0, &sf_subway_group_pos_801499B4[group][i]);
+        rt->move_0c->a_164 = 0;
+        rt->move_0c->c_16c = 0;
+        rt->move_0c->b_168 = 0;
+        if (post) {
+            sf_subway_SysPostMessage(10, 4, id, id, 0, 0, 0, 0);
+        }
+    }
+}
+
 #else
 typedef int sf_overlay_subway_counterparts_ps1_only;
 #endif

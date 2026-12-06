@@ -110,3 +110,114 @@ void sf_MuseumNpcKilled(sint16 id, sint16 by)
         sf_museum_gPlayerRadioFlag_80116944 = 1;
     }
 }
+
+/* MUSEUM 0x80146F98; authored name; prototype counterpart of the guard surrender handler (camera cut, XA 0x39, objective completion). */
+void sf_MuseumGuardSurrender(sint16 id)
+{
+    struct SfMuRuntime { uint8 opaque00[35]; uint8 flags_23; };
+    struct SfMuObject { uint8 opaque00[52]; struct SfMuRuntime *gobj_34; uint8 opaque38[20]; };
+    struct SfMuObjectives { uint8 opaque00[36]; uint32 flags_24; };
+    extern struct SfMuObject *sfMuInfo __asm__("gameObjectsInfo");
+    extern sint16 sf_museum_npc_id2_80116B00;
+    extern struct SfMuObjectives *sf_museum_objectives_8011699C;
+    extern sint32 sf_museum_sub_80082044(void (*cb)());
+    extern void sf_museum_sub_8002CFAC(sint16 id, sint32 handle);
+    extern void sf_museum_GameCameraRequestCutToBehind(void);
+    extern void MuseumReleaseMoverAndClearCallbacks(void);
+    extern void sf_museum_SysPlayXA(sint32 track, sint32 a, sint32 b);
+    extern void sf_museum_sub_80017ED8(sint32 a, sint32 b);
+    extern void sf_museum_LevelObjectiveComplete(sint32 objective);
+    extern void sf_museum_cb_80146944();
+
+    sfMuInfo[sf_museum_npc_id2_80116B00].gobj_34->flags_23 &= 0xFD;
+    sf_museum_sub_8002CFAC(id, sf_museum_sub_80082044(sf_museum_cb_80146944));
+    sf_museum_GameCameraRequestCutToBehind();
+    MuseumReleaseMoverAndClearCallbacks();
+    sf_museum_SysPlayXA(0x39, 0, 1);
+    sf_museum_sub_80017ED8(2, -1);
+    if (sf_museum_objectives_8011699C != 0) {
+        sf_museum_objectives_8011699C->flags_24 &= ~1;
+    }
+    sf_museum_LevelObjectiveComplete(0);
+}
+
+/* MUSEUM 0x80147134; authored name; prototype counterpart of the use-string callback (model class 0x3B text). */
+uint32 sf_MuseumUseText(sint16 id, sint16 kind)
+{
+    struct SfMuObject { sint32 model_00; uint8 opaque04[44]; sint32 link_30; uint8 opaque34[24]; };
+    struct SfMuModel { sint16 type_00; uint8 opaque02[18]; };
+#ifdef SF_PS1_MATCHING
+    extern struct SfMuObject *sfMuInfo __asm__("gameObjectsInfo");
+#else
+#define sfMuInfo (*(struct SfMuObject * *)sf_draft_guest_ptr(0x80115CCCu))
+#endif
+#ifdef SF_PS1_MATCHING
+    extern struct SfMuModel *sf_museum_models_80116B98;
+#else
+#define sf_museum_models_80116B98 (*(struct SfMuModel * *)sf_draft_guest_ptr(0x80116B98u))
+#endif
+#ifdef SF_PS1_MATCHING
+    extern uint32 sf_museum_text_80147C2C;
+#else
+#define sf_museum_text_80147C2C (*(uint32 *)sf_draft_guest_ptr(0x80147C2Cu))
+#endif
+#ifdef SF_PS1_MATCHING
+    extern uint32 sf_museum_text_80116308;
+#else
+#define sf_museum_text_80116308 (*(uint32 *)sf_draft_guest_ptr(0x80116308u))
+#endif
+    sint32 ref;
+    sint32 type;
+
+    if (kind != 4) {
+        return 0;
+    }
+    ref = sfMuInfo[id].link_30;
+    type = ref == -1 ? 0x3B : (ref == 666 ? 666 : sf_museum_models_80116B98[sfMuInfo[ref].model_00].type_00);
+    return type == 0x3B ? sf_museum_text_80147C2C : sf_museum_text_80116308;
+#ifndef SF_PS1_MATCHING
+#undef sf_museum_models_80116B98
+#undef sf_museum_text_80147C2C
+#undef sf_museum_text_80116308
+#undef sfMuInfo
+#endif
+}
+
+/* MUSEUM 0x80147200; authored name; prototype counterpart of the level-specific use callback (lock code contact, objective completion). */
+void sf_MuseumUseLevSpecObj(sint16 id)
+{
+    struct SfMuObject { uint8 opaque00[48]; sint32 link_30; uint8 opaque34[24]; };
+    struct SfMuHealth { uint8 opaque00[8]; sint16 value_08; };
+    struct SfMuState { uint8 opaque00[8]; uint8 mode_08; };
+    struct SfMuPlayer { uint8 opaque00[16]; struct SfMuState *state_10; uint8 opaque14[4]; struct SfMuHealth *health_18; };
+    extern struct SfMuObject *sfMuInfo __asm__("gameObjectsInfo");
+    extern sint16 sf_museum_npc_id2_80116B00;
+    extern uint8 sf_museum_lock_xa_80147D34;
+    extern sint32 sf_museum_word_80116B2C;
+    extern sint32 sf_museum_word_80116B20;
+    extern uint8 sf_museum_byte_80116B24;
+    extern struct SfMuPlayer *sf_museum_gObjPlayer_80116B9C;
+    extern char *sf_museum_text_801162E0;
+    extern void sf_museum_sub_8006C9D4(sint32 a, sint32 b);
+    extern void sf_museum_sub_8008BBCC(void);
+    extern void sf_museum_sub_80017ED8(sint32 a, sint32 b);
+    extern sint32 sf_museum_strlen(char *text);
+    extern void sf_museum_sub_80017530(char *text, sint32 width);
+    extern void sf_museum_sub_80092808(void);
+    extern void sf_museum_LevelObjectiveComplete(sint32 objective);
+
+    if (sfMuInfo[id].link_30 == sfMuInfo[sf_museum_npc_id2_80116B00].link_30) {
+        sf_museum_sub_8006C9D4(-1, 0x2E);
+        sf_museum_sub_8008BBCC();
+        sf_museum_lock_xa_80147D34 = 1;
+        sf_museum_sub_80017ED8(1, -1);
+    }
+    if (sf_museum_word_80116B2C != sf_museum_word_80116B20) {
+        if (!sf_museum_byte_80116B24 && sf_museum_gObjPlayer_80116B9C->health_18->value_08 > 0 && sf_museum_gObjPlayer_80116B9C->state_10->mode_08 != 6) {
+            sf_museum_sub_80017530(sf_museum_text_801162E0, sf_museum_strlen(sf_museum_text_801162E0) * 2 + 24);
+            sf_museum_sub_80092808();
+        }
+    } else {
+        sf_museum_LevelObjectiveComplete(1);
+    }
+}
