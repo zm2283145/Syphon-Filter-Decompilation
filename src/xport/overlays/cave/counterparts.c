@@ -434,3 +434,273 @@ void sf_CaveSiloActivate(sint16 id)
         sf_cave_func_8006C7CC();
     }
 }
+
+/* CAVE 0x80148B8C; authored name; use handler for two switch objects (0x80149E50 starts a movie, 0x80149E54 queues a timer and posts messages), otherwise clears info bit 0x20 or forwards the use to the linked ref. */
+void sf_CaveUseSwitchPair(sint16 id)
+{
+    struct SfCbObjective { uint8 opaque00[16]; uint32 flags_10; };
+    struct SfCbInfo { uint8 opaque00[36]; uint16 flags_24; uint8 opaque26[10]; sint32 ref_30; uint8 opaque34[24]; };
+    extern struct SfCbObjective *sf_cave_objective_8011699C;
+    extern uint8 sf_cave_flag_80116B24;
+    extern sint32 sf_cave_id_80149E50;
+    extern sint32 sf_cave_id_80149E54;
+    extern sint32 sf_cave_id_80149E58;
+    extern uint8 sf_cave_flag_80149E6C;
+    extern struct SfCbInfo *sf_cave_info_80115CCC;
+    extern char sf_cave_str_80146FB0[];
+    extern char sf_cave_str_80146FB8[];
+    extern void sf_cave_SysPostMessage(sint32 a, sint32 b, sint32 c, sint32 d, sint32 e, sint32 f, sint32 g, sint32 h);
+    extern void sf_cave_SysExeTickQueueTimer(void (*cb)(), sint32 a, sint32 b);
+    extern void sf_cave_func_8002A2A0(char *name, sint32 a, sint32 b, sint32 c);
+    extern void sf_cave_func_8002CFAC(sint32 id, sint32 v);
+    extern sint32 sf_cave_func_80082044(char *name);
+    extern void sf_cave_func_80147D48(void);
+    extern void sf_cave_func_80147E68();
+    sint32 ref;
+    struct SfCbInfo *info;    if (id == sf_cave_id_80149E50) {
+        if (sf_cave_flag_80116B24 == 0 && sf_cave_objective_8011699C != 0 && (sf_cave_objective_8011699C->flags_10 & 1)) {
+            sf_cave_flag_80149E6C = 1;
+            sf_cave_func_8002A2A0(sf_cave_str_80146FB0, 45, id, id);
+        } else {
+            info = &sf_cave_info_80115CCC[id];
+            info->flags_24 &= ~0x20;
+        }
+    } else if (id == sf_cave_id_80149E54) {
+        if (sf_cave_flag_80116B24 == 0 && sf_cave_objective_8011699C != 0 && (sf_cave_objective_8011699C->flags_10 & 1)) {
+            sf_cave_SysExeTickQueueTimer(sf_cave_func_80147E68, 0, 0);
+            sf_cave_func_8002CFAC(id, sf_cave_func_80082044(sf_cave_str_80146FB8));
+            sf_cave_func_80147D48();
+            sf_cave_SysPostMessage(18, 3, sf_cave_id_80149E58, sf_cave_id_80149E58, 0, 0, 0, 0);
+        } else {
+            info = &sf_cave_info_80115CCC[id];
+            info->flags_24 &= ~0x20;
+        }
+    } else {
+        ref = sf_cave_info_80115CCC[id].ref_30;
+        if (ref != -1) {
+            sf_cave_SysPostMessage(24, 3, id, ref, 0, 0, 0, 0);
+        }
+    }
+}
+
+/* CAVE 0x801473BC; authored name; retail counterpart of prototype func_80141A48 (UnfilteredSyphon), extended with a type-12 linked-object path guarded by 0x80149E4C. */
+sint32 sf_CaveUseLinkedTrigger(sint16 id)
+{
+    struct SfCdAnim { uint8 opaque00[6]; uint16 h_06; uint16 h_08; };
+    struct SfCdObj { uint8 opaque00[24]; struct SfCdAnim *anim_18; uint8 opaque1C[7]; uint8 flags_23; };
+    struct SfCdRt { uint8 opaque00[2]; sint16 id_02; };
+    struct SfCdInfo { sint32 model_00; uint8 opaque04[44]; sint32 ref_30; struct SfCdRt *rt_34; uint8 opaque38[20]; };
+    struct SfCdModel { sint16 type_00; uint8 opaque02[18]; };
+    extern struct SfCdInfo *sf_cave_info_80115CCC;
+    extern struct SfCdModel *sf_cave_models_80116B98;
+    extern sint32 sf_cave_word_80149CD4;
+    extern uint8 sf_cave_flag_80149E48;
+    extern uint8 sf_cave_flag_80149E4C;
+    extern void sf_cave_SysPostMessage(sint32 a, sint32 b, sint32 c, sint32 d, sint32 e, sint32 f, sint32 g, sint32 h);
+    extern void sf_cave_func_80017C24(sint32 a);
+    extern void sf_cave_func_80085D04(sint32 a, sint32 b);
+    extern struct SfCdObj *sf_cave_func_80147238(struct SfCdRt *rt, sint32 a);
+    struct SfCdRt *rt;
+    struct SfCdObj *obj;
+    sint32 type;
+    sint32 ref;
+
+    if (id != 666) {
+        type = sf_cave_models_80116B98[sf_cave_info_80115CCC[id].model_00].type_00;
+    } else {
+        type = 666;
+    }
+    if (type == 29 || type == 124) {
+        ref = sf_cave_info_80115CCC[id].ref_30;
+        rt = sf_cave_info_80115CCC[ref].rt_34;
+        sf_cave_SysPostMessage(27, 3, id, rt->id_02, 0, 0, 0, 0);
+        sf_cave_flag_80149E48 = 1;
+        obj = sf_cave_func_80147238(rt, 1);
+        if (obj != 0) {
+            obj->flags_23 &= ~2;
+            obj->anim_18->h_08 = obj->anim_18->h_06;
+        }
+        sf_cave_func_80017C24(0);
+        return 0;
+    }
+    ref = sf_cave_info_80115CCC[id].ref_30;
+    rt = sf_cave_info_80115CCC[ref].rt_34;
+    if (sf_cave_flag_80149E4C == 0 && ref != 666 && sf_cave_models_80116B98[sf_cave_info_80115CCC[ref].model_00].type_00 == 12) {
+        sf_cave_flag_80149E4C = 1;
+        sf_cave_func_80085D04(sf_cave_word_80149CD4, 0);
+        sf_cave_SysPostMessage(27, 3, id, rt->id_02, 0, 0, 0, 0);
+    }
+    return 3;
+}
+
+/* CAVE 0x80147B68; authored name; level setup that installs the CAVE song/fog/elevator callbacks and selects the active type-115 fog zone. */
+void sf_CaveLevelSetup(sint32 mode)
+{
+    struct SfClInfo { sint32 model_00; uint8 opaque04[32]; uint16 flags_24; uint8 opaque26[2]; sint32 w_28; uint8 opaque2C[32]; };
+    struct SfClModel { sint16 type_00; uint8 opaque02[18]; };
+    extern struct SfClInfo *sf_cave_info_80115CCC;
+    extern struct SfClModel *sf_cave_models_80116B98;
+    extern sint32 sf_cave_count_80116A5C;
+    extern sint16 sf_cave_state_80116A20;
+    extern void (*sf_cave_cb_80115C80)();
+    extern sint16 sf_cave_h_80149E38;
+    extern sint16 sf_cave_h_80149E3C;
+    extern sint32 sf_cave_data_80149D08;
+    extern void sf_cave_func_80092308(void *a, sint32 b);
+    extern void sf_cave_LevelObjectiveAdd(sint32 a, sint32 b);
+    extern void sf_cave_func_8001746C(void (*cb)());
+    extern void sf_cave_func_8002D2E8(void (*cb)());
+    extern void sf_cave_func_80024278(void (*cb)());
+    extern void sf_cave_func_8008BE90(void (*cb)());
+    extern void sf_cave_func_8002D2F8(sint32 id, sint32 type);
+    extern void sf_cave_song_801471D0();
+    extern void sf_cave_stop_80147A94();
+    extern void sf_cave_fog_80147AB8(sint16 id, sint32 type);
+    extern void sf_cave_noop_80147B3C();
+    extern void sf_cave_elev_80147B44();
+    sint32 i;
+    sint32 type;
+    sint32 on;
+    sint32 off;
+    sint32 id;
+    struct SfClInfo *info;
+
+    on = -1;
+    off = -1;
+    sf_cave_h_80149E38 = 1;
+    sf_cave_h_80149E3C = 0;
+    sf_cave_func_80092308(&sf_cave_data_80149D08, 0);
+    sf_cave_LevelObjectiveAdd(2, -1);
+    if (mode == 3) {
+        sf_cave_song_801471D0();
+    } else {
+        sf_cave_cb_80115C80 = sf_cave_song_801471D0;
+    }
+    sf_cave_func_8001746C(sf_cave_stop_80147A94);
+    sf_cave_func_8002D2E8(sf_cave_fog_80147AB8);
+    sf_cave_func_80024278(sf_cave_noop_80147B3C);
+    sf_cave_func_8008BE90(sf_cave_elev_80147B44);
+    for (i = 0; i < sf_cave_count_80116A5C; i++) {
+        if (i != 666) {
+            type = sf_cave_models_80116B98[sf_cave_info_80115CCC[i].model_00].type_00;
+        } else {
+            type = 666;
+        }
+        if (type == 115) {
+            if (sf_cave_info_80115CCC[i].w_28 == 1) {
+                on = i;
+            } else {
+                off = i;
+            }
+        }
+    }
+    if (on != -1 && off != -1) {
+        info = &sf_cave_info_80115CCC[(sint16)off];
+        if (!(info->flags_24 & 0x20)) {
+            id = on;
+        } else {
+            id = off;
+        }
+
+        sf_cave_func_8002D2F8(id, 115);
+        sf_cave_fog_80147AB8(id, 115);
+    }
+    sf_cave_state_80116A20 = 11;
+}
+
+/* CAVE 0x801477BC; authored name; CAVE level init: fog setup, counter reset, callback installation and per-object state for types 4, 28 and 12. */
+void sf_CaveLevelInit(sint32 mode)
+{
+    struct SfCiRt { uint8 flags_00; };
+    struct SfCiFog { uint8 opaque00[8]; uint8 b_08; uint8 b_09; };
+    struct SfCiObjective { uint8 opaque00[24]; sint32 w_18; };
+    struct SfCiInfo { sint32 model_00; uint8 opaque04[48]; struct SfCiRt *rt_34; uint8 opaque38[20]; };
+    struct SfCiModel { sint16 type_00; uint8 opaque02[18]; };
+    extern struct SfCiInfo *sf_cave_info_80115CCC;
+    extern struct SfCiModel *sf_cave_models_80116B98;
+    extern sint32 sf_cave_count_80116A5C;
+    extern sint16 sf_cave_state_80116A20;
+    extern void (*sf_cave_cb_80115C80)();
+    extern struct SfCiObjective *sf_cave_objective_8011699C;
+    extern sint16 sf_cave_h_80149E38;
+    extern sint16 sf_cave_h_80149E3C;
+    extern uint8 sf_cave_b_80149E40;
+    extern uint8 sf_cave_b_80149E44;
+    extern uint8 sf_cave_b_80149E48;
+    extern uint8 sf_cave_b_80149E4C;
+    extern sint32 sf_cave_data_80149CEC;
+    extern sint32 sf_cave_data_80149CF0;
+    extern sint32 sf_cave_data_80149D08;
+    extern struct SfCiFog *sf_cave_func_800CC7C4(void *a, void *b, sint32 c, sint32 d, sint32 e);
+    extern void sf_cave_func_80092308(void *a, sint32 b);
+    extern void sf_cave_LevelObjectiveAdd(sint32 a, sint32 b);
+    extern void sf_cave_func_8001746C(void (*cb)());
+    extern void sf_cave_func_8008DE18(void (*cb)());
+    extern void sf_cave_UseSetSwitchCallback(void (*cb)());
+    extern void sf_cave_func_8002D2C8(void (*cb)());
+    extern void sf_cave_func_8002D2D8(void (*cb)());
+    extern void sf_cave_func_8002D56C(void (*cb)());
+    extern void sf_cave_func_8008BE80(void (*cb)());
+    extern void sf_cave_func_8008BE90(void (*cb)());
+    extern void sf_cave_apply_80147238(struct SfCiRt *rt, sint32 mode);
+    extern void sf_cave_song_801471D0();
+    extern void sf_cave_cb_801471FC();
+    extern void sf_cave_cb_80147294();
+    extern void sf_cave_cb_801473BC();
+    extern void sf_cave_cb_801475F0();
+    extern void sf_cave_cb_80147668();
+    extern void sf_cave_cb_801476C4();
+    extern void sf_cave_cb_801476CC();
+    extern void sf_cave_cb_801476DC();
+    struct SfCiFog *fog;
+    struct SfCiRt *rt;
+    sint32 i;
+    sint32 type;
+
+    fog = sf_cave_func_800CC7C4(&sf_cave_data_80149CEC, &sf_cave_data_80149CF0, 6, 3, 0);
+    fog->b_08 = fog->b_09 = 16;
+    sf_cave_b_80149E40 = 0;
+    sf_cave_b_80149E44 = 0;
+    sf_cave_h_80149E38 = 1;
+    sf_cave_h_80149E3C = 0;
+    sf_cave_b_80149E48 = 0;
+    sf_cave_b_80149E4C = 0;
+    sf_cave_func_80092308(&sf_cave_data_80149D08, 0);
+    if (sf_cave_objective_8011699C->w_18 == 0) {
+        sf_cave_LevelObjectiveAdd(2, -1);
+    }
+    if (mode == 3) {
+        sf_cave_song_801471D0();
+    } else {
+        sf_cave_cb_80115C80 = sf_cave_song_801471D0;
+    }
+    sf_cave_func_8001746C(sf_cave_cb_801471FC);
+    sf_cave_func_8008DE18(sf_cave_cb_80147294);
+    sf_cave_UseSetSwitchCallback(sf_cave_cb_801473BC);
+    sf_cave_func_8002D2C8(sf_cave_cb_801475F0);
+    sf_cave_func_8002D2D8(sf_cave_cb_80147668);
+    sf_cave_func_8002D56C(sf_cave_cb_801476C4);
+    sf_cave_func_8008BE80(sf_cave_cb_801476CC);
+    sf_cave_func_8008BE90(sf_cave_cb_801476DC);
+    for (i = 0; i < sf_cave_count_80116A5C; i++) {
+        rt = sf_cave_info_80115CCC[i].rt_34;
+        if (i != 666) {
+            type = sf_cave_models_80116B98[sf_cave_info_80115CCC[i].model_00].type_00;
+        } else {
+            type = 666;
+        }
+        if (type == 4) {
+            sf_cave_b_80149E40++;
+            sf_cave_apply_80147238(rt, !(rt->flags_00 & 0x20));
+            if (rt->flags_00 & 0x20) {
+                sf_cave_b_80149E44++;
+            }
+        } else if (type == 28) {
+            sf_cave_apply_80147238(rt, !(rt->flags_00 & 0x10));
+            sf_cave_b_80149E48 = !(rt->flags_00 & 0x10);
+        } else if (type == 12) {
+            sf_cave_b_80149E4C = !(rt->flags_00 & 0x10);
+        }
+    }
+    sf_cave_state_80116A20 = 11;
+}
