@@ -416,3 +416,97 @@ void iDamageShowParticle(int32_t id, int32_t gobjp, int32_t kind, int32_t *pos, 
 #undef gobj
 #undef normal
 }
+
+/* 0x8001625C: sub_8001625C (retail inventory name; no MAP name applied). Letterbox reset: unless the radio flag is set or the game camera is in mode 11, switches the letterbox mode off (GameSysSetLetterBoxMode(0)). Reconstructed from the US retail executable. */
+void sub_8001625C(void)
+{
+    extern uint8_t gPlayerRadioFlag;
+    extern int32_t GameCameraGetMode(void);
+    extern void GameSysSetLetterBoxMode(int32_t mode);
+
+    if (gPlayerRadioFlag == 0 && GameCameraGetMode() != 11) {
+        GameSysSetLetterBoxMode(0);
+    }
+}
+
+/* 0x8002EAF8: sub_8002EAF8 (retail inventory name; no MAP name applied). Clears the off-axis terms m[0][1], m[2][1], m[1][0] and m[1][2] of the object frame matrix and renormalises it in place (MatrixNormal_0). Reconstructed from the US retail executable. */
+void sub_8002EAF8(uint8_t *gobj)
+{
+    int16_t *m;
+
+    m = *(int16_t **)(*(uint8_t **)(gobj + 8) + 12);
+    m[1] = 0;
+    m[7] = 0;
+    m[3] = 0;
+    m[5] = 0;
+    MatrixNormal_0(m, m);
+}
+
+/* 0x8002F568: sub_8002F568 (retail inventory name; no MAP name applied). Resets a block of small-data state: -1 / 0xFFFF markers, three cleared words, sniper mode off and a set byte flag. Reconstructed from the US retail executable. */
+void sub_8002F568(void)
+{
+    extern int32_t SfWord_8011664C;
+    extern uint16_t SfHalf_80115E98;
+    extern int32_t SfWord_80116648;
+    extern int32_t SfWord_80116650;
+    extern int32_t SfWord_80116654;
+    extern uint8_t SfByte_80116925;
+
+    SfWord_8011664C = -1;
+    SfHalf_80115E98 = 0xFFFF;
+    SfWord_80116648 = 0;
+    SfWord_80116650 = 0;
+    SfWord_80116654 = 0;
+    gSniperMode = 0;
+    SfByte_80116925 = 1;
+}
+
+/* 0x8002F598: sub_8002F598 (retail inventory name; no MAP name applied). Returns the highest set bit index (2..0) of the small-data mask word 0x80116654, or -1 when none of the low three bits is set. Reconstructed from the US retail executable. */
+int32_t sub_8002F598(void)
+{
+    extern int32_t SfWord_80116654;
+    int32_t i;
+
+    i = 2;
+    while (!((SfWord_80116654 >> i) & 1)) {
+        i--;
+        if (i < 0) {
+            break;
+        }
+    }
+    return i;
+}
+
+/* 0x80031918: sub_80031918 (retail inventory name; no MAP name applied). Resets a targeting record (called twice by TargetCalcProb): index -1, cleared flags/counters, 0x80000000 sentinel and the current gExeTick. Reconstructed from the US retail executable. */
+void sub_80031918(uint8_t *obj)
+{
+    extern int32_t gExeTick;
+    int32_t tick;
+
+    tick = gExeTick;
+    *(int16_t *)(obj + 188) = -1;
+    obj[200] = 0;
+    *(int32_t *)(obj + 196) = 0;
+    *(int32_t *)(obj + 192) = 0;
+    *(int16_t *)(obj + 88) = 0;
+    *(int32_t *)(obj + 164) = 0;
+    *(uint32_t *)(obj + 168) = 0x80000000u;
+    *(int32_t *)(obj + 204) = tick;
+}
+
+/* 0x8006D6E0: sub_8006D6E0 (retail inventory name; no MAP name applied). Queues an excite song: stores the channel and song id, clears the played flag, sets a 60-tick delay and records gSystemTick (called by WHOUSE with 0, 0x18). Reconstructed from the US retail executable. */
+void sub_8006D6E0(int32_t channel, int32_t song)
+{
+    extern int32_t SfSoundExciteSongChannel;
+    extern int32_t SfSoundExciteSongId;
+    extern uint8_t SfByte_80116818;
+    extern int32_t SfWord_8011680C;
+    extern int32_t SfWord_80116808;
+    extern int32_t gSystemTick;
+
+    SfSoundExciteSongChannel = channel;
+    SfSoundExciteSongId = song;
+    SfByte_80116818 = 0;
+    SfWord_8011680C = 60;
+    SfWord_80116808 = gSystemTick;
+}

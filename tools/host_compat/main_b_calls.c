@@ -631,7 +631,6 @@ uint8_t SfByte_80116B7C;
 int32_t SfWord_80127DA0;
 void sub_80046A74(void *obj, int32_t arg) { (void)obj; (void)arg; main_b_calls++; }
 void sub_80024190(int32_t on) { (void)on; main_b_calls++; }
-void sub_80031918(void *target) { (void)target; main_b_calls++; }
 
 /* Round 35 stand-ins */
 #ifdef SF_PROTOTYPE_19981111
@@ -851,3 +850,11 @@ void sub_800520B0(void *particle, void *pos, void *edge, void *center, int32_t p
 int32_t sub_80052448(int32_t extent) { main_b_calls++; return extent; }
 void ParticleGlassPaneCeiling(int32_t id, int32_t gobjId, void *min, void *max) { (void)id; (void)gobjId; (void)min; (void)max; main_b_calls++; }
 void ParticleGlassPoint(int32_t id, int32_t gobjId, void *point) { (void)id; (void)gobjId; (void)point; main_b_calls++; }
+int32_t SfWord_80116648;
+int32_t SfWord_8011664C;
+int32_t SfWord_80116650;
+int32_t SfWord_80116654;
+uint8_t SfByte_80116925;
+int32_t SfWord_80116808;
+int32_t SfWord_8011680C;
+uint8_t SfByte_80116818;
