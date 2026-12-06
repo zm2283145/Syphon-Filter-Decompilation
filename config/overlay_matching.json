@@ -143,6 +143,72 @@
             ]
           },
           {
+            "name": "MovieGetStreamFrame",
+            "guest_name": "sf_MovieGetStreamFrame",
+            "address": "0x8013dbd0",
+            "size": 528,
+            "target_sha256": "2716671029e79c9e3e64ba451e41ce94950d8be2246655f15538005edd2b4bcd",
+            "native_source": "src/recovered/overlay_movie_counterparts.c",
+            "native_body_sha256": "e5f27a712bdca85640f970890ebcf9e9bd9ec010c8d9b11b153dceee5367a1c3",
+            "guest_source": "src/xport/overlays/movie/counterparts.c",
+            "guest_body_sha256": "98138b804a964e8f80117febc9a874125763d0f7ccc0b73654217b7f06677894",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [
+              "--expand-div"
+            ],
+            "global_symbols": [
+              {
+                "name": "sf_movie_file",
+                "address": "0x801419e0",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_movie_stream_end",
+                "address": "0x801419ec",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_movie_flag_80141A28",
+                "address": "0x80141a28",
+                "size": 1,
+                "access_width": 1
+              },
+              {
+                "name": "sf_movie_flag_80141A2B",
+                "address": "0x80141a2b",
+                "size": 1,
+                "access_width": 1
+              },
+              {
+                "name": "sf_movie_current_frame",
+                "address": "0x80141a24",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_movie_last_frame",
+                "address": "0x80141a34",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_movie_previous_frame",
+                "address": "0x80141a38",
+                "size": 4,
+                "access_width": 4
+              }
+            ],
+            "external_functions": [
+              {
+                "name": "StGetNext",
+                "address": "0x800f0a54"
+              }
+            ]
+          },
+          {
             "name": "MovieDecodeFrame",
             "guest_name": "sf_MovieDecodeFrame",
             "address": "0x8013dde0",
@@ -6169,6 +6235,48 @@
               {
                 "name": "sf_ObjectBigExplosionFX",
                 "address": "0x8002a9a8"
+              }
+            ]
+          },
+          {
+            "name": "BaseextObjectAction",
+            "guest_name": "sf_BaseextObjectAction",
+            "address": "0x8014731c",
+            "size": 520,
+            "target_sha256": "dd5833d98b5bc649cc7f4903dae81962f031a20e969cd1207816c37861618922",
+            "native_source": "src/recovered/overlay_baseext_counterparts.c",
+            "native_body_sha256": "93f84d3cbf8778963f152c22fb09a9f6791c35b14dc85867be60b700755da295",
+            "guest_source": "src/xport/overlays/baseext/counterparts.c",
+            "guest_body_sha256": "0ccf5b3db310f9310987a4f33a0206e770257292ee38dacf5c8415f40db354b0",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "gameObjectsInfo",
+                "address": "0x80115ccc",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "gameObjectsModelInfo",
+                "address": "0x80116b98",
+                "size": 4,
+                "access_width": 4
+              }
+            ],
+            "external_functions": [
+              {
+                "name": "ObjectMatchToRefID",
+                "address": "0x8002a634"
+              },
+              {
+                "name": "BaseextDetonateLinked",
+                "address": "0x801472a0"
+              },
+              {
+                "name": "DamageGOBJ",
+                "address": "0x80069cb0"
               }
             ]
           },

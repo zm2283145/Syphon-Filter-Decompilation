@@ -263,3 +263,51 @@ sint32 sf_EGSMovieWaitTillFinishDrawFrame(void)
     }
     return 0;
 }
+
+/* MOVIE 0x8013DBD0; authored name (header call boundary MovieGetStreamFrame); prototype static func_80137D80 (next stream frame). Needs the reviewed --expand-div (divu trap). */
+sint32 sf_MovieGetStreamFrame(uint32 **frame, sint32 *size)
+{
+    struct SfMovieStHeader { uint16 id; uint16 type; uint16 sectorOffset; uint16 sectorCount; uint32 frame; uint32 frameSize; uint16 width; uint16 height; };
+    extern uint32 sf_movie_current_frame;
+    extern uint32 sf_movie_last_frame;
+    extern uint32 sf_movie_previous_frame;
+    extern sint32 StGetNext(uint32 **addr, sint32 *header);
+    uint32 limit = 300000;
+    uint32 tries;
+    sint32 ret;
+    uint32 f;
+
+    if (sf_movie_previous_frame == sf_movie_last_frame && !sf_movie_flag_80141A28) {
+        sf_movie_flag_80141A2B = 1;
+    }
+    if (sf_movie_flag_80141A2B) {
+        f = 0;
+    } else {
+        ret = 1;
+        tries = 0;
+        do {
+        } while (tries++ < limit && (ret = StGetNext(frame, size)) == 1);
+        if (ret == 1 || (*(struct SfMovieStHeader **)size)->type != 0x8001 || (*(struct SfMovieStHeader **)size)->sectorOffset != 0) {
+            sf_movie_flag_80141A2B = 1;
+        }
+        if (sf_movie_flag_80141A2B) {
+            f = 0;
+        } else {
+            if (!sf_movie_flag_80141A28) {
+                uint32 g = (*(struct SfMovieStHeader **)size)->frame;
+
+                if (sf_movie_last_frame < g || sf_movie_previous_frame >= g) {
+                    sf_movie_flag_80141A2B = 1;
+                }
+            } else if (sf_movie_stream_end > 0) {
+                sf_movie_last_frame = sf_movie_stream_end;
+            } else {
+                sf_movie_last_frame = ((uint32 *)sf_movie_file)[1] / ((*(struct SfMovieStHeader **)size)->sectorCount << 11);
+            }
+            f = sf_movie_flag_80141A2B ? 0 : (*(struct SfMovieStHeader **)size)->frame;
+        }
+    }
+    sf_movie_previous_frame = f;
+    sf_movie_current_frame = f;
+    return 0;
+}
