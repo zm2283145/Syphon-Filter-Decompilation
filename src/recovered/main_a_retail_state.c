@@ -319,12 +319,6 @@ void FriendlyInit(void)
 {
     (void)sf_draft_call(0x80087B10u, 0u, 0);
 }
-int32_t JoystickGobjIsInPureStrafe(void * a0)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    return (int32_t)(uintptr_t)sf_draft_call(0x8003559Cu, 1u, args);
-}
 void GobjLOSLoop(void * a0, int32_t a1, int32_t a2)
 {
     uint32_t args[3];

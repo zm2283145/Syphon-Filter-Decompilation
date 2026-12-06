@@ -510,3 +510,114 @@ void sub_8006D6E0(int32_t channel, int32_t song)
     SfWord_8011680C = 60;
     SfWord_80116808 = gSystemTick;
 }
+
+/* 0x80014D24: sub_80014D24 (retail inventory name). Sets the level number (gSysInfo[0]), forcing 0 when it is 21 or more, after clearing byte 0x801163B1 and calling SysHalt(4). Reconstructed from the US retail executable. */
+void sub_80014D24(uint32_t level)
+{
+    extern uint16_t gSysInfo[];
+    extern uint8_t SfByte_801163B1;
+    extern void SysHalt(int32_t code);
+
+    if (level >= 21) {
+        level = 0;
+    }
+    SfByte_801163B1 = 0;
+    SysHalt(4);
+    gSysInfo[0] = level;
+}
+
+/* 0x80016A14: ValidateHMD (SF2/SF3 SYPHON.MAP name ValidateHMD, already bound at this address). Nonzero when the level object has a runtime whose word 12 (HMD) is set. Reconstructed from the US retail executable. */
+uint8_t ValidateHMD(int32_t id)
+{
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+    uint8_t *runtime;
+
+    runtime = *(uint8_t **)((uint8_t *)&gameObjectsInfo[id] + 52);
+    return runtime != 0 && *(int32_t *)(runtime + 12) != 0;
+}
+
+/* 0x80017844: sub_80017844 (retail inventory name). One-shot restart request: sets the small-data latch, deletes the bomb marker, resets the interface mode and queues LevelDoRestart through sub_800CA780(1, 8, LevelDoRestart). Reconstructed from the US retail executable. */
+void sub_80017844(void)
+{
+    extern uint8_t SfByte_80115CCA;
+    extern void InterfaceDeleteBomb(void);
+    extern void InterfaceSetMode(int32_t mode);
+    extern void LevelDoRestart(void);
+    extern void sub_800CA780(int32_t a, int32_t b, void (*callback)(void));
+
+    if (SfByte_80115CCA == 0) {
+        SfByte_80115CCA = 1;
+        InterfaceDeleteBomb();
+        InterfaceSetMode(0);
+        sub_800CA780(1, 8, LevelDoRestart);
+    }
+}
+
+/* 0x8002E344: sub_8002E344 (retail inventory name). Clears object flag bit 1, hides its fire particle (ParticleFireHide on the object id) and calls sub_8002AFB4. Reconstructed from the US retail executable. */
+void sub_8002E344(uint8_t *obj)
+{
+    extern void ParticleFireHide(int32_t id);
+    extern void sub_8002AFB4(uint8_t *obj);
+
+    if (obj[0] & 2) {
+        obj[0] &= ~2;
+        ParticleFireHide(*(int16_t *)(obj + 2));
+        sub_8002AFB4(obj);
+    }
+}
+
+/* 0x80034734: sub_80034734 (retail inventory name). Clears joystick bindings 9..15 of one pad in mJoyBtnInfo. Reconstructed from the US retail executable. */
+void sub_80034734(int32_t pad)
+{
+    uint32_t i;
+    uint8_t *binding;
+
+    for (i = 9; i < 16; i++) {
+        binding = (uint8_t *)&mJoyBtnInfo[pad][i];
+        *(int32_t *)(binding + 0) = 0;
+        *(int32_t *)(binding + 4) = 0;
+        binding[8] = 0;
+        *(int32_t *)(binding + 12) = 0;
+        *(int16_t *)(binding + 20) = 0;
+    }
+}
+
+/* 0x8006C0E8: sub_8006C0E8 (retail inventory name). Plays song handle SfSongHandles[song] with PlaySoundVolPan and halfword volume, pan and pitch. Reconstructed from the US retail executable. */
+void sub_8006C0E8(int32_t song, int16_t vol, int16_t pan, int16_t pitch)
+{
+    extern int32_t SfSongHandles[];
+    extern void PlaySoundVolPan(int32_t handle, int32_t vol, int32_t pan, int32_t pitch);
+
+    PlaySoundVolPan(SfSongHandles[song], vol, pan, pitch);
+}
+
+/* 0x80020B70: sub_80020B70 (retail inventory name). Takes an entry from sub_800208F4, unlinks it from the list at 0x80119398 with EGSListRemove and marks its first word -1; returns 1, or 0 when none is available. Reconstructed from the US retail executable. */
+int32_t sub_80020B70(void)
+{
+    extern int32_t **sub_800208F4(void);
+    extern uint32_t SfData_80119398[];
+    int32_t **node;
+
+    node = sub_800208F4();
+    if (node == 0) {
+        return 0;
+    }
+    EGSListRemove(SfData_80119398, (uint32_t)(uintptr_t)node);
+    **node = -1;
+    return 1;
+}
+
+/* 0x8003559C: JoystickGobjIsInPureStrafe (prototype/SIPHON.MAP name already bound at this address). Nonzero when the object is the joystick-controlled one, the joystick control mode is not 5 and word 0x8010BCA0 is 2 or 3. Reconstructed from the US retail executable. */
+int32_t JoystickGobjIsInPureStrafe(uint8_t *gobj)
+{
+    extern int32_t gCASJoystickGobjID;
+    extern int32_t SfWord_8010BCA0;
+
+    if (*(int16_t *)(gobj + 2) != gCASJoystickGobjID) {
+        return 0;
+    }
+    if (sf_joystick_control.mode == 5) {
+        return 0;
+    }
+    return (uint32_t)(SfWord_8010BCA0 - 2) < 2;
+}
