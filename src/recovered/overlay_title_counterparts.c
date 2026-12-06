@@ -440,6 +440,94 @@ void TitleBuildMenu(void)
     sf_title_new_menu_8014B468 = 0;
 }
 
+/* TITLE 0x80147A70; authored name; prototype func_80142324 (memory-card screen shutdown). MemCardStop is PsyQ LIBMCRD code placed in MOVIE.OVL (called, not credited). */
+void TitleCardShutdown(void)
+{
+    extern uint32 sf_title_gTextCamera;
+    extern uint32 sf_title_gInterfaceWindow;
+    extern uint32 sf_title_poly_8014B064[];
+    extern uint32 sf_title_bkgd_8014B5A8[];
+    extern sint32 sf_title_card_state_8014A818;
+    extern uint8 sf_title_window_8014A810;
+    extern uint8 sf_title_window_8014A811;
+    extern void sf_title_MemCardStop(void);
+    extern sint32 sf_title_EGSDisplayDeletePoly(uint32 view, uint32 *poly);
+    extern sint32 sf_title_InterfaceSetMode(sint32 mode);
+    extern void TextRemoveWindowNow(sint32 window);
+
+    sf_title_MemCardStop();
+    sf_title_card_state_8014A818 = 8;
+    sf_title_EGSDisplayDeletePoly(sf_title_gTextCamera, sf_title_poly_8014B064);
+    sf_title_InterfaceSetMode(0);
+    TextRemoveWindowNow(sf_title_window_8014A810);
+    TextRemoveWindowNow(sf_title_window_8014A811);
+    EGSDisplayPacketAreaFree();
+    if (sf_title_bkgd_8014B5A8[0] != 0) {
+        sf_title_EGSDisplayDeletePoly(sf_title_gInterfaceWindow, sf_title_bkgd_8014B5A8);
+    }
+}
+
+/* TITLE 0x80147D78; authored name; prototype func_80142600 (format-card confirmation). MemCardSync/MemCardFormat are PsyQ LIBMCRD code placed in MOVIE.OVL (called, not credited). */
+void TitleFormatCardConfirm(sint32 yes)
+{
+    extern sint16 sf_title_card_tail_8014A814;
+    extern sint16 sf_title_card_head_8014A816;
+    extern sint32 sf_title_card_state_8014A818;
+    extern sint32 sf_title_card_ops_8014A928[10];
+    extern sint32 sf_title_MemCardSync(sint32 mode, sint32 *cmd, sint32 *result);
+    extern sint32 sf_title_MemCardFormat(sint32 channel);
+    extern sint32 sf_title_func_80148070(sint32 result);
+    extern void sf_title_func_80148230(sint32 op);
+
+    if (yes) {
+        sf_title_MemCardSync(0, 0, 0);
+        if (sf_title_func_80148070(sf_title_MemCardFormat(0))) {
+            sf_title_card_state_8014A818 = 5;
+            sf_title_func_80148230(sf_title_card_tail_8014A814 < sf_title_card_head_8014A816 ? sf_title_card_ops_8014A928[sf_title_card_tail_8014A814] : 9);
+        }
+    }
+}
+
+/* TITLE 0x80147E00; authored name; prototype func_80142688 (create-save-file confirmation). MemCardSync/MemCardCreateFile/MemCardWriteFile are PsyQ LIBMCRD code placed in MOVIE.OVL (called, not credited). */
+void TitleCreateCardFileConfirm(sint32 yes)
+{
+    extern sint16 sf_title_card_tail_8014A814;
+    extern sint16 sf_title_card_head_8014A816;
+    extern sint32 sf_title_card_state_8014A818;
+    extern sint32 sf_title_card_ops_8014A928[10];
+    extern char sf_title_save_name_80146D10[];
+    extern uint8 sf_title_file_header_801469A4[];
+    extern sint32 sf_title_slot_levels_8014B470[10];
+    extern sint16 sf_title_last_slot_8014B498;
+    extern sint16 sf_title_last_slot2_8014B49A;
+    extern sint32 sf_title_MemCardSync(sint32 mode, sint32 *cmd, sint32 *result);
+    extern sint32 sf_title_MemCardCreateFile(sint32 channel, char *name, sint32 blocks);
+    extern sint32 sf_title_MemCardWriteFile(sint32 channel, char *name, uint8 *data, sint32 offset, sint32 bytes);
+    extern sint32 sf_title_func_80148070(sint32 result);
+    extern void sf_title_func_80148230(sint32 op);
+    extern void sf_title_func_80147C08(void);
+    sint32 i;
+
+    if (yes) {
+        sf_title_MemCardSync(0, 0, 0);
+        if (sf_title_func_80148070(sf_title_MemCardCreateFile(0, sf_title_save_name_80146D10, 1))) {
+            sf_title_card_state_8014A818 = 0;
+            sf_title_MemCardWriteFile(0, sf_title_save_name_80146D10, sf_title_file_header_801469A4, 0, 0x280);
+            for (i = 0; i < 5; i++) {
+                sf_title_slot_levels_8014B470[i] = 0;
+                sf_title_slot_levels_8014B470[i + 5] = 0;
+            }
+            sf_title_last_slot_8014B498 = 0;
+            sf_title_last_slot2_8014B49A = 0;
+            TitleBuildSlotMenu();
+            sf_title_MemCardSync(0, 0, 0);
+            sf_title_func_80148230(sf_title_card_tail_8014A814 < sf_title_card_head_8014A816 ? sf_title_card_ops_8014A928[sf_title_card_tail_8014A814] : 9);
+        }
+    } else {
+        sf_title_func_80147C08();
+    }
+}
+
 #else
 typedef int sf_overlay_title_counterparts_ps1_only;
 #endif

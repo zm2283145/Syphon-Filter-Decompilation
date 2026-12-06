@@ -165,18 +165,26 @@ The other retail versions retain their independent main-executable category.
 | MENU | Supported partition | 31,912 | 4,576 | 0 |
 | TITLE | Supported partition | 13,972 | 6,452 | 0 |
 | LEVSPEC | Supported partition | 2,616 | 1,624 | 0 |
-| BASEEXT | Partial minimum | 84 | 16 | 21,568 |
+| BASEEXT | Supported partition | 15,756 | 5,912 | 0 |
 | CATACOMB | Partial minimum | 68 | 4 | 5,724 |
-| CAVE | Partial minimum | 368 | 2 | 14,030 |
+| CAVE | Supported partition | 11,220 | 3,180 | 0 |
 | CHOPPER | Partial minimum | 148 | 28 | 21,808 |
-| MUSEUM | Partial minimum | 136 | 2 | 5,758 |
+| MUSEUM | Supported partition | 4,620 | 1,276 | 0 |
 | MUSEUM2 | Partial minimum | 224 | 1 | 5,663 |
-| PARK | Partial minimum | 124 | 78 | 14,110 |
+| PARK | Supported partition | 8,608 | 5,704 | 0 |
 | PARK2 | Partial minimum | 408 | 5 | 22,747 |
-| SUBWAY | Partial minimum | 112 | 10 | 13,406 |
+| SUBWAY | Supported partition | 11,188 | 2,340 | 0 |
 | SUBWAY2 | Partial minimum | 276 | 10 | 4,482 |
 | SUBWAY3 | Partial minimum | 176 | 12 | 9,704 |
 | WHOUSE | Partial minimum | 84 | 8 | 8,076 |
+
+Level banks are promoted one at a time from a partial minimum to a whole-.text partition (BASEEXT first,
+round 3): Code is the interval between the `.rdata` and `.data` sections that `config/overlay_data.json` already
+records for the bank, and the bank's `evidence.text_partition` records the checks: every word decodes, the
+interval splits into routines that each end in `jr ra` plus its delay slot with no data or padding words
+between them, the first routine starts with a stack prologue, and every `j`/`jal` target lies in MAIN
+`.text`, the bank's own `.text` or the co-resident INIT bank (LevelCreateGOBJ, PathSetupEX). The prefix and
+suffix stay Data; unrecovered routines stay provisional range placeholders, not a function census.
 
 The Data column above is the original scope inventory. The data partition is now owned by
 `config/overlay_data.json` (id word + `.rdata`, `.data`, excluded zero BSS tail per overlay;
