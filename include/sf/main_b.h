@@ -358,7 +358,7 @@ extern uint8_t gIsStreamingFlag;
 void GsSetView2(void *view);
 void GsClearOt(int32_t a, int32_t b, void *ot);
 void *EGSMemMalloc(int32_t size);
-void EGSFileStreamPause(int32_t pause);
+int32_t EGSFileStreamPause(int32_t pause); /* retail returns 0 or the stream error 37 */
 int32_t fileSetCdLocation(SfFileR *file);
 uint16_t *EGSDisplayGetSectorLightArray(int32_t sector);
 int32_t EGSMath_VectorScaleDownByPowerOf2(const int32_t *input, int32_t shift, int32_t *output);

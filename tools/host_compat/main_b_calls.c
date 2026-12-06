@@ -275,7 +275,10 @@ void GsSetView2(void *view) { (void)view; main_b_calls++; }
 void GsClearOt(int32_t a, int32_t b, void *ot) { (void)a; (void)b; (void)ot; main_b_calls++; }
 void *EGSMemMalloc(int32_t size) { (void)size; main_b_calls++; return 0; }
 int32_t EGSFileClose(uint32_t *file) { (void)file; main_b_calls++; return 0; }
-void EGSFileStreamPause(int32_t pause) { (void)pause; main_b_calls++; }
+/* Host contract for EGSFileStreamPause (0x800DF6EC): the exact retail body in src/recovered/claude_publisher.c is
+ * PS1-only (it stores three never-written stack bytes into the stream file); the host keeps this counting stub that
+ * reports success (0), as the host callers always assumed (sfEGSFileStreamPauseStatus). */
+int32_t EGSFileStreamPause(int32_t pause) { (void)pause; main_b_calls++; return 0; }
 int32_t EGSFileOpen(const char *name, uint32_t *file) { (void)name; (void)file; main_b_calls++; return 1; }
 int32_t EGSFileRead(SfFileR *file, void *buffer, uint32_t size, uint32_t *read) { (void)file; (void)buffer; (void)size; if (read) *read = 0; main_b_calls++; return 1; }
 extern const char SfEgsHogSourceName[];

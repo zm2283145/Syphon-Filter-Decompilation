@@ -54,7 +54,7 @@ extern void EnterCriticalSection(void);
 extern void ExitCriticalSection(void);
 extern void ChangeClearPAD(sint32 value);
 extern void StSetMask(sint32 mask, sint32 start, sint32 end);
-extern void EGSFileStreamPause(sint32 pause);
+extern sint32 EGSFileStreamPause(sint32 pause);
 extern void StUnSetRing(void);
 /* EGSFileClose: declared by sf/main_b.h (MAIN). */
 extern void MovieMdecOut(uint32 *buffer, sint32 size);

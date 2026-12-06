@@ -957,3 +957,60 @@ uint32_t StreamRequest(uint32_t sector, uint32_t length, uint32_t buffer, uint8_
     return (uint32_t)SF_SR_U(entry);
 #undef SF_SR_U
 }
+
+/* 0x800DF6EC: EGSFileStreamPause (prototype MAP name). Stops the periodic stream-ready and end-of-stream counter
+ * callbacks, clears the streaming flag, runs and clears the end-of-stream callback, then issues CdlPause (1) or
+ * CdlSetloc-style command 14 with param[0] = 0x80 up to ten times; on failure reports stream error 37 through
+ * sub_800DF43C and returns 37, else stores three bytes of its never-written local `loc` into the stream file's
+ * position bytes 12..14 (retail reads uninitialised stack here), clears the stream file and returns 0.
+ * PS1-only: the host keeps the counting stub in tools/host_compat/main_b_calls.c (host contract: returns 0), so no
+ * host compiler ever sees the uninitialised read. Exact body first found by main-b (resume 2026-12-03). */
+#ifdef SF_PS1_MATCHING
+int32_t EGSFileStreamPause(int32_t pause)
+{
+    uint8_t loc[8];
+    uint8_t param[8];
+    int ok = 0;
+    int i;
+    uint8_t cmd;
+    uint8_t *arg;
+
+    param[0] = 0x80;
+    if (!gIsStreamingFlag)
+        return 0;
+    if (gCheckStreamReadyCallbackID)
+        EGSDeviceCounterUnsetPeriodicCallback((int32_t *)gCheckStreamReadyCallbackID);
+    gCheckStreamReadyCallbackID = 0;
+    if (gCheckEndOfStreamCallbackID)
+        EGSDeviceCounterUnsetPeriodicCallback((int32_t *)gCheckEndOfStreamCallbackID);
+    gCheckEndOfStreamCallbackID = 0;
+    if (!gIsStreamingFlag)
+        return 0;
+    gIsStreamingFlag = 0;
+    if (gEndOfStreamCallback)
+        ((void (*)(void))gEndOfStreamCallback)();
+    gEndOfStreamCallback = 0;
+    i = 0;
+    while (ok == 0) {
+        if (++i > 10)
+            break;
+        if ((uint8_t)pause == 1u) {
+            cmd = 9;
+            arg = 0;
+        } else {
+            cmd = 14;
+            arg = param;
+        }
+        ok = CdControl(cmd, arg, 0);
+    }
+    if (!ok) {
+        sub_800DF43C(37);
+        return 37;
+    }
+    ((uint8_t *)gStreamFilePointer)[12] = loc[0];
+    ((uint8_t *)gStreamFilePointer)[13] = loc[1];
+    ((uint8_t *)gStreamFilePointer)[14] = loc[2];
+    gStreamFilePointer = 0;
+    return 0;
+}
+#endif
