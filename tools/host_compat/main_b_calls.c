@@ -414,7 +414,6 @@ void EGSDisplaySectorLight(uint32_t sector, int32_t light, uint8_t on) { (void)s
 void EGSDisplayKillAnimatedLight(uint32_t sector, int32_t light) { (void)sector; (void)light; main_b_calls++; }
 const int32_t SfCollisionZeroQuad[4] = { 0, 0, 0, 0 };
 void sub_8006FC48(uint8_t *gobj) { (void)gobj; main_b_calls++; }
-void sub_800834D8(void) { main_b_calls++; }
 void GsSortClear(int32_t red, int32_t green, int32_t blue, void *ot) { (void)red; (void)green; (void)blue; (void)ot; main_b_calls++; }
 uint8_t SfParticleFloorCounts[21];
 int16_t SfParticleFloorHeights[21][7];
@@ -556,7 +555,6 @@ int16_t gMovieInfo[12];
 uint8_t SfByte_8011691C;
 int16_t SfHalf_80116384[64];
 void sub_80019954(SfAddress camera) { (void)camera; main_b_calls++; }
-void sub_80082E40(void) { main_b_calls++; }
 void sub_8002F5D8(int32_t mode) { (void)mode; main_b_calls++; }
 void sub_8002F804(void) { main_b_calls++; }
 void sub_8004FBA0(int32_t owner, int32_t *position, int32_t radius, uint32_t color, int32_t a4, int32_t a5, int32_t a6)
@@ -737,7 +735,6 @@ uint32_t sub_8008507C(uint8_t *window, char *str, int32_t ticks, void *sprites, 
     return 0xFFFFu;
 }
 void sub_8001748C(int32_t movie) { (void)movie; main_b_calls++; }
-void sub_80040294(void) { main_b_calls++; }
 
 /* Round 35 stand-in kept last: earlier helpers use 'bone' as a parameter name. */
 uint8_t bone[4][4];
@@ -800,9 +797,6 @@ int32_t SfData_80116660[1];
 
 /* Round 58 stand-ins */
 const char SfPickupSourceFile[11] = "s/pickup.c";
-uint8_t sub_800454C4(int32_t weapon) { (void)weapon; main_b_calls++; return 0; }
-void sub_8008B82C(char *buffer, int32_t count, int32_t item) { (void)buffer; (void)count; (void)item; main_b_calls++; }
-void sub_8008B8B0(char *buffer) { (void)buffer; main_b_calls++; }
 void sub_8008CD00(char *buffer, int32_t item) { (void)buffer; (void)item; main_b_calls++; }
 void sub_8008CB5C(int32_t id) { (void)id; main_b_calls++; }
 
@@ -915,3 +909,14 @@ int32_t DamageRadius(int32_t id, void *pos, int32_t damage, int32_t inner, int32
 void SfOvlEntry_8014FD78(uint8_t *obj, int32_t type) { (void)obj; (void)type; main_b_calls++; }
 uint32_t SfWord_8010C5F8;
 void sub_800C1B54(int32_t channel) { (void)channel; main_b_calls++; }
+void SfOvlEntry_801502F0(uint8_t *obj) { (void)obj; main_b_calls++; }
+int32_t SfWord_80116640;
+const char *SfWord_80116158 = "";
+const char *SfWord_8011614C = "";
+uint8_t SfByte_80116024;
+int32_t SfWord_801167F0;
+int32_t SfWord_801167F4;
+int32_t SfWord_801167F8;
+uint8_t SfByte_80116778;
+int16_t SfHalf_8010CB1C[4];
+void sub_80086830(void) { main_b_calls++; }
