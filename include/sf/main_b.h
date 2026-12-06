@@ -56,7 +56,7 @@ typedef struct SfFrameMatrixNode {
 
 SF_API int32_t EGSFrameSetRotationMatrix(SfFrame *frame, SfMatrix32 *reference, SfMatrix32 *matrix);
 SF_API int32_t EGSFrameSetMatrix(SfFrame *frame, SfMatrix32 *reference, SfMatrix32 *matrix);
-void SoundSeqCallback(int32_t a, int32_t b, int32_t c);
+int32_t SoundSeqCallback(int16_t access, int16_t seq, int16_t data);
 void EGSFaceListInit(void *list, int32_t count);
 void EGSDisplayPacketAreaFree(void);
 
@@ -519,7 +519,7 @@ extern int32_t gGlobalFrameCounter;
 extern uint32_t gSystemCounter;
 extern int32_t gLastFrameCount;
 extern uint32_t gFrameTicks[100];
-void EGSDisplayDraw(void);
+int32_t EGSDisplayDraw(void);
 void EGSDeviceRender(void);
 int32_t EGSDisplayProjectionAngleToDistance(int32_t angle, int32_t *distance);
 typedef struct SfVec4 { int32_t v[4]; } SfVec4; /* authored 16-byte vector view */
@@ -871,7 +871,7 @@ int16_t GetSoundVol(void *block, int16_t index, int16_t which);
 int16_t GetSoundVolByID(int32_t id, int16_t index, int16_t which);
 int16_t GetSoundVolByNum(uint32_t bank, int16_t index, int16_t which);
 void SetSoundVol(int32_t, int32_t, int32_t, int32_t, int32_t);
-void SetSoundPan(int32_t, int32_t, int32_t, int32_t, int32_t);
+void SetSoundPan(int32_t, int16_t, int16_t, int16_t, int16_t);
 void SetSoundVolByID(int32_t id, int16_t sound, int16_t value, int16_t duration, int16_t mode);
 void SetSoundVolByNum(uint32_t bank, int16_t sound, int16_t value, int16_t duration, int16_t mode);
 void SetSoundPanByID(int32_t id, int16_t sound, int16_t value, int16_t duration, int16_t mode);
@@ -985,4 +985,63 @@ static inline int32_t sfModulusAbs(int32_t value)
     return value < 0 ? (int32_t)(0u - (uint32_t)value) : value;
 }
 #endif
+
+/* Small helpers that US retail inlined into their callers (gcc 2.7.2 auto-inlining): the collision-box owner and
+ * face bit helpers of iCobjHandleCollisionBox_RegisterBox and the settled test of TGTObjDispatch. They live here
+ * because the matching build compiles each routine alone with this header. */
+static inline void SfCobjBitSet(void *base, int32_t n)
+{
+    uint8_t *p = (uint8_t *)base;
+    int32_t b = n;
+    int32_t w;
+    uint32_t m;
+
+    if ((uint32_t)(uintptr_t)p & 3) {
+        b = n + ((uint32_t)(uintptr_t)p & 3) * 8;
+        p = (uint8_t *)(uintptr_t)((uint32_t)(uintptr_t)p & ~3);
+    }
+    w = b >> 5;
+    m = 1 << (b & 0x1F);
+    ((uint32_t *)p)[w] |= m;
+}
+static inline void SfCobjBitClear(void *base, int32_t n)
+{
+    uint8_t *p = (uint8_t *)base;
+    int32_t b = n;
+    int32_t w;
+    uint32_t m;
+
+    if ((uint32_t)(uintptr_t)p & 3) {
+        b = n + ((uint32_t)(uintptr_t)p & 3) * 8;
+        p = (uint8_t *)(uintptr_t)((uint32_t)(uintptr_t)p & ~3);
+    }
+    w = b >> 5;
+    m = 1 << (b & 0x1F);
+    ((uint32_t *)p)[w] &= ~m;
+}
+static inline void SfCobjBoxSetOwner(uint16_t *pad, int32_t id)
+{
+    int32_t v = *pad & 0xC00F;
+
+    v |= (id & 0x3FF) << 4;
+    *pad = (uint16_t)v;
+}
+static inline uint8_t sfTgtHasSettled(uint8_t *move)
+{
+    if ((move[264] == 0 || !(*(uint32_t *)(move + 404) & 0x100000)) && move[257] != 0)
+        return 0;
+    if (*(int32_t *)(move + 32) < -8192 || *(int32_t *)(move + 32) > 8192)
+        return 0;
+    if (*(int32_t *)(move + 36) < -8192 || *(int32_t *)(move + 36) > 8192)
+        return 0;
+    if (*(int32_t *)(move + 40) < -8192 || *(int32_t *)(move + 40) > 8192)
+        return 0;
+    if (*(int32_t *)(move + 160) < -8192 || *(int32_t *)(move + 160) > 8192)
+        return 0;
+    if (*(int32_t *)(move + 164) < -8192 || *(int32_t *)(move + 164) > 8192)
+        return 0;
+    if (*(int32_t *)(move + 168) < -8192 || *(int32_t *)(move + 168) > 8192)
+        return 0;
+    return 1;
+}
 #endif
