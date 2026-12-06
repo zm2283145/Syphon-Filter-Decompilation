@@ -163,6 +163,89 @@ def test_target_fingerprint_requires_actual_raw_whole_function(fixture):
         om.load_matching(config, root, authenticate=True)
 
 
+def test_reviewed_overlay_assembler_profile_allows_only_expand_div(fixture):
+    root, config, manifest, _, _ = fixture
+    fn = manifest['versions']['Fixture'][0]['functions'][0]
+    fn['assembler_flags'] = ['--expand-div']
+    save(root / config['overlay_matching_inventory'], manifest)
+    assert om.load_matching(config, root)[0]['functions'][0]['assembler_flags'] == ['--expand-div']
+    for flags in [['--expand-div', '-G0'], ['--absolute-la'], ['--dont-force-G0']]:
+        fn['assembler_flags'] = flags
+        save(root / config['overlay_matching_inventory'], manifest)
+        with pytest.raises(ValueError, match='flag variants'):
+            om.load_matching(config, root)
+
+
+def add_peer_bank(root, config, load='0x80100000', code_size=16, entry_prefix=True):
+    """An authored co-resident peer bank: a return, then an entry at +8."""
+    raw = struct.pack('<IIII', 0x03E00008, 0, 0x03E00008, 0) + bytes(8)
+    if not entry_prefix:
+        raw = bytes(8) + raw[8:]
+    scopes = json.loads((root / config['overlay_scope_inventory']).read_text())
+    scopes['versions']['Fixture'].append(dict(
+        id='PEER', category_id='overlay_peer', name='Peer overlay', input='analysis/fixture/PEER.OVL',
+        file_size=len(raw), file_sha256=sha(raw), load_address=load, source_path='src/xport',
+        scope_status='root_reviewed_supported_native_partition',
+        code=[dict(file_offset=0, size=code_size, sha256=sha(raw[:code_size]), kind='authored_instruction_fixture')],
+        data=[], unclassified=[dict(file_offset=code_size, size=len(raw) - code_size, sha256=sha(raw[code_size:]), kind='explicit_gap')]))
+    (root / 'analysis/fixture/PEER.OVL').write_bytes(raw)
+    save(root / config['overlay_scope_inventory'], scopes)
+
+
+EVIDENCE = 'authored fixture: peer bank stays resident while the caller bank runs'
+
+
+@pytest.mark.parametrize('call,peer,reason', [
+    (dict(name='PeerEntry', address='0x80100008', bank='PEER'), {}, 'identity evidence'),
+    (dict(name='PeerEntry', address='0x80100008', bank='NOPE', identity_evidence=EVIDENCE), {}, 'named peer bank'),
+    (dict(name='PeerEntry', address='0x80100008', bank='FIXTURE', identity_evidence=EVIDENCE), {}, 'named peer bank'),
+    (dict(name='PeerEntry', address='0x80140008', bank='PEER', identity_evidence=EVIDENCE), dict(load='0x80140000'), 'overlapping'),
+    (dict(name='PeerEntry', address='0x80100010', bank='PEER', identity_evidence=EVIDENCE), {}, 'peer bank qualified code'),
+    (dict(name='PeerEntry', address='0x8010000a', bank='PEER', identity_evidence=EVIDENCE), {}, 'peer bank qualified code'),
+])
+def test_cross_bank_call_needs_evidence_co_residency_and_peer_code(fixture, call, peer, reason):
+    root, config, manifest, _, _ = fixture
+    add_peer_bank(root, config, **peer)
+    manifest['versions']['Fixture'][0]['functions'][0]['external_functions'] = [call]
+    save(root / config['overlay_matching_inventory'], manifest)
+    with pytest.raises(ValueError, match=reason):
+        om.load_matching(config, root)
+
+
+def test_cross_bank_call_into_peer_entry_and_authenticated_entry_check(fixture):
+    root, config, manifest, _, _ = fixture
+    add_peer_bank(root, config)
+    call = dict(name='PeerEntry', address='0x80100008', bank='PEER', identity_evidence=EVIDENCE)
+    manifest['versions']['Fixture'][0]['functions'][0]['external_functions'] = [call]
+    save(root / config['overlay_matching_inventory'], manifest)
+    om.load_matching(config, root, authenticate=True)
+    call['address'] = '0x80100004'  # Mid-function: no return precedes it.
+    save(root / config['overlay_matching_inventory'], manifest)
+    om.load_matching(config, root)  # ROM-free metadata cannot see the peer bytes.
+    with pytest.raises(ValueError, match='function entry'):
+        om.load_matching(config, root, authenticate=True)
+
+
+@pytest.mark.parametrize('symbol,reason', [
+    (dict(name='LinkSize', value='0x9038'), 'absolute symbol'),
+    (dict(name='LinkSize', value='0x9038', identity_evidence='short'), 'absolute symbol'),
+    (dict(name='OverlayLeaf', value='0x9038', identity_evidence=EVIDENCE), 'absolute symbol'),
+    (dict(name='LinkSize', value='0x80149038', identity_evidence=EVIDENCE), 'link-constant'),
+    (dict(name='LinkSize', value='0x0', identity_evidence=EVIDENCE), 'link-constant'),
+    (dict(name='LinkSize', value='0x9039', identity_evidence=EVIDENCE), 'link-constant'),
+])
+def test_absolute_symbols_are_evidenced_link_constants_only(fixture, symbol, reason):
+    root, config, manifest, _, _ = fixture
+    fn = manifest['versions']['Fixture'][0]['functions'][0]
+    fn['absolute_symbols'] = [dict(name='LinkSize', value='0x9038', identity_evidence=EVIDENCE)]
+    save(root / config['overlay_matching_inventory'], manifest)
+    om.load_matching(config, root)
+    fn['absolute_symbols'] = [symbol]
+    save(root / config['overlay_matching_inventory'], manifest)
+    with pytest.raises(ValueError, match=reason):
+        om.load_matching(config, root)
+
+
 def test_ledger_authenticates_both_compiled_artifacts_and_ROM_free_metadata(fixture):
     root, config, _, _, _ = fixture
     ledger = authored_ledger(fixture)

@@ -20,7 +20,7 @@ void SysStopSong(sint32 kind, sint32 channel);
 void sf_LevelSetObjectiveInstructionsCallback(sint32 callback);
 extern uint8 SubwayExitWindow[];   /* authored */
 extern void *SubwayExitHook;       /* authored; MAIN word 0x80115C80 */
-sint16 SubwayObjectiveResult(sint16 objective);   /* authored; SUBWAY 0x80147D88 */
+sint16 SubwayObjectiveResult(sint32 objective);   /* authored; SUBWAY 0x80147D88 (retail: 32-bit objective) */
 void SubwayExitCallback(void);                    /* authored; SUBWAY 0x80148AC0 */
 void SysPlayXA(sint32 track, sint32 entity, sint32 force);
 void LevelObjectiveComplete(sint32 objective);
@@ -28,7 +28,7 @@ void sub_8003B030(void);
 void sub_800CA750(void);
 void SysStatePop(void);
 void sub_80016568(void *window);
-sint16 sf_SubwayObjectiveResult(sint16 objective);
+sint16 sf_SubwayObjectiveResult(sint32 objective);
 void sf_SubwayExitCallback(void);
 void sf_SysPlayXA(sint32 track, sint32 entity, sint32 force);
 void sf_LevelObjectiveComplete(sint32 objective);
