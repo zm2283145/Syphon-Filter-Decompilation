@@ -408,16 +408,6 @@ int32_t TextAddPersistentString(void * a0, void * a1, int32_t a2, int32_t a3)
     args[3] = (uint32_t)(uintptr_t)a3;
     return (int32_t)(uintptr_t)sf_draft_call(0x80085E04u, 4u, args);
 }
-void EGSDisplayRegisterDamage(void * a0, void * a1, void * a2, void * a3, void * a4)
-{
-    uint32_t args[5];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    args[3] = (uint32_t)(uintptr_t)a3;
-    args[4] = (uint32_t)(uintptr_t)a4;
-    (void)sf_draft_call(0x800CCDD0u, 5u, args);
-}
 void SfInterfaceUpdate(void)
 {
     (void)sf_draft_call(0x8003DB64u, 0u, 0);
@@ -812,23 +802,6 @@ uint8_t sub_8008B164(uint8_t *gobj, int32_t a, int32_t b)
     return (uint8_t)sf_draft_call(0x8008B164u, 3u, args);
 }
 
-uint8_t CameraInit(uint8_t *cam, uint8_t *camera, SfOffset4 *position, SfOffset4 *angle, int32_t fov, void *view, uint8_t priority, int32_t a7, uint8_t *mode, uint8_t *params, uint8_t activate, uint8_t display)
-{
-    uint32_t args[12];
-    args[0] = (uint32_t)(uintptr_t)cam;
-    args[1] = (uint32_t)(uintptr_t)camera;
-    args[2] = (uint32_t)(uintptr_t)position;
-    args[3] = (uint32_t)(uintptr_t)angle;
-    args[4] = (uint32_t)fov;
-    args[5] = (uint32_t)(uintptr_t)view;
-    args[6] = (uint32_t)priority;
-    args[7] = (uint32_t)a7;
-    args[8] = (uint32_t)(uintptr_t)mode;
-    args[9] = (uint32_t)(uintptr_t)params;
-    args[10] = (uint32_t)activate;
-    args[11] = (uint32_t)display;
-    return (uint8_t)sf_draft_call(0x80018014u, 12u, args);
-}
 int32_t rcos(int32_t angle)
 {
     uint32_t args[1];
