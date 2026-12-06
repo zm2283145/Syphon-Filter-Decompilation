@@ -930,3 +930,42 @@ uint8_t sub_800C5E3C(int32_t set)
 
     return SfData_80121FE8[set].head[0];
 }
+
+/* 0x8008B5BC: sub_8008B5BC (retail inventory name). Returns the use message of an item; for items 18 and 19 formats it with the plural suffix by the gWeaponInfo[19]/[20] count byte into the shared buffer SfData_80121718. Match-main round 3 (kept in this unit, where gWeaponInfo has no host array bound), reconstructed from the US retail executable. */
+char *sub_8008B5BC(int16_t item)
+{
+    typedef struct SfAmInfo {
+        uint8_t pad00[10];
+        uint8_t count;
+        uint8_t pad0b[21];
+    } SfAmInfo;
+#ifdef SF_PS1_MATCHING
+    extern SfAmInfo sfAmInfo[] __asm__("gWeaponInfo");
+    extern int sprintf(char *buffer, const char *format, ...);
+#define SF_AM_INFO sfAmInfo
+#define SF_AM_COUNT(k) SF_AM_INFO[k].count
+#define SF_AM_SPRINTF(o, f, a, b) sprintf(o, f, a, b)
+#else
+    extern uint8_t gWeaponInfo[];
+    extern int sf_host_sprintf6(char *out, const char *format, uint32_t a, uint32_t b, uint32_t c, uint32_t d);
+#define SF_AM_INFO ((SfAmInfo *)(void *)gWeaponInfo)
+#define SF_AM_COUNT(k) SF_AM_INFO[k].count
+#define SF_AM_SPRINTF(o, f, a, b) sf_host_sprintf6(o, f, (uint32_t)(uintptr_t)(a), (uint32_t)(uintptr_t)(b), 0, 0)
+#endif
+    extern char *gUseMsgs[];
+    extern const char *SfWord_80116164;
+    extern char SfData_80121718[];
+    char *msg = gUseMsgs[item];
+
+    if (item == 18) {
+        SF_AM_SPRINTF(SfData_80121718, SfWord_80116164, msg, SF_AM_COUNT(19) != 1 ? SfPluralSuffix : SfEmptyString);
+        msg = SfData_80121718;
+    } else if (item == 19) {
+        SF_AM_SPRINTF(SfData_80121718, SfWord_80116164, msg, SF_AM_COUNT(20) != 1 ? SfPluralSuffix : SfEmptyString);
+        msg = SfData_80121718;
+    }
+    return msg;
+#undef SF_AM_INFO
+#undef SF_AM_COUNT
+#undef SF_AM_SPRINTF
+}

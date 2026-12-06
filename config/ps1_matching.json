@@ -12085,6 +12085,140 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "sub_80031E7C",
+      "address": "0x80031E7C",
+      "size": 176,
+      "target_sha256": "1214be1138ac8343e2c3148e19bc76b96deef13af417a14d60a9ea6c95840ffb",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gObjPlayer,gameObjectsInfo,SfByte_80116B7C"
+      ]
+    },
+    {
+      "name": "sub_80083750",
+      "address": "0x80083750",
+      "size": 176,
+      "target_sha256": "eae098df5b37e37aeecb421b6afd9744d625c8a558c82b656b63b90345f0b5ba",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_8008B5BC",
+      "address": "0x8008B5BC",
+      "size": 172,
+      "target_sha256": "d016250d3b52be0b73d84002fa181e241dc351707ab23a8c119bd370140880fa",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "SysStopAllSongs",
+      "address": "0x8006BF1C",
+      "size": 212,
+      "target_sha256": "19e702cdee346158513cc0f626bbbc598256d94e5237a27972eeae4d233ad46b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_80030EEC",
+      "address": "0x80030EEC",
+      "size": 184,
+      "target_sha256": "bb872466688411a7c3b2ef0bc0adfba4578b6960706f8167fac72f3eec4bae25",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerOffset"
+      ]
+    },
+    {
+      "name": "sub_80015DC8",
+      "address": "0x80015DC8",
+      "size": 184,
+      "target_sha256": "137014857feb5001bbd227beb35130da52140d72e1bdce330a2dd0689e8900a0",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_8008D56C",
+      "address": "0x8008D56C",
+      "size": 184,
+      "target_sha256": "9b6d0dfa8640702fe826e3d49c13b8d711d300ad4adf71a91745c9825a7a615e",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_80097ED8",
+      "address": "0x80097ED8",
+      "size": 192,
+      "target_sha256": "04dd9303f8dca4450ee2d89ee51ac65df4860070bcd10d406181f4e88300b603",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_8008C5E0",
+      "address": "0x8008C5E0",
+      "size": 196,
+      "target_sha256": "55eb60e865a3defb92fb902f33ed409dd1fee9139f36f1e3b942ef94b4f793a1",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_8006D610",
+      "address": "0x8006D610",
+      "size": 208,
+      "target_sha256": "09b87e04562d894cc3e44ebca85bf91b07a5962ad663a4174d66a59e71de774a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_800CA618",
+      "address": "0x800CA618",
+      "size": 212,
+      "target_sha256": "f9dc364afa20bc75f5db979b0f07f87cfa738073899075f4728d1ebc42f24c73",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_8006FB70",
+      "address": "0x8006FB70",
+      "size": 216,
+      "target_sha256": "e561270e3a581bc490f52c9f431ae5a81a9f51bc6271638e93a311b057c2d0fe",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -13669,12 +13803,6 @@
       "status": "Reference from the line-of-sight box-face helper. The counterpart in the prototype calls this SIPHON.MAP routine with the ray, face, and two outputs."
     },
     {
-      "name": "SysStopAllSongs",
-      "address": "0x8006BF1C",
-      "prototype": "0x8006A93C",
-      "status": "SIPHON.MAP callee corroborated by the SysHalt call path and corresponding prototype body."
-    },
-    {
       "name": "TextStringMakeNoise",
       "address": "0x800861AC",
       "prototype": "0x80085118",
@@ -13972,16 +14100,8 @@
       "address": "0x80086050"
     },
     {
-      "name": "sub_80083750",
-      "address": "0x80083750"
-    },
-    {
       "name": "sub_800835C8",
       "address": "0x800835C8"
-    },
-    {
-      "name": "sub_800CA618",
-      "address": "0x800CA618"
     },
     {
       "name": "sub_80019954",
@@ -14056,10 +14176,6 @@
       "address": "0x8006F8C0"
     },
     {
-      "name": "sub_8006FB70",
-      "address": "0x8006FB70"
-    },
-    {
       "name": "PadGetState",
       "address": "0x800FF4E0"
     },
@@ -14093,11 +14209,6 @@
     {
       "name": "sub_8008F8B0",
       "address": "0x8008F8B0",
-      "status": "Unnamed MAIN callee binding for ELEVATORObjDispatch; reference only, no matching credit."
-    },
-    {
-      "name": "sub_8008D56C",
-      "address": "0x8008D56C",
       "status": "Unnamed MAIN callee binding for ELEVATORObjDispatch; reference only, no matching credit."
     },
     {
@@ -14198,12 +14309,6 @@
       "address": "0x80020F48",
       "status": "unverified dependency",
       "identity_evidence": "CAMERAObjDispatch message 10 call with the object and its referenced target when the target moves; name unconfirmed"
-    },
-    {
-      "name": "sub_8008C5E0",
-      "address": "0x8008C5E0",
-      "status": "unverified dependency",
-      "identity_evidence": "CAMERAObjDispatch message 18 call when a scripted camera cut starts; name unconfirmed"
     },
     {
       "name": "sub_8008C6A4",
@@ -14390,6 +14495,12 @@
       "address": "0x80086830",
       "status": "unverified dependency",
       "identity_evidence": "Authored name; retail address binding only (match-main): callee of sub_800834D8"
+    },
+    {
+      "name": "sub_8006D408",
+      "address": "0x8006D408",
+      "status": "unverified dependency",
+      "identity_evidence": "Authored name; retail address binding only (match-main): callee of sub_8006D610"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -20740,6 +20851,82 @@
       "size": 8,
       "access_width": 2,
       "identity_evidence": "Authored name; retail address binding only (match-main): four XA track numbers indexed by the quip counter in sub_80056698",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfData_80121718",
+      "address": "0x80121718",
+      "size": 4,
+      "identity_evidence": "Authored name; retail address binding only (match-main): shared message buffer filled by sub_8008B5BC and sub_8008B668",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_80116164",
+      "address": "0x80116164",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored name; retail address binding only (match-main): format string pointer of sub_8008B5BC",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfData_8011E8C8",
+      "address": "0x8011E8C8",
+      "size": 120,
+      "identity_evidence": "Authored name; retail address binding only (match-main): ten 12-byte song volume/pan slots reset by SysStopAllSongs and replayed by sub_8006D610",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_80116804",
+      "address": "0x80116804",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored name; retail address binding only (match-main): song slots active word cleared by SysStopAllSongs and tested by sub_8006D610",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_80116940",
+      "address": "0x80116940",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored name; retail address binding only (match-main): fade-done flag of sub_80015DC8",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_801169F0",
+      "address": "0x801169F0",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored name; retail address binding only (match-main): overlay-loaded flag of sub_80015DC8",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfData_8013C720",
+      "address": "0x8013C720",
+      "size": 4,
+      "identity_evidence": "Authored name; retail address binding only (match-main): overlay name buffer passed to SysLoadOverlay by sub_80015DC8",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHalf_80116978",
+      "address": "0x80116978",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Authored name; retail address binding only (match-main): frame counter of sub_80015DC8",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_80116B04",
+      "address": "0x80116B04",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored name; retail address binding only (match-main): completion callback called by sub_80015DC8",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfData_80116830",
+      "address": "0x80116830",
+      "size": 4,
+      "identity_evidence": "Authored name; retail address binding only (match-main): two halfword request ids stored by sub_8008C5E0",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

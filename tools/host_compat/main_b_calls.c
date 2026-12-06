@@ -546,9 +546,7 @@ int16_t SfHalf_80116A92;
 void sub_8003B030(void) { main_b_calls++; }
 int32_t sub_8006C874(int32_t a, int32_t b) { (void)a; (void)b; main_b_calls++; return 0; }
 void sub_80086050(uint32_t text) { (void)text; main_b_calls++; }
-void sub_80083750(uint32_t text, int32_t a, int32_t b) { (void)text; (void)a; (void)b; main_b_calls++; }
 void sub_800835C8(uint8_t *text) { (void)text; main_b_calls++; }
-void sub_800CA618(void) { main_b_calls++; }
 
 /* Round 26 stand-ins. */
 int16_t gMovieInfo[12];
@@ -592,7 +590,6 @@ void SysPlayXA(int32_t track, int32_t a1, int32_t a2) { (void)track; (void)a1; (
 void ELEVATORObjInit(uint8_t *gobj, int32_t type) { (void)gobj; (void)type; main_b_calls++; }
 void sub_8008F964(uint8_t *gobj, int32_t type) { (void)gobj; (void)type; main_b_calls++; }
 void sub_8008F8B0(uint8_t *gobj, int32_t type) { (void)gobj; (void)type; main_b_calls++; }
-void sub_8008D56C(int32_t id, int32_t type) { (void)id; (void)type; main_b_calls++; }
 
 /* Round 40 stand-ins */
 static int32_t sf_host_tracer_vecs[2][4];
@@ -617,7 +614,6 @@ uint8_t SfByte_80116868[8];
 void OuterProduct0(void *a, void *b, void *out) { (void)a; (void)b; (void)out; main_b_calls++; }
 int32_t sub_8009498C(void *normal, void *matrix) { (void)normal; (void)matrix; main_b_calls++; return 0; }
 void sub_8006F8C0(uint8_t *gobj) { (void)gobj; main_b_calls++; }
-void sub_8006FB70(uint8_t *gobj, int32_t height) { (void)gobj; (void)height; main_b_calls++; }
 
 /* Round 36 stand-ins */
 uint8_t SfByte_80116B7C;
@@ -811,7 +807,6 @@ void (*SfWord_80116B34)(void);
 const char *SfWord_8011634C;
 void sub_80020BC0(void *gobj) { (void)gobj; main_b_calls++; }
 void sub_80020F48(void *gobj, void *target) { (void)gobj; (void)target; main_b_calls++; }
-void sub_8008C5E0(void) { main_b_calls++; }
 void sub_8008C6A4(void) { main_b_calls++; }
 void SfOvlEntry_8015389C(void *gobj, int32_t mode) { (void)gobj; (void)mode; main_b_calls++; }
 void sub_8002AD54(uint8_t *message) { (void)message; main_b_calls++; }
@@ -920,3 +915,14 @@ int32_t SfWord_801167F8;
 uint8_t SfByte_80116778;
 int16_t SfHalf_8010CB1C[4];
 void sub_80086830(void) { main_b_calls++; }
+char SfData_80121718[64];
+const char *SfWord_80116164 = "";
+int32_t SfData_8011E8C8[30];
+int32_t SfWord_80116804;
+uint8_t SfByte_80116940;
+uint8_t SfByte_801169F0;
+char SfData_8013C720[32];
+int16_t SfHalf_80116978;
+SfMainBCallback SfWord_80116B04;
+int16_t SfData_80116830[2];
+void sub_8006D408(void) { main_b_calls++; }

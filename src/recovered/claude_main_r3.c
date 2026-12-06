@@ -666,3 +666,365 @@ void sub_800834D8(void)
         SfWord_80116828 = gSystemTick[0] + 1;
     }
 }
+
+/* 0x80031E7C: sub_80031E7C (retail inventory name). Points the game camera at the player target object (follow and watch) when SfByte_80116B7C is set and the player has a target, else resets it; restores joystick mode 6 when it was active. Match-main round 3, reconstructed from the US retail executable. */
+void sub_80031E7C(void)
+{
+    typedef struct SfCwTarget {
+        int16_t id;
+    } SfCwTarget;
+    typedef struct SfCwObj {
+        uint8_t pad00[20];
+        SfCwTarget *target;
+    } SfCwObj;
+    typedef struct SfCwInfo {
+        int32_t type;
+        uint8_t pad04[48];
+        uint8_t *runtime;
+        uint8_t pad38[20];
+    } SfCwInfo;
+#ifdef SF_PS1_MATCHING
+    extern SfCwObj *sfCwPlayer __asm__("gObjPlayer");
+    extern SfCwInfo *sfCwInfos __asm__("gameObjectsInfo");
+#define SF_CW_PLAYER sfCwPlayer
+#define SF_CW_INFOS sfCwInfos
+#else
+#define SF_CW_PLAYER ((SfCwObj *)(void *)gObjPlayer)
+#define SF_CW_INFOS ((SfCwInfo *)(void *)gameObjectsInfo)
+#endif
+    extern uint8_t SfByte_80116B7C;
+    int32_t mode = GameSysJoystickGetMode();
+    int32_t id;
+
+    if (SfByte_80116B7C != 0 && (id = SF_CW_PLAYER->target->id) >= 0)
+        GameCameraSetModeFollowAndWatch(1, 0, (SfAddress)(uintptr_t)SF_CW_INFOS[id].runtime, 0);
+    else
+        GameCameraSetModeFollowAndWatch(0, 0, 0, 0);
+    if (mode == 6)
+        GameSysJoystickSetMode(6);
+#undef SF_CW_PLAYER
+#undef SF_CW_INFOS
+}
+
+/* 0x80083750: sub_80083750 (retail inventory name). Moves a text string chain: stores the new x through sub_800835C8, sets the first sprite y and shifts the other sprites of every string in the chain by the same delta. Match-main round 3, reconstructed from the US retail executable. */
+void sub_80083750(uint8_t *text, int32_t x, int32_t y)
+{
+    typedef struct SfTmSprite {
+        uint8_t pad00[6];
+        int16_t y;
+        uint8_t pad08[36];
+    } SfTmSprite;
+    typedef struct SfTmText {
+        SfTmSprite *sprites;
+        uint8_t pad04[8];
+        uint16_t count;
+        int16_t x;
+        uint8_t pad10[8];
+        struct SfTmText *next;
+    } SfTmText;
+    extern void sub_800835C8(uint8_t *text, int32_t x);
+    SfTmText *t = (SfTmText *)text;
+    int32_t delta;
+    int32_t i;
+
+    t->x = x;
+    delta = y - t->sprites->y;
+    sub_800835C8(text, x);
+    t->sprites->y = y;
+    for (; t != 0; t = t->next)
+        for (i = 1; i < t->count; i++)
+            t->sprites[i].y += delta;
+}
+
+/* 0x8006BF1C: SysStopAllSongs (prototype MAP name). When sound is loaded, stops the music underscore (slot 3) and all sounds of the other song blocks except slot 4, resets the ten song volume/pan slots and clears SfWord_80116804. Match-main round 3, reconstructed from the US retail executable. */
+void SysStopAllSongs(void)
+{
+    typedef struct SfSgSlot {
+        int32_t a;
+        int32_t b;
+        int32_t c;
+    } SfSgSlot;
+    extern uint8_t SfByte_80116024;
+    extern int32_t SfWord_80116804;
+    extern int32_t SfSongHandles[];
+#ifdef SF_PS1_MATCHING
+    extern SfSgSlot sfSgSlots[] __asm__("SfData_8011E8C8");
+#define SF_SG_SLOTS sfSgSlots
+#else
+    extern int32_t SfData_8011E8C8[];
+#define SF_SG_SLOTS ((SfSgSlot *)(void *)SfData_8011E8C8)
+#endif
+    int32_t i;
+
+    if (SfByte_80116024 != 0) {
+        for (i = 0; i < 6; i++) {
+            if (i == 3)
+                StopMusicUnderscore();
+            else if (i != 4)
+                StopAllSoundsInBlock((SfSoundBlock *)(uintptr_t)SfSongHandles[i]);
+        }
+        for (i = 0; i < 10; i++) {
+            SF_SG_SLOTS[i].a = -1;
+            SF_SG_SLOTS[i].b = -1;
+            SF_SG_SLOTS[i].c = 0;
+        }
+        SfWord_80116804 = 0;
+    }
+#undef SF_SG_SLOTS
+}
+
+/* 0x80030EEC: sub_80030EEC (retail inventory name). Copies the animation frame into an actor state (or clears it for non-player actors) depending on the player mode flags and the target mode. Match-main round 3, reconstructed from the US retail executable. */
+void sub_80030EEC(uint8_t *obj)
+{
+    typedef struct SfAwAnim {
+        uint8_t pad00[44];
+        uint16_t frame;
+    } SfAwAnim;
+    typedef struct SfAwState {
+        int16_t target;
+        uint8_t pad02[46];
+        SfAwAnim *anim;
+        uint8_t pad34[20];
+        uint16_t frame;
+    } SfAwState;
+    typedef struct SfAwMode {
+        uint8_t pad00[8];
+        uint8_t kind;
+    } SfAwMode;
+    typedef struct SfAwObj {
+        uint8_t pad00[2];
+        int16_t id;
+        uint8_t pad04[12];
+        void *mode;
+        SfAwState *state;
+    } SfAwObj;
+    typedef struct SfAwInfo {
+        int32_t type;
+        uint8_t pad04[48];
+        SfAwObj *runtime;
+        uint8_t pad38[20];
+    } SfAwInfo;
+#ifdef SF_PS1_MATCHING
+    extern SfAwInfo *sfAwInfos __asm__("gameObjectsInfo");
+#define SF_AW_INFOS sfAwInfos
+#else
+#define SF_AW_INFOS ((SfAwInfo *)(void *)gameObjectsInfo)
+#endif
+    SfAwObj *o = (SfAwObj *)obj;
+    SfAwState *st = o->state;
+    SfAwObj *target = SF_AW_INFOS[st->target].runtime;
+
+    if (o->id == gPlayerOffset) {
+        if ((*(uint32_t *)o->mode & 0x100002) == 0x100002)
+            st->frame = st->anim->frame;
+    } else {
+        st->frame = 0;
+    }
+    if (target->mode != 0 && ((SfAwMode *)target->mode)->kind == 2)
+        st->frame = st->anim->frame;
+#undef SF_AW_INFOS
+}
+
+/* 0x80015DC8: sub_80015DC8 (retail inventory name). Movie-transition tick: counts frames, fades the display after 30, loads the overlay named in SfData_8013C720 after 75, and calls the pending callback once both stages are done. Match-main round 3, reconstructed from the US retail executable. */
+void sub_80015DC8(void)
+{
+    extern int16_t SfHalf_80116978;
+    extern uint8_t SfByte_80116940;
+    extern uint8_t SfByte_801169F0;
+    extern void (*SfWord_80116B04)(void);
+    extern char SfData_8013C720[];
+    extern uint8_t SfOverlayLoadBase[];
+    extern void EGSDisplayFadeFull(void);
+    extern int32_t SysLoadOverlay(char *name, uint8_t *base, int32_t flag);
+
+    SfHalf_80116978++;
+    if (SfByte_80116940 == 0 && SfHalf_80116978 >= 31) {
+        SfByte_80116940 = 1;
+        EGSDisplayFadeFull();
+    } else if (SfHalf_80116978 >= 76) {
+        SysLoadOverlay(SfData_8013C720, SfOverlayLoadBase, 0);
+        SfByte_801169F0 = 1;
+    }
+    if (SfByte_801169F0 != 0 && SfByte_80116940 != 0)
+        SfWord_80116B04();
+}
+
+/* 0x8008D56C: sub_8008D56C (retail inventory name). Shows the locked-object string from SfLockedStringCallback as a status message, or extends the one already showing when its checksum matches. Match-main round 3, reconstructed from the US retail executable. */
+void sub_8008D56C(int16_t a, int16_t b)
+{
+    extern uint16_t SfHalf_80116834;
+    extern uint8_t SfByte_80116838;
+    extern int32_t TextIsStringShowing(uint16_t handle);
+    extern uint16_t TextStatusMessage(char *text, int32_t mode);
+    extern uint32_t sub_80086540(uint16_t marker, int32_t ticks);
+    char *text = SfLockedStringCallback != 0 ? ((char *(*)(int16_t, int16_t))SfLockedStringCallback)(a, b) : 0;
+    uint8_t show;
+
+    if (text != 0) {
+        show = 1;
+        if (TextIsStringShowing(SfHalf_80116834) && SfByte_80116838 == (uint8_t)TextComputeChecksum((const uint8_t *)text)) {
+            sub_80086540(SfHalf_80116834, 60);
+            show = 0;
+        }
+        if (show) {
+            SfHalf_80116834 = TextStatusMessage(text, 0);
+            SfByte_80116838 = TextComputeChecksum((const uint8_t *)text);
+        }
+    }
+}
+
+/* 0x80097ED8: sub_80097ED8 (retail inventory name). Copies a polygon (count, up to four halfword points and a centre) into a 32-bit point record and marks it valid. Match-main round 3, reconstructed from the US retail executable. */
+void sub_80097ED8(uint8_t *src, uint8_t *dst)
+{
+    typedef struct SfPcIn {
+        int32_t count;
+        uint8_t pad04[4];
+        int16_t *center;
+        uint8_t pad0c[8];
+        int16_t *points[1];
+    } SfPcIn;
+    typedef struct SfPcVec {
+        int32_t x;
+        int32_t y;
+        int32_t z;
+        int32_t pad;
+    } SfPcVec;
+    typedef struct SfPcOut {
+        int32_t count;
+        SfPcVec points[4];
+        int32_t cx;
+        int32_t cy;
+        int32_t cz;
+        uint8_t pad50[4];
+        uint8_t valid;
+    } SfPcOut;
+    SfPcIn *in = (SfPcIn *)src;
+    SfPcOut *out = (SfPcOut *)dst;
+    int32_t i;
+
+    out->count = in->count;
+    for (i = 0; i < in->count; i++) {
+        out->points[i].x = in->points[i][0];
+        out->points[i].y = in->points[i][1];
+        out->points[i].z = in->points[i][2];
+    }
+    out->cx = in->center[0];
+    out->cy = in->center[1];
+    out->cz = in->center[2];
+    out->valid = 1;
+}
+
+/* 0x8008C5E0: sub_8008C5E0 (retail inventory name). Republishes the queued requests: posts message 19 for each of the SfWord_8011683C entries of the 6-byte table, remembering their ids in SfData_80116830, and fills the rest of the two slots with -1. Match-main round 3, reconstructed from the US retail executable. */
+void sub_8008C5E0(void)
+{
+    typedef struct SfRqEntry {
+        int16_t id;
+        uint8_t pad02[4];
+    } SfRqEntry;
+    extern int32_t SfWord_8011683C;
+    extern SfRqEntry SfHalf_8012175A[];
+    extern int16_t SfData_80116830[];
+    int32_t i;
+
+    for (i = 0; i < SfWord_8011683C; i++) {
+        SfData_80116830[i] = SfHalf_8012175A[i].id;
+        SysPostMessage(19, 5, SfHalf_8012175A[i].id, SfHalf_8012175A[i].id, 0, 0, 0, 0);
+    }
+    for (; i < 2; i++)
+        SfData_80116830[i] = -1;
+}
+
+/* 0x8006D610: sub_8006D610 (retail inventory name). Per-frame sound update: processes the threat music, reapplies the volume/pan of the active song slots and calls sub_8006D408 when its timer has elapsed. Match-main round 3, reconstructed from the US retail executable. */
+void sub_8006D610(void)
+{
+    typedef struct SfSgSlot {
+        int32_t bank;
+        int32_t sound;
+        int32_t arg;
+    } SfSgSlot;
+    extern int32_t SfWord_80116804;
+    extern uint32_t SfWord_80116808;
+    extern uint32_t SfWord_8011680C;
+    extern uint32_t gSystemTick[];
+#ifdef SF_PS1_MATCHING
+    extern SfSgSlot sfSgSlots[] __asm__("SfData_8011E8C8");
+#define SF_SG_SLOTS sfSgSlots
+#else
+    extern int32_t SfData_8011E8C8[];
+#define SF_SG_SLOTS ((SfSgSlot *)(void *)SfData_8011E8C8)
+#endif
+    extern void SoundProcessThreat(void);
+    extern void sub_8006D408(void);
+    int32_t i;
+
+    SoundProcessThreat();
+    if (SfWord_80116804 != 0) {
+        for (i = 0; i < 10; i++) {
+            if (SF_SG_SLOTS[i].bank != -1)
+                SysSetSongVolPan(SF_SG_SLOTS[i].bank, SF_SG_SLOTS[i].sound, SF_SG_SLOTS[i].arg, -1, -1);
+        }
+    }
+    if (SfWord_8011680C != (uint32_t)-1 && SfWord_8011680C < gSystemTick[0] - SfWord_80116808)
+        sub_8006D408();
+#undef SF_SG_SLOTS
+}
+
+/* 0x800CA618: sub_800CA618 (retail inventory name). Resets the graphics system and both display buffers and clears the gamma and main ordering tables. Match-main round 3, reconstructed from the US retail executable. */
+void sub_800CA618(void)
+{
+    extern SfOrderingTable SfDisplayGammaOts[];
+    extern void GsSwapDispBuff(void);
+    int32_t i;
+
+    DrawSync(0);
+    ResetGraph(1);
+    EGSDisplayClear();
+    GsSwapDispBuff();
+    ResetGraph(1);
+    EGSDisplayClear();
+    GsSwapDispBuff();
+    for (i = 0; i < 2; i++) {
+        GsClearOt(0, 0, &SfDisplayGammaOts[i]);
+        if (gOtbl[i].first != 0)
+            GsClearOt(0, 0, &gOtbl[i]);
+    }
+    DrawSync(0);
+}
+
+/* 0x8006FB70: sub_8006FB70 (retail inventory name). Updates movement flags 0x100 and 0x80000 from flag bits 4 and 0x100000 and the speed against 0x40000. Match-main round 3, reconstructed from the US retail executable. */
+void sub_8006FB70(uint8_t *obj, int32_t speed)
+{
+    typedef struct SfStMove {
+        uint8_t pad000[404];
+        uint32_t flags;
+    } SfStMove;
+    typedef struct SfStObj {
+        uint8_t pad00[12];
+        SfStMove *move;
+    } SfStObj;
+    SfStObj *o = (SfStObj *)obj;
+    SfStMove *m;
+    uint32_t v;
+
+    m = o->move;
+    v = m->flags;
+    if (v & 4)
+        m->flags = v & ~0x100;
+    m = o->move;
+    v = m->flags;
+    if (v & 0x100000)
+        m->flags = v & ~0x80000;
+    if (speed <= 0x40000 || (o->move->flags & 4)) {
+        m = o->move;
+        v = m->flags;
+        if (!(v & 0x100000))
+            m->flags = v | 0x80000;
+    }
+    if (speed > 0x40000) {
+        SfStMove *last = o->move;
+
+        v = last->flags;
+        if (!(v & 4))
+            last->flags = v | 0x100;
+    }
+}
