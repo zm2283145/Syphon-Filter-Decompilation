@@ -289,3 +289,233 @@ void sf_TitleSelectSlotMode(void)
         sf_title_mode_8014A8B0 = 8;
     }
 }
+
+/* TITLE 0x8014775C; authored name; prototype func_80142098 (push the title mode; retail removes the text windows). */
+void sf_TitleModePush(uint32 mode)
+{
+    extern sint32 sf_title_mode_depth_8014A8EC;
+    extern char sf_title_text_80146D04[];
+    extern sint32 sf_title_cur_item_8014A8F0;
+    extern sint16 sf_title_mode_stack_8014B5D0[10][2];
+    extern sint32 sf_title_new_menu_8014B468;
+    extern uint8 sf_title_window_8014A810;
+    extern uint8 sf_title_window_8014A811;
+    extern void TextRemoveWindowNow(sint32 window);
+
+    if (!(sf_title_mode_depth_8014A8EC < 10)) {
+        EGSDebugAssert(1, 0, sf_title_text_80146D04, 956);
+    }
+    if (!(mode < 7)) {
+        EGSDebugAssert(1, 0, sf_title_text_80146D04, 957);
+    }
+    if (mTitleMode != 3) {
+        sf_title_mode_stack_8014B5D0[sf_title_mode_depth_8014A8EC][1] = mTitleMode;
+        sf_title_mode_stack_8014B5D0[sf_title_mode_depth_8014A8EC][0] = sf_title_cur_item_8014A8F0;
+        sf_title_mode_depth_8014A8EC++;
+    }
+    sf_title_new_menu_8014B468 = 1;
+    mTitleMode = mode;
+    if (sf_title_window_8014A810 != 0xFF) {
+        TextRemoveWindowNow(sf_title_window_8014A810);
+        TextRemoveWindowNow(sf_title_window_8014A811);
+    }
+    sf_title_cur_item_8014A8F0 = 0;
+}
+
+/* TITLE 0x8014785C; authored name (TitlePopMode is the existing wrapper); prototype func_8014216C (pop the title mode). */
+void sf_TitleModePop(void)
+{
+    extern sint32 sf_title_mode_depth_8014A8EC;
+    extern sint32 sf_title_cur_item_8014A8F0;
+    extern sint16 sf_title_mode_stack_8014B5D0[10][2];
+    extern sint32 sf_title_new_menu_8014B468;
+    extern uint8 sf_title_window_8014A810;
+    extern uint8 sf_title_window_8014A811;
+    extern void sf_title_func_80147C08(void);
+    extern void TextRemoveWindowNow(sint32 window);
+
+    if (sf_title_mode_depth_8014A8EC >= 2) {
+        if (mTitleMode != 1 && mTitleMode != 5) {
+            sf_title_func_80147C08();
+        }
+        sf_title_new_menu_8014B468 = 1;
+        sf_title_mode_depth_8014A8EC--;
+        sf_title_cur_item_8014A8F0 = sf_title_mode_stack_8014B5D0[sf_title_mode_depth_8014A8EC][0];
+        mTitleMode = sf_title_mode_stack_8014B5D0[sf_title_mode_depth_8014A8EC][1];
+        if (sf_title_window_8014A810 != 0xFF) {
+            TextRemoveWindowNow(sf_title_window_8014A810);
+            TextRemoveWindowNow(sf_title_window_8014A811);
+        }
+    }
+}
+
+/* TITLE 0x80147C34; authored name; prototype func_801424D8 (show a title message; retail assert line 1165). */
+void sf_TitleShowMessage(char *msg, uint32 type, sint32 cursor, void (*cb)(sint32 item))
+{
+    struct SfMoMenuItem { sint32 count; char **strings; uint16 *textIds; };
+    extern sint32 sf_title_busy_8014A840;
+    extern char *sf_title_message_8014A81C;
+    extern uint8 sf_title_window_8014A810;
+    extern sint32 sf_title_new_menu_8014B468;
+    extern void (*sf_title_message_callback_8014A83C)(sint32 item);
+    extern uint32 sf_title_message_type_8014A838;
+    extern struct SfMoMenuItem sf_title_message_items_8014A820[2];
+    extern char sf_title_text_80146D04[];
+    extern char *sf_title_choices_8014A4D4[];
+    extern char *sf_title_choices_8014A4CC[];
+    extern void TitleModePush(uint32 mode);
+    extern void TextRemoveWindowNow(sint32 window);
+
+    (void)cursor;
+    if (sf_title_busy_8014A840 == 0) {
+        if (mTitleMode != 1) {
+            TitleModePush(1);
+        } else {
+            if (msg == sf_title_message_8014A81C) {
+                return;
+            }
+            TextRemoveWindowNow(sf_title_window_8014A810);
+            sf_title_new_menu_8014B468 = 1;
+        }
+        sf_title_message_callback_8014A83C = cb;
+        sf_title_message_8014A81C = msg;
+        sf_title_message_type_8014A838 = type;
+        switch (type) {
+        case 0:
+            EGSDebugAssert(1, 0, sf_title_text_80146D04, 1165);
+            break;
+        case 1:
+            sf_title_message_items_8014A820[1].count = type;
+            sf_title_message_items_8014A820[1].strings = sf_title_choices_8014A4D4;
+            break;
+        case 4:
+            sf_title_message_items_8014A820[1].count = 0;
+            sf_title_message_items_8014A820[1].strings = 0;
+            break;
+        case 2:
+            sf_title_message_items_8014A820[1].count = type;
+            sf_title_message_items_8014A820[1].strings = sf_title_choices_8014A4CC;
+            break;
+        }
+    }
+}
+
+/* TITLE 0x801489D8; authored name; prototype func_80142F84 (message box finished). */
+void sf_TitleMessageDone(void)
+{
+    extern uint32 sf_title_message_type_8014A838;
+    extern sint32 sf_title_cur_item_8014A8F0;
+    extern void (*sf_title_message_callback_8014A83C)(sint32 item);
+    extern void SysPlaySong(sint32 song, sint32 channel, sint32 first, sint32 second);
+    extern void TitleModePop(void);
+    sint32 item;
+    void (*cb)(sint32 item);
+
+    if (sf_title_message_type_8014A838 != 4) {
+        SysPlaySong(5, 1, 0, 0);
+        item = sf_title_cur_item_8014A8F0;
+        TitleModePop();
+        cb = sf_title_message_callback_8014A83C;
+        sf_title_message_type_8014A838 = 0;
+        if (cb != 0) {
+            sf_title_message_callback_8014A83C = 0;
+            cb(item);
+        }
+    }
+}
+
+/* TITLE 0x80148E70; authored name; prototype func_8014335C (slot menu selection; retail highlights through 0x80148610). */
+void sf_TitleSlotMenuSelect(sint32 item)
+{
+    struct SfMoMenuEntry { sint32 count; char **strings; uint16 *textIds; };
+    extern sint32 sf_title_slot_count_8014A8C4;
+    extern struct SfMoMenuEntry sf_title_slot_menu_8014A85C[2];
+    extern sint32 sf_title_cur_item_8014A8F0;
+    extern struct SfMoMenuEntry *sf_title_menus_8014A8D0[8];
+    extern void TextSetStringIntensity(uint16 text, sint32 r, sint32 g, sint32 b);
+    extern void sf_title_func_80148610(uint16 text);
+    struct SfMoMenuEntry *entry;
+
+    if (item <= 0) {
+        item = sf_title_slot_count_8014A8C4 - 1;
+    } else if (item >= sf_title_slot_count_8014A8C4) {
+        item = 1;
+    }
+    entry = &sf_title_slot_menu_8014A85C[0];
+    TextSetStringIntensity(*entry->textIds, 0xB4, 0xB4, 0xF0);
+    entry = &sf_title_slot_menu_8014A85C[sf_title_cur_item_8014A8F0];
+    TextSetStringIntensity(*entry->textIds, 0x6E, 0x82, 0xC8);
+    entry = &sf_title_menus_8014A8D0[mTitleMode][item];
+    sf_title_cur_item_8014A8F0 = item;
+    TextSetStringIntensity(*entry->textIds, 0xB4, 0xB4, 0xF0);
+    sf_title_func_80148610(*entry->textIds);
+}
+
+/* TITLE 0x80149558; authored name; prototype func_80143920 (build the current title menu; retail per-mode justification). */
+void sf_TitleBuildMenu(void)
+{
+    struct SfMoMenuEntry { sint32 count; char **strings; uint16 *textIds; };
+    struct SfMoSprite44 { uint8 opaque00[44]; };
+    extern struct SfMoMenuEntry *sf_title_menus_8014A8D0[8];
+    extern uint16 sf_title_strings_8014B458[10];
+    extern uint8 sf_title_window_8014A810;
+    extern sint32 sf_title_menu_items_8014A8B4[7];
+    extern struct SfMoSprite44 *sf_title_sprites_8014B5A0;
+    extern char sf_title_text_80146D04[];
+    extern void (*sf_title_enter_handlers_80146C5C[7])(void);
+    extern void (*sf_title_cursor_handlers_80146C40[7])(sint32 item);
+    extern sint32 sf_title_cur_item_8014A8F0;
+    extern sint32 sf_title_new_menu_8014B468;
+    extern void TitleSetSelectionTarget(sint32 x, sint32 y, sint32 w, sint32 h);
+    extern void sf_title_TextSetWindowColor(sint32 window, sint32 red, sint32 green, sint32 blue);
+    extern void TextSetWindowJustification(uint8 window, sint32 justify);
+    extern uint16 TextAddString(sint32 window, char *text, sint32 a, void *sprites);
+    extern void TextAddStringMulti(sint32 window, sint32 count, char **text, sint32 a, void *sprites, uint16 *ids);
+    struct SfMoMenuEntry *menu;
+    sint32 i;
+    sint32 sprites;
+
+    sprites = 0;
+    menu = sf_title_menus_8014A8D0[mTitleMode];
+    TitleSetSelectionTarget(0, 0, 0, 0);
+    for (i = 7; i >= 0; i--) {
+        sf_title_strings_8014B458[i] = 0xFFFF;
+    }
+    if (sf_title_window_8014A810 != 0xFF) {
+        sf_title_TextSetWindowColor(sf_title_window_8014A810, 110, 130, 200);
+        if (menu != 0) {
+            if (mTitleMode == 0) {
+                TextSetWindowJustification(sf_title_window_8014A810, 1);
+            } else {
+                TextSetWindowJustification(sf_title_window_8014A810, 0);
+            }
+            for (i = 0; i < sf_title_menu_items_8014A8B4[mTitleMode]; i++, menu++) {
+                if (menu->count != 0) {
+                    if (menu->count == 1) {
+                        *menu->textIds = TextAddString(sf_title_window_8014A810, *menu->strings, -1, &sf_title_sprites_8014B5A0[sprites]);
+                    } else {
+                        TextAddStringMulti(sf_title_window_8014A810, menu->count, menu->strings, -1, &sf_title_sprites_8014B5A0[sprites], menu->textIds);
+                    }
+                    if (!(*menu->textIds != 0xFFFF)) {
+                        EGSDebugAssert(1, 0, sf_title_text_80146D04, 2410);
+                    }
+                    sprites += TextStringLength(*menu->textIds, 1);
+                    if (mTitleMode == 4) {
+                        if (i == 0) {
+                            TextSetWindowJustification(sf_title_window_8014A810, -1);
+                        } else if (i == 5) {
+                            TextSetWindowJustification(sf_title_window_8014A810, 0);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (sf_title_enter_handlers_80146C5C[mTitleMode] != 0) {
+        sf_title_enter_handlers_80146C5C[mTitleMode]();
+    }
+    if (sf_title_cursor_handlers_80146C40[mTitleMode] != 0) {
+        sf_title_cursor_handlers_80146C40[mTitleMode](sf_title_cur_item_8014A8F0);
+    }
+    sf_title_new_menu_8014B468 = 0;
+}

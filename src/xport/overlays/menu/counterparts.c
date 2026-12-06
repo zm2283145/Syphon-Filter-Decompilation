@@ -924,3 +924,254 @@ void sf_MenuWeaponSelectAsk(void)
         sf_menu_func_8013E9A8(4, 9);
     }
 }
+
+/* MENU 0x80145ACC; prototype MAP name MenuExecute. */
+void sf_MenuExecute(void)
+{
+    extern uint32 gSystemTick;
+    extern uint32 sf_menu_open_tick_8014628C;
+    extern sint32 gPacketAreaMallocSize;
+    extern uint32 sf_menu_wait_80146290;
+    extern sint32 sf_menu_current_8014629C;
+    extern sint32 sf_menu_word_8014647C;
+    extern sint32 sf_menu_word_80146480;
+    extern void MenuResetState(void);
+    extern void sf_menu_func_80144F1C(void);
+    extern void sf_menu_func_8014573C(sint32 a);
+    extern void sf_menu_func_8013E664(void);
+    extern void sf_menu_func_80144C18(void);
+    extern void sf_menu_func_80142950(void);
+    extern void TextUpdate(void);
+    extern void InterfaceAnimate(void);
+
+    if (gSystemTick < sf_menu_open_tick_8014628C) {
+        MenuResetState();
+        if (gPacketAreaMallocSize != 0) {
+            InterfaceSetMode(0);
+        }
+    }
+    if (gPacketAreaMallocSize == 0) {
+        InterfaceSetMode(4);
+        sf_menu_func_80144F1C();
+        sf_menu_wait_80146290 = gSystemTick;
+    }
+    if (gSystemTick == sf_menu_wait_80146290) {
+        sf_menu_func_8014573C(-1);
+    }
+    if (gSystemTick >= sf_menu_open_tick_8014628C) {
+        if (sf_menu_current_8014629C == 7) {
+            sf_menu_func_8013E664();
+        }
+        if (sf_menu_word_8014647C != 0 || sf_menu_word_80146480 != 0) {
+            sf_menu_func_80144C18();
+        }
+        sf_menu_func_80142950();
+        TextUpdate();
+        InterfaceAnimate();
+    }
+}
+
+/* MENU 0x80141014; authored name; prototype func_8013AE8C (remove weapon page sprites and polys; retail waits for the sprite stream first). */
+void sf_MenuWeaponsRemove(void)
+{
+    struct SfMoSprite44 { uint8 opaque00[40]; sint32 shown_28; };
+    struct SfMoPoly36 { sint32 data_00; uint8 opaque04[32]; };
+    struct SfMoPolyPair { struct SfMoPoly36 q[2]; };
+    extern sint16 sf_menu_sprite_state_80145DAA;
+    extern sint16 sf_menu_sprite_page_80145DA8;
+    extern struct SfMoSprite44 *sf_menu_map_sprites_801464B4;
+    extern SfDisplayView *sf_menu_gInterfaceWindow_80116998;
+    extern struct SfMoPoly36 *sf_menu_polys_80146484;
+    extern struct SfMoPolyPair *sf_menu_poly_pairs_80146488;
+    extern uint16 sf_menu_objective_ids_80146408[36];
+    extern void sub_80082724(void);
+    extern void TextRemoveString(uint16 id);
+    sint32 i;
+
+    if (sf_menu_sprite_state_80145DAA == 0) {
+        sf_menu_sprite_page_80145DA8 = -1;
+        sub_80082724();
+        if (sf_menu_sprite_state_80145DAA != 0) {
+            sf_menu_sprite_page_80145DA8 = 7;
+        }
+    }
+    for (i = 0; i < 16; i++) {
+        if (sf_menu_map_sprites_801464B4[i].shown_28 != 0) {
+            EGSDisplayDeleteSprite(sf_menu_gInterfaceWindow_80116998, (SfDisplaySprite *)&sf_menu_map_sprites_801464B4[i]);
+        }
+    }
+    if (sf_menu_polys_80146484->data_00 != 0) {
+        EGSDisplayDeletePoly(sf_menu_gInterfaceWindow_80116998, (uint32_t *)&sf_menu_polys_80146484[0]);
+        EGSDisplayDeletePoly(sf_menu_gInterfaceWindow_80116998, (uint32_t *)&sf_menu_polys_80146484[1]);
+    }
+    for (i = 0; i < 8; i++) {
+        if (sf_menu_poly_pairs_80146488[i].q[0].data_00 != 0) {
+            EGSDisplayDeletePoly(sf_menu_gInterfaceWindow_80116998, (uint32_t *)&sf_menu_poly_pairs_80146488[i].q[0]);
+            EGSDisplayDeletePoly(sf_menu_gInterfaceWindow_80116998, (uint32_t *)&sf_menu_poly_pairs_80146488[i].q[1]);
+        }
+    }
+    if (sf_menu_objective_ids_80146408[35] != 0xFFFF) {
+        TextRemoveString(sf_menu_objective_ids_80146408[35]);
+        sf_menu_objective_ids_80146408[35] = 0xFFFF;
+    }
+}
+
+/* MENU 0x80145418; authored name; prototype func_8013EE78 (close the menu). */
+void sf_MenuClose(void)
+{
+    struct SfMoPoly36 { uint8 opaque00[36]; };
+    struct SfMoLine24 { uint8 opaque00[24]; };
+    extern uint16 sf_menu_objective_ids_80146408[36];
+    extern char sf_menu_text_8013D634[];
+    extern uint8 sf_menu_window_80145DA0;
+    extern uint8 sf_menu_window_80145DA1;
+    extern uint8 sf_menu_window_80145DA2;
+    extern uint8 sf_menu_window_80145DA3;
+    extern uint32 gSystemTick;
+    extern uint32 sf_menu_wait_80146290;
+    extern sint32 sf_menu_current_8014629C;
+    extern void (*sf_menu_exit_handlers_80146388[8])(void);
+    extern sint32 sf_menu_cursor_80145DA4;
+    extern uint8 sf_menu_ids_80146294[8];
+    extern struct SfMoPoly36 *gMenuPolys;
+    extern struct SfMoPoly36 *sf_menu_quad_8014648C;
+    extern struct SfMoLine24 *gMenuLines;
+    extern SfDisplayView *sf_menu_gInterfaceWindow_80116998;
+    extern sint32 sf_menu_open_tick_8014628C;
+    extern void *sf_menu_strings_80146454;
+    extern SfClearRect sf_menu_vram_rect_8013DCA4;
+    extern uint32 *sf_menu_vram_save_80146464;
+    extern uint16 sf_menu_level_80130C88;
+    extern sint16 sf_menu_sprite_page_80145DA8;
+    extern uint32 sf_menu_file_8014645C;
+    extern uint16 MenuFlags;
+    extern void SysPlaySong(sint32 song, sint32 channel, sint32 first, sint32 second);
+    extern uint16 TextReplaceString(uint16 id, char *text);
+    extern void TextRemoveString(uint16 id);
+    extern void TextRemoveWindowNow(sint32 window);
+    extern void MenuWeaponsRemove(void);
+    extern void TextActivateAllWindows(sint32 on);
+    extern void InterfaceWeaponChange(void);
+    extern void SysStatePop(void);
+    extern void StreamVramPage(sint32 page, sint32 mode);
+    extern void EGSDisplayFadeFull(void);
+    extern void EGSDisplayFade(sint32 a, sint32 b, void *c);
+    void (*leave)(void);
+    struct SfMoPoly36 *quad;
+    struct SfMoLine24 *line;
+
+    SysPlaySong(5, 2, 0, 0);
+    if (sf_menu_objective_ids_80146408[35] != 0xFFFF) {
+        TextRemoveString(TextReplaceString(sf_menu_objective_ids_80146408[35], sf_menu_text_8013D634));
+        sf_menu_objective_ids_80146408[35] = 0xFFFF;
+    }
+    TextRemoveWindowNow(sf_menu_window_80145DA0);
+    TextRemoveWindowNow(sf_menu_window_80145DA1);
+    if (gSystemTick >= sf_menu_wait_80146290) {
+        leave = sf_menu_exit_handlers_80146388[sf_menu_current_8014629C];
+        if (leave != 0 || (sf_menu_current_8014629C == 0 && (leave = sf_menu_exit_handlers_80146388[sf_menu_ids_80146294[sf_menu_cursor_80145DA4]]) != 0)) {
+            leave();
+        }
+    }
+    for (quad = gMenuPolys; quad < gMenuPolys + 31; quad++) {
+        EGSDisplayDeletePoly(sf_menu_gInterfaceWindow_80116998, (uint32_t *)quad);
+    }
+    for (quad = sf_menu_quad_8014648C; quad < sf_menu_quad_8014648C + 1; quad++) {
+        EGSDisplayDeletePoly(sf_menu_gInterfaceWindow_80116998, (uint32_t *)quad);
+    }
+    for (line = gMenuLines; line < gMenuLines + 136; line++) {
+        EGSDisplayDeletePoly(sf_menu_gInterfaceWindow_80116998, (uint32_t *)line);
+    }
+    TextRemoveWindowNow(sf_menu_window_80145DA2);
+    TextRemoveWindowNow(sf_menu_window_80145DA3);
+    MenuWeaponsRemove();
+    sf_menu_open_tick_8014628C = -1;
+    sf_menu_wait_80146290 = -1;
+    sf_menu_strings_80146454 = 0;
+    gMenuPolys = 0;
+    gMenuLines = 0;
+    TextActivateAllWindows(1);
+    InterfaceSetMode(1);
+    EGSDisplayPacketAreaFree();
+    InterfaceWeaponChange();
+    SysStatePop();
+    DrawSync(0);
+    LoadImage(&sf_menu_vram_rect_8013DCA4, sf_menu_vram_save_80146464);
+    StreamVramPage(14, 0);
+    StreamVramPage(15, 0);
+    StreamVramPage(30, 0);
+    if (sf_menu_level_80130C88 == 11 || sf_menu_level_80130C88 == 12) {
+        StreamVramPage(31, 0);
+    }
+    sf_menu_sprite_page_80145DA8 = -1;
+    EGSFileClose(&sf_menu_file_8014645C);
+    MenuFlags = (MenuFlags | 1) & ~0x80;
+    EGSDisplayFadeFull();
+    EGSDisplayFade(-1, 30, 0);
+}
+
+/* MENU 0x80140058; authored name; prototype func_80139FFC (main page cursor move; retail has six items). */
+void sf_MenuMainMoveCursor(sint32 cursor)
+{
+    struct SfMoMenuItem { sint32 count; char **strings; uint16 *textIds; };
+    struct SfMoSprite44 { uint8 opaque00[8]; uint16 w_08; uint8 opaque0a[34]; };
+    struct SfMoBriefing { char *lines_00[3]; sint32 count_0c; };
+    struct SfMoLine24 { uint8 opaque00[12]; uint32 color_0c; uint8 opaque10[8]; };
+    extern struct SfMoBriefing *gBriefings;
+    extern struct SfMoSprite44 *sf_menu_map_sprites_801464B4;
+    extern sint32 sf_menu_cursor_80145DA4;
+    extern uint8 sf_menu_ids_80146294[8];
+    extern void (*sf_menu_exit_handlers_80146388[8])(void);
+    extern struct SfMoMenuItem sf_menu_main_items_80145E48[5];
+    extern struct SfMoLine24 *gMenuLines;
+    extern uint8 sf_menu_window_80145DA0;
+    extern uint8 sf_menu_window_80145DA3;
+    extern uint32 gSystemTick;
+    extern uint32 sf_menu_wait_80146290;
+    extern void SysPlaySong(sint32 song, sint32 channel, sint32 first, sint32 second);
+    extern void sf_menu_func_8013E9A8(sint32 a, sint32 b);
+    extern void TextSetStringIntensity(uint16 text, sint32 r, sint32 g, sint32 b);
+    extern void TextRemoveWindow(uint8 window);
+    extern void sf_menu_func_8013EB30(sint32 x, sint32 y, sint32 w, sint32 h);
+    sint32 i;
+    sint32 first = 0x70;
+    sint32 row;
+    struct SfMoLine24 *lines;
+
+    SysPlaySong(5, 2, 0, 0);
+    if (cursor < 0) {
+        cursor = 5;
+    } else if ((uint32)cursor >= 6) {
+        cursor = 0;
+    }
+    if (cursor == 1 || cursor == 2 || (cursor == 0 && !sf_menu_map_sprites_801464B4->w_08) ||
+        (cursor == 3 && gBriefings->count_0c < 2)) {
+        sf_menu_func_8013E9A8(6, 9);
+    } else if (cursor == 3) {
+        sf_menu_func_8013E9A8(1, 6);
+    } else {
+        sf_menu_func_8013E9A8(0, 6);
+    }
+    if (cursor != sf_menu_cursor_80145DA4) {
+        if (sf_menu_exit_handlers_80146388[sf_menu_ids_80146294[sf_menu_cursor_80145DA4]] != 0) {
+            sf_menu_exit_handlers_80146388[sf_menu_ids_80146294[sf_menu_cursor_80145DA4]]();
+        }
+        TextSetStringIntensity(sf_menu_main_items_80145E48[sf_menu_cursor_80145DA4].textIds[0], 110, 130, 200);
+        row = sf_menu_cursor_80145DA4 * 4;
+        lines = gMenuLines;
+        for (i = 0; i < 4; i++) {
+            lines[row + (first + i)].color_0c = 0x40C8826E;
+        }
+        sf_menu_cursor_80145DA4 = cursor;
+        TextRemoveWindow(sf_menu_window_80145DA0);
+        TextRemoveWindow(sf_menu_window_80145DA3);
+        sf_menu_wait_80146290 = gSystemTick + 10;
+    }
+    TextSetStringIntensity(sf_menu_main_items_80145E48[sf_menu_cursor_80145DA4].textIds[0], 180, 180, 240);
+    row = sf_menu_cursor_80145DA4 * 4;
+    lines = gMenuLines;
+    for (i = 0; i < 4; i++) {
+        lines[row + (first + i)].color_0c = 0x40F0B4B4;
+    }
+    sf_menu_func_8013EB30(60, sf_menu_cursor_80145DA4 * 16 + 12, 100, 11);
+}
