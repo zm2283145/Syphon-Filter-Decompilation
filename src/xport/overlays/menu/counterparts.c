@@ -558,3 +558,369 @@ void sf_MenuBuildPrimaryObjectiveList(void)
 #undef sf_menu_item_counts_801462A7
 #endif
 }
+
+/* MENU 0x8013F188; prototype MAP name MenuShowMessage (prototype func_80139044 in UnfilteredSyphon menu.c). Shows a message/confirm box and sets its choices. */
+void sf_MenuShowMessage(char *msg, uint32 type, sint32 cursor, void (*done)(sint32 yes))
+{
+    extern uint32 sf_menu_confirm_mode_80146284;
+    extern sint32 sf_menu_current_8014629C;
+    extern void (*sf_menu_confirm_callback_80146288)(sint32 yes);
+    extern char *sf_menu_message_80146268;
+    extern sint32 sf_menu_cursor_80145DA4;
+    extern uint8 sf_menu_item_counts_801462A7[12];
+    extern sint32 sf_menu_choice_count_80146278;
+    extern char **sf_menu_choice_strings_8014627C;
+    extern char *sf_menu_text_80145D28[2];
+    extern void sf_menu_func_8013EC60(sint32 menu);
+    extern void MenuPushMenu(sint32 menu);
+    extern void sf_menu_func_8013E9A8(sint32 a, sint32 b);
+
+    sf_menu_confirm_mode_80146284 = type;
+    if (sf_menu_current_8014629C == 5) {
+        sf_menu_func_8013EC60(5);
+    } else {
+        MenuPushMenu(5);
+    }
+    sf_menu_confirm_callback_80146288 = done;
+    sf_menu_message_80146268 = msg;
+    sf_menu_cursor_80145DA4 = cursor;
+    switch (type) {
+        case 0:
+            sf_menu_func_8013E9A8(8, 9);
+        case 1:
+            sf_menu_item_counts_801462A7[6] = 1;
+            sf_menu_choice_count_80146278 = 0;
+            sf_menu_choice_strings_8014627C = 0;
+            break;
+        case 2:
+            sf_menu_func_8013E9A8(0, 4);
+            sf_menu_item_counts_801462A7[6] = 2;
+            sf_menu_choice_count_80146278 = 2;
+            sf_menu_choice_strings_8014627C = sf_menu_text_80145D28;
+            break;
+    }
+}
+
+/* MENU 0x801413BC; authored name. Prototype counterpart is labelled funcEvSpIOEx in UnfilteredSyphon menu.c (a nearest-symbol label, not the BIOS/libcard event routine): the body is game menu code (cheat menu cursor move: MenuGetCheatFlags, cheat item table 0x80145E9C), no library code. */
+void sf_MenuCheatCursorMove(sint32 delta)
+{
+    struct SfMoMenuItem { sint32 count; char **strings; uint16 *textIds; };
+    extern sint32 sf_menu_cursor_80145DA4;
+    extern struct SfMoMenuItem sf_menu_cheat_items_80145E9C[13];
+    extern sint32 MenuGetCheatFlags(void);
+    extern void sf_menu_func_8013F298(struct SfMoMenuItem *item, sint32 value, sint32 mode);
+    extern void sf_menu_func_8013FE80(sint32 delta);
+    extern void sf_menu_func_8013E9A8(sint32 a, sint32 b);
+    sint32 flags = MenuGetCheatFlags();
+    struct SfMoMenuItem *item = &sf_menu_cheat_items_80145E9C[sf_menu_cursor_80145DA4];
+
+    if (item->count == 3) {
+        sf_menu_func_8013F298(item, (flags & (1 << sf_menu_cursor_80145DA4)) == (1 << sf_menu_cursor_80145DA4), 0);
+    }
+    sf_menu_func_8013FE80(delta);
+    sf_menu_func_8013E9A8(0, 4);
+    item = &sf_menu_cheat_items_80145E9C[sf_menu_cursor_80145DA4];
+    if (item->count == 3) {
+        sf_menu_func_8013F298(item, (flags & (1 << sf_menu_cursor_80145DA4)) == (1 << sf_menu_cursor_80145DA4), 1);
+    }
+}
+
+/* MENU 0x80140E34; authored name; prototype func_8013ACAC (weapons page cursor move; retail adds the weapon 14 check). */
+void sf_MenuWeaponsMoveCursor(sint32 delta)
+{
+    struct SfMoSprite44 { uint8 opaque00[40]; sint32 shown_28; };
+    struct SfMoWeaponInfo { uint8 opaque00; uint8 clipSize_01; uint8 opaque02[2]; uint32 flags_04; uint8 opaque08[24]; };
+    extern sint32 sf_menu_cursor_80145DA4;
+    extern struct SfMoSprite44 *sf_menu_map_sprites_801464B4;
+    extern SfDisplayView *sf_menu_gInterfaceWindow_80116998;
+    extern uint8 sf_menu_window_80145DA3;
+    extern char sf_menu_text_80145D98[];
+    extern uint8 *sf_menu_strings_80146454;
+    extern struct SfMoWeaponInfo sf_menu_weapon_info_8010C38C[];
+    extern void TextRemoveWindowNow(sint32 window);
+    extern void sf_menu_func_8013FE80(sint32 delta);
+    extern void sf_menu_func_8013E9A8(sint32 a, sint32 b);
+    extern sint32 WeaponGetNextID(sint32 weapon);
+    extern void TextAddStringMulti(sint32 window, sint32 count, char *text, sint32 a, void *strings, uint16 *ids);
+    extern void WeaponMakeRoundsString(sint32 id, sint32 weapon);
+    uint16 ids[2];
+    sint32 n;
+    sint32 weapon;
+
+    if (sf_menu_map_sprites_801464B4[sf_menu_cursor_80145DA4].shown_28 != 0) {
+        EGSDisplayDeleteSprite(sf_menu_gInterfaceWindow_80116998, (SfDisplaySprite *)&sf_menu_map_sprites_801464B4[sf_menu_cursor_80145DA4]);
+    }
+    TextRemoveWindowNow(sf_menu_window_80145DA3);
+    sf_menu_func_8013FE80(delta);
+    sf_menu_func_8013E9A8(0, 4);
+    if (delta != 0x7F) {
+        n = sf_menu_cursor_80145DA4;
+        weapon = 1;
+        for (n--; n != -1; n--) {
+            weapon = WeaponGetNextID(weapon);
+        }
+        EGSDisplayAddSprite(sf_menu_gInterfaceWindow_80116998, (SfDisplaySprite *)&sf_menu_map_sprites_801464B4[sf_menu_cursor_80145DA4]);
+        if ((weapon == 24 || sf_menu_weapon_info_8010C38C[weapon].clipSize_01 * ((sf_menu_weapon_info_8010C38C[weapon].flags_04 & 7) + 1) != 0) && weapon != 14) {
+            TextAddStringMulti(sf_menu_window_80145DA3, 2, sf_menu_text_80145D98, -1, sf_menu_strings_80146454 + 14740, ids);
+            WeaponMakeRoundsString(ids[1], weapon);
+        }
+    }
+}
+
+/* MENU 0x8013EC60; authored name; prototype func_80138B1C (switch menu page; retail colors 110/130/200 and page 5 justification). Status text id is element 35 of the u16 text id array at 0x80146408 (prototype D_8013FE20[35]). */
+void sf_MenuSwitchTo(sint32 menu)
+{
+    struct SfMoMenuStack { uint8 menu; uint8 cursor; };
+    extern sint32 sf_menu_current_8014629C;
+    extern void (*sf_menu_exit_handlers_80146388[8])(void);
+    extern uint8 sf_menu_ids_80146294[8];
+    extern struct SfMoMenuStack sf_menu_stack_8014649C[8];
+    extern uint8 sf_menu_stack_depth_801462A0;
+    extern sint32 sf_menu_cursor_80145DA4;
+    extern uint16 sf_menu_objective_ids_80146408[36];
+    extern void *sf_menu_items_801462A4;
+    extern void *sf_menu_item_tables_801462B8[8];
+    extern void (*sf_menu_handlers_8013DD44[8])(sint32 delta);
+    extern uint8 sf_menu_window_80145DA0;
+    extern uint8 sf_menu_window_80145DA3;
+    extern uint32 sf_menu_wait_80146290;
+    extern uint32 gSystemTick;
+    extern uint32 sf_menu_confirm_mode_80146284;
+    extern void TextRemoveString(uint16 id);
+    extern void TextRemoveWindow(uint8 window);
+    extern void sf_menu_TextSetWindowColor(sint32 window, sint32 red, sint32 green, sint32 blue);
+    extern void TextSetWindowJustification(uint8 window, sint32 justify);
+    extern void SysPlaySong(sint32 song, sint32 channel, sint32 first, sint32 second);
+    sint32 old = sf_menu_current_8014629C;
+    uint8 sub;
+
+    if (sf_menu_exit_handlers_80146388[old] != 0 && (menu != 0 || old != sf_menu_ids_80146294[sf_menu_stack_8014649C[sf_menu_stack_depth_801462A0].cursor])) {
+        sf_menu_exit_handlers_80146388[old]();
+    }
+    if (old == 0) {
+        sub = sf_menu_ids_80146294[sf_menu_cursor_80145DA4];
+        if (sf_menu_exit_handlers_80146388[sub] != 0 && menu != sub) {
+            sf_menu_exit_handlers_80146388[sub]();
+        }
+    } else if (sf_menu_objective_ids_80146408[35] != 0xFFFF) {
+        TextRemoveString(sf_menu_objective_ids_80146408[35]);
+        sf_menu_objective_ids_80146408[35] = 0xFFFF;
+    }
+    if ((menu == 0 && old == sf_menu_ids_80146294[sf_menu_stack_8014649C[sf_menu_stack_depth_801462A0].cursor]) ||
+        (old == 0 && menu == sf_menu_ids_80146294[sf_menu_cursor_80145DA4])) {
+        if (old == 0) {
+            sf_menu_cursor_80145DA4 = 0;
+            sf_menu_current_8014629C = menu;
+            sf_menu_items_801462A4 = sf_menu_item_tables_801462B8[menu];
+            sf_menu_handlers_8013DD44[menu](0);
+        }
+        if (menu == 0) {
+            sf_menu_handlers_8013DD44[old](0x7F);
+        }
+        sf_menu_current_8014629C = menu;
+    } else {
+        TextRemoveWindow(sf_menu_window_80145DA0);
+        TextRemoveWindow(sf_menu_window_80145DA3);
+        sf_menu_current_8014629C = menu;
+        sf_menu_cursor_80145DA4 = 0;
+        sf_menu_wait_80146290 = gSystemTick + 10;
+    }
+    sf_menu_items_801462A4 = sf_menu_item_tables_801462B8[sf_menu_current_8014629C];
+    sf_menu_TextSetWindowColor(sf_menu_window_80145DA0, 110, 130, 200);
+    if (menu == 5 && sf_menu_confirm_mode_80146284 != 1) {
+        TextSetWindowJustification(sf_menu_window_80145DA0, 0);
+    } else {
+        TextSetWindowJustification(sf_menu_window_80145DA0, -1);
+    }
+    SysPlaySong(5, 1, 0, 0);
+}
+
+/* MENU 0x80143628; authored name; prototype func_8013D04C (weapons page items; retail sprite page 6). */
+void sf_MenuWeaponsInit(void)
+{
+    struct SfMoMenuItem { sint32 count; char **strings; uint16 *textIds; };
+    struct SfMoSprite44 { uint8 opaque00[8]; sint16 w_08; sint16 h_0a; uint8 opaque0c[32]; };
+    struct SfMoWeaponInfo { uint8 opaque00[16]; sint16 nameMsg_10; uint8 opaque12[14]; };
+    extern struct SfMoMenuItem sf_menu_objective_items_80145DAC[];
+    extern char *gUseMsgs[];
+    extern uint16 sf_menu_objective_ids_80146408[36];
+    extern struct SfMoWeaponInfo sf_menu_weapon_info_8010C38C[];
+    extern uint8 sf_menu_item_counts_801462A7[12];
+    extern sint16 sf_menu_sprite_page_80145DA8;
+    extern sint16 sf_menu_sprite_state_80145DAA;
+    extern struct SfMoSprite44 *sf_menu_map_sprites_801464B4;
+    extern char sf_menu_text_8013DF20[];
+    extern void *sf_menu_tim_buffer_80146460;
+    extern sint32 WeaponGetNextID(sint32 weapon);
+    extern void StreamHogBlock(char *name, void *buffer, sint32 size, sint32 mode, void (*done)(void));
+    extern void sf_menu_func_801432F8(void);
+    struct SfMoMenuItem *item = sf_menu_objective_items_80145DAC;
+    sint32 weapon = 1;
+    sint32 i;
+
+    do {
+        item->count = 1;
+        item->strings = &gUseMsgs[sf_menu_weapon_info_8010C38C[weapon].nameMsg_10];
+        item->textIds = &sf_menu_objective_ids_80146408[weapon];
+        item++;
+    } while ((weapon = WeaponGetNextID(weapon)) != 1);
+    sf_menu_item_counts_801462A7[7] = item - sf_menu_objective_items_80145DAC;
+    if (sf_menu_sprite_page_80145DA8 != 6) {
+        for (i = 0; i < 16; i++) {
+            sf_menu_map_sprites_801464B4[i].h_0a = 0;
+            sf_menu_map_sprites_801464B4[i].w_08 = 0;
+        }
+        sf_menu_sprite_page_80145DA8 = 6;
+        sf_menu_sprite_state_80145DAA = 0;
+        StreamHogBlock(sf_menu_text_8013DF20, sf_menu_tim_buffer_80146460, 0xF000, 0, sf_menu_func_801432F8);
+    }
+}
+
+/* MENU 0x80145354; authored name; prototype func_8013EDC8 (menu state reset; retail differs in flags and counters). */
+void sf_MenuResetState(void)
+{
+    extern uint16 MenuFlags;
+    extern uint8 sf_menu_window_80145DA0;
+    extern uint8 sf_menu_window_80145DA1;
+    extern uint8 sf_menu_window_80145DA2;
+    extern uint8 sf_menu_window_80145DA3;
+    extern sint32 sf_menu_word_801463CC;
+    extern sint32 sf_menu_word_801463D0;
+    extern sint32 sf_menu_word_801464B0;
+    extern uint16 sf_menu_objective_ids_80146408[36];
+    extern sint32 sf_menu_current_8014629C;
+    extern sint32 sf_menu_cursor_80145DA4;
+    extern uint8 sf_menu_stack_depth_801462A0;
+    extern uint32 sf_menu_open_tick_8014628C;
+    extern uint32 gSystemTick;
+
+    MenuFlags = (MenuFlags & ~1) | 0x80;
+    EGSDeviceControllerVibrate(2, 0, 0);
+    SysStopXA();
+    SysPauseSound(1);
+    sf_menu_window_80145DA0 = 0xFF;
+    sf_menu_window_80145DA1 = 0xFF;
+    sf_menu_window_80145DA2 = 0xFF;
+    sf_menu_window_80145DA3 = 0xFF;
+    sf_menu_word_801463CC = 9;
+    sf_menu_word_801463D0 = 9;
+    sf_menu_word_801464B0 = 0;
+    sf_menu_objective_ids_80146408[35] = 0xFFFF;
+    sf_menu_current_8014629C = 0;
+    sf_menu_cursor_80145DA4 = 0;
+    sf_menu_stack_depth_801462A0 = 0;
+    sf_menu_open_tick_8014628C = gSystemTick;
+}
+
+/* MENU 0x801419F4; authored name; prototype func_8013B780 (volume change for the sound page). */
+void sf_MenuVolumeChange(sint32 delta)
+{
+    struct SfMoBox120 { uint8 opaque00[120]; };
+    extern sint32 sf_menu_cursor_80145DA4;
+    extern struct SfMoBox120 *sf_menu_boxes_80146460;
+    extern sint32 SysSoundGetMasterVolume(sint32 channel);
+    extern void SysSoundSetMasterVolume(sint32 channel, sint16 volume);
+    extern void MenuSetBoxWidth(struct SfMoBox120 *box, sint32 value);
+    sint32 channel = sf_menu_cursor_80145DA4 - 4;
+    sint16 vol = SysSoundGetMasterVolume(channel) + delta;
+
+    if (vol < 0) {
+        vol = 0;
+    }
+    if (vol >= 0x80) {
+        vol = 0x7F;
+    }
+    SysSoundSetMasterVolume(channel, vol);
+    MenuSetBoxWidth(&sf_menu_boxes_80146460[channel], vol);
+}
+
+/* MENU 0x80140FC4; authored name; prototype func_8013AE30 (reset the three volume boxes). */
+void sf_MenuResetVolumeBoxes(void)
+{
+    struct SfMoBox120 { uint8 opaque00[120]; };
+    extern struct SfMoBox120 *sf_menu_boxes_80146460;
+    extern void sf_menu_func_8013F670(struct SfMoBox120 *box);
+    sint32 i;
+
+    for (i = 0; i < 3; i++) {
+        sf_menu_func_8013F670(&sf_menu_boxes_80146460[i]);
+    }
+}
+
+/* MENU 0x8013F714; authored name; prototype func_801396B4 (main page select). */
+void sf_MenuMainSelect(void)
+{
+    struct SfMoSprite44 { uint8 opaque00[8]; uint16 w_08; uint8 opaque0a[34]; };
+    extern sint32 sf_menu_cursor_80145DA4;
+    extern struct SfMoSprite44 *sf_menu_map_sprites_801464B4;
+    extern uint8 sf_menu_ids_80146294[8];
+    extern void MenuPushMenu(sint32 menu);
+    sint32 cursor = sf_menu_cursor_80145DA4;
+
+    if (cursor != 1 && cursor != 2 && (cursor != 0 || sf_menu_map_sprites_801464B4->w_08)) {
+        MenuPushMenu(sf_menu_ids_80146294[cursor]);
+    }
+}
+
+/* MENU 0x8013FAC0; authored name; prototype func_80139A50 (weapon select confirmed). */
+void sf_MenuWeaponSelectConfirm(sint32 yes)
+{
+    struct SfMoMenuStack { uint8 menu; uint8 cursor; };
+    struct SfMoSprite44 { uint8 opaque00[40]; sint32 shown_28; };
+    extern struct SfMoMenuStack sf_menu_stack_8014649C[8];
+    extern uint8 sf_menu_stack_depth_801462A0;
+    extern struct SfMoSprite44 *sf_menu_map_sprites_801464B4;
+    extern SfDisplayView *sf_menu_gInterfaceWindow_80116998;
+    extern char *sf_menu_text_80145D58;
+    extern uint8 sf_menu_func_8013FA58(void);
+    extern sint32 WeaponGetNextID(sint32 weapon);
+    extern void sub_80145418(void);
+    extern void WeaponSelect(uint8 *player, sint32 weapon, sint32 mode);
+    extern void MenuShowMessage(char *msg, uint32 type, sint32 cursor, void (*done)(sint32 yes));
+    sint32 n = sf_menu_stack_8014649C[sf_menu_stack_depth_801462A0].cursor;
+    sint32 weapon = 1;
+
+    (void)yes;
+    if (sf_menu_func_8013FA58()) {
+        if (sf_menu_map_sprites_801464B4[n].shown_28 != 0) {
+            EGSDisplayDeleteSprite(sf_menu_gInterfaceWindow_80116998, (SfDisplaySprite *)&sf_menu_map_sprites_801464B4[n]);
+        }
+        for (n--; n != -1; n--) {
+            weapon = WeaponGetNextID(weapon);
+        }
+        sub_80145418();
+        WeaponSelect(gObjPlayer, weapon, 0);
+    } else {
+        MenuShowMessage(sf_menu_text_80145D58, 0, 0, 0);
+    }
+}
+
+/* MENU 0x8013FBB8; authored name; prototype func_80139B54 (ask to select the weapon). */
+void sf_MenuWeaponSelectAsk(void)
+{
+    struct SfMoMenuItem { sint32 count; char **strings; uint16 *textIds; };
+    extern char *sf_menu_strings_80146460;
+    extern sint32 sf_menu_cursor_80145DA4;
+    extern struct SfMoMenuItem sf_menu_objective_items_80145DAC[16];
+    extern uint16 sf_menu_objective_ids_80146408[36];
+    extern void sub_80082724(void);
+    extern void MenuShowMessage(char *msg, uint32 type, sint32 cursor, void (*done)(sint32 yes));
+    extern void MenuWeaponSelectConfirm(sint32 yes);
+    extern uint8 sf_menu_func_8013FA58(void);
+    extern void sf_menu_func_8013E9A8(sint32 a, sint32 b);
+    sint32 i;
+
+    for (i = 0; i < 26; i++) {
+        do {
+            if (((char **)sf_menu_strings_80146460)[i] < sf_menu_strings_80146460 || ((char **)sf_menu_strings_80146460)[i] > sf_menu_strings_80146460 + 0xF000) {
+                sub_80082724();
+            }
+        } while (0);
+    }
+    MenuShowMessage(((char **)sf_menu_strings_80146460)[sf_menu_objective_items_80145DAC[sf_menu_cursor_80145DA4].textIds - sf_menu_objective_ids_80146408], 1, 0, MenuWeaponSelectConfirm);
+    if (sf_menu_func_8013FA58()) {
+        sf_menu_func_8013E9A8(3, 4);
+    } else {
+        sf_menu_func_8013E9A8(4, 9);
+    }
+}
