@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "f6623787a037d6198bbb21c5a1a2553b7217096bc9188bc24ee9a515a82bb193",
+  "source_digest": "e41687309d24410c51b1f19baf1caa9d41fa45a0dc4671e9da778f45b15604cb",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -16217,6 +16217,30 @@
       }
     },
     {
+      "name": "iDamageShowParticle",
+      "source_path": "src/recovered/claude_main_r1.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerOffset,gSniperMode,gCurrentWeapon,gSniperBonesHit,gPlayerOnFireFlag"
+      ],
+      "address": "0x8006784C",
+      "target_size": 3736,
+      "compiled_size": 3736,
+      "compiled_sha256": "d312cc31da8fa44fde748b9765918d433a27bed35464cc1cf8bad890b3d9cc4f",
+      "exact": true,
+      "rodata": {
+        "address": "0x800120D4",
+        "target_size": 96,
+        "compiled_address": "0x800120D4",
+        "compiled_size": 96,
+        "compiled_sha256": "c0bd4b0a6149d892c3932fa88500f127c4171ed8387eb1f60387c34c102efe8d",
+        "exact": true
+      }
+    },
+    {
       "name": "DamageGobjCAS2",
       "source_path": "src/recovered/counterpart_matches.c",
       "compiler": "gcc-2.7.2-psx",
@@ -16427,7 +16451,7 @@
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "f6623787a037d6198bbb21c5a1a2553b7217096bc9188bc24ee9a515a82bb193",
+    "source_digest": "e41687309d24410c51b1f19baf1caa9d41fa45a0dc4671e9da778f45b15604cb",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

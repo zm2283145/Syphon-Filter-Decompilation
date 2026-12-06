@@ -11006,6 +11006,24 @@
       ]
     },
     {
+      "name": "iDamageShowParticle",
+      "address": "0x8006784C",
+      "size": 3736,
+      "target_sha256": "d312cc31da8fa44fde748b9765918d433a27bed35464cc1cf8bad890b3d9cc4f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerOffset,gSniperMode,gCurrentWeapon,gSniperBonesHit,gPlayerOnFireFlag"
+      ],
+      "prototype": "0x80066DB4",
+      "rodata": {
+        "address": "0x800120D4",
+        "size": 96,
+        "target_sha256": "c0bd4b0a6149d892c3932fa88500f127c4171ed8387eb1f60387c34c102efe8d"
+      }
+    },
+    {
       "name": "DamageGobjCAS2",
       "address": "0x80068770",
       "size": 2740,
@@ -12518,11 +12536,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "iDamageShowParticle",
-      "address": "0x8006784C",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "iTextDeleteString",
       "address": "0x80087660",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -13430,6 +13443,18 @@
       "address": "0x80052448",
       "status": "unverified dependency",
       "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction): pane extent scaler called by ParticleGlassPaneWall"
+    },
+    {
+      "name": "ParticleGlassPaneCeiling",
+      "address": "0x80052EF8",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype MAP name ParticleGlassPaneCeiling (prototype 0x80053820, opcode-shape counterpart of retail 0x80052EF8); retail address binding only: ceiling glass shatter called by iDamageShowParticle kinds 5/17"
+    },
+    {
+      "name": "ParticleGlassPoint",
+      "address": "0x80051878",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype MAP name ParticleGlassPoint (prototype 0x800522F4); retail address binding only: the callee at the same call site of iDamageShowParticle kind 10, same arguments as the prototype call"
     }
   ],
   "global_pointer": "0x80115C68",
