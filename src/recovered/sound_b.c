@@ -457,6 +457,28 @@ void SetSoundVolByNum(uint32_t bank, int16_t sound, int16_t value, int16_t durat
         SetSoundVol(gVabBlock[bank], sound, value, duration, mode);
 }
 
+/* 0x800C03CC / 0x800C0440: PlaySoundVolPanByID and PlaySoundVolPanByNum (prototype MAP names). Start a sound at an
+ * explicit volume and pan in the VAB block found by id or held in gVabBlock[bank] (bank < 16); a missing block yields -1.
+ * Retail sign-extends PlaySoundVolPan's result again, as if called through a 32-bit return declaration. */
+extern int32_t PlaySoundVolPan(void *block, int16_t sound, int16_t vol, int16_t pan);
+
+int32_t PlaySoundVolPanByID(int32_t id, int16_t sound, int16_t volume, int16_t pan)
+{
+    extern int32_t PlaySoundVolPan(void *block, int16_t sound, int16_t vol, int16_t pan);
+    uint32_t block = FindSoundBlockByID(id);
+    if (block == 0u)
+        return -1;
+    return (int16_t)PlaySoundVolPan(SF_SOUND_PTR(block), sound, volume, pan);
+}
+
+int32_t PlaySoundVolPanByNum(uint32_t bank, int16_t sound, int16_t volume, int16_t pan)
+{
+    extern int32_t PlaySoundVolPan(void *block, int16_t sound, int16_t vol, int16_t pan);
+    if (bank < 16u && gVabBlock[bank] != 0u)
+        return (int16_t)PlaySoundVolPan(SF_SOUND_PTR(gVabBlock[bank]), sound, volume, pan);
+    return -1;
+}
+
 /* Retail MAIN 0x800C087C-0x800C4AC4 underscore/event routines. Names from prototype SIPHON.MAP. */
 
 /* PlayMusicUnderscoreVolPan: -2 keeps the stored level, -1 restores the record default. */
