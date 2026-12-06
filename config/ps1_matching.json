@@ -12169,19 +12169,6 @@
       ]
     },
     {
-      "name": "EFFECTSObjDispatch",
-      "address": "0x8002AB34",
-      "size": 544,
-      "target_sha256": "e58381e6f9e0fbbd2731c5f5e9a19aa8cbd48fcaf1f54df5e3c4dd1f8232ff0c",
-      "compiler": "gcc-2.7.2-psx",
-      "assembler_flags": [
-        "-G8",
-        "--dont-force-G0",
-        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo"
-      ],
-      "prototype": "0x8002D7D8"
-    },
-    {
       "name": "EGSFileOpenPC",
       "address": "0x800DF084",
       "size": 152,
@@ -12280,18 +12267,6 @@
       "prototype": "0x800C7ACC"
     },
     {
-      "name": "EGSAnimHMDLink",
-      "address": "0x800CBF44",
-      "size": 720,
-      "target_sha256": "d89bec93583781033d60c4ca7944cbc1e12be269771e5ac80f2a1fb5ed744379",
-      "compiler": "gcc-2.7.2-psx",
-      "assembler_flags": [
-        "-G8",
-        "--dont-force-G0"
-      ],
-      "prototype": "0x800C66B0"
-    },
-    {
       "name": "PhysicsGobjRegisterForce",
       "address": "0x8002254C",
       "size": 296,
@@ -12315,19 +12290,6 @@
         "--absolute-externs=gCamera,gameObjectsInfo,gameObjectsModelInfo,gLevelGameObjCount"
       ],
       "prototype": "0x8002C468"
-    },
-    {
-      "name": "ParticleUpdateMovement",
-      "address": "0x80054FBC",
-      "size": 732,
-      "target_sha256": "d8d8f6c2a2e07dc33f079fd129cfda1f22967eea51b58a96f89afa3a869b2c41",
-      "compiler": "gcc-2.7.2-psx",
-      "assembler_flags": [
-        "-G8",
-        "--dont-force-G0",
-        "--absolute-externs=gameObjectsInfo"
-      ],
-      "prototype": "0x80056A20"
     },
     {
       "name": "ParticleUpdateLineMeter",
@@ -14676,12 +14638,6 @@
       "identity_evidence": "Authored name; retail address binding only (match-main): callee of sub_8006D610"
     },
     {
-      "name": "sub_8004FD20",
-      "address": "0x8004FD20",
-      "status": "unverified dependency",
-      "identity_evidence": "Authored name; retail address binding only (match-main): fire show routine called by EFFECTSObjDispatch (prototype MAP ParticleFireShow; near miss, not matched)"
-    },
-    {
       "name": "strcat",
       "address": "0x800EC874",
       "status": "unverified dependency",
@@ -14704,6 +14660,10 @@
       "identity_evidence": "PsyQ libc memset (SDK region), called by CameraInit",
       "address": "0x800EC8E4",
       "status": "unverified dependency"
+    },
+    {
+      "name": "ParticleUpdateMovement",
+      "address": "0x80054FBC"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -21133,13 +21093,6 @@
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
-      "name": "SfOvlEntry_8014F344",
-      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
-      "size": 4,
-      "address": "0x8014F344",
-      "identity_evidence": "Authored name; overlay code outside the main text called by EFFECTSObjDispatch message 2 with the object, bound as a symbol (as SfOvlEntry_801502F0)"
-    },
-    {
       "size": 1,
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
       "address": "0x80116606",
@@ -21167,13 +21120,6 @@
       "size": 32,
       "address": "0x8012FD48",
       "identity_evidence": "Authored name; retail address binding only (match-main): second world-screen matrix stored by EGSDisplaySetAlternateViewpoint (prototype gGabeWSMatrix)"
-    },
-    {
-      "name": "SfData_8012FA20",
-      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
-      "size": 12,
-      "address": "0x8012FA20",
-      "identity_evidence": "Authored name; retail address binding only (match-main): wind vector whose x and z ParticleUpdateMovement adds (>>5) for flag 0x4000 (prototype static D_8011D1C0)"
     },
     {
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
