@@ -169,7 +169,7 @@ The other retail versions retain their independent main-executable category.
 | PARK | Supported partition | 8,608 | 5,704 | 0 |
 | PARK2 | Supported partition | 9,348 | 13,812 | 0 |
 | SUBWAY | Supported partition | 11,188 | 2,340 | 0 |
-| SUBWAY2 | Partial minimum | 276 | 10 | 4,482 |
+| SUBWAY2 | Supported partition | 3,860 | 908 | 0 |
 | SUBWAY3 | Partial minimum | 176 | 12 | 9,704 |
 | WHOUSE | Partial minimum | 84 | 8 | 8,076 |
 
