@@ -537,7 +537,7 @@ uint8_t ValidateHMD(int32_t id)
 }
 
 /* 0x80017844: sub_80017844 (retail inventory name). One-shot restart request: sets the small-data latch, deletes the bomb marker, resets the interface mode and queues LevelDoRestart through sub_800CA780(1, 8, LevelDoRestart). Reconstructed from the US retail executable. */
-void sub_80017844(void)
+void sub_80017844(int32_t unused)
 {
     extern uint8_t SfByte_80115CCA;
     extern void InterfaceDeleteBomb(void);
@@ -545,6 +545,7 @@ void sub_80017844(void)
     extern void LevelDoRestart(void);
     extern void sub_800CA780(int32_t a, int32_t b, void (*callback)(void));
 
+    (void)unused;
     if (SfByte_80115CCA == 0) {
         SfByte_80115CCA = 1;
         InterfaceDeleteBomb();
@@ -620,4 +621,297 @@ int32_t JoystickGobjIsInPureStrafe(uint8_t *gobj)
         return 0;
     }
     return (uint32_t)(SfWord_8010BCA0 - 2) < 2;
+}
+
+/* 0x8006C824: sub_8006C824 (retail inventory name). Resets the current XA request (word 0x80128DA0, halfwords 0x80128DA4..A8) and the queued XA request (sf_engine_xa_queue_word, SfQueuedXaFieldB0..B4) to -1. Match-main round 2, reconstructed from the US retail executable. */
+void sub_8006C824(void)
+{
+    extern int32_t SfWord_80128DA0;
+    extern int16_t SfHalf_80128DA4;
+    extern int16_t SfHalf_80128DA6;
+    extern int16_t SfHalf_80128DA8;
+    extern int16_t SfQueuedXaFieldB0;
+    extern int16_t SfQueuedXaFieldB2;
+    extern int16_t SfQueuedXaFieldB4;
+
+    SfWord_80128DA0 = -1;
+    SfHalf_80128DA8 = -1;
+    SfHalf_80128DA4 = -1;
+    SfHalf_80128DA6 = -1;
+    SF_ENGINE_XA_QUEUE_WORD = (uint32_t)-1;
+    SfQueuedXaFieldB4 = -1;
+    SfQueuedXaFieldB0 = -1;
+    SfQueuedXaFieldB2 = -1;
+}
+
+/* 0x8006C7CC: SysStopXA (SIPHON.MAP name, already bound here). Stops and unprepares XA streaming, resumes the terrain stream and clears the current XA request to -1. Match-main round 2, reconstructed from the US retail executable. */
+void SysStopXA(void)
+{
+    extern int32_t SfWord_80128DA0;
+    extern int16_t SfHalf_80128DA4;
+    extern int16_t SfHalf_80128DA6;
+    extern int16_t SfHalf_80128DA8;
+
+    StopXA();
+    UnprepareXA();
+    UnpauseTerrainStream();
+    SfWord_80128DA0 = -1;
+    SfHalf_80128DA8 = -1;
+    SfHalf_80128DA4 = -1;
+    SfHalf_80128DA6 = -1;
+}
+
+/* 0x8008CF34: sub_8008CF34 (retail inventory name). Plays sound 20 on channel 1 at a copy of the player's position. Match-main round 2, reconstructed from the US retail executable. */
+void sub_8008CF34(void)
+{
+    typedef struct SfPsVec {
+        int32_t x;
+        int32_t y;
+        int32_t z;
+        int32_t pad;
+    } SfPsVec;
+    extern uint8_t *gObjPlayer;
+    extern void SysPlaySong(int32_t song, int32_t channel, void *gobj, int32_t *pos);
+    SfPsVec pos = **(SfPsVec **)(gObjPlayer + 12);
+
+    SysPlaySong(1, 20, 0, &pos.x);
+}
+
+/* 0x800C4AC4: sub_800C4AC4 (retail inventory name). Walks the gSEvent sound-event list and removes every event of kind 12 or 13 with RemoveSoundEvent. Match-main round 2, reconstructed from the US retail executable. */
+void sub_800C4AC4(void)
+{
+    uint8_t *event = (uint8_t *)gSEvent;
+
+    while (event != 0) {
+        if ((uint16_t)(*(uint16_t *)event - 12) < 2)
+            event = (uint8_t *)(uintptr_t)RemoveSoundEvent(event);
+        else
+            event = *(uint8_t **)(event + 24);
+    }
+}
+
+/* 0x80086E44: TextSetStringIntensity (SIPHON.MAP name, already bound here). Sets the RGB intensity bytes of a text string by handle and refreshes the text state. Match-main round 2, reconstructed from the US retail executable. */
+void TextSetStringIntensity(uint16_t id, uint8_t r, uint8_t g, uint8_t b)
+{
+    extern void sub_800834D8(void);
+    uint8_t *text = (uint8_t *)(uintptr_t)SfTextLookupStringHandle(id);
+
+    if (text != 0) {
+        text[16] = r;
+        text[17] = g;
+        text[18] = b;
+        sub_800834D8();
+    }
+}
+
+/* 0x80029F74: sub_80029F74 (retail inventory name). Stores two parameters in a 12-slot timer record, appends the object id when a slot is free and queues sub_8002A0A4 for the next tick. Match-main round 2, reconstructed from the US retail executable. */
+void sub_80029F74(uint8_t *timer, int32_t a, int32_t b, uint8_t *obj)
+{
+    extern void sub_8002A0A4(void);
+    extern void SysExeTickQueueTimer(void *callback, int32_t ticks, int32_t data);
+    int32_t n = *(int32_t *)(timer + 4);
+
+    *(int32_t *)(timer + 56) = a;
+    *(int32_t *)(timer + 60) = b;
+    if (n != 12) {
+        *(int32_t *)(timer + 8 + n * 4) = *(int16_t *)(obj + 2);
+        (*(int32_t *)(timer + 4))++;
+        SysExeTickQueueTimer((void *)(uintptr_t)sub_8002A0A4, 1, (int32_t)(uintptr_t)timer);
+    }
+}
+
+/* 0x80034810: sub_80034810 (retail inventory name). Copies the 16 default joystick bindings (mJoyBtnInfo configuration 0) to configuration 1. Match-main round 2, reconstructed from the US retail executable. */
+void sub_80034810(void)
+{
+    int32_t i;
+
+    for (i = 0; i < 16; i++)
+        mJoyBtnInfo[1][i] = mJoyBtnInfo[0][i];
+}
+
+/* 0x80034870: sub_80034870 (retail inventory name). Copies the 16 default joystick bindings (mJoyBtnInfo configuration 0) to configuration 3. Match-main round 2, reconstructed from the US retail executable. */
+void sub_80034870(void)
+{
+    int32_t i;
+
+    for (i = 0; i < 16; i++)
+        mJoyBtnInfo[3][i] = mJoyBtnInfo[0][i];
+}
+
+/* 0x800349F8: sub_800349F8 (retail inventory name). Copies the 16 default joystick bindings (mJoyBtnInfo configuration 0) to configuration 7. Match-main round 2, reconstructed from the US retail executable. */
+void sub_800349F8(void)
+{
+    int32_t i;
+
+    for (i = 0; i < 16; i++)
+        mJoyBtnInfo[7][i] = mJoyBtnInfo[0][i];
+}
+
+/* 0x80096A30: sub_80096A30 (retail inventory name). Updates an object with sub_80096708, then while its byte 56 is set re-evaluates it with sub_80095464 and calls sub_800950C4 when it stays set. Match-main round 2, reconstructed from the US retail executable. */
+void sub_80096A30(uint8_t *obj)
+{
+    extern void sub_80096708(uint8_t *obj);
+    extern uint8_t sub_80095464(uint8_t *a, int32_t b, int32_t c);
+    extern void sub_800950C4(uint8_t *obj);
+
+    sub_80096708(obj);
+    if (obj[56]) {
+        obj[56] = sub_80095464(obj + 68, *(int32_t *)(obj + 36), *(int32_t *)(obj + 48));
+        if (obj[56])
+            sub_800950C4(obj);
+    }
+}
+
+/* 0x800C4978: RemoveSoundEvent (SIPHON.MAP name, already bound here). Unlinks a sound event from the gSEvent list, marks its index -1 and returns the event that followed it. Match-main round 2, reconstructed from the US retail executable. */
+int32_t RemoveSoundEvent(void *event)
+{
+    SfSoundEvent *target = (SfSoundEvent *)event;
+    SfSoundEvent *prev;
+    SfSoundEvent *next;
+
+    if (target == 0)
+        return 0;
+    if (gSEvent == target) {
+        gSEvent = target->next;
+        target->index = -1;
+        return (int32_t)(uintptr_t)gSEvent;
+    }
+    prev = gSEvent;
+    while ((next = prev->next) != target)
+        prev = next;
+    prev->next = target->next;
+    target->index = -1;
+    return (int32_t)(uintptr_t)prev->next;
+}
+
+/* 0x8001B51C: sub_8001B51C (retail inventory name). Copies the camera target (only its x when camera mode word 760 is zero) and passes it with the record at 0x8011921C to sub_8001B224. Match-main round 2, reconstructed from the US retail executable. */
+void sub_8001B51C(void)
+{
+    typedef struct SfCamVec {
+        int32_t x;
+        int32_t y;
+        int32_t z;
+        int32_t pad;
+    } SfCamVec;
+    typedef struct SfCamView {
+        uint8_t pad000[760];
+        int32_t mode;
+        uint8_t pad2fc[4];
+        SfCamVec target;
+    } SfCamView;
+    extern uint32_t SfData_8011921C;
+    extern void sub_8001B224(SfCamVec *point, void *out);
+    SfCamVec point;
+
+    if (((SfCamView *)gCamera)->mode == 0)
+        point.x = ((SfCamView *)gCamera)->target.x;
+    else
+        point = ((SfCamView *)gCamera)->target;
+    sub_8001B224(&point, &SfData_8011921C);
+}
+
+/* 0x80044900: sub_80044900 (retail inventory name). When the spare text window is open and the random tick matches gSystemTick, adds one of four random strings from the table at 0x8010DE90 for 20 ticks. Match-main round 2, reconstructed from the US retail executable. */
+void sub_80044900(void)
+{
+    extern uint8_t gSpareTextWindow;
+    extern int32_t gSystemTick;
+    extern char *SfData_8010DE90[];
+    extern uint16_t TextAddString(uint8_t window, char *text, int32_t time, int32_t flags);
+    extern int32_t rand(void);
+    int32_t r = rand();
+
+    if (gSpareTextWindow != 255 && (r & 0x3F) == (gSystemTick & 0x3F))
+        TextAddString(gSpareTextWindow, SfData_8010DE90[(r >> 8) & 3], 20, 0);
+}
+
+/* 0x8008BEA0: sub_8008BEA0 (retail inventory name). Returns 1 when an id other than -1 is held in one of the SfWord_8011683C six-byte slots at 0x80121758. Match-main round 2, reconstructed from the US retail executable. */
+int32_t sub_8008BEA0(int16_t id)
+{
+    typedef struct SfPickSlot {
+        int16_t kind;
+        int16_t id;
+        int16_t count;
+    } SfPickSlot;
+    extern int32_t SfWord_8011683C;
+    extern SfPickSlot SfHalf_80121758[];
+    int32_t i;
+
+    if (id == -1)
+        return 0;
+    for (i = 0; i < SfWord_8011683C; i++) {
+        if (id == SfHalf_80121758[i].id)
+            return 1;
+    }
+    return 0;
+}
+
+/* 0x80017890: sub_80017890 (retail inventory name). One-shot: shows the pending mission message (unless suppressed) for twice its length plus 224 ticks, calls sub_80017844(0) and queues sub_8001793C. Match-main round 2, reconstructed from the US retail executable. */
+void sub_80017890(void)
+{
+    extern uint8_t SfByte_80115CC8;
+    extern uint8_t SfByte_80115CC9;
+    extern char *SfWord_801162DC;
+    extern size_t strlen(const char *s);
+    extern int32_t LevelMissionCtrMsg(char *msg, int32_t ticks);
+    extern void sub_80017844(int32_t a);
+    extern void sub_8001793C(void);
+    extern void SysExeTickQueueTimer(void *callback, int32_t ticks, int32_t data);
+
+    if (SfByte_80115CC9 == 0) {
+        SfByte_80115CC9 = 1;
+        if (SfByte_80115CC8 == 0)
+            LevelMissionCtrMsg(SfWord_801162DC, (int32_t)strlen(SfWord_801162DC) * 2 + 224);
+        sub_80017844(0);
+        SysExeTickQueueTimer((void *)(uintptr_t)sub_8001793C, 0, 0);
+    }
+}
+
+/* 0x80087194: sub_80087194 (retail inventory name). Fades every glyph colour of every text string in a list by a quarter. Match-main round 2, reconstructed from the US retail executable. */
+void sub_80087194(uint8_t *list)
+{
+    typedef struct SfFadeGlyph {
+        uint8_t pad00[20];
+        uint8_t r;
+        uint8_t g;
+        uint8_t b;
+        uint8_t pad17[21];
+    } SfFadeGlyph;
+    typedef struct SfFadeText {
+        SfFadeGlyph *glyphs;
+        uint8_t pad04[8];
+        uint16_t count;
+        uint8_t pad0e[10];
+        struct SfFadeText *next;
+    } SfFadeText;
+    SfFadeText *text = (SfFadeText *)list;
+    SfFadeGlyph *g;
+    int32_t i;
+
+    while (text != 0) {
+        g = text->glyphs;
+        for (i = text->count; i > 0; i--) {
+            g->r -= g->r >> 2;
+            g->g -= g->g >> 2;
+            g->b -= g->b >> 2;
+            g++;
+        }
+        text = text->next;
+    }
+}
+
+/* 0x800D0E94: Fooble (prototype MAP name at the paired address). Moves angle a a quarter of the way toward angle b on the 4096 circle, taking the short way round and wrapping into -2048..2048. Match-main round 2, reconstructed from the US retail executable. */
+int32_t Fooble(int32_t a, int32_t b)
+{
+    if ((a - b < 0 ? b - a : a - b) > 2048) {
+        if (a < 0)
+            b -= 4096;
+        else
+            a -= 4096;
+    }
+    a += (b - a) >> 2;
+    if (a < -2048)
+        a += 4096;
+    if (a > 2048)
+        a -= 4096;
+    return a;
 }

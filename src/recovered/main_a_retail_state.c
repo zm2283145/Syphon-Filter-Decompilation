@@ -478,10 +478,6 @@ int32_t rand(void)
 {
     return (int32_t)(uintptr_t)sf_draft_call(0x800EC8F4u, 0u, 0);
 }
-void SysStopXA(void)
-{
-    (void)sf_draft_call(0x8006C7CCu, 0u, 0);
-}
 int32_t SysPlaySong(int32_t a0, int32_t a1, void * a2, int32_t a3)
 {
     uint32_t args[4];
@@ -843,15 +839,6 @@ uint8_t sub_8008B164(uint8_t *gobj, int32_t a, int32_t b)
     return (uint8_t)sf_draft_call(0x8008B164u, 3u, args);
 }
 
-void TextSetStringIntensity(uint16_t id, uint8_t r, uint8_t g, uint8_t b)
-{
-    uint32_t args[4];
-    args[0] = (uint32_t)id;
-    args[1] = (uint32_t)r;
-    args[2] = (uint32_t)g;
-    args[3] = (uint32_t)b;
-    (void)sf_draft_call(0x80086E44u, 4u, args);
-}
 uint8_t CameraInit(uint8_t *cam, uint8_t *camera, SfOffset4 *position, SfOffset4 *angle, int32_t fov, void *view, uint8_t priority, int32_t a7, uint8_t *mode, uint8_t *params, uint8_t activate, uint8_t display)
 {
     uint32_t args[12];

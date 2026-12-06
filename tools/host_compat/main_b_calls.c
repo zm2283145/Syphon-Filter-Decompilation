@@ -255,7 +255,6 @@ int16_t sub_800BFC68(void *block, int16_t id, int32_t volume, int16_t pan) { (vo
 char *sub_8008B668(int16_t item, uint8_t named, uint8_t plural) { (void)item; (void)named; (void)plural; main_b_calls++; return SfEmptyString; }
 int32_t EGSGeometry_GetBoundingBox(void *a, void *b, int32_t *box) { (void)a; (void)b; (void)box; main_b_calls++; return 0; }
 void *FindSoundEvent(int32_t a, int32_t b, int32_t c) { (void)a; (void)b; (void)c; main_b_calls++; return 0; }
-int32_t RemoveSoundEvent(void *event) { (void)event; main_b_calls++; return 0; }
 void SsSetSerialAttr(int8_t s, int8_t attr, int8_t mode) { (void)s; (void)attr; (void)mode; main_b_calls++; }
 void SsSetSerialVol(int8_t s, int16_t l, int16_t r) { (void)s; (void)l; (void)r; main_b_calls++; }
 void *MatrixNormal_0(void *a, void *b) { (void)a; (void)b; main_b_calls++; return 0; }
@@ -353,7 +352,6 @@ int32_t mCurWeaponAnimIdx;
 uint32_t mPointSrcLights[8];
 char taserTargetBone;
 void *SfCobjInfoUnusedListAddr;
-void sub_80029F74(char *name, int a1, int a2, int a3) { (void)name; (void)a1; (void)a2; (void)a3; main_b_calls++; }
 void sub_80029FD4(char *name, int a1, int a2, int a3) { (void)name; (void)a1; (void)a2; (void)a3; main_b_calls++; }
 int sub_80032340(char *target) { (void)target; main_b_calls++; return 0; }
 void sub_8006CB74(uint8_t *gobj, int32_t all) { (void)gobj; (void)all; main_b_calls++; }
@@ -810,7 +808,6 @@ void sub_8008B82C(char *buffer, int32_t count, int32_t item) { (void)buffer; (vo
 void sub_8008B8B0(char *buffer) { (void)buffer; main_b_calls++; }
 void sub_8008CD00(char *buffer, int32_t item) { (void)buffer; (void)item; main_b_calls++; }
 void sub_8008CB5C(int32_t id) { (void)id; main_b_calls++; }
-void sub_8008CF34(int32_t mode) { (void)mode; main_b_calls++; }
 
 /* Round 59 stand-ins */
 int32_t SfNpcIqMidGoal[4];
@@ -862,3 +859,18 @@ void sub_800CA780(int32_t a, int32_t b, void (*callback)(void)) { (void)a; (void
 uint32_t SfData_80119398[1];
 int32_t SfWord_8010BCA0;
 int32_t **sub_800208F4(void) { main_b_calls++; return 0; }
+int32_t SfWord_80128DA0;
+int16_t SfHalf_80128DA4;
+int16_t SfHalf_80128DA6;
+int16_t SfHalf_80128DA8;
+void sub_8002A0A4(void) { main_b_calls++; }
+void sub_80096708(uint8_t *obj) { (void)obj; main_b_calls++; }
+uint8_t sub_80095464(uint8_t *a, int32_t b, int32_t c) { (void)a; (void)b; (void)c; main_b_calls++; return 0; }
+void sub_800950C4(uint8_t *obj) { (void)obj; main_b_calls++; }
+void sub_8001B224(void *point, void *out) { (void)point; (void)out; main_b_calls++; }
+uint32_t SfData_8011921C;
+char *SfData_8010DE90[4];
+void sub_8001793C(void) { main_b_calls++; }
+uint8_t SfByte_80115CC8;
+uint8_t SfByte_80115CC9;
+char *SfWord_801162DC;
