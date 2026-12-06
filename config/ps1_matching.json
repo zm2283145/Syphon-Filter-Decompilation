@@ -11113,6 +11113,23 @@
         "size": 168,
         "target_sha256": "90adb0daa8fc4fcfb5a3b3c4f8981d9381f0904bf8dd4d143cfa56b132e846d3"
       }
+    },
+    {
+      "name": "INTERACTObjDispatch",
+      "address": "0x80090624",
+      "size": 1720,
+      "target_sha256": "2067522af79643909bba17d7181fdf47e8b3479205a5f299f4c5f20abc9945df",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerOffset,gObjPlayer"
+      ],
+      "rodata": {
+        "address": "0x800131E8",
+        "size": 168,
+        "target_sha256": "2de2da10e4949f7924065ea728cb59c1c84a6b0b3ce1bc4ad59fb99eb95c7a89"
+      }
     }
   ],
   "external_functions": [
@@ -19135,6 +19152,34 @@
       "address": "0x8015037C",
       "size": 4,
       "identity_evidence": "Authored name; overlay code outside the main text called by SWITCHObjDispatch message 2 with the switch and its type, bound as a symbol (as SfOvlEntry_8014EDBC)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfOvlEntry_80148BD4",
+      "address": "0x80148BD4",
+      "size": 4,
+      "identity_evidence": "Authored name; overlay code outside the main text called by INTERACTObjDispatch message 10 path step for type-100 objects, bound as a symbol (as SfOvlEntry_8014EDBC)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfOvlEntry_80148588",
+      "address": "0x80148588",
+      "size": 4,
+      "identity_evidence": "Authored name; overlay code outside the main text called by INTERACTObjDispatch message 10 path step for other moving objects, bound as a symbol (as SfOvlEntry_8014EDBC)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfOvlEntry_80148B58",
+      "address": "0x80148B58",
+      "size": 4,
+      "identity_evidence": "Authored name; overlay code outside the main text called by INTERACTObjDispatch message 42 path restart for type-100 objects, bound as a symbol (as SfOvlEntry_8014EDBC)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfOvlEntry_8014FA84",
+      "address": "0x8014FA84",
+      "size": 4,
+      "identity_evidence": "Authored name; overlay code outside the main text called by INTERACTObjDispatch message 2 setup with the object and its type, bound as a symbol (as SfOvlEntry_8014EDBC)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

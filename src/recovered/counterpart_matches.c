@@ -13494,3 +13494,236 @@ void SWITCHObjDispatch(uint8_t *message)
 #undef SF_SW_MODELS
 #undef SF_SW_PLAYER
 }
+
+/* 0x80090624: INTERACTObjDispatch (prototype MAP name). Interactive object messages:
+   path stepping for moving objects (10), collision setup and teardown, use-prompt enter
+   and leave (18/19) with the locked-text callback, use (20/36/39), state save (41) and
+   restore (42) of flags and height, and overlay setup (2). */
+void INTERACTObjDispatch(uint8_t *message)
+{
+    typedef struct SfIaVec {
+        int32_t x;
+        int32_t y;
+        int32_t z;
+        int32_t pad;
+    } SfIaVec;
+    typedef struct SfIaFrame {
+        uint8_t pad00[20];
+        int32_t x;
+        int32_t y;
+        int32_t z;
+    } SfIaFrame;
+    typedef struct SfIaAnim {
+        uint8_t pad00[8];
+        uint8_t detail;
+        uint8_t pad09;
+        uint8_t flags;
+        uint8_t pad0b;
+        SfIaFrame *frame;
+    } SfIaAnim;
+    typedef struct SfIaMove {
+        uint8_t pad000[268];
+        SfIaVec pos;
+        uint8_t pad11c[72];
+        int32_t pathPoint;
+        uint8_t pad168[4];
+        int32_t pathStep;
+    } SfIaMove;
+    typedef struct SfIaObj {
+        uint8_t flags;
+        uint8_t pad01;
+        int16_t id;
+        int32_t level;
+        SfIaAnim *anim;
+        SfIaMove *move;
+        uint8_t pad10[19];
+        uint8_t flags23;
+    } SfIaObj;
+    typedef struct SfIaInfo {
+        int32_t type;
+        uint8_t pad04[48];
+        SfIaObj *runtime;
+        uint8_t pad38[20];
+    } SfIaInfo;
+    typedef struct SfIaModel {
+        int16_t kind;
+        uint8_t pad02[18];
+    } SfIaModel;
+    typedef struct SfIaMsg {
+        uint16_t id;
+        uint16_t priority;
+        int32_t from;
+        int32_t to;
+        int32_t *data0;
+        uint16_t *data1;
+    } SfIaMsg;
+    extern void SysPlaySong(int32_t song, int32_t channel, int32_t first, int32_t second);
+    extern void UseObject(int32_t id);
+    extern void SysPostMessage(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f, int32_t g, int32_t h);
+    extern uint32_t TextStatusMessage(const char *text, int32_t duration);
+    extern int32_t CobjAddBulletCollisionBoxGobj(void *gobj, uint8_t kind, int32_t box, uint8_t enabled);
+    extern int32_t CobjRemoveBulletCollisionBoxGobj(void *gobj);
+    extern void SfOvlEntry_80148BD4(SfIaObj *obj);
+    extern void SfOvlEntry_80148588(SfIaObj *obj);
+    extern void SfOvlEntry_80148B58(SfIaObj *obj);
+    extern void SfOvlEntry_8014FA84(SfIaObj *obj, int32_t type);
+    extern int32_t PathGetNumPoints(int16_t *path);
+#ifdef SF_PS1_MATCHING
+    extern SfIaInfo *sfIaInfos __asm__("gameObjectsInfo");
+    extern SfIaModel *sfIaModels __asm__("gameObjectsModelInfo");
+    extern int32_t sfIaPlayer __asm__("gPlayerOffset");
+    extern SfIaObj *sfIaPlayerObj __asm__("gObjPlayer");
+#define SF_IA_INFOS sfIaInfos
+#define SF_IA_MODELS sfIaModels
+#define SF_IA_PLAYER sfIaPlayer
+#define SF_IA_PLAYER_OBJ sfIaPlayerObj
+#else
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+    extern SfLevelModelRecord20 *gameObjectsModelInfo;
+    extern int32_t gPlayerOffset;
+    extern uint8_t *gObjPlayer;
+#define SF_IA_INFOS ((SfIaInfo *)(void *)gameObjectsInfo)
+#define SF_IA_MODELS ((SfIaModel *)(void *)gameObjectsModelInfo)
+#define SF_IA_PLAYER gPlayerOffset
+#define SF_IA_PLAYER_OBJ ((SfIaObj *)(void *)gObjPlayer)
+#endif
+#define SF_IA_MSG ((SfIaMsg *)(void *)message)
+    SfIaVec pos;
+    SfIaVec other;
+    SfIaObj *obj = SF_IA_INFOS[SF_IA_MSG->to].runtime;
+    int32_t type = obj->id == 666 ? 666 : SF_IA_MODELS[SF_IA_INFOS[obj->id].type].kind;
+    const char *text;
+    uint16_t flags;
+
+#ifndef SF_PS1_MATCHING
+    /* Retail message 42 compares against a stale stack word; give host builds a defined value. */
+    other.y = 0;
+#endif
+    switch (SF_IA_MSG->id) {
+    case 10:
+        if (obj->move != 0) {
+            if (type == 100) {
+                SfOvlEntry_80148BD4(obj);
+            } else {
+                SfOvlEntry_80148588(obj);
+            }
+        }
+        break;
+    case 6:
+        if (type != 88 || (obj->flags & 0x20)) {
+            CobjAddBulletCollisionBoxGobj(obj, 1, 0, type == 88 || type == 100);
+            CobjAddCollisionBoxGobj((SfCollisionBoxOwner12 *)(void *)obj, 1, 0, 1, 0);
+        }
+        break;
+    case 5:
+        if (type != 88 || (obj->flags & 0x20)) {
+            CobjRemoveBulletCollisionBoxGobj(obj);
+            CobjRemoveCollisionBoxGobj((SfCollisionBoxOwner12 *)(void *)obj);
+        }
+        break;
+    case 18:
+        obj->flags |= 0x40;
+        if (!(obj->flags & 0x20)) {
+            if (!(obj->flags & 0x10) || (type != 100 && type != 108)) {
+                PickupAddUseMsg(obj->id, 3);
+            }
+            if (!(obj->flags & 0x10)) {
+                pos.x = obj->anim->frame->x;
+                pos.y = obj->anim->frame->y;
+                pos.z = obj->anim->frame->z;
+                pos.y = -pos.y;
+                other = SF_IA_PLAYER_OBJ->move->pos;
+                SysPostMessage((pos.y < other.y + 105 && type != 108) ? 36 : 20, 4, obj->id, SF_IA_PLAYER, 0, 0, 0, 0);
+            } else if (SfLockedStringCallback != 0 && type == 88) {
+                text = ((const char *(*)(int32_t, int32_t))SfLockedStringCallback)(obj->id, 88);
+                if (text != 0) {
+                    TextStatusMessage(text, 0);
+                }
+            }
+        }
+        break;
+    case 19:
+        obj->flags &= ~0x40;
+        if (!(obj->flags & 0x20)) {
+            if (!(obj->flags & 0x10) || (type != 100 && type != 108)) {
+                PickupRemoveUseMsg(obj->id);
+            }
+            if (!(obj->flags & 0x10)) {
+                SysPostMessage(25, 3, obj->id, SF_IA_PLAYER, 0, 0, 0, 0);
+            }
+        }
+        break;
+    case 20:
+    case 36:
+    case 39:
+        if (!(*(uint32_t *)(void *)obj & 0x30)) {
+            obj->flags |= 0x20;
+            ((void (*)(int32_t))gObjectInteractionCallback)(obj->id);
+            pos.x = obj->anim->frame->x;
+            pos.y = obj->anim->frame->y;
+            pos.z = obj->anim->frame->z;
+            pos.y = -pos.y;
+            SysPlaySong(1, 20, 0, (int32_t)(uintptr_t)&pos);
+            if (type != 88) {
+                if (obj->anim->flags & 8) {
+                    EGSAnimShowDetailDef((SfAnimDetail *)(void *)obj->anim);
+                }
+                EGSDisplayRemoveDamage(obj);
+            } else {
+                obj->anim->detail &= ~8;
+                CobjAddBulletCollisionBoxGobj(obj, 1, 0, 1);
+                CobjAddCollisionBoxGobj((SfCollisionBoxOwner12 *)(void *)obj, 1, 0, 1, 0);
+            }
+            UseObject(obj->id);
+        }
+        break;
+    case 41:
+        if (obj->move != 0 && (type == 100 || type == 108)) {
+            other.x = obj->anim->frame->x;
+            other.y = obj->anim->frame->y;
+            other.z = obj->anim->frame->z;
+            other.y = -other.y;
+            *SF_IA_MSG->data0 = other.y;
+        } else {
+            *SF_IA_MSG->data0 = 0;
+        }
+        *SF_IA_MSG->data1 = obj->flags;
+        break;
+    case 42:
+        flags = *SF_IA_MSG->data1;
+        obj->flags = flags;
+        if (obj->move != 0) {
+            if (type == 100) {
+                if (flags & 8) {
+                    obj->move->pathPoint = PathGetNumPoints((int16_t *)(void *)obj) - 1;
+                    obj->move->pathStep = 0;
+                    SfOvlEntry_80148B58(obj);
+                }
+            } else if (type == 108) {
+                if (obj->level <= other.y) {
+                    obj->flags23 = (obj->flags23 & ~4) | 2;
+                }
+            } else {
+                break;
+            }
+            other.x = obj->anim->frame->x;
+            other.y = obj->anim->frame->y;
+            other.z = obj->anim->frame->z;
+            other.y = -other.y;
+            other.y = *SF_IA_MSG->data0;
+            EGSFrameSetPosition((SfFrame *)(void *)obj->anim->frame, 0, (const SfVector3 *)(void *)&other);
+        }
+        if (type != 88 && (obj->anim->flags & 8) && (*(uint32_t *)(void *)obj & 0x28) == 0x20) {
+            EGSAnimShowDetailDef((SfAnimDetail *)(void *)obj->anim);
+        }
+        break;
+    case 2:
+        SfOvlEntry_8014FA84(obj, type);
+        break;
+    }
+#undef SF_IA_MSG
+#undef SF_IA_INFOS
+#undef SF_IA_MODELS
+#undef SF_IA_PLAYER
+#undef SF_IA_PLAYER_OBJ
+}

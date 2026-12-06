@@ -832,3 +832,7 @@ void SfOvlEntry_8015389C(void *gobj, int32_t mode) { (void)gobj; (void)mode; mai
 void sub_8002AD54(uint8_t *message) { (void)message; main_b_calls++; }
 void sub_8002DE00(void *gobj, int32_t from) { (void)gobj; (void)from; main_b_calls++; }
 void SfOvlEntry_8015037C(void *gobj, int16_t type) { (void)gobj; (void)type; main_b_calls++; }
+void SfOvlEntry_80148BD4(void *obj) { (void)obj; main_b_calls++; }
+void SfOvlEntry_80148588(void *obj) { (void)obj; main_b_calls++; }
+void SfOvlEntry_80148B58(void *obj) { (void)obj; main_b_calls++; }
+void SfOvlEntry_8014FA84(void *obj, int32_t type) { (void)obj; (void)type; main_b_calls++; }
