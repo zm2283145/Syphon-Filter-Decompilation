@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "b126e1cfec1fd5afab51ead4e98d4887d916390a6cf7da0281242142d90f8ffe",
+  "source_digest": "6f25360875b8423540602a5ae2166b406a47d07528c2dcdbcab06b00c039b386",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -16217,6 +16217,30 @@
       }
     },
     {
+      "name": "iDamageShowParticle",
+      "source_path": "src/recovered/claude_main_r1.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerOffset,gSniperMode,gCurrentWeapon,gSniperBonesHit,gPlayerOnFireFlag"
+      ],
+      "address": "0x8006784C",
+      "target_size": 3736,
+      "compiled_size": 3736,
+      "compiled_sha256": "d312cc31da8fa44fde748b9765918d433a27bed35464cc1cf8bad890b3d9cc4f",
+      "exact": true,
+      "rodata": {
+        "address": "0x800120D4",
+        "target_size": 96,
+        "compiled_address": "0x800120D4",
+        "compiled_size": 96,
+        "compiled_sha256": "c0bd4b0a6149d892c3932fa88500f127c4171ed8387eb1f60387c34c102efe8d",
+        "exact": true
+      }
+    },
+    {
       "name": "DamageGobjCAS2",
       "source_path": "src/recovered/counterpart_matches.c",
       "compiler": "gcc-2.7.2-psx",
@@ -16491,12 +16515,12 @@
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "b126e1cfec1fd5afab51ead4e98d4887d916390a6cf7da0281242142d90f8ffe",
+    "source_digest": "6f25360875b8423540602a5ae2166b406a47d07528c2dcdbcab06b00c039b386",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "8cac234336628ea270e997352f29b5227180001e4ca7a13f2391d5bccfd2ee78",
+      "inventory_sha256": "1f4741bdd9019d645d8b4552af10429d601355555cfc9c661b8c6b070c47fa33",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -24817,7 +24841,7 @@
               "native_source": "src/recovered/overlay_init_counterparts.c",
               "native_body_sha256": "98cca57d8baeaa9f7e945dd17a1d93814113a8e37791fc48d012173f8363d392",
               "guest_source": "src/xport/overlays/init/counterparts.c",
-              "guest_body_sha256": "b381d9f1ea0eee420589c0b7568257699ea7c2dc2cbf61629de34ca19993a9e8",
+              "guest_body_sha256": "13fa97ccf42c17b03ce2e3b238498895af04926f29c03a06f0eee6b8d73f036c",
               "compiler": "gcc-2.7.2-psx",
               "compiler_extra_flags": [],
               "assembler_flags": [],
@@ -40902,7 +40926,7 @@
         "guest": {
           "symbol": "sf_InitFindLinkedCamera",
           "source": "src/xport/overlays/init/counterparts.c",
-          "body_sha256": "b381d9f1ea0eee420589c0b7568257699ea7c2dc2cbf61629de34ca19993a9e8",
+          "body_sha256": "13fa97ccf42c17b03ce2e3b238498895af04926f29c03a06f0eee6b8d73f036c",
           "header": "include/sf/overlay_init.h",
           "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
           "profile": {
@@ -40924,7 +40948,7 @@
           "compiled_size": 372,
           "compiled_sha256": "89827bd291a902bffe71f7ed5211fa96a58d0e138b92fc75762092b6a20de3a1",
           "exact": true,
-          "preprocessed_sha256": "751a5858579eee15e5a0b09fff0a5b1f92a9bcb263bade6b51a21341e4848857",
+          "preprocessed_sha256": "39d125588db73b173d0a583688f2772d92f18f60253f9fb1baa47a7f48a483d8",
           "linker_sha256": "4d7a8b1c7370354ebea561b0319c5530b0ee17594ec7086c51843f907d0ce2d1",
           "linked_artifact": "local/build/ps1/overlay-matching/INIT/InitFindLinkedCamera/guest/function.elf",
           "linked_artifact_sha256": "944a78457e84d2810865cc2099fad368f63056efa8dc380296a84923c87c131f",
