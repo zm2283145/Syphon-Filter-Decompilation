@@ -7564,6 +7564,13 @@
       "target_sha256": "12ba1bd3a06a37d0025dd7fe30e6df3c1ee39846903c5f0ee23699058482c5aa"
     },
     {
+      "name": "LOSSetupGTE",
+      "address": "0x80077BFC",
+      "size": 436,
+      "asm_source": "src/asm/los_setup_gte.s",
+      "target_sha256": "11e745be6a37e4dbcbb668e89d28be51376cec6d80ce9ae559e22e128fe93299"
+    },
+    {
       "name": "WeaponReload",
       "address": "0x800463D0",
       "size": 152,
@@ -10999,6 +11006,24 @@
       ]
     },
     {
+      "name": "iDamageShowParticle",
+      "address": "0x8006784C",
+      "size": 3736,
+      "target_sha256": "d312cc31da8fa44fde748b9765918d433a27bed35464cc1cf8bad890b3d9cc4f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerOffset,gSniperMode,gCurrentWeapon,gSniperBonesHit,gPlayerOnFireFlag"
+      ],
+      "prototype": "0x80066DB4",
+      "rodata": {
+        "address": "0x800120D4",
+        "size": 96,
+        "target_sha256": "c0bd4b0a6149d892c3932fa88500f127c4171ed8387eb1f60387c34c102efe8d"
+      }
+    },
+    {
       "name": "DamageGobjCAS2",
       "address": "0x80068770",
       "size": 2740,
@@ -11149,6 +11174,48 @@
         "size": 16,
         "target_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
       }
+    },
+    {
+      "name": "iCollisionPhysicsVectorProjectOnFaces",
+      "address": "0x80072F84",
+      "size": 524,
+      "target_sha256": "cdca76ae64d8f02d6a4156d0dc969a98dc6168908ba7416238cff2172d2b4c62",
+      "compiler": "gcc-2.7.2-psx",
+      "prototype": "0x80072AE0"
+    },
+    {
+      "name": "PlaySoundVolPanByID",
+      "address": "0x800C03CC",
+      "size": 116,
+      "target_sha256": "296afad3a2a3face52e44ef1266870fe36b04347bb0597d3200ad3bbaaa06afe",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "PlaySoundVolPanByNum",
+      "address": "0x800C0440",
+      "size": 100,
+      "target_sha256": "8d5cdcb0f1a92b4fcbc5b1ae94390611d10305c0c50f0be0cdedab856f053675",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "EGSFileOpen",
+      "address": "0x800DEEF4",
+      "size": 400,
+      "target_sha256": "e49ba86849fcd02e042ef41daef7d401f8643fb3f6bb171858d52bf88b061740",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSFileClose",
+      "address": "0x800DF3B0",
+      "size": 128,
+      "target_sha256": "6b35e908f46afa6b8d4acdd4025c920eb25aaacb72ac26084e4b0bc4f07f12b0",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -12511,11 +12578,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "iDamageShowParticle",
-      "address": "0x8006784C",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "iTextDeleteString",
       "address": "0x80087660",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -12768,11 +12830,6 @@
     {
       "name": "InitBxv2",
       "address": "0x80076630",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "LOSSetupGTE",
-      "address": "0x80077BFC",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
@@ -13428,6 +13485,18 @@
       "address": "0x80052448",
       "status": "unverified dependency",
       "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction): pane extent scaler called by ParticleGlassPaneWall"
+    },
+    {
+      "name": "ParticleGlassPaneCeiling",
+      "address": "0x80052EF8",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype MAP name ParticleGlassPaneCeiling (prototype 0x80053820, opcode-shape counterpart of retail 0x80052EF8); retail address binding only: ceiling glass shatter called by iDamageShowParticle kinds 5/17"
+    },
+    {
+      "name": "ParticleGlassPoint",
+      "address": "0x80051878",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype MAP name ParticleGlassPoint (prototype 0x800522F4); retail address binding only: the callee at the same call site of iDamageShowParticle kind 10, same arguments as the prototype call"
     }
   ],
   "global_pointer": "0x80115C68",

@@ -193,6 +193,72 @@ int32_t EGSFileRewind(SfFileR *file)
     return fileSetCdLocation(file);
 }
 
+/* EGSFileOpen (SIPHON.MAP), retail 0x800DEEF4, 400 bytes: pause any stream (returning its status on failure),
+ * take a free file slot, look the name up (fog header first, then the CD; up to five tries) and fill the slot
+ * with the start position, size, last sector and a working copy of position/size, then seek. A missing file
+ * frees the slot and reports error 5; an empty one error 4. The PC open path EGSFileOpenPC follows at 0x800DF084.
+ * Host builds keep the hook in tools/host_compat (build_host HOST_TEST_HOOKS). */
+int32_t EGSFileOpen(const char *name, uint32_t *file)
+{
+    extern SfCdFileInfo *EGSFileSearchCD(SfCdFileInfo *entry, const char *name);
+    SfCdFileInfo entry;
+    SfCdFileInfo *found;
+    int32_t attempt;
+    int32_t pause_status;
+    uint32_t sector;
+    int32_t result;
+
+    if (!name || !file)
+        return 1;
+    if (gIsStreamingFlag == 1) {
+        pause_status = sfEGSFileStreamPauseStatus(0);
+        if (pause_status)
+            return pause_status;
+    }
+    *file = FindFreeFile();
+    if (!*file)
+        return 3;
+    attempt = 0;
+    found = 0;
+    while (!found && attempt++ < 5)
+        found = EGSFileSearchCD(&entry, name);
+    if (!found) {
+        ((uint32_t *)(uintptr_t)*file)[1] = 0xcacacacau;
+        *file = 0;
+        sub_800DF43C(5);
+        return 5;
+    }
+    if (entry.size) {
+        sector = (uint32_t)CdPosToInt(entry.location.byte);
+        *(SfCdLocation *)(uintptr_t)*file = entry.location;
+        ((uint32_t *)(uintptr_t)*file)[1] = entry.size;
+        ((uint32_t *)(uintptr_t)*file)[2] =
+            sector + ((entry.size + 2047u) >> 11) - 1u;
+        *(SfCdLocation *)(uintptr_t)(*file + 12u) = entry.location;
+        ((uint32_t *)(uintptr_t)*file)[4] = entry.size;
+        result = fileSetCdLocation((SfFileR *)(uintptr_t)*file);
+    } else {
+        ((uint32_t *)(uintptr_t)*file)[1] = 0xcacacacau;
+        *file = 0;
+        sub_800DF43C(4);
+        result = 4;
+    }
+    return result;
+}
+
+/* EGSFileClose (SIPHON.MAP), retail 0x800DF3B0, 128 bytes: pause the stream if this is the streaming file,
+ * mark the slot free (0xCACACACA length) and clear the handle. Host builds keep the hook in tools/host_compat. */
+int32_t EGSFileClose(uint32_t *file)
+{
+    if (file == 0 || *file == 0u)
+        return 1;
+    if (gIsStreamingFlag == 1 && *file == (uint32_t)(uintptr_t)gStreamFilePointer)
+        EGSFileStreamPause(1);
+    ((uint32_t *)(uintptr_t)*file)[1] = 0xCACACACAu;
+    *file = 0;
+    return 0;
+}
+
 void sub_800DF43C(int32_t error);
 
 int32_t EGSFileRead(SfFileR *file, void *buffer, uint32_t size, uint32_t *read)

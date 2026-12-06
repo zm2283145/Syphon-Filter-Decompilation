@@ -562,16 +562,6 @@ int32_t ParticleDamageDelay(int32_t a0, int32_t * a1)
     args[1] = (uint32_t)(uintptr_t)a1;
     return (int32_t)(uintptr_t)sf_draft_call(0x8004CD24u, 2u, args);
 }
-void iDamageShowParticle(int32_t a0, int32_t a1, int32_t a2, int32_t * a3, int32_t * a4)
-{
-    uint32_t args[5];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    args[3] = (uint32_t)(uintptr_t)a3;
-    args[4] = (uint32_t)(uintptr_t)a4;
-    (void)sf_draft_call(0x8006784Cu, 5u, args);
-}
 void iTextDeleteString(void * a0)
 {
     uint32_t args[1];

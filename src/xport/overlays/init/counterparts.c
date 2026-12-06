@@ -524,7 +524,7 @@ void sf_InitFindLinkedCamera(uint32 object)
     sint32 depth;
 
     rt->camera_04 = -1;
-    id = info[rt->id_02].ref_30;
+    id = (sint16)info[rt->id_02].ref_30;
     depth = 1;
     while (id != -1) {
         runtime = info[id].runtime_34;
@@ -541,7 +541,7 @@ void sf_InitFindLinkedCamera(uint32 object)
             return;
         }
         info = SF_MO_OBJECTS;
-        id = info[id].ref_30;
+        id = (sint16)info[id].ref_30;
     }
 #undef SF_MO_OBJECTS
 #undef SF_MO_MODELS
