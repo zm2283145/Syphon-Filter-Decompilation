@@ -894,3 +894,170 @@ void sf_SWITCHObjInit(void *object_rt, sint32 type)
     }
 #undef rt
 }
+
+/* INIT 0x8014CC70; authored name; prototype func_801466C8 (find level models; retail adds per-level infrared model names). */
+void sf_LevelFindModels(void)
+{
+    struct SfMoModelInfo { sint16 type_00; uint8 opaque02[2]; char *name_04; sint32 model_08; char *xname_0c; sint32 xmodel_10; };
+    extern sint16 sf_init_level_80130C88;
+    extern sint16 gLevelSpecificNpcID;
+    extern sint16 gLevelSpecificNpcID2;
+    extern void *gLevelSpecificNpcName;
+    extern void *gLevelSpecificNpc2Name;
+    extern sint32 sf_init_gLevelUniqueGameObjCount;
+    extern sint32 sf_init_word_80116A5C;
+    extern char sf_init_text_8014C23C[];
+    extern char sf_init_text_8014C248[];
+    extern char sf_init_text_8014C254[];
+    extern char sf_init_text_8014C260[];
+    extern char sf_init_text_8014C26C[];
+    extern char sf_init_text_8014C274[];
+    extern char sf_init_text_8014C27C[];
+    extern sint32 sf_init_strlen(const char *text);
+    extern char *sf_init_strcat(char *text, const char *tail);
+    sint32 ir;
+    sint32 err;
+    struct SfMoModelInfo *mi;
+    sint16 i;
+
+#define SF_MO_MODELS ((struct SfMoModelInfo *)gameObjectsModelInfo)
+#define SF_MO_MODEL_AT(i) ((struct SfMoModelInfo *)((i) * sizeof(struct SfMoModelInfo) + (uint32)gameObjectsModelInfo))
+    gLevelSpecificNpcID = -1;
+    gLevelSpecificNpcID2 = -1;
+    gLevelSpecificNpcName = 0;
+    gLevelSpecificNpc2Name = 0;
+    if (sf_init_level_80130C88 == 3) {
+        err = EGSHogGetBlockByName(gPermHogFile, sf_init_text_8014C23C, (uint32_t *)&ir);
+    } else if (sf_init_level_80130C88 == 7 || sf_init_level_80130C88 == 8 || sf_init_level_80130C88 == 10) {
+        err = EGSHogGetBlockByName(gPermHogFile, sf_init_text_8014C248, (uint32_t *)&ir);
+    } else if (sf_init_level_80130C88 == 18 || sf_init_level_80130C88 == 19) {
+        err = EGSHogGetBlockByName(gPermHogFile, sf_init_text_8014C254, (uint32_t *)&ir);
+    } else {
+        err = EGSHogGetBlockByName(gPermHogFile, sf_init_text_8014C260, (uint32_t *)&ir);
+    }
+    if (err == 0) {
+        EGSDisplayRegisterInfraredModel(ir);
+    }
+    for (i = 0; i < sf_init_gLevelUniqueGameObjCount; i++) {
+        mi = SF_MO_MODEL_AT(i);
+        if (*mi->name_04 != 0) {
+            mi->name_04[sf_init_strlen(mi->name_04) - 4] = 0;
+            sf_init_strcat(SF_MO_MODELS[i].name_04, sf_init_text_8014C26C);
+            if (EGSHogGetBlockByName(gPermHogFile, SF_MO_MODELS[i].name_04, (uint32_t *)&SF_MO_MODELS[i].model_08) != 0) {
+                struct SfMoModelInfo *m = SF_MO_MODEL_AT(i);
+
+                m->name_04[sf_init_strlen(m->name_04) - 4] = 0;
+                sf_init_strcat(SF_MO_MODELS[i].name_04, sf_init_text_8014C274);
+                if (EGSHogGetBlockByName(gPermHogFile, SF_MO_MODELS[i].name_04, (uint32_t *)&SF_MO_MODELS[i].model_08) != 0) {
+                    struct SfMoModelInfo *m2 = SF_MO_MODEL_AT(i);
+
+                    m2->name_04[sf_init_strlen(m2->name_04) - 4] = 0;
+                    sf_init_strcat(SF_MO_MODELS[i].name_04, sf_init_text_8014C27C);
+                    EGSHogGetBlockByName(gPermHogFile, SF_MO_MODELS[i].name_04, (uint32_t *)&SF_MO_MODELS[i].model_08);
+                }
+            }
+        }
+        mi = SF_MO_MODEL_AT(i);
+        if (*mi->xname_0c != 0) {
+            mi->xname_0c[sf_init_strlen(mi->xname_0c) - 4] = 0;
+            sf_init_strcat(SF_MO_MODELS[i].xname_0c, sf_init_text_8014C26C);
+            if (EGSHogGetBlockByName(gPermHogFile, SF_MO_MODELS[i].xname_0c, (uint32_t *)&SF_MO_MODELS[i].xmodel_10) != 0) {
+                struct SfMoModelInfo *m = SF_MO_MODEL_AT(i);
+
+                m->xname_0c[sf_init_strlen(m->xname_0c) - 4] = 0;
+                sf_init_strcat(SF_MO_MODELS[i].xname_0c, sf_init_text_8014C274);
+                if (EGSHogGetBlockByName(gPermHogFile, SF_MO_MODELS[i].xname_0c, (uint32_t *)&SF_MO_MODELS[i].xmodel_10) != 0) {
+                    struct SfMoModelInfo *m2 = SF_MO_MODEL_AT(i);
+
+                    m2->xname_0c[sf_init_strlen(m2->xname_0c) - 4] = 0;
+                    sf_init_strcat(SF_MO_MODELS[i].xname_0c, sf_init_text_8014C27C);
+                    EGSHogGetBlockByName(gPermHogFile, SF_MO_MODELS[i].xname_0c, (uint32_t *)&SF_MO_MODELS[i].xmodel_10);
+                }
+            }
+        }
+    }
+#undef SF_MO_MODELS
+#undef SF_MO_MODEL_AT
+    for (i = 0; i < sf_init_word_80116A5C; i++) {
+        SysPostMessage(2, 5, 0xFFFE, i, 0, 0, 0, 0);
+    }
+}
+
+/* INIT 0x8014D5A0; authored name; prototype func_80146EA4 (show the briefing; retail formats two lines with sprintf). */
+void sf_LevelShowBriefing(void)
+{
+    struct SfMoBriefing { char *lines_00[3]; sint32 count_0c; char **objectives_10; };
+    struct SfMoSprite44 { uint8 opaque00[44]; };
+    extern uint8 gSpareTextWindow;
+    extern char sf_init_text_8014C2B4[];
+    extern void InterfaceSetMode(sint32 mode);
+    extern uint8 TextAddWindow(sint32 x, sint32 y, sint32 w, sint32 h);
+    extern sint32 sf_init_sprintf(char *out, const char *format, ...);
+    extern uint16 TextAddString(sint32 window, char *text, sint32 a, void *sprites);
+    extern sint32 sf_init_strlen(const char *text);
+    extern void TextSpriteInitialize(void *sprites, sint32 length);
+    extern void sf_init_TextSetWindowColor(sint32 window, sint32 red, sint32 green, sint32 blue);
+    char text[80];
+    sint32 i;
+    sint32 count;
+    sint32 len;
+    struct SfMoSprite44 *sprites;
+
+    InterfaceSetMode(6);
+    gSpareTextWindow = TextAddWindow(-155, -90, 310, 170);
+    sf_init_TextSetWindowColor(gSpareTextWindow, 110, 130, 200);
+    sf_init_sprintf(text, sf_init_text_8014C2B4, ((struct SfMoBriefing *)gBriefings)->lines_00[0], ((struct SfMoBriefing *)gBriefings)->lines_00[1]);
+    TextAddString(gSpareTextWindow, text, -1, 0);
+    if (gInitHeap != 0) {
+        count = ((struct SfMoBriefing *)gBriefings)->count_0c;
+        len = 0;
+        if (count >= 3) {
+            count = 2;
+        }
+        for (i = 0; i < count; i++) {
+            len += sf_init_strlen(((struct SfMoBriefing *)gBriefings)->objectives_10[i]);
+        }
+        sprites = (struct SfMoSprite44 *)gInitHeap;
+        TextSpriteInitialize(sprites, len);
+        for (i = 0; i < count; i++) {
+            sprites += TextStringLength(TextAddString(gSpareTextWindow, ((struct SfMoBriefing *)gBriefings)->objectives_10[i], -1, sprites), 0);
+        }
+        gInitHeap = (uint8_t *)sprites;
+    }
+}
+
+/* INIT 0x8014C834; authored name; prototype func_801462CC (load level data and overlay; retail sets the collision Y). */
+void sf_LevelLoadData(void)
+{
+    struct SfMoSysInfo { sint16 level_00; uint8 opaque02[30]; };
+    struct SfMoLevData { uint8 opaque00[78]; sint16 collideX_4e; sint16 collideZ_50; };
+    extern struct SfMoSysInfo gSysInfo;
+    extern char *sf_init_gLevelNames[23];
+    extern char sf_init_text_8014C21C[];
+    extern char sf_init_text_8014C22C[];
+    extern struct SfMoLevData *gLevData;
+    extern struct SfMoLevData sf_init_levdata_8012F148;
+    extern char *sf_init_overlay_names_801545F4[23];
+    extern uint8 sf_init_level_overlay_80146630[];
+    extern sint32 sf_init_sprintf(char *out, const char *format, ...);
+    extern void sf_init_SysLoadData(char *path, void *out, sint32 mode);
+    extern void SysLoadOverlay(char *name, void *address, sint32 mode);
+    extern void EGSDisplaySetCollideY(sint16 y);
+    char path[32];
+    char ovl[16];
+    char *name;
+    sint16 y;
+
+    name = sf_init_gLevelNames[gSysInfo.level_00];
+    sf_init_sprintf(path, sf_init_text_8014C21C, name, name);
+    gLevData = &sf_init_levdata_8012F148;
+    sf_init_SysLoadData(path, &gLevData, 0x800);
+    sf_init_sprintf(ovl, sf_init_text_8014C22C, sf_init_overlay_names_801545F4[gSysInfo.level_00]);
+    SysLoadOverlay(ovl, sf_init_level_overlay_80146630, 1);
+    EGSDisplaySetCollideXZ(gLevData->collideX_4e, gLevData->collideZ_50);
+    y = 392;
+    if (gSysInfo.level_00 == 6 || gSysInfo.level_00 == 11 || gSysInfo.level_00 == 12 || gSysInfo.level_00 == 13) {
+        y += 64;
+    }
+    EGSDisplaySetCollideY(y);
+}
