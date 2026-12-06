@@ -892,3 +892,68 @@ void TGTObjDispatch(uint8_t *message)
 #undef sfTgPlayer
 #undef sfTgPlayerObj
 #endif
+
+void CheckStreamRequests(int32_t wait);
+
+/* 0x800823B0: StreamRequest (prototype MAP name). Queues a CD stream read: ignores a duplicate (same sector and owner) already on the run or pause list, takes a free slot of the 30-entry request table, fills it and appends it to the active list, asserting (stream.c line 108) when the table is full; immediate requests are serviced at once. Older callers declare a pointer return; they live in other files and are unaffected. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+uint32_t StreamRequest(uint32_t sector, uint32_t length, uint32_t buffer, uint8_t immediate, uint32_t callback, uint32_t owner)
+{
+#ifdef SF_PS1_MATCHING
+#define SF_SR_U(x) (x)
+#else
+#define SF_SR_U(x) (uintptr_t)(x)
+#endif
+    typedef struct {
+        uint32_t sector;
+        uint32_t length;
+        uint32_t buffer;
+        uint8_t immediate;
+        uint32_t callback;
+        uint32_t progress;
+        uint32_t owner;
+        uint32_t free;
+        uint32_t extra;
+    } SfStreamRequest36;
+    typedef struct { uint32_t value; uint32_t prev; uint32_t next; } SfStreamNode;
+    extern SfStreamRequest36 SfStreamRequests[30];
+    extern const char SfStreamSourceFile[];
+    SfStreamNode *node;
+    SfStreamNode *last;
+    SfStreamRequest36 *request;
+    SfStreamRequest36 *entry;
+    int32_t i;
+
+    node = (SfStreamNode *)SF_SR_U(sf_stream_system_state[0] != 0 ? sf_stream_pause : sf_stream_run);
+    last = 0;
+    for (; node != 0; node = (SfStreamNode *)SF_SR_U(last->next)) {
+        request = (SfStreamRequest36 *)SF_SR_U(node->value);
+        last = node;
+        if (request->sector == sector && request->owner == owner)
+            return 0;
+    }
+    entry = 0;
+    for (i = 0; i < 30; i++) {
+        if (SfStreamRequests[i].free != 0) {
+            entry = &SfStreamRequests[i];
+            entry->sector = sector;
+            entry->length = length;
+            entry->buffer = buffer;
+            entry->owner = owner;
+            entry->callback = callback;
+            entry->progress = 0;
+            entry->free = 0;
+            entry->immediate = immediate;
+            break;
+        }
+    }
+    if (entry == 0)
+        sf_ui_assert(1, 0, SfStreamSourceFile, 108);
+    if (sf_stream_system_state[0] == 0)
+        EGSListAddToEnd(sf_stream_run_address, (uint32_t)SF_SR_U(last), (uint32_t)SF_SR_U(entry));
+    else
+        EGSListAddToEnd(sf_stream_pause_address, (uint32_t)SF_SR_U(last), (uint32_t)SF_SR_U(entry));
+    if (entry->immediate)
+        CheckStreamRequests(0);
+    return (uint32_t)SF_SR_U(entry);
+#undef SF_SR_U
+}

@@ -11465,6 +11465,16 @@
         "--dont-force-G0",
         "--absolute-externs=gCASJoystickGobjID,SfWord_8010BCA0"
       ]
+    },
+    {
+      "name": "StreamRequest",
+      "address": "0x800823B0",
+      "size": 348,
+      "target_sha256": "7bcba88a767e8bda435df4a48a2523889b2983290d2b32e3801a4db099352d50",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -12696,11 +12706,6 @@
     {
       "name": "EGSDebugAssert",
       "address": "0x800DDC34",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "StreamRequest",
-      "address": "0x800823B0",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
@@ -19936,6 +19941,14 @@
       "address": "0x8010BCA0",
       "size": 4,
       "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): joystick sub-mode word tested by JoystickGobjIsInPureStrafe",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfStreamRequests",
+      "address": "0x8012BD28",
+      "size": 1080,
+      "access_width": 4,
+      "identity_evidence": "Authored name; 30 x 36-byte stream request table scanned and filled by StreamRequest",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

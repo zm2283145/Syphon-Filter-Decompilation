@@ -900,3 +900,4 @@ void sub_800CA780(int32_t a, int32_t b, void (*callback)(void)) { (void)a; (void
 uint32_t SfData_80119398[1];
 int32_t SfWord_8010BCA0;
 int32_t **sub_800208F4(void) { main_b_calls++; return 0; }
+uint32_t SfStreamRequests[270]; /* StreamRequest: 30 x 36-byte request slots */
