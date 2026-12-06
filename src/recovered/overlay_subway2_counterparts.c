@@ -61,6 +61,53 @@ void Subway2ObjectiveTarget(sint16 id)
     }
 }
 
+/* SUBWAY2 0x80146FD8; authored name; prototype func_801418BC (quip-object callback). */
+sint32 Subway2QuipObject(sint16 id)
+{
+    struct SfS2Quip { uint8 opaque00[8]; sint16 quip_08; };
+    struct SfS2Runtime { uint8 flags_00; uint8 flags_01; uint8 opaque02[22]; struct SfS2Quip *quip_18; };
+    struct SfS2Object { sint32 model_00; uint8 opaque04[32]; uint16 flags_24; uint8 opaque26[10]; sint32 ref_30; struct SfS2Runtime *gobj_34; uint8 opaque38[20]; };
+    struct SfS2Model { sint16 type_00; uint8 opaque02[18]; };
+    extern struct SfS2Object *sfS2Info __asm__("gameObjectsInfo");
+    extern struct SfS2Model *sf_subway2_models_80116B98;
+    extern sint32 sf_subway2_word_8012F9B8;
+    extern uint8 sf_subway2_byte_801478C0;
+    extern uint8 sf_subway2_byte_801478C4;
+    extern uint8 sf_subway2_byte_801478C8;
+    extern uint8 sf_subway2_byte_801478CC;
+    extern sint32 sf_subway2_ObjectInvisibleMatchToRefID(sint16 id, sint32 type);
+    sint32 ref;
+    sint32 ret;
+    sint32 type;
+    sint32 other;
+    struct SfS2Object *info;
+
+    ref = sfS2Info[id].ref_30;
+    ret = 1;
+    if (ref != -1) {
+        type = ref == 666 ? 666 : sf_subway2_models_80116B98[sfS2Info[ref].model_00].type_00;
+        if (type == 0x5D) {
+            if ((info = &sfS2Info[(sint16)ref], info->flags_24 & 0x20) || sf_subway2_byte_801478C8 || sf_subway2_word_8012F9B8 == 0) {
+                ret = 0;
+            } else {
+                sf_subway2_byte_801478CC = 1;
+            }
+        } else if (type != 0x2E) {
+            if (sf_subway2_byte_801478C0 || sf_subway2_byte_801478C4 || sfS2Info[ref].gobj_34->quip_18->quip_08 == -1) {
+                ret = 0;
+            } else {
+                other = sf_subway2_ObjectInvisibleMatchToRefID((sint16)ref, 0x5D);
+                if (other != ref && (info = &sfS2Info[(sint16)other], info->flags_24 & 0x20)) {
+                    ret = 0;
+                }
+            }
+        } else if (sfS2Info[ref].gobj_34->flags_01 & 0x80) {
+            ret = 0;
+        }
+    }
+    return ret;
+}
+
 #else
 typedef int sf_overlay_subway2_counterparts_ps1_only;
 #endif

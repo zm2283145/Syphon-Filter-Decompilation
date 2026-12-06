@@ -2857,6 +2857,70 @@
             ]
           },
           {
+            "name": "Subway2QuipObject",
+            "guest_name": "sf_Subway2QuipObject",
+            "address": "0x80146fd8",
+            "size": 544,
+            "target_sha256": "62b77689e2f53e2d28ee5688ec75bffae3e9453084809d4d0663d3b11ad7b24c",
+            "native_source": "src/recovered/overlay_subway2_counterparts.c",
+            "native_body_sha256": "53611a7868a0b59d7e1d894c60a78f3cb660e1e79bde73fdfea649f431531462",
+            "guest_source": "src/xport/overlays/subway2/counterparts.c",
+            "guest_body_sha256": "8995a7c63bc15ee2c3b11f2a544c8120bcc8c2d380a57b2b7743f724a9243c57",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "gameObjectsInfo",
+                "address": "0x80115ccc",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_subway2_models_80116B98",
+                "address": "0x80116b98",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_subway2_word_8012F9B8",
+                "address": "0x8012f9b8",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_subway2_byte_801478C0",
+                "address": "0x801478c0",
+                "size": 1,
+                "access_width": 1
+              },
+              {
+                "name": "sf_subway2_byte_801478C4",
+                "address": "0x801478c4",
+                "size": 1,
+                "access_width": 1
+              },
+              {
+                "name": "sf_subway2_byte_801478C8",
+                "address": "0x801478c8",
+                "size": 1,
+                "access_width": 1
+              },
+              {
+                "name": "sf_subway2_byte_801478CC",
+                "address": "0x801478cc",
+                "size": 1,
+                "access_width": 1
+              }
+            ],
+            "external_functions": [
+              {
+                "name": "sf_subway2_ObjectInvisibleMatchToRefID",
+                "address": "0x8002a528"
+              }
+            ]
+          },
+          {
             "name": "Subway2ObjectiveTarget",
             "guest_name": "sf_Subway2ObjectiveTarget",
             "address": "0x801471f8",
@@ -3559,6 +3623,226 @@
                 "address": "0x8011630c",
                 "size": 4,
                 "access_width": 4
+              }
+            ]
+          },
+          {
+            "name": "iWhouseInit",
+            "guest_name": "sf_iWhouseInit",
+            "address": "0x80147848",
+            "size": 976,
+            "target_sha256": "a01f665e2336b4de85cd16a0bb97f31542f8ace11d80f675d0d2c7a213a9fa63",
+            "native_source": "src/recovered/overlay_whouse_counterparts.c",
+            "native_body_sha256": "2aaba5dd221a4eba352a39e799a3bbf639f7155953bdaf0b620dd74bf9e6500f",
+            "guest_source": "src/xport/overlays/whouse/counterparts.c",
+            "guest_body_sha256": "66bbb0288f61853acbc0c9ff1acf28a57244ba2bc5c2dd696ce3daa7f1bc3cf9",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "gameObjectsInfo",
+                "address": "0x80115ccc",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_whouse_npc_name_80116934",
+                "address": "0x80116934",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_whouse_objective_8011699C",
+                "address": "0x8011699c",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_whouse_half_80116A20",
+                "address": "0x80116a20",
+                "size": 2,
+                "access_width": 2
+              },
+              {
+                "name": "sf_whouse_byte_80116A3C",
+                "address": "0x80116a3c",
+                "size": 1,
+                "access_width": 1
+              },
+              {
+                "name": "sf_whouse_count_80116A5C",
+                "address": "0x80116a5c",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_whouse_alerted_80116A95",
+                "address": "0x80116a95",
+                "size": 1,
+                "access_width": 1
+              },
+              {
+                "name": "sf_whouse_npc_id_80116AAE",
+                "address": "0x80116aae",
+                "size": 2,
+                "access_width": 2
+              },
+              {
+                "name": "sf_whouse_models_80116B98",
+                "address": "0x80116b98",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_whouse_npc_text_80148514",
+                "address": "0x80148514",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_whouse_data_80148540",
+                "address": "0x80148540",
+                "size": 8,
+                "access_width": 4
+              },
+              {
+                "name": "sf_whouse_text_80148578",
+                "address": "0x80148578",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_whouse_word_80148604",
+                "address": "0x80148604",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_whouse_ref_80148608",
+                "address": "0x80148608",
+                "size": 2,
+                "access_width": 2
+              },
+              {
+                "name": "sf_whouse_sniffers_8014860C",
+                "address": "0x8014860c",
+                "size": 2,
+                "access_width": 2
+              },
+              {
+                "name": "sf_whouse_sniffers_set_80148610",
+                "address": "0x80148610",
+                "size": 2,
+                "access_width": 2
+              },
+              {
+                "name": "sf_whouse_byte_80148614",
+                "address": "0x80148614",
+                "size": 1,
+                "access_width": 1
+              }
+            ],
+            "external_functions": [
+              {
+                "name": "sf_whouse_LevelSetEOLCallback",
+                "address": "0x8001745c"
+              },
+              {
+                "name": "sf_whouse_LevelObjectiveAdd",
+                "address": "0x80017ed8"
+              },
+              {
+                "name": "sf_whouse_ObjectSetMovieDoneCallback",
+                "address": "0x8002a3f4"
+              },
+              {
+                "name": "sf_whouse_ObjectSetSpecialObjectCallback",
+                "address": "0x8002d2d8"
+              },
+              {
+                "name": "sf_whouse_SfObjectSetCallback8002D56C",
+                "address": "0x8002d56c"
+              },
+              {
+                "name": "sf_whouse_npcSetLevelAlert",
+                "address": "0x8005a17c"
+              },
+              {
+                "name": "sf_whouse_DamageSetDamagedCallback",
+                "address": "0x800686e4"
+              },
+              {
+                "name": "sf_whouse_DamageSetDestroyedCallback",
+                "address": "0x800686f4"
+              },
+              {
+                "name": "sf_whouse_SetLockedStringCallback",
+                "address": "0x8008be80"
+              },
+              {
+                "name": "sf_whouse_SetUseStringCallback",
+                "address": "0x8008be90"
+              },
+              {
+                "name": "sf_whouse_UseSetComputerCallback",
+                "address": "0x80091220"
+              },
+              {
+                "name": "sf_whouse_UseSetSwitchCallback",
+                "address": "0x80091cf8"
+              },
+              {
+                "name": "sf_whouse_func_80092308",
+                "address": "0x80092308"
+              },
+              {
+                "name": "sf_whouse_EGSDisplayRegisterSnifferAnim",
+                "address": "0x800d0d9c"
+              },
+              {
+                "name": "WhouseShowObjectiveCount",
+                "address": "0x80147128"
+              },
+              {
+                "name": "WhouseAlarmOnId",
+                "address": "0x8014717c"
+              },
+              {
+                "name": "WhouseAlarmTriggered",
+                "address": "0x80147220"
+              },
+              {
+                "name": "WhouseObjectiveFlags5",
+                "address": "0x801472d4"
+              },
+              {
+                "name": "WhouseCrateDestroyed",
+                "address": "0x80147334"
+              },
+              {
+                "name": "WhouseFenceShutdown",
+                "address": "0x80147538"
+              },
+              {
+                "name": "WhouseMovieOnId",
+                "address": "0x80147690"
+              },
+              {
+                "name": "WhouseFinishObjective",
+                "address": "0x80147708"
+              },
+              {
+                "name": "WhouseFenceMessageId",
+                "address": "0x801477c8"
+              },
+              {
+                "name": "WhouseGetData",
+                "address": "0x801477e8"
+              },
+              {
+                "name": "WhouseSelectMessage",
+                "address": "0x801477f8"
               }
             ]
           },
@@ -7940,6 +8224,58 @@
             "external_functions": []
           },
           {
+            "name": "BaseextSpecialObject",
+            "guest_name": "sf_BaseextSpecialObject",
+            "address": "0x80147f98",
+            "size": 304,
+            "target_sha256": "3cacd142e06573840bb1f88fa409dfc0fdc4f632fcf94c1d8ff991e5657cef5d",
+            "native_source": "src/recovered/overlay_baseext_counterparts.c",
+            "native_body_sha256": "d70a50c945d0bd216547eb5be22ae94d415f00063e95b1470f63a2e52f485afc",
+            "guest_source": "src/xport/overlays/baseext/counterparts.c",
+            "guest_body_sha256": "be8c51401536cd371fe5aa8a049fcbe911fc8e8bcf2216ea8a0a1a4b7f3cb792",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "gameObjectsInfo",
+                "address": "0x80115ccc",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_baseext_models_80116B98",
+                "address": "0x80116b98",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_baseext_byte_8014BAC4",
+                "address": "0x8014bac4",
+                "size": 1,
+                "access_width": 1
+              }
+            ],
+            "external_functions": [
+              {
+                "name": "sf_baseext_LevelObjectiveAdd",
+                "address": "0x80017ed8"
+              },
+              {
+                "name": "sf_baseext_ObjectUpdateAmbientObjectSetting",
+                "address": "0x8002d2f8"
+              },
+              {
+                "name": "sf_baseext_func_8014A424",
+                "address": "0x8014a424"
+              },
+              {
+                "name": "sf_baseext_func_8014A59C",
+                "address": "0x8014a59c"
+              }
+            ]
+          },
+          {
             "name": "BaseextGetValue28",
             "guest_name": "sf_BaseextGetValue28",
             "address": "0x801480c8",
@@ -8667,6 +9003,54 @@
             ]
           },
           {
+            "name": "BaseextAlarmSwitch",
+            "guest_name": "sf_BaseextAlarmSwitch",
+            "address": "0x80148bd4",
+            "size": 328,
+            "target_sha256": "af31864c9987da9e9c0128e7a22b8d15beab12605993e3273f9a95e81bd7a624",
+            "native_source": "src/recovered/overlay_baseext_counterparts.c",
+            "native_body_sha256": "0eee978daef9a8cbab7ee7182332f1b38909775be2ebaea6c9b3b5edc60d059b",
+            "guest_source": "src/xport/overlays/baseext/counterparts.c",
+            "guest_body_sha256": "0b3b2da5986b78c59032b85dc24f7e7c89e362b121926b8b7ed014f74a34b037",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "gameObjectsInfo",
+                "address": "0x80115ccc",
+                "size": 4,
+                "access_width": 4
+              }
+            ],
+            "external_functions": [
+              {
+                "name": "sf_baseext_SysPostMessage",
+                "address": "0x80015364"
+              },
+              {
+                "name": "sf_baseext_PathHandleEx",
+                "address": "0x80022d10"
+              },
+              {
+                "name": "sf_baseext_SysPlaySong",
+                "address": "0x8006bc98"
+              },
+              {
+                "name": "sf_baseext_StopSong",
+                "address": "0x8006be10"
+              },
+              {
+                "name": "sf_baseext_sub_8008BEA0",
+                "address": "0x8008bea0"
+              },
+              {
+                "name": "BaseextAlarmStart",
+                "address": "0x80148b58"
+              }
+            ]
+          },
+          {
             "name": "BaseextObjectivesRemainingB",
             "guest_name": "sf_BaseextObjectivesRemainingB",
             "address": "0x80148d1c",
@@ -8881,6 +9265,125 @@
                 "address": "0x8006a398"
               }
             ]
+          },
+          {
+            "name": "BaseextMissileArmed",
+            "guest_name": "sf_BaseextMissileArmed",
+            "address": "0x80148ffc",
+            "size": 260,
+            "target_sha256": "a33cb1002f04b19bfc86332d450cb9bdcba5bfc9f2255c1e3a142804fb327d14",
+            "native_source": "src/recovered/overlay_baseext_counterparts.c",
+            "native_body_sha256": "d44b0124e3508186d45a4c229af666ea9a603cec91b820b9184db71d023757bc",
+            "guest_source": "src/xport/overlays/baseext/counterparts.c",
+            "guest_body_sha256": "f080125d2c08e4860469e8130b8bf1fb9f2808f9c225ea4c092a6aae7b89a754",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "gameObjectsInfo",
+                "address": "0x80115ccc",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_baseext_models_80116B98",
+                "address": "0x80116b98",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_baseext_text_8014AED4",
+                "address": "0x8014aed4",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_baseext_missiles_8014BAB4",
+                "address": "0x8014bab4",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_baseext_armed_8014BAB8",
+                "address": "0x8014bab8",
+                "size": 4,
+                "access_width": 4
+              }
+            ],
+            "external_functions": [
+              {
+                "name": "sf_baseext_SysPlayXA",
+                "address": "0x8006c620"
+              },
+              {
+                "name": "sf_baseext_SysSoundQueueXA",
+                "address": "0x8006c9d4"
+              },
+              {
+                "name": "sf_baseext_sub_8008B9B4",
+                "address": "0x8008b9b4"
+              },
+              {
+                "name": "sf_baseext_StringContactMeiXingMsg",
+                "address": "0x8008bbcc"
+              },
+              {
+                "name": "BaseextObjectivesRemainingB",
+                "address": "0x80148d1c"
+              },
+              {
+                "name": "BaseextCompleteObjectiveBit",
+                "address": "0x80148d70"
+              }
+            ]
+          },
+          {
+            "name": "BaseextUseText",
+            "guest_name": "sf_BaseextUseText",
+            "address": "0x8014927c",
+            "size": 336,
+            "target_sha256": "55b7afb69166f105c6cf556432a26d9f2066450bb7395f593bb904edd6c8c508",
+            "native_source": "src/recovered/overlay_baseext_counterparts.c",
+            "native_body_sha256": "1ccc2650fa6e592dfdf5d489bd767bc57d3dd289b71ce2ab528ab52bc9740c6c",
+            "guest_source": "src/xport/overlays/baseext/counterparts.c",
+            "guest_body_sha256": "5f546b8c60fea61e7208412730d03181f852bca03045833d2e7ff6d9158a117b",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "gameObjectsInfo",
+                "address": "0x80115ccc",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_baseext_gElevatorCallSwitchMsg",
+                "address": "0x80116308",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_baseext_models_80116B98",
+                "address": "0x80116b98",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_baseext_text_8014AEC8",
+                "address": "0x8014aec8",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_baseext_text_8014AED0",
+                "address": "0x8014aed0",
+                "size": 4,
+                "access_width": 4
+              }
+            ],
+            "external_functions": []
           },
           {
             "name": "BaseextConfigureFlashlight",
