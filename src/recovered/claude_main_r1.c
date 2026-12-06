@@ -915,3 +915,18 @@ int32_t Fooble(int32_t a, int32_t b)
         a -= 4096;
     return a;
 }
+
+/* 0x800C5E3C: sub_800C5E3C (new retail entry after sub_800C5DEC). Returns the header byte of record set at 0x80121FE8. Match-main round 2, reconstructed from the US retail executable. */
+uint8_t sub_800C5E3C(int32_t set)
+{
+    typedef struct SfMixSet {
+        uint8_t head[2];
+        uint8_t a[16];
+        uint8_t b[16];
+        uint8_t c[16];
+        uint8_t pad32[2];
+    } SfMixSet;
+    extern SfMixSet SfData_80121FE8[];
+
+    return SfData_80121FE8[set].head[0];
+}

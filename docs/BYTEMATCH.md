@@ -67,6 +67,17 @@ function-match measure. Those function metrics were unusable as a census.
 The entry inventory corrects that representation; exact matched bytes and
 the main-core byte denominator remain unchanged.
 
+### Per-function .text alignment fill (user decision 2026-12-06)
+
+The pinned assembler pads every compiled C function's `.text` to 16 bytes, while
+retail packs functions at 4-byte alignment. This zero fill is a build artifact
+of every row: `tools/matching.py` compares and credits only the function
+symbol's own bytes (the row's `size`), and fill bytes are never credited. Rows
+are not flagged individually for it. `tools/audit_text_padding.py --list`
+(after a matching build) lists every row whose linked `.text` runs past its size
+and fails if any of those extra bytes is not zero; at its introduction 877 of
+1,189 C rows had such fill, all zero. The explicit `unowned_alignment_pad` flag
+below is kept only for read-only slots that were held for this reason.
 ### Unowned alignment padding after a jump table (user decision 2026-12-06)
 
 gcc 2.7.2 rounds each function's `.rodata` up to 8 bytes. A jump table with an

@@ -649,7 +649,6 @@ int32_t MovieOpen(char *path, int32_t channel, int32_t halfSize, int32_t a3, voi
 int16_t gSniperGobjBoxHit;
 uint16_t SfHalf_80115E98;
 char *gHeadShotMsg[1];
-void sub_80086540(uint16_t marker, int32_t ticks) { (void)marker; (void)ticks; main_b_calls++; }
 uint8_t **SfHostLosHitsSorted(void) { extern uint8_t *losHitsSorted[]; return losHitsSorted; }
 /* Round 33 stand-ins */
 uint8_t SfByte_801164ED;
@@ -893,11 +892,9 @@ int32_t sub_8006A330(void) { main_b_calls++; return 0; }
 int32_t sub_800E9C14(void) { main_b_calls++; return 0; }
 uint8_t SfByte_801163B1;
 uint8_t SfByte_80115CCA;
-void sub_800CA780(int32_t a, int32_t b, void (*callback)(void)) { (void)a; (void)b; (void)callback; main_b_calls++; }
 uint32_t SfData_80119398[1];
 int32_t SfWord_8010BCA0;
 int32_t **sub_800208F4(void) { main_b_calls++; return 0; }
-uint32_t SfStreamRequests[270]; /* StreamRequest: 30 x 36-byte request slots */
 int32_t SfWord_80128DA0;
 int16_t SfHalf_80128DA4;
 int16_t SfHalf_80128DA6;
@@ -913,3 +910,8 @@ void sub_8001793C(void) { main_b_calls++; }
 uint8_t SfByte_80115CC8;
 uint8_t SfByte_80115CC9;
 char *SfWord_801162DC;
+uint32_t SfStreamRequests[270]; /* StreamRequest: 30 x 36-byte request slots */
+int32_t DamageRadius(int32_t id, void *pos, int32_t damage, int32_t inner, int32_t outer, int32_t kind, int32_t self) { (void)id; (void)pos; (void)damage; (void)inner; (void)outer; (void)kind; (void)self; main_b_calls++; return 0; }
+void SfOvlEntry_8014FD78(uint8_t *obj, int32_t type) { (void)obj; (void)type; main_b_calls++; }
+uint32_t SfWord_8010C5F8;
+void sub_800C1B54(int32_t channel) { (void)channel; main_b_calls++; }

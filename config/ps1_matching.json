@@ -11669,6 +11669,118 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "LIGHTObjDispatch",
+      "address": "0x8002C3E8",
+      "size": 2684,
+      "target_sha256": "eb6f671ffe8537366171c3f9335acaac87127ce2c678ce78706937c4ef29988b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerOffset,objActivationList,gExeTick,SfWord_8010C5F8"
+      ],
+      "rodata": {
+        "address": "0x80011218",
+        "size": 164,
+        "target_sha256": "91607d570b56403c46894aa72545e0e528f59fad038cbb2dbb1405e67a79796a",
+        "unowned_alignment_pad": {
+          "bytes": 4,
+          "reason": "41-entry jump table (messages 2..42); gcc 2.7.2 rounds the emitted .rodata to 8 bytes with 4 zero bytes the slot does not own (user-approved pad rule, 2026-12-06)"
+        }
+      }
+    },
+    {
+      "name": "sub_8002C264",
+      "address": "0x8002C264",
+      "size": 132,
+      "target_sha256": "f8ebd3206029bd95d3e64ed50c22c693e3671e974b01babdac976a97053cec95",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_8003E908",
+      "address": "0x8003E908",
+      "size": 124,
+      "target_sha256": "d2e324c91a6a37e6ec755fd30a7e10be1ea9345abbf8796f56224be12c04dc3b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_80086540",
+      "address": "0x80086540",
+      "size": 124,
+      "target_sha256": "2cf33adbab9f0efe32702cd668c53b07875df1f6a3f0b26d7c541f634dd286e3",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSystemTick"
+      ]
+    },
+    {
+      "name": "sub_800CA780",
+      "address": "0x800CA780",
+      "size": 124,
+      "target_sha256": "f0c576f6b6d28723c2a9448cff999048da0047204e71aae4bcdee24c7c3bf990",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_8006C12C",
+      "address": "0x8006C12C",
+      "size": 84,
+      "target_sha256": "475269ff6dc7e91321352802f16ea90952bac8d5212a6d3f6697dcf481378f96",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_800C5DEC",
+      "address": "0x800C5DEC",
+      "size": 80,
+      "target_sha256": "f6ca93e40047a59d2844972d96aea610d4bcab2d937acf28bb6574810c9da21f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfData_80121FE8"
+      ]
+    },
+    {
+      "name": "sub_800C5E3C",
+      "address": "0x800C5E3C",
+      "size": 40,
+      "target_sha256": "b7ed8e540d1ace2695b6d00879571157a8d8002c7ca2f3541b25cbaf75e0cba5",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfData_80121FE8"
+      ]
+    },
+    {
+      "name": "InitMasters",
+      "address": "0x800D9054",
+      "size": 120,
+      "target_sha256": "6039ac8953cdf29e047193ad499d1b05a99411fd36a53b6658353520763728cd",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -13631,10 +13743,6 @@
       "address": "0x800E5ED4"
     },
     {
-      "name": "sub_80086540",
-      "address": "0x80086540"
-    },
-    {
       "name": "sub_8005898C",
       "address": "0x8005898C"
     },
@@ -13961,12 +14069,6 @@
       "identity_evidence": "Authored name; retail address binding only: call target of TGTObjDispatch"
     },
     {
-      "name": "sub_800CA780",
-      "address": "0x800CA780",
-      "status": "unverified dependency",
-      "identity_evidence": "Authored name; retail address binding only (match-main): called by sub_80017844 as (1, 8, LevelDoRestart), queues a callback"
-    },
-    {
       "name": "sub_800208F4",
       "address": "0x800208F4",
       "status": "unverified dependency",
@@ -14007,6 +14109,18 @@
       "address": "0x8001793C",
       "status": "unverified dependency",
       "identity_evidence": "Authored name; retail address binding only (match-main): tick callback queued by sub_80017890"
+    },
+    {
+      "name": "DamageRadius",
+      "address": "0x8006A4B8",
+      "status": "unverified dependency",
+      "identity_evidence": "Prototype MAP name DamageRadius at the paired call of LIGHTObjDispatch (falling-lamp landing: id, position, weapon damage, 320, 320, 17, 1); retail address binding only"
+    },
+    {
+      "name": "sub_800C1B54",
+      "address": "0x800C1B54",
+      "status": "unverified dependency",
+      "identity_evidence": "Authored name; retail address binding only (match-main): second callee of sub_8006C12C with the channel byte"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -20221,6 +20335,28 @@
       "size": 4,
       "access_width": 4,
       "identity_evidence": "Authored name; retail address binding only (match-main): message string pointer shown by sub_80017890",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfOvlEntry_8014FD78",
+      "address": "0x8014FD78",
+      "size": 4,
+      "identity_evidence": "Authored name; overlay code outside the main text called by LIGHTObjDispatch message 2 with (object, type), bound as a symbol (as SfOvlEntry_8014EDBC)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "D_80010F24",
+      "address": "0x80010F24",
+      "size": 16,
+      "identity_evidence": "Existing .rdata object D_80010F24 (src/data/data_rdata_80010000.c owns the data): the zero direction vector that LIGHTObjDispatch copies with four lw/sw from lui/addiu 0x80010F24 (gcc aggregate initializer constant, placed in the object.c .rdata before the jump tables)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_8010C5F8",
+      "address": "0x8010C5F8",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored name; retail address binding only (match-main): weapon-info word whose bits 6..15 give the falling-lamp blast damage in LIGHTObjDispatch (prototype D_801061C0)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],
