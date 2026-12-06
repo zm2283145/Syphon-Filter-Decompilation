@@ -165,7 +165,7 @@ The other retail versions retain their independent main-executable category.
 | CAVE | Supported partition | 11,220 | 3,180 | 0 |
 | CHOPPER | Supported partition | 17,600 | 4,384 | 0 |
 | MUSEUM | Supported partition | 4,620 | 1,276 | 0 |
-| MUSEUM2 | Partial minimum | 224 | 1 | 5,663 |
+| MUSEUM2 | Supported partition | 4,620 | 1,268 | 0 |
 | PARK | Supported partition | 8,608 | 5,704 | 0 |
 | PARK2 | Partial minimum | 408 | 5 | 22,747 |
 | SUBWAY | Supported partition | 11,188 | 2,340 | 0 |
