@@ -11130,6 +11130,25 @@
         "size": 168,
         "target_sha256": "2de2da10e4949f7924065ea728cb59c1c84a6b0b3ce1bc4ad59fb99eb95c7a89"
       }
+    },
+    {
+      "name": "ParticleGlassPaneWall",
+      "address": "0x80052480",
+      "size": 2680,
+      "target_sha256": "da45f2ac1bc84360fa49ec5337c8c469ab3aa42f82fe2aea9216a045d9cc64c6",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerOffset"
+      ],
+      "prototype": "0x80052DC8",
+      "rodata": {
+        "address": "0x80011F60",
+        "size": 16,
+        "target_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+      }
     }
   ],
   "external_functions": [
@@ -13397,6 +13416,18 @@
       "address": "0x8002DE00",
       "status": "unverified dependency",
       "identity_evidence": "SWITCHObjDispatch press path for shot activation (message 13) of kind-4 switches, passed the switch and sender; name unconfirmed"
+    },
+    {
+      "name": "sub_800520B0",
+      "address": "0x800520B0",
+      "status": "unverified dependency",
+      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction): glass shard builder called by ParticleGlassPaneWall"
+    },
+    {
+      "name": "sub_80052448",
+      "address": "0x80052448",
+      "status": "unverified dependency",
+      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction): pane extent scaler called by ParticleGlassPaneWall"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -19180,6 +19211,86 @@
       "address": "0x8014FA84",
       "size": 4,
       "identity_evidence": "Authored name; overlay code outside the main text called by INTERACTObjDispatch message 2 setup with the object and its type, bound as a symbol (as SfOvlEntry_8014EDBC)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHalf_80116750",
+      "address": "0x80116750",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "gp+2792 half: glass tpage stored in ParticleGlassPaneWall (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHalf_80116754",
+      "address": "0x80116754",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "gp+2796 half: glass clut stored in ParticleGlassPaneWall (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHalf_80116758",
+      "address": "0x80116758",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "gp+2800 half: glass texture x stored in ParticleGlassPaneWall (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHalf_8011675C",
+      "address": "0x8011675C",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "gp+2804 half: glass texture y stored in ParticleGlassPaneWall (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHalf_80116760",
+      "address": "0x80116760",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "gp+2808 half: glass texture width - 1 stored in ParticleGlassPaneWall (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHalf_80116764",
+      "address": "0x80116764",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "gp+2812 half: glass texture height - 1 stored in ParticleGlassPaneWall (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHalf_80116768",
+      "address": "0x80116768",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "gp+2816 half: pane texture origin u stored in ParticleGlassPaneWall (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHalf_8011676C",
+      "address": "0x8011676C",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "gp+2820 half: pane texture origin v stored in ParticleGlassPaneWall (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHalf_80116770",
+      "address": "0x80116770",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "gp+2824 half: pane texture span u stored in ParticleGlassPaneWall (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHalf_80116774",
+      "address": "0x80116774",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "gp+2828 half: pane texture span v stored in ParticleGlassPaneWall (main-b)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

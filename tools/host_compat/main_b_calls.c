@@ -836,3 +836,16 @@ void SfOvlEntry_80148BD4(void *obj) { (void)obj; main_b_calls++; }
 void SfOvlEntry_80148588(void *obj) { (void)obj; main_b_calls++; }
 void SfOvlEntry_80148B58(void *obj) { (void)obj; main_b_calls++; }
 void SfOvlEntry_8014FA84(void *obj, int32_t type) { (void)obj; (void)type; main_b_calls++; }
+int16_t SfHalf_80116750;
+int16_t SfHalf_80116754;
+int16_t SfHalf_80116758;
+int16_t SfHalf_8011675C;
+int16_t SfHalf_80116760;
+int16_t SfHalf_80116764;
+int16_t SfHalf_80116768;
+int16_t SfHalf_8011676C;
+int16_t SfHalf_80116770;
+int16_t SfHalf_80116774;
+int32_t iegsDisplay_800CF5AC(int32_t texture, void *out) { (void)texture; (void)out; main_b_calls++; return 1; }
+void sub_800520B0(void *particle, void *pos, void *edge, void *center, int32_t plane, int32_t textured) { (void)particle; (void)pos; (void)edge; (void)center; (void)plane; (void)textured; main_b_calls++; }
+int32_t sub_80052448(int32_t extent) { main_b_calls++; return extent; }

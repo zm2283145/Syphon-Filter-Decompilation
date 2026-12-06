@@ -13727,3 +13727,278 @@ void INTERACTObjDispatch(uint8_t *message)
 #undef SF_IA_PLAYER
 #undef SF_IA_PLAYER_OBJ
 }
+
+/* 0x80052480: ParticleGlassPaneWall (prototype MAP name; counterpart 0x80052DC8). Shatters a glass pane: optionally binds the model texture (tpage, clut and texture window halfs at gp+2792..2828), builds the emitter plane from the pane extents, pushes away from the shooter unless the pane is a fixed class-49 object, spawns the shard group and two dust puffs, then seeds the pane edge shards through sub_800520B0 with a random fall speed and spin. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+uint8_t *ParticleGlassPaneWall(int32_t shooter, uint8_t *obj, int32_t *min, int32_t *max, int32_t *dir)
+{
+    typedef struct SfPaneVec
+    {
+        int32_t x;
+        int32_t y;
+        int32_t z;
+        int32_t pad;
+    } SfPaneVec;
+
+    typedef struct SfPaneTexture
+    {
+        int16_t x;
+        int16_t y;
+        int16_t w;
+        int16_t h;
+        uint16_t clut_x;
+        uint16_t clut_y;
+        uint8_t pad_0c[4];
+    } SfPaneTexture;
+
+    typedef struct SfPaneParticle
+    {
+        uint8_t pad_00[20];
+        int32_t vel_y;
+        uint8_t pad_18[14];
+        int16_t next;
+        uint8_t pad_28[60];
+        int16_t spin;
+        uint8_t pad_66[2];
+    } SfPaneParticle;
+    extern SfLevelObjectRecord76 *gameObjectsInfo;
+    extern SfLevelModelRecord20 *gameObjectsModelInfo;
+    extern int32_t gPlayerOffset;
+#ifdef SF_PS1_MATCHING
+    extern SfPaneParticle sfPanePool[] __asm__("SfParticlePool");
+#define SF_PANE_POOL sfPanePool
+#else
+    extern uint8_t *SfHostParticlePool(void);
+#define SF_PANE_POOL ((SfPaneParticle *)(void *)SfHostParticlePool())
+#endif
+    extern int16_t SfParticleActiveCount;
+    extern int16_t SfParticleDefaultFloor;
+    extern int32_t gParticleSmokeSize;
+    extern int16_t SfHalf_80116750;
+    extern int16_t SfHalf_80116754;
+    extern int16_t SfHalf_80116758;
+    extern int16_t SfHalf_8011675C;
+    extern int16_t SfHalf_80116760;
+    extern int16_t SfHalf_80116764;
+    extern int16_t SfHalf_80116768;
+    extern int16_t SfHalf_8011676C;
+    extern int16_t SfHalf_80116770;
+    extern int16_t SfHalf_80116774;
+    extern int rand(void);
+    extern int32_t iegsDisplay_800CF5AC(int32_t texture, void *out);
+    extern int32_t ParticleFindFloor(int32_t y);
+    extern int32_t sub_80052448(int32_t extent);
+    extern void sub_800520B0(void *particle, void *pos, void *edge, void *center, int32_t plane, int32_t textured);
+    extern void ParticleInitEmitterXZPlane(int32_t *p1, int32_t *p2, int32_t *size);
+    extern void ParticleInitEmitterMask(const int32_t *origin, const int32_t *mask);
+    extern void ParticleInitAngle(int32_t x, int32_t y, int32_t z);
+    extern void ParticleInitLifeColor(uint32_t life, uint32_t color);
+    extern uint8_t *ParticlePoolAllocate(int32_t count, int32_t flags);
+    extern void ParticleStart(uint8_t *group, int32_t count);
+#define SF_PANE_FIXED(id) ((id) != 666 && gameObjectsModelInfo[gameObjectsInfo[id].definition_00].class_00 == 49)
+    SfPaneVec center;
+    SfPaneVec size;
+    SfPaneVec push = { 0, 0, 0, 0 };
+    SfPaneVec delta;
+    SfPaneTexture tex;
+    SfPaneVec pos;
+    SfPaneVec edge;
+    int32_t plane;
+    int32_t rows;
+    int32_t cols;
+    int32_t textured = 0;
+    int32_t stepX;
+    int32_t stepY;
+    int32_t stepZ;
+    int32_t spin;
+    int32_t dx, dy, dz;
+    int32_t floor;
+    uint8_t *g;
+    uint8_t *dust;
+    SfPaneParticle *p;
+    int32_t i;
+    int32_t n;
+    int32_t r;
+    int32_t s;
+    int32_t s2;
+    uint8_t *frame;
+    int32_t id;
+    int32_t flag;
+    int32_t count;
+    uint8_t *model;
+
+    id = *(int16_t *)(obj + 2);
+    flag = 0;
+    if (obj != 0) {
+        model = *(uint8_t **)(*(uint8_t **)(obj + 8) + 16);
+        if ((*(uint32_t *)(model + 40) & 0x4000000) && iegsDisplay_800CF5AC(*(int32_t *)(model + 32), &tex) == 0) {
+            SfHalf_80116758 = tex.x;
+            SfHalf_8011675C = tex.y;
+            SfHalf_80116760 = tex.w - 1;
+            SfHalf_80116764 = tex.h - 1;
+            SfHalf_80116750 = GetTPage(1, 1, tex.x, tex.y);
+            textured = 0x8000;
+            SfHalf_80116754 = (tex.clut_y << 6) | ((tex.clut_x >> 4) & 0x3F);
+        }
+    }
+    dx = abs(max[0] - min[0]);
+    dy = max[1] - min[1];
+    if (SF_PANE_FIXED(id)) {
+        floor = dy > 0 ? min[1] : max[1];
+    } else {
+        floor = dy > 0 ? min[1] : max[1];
+        if (shooter == gPlayerOffset && SfParticleDefaultFloor < floor - 32)
+            flag = 16;
+        floor = ParticleFindFloor(floor);
+    }
+    dz = abs(max[2] - min[2]);
+    size.x = sub_80052448(dx);
+    size.y = sub_80052448(dy);
+    size.z = sub_80052448(dz);
+    center.x = (min[0] + max[0]) >> 1;
+    center.y = (min[1] + max[1]) >> 1;
+    center.z = (min[2] + max[2]) >> 1;
+    if (shooter >= 0) {
+        frame = *(uint8_t **)((uint8_t *)&gameObjectsInfo[shooter] + 52);
+        pos.x = *(int32_t *)(*(uint8_t **)(*(uint8_t **)(frame + 8) + 12) + 20);
+        pos.y = *(int32_t *)(*(uint8_t **)(*(uint8_t **)(frame + 8) + 12) + 24);
+        pos.z = *(int32_t *)(*(uint8_t **)(*(uint8_t **)(frame + 8) + 12) + 28);
+        pos.y = -pos.y;
+        delta.x = pos.x - center.x;
+        delta.y = pos.y - center.y;
+        delta.z = pos.z - center.z;
+    } else {
+        delta = *(SfPaneVec *)dir;
+    }
+    if (dz < dx) {
+        plane = 3;
+        if (!SF_PANE_FIXED(id))
+            push.z = delta.z > 0 ? -0x4000 : 0x4000;
+        if (textured) {
+            SfHalf_80116768 = min[0];
+            SfHalf_8011676C = min[1];
+            SfHalf_80116770 = dx;
+            SfHalf_80116774 = dy;
+        }
+    } else {
+        plane = 6;
+        if (!SF_PANE_FIXED(id))
+            push.x = delta.x > 0 ? -0x4000 : 0x4000;
+        if (textured) {
+            SfHalf_80116768 = min[2];
+            SfHalf_8011676C = min[1];
+            SfHalf_80116770 = dz;
+            SfHalf_80116774 = dy;
+        }
+    }
+    rows = (rand() & 1) + 2;
+    cols = rows - (rand() & 1);
+    if (cols < 2)
+        cols = 1;
+    ParticleInitEmitterXZPlane(min, max, &size.x);
+    ParticleInitAngle(1365, 0, 0);
+    if (textured == 0)
+        ParticleInitLifeColor(1, 0xEF9F9F);
+    else
+        ParticleInitLifeColor(1, 0x3F3F3F);
+    gParticleSmokeSize = textured | 0x202;
+    ParticleInitDirection((const SfVector3 *)&push, 511, 0);
+    count = (rows + cols) * 2;
+    g = ParticlePoolAllocate(count, 0);
+    if (g != 0) {
+        g[35] = 16;
+        *(int16_t *)(g + 26) = -10518;
+        *(int32_t *)(g + 44) = 3;
+        *(int16_t *)(g + 28) = floor;
+        *(int32_t *)(g + 48) = 1;
+        ParticleStart(g, count);
+        g[38] = flag;
+    }
+    if (SfParticleActiveCount + 12 < 120) {
+        ParticleInitEmitterMask(&center.x, &size.x);
+        ParticleInitAngle(512, 3, 31);
+        gParticleSmokeSize = 642;
+        ParticleInitDirection((const SfVector3 *)&push, 0, 0);
+        dust = ParticlePoolAllocate(6, 0);
+        if (dust != 0) {
+            dust[35] = size.y >> 3;
+            *(int16_t *)(dust + 26) = -10646;
+            *(int16_t *)(dust + 28) = floor;
+            *(int32_t *)(dust + 44) = 9;
+            *(int32_t *)(dust + 48) = 0;
+            ParticleStart(dust, 6);
+            dust[38] = flag;
+        }
+        dust = ParticlePoolAllocate(6, 0);
+        if (dust != 0) {
+            dust[35] = size.y >> 3;
+            *(int16_t *)(dust + 26) = -10262;
+            *(int16_t *)(dust + 28) = floor;
+            *(int32_t *)(dust + 44) = 9;
+            *(int32_t *)(dust + 48) = 0;
+            ParticleStart(dust, 6);
+            dust[38] = flag;
+        }
+    }
+    if (g != 0 && (i = *(int16_t *)(g + 30)) >= 0) {
+        g[37] = plane;
+        spin = (rand() & 0x3F) - 31;
+        stepY = (max[1] - min[1]) / rows;
+        pos.y = min[1];
+        for (n = 0; n < rows; n++) {
+            p = &SF_PANE_POOL[i];
+            r = (rand() & 7) + 7;
+            pos.x = min[0];
+            pos.z = min[2];
+            edge.x = 0;
+            edge.z = 0;
+            edge.y = r * stepY >> 4;
+            sub_800520B0(p, &pos, &edge, &center, plane, textured);
+            p->vel_y = ((rand() & 0xF) + 1) << 11;
+            s = spin >> (r & 1);
+            p->spin = s;
+            i = SF_PANE_POOL[i].next;
+            if (i < 0)
+                return g;
+            p = &SF_PANE_POOL[i];
+            pos.x = max[0];
+            pos.z = max[2];
+            sub_800520B0(p, &pos, &edge, &center, plane, textured);
+            pos.y += stepY;
+            p->spin = s;
+            i = SF_PANE_POOL[i].next;
+            if (i < 0)
+                return g;
+        }
+        stepX = (max[0] - min[0]) / cols;
+        stepZ = (max[2] - min[2]) / cols;
+        pos.x = min[0];
+        pos.z = min[2];
+        for (n = 0; n < cols; n++) {
+            p = &SF_PANE_POOL[i];
+            pos.y = min[1];
+            r = (rand() & 7) + 7;
+            edge.y = 0;
+            edge.x = r * stepX >> 4;
+            edge.z = r * stepZ >> 4;
+            sub_800520B0(p, &pos, &edge, &center, plane, textured);
+            p->vel_y = ((rand() & 0xF) + 1) << 11;
+            s2 = spin >> (r & 1);
+            p->spin = s2;
+            pos.y = max[1];
+            i = SF_PANE_POOL[i].next;
+            if (i < 0)
+                return g;
+            p = &SF_PANE_POOL[i];
+            sub_800520B0(p, &pos, &edge, &center, plane, textured);
+            pos.x += stepX;
+            pos.z += stepZ;
+            p->spin = s2;
+            i = SF_PANE_POOL[i].next;
+            if (i < 0)
+                return g;
+        }
+    }
+    return g;
+#undef SF_PANE_FIXED
+#undef SF_PANE_POOL
+}
