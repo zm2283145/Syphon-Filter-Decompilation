@@ -341,6 +341,266 @@ uint32 BaseextLockedMessage(sint32 entity, sint16 action)
     return 0;
 }
 
+/* BASEEXT 0x801481F8; iBaseextInit (prototype name); prototype 0x80142B0C (level init: callbacks, objectives, charge and missile counts, specific NPC name). */
+void iBaseextInit(sint32 mode)
+{
+    struct SfBeNpc { uint8 opaque00[71]; uint8 name_47; };
+    struct SfBeAnim { uint8 opaque00[8]; uint8 flags_08; };
+    struct SfBeRuntime { uint8 flags_00; uint8 opaque01[7]; struct SfBeAnim *anim_08; void *move_0c; uint8 opaque10[12]; struct SfBeNpc *npc_1c; };
+    struct SfBeObject { sint32 model_00; uint8 opaque04[32]; uint16 flags_24; uint8 opaque26[10]; sint32 ref_30; struct SfBeRuntime *gobj_34; uint8 opaque38[20]; };
+    struct SfBeModel { sint16 type_00; uint8 opaque02[18]; };
+    struct SfBeObjective { uint8 opaque00[16]; uint32 done_10; uint8 opaque14[4]; sint32 count_18; uint8 opaque1c[8]; uint32 flags_24; };
+    struct SfBeTexts { sint32 unk_00; void **texts_04; };
+    extern struct SfBeObject *sfBeInfo __asm__("gameObjectsInfo");
+    extern uint32 sf_baseext_weapons_80115FBC[];
+    extern sint32 sf_baseext_npc_name_80116934;
+    extern struct SfBeObjective *sf_baseext_objective_8011699C;
+    extern sint32 sf_baseext_tick_801169A4;
+    extern sint16 sf_baseext_half_80116A20;
+    extern sint32 sf_baseext_count_80116A5C;
+    extern uint8 sf_baseext_alerted_80116A95;
+    extern sint16 sf_baseext_breath_80116A9C;
+    extern sint16 sf_baseext_npc_id_80116AAE;
+    extern sint32 sf_baseext_player_80116AB0;
+    extern struct SfBeModel *sf_baseext_models_80116B98;
+    extern void *sf_baseext_gObjPlayer_80116B9C;
+    extern sint32 sf_baseext_npc_text_8014AEB8;
+    extern struct SfBeTexts sf_baseext_data_8014AEF4;
+    extern uint8 sf_baseext_fog_8014B8F8[];
+    extern uint8 sf_baseext_text_8014B954[];
+    extern sint32 sf_baseext_timer_8014BAAC;
+    extern sint32 sf_baseext_missiles_8014BAB4;
+    extern sint32 sf_baseext_armed_8014BAB8;
+    extern sint32 sf_baseext_charges_8014BABC;
+    extern sint32 sf_baseext_set_8014BAC0;
+    extern uint8 sf_baseext_byte_8014BAC4;
+    extern uint8 sf_baseext_byte_8014BAC8;
+    extern uint8 sf_baseext_byte_8014BAD0;
+    extern void sf_baseext_SysPostMessage(sint32 a, sint32 b, sint32 c, sint32 d, sint32 e, sint32 f, sint32 g, sint32 h);
+    extern void sf_baseext_SysExeTickQueueTimer(void (*cb)(), sint32 ticks, sint32 arg);
+    extern void sf_baseext_LevelSetEOLCallback(void (*cb)());
+    extern void sf_baseext_LevelSetObjectiveInstructionsCallback(void (*cb)());
+    extern void sf_baseext_LevelObjectiveAdd(sint32 a, sint32 b);
+    extern sint32 sf_baseext_PathGetNumPoints(struct SfBeRuntime *rt);
+    extern uint8 sf_baseext_PathObjectIsAtPoint(struct SfBeRuntime *rt, sint32 point);
+    extern void sf_baseext_ObjectSetQuipObjectCallback(void (*cb)());
+    extern void sf_baseext_ObjectSetSpecialObjectCallback(void (*cb)());
+    extern void sf_baseext_SfObjectSetCallback8002D56C(void (*cb)());
+    extern void sf_baseext_SfObjectSetCallback8002D57C(void (*cb)());
+    extern void sf_baseext_WeaponAdd(sint32 weapon, sint32 count);
+    extern void sf_baseext_WeaponSetWeaponFiredCallback(void (*cb)());
+    extern void sf_baseext_DamageSetDamagedCallback(void (*cb)());
+    extern void sf_baseext_DamageSetDestroyedCallback(void (*cb)());
+    extern void sf_baseext_StopSong(sint32 a, sint32 b);
+    extern void sf_baseext_SetLockedStringCallback(void (*cb)());
+    extern void sf_baseext_SetUseStringCallback(void (*cb)());
+    extern void sf_baseext_PickupSetKeyCallback(void (*cb)());
+    extern void sf_baseext_UseSetLevSpecObjCallback(void (*cb)());
+    extern void sf_baseext_UseSetComputerCallback(void (*cb)());
+    extern void sf_baseext_func_80092308(struct SfBeTexts *texts, sint32 *timer);
+    extern void sf_baseext_EGSDisplayQueueInterrupt(void (*cb)(), sint32 a, struct SfBeAnim *anim);
+    extern void sf_baseext_EGSDisplayRegisterFogScrim(void *info);
+    extern void sf_baseext_func_801470A0(void);
+    extern void sf_baseext_cb_801470F4();
+    extern void sf_baseext_cb_80147524();
+    extern void sf_baseext_cb_801476CC();
+    extern void sf_baseext_func_801477E4();
+    extern void sf_baseext_cb_80147A54();
+    extern void sf_baseext_cb_80147AF0();
+    extern void sf_baseext_cb_80147B58();
+    extern void sf_baseext_cb_80147B7C();
+    extern void sf_baseext_cb_80147DBC();
+    extern void sf_baseext_cb_80147F28();
+    extern void sf_baseext_func_80147F98();
+    extern void sf_baseext_cb_801480C8();
+    extern void sf_baseext_cb_801480D0();
+    extern void sf_baseext_cb_801480F0();
+    extern void sf_baseext_cb_80148120();
+    extern void sf_baseext_cb_801481BC();
+    extern void sf_baseext_func_8014A424(void);
+    struct SfBeAnim *anim;
+    struct SfBeRuntime *rt;
+    int i;
+    int type;
+    uint8 armed;
+    uint32 *words;
+    sint32 bit;
+    sint32 misalign;
+    sint32 word;
+    uint32 mask;
+    struct SfBeObject *info;
+
+    anim = sfBeInfo[sf_baseext_player_80116AB0].gobj_34->anim_08;
+    sf_baseext_EGSDisplayRegisterFogScrim(sf_baseext_fog_8014B8F8);
+    sf_baseext_timer_8014BAAC = 0;
+    sf_baseext_charges_8014BABC = 0;
+    sf_baseext_set_8014BAC0 = 0;
+    sf_baseext_byte_8014BAC8 = 0;
+    sf_baseext_byte_8014BAC4 = 1;
+    sf_baseext_func_8014A424();
+    sf_baseext_breath_80116A9C = 1;
+    sf_baseext_data_8014AEF4.texts_04[0] = sf_baseext_text_8014B954;
+    sf_baseext_func_80092308(&sf_baseext_data_8014AEF4, &sf_baseext_timer_8014BAAC);
+    if (sf_baseext_objective_8011699C->count_18 == 0) {
+        sf_baseext_LevelObjectiveAdd(0, -1);
+        sf_baseext_LevelObjectiveAdd(1, -1);
+        sf_baseext_LevelObjectiveAdd(3, -1);
+        if (sf_baseext_objective_8011699C != 0) {
+            sf_baseext_objective_8011699C->flags_24 |= 1;
+        }
+    }
+    sf_baseext_DamageSetDamagedCallback(sf_baseext_cb_801470F4);
+    sf_baseext_DamageSetDestroyedCallback(sf_baseext_cb_80147524);
+    sf_baseext_LevelSetEOLCallback(sf_baseext_cb_80147AF0);
+    sf_baseext_LevelSetObjectiveInstructionsCallback(sf_baseext_cb_80147B58);
+    sf_baseext_UseSetLevSpecObjCallback(sf_baseext_cb_80147B7C);
+    sf_baseext_UseSetComputerCallback(sf_baseext_cb_80147DBC);
+    sf_baseext_ObjectSetQuipObjectCallback(sf_baseext_cb_80147F28);
+    sf_baseext_ObjectSetSpecialObjectCallback(sf_baseext_func_80147F98);
+    sf_baseext_SfObjectSetCallback8002D56C(sf_baseext_cb_801480C8);
+    sf_baseext_SfObjectSetCallback8002D57C(sf_baseext_cb_801480D0);
+    sf_baseext_SetLockedStringCallback(sf_baseext_cb_801480F0);
+    sf_baseext_SetUseStringCallback(sf_baseext_cb_80148120);
+    sf_baseext_PickupSetKeyCallback(sf_baseext_cb_801481BC);
+    sf_baseext_WeaponSetWeaponFiredCallback(sf_baseext_cb_80147A54);
+    sf_baseext_EGSDisplayQueueInterrupt(sf_baseext_cb_801476CC, 0x28, anim);
+    sf_baseext_StopSong(0, 0x1C);
+    sf_baseext_StopSong(0, 0xF);
+    sf_baseext_byte_8014BAD0 = mode == 3;
+    if (sf_baseext_timer_8014BAAC != 0) {
+        if (sf_baseext_timer_8014BAAC != 1) {
+            sf_baseext_SysExeTickQueueTimer(sf_baseext_func_801477E4, sf_baseext_timer_8014BAAC - sf_baseext_tick_801169A4, 0);
+        } else {
+            sf_baseext_func_801477E4(sf_baseext_gObjPlayer_80116B9C);
+        }
+    }
+    sf_baseext_byte_8014BAD0 = 1;
+    for (i = 0; i < sf_baseext_count_80116A5C; i++) {
+        rt = sfBeInfo[i].gobj_34;
+        type = i == 666 ? 666 : sf_baseext_models_80116B98[sfBeInfo[i].model_00].type_00;
+        if (!sf_baseext_alerted_80116A95 && i != 666 && sf_baseext_models_80116B98[sfBeInfo[i].model_00].type_00 == 0x6E) {
+            sf_baseext_SysPostMessage(0x14, 2, 0xFFFE, i, 0, 0, 0, 0);
+        } else if (type == 0x58) {
+            sf_baseext_charges_8014BABC++;
+            if (rt->flags_00 & 0x20) {
+                sf_baseext_set_8014BAC0++;
+                rt->anim_08->flags_08 &= ~8;
+            }
+        } else if (type == 0x64) {
+            armed = (*(uint32 *)rt & 0x28) == 0x20;
+            sf_baseext_missiles_8014BAB4++;
+            if (armed) {
+                if (rt->move_0c != 0 && !sf_baseext_PathObjectIsAtPoint(rt, sf_baseext_PathGetNumPoints(rt) - 1)) {
+                    armed = 0;
+                }
+                if (armed) {
+                    sf_baseext_armed_8014BAB8++;
+                }
+            }
+        } else if (type == 0x5F) {
+            if (sfBeInfo[i].ref_30 == -1) {
+                info = &sfBeInfo[(sint16)i];
+                if (info->flags_24 & 0x20) {
+                    sf_baseext_func_80147F98((sint16)i);
+                }
+            }
+        }
+    }
+    if (sf_baseext_objective_8011699C == 0 || !(sf_baseext_objective_8011699C->done_10 & 1)) {
+        words = sf_baseext_weapons_80115FBC;
+        bit = 0x18;
+        misalign = (uint32)words & 3;
+        if (misalign) {
+            bit = misalign * 8 + 0x18;
+            words = (uint32 *)((uint32)words & ~3);
+        }
+        word = bit >> 5;
+        mask = 1 << (bit & 0x1F);
+        if (!(words[word] & mask)) {
+            sf_baseext_WeaponAdd(0x18, sf_baseext_charges_8014BABC);
+        }
+    }
+    sf_baseext_func_801470A0();
+    if (sf_baseext_npc_id_80116AAE != -1 && sf_baseext_npc_id_80116AAE != 666 &&
+        sf_baseext_models_80116B98[sfBeInfo[sf_baseext_npc_id_80116AAE].model_00].type_00 == 1) {
+        sf_baseext_npc_name_80116934 = sf_baseext_npc_text_8014AEB8;
+        sfBeInfo[sf_baseext_npc_id_80116AAE].gobj_34->npc_1c->name_47 = 0xB;
+    }
+    sf_baseext_half_80116A20 = 11;
+}
+
+/* BASEEXT 0x80148958; iBaseext2Init (prototype name); prototype 0x80143258 (second-part level init: callbacks and charge objects). */
+void iBaseext2Init(sint32 mode)
+{
+    struct SfBeAnim { uint8 opaque00[8]; uint8 flags_08; };
+    struct SfBeRuntime { uint8 flags_00; uint8 opaque01[7]; struct SfBeAnim *anim_08; };
+    struct SfBeObject { sint32 model_00; uint8 opaque04[48]; struct SfBeRuntime *gobj_34; uint8 opaque38[20]; };
+    struct SfBeModel { sint16 type_00; uint8 opaque02[18]; };
+    struct SfBeObjective { uint8 opaque00[36]; uint32 flags_24; };
+    extern struct SfBeObject *sfBeInfo __asm__("gameObjectsInfo");
+    extern struct SfBeObjective *sf_baseext_objective_8011699C;
+    extern sint16 sf_baseext_half_80116A20;
+    extern sint32 sf_baseext_count_80116A5C;
+    extern sint16 sf_baseext_breath_80116A9C;
+    extern struct SfBeModel *sf_baseext_models_80116B98;
+    extern void *sf_baseext_gObjPlayer_80116B9C;
+    extern uint8 sf_baseext_data_8014AEF4[];
+    extern uint8 sf_baseext_fog_8014B8F8[];
+    extern uint8 sf_baseext_byte_8014BAC8;
+    extern uint8 sf_baseext_byte_8014BAD0;
+    extern void sf_baseext_SysLevelHook_80017ED8(sint32 a, sint32 b);
+    extern void sf_baseext_LevelSetObjectiveInstructionsCallback(void (*cb)());
+    extern void sf_baseext_SfObjectSetCallback8002D56C(void (*cb)());
+    extern void sf_baseext_SfObjectSetCallback8002D57C(void (*cb)());
+    extern void sf_baseext_InterfaceStartCountdownAfterGameCam(sint32 a, sint32 b, void (*cb)());
+    extern void sf_baseext_DamageSetDamagedCallback(void (*cb)());
+    extern void sf_baseext_DamageSetDestroyedCallback(void (*cb)());
+    extern void sf_baseext_StopSong(sint32 a, sint32 b);
+    extern void sf_baseext_func_80092308(void *data, sint32 b);
+    extern void sf_baseext_EGSDisplayRegisterFogScrim(void *info);
+    extern void sf_baseext_damaged_801470F4();
+    extern void sf_baseext_func_801477E4(void *player);
+    extern void sf_baseext_objective_80147B58();
+    extern void sf_baseext_cb_801480C8();
+    extern void sf_baseext_cb_801480D0();
+    extern void sf_baseext_countdown_80148824();
+    extern void sf_baseext_destroyed_80148928();
+    extern void sf_baseext_func_8014A424(void);
+    struct SfBeObject *info;
+    struct SfBeRuntime *rt;
+    sint16 i;
+
+    sf_baseext_EGSDisplayRegisterFogScrim(sf_baseext_fog_8014B8F8);
+    sf_baseext_byte_8014BAC8 = 0;
+    sf_baseext_InterfaceStartCountdownAfterGameCam(180, 0, sf_baseext_countdown_80148824);
+    sf_baseext_func_8014A424();
+    sf_baseext_breath_80116A9C = 1;
+    sf_baseext_func_80092308(sf_baseext_data_8014AEF4, 0);
+    sf_baseext_StopSong(0, 0x1C);
+    sf_baseext_StopSong(0, 0xF);
+    sf_baseext_byte_8014BAD0 = mode == 3;
+    sf_baseext_func_801477E4(sf_baseext_gObjPlayer_80116B9C);
+    sf_baseext_SysLevelHook_80017ED8(4, -1);
+    if (sf_baseext_objective_8011699C) {
+        sf_baseext_objective_8011699C->flags_24 |= 3;
+    }
+    sf_baseext_DamageSetDamagedCallback(sf_baseext_damaged_801470F4);
+    sf_baseext_DamageSetDestroyedCallback(sf_baseext_destroyed_80148928);
+    sf_baseext_LevelSetObjectiveInstructionsCallback(sf_baseext_objective_80147B58);
+    sf_baseext_SfObjectSetCallback8002D56C(sf_baseext_cb_801480C8);
+    sf_baseext_SfObjectSetCallback8002D57C(sf_baseext_cb_801480D0);
+    for (i = 0; i < sf_baseext_count_80116A5C; i++) {
+        if (i != 666) {
+            if (sf_baseext_models_80116B98[sfBeInfo[i].model_00].type_00 == 0x58) {
+                rt = sfBeInfo[i].gobj_34;
+                rt->anim_08->flags_08 &= ~8;
+                rt->flags_00 |= 0x20;
+            }
+        }
+    }
+    sf_baseext_half_80116A20 = 11;
+}
+
 #else
 typedef int sf_overlay_baseext_counterparts_ps1_only;
 #endif

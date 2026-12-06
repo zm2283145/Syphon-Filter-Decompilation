@@ -274,6 +274,50 @@ void Subway3AramovNextPoint(void *object)
 #undef out
 }
 
+/* SUBWAY3 0x80147A5C; authored name; counterpart of SUBWAY prototype func_8014399C (select the train, put its cars at their start positions and slow it when the player is far; retail also clears the car motion words). */
+void Subway3TrainPlace(sint32 train, uint8 notify)
+{
+    struct SfS3Path { uint8 count : 2; uint8 current : 2; uint8 stopped : 1; uint8 reverse : 1; uint8 nearTrain : 1; uint8 shaking : 1; };
+    struct SfS3Vec { sint32 vx; sint32 vy; sint32 vz; sint32 pad; };
+    struct SfS3Move { struct SfS3Vec pos_00; uint8 opaque10[340]; sint32 unk_164; sint32 unk_168; sint32 unk_16c; };
+    struct SfS3Anim { uint8 opaque00[12]; void *frame_0c; };
+    struct SfS3Runtime { uint8 flags_00; uint8 opaque01[7]; struct SfS3Anim *anim_08; struct SfS3Move *move_0c; uint8 opaque10[19]; uint8 flags_23; };
+    struct SfS3Object { uint8 opaque00[52]; struct SfS3Runtime *gobj_34; uint8 opaque38[20]; };
+    extern struct SfS3Runtime *sf_subway3_gObjPlayer_80116B9C;
+    extern struct SfS3Vec sf_subway3_car_pos_80148B84[2][5];
+    extern sint32 sf_subway3_far_80148CAC;
+    extern uint16 sf_subway3_car_ids_80148CB4[2][5];
+    extern uint8 sf_subway3_car_counts_80148CCC[2];
+    extern struct SfS3Path Subway3FlashlightPath[];
+    extern void sf_subway3_SysPostMessage(sint32 a, sint32 b, sint32 c, sint32 d, sint32 e, sint32 f, sint32 g, sint32 h);
+    extern sint32 sf_subway3_GameSysFuzzyMathXZDistance(struct SfS3Vec *a, struct SfS3Vec *b);
+    extern void sf_subway3_EGSFrameSetPosition(void *frame, sint32 mode, struct SfS3Vec *pos);
+    extern void sf_subway3_Subway3TrainSetSpeed(sint32 train, uint8 fast);
+    struct SfS3Vec pos;
+    struct SfS3Runtime *rt;
+    int i;
+    uint16 id;
+
+    Subway3FlashlightPath->current = train;
+    for (i = 0; i < sf_subway3_car_counts_80148CCC[train]; i++) {
+        id = sf_subway3_car_ids_80148CB4[train][i];
+        rt = ((struct SfS3Object *)gameObjectsInfo)[id].gobj_34;
+        rt->flags_00 |= 8;
+        sf_subway3_EGSFrameSetPosition(rt->anim_08->frame_0c, 0, &sf_subway3_car_pos_80148B84[train][i]);
+        rt->move_0c->unk_164 = 0;
+        rt->move_0c->unk_16c = 0;
+        rt->move_0c->unk_168 = 0;
+        rt->flags_23 &= ~2;
+        if (notify) {
+            sf_subway3_SysPostMessage(10, 4, id, id, 0, 0, 0, 0);
+        }
+    }
+    pos = sf_subway3_gObjPlayer_80116B9C->move_0c->pos_00;
+    if (sf_subway3_far_80148CAC < sf_subway3_GameSysFuzzyMathXZDistance(&pos, &sf_subway3_car_pos_80148B84[train][0])) {
+        sf_subway3_Subway3TrainSetSpeed(train, 0);
+    }
+}
+
 #else
 typedef int sf_overlay_subway3_counterparts_ps1_only;
 #endif

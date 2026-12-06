@@ -456,3 +456,147 @@ void sf_ChopperTrackTarget(uint8 visible)
     }
     sf_chopper_EGSFrameLookAtPoint(sf_chopper_param_8014AFBC, 0, &sf_chopper_ground_8014BAF4, 0);
 }
+
+/* CHOPPER 0x80149AC0; ChopperTargeting (prototype name); prototype 0x801442B4 (gun line-of-sight hit test and per-shot damage; retail keeps the damage in globals instead of running the prototype damage block). */
+void sf_ChopperTargeting(sint32 *mode, uint8 *active)
+{
+    struct SfChHealth { uint8 opaque00[8]; sint16 health_08; };
+    struct SfChEye { uint8 opaque000[268]; SfChopperVec16 eye_10c; };
+    struct SfChTarget { sint16 id_00; uint8 opaque02[2]; uint32 flags_04; uint8 opaque08[80]; sint16 unk_58; sint16 hit_id_5a;
+                        uint8 opaque5c[4]; sint16 material_60; uint8 opaque62[2]; SfChopperVec16 hit_pos_64; uint8 opaque74[16]; SfChopperVec16 normal_84; };
+    struct SfChGobj { uint8 opaque00[2]; uint16 id_02; uint8 opaque04[8]; struct SfChEye *eye_0c; uint8 opaque10[4];
+                      struct SfChTarget *target_14; struct SfChHealth *health_18; uint8 opaque1c[6]; uint8 kind_22; };
+    struct SfChInfo { uint8 opaque00[52]; struct SfChGobj *runtime_34; uint8 opaque38[20]; };
+    struct SfChBlockerObj { uint8 opaque00[20]; uint16 id_14; };
+    struct SfChBlockerPoly { uint8 opaque00[2]; sint16 material_02; };
+    struct SfChBlocker { uint8 opaque00[8]; sint32 kind_08; uint8 opaque0c[60]; struct SfChBlockerObj *obj_48; struct SfChBlockerPoly *poly_4c; };
+    struct SfChLos { SfChopperVec16 *from_00; SfChopperVec16 *to_04; struct SfChGobj *ignore_08; sint32 unk_0c; uint8 opaque10[12];
+                     uint8 *clear_1c; SfChopperVec16 *hit_pos_20; SfChopperVec16 *normal_24; sint32 unk_28; sint32 unk_2c; sint32 unk_30; };
+    extern struct SfChGobj *sfChObj __asm__("sf_chopper_object");
+    extern struct SfChInfo *sfChInfo __asm__("gameObjectsInfo");
+    extern struct SfChGobj *sf_chopper_gObjPlayer_80116B9C;
+    extern struct SfChBlocker *sf_chopper_losBlocker_801168F0;
+    extern sint32 sf_chopper_player_id_80116AB0;
+    extern SfChopperVec16 sf_chopper_target_8014BAD4;
+    extern SfChopperVec16 sf_chopper_gun_base_8014BB04;
+    extern SfChopperVec16 sf_chopper_gun_dir_8014BB24;
+    extern SfChopperVec16 sf_chopper_gun_rot_8014BB34;
+    extern sint32 sf_chopper_gun_heat_8014BB84;
+    extern uint8 sf_chopper_firing_8014AFCC;
+    extern uint8 sf_chopper_byte_8014AFD8;
+    extern uint8 sf_chopper_close_8014AFD9;
+    extern sint32 sf_chopper_damage_8014AFDC;
+    extern void sf_chopper_LOSPoint2Point(struct SfChLos *los);
+    extern sint32 sf_chopper_EGSMathFIXMul(sint32 a, sint32 b);
+    extern void sf_chopper_GTEMath_VectorNormal(SfChopperVec16 *in, SfChopperVec16 *out);
+    extern void sf_chopper_GetFuzzyDistancePoint2Point(SfChopperVec16 *a, SfChopperVec16 *b, sint32 *dist);
+    extern void sf_chopper_AngleToVectorYX(SfChopperVec16 *angle, SfChopperVec16 *out);
+    SfChopperVec16 ofs;
+    SfChopperVec16 aim;
+    SfChopperVec16 hit_pos;
+    SfChopperVec16 player_pos;
+    struct SfChLos los;
+    uint8 clear;
+    sint32 dist_player;
+    sint32 dist_target;
+    sint32 hit_id;
+    struct SfChTarget *tgt;
+    struct SfChGobj *hit;
+    sint32 full;
+
+    *active = sf_chopper_byte_8014AFCD;
+    sf_chopper_byte_8014AFDB = 0;
+    *mode = sf_chopper_gun_heat_8014BB84;
+    sfChObj->target_14->id_00 = sf_chopper_player_id_80116AB0;
+    if (sf_chopper_firing_8014AFCC)
+    {
+        hit_id = -1;
+        tgt = sfChObj->target_14;
+        sf_chopper_byte_8014AFDB = 1;
+        sf_chopper_damage_8014AFDC = 0;
+        tgt->unk_58 = 100;
+        if (!sf_chopper_byte_8014AFD8)
+        {
+            sf_chopper_gun_rot_8014BB34.x += 0x38;
+            sf_chopper_AngleToVectorYX(&sf_chopper_gun_rot_8014BB34, &sf_chopper_gun_dir_8014BB24);
+            sf_chopper_GTEMath_VectorNormal(&sf_chopper_gun_dir_8014BB24, &sf_chopper_gun_dir_8014BB24);
+            ofs.x = sf_chopper_EGSMathFIXMul(sf_chopper_gun_dir_8014BB24.x, 0x1900);
+            ofs.y = sf_chopper_EGSMathFIXMul(sf_chopper_gun_dir_8014BB24.y, 0x1900);
+            ofs.z = sf_chopper_EGSMathFIXMul(sf_chopper_gun_dir_8014BB24.z, 0x1900);
+        }
+        else
+        {
+            ofs.x = sf_chopper_EGSMathFIXMul(sf_chopper_gun_dir_8014BB24.x, 0x1900);
+            ofs.y = sf_chopper_EGSMathFIXMul(sf_chopper_gun_dir_8014BB24.y, 0x1900);
+            ofs.z = sf_chopper_EGSMathFIXMul(sf_chopper_gun_dir_8014BB24.z, 0x1900);
+        }
+        if (!sf_chopper_close_8014AFD9)
+        {
+            aim.x = sf_chopper_gun_base_8014BB04.x + ofs.x;
+            aim.y = sf_chopper_gun_base_8014BB04.y + ofs.y;
+            aim.z = sf_chopper_gun_base_8014BB04.z + ofs.z;
+        }
+        else
+            aim = sf_chopper_target_8014BAD4;
+        los.from_00 = &sf_chopper_gun_base_8014BB04;
+        los.to_04 = &aim;
+        los.ignore_08 = sfChObj;
+        los.unk_0c = 0;
+        los.clear_1c = &clear;
+        los.hit_pos_20 = &hit_pos;
+        los.normal_24 = &tgt->normal_84;
+        los.unk_28 = 0;
+        los.unk_2c = 0;
+        los.unk_30 = 0;
+        sf_chopper_LOSPoint2Point(&los);
+        {
+            struct SfChBlocker *blk = sf_chopper_losBlocker_801168F0;
+
+            tgt->flags_04 = (tgt->flags_04 & ~2) | ((clear & 1) << 1);
+            tgt->hit_pos_64 = hit_pos;
+            if (blk != NULL)
+            {
+                if (blk->kind_08 == 1)
+                    hit_id = blk->obj_48->id_14 & 0x3FF;
+                else
+                    hit_id = -1;
+                {
+                    sint32 m = sf_chopper_losBlocker_801168F0->poly_4c->material_02;
+
+                    tgt->material_60 = m & 0x3F;
+                }
+            }
+        }
+        if (hit_id >= 0)
+        {
+            hit = sfChInfo[hit_id].runtime_34;
+            if (hit->kind_22 != 2 || hit->health_18->health_08 <= 0)
+                sf_chopper_damage_8014AFDC = (sf_chopper_word_8010C658 >> 6) & 0x3FF;
+            else
+                sf_chopper_byte_8014AFDB = 0;
+        }
+        else
+        {
+            player_pos = sf_chopper_gObjPlayer_80116B9C->eye_0c->eye_10c;
+            sf_chopper_GetFuzzyDistancePoint2Point(&hit_pos, &player_pos, &dist_player);
+            sf_chopper_GetFuzzyDistancePoint2Point(&hit_pos, &sf_chopper_target_8014BAD4, &dist_target);
+            if (!sf_chopper_byte_8014AFD8 && (dist_player < 0x8C || dist_target < 0x8C))
+            {
+                full = sf_chopper_word_8010C658 >> 6;
+                full &= 0x3FF;
+                hit = sf_chopper_gObjPlayer_80116B9C;
+                sf_chopper_damage_8014AFDC = (dist_player >= 0x46 && dist_target >= 0x46) ? full >> 2 : full >> 1;
+            }
+            else
+            {
+                sf_chopper_byte_8014AFDB = dist_player < 0x514 || dist_target < 0x514;
+                hit = NULL;
+            }
+        }
+        sfChObj->target_14->hit_id_5a = -1;
+        if (sf_chopper_byte_8014AFDB && hit != NULL)
+            sfChObj->target_14->hit_id_5a = hit->id_02;
+    }
+    else
+        sfChObj->target_14->unk_58 = 0;
+}
