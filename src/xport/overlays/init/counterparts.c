@@ -1,0 +1,626 @@
+/* Guest twins of the INIT.OVL counterpart routines in src/recovered/overlay_init_counterparts.c. */
+#include "sf/overlay_init.h"
+
+/* INIT 0x8014C94C; prototype SIPHON.MAP name LevelCreateGOBJ (prototype 0x801463A4). */
+void sf_LevelCreateGOBJ(sint16 id, sint32 hmd)
+{
+    extern sint32 sf_init_strlen(const char *text);
+    extern char *sf_init_strcat(char *text, const char *tail);
+    extern sint32 EGSAnimHMDCreate(uint32 model, uint32 han, sint32 a, sint32 b, uint8 **out, sint32 c);
+    extern void FixupEMDGameObject(uint32 model, uint8 *anim);
+    extern char sf_init_text_8014C234[];
+    SfMatrix32 mat;
+    sint32 pos[4];
+    uint32 han;
+    uint8 *anim;
+    uint8 *rt;
+    uint8 *info;
+    uint8 *mi;
+    uint32 model;
+    uint32 xmodel;
+    sint32 idx;
+    void *frame;
+    char c;
+
+    idx = gameObjectsInfo[id].definition_00;
+    mi = (uint8 *)(idx * 20 + (uint32)gameObjectsModelInfo);
+    rt = *(uint8 **)((uint8 *)&gameObjectsInfo[id] + 0x34);
+    if ((*(char **)(mi + 4))[0] == 0) {
+        *(uint8 **)(rt + 8) = 0;
+        return;
+    }
+    model = *(uint32 *)(mi + 8);
+    xmodel = *(uint32 *)(mi + 0x10);
+    if (model != 0) {
+        c = (*(char **)(mi + 4))[sf_init_strlen(*(char **)(mi + 4)) - 3];
+        if (c == 'H') {
+            if (hmd == 0) {
+                uint8 *m = (uint8 *)(idx * 20 + (uint32)gameObjectsModelInfo);
+
+                (*(char **)(m + 4))[sf_init_strlen(*(char **)(m + 4)) - 4] = 0;
+                sf_init_strcat(*(char **)((uint8 *)&gameObjectsModelInfo[idx] + 4), sf_init_text_8014C234);
+                EGSHogGetBlockByName(gPermHogFile, *(char **)((uint8 *)&gameObjectsModelInfo[idx] + 4), &han);
+                EGSAnimHMDCreate(model, han, 0, 0, &anim, 0);
+                anim[8] |= 0x20;
+            } else {
+                EGSAnimHMDCreate(model, hmd, 0, 1, &anim, 5);
+            }
+        } else if (c == 'E') {
+            EGSAnimSimpleCreate(model, (SfAddress)&gameObjectsInfo[id].matrix_04, 0x01100000, &anim);
+            FixupEMDGameObject(model, anim);
+            if (xmodel != 0) {
+                FixupEMDGameObject(xmodel, anim);
+            }
+        } else {
+            info = (uint8 *)&gameObjectsInfo[id];
+            *(sint32 *)(info + 0x24) = 0;
+            EGSAnimSimpleCreate(model, (SfAddress)(info + 4), 0x04000000, &anim);
+        }
+        if (anim != 0) {
+            frame = *(void **)(anim + 0xC);
+            *(sint16 *)(anim + 0x14) = id + 0x2000;
+            LevelGetGameObjectStartPosition(id, pos);
+            EGSFrameSetPosition(frame, 0, (const SfVector3 *)pos);
+            LevelGetGameObjectMatrix(id, &mat);
+            EGSFrameSetRotationMatrix(frame, 0, &mat);
+            EGSFrameUpdateHierarchy(frame);
+        }
+    } else {
+        anim = 0;
+    }
+    *(uint8 **)(rt + 8) = anim;
+    if (anim != 0 && xmodel != 0) {
+        (*(uint32 **)(anim + 0x10))[9] = xmodel;
+        (*(uint8 **)(rt + 8))[0xA] |= 8;
+    }
+    *(uint8 **)(rt + 0x18) = (uint8 *)&gameObjectsInfo[*(sint16 *)(rt + 2)] + 0x38;
+}
+
+/* INIT 0x8014C500; authored name; prototype counterpart func_80145F98 (no MAP name). Retail relocates the world file offsets. */
+void sf_InitRelocateWorld(uint8 preloaded)
+{
+    struct SfMoWorldBin { uint32 opaque00; sint32 numSectors_04; sint32 objCount_08; sint32 uniqueObjCount_0c; sint32 modelInfo_10; sint32 objInfo_14;
+        sint32 objActivation_18; sint32 playerOffset_1c; sint32 generatorCount_20; sint32 generators_24; sint32 generatorActivation_28; };
+    struct SfMoLoadHeader { uint8 opaque00[12]; sint32 worldOffset_0c; uint8 opaque10[32]; sint32 base_30; };
+    struct SfMoModelRelocs { uint32 opaque00; sint32 name_04; uint32 opaque08; sint32 word_0c; uint32 opaque10; };
+    struct SfMoGenerator { uint32 opaque00; uint8 count_04; uint8 opaque05[3]; sint32 *list_08; sint32 word_0c; };
+    struct SfMoActivation { sint32 count_00; sint32 *ids_04; };
+    extern struct SfMoLoadHeader *sf_init_levelLoadHeader;
+    extern struct SfMoWorldBin *sf_init_gWorldBin;
+    extern sint16 sf_init_level_80130C88;
+    extern char *sf_init_gLevelNames[];
+    extern char sf_init_text_8014C20C[];
+    extern sint32 sf_init_gNumSectors;
+    extern sint32 sf_init_gLevelUniqueGameObjCount;
+    extern struct SfMoActivation *sf_init_objActivationList;
+    extern struct SfMoGenerator *sf_init_generatorInfo;
+    extern struct SfMoActivation *sf_init_generatorActivationList;
+    extern sint32 sf_init_gNPCGeneratorCount;
+    extern sint32 sf_init_sprintf(char *out, const char *format, ...);
+    extern void sf_init_SysLoadData(char *path, void *out, sint32 mode);
+    char path[32];
+    sint32 base;
+    sint32 i;
+    sint32 j;
+    sint32 k;
+    struct SfMoModelRelocs *mi;
+    struct SfMoObjectInfo { uint8 opaque00[44]; sint32 path_2c; uint8 opaque30[28]; } *info;
+    struct SfMoGenerator *gen;
+    struct SfMoActivation *obj;
+    struct SfMoActivation *genAct;
+    char *name;
+
+    if (preloaded) {
+        sf_init_gWorldBin = (struct SfMoWorldBin *)(sf_init_levelLoadHeader->base_30 + sf_init_levelLoadHeader->worldOffset_0c);
+        base = (sint32)sf_init_gWorldBin;
+    } else {
+        name = sf_init_gLevelNames[sf_init_level_80130C88];
+        sf_init_sprintf(path, sf_init_text_8014C20C, name, name);
+        sf_init_SysLoadData(path, &sf_init_gWorldBin, 0);
+        base = (sint32)sf_init_gWorldBin;
+    }
+    sf_init_gNumSectors = sf_init_gWorldBin->numSectors_04;
+    gLevelGameObjCount = sf_init_gWorldBin->objCount_08;
+    sf_init_gLevelUniqueGameObjCount = sf_init_gWorldBin->uniqueObjCount_0c;
+    gPlayerOffset = sf_init_gWorldBin->playerOffset_1c;
+    gameObjectsModelInfo = (SfLevelModelRecord20 *)(base + sf_init_gWorldBin->modelInfo_10);
+    for (i = 0; i < sf_init_gLevelUniqueGameObjCount; i++) {
+        mi = &((struct SfMoModelRelocs *)gameObjectsModelInfo)[i];
+        mi->name_04 = base + mi->name_04;
+        mi->word_0c = base + mi->word_0c;
+    }
+    gameObjectsInfo = (SfLevelObjectRecord76 *)(base + sf_init_gWorldBin->objInfo_14);
+    for (i = 0; i < gLevelGameObjCount; i++) {
+        info = (struct SfMoObjectInfo *)&gameObjectsInfo[i];
+        if (info->path_2c != 0) {
+            info->path_2c = base + info->path_2c;
+        }
+    }
+    sf_init_objActivationList = (struct SfMoActivation *)(base + sf_init_gWorldBin->objActivation_18);
+    sf_init_generatorInfo = 0;
+    sf_init_generatorActivationList = (struct SfMoActivation *)(base + sf_init_gWorldBin->generatorActivation_28);
+    sf_init_gNPCGeneratorCount = sf_init_gWorldBin->generatorCount_20;
+    if (sf_init_gNPCGeneratorCount > 0) {
+        sf_init_generatorInfo = (struct SfMoGenerator *)(base + sf_init_gWorldBin->generators_24);
+    }
+    for (i = 0; i < sf_init_gNPCGeneratorCount; i++) {
+        gen = &sf_init_generatorInfo[i];
+        NPCInitTerrainGenerator(i);
+        gen->list_08 = (sint32 *)(base + (sint32)gen->list_08);
+        gen->word_0c = base + gen->word_0c;
+        for (j = 0; j < gen->count_04; j++) {
+            gen->list_08[j] = base + gen->list_08[j];
+        }
+    }
+    for (i = 0; i < sf_init_gNumSectors; i++) {
+        obj = &sf_init_objActivationList[i];
+        genAct = &sf_init_generatorActivationList[i];
+        obj->ids_04 = (sint32 *)(base + (sint32)obj->ids_04);
+        genAct->ids_04 = (sint32 *)(base + (sint32)genAct->ids_04);
+        for (k = 0; k < obj->count_00; k++) {
+            obj->ids_04[k] = (sint32)&gameObjectsInfo[obj->ids_04[k]];
+        }
+    }
+}
+
+/* INIT 0x8014D118; authored name; prototype counterpart func_80146B14. Retail assert line 753. */
+void sf_InitCreateRuntimes(void)
+{
+    struct SfMoInitRuntime36 {
+        uint8 flags_00; uint8 flags_01; sint16 id_02; sint32 word_04; void *anim_08; void *move_0c; void *cas_10;
+        void *target_14; void *health_18; void *npc_1c; uint8 flags_20; uint8 byte_21; uint8 state_22; uint8 flags_23;
+    } *rt;
+    extern sint32 sf_init_word_80116A5C;
+    extern char sf_init_text_8014C284[];
+    extern uint8 sf_init_IsInvisibleClass(sint16 index);
+    sint32 i;
+    uint8 *info;
+
+    rt = (struct SfMoInitRuntime36 *)EGSMemMalloc(sf_init_word_80116A5C * sizeof(struct SfMoInitRuntime36));
+    if (rt == 0) {
+        EGSDebugAssert(1, 0, sf_init_text_8014C284, 0x2F1);
+    }
+    for (i = 0; i < sf_init_word_80116A5C; i++) {
+        rt->cas_10 = 0;
+        rt->target_14 = 0;
+        rt->anim_08 = 0;
+        rt->move_0c = 0;
+        rt->health_18 = (uint8 *)&gameObjectsInfo[i] + 0x38;
+        if (!sf_init_IsInvisibleClass(i)) {
+            rt->id_02 = i;
+            rt->flags_00 = 0;
+            rt->flags_01 = 0;
+            rt->flags_23 = 0;
+            rt->flags_20 = 6;
+            rt->byte_21 = 0;
+            rt->state_22 = 0;
+            rt->word_04 = 0;
+            rt->npc_1c = 0;
+            *(void **)((uint8 *)&gameObjectsInfo[i] + 0x34) = rt;
+            rt++;
+        } else {
+            info = (uint8 *)&gameObjectsInfo[(sint16)i];
+            *(uint16 *)(info + 0x26) = 0;
+            *(uint16 *)(info + 0x24) = 0;
+            *(void **)(info + 0x34) = 0;
+        }
+    }
+}
+
+/* INIT 0x8014D270; authored name; prototype counterpart func_80146C6C. Retail assert line 840. */
+void sf_InitLoadHogTextures(char *name)
+{
+    extern uint8 sf_init_hog_80160000;
+    extern uint8 sf_init_hog_80187B00;
+    extern uint8 sf_init_word_8010C240;
+    extern char sf_init_text_8014C284[];
+    extern char sf_init_text_8014C290[];
+    extern char sf_init_text_8014C2A4[];
+    extern void SpriteSetupInterface(void *hog);
+    extern void SetupMultiTextures(void *hog, sint32 count, void *textures);
+    extern void ObjectTextureAnimationsHack(void);
+    char unused[32];
+    uint32 tex[12];
+    struct SfMoHog { void *data; uint32 opaque04[3]; } hog;
+    struct SfMoHog *h;
+    sint32 count;
+    sint32 i;
+
+    if (name[8] == 'I') {
+        hog.data = &sf_init_hog_80160000;
+    } else {
+        hog.data = &sf_init_hog_80187B00;
+    }
+    h = &hog;
+    count = EGSHogGetBlockCount((const SfHog *)h);
+    i = 0;
+    if (count > 0) {
+        do {
+            if (EGSHogGetBlock((SfHogHandleView4 *)h, i, tex) != 0) {
+                EGSDebugAssert(1, 0, sf_init_text_8014C284, 0x348);
+            }
+            EGSTextureCreate((SfSpriteRecord44 *)tex);
+            EGSTextureLoad((uint8 *)tex);
+        } while (++i < count);
+    }
+    if (strcmp(name, sf_init_text_8014C290) == 0) {
+        SpriteSetupInterface(h);
+    } else if (strcmp(name, sf_init_text_8014C2A4) == 0) {
+        SetupMultiTextures(h, 5, &sf_init_word_8010C240);
+        SpriteCreateFootFx((uint32)h);
+        ObjectTextureAnimationsHack();
+    }
+}
+
+/* INIT 0x8014E748; prototype SIPHON.MAP name ObjectMakeMinimumBox. */
+void sf_ObjectMakeMinimumBox(uint32 object, sint32 w, sint32 h, sint32 d)
+{
+    uint32 anim = *SF_DRAFT_PTR(uint32, object + 8);
+
+    if (anim != 0) {
+        sint32 *box = SF_DRAFT_PTR(sint32, *SF_DRAFT_PTR(uint32, anim + 0x10));
+        sint32 sx = box[4] - box[0];
+        sint32 sy, sz;
+        if (sx < w) {
+            sx = (w - sx) >> 1;
+            box[0] -= sx;
+            box[4] += sx;
+        }
+        sy = box[5] - box[1];
+        if (sy < h) {
+            sy = (h - sy) >> 1;
+            box[1] -= sy;
+            box[5] += sy;
+        }
+        sz = box[6] - box[2];
+        if (sz < d) {
+            sz = (d - sz) >> 1;
+            box[2] -= sz;
+            box[6] += sz;
+        }
+    }
+}
+
+/* INIT 0x8014E804; prototype SIPHON.MAP name ObjectMakeMaximumBox. */
+void sf_ObjectMakeMaximumBox(uint32 object, sint32 w, sint32 h, sint32 d)
+{
+    uint32 anim = *SF_DRAFT_PTR(uint32, object + 8);
+
+    if (anim != 0) {
+        sint32 *box = SF_DRAFT_PTR(sint32, *SF_DRAFT_PTR(uint32, anim + 0x10));
+        sint32 sx = box[4] - box[0];
+        sint32 sy, sz;
+        if (w < sx) {
+            sx = (sx - w) >> 1;
+            box[0] += sx;
+            box[4] -= sx;
+        }
+        sy = box[5] - box[1];
+        if (h < sy) {
+            sy = (sy - h) >> 1;
+            box[1] += sy;
+            box[5] -= sy;
+        }
+        sz = box[6] - box[2];
+        if (d < sz) {
+            sz = (sz - d) >> 1;
+            box[2] += sz;
+            box[6] -= sz;
+        }
+    }
+}
+
+/* INIT 0x8014E8C0; prototype SIPHON.MAP name ObjectRaiseTopOfBoxIfTooShort. */
+void sf_ObjectRaiseTopOfBoxIfTooShort(uint32 object, sint32 h)
+{
+    struct SfMoMatrix { sint16 m[3][3]; sint16 pad; sint32 t[3]; } m;
+    struct SfMoVector { sint32 vx, vy, vz, pad; } axes[3];
+    uint32 anim;
+    sint32 *box;
+    sint32 ax;
+    sint32 ay;
+    sint32 az;
+    sint32 up;
+    sint32 grow;
+    sint32 len;
+
+    anim = *SF_DRAFT_PTR(uint32, object + 8);
+    if (anim != 0) {
+        box = SF_DRAFT_PTR(sint32, *SF_DRAFT_PTR(uint32, anim + 0x10));
+        m.m[0][0] = SF_DRAFT_PTR(sint16, *SF_DRAFT_PTR(uint32, *SF_DRAFT_PTR(uint32, object + 8) + 0xC))[0];
+        m.m[0][1] = -SF_DRAFT_PTR(sint16, *SF_DRAFT_PTR(uint32, *SF_DRAFT_PTR(uint32, object + 8) + 0xC))[1];
+        m.m[0][2] = SF_DRAFT_PTR(sint16, *SF_DRAFT_PTR(uint32, *SF_DRAFT_PTR(uint32, object + 8) + 0xC))[2];
+        m.m[1][0] = -SF_DRAFT_PTR(sint16, *SF_DRAFT_PTR(uint32, *SF_DRAFT_PTR(uint32, object + 8) + 0xC))[3];
+        m.m[1][1] = SF_DRAFT_PTR(sint16, *SF_DRAFT_PTR(uint32, *SF_DRAFT_PTR(uint32, object + 8) + 0xC))[4];
+        m.m[1][2] = -SF_DRAFT_PTR(sint16, *SF_DRAFT_PTR(uint32, *SF_DRAFT_PTR(uint32, object + 8) + 0xC))[5];
+        m.m[2][0] = SF_DRAFT_PTR(sint16, *SF_DRAFT_PTR(uint32, *SF_DRAFT_PTR(uint32, object + 8) + 0xC))[6];
+        m.m[2][1] = -SF_DRAFT_PTR(sint16, *SF_DRAFT_PTR(uint32, *SF_DRAFT_PTR(uint32, object + 8) + 0xC))[7];
+        m.m[2][2] = SF_DRAFT_PTR(sint16, *SF_DRAFT_PTR(uint32, *SF_DRAFT_PTR(uint32, object + 8) + 0xC))[8];
+        axes[0].vx = m.m[0][0];
+        axes[0].vy = m.m[1][0];
+        axes[0].vz = m.m[2][0];
+        axes[1].vx = m.m[0][1];
+        axes[1].vy = m.m[1][1];
+        axes[1].vz = m.m[2][1];
+        axes[2].vx = m.m[0][2];
+        axes[2].vy = m.m[1][2];
+        axes[2].vz = m.m[2][2];
+        ax = axes[0].vy >= 0 ? axes[0].vy : -axes[0].vy;
+        ay = axes[1].vy >= 0 ? axes[1].vy : -axes[1].vy;
+        az = axes[2].vy >= 0 ? axes[2].vy : -axes[2].vy;
+        up = ax < (ay < az ? az : ay) ? (ay < az ? az : ay) : ax;
+        if (up == ax) {
+            len = box[4] - box[0];
+            grow = h - len;
+            if (grow < 0) {
+                grow = 0;
+            }
+            if (axes[0].vy >= 0) {
+                box[4] += grow;
+            } else {
+                box[0] -= grow;
+            }
+        } else if (up == ay) {
+            len = box[5] - box[1];
+            grow = h - len;
+            if (grow < 0) {
+                grow = 0;
+            }
+            if (axes[1].vy >= 0) {
+                box[1] -= grow;
+            } else {
+                box[5] += grow;
+            }
+        } else if (up == az) {
+            len = box[6] - box[2];
+            grow = h - len;
+            if (grow < 0) {
+                grow = 0;
+            }
+            if (axes[2].vy >= 0) {
+                box[6] += grow;
+            } else {
+                box[2] -= grow;
+            }
+        }
+    }
+}
+
+/* INIT 0x8014EB54; prototype SIPHON.MAP name UseObjectTeleportCameraSetup. */
+void sf_UseObjectTeleportCameraSetup(void *object)
+{
+    struct SfMoInitObject { uint8 flags_00; uint8 flags_01; sint16 id_02; sint32 camera_04; uint8 opaque08[26]; uint8 state_22; };
+    extern sint32 ObjectInvisibleMatchToRefID(sint16 ref, sint32 cls);
+    struct SfMoInitObject *rt = object;
+    sint16 teleport;
+    sint16 camera;
+
+    rt->camera_04 = -1;
+    teleport = ObjectInvisibleMatchToRefID(rt->id_02, 0x77);
+    if (rt->id_02 != teleport && rt->state_22 != 2) {
+        camera = ObjectInvisibleMatchToRefID(teleport, 0x22);
+        if (camera != teleport) {
+            rt->camera_04 = camera;
+        }
+    }
+}
+
+/* INIT 0x8014EBD4; authored name; prototype counterpart func_80147F38 (keycard model). Retail assert lines 257/258. */
+void sf_InitCreateKeycardAnim(sint16 id)
+{
+    extern char sf_init_text_8014C310[];
+    extern char sf_init_text_8014C31C[];
+    extern char sf_init_text_8014C328[];
+    SfMatrix32 mat;
+    sint32 pos[4];
+    uint32 model;
+    uint32 xmodel;
+    uint8 *anim;
+    uint8 *rt;
+    void *frame;
+    uint8 *info;
+
+    rt = *(uint8 **)((uint8 *)&gameObjectsInfo[id] + 0x34);
+    frame = &model;
+    LevelGetModel(sf_init_text_8014C310, frame);
+    LevelGetModel(sf_init_text_8014C31C, &xmodel);
+    if (model == 0) {
+        EGSDebugAssert(1, 0, sf_init_text_8014C328, 0x101);
+    }
+    if (xmodel == 0) {
+        EGSDebugAssert(1, 0, sf_init_text_8014C328, 0x102);
+    }
+    if (model != 0) {
+        info = (uint8 *)&gameObjectsInfo[id];
+        *(sint32 *)(info + 0x24) = 0;
+        EGSAnimSimpleCreate(model, (SfAddress)(info + 4), 0x04010000, &anim);
+        if (anim != 0) {
+            *(sint32 *)(anim + 0x18) = 0;
+            anim[9] = 0x11;
+            *(sint16 *)(anim + 0x14) = id + 0x2000;
+            frame = *(void **)(anim + 0xC);
+            LevelGetGameObjectStartPosition(id, pos);
+            EGSFrameSetPosition(frame, 0, (const SfVector3 *)pos);
+            LevelGetGameObjectMatrix(id, &mat);
+            EGSFrameSetRotationMatrix(frame, 0, &mat);
+            EGSFrameUpdateHierarchy(frame);
+        }
+    } else {
+        anim = 0;
+    }
+    *(uint8 **)(rt + 8) = anim;
+    if (anim != 0 && xmodel != 0) {
+        (*(uint32 **)(anim + 0x10))[9] = xmodel;
+        (*(uint8 **)(rt + 8))[0xA] |= 8;
+    }
+    *(uint8 **)(rt + 0x18) = (uint8 *)&gameObjectsInfo[*(sint16 *)(rt + 2)] + 0x38;
+}
+
+/* INIT 0x8014EDBC; prototype SIPHON.MAP name AUTOPICKUPObjInit. */
+void sf_AUTOPICKUPObjInit(void *object)
+{
+    struct SfMoInitHealth { uint8 opaque00[6]; sint16 armor_06; sint16 health_08; };
+    struct SfMoInitAnim { uint8 opaque00[8]; uint8 flags_08; uint8 byte_09; };
+    struct SfMoInitObject { uint8 flags_00; uint8 flags_01; sint16 id_02; uint8 opaque04[4]; struct SfMoInitAnim *anim_08;
+        uint8 opaque0c[12]; struct SfMoInitHealth *health_18; uint8 opaque1c[4]; uint8 flags_20; uint8 opaque21; uint8 state_22; };
+    extern void sf_init_func_8014EBD4(sint32 id);
+    extern sint32 sf_init_word_80116B2C;
+    struct SfMoInitObject *rt = object;
+    struct SfMoInitHealth *health;
+
+    rt->state_22 = 0;
+    sf_init_func_8014EBD4(rt->id_02);
+    rt->flags_01 = 0x40;
+    rt->anim_08->flags_08 |= 8;
+    health = rt->health_18;
+    rt->flags_00 &= 0x9D;
+    health->armor_06 = 0x7FFF;
+    health->health_08 = 0x7FFF;
+    sf_init_word_80116B2C++;
+}
+
+/* INIT 0x8014EE38; prototype SIPHON.MAP name COMPUTERObjInit. */
+void sf_COMPUTERObjInit(uint8 *rt, sint32 type)
+{
+    extern void TargetInitGobj(void *object, void *target, sint32 a, sint32 b);
+    extern void UseObjectTeleportCameraSetup(void *object);
+    extern uint8 sf_init_target_8012C8B0;
+
+    rt[0x22] = 0;
+    sub_8014C94C(*(sint16 *)(rt + 2), 0);
+    (*(uint8 **)(rt + 8))[9] = 0x40;
+    rt[0] &= 0x16;
+    if (type != 5) {
+        rt[0] &= ~0x10;
+    } else {
+        rt[0] |= 0x10;
+    }
+    rt[0x20] |= 0x80;
+    TargetInitGobj(rt, &sf_init_target_8012C8B0, 0, 0);
+    *(void **)(rt + 0x10) = 0;
+    UseObjectTeleportCameraSetup(rt);
+}
+
+/* INIT 0x8014EED8; authored name; prototype counterpart func_801482D4. Retail also accepts model class 0x7E. */
+void sf_InitFindLinkedCamera(uint32 object)
+{
+    struct SfMoInfo76 { sint32 model_00; uint8 opaque04[44]; sint32 ref_30; uint32 runtime_34; uint8 opaque38[20]; };
+    struct SfMoModel20 { sint16 type_00; uint8 opaque02[18]; };
+    struct SfMoRuntime { uint8 flags_00; uint8 flags_01; sint16 id_02; sint32 camera_04; };
+#ifdef SF_PS1_MATCHING
+    extern struct SfMoInfo76 *sf_init_objects_80115CCC;
+    extern struct SfMoModel20 *sf_init_models_80116B98;
+#define SF_MO_OBJECTS sf_init_objects_80115CCC
+#define SF_MO_MODELS sf_init_models_80116B98
+#else
+#define SF_MO_OBJECTS SF_DRAFT_PTR(struct SfMoInfo76, *SF_DRAFT_PTR(uint32, 0x80115CCCu))
+#define SF_MO_MODELS SF_DRAFT_PTR(struct SfMoModel20, *SF_DRAFT_PTR(uint32, 0x80116B98u))
+#endif
+    struct SfMoRuntime *rt = SF_DRAFT_PTR(struct SfMoRuntime, object);
+    struct SfMoInfo76 *info = SF_MO_OBJECTS;
+    uint32 runtime;
+    sint16 id;
+    sint32 type;
+    sint32 depth;
+
+    rt->camera_04 = -1;
+    id = info[rt->id_02].ref_30;
+    depth = 1;
+    while (id != -1) {
+        runtime = info[id].runtime_34;
+        type = id != 0x29A ? SF_MO_MODELS[info[id].model_00].type_00 : 0x29A;
+        if (type == 0x22) {
+            rt->camera_04 = id;
+            return;
+        }
+        if (runtime != 0 && type != 6 && type != 0x49 && type != 0x71 && type != 0x76 && type != 0x3E &&
+            type != 0xA && type != 0x60 && type != 0x61 && type != 0x54 && type != 7 && type != 0x3B && type != 0x7E) {
+            return;
+        }
+        if (++depth >= 3) {
+            return;
+        }
+        info = SF_MO_OBJECTS;
+        id = info[id].ref_30;
+    }
+#undef SF_MO_OBJECTS
+#undef SF_MO_MODELS
+}
+
+/* INIT 0x801502F0; prototype SIPHON.MAP name ROTATINGObjInit. */
+void sf_ROTATINGObjInit(uint8 *rt)
+{
+    rt[0x22] = 0;
+    sub_8014C94C(*(sint16 *)(rt + 2), 0);
+    (*(uint8 **)(rt + 8))[9] = 0x40;
+    MovementGobjInit(rt, 0, 0, 0, 0);
+    PhysicsGobjBasicInit((const SfPhysicsGobj *)rt, 0x2000, 1);
+    CollisionGobjBasicInit(rt, (*(sint32 **)(rt + 0xC))[1], 0x666, 0x1000, 0x800, 0);
+}
+
+/* INIT 0x8015050C; prototype SIPHON.MAP name ObjectSetupCar. */
+void sf_ObjectSetupCar(sint16 id)
+{
+    struct SfMoMatrix { sint16 m[3][3]; sint16 pad; sint32 t[3]; };
+    struct SfMoVector { sint32 vx, vy, vz, pad; };
+    struct SfMoAnim { uint8 opaque00[12]; struct SfMoMatrix *frame_0c; sint32 *box_10; };
+    struct SfMoRuntime { uint8 flags_00; uint8 flags_01; sint16 id_02; sint32 word_04; struct SfMoAnim *anim_08; };
+    struct SfMoInfo76 { sint32 model_00; uint8 opaque04[44]; sint32 ref_30; struct SfMoRuntime *runtime_34; uint8 opaque38[20]; };
+    struct SfMoModel20 { uint16 type_00; uint8 opaque02[18]; };
+    extern struct SfMoInfo76 *sf_init_objects_80115CCC;
+    extern struct SfMoModel20 *sf_init_models_80116B98;
+    extern void sf_init_EGSFrameCreateWithNode(struct SfMoMatrix **frame, struct SfMoMatrix *parent);
+    extern void sf_init_EGSFrameSetMatrix(struct SfMoMatrix *frame, sint32 relative, struct SfMoMatrix *matrix);
+    struct SfMoVector carPos;
+    struct SfMoVector pos;
+    struct SfMoMatrix m;
+    struct SfMoRuntime *rt;
+    struct SfMoRuntime *car;
+    sint16 type;
+    sint16 next;
+
+#define SF_MO_ATTACH(rt, parent)                                              \
+    if (&(rt)->anim_08->frame_0c != 0 && (rt)->anim_08->frame_0c != 0) {     \
+        m.m[0][0] = (rt)->anim_08->frame_0c->m[0][0];                         \
+        m.m[0][1] = -(rt)->anim_08->frame_0c->m[0][1];                        \
+        m.m[0][2] = (rt)->anim_08->frame_0c->m[0][2];                         \
+        m.m[1][0] = -(rt)->anim_08->frame_0c->m[1][0];                        \
+        m.m[1][1] = (rt)->anim_08->frame_0c->m[1][1];                         \
+        m.m[1][2] = -(rt)->anim_08->frame_0c->m[1][2];                        \
+        m.m[2][0] = (rt)->anim_08->frame_0c->m[2][0];                         \
+        m.m[2][1] = -(rt)->anim_08->frame_0c->m[2][1];                        \
+        m.m[2][2] = (rt)->anim_08->frame_0c->m[2][2];                         \
+        m.t[0] = (rt)->anim_08->frame_0c->t[0];                               \
+        m.t[1] = -(rt)->anim_08->frame_0c->t[1];                              \
+        m.t[2] = (rt)->anim_08->frame_0c->t[2];                               \
+        sf_init_EGSFrameCreateWithNode(&(rt)->anim_08->frame_0c, parent);     \
+        sf_init_EGSFrameSetMatrix((rt)->anim_08->frame_0c, 0, &m);            \
+        EGSFrameUpdateHierarchy((rt)->anim_08->frame_0c);                     \
+    }
+    rt = sf_init_objects_80115CCC[id].runtime_34;
+    next = sf_init_objects_80115CCC[rt->id_02].ref_30;
+    if (next == -1) {
+        return;
+    }
+    type = next != 0x29A ? (sint16)sf_init_models_80116B98[sf_init_objects_80115CCC[next].model_00].type_00 : 0x29A;
+    if (type == 0x2C) {
+        car = sf_init_objects_80115CCC[next].runtime_34;
+        carPos.vx = car->anim_08->frame_0c->t[0];
+        carPos.vy = car->anim_08->frame_0c->t[1];
+        carPos.vz = car->anim_08->frame_0c->t[2];
+        carPos.vy = -carPos.vy;
+        pos.vx = rt->anim_08->frame_0c->t[0];
+        pos.vy = rt->anim_08->frame_0c->t[1];
+        pos.vz = rt->anim_08->frame_0c->t[2];
+        pos.vy = -pos.vy;
+        car->anim_08->box_10[1] = carPos.vy - pos.vy + rt->anim_08->box_10[5];
+        SF_MO_ATTACH(car, 0);
+        SF_MO_ATTACH(rt, car->anim_08->frame_0c);
+        next = sf_init_objects_80115CCC[car->id_02].ref_30;
+        if (next != -1) {
+            rt = sf_init_objects_80115CCC[next].runtime_34;
+            SF_MO_ATTACH(rt, car->anim_08->frame_0c);
+        }
+    }
+#undef SF_MO_ATTACH
+}
