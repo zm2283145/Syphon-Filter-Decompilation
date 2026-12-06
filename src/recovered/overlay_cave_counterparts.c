@@ -255,6 +255,109 @@ void CaveKillPlayer(void)
     }
 }
 
+/* CAVE 0x80147294; authored name; counts silo charges: status text and camera shake on the first, stronger shake on the second, objective on the third. */
+sint32 CaveSiloCharge(sint16 id)
+{
+    struct SfCvObject { uint8 opaque00[52]; void *gobj_34; uint8 opaque38[20]; };
+    extern struct SfCvObject *sfCvInfo __asm__("gameObjectsInfo");
+    extern uint8 sf_cave_charge_count_80149E44;
+    extern uint32 sf_cave_msg_80149CDC;
+    extern uint8 sf_cave_shake_80149DB0[];
+    extern uint8 sf_cave_shake_80149D58[];
+    extern uint8 sf_cave_shake_80149D68[];
+    extern void sf_cave_CaveApplyClass111(void *rt, sint32 a);
+    extern void sf_cave_TextStatusMessage(uint32 msg, sint32 a);
+    extern void sf_cave_GameCameraShakeStart(void *camera, sint32 ticks, sint32 b, void *shake, sint32 c, sint32 d);
+    extern void sf_cave_SysPlaySong(sint32 a, sint32 b, sint32 c, sint32 d);
+    extern void sf_cave_GameCameraShakeModifyMagnitude(void *camera, void *shake);
+    extern void sf_cave_sub_80017698(sint32 a);
+
+    sf_cave_charge_count_80149E44++;
+    sf_cave_CaveApplyClass111(sfCvInfo[id].gobj_34, 0);
+    switch (sf_cave_charge_count_80149E44) {
+    case 1:
+        sf_cave_TextStatusMessage(sf_cave_msg_80149CDC, 0);
+        sf_cave_GameCameraShakeStart(sf_cave_shake_80149DB0, -1, 1, sf_cave_shake_80149D58, 0, 0);
+        sf_cave_SysPlaySong(0, 0x18, 0, 0);
+        break;
+    case 2:
+        sf_cave_TextStatusMessage(sf_cave_msg_80149CDC, 0);
+        sf_cave_GameCameraShakeModifyMagnitude(sf_cave_shake_80149DB0, sf_cave_shake_80149D68);
+        break;
+    case 3:
+        sf_cave_sub_80017698(0);
+        break;
+    }
+    return 0;
+}
+
+/* CAVE 0x801487E4; authored name; class 108 object destroyed: disables the linked object, stops XA, big explosion, kills the player and queues the timer callback. */
+void CaveSiloDestroyed(sint16 id)
+{
+    struct SfCvObject { sint32 model_00; uint8 opaque04[44]; sint32 link_30; void *gobj_34; uint8 opaque38[20]; };
+    struct SfCvModel { sint16 type_00; uint8 opaque02[18]; };
+    extern struct SfCvObject *sfCvInfo __asm__("gameObjectsInfo");
+    extern struct SfCvModel *sf_cave_models_80116B98;
+    extern sint16 sf_cave_npc_id2_80116B00;
+    extern uint8 sf_cave_byte_80116960;
+    extern sint32 sf_cave_killer_id_80149E60;
+    extern void sf_cave_sub_80017698(sint32 a);
+    extern void sf_cave_sub_80017970(sint32 a, sint32 b, sint32 c);
+    extern void sf_cave_CaveDisableObject(void *rt);
+    extern uint8 sf_cave_SysSoundIsXAPlaying(void);
+    extern void sf_cave_sub_8006C7CC(void);
+    extern void sf_cave_ObjectBigExplosionFX(sint16 id, void *pos, sint32 a, sint32 b, sint32 c);
+    extern void sf_cave_CaveKillPlayer();
+    extern void sf_cave_SysExeTickQueueTimer(void (*cb)(), sint32 ticks, sint32 arg);
+    extern void sf_cave_CaveTimerCallback();
+    sint32 ref;
+    sint32 pos[4];
+
+    if (id == sf_cave_npc_id2_80116B00 && !sf_cave_byte_80116960) {
+        sf_cave_sub_80017698(0);
+        return;
+    }
+    if (id == 666 || sf_cave_models_80116B98[sfCvInfo[id].model_00].type_00 != 108) {
+        return;
+    }
+    sf_cave_byte_80116960 = 1;
+    sf_cave_sub_80017970(0, -1, 0);
+    ref = sfCvInfo[sf_cave_killer_id_80149E60].link_30;
+    if (ref != -1) {
+        sf_cave_CaveDisableObject(sfCvInfo[ref].gobj_34);
+    }
+    if (sf_cave_SysSoundIsXAPlaying()) {
+        sf_cave_sub_8006C7CC();
+    }
+    sf_cave_ObjectBigExplosionFX(id, pos, 0x1000, 5, 10);
+    sf_cave_CaveKillPlayer(0);
+    sf_cave_SysExeTickQueueTimer(sf_cave_CaveTimerCallback, 0, 0);
+}
+
+/* CAVE 0x80148F0C; authored name; use-text callback: linked class 11 object text, else fixed messages for kinds 1 and 3. */
+uint32 CaveUseText(sint16 id, sint16 kind)
+{
+    struct SfCvObject { sint32 model_00; uint8 opaque04[44]; sint32 link_30; uint8 opaque34[24]; };
+    struct SfCvModel { sint16 type_00; uint8 opaque02[18]; };
+    extern struct SfCvObject *sfCvInfo __asm__("gameObjectsInfo");
+    extern struct SfCvModel *sf_cave_models_80116B98;
+    extern uint32 sf_cave_text_80116308;
+    extern uint32 sf_cave_msg_80149CE8;
+    extern uint32 sf_cave_msg_80149CE4;
+    sint32 ref;
+    sint32 type;
+
+    if (kind == 4) {
+        ref = sfCvInfo[id].link_30;
+        type = ref == -1 ? -1 : (ref == 666 ? 666 : sf_cave_models_80116B98[sfCvInfo[ref].model_00].type_00);
+        return type == 11 ? sf_cave_text_80116308 : 0;
+    }
+    if (kind == 1) {
+        return sf_cave_msg_80149CE8;
+    }
+    return kind == 3 ? sf_cave_msg_80149CE4 : 0;
+}
+
 #else
 typedef int sf_overlay_cave_counterparts_ps1_only;
 #endif
