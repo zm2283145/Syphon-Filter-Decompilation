@@ -8,7 +8,7 @@
         "file_sha256": "cea353514219ffa9784215af6cb2cda7cbd3e0f9acc68ac1930a6b935aa531ab",
         "load_address": "0x8013D630",
         "header": "include/sf/overlay_movie.h",
-        "header_sha256": "9eb988dec1ebab8c5c999f0282793323be8f014cddc6883c17436696178e563d",
+        "header_sha256": "e03daff1727478c5345f17d72c1e5e0ea2a3b06851a3cc138f7fb5c233c785b7",
         "functions": [
           {
             "name": "MovieStreamStart",
@@ -1094,7 +1094,9 @@
               }
             ],
             "external_functions": []
-          },
+          }
+        ],
+        "library_routines": [
           {
             "name": "Movie_DecDCTBufSize",
             "guest_name": "sf_Movie_DecDCTBufSize",
@@ -1108,7 +1110,13 @@
             "compiler": "gcc-2.7.2-cdk",
             "compiler_extra_flags": [],
             "assembler_flags": [],
-            "global_symbols": []
+            "global_symbols": [],
+            "library": {
+              "archive": "LIBPRESS.LIB",
+              "module": "LIBPRESS",
+              "routine": "DecDCTBufSize",
+              "evidence": "PsyQ 4.3 LIBPRESS.LIB module LIBPRESS .text is placed whole at MOVIE 0x8013E9D0-0x8013F060 (1,680 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "DecDCTout",
@@ -1129,7 +1137,13 @@
                 "name": "MovieMdecOut",
                 "address": "0x8013ee10"
               }
-            ]
+            ],
+            "library": {
+              "archive": "LIBPRESS.LIB",
+              "module": "LIBPRESS",
+              "routine": "DecDCTout",
+              "evidence": "PsyQ 4.3 LIBPRESS.LIB module LIBPRESS .text is placed whole at MOVIE 0x8013E9D0-0x8013F060 (1,680 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "DecDCTinSync",
@@ -1154,7 +1168,13 @@
                 "name": "MovieGetDecodeWord",
                 "address": "0x8013efc4"
               }
-            ]
+            ],
+            "library": {
+              "archive": "LIBPRESS.LIB",
+              "module": "LIBPRESS",
+              "routine": "DecDCTinSync",
+              "evidence": "PsyQ 4.3 LIBPRESS.LIB module LIBPRESS .text is placed whole at MOVIE 0x8013E9D0-0x8013F060 (1,680 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "DecDCToutSync",
@@ -1179,7 +1199,13 @@
                 "name": "MovieGetDecodeWord",
                 "address": "0x8013efc4"
               }
-            ]
+            ],
+            "library": {
+              "archive": "LIBPRESS.LIB",
+              "module": "LIBPRESS",
+              "routine": "DecDCToutSync",
+              "evidence": "PsyQ 4.3 LIBPRESS.LIB module LIBPRESS .text is placed whole at MOVIE 0x8013E9D0-0x8013F060 (1,680 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "DecDCTinCallback",
@@ -1200,7 +1226,13 @@
                 "name": "DMACallback",
                 "address": "0x800e41e4"
               }
-            ]
+            ],
+            "library": {
+              "archive": "LIBPRESS.LIB",
+              "module": "LIBPRESS",
+              "routine": "DecDCTinCallback",
+              "evidence": "PsyQ 4.3 LIBPRESS.LIB module LIBPRESS .text is placed whole at MOVIE 0x8013E9D0-0x8013F060 (1,680 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "DecDCToutCallback",
@@ -1221,7 +1253,13 @@
                 "name": "DMACallback",
                 "address": "0x800e41e4"
               }
-            ]
+            ],
+            "library": {
+              "archive": "LIBPRESS.LIB",
+              "module": "LIBPRESS",
+              "routine": "DecDCToutCallback",
+              "evidence": "PsyQ 4.3 LIBPRESS.LIB module LIBPRESS .text is placed whole at MOVIE 0x8013E9D0-0x8013F060 (1,680 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "MovieGetDecodeWord",
@@ -1236,7 +1274,13 @@
             "compiler": "gcc-2.7.2-cdk",
             "compiler_extra_flags": [],
             "assembler_flags": [],
-            "global_symbols": []
+            "global_symbols": [],
+            "library": {
+              "archive": "LIBPRESS.LIB",
+              "module": "LIBPRESS",
+              "routine": "local routine inside the LIBPRESS module",
+              "evidence": "PsyQ 4.3 LIBPRESS.LIB module LIBPRESS .text is placed whole at MOVIE 0x8013E9D0-0x8013F060 (1,680 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "MemCardEnd",
@@ -1257,7 +1301,13 @@
                 "name": "_card_close",
                 "address": "0x8014128c"
               }
-            ]
+            ],
+            "library": {
+              "archive": "LIBMCRD.LIB",
+              "module": "LIBMCRD",
+              "routine": "MemCardEnd",
+              "evidence": "PsyQ 4.3 LIBMCRD.LIB module LIBMCRD .text is placed whole at MOVIE 0x8013F4E0-0x80140E50 (6,512 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "MemCardStop",
@@ -1289,7 +1339,13 @@
                 "name": "_card_stop",
                 "address": "0x801412ac"
               }
-            ]
+            ],
+            "library": {
+              "archive": "LIBMCRD.LIB",
+              "module": "LIBMCRD",
+              "routine": "MemCardStop",
+              "evidence": "PsyQ 4.3 LIBMCRD.LIB module LIBMCRD .text is placed whole at MOVIE 0x8013F4E0-0x80140E50 (6,512 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "MemCardCallback",
@@ -1311,7 +1367,13 @@
                 "size": 16,
                 "access_width": 4
               }
-            ]
+            ],
+            "library": {
+              "archive": "LIBMCRD.LIB",
+              "module": "LIBMCRD",
+              "routine": "MemCardCallback",
+              "evidence": "PsyQ 4.3 LIBMCRD.LIB module LIBMCRD .text is placed whole at MOVIE 0x8013F4E0-0x80140E50 (6,512 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "UserFuncComplete",
@@ -1326,7 +1388,13 @@
             "compiler": "gcc-2.7.2-cdk",
             "compiler_extra_flags": [],
             "assembler_flags": [],
-            "global_symbols": []
+            "global_symbols": [],
+            "library": {
+              "archive": "LIBMCRD.LIB",
+              "module": "USERFUNC",
+              "routine": "UserFuncComplete",
+              "evidence": "PsyQ 4.3 LIBMCRD.LIB module USERFUNC .text is placed whole at MOVIE 0x80140ED0-0x80140FE0 (272 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "funcEvSpIOE",
@@ -1341,7 +1409,13 @@
             "compiler": "gcc-2.7.2-cdk",
             "compiler_extra_flags": [],
             "assembler_flags": [],
-            "global_symbols": []
+            "global_symbols": [],
+            "library": {
+              "archive": "LIBMCRD.LIB",
+              "module": "BIOS",
+              "routine": "funcEvSpIOE",
+              "evidence": "PsyQ 4.3 LIBMCRD.LIB module BIOS .text is placed whole at MOVIE 0x80140FE0-0x80141690 (1,712 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "funcEvSpError",
@@ -1356,7 +1430,13 @@
             "compiler": "gcc-2.7.2-cdk",
             "compiler_extra_flags": [],
             "assembler_flags": [],
-            "global_symbols": []
+            "global_symbols": [],
+            "library": {
+              "archive": "LIBMCRD.LIB",
+              "module": "BIOS",
+              "routine": "funcEvSpError",
+              "evidence": "PsyQ 4.3 LIBMCRD.LIB module BIOS .text is placed whole at MOVIE 0x80140FE0-0x80141690 (1,712 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "funcEvSpTimeout",
@@ -1371,7 +1451,13 @@
             "compiler": "gcc-2.7.2-cdk",
             "compiler_extra_flags": [],
             "assembler_flags": [],
-            "global_symbols": []
+            "global_symbols": [],
+            "library": {
+              "archive": "LIBMCRD.LIB",
+              "module": "BIOS",
+              "routine": "funcEvSpTimeout",
+              "evidence": "PsyQ 4.3 LIBMCRD.LIB module BIOS .text is placed whole at MOVIE 0x80140FE0-0x80141690 (1,712 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "funcEvSpNewcard",
@@ -1386,7 +1472,13 @@
             "compiler": "gcc-2.7.2-cdk",
             "compiler_extra_flags": [],
             "assembler_flags": [],
-            "global_symbols": []
+            "global_symbols": [],
+            "library": {
+              "archive": "LIBMCRD.LIB",
+              "module": "BIOS",
+              "routine": "funcEvSpNewcard",
+              "evidence": "PsyQ 4.3 LIBMCRD.LIB module BIOS .text is placed whole at MOVIE 0x80140FE0-0x80141690 (1,712 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "funcEvSpIOEx",
@@ -1401,7 +1493,13 @@
             "compiler": "gcc-2.7.2-cdk",
             "compiler_extra_flags": [],
             "assembler_flags": [],
-            "global_symbols": []
+            "global_symbols": [],
+            "library": {
+              "archive": "LIBMCRD.LIB",
+              "module": "BIOS",
+              "routine": "funcEvSpIOEx",
+              "evidence": "PsyQ 4.3 LIBMCRD.LIB module BIOS .text is placed whole at MOVIE 0x80140FE0-0x80141690 (1,712 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "funcEvSpErrorx",
@@ -1416,7 +1514,13 @@
             "compiler": "gcc-2.7.2-cdk",
             "compiler_extra_flags": [],
             "assembler_flags": [],
-            "global_symbols": []
+            "global_symbols": [],
+            "library": {
+              "archive": "LIBMCRD.LIB",
+              "module": "BIOS",
+              "routine": "funcEvSpErrorx",
+              "evidence": "PsyQ 4.3 LIBMCRD.LIB module BIOS .text is placed whole at MOVIE 0x80140FE0-0x80141690 (1,712 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "funcEvSpTimeoutx",
@@ -1431,7 +1535,13 @@
             "compiler": "gcc-2.7.2-cdk",
             "compiler_extra_flags": [],
             "assembler_flags": [],
-            "global_symbols": []
+            "global_symbols": [],
+            "library": {
+              "archive": "LIBMCRD.LIB",
+              "module": "BIOS",
+              "routine": "funcEvSpTimeoutx",
+              "evidence": "PsyQ 4.3 LIBMCRD.LIB module BIOS .text is placed whole at MOVIE 0x80140FE0-0x80141690 (1,712 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "funcEvSpNewcardx",
@@ -1446,7 +1556,13 @@
             "compiler": "gcc-2.7.2-cdk",
             "compiler_extra_flags": [],
             "assembler_flags": [],
-            "global_symbols": []
+            "global_symbols": [],
+            "library": {
+              "archive": "LIBMCRD.LIB",
+              "module": "BIOS",
+              "routine": "funcEvSpNewcardx",
+              "evidence": "PsyQ 4.3 LIBMCRD.LIB module BIOS .text is placed whole at MOVIE 0x80140FE0-0x80141690 (1,712 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "_card_open",
@@ -1475,7 +1591,13 @@
                 "name": "_bu_init",
                 "address": "0x80102444"
               }
-            ]
+            ],
+            "library": {
+              "archive": "LIBMCRD.LIB",
+              "module": "BIOS",
+              "routine": "_card_open",
+              "evidence": "PsyQ 4.3 LIBMCRD.LIB module BIOS .text is placed whole at MOVIE 0x80140FE0-0x80141690 (1,712 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "_card_close",
@@ -1496,7 +1618,13 @@
                 "name": "StopCARD",
                 "address": "0x80141734"
               }
-            ]
+            ],
+            "library": {
+              "archive": "LIBMCRD.LIB",
+              "module": "BIOS",
+              "routine": "_card_close",
+              "evidence": "PsyQ 4.3 LIBMCRD.LIB module BIOS .text is placed whole at MOVIE 0x80140FE0-0x80141690 (1,712 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "_chk_card_event",
@@ -1511,7 +1639,13 @@
             "compiler": "gcc-2.7.2-cdk",
             "compiler_extra_flags": [],
             "assembler_flags": [],
-            "global_symbols": []
+            "global_symbols": [],
+            "library": {
+              "archive": "LIBMCRD.LIB",
+              "module": "BIOS",
+              "routine": "_chk_card_event",
+              "evidence": "PsyQ 4.3 LIBMCRD.LIB module BIOS .text is placed whole at MOVIE 0x80140FE0-0x80141690 (1,712 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "_chk_card_event_x",
@@ -1526,7 +1660,13 @@
             "compiler": "gcc-2.7.2-cdk",
             "compiler_extra_flags": [],
             "assembler_flags": [],
-            "global_symbols": []
+            "global_symbols": [],
+            "library": {
+              "archive": "LIBMCRD.LIB",
+              "module": "BIOS",
+              "routine": "_chk_card_event_x",
+              "evidence": "PsyQ 4.3 LIBMCRD.LIB module BIOS .text is placed whole at MOVIE 0x80140FE0-0x80141690 (1,712 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "StartCARD",
@@ -1559,7 +1699,13 @@
                 "name": "ExitCriticalSection",
                 "address": "0x800e3f44"
               }
-            ]
+            ],
+            "library": {
+              "archive": "LIBCARD.LIB",
+              "module": "INIT",
+              "routine": "StartCARD",
+              "evidence": "PsyQ 4.3 LIBCARD.LIB module INIT .text is placed whole at MOVIE 0x80141690-0x80141760 (208 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "StopCARD",
@@ -1584,7 +1730,13 @@
                 "name": "_ExitCard",
                 "address": "0x80141960"
               }
-            ]
+            ],
+            "library": {
+              "archive": "LIBCARD.LIB",
+              "module": "INIT",
+              "routine": "StopCARD",
+              "evidence": "PsyQ 4.3 LIBCARD.LIB module INIT .text is placed whole at MOVIE 0x80141690-0x80141760 (208 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           }
         ]
       },
@@ -13233,7 +13385,7 @@
         "file_sha256": "cea353514219ffa9784215af6cb2cda7cbd3e0f9acc68ac1930a6b935aa531ab",
         "load_address": "0x8013D630",
         "header": "include/sf/overlay_movie.h",
-        "header_sha256": "9eb988dec1ebab8c5c999f0282793323be8f014cddc6883c17436696178e563d",
+        "header_sha256": "e03daff1727478c5345f17d72c1e5e0ea2a3b06851a3cc138f7fb5c233c785b7",
         "functions": [
           {
             "name": "MovieStreamStart",
@@ -13873,7 +14025,9 @@
                 "address": "0x800df3b0"
               }
             ]
-          },
+          }
+        ],
+        "library_routines": [
           {
             "name": "Movie_DecDCTBufSize",
             "guest_name": "sf_Movie_DecDCTBufSize",
@@ -13887,7 +14041,13 @@
             "compiler": "gcc-2.7.2-cdk",
             "compiler_extra_flags": [],
             "assembler_flags": [],
-            "global_symbols": []
+            "global_symbols": [],
+            "library": {
+              "archive": "LIBPRESS.LIB",
+              "module": "LIBPRESS",
+              "routine": "DecDCTBufSize",
+              "evidence": "PsyQ 4.3 LIBPRESS.LIB module LIBPRESS .text is placed whole at MOVIE 0x8013E9D0-0x8013F060 (1,680 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "DecDCTout",
@@ -13908,7 +14068,13 @@
                 "name": "MovieMdecOut",
                 "address": "0x8013ee10"
               }
-            ]
+            ],
+            "library": {
+              "archive": "LIBPRESS.LIB",
+              "module": "LIBPRESS",
+              "routine": "DecDCTout",
+              "evidence": "PsyQ 4.3 LIBPRESS.LIB module LIBPRESS .text is placed whole at MOVIE 0x8013E9D0-0x8013F060 (1,680 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "DecDCTinSync",
@@ -13933,7 +14099,13 @@
                 "name": "MovieGetDecodeWord",
                 "address": "0x8013efc4"
               }
-            ]
+            ],
+            "library": {
+              "archive": "LIBPRESS.LIB",
+              "module": "LIBPRESS",
+              "routine": "DecDCTinSync",
+              "evidence": "PsyQ 4.3 LIBPRESS.LIB module LIBPRESS .text is placed whole at MOVIE 0x8013E9D0-0x8013F060 (1,680 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "DecDCToutSync",
@@ -13958,7 +14130,13 @@
                 "name": "MovieGetDecodeWord",
                 "address": "0x8013efc4"
               }
-            ]
+            ],
+            "library": {
+              "archive": "LIBPRESS.LIB",
+              "module": "LIBPRESS",
+              "routine": "DecDCToutSync",
+              "evidence": "PsyQ 4.3 LIBPRESS.LIB module LIBPRESS .text is placed whole at MOVIE 0x8013E9D0-0x8013F060 (1,680 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "DecDCTinCallback",
@@ -13979,7 +14157,13 @@
                 "name": "DMACallback",
                 "address": "0x800e41e4"
               }
-            ]
+            ],
+            "library": {
+              "archive": "LIBPRESS.LIB",
+              "module": "LIBPRESS",
+              "routine": "DecDCTinCallback",
+              "evidence": "PsyQ 4.3 LIBPRESS.LIB module LIBPRESS .text is placed whole at MOVIE 0x8013E9D0-0x8013F060 (1,680 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "DecDCToutCallback",
@@ -14000,7 +14184,13 @@
                 "name": "DMACallback",
                 "address": "0x800e41e4"
               }
-            ]
+            ],
+            "library": {
+              "archive": "LIBPRESS.LIB",
+              "module": "LIBPRESS",
+              "routine": "DecDCToutCallback",
+              "evidence": "PsyQ 4.3 LIBPRESS.LIB module LIBPRESS .text is placed whole at MOVIE 0x8013E9D0-0x8013F060 (1,680 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "MovieGetDecodeWord",
@@ -14015,7 +14205,13 @@
             "compiler": "gcc-2.7.2-cdk",
             "compiler_extra_flags": [],
             "assembler_flags": [],
-            "global_symbols": []
+            "global_symbols": [],
+            "library": {
+              "archive": "LIBPRESS.LIB",
+              "module": "LIBPRESS",
+              "routine": "local routine inside the LIBPRESS module",
+              "evidence": "PsyQ 4.3 LIBPRESS.LIB module LIBPRESS .text is placed whole at MOVIE 0x8013E9D0-0x8013F060 (1,680 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "MemCardEnd",
@@ -14036,7 +14232,13 @@
                 "name": "_card_close",
                 "address": "0x8014128c"
               }
-            ]
+            ],
+            "library": {
+              "archive": "LIBMCRD.LIB",
+              "module": "LIBMCRD",
+              "routine": "MemCardEnd",
+              "evidence": "PsyQ 4.3 LIBMCRD.LIB module LIBMCRD .text is placed whole at MOVIE 0x8013F4E0-0x80140E50 (6,512 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "MemCardStop",
@@ -14068,7 +14270,13 @@
                 "name": "_card_stop",
                 "address": "0x801412ac"
               }
-            ]
+            ],
+            "library": {
+              "archive": "LIBMCRD.LIB",
+              "module": "LIBMCRD",
+              "routine": "MemCardStop",
+              "evidence": "PsyQ 4.3 LIBMCRD.LIB module LIBMCRD .text is placed whole at MOVIE 0x8013F4E0-0x80140E50 (6,512 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "MemCardCallback",
@@ -14090,7 +14298,13 @@
                 "size": 16,
                 "access_width": 4
               }
-            ]
+            ],
+            "library": {
+              "archive": "LIBMCRD.LIB",
+              "module": "LIBMCRD",
+              "routine": "MemCardCallback",
+              "evidence": "PsyQ 4.3 LIBMCRD.LIB module LIBMCRD .text is placed whole at MOVIE 0x8013F4E0-0x80140E50 (6,512 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "UserFuncComplete",
@@ -14105,7 +14319,13 @@
             "compiler": "gcc-2.7.2-cdk",
             "compiler_extra_flags": [],
             "assembler_flags": [],
-            "global_symbols": []
+            "global_symbols": [],
+            "library": {
+              "archive": "LIBMCRD.LIB",
+              "module": "USERFUNC",
+              "routine": "UserFuncComplete",
+              "evidence": "PsyQ 4.3 LIBMCRD.LIB module USERFUNC .text is placed whole at MOVIE 0x80140ED0-0x80140FE0 (272 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "funcEvSpIOE",
@@ -14120,7 +14340,13 @@
             "compiler": "gcc-2.7.2-cdk",
             "compiler_extra_flags": [],
             "assembler_flags": [],
-            "global_symbols": []
+            "global_symbols": [],
+            "library": {
+              "archive": "LIBMCRD.LIB",
+              "module": "BIOS",
+              "routine": "funcEvSpIOE",
+              "evidence": "PsyQ 4.3 LIBMCRD.LIB module BIOS .text is placed whole at MOVIE 0x80140FE0-0x80141690 (1,712 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "funcEvSpError",
@@ -14135,7 +14361,13 @@
             "compiler": "gcc-2.7.2-cdk",
             "compiler_extra_flags": [],
             "assembler_flags": [],
-            "global_symbols": []
+            "global_symbols": [],
+            "library": {
+              "archive": "LIBMCRD.LIB",
+              "module": "BIOS",
+              "routine": "funcEvSpError",
+              "evidence": "PsyQ 4.3 LIBMCRD.LIB module BIOS .text is placed whole at MOVIE 0x80140FE0-0x80141690 (1,712 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "funcEvSpTimeout",
@@ -14150,7 +14382,13 @@
             "compiler": "gcc-2.7.2-cdk",
             "compiler_extra_flags": [],
             "assembler_flags": [],
-            "global_symbols": []
+            "global_symbols": [],
+            "library": {
+              "archive": "LIBMCRD.LIB",
+              "module": "BIOS",
+              "routine": "funcEvSpTimeout",
+              "evidence": "PsyQ 4.3 LIBMCRD.LIB module BIOS .text is placed whole at MOVIE 0x80140FE0-0x80141690 (1,712 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "funcEvSpNewcard",
@@ -14165,7 +14403,13 @@
             "compiler": "gcc-2.7.2-cdk",
             "compiler_extra_flags": [],
             "assembler_flags": [],
-            "global_symbols": []
+            "global_symbols": [],
+            "library": {
+              "archive": "LIBMCRD.LIB",
+              "module": "BIOS",
+              "routine": "funcEvSpNewcard",
+              "evidence": "PsyQ 4.3 LIBMCRD.LIB module BIOS .text is placed whole at MOVIE 0x80140FE0-0x80141690 (1,712 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "funcEvSpIOEx",
@@ -14180,7 +14424,13 @@
             "compiler": "gcc-2.7.2-cdk",
             "compiler_extra_flags": [],
             "assembler_flags": [],
-            "global_symbols": []
+            "global_symbols": [],
+            "library": {
+              "archive": "LIBMCRD.LIB",
+              "module": "BIOS",
+              "routine": "funcEvSpIOEx",
+              "evidence": "PsyQ 4.3 LIBMCRD.LIB module BIOS .text is placed whole at MOVIE 0x80140FE0-0x80141690 (1,712 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "funcEvSpErrorx",
@@ -14195,7 +14445,13 @@
             "compiler": "gcc-2.7.2-cdk",
             "compiler_extra_flags": [],
             "assembler_flags": [],
-            "global_symbols": []
+            "global_symbols": [],
+            "library": {
+              "archive": "LIBMCRD.LIB",
+              "module": "BIOS",
+              "routine": "funcEvSpErrorx",
+              "evidence": "PsyQ 4.3 LIBMCRD.LIB module BIOS .text is placed whole at MOVIE 0x80140FE0-0x80141690 (1,712 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "funcEvSpTimeoutx",
@@ -14210,7 +14466,13 @@
             "compiler": "gcc-2.7.2-cdk",
             "compiler_extra_flags": [],
             "assembler_flags": [],
-            "global_symbols": []
+            "global_symbols": [],
+            "library": {
+              "archive": "LIBMCRD.LIB",
+              "module": "BIOS",
+              "routine": "funcEvSpTimeoutx",
+              "evidence": "PsyQ 4.3 LIBMCRD.LIB module BIOS .text is placed whole at MOVIE 0x80140FE0-0x80141690 (1,712 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "funcEvSpNewcardx",
@@ -14225,7 +14487,13 @@
             "compiler": "gcc-2.7.2-cdk",
             "compiler_extra_flags": [],
             "assembler_flags": [],
-            "global_symbols": []
+            "global_symbols": [],
+            "library": {
+              "archive": "LIBMCRD.LIB",
+              "module": "BIOS",
+              "routine": "funcEvSpNewcardx",
+              "evidence": "PsyQ 4.3 LIBMCRD.LIB module BIOS .text is placed whole at MOVIE 0x80140FE0-0x80141690 (1,712 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "_card_open",
@@ -14254,7 +14522,13 @@
                 "name": "_bu_init",
                 "address": "0x80102444"
               }
-            ]
+            ],
+            "library": {
+              "archive": "LIBMCRD.LIB",
+              "module": "BIOS",
+              "routine": "_card_open",
+              "evidence": "PsyQ 4.3 LIBMCRD.LIB module BIOS .text is placed whole at MOVIE 0x80140FE0-0x80141690 (1,712 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "_card_close",
@@ -14275,7 +14549,13 @@
                 "name": "StopCARD",
                 "address": "0x80141734"
               }
-            ]
+            ],
+            "library": {
+              "archive": "LIBMCRD.LIB",
+              "module": "BIOS",
+              "routine": "_card_close",
+              "evidence": "PsyQ 4.3 LIBMCRD.LIB module BIOS .text is placed whole at MOVIE 0x80140FE0-0x80141690 (1,712 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "_chk_card_event",
@@ -14290,7 +14570,13 @@
             "compiler": "gcc-2.7.2-cdk",
             "compiler_extra_flags": [],
             "assembler_flags": [],
-            "global_symbols": []
+            "global_symbols": [],
+            "library": {
+              "archive": "LIBMCRD.LIB",
+              "module": "BIOS",
+              "routine": "_chk_card_event",
+              "evidence": "PsyQ 4.3 LIBMCRD.LIB module BIOS .text is placed whole at MOVIE 0x80140FE0-0x80141690 (1,712 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "_chk_card_event_x",
@@ -14305,7 +14591,13 @@
             "compiler": "gcc-2.7.2-cdk",
             "compiler_extra_flags": [],
             "assembler_flags": [],
-            "global_symbols": []
+            "global_symbols": [],
+            "library": {
+              "archive": "LIBMCRD.LIB",
+              "module": "BIOS",
+              "routine": "_chk_card_event_x",
+              "evidence": "PsyQ 4.3 LIBMCRD.LIB module BIOS .text is placed whole at MOVIE 0x80140FE0-0x80141690 (1,712 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "StartCARD",
@@ -14338,7 +14630,13 @@
                 "name": "ExitCriticalSection",
                 "address": "0x800e3f44"
               }
-            ]
+            ],
+            "library": {
+              "archive": "LIBCARD.LIB",
+              "module": "INIT",
+              "routine": "StartCARD",
+              "evidence": "PsyQ 4.3 LIBCARD.LIB module INIT .text is placed whole at MOVIE 0x80141690-0x80141760 (208 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           },
           {
             "name": "StopCARD",
@@ -14363,7 +14661,13 @@
                 "name": "_ExitCard",
                 "address": "0x80141960"
               }
-            ]
+            ],
+            "library": {
+              "archive": "LIBCARD.LIB",
+              "module": "INIT",
+              "routine": "StopCARD",
+              "evidence": "PsyQ 4.3 LIBCARD.LIB module INIT .text is placed whole at MOVIE 0x80141690-0x80141760 (208 B): every unrelocated word equals retail and every relocated word keeps its instruction bits (tools/sdk_functions.py KEEP masks); this routine lies inside it."
+            }
           }
         ]
       },
