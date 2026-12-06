@@ -167,7 +167,7 @@ The other retail versions retain their independent main-executable category.
 | MUSEUM | Supported partition | 4,620 | 1,276 | 0 |
 | MUSEUM2 | Supported partition | 4,620 | 1,268 | 0 |
 | PARK | Supported partition | 8,608 | 5,704 | 0 |
-| PARK2 | Partial minimum | 408 | 5 | 22,747 |
+| PARK2 | Supported partition | 9,348 | 13,812 | 0 |
 | SUBWAY | Supported partition | 11,188 | 2,340 | 0 |
 | SUBWAY2 | Partial minimum | 276 | 10 | 4,482 |
 | SUBWAY3 | Partial minimum | 176 | 12 | 9,704 |
