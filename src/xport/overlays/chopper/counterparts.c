@@ -165,3 +165,294 @@ end:
     sf_chopper_byte_8014AFD8 = 0;
     sf_chopper_timer_8014BBEC = 0;
 }
+
+/* CHOPPER 0x801472E4; authored name; prototype func_80141C64 (chopper placed, armour and altitude bands set up, searchlight started). */
+void sf_ChopperBeginAttackRun(void)
+{
+    struct SfChHealth { uint8 opaque00[6]; sint16 armor_06; sint16 health_08; };
+    struct SfChXform { uint8 opaque00[20]; SfChopperVec12 pos_14; uint8 opaque20[32]; SfChopperVec16 pos_40; uint8 opaque50[112];
+                       sint16 rot_c0[2]; sint32 yaw_c4; sint32 roll_c8; uint8 opaquecc[180]; sint32 radius_180; };
+    struct SfChAnim { uint8 opaque00[8]; uint8 flags_08; uint8 opaque09[3]; struct SfChXform *xform_0c; };
+    struct SfChObject { uint8 opaque00[2]; sint16 id_02; sint32 state_04; struct SfChAnim *anim_08; struct SfChXform *xform_0c;
+                        uint8 opaque10[8]; struct SfChHealth *health_18; };
+    struct SfChInfo { uint8 opaque00[4]; sint16 m_04[3][3]; uint8 opaque16[2]; sint32 t_18[3]; uint8 kind_24; uint8 opaque25[39]; };
+    struct SfChObjectives { uint8 opaque00[16]; uint32 completed_10; };
+    extern struct SfChObject *sfChObj __asm__("sf_chopper_object");
+    extern struct SfChObject *sf_chopper_gObjPlayer_80116B9C;
+    extern struct SfChInfo *sfChInfo __asm__("gameObjectsInfo");
+    extern struct SfChObjectives *sfChObjectives __asm__("gObjectives");
+    extern sint32 sf_chopper_light_range_8014BA9C;
+    extern SfChopperVec16 sf_chopper_target_8014BAD4;
+    extern SfChopperVec16 sf_chopper_dir_8014BAE4;
+    extern SfChopperVec16 sf_chopper_ground_8014BAF4;
+    extern SfChopperVec16 sf_chopper_gun_base_8014BB04;
+    extern SfChopperVec16 sf_chopper_gun_end_8014BB14;
+    extern SfChopperVec16 sf_chopper_gun_dir_8014BB24;
+    extern sint32 sf_chopper_alt_8014BB90, sf_chopper_alt_8014BB94, sf_chopper_alt_8014BB98, sf_chopper_alt_8014BB9C;
+    extern sint32 sf_chopper_alt_8014BBA0, sf_chopper_alt_8014BBA4, sf_chopper_alt_8014BBA8, sf_chopper_range_8014BBAC;
+    extern sint32 sf_chopper_path_start_8014BBB0, sf_chopper_radius_8014BBB4, sf_chopper_radius_8014BBB8, sf_chopper_radius_8014BBBC;
+    extern sint32 sf_chopper_armor_8014BBC8;
+    extern sint32 sf_chopper_armor_steps_8014BBCC[4];
+    extern sint32 sf_chopper_mode_8014BBF4;
+    extern uint8 sf_chopper_placed_8014BBFC;
+    extern sint32 sf_chopper_param_8014AFBC;
+    extern void sf_chopper_SysExeTickQueueTimer(void *callback, sint32 delay, sint32 arg);
+    extern void sf_chopper_InterfaceSetRadarWorldRadius(sint32 radius);
+    extern void sf_chopper_WeaponReplace(struct SfChObject *object);
+    extern sint32 sf_chopper_EGSMathFIXMul(sint32 a, sint32 b);
+    extern void sf_chopper_EGSFrameUpdateHierarchy(void *hierarchy);
+    extern void sf_chopper_EGSDisplayFlashlightInit(uint8 *light);
+    extern void sf_chopper_EGSDisplayFlashlightFrame(uint8 *light, sint32 a, sint32 b);
+    extern void sf_chopper_EGSDisplayFlashlightParams(uint8 *light, sint32 a, sint32 b, sint32 c);
+    extern void sf_chopper_GetDistancePointToPoint(SfChopperVec16 *a, SfChopperVec16 *b, sint32 *dist);
+    extern void sf_chopper_VectorGetAngleFromXZPlane(SfChopperVec16 *dir, sint16 *rot);
+    extern sint32 sf_chopper_ratan2(sint32 y, sint32 x);
+    struct SfChHealth *health;
+    SfChopperVec16 ofs;
+    SfChopperVec16 pos;
+    sint32 dist;
+    sint32 i;
+    sint32 r;
+
+    sf_chopper_target_8014BAD4.x = sf_chopper_gObjPlayer_80116B9C->anim_08->xform_0c->pos_14.x;
+    sf_chopper_target_8014BAD4.y = sf_chopper_gObjPlayer_80116B9C->anim_08->xform_0c->pos_14.y;
+    sf_chopper_target_8014BAD4.z = sf_chopper_gObjPlayer_80116B9C->anim_08->xform_0c->pos_14.z;
+    sf_chopper_target_8014BAD4.y = -sf_chopper_target_8014BAD4.y;
+    {
+        struct SfChInfo *info = (struct SfChInfo *)(sfChObj->id_02 * sizeof(struct SfChInfo) + (uint32)sfChInfo);
+
+        pos.x = info->t_18[0];
+        pos.y = info->t_18[1];
+        pos.z = info->t_18[2];
+    }
+    if (!sf_chopper_placed_8014BBFC)
+    {
+        struct SfChInfo *info;
+
+        sf_chopper_origin = pos;
+        info = (struct SfChInfo *)(sfChObj->id_02 * sizeof(struct SfChInfo) + (uint32)sfChInfo);
+        sf_chopper_dir_8014BAE4.x = info->m_04[0][2];
+        sf_chopper_dir_8014BAE4.y = info->m_04[1][2];
+        sf_chopper_dir_8014BAE4.z = info->m_04[2][2];
+    }
+    sfChObj->state_04 = 0;
+    health = sfChObj->health_18;
+    health->armor_06 = 4000;
+    health->health_08 = 4000;
+    sf_chopper_armor_8014BBC8 = health->armor_06;
+    sf_chopper_armor_steps_8014BBCC[0] = sf_chopper_armor_8014BBC8;
+    for (i = 3; i > 0; i--)
+        sf_chopper_armor_steps_8014BBCC[i] = sf_chopper_armor_8014BBC8 * (4 - i) / 4;
+    sf_chopper_range_8014BBAC = 0x1D40;
+    sf_chopper_alt_8014BB9C = pos.y - 0xB40;
+    sf_chopper_alt_8014BBA8 = pos.y - 0x2D0;
+    sf_chopper_alt_8014BBA0 = pos.y - 0x5A0;
+    sf_chopper_alt_8014BBA4 = pos.y - 0x870;
+    sf_chopper_alt_8014BB90 = pos.y;
+    sf_chopper_alt_8014BB94 = pos.y - 0x680;
+    sf_chopper_alt_8014BB98 = pos.y + 0x3C;
+    r = sf_chopper_path_start_8014BBB0;
+    sf_chopper_radius_8014BBBC = r >> 4;
+    sf_chopper_radius_8014BBB8 = r >> 1;
+    sf_chopper_radius_8014BBB4 = (r >> 1) - (r >> 3);
+    sfChObj->xform_0c->radius_180 = r;
+    sf_chopper_InterfaceSetRadarWorldRadius(0x14F);
+    if (!sf_chopper_placed_8014BBFC)
+    {
+        if (sf_chopper_mode_8014BBF4 == 2)
+        {
+            sf_chopper_origin.y = sf_chopper_alt_8014BB9C;
+            sfChObj->anim_08->flags_08 |= 8;
+        }
+        else
+        {
+            sf_chopper_GetDistancePointToPoint(&sf_chopper_origin, &sf_chopper_target_8014BAD4, &dist);
+            sf_chopper_origin.y = sf_chopper_alt_8014BB90 + dist / 5;
+        }
+        sfChObj->xform_0c->pos_40 = sf_chopper_origin;
+    }
+    sf_chopper_VectorGetAngleFromXZPlane(&sf_chopper_dir_8014BAE4, sfChObj->xform_0c->rot_c0);
+    sfChObj->xform_0c->yaw_c4 = sf_chopper_ratan2(sf_chopper_dir_8014BAE4.x, sf_chopper_dir_8014BAE4.z);
+    sfChObj->xform_0c->roll_c8 = 0;
+    sf_chopper_ground_8014BAF4 = sf_chopper_origin;
+    sf_chopper_ground_8014BAF4.y = sf_chopper_target_8014BAD4.y;
+    ofs.x = sf_chopper_EGSMathFIXMul(sf_chopper_gun_dir_8014BB24.x, 0x1900);
+    ofs.y = sf_chopper_EGSMathFIXMul(sf_chopper_gun_dir_8014BB24.y, 0x1900);
+    ofs.z = sf_chopper_EGSMathFIXMul(sf_chopper_gun_dir_8014BB24.z, 0x1900);
+    sf_chopper_gun_end_8014BB14.x = sf_chopper_gun_base_8014BB04.x + ofs.x;
+    sf_chopper_gun_end_8014BB14.y = sf_chopper_gun_base_8014BB04.y + ofs.y;
+    sf_chopper_gun_end_8014BB14.z = sf_chopper_gun_base_8014BB04.z + ofs.z;
+    sfChInfo[sfChObj->id_02].kind_24 = 0x16;
+    sf_chopper_WeaponReplace(sfChObj);
+    sf_chopper_EGSFrameUpdateHierarchy(sfChObj->anim_08->xform_0c);
+    sf_chopper_EGSDisplayFlashlightInit(sf_chopper_light_8014BA84);
+    sf_chopper_EGSDisplayFlashlightParams(sf_chopper_light_8014BA84, 150, 12, 6);
+    sf_chopper_light_range_8014BA9C = 40;
+    sf_chopper_EGSDisplayFlashlightFrame(sf_chopper_light_8014BA84, sf_chopper_param_8014AFBC, 0);
+    if (sfChObjectives != 0 && (sfChObjectives->completed_10 & 1))
+    {
+        sf_chopper_SysExeTickQueueTimer(ChopperStartTimer, 120, 0);
+        sf_chopper_byte_8014AFDA = 1;
+    }
+    else
+    {
+        ChopperResumeState();
+    }
+}
+
+/* CHOPPER 0x8014923C; authored name; prototype func_80143B88 (spins the rotors, steers the gun and searchlight; aim-ahead and look-ahead steps are nested inline helpers, as the prototype inlines iAimAhead/iLookAhead). */
+void sf_ChopperTrackTarget(uint8 visible)
+{
+    struct SfChHealth { uint8 opaque00[8]; sint16 health_08; };
+    struct SfChObject { uint8 opaque00[24]; struct SfChHealth *health_18; };
+    extern struct SfChObject *sfChObj __asm__("sf_chopper_object");
+    extern uint8 sf_chopper_gun_flash_8014BA20;
+    extern SfChopperVec16 sf_chopper_target_8014BAD4;
+    extern SfChopperVec16 sf_chopper_ground_8014BAF4;
+    extern SfChopperVec16 sf_chopper_gun_base_8014BB04;
+    extern SfChopperVec16 sf_chopper_gun_end_8014BB14;
+    extern SfChopperVec16 sf_chopper_gun_dir_8014BB24;
+    extern SfChopperVec16 sf_chopper_rotor_8014BB44;
+    extern SfChopperVec16 sf_chopper_rotor_8014BB74;
+    extern sint32 sf_chopper_gun_heat_8014BB84;
+    extern sint32 sf_chopper_alt_8014BB94;
+    extern sint32 sf_chopper_mode_8014BBF4;
+    extern void *sf_chopper_param_8014AFBC, *sf_chopper_param_8014AFC0, *sf_chopper_param_8014AFC4, *sf_chopper_param_8014AFC8;
+    extern uint8 sf_chopper_firing_8014AFCC;
+    extern uint8 sf_chopper_searching_8014AFCE;
+    extern uint8 sf_chopper_byte_8014AFD8;
+    extern uint8 sf_chopper_close_8014AFD9;
+    extern sint32 sf_chopper_EGSMathFIXMul(sint32 a, sint32 b);
+    extern void sf_chopper_GTEMath_VectorNormal(SfChopperVec16 *in, SfChopperVec16 *out);
+    extern void sf_chopper_VectorScaleDownByPowerOf2(SfChopperVec16 *in, sint32 shift, SfChopperVec16 *out);
+    extern void sf_chopper_EGSFrameSetRotationParentYXZ(void *frame, SfChopperVec16 *rot);
+    extern void sf_chopper_EGSFrameLookAtPoint(void *frame, sint32 a, SfChopperVec16 *point, sint32 b);
+    extern void sf_chopper_GetFuzzyXZDistancePoint2Point(SfChopperVec16 *a, SfChopperVec16 *b, sint32 *dist);
+    SfChopperVec16 dir;
+    SfChopperVec16 ofs;
+    SfChopperVec16 aim;
+    SfChopperVec16 look;
+    sint32 dist;
+    uint8 track;
+    uint8 fire;
+    auto inline void sfChAimAhead(SfChopperVec16 *out)
+    {
+        out->x = sf_chopper_EGSMathFIXMul(sf_chopper_gun_dir_8014BB24.x, 0x1900);
+        out->y = sf_chopper_EGSMathFIXMul(sf_chopper_gun_dir_8014BB24.y, 0x1900);
+        out->z = sf_chopper_EGSMathFIXMul(sf_chopper_gun_dir_8014BB24.z, 0x1900);
+        sf_chopper_gun_end_8014BB14.x = sf_chopper_gun_base_8014BB04.x + out->x;
+        sf_chopper_gun_end_8014BB14.y = sf_chopper_gun_base_8014BB04.y + out->y;
+        sf_chopper_gun_end_8014BB14.z = sf_chopper_gun_base_8014BB04.z + out->z;
+    }
+    auto inline void sfChLookAhead(SfChopperVec16 *out)
+    {
+        out->x = sf_chopper_EGSMathFIXMul(sf_chopper_aim.x, 0xC80);
+        out->y = sf_chopper_EGSMathFIXMul(sf_chopper_aim.y, 0xC80);
+        out->z = sf_chopper_EGSMathFIXMul(sf_chopper_aim.z, 0xC80);
+        sf_chopper_ground_8014BAF4.x = sf_chopper_origin.x + out->x;
+        sf_chopper_ground_8014BAF4.y = sf_chopper_origin.y + out->y;
+        sf_chopper_ground_8014BAF4.z = sf_chopper_origin.z + out->z;
+        sf_chopper_ground_8014BAF4.y = sf_chopper_target_8014BAD4.y;
+    }
+    sf_chopper_close_8014AFD9 = 0;
+    track = 1;
+    aim = sf_chopper_gun_end_8014BB14;
+    if (sf_chopper_byte_8014AFCD)
+    {
+        sf_chopper_rotor_8014BB44.y += 0x11C;
+        if (sf_chopper_rotor_8014BB44.y > 0x800)
+            sf_chopper_rotor_8014BB44.y -= 0x1000;
+        else if (sf_chopper_rotor_8014BB44.y < -0x800)
+            sf_chopper_rotor_8014BB44.y += 0x1000;
+        sf_chopper_rotor_8014BB74.y -= 0x11C;
+        if (sf_chopper_rotor_8014BB74.y > 0x800)
+            sf_chopper_rotor_8014BB74.y -= 0x1000;
+        else if (sf_chopper_rotor_8014BB74.y < -0x800)
+            sf_chopper_rotor_8014BB74.y += 0x1000;
+        sf_chopper_EGSFrameSetRotationParentYXZ(sf_chopper_param_8014AFC4, &sf_chopper_rotor_8014BB44);
+        sf_chopper_EGSFrameSetRotationParentYXZ(sf_chopper_param_8014AFC8, &sf_chopper_rotor_8014BB74);
+        sf_chopper_GetFuzzyXZDistancePoint2Point(&aim, &sf_chopper_target_8014BAD4, &dist);
+        if (!sf_chopper_byte_8014AFD8 || !visible)
+        {
+            sfChAimAhead(&ofs);
+        }
+        else
+        {
+            dir.x = sf_chopper_target_8014BAD4.x - aim.x;
+            dir.y = sf_chopper_target_8014BAD4.y - aim.y;
+            dir.z = sf_chopper_target_8014BAD4.z - aim.z;
+            if (dist > 0xE0)
+            {
+                sf_chopper_VectorScaleDownByPowerOf2(&dir, 5, &ofs);
+            }
+            else
+            {
+                sf_chopper_GTEMath_VectorNormal(&dir, &dir);
+                ofs.x = sf_chopper_EGSMathFIXMul(dir.x, dist >= 0x17 ? 0x17 : dist);
+                ofs.y = sf_chopper_EGSMathFIXMul(dir.y, dist >= 0x17 ? 0x17 : dist);
+                ofs.z = sf_chopper_EGSMathFIXMul(dir.z, dist >= 0x17 ? 0x17 : dist);
+                sf_chopper_close_8014AFD9 = dist < 0x20;
+            }
+            sf_chopper_gun_end_8014BB14.x = aim.x + ofs.x;
+            sf_chopper_gun_end_8014BB14.y = aim.y + ofs.y;
+            sf_chopper_gun_end_8014BB14.z = aim.z + ofs.z;
+            sf_chopper_gun_dir_8014BB24.x = sf_chopper_gun_end_8014BB14.x - sf_chopper_gun_base_8014BB04.x;
+            sf_chopper_gun_dir_8014BB24.y = sf_chopper_gun_end_8014BB14.y - sf_chopper_gun_base_8014BB04.y;
+            sf_chopper_gun_dir_8014BB24.z = sf_chopper_gun_end_8014BB14.z - sf_chopper_gun_base_8014BB04.z;
+            sf_chopper_GTEMath_VectorNormal(&sf_chopper_gun_dir_8014BB24, &sf_chopper_gun_dir_8014BB24);
+        }
+        fire = 0;
+        if (visible && sfChObj->health_18->health_08 > 0 && sf_chopper_gun_base_8014BB04.y >= sf_chopper_alt_8014BB94
+            && (dist <= 0x1900 || sf_chopper_mode_8014BBF4 != 0))
+            fire = 1;
+        sf_chopper_firing_8014AFCC = fire;
+        if (fire)
+        {
+            sf_chopper_gun_flash_8014BA20 = 2;
+            sf_chopper_gun_heat_8014BB84 = 0x1000;
+        }
+    }
+    else
+    {
+        sf_chopper_firing_8014AFCC = 0;
+        sfChAimAhead(&ofs);
+    }
+    sf_chopper_EGSFrameLookAtPoint(sf_chopper_param_8014AFC0, 0, &sf_chopper_gun_end_8014BB14, 0);
+    if (sf_chopper_searching_8014AFCE && visible)
+    {
+        look = sf_chopper_ground_8014BAF4;
+        sf_chopper_GetFuzzyXZDistancePoint2Point(&look, &sf_chopper_target_8014BAD4, &dist);
+        if (dist <= 0x640 || sf_chopper_mode_8014BBF4 != 0)
+        {
+            dir.x = sf_chopper_target_8014BAD4.x - look.x;
+            dir.y = sf_chopper_target_8014BAD4.y - look.y;
+            dir.z = sf_chopper_target_8014BAD4.z - look.z;
+            if (dist > 0xA0)
+            {
+                sf_chopper_VectorScaleDownByPowerOf2(&dir, 2, &ofs);
+            }
+            else
+            {
+                sf_chopper_GTEMath_VectorNormal(&dir, &dir);
+                ofs.x = sf_chopper_EGSMathFIXMul(dir.x, dist >= 0x40 ? 0x40 : dist);
+                ofs.y = sf_chopper_EGSMathFIXMul(dir.y, dist >= 0x40 ? 0x40 : dist);
+                ofs.z = sf_chopper_EGSMathFIXMul(dir.z, dist >= 0x40 ? 0x40 : dist);
+            }
+            sf_chopper_ground_8014BAF4.x = look.x + ofs.x;
+            sf_chopper_ground_8014BAF4.y = look.y + ofs.y;
+            sf_chopper_ground_8014BAF4.z = look.z + ofs.z;
+        }
+        else
+        {
+            sfChLookAhead(&ofs);
+
+        }
+        track = 0;
+    }
+    if (track)
+    {
+        sf_chopper_ground_8014BAF4 = sf_chopper_origin;
+        sf_chopper_ground_8014BAF4.y = sf_chopper_target_8014BAD4.y;
+    }
+    sf_chopper_EGSFrameLookAtPoint(sf_chopper_param_8014AFBC, 0, &sf_chopper_ground_8014BAF4, 0);
+}

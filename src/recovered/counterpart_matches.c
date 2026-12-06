@@ -14291,3 +14291,32 @@ int32_t iCobjHandleCollisionBox_RegisterBox(uint8_t *gobj_view, uint8_t *owner, 
 #undef SF_RB_PUT3
 #undef SF_RB_ADD3
 }
+
+/* 0x800D3050: SortDamage (prototype MAP name). Walks the 60 damage polys and sorts each active one into the current ordering table through EGSDisplaySortDamage, passing bit 4 of the current level's flags. Uses the existing SfData_8013D560 (GsOT header view of gOtbl) and SfFlags_8012D69E (244-byte level rows) bindings. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void SortDamage(int32_t buffer)
+{
+    typedef struct { uint16_t flags; uint8_t rest[242]; } SfSdLevel;
+    typedef struct { uint32_t length; uint32_t org; uint8_t rest[12]; } SfSdOt;
+    extern void EGSDisplaySortDamage(SfDamagePoly *poly, int32_t flag, uint32_t ot, uint8_t *verts);
+    extern uint16_t SfHalf_8011644E;
+#ifdef SF_PS1_MATCHING
+    extern SfSdLevel sfSdLevels[] __asm__("SfFlags_8012D69E");
+    extern SfSdOt sfSdOtbl[] __asm__("SfData_8013D560");
+#define SF_SD_LEVELS sfSdLevels
+#define SF_SD_OTBL sfSdOtbl
+#else
+#define SF_SD_LEVELS ((SfSdLevel *)(void *)SfFlags_8012D69E)
+#define SF_SD_OTBL ((SfSdOt *)(void *)gOtbl)
+#endif
+    int32_t i;
+
+    for (i = 0; i < 60; i++)
+    {
+        SfDamagePoly *poly = &gDamagePolys[i];
+        if (poly->active_20 != 0)
+            EGSDisplaySortDamage(poly, SF_SD_LEVELS[SfHalf_8011644E].flags & 0x10,
+                                 SF_SD_OTBL[buffer].org, poly->unknown_28);
+    }
+#undef SF_SD_LEVELS
+#undef SF_SD_OTBL
+}

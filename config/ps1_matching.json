@@ -12686,6 +12686,15 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "SortDamage",
+      "address": "0x800D3050",
+      "size": 176,
+      "target_sha256": "d2fdfa605fbcdec5184551aec9fcb0a086c819b0444063fc3982fa6cb4aa3f63",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "prototype": "0x800CD2FC"
     }
   ],
   "external_functions": [
@@ -21536,6 +21545,14 @@
       "size": 400,
       "name": "fogHeader",
       "address": "0x80135BE8"
+    },
+    {
+      "name": "SfHalf_8011644E",
+      "address": "0x8011644E",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "gp+2022 half: current level index read by SortDamage (main-b)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

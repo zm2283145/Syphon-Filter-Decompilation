@@ -1,16 +1,16 @@
 {
   "measures": {
-    "fuzzy_match_percent": 48.2516,
+    "fuzzy_match_percent": 48.585224,
     "total_code": "1021504",
-    "matched_code": "492892",
-    "matched_code_percent": 48.2516,
+    "matched_code": "496300",
+    "matched_code_percent": 48.585224,
     "total_data": "153548",
     "matched_data": "153536",
     "matched_data_percent": 99.99219,
-    "total_functions": 2699,
-    "matched_functions": 2132,
-    "matched_functions_percent": 78.99222,
-    "total_units": 2639
+    "total_functions": 2701,
+    "matched_functions": 2135,
+    "matched_functions_percent": 79.0448,
+    "total_units": 2643
   },
   "units": [
     {
@@ -48990,16 +48990,16 @@
     {
       "name": "core/__unrecovered_range_800D304C",
       "measures": {
-        "total_code": "1968",
+        "total_code": "4",
         "matched_data_percent": 100.0,
-        "total_functions": 4,
+        "total_functions": 1,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "1968",
+          "size": "4",
           "metadata": {}
         }
       ],
@@ -49009,24 +49009,83 @@
           "size": "4",
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/SortDamage",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "176",
+        "matched_code": "176",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_800D3050",
+          "name": ".text",
           "size": "176",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SortDamage",
+          "size": "176",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "4"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/counterpart_matches.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_800D3100",
+      "measures": {
+        "total_code": "1788",
+        "matched_data_percent": 100.0,
+        "total_functions": 2,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1788",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_800D3100",
           "size": "1704",
           "metadata": {},
-          "address": "180"
+          "address": "0"
         },
         {
           "name": "sub_800D37A8",
           "size": "84",
           "metadata": {},
-          "address": "1884"
+          "address": "1704"
         }
       ],
       "metadata": {
@@ -91535,9 +91594,49 @@
       }
     },
     {
-      "name": "overlays/CHOPPER/code_0/unknown_801472E4",
+      "name": "overlays/CHOPPER/code_0/ChopperBeginAttackRun",
       "measures": {
-        "total_code": "9860",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "1396",
+        "matched_code": "1396",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1396",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "ChopperBeginAttackRun",
+          "size": "1396",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/overlay_chopper_counterparts.c",
+        "progress_categories": [
+          "overlays",
+          "overlay_chopper"
+        ]
+      }
+    },
+    {
+      "name": "overlays/CHOPPER/code_0/unknown_80147858",
+      "measures": {
+        "total_code": "6628",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -91546,14 +91645,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "9860",
+          "size": "6628",
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "__unrecovered_code_range_CHOPPER_801472E4",
-          "size": "9860",
+          "name": "__unrecovered_code_range_CHOPPER_80147858",
+          "size": "6628",
           "metadata": {},
           "address": "0"
         }
@@ -91561,6 +91660,46 @@
       "metadata": {
         "complete": false,
         "source_path": "src/xport",
+        "progress_categories": [
+          "overlays",
+          "overlay_chopper"
+        ]
+      }
+    },
+    {
+      "name": "overlays/CHOPPER/code_0/ChopperTrackTarget",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "1836",
+        "matched_code": "1836",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1836",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "ChopperTrackTarget",
+          "size": "1836",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/overlay_chopper_counterparts.c",
         "progress_categories": [
           "overlays",
           "overlay_chopper"
@@ -101081,16 +101220,16 @@
       "id": "core",
       "name": "Main executable",
       "measures": {
-        "fuzzy_match_percent": 52.265713,
+        "fuzzy_match_percent": 52.28723,
         "total_code": "817844",
-        "matched_code": "427452",
-        "matched_code_percent": 52.265717,
+        "matched_code": "427628",
+        "matched_code_percent": 52.28723,
         "matched_data_percent": 100.0,
         "total_functions": 2256,
-        "matched_functions": 1782,
-        "matched_functions_percent": 78.989365,
+        "matched_functions": 1783,
+        "matched_functions_percent": 79.03369,
         "complete_data_percent": 100.0,
-        "total_units": 2048
+        "total_units": 2050
       }
     },
     {
@@ -101113,17 +101252,17 @@
       "id": "overlays",
       "name": "Supported overlays",
       "measures": {
-        "fuzzy_match_percent": 32.131985,
+        "fuzzy_match_percent": 33.718945,
         "total_code": "203660",
-        "matched_code": "65440",
-        "matched_code_percent": 32.131985,
+        "matched_code": "68672",
+        "matched_code_percent": 33.718945,
         "total_data": "54464",
         "matched_data": "54464",
         "matched_data_percent": 100.0,
-        "total_functions": 443,
-        "matched_functions": 350,
-        "matched_functions_percent": 79.006775,
-        "total_units": 478
+        "total_functions": 445,
+        "matched_functions": 352,
+        "matched_functions_percent": 79.10112,
+        "total_units": 480
       }
     },
     {
@@ -101280,17 +101419,17 @@
       "id": "overlay_chopper",
       "name": "CHOPPER.OVL",
       "measures": {
-        "fuzzy_match_percent": 20.25,
+        "fuzzy_match_percent": 38.613636,
         "total_code": "17600",
-        "matched_code": "3564",
-        "matched_code_percent": 20.25,
+        "matched_code": "6796",
+        "matched_code_percent": 38.613636,
         "total_data": "3816",
         "matched_data": "3816",
         "matched_data_percent": 100.0,
-        "total_functions": 22,
-        "matched_functions": 19,
-        "matched_functions_percent": 86.36364,
-        "total_units": 24
+        "total_functions": 24,
+        "matched_functions": 21,
+        "matched_functions_percent": 87.5,
+        "total_units": 26
       }
     },
     {
