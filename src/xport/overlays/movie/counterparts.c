@@ -227,16 +227,6 @@ fail:
 /* MOVIE 0x8013E7BC; prototype MAP name MovieWaitTillFinishDrawFrame (prototype 0x8013895C). */
 sint32 sf_MovieWaitTillFinishDrawFrame(void)
 {
-#ifdef SF_PS1_MATCHING
-    extern uint8 sf_movie_open;
-#else
-#define sf_movie_open (*(uint8 *)sf_draft_guest_ptr(0x80141A20u))
-#endif
-#ifdef SF_PS1_MATCHING
-    extern uint8 sf_movie_frame_done;
-#else
-#define sf_movie_frame_done (*(uint8 *)sf_draft_guest_ptr(0x80141A2Au))
-#endif
     uint32 i = 0;
 
     if (!sf_movie_open) {
@@ -252,25 +242,11 @@ sint32 sf_MovieWaitTillFinishDrawFrame(void)
         return 0x27;
     }
     return 0;
-#ifndef SF_PS1_MATCHING
-#undef sf_movie_open
-#undef sf_movie_frame_done
-#endif
 }
 
 /* MOVIE 0x8013E950; prototype MAP name EGSMovieWaitTillFinishDrawFrame (prototype 0x80138AF0); same body as MovieWaitTillFinishDrawFrame but a separate routine of the linked overlay. */
 sint32 sf_EGSMovieWaitTillFinishDrawFrame(void)
 {
-#ifdef SF_PS1_MATCHING
-    extern uint8 sf_movie_open;
-#else
-#define sf_movie_open (*(uint8 *)sf_draft_guest_ptr(0x80141A20u))
-#endif
-#ifdef SF_PS1_MATCHING
-    extern uint8 sf_movie_frame_done;
-#else
-#define sf_movie_frame_done (*(uint8 *)sf_draft_guest_ptr(0x80141A2Au))
-#endif
     uint32 i = 0;
 
     if (!sf_movie_open) {
@@ -286,8 +262,4 @@ sint32 sf_EGSMovieWaitTillFinishDrawFrame(void)
         return 0x27;
     }
     return 0;
-#ifndef SF_PS1_MATCHING
-#undef sf_movie_open
-#undef sf_movie_frame_done
-#endif
 }
