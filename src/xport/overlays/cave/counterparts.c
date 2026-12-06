@@ -404,3 +404,33 @@ uint32 sf_CaveUseText(sint16 id, sint16 kind)
 #undef sfCvInfo
 #endif
 }
+
+/* CAVE 0x80148A18; authored name; silo activation (two object messages, objective bit, tick timers) guarded by the level flag at 0x80116B24. */
+void sf_CaveSiloActivate(sint16 id)
+{
+    struct SfCaObjective { uint8 opaque00[16]; uint32 flags_10; uint8 opaque14[4]; uint32 flags_18; };
+    extern struct SfCaObjective *sf_cave_objective_8011699C;
+    extern uint8 sf_cave_flag_80116B24;
+    extern sint32 sf_cave_msg_80149E50;
+    extern sint32 sf_cave_msg_80149E5C;
+    extern void sf_cave_SysPostMessage(sint32 a, sint32 b, sint32 c, sint32 d, sint32 e, sint32 f, sint32 g, sint32 h);
+    extern void sf_cave_SysExeTickQueueTimer(void (*cb)(), sint32 a, sint32 b);
+    extern void sf_cave_LevelObjectiveAdd(sint32 a, sint32 b);
+    extern void sf_cave_func_8006C2E4();
+    extern void sf_cave_func_8006C7CC(void);
+    extern void sf_cave_func_801481F4();
+
+    if (sf_cave_flag_80116B24 == 0) {
+        sf_cave_SysPostMessage(27, 5, id, sf_cave_msg_80149E5C, 0, 0, 0, 0);
+        if (sf_cave_objective_8011699C != 0) {
+            if (!(sf_cave_objective_8011699C->flags_18 & 1)) {
+                sf_cave_LevelObjectiveAdd(0, -1);
+            }
+            sf_cave_objective_8011699C->flags_10 |= 1;
+        }
+        sf_cave_SysPostMessage(18, 5, id, sf_cave_msg_80149E50, 0, 0, 0, 0);
+        sf_cave_SysExeTickQueueTimer(sf_cave_func_801481F4, 0, 0);
+        sf_cave_SysExeTickQueueTimer(sf_cave_func_8006C2E4, 0, 0);
+        sf_cave_func_8006C7CC();
+    }
+}

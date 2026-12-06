@@ -944,3 +944,40 @@ sint32 sf_BaseextUseSwitch(sint16 id)
     }
     return 3;
 }
+
+/* BASEEXT 0x80147DBC; authored name; light-switch use callback (light trigger, XA 29, objective update by linked object type). */
+sint32 sf_BaseextUseLight(sint16 id)
+{
+    struct SfBeGobj { uint8 opaque00[34]; uint8 state_22; };
+    struct SfBeObject { sint32 model_00; uint8 opaque04[44]; sint32 ref_30; struct SfBeGobj *gobj_34; uint8 opaque38[20]; };
+    struct SfBeModel { sint16 type_00; uint8 opaque02[18]; };
+    extern struct SfBeObject *sfBeInfo __asm__("gameObjectsInfo");
+    extern uint8 sf_baseext_flag_80116B24;
+    extern struct SfBeModel *sf_baseext_models_80116B98;
+    extern sint32 sf_baseext_word_8014BAAC;
+    extern void sf_baseext_func_80017C24(sint32 a);
+    extern void sf_baseext_SysPlayXA(sint32 a, sint32 b, sint32 c);
+    extern void sf_baseext_func_800923E8(sint32 a);
+    extern void BaseextLightTrigger(sint32 id);
+    sint32 ref;
+    sint32 type;
+
+    ref = sfBeInfo[id].ref_30;
+    if (ref != -1) {
+        type = ref == 666 ? 666 : sf_baseext_models_80116B98[sfBeInfo[ref].model_00].type_00;
+        if (type != 125) {
+            if (sfBeInfo[ref].gobj_34->state_22 == 9) {
+                return 1;
+            }
+        } else {
+            BaseextLightTrigger((sint32)sfBeInfo[id].gobj_34);
+            sf_baseext_SysPlayXA(29, 0, 1);
+            if (sf_baseext_flag_80116B24 == 0) {
+                sf_baseext_func_800923E8(sf_baseext_word_8014BAAC);
+            }
+            sf_baseext_func_80017C24(2);
+            return sf_baseext_flag_80116B24 == 0;
+        }
+    }
+    return 3;
+}
