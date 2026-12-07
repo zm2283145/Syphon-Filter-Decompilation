@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "21d88b331dd8ccdf68fa5ca60e6097b1295be70461123db4fbec2bfaf8a21b6b",
+  "source_digest": "35d42a362a2079d13c57dec70d93260fb468aa027e02d713dbf6633733230f7c",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -19821,12 +19821,53 @@
         "exact": true,
         "unowned_alignment_pad": 4
       }
+    },
+    {
+      "name": "NPCAimAll",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerOffset,gExeTick,gCurrentWeapon"
+      ],
+      "address": "0x80062220",
+      "target_size": 1704,
+      "compiled_size": 1704,
+      "compiled_sha256": "88ab72eb746da4849bbf385412a26964c5060c72ab70836ae24559c2238f80a3",
+      "exact": true
+    },
+    {
+      "name": "NPCObjDispatch",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerOffset,gObjectInteractionCallback,gSysInfo"
+      ],
+      "address": "0x80061874",
+      "target_size": 1796,
+      "compiled_size": 1796,
+      "compiled_sha256": "9fa710cd9d2c4ed514b4b4be2a9767ba62edf9dde61c553f1cb397f72309a223",
+      "exact": true,
+      "rodata": {
+        "address": "0x80011FF0",
+        "target_size": 164,
+        "compiled_address": "0x80011FF0",
+        "compiled_size": 168,
+        "compiled_sha256": "6736a0225cb1fce4cf95c29773fc85b795709df341565eea8cde986216d41ce8",
+        "exact": true,
+        "unowned_alignment_pad": 4
+      }
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "21d88b331dd8ccdf68fa5ca60e6097b1295be70461123db4fbec2bfaf8a21b6b",
+    "source_digest": "35d42a362a2079d13c57dec70d93260fb468aa027e02d713dbf6633733230f7c",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

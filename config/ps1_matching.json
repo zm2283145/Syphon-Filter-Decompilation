@@ -13783,6 +13783,41 @@
           "reason": "gcc 2.7.2 pads the 7-entry jump table (28 bytes) to 8-byte alignment; retail leaves the following word unowned (checker f07e6374 accepts flagged unowned alignment padding after odd-length jump tables), credit stays at 28"
         }
       }
+    },
+    {
+      "name": "NPCAimAll",
+      "address": "0x80062220",
+      "size": 1704,
+      "prototype": "0x800626F8",
+      "target_sha256": "88ab72eb746da4849bbf385412a26964c5060c72ab70836ae24559c2238f80a3",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerOffset,gExeTick,gCurrentWeapon"
+      ]
+    },
+    {
+      "name": "NPCObjDispatch",
+      "address": "0x80061874",
+      "size": 1796,
+      "prototype": "0x80061F48",
+      "target_sha256": "9fa710cd9d2c4ed514b4b4be2a9767ba62edf9dde61c553f1cb397f72309a223",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerOffset,gObjectInteractionCallback,gSysInfo"
+      ],
+      "rodata": {
+        "address": "0x80011FF0",
+        "size": 164,
+        "target_sha256": "6736a0225cb1fce4cf95c29773fc85b795709df341565eea8cde986216d41ce8",
+        "unowned_alignment_pad": {
+          "bytes": 4,
+          "reason": "gcc 2.7.2 pads the 41-entry jump table (164 bytes) to 8-byte alignment; retail leaves the following word unowned (checker f07e6374 accepts flagged unowned alignment padding after odd-length jump tables), credit stays at 164"
+        }
+      }
     }
   ],
   "external_functions": [
@@ -16067,6 +16102,22 @@
     {
       "name": "sub_8006AE14",
       "address": "0x8006AE14"
+    },
+    {
+      "name": "NPCPickHostageTarget",
+      "address": "0x80056D40"
+    },
+    {
+      "name": "NPCActivate",
+      "address": "0x800659B8"
+    },
+    {
+      "name": "NPCDeactivate",
+      "address": "0x80065FA0"
+    },
+    {
+      "name": "NPCRestore",
+      "address": "0x800663A8"
     }
   ],
   "global_pointer": "0x80115C68",

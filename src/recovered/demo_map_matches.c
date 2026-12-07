@@ -1,4 +1,5 @@
 #include "sf/recovered.h"
+#include "sf/psx_inline.h"
 
 /* Retail MAIN routines named from the SCUS-94362 demo SIPHON.MAP
    (sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c) and the
@@ -4179,5 +4180,271 @@ void initPointAction(struct SfPaPath *path, struct SfPaGobj *obj, int32_t kind)
         sfPaDo(obj, npc->script->kind);
     }
 #undef SF_PA_TYPE
+}
+#endif
+
+/* 0x80062220: NPCAimAll (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Per-frame NPC aim update: drops back to the default CAS action when the NPC has gone idle or holds a weapon that cannot aim; otherwise, for the strafe leader (optionally retargeting a hostage) or an alerted NPC, checks that it is armed and its target is visible, then aims at the target's frame or the line-of-sight override position. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void NPCAimAll(struct SfNaGobj *obj)
+{
+    typedef struct SfNaVec { int32_t x, y, z; } SfNaVec;
+    typedef struct SfNaFrame { uint8_t pad0[20]; int32_t x, y, z; } SfNaFrame;
+    typedef struct SfNaAnim { uint8_t pad0[12]; SfNaFrame *frame; uint8_t pad16[8]; SfNaFrame **frames; } SfNaAnim;
+    typedef struct SfNaNpc { uint8_t pad0[16]; SfNaVec lastSeen; uint8_t pad28[4]; uint32_t flags; uint8_t pad36[36]; uint8_t b72; } SfNaNpc;
+    typedef struct SfNaCas { int16_t id; int16_t pad2; uint32_t flags; uint8_t pad8[80]; int16_t s88; uint8_t pad90[74]; uint32_t w164; } SfNaCas;
+    typedef struct SfNaW16 { uint32_t flags; } SfNaW16;
+    typedef struct SfNaGobj { int16_t h0; int16_t id; int32_t w4; SfNaAnim *anim; int32_t w12; SfNaW16 *w16; SfNaCas *cas; void *hp; SfNaNpc *npc; uint8_t pad32[2]; uint8_t state; } SfNaGobj;
+    typedef struct SfNaRec { int32_t model; uint8_t pad4[32]; union { uint32_t w; uint8_t b; } u36; uint8_t pad40[12]; SfNaGobj *runtime; uint8_t pad56[20]; } SfNaRec;
+    typedef struct SfNaWeapon { uint8_t pad0[12]; uint32_t w12; uint8_t pad16[16]; } SfNaWeapon;
+    typedef struct SfNaLos { SfNaVec pos; int32_t active; } SfNaLos;
+    extern SfNaRec *sfNaInfo __asm__("gameObjectsInfo");
+    extern int32_t gPlayerOffset;
+    extern uint32_t gExeTick;
+    extern int32_t gCurrentWeapon;
+    extern int16_t SfNpcStrafeGobjId;
+    extern SfNaLos mLosOverride;
+    extern SfNaWeapon sfNaWeapons[] __asm__("gWeaponInfo");
+    extern int32_t sfNaHostage(int32_t id, int32_t arg) __asm__("NPCPickHostageTarget");
+    extern void sfNaAim(SfNaGobj *obj, SfNaVec *pos, int32_t a, int32_t b) __asm__("AnimateGobjRequestAim");
+    extern void sfNaCas(int32_t id, int32_t action) __asm__("CASRequestAction");
+#define SF_NA_WEAPON(r) ((r).u36.b ? (r).u36.b : ((r).u36.w & 0x3000) == 0x1000 ? 19 : ((r).u36.w & 0x3000) == 0x2000 ? 20 : 0)
+#define SF_NA_UNARMED(i) (!sfNaInfo[i].u36.b && (sfNaInfo[i].u36.w & 0x3000) != 0x1000 && (sfNaInfo[i].u36.w & 0x3000) != 0x2000)
+#define SF_NA_POS() \
+    if (tid == gPlayerOffset && mLosOverride.active) { \
+        pos.x = mLosOverride.pos.x; \
+        pos.y = mLosOverride.pos.y; \
+        pos.z = mLosOverride.pos.z; \
+    } else if (t->state == 1 || t->state == 2) { \
+        pos.x = (*t->anim->frames)->x; \
+        pos.y = (*t->anim->frames)->y; \
+        pos.z = (*t->anim->frames)->z; \
+        pos.y = -pos.y - 8; \
+    } else { \
+        pos.x = t->anim->frame->x; \
+        pos.y = t->anim->frame->y; \
+        pos.z = t->anim->frame->z; \
+        pos.y = -pos.y; \
+    }
+    int32_t tid = obj->cas->id;
+    SfNaVec pos;
+    SfNaGobj *t;
+
+    if (!(obj->w16->flags & 0x100) || obj->w16 == NULL)
+        return;
+    if (!(obj->npc->flags & 0x10)) {
+        if (obj->cas->s88 <= 0 && !(obj->npc->flags & 0x10000000) && gExeTick - obj->cas->w164 >= 40)
+            goto refuse;
+        if (((sfNaWeapons[SF_NA_WEAPON(sfNaInfo[obj->id])].w12 >> 3) & 7) == 2 && !(obj->npc->flags & 0x2000))
+            goto refuse;
+    }
+    if (SfNpcStrafeGobjId == obj->id) {
+        if (obj->w16->flags & 0x400)
+            return;
+        if (obj->id != gPlayerOffset) {
+            if (SF_NA_UNARMED(obj->id))
+                return;
+        } else if (!gCurrentWeapon) {
+            return;
+        }
+        if (obj->npc->flags & 0x10) {
+            int32_t h = sfNaHostage(SfNpcStrafeGobjId, 0);
+
+            if (h >= 0) {
+                tid = h;
+                obj->cas->id = h;
+            }
+        }
+        if (tid < 0)
+            return;
+        t = sfNaInfo[tid].runtime;
+        if (!t->anim || (t->npc && !(t->npc->flags & 0x200)))
+            return;
+        SF_NA_POS();
+        sfNaAim(obj, &pos, 1, 0);
+    } else if (obj->npc->b72 == 2 && tid >= 0) {
+        if (obj->id != gPlayerOffset) {
+            if (!SF_NA_UNARMED(obj->id))
+                goto armed;
+            return;
+        }
+        if (!gCurrentWeapon)
+            return;
+    armed:
+        t = sfNaInfo[tid].runtime;
+        if (!t->anim || (t->npc && !(t->npc->flags & 0x200)))
+            return;
+        SF_NA_POS();
+        if ((obj->cas->flags & 2) || tid != gPlayerOffset)
+            sfNaAim(obj, &pos, 1, 1);
+        else
+            sfNaAim(obj, &obj->npc->lastSeen, 1, 1);
+    }
+    return;
+refuse:
+    if (!(obj->npc->flags & 0x20000000) && (!(obj->npc->flags & 1) || obj->cas->id < 0))
+        sfNaCas(obj->id, 45);
+#undef SF_NA_POS
+#undef SF_NA_UNARMED
+#undef SF_NA_WEAPON
+}
+#endif
+
+/* 0x80061874: NPCObjDispatch (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). NPC object message handler: creates the NPC record on spawn, runs scripted actions and damage on the scratchpad stack, handles surrender requests from the player, activation and deactivation, bomb-hostage rearming, interaction use, and saving and restoring NPC state (generator, path and awareness). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void NPCObjDispatch(struct SfNoMsg *msg)
+{
+    typedef struct SfNoMsg { uint16_t id; int16_t pad2; int32_t from; int32_t to; int32_t *save; uint8_t *state; } SfNoMsg;
+    typedef struct SfNoFrame { uint8_t pad0[12]; void *frame; } SfNoFrame;
+    typedef struct SfNoState { uint8_t pad0[8]; uint8_t mode; } SfNoState;
+    typedef struct SfNoHealth { uint8_t pad0[8]; int16_t health; } SfNoHealth;
+    typedef struct SfNoNpc { uint8_t pad0[32]; uint32_t flags; uint8_t pad36[14]; int16_t baseY; uint8_t pad52[15]; uint8_t curPoint; uint8_t pad68[4]; uint8_t awareness; uint8_t pad73[15]; } SfNoNpc;
+    typedef struct SfNoGobj { uint8_t flags0; uint8_t flags1; int16_t id; int32_t w4; SfNoFrame *anim; int32_t w12; SfNoState *state; void *cas; SfNoHealth *health; SfNoNpc *npc; uint8_t b32; uint8_t b33; uint8_t b34; uint8_t b35; } SfNoGobj;
+    typedef struct SfNoRec { int32_t model; uint8_t pad4[32]; union { uint32_t w; uint8_t b; } u36; uint8_t pad40[8]; int32_t refId; SfNoGobj *runtime; uint8_t pad56[20]; } SfNoRec;
+    typedef struct SfNoModel { int16_t type; uint8_t pad2[18]; } SfNoModel;
+    typedef struct SfNoGen { uint8_t gen, path, variant; } SfNoGen;
+    typedef struct SfNoMatrix { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfNoMatrix;
+    extern SfNoRec *sfNoInfo __asm__("gameObjectsInfo");
+    extern SfNoModel *sfNoModels __asm__("gameObjectsModelInfo");
+    extern int32_t gPlayerOffset;
+    extern void (*sfNoInteract)(int32_t id) __asm__("gObjectInteractionCallback");
+    extern uint16_t sfNoLevel __asm__("gSysInfo");
+    extern int16_t sfNoDamageFrom __asm__("D_8011690C");
+    extern int16_t sfNoGenBase __asm__("SfHalf_801168C4");
+    extern SfNoGen sfNoGen[] __asm__("SfData_8012D688");
+    extern uint8_t iAnimationArray[];
+    extern char SfNpcSourceFile[];
+    extern void sfNoAnimInit(int32_t id, void *anims) __asm__("SfOvlEntry_8014C94C");
+    extern void *EGSMemMalloc(int32_t size);
+    extern void sfNoMatrix(int32_t id, SfNoMatrix *m) __asm__("LevelGetGameObjectMatrix");
+    extern void sfNoSetMatrix(void *frame, int32_t a, SfNoMatrix *m) __asm__("EGSFrameSetMatrix");
+    extern void sfNoInit(SfNoGobj *obj) __asm__("NPCGobjInit");
+    extern void sfNoSurrender(SfNoGobj *obj) __asm__("NPCSurrender");
+    extern void sfNoCas(int32_t id, int32_t action) __asm__("CASRequestAction");
+    extern void sfNoUse(int32_t id) __asm__("UseObject");
+    extern void sfNoRestore(int32_t id, int32_t point, int32_t save, int32_t awareness) __asm__("NPCRestore");
+#define SF_NO_TYPE(i) ((i) == 666 ? 666 : sfNoModels[sfNoInfo[i].model].type)
+    SfNoGobj *obj = sfNoInfo[msg->to].runtime;
+    SfNoNpc *npc;
+    SfNoHealth *health;
+    SfNoGobj *ref;
+    SfNoMatrix m;
+    int32_t save;
+    int32_t refId;
+    int32_t type;
+
+    switch (msg->id) {
+    case 2:
+        if (obj->npc == NULL) {
+            sfNoAnimInit(obj->id, iAnimationArray);
+            npc = EGSMemMalloc(88);
+            if (npc == NULL)
+                EGSDebugAssert(1, 0, SfNpcSourceFile, 5470);
+            obj->npc = npc;
+            sfNoMatrix(obj->id, &m);
+            npc->baseY = m.t[1];
+            sfNoSetMatrix(obj->anim->frame, 0, &m);
+            obj->b32 |= 0x40;
+            sfNoInit(obj);
+            obj->b33 = 0;
+        }
+        obj->w4 = -1;
+        break;
+    case 10:
+        if (!(obj->b35 & 2))
+            SF_SPAD_CALL1(NPCDoAction, obj);
+        obj->npc->flags &= ~0x10000;
+        break;
+    case 13:
+        sfNoDamageFrom = msg->from;
+        SF_SPAD_CALL1(NPCDoDamage, obj);
+        break;
+    case 26:
+        if (msg->from == gPlayerOffset) {
+            if (obj->id == 666 || sfNoModels[sfNoInfo[obj->id].model].type != 101 || sfNoInfo[obj->id].u36.b
+                || (sfNoInfo[obj->id].u36.w & 0x3000) == 0x1000 || (sfNoInfo[obj->id].u36.w & 0x3000) == 0x2000) {
+                if (!(obj->npc->flags & 2))
+                    obj->npc->flags |= 0x40000000;
+            } else {
+                sfNoSurrender(obj);
+            }
+        }
+        break;
+    case 5:
+        SF_SPAD_CALL1(NPCDeactivate, (uint16_t)obj->id);
+        break;
+    case 6:
+        SF_SPAD_CALL1(NPCActivate, (uint16_t)obj->id);
+        if (obj->state->mode == 10)
+            sfNoCas(obj->id, 63);
+        sfNoCas(obj->id, 5);
+        break;
+    case 18:
+        if (obj->health->health > 0 && SF_NO_TYPE(obj->id) != 92) {
+            refId = sfNoInfo[obj->id].refId;
+            if (refId >= 0 && (ref = sfNoInfo[refId].runtime) != NULL) {
+                type = SF_NO_TYPE(ref->id);
+                if (type == 46 && (ref->flags1 & 0x80))
+                    break;
+            }
+            obj->b35 &= ~2;
+        }
+        break;
+    case 20:
+    case 39:
+        if (!(obj->flags0 & 0x20)) {
+            obj->flags0 |= 0x20;
+            sfNoInteract(obj->id);
+            sfNoUse(obj->id);
+        }
+        break;
+    case 41:
+        save = 0;
+        if (SF_NO_TYPE(obj->id) == 92 && (uint16_t)(sfNoLevel - 11) < 2 && (obj->flags0 & 0x20)) {
+            obj->health->health = -1;
+            save = 128;
+            *msg->save = save;
+            *(int16_t *)msg->state = 0;
+            break;
+        }
+        health = obj->health;
+        if (health->health <= 0 || obj->npc->curPoint == 255)
+            break;
+        if (obj->b35 & 2) {
+            health->health = -1;
+        } else {
+            save = obj->npc->flags;
+            save |= 0x40;
+            if (obj->flags0 & 0x20)
+                save |= 0x80;
+            else
+                save &= ~0x80;
+            if (save & 0x20) {
+                if (save & 0x200) {
+                    int32_t slot = obj->id - sfNoGenBase;
+
+                    save = (save & 0xFF) | (sfNoGen[slot].gen << 8) | (sfNoGen[slot].path << 16) | (sfNoGen[slot].variant << 24);
+                } else {
+                    save = 0;
+                }
+            }
+            *msg->save = save;
+            *(int16_t *)msg->state = obj->npc->awareness | (obj->npc->curPoint << 8);
+        }
+        if ((obj->npc->flags & 0x20) && save == 0)
+            obj->health->health = -1;
+        break;
+    case 42: {
+        int32_t saved = *msg->save;
+
+        if (saved != 0) {
+            sfNoRestore(obj->id, msg->state[0], saved, msg->state[1]);
+        } else if (obj->health->health <= 0) {
+            obj->health->health = -1;
+            obj->b35 |= 2;
+        }
+        break;
+    }
+    }
+#undef SF_NO_TYPE
 }
 #endif
