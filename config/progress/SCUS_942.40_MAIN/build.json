@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "2f2b4351ff4bf75c915205d46349f415e8e56197b2c0dc0c308ef95558753ba7",
+  "source_digest": "900166ac0a9d65419001ee3b6e60766f94805b55bef9d03d001727667a1560f0",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -19764,12 +19764,28 @@
       "compiled_size": 1320,
       "compiled_sha256": "d6bd4351e0ebef854ee54a798edac162a01e945c180be232af0738d6fefb2c55",
       "exact": true
+    },
+    {
+      "name": "NPCTryToDeactivate",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gObjPlayer,gExeTick,npcList,gLevelSpecificNpcID,gLevelSpecificNpcID2"
+      ],
+      "address": "0x8005FD4C",
+      "target_size": 1512,
+      "compiled_size": 1512,
+      "compiled_sha256": "f1fb799b90b9febf754eb3d8d45b2c7d6ab7cb2a1b858c473028839e6e65d171",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "2f2b4351ff4bf75c915205d46349f415e8e56197b2c0dc0c308ef95558753ba7",
+    "source_digest": "900166ac0a9d65419001ee3b6e60766f94805b55bef9d03d001727667a1560f0",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

@@ -13735,6 +13735,19 @@
         "--dont-force-G0",
         "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gObjPlayer,gPlayerOffset,gSysInfo,gCurrentWeapon,gWeaponInfo"
       ]
+    },
+    {
+      "name": "NPCTryToDeactivate",
+      "address": "0x8005FD4C",
+      "size": 1512,
+      "prototype": "0x80060AC0",
+      "target_sha256": "f1fb799b90b9febf754eb3d8d45b2c7d6ab7cb2a1b858c473028839e6e65d171",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gObjPlayer,gExeTick,npcList,gLevelSpecificNpcID,gLevelSpecificNpcID2"
+      ]
     }
   ],
   "external_functions": [
@@ -16011,10 +16024,6 @@
     {
       "name": "sub_800BF2A0",
       "address": "0x800BF2A0"
-    },
-    {
-      "name": "NPCTryToDeactivate",
-      "address": "0x8005FD4C"
     },
     {
       "name": "sub_8006C328",
@@ -23240,6 +23249,22 @@
       "size": 4,
       "access_width": 4,
       "identity_evidence": "Authored name; overlay code outside the main text called by GLASSObjDispatch, bound as a symbol (as SfOvlEntry_80146A5C)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_801167AC",
+      "address": "0x801167AC",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "gExeTick value of the last NPC deactivation; read and written by NPCTryToDeactivate (0x8005FD4C)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHalf_80116B44",
+      "address": "0x80116B44",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Object id passed to the last successful NPCTryToDeactivate (0x8005FD4C) call",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

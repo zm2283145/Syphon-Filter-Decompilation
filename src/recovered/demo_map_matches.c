@@ -3775,3 +3775,130 @@ void NPCRandomActions(uint8_t *obj_view)
 #undef SF_RA_NPC_WEAPON
 }
 #endif
+
+/* 0x8005FD4C: NPCTryToDeactivate (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Picks the least important active NPC to deactivate (generated NPCs first, then ones outside the active display sector, dead or idle ones), skipping the player's target, level-specific NPCs and NPCs attached to a type-28 parent; when none qualifies it flags the requested object instead. Rate-limited against the last deactivation and the last NPC generator spawn. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void NPCTryToDeactivate(int32_t force, int32_t id2)
+{
+    typedef struct SfTdRec { int32_t model; uint8_t pad4[44]; int32_t parent; struct SfTdGobj *runtime; uint8_t pad56[20]; } SfTdRec;
+    typedef struct SfTdModel { int16_t type; int16_t pad2; int32_t w4, w8, w12, w16; } SfTdModel;
+    typedef struct SfTdNpc { uint8_t pad0[32]; uint32_t flags; uint8_t pad36[8]; int16_t base; uint8_t pad46[19]; uint8_t b65; } SfTdNpc;
+    typedef struct SfTdAnim { uint8_t pad0[8]; uint8_t flags; } SfTdAnim;
+    typedef struct SfTdHealth { uint8_t pad0[8]; int16_t health; } SfTdHealth;
+    typedef struct SfTdGobj { int16_t h0; int16_t id; int32_t w4; SfTdAnim *anim; int32_t w12; void *cas; int16_t *target; SfTdHealth *hp; SfTdNpc *npc; int16_t pad32; uint8_t state; uint8_t flags23; } SfTdGobj;
+    extern SfTdRec *sfTdInfo __asm__("gameObjectsInfo");
+    extern SfTdModel *sfTdModels __asm__("gameObjectsModelInfo");
+    extern SfTdGobj *sfTdPlayer __asm__("gObjPlayer");
+    extern uint32_t gExeTick;
+    extern int32_t npcList[];
+    extern int16_t getNPCIndex;
+    extern uint32_t SfWord_801167AC;
+    extern int16_t SfHalf_80116B44;
+    extern int16_t NPCPopRemoveID;
+    extern int16_t SfNpcGenLastId;
+    extern uint32_t SfNpcGenLastTick;
+    extern int16_t gLevelSpecificNpcID;
+    extern int16_t gLevelSpecificNpcID2;
+    extern uint8_t sfTdInSector(SfTdAnim *anim) __asm__("EGSDisplayHMDInActiveSector");
+    extern int32_t NPCDeactivateGenerated(SfTdGobj *obj);
+#define SF_TD_TYPE(i) ((i) != 666 ? sfTdModels[sfTdInfo[i].model].type : 666)
+    auto inline uint8_t sfTdParentIs(SfTdGobj *o, int32_t t)
+    {
+        int32_t p = sfTdInfo[o->id].parent;
+
+        return p != -1 && p != 666 && sfTdModels[sfTdInfo[p].model].type == t;
+    }
+    int32_t best = 0;
+    int32_t target = *sfTdPlayer->target;
+    SfTdGobj *victim = NULL;
+    int32_t id;
+    int32_t i;
+    int32_t type;
+    int32_t score;
+    SfTdGobj *obj;
+    SfTdNpc *npc;
+
+    if (gExeTick - SfWord_801167AC < 6) {
+        return;
+    }
+    if (SfNpcGenLastId >= 0 && gExeTick - SfNpcGenLastTick < 21) {
+        return;
+    }
+    getNPCIndex = 0;
+    {
+        int32_t j;
+
+        for (j = 0; j < 6; j++) {
+            id = npcList[j];
+            if (id >= 0) {
+                getNPCIndex = j + 1;
+                break;
+            }
+        }
+    }
+    while (id >= 0) {
+        type = SF_TD_TYPE(id);
+        obj = sfTdInfo[id].runtime;
+        npc = obj->npc;
+        if (type != 0x65 && type != 0x5C && type != 3 && !sfTdParentIs(obj, 0x1C) && !(obj->flags23 & 1)
+            && id != gLevelSpecificNpcID && id != gLevelSpecificNpcID2
+            && (force || (npc->flags & 0x20)
+                || (obj->hp->health == -1 && obj->state != 8 && !(obj->anim->flags & 0x40))
+                || !sfTdInSector(obj->anim))
+            && id != target) {
+            score = npc->base;
+            if (npc->flags & 0x20) {
+                score += 100;
+            }
+            if (!sfTdInSector(obj->anim)) {
+                score += 1000000;
+            } else {
+                if (obj->state != 8 && !(obj->anim->flags & 0x40)) {
+                    score += 100000;
+                }
+                if (obj->hp->health == -1) {
+                    score += 10000;
+                }
+                if (!(npc->flags & 0x100)) {
+                    score += 1000;
+                }
+            }
+            if (best < score) {
+                best = score;
+                victim = obj;
+            }
+        }
+        id = -1;
+        for (i = getNPCIndex; i < 6; i++) {
+            id = npcList[i];
+            if (id >= 0) {
+                getNPCIndex = i + 1;
+                break;
+            }
+        }
+    }
+    if (victim != NULL) {
+        victim->npc->b65 = 0;
+        if (victim->npc->flags & 0x20) {
+            if (!NPCDeactivateGenerated(victim)) {
+                return;
+            }
+        } else {
+            victim->flags23 |= 2;
+        }
+        SfHalf_80116B44 = id2;
+        NPCPopRemoveID = victim->id;
+        SfWord_801167AC = gExeTick;
+        return;
+    }
+    {
+        int32_t type2 = SF_TD_TYPE(id2);
+        SfTdGobj *gobj = sfTdInfo[id2].runtime;
+
+        if (type2 != 0x65 && type2 != 0x5C && type2 != 3 && !sfTdParentIs(gobj, 0x1C) && !(gobj->npc->flags & 8)
+            && !(gobj->flags23 & 1) && id2 != gLevelSpecificNpcID && id2 != gLevelSpecificNpcID2) {
+            gobj->flags23 |= 2;
+        }
+    }
+}
+#endif
