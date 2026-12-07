@@ -1281,3 +1281,351 @@ int32_t PlayXADirect(uint8_t *xa, int16_t track, int16_t vol, int16_t pan, int16
     return 0;
 }
 #endif
+
+/* 0x8006CA74: SysSoundPlayQueuedXA (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Plays the queued XA track for a gobj when the queue is ready (marking it busy and recording the message and id); otherwise re-posts the message and clears the queued message and id. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t SysSoundPlayQueuedXA(int32_t msg, int32_t id)
+{
+    typedef struct SfQxaInfo { uint8_t pad00[52]; void *runtime; uint8_t pad38[20]; } SfQxaInfo;
+    extern SfQxaInfo *sfQxaInfos __asm__("gameObjectsInfo");
+    extern int32_t sfXaState[] __asm__("sf_engine_xa_queue_word");
+    extern int16_t sfXaMsg[] __asm__("SfQueuedXaFieldB0");
+    extern int16_t sfXaId[] __asm__("SfQueuedXaFieldB2");
+    extern int16_t sfXaTrack[] __asm__("SfQueuedXaFieldB4");
+    extern void SysPlayXA(int32_t track, void *gobj, int32_t force);
+
+    if (sfXaState[0] != -3) {
+        if (msg != -1) {
+            SysPostMessage((uint8_t)msg, 4, 0xFFFF, id, 0, 0, 0, 0);
+        }
+        sfXaMsg[0] = -1;
+        sfXaId[0] = -1;
+        return 0;
+    }
+    sfXaState[0] = -4;
+    sfXaMsg[0] = msg;
+    sfXaId[0] = id;
+    SysPlayXA(sfXaTrack[0], sfQxaInfos[id].runtime, 1);
+    return 1;
+}
+#endif
+
+/* 0x8008BB2C: StringInitMessages (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Resets both sub-objective status records and formats the objectives-remaining and eliminate-target message strings. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void StringInitMessages(void)
+{
+    typedef struct SfSubObjString { uint16_t handle; uint16_t pad2; char *fmt; } SfSubObjString;
+    extern SfSubObjString sfSubObjInfo[] __asm__("mStringSubObjectiveInfo");
+    extern char SfEmptyString[];
+    extern char SfPluralSuffix[];
+    extern int32_t sfWord80116B2C[] __asm__("SfWord_80116B2C");
+    extern char *SfStrPtr_801161D0;
+    extern char *SfStrPtr_801161CC;
+    extern char *SfStrPtr_80116348;
+    extern char *SfStrTbl_8010DE84[];
+    extern char SfText_80130130[];
+    extern char gEliminateRhoemerMsg[];
+    int32_t i;
+
+    for (i = 0; i < 2; i++) {
+        sfSubObjInfo[i].handle = 0xFFFF;
+        sfSubObjInfo[i].fmt = 0;
+    }
+    sprintf(SfText_80130130, SfStrPtr_801161D0, SfStrTbl_8010DE84[0],
+            sfWord80116B2C[0] != 1 ? SfPluralSuffix : SfEmptyString);
+    sprintf(gEliminateRhoemerMsg, SfStrPtr_801161CC, SfStrPtr_80116348);
+}
+#endif
+
+/* 0x8008B96C: StringMissionCompletedMsg (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Empty mission-completed message hook. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void StringMissionCompletedMsg(char *buf)
+{
+}
+#endif
+
+/* 0x80056C3C: npcHostageSetActivation (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). For a linked hostage NPC (flag 0x10), walks its chain of referenced objects and activates each live one through GSActivateGameObject, or resets its state when deactivating. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void npcHostageSetActivation(void *self, int32_t activate)
+{
+    typedef struct SfHsaHealth { uint8_t pad00[8]; int16_t health; } SfHsaHealth;
+    typedef struct SfHsaNpc { uint8_t pad00[32]; uint32_t flags; } SfHsaNpc;
+    typedef struct SfHsaObj {
+        uint8_t pad00[2]; int16_t id; uint8_t pad04[20];
+        SfHsaHealth *healthInfo; SfHsaNpc *npc;
+        uint8_t pad20; uint8_t state21; uint8_t pad22; uint8_t flags23;
+    } SfHsaObj;
+    typedef struct SfHsaInfo { uint8_t pad00[48]; int32_t refId; SfHsaObj *runtime; uint8_t pad38[20]; } SfHsaInfo;
+    extern SfHsaInfo *sfHsaInfos __asm__("gameObjectsInfo");
+    extern void *sfHsaCamera[] __asm__("gCamera");
+    extern void sfHsaActivate(SfHsaObj *obj, void *camera, int32_t flags) __asm__("GSActivateGameObject");
+    SfHsaObj *obj = self;
+    int32_t ref;
+
+    if (obj->npc->flags & 0x10) {
+    next:
+        ref = sfHsaInfos[obj->id].refId;
+        if (ref >= 0) {
+            obj = sfHsaInfos[ref].runtime;
+            if (obj->npc != 0) {
+                if (obj->healthInfo->health > 0) {
+                    if (activate) {
+                        obj->state21 = 255;
+                        obj->flags23 &= ~2;
+                        sfHsaActivate(obj, *(void **)sfHsaCamera[0], 0);
+                    } else {
+                        obj->state21 = 1;
+                    }
+                }
+                goto next;
+            }
+        }
+    }
+}
+#endif
+
+/* 0x8005123C: ParticleSparkShower (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Spawns a spark shower at a point: finds the floor below (offset in the level type 8 case), aims the burst up and seeds random spark velocities and colours. Retail uses update type 7. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void *ParticleSparkShower(int32_t *pos, int32_t size, int32_t color)
+{
+    typedef struct SfPssVec {
+        int32_t x;
+        int32_t y;
+        int32_t z;
+        int32_t pad;
+    } SfPssVec;
+    typedef struct SfPssGroup {
+        uint8_t pad00[26];
+        int16_t wind;
+        int16_t floor;
+        uint8_t pad1E[5];
+        uint8_t unk23;
+        uint8_t pad24[2];
+        int8_t unk26;
+        uint8_t pad27[5];
+        int32_t updateType;
+        int32_t drawType;
+    } SfPssGroup;
+    extern int16_t sfPssLevel[] __asm__("gSysInfo");
+    extern int16_t SfParticleActiveCount;
+    extern int32_t gParticleSmokeSize;
+    extern int rand(void);
+    extern int32_t ParticleFindFloor(int32_t y);
+    extern void ParticleInitEmitterMask(int32_t *pos, SfPssVec *mask);
+    extern void ParticleInitLifeColorFade(int32_t life, int32_t color);
+    extern SfPssGroup *ParticlePoolAllocate(int32_t count, void *arg);
+    extern void ParticleStart(SfPssGroup *group, int32_t count);
+    SfPssGroup *g = 0;
+    SfPssVec dir = {0, 4096, 0, 0};
+    SfPssVec mask;
+    int32_t floor;
+
+    size--;
+    mask.z = size;
+    mask.y = size;
+    mask.x = size;
+    if (SfParticleActiveCount + 16 < 120) {
+        if (sfPssLevel[0] == 8) {
+            floor = pos[1] - 96;
+            floor = ParticleFindFloor(floor);
+        } else {
+            floor = ParticleFindFloor(pos[1]);
+        }
+        ParticleInitEmitterMask(pos, &mask);
+        ParticleInitLifeColorFade((rand() & 0x1F) + 4, color);
+        gParticleSmokeSize = 1104;
+        ParticleInitDirection((const SfVector3 *)&dir, ((rand() & 3) << 15) | 0x7FFF, 0);
+        g = ParticlePoolAllocate((rand() & 7) + 1, 0);
+        if (g != 0) {
+            g->unk23 = 2;
+            g->wind = -10518;
+            g->updateType = 7;
+            g->floor = floor;
+            g->drawType = 3;
+            ParticleStart(g, (rand() & 7) + 1);
+            g->unk26 = -20;
+        }
+    }
+    return g;
+}
+#endif
+
+/* 0x800156DC: sub_800156DC (authored name; counterpart unnamed in both MAPs). Copies queued system messages from one queue to another in priority order, skipping messages already copied; split from the inventory span by its own return (prototype counterpart unnamed in both MAPs). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_800156DC(void *src, void *dst)
+{
+    typedef struct SfSmqMsg { uint16_t id; uint16_t priority; uint32_t data[6]; } SfSmqMsg;
+    typedef struct SfSmqQueue { int32_t count; SfSmqMsg msgs[100]; } SfSmqQueue;
+    extern uint8_t SfByte_801168D8;
+    extern void EGSMiscMemcpy(void *dst, void *src, int32_t words);
+    int32_t count;
+    int32_t priority;
+    int32_t n;
+    int32_t i;
+    uint16_t id;
+
+    count = 0;
+    n = ((SfSmqQueue *)src)->count;
+    for (priority = 0; priority < 5; priority++) {
+        if (n == 0) {
+            break;
+        }
+        for (i = 0; i < n; i++) {
+            if (((SfSmqQueue *)src)->msgs[i].priority == priority) {
+                id = ((SfSmqQueue *)src)->msgs[i].id;
+                if (id != 0 && (SfByte_801168D8 == 0 || (id != 10 && id != 17))) {
+                    EGSMiscMemcpy(&((SfSmqQueue *)dst)->msgs[count++], &((SfSmqQueue *)src)->msgs[i], sizeof(SfSmqMsg) / 4);
+                    ((SfSmqQueue *)src)->msgs[i].id = 0;
+                }
+            }
+        }
+    }
+    ((SfSmqQueue *)src)->count = 0;
+    ((SfSmqQueue *)dst)->count = count;
+}
+#endif
+
+/* 0x80015808: SysFlushMsgQueue (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Empties both system message queues by zeroing their counts. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void SysFlushMsgQueue(void)
+{
+    typedef struct SfSfqMsg {
+        uint16_t id;
+        uint16_t priority;
+        uint32_t data[6];
+    } SfSfqMsg;
+    typedef struct SfSfqQueue {
+        int32_t count;
+        SfSfqMsg msgs[100];
+    } SfSfqQueue;
+    extern SfSfqQueue sfSfqQueue __asm__("SfSysMessageQueue");
+    extern SfSfqQueue SfSysMessageQueueNext;
+    int32_t i;
+
+    for (i = 0; i < 100; i++) {
+        sfSfqQueue.msgs[i].id = 0;
+        SfSysMessageQueueNext.msgs[i].id = 0;
+    }
+    sfSfqQueue.count = 0;
+    SfSysMessageQueueNext.count = 0;
+}
+#endif
+
+/* 0x8005F090: NPCGetNumActive (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Counts live NPCs near the player and raises the active-NPC alert flag; retail also raises it shortly after an NPC generator spawn. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void NPCGetNumActive(void)
+{
+    extern uint32_t gExeTick;
+    extern uint8_t *sfNgaObjs __asm__("gameObjectsInfo");
+    extern int32_t gPlayerOffset;
+    extern uint32_t SfWord_801168CC;
+    extern int16_t SfNpcGenLastId;
+    extern uint32_t SfNpcGenLastTick;
+    extern uint8_t SfByte_80116988;
+    extern uint8_t NPCNumEnemyAlive;
+    extern int32_t npcList[];
+    extern int16_t getNPCIndex;
+    int32_t i;
+    int32_t id;
+    uint8_t *obj;
+    int32_t health;
+
+    do {
+        if (gExeTick - SfWord_801168CC >= 2) {
+            SfByte_80116988 = 0;
+            if (SfNpcGenLastId >= 0 && gExeTick - SfNpcGenLastTick < 20) {
+                SfByte_80116988 = 1;
+            }
+            NPCNumEnemyAlive = 0;
+            getNPCIndex = 0;
+            for (i = 0; i < 6; i++) {
+                id = npcList[i];
+                if (id >= 0) {
+                    getNPCIndex = i + 1;
+                    break;
+                }
+            }
+            while (id >= 0) {
+                obj = *(uint8_t **)(sfNgaObjs + id * 76 + 52);
+                health = *(int16_t *)(*(uint8_t **)(obj + 24) + 8);
+                SfByte_80116988++;
+                if (health > 0 && **(int16_t **)(obj + 20) == gPlayerOffset) {
+                    NPCNumEnemyAlive++;
+                }
+                id = -1;
+                for (i = getNPCIndex; i < 6; i++) {
+                    id = npcList[i];
+                    if (id >= 0) {
+                        getNPCIndex = i + 1;
+                        break;
+                    }
+                }
+            }
+            SfWord_801168CC = gExeTick;
+        }
+    } while (0);
+}
+#endif
+
+/* 0x80082234: FixupEMDGameObject (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Relocates an EMD model's offsets and segment pointers to absolute addresses once and fetches its sector bounding box. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void FixupEMDGameObject(void *emdp, void *ownerp)
+{
+    typedef struct SfFxEmd { int16_t pad00; int16_t fixed; int32_t offsets[33]; int32_t pad88; uint8_t *segments[4]; } SfFxEmd;
+    typedef struct SfFxOwner { uint8_t pad00[16]; int32_t *model; } SfFxOwner;
+    SfFxEmd *emd = emdp;
+    SfFxOwner *owner = ownerp;
+    extern char SfTerrainSourceFile[];
+    int32_t off;
+    SfFxEmd *hdr = emd;
+    int32_t seg;
+    int32_t i;
+
+    if (emd->fixed == -1) {
+        EGSDisplayGetSectorBox((int16_t *)hdr, owner->model);
+        return;
+    }
+    emd->fixed = -1;
+    for (i = 3; i >= 0; i--) {
+        emd->segments[i] = (uint8_t *)emd + i * 0x10000;
+    }
+    for (i = 0; i < 33; i++) {
+        off = hdr->offsets[i];
+        seg = (uint32_t)off >> 14;
+        if (off == -1) {
+            continue;
+        }
+        if (off != 0 && off > 0) {
+            if (!(seg < 4)) {
+                EGSDebugAssert(1, 0, SfTerrainSourceFile, 1285);
+            }
+            hdr->offsets[i] = (int32_t)(hdr->segments[seg] + (off & 0x3FFF));
+        }
+    }
+    EGSDisplayGetSectorBox((int16_t *)hdr, owner->model);
+}
+#endif
+
+/* 0x80082358: InitStreamRequests (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Resets the texture cache base, clears the current and run/pause stream request lists and marks all 30 stream requests free with their indices. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void InitStreamRequests(void)
+{
+    typedef struct SfIsrReq { uint8_t pad00[28]; int32_t free; int32_t index; } SfIsrReq;
+    extern uint8_t sfIsrTextureBase[] __asm__("SfOverlayLoadBase");
+    extern void *sfIsrTextureCache __asm__("gTextureCache");
+    extern void *sfIsrCurrent __asm__("gCurrentStreamReq");
+    extern void *sfIsrRun __asm__("gStreamReqListRun");
+    extern void *sfIsrPause __asm__("gStreamReqListPause");
+    extern SfIsrReq SfStreamRequests[30];
+    int32_t i;
+
+    sfIsrTextureCache = sfIsrTextureBase;
+    sfIsrCurrent = 0;
+    sfIsrRun = 0;
+    sfIsrPause = 0;
+    for (i = 0; i < 30; i++) {
+        SfStreamRequests[i].free = -1;
+        SfStreamRequests[i].index = i;
+    }
+}
+#endif

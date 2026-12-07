@@ -13221,6 +13221,135 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "SysSoundPlayQueuedXA",
+      "address": "0x8006CA74",
+      "size": 200,
+      "prototype": "0x8006AE54",
+      "target_sha256": "45b52830c02e074e5b3adf31ade32bd14c03ed6808fa8083344d9439d05c91a4",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo"
+      ]
+    },
+    {
+      "name": "StringInitMessages",
+      "address": "0x8008BB2C",
+      "size": 160,
+      "prototype": "0x8008A1E8",
+      "target_sha256": "5ec23429041f0ff9d0f1428d0b039b48d28136250210c5f594b7a31c67d4d128",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "StringMissionCompletedMsg",
+      "address": "0x8008B96C",
+      "size": 8,
+      "prototype": "0x8008A004",
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "npcHostageSetActivation",
+      "address": "0x80056C3C",
+      "size": 260,
+      "prototype": "0x800584A0",
+      "target_sha256": "1e4f5f21cdc7f5d78d3ad9072c8e6c9bd12bd86243418f0b194f797b41bb3b5f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gCamera"
+      ]
+    },
+    {
+      "name": "ParticleSparkShower",
+      "address": "0x8005123C",
+      "size": 368,
+      "prototype": "0x80051CA0",
+      "target_sha256": "0af7c6efcf3aa10c0a6e4e66f21222e31daa6edd186cf23f6742fe00e8adedb8",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "rodata": {
+        "address": "0x80011F80",
+        "size": 16,
+        "target_sha256": "babe6c808271fe64a7dfbbbace8ad2af8d06bc89875c721edee6af2831802c4a"
+      }
+    },
+    {
+      "name": "sub_800156DC",
+      "address": "0x800156DC",
+      "size": 300,
+      "target_sha256": "6605828f73606d37761b7ce8bc648ff51432e11c527c27ac5df9b77707ba611b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfByte_801168D8"
+      ]
+    },
+    {
+      "name": "SysFlushMsgQueue",
+      "address": "0x80015808",
+      "size": 72,
+      "prototype": "0x800154E8",
+      "target_sha256": "cc5ba9f31e6c7f627c172a841f718db65201ae8b99a9d85caf4181e11e61c1c6",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "NPCGetNumActive",
+      "address": "0x8005F090",
+      "size": 372,
+      "prototype": "0x8005FE44",
+      "target_sha256": "80e5c70731a1a34a641a06f1130eff4248837f482b5d82ec8110e6b669414203",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gExeTick,gameObjectsInfo,gPlayerOffset"
+      ]
+    },
+    {
+      "name": "FixupEMDGameObject",
+      "address": "0x80082234",
+      "size": 292,
+      "prototype": "0x80081AAC",
+      "target_sha256": "dae51870c516b2e122234c1fb30fa3f063eb450c7336615567c8a83fe101d09a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "InitStreamRequests",
+      "address": "0x80082358",
+      "size": 88,
+      "prototype": "0x80081BD0",
+      "target_sha256": "874886a8fb3c2986f62632fe1483114ba79086313185f83ce64f9d962a97a4bf",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gTextureCache,SfStreamRequests"
+      ]
     }
   ],
   "external_functions": [
@@ -18482,9 +18611,9 @@
       "name": "gTexturePageMap",
       "address": "0x80127CA8",
       "prototype": "0x80127C58",
-      "size": 512,
+      "size": 64,
       "access_width": 4,
-      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit. Size 64 (2 x 32 pages) from the prototype span; SfWeaponPickupInfo follows at +64."
     },
     {
       "name": "SfTerrainSourceFile",
@@ -22392,6 +22521,55 @@
       "size": 2,
       "access_width": 2,
       "identity_evidence": "Demo SIPHON.MAP name (demo-region offset alignment); music master volume saved before ducking by PlayXADirect",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfStrPtr_801161D0",
+      "address": "0x801161D0",
+      "size": 4,
+      "identity_evidence": "Authored name; objectives-remaining format string pointer read by StringInitMessages",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfStrPtr_801161CC",
+      "address": "0x801161CC",
+      "size": 4,
+      "identity_evidence": "Authored name; eliminate-target format string pointer read by StringInitMessages",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfStrPtr_80116348",
+      "address": "0x80116348",
+      "size": 4,
+      "identity_evidence": "Authored name; target-name string pointer read by StringInitMessages",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfStrTbl_8010DE84",
+      "address": "0x8010DE84",
+      "size": 4,
+      "identity_evidence": "Authored name; first entry of the number-word string table read by StringInitMessages",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfText_80130130",
+      "address": "0x80130130",
+      "size": 4,
+      "identity_evidence": "Authored name; objectives-remaining message buffer written by StringInitMessages",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gEliminateRhoemerMsg",
+      "address": "0x80127D70",
+      "size": 32,
+      "identity_evidence": "Prototype and demo SIPHON.MAP name (32-byte prototype span); eliminate-target message buffer written by StringInitMessages",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfSysMessageQueueNext",
+      "address": "0x8011775C",
+      "size": 2804,
+      "identity_evidence": "Authored name; second system message queue (follows SfSysMessageQueue) cleared by SysFlushMsgQueue",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

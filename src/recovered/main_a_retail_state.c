@@ -341,14 +341,6 @@ int32_t SfAnimateGobjRecoilSlot(void * a0, uint8_t * a1)
     args[1] = (uint32_t)(uintptr_t)a1;
     return (int32_t)(uintptr_t)sf_draft_call(0x8007E6CCu, 2u, args);
 }
-uint8_t * ParticleSparkShower(void * a0, void * a1, void * a2)
-{
-    uint32_t args[3];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    return (uint8_t *)(uintptr_t)sf_draft_call(0x8005123Cu, 3u, args);
-}
 int32_t CdPosToInt(void * a0)
 {
     uint32_t args[1];
@@ -441,13 +433,6 @@ void SysSoundQueueXA(int32_t a0, int32_t a1)
     args[0] = (uint32_t)(uintptr_t)a0;
     args[1] = (uint32_t)(uintptr_t)a1;
     (void)sf_draft_call(0x8006C9D4u, 2u, args);
-}
-void SysSoundPlayQueuedXA(int32_t a0, int32_t a1)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    (void)sf_draft_call(0x8006CA74u, 2u, args);
 }
 int32_t ParticleDamageDelay(int32_t a0, int32_t * a1)
 {
