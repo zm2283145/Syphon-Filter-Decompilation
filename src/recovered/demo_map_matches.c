@@ -7237,3 +7237,198 @@ int32_t sub_8001E710(int32_t *out)
     return 1;
 }
 #endif
+
+/* 0x80083800: sub_80083800 (authored name; retail-only routine, absent from both MAPs). Clips a two-endpoint screen segment against the text window's horizontal bounds (x 134 and -150): rejects it when both endpoints lie outside the same bound or outside the -88..72 y range, otherwise slides each outside endpoint along the segment onto the bound; returns 1 if anything remains visible. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_80083800(int32_t *p0, int32_t *p1, int32_t *delta, int32_t *codes)
+{
+    int32_t dx = 0;
+    int32_t dy = 0;
+    int32_t i;
+    int32_t *p;
+    int32_t j;
+
+    for (i = 0; i < 2; i++) {
+        p = p1;
+        if (i == 0) {
+            p = p0;
+        }
+        j = !i;
+        if (delta[0] == 0) {
+            continue;
+        }
+        if ((codes[i] & 2) && !(codes[j] & 2)) {
+            dx = p[0] - 134;
+            dy = delta[1] * dx / delta[0];
+            p[0] -= dx;
+            p[1] -= dy;
+        }
+        if ((codes[i] & 1) && !(codes[j] & 1)) {
+            dx = p[0] + 150;
+            dy = delta[1] * dx / delta[0];
+            p[0] -= dx;
+            p[1] -= dy;
+        }
+        if (p[1] < -88 || p[1] > 72) {
+            p[0] += dx;
+            p[1] += dy;
+            return 0;
+        }
+    }
+    return 1;
+}
+#endif
+
+/* 0x8008398C: sub_8008398C (authored name; retail-only routine, absent from both MAPs). Vertical twin of sub_80083800: clips the segment against y 72 and -88 (rejecting it outside the -150..134 x range) and slides each outside endpoint onto the bound; returns 1 if anything remains visible. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_8008398C(int32_t *p0, int32_t *p1, int32_t *delta, int32_t *codes)
+{
+    int32_t dy = 0;
+    int32_t dx = 0;
+    int32_t i;
+    int32_t *p;
+    int32_t j;
+
+    for (i = 0; i < 2; i++) {
+        p = p1;
+        if (i == 0) {
+            p = p0;
+        }
+        j = !i;
+        if (delta[1] == 0) {
+            continue;
+        }
+        if ((codes[i] & 8) && !(codes[j] & 8)) {
+            dy = p[1] - 72;
+            dx = delta[0] * dy / delta[1];
+            p[0] -= dx;
+            p[1] -= dy;
+        }
+        if ((codes[i] & 4) && !(codes[j] & 4)) {
+            dy = p[1] + 88;
+            dx = delta[0] * dy / delta[1];
+            p[0] -= dx;
+            p[1] -= dy;
+        }
+        if (p[0] < -150 || p[0] > 134) {
+            p[0] += dx;
+            p[1] += dy;
+            return 0;
+        }
+    }
+    return 1;
+}
+#endif
+
+/* 0x80066D74: sub_80066D74 (address-order counterpart of NPCDamagedByPC in the prototype and demo SIPHON.MAP files (demo 0x80067B78); kept under its existing caller name, and extended in retail). Handles an NPC being damaged by the player: unless on level 14, for an NPC with flag 1 it sets the hit-non-target flag for model classes other than 53/76/92 and, for class 53, either flags its death or plays one of the 342/346 XA pain lines with a random pitch; finally raises the NPC's awareness (NPCSetAwarenessLevel). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_80066D74(int32_t id)
+{
+    typedef struct SfNdHealth {
+        uint8_t opaque00[8];
+        int16_t health;
+    } SfNdHealth;
+    typedef struct SfNdNpc {
+        uint8_t opaque00[32];
+        uint32_t flags;
+        uint8_t opaque24[44];
+        int8_t xaPitch;
+        uint8_t opaque51;
+        uint8_t state;
+    } SfNdNpc;
+    typedef struct SfNdObj {
+        uint8_t opaque00[2];
+        uint16_t half02;
+        uint8_t opaque04[20];
+        SfNdHealth *health;
+        SfNdNpc *npc;
+    } SfNdObj;
+    extern int16_t sfNdLevel[] __asm__("gSysInfo");
+    extern uint8_t SfByte_801167C4;
+    extern uint8_t SfByte_80116976;
+    extern int rand(void);
+    SfNdObj *obj = *(SfNdObj **)((uint8_t *)&gameObjectsInfo[id] + 0x34);
+    int32_t type;
+    int16_t tracks[2];
+
+    if (sfNdLevel[0] != 14) {
+        if (obj->npc->flags & 1) {
+            type = id == 666 ? 666 : gameObjectsModelInfo[gameObjectsInfo[id].definition_00].class_00;
+            if (type != 53 && type != 76 && type != 92) {
+                SfByte_801167C4 = 1;
+            }
+            if (type == 53) {
+                if (obj->health->health > 0) {
+                    if ((uint8_t)SysSoundIsXAPlaying() == 0 && obj->npc->state != 5) {
+                        tracks[0] = 342;
+                        tracks[1] = 346;
+                        SysPlayXA(tracks[rand() & 1] + (obj->half02 & 3), obj, 0);
+                        obj->npc->xaPitch = (rand() & 0x3F) - 128;
+                    }
+                } else {
+                    SfByte_80116976 = 1;
+                }
+            }
+        }
+    }
+    NPCSetAwarenessLevel((uint8_t *)obj, 2, 0, 1);
+}
+#endif
+
+/* 0x80027AB8: sub_80027AB8 (address-order counterpart of PlayerReloadCAS in the prototype and demo SIPHON.MAP files (demo 0x8002923C, between PlayerChangeSniperWpnCAS and PlayerReinit); kept under its existing data-table name, and retail adds a mode argument and the mode-100 sound path). Starts a reload for a game object's weapon: for mode 100 plays the reload sound CAS callback; otherwise, outside sniper modes 2 and 3, reloads (WeaponReload) and requests CAS action 5 when ready, then action 0x3E, or 0x55 for the manual-reload weapons 6, 7 and 16. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_80027AB8(int16_t id, int32_t mode)
+{
+    typedef struct SfRlCasState {
+        uint8_t opaque00[60];
+        int32_t state;
+    } SfRlCasState;
+    typedef struct SfRlCas {
+        uint8_t opaque000[408];
+        SfRlCasState *state;
+    } SfRlCas;
+    typedef struct SfRlGobj {
+        uint8_t opaque00[2];
+        int16_t id;
+        uint8_t opaque04[8];
+        SfRlCas *cas;
+    } SfRlGobj;
+    extern int32_t gCurrentWeapon[];
+    SfRlGobj *gobj = *(SfRlGobj **)((uint8_t *)&gameObjectsInfo[id] + 0x34);
+    int32_t weapon;
+    int32_t kind;
+    uint8_t manual;
+
+    if (gobj->id != gPlayerOffset) {
+        weapon = *((uint8_t *)&gameObjectsInfo[gobj->id] + 36);
+        if (weapon == 0) {
+            kind = *(int32_t *)((uint8_t *)&gameObjectsInfo[gobj->id] + 36) & 0x3000;
+            if (kind != 0x1000) {
+                weapon = kind == 0x2000 ? 0x14 : 0;
+            } else {
+                weapon = 0x13;
+            }
+        }
+    } else {
+        weapon = gCurrentWeapon[0];
+    }
+    if (mode == 100) {
+        WeaponPlayReloadSndCASAnimCB(id, 100, 1);
+    } else if ((uint32_t)(gSniperMode - 2) >= 2) {
+        manual = 0;
+        if (weapon == 0x10 || (uint32_t)(weapon - 6) < 2) {
+            manual = 1;
+        }
+        if ((uint8_t)WeaponReload(weapon) || manual) {
+            if (gobj->cas->state->state == 5) {
+                CASRequestAction(gobj->id, 5);
+            }
+            if (!manual) {
+                CASRequestAction(gobj->id, 0x3E);
+            } else {
+                CASRequestAction(gobj->id, 0x55);
+            }
+        }
+    }
+}
+#endif
