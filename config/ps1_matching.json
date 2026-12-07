@@ -13987,6 +13987,99 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "EGSMemMalloc",
+      "address": "0x800DE414",
+      "size": 144,
+      "prototype": "0x800D8034",
+      "target_sha256": "b94ad1eba0e52a749d7b3ce00edffdad5fd5e76b3700317b0719246182b5f17c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDisplayAddAnim",
+      "address": "0x800C818C",
+      "size": 140,
+      "prototype": "0x800C30E8",
+      "target_sha256": "9ccb966a4335043585f9f0487407b0724bf2f04d49b948f24fde873c730643d8",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_80090CDC",
+      "address": "0x80090CDC",
+      "size": 172,
+      "target_sha256": "31fa19531fd86c57a4ac310c2f2c76a0c8a4f34fa4f031525b5f2394425a8d22",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gObjPlayer,gSysInfo"
+      ]
+    },
+    {
+      "name": "sub_8008B668",
+      "address": "0x8008B668",
+      "size": 176,
+      "target_sha256": "5c1a636d1fd4a7f38228a14232c4caf3335a10a2528b9b21729c991be69a99fa",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_800C1234",
+      "address": "0x800C1234",
+      "size": 176,
+      "target_sha256": "2913929ce52cd3c1b906e7e30d6e8ec53188460209da02c34dfd779f3c49e73d",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "GameCameraModeGetDefaultWatchOffset",
+      "address": "0x80020578",
+      "size": 104,
+      "prototype": "0x80021E98",
+      "target_sha256": "db64c2887e4182a1e7105dbe0cf3754b5f746b5c9c4dedc586db6648fe35d05b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "GameCameraModeGetDefaultDistance",
+      "address": "0x800205E0",
+      "size": 76,
+      "prototype": "0x80021F00",
+      "target_sha256": "d9b60e753e732ad4510e0341a9aec2a268ec584ebbb09b30d4288abca4f7b499",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_80087DA0",
+      "address": "0x80087DA0",
+      "size": 196,
+      "target_sha256": "8448581093f65ce1fe6d95dc58e939c2471b474c077b31c6f215915cc842a563",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -14335,12 +14428,6 @@
     {
       "name": "FindFreeCallback",
       "address": "0x800D7614",
-      "status": "unverified dependency",
-      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
-    },
-    {
-      "name": "EGSMemMalloc",
-      "address": "0x800DE414",
       "status": "unverified dependency",
       "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
     },
@@ -14963,13 +15050,6 @@
       "prototype_target_sha256": "b4eaa991eca6c0cf832a203a9e37287a8a24f27cbbe1e3f0eba2c5dd72700d4d"
     },
     {
-      "name": "EGSDisplayAddAnim",
-      "address": "0x800C818C",
-      "prototype": "0x800C30E8",
-      "reference_context_bytes": 140,
-      "status": "Whole original provider reference only; no provider C or original formal declaration credit."
-    },
-    {
       "name": "sf_EGSDisplayAddAnim",
       "address": "0x800C818C",
       "prototype": "0x800C30E8",
@@ -15209,11 +15289,6 @@
     {
       "name": "TextStatusMessage",
       "address": "0x80085D04",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "EGSMemMalloc",
-      "address": "0x800DE414",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
@@ -15502,11 +15577,6 @@
       "address": "0x800861AC",
       "prototype": "0x80085118",
       "status": "SIPHON.MAP callee. Replaces the sound flag on a validated text handle."
-    },
-    {
-      "name": "sub_8008B668",
-      "address": "0x8008B668",
-      "status": "unverified dependency. Retail callee of StringTakeAmmoMsg; returns the ammo-kind text for an item."
     },
     {
       "name": "GetVoiceVolume",
@@ -23607,6 +23677,48 @@
       "address": "0x80146DE8",
       "size": 4,
       "identity_evidence": "Authored name; overlay code outside the main text called by sub_800447E4, bound as a symbol (as SfOvlEntry_8014EDBC)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfData_8011637C",
+      "address": "0x8011637C",
+      "size": 2,
+      "identity_evidence": "Authored name; the \" \" separator string sub_8008B668 passes to sprintf",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_8010DE68",
+      "address": "0x8010DE68",
+      "size": 4,
+      "identity_evidence": "Authored name; first word of the weapon-name pointer table (points at \"Grenade\") read by sub_8008B668",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_8011617C",
+      "address": "0x8011617C",
+      "size": 4,
+      "identity_evidence": "Authored name; pointer to the \" bullet\" suffix string returned by sub_8008B668",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_80116188",
+      "address": "0x80116188",
+      "size": 4,
+      "identity_evidence": "Authored name; pointer to the \" shell\" suffix string returned by sub_8008B668",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfData_8012CD3C",
+      "address": "0x8012CD3C",
+      "size": 2280,
+      "identity_evidence": "Authored name; collision fake-face pool after the mCollisionFakeFacePool count (30 faces of 44 bytes, then 30x4 vertices of 8 bytes) initialised by sub_80087DA0",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfData_8012D624",
+      "address": "0x8012D624",
+      "size": 30,
+      "identity_evidence": "Authored name; per-face flag bytes of the collision fake-face pool, cleared by sub_80087DA0",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

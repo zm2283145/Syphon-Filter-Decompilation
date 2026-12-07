@@ -5022,3 +5022,226 @@ int32_t sub_8008A31C(int32_t a0, void *arg)
     return sub_80089684(a0, (int32_t)list, (int32_t)list);
 }
 #endif
+
+/* 0x800DE414: EGSMemMalloc (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Static-chunk allocator: returns 0 for a zero size, asserts that the chunk is initialised (egsmem.c line 93), moves the gStaticChunkCurrent cursor down by the size rounded to a word, asserts it stays above gStaticChunk (line 100) and returns the new cursor. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void *EGSMemMalloc(int32_t size)
+{
+    extern uint32_t gStaticChunk;
+    extern const char SfEgsmemSourceFile[];
+    uint32_t cur = gStaticChunkCurrent;
+    uint32_t ptr;
+
+    if (size == 0)
+        return 0;
+    if (!cur)
+        EGSDebugAssert(1, 0, SfEgsmemSourceFile, 93);
+    ptr = cur - size;
+    ptr -= ptr & 3;
+    if (ptr < gStaticChunk)
+        EGSDebugAssert(1, 0, SfEgsmemSourceFile, 100);
+    gStaticChunkCurrent = ptr;
+    return (void *)ptr;
+}
+#endif
+
+/* 0x800C818C: EGSDisplayAddAnim (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Adds an animation to a display camera's anim list unless its model is hidden or it is already attached, records the camera id in the animation and returns 1 when added. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t EGSDisplayAddAnim(uint32_t display, uint32_t animation)
+{
+    typedef struct SfAaModel { uint8_t pad_00[40]; uint32_t flags; } SfAaModel;
+    typedef struct SfAaAnim { uint32_t node; uint8_t pad_04[4]; uint8_t flags; uint8_t pad_09[7]; SfAaModel *model; } SfAaAnim;
+    typedef struct SfAaCamera { uint8_t pad_00[20]; int32_t id; uint8_t pad_18[116]; uint32_t anims; } SfAaCamera;
+    SfAaCamera *camera = (SfAaCamera *)display;
+    SfAaAnim *anim = (SfAaAnim *)animation;
+
+    if (camera->id != 0)
+        return 0;
+    if (anim == 0)
+        return 1;
+    if (anim->node != 0)
+        return 0;
+    if ((anim->model->flags & 0x2400000) == 0x400000)
+        anim->flags |= 0x10;
+    anim->node = EGSListAdd(&camera->anims, (uint32_t)anim);
+    return 0;
+}
+#endif
+
+/* 0x80090CDC: sub_80090CDC (authored name; counterpart unnamed in both MAPs). Plays song 42 (or 43 on levels 5-8 for any id other than 36) at a copy of the player position through SysPlaySong, then queues sub_8008CF34 on the tick timer after 8 ticks. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void sub_80090CDC(int32_t id)
+{
+    typedef struct SfSpVec { int32_t w[4]; } SfSpVec;
+    typedef struct SfSpObj { uint8_t pad_00[12]; SfSpVec *pos; } SfSpObj;
+    extern void SysPlaySong(int32_t song, int32_t channel, int32_t first, SfSpVec *pos);
+    extern void sub_8008CF34(void);
+    extern int16_t gSysInfo;
+    SfSpVec pos = *((SfSpObj *)gObjPlayer)->pos;
+    int32_t song;
+    if (id == 36 || !(gSysInfo == 5 || gSysInfo == 6 || gSysInfo == 7 || gSysInfo == 8))
+        song = 42;
+    else
+        song = 43;
+    SysPlaySong(2, song, 0, &pos);
+    SysExeTickQueueTimer(sub_8008CF34, 8, 0);
+}
+#endif
+
+/* 0x8008B668: sub_8008B668 (authored name; counterpart unnamed in both MAPs). Formats the first weapon-name table entry into the shared buffer SfData_80121718 and returns the empty string, the ' shell' or ' bullet' suffix pointer, or the formatted buffer for item 20, by the two flag bytes. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+char *sub_8008B668(int16_t id, uint8_t named, uint8_t shell)
+{
+    extern int sprintf(char *buffer, const char *format, ...);
+    extern const char *SfWord_80116164;
+    extern char SfData_80121718[];
+    extern char SfData_8011637C[];
+    extern char *SfWord_8010DE68[];
+    extern char *SfWord_8011617C;
+    extern char *SfWord_80116188;
+    extern char SfEmptyString[];
+    char *s;
+
+    sprintf(SfData_80121718, SfWord_80116164, SfData_8011637C, SfWord_8010DE68[0]);
+    if (named) {
+        if (shell) {
+            if (id != 20)
+                s = SfWord_8011617C;
+            else
+                s = SfData_80121718;
+        } else {
+            s = SfWord_80116188;
+        }
+    } else {
+        s = SfEmptyString;
+    }
+    return s;
+}
+#endif
+
+/* 0x800C1234: sub_800C1234 (authored name; counterpart unnamed in both MAPs). Records the XA volume and pan in gLastXAVol/gLastXAPan, scales the volume to 60 percent capped at 127, converts it to left/right levels through sub_800C34C0 (mode 2) and applies them with SsSetSerialVol when either is non-zero. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void sub_800C1234(int32_t unused0, int32_t unused1, int16_t volume, int16_t pan)
+{
+    extern int16_t gLastXAVol;
+    extern int16_t gLastXAPan;
+    int16_t left;
+    int16_t right;
+    int32_t scaled;
+
+    gLastXAVol = volume;
+    gLastXAPan = pan;
+    scaled = volume * 60 / 100;
+    if (scaled > 127)
+        scaled = 127;
+    sub_800C34C0((int16_t)scaled, pan, &left, &right, 2);
+    if (left || right)
+        SsSetSerialVol(0, left, right);
+}
+#endif
+
+/* 0x80020578: GameCameraModeGetDefaultWatchOffset (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Copies the default watch offset vector (lead-table entry +16) for a camera mode, as GameCameraModeGetDefaultLeadOffset does for the lead offset. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void GameCameraModeGetDefaultWatchOffset(int32_t mode, void *out)
+{
+    typedef struct LeadVec {
+        int32_t x;
+        int32_t y;
+        int32_t z;
+        int32_t pad;
+    } LeadVec;
+    typedef struct LeadMode {
+        int32_t lead;
+        uint8_t opaque04[56];
+    } LeadMode;
+    typedef struct LeadEntry {
+        LeadVec lead_offset;
+        LeadVec watch_offset;
+        uint8_t opaque20[32];
+        int32_t distance;
+        uint8_t opaque44[100];
+    } LeadEntry;
+    LeadEntry *leads = (LeadEntry *)(uintptr_t)*(uint32_t *)&sf_game_camera_control.unknown_70[0];
+    LeadMode *modes = (LeadMode *)(uintptr_t)*(uint32_t *)&sf_game_camera_control.unknown_70[4];
+    *(LeadVec *)out = leads[modes[mode].lead].watch_offset;
+}
+#endif
+
+/* 0x800205E0: GameCameraModeGetDefaultDistance (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Stores the default distance word (lead-table entry +64) for a camera mode. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void GameCameraModeGetDefaultDistance(int32_t mode, int32_t *out)
+{
+    typedef struct LeadVec {
+        int32_t x;
+        int32_t y;
+        int32_t z;
+        int32_t pad;
+    } LeadVec;
+    typedef struct LeadMode {
+        int32_t lead;
+        uint8_t opaque04[56];
+    } LeadMode;
+    typedef struct LeadEntry {
+        LeadVec lead_offset;
+        LeadVec watch_offset;
+        uint8_t opaque20[32];
+        int32_t distance;
+        uint8_t opaque44[100];
+    } LeadEntry;
+    LeadEntry *leads = (LeadEntry *)(uintptr_t)*(uint32_t *)&sf_game_camera_control.unknown_70[0];
+    LeadMode *modes = (LeadMode *)(uintptr_t)*(uint32_t *)&sf_game_camera_control.unknown_70[4];
+    *out = leads[modes[mode].lead].distance;
+}
+#endif
+
+/* 0x80087DA0: sub_80087DA0 (authored name; counterpart unnamed in both MAPs). Initialises the 30-entry collision fake-face pool that follows mCollisionFakeFacePool: links each face to its four zeroed vertices, its zeroed normal and its cleared flag byte, then calls CollisionClearFakeFaces. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void sub_80087DA0(void)
+{
+    typedef struct FakeVert {
+        int16_t x;
+        int16_t y;
+        int16_t z;
+        int16_t pad;
+    } FakeVert;
+    typedef struct FakeFace {
+        int32_t unk00;
+        int32_t unk04;
+        int32_t unk08;
+        uint8_t *flag;
+        FakeVert *normal;
+        FakeVert normal_data;
+        FakeVert *verts[4];
+    } FakeFace;
+    typedef struct FakeFacePool {
+        FakeFace faces[30];
+        FakeVert verts[30][4];
+    } FakeFacePool;
+    extern FakeFacePool SfData_8012CD3C;
+    extern uint8_t SfData_8012D624[30];
+    extern void CollisionClearFakeFaces(void);
+    FakeFace *face;
+    int32_t i;
+    int32_t j;
+
+    for (i = 0; i < 30; i++) {
+        face = &SfData_8012CD3C.faces[i];
+        face->unk08 = 0;
+        for (j = 0; j < 4; j++) {
+            face->verts[j] = &SfData_8012CD3C.verts[i][j];
+            ((FakeVert *)SfData_8012CD3C.verts + i * 4)[j].x = 0;
+            ((FakeVert *)SfData_8012CD3C.verts + i * 4)[j].y = 0;
+            ((FakeVert *)SfData_8012CD3C.verts + i * 4)[j].z = 0;
+        }
+        face->normal = &face->normal_data;
+        face->normal_data.x = 0;
+        face->normal_data.y = 0;
+        face->normal_data.z = 0;
+        face->flag = &SfData_8012D624[i];
+        SfData_8012D624[i] = 0;
+        face->unk00 = 0;
+        face->unk04 = 0;
+    }
+    CollisionClearFakeFaces();
+}
+#endif
