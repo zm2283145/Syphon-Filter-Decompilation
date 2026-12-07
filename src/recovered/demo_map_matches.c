@@ -1629,3 +1629,487 @@ void InitStreamRequests(void)
     }
 }
 #endif
+
+/* 0x800638E4: NPCDoShootingSchedule (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Round-robins one NPC per tick through the shooting schedule: advances the shared shoot index over the NPC list and lets the next armed, aware NPC with a live target take its shot. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void NPCDoShootingSchedule(void)
+{
+    typedef struct SfDssInfo { int32_t model; uint8_t pad04[48]; uint8_t *runtime; uint8_t pad38[20]; } SfDssInfo;
+    typedef struct SfDssModel { int16_t type; uint8_t pad02[18]; } SfDssModel;
+    extern SfDssInfo *sfDssInfos __asm__("gameObjectsInfo");
+    extern SfDssModel *sfDssModels __asm__("gameObjectsModelInfo");
+    extern int16_t SfNpcShootIndex;
+    extern int16_t SfNpcStrafeGobjId;
+    extern int32_t npcList[];
+    extern void NPCTakeShot(uint8_t *obj, int32_t target);
+    int32_t i;
+    int32_t id;
+    uint8_t *obj;
+    uint8_t *npc;
+    uint32_t flags;
+
+    for (i = 5; i != -1; i--) {
+        SfNpcShootIndex++;
+        if (SfNpcShootIndex >= 6) {
+            SfNpcShootIndex = 0;
+        }
+        id = npcList[SfNpcShootIndex];
+        if (id < 0) {
+            continue;
+        }
+        if (id != 666 && sfDssModels[sfDssInfos[id].model].type == 3) {
+            continue;
+        }
+        obj = sfDssInfos[id].runtime;
+        if (*(int16_t *)(*(uint8_t **)(obj + 24) + 8) == -1) {
+            continue;
+        }
+        npc = *(uint8_t **)(obj + 28);
+        flags = *(uint32_t *)(npc + 32);
+        if (npc[65] && (flags & 0x2000) && (!(flags & 0x1000) || *(int16_t *)(obj + 2) == SfNpcStrafeGobjId)
+            && (*(uint32_t *)(*(uint8_t **)(obj + 12) + 404) & 0x100000) && *(int32_t *)(npc + 60) == 0) {
+            NPCTakeShot(obj, *(int16_t *)(npc + 44));
+        }
+        return;
+    }
+}
+#endif
+
+/* 0x8005898C: NPCPutFireOnNPCShow (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Sets an NPC on fire: attaches the NPC fire particle show at a body bone, flags the NPC as burning and handles the taser and player-offset special cases. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void NPCPutFireOnNPCShow(int32_t id)
+{
+    typedef struct SfPfVec { int32_t vx; int32_t vy; int32_t vz; } SfPfVec;
+    typedef struct SfPfInfo { uint8_t pad00[52]; uint8_t *runtime; uint8_t pad38[20]; } SfPfInfo;
+    extern SfPfInfo *sfPfInfos __asm__("gameObjectsInfo");
+    extern int32_t gPlayerOffset;
+    extern uint8_t bone[][4];
+    extern int16_t sfPfTaserId __asm__("gTaserGobjID");
+    extern void ParticleNPCFireShow(int16_t id, SfPfVec *pos, int32_t size);
+    extern void CASRequestAction(int32_t id, int32_t action);
+    SfPfVec pos;
+    int32_t size;
+    int32_t i;
+    uint8_t *obj = sfPfInfos[id].runtime;
+    uint8_t *npc;
+
+    if (*(int16_t *)(*(uint8_t **)(obj + 24) + 8) <= 0) {
+        return;
+    }
+    if (id != gPlayerOffset && !(*(uint32_t *)(*(uint8_t **)(obj + 28) + 32) & 0x200)) {
+        return;
+    }
+    for (i = 0; i < 4; i++) {
+        size = 1024;
+        if (!(i & 1)) {
+            size = 512;
+        }
+        pos.vx = *(int32_t *)((*(uint8_t ***)(*(uint8_t **)(obj + 8) + 24))[bone[i][0]] + 20);
+        pos.vy = *(int32_t *)((*(uint8_t ***)(*(uint8_t **)(obj + 8) + 24))[bone[i][0]] + 24);
+        pos.vz = *(int32_t *)((*(uint8_t ***)(*(uint8_t **)(obj + 8) + 24))[bone[i][0]] + 28);
+        pos.vy = -pos.vy;
+        ParticleNPCFireShow(*(uint16_t *)(obj + 2) | (i << 12), &pos, size);
+    }
+    npc = *(uint8_t **)(obj + 28);
+    if (npc != 0) {
+        *(uint32_t *)(npc + 32) |= 4;
+        if (*(int16_t *)(obj + 2) != sfPfTaserId) {
+            CASRequestAction(*(int16_t *)(obj + 2), 80);
+        }
+    }
+}
+#endif
+
+/* 0x80059FCC: NPCSetAwarenessLevel (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Raises an NPC's awareness level unless the player is invisible: records the sighting, fires the combat callback, releases kneeling and plays a random alert XA line when going to full alert. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void NPCSetAwarenessLevel(uint8_t *obj, int32_t level, int32_t unused, int32_t notify)
+{
+    extern uint8_t npcPCInvisibleFlag;
+    extern void (*sfSalCallback)(int32_t id) __asm__("sf_npc_combat_callback_word");
+    extern uint8_t sfSalNumActive __asm__("SfByte_80116988");
+    extern int16_t gSysInfo[];
+    extern void NPCRecordPlayerSighting(uint8_t *obj);
+    extern int32_t npcRequestKneelRelease(uint8_t *gobj);
+    extern void npcRequestKneel(uint8_t *obj);
+    extern void NPCPlayRandXA(uint8_t *obj, int32_t kind);
+    extern int rand(void);
+    uint8_t *npc = *(uint8_t **)(obj + 28);
+    uint32_t flags = *(uint32_t *)(npc + 32);
+
+    if ((*(int16_t *)(*(uint8_t **)(obj + 24) + 8) <= 0 || !(flags & 8)) && !npcPCInvisibleFlag) {
+        if (gSysInfo[0] == 5 && npc[82] == 4) {
+            level = 2;
+        }
+        NPCRecordPlayerSighting(obj);
+        if (level != npc[72]) {
+            if (notify && level == 2 && sfSalCallback != 0) {
+                sfSalCallback(*(int16_t *)(obj + 2));
+            }
+            if (level != npc[72]) {
+                if (level == 2 || (flags & 1)) {
+                    npc[72] = 2;
+                    npcRequestKneelRelease(obj);
+                    if ((sfSalNumActive >= 2 && !(rand() & 3)) || (*(uint8_t **)(obj + 28))[82] >= 3) {
+                        if (*(uint32_t *)(npc + 32) & 0x100) {
+                            if (npc[82] != 9) {
+                                NPCPlayRandXA(obj, 4);
+                            }
+                        } else {
+                            NPCPlayRandXA(obj, 3);
+                        }
+                    }
+                } else {
+                    npc[72] = 1;
+                    npcRequestKneel(obj);
+                }
+            }
+        }
+    }
+}
+#endif
+
+/* 0x80059CF4: NPCPickNextPoint (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Chooses the next path point for an NPC: follows the first link when unaware (or for type-2 models), otherwise picks via NPCPointIQ, or randomly when the path-flag bit is set (with the retail type-6 point distance test), then records the previous point. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t NPCPickNextPoint(uint8_t *obj, uint8_t *path, int32_t cur)
+{
+    extern uint8_t *sfPnpInfos __asm__("gameObjectsInfo");
+    extern uint8_t *sfPnpModels __asm__("gameObjectsModelInfo");
+    extern int16_t SfInt16_80116A22;
+    extern int32_t sfPnpPointIQ(uint8_t *obj, uint8_t *path) __asm__("NPCPointIQ");
+    extern int32_t sfPnpRandom(uint8_t *path, int32_t cur, int32_t exclude) __asm__("NPCPickRandomPoint");
+    uint8_t *npc = *(uint8_t **)(obj + 28);
+    int32_t next = -1;
+    int32_t link;
+    uint32_t kind;
+    int16_t id;
+
+    if (npc[72] == 0
+        || ((id = *(int16_t *)(obj + 2)) != 666
+            && *(int16_t *)(sfPnpModels + *(int32_t *)(sfPnpInfos + id * 76) * 20) == 2)) {
+        link = *(int8_t *)(path + cur * 12 + 8);
+        kind = (*(uint16_t *)(path + link * 12 + 6) & 0xF00) >> 8;
+        if (link >= 0 && kind != 1 && kind != 7) {
+            next = link;
+        }
+    } else if (!(*(uint32_t *)(npc + 32) & 0x20000000)) {
+        next = sfPnpPointIQ(obj, path);
+    } else {
+        if (((*(uint16_t *)(path + cur * 12 + 6) & 0xF00) >> 8) == 6
+            && (int32_t)(*(uint32_t *)(*(uint8_t **)(obj + 20) + 212) & 0xFFFF3FFF) < SfInt16_80116A22 - 409) {
+            *(uint32_t *)(*(uint8_t **)(obj + 28) + 32) |= 0x80000;
+            npc[65] = 0;
+            next = sfPnpRandom(path, cur, -1);
+        } else {
+            next = sfPnpRandom(path, cur, npc[68]);
+        }
+    }
+    if (next >= 0) {
+        if (npc[67] != next) {
+            npc[68] = npc[67];
+            npc[67] = next;
+            npc[73] = 0xFF;
+            return 1;
+        }
+        return 0;
+    }
+    return 0;
+}
+#endif
+
+/* 0x80050258: ParticleNPCFireShow (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Spawns the burning-NPC explosion particle group tinted for taser or fire and seeded from the NPC's animation frame; retail frees the next live particle group when the pool is exhausted for the player. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void ParticleNPCFireShow(int32_t id, int32_t a1, int32_t a2)
+{
+    typedef struct SfNfsGroup { uint8_t pad00[30]; int16_t head; uint8_t pad20[20]; } SfNfsGroup;
+    typedef struct SfNfsParticle { uint8_t pad00[36]; int16_t state; uint8_t pad26[66]; } SfNfsParticle;
+    extern uint8_t *sfNfsInfos __asm__("gameObjectsInfo");
+    extern int32_t sfNfsPlayer __asm__("gPlayerOffset");
+    extern int16_t sfNfsTaser __asm__("gTaserGobjID");
+    extern int32_t sfNfsSmokeSize __asm__("gParticleSmokeSize");
+    extern int32_t sfNfsGroupCount __asm__("SfParticleGroupCount");
+    extern int16_t sfNfsGroupNext __asm__("SfHalf_801166FC");
+    extern SfNfsGroup *sfNfsGroups __asm__("group");
+    extern SfNfsParticle sfNfsPool[] __asm__("SfParticlePool");
+    extern void sfNfsInitLife(int32_t life, int32_t color) __asm__("ParticleInitLifeColorNoInfrared");
+    extern uint8_t *sfNfsExplosion(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6) __asm__("iParticleExplosion");
+    extern int32_t sfNfsAnimFrame(void *anim) __asm__("sub_800D0028");
+    extern void sfNfsGroupFree(void *grp) __asm__("ParticleGroupFree");
+    extern int rand(void);
+    int32_t obj = id & 0xFFF;
+    int32_t taser = obj == sfNfsTaser;
+    uint8_t *g;
+    uint8_t *gobj;
+    void *anim;
+    SfNfsGroup *grp;
+    int32_t i;
+    int32_t j;
+    int32_t head;
+
+    sfNfsInitLife(16, 0x808080);
+    sfNfsSmokeSize = 16;
+    g = sfNfsExplosion(-1, a1, 2, taser, (int16_t)(id | 0x4000), a2, 0);
+    if (g != 0) {
+        gobj = *(uint8_t **)(sfNfsInfos + obj * 76 + 52);
+        *(uint32_t *)g = taser == 1 ? 0x80FF0000 : 0x8000FF00;
+        g[39] = rand() & 0xF;
+        anim = *(void **)(gobj + 8);
+        if (anim != 0) {
+            g[38] = sfNfsAnimFrame(anim) + 15;
+        }
+    } else if (obj == sfNfsPlayer) {
+        j = sfNfsGroupNext;
+        for (i = 0; i < sfNfsGroupCount; i++) {
+            j++;
+            if (j >= sfNfsGroupCount) {
+                j = 1;
+            }
+            grp = &sfNfsGroups[j];
+            head = grp->head;
+            if (head >= 0 && sfNfsPool[head].state != -0x8000) {
+                sfNfsGroupFree(grp);
+                return;
+            }
+        }
+    }
+}
+#endif
+
+/* 0x8006B618: SysInitMenuSoundBank (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Loads the in-game XA header and the BEEPSX VAB header/body through the shared sound file-name buffer, registers them and waits for the VAB transfer, then restores the heap. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void SysInitMenuSoundBank(void)
+{
+    typedef struct SfImsName { char text[20]; } SfImsName;
+    extern SfImsName SfSoundFileName;
+    extern SfImsName SfSoundFileIngameXH;
+    extern SfImsName SfSoundFileBeepVH;
+    extern SfImsName SfSoundFileBeepVB;
+    extern int32_t SfVabHandleMenu;
+    extern int32_t sfImsXA __asm__("SfWord_801167F8");
+    extern int32_t sfImsLoad(void *name, void **out, int32_t flags) __asm__("SysLoadData");
+    extern int32_t sfImsRegisterXA(void *xh) __asm__("SoundRegisterXA");
+    extern int32_t sfImsRegisterVAB(void *vh, void *vb) __asm__("sub_800BED04");
+    extern int16_t sfImsVABComplete(void) __asm__("SoundRegisterVABComplete");
+    extern void sfImsSetupAllLoaded(int32_t a, int32_t b) __asm__("sub_800BF2A0");
+    extern void *sfImsGetHeap(void) __asm__("EGSMemGetHeap");
+    extern void sfImsSetHeap(void *heap) __asm__("EGSMemSetHeap");
+    void *xh;
+    void *vh;
+    void *vb;
+    void *heap;
+
+    SfSoundFileName = SfSoundFileIngameXH;
+    sfImsLoad(&SfSoundFileName, &xh, 0);
+    sfImsXA = sfImsRegisterXA(xh);
+    SfSoundFileName = SfSoundFileBeepVH;
+    sfImsLoad(&SfSoundFileName, &vh, 0);
+    heap = sfImsGetHeap();
+    SfSoundFileName = SfSoundFileBeepVB;
+    sfImsLoad(&SfSoundFileName, &vb, 0);
+    if (vb != 0 && vh != 0) {
+        SfVabHandleMenu = sfImsRegisterVAB(vh, vb);
+        while (!sfImsVABComplete()) {
+        }
+    }
+    sfImsSetupAllLoaded(3, 5);
+    sfImsSetHeap(heap);
+}
+#endif
+
+/* 0x8005EEA4: NPCFindGeneratorPath (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Picks a spawn path for an NPC generator: bails out if an unblocked path start is too far from the player, then walks the paths from a random start, skipping the near one and any already used by a live generated NPC. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t NPCFindGeneratorPath(int32_t idx)
+{
+    typedef struct SfFgpVec { int32_t x; int32_t y; int32_t z; } SfFgpVec;
+    typedef struct SfFgpInfo { uint8_t pad00[44]; int16_t *path; uint8_t pad30[4]; uint8_t *runtime; uint8_t pad38[20]; } SfFgpInfo;
+    extern SfFgpInfo *sfFgpInfos __asm__("gameObjectsInfo");
+    extern uint8_t *sfFgpGens __asm__("generatorInfo");
+    extern int16_t sfFgpFirst __asm__("SfHalf_801168C4");
+    extern int32_t sfFgpPcPos[] __asm__("pcPos");
+    extern void sfFgpDistance(SfFgpVec *a, void *b, int32_t *out) __asm__("EGSGeometry_GetFuzzyDistancePoint2Point");
+    extern int rand(void);
+    uint8_t *gen = sfFgpGens + idx * 16;
+    int32_t n = gen[4];
+    int32_t skip = -1;
+    int32_t start;
+    int32_t i;
+    int32_t j;
+    int32_t p;
+    int16_t *path;
+    SfFgpInfo *info;
+    SfFgpVec pos;
+    int32_t dist;
+
+    for (i = 0; i < n; i++) {
+        path = (*(int16_t ***)(gen + 8))[i];
+        if (((int8_t *)path)[8] <= 0 && ((int8_t *)path)[9] <= 0 && ((int8_t *)path)[10] <= 0) {
+            pos.x = path[0];
+            pos.y = path[1];
+            pos.z = path[2];
+            sfFgpDistance(&pos, sfFgpPcPos, &dist);
+            if (dist >= 2241) {
+                return -1;
+            }
+            skip = i;
+        }
+    }
+    start = rand() % n;
+    for (i = 0; i < n; i++) {
+        p = i + start;
+        if (p >= n) {
+            p -= n;
+        }
+        if (p != skip) {
+            path = (*(int16_t ***)(gen + 8))[p];
+            for (j = 0; j < 5; j++) {
+                if (*(int16_t *)(*(uint8_t **)(sfFgpInfos[sfFgpFirst + j].runtime + 24) + 8) > 0
+                    && sfFgpInfos[sfFgpFirst + j].path == path) {
+                    p = -1;
+                }
+            }
+            if (p >= 0) {
+                return p;
+            }
+        }
+    }
+    return -1;
+}
+#endif
+
+/* 0x800CC47C: FinalizePointSources (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Finalizes the point light sources for the frame: binds each source to its animation frame, positions and sizes it from the collision radius, takes the model colour and offsets it along the model's facing, then terminates the list. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void FinalizePointSources(void)
+{
+    typedef struct SfFpsFrame { uint8_t pad00[20]; int32_t t[3]; } SfFpsFrame;
+    typedef struct SfFpsModel { uint8_t pad00[28]; int32_t color; } SfFpsModel;
+    typedef struct SfFpsAnim {
+        uint8_t pad00[10]; uint8_t flags; uint8_t pad0B;
+        SfFpsFrame *frame; SfFpsModel *model; uint8_t pad14[4];
+        int16_t **matrix; uint8_t pad1C[12]; int32_t unk28;
+    } SfFpsAnim;
+    typedef struct SfFpsSource {
+        uint8_t pad00[4]; SfFpsFrame *frame; SfFpsAnim *anim; int32_t color;
+        int16_t pos[3]; int16_t radius; int32_t count; int32_t sum[3]; SfFpsAnim *anim2;
+    } SfFpsSource;
+    typedef struct SfFpsVec { int32_t vx; int32_t vy; int32_t vz; int32_t pad; } SfFpsVec;
+    extern SfFpsSource sfFpsArray[] __asm__("gPointSourceArray");
+    extern int32_t sfFpsCount __asm__("gPointSourceCount");
+    extern int32_t sfFpsCollideXZ __asm__("gCollideXZ");
+    extern void sfFpsInitFaceList(void) __asm__("EGSFastInitFaceList");
+    SfFpsVec v;
+    SfFpsSource *ps;
+    SfFpsAnim *a2;
+    SfFpsAnim *a;
+    int32_t *t;
+    int32_t i;
+
+    for (i = 0; i < sfFpsCount; i++) {
+        ps = &sfFpsArray[i];
+        a2 = ps->anim2;
+        a = ps->anim;
+        if (i != 1 && a2 == 0) {
+            continue;
+        }
+        if (i == 1) {
+            t = a->frame->t;
+            a->unk28 = 0;
+            a->flags |= 2;
+            ps->frame = a->frame;
+        } else {
+            t = a2->frame->t;
+            a2->unk28 = 0;
+            a2->flags |= 2;
+            ps->frame = a2->frame;
+        }
+        ps->color = 0;
+        ps->pos[0] = t[0];
+        ps->pos[1] = t[1] + ((i != 0) ? 0x80 : 0x28);
+        ps->pos[2] = t[2];
+        ps->count = 0;
+        ps->sum[2] = 0;
+        ps->sum[1] = 0;
+        ps->sum[0] = 0;
+        if (i != 1) {
+            ps->radius = sfFpsCollideXZ;
+            if (i != 0) {
+                ps->radius = sfFpsCollideXZ - 0x8C;
+            }
+        } else {
+            ps->radius = sfFpsCollideXZ + 0x40;
+        }
+        if (a2 != 0 && (a2->flags & 0x10)) {
+            ps->color = a2->model->color;
+            if (i != 0) {
+                v.vx = (*a2->matrix)[2];
+                v.vy = (*a2->matrix)[5];
+                v.vz = (*a2->matrix)[8];
+                v.vy = -v.vy;
+                ps->pos[0] -= v.vx >> 5;
+                ps->pos[2] -= v.vz >> 5;
+            }
+        }
+    }
+    sfFpsArray[sfFpsCount].frame = 0;
+    sfFpsInitFaceList();
+}
+#endif
+
+/* 0x800243FC: PlayerFootCB (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Footstep callback: plays the floor-material footstep sound for the player (or a half-volume variant for flagged NPCs), triggers the overlay foot splash and registers footprints when enabled. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void PlayerFootCB(int16_t id, int32_t arg1, int32_t arg2, uint8_t right)
+{
+    typedef struct SfPfcPos { int32_t w[4]; } SfPfcPos;
+    extern uint8_t *sfPfcInfos __asm__("gameObjectsInfo");
+    extern int32_t sfPfcPlayer __asm__("gPlayerOffset");
+    extern int32_t sfPfcFootFx __asm__("mFootFx");
+    extern uint8_t sfPfcFootstep[] __asm__("gSoundFootstep");
+    extern void sfPfcSplash(int32_t right) __asm__("SfOvlEntry_80148804");
+    extern void sfPfcPlaySong(int32_t a, int32_t snd, void *gobj, int32_t d) __asm__("SysPlaySong");
+    extern void sfPfcGetVolPan(int32_t a, int32_t snd, void *gobj, int16_t *vol, int16_t *pan) __asm__("SysSoundGetSongVolPan");
+    extern void sfPfcPlayVolPan(int32_t a, int32_t snd, int32_t vol, int32_t pan) __asm__("sub_8006C0E8");
+    extern void *sfPfcFootTex(int32_t left) __asm__("SpriteFootFxTextureGet");
+    extern void sfPfcFootprint(void *frame, void *tex, SfPfcPos *pos) __asm__("EGSDisplayRegisterFootprint");
+    uint8_t *gobj = *(uint8_t **)(sfPfcInfos + id * 76 + 52);
+    uint32_t *floor;
+    uint32_t flags;
+    int32_t snd;
+    int32_t r;
+
+    if (id == sfPfcPlayer) {
+        if (!(**(uint32_t **)(gobj + 16) & 0x100000)) {
+            floor = *(uint32_t **)(*(uint8_t **)(*(uint8_t **)(gobj + 12) + 416) + 60);
+            if (floor != 0) {
+                sfPfcPlaySong(0, sfPfcFootstep[*(uint8_t *)(floor[1] - (floor[0] == 4 ? 2 : 13)) & 0x1F] + (right != 0), gobj, 0);
+            }
+        }
+        if (sfPfcFootFx == 1) {
+            sfPfcSplash(right);
+        }
+    } else {
+        flags = **(uint32_t **)(gobj + 16);
+        if (!(flags & 0x100000)) {
+            r = right != 0;
+            snd = sfPfcFootstep[0] + r;
+            if (flags & 4) {
+                int16_t vol;
+                int16_t pan;
+
+                sfPfcGetVolPan(0, snd, gobj, &vol, &pan);
+                vol >>= 1;
+                sfPfcPlayVolPan(0, snd, vol, pan);
+            } else {
+                sfPfcPlaySong(0, snd, gobj, 0);
+            }
+        }
+    }
+    if (sfPfcFootFx == 2) {
+        void *frame;
+        void *tex;
+        SfPfcPos pos;
+
+        frame = *(void **)(*(uint8_t **)(*(uint8_t **)(gobj + 8) + 24) + (right ? 28 : 4));
+        tex = sfPfcFootTex(right == 0);
+        pos = *(SfPfcPos *)(*(uint8_t **)(gobj + 12) + 336);
+        sfPfcFootprint(frame, tex, &pos);
+    }
+}
+#endif

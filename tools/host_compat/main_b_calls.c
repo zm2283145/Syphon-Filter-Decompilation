@@ -1068,3 +1068,13 @@ void SysSoundPlayQueuedXA(int32_t a0, int32_t a1)
     args[1] = (uint32_t)(uintptr_t)a1;
     (void)sf_draft_call(0x8006CA74u, 2u, args);
 }
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+void NPCSetAwarenessLevel(uint8_t *npc, int32_t level, int32_t mode, int32_t force)
+{
+    uint32_t args[4];
+    args[0] = (uint32_t)(uintptr_t)npc;
+    args[1] = (uint32_t)level;
+    args[2] = (uint32_t)mode;
+    args[3] = (uint32_t)force;
+    (void)sf_draft_call(0x80059FCCu, 4u, args);
+}

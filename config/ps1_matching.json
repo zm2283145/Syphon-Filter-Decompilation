@@ -13350,6 +13350,124 @@
         "--dont-force-G0",
         "--absolute-externs=gTextureCache,SfStreamRequests"
       ]
+    },
+    {
+      "name": "NPCDoShootingSchedule",
+      "address": "0x800638E4",
+      "size": 392,
+      "prototype": "0x800638C8",
+      "target_sha256": "3a6d2551470cb3f92a5dcc8ef4ad4847d790dba61ef9f51143f001a9a99151f1",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo"
+      ]
+    },
+    {
+      "name": "NPCPutFireOnNPCShow",
+      "address": "0x8005898C",
+      "size": 412,
+      "prototype": "0x80059E1C",
+      "target_sha256": "316b01cb77d2d124a15c66da420c370df14dba3f10bb64994113c7f8737eda25",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerOffset,bone,gTaserGobjID"
+      ]
+    },
+    {
+      "name": "NPCSetAwarenessLevel",
+      "address": "0x80059FCC",
+      "size": 432,
+      "prototype": "0x8005B2F4",
+      "target_sha256": "f2871c9422faf5261a8c9686a3df6df5faa7ada135628115eb6adf94858cbb45",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSysInfo"
+      ]
+    },
+    {
+      "name": "NPCPickNextPoint",
+      "address": "0x80059CF4",
+      "size": 460,
+      "prototype": "0x8005B0BC",
+      "target_sha256": "1d3e7972b1cb5c5b801ad527d825587848e09b6a28a123647113c59c101d732d",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo"
+      ]
+    },
+    {
+      "name": "ParticleNPCFireShow",
+      "address": "0x80050258",
+      "size": 468,
+      "prototype": "0x80050D20",
+      "target_sha256": "44d1d1545822462430f753649103e6b9ee570bd7769912e7a92bac1d8df9d67a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerOffset,gTaserGobjID,SfParticlePool"
+      ]
+    },
+    {
+      "name": "SysInitMenuSoundBank",
+      "address": "0x8006B618",
+      "size": 468,
+      "prototype": "0x8006A394",
+      "target_sha256": "733a2c728865cfdccf5af539de037bb93cc651c5702fb3a198af0c0d827395f6",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfSoundFileName,SfSoundFileIngameXH,SfSoundFileBeepVH,SfSoundFileBeepVB,SfVabHandleMenu"
+      ]
+    },
+    {
+      "name": "NPCFindGeneratorPath",
+      "address": "0x8005EEA4",
+      "size": 492,
+      "prototype": "0x8005FD1C",
+      "target_sha256": "37fc6a44dcd7871678119d101786945b018651734d63e5193bbf52d89f62e115",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gameObjectsInfo,generatorInfo,pcPos"
+      ]
+    },
+    {
+      "name": "FinalizePointSources",
+      "address": "0x800CC47C",
+      "size": 508,
+      "prototype": "0x800C6C34",
+      "target_sha256": "5c583de91d947af9a2c21e5a2a503e9493861271cbb2b7b1f45c2dc92e27c6a1",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gPointSourceArray"
+      ]
+    },
+    {
+      "name": "PlayerFootCB",
+      "address": "0x800243FC",
+      "size": 520,
+      "prototype": "0x8002638C",
+      "target_sha256": "ba0e53af976da1a48d150af8c1da1e7b4ea06309614093ff160ebd71425b4ad3",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerOffset,gSoundFootstep,SfOvlEntry_80148804"
+      ]
     }
   ],
   "external_functions": [
@@ -15633,6 +15751,18 @@
     {
       "name": "PlayXADirect",
       "address": "0x800C04A4"
+    },
+    {
+      "name": "NPCTakeShot",
+      "address": "0x800630C0"
+    },
+    {
+      "name": "NPCPlayRandXA",
+      "address": "0x80056740"
+    },
+    {
+      "name": "sub_800BF2A0",
+      "address": "0x800BF2A0"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -22570,6 +22700,78 @@
       "address": "0x8011775C",
       "size": 2804,
       "identity_evidence": "Authored name; second system message queue (follows SfSysMessageQueue) cleared by SysFlushMsgQueue",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfNpcShootIndex",
+      "address": "0x80116A4A",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Authored name; round-robin NPC shoot index advanced by NPCDoShootingSchedule",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "npcPCInvisibleFlag",
+      "address": "0x80115FF0",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Prototype and demo SIPHON.MAP name; player-invisible byte tested by NPCSetAwarenessLevel",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfInt16_80116A22",
+      "address": "0x80116A22",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Authored name; signed halfword distance threshold read by NPCPickNextPoint",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfSoundFileName",
+      "address": "0x8001218C",
+      "size": 20,
+      "access_width": 1,
+      "identity_evidence": "Authored name; 20-byte sound file-name buffer that SysInitMenuSoundBank overwrites before each SysLoadData",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfSoundFileIngameXH",
+      "address": "0x800121A0",
+      "size": 20,
+      "access_width": 1,
+      "identity_evidence": "Authored name; 20-byte in-game XA header file name copied by SysInitMenuSoundBank",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfSoundFileBeepVH",
+      "address": "0x800121B4",
+      "size": 20,
+      "access_width": 1,
+      "identity_evidence": "Authored name; 20-byte BEEPSX VAB header file name copied by SysInitMenuSoundBank",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfSoundFileBeepVB",
+      "address": "0x800121C8",
+      "size": 20,
+      "access_width": 1,
+      "identity_evidence": "Authored name; 20-byte BEEPSX VAB body file name copied by SysInitMenuSoundBank",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfVabHandleMenu",
+      "address": "0x8011E8B4",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored name; VAB handle stored by SysInitMenuSoundBank (prototype stores into a bank-handle table slot 5)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfOvlEntry_80148804",
+      "address": "0x80148804",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored name; overlay code outside the main text called by PlayerFootCB when foot effects mode is 1 (prototype and demo MAP name ParticleFootSplash, overlay-resident in the demo MAP too), bound as a symbol (as SfOvlEntry_8014EDBC)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

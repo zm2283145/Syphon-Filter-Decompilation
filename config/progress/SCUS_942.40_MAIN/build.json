@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "339a6382fb60759c284b89fa992159c44690e5e44893d3b1cd87383be37b3038",
+  "source_digest": "79decf848c351f60c6ee019ec9f3ea9791ac2ebb1eccf727af30a91583c929bd",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -19295,12 +19295,157 @@
       "compiled_size": 88,
       "compiled_sha256": "874886a8fb3c2986f62632fe1483114ba79086313185f83ce64f9d962a97a4bf",
       "exact": true
+    },
+    {
+      "name": "NPCDoShootingSchedule",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo"
+      ],
+      "address": "0x800638E4",
+      "target_size": 392,
+      "compiled_size": 392,
+      "compiled_sha256": "3a6d2551470cb3f92a5dcc8ef4ad4847d790dba61ef9f51143f001a9a99151f1",
+      "exact": true
+    },
+    {
+      "name": "NPCPutFireOnNPCShow",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerOffset,bone,gTaserGobjID"
+      ],
+      "address": "0x8005898C",
+      "target_size": 412,
+      "compiled_size": 412,
+      "compiled_sha256": "316b01cb77d2d124a15c66da420c370df14dba3f10bb64994113c7f8737eda25",
+      "exact": true
+    },
+    {
+      "name": "NPCSetAwarenessLevel",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSysInfo"
+      ],
+      "address": "0x80059FCC",
+      "target_size": 432,
+      "compiled_size": 432,
+      "compiled_sha256": "f2871c9422faf5261a8c9686a3df6df5faa7ada135628115eb6adf94858cbb45",
+      "exact": true
+    },
+    {
+      "name": "NPCPickNextPoint",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo"
+      ],
+      "address": "0x80059CF4",
+      "target_size": 460,
+      "compiled_size": 460,
+      "compiled_sha256": "1d3e7972b1cb5c5b801ad527d825587848e09b6a28a123647113c59c101d732d",
+      "exact": true
+    },
+    {
+      "name": "ParticleNPCFireShow",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerOffset,gTaserGobjID,SfParticlePool"
+      ],
+      "address": "0x80050258",
+      "target_size": 468,
+      "compiled_size": 468,
+      "compiled_sha256": "44d1d1545822462430f753649103e6b9ee570bd7769912e7a92bac1d8df9d67a",
+      "exact": true
+    },
+    {
+      "name": "SysInitMenuSoundBank",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfSoundFileName,SfSoundFileIngameXH,SfSoundFileBeepVH,SfSoundFileBeepVB,SfVabHandleMenu"
+      ],
+      "address": "0x8006B618",
+      "target_size": 468,
+      "compiled_size": 468,
+      "compiled_sha256": "733a2c728865cfdccf5af539de037bb93cc651c5702fb3a198af0c0d827395f6",
+      "exact": true
+    },
+    {
+      "name": "NPCFindGeneratorPath",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gameObjectsInfo,generatorInfo,pcPos"
+      ],
+      "address": "0x8005EEA4",
+      "target_size": 492,
+      "compiled_size": 492,
+      "compiled_sha256": "37fc6a44dcd7871678119d101786945b018651734d63e5193bbf52d89f62e115",
+      "exact": true
+    },
+    {
+      "name": "FinalizePointSources",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gPointSourceArray"
+      ],
+      "address": "0x800CC47C",
+      "target_size": 508,
+      "compiled_size": 508,
+      "compiled_sha256": "5c583de91d947af9a2c21e5a2a503e9493861271cbb2b7b1f45c2dc92e27c6a1",
+      "exact": true
+    },
+    {
+      "name": "PlayerFootCB",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerOffset,gSoundFootstep,SfOvlEntry_80148804"
+      ],
+      "address": "0x800243FC",
+      "target_size": 520,
+      "compiled_size": 520,
+      "compiled_sha256": "ba0e53af976da1a48d150af8c1da1e7b4ea06309614093ff160ebd71425b4ad3",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "339a6382fb60759c284b89fa992159c44690e5e44893d3b1cd87383be37b3038",
+    "source_digest": "79decf848c351f60c6ee019ec9f3ea9791ac2ebb1eccf727af30a91583c929bd",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

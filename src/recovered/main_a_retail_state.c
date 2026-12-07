@@ -569,15 +569,6 @@ int32_t SfCameraAccessInfo(int32_t frame, uint8_t *info, int32_t access, uint8_t
     args[3] = (uint32_t)(uintptr_t)current;
     return (int32_t)sf_draft_call(0x80019768u, 4u, args);
 }
-void NPCSetAwarenessLevel(uint8_t *npc, int32_t level, int32_t mode, int32_t force)
-{
-    uint32_t args[4];
-    args[0] = (uint32_t)(uintptr_t)npc;
-    args[1] = (uint32_t)level;
-    args[2] = (uint32_t)mode;
-    args[3] = (uint32_t)force;
-    (void)sf_draft_call(0x80059FCCu, 4u, args);
-}
 void TerrainStreamCallback(uint8_t *request)
 {
     uint32_t args[1];
