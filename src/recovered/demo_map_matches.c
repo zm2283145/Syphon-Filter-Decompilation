@@ -5784,3 +5784,203 @@ uint16_t TextStatusMessage(char *msg, int32_t ticks)
     return id;
 }
 #endif
+
+/* 0x8003BD80: sub_8003BD80 (authored name; counterpart unnamed in both MAPs). Cycles the six radar NPC arrow primitives on gSystemTick modulo 6: adds the current slot's arrow to the interface window when its radar word is at least 3686 and it is not yet listed, and deletes listed arrows other than the current and previous slots. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void sub_8003BD80(void)
+{
+    extern uint32_t gSystemTick; extern void *gInterfaceWindow; extern int32_t SfRadarNpcWords[]; extern uint32_t SfRadarNpcArrowPolys[6][12]; extern int32_t EGSDisplayDeletePoly(SfDisplayView *view, uint32_t *poly);
+    uint32_t *poly;
+    int32_t slot;
+    int32_t prev;
+    int32_t i;
+
+    slot = gSystemTick % 6;
+    prev = 5;
+    if (slot != 0)
+        prev = slot - 1;
+    for (i = 0, poly = SfRadarNpcArrowPolys[0]; i < 6; poly += 12, i++) {
+        if (slot == i && SfRadarNpcWords[i] >= 3686) {
+            if (poly[0] == 0)
+                EGSDisplayAddPoly((SfDisplayView *)gInterfaceWindow, poly);
+        } else if (i != prev && poly[0] != 0) {
+            EGSDisplayDeletePoly((SfDisplayView *)gInterfaceWindow, poly);
+        }
+    }
+}
+#endif
+
+/* 0x800E154C: sub_800E154C (authored name; counterpart unnamed in both MAPs). Splits a 3-vector into its component along a unit vector (the FIX dot product times the unit vector, via sfVectorDotFIX and EGSMathFIXMul) and the remaining component across it; returns 0. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_800E154C(int32_t *vector, SfFixVector3 *unit, SfFixVector3 *along, SfFixVector3 *across)
+{
+    int32_t dot;
+
+    sfVectorDotFIX(vector, &unit->x, &dot);
+    along->x = EGSMathFIXMul(unit->x, dot);
+    along->y = EGSMathFIXMul(unit->y, dot);
+    along->z = EGSMathFIXMul(unit->z, dot);
+    across->x = vector[0] - along->x;
+    across->y = vector[1] - along->y;
+    across->z = vector[2] - along->z;
+    return 0;
+}
+#endif
+
+/* 0x80017ED8: sub_80017ED8 (prototype and demo SIPHON.MAP name LevelObjectiveAdd; already bound under this name for its callers). Adds objective `objective` to the NPC objective state: when its bit is not yet set in words 6 and 7 it sets both and, at most once per gExeTick, plays the optional quip (clearing any pending Mei-Xing contact message first) or queues the delayed contact or objective message timer. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_80017ED8(int32_t objective, int32_t quipFrom)
+{
+    extern uint32_t *SfNpcObjectiveState;
+    extern uint32_t mLastTickAddedObjectives;
+    extern uint32_t gExeTick;
+    extern uint8_t gAddingObjectiveViaQuip;
+    extern uint8_t gPlayerRadioFlag;
+    extern void LevelRemoveContactMeiXingMsgForAddingObjectiveMsg(int32_t unused);
+    extern uint16_t ObjectDoQuip(int32_t id);
+    extern void SysExeTickQueueTimer(void *callback, int32_t ticks, int32_t data);
+    extern void SfLevelContactDelayedCallback(int32_t argument);
+    extern void iLevelAddingObjectiveMsgDelayed(int32_t argument);
+    uint32_t *state = SfNpcObjectiveState;
+    uint32_t bit;
+    uint16_t quip;
+
+    if (state != 0) {
+        bit = 1 << objective;
+        if (!(state[6] & bit)) {
+            state[6] |= bit;
+            state[7] |= bit;
+            if (mLastTickAddedObjectives != gExeTick) {
+                if (gAddingObjectiveViaQuip)
+                    LevelRemoveContactMeiXingMsgForAddingObjectiveMsg(0);
+                gAddingObjectiveViaQuip = 0;
+                if ((int16_t)quipFrom != -1)
+                    quip = ObjectDoQuip((int16_t)quipFrom);
+                else
+                    quip = 0xFFFF;
+                if (quip != 0xFFFF) {
+                    gAddingObjectiveViaQuip = 1;
+                } else if (gPlayerRadioFlag) {
+                    gAddingObjectiveViaQuip = 1;
+                    SysExeTickQueueTimer(SfLevelContactDelayedCallback, 1, 0);
+                } else {
+                    SysExeTickQueueTimer(iLevelAddingObjectiveMsgDelayed, 1, 0);
+                }
+                mLastTickAddedObjectives = gExeTick;
+            }
+        }
+    }
+}
+#endif
+
+/* 0x80019E18: sub_80019E18 (authored name; counterpart unnamed in both MAPs). Updates a camera frame tracker: copies the frame translation (y negated) into the tracked position, derives pitch and yaw from the frame's local Z axis and, when the local Y axis points down, flips both by half a turn before updating the tracked angles. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void sub_80019E18(void *object)
+{
+    typedef struct SfFrameTrackerView {
+        uint8_t unknown_00[12];
+        int32_t *frame_0c;
+        SfPositionState position_10;
+        SfPositionState angles_40;
+        SfOffset4 forward_70;
+    } SfFrameTrackerView;
+    SfFrameTrackerView *tracker = object;
+    SfOffset4 position;
+    SfOffset4 angles;
+    SfOffset4 up;
+
+    position.word[0] = tracker->frame_0c[5];
+    position.word[1] = tracker->frame_0c[6];
+    position.word[2] = tracker->frame_0c[7];
+    position.word[1] = -position.word[1];
+    sub_80019A3C(&tracker->position_10, &position, 1);
+    EGSFrameGetLocalZ((SfMatrix32 *)tracker->frame_0c, 0, (SfVector3 *)&tracker->forward_70);
+    EGSGeometryFIX_VectorGetAngleFromXZPlane(&tracker->forward_70, &angles.word[0]);
+    EGSGeometry_VectorGetXZAngleFromZAxis(&tracker->forward_70, &angles.word[1]);
+    angles.word[2] = 0;
+    EGSFrameGetLocalY((SfMatrix32 *)tracker->frame_0c, 0, (SfVector3 *)&up);
+    if ((int32_t)up.word[1] < 0) {
+        if ((int32_t)angles.word[0] >= 0)
+            angles.word[0] = 2048 - angles.word[0];
+        else
+            angles.word[0] = -2048 - angles.word[0];
+        if ((int32_t)angles.word[1] >= 0)
+            angles.word[1] -= 2048;
+        else
+            angles.word[1] += 2048;
+    }
+    sub_80019A3C(&tracker->angles_40, &angles, 1);
+}
+#endif
+
+/* 0x8008CB5C: sub_8008CB5C (prototype and demo SIPHON.MAP name PickUpInventory (0x118 after UseObject in every build); already bound under this name for its callers). Takes an inventory pickup once: marks the object's taken bit (0x20), runs UseObject and, for a model with detail whose animation has detail flag 8 in state 11, removes its damage display and shows its detail definition. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_8008CB5C(int16_t id)
+{
+    typedef struct SfPuObject {
+        uint8_t flags_00;
+        uint8_t pad01;
+        int16_t id_02;
+        uint8_t pad04[4];
+        SfAnimDetail *anim_08;
+        uint8_t pad0c[22];
+        uint8_t state_22;
+    } SfPuObject;
+    typedef struct SfPuRecord {
+        int32_t definition_00;
+        uint8_t pad04[48];
+        SfPuObject *object_34;
+        uint8_t pad38[20];
+    } SfPuRecord;
+    typedef struct SfPuModel {
+        int32_t pad00;
+        uint8_t *detail_04;
+        uint8_t pad08[12];
+    } SfPuModel;
+    extern SfPuRecord *gameObjectsInfoWords;
+    extern SfPuModel *gameObjectsModelInfoWords;
+    extern void UseObject(int16_t id);
+    extern void EGSDisplayRemoveDamage(void *object);
+    SfPuObject *object = gameObjectsInfoWords[id].object_34;
+
+    if (!(object->flags_00 & 0x20)) {
+        object->flags_00 |= 0x20;
+        UseObject(id);
+        if (*gameObjectsModelInfoWords[gameObjectsInfoWords[object->id_02].definition_00].detail_04 != 0
+            && (((uint8_t *)object->anim_08)[10] & 8) && object->state_22 == 11) {
+            EGSDisplayRemoveDamage(object);
+            EGSAnimShowDetailDef(object->anim_08);
+        }
+    }
+}
+#endif
+
+/* 0x8001D494: sub_8001D494 (prototype and demo SIPHON.MAP name GameCameraSetModeDeath (directly before GameCameraResetModeToDefault); already bound under this name for its callers). Selects the death camera mode (12) through GameCameraSetMode, passing the caller's arguments through with `enabled` and `option` as the trailing bytes. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_8001D494(uint8_t enabled, int32_t kind, int32_t a2, int32_t a3, SfVector3 *position, int32_t a5, int32_t extra, uint8_t option)
+{
+    extern void GameCameraSetMode(int32_t mode, int32_t kind, int32_t a2, int32_t a3, SfVector3 *position, int32_t a5, int32_t extra, uint8_t enabled, uint8_t option);
+
+    GameCameraSetMode(12, kind, a2, a3, position, a5, extra, enabled, option);
+}
+#endif
+
+/* 0x8001D4DC: GameCameraResetModeToDefault (prototype and demo SIPHON.MAP name, directly after GameCameraSetModeDeath). Disables camera modes 1-12 with `option`, flushes the camera request list SfData_80119398, enables mode 0, clears SfGameCameraAction and sets the byte flag SfByte_80119218. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void GameCameraResetModeToDefault(uint8_t option)
+{
+    extern void GameCameraSetMode(int32_t mode, int32_t kind, int32_t a2, int32_t a3, SfVector3 *position, int32_t a5, int32_t extra, uint8_t enabled, uint8_t option);
+    extern int32_t SfGameCameraAction;
+    extern uint8_t SfByte_80119218;
+    extern uint32_t SfData_80119398[];
+    int32_t mode;
+
+    for (mode = 1; mode < 13; mode++) {
+        GameCameraSetMode(mode, 0, 0, 0, 0, 0, 0, 0, option);
+    }
+    EGSListFlush(SfData_80119398);
+    GameCameraSetMode(0, 0, 0, 0, 0, 0, 0, 1, option);
+    SfGameCameraAction = 0;
+    SfByte_80119218 = 1;
+}
+#endif
