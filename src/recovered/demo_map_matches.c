@@ -6546,3 +6546,285 @@ void sub_80035C04(uint8_t *joyPtr)
 #undef JoyTestBit
 }
 #endif
+
+/* 0x80066848: sub_80066848 (prototype and demo SIPHON.MAP name NPCCopDeactivateWashingtonCallback (prototype 0x80065CD0, demo 0x800674F8); kept as sub_80066848 because existing callers bind it under this name). Deactivation callback for a Washington cop: for a class-53 object id, resolves the game object and its model info and clears it from the active set as the prototype callback does. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_80066848(int16_t id)
+{
+    typedef struct SfNcwObj { uint8_t pad00; uint8_t flags01; } SfNcwObj;
+    typedef struct SfNcwInfo { int32_t model; uint8_t pad04[44]; int32_t refId; SfNcwObj *runtime; uint8_t pad38[20]; } SfNcwInfo;
+    typedef struct SfNcwModel { int16_t type; uint8_t pad02[18]; } SfNcwModel;
+    extern SfNcwInfo *sfNcwInfos __asm__("gameObjectsInfo");
+    extern SfNcwModel *sfNcwModels __asm__("gameObjectsModelInfo");
+    int32_t ref = sfNcwInfos[id].refId;
+
+    if (ref != -1 && id != 666 && sfNcwModels[sfNcwInfos[id].model].type == 53
+        && ref != 666 && sfNcwModels[sfNcwInfos[ref].model].type == 46
+        && !(sfNcwInfos[ref].runtime->flags01 & 0x80)) {
+        DamageDestroyImmediately(-1, id);
+    }
+}
+#endif
+
+/* 0x80066934: sub_80066934 (authored name; no symbol between NPCCopDeactivateWashingtonCallback and NPCHazmatStart in the demo SIPHON.MAP, so likely an unnamed static). Reactivates a game object: clears bit 2 of flags byte 23, calls GSActivateGameObject(object, *gCamera, 0) and then sets bit 0. A new function start split from the 364-byte inventory entry at 0x80066848. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void sub_80066934(int32_t id)
+{
+    typedef struct SfNhsObj { uint8_t pad00[35]; uint8_t flags23; } SfNhsObj;
+    typedef struct SfNhsInfo { uint8_t pad00[52]; SfNhsObj *runtime; uint8_t pad38[20]; } SfNhsInfo;
+    extern SfNhsInfo *sfNhsInfos __asm__("gameObjectsInfo");
+    extern void *sfNhsCamera[] __asm__("gCamera");
+    extern void sfNhsActivate(SfNhsObj *obj, void *camera, int32_t flags) __asm__("GSActivateGameObject");
+    SfNhsObj *obj = sfNhsInfos[id].runtime;
+
+    obj->flags23 &= ~2;
+    sfNhsActivate(obj, *(void **)sfNhsCamera[0], 0);
+    obj->flags23 |= 1;
+}
+#endif
+
+/* 0x80087E74: sub_80087E74 (prototype and demo SIPHON.MAP name CollisionGobjAddFakeFace (prototype 0x80086BF8, demo 0x8008ABCC); kept as sub_80087E74 because existing callers bind it under this name). Adds a fake collision face to a game object's face list: takes the next of the 30 mCollisionFakeFacePool faces, copies the polygon's vertices and normal, stores the flags byte, clears the face's bit halfword and sets its bit 15 (SfCobjBitSet), then links the face at the head of the object's anim face list. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_80087E74(uint8_t *gobjPtr, uint8_t *polyPtr, uint8_t flags)
+{
+    typedef struct { int16_t x; int16_t y; int16_t z; } FakeVertex;
+    typedef struct {
+        int32_t count;
+        uint8_t *flags;
+        int16_t *normalPtr;
+        int16_t normal[3];
+        uint16_t bits;
+        FakeVertex *verts[4];
+    } FakeCollisionFace;
+    typedef struct FakeFace {
+        struct FakeFace *prev;
+        struct FakeFace *next;
+        FakeCollisionFace face;
+    } FakeFace;
+    typedef struct { int32_t count; FakeFace faces[30]; } FakeFacePool;
+    typedef struct { int32_t vx; int32_t vy; int32_t vz; int32_t pad; } PolyVert;
+    typedef struct { int32_t count; PolyVert v[4]; int32_t nx; int32_t ny; int32_t nz; } FriendlyPoly;
+    extern FakeFacePool sfFakeFacePool __asm__("mCollisionFakeFacePool");
+    FriendlyPoly *poly = (FriendlyPoly *)polyPtr;
+    FakeFace *f;
+    FakeCollisionFace *face;
+    uint8_t *anim;
+    int32_t i;
+
+    if (sfFakeFacePool.count < 30) {
+        f = &sfFakeFacePool.faces[sfFakeFacePool.count];
+        face = &f->face;
+        face->count = poly->count;
+        for (i = 0; i < poly->count; i++) {
+            face->verts[i]->x = poly->v[i].vx;
+            face->verts[i]->y = poly->v[i].vy;
+            face->verts[i]->z = poly->v[i].vz;
+        }
+        face->normal[0] = poly->nx;
+        face->normal[1] = poly->ny;
+        face->normal[2] = poly->nz;
+        face->normalPtr = face->normal;
+        *face->flags = flags;
+        f->face.bits = 0;
+        SfCobjBitSet(&f->face.bits, 15);
+        f->prev = NULL;
+        anim = *(uint8_t **)(gobjPtr + 8);
+        f->next = *(FakeFace **)(anim + 40);
+        anim = *(uint8_t **)(gobjPtr + 8);
+        *(FakeFace **)(anim + 40) = f;
+        if (f->next != NULL) {
+            f->next->prev = f;
+        }
+        sfFakeFacePool.count++;
+    }
+}
+#endif
+
+/* 0x800E19F0: sub_800E19F0 (prototype and demo SIPHON.MAP name EGSGeometry_VectorAlignAlongPlane (prototype 0x800DB578, demo 0x800E0D10); kept as sub_800E19F0 because existing callers bind it under this name). Aligns a vector along a plane: removes the component along the unit normal (FIX dot product via sfVectorDotFIX), returns 1 with a zero output when nothing remains, otherwise normalises the remainder (GTEMath_VectorNormal) and rescales it to the input's length (EGSMath_VectorModulus); returns 0. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_800E19F0(int32_t *vector, SfFixVector3 *normal, int32_t *output)
+{
+    int32_t d[4];
+    int32_t proj[4];
+    int32_t *o = proj;
+    int32_t dot;
+    int32_t len;
+
+    sfVectorDotFIX(vector, &normal->x, &dot);
+    o[0] = EGSMathFIXMul(normal->x, dot);
+    o[1] = EGSMathFIXMul(normal->y, dot);
+    o[2] = EGSMathFIXMul(normal->z, dot);
+    d[0] = vector[0] - proj[0];
+    d[1] = vector[1] - proj[1];
+    d[2] = vector[2] - proj[2];
+    if (d[0] == 0 && d[1] == 0 && d[2] == 0) {
+        output[0] = 0;
+        output[1] = 0;
+        output[2] = 0;
+        return 1;
+    }
+    GTEMath_VectorNormal((uint32_t)(uintptr_t)d, (uint32_t)(uintptr_t)d);
+    EGSMath_VectorModulus(vector, &len);
+    output[0] = EGSMathFIXMul(d[0], len);
+    output[1] = EGSMathFIXMul(d[1], len);
+    output[2] = EGSMathFIXMul(d[2], len);
+    return 0;
+}
+#endif
+
+/* 0x8001A924: sub_8001A924 (authored name; counterpart is an unnamed static camera spring helper in the prototype (UnfilteredSyphon camera.c func_8001A3A0)). Steps a camera XZ vector spring: projects target offset, velocity and acceleration onto the XZ direction to the target, runs the scalar spring step (sub_8001A7AC), and writes back the new velocity, acceleration and the rounded 20.12 position step. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_8001A924(uint8_t *springPtr)
+{
+    typedef struct { int32_t vx; int32_t vy; int32_t vz; int32_t pad; } SfSpringVec32;
+    typedef struct {
+        int32_t value;
+        int32_t vel;
+        int32_t accel;
+        int32_t target;
+        int32_t w16;
+        int32_t w20;
+        int32_t maxVel;
+        int32_t maxAccel;
+        int32_t gain;
+    } SfCameraSpring;
+    typedef struct {
+        SfSpringVec32 value;
+        SfSpringVec32 vel;
+        SfSpringVec32 accel;
+        SfSpringVec32 target;
+        int32_t w64[8];
+        int32_t maxVel;
+        int32_t maxAccel;
+        int32_t gain;
+    } SfCameraSpringVec;
+    extern void sfCameraSpringStep(SfCameraSpring *spring) __asm__("sub_8001A7AC");
+    auto inline int32_t sfSpringRound(int32_t x)
+    {
+        x = x >= 0 ? x + 0xFFF : x - 0xFFF;
+        return x >= 0 ? x >> 12 : -(-x >> 12);
+    }
+    SfCameraSpringVec *s = (SfCameraSpringVec *)springPtr;
+    SfSpringVec32 d;
+    SfSpringVec32 dir;
+    SfSpringVec32 step;
+    SfCameraSpring sp;
+
+    if (s->value.vx == s->target.vx && s->vel.vx == 0 && s->accel.vx == 0 &&
+        s->value.vz == s->target.vz && s->vel.vz == 0 && s->accel.vz == 0) {
+        return;
+    }
+    d.vx = s->target.vx - s->value.vx;
+    d.vy = 0;
+    d.vz = s->target.vz - s->value.vz;
+    if (d.vx != 0 || d.vz != 0) {
+        GTEMath_VectorNormal((uint32_t)(uintptr_t)&d, (uint32_t)(uintptr_t)&dir);
+        sp.value = 0;
+        sp.target = EGSMathFIXMul(d.vx, dir.vx) + EGSMathFIXMul(d.vz, dir.vz);
+        sp.vel = EGSMathFIXMul(s->vel.vx, dir.vx) + EGSMathFIXMul(s->vel.vz, dir.vz);
+        sp.accel = EGSMathFIXMul(s->accel.vx, dir.vx) + EGSMathFIXMul(s->accel.vz, dir.vz);
+        sp.maxVel = s->maxVel;
+        sp.maxAccel = s->maxAccel;
+        sp.gain = s->gain;
+        sfCameraSpringStep(&sp);
+        step.vx = EGSMathFIXMul(dir.vx, sp.vel);
+        step.vy = dir.vy;
+        step.vz = EGSMathFIXMul(dir.vz, sp.vel);
+    } else {
+        step.vx = 0;
+        step.vy = 0;
+        step.vz = 0;
+    }
+    s->accel.vx = step.vx - s->vel.vx;
+    s->accel.vy = s->accel.vy;
+    s->accel.vz = step.vz - s->vel.vz;
+    s->vel.vx = step.vx;
+    s->vel.vy = s->vel.vy;
+    s->vel.vz = step.vz;
+    step.vx = sfSpringRound(step.vx);
+    step.vy = sfSpringRound(step.vy);
+    step.vz = sfSpringRound(step.vz);
+    s->value.vx += step.vx;
+    s->value.vy = s->value.vy;
+    s->value.vz += step.vz;
+}
+#endif
+
+/* 0x8001ABE4: sub_8001ABE4 (authored name; counterpart is an unnamed static camera spring helper in the prototype (UnfilteredSyphon camera.c func_8001A660)). Steps a camera 3D vector spring: the full XYZ form of sub_8001A924, projecting onto the unit direction to the target, running the scalar spring step (sub_8001A7AC) and applying the rounded velocity to the value. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_8001ABE4(uint8_t *springPtr)
+{
+    typedef struct { int32_t vx; int32_t vy; int32_t vz; int32_t pad; } SfSpringVec32;
+    typedef struct {
+        int32_t value;
+        int32_t vel;
+        int32_t accel;
+        int32_t target;
+        int32_t w16;
+        int32_t w20;
+        int32_t maxVel;
+        int32_t maxAccel;
+        int32_t gain;
+    } SfCameraSpring;
+    typedef struct {
+        SfSpringVec32 value;
+        SfSpringVec32 vel;
+        SfSpringVec32 accel;
+        SfSpringVec32 target;
+        int32_t w64[8];
+        int32_t maxVel;
+        int32_t maxAccel;
+        int32_t gain;
+    } SfCameraSpringVec;
+    extern void sfCameraSpringStep(SfCameraSpring *spring) __asm__("sub_8001A7AC");
+    auto inline int32_t sfSpringRound(int32_t x)
+    {
+        x = x >= 0 ? x + 0xFFF : x - 0xFFF;
+        return x >= 0 ? x >> 12 : -(-x >> 12);
+    }
+    SfCameraSpringVec *s = (SfCameraSpringVec *)springPtr;
+    SfSpringVec32 d;
+    SfSpringVec32 dir;
+    SfSpringVec32 step;
+    SfCameraSpring sp;
+
+    if (s->value.vx == s->target.vx && s->vel.vx == 0 && s->accel.vx == 0 &&
+        s->value.vy == s->target.vy && s->vel.vy == 0 && s->accel.vy == 0 &&
+        s->value.vz == s->target.vz && s->vel.vz == 0 && s->accel.vz == 0) {
+        return;
+    }
+    d.vx = s->target.vx - s->value.vx;
+    d.vy = s->target.vy - s->value.vy;
+    d.vz = s->target.vz - s->value.vz;
+    if (d.vx != 0 || d.vy != 0 || d.vz != 0) {
+        GTEMath_VectorNormal((uint32_t)(uintptr_t)&d, (uint32_t)(uintptr_t)&dir);
+        sp.value = 0;
+        sp.target = EGSMathFIXMul(d.vx, dir.vx) + EGSMathFIXMul(d.vy, dir.vy) + EGSMathFIXMul(d.vz, dir.vz);
+        sp.vel = EGSMathFIXMul(s->vel.vx, dir.vx) + EGSMathFIXMul(s->vel.vy, dir.vy) +
+                 EGSMathFIXMul(s->vel.vz, dir.vz);
+        sp.accel = EGSMathFIXMul(s->accel.vx, dir.vx) + EGSMathFIXMul(s->accel.vy, dir.vy) +
+                   EGSMathFIXMul(s->accel.vz, dir.vz);
+        sp.maxVel = s->maxVel;
+        sp.maxAccel = s->maxAccel;
+        sp.gain = s->gain;
+        sfCameraSpringStep(&sp);
+        step.vx = EGSMathFIXMul(dir.vx, sp.vel);
+        step.vy = EGSMathFIXMul(dir.vy, sp.vel);
+        step.vz = EGSMathFIXMul(dir.vz, sp.vel);
+    } else {
+        step.vx = 0;
+        step.vy = 0;
+        step.vz = 0;
+    }
+    s->accel.vx = step.vx - s->vel.vx;
+    s->accel.vy = step.vy - s->vel.vy;
+    s->accel.vz = step.vz - s->vel.vz;
+    s->vel = step;
+    step.vx = sfSpringRound(step.vx);
+    step.vy = sfSpringRound(step.vy);
+    step.vz = sfSpringRound(step.vz);
+    s->value.vx += step.vx;
+    s->value.vy += step.vy;
+    s->value.vz += step.vz;
+}
+#endif

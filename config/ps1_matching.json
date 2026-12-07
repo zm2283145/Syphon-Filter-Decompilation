@@ -14553,6 +14553,79 @@
           "reason": "gcc 2.7.2 pads the 9-entry jump table (36 bytes) to 8-byte alignment; retail places the next item at +36 (user decision 2026-12-06: unowned alignment pad accepted, credit stays at 36)"
         }
       }
+    },
+    {
+      "name": "sub_80066848",
+      "address": "0x80066848",
+      "size": 236,
+      "prototype": "0x80065CD0",
+      "target_sha256": "d25a5875f88f8ac30aef990ab25915a87261d3c49e189980176ba6d218371fe6",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo"
+      ]
+    },
+    {
+      "name": "sub_80066934",
+      "address": "0x80066934",
+      "size": 128,
+      "target_sha256": "e337c9ab86f2a0c6190a6c6710c70f2a87f52b0f6e39fccc94c77c14684c98aa",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gCamera"
+      ]
+    },
+    {
+      "name": "sub_80087E74",
+      "address": "0x80087E74",
+      "size": 368,
+      "prototype": "0x80086BF8",
+      "target_sha256": "c1d04b1effcdf24852a34d4456537694f3715ee22d4232874477c7946145337b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_800E19F0",
+      "address": "0x800E19F0",
+      "size": 368,
+      "prototype": "0x800DB578",
+      "target_sha256": "15b5950d784d2d65c8de0e3e6aee55028e77c666ab0641dc5b8a616a08b32d8d",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_8001A924",
+      "address": "0x8001A924",
+      "size": 704,
+      "prototype": "0x8001A3A0",
+      "target_sha256": "617cb949d22a4aee1ff200c06ef411969183780260523dfe2855998923aa1317",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_8001ABE4",
+      "address": "0x8001ABE4",
+      "size": 896,
+      "prototype": "0x8001A660",
+      "target_sha256": "abf9e66bc57d59807a33df9def884297a5c57d502cfd83323e22cfaf6c3434dc",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -16766,6 +16839,10 @@
     {
       "name": "DamageKillAllPeople",
       "address": "0x8006A398"
+    },
+    {
+      "name": "sub_8001A7AC",
+      "address": "0x8001A7AC"
     }
   ],
   "global_pointer": "0x80115C68",
