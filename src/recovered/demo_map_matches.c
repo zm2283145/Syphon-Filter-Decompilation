@@ -4812,3 +4812,213 @@ void SPECIALObjDispatch(void *msgp)
 #undef SF_SP_TYPE
 }
 #endif
+
+/* 0x80063B10: GetSortOrder (demo SIPHON.MAP name; not in the prototype MAP, so the name rests on demo address-order alignment only). Returns the 16-bit sort value from sub_80076380 for an animation, doubled when bit 0x20 of the animation's byte 11 is set. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+int16_t GetSortOrder(uint8_t *anim)
+{
+    extern int32_t sub_80076380(uint8_t *anim);
+    int32_t value = sub_80076380(anim);
+    int16_t result = value;
+
+    if (anim[11] & 0x20) {
+        result = value * 2;
+    }
+    return result;
+}
+#endif
+
+/* 0x8001987C: sub_8001987C (authored name; counterpart unnamed in both MAPs). Two-mode save/restore helper: mode 0 records a word and its address into the save pair, mode 1 restores the saved word when the flag equals the mode; returns 1 on success and 0 otherwise. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_8001987C(int32_t mode, int32_t *value, uint8_t flag, int32_t *save)
+{
+    uint8_t ok = 1;
+
+    switch (mode) {
+    case 0:
+        save[0] = *value;
+        save[1] = (int32_t)value;
+        break;
+    case 1:
+        if (flag == mode) {
+            *value = save[0];
+        } else {
+            ok = 0;
+        }
+        break;
+    default:
+        ok = 0;
+        break;
+    }
+    return ok;
+}
+#endif
+
+/* 0x80044780: sub_80044780 (authored name; counterpart unnamed in both MAPs). Steps gMultiTextures word 79 (0x8010C37C, inside the demo-MAP gMultiTextures span) up or down through sub_80040B50 and, when it changed, forwards the new value to the overlay entry at 0x8014E1B8; returns its byte result, or 0 when nothing changed. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+uint8_t sub_80044780(uint8_t up)
+{
+    extern long gMultiTextures[];
+    extern uint8_t sub_80040B50(uint8_t up, long *value);
+    extern uint8_t SfOvlEntry_8014E1B8(uint8_t up, long value);
+
+    if (!sub_80040B50(up, &gMultiTextures[79])) {
+        return 0;
+    }
+    return SfOvlEntry_8014E1B8(up, gMultiTextures[79]);
+}
+#endif
+
+/* 0x800447E4: sub_800447E4 (authored name; counterpart unnamed in both MAPs). Same step-and-forward helper as sub_80044780 for gMultiTextures word 80 (0x8010C380) and the overlay entry at 0x80146DE8. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+uint8_t sub_800447E4(uint8_t up)
+{
+    extern long gMultiTextures[];
+    extern uint8_t sub_80040B50(uint8_t up, long *value);
+    extern uint8_t SfOvlEntry_80146DE8(uint8_t up, long value);
+
+    if (!sub_80040B50(up, &gMultiTextures[80])) {
+        return 0;
+    }
+    return SfOvlEntry_80146DE8(up, gMultiTextures[80]);
+}
+#endif
+
+/* 0x8006C9D4: SysSoundQueueXA (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Queues an XA track: resolves the track through sub_8006C874 unless the song is -1, resets the queued XA state words and schedules iSndQueueXACB through EGSDisplayQueueInterrupt after 100 ticks. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void SysSoundQueueXA(int32_t song, int32_t track)
+{
+    extern int16_t SfQueuedXaFieldB0;
+    extern int16_t SfQueuedXaFieldB2;
+    extern int16_t SfQueuedXaFieldB4;
+    extern int32_t sub_8006C874(int32_t song, int32_t track);
+    extern void iSndQueueXACB(void);
+
+    if (song == -1) {
+        SfQueuedXaFieldB4 = track;
+    } else {
+        SfQueuedXaFieldB4 = sub_8006C874(song, track);
+    }
+    SF_ENGINE_XA_QUEUE_WORD = 0xfffffffdu;
+    SfQueuedXaFieldB0 = -1;
+    SfQueuedXaFieldB2 = -1;
+    EGSDisplayQueueInterrupt((uint32_t)(uintptr_t)iSndQueueXACB, 100, 0);
+}
+#endif
+
+/* 0x800404D0: sub_800404D0 (authored name; counterpart unnamed in both MAPs). Tears down the seven weapon-strip sprite groups: hides each in the interface window, disposes of its temporary sprites and destroys the group. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void sub_800404D0(void)
+{
+    extern SfSpriteMulti SfWeaponStripMultis[];
+    extern void *gInterfaceWindow;
+    int32_t i;
+
+    for (i = 0; i < 7; i++) {
+        SpriteHideMulti((uint32_t)(uintptr_t)gInterfaceWindow, &SfWeaponStripMultis[i]);
+        SpriteDisposeTemporary((SfSpriteRecord44 *)(uintptr_t)SfWeaponStripMultis[i].sprites);
+        SpriteDestroyMulti(&SfWeaponStripMultis[i]);
+    }
+}
+#endif
+
+/* 0x80084620: sub_80084620 (authored name; counterpart unnamed in both MAPs). Deletes the display polys of the text lines from window*2 up to line 10 from the text camera. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void sub_80084620(int32_t window)
+{
+    typedef struct SfTxtLine { uint32_t tag; uint8_t pad_4[20]; } SfTxtLine;
+    extern SfTxtLine SfTextLines[];
+    extern void *gTextCamera;
+    int32_t i = window * 2;
+    SfTxtLine *line = &SfTextLines[i];
+
+    for (; i < 10; i++, line++) {
+        if (line->tag) {
+            EGSDisplayDeletePoly(gTextCamera, &line->tag);
+        }
+    }
+}
+#endif
+
+/* 0x8002234C: GameCameraCreateScrimAnim (demo SIPHON.MAP name; not in the prototype MAP, so the name rests on demo address-order alignment only). Creates the scrim animation for a model in a fresh frame (flags 0x01300000), fixes up the EMD object, sets the model's halfword at +2 to 240 and adds the animation to the display. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void GameCameraCreateScrimAnim(uint8_t *model)
+{
+    typedef struct SfScrimView { uint32_t anim; int32_t state; int8_t flag; } SfScrimView;
+    extern void sfScrimFrameCreate(uint32_t *frame) __asm__("EGSFrameCreate");
+    extern void FixupEMDGameObject(void *emdp, void *ownerp);
+    extern SfScrimView SfScrimState;
+    uint32_t frame;
+
+    sfScrimFrameCreate(&frame);
+    EGSAnimSimpleCreate((SfAddress)model, frame, 0x01300000, (uint8_t **)&SfScrimState.anim);
+    FixupEMDGameObject(model, (void *)SfScrimState.anim);
+    *(int16_t *)(model + 2) = 240;
+    GSAddAnim(SfScrimState.anim);
+}
+#endif
+
+/* 0x800223BC: GameCameraSetScrimFlag (demo SIPHON.MAP name; not in the prototype MAP, so the name rests on demo address-order alignment only). Stores the scrim on/off flag byte. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void GameCameraSetScrimFlag(int8_t flag)
+{
+    typedef struct SfScrimView { uint32_t anim; int32_t state; int8_t flag; } SfScrimView;
+    extern SfScrimView SfScrimState;
+    SfScrimState.flag = flag;
+}
+#endif
+
+/* 0x800223CC: GameCameraSetScrimFR (demo SIPHON.MAP name; not in the prototype MAP, so the name rests on demo address-order alignment only). Stores the scrim frame-rate/state word from a byte argument. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void GameCameraSetScrimFR(uint8_t fr)
+{
+    typedef struct SfScrimView { uint32_t anim; int32_t state; int8_t flag; } SfScrimView;
+    extern SfScrimView SfScrimState;
+    SfScrimState.state = fr;
+}
+#endif
+
+/* 0x800208F4: sub_800208F4 (authored name; counterpart unnamed in both MAPs). Searches the inventory node list at 0x80119398 for a node whose entry is the given entry or, when no entry is given, whose id and three key words match; returns the node or 0. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void *sub_800208F4(int32_t id, int32_t *key, void *entry)
+{
+    typedef struct SfInvKey { int32_t id; int32_t key[3]; } SfInvKey;
+    typedef struct SfInvNode { SfInvKey *entry; int32_t pad_04; struct SfInvNode *next; } SfInvNode;
+    extern SfInvNode *SfData_80119398[];
+    SfInvNode *node = SfData_80119398[0];
+    SfInvKey *e;
+
+    if (key == 0 && entry == 0)
+        return 0;
+    for (; node; node = node->next) {
+        e = node->entry;
+        if (e == entry)
+            return node;
+        if (entry == 0 && e->id == id && e->key[0] == key[0] && e->key[1] == key[1] && e->key[2] == key[2])
+            return node;
+    }
+    return node;
+}
+#endif
+
+/* 0x8008A31C: sub_8008A31C (authored name; counterpart unnamed in both MAPs). Moves items whose state word (+76) is below 2 to the end of the list and shrinks its count, then calls sub_80089684 with the list as both list and target. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_8008A31C(int32_t a0, void *arg)
+{
+    typedef struct SfSortItem { uint8_t pad_00[76]; uint32_t state; } SfSortItem;
+    typedef struct SfSortList { uint8_t pad_00[36]; int32_t count; SfSortItem *items[1]; } SfSortList;
+    SfSortList *list = arg;
+    SfSortItem *item;
+    int32_t i;
+
+    for (i = 0; i < list->count; i++) {
+        item = list->items[i];
+        if (item->state < 2) {
+            list->items[i] = list->items[list->count - 1];
+            list->items[list->count - 1] = item;
+            list->count--;
+        }
+    }
+    return sub_80089684(a0, (int32_t)list, (int32_t)list);
+}
+#endif

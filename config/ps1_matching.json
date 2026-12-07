@@ -13850,6 +13850,143 @@
         "size": 176,
         "target_sha256": "456c7da040ca7e780918bca6e35e50e17b532fb8d512497d6443c97eb1fb3282"
       }
+    },
+    {
+      "name": "GetSortOrder",
+      "address": "0x80063B10",
+      "size": 76,
+      "target_sha256": "bae500a66fc29064f717e30a15483569176aa86f069d47895ea0894c4f9d4d76",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_8001987C",
+      "address": "0x8001987C",
+      "size": 80,
+      "target_sha256": "156465eef09c45c37b405e7d13778c5cf188870a8d87664aa612ca838bedacc7",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_80044780",
+      "address": "0x80044780",
+      "size": 100,
+      "target_sha256": "a3610ab5a4cd2a936ed57a54d24a8b1349f9c7ec799a7511746b238f6bba3606",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_800447E4",
+      "address": "0x800447E4",
+      "size": 100,
+      "target_sha256": "51e810164a65bd558ae778fd68ac16781689593a2b6017cd2583da99cbbeb859",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "SysSoundQueueXA",
+      "address": "0x8006C9D4",
+      "size": 116,
+      "prototype": "0x8006ADCC",
+      "target_sha256": "93e13c18c0037948dcf3b5cdb93820a13d8826ef04ea47b8b0eab0c3c333baf4",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=sf_engine_xa_queue_word,SfQueuedXaFieldB0,SfQueuedXaFieldB2,SfQueuedXaFieldB4"
+      ]
+    },
+    {
+      "name": "sub_800404D0",
+      "address": "0x800404D0",
+      "size": 120,
+      "target_sha256": "16eb0c4ac46767ecd8090bf73a13f601121d94a928630e88368aeee6835929ae",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_80084620",
+      "address": "0x80084620",
+      "size": 120,
+      "target_sha256": "49e9f12b53622bcea22f03284502011cb873d6681d5301898a2a0dfe04940417",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "GameCameraCreateScrimAnim",
+      "address": "0x8002234C",
+      "size": 112,
+      "target_sha256": "2ccbd50f39de018b3abe2c927de9aae21a3a4be74b8c06512edbcdd316c61af7",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfScrimState"
+      ]
+    },
+    {
+      "name": "GameCameraSetScrimFlag",
+      "address": "0x800223BC",
+      "size": 16,
+      "target_sha256": "bd2430b7047153c267025be58b8195af05bcc7ab8018488e88ffdf4fba899f4e",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfScrimState"
+      ]
+    },
+    {
+      "name": "GameCameraSetScrimFR",
+      "address": "0x800223CC",
+      "size": 20,
+      "target_sha256": "d7649ace1d5edc17320912e14f2d64aa241949217b78a040f3810b2d2c8be7d6",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfScrimState"
+      ]
+    },
+    {
+      "name": "sub_800208F4",
+      "address": "0x800208F4",
+      "size": 156,
+      "target_sha256": "03abef98e588e8146080d26c37bc5b6b3d5b556c54c8513886acbb457e6c4679",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_8008A31C",
+      "address": "0x8008A31C",
+      "size": 152,
+      "target_sha256": "c5c66a3e2becc12f36be3bf5c44d18e0d129ad42e34edcf14748776899e08f25",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -15090,11 +15227,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "SysSoundQueueXA",
-      "address": "0x8006C9D4",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "SysSoundPlayQueuedXA",
       "address": "0x8006CA74",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -15804,10 +15936,6 @@
       "address": "0x80040548"
     },
     {
-      "name": "sub_800404D0",
-      "address": "0x800404D0"
-    },
-    {
       "name": "sub_8008CD00",
       "address": "0x8008CD00",
       "status": "unverified dependency",
@@ -15950,12 +16078,6 @@
       "address": "0x8006A330",
       "status": "unverified dependency",
       "identity_evidence": "Authored name; retail address binding only: call target of TGTObjDispatch"
-    },
-    {
-      "name": "sub_800208F4",
-      "address": "0x800208F4",
-      "status": "unverified dependency",
-      "identity_evidence": "Authored name; retail address binding only (match-main): entry provider called by sub_80020B70"
     },
     {
       "name": "sub_8002A0A4",
@@ -16158,6 +16280,14 @@
     {
       "name": "sub_80017698",
       "address": "0x80017698"
+    },
+    {
+      "name": "sub_80076380",
+      "address": "0x80076380"
+    },
+    {
+      "name": "sub_80040B50",
+      "address": "0x80040B50"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -23463,6 +23593,20 @@
       "size": 4,
       "access_width": 4,
       "identity_evidence": "authored name; retail address binding only: checkpoint message string pointer passed to LevelMissionCtrMsg by SPECIALObjDispatch",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfOvlEntry_8014E1B8",
+      "address": "0x8014E1B8",
+      "size": 4,
+      "identity_evidence": "Authored name; overlay code outside the main text called by sub_80044780, bound as a symbol (as SfOvlEntry_8014EDBC)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfOvlEntry_80146DE8",
+      "address": "0x80146DE8",
+      "size": 4,
+      "identity_evidence": "Authored name; overlay code outside the main text called by sub_800447E4, bound as a symbol (as SfOvlEntry_8014EDBC)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],
