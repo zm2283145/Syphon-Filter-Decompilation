@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "a7b360406d673a0ce9d008cad3556c8f84f260ad23154ada2461cb25d5ed28b8",
+  "source_digest": "0c2846a833d9ac5635b519897c4247c3c5572cad1c52d7a09380719bc1f21b27",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -20345,12 +20345,150 @@
       "compiled_size": 232,
       "compiled_sha256": "58e7567e27a87e0d3af710196f6b09986eae6a7cd6525b99e7900d2902d569d9",
       "exact": true
+    },
+    {
+      "name": "SfGameCameraModeConfigure",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfGameCameraModeTable"
+      ],
+      "address": "0x8001D29C",
+      "target_size": 232,
+      "compiled_size": 232,
+      "compiled_sha256": "08002fe35e023c73d3dfd8ab43c960370a79171d77d2fff483e7d9262915823f",
+      "exact": true
+    },
+    {
+      "name": "sub_8002062C",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8002062C",
+      "target_size": 88,
+      "compiled_size": 88,
+      "compiled_sha256": "158089a0eaf6ddd585d8922a4fdb49ae481872912fb7be34cb513159604e6a9c",
+      "exact": true
+    },
+    {
+      "name": "sub_80020684",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80020684",
+      "target_size": 72,
+      "compiled_size": 72,
+      "compiled_sha256": "991a0a17db206f8243ba6a6232bf826c9e8bf203a8a3ff8979ee8300a9144bc2",
+      "exact": true
+    },
+    {
+      "name": "sub_800206CC",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800206CC",
+      "target_size": 72,
+      "compiled_size": 72,
+      "compiled_sha256": "41aa98920799ddf9f59d7a3945e36d5d4c97ed4facc9a59ef99311b62cd4ee00",
+      "exact": true
+    },
+    {
+      "name": "sub_8002E13C",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8002E13C",
+      "target_size": 244,
+      "compiled_size": 244,
+      "compiled_sha256": "a01dcd9fcf098e39a2ae1d6ccfc557f3a1256e7c91241db920bffaf537b8c6a0",
+      "exact": true
+    },
+    {
+      "name": "sub_80040FDC",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80040FDC",
+      "target_size": 244,
+      "compiled_size": 244,
+      "compiled_sha256": "4ec804ce0f8b5848bf662fc07d73ac45a509e1926dfed2b04dc54bd122c1f552",
+      "exact": true
+    },
+    {
+      "name": "SfGameCameraModeRequest",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80020990",
+      "target_size": 252,
+      "compiled_size": 252,
+      "compiled_sha256": "8116683cf59d982b5e634c54fd28aba190380611cb86cbf110d1504bfddfa4ad",
+      "exact": true
+    },
+    {
+      "name": "InterfaceAddNPC",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gLevelSpecificNpcName,gLevelSpecificNpc2Name,gLevelSpecificNpcID,gLevelSpecificNpcID2,gameObjectsInfo"
+      ],
+      "address": "0x8003D000",
+      "target_size": 256,
+      "compiled_size": 256,
+      "compiled_sha256": "adb3dd3d2c82106c730c144861436263a1d0c9208dd414eb6a70f60925b175b0",
+      "exact": true
+    },
+    {
+      "name": "TextStatusMessage",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSystemTick"
+      ],
+      "address": "0x80085D04",
+      "target_size": 256,
+      "compiled_size": 256,
+      "compiled_sha256": "715e0e5634d017f43900e8dff32b035e22ab28932060319a1b1e95ce23e9e362",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "a7b360406d673a0ce9d008cad3556c8f84f260ad23154ada2461cb25d5ed28b8",
+    "source_digest": "0c2846a833d9ac5635b519897c4247c3c5572cad1c52d7a09380719bc1f21b27",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

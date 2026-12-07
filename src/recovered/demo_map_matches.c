@@ -5538,3 +5538,249 @@ void sub_80019954(SfCamera *camera)
     SF_LOAD_DELAY();
 }
 #endif
+
+/* 0x8001D29C: SfGameCameraModeConfigure (authored name; counterpart unnamed in both MAPs). Configures camera mode `mode` in the 60-byte mode table SfGameCameraModeTable: stores the kind, the two optional words when non-zero, copies the optional 16-byte position and target records, and stores the option byte. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void SfGameCameraModeConfigure(int32_t mode, int32_t kind, int32_t a2, int32_t a3, void *position, void *target, uint8_t option)
+{
+    typedef struct { int32_t w[4]; } SfCamModeQuad;
+    typedef struct { uint8_t pad0[12]; int32_t kind; int32_t a2; int32_t a3; SfCamModeQuad position; SfCamModeQuad target; uint8_t option; uint8_t pad1[3]; } SfCamModeEntry;
+    typedef struct { SfCamModeEntry *modes; } SfCamModeTable; extern SfCamModeTable SfGameCameraModeTable;
+    SfGameCameraModeTable.modes[mode].kind = kind;
+    if (a2)
+        SfGameCameraModeTable.modes[mode].a2 = a2;
+    if (a3)
+        SfGameCameraModeTable.modes[mode].a3 = a3;
+    if (position)
+        SfGameCameraModeTable.modes[mode].position = *(SfCamModeQuad *)position;
+    if (target)
+        SfGameCameraModeTable.modes[mode].target = *(SfCamModeQuad *)target;
+    SfGameCameraModeTable.modes[mode].option = option;
+}
+#endif
+
+/* 0x8002062C: sub_8002062C (authored name; counterpart unnamed in both MAPs). Reads the lead-entry distance (+0x40) selected by the current camera mode's lead index into *out, through the lead and mode tables held in the camera control words at +0x70 and +0x74. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void sub_8002062C(int32_t *out)
+{
+    typedef struct LeadVec {
+        int32_t x;
+        int32_t y;
+        int32_t z;
+        int32_t pad;
+    } LeadVec;
+    typedef struct LeadMode {
+        int32_t lead;
+        uint8_t opaque04[56];
+    } LeadMode;
+    typedef struct LeadEntry {
+        LeadVec lead_offset;
+        LeadVec watch_offset;
+        uint8_t opaque20[16];
+        int32_t value30;
+        uint8_t opaque34[12];
+        int32_t distance;
+        uint8_t opaque44[100];
+    } LeadEntry;
+    LeadEntry *leads = (LeadEntry *)(uintptr_t)*(uint32_t *)&sf_game_camera_control.unknown_70[0];
+    LeadMode *modes = (LeadMode *)(uintptr_t)*(uint32_t *)&sf_game_camera_control.unknown_70[4];
+    *out = leads[modes[sf_game_camera_control.mode_58].lead].distance;
+}
+#endif
+
+/* 0x80020684: sub_80020684 (authored name; counterpart unnamed in both MAPs). Sets the lead-entry distance (+0x40) selected by camera mode `mode` to `value` (counterpart of sub_8002062C). Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void sub_80020684(int32_t mode, int32_t value)
+{
+    typedef struct LeadVec {
+        int32_t x;
+        int32_t y;
+        int32_t z;
+        int32_t pad;
+    } LeadVec;
+    typedef struct LeadMode {
+        int32_t lead;
+        uint8_t opaque04[56];
+    } LeadMode;
+    typedef struct LeadEntry {
+        LeadVec lead_offset;
+        LeadVec watch_offset;
+        uint8_t opaque20[16];
+        int32_t value30;
+        uint8_t opaque34[12];
+        int32_t distance;
+        uint8_t opaque44[100];
+    } LeadEntry;
+    LeadEntry *leads = (LeadEntry *)(uintptr_t)*(uint32_t *)&sf_game_camera_control.unknown_70[0];
+    LeadMode *modes = (LeadMode *)(uintptr_t)*(uint32_t *)&sf_game_camera_control.unknown_70[4];
+    leads[modes[mode].lead].distance = value;
+}
+#endif
+
+/* 0x800206CC: sub_800206CC (authored name; counterpart unnamed in both MAPs). Sets the lead-entry word at +0x30 selected by camera mode `mode` to `value`. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void sub_800206CC(int32_t mode, int32_t value)
+{
+    typedef struct LeadVec {
+        int32_t x;
+        int32_t y;
+        int32_t z;
+        int32_t pad;
+    } LeadVec;
+    typedef struct LeadMode {
+        int32_t lead;
+        uint8_t opaque04[56];
+    } LeadMode;
+    typedef struct LeadEntry {
+        LeadVec lead_offset;
+        LeadVec watch_offset;
+        uint8_t opaque20[16];
+        int32_t value30;
+        uint8_t opaque34[12];
+        int32_t distance;
+        uint8_t opaque44[100];
+    } LeadEntry;
+    LeadEntry *leads = (LeadEntry *)(uintptr_t)*(uint32_t *)&sf_game_camera_control.unknown_70[0];
+    LeadMode *modes = (LeadMode *)(uintptr_t)*(uint32_t *)&sf_game_camera_control.unknown_70[4];
+    leads[modes[mode].lead].value30 = value;
+}
+#endif
+
+/* 0x8002E13C: sub_8002E13C (authored name; counterpart unnamed in both MAPs). Takes an object's frame translation and the third column of its rotation (both with y negated), steps 192 units back along that axis with EGSMathFIXMul, raises the point by 48 and passes it with the object's sector to sub_8004FD20 (1024, 1). Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void sub_8002E13C(uint8_t *obj)
+{
+    typedef struct SfLookVec4 { int32_t vx, vy, vz, pad; } SfLookVec4;
+    typedef struct SfLookMat { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfLookMat;
+    extern int32_t EGSMathFIXMul(int32_t a, int32_t b);
+    extern int32_t sub_8004FD20(int32_t sector, SfLookVec4 *pos, int32_t a2, int32_t a3);
+    SfLookVec4 scaled;
+    SfLookVec4 pos;
+    SfLookVec4 out;
+    SfLookVec4 dir;
+    SfLookMat *mat;
+
+    mat = *(SfLookMat **)(*(uint8_t **)(obj + 8) + 12);
+    pos.vx = mat->t[0];
+    pos.vy = mat->t[1];
+    pos.vz = mat->t[2];
+    pos.vy = -pos.vy;
+    dir.vx = mat->m[0][2];
+    dir.vy = mat->m[1][2];
+    dir.vz = mat->m[2][2];
+    dir.vy = -dir.vy;
+    scaled.vx = EGSMathFIXMul(dir.vx, 192);
+    scaled.vy = EGSMathFIXMul(dir.vy, 192);
+    scaled.vz = EGSMathFIXMul(dir.vz, 192);
+    out.vx = pos.vx - scaled.vx;
+    out.vy = pos.vy - scaled.vy;
+    out.vz = pos.vz - scaled.vz;
+    out.vy -= 48;
+    sub_8004FD20(*(int16_t *)(obj + 2), &out, 1024, 1);
+}
+#endif
+
+/* 0x80040FDC: sub_80040FDC (authored name; counterpart unnamed in both MAPs). Initialises `count` 24-byte flat line primitives: builds each with EGSDisplayBuildLineF in the colour tagged 0x40, sets or clears the semi-transparency bit from `semi`, and adds primitives whose tag word is still zero to the interface window's display list; returns the array. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+uint8_t *sub_80040FDC(uint8_t *lines, int32_t count, uint32_t color, int32_t semi)
+{
+    typedef struct SfLineSlot { uint32_t tag; uint8_t pad4[11]; uint8_t flags; uint8_t pad16[8]; } SfLineSlot;
+    extern int32_t EGSDisplayBuildLineF(uint32_t a1, int32_t a2, int32_t a3, int32_t a4);
+    extern void *gInterfaceWindow;
+    SfLineSlot *line;
+    int32_t i;
+
+    line = (SfLineSlot *)lines;
+    color = (color & 0xFFFFFF) | 0x40000000;
+    for (i = 0; i < count; i++, line++) {
+        EGSDisplayBuildLineF((uint32_t)line, color, 0x4000400, 0x4000400);
+        if (semi)
+            line->flags |= 2;
+        else
+            line->flags &= ~2;
+        if (line->tag == 0)
+            EGSDisplayAddPoly((SfDisplayView *)gInterfaceWindow, (uint32_t *)line);
+    }
+    return lines;
+}
+#endif
+
+/* 0x80020990: SfGameCameraModeRequest (authored name; counterpart unnamed in both MAPs). Requests camera mode `mode`: when enabled it asks sub_80020A8C, otherwise sub_80020B70; on success while still disabled it walks the request list at SfData_80119398 and sets *enabled when an entry for `mode` exists. Returns 1 on success, 0 otherwise. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+int32_t SfGameCameraModeRequest(uint8_t *enabled, int32_t mode, SfVector3 *position, int32_t extra)
+{
+    extern uint8_t sub_80020A8C(int32_t mode, SfVector3 *position, int32_t extra);
+    extern uint8_t sub_80020B70(int32_t mode, SfVector3 *position, int32_t extra);
+    extern int32_t **SfCameraRequestList[] __asm__("SfData_80119398");
+    int32_t **node;
+
+    if ((*enabled && sub_80020A8C(mode, position, extra)) || (!*enabled && sub_80020B70(mode, position, extra))) {
+        if (!*enabled) {
+            for (node = SfCameraRequestList[0]; node != 0; node = (int32_t **)node[2]) {
+                if (**node == mode) {
+                    *enabled = 1;
+                    break;
+                }
+            }
+        }
+        return 1;
+    }
+    return 0;
+}
+#endif
+
+/* 0x8003D000: InterfaceAddNPC (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Records an NPC's object index in the radar slot table by the NPC's radar slot byte, then for each of the two level-specific NPCs whose id matches and whose marker text is set adds a 60-tick text marker and calls the optional level-specific add callback. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void InterfaceAddNPC(int32_t index)
+{
+    extern char *gLevelSpecificNpcName; extern char *gLevelSpecificNpc2Name; extern int16_t gLevelSpecificNpcID; extern int16_t gLevelSpecificNpcID2; extern int16_t SfRadarNpcIds[]; extern void (*SfInterfaceAddLevelSpecificNPCCallback)(int16_t id); extern uint16_t TextAddMarker(uint16_t marker, char *str, int32_t ticks, void *sprites);
+    uint8_t *npc;
+
+    npc = *(uint8_t **)((uint8_t *)(uintptr_t)SF_CAS_OBJECT_STATE(index) + 28);
+    SfRadarNpcIds[(int8_t)npc[77]] = index;
+    if (gLevelSpecificNpcName != 0 && index == gLevelSpecificNpcID) {
+        TextAddMarker(index, gLevelSpecificNpcName, 60, 0);
+        if (SfInterfaceAddLevelSpecificNPCCallback != 0)
+            SfInterfaceAddLevelSpecificNPCCallback((int16_t)index);
+    }
+    if (gLevelSpecificNpc2Name != 0 && index == gLevelSpecificNpcID2) {
+        TextAddMarker(index, gLevelSpecificNpc2Name, 60, 0);
+        if (SfInterfaceAddLevelSpecificNPCCallback != 0)
+            SfInterfaceAddLevelSpecificNPCCallback((int16_t)index);
+    }
+}
+#endif
+
+/* 0x80085D04: TextStatusMessage (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Adds a status-window string (window 6) and, when it was added, sets its expiry to `ticks` from now or, for 0, to 24 ticks plus two per character; multi-line strings have their glyphs raised by eight per extra line. Returns the string id or 0xFFFF. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+uint16_t TextStatusMessage(char *msg, int32_t ticks)
+{
+    typedef struct SfStatusGlyph { uint8_t pad0[6]; uint16_t y; uint8_t pad8[36]; } SfStatusGlyph;
+    typedef struct SfStatusText { SfStatusGlyph *glyphs; uint8_t pad4[4]; uint32_t end_tick; uint16_t length; uint8_t pad14[5]; uint8_t lines; } SfStatusText; extern uint16_t TextAddString(uint8_t window, char *text, int32_t time, int32_t flags); extern SfAddress SfTextLookupStringHandle(uint16_t handle); extern uint32_t gSystemTick;
+    SfStatusText *text;
+    uint16_t id;
+    uint32_t tick;
+    uint32_t lines;
+    int32_t offset;
+    int32_t i;
+
+    id = TextAddString(6, msg, -1, 0);
+    if (id != 0xFFFF) {
+        text = (SfStatusText *)(uintptr_t)SfTextLookupStringHandle(id);
+        if (ticks != 0)
+            text->end_tick = gSystemTick + ticks;
+        else
+        {
+            tick = gSystemTick + 24;
+            text->end_tick = tick + (text->length << 1);
+        }
+        lines = text->lines;
+        if (lines >= 2) {
+            offset = (lines - 1) * 8;
+            for (i = 0; i < text->length; i++)
+                text->glyphs[i].y -= offset;
+        }
+    }
+    return id;
+}
+#endif

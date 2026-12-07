@@ -1122,3 +1122,41 @@ void SysSoundQueueXA(int32_t a0, int32_t a1)
     args[1] = (uint32_t)(uintptr_t)a1;
     (void)sf_draft_call(0x8006C9D4u, 2u, args);
 }
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+int32_t SfGameCameraModeRequest(uint8_t *enabled, int32_t mode, SfVector3 *position, int32_t extra)
+{
+    uint32_t args[4];
+    args[0] = (uint32_t)(uintptr_t)enabled;
+    args[1] = (uint32_t)mode;
+    args[2] = (uint32_t)(uintptr_t)position;
+    args[3] = (uint32_t)extra;
+    return (int32_t)sf_draft_call(0x80020990u, 4u, args);
+}
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+void SfGameCameraModeConfigure(SfAddress context, int32_t kind, int32_t a2, int32_t a3, SfVector3 *position, int32_t a5, int32_t option)
+{
+    uint32_t args[7];
+    args[0] = (uint32_t)context;
+    args[1] = (uint32_t)kind;
+    args[2] = (uint32_t)a2;
+    args[3] = (uint32_t)a3;
+    args[4] = (uint32_t)(uintptr_t)position;
+    args[5] = (uint32_t)a5;
+    args[6] = (uint32_t)option;
+    (void)sf_draft_call(0x8001D29Cu, 7u, args);
+}
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+void InterfaceAddNPC(int32_t index)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)index;
+    (void)sf_draft_call(0x8003D000u, 1u, args);
+}
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+uint32_t TextStatusMessage(const char * a0, int32_t a1)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    return sf_draft_call(0x80085D04u, 2u, args);
+}

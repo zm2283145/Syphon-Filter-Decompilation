@@ -412,13 +412,6 @@ void EGSDebugAssert(int32_t a0, int32_t a1, const char * a2, int32_t a3)
     args[3] = (uint32_t)(uintptr_t)a3;
     (void)sf_draft_call(0x800DDC34u, 4u, args);
 }
-uint32_t TextStatusMessage(const char * a0, int32_t a1)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    return sf_draft_call(0x80085D04u, 2u, args);
-}
 
 /* Host call boundaries for the movement update callees (SIPHON.MAP iMovementUpdate*, AnimateProcess). */
 int32_t sub_800498B4(void)
@@ -519,15 +512,6 @@ void SfSysStateApply(int32_t state, int32_t push)
     args[1] = (uint32_t)push;
     (void)sf_draft_call(0x80015E80u, 2u, args);
 }
-int32_t SfGameCameraModeRequest(uint8_t *enabled, int32_t mode, SfVector3 *position, int32_t extra)
-{
-    uint32_t args[4];
-    args[0] = (uint32_t)(uintptr_t)enabled;
-    args[1] = (uint32_t)mode;
-    args[2] = (uint32_t)(uintptr_t)position;
-    args[3] = (uint32_t)extra;
-    return (int32_t)sf_draft_call(0x80020990u, 4u, args);
-}
 int32_t SfCameraAccessInfo(int32_t frame, uint8_t *info, int32_t access, uint8_t *current)
 {
     uint32_t args[4];
@@ -543,30 +527,12 @@ void TerrainStreamCallback(uint8_t *request)
     args[0] = (uint32_t)(uintptr_t)request;
     (void)sf_draft_call(0x80080758u, 1u, args);
 }
-void SfGameCameraModeConfigure(SfAddress context, int32_t kind, int32_t a2, int32_t a3, SfVector3 *position, int32_t a5, int32_t option)
-{
-    uint32_t args[7];
-    args[0] = (uint32_t)context;
-    args[1] = (uint32_t)kind;
-    args[2] = (uint32_t)a2;
-    args[3] = (uint32_t)a3;
-    args[4] = (uint32_t)(uintptr_t)position;
-    args[5] = (uint32_t)a5;
-    args[6] = (uint32_t)option;
-    (void)sf_draft_call(0x8001D29Cu, 7u, args);
-}
 void CollisionGobjReleaseModeGrabCAS(int16_t id, int32_t message)
 {
     uint32_t args[2];
     args[0] = (uint32_t)id;
     args[1] = (uint32_t)message;
     (void)sf_draft_call(0x8006F854u, 2u, args);
-}
-void InterfaceAddNPC(int32_t index)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)index;
-    (void)sf_draft_call(0x8003D000u, 1u, args);
 }
 void JoystickGobjTeleport(void *gobj, int32_t *position, void *orientation, int32_t flags)
 {

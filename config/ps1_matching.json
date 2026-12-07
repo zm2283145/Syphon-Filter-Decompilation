@@ -14183,6 +14183,110 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "SfGameCameraModeConfigure",
+      "address": "0x8001D29C",
+      "size": 232,
+      "target_sha256": "08002fe35e023c73d3dfd8ab43c960370a79171d77d2fff483e7d9262915823f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfGameCameraModeTable"
+      ]
+    },
+    {
+      "name": "sub_8002062C",
+      "address": "0x8002062C",
+      "size": 88,
+      "target_sha256": "158089a0eaf6ddd585d8922a4fdb49ae481872912fb7be34cb513159604e6a9c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_80020684",
+      "address": "0x80020684",
+      "size": 72,
+      "target_sha256": "991a0a17db206f8243ba6a6232bf826c9e8bf203a8a3ff8979ee8300a9144bc2",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_800206CC",
+      "address": "0x800206CC",
+      "size": 72,
+      "target_sha256": "41aa98920799ddf9f59d7a3945e36d5d4c97ed4facc9a59ef99311b62cd4ee00",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_8002E13C",
+      "address": "0x8002E13C",
+      "size": 244,
+      "target_sha256": "a01dcd9fcf098e39a2ae1d6ccfc557f3a1256e7c91241db920bffaf537b8c6a0",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_80040FDC",
+      "address": "0x80040FDC",
+      "size": 244,
+      "target_sha256": "4ec804ce0f8b5848bf662fc07d73ac45a509e1926dfed2b04dc54bd122c1f552",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "SfGameCameraModeRequest",
+      "address": "0x80020990",
+      "size": 252,
+      "target_sha256": "8116683cf59d982b5e634c54fd28aba190380611cb86cbf110d1504bfddfa4ad",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "InterfaceAddNPC",
+      "address": "0x8003D000",
+      "size": 256,
+      "prototype": "0x8003D66C",
+      "target_sha256": "adb3dd3d2c82106c730c144861436263a1d0c9208dd414eb6a70f60925b175b0",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gLevelSpecificNpcName,gLevelSpecificNpc2Name,gLevelSpecificNpcID,gLevelSpecificNpcID2,gameObjectsInfo"
+      ]
+    },
+    {
+      "name": "TextStatusMessage",
+      "address": "0x80085D04",
+      "size": 256,
+      "prototype": "0x80084C98",
+      "target_sha256": "715e0e5634d017f43900e8dff32b035e22ab28932060319a1b1e95ce23e9e362",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSystemTick"
+      ]
     }
   ],
   "external_functions": [
@@ -15390,11 +15494,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "TextStatusMessage",
-      "address": "0x80085D04",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "CollisionDetectorInitParams",
       "address": "0x8006E28C",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -15530,11 +15629,6 @@
       "status": "AUTHORED name: static state-change routine (prototype 0x80015A64 has no SIPHON.MAP symbol); called by SysStatePush/SysStatePop/SysSetState. Reference only, no matching credit."
     },
     {
-      "name": "SfGameCameraModeRequest",
-      "address": "0x80020990",
-      "status": "AUTHORED name: retail-only camera mode request check (no prototype counterpart in SIPHON.MAP). Reference only, no matching credit."
-    },
-    {
       "name": "SfCameraAccessInfo",
       "address": "0x80019768",
       "status": "AUTHORED name: static camera frame-info accessor called by CameraAccessFrameInfo/CameraAccessMoveInfo (prototype 0x800193A8 has no SIPHON.MAP symbol). Reference only, no matching credit."
@@ -15565,11 +15659,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "SfGameCameraModeConfigure",
-      "address": "0x8001D29C",
-      "status": "AUTHORED name: static camera mode configuration routine (prototype 0x8001D26C has no SIPHON.MAP symbol) called by GameCameraSetMode. Reference only, no matching credit."
-    },
-    {
       "name": "EGSDisplaySetFlashTime",
       "address": "0x800CC790",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -15577,11 +15666,6 @@
     {
       "name": "CollisionGobjReleaseModeGrabCAS",
       "address": "0x8006F854",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "InterfaceAddNPC",
-      "address": "0x8003D000",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
@@ -16453,6 +16537,14 @@
     {
       "name": "sub_80019E18",
       "address": "0x80019E18"
+    },
+    {
+      "name": "sub_80020A8C",
+      "address": "0x80020A8C"
+    },
+    {
+      "name": "sub_8004FD20",
+      "address": "0x8004FD20"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -23846,6 +23938,30 @@
       "size": 1,
       "access_width": 1,
       "identity_evidence": "Authored name; end-of-level fade-started flag set by LevelDoEOL (sub_80017698)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfGameCameraModeTable",
+      "address": "0x80119208",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored name; pointer to the 60-byte camera mode table written by SfGameCameraModeConfigure. Retail addresses this word as its own symbol (a fresh lui/lw per access), although it lies at +0x74 inside the authored sf_game_camera_control view",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gLevelSpecificNpcName",
+      "address": "0x80116934",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "demo SIPHON.MAP name (demo 0x801159CC, the same 0x3C spacing as gLevelSpecificNpc2Name); not in the prototype MAP; marker text for the first level-specific NPC, read by InterfaceAddNPC",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gLevelSpecificNpc2Name",
+      "address": "0x80116970",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "demo SIPHON.MAP name (demo 0x80115A08); not in the prototype MAP; marker text for the second level-specific NPC, read by InterfaceAddNPC",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],
