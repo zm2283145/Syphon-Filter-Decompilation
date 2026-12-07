@@ -3902,3 +3902,282 @@ void NPCTryToDeactivate(int32_t force, int32_t id2)
     }
 }
 #endif
+
+/* 0x8005D5B0: NPCIQ (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Per-frame NPC awareness update: refreshes move mode, handles player sightings and the invisibility cheat, steps the awareness level (unaware, suspicious, alert) with its countdown, releases kneeling NPCs that should stand, runs the shooting logic, and arms the 40-frame reaction to a nearby or audible player when the NPC can act on it. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void NPCIQ(struct SfIqGobj *obj)
+{
+    typedef struct SfIqHealth { uint8_t pad0[8]; int16_t health; } SfIqHealth;
+    typedef struct SfIqRt { uint8_t pad0[24]; SfIqHealth *hp; } SfIqRt;
+    typedef struct SfIqRec { int32_t model; uint8_t pad4[32]; union { uint32_t w; uint8_t b; } u36; uint8_t pad40[8]; int32_t parent; SfIqRt *runtime; uint8_t pad56[20]; } SfIqRec;
+    typedef struct SfIqModel { int16_t type; int16_t pad2; int32_t w4, w8, w12, w16; } SfIqModel;
+    typedef struct SfIqNpc { uint8_t pad0[32]; uint32_t flags; uint8_t pad36[8]; int16_t s44; uint8_t pad46[6]; int16_t s52; int16_t s54; uint8_t pad56[4]; int32_t w60; uint8_t pad64; uint8_t b65; uint8_t pad66; uint8_t b67; uint8_t b68; uint8_t pad69[2]; uint8_t b71; uint8_t b72; uint8_t pad73[2]; uint8_t b75; uint8_t b76; uint8_t pad77[7]; uint8_t b84; } SfIqNpc;
+    typedef struct SfIqAnim { uint8_t pad0[8]; uint8_t flags; } SfIqAnim;
+    typedef struct SfIqCas { uint8_t pad0[4]; uint32_t flags; uint8_t pad8[80]; int16_t s88; uint8_t pad90[122]; int32_t w212; } SfIqCas;
+    typedef struct SfIqW16 { uint32_t flags; } SfIqW16;
+    typedef struct SfIqGobj { int16_t h0; int16_t id; int32_t w4; SfIqAnim *anim; int32_t w12; SfIqW16 *w16; SfIqCas *cas; SfIqRt *hp; SfIqNpc *npc; } SfIqGobj;
+    extern SfIqRec *sfIqInfo __asm__("gameObjectsInfo");
+    extern SfIqModel *sfIqModels __asm__("gameObjectsModelInfo");
+    extern int32_t gPlayerOffset;
+    extern int16_t SfNpcStrafeGobjId;
+    extern uint8_t npcPCInvisibleFlag;
+    extern int16_t SfInt16_80116A22;
+    extern uint8_t SfByte_8011691C;
+    extern int32_t sfIqPcPos[] __asm__("pcPos");
+    extern int32_t sfIqViewOrigin[] __asm__("SfNpcViewOrigin");
+    extern void sfIqMoveMode(SfIqGobj *obj) __asm__("NPCGetMoveMode");
+    extern void sfIqSetAware(SfIqGobj *obj, int32_t level, int32_t mode, int32_t force) __asm__("NPCSetAwarenessLevel");
+    extern void sfIqSighting(SfIqGobj *obj) __asm__("NPCRecordPlayerSighting");
+    extern void sfIqKneelRelease(SfIqGobj *obj) __asm__("npcRequestKneelRelease");
+    extern void sfIqSetLOS(SfIqGobj *obj, int32_t seen, int32_t arg) __asm__("NPCSetLOSFirstSeen");
+    extern void sfIqShoot(SfIqGobj *obj, int32_t arg) __asm__("doShootingLogic");
+    extern int32_t sfIqFuzzy(int32_t *a, int32_t *b, int32_t *out) __asm__("EGSGeometry_GetFuzzyDistancePoint2Point");
+    extern void sfIqCas(int32_t id, int32_t action) __asm__("CASRequestAction");
+#define SF_IQ_ALERT() \
+    if (npc->b67 != npc->b68 && !(npc->flags & 0x08000000)) npc->flags |= 0x200000
+    SfIqNpc *npc = obj->npc;
+    uint32_t flags = npc->flags;
+    int32_t sawPlayer;
+    SfIqRec *rec;
+    uint8_t b71;
+    int32_t dist;
+
+    if (!(flags & 0x400))
+        sfIqMoveMode(obj);
+    if (obj->id != 666 && sfIqModels[sfIqInfo[obj->id].model].type == 2) {
+        sfIqSetAware(obj, 2, 0, 0);
+        SfNpcStrafeGobjId = obj->id;
+    }
+    sawPlayer = flags & 0x100;
+    if (npcPCInvisibleFlag) {
+        sawPlayer = 0;
+        npc->s54 = 0;
+        npc->flags &= ~0x100;
+    }
+    if (npc->s54 > 0) {
+        if (npc->b72 == 0) {
+            sfIqSetAware(obj, 2, 0, 1);
+            SF_IQ_ALERT();
+        } else if (npc->b72 == 1) {
+            sfIqSetAware(obj, 2, 0, 0);
+        } else {
+            sfIqSighting(obj);
+        }
+    }
+    if (npc->b72 == 0 && sawPlayer) {
+        sfIqSetAware(obj, 2, 0, 1);
+        SF_IQ_ALERT();
+    }
+    if (npc->b72 == 1) {
+        if (sawPlayer) {
+            sfIqSetAware(obj, 2, 0, 1);
+            SF_IQ_ALERT();
+        } else if (--npc->s52 <= 0 && !(flags & 0x400)) {
+            sfIqSighting(obj);
+            if (flags & 0x4000) {
+                sfIqSetAware(obj, 2, 1, 0);
+                npc->flags &= ~0x4000;
+            }
+        }
+    }
+    if (npc->b72 == 2) {
+        if (npc->flags & 0x20000000) {
+            if (obj->npc->flags & 0x80000) {
+                int32_t t = obj->cas->w212;
+
+                if (SfInt16_80116A22 < (t & ~0xC000) || (t & 0x8000)) {
+                    obj->npc->flags &= ~0x80000;
+                    npc->b65 = 0;
+                    sfIqKneelRelease(obj);
+                    npc->b65 = 127;
+                    npc->b76 = 0;
+                }
+            }
+        } else if (obj->cas->flags & 8) {
+            if (--npc->s52 <= 0 && !(flags & 0x400))
+                sfIqSetAware(obj, 1, 0, 0);
+        } else if (sawPlayer && (obj->anim->flags & 0x40)) {
+            sfIqSetLOS(obj, 1, 1);
+        }
+        if (!(flags & 0x8000))
+            sfIqShoot(obj, obj->cas->s88);
+    }
+    npc->s54 = 0;
+    if (npc->b84)
+        return;
+    npc->flags &= ~0x40000;
+    if (flags & 0x40000000) {
+        if (npc->b72 == 0)
+            sfIqSetAware(obj, 2, 0, 1);
+        sfIqFuzzy(sfIqPcPos, sfIqViewOrigin, &dist);
+        if (dist < 512) {
+            npc->b84 = 40;
+            npc->flags |= 0x40000;
+        }
+    }
+    npc->flags &= ~0x40000000;
+    if (npc->flags & 0x40000)
+        return;
+    if (npc->b72 == 0 || (npc->flags & 0x400) || (flags & 0x800) || (npc->flags & 0x08000000))
+        return;
+    if (SfByte_8011691C || !(flags & 0x100))
+        return;
+    if (!sfIqInfo[obj->id].u36.b && (sfIqInfo[obj->id].u36.w & 0x3000) != 0x1000 && (sfIqInfo[obj->id].u36.w & 0x3000) != 0x2000)
+        return;
+    b71 = npc->b71;
+    if (b71 <= 50 || npc->b75 == 1)
+        return;
+    if (obj->cas->s88 < 80 && (npc->flags & 0x2000) && npc->s44 >= (100 - b71) * 32)
+        return;
+    if (sfIqInfo[gPlayerOffset].runtime->hp->health <= 0)
+        return;
+    if (!(npc->flags & 0x40000) && (obj->w16->flags & 8) && obj->npc->w60 == 0) {
+        sfIqCas(obj->id, 76);
+        npc->w60 = 76;
+    }
+    npc->b84 = 40;
+    npc->flags |= 0x40000;
+#undef SF_IQ_ALERT
+}
+#endif
+
+/* 0x8005C9E4: initPointAction (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Starts the scripted action for an NPC's current path point (kneel-and-shoot, roll, strafe, grenade, flip switch, open door, look, disarm bomb), including the surrender check, grenade weapon swap and bomb-disarm message, then primes the NPC from the chosen action script and calls doPointAction. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void initPointAction(struct SfPaPath *path, struct SfPaGobj *obj, int32_t kind)
+{
+    typedef struct SfPaPath { uint8_t pad0[6]; uint16_t flags; uint8_t pad8[4]; } SfPaPath;
+    typedef struct SfPaScript { int16_t kind; uint16_t duration; uint8_t pad4[2]; uint16_t moveMode; int16_t shoot; } SfPaScript;
+    typedef struct SfPaHealth { uint8_t pad0[8]; int16_t health; } SfPaHealth;
+    typedef struct SfPaRt { uint8_t pad0; uint8_t flags1; uint8_t pad2[22]; SfPaHealth *hp; } SfPaRt;
+    typedef struct SfPaRec { int32_t model; uint8_t pad4[32]; union { uint32_t w; uint8_t b; } u36; uint8_t pad40[8]; int32_t parent; SfPaRt *runtime; uint8_t pad56[20]; } SfPaRec;
+    typedef struct SfPaModel { int16_t type; int16_t pad2; int32_t w4, w8, w12, w16; } SfPaModel;
+    typedef struct SfPaNpc { uint8_t pad0[32]; uint32_t flags; uint8_t pad36[4]; SfPaScript *script; uint8_t pad44[4]; int16_t s48; uint8_t pad50[15]; uint8_t b65; uint8_t b66; uint8_t b67; uint8_t pad68[2]; uint8_t b70; uint8_t pad71; uint8_t b72; uint8_t b73; } SfPaNpc;
+    typedef struct SfPaCas { int16_t id; uint8_t pad2[86]; int16_t s88; } SfPaCas;
+    typedef struct SfPaGobj { int16_t h0; int16_t id; uint8_t pad4[16]; SfPaCas *cas; void *hp; SfPaNpc *npc; uint8_t pad32[3]; uint8_t flags23; } SfPaGobj;
+    extern SfPaRec *sfPaInfo __asm__("gameObjectsInfo");
+    extern SfPaModel *sfPaModels __asm__("gameObjectsModelInfo");
+    extern SfPaGobj *sfPaPlayer __asm__("gObjPlayer");
+    extern int32_t gPlayerOffset;
+    extern uint8_t *SfNpcGrenadeGobjs[];
+    extern int16_t SfNpcStrafeGobjId;
+    extern int16_t SfInt16_801167A0;
+    extern int16_t npcGrenadeThrowerID;
+    extern uint16_t SfHalf_80116926;
+    extern int16_t gSysInfo[];
+    extern SfPaScript kneelStandShoot[], kneelRollShootRoll[], strafeOutStrafeBack[], look[], openDoor[], flipSwitch[], disarmBomb[], grenade[];
+    extern void sfPaPost(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f, int32_t g, int32_t h) __asm__("SysPostMessage");
+    extern void sfPaXA(int32_t id, SfPaGobj *obj, int32_t c) __asm__("SysPlayXA");
+    extern void sfPaBox(SfPaGobj *obj, int32_t a, int32_t b, int32_t c, int32_t d) __asm__("CobjAddCollisionBoxGobj");
+    extern void sfPaSurrender(SfPaGobj *obj) __asm__("NPCSurrender");
+    extern int32_t sfPaGrenadeLink(SfPaGobj *obj) __asm__("NPCGetGrenadeLink");
+    extern void sfPaKneelRelease(SfPaGobj *obj) __asm__("npcRequestKneelRelease");
+    extern void sfPaDo(SfPaGobj *obj, int32_t kind) __asm__("doPointAction");
+#define SF_PA_TYPE(i) sfPaModels[sfPaInfo[i].model].type
+    SfPaNpc *npc = obj->npc;
+    uint32_t flags = npc->flags;
+    int32_t action;
+    int32_t ref;
+    SfPaRt *bomb;
+
+    npc->flags = flags | 0x800;
+    action = path[npc->b67].flags & 0xF;
+    if ((action == 0 && (action = kind) == 0) || sfPaInfo[gPlayerOffset].runtime->hp->health <= 0)
+        goto none;
+    npc->flags = flags | 0xC00;
+    if (npc->b72 == 0 || action == kind) {
+        if (action != 4) {
+            if (action != 6) {
+                npc->flags &= ~0x400;
+                return;
+            }
+            npc->script = look;
+        } else {
+            if (!(npc->flags & 8))
+                goto flip;
+            ref = sfPaInfo[obj->id].parent;
+            bomb = sfPaInfo[ref].runtime;
+            if (bomb == NULL || (bomb->flags1 & 0x80))
+                goto skip;
+            npc->script = disarmBomb;
+            sfPaPost(20, 3, obj->id, ref, 0, 0, 0, 0);
+            obj->flags23 &= ~1;
+            npc->flags &= ~8;
+            sfPaXA((obj->id & 3) + 378, obj, 0);
+            if (!(npc->flags & 0x20000)) {
+                sfPaBox(obj, 1, 0, 1, 1);
+                npc->flags |= 0x20000;
+            }
+        }
+    } else {
+        switch (action) {
+        case 1:
+            if (obj->id != 666 && SF_PA_TYPE(obj->id) == 101 && !sfPaInfo[obj->id].u36.b
+                && (sfPaInfo[obj->id].u36.w & 0x3000) != 0x1000 && (sfPaInfo[obj->id].u36.w & 0x3000) != 0x2000
+                && sfPaPlayer->cas->id == obj->id && sfPaPlayer->cas->s88 > 50) {
+                sfPaSurrender(obj);
+                goto skip;
+            }
+            npc->script = kneelStandShoot;
+            break;
+        case 2:
+            if (npc->b72 == 0 || (npc->flags & 0x100))
+                goto skip;
+            npc->script = kneelRollShootRoll;
+            npc->b73 = npc->b67;
+            break;
+        case 7:
+            if (npc->b72 == 0 || (npc->flags & 0x100) || SfInt16_801167A0 >= 0)
+                goto skip;
+            npc->script = strafeOutStrafeBack;
+            npc->b73 = npc->b67;
+            sfPaKneelRelease(obj);
+            SfNpcStrafeGobjId = obj->id;
+            SfInt16_801167A0 = obj->id;
+            break;
+        case 3:
+            if (npc->b72 != 2 || !*SfNpcGrenadeGobjs[1] || sfPaGrenadeLink(obj) < 0)
+                goto skip;
+            npcGrenadeThrowerID = obj->id;
+            npc->b65 = 0;
+            if (!(sfPaInfo[obj->id].u36.b ? sfPaInfo[obj->id].u36.b == 19 : (sfPaInfo[obj->id].u36.w & 0x3000) == 0x1000)
+                && !(sfPaInfo[obj->id].u36.b ? sfPaInfo[obj->id].u36.b == 20 : (sfPaInfo[obj->id].u36.w & 0x3000) != 0x1000 && (sfPaInfo[obj->id].u36.w & 0x3000) == 0x2000)) {
+                SfHalf_80116926 = sfPaInfo[obj->id].u36.b;
+                sfPaInfo[obj->id].u36.b = (sfPaInfo[obj->id].u36.w & 0x3000) != 0x2000 ? 19 : 20;
+            }
+            npc->script = grenade;
+            break;
+        skip:
+            npc->flags &= ~0x400;
+            break;
+        case 4:
+            if (gSysInfo[0] == 13 && obj->id != 666 && SF_PA_TYPE(obj->id) == 101) {
+                npc->flags &= ~0x400;
+                obj->npc->flags |= 0x80000;
+                break;
+            }
+        flip:
+            npc->script = flipSwitch;
+            break;
+        case 5:
+            npc->script = openDoor;
+            break;
+        default:
+        none:
+            npc->flags &= ~0x400;
+            return;
+        }
+    }
+    if (npc->flags & 0x400) {
+        npc->flags &= ~0x800;
+        npc->b66 = 0;
+        npc->s48 = npc->script->duration;
+        npc->b70 = npc->script->moveMode;
+        if (npc->script->shoot)
+            npc->flags |= 0x8000;
+        else
+            npc->flags &= ~0x8000;
+        sfPaDo(obj, npc->script->kind);
+    }
+#undef SF_PA_TYPE
+}
+#endif

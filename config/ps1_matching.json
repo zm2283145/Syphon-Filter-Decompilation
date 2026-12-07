@@ -13748,6 +13748,41 @@
         "--dont-force-G0",
         "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gObjPlayer,gExeTick,npcList,gLevelSpecificNpcID,gLevelSpecificNpcID2"
       ]
+    },
+    {
+      "name": "NPCIQ",
+      "address": "0x8005D5B0",
+      "size": 1624,
+      "prototype": "0x8005E260",
+      "target_sha256": "97b92e9180d893a3c162097b8a4d56344bd5f28f15d1036be7f7c92243d9eabe",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerOffset"
+      ]
+    },
+    {
+      "name": "initPointAction",
+      "address": "0x8005C9E4",
+      "size": 1700,
+      "prototype": "0x8005D9D8",
+      "target_sha256": "c02dbdafbeaf036aa6157f4bfac499a77dae768f19e59dafe6e7dff849b708ef",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerOffset,gObjPlayer"
+      ],
+      "rodata": {
+        "address": "0x80011FD0",
+        "size": 28,
+        "target_sha256": "87503c7648446dbac3104b87cb1ed7bf22b94211a52203c304931ddd669daa16",
+        "unowned_alignment_pad": {
+          "bytes": 4,
+          "reason": "gcc 2.7.2 pads the 7-entry jump table (28 bytes) to 8-byte alignment; retail leaves the following word unowned (checker f07e6374 accepts flagged unowned alignment padding after odd-length jump tables), credit stays at 28"
+        }
+      }
     }
   ],
   "external_functions": [
@@ -23265,6 +23300,62 @@
       "size": 2,
       "access_width": 2,
       "identity_evidence": "Object id passed to the last successful NPCTryToDeactivate (0x8005FD4C) call",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "kneelStandShoot",
+      "address": "0x8010C9C0",
+      "size": 52,
+      "identity_evidence": "NPC point-action script table; name from the prototype and demo SIPHON.MAPs, whose table order and spacing (52/80/52/20/40/32/32 bytes) match retail. Referenced by initPointAction (0x8005C9E4)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "kneelRollShootRoll",
+      "address": "0x8010C9F4",
+      "size": 80,
+      "identity_evidence": "NPC point-action script table; name from the prototype and demo SIPHON.MAPs, whose table order and spacing (52/80/52/20/40/32/32 bytes) match retail. Referenced by initPointAction (0x8005C9E4)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "strafeOutStrafeBack",
+      "address": "0x8010CA44",
+      "size": 52,
+      "identity_evidence": "NPC point-action script table; name from the prototype and demo SIPHON.MAPs, whose table order and spacing (52/80/52/20/40/32/32 bytes) match retail. Referenced by initPointAction (0x8005C9E4)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "look",
+      "address": "0x8010CA78",
+      "size": 20,
+      "identity_evidence": "NPC point-action script table; name from the prototype and demo SIPHON.MAPs, whose table order and spacing (52/80/52/20/40/32/32 bytes) match retail. Referenced by initPointAction (0x8005C9E4)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "openDoor",
+      "address": "0x8010CA8C",
+      "size": 40,
+      "identity_evidence": "NPC point-action script table; name from the prototype and demo SIPHON.MAPs, whose table order and spacing (52/80/52/20/40/32/32 bytes) match retail. Referenced by initPointAction (0x8005C9E4)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "flipSwitch",
+      "address": "0x8010CAB4",
+      "size": 32,
+      "identity_evidence": "NPC point-action script table; name from the prototype and demo SIPHON.MAPs, whose table order and spacing (52/80/52/20/40/32/32 bytes) match retail. Referenced by initPointAction (0x8005C9E4)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "disarmBomb",
+      "address": "0x8010CAD4",
+      "size": 32,
+      "identity_evidence": "NPC point-action script table; name from the prototype and demo SIPHON.MAPs, whose table order and spacing (52/80/52/20/40/32/32 bytes) match retail. Referenced by initPointAction (0x8005C9E4)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "grenade",
+      "address": "0x8010CAF4",
+      "size": 40,
+      "identity_evidence": "NPC point-action script table; name from the prototype and demo SIPHON.MAPs, whose table order and spacing (52/80/52/20/40/32/32 bytes) match retail. Referenced by initPointAction (0x8005C9E4)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],
