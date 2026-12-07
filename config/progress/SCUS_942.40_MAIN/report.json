@@ -1,16 +1,16 @@
 {
   "measures": {
-    "fuzzy_match_percent": 50.395496,
+    "fuzzy_match_percent": 50.449924,
     "total_code": "1021504",
-    "matched_code": "514792",
-    "matched_code_percent": 50.395496,
+    "matched_code": "515348",
+    "matched_code_percent": 50.449924,
     "total_data": "153548",
     "matched_data": "153536",
     "matched_data_percent": 99.99219,
     "total_functions": 2710,
-    "matched_functions": 2175,
-    "matched_functions_percent": 80.2583,
-    "total_units": 2657
+    "matched_functions": 2178,
+    "matched_functions_percent": 80.369,
+    "total_units": 2660
   },
   "units": [
     {
@@ -7596,16 +7596,16 @@
     {
       "name": "core/__unrecovered_range_8002337C",
       "measures": {
-        "total_code": "3836",
+        "total_code": "3604",
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "3836",
+          "size": "3604",
           "metadata": {}
         }
       ],
@@ -7615,17 +7615,50 @@
           "size": "3604",
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "sub_80024190",
-          "size": "232",
-          "metadata": {},
-          "address": "3604"
         }
       ],
       "metadata": {
         "complete": false,
         "source_path": "src/xport",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/iPlayerFlashlightChangeState",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "232",
+        "matched_code": "232",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "232",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iPlayerFlashlightChangeState",
+          "size": "232",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/demo_map_matches.c",
         "progress_categories": [
           "core"
         ]
@@ -20635,33 +20668,66 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800501F8",
+      "name": "core/ParticleIsNPCOnFire",
       "measures": {
-        "total_code": "564",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "96",
+        "matched_code": "96",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "564",
+          "size": "96",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800501F8",
+          "name": "ParticleIsNPCOnFire",
           "size": "96",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/demo_map_matches.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_80050258",
+      "measures": {
+        "total_code": "468",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "468",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_80050258",
           "size": "468",
           "metadata": {},
-          "address": "96"
+          "address": "0"
         }
       ],
       "metadata": {
@@ -22355,33 +22421,66 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800588A8",
+      "name": "core/NPCSurrender",
       "measures": {
-        "total_code": "640",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "228",
+        "matched_code": "228",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "640",
+          "size": "228",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800588A8",
+          "name": "NPCSurrender",
           "size": "228",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/demo_map_matches.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_8005898C",
+      "measures": {
+        "total_code": "412",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "412",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_8005898C",
           "size": "412",
           "metadata": {},
-          "address": "228"
+          "address": "0"
         }
       ],
       "metadata": {
@@ -101927,16 +102026,16 @@
       "id": "core",
       "name": "Main executable",
       "measures": {
-        "fuzzy_match_percent": 52.4276,
+        "fuzzy_match_percent": 52.495586,
         "total_code": "817844",
-        "matched_code": "428776",
-        "matched_code_percent": 52.4276,
+        "matched_code": "429332",
+        "matched_code_percent": 52.495586,
         "matched_data_percent": 100.0,
         "total_functions": 2256,
-        "matched_functions": 1788,
-        "matched_functions_percent": 79.25532,
+        "matched_functions": 1791,
+        "matched_functions_percent": 79.3883,
         "complete_data_percent": 100.0,
-        "total_units": 2055
+        "total_units": 2058
       }
     },
     {

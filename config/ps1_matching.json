@@ -12744,6 +12744,34 @@
         "--dont-force-G0"
       ],
       "prototype": "0x8006A7F8"
+    },
+    {
+      "name": "ParticleIsNPCOnFire",
+      "address": "0x800501F8",
+      "size": 96,
+      "target_sha256": "7496ef9dacede42c9bc4e798eddd1529b22d7e32df67a28c9556be8b7ae3e219",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
+      "name": "NPCSurrender",
+      "address": "0x800588A8",
+      "size": 228,
+      "target_sha256": "cc428c96d10df48eb86f54ff4639a18ee506c0e05d9de371f9dac51cd00ea746",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": []
+    },
+    {
+      "name": "iPlayerFlashlightChangeState",
+      "address": "0x80024190",
+      "size": 232,
+      "target_sha256": "76db3dd8230b741bef120e8e0cb38f7dc72ab911cd6e4063558512501e90cad8",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gObjPlayer,gPlayerFlashlight"
+      ]
     }
   ],
   "external_functions": [
@@ -14590,7 +14618,8 @@
     },
     {
       "name": "sub_800501F8",
-      "address": "0x800501F8"
+      "address": "0x800501F8",
+      "status": "Existing retail address alias of the matched ParticleIsNPCOnFire; no additional function credit."
     },
     {
       "name": "sub_8001629C",
@@ -14602,7 +14631,8 @@
     },
     {
       "name": "sub_80024190",
-      "address": "0x80024190"
+      "address": "0x80024190",
+      "status": "Existing retail address alias of the matched iPlayerFlashlightChangeState; no additional function credit."
     },
     {
       "name": "OuterProduct0",
@@ -15009,6 +15039,10 @@
       "identity_evidence": "Retail call target of NPCGenerate in the position of the prototype NPCFindGeneratorPath call; callee body not reconstructed",
       "name": "sub_8005EEA4",
       "address": "0x8005EEA4"
+    },
+    {
+      "name": "sub_8008C720",
+      "address": "0x8008C720"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -21593,6 +21627,13 @@
       "access_width": 2,
       "identity_evidence": "gp+2022 half: current level index read by SortDamage (main-b)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfPlayerFlashlightPointSource",
+      "address": "0x80135D88",
+      "size": 48,
+      "identity_evidence": "Authored name; point-source light record passed to EGSDisplayPointSourceOn/Off by iPlayerFlashlightChangeState",
+      "inferred_type": "Authored access view only; size follows the 48-byte point-source records SfGrenadeLauncherLight and SfFireLight; no original declaration, allocation or data matching claim"
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

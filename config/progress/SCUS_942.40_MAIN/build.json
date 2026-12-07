@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "fa5ec8f90b79f22e1c365e598884769010df52574c59dcc8f82ab5798c14a88c",
+  "source_digest": "66d7466f57fec40ce3b06070cd8f771b4ef6d1d68f145cc7e27ef8efa19ce7fa",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -18527,12 +18527,52 @@
       "compiled_size": 376,
       "compiled_sha256": "c1d8e084a2ff6e30075ea0efeb86f1eab48e84086ab3814b8855371a63d07af6",
       "exact": true
+    },
+    {
+      "name": "ParticleIsNPCOnFire",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800501F8",
+      "target_size": 96,
+      "compiled_size": 96,
+      "compiled_sha256": "7496ef9dacede42c9bc4e798eddd1529b22d7e32df67a28c9556be8b7ae3e219",
+      "exact": true
+    },
+    {
+      "name": "NPCSurrender",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800588A8",
+      "target_size": 228,
+      "compiled_size": 228,
+      "compiled_sha256": "cc428c96d10df48eb86f54ff4639a18ee506c0e05d9de371f9dac51cd00ea746",
+      "exact": true
+    },
+    {
+      "name": "iPlayerFlashlightChangeState",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gObjPlayer,gPlayerFlashlight"
+      ],
+      "address": "0x80024190",
+      "target_size": 232,
+      "compiled_size": 232,
+      "compiled_sha256": "76db3dd8230b741bef120e8e0cb38f7dc72ab911cd6e4063558512501e90cad8",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "fa5ec8f90b79f22e1c365e598884769010df52574c59dcc8f82ab5798c14a88c",
+    "source_digest": "66d7466f57fec40ce3b06070cd8f771b4ef6d1d68f145cc7e27ef8efa19ce7fa",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

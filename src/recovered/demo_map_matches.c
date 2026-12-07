@@ -145,3 +145,71 @@ int16_t SysPlaySong(int32_t type, int32_t song, int32_t source, int32_t position
     return handle;
 }
 #endif
+
+/* 0x800501F8: ParticleIsNPCOnFire (demo SIPHON.MAP name; not in the prototype MAP, so the name rests on demo address-order alignment only). Returns 1 when the character's fire particle group (ParticleFindGroup with id | 0x4000) exists and its middle 16 flag bits are in 1..0xFF00, otherwise 0. The existing retail binding sub_800501F8 is kept as a caller alias. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t ParticleIsNPCOnFire(int32_t id)
+{
+    extern void *ParticleFindGroup(int32_t id);
+    int32_t onFire = 0;
+    int32_t *fire = (int32_t *)ParticleFindGroup((int16_t)(id | 0x4000));
+
+    if (fire != 0) {
+        int32_t v = *fire & 0xFFFF00;
+        if (v > 0 && v <= 0xFF00)
+            onFire = 1;
+    }
+    return onFire;
+}
+#endif
+
+/* 0x800588A8: NPCSurrender (demo SIPHON.MAP name; not in the prototype MAP, so the name rests on demo address-order alignment only). For a living NPC (animation health above 0) that has not surrendered yet (NPC flag 0x400000): requests action 86, and when its object record holds a weapon (byte 36 set or weapon kind 0x1000/0x2000) drops it (WeaponDrop mode 1), requests action 37 and clears NPC byte 65; then sets the surrendered flag. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void NPCSurrender(uint8_t *gobj)
+{
+    extern void CASRequestAction(int32_t id, int32_t action);
+    extern void WeaponDrop(void *weapon, int32_t mode);
+    uint8_t *npc = *(uint8_t **)(gobj + 28);
+
+    if (*(int16_t *)(*(uint8_t **)(gobj + 24) + 8) > 0 && !(*(uint32_t *)(npc + 32) & 0x400000)) {
+        uint8_t *info;
+        uint32_t kind;
+
+        CASRequestAction(*(int16_t *)(gobj + 2), 86);
+        info = (uint8_t *)((uintptr_t)(*(int16_t *)(gobj + 2) * 76) + (uintptr_t)gameObjectsInfo);
+        if (info[36] != 0 || (kind = *(uint32_t *)(info + 36) & 0x3000) == 0x1000 || kind == 0x2000) {
+            WeaponDrop(gobj, 1);
+            CASRequestAction(*(int16_t *)(gobj + 2), 37);
+            npc[65] = 0;
+        }
+        *(uint32_t *)(npc + 32) |= 0x400000;
+    }
+}
+#endif
+
+/* 0x80024190: iPlayerFlashlightChangeState (demo SIPHON.MAP name; not in the prototype MAP, so the name rests on demo address-order alignment only). Turns the player's flashlight on (EGSDisplayFlashlightOn, its point source SfPlayerFlashlightPointSource and the gun-flash glow, called with two arguments as in retail) or off (the matching off calls, clearing flag 0x10 of the player animation and EndFlash), then calls sub_8008C720 and the optional flashlight-change callback in SfWord_8011694C. The existing retail binding sub_80024190 is kept as a caller alias. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void iPlayerFlashlightChangeState(uint8_t on)
+{
+    extern int32_t gPlayerFlashlight;
+    extern uint8_t SfPlayerFlashlightPointSource[];
+    extern int32_t EGSDisplayFlashlightOff(uint32_t *light);
+    extern void sub_8008C720(void);
+    extern void sfFlashlightGunFlash(void *owner, int32_t kind) __asm__("EGSAnimGunFlash");
+    extern void (*SfWord_8011694C)(int32_t on);
+
+    if (on) {
+        EGSDisplayFlashlightOn((uint32_t *)&gPlayerFlashlight);
+        EGSDisplayPointSourceOn((uint32_t)(uintptr_t)SfPlayerFlashlightPointSource);
+        sfFlashlightGunFlash(*(void **)(gObjPlayer + 8), 666);
+    } else {
+        EGSDisplayFlashlightOff((uint32_t *)&gPlayerFlashlight);
+        EGSDisplayPointSourceOff((uint32_t)(uintptr_t)SfPlayerFlashlightPointSource);
+        (*(uint8_t **)(gObjPlayer + 8))[10] &= ~0x10;
+        EndFlash(*(int32_t *)(gObjPlayer + 8));
+    }
+    sub_8008C720();
+    if (SfWord_8011694C)
+        SfWord_8011694C(on);
+}
+#endif
