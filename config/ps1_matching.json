@@ -13818,6 +13818,20 @@
           "reason": "gcc 2.7.2 pads the 41-entry jump table (164 bytes) to 8-byte alignment; retail leaves the following word unowned (checker f07e6374 accepts flagged unowned alignment padding after odd-length jump tables), credit stays at 164"
         }
       }
+    },
+    {
+      "name": "NPCKill",
+      "address": "0x8006090C",
+      "size": 2588,
+      "prototype": "0x80061358",
+      "target_sha256": "b857ce076ee2644e10baaa8d0c5f11b1fb313d7229a3f2052db77d6cdf43621b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-la",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gTaserGobjID"
+      ]
     }
   ],
   "external_functions": [
@@ -16118,6 +16132,10 @@
     {
       "name": "NPCRestore",
       "address": "0x800663A8"
+    },
+    {
+      "name": "sub_80027094",
+      "address": "0x80027094"
     }
   ],
   "global_pointer": "0x80115C68",

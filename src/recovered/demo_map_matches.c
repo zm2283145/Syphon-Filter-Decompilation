@@ -4448,3 +4448,182 @@ void NPCObjDispatch(struct SfNoMsg *msg)
 #undef SF_NO_TYPE
 }
 #endif
+
+/* 0x8006090C: NPCKill (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). NPC death handler: plays the death sound, clears line-of-sight state and requests the death CAS action, ends any burst; then, when the NPC stands on a path, either drops it to a linked ledge point (kind 7) or picks the linked cover point farthest along the killer's push direction, sets up the fall/move path and damages a carried hostage. Removes the NPC's collision box and returns the resulting state (0, 15 or 17). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t NPCKill(int32_t id, int32_t killer, int32_t arg)
+{
+    typedef struct SfNkVec { int32_t x, y, z, w; } SfNkVec;
+    typedef struct SfNkPoint { int16_t x, y, z; uint16_t flags; int8_t links[3]; uint8_t pad11; } SfNkPoint;
+    typedef struct SfNkPath { uint8_t pad0[68]; uint8_t active; uint8_t pad69[3]; SfNkVec from; SfNkVec to; } SfNkPath;
+    typedef struct SfNkMove { uint8_t pad0[300]; int32_t y; uint8_t pad304[100]; uint32_t flags; SfNkPath *path; } SfNkMove;
+    typedef struct SfNkMat { uint8_t pad0[20]; int32_t t[3]; } SfNkMat;
+    typedef struct SfNkAnim { uint8_t pad0[12]; SfNkMat *mat; } SfNkAnim;
+    typedef struct SfNkCas { int16_t tid; } SfNkCas;
+    typedef struct SfNkNpc { uint8_t pad0[32]; uint32_t flags; uint8_t pad36[14]; int16_t y; uint8_t pad52[13]; uint8_t burst; uint8_t pad66; uint8_t curPoint; } SfNkNpc;
+    typedef struct SfNkGobj { int16_t h0; int16_t id; int32_t w4; SfNkAnim *anim; SfNkMove *move; void *state; SfNkCas *cas; void *health; SfNkNpc *npc; uint8_t pad32[3]; uint8_t b35; } SfNkGobj;
+    typedef struct SfNkRec { int32_t model; uint8_t pad4[32]; union { uint32_t w; uint8_t b; } u36; uint8_t pad40[8]; int32_t ref; SfNkGobj *runtime; uint8_t pad56[20]; } SfNkRec;
+    typedef struct SfNkModel { int16_t type; uint8_t pad2[18]; } SfNkModel;
+    typedef struct SfNkWeapon { uint8_t pad0[12]; uint32_t flags; uint8_t pad16[4]; uint32_t low : 6, nearDamage : 10, farDamage : 10, rate : 5, high : 1; uint8_t pad24[8]; } SfNkWeapon;
+    extern SfNkRec *sfNkInfo __asm__("gameObjectsInfo");
+    extern SfNkModel *sfNkModels __asm__("gameObjectsModelInfo");
+    extern SfNkPoint *sfNkPath __asm__("pathInfo");
+    extern int16_t sfNkTaser __asm__("gTaserGobjID");
+    extern SfNkWeapon sfNkWeapons[] __asm__("gWeaponInfo");
+    extern void sfNkPathInfo(int32_t id, int32_t *start, SfNkPoint **path) __asm__("LevelGetPathInfo");
+    extern void sfNkSound(int32_t kind, int32_t id, void *pos, int32_t volume) __asm__("NPCSoundGobj");
+    extern void sfNkSeen(SfNkGobj *obj, int32_t a, int32_t b) __asm__("NPCSetLOSFirstSeen");
+    extern void sfNkCasAction(int32_t id, int32_t action) __asm__("CASRequestAction");
+    extern int32_t sfNkRand(void) __asm__("rand");
+    extern void sfNkMoveTo(SfNkMove *move, SfNkVec *to, int32_t a, int32_t b, int32_t c) __asm__("sub_80027094");
+    extern void sfNkDamage(int32_t from, int32_t by, int32_t to, int16_t damage, int16_t action) __asm__("DamageGOBJ");
+    extern void sfNkFall(int32_t id) __asm__("sub_80056698");
+    extern void sfNkNormal(SfNkVec *in, SfNkVec *out) __asm__("GTEMath_VectorNormal");
+    extern void sfNkDist(SfNkVec *from, SfNkVec *to, int32_t *out) __asm__("EGSGeometry_GetFuzzyDistancePoint2Point");
+    extern void sfNkRemoveBox(SfNkGobj *obj) __asm__("CobjRemoveCollisionBoxGobj");
+#define SF_NK_WEAPON(i) (sfNkInfo[i].u36.b ? sfNkInfo[i].u36.b : (sfNkInfo[i].u36.w & 0x3000) == 0x1000 ? 19 : (sfNkInfo[i].u36.w & 0x3000) == 0x2000 ? 20 : 0)
+#define SF_NK_TYPE(i) ((i) == 666 ? 666 : sfNkModels[sfNkInfo[i].model].type)
+#define SF_NK_KIND(p) (((p)->flags & 0xF00) >> 8)
+    SfNkGobj *obj = sfNkInfo[id].runtime;
+    SfNkNpc *npc = obj->npc;
+    int32_t start;
+    int32_t dist;
+    int32_t ret;
+    int32_t k;
+    int32_t i;
+    int32_t link;
+    int32_t best;
+    int32_t found;
+    int32_t refId;
+    SfNkPoint *cur;
+    SfNkPoint *p;
+    SfNkGobj *ref;
+    SfNkGobj *kobj;
+    int32_t type;
+
+    sfNkPathInfo(obj->id, &start, &sfNkPath);
+    sfNkSound(4, id, NULL, 640);
+    sfNkSeen(obj, 0, 0);
+    obj->b35 &= ~1;
+    sfNkCasAction(obj->id, 45);
+    ret = 0;
+    if (npc->burst) {
+        if (!((sfNkWeapons[SF_NK_WEAPON(obj->id)].flags >> 8) & 7) || (sfNkRand() & 1))
+            npc->burst = 0;
+        else
+            obj->cas->tid = -1;
+    }
+    if (obj->move->flags & 0x100000) {
+        SfNkVec a;
+        SfNkVec b;
+
+        cur = (SfNkPoint *)(npc->curPoint * sizeof(SfNkPoint) + (uint32_t)sfNkPath);
+        if (SF_NK_KIND(cur) == 7) {
+            link = -1;
+            for (k = 0; k < 3; k++) {
+                if (k[cur->links] != k && k[cur->links] >= 0 && SF_NK_KIND(&sfNkPath[k[cur->links]]) == 7) {
+                    link = k[cur->links];
+                    break;
+                }
+            }
+            if (link >= 0) {
+                b.x = sfNkPath[link].x;
+                b.y = sfNkPath[link].y;
+                b.z = sfNkPath[link].z;
+                a.x = sfNkPath[npc->curPoint].x;
+                a.y = sfNkPath[npc->curPoint].y;
+                a.z = sfNkPath[npc->curPoint].z;
+                obj->move->path->active = 1;
+                obj->move->path->from = a;
+                obj->move->path->to = b;
+                b.y += 64;
+                sfNkMoveTo(obj->move, &b, 1351, 170, arg);
+                b.y -= 64;
+                npc->y = b.y;
+                obj->move->y = b.y;
+                refId = sfNkInfo[obj->id].ref;
+                ret = 15;
+                if (refId >= 0 && (ref = sfNkInfo[refId].runtime) != NULL && (type = SF_NK_TYPE(ref->id)) == 55
+                    && !(npc->flags & 0x1000000)) {
+                    sfNkDamage(obj->id, obj->id, ref->id, sfNkWeapons[SF_NK_WEAPON(obj->id)].nearDamage, 2194);
+                    ret = 17;
+                }
+                if (ret == 15 && obj->id != sfNkTaser && a.y - b.y > 1280)
+                    sfNkFall(obj->id);
+            }
+        } else if (killer >= 0) {
+            SfNkVec d;
+            SfNkVec c;
+
+            kobj = sfNkInfo[killer].runtime;
+            found = -1;
+            if (kobj->anim != NULL) {
+            a.x = kobj->anim->mat->t[0];
+            a.y = kobj->anim->mat->t[1];
+            a.z = kobj->anim->mat->t[2];
+            a.y = -a.y;
+            b.x = obj->anim->mat->t[0];
+            b.y = obj->anim->mat->t[1];
+            b.z = obj->anim->mat->t[2];
+            b.y = -b.y;
+            best = 0;
+            d.x = a.x - b.x;
+            d.y = a.y - b.y;
+            d.z = a.z - b.z;
+            d.y = 0;
+            sfNkNormal(&d, &d);
+            a.x += d.x;
+            a.y += d.y;
+            a.z += d.z;
+            for (i = 0; i < 3; i++) {
+                id = i[sfNkPath[npc->curPoint].links];
+                if (id != i && id >= 0) {
+                    p = (SfNkPoint *)(id * sizeof(SfNkPoint) + (uint32_t)sfNkPath);
+                    if (SF_NK_KIND(p) == 1 && (p->flags & 0xF) == SF_NK_KIND(p)) {
+                        c.x = p->x;
+                        c.y = p->y;
+                        c.z = p->z;
+                        c.y = a.y;
+                        sfNkDist(&a, &c, &dist);
+                        if (best < dist) {
+                            found = id;
+                            best = dist;
+                        }
+                    }
+                }
+            }
+            if (found >= 0) {
+                SfNkVec f;
+                SfNkVec e;
+
+                e.x = sfNkPath[found].x;
+                e.y = sfNkPath[found].y;
+                e.z = sfNkPath[found].z;
+                f.x = sfNkPath[npc->curPoint].x;
+                f.y = sfNkPath[npc->curPoint].y;
+                f.z = sfNkPath[npc->curPoint].z;
+                obj->move->path->active = 1;
+                obj->move->path->from = f;
+                obj->move->path->to = e;
+                e.y += 64;
+                sfNkMoveTo(obj->move, &e, 1351, 170, arg);
+                e.y -= 64;
+                refId = sfNkInfo[obj->id].ref;
+                ret = 17;
+                if (refId >= 0 && (ref = sfNkInfo[refId].runtime) != NULL && (type = SF_NK_TYPE(ref->id)) == 55
+                    && !(npc->flags & 0x1000000))
+                    sfNkDamage(obj->id, obj->id, ref->id, sfNkWeapons[SF_NK_WEAPON(obj->id)].nearDamage, 2194);
+            }
+            }
+        }
+    }
+    if (npc->flags & 0x20000) {
+        sfNkRemoveBox(obj);
+        npc->flags &= ~0x20000;
+    }
+    return ret;
+#undef SF_NK_KIND
+#undef SF_NK_TYPE
+#undef SF_NK_WEAPON
+}
+#endif

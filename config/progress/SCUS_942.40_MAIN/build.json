@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "35d42a362a2079d13c57dec70d93260fb468aa027e02d713dbf6633733230f7c",
+  "source_digest": "8b3d92a48523f93864b8bd326cd7ab5746b44d2c9757b041daae7b41e384405e",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -19862,12 +19862,29 @@
         "exact": true,
         "unowned_alignment_pad": 4
       }
+    },
+    {
+      "name": "NPCKill",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-la",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gTaserGobjID"
+      ],
+      "address": "0x8006090C",
+      "target_size": 2588,
+      "compiled_size": 2588,
+      "compiled_sha256": "b857ce076ee2644e10baaa8d0c5f11b1fb313d7229a3f2052db77d6cdf43621b",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "35d42a362a2079d13c57dec70d93260fb468aa027e02d713dbf6633733230f7c",
+    "source_digest": "8b3d92a48523f93864b8bd326cd7ab5746b44d2c9757b041daae7b41e384405e",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
