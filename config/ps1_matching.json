@@ -13687,6 +13687,41 @@
         "--expand-div",
         "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerOffset,gObjPlayer,gSysInfo,gLevelGameObjCount,SfNpcViewOrigin"
       ]
+    },
+    {
+      "name": "WeaponDrop",
+      "address": "0x80045F84",
+      "size": 1100,
+      "prototype": "0x80046FA4",
+      "target_sha256": "7881e812605622ef935ffe32e56dc583aac299724c938dcd832b2a2cb5e68a82",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfWeaponPickupList,SfWeaponPickupInfo,SfWeaponPickupFrames,gCamera,gameObjectsInfo,gPlayerOffset"
+      ]
+    },
+    {
+      "name": "GLASSObjDispatch",
+      "address": "0x8002B38C",
+      "size": 1172,
+      "prototype": "0x8002E108",
+      "target_sha256": "d80fc8154deca3f1ae572d2b9642e0984bf159ba41ba131705df471b96c816fb",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerOffset,gObjPlayer,gSysInfo"
+      ],
+      "rodata": {
+        "address": "0x800110C8",
+        "size": 164,
+        "target_sha256": "cb2a9dbcc569c61995e2bf781012be782b15a1d9b508fe35f501852d93e2f426",
+        "unowned_alignment_pad": {
+          "bytes": 4,
+          "reason": "gcc 2.7.2 pads the 41-entry jump table (164 bytes) to 8-byte alignment; retail places the next item at +164 (user decision 2026-12-06: unowned alignment pad accepted, credit stays at 164)"
+        }
+      }
     }
   ],
   "external_functions": [
@@ -15112,11 +15147,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "WeaponDrop",
-      "address": "0x80045F84",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "OuterProduct12",
       "address": "0x800EBA78",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -15976,6 +16006,10 @@
     {
       "name": "sub_8006C328",
       "address": "0x8006C328"
+    },
+    {
+      "name": "sub_8006AE14",
+      "address": "0x8006AE14"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -23185,6 +23219,14 @@
       "size": 12,
       "access_width": 4,
       "identity_evidence": "Address-derived name; flattened direction vector scratch written and normalised by NPCGetMoveMode",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfOvlEntry_8014F818",
+      "address": "0x8014F818",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored name; overlay code outside the main text called by GLASSObjDispatch, bound as a symbol (as SfOvlEntry_80146A5C)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

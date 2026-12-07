@@ -1106,3 +1106,11 @@ void DamageGOBJ(int32_t attacker, int32_t damage, int32_t id, int32_t kind, int3
     args[4] = (uint32_t)type;
     (void)sf_draft_call(0x80069CB0u, 5u, args);
 }
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+void WeaponDrop(void *weapon, int32_t mode)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)weapon;
+    args[1] = (uint32_t)mode;
+    (void)sf_draft_call(0x80045F84u, 2u, args);
+}

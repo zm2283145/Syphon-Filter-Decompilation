@@ -575,13 +575,6 @@ void InterfaceAddNPC(int32_t index)
     args[0] = (uint32_t)index;
     (void)sf_draft_call(0x8003D000u, 1u, args);
 }
-void WeaponDrop(void *weapon, int32_t mode)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)(uintptr_t)weapon;
-    args[1] = (uint32_t)mode;
-    (void)sf_draft_call(0x80045F84u, 2u, args);
-}
 void JoystickGobjTeleport(void *gobj, int32_t *position, void *orientation, int32_t flags)
 {
     uint32_t args[4];

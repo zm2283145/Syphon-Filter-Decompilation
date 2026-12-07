@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "c263cc1dc700290929434c5a7e3611b8e7b17d0c66bf7d6eaf64b169e7e77127",
+  "source_digest": "017ceb997dc3a2dafcdf4d64498308368db8b7d68fdc36ffe7b4f647f3e43487",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -19707,12 +19707,53 @@
       "compiled_size": 1124,
       "compiled_sha256": "b065a9730d304ee55a2b65c83273cee4f560555f17fa4a3651ffec783a009b69",
       "exact": true
+    },
+    {
+      "name": "WeaponDrop",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfWeaponPickupList,SfWeaponPickupInfo,SfWeaponPickupFrames,gCamera,gameObjectsInfo,gPlayerOffset"
+      ],
+      "address": "0x80045F84",
+      "target_size": 1100,
+      "compiled_size": 1100,
+      "compiled_sha256": "7881e812605622ef935ffe32e56dc583aac299724c938dcd832b2a2cb5e68a82",
+      "exact": true
+    },
+    {
+      "name": "GLASSObjDispatch",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerOffset,gObjPlayer,gSysInfo"
+      ],
+      "address": "0x8002B38C",
+      "target_size": 1172,
+      "compiled_size": 1172,
+      "compiled_sha256": "d80fc8154deca3f1ae572d2b9642e0984bf159ba41ba131705df471b96c816fb",
+      "exact": true,
+      "rodata": {
+        "address": "0x800110C8",
+        "target_size": 164,
+        "compiled_address": "0x800110C8",
+        "compiled_size": 168,
+        "compiled_sha256": "cb2a9dbcc569c61995e2bf781012be782b15a1d9b508fe35f501852d93e2f426",
+        "exact": true,
+        "unowned_alignment_pad": 4
+      }
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "c263cc1dc700290929434c5a7e3611b8e7b17d0c66bf7d6eaf64b169e7e77127",
+    "source_digest": "017ceb997dc3a2dafcdf4d64498308368db8b7d68fdc36ffe7b4f647f3e43487",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

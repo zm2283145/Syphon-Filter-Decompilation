@@ -874,7 +874,7 @@ void NPCDropGun(int32_t id)
     extern SfDropObjRecord *sfDropObjInfo __asm__("gameObjectsInfo");
     extern void LevelGetPathInfo(int32_t id, int32_t *start, int32_t *path);
     extern int32_t NPCPointIQ(SfDropGobj *gobj, int32_t path);
-    extern void WeaponDrop(SfDropGobj *gobj, int32_t mode);
+    extern void WeaponDrop(void *weapon, int32_t mode);
     extern void CASRequestAction(int16_t id, int32_t action);
     extern int32_t pathInfo;
     int32_t start;
@@ -3423,5 +3423,229 @@ void NPCDoDamage(void *obj_view)
         }
     }
 #undef obj
+}
+#endif
+
+/* 0x80045F84: WeaponDrop (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Drops the weapon an object is carrying: detaches it from the carrier, places it at the carrier's position with a mode-dependent offset (including the vest height adjustment), registers it in the pickup list and refreshes the pickup display state. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void WeaponDrop(void *weapon, int32_t mode)
+{
+    typedef struct SfWdFrame { int16_t m[3][3]; int16_t pad18; int32_t t[3]; int32_t w32; } SfWdFrame;
+    typedef struct SfWdAnim { uint8_t pad0[9]; uint8_t kind; uint8_t flags; uint8_t pad11; SfWdFrame *frame; void *master; int16_t pad20; int16_t type; void *w24; } SfWdAnim;
+    typedef struct SfWdSector { uint8_t pad0[16]; struct { uint8_t pad0[32]; int16_t *display; } *model; } SfWdSector;
+    typedef struct SfWdHealth { uint8_t pad0[6]; int16_t armor; int16_t health; } SfWdHealth;
+    typedef struct SfWdMove { uint8_t pad0[300]; int32_t height; } SfWdMove;
+    typedef struct SfWdAnimRoot { uint8_t pad0[12]; uint8_t *pos; uint8_t pad16[8]; SfWdFrame **frames; } SfWdAnimRoot;
+    typedef struct SfWdGobj { int16_t h0; int16_t id; int32_t w4; SfWdAnimRoot *anim; SfWdMove *move; int32_t w16; int32_t w20; SfWdHealth *health; } SfWdGobj;
+    extern int32_t SfWeaponPickupList[30];
+    extern SfWdAnim *SfWeaponPickupInfo[30];
+    extern SfWdFrame SfWeaponPickupFrames[30];
+    extern uint8_t **sfWdCamera __asm__("gCamera");
+    extern uint8_t *sfWdInfos __asm__("gameObjectsInfo");
+    extern int32_t gPlayerOffset;
+    extern void *SfWeaponPickupDefaultData;
+    extern int32_t EGSDisplayDeleteAnim(uint8_t *display, uint8_t *animation);
+    extern SfWdSector *sfWdSector(void *pos) __asm__("EGSDisplayGetPointSector");
+    extern void *MatrixNormal_0(void *a, void *b);
+    extern SfWdAnim *sfWdAlloc(int32_t owner, int32_t *index) __asm__("iWeaponAllocateAnim");
+    extern void sfWdAdd(uint8_t *display, SfWdAnim *anim) __asm__("EGSDisplayAddAnim");
+#define gobj ((SfWdGobj *)weapon)
+#define SF_WD_INFO(i) (sfWdInfos + (i) * 76)
+    int32_t i;
+    SfWdAnim *anim;
+    SfWdAnim *vest;
+    SfWdSector *sector;
+    SfWdFrame *frame;
+    int32_t slot;
+    int32_t owner = -1;
+
+    for (i = 0; i < 30; i++) {
+        if (SfWeaponPickupList[i] == (int32_t)gobj) {
+            anim = SfWeaponPickupInfo[i];
+            anim->flags &= ~0x10;
+            anim->w24 = 0;
+            anim->kind = 17;
+            anim->w24 = 0;
+            if (!(uint8_t)mode) {
+                SfWeaponPickupList[i] = -1;
+                anim->frame = 0;
+                EGSDisplayDeleteAnim(*sfWdCamera, (uint8_t *)anim);
+            } else {
+                sector = sfWdSector(anim->frame->t);
+                if (sector != 0) {
+                    owner = sector->model->display[1];
+                    SfWeaponPickupList[i] = owner;
+                    SfWeaponPickupFrames[i] = *anim->frame;
+                    frame = &SfWeaponPickupFrames[i];
+                    SfWeaponPickupFrames[i].w32 = 0;
+                    anim->frame = frame;
+                    frame->m[0][0] = 0;
+                    frame->m[2][0] = 0;
+                    frame->m[1][1] = 0;
+                    frame->m[1][2] = 0;
+                    MatrixNormal_0(frame, frame);
+                    frame->t[1] = -(gobj->move->height + 40);
+                    anim->type = SF_WD_INFO(gobj->id)[36] ? SF_WD_INFO(gobj->id)[36]
+                        : (*(uint32_t *)(SF_WD_INFO(gobj->id) + 36) & 0x3000) == 0x1000 ? 19
+                        : (*(uint32_t *)(SF_WD_INFO(gobj->id) + 36) & 0x3000) == 0x2000 ? 20 : 0;
+                } else {
+                    SfWeaponPickupList[i] = -1;
+                    anim->frame = 0;
+                    EGSDisplayDeleteAnim(*sfWdCamera, (uint8_t *)anim);
+                }
+                SF_WD_INFO(gobj->id)[36] = 0;
+            }
+        }
+    }
+    if ((uint8_t)mode) {
+        if ((gobj->id == gPlayerOffset || (*(uint32_t *)(SF_WD_INFO(gobj->id) + 36) & 0x4000))
+            && gobj->health->armor != 0 && gobj->health->health <= 0) {
+            if (owner < 0) {
+                sector = sfWdSector(gobj->anim->pos + 20);
+                if (sector != 0) {
+                    owner = sector->model->display[1];
+                }
+            }
+            if (owner >= 0) {
+                vest = sfWdAlloc(owner, &slot);
+                SfWeaponPickupFrames[slot] = *gobj->anim->frames[13];
+                SfWeaponPickupFrames[slot].t[1] = -(gobj->move->height + 40);
+                SfWeaponPickupFrames[slot].w32 = 0;
+                vest->type = 128;
+                if (gobj->id != gPlayerOffset) {
+                    *(uint32_t *)(SF_WD_INFO(gobj->id) + 36) &= ~0x4000;
+                }
+                vest->master = SfWeaponPickupDefaultData;
+                sfWdAdd(*sfWdCamera, vest);
+            }
+        }
+    }
+#undef SF_WD_INFO
+#undef gobj
+}
+#endif
+
+/* 0x8002B38C: GLASSObjDispatch (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Message dispatcher for glass objects: initialises and resets the pane, handles damage, shatter and gas-cloud messages through a 41-entry jump table and notifies the overlay handler bound at 0x8014F818. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void GLASSObjDispatch(void *message)
+{
+    typedef struct SfGlassHealth { uint8_t pad00[8]; int16_t health; } SfGlassHealth;
+    typedef struct SfGlassFrame { uint8_t pad00[20]; int32_t x; int32_t y; int32_t z; } SfGlassFrame;
+    typedef struct SfGlassAnim { uint8_t pad00[10]; uint8_t flags; uint8_t pad0B; SfGlassFrame *frame; } SfGlassAnim;
+    typedef struct SfGlassCas { uint32_t flags; uint8_t pad04[4]; uint8_t active; } SfGlassCas;
+    typedef struct SfGlassObj {
+        uint8_t flags0;
+        uint8_t flags1;
+        int16_t id;
+        uint8_t pad04[4];
+        SfGlassAnim *anim;
+        uint8_t pad0C[4];
+        SfGlassCas *cas;
+        uint8_t pad14[4];
+        SfGlassHealth *healthInfo;
+        uint8_t pad1C[7];
+        uint8_t flags23;
+    } SfGlassObj;
+    typedef struct SfGlassInfo { int32_t model; uint8_t pad04[48]; SfGlassObj *runtime; uint8_t pad38[20]; } SfGlassInfo;
+    typedef struct SfGlassModel { int16_t type; uint8_t pad02[18]; } SfGlassModel;
+    typedef struct SfGlassMsg { uint16_t id; uint16_t priority; int32_t from; int32_t to; } SfGlassMsg;
+    typedef struct SfGlassVec { int32_t x; int32_t y; int32_t z; } SfGlassVec;
+    extern SfGlassInfo *sfGlassInfos __asm__("gameObjectsInfo");
+    extern SfGlassModel *sfGlassModels __asm__("gameObjectsModelInfo");
+    extern SfGlassObj *sfGlassPlayer __asm__("gObjPlayer");
+    extern int32_t gPlayerOffset;
+    extern int16_t sfGlassLevel __asm__("gSysInfo");
+    extern int32_t CobjAddBulletCollisionBoxGobj(void *gobj, uint8_t kind, int32_t box, uint8_t enabled);
+    extern int32_t CobjRemoveBulletCollisionBoxGobj(void *gobj);
+    extern void DamageGOBJ(int16_t from, int16_t by, int16_t to, int16_t amount, int16_t type);
+    extern void sub_8006AE14(int32_t from, SfGlassVec *pos, int32_t arg);
+    extern void SfOvlEntry_8014F818(SfGlassObj *obj, int32_t type);
+#define msg ((SfGlassMsg *)message)
+    SfGlassObj *obj = sfGlassInfos[msg->to].runtime;
+    int32_t type;
+    SfGlassVec pos;
+    SfGlassVec player;
+
+    if (obj->id != 666) {
+        type = sfGlassModels[sfGlassInfos[obj->id].model].type;
+    } else {
+        type = 666;
+    }
+
+    switch (msg->id) {
+    case 6:
+        if (type == 0x56) {
+            break;
+        }
+        if (!(obj->anim->flags & 8)) {
+            CobjAddWindowGobj(obj, 1, 0, 0);
+        } else {
+            CobjAddBulletCollisionBoxGobj(obj, 1, 0, 0);
+        }
+        if (!(obj->flags0 & 1)) {
+            CobjAddCollisionBoxGobj((SfCollisionBoxOwner12 *)obj, 1, 0, type != 0x56 || sfGlassLevel != 6, 1);
+        }
+        break;
+    case 5:
+        if (type == 0x56) {
+            break;
+        }
+        if (!(obj->anim->flags & 8)) {
+            CobjRemoveWindowGobj(obj);
+        } else {
+            CobjRemoveBulletCollisionBoxGobj(obj);
+        }
+        if (!(obj->flags0 & 1)) {
+            CobjRemoveCollisionBoxGobj((SfCollisionBoxOwner12 *)obj);
+        }
+        break;
+    case 26:
+        if (obj->healthInfo->health > 0) {
+            if (type == 0x20) {
+                SysPostMessage(26, 4, obj->id, gPlayerOffset, 0, 0, 0, 0);
+            } else if (type != 0x55) {
+                pos.x = obj->anim->frame->x;
+                pos.y = obj->anim->frame->y;
+                pos.z = obj->anim->frame->z;
+                pos.y = -pos.y;
+                player.x = sfGlassPlayer->anim->frame->x;
+                player.y = sfGlassPlayer->anim->frame->y;
+                player.z = sfGlassPlayer->anim->frame->z;
+                player.y = -player.y;
+                if (type == 0x2D
+                    || ((type == 0x37 || pos.y < player.y + 105)
+                        && ((sfGlassPlayer->cas->flags & 8) || sfGlassPlayer->cas->active == 8 || (sfGlassPlayer->cas->flags & 0x400)))) {
+                    DamageGOBJ(-1, msg->from, obj->id, obj->healthInfo->health, 15);
+                }
+            }
+        }
+        break;
+    case 42:
+        if (obj->healthInfo->health > 0) {
+            break;
+        }
+        obj->flags1 |= 0x80;
+    case 13:
+        if (obj->healthInfo->health <= 0 && !(obj->flags0 & 0x80)) {
+            obj->flags0 |= 0x80;
+            if (!(obj->anim->flags & 8)) {
+                obj->flags23 |= 2;
+            } else {
+                EGSAnimShowDetailDef((SfAnimDetail *)obj->anim);
+            }
+            if (type == 0x70 && msg->id == 13) {
+                pos.x = obj->anim->frame->x;
+                pos.y = obj->anim->frame->y;
+                pos.z = obj->anim->frame->z;
+                pos.y = -pos.y;
+                sub_8006AE14(msg->from, &pos, 0);
+            }
+        }
+        break;
+    case 2:
+        SfOvlEntry_8014F818(obj, type);
+        break;
+    }
+#undef msg
 }
 #endif
