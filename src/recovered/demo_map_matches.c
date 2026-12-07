@@ -1176,7 +1176,7 @@ void LASERObjDispatch(void *message)
     extern SfLaserObj *sfLaserPlayer __asm__("gObjPlayer");
     extern uint8_t D_8010B6D4[];
     extern void sub_80029F74(uint8_t *timer, int32_t a, int32_t b, SfLaserObj *obj);
-    extern void sub_80029FD4(uint8_t *timer, int32_t a, int32_t b, SfLaserObj *obj);
+    extern void sub_80029FD4(uint8_t *timer, int32_t a, int32_t b, uint8_t *obj);
     extern void sub_8002DDBC(SfLaserObj *obj);
     extern void sub_8006A330(SfLaserObj *player, SfLaserObj *obj, int32_t kind);
     extern void SfOvlEntry_8014FCA0(SfLaserObj *obj);
@@ -1191,7 +1191,7 @@ void LASERObjDispatch(void *message)
         }
         break;
     case 5:
-        sub_80029FD4(D_8010B6D4, 0, 31, obj);
+        sub_80029FD4(D_8010B6D4, 0, 31, (uint8_t *)obj);
         if (obj->healthInfo->health > 0) {
             CobjRemoveCollisionBoxGobj((SfCollisionBoxOwner12 *)obj);
             obj->flags0 &= ~0x40;
@@ -5243,5 +5243,298 @@ void sub_80087DA0(void)
         face->unk04 = 0;
     }
     CollisionClearFakeFaces();
+}
+#endif
+
+/* 0x80016DA0: sub_80016DA0 (authored name; counterpart unnamed in both MAPs). Moves a frame to an object's start position plus its extra offset: returns at once when the extra record is missing or its offset is zero, otherwise copies the position, negates y, adds the offset and applies it with EGSFrameSetPosition. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void sub_80016DA0(void *arg)
+{
+    typedef struct Vec {
+        int32_t x;
+        int32_t y;
+        int32_t z;
+    } Vec;
+    typedef struct Frame {
+        uint8_t pad00[20];
+        Vec position;
+    } Frame;
+    typedef struct Holder {
+        uint8_t pad00[12];
+        Frame *frame;
+    } Holder;
+    typedef struct Offset {
+        uint8_t pad00[388];
+        Vec offset;
+    } Offset;
+    typedef struct Owner {
+        uint8_t pad00[8];
+        Holder *holder;
+        Offset *extra;
+    } Owner;
+    Owner *owner = (Owner *)arg;
+    Offset *extra = owner->extra;
+    Frame *frame;
+    Vec *off;
+    Vec pos;
+
+    if (!extra) return;
+    off = &extra->offset;
+    if (!off->x && !off->y && !off->z) return;    frame = owner->holder->frame;
+    pos.x = frame->position.x;
+    pos.y = frame->position.y;
+    pos.z = frame->position.z;
+    pos.y = -pos.y;
+    pos.x += off->x;
+    pos.y += off->y;
+    pos.z += off->z;
+    EGSFrameSetPosition((SfFrame *)frame, 0, (const SfVector3 *)&pos);
+}
+#endif
+
+/* 0x80029FD4: sub_80029FD4 (authored name; counterpart unnamed in both MAPs). Removes an object's entry from a tick-timer record (the counterpart of sub_80029F74): finds the entry, shifts the rest down, decrements the count and stops the object's song through SfObjectStopSong when its song bits are set. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void sub_80029FD4(uint8_t *timer, int32_t a, int32_t b, uint8_t *obj)
+{
+    extern uint32_t SfObjectStopSong(uint32_t kind, uint8_t *gobj);
+    int32_t n;
+    int32_t i;
+    int32_t j;
+
+    if (--*(int32_t *)(timer + 4) < 0)
+        *(int32_t *)(timer + 4) = 0;
+    n = *(int32_t *)(timer + 4);
+    for (i = 0; i < n; i++) {
+        if (*(int32_t *)(timer + 8 + i * 4) == *(int16_t *)(obj + 2))
+            break;
+    }
+    for (j = i + 1; i < n; i++, j++)
+        *(int32_t *)(timer + 8 + i * 4) = *(int32_t *)(timer + 8 + j * 4);
+    *(int32_t *)(timer + 8 + n * 4) = -1;
+    if (obj[1] & 0x7F)
+        SfObjectStopSong(a, obj);
+}
+#endif
+
+/* 0x80015CF0: SysStall (demo SIPHON.MAP name; not in the prototype MAP, so the name rests on demo address-order alignment only). Pushes system state 9, clears the stall flags, records the callback, sets letterbox mode 3, starts a fade into StallFadeCallback, stops XA and streaming, then formats '<overlay>.OVL' and streams it through SysStreamTextureCacheOverlay with StallOverlayCallback, or marks the stall done when no overlay is given. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void SysStall(char *overlay, int32_t mode, void (*callback)(void))
+{
+    extern int16_t SfHalf_80116978;
+    extern uint8_t SfByte_80116940;
+    extern uint8_t SfByte_801169F0;
+    extern void (*SfWord_80116B04)(void);
+    extern char SfData_8013C720[];
+    extern char SfData_80115CA0[];
+    extern uint16_t SfStreamFlags;
+    extern void SysStopXA(void);
+    extern void sub_800CA780(int32_t a, int32_t b, void (*callback)(void));
+    extern int sprintf(char *buf, const char *fmt, ...);
+    extern char *strcpy(char *dst, const char *src);
+    extern void SysStreamTextureCacheOverlay(char *name, void (*callback)(void));
+    extern void StallOverlayCallback(void);
+    extern void StallFadeCallback(void);
+    char buf[24];
+
+    SysStatePush(9);
+    SfByte_801169F0 = 0;
+    SfByte_80116940 = 0;
+    SfWord_80116B04 = callback;
+    SfHalf_80116978 = 0;
+    GameSysSetLetterBoxMode(3);
+    sub_800CA780(1, mode, StallFadeCallback);
+    SysStopXA();
+    SfStreamFlags &= ~1;
+    if (overlay) {
+        sprintf(buf, SfData_80115CA0, overlay);
+        strcpy(SfData_8013C720, buf);
+        SysStreamTextureCacheOverlay(buf, StallOverlayCallback);
+    } else {
+        SfByte_801169F0 = 1;
+    }
+}
+#endif
+
+/* 0x80088290: sub_80088290 (authored name; counterpart unnamed in both MAPs). Point-in-convex-polygon test in the x/z plane: for each edge computes the edge normal and the point offset and returns 0 (clearing the inside flag) when the point lies outside; returns 1 otherwise. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_80088290(void *point, void *polygon, uint8_t *inside)
+{
+    typedef struct Vec {
+        int32_t vx;
+        int32_t vy;
+        int32_t vz;
+        int32_t pad;
+    } Vec;
+    typedef struct Poly {
+        int32_t count;
+        Vec v[1];
+    } Poly;
+    Vec n;
+    Vec r;
+    int32_t d[2];
+    int32_t i;
+    int32_t j;
+
+    *inside = 1;
+    for (i = 0; i < ((Poly *)polygon)->count; i++) {
+        if (i + 1 == ((Poly *)polygon)->count)
+            j = 0;
+        else
+            j = i + 1;
+        n.vx = ((Poly *)polygon)->v[i].vz - ((Poly *)polygon)->v[j].vz;
+        n.vz = ((Poly *)polygon)->v[j].vx - ((Poly *)polygon)->v[i].vx;
+        r.vx = ((Vec *)point)->vx - ((Poly *)polygon)->v[i].vx;
+        r.vz = ((Vec *)point)->vz - ((Poly *)polygon)->v[i].vz;
+        d[0] = r.vx * n.vx + r.vz * n.vz;
+        if (d[0] > 0) {
+            *inside = 0;
+            break;
+        }
+    }
+    return 1;
+}
+#endif
+
+/* 0x8008BF10: sub_8008BF10 (authored name; counterpart unnamed in both MAPs). Removes use-message slot idx from the 6-byte message table SfHalf_80121758 by shifting the later entries down and decrementing the count SfWord_8011683C; counterpart of UnfilteredSyphon's static func_8008A550 (pickup.c). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_8008BF10(int32_t idx)
+{
+    typedef struct SfUseMsg {
+        uint16_t textId;
+        int16_t objId;
+        int16_t msgId;
+    } SfUseMsg;
+    extern int32_t SfWord_8011683C;
+    extern SfUseMsg SfHalf_80121758[];
+    int32_t i;
+    int32_t j;
+
+    for (SfWord_8011683C--, j = idx, i = idx + 1; j < SfWord_8011683C; j++, i++) {
+        SfHalf_80121758[j].textId = SfHalf_80121758[i].textId;
+        SfHalf_80121758[j].msgId = SfHalf_80121758[i].msgId;
+        SfHalf_80121758[j].objId = SfHalf_80121758[i].objId;
+    }
+    SfHalf_80121758[SfWord_8011683C].textId = 0xFFFF;
+    SfHalf_80121758[SfWord_8011683C].msgId = -1;
+    SfHalf_80121758[SfWord_8011683C].objId = -1;
+}
+#endif
+
+/* 0x80017698: sub_80017698 (prototype SIPHON.MAP name LevelDoEOL; UnfilteredSyphon level.c; kept under its existing binding name sub_80017698 because overlay sources call it by that name). LevelDoEOL: unless already ending, asks the optional SfLevelEOLCallback (skipped when forced), then sets both end-of-level flags, resets the interface mode, saves the player's health and armour, stops controller vibration, deactivates the joystick menu, marks the EOL fade started and fades out into sub_80017630; returns 1 when started. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_80017698(uint8_t force)
+{
+    typedef struct SfEolHealth {
+        uint8_t pad00[6];
+        int16_t armor;
+        int16_t health;
+    } SfEolHealth;
+    typedef struct SfEolObj {
+        uint8_t pad00[24];
+        SfEolHealth *healthInfo;
+    } SfEolObj;
+    extern uint8_t (*SfLevelEOLCallback)(void);
+    extern uint8_t SfByte_80115CC8;
+    extern uint8_t SfByte_80115CC9;
+    extern uint8_t SfByte_80116B25;
+    extern int32_t SfWord_801169CC;
+    extern int32_t SfWord_80116A0C;
+    extern SfEolObj *sfEolPlayer __asm__("gObjPlayer");
+    extern void sub_80017630(void);
+    extern void sub_800CA780(int32_t a, int32_t b, void (*callback)(void));
+
+    if (force || SfLevelEOLCallback == 0 || SfLevelEOLCallback()) {
+        if (!SfByte_80115CC9 && !SfByte_80115CC8) {
+            SfByte_80115CC8 = 1;
+            SfByte_80115CC9 = 1;
+            InterfaceSetMode(0);
+            SfWord_801169CC = sfEolPlayer->healthInfo->health;
+            SfWord_80116A0C = sfEolPlayer->healthInfo->armor;
+            EGSDeviceControllerVibrate(2, 0, 0);
+            JoystickDeactivateMenu(1);
+            SfByte_80116B25 = 1;
+            sub_800CA780(1, 4, sub_80017630);
+            return 1;
+        }
+    }
+    return 0;
+}
+#endif
+
+/* 0x80035B24: sub_80035B24 (authored name; counterpart unnamed in both MAPs). Per-tick update of a four-slot input record (28-byte slots at +96): re-tests the pending flag at +368 against the three slot words, clears all slot words and the word at +24 when JoystickIsDirInputDeactivated reports directional input deactivated, and counts the timer at +364 down to zero. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void sub_80035B24(uint8_t *obj)
+{
+    typedef struct Slot {
+        int32_t pad0[2];
+        int32_t a;
+        int32_t b;
+        int32_t c;
+        int32_t pad1[2];
+    } Slot;
+    extern int32_t JoystickIsDirInputDeactivated(void);
+    Slot *slots = *(Slot **)(obj + 96);
+    
+    int32_t i;
+
+    if (obj[368] == 1) {
+        obj[368] = 0;
+        for (i = 0; i < 4; i++) {
+            if (slots[i].a || slots[i].b || slots[i].c) {
+                obj[368] = 1;
+                break;
+            }
+        }
+    }
+    if ((uint8_t)JoystickIsDirInputDeactivated()) {
+        for (i = 0; i < 4; i++) {
+            slots[i].a = 0;
+            slots[i].b = 0;
+            slots[i].c = 0;
+        }
+        *(int32_t *)(obj + 24) = 0;
+    }
+    if (*(int32_t *)(obj + 364) > 0) {
+        *(int32_t *)(obj + 364) -= 1;
+    }
+}
+#endif
+
+/* 0x800DE878: EGSCollideGetTransformedCenterBottom (prototype SIPHON.MAP name; it follows EGSCollideGetUntransformedBox directly in both the prototype and retail). Takes the untransformed collision box, builds the bottom-centre point (x and z midpoints, minimum y) and transforms it by the object's frame matrix into the output vector. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+int32_t EGSCollideGetTransformedCenterBottom(uint8_t *gobj, uint32_t unused, void *out)
+{
+    int32_t box[8];
+    int32_t half[4];
+    int32_t center[4];
+    uint32_t matrix[8];
+
+    (void)unused;
+    EGSCollideGetUntransformedBox((const SfAnim *)gobj, (SfBounds *)box);
+    half[0] = (box[4] - box[0] >= 0) ? (box[4] - box[0]) >> 1 : -((box[0] - box[4]) >> 1);
+    half[1] = 0;
+    half[2] = (box[6] - box[2] >= 0) ? (box[6] - box[2]) >> 1 : -((box[2] - box[6]) >> 1);
+    center[0] = box[0] + half[0];
+    center[1] = box[1] + half[1];
+    center[2] = box[2] + half[2];
+    EGSFrameGetMatrix(*(SfAddress *)(gobj + 12), 0, matrix);
+    EGSGeometry_TransformPoint((const SfVector3 *)center, (SfMatrix32 *)matrix, (SfVector3 *)out);
+    return 0;
+}
+#endif
+
+/* 0x80019954: sub_80019954 (authored name; counterpart unnamed in both MAPs). Per-camera update: runs sub_80019D60 and sub_80019DBC on the scratchpad stack, the camera's vtable entry +4, sub_80019F24 on the scratchpad stack, vtable entry +8, then sub_80019E18 on the scratchpad stack. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void sub_80019954(SfCamera *camera)
+{
+    typedef void (*SfCameraFn)(SfCamera *camera);
+
+    SF_SPAD_CALL1(sub_80019D60, camera);
+    SF_SPAD_CALL1(sub_80019DBC, camera);
+    (*(SfCameraFn *)(*(uint8_t **)((uint8_t *)camera + 8) + 4))(camera);
+    SF_SPAD_CALL1(sub_80019F24, camera);
+    (*(SfCameraFn *)(*(uint8_t **)((uint8_t *)camera + 8) + 8))(camera);
+    SF_SPAD_CALL1(sub_80019E18, camera);
+    SF_LOAD_DELAY();
 }
 #endif

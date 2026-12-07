@@ -14080,6 +14080,109 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "sub_80016DA0",
+      "address": "0x80016DA0",
+      "size": 200,
+      "target_sha256": "daf95cdf7d8808686e708ddab44030c8077c7b19d7f00227c8397b582f055491",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_80029FD4",
+      "address": "0x80029FD4",
+      "size": 208,
+      "target_sha256": "06d5a23f384feef8c3c5ebc06561f1b51a69cb716c7c5a65165cf4462bc8c80b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "SysStall",
+      "address": "0x80015CF0",
+      "size": 216,
+      "target_sha256": "30cc26a2b619a4dbcf75371c612148fcb8cd138bcbf5fb17180b48ce49073012",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfStreamFlags"
+      ]
+    },
+    {
+      "name": "sub_80088290",
+      "address": "0x80088290",
+      "size": 220,
+      "target_sha256": "387675b116291e96b8173e5a10d391a67710d1904f64342a91c52e4051ad0447",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_8008BF10",
+      "address": "0x8008BF10",
+      "size": 220,
+      "target_sha256": "cc6b9c2c6791ddd792eca4770dbfecf8093471e15840064c0674148c35ca7729",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_80017698",
+      "address": "0x80017698",
+      "size": 224,
+      "prototype": "0x800173B0",
+      "target_sha256": "9afdc79c35e99e1790614fa6fe53910c1d35d26f7c408db656062045e9ce7596",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gObjPlayer,SfWord_801169CC,SfWord_80116A0C"
+      ]
+    },
+    {
+      "name": "sub_80035B24",
+      "address": "0x80035B24",
+      "size": 224,
+      "target_sha256": "356182fd398b8dd01315238bf70a0533c77ecf29b6f976c46dbc61208e01f157",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSCollideGetTransformedCenterBottom",
+      "address": "0x800DE878",
+      "size": 224,
+      "prototype": "0x800D84E8",
+      "target_sha256": "66f876bd887805f23d69c3b9b4924c37b14148d96b393c6097a6e26569e7b965",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_80019954",
+      "address": "0x80019954",
+      "size": 232,
+      "target_sha256": "58e7567e27a87e0d3af710196f6b09986eae6a7cd6525b99e7900d2902d569d9",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -15621,12 +15724,6 @@
       "identity_evidence": "Prototype SIPHON.MAP name EGSFileRead (prototype 0x800d8e24) for the EGSHogOpenDirectoryOnly call target"
     },
     {
-      "name": "sub_80029FD4",
-      "address": "0x80029FD4",
-      "identity_evidence": "Shape-clone port binding: unnamed retail call target",
-      "inferred_type": "unverified dependency"
-    },
-    {
       "name": "sub_80032340",
       "address": "0x80032340",
       "identity_evidence": "Shape-clone port binding: unnamed retail call target",
@@ -15653,12 +15750,6 @@
     {
       "name": "sub_80025204",
       "address": "0x80025204",
-      "status": "unverified dependency",
-      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)"
-    },
-    {
-      "name": "sub_8008BF10",
-      "address": "0x8008BF10",
       "status": "unverified dependency",
       "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)"
     },
@@ -15840,10 +15931,6 @@
     {
       "name": "sub_800835C8",
       "address": "0x800835C8"
-    },
-    {
-      "name": "sub_80019954",
-      "address": "0x80019954"
     },
     {
       "name": "sub_8002F5D8",
@@ -16348,16 +16435,24 @@
       "address": "0x80027094"
     },
     {
-      "name": "sub_80017698",
-      "address": "0x80017698"
-    },
-    {
       "name": "sub_80076380",
       "address": "0x80076380"
     },
     {
       "name": "sub_80040B50",
       "address": "0x80040B50"
+    },
+    {
+      "name": "SysStreamTextureCacheOverlay",
+      "address": "0x80015BEC"
+    },
+    {
+      "name": "sub_80019F24",
+      "address": "0x80019F24"
+    },
+    {
+      "name": "sub_80019E18",
+      "address": "0x80019E18"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -23719,6 +23814,38 @@
       "address": "0x8012D624",
       "size": 30,
       "identity_evidence": "Authored name; per-face flag bytes of the collision fake-face pool, cleared by sub_80087DA0",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfData_80115CA0",
+      "address": "0x80115CA0",
+      "size": 7,
+      "access_width": 1,
+      "identity_evidence": "Authored name; the \"%s.OVL\" overlay file-name format string SysStall passes to sprintf",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_801169CC",
+      "address": "0x801169CC",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored name; player health saved by LevelDoEOL (sub_80017698) at the end of a level",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_80116A0C",
+      "address": "0x80116A0C",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored name; player armour saved by LevelDoEOL (sub_80017698) at the end of a level",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_80116B25",
+      "address": "0x80116B25",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored name; end-of-level fade-started flag set by LevelDoEOL (sub_80017698)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],
