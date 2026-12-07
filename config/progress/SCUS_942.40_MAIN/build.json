@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "017ceb997dc3a2dafcdf4d64498308368db8b7d68fdc36ffe7b4f647f3e43487",
+  "source_digest": "2f2b4351ff4bf75c915205d46349f415e8e56197b2c0dc0c308ef95558753ba7",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -19748,12 +19748,28 @@
         "exact": true,
         "unowned_alignment_pad": 4
       }
+    },
+    {
+      "name": "NPCRandomActions",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gObjPlayer,gPlayerOffset,gSysInfo,gCurrentWeapon,gWeaponInfo"
+      ],
+      "address": "0x8005D088",
+      "target_size": 1320,
+      "compiled_size": 1320,
+      "compiled_sha256": "d6bd4351e0ebef854ee54a798edac162a01e945c180be232af0738d6fefb2c55",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "017ceb997dc3a2dafcdf4d64498308368db8b7d68fdc36ffe7b4f647f3e43487",
+    "source_digest": "2f2b4351ff4bf75c915205d46349f415e8e56197b2c0dc0c308ef95558753ba7",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

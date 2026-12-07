@@ -13722,6 +13722,19 @@
           "reason": "gcc 2.7.2 pads the 41-entry jump table (164 bytes) to 8-byte alignment; retail places the next item at +164 (user decision 2026-12-06: unowned alignment pad accepted, credit stays at 164)"
         }
       }
+    },
+    {
+      "name": "NPCRandomActions",
+      "address": "0x8005D088",
+      "size": 1320,
+      "prototype": "0x8005DF60",
+      "target_sha256": "d6bd4351e0ebef854ee54a798edac162a01e945c180be232af0738d6fefb2c55",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gObjPlayer,gPlayerOffset,gSysInfo,gCurrentWeapon,gWeaponInfo"
+      ]
     }
   ],
   "external_functions": [

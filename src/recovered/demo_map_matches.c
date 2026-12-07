@@ -3649,3 +3649,129 @@ void GLASSObjDispatch(void *message)
 #undef msg
 }
 #endif
+
+/* 0x8005D088: NPCRandomActions (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Chooses idle random actions for non-player characters: surrender, kneel and kneel-release requests and random XA voice lines, gated by the NPC's info record, the player's current weapon class and whether the NPC is in the active display sector. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void NPCRandomActions(uint8_t *obj_view)
+{
+    typedef struct SfRaRec { int32_t model; uint8_t pad4[32]; uint32_t flags36; uint8_t pad40[12]; struct SfRaGobj *runtime; uint8_t pad56[20]; } SfRaRec;
+    typedef struct SfRaModel { int16_t type; int16_t pad2; int32_t w4, w8, w12, w16; } SfRaModel;
+    typedef struct SfRaWeapon { int32_t w0, w4, w8; uint32_t w12; int32_t w16, w20, w24, w28; } SfRaWeapon;
+    typedef struct SfRaTarget { int16_t id; int16_t pad2; uint32_t flags; uint8_t pad8[80]; int16_t threat; } SfRaTarget;
+    typedef struct SfRaNpc { uint8_t pad0[32]; uint32_t flags; uint8_t pad36[29]; uint8_t mode; uint8_t pad66[5]; uint8_t nameMsgId; uint8_t pad72[2]; uint8_t count; uint8_t b75; uint8_t b76; uint8_t pad77[5]; uint8_t b82; } SfRaNpc;
+    typedef struct SfRaCas { uint8_t pad0[8]; uint8_t active; } SfRaCas;
+    typedef struct SfRaGobj { int16_t h0; int16_t id; int32_t w4; void *anim; int32_t w12; void *cas; SfRaTarget *target; int32_t w24; SfRaNpc *npc; } SfRaGobj;
+    extern uint8_t *sfRaInfoBytes __asm__("gameObjectsInfo");
+#define SF_RA_REC(i) ((SfRaRec *)((uintptr_t)((i) * 76) + (uintptr_t)sfRaInfoBytes))
+    extern SfRaModel *sfRaModels __asm__("gameObjectsModelInfo");
+    extern SfRaGobj *sfRaPlayer __asm__("gObjPlayer");
+    extern int32_t gPlayerOffset;
+    extern int16_t sfRaLevel __asm__("gSysInfo");
+    extern int32_t sfRaWeapon __asm__("gCurrentWeapon");
+    extern SfRaWeapon sfRaWeaponInfo[] __asm__("gWeaponInfo");
+    extern uint8_t sfRaInSector(void *anim) __asm__("EGSDisplayHMDInActiveSector");
+    extern void NPCSurrender(uint8_t *gobj);
+    extern int32_t npcRequestKneelRelease(uint8_t *obj);
+    extern void npcRequestKneel(uint8_t *obj);
+    extern void NPCPlayRandXA(uint8_t *obj, int32_t kind);
+    extern int rand(void);
+#define obj ((SfRaGobj *)obj_view)
+#define SF_RA_TYPE(id) ((id) != 666 ? sfRaModels[SF_RA_REC(id)->model].type : 666)
+#define SF_RA_WB(r) (*(uint8_t *)&(r)->flags36)
+#define SF_RA_ARMED(r) (SF_RA_WB(r) != 0 || ((r)->flags36 & 0x3000) == 0x1000 || ((r)->flags36 & 0x3000) == 0x2000)
+#define SF_RA_NPC_WEAPON(r) (SF_RA_WB(r) != 0 ? SF_RA_WB(r) : ((r)->flags36 & 0x3000) != 0x1000 ? (((r)->flags36 & 0x3000) == 0x2000 ? 0x14 : 0) : 0x13)
+    SfRaNpc *npc = obj->npc;
+    SfRaRec *rec;
+    SfRaRec *info;
+    int32_t r;
+    int32_t id;
+
+    if (SF_RA_TYPE(obj->id) == 0x5C) {
+        return;
+    }
+    if (!sfRaInSector(obj->anim)) {
+        return;
+    }
+    if (!(obj->target->flags & 8)) {
+        return;
+    }
+    if (sfRaLevel == 13 && obj->npc->b82 >= 3) {
+        return;
+    }
+    if (++npc->count <= 20) {
+        return;
+    }
+    if (obj->id != 666 && sfRaModels[(rec = SF_RA_REC(obj->id))->model].type == 101) {
+        if (!(npc->flags & 0x100)) {
+            return;
+        }
+        if (SF_RA_ARMED(rec)) {
+            return;
+        }
+        if (sfRaPlayer->target->id != obj->id) {
+            return;
+        }
+        if (sfRaPlayer->target->threat < 51) {
+            return;
+        }
+        NPCSurrender(obj_view);
+        return;
+    }
+    info = SF_RA_REC(obj->id);
+    if (!SF_RA_ARMED(info) && npc->nameMsgId < 2) {
+        if (obj->npc->flags & 0x80000) {
+            return;
+        }
+        obj->npc->flags |= 0x80000;
+        NPCSurrender(obj_view);
+        return;
+    }
+    if (npc->count <= 60) {
+        return;
+    }
+    if (obj->npc->flags & 0x80000) {
+        return;
+    }
+    if (npc->flags & 0x400) {
+        return;
+    }
+    if (npc->mode) {
+        return;
+    }
+    r = rand() & 7;
+    if (r < 4) {
+        if (((SfRaCas *)obj->cas)->active == 2) {
+            npcRequestKneelRelease(obj_view);
+        } else {
+            npcRequestKneel(obj_view);
+        }
+    }
+    if (r < 6) {
+        if (sfRaLevel == 14) {
+            SfRaTarget *target = obj->target;
+
+            if (target->id != gPlayerOffset && target->threat <= 0 && !(*(uint32_t *)sfRaPlayer->cas & 0x200000)) {
+                target->id = gPlayerOffset;
+                npc->flags |= 0x100000;
+            }
+        }
+        NPCPlayRandXA(obj_view, 5);
+        npc->count = 0;
+        return;
+    }
+    info = SF_RA_REC(obj->id);
+    if (SF_RA_ARMED(info) && (obj->target->flags & 8) && npc->b75 != 1 && (npc->flags & 0x2001) == 0x2000) {
+        id = obj->id;
+        npc->mode = !((sfRaWeaponInfo[id != gPlayerOffset ? SF_RA_NPC_WEAPON(SF_RA_REC(id)) : sfRaWeapon].w12 >> 8) & 7) ? 1 : 3;
+        npc->b76 = 0;
+        npc->flags |= 0x10000000;
+    }
+    npc->count = 0;
+#undef obj
+#undef SF_RA_REC
+#undef SF_RA_TYPE
+#undef SF_RA_WB
+#undef SF_RA_ARMED
+#undef SF_RA_NPC_WEAPON
+}
+#endif
