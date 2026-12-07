@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "2c59c2e99b9617e42141b393209cc034aa927e935c776d7e7241a77ee6d0e18d",
+  "source_digest": "000463606328fb38c52029b492180b252948aed1eab2cce5b98de3222e150223",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -19568,12 +19568,86 @@
       "compiled_size": 700,
       "compiled_sha256": "27299d0f04d8a64a545062afd45525b7474ddd81437b5715387d3738268b0441",
       "exact": true
+    },
+    {
+      "name": "SoundSetupFootsteps",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSysInfo,gSoundFootstep"
+      ],
+      "address": "0x8006AFD8",
+      "target_size": 764,
+      "compiled_size": 764,
+      "compiled_sha256": "d96dd2d7aad129ae032223123b803675afbc695ce37f131c8760f41fb877721f",
+      "exact": true,
+      "rodata": {
+        "address": "0x800121DC",
+        "target_size": 84,
+        "compiled_address": "0x800121DC",
+        "compiled_size": 88,
+        "compiled_sha256": "b9a80c581a552a8126378519e34c78b1a15a26a4507629d93604f67c52a8ee56",
+        "exact": true,
+        "unowned_alignment_pad": 4
+      }
+    },
+    {
+      "name": "ParticleDamageDelay",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerOffset,gSniperMode,gCurrentWeapon"
+      ],
+      "address": "0x8004CD24",
+      "target_size": 800,
+      "compiled_size": 800,
+      "compiled_sha256": "2f1df87da5e6b2c24436a98d8bcf0c05c7a6865948274af6bc597b4098e633e5",
+      "exact": true
+    },
+    {
+      "name": "NPCThrowGrenade",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerOffset,gCurrentWeapon,SfNpcGrenadeGobjs,grenadePos,pcPos,SfNpcViewOrigin,gExeTick,gWeaponInfo"
+      ],
+      "address": "0x8005BB74",
+      "target_size": 832,
+      "compiled_size": 832,
+      "compiled_sha256": "7431bdf5153f86d7b461c4f47d1461c5e41efeca22e9780846770bb850fce70c",
+      "exact": true
+    },
+    {
+      "name": "SysInitSound",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-la",
+        "--absolute-externs=D_80116028,D_80116030,D_80116038,D_80116040,D_80012174,D_80012180,SfSongHandles,SfData_8011E8C8"
+      ],
+      "address": "0x8006B2D4",
+      "target_size": 836,
+      "compiled_size": 836,
+      "compiled_sha256": "2881b61f55e0cf005c206add66b640afcb9e4374bb9b529393fdfb2e821f2cd0",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "2c59c2e99b9617e42141b393209cc034aa927e935c776d7e7241a77ee6d0e18d",
+    "source_digest": "000463606328fb38c52029b492180b252948aed1eab2cce5b98de3222e150223",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

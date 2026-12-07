@@ -2645,3 +2645,354 @@ void NPCHazmatDone(uint8_t *obj)
     }
 }
 #endif
+
+/* 0x8006AFD8: SoundSetupFootsteps (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Sets up the per-surface footstep sound table for the current level: a jump table on the level number fills all 26 surface entries with the level's default sample and then overrides selected surfaces. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void SoundSetupFootsteps(void)
+{
+    extern int16_t sfSsfLevel __asm__("gSysInfo");
+    extern uint8_t sfSsfStep[] __asm__("gSoundFootstep");
+    int32_t i;
+
+#define SF_SSF_FILL(v) { uint8_t c = (v); uint8_t *a = sfSsfStep; for (i = 25; i >= 0; i--) a[i] = c; }
+    switch (sfSsfLevel) {
+    case 0:
+    case 1:
+    case 2:
+    case 20:
+        SF_SSF_FILL(43);
+        sfSsfStep[14] = 40;
+        sfSsfStep[2] = 46;
+        sfSsfStep[15] = 46;
+        break;
+    case 3:
+        SF_SSF_FILL(52);
+        sfSsfStep[12] = 52;
+        sfSsfStep[11] = 43;
+        sfSsfStep[14] = 43;
+        break;
+    case 4:
+        SF_SSF_FILL(43);
+        break;
+    case 5:
+    case 6:
+        SF_SSF_FILL(43);
+        sfSsfStep[3] = 40;
+        sfSsfStep[20] = 58;
+        sfSsfStep[13] = 58;
+        sfSsfStep[2] = 61;
+        sfSsfStep[19] = 40;
+        sfSsfStep[14] = 40;
+        sfSsfStep[15] = 46;
+        break;
+    case 7:
+    case 9:
+    case 10:
+        SF_SSF_FILL(55);
+        sfSsfStep[11] = 43;
+        sfSsfStep[15] = 61;
+        break;
+    case 8:
+        SF_SSF_FILL(43);
+        break;
+    case 11:
+    case 12:
+    case 13:
+        SF_SSF_FILL(43);
+        sfSsfStep[20] = 58;
+        sfSsfStep[13] = 58;
+        sfSsfStep[12] = 40;
+        break;
+    case 14:
+    case 15:
+        SF_SSF_FILL(40);
+        sfSsfStep[20] = 58;
+        sfSsfStep[13] = 58;
+        sfSsfStep[2] = 61;
+        break;
+    case 16:
+        SF_SSF_FILL(43);
+        sfSsfStep[20] = 58;
+        sfSsfStep[13] = 58;
+        sfSsfStep[2] = 61;
+        sfSsfStep[15] = 46;
+        break;
+    case 17:
+    case 18:
+        SF_SSF_FILL(40);
+        sfSsfStep[2] = 46;
+        sfSsfStep[15] = 46;
+        sfSsfStep[20] = 58;
+        sfSsfStep[13] = 58;
+        break;
+    case 19:
+        SF_SSF_FILL(43);
+        sfSsfStep[15] = 46;
+        break;
+    }
+#undef SF_SSF_FILL
+}
+#endif
+
+/* 0x8004CD24: ParticleDamageDelay (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Returns the frame delay before a shot's damage lands: zero for sniper-mode player rifles, melee attitudes and unarmed models, otherwise the distance from the shooter's weapon tip (or a muzzle point projected from the gun frame) to the target, scaled by 1/128 for weapon 16 and (d-512)/512 otherwise. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t ParticleDamageDelay(int32_t id, int32_t *target)
+{
+    extern uint8_t *sfPddInfos __asm__("gameObjectsInfo");
+    extern uint8_t *sfPddModels __asm__("gameObjectsModelInfo");
+    extern int32_t sfPddPlayer __asm__("gPlayerOffset");
+    extern int32_t sfPddSniper __asm__("gSniperMode");
+    extern int32_t sfPddWeapon __asm__("gCurrentWeapon");
+    extern void sfPddTip(uint8_t *gobj, int32_t *tip) __asm__("WeaponGetTip");
+    extern int32_t sfPddMul(int32_t a, int32_t b) __asm__("EGSMathFIXMul");
+    extern void sfPddDist(int32_t *a, int32_t *b, int32_t *out) __asm__("EGSGeometry_GetFuzzyDistancePoint2Point");
+#define SF_PDD_REC(g) (sfPddInfos + *(int16_t *)((g) + 2) * 76)
+#define SF_PDD_ATT(r) ((r)[36] != 0 ? (r)[36] \
+    : ((*(uint32_t *)((r) + 36) & 0x3000) == 0x1000 ? 19 \
+    : ((*(uint32_t *)((r) + 36) & 0x3000) == 0x2000 ? 20 : 0)))
+    int32_t tip[3];
+    int32_t dir[3];
+    int32_t dist;
+    uint8_t *gobj;
+    uint8_t *gun;
+    int32_t att;
+    int32_t delay;
+
+    gobj = *(uint8_t **)(sfPddInfos + id * 76 + 52);
+    att = SF_PDD_ATT(SF_PDD_REC(gobj));
+    if (sfPddSniper && id == sfPddPlayer && (att == 12 || att == 13 || att == 18)) {
+        return 0;
+    }
+    if (att == 6 || att == 7) {
+        return 0;
+    }
+    if ((gobj[34] == 1 || gobj[34] == 2)
+        && (id == sfPddPlayer || (*(int32_t *)(*(uint8_t **)(gobj + 28) + 32) & 0x200))) {
+        sfPddTip(gobj, tip);
+    } else {
+        if (*(int16_t *)(gobj + 2) == 666) {
+            return 0;
+        }
+        if (*(int16_t *)(sfPddModels + *(int32_t *)SF_PDD_REC(gobj) * 20) != 3) {
+            return 0;
+        }
+        gun = *(uint8_t **)(*(uint8_t **)(*(uint8_t **)(gobj + 8) + 24) + 16);
+        tip[0] = *(int32_t *)(gun + 20);
+        tip[1] = *(int32_t *)(gun + 24);
+        tip[2] = *(int32_t *)(gun + 28);
+        tip[1] = -tip[1];
+        dir[0] = *(int16_t *)(gun + 4);
+        dir[1] = *(int16_t *)(gun + 10);
+        dir[2] = *(int16_t *)(gun + 16);
+        dir[1] = -dir[1];
+        dir[0] = sfPddMul(dir[0], 256);
+        dir[1] = sfPddMul(dir[1], 256);
+        dir[2] = sfPddMul(dir[2], 256);
+        tip[0] += dir[0];
+        tip[1] += dir[1];
+        tip[2] += dir[2];
+    }
+    sfPddDist(tip, target, &dist);
+    if ((*(int16_t *)(gobj + 2) != sfPddPlayer ? SF_PDD_ATT(SF_PDD_REC(gobj)) : sfPddWeapon) != 16) {
+        delay = (dist - 512) >> 9;
+    } else {
+        delay = dist >> 7;
+    }
+    if (delay < 0) {
+        delay = 0;
+    }
+    return delay;
+#undef SF_PDD_REC
+#undef SF_PDD_ATT
+}
+#endif
+
+/* 0x8005BB74: NPCThrowGrenade (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Lets an NPC throw a grenade at the player: checks the grenade slot and range, records the thrower, aims from the NPC's view origin and sets the throw timer from the weapon's fuse and a random spread. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void NPCThrowGrenade(uint8_t *obj)
+{
+    extern uint8_t *sfNtgInfos __asm__("gameObjectsInfo");
+    extern int32_t sfNtgPlayer __asm__("gPlayerOffset");
+    extern int32_t sfNtgWeapon __asm__("gCurrentWeapon");
+    struct sfNtgGs { uint8_t ready, b1, b2, b3; int32_t weapon; };
+    extern struct sfNtgGs *sfNtgGrenade[] __asm__("SfNpcGrenadeGobjs");
+    extern int32_t sfNtgPos[] __asm__("grenadePos");
+    extern int32_t sfNtgPc[] __asm__("pcPos");
+    extern int32_t sfNtgView[] __asm__("SfNpcViewOrigin");
+    extern int32_t sfNtgTick __asm__("gExeTick");
+    struct sfNtgWi { int32_t w0, w4, w8, w12, w16; uint32_t w20; int32_t w24, w28; };
+    extern struct sfNtgWi sfNtgWeaponInfo[] __asm__("gWeaponInfo");
+    extern void *sfNtgPath __asm__("pathInfo");
+    extern int16_t npcGrenadeThrowerID;
+    extern uint16_t SfHalf_80116926;
+    extern int32_t sfNtgLink(uint8_t *obj) __asm__("NPCGetGrenadeLink");
+    extern void sfNtgDelta(void *path, uint8_t *obj, int32_t *pos, uint8_t *npc) __asm__("NPCPathDeltaToAction");
+    extern void sfNtgRequest(int32_t id, int32_t action) __asm__("CASRequestAction");
+    extern void sfNtgSeen(uint8_t *obj, int32_t a, int32_t b) __asm__("NPCSetLOSFirstSeen");
+    extern int32_t sfNtgRand(void) __asm__("rand");
+#define SF_NTG_REC(g) (sfNtgInfos + *(int16_t *)((g) + 2) * 76)
+#define SF_NTG_ATT(r) ((r)[36] != 0 ? (r)[36] \
+    : ((*(uint32_t *)((r) + 36) & 0x3000) == 0x1000 ? 19 \
+    : ((*(uint32_t *)((r) + 36) & 0x3000) == 0x2000 ? 20 : 0)))
+    uint8_t *npc;
+    int32_t r;
+    uint32_t w;
+
+    npc = *(uint8_t **)(obj + 28);
+    if (sfNtgGrenade[1]->ready != 0 && npc[76] == 0 && !(**(uint32_t **)(obj + 16) & 0x1000000)) {
+        if (sfNtgLink(obj) >= 0) {
+            npcGrenadeThrowerID = *(int16_t *)(obj + 2);
+            npc[65] = 0;
+            if (sfNtgPos[1] - sfNtgView[1] < 640) {
+                sfNtgPos[0] = sfNtgPc[0] + (sfNtgRand() & 63) - 31;
+                sfNtgPos[2] = sfNtgPc[2] + (sfNtgRand() & 63) - 31;
+            } else {
+                sfNtgPos[1] += 128;
+            }
+            sfNtgGrenade[1]->weapon = (*(uint32_t *)(SF_NTG_REC(obj) + 36) & 0x3000) != 0x2000 ? 19 : 20;
+            sfNtgDelta(sfNtgPath, obj, sfNtgPos, npc);
+            sfNtgRequest(*(int16_t *)(obj + 2), 59);
+            *(int32_t *)(npc + 36) = sfNtgTick;
+            sfNtgSeen(obj, 1, 0);
+            r = sfNtgRand();
+            w = sfNtgWeaponInfo[*(int16_t *)(obj + 2) != sfNtgPlayer ? SF_NTG_ATT(SF_NTG_REC(obj)) : sfNtgWeapon].w20;
+            npc[65] = 0;
+            npc[76] = ((w >> 26) & 31)
+                + 20 + (r & 31);
+        } else {
+            if (SF_NTG_ATT(SF_NTG_REC(obj)) == 19 || SF_NTG_ATT(SF_NTG_REC(obj)) == 20) {
+                SF_NTG_REC(obj)[36] = SfHalf_80116926;
+            }
+            *(int16_t *)(npc + 48) = 0;
+        }
+    }
+#undef SF_NTG_REC
+#undef SF_NTG_ATT
+}
+#endif
+
+/* 0x8006B2D4: SysInitSound (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Initialises the sound system: opens the sound hog until it succeeds, clears the song handles, waits for the SPU with a retry, loads the player, ambient, radio and music banks, registers the XA and MIDI blocks and restores the master volumes and stereo flag. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void SysInitSound(int32_t name, int32_t arg1)
+{
+    struct sfSisSlot { int32_t type, song, source; };
+    extern int32_t *D_801167E8;
+    extern void *D_8011601C;
+    extern int32_t *SfWord_801167F0;
+    extern void *SfWord_801167F4;
+    extern uint8_t SfByte_80116024;
+    extern uint8_t SfSoundExciteShootByte;
+    extern int32_t SfSoundExciteChaseLevel;
+    extern int32_t SfWord_80116804;
+    extern int32_t SfWord_80116808;
+    extern int32_t SfWord_8011680C;
+    extern int8_t SfSoundMasterVolume;
+    extern int8_t SfByte_80116021;
+    extern int8_t SfByte_80116022;
+    extern uint8_t SfSoundStereoFlag;
+    extern char D_80116028[];
+    extern char D_80116030[];
+    extern char D_80116038[];
+    extern char D_80116040[];
+    extern char D_80012174[];
+    extern char D_80012180[];
+    extern int32_t SfSongHandles[];
+    extern struct sfSisSlot sfSisSlots[] __asm__("SfData_8011E8C8");
+    extern int32_t sfSisOpen(int32_t name, int32_t arg, void ***hog) __asm__("EGSHogOpen");
+    extern int32_t sfSisCount(void **hog) __asm__("EGSHogGetBlockCount");
+    extern int32_t sfSisBlock(void **hog, int32_t i, void **out) __asm__("EGSHogGetBlock");
+    extern int32_t sfSisBlockName(void **hog, int32_t i, char **out) __asm__("EGSHogGetBlockName");
+    extern int32_t sfSisByName(void *hog, char *name, void **out) __asm__("EGSHogGetBlockByName");
+    extern void sfSisAssert(int32_t a, int32_t b, char *file, int32_t line) __asm__("EGSDebugAssert");
+    extern char *sfSisStrcpy(char *d, char *s) __asm__("strcpy");
+    extern int32_t sfSisStrlen(char *s) __asm__("strlen");
+    extern int32_t sfSisStrcmp(char *a, char *b) __asm__("strcmp");
+    extern int32_t sfSisVab(void *vh, void *vb) __asm__("sub_800BED04");
+    extern int16_t sfSisVabDone(void) __asm__("SoundRegisterVABComplete");
+    extern void sfSisFree(void *p) __asm__("EGSMemFree");
+    extern void sfSisMidi(void *p) __asm__("SoundRegisterMIDI");
+    extern void sfSisLoaded(int32_t a, int32_t b) __asm__("sub_800BF2A0");
+    extern void sfSisReverbOn(void) __asm__("ReverbOn");
+    extern void sfSisFootsteps(void) __asm__("SoundSetupFootsteps");
+    extern void sfSisMaster(int32_t ch, int32_t vol) __asm__("SetMasterVolume");
+    extern void sfSisStereo(int32_t mode) __asm__("SetStereoMode");
+    extern void sfSisExcite(int32_t level) __asm__("SysSetMusicExciteLevel");
+    extern void sfSisFinish(void) __asm__("sub_8006C824");
+    char buf[32];
+    void **hog;
+    void *vb;
+    char *blockName;
+    void *vh;
+    int32_t count;
+    int32_t i;
+    int32_t bank = 0;
+    uint32_t j;
+
+    if (name == 0) {
+        return;
+    }
+retry:
+    while (sfSisOpen(name, arg1, &hog) != 0) {
+    }
+    D_801167E8 = (int32_t *)*hog + *(int32_t *)*hog;
+    for (i = 3; i >= 0; i--) {
+        SfSongHandles[i] = 0;
+    }
+    count = sfSisCount(hog);
+    if (count >= 10) {
+        sfSisAssert(1, 0, D_80012174, 449);
+    }
+    for (i = 0; i < count; i++) {
+        sfSisBlock(hog, i, &vb);
+        sfSisBlockName(hog, i, &blockName);
+        sfSisStrcpy(buf, blockName);
+        buf[(uint8_t)sfSisStrlen(buf) - 1] = 'H';
+        sfSisByName(D_8011601C, buf, &vh);
+        if (sfSisStrcmp(blockName, D_80116028) == 0) {
+            bank = 1;
+        } else if (sfSisStrcmp(blockName, D_80116030) == 0) {
+            bank = 0;
+        } else if (sfSisStrcmp(blockName, D_80116038) == 0) {
+            bank = 2;
+        } else if (sfSisStrcmp(blockName, D_80012180) == 0) {
+            bank = 3;
+        }
+        SfSongHandles[bank] = sfSisVab(vh, vb);
+        j = 0;
+        while (!sfSisVabDone() && j++ < 25000) {
+        }
+        if (j >= 25000) {
+            goto retry;
+        }
+    }
+    sfSisFree(D_801167E8);
+    if (sfSisByName(D_8011601C, D_80116040, &SfWord_801167F4) == 0) {
+        sfSisMidi(SfWord_801167F4);
+    }
+    if (*D_801167E8 != 0) {
+        sfSisMidi(SfWord_801167F0 = D_801167E8 + *D_801167E8);
+    } else {
+        SfWord_801167F0 = 0;
+    }
+    sfSisLoaded(3, 5);
+    sfSisReverbOn();
+    SfByte_80116024 = 1;
+    SfSoundExciteShootByte = 0;
+    SfSoundExciteChaseLevel = 0;
+    SfWord_80116804 = 0;
+    SfWord_80116808 = 0;
+    SfWord_8011680C = -1;
+    for (i = 0; i < 10; i++) {
+        sfSisSlots[i].type = -1;
+        sfSisSlots[i].song = -1;
+        sfSisSlots[i].source = 0;
+    }
+    sfSisFootsteps();
+    sfSisMaster(0, SfSoundMasterVolume);
+    sfSisMaster(1, SfByte_80116021);
+    sfSisMaster(2, SfByte_80116022);
+    sfSisStereo(SfSoundStereoFlag);
+    sfSisExcite(1);
+    sfSisFinish();
+}
+#endif

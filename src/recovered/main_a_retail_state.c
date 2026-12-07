@@ -426,13 +426,6 @@ void SysSoundQueueXA(int32_t a0, int32_t a1)
     args[1] = (uint32_t)(uintptr_t)a1;
     (void)sf_draft_call(0x8006C9D4u, 2u, args);
 }
-int32_t ParticleDamageDelay(int32_t a0, int32_t * a1)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    return (int32_t)(uintptr_t)sf_draft_call(0x8004CD24u, 2u, args);
-}
 
 /* Host call boundaries for the movement update callees (SIPHON.MAP iMovementUpdate*, AnimateProcess). */
 int32_t sub_800498B4(void)

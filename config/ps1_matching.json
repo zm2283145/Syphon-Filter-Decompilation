@@ -13572,6 +13572,68 @@
         "--dont-force-G0",
         "--absolute-externs=gameObjectsInfo,generatorInfo,gSysInfo"
       ]
+    },
+    {
+      "name": "SoundSetupFootsteps",
+      "address": "0x8006AFD8",
+      "size": 764,
+      "prototype": "0x80069F10",
+      "target_sha256": "d96dd2d7aad129ae032223123b803675afbc695ce37f131c8760f41fb877721f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSysInfo,gSoundFootstep"
+      ],
+      "rodata": {
+        "address": "0x800121DC",
+        "size": 84,
+        "target_sha256": "b9a80c581a552a8126378519e34c78b1a15a26a4507629d93604f67c52a8ee56",
+        "unowned_alignment_pad": {
+          "bytes": 4,
+          "reason": "gcc 2.7.2 pads the 21-entry jump table (84 bytes) to 8-byte alignment; retail places the next item at +84 (same unowned alignment pad rule as the 41-entry precedent; credit stays at 84)"
+        }
+      }
+    },
+    {
+      "name": "ParticleDamageDelay",
+      "address": "0x8004CD24",
+      "size": 800,
+      "prototype": "0x8004D920",
+      "target_sha256": "2f1df87da5e6b2c24436a98d8bcf0c05c7a6865948274af6bc597b4098e633e5",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerOffset,gSniperMode,gCurrentWeapon"
+      ]
+    },
+    {
+      "name": "NPCThrowGrenade",
+      "address": "0x8005BB74",
+      "size": 832,
+      "prototype": "0x8005CB44",
+      "target_sha256": "7431bdf5153f86d7b461c4f47d1461c5e41efeca22e9780846770bb850fce70c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerOffset,gCurrentWeapon,SfNpcGrenadeGobjs,grenadePos,pcPos,SfNpcViewOrigin,gExeTick,gWeaponInfo"
+      ]
+    },
+    {
+      "name": "SysInitSound",
+      "address": "0x8006B2D4",
+      "size": 836,
+      "prototype": "0x8006A100",
+      "target_sha256": "2881b61f55e0cf005c206add66b640afcb9e4374bb9b529393fdfb2e821f2cd0",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-la",
+        "--absolute-externs=D_80116028,D_80116030,D_80116038,D_80116040,D_80012174,D_80012180,SfSongHandles,SfData_8011E8C8"
+      ]
     }
   ],
   "external_functions": [
@@ -14844,11 +14906,6 @@
     {
       "name": "ParticleGrenadeLauncher",
       "address": "0x80050724",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "ParticleDamageDelay",
-      "address": "0x8004CD24",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
@@ -22948,6 +23005,94 @@
       "size": 2,
       "access_width": 2,
       "identity_evidence": "Authored name; object id recorded by NPCHazmatDone when the hazmat NPC finishes",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "npcGrenadeThrowerID",
+      "address": "0x80116B02",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Prototype SIPHON.MAP name (0x8011040E) and demo SIPHON.MAP name (0x80115B8A); grenade thrower object id written by NPCThrowGrenade",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "D_801167E8",
+      "address": "0x801167E8",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Address-derived name; sound data base word read by SysInitSound",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "D_8011601C",
+      "address": "0x8011601C",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Address-derived name; sound hog handle word written by SysInitSound",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_80116021",
+      "address": "0x80116021",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored name; second master-volume byte restored by SysInitSound",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_80116022",
+      "address": "0x80116022",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored name; third master-volume byte restored by SysInitSound",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "D_80116028",
+      "address": "0x80116028",
+      "size": 8,
+      "access_width": 1,
+      "identity_evidence": "Address-derived name; small-data bank file name string passed by SysInitSound",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "D_80116030",
+      "address": "0x80116030",
+      "size": 8,
+      "access_width": 1,
+      "identity_evidence": "Address-derived name; small-data bank file name string passed by SysInitSound",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "D_80116038",
+      "address": "0x80116038",
+      "size": 8,
+      "access_width": 1,
+      "identity_evidence": "Address-derived name; small-data bank file name string passed by SysInitSound",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "D_80116040",
+      "address": "0x80116040",
+      "size": 8,
+      "access_width": 1,
+      "identity_evidence": "Address-derived name; small-data bank file name string passed by SysInitSound",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "D_80012174",
+      "address": "0x80012174",
+      "size": 12,
+      "access_width": 1,
+      "identity_evidence": "Address-derived name; read-only file name string passed by SysInitSound",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "D_80012180",
+      "address": "0x80012180",
+      "size": 12,
+      "access_width": 1,
+      "identity_evidence": "Address-derived name; read-only file name string passed by SysInitSound",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],
