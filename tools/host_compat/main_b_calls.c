@@ -1027,3 +1027,27 @@ uint16_t StringContactMeiXingMsg(void)
 {
     return (uint16_t)(uintptr_t)sf_draft_call(0x8008BBCCu, 0u, 0);
 }
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+void ParticleFree(void * a0, void * a1, int32_t a2, int32_t a3)
+{
+    uint32_t args[4];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    args[3] = (uint32_t)(uintptr_t)a3;
+    (void)sf_draft_call(0x8004BEDCu, 4u, args);
+}
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+void FlushSectorFromCache(int32_t a0)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    (void)sf_draft_call(0x80081E80u, 1u, args);
+}
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+int32_t npcRequestKneelRelease(uint8_t *gobj)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)gobj;
+    return (int32_t)sf_draft_call(0x80059108u, 1u, args);
+}

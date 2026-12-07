@@ -13086,6 +13086,141 @@
         "--absolute-externs=gameObjectsInfo",
         "--absolute-la"
       ]
+    },
+    {
+      "name": "SysSoundPlayRandTimeLimitedNoRepeatGobjXA",
+      "address": "0x8006CD10",
+      "size": 104,
+      "target_sha256": "e6477c30603a23cb72fd16b72f20726a3ab98c9b68857d29e20142f706422225",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "SysSoundPlayRandTimeLimitedGobjXA",
+      "address": "0x8006CC94",
+      "size": 124,
+      "target_sha256": "79c1a7480aa4d4de2eb5d7d7b4599fac8882e36dd38a39f267ffdac93ec99a02",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gExeTick"
+      ]
+    },
+    {
+      "name": "FlushSectorFromCache",
+      "address": "0x80081E80",
+      "size": 236,
+      "prototype": "0x80081738",
+      "target_sha256": "7b060e87c711dce097dbbee7765db435823271fff64d5476914d41bcc3859bc9",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSGeometry_AngleInterpolate",
+      "address": "0x800E1480",
+      "size": 204,
+      "prototype": "0x800DB10C",
+      "target_sha256": "95941f7a61b378cbe916507ddf66951d4f1ed66a5a02fc57f4e04f2fb79b2160",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "npcRequestKneelRelease",
+      "address": "0x80059108",
+      "size": 244,
+      "prototype": "0x8005A510",
+      "target_sha256": "5f76522cd2738029329e6ef5efc5e48407f72b39a7063be21fdfe966674799ed",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo"
+      ]
+    },
+    {
+      "name": "StringInteractObjectsRemaining",
+      "address": "0x8008B9B4",
+      "size": 260,
+      "prototype": "0x8008A070",
+      "target_sha256": "3074a10d8645a8fb5043d879a0904d9606eb8a81678e5ef523154c7640d524d3",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "ParticleFuse",
+      "address": "0x80050DD4",
+      "size": 260,
+      "prototype": "0x80051828",
+      "target_sha256": "3de4aa319256df053d2d6c5662758cd6db9d3598c2e573f90ab43d72a90b4b41",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "rodata": {
+        "address": "0x80011F60",
+        "size": 32,
+        "target_sha256": "ceb472f20364a39f47c7b9eea3fe51ee402f483be8906bfa54c44a1a0229d40d"
+      }
+    },
+    {
+      "name": "ParticleFree",
+      "address": "0x8004BEDC",
+      "size": 400,
+      "prototype": "0x8004C7CC",
+      "target_sha256": "be80e9c23787d684f36f32ed5c8093b487f6b92fc9eb179167c1f4a5a8ad6f77",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "LASERObjDispatch",
+      "address": "0x8002B820",
+      "size": 488,
+      "prototype": "0x8002E584",
+      "target_sha256": "31cca133a5df49d6400f02eb4cef2c43df0bd706e3e855e4e8804c054ff42970",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gObjPlayer"
+      ],
+      "rodata": {
+        "address": "0x80011170",
+        "size": 164,
+        "target_sha256": "a342fa3ef182f77f9a878c6c201bce2af9f871252af9253f43fb4771bd0ae8f8",
+        "unowned_alignment_pad": {
+          "bytes": 4,
+          "reason": "gcc 2.7.2 pads the 41-entry jump table (164 bytes) to 8-byte alignment; retail places the next item at +164 (user decision 2026-12-06: unowned alignment pad accepted, credit stays at 164)"
+        }
+      }
+    },
+    {
+      "name": "PlayXADirect",
+      "address": "0x800C04A4",
+      "size": 584,
+      "prototype": "0x800BBC10",
+      "target_sha256": "1ab0f8cda13fac3e5be79a70c25b431ee9012973fbd91a489834285bfd1023f8",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -22197,6 +22332,66 @@
       "size": 4,
       "access_width": 4,
       "identity_evidence": "Neutral name; message buffer formatted by StringContactMeiXingMsg",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "mStringSubObjectiveInfo",
+      "address": "0x80130CF8",
+      "size": 16,
+      "identity_evidence": "Prototype and demo SIPHON.MAP name; sub-objective status-string records used by StringInteractObjectsRemaining",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfOvlEntry_8014FCA0",
+      "address": "0x8014FCA0",
+      "size": 4,
+      "identity_evidence": "Authored name; INIT overlay code outside the main text called by LASERObjDispatch message 2 with the object (prototype LASERObjInit), bound as a symbol (as SfOvlEntry_801502F0)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gLastXAVol",
+      "address": "0x80116408",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Prototype and demo SIPHON.MAP name; last XA volume written by PlayXADirect",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gLastXAPan",
+      "address": "0x8011640A",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Prototype and demo SIPHON.MAP name; last XA pan written by PlayXADirect",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gAllowCueAfter",
+      "address": "0x80116410",
+      "size": 4,
+      "identity_evidence": "Prototype and demo SIPHON.MAP name; XA cue-after flag written by PlayXADirect",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gDucking",
+      "address": "0x80116414",
+      "size": 4,
+      "identity_evidence": "Demo SIPHON.MAP name (demo-region offset alignment); XA volume-duck state used by PlayXADirect",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gPreDuckSFXVol",
+      "address": "0x80116AAC",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Demo SIPHON.MAP name (demo-region offset alignment); SFX master volume saved before ducking by PlayXADirect",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gPreDuckMusicVol",
+      "address": "0x80116948",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Demo SIPHON.MAP name (demo-region offset alignment); music master volume saved before ducking by PlayXADirect",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

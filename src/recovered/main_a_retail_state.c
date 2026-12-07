@@ -369,15 +369,6 @@ void SfGameSysProcessMoveRequest(uint32_t a0)
     args[0] = (uint32_t)(uintptr_t)a0;
     (void)sf_draft_call(0x80016DA0u, 1u, args);
 }
-void ParticleFree(void * a0, void * a1, int32_t a2, int32_t a3)
-{
-    uint32_t args[4];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    args[3] = (uint32_t)(uintptr_t)a3;
-    (void)sf_draft_call(0x8004BEDCu, 4u, args);
-}
 void SfInterfaceUpdate(void)
 {
     (void)sf_draft_call(0x8003DB64u, 0u, 0);
@@ -437,12 +428,6 @@ void EGSDebugAssert(int32_t a0, int32_t a1, const char * a2, int32_t a3)
     args[3] = (uint32_t)(uintptr_t)a3;
     (void)sf_draft_call(0x800DDC34u, 4u, args);
 }
-void FlushSectorFromCache(int32_t a0)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    (void)sf_draft_call(0x80081E80u, 1u, args);
-}
 uint32_t TextStatusMessage(const char * a0, int32_t a1)
 {
     uint32_t args[2];
@@ -490,12 +475,6 @@ int32_t sub_8007E314(uint8_t mode)
     uint32_t args[1];
     args[0] = (uint32_t)mode;
     return (int32_t)sf_draft_call(0x8007E314u, 1u, args);
-}
-int32_t npcRequestKneelRelease(uint8_t *gobj)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)gobj;
-    return (int32_t)sf_draft_call(0x80059108u, 1u, args);
 }
 void DamageGOBJ(int32_t attacker, int32_t damage, int32_t id, int32_t kind, int32_t type)
 {

@@ -896,3 +896,388 @@ void NPCDropGun(int32_t id)
     }
 }
 #endif
+
+/* 0x8006CD10: SysSoundPlayRandTimeLimitedNoRepeatGobjXA (demo SIPHON.MAP name; not in the prototype MAP, so the name rests on demo address-order alignment only). Plays a random XA line for a gobj through SysSoundPlayRandTimeLimitedGobjXA unless the table's last pick would repeat. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void SysSoundPlayRandTimeLimitedNoRepeatGobjXA(void *table, void *gobj)
+{
+    typedef struct { uint32_t used; int16_t ids[32]; uint32_t next; uint32_t interval; } SfRandGobjXA;
+    SfRandGobjXA *p = table;
+    extern void SysSoundPlayRandTimeLimitedGobjXA(void *table, void *gobj);
+    uint32_t used = p->used;
+
+    if (used != -1) {
+        SysSoundPlayRandTimeLimitedGobjXA(p, gobj);
+        if (p->used == 0 && used != 0) {
+            p->used = -1;
+        }
+    }
+}
+#endif
+
+/* 0x8006CC94: SysSoundPlayRandTimeLimitedGobjXA (demo SIPHON.MAP name; not in the prototype MAP, so the name rests on demo address-order alignment only). When no XA is playing and the table's interval has elapsed since its last play tick, plays a random line through sub_8006CB74 and records the next allowed tick. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void SysSoundPlayRandTimeLimitedGobjXA(void *table, void *gobj)
+{
+    typedef struct { uint32_t used; int16_t ids[32]; uint32_t next; uint32_t interval; } SfRandGobjXA;
+    SfRandGobjXA *p = table;
+    extern void sub_8006CB74(void *table, uint8_t *gobj);
+    extern uint32_t gExeTick;
+
+    if ((uint8_t)SysSoundIsXAPlaying() == 0 && gExeTick > p->next) {
+        sub_8006CB74(p, gobj);
+        p->next = gExeTick + p->interval;
+    }
+}
+#endif
+
+/* 0x80081E80: FlushSectorFromCache (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Releases every terrain cache block owned by a sector back to the free pool and clears the sector's cache link, asserting on an inconsistent block count. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void FlushSectorFromCache(int32_t sector)
+{
+    typedef struct { uint8_t pad0[32]; int32_t data; } SfTerrModel;
+    typedef struct { uint8_t pad0[16]; SfTerrModel *model; } SfTerrAnim;
+    typedef struct { SfTerrAnim *anim; uint8_t pad4[56]; } SfTerrSector;
+    typedef struct { int32_t pad0; SfTerrAnim *owner; int32_t pad8; int32_t sector; int32_t state; } SfTerrCacheEntry;
+    extern SfTerrSector *sfFlushTerrSector __asm__("gTerrSector");
+    extern SfTerrCacheEntry *sfFlushTerrainCache __asm__("gTerrainCache");
+    extern int32_t gNumTerrainDataBlocks;
+    extern int32_t gTerrainCacheFreeBlocks;
+    extern const char SfTerrainSourceFile[28];
+    SfTerrAnim *anim = sfFlushTerrSector[sector].anim;
+    SfTerrCacheEntry *entry;
+    int32_t i;
+
+    anim->model->data = -1;
+    for (i = 0; i < gNumTerrainDataBlocks; i++) {
+        entry = &sfFlushTerrainCache[i];
+        if (entry->owner == anim) {
+            if (entry->state < 2) {
+                EGSDebugAssert(1, 0, SfTerrainSourceFile, 1171);
+            }
+            entry->owner = NULL;
+            entry->sector = -1;
+            entry->state = 1;
+            gTerrainCacheFreeBlocks++;
+        }
+    }
+}
+#endif
+
+/* 0x800E1480: EGSGeometry_AngleInterpolate (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Steps a 12-bit angle toward a target by a fixed-point fraction (mode 0) or a fixed step (mode 1), taking the shorter way round, and returns whether the target was reached. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t EGSGeometry_AngleInterpolate(int32_t from, int32_t to, int32_t step, uint8_t mode, int32_t *out, int32_t *remain)
+{
+    int32_t d = to - from;
+
+    if (d > 0x800) {
+        d -= 0x1000;
+    } else if (d < -0x800) {
+        d += 0x1000;
+    }
+    if (mode == 1) {
+        *out = EGSMathFIXMul(d, step);
+    } else {
+        step = abs(step);
+        if (d >= 0) {
+            if (d < step) {
+                *out = d;
+            } else {
+                *out = step;
+            }
+        } else if (-d < step) {
+            *out = d;
+        } else {
+            *out = -step;
+        }
+    }
+    *remain = d - *out;
+    return 0;
+}
+#endif
+
+/* 0x80059108: npcRequestKneelRelease (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Lets a kneeling NPC stand up: picks the stand-up CAS action from its current kneel state and clears the kneel flags. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t npcRequestKneelRelease(uint8_t *obj)
+{
+    typedef struct { int32_t definition; uint8_t pad4[72]; } SfKneelObjInfo;
+    typedef struct { int16_t class_00; uint8_t pad2[18]; } SfKneelModelInfo;
+    extern SfKneelObjInfo *sfKneelObjInfo __asm__("gameObjectsInfo");
+    extern SfKneelModelInfo *sfKneelModelInfo __asm__("gameObjectsModelInfo");
+    extern void CASRequestAction(int32_t id, int32_t action);
+    uint8_t *npc = *(uint8_t **)(obj + 28);
+    int32_t ok = 0;
+    int32_t id;
+
+    if ((*(uint8_t **)(obj + 16))[8] == 2 && npc[83] == 0 && npc[65] == 0) {
+        id = *(int16_t *)(obj + 2);
+        if ((id == 666 || sfKneelModelInfo[sfKneelObjInfo[id].definition].class_00 != 92)
+            && (*(uint32_t *)(npc + 32) & 0x10000) == 0) {
+            CASRequestAction(id, 11);
+            ok = 1;
+            npc[83] = 100;
+            *(uint32_t *)(npc + 32) |= 0x10000;
+        }
+    }
+    return ok;
+}
+#endif
+
+/* 0x8008B9B4: StringInteractObjectsRemaining (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Formats the objects-remaining message, replaces the previous sub-objective status string and records the new handle. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void StringInteractObjectsRemaining(char *fmt, int32_t left)
+{
+    typedef struct { uint16_t handle; uint16_t pad2; char *fmt; } SfSubObjectiveString;
+    extern SfSubObjectiveString mStringSubObjectiveInfo[2];
+    extern int sprintf(char *out, const char *format, ...);
+    extern int32_t TextIsStringShowing(uint16_t handle);
+    extern void TextRemoveString(uint16_t handle);
+    extern uint16_t TextStatusMessage(char *text, int32_t mode);
+    char buf[128];
+    int32_t i;
+    int32_t slot = 2;
+
+    sprintf(buf, fmt, left, left != 1 ? SfPluralSuffix : SfEmptyString);
+    for (i = 0; i < 2; i++) {
+        if (!TextIsStringShowing(mStringSubObjectiveInfo[i].handle)) {
+            slot = i;
+        } else if (mStringSubObjectiveInfo[i].fmt == fmt) {
+            TextRemoveString(mStringSubObjectiveInfo[i].handle);
+        }
+    }
+    if (slot != 2) {
+        mStringSubObjectiveInfo[slot].fmt = fmt;
+        mStringSubObjectiveInfo[slot].handle = TextStatusMessage(buf, 0);
+    }
+}
+#endif
+
+/* 0x80050DD4: ParticleFuse (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Spawns a fuse spark/smoke burst at a point with random lifetime and colour fade. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void ParticleFuse(int32_t *pos)
+{
+    typedef struct SfFuseVec { int32_t x, y, z, pad; } SfFuseVec;
+    extern int rand(void);
+    extern int32_t gParticleSmokeSize;
+    extern void ParticleInitEmitterMask(const int32_t *origin, const int32_t *mask);
+    extern void ParticleInitLifeColorFade(int32_t life, uint32_t color);
+    extern uint8_t *ParticlePoolAllocate(int32_t count, void *owner);
+    extern void ParticleStart(uint8_t *group, int32_t count);
+    SfFuseVec dir = { 0, 0, 0, 0 };
+    SfFuseVec mask = { 7, 7, 7, 0 };
+    int32_t c;
+    uint8_t *g;
+
+    ParticleInitEmitterMask(pos, (const int32_t *)&mask);
+    c = (rand() & 0x3F) + 100;
+    ParticleInitLifeColorFade(3, ((c << 16) + (c << 8)) | c);
+    gParticleSmokeSize = 0x430;
+    ParticleInitDirection((const SfVector3 *)&dir, 0x1FF, 0);
+    g = ParticlePoolAllocate(4, NULL);
+    if (g != NULL) {
+        g[35] = 8;
+        *(int16_t *)(g + 28) = 0;
+        *(int16_t *)(g + 26) = 0;
+        *(int32_t *)(g + 44) = 9;
+        *(int32_t *)(g + 48) = 0;
+        ParticleStart(g, 4);
+        g[36] = 3;
+    }
+}
+#endif
+
+/* 0x8004BEDC: ParticleFree (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Unlinks a particle from its group's chain and returns it to the pool; frees the group when it empties. Retail checks update type 8, sets draw type 5 and the -0x8000 state. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void ParticleFree(void *grp, void *particle, int32_t prev, int32_t index)
+{
+    typedef struct SfFreeGroup {
+        int32_t opaque00;
+        int32_t flags;
+        uint8_t opaque08[14];
+        int16_t unk16;
+        uint8_t opaque18[6];
+        int16_t head;
+        int16_t id;
+        uint8_t opaque22[2];
+        uint8_t unk24;
+        uint8_t unk25;
+        uint8_t unk26;
+        uint8_t unk27;
+        uint8_t opaque28[4];
+        int32_t updateType;
+        int32_t drawType;
+    } SfFreeGroup;
+    typedef struct SfFreeParticle { uint8_t opaque00[36]; int16_t state; int16_t next; uint8_t prim[64]; } SfFreeParticle;
+    extern SfCamera *sfFreeCamera[] __asm__("gCamera");
+    extern SfFreeGroup *sfFreeGroupBase __asm__("group");
+    extern SfFreeGroup *sfFreeFireLightGroup __asm__("SfFireLightGroup");
+    extern SfFreeParticle sfFreePool[] __asm__("SfParticlePool");
+    extern int16_t SfParticleActiveCount;
+    extern int16_t SfHalf_801166EC;
+    extern uint16_t SfHalf_801166FC;
+    extern void particleGroupDelete(void *grp);
+    SfAddress display;
+
+    CameraGetDisplay(sfFreeCamera[0], &display);
+    if (((SfFreeGroup *)grp)->updateType != 8) {
+        if (((SfFreeGroup *)grp)->drawType != 4) {
+            EGSDisplayDeletePoly((SfDisplayView *)display, (uint32_t *)((SfFreeParticle *)particle)->prim);
+        } else if (((SfFreeGroup *)grp)->unk25) {
+            EGSDisplayDeleteSprite((SfDisplayView *)display, (SfDisplaySprite *)((SfFreeParticle *)particle)->prim);
+        }
+    }
+    ((SfFreeParticle *)particle)->state = -0x8000;
+    SfParticleActiveCount--;
+    if (index == ((SfFreeGroup *)grp)->head) {
+        ((SfFreeGroup *)grp)->head = ((SfFreeParticle *)particle)->next;
+        if (((SfFreeGroup *)grp)->head < 0) {
+            SfHalf_801166FC = ((SfFreeGroup *)grp - sfFreeGroupBase) / sizeof(SfFreeGroup);
+            ((SfFreeGroup *)grp)->unk16 = 0;
+            ((SfFreeGroup *)grp)->unk27 = 0;
+            ((SfFreeGroup *)grp)->unk25 = 0;
+            ((SfFreeGroup *)grp)->unk26 = 0;
+            ((SfFreeGroup *)grp)->drawType = 5;
+            if (sfFreeFireLightGroup == (SfFreeGroup *)grp) {
+                sfFreeFireLightGroup = NULL;
+            }
+            ((SfFreeGroup *)grp)->id = -1;
+            ((SfFreeGroup *)grp)->unk24 = 0xFF;
+            ((SfFreeGroup *)grp)->flags = 0;
+            particleGroupDelete(grp);
+        }
+    } else {
+        sfFreePool[prev].next = ((SfFreeParticle *)particle)->next;
+    }
+    ((SfFreeParticle *)particle)->next = -1;
+    if (index < SfHalf_801166EC) {
+        SfHalf_801166EC = index;
+    }
+}
+#endif
+
+/* 0x8002B820: LASERObjDispatch (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Laser object message dispatcher: on/off messages toggle the collision box and timer, the trigger message damages the player, kill messages hide or flag the model, and the init message calls the INIT overlay entry (SfOvlEntry_8014FCA0). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void LASERObjDispatch(void *message)
+{
+    typedef struct SfLaserHealth { uint8_t pad00[8]; int16_t health; } SfLaserHealth;
+    typedef struct SfLaserObj {
+        uint8_t flags0;
+        uint8_t pad01[7];
+        uint8_t *anim;
+        uint8_t pad0C[12];
+        SfLaserHealth *healthInfo;
+        uint8_t pad1C[7];
+        uint8_t flags23;
+    } SfLaserObj;
+    typedef struct SfLaserInfo { uint8_t pad00[52]; SfLaserObj *runtime; uint8_t pad38[20]; } SfLaserInfo;
+    typedef struct SfLaserMsg { uint16_t id; uint16_t priority; int16_t from; int16_t pad06; int32_t to; } SfLaserMsg;
+    extern SfLaserInfo *sfLaserInfos __asm__("gameObjectsInfo");
+    extern SfLaserObj *sfLaserPlayer __asm__("gObjPlayer");
+    extern uint8_t D_8010B6D4[];
+    extern void sub_80029F74(uint8_t *timer, int32_t a, int32_t b, SfLaserObj *obj);
+    extern void sub_80029FD4(uint8_t *timer, int32_t a, int32_t b, SfLaserObj *obj);
+    extern void sub_8002DDBC(SfLaserObj *obj);
+    extern void sub_8006A330(SfLaserObj *player, SfLaserObj *obj, int32_t kind);
+    extern void SfOvlEntry_8014FCA0(SfLaserObj *obj);
+    SfLaserObj *obj = sfLaserInfos[((SfLaserMsg *)message)->to].runtime;
+
+    switch (((SfLaserMsg *)message)->id) {
+    case 6:
+        if (obj->healthInfo->health > 0) {
+            CobjAddCollisionBoxGobj((SfCollisionBoxOwner12 *)obj, 1, 0, 0, 1);
+            obj->flags0 = (obj->flags0 & 0x7F) | 0x40;
+            sub_80029F74(D_8010B6D4, 0, 31, obj);
+        }
+        break;
+    case 5:
+        sub_80029FD4(D_8010B6D4, 0, 31, obj);
+        if (obj->healthInfo->health > 0) {
+            CobjRemoveCollisionBoxGobj((SfCollisionBoxOwner12 *)obj);
+            obj->flags0 &= ~0x40;
+        }
+        break;
+    case 26:
+        if (obj->healthInfo->health > 0 && sfLaserPlayer->healthInfo->health > 0) {
+            sub_8002DDBC(sfLaserPlayer);
+            sub_8006A330(sfLaserPlayer, obj, 89);
+        }
+        break;
+    case 42:
+        if (obj->healthInfo->health > 0) {
+            break;
+        }
+    case 20:
+    case 21:
+        if (!(obj->anim[10] & 8)) {
+            obj->flags23 |= 2;
+        } else {
+            EGSAnimShowDetailDef((SfAnimDetail *)obj->anim);
+        }
+        obj->healthInfo->health = -1;
+        break;
+    case 2:
+        SfOvlEntry_8014FCA0(obj);
+        break;
+    }
+}
+#endif
+
+/* 0x800C04A4: PlayXADirect (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Starts an XA track: claims the CD, applies volume/pan, optionally ducks SFX and music volumes (saving the pre-duck levels), sets the serial attributes, prepares and plays the XA, and records the cue-after flag. Retail adds the duck parameter. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t PlayXADirect(uint8_t *xa, int16_t track, int16_t vol, int16_t pan, int16_t allowCue, int32_t arg5, int32_t duck)
+{
+    typedef struct SfXaDirectBlock { uint8_t pad00[132]; int32_t pos; int32_t offsets[1]; } SfXaDirectBlock;
+    extern int16_t gLastXAVol;
+    extern int16_t gLastXAPan;
+    extern int32_t gAllowCueAfter;
+    extern int32_t gDucking;
+    extern int16_t gPreDuckSFXVol;
+    extern int16_t gPreDuckMusicVol;
+    extern int16_t SfHalf_80116858[3];
+    extern int32_t sfXaCanHaveCd(int32_t pos, int32_t track, int32_t arg5) __asm__("CanIHaveTheCDPlease");
+    extern void SetMasterVolume(int32_t which, int16_t volume);
+    extern void PlayXA(int32_t pos, int16_t chan, int32_t allowCue, int32_t arg5);
+    int16_t left;
+    int16_t right;
+    int16_t file = track / 15;
+    int16_t chan = track - file * 15;
+    int32_t *offsets;
+    int32_t pos;
+    int32_t v;
+
+    if (file != 0) {
+        offsets = ((SfXaDirectBlock *)xa)->offsets;
+        pos = ((SfXaDirectBlock *)xa)->pos + offsets[file];
+    } else {
+        pos = ((SfXaDirectBlock *)xa)->pos;
+    }
+    if (gHasCD != 0 && sfXaCanHaveCd(pos, track, arg5) != 0) {
+        gLastXAVol = vol;
+        gLastXAPan = pan;
+        v = vol * 60 / 100;
+        if (v >= 0x80) {
+            v = 0x7F;
+        }
+        sub_800C34C0((int16_t)v, pan, &left, &right, 2);
+        if (duck != 0 && gDucking != 1) {
+            if (gDucking != 2) {
+                gPreDuckSFXVol = SfHalf_80116858[0];
+                gPreDuckMusicVol = SfHalf_80116858[1];
+            }
+            SetMasterVolume(0, gPreDuckSFXVol - gPreDuckSFXVol / 4);
+            SetMasterVolume(1, gPreDuckMusicVol - gPreDuckMusicVol / 4);
+            gDucking = duck;
+        }
+        SsSetSerialAttr(0, 1, 1);
+        SsSetSerialVol(0, left, right);
+        PrepareXA();
+        PlayXA(pos, chan, gAllowCueAfter, arg5);
+        gAllowCueAfter = allowCue;
+        if (gReverbWaiting != 0) {
+            ReverbOn();
+        }
+        return 1;
+    }
+    return 0;
+}
+#endif

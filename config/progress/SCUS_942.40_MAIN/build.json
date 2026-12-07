@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "765e05e3ca3ea24e3ee4d90181aaf3334a9a1dc80670eda42629a7c02ef54513",
+  "source_digest": "22a9499f39a3e1413e198f26dd4caf650a2346cf30c56510b915ce472639e225",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -18962,12 +18962,182 @@
       "compiled_size": 232,
       "compiled_sha256": "c314a16c4f242f3fbb513dcbbc916bfebcd742274d95b675faef3ed34b7ac78b",
       "exact": true
+    },
+    {
+      "name": "SysSoundPlayRandTimeLimitedNoRepeatGobjXA",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8006CD10",
+      "target_size": 104,
+      "compiled_size": 104,
+      "compiled_sha256": "e6477c30603a23cb72fd16b72f20726a3ab98c9b68857d29e20142f706422225",
+      "exact": true
+    },
+    {
+      "name": "SysSoundPlayRandTimeLimitedGobjXA",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gExeTick"
+      ],
+      "address": "0x8006CC94",
+      "target_size": 124,
+      "compiled_size": 124,
+      "compiled_sha256": "79c1a7480aa4d4de2eb5d7d7b4599fac8882e36dd38a39f267ffdac93ec99a02",
+      "exact": true
+    },
+    {
+      "name": "FlushSectorFromCache",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80081E80",
+      "target_size": 236,
+      "compiled_size": 236,
+      "compiled_sha256": "7b060e87c711dce097dbbee7765db435823271fff64d5476914d41bcc3859bc9",
+      "exact": true
+    },
+    {
+      "name": "EGSGeometry_AngleInterpolate",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800E1480",
+      "target_size": 204,
+      "compiled_size": 204,
+      "compiled_sha256": "95941f7a61b378cbe916507ddf66951d4f1ed66a5a02fc57f4e04f2fb79b2160",
+      "exact": true
+    },
+    {
+      "name": "npcRequestKneelRelease",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo"
+      ],
+      "address": "0x80059108",
+      "target_size": 244,
+      "compiled_size": 244,
+      "compiled_sha256": "5f76522cd2738029329e6ef5efc5e48407f72b39a7063be21fdfe966674799ed",
+      "exact": true
+    },
+    {
+      "name": "StringInteractObjectsRemaining",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8008B9B4",
+      "target_size": 260,
+      "compiled_size": 260,
+      "compiled_sha256": "3074a10d8645a8fb5043d879a0904d9606eb8a81678e5ef523154c7640d524d3",
+      "exact": true
+    },
+    {
+      "name": "ParticleFuse",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80050DD4",
+      "target_size": 260,
+      "compiled_size": 260,
+      "compiled_sha256": "3de4aa319256df053d2d6c5662758cd6db9d3598c2e573f90ab43d72a90b4b41",
+      "exact": true,
+      "rodata": {
+        "address": "0x80011F60",
+        "target_size": 32,
+        "compiled_address": "0x80011F60",
+        "compiled_size": 32,
+        "compiled_sha256": "ceb472f20364a39f47c7b9eea3fe51ee402f483be8906bfa54c44a1a0229d40d",
+        "exact": true
+      }
+    },
+    {
+      "name": "ParticleFree",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8004BEDC",
+      "target_size": 400,
+      "compiled_size": 400,
+      "compiled_sha256": "be80e9c23787d684f36f32ed5c8093b487f6b92fc9eb179167c1f4a5a8ad6f77",
+      "exact": true
+    },
+    {
+      "name": "LASERObjDispatch",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gObjPlayer"
+      ],
+      "address": "0x8002B820",
+      "target_size": 488,
+      "compiled_size": 488,
+      "compiled_sha256": "31cca133a5df49d6400f02eb4cef2c43df0bd706e3e855e4e8804c054ff42970",
+      "exact": true,
+      "rodata": {
+        "address": "0x80011170",
+        "target_size": 164,
+        "compiled_address": "0x80011170",
+        "compiled_size": 168,
+        "compiled_sha256": "a342fa3ef182f77f9a878c6c201bce2af9f871252af9253f43fb4771bd0ae8f8",
+        "exact": true,
+        "unowned_alignment_pad": 4
+      }
+    },
+    {
+      "name": "PlayXADirect",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800C04A4",
+      "target_size": 584,
+      "compiled_size": 584,
+      "compiled_sha256": "1ab0f8cda13fac3e5be79a70c25b431ee9012973fbd91a489834285bfd1023f8",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "765e05e3ca3ea24e3ee4d90181aaf3334a9a1dc80670eda42629a7c02ef54513",
+    "source_digest": "22a9499f39a3e1413e198f26dd4caf650a2346cf30c56510b915ce472639e225",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
