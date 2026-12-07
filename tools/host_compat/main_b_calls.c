@@ -998,3 +998,32 @@ int32_t SysPlaySong(int32_t a0, int32_t a1, void * a2, int32_t a3)
     args[3] = (uint32_t)(uintptr_t)a3;
     return (int32_t)sf_draft_call(0x8006BC98u, 4u, args);
 }
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+void StringReplaceContactMeiXingMsg(int32_t a0)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    (void)sf_draft_call(0x8008BCACu, 1u, args);
+}
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+void ParticleHitWall(void * a0, void * a1, void * a2, uint32_t a3)
+{
+    uint32_t args[4];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    args[3] = (uint32_t)(uintptr_t)a3;
+    (void)sf_draft_call(0x80050D1Cu, 4u, args);
+}
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+int32_t GSDeleteAnim(uint32_t a0)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    return (int32_t)(uintptr_t)sf_draft_call(0x80081E20u, 1u, args);
+}
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+uint16_t StringContactMeiXingMsg(void)
+{
+    return (uint16_t)(uintptr_t)sf_draft_call(0x8008BBCCu, 0u, 0);
+}

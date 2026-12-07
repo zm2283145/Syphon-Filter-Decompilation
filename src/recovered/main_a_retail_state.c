@@ -302,12 +302,6 @@ uint16_t mUseInfo;
 int16_t SfUseInfoTarget[1];
 int16_t gNullSequence[12];
 uint32_t sf_draft_call(uint32_t target, uint32_t argc, const uint32_t *args);
-void StringReplaceContactMeiXingMsg(int32_t a0)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    (void)sf_draft_call(0x8008BCACu, 1u, args);
-}
 void SetMasterVolume(int32_t a0, int32_t a1)
 {
     uint32_t args[2];
@@ -339,15 +333,6 @@ void SysPostMessage(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, 
     args[6] = (uint32_t)(uintptr_t)a6;
     args[7] = (uint32_t)(uintptr_t)a7;
     (void)sf_draft_call(0x80015364u, 8u, args);
-}
-void ParticleHitWall(void * a0, void * a1, void * a2, uint32_t a3)
-{
-    uint32_t args[4];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    args[3] = (uint32_t)(uintptr_t)a3;
-    (void)sf_draft_call(0x80050D1Cu, 4u, args);
 }
 int32_t SfAnimateGobjRecoilSlot(void * a0, uint8_t * a1)
 {
@@ -392,12 +377,6 @@ void ParticleFree(void * a0, void * a1, int32_t a2, int32_t a3)
     args[2] = (uint32_t)(uintptr_t)a2;
     args[3] = (uint32_t)(uintptr_t)a3;
     (void)sf_draft_call(0x8004BEDCu, 4u, args);
-}
-int32_t GSDeleteAnim(uint32_t a0)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    return (int32_t)(uintptr_t)sf_draft_call(0x80081E20u, 1u, args);
 }
 void SfInterfaceUpdate(void)
 {
@@ -484,10 +463,6 @@ void SysSoundPlayQueuedXA(int32_t a0, int32_t a1)
     args[0] = (uint32_t)(uintptr_t)a0;
     args[1] = (uint32_t)(uintptr_t)a1;
     (void)sf_draft_call(0x8006CA74u, 2u, args);
-}
-uint16_t StringContactMeiXingMsg(void)
-{
-    return (uint16_t)(uintptr_t)sf_draft_call(0x8008BBCCu, 0u, 0);
 }
 int32_t ParticleDamageDelay(int32_t a0, int32_t * a1)
 {

@@ -12861,6 +12861,231 @@
         "--dont-force-G0",
         "--absolute-externs=gameObjectsInfo,generatorInfo"
       ]
+    },
+    {
+      "name": "PlayerEdgeGrabWithLeftHand",
+      "address": "0x80024C8C",
+      "size": 76,
+      "target_sha256": "3ca3166c4fb8a87cbc4d46a3951883108c73250573156519e9059b4c7640b39c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "PlayerEdgeGrabCASAnimCB",
+      "address": "0x80024CD8",
+      "size": 428,
+      "prototype": "0x800268E4",
+      "target_sha256": "7c499321874579500c8833fb7f69a399634d226b2bdf5cc9fc4415e9c2a7f8e2",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo"
+      ],
+      "rodata": {
+        "address": "0x80010C08",
+        "size": 280,
+        "target_sha256": "6692e5e1d561d91188676f9a48bcd33b4a96661b6db73d03fca13b4f67380874"
+      }
+    },
+    {
+      "name": "sub_80015CA0",
+      "address": "0x80015CA0",
+      "size": 48,
+      "target_sha256": "acefe63ce3816408a9481f3811f138d5e045b467c5df921935bf6bfec171905d",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "StallOverlayCallback",
+      "address": "0x80015CD0",
+      "size": 16,
+      "prototype": "0x8001596C",
+      "target_sha256": "2239eb6acaf3ce1b7c3833945c6425446a7c4956c941e8faa691e65adf311a14",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "StallFadeCallback",
+      "address": "0x80015CE0",
+      "size": 16,
+      "prototype": "0x8001597C",
+      "target_sha256": "c377535d276e294c9e34bd7654abd77b1d75e41420861e9717d42fa33d2ba7da",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "GSDeleteAnim",
+      "address": "0x80081E20",
+      "size": 96,
+      "prototype": "0x800816C8",
+      "target_sha256": "0b59980fd22c4f8f67a48473abc6e73a2534aa48e6c984def096eb12334a2e15",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "StringMissionFailedMsg",
+      "address": "0x8008B974",
+      "size": 64,
+      "prototype": "0x8008A030",
+      "target_sha256": "f398c765dd2eadaeb06e1edc08cdbc20a5b9164db447417ff8ecf6ccd1109de9",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "StringReplaceContactMeiXingMsg",
+      "address": "0x8008BCAC",
+      "size": 104,
+      "prototype": "0x8008A31C",
+      "target_sha256": "1e0ff5243b93c4b74f9d90c297917709960b0946786b761874bf9e876b015456",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "ParticleGroupFree",
+      "address": "0x8004C06C",
+      "size": 124,
+      "prototype": "0x8004C95C",
+      "target_sha256": "f645da1094ad64c196312fa8623d0850e58a94d3dee9fafd2c9f33c0a7286d41",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "PlayXADirectwCB",
+      "address": "0x800C06EC",
+      "size": 116,
+      "prototype": "0x800BBDD0",
+      "target_sha256": "9024806c41445a303fa3c23d28c7a4a1ce0b208297266bdf9c2517d6fd75994a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "PlayXADirectByID",
+      "address": "0x800C0760",
+      "size": 168,
+      "prototype": "0x800BBE3C",
+      "target_sha256": "99fbc1f1d8a9f1f7d3477763989ddbbbaf31af192d78f916d0395936c3d24da6",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "PlayXADirectByIDwCB",
+      "address": "0x800C0808",
+      "size": 116,
+      "prototype": "0x800BBED4",
+      "target_sha256": "a0f95d00998eff802199be88639a3d2b5483de6bcba4b0fa4767389ad1305c3b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "NPCShootHostage",
+      "address": "0x80056F0C",
+      "size": 128,
+      "prototype": "0x80058770",
+      "target_sha256": "fb97092161269784eebc113a69f651863717bc2f059782b068c6e386a109cd63",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo"
+      ]
+    },
+    {
+      "name": "NPCSetChaseStopFlag",
+      "address": "0x8005AB10",
+      "size": 176,
+      "prototype": "0x8005BD40",
+      "target_sha256": "26dacd9cdd42dc96e5d526a8797a615669758d5f448010ebb9c9695f32caa092",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo"
+      ]
+    },
+    {
+      "name": "ParticleHitWall",
+      "address": "0x80050D1C",
+      "size": 184,
+      "prototype": "0x80051770",
+      "target_sha256": "d1bad53e007bf96e6887f853cb98895f829ed127dab3958cdcf9c62dde7d80ca",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "SoundPlayXACASAnimCB",
+      "address": "0x8006CD78",
+      "size": 208,
+      "prototype": "0x8006B03C",
+      "target_sha256": "0c113f82e0c4b142f601665f544617f52951719b55cccf0b3cced3beae98bc76",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gExeTick,gSniperMode"
+      ]
+    },
+    {
+      "name": "StringContactMeiXingMsg",
+      "address": "0x8008BBCC",
+      "size": 224,
+      "prototype": "0x8008A248",
+      "target_sha256": "132fb98b0790ca378e41fc5dc19fb47b30f7e53528b66c05375229146019d96b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "NPCDropGun",
+      "address": "0x80061328",
+      "size": 232,
+      "prototype": "0x80061B28",
+      "target_sha256": "c314a16c4f242f3fbb513dcbbc916bfebcd742274d95b675faef3ed34b7ac78b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo",
+        "--absolute-la"
+      ]
     }
   ],
   "external_functions": [
@@ -15136,6 +15361,14 @@
     {
       "name": "DrawPrim",
       "address": "0x800E5598"
+    },
+    {
+      "name": "CollisionGobjSetModeEdgeGrab",
+      "address": "0x8006F818"
+    },
+    {
+      "name": "PlayXADirect",
+      "address": "0x800C04A4"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -21844,6 +22077,126 @@
       "address": "0x80127DC0",
       "size": 16,
       "identity_evidence": "Prototype and demo SIPHON.MAP name (0x118 past gTexturePageMap in both the demo MAP and retail); animation array passed to the INIT object-creation entry by NPCGenDispatch",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfEdgeGrabProbes19",
+      "address": "0x8010AF60",
+      "size": 324,
+      "identity_evidence": "Authored name; per-frame edge-grab probe table (108-byte records) used by PlayerEdgeGrabCASAnimCB for action 0x19",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfEdgeGrabProbes1A",
+      "address": "0x8010B0A4",
+      "size": 108,
+      "identity_evidence": "Authored name; edge-grab probe table used by PlayerEdgeGrabCASAnimCB for action 0x1A",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfEdgeGrabProbes1B",
+      "address": "0x8010B110",
+      "size": 432,
+      "identity_evidence": "Authored name; edge-grab probe table used by PlayerEdgeGrabCASAnimCB for actions 0x1B and 0x5E",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfEdgeGrabProbes1D",
+      "address": "0x8010B2C0",
+      "size": 216,
+      "identity_evidence": "Authored name; edge-grab probe table used by PlayerEdgeGrabCASAnimCB for action 0x1D",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfEdgeGrabProbes1E",
+      "address": "0x8010B398",
+      "size": 216,
+      "identity_evidence": "Authored name; edge-grab probe table used by PlayerEdgeGrabCASAnimCB for action 0x1E",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfEdgeGrabProbes1C",
+      "address": "0x8010B470",
+      "size": 108,
+      "identity_evidence": "Authored name; edge-grab probe table used by PlayerEdgeGrabCASAnimCB for actions 0x1C and 0x1F",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfEdgeGrabLeftHandProbe",
+      "address": "0x8010B4DC",
+      "size": 108,
+      "identity_evidence": "Authored name; left-hand edge-grab probe used by PlayerEdgeGrabWithLeftHand",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gContactMeiXingMsgH",
+      "address": "0x80116374",
+      "size": 2,
+      "identity_evidence": "Prototype and demo SIPHON.MAP name; contact-Mei-Xing status-string handle written by StringContactMeiXingMsg and StringReplaceContactMeiXingMsg",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_80116198",
+      "address": "0x80116198",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Neutral name; format-string pointer used by StringMissionFailedMsg",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_801161C4",
+      "address": "0x801161C4",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Neutral name; level-dependent suffix string pointer used by StringContactMeiXingMsg",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_801161C8",
+      "address": "0x801161C8",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Neutral name; format-string pointer used by StringContactMeiXingMsg",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_80116324",
+      "address": "0x80116324",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Neutral name; default suffix string pointer used by StringContactMeiXingMsg",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_80116048",
+      "address": "0x80116048",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Neutral name; last-played tick for SoundPlayXACASAnimCB",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfData_8010BB18",
+      "address": "0x8010BB18",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Neutral name; button-name string pointer table indexed by joy-map slot in StringContactMeiXingMsg",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfData_8010CFD4",
+      "address": "0x8010CFD4",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Neutral name; random XA table passed to sub_8006CB74 by SoundPlayXACASAnimCB",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfData_801216D8",
+      "address": "0x801216D8",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Neutral name; message buffer formatted by StringContactMeiXingMsg",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

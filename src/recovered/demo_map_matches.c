@@ -472,3 +472,427 @@ void NPCGenDispatch(uint8_t *msg)
     sfNpcEnabled = 0;
 }
 #endif
+
+/* 0x80024C8C: PlayerEdgeGrabWithLeftHand (demo SIPHON.MAP name; not in the prototype MAP, so the name rests on demo address-order alignment only). Puts a live player gobj with an active collision block into edge-grab mode with the left-hand probe. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void PlayerEdgeGrabWithLeftHand(uint8_t *gobj)
+{
+    typedef struct SfEdgeGrabProbe { int32_t w[27]; } SfEdgeGrabProbe;
+    extern void CollisionGobjSetModeEdgeGrab(uint8_t *gobj, SfEdgeGrabProbe *probe);
+    extern SfEdgeGrabProbe SfEdgeGrabLeftHandProbe;
+    uint8_t *move;
+
+    if (gobj != NULL) {
+        move = *(uint8_t **)(gobj + 12);
+        if (move != NULL && *(int32_t *)(move + 416) != 0) {
+            CollisionGobjSetModeEdgeGrab(gobj, &SfEdgeGrabLeftHandProbe);
+        }
+    }
+}
+#endif
+
+/* 0x80024CD8: PlayerEdgeGrabCASAnimCB (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). CAS animation callback for edge grabs: picks the per-frame edge-grab probe table for the current action (0x19-0x1F, 0x5E) and applies it; the 0x1D/0x1E climb actions also play song 36 on the first frame. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void PlayerEdgeGrabCASAnimCB(int16_t id, int32_t action, int32_t frame)
+{
+    typedef struct SfEdgeGrabProbe { int32_t w[27]; } SfEdgeGrabProbe;
+    typedef struct SfEdgeGrabRecord {
+        int32_t opaque00[13];
+        uint8_t *runtime;
+        int32_t opaque38[5];
+    } SfEdgeGrabRecord;
+    extern SfEdgeGrabRecord *sfEdgeObjInfo __asm__("gameObjectsInfo");
+    extern void CollisionGobjSetModeEdgeGrab(uint8_t *gobj, SfEdgeGrabProbe *probe);
+    extern void SysPlaySong(int32_t song, int32_t channel, void *gobj, int32_t second);
+    extern SfEdgeGrabProbe SfEdgeGrabProbes19[];
+    extern SfEdgeGrabProbe SfEdgeGrabProbes1A[];
+    extern SfEdgeGrabProbe SfEdgeGrabProbes1B[];
+    extern SfEdgeGrabProbe SfEdgeGrabProbes1C[];
+    extern SfEdgeGrabProbe SfEdgeGrabProbes1D[];
+    extern SfEdgeGrabProbe SfEdgeGrabProbes1E[];
+    uint8_t *gobj = sfEdgeObjInfo[id].runtime;
+
+    switch (action) {
+    case 0x19:
+        CollisionGobjSetModeEdgeGrab(gobj, &SfEdgeGrabProbes19[frame]);
+        break;
+    case 0x1A:
+        CollisionGobjSetModeEdgeGrab(gobj, &SfEdgeGrabProbes1A[frame]);
+        break;
+    case 0x1B:
+    case 0x5E:
+        CollisionGobjSetModeEdgeGrab(gobj, &SfEdgeGrabProbes1B[frame]);
+        break;
+    case 0x1D:
+        if (*(*(uint8_t **)(gobj + 16) + 8) == 8) {
+            SysPlaySong(0, 36, gobj, 0);
+            CollisionGobjSetModeEdgeGrab(gobj, &SfEdgeGrabProbes1D[frame]);
+        }
+        break;
+    case 0x1E:
+        if (*(*(uint8_t **)(gobj + 16) + 8) == 8) {
+            SysPlaySong(0, 36, gobj, 0);
+            CollisionGobjSetModeEdgeGrab(gobj, &SfEdgeGrabProbes1E[frame]);
+        }
+        break;
+    case 0x1C:
+    case 0x1F:
+        CollisionGobjSetModeEdgeGrab(gobj, &SfEdgeGrabProbes1C[frame]);
+        break;
+    }
+}
+#endif
+
+/* 0x80015CA0: sub_80015CA0 (generic name). Forces the interface off, calls sub_800CA750 and pops the system state. Unnamed in both MAPs (static in the prototype, at 0x8001593C), so the generic name is kept. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_80015CA0(void)
+{
+    extern void InterfaceForceOff(void);
+    extern void sub_800CA750(void);
+    extern void SysStatePop(void);
+
+    InterfaceForceOff();
+    sub_800CA750();
+    SysStatePop();
+}
+#endif
+
+/* 0x80015CD0: StallOverlayCallback (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Stall overlay-load completion callback: sets the loaded flag (SfByte_801169F0). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void StallOverlayCallback(void)
+{
+    extern uint8_t gStallLoaded __asm__("SfByte_801169F0");
+
+    gStallLoaded = 1;
+}
+#endif
+
+/* 0x80015CE0: StallFadeCallback (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Stall fade completion callback: sets the faded flag (SfByte_80116940). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void StallFadeCallback(void)
+{
+    extern uint8_t gStallFaded __asm__("SfByte_80116940");
+
+    gStallFaded = 1;
+}
+#endif
+
+/* 0x80081E20: GSDeleteAnim (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Deletes an animation from the main camera display and, when the animation is still referenced, from the sniper camera display. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void GSDeleteAnim(uint8_t *anim)
+{
+    extern uint8_t **sfGsCamera[] __asm__("gCamera");
+    extern uint8_t *sfGsSniperDisplay[] __asm__("gSniperCam");
+    extern int32_t EGSDisplayDeleteAnim(uint8_t *display, uint8_t *animation);
+    uint8_t *sniper = sfGsSniperDisplay[0];
+
+    EGSDisplayDeleteAnim(*sfGsCamera[0], anim);
+    if (*(void **)anim != NULL) {
+        EGSDisplayDeleteAnim(sniper, anim);
+    }
+}
+#endif
+
+/* 0x8008B974: StringMissionFailedMsg (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Formats the mission-failed message into a stack buffer and reports it through LevelObjectivesIncomplete. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void StringMissionFailedMsg(void)
+{
+    extern int sprintf(char *buf, const char *fmt, ...);
+    extern void LevelObjectivesIncomplete(const char *message);
+    extern char *SfWord_80116198;
+    extern char *SfWord_801161A8;
+    extern char SfEmptyString[];
+    extern char *SfWord_801161BC;
+    char buf[32];
+
+    sprintf(buf, SfWord_80116198, SfWord_801161A8, SfEmptyString, SfWord_801161BC);
+    LevelObjectivesIncomplete(buf);
+}
+#endif
+
+/* 0x8008BCAC: StringReplaceContactMeiXingMsg (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Removes the contact-Mei-Xing status string if it is still showing, optionally posts a replacement status message with noise, and clears the handle. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void StringReplaceContactMeiXingMsg(char *msg)
+{
+    extern uint16_t gContactMeiXingMsgH;
+    extern int32_t TextIsStringShowing(uint16_t handle);
+    extern void TextRemoveString(uint16_t handle);
+    extern int32_t TextStatusMessage(char *text, int32_t mode);
+    extern uint32_t TextStringMakeNoise(uint16_t handle, uint8_t enabled);
+
+    if (TextIsStringShowing(gContactMeiXingMsgH)) {
+        TextRemoveString(gContactMeiXingMsgH);
+    }
+    if (msg != NULL) {
+        TextStringMakeNoise(TextStatusMessage(msg, 0), 1);
+    }
+    gContactMeiXingMsgH = 0xFFFF;
+}
+#endif
+
+/* 0x8004C06C: ParticleGroupFree (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Walks a particle group's pool chain and frees every particle. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void ParticleGroupFree(uint8_t *group)
+{
+    typedef struct SfPoolParticle { uint8_t opaque00[38]; int16_t next; uint8_t opaque28[64]; } SfPoolParticle;
+    extern SfPoolParticle SfParticlePool[];
+    extern void ParticleFree(uint8_t *group, SfPoolParticle *particle, int32_t a2, int32_t index);
+    int32_t i;
+    int32_t next;
+    SfPoolParticle *p;
+
+    for (i = *(int16_t *)(group + 30); i >= 0; i = next) {
+        p = &SfParticlePool[i];
+        next = p->next;
+        ParticleFree(group, p, i, i);
+    }
+}
+#endif
+
+/* 0x800C06EC: PlayXADirectwCB (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). PlayXADirect with a user completion callback; on success records the callback and resets its frame to -1. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t PlayXADirectwCB(void *xa, int16_t vol, int16_t pan, int16_t a3, int16_t a4, int32_t a5, int32_t a6, void (*cb)(void))
+{
+    extern int32_t PlayXADirect(void *xa, int16_t vol, int16_t pan, int16_t a3, int16_t a4, int32_t a5, int32_t a6);
+    if (PlayXADirect(xa, vol, pan, a3, a4, a5, a6) != 0) {
+        gUserXACallback = (void *)cb;
+        gUserXACallbackFrame = -1;
+        return 1;
+    }
+    return 0;
+}
+#endif
+
+/* 0x800C0760: PlayXADirectByID (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Looks up an XA block by id and plays it with PlayXADirect. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t PlayXADirectByID(int32_t id, int16_t vol, int16_t pan, int16_t a3, int16_t a4, int32_t a5, int32_t a6)
+{
+    extern int32_t PlayXADirect(void *xa, int16_t vol, int16_t pan, int16_t a3, int16_t a4, int32_t a5, int32_t a6);
+    SfXABlock *xa = FindXAByID(id);
+
+    if (xa == NULL) {
+        return 0;
+    }
+    return PlayXADirect(xa, vol, pan, a3, a4, a5, a6);
+}
+#endif
+
+/* 0x800C0808: PlayXADirectByIDwCB (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). PlayXADirectByID with a user completion callback; on success records the callback and resets its frame to -1. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t PlayXADirectByIDwCB(int32_t id, int16_t vol, int16_t pan, int16_t a3, int16_t a4, int32_t a5, int32_t a6, void (*cb)(void))
+{
+    extern int32_t PlayXADirectByID(int32_t id, int16_t vol, int16_t pan, int16_t a3, int16_t a4, int32_t a5, int32_t a6);
+    if (PlayXADirectByID(id, vol, pan, a3, a4, a5, a6) != 0) {
+        gUserXACallback = (void *)cb;
+        gUserXACallbackFrame = -1;
+        return 1;
+    }
+    return 0;
+}
+#endif
+
+/* 0x80056F0C: NPCShootHostage (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Marks the NPC as shooting its hostage, raises its awareness and clears flag 0x8000. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void NPCShootHostage(int32_t id)
+{
+    typedef struct SfNpcObjRecord {
+        int32_t opaque00[13];
+        uint8_t *runtime;
+        int32_t opaque38[5];
+    } SfNpcObjRecord;
+    extern SfNpcObjRecord *sfNpcObjInfo __asm__("gameObjectsInfo");
+    extern void NPCSetAwarenessLevel(uint8_t *npc, int32_t level, int32_t mode, int32_t force);    uint8_t *obj = sfNpcObjInfo[id].runtime;
+
+    *(uint32_t *)(*(uint8_t **)(obj + 28) + 32) |= 1;
+    NPCSetAwarenessLevel(obj, 2, 1, 0);
+    *(uint32_t *)(*(uint8_t **)(obj + 28) + 32) &= ~0x8000;
+}
+#endif
+
+/* 0x8005AB10: NPCSetChaseStopFlag (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Sets or clears the NPC chase-stop flag (0x80000), kneels or stands the NPC accordingly and raises its awareness. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void NPCSetChaseStopFlag(int32_t id, int32_t stop)
+{
+    typedef struct SfNpcObjRecord {
+        int32_t opaque00[13];
+        uint8_t *runtime;
+        int32_t opaque38[5];
+    } SfNpcObjRecord;
+    extern SfNpcObjRecord *sfNpcObjInfo __asm__("gameObjectsInfo");
+    extern void NPCSetAwarenessLevel(uint8_t *npc, int32_t level, int32_t mode, int32_t force);    extern void NPCKneel(uint8_t *gobj);
+    extern void NPCStand(uint8_t *gobj);
+    uint8_t *obj = sfNpcObjInfo[id].runtime;
+    uint8_t *npc = *(uint8_t **)(obj + 28);
+
+    if (stop) {
+        *(uint32_t *)(npc + 32) |= 0x80000;
+    } else {
+        *(uint32_t *)(npc + 32) &= ~0x80000;
+    }
+    if (stop) {
+        npc[75] = 0;
+        NPCKneel(obj);
+    } else {
+        npc[75] = 0;
+        npc[65] = 0;
+        NPCStand(obj);
+    }
+    NPCSetAwarenessLevel(obj, 2, 1, 0);
+}
+#endif
+
+/* 0x80050D1C: ParticleHitWall (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Spawns an 8-particle wall-hit burst at a point along the negated surface normal. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+uint8_t *ParticleHitWall(int32_t unused, SfOffset4 *pos, uint8_t *normal, uint32_t color)
+{
+    typedef struct SfHitWallVector { int32_t x, y, z, pad; } SfHitWallVector;
+    extern uint32_t gSystemTick[];
+    extern int32_t gParticleSmokeSize;
+    extern void ParticleInitLifeColorFade(int32_t life, uint32_t color);
+    extern uint8_t *ParticlePoolAllocate(int32_t count, void *owner);
+    extern void ParticleStart(uint8_t *group, int32_t count);
+    SfHitWallVector n;
+    uint8_t *g;
+
+    GTEMath_VectorNormal((uint32_t)normal, (uint32_t)&n);
+    ParticleInitEmitterPoint(pos);
+    ParticleInitLifeColorFade((gSystemTick[0] & 1) | 4, color);
+    gParticleSmokeSize = 32;
+    ParticleInitNegativeDirection((SfVector3 *)&n, 0x7FFF, 0);
+    g = ParticlePoolAllocate(8, NULL);
+    if (g != NULL) {
+        g[35] = 3;
+        *(int32_t *)(g + 44) = 7;
+        *(int16_t *)(g + 28) = 0;
+        *(int16_t *)(g + 26) = 0;
+        *(int32_t *)(g + 48) = 3;
+        ParticleStart(g, 8);
+    }
+    return g;
+}
+#endif
+
+/* 0x8006CD78: SoundPlayXACASAnimCB (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). CAS animation callback: on event 86 for an NPC of type 11 in sniper mode, plays a random XA line through sub_8006CB74 at most once every 61 ticks. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void SoundPlayXACASAnimCB(int16_t id, int32_t event)
+{
+    typedef struct SfXaObjRecord {
+        int32_t opaque00[13];
+        uint8_t *runtime;
+        int32_t opaque38[5];
+    } SfXaObjRecord;
+    extern SfXaObjRecord *sfXaObjInfo __asm__("gameObjectsInfo");    extern int32_t sfXaSniperMode __asm__("gSniperMode");
+    extern int32_t sfXaExeTick __asm__("gExeTick");
+    extern int32_t SfWord_80116048;
+    extern uint8_t SfData_8010CFD4[];
+    extern void sub_8006CB74(void *table, uint8_t *gobj);
+    uint8_t *gobj;
+    uint8_t *npc;
+
+    if (event == 86) {
+        gobj = sfXaObjInfo[id].runtime;
+        npc = *(uint8_t **)(gobj + 28);
+        if (npc != NULL && npc[82] == 11 && sfXaSniperMode != 0
+            && abs(SfWord_80116048 - sfXaExeTick) > 60) {
+            sub_8006CB74(SfData_8010CFD4, gobj);
+            SfWord_80116048 = sfXaExeTick;
+        }
+    }
+}
+#endif
+
+/* 0x8008BBCC: StringContactMeiXingMsg (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Formats the contact-Mei-Xing message with the button mapped to action 1 and a level-dependent suffix, posts it as a status message with noise and queues its removal timer. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+uint16_t StringContactMeiXingMsg(void)
+{
+    extern int sprintf(char *buf, const char *fmt, ...);
+    extern int32_t TextStatusMessage(char *text, int32_t mode);
+    extern uint32_t TextStringMakeNoise(uint16_t handle, uint8_t enabled);
+    extern void SysExeTickQueueTimer(uint32_t callback, int32_t delay, uint32_t argument);
+    extern void LevelRemoveContactMeiXingMsgForAddingObjectiveMsg(void);
+    extern uint16_t gContactMeiXingMsgH;
+    extern uint32_t gJoyMap[];
+    extern char *SfData_8010BB18[];
+    extern uint16_t sfMeiXingLevel[] __asm__("gSysInfo");
+    extern char *SfWord_801161C8;
+    extern char *SfWord_801161C4;
+    extern char *SfWord_80116324;
+    extern char SfData_801216D8[];
+    uint32_t i;
+    uint32_t action = 1;
+    char *button;
+
+    for (i = 0; i < 9; i++) {
+        if (gJoyMap[i] == action) {
+            button = SfData_8010BB18[i];
+            goto found;
+        }
+    }
+    button = NULL;
+found:
+    sprintf(SfData_801216D8, SfWord_801161C8, button,
+            (sfMeiXingLevel[0] != 10 && sfMeiXingLevel[0] != 11 && sfMeiXingLevel[0] != 12 && sfMeiXingLevel[0] != 13)
+                ? SfWord_80116324 : SfWord_801161C4);
+    gContactMeiXingMsgH = TextStatusMessage(SfData_801216D8, 100);
+    SysExeTickQueueTimer((uint32_t)LevelRemoveContactMeiXingMsgForAddingObjectiveMsg, 99, 0xE0C00000);
+    TextStringMakeNoise(gContactMeiXingMsgH, 1);
+    return gContactMeiXingMsgH;
+}
+#endif
+
+/* 0x80061328: NPCDropGun (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). For a live NPC, refreshes its path info, clears its move state, sets flag 0x200000 and, when it is off its current path point or flagged 0x10, drops its weapon and requests CAS action 37. Retail differs from the prototype here. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void NPCDropGun(int32_t id)
+{
+    typedef struct SfDropNpc {
+        uint8_t opaque00[32];
+        uint32_t flags;
+        uint8_t opaque24[29];
+        uint8_t standing;
+        uint8_t opaque42;
+        uint8_t curPoint;
+        uint8_t opaque44;
+        uint8_t unk45;
+        uint8_t opaque46;
+        uint8_t nameMsgId;
+        uint8_t opaque48[2];
+        uint8_t unk4A;
+    } SfDropNpc;
+    typedef struct SfDropHealth { uint8_t opaque00[8]; int16_t health; } SfDropHealth;
+    typedef struct SfDropGobj {
+        uint8_t opaque00[2];
+        int16_t id;
+        uint8_t opaque04[20];
+        SfDropHealth *healthInfo;
+        SfDropNpc *npc;
+    } SfDropGobj;
+    typedef struct SfDropObjRecord {
+        int32_t opaque00[13];
+        SfDropGobj *runtime;
+        int32_t opaque38[5];
+    } SfDropObjRecord;
+    extern SfDropObjRecord *sfDropObjInfo __asm__("gameObjectsInfo");
+    extern void LevelGetPathInfo(int32_t id, int32_t *start, int32_t *path);
+    extern int32_t NPCPointIQ(SfDropGobj *gobj, int32_t path);
+    extern void WeaponDrop(SfDropGobj *gobj, int32_t mode);
+    extern void CASRequestAction(int16_t id, int32_t action);
+    extern int32_t pathInfo;
+    int32_t start;
+    SfDropGobj *obj = sfDropObjInfo[id].runtime;
+    SfDropNpc *npc;
+
+    if (obj->healthInfo->health > 0) {
+        npc = obj->npc;
+        LevelGetPathInfo(id, &start, &pathInfo);
+        npc->unk4A = 0;
+        npc->unk45 = 0;
+        npc->nameMsgId &= 1;
+        npc->flags |= 0x200000;
+        if (NPCPointIQ(obj, pathInfo) != npc->curPoint || (npc->flags & 0x10)) {
+            WeaponDrop(obj, 1);
+            CASRequestAction(obj->id, 37);
+            npc->standing = 0;
+        }
+    }
+}
+#endif
