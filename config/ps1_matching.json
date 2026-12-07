@@ -13832,6 +13832,24 @@
         "--absolute-la",
         "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gTaserGobjID"
       ]
+    },
+    {
+      "name": "SPECIALObjDispatch",
+      "address": "0x8002D58C",
+      "size": 2060,
+      "prototype": "0x8002F374",
+      "target_sha256": "072567dee29951d67c96786dd5234a2387223fdc6d30364c18a5f72ce0c53354",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gObjPlayer,gExeTick,gAddingObjectiveViaQuip,SfByte_80116B24,SfWord_801162E0"
+      ],
+      "rodata": {
+        "address": "0x800112C0",
+        "size": 176,
+        "target_sha256": "456c7da040ca7e780918bca6e35e50e17b532fb8d512497d6443c97eb1fb3282"
+      }
     }
   ],
   "external_functions": [
@@ -16136,6 +16154,10 @@
     {
       "name": "sub_80027094",
       "address": "0x80027094"
+    },
+    {
+      "name": "sub_80017698",
+      "address": "0x80017698"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -23425,6 +23447,22 @@
       "address": "0x8010CAF4",
       "size": 40,
       "identity_evidence": "NPC point-action script table; name from the prototype and demo SIPHON.MAPs, whose table order and spacing (52/80/52/20/40/32/32 bytes) match retail. Referenced by initPointAction (0x8005C9E4)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_80116B24",
+      "address": "0x80116B24",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "authored name; byte flag tested before the checkpoint save in SPECIALObjDispatch and by the level overlays' end-of-mission checks (the prototype MAP's gMissionFailed plays the same role, unconfirmed for this address)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_801162E0",
+      "address": "0x801162E0",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "authored name; retail address binding only: checkpoint message string pointer passed to LevelMissionCtrMsg by SPECIALObjDispatch",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

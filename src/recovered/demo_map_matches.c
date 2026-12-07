@@ -4627,3 +4627,188 @@ int32_t NPCKill(int32_t id, int32_t killer, int32_t arg)
 #undef SF_NK_WEAPON
 }
 #endif
+
+/* 0x8002D58C: SPECIALObjDispatch (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Message dispatcher for special level objects (switch on the message id, then on the object's model type): handles quip, door/teleport, song, end-of-level, ambient, scrim, snap-to-wall camera and level-callback triggers for activate (18) and deactivate (19) messages, reports and restores the object flag word (41/42) and forwards movie-done (45). Retail adds the snap-to-wall (119) and callback (127) types and the mission-failed checkpoint path to the prototype routine. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void SPECIALObjDispatch(void *msgp)
+{
+    typedef struct SfSpVec { int32_t x, y, z, w; } SfSpVec;
+    typedef struct SfSpMsg { uint16_t id; uint16_t pad2; int32_t w4; int32_t to; void *data; } SfSpMsg;
+    typedef struct SfSpHealth { uint8_t pad0[8]; int16_t health; } SfSpHealth;
+    typedef struct SfSpState { uint8_t pad0[8]; uint8_t mode; } SfSpState;
+    typedef struct SfSpGobj { int16_t h0; int16_t id; uint32_t time; uint8_t pad8[8]; SfSpState *state; uint8_t pad20[4]; SfSpHealth *health; uint8_t pad28[6]; uint8_t kind; } SfSpGobj;
+    typedef struct SfSpRec { int32_t model; uint8_t pad4[20]; int32_t t[3]; uint16_t flags; uint8_t pad38[2]; int32_t path; uint8_t pad44[4]; int32_t ref; SfSpGobj *runtime; uint8_t pad56[20]; } SfSpRec;
+    typedef struct SfSpModel { int16_t type; uint8_t pad2[18]; } SfSpModel;
+    extern SfSpRec *sfSpInfo __asm__("gameObjectsInfo");
+    extern SfSpModel *sfSpModels __asm__("gameObjectsModelInfo");
+    extern SfSpGobj *sfSpPlayer __asm__("gObjPlayer");
+    extern uint32_t gExeTick;
+    extern uint8_t gAddingObjectiveViaQuip;
+    extern uint8_t SfByte_80116B24;
+    extern char *sfSpCheckpointMsg __asm__("SfWord_801162E0");
+    extern uint8_t (*SfObjectQuipObjectCallback)(int16_t id);
+    extern void (*SfObjectSpecialObjectCallback)(int16_t id);
+    extern void (*SfObjectSpecialAmbientCallback)(int16_t id, int32_t type);
+    extern int32_t (*SfObjectCallback_80115E60)(int16_t id);
+    extern void (*SfObjectCallback_80115E64)(void *data, int32_t on);
+    extern void (*sfSpMovieDone)(int16_t id) __asm__("gObjectMovieDoneCallback");
+    extern void sfSpQuip(int32_t id) __asm__("ObjectDoQuip");
+    extern uint8_t LevelDoEOL(int32_t a) __asm__("sub_80017698");
+    extern void sfSpAmbient(int32_t id, int32_t type) __asm__("ObjectUpdateAmbientObjectSetting");
+    extern void sfSpScrim(int32_t on) __asm__("GameCameraSetScrimOnFlag");
+    extern void sfSpSnap(int32_t enabled, int32_t object, SfSpVec *pos, int32_t extra, int32_t option) __asm__("GameCameraSetModeSnapToWall");
+    extern uint8_t sfSpCheckMode(int32_t mode) __asm__("GameCameraCheckMode");
+    extern void sfSpGetBehind(void) __asm__("GameCameraRequestGetBehind");
+    extern void sfSpTeleport(int16_t id, int32_t sector) __asm__("ObjectTeleportPlayer");
+    extern void sfSpPlaySong(int32_t a, int32_t song, void *obj, int32_t d) __asm__("SysPlaySong");
+    extern int32_t sfSpStrlen(char *s) __asm__("strlen");
+    extern void sfSpCtrMsg(char *s, int32_t len) __asm__("LevelMissionCtrMsg");
+    extern void sfSpContinue(void) __asm__("SaveCreateContinue");
+    extern void sfSpPost(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f, int32_t g, int32_t h) __asm__("SysPostMessage");
+#define SF_SP_TYPE(i) ((i) == 666 ? 666 : sfSpModels[sfSpInfo[i].model].type)
+    SfSpMsg *msg = msgp;
+    int32_t id = msg->to;
+    SfSpRec *info = &sfSpInfo[(int16_t)msg->to];
+    int32_t type = SF_SP_TYPE(id);
+    int32_t kind;
+    uint8_t ok;
+    uint8_t v;
+    SfSpGobj *obj;
+    SfSpVec pos;
+    SfSpVec pos2;
+
+    switch (msg->id) {
+    case 18:
+        switch (type) {
+        case 93:
+            if (!(info->flags & 0x20) && (SfObjectQuipObjectCallback == NULL || SfObjectQuipObjectCallback((int16_t)id))) {
+                gAddingObjectiveViaQuip = 0;
+                info->flags |= 0x20;
+                sfSpQuip(id);
+            }
+            break;
+        case 95:
+        case 34:
+            if (!(info->flags & 0x20)) {
+                int32_t ref = sfSpInfo[id].ref;
+
+                info->flags |= 0x20;
+                if (type == 95 && sfSpInfo[id].path == 99) {
+                    if (!SfByte_80116B24 && sfSpPlayer->health->health > 0 && sfSpPlayer->state->mode != 6) {
+                        sfSpCtrMsg(sfSpCheckpointMsg, sfSpStrlen(sfSpCheckpointMsg) * 2 + 24);
+                        sfSpContinue();
+                    }
+                    break;
+                }
+                obj = (type == 34 && ref != -1) ? sfSpInfo[ref].runtime : NULL;
+                if (obj != NULL && obj->kind == 13) {
+                    ok = obj->time >= gExeTick;
+                    if (ok) {
+                        info->flags &= ~0x20;
+                        sfSpTeleport((int16_t)id, -1);
+                    }
+                } else if (SfObjectSpecialObjectCallback != NULL) {
+                    SfObjectSpecialObjectCallback((int16_t)id);
+                }
+            }
+            break;
+        case 104:
+            {
+            int32_t song = -1;
+
+            if (SfObjectCallback_80115E60 != NULL)
+                song = SfObjectCallback_80115E60((int16_t)id);
+            if (song >= 0)
+                sfSpPlaySong(0, song, info->runtime, 0);
+            }
+            break;
+        case 105:
+            break;
+        case 14:
+            if (!(info->flags & 0x20) && LevelDoEOL(0))
+                info->flags |= 0x20;
+            break;
+        case 115:
+            sfSpAmbient(id, 115);
+            if (SfObjectSpecialAmbientCallback != NULL)
+                SfObjectSpecialAmbientCallback((int16_t)id, 115);
+            break;
+        case 116:
+            {
+            int32_t path = sfSpInfo[id].path;
+            sfSpAmbient(id, 116);
+            if (path != 1)
+                sfSpScrim(1);
+            else
+                sfSpScrim(0);
+            }
+            break;
+        case 119:
+            {
+                int32_t ref = sfSpInfo[id].ref;
+
+                pos.x = sfSpInfo[(int16_t)id].t[0];
+                pos.y = sfSpInfo[(int16_t)id].t[1];
+                pos.z = sfSpInfo[(int16_t)id].t[2];
+                sfSpSnap(1, 0, &pos, 0, 1);
+                if (ref != -1 && SF_SP_TYPE(ref) == 34) {
+                    ok = 1;
+                    if (sfSpInfo[ref].ref != -1) {
+                        obj = sfSpInfo[sfSpInfo[ref].ref].runtime;
+                        if (obj->kind == 13)
+                            ok = obj->time >= gExeTick;
+                    }
+                    if (ok)
+                        sfSpTeleport((int16_t)ref, -1);
+                }
+            }
+            break;
+        case 127:
+            if (!(info->flags & 0x40)) {
+                info->flags |= 0x40;
+                if (SfObjectCallback_80115E64 != NULL)
+                    SfObjectCallback_80115E64(msg->data, 1);
+            }
+            break;
+        }
+        break;
+    case 19:
+        if (type == 119) {
+            pos2.x = sfSpInfo[(int16_t)id].t[0];
+            pos2.y = sfSpInfo[(int16_t)id].t[1];
+            pos2.z = sfSpInfo[(int16_t)id].t[2];
+            if (sfSpCheckMode(4))
+                sfSpGetBehind();
+            sfSpSnap(0, 0, &pos2, 0, 1);
+        } else if (type == 127) {
+            if (info->flags & 0x40) {
+                info->flags &= ~0x40;
+                if (SfObjectCallback_80115E64 != NULL)
+                    SfObjectCallback_80115E64(msg->data, 0);
+            }
+        }
+        break;
+    case 45:
+        kind = SF_SP_TYPE(id);
+        if ((kind == 95 || kind == 34) && sfSpMovieDone != NULL)
+            sfSpMovieDone((int16_t)id);
+        break;
+    case 41:
+        *(int32_t *)msg->data = (int16_t)info->flags;
+        break;
+    case 42:
+        type = SF_SP_TYPE(id);
+        v = *(uint8_t *)msg->data;
+        info->flags = v;
+        if (((v & 0x20) && type == 116) || ((v & 0x40) && type == 127))
+            sfSpPost(18, 3, id, id, 0, 0, 0, 0);
+        break;
+    case 2:
+        info->flags &= ~0x60;
+        if (type == 104)
+            sfSpPost(18, 3, id, id, 0, 0, 0, 0);
+        break;
+    }
+#undef SF_SP_TYPE
+}
+#endif

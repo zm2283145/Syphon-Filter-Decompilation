@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "8b3d92a48523f93864b8bd326cd7ab5746b44d2c9757b041daae7b41e384405e",
+  "source_digest": "5b1333417aeeeacf1469325b8f176e685b87696139e68f7c2130cd87c12daf8f",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -19879,12 +19879,36 @@
       "compiled_size": 2588,
       "compiled_sha256": "b857ce076ee2644e10baaa8d0c5f11b1fb313d7229a3f2052db77d6cdf43621b",
       "exact": true
+    },
+    {
+      "name": "SPECIALObjDispatch",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gObjPlayer,gExeTick,gAddingObjectiveViaQuip,SfByte_80116B24,SfWord_801162E0"
+      ],
+      "address": "0x8002D58C",
+      "target_size": 2060,
+      "compiled_size": 2060,
+      "compiled_sha256": "072567dee29951d67c96786dd5234a2387223fdc6d30364c18a5f72ce0c53354",
+      "exact": true,
+      "rodata": {
+        "address": "0x800112C0",
+        "target_size": 176,
+        "compiled_address": "0x800112C0",
+        "compiled_size": 176,
+        "compiled_sha256": "456c7da040ca7e780918bca6e35e50e17b532fb8d512497d6443c97eb1fb3282",
+        "exact": true
+      }
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "8b3d92a48523f93864b8bd326cd7ab5746b44d2c9757b041daae7b41e384405e",
+    "source_digest": "5b1333417aeeeacf1469325b8f176e685b87696139e68f7c2130cd87c12daf8f",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
