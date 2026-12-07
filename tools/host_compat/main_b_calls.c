@@ -1078,3 +1078,12 @@ void NPCSetAwarenessLevel(uint8_t *npc, int32_t level, int32_t mode, int32_t for
     args[3] = (uint32_t)force;
     (void)sf_draft_call(0x80059FCCu, 4u, args);
 }
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+void GobjLOSLoop(void * a0, int32_t a1, int32_t a2)
+{
+    uint32_t args[3];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    (void)sf_draft_call(0x80077FD8u, 3u, args);
+}

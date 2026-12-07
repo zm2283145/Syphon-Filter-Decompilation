@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "79decf848c351f60c6ee019ec9f3ea9791ac2ebb1eccf727af30a91583c929bd",
+  "source_digest": "2c59c2e99b9617e42141b393209cc034aa927e935c776d7e7241a77ee6d0e18d",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -19440,12 +19440,140 @@
       "compiled_size": 520,
       "compiled_sha256": "ba0e53af976da1a48d150af8c1da1e7b4ea06309614093ff160ebd71425b4ad3",
       "exact": true
+    },
+    {
+      "name": "MovementGobjJumpCAS",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo"
+      ],
+      "address": "0x8004B87C",
+      "target_size": 556,
+      "compiled_size": 556,
+      "compiled_sha256": "7ad7de91868eb457e8869cbd7cef704e791803b498e1276447e257aafe30d86e",
+      "exact": true
+    },
+    {
+      "name": "NPCStrafeAwayFromPath",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8005C728",
+      "target_size": 580,
+      "compiled_size": 580,
+      "compiled_sha256": "2023c4128cfd83602b312565580de07392b651ce51f82617e2e30ca38ccc5278",
+      "exact": true
+    },
+    {
+      "name": "ParticleUpdateShell",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfParticlePool"
+      ],
+      "address": "0x80055ACC",
+      "target_size": 584,
+      "compiled_size": 584,
+      "compiled_sha256": "28f0140a2aefbb6eab68a49245349809b2372c3ad95d4c483310fef2730cdbe6",
+      "exact": true
+    },
+    {
+      "name": "NPCPlayRandXA",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gObjPlayer,SfNpcXATable"
+      ],
+      "address": "0x80056740",
+      "target_size": 596,
+      "compiled_size": 596,
+      "compiled_sha256": "a0a129ee358a5053eec2cf29e4ceb1dc2bc5614640dbf0f57a34aeeeb97d9812",
+      "exact": true
+    },
+    {
+      "name": "NPCActivationOK",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gExeTick,gNPCLevelAlertFlag,gSysInfo,gLevelSpecificNpcID,gLevData"
+      ],
+      "address": "0x80060500",
+      "target_size": 604,
+      "compiled_size": 604,
+      "compiled_sha256": "c96916afc2bfa7e8cff655805d2a6170e3e2dea76a8789f315a326a5458e3126",
+      "exact": true
+    },
+    {
+      "name": "GobjLOSLoop",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gCobjDummySector_Gobj,losAnimFace,losHitCount,losHitArray,SfHalf_80116B38,losEndPointZ,losRay"
+      ],
+      "address": "0x80077FD8",
+      "target_size": 636,
+      "compiled_size": 636,
+      "compiled_sha256": "352a274be6c22d4bbc2643836ebe003b7721bc04a5806331c4773a991806426f",
+      "exact": true
+    },
+    {
+      "name": "NPCDropPickupStuff",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerOffset"
+      ],
+      "address": "0x80062918",
+      "target_size": 680,
+      "compiled_size": 680,
+      "compiled_sha256": "2bebcfdd5b09e3035775fbcead60af9badff73b9568445fc78b850125385a166",
+      "exact": true
+    },
+    {
+      "name": "NPCHazmatDone",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,generatorInfo,gSysInfo"
+      ],
+      "address": "0x8005B7B0",
+      "target_size": 700,
+      "compiled_size": 700,
+      "compiled_sha256": "27299d0f04d8a64a545062afd45525b7474ddd81437b5715387d3738268b0441",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "79decf848c351f60c6ee019ec9f3ea9791ac2ebb1eccf727af30a91583c929bd",
+    "source_digest": "2c59c2e99b9617e42141b393209cc034aa927e935c776d7e7241a77ee6d0e18d",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

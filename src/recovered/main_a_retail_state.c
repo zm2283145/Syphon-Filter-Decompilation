@@ -313,14 +313,6 @@ void FriendlyInit(void)
 {
     (void)sf_draft_call(0x80087B10u, 0u, 0);
 }
-void GobjLOSLoop(void * a0, int32_t a1, int32_t a2)
-{
-    uint32_t args[3];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    (void)sf_draft_call(0x80077FD8u, 3u, args);
-}
 void SysPostMessage(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6, int32_t a7)
 {
     uint32_t args[8];

@@ -13468,6 +13468,110 @@
         "--dont-force-G0",
         "--absolute-externs=gameObjectsInfo,gPlayerOffset,gSoundFootstep,SfOvlEntry_80148804"
       ]
+    },
+    {
+      "name": "MovementGobjJumpCAS",
+      "address": "0x8004B87C",
+      "size": 556,
+      "prototype": "0x8004C254",
+      "target_sha256": "7ad7de91868eb457e8869cbd7cef704e791803b498e1276447e257aafe30d86e",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo"
+      ]
+    },
+    {
+      "name": "NPCStrafeAwayFromPath",
+      "address": "0x8005C728",
+      "size": 580,
+      "prototype": "0x8005D704",
+      "target_sha256": "2023c4128cfd83602b312565580de07392b651ce51f82617e2e30ca38ccc5278",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "ParticleUpdateShell",
+      "address": "0x80055ACC",
+      "size": 584,
+      "prototype": "0x80057538",
+      "target_sha256": "28f0140a2aefbb6eab68a49245349809b2372c3ad95d4c483310fef2730cdbe6",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfParticlePool"
+      ]
+    },
+    {
+      "name": "NPCPlayRandXA",
+      "address": "0x80056740",
+      "size": 596,
+      "prototype": "0x800580CC",
+      "target_sha256": "a0a129ee358a5053eec2cf29e4ceb1dc2bc5614640dbf0f57a34aeeeb97d9812",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gObjPlayer,SfNpcXATable"
+      ]
+    },
+    {
+      "name": "NPCActivationOK",
+      "address": "0x80060500",
+      "size": 604,
+      "prototype": "0x8006100C",
+      "target_sha256": "c96916afc2bfa7e8cff655805d2a6170e3e2dea76a8789f315a326a5458e3126",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gExeTick,gNPCLevelAlertFlag,gSysInfo,gLevelSpecificNpcID,gLevData"
+      ]
+    },
+    {
+      "name": "GobjLOSLoop",
+      "address": "0x80077FD8",
+      "size": 636,
+      "prototype": "0x80077964",
+      "target_sha256": "352a274be6c22d4bbc2643836ebe003b7721bc04a5806331c4773a991806426f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gCobjDummySector_Gobj,losAnimFace,losHitCount,losHitArray,SfHalf_80116B38,losEndPointZ,losRay"
+      ]
+    },
+    {
+      "name": "NPCDropPickupStuff",
+      "address": "0x80062918",
+      "size": 680,
+      "prototype": "0x80062BE0",
+      "target_sha256": "2bebcfdd5b09e3035775fbcead60af9badff73b9568445fc78b850125385a166",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerOffset"
+      ]
+    },
+    {
+      "name": "NPCHazmatDone",
+      "address": "0x8005B7B0",
+      "size": 700,
+      "prototype": "0x8005C97C",
+      "target_sha256": "27299d0f04d8a64a545062afd45525b7474ddd81437b5715387d3738268b0441",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,generatorInfo,gSysInfo"
+      ]
     }
   ],
   "external_functions": [
@@ -15757,12 +15861,12 @@
       "address": "0x800630C0"
     },
     {
-      "name": "NPCPlayRandXA",
-      "address": "0x80056740"
-    },
-    {
       "name": "sub_800BF2A0",
       "address": "0x800BF2A0"
+    },
+    {
+      "name": "NPCTryToDeactivate",
+      "address": "0x8005FD4C"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -22772,6 +22876,78 @@
       "size": 4,
       "access_width": 4,
       "identity_evidence": "Authored name; overlay code outside the main text called by PlayerFootCB when foot effects mode is 1 (prototype and demo MAP name ParticleFootSplash, overlay-resident in the demo MAP too), bound as a symbol (as SfOvlEntry_8014EDBC)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfInt16_801167A0",
+      "address": "0x801167A0",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Authored name; signed halfword written by NPCStrafeAwayFromPath",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_801166F4",
+      "address": "0x801166F4",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored name; last shell-casing particle freed by ParticleUpdateShell",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfNpcXATable",
+      "address": "0x8010CBE8",
+      "size": 576,
+      "access_width": 4,
+      "identity_evidence": "Authored name; NPC XA voice table (12 voice sets x 6 kinds x 8 bytes) read by NPCPlayRandXA",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfNpcLastXA",
+      "address": "0x80115FF4",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored name; last NPC XA track played, read and written by NPCPlayRandXA",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "NPCEndActivationFlag",
+      "address": "0x80116B1C",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Prototype and demo SIPHON.MAP name; end-activation byte read by NPCActivationOK",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "NPCPopRemoveID",
+      "address": "0x80116A7C",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Prototype and demo SIPHON.MAP name; pop-remove object id read by NPCActivationOK",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHalf_80116926",
+      "address": "0x80116926",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Authored name; halfword whose low byte NPCDropPickupStuff stores as the reset attitude",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHalf_8011677C",
+      "address": "0x8011677C",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Authored name; hazmat countdown timer used by NPCHazmatDone",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHalf_80116ACC",
+      "address": "0x80116ACC",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Authored name; object id recorded by NPCHazmatDone when the hazmat NPC finishes",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

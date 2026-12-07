@@ -2113,3 +2113,535 @@ void PlayerFootCB(int16_t id, int32_t arg1, int32_t arg2, uint8_t right)
     }
 }
 #endif
+
+/* 0x8004B87C: MovementGobjJumpCAS (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Picks the jump action for a moving object: probes the three ledge edges, maps the movement flags to a climb, hop or vault action, snaps the climb target height for the vault case and requests the action through CAS before clearing the jump-request bit. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void MovementGobjJumpCAS(int32_t id)
+{
+    typedef struct SfMjcVec { int32_t x; int32_t y; int32_t z; int32_t w; } SfMjcVec;
+    extern uint8_t *sfMjcInfos __asm__("gameObjectsInfo");
+    extern int32_t sfMjcFoundEdge(void *gobj, int32_t edge, int32_t take) __asm__("sub_8008B164");
+    extern void sfMjcRequest(int32_t id, int32_t action) __asm__("CASRequestAction");
+    uint8_t *gobj = *(uint8_t **)(sfMjcInfos + (int16_t)id * 76 + 52);
+    uint32_t action = 0;
+    uint8_t *move;
+    uint32_t flags;
+    SfMjcVec v;
+    int32_t top;
+    int32_t floor;
+
+    if (gobj != NULL && *(uint8_t **)(gobj + 12) != NULL && *(uint8_t **)(*(uint8_t **)(gobj + 12) + 408) != NULL) {
+    if (!(*(uint32_t *)(*(uint8_t **)(gobj + 12) + 404) & 0x40000)) {
+        sfMjcFoundEdge(gobj, 5, 0);
+        sfMjcFoundEdge(gobj, 6, 0);
+        sfMjcFoundEdge(gobj, 7, 0);
+        flags = *(uint32_t *)(*(uint8_t **)(gobj + 12) + 404);
+        if ((flags & 0x3000) == 0x3000) {
+            action = 25;
+        } else if ((flags & 0xC000) == 0xC000) {
+            action = 26;
+        } else if ((flags & 0x30000) == 0x30000) {
+            action = 24;
+        } else if (flags & 0x20) {
+            action = 25;
+        } else if (flags & 0x40) {
+            action = 26;
+        } else if (flags & 0x80) {
+            action = 24;
+        }
+        switch (action) {
+        case 25:
+            sfMjcFoundEdge(gobj, 5, 1);
+            break;
+        case 26:
+            sfMjcFoundEdge(gobj, 6, 1);
+            break;
+        case 24:
+            sfMjcFoundEdge(gobj, 7, 1);
+            move = *(uint8_t **)(gobj + 12);
+            top = *(int32_t *)(move + 300);
+            floor = *(int32_t *)(move + 272) - 9;
+            v = *(SfMjcVec *)move;
+            if (floor - 32 < top) {
+                v.y = top;
+            } else {
+                v.y = floor;
+            }
+            *(SfMjcVec *)(*(uint8_t **)(*(uint8_t **)(gobj + 12) + 408) + 180) = v;
+            break;
+        }
+        if (action != 0) {
+            sfMjcRequest(*(int16_t *)(gobj + 2), action);
+        }
+    }
+    *(uint32_t *)(*(uint8_t **)(gobj + 12) + 404) &= ~0x40000;
+    }
+}
+#endif
+
+/* 0x8005C728: NPCStrafeAwayFromPath (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Steers an NPC sideways off its path when another object blocks it: picks the strafe side from the relative position, records the strafing object and starts the strafe move. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void NPCStrafeAwayFromPath(void *obj)
+{
+    typedef struct SfSapVec { int32_t x; int32_t y; int32_t z; int32_t w; } SfSapVec;
+    typedef struct SfSapPoint { int16_t x; int16_t y; int16_t z; int16_t pad; int32_t flags; } SfSapPoint;
+    typedef struct SfSapNpc { int32_t dirX; int32_t dirY; int32_t dirZ; uint8_t pad0C[20]; uint32_t flags; uint8_t pad24[12]; int16_t count; uint8_t pad32[15]; uint8_t speed; uint8_t pad42; uint8_t cur; uint8_t pad44[5]; uint8_t prev; uint8_t pad4A[2]; uint8_t mode; uint8_t pad4D[3]; } SfSapNpc;
+    extern SfSapPoint *sfSapPath __asm__("pathInfo");
+    extern int16_t sfSapGobj __asm__("SfNpcStrafeGobjId");
+    extern int16_t sfSapPoint __asm__("SfInt16_801167A0");
+    extern int16_t sfSapMoveMode __asm__("pointActionMoveMode");
+    extern void sfSapDelta(SfSapPoint *path, void *obj, SfSapVec *target, void *dir) __asm__("NPCPathDeltaToAction");
+    extern void sfSapNavigate(void *obj) __asm__("NPCNavigateActionPath");
+    SfSapNpc *npc = *(SfSapNpc **)((uint8_t *)obj + 28);
+    SfSapVec target;
+    SfSapVec from;
+
+    if (npc->count == 0x7FFE) {
+        target.x = sfSapPath[npc->cur].x;
+        target.y = sfSapPath[npc->cur].y;
+        target.z = sfSapPath[npc->cur].z;
+        sfSapDelta(sfSapPath, obj, &target, npc);
+        from.x = sfSapPath[npc->prev].x;
+        from.y = sfSapPath[npc->prev].y;
+        from.z = sfSapPath[npc->prev].z;
+        *(uint8_t *)(*(uint8_t **)(*(uint8_t **)((uint8_t *)obj + 12) + 408) + 68) = 1;
+        *(SfSapVec *)(*(uint8_t **)(*(uint8_t **)((uint8_t *)obj + 12) + 408) + 72) = from;
+        *(SfSapVec *)(*(uint8_t **)(*(uint8_t **)((uint8_t *)obj + 12) + 408) + 88) = target;
+        npc->count = 0x7FFF;
+        npc->prev = npc->cur;
+        npc->flags |= 0x1000;
+        sfSapMoveMode = 7;
+        npc->speed = 0x7F;
+        npc->mode = 0;
+        sfSapGobj = *(int16_t *)((uint8_t *)obj + 2);
+        return;
+    }
+    if (!(npc->flags & 0x1000)) {
+        npc->speed = 0x7F;
+        npc->mode = 0;
+        sfSapGobj = *(int16_t *)((uint8_t *)obj + 2);
+        sfSapMoveMode = 7;
+        sfSapNavigate(obj);
+        if (npc->count <= 0) {
+            npc->speed = 0;
+            sfSapPoint = -1;
+            npc->dirX = -npc->dirX;
+            npc->dirZ = -npc->dirZ;
+            npc->flags |= 0x1000;
+        }
+    }
+}
+#endif
+
+/* 0x80055ACC: ParticleUpdateShell (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Updates spent shell-casing particles: applies gravity and drift, projects them for depth sorting, and frees each casing when it reaches the floor, remembering the last freed one. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void ParticleUpdateShell(void *grp)
+{
+    typedef struct SfPusVec { int32_t x; int32_t y; int32_t z; int32_t w; } SfPusVec;
+    typedef struct SfPusGroup { uint8_t pad00[26]; int16_t wind; int16_t floor; int16_t head; uint8_t pad20[6]; int8_t bias; uint8_t pad27[13]; } SfPusGroup;
+    typedef struct SfPusParticle { SfPusVec pos; SfPusVec vel; uint8_t pad20[4]; int16_t state; int16_t next; uint8_t pad28[4]; int32_t z; uint8_t pad30[8]; int32_t xy0; int32_t xy1; uint8_t pad40[34]; int16_t angle; int16_t step; uint8_t pad66[2]; } SfPusParticle;
+    extern SfPusParticle sfPusPool[] __asm__("SfParticlePool");
+    extern void *sfPusLanded __asm__("SfWord_801166F4");
+    extern int32_t sfPusActive __asm__("SfWord_801166E0");
+    extern int32_t sfPusCos(int32_t a) __asm__("rcos");
+    extern int32_t sfPusSin(int32_t a) __asm__("rsin");
+    extern void sfPusProject(void *world, SfPusVec *screen) __asm__("EGSDisplayTransformWorldToScreen");
+    extern void sfPusFree(void *g, void *p, int32_t prev, int32_t i) __asm__("ParticleFree");
+    SfPusGroup *g = grp;
+    SfPusVec screen;
+    SfPusVec tip;
+    int32_t prev = 0;
+    int32_t i = g->head;
+    int32_t next;
+    SfPusParticle *p;
+    int32_t depth;
+    int32_t bias;
+
+    while (i >= 0) {
+        p = &sfPusPool[i];
+        next = p->next;
+        if (--p->state == 0) {
+            goto free;
+        }
+        p->angle += p->step;
+        tip.x = p->pos.x + (sfPusCos(p->angle) >> 10);
+        tip.y = p->pos.y;
+        tip.z = p->pos.z + (sfPusSin(p->angle) >> 10);
+        p->angle += p->step;
+        sfPusProject(p, &screen);
+        if (screen.z > 0) {
+            p->xy1 = (uint16_t)screen.x - (screen.y << 16);
+            sfPusProject(&tip, &screen);
+            if (screen.z > 0) {
+                p->xy0 = (uint16_t)screen.x - (screen.y << 16);
+                depth = (screen.z >> 2) - (screen.z >> 4);
+                depth += (bias = g->bias - 16);
+                if (depth >= 0) {
+                    p->z = depth;
+                } else {
+                    p->z = 0;
+                }
+            }
+        }
+        if (screen.z <= 0) {
+        free:
+            sfPusFree(g, p, prev, i);
+        } else {
+            p->pos.x += p->vel.x;
+            p->vel.y += g->wind;
+            p->pos.y += p->vel.y >> 12;
+            p->pos.z += p->vel.z;
+            if (p->pos.y < g->floor) {
+                sfPusFree(g, p, prev, i);
+                sfPusLanded = p;
+            } else {
+                prev = i;
+            }
+        }
+        i = next;
+    }
+    if (g->head < 0) {
+        sfPusActive = 0;
+    }
+}
+#endif
+
+/* 0x80056740: NPCPlayRandXA (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Plays a random XA voice line of the requested kind for an NPC's voice set, avoiding the line played last and skipping when an XA line is already playing. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void NPCPlayRandXA(uint8_t *obj, int32_t kind)
+{
+    typedef struct SfPrxEntry { int16_t *tracks; uint8_t count; uint8_t pad05; int16_t used; } SfPrxEntry;
+    typedef struct SfPrxNpc { uint8_t pad00[44]; int16_t dist; uint8_t pad2E[34]; uint8_t timer; uint8_t pad51; uint8_t voice; uint8_t pad53; } SfPrxNpc;
+    extern SfPrxEntry sfPrxTable[][6] __asm__("SfNpcXATable");
+    extern int32_t sfPrxLast __asm__("SfNpcLastXA");
+    extern uint8_t *sfPrxPlayer __asm__("gObjPlayer");
+    extern uint8_t sfPrxBusy(void) __asm__("SysSoundIsXAPlaying");
+    extern void sfPrxPlay(int32_t track, void *obj, int32_t flags) __asm__("SysPlayXA");
+    extern int rand(void);
+    SfPrxNpc *npc = *(SfPrxNpc **)((uint8_t *)obj + 28);
+    SfPrxEntry *e;
+    int32_t r;
+    int32_t offset;
+
+    if (sfPrxBusy() != 0) {
+        return;
+    }
+    if (npc->timer != 0 && kind >= 2) {
+        return;
+    }
+    if (npc->voice == 12) {
+        return;
+    }
+    e = &sfPrxTable[npc->voice][kind];
+    if (e->tracks == NULL) {
+        return;
+    }
+    r = rand() % e->count;
+    if (npc->voice == 10) {
+        if (!(**(uint32_t **)(sfPrxPlayer + 16) & 2)) {
+            return;
+        }
+        if (npc->dist > 256) {
+            return;
+        }
+    }
+    if (kind >= 2) {
+        if (sfPrxLast == e->tracks[r]) {
+            return;
+        }
+        if ((e->used >> r) & 1) {
+            return;
+        }
+    }
+    offset = 0;
+    if (npc->voice == 0) {
+        offset = *(uint16_t *)((uint8_t *)obj + 2) & 1;
+    } else if (npc->voice == 2) {
+        if (!(**(uint32_t **)(sfPrxPlayer + 16) & 2)) {
+            return;
+        }
+        offset = *(uint16_t *)((uint8_t *)obj + 2) & 3;
+    }
+    sfPrxPlay(e->tracks[r] + offset, obj, 0);
+    sfPrxLast = e->tracks[r];
+    npc->timer = rand() | 0xC0;
+    if (npc->voice < 2) {
+        return;
+    }
+    e->used |= 1 << r;
+    if (npc->voice < 3) {
+        return;
+    }
+    npc->timer >>= 1;
+}
+#endif
+
+/* 0x80060500: NPCActivationOK (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Decides whether an NPC may be activated: checks its path, the level alert and active-NPC limits and the pop-remove and end-activation flags, deactivating another NPC when needed. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t NPCActivationOK(int32_t id)
+{
+    extern uint8_t *sfAokInfos __asm__("gameObjectsInfo");
+    extern uint8_t *sfAokModels __asm__("gameObjectsModelInfo");
+    extern uint8_t sfAokEnd __asm__("NPCEndActivationFlag");
+    extern int16_t sfAokGenId __asm__("SfNpcGenLastId");
+    extern int32_t sfAokGenTick __asm__("SfNpcGenLastTick");
+    extern uint8_t sfAokActive __asm__("SfByte_80116988");
+    extern int16_t sfAokPopRemove __asm__("NPCPopRemoveID");
+    extern int32_t sfAokActiveTick __asm__("SfWord_801168CC");
+    extern int32_t sfAokTick __asm__("gExeTick");
+    extern uint8_t sfAokAlert __asm__("gNPCLevelAlertFlag");
+    extern int16_t sfAokLevel __asm__("gSysInfo");
+    extern int16_t sfAokSpecific __asm__("gLevelSpecificNpcID");
+    extern uint8_t *sfAokLevData __asm__("gLevData");
+    extern void sfAokPathInfo(int32_t id, int32_t *a, int32_t *b) __asm__("LevelGetPathInfo");
+    extern void sfAokDeactivate(int32_t force, int32_t id) __asm__("NPCTryToDeactivate");
+    int32_t a;
+    int32_t b;
+    int32_t ok = 1;
+    int32_t force;
+    int32_t type;
+
+    sfAokPathInfo(id, &a, &b);
+    if (b == 0) {
+        *(uint8_t *)(*(uint8_t **)(sfAokInfos + id * 76 + 52) + 35) |= 2;
+        return 0;
+    }
+    if (sfAokEnd) {
+        return 0;
+    }
+    if (sfAokGenId >= 0 && (uint32_t)(sfAokTick - sfAokGenTick) < 20) {
+        if (sfAokGenId == id) {
+            sfAokGenId = -1;
+        } else {
+            ok = 0;
+        }
+    } else if (sfAokAlert && sfAokLevel == 7) {
+        ok = 0;
+        if (id == sfAokSpecific) {
+            if (sfAokActive < *(int16_t *)(sfAokLevData + 82)) {
+                ok = 1;
+            } else if (sfAokPopRemove < 0) {
+                sfAokDeactivate(0, id);
+            }
+        }
+    } else if (sfAokActive >= *(int16_t *)(sfAokLevData + 82)) {
+        if (sfAokPopRemove < 0) {
+            force = 0;
+            if (sfAokLevel == 11 || sfAokLevel == 12 || sfAokLevel == 13) {
+                if (id != 666) {
+                    type = *(int16_t *)(sfAokModels + *(int32_t *)(sfAokInfos + id * 76) * 20);
+                } else {
+                    type = 666;
+                }
+                if (type == 101 || type == 92) {
+                    force = 1;
+                }
+            }
+            sfAokDeactivate(force, id);
+        }
+        ok = 0;
+    }
+    if (ok) {
+        sfAokActive++;
+        sfAokActiveTick = sfAokTick;
+    }
+    return ok;
+}
+#endif
+
+/* 0x80077FD8: GobjLOSLoop (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Line-of-sight loop over one sector object list: tags each object's bounding box as forced or normal by type, skips the ignored objects, culls by screen and tests the ray against the rotated box, appending hits up to the 20-entry hit array. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void GobjLOSLoop(void *query, int32_t type, int32_t flags)
+{
+    typedef struct SfGllAnim { uint8_t pad00[12]; void *frame; uint8_t *model; } SfGllAnim;
+    typedef struct SfGllGobj { uint8_t pad00[2]; int16_t id; uint8_t pad04[4]; SfGllAnim *anim; uint8_t pad0c[22]; uint8_t state; } SfGllGobj;
+    typedef struct SfGllNode { SfGllGobj *gobj; uint8_t pad04[12]; struct SfGllNode *next; } SfGllNode;
+    typedef struct SfGllSector { uint8_t pad00[40]; SfGllNode *lists[6]; } SfGllSector;
+    typedef struct SfGllFace { int32_t count; uint8_t pad04[4]; void *normal; uint8_t buf[20]; } SfGllFace;
+    typedef struct SfGllHit { uint8_t pad00[8]; int32_t type; void *box; uint8_t pad10[56]; void *owner; void *window; } SfGllHit;
+    extern uint8_t *sfGllInfos __asm__("gameObjectsInfo");
+    extern uint8_t *sfGllModels __asm__("gameObjectsModelInfo");
+    extern SfGllSector sfGllSector __asm__("gCobjDummySector_Gobj");
+    extern SfGllFace sfGllFace __asm__("losAnimFace");
+    extern uint32_t sfGllHitCount __asm__("losHitCount");
+    extern SfGllHit sfGllHits[] __asm__("losHitArray");
+    extern int16_t sfGllCount __asm__("SfHalf_80116B38");
+    extern int16_t sfGllEndZ __asm__("losEndPointZ");
+    extern uint8_t sfGllRay[] __asm__("losRay");
+    extern void sfGllInitBox(void *model) __asm__("InitBxv");
+    extern void sfGllSetup(void *m) __asm__("LOSSetupGTE");
+    extern int32_t sfGllOnScreen(int32_t z, int32_t r) __asm__("LOSOnScreen");
+    extern int32_t sfGllRotBox(void *box, int32_t z, SfGllHit *hit, void *ray) __asm__("LOSRotBoxV");
+    SfGllNode *node;
+    SfGllGobj *gobj;
+    uint8_t *model;
+    SfGllGobj *ignore0;
+    SfGllGobj *ignore1;
+    SfGllHit *hit;
+    void *box;
+    int32_t objType;
+    uint32_t state;
+    int32_t f;
+    uint8_t forced;
+
+    node = sfGllSector.lists[type];
+    ignore0 = *(SfGllGobj **)((uint8_t *)query + 160);
+    ignore1 = *(SfGllGobj **)((uint8_t *)query + 164);
+    sfGllFace.count = 3;
+    sfGllFace.normal = sfGllFace.buf;
+    hit = &sfGllHits[sfGllHitCount];
+    while (node != NULL) {
+        gobj = node->gobj;
+        model = gobj->anim->model;
+        objType = gobj->id == 666 ? 666 : *(int16_t *)(sfGllModels + *(int32_t *)(sfGllInfos + gobj->id * 76) * 20);
+        state = gobj->state;
+        f = 0;
+        if (objType == 44 || objType == 98 || objType == 56 || objType == 30 || objType == 108 || objType == 32 || state == 9) {
+            f = 1;
+        }
+        forced = f;
+        if (*(int32_t *)(model + 116) == -1) {
+            sfGllInitBox(model);
+        }
+        box = model + 48;
+        if (!forced) {
+            *(int32_t *)(model + 48) = -1;
+        } else {
+            *(int32_t *)(model + 48) = 0;
+        }
+        if (gobj == ignore1 || gobj == ignore0) {
+            node = node->next;
+            continue;
+        }
+        sfGllSetup(gobj->anim->frame);
+        if (sfGllOnScreen(6000, 150) || forced) {
+            sfGllCount++;
+            hit->owner = gobj->anim;
+            if (sfGllRotBox(box, sfGllEndZ, hit, sfGllRay)) {
+                hit->window = node;
+                hit->type = type;
+                hit->box = box;
+                if (sfGllHitCount < 19) {
+                    sfGllHitCount++;
+                }
+                hit = &sfGllHits[sfGllHitCount];
+            }
+        }
+        node = node->next;
+    }
+}
+#endif
+
+/* 0x80062918: NPCDropPickupStuff (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Makes a dying NPC drop what it carries: friendly or flagged NPCs with an attitude of 19 or 20 have it reset and their weapon replaced, the weapon is dropped, and an NPC holding a key drops it. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void NPCDropPickupStuff(int32_t id)
+{
+    extern uint8_t *sfDpsInfos __asm__("gameObjectsInfo");
+    extern uint8_t *sfDpsModels __asm__("gameObjectsModelInfo");
+    extern int32_t sfDpsPlayer __asm__("gPlayerOffset");
+    extern uint16_t SfHalf_80116926;
+    extern void sfDpsReplace(uint8_t *gobj) __asm__("WeaponReplace");
+    extern void sfDpsDrop(uint8_t *gobj, int32_t flag) __asm__("WeaponDrop");
+    extern void sfDpsKeyDrop(uint8_t *gobj) __asm__("sub_8008D6E8");
+#define SF_DPS_REC(g) (sfDpsInfos + *(int16_t *)((g) + 2) * 76)
+#define SF_DPS_ATT(r) ((r)[36] != 0 ? (r)[36] \
+    : ((*(uint32_t *)((r) + 36) & 0x3000) == 0x1000 ? 19 \
+    : ((*(uint32_t *)((r) + 36) & 0x3000) == 0x2000 ? 20 : 0)))
+    uint8_t *obj;
+    uint32_t flags;
+    auto inline uint8_t sfDpsHasKey(uint8_t *g);
+    inline uint8_t sfDpsHasKey(uint8_t *g)
+    {
+        int32_t key = *(int32_t *)(SF_DPS_REC(g) + 48);
+        int32_t has = 0;
+        if (key != -1 && key != 666) {
+            has = *(int16_t *)(sfDpsModels + *(int32_t *)(sfDpsInfos + key * 76) * 20) == 28;
+        }
+        return has;
+    }
+
+    obj = *(uint8_t **)(sfDpsInfos + id * 76 + 52);
+    if (SF_DPS_REC(obj)[36] != 0
+        || ((flags = *(uint32_t *)(SF_DPS_REC(obj) + 36)) & 0x3000) == 0x1000 || (flags & 0x3000) == 0x2000
+        || *(int16_t *)(obj + 2) == sfDpsPlayer || (flags & 0x4000)) {
+        if (SF_DPS_ATT(SF_DPS_REC(obj)) == 19 || SF_DPS_ATT(SF_DPS_REC(obj)) == 20) {
+            *(uint32_t *)(SF_DPS_REC(obj) + 36) &= ~0x3000;
+            SF_DPS_REC(obj)[36] = SfHalf_80116926;
+            sfDpsReplace(obj);
+        }
+        sfDpsDrop(obj, 1);
+        *(*(uint8_t **)(obj + 28) + 65) = 0;
+    }
+    if (sfDpsHasKey(obj)) {
+        sfDpsKeyDrop(obj);
+    }
+#undef SF_DPS_REC
+#undef SF_DPS_ATT
+}
+#endif
+
+/* 0x8005B7B0: NPCHazmatDone (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Hazmat NPC state handler: runs the shared countdown, and when it expires near a live generator path posts the hazmat message, sets the NPC's flags and plays a random XA line; when the animation reports done it sets the level attitude, requests the done action and resets awareness. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void NPCHazmatDone(uint8_t *obj)
+{
+    typedef struct SfHzdNpc { uint8_t pad00[32]; uint32_t flags; uint8_t pad24[12]; int16_t timer; uint8_t pad32[21]; uint8_t flags71; } SfHzdNpc;
+    extern uint8_t *sfHzdInfos __asm__("gameObjectsInfo");
+    extern uint8_t *sfHzdGen __asm__("generatorInfo");
+    extern int16_t sfHzdSys __asm__("gSysInfo");
+    extern int16_t SfHalf_8011677C;
+    extern int16_t SfHalf_80116ACC;
+    extern void sfHzdCAS(int32_t id, int32_t action) __asm__("CASRequestAction");
+    extern void sfHzdPost(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f, int32_t g, int32_t h) __asm__("SysPostMessage");
+    extern int32_t sfHzdRand(void) __asm__("rand");
+    extern void sfHzdXA(int32_t track, uint8_t *obj, int32_t flag) __asm__("SysPlayXA");
+    extern void sfHzdAware(uint8_t *obj, int32_t level, int32_t a, int32_t b) __asm__("NPCSetAwarenessLevel");
+    SfHzdNpc *npc;
+    int16_t t;
+    int32_t k;
+    uint16_t *gen;
+
+    npc = *(SfHzdNpc **)(obj + 28);
+    if (npc->timer == 32766) {
+        SfHalf_8011677C = 800;
+        npc->timer = 32767;
+        return;
+    }
+    if (*(*(uint8_t **)(obj + 16) + 8) != 1) {
+        t = --SfHalf_8011677C;
+        if (t > 0 && npc->timer != 32767) {
+            return;
+        }
+        k = *(int32_t *)(sfHzdInfos + *(int16_t *)(obj + 2) * 76 + 48);
+        if (k < 0) {
+            return;
+        }
+        gen = (uint16_t *)(sfHzdGen + *(int32_t *)(sfHzdInfos + *(int16_t *)(*(uint8_t **)(sfHzdInfos + k * 76 + 52) + 2) * 76 + 48) * 16);
+        if (gen == NULL) {
+            return;
+        }
+        if (t <= 0) {
+            sfHzdCAS(*(int16_t *)(obj + 2), 64);
+            obj[35] = (obj[35] & ~1) | 8;
+            sfHzdPost(36, 3, *(int16_t *)(obj + 2), *(int32_t *)(sfHzdInfos + *(int16_t *)(obj + 2) * 76 + 48), 0, 0, 0, 0);
+            (*(SfHzdNpc **)(obj + 28))->flags |= 0x80000;
+            sfHzdXA((sfHzdRand() & 4) + 370 + (*(int16_t *)(obj + 2) & 3), obj, 0);
+        } else {
+            if ((*gen & 0x7FF) == 0 && t >= 101) {
+                SfHalf_8011677C = 100;
+            }
+        }
+    } else {
+        if (sfHzdSys == 3) {
+            sfHzdInfos[*(int16_t *)(obj + 2) * 76 + 36] = 4;
+        } else {
+            sfHzdInfos[*(int16_t *)(obj + 2) * 76 + 36] = 2;
+        }
+        sfHzdCAS(*(int16_t *)(obj + 2), 37);
+        npc->flags71 &= ~1;
+        npc->flags = (npc->flags & ~8) | 1;
+        sfHzdAware(obj, 2, 1, 0);
+        npc->timer = 0;
+        SfHalf_80116ACC = *(int16_t *)(obj + 2);
+    }
+}
+#endif
