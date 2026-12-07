@@ -213,3 +213,128 @@ void iPlayerFlashlightChangeState(uint8_t on)
         SfWord_8011694C(on);
 }
 #endif
+
+/* 0x800C964C: EGSDisplaySubdividePolys (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). When stream flag bit 0 is set, redirects GsOUT_PACKET_P to the subdivision packet buffer for the current display buffer (SfOverlayLoadBase or SfSubdividePacketsB, end at +18224) and runs iSubdivideLoop(1) only, restoring the packet pointer afterwards; otherwise runs iSubdivideLoop(1) and iSubdivideLoop(0). Reports an overflow through sprintf(gErrorString, SfSubdividePacketTag) when SfWord_8011649C is set. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void EGSDisplaySubdividePolys(void)
+{
+    extern uint8_t sfSubdivideStreamFlags __asm__("SfStreamFlags");
+    extern int16_t SfDisplayBufferIndex;
+    extern uint8_t *GsOUT_PACKET_P;
+    extern uint8_t *SfWord_801164A0;
+    extern int32_t SfWord_8011649C;
+    extern char gErrorString[];
+    extern char SfSubdividePacketTag[];
+    extern uint8_t SfOverlayLoadBase[];
+    extern uint8_t SfSubdividePacketsB[];
+    extern uint16_t iSubdivideLoop(uint8_t pass);
+    uint8_t split = sfSubdivideStreamFlags & 1;
+    uint8_t *saved = GsOUT_PACKET_P;
+
+    if (split) {
+        uint8_t *buf = SfOverlayLoadBase;
+
+        if (SfDisplayBufferIndex == 0)
+            buf = SfSubdividePacketsB;
+        GsOUT_PACKET_P = buf;
+        SfWord_801164A0 = buf + 18224;
+    }
+    iSubdivideLoop(1);
+    if (!split)
+        iSubdivideLoop(0);
+    else
+        GsOUT_PACKET_P = saved;
+    if (SfWord_8011649C)
+        sprintf(gErrorString, SfSubdividePacketTag);
+}
+#endif
+
+/* 0x800D86E4: EmergencyPrintNum (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Crash-screen hex printer: formats the value with SfEmergencyHexFormat, then for each requested digit sets the sprite's u/v from the digit or letter texture-coordinate table (two bytes per glyph), draws it with DrawPrim/DrawSync and advances x by 8. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void EmergencyPrintNum(uint8_t *sprite, uint32_t n, int32_t digits)
+{
+    typedef struct {
+        uint8_t tag[8];
+        int16_t x;
+        int16_t y;
+        uint8_t u;
+        uint8_t v;
+    } SfEmergencySprite;
+    extern uint8_t SfEmergencyDigitUV[20];
+    extern uint8_t SfEmergencyLetterUV[12];
+    extern char SfEmergencyHexFormat[];
+    extern void DrawPrim(void *prim);
+    extern int sprintf(char *out, const char *format, ...);
+    uint8_t buf[16];
+    int32_t i;
+    int32_t j;
+    uint8_t c;
+
+    sprintf((char *)buf, SfEmergencyHexFormat, n);
+    for (i = 0; i < digits; i++) {
+        c = buf[i];
+        if (c >= '0' && c <= '9') {
+            j = (c - '0') * 2;
+            sprite[12] = SfEmergencyDigitUV[j];
+            sprite[13] = SfEmergencyDigitUV[j + 1];
+        } else {
+            j = (c - 'A') * 2;
+            sprite[12] = SfEmergencyLetterUV[j];
+            sprite[13] = SfEmergencyLetterUV[j + 1];
+        }
+        DrawPrim(sprite);
+        DrawSync(0);
+        *(int16_t *)(sprite + 8) += 8;
+    }
+}
+#endif
+
+/* 0x800D87E0: ServiceCallbacks (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). VSync service routine. Retail replaces the prototype hang screen with an EGSDeviceProtectedCall watchdog: once the armed start tick is more than one tick old it runs the optional timeout hook, marks the call fired and redirects the interrupted thread (BIOS context at 0x110) to EGSDeviceProtectReturn with the saved ra. Then advances the system tick when enabled and services the countdown list under sf_counter_lock, calling each entry's routine when its count reaches 1 and reloading the count. The address-only label sf_clock_service_address is kept as an alias. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void ServiceCallbacks(void)
+{
+    typedef struct SfCounter {
+        void (*fn)(void);
+        int32_t period;
+        int32_t count;
+        struct SfCounter *next;
+    } SfCounter;
+    extern uint32_t SfProtectStartTick;
+    extern uint32_t SfProtectSavedRa;
+    extern void (*SfProtectTimeoutHook)(void);
+    extern uint8_t SfProtectFired;
+    extern uint8_t SfSystemTickEnable;
+    extern uint32_t sfSystemTick __asm__("sf_clock_opaque_word0");
+    extern void EGSDeviceProtectReturn(void);
+    uint32_t *tc = *(uint32_t **)0x110;
+    SfCounter *cb;
+    SfCounter *next;
+    uint32_t start = SfProtectStartTick;
+
+    lastCounterTick++;
+    if (start != 0 && !SfProtectFired && start + 1 < (uint32_t)lastCounterTick) {
+        if (SfProtectTimeoutHook)
+            SfProtectTimeoutHook();
+        SfProtectFired = 1;
+        tc[34] = (uint32_t)EGSDeviceProtectReturn;
+        tc[33] = SfProtectSavedRa;
+    }
+    if (SfSystemTickEnable == 1)
+        sfSystemTick++;
+    cb = sf_counter_list;
+    if (cb != NULL && sf_counter_lock != 1) {
+        sf_counter_lock = 1;
+        do {
+            next = cb->next;
+            if (cb->count == 1) {
+                cb->count = cb->period;
+                cb->fn();
+            } else {
+                cb->count--;
+            }
+            cb = next;
+        } while (cb != NULL);
+        sf_counter_lock = 0;
+    }
+}
+#endif

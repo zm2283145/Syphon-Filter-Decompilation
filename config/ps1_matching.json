@@ -12772,6 +12772,44 @@
         "--dont-force-G0",
         "--absolute-externs=gObjPlayer,gPlayerFlashlight"
       ]
+    },
+    {
+      "name": "EGSDisplaySubdividePolys",
+      "address": "0x800C964C",
+      "size": 200,
+      "prototype": "0x800CD3AC",
+      "target_sha256": "1b356221a7156ba24e3ada3db687d410115eb20048c03a466ec4ed0087b14721",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=GsOUT_PACKET_P,SfSubdividePacketTag,SfStreamFlags"
+      ]
+    },
+    {
+      "name": "EmergencyPrintNum",
+      "address": "0x800D86E4",
+      "size": 252,
+      "prototype": "0x800D1F2C",
+      "target_sha256": "f25074dfd206a5db153f5fc64ea10a24a2ce85b513cc9c9f9e316777fd36f846",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfEmergencyHexFormat"
+      ]
+    },
+    {
+      "name": "ServiceCallbacks",
+      "address": "0x800D87E0",
+      "size": 284,
+      "prototype": "0x800D2028",
+      "target_sha256": "7011bb8f2e7f6beedf6328c1bc92f8ef2f13e7c0760159d9a1472429853043e6",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -13659,7 +13697,7 @@
       "address": "0x800d87e0",
       "prototype": "0x800d2028",
       "original_prototype_name": "ServiceCallbacks",
-      "status": "Address-only code label; no callable signature or callee C claim."
+      "status": "Address-only code label kept as an alias of the matched ServiceCallbacks; no additional function credit."
     },
     {
       "name": "CdInit",
@@ -15043,6 +15081,14 @@
     {
       "name": "sub_8008C720",
       "address": "0x8008C720"
+    },
+    {
+      "name": "iSubdivideLoop",
+      "address": "0x800C956C"
+    },
+    {
+      "name": "DrawPrim",
+      "address": "0x800E5598"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -21634,6 +21680,96 @@
       "size": 48,
       "identity_evidence": "Authored name; point-source light record passed to EGSDisplayPointSourceOn/Off by iPlayerFlashlightChangeState",
       "inferred_type": "Authored access view only; size follows the 48-byte point-source records SfGrenadeLauncherLight and SfFireLight; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfSubdividePacketTag",
+      "address": "0x801164F0",
+      "size": 8,
+      "identity_evidence": "Authored name; the \"SDPKFL\" string passed to sprintf by EGSDisplaySubdividePolys",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfSubdividePacketsB",
+      "address": "0x80141E30",
+      "size": 18432,
+      "identity_evidence": "Authored name; second subdivision packet buffer chosen by EGSDisplaySubdividePolys (18224-byte limit)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfEmergencyDigitUV",
+      "address": "0x8010E1AC",
+      "size": 20,
+      "access_width": 1,
+      "identity_evidence": "Authored name; u/v byte pairs for the digits 0-9 read by EmergencyPrintNum",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfEmergencyLetterUV",
+      "address": "0x8010E1C0",
+      "size": 12,
+      "access_width": 1,
+      "identity_evidence": "Authored name; u/v byte pairs for the letters A-F read by EmergencyPrintNum",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfEmergencyHexFormat",
+      "address": "0x801165C0",
+      "size": 8,
+      "identity_evidence": "Authored name; sprintf format used by EmergencyPrintNum",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfProtectStartTick",
+      "address": "0x801165A8",
+      "size": 4,
+      "identity_evidence": "Authored name; tick saved by EGSDeviceProtectedCall and tested by the ServiceCallbacks watchdog",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfProtectSavedRa",
+      "address": "0x801165B0",
+      "size": 4,
+      "identity_evidence": "Authored name; return address saved by EGSDeviceProtectedCall and restored into the interrupted thread by ServiceCallbacks",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfProtectTimeoutHook",
+      "address": "0x801165B4",
+      "size": 4,
+      "identity_evidence": "Authored name; optional hook (EGSDeviceProtectedCall a2) run by ServiceCallbacks on timeout",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfProtectFired",
+      "address": "0x801165BA",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored name; set by ServiceCallbacks on timeout and cleared by EGSDeviceProtectReturn",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfSystemTickEnable",
+      "address": "0x80116570",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored name; ServiceCallbacks advances the system tick while this byte is 1",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_8011649C",
+      "address": "0x8011649C",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored address view; overflow flag tested by EGSDisplaySubdividePolys before reporting through sprintf",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_801164A0",
+      "address": "0x801164A0",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored address view; subdivision packet end written by EGSDisplaySubdividePolys",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

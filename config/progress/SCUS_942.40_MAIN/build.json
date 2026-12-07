@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "66d7466f57fec40ce3b06070cd8f771b4ef6d1d68f145cc7e27ef8efa19ce7fa",
+  "source_digest": "8cc55f22fd88c1c28f56015d5480aa207ba57bffd062c115693e95675531dd6e",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -18567,12 +18567,59 @@
       "compiled_size": 232,
       "compiled_sha256": "76db3dd8230b741bef120e8e0cb38f7dc72ab911cd6e4063558512501e90cad8",
       "exact": true
+    },
+    {
+      "name": "EGSDisplaySubdividePolys",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=GsOUT_PACKET_P,SfSubdividePacketTag,SfStreamFlags"
+      ],
+      "address": "0x800C964C",
+      "target_size": 200,
+      "compiled_size": 200,
+      "compiled_sha256": "1b356221a7156ba24e3ada3db687d410115eb20048c03a466ec4ed0087b14721",
+      "exact": true
+    },
+    {
+      "name": "EmergencyPrintNum",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfEmergencyHexFormat"
+      ],
+      "address": "0x800D86E4",
+      "target_size": 252,
+      "compiled_size": 252,
+      "compiled_sha256": "f25074dfd206a5db153f5fc64ea10a24a2ce85b513cc9c9f9e316777fd36f846",
+      "exact": true
+    },
+    {
+      "name": "ServiceCallbacks",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800D87E0",
+      "target_size": 284,
+      "compiled_size": 284,
+      "compiled_sha256": "7011bb8f2e7f6beedf6328c1bc92f8ef2f13e7c0760159d9a1472429853043e6",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "66d7466f57fec40ce3b06070cd8f771b4ef6d1d68f145cc7e27ef8efa19ce7fa",
+    "source_digest": "8cc55f22fd88c1c28f56015d5480aa207ba57bffd062c115693e95675531dd6e",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
