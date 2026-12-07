@@ -6828,3 +6828,412 @@ void sub_8001ABE4(uint8_t *springPtr)
     s->value.vz += step.vz;
 }
 #endif
+
+/* 0x8007E6CC: SfAnimateGobjRecoilSlot (authored name already used by existing callers; counterpart is an unnamed static in the prototype (UnfilteredSyphon animate.c func_8007D6CC; the counterpart target list mislabels it AnimateInit)). Starts a recoil animation slot for a game object: finds the object's slot (or a free one) among the seven 96-byte SfAnimateSlots entries and initialises its aim and recoil state, as the prototype's unnamed animate.c helper does. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t SfAnimateGobjRecoilSlot(void *gobj, uint8_t *mode)
+{
+    typedef struct SfAnimSlot {
+        uint8_t opaque00;
+        uint8_t active;
+        uint8_t opaque02[2];
+        void *gobj;
+        uint8_t mode;
+        uint8_t opaque09[3];
+        int32_t aimRequest;
+        uint8_t aimArg;
+        uint8_t opaque11[47];
+        uint8_t recoil;
+        uint8_t opaque41[3];
+        int32_t recoilTime;
+        uint8_t hit;
+        uint8_t opaque49[3];
+        int32_t hitTime;
+        uint8_t opaque50[16];
+    } SfAnimSlot;
+    extern SfAnimSlot SfAnimateSlots[7];
+    int32_t i;
+    uint8_t m;
+
+    if (gobj == 0) {
+        return -1;
+    }
+    for (i = 0; i < 7; i++) {
+        if (gobj == SfAnimateSlots[i].gobj && SfAnimateSlots[i].active) {
+            if (SfAnimateSlots[i].mode == 1) {
+                if (*mode == 0) {
+                    SfAnimateSlots[i].mode = *mode;
+                    SfAnimateSlots[i].recoilTime = 0;
+                    SfAnimateSlots[i].hitTime = 0;
+                }
+                return i;
+            }
+            *mode = SfAnimateSlots[i].mode;
+            return i;
+        }
+    }
+    for (i = 0; i < 7; i++) {
+        if (!SfAnimateSlots[i].active) {
+            break;
+        }
+    }
+    if (i >= 7) {
+        return -1;
+    }
+    SfAnimateSlots[i].active = 1;
+    SfAnimateSlots[i].gobj = gobj;
+    m = *mode;
+    SfAnimateSlots[i].aimRequest = 0;
+    SfAnimateSlots[i].aimArg = 1;
+    SfAnimateSlots[i].recoil = 0;
+    SfAnimateSlots[i].recoilTime = 0;
+    SfAnimateSlots[i].hit = 0;
+    SfAnimateSlots[i].hitTime = 0;
+    SfAnimateSlots[i].mode = m;
+    return i;
+}
+#endif
+
+/* 0x800297A8: SfCASApply_800297A8 (authored name already used by existing callers; counterpart is an unnamed static in the prototype (UnfilteredSyphon cas.c func_8002AC1C)). Applies a CAS (camera/action sequence) entry: starts the sequence through sub_800284C8 and posts the resulting system message (SysPostMessage with a byte message id). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void SfCASApply_800297A8(uint8_t *rtPtr, void *queue)
+{
+    typedef struct SfCASSlots {
+        int32_t current;
+        int32_t action[3];
+        int32_t state[3];
+        int32_t set[3];
+        uint8_t req[3][2];
+        uint8_t opaque2e[2];
+        int32_t sub[3];
+    } SfCASSlots;
+    typedef struct SfCASAnimSet {
+        uint8_t opaque00[28];
+        void (*onDone)(int16_t id, int32_t set);
+        int32_t doneMsg;
+        uint8_t opaque24[8];
+    } SfCASAnimSet;
+    typedef struct SfCASAction {
+        uint8_t opaque00[20];
+        uint8_t doneCall;
+        uint8_t donePost;
+        uint8_t opaque16[10];
+    } SfCASAction;
+    typedef struct SfCASQueueHead {
+        uint8_t opaque00[8];
+        SfCASSlots slots;
+    } SfCASQueueHead;
+    typedef struct SfCASState {
+        uint8_t opaque00[12];
+        SfCASQueueHead *queue;
+        SfCASAnimSet *animSets;
+        SfCASAction *actionTable;
+    } SfCASState;
+    typedef struct SfCASRuntime {
+        uint8_t opaque00[2];
+        int16_t id;
+        uint8_t opaque04[12];
+        SfCASState *cas;
+    } SfCASRuntime;
+    extern void sfCASStartSequence(SfCASRuntime *rt, SfCASAnimSet *set, uint8_t *req, int32_t sub) __asm__("sub_800284C8");
+    extern void sfCASPost(uint8_t msg, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f, int32_t g, int32_t h) __asm__("SysPostMessage");
+    SfCASRuntime *rt = (SfCASRuntime *)rtPtr;
+    SfCASSlots *t;
+    SfCASAnimSet *set;
+    SfCASAction *action;
+    int32_t idx;
+    int32_t sub;
+    int32_t i;
+
+    t = &rt->cas->queue->slots;
+    for (i = 0; i < 3; i++) {
+        if (t->state[i] == 2) {
+            idx = t->set[i];
+            sub = t->sub[i];
+            set = &rt->cas->animSets[idx];
+            action = &rt->cas->actionTable[t->action[i]];
+            t->current = i;
+            sfCASStartSequence(rt, set, t->req[i], sub);
+            if (action->doneCall && set->onDone != 0) {
+                set->onDone(rt->id, idx);
+            }
+            if (action->donePost && set->doneMsg != 0) {
+                sfCASPost(set->doneMsg, 5, rt->id, rt->id, 0, 0, 0, 0);
+            }
+            t->state[i] = 0;
+            t->action[i] = 0xFF;
+            t->set[i] = 0;
+            t->req[i][0] = 0;
+            t->req[i][1] = 0;
+            t->sub[i] = 0;
+        }
+    }
+}
+#endif
+
+/* 0x80019F24: sub_80019F24 (authored name; counterpart is an unnamed static camera helper in the prototype (UnfilteredSyphon camera.c func_800199A0)). Updates the camera's nine 324-byte move records at camera+432, stepping each active move through sub_80019A3C and sub_8001A0A4. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+uint8_t sub_80019F24(uint8_t *cameraPtr)
+{
+    typedef struct SfCamMoveVec3 {
+        int32_t x;
+        int32_t y;
+        int32_t z;
+    } SfCamMoveVec3;
+    typedef struct SfCamMoveRange {
+        int32_t w[4];
+    } SfCamMoveRange;
+    typedef struct SfCameraMove {
+        uint8_t active;
+        uint8_t opaque01[3];
+        int32_t type;
+        uint8_t opaque08[52];
+        SfCamMoveVec3 value;
+        uint8_t opaque48[4];
+        SfCamMoveVec3 target;
+        uint8_t opaque58[4];
+        uint8_t motion[48];
+        int32_t changed[3];
+        uint8_t opaque98[4];
+        SfCamMoveRange min;
+        SfCamMoveRange max;
+        SfCamMoveRange nextMin;
+        SfCamMoveRange nextMax;
+        uint8_t limit[12];
+        uint8_t opaqueE8[36];
+        uint8_t nextLimit[12];
+        uint8_t opaque118[44];
+    } SfCameraMove;
+    typedef struct SfCameraMoves {
+        uint8_t opaque000[432];
+        SfCameraMove move[9];
+    } SfCameraMoves;
+    extern void sfCameraMoveMotion(uint8_t *motion, SfCamMoveVec3 *value, int32_t full) __asm__("sub_80019A3C");
+    extern void sfCameraMoveStep(SfCameraMove *move) __asm__("sub_8001A0A4");
+    SfCameraMoves *cam = (SfCameraMoves *)cameraPtr;
+    uint8_t ret = 1;
+    int32_t i;
+    SfCameraMove *move;
+    int32_t full;
+
+    for (i = 0; i < 9; i++) {
+        move = &cam->move[i];
+        if (move != 0 && move->active == 1) {
+            full = move->type != 0;
+            sfCameraMoveMotion(move->motion, &move->value, full);
+            sfCameraMoveStep(move);
+            if (!full) {
+                if (move->changed[0] == 0) {
+                    move->value.x = move->target.x;
+                } else {
+                    move->changed[0] = 0;
+                }
+            } else {
+                if (move->changed[0] == 0) {
+                    move->value.x = move->target.x;
+                } else {
+                    move->changed[0] = 0;
+                }
+                if (move->changed[1] == 0) {
+                    move->value.y = move->target.y;
+                } else {
+                    move->changed[1] = 0;
+                }
+                if (move->changed[2] == 0) {
+                    move->value.z = move->target.z;
+                } else {
+                    move->changed[2] = 0;
+                }
+            }
+            move->min = move->nextMin;
+            move->max = move->nextMax;
+            EGSMiscMemcpy(move->limit, move->nextLimit, 12);
+        }
+    }
+    return ret;
+}
+#endif
+
+/* 0x8008798C: sub_8008798C (authored name; counterpart is an unnamed static text helper in the prototype (UnfilteredSyphon text.c func_80086710)). Looks up a controller-button icon glyph for a text escape code ('c'/'o', 'sq'/'se'/'st', 'x', 't', 'l1'/'l2', 'r1'/'r2') in the SfTextIconGlyphs u/v/width triples, fills the character's width, height 8 and texture u/v, and returns the advance (width + 2), or 0 for an unknown code. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_8008798C(uint8_t *str, uint8_t *chPtr)
+{
+    typedef struct SfTextIconChar {
+        uint8_t opaque00[8];
+        int16_t w;
+        int16_t h;
+        uint8_t opaque0c[2];
+        uint8_t u;
+        uint8_t v;
+    } SfTextIconChar;
+    extern uint8_t SfTextIconGlyphs[];
+    SfTextIconChar *ch = (SfTextIconChar *)chPtr;
+    uint8_t *glyph;
+    uint8_t u;
+    uint8_t v;
+    uint8_t w;
+
+    glyph = 0;
+    switch (str[0]) {
+    case 'c':
+    case 'o':
+        glyph = SfTextIconGlyphs + 15;
+        break;
+    case 's':
+        switch (str[1]) {
+        case 'q':
+            glyph = SfTextIconGlyphs + 21;
+            break;
+        case 'e':
+            glyph = SfTextIconGlyphs + 24;
+            break;
+        case 't':
+            glyph = SfTextIconGlyphs + 33;
+            break;
+        }
+        break;
+    case 'x':
+        glyph = SfTextIconGlyphs + 18;
+        break;
+    case 't':
+        glyph = SfTextIconGlyphs + 12;
+        break;
+    case 'l':
+        switch (str[1]) {
+        case '1':
+            glyph = SfTextIconGlyphs + 6;
+            break;
+        case '2':
+            glyph = SfTextIconGlyphs;
+            break;
+        }
+        break;
+    case 'r':
+        switch (str[1]) {
+        case '1':
+            glyph = SfTextIconGlyphs + 9;
+            break;
+        case '2':
+            glyph = SfTextIconGlyphs + 3;
+            break;
+        }
+        break;
+    }
+    if (glyph != 0) {
+        w = glyph[2];
+        u = glyph[0];
+        v = glyph[1];
+        ch->w = w;
+        ch->h = 8;
+        ch->u = u;
+        ch->v = v;
+        return w + 2;
+    }
+    return 0;
+}
+#endif
+
+/* 0x800835C8: sub_800835C8 (authored name; counterpart is an unnamed static text helper in the prototype (UnfilteredSyphon text.c func_80082CE8)). Re-aligns a text string's 44-byte characters line by line: for each run of increasing x, shifts the run so it is right-aligned (flag 0x40), centred (flag 8) or left-aligned to the string's x offset. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_800835C8(uint8_t *string)
+{
+    typedef struct SfTextChar {
+        uint8_t opaque00[4];
+        int16_t x;
+        uint8_t opaque06[2];
+        uint16_t w;
+        uint8_t opaque0a[34];
+    } SfTextChar;
+    typedef struct SfTextString {
+        SfTextChar *chars;
+        uint8_t opaque04[8];
+        uint16_t length;
+        int16_t xOffset;
+        uint8_t opaque10[4];
+        uint8_t flags;
+    } SfTextString;
+    SfTextString *text = (SfTextString *)string;
+    SfTextChar *start = text->chars;
+    SfTextChar *end;
+    int32_t offset;
+
+    for (end = start; start < &text->chars[text->length]; end++) {
+        while (end[1].x > end->x && end < &text->chars[text->length - 1]) {
+            end++;
+        }
+        if (text->flags & 0x40) {
+            offset = text->xOffset - (end->x + end->w);
+        } else if (text->flags & 8) {
+            offset = text->xOffset - (((end->x + end->w) - start->x) / 2 + start->x);
+        } else {
+            offset = text->xOffset - start->x;
+        }
+        if (offset != 0) {
+            for (; start <= end; start++) {
+                start->x += offset;
+            }
+        } else {
+            start = end + 1;
+        }
+    }
+}
+#endif
+
+/* 0x8001E710: sub_8001E710 (authored name; counterpart is an unnamed static game-camera helper in the prototype (UnfilteredSyphon gamecam.c func_8001E5D8)). Computes a camera look target 0x2C0 units ahead of the camera position along its angle (EGSGeometry_VectorRotateYXZ), stores it with the SfGameCamTargetScale vector in the camera, clears the look flag and selects camera move 2 (CameraAccessMoveInfo); returns 1. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_8001E710(int32_t *out)
+{
+    typedef struct SfGcuVec {
+        int32_t vx;
+        int32_t vy;
+        int32_t vz;
+        int32_t pad;
+    } SfGcuVec;
+    typedef struct SfGcuCam {
+        uint8_t opaque000[436];
+        int32_t posMode;
+        uint8_t opaque1b8[52];
+        SfGcuVec posTarget;
+        uint8_t opaque1fc[1872];
+        int32_t angleMode;
+        uint8_t opaque950[4];
+        SfGcuVec angleValue;
+        uint8_t opaque964[952];
+        SfGcuVec lookTarget;
+        uint8_t opaqued2c[4];
+        SfGcuVec lookScale;
+        uint8_t lookActive;
+    } SfGcuCam;
+    extern SfGcuCam *sfGcuCamera __asm__("gCamera");
+    extern SfGcuVec SfGameCamTargetScale;
+    SfGcuVec *result = (SfGcuVec *)out;
+    SfGcuVec pos;
+    SfGcuVec angle;
+    SfGcuVec off;
+    SfGcuVec scale;
+
+    scale = SfGameCamTargetScale;
+    if (sfGcuCamera->angleMode == 0) {
+        angle.vx = sfGcuCamera->angleValue.vx;
+    } else {
+        angle = sfGcuCamera->angleValue;
+    }
+    off.vx = 0;
+    off.vy = 0;
+    off.vz = 0x2C0;
+    EGSGeometry_VectorRotateYXZ(&off.vx, &angle.vx, &off.vx);
+    if (sfGcuCamera->posMode == 0) {
+        pos.vx = sfGcuCamera->posTarget.vx;
+    } else {
+        pos = sfGcuCamera->posTarget;
+    }
+    result->vx = pos.vx + off.vx;
+    result->vy = pos.vy + off.vy;
+    result->vz = pos.vz + off.vz;
+    sfGcuCamera->lookTarget = *result;
+    sfGcuCamera->lookScale = scale;
+    sfGcuCamera->lookActive = 0;
+    CameraAccessMoveInfo((SfCamera *)sfGcuCamera, 1, 2, 1);
+    return 1;
+}
+#endif

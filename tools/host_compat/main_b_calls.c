@@ -1169,3 +1169,17 @@ int32_t SfCameraAccessInfo(int32_t frame, uint8_t *info, int32_t access, uint8_t
     args[3] = (uint32_t)(uintptr_t)current;
     return (int32_t)sf_draft_call(0x80019768u, 4u, args);
 }
+int32_t SfAnimateGobjRecoilSlot(void * a0, uint8_t * a1)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    return (int32_t)(uintptr_t)sf_draft_call(0x8007E6CCu, 2u, args);
+}
+void SfCASApply_800297A8(void * a0, void * a1)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    (void)sf_draft_call(0x800297A8u, 2u, args);
+}
