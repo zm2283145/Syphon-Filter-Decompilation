@@ -446,16 +446,6 @@ int32_t sub_8007E314(uint8_t mode)
     args[0] = (uint32_t)mode;
     return (int32_t)sf_draft_call(0x8007E314u, 1u, args);
 }
-void DamageGOBJ(int32_t attacker, int32_t damage, int32_t id, int32_t kind, int32_t type)
-{
-    uint32_t args[5];
-    args[0] = (uint32_t)attacker;
-    args[1] = (uint32_t)damage;
-    args[2] = (uint32_t)id;
-    args[3] = (uint32_t)kind;
-    args[4] = (uint32_t)type;
-    (void)sf_draft_call(0x80069CB0u, 5u, args);
-}
 void TargetAcquire(void *gobj, int32_t mode)
 {
     uint32_t args[2];

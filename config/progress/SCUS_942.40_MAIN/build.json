@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "000463606328fb38c52029b492180b252948aed1eab2cce5b98de3222e150223",
+  "source_digest": "c263cc1dc700290929434c5a7e3611b8e7b17d0c66bf7d6eaf64b169e7e77127",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -19642,12 +19642,77 @@
       "compiled_size": 836,
       "compiled_sha256": "2881b61f55e0cf005c206add66b640afcb9e4374bb9b529393fdfb2e821f2cd0",
       "exact": true
+    },
+    {
+      "name": "DamageGOBJ",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerOffset,gCurrentWeapon,SfByte_801168D1,mLosOverride,gSysInfo"
+      ],
+      "address": "0x80069CB0",
+      "target_size": 976,
+      "compiled_size": 976,
+      "compiled_sha256": "9f1e79b2ecd07cdc83fd580df7e4b56089c6ffb27f52141b53e674fa5e9d1581",
+      "exact": true
+    },
+    {
+      "name": "WeaponSubRound",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerOffset,gWeaponInfo,gWeaponState"
+      ],
+      "address": "0x80046584",
+      "target_size": 1076,
+      "compiled_size": 1076,
+      "compiled_sha256": "0096487bfe65678cd5ca4b8bb1677ea820a2882292342a5f2e217f883bf47676",
+      "exact": true
+    },
+    {
+      "name": "NPCGetMoveMode",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gObjPlayer,gSysInfo,SfNpcViewOrigin,pcPos"
+      ],
+      "address": "0x8005A694",
+      "target_size": 1148,
+      "compiled_size": 1148,
+      "compiled_sha256": "09bfe10af717e2a6212943df47849f243b8c0b34992679c0596fcc9d444562f7",
+      "exact": true
+    },
+    {
+      "name": "NPCDoDamage",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerOffset,gObjPlayer,gSysInfo,gLevelGameObjCount,SfNpcViewOrigin"
+      ],
+      "address": "0x80061410",
+      "target_size": 1124,
+      "compiled_size": 1124,
+      "compiled_sha256": "b065a9730d304ee55a2b65c83273cee4f560555f17fa4a3651ffec783a009b69",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "000463606328fb38c52029b492180b252948aed1eab2cce5b98de3222e150223",
+    "source_digest": "c263cc1dc700290929434c5a7e3611b8e7b17d0c66bf7d6eaf64b169e7e77127",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

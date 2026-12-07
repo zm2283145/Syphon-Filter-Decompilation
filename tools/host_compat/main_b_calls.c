@@ -1095,3 +1095,14 @@ int32_t ParticleDamageDelay(int32_t a0, int32_t * a1)
     args[1] = (uint32_t)(uintptr_t)a1;
     return (int32_t)(uintptr_t)sf_draft_call(0x8004CD24u, 2u, args);
 }
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+void DamageGOBJ(int32_t attacker, int32_t damage, int32_t id, int32_t kind, int32_t type)
+{
+    uint32_t args[5];
+    args[0] = (uint32_t)attacker;
+    args[1] = (uint32_t)damage;
+    args[2] = (uint32_t)id;
+    args[3] = (uint32_t)kind;
+    args[4] = (uint32_t)type;
+    (void)sf_draft_call(0x80069CB0u, 5u, args);
+}

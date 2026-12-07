@@ -2996,3 +2996,432 @@ retry:
     sfSisFinish();
 }
 #endif
+
+/* 0x80069CB0: DamageGOBJ (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Applies damage to a game object: resolves the attacker and target records, handles invulnerability, armour and the level-specific overrides, updates health, notifies the overlay handler bound at 0x80146A5C and dispatches the death or damaged messages. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void DamageGOBJ(int16_t from, int16_t by, int16_t to, int16_t amount, int16_t type)
+{
+    typedef struct SfDgHealth { int16_t h0; int16_t h2; int16_t from; int16_t h6; int16_t health; int16_t by; int16_t amount; int16_t type; } SfDgHealth;
+    typedef struct SfDgAim { int16_t targetId; int16_t pad[49]; int32_t targetPos[4]; int32_t aimPos[3]; } SfDgAim;
+    typedef struct SfDgTune { int32_t pad[8]; int32_t flags; } SfDgTune;
+    typedef struct SfDgGobj {
+        int16_t h0; int16_t id; int32_t w4; int32_t w8; int32_t w12;
+        void *cas; SfDgAim *aim; SfDgHealth *health; SfDgTune *tune;
+        uint8_t b32; uint8_t b33; uint8_t kind; uint8_t b35;
+    } SfDgGobj;
+    typedef struct SfDgInfo { int32_t model; int32_t pad[8]; uint8_t att; uint8_t pad37[15]; SfDgGobj *gobj; int32_t rest[5]; } SfDgInfo;
+    typedef struct SfDgLos { int32_t pos[3]; int32_t active; } SfDgLos;
+    extern SfDgInfo *sfDgInfos __asm__("gameObjectsInfo");
+    extern int16_t *sfDgModels __asm__("gameObjectsModelInfo");
+    extern int32_t sfDgPlayer __asm__("gPlayerOffset");
+    extern int32_t sfDgWeapon __asm__("gCurrentWeapon");
+    extern uint8_t SfByte_801168D1;
+    extern SfDgLos mLosOverride;
+    extern int16_t sfDgLevel __asm__("gSysInfo");
+    extern void sfDgGrenade(int32_t from, int32_t *pos) __asm__("ParticleGrenadeLauncher");
+    extern void sfDgCasRequest(int32_t id, int32_t action) __asm__("CASRequestAction");
+    extern void sfDgCas(int32_t id, int32_t action) __asm__("DamageGobjCAS");
+    extern void sfDgLevelHook(SfDgGobj *gobj) __asm__("SfOvlEntry_80146A5C");
+    SfDgGobj *target;
+    SfDgGobj *attacker;
+    int32_t weapon;
+    int32_t *pos;
+    uint8_t special;
+    int16_t scaled;
+
+#define SF_DG_REC(g) ((uint8_t *)sfDgInfos + (g)->id * 76)
+#define SF_DG_ATT(r) ((r)[36] != 0 ? (r)[36] \
+    : ((*(uint32_t *)((r) + 36) & 0x3000) == 0x1000 ? 19 \
+    : ((*(uint32_t *)((r) + 36) & 0x3000) == 0x2000 ? 20 : 0)))
+    if (from != -1) {
+        if (sfDgInfos[from].gobj->id != sfDgPlayer) {
+            weapon = SF_DG_ATT(SF_DG_REC(sfDgInfos[from].gobj));
+        } else {
+            weapon = sfDgWeapon;
+        }
+    } else {
+        weapon = -1;
+    }
+#undef SF_DG_REC
+#undef SF_DG_ATT
+    target = sfDgInfos[to].gobj;
+    if (from != -1) {
+        attacker = sfDgInfos[from].gobj;
+    } else {
+        attacker = 0;
+    }
+    if (from == sfDgPlayer && SfByte_801168D1 != 0) {
+        if (to == from) {
+            return;
+        }
+        scaled = amount * 10;
+        if (amount < scaled) {
+            amount = scaled;
+        } else {
+            amount = 32767;
+        }
+    }
+    if (target->kind == 2 && target->tune != 0 && !(target->tune->flags & 0x200)) {
+        return;
+    }
+    if (type != 2194 && weapon == 16) {
+        if (to == attacker->aim->targetId) {
+            if (to == sfDgPlayer && mLosOverride.active != 0) {
+                pos = mLosOverride.pos;
+            } else {
+                pos = attacker->aim->targetPos;
+            }
+        } else {
+            pos = attacker->aim->aimPos;
+        }
+        sfDgGrenade(from, pos);
+        return;
+    }
+    if (by != sfDgPlayer && to != 666 && sfDgModels[sfDgInfos[to].model * 10] == 46) {
+        return;
+    }
+    special = 0;
+    if (sfDgLevel == 4 && target->health->health == 32767) {
+        special = target->cas != 0;
+    }
+    target->health->from = from;
+    target->health->by = by;
+    target->health->amount = (from != -1 && (target->b32 & 0x10)) ? 0 : amount;
+    target->health->type = type;
+    if (target->cas != 0 && target->health->health > 0 && !special) {
+        sfDgCasRequest(to, 14);
+    } else {
+        sfDgCas(to, 14);
+        if (special) {
+            sfDgLevelHook(target);
+        }
+    }
+}
+#endif
+
+/* 0x80046584: WeaponSubRound (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Consumes one round from the firing object's current weapon: decrements the loaded count (or reserve for clipless weapons), runs the inlined fired callback, starts the reload when the clip empties and refreshes the weapon display for the player. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void WeaponSubRound(void *gobj_view)
+{
+    typedef struct SfWsInfo { uint8_t pad0[9]; uint8_t clipSize; uint8_t pad10[2]; uint32_t clipShift : 3; uint32_t bits3 : 13; int8_t fireSong; int8_t npcFireSnd; int16_t npcAlertSnd; uint8_t pad18[14]; } SfWsInfo;
+    typedef struct SfWsState { uint16_t reserve; uint16_t loaded; } SfWsState;
+    typedef struct SfWsNpc { uint8_t pad0[56]; int16_t burst; int16_t pad58; int32_t reloadAction; uint8_t pad64[13]; int8_t sndVariant; uint8_t pad78[7]; uint8_t reloadTimer; } SfWsNpc;
+    typedef struct SfWsAnim { uint8_t pad0[60]; int32_t state; } SfWsAnim;
+    typedef struct SfWsModel { uint8_t pad0[408]; SfWsAnim *anim; } SfWsModel;
+    typedef struct SfWsCas { uint32_t flags; uint32_t w4; uint8_t active; } SfWsCas;
+    typedef struct SfWsGobj { int16_t h0; int16_t id; int32_t w4; int32_t w8; SfWsModel *model; SfWsCas *cas; int32_t w20; int32_t w24; SfWsNpc *npc; } SfWsGobj;
+    extern SfWsInfo gWeaponInfo[];
+    extern SfWsState gWeaponState[];
+    extern int32_t gCurrentWeapon;
+    extern int32_t gPlayerOffset;
+    extern uint8_t *sfWsInfos __asm__("gameObjectsInfo");
+    extern void *SfWeaponFiredCallback;
+    extern void SysPlaySong(int32_t type, int32_t song, void *source, int32_t variant);
+    extern void SysPlayWpnSnd(int32_t type, int32_t song, void *source, int32_t variant);
+    extern void NPCSoundGobj(int32_t type, int32_t id, void *position, int32_t value);
+    extern int32_t WeaponReload(int32_t weapon);
+    extern void CASRequestAction(int32_t id, int32_t action);
+    extern void WeaponPlayReloadSndCASAnimCB(int32_t id, int32_t action, int32_t arg);
+    extern void InterfaceWeaponDisplayUpdate(void);
+    SfWsGobj *gobj = (SfWsGobj *)gobj_view;
+    int32_t weapon;
+    uint8_t reload;
+    int32_t snd;
+    SfWsState *state;
+    auto inline void sfWsFired(int32_t first, int32_t second);
+    inline void sfWsFired(int32_t first, int32_t second)
+    {
+        if (SfWeaponFiredCallback != 0)
+            ((void (*)(int16_t, int16_t))SfWeaponFiredCallback)(first, second);
+    }
+
+
+    if (gobj->id != gPlayerOffset) {
+#define SF_WS_REC (sfWsInfos + gobj->id * 76)
+        weapon = SF_WS_REC[36] != 0 ? SF_WS_REC[36]
+            : ((*(uint32_t *)(SF_WS_REC + 36) & 0x3000) == 0x1000 ? 19
+            : ((*(uint32_t *)(SF_WS_REC + 36) & 0x3000) == 0x2000 ? 20 : 0));
+#undef SF_WS_REC
+        snd = gWeaponInfo[weapon].npcFireSnd;
+        if (snd == -2) {
+            SysPlaySong(1, gWeaponInfo[weapon].fireSong, gobj, 0);
+        } else if (snd >= 0) {
+            SysPlayWpnSnd(1, snd, gobj, gobj->npc->sndVariant);
+        }
+        sfWsFired(gobj->id, weapon);
+        if (gWeaponInfo[weapon].clipShift) {
+            gobj->npc->burst--;
+            if ((gWeaponInfo[weapon].clipShift) && gobj->npc->burst == 0) {
+                gobj->npc->burst = gWeaponInfo[weapon].clipSize;
+                reload = 1;
+            } else {
+                reload = 0;
+            }
+        } else {
+            reload = 1;
+        }
+        if (gobj->cas != 0 && reload) {
+            if ((uint32_t)(weapon - 6) >= 2 && weapon != 16) {
+                gobj->npc->reloadAction = 62;
+            } else {
+                gobj->npc->reloadAction = 85;
+            }
+            gobj->npc->reloadTimer = 20;
+            if (gobj->model->anim->state == 5) {
+                CASRequestAction(gobj->id, 5);
+            }
+            CASRequestAction(gobj->id, gobj->npc->reloadAction);
+        }
+    } else {
+        state = &gWeaponState[gCurrentWeapon];
+        if (state->loaded != 0) {
+            if (gCurrentWeapon != 14) {
+                state->loaded--;
+            }
+            if (gWeaponInfo[gCurrentWeapon].fireSong >= 0) {
+                SysPlaySong(1, gWeaponInfo[gCurrentWeapon].fireSong, gobj, 0);
+                if ((uint32_t)(gCurrentWeapon - 19) >= 2) {
+                    NPCSoundGobj(0, gPlayerOffset, 0, gWeaponInfo[gCurrentWeapon].npcAlertSnd);
+                    sfWsFired(gPlayerOffset, gCurrentWeapon);
+                }
+            }
+        }
+        if (gobj->cas->active != 8) {
+            if (!(gWeaponInfo[gCurrentWeapon].clipShift) || (state->loaded == 0 && state->reserve != 0)) {
+                if ((uint32_t)(gCurrentWeapon - 6) >= 2 && gCurrentWeapon != 16) {
+                    if ((uint8_t)WeaponReload(gCurrentWeapon)) {
+                        if (gobj->model->anim->state == 5) {
+                            CASRequestAction(gobj->id, 5);
+                        }
+                        CASRequestAction(gobj->id, 62);
+                    }
+                } else if (!(gobj->cas->flags & 0xC)) {
+                    if (gobj->model->anim->state == 5) {
+                        CASRequestAction(gobj->id, 5);
+                    }
+                    CASRequestAction(gobj->id, 85);
+                } else if (gCurrentWeapon != 16) {
+                    WeaponPlayReloadSndCASAnimCB(gobj->id, 85, 0);
+                }
+            }
+        }
+        InterfaceWeaponDisplayUpdate();
+    }
+}
+#endif
+
+/* 0x8005A694: NPCGetMoveMode (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Chooses an NPC's movement mode (5 run, 6 walk, 7 stand/kneel) from its flags, awareness, target range and the level-13 retreat logic, requesting kneel or kneel-release as needed, and stores it in the NPC record. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+uint8_t NPCGetMoveMode(void *obj_view)
+{
+    typedef struct SfGmTarget { int16_t targetId; int16_t pad2[105]; int32_t threat; } SfGmTarget;
+    typedef struct SfGmNpc { int32_t dirX; int32_t dirY; int32_t dirZ; int32_t dirW; uint8_t pad16[16]; uint32_t flags; uint8_t pad36[8]; int16_t range; uint8_t pad46[24]; uint8_t moveMode; uint8_t nameMsgId; uint8_t awareness; } SfGmNpc;
+    typedef struct SfGmCas { uint8_t pad0[8]; uint8_t active; } SfGmCas;
+    typedef struct SfGmGobj { int16_t h0; int16_t id; int32_t w4; int32_t w8; void *pos; SfGmCas *cas; SfGmTarget *target; int32_t w24; SfGmNpc *npc; } SfGmGobj;
+    typedef struct SfGmVec { int32_t x; int32_t y; int32_t z; } SfGmVec;
+    extern uint8_t *sfGmInfos __asm__("gameObjectsInfo");
+    extern SfGmGobj *sfGmPlayer __asm__("gObjPlayer");
+    extern int16_t sfGmLevel __asm__("gSysInfo");
+    extern SfGmVec sfGmView __asm__("SfNpcViewOrigin");
+    extern SfGmVec sfGmPc __asm__("pcPos");
+    extern SfGmVec D_8011CEB8;
+    extern int32_t D_80115FF8;
+    extern uint8_t SfByte_801167C8;
+    extern uint8_t SfByte_8011691C;
+    extern int32_t sfGmFuzzy(void *a, void *b, int32_t *dist) __asm__("EGSGeometry_GetFuzzyDistancePoint2Point");
+    extern int32_t sfGmNormal(void *in, void *out) __asm__("GTEMath_VectorNormal");
+    extern int32_t npcRequestKneelRelease(uint8_t *obj);
+    extern void SysPlayXA(int32_t xa, void *obj, int32_t arg);
+    extern void CASRequestAction(int32_t id, int32_t action);
+    extern int rand(void);
+    auto inline void sfGmFlatNorm(SfGmVec *out, SfGmVec *a, SfGmVec *b);
+    auto inline void sfGmFlatNorm(SfGmVec *out, SfGmVec *a, SfGmVec *b)
+    {
+        out->x = a->x - b->x;
+        out->y = a->y - b->y;
+        out->z = a->z - b->z;
+        out->y = 0;
+        sfGmNormal(out, out);
+    }
+#define obj ((SfGmGobj *)obj_view)
+#define SF_GM_REC(i) (sfGmInfos + (i) * 76)
+#define SF_GM_NEUTRAL(r) ((r)[36] == 0 && (*(uint32_t *)((r) + 36) & 0x3000) != 0x1000 && (*(uint32_t *)((r) + 36) & 0x3000) != 0x2000)
+    SfGmNpc *npc = obj->npc;
+    uint8_t mode;
+    int32_t dist;
+    int32_t r;
+    int32_t flags;
+
+    flags = npc->flags;
+    if ((flags & 0x4000) && obj->target->targetId >= 0) {
+        mode = 6;
+    } else if ((flags & 3) || ((flags & 0x8000000) && npc->awareness != 0) || (flags & 8)) {
+        mode = 7;
+        if (sfGmLevel != 13) {
+            goto done;
+        }
+        dist = 3200;
+        if (obj->target->targetId >= 0) {
+            sfGmFuzzy(&sfGmView, (*(SfGmGobj **)(SF_GM_REC(obj->target->targetId) + 52))->pos, &dist);
+        }
+        if (SF_GM_NEUTRAL(SF_GM_REC(obj->id))
+            && (dist < 480 || (sfGmPlayer->target->threat & ~0xC000) >= 2744)) {
+            if (obj->target->targetId < 0) {
+                goto retreat;
+            }
+            D_80115FF8 = 1;
+            mode = 5;
+            if (SfByte_801167C8 == 0) {
+                r = rand();
+                if ((r & 0xF) < 13) {
+                    SysPlayXA((r & 1) | 0x120, obj, 0);
+                }
+                SfByte_801167C8 = 1;
+            }
+        } else if (obj->target->targetId < 0 || dist > 1600) {
+        retreat:
+            sfGmFlatNorm(&D_8011CEB8, &sfGmView, &sfGmPc);
+
+            if (D_8011CEB8.x * npc->dirX + D_8011CEB8.z * npc->dirZ < 0 || npc->range < 320) {
+                D_80115FF8 = -1;
+                mode = 7;
+            } else {
+                goto range;
+            }
+        } else {
+        range:
+            if (npc->range > 1600) {
+                mode = 5;
+            } else if (npc->range > 640) {
+                D_80115FF8 = 1;
+                mode = 6;
+            } else {
+                mode = 7;
+            }
+        }
+        if (SF_GM_NEUTRAL(SF_GM_REC(obj->id)) || D_80115FF8 < 0) {
+            if (D_80115FF8 > 0) {
+                if (obj->cas->active != 2 && !(npc->flags & 0x10000)) {
+                    CASRequestAction(obj->id, 10);
+                    npc->flags |= 0x10000;
+                }
+            } else if (D_80115FF8 < 0) {
+                npcRequestKneelRelease((uint8_t *)obj);
+            }
+        }
+    } else {
+        mode = 6;
+        if (npc->awareness != 0) {
+            mode = 7;
+            if (npc->range < 800 && (npc->flags & 0x2000) && npc->nameMsgId >= 80 && (obj->id & 1) && !SfByte_8011691C) {
+                mode = 6;
+            }
+        }
+    }
+done:
+    npc->moveMode = mode;
+    return mode;
+#undef SF_GM_NEUTRAL
+#undef SF_GM_REC
+#undef obj
+}
+#endif
+
+/* 0x80061410: NPCDoDamage (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Applies a hit to an NPC: scales damage by armour and hit location, raises awareness and sightings, plays the hurt XA or sound, and triggers the damaged or death handling. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void NPCDoDamage(void *obj_view)
+{
+    typedef struct SfNdHealth { int16_t h0; int16_t h2; int16_t from; int16_t armor; int16_t health; int16_t h10; int16_t h12; int16_t type; } SfNdHealth;
+    typedef struct SfNdNpc { uint8_t pad0[32]; uint32_t flags; uint8_t pad36[35]; uint8_t nameMsgId; uint8_t pad72[6]; uint8_t hitDelay; uint8_t pad79; uint8_t xaTimer; uint8_t b81; uint8_t xaState; uint8_t b83; } SfNdNpc;
+    typedef struct SfNdFrame { uint8_t pad0[20]; int32_t x; int32_t y; int32_t z; } SfNdFrame;
+    typedef struct SfNdAnim { uint8_t pad0[12]; SfNdFrame *frame; } SfNdAnim;
+    typedef struct SfNdCas { uint32_t flags; } SfNdCas;
+    typedef struct SfNdGobj { int16_t h0; int16_t id; int32_t w4; SfNdAnim *anim; int32_t w12; SfNdCas *cas; int32_t w20; SfNdHealth *health; SfNdNpc *npc; } SfNdGobj;
+    typedef struct SfNdVec { int32_t x; int32_t y; int32_t z; int32_t pad; } SfNdVec;
+    extern uint8_t *sfNdInfos __asm__("gameObjectsInfo");
+    extern int16_t *sfNdModels __asm__("gameObjectsModelInfo");
+    extern int32_t gPlayerOffset;
+    extern SfNdGobj *sfNdPlayer __asm__("gObjPlayer");
+    extern uint16_t sfNdLevel __asm__("gSysInfo");
+    extern int32_t gLevelGameObjCount;
+    extern int16_t D_8011690C;
+    extern SfNdVec SfNpcViewOrigin;
+    extern void NPCSoundGobj(int32_t type, int32_t id, void *position, int32_t value);
+    extern void NPCDamaged(int32_t npc, int32_t attacker);
+    extern void NPCRecordPlayerSighting(uint8_t *gobj);
+    extern void NPCSetAwarenessLevel(uint8_t *npc, int32_t level, int32_t mode, int32_t force);
+    extern void PickupRemoveUseMsg(int32_t id);
+    extern int32_t SysSoundIsXAPlaying(void);
+    extern void NPCPlayRandXA(void *obj, int32_t kind);
+    extern void SysPlayXA(int32_t xa, void *obj, int32_t arg);
+    extern void SysStopXA(void);
+    extern void sub_8006C328(int32_t state);
+    extern void SysPlaySong(int32_t type, int32_t song, void *source, int32_t variant);
+    extern int rand(void);
+#define obj ((SfNdGobj *)obj_view)
+    SfNdHealth *health = obj->health;
+    int32_t id = obj->id;
+    SfNdNpc *npc = obj->npc;
+    int32_t amount = health->health * 64000;
+    int32_t armor = health->armor;
+    int16_t slot;
+    int32_t xa;
+
+    if (armor < 100) {
+        armor = 100;
+    }
+    NPCSoundGobj(4, id, 0, amount / armor + 640);
+    if (obj->health->health > 0) {
+        if (sfNdLevel == 13 || sfNdLevel == 14) {
+            slot = D_8011690C;
+            if (slot >= 0 && slot < gLevelGameObjCount) {
+                NPCDamaged(obj->id, slot);
+            }
+        }
+        SfNpcViewOrigin.x = obj->anim->frame->x;
+        SfNpcViewOrigin.y = obj->anim->frame->y;
+        SfNpcViewOrigin.z = obj->anim->frame->z;
+        SfNpcViewOrigin.y = -SfNpcViewOrigin.y;
+        NPCRecordPlayerSighting((uint8_t *)obj);
+        NPCSetAwarenessLevel((uint8_t *)obj, 2, 1, 0);
+        if (npc->hitDelay == 0 && obj->health->h12 != 0) {
+            if (obj->id != 666 && sfNdModels[*(int32_t *)(sfNdInfos + obj->id * 76) * 10] == 92) {
+                PickupRemoveUseMsg(obj->id);
+            }
+            if (npc->nameMsgId > 40 && !(npc->flags & 2)) {
+                npc->nameMsgId -= 20;
+            }
+        }
+        if (!(uint8_t)SysSoundIsXAPlaying()) {
+            if (npc->xaState == 9) {
+                NPCPlayRandXA(obj, 4);
+            } else if (npc->xaTimer == 0 && npc->xaState == 2
+                && obj->health->from != gPlayerOffset && (sfNdPlayer->cas->flags & 2)) {
+                xa = !(rand() & 1) ? 326 : 338;
+                SysPlayXA(xa + (obj->id & 3), obj, 0);
+                npc->xaTimer = 255;
+            }
+        }
+        if (obj->npc->xaState >= 3 && (uint32_t)(npc->xaState - 10) >= 2) {
+            NPCPlayRandXA(obj, 0);
+        } else {
+            SysPlaySong(2, rand() % 5 + 37, obj, 0);
+        }
+    } else if ((uint8_t)SysSoundIsXAPlaying()) {
+        if ((npc->flags & 2) && npc->xaState == 12) {
+            SysStopXA();
+        } else {
+            sub_8006C328(npc->xaState);
+        }
+    } else if (npc->xaState != 3) {
+        if (obj->health->type == 18) {
+            if (npc->xaState != 9) {
+                SysPlayXA((rand() & 3) ? 151 : 150, obj, 0);
+            }
+        } else if (obj->health->type != 89) {
+            NPCPlayRandXA(obj, 1);
+        }
+    }
+#undef obj
+}
+#endif

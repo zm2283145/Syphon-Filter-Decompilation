@@ -13634,6 +13634,59 @@
         "--absolute-la",
         "--absolute-externs=D_80116028,D_80116030,D_80116038,D_80116040,D_80012174,D_80012180,SfSongHandles,SfData_8011E8C8"
       ]
+    },
+    {
+      "name": "DamageGOBJ",
+      "address": "0x80069CB0",
+      "size": 976,
+      "prototype": "0x80068EB4",
+      "target_sha256": "9f1e79b2ecd07cdc83fd580df7e4b56089c6ffb27f52141b53e674fa5e9d1581",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerOffset,gCurrentWeapon,SfByte_801168D1,mLosOverride,gSysInfo"
+      ]
+    },
+    {
+      "name": "WeaponSubRound",
+      "address": "0x80046584",
+      "size": 1076,
+      "prototype": "0x80047554",
+      "target_sha256": "0096487bfe65678cd5ca4b8bb1677ea820a2882292342a5f2e217f883bf47676",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerOffset,gWeaponInfo,gWeaponState"
+      ]
+    },
+    {
+      "name": "NPCGetMoveMode",
+      "address": "0x8005A694",
+      "size": 1148,
+      "prototype": "0x8005B920",
+      "target_sha256": "09bfe10af717e2a6212943df47849f243b8c0b34992679c0596fcc9d444562f7",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gObjPlayer,gSysInfo,SfNpcViewOrigin,pcPos"
+      ]
+    },
+    {
+      "name": "NPCDoDamage",
+      "address": "0x80061410",
+      "size": 1124,
+      "prototype": "0x80061C40",
+      "target_sha256": "b065a9730d304ee55a2b65c83273cee4f560555f17fa4a3651ffec783a009b69",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerOffset,gObjPlayer,gSysInfo,gLevelGameObjCount,SfNpcViewOrigin"
+      ]
     }
   ],
   "external_functions": [
@@ -14964,11 +15017,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "DamageGOBJ",
-      "address": "0x80069CB0",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "TargetAcquire",
       "address": "0x8003320C",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -15924,6 +15972,10 @@
     {
       "name": "NPCTryToDeactivate",
       "address": "0x8005FD4C"
+    },
+    {
+      "name": "sub_8006C328",
+      "address": "0x8006C328"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -23093,6 +23145,46 @@
       "size": 12,
       "access_width": 1,
       "identity_evidence": "Address-derived name; read-only file name string passed by SysInitSound",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfOvlEntry_80146A5C",
+      "address": "0x80146A5C",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored name; overlay code outside the main text called by DamageGOBJ with the target gobj, bound as a symbol (as SfOvlEntry_8014FD78)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "D_8011690C",
+      "address": "0x8011690C",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Address-derived name; s16 small-data slot read by NPCDoDamage on levels 13 and 14",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "D_80115FF8",
+      "address": "0x80115FF8",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Address-derived name; s32 small-data kneel request state written and tested by NPCGetMoveMode",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_801167C8",
+      "address": "0x801167C8",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored name; one-shot small-data flag guarding the retreat XA in NPCGetMoveMode",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "D_8011CEB8",
+      "address": "0x8011CEB8",
+      "size": 12,
+      "access_width": 4,
+      "identity_evidence": "Address-derived name; flattened direction vector scratch written and normalised by NPCGetMoveMode",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],
