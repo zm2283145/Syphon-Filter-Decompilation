@@ -14372,6 +14372,100 @@
         "--dont-force-G0",
         "--absolute-externs=SfGameCameraAction,SfByte_80119218,SfData_80119398"
       ]
+    },
+    {
+      "name": "sub_800287AC",
+      "address": "0x800287AC",
+      "size": 272,
+      "target_sha256": "b2b8053b9c8096ebdef84402c9f2e7ff0637f0e304a411d8379027b8e1e6c16c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "NPCInit",
+      "address": "0x80056588",
+      "size": 272,
+      "prototype": "0x80058030",
+      "target_sha256": "0a9f76d5656c1085b1fcca9749872a1658ec59555d4ec09c08e7ab24d2d9542b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=npcList,SfBytes_8011678C,gNPCLevelAlertFlag,mLosOverride,SfNpcXATable"
+      ]
+    },
+    {
+      "name": "SfCameraAccessInfo",
+      "address": "0x80019768",
+      "size": 276,
+      "target_sha256": "6867356037474c4aed65fc60f6080b9ff6599eea67882b3dcf668e544c8a22cb",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "rodata": {
+        "address": "0x80010198",
+        "size": 40,
+        "target_sha256": "07b55ffb9b3f444608f4fe6776523a51ac225a8ecf0e0f9d33fae9793acd03aa"
+      }
+    },
+    {
+      "name": "sub_8002E230",
+      "address": "0x8002E230",
+      "size": 276,
+      "target_sha256": "786aa2387c2b9239efc709a7796a9eee333bc90e0679c0c84c6905d78a8cbb42",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_8006C328",
+      "address": "0x8006C328",
+      "size": 280,
+      "target_sha256": "dfc36fb2cb51b585a34d1d297d520883f0ab831514f7f832edd9dafe5250a6e0",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfWord_80128DA0"
+      ],
+      "rodata": {
+        "address": "0x80012234",
+        "size": 48,
+        "target_sha256": "f9912a1c3842fb1d7465d8671c2fa422b1102f3eb0903a693a5050c61b18ce91"
+      }
+    },
+    {
+      "name": "sub_80091AEC",
+      "address": "0x80091AEC",
+      "size": 176,
+      "prototype": "0x8008BDA0",
+      "target_sha256": "46334e8647693da992542d153b37c42b8f2847b851d60c06cec2f7f5c72f07ca",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfoWords,gameObjectsModelInfoWords"
+      ]
+    },
+    {
+      "name": "sub_80091B9C",
+      "address": "0x80091B9C",
+      "size": 120,
+      "prototype": "0x8008BE50",
+      "target_sha256": "b9f78fe930137c462b87932a043097dbb289998369c2a50413d403dcd973045f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfWord_80116B4C,SfByte_80116B24,gPlayerOffset"
+      ]
     }
   ],
   "external_functions": [
@@ -15714,11 +15808,6 @@
       "status": "AUTHORED name: static state-change routine (prototype 0x80015A64 has no SIPHON.MAP symbol); called by SysStatePush/SysStatePop/SysSetState. Reference only, no matching credit."
     },
     {
-      "name": "SfCameraAccessInfo",
-      "address": "0x80019768",
-      "status": "AUTHORED name: static camera frame-info accessor called by CameraAccessFrameInfo/CameraAccessMoveInfo (prototype 0x800193A8 has no SIPHON.MAP symbol). Reference only, no matching credit."
-    },
-    {
       "name": "NPCSetAwarenessLevel",
       "address": "0x80059FCC",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -16371,12 +16460,6 @@
       "identity_evidence": "Authored name; retail address binding only: call target of TGTObjDispatch"
     },
     {
-      "name": "sub_8002E230",
-      "address": "0x8002E230",
-      "status": "unverified dependency",
-      "identity_evidence": "Authored name; retail address binding only: call target of TGTObjDispatch"
-    },
-    {
       "name": "sub_8002E55C",
       "address": "0x8002E55C",
       "status": "unverified dependency",
@@ -16565,10 +16648,6 @@
       "address": "0x800BF2A0"
     },
     {
-      "name": "sub_8006C328",
-      "address": "0x8006C328"
-    },
-    {
       "name": "sub_8006AE14",
       "address": "0x8006AE14"
     },
@@ -16615,6 +16694,10 @@
     {
       "name": "sub_8004FD20",
       "address": "0x8004FD20"
+    },
+    {
+      "name": "DamageKillAllPeople",
+      "address": "0x8006A398"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -24048,6 +24131,86 @@
       "size": 1,
       "access_width": 1,
       "identity_evidence": "Authored name; camera byte flag set to 1 by GameCameraResetModeToDefault. Retail addresses this byte as its own symbol (a fresh lui/sb), although it lies at +0x84 inside the authored sf_game_camera_control view",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfBytes_8011678C",
+      "address": "0x8011678C",
+      "size": 6,
+      "access_width": 1,
+      "identity_evidence": "Authored name; NPC state cleared by NPCInit (retail 0x80056588)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHalf_801167B0",
+      "address": "0x801167B0",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Authored name; NPC state cleared by NPCInit (retail 0x80056588)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHalf_801167B4",
+      "address": "0x801167B4",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Authored name; NPC state cleared by NPCInit (retail 0x80056588)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHalf_80116914",
+      "address": "0x80116914",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Authored name; NPC state cleared by NPCInit (retail 0x80056588)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_80116976",
+      "address": "0x80116976",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored name; NPC state cleared by NPCInit (retail 0x80056588)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_801167C0",
+      "address": "0x801167C0",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored name; NPC state cleared by NPCInit (retail 0x80056588)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_801167C4",
+      "address": "0x801167C4",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored name; NPC state cleared by NPCInit (retail 0x80056588)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHalf_801169BA",
+      "address": "0x801169BA",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Authored name; NPC state cleared by NPCInit (retail 0x80056588)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_80116794",
+      "address": "0x80116794",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored name; NPC state cleared by NPCInit (retail 0x80056588)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHalf_80116A06",
+      "address": "0x80116A06",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Authored name; NPC state cleared by NPCInit (retail 0x80056588)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

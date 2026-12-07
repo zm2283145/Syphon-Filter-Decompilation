@@ -512,15 +512,6 @@ void SfSysStateApply(int32_t state, int32_t push)
     args[1] = (uint32_t)push;
     (void)sf_draft_call(0x80015E80u, 2u, args);
 }
-int32_t SfCameraAccessInfo(int32_t frame, uint8_t *info, int32_t access, uint8_t *current)
-{
-    uint32_t args[4];
-    args[0] = (uint32_t)frame;
-    args[1] = (uint32_t)(uintptr_t)info;
-    args[2] = (uint32_t)access;
-    args[3] = (uint32_t)(uintptr_t)current;
-    return (int32_t)sf_draft_call(0x80019768u, 4u, args);
-}
 void TerrainStreamCallback(uint8_t *request)
 {
     uint32_t args[1];

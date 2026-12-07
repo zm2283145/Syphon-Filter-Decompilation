@@ -5984,3 +5984,366 @@ void GameCameraResetModeToDefault(uint8_t option)
     SfByte_80119218 = 1;
 }
 #endif
+
+/* 0x800287AC: sub_800287AC (authored name; counterpart is an unnamed static CAS helper in the prototype). Selects the CAS sequence for a request: among the set's sequences whose sub-index bit is enabled in the runtime CAS mask, whose action matches the request (or is unrestricted) and which are not empty placeholders, returns the sub-index of the lowest priority value (later entries win ties), or 0 when none qualifies. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_800287AC(uint8_t *runtime, uint8_t *set, uint8_t *request)
+{
+    typedef struct SfCasSequence {
+        int16_t action_00;
+        int16_t sub_02;
+        uint8_t pad04[2];
+        uint8_t actions_06[3];
+        uint8_t pad09[3];
+        uint8_t prio_0c;
+        uint8_t byte_0d;
+        uint8_t byte_0e;
+        uint8_t next_0f;
+        void *on_start_10;
+        uint8_t start_msg_14;
+        uint8_t pad15[3];
+    } SfCasSequence;
+    typedef struct SfCasRuntime {
+        uint8_t pad00[16];
+        uint32_t *cas_10;
+    } SfCasRuntime;
+    typedef struct SfCasSet {
+        uint8_t pad00[24];
+        SfCasSequence *sequences_18;
+        uint8_t pad1c[14];
+        int16_t count_2a;
+    } SfCasSet;
+    uint8_t best = 0xFF;
+    int32_t found = -1;
+    int32_t count = ((SfCasSet *)set)->count_2a;
+    int32_t i;
+
+    for (i = 0; i < count; i++) {
+        SfCasSequence *seq = &((SfCasSet *)set)->sequences_18[i];
+
+        if ((*((SfCasRuntime *)runtime)->cas_10 & (1 << seq->sub_02)) && seq->prio_0c <= best
+            && (seq->action_00 < 0 || seq->action_00 == 0 || seq->action_00 == request[1])
+            && !(seq->actions_06[0] == 0xFF && seq->actions_06[1] == 0xFF && seq->actions_06[2] == 0xFF
+                 && seq->byte_0d == 0 && seq->byte_0e == 0 && seq->next_0f == 0
+                 && seq->on_start_10 == 0 && seq->start_msg_14 == 0)) {
+            best = seq->prio_0c;
+            found = seq->sub_02;
+        }
+    }
+    return found == -1 ? 0 : found;
+}
+#endif
+
+/* 0x80056588: NPCInit (prototype and demo SIPHON.MAP name). Resets the NPC subsystem state: clears the six NPC list slots and their flags, resets the strafe, generator, pop-removal and shoot trackers, live counts, line-of-sight override and visibility distance, sets the alert generation delay to 140, clears the last-played index of every NPC XA table entry and sets the XA spacing to 2048. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void NPCInit(void)
+{
+    typedef struct SfNpcXAEntry {
+        int16_t *tracks_00;
+        int16_t count_04;
+        int16_t last_06;
+    } SfNpcXAEntry;
+    extern int32_t npcList[];
+    extern uint8_t SfBytes_8011678C[];
+    extern int16_t SfNpcStrafeGobjId;
+    extern int16_t SfInt16_801167A0;
+    extern int16_t SfNpcGenLastId;
+    extern int16_t SfHalf_801168C4;
+    extern int16_t SfHalf_801167B0;
+    extern int16_t SfHalf_801167B4;
+    extern int16_t NPCPopRemoveID;
+    extern int16_t SfHalf_80116B44;
+    extern int16_t SfHalf_80116914;
+    extern uint8_t SfByte_80116988;
+    extern int32_t SfWord_801168CC;
+    extern uint8_t gNPCLevelAlertFlag;
+    extern int32_t SfNpcGenLastTick;
+    extern uint8_t SfNpcLiveCountSide0;
+    extern uint8_t SfNpcLiveCountSide1;
+    extern uint8_t SfByte_80116976;
+    extern uint8_t SfByte_801167C0;
+    extern uint8_t SfByte_801167C4;
+    extern int16_t SfHalf_801169BA;
+    extern int32_t SfWord_80116794;
+    extern int32_t mLosOverride[];
+    extern int32_t npcVisibilityDistance;
+    extern uint8_t SfByte_8011691C;
+    extern uint8_t SfByte_80116961;
+    extern uint8_t NPCEndActivationFlag;
+    extern int16_t SfHalf_80116A92;
+    extern uint8_t direction;
+    extern int16_t SfHalf_80116A06;
+    extern int16_t SfNpcShootIndex;
+    extern uint8_t SfByte_801167C8;
+    extern uint8_t NPCLevelAlertGenDelay;
+    extern SfNpcXAEntry SfNpcXATable[12][6];
+    extern int16_t SfInt16_80116A22;
+    extern int16_t SfHalf_80116ACC;
+    int32_t i;
+    int32_t j;
+
+    for (i = 0; i < 6; i++) {
+        npcList[i] = -1;
+        SfBytes_8011678C[i] = 0;
+    }
+    SfByte_80116988 = 0;
+    SfWord_801168CC = 0;
+    gNPCLevelAlertFlag = 0;
+    SfNpcStrafeGobjId = -1;
+    SfInt16_801167A0 = -1;
+    SfNpcGenLastId = -1;
+    SfNpcGenLastTick = -40;
+    SfHalf_801168C4 = -1;
+    SfHalf_801167B0 = -1;
+    SfHalf_801167B4 = -1;
+    NPCPopRemoveID = -1;
+    SfHalf_80116B44 = -1;
+    SfHalf_80116914 = -1;
+    SfNpcLiveCountSide0 = 0;
+    SfNpcLiveCountSide1 = 0;
+    SfByte_80116976 = 0;
+    SfByte_801167C0 = 0;
+    SfByte_801167C4 = 0;
+    SfHalf_801169BA = 0;
+    SfWord_80116794 = 0;
+    mLosOverride[3] = 0;
+    npcVisibilityDistance = 0;
+    SfByte_8011691C = 0;
+    SfByte_80116961 = 0;
+    NPCEndActivationFlag = 0;
+    SfHalf_80116A92 = 0;
+    direction = 0;
+    SfHalf_80116A06 = 0;
+    SfNpcShootIndex = 0;
+    SfByte_801167C8 = 0;
+    NPCLevelAlertGenDelay = 140;
+    for (j = 0; j < 12; j++) {
+        for (i = 5; i >= 0; i--)
+            SfNpcXATable[j][i].last_06 = 0;
+    }
+    SfInt16_80116A22 = 2048;
+    SfHalf_80116ACC = -1;
+}
+#endif
+
+/* 0x80019768: SfCameraAccessInfo (authored name; already bound under this name for its callers). Reads or writes one camera info field by access kind through sub_8001987C (word fields) and sub_800198CC (vector fields); kinds 4-6 apply only when the info matches the current record and kind 8 only when it does not. Returns 1 on success, 0 when the info is empty (for kinds other than 0) or the kind is unsupported. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+int32_t SfCameraAccessInfo(int32_t frame, uint8_t *info, int32_t access, uint8_t *current)
+{
+    extern int32_t sub_8001987C(int32_t mode, int32_t *value, uint8_t flag, int32_t *save);
+    extern int32_t sub_800198CC(int32_t mode, uint8_t *vector, int32_t flag, uint8_t *record);
+    int32_t *value = (int32_t *)info;
+    int32_t *save = (int32_t *)current;
+    int32_t ok = 1;
+
+    if (*value != 0 || access == 0) {
+        switch (access) {
+        case 0:
+            sub_8001987C(frame, value, 0, save);
+            break;
+        case 1:
+            sub_800198CC(frame, (uint8_t *)(value + 1), 0, (uint8_t *)save);
+            break;
+        case 2:
+            sub_800198CC(frame, (uint8_t *)(value + 5), 0, (uint8_t *)save);
+            break;
+        case 3:
+            sub_800198CC(frame, (uint8_t *)(value + 9), 0, (uint8_t *)save);
+            break;
+        case 7:
+            sub_800198CC(frame, (uint8_t *)(value + 25), 0, (uint8_t *)save);
+            break;
+        case 9:
+            sub_8001987C(frame, value + 33, 1, save);
+            break;
+        default:
+            if (*value == *save) {
+                switch (access) {
+                case 4:
+                    sub_800198CC(frame, (uint8_t *)(value + 13), 0, (uint8_t *)save);
+                    break;
+                case 5:
+                    sub_800198CC(frame, (uint8_t *)(value + 17), 0, (uint8_t *)save);
+                    break;
+                case 6:
+                    sub_800198CC(frame, (uint8_t *)(value + 21), 0, (uint8_t *)save);
+                    break;
+                default:
+                    ok = 0;
+                    break;
+                }
+            } else if (access == 8) {
+                sub_800198CC(frame, (uint8_t *)(value + 29), 0, (uint8_t *)save);
+            } else {
+                ok = 0;
+            }
+            break;
+        }
+    } else {
+        ok = 0;
+    }
+    return ok;
+}
+#endif
+
+/* 0x8002E230: sub_8002E230 (authored name; already bound under this name for its callers). Initialises a target object's look orientation once (flag bit 1): builds its look matrix from the object's angles like sub_8002E13C, rotates it with sub_8004FD20 and refreshes the object through sub_8002AF78. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void sub_8002E230(uint8_t *obj)
+{
+    typedef struct SfLookVec4 { int32_t vx, vy, vz, pad; } SfLookVec4;
+    typedef struct SfLookMat { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfLookMat;
+    extern int32_t EGSMathFIXMul(int32_t a, int32_t b);
+    extern int32_t sub_8004FD20(int32_t sector, SfLookVec4 *pos, int32_t a2, int32_t a3);
+    extern void sub_8002AF78(uint8_t *obj);
+    SfLookVec4 scaled;
+    SfLookVec4 pos;
+    SfLookVec4 out;
+    SfLookVec4 dir;
+    SfLookMat *mat;
+
+    if (!(obj[0] & 2)) {
+        mat = *(SfLookMat **)(*(uint8_t **)(obj + 8) + 12);
+        obj[0] |= 2;
+        pos.vx = mat->t[0];
+        pos.vy = mat->t[1];
+        pos.vz = mat->t[2];
+        pos.vy = -pos.vy;
+        dir.vx = mat->m[0][2];
+        dir.vy = mat->m[1][2];
+        dir.vz = mat->m[2][2];
+        dir.vy = -dir.vy;
+        scaled.vx = EGSMathFIXMul(dir.vx, 192);
+        scaled.vy = EGSMathFIXMul(dir.vy, 192);
+        scaled.vz = EGSMathFIXMul(dir.vz, 192);
+        out.vx = pos.vx - scaled.vx;
+        out.vy = pos.vy - scaled.vy;
+        out.vz = pos.vz - scaled.vz;
+        out.vy -= 48;
+        sub_8004FD20(*(int16_t *)(obj + 2), &out, 1024, 0);
+        sub_8002AF78(obj);
+    }
+}
+#endif
+
+/* 0x8006C328: sub_8006C328 (authored name; already bound under this name for its callers). Selects a sector window for one of twelve XA stream states and, when an XA stream is playing (PlayingXA) with its current sector inside that window, stops it through SysStopXA. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void sub_8006C328(uint32_t index)
+{
+    typedef struct SfXaState { int32_t request; int32_t word4; int16_t sector; } SfXaState;
+    extern int32_t SfWord_80128DA0;
+    extern int32_t PlayingXA(void);
+    extern void SysStopXA(void);
+    int32_t lo = 0;
+    int32_t hi = 0;
+    SfXaState *xa = (SfXaState *)&SfWord_80128DA0;
+
+    switch (index) {
+    case 0:
+    case 1:
+        lo = 386;
+        hi = 475;
+        break;
+    case 2:
+        lo = 316;
+        hi = 381;
+        break;
+    case 3:
+        lo = 206;
+        hi = 217;
+        break;
+    case 4:
+        lo = 277;
+        hi = 296;
+        break;
+    case 5:
+        lo = 244;
+        hi = 276;
+        break;
+    case 6:
+        lo = 137;
+        hi = 149;
+        break;
+    case 7:
+        lo = 234;
+        hi = 243;
+        break;
+    case 8:
+        lo = 218;
+        hi = 233;
+        break;
+    case 9:
+        lo = 297;
+        hi = 315;
+        break;
+    case 10:
+        lo = 482;
+        hi = 495;
+        break;
+    case 11:
+        lo = 476;
+        hi = 481;
+        break;
+    }
+    if (PlayingXA() && xa->sector >= lo && xa->sector <= hi)
+        SysStopXA();
+}
+#endif
+
+/* 0x80091AEC: sub_80091AEC (prototype SIPHON.MAP name ObjectBombDamagedCallback; kept as sub_80091AEC because the PARK2 overlay binding declares a different return type). Bomb damaged callback: on the first hit of a model-type-46 bomb object it sets the bomb flag and plays XA 106 through SysPlayXA. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_80091AEC(int16_t id)
+{
+    typedef struct SfQrObject {
+        uint8_t flags_00;
+        uint8_t flags_01;
+    } SfQrObject;
+    typedef struct SfQrRecord {
+        int32_t definition_00;
+        uint8_t pad04[48];
+        SfQrObject *object_34;
+        uint8_t pad38[20];
+    } SfQrRecord;
+    typedef struct SfQrModel {
+        int16_t type_00;
+        uint8_t pad02[18];
+    } SfQrModel;
+    extern SfQrRecord *gameObjectsInfoWords;
+    extern SfQrModel *gameObjectsModelInfoWords;
+    extern uint8_t SfByte_80116844;
+    extern void SysPlayXA(int32_t track, void *entity, int32_t force);
+
+    if (!SfByte_80116844 && !(gameObjectsInfoWords[id].object_34->flags_01 & 0x80) && id != 666
+        && gameObjectsModelInfoWords[gameObjectsInfoWords[id].definition_00].type_00 == 46) {
+        SfByte_80116844 = 1;
+        SysPlayXA(106, 0, 1);
+    }
+}
+#endif
+
+/* 0x80091B9C: sub_80091B9C (prototype SIPHON.MAP name ObjectBombDeath; already bound under this name for its callers). Bomb death: latches the death XA once, marks the bomb as detonated, posts the level failure through sub_80017970 once, then kills everyone around the player through DamageKillAllPeople (message 18). DamageKillAllPeople (retail 0x8006A398) is the prototype and demo SIPHON.MAP name of the call target: the prototype ObjectBombDeath makes the same call with 0x12, and the routine follows a DamageDestroyImmediately-sized span as in both MAPs. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_80091B9C(int32_t reason, int32_t xa, int32_t secondary, int32_t id)
+{
+    extern uint8_t SfByte_80116848;
+    extern uint8_t SfByte_80116960;
+    extern int32_t SfWord_80116B4C;
+    extern uint8_t SfByte_80116B24;
+    extern int32_t gPlayerOffset;
+    extern void sub_80017970(int16_t objective, int32_t message, int32_t mode);
+    extern void DamageKillAllPeople(int32_t object, int32_t message);
+
+    if (!SfByte_80116848) {
+        SfWord_80116B4C = xa;
+        SfByte_80116848 = 1;
+        xa = -1;
+    } else {
+        xa = -1;
+    }
+    SfByte_80116960 = 1;
+    if (!SfByte_80116B24) {
+        SfByte_80116B24 = 1;
+        sub_80017970((int16_t)reason, xa, (uint8_t)secondary);
+    }
+    DamageKillAllPeople(gPlayerOffset, 18);
+}
+#endif

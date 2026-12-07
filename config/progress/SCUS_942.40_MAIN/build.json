@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "f7ebd1a5921afd82e8023e5e9b16d66c3baf37769d77ba32f6fca29796f41a6e",
+  "source_digest": "5ecb0b14aee8b55e9753f01c7e7c8c5de65e16de5a75c73cd064c262d2802189",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -20592,12 +20592,137 @@
       "compiled_size": 200,
       "compiled_sha256": "ee288a11dadcd3b5742b524e6f66df1f284008b873f39be2d0f58408a130b4d2",
       "exact": true
+    },
+    {
+      "name": "sub_800287AC",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800287AC",
+      "target_size": 272,
+      "compiled_size": 272,
+      "compiled_sha256": "b2b8053b9c8096ebdef84402c9f2e7ff0637f0e304a411d8379027b8e1e6c16c",
+      "exact": true
+    },
+    {
+      "name": "NPCInit",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=npcList,SfBytes_8011678C,gNPCLevelAlertFlag,mLosOverride,SfNpcXATable"
+      ],
+      "address": "0x80056588",
+      "target_size": 272,
+      "compiled_size": 272,
+      "compiled_sha256": "0a9f76d5656c1085b1fcca9749872a1658ec59555d4ec09c08e7ab24d2d9542b",
+      "exact": true
+    },
+    {
+      "name": "SfCameraAccessInfo",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80019768",
+      "target_size": 276,
+      "compiled_size": 276,
+      "compiled_sha256": "6867356037474c4aed65fc60f6080b9ff6599eea67882b3dcf668e544c8a22cb",
+      "exact": true,
+      "rodata": {
+        "address": "0x80010198",
+        "target_size": 40,
+        "compiled_address": "0x80010198",
+        "compiled_size": 40,
+        "compiled_sha256": "07b55ffb9b3f444608f4fe6776523a51ac225a8ecf0e0f9d33fae9793acd03aa",
+        "exact": true
+      }
+    },
+    {
+      "name": "sub_8002E230",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8002E230",
+      "target_size": 276,
+      "compiled_size": 276,
+      "compiled_sha256": "786aa2387c2b9239efc709a7796a9eee333bc90e0679c0c84c6905d78a8cbb42",
+      "exact": true
+    },
+    {
+      "name": "sub_8006C328",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfWord_80128DA0"
+      ],
+      "address": "0x8006C328",
+      "target_size": 280,
+      "compiled_size": 280,
+      "compiled_sha256": "dfc36fb2cb51b585a34d1d297d520883f0ab831514f7f832edd9dafe5250a6e0",
+      "exact": true,
+      "rodata": {
+        "address": "0x80012234",
+        "target_size": 48,
+        "compiled_address": "0x80012234",
+        "compiled_size": 48,
+        "compiled_sha256": "f9912a1c3842fb1d7465d8671c2fa422b1102f3eb0903a693a5050c61b18ce91",
+        "exact": true
+      }
+    },
+    {
+      "name": "sub_80091AEC",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfoWords,gameObjectsModelInfoWords"
+      ],
+      "address": "0x80091AEC",
+      "target_size": 176,
+      "compiled_size": 176,
+      "compiled_sha256": "46334e8647693da992542d153b37c42b8f2847b851d60c06cec2f7f5c72f07ca",
+      "exact": true
+    },
+    {
+      "name": "sub_80091B9C",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfWord_80116B4C,SfByte_80116B24,gPlayerOffset"
+      ],
+      "address": "0x80091B9C",
+      "target_size": 120,
+      "compiled_size": 120,
+      "compiled_sha256": "b9f78fe930137c462b87932a043097dbb289998369c2a50413d403dcd973045f",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "f7ebd1a5921afd82e8023e5e9b16d66c3baf37769d77ba32f6fca29796f41a6e",
+    "source_digest": "5ecb0b14aee8b55e9753f01c7e7c8c5de65e16de5a75c73cd064c262d2802189",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
