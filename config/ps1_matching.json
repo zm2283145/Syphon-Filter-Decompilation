@@ -14466,6 +14466,93 @@
         "--dont-force-G0",
         "--absolute-externs=SfWord_80116B4C,SfByte_80116B24,gPlayerOffset"
       ]
+    },
+    {
+      "name": "sub_8006C874",
+      "address": "0x8006C874",
+      "size": 300,
+      "target_sha256": "a8b52c71b986997ab7d9efbb8f5c36c2a111fc2d11260c1c931deced1f115500",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSysInfo,SfQuipTrack_8010CE90,SfQuipTrack_8010CEDC,SfQuipTrack_8010CF10,SfQuipTrack_8010CF3C,SfQuipTrack_8010CF60,SfQuipTrack_8010CF6C,SfQuipTrack_8010CF7C,SfQuipTrack_8010CF90,SfQuipTrack_8010CF98,SfQuipTrack_8010CFB0"
+      ],
+      "rodata": {
+        "address": "0x80012264",
+        "size": 80,
+        "target_sha256": "687bce0d4e84537741e55a2bee96ef0ceff6ad1650caeda7f9601ce3051b6341"
+      }
+    },
+    {
+      "name": "FindSoundEvent",
+      "address": "0x800C484C",
+      "size": 196,
+      "prototype": "0x800BF9F4",
+      "target_sha256": "2b86f52b0869b8d5142eedd988aac83c0d533fdae032836b75f922c61df27cc0",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "GetUnusedEvent",
+      "address": "0x800C4910",
+      "size": 104,
+      "prototype": "0x800BFAB8",
+      "target_sha256": "c8c3388eb40ba4c68858b04d6b19ab8fe8f4a58ad59d3764e1f6c10efd6a640e",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gEventQue"
+      ]
+    },
+    {
+      "name": "sub_800CDBC8",
+      "address": "0x800CDBC8",
+      "size": 316,
+      "target_sha256": "b2e69cbeaa91d18d4bf0c1261663e05f707fc6ca4ac8129ec48dffb7581744b7",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ]
+    },
+    {
+      "name": "sub_80030DA8",
+      "address": "0x80030DA8",
+      "size": 324,
+      "target_sha256": "2465848d7470bd03efa381777ec0e2917cd80acbcac6da1c2dac24d542bb68cc",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerOffset"
+      ]
+    },
+    {
+      "name": "sub_80035C04",
+      "address": "0x80035C04",
+      "size": 340,
+      "prototype": "0x80036848",
+      "target_sha256": "f756e5d4b024cdb09f4ee3a3198d7cb0a7ef4a97c9b111714e1b310ff755e425",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "rodata": {
+        "address": "0x80011490",
+        "size": 36,
+        "target_sha256": "94f5d286dc368fd0fc1599d9a5c15c3750f79241f1cfc3412197b1518b4cc4b7",
+        "unowned_alignment_pad": {
+          "bytes": 4,
+          "reason": "gcc 2.7.2 pads the 9-entry jump table (36 bytes) to 8-byte alignment; retail places the next item at +36 (user decision 2026-12-06: unowned alignment pad accepted, credit stays at 36)"
+        }
+      }
     }
   ],
   "external_functions": [
@@ -14904,12 +14991,6 @@
     {
       "name": "SsSetSerialAttr",
       "address": "0x800F5C64",
-      "status": "unverified dependency",
-      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
-    },
-    {
-      "name": "FindSoundEvent",
-      "address": "0x800C484C",
       "status": "unverified dependency",
       "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
     },
@@ -15960,11 +16041,6 @@
       "status": "unverified dependency. Retail callee of PlayMusicUnderscoreVolPan; starts the underscore sequence."
     },
     {
-      "name": "GetUnusedEvent",
-      "address": "0x800C4910",
-      "status": "unverified dependency. Retail callee of NewSoundEvent; prototype SIPHON.MAP name. Returns a free gEventQue slot."
-    },
-    {
       "name": "sub_80094668",
       "address": "0x80094668",
       "status": "unverified dependency. Retail callee of ShadowProcess; no SIPHON.MAP name resolved. Builds one shadow packet for a requested object and returns nonzero on success."
@@ -16151,10 +16227,6 @@
       "address": "0x8008582C"
     },
     {
-      "name": "sub_800CDBC8",
-      "address": "0x800CDBC8"
-    },
-    {
       "name": "sub_8005DE18",
       "address": "0x8005DE18"
     },
@@ -16181,10 +16253,6 @@
     {
       "name": "sub_8003B030",
       "address": "0x8003B030"
-    },
-    {
-      "name": "sub_8006C874",
-      "address": "0x8006C874"
     },
     {
       "name": "sub_800835C8",
@@ -24211,6 +24279,94 @@
       "size": 2,
       "access_width": 2,
       "identity_evidence": "Authored name; NPC state cleared by NPCInit (retail 0x80056588)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfQuipTrack_8010CE90",
+      "address": "0x8010CE90",
+      "size": 76,
+      "access_width": 2,
+      "identity_evidence": "Authored name; per-level-group XA quip track table read by sub_8006C874 (retail 0x8006C874)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfQuipTrack_8010CEDC",
+      "address": "0x8010CEDC",
+      "size": 52,
+      "access_width": 2,
+      "identity_evidence": "Authored name; per-level-group XA quip track table read by sub_8006C874 (retail 0x8006C874)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfQuipTrack_8010CF10",
+      "address": "0x8010CF10",
+      "size": 44,
+      "access_width": 2,
+      "identity_evidence": "Authored name; per-level-group XA quip track table read by sub_8006C874 (retail 0x8006C874)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfQuipTrack_8010CF3C",
+      "address": "0x8010CF3C",
+      "size": 36,
+      "access_width": 2,
+      "identity_evidence": "Authored name; per-level-group XA quip track table read by sub_8006C874 (retail 0x8006C874)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfQuipTrack_8010CF60",
+      "address": "0x8010CF60",
+      "size": 12,
+      "access_width": 2,
+      "identity_evidence": "Authored name; per-level-group XA quip track table read by sub_8006C874 (retail 0x8006C874)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfQuipTrack_8010CF6C",
+      "address": "0x8010CF6C",
+      "size": 16,
+      "access_width": 2,
+      "identity_evidence": "Authored name; per-level-group XA quip track table read by sub_8006C874 (retail 0x8006C874)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfQuipTrack_8010CF7C",
+      "address": "0x8010CF7C",
+      "size": 20,
+      "access_width": 2,
+      "identity_evidence": "Authored name; per-level-group XA quip track table read by sub_8006C874 (retail 0x8006C874)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfQuipTrack_8010CF90",
+      "address": "0x8010CF90",
+      "size": 8,
+      "access_width": 2,
+      "identity_evidence": "Authored name; per-level-group XA quip track table read by sub_8006C874 (retail 0x8006C874)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfQuipTrack_8010CF98",
+      "address": "0x8010CF98",
+      "size": 24,
+      "access_width": 2,
+      "identity_evidence": "Authored name; per-level-group XA quip track table read by sub_8006C874 (retail 0x8006C874)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfQuipTrack_8010CFB0",
+      "address": "0x8010CFB0",
+      "size": 36,
+      "access_width": 2,
+      "identity_evidence": "Authored name; per-level-group XA quip track table read by sub_8006C874 (retail 0x8006C874)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gFogFlag",
+      "address": "0x80116450",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "prototype and demo SIPHON.MAP name (prototype 0x8010FDAC); fog enable flag read by sub_800CDBC8 (retail 0x800CDBC8)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

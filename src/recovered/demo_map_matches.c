@@ -6347,3 +6347,202 @@ void sub_80091B9C(int32_t reason, int32_t xa, int32_t secondary, int32_t id)
     DamageKillAllPeople(gPlayerOffset, 18);
 }
 #endif
+
+/* 0x8006C874: sub_8006C874 (demo SIPHON.MAP name iSndGetLevelQuip at the aligned position (not in the prototype MAP); kept as sub_8006C874 because existing callers bind it under this name). Returns the XA quip track for a level-relative track number: picks one of ten per-level-group int16 track tables by gSysInfo and returns entry track-1, or 177 when the level has no table. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_8006C874(int32_t song, int32_t track)
+{
+    extern int16_t gSysInfo;
+    extern int16_t SfQuipTrack_8010CE90[];
+    extern int16_t SfQuipTrack_8010CEDC[];
+    extern int16_t SfQuipTrack_8010CF10[];
+    extern int16_t SfQuipTrack_8010CF3C[];
+    extern int16_t SfQuipTrack_8010CF60[];
+    extern int16_t SfQuipTrack_8010CF6C[];
+    extern int16_t SfQuipTrack_8010CF7C[];
+    extern int16_t SfQuipTrack_8010CF90[];
+    extern int16_t SfQuipTrack_8010CF98[];
+    extern int16_t SfQuipTrack_8010CFB0[];
+
+    switch (gSysInfo) {
+    case 0: case 1: case 2:
+        return SfQuipTrack_8010CE90[track - 1];
+    case 3: case 4:
+        return SfQuipTrack_8010CEDC[track - 1];
+    case 5: case 6:
+        return SfQuipTrack_8010CF10[track - 1];
+    case 7: case 8: case 9: case 10:
+        return SfQuipTrack_8010CF3C[track - 1];
+    case 11: case 12:
+        return SfQuipTrack_8010CF60[track - 1];
+    case 13:
+        return SfQuipTrack_8010CF6C[track - 1];
+    case 14: case 15:
+        return SfQuipTrack_8010CF7C[track - 1];
+    case 16:
+        return SfQuipTrack_8010CF90[track - 1];
+    case 17: case 18:
+        return SfQuipTrack_8010CF98[track - 1];
+    case 19:
+        return SfQuipTrack_8010CFB0[track - 1];
+    }
+    return 177;
+}
+#endif
+
+/* 0x800C484C: FindSoundEvent (prototype and demo SIPHON.MAP name). Walks the active sound event list from gSEvent and returns the first event whose index, type and sound match the request, or 0. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void *FindSoundEvent(int32_t a, int32_t b, int32_t c)
+{
+    extern SfSoundEvent *gSEvent;
+    int16_t kind = a;
+    int16_t id = c;
+    SfSoundEvent *ev;
+
+    if (gSEvent != 0) {
+        ev = gSEvent;
+        if (ev->index == id && ev->type == kind && ev->sound == b)
+            return ev;
+        while (ev->next != 0) {
+            ev = ev->next;
+            if (ev != 0 && ev->index == id && ev->type == kind && ev->sound == b)
+                return ev;
+        }
+    }
+    return 0;
+}
+#endif
+
+/* 0x800C4910: GetUnusedEvent (prototype and demo SIPHON.MAP name). Returns the first of the eight gEventQue sound events whose index is -1 (free), or 0 when all are in use. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+SfSoundEvent *GetUnusedEvent(void)
+{
+    extern SfSoundEvent gEventQue[];
+    int16_t i;
+
+    for (i = 0; i < 8; i++) {
+        if (gEventQue[i].index == -1)
+            return &gEventQue[i];
+    }
+    return 0;
+}
+#endif
+
+/* 0x800CDBC8: sub_800CDBC8 (authored name; already bound under this name for its callers). Depth-fogs a primitive colour: when gFogFlag is set and the depth lies past the near fog distance from gTerrainFog, scales the RGB bytes at +20..+22 by the remaining distance to the far fog plane (clearing them at or beyond it). Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void sub_800CDBC8(uint8_t *prim, int32_t depth)
+{
+    extern int32_t gFogFlag;
+    int32_t fogNear = gTerrainFog & 0xFFFF;
+    int32_t shift = (gTerrainFog >> 16) - 1;
+    int32_t fogFar = fogNear + ((0x1000 - fogNear) >> shift);
+    int32_t range = fogFar - fogNear;
+    int32_t r, g, b;
+    int32_t dist;
+
+    if (gFogFlag != 0 && fogNear < depth) {
+        dist = fogFar - depth;
+        if (depth >= fogFar) {
+            prim[20] = prim[21] = prim[22] = 0;
+        } else {
+            r = prim[20] * dist / range;
+            g = prim[21] * dist / range;
+            b = prim[22] * dist / range;
+            prim[20] = r;
+            prim[21] = g;
+            prim[22] = b;
+        }
+    }
+}
+#endif
+
+/* 0x80030DA8: sub_80030DA8 (authored name; counterpart unnamed in both MAPs). Updates a linked object's range level: takes the cached range when either side is the player's type-2 object, otherwise the fuzzy XZ distance from the object to the linked object's frame position (Y negated) through EGSGeometry_GetFuzzyXZDistancePoint2Point, and stores (reference - distance) >> 5. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void sub_80030DA8(uint8_t *objPtr)
+{
+    typedef struct { uint8_t pad[20]; int32_t vx, vy, vz; } SfRangeFrame;
+    typedef struct { uint8_t pad[12]; SfRangeFrame *frame; } SfRangeAnim;
+    typedef struct { uint8_t pad[44]; int16_t range; } SfRangeInfo;
+    typedef struct { int16_t index; uint8_t pad[46]; int16_t *base; int16_t level; } SfRangeLink;
+    typedef struct { uint8_t pad0[2]; int16_t id; uint8_t pad4[4]; SfRangeAnim *anim; void *move; uint8_t pad16[4]; SfRangeLink *link; uint8_t pad24[4]; SfRangeInfo *info; uint8_t pad32[2]; uint8_t type; } SfRangeObj;
+    SfRangeObj *obj = (SfRangeObj *)objPtr;
+    extern void EGSGeometry_GetFuzzyXZDistancePoint2Point(void *a, void *b, int32_t *distance);
+    SfRangeLink *link = obj->link;
+    SfRangeObj *other = (SfRangeObj *)SF_CAS_OBJECT_STATE(link->index);
+    int32_t pos[3];
+    int32_t dist;
+
+    if (obj->type == 2 && other->id == gPlayerOffset) {
+        dist = obj->info->range;
+    } else if (other->type == 2 && obj->id == gPlayerOffset) {
+        dist = other->info->range;
+    } else {
+        pos[0] = other->anim->frame->vx;
+        pos[1] = other->anim->frame->vy;
+        pos[2] = other->anim->frame->vz;
+        pos[1] = -pos[1];
+        EGSGeometry_GetFuzzyXZDistancePoint2Point(obj->move, pos, &dist);
+    }
+    link->level = (*link->base - dist) >> 5;
+}
+#endif
+
+/* 0x80035C04: sub_80035C04 (authored name; counterpart is an unnamed static joystick helper in the prototype (UnfilteredSyphon joystick.c func_80036848)). Reloads the four joystick direction slots from the default set selected by the camera mode (GameCameraGetMode): each slot's two words are refreshed from the defaults unless bit 5 of the word is set. The bit test is the prototype's JoyTestBit inline, written as a statement-expression macro. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_80035C04(uint8_t *joyPtr)
+{
+    typedef struct { int32_t keep0; int32_t keep1; int32_t pad08[4]; int32_t type; } SfJoyDirSlot;
+    typedef struct { int32_t value0; int32_t value1; } SfJoyDirDefault;
+    typedef struct { uint8_t pad00[24]; int32_t altSet; uint8_t pad1c[68]; SfJoyDirSlot *dirs; uint8_t pad64[240]; SfJoyDirDefault *defaults; } SfJoyDirOwner;
+    SfJoyDirOwner *joy = (SfJoyDirOwner *)joyPtr;
+#define JoyTestBit(bitsArg, nArg) ({ \
+        uint8_t *bits_ = (bitsArg); \
+        int32_t n_ = (nArg); \
+        uint32_t misalign_ = (uint32_t)bits_ & 3; \
+        int32_t word_; \
+        int32_t bit_; \
+        if (misalign_ != 0) { \
+            n_ += misalign_ * 8; \
+            bits_ = (uint8_t *)((uint32_t)bits_ & ~3); \
+        } \
+        word_ = n_ >> 5; \
+        bit_ = 1 << (n_ & 0x1F); \
+        (((uint32_t *)bits_)[word_] & bit_) != 0; \
+    })
+    SfJoyDirSlot *dirs = joy->dirs;
+    SfJoyDirDefault *defaults;
+    SfJoyDirDefault *def;
+    int32_t set;
+    int32_t i;
+
+    switch (GameCameraGetMode()) {
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+        set = 4;
+        break;
+    case 2:
+        set = 3;
+        break;
+    case 1:
+    case 4:
+        set = 2;
+        break;
+    default:
+        set = joy->altSet != 0;
+        break;
+    }
+    defaults = joy->defaults + set * 4;
+    for (i = 0; i < 4; i++) {
+        def = &defaults[dirs[i].type];
+        if (!JoyTestBit((uint8_t *)&dirs[i].keep0, 5)) {
+            dirs[i].keep0 = def->value0;
+        }
+        if (!JoyTestBit((uint8_t *)&dirs[i].keep1, 5)) {
+            dirs[i].keep1 = def->value1;
+        }
+    }
+#undef JoyTestBit
+}
+#endif

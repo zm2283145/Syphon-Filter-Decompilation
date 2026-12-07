@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "5ecb0b14aee8b55e9753f01c7e7c8c5de65e16de5a75c73cd064c262d2802189",
+  "source_digest": "977b572576307ea0e407b36efdbb6fe18167b53cf7580633336e5bd28ce94094",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -20717,12 +20717,123 @@
       "compiled_size": 120,
       "compiled_sha256": "b9f78fe930137c462b87932a043097dbb289998369c2a50413d403dcd973045f",
       "exact": true
+    },
+    {
+      "name": "sub_8006C874",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSysInfo,SfQuipTrack_8010CE90,SfQuipTrack_8010CEDC,SfQuipTrack_8010CF10,SfQuipTrack_8010CF3C,SfQuipTrack_8010CF60,SfQuipTrack_8010CF6C,SfQuipTrack_8010CF7C,SfQuipTrack_8010CF90,SfQuipTrack_8010CF98,SfQuipTrack_8010CFB0"
+      ],
+      "address": "0x8006C874",
+      "target_size": 300,
+      "compiled_size": 300,
+      "compiled_sha256": "a8b52c71b986997ab7d9efbb8f5c36c2a111fc2d11260c1c931deced1f115500",
+      "exact": true,
+      "rodata": {
+        "address": "0x80012264",
+        "target_size": 80,
+        "compiled_address": "0x80012264",
+        "compiled_size": 80,
+        "compiled_sha256": "687bce0d4e84537741e55a2bee96ef0ceff6ad1650caeda7f9601ce3051b6341",
+        "exact": true
+      }
+    },
+    {
+      "name": "FindSoundEvent",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800C484C",
+      "target_size": 196,
+      "compiled_size": 196,
+      "compiled_sha256": "2b86f52b0869b8d5142eedd988aac83c0d533fdae032836b75f922c61df27cc0",
+      "exact": true
+    },
+    {
+      "name": "GetUnusedEvent",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gEventQue"
+      ],
+      "address": "0x800C4910",
+      "target_size": 104,
+      "compiled_size": 104,
+      "compiled_sha256": "c8c3388eb40ba4c68858b04d6b19ab8fe8f4a58ad59d3764e1f6c10efd6a640e",
+      "exact": true
+    },
+    {
+      "name": "sub_800CDBC8",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "address": "0x800CDBC8",
+      "target_size": 316,
+      "compiled_size": 316,
+      "compiled_sha256": "b2e69cbeaa91d18d4bf0c1261663e05f707fc6ca4ac8129ec48dffb7581744b7",
+      "exact": true
+    },
+    {
+      "name": "sub_80030DA8",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerOffset"
+      ],
+      "address": "0x80030DA8",
+      "target_size": 324,
+      "compiled_size": 324,
+      "compiled_sha256": "2465848d7470bd03efa381777ec0e2917cd80acbcac6da1c2dac24d542bb68cc",
+      "exact": true
+    },
+    {
+      "name": "sub_80035C04",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80035C04",
+      "target_size": 340,
+      "compiled_size": 340,
+      "compiled_sha256": "f756e5d4b024cdb09f4ee3a3198d7cb0a7ef4a97c9b111714e1b310ff755e425",
+      "exact": true,
+      "rodata": {
+        "address": "0x80011490",
+        "target_size": 36,
+        "compiled_address": "0x80011490",
+        "compiled_size": 40,
+        "compiled_sha256": "94f5d286dc368fd0fc1599d9a5c15c3750f79241f1cfc3412197b1518b4cc4b7",
+        "exact": true,
+        "unowned_alignment_pad": 4
+      }
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "5ecb0b14aee8b55e9753f01c7e7c8c5de65e16de5a75c73cd064c262d2802189",
+    "source_digest": "977b572576307ea0e407b36efdbb6fe18167b53cf7580633336e5bd28ce94094",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
