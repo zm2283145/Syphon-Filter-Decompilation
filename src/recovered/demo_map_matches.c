@@ -338,3 +338,137 @@ void ServiceCallbacks(void)
     }
 }
 #endif
+
+/* 0x80086050: sub_80086050 (generic name). Walks a linked list of on-screen text strings; for each string copies every character's r/g/b from the preceding character and clamps the string's timer to gSystemTick. The demo-order alignment places TextRemoveString here, but the body does not remove anything, so the generic name is kept. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_80086050(void *list)
+{
+    typedef struct {
+        uint8_t pad[20];
+        uint8_t r, g, b;
+        uint8_t pad2[21];
+    } SfTextChar;
+    typedef struct SfTextString {
+        SfTextChar *chars;
+        int32_t unk4;
+        uint32_t timer;
+        uint16_t length;
+        uint8_t pad[10];
+        struct SfTextString *next;
+    } SfTextString;
+    extern uint32_t gSystemTick;
+    SfTextString *s;
+    int32_t i;
+
+    for (s = list; s != NULL; s = s->next) {
+        for (i = 1; i < s->length; i++) {
+            s->chars[i].r = s->chars[i - 1].r;
+            s->chars[i].g = s->chars[i - 1].g;
+            s->chars[i].b = s->chars[i - 1].b;
+        }
+        if (s->timer > gSystemTick)
+            s->timer = gSystemTick;
+    }
+}
+#endif
+
+/* 0x80039A28: SpriteRecenterMulti (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Sums each member sprite's EGSTextureGetSpriteXY position relative to sf_multi_origin into the multi-sprite x/y, then divides both by the member count. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void SpriteRecenterMulti(SfSpriteMulti *multi)
+{
+    SfMultiRecord44 *sprites;
+    SfMultiXY position;
+    int32_t i;
+
+    for (i = 0; i < multi->count; i++) {
+        sprites = (SfMultiRecord44 *)(uintptr_t)multi->sprites;
+        EGSTextureGetSpriteXY(&sprites[i], &position);
+        multi->x += position.x - sf_multi_origin.x;
+        multi->y += position.y - sf_multi_origin.y;
+    }
+    multi->x /= multi->count;
+    multi->y /= multi->count;
+}
+#endif
+
+/* 0x8004D134: ParticleTaserGetDestination (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Taser destination: with a live target model, copies the current frame position (selected by taserTargetBone) and negates y, lowering it by 8 unless sniper mode (SfTaserSniperMode) is on; otherwise uses SniperGetTarget in sniper mode or the camera vector. Retail tests the target before the sniper flag, unlike the prototype. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void ParticleTaserGetDestination(uint8_t *target, int32_t *out)
+{
+    typedef struct SfTaserVec { int32_t v[4]; } SfTaserVec;
+    extern uint8_t *SfTaserShooter;
+    extern uint8_t taserTargetBone;
+    extern uint8_t SfTaserSniperMode;
+    extern SfTaserVec *SniperGetTargetVec(int16_t *) __asm__("SniperGetTarget");
+    int16_t tmp[4];
+    uint32_t idx;
+
+    if (target != NULL && *(uint8_t **)(target + 8) != NULL
+        && *(uint8_t ***)(*(uint8_t **)(target + 8) + 24) != NULL) {
+        idx = taserTargetBone;
+        out[0] = *(int32_t *)((*(uint8_t ***)(*(uint8_t **)(target + 8) + 24))[idx] + 20);
+        out[1] = *(int32_t *)((*(uint8_t ***)(*(uint8_t **)(target + 8) + 24))[idx] + 24);
+        out[2] = *(int32_t *)((*(uint8_t ***)(*(uint8_t **)(target + 8) + 24))[idx] + 28);
+        out[1] = -out[1];
+        if (!SfTaserSniperMode) {
+            out[1] -= 8;
+        }
+    } else if (SfTaserSniperMode) {
+        *(SfTaserVec *)out = *SniperGetTargetVec(tmp);
+    } else {
+        *(SfTaserVec *)out = *(SfTaserVec *)(*(uint8_t **)(SfTaserShooter + 20) + 116);
+    }
+}
+#endif
+
+/* 0x8005EC90: NPCGenDispatch (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Generator object message handler: records the first generated id, then (when generatorInfo is set) resets the object record's path, model and 32-byte template block, creates the object through the INIT overlay entry with iAnimationArray, asserts its anim, allocates the 88-byte NPC block, initialises the CAS state and clears the enabled-NPC count. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void NPCGenDispatch(uint8_t *msg)
+{
+    typedef struct SfNpcGenBlock { int32_t w[8]; } SfNpcGenBlock;
+    extern uint8_t *sfGenInfo __asm__("generatorInfo");
+    typedef struct SfNpcGenRecord {
+        int32_t model;
+        SfNpcGenBlock block;
+        int32_t opaque24[2];
+        int32_t path;
+        int32_t opaque30;
+        uint8_t *runtime;
+        int32_t opaque38[5];
+    } SfNpcGenRecord;
+    extern SfNpcGenRecord *sfObjInfo __asm__("gameObjectsInfo");
+    extern int16_t SfHalf_801168C4;
+    extern int32_t sfNpcEnabled __asm__("sf_npc_enabled_count");
+    extern SfNpcGenBlock SfNpcGenTemplate;
+    extern char SfNpcSourceFile[];
+    extern void SfOvlEntry_8014C94C(int16_t id, void *anims);
+    extern uint8_t iAnimationArray[];
+    int32_t id = *(int32_t *)(msg + 8);
+    uint8_t *obj;
+    uint8_t *npc;
+
+    if (SfHalf_801168C4 < 0) {
+        SfHalf_801168C4 = id;
+    }
+    if (sfGenInfo != NULL) {
+        sfObjInfo[id].path = 0;
+        sfObjInfo[id].model = **(uint8_t **)(sfGenInfo + 12);
+        sfObjInfo[id].block = SfNpcGenTemplate;
+        SfOvlEntry_8014C94C(id, iAnimationArray);
+        obj = sfObjInfo[id].runtime;
+        if (*(int32_t *)(obj + 8) == 0) {
+            EGSDebugAssert(1, 0, SfNpcSourceFile, 4443);
+        }
+        npc = EGSMemMalloc(88);
+        if (npc == NULL) {
+            EGSDebugAssert(1, 0, SfNpcSourceFile, 4445);
+        }
+        obj[33] = 0;
+        *(uint8_t **)(obj + 28) = npc;
+        obj[32] |= 0x40;
+        PlayerCASInit(obj, 0);
+        *(int32_t *)(npc + 32) = 32;
+    }
+    sfNpcEnabled = 0;
+}
+#endif

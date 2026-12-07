@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "8cc55f22fd88c1c28f56015d5480aa207ba57bffd062c115693e95675531dd6e",
+  "source_digest": "50fc9f88fee7895b3e41afb72fb1159a844e7a792b13ace8290407d59a104871",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -18614,12 +18614,76 @@
       "compiled_size": 284,
       "compiled_sha256": "7011bb8f2e7f6beedf6328c1bc92f8ef2f13e7c0760159d9a1472429853043e6",
       "exact": true
+    },
+    {
+      "name": "sub_80086050",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSystemTick"
+      ],
+      "address": "0x80086050",
+      "target_size": 180,
+      "compiled_size": 180,
+      "compiled_sha256": "3d3c42e75c87222c9a80beec422efda97799159578ea5a8a614b2163ec9927aa",
+      "exact": true
+    },
+    {
+      "name": "SpriteRecenterMulti",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=sf_multi_origin"
+      ],
+      "address": "0x80039A28",
+      "target_size": 284,
+      "compiled_size": 284,
+      "compiled_sha256": "939dd1c52e8dedaa025cd84471ee78e572382fc0400c6f0bf72fa40f649bfa89",
+      "exact": true
+    },
+    {
+      "name": "ParticleTaserGetDestination",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8004D134",
+      "target_size": 324,
+      "compiled_size": 324,
+      "compiled_sha256": "8aae9cf4f38e262b8d5e4edf07a154a9333981b62e8566b53b514637963ae0a5",
+      "exact": true
+    },
+    {
+      "name": "NPCGenDispatch",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,generatorInfo"
+      ],
+      "address": "0x8005EC90",
+      "target_size": 368,
+      "compiled_size": 368,
+      "compiled_sha256": "f3a5b47af832b2070ee8379678a8287e2768f5beb39dc9ad3db3c38cbd1591e3",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "8cc55f22fd88c1c28f56015d5480aa207ba57bffd062c115693e95675531dd6e",
+    "source_digest": "50fc9f88fee7895b3e41afb72fb1159a844e7a792b13ace8290407d59a104871",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

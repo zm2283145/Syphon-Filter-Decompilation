@@ -12810,6 +12810,57 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "sub_80086050",
+      "address": "0x80086050",
+      "size": 180,
+      "target_sha256": "3d3c42e75c87222c9a80beec422efda97799159578ea5a8a614b2163ec9927aa",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSystemTick"
+      ]
+    },
+    {
+      "name": "SpriteRecenterMulti",
+      "address": "0x80039A28",
+      "size": 284,
+      "prototype": "0x8003A118",
+      "target_sha256": "939dd1c52e8dedaa025cd84471ee78e572382fc0400c6f0bf72fa40f649bfa89",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=sf_multi_origin"
+      ]
+    },
+    {
+      "name": "ParticleTaserGetDestination",
+      "address": "0x8004D134",
+      "size": 324,
+      "prototype": "0x8004DC04",
+      "target_sha256": "8aae9cf4f38e262b8d5e4edf07a154a9333981b62e8566b53b514637963ae0a5",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "NPCGenDispatch",
+      "address": "0x8005EC90",
+      "size": 368,
+      "prototype": "0x8005FB5C",
+      "target_sha256": "f3a5b47af832b2070ee8379678a8287e2768f5beb39dc9ad3db3c38cbd1591e3",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,generatorInfo"
+      ]
     }
   ],
   "external_functions": [
@@ -14609,10 +14660,6 @@
     {
       "name": "sub_8006C874",
       "address": "0x8006C874"
-    },
-    {
-      "name": "sub_80086050",
-      "address": "0x80086050"
     },
     {
       "name": "sub_800835C8",
@@ -21769,6 +21816,34 @@
       "size": 4,
       "access_width": 4,
       "identity_evidence": "Authored address view; subdivision packet end written by EGSDisplaySubdividePolys",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfOvlEntry_8014C94C",
+      "address": "0x8014C94C",
+      "size": 4,
+      "identity_evidence": "Authored name; INIT overlay object-creation entry called by NPCGenDispatch, bound as a symbol",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfNpcGenTemplate",
+      "address": "0x8001390C",
+      "size": 32,
+      "identity_evidence": "Authored name; 32-byte template block copied into the object record by NPCGenDispatch",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfNpcSourceFile",
+      "address": "0x80116000",
+      "size": 12,
+      "identity_evidence": "Authored name; source-file string passed to EGSDebugAssert by NPCGenDispatch",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "iAnimationArray",
+      "address": "0x80127DC0",
+      "size": 16,
+      "identity_evidence": "Prototype and demo SIPHON.MAP name (0x118 past gTexturePageMap in both the demo MAP and retail); animation array passed to the INIT object-creation entry by NPCGenDispatch",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],
