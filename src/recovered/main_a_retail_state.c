@@ -399,15 +399,6 @@ int32_t GSDeleteAnim(uint32_t a0)
     args[0] = (uint32_t)(uintptr_t)a0;
     return (int32_t)(uintptr_t)sf_draft_call(0x80081E20u, 1u, args);
 }
-int32_t TextAddPersistentString(void * a0, void * a1, int32_t a2, int32_t a3)
-{
-    uint32_t args[4];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    args[3] = (uint32_t)(uintptr_t)a3;
-    return (int32_t)(uintptr_t)sf_draft_call(0x80085E04u, 4u, args);
-}
 void SfInterfaceUpdate(void)
 {
     (void)sf_draft_call(0x8003DB64u, 0u, 0);
@@ -457,15 +448,6 @@ void SetSoundVol(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4)
 int32_t rand(void)
 {
     return (int32_t)(uintptr_t)sf_draft_call(0x800EC8F4u, 0u, 0);
-}
-int32_t SysPlaySong(int32_t a0, int32_t a1, void * a2, int32_t a3)
-{
-    uint32_t args[4];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    args[3] = (uint32_t)(uintptr_t)a3;
-    return (int32_t)sf_draft_call(0x8006BC98u, 4u, args);
 }
 void EGSDebugAssert(int32_t a0, int32_t a1, const char * a2, int32_t a3)
 {

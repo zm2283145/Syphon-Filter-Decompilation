@@ -12695,6 +12695,55 @@
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": [],
       "prototype": "0x800CD2FC"
+    },
+    {
+      "name": "TextAddPersistentString",
+      "address": "0x80085E04",
+      "size": 172,
+      "target_sha256": "e67c8584b6292f172f6c10874cc0ba1745d5f7642995c72f58f0cab25b506c5c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "prototype": "0x80084D4C"
+    },
+    {
+      "name": "iTextGetWindowOffsets",
+      "address": "0x80085794",
+      "size": 152,
+      "target_sha256": "76bae2c40472ec527e134dd995da18f14598de615af610112f2863b25ebef235",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "prototype": "0x80084624"
+    },
+    {
+      "name": "NPCDeactivateGenerated",
+      "address": "0x8005FBCC",
+      "size": 180,
+      "target_sha256": "c44ec710867e25a54e9ce0ec2085ccc0613d4acddb1ddb16cdba1b02a992f98e",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "prototype": "0x80060920"
+    },
+    {
+      "name": "SysStopSong",
+      "address": "0x8006BE10",
+      "size": 268,
+      "target_sha256": "b85d592d3bb10142a436ac18d40a2c641a3034c3392b591c7e2c3038d567eb9f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "prototype": "0x8006A8D0"
+    },
+    {
+      "name": "SysPlaySong",
+      "address": "0x8006BC98",
+      "size": 376,
+      "target_sha256": "c1d8e084a2ff6e30075ea0efeb86f1eab48e84086ab3814b8855371a63d07af6",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "prototype": "0x8006A7F8"
     }
   ],
   "external_functions": [
@@ -13701,7 +13750,7 @@
       "address": "0x8006BE10",
       "prototype": "0x8006A8D0",
       "original_prototype_name": "SysStopSong",
-      "status": "Opaque fullword caller boundary forwarding to the retained engine; no provider algorithm credit."
+      "status": "Existing caller-boundary alias of the matched SysStopSong (0x8006BE10); no additional function credit."
     },
     {
       "name": "sf_lower_sniper_mode_request",
@@ -13815,11 +13864,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "TextAddPersistentString",
-      "address": "0x80085E04",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "InterfaceCountdownDisplay",
       "address": "0x8003FE58",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -13882,11 +13926,6 @@
     {
       "name": "EGSTextureLoad",
       "address": "0x800DDF84",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "SysPlaySong",
-      "address": "0x8006BC98",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
@@ -14434,7 +14473,8 @@
     },
     {
       "name": "sub_8005FBCC",
-      "address": "0x8005FBCC"
+      "address": "0x8005FBCC",
+      "status": "Existing retail address alias of the matched NPCDeactivateGenerated; no additional function credit."
     },
     {
       "name": "sub_80076C58",

@@ -978,3 +978,23 @@ void iWeaponShootCB(void)
 {
     (void)sf_draft_call(0x80025C04u, 0u, NULL);
 }
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+int32_t TextAddPersistentString(void * a0, void * a1, int32_t a2, int32_t a3)
+{
+    uint32_t args[4];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    args[3] = (uint32_t)(uintptr_t)a3;
+    return (int32_t)(uintptr_t)sf_draft_call(0x80085E04u, 4u, args);
+}
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+int32_t SysPlaySong(int32_t a0, int32_t a1, void * a2, int32_t a3)
+{
+    uint32_t args[4];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    args[3] = (uint32_t)(uintptr_t)a3;
+    return (int32_t)sf_draft_call(0x8006BC98u, 4u, args);
+}
