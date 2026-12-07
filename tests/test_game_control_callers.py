@@ -124,7 +124,7 @@ def test_request_order_full_words_and_mutations(controls, sandbox, name, impleme
     native_camera = ctypes.create_string_buffer(32)
     assert ctypes.addressof(native_camera) > 0xffffffff
     kind, count, provider = REQUESTS[name]
-    binding = next(row for row in CONFIG['external_functions'] if row['name'] == provider)
+    binding = next(row for row in CONFIG['external_functions'] + CONFIG['functions'] if row['name'] == provider)
     target = int(binding['address' if build == 'retail' else 'prototype'], 0)
     first_words = [0, 1, 0x7fff, 0x8000, 0xffff, 0x7fff0001, 0x8000ffff, 0xffffffff]
     for case in range(64):
