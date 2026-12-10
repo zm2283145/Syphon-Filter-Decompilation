@@ -16419,6 +16419,30 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "ObjectElectronicDestruction",
+      "address": "0x8002DE00",
+      "size": 184,
+      "target_sha256": "235df77b90756e66b2fd1222146d858ccb277c139e4761532aa1de8189478df8",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gExploDir"
+      ],
+      "prototype": "0x8002BD68"
+    },
+    {
+      "name": "sub_8002DEB8",
+      "address": "0x8002DEB8",
+      "size": 644,
+      "target_sha256": "30357deea0938e2df2c699d0686608de0739c012a959b821fad98f72532046c3",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -18191,12 +18215,6 @@
       "address": "0x800E9C14",
       "status": "unverified dependency",
       "identity_evidence": "Authored name; retail address binding only: call target of EGSDisplayDraw"
-    },
-    {
-      "name": "sub_8002DEB8",
-      "address": "0x8002DEB8",
-      "status": "unverified dependency",
-      "identity_evidence": "Authored name; retail address binding only: call target of TGTObjDispatch"
     },
     {
       "name": "sub_8002E6F4",

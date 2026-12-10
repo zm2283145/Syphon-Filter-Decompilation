@@ -17164,3 +17164,85 @@ int32_t MovementGobjInitCAS(void *actor, int32_t arg1, int32_t arg2, int32_t arg
     return 1;
 }
 #endif
+
+/* Retail 0x8002DE00, 184 bytes. ObjectElectronicDestruction (prototype
+ * SIPHON.MAP at 0x8002BD68, object.c). Emits smoke at the animation-frame
+ * position with inverted y, optionally shows the detail definition, then uses
+ * retail's shared sound-stop/timer helper. The position's padding is unwritten.
+ * Local views and field names are authored; no independent Data credit.
+ * Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27,
+ * used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void ObjectElectronicDestruction(void *object)
+{
+    typedef struct SfElectronicVector { int32_t x, y, z, pad; } SfElectronicVector;
+    typedef struct SfElectronicFrame { uint8_t opaque00[20]; int32_t x, y, z; } SfElectronicFrame;
+    typedef struct SfElectronicAnim { uint8_t opaque00[10]; uint8_t flags; uint8_t opaque0B; SfElectronicFrame *frame; } SfElectronicAnim;
+    typedef struct SfElectronicObject { uint8_t opaque00[8]; SfElectronicAnim *anim; } SfElectronicObject;
+    extern SfElectronicVector gExploDir;
+    extern void sfElectronicSmoke(int32_t, SfElectronicVector *, SfElectronicVector *, int32_t, int32_t) __asm__("ParticleSmoke");
+    extern void sfElectronicShow(SfElectronicAnim *) __asm__("EGSAnimShowDetailDef");
+    extern void sub_8002DDBC(void *);
+    SfElectronicObject *gobj=object;
+    SfElectronicVector pos;
+    pos.x=gobj->anim->frame->x;
+    pos.y=gobj->anim->frame->y;
+    pos.z=gobj->anim->frame->z;
+    pos.y=-pos.y;
+    sfElectronicSmoke(-1,&pos,&gExploDir,1433,1);
+    if (gobj->anim->flags&8) sfElectronicShow(gobj->anim);
+    sub_8002DDBC(gobj);
+}
+#endif
+
+/* Retail 0x8002DEB8, 644 bytes. Breakable-object explosion and launch handler,
+ * corresponding to unnamed prototype object.c func_8002CAB0. Keeps its authored
+ * address name because no original MAP name is known. Applies explosion damage
+ * at the y-inverted frame position. Types 61 and 102 enter movement, receive
+ * the original random upward/spin impulses, lose their bullet holes, clear the
+ * caller's state byte and post message 10/subtype 4 with the object's signed id.
+ * Record/vector/member names are authored access views; untouched padding and
+ * unknown allocations remain unclaimed, with no independent Data credit.
+ * Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27,
+ * used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_8002DEB8(void *object,int16_t type,int32_t from,uint8_t *intact)
+{
+    typedef struct SfExplodeVector { int32_t x, y, z, pad; } SfExplodeVector;
+    typedef struct SfExplodeFrame { uint8_t opaque00[20]; int32_t x, y, z; } SfExplodeFrame;
+    typedef struct SfExplodeAnim { uint8_t opaque00[12]; SfExplodeFrame *frame; } SfExplodeAnim;
+    typedef struct SfExplodeMove { uint8_t opaque00[112]; SfExplodeVector velocity; uint8_t opaque80[112]; SfExplodeVector rotationVelocity; } SfExplodeMove;
+    typedef struct SfExplodeObject { uint8_t flags,byte01; int16_t id; uint8_t opaque04[4]; SfExplodeAnim *anim; SfExplodeMove *move; } SfExplodeObject;
+    extern void sfExplodeDamage(int32_t,SfExplodeVector *,int32_t) __asm__("DamageExplosion");
+    extern void sfExplodeMove(void *) __asm__("MovementAddGobj");
+    extern void sfExplodeRemove(void *) __asm__("ObjectRemoveAndIgnoreBulletHoles");
+    extern void sfExplodePost(int32_t,int32_t,int32_t,int32_t,int32_t,int32_t,int32_t,int32_t) __asm__("SysPostMessage");
+    extern int32_t rand(void);
+    SfExplodeObject *gobj=object;
+    SfExplodeVector pos,vel;
+    pos.x=gobj->anim->frame->x;
+    pos.y=gobj->anim->frame->y;
+    pos.z=gobj->anim->frame->z;
+    pos.y=-pos.y;
+    sfExplodeDamage(from,&pos,0);
+    if (type==61 || type==102) {
+        gobj->flags|=8;
+        sfExplodeMove(gobj);
+        vel.z=0;
+        vel.x=0;
+        vel.y=((rand()%10)*327+3276)<<5;
+        gobj->move->velocity.x+=vel.x;
+        gobj->move->velocity.y+=vel.y;
+        gobj->move->velocity.z+=vel.z;
+        vel.x=(((rand()%15)<<12)/360)<<12;
+        vel.y=0;
+        vel.z=(((rand()%15)<<12)/360)<<12;
+        gobj->move->rotationVelocity.x+=vel.x;
+        gobj->move->rotationVelocity.y+=vel.y;
+        gobj->move->rotationVelocity.z+=vel.z;
+        sfExplodeRemove(gobj);
+        *intact=0;
+        sfExplodePost(10,4,gobj->id,gobj->id,0,0,0,0);
+    }
+}
+#endif
