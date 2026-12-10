@@ -16753,3 +16753,108 @@ void SetMasterVolume(int32_t which, int16_t volume)
     }
 }
 #endif
+
+/* Retail 0x800591FC, 652 bytes. npcGrenadeLanded (prototype SIPHON.MAP
+ * at 0x8005A5DC, npc.c). Scans the active NPC slots after a grenade lands,
+ * updates response flags and releases kneeling NPCs within the retail range.
+ * Retail additionally remembers a close NPC and selects its warning voice
+ * from the number of nearby NPCs, the voice class and random selection.
+ * Preserve the observed last-iterated object's id parity for voice class 0,
+ * even when it differs from the retained close object. The special voice-2
+ * case uses the original retail constant. The first scan has its own local
+ * index, following the prototype's inlined NPCGetFirstID helper.
+ * The MAP also names npcGrenadeLandedCheck, npcAlertByScream and mGrenadeGobj.
+ * Local record fields are authored minimum access views; state45's meaning
+ * and full allocation extents remain unknown. No independent Data credit.
+ * Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27,
+ * used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void npcGrenadeLanded(int32_t which)
+{
+    typedef struct SfGrenadeNpc { uint8_t pad00[32]; uint32_t flags; uint8_t pad24[33]; uint8_t state45; uint8_t pad46[2]; uint8_t awareness; uint8_t pad49[9]; uint8_t voice; } SfGrenadeNpc;
+    typedef struct SfGrenadeHealth { uint8_t pad00[8]; int16_t health; } SfGrenadeHealth;
+    typedef struct SfGrenadeObject { uint16_t flags, id; uint8_t pad04[8]; void *move; uint8_t pad10[8]; SfGrenadeHealth *health; SfGrenadeNpc *npc; } SfGrenadeObject;
+    typedef struct SfGrenadeInfo { uint8_t pad00[52]; SfGrenadeObject *object; uint8_t pad38[20]; } SfGrenadeInfo;
+    extern uint8_t npcGrenadeLandedCheck, npcAlertByScream;
+    extern SfGrenadeObject *mGrenadeGobj[];
+    extern SfGrenadeInfo *sfGrenadeInfo __asm__("gameObjectsInfo");
+    extern int32_t npcList[];
+    extern int16_t getNPCIndex;
+    extern void sfGrenadeDistance(void *, void *, int32_t *) __asm__("EGSGeometry_GetFuzzyDistancePoint2Point");
+    extern int32_t sfGrenadeRelease(SfGrenadeObject *) __asm__("npcRequestKneelRelease");
+    extern void sfGrenadeVoice(int32_t voice, SfGrenadeObject *object, int32_t force) __asm__("SysPlayXA");
+    extern int32_t rand(void);
+    SfGrenadeObject *close_object;
+    int32_t safe;
+    SfGrenadeObject *object;
+    int32_t id, i;
+    void *grenade;
+    int32_t distance;
+    SfGrenadeNpc *npc;
+    int32_t voice;
+
+    if (!(npcGrenadeLandedCheck & (which + 1))) {
+        safe = 1;
+        object = 0;
+        close_object = 0;
+        grenade = mGrenadeGobj[which]->move;
+        getNPCIndex = 0;
+        {
+            int32_t first;
+            for (first = 0; first < 6; first++) {
+                id = npcList[first];
+                if (id >= 0) {
+                    getNPCIndex = first + 1;
+                    break;
+                }
+            }
+        }
+        while (id >= 0) {
+            object = sfGrenadeInfo[id].object;
+            if (object->health->health > 0 && object->npc->awareness != 0) {
+                sfGrenadeDistance(object->move, grenade, &distance);
+                if (distance < 2560) {
+                    npc = object->npc;
+                    npc->state45 = 0;
+                    npc->flags = (npc->flags | 0x200000) & ~0x40000;
+                    sfGrenadeRelease(object);
+                    if (distance < 640) {
+                        safe--;
+                        close_object = object;
+                    }
+                }
+            }
+            id = -1;
+            for (i = getNPCIndex; i < 6; i++) {
+                id = npcList[i];
+                if (id >= 0) {
+                    getNPCIndex = i + 1;
+                    break;
+                }
+            }
+        }
+        npcAlertByScream = 0;
+        npcGrenadeLandedCheck |= which + 1;
+        if (which == 0 && close_object != 0 && !(rand() & 1)) {
+            voice = -1;
+            if (close_object->npc->voice == 0)
+                voice = object->id & 1;
+            else if (close_object->npc->voice == 1)
+                voice = 2;
+            if (voice >= 0) {
+                if (safe < 0) {
+                    switch (voice) {
+                    case 2:
+                        sfGrenadeVoice(433, close_object, 0);
+                        break;
+                    default:
+                        sfGrenadeVoice(voice + 445, close_object, 0);
+                        break;
+                    }
+                } else if (safe == 0)
+                    sfGrenadeVoice((rand() & 1) ? voice + 386 : voice + 449, close_object, 0);
+            }
+        }
+    }
+}
+#endif

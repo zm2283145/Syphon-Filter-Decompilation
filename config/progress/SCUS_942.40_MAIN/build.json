@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "a137c1d899a829aef101b1db6ee8712694c2bca8ab0c896886d08d27c3a94c8c",
+  "source_digest": "dde35b43617dd3291df1b6743704e7afdc0a077ada67d2fbdce7207a5f6a3645",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -23107,12 +23107,28 @@
       "compiled_size": 632,
       "compiled_sha256": "404f486362623934674b42bdbe6c666ce86f0084fba8956b2d41e0d4b0e38005",
       "exact": true
+    },
+    {
+      "name": "npcGrenadeLanded",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=mGrenadeGobj,npcList,gameObjectsInfo"
+      ],
+      "address": "0x800591FC",
+      "target_size": 652,
+      "compiled_size": 652,
+      "compiled_sha256": "cd7ed88e9733ef42cef4cae4f18668d7acd2cd4e5a26565ba49102c62af5f818",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "a137c1d899a829aef101b1db6ee8712694c2bca8ab0c896886d08d27c3a94c8c",
+    "source_digest": "dde35b43617dd3291df1b6743704e7afdc0a077ada67d2fbdce7207a5f6a3645",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

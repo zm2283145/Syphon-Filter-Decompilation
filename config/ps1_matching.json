@@ -16358,6 +16358,19 @@
         "--dont-force-G0",
         "--absolute-externs=SfHalf_80116858,gVabBlock"
       ]
+    },
+    {
+      "name": "npcGrenadeLanded",
+      "address": "0x800591FC",
+      "prototype": "0x8005A5DC",
+      "size": 652,
+      "target_sha256": "cd7ed88e9733ef42cef4cae4f18668d7acd2cd4e5a26565ba49102c62af5f818",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=mGrenadeGobj,npcList,gameObjectsInfo"
+      ]
     }
   ],
   "external_functions": [
@@ -26654,6 +26667,32 @@
       "size": 116,
       "identity_evidence": "Prototype SIPHON.MAP name at 0x80131578. Retail save helpers copy the same start-of-level player state. This is a minimum observed access view; no independent Data credit.",
       "inferred_type": "Weapon, availability, 26 four-byte inventory slots, and health/armor halfwords. Full original allocation extent unknown."
+    },
+    {
+      "name": "npcGrenadeLandedCheck",
+      "address": "0x8011691C",
+      "size": 1,
+      "access_width": 1,
+      "prototype": "0x80110274",
+      "identity_evidence": "Prototype SIPHON.MAP name. The paired npcGrenadeLanded code confirms the corresponding retail flag or grenade-pointer access. Existing authored address aliases are retained. No independent Data credit.",
+      "inferred_type": "Minimum observed access view only; complete original allocation extent unknown."
+    },
+    {
+      "name": "npcAlertByScream",
+      "address": "0x80116961",
+      "size": 1,
+      "access_width": 1,
+      "prototype": "0x801102B1",
+      "identity_evidence": "Prototype SIPHON.MAP name. The paired npcGrenadeLanded code confirms the corresponding retail flag or grenade-pointer access. Existing authored address aliases are retained. No independent Data credit.",
+      "inferred_type": "Minimum observed access view only; complete original allocation extent unknown."
+    },
+    {
+      "name": "mGrenadeGobj",
+      "address": "0x801169D8",
+      "size": 8,
+      "prototype": "0x80110308",
+      "identity_evidence": "Prototype SIPHON.MAP name. The paired npcGrenadeLanded code confirms the corresponding retail flag or grenade-pointer access. Existing authored address aliases are retained. No independent Data credit.",
+      "inferred_type": "Minimum observed access view only; complete original allocation extent unknown."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",
