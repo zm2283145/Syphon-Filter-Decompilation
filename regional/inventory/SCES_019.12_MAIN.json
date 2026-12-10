@@ -1364,9 +1364,17 @@
   },
   {
    "address": "0x800229D8",
-   "name": "sub_800229D8",
+   "name": "sub_80022120",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "exact_regional_C_match"
+   ]
+  },
+  {
+   "address": "0x80022C04",
+   "name": "unidentified_code_80022C04",
+   "evidence": [
+    "unidentified_code_after_reconstructed_function"
    ]
   },
   {
@@ -3562,9 +3570,10 @@
   },
   {
    "address": "0x8004B5C8",
-   "name": "sub_8004B5C8",
+   "name": "MovementCharacterRelative",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "exact_regional_C_match"
    ]
   },
   {
@@ -3583,16 +3592,17 @@
   },
   {
    "address": "0x8004BEE0",
-   "name": "sub_8004BEE0",
+   "name": "MovementWorldRelative",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "exact_regional_C_match"
    ]
   },
   {
-   "address": "0x8004C000",
-   "name": "sub_8004C000",
+   "address": "0x8004C128",
+   "name": "unidentified_code_8004C128",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "unidentified_code_after_reconstructed_function"
    ]
   },
   {
@@ -13451,6 +13461,17 @@
    "name": "sub_80102FB4",
    "evidence": [
     "direct_JAL_destination_candidate"
+   ]
+  }
+ ],
+ "rejected_entry_candidates": [
+  {
+   "address": "0x8004C000",
+   "reason": "All apparent direct JAL references are words inside the excluded embedded HOG animation archive. Whole-function regional C reproduces this interior instruction.",
+   "asset_word_addresses": [
+    "0x8009CA08",
+    "0x8009D484",
+    "0x800A9478"
    ]
   }
  ]

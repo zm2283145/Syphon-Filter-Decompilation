@@ -293,3 +293,19 @@ A regional round: `port_regional.py` (needs the regional EXEs) proposes rows
 for newly published US C, `match_regional.py` rebuilds them,
 `port_regional.py --prune` keeps only exact rows, and
 `report_regional.py --generate` writes the report.
+
+## December 10 shared routines
+
+The US 1.1 ledger adds the seven routines published in US rounds 66 through 68,
+covering 3,336 code bytes. Japan and all five PAL builds share exact compiled
+versions of MovementCharacterRelative, MovementWorldRelative and the camera
+scrim update at US address 0x80022120, covering 1,684 code bytes per build.
+Each target uses its own original executable hash, callee bindings and globals.
+The regional compiler accepts the same named absolute-external flag syntax as
+the primary compiler probes.
+
+Four PAL inventories previously split MovementWorldRelative at 0x8004C000.
+All apparent direct JAL references to that address occur inside the embedded
+HOG animation archive. The inventories retain those rejected candidate records
+and their asset-word addresses. The complete rebuilt routines establish the
+code boundaries used by the reports.

@@ -1,7 +1,7 @@
 {
  "version": "SCES_019.12_MAIN",
  "executable_sha256": "9328d77fb8deb83e0c9995fa27932f1928d460dd64c91df11e351545018c9957",
- "verified_us_commit": "81435ddd60c402ac1ebe099c9e1b45770dcc1e48",
+ "verified_us_commit": "49524d293fd358ee23e59b5823f6f734c9420e27",
  "functions": [
   {
    "name": "ReverbOn",
@@ -3492,6 +3492,48 @@
    "size": 108,
    "target_sha256": "a39cf7f842bffad8ba66e0e2affe431450d267fc6a1295f55fa36937b02a7976",
    "assembler_flags": []
+  },
+  {
+   "name": "MovementCharacterRelative",
+   "address": "0x8004B5C8",
+   "size": 544,
+   "target_sha256": "23afadce6e1c7720ab2b4da3247ffac607ab6d6309c431d962cbb65256e3f011",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gameObjectsInfo"
+   ],
+   "source_path": "src/recovered/demo_map_matches.c",
+   "us_address": "0x8004AC64"
+  },
+  {
+   "name": "sub_80022120",
+   "address": "0x800229D8",
+   "size": 556,
+   "target_sha256": "ba1704dff9aa498ce5ef738f9f6bd0f7fcc5368aec40fe2637a6fe34234f81af",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=SfScrimState,mPMI"
+   ],
+   "source_path": "src/recovered/demo_map_matches.c",
+   "us_address": "0x80022120"
+  },
+  {
+   "name": "MovementWorldRelative",
+   "address": "0x8004BEE0",
+   "size": 584,
+   "target_sha256": "14db9a3e526a6c4ef09e1791286a83d3d4414e307da7496c528ecb0e0984f073",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gameObjectsInfo,gPlayerOffset,gCASJoystickGobjID"
+   ],
+   "source_path": "src/recovered/demo_map_matches.c",
+   "us_address": "0x8004B57C"
   }
  ],
  "external_functions": [
@@ -3962,6 +4004,18 @@
   {
    "name": "sub_800EA474",
    "address": "0x800EAD64"
+  },
+  {
+   "name": "CASRequestAction",
+   "address": "0x800297F4"
+  },
+  {
+   "name": "sub_8008B164",
+   "address": "0x8008B9EC"
+  },
+  {
+   "name": "sub_8004B20C",
+   "address": "0x8004BB70"
   }
  ],
  "global_symbols": [
@@ -4904,8 +4958,14 @@
    "name": "sf_video_mode_word",
    "address": "0x8010FCC0",
    "size": 4
+  },
+  {
+   "name": "SfScrimState",
+   "address": "0x80119A04",
+   "size": 12,
+   "access_width": 4
   }
  ],
- "verified_functions": 345,
- "verified_bytes": 31752
+ "verified_functions": 348,
+ "verified_bytes": 33436
 }

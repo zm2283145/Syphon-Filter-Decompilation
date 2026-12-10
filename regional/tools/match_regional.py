@@ -21,6 +21,7 @@ from bootstrap_matching import bootstrap, linux_run
 from elf32 import function_bytes, read_elf, write_text_elf
 from matching import compiler_flags_for, linker_script, rodata_status, source_bodies
 from matching_cache import cache_key, remember, reusable, tool_fingerprints
+from probe_matching import ABSOLUTE_EXTERNS_FLAG
 
 ASSEMBLER_FLAGS = {'-G0', '-G8', '--dont-force-G0', '--expand-div'}
 
@@ -40,7 +41,8 @@ def build_version(version, bodies, use_cache=True):
         name, address = fn['name'], int(fn['address'], 16)
         compiler = fn.get('compiler', version['compiler'])
         assembler_flags = fn.get('assembler_flags', [])
-        if not set(assembler_flags) <= ASSEMBLER_FLAGS:
+        if any(flag not in ASSEMBLER_FLAGS and not ABSOLUTE_EXTERNS_FLAG.fullmatch(flag)
+               for flag in assembler_flags):
             raise ValueError('Unsupported matching assembler flag')
         flags = compiler_flags_for(config, fn)
         if name not in bodies:

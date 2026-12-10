@@ -70,3 +70,19 @@ def test_regional_switches_are_named_only():
     with pytest.raises(ValueError, match='regional preprocessor'):
         regional_lib.defines({'preprocessor_define': 'SF_VERSION_TYPO'})
     assert regional_lib.defines({'preprocessor_define': None}) == ['-DSF_PS1_MATCHING']
+
+@pytest.mark.parametrize('flag', [
+    '--absolute-externs=', '--absolute-externs=bad/name',
+    '--absolute-externs=a,,b', '--absolute-externs=1name',
+])
+def test_regional_builder_rejects_invalid_absolute_symbol_names(monkeypatch, flag):
+    import copy
+    import match_regional
+
+    version = VERSIONS[0]
+    ledger = copy.deepcopy(regional_lib.ledger_for(version))
+    ledger['functions'][0]['assembler_flags'] = [flag]
+    monkeypatch.setattr(match_regional, 'ledger_for', lambda _: ledger)
+    monkeypatch.setattr(match_regional, 'tool_fingerprints', lambda *args: {})
+    with pytest.raises(ValueError, match='Unsupported matching assembler flag'):
+        match_regional.build_version(version, {})
