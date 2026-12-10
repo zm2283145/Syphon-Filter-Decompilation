@@ -17246,3 +17246,57 @@ void sub_8002DEB8(void *object,int16_t type,int32_t from,uint8_t *intact)
     }
 }
 #endif
+
+/* Retail 0x8007DFD4, 832 bytes. Animation aiming-mode selector. The
+ * prototype-oriented animate.c counterpart is unnamed func_8007D120, so the
+ * authored retail address name is retained. Rejects actions 7/9 and flagged
+ * states, then chooses aim type/two-handedness from the action, weapon class
+ * and pose. The weapon lookup preserves its byte class and flags24 fallback.
+ * Retail action 8 additionally excludes weapon kinds 19 and 20 when enabling
+ * aiming; fallback kind 0 remains allowed in that action. The final flag can
+ * clear aim type 1. Plain nested branches preserve the original code without
+ * a goto. Local record/type/member names are authored views and receive no
+ * independent Data credit. Native drafts and shared headers are unchanged.
+ * Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27,
+ * used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+uint8_t sub_8007DFD4(void *record)
+{
+    typedef struct SfAimClass { uint8_t opaque00[36]; uint32_t flags24; uint8_t opaque28[36]; } SfAimClass;
+    typedef struct SfAimCharState { uint32_t flags; uint8_t opaque04[4]; uint8_t action,weaponPose; } SfAimCharState;
+    typedef struct SfAimCharacter { uint8_t opaque00[2]; int16_t id; uint8_t opaque04[12]; SfAimCharState *state; } SfAimCharacter;
+    typedef struct SfAimSlot { uint8_t opaque00[4]; SfAimCharacter *gobj; uint8_t opaque08[32]; int32_t aimType; uint8_t twoHanded; } SfAimSlot;
+    extern SfAimClass *sfAimInfo __asm__("gameObjectsInfo");
+#define SF_AIM_CLASS(id) (*(uint8_t *)&sfAimInfo[id].flags24)
+#define SF_AIM_KIND(id) (sfAimInfo[id].flags24 & 0x3000)
+#define SF_AIM_WEAPON(id) (SF_AIM_CLASS(id) != 0 ? SF_AIM_CLASS(id) : SF_AIM_KIND(id) != 0x1000 ? (SF_AIM_KIND(id) == 0x2000 ? 20 : 0) : 19)
+    SfAimSlot *slot = record;
+    SfAimCharState *state = slot->gobj->state;
+    SfAimCharState *pose;
+    if (state->action==7) return 0;
+    if (state->flags&0x2000) return 0;
+    if (state->action==9 || (state->flags&0x400)) return 0;
+    if (state->action==8) {
+        if ((state->flags&0x200000) && SF_AIM_WEAPON(slot->gobj->id)!=19 && SF_AIM_WEAPON(slot->gobj->id)!=20) {
+            slot->aimType = 1; slot->twoHanded = 0;
+        } else {slot->aimType = 0; slot->twoHanded = 0;}
+    } else {
+        if (SF_AIM_WEAPON(slot->gobj->id)==0 || SF_AIM_WEAPON(slot->gobj->id)==19 || SF_AIM_WEAPON(slot->gobj->id)==20) {
+            if (slot->gobj->state->action==2 && !(slot->gobj->state->flags&2)) {slot->aimType = 0; slot->twoHanded = 0;}
+            else {slot->aimType = 0; slot->twoHanded = 1;}
+        } else {
+            pose = slot->gobj->state;
+            if (pose->weaponPose==2 || (pose->weaponPose==6 && (pose->flags&2))) {slot->aimType = 1; slot->twoHanded = 1;}
+            else if (pose->weaponPose==6) {slot->aimType = 1; slot->twoHanded = 0;}
+            else if (pose->weaponPose==3 || (pose->weaponPose==7 && (pose->flags&2))) {slot->aimType = 2; slot->twoHanded = 1;}
+            else if (pose->weaponPose==7) {slot->aimType = 2; slot->twoHanded = 0;}
+            else {slot->aimType = 0; slot->twoHanded = 0;}
+        }
+    }
+    if ((slot->gobj->state->flags&0x1000000) && slot->aimType == 1) slot->aimType = 0;
+    return 1;
+#undef SF_AIM_WEAPON
+#undef SF_AIM_KIND
+#undef SF_AIM_CLASS
+}
+#endif

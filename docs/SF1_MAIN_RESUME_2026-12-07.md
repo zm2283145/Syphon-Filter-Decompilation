@@ -7,8 +7,8 @@ hints, and no `volatile` on ordinary variables.
 
 ## Last published state
 
-- Last matching batch: round 81 (see "Resumed rounds"). Batch 29 was 270214a.
-- MAIN exact code: 469,752 / 817,844 B.
+- Last matching batch: round 82 (see "Resumed rounds"). Batch 29 was 270214a.
+- MAIN exact code: 470,584 / 817,844 B.
 - Batch integration appends to `src/recovered/demo_map_matches.c`. Routines that used
   MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation
   credit it in their comments and commit messages.
@@ -336,6 +336,8 @@ Check `origin/main` and the claims folder before taking any of these.
 - Round 80 adds MovementGobjInitCAS (796 B, retail 0x8004A240, prototype MAP 0x8004AD60). It allocates/reuses the observed 344-byte character movement state and preserves selective initialization, unwritten vector padding and retail-only gaps. Input/velocity/type prefix views are authored from prototype-oriented accesses; unknown retail fields retain byte offsets. The existing void native forwarding ABI moves unchanged to host_compat; no shared header changes or Data credit. MAIN 468,924.
 
 - Round 81 splits the old 828-byte span at 0x8002DE00 into ObjectElectronicDestruction (184 B, prototype MAP 0x8002BD68) and sub_8002DEB8 (644 B, unnamed prototype object.c func_8002CAB0). Both compile exactly, including inverted frame positions, retail's shared sound-stop helper, random upward/spin impulses and signed message ids. Old address alias sub_8002DE00 stays available to existing matching callers. Local views add no Data credit; native drafts and shared headers remain unchanged. MAIN 469,752.
+
+- Round 82 adds sub_8007DFD4 (832 B), the animation aim-mode selector corresponding to unnamed prototype-oriented animate.c func_8007D120. It preserves weapon byte/class fallback logic, pose/two-handed selection and the retail action-8 exclusions for kinds 19/20 while kind 0 remains allowed there. Plain nested branches match without a goto or steering constructs. Original MAP identity is unknown; all local views are authored with no Data credit. Native drafts/shared headers unchanged. MAIN 470,584.
 
 ## Deferred header batch (do once, at a session end)
 
