@@ -7,8 +7,8 @@ hints, and no `volatile` on ordinary variables.
 
 ## Last published state
 
-- Last matching batch: round 44 (see "Resumed rounds"). Batch 29 was 270214a.
-- MAIN exact code: 417,588 / 817,844 B.
+- Last matching batch: round 45 (see "Resumed rounds"). Batch 29 was 270214a.
+- MAIN exact code: 419,336 / 817,844 B.
 - Batch integration appends to `src/recovered/demo_map_matches.c`. Routines that used
   MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation
   credit it in their comments and commit messages.
@@ -133,9 +133,22 @@ hints, and no `volatile` on ordinary variables.
   struct types live in the body, the parameters stay `void *`, and body-local `#define`
   casts name them. Typed locals copied from `void *` params reorder the prologue arg moves
   (735/746), while the cast macros give retail's order.
+- Round 45 added sub_80044870 (interface flicker, prototype func_800454B8) and
+  CollisionPhysicsGobj_DetectorMotion (0x800734E4): 2 routines, 1,748 B. MAIN exact code is
+  419,336 / 817,844 B.
+- sub_80044870 tests the interface mode with nested `!=` ifs; `||` and `switch` both fold into a
+  range test. DetectorMotion differs from the prototype only in that retail drops the
+  static/kinetic coefficient presets and uses a 0x1981 kinetic threshold, and `hold` is at +44.
+- A wider counterpart scan (`local/proto/cand_scan2.py`, `simrank.py` and `forcescan.py`, local
+  only) pairs near-size prototype routines and flags prototype C that relies on forcing.
 
 ## Parked (blockers recorded)
 
+- 0x8007265C (2,344 B, prototype collision.c func_800721EC, the detector drive): the
+  prototype C keeps its dot products in memory only by taking their addresses, which is
+  forcing. This is the same pattern as 0x80072274.
+- 0x8007F650 (2,168 B, prototype animate.c func_8007E650): the prototype C relies on six nested
+  `do { } while (0)` blocks and an unused stack local. Not attempted without them.
 - TextSpriteInitialize (0x800848D4, 196 B): retail's frame is 48 B where 40 would suffice; the
   extra 8-byte slot has no natural source, and the prototype C gets it only with an unused
   local, which is forcing.

@@ -11463,3 +11463,160 @@ uint8_t sub_80093AC0(void *objArg, void *centerArg, void *pointsArg, int32_t cou
 #undef points
 }
 #endif
+
+/* 0x80044870: sub_80044870 (prototype counterpart func_800454B8 (interface.c), unnamed in both MAPs). Interface idle flicker: while the interface mode is 2 or 3, a 1-in-16 random roll sets the flicker counter at 0x80116670 to a random value 0..5, otherwise the counter counts down to zero. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_80044870(void)
+{
+    extern int rand(void);
+    extern int32_t SfInterfaceMode;
+    extern int32_t SfWord_80116670;
+
+    if (SfInterfaceMode != 2) {
+        if (SfInterfaceMode != 3)
+            return;
+    }
+    if ((rand() & 0xF) == 15) {
+        SfWord_80116670 = rand() % 6;
+    } else if (SfWord_80116670 > 0) {
+        SfWord_80116670--;
+    }
+}
+#endif
+
+/* 0x800734E4: CollisionPhysicsGobj_DetectorMotion (prototype and demo SIPHON.MAP name CollisionPhysicsGobj_DetectorMotion (cobj.c), at the aligned position). Collision detector motion response: combines the object's momentum exchange and its own drive with the detector, projects them onto the contact faces, decides static or kinetic contact from the projected speed (with hysteresis on the previous state), sets each contact's friction coefficient from the detector's floor or wall coefficients, sums the friction and registers the resulting force on the object and the negated force on the other object; returns 1. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t CollisionPhysicsGobj_DetectorMotion(void *self, void *other, void *physArg, void *contactsArg, int32_t count, uint8_t *kineticOut)
+{
+    typedef struct { int32_t x, y, z, w; } SfDmVec;
+    typedef struct {
+        uint8_t pad0[0x24];
+        int32_t floorMinY, floorMaxY;
+        int32_t wallStatic, wallKinetic, floorStatic, floorKinetic;
+    } SfDmPhys;
+    typedef struct {
+        uint8_t pad0[0x44];
+        SfDmVec normal;
+        int32_t pad54;
+        SfDmVec motion;
+        uint8_t pad68[0x14];
+        int32_t staticCoef, kineticCoef, coef;
+    } SfDmContact;
+    typedef struct { uint8_t pad0[0x10]; int32_t noProject; uint8_t pad14[0x18]; void *hold; } SfDmColl;
+    typedef struct { uint8_t pad0[0x1A0]; SfDmColl *coll; } SfDmMove;
+    typedef struct { uint8_t pad0[12]; SfDmMove *move; } SfDmGobj;
+    extern void sub_80072274(void *self, void *other, SfDmVec *a, SfDmVec *b);
+    extern void sub_8007265C(void *self, void *phys, SfDmVec *a, SfDmVec *b);
+    extern void sub_8007159C(SfDmVec *v, SfDmVec *proj, SfDmVec *axis, int32_t *limit, SfDmContact **hits, int32_t *count);
+    extern void iCollisionPhysicsVectorProjectOnFaces(SfDmVec *v, SfDmContact **hits, int32_t count, SfDmVec *axis, SfDmVec *out, int32_t *len);
+    extern int32_t EGSMathFIXMul(int32_t a, int32_t b);
+    extern int32_t iCollisionPhysicsFaceGetFrictionForceValue(uint8_t *contact, int32_t *out);
+    extern int32_t iCollisionPhysicsGetKineticFrictionForce(SfDmVec *v, int32_t force, SfDmVec *out);
+    extern void sub_800732D8(SfDmPhys *phys, SfDmContact **hits, int32_t count, SfDmVec *force);
+    extern void PhysicsGobjRegisterForce(void *gobj, SfDmVec *force);
+#define phys ((SfDmPhys *)physArg)
+#define hits ((SfDmContact **)contactsArg)
+#define SF_DM_COEF(hit, a, b)                       \
+    if ((a) == 0x1000) {                            \
+        (hit)->coef = (b);                          \
+    } else if ((b) == 0x1000) {                     \
+        (hit)->coef = (a);                          \
+    } else {                                        \
+        (hit)->coef = EGSMathFIXMul((a), (b));      \
+    }
+    SfDmVec a, b, c, d, e, f, axis, force;
+    int32_t limit[2];
+    SfDmVec h, fr, kin;
+    int32_t len, friction;
+    SfDmColl *coll;
+    uint8_t prev, kinetic;
+    int32_t staticSum, i;
+
+    prev = *kineticOut;
+    *kineticOut = 0;
+    coll = ((SfDmGobj *)self)->move->coll;
+    if (count == 0)
+        return 1;
+    sub_80072274(self, other, &a, &b);
+    sub_8007265C(self, phys, &c, &d);
+    if (coll->hold == NULL) {
+        a.x += c.x; a.y += c.y; a.z += c.z;
+        b.x += d.x; b.y += d.y; b.z += d.z;
+    } else {
+        a.y += c.y;
+        b.y += d.y;
+    }
+    sub_8007159C(&b, &f, &axis, limit, hits, &count);
+    e.x = b.x - f.x;
+    e.y = b.y - f.y;
+    e.z = b.z - f.z;
+    if (count == 0)
+        return 1;
+    if (coll->hold != NULL && count != 3) {
+        c.y = 0;
+        d.y = 0;
+        iCollisionPhysicsVectorProjectOnFaces(&c, hits, count, &axis, &c, NULL);
+        iCollisionPhysicsVectorProjectOnFaces(&d, hits, count, &axis, &d, NULL);
+        a.x += c.x; a.y += c.y; a.z += c.z;
+        b.x += d.x; b.y += d.y; b.z += d.z;
+    }
+    force.x = 0;
+    force.y = 0;
+    force.z = 0;
+    iCollisionPhysicsVectorProjectOnFaces(&a, hits, count, &axis, &h, &len);
+    for (i = 0; i < count; i++)
+        hits[i]->motion = h;
+    if (prev == 0 ? len >= 0x3321 : len >= 0x1981) {
+        kinetic = 1;
+    } else {
+        kinetic = 0;
+    }
+    staticSum = 0;
+    fr.x = 0;
+    fr.y = 0;
+    fr.z = 0;
+    for (i = 0; i < count; i++) {
+        if (hits[i]->normal.y >= phys->floorMinY && hits[i]->normal.y <= phys->floorMaxY) {
+            if (kinetic == 0) {
+                SF_DM_COEF(hits[i], hits[i]->staticCoef, phys->floorStatic)
+            } else {
+                SF_DM_COEF(hits[i], hits[i]->kineticCoef, phys->floorKinetic)
+            }
+        } else if (kinetic == 0) {
+            SF_DM_COEF(hits[i], hits[i]->staticCoef, phys->wallStatic)
+        } else {
+            SF_DM_COEF(hits[i], hits[i]->kineticCoef, phys->wallKinetic)
+        }
+        iCollisionPhysicsFaceGetFrictionForceValue((uint8_t *)hits[i], &friction);
+        if (kinetic == 1) {
+            iCollisionPhysicsGetKineticFrictionForce(&hits[i]->motion, friction, &kin);
+            fr.x += kin.x;
+            fr.y += kin.y;
+            fr.z += kin.z;
+        } else {
+            staticSum += friction;
+        }
+    }
+    if (kinetic == 1) {
+        force.x = -e.x; force.y = -e.y; force.z = -e.z;
+        force.x += fr.x; force.y += fr.y; force.z += fr.z;
+    } else if (limit[0] < staticSum) {
+        force.x = -b.x; force.y = -b.y; force.z = -b.z;
+    } else {
+        kinetic = 1;
+        force.x = -e.x; force.y = -e.y; force.z = -e.z;
+    }
+    if (coll->noProject == 0)
+        sub_800732D8(phys, hits, count, &force);
+    PhysicsGobjRegisterForce(self, &force);
+    if (other != NULL) {
+        force.x = -force.x; force.y = -force.y; force.z = -force.z;
+        PhysicsGobjRegisterForce(other, &force);
+    }
+    *kineticOut = kinetic;
+    return 1;
+#undef SF_DM_COEF
+#undef phys
+#undef hits
+}
+#endif

@@ -15465,6 +15465,30 @@
         "size": 164,
         "target_sha256": "292ece4d1e42f3e65912afd87debca67331b91f5828e4b67db6e737ae416d1f4"
       }
+    },
+    {
+      "name": "sub_80044870",
+      "address": "0x80044870",
+      "size": 144,
+      "prototype": "0x800454B8",
+      "target_sha256": "2a37539108fe3d90ade530500e2d889d522d5d3c489b577fe4aba7d39b5a247e",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "CollisionPhysicsGobj_DetectorMotion",
+      "address": "0x800734E4",
+      "size": 1604,
+      "prototype": "0x80073040",
+      "target_sha256": "79bc3e87315b8c8a1464348dd0dbf783fd8a6f2490c468bbae1610b4acfd9919",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -17652,6 +17676,18 @@
     {
       "name": "ApplyRotMatrix",
       "address": "0x800EAF54"
+    },
+    {
+      "name": "sub_80072274",
+      "address": "0x80072274"
+    },
+    {
+      "name": "sub_8007265C",
+      "address": "0x8007265C"
+    },
+    {
+      "name": "sub_8007159C",
+      "address": "0x8007159C"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -25481,6 +25517,13 @@
       "address": "0x8014AC70",
       "size": 4,
       "identity_evidence": "Authored name; overlay code outside the main text called by ParticleUpdate for the player breath puff when gSysInfo is 9, bound as a symbol",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_80116670",
+      "address": "0x80116670",
+      "size": 4,
+      "identity_evidence": "Authored name; interface flicker counter stepped by sub_80044870",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "f3a06b0e4c6897cf059ec96670de5d357b7bf63b78de3e87c6a2bd2ef045817b",
+  "source_digest": "72ad82fbba6c02cf8f56c6f34072e125bb9f94d35b79de315836dc8833d4892e",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -21978,12 +21978,42 @@
         "compiled_sha256": "292ece4d1e42f3e65912afd87debca67331b91f5828e4b67db6e737ae416d1f4",
         "exact": true
       }
+    },
+    {
+      "name": "sub_80044870",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80044870",
+      "target_size": 144,
+      "compiled_size": 144,
+      "compiled_sha256": "2a37539108fe3d90ade530500e2d889d522d5d3c489b577fe4aba7d39b5a247e",
+      "exact": true
+    },
+    {
+      "name": "CollisionPhysicsGobj_DetectorMotion",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800734E4",
+      "target_size": 1604,
+      "compiled_size": 1604,
+      "compiled_sha256": "79bc3e87315b8c8a1464348dd0dbf783fd8a6f2490c468bbae1610b4acfd9919",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "f3a06b0e4c6897cf059ec96670de5d357b7bf63b78de3e87c6a2bd2ef045817b",
+    "source_digest": "72ad82fbba6c02cf8f56c6f34072e125bb9f94d35b79de315836dc8833d4892e",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
