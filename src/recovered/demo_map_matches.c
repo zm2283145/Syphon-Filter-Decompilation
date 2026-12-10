@@ -13080,3 +13080,182 @@ int32_t sub_8006F8C0(void *objArg)
 #undef obj
 }
 #endif
+
+/* 0x800362C4: sub_800362C4 (prototype counterpart func_80036D24 (joystick.c), unnamed in both MAPs). Joystick movement step for the CAS joystick object: inlines the next-angle step (rounded rotation deltas added to the current rotation, wrapped to +/-2048) and the angle-to-matrix conversion to get the facing vector; with direction input disabled registers a zero movement of type 5. Otherwise maps the stick vector to world space through sub_80035F4C, handles the look modes (3, or 4 without input) by zeroing movement for types 5, 8 and 9 or steering from the animation frame, and then picks movement type 5, 6 or 7 from camera mode 8, the collision mode, the CAS action, the facing dot product, the first-person camera window and the aim-state transitions, demoting to 5 on edge flag 8. Registers the movement, requests CAS action 4, stores speed and input and updates the run counter. Returns 1, or 0 without a runtime object, movement or controller. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_800362C4(void *joyArg)
+{
+    typedef struct SfJtVec { int32_t x, y, z, w; } SfJtVec;
+    typedef struct SfJtRot { int16_t x, y, z, w; } SfJtRot;
+    typedef struct SfJtMat { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfJtMat;
+    typedef struct SfJtStick { uint8_t pad0[16]; SfJtVec unit; int32_t len; } SfJtStick;
+    typedef struct SfJtJoy { uint8_t pad0[100]; SfJtStick stick; uint8_t pad136[208]; uint32_t prevAim; uint32_t aim; uint8_t pad352[4]; int32_t lookLock; int32_t mode; uint8_t pad364[16]; int32_t runTicks; } SfJtJoy;
+    typedef struct SfJtCtl { uint8_t pad0[8]; SfJtVec input; uint8_t pad24[16]; int32_t speed; uint8_t pad44[16]; int32_t type; } SfJtCtl;
+    typedef struct SfJtColl { int32_t mode; } SfJtColl;
+    typedef struct SfJtMove { uint8_t pad0[192]; SfJtVec rot; SfJtVec rotStep; uint8_t pad224[180]; uint32_t edge; SfJtCtl *ctl; uint8_t pad412[4]; SfJtColl *coll; } SfJtMove;
+    typedef struct SfJtFrame { uint8_t pad0[12]; SfJtMat *mat; } SfJtFrame;
+    typedef struct SfJtCas { uint32_t flags; uint8_t pad4[4]; uint8_t active; } SfJtCas;
+    typedef struct SfJtObj { int16_t pad0; int16_t id; uint8_t pad4[4]; SfJtFrame *anim; SfJtMove *move; SfJtCas *cas; } SfJtObj;
+    typedef struct SfJtInfo { uint8_t pad0[52]; SfJtObj *runtime; uint8_t pad56[20]; } SfJtInfo;
+    extern SfJtInfo *sfJtInfos __asm__("gameObjectsInfo");
+    extern int32_t gCASJoystickGobjID;
+    extern const SfJtVec sfJtZero __asm__("SfJoyZeroVector");
+    extern void sfJtRotMatrixYXZ(SfJtRot *r, SfJtMat *m) __asm__("RotMatrixYXZ");
+    extern uint8_t sfJtCamMode(int32_t mode) __asm__("GameCameraCheckMode");
+    extern uint8_t sfJtNoDir(void) __asm__("JoystickIsDirInputDeactivated");
+    extern int32_t sfJtRegister(SfJtObj *gobj, SfJtVec *world, int32_t type) __asm__("MovementGobjRegisterCharacterMovement");
+    extern void sub_80035F4C(SfJtVec *in, SfJtVec *out, int32_t mode);
+#define joy ((SfJtJoy *)joyArg)
+#define SF_FIX_INT(v) ((v) >= 0 ? (v) >> 12 : -(-(v) >> 12))
+#define SF_WRAP(a) if ((a) > 2048) (a) -= 4096; else if ((a) < -2048) (a) += 4096
+    SfJtVec world = sfJtZero;
+    SfJtObj *gobj = sfJtInfos[gCASJoystickGobjID].runtime;
+    SfJtStick *stick = &joy->stick;
+    SfJtCtl *ctl;
+    int32_t type;
+    SfJtVec fwd;
+    SfJtVec local;
+    SfJtVec angle;
+    int32_t speed;
+    int32_t kind;
+    uint8_t fps;
+    uint8_t behind;
+    int32_t dot;
+    inline void dot3(SfJtVec *a, SfJtVec *b, int32_t *out)
+    {
+        *out = EGSMathFIXMul(a->x, b->x) + EGSMathFIXMul(a->y, b->y) + EGSMathFIXMul(a->z, b->z);
+    }
+
+    if (gobj == 0 || gobj->move == 0 || gobj->move->ctl == 0) {
+        return 0;
+    }
+    ctl = gobj->move->ctl;
+    type = ctl->type;
+    {
+        SfJtVec d;
+
+        d.x = SF_FIX_INT(gobj->move->rotStep.x);
+        d.y = SF_FIX_INT(gobj->move->rotStep.y);
+        d.z = SF_FIX_INT(gobj->move->rotStep.z);
+        angle.x = gobj->move->rot.x + d.x;
+        SF_WRAP(angle.x);
+        angle.y = gobj->move->rot.y + d.y;
+        SF_WRAP(angle.y);
+        angle.z = gobj->move->rot.z + d.z;
+        SF_WRAP(angle.z);
+    }
+    {
+        SfJtRot r;
+        SfJtMat m;
+
+        r.x = -angle.x;
+        r.y = angle.y;
+        r.z = -angle.z;
+        sfJtRotMatrixYXZ(&r, &m);
+        m.m[0][1] = -m.m[0][1];
+        m.m[1][0] = -m.m[1][0];
+        m.m[1][2] = -m.m[1][2];
+        m.m[2][1] = -m.m[2][1];
+        fwd.x = m.m[0][2];
+        fwd.y = m.m[1][2];
+        fwd.z = m.m[2][2];
+    }
+    fps = sfJtCamMode(0);
+    if (sfJtNoDir()) {
+        world.x = 0;
+        world.y = 0;
+        world.z = 0;
+        sfJtRegister(gobj, &world, 5);
+        local.x = 0;
+        local.y = 0;
+        local.z = 0;
+        ctl->input = local;
+        CASRequestAction(gobj->id, 4);
+        return 1;
+    }
+    local = stick->unit;
+    if (stick->unit.x != 0 || stick->unit.y != 0 || stick->unit.z != 0) {
+        sub_80035F4C(&stick->unit, &world, 1);
+        speed = stick->len;
+    } else {
+        speed = 0;
+        world.x = 0;
+        world.y = 0;
+        world.z = 0;
+    }
+    if (joy->mode == 3 || (joy->mode == 4 && local.x == 0 && local.y == 0 && local.z == 0)) {
+        if (type == 5 || type == 8 || type == 9) {
+            speed = 0;
+            world.x = 0;
+            world.y = 0;
+            world.z = 0;
+            local.x = 0;
+            local.y = 0;
+            local.z = 0;
+        } else {
+            speed = 0x1000;
+            world.x = gobj->anim->mat->m[0][2];
+            world.y = gobj->anim->mat->m[1][2];
+            world.z = gobj->anim->mat->m[2][2];
+            world.y = -world.y;
+            sub_80035F4C(&local, &world, 0);
+        }
+        kind = type;
+    } else if (sfJtCamMode(8)) {
+        kind = 5;
+    } else if (gobj->move->coll->mode == 1 && gobj->cas->active != 8) {
+        kind = 5;
+    } else if (!(gobj->cas->active == 4 || gobj->cas->active == 10 || gobj->cas->active == 12) &&
+               (world.x != 0 || world.y != 0 || world.z != 0)) {
+        if (gobj->cas->active == 8) {
+            if ((local.z >= 0 ? local.z : -local.z) < 0xF0A) {
+                kind = 6;
+            } else {
+                kind = 5;
+            }
+        } else if (!(gobj->cas->active == 1 || gobj->cas->active == 2 || gobj->cas->active == 9)) {
+            kind = 5;
+        } else {
+            dot3(&fwd, &world, &dot);
+            if (joy->aim >= 2) {
+                dot = -dot;
+            }
+            behind = dot < 0xDDC;
+            if ((type == 5 || type == 8 || type == 9) &&
+                (fps ? (joy->lookLock == 0 && local.z >= -0xA49 && local.z <= 0xA49) : behind)) {
+                kind = 5;
+            } else if (joy->prevAim >= 2 && joy->aim < 2) {
+                kind = 5;
+            } else if (joy->prevAim < 2 && joy->aim >= 2) {
+                kind = 5;
+            } else if (joy->aim >= 2) {
+                kind = 6;
+            } else {
+                kind = 7;
+            }
+        }
+    } else {
+        kind = 5;
+    }
+    if ((kind == 6 && joy->aim < 2) || (kind == 7 && (gobj->cas->active == 2 || (gobj->cas->flags & 0x100000)))) {
+        if (gobj->move->edge & 8) {
+            kind = 5;
+        }
+    }
+    sfJtRegister(gobj, &world, kind);
+    CASRequestAction(gobj->id, 4);
+    ctl->speed = speed;
+    ctl->input = local;
+    if (kind == 7) {
+        joy->runTicks = 10;
+    } else if (joy->runTicks > 0) {
+        joy->runTicks--;
+    } else {
+        joy->runTicks = 0;
+    }
+    return 1;
+#undef SF_WRAP
+#undef SF_FIX_INT
+#undef joy
+}
+#endif
