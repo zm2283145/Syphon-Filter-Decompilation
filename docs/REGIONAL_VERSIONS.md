@@ -397,8 +397,15 @@ preserves the 344-byte allocation request, selected initialization stores,
 untouched gaps and padding, and its own allocator binding. Access views add
 no independent Data credit.
 
-All 2,597 registered regional routines were relinked and verified against
+ObjectElectronicDestruction (184 bytes) and the breakable-object explosion
+handler at US 0x8002DEB8 (644 bytes) from round 81 also reproduce all code in
+every additional build. Each retains its actual separate function boundary,
+build-specific callee/global bindings, and the original signed message id.
+The electronic destruction routine uses its prototype MAP name; the second
+routine retains an authored address name. No new Data credit is added.
+
+All 2,611 registered regional routines were relinked and verified against
 their own executable, and each genuine objdiff report was regenerated and
-verified. US 1.1 has 382 verified routines / 45,136 code bytes, Japan has
-374 / 42,900, PAL English has 369 / 41,964, and PAL French, German, Italian
-and Spanish each have 368 / 41,868. These are per-build totals.
+verified. US 1.1 has 384 verified routines / 45,964 code bytes, Japan has
+376 / 43,728, PAL English has 371 / 42,792, and PAL French, German, Italian
+and Spanish each have 370 / 42,696. These are per-build totals.

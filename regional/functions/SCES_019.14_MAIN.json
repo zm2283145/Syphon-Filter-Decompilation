@@ -1,7 +1,7 @@
 {
  "version": "SCES_019.14_MAIN",
  "executable_sha256": "033855451bee8b18dc00d99e0ec8586be880f00f644b687bcd01dbbc11edd45e",
- "verified_us_commit": "7231af6c6b258123523d6d12030e9f354e37f51f",
+ "verified_us_commit": "02911bd847a32397bc9f1c7dc51d36af22aeef58",
  "functions": [
   {
    "name": "ReverbOn",
@@ -3809,6 +3809,33 @@
    ],
    "source_path": "src/recovered/demo_map_matches.c",
    "us_address": "0x8004A240"
+  },
+  {
+   "name": "ObjectElectronicDestruction",
+   "address": "0x8002E77C",
+   "size": 184,
+   "target_sha256": "438726e0c4e71003208cc58dd389c57ae63890e79dc738bcfca9dbcbc69d6b51",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gExploDir"
+   ],
+   "source_path": "src/recovered/demo_map_matches.c",
+   "us_address": "0x8002DE00"
+  },
+  {
+   "name": "sub_8002DEB8",
+   "address": "0x8002E834",
+   "size": 644,
+   "target_sha256": "8a7564605c44f29a0f71ae32c2b77c27de0f107b4465688d6bf817850f7e5471",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "source_path": "src/recovered/demo_map_matches.c",
+   "us_address": "0x8002DEB8"
   }
  ],
  "external_functions": [
@@ -4407,6 +4434,30 @@
   {
    "name": "EGSMemMalloc",
    "address": "0x800DF02C"
+  },
+  {
+   "name": "ParticleSmoke",
+   "address": "0x8005056C"
+  },
+  {
+   "name": "EGSAnimShowDetailDef",
+   "address": "0x800D9B78"
+  },
+  {
+   "name": "sub_8002DDBC",
+   "address": "0x8002E738"
+  },
+  {
+   "name": "ObjectRemoveAndIgnoreBulletHoles",
+   "address": "0x8002AD80"
+  },
+  {
+   "name": "MovementAddGobj",
+   "address": "0x80049448"
+  },
+  {
+   "name": "DamageExplosion",
+   "address": "0x8006B540"
   }
  ],
  "global_symbols": [
@@ -5556,8 +5607,14 @@
    "address": "0x801175B1",
    "size": 1,
    "access_width": 1
+  },
+  {
+   "name": "gExploDir",
+   "address": "0x8010C3D8",
+   "size": 16,
+   "access_width": 4
   }
  ],
- "verified_functions": 368,
- "verified_bytes": 41868
+ "verified_functions": 370,
+ "verified_bytes": 42696
 }
