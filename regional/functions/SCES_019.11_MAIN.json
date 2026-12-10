@@ -1,7 +1,7 @@
 {
  "version": "SCES_019.11_MAIN",
  "executable_sha256": "059c6cbfabe686555b4bb45c61c3116b42eadbf1ac9c94b10ae4416891c38a95",
- "verified_us_commit": "94e37e35e07790f54342009697f10cbc73b31555",
+ "verified_us_commit": "b4e8415dd073bce62c0da685f068e2a2152d310f",
  "functions": [
   {
    "name": "ReverbOn",
@@ -3850,6 +3850,34 @@
    ],
    "source_path": "src/recovered/demo_map_matches.c",
    "us_address": "0x8007DFD4"
+  },
+  {
+   "name": "sub_8002A0A4",
+   "address": "0x8002A8D0",
+   "size": 432,
+   "target_sha256": "50536897766c9de40c3c07c3060d04634612d9fa1cfd8568ad3b183d8b9e578e",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gObjPlayer,gameObjectsInfo"
+   ],
+   "source_path": "src/recovered/demo_map_matches.c",
+   "us_address": "0x8002A0A4"
+  },
+  {
+   "name": "iObjectDoMovieEx",
+   "address": "0x8002AA80",
+   "size": 76,
+   "target_sha256": "70ea1e65c5bdf31f71c4bbcd9f810d78c33b17613dc13c130f51e2e467d32752",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=SfByte_80116925"
+   ],
+   "source_path": "src/recovered/demo_map_matches.c",
+   "us_address": "0x8002A254"
   }
  ],
  "external_functions": [
@@ -4472,6 +4500,34 @@
   {
    "name": "DamageExplosion",
    "address": "0x8006B3F0"
+  },
+  {
+   "name": "EGSGeometry_GetFuzzyXZDistancePoint2Point",
+   "address": "0x800E09EC"
+  },
+  {
+   "name": "SfObjectStartSong",
+   "address": "0x8002A720"
+  },
+  {
+   "name": "SfObjectStopSong",
+   "address": "0x8002A760"
+  },
+  {
+   "name": "sub_800CA750",
+   "address": "0x800CAD48"
+  },
+  {
+   "name": "SysStatePop",
+   "address": "0x800168B4"
+  },
+  {
+   "name": "InterfaceForceOff",
+   "address": "0x8003B974"
+  },
+  {
+   "name": "SysPlayMovie",
+   "address": "0x80016D88"
   }
  ],
  "global_symbols": [
@@ -5627,8 +5683,20 @@
    "address": "0x8010BE90",
    "size": 16,
    "access_width": 4
+  },
+  {
+   "name": "SfByte_80116925",
+   "address": "0x8011709D",
+   "size": 1,
+   "access_width": 1
+  },
+  {
+   "name": "gObjectMovieInfo",
+   "address": "0x80119C28",
+   "size": 148,
+   "access_width": 4
   }
  ],
- "verified_functions": 371,
- "verified_bytes": 43528
+ "verified_functions": 373,
+ "verified_bytes": 44036
 }

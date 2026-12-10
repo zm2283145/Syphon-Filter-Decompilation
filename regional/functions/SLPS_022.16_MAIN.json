@@ -1,7 +1,7 @@
 {
  "version": "SLPS_022.16_MAIN",
  "executable_sha256": "779c18903711f46795734a33f658ff517ae48eac6197d29ced4c9e703bb155d2",
- "verified_us_commit": "94e37e35e07790f54342009697f10cbc73b31555",
+ "verified_us_commit": "b4e8415dd073bce62c0da685f068e2a2152d310f",
  "functions": [
   {
    "name": "ReverbOn",
@@ -3909,6 +3909,49 @@
    ],
    "source_path": "src/recovered/demo_map_matches.c",
    "us_address": "0x8007DFD4"
+  },
+  {
+   "name": "sub_8002A0A4",
+   "address": "0x8002A630",
+   "size": 432,
+   "target_sha256": "b4b2411513d1fbda59e59df71743c808fd5a34fae6ffe684c348ff17846c8a19",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gObjPlayer,gameObjectsInfo"
+   ],
+   "source_path": "src/recovered/demo_map_matches.c",
+   "us_address": "0x8002A0A4"
+  },
+  {
+   "name": "iObjectDoMovieEx",
+   "address": "0x8002A7E0",
+   "size": 76,
+   "target_sha256": "816630f3e6ec15d4cc68ec71cb5fd2c4706f380906984bad3726247365bf5a9f",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=SfByte_80116925"
+   ],
+   "source_path": "src/recovered/demo_map_matches.c",
+   "us_address": "0x8002A254"
+  },
+  {
+   "name": "ObjectDoMovieEx",
+   "address": "0x8002A82C",
+   "size": 340,
+   "target_sha256": "8fe667c6325f0fa32e72b4d58bcc030abfe249419a332b8fb47ac130ed5c2b8f",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=SfMovieNameFormat,SfMovieStallName,SfObjectSourceFile,gSniperMode,mSniperCameraIsActive,SfByte_80116925,SfStreamFlags",
+    "--absolute-la"
+   ],
+   "source_path": "src/recovered/demo_map_matches.c",
+   "us_address": "0x8002A2A0"
   }
  ],
  "external_functions": [
@@ -4539,6 +4582,46 @@
   {
    "name": "DamageExplosion",
    "address": "0x8006B144"
+  },
+  {
+   "name": "EGSGeometry_GetFuzzyXZDistancePoint2Point",
+   "address": "0x800E097C"
+  },
+  {
+   "name": "SfObjectStartSong",
+   "address": "0x8002A480"
+  },
+  {
+   "name": "SfObjectStopSong",
+   "address": "0x8002A4C0"
+  },
+  {
+   "name": "sub_800CA750",
+   "address": "0x800CACB8"
+  },
+  {
+   "name": "SysStatePop",
+   "address": "0x80016614"
+  },
+  {
+   "name": "InterfaceForceOff",
+   "address": "0x8003B6D0"
+  },
+  {
+   "name": "SysPlayMovie",
+   "address": "0x80016AE8"
+  },
+  {
+   "name": "SysStall",
+   "address": "0x80016270"
+  },
+  {
+   "name": "EGSDebugAssert",
+   "address": "0x800DE2D4"
+  },
+  {
+   "name": "sprintf",
+   "address": "0x800ED134"
   }
  ],
  "global_symbols": [
@@ -5694,8 +5777,50 @@
    "address": "0x8010BE20",
    "size": 16,
    "access_width": 4
+  },
+  {
+   "name": "SfByte_80116925",
+   "address": "0x80117065",
+   "size": 1,
+   "access_width": 1
+  },
+  {
+   "name": "gObjectMovieInfo",
+   "address": "0x80119BF0",
+   "size": 148,
+   "access_width": 4
+  },
+  {
+   "name": "mSniperCameraIsActive",
+   "address": "0x8011666C",
+   "size": 1,
+   "access_width": 1
+  },
+  {
+   "name": "SfStreamFlags",
+   "address": "0x8012E072",
+   "size": 2,
+   "access_width": 2
+  },
+  {
+   "name": "SfMovieNameFormat",
+   "address": "0x80116650",
+   "size": 8,
+   "access_width": 1
+  },
+  {
+   "name": "SfMovieStallName",
+   "address": "0x80116658",
+   "size": 6,
+   "access_width": 1
+  },
+  {
+   "name": "SfObjectSourceFile",
+   "address": "0x80010F18",
+   "size": 11,
+   "access_width": 1
   }
  ],
- "verified_functions": 377,
- "verified_bytes": 44560
+ "verified_functions": 380,
+ "verified_bytes": 45408
 }

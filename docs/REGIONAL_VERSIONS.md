@@ -411,8 +411,15 @@ classification and final flag restriction. The original MAP name is unknown;
 the address name and authored access views remain explicit, with no new Data
 credit.
 
-All 2,618 registered regional routines were relinked and verified against
+The ambient-sound timer (432 bytes) and iObjectDoMovieEx (76 bytes) from US
+round 83 also reproduce all code in every additional build. ObjectDoMovieEx
+(340 bytes) matches in US 1.1 and Japan. No unique identical instruction-shape
+candidate was found for the PAL movie launcher, so it remains uncredited
+there. The movie-info and launcher string bindings are observed access
+prefixes only and receive no Data credit.
+
+All 2,634 registered regional routines were relinked and verified against
 their own executable, and each genuine objdiff report was regenerated and
-verified. US 1.1 has 385 verified routines / 46,796 code bytes, Japan has
-377 / 44,560, PAL English has 372 / 43,624, and PAL French, German, Italian
-and Spanish each have 371 / 43,528. These are per-build totals.
+verified. US 1.1 has 388 verified routines / 47,644 code bytes, Japan has
+380 / 45,408, PAL English has 374 / 44,132, and PAL French, German, Italian
+and Spanish each have 373 / 44,036. These are per-build totals.
