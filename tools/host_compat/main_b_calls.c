@@ -1212,3 +1212,24 @@ void InitBxv2(void *box, uint8_t *faces, int32_t damage, uint32_t flags)
     args[3] = flags;
     (void)sf_draft_call(0x80076630u, 4u, args);
 }
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+void TargetAcquire(void *gobj, int32_t mode)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)gobj;
+    args[1] = (uint32_t)mode;
+    (void)sf_draft_call(0x8003320Cu, 2u, args);
+}
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+void NPCInitSlot(uint8_t *gobj, int32_t slot)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)gobj;
+    args[1] = (uint32_t)slot;
+    (void)sf_draft_call(0x800654F4u, 2u, args);
+}
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+void sub_80075E80(void)
+{
+    (void)sf_draft_call(0x80075E80u, 0u, NULL);
+}

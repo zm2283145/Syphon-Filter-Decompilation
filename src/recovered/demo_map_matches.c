@@ -13639,3 +13639,220 @@ uint8_t sub_8004308C(uint8_t active)
 #undef SF_MN_XY
 }
 #endif
+
+/* 0x8003320C: TargetAcquire (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Acquire or drop a target for a game object. NPC-controlled objects (state 2) with control flag 0x1000000 take their reference object when it still has health and is either the special object 666 or not of model class 55; otherwise sub_80032340 picks one. Player objects keep, re-validate (sub_80031F2C), pick (mode 0 or no target), cycle (mode 1, sub_800329A4, sets target flag 8) or drop (mode 2) the target. Weapons 18 and 21 (without the flashlight) request CAS action 45; otherwise, unless the CAS flags hold 0x2000000 or the flashlight is on, a valid target requests action 43 and an invalid one clears the target, requests action 45 (except mode 2) and clears the targeting-mode byte. Player objects then update the target camera (sub_80031E7C); any change of target id calls sub_80031918. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void TargetAcquire(void *rtArg, int32_t mode)
+{
+    typedef struct SfTaTarget { int16_t targetId; int16_t pad2; uint32_t flags; } SfTaTarget;
+    typedef struct SfTaHealth { uint8_t pad0[8]; int16_t health; } SfTaHealth;
+    typedef struct SfTaNpc { uint8_t pad0[32]; uint32_t flags; } SfTaNpc;
+    typedef struct SfTaCas { uint32_t flags; } SfTaCas;
+    typedef struct SfTaRt { uint8_t pad0[2]; int16_t id; uint8_t pad4[12]; SfTaCas *cas; SfTaTarget *target; SfTaHealth *health; SfTaNpc *npc; uint8_t pad32[2]; uint8_t npcState; } SfTaRt;
+    typedef struct SfTaInfo { int32_t model; uint8_t pad4[44]; int32_t refId; SfTaRt *runtime; uint8_t pad56[20]; } SfTaInfo;
+    typedef struct SfTaModel { int16_t type; uint8_t pad2[18]; } SfTaModel;
+    extern SfTaInfo *taObjects __asm__("gameObjectsInfo");
+    extern SfTaModel *taModels __asm__("gameObjectsModelInfo");
+    extern int32_t gCurrentWeapon;
+    extern int32_t gPlayerFlashlight;
+    extern uint8_t SfByte_80116B7C;
+    extern int32_t taPickTarget(SfTaRt *rt) __asm__("sub_80032340");
+    extern uint8_t taStillValid(SfTaRt *rt, int32_t id, int32_t arg) __asm__("sub_80031F2C");
+    extern int32_t taNextTarget(SfTaRt *rt) __asm__("sub_800329A4");
+    extern void taCasRequest(int32_t id, int32_t action) __asm__("CASRequestAction");
+    extern void taCameraUpdate(void) __asm__("sub_80031E7C");
+    extern void taTargetChanged(SfTaTarget *target) __asm__("sub_80031918");
+#define rt ((SfTaRt *)rtArg)
+    SfTaTarget *target;
+    int32_t prev;
+    int32_t id;
+    uint8_t targeting;
+
+    target = rt->target;
+    prev = target->targetId;
+    if (rt->npcState == 2) {
+        id = -1;
+        if (rt->npc->flags & 0x1000000) {
+            int32_t ref = taObjects[rt->id].refId;
+            SfTaRt *other = taObjects[ref].runtime;
+            if (other->health->health > 0) {
+                if (other->id == 666 || taModels[taObjects[other->id].model].type != 55) {
+                    id = ref;
+                }
+            }
+        }
+        if (id < 0) {
+            id = taPickTarget(rt);
+        }
+        target->targetId = id;
+    } else {
+        targeting = SfByte_80116B7C;
+        if (mode == 0 || (prev < 0 && mode != 2)) {
+            if (targeting && prev >= 0) {
+                if (!taStillValid(rt, prev, 0)) {
+                    target->targetId = -1;
+                }
+            } else {
+                target->targetId = taPickTarget(rt);
+            }
+        } else if (mode == 1) {
+            target->targetId = taNextTarget(rt);
+            target->flags |= 8;
+        } else if (mode == 2) {
+            target->targetId = -1;
+            SfByte_80116B7C = 0;
+        }
+        if (gCurrentWeapon == 18 || (gCurrentWeapon == 21 && !gPlayerFlashlight)) {
+            taCasRequest(rt->id, 45);
+        } else if (!(rt->cas->flags & 0x2000000) && !gPlayerFlashlight) {
+            if (rt->target->targetId >= 0 && taStillValid(rt, target->targetId, 0)) {
+                taCasRequest(rt->id, 43);
+            } else {
+                target->targetId = -1;
+                if (mode != 2) {
+                    taCasRequest(rt->id, 45);
+                }
+                SfByte_80116B7C = 0;
+            }
+        }
+        taCameraUpdate();
+    }
+    if (target->targetId != prev) {
+        taTargetChanged(target);
+    }
+#undef rt
+}
+#endif
+
+/* 0x800654F4: NPCInitSlot (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Bind an NPC object to slot `slot`: target, movement and path-control records from the per-slot arrays, movement and CAS parameters (0x75C0, 0x18500, 0x1000, 0x333, 0x333), physics and collision defaults and a 160-frame slot timer. Loads the object's path (LevelGetPathInfo) and copies its next and current path points into the path controller. Retail adds a facing step: with NPC flag 0x20 at path point 0 it faces away from the first linked point (EGSFrameSetOrientation). Clears NPC flag 0x400, the NPC byte at +69 and the slot's flag byte. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void NPCInitSlot(void *objArg, int32_t slot)
+{
+    typedef struct SfNiVec { int32_t vx, vy, vz, pad; } SfNiVec;
+    typedef struct SfNiPoint { int16_t x, y, z; uint8_t pad6[2]; int8_t links[4]; } SfNiPoint;
+    typedef struct SfNiTarget { uint8_t pad0[2]; int16_t unk02; uint8_t pad4[176]; int32_t unkB4; int32_t unkB8; uint8_t pad188[28]; } SfNiTarget;
+    typedef struct SfNiPathCtrl { uint8_t pad0[68]; uint8_t active; uint8_t pad69[3]; SfNiVec from; SfNiVec to; uint8_t pad104[240]; } SfNiPathCtrl;
+    typedef struct SfNiMove { uint8_t pad0[408]; SfNiPathCtrl *pathCtrl; uint8_t pad412[12]; } SfNiMove;
+    typedef struct SfNiNpc { uint8_t pad0[32]; uint32_t flags; uint8_t pad36[31]; uint8_t curPoint; uint8_t nextPoint; uint8_t unk45; uint8_t pad70[7]; int8_t slot; } SfNiNpc;
+    typedef struct SfNiAnim { uint8_t pad0[12]; void *frame; } SfNiAnim;
+    typedef struct SfNiObj { uint8_t pad0[2]; int16_t id; uint8_t pad4[4]; SfNiAnim *anim; SfNiMove *move; uint8_t pad16[4]; SfNiTarget *target; uint8_t pad24[4]; SfNiNpc *npc; } SfNiObj;
+    extern SfNiTarget SfNpcTargetSlots[];
+    extern SfNiMove SfNpcMoveSlots[];
+    extern SfNiPathCtrl SfNpcPathCtrlSlots[];
+    extern int32_t SfNpcSlotTimers[];
+    extern uint8_t niSlotFlags[] __asm__("SfBytes_8011678C");
+    extern SfNiPoint *niPath __asm__("pathInfo");
+    extern void niTargetInit(void *obj, SfNiTarget *target, int32_t a, int32_t b) __asm__("sub_80032784");
+    extern void niMoveInit(void *obj, int32_t a, int32_t b, int32_t c, int32_t d) __asm__("MovementGobjInit");
+    extern void niMoveInitCas(void *obj, int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f) __asm__("MovementGobjInitCAS");
+    extern void niPhysicsInit(void *obj, int32_t a, int32_t b) __asm__("PhysicsGobjBasicInit");
+    extern void niCollisionInit(void *obj, uint32_t a, int32_t b, int32_t c, int32_t d, int32_t e) __asm__("CollisionGobjBasicInit");
+    extern void niGetPathInfo(int32_t id, int32_t *start, SfNiPoint **path) __asm__("LevelGetPathInfo");
+    extern void niSetOrientation(void *frame, void *a, SfNiVec *dir, void *b) __asm__("EGSFrameSetOrientation");
+#define obj ((SfNiObj *)objArg)
+    SfNiVec from;
+    SfNiVec to;
+    int32_t start;
+
+    obj->npc->slot = slot;
+    niTargetInit(obj, &SfNpcTargetSlots[slot], 2, 2);
+    obj->target->unk02 = 1;
+    obj->target->unkB4 = 0;
+    obj->target->unkB8 = 0;
+    obj->move = &SfNpcMoveSlots[slot];
+    niMoveInit(obj, 0, 0, 0, 0);
+    obj->move->pathCtrl = &SfNpcPathCtrlSlots[slot];
+    niMoveInitCas(obj, 0x75C0, 0x18500, 0x1000, 0x333, 0x333, 0);
+    niPhysicsInit(obj, -1, 1);
+    niCollisionInit(obj, 0x80000001, 0, 0, -1, -1);
+    SfNpcSlotTimers[slot] = 160;
+    niGetPathInfo(obj->id, &start, &niPath);
+    from.vx = niPath[obj->npc->nextPoint].x;
+    from.vy = niPath[obj->npc->nextPoint].y;
+    from.vz = niPath[obj->npc->nextPoint].z;
+    to.vx = niPath[obj->npc->curPoint].x;
+    to.vy = niPath[obj->npc->curPoint].y;
+    to.vz = niPath[obj->npc->curPoint].z;
+    obj->move->pathCtrl->active = 1;
+    obj->move->pathCtrl->from = from;
+    obj->move->pathCtrl->to = to;
+    if ((obj->npc->flags & 0x20) && obj->npc->curPoint == 0) {
+        SfNiVec here;
+        SfNiVec dir;
+        int32_t i;
+
+        here.vx = niPath[0].x;
+        here.vy = niPath[0].y;
+        here.vz = niPath[0].z;
+        for (i = 0; i < 3; i++) {
+            int32_t link = ((int8_t *)niPath)[i + 8];
+            if (link > 0) {
+                dir.vx = niPath[link].x;
+                dir.vy = niPath[link].y;
+                dir.vz = niPath[link].z;
+                break;
+            }
+        }
+        dir.vx = here.vx - dir.vx;
+        dir.vy = 0;
+        dir.vz = here.vz - dir.vz;
+        niSetOrientation(obj->anim->frame, NULL, &dir, NULL);
+    }
+    obj->npc->flags &= ~0x400;
+    obj->npc->unk45 = 0;
+    niSlotFlags[slot] = 0;
+#undef obj
+}
+#endif
+
+/* 0x80075E80: sub_80075E80 (authored name; retail-only routine with no prototype counterpart). Hotbox sweep for the player's current sector (gGabeSector, skipped for sector 0): builds a collision node bound to HotboxCallback, fetches the sector's rotated boxes and invokes the node callback with kind 4 for every box carrying flag 0x10 and hot bit 9, recording that bit in the node. Retail-only, with no prototype counterpart. Returns 1. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_80075E80(void)
+{
+    typedef struct SfHbNode { void *gobj; uint8_t type; uint8_t unk05; uint8_t flags; uint8_t pooled; uint8_t unk08; uint8_t pad9[3]; int32_t (*callback)(struct SfHbNode *node, int32_t kind, int32_t arg); struct SfHbNode *next; } SfHbNode;
+    typedef struct SfHbSector { void *model; uint8_t pad4[56]; } SfHbSector;
+    extern int16_t gGabeSector;
+    extern SfHbSector *hbSectors __asm__("gTerrSector");
+    extern int32_t gTerrSectorCount;
+    extern int32_t hbHotboxCallback(SfHbNode *node, int32_t kind, int32_t arg) __asm__("HotboxCallback");
+    extern void hbGetRotBoxes(void *model, uint32_t *count, uint32_t **boxes) __asm__("EGSDisplayGetSectorRotBoxList");
+    SfHbNode node;
+    SfHbSector *ts;
+    uint32_t count;
+    uint32_t *boxes;
+    uint32_t i;
+    int32_t sector;
+
+    sector = gGabeSector;
+    if (sector != 0) {
+        node.gobj = NULL;
+        node.type = 1;
+        node.unk05 = 1;
+        node.flags = 0;
+        node.pooled = 0;
+        node.callback = hbHotboxCallback;
+        node.unk08 = 0;
+        node.next = NULL;
+        if (sector < gTerrSectorCount && sector >= 0) {
+            ts = &hbSectors[sector];
+        } else {
+            ts = NULL;
+        }
+        hbGetRotBoxes(ts->model, &count, &boxes);
+        for (i = 0; i < count; i++) {
+            uint32_t *box = (uint32_t *)((uint8_t *)boxes + i * 72);
+
+            node.gobj = box;
+            if (*box & 0x10) {
+                int32_t hot = (*box >> 9) & 1;
+
+                node.unk08 = hot;
+                if (hot) {
+                    node.callback(&node, 4, 0);
+                }
+            }
+        }
+    }
+    return 1;
+}
+#endif

@@ -407,13 +407,6 @@ int32_t sub_8007E314(uint8_t mode)
     args[0] = (uint32_t)mode;
     return (int32_t)sf_draft_call(0x8007E314u, 1u, args);
 }
-void TargetAcquire(void *gobj, int32_t mode)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)(uintptr_t)gobj;
-    args[1] = (uint32_t)mode;
-    (void)sf_draft_call(0x8003320Cu, 2u, args);
-}
 int sf_host_sprintf_s(char *out, const char *format, const char *text)
 {
     uint32_t args[3];
@@ -459,13 +452,6 @@ int sf_host_printf_s(const char *format, const char *text)
     (void)text;
     return 0;
 }
-void NPCInitSlot(uint8_t *gobj, int32_t slot)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)(uintptr_t)gobj;
-    args[1] = (uint32_t)slot;
-    (void)sf_draft_call(0x800654F4u, 2u, args);
-}
 void sub_80048B0C(uint8_t *gobj)
 {
     uint32_t args[1];
@@ -506,10 +492,6 @@ void TerrainUpdateActivation(int32_t flag)
     uint32_t args[1];
     args[0] = (uint32_t)flag;
     (void)sf_draft_call(0x80080930u, 1u, args);
-}
-void sub_80075E80(void)
-{
-    (void)sf_draft_call(0x80075E80u, 0u, NULL);
 }
 void MovementAddGobj(uint8_t *gobj)
 {

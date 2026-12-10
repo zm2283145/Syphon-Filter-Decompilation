@@ -15697,6 +15697,45 @@
           "reason": "gcc 2.7.2 pads the two 25-entry jump tables (204 bytes with the zero word between them) to 8-byte alignment; retail leaves the following word unowned (checker f07e6374 accepts flagged unowned alignment padding after odd-length jump tables), credit stays at 204"
         }
       }
+    },
+    {
+      "name": "TargetAcquire",
+      "address": "0x8003320C",
+      "size": 740,
+      "prototype": "0x80033FB8",
+      "target_sha256": "1785a89d68833ddd414a31f96336096aa670eadf458e43373bdb66a64ac013fc",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gCurrentWeapon,gPlayerFlashlight,SfByte_80116B7C"
+      ]
+    },
+    {
+      "name": "NPCInitSlot",
+      "address": "0x800654F4",
+      "size": 1024,
+      "prototype": "0x80064F14",
+      "target_sha256": "742824a6ae8c52ca7d85f4b2731fca39d0509a4a799d1b1067b95a2574066cda",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-la",
+        "--absolute-externs=SfNpcTargetSlots,SfNpcMoveSlots,SfNpcPathCtrlSlots,SfNpcSlotTimers,SfBytes_8011678C"
+      ]
+    },
+    {
+      "name": "sub_80075E80",
+      "address": "0x80075E80",
+      "size": 280,
+      "target_sha256": "b77f572ab37bc1fb5739ff6fafeac3f8f625609b78ff4064062ae375e4b7f14c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gGabeSector,gTerrSector,gTerrSectorCount"
+      ]
     }
   ],
   "external_functions": [
@@ -16946,19 +16985,9 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "NPCInitSlot",
-      "address": "0x800654F4",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "sub_80048B0C",
       "address": "0x80048B0C",
       "status": "AUTHORED name: the prototype calls this routine but SIPHON.MAP has no symbol for it; reference only, no matching credit."
-    },
-    {
-      "name": "TargetAcquire",
-      "address": "0x8003320C",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
       "name": "sprintf",
@@ -17049,11 +17078,6 @@
       "name": "TerrainUpdateActivation",
       "address": "0x80080930",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "sub_80075E80",
-      "address": "0x80075E80",
-      "status": "Unnamed retail-only callee (no SIPHON.MAP counterpart); reference only, no matching credit."
     },
     {
       "name": "MovementGobjReset",
@@ -17909,6 +17933,10 @@
     {
       "name": "sub_8003D100",
       "address": "0x8003D100"
+    },
+    {
+      "name": "sub_80031F2C",
+      "address": "0x80031F2C"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -25848,6 +25876,35 @@
       "size": 248,
       "access_width": 4,
       "identity_evidence": "US retail read-only table of packed XY words read by sub_8004308C as the sweep quad corners (two words per step, four words per quad); authored name",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfNpcTargetSlots",
+      "address": "0x8011CF28",
+      "size": 1296,
+      "identity_evidence": "US retail per-NPC-slot target records (six 216-byte entries) bound by NPCInitSlot; authored name",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfNpcMoveSlots",
+      "address": "0x8011D438",
+      "size": 2544,
+      "identity_evidence": "US retail per-NPC-slot movement records (six 424-byte entries) bound by NPCInitSlot; authored name",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfNpcPathCtrlSlots",
+      "address": "0x8011DE28",
+      "size": 2064,
+      "identity_evidence": "US retail per-NPC-slot path-control records (six 344-byte entries) bound by NPCInitSlot; authored name",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfNpcSlotTimers",
+      "address": "0x8011E638",
+      "size": 24,
+      "access_width": 4,
+      "identity_evidence": "US retail per-NPC-slot words set to 160 by NPCInitSlot; authored name",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

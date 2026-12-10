@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "307ba217a3a230a4ad7c2efd9c3ec3c7d310809da549dabc5ca053e1998423af",
+  "source_digest": "40c191ca6efd6de1a995ac1c3be526a4b6a96b3cfa1fdae9220562a2bf63016a",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -22267,12 +22267,61 @@
         "exact": true,
         "unowned_alignment_pad": 4
       }
+    },
+    {
+      "name": "TargetAcquire",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gCurrentWeapon,gPlayerFlashlight,SfByte_80116B7C"
+      ],
+      "address": "0x8003320C",
+      "target_size": 740,
+      "compiled_size": 740,
+      "compiled_sha256": "1785a89d68833ddd414a31f96336096aa670eadf458e43373bdb66a64ac013fc",
+      "exact": true
+    },
+    {
+      "name": "NPCInitSlot",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-la",
+        "--absolute-externs=SfNpcTargetSlots,SfNpcMoveSlots,SfNpcPathCtrlSlots,SfNpcSlotTimers,SfBytes_8011678C"
+      ],
+      "address": "0x800654F4",
+      "target_size": 1024,
+      "compiled_size": 1024,
+      "compiled_sha256": "742824a6ae8c52ca7d85f4b2731fca39d0509a4a799d1b1067b95a2574066cda",
+      "exact": true
+    },
+    {
+      "name": "sub_80075E80",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gGabeSector,gTerrSector,gTerrSectorCount"
+      ],
+      "address": "0x80075E80",
+      "target_size": 280,
+      "compiled_size": 280,
+      "compiled_sha256": "b77f572ab37bc1fb5739ff6fafeac3f8f625609b78ff4064062ae375e4b7f14c",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "307ba217a3a230a4ad7c2efd9c3ec3c7d310809da549dabc5ca053e1998423af",
+    "source_digest": "40c191ca6efd6de1a995ac1c3be526a4b6a96b3cfa1fdae9220562a2bf63016a",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
