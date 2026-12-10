@@ -12598,3 +12598,75 @@ void GameCameraInit(void)
     SfGiMoveInfo(sfGiCam, 1, 8, 3);
 }
 #endif
+
+/* 0x80088770: sub_80088770 (prototype counterpart func_800874C0 (friendly.c, static), unnamed in both MAPs). Friendly ground snap: clears the snapped/airborne flag pair for ride kind 1 (or as flags 4 and 0x100000 dictate), probes the floor (sub_8008836C), stores the found face on the ride, sets or clears bit 7 of the animation byte at +11 for face kind 3, copies the face point and normal into the movement and rebuilds the shadow projection matrix (sub_8009498C), then marks the object grounded when the face is within 64 units and flatter than 0xB50 (or flag 4 is set) for non-kind-1 rides outside flag 0x100000, and airborne when no face is within 64 units. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_80088770(void *gobjArg)
+{
+    typedef struct { int32_t vx, vy, vz, pad; } SfFgVec;
+    typedef struct { int32_t kind; uint8_t pad04[4]; int16_t *normal; uint8_t pad0C[2]; int16_t slope; uint8_t pad10[4]; int16_t *point; } SfFgFace;
+    typedef struct { int32_t kind; uint8_t pad04[56]; SfFgFace *ground; } SfFgRide;
+    typedef struct { uint8_t pad00[308]; uint8_t shadowOk; uint8_t pad135[3]; uint8_t shadowMatrix[32]; } SfFgEdge;
+    typedef struct { uint8_t pad00[320]; SfFgVec groundPoint; SfFgVec groundNormal; uint8_t pad160[52]; uint32_t flags; SfFgEdge *edge; uint8_t pad19C[4]; SfFgRide *ride; } SfFgMove;
+    typedef struct { uint8_t pad00[11]; uint8_t flagB; } SfFgAnim;
+    typedef struct { uint8_t pad00[8]; SfFgAnim *anim; SfFgMove *move; } SfFgObj;
+    extern int32_t SfFgProbe(void *gobj, uint8_t *found, SfFgFace **face, int32_t *floorY, int32_t *dist) __asm__("sub_8008836C");
+    extern uint8_t SfFgShadowMatrix(SfFgVec *normal, void *matrix) __asm__("sub_8009498C");
+#define gobj ((SfFgObj *)gobjArg)
+    uint8_t found;
+    SfFgFace *face;
+    int32_t floorY;
+    int32_t dist;
+
+    if (gobj == 0 || gobj->move == 0 || gobj->move->ride == 0) {
+        return;
+    }
+    if (gobj->move->ride->kind == 1) {
+        gobj->move->flags &= ~0x100;
+        gobj->move->flags &= ~0x80000;
+    } else {
+        if (gobj->move->flags & 4) {
+            gobj->move->flags &= ~0x100;
+        }
+        if (gobj->move->flags & 0x100000) {
+            gobj->move->flags &= ~0x80000;
+        }
+    }
+    SfFgProbe(gobj, &found, &face, &floorY, &dist);
+    gobj->move->ride->ground = face;
+    if (face != 0 && face->kind == 3) {
+        gobj->anim->flagB |= 0x80;
+    } else {
+        gobj->anim->flagB &= 0x7F;
+    }
+    if (face != 0) {
+        SfFgVec point;
+        SfFgVec normal;
+        SfFgMove *move;
+
+        point.vx = face->point[0];
+        point.vy = face->point[1];
+        point.vz = face->point[2];
+        normal.vx = face->normal[0];
+        normal.vy = face->normal[1];
+        normal.vz = face->normal[2];
+        move = gobj->move;
+        move->groundPoint = point;
+        move->groundNormal = normal;
+        gobj->move->edge->shadowOk = SfFgShadowMatrix(&normal, gobj->move->edge->shadowMatrix);
+    } else {
+        gobj->move->edge->shadowOk = 0;
+    }
+    if (((found && dist <= 0x40 && face->slope < 0xB50) || (gobj->move->flags & 4)) &&
+        gobj->move->ride->kind != 1 && !(gobj->move->flags & 0x100000)) {
+        gobj->move->flags &= ~0x100;
+        gobj->move->flags |= 0x80000;
+    } else if (!found || dist > 0x40) {
+        if (gobj->move->ride->kind != 1 && !(gobj->move->flags & 4)) {
+            gobj->move->flags |= 0x100;
+            gobj->move->flags &= ~0x80000;
+        }
+    }
+#undef gobj
+}
+#endif
