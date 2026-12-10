@@ -7,8 +7,8 @@ hints, and no `volatile` on ordinary variables.
 
 ## Last published state
 
-- Last matching batch: round 77 (see "Resumed rounds"). Batch 29 was 270214a.
-- MAIN exact code: 466,636 / 817,844 B.
+- Last matching batch: round 79 (see "Resumed rounds"). Batch 29 was 270214a.
+- MAIN exact code: 468,128 / 817,844 B.
 - Batch integration appends to `src/recovered/demo_map_matches.c`. Routines that used
   MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation
   credit it in their comments and commit messages.
@@ -328,6 +328,10 @@ Check `origin/main` and the claims folder before taking any of these.
 - Round 76 adds npcGrenadeLanded (652 B, retail 0x800591FC, prototype MAP 0x8005A5DC). Retail expands the grenade-response and warning-voice logic. Preserve its last-iterated-object id parity even when the retained close NPC differs. The special voice case uses a normal switch, and the first NPC scan has the prototype inline helper's separate local index. Original MAP global aliases npcGrenadeLandedCheck, npcAlertByScream and mGrenadeGobj use minimum access views alongside the existing authored aliases. state45 remains an unknown field; no Data credit. MAIN 465,968.
 
 - Round 77 adds ShadowInit (668 B, retail 0x80093540, prototype MAP 0x80091344). It resets the six shadow packets and request head, then builds the 16x32 grayscale texture. Retail's radial fade divides by three; fixed-point conversion truncates negative values toward zero and the channel clamp is 0..31. Plain arithmetic/min/max macros preserve the original expression structure. Existing native host stub and shared headers remain unchanged. Texture and record access views add no independent Data credit. MAIN 466,636.
+
+- Round 78 adds sub_80083B1C (732 B), the retail-only screen-segment clipping coordinator for the two already matched helpers. It retains the address name because original MAP identity/source attribution is unknown. It preserves ignored helper results, both-helper handling for zero/unhandled shared masks, and x/y-only endpoint collapse. The native draft and shared headers remain unchanged. MAIN 467,368.
+
+- Round 79 adds sub_80030FA4 (760 B), the retail targeting movement-penalty update corresponding to unnamed prototype target.c func_80031C70. Retail adds a 40-tick weighted transition and clamps ramp progress at 128. The stored movement value narrows to signed 16 bits before comparison with the profile maximum. Original MAP identity is unknown; local timing fields are authored views and add no Data credit. Native draft and shared headers remain unchanged. MAIN 468,128.
 
 ## Deferred header batch (do once, at a session end)
 

@@ -16911,3 +16911,158 @@ void ShadowInit(void)
 #undef SF_SHADOW_FIX
 }
 #endif
+
+/* Retail 0x80083B1C, 732 bytes. Screen-segment clipping coordinator, kept
+ * under its authored address name because no original MAP identity is known.
+ * Builds two endpoint outcodes for x -150..134 and y -88..72. It computes
+ * the three coordinate differences, calls the existing clipping helpers and,
+ * for a single shared outside edge, collapses the two screen endpoints in
+ * the original order. Zero or unhandled shared masks run both helpers; their
+ * return values are intentionally ignored. Only x/y are copied on collapse.
+ * The four-word difference vector retains its unwritten fourth component.
+ * Local names and vector views are authored; original source attribution is
+ * unknown. Reconstructed independently from the US retail executable.
+ * The native draft implementation remains unchanged. */
+#ifdef SF_PS1_MATCHING
+void sub_80083B1C(int32_t *first, int32_t *second)
+{
+    extern int32_t sub_80083800(int32_t *, int32_t *, int32_t *, int32_t *);
+    extern int32_t sub_8008398C(int32_t *, int32_t *, int32_t *, int32_t *);
+    int32_t delta[4]; /* Only the three observed coordinate differences are written. */
+    int32_t flags[2] = { 0, 0 };
+    int32_t i;
+    int32_t *point;
+    for (i = 0; i < 2; i++) {
+        point = second;
+        if (i == 0) point = first;
+        if (point[0] > 134) flags[i] |= 2;
+        if (point[0] < -150) flags[i] |= 1;
+        if (point[1] > 72) flags[i] |= 8;
+        if (point[1] < -88) flags[i] |= 4;
+    }
+    if (!flags[0] && !flags[1]) return;
+    delta[0] = first[0]-second[0];
+    delta[1] = first[1]-second[1];
+    delta[2] = first[2]-second[2];
+    if ((flags[0] & flags[1]) != 0) {
+        switch (flags[0] & flags[1]) {
+        case 4:
+            sub_80083800(first, second, delta, flags);
+            if (first[1]<second[1]) {
+                first[1]=second[1];
+                first[0]=second[0];
+            }
+            else if (first[1]>second[1]) {
+                second[1]=first[1];
+                second[0]=first[0];
+            }
+            return;
+        case 8:
+            sub_80083800(first, second, delta, flags);
+            if (first[1]>second[1]) {
+                first[1]=second[1];
+                first[0]=second[0];
+            }
+            else if (first[1]<second[1]) {
+                second[1]=first[1];
+                second[0]=first[0];
+            }
+            return;
+        case 1:
+            sub_8008398C(first, second, delta, flags);
+            if (first[0]<second[0]) {
+                first[1]=second[1];
+                first[0]=second[0];
+            }
+            else if (first[0]>second[0]) {
+                second[1]=first[1];
+                second[0]=first[0];
+            }
+            return;
+        case 2:
+            sub_8008398C(first, second, delta, flags);
+            if (first[0]>second[0]) {
+                first[1]=second[1];
+                first[0]=second[0];
+            }
+            else if (first[0]<second[0]) {
+                second[1]=first[1];
+                second[0]=first[0];
+            }
+            return;
+        default: break;
+        }
+    }
+    sub_80083800(first, second, delta, flags);
+    sub_8008398C(first, second, delta, flags);
+}
+#endif
+
+/* Retail 0x80030FA4, 760 bytes. Targeting movement-penalty update. The
+ * prototype-oriented counterpart is func_80031C70 in target.c; it has no
+ * original name in SIPHON.MAP, so the authored retail address name is kept.
+ * Retail compares the saved bone/target identity, ramps the NPC penalty up to
+ * 128 steps, and preserves a decaying transition through the high-bit progress
+ * state. That transition divides its unsigned weighted interval by 40.
+ * The movement value truncates to signed 16 bits before the profile clamp.
+ * Player overrides and the original NPC activity/rate choices are retained.
+ * Record layouts, new retail timing fields and unknown flag names are authored
+ * access views; complete allocation extents remain unknown, with no new Data
+ * credit. Native host draft and shared headers remain unchanged.
+ * Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27,
+ * used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_80030FA4(void *actor)
+{
+    typedef struct SfMoveProfile { uint8_t opaque00[26]; int16_t maximum; uint8_t opaque1C[12]; uint16_t idle; } SfMoveProfile;
+    typedef struct SfMoveTarget { int16_t id; uint8_t opaque02[2]; uint32_t flags; uint8_t opaque08[40]; SfMoveProfile *profile; uint8_t opaque34[14]; int16_t movement; uint8_t opaque44[22]; int16_t bone; uint8_t opaque5C[72]; uint32_t moveTick; int32_t progress; } SfMoveTarget;
+    typedef struct SfMoveNpc { uint8_t opaque00[32]; uint32_t flags; uint8_t opaque24[46]; uint8_t active; } SfMoveNpc;
+    typedef struct SfMoveActor { uint8_t opaque00[2]; int16_t id; uint8_t opaque04[16]; SfMoveTarget *target; uint8_t opaque18[4]; SfMoveNpc *npc; } SfMoveActor;
+    extern int32_t gPlayerOffset;
+    extern int32_t gExeTick;
+    extern int16_t gSysInfo;
+    extern uint8_t *sfMoveLev __asm__("gLevData");
+    extern uint8_t SfByte_801168D0, SfByte_801168D1;
+    SfMoveActor *rt = actor;
+    SfMoveTarget *target = rt->target;
+    int32_t moving = 0;
+    uint32_t time;
+    int32_t elapsed, rate;
+    SfMoveActor *other;
+    if (rt->id==gPlayerOffset) {
+        other=*(SfMoveActor **)((uint8_t *)&gameObjectsInfo[target->id]+52);
+        if (target->flags&2) moving=other->id==target->bone;
+    } else if ((target->flags&2) && target->id==target->bone && (rt->npc->flags&256)) moving=1;
+    if (moving) {
+        if (rt->id!=gPlayerOffset) {
+            if (target->progress<0) {
+                time=target->progress&0x7fffffff;
+                elapsed=gExeTick-target->moveTick;
+                if (elapsed<40) target->moveTick=gExeTick-((time<<2)*(40-elapsed))/40u;
+                else target->moveTick=gExeTick;
+            }
+            time=(uint32_t)(gExeTick-target->moveTick)>>2;
+            if (time>128) time=128;
+            target->progress=time;
+            if ((rt->id==666 ? 666 : gameObjectsModelInfo[gameObjectsInfo[rt->id].definition_00].class_00)!=2 && !(rt->npc->flags&0x20000000)) {
+                if (gSysInfo!=0 || target->id==gPlayerOffset) rate=*(int16_t *)(sfMoveLev+76);
+                else rate=3;
+            } else {
+                rate=4;
+                if (rt->npc->active!=3) rate=10;
+            }
+            if (SfByte_801168D0 && target->id==gPlayerOffset) rate+=6;
+            target->movement=rate*time;
+            if (target->movement>target->profile->maximum) target->movement=target->profile->maximum;
+        } else {
+            if (SfByte_801168D1) target->movement=200;
+        }
+    } else {
+        target->movement=target->profile->idle;
+        if (target->progress>=0) {
+            target->progress|=0x80000000;
+            target->moveTick=gExeTick;
+        }
+    }
+}
+#endif
