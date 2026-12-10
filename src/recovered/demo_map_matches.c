@@ -8393,3 +8393,421 @@ void sub_800358DC(void *stick, uint8_t analog, void *direction)
     }
 }
 #endif
+
+/* 0x800876F0: sub_800876F0 (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_80086474 (text.c) is unnamed in the prototype SIPHON.MAP). Text glyph lookup: maps a character code to its glyph index for the normal or mini font, using the upper-case, lower-case, digit and punctuation glyph tables through two switch jump tables. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+uint8_t sub_800876F0(uint8_t c, uint8_t *chPtr, uint8_t mini)
+{
+    typedef struct SfTextGlyphChar {
+        uint8_t opaque00[8];
+        int16_t w;
+        int16_t h;
+        uint8_t opaque0c[2];
+        uint8_t u;
+        uint8_t v;
+    } SfTextGlyphChar;
+    typedef uint8_t SfGlyph[3];
+    extern SfGlyph SfTextGlyphsUpper[];
+    extern SfGlyph SfTextGlyphsLower[];
+    extern SfGlyph SfTextGlyphsDigits[];
+    extern SfGlyph SfTextMiniGlyphsLetters[];
+    extern SfGlyph SfTextMiniGlyphsDigits[];
+    extern uint8_t SfTextPunctGlyphs[];
+    SfTextGlyphChar *ch = (SfTextGlyphChar *)chPtr;
+    uint8_t *glyph;
+    uint8_t u;
+    uint8_t v;
+    uint8_t w;
+    int32_t r;
+
+    if (mini) {
+        switch (c) {
+        case 'a' ... 'z':
+            glyph = SfTextMiniGlyphsLetters[c - 'a'];
+            break;
+        case 'A' ... 'Z':
+            glyph = SfTextMiniGlyphsLetters[c - 'A'];
+            break;
+        case '0' ... '9':
+            glyph = SfTextMiniGlyphsDigits[c - '0'];
+            break;
+        case ':':
+            glyph = SfTextPunctGlyphs + 44;
+            break;
+        case '?':
+            glyph = SfTextPunctGlyphs + 52;
+            break;
+        case '!':
+            glyph = SfTextPunctGlyphs + 56;
+            break;
+        case '.':
+            glyph = SfTextPunctGlyphs + 48;
+            break;
+        case ',':
+            glyph = SfTextPunctGlyphs + 68;
+            break;
+        case '\'':
+            glyph = SfTextPunctGlyphs + 60;
+            break;
+        case '"':
+            glyph = SfTextPunctGlyphs + 64;
+            break;
+        case '-':
+            glyph = SfTextPunctGlyphs + 72;
+            break;
+        default:
+            glyph = 0;
+            break;
+        }
+        ch->h = 6;
+    } else {
+        switch (c) {
+        case 'a' ... 'z':
+            glyph = SfTextGlyphsLower[c - 'a'];
+            break;
+        case 'A' ... 'Z':
+            glyph = SfTextGlyphsUpper[c - 'A'];
+            break;
+        case '0' ... '9':
+            glyph = SfTextGlyphsDigits[c - '0'];
+            break;
+        case ':':
+            glyph = SfTextPunctGlyphs;
+            break;
+        case '?':
+            glyph = SfTextPunctGlyphs + 12;
+            break;
+        case '!':
+            glyph = SfTextPunctGlyphs + 16;
+            break;
+        case '.':
+            glyph = SfTextPunctGlyphs + 8;
+            break;
+        case '/':
+            glyph = SfTextPunctGlyphs + 4;
+            break;
+        case ',':
+            glyph = SfTextPunctGlyphs + 28;
+            break;
+        case '\'':
+            glyph = SfTextPunctGlyphs + 20;
+            break;
+        case '"':
+            glyph = SfTextPunctGlyphs + 24;
+            break;
+        case '-':
+            glyph = SfTextPunctGlyphs + 32;
+            break;
+        case '(':
+            glyph = SfTextPunctGlyphs + 36;
+            break;
+        case ')':
+            glyph = SfTextPunctGlyphs + 40;
+            break;
+        default:
+            glyph = 0;
+            break;
+        }
+        ch->h = 8;
+    }
+    if (glyph != 0) {
+        u = glyph[0];
+        v = glyph[1];
+        w = glyph[2];
+        ch->u = u;
+        ch->w = w;
+        ch->v = v;
+        r = w;
+        if (mini) {
+            return r + 1;
+        }
+        return r + 2;
+    }
+    ch->w = 0;
+    return 0;
+}
+#endif
+
+/* 0x8004B20C: sub_8004B20C (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_8004BC70 (movement.c) is unnamed in the prototype SIPHON.MAP). Joystick-driven character turn and move: converts the stick through sub_80038E1C, takes the heading with ratan2, interpolates the object's facing toward it and scales the forward velocity by the stick magnitude. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_8004B20C(uint8_t *gobj, int32_t *out)
+{
+    typedef struct SfMvVec { int32_t vx, vy, vz, pad; } SfMvVec;
+    typedef struct SfMvCharMove {
+        int32_t turnSnap;
+        int32_t turnRate;
+        uint8_t opaque08[16];
+        SfMvVec vel;
+        uint8_t opaque28[20];
+        int32_t type;
+        int32_t prevType;
+    } SfMvCharMove;
+    typedef struct SfMvInfo {
+        uint8_t opaque000[192];
+        int32_t pos[4];
+        int32_t delta[4];
+        int32_t vel[4];
+        uint8_t opaque0f0[164];
+        uint32_t edgeFlags;
+        SfMvCharMove *charMove;
+    } SfMvInfo;
+    typedef struct SfMvCas {
+        uint32_t flags;
+        uint8_t opaque04[4];
+        uint8_t active;
+    } SfMvCas;
+    typedef struct SfMvGobj {
+        uint8_t opaque00[12];
+        SfMvInfo *move;
+        SfMvCas *cas;
+    } SfMvGobj;
+    typedef struct SfMvObjectInfo {
+        uint8_t opaque00[52];
+        void *runtime;
+        uint8_t opaque38[20];
+    } SfMvObjectInfo;
+    extern SfMvObjectInfo *sfMvObjects __asm__("gameObjectsInfo");
+    extern int32_t sfMvJoystickId __asm__("gCASJoystickGobjID");
+    extern void sfMvJoystickTurn(int32_t *out) __asm__("sub_80038E1C");
+    auto inline void sfMvArctan(int32_t x, int32_t z, int32_t *result);
+    auto inline void sfMvArctan(int32_t x, int32_t z, int32_t *result)
+    {
+        *result = ratan2(x, z);
+    }
+    SfMvGobj *g = (SfMvGobj *)gobj;
+    SfMvInfo *move = g->move;
+    SfMvCharMove *cm = move->charMove;
+    SfMvVec angle;
+    SfMvVec d;
+    int32_t target;
+    int32_t step;
+    int32_t remain;
+    int32_t yaw;
+    int32_t speed;
+
+    if ((move->edgeFlags & 0x104) != 4) {
+        return;
+    }
+    if ((void *)gobj == sfMvObjects[sfMvJoystickId].runtime) {
+        sfMvJoystickTurn(out);
+        return;
+    }
+    *(SfMvVec *)out = cm->vel;
+    if (out[0] == 0 && out[1] == 0 && out[2] == 0) {
+        return;
+    }
+    d.vx = g->move->delta[0] >= 0 ? g->move->delta[0] >> 12 : -(-g->move->delta[0] >> 12);
+    d.vy = g->move->delta[1] >= 0 ? g->move->delta[1] >> 12 : -(-g->move->delta[1] >> 12);
+    d.vz = g->move->delta[2] >= 0 ? g->move->delta[2] >> 12 : -(-g->move->delta[2] >> 12);
+    angle.vx = g->move->pos[0] + d.vx;
+    if (angle.vx > 2048) {
+        angle.vx -= 4096;
+    } else if (angle.vx < -2048) {
+        angle.vx += 4096;
+    }
+    angle.vy = g->move->pos[1] + d.vy;
+    if (angle.vy > 2048) {
+        angle.vy -= 4096;
+    } else if (angle.vy < -2048) {
+        angle.vy += 4096;
+    }
+    angle.vz = g->move->pos[2] + d.vz;
+    if (angle.vz > 2048) {
+        angle.vz -= 4096;
+    } else if (angle.vz < -2048) {
+        angle.vz += 4096;
+    }
+    yaw = angle.vy;
+    sfMvArctan(out[0], out[2], &target);
+    if ((g->cas->flags & 0x4000000)
+        || ((cm->type == 5 || (uint32_t)(cm->type - 8) < 2)
+            && !(cm->prevType == 5 || (uint32_t)(cm->prevType - 8) < 2))
+        || g->cas->active == 9) {
+        speed = 0;
+    } else if ((cm->type == 5 || (uint32_t)(cm->type - 8) < 2)
+               && (cm->prevType == 5 || (uint32_t)(cm->prevType - 8) < 2)) {
+        speed = cm->turnSnap;
+    } else {
+        speed = cm->turnRate;
+    }
+    EGSGeometry_AngleInterpolate(yaw, target, speed, 1, &step, &remain);
+    step <<= 12;
+    if (speed == 0x1000) {
+        g->move->delta[1] += step;
+    } else {
+        g->move->vel[1] += step;
+    }
+}
+#endif
+
+/* 0x8004AE84: sub_8004AE84 (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_8004B8E8 (movement.c) is unnamed in the prototype SIPHON.MAP). Movement integration step: adds the translation and rotation velocities to the object's position and rotation, clamping each delta component to the configured limits and recording edge flags. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_8004AE84(uint8_t *gobj)
+{
+    typedef struct SfMvVec { int32_t vx, vy, vz, pad; } SfMvVec;
+    typedef struct SfMvInfo {
+        uint8_t opaque000[32];
+        SfMvVec transVel;
+        uint8_t opaque030[112];
+        SfMvVec rotVel;
+        uint8_t opaque0b0[16];
+        SfMvVec pos;
+        SfMvVec delta;
+        uint8_t opaque0e0[180];
+        uint32_t edgeFlags;
+    } SfMvInfo;
+    typedef struct SfMvCas {
+        uint32_t flags;
+        uint8_t opaque04[4];
+        uint8_t active;
+    } SfMvCas;
+    typedef struct SfMvGobj {
+        uint8_t opaque00[12];
+        SfMvInfo *move;
+        SfMvCas *cas;
+    } SfMvGobj;
+    extern void sfMvModulus(SfMvVec *v, int32_t *len) __asm__("EGSMath_VectorModulus");
+    auto inline void sfMvClampAbs(int32_t *v, int32_t limit);
+    auto inline void sfMvClampAbs(int32_t *v, int32_t limit)
+    {
+        int32_t x = *v;
+
+        if (x > limit) {
+            *v = limit;
+        } else if (x < -limit) {
+            *v = -limit;
+        } else {
+            *v = x;
+        }
+    }
+    SfMvGobj *g = (SfMvGobj *)gobj;
+    SfMvVec angle;
+    SfMvVec add = { 0, 0, 0, 0 };
+    SfMvVec d;
+    int32_t speed;
+
+    d.vx = g->move->delta.vx >= 0 ? g->move->delta.vx >> 12 : -(-g->move->delta.vx >> 12);
+    d.vy = g->move->delta.vy >= 0 ? g->move->delta.vy >> 12 : -(-g->move->delta.vy >> 12);
+    d.vz = g->move->delta.vz >= 0 ? g->move->delta.vz >> 12 : -(-g->move->delta.vz >> 12);
+    angle.vx = g->move->pos.vx + d.vx;
+    if (angle.vx > 2048) {
+        angle.vx -= 4096;
+    } else if (angle.vx < -2048) {
+        angle.vx += 4096;
+    }
+    angle.vy = g->move->pos.vy + d.vy;
+    if (angle.vy > 2048) {
+        angle.vy -= 4096;
+    } else if (angle.vy < -2048) {
+        angle.vy += 4096;
+    }
+    angle.vz = g->move->pos.vz + d.vz;
+    if (angle.vz > 2048) {
+        angle.vz -= 4096;
+    } else if (angle.vz < -2048) {
+        angle.vz += 4096;
+    }
+    angle.vz <<= 12;
+    if ((g->cas->flags & 8) && g->cas->active == 1 && !(g->move->edgeFlags & 0x100)) {
+        d = g->move->transVel;
+        d.vy = 0;
+        sfMvModulus(&d, &speed);
+        if (angle.vz > 0x4FA4F ? speed >= 0x3321 : speed > 0xB320) {
+            SfMvVec rv;
+            int32_t bank;
+
+            rv = g->move->rotVel;
+            bank = -rv.vy * 4;
+            sfMvClampAbs(&bank, 0xC16C1);
+            add.vz = bank - angle.vz;
+            add.vz = add.vz >= 0 ? add.vz >> 3 : -(-add.vz >> 3);
+        } else {
+            add.vz = angle.vz >= 0 ? -(angle.vz >> 1) : -angle.vz >> 1;
+        }
+    } else {
+        add.vz = angle.vz >= 0 ? -(angle.vz >> 1) : -angle.vz >> 1;
+    }
+    g->move->delta.vx += add.vx;
+    g->move->delta.vy += add.vy;
+    g->move->delta.vz += add.vz;
+}
+#endif
+
+/* 0x80035F4C: sub_80035F4C (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_800369AC (joystick.c) is unnamed in the prototype SIPHON.MAP). Joystick local/world vector transform: builds a yaw-only basis from the camera frame matrix (choosing the X or Z axis by tilt) and transforms a vector from camera-local to world space or back, returning zero for a zero XZ input. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_80035F4C(SfTransformVector4 *local, SfTransformVector4 *world, uint8_t toWorld)
+{
+    typedef struct SfJsVec { int32_t vx, vy, vz, pad; } SfJsVec;
+    typedef struct SfJsMatrix { int16_t m[3][3]; int32_t t[3]; } SfJsMatrix;
+    typedef struct SfJsDisplay { SfJsMatrix *frame; } SfJsDisplay;
+    typedef struct SfJsCamera { SfJsDisplay *display; } SfJsCamera;
+    extern SfJsCamera *sfJsCamera __asm__("gCamera");
+    SfJsVec x;
+    SfJsVec y;
+    SfJsVec z;
+    SfJsMatrix m;
+    int32_t *px;
+    int32_t *pz;
+
+    if (toWorld == 1 && local->x == 0 && local->z == 0) {
+        world->x = 0;
+        world->y = 0;
+        world->z = 0;
+        return;
+    }
+    if (toWorld == 0 && world->x == 0 && world->z == 0) {
+        local->x = 0;
+        local->y = 0;
+        local->z = 0;
+        return;
+    }
+    m.m[0][0] = sfJsCamera->display->frame->m[0][0];
+    m.m[0][1] = -sfJsCamera->display->frame->m[0][1];
+    m.m[0][2] = sfJsCamera->display->frame->m[0][2];
+    m.m[1][0] = -sfJsCamera->display->frame->m[1][0];
+    m.m[1][1] = sfJsCamera->display->frame->m[1][1];
+    m.m[1][2] = -sfJsCamera->display->frame->m[1][2];
+    m.m[2][0] = sfJsCamera->display->frame->m[2][0];
+    m.m[2][1] = -sfJsCamera->display->frame->m[2][1];
+    m.m[2][2] = sfJsCamera->display->frame->m[2][2];
+    x.vx = m.m[0][0];
+    x.vy = m.m[1][0];
+    x.vz = m.m[2][0];
+    y.vx = m.m[0][1];
+    y.vy = m.m[1][1];
+    y.vz = m.m[2][1];
+    z.vx = m.m[0][2];
+    z.vy = m.m[1][2];
+    z.vz = m.m[2][2];
+    if ((x.vy < 0 ? -x.vy : x.vy) >= 0xB50) {
+        x.vx = z.vz;
+        z.vy = 0;
+        x.vy = 0;
+        x.vz = -z.vx;
+    } else {
+        x.vy = 0;
+        z.vx = -x.vz;
+        z.vy = 0;
+        z.vz = x.vx;
+    }
+    if (toWorld == 1) {
+        px = &x.vx;
+        px[0] = EGSMathFIXMul(x.vx, local->x);
+        px[1] = EGSMathFIXMul(x.vy, local->x);
+        px[2] = EGSMathFIXMul(x.vz, local->x);
+        pz = &z.vx;
+        pz[0] = EGSMathFIXMul(z.vx, local->z);
+        pz[1] = EGSMathFIXMul(z.vy, local->z);
+        pz[2] = EGSMathFIXMul(z.vz, local->z);
+        world->x = x.vx + z.vx;
+        world->y = x.vy + z.vy;
+        world->z = x.vz + z.vz;
+    } else {
+        local->x = EGSMathFIXMul(world->x, x.vx) + EGSMathFIXMul(world->y, x.vy)
+                   + EGSMathFIXMul(world->z, x.vz);
+        local->y = 0;
+        local->z = EGSMathFIXMul(world->x, z.vx) + EGSMathFIXMul(world->y, z.vy)
+                   + EGSMathFIXMul(world->z, z.vz);
+    }
+}
+#endif

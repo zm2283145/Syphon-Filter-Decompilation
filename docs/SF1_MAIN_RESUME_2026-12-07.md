@@ -45,6 +45,13 @@ hints, and no `volatile` on ordinary variables.
 - sub_8003BE84 (556 B, radar blip colour) is parked. Everything matches except an unexplained
   unused 8-byte slot at sp+24..31 in retail's 48-byte frame. sub_800938CC is parked for the same
   reason, with a 16-byte slot.
+- Round 34 added sub_800876F0 (text glyph lookup), sub_8004B20C and sub_8004AE84 (movement.c)
+  and sub_80035F4C (joystick local/world transform) (4 routines, 3,340 B). MAIN exact code is
+  391,680 / 817,844 B.
+- sub_80035F4C only scheduled its parameter copies like retail once its pointer parameters were
+  typed as 16-byte vector structs rather than cast from untyped pointers.
+- The new SfTextGlyphsUpper access view overlaps the tail of the older 44-byte
+  SfStreamSourceFile view (string plus a 16-byte word block). Neither view claims data bytes.
 
 ## Parked (blockers recorded)
 
