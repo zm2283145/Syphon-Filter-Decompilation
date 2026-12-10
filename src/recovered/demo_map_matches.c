@@ -11205,3 +11205,261 @@ void ParticleUpdate(void)
     SfPuPost(0x10, 4, 0xFFFE, 0xFFFE, 0, 0, 0, 0);
 }
 #endif
+
+/* 0x80093AC0: sub_80093AC0 (prototype counterpart func_800918C0 (shadow.c), unnamed in both MAPs; the name stays sub_ because existing callers declare it). Character shadow footprint: for character objects with a shadow-casting model, builds a ground-aligned basis from the object's facing, measures the extent of five key bones in that basis to get a bounding rectangle, then writes the footprint centre and 4, 6 or 8 corner points (mirrored through the centre) in world space; returns 1, or 0 for non-characters, hidden models or an unsupported corner count. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+uint8_t sub_80093AC0(void *objArg, void *centerArg, void *pointsArg, int32_t count)
+{
+    typedef struct SfOlVec {
+        int32_t vx;
+        int32_t vy;
+        int32_t vz;
+        int32_t pad;
+    } SfOlVec;
+    typedef struct SfOlSVec {
+        int16_t vx;
+        int16_t vy;
+        int16_t vz;
+        int16_t pad;
+    } SfOlSVec;
+    typedef struct SfOlMat {
+        int16_t m[3][3];
+        int16_t pad;
+        int32_t t[3];
+    } SfOlMat;
+    typedef struct SfOlModel {
+        uint8_t pad00[40];
+        uint32_t flags;
+    } SfOlModel;
+    typedef struct SfOlAnim {
+        uint8_t pad00[8];
+        uint8_t flags;
+        uint8_t pad09[3];
+        SfOlMat *frame;
+        SfOlModel *model;
+        uint8_t pad14[4];
+        SfOlMat **bones;
+    } SfOlAnim;
+    typedef struct SfOlObj {
+        uint8_t pad00[8];
+        SfOlAnim *anim;
+        SfOlVec *pos;
+        uint8_t pad10[18];
+        uint8_t kind;
+    } SfOlObj;
+    extern const SfOlVec SfOlUp __asm__("D_80013554");
+    extern void SfOlNormal(SfOlVec *in, SfOlVec *out) __asm__("GTEMath_VectorNormal");
+    extern void SfOlTranspose(SfOlMat *in, SfOlMat *out) __asm__("TransposeMatrix");
+    extern void SfOlSetRot(SfOlMat *m) __asm__("SetRotMatrix");
+    extern void SfOlSetTrans(SfOlMat *m) __asm__("SetTransMatrix");
+    extern void SfOlApply(SfOlSVec *in, SfOlVec *out) __asm__("ApplyRotMatrix");
+#define SF_OL_FIX(x) ((x) >= 0 ? (x) >> 12 : -(-(x) >> 12))
+#define SF_OL_HALF(x) ((x) >= 0 ? (x) >> 1 : -(-(x) >> 1))
+#define SF_OL_MIRROR(d, s) ((d)->vx = -(s)->vx, (d)->vy = (s)->vy, (d)->vz = -(s)->vz)
+#define obj ((SfOlObj *)objArg)
+#define center ((SfOlVec *)centerArg)
+#define points ((SfOlVec *)pointsArg)
+    int32_t i;
+
+    if ((uint32_t)(obj->kind - 1) < 2) {
+        if ((obj->anim->model->flags & 0x400000) && !(obj->anim->flags & 0x10) && obj->pos != 0) {
+            SfOlVec box[2] = { { -32, 0, -16 }, { 32, 0, 16 } };
+            SfOlMat basis;
+
+            {
+                int32_t joints[5] = { 0, 7, 1, 9, 3 };
+                SfOlVec reach[5] = { { 32, 0, 16 }, { 12, 0, 16 }, { 12, 0, 16 }, { 3, 0, 3 }, { 3, 0, 3 } };
+                SfOlVec origin;
+                SfOlMat local = { 0 };
+                SfOlVec ahead;
+
+                origin = *obj->pos;
+                {
+                    SfOlVec across;
+                    SfOlVec up = SfOlUp;
+
+                    ahead.vx = obj->anim->frame->m[0][2];
+                    ahead.vy = obj->anim->frame->m[1][2];
+                    ahead.vz = obj->anim->frame->m[2][2];
+                    ahead.vy = -ahead.vy;
+                    if (ahead.vy != 0) {
+                        ahead.vy = 0;
+                        SfOlNormal(&ahead, &ahead);
+                    }
+                    across.vx = ahead.vz;
+                    across.vy = 0;
+                    across.vz = -ahead.vx;
+                    basis.m[0][0] = across.vx;
+                    basis.m[1][0] = across.vy;
+                    basis.m[2][0] = across.vz;
+                    basis.m[0][1] = up.vx;
+                    basis.m[1][1] = up.vy;
+                    basis.m[2][1] = up.vz;
+                    basis.m[0][2] = ahead.vx;
+                    basis.m[1][2] = ahead.vy;
+                    basis.m[2][2] = ahead.vz;
+                }
+                SfOlTranspose(&basis, &local);
+                local.t[0] = basis.t[0];
+                local.t[1] = basis.t[1];
+                local.t[2] = basis.t[2];
+                SfOlSetRot(&local);
+                SfOlSetTrans(&local);
+                {
+                    for (i = 0; i < 5; i++) {
+                        SfOlVec v;
+                        SfOlSVec s;
+                        SfOlVec lo;
+                        SfOlVec hi;
+                        int32_t j = joints[i];
+
+                        v.vx = obj->anim->bones[j]->t[0];
+                        v.vy = obj->anim->bones[j]->t[1];
+                        v.vz = obj->anim->bones[j]->t[2];
+                        v.vy = -v.vy;
+                        v.vx -= origin.vx;
+                        v.vy -= origin.vy;
+                        v.vz -= origin.vz;
+                        s.vx = v.vx;
+                        s.vy = v.vy;
+                        s.vz = v.vz;
+                        SfOlApply(&s, &v);
+                        {
+                            int32_t vx = v.vx;
+                            int32_t rx = (reach + i)->vx;
+                            int32_t vz = v.vz;
+                            int32_t rz = (reach + i)->vz;
+
+                            hi.vx = vx + rx;
+                            hi.vz = vz + rz;
+                            lo.vx = vx - rx;
+                            lo.vz = vz - rz;
+                        }
+                        if (box[1].vx < hi.vx) {
+                            box[1].vx = hi.vx;
+                        }
+                        if (lo.vx < box[0].vx) {
+                            box[0].vx = lo.vx;
+                        }
+                        if (box[1].vz < hi.vz) {
+                            box[1].vz = hi.vz;
+                        }
+                        if (lo.vz < box[0].vz) {
+                            box[0].vz = lo.vz;
+                        }
+                    }
+                }
+            }
+            {
+                SfOlVec ax;
+                SfOlVec az;
+                SfOlVec ex;
+                SfOlVec ez;
+                SfOlVec hx;
+                SfOlVec hz;
+                SfOlVec cx;
+                SfOlVec cz;
+
+                {
+                    ax.vx = basis.m[0][0];
+                    ax.vy = basis.m[1][0];
+                    ax.vz = basis.m[2][0];
+                    az.vx = basis.m[0][2];
+                    az.vy = basis.m[1][2];
+                    az.vz = basis.m[2][2];
+                    ex.vx = ax.vx * ((box[1].vx - box[0].vx) / 2);
+                    ex.vy = ax.vy;
+                    ex.vz = ax.vz * ((box[1].vx - box[0].vx) / 2);
+                    ex.vx = SF_OL_FIX(ex.vx);
+                    ex.vy = SF_OL_FIX(ex.vy);
+                    ex.vz = SF_OL_FIX(ex.vz);
+                    ez.vx = az.vx * ((box[1].vz - box[0].vz) / 2);
+                    ez.vy = az.vy;
+                    ez.vz = az.vz * ((box[1].vz - box[0].vz) / 2);
+                    ez.vx = SF_OL_FIX(ez.vx);
+                    ez.vy = SF_OL_FIX(ez.vy);
+                    ez.vz = SF_OL_FIX(ez.vz);
+                    cx.vx = ax.vx * ((box[1].vx + box[0].vx) / 2);
+                    cx.vy = ax.vy;
+                    cx.vz = ax.vz * ((box[1].vx + box[0].vx) / 2);
+                    cx.vx = SF_OL_FIX(cx.vx);
+                    cx.vy = SF_OL_FIX(cx.vy);
+                    cx.vz = SF_OL_FIX(cx.vz);
+                    cz.vx = az.vx * ((box[1].vz + box[0].vz) / 2);
+                    cz.vy = az.vy;
+                    cz.vz = az.vz * ((box[1].vz + box[0].vz) / 2);
+                    cz.vx = SF_OL_FIX(cz.vx);
+                    cz.vy = SF_OL_FIX(cz.vy);
+                    cz.vz = SF_OL_FIX(cz.vz);
+                }
+                center->vx = cx.vx + cz.vx;
+                center->vy = cx.vy + cz.vy;
+                center->vz = cx.vz + cz.vz;
+                hx.vx = SF_OL_HALF(ex.vx);
+                hx.vy = ex.vy;
+                hx.vz = SF_OL_HALF(ex.vz);
+                hz.vx = SF_OL_HALF(ez.vx);
+                hz.vy = ez.vy;
+                hz.vz = SF_OL_HALF(ez.vz);
+                switch (count) {
+                case 4:
+                    points[0].vx = ez.vx - ex.vx;
+                    points[0].vy = ez.vy - ex.vy;
+                    points[0].vz = ez.vz - ex.vz;
+                    points[1].vx = ez.vx + ex.vx;
+                    points[1].vy = ez.vy + ex.vy;
+                    points[1].vz = ez.vz + ex.vz;
+                    SF_OL_MIRROR(&points[2], &points[0]);
+                    SF_OL_MIRROR(&points[3], &points[1]);
+                    break;
+                case 6:
+                    points[0].vx = ez.vx - hx.vx;
+                    points[0].vy = ez.vy - hx.vy;
+                    points[0].vz = ez.vz - hx.vz;
+                    points[1].vx = ez.vx + hx.vx;
+                    points[1].vy = ez.vy + hx.vy;
+                    points[1].vz = ez.vz + hx.vz;
+                    points[2] = ex;
+                    SF_OL_MIRROR(&points[3], &points[0]);
+                    SF_OL_MIRROR(&points[4], &points[1]);
+                    SF_OL_MIRROR(&points[5], &points[2]);
+                    break;
+                case 8:
+                    points[0].vx = ez.vx - hx.vx;
+                    points[0].vy = ez.vy - hx.vy;
+                    points[0].vz = ez.vz - hx.vz;
+                    points[1].vx = ez.vx + hx.vx;
+                    points[1].vy = ez.vy + hx.vy;
+                    points[1].vz = ez.vz + hx.vz;
+                    points[2].vx = ex.vx + hz.vx;
+                    points[2].vy = ex.vy + hz.vy;
+                    points[2].vz = ex.vz + hz.vz;
+                    points[3].vx = ex.vx - hz.vx;
+                    points[3].vy = ex.vy - hz.vy;
+                    points[3].vz = ex.vz - hz.vz;
+                    SF_OL_MIRROR(&points[4], &points[0]);
+                    SF_OL_MIRROR(&points[5], &points[1]);
+                    SF_OL_MIRROR(&points[6], &points[2]);
+                    SF_OL_MIRROR(&points[7], &points[3]);
+                    break;
+                default:
+                    return 0;
+                }
+                for (i = 0; i < count; i++) {
+                    points[i].vx += center->vx;
+                    points[i].vy += center->vy;
+                    points[i].vz += center->vz;
+                }
+                return 1;
+            }
+        }
+    }
+    return 0;
+#undef SF_OL_FIX
+#undef SF_OL_HALF
+#undef SF_OL_MIRROR
+#undef obj
+#undef center
+#undef points
+}
+#endif

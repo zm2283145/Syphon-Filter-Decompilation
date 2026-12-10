@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "9d4210a3b2f196c4224f3732ca1dc33666dce6bd928bdf9058da79a0cace3ba8",
+  "source_digest": "f3a06b0e4c6897cf059ec96670de5d357b7bf63b78de3e87c6a2bd2ef045817b",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -21955,12 +21955,35 @@
       "compiled_size": 1500,
       "compiled_sha256": "26f3536683932d2ea55e54767197582b9d4d153b1fb535370ba6005270dad6a9",
       "exact": true
+    },
+    {
+      "name": "sub_80093AC0",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80093AC0",
+      "target_size": 2984,
+      "compiled_size": 2984,
+      "compiled_sha256": "e920d99498e27698af80d226ad144f492a9da6337223c372f74661862d2a6d54",
+      "exact": true,
+      "rodata": {
+        "address": "0x800134B0",
+        "target_size": 164,
+        "compiled_address": "0x800134B0",
+        "compiled_size": 164,
+        "compiled_sha256": "292ece4d1e42f3e65912afd87debca67331b91f5828e4b67db6e737ae416d1f4",
+        "exact": true
+      }
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "9d4210a3b2f196c4224f3732ca1dc33666dce6bd928bdf9058da79a0cace3ba8",
+    "source_digest": "f3a06b0e4c6897cf059ec96670de5d357b7bf63b78de3e87c6a2bd2ef045817b",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

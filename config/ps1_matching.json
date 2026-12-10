@@ -15448,6 +15448,23 @@
         "--absolute-la",
         "--absolute-externs=gObjPlayer,gSniperMode,gCurrentWeapon,gPlayerOffset,gExeTick,gSysInfo,gameObjectsInfo,gSniperCam,gCamera"
       ]
+    },
+    {
+      "name": "sub_80093AC0",
+      "address": "0x80093AC0",
+      "size": 2984,
+      "prototype": "0x800918C0",
+      "target_sha256": "e920d99498e27698af80d226ad144f492a9da6337223c372f74661862d2a6d54",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "rodata": {
+        "address": "0x800134B0",
+        "size": 164,
+        "target_sha256": "292ece4d1e42f3e65912afd87debca67331b91f5828e4b67db6e737ae416d1f4"
+      }
     }
   ],
   "external_functions": [
@@ -17617,16 +17634,24 @@
       "address": "0x800E2004"
     },
     {
-      "name": "sub_80093AC0",
-      "address": "0x80093AC0"
-    },
-    {
       "name": "sub_800937DC",
       "address": "0x800937DC"
     },
     {
       "name": "DamageExplosion",
       "address": "0x8006AAF0"
+    },
+    {
+      "name": "SetRotMatrix",
+      "address": "0x800EB714"
+    },
+    {
+      "name": "SetTransMatrix",
+      "address": "0x800EB7A4"
+    },
+    {
+      "name": "ApplyRotMatrix",
+      "address": "0x800EAF54"
     }
   ],
   "global_pointer": "0x80115C68",

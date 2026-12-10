@@ -7,8 +7,8 @@ hints, and no `volatile` on ordinary variables.
 
 ## Last published state
 
-- Last matching batch: round 43 (see "Resumed rounds"). Batch 29 was 270214a.
-- MAIN exact code: 414,604 / 817,844 B.
+- Last matching batch: round 44 (see "Resumed rounds"). Batch 29 was 270214a.
+- MAIN exact code: 417,588 / 817,844 B.
 - Batch integration appends to `src/recovered/demo_map_matches.c`. Routines that used
   MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation
   credit it in their comments and commit messages.
@@ -126,9 +126,19 @@ hints, and no `volatile` on ordinary variables.
   so it is an uninitialised local (host model passes particleBreathFlag instead). The camera
   height uses builtin `abs()` (`move; bgez; negu`), `--absolute-la` gives the lui/addiu
   `&SfParticleViewMatrixRef`, and the overlay breath entries bind as SfOvlEntry_8014AB64/AC70.
+- Round 44 added sub_80093AC0 (prototype shadow.c func_800918C0, the sniper-outline
+  projector): 1 routine, 2,984 B, plus its 164-B rodata at 0x800134B0. MAIN exact code is
+  417,588 / 817,844 B.
+- matching.py compiles only the function text, so file-scope typedefs are not visible. The
+  struct types live in the body, the parameters stay `void *`, and body-local `#define`
+  casts name them. Typed locals copied from `void *` params reorder the prologue arg moves
+  (735/746), while the cast macros give retail's order.
 
 ## Parked (blockers recorded)
 
+- TextSpriteInitialize (0x800848D4, 196 B): retail's frame is 48 B where 40 would suffice; the
+  extra 8-byte slot has no natural source, and the prototype C gets it only with an unused
+  local, which is forcing.
 - 0x8007159C (3,288 B, prototype collision.c func_8007112C): best 42/822. Retail keeps four
   scalars (dot, dot2, len, ratio) in memory at sp+128..140; the prototype C gets that only by
   taking their addresses to steer allocation, which is forcing.
