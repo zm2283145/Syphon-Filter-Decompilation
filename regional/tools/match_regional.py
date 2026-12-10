@@ -23,7 +23,7 @@ from matching import compiler_flags_for, linker_script, rodata_status, source_bo
 from matching_cache import cache_key, remember, reusable, tool_fingerprints
 from probe_matching import ABSOLUTE_EXTERNS_FLAG
 
-ASSEMBLER_FLAGS = {'-G0', '-G8', '--dont-force-G0', '--expand-div'}
+ASSEMBLER_FLAGS = {'-G0', '-G8', '--dont-force-G0', '--expand-div', '--absolute-la'}
 
 
 def relative(path):

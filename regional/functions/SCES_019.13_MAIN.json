@@ -1,7 +1,7 @@
 {
  "version": "SCES_019.13_MAIN",
  "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
- "verified_us_commit": "f0a895bade3744625d2b3efb9afd499799323f7d",
+ "verified_us_commit": "9c0426b3d4aab9f90f241d37a13a2638fc94afba",
  "functions": [
   {
    "name": "ReverbOn",
@@ -3548,6 +3548,21 @@
    ],
    "source_path": "src/recovered/demo_map_matches.c",
    "us_address": "0x8002F5D8"
+  },
+  {
+   "name": "sub_8002F804",
+   "address": "0x80030088",
+   "size": 580,
+   "target_sha256": "40a6036265d80a8b81c955e8a7cd00e5789fdf019de0b1e269c4f6abae657f4d",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gCurrentWeapon,gCamera,gObjPlayer,gSniperCam,gInterfaceCurrentMode",
+    "--absolute-la"
+   ],
+   "source_path": "src/recovered/demo_map_matches.c",
+   "us_address": "0x8002F804"
   }
  ],
  "external_functions": [
@@ -4054,6 +4069,10 @@
   {
    "name": "sub_8002F598",
    "address": "0x8002FE1C"
+  },
+  {
+   "name": "GameCameraCheckMode",
+   "address": "0x8001D1E4"
   }
  ],
  "global_symbols": [
@@ -5021,6 +5040,6 @@
    "size": 4
   }
  ],
- "verified_functions": 349,
- "verified_bytes": 33992
+ "verified_functions": 350,
+ "verified_bytes": 34572
 }

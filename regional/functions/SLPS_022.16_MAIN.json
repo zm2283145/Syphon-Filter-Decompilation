@@ -1,7 +1,7 @@
 {
  "version": "SLPS_022.16_MAIN",
  "executable_sha256": "779c18903711f46795734a33f658ff517ae48eac6197d29ced4c9e703bb155d2",
- "verified_us_commit": "f0a895bade3744625d2b3efb9afd499799323f7d",
+ "verified_us_commit": "9c0426b3d4aab9f90f241d37a13a2638fc94afba",
  "functions": [
   {
    "name": "ReverbOn",
@@ -3594,6 +3594,21 @@
    ],
    "source_path": "src/recovered/demo_map_matches.c",
    "us_address": "0x8002F5D8"
+  },
+  {
+   "name": "sub_8002F804",
+   "address": "0x8002FD90",
+   "size": 580,
+   "target_sha256": "74121b768e3755bd2175055c93b73477d71ab02be06fbed11d3039d596946655",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gCurrentWeapon,gCamera,gObjPlayer,gSniperCam,gInterfaceCurrentMode",
+    "--absolute-la"
+   ],
+   "source_path": "src/recovered/demo_map_matches.c",
+   "us_address": "0x8002F804"
   }
  ],
  "external_functions": [
@@ -4100,6 +4115,10 @@
   {
    "name": "sub_8002F598",
    "address": "0x8002FB24"
+  },
+  {
+   "name": "GameCameraCheckMode",
+   "address": "0x8001CEEC"
   }
  ],
  "global_symbols": [
@@ -5067,6 +5086,6 @@
    "size": 4
   }
  ],
- "verified_functions": 354,
- "verified_bytes": 34292
+ "verified_functions": 355,
+ "verified_bytes": 34872
 }

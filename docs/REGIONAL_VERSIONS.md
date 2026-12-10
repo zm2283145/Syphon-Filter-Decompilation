@@ -317,3 +317,11 @@ weapon table and saved-view bindings recovered from that executable. The
 sniper-camera binding follows the original pointer adjustment from its saved
 view at offset 3356. This establishes the address used by the code and leaves
 the full original camera allocation extent unknown.
+
+
+The companion exit helper at US 0x8002F804 also matches all 580 bytes in the
+seven additional builds. Its four-word camera-view saves retain absolute
+address loads, while scalar saves use GP-relative stores. The regional driver
+accepts the primary builder's existing --absolute-la ASPSX setting for this
+original encoding. Reports credit the code bytes per build and leave original
+saved-view allocation extents unknown.
