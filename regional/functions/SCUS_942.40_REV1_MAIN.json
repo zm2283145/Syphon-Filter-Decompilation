@@ -1,7 +1,7 @@
 {
  "version": "SCUS_942.40_REV1_MAIN",
  "executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
- "verified_us_commit": "491903198a3bea3f9c3830f42b4e582278d8b729",
+ "verified_us_commit": "3d50504784380404db688dd716a46bc4b1630dab",
  "functions": [
   {
    "name": "ReverbOn",
@@ -3927,6 +3927,20 @@
    ],
    "us_address": "0x800591FC",
    "source_path": "src/recovered/demo_map_matches.c"
+  },
+  {
+   "name": "ShadowInit",
+   "address": "0x80093540",
+   "size": 668,
+   "target_sha256": "7e887027e12d41ae55f75fa7ac384bbb5238ae762b1ccfe5aa15fcee8ba9185b",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=mShadowPool,mShadowTexture"
+   ],
+   "us_address": "0x80093540",
+   "source_path": "src/recovered/demo_map_matches.c"
   }
  ],
  "external_functions": [
@@ -5833,8 +5847,23 @@
    "name": "mGrenadeGobj",
    "address": "0x801169D8",
    "size": 8
+  },
+  {
+   "name": "mShadowRequestList",
+   "address": "0x80116AE8",
+   "size": 4
+  },
+  {
+   "name": "mShadowPool",
+   "address": "0x8012B8A8",
+   "size": 1152
+  },
+  {
+   "name": "mShadowTexture",
+   "address": "0x8013C190",
+   "size": 4
   }
  ],
- "verified_functions": 378,
- "verified_bytes": 42180
+ "verified_functions": 379,
+ "verified_bytes": 42848
 }

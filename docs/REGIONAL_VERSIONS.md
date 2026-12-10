@@ -375,6 +375,13 @@ qualifying slot, while voice class 0 uses the last iterated object's id
 parity. The source preserves both retail behaviors and leaves state45's
 meaning and complete data extents unknown, with no independent Data credit.
 
-After these transfers US 1.1 has 378 verified routines / 42,180 code bytes,
-Japan has 370 / 39,944, PAL English has 366 / 39,740, and PAL French, German,
-Italian and Spanish each have 365 / 39,644. These are per-build totals.
+ShadowInit from US round 77 reproduces all 668 code bytes in every additional
+build. Each target uses its own shadow request head, polygon-pool and texture
+bindings. Texture dimensions and record strides describe observed accesses;
+complete original allocations remain unknown and receive no Data credit.
+All 2,581 registered regional routines were relinked and verified, including
+one newly compiled routine per build using the checked object cache.
+
+After these transfers US 1.1 has 379 verified routines / 42,848 code bytes,
+Japan has 371 / 40,612, PAL English has 367 / 40,408, and PAL French, German,
+Italian and Spanish each have 366 / 40,312. These are per-build totals.
