@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 5.0003915,
+    "fuzzy_match_percent": 5.0776663,
     "total_code": "817856",
-    "matched_code": "40896",
-    "matched_code_percent": 5.000391,
+    "matched_code": "41528",
+    "matched_code_percent": 5.0776663,
     "matched_data_percent": 100.0,
     "total_functions": 2002,
-    "matched_functions": 376,
-    "matched_functions_percent": 18.78122,
+    "matched_functions": 377,
+    "matched_functions_percent": 18.831167,
     "complete_data_percent": 100.0,
-    "total_units": 565
+    "total_units": 567
   },
   "units": [
     {
@@ -18404,16 +18404,16 @@
     {
       "name": "core/__unrecovered_range_800C34C0",
       "measures": {
-        "total_code": "10308",
+        "total_code": "852",
         "matched_data_percent": 100.0,
-        "total_functions": 10,
+        "total_functions": 2,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "10308",
+          "size": "852",
           "metadata": {}
         }
       ],
@@ -18429,54 +18429,113 @@
           "size": "192",
           "metadata": {},
           "address": "660"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/SetMasterVolume",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "632",
+        "matched_code": "632",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_800C3814",
+          "name": ".text",
           "size": "632",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SetMasterVolume",
+          "size": "632",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "852"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/demo_map_matches.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_800C3A8C",
+      "measures": {
+        "total_code": "8824",
+        "matched_data_percent": 100.0,
+        "total_functions": 7,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "8824",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "SetStereoMode",
           "size": "3172",
           "metadata": {},
-          "address": "1484"
+          "address": "0"
         },
         {
           "name": "NewSoundEvent",
           "size": "348",
           "metadata": {},
-          "address": "4656"
+          "address": "3172"
         },
         {
           "name": "FindSoundEvent",
           "size": "300",
           "metadata": {},
-          "address": "5004"
+          "address": "3520"
         },
         {
           "name": "RemoveSoundEvent",
           "size": "100",
           "metadata": {},
-          "address": "5304"
+          "address": "3820"
         },
         {
           "name": "KillAllEventsForSound",
           "size": "232",
           "metadata": {},
-          "address": "5404"
+          "address": "3920"
         },
         {
           "name": "sub_800C4AC4",
           "size": "88",
           "metadata": {},
-          "address": "5636"
+          "address": "4152"
         },
         {
           "name": "sub_800C4B1C",
           "size": "4584",
           "metadata": {},
-          "address": "5724"
+          "address": "4240"
         }
       ],
       "metadata": {
@@ -29353,16 +29412,16 @@
       "id": "core",
       "name": "Main executable",
       "measures": {
-        "fuzzy_match_percent": 5.0003915,
+        "fuzzy_match_percent": 5.0776663,
         "total_code": "817856",
-        "matched_code": "40896",
-        "matched_code_percent": 5.000391,
+        "matched_code": "41528",
+        "matched_code_percent": 5.0776663,
         "matched_data_percent": 100.0,
         "total_functions": 2002,
-        "matched_functions": 376,
-        "matched_functions_percent": 18.78122,
+        "matched_functions": 377,
+        "matched_functions_percent": 18.831167,
         "complete_data_percent": 100.0,
-        "total_units": 565
+        "total_units": 567
       }
     }
   ]

@@ -1,7 +1,7 @@
 {
  "version": "SCES_019.12_MAIN",
  "executable_sha256": "9328d77fb8deb83e0c9995fa27932f1928d460dd64c91df11e351545018c9957",
- "verified_us_commit": "eb8403ddfb5fee774024cc379209299595b34c89",
+ "verified_us_commit": "4283c1f5326c846698f9770398d9e7f10be6799d",
  "functions": [
   {
    "name": "ReverbOn",
@@ -3740,6 +3740,20 @@
    ],
    "source_path": "src/recovered/demo_map_matches.c",
    "us_address": "0x800924D0"
+  },
+  {
+   "name": "SetMasterVolume",
+   "address": "0x800C3EB8",
+   "size": 632,
+   "target_sha256": "4d7a387d497569b68ed470397d04ba83ce874ba74f0111da62176f361e96e98c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=SfHalf_80116858,gVabBlock"
+   ],
+   "source_path": "src/recovered/demo_map_matches.c",
+   "us_address": "0x800C3814"
   }
  ],
  "external_functions": [
@@ -3922,10 +3936,6 @@
   {
    "name": "SHReq",
    "address": "0x80082108"
-  },
-  {
-   "name": "SetMasterVolume",
-   "address": "0x800C3EB8"
   },
   {
    "name": "SfAnimateGobjRecoilSlot",
@@ -4306,6 +4316,26 @@
   {
    "name": "PlayerChangeWpnCAS",
    "address": "0x8002616C"
+  },
+  {
+   "name": "AdjustRunningMusicVol",
+   "address": "0x800C13F0"
+  },
+  {
+   "name": "sub_800C34C0",
+   "address": "0x800C3B64"
+  },
+  {
+   "name": "sub_800C4AC4",
+   "address": "0x800C5168"
+  },
+  {
+   "name": "SsSetSerialVol",
+   "address": "0x800F7C74"
+  },
+  {
+   "name": "SetSoundVol",
+   "address": "0x800C1988"
   }
  ],
  "global_symbols": [
@@ -5348,8 +5378,53 @@
    "name": "mSOLState",
    "address": "0x80131728",
    "size": 116
+  },
+  {
+   "name": "gPlayingMIDIUnderscore",
+   "address": "0x80116BA4",
+   "size": 4
+  },
+  {
+   "name": "gUnderscoreID",
+   "address": "0x80116BAC",
+   "size": 2
+  },
+  {
+   "name": "SfHalf_80116858",
+   "address": "0x80117030",
+   "size": 6,
+   "access_width": 2
+  },
+  {
+   "name": "gLastXAVol",
+   "address": "0x80116BE8",
+   "size": 2,
+   "access_width": 2
+  },
+  {
+   "name": "gLastXAPan",
+   "address": "0x80116BEA",
+   "size": 2,
+   "access_width": 2
+  },
+  {
+   "name": "gDucking",
+   "address": "0x80116BF4",
+   "size": 4
+  },
+  {
+   "name": "gPreDuckSFXVol",
+   "address": "0x80117288",
+   "size": 2,
+   "access_width": 2
+  },
+  {
+   "name": "gPreDuckMusicVol",
+   "address": "0x80117120",
+   "size": 2,
+   "access_width": 2
   }
  ],
- "verified_functions": 363,
- "verified_bytes": 38360
+ "verified_functions": 364,
+ "verified_bytes": 38992
 }

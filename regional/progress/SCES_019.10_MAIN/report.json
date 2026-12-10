@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 4.693671,
+    "fuzzy_match_percent": 4.7708087,
     "total_code": "819316",
-    "matched_code": "38456",
-    "matched_code_percent": 4.693671,
+    "matched_code": "39088",
+    "matched_code_percent": 4.7708087,
     "matched_data_percent": 100.0,
     "total_functions": 1856,
-    "matched_functions": 364,
-    "matched_functions_percent": 19.61207,
+    "matched_functions": 365,
+    "matched_functions_percent": 19.665947,
     "complete_data_percent": 100.0,
-    "total_units": 545
+    "total_units": 547
   },
   "units": [
     {
@@ -17303,16 +17303,16 @@
     {
       "name": "core/__unrecovered_range_800C3A70",
       "measures": {
-        "total_code": "10308",
+        "total_code": "852",
         "matched_data_percent": 100.0,
-        "total_functions": 12,
+        "total_functions": 3,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "10308",
+          "size": "852",
           "metadata": {}
         }
       ],
@@ -17334,60 +17334,119 @@
           "size": "80",
           "metadata": {},
           "address": "772"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/SetMasterVolume",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "632",
+        "matched_code": "632",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_800C3DC4",
+          "name": ".text",
           "size": "632",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SetMasterVolume",
+          "size": "632",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "852"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/demo_map_matches.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_800C403C",
+      "measures": {
+        "total_code": "8824",
+        "matched_data_percent": 100.0,
+        "total_functions": 8,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "8824",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_800C403C",
           "size": "3172",
           "metadata": {},
-          "address": "1484"
+          "address": "0"
         },
         {
           "name": "sub_800C4CA0",
           "size": "348",
           "metadata": {},
-          "address": "4656"
+          "address": "3172"
         },
         {
           "name": "sub_800C4DFC",
           "size": "196",
           "metadata": {},
-          "address": "5004"
+          "address": "3520"
         },
         {
           "name": "sub_800C4EC0",
           "size": "104",
           "metadata": {},
-          "address": "5200"
+          "address": "3716"
         },
         {
           "name": "sub_800C4F28",
           "size": "100",
           "metadata": {},
-          "address": "5304"
+          "address": "3820"
         },
         {
           "name": "sub_800C4F8C",
           "size": "232",
           "metadata": {},
-          "address": "5404"
+          "address": "3920"
         },
         {
           "name": "sub_800C5074",
           "size": "88",
           "metadata": {},
-          "address": "5636"
+          "address": "4152"
         },
         {
           "name": "sub_800C50CC",
           "size": "4584",
           "metadata": {},
-          "address": "5724"
+          "address": "4240"
         }
       ],
       "metadata": {
@@ -27873,16 +27932,16 @@
       "id": "core",
       "name": "Main executable",
       "measures": {
-        "fuzzy_match_percent": 4.693671,
+        "fuzzy_match_percent": 4.7708087,
         "total_code": "819316",
-        "matched_code": "38456",
-        "matched_code_percent": 4.693671,
+        "matched_code": "39088",
+        "matched_code_percent": 4.7708087,
         "matched_data_percent": 100.0,
         "total_functions": 1856,
-        "matched_functions": 364,
-        "matched_functions_percent": 19.61207,
+        "matched_functions": 365,
+        "matched_functions_percent": 19.665947,
         "complete_data_percent": 100.0,
-        "total_units": 545
+        "total_units": 547
       }
     }
   ]

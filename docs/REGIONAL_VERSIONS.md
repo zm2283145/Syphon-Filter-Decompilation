@@ -356,6 +356,11 @@ before its complete compiled code is compared against that executable.
 The mSOLState binding follows the observed start-of-level state accesses;
 its complete allocation extent remains unknown and receives no Data credit.
 
-After these transfers US 1.1 has 376 verified routines / 40,896 code bytes,
-Japan has 368 / 38,660, PAL English has 364 / 38,456, and PAL French, German,
-Italian and Spanish each have 363 / 38,360. These are per-build totals.
+SetMasterVolume from US round 75 reproduces all 632 code bytes in every
+additional build. Each target retains its own duck-state globals, master
+levels, running-music state, XA settings and loaded-bank bindings. These
+access views receive no independent Data credit.
+
+After these transfers US 1.1 has 377 verified routines / 41,528 code bytes,
+Japan has 369 / 39,292, PAL English has 365 / 39,088, and PAL French, German,
+Italian and Spanish each have 364 / 38,992. These are per-build totals.
