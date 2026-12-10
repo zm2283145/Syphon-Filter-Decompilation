@@ -17300,3 +17300,127 @@ uint8_t sub_8007DFD4(void *record)
 #undef SF_AIM_CLASS
 }
 #endif
+
+/* Retail 0x8002A0A4, 432 bytes. Ambient-sound timer callback; original MAP
+ * name unknown, so its existing address name is retained. Copies the player's
+ * position, visits the saved object ids and starts eligible object sounds at
+ * distances below 960, stopping active ones only above 960. Equality leaves
+ * state unchanged. Runtime lookup uses the full id; position lookup narrows it
+ * to signed 16 bits. A nonzero count requeues the callback after five ticks,
+ * including negative counts which skip the loop. Local record/member names
+ * are authored views; no independent Data credit. Reconstructed from US retail
+ * with the existing project's native draft as orientation. Native unchanged. */
+#ifdef SF_PS1_MATCHING
+void sub_8002A0A4(void *record)
+{
+    typedef struct SfAmbVec { int32_t x,y,z,pad; } SfAmbVec;
+    typedef struct SfAmbObject { uint8_t flags,flags01; uint8_t opaque02[10]; SfAmbVec *position; } SfAmbObject;
+    typedef struct SfAmbInfo { uint8_t opaque00[24]; int32_t x,y,z; uint8_t opaque24[16]; SfAmbObject *runtime; uint8_t opaque38[20]; } SfAmbInfo;
+    typedef struct SfAmbQueue { int32_t word00,count; int32_t ids[12]; int32_t channel,song; } SfAmbQueue;
+    extern SfAmbObject *sfAmbPlayer __asm__("gObjPlayer");
+    extern SfAmbInfo *sfAmbInfo __asm__("gameObjectsInfo");
+    extern void sfAmbDistance(SfAmbVec *,SfAmbVec *,int32_t *) __asm__("EGSGeometry_GetFuzzyXZDistancePoint2Point");
+    extern void sfAmbStart(int32_t,int32_t,SfAmbObject *) __asm__("SfObjectStartSong");
+    extern void sfAmbStop(int32_t,SfAmbObject *) __asm__("SfObjectStopSong");
+    extern void sfAmbQueue(void (*)(void *),int32_t,void *) __asm__("SysExeTickQueueTimer");
+    SfAmbQueue *timer=record;
+    SfAmbVec pos,player;
+    int32_t distance,count,i;
+    SfAmbObject *object;
+    int32_t id;
+    if(timer->count) {
+        player=*sfAmbPlayer->position;
+        count=timer->count;
+        for(i=0;i<count;i++) {
+            id=timer->ids[i];
+            object=sfAmbInfo[id].runtime;
+            pos.x=sfAmbInfo[(int16_t)id].x;
+            pos.y=sfAmbInfo[(int16_t)id].y;
+            pos.z=sfAmbInfo[(int16_t)id].z;
+            sfAmbDistance(&player,&pos,&distance);
+            if((object->flags&64) && distance<960 && !(object->flags01&127)) sfAmbStart(timer->channel,timer->song,object);
+            if(distance>960 && (object->flags01&127)) sfAmbStop(timer->channel,object);
+        }
+        sfAmbQueue(sub_8002A0A4,5,timer);
+    }
+}
+#endif
+
+/* Retail 0x8002A254, 76 bytes. iObjectDoMovieEx (prototype SIPHON.MAP at
+ * 0x8002B328). Forces the interface off, performs the retail display callback,
+ * pops state and starts the prepared movie, then sets the retail latch. The
+ * extra callback/latch relative to the prototype are preserved. The movie-info
+ * binding is an observed access prefix with no independent Data credit.
+ * Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27,
+ * used with the author's permission) as orientation. Native unchanged. */
+#ifdef SF_PS1_MATCHING
+void iObjectDoMovieEx(void)
+{
+    extern void sfMovieInterfaceOff(void) __asm__("InterfaceForceOff");
+    extern void sub_800CA750(void);
+    extern void sfMoviePop(void) __asm__("SysStatePop");
+    extern void sfMoviePlay(void *) __asm__("SysPlayMovie");
+    extern uint8_t gObjectMovieInfo[148];
+    extern uint8_t SfByte_80116925;
+    sfMovieInterfaceOff();
+    sub_800CA750();
+    sfMoviePop();
+    sfMoviePlay(gObjectMovieInfo);
+    SfByte_80116925=1;
+}
+#endif
+
+/* Retail 0x8002A2A0, 340 bytes. ObjectDoMovieEx (prototype SIPHON.MAP at
+ * 0x8002B368). Formats the movie path and sets dimensions/message fields, exits
+ * sniper mode through the observed camera view at offset 3356, clears stream
+ * bit 0, verifies the mode is cleared and stalls for the movie callback.
+ * The retained retail assertion points to the literal s/object.c (line 384),
+ * giving direct source-path evidence. Its source/format/stall strings are
+ * verified bound prefixes; complete allocations/ownership remain unknown.
+ * Movie/camera types and member names are authored access views. No new Data
+ * credit. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream
+ * 8950f27, used with the author's permission) as orientation. Native unchanged. */
+#ifdef SF_PS1_MATCHING
+void ObjectDoMovieEx(char *name,int32_t doneMsgId,int32_t doneMsgTo,int32_t doneMsgFrom)
+{
+    typedef struct SfObjMovie { char name[128]; uint16_t width,height,word84,halfSize; uint8_t trueColor,doneMsgId; uint8_t opaque8A[2]; int32_t doneMsgFrom,doneMsgTo; } SfObjMovie;
+    typedef struct SfMovieCamera { uint8_t opaque00[3356]; int32_t mode; } SfMovieCamera;
+    extern SfObjMovie sfMovieState __asm__("gObjectMovieInfo");
+    extern SfMovieCamera sfMovieSniper __asm__("gSniperCam");
+    extern const char SfMovieNameFormat[8],SfMovieStallName[6],SfObjectSourceFile[11];
+    extern uint32_t gSniperMode;
+    extern uint8_t mSniperCameraIsActive,SfByte_80116925;
+    extern uint16_t SfStreamFlags;
+    extern int32_t sprintf(char *,const char *,...);
+    extern void sfMovieMode(int32_t) __asm__("SniperSetMode");
+    extern void sfMovieAccess(void *,int32_t,int32_t,int32_t) __asm__("CameraAccessMoveInfo");
+    extern void sfMovieActivate(void *,int32_t) __asm__("CameraActivateAndDisplay");
+    extern void sfMovieAssert(int32_t,void *,const char *,int32_t) __asm__("EGSDebugAssert");
+    extern void sfMovieStall(const char *,int32_t,void (*)(void)) __asm__("SysStall");
+    extern void iObjectDoMovieEx(void);
+    SfMovieCamera *camera;
+    int32_t *view;
+    sprintf(sfMovieState.name,SfMovieNameFormat,name);
+    sfMovieState.halfSize=40;
+    sfMovieState.width=320;
+    sfMovieState.height=240;
+    sfMovieState.word84=0;
+    sfMovieState.doneMsgId=doneMsgId;
+    sfMovieState.doneMsgFrom=doneMsgFrom;
+    sfMovieState.doneMsgTo=doneMsgTo;
+    sfMovieState.trueColor=1;
+    SfByte_80116925=0;
+    if(gSniperMode) {
+        sfMovieMode(0);
+        view=&sfMovieSniper.mode;
+        camera=(SfMovieCamera *)((uint8_t *)view-3356);
+        *view=827;
+        sfMovieAccess(camera,1,8,0);
+        mSniperCameraIsActive=0;
+        sfMovieActivate(camera,0);
+        SfStreamFlags&=~1;
+        if(gSniperMode) sfMovieAssert(1,0,SfObjectSourceFile,384);
+    }
+    sfMovieStall(SfMovieStallName,14,iObjectDoMovieEx);
+}
+#endif

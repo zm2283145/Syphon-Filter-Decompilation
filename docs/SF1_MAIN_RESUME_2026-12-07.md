@@ -7,8 +7,8 @@ hints, and no `volatile` on ordinary variables.
 
 ## Last published state
 
-- Last matching batch: round 82 (see "Resumed rounds"). Batch 29 was 270214a.
-- MAIN exact code: 470,584 / 817,844 B.
+- Last matching batch: round 83 (see "Resumed rounds"). Batch 29 was 270214a.
+- MAIN exact code: 471,432 / 817,844 B.
 - Batch integration appends to `src/recovered/demo_map_matches.c`. Routines that used
   MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation
   credit it in their comments and commit messages.
@@ -338,6 +338,8 @@ Check `origin/main` and the claims folder before taking any of these.
 - Round 81 splits the old 828-byte span at 0x8002DE00 into ObjectElectronicDestruction (184 B, prototype MAP 0x8002BD68) and sub_8002DEB8 (644 B, unnamed prototype object.c func_8002CAB0). Both compile exactly, including inverted frame positions, retail's shared sound-stop helper, random upward/spin impulses and signed message ids. Old address alias sub_8002DE00 stays available to existing matching callers. Local views add no Data credit; native drafts and shared headers remain unchanged. MAIN 469,752.
 
 - Round 82 adds sub_8007DFD4 (832 B), the animation aim-mode selector corresponding to unnamed prototype-oriented animate.c func_8007D120. It preserves weapon byte/class fallback logic, pose/two-handed selection and the retail action-8 exclusions for kinds 19/20 while kind 0 remains allowed there. Plain nested branches match without a goto or steering constructs. Original MAP identity is unknown; all local views are authored with no Data credit. Native drafts/shared headers unchanged. MAIN 470,584.
+
+- Round 83 splits the old 848-byte span at 0x8002A0A4 into sub_8002A0A4 (432 B ambient-sound timer), iObjectDoMovieEx (76 B, prototype MAP 0x8002B328) and ObjectDoMovieEx (340 B, prototype MAP 0x8002B368). The timer preserves full-id runtime/signed-id position lookup and its strict 960 threshold. The launcher preserves the camera-view offset 3356, retail mode checks and assertion; that assertion directly references original path s/object.c at line 384. Movie-info/three string bindings are observed prefixes only, with no new Data credit. Native drafts/headers unchanged. MAIN 471,432.
 
 ## Deferred header batch (do once, at a session end)
 

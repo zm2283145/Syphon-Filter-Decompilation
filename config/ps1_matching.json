@@ -16455,6 +16455,45 @@
         "--dont-force-G0",
         "--absolute-externs=gameObjectsInfo"
       ]
+    },
+    {
+      "name": "sub_8002A0A4",
+      "address": "0x8002A0A4",
+      "size": 432,
+      "target_sha256": "5cd9327bcb543255f58dec8b6568419440aafaf84dc337980b0f34a198361691",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gObjPlayer,gameObjectsInfo"
+      ]
+    },
+    {
+      "name": "iObjectDoMovieEx",
+      "address": "0x8002A254",
+      "size": 76,
+      "target_sha256": "f634c5146d20aed7823457c8cd6835ef6fd7140ce1a4de389d0222f22c71db1b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfByte_80116925"
+      ],
+      "prototype": "0x8002B328"
+    },
+    {
+      "name": "ObjectDoMovieEx",
+      "address": "0x8002A2A0",
+      "size": 340,
+      "target_sha256": "a1a6d89d8b13f5f7111b41b5ebf8478b4144ef41479ff6ce5c182a1318485049",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfMovieNameFormat,SfMovieStallName,SfObjectSourceFile,gSniperMode,mSniperCameraIsActive,SfByte_80116925,SfStreamFlags",
+        "--absolute-la"
+      ],
+      "prototype": "0x8002B368"
     }
   ],
   "external_functions": [
@@ -18233,12 +18272,6 @@
       "address": "0x8002E6F4",
       "status": "unverified dependency",
       "identity_evidence": "Authored name; retail address binding only: call target of TGTObjDispatch"
-    },
-    {
-      "name": "sub_8002A0A4",
-      "address": "0x8002A0A4",
-      "status": "unverified dependency",
-      "identity_evidence": "Authored name; retail address binding only (match-main): tick callback queued by sub_80029F74 with SysExeTickQueueTimer"
     },
     {
       "name": "sub_80096708",
@@ -26758,6 +26791,35 @@
       "prototype": "0x80110308",
       "identity_evidence": "Prototype SIPHON.MAP name. The paired npcGrenadeLanded code confirms the corresponding retail flag or grenade-pointer access. Existing authored address aliases are retained. No independent Data credit.",
       "inferred_type": "Minimum observed access view only; complete original allocation extent unknown."
+    },
+    {
+      "name": "gObjectMovieInfo",
+      "address": "0x801194B0",
+      "prototype": "0x80129838",
+      "size": 148,
+      "access_width": 4,
+      "status": "SIPHON.MAP prototype name. Observed 148-byte retail movie-info access prefix; complete original allocation extent unknown. No Data matching credit."
+    },
+    {
+      "name": "SfMovieNameFormat",
+      "address": "0x80115E6C",
+      "size": 8,
+      "access_width": 1,
+      "status": "AUTHORED name for a verified NUL-terminated retail string prefix. Original allocation extent/ownership unknown; no Data matching credit."
+    },
+    {
+      "name": "SfMovieStallName",
+      "address": "0x80115E74",
+      "size": 6,
+      "access_width": 1,
+      "status": "AUTHORED name for a verified NUL-terminated retail string prefix. Original allocation extent/ownership unknown; no Data matching credit."
+    },
+    {
+      "name": "SfObjectSourceFile",
+      "address": "0x80010F18",
+      "size": 11,
+      "access_width": 1,
+      "status": "AUTHORED name for a verified NUL-terminated retail string prefix. Original allocation extent/ownership unknown; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

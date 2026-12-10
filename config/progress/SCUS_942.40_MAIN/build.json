@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "a3baf622ccce167dd2c250cf43bae8cc4a0172506f9684a285e6e6ce0c7408a9",
+  "source_digest": "3f1caa9c53ad559644a106ad5dffc9b2e5fe18e9f193cf631eb5e4674d2830ce",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -23232,12 +23232,61 @@
       "compiled_size": 832,
       "compiled_sha256": "b995d3791513a1abd28f4e4346535312279a45a2c13aff2da8da65aca8051728",
       "exact": true
+    },
+    {
+      "name": "sub_8002A0A4",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gObjPlayer,gameObjectsInfo"
+      ],
+      "address": "0x8002A0A4",
+      "target_size": 432,
+      "compiled_size": 432,
+      "compiled_sha256": "5cd9327bcb543255f58dec8b6568419440aafaf84dc337980b0f34a198361691",
+      "exact": true
+    },
+    {
+      "name": "iObjectDoMovieEx",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfByte_80116925"
+      ],
+      "address": "0x8002A254",
+      "target_size": 76,
+      "compiled_size": 76,
+      "compiled_sha256": "f634c5146d20aed7823457c8cd6835ef6fd7140ce1a4de389d0222f22c71db1b",
+      "exact": true
+    },
+    {
+      "name": "ObjectDoMovieEx",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfMovieNameFormat,SfMovieStallName,SfObjectSourceFile,gSniperMode,mSniperCameraIsActive,SfByte_80116925,SfStreamFlags",
+        "--absolute-la"
+      ],
+      "address": "0x8002A2A0",
+      "target_size": 340,
+      "compiled_size": 340,
+      "compiled_sha256": "a1a6d89d8b13f5f7111b41b5ebf8478b4144ef41479ff6ce5c182a1318485049",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "a3baf622ccce167dd2c250cf43bae8cc4a0172506f9684a285e6e6ce0c7408a9",
+    "source_digest": "3f1caa9c53ad559644a106ad5dffc9b2e5fe18e9f193cf631eb5e4674d2830ce",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
