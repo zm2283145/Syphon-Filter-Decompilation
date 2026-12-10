@@ -8,10 +8,12 @@ The same body, headers and compiler profile as the US match are compiled with
 that build's preprocessor switch and linked at the regional address with the
 recorded regional bindings. Any difference fails; nothing is promoted from
 normalized similarity. Rebuilt results go to local/build/regional/<VERSION>/.
+Local reuse caches checked objects; linking and byte validation always run.
 """
 import argparse
 import json
 import os
+from pathlib import Path
 import subprocess
 import sys
 import time
@@ -35,6 +37,7 @@ def build_version(version, bodies, use_cache=True):
     config = matching_config(version, ledger)
     tools = tool_fingerprints(ROOT, {f.get('compiler', version['compiler']) for f in ledger['functions']}
                               | {version['compiler']})
+    tools['regional_worker'] = sha(Path(__file__).read_bytes())
     build = BUILD / version['version']
     rows, rebuilt, started = [], 0, time.perf_counter()
     for fn in ledger['functions']:
@@ -57,18 +60,21 @@ def build_version(version, bodies, use_cache=True):
         subprocess.run(['cpp', '-P', *defines(version), '-nostdinc', '-Itools/ps1_compat', '-Iinclude',
                         relative(source), '-o', relative(pp)], cwd=ROOT, check=True)
         script.write_text(linker_script(config, address), encoding='utf-8', newline='\n')
-        key = cache_key(name, pp.read_bytes(), script.read_text(), compiler, flags,
+        # Cache only compile+assemble. Every run relinks the checked object with
+        # the complete current bindings, just like the primary PS1 builder.
+        # New regional symbols therefore leave unrelated objects reusable.
+        key = cache_key(name, pp.read_bytes(), 'regional-object-only', compiler, flags,
                         version['assembler_version'], assembler_flags, tools)
-        hit = use_cache and reusable(directory, key)
+        hit = use_cache and reusable(directory, key, 'function.o')
         if not hit:
             subprocess.run(['local/toolchain/' + compiler + '/cc1', *flags, relative(pp), '-o', relative(asm)],
                            cwd=ROOT, check=True)
             with asm.open('rb') as stream:
                 subprocess.run(['python3', 'tools/maspsx_adapter.py', '--aspsx-version=' + version['assembler_version'],
                                 '--run-assembler', *assembler_flags, '-o', relative(obj)], cwd=ROOT, stdin=stream, check=True)
-            subprocess.run(['mipsel-linux-gnu-ld', '-T', relative(script), '-e', name, '-o', relative(elf), relative(obj)],
-                           cwd=ROOT, check=True)
             rebuilt += 1
+        subprocess.run(['mipsel-linux-gnu-ld', '-T', relative(script), '-e', name, '-o', relative(elf), relative(obj)],
+                       cwd=ROOT, check=True)
         linked = read_elf(elf)
         symbols = [s for s in linked['symbols'] if s['name'] == name and s['type'] == 2]
         if len(symbols) != 1 or symbols[0]['value'] != address:
@@ -79,7 +85,7 @@ def build_version(version, bodies, use_cache=True):
         if exact and rodata and not rodata['exact']:
             exact = False
         if not hit:
-            remember(directory, key)
+            remember(directory, key, 'function.o')
         write_text_elf(directory / 'base.elf', code, address, name)
         rows.append(dict(name=name, address=fn['address'], size=fn['size'], compiled_sha256=sha(code), exact=exact))
         print(f'{version["version"]} {name}: {len(code)} bytes, {"EXACT" if exact else "NONMATCHING"}', flush=True)

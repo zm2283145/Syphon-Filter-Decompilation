@@ -289,6 +289,13 @@ separate, non-blocking `regional` job. If later US source work stops matching
 at a regional address, that job fails and the row is fixed or dropped in the
 next regional round; the US gate is unaffected.
 
+Ordinary local builds cache compiled objects using the preprocessed source,
+compiler and assembler settings, tool contents and regional worker. Every
+object is checked before reuse, then relinked with the complete current
+regional bindings. The linked function address, code bytes and read-only
+data are checked again on every run. Adding a binding leaves unrelated
+objects reusable. `--verify` continues to force a fresh compile and assembly.
+
 A regional round: `port_regional.py` (needs the regional EXEs) proposes rows
 for newly published US C, `match_regional.py` rebuilds them,
 `port_regional.py --prune` keeps only exact rows, and
@@ -361,6 +368,13 @@ additional build. Each target retains its own duck-state globals, master
 levels, running-music state, XA settings and loaded-bank bindings. These
 access views receive no independent Data credit.
 
-After these transfers US 1.1 has 377 verified routines / 41,528 code bytes,
-Japan has 369 / 39,292, PAL English has 365 / 39,088, and PAL French, German,
-Italian and Spanish each have 364 / 38,992. These are per-build totals.
+npcGrenadeLanded from US round 76 also reproduces all 652 code bytes in each
+additional build. The MAP-named grenade and scream flags and grenade-pointer
+view use that executable's addresses. The retained close NPC is the last
+qualifying slot, while voice class 0 uses the last iterated object's id
+parity. The source preserves both retail behaviors and leaves state45's
+meaning and complete data extents unknown, with no independent Data credit.
+
+After these transfers US 1.1 has 378 verified routines / 42,180 code bytes,
+Japan has 370 / 39,944, PAL English has 366 / 39,740, and PAL French, German,
+Italian and Spanish each have 365 / 39,644. These are per-build totals.

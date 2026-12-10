@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 5.0776663,
+    "fuzzy_match_percent": 5.1573873,
     "total_code": "817856",
-    "matched_code": "41528",
-    "matched_code_percent": 5.0776663,
+    "matched_code": "42180",
+    "matched_code_percent": 5.1573873,
     "matched_data_percent": 100.0,
-    "total_functions": 2002,
-    "matched_functions": 377,
-    "matched_functions_percent": 18.831167,
+    "total_functions": 2003,
+    "matched_functions": 378,
+    "matched_functions_percent": 18.871693,
     "complete_data_percent": 100.0,
-    "total_units": 567
+    "total_units": 569
   },
   "units": [
     {
@@ -11459,16 +11459,16 @@
     {
       "name": "core/__unrecovered_range_8005805C",
       "measures": {
-        "total_code": "7780",
+        "total_code": "4512",
         "matched_data_percent": 100.0,
-        "total_functions": 11,
+        "total_functions": 8,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "7780",
+          "size": "4512",
           "metadata": {}
         }
       ],
@@ -11517,27 +11517,92 @@
         },
         {
           "name": "sub_80059108",
-          "size": "896",
+          "size": "244",
           "metadata": {},
           "address": "4268"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/npcGrenadeLanded",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "652",
+        "matched_code": "652",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "652",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "npcGrenadeLanded",
+          "size": "652",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/demo_map_matches.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_80059488",
+      "measures": {
+        "total_code": "2616",
+        "matched_data_percent": 100.0,
+        "total_functions": 3,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "2616",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_80059488",
           "size": "236",
           "metadata": {},
-          "address": "5164"
+          "address": "0"
         },
         {
           "name": "sub_80059574",
           "size": "1920",
           "metadata": {},
-          "address": "5400"
+          "address": "236"
         },
         {
           "name": "sub_80059CF4",
           "size": "460",
           "metadata": {},
-          "address": "7320"
+          "address": "2156"
         }
       ],
       "metadata": {
@@ -29412,16 +29477,16 @@
       "id": "core",
       "name": "Main executable",
       "measures": {
-        "fuzzy_match_percent": 5.0776663,
+        "fuzzy_match_percent": 5.1573873,
         "total_code": "817856",
-        "matched_code": "41528",
-        "matched_code_percent": 5.0776663,
+        "matched_code": "42180",
+        "matched_code_percent": 5.1573873,
         "matched_data_percent": 100.0,
-        "total_functions": 2002,
-        "matched_functions": 377,
-        "matched_functions_percent": 18.831167,
+        "total_functions": 2003,
+        "matched_functions": 378,
+        "matched_functions_percent": 18.871693,
         "complete_data_percent": 100.0,
-        "total_units": 567
+        "total_units": 569
       }
     }
   ]

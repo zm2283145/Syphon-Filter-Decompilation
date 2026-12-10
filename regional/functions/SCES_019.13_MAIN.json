@@ -1,7 +1,7 @@
 {
  "version": "SCES_019.13_MAIN",
  "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
- "verified_us_commit": "4283c1f5326c846698f9770398d9e7f10be6799d",
+ "verified_us_commit": "491903198a3bea3f9c3830f42b4e582278d8b729",
  "functions": [
   {
    "name": "ReverbOn",
@@ -3754,6 +3754,20 @@
    ],
    "source_path": "src/recovered/demo_map_matches.c",
    "us_address": "0x800C3814"
+  },
+  {
+   "name": "npcGrenadeLanded",
+   "address": "0x80059B54",
+   "size": 652,
+   "target_sha256": "f981f53dd9314b94368cb7ff00f2d91a70e8fcce4a858932ba6feef1f7f64931",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=mGrenadeGobj,npcList,gameObjectsInfo"
+   ],
+   "source_path": "src/recovered/demo_map_matches.c",
+   "us_address": "0x800591FC"
   }
  ],
  "external_functions": [
@@ -4336,6 +4350,18 @@
   {
    "name": "SetSoundVol",
    "address": "0x800C197C"
+  },
+  {
+   "name": "npcRequestKneelRelease",
+   "address": "0x80059A60"
+  },
+  {
+   "name": "SysPlayXA",
+   "address": "0x8006CF80"
+  },
+  {
+   "name": "rand",
+   "address": "0x800ED5C4"
   }
  ],
  "global_symbols": [
@@ -5423,8 +5449,37 @@
    "address": "0x80117520",
    "size": 2,
    "access_width": 2
+  },
+  {
+   "name": "npcList",
+   "address": "0x8012FDE8",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "getNPCIndex",
+   "address": "0x801174E6",
+   "size": 2,
+   "access_width": 2
+  },
+  {
+   "name": "npcGrenadeLandedCheck",
+   "address": "0x801174F4",
+   "size": 1,
+   "access_width": 1
+  },
+  {
+   "name": "npcAlertByScream",
+   "address": "0x80117539",
+   "size": 1,
+   "access_width": 1
+  },
+  {
+   "name": "mGrenadeGobj",
+   "address": "0x801175B0",
+   "size": 8
   }
  ],
- "verified_functions": 364,
- "verified_bytes": 38992
+ "verified_functions": 365,
+ "verified_bytes": 39644
 }
