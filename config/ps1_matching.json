@@ -15675,6 +15675,28 @@
         "--dont-force-G0",
         "--absolute-externs=gameObjectsInfo,gCASJoystickGobjID,SfJoyZeroVector"
       ]
+    },
+    {
+      "name": "sub_8004308C",
+      "address": "0x8004308C",
+      "size": 3964,
+      "prototype": "0x80043B04",
+      "target_sha256": "423884bf94f96c0ab33f38bb418b3319b5f709527a3ea1b8bd696dbaa71265e9",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gMultiTextures,SfTargetCursorPolys,SfRadarFramePolys,SfMenuSweepQuads"
+      ],
+      "rodata": {
+        "address": "0x80011D50",
+        "size": 204,
+        "target_sha256": "0edd17e212bbe0a8b4797e646d10a8a734f1bd8d69a12e51d09db48aa11ec438",
+        "unowned_alignment_pad": {
+          "bytes": 4,
+          "reason": "gcc 2.7.2 pads the two 25-entry jump tables (204 bytes with the zero word between them) to 8-byte alignment; retail leaves the following word unowned (checker f07e6374 accepts flagged unowned alignment padding after odd-length jump tables), credit stays at 204"
+        }
+      }
     }
   ],
   "external_functions": [
@@ -17883,6 +17905,10 @@
     {
       "name": "sub_8002833C",
       "address": "0x8002833C"
+    },
+    {
+      "name": "sub_8003D100",
+      "address": "0x8003D100"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -25798,6 +25824,30 @@
       "size": 16,
       "access_width": 4,
       "identity_evidence": "US retail read-only 16-byte zero vector copied as the default world movement vector by sub_800362C4; authored name",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfMenuSweepPolys",
+      "address": "0x80115F34",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "US retail gp-relative word read by sub_8004308C as the pointer to the 31 menu sweep quads (36-byte stride; entry 30 is the backdrop quad); authored name",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfMenuSweepLines",
+      "address": "0x80115F38",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "US retail gp-relative word read by sub_8004308C as the pointer to the menu sweep line array (24-byte stride; quad edges from 0, ticks from 60, rules from 86, marks from 112); authored name",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfMenuSweepQuads",
+      "address": "0x80011BB0",
+      "size": 248,
+      "access_width": 4,
+      "identity_evidence": "US retail read-only table of packed XY words read by sub_8004308C as the sweep quad corners (two words per step, four words per quad); authored name",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

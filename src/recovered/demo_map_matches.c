@@ -13259,3 +13259,383 @@ int32_t sub_800362C4(void *joyArg)
 #undef joy
 }
 #endif
+
+/* 0x8004308C: sub_8004308C (prototype counterpart func_80043B04 (interface menu code), unnamed in both MAPs). Menu sweep and tick lines for interface mode 4. With the level word (gMultiTextures[77]) negative it returns early while any of the six cursor lines is linked; without the sweep quads it unlinks all 36 cursor lines once and returns. Otherwise it steps the level through sub_80040B50 and rescales the old and new level to sweep (30/12), tick (26/12) and mark (2x) positions. Clamped levels build the reset cursor lines or return early. The active path links and colours the sweep quads with their edge lines, a highlighted leading quad and edges, the per-range cursor lines through a fall-through switch on the new sweep position, the horizontal progress line and the tick, rule and mark lines; the inactive path unlinks the same sets in reverse and repositions the remaining cursor lines. Calls sub_8003D100 when the radar frame is linked. Returns 1, or the early-exit results above. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+uint8_t sub_8004308C(uint8_t active)
+{
+    typedef struct SfMnLine { uint32_t tag; int32_t depth; uint32_t w8; union { uint32_t w; uint8_t c[4]; } color; int32_t xy0; int32_t xy1; } SfMnLine;
+    typedef struct SfMnQuad { uint32_t tag; int32_t depth; uint32_t w8; union { uint32_t w; uint8_t c[4]; } color; int32_t xy[4]; uint32_t w32; } SfMnQuad;
+    extern long gMultiTextures[];
+    extern SfMnLine sfMnCursor[] __asm__("SfTargetCursorPolys");
+    extern uint32_t SfRadarFramePolys[];
+    extern SfMnQuad *SfMenuSweepPolys;
+    extern SfMnLine *SfMenuSweepLines;
+    extern const int32_t SfMenuSweepQuads[];
+    extern int32_t SfInterfaceMode;
+    extern void *gInterfaceWindow;
+    extern uint8_t sub_80040B50(uint8_t up, long *value);
+    extern void sub_8003D100(void);
+    extern int32_t sfMnAdd(void *win, void *prim) __asm__("EGSDisplayAddPoly");
+    extern int32_t sfMnDelete(void *win, void *prim) __asm__("EGSDisplayDeletePoly");
+    extern void sfMnLineF(SfMnLine *l, int32_t color, int32_t xy0, int32_t xy1) __asm__("EGSDisplayBuildLineF");
+    extern void sfMnQuadF(SfMnQuad *q, int32_t color, int32_t xy0, int32_t xy1, int32_t xy2, int32_t xy3) __asm__("EGSDisplayBuildPoly4F");
+    auto inline void sfMnHide(SfMnLine *l)
+    {
+        if (l->tag != 0) {
+            sfMnDelete(gInterfaceWindow, l);
+        }
+    }
+#define SF_MN_XY(x, y) (((x) & 0xFFFF) | ((y) << 16))
+    long *level;
+    int32_t lvl;
+    int32_t i;
+    int32_t k;
+    int32_t from;
+    int32_t to;
+    int32_t tick0;
+    int32_t tick1;
+    int32_t rule0;
+    int32_t rule1;
+    int32_t mark0;
+    int32_t mark1;
+
+    if (gMultiTextures[77] < 0) {
+        SfMnLine *l;
+
+        for (k = 0, l = sfMnCursor; k < 6; k++, l++) {
+            if (l->tag != 0) {
+                return SfInterfaceMode == 4;
+            }
+        }
+    }
+    if (SfMenuSweepPolys == 0) {
+        if (gMultiTextures[77] != -1) {
+            SfMnLine *l;
+
+            gMultiTextures[77] = -1;
+            for (k = 0, l = sfMnCursor; k < 36; k++, l++) {
+                if (l->tag != 0) {
+                    sfMnDelete(gInterfaceWindow, l);
+                }
+            }
+        }
+        return active;
+    }
+    level = &gMultiTextures[77];
+    lvl = *level;
+    if (!sub_80040B50(active, level)) {
+        return 0;
+    }
+    from = lvl * 30 / 12;
+    tick0 = lvl * 26 / 12;
+    rule0 = tick0;
+    mark0 = lvl * 2;
+    lvl = *level;
+    to = lvl * 30 / 12;
+    tick1 = lvl * 26 / 12;
+    rule1 = tick1;
+    mark1 = lvl * 2;
+    if (lvl <= 0) {
+        if (active) {
+            SfMnLine *l = sfMnCursor;
+
+            sfMnLineF(l, 0xF060F0, 0x04000400, 0x04000400);
+            for (k = 1, l++; k < 36; k++, l++) {
+                sfMnLineF(l, 0xB4645A, 0x04000400, 0x04000400);
+            }
+            if (sfMnCursor[0].tag == 0) {
+                sfMnAdd(gInterfaceWindow, &sfMnCursor[0]);
+            }
+            return active;
+        }
+        if (lvl < 0) {
+            return 0;
+        }
+    } else if (lvl >= 12 && (!active || lvl >= 13)) {
+        return !active;
+    }
+    if (SfRadarFramePolys[0] != 0) {
+        sub_8003D100();
+    }
+
+    if (active) {
+        int32_t j;
+        int32_t y;
+        int32_t a;
+        int32_t b;
+        const int32_t *v;
+        SfMnQuad *quad;
+        SfMnLine *line;
+
+        v = &SfMenuSweepQuads[from * 2];
+        quad = &SfMenuSweepPolys[from];
+        line = &SfMenuSweepLines[from * 2];
+        if (SfMenuSweepPolys[30].tag == 0) {
+            sfMnAdd(gInterfaceWindow, &SfMenuSweepPolys[30]);
+            SfMenuSweepPolys[30].color.w = 0x28B46450;
+            SfMenuSweepPolys[30].color.c[3] |= 2;
+        }
+        for (j = from; j < to; v += 2, j++) {
+            sfMnQuadF(quad, 0xA0463C, v[0], v[1], v[2], v[3]);
+            quad->color.c[3] |= 2;
+            quad->depth = 6;
+            if (quad->tag == 0) {
+                sfMnAdd(gInterfaceWindow, quad);
+            }
+            quad++;
+            if (j != 14) {
+                sfMnLineF(line, 0xB4645A, v[0], v[2]);
+                line->depth = 5;
+                if (line->tag == 0) {
+                    sfMnAdd(gInterfaceWindow, line);
+                }
+            }
+            line++;
+            if (j != 16) {
+                sfMnLineF(line, 0xB4645A, v[1], v[3]);
+                line->depth = 5;
+                if (line->tag == 0) {
+                    sfMnAdd(gInterfaceWindow, line);
+                }
+            }
+            line++;
+        }
+        if (to < 30) {
+            sfMnQuadF(quad, 0xFFB478, v[0], v[1], v[2], v[3]);
+            quad->depth = 6;
+            sfMnAdd(gInterfaceWindow, quad);
+            sfMnLineF(line, 0xFFB478, v[1], v[3]);
+            line->depth = 5;
+            sfMnAdd(gInterfaceWindow, line);
+            line++;
+            sfMnLineF(line, 0xFFB478, v[1], v[3]);
+            line->depth = 5;
+            sfMnAdd(gInterfaceWindow, line);
+        }
+        switch (to) {
+        case 26: case 27: case 28: case 29: case 30:
+            if (sfMnCursor[1].tag == 0) {
+                sfMnAdd(gInterfaceWindow, &sfMnCursor[1]);
+            }
+            sfMnCursor[1].xy0 = SF_MN_XY(115, 4);
+            sfMnCursor[1].xy1 = SF_MN_XY(-((to - 26) * 56) / 4 + 115, 4);
+        case 10: case 11: case 12: case 13: case 14: case 15: case 16: case 17:
+        case 18: case 19: case 20: case 21: case 22: case 23: case 24: case 25:
+            if (sfMnCursor[3].tag == 0) {
+                sfMnAdd(gInterfaceWindow, &sfMnCursor[3]);
+            }
+            sfMnCursor[3].xy0 = SF_MN_XY(-54, 98);
+            sfMnCursor[3].xy1 = SF_MN_XY((to - 10) * -115 / 20 - 54, 98);
+        case 8: case 9:
+            if (sfMnCursor[4].tag == 0) {
+                sfMnAdd(gInterfaceWindow, &sfMnCursor[4]);
+            }
+            sfMnCursor[4].xy0 = SF_MN_XY(-169, 90);
+            sfMnCursor[4].xy1 = SF_MN_XY(-169, (to - 8) * 8 / 22 + 90);
+        case 6: case 7:
+            if (sfMnCursor[5].tag == 0) {
+                sfMnAdd(gInterfaceWindow, &sfMnCursor[5]);
+            }
+            sfMnCursor[5].xy0 = SF_MN_XY(-169, 51);
+            sfMnCursor[5].xy1 = SF_MN_XY(-169, -((to - 6) * 81) / 24 + 51);
+            break;
+        }
+        if (sfMnCursor[2].tag == 0) {
+            sfMnAdd(gInterfaceWindow, &sfMnCursor[2]);
+        }
+        sfMnCursor[2].xy0 = SF_MN_XY(35, -94);
+        sfMnCursor[2].xy1 = SF_MN_XY(to * 78 / 30 + 35, -94);
+
+        for (j = tick0, line = &SfMenuSweepLines[60 + tick0]; j <= tick1; line++, j++) {
+            y = j < 18 ? j * 10 - 89 : -10 - (j - 18) * 10;
+            if (j == 0) {
+                b = 31;
+            } else if (j < 18) {
+                b = 34;
+            } else {
+                b = j == 18 ? 154 : 156;
+            }
+            a = -156;
+            if (j >= 7) {
+                if (j == 7) {
+                    a = -151;
+                } else {
+                    a = -147;
+                    if (j >= 18) {
+                        if (j == 18) {
+                            a = 43;
+                        } else {
+                            a = 43;
+                            if (j < 25) {
+                                a = 42;
+                            }
+                        }
+                    }
+                }
+            }
+            if (j == tick1) {
+                if (tick1 < 26) {
+                    sfMnLineF(line, 0xF0B478, SF_MN_XY(a, y), SF_MN_XY(b, y));
+                    line->depth = 5;
+                    sfMnAdd(gInterfaceWindow, line);
+                }
+            } else {
+                sfMnLineF(line, 0x8C3C46, SF_MN_XY(a, y), SF_MN_XY(b, y));
+                line->color.c[3] |= 2;
+                line->depth = 5;
+                if (line->tag == 0) {
+                    sfMnAdd(gInterfaceWindow, line);
+                }
+            }
+        }
+        for (j = rule0, line = &SfMenuSweepLines[86 + rule0]; j <= rule1; line++, j++) {
+            y = j < 16 ? j * 12 - 151 : (j - 16) * 12 + 44;
+            if (j == 0) {
+                a = -20;
+            } else {
+                a = 88;
+                if (j >= 15) {
+                    a = 86;
+                    if (j != 15) {
+                        if (j == 16) {
+                            a = -10;
+                        } else {
+                            a = -9;
+                            if (j < 25) {
+                                a = -5;
+                            }
+                        }
+                    }
+                }
+            }
+            if (j == 0) {
+                b = -94;
+            } else {
+                b = -95;
+                if (j >= 15) {
+                    b = -91;
+                    if (j != 15) {
+                        if (j == 16) {
+                            b = -82;
+                        } else {
+                            b = -84;
+                            if (j < 25) {
+                                b = -85;
+                            }
+                        }
+                    }
+                }
+            }
+            if (j == rule1) {
+                if (rule1 < 26) {
+                    uint16_t x = y;
+
+                    sfMnLineF(line, 0xF0B478, SF_MN_XY(x, a), SF_MN_XY(x, b));
+                    line->depth = 5;
+                    sfMnAdd(gInterfaceWindow, line);
+                }
+            } else {
+                uint16_t x = y;
+
+                sfMnLineF(line, 0x8C3C46, SF_MN_XY(x, a), SF_MN_XY(x, b));
+                line->color.c[3] |= 2;
+                line->depth = 5;
+                if (line->tag == 0) {
+                    sfMnAdd(gInterfaceWindow, line);
+                }
+            }
+        }
+        line = &SfMenuSweepLines[112];
+        for (j = mark0; j < mark1; j++) {
+            sfMnAdd(gInterfaceWindow, &line[j]);
+        }
+        if (j < 12) {
+            sfMnCursor[0].xy0 = line[j].xy0;
+            sfMnCursor[0].xy1 = line[j].xy1;
+        } else {
+            sfMnDelete(gInterfaceWindow, &sfMnCursor[0]);
+        }
+        return 1;
+    }
+
+    {
+    SfMnQuad *quad;
+    SfMnLine *line;
+
+    quad = &SfMenuSweepPolys[to];
+    line = &SfMenuSweepLines[to * 2];
+    if (SfMenuSweepPolys[30].tag != 0) {
+        sfMnDelete(gInterfaceWindow, &SfMenuSweepPolys[30]);
+    }
+    for (i = to; i < from; i++, quad++) {
+        if (quad->tag != 0) {
+            sfMnDelete(gInterfaceWindow, quad);
+        }
+        if (line->tag != 0) {
+            sfMnDelete(gInterfaceWindow, line);
+        }
+        line++;
+        if (line->tag != 0) {
+            sfMnDelete(gInterfaceWindow, line);
+        }
+        line++;
+    }
+    switch (to) {
+    case 26: case 27: case 28: case 29: case 30:
+        i = -((to - 26) * 56) / 4;
+        sfMnCursor[1].xy0 = SF_MN_XY(115, 4);
+        sfMnCursor[1].xy1 = SF_MN_XY(i + 115, 4);
+        goto tail3;
+    case 10: case 11: case 12: case 13: case 14: case 15: case 16: case 17:
+    case 18: case 19: case 20: case 21: case 22: case 23: case 24: case 25:
+        if (sfMnCursor[1].tag != 0) {
+            sfMnDelete(gInterfaceWindow, &sfMnCursor[1]);
+        }
+    tail3:
+        i = (to - 10) * -115 / 20;
+        sfMnCursor[3].xy0 = SF_MN_XY(-54, 98);
+        sfMnCursor[3].xy1 = SF_MN_XY(i - 54, 98);
+    case 8: case 9:
+        i = (to - 8) * 8 / 22;
+        sfMnCursor[4].xy0 = SF_MN_XY(-169, 90);
+        sfMnCursor[4].xy1 = SF_MN_XY(-169, i + 90);
+    case 6: case 7:
+        i = -((to - 6) * 81) / 24;
+        sfMnCursor[5].xy0 = SF_MN_XY(-169, 51);
+        sfMnCursor[5].xy1 = SF_MN_XY(-169, i + 51);
+        break;
+    default:
+        line = &sfMnCursor[3];
+        sfMnHide(line);
+        sfMnHide(&line[1]);
+        sfMnHide(&line[2]);
+        break;
+    }
+    i = to * 78 / 30;
+    if (i <= 0) {
+        if (sfMnCursor[2].tag != 0) {
+            sfMnDelete(gInterfaceWindow, &sfMnCursor[2]);
+        }
+    } else {
+        sfMnCursor[2].xy0 = SF_MN_XY(35, -94);
+        sfMnCursor[2].xy1 = SF_MN_XY(i + 35, -94);
+    }
+    for (i = tick1, line = &SfMenuSweepLines[60 + tick1]; i < tick0; i++, line++) {
+        sfMnDelete(gInterfaceWindow, line);
+    }
+    for (i = rule1, line = &SfMenuSweepLines[86 + rule1]; i < rule0; i++, line++) {
+        sfMnDelete(gInterfaceWindow, line);
+    }
+    line = &SfMenuSweepLines[112];
+    for (i = mark1; i < mark0; i++) {
+        sfMnDelete(gInterfaceWindow, &line[i]);
+    }
+    if (sfMnCursor[0].tag != 0) {
+        sfMnDelete(gInterfaceWindow, &sfMnCursor[0]);
+    }
+    return 1;
+    }
+#undef SF_MN_XY
+}
+#endif

@@ -7,8 +7,8 @@ hints, and no `volatile` on ordinary variables.
 
 ## Last published state
 
-- Last matching batch: round 54 (see "Resumed rounds"). Batch 29 was 270214a.
-- MAIN exact code: 435,468 / 817,844 B.
+- Last matching batch: round 56 (see "Resumed rounds"). Batch 29 was 270214a.
+- MAIN exact code: 439,432 / 817,844 B.
 - Batch integration appends to `src/recovered/demo_map_matches.c`. Routines that used
   MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation
   credit it in their comments and commit messages.
@@ -165,9 +165,15 @@ hints, and no `volatile` on ordinary variables.
 - Round 52: sub_80044008 (interface.c func_80044AC0 counterpart, sniffer/infrared targeting overlay step, 1,912 B); retail adds an early interface-mode return, cue songs and a below-zero close path. New data global SfSnifferSpareStrings (0x8010DEB0, 12 B). MAIN 435,468.
 - Round 53: sub_8006F8C0 (collision.c func_8006F4BC counterpart, post-collision fall classifier, 688 B); retail uses a 704 fall threshold, a -0x11F9A vertical-speed limit and a nested supported/grabbing branch. MAIN 435,468.
 - Round 54: sub_800362C4 (joystick.c func_80036D24 counterpart, CAS joystick movement step with inlined next-angle and angle-to-matrix, 1,880 B); new global SfJoyZeroVector 0x80011450. MAIN 435,468.
+- Round 55: no publication; sub_8003D100 parked (see Parked).
+- Round 56: sub_8004308C (interface menu func_80043B04 counterpart, menu sweep and tick lines for interface mode 4, 3,964 B); two 25-entry jump tables at 0x80011D50 (204 B, flagged 4-byte unowned alignment pad). New globals SfMenuSweepPolys 0x80115F34, SfMenuSweepLines 0x80115F38 and SfMenuSweepQuads 0x80011BB0. MAIN 439,432.
 
 ## Parked (blockers recorded)
 
+- sub_8003D100 (2,204 B, radar blip update): best 534/551 (size exact). The remaining
+  differences are scheduling only (the scale load hoisted above the prologue saves and the
+  row copy order); the prototype C gets them only with `do { } while (0)` barriers and
+  self-copies, which is forcing.
 - Deferred to an end-of-session header batch: sub_80038E1C (prototype JoystickGobjTurn, 1,524 B) is exact only with file-scope static inline helpers (forward vector, still check), which the per-function matcher cannot see outside a shared header; in-body statement-expression forms reach 353/381. MovementGobjInitCAS (0x8004A240) returns 0/1 in retail but is declared void in main_a_retail.h and its host stub.
 - AnimateProcess 0x8007E314: needs scratchpad stack-switch inline asm (SCRATCH_CALL), calls parked 0x8007F650, and retail adds extra calls (0x8007A49C, 0x80024C8C).
 - 0x8007265C (2,344 B, prototype collision.c func_800721EC, the detector drive): the
