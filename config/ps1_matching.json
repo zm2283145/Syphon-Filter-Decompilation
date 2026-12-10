@@ -15489,6 +15489,32 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "sub_800340AC",
+      "address": "0x800340AC",
+      "size": 932,
+      "prototype": "0x80034D24",
+      "target_sha256": "42e5dcb8921380c340da8cb8a27f54034a491af7ad87390dccf243f74276ad2b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ]
+    },
+    {
+      "name": "HotboxCallback",
+      "address": "0x800830AC",
+      "size": 1068,
+      "prototype": "0x80082830",
+      "target_sha256": "9149015b9060ff85f32c0487a7854a2310ba6ab1442047cb78ca1d89fab701b6",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerOffset,gLevelReady,gSysInfo,gObjPlayer,gPlayerOnFireFlag,gElectricFenceFlag,gSystemTick"
+      ]
     }
   ],
   "external_functions": [
@@ -17688,6 +17714,10 @@
     {
       "name": "sub_8007159C",
       "address": "0x8007159C"
+    },
+    {
+      "name": "GameCameraSetModeFixed",
+      "address": "0x8001CC64"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -25524,6 +25554,13 @@
       "address": "0x80116670",
       "size": 4,
       "identity_evidence": "Authored name; interface flicker counter stepped by sub_80044870",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gElectricFenceFlag",
+      "address": "0x80116A3C",
+      "size": 1,
+      "identity_evidence": "Prototype and demo SIPHON.MAP name at the aligned position; electric fence enable flag read by HotboxCallback",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

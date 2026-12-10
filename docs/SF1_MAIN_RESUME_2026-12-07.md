@@ -7,8 +7,8 @@ hints, and no `volatile` on ordinary variables.
 
 ## Last published state
 
-- Last matching batch: round 45 (see "Resumed rounds"). Batch 29 was 270214a.
-- MAIN exact code: 419,336 / 817,844 B.
+- Last matching batch: round 46 (see "Resumed rounds"). Batch 29 was 270214a.
+- MAIN exact code: 421,336 / 817,844 B.
 - Batch integration appends to `src/recovered/demo_map_matches.c`. Routines that used
   MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation
   credit it in their comments and commit messages.
@@ -141,6 +141,16 @@ hints, and no `volatile` on ordinary variables.
   static/kinetic coefficient presets and uses a 0x1981 kinetic threshold, and `hold` is at +44.
 - A wider counterpart scan (`local/proto/cand_scan2.py`, `simrank.py` and `forcescan.py`, local
   only) pairs near-size prototype routines and flags prototype C that relies on forcing.
+
+- Round 46 added sub_800340AC (target-surface sampler, prototype target.c func_80034D24) and
+  HotboxCallback (0x800830AC): 2 routines, 2,000 B. MAIN exact code is 421,336 / 817,844 B.
+- sub_800340AC adds a flag-byte test before the polygon size word (`data - 1` for quads,
+  `data - 12` otherwise, bit 0x40) and keeps the loaded data pointer in a local; `rand() %
+  count` needs `--expand-div`. HotboxCallback differs from the prototype in the fence level
+  test (levels 14 and 15), separate climb up/down actions (0x35..0x38, no printf) and passing
+  the box as SysPostMessage's fifth argument; its globals are absolute (`--absolute-externs`)
+  through `__asm__` aliases. The batch adds gElectricFenceFlag (0x80116A3C) and the external
+  GameCameraSetModeFixed (0x8001CC64).
 
 ## Parked (blockers recorded)
 

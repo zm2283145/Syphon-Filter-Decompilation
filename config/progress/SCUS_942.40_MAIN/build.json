@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "72ad82fbba6c02cf8f56c6f34072e125bb9f94d35b79de315836dc8833d4892e",
+  "source_digest": "531189b8c0b7116afd547d731898547200be932d171355deddd7c5aaf0f66d2d",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -22008,12 +22008,44 @@
       "compiled_size": 1604,
       "compiled_sha256": "79bc3e87315b8c8a1464348dd0dbf783fd8a6f2490c468bbae1610b4acfd9919",
       "exact": true
+    },
+    {
+      "name": "sub_800340AC",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "address": "0x800340AC",
+      "target_size": 932,
+      "compiled_size": 932,
+      "compiled_sha256": "42e5dcb8921380c340da8cb8a27f54034a491af7ad87390dccf243f74276ad2b",
+      "exact": true
+    },
+    {
+      "name": "HotboxCallback",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerOffset,gLevelReady,gSysInfo,gObjPlayer,gPlayerOnFireFlag,gElectricFenceFlag,gSystemTick"
+      ],
+      "address": "0x800830AC",
+      "target_size": 1068,
+      "compiled_size": 1068,
+      "compiled_sha256": "9149015b9060ff85f32c0487a7854a2310ba6ab1442047cb78ca1d89fab701b6",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "72ad82fbba6c02cf8f56c6f34072e125bb9f94d35b79de315836dc8833d4892e",
+    "source_digest": "531189b8c0b7116afd547d731898547200be932d171355deddd7c5aaf0f66d2d",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

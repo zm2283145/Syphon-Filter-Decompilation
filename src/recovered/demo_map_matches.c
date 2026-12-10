@@ -11620,3 +11620,229 @@ int32_t CollisionPhysicsGobj_DetectorMotion(void *self, void *other, void *physA
 #undef hits
 }
 #endif
+
+/* 0x800340AC: sub_800340AC (prototype counterpart func_80034D24 (target.c), unnamed in both MAPs). Target surface sampler: picks a random polygon from the object's animation polygon list; when an eye point is given, walks the list from there until it finds a sized polygon (data word-aligned, flag byte bit 0x40 clear) facing the eye. For the chosen polygon it returns a random point (vertex 0 plus random 12-bit fractions of each edge toward the other vertices, Y negated) and its Y-negated normal. Returns 1 when a polygon was chosen, else 0. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+uint8_t sub_800340AC(void *objArg, int32_t *eye, int32_t *point, int32_t *normal)
+{
+    typedef struct { int16_t x, y, z, w; } SfTpSVec;
+    typedef struct {
+        int32_t numVerts;
+        uint32_t *data;
+        SfTpSVec *normal;
+        int32_t pad0C[2];
+        SfTpSVec *verts[4];
+    } SfTpPoly;
+    typedef struct SfTpNode { int32_t pad0; struct SfTpNode *next; SfTpPoly poly; } SfTpNode;
+    typedef struct { uint8_t pad0[40]; SfTpNode *polys; } SfTpAnim;
+    typedef struct { uint8_t pad0[8]; SfTpAnim *anim; } SfTpObj;
+    extern int rand(void);
+    extern int32_t EGSMathFIXMul(int32_t a, int32_t b);
+#define obj ((SfTpObj *)objArg)
+    int32_t step[3];
+    SfTpNode *node;
+    SfTpNode *pick;
+    SfTpPoly *poly;
+    int32_t count;
+    int32_t r;
+    int32_t t;
+    uint32_t size;
+    uint8_t found;
+
+    count = 0;
+    for (node = obj->anim->polys; node != NULL; node = node->next)
+        count++;
+    if (count == 0)
+        return 0;
+    r = rand() % count;
+    node = obj->anim->polys;
+    for (count = 0; count < r;) {
+        count++;
+        node = node->next;
+    }
+    pick = node;
+    if (eye != NULL) {
+        found = 0;
+        do {
+            int32_t d[3];
+            SfTpPoly *p;
+            SfTpSVec *v;
+            SfTpSVec *n;
+            uint8_t *flags;
+            uint32_t *data;
+
+            p = &node->poly;
+            data = p->data;
+            if ((uint32_t)data & 3) {
+                size = 0;
+            } else {
+                if (p->numVerts == 4)
+                    flags = (uint8_t *)data - 1;
+                else
+                    flags = (uint8_t *)data - 12;
+                if (*flags & 0x40)
+                    size = 0;
+                else
+                    size = data[-1] & 0x7FFFFFFF;
+            }
+            if (size != 0) {
+                v = p->verts[0];
+                n = p->normal;
+                d[0] = v->x - eye[0];
+                d[1] = -v->y - eye[1];
+                d[2] = v->z - eye[2];
+                if (n->x * d[0] - n->y * d[1] + n->z * d[2] <= 0) {
+                    found = 1;
+                    pick = node;
+                }
+            }
+            node = node->next;
+            if (node == NULL)
+                node = obj->anim->polys;
+        } while (!found && node != NULL && node != pick);
+    } else {
+        found = 1;
+    }
+    if (found == 1) {
+        poly = &pick->poly;
+        point[0] = poly->verts[0]->x;
+        point[1] = poly->verts[0]->y;
+        point[2] = poly->verts[0]->z;
+        for (count = 1; count < poly->numVerts; count++) {
+            step[0] = poly->verts[count]->x - point[0];
+            step[1] = poly->verts[count]->y - point[1];
+            step[2] = poly->verts[count]->z - point[2];
+            t = rand() & 0xFFF;
+            step[0] = EGSMathFIXMul(step[0], t);
+            step[1] = EGSMathFIXMul(step[1], t);
+            step[2] = EGSMathFIXMul(step[2], t);
+            point[0] += step[0];
+            point[1] += step[1];
+            point[2] += step[2];
+        }
+        point[1] = -point[1];
+        normal[0] = poly->normal->x;
+        normal[1] = -poly->normal->y;
+        normal[2] = poly->normal->z;
+    }
+    return found;
+#undef obj
+}
+#endif
+
+/* 0x800830AC: HotboxCallback (prototype and demo SIPHON.MAP name HotboxCallback (hotbox.c), at the aligned position). Hotbox trigger callback for the player: ignores events until the level is ready or while the player is dead. Type 0x14 is an electric fence (levels 14 and 15: throttled sparks on two random player frames and damage from the box data; elsewhere a message to set the player on fire). Types 0x11/0x18 toggle climb up/down actions, type 0x12 toggles the fixed camera with the box data, and type 0x10 toggles NPC generator messages (or enables a generator directly for a negative id on entry). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t HotboxCallback(void *eventArg)
+{
+    typedef struct { int32_t flags; uint8_t pad04[64]; int32_t data; } SfHbBox;
+    typedef struct { uint8_t pad00[20]; int32_t x; int32_t y; int32_t z; } SfHbFrame;
+    typedef struct { uint8_t pad00[24]; SfHbFrame **frames; } SfHbAnim;
+    typedef struct { uint8_t pad00[8]; int16_t health; } SfHbHealth;
+    typedef struct { uint8_t pad00[2]; int16_t id; uint8_t pad04[4]; SfHbAnim *anim; uint8_t pad0C[12]; SfHbHealth *healthInfo; } SfHbRuntime;
+    typedef struct { uint8_t pad00[52]; SfHbRuntime *runtime; uint8_t pad38[20]; } SfHbObjInfo;
+    typedef struct { int32_t x; int32_t y; int32_t z; } SfHbVec;
+    extern SfHbObjInfo *sfHbInfos __asm__("gameObjectsInfo");
+    extern int32_t sfHbPlayerOff __asm__("gPlayerOffset");
+    extern uint8_t sfHbReady __asm__("gLevelReady");
+    extern uint16_t sfHbLevel __asm__("gSysInfo");
+    extern SfHbRuntime *sfHbObjPlayer __asm__("gObjPlayer");
+    extern uint8_t sfHbOnFire __asm__("gPlayerOnFireFlag");
+    extern uint8_t sfHbFence __asm__("gElectricFenceFlag");
+    extern int32_t sfHbTick __asm__("gSystemTick");
+    extern int rand(void);
+    extern void SfHbParticleSparkFence(SfHbVec *pos, int32_t color) __asm__("ParticleSparkFence");
+    extern void SfHbDamageGOBJ(int32_t a, int32_t b, int32_t id, uint8_t amount, int32_t kind) __asm__("DamageGOBJ");
+    extern void SfHbCASRequestAction(int32_t id, int32_t action) __asm__("CASRequestAction");
+    extern void SfHbGameCameraSetModeFixed(int32_t on, int32_t a, int32_t data, int32_t b, int32_t c) __asm__("GameCameraSetModeFixed");
+    extern void SfHbNPCEnableGenerator(int32_t id) __asm__("NPCEnableGenerator");
+    extern void SfHbSysPostMessage(int32_t msg, int32_t a, int32_t b, int32_t c, void *d, int32_t e, int32_t f, int32_t g) __asm__("SysPostMessage");
+#define event ((SfHbBox **)eventArg)
+    SfHbRuntime *player;
+    SfHbBox *box;
+    uint32_t flags;
+    uint32_t type;
+    int32_t spark;
+    int32_t spark2;
+    SfHbVec pos;
+
+    player = sfHbInfos[sfHbPlayerOff].runtime;
+    if (!sfHbReady)
+        return 0;
+    if (player->healthInfo->health <= 0)
+        return 0;
+    box = *event;
+    flags = box->flags;
+    type = flags & 0xFF;
+    if (type == 0x14) {
+        if (sfHbLevel != 0xE && sfHbLevel != 0xF) {
+            if (sfHbObjPlayer->healthInfo->health > 0 && !sfHbOnFire)
+                SfHbSysPostMessage(0xD, 4, 0x29A, sfHbPlayerOff, 0, 0, 0, 0);
+            return 1;
+        }
+        if (!sfHbFence)
+            return 1;
+        if (sfHbTick & 3)
+            return 1;
+        spark = rand() % 15;
+        pos.x = player->anim->frames[spark]->x;
+        pos.y = player->anim->frames[spark]->y;
+        pos.z = player->anim->frames[spark]->z;
+        pos.y = -pos.y;
+        SfHbParticleSparkFence(&pos, 0xFF8080);
+        spark2 = rand() % 15;
+        if (spark != spark2) {
+            pos.x = player->anim->frames[spark2]->x;
+            pos.y = player->anim->frames[spark2]->y;
+            pos.z = player->anim->frames[spark2]->z;
+            pos.y = -pos.y;
+            SfHbParticleSparkFence(&pos, 0xFF8080);
+        }
+        SfHbDamageGOBJ(-1, -1, player->id, box->data, 0x10);
+        return 1;
+    }
+    if (type == 0x11 || type == 0x18) {
+        if (flags & 0x200) {
+            box->flags = flags & ~0x200;
+            if (type == 0x11) {
+                SfHbCASRequestAction(player->id, 0x37);
+                return 1;
+            }
+            SfHbCASRequestAction(player->id, 0x38);
+            return 1;
+        }
+        box->flags = flags | 0x200;
+        if (type == 0x11) {
+            SfHbCASRequestAction(player->id, 0x35);
+            return 1;
+        }
+        SfHbCASRequestAction(player->id, 0x36);
+        return 1;
+    }
+    if (type == 0x12) {
+        if (flags & 0x200) {
+            box->flags = flags & ~0x200;
+            SfHbGameCameraSetModeFixed(0, 0, box->data, 0, 1);
+        } else {
+            box->flags = flags | 0x200;
+            SfHbGameCameraSetModeFixed(1, 0, box->data, 0, 1);
+        }
+        return 1;
+    }
+    if (type == 0x10) {
+        if (flags & 0x200) {
+            box->flags = flags & ~0x200;
+            if (box->data >= 0)
+                SfHbSysPostMessage(0x13, 4, 0xFFFE, box->data, box, 0, 0, 0);
+        } else {
+            box->flags = flags | 0x200;
+            if (box->data < 0) {
+                SfHbNPCEnableGenerator(box->data & 0x7FFFFFFF);
+                return 1;
+            }
+            SfHbSysPostMessage(0x12, 4, 0xFFFE, box->data, box, 0, 0, 0);
+        }
+    }
+    return 1;
+#undef event
+}
+#endif
