@@ -15988,3 +15988,83 @@ int32_t MovementWorldRelative(int16_t id, int32_t argument)
     return 1;
 }
 #endif
+
+/* Retail 0x8002F5D8. Enters a requested aiming mode, configures its camera and
+ * interface, and updates the active-mode bitset. Retail additionally loads the
+ * texture-cache overlay for weapon 13 and restores the player animation for
+ * out-of-range modes. The prototype counterpart is the unnamed helper at
+ * 0x8003041C in UnfilteredSyphon sniper.c, whose AIM_NONE state is -1.
+ * Local record fields and SF_AIM_NONE are authored views of reviewed accesses.
+ * Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27,
+ * used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_8002F5D8(int32_t mode)
+{
+    enum { SF_AIM_NONE = -1 };
+    typedef struct SfAimCamera { uint32_t display; uint8_t pad004[3352]; uint32_t saved_view; uint8_t padD20[32]; uint8_t pending; } SfAimCamera;
+    typedef struct SfAimAnimation { uint8_t pad00[8]; uint8_t flags; } SfAimAnimation;
+    typedef struct SfAimPlayer { uint8_t pad00[8]; SfAimAnimation *animation; } SfAimPlayer;
+    typedef struct SfAimWeapon { uint8_t pad00; uint8_t aiming; uint8_t pad02[30]; } SfAimWeapon;
+    extern SfAimCamera *sfAimCamera __asm__("gCamera");
+    extern SfAimCamera sfAimSniper __asm__("gSniperCam");
+    extern SfAimPlayer *sfAimPlayer __asm__("gObjPlayer");
+    extern SfAimWeapon sfAimWeapons[] __asm__("sf_ui_weapon_view");
+    extern int32_t sfAimWeapon __asm__("gCurrentWeapon");
+    extern uint32_t sfAimSavedView __asm__("SfSniperViewFov");
+    extern uint32_t sfAimSavedCameraView __asm__("SfSniperViewFovTarget");
+    extern uint32_t SfWord_80116654;
+    extern int32_t sub_8002F598(void);
+    extern void sfAimTarget(int32_t on, int32_t object, int32_t flags) __asm__("GameCameraSetModeTarget");
+    extern void sfAimHead(int32_t on, int32_t object, int32_t flags) __asm__("GameCameraSetModeHead");
+    extern void sfAimStrafe(int32_t on, int32_t object, int32_t flags) __asm__("GameCameraSetModeStrafe");
+    extern void sfAimDelete(uint32_t display, SfAimAnimation *animation) __asm__("EGSDisplayDeleteAnim");
+    extern void sfAimAdd(uint32_t display, SfAimAnimation *animation) __asm__("EGSDisplayAddAnim");
+    extern void sfAimMove(SfAimCamera *camera, int32_t a, int32_t b, int32_t c) __asm__("CameraAccessMoveInfo");
+    extern void sfAimLoad(int32_t unused, int32_t buffered) __asm__("SysLoadTextureCacheOverlay");
+    extern void InterfaceSetMode(int32_t mode);
+
+    if (sub_8002F598() < mode) {
+        switch (mode) {
+        case 0:
+            sfAimTarget(1, 0, 0);
+            gSniperMode = 1;
+            break;
+        case 1:
+            sfAimHead(1, 0, 0);
+            gSniperMode = sfAimWeapons[sfAimWeapon].aiming ? 1 : 5;
+            sfAimDelete(sfAimCamera->display, sfAimPlayer->animation);
+            break;
+        case 2:
+            sfAimStrafe(1, 0, 0);
+            if (sfAimWeapon == 12) {
+                gSniperMode = 3;
+                InterfaceSetMode(3);
+                sfAimCamera->saved_view = sfAimSavedCameraView;
+                sfAimCamera->pending = 1;
+                sfAimMove(sfAimCamera, 1, 8, 1);
+            } else if (sfAimWeapon == 13) {
+                gSniperMode = mode;
+                sfAimLoad(0, 0);
+                InterfaceSetMode(2);
+                sfAimSniper.saved_view = sfAimSavedView;
+                sfAimSniper.pending = 1;
+                sfAimMove(&sfAimSniper, 1, 8, 1);
+            } else if (sfAimWeapon == 18) {
+                gSniperMode = 4;
+                InterfaceSetMode(5);
+            }
+            sfAimDelete(sfAimCamera->display, sfAimPlayer->animation);
+            break;
+        case SF_AIM_NONE:
+        default:
+            return;
+        }
+    }
+    if ((uint32_t)mode < 3) {
+        SfWord_80116654 |= 1u << mode;
+    } else {
+        sfAimAdd(sfAimCamera->display, sfAimPlayer->animation);
+        sfAimPlayer->animation->flags &= 0xef;
+    }
+}
+#endif
