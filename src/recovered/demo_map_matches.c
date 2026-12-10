@@ -5646,14 +5646,14 @@ void sub_800206CC(int32_t mode, int32_t value)
 }
 #endif
 
-/* 0x8002E13C: sub_8002E13C (authored name; counterpart unnamed in both MAPs). Takes an object's frame translation and the third column of its rotation (both with y negated), steps 192 units back along that axis with EGSMathFIXMul, raises the point by 48 and passes it with the object's sector to sub_8004FD20 (1024, 1). Reconstructed from the US retail executable. */
+/* 0x8002E13C: sub_8002E13C (authored name; counterpart unnamed in both MAPs). Takes an object's frame translation and the third column of its rotation (both with y negated), steps 192 units back along that axis with EGSMathFIXMul, raises the point by 48 and uses it with the object's id to show fire through ParticleFireShow (1024, 1). Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
 void sub_8002E13C(uint8_t *obj)
 {
     typedef struct SfLookVec4 { int32_t vx, vy, vz, pad; } SfLookVec4;
     typedef struct SfLookMat { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfLookMat;
     extern int32_t EGSMathFIXMul(int32_t a, int32_t b);
-    extern int32_t sub_8004FD20(int32_t sector, SfLookVec4 *pos, int32_t a2, int32_t a3);
+    extern void *ParticleFireShow(int16_t id, void *pos, int32_t size, int32_t type);
     SfLookVec4 scaled;
     SfLookVec4 pos;
     SfLookVec4 out;
@@ -5676,7 +5676,7 @@ void sub_8002E13C(uint8_t *obj)
     out.vy = pos.vy - scaled.vy;
     out.vz = pos.vz - scaled.vz;
     out.vy -= 48;
-    sub_8004FD20(*(int16_t *)(obj + 2), &out, 1024, 1);
+    ParticleFireShow(*(int16_t *)(obj + 2), &out, 1024, 1);
 }
 #endif
 
@@ -6186,14 +6186,14 @@ int32_t SfCameraAccessInfo(int32_t frame, uint8_t *info, int32_t access, uint8_t
 }
 #endif
 
-/* 0x8002E230: sub_8002E230 (authored name; already bound under this name for its callers). Initialises a target object's look orientation once (flag bit 1): builds its look matrix from the object's angles like sub_8002E13C, rotates it with sub_8004FD20 and refreshes the object through sub_8002AF78. Reconstructed from the US retail executable. */
+/* 0x8002E230: sub_8002E230 (authored name; already bound under this name for its callers). Shows fire once (flag bit 1): derives the same y-inverted, offset frame point as sub_8002E13C, calls ParticleFireShow with the object's id (1024, 0), then refreshes the object through sub_8002AF78. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
 void sub_8002E230(uint8_t *obj)
 {
     typedef struct SfLookVec4 { int32_t vx, vy, vz, pad; } SfLookVec4;
     typedef struct SfLookMat { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfLookMat;
     extern int32_t EGSMathFIXMul(int32_t a, int32_t b);
-    extern int32_t sub_8004FD20(int32_t sector, SfLookVec4 *pos, int32_t a2, int32_t a3);
+    extern void *ParticleFireShow(int16_t id, void *pos, int32_t size, int32_t type);
     extern void sub_8002AF78(uint8_t *obj);
     SfLookVec4 scaled;
     SfLookVec4 pos;
@@ -6219,7 +6219,7 @@ void sub_8002E230(uint8_t *obj)
         out.vy = pos.vy - scaled.vy;
         out.vz = pos.vz - scaled.vz;
         out.vy -= 48;
-        sub_8004FD20(*(int16_t *)(obj + 2), &out, 1024, 0);
+        ParticleFireShow(*(int16_t *)(obj + 2), &out, 1024, 0);
         sub_8002AF78(obj);
     }
 }
@@ -17422,5 +17422,92 @@ void ObjectDoMovieEx(char *name,int32_t doneMsgId,int32_t doneMsgTo,int32_t done
         if(gSniperMode) sfMovieAssert(1,0,SfObjectSourceFile,384);
     }
     sfMovieStall(SfMovieStallName,14,iObjectDoMovieEx);
+}
+#endif
+
+/* Retail 0x8004FD20, 856 bytes. ParticleFireShow (prototype SIPHON.MAP at
+ * 0x80050878; prototype-oriented particle.c). Uses path points when available
+ * to seed a linked particle group and velocity/lifetime progression; otherwise
+ * emits at the supplied position. Retail selects level 19, uses constructor
+ * word 0x201010 in the fallback, raises its y by 112 for sizes at least 410,
+ * and sets group byte 0x26 to 12 for type 3. The group pointer is returned.
+ * The fallback reads input x before writing the constructor word and input z
+ * after adjusting y, preserving the observed memory order. Path allocation
+ * checks, variable division traps and the four-word velocity copy (including
+ * the original unwritten vector component) remain in their retail order.
+ * Path speed is a required out-parameter whose result this routine ignores.
+ * Group/node/type/member names are authored views; complete allocations remain
+ * unknown and no independent Data credit is added. Native drafts and shared
+ * headers are unchanged. Reconstructed from US retail with MrSapps/
+ * UnfilteredSyphon (upstream 8950f27, used with the author's permission) as
+ * orientation. */
+#ifdef SF_PS1_MATCHING
+void *ParticleFireShow(int16_t id,void *position,int32_t size,int32_t type)
+{
+    typedef struct SfFireVec { int32_t x,y,z,pad; } SfFireVec;
+    typedef struct SfFirePoint { int16_t x,y,z,pad; } SfFirePoint;
+    typedef struct SfFirePath { int32_t count; SfFirePoint *points; } SfFirePath;
+    typedef struct SfFireGroup { uint32_t fade; uint8_t opaque04[10]; int16_t dx,dy,dz; uint8_t opaque14[6]; int16_t wind; uint8_t opaque1C[2]; int16_t head; uint8_t opaque20[6]; uint8_t byte26,byte27; } SfFireGroup;
+    typedef struct SfFireNode { uint8_t opaque00[16]; SfFireVec velocity; uint8_t opaque20[4]; int16_t state,next; uint8_t opaque28[56]; int16_t life; uint8_t opaque62[6]; } SfFireNode;
+    extern int32_t gLevelGameObjCount,gParticleSmokeSize;
+    extern int16_t gSysInfo;
+    extern SfFireNode sfFirePool[] __asm__("SfParticlePool");
+    extern uint8_t sfFirePath(int32_t,int32_t *,SfFirePath **) __asm__("LevelGetPathInfo");
+    extern void sfFireColor(int32_t,int32_t) __asm__("ParticleInitLifeColorNoInfrared");
+    extern SfFireGroup *sfFireExplosion(int32_t,SfFireVec *,int32_t,int32_t,int32_t,int32_t,int32_t) __asm__("iParticleExplosion");
+    extern int32_t rand(void);
+    int32_t pathSpeed;
+    SfFirePath *path=0;
+    SfFireGroup *group;
+    int32_t divisor,life,i;
+    SfFireNode *particle;
+    if(id<gLevelGameObjCount) sfFirePath(id,&pathSpeed,&path);
+    if(path!=0) {
+        SfFireVec v;
+        sfFireColor(16,0x808080);
+        v.x=path->points[0].x;
+        v.y=path->points[0].y;
+        v.z=path->points[0].z;
+        gParticleSmokeSize=0x41010;
+        if(gSysInfo!=19 || type!=0) {
+            divisor=9;
+            if(gSysInfo==19) size>>=1;
+            group=sfFireExplosion(-1,&v,9,type,id,size>>1,0);
+        } else {
+            group=sfFireExplosion(-1,&v,2,0,0,size+size/2,0);
+            group->byte27=(rand()&15)+(rand()&7);
+            divisor=2;
+            group->fade=!(id&1) ? 0x801F7F7F : 0x80007F7F;
+        }
+        if(group!=0) {
+            v.x=(path->points[1].x-v.x)>>4;
+            v.y=(path->points[1].y-v.y)<<8;
+            v.z=(path->points[1].z-v.z)>>4;
+            life=1;
+            for(i=group->head;i>=0;i=particle->next) {
+                particle=&sfFirePool[i];
+                particle->velocity=v;
+                particle->life=18;
+                particle->state=life;
+                life+=particle->life/divisor;
+            }
+            group->dx=v.x;
+            group->dy=v.y>>12;
+            group->dz=v.z;
+            group->wind=0;
+        }
+    } else {
+        SfFireVec p;
+        SfFireVec *pos=position;
+        sfFireColor(16,0x808080);
+        p.x=pos->x;
+        gParticleSmokeSize=0x201010;
+        p.y=pos->y;
+        if(size>=410) p.y+=112;
+        p.z=pos->z;
+        group=sfFireExplosion(-1,&p,2,type,id,size,0);
+        if(type==3 && group!=0) group->byte26=12;
+    }
+    return group;
 }
 #endif

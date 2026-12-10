@@ -16494,6 +16494,20 @@
         "--absolute-la"
       ],
       "prototype": "0x8002B368"
+    },
+    {
+      "name": "ParticleFireShow",
+      "address": "0x8004FD20",
+      "prototype": "0x80050878",
+      "size": 856,
+      "target_sha256": "0087db74a249309d97ea798c58b3b8c0e8b7d8cbb9511ddceb5b950063f8a0ea",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gLevelGameObjCount,gSysInfo,SfParticlePool",
+        "--expand-div"
+      ]
     }
   ],
   "external_functions": [
