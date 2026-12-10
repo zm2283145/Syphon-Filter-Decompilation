@@ -15624,6 +15624,19 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "sub_80029048",
+      "address": "0x80029048",
+      "size": 1888,
+      "prototype": "0x8002A4A0",
+      "target_sha256": "545243d7fcf768a6400ef11e282e3a6b06701c76cd00b251af3c92c7200a4a8a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerOffset"
+      ]
     }
   ],
   "external_functions": [
@@ -17774,10 +17787,6 @@
       "address": "0x800959EC"
     },
     {
-      "name": "sub_80029048",
-      "address": "0x80029048"
-    },
-    {
       "name": "EGSGeometryINT_PointProjectOnPlaneAlongY",
       "address": "0x800E2004"
     },
@@ -17840,6 +17849,10 @@
     {
       "name": "sub_800382B0",
       "address": "0x800382B0"
+    },
+    {
+      "name": "sub_8002833C",
+      "address": "0x8002833C"
     }
   ],
   "global_pointer": "0x80115C68",
