@@ -7,8 +7,8 @@ hints, and no `volatile` on ordinary variables.
 
 ## Last published state
 
-- Last matching batch: round 63 (see "Resumed rounds"). Batch 29 was 270214a.
-- MAIN exact code: 450,852 / 817,844 B.
+- Last matching batch: round 64 (see "Resumed rounds"). Batch 29 was 270214a.
+- MAIN exact code: 453,368 / 817,844 B.
 - Batch integration appends to `src/recovered/demo_map_matches.c`. Routines that used
   MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation
   credit it in their comments and commit messages.
@@ -173,9 +173,11 @@ hints, and no `volatile` on ordinary variables.
 - Round 61: iTextAddStringCommon 0x8008507C (1,816 B, the string builder behind the TextAddString family; demo SIPHON.MAP name at Textstrlen+0x58, unnamed prototype counterpart 0x80083F1C). Retail caps strings at 40, retries the glyph run once from slot 0 with a backward live-node scan, walks the text by pointer and stores the caller glyph set before the allocation loop. The window and glyph parameters stay `void *` and are cast at each use, since a local copy changes the prologue order. sub_8008507C is kept as an address alias. MAIN 447,832.
 - Round 62: MovementAddGobj 0x800489F8 (120 B; returns 1 when added, 0 when null, without a movement block or already linked) and TargetAcquireCAS 0x80032A1C (396 B, `--absolute-externs`; retail posts the no-target status text only when the target id is negative). New access views SfHalf_80115EAA, SfByte_80115EAD and D_80116314. MAIN 448,348.
 - Round 63 (8 routines, 2,504 B): GameSysJoystickInit 0x80034A58 (424), DamageKillAllPeople 0x8006A398 (288), iSndXACB 0x8006C440 (432; retail drops the prototype -3 case and refreshes the volume/pan while still playing), SysPlayXA 0x8006C620 (428; demo MAP name; the direct-play branch shares one id store tail, so the source keeps `source` as `void *` and selects the id with a conditional), UseMsgUpdate4FlashlightChange 0x8008C720 (292), plus unnamed sub_8006A330 (104), sub_8003E6E0 (412) and sub_8008C6A4 (124). sub_8008C10C is now an unverified external dependency. MAIN 450,852.
+- Round 64 (5 routines, 2,516 B): iSysDisplayWindows 0x80014B3C (436; demo MAP name), TextUpdate 0x80086830 (444), NPCPickHostageTarget 0x80056D40 (460; the hostage-info base is reloaded into a local after the CAS call), plus retail-only sub_800952A4 (448, polygon edge test) and sub_80094DEC (728, movement bounding box). sub_800865EC and sub_800869EC are new unverified external dependencies. MAIN 453,368.
 
 ## Parked (blockers recorded)
 
+- sub_800950C4 (480 B, motion-offset update through EGSMathFIXMul/FIXDiv): best 117/120. The only remaining difference is that retail stores the first else-branch EGSMathFIXDiv result (`sw $2,48($29)`) in the second call's delay slot; struct, array and block-scoped vector shapes all keep it before the call.
 - TargetShoot 0x8003352C (2,944 B): best is size-exact with 3 residual hunks. Retail puts the canHit parameter copy (`move $30,$5`) in the recoil-branch delay slot. Two shared `return 0` paths (victim is the player, and after the NPC-miss damage) cross-jump to the tail at 0xB20 in retail but to 0x570 in every source shape tried, including `goto` to a shared label, if/else recoil, init reorders and chained conditions.
 - sub_8003D100 (2,204 B, radar blip update): best 534/551 (size exact). The remaining
   differences are scheduling only (the scale load hoisted above the prologue saves and the

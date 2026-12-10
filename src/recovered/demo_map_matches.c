@@ -15016,3 +15016,263 @@ void SysPlayXA(int32_t track, void *source, int32_t queue)
     EGSDisplayQueueInterrupt((uint32_t)(uintptr_t)iSndXACB, 5, 0xE0C00000);
 }
 #endif
+
+/* 0x80014B3C: iSysDisplayWindows (demo SIPHON.MAP name at the aligned position before iSysCloseWindows; not in the prototype MAP). Retail demo-mode overlay text: while the demo flag (0x80116AF0) is set, re-creates the DEMO string every 64 ticks with a random colour and toggles its blink state, deleting it again on the alternate phase; once the flag clears, removes any remaining string and resets the window. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void iSysDisplayWindows(void)
+{
+    extern uint8_t SfDemoWindowId;
+    extern uint16_t sfDemoTextId __asm__("SfHalf_80116628");
+    extern uint8_t sfDemoBlink __asm__("SfByte_8011662C");
+    extern uint8_t sfDemoShow __asm__("SfByte_80116AF0");
+    extern uint32_t sfDemoTick __asm__("gSystemTick");
+    extern char sfDemoBlank[] __asm__("SfData_80115C70");
+    extern char sfDemoText[] __asm__("SfData_80115C8C");
+    extern uint8_t sfDemoSprites[] __asm__("SfData_80118250");
+    extern void sub_800848D4(uint8_t *sprites, int32_t count);
+    extern int32_t TextAddString(uint8_t window, char *text, int32_t slot, uint8_t *sprites);
+    extern int32_t rand(void);
+
+    if (sfDemoShow != 0) {
+        char *text = sfDemoText;
+
+        if (SfDemoWindowId == 255) {
+            SfDemoWindowId = TextAddWindow(-20, -90, 50, 45);
+            sub_800848D4(sfDemoSprites, 5);
+            sfDemoTextId = TextAddString(SfDemoWindowId, text, -1, sfDemoSprites);
+            TextSetStringIntensity(sfDemoTextId, 255, 96, 160);
+        } else {
+            int32_t r;
+            int32_t g;
+            int32_t b;
+            if (sfDemoTick & 7) {
+                return;
+            }
+            if (sfDemoBlink != 0) {
+                sfDemoBlink = 0;
+                sfDemoTextId = TextReplaceString(sfDemoTextId, sfDemoBlank);
+                return;
+            }
+            sfDemoTextId = TextReplaceString(sfDemoTextId, text);
+            r = rand() % 255 & 0xFF;
+            g = rand() % 255 & 0xFF;
+            b = rand() % 255 & 0xFF;
+            TextSetStringIntensity(sfDemoTextId, r, g, b);
+        }
+        sfDemoBlink = 1;
+    }
+}
+#endif
+
+/* 0x80086830: TextUpdate (prototype and demo SIPHON.MAP name at the aligned position). Per-tick text-window update: refreshes each of the seven active text windows through sub_800869EC (closing panels through sub_800865EC when a window reports done), drops the backdrop polygon when no window remains, posts the text-idle message while the game is playing, and re-arms itself as a display interrupt for the next tick interval. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void TextUpdate(void)
+{
+    typedef struct SfTuWindow {
+        uint32_t flags;
+        uint8_t pad4[12];
+        uint32_t panel;
+    } SfTuWindow;
+    extern uint32_t sfTuTick __asm__("gSystemTick");
+    extern uint32_t sfTuLastTick __asm__("SfWord_80116130");
+    extern uint32_t sfTuNext __asm__("SfWord_80116828");
+    extern SfDisplayView *sfTuCamera __asm__("gTextCamera");
+    extern SfTuWindow sfTuWindows[7] __asm__("sf_upstream_text_windows");
+    extern uint32_t sfTuBackdrop[] __asm__("SfTextBackdropPoly");
+    extern uint32_t sub_800869EC(SfTuWindow *window);
+    extern void sub_800865EC(uint32_t panel);
+    uint32_t next;
+    uint32_t t;
+    uint8_t i;
+    SfTuWindow *w;
+
+    next = -1;
+    if (sfTuTick == 0 || sfTuLastTick != sfTuTick) {
+        sfTuLastTick = sfTuTick;
+        w = sfTuWindows;
+        for (i = 0; i < 7; i++, w++) {
+            if (w->flags != 0) {
+                t = sub_800869EC(w);
+                if (t < next) {
+                    next = t;
+                }
+            }
+        }
+        t = sub_800869EC(0);
+        if (t < next) {
+            next = t;
+        }
+        if ((sfTuWindows[6].flags & 2) && sfTuWindows[6].panel != 0) {
+            sub_800865EC(sfTuWindows[6].panel);
+        } else if (sfTuBackdrop[0] != 0) {
+            EGSDisplayDeletePoly(sfTuCamera, sfTuBackdrop);
+        }
+        if ((uint8_t)SfSysStateIsPlaying_80016160() == 0) {
+            if (next == 0) {
+                SysPostMessage(31, 4, 0xFFFE, 0xFFFE, 0, 0, 0, 0);
+                sfTuNext = sfTuTick + 1;
+            } else if (next != sfTuNext) {
+                if (next != (uint32_t)-1) {
+                    EGSDisplayQueueInterrupt((uint32_t)TextUpdate, next - sfTuTick + 1, 0);
+                }
+                sfTuNext = next;
+            }
+        } else {
+            sfTuNext++;
+        }
+    }
+}
+#endif
+
+/* 0x800952A4: sub_800952A4 (authored name; retail-only routine with no counterpart in either MAP). Retail-only polygon edge test: walks the polygon edges and returns 0 as soon as the point lies outside an edge by more than the scaled margin (dot product against the octagonal-approximated edge length), otherwise 1. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_800952A4(int32_t *pos, void *edges, int32_t margin)
+{
+    typedef struct SfEdgePoint {
+        int32_t count;
+        int32_t x;
+        int32_t y;
+        int32_t z;
+    } SfEdgePoint;
+    typedef struct SfEdgeVec {
+        int32_t vx;
+        int32_t vy;
+        int32_t vz;
+        int32_t pad;
+    } SfEdgeVec;
+#define SF_EDGE_OCTAGON_LENGTH(v)                      \
+    ({                                                 \
+        int32_t sf_ax = (v).vx >= 0 ? (v).vx : -(v).vx; \
+        int32_t sf_az = (v).vz >= 0 ? (v).vz : -(v).vz; \
+        int32_t sf_sum = sf_ax + sf_az;                \
+        int32_t sf_gap = sf_ax - sf_az;                \
+        int32_t sf_half = sf_sum >> 1;                 \
+        int32_t sf_quarter = sf_sum >> 2;              \
+        if (sf_gap < 0)                                \
+            sf_gap = sf_az - sf_ax;                    \
+        if (sf_gap < sf_half)                          \
+            sf_sum -= sf_quarter;                      \
+        else if (sf_gap <= sf_half + sf_quarter)       \
+            sf_sum -= sf_sum >> 3;                     \
+        sf_sum;                                        \
+    })
+    SfEdgePoint *poly = (SfEdgePoint *)edges;
+    SfEdgePoint *p;
+    SfEdgePoint *q;
+    SfEdgeVec normal;
+    SfEdgeVec offset;
+    struct {
+        int32_t vx;
+        int32_t vz;
+    } dot;
+    int32_t length;
+    int32_t i;
+    int32_t j;
+
+    if (margin >= 0)
+        margin >>= 12;
+    else
+        margin = -(-margin >> 12);
+    for (i = 0; i < poly->count; i++) {
+        p = &poly[i];
+        j = i + 1;
+        if (j == poly->count)
+            j = 0;
+        q = poly + j;
+        normal.vx = p->z - q->z;
+        normal.vz = q->x - p->x;
+        length = SF_EDGE_OCTAGON_LENGTH(normal) < 2 ? 1 : SF_EDGE_OCTAGON_LENGTH(normal);
+        offset.vx = pos[0] - p->x;
+        offset.vz = pos[2] - p->z;
+        dot.vx = offset.vx * normal.vx + offset.vz * normal.vz;
+        if (dot.vx > margin * length)
+            return 0;
+    }
+    return 1;
+#undef SF_EDGE_OCTAGON_LENGTH
+}
+#endif
+
+/* 0x80056D40: NPCPickHostageTarget (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Picks a hostage target for an NPC holding a hostage: when the NPC is flagged or in hostage state 0x1000/0x2000, records it as the strafe object, requests CAS action 43 unless already in it, and walks the linked object chain for the first live NPC; with release set and no target, clears the hostage flags, targets the player, raises awareness and records the sighting. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t NPCPickHostageTarget(int32_t id, int32_t release)
+{
+    typedef struct SfHtNpc { uint8_t pad00[32]; uint32_t flags; } SfHtNpc;
+    typedef struct SfHtHealth { uint8_t pad00[8]; int16_t health; } SfHtHealth;
+    typedef struct SfHtCas { uint32_t flags; } SfHtCas;
+    typedef struct SfHtObj {
+        uint8_t pad00[2];
+        int16_t id;
+        uint8_t pad04[12];
+        SfHtCas *cas;
+        uint8_t pad14[4];
+        SfHtHealth *health;
+        SfHtNpc *npc;
+    } SfHtObj;
+    typedef struct SfHtInfo {
+        uint8_t pad00[36];
+        uint32_t flags;
+        uint8_t pad28[8];
+        int32_t link;
+        SfHtObj *runtime;
+        uint8_t pad38[20];
+    } SfHtInfo;
+    extern SfHtInfo *sfHtInfos __asm__("gameObjectsInfo");
+    extern int16_t sfHtStrafeId __asm__("SfNpcStrafeGobjId");
+    extern int32_t sfHtPlayer __asm__("gPlayerOffset");
+    extern void CASRequestAction(int32_t id, int32_t action);
+    extern void NPCSetAwarenessLevel(uint8_t *npc, int32_t level, int32_t mode, int32_t force);
+    extern void NPCRecordPlayerSighting(uint8_t *gobj);
+    SfHtObj *obj = sfHtInfos[id].runtime;
+    SfHtObj *hostage;
+    int32_t target = -1;
+    int32_t ref;
+    SfHtInfo *infos;
+    uint32_t flags;
+
+    if (*(uint8_t *)&sfHtInfos[obj->id].flags != 0
+        || ((flags = sfHtInfos[obj->id].flags) & 0x3000) == 0x1000 || (flags & 0x3000) == 0x2000) {
+        ref = id;
+        sfHtStrafeId = ref;
+        hostage = obj;
+        if (!(obj->cas->flags & 0x100))
+            CASRequestAction(ref, 43);
+        infos = sfHtInfos;
+    next:
+        ref = infos[hostage->id].link;
+        if (ref >= 0) {
+            hostage = infos[ref].runtime;
+            if (hostage->npc != 0 && hostage->health->health > 0)
+                target = ref;
+            else
+                goto next;
+        }
+        if (target < 0 && release) {
+            obj->npc->flags &= ~1;
+            obj->npc->flags &= ~0x10;
+            obj->npc->flags &= ~0x80000;
+            target = sfHtPlayer;
+            NPCSetAwarenessLevel((uint8_t *)obj, 2, 1, 1);
+            NPCRecordPlayerSighting((uint8_t *)obj);
+        }
+    }
+    return target;
+}
+#endif
+
+/* 0x80094DEC: sub_80094DEC (authored name; retail-only routine with no counterpart in either MAP). Retail-only movement bounding box: builds the min/max corners from the start position, the movement vector (clamped to 0 on each side) and the XZ/Y spreads, using round-toward-zero 12-bit fixed-point scaling, offset by the radius on X/Z and by the low/high Y bounds. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void sub_80094DEC(int32_t *pos, int32_t radius, int32_t low_y, int32_t high_y,
+                  int32_t *move, int32_t spread_xz, int32_t spread_y, int32_t *box)
+{
+#define SF_BOX_FIX12(x) ((x) >= 0 ? (x) >> 12 : -(-(x) >> 12))
+#define SF_BOX_LO(a, s) ((a) <= 0 ? (a) - (s) : -(s))
+#define SF_BOX_MAX0(a) ((a) < 0 ? 0 : (a))
+    box[0] = pos[0] + SF_BOX_FIX12(SF_BOX_LO(move[0], spread_xz)) - radius;
+    box[1] = low_y + SF_BOX_FIX12(SF_BOX_LO(move[1], spread_y));
+    box[2] = pos[2] + SF_BOX_FIX12(SF_BOX_LO(move[2], spread_xz)) - radius;
+    box[4] = pos[0] + SF_BOX_FIX12(SF_BOX_MAX0(move[0]) + spread_xz) + radius;
+    box[5] = high_y + SF_BOX_FIX12(SF_BOX_MAX0(move[1]) + spread_y);
+    box[6] = pos[2] + SF_BOX_FIX12(SF_BOX_MAX0(move[2]) + spread_xz) + radius;
+}
+#endif
