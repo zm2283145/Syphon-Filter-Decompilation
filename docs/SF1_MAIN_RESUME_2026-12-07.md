@@ -7,8 +7,8 @@ hints, and no `volatile` on ordinary variables.
 
 ## Last published state
 
-- Last matching batch: round 40 (see "Resumed rounds"). Batch 29 was 270214a.
-- MAIN exact code: 410,564 / 817,844 B.
+- Last matching batch: round 41 (see "Resumed rounds"). Batch 29 was 270214a.
+- MAIN exact code: 412,164 / 817,844 B.
 - Batch integration appends to `src/recovered/demo_map_matches.c`. Routines that used
   MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation
   credit it in their comments and commit messages.
@@ -104,6 +104,14 @@ hints, and no `volatile` on ordinary variables.
 - FriendlyGobjGetReferenceY uses -212 in retail, where the prototype used -0xD0.
 - The probe harness keeps only the function text, so file-scope macros vanish; expand them
   into the body (sub_8001A0A4's spring copies) or define them inside the function.
+- Round 41 added sub_800283E0 (prototype cas.c func_80029838), sub_8006FC48 (collision.c
+  func_8006F810) and sub_800CBF44 (egsdisp.c EGSAnimHMDLink): 3 routines, 1,600 B. MAIN exact
+  code is 412,164 / 817,844 B.
+- sub_800283E0 needs one shared result variable, set to 0 just before the flags read and
+  returned on the late failure paths; returning constants folds the tail into `sltiu`.
+- sub_8006FC48 reads the collision flags at +404 in retail; the prototype used +420.
+- sub_800CBF44's prologue schedule depends on declaration initializers (root from the anim
+  frame, then the HMD pointer); assigning root in a statement reorders the prologue.
 
 ## Parked (blockers recorded)
 
@@ -134,6 +142,12 @@ hints, and no `volatile` on ordinary variables.
   16-B wind vector at 0x8012FA20): best 181/183. Retail schedules the `sra` of the halved
   random term before the `lw` of vel.vx; the prototype C reaches it only with an empty loop
   barrier, which is a forcing construct.
+- 0x800937DC (240 B, prototype shadow.c func_800915DC, bytes identical to retail): best 34/60.
+  Retail re-tests the 0..255 clamp (`slti`/`blez`); our gcc-2.7.2 CSEs it into one temporary
+  (`bgez`) under every type and macro/local variant tried, and gcc-2.7.2-cdk gets 23/60.
+- 0x800CF77C EGSDisplayCalculateHMDTerrainLighting (528 B, `--expand-div`): best 131/132.
+  Retail keeps a dead `ret = 0` in `$18` but returns constant 0; the prototype C reaches it
+  only with an empty asm use, which is a forcing construct.
 - sub_8003F4B0: aspsx's `.comm` rule. The original interface.c defines mTargetCursorPosition at
   file scope, so this needs file-scope definition support plus a bss ownership decision.
 - Older register-allocation-only residuals:

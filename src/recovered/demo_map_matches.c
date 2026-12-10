@@ -10622,3 +10622,227 @@ int32_t FriendlyGobjGetReferenceY(uint8_t *gobj, uint8_t useMove)
 #undef SF_G
 }
 #endif
+
+/* 0x800283E0: sub_800283E0 (prototype counterpart func_80029838 (cas.c), unnamed in both MAPs). CAS rule gate: returns 1 when the queue's current slot is already in state 2; otherwise returns 0 when the rule's state mask excludes the requested state, when the rule forbids every flag (-1) and any CAS flag is set, when a required flag is missing, or when a forbidden flag is set, and 1 otherwise. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+uint8_t sub_800283E0(uint8_t *gobj, uint8_t *rule, uint8_t *req)
+{
+    typedef struct SfCrSlots { int32_t current; int32_t pad04[3]; int32_t state[1]; } SfCrSlots;
+    typedef struct SfCrQueue { int32_t pad00[2]; SfCrSlots slots; } SfCrQueue;
+    typedef struct SfCrCas { uint32_t flags; int32_t pad04[2]; SfCrQueue *queue; } SfCrCas;
+    typedef struct SfCrRule { uint32_t stateMask; int32_t pad04; uint32_t require; int32_t forbid; } SfCrRule;
+#define SF_CR_CAS (*(SfCrCas **)(gobj + 16))
+#define SF_CR_RULE ((SfCrRule *)rule)
+    SfCrSlots *slots;
+    uint32_t flags;
+    uint32_t have;
+    int32_t result;
+
+    slots = &SF_CR_CAS->queue->slots;
+    if (slots->current != -1 && slots->state[slots->current] == 2) {
+        return 1;
+    }
+    if (SF_CR_RULE->stateMask != 0 && !(SF_CR_RULE->stateMask & (1 << *req))) {
+        return 0;
+    }
+    if (SF_CR_RULE->forbid == -1 && SF_CR_CAS->flags != 0) {
+        return 0;
+    }
+    result = 0;
+    flags = SF_CR_CAS->flags;
+    have = flags & SF_CR_RULE->require;
+    if (have != SF_CR_RULE->require) {
+        return result;
+    }
+    if (SF_CR_RULE->forbid == -1 && flags != have) {
+        return result;
+    }
+    if (SF_CR_CAS->flags & SF_CR_RULE->forbid) {
+        return result;
+    }
+    return 1;
+#undef SF_CR_CAS
+#undef SF_CR_RULE
+}
+#endif
+
+/* 0x8006FC48: sub_8006FC48 (prototype counterpart func_8006F810 (collision.c), unnamed in both MAPs). Collision bounce response: for NPC states 1 and 2 adds the negated current Y velocity to the pending acceleration; otherwise, when collision flag 4 is set, scales the pending velocity plus acceleration by the damping factor (0x1000 = none, 0 = stop) and the boost factor (0x1000 = double), then subtracts it from the pending acceleration. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_8006FC48(uint8_t *gobj)
+{
+    typedef struct SfCbVec { int32_t vx, vy, vz, pad; } SfCbVec;
+    typedef struct SfCbMove {
+        uint8_t pad000[160];
+        SfCbVec curVel;
+        uint8_t pad0B0[48];
+        SfCbVec nextVel;
+        SfCbVec nextAccel;
+        uint8_t pad100[56];
+        int32_t boost;
+        int32_t damp;
+        uint8_t pad140[84];
+        uint32_t collFlags;
+    } SfCbMove;
+    extern int32_t EGSMathFIXMul(int32_t a, int32_t b);
+#define SF_CB_MOVE (*(SfCbMove **)(gobj + 12))
+    SfCbVec v;
+    SfCbVec w;
+    int32_t f;
+
+    if (gobj[34] == 1 || gobj[34] == 2) {
+        v = SF_CB_MOVE->curVel;
+        v.vx = 0;
+        v.vz = 0;
+        v.vy = -v.vy;
+        SF_CB_MOVE->nextAccel.vx += v.vx;
+        SF_CB_MOVE->nextAccel.vy += v.vy;
+        SF_CB_MOVE->nextAccel.vz += v.vz;
+    } else if (SF_CB_MOVE->collFlags & 4) {
+        v.vx = SF_CB_MOVE->nextVel.vx + SF_CB_MOVE->nextAccel.vx;
+        v.vy = SF_CB_MOVE->nextVel.vy + SF_CB_MOVE->nextAccel.vy;
+        v.vz = SF_CB_MOVE->nextVel.vz + SF_CB_MOVE->nextAccel.vz;
+        w = v;
+        f = SF_CB_MOVE->damp;
+        if (f != 0x1000) {
+            if (f != 0) {
+                w.vx = EGSMathFIXMul(w.vx, f);
+                w.vy = EGSMathFIXMul(w.vy, f);
+                w.vz = EGSMathFIXMul(w.vz, f);
+            } else {
+                w.vx = 0;
+                w.vy = 0;
+                w.vz = 0;
+            }
+        }
+        f = SF_CB_MOVE->boost;
+        if (f != 0) {
+            if (f != 0x1000) {
+                f += 0x1000;
+                w.vx = EGSMathFIXMul(w.vx, f);
+                w.vy = EGSMathFIXMul(w.vy, f);
+                w.vz = EGSMathFIXMul(w.vz, f);
+            } else {
+                w.vx *= 2;
+                w.vy *= 2;
+                w.vz *= 2;
+            }
+        }
+        w.vx = -w.vx;
+        w.vy = -w.vy;
+        w.vz = -w.vz;
+        SF_CB_MOVE->nextAccel.vx += w.vx;
+        SF_CB_MOVE->nextAccel.vy += w.vy;
+        SF_CB_MOVE->nextAccel.vz += w.vz;
+    }
+#undef SF_CB_MOVE
+}
+#endif
+
+/* 0x800CBF44: sub_800CBF44 (prototype SIPHON.MAP EGSAnimHMDLink (egsdisp.c); the name stays sub_ because existing callers declare it). HMD model link: binds the HMD data to the animation's model (flag 0x400000) and, for a single instance or an uncached multi-copy model, allocates the cache list and per-copy frame and rotation tables, creates one frame per HMD block from the block's rotation and translation, then links each frame to its parent block's frame or to the animation root. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_800CBF44(uint8_t *anim, uint8_t *hmdData, void *anims, int32_t copies)
+{
+    typedef struct SfHlMtx { int16_t r[3][3]; int16_t pad; int32_t t[3]; } SfHlMtx;
+    typedef struct SfHlCache { int32_t count; uint8_t *slots; } SfHlCache;
+    typedef struct SfHlSlot { void *owner; void **frames; void *rot; int32_t pad0C[12]; } SfHlSlot;
+    typedef struct SfHlHmd { int32_t pad00; int32_t blockCount; int32_t primWords; int32_t pad0C; SfHlCache *cache; } SfHlHmd;
+    typedef struct SfHlBlock {
+        int32_t size;
+        int32_t pad04[3];
+        uint16_t r[9];
+        int16_t t[3];
+        uint8_t pad28[16];
+        int16_t parent;
+        int16_t pad3A;
+        void *frame;
+    } SfHlBlock;
+    typedef struct SfHlModel { uint8_t pad00[32]; void *info; uint8_t pad24[4]; uint32_t flags; void *anims; } SfHlModel;
+    typedef struct SfHlAnim {
+        uint8_t pad00[12];
+        void *frame;
+        SfHlModel *model;
+        int32_t pad14;
+        void **frames;
+        int32_t pad1C;
+        void *haList;
+        void *rot;
+    } SfHlAnim;
+    extern void *SfHlAlloc(int32_t size) __asm__("sf_hog_open_malloc");
+    extern void SfHlFrameCreate(void **out, void *node) __asm__("EGSFrameCreateWithNode");
+    extern void SfHlFrameSetMatrix(void *frame, SfHlMtx *m) __asm__("EGSFrameSetMatrixParent");
+    extern void SfHlFrameLink(void *frame, void *parent) __asm__("EGSFrameLinkParent");
+    void *root = ((SfHlAnim *)anim)->frame;
+    SfHlHmd *hmd = (SfHlHmd *)hmdData;
+#define a ((SfHlAnim *)anim)
+    SfHlMtx m;
+    SfHlCache *cache;
+    SfHlSlot *slots;
+    SfHlSlot *slot;
+    void **frames;
+    SfHlBlock *blk;
+    void *parent;
+    int32_t i;
+    int32_t j;
+
+    a->model->info = hmd;
+    a->model->flags |= 0x400000;
+    a->frames = 0;
+    a->rot = 0;
+    if (copies == 0 || hmd->cache == 0) {
+        cache = SfHlAlloc(8);
+        slots = SfHlAlloc(copies * sizeof(SfHlSlot));
+        if (copies != 0) {
+            cache->count = copies;
+            cache->slots = (uint8_t *)slots;
+            hmd->cache = cache;
+        }
+        for (i = 0; copies != 0 ? i < copies : i <= 0; i++) {
+            frames = SfHlAlloc(hmd->blockCount * 4);
+            if (copies != 0) {
+                slot = &slots[i];
+                slot->owner = 0;
+                slot->frames = frames;
+                slot->rot = SfHlAlloc(hmd->blockCount * 8);
+            } else {
+                a->frames = frames;
+                a->rot = SfHlAlloc(hmd->blockCount * 8);
+            }
+            blk = (SfHlBlock *)(hmd->primWords * 4 + (int32_t)hmd + 36);
+            for (j = 0; j < hmd->blockCount; j++) {
+                m.r[0][0] = blk->r[0];
+                m.r[1][0] = blk->r[1];
+                m.r[2][0] = blk->r[2];
+                m.r[0][1] = blk->r[3];
+                m.r[1][1] = blk->r[4];
+                m.r[2][1] = blk->r[5];
+                m.r[0][2] = blk->r[6];
+                m.r[1][2] = blk->r[7];
+                m.r[2][2] = blk->r[8];
+                m.t[0] = blk->t[0];
+                m.t[1] = blk->t[1];
+                m.t[2] = blk->t[2];
+                SfHlFrameCreate(&frames[j], 0);
+                blk->frame = frames[j];
+                SfHlFrameSetMatrix(frames[j], &m);
+                blk = (SfHlBlock *)((int32_t)blk + blk->size);
+            }
+            blk = (SfHlBlock *)(hmd->primWords * 4 + (int32_t)hmd + 36);
+            for (j = 0; j < hmd->blockCount; j++) {
+                if (blk->parent >= 0) {
+                    parent = frames[blk->parent];
+                } else {
+                    parent = root;
+                }
+                SfHlFrameLink(frames[j], parent);
+                blk = (SfHlBlock *)((int32_t)blk + blk->size);
+            }
+        }
+    } else {
+        a->frames = 0;
+        a->rot = 0;
+    }
+    a->model->anims = anims;
+    a->haList = 0;
+#undef a
+}
+#endif
