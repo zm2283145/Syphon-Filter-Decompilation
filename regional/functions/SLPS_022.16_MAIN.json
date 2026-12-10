@@ -1,7 +1,7 @@
 {
  "version": "SLPS_022.16_MAIN",
  "executable_sha256": "779c18903711f46795734a33f658ff517ae48eac6197d29ced4c9e703bb155d2",
- "verified_us_commit": "b4e8415dd073bce62c0da685f068e2a2152d310f",
+ "verified_us_commit": "a82f0af332e833f6c413f3ab54c97e3cd0049217",
  "functions": [
   {
    "name": "ReverbOn",
@@ -3952,6 +3952,21 @@
    ],
    "source_path": "src/recovered/demo_map_matches.c",
    "us_address": "0x8002A2A0"
+  },
+  {
+   "name": "ParticleFireShow",
+   "address": "0x80050374",
+   "size": 856,
+   "target_sha256": "5dbb1724bee13a789ccb896d04c6a5359cad158bb5b8b52bc1a87c59dc188e92",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gLevelGameObjCount,gSysInfo,SfParticlePool",
+    "--expand-div"
+   ],
+   "source_path": "src/recovered/demo_map_matches.c",
+   "us_address": "0x8004FD20"
   }
  ],
  "external_functions": [
@@ -4622,6 +4637,10 @@
   {
    "name": "sprintf",
    "address": "0x800ED134"
+  },
+  {
+   "name": "iParticleExplosion",
+   "address": "0x8004F9CC"
   }
  ],
  "global_symbols": [
@@ -5819,8 +5838,20 @@
    "address": "0x80010F18",
    "size": 11,
    "access_width": 1
+  },
+  {
+   "name": "gParticleSmokeSize",
+   "address": "0x801170BC",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "SfParticlePool",
+   "address": "0x80137E18",
+   "size": 6656,
+   "access_width": 4
   }
  ],
- "verified_functions": 380,
- "verified_bytes": 45408
+ "verified_functions": 381,
+ "verified_bytes": 46264
 }

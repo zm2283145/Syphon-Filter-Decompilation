@@ -418,8 +418,15 @@ candidate was found for the PAL movie launcher, so it remains uncredited
 there. The movie-info and launcher string bindings are observed access
 prefixes only and receive no Data credit.
 
-All 2,634 registered regional routines were relinked and verified against
+ParticleFireShow (856 bytes, US round 84) also reproduces all code in every
+additional build. Each retains the original MAP function name, path/particle
+bindings, level-19 behavior, division traps and fallback ordering. Existing
+matching callers now use that original callee name with their own regional
+binding. The old address alias remains available; access views add no Data
+credit.
+
+All 2,641 registered regional routines were relinked and verified against
 their own executable, and each genuine objdiff report was regenerated and
-verified. US 1.1 has 388 verified routines / 47,644 code bytes, Japan has
-380 / 45,408, PAL English has 374 / 44,132, and PAL French, German, Italian
-and Spanish each have 373 / 44,036. These are per-build totals.
+verified. US 1.1 has 389 verified routines / 48,500 code bytes, Japan has
+381 / 46,264, PAL English has 375 / 44,988, and PAL French, German, Italian
+and Spanish each have 374 / 44,892. These are per-build totals.

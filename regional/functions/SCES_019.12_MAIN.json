@@ -1,7 +1,7 @@
 {
  "version": "SCES_019.12_MAIN",
  "executable_sha256": "9328d77fb8deb83e0c9995fa27932f1928d460dd64c91df11e351545018c9957",
- "verified_us_commit": "b4e8415dd073bce62c0da685f068e2a2152d310f",
+ "verified_us_commit": "a82f0af332e833f6c413f3ab54c97e3cd0049217",
  "functions": [
   {
    "name": "ReverbOn",
@@ -3878,6 +3878,21 @@
    ],
    "source_path": "src/recovered/demo_map_matches.c",
    "us_address": "0x8002A254"
+  },
+  {
+   "name": "ParticleFireShow",
+   "address": "0x80050690",
+   "size": 856,
+   "target_sha256": "9b9cc2e554dd86d4d1b1e85dc6184c8c1f9bb8a098ef5cfb185b1369cd92ee60",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gLevelGameObjCount,gSysInfo,SfParticlePool",
+    "--expand-div"
+   ],
+   "source_path": "src/recovered/demo_map_matches.c",
+   "us_address": "0x8004FD20"
   }
  ],
  "external_functions": [
@@ -4528,6 +4543,10 @@
   {
    "name": "SysPlayMovie",
    "address": "0x80016E14"
+  },
+  {
+   "name": "iParticleExplosion",
+   "address": "0x8004FCE8"
   }
  ],
  "global_symbols": [
@@ -5695,8 +5714,20 @@
    "address": "0x80119C88",
    "size": 148,
    "access_width": 4
+  },
+  {
+   "name": "gParticleSmokeSize",
+   "address": "0x80117154",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "SfParticlePool",
+   "address": "0x80137F08",
+   "size": 6656,
+   "access_width": 4
   }
  ],
- "verified_functions": 373,
- "verified_bytes": 44036
+ "verified_functions": 374,
+ "verified_bytes": 44892
 }
