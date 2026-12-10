@@ -7,8 +7,8 @@ hints, and no `volatile` on ordinary variables.
 
 ## Last published state
 
-- Last matching batch: round 71 (see "Resumed rounds"). Batch 29 was 270214a.
-- MAIN exact code: 461,004 / 817,844 B.
+- Last matching batch: round 72 (see "Resumed rounds"). Batch 29 was 270214a.
+- MAIN exact code: 462,180 / 817,844 B.
 - Batch integration appends to `src/recovered/demo_map_matches.c`. Routines that used
   MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation
   credit it in their comments and commit messages.
@@ -316,6 +316,8 @@ Check `origin/main` and the claims folder before taking any of these.
 - Round 70 adds sub_8002F804 (580 B), the companion aiming-mode exit helper. It preserves the original scalar and 16-byte camera-view saves, restores player animation and interface state, and re-enters the remaining mode. Absolute address loads for the block saves use the existing --absolute-la assembler behavior, while scalar stores remain GP-relative. MAIN 460,440.
 
 - Round 71 resolves the former 564-byte span at 0x80017904 into three exact routines: the 56-byte latch check, the 52-byte restart callback and LevelMissionFailed (456 B, prototype MAP name). The mission routine preserves the signed 16-bit reason, retail XA handling and 200-tick delayed restart. Its deadline global uses the prototype name mNextTickAllowMsgMissionFailed. Existing address aliases keep caller bindings. MAIN 461,004.
+
+- Round 72 adds sub_8008C10C (588 B), the extracted use-message helper used by PickupAddUseMsg and UseMsgUpdate4FlashlightChange. It preserves the locked/use callbacks, flashlight conditions, default-text fallback and text-handle assignment. The prototype has the same logic within PickupAddUseMsg. The empty-text prefix has an authored address binding with no Data credit. The batch also adds sub_80048B0C (588 B), the animated-character height helper, with the retail bone exclusions and four-word fallback copies. The SF2 prototype MAP names the related helper iMovementGobjUpdateCollisionLowestFrame (0x800643E0). Its instructions confirm the animation gating, bone-height role and halfword bounds output. SF1's original helper name is unknown. Both helpers add 1,176 B. MAIN 462,180.
 
 ## Deferred header batch (do once, at a session end)
 

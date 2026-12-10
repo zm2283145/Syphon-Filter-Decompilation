@@ -16236,3 +16236,124 @@ void LevelMissionFailed(int16_t reason, int32_t xa, uint8_t secondary)
     SysExeTickQueueTimer((void *)(uintptr_t)sub_8001793C, 200, 0);
 }
 #endif
+
+/* Retail 0x8008C10C, 588 bytes. Builds or refreshes one use-message record:
+ * selects the use or locked-object callback, suppresses flashlight-dependent
+ * prompts with the existing empty text, and stores TextAddMarker's handle or
+ * the empty-text sentinel. The prototype embeds this logic in PickupAddUseMsg
+ * in pickup.c. Retail has a separate helper with an explicit record index.
+ * Callback argument views follow the prototype and the observed retail
+ * object, message and runtime-pointer argument registers. Record fields and
+ * the helper name remain authored. Complete allocation extents are unknown.
+ * Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27,
+ * used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_8008C10C(int32_t object_id, int32_t message_id, int32_t index)
+{
+    typedef union SfUseFlags { uint32_t word; struct { uint8_t flags0, flags1; int16_t id; } bytes; } SfUseFlags;
+    typedef struct SfUseObject { SfUseFlags flags; uint8_t pad04[30]; uint8_t state; } SfUseObject;
+    typedef struct SfUseInfo { int32_t model; uint8_t pad04[48]; SfUseObject *runtime; uint8_t pad38[20]; } SfUseInfo;
+    typedef struct SfUseModel { int16_t type; uint8_t pad02[18]; } SfUseModel;
+    typedef struct SfUseRecord { uint16_t text_id; int16_t object_id, message_id; } SfUseRecord;
+    typedef char *(*SfUseString)(int16_t object_id, int16_t message_id, SfUseObject *object);
+    extern SfUseInfo *sfUseInfo __asm__("gameObjectsInfo");
+    extern SfUseModel *sfUseModels __asm__("gameObjectsModelInfo");
+    extern SfUseRecord sfUseRecords[] __asm__("SfHalf_80121758");
+    extern SfUseString sfUseString __asm__("SfUseStringCallback");
+    extern SfUseString sfLockedString __asm__("SfLockedStringCallback");
+    extern int32_t gPlayerFlashlight;
+    extern char SfPickupEmptyUseText[];
+    extern char *sub_8008B5BC(int16_t message_id);
+    extern uint32_t strlen(const char *text);
+    extern uint16_t TextAddMarker(uint16_t object_id, char *text, int32_t ticks, void *sprites);
+    char *text = 0;
+    SfUseObject *object;
+    int32_t type;
+    uint8_t state;
+
+    object = sfUseInfo[object_id].runtime;
+    type = object_id == 666 ? 666 : sfUseModels[sfUseInfo[object_id].model].type;
+    state = object->state;
+    if (state != 11) {
+        if ((state != 13 || (object->flags.word & 10) != 10) &&
+            (gPlayerFlashlight ||
+             (type != 120 && type != 87 && type != 121 && type != 122 && type != 123 && type != 124))) {
+            if (state != 9 || !(object->flags.bytes.flags0 & 16)) {
+                if (sfUseString)
+                    text = sfUseString((int16_t)object_id, (int16_t)message_id, object);
+            } else if (sfLockedString) {
+                text = sfLockedString((int16_t)object_id,
+                         object_id == 666 ? 666 : sfUseModels[sfUseInfo[object_id].model].type, object);
+            }
+        } else {
+            text = SfPickupEmptyUseText;
+        }
+    } else if (!gPlayerFlashlight && type == 79) {
+        text = SfPickupEmptyUseText;
+    }
+    if (!text)
+        text = sub_8008B5BC((int16_t)message_id);
+    sfUseRecords[index].text_id = strlen(text) ? TextAddMarker((uint16_t)object_id, text, -1, 0) : 65535;
+}
+#endif
+
+/* Retail 0x80048B0C, 588 bytes. Computes character lower and upper heights
+ * from fifteen bone frames when the animation and movement state permit it.
+ * Retail excludes bones 10 and 4 in addition to the prototype's upper-height
+ * exclusions. The fallback copies the complete four-word movement position.
+ * The counterpart is the unnamed helper at prototype 0x8004966C in movement.c.
+ * Local record fields are authored minimum access views with unknown full
+ * allocation extents. Reconstructed from US retail with MrSapps/UnfilteredSyphon
+ * (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_80048B0C(void *argument)
+{
+    typedef struct SfHeightVector { int32_t x, y, z, pad; } SfHeightVector;
+    typedef struct SfHeightFrame { uint8_t pad00[20]; int32_t x, y, z; } SfHeightFrame;
+    typedef struct SfHeightModel { uint8_t pad00[40]; uint32_t flags; } SfHeightModel;
+    typedef struct SfHeightAnimation { uint8_t pad00[8]; uint8_t flags; uint8_t pad09[7]; SfHeightModel *model; uint8_t pad14[4]; SfHeightFrame **frames; } SfHeightAnimation;
+    typedef struct SfHeightMove { SfHeightVector position; uint8_t pad10[252]; SfHeightVector lower, upper; } SfHeightMove;
+    typedef struct SfHeightObject { uint8_t pad00[8]; SfHeightAnimation *animation; SfHeightMove *move; uint8_t pad10[18]; uint8_t state; } SfHeightObject;
+    SfHeightObject *object = (SfHeightObject *)argument;
+    SfHeightVector point;
+    SfHeightFrame *frame;
+    int32_t minimum;
+    int32_t maximum;
+    int32_t i;
+
+    if ((object->state == 1 || object->state == 2) &&
+        (object->animation->model->flags & 0x400000) &&
+        !(object->animation->flags & 16) && object->move != 0) {
+        frame = object->animation->frames[0];
+        point.x = frame->x;
+        point.y = frame->y;
+        point.z = frame->z;
+        point.y = -point.y;
+        minimum = maximum = point.y;
+        for (i = 1; i < 15; i++) {
+            frame = object->animation->frames[i];
+            point.x = frame->x;
+            point.y = frame->y;
+            point.z = frame->z;
+            point.y = -point.y;
+            if (point.y < minimum) {
+                minimum = point.y;
+            } else if (maximum < point.y && i != 8 && i != 2 && i != 9 && i != 3 &&
+                       i != 7 && i != 1 && i != 10 && i != 4) {
+                maximum = point.y;
+            }
+        }
+        object->move->lower.x = object->move->position.x;
+        object->move->lower.y = minimum;
+        object->move->lower.z = object->move->position.z;
+        object->move->upper.x = object->move->position.x;
+        object->move->upper.y = maximum;
+        object->move->upper.z = object->move->position.z;
+    } else {
+        point = object->move->position;
+        object->move->lower = point;
+        object->move->upper = point;
+    }
+    return 1;
+}
+#endif

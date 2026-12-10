@@ -16211,15 +16211,32 @@
         "--absolute-externs=gObjPlayer,gSysInfo,gExeTick"
       ],
       "prototype": "0x800175E8"
-    }
-  ],
-  "external_functions": [
+    },
     {
       "name": "sub_8008C10C",
       "address": "0x8008C10C",
-      "status": "unverified dependency",
-      "identity_evidence": "UseMsgUpdate4FlashlightChange call at 0x8008C810. Callee re-issues a use message for (objId, msgId, index)."
+      "size": 588,
+      "target_sha256": "73bd4e22caea571eb898be25b54868fa367bc266a524d1b4f08e87ef5a9f15f4",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerFlashlight,SfPickupEmptyUseText,SfHalf_80121758"
+      ]
     },
+    {
+      "name": "sub_80048B0C",
+      "address": "0x80048B0C",
+      "size": 588,
+      "target_sha256": "b38bed94638ca582d0e0e9b13de478b3e2d05da1cfa0817b0773f7dfb95340fe",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    }
+  ],
+  "external_functions": [
     {
       "name": "ScaleMatrix",
       "address": "0x800EB5D4",
@@ -17464,11 +17481,6 @@
       "name": "npcRequestKneelRelease",
       "address": "0x80059108",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "sub_80048B0C",
-      "address": "0x80048B0C",
-      "status": "AUTHORED name: the prototype calls this routine but SIPHON.MAP has no symbol for it; reference only, no matching credit."
     },
     {
       "name": "sprintf",
@@ -26515,6 +26527,14 @@
       "prototype": "0x80110238",
       "identity_evidence": "Prototype MAP variable name, paired with LevelMissionFailed deadline comparison and stores. Retail accesses a word at GP+3160. No Data matching credit.",
       "inferred_type": "32-bit tick value accessed by the reviewed routine. Full original allocation extent unknown."
+    },
+    {
+      "name": "SfPickupEmptyUseText",
+      "address": "0x80116380",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored name. Two branches of sub_8008C10C take this address before testing the string length. The executable begins this view with a zero byte. No Data matching credit.",
+      "inferred_type": "Minimum char-array access view. Original variable name and full allocation extent unknown."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

@@ -1257,3 +1257,11 @@ void MovementWorldRelative(int16_t id, void *arg)
     args[1] = (uint32_t)(uintptr_t)arg;
     (void)sf_draft_call(0x8004B57Cu, 2u, args);
 }
+
+/* Existing host forwarding contract for the recovered PS1 height helper. */
+void sub_80048B0C(uint8_t *gobj)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)gobj;
+    (void)sf_draft_call(0x80048B0Cu, 1u, args);
+}

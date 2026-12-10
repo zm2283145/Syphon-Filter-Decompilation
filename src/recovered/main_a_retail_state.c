@@ -439,12 +439,7 @@ int sf_host_printf_s(const char *format, const char *text)
     (void)text;
     return 0;
 }
-void sub_80048B0C(uint8_t *gobj)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)gobj;
-    (void)sf_draft_call(0x80048B0Cu, 1u, args);
-}
+
 void SfSysStateApply(int32_t state, int32_t push)
 {
     uint32_t args[2];
