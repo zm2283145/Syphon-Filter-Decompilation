@@ -13017,3 +13017,66 @@ uint8_t sub_80044008(uint8_t active)
 #undef SF_MIN
 }
 #endif
+
+/* 0x8006F8C0: sub_8006F8C0 (prototype counterpart func_8006F4BC (collision.c), unnamed in both MAPs). Post-collision fall classifier called by CollisionGobjBasicUpdate_Human: clears collision flags 0x200, 0x400, 0x800 and 0x200000, then from the previous flags, the drop below the character ground height (zero while grabbing or with no ground) and the vertical velocity marks a landing (0x400 when bit 0x100000 is set, otherwise 0x200000 plus 0x200 for drops over 0x510) when bit 9 was set or a drop over 704 follows a fall without bit 19; otherwise, for a fall or a vertical speed below -0x11F9A, sets 0x800 for drops over 0x120 while supported or grabbing, or 0x200000 when not; finally resets the ground height to the lowest point when supported, grabbing or without ground. Returns 1. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_8006F8C0(void *objArg)
+{
+    typedef struct SfCcVec { int32_t vx, vy, vz, pad; } SfCcVec;
+    typedef struct SfCcGrab { int32_t state; } SfCcGrab;
+    typedef struct SfCcChar { uint8_t pad0[304]; int32_t groundY; } SfCcChar;
+    typedef struct SfCcMove { uint8_t pad0[32]; SfCcVec vel; uint8_t pad48[220]; SfCcVec lowest; uint8_t pad284[120]; uint32_t collFlags; SfCcChar *charMove; uint8_t pad412[4]; SfCcGrab *grab; } SfCcMove;
+    typedef struct SfCcObj { uint8_t pad0[12]; SfCcMove *move; } SfCcObj;
+#define obj ((SfCcObj *)objArg)
+#define SF_GRABBING(o) ((o) && (o)->move && (o)->move->grab && (o)->move->grab->state == 1)
+    SfCcVec vel;
+    SfCcVec low;
+    uint32_t flags;
+    uint8_t b9;
+    uint8_t b19;
+    uint8_t b21;
+    int32_t groundY;
+    int32_t drop;
+
+    flags = obj->move->collFlags;
+    obj->move->collFlags &= ~0x200;
+    obj->move->collFlags &= ~0x400;
+    obj->move->collFlags &= ~0x800;
+    obj->move->collFlags &= ~0x200000;
+    b9 = (flags >> 9) & 1;
+    b19 = (flags >> 19) & 1;
+    vel = obj->move->vel;
+    b21 = (flags >> 21) & 1;
+    groundY = obj->move->charMove->groundY;
+    low = obj->move->lowest;
+    if (SF_GRABBING(obj) || groundY == 0x80000001) {
+        drop = 0;
+    } else {
+        drop = groundY - low.vy;
+    }
+    if (b9 || (drop > 704 && b21 && !b19)) {
+        if (obj->move->collFlags & 0x100000) {
+            obj->move->collFlags |= 0x400;
+        } else {
+            obj->move->collFlags |= 0x200000;
+            if (drop > 0x510) {
+                obj->move->collFlags |= 0x200;
+            }
+        }
+    } else if (b21 || vel.vy < -0x11F9A) {
+        if ((obj->move->collFlags & 0x100000) || SF_GRABBING(obj)) {
+            if (drop > 0x120) {
+                obj->move->collFlags |= 0x800;
+            }
+        } else {
+            obj->move->collFlags |= 0x200000;
+        }
+    }
+    if ((obj->move->collFlags & 0x100000) || SF_GRABBING(obj) || groundY == 0x80000001) {
+        obj->move->charMove->groundY = low.vy;
+    }
+    return 1;
+#undef SF_GRABBING
+#undef obj
+}
+#endif
