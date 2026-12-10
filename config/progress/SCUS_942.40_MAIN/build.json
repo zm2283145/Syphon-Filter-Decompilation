@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "dbed181a156e9595a1189fd8bb82986578342b052cd0633f520df2d8e02dd1b0",
+  "source_digest": "c54e55e432b78f6deb3730e9824bbdfe484782fa7c7c0dc641ce6187e95cacf7",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -21906,12 +21906,44 @@
       "compiled_size": 720,
       "compiled_sha256": "d89bec93583781033d60c4ca7944cbc1e12be269771e5ac80f2a1fb5ed744379",
       "exact": true
+    },
+    {
+      "name": "sub_800938CC",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gCamera"
+      ],
+      "address": "0x800938CC",
+      "target_size": 500,
+      "compiled_size": 500,
+      "compiled_sha256": "9b075bf30f8a13da1558f665feab0dbd5fa42297bb24e2c9b0ef0cbe3d70988e",
+      "exact": true
+    },
+    {
+      "name": "sub_80094668",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gCamera,gSniperMode,gSniperCam"
+      ],
+      "address": "0x80094668",
+      "target_size": 440,
+      "compiled_size": 440,
+      "compiled_sha256": "d6d80f2e22a69b9eaf9da5b28c4abc73851d2df5f388b1170009694eb102441e",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "dbed181a156e9595a1189fd8bb82986578342b052cd0633f520df2d8e02dd1b0",
+    "source_digest": "c54e55e432b78f6deb3730e9824bbdfe484782fa7c7c0dc641ce6187e95cacf7",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

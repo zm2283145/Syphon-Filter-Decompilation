@@ -15408,6 +15408,32 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "sub_800938CC",
+      "address": "0x800938CC",
+      "size": 500,
+      "prototype": "0x800916CC",
+      "target_sha256": "9b075bf30f8a13da1558f665feab0dbd5fa42297bb24e2c9b0ef0cbe3d70988e",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gCamera"
+      ]
+    },
+    {
+      "name": "sub_80094668",
+      "address": "0x80094668",
+      "size": 440,
+      "prototype": "0x80092468",
+      "target_sha256": "d6d80f2e22a69b9eaf9da5b28c4abc73851d2df5f388b1170009694eb102441e",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gCamera,gSniperMode,gSniperCam"
+      ]
     }
   ],
   "external_functions": [
@@ -16865,11 +16891,6 @@
       "status": "unverified dependency. Retail callee of PlayMusicUnderscoreVolPan; starts the underscore sequence."
     },
     {
-      "name": "sub_80094668",
-      "address": "0x80094668",
-      "status": "unverified dependency. Retail callee of ShadowProcess; no SIPHON.MAP name resolved. Builds one shadow packet for a requested object and returns nonzero on success."
-    },
-    {
       "name": "EGSFileOpen",
       "address": "0x800DEEF4",
       "status": "unverified dependency",
@@ -17580,6 +17601,14 @@
     {
       "name": "EGSGeometryINT_PointProjectOnPlaneAlongY",
       "address": "0x800E2004"
+    },
+    {
+      "name": "sub_80093AC0",
+      "address": "0x80093AC0"
+    },
+    {
+      "name": "sub_800937DC",
+      "address": "0x800937DC"
     }
   ],
   "global_pointer": "0x80115C68",

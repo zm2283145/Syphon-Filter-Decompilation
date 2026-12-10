@@ -10846,3 +10846,147 @@ void sub_800CBF44(uint8_t *anim, uint8_t *hmdData, void *anims, int32_t copies)
 #undef a
 }
 #endif
+
+/* 0x800938CC: sub_800938CC (prototype counterpart func_800916CC (shadow.c), unnamed in both MAPs). Shadow texture poly build: loads the shadow texture record, then for each active shadow-packet entry transforms its corner vertices to screen space through the camera, builds a flat textured quad with the entry's depth and adds it to the display list, deleting the poly when the entry is flagged hidden. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_800938CC(uint8_t *shadow, int32_t *center, int32_t *points, int32_t count, uint8_t *rgb)
+{
+    typedef struct SfShTexImage {
+        uint32_t *tim;
+        void *slot;
+        uint8_t animated;
+        uint8_t loaded;
+        uint32_t pmode;
+        int16_t px;
+        int16_t py;
+        uint16_t pw;
+        uint16_t ph;
+        uint32_t *pixel;
+        int16_t cx;
+        int16_t cy;
+        uint16_t cw;
+        uint16_t ch;
+        uint16_t *clut;
+        int32_t extra;
+    } SfShTexImage;
+    typedef struct SfShPoly {
+        uint32_t data;
+        int32_t z;
+        uint8_t pad08[7];
+        uint8_t flags;
+        uint8_t pad10[32];
+    } SfShPoly;
+    extern void SfShBuild(void *prim, uint32_t xy0, uint32_t xy1, uint32_t xy2, uint32_t xy3, uint32_t color, SfShTexImage *tex, int32_t abr) __asm__("EGSDisplayBuildPoly4FT");
+    extern int32_t SfShAdd(void *view, SfShPoly *poly) __asm__("EGSDisplayAddPoly");
+    extern int32_t SfShDelete(void *view, SfShPoly *poly) __asm__("EGSDisplayDeletePoly");
+    extern void **SfShCamera __asm__("gCamera");
+#define SH ((SfShPoly *)shadow)
+    SfShTexImage tex;
+    int32_t z;
+    int32_t i;
+
+    if (count == 4) {
+        i = 0;
+        if (points[2] > 0 && points[6] > 0 && points[10] > 0 && points[14] > 0) {
+            tex.pmode = 2;
+            tex.px = 768;
+            tex.py = 160;
+            tex.pw = 16;
+            tex.ph = 32;
+            tex.cx = 768;
+            tex.cy = 483;
+            SfShBuild(shadow, points[0] - (points[1] << 16), points[4] - (points[5] << 16),
+                      points[12] - (points[13] << 16), points[8] - (points[9] << 16),
+                      ((rgb[2] >> 2) << 16) + ((rgb[1] >> 2) << 8) + (rgb[0] >> 2), &tex, 2);
+            SH[0].flags |= 2;
+            z = (center[2] - 128) * 3 / 16;
+            if (z < 0) {
+                z = 0;
+            }
+            SH[0].z = z;
+            if (SH[0].data == 0) {
+                SfShAdd(*SfShCamera, &SH[0]);
+            }
+            i = 1;
+        }
+        for (; i < 4; i++) {
+            if (SH[i].data != 0) {
+                SfShDelete(*SfShCamera, &SH[i]);
+            }
+        }
+    }
+#undef SH
+}
+#endif
+
+/* 0x80094668: sub_80094668 (prototype counterpart func_80092468 (shadow.c), unnamed in both MAPs; the name stays sub_ because existing callers declare it). Shadow packet update for one object: rejects objects outside the camera (or sniper camera when sniper mode is active) range, computes the object's ground shadow placement and corners through sub_80093AC0 and sub_800937DC, then emits the textured shadow polys through sub_800938CC; returns nonzero when a shadow was produced. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+uint8_t sub_80094668(uint32_t object, SfShadowPacket *packet, int32_t mode)
+{
+    typedef struct SfSdVec {
+        int32_t vx;
+        int32_t vy;
+        int32_t vz;
+        int32_t pad;
+    } SfSdVec;
+    typedef struct SfSdCaster {
+        uint8_t pad000[312];
+        uint8_t matrix[20];
+        int32_t pos[3];
+    } SfSdCaster;
+    typedef struct SfSdState {
+        SfSdVec pos;
+        uint8_t pad010[284];
+        int32_t groundY;
+        uint8_t pad130[104];
+        SfSdCaster *caster;
+    } SfSdState;
+    typedef struct SfSdObj {
+        uint8_t pad00[12];
+        SfSdState *state;
+    } SfSdObj;
+    extern uint8_t SfSdOutline(SfSdObj *obj, SfSdVec *center, SfSdVec *points, int32_t count) __asm__("sub_80093AC0");
+    extern uint8_t SfSdColour(SfSdObj *obj, uint8_t *rgb) __asm__("sub_800937DC");
+    extern void SfSdDraw(SfShadowPacket *shadow, SfSdVec *center, SfSdVec *points, int32_t count, uint8_t *rgb) __asm__("sub_800938CC");
+    extern void SfSdSetup(void *camera, void *matrix) __asm__("EGSDisplaySetupTransformLocalToScreen");
+    extern void SfSdProject(SfSdVec *in, SfSdVec *out) __asm__("EGSDisplayTransformWorldToScreen");
+    extern int32_t SfSdSniperMode __asm__("gSniperMode");
+    extern void *SfSdSniperCam __asm__("gSniperCam");
+    extern void **SfSdCamera __asm__("gCamera");
+    SfSdObj *obj = (SfSdObj *)object;
+    SfSdVec center;
+    SfSdVec pos;
+    SfSdVec screenCenter;
+    SfSdVec points[8];
+    SfSdVec screenPoints[8];
+    uint8_t rgb[4];
+    SfSdCaster *caster;
+    void *camera;
+    int32_t i;
+
+    if (obj != 0 && obj->state != 0 && obj->state->caster != 0 && SfSdOutline(obj, &center, points, mode)) {
+        if (!SfSdColour(obj, rgb)) {
+            return 0;
+        }
+        pos = obj->state->pos;
+        pos.vy = obj->state->groundY;
+        caster = obj->state->caster;
+        caster->pos[0] = pos.vx;
+        caster->pos[1] = pos.vy;
+        caster->pos[2] = pos.vz;
+        if (SfSdSniperMode != 2 || (camera = SfSdSniperCam) == 0) {
+            camera = *SfSdCamera;
+        }
+        SfSdSetup(camera, caster->matrix);
+        SfSdProject(&center, &screenCenter);
+        if (screenCenter.vz > 0) {
+            for (i = 0; i < mode; i++) {
+                SfSdProject(&points[i], &screenPoints[i]);
+            }
+            SfSdDraw(packet, &screenCenter, screenPoints, mode, rgb);
+            return 1;
+        }
+    }
+    return 0;
+}
+#endif

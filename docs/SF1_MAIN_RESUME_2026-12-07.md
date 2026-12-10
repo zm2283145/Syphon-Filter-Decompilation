@@ -7,8 +7,8 @@ hints, and no `volatile` on ordinary variables.
 
 ## Last published state
 
-- Last matching batch: round 41 (see "Resumed rounds"). Batch 29 was 270214a.
-- MAIN exact code: 412,164 / 817,844 B.
+- Last matching batch: round 42 (see "Resumed rounds"). Batch 29 was 270214a.
+- MAIN exact code: 413,104 / 817,844 B.
 - Batch integration appends to `src/recovered/demo_map_matches.c`. Routines that used
   MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation
   credit it in their comments and commit messages.
@@ -112,8 +112,31 @@ hints, and no `volatile` on ordinary variables.
 - sub_8006FC48 reads the collision flags at +404 in retail; the prototype used +420.
 - sub_800CBF44's prologue schedule depends on declaration initializers (root from the anim
   frame, then the HMD pointer); assigning root in a statement reorders the prologue.
+- Round 42 added sub_800938CC (prototype shadow.c func_800916CC) and sub_80094668 (shadow.c
+  func_80092468): 2 routines, 940 B. MAIN exact code is 413,104 / 817,844 B.
+- sub_800938CC's 48-byte local area is a 44-byte texture record (12-byte header, GsIMAGE and
+  a trailing int32), so no spare local is needed. It needs `--absolute-externs=gCamera`.
+- sub_80094668 keeps main_b.h's signature and needs
+  `--absolute-externs=gCamera,gSniperMode,gSniperCam`; its callees sub_80093AC0 and
+  sub_800937DC are bound as external functions.
 
 ## Parked (blockers recorded)
+
+- EGSCameraCreate (sub_800CB250, 468 B): best 114/117. Retail stores the post-incremented
+  gCameraID before the index computation; the prototype C gets that order only with an empty
+  loop barrier, which is a forcing construct. GsIDMATRIX2 is at retail 0x80130EE0.
+- EFFECTSObjDispatch (0x8002AB34, 544 B): best 110/136 (a $5/$6 swap). It is exact only when
+  ParticleFireHide gets extra steering arguments it does not take, which is forcing.
+- 0x8003BE84 (556 B, radar NPC blip colour, prototype interface.c func_8003C4F8): best 75/142.
+  Same inline-frame family as the radar pair: retail's 48-byte frame has 8 bytes the prototype
+  C fills with an unused array, and the inlined colour-step loop compares through end pointers.
+- 0x8001D924 (128 B, prototype gamecam.c func_8001D89C): the 120-byte frame needs 88 bytes of
+  unused locals in the prototype C, which is forcing.
+- 0x8001F1B8 (2,388 B, prototype gamecam.c func_8001EF10, retail differs only in addresses):
+  the prototype C relies on register-asm hints and an inline asm block. Not yet attempted
+  without them.
+- 0x80077DB0 LOSSetupGTEBoth (496 B): no prototype C; the body uses `$30` as a work register
+  and looks like authored assembly.
 
 - 0x80072274 (collision momentum exchange, prototype func_80071E04): retail keeps the
   EGSMathFIXDiv ratio in a caller-saved register and spills it in a 192-byte frame. The
