@@ -7,8 +7,8 @@ hints, and no `volatile` on ordinary variables.
 
 ## Last published state
 
-- Last matching batch: round 42 (see "Resumed rounds"). Batch 29 was 270214a.
-- MAIN exact code: 413,104 / 817,844 B.
+- Last matching batch: round 43 (see "Resumed rounds"). Batch 29 was 270214a.
+- MAIN exact code: 414,604 / 817,844 B.
 - Batch integration appends to `src/recovered/demo_map_matches.c`. Routines that used
   MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation
   credit it in their comments and commit messages.
@@ -119,9 +119,19 @@ hints, and no `volatile` on ordinary variables.
 - sub_80094668 keeps main_b.h's signature and needs
   `--absolute-externs=gCamera,gSniperMode,gSniperCam`; its callees sub_80093AC0 and
   sub_800937DC are bound as external functions.
+- Round 43 added ParticleUpdate (0x80055F60, prototype particle.c ParticleUpdate): 1 routine,
+  1,500 B. MAIN exact code is 414,604 / 817,844 B.
+- ParticleUpdate's inventory span ends at a separate 12-byte byte setter at 0x8005653C
+  (`sb $5, gp+3686`), now a flagged boundary. The breath gate tests `$2` without loading it,
+  so it is an uninitialised local (host model passes particleBreathFlag instead). The camera
+  height uses builtin `abs()` (`move; bgez; negu`), `--absolute-la` gives the lui/addiu
+  `&SfParticleViewMatrixRef`, and the overlay breath entries bind as SfOvlEntry_8014AB64/AC70.
 
 ## Parked (blockers recorded)
 
+- 0x8007159C (3,288 B, prototype collision.c func_8007112C): best 42/822. Retail keeps four
+  scalars (dot, dot2, len, ratio) in memory at sp+128..140; the prototype C gets that only by
+  taking their addresses to steer allocation, which is forcing.
 - EGSCameraCreate (sub_800CB250, 468 B): best 114/117. Retail stores the post-incremented
   gCameraID before the index computation; the prototype C gets that order only with an empty
   loop barrier, which is a forcing construct. GsIDMATRIX2 is at retail 0x80130EE0.

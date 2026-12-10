@@ -15434,6 +15434,20 @@
         "--dont-force-G0",
         "--absolute-externs=gCamera,gSniperMode,gSniperCam"
       ]
+    },
+    {
+      "name": "ParticleUpdate",
+      "address": "0x80055F60",
+      "size": 1500,
+      "prototype": "0x80057A90",
+      "target_sha256": "26f3536683932d2ea55e54767197582b9d4d153b1fb535370ba6005270dad6a9",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-la",
+        "--absolute-externs=gObjPlayer,gSniperMode,gCurrentWeapon,gPlayerOffset,gExeTick,gSysInfo,gameObjectsInfo,gSniperCam,gCamera"
+      ]
     }
   ],
   "external_functions": [
@@ -17609,6 +17623,10 @@
     {
       "name": "sub_800937DC",
       "address": "0x800937DC"
+    },
+    {
+      "name": "DamageExplosion",
+      "address": "0x8006AAF0"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -25424,6 +25442,20 @@
       "address": "0x801183CC",
       "size": 108,
       "identity_evidence": "Authored name; retail address binding only: the 108-byte vector spring scratch block that sub_8001A0A4 fills before calling sub_8001ABE4 or sub_8001A924 (camera.c .bss)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfOvlEntry_8014AB64",
+      "address": "0x8014AB64",
+      "size": 4,
+      "identity_evidence": "Authored name; overlay code outside the main text called by ParticleUpdate for the player breath puff when gSysInfo is not 9, bound as a symbol",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfOvlEntry_8014AC70",
+      "address": "0x8014AC70",
+      "size": 4,
+      "identity_evidence": "Authored name; overlay code outside the main text called by ParticleUpdate for the player breath puff when gSysInfo is 9, bound as a symbol",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

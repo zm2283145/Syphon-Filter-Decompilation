@@ -10990,3 +10990,218 @@ uint8_t sub_80094668(uint32_t object, SfShadowPacket *packet, int32_t mode)
     return 0;
 }
 #endif
+
+/* 0x80055F60: ParticleUpdate (prototype SIPHON.MAP name ParticleUpdate at 0x80057A90 (particle.c); retail adds the overlay breath puff, the taser sniper-mode tip and the camera-height tracking). Per-frame particle manager update: clears the pending song request, triggers the player's breath puff overlay effect every 32 ticks (the retail gate tests a value it never loads, reproduced here as an uninitialised local), updates damage packets and fire lights, detonates pending grenade-launcher groups and advances in-flight ones, positions the taser tip light, refreshes the default particle floor from the player's ground height, sets up the world-to-screen transform from the active camera, runs every live group's update and draw on the scratchpad stack, plays any requested song and finally posts message 16. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void ParticleUpdate(void)
+{
+    typedef struct SfPuVec {
+        int32_t vx;
+        int32_t vy;
+        int32_t vz;
+        int32_t pad;
+    } SfPuVec;
+    typedef struct SfPuGroup {
+        uint8_t pad00[8];
+        int16_t x;
+        int16_t y;
+        int16_t z;
+        uint8_t pad0e[8];
+        int16_t pending;
+        int16_t owner;
+        uint8_t pad1a[4];
+        int16_t head;
+        uint8_t pad20[7];
+        uint8_t delay;
+        uint8_t pad28[4];
+        int32_t updateType;
+        uint8_t pad30[4];
+    } SfPuGroup;
+    typedef struct SfPuParticle {
+        uint8_t pad[104];
+    } SfPuParticle;
+    typedef struct SfPuLight {
+        int32_t on;
+        uint8_t pad04[40];
+        void *frame;
+    } SfPuLight;
+    typedef struct SfPuBone {
+        uint8_t pad00[20];
+        int32_t vx;
+        int32_t vy;
+        int32_t vz;
+    } SfPuBone;
+    typedef struct SfPuAnim {
+        uint8_t pad00[24];
+        SfPuBone **bones;
+    } SfPuAnim;
+    typedef struct SfPuHealth {
+        uint8_t pad00[8];
+        int16_t health;
+    } SfPuHealth;
+    typedef struct SfPuPlayer {
+        uint8_t pad00[8];
+        SfPuAnim *anim;
+        uint8_t pad0c[12];
+        SfPuHealth *health;
+    } SfPuPlayer;
+    typedef struct SfPuMove {
+        uint8_t pad000[300];
+        int32_t floor;
+    } SfPuMove;
+    typedef struct SfPuRuntime {
+        uint8_t pad00[12];
+        SfPuMove *move;
+    } SfPuRuntime;
+    typedef struct SfPuInfo {
+        uint8_t pad00[52];
+        SfPuRuntime *runtime;
+        uint8_t pad38[20];
+    } SfPuInfo;
+    typedef struct SfPuFrame {
+        int16_t m[3][3];
+    } SfPuFrame;
+    typedef struct SfPuDisplay {
+        uint8_t pad00[6];
+        uint16_t flags;
+    } SfPuDisplay;
+    extern int abs(int);
+    extern void SfPuBreathA(int32_t player) __asm__("SfOvlEntry_8014AB64");
+    extern void SfPuBreathB(int32_t player) __asm__("SfOvlEntry_8014AC70");
+    extern void SfPuDamageUpdate(void) __asm__("DamagePacketUpdate");
+    extern void SfPuFireLight(void) __asm__("ParticleUpdateFireLight");
+    extern void SfPuFree(SfPuGroup *g, SfPuParticle *p, int32_t flag, int32_t index) __asm__("ParticleFree");
+    extern void SfPuLightOff(SfPuLight *light) __asm__("EGSDisplayPointSourceOff");
+    extern void SfPuExplode(int32_t id, SfPuVec *pos, int32_t kind) __asm__("DamageExplosion");
+    extern void SfPuGrenade(SfPuGroup *g) __asm__("ParticleUpdateGrenadeLauncher");
+    extern void SfPuTip(SfPuPlayer *player, SfPuVec *tip) __asm__("WeaponGetTip");
+    extern void SfPuFramePos(void *frame, int32_t mode, SfPuVec *pos) __asm__("EGSFrameSetPosition");
+    extern void SfPuGetDisplay(void *camera, void **out) __asm__("CameraGetDisplay");
+    extern void SfPuSetupView(void *view) __asm__("EGSDisplaySetupTransformWorldToScreen");
+    extern void SfPuSong(int32_t a, int32_t b, int32_t c, int32_t d) __asm__("SysPlaySong");
+    extern void SfPuPost(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f, int32_t g, int32_t h) __asm__("SysPostMessage");
+    extern SfPuPlayer *SfPuObjPlayer __asm__("gObjPlayer");
+    extern int32_t SfPuSniperMode __asm__("gSniperMode");
+    extern int32_t SfPuWeapon __asm__("gCurrentWeapon");
+    extern int32_t SfPuPlayerOffset __asm__("gPlayerOffset");
+    extern int32_t SfPuExeTick __asm__("gExeTick");
+    extern int16_t SfPuSysInfo __asm__("gSysInfo");
+    extern SfPuInfo *SfPuObjects __asm__("gameObjectsInfo");
+    extern SfPuDisplay *SfPuSniperCam __asm__("gSniperCam");
+    extern void **SfPuCamera __asm__("gCamera");
+    extern int32_t SfPuSongArg __asm__("SfWord_801166F4");
+    extern int16_t SfPuCount __asm__("numActiveGroups");
+    extern uint8_t *SfPuList __asm__("groupUpdateList");
+    extern SfPuGroup *SfPuGroups __asm__("group");
+    extern int16_t SfPuTaser __asm__("particleTaserState");
+    extern int16_t SfPuFloor __asm__("SfParticleDefaultFloor");
+    extern int16_t SfPuHeight __asm__("SfCameraHeightAbs");
+    extern void *SfPuView __asm__("SfParticleViewMatrixRef");
+    extern SfPuParticle SfPuPool[64] __asm__("SfParticlePool");
+    extern SfPuLight SfPuLauncherLight __asm__("SfGrenadeLauncherLight");
+    extern SfPuVec SfPuTaserTip __asm__("SfTaserTip");
+    extern SfPuVec SfPuTaserStart __asm__("SfTaserTipStart");
+    SfPuVec pos;
+    SfPuVec base;
+    int32_t breath;
+    int32_t i;
+    int32_t index;
+    int32_t id;
+    int32_t floor;
+    SfPuGroup *g;
+    void *camera;
+    SfPuFrame *frame;
+
+    SfPuSongArg = 0;
+    if (breath && SfPuObjPlayer->health->health > 0 &&
+        (!SfPuSniperMode || (SfPuWeapon != 12 && SfPuWeapon != 13 && SfPuWeapon != 18)) &&
+        !((SfPuExeTick + SfPuPlayerOffset * 4) & 0x1F)) {
+        if (SfPuSysInfo != 9) {
+            SfPuBreathA(SfPuPlayerOffset);
+        } else {
+            SfPuBreathB(SfPuPlayerOffset);
+        }
+    }
+    SfPuDamageUpdate();
+    SfPuFireLight();
+    if (SfPuCount > 0) {
+        for (i = 0; SfPuList[i] != 0xFF; i++) {
+            g = &SfPuGroups[SfPuList[i]];
+            if (g->head >= 0) {
+                if (g->delay == 0) {
+                    if (g->pending != 0) {
+                        if (g->updateType == 8) {
+                            id = g->owner;
+                            pos.vx = g->x;
+                            pos.vy = g->y;
+                            pos.vz = g->z;
+                            SfPuFree(g, &SfPuPool[g->head], 0, g->head);
+                            i--;
+                            if (SfPuLauncherLight.on) {
+                                SfPuLightOff(&SfPuLauncherLight);
+                            }
+                            SfPuExplode(id, &pos, 1);
+                        }
+                        g->pending = 0;
+                    }
+                } else if (g->updateType == 8) {
+                    SfPuGrenade(g);
+                }
+            }
+        }
+        if (SfPuTaser) {
+            if (!SfPuSniperMode) {
+                SfPuTip(SfPuObjPlayer, &SfPuTaserTip);
+            } else {
+                SfPuTaserTip.vx = SfPuObjPlayer->anim->bones[11]->vx;
+                SfPuTaserTip.vy = SfPuObjPlayer->anim->bones[11]->vy;
+                SfPuTaserTip.vz = SfPuObjPlayer->anim->bones[11]->vz;
+                SfPuTaserTip.vy = -SfPuTaserTip.vy;
+                base.vx = SfPuObjPlayer->anim->bones[5]->vx;
+                base.vy = SfPuObjPlayer->anim->bones[5]->vy;
+                base.vz = SfPuObjPlayer->anim->bones[5]->vz;
+                base.vy = -base.vy;
+                SfPuTaserTip.vx += SfPuTaserTip.vx - base.vx;
+                SfPuTaserTip.vz += SfPuTaserTip.vz - base.vz;
+                SfPuTaserTip.vy -= 0x40;
+            }
+            SfPuFramePos(SfPuLauncherLight.frame, 0, &SfPuTaserStart);
+        }
+        floor = SfPuObjects[SfPuPlayerOffset].runtime->move->floor;
+        if (floor > -0x7D00) {
+            SfPuFloor = floor;
+        }
+        if (SfPuSniperCam->flags & 1) {
+            camera = &SfPuSniperCam;
+        } else {
+            camera = SfPuCamera;
+        }
+        i = 0;
+        SfPuGetDisplay(camera, &SfPuView);
+        base.vx = (*(SfPuFrame **)*SfPuCamera)->m[0][2];
+        base.vy = (*(SfPuFrame **)*SfPuCamera)->m[1][2];
+        base.vz = (*(SfPuFrame **)*SfPuCamera)->m[2][2];
+        base.vy = -base.vy;
+        SfPuHeight = abs(base.vy);
+        SfPuSetupView(SfPuView);
+        for (; SfPuList[i] != 0xFF;) {
+            index = SfPuList[i];
+            g = &SfPuGroups[index];
+            if (g->head >= 0) {
+                if (g->delay) {
+                    g->delay--;
+                } else {
+                    SF_SPAD_CALL1(ssUpdateAndDisplay, g);
+                }
+            }
+            if (index == SfPuList[i]) {
+                i++;
+            }
+        }
+        if (SfPuSongArg) {
+            SfPuSong(2, 0x17, 0, SfPuSongArg);
+        }
+    }
+    SfPuPost(0x10, 4, 0xFFFE, 0xFFFE, 0, 0, 0, 0);
+}
+#endif
