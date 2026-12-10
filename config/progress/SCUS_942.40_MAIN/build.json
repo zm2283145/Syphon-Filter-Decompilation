@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "40c191ca6efd6de1a995ac1c3be526a4b6a96b3cfa1fdae9220562a2bf63016a",
+  "source_digest": "36c27e5eb0e8c02d8bab7a1fb8191c603a4c74110fb5a55313aaf5f11a198a0f",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -22316,12 +22316,83 @@
       "compiled_size": 280,
       "compiled_sha256": "b77f572ab37bc1fb5739ff6fafeac3f8f625609b78ff4064062ae375e4b7f14c",
       "exact": true
+    },
+    {
+      "name": "PlayerUseCAS",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,SfUseInfoTarget,particleTaserState,gSniperMode,gCASJoystickGobjID,SfData_801193F0"
+      ],
+      "address": "0x80025204",
+      "target_size": 1712,
+      "compiled_size": 1712,
+      "compiled_sha256": "7dcf1fd53c50679805d20a90fc4f7bb33fb6848329057869dbfc5cb915fbced0",
+      "exact": true,
+      "rodata": {
+        "address": "0x80010D20",
+        "target_size": 196,
+        "compiled_address": "0x80010D20",
+        "compiled_size": 200,
+        "compiled_sha256": "a1abb5cf3cf9268d57a01a8e899e3e0d074509728cbe80f44717eca2c46ce704",
+        "exact": true,
+        "unowned_alignment_pad": 4
+      }
+    },
+    {
+      "name": "SniperShoot",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gObjPlayer,gCurrentWeapon,gPlayerOffset,gameObjectsInfo,SfWord_80116B0C,SfWord_80116938,SfHalf_80116A20"
+      ],
+      "address": "0x80030684",
+      "target_size": 1588,
+      "compiled_size": 1588,
+      "compiled_sha256": "694157965f44602346d0c77b22e0b6a8e3001e20b7bad4c6b8bffd49ac259c73",
+      "exact": true
+    },
+    {
+      "name": "TextAddString",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8008582C",
+      "target_size": 372,
+      "compiled_size": 372,
+      "compiled_sha256": "0e8a40edc4045ba839657ceaa49f1f13ec10a69cc5220f777ffd35bf586d75e3",
+      "exact": true
+    },
+    {
+      "name": "TextAddStringMulti",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800859A0",
+      "target_size": 868,
+      "compiled_size": 868,
+      "compiled_sha256": "7ba1b4151d8fb57a99e5f7b543dcd21d680e018bd8958382b95a17f7c9431035",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "40c191ca6efd6de1a995ac1c3be526a4b6a96b3cfa1fdae9220562a2bf63016a",
+    "source_digest": "36c27e5eb0e8c02d8bab7a1fb8191c603a4c74110fb5a55313aaf5f11a198a0f",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

@@ -15736,6 +15736,65 @@
         "--dont-force-G0",
         "--absolute-externs=gGabeSector,gTerrSector,gTerrSectorCount"
       ]
+    },
+    {
+      "name": "PlayerUseCAS",
+      "address": "0x80025204",
+      "size": 1712,
+      "prototype": "0x80026D8C",
+      "target_sha256": "7dcf1fd53c50679805d20a90fc4f7bb33fb6848329057869dbfc5cb915fbced0",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,SfUseInfoTarget,particleTaserState,gSniperMode,gCASJoystickGobjID,SfData_801193F0"
+      ],
+      "rodata": {
+        "address": "0x80010D20",
+        "size": 196,
+        "target_sha256": "a1abb5cf3cf9268d57a01a8e899e3e0d074509728cbe80f44717eca2c46ce704",
+        "unowned_alignment_pad": {
+          "bytes": 4,
+          "reason": "gcc 2.7.2 pads the two jump tables (32 + 17 entries, 196 bytes) to 8-byte alignment; retail leaves the following zero word at 0x80010DE4 unowned (checker f07e6374 accepts flagged unowned alignment padding after odd-length jump tables), credit stays at 196"
+        }
+      }
+    },
+    {
+      "name": "SniperShoot",
+      "address": "0x80030684",
+      "size": 1588,
+      "prototype": "0x80031304",
+      "target_sha256": "694157965f44602346d0c77b22e0b6a8e3001e20b7bad4c6b8bffd49ac259c73",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gObjPlayer,gCurrentWeapon,gPlayerOffset,gameObjectsInfo,SfWord_80116B0C,SfWord_80116938,SfHalf_80116A20"
+      ]
+    },
+    {
+      "name": "TextAddString",
+      "address": "0x8008582C",
+      "size": 372,
+      "prototype": "0x800846A0",
+      "target_sha256": "0e8a40edc4045ba839657ceaa49f1f13ec10a69cc5220f777ffd35bf586d75e3",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "TextAddStringMulti",
+      "address": "0x800859A0",
+      "size": 868,
+      "prototype": "0x80084830",
+      "target_sha256": "7ba1b4151d8fb57a99e5f7b543dcd21d680e018bd8958382b95a17f7c9431035",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -17206,7 +17265,7 @@
       "name": "sub_80025204",
       "address": "0x80025204",
       "status": "unverified dependency",
-      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)"
+      "identity_evidence": "Existing retail address alias of the matched PlayerUseCAS; no additional function credit."
     },
     {
       "name": "sub_8008BFEC",
@@ -17330,10 +17389,6 @@
     {
       "name": "sub_80071384",
       "address": "0x80071384"
-    },
-    {
-      "name": "TextAddString",
-      "address": "0x8008582C"
     },
     {
       "name": "sub_8005DE18",
@@ -17937,6 +17992,10 @@
     {
       "name": "sub_80031F2C",
       "address": "0x80031F2C"
+    },
+    {
+      "name": "sub_8008CDE4",
+      "address": "0x8008CDE4"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -25905,6 +25964,45 @@
       "size": 24,
       "access_width": 4,
       "identity_evidence": "US retail per-NPC-slot words set to 160 by NPCInitSlot; authored name",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_8010C398",
+      "address": "0x8010C398",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "US retail word at +0x14 of the 32-byte weapon table rows (bitfields: 6-bit accuracy, 10-bit near damage, 10-bit far damage), indexed by weapon in SniperShoot; field view overlapping gWeaponInfo",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_80116B0C",
+      "address": "0x80116B0C",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "US retail sniper hit callback pointer, called by SniperShoot with the hit object id and bone mask; authored view",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_80116938",
+      "address": "0x80116938",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "US retail signed sniper streak word: SniperShoot counts consecutive hits upward and consecutive misses downward; authored view",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfData_801193F0",
+      "address": "0x801193F0",
+      "size": 24,
+      "identity_evidence": "US retail camera hand-off record whose address PlayerUseCAS passes to sub_80024FFC and GameCameraSetModeSnapToWall; size bounded by the next owned symbol (SfCasHipTable), layout unverified; authored view",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHalf_80116A20",
+      "address": "0x80116A20",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "US retail default terrain impact effect id that SniperShoot uses when no surface effect is recorded; authored view",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

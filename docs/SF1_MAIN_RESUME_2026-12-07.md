@@ -7,8 +7,8 @@ hints, and no `volatile` on ordinary variables.
 
 ## Last published state
 
-- Last matching batch: round 59 (see "Resumed rounds"). Batch 29 was 270214a.
-- MAIN exact code: 441,476 / 817,844 B.
+- Last matching batch: round 60 (see "Resumed rounds"). Batch 29 was 270214a.
+- MAIN exact code: 446,016 / 817,844 B.
 - Batch integration appends to `src/recovered/demo_map_matches.c`. Routines that used
   MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation
   credit it in their comments and commit messages.
@@ -168,6 +168,7 @@ hints, and no `volatile` on ordinary variables.
 - Round 55: no publication; sub_8003D100 parked (see Parked).
 - Round 56: sub_8004308C (interface menu func_80043B04 counterpart, menu sweep and tick lines for interface mode 4, 3,964 B); two 25-entry jump tables at 0x80011D50 (204 B, flagged 4-byte unowned alignment pad). New globals SfMenuSweepPolys 0x80115F34, SfMenuSweepLines 0x80115F38 and SfMenuSweepQuads 0x80011BB0. MAIN 439,432.
 - Round 59: TargetAcquire 0x8003320C (740 B; retail adds the 0x1000000 NPC flag, the model-class-55 check and the weapon 18/21 branch), NPCInitSlot 0x800654F4 (1,024 B, `--absolute-la`; retail adds the curPoint-0 facing call) and sub_80075E80 (retail-only hotbox sweep, 280 B). New globals SfNpcTargetSlots 0x8011CF28, SfNpcMoveSlots 0x8011D438, SfNpcPathCtrlSlots 0x8011DE28 and SfNpcSlotTimers 0x8011E638. MAIN 441,476.
+- Round 60: PlayerUseCAS 0x80025204 (1,712 B; two jump tables at 0x80010D20, 196 B, flagged 4-byte unowned alignment pad; the teleport id parameter is 16-bit), SniperShoot 0x80030684 (1,588 B; retail checks weapon 16 first and drops the weapon 6/7 radius damage), TextAddString 0x8008582C (372 B) and TextAddStringMulti 0x800859A0 (868 B). The old sub_8008582C inventory entry covered both text routines; it is now split. sub_80025204 is kept as an address alias. New globals SfData_801193F0, SfWord_8010C398 (field view in gWeaponInfo), SfWord_80116B0C, SfWord_80116938 and SfHalf_80116A20. MAIN 446,016.
 
 ## Parked (blockers recorded)
 
@@ -194,6 +195,15 @@ hints, and no `volatile` on ordinary variables.
 - 0x8001B584 (4,604 B, prototype gamecam.c func_8001B000): not attempted. The prototype C is
   itself non-matching (guarded INCLUDE_ASM fallback with hand-written asm windows and
   register pins).
+- sub_8004A55C (1,456 B, prototype movement.c func_8004B058 counterpart; retail adds a
+  second argument, a joystick-mode gate, a CAS 51/107 crouch choice and inlines the arctan
+  turn): own reconstruction `v62` reaches 1,452 B with every instruction matching except the
+  crouch predicate. Retail keeps the 0/1 flag in `$a1` and copies it to `$v0` before the
+  test (`move $2,$5`). Int-typed forms coalesce the copy away, and `uint8_t` forms emit
+  `andi 0xff` instead. Nested inline, statement-expression, multi-return and caller-variable
+  forms were all tried. Needs: the turn-helper mode set in both arms (as in the prototype)
+  and the aiming test grouped as `(flags & 0x1000 || active == 4)` so fold does not merge
+  it with the 0x800000 test.
 - CobjLoop 0x80075B08 (888 B; 0x80075E80 follows it): the prototype body needs `asm volatile` scheduling windows and goto steering to match, which is forcing; no clean reconstruction found yet.
 - Deferred to an end-of-session header batch: sub_80038E1C (prototype JoystickGobjTurn, 1,524 B) is exact only with file-scope static inline helpers (forward vector, still check), which the per-function matcher cannot see outside a shared header; in-body statement-expression forms reach 353/381. MovementGobjInitCAS (0x8004A240) returns 0/1 in retail but is declared void in main_a_retail.h and its host stub.
 - AnimateProcess 0x8007E314: needs scratchpad stack-switch inline asm (SCRATCH_CALL), calls parked 0x8007F650, and retail adds extra calls (0x8007A49C, 0x80024C8C).

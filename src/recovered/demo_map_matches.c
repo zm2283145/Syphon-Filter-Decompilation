@@ -13856,3 +13856,485 @@ int32_t sub_80075E80(void)
     return 1;
 }
 #endif
+
+/* 0x80025204: PlayerUseCAS (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). CAS action handler for the player's use button. Action 0x22 starts a use: a queued XA radio call (without the edge flag) clears the queue, drops the contact message, enters letterbox mode, disables the joystick and requests actions 0x23 and 0x5C; otherwise the use-info type picks the door, switch, pickup (sub_8008CDE4), console or terminal action, posting a use message to the target where needed. With nothing started and the sniper idle it falls back to the edge-grab (0x17) or idle (0x4F) action. Completion actions post the use message, take pickups (PickupObjectTake, sub_80090CDC) or simply finish. On completion for the joystick-controlled object it hands control to the used object's camera, teleporting through intermediate objects (16-bit id) and calling sub_80024FFC, or restores the normal camera (GameCameraSetModeSnapToWall). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void PlayerUseCAS(int16_t id, int32_t action)
+{
+    typedef struct SfUcCas { uint32_t flags; uint8_t unknown_04[4]; uint8_t active; } SfUcCas;
+    typedef struct SfUcCharMove { uint8_t unknown_00[60]; int32_t stance; } SfUcCharMove;
+    typedef struct SfUcMove { uint8_t unknown_00[404]; uint32_t edgeFlags; SfUcCharMove *charMove; } SfUcMove;
+    typedef struct SfUcObj { uint8_t unknown_00[2]; int16_t id; int32_t ref; uint8_t unknown_08[4]; SfUcMove *move; SfUcCas *cas; uint8_t unknown_14[14]; uint8_t npcState; } SfUcObj;
+    typedef struct SfUcInfo { int32_t model; uint8_t unknown_04[44]; int32_t refId; SfUcObj *runtime; uint8_t unknown_38[20]; } SfUcInfo;
+    typedef struct SfUcModel { int16_t type; uint8_t unknown_02[18]; } SfUcModel;
+    extern SfUcInfo *sfUcInfos __asm__("gameObjectsInfo");
+    extern SfUcModel *sfUcModels __asm__("gameObjectsModelInfo");
+    extern int16_t sfUcTarget __asm__("SfUseInfoTarget");
+    extern int16_t sfUcTaser __asm__("particleTaserState");
+    extern uint16_t sfUcUseInfo __asm__("mUseInfo");
+    extern int32_t sfUcSniper __asm__("gSniperMode");
+    extern int32_t sfUcJoyId __asm__("gCASJoystickGobjID");
+    extern uint8_t SfData_801193F0[];
+    extern void sfUcRequest(int32_t id, int32_t action) __asm__("CASRequestAction");
+    extern uint8_t sfUcXAQueued(void) __asm__("SysSoundIsXAQueued");
+    extern void sfUcClearXA(void) __asm__("SysSoundClearQueuedInterrupt");
+    extern void sfUcDropRadio(void) __asm__("LevelRemoveContactMeiXingMsgForRadio");
+    extern void sfUcLetterBox(int32_t on) __asm__("GameSysSetLetterBoxMode");
+    extern void sfUcJoyOff(void) __asm__("JoystickDeactivate");
+    extern void sfUcPost(int32_t msg, int32_t kind, int32_t from, int32_t to, int32_t a, int32_t b, int32_t c, int32_t d) __asm__("SysPostMessage");
+    extern uint8_t sub_8008CDE4(int32_t id);
+    extern uint8_t sfUcTake(int32_t mode) __asm__("PickupObjectTake");
+    extern void sub_80090CDC(int32_t action);
+    extern uint8_t sfUcEdge(void *gobj, int32_t edge, int32_t take) __asm__("sub_8008B164");
+    extern void sfUcTeleport(int16_t id, int32_t mode) __asm__("ObjectTeleportPlayer");
+    extern int32_t sfUcMatchRef(int32_t id, int32_t type) __asm__("ObjectInvisibleMatchToRefID");
+    extern void sub_80024FFC(void *object, void *used, void *slot, int32_t camera);
+    extern void sfUcDirOff(int32_t id, int32_t mode) __asm__("JoystickDirInputDeactivate");
+    extern uint8_t sfUcCamMode(int32_t mode) __asm__("GameCameraCheckMode");
+    extern void sfUcBehind(void) __asm__("GameCameraRequestGetBehind");
+    extern int32_t sfUcFixed(int32_t enabled, int32_t object, void *position, void *extra, int32_t option) __asm__("GameCameraSetModeSnapToWall");
+    uint8_t started = 0;
+    SfUcObj *gobj = sfUcInfos[id].runtime;
+    uint8_t done = 0;
+    SfUcObj *used;
+    int32_t camera;
+
+    switch (action) {
+    case 0x22:
+        if (!(gobj->cas->flags & 0x200) && sfUcTaser == 0) {
+            if (sfUcXAQueued() && !(gobj->move->edgeFlags & 0x100)) {
+                sfUcClearXA();
+                sfUcDropRadio();
+                sfUcLetterBox(1);
+                sfUcJoyOff();
+                sfUcRequest(id, 0x23);
+                sfUcRequest(id, 0x5C);
+                started = 1;
+            } else {
+                switch (sfUcUseInfo) {
+                case 0x14:
+                    if (!(gobj->cas->flags & 0x100000) && gobj->cas->active != 2) {
+                        sfUcRequest(id, 0x2F);
+                        started = 1;
+                        done = 1;
+                    }
+                    break;
+                case 0x15:
+                    if (!(gobj->cas->flags & 0x100000) && gobj->cas->active != 2) {
+                        sfUcRequest(id, 0x32);
+                        started = 1;
+                        done = 1;
+                    }
+                    break;
+                case 0x16:
+                    if (sub_8008CDE4(sfUcTarget)) {
+                        sfUcRequest(id, 0x24);
+                        started = 1;
+                        done = 1;
+                    }
+                    break;
+                case 0x17:
+                    if (sub_8008CDE4(sfUcTarget)) {
+                        if ((gobj->cas->flags & 0x100000) || gobj->cas->active == 2) {
+                            sfUcRequest(id, 0x24);
+                        } else {
+                            sfUcRequest(id, 0x41);
+                        }
+                        started = 1;
+                        done = 1;
+                    }
+                    break;
+                case 0x18:
+                    if (!(gobj->cas->flags & 0x100000) && gobj->cas->active != 2) {
+                        sfUcRequest(id, 0x30);
+                        started = 1;
+                        done = 1;
+                    }
+                    break;
+                case 0x23:
+                    sfUcRequest(id, 0x23);
+                    if (sfUcTarget != -1) {
+                        sfUcPost((uint8_t)sfUcUseInfo, 4, id, sfUcTarget, 0, 0, 0, 0);
+                    }
+                    started = 1;
+                    break;
+                case 0x24:
+                    sfUcRequest(id, 0x40);
+                    started = 1;
+                    done = 1;
+                    break;
+                }
+            }
+        }
+        if (!started && sfUcSniper != 2 && sfUcSniper != 3) {
+            sfUcRequest(id, 0x23);
+            if (sfUcTaser == 0) {
+                if ((sfUcEdge(gobj, 5, 0) || sfUcEdge(gobj, 6, 0) || sfUcEdge(gobj, 7, 0)) && sfUcSniper == 0) {
+                    sfUcRequest(id, 0x17);
+                } else {
+                    if (gobj->move->charMove->stance == 5) {
+                        sfUcRequest(id, 5);
+                    }
+                    sfUcRequest(id, 0x4F);
+                }
+            }
+        } else if (sfUcSniper != 0) {
+            sfUcRequest(id, 0x23);
+        }
+        break;
+    case 0x2F:
+    case 0x32:
+    case 0x40:
+        done = 1;
+        if (sfUcUseInfo != 0 && sfUcTarget != -1) {
+            sfUcPost((uint8_t)sfUcUseInfo, 4, id, sfUcTarget, 0, 0, 0, 0);
+        }
+        sfUcRequest(id, 0x23);
+        break;
+    case 0x24:
+    case 0x41:
+        done = 1;
+        if (sfUcTake(1)) {
+            sub_80090CDC(action);
+        }
+        sfUcRequest(id, 0x23);
+        break;
+    case 0x31:
+        done = 1;
+        sfUcRequest(id, 0x23);
+        break;
+    case 0x23:
+        done = 1;
+        break;
+    default:
+        sfUcRequest(id, 0x23);
+        break;
+    }
+    if (done && id >= 0 && id == sfUcJoyId) {
+        if (action == 0x22 && sfUcTarget != -1) {
+            used = sfUcInfos[sfUcTarget].runtime;
+            camera = used->ref;
+            if (camera != -1) {
+                if (camera != 666 && sfUcModels[sfUcInfos[camera].model].type == 0x22) {
+                    sfUcTeleport(camera, used->npcState != 9 ? -2 : -1);
+                    camera = sfUcInfos[camera].refId;
+                }
+                if (camera != 666 && sfUcModels[sfUcInfos[camera].model].type == 0x77) {
+                    sub_80024FFC(gobj, used, SfData_801193F0, camera);
+                }
+            } else if (used->npcState == 2) {
+                sub_80024FFC(gobj, used, SfData_801193F0, sfUcMatchRef(used->id, 0x77));
+            }
+            sfUcDirOff(-1, 0);
+        } else {
+            sfUcDirOff(0, 0);
+            if (sfUcCamMode(4)) {
+                sfUcBehind();
+            }
+            sfUcFixed(0, 0, 0, SfData_801193F0, 1);
+        }
+    }
+}
+#endif
+
+/* 0x80030684: SniperShoot (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Resolve one sniper-weapon shot at the stored hit point. Damages every queued window object, hands weapon 16 to ParticleGrenadeLauncher, and with a recorded hit fires the explosive (19) or gas (20) effect or resolves the hit: object hits pick near, far, doubled-head or negated damage from the weapon table bitfields by bone mask (0x7FFF-health targets take the negated near damage), call the hit callback and apply DamageGOBJ (action 0x59 above near damage); terrain hits register a bullet mark and terrain effect. Misses draw the tracer. Updates the signed hit/miss streak. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void SniperShoot(void)
+{
+    typedef struct SfSsVec { int32_t x, y, z, pad; } SfSsVec;
+    typedef struct SfSsTarget { uint8_t unknown_00[96]; int16_t fx; uint8_t unknown_62[2]; SfSsVec hitPos; uint8_t unknown_74[16]; SfSsVec hitNormal; } SfSsTarget;
+    typedef struct SfSsMove { SfSsVec pos; } SfSsMove;
+    typedef struct SfSsPlayer { uint8_t unknown_00[2]; int16_t id; uint8_t unknown_04[8]; SfSsMove *move; uint8_t unknown_10[4]; SfSsTarget *target; } SfSsPlayer;
+    typedef struct SfSsFrame { uint8_t unknown_00[20]; int32_t t[3]; } SfSsFrame;
+    typedef struct SfSsAnim { uint8_t unknown_00[12]; SfSsFrame *frame; } SfSsAnim;
+    typedef struct SfSsHealth { uint8_t unknown_00[8]; int16_t health; } SfSsHealth;
+    typedef struct SfSsObj { uint8_t unknown_00[2]; int16_t id; uint8_t unknown_04[4]; SfSsAnim *anim; void *move; uint8_t unknown_10[8]; SfSsHealth *healthInfo; uint8_t unknown_1C[6]; uint8_t npcState; } SfSsObj;
+    typedef struct SfSsInfo { uint8_t unknown_00[36]; uint32_t flags; uint8_t unknown_28[12]; SfSsObj *runtime; uint8_t unknown_38[20]; } SfSsInfo;
+    typedef struct SfSsHitObj { uint8_t unknown_00[20]; uint16_t id; } SfSsHitObj;
+    typedef struct SfSsHit { uint8_t unknown_00[8]; int32_t kind; uint8_t unknown_0C[60]; SfSsHitObj *obj; uint8_t unknown_4C[4]; } SfSsHit;
+    typedef struct SfSsDamage { uint32_t accuracy : 6; uint32_t nearDamage : 10; uint32_t farDamage : 10; uint32_t unknown_26 : 6; uint8_t unknown_04[28]; } SfSsDamage;
+    extern SfSsPlayer *sfSsPlayer __asm__("gObjPlayer");
+    extern int32_t sfSsWeapon __asm__("gCurrentWeapon");
+    extern int32_t sfSsPlayerId __asm__("gPlayerOffset");
+    extern SfSsInfo *sfSsInfos __asm__("gameObjectsInfo");
+    extern SfSsVec sfSsHitPos __asm__("SfSniperData");
+    extern SfSsVec sfSsHitNormal __asm__("SfSniperHitNormal");
+    extern SfSsHit sfSsLastHit __asm__("SfSniperLastHit");
+    extern uint32_t sfSsWindowCount __asm__("SfWord_80115EA4");
+    extern SfSsObj *sfSsWindows[] __asm__("sWindowArray");
+    extern SfSsDamage sfSsDamage[] __asm__("SfWord_8010C398");
+    extern int32_t sfSsFx __asm__("SfWord_80116658");
+    extern uint8_t sfSsNoHit __asm__("SfSniperNoHit");
+    extern int32_t sfSsBones __asm__("gSniperBonesHit");
+    extern int16_t sfSsBoxHit __asm__("gSniperGobjBoxHit");
+    extern void (*sfSsHitCallback)(int16_t id, int32_t bones) __asm__("SfWord_80116B0C");
+    extern int32_t sfSsStreak __asm__("SfWord_80116938");
+    extern int16_t sfSsDefaultFx __asm__("SfHalf_80116A20");
+    extern void sfSsDamageGobj(int16_t from, int16_t owner, int16_t id, int16_t damage, int16_t action) __asm__("DamageGOBJ");
+    extern void sfSsGrenade(int32_t id, SfSsVec *at) __asm__("ParticleGrenadeLauncher");
+    extern void sfSsTracer(void *gobj, SfSsVec *at, int32_t mode) __asm__("ParticleTracer");
+    extern void sfSsExplode(int32_t id, SfSsVec *at, int32_t mode) __asm__("DamageExplosion");
+    extern void sfSsGas(int32_t id, SfSsVec *at, int32_t mode) __asm__("sub_8006AE14");
+    extern void sfSsHitWall(int32_t id, SfSsVec *at, SfSsVec *normal, int32_t color) __asm__("ParticleHitWall");
+    extern void sfSsSound(int32_t kind, int32_t id, void *move, int32_t range) __asm__("NPCSoundGobj");
+    extern void sfSsDistance(SfSsVec *a, SfSsVec *b, int32_t *out) __asm__("EGSGeometry_GetFuzzyDistancePoint2Point");
+    extern int16_t sfSsDeathAction(int32_t weapon) __asm__("WeaponGetDeathAction");
+    extern int32_t sfSsBulletTexture(int32_t fx) __asm__("BulletTextureGet");
+    extern void sfSsRegister(SfSsVec *at, SfSsVec *normal, SfSsVec *dir, int32_t texture, int32_t extra) __asm__("EGSDisplayRegisterDamage");
+    extern void sfSsTerrain(int32_t id, SfSsVec *at, SfSsVec *normal, SfSsVec *dir, int32_t fx) __asm__("DamageTerrain");
+    SfSsVec from;
+    SfSsVec at;
+    int32_t dist;
+    int32_t weapon;
+    int32_t damage = 0;
+    uint32_t i;
+    SfSsObj *rt;
+    int32_t bones;
+
+    from = sfSsPlayer->move->pos;
+    weapon = sfSsWeapon;
+    sfSsPlayer->target->hitPos = sfSsHitPos;
+    sfSsPlayer->target->hitNormal = sfSsHitNormal;
+    if (sfSsWindowCount != 0) {
+        for (i = 0; i < sfSsWindowCount; i++) {
+            sfSsDamageGobj(sfSsPlayerId, sfSsPlayerId, sfSsWindows[i]->id, sfSsDamage[weapon].nearDamage, 0x892);
+        }
+    }
+    if (weapon == 16) {
+        sfSsGrenade(sfSsPlayerId, &sfSsHitPos);
+        return;
+    }
+    if (sfSsNoHit == 0) {
+        if (weapon == 19) {
+            sfSsExplode(sfSsPlayerId, &sfSsHitPos, 1);
+            return;
+        }
+        if (weapon == 20) {
+            sfSsGas(sfSsPlayerId, &sfSsHitPos, 1);
+            return;
+        }
+        if (sfSsLastHit.kind == 1) {
+            rt = sfSsInfos[(&sfSsLastHit != 0 && sfSsLastHit.kind == 1) ? (sfSsLastHit.obj->id & 0x3FF) : -1].runtime;
+            if (rt->npcState == 2) {
+                if (sfSsBones) {
+                    if (rt->healthInfo->health != 0x7FFF) {
+                        if (sfSsHitCallback != 0) {
+                            sfSsHitCallback(rt->id, sfSsBones);
+                        }
+                        bones = sfSsBones;
+                        if (bones & 1) {
+                            damage = sfSsDamage[weapon].nearDamage * 32;
+                        } else if (bones & 0x6000) {
+                            damage = sfSsDamage[weapon].nearDamage;
+                            if (rt->id == sfSsPlayerId || (sfSsInfos[rt->id].flags & 0x4000)) {
+                                damage = -damage;
+                            }
+                        } else if (bones & 0x8000) {
+                            damage = 0;
+                            sfSsHitWall(sfSsPlayerId, &sfSsHitPos, &sfSsHitNormal, 0xC0FFFF);
+                        } else {
+                            damage = sfSsDamage[weapon].farDamage;
+                        }
+                    } else {
+                        damage = -sfSsDamage[weapon].nearDamage;
+                    }
+                } else if (sfSsBoxHit >= 0) {
+                    sfSsSound(1, sfSsPlayerId, sfSsInfos[sfSsBoxHit].runtime->move, 480);
+                }
+            } else {
+                at.x = rt->anim->frame->t[0];
+                at.y = rt->anim->frame->t[1];
+                at.z = rt->anim->frame->t[2];
+                at.y = -at.y;
+                sfSsDistance(&from, &at, &dist);
+                if (dist < 961) {
+                    damage = sfSsDamage[weapon].nearDamage;
+                } else {
+                    damage = sfSsDamage[weapon].farDamage;
+                }
+            }
+            if (damage == 0) {
+                return;
+            }
+            if (sfSsDamage[weapon].nearDamage < damage) {
+                sfSsDamageGobj(sfSsPlayerId, sfSsPlayerId, rt->id, 0x7FFF, 0x59);
+            } else {
+                sfSsDamageGobj(sfSsPlayerId, sfSsPlayerId, rt->id, damage, sfSsDeathAction(weapon));
+            }
+            if (rt->npcState != 2) {
+                return;
+            }
+            sfSsStreak = sfSsStreak < 0 ? 1 : sfSsStreak + 1;
+            return;
+        } else {
+            SfSsVec dir;
+            int32_t fx;
+            int32_t who;
+            int32_t texture;
+
+            dir.x = from.x - sfSsHitPos.x;
+            dir.y = from.y - sfSsHitPos.y;
+            dir.z = from.z - sfSsHitPos.z;
+            if (sfSsFx == 0) {
+                sfSsFx = sfSsDefaultFx;
+            }
+            fx = sfSsFx;
+            who = sfSsPlayerId;
+            sfSsPlayer->target->fx = fx;
+            texture = sfSsBulletTexture(fx);
+            if (texture != 0) {
+                sfSsRegister(&sfSsHitPos, &sfSsHitNormal, &dir, texture, 0);
+            }
+            sfSsTerrain(who, &sfSsHitPos, &sfSsHitNormal, &dir, fx);
+            sfSsStreak = sfSsStreak > 0 ? -1 : sfSsStreak - 1;
+            return;
+        }
+    } else {
+        sfSsPlayer->target->fx = 25;
+        sfSsTracer(sfSsPlayer, &sfSsHitPos, 0);
+    }
+    sfSsStreak = sfSsStreak > 0 ? -1 : sfSsStreak - 1;
+}
+#endif
+
+/* 0x8008582C: TextAddString (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Add one string to text window `window` (0-6): fetch the window's pen offsets, build the string through sub_8008507C, append its record to the window's string list and, for centred (flag 4) or right-aligned (flag 8) windows, shift it by half or all of the window width before refreshing it. Returns the string handle, or 0xFFFF on failure. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+uint16_t TextAddString(uint8_t window, char *text, int32_t ticks, void *glyphs)
+{
+    typedef struct SfTaWindow { uint32_t flags; uint8_t rgb[4]; int16_t x, y, w, h; void *strings; } SfTaWindow;
+    typedef struct SfTaString { void *chars; uint32_t start, end; uint16_t length; uint16_t xOffset; uint8_t rgb[3]; uint8_t lineHeight; uint8_t flags; uint8_t serial; uint16_t speed; struct SfTaString *next; } SfTaString;
+    extern SfTaWindow sfTaWindows[7] __asm__("SfTextWindows");
+    extern void sfTaOffsets(SfTaWindow *w, int16_t *x, int16_t *y) __asm__("iTextGetWindowOffsets");
+    extern uint16_t sfTaBuild(SfTaWindow *w, char *text, int32_t ticks, void *glyphs, int16_t *x, int16_t *y) __asm__("sub_8008507C");
+    extern SfTaString *sfTaLookup(uint16_t id) __asm__("SfTextLookupStringHandle");
+    extern void sfTaAppend(void *list, void *after, void *node) __asm__("EGSListAddToEnd");
+    extern void sfTaRefresh(SfTaString *s) __asm__("sub_800835C8");
+    extern void sfTaCommit(void) __asm__("sub_800834D8");
+    SfTaWindow *w;
+    SfTaString *s;
+    int16_t x;
+    int16_t y;
+    uint16_t id;
+
+    if (window >= 7) {
+        w = 0;
+    } else {
+        w = &sfTaWindows[window];
+    }
+    if (w == 0) {
+        return 0xFFFF;
+    }
+    sfTaOffsets(w, &x, &y);
+    id = sfTaBuild(w, text, ticks, glyphs, &x, &y);
+    if (id != 0xFFFF) {
+        s = sfTaLookup(id);
+        s->next = 0;
+        sfTaAppend(&w->strings, 0, s);
+        if (w->flags & 4) {
+            s->flags |= 8;
+            s->xOffset += w->w / 2;
+            sfTaRefresh(s);
+        } else if (w->flags & 8) {
+            s->flags |= 0x40;
+            s->xOffset += w->w;
+            sfTaRefresh(s);
+        }
+        sfTaCommit();
+    }
+    return id;
+}
+#endif
+
+/* 0x800859A0: TextAddStringMulti (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Add `count` strings to text window `window` as one linked block: each string is built at the running pen position with the glyph buffer advanced by the previous string's length; later strings chain onto the first and grow its line height. A failed build removes the strings already added and fills `ids` with 0xFFFF. Centred windows re-centre every line against the block's right edge; right-aligned windows shift the block to the window edge. Returns the first handle, or 0xFFFF. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+uint16_t TextAddStringMulti(uint8_t window, int32_t count, char **texts, int32_t ticks, void *glyphs, uint16_t *ids)
+{
+    typedef struct SfTmGlyph { uint32_t attribute; int16_t x, y; uint16_t w, h; uint8_t unknown_0C[32]; } SfTmGlyph;
+    typedef struct SfTmWindow { uint32_t flags; uint8_t rgb[4]; int16_t x, y, w, h; void *strings; } SfTmWindow;
+    typedef struct SfTmString { SfTmGlyph *chars; uint32_t start, end; uint16_t length; uint16_t xOffset; uint8_t rgb[3]; uint8_t lineHeight; uint8_t flags; uint8_t serial; uint16_t speed; struct SfTmString *next; } SfTmString;
+    extern SfTmWindow sfTmWindows[7] __asm__("SfTextWindows");
+    extern void sfTmOffsets(SfTmWindow *w, int16_t *x, int16_t *y) __asm__("iTextGetWindowOffsets");
+    extern uint16_t sfTmBuild(SfTmWindow *w, char *text, int32_t ticks, SfTmGlyph *glyphs, int16_t *x, int16_t *y) __asm__("sub_8008507C");
+    extern SfTmString *sfTmLookup(uint16_t id) __asm__("SfTextLookupStringHandle");
+    extern void sfTmAppend(void *list, void *after, void *node) __asm__("EGSListAddToEnd");
+    extern void sfTmRefresh(SfTmString *s) __asm__("sub_800835C8");
+    extern void sfTmRemove(SfTmString *s) __asm__("sub_80086050");
+    SfTmWindow *w;
+    SfTmString *s;
+    SfTmString *t;
+    SfTmGlyph *last_glyph;
+    int16_t x;
+    int16_t y;
+    uint16_t id;
+    uint16_t first;
+    uint16_t last;
+    int32_t i;
+    int32_t shift;
+    int32_t edge;
+    int32_t right;
+    char *text;
+
+    last = 0xFFFF;
+    first = 0xFFFF;
+    if (window >= 7) {
+        w = 0;
+    } else {
+        w = &sfTmWindows[window];
+    }
+    if (w == 0) {
+        return 0xFFFF;
+    }
+    sfTmOffsets(w, &x, &y);
+    for (i = 0; i < count; i++) {
+        text = texts[i];
+        id = sfTmBuild(w, text, ticks, glyphs, &x, &y);
+        if (id == 0xFFFF) {
+            while (i-- > 0) {
+                sfTmRemove(sfTmLookup(ids[i]));
+            }
+            for (i = 0; i < count; i++) {
+                ids[i] = 0xFFFF;
+            }
+            return 0xFFFF;
+        }
+        s = sfTmLookup(id);
+        if (last != 0xFFFF) {
+            sfTmLookup(last)->next = s;
+            sfTmLookup(first)->lineHeight += s->lineHeight - 1;
+        } else {
+            sfTmAppend(&w->strings, 0, s);
+            first = id;
+        }
+        if (ids != 0) {
+            ids[i] = id;
+        }
+        last = id;
+        glyphs = (SfTmGlyph *)glyphs + s->length;
+    }
+    if (w->flags & 4) {
+        right = w->x + w->w;
+        t = sfTmLookup(last);
+        last_glyph = &t->chars[t->length - 1];
+        shift = last_glyph->x + last_glyph->w;
+        right -= shift;
+        shift = right / 2;
+        for (t = sfTmLookup(first); t != 0; t = t->next) {
+            last_glyph = &t->chars[t->length - 1];
+            t->xOffset = ((int16_t)t->xOffset + last_glyph->x + last_glyph->w) / 2 + shift;
+            t->flags |= 8;
+            sfTmRefresh(t);
+        }
+    }
+    if (w->flags & 8) {
+        s = sfTmLookup(first);
+        edge = w->x + w->w;
+        edge -= (int16_t)sfTmLookup(last)->xOffset;
+        for (; s != 0; s = s->next) {
+            s->xOffset += edge;
+            s->flags |= 0x40;
+            sfTmRefresh(s);
+        }
+    }
+    return first;
+}
+#endif
