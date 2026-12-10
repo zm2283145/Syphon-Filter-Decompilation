@@ -15582,6 +15582,36 @@
         "--dont-force-G0",
         "--absolute-externs=gameObjectsInfo"
       ]
+    },
+    {
+      "name": "GameCameraUpdateLeadAndWatchOffsets",
+      "address": "0x8001D5AC",
+      "size": 888,
+      "prototype": "0x8001D570",
+      "target_sha256": "cb5fb032c75a507995528902c8450c8be93674a508c7e721f0009bac1c2a565a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "GameCameraInit",
+      "address": "0x8001FCC4",
+      "size": 1084,
+      "prototype": "0x8001FA1C",
+      "target_sha256": "f29cb57b6cc8558d76d97eaf496426a905b0f4acc61c4aa32b0d455631a7c656",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "rodata": {
+        "address": "0x80010220",
+        "size": 32,
+        "target_sha256": "f6ccaa007c649f0b1bf14e76191ea2410595589ed425fa0a25258a66085d0bfa"
+      }
     }
   ],
   "external_functions": [
@@ -25647,6 +25677,62 @@
       "address": "0x80116A3C",
       "size": 1,
       "identity_evidence": "Prototype and demo SIPHON.MAP name at the aligned position; electric fence enable flag read by HotboxCallback",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfGcData_80115D88",
+      "address": "0x80115D88",
+      "size": 4,
+      "identity_evidence": "Address taken by GameCameraInit (retail 0x8001FCC4); authored placeholder name, extent unknown",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfGcData_80103B78",
+      "address": "0x80103B78",
+      "size": 4,
+      "identity_evidence": "Address taken by GameCameraInit (retail 0x8001FCC4); authored placeholder name, extent unknown",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfGcData_80103C80",
+      "address": "0x80103C80",
+      "size": 4,
+      "identity_evidence": "Address taken by GameCameraInit (retail 0x8001FCC4); authored placeholder name, extent unknown",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfGcData_80102F48",
+      "address": "0x80102F48",
+      "size": 4,
+      "identity_evidence": "Address taken by GameCameraInit (retail 0x8001FCC4); authored placeholder name, extent unknown",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfGcData_801037D0",
+      "address": "0x801037D0",
+      "size": 4,
+      "identity_evidence": "Address taken by GameCameraInit (retail 0x8001FCC4); authored placeholder name, extent unknown",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfGcData_80103ADC",
+      "address": "0x80103ADC",
+      "size": 4,
+      "identity_evidence": "Address taken by GameCameraInit (retail 0x8001FCC4); authored placeholder name, extent unknown",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfGcData_80103B10",
+      "address": "0x80103B10",
+      "size": 4,
+      "identity_evidence": "Address taken by GameCameraInit (retail 0x8001FCC4); authored placeholder name, extent unknown",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfGcData_80103B44",
+      "address": "0x80103B44",
+      "size": 4,
+      "identity_evidence": "Address taken by GameCameraInit (retail 0x8001FCC4); authored placeholder name, extent unknown",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

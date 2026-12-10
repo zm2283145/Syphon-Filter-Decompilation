@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "061f7bcb06cba3c4d9114195c9cc154c65bf439f36e8a456b0faf22388cfd72e",
+  "source_digest": "e7a3044cbc29f70b48fbee736edae8e17d77e99de98c2bcd1df26797f3d99b41",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -22125,12 +22125,51 @@
       "compiled_size": 1140,
       "compiled_sha256": "8fe407ac01e961351094030f70a42cd5a35bf6e11c4906e05c0400886b13f6f5",
       "exact": true
+    },
+    {
+      "name": "GameCameraUpdateLeadAndWatchOffsets",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8001D5AC",
+      "target_size": 888,
+      "compiled_size": 888,
+      "compiled_sha256": "cb5fb032c75a507995528902c8450c8be93674a508c7e721f0009bac1c2a565a",
+      "exact": true
+    },
+    {
+      "name": "GameCameraInit",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "address": "0x8001FCC4",
+      "target_size": 1084,
+      "compiled_size": 1084,
+      "compiled_sha256": "f29cb57b6cc8558d76d97eaf496426a905b0f4acc61c4aa32b0d455631a7c656",
+      "exact": true,
+      "rodata": {
+        "address": "0x80010220",
+        "target_size": 32,
+        "compiled_address": "0x80010220",
+        "compiled_size": 32,
+        "compiled_sha256": "f6ccaa007c649f0b1bf14e76191ea2410595589ed425fa0a25258a66085d0bfa",
+        "exact": true
+      }
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "061f7bcb06cba3c4d9114195c9cc154c65bf439f36e8a456b0faf22388cfd72e",
+    "source_digest": "e7a3044cbc29f70b48fbee736edae8e17d77e99de98c2bcd1df26797f3d99b41",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

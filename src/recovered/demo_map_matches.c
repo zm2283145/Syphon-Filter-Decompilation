@@ -12389,3 +12389,212 @@ void sub_80027E50(int32_t unused, uint32_t event, void *infoArg)
 #undef info
 }
 #endif
+
+/* 0x8001D5AC: GameCameraUpdateLeadAndWatchOffsets (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Refreshes the game camera's lead and watch offsets: for the primary and target objects whose frame is the camera's lead or watch frame and whose NPC state is 1 or 2, starts from the current mode's default lead/watch offset and, unless camera modes 6, 7 or 8 are active, the object is in a type-1 collision volume or it does not track height, lowers the offset by the object's height above its ground reference (inline frame-height helpers; FriendlyGobjGetReferenceY when the object has a collision volume) when under 234 units, with retail's 32-unit drops for mode 5 objects in health state 2 or flagged 0x100000 and for the primary in mode 12 outside submode 9. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void GameCameraUpdateLeadAndWatchOffsets(void)
+{
+    typedef struct { int32_t vx, vy, vz, pad; } SfGlVec;
+    typedef struct { uint8_t pad00[20]; int32_t x, y, z; } SfGlFrame;
+    typedef struct { uint8_t pad00[12]; SfGlFrame *frame; } SfGlAnim;
+    typedef struct { uint8_t pad00[264]; uint8_t tracksHeight; uint8_t pad109[35]; int32_t groundY; uint8_t pad130[112]; int32_t *coll; } SfGlMove;
+    typedef struct { uint32_t flags; uint8_t pad04[4]; uint8_t state; } SfGlHealth;
+    typedef struct { uint8_t pad00[8]; SfGlAnim *anim; SfGlMove *move; SfGlHealth *health; uint8_t pad14[14]; uint8_t npcState; } SfGlGobj;
+    typedef struct { uint8_t pad000[268]; SfGlVec leadOffset; uint8_t pad11C[124]; SfGlVec watchOffset; uint8_t pad1A8[2924]; SfGlFrame *accessFrame; } SfGlCam;
+    typedef struct { SfGlGobj *primary; SfGlGobj *target; uint8_t pad08[80]; int32_t mode; int32_t submode; } SfGlCtl;
+    extern SfGlCam *sfGlCam __asm__("gCamera");
+    extern SfGlCtl sfGlCtl __asm__("sf_game_camera_control");
+    extern void SfGlAccess(SfGlCam *cam, int32_t a, int32_t b, int32_t c) __asm__("CameraAccessFrameInfo");
+    extern void SfGlLead(int32_t mode, SfGlVec *out) __asm__("GameCameraModeGetDefaultLeadOffset");
+    extern void SfGlWatch(int32_t mode, SfGlVec *out) __asm__("GameCameraModeGetDefaultWatchOffset");
+    extern uint8_t SfGlCheck(int32_t mode) __asm__("GameCameraCheckMode");
+    extern int32_t SfGlRefY(SfGlGobj *gobj, int32_t flag) __asm__("FriendlyGobjGetReferenceY");
+    SfGlVec pos;
+    SfGlVec offset;
+    SfGlFrame *frames[2];
+    SfGlGobj *gobj;
+    SfGlFrame *frame;
+    int32_t i;
+    int32_t height;
+    auto inline void sfGlPos(SfGlFrame *f, SfGlVec *out);
+    auto inline int32_t sfGlHeight(SfGlFrame *f, int32_t ground, SfGlVec *out);
+    inline void sfGlPos(SfGlFrame *f, SfGlVec *out)
+    {
+        out->vx = f->x;
+        out->vy = f->y;
+        out->vz = f->z;
+        out->vy = -out->vy;
+    }
+    inline int32_t sfGlHeight(SfGlFrame *f, int32_t ground, SfGlVec *out)
+    {
+        sfGlPos(f, out);
+        return out->vy - ground;
+    }
+
+    frames[0] = NULL;
+    frames[1] = NULL;
+    SfGlAccess(sfGlCam, 0, 1, 0);
+    frames[0] = sfGlCam->accessFrame;
+    SfGlAccess(sfGlCam, 0, 2, 0);
+    gobj = NULL;
+    frames[1] = sfGlCam->accessFrame;
+    for (i = 0; i < 2; i++) {
+        switch (i) {
+        case 0:
+            gobj = sfGlCtl.primary;
+            break;
+        case 1:
+            gobj = sfGlCtl.target;
+            break;
+        }
+        if (gobj == NULL) {
+            continue;
+        }
+        frame = gobj->anim->frame;
+        if (frame != frames[0] && frame != frames[1]) {
+            continue;
+        }
+        if (gobj->move == NULL || (uint8_t)(gobj->npcState - 1) >= 2) {
+            continue;
+        }
+        if (frame == frames[0]) {
+            SfGlLead(sfGlCtl.mode, &offset);
+        } else {
+            SfGlWatch(sfGlCtl.mode, &offset);
+        }
+        if (!SfGlCheck(6) && !SfGlCheck(7) && !SfGlCheck(8) &&
+            !(gobj != NULL && gobj->move != NULL && gobj->move->coll != NULL && *gobj->move->coll == 1) &&
+            gobj->move->tracksHeight) {
+            if (gobj == NULL || gobj->move == NULL || gobj->move->coll == NULL) {
+                height = sfGlHeight(frame, gobj->move->groundY, &pos);
+                if (height < 0xEA) {
+                    offset.vy = offset.vy - (height - 0x69);
+                }
+                if (sfGlCtl.mode == 5 && (gobj->health->state == 2 || (gobj->health->flags & 0x100000))) {
+                    offset.vy -= 0x20;
+                }
+            } else {
+                sfGlPos(frame, &pos);
+                height = pos.vy - SfGlRefY(gobj, 1);
+                if (i == 0 && sfGlCtl.mode == 0xC && sfGlCtl.submode != 9) {
+                    offset.vy -= 0x20;
+                } else if (height < 0xEA) {
+                    offset.vy = offset.vy - (height - 0x69);
+                }
+            }
+        }
+        if (frame == frames[0]) {
+            sfGlCam->leadOffset = offset;
+        } else {
+            sfGlCam->watchOffset = offset;
+        }
+    }
+}
+#endif
+
+/* 0x8001FCC4: GameCameraInit (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Game camera initialisation: clears the script-camera busy flag, initialises the camera (position and angle from a 32 B rodata initialiser, field of view rcos(0x19D)*192/rsin(0x19D), far plane 2400), clears the 600 B camera control block, seeds its two matrices from gEGSIdentityMatrix, installs the mode, view and joystick tables, resets the 13 mode slots, the five shakes and the four transition slots, and configures the camera's two move channels (215 and 827). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void GameCameraInit(void)
+{
+    typedef struct { int32_t vx, vy, vz, pad; } SfGiVec;
+    typedef struct { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfGiMatrix;
+    typedef struct { uint8_t pad00[4]; int32_t leadFrame; int32_t watchFrame; int32_t scriptType; int32_t primary; int32_t target; int32_t lead[3]; uint8_t pad24[4]; int32_t watch[3]; uint8_t pad34[4]; uint8_t cut; uint8_t pad39[3]; } SfGiMode;
+    typedef struct { uint8_t active; uint8_t pad01[67]; } SfGiShake;
+    typedef struct { int32_t mode; uint8_t pad04[16]; } SfGiSlot;
+    typedef struct {
+        void *primary; void *target; uint8_t pad08[8];
+        SfGiMatrix base; int32_t baseFlag; SfGiMatrix current;
+        int32_t action; int32_t mode; int32_t submode; int32_t modeMask; int32_t joystickMask;
+        int32_t joystickMode; int32_t joystickRequests;
+        void *views; SfGiMode *modes; void *modeData; void *modeJoystick; void *joystickModes;
+        uint8_t collision; uint8_t locked; uint8_t cut; uint8_t pad87[17];
+        void *scrimAnim; uint8_t pad9C[8]; void *shakeList; SfGiShake shakes[5];
+        uint8_t shakeSign[3]; uint8_t pad1FF;
+        int32_t transitionTime; void *slotList; SfGiSlot slots[4];
+    } SfGiCtl;
+    typedef struct { uint8_t pad000[3356]; int32_t moveX; uint8_t padD20[32]; uint8_t moveFlag; } SfGiCam;
+    extern SfGiCam *sfGiCam __asm__("gCamera");
+    extern int32_t sfGiBusy __asm__("SfScriptCamBusy");
+    extern SfGiCtl sfGiCtl __asm__("sf_game_camera_control");
+    extern SfGiMatrix sfGiIdentity __asm__("gEGSIdentityMatrix");
+    extern uint8_t SfGcData_80115D88[];
+    extern uint8_t SfGcData_80103B78[];
+    extern uint8_t SfGcData_80103C80[];
+    extern uint8_t SfGcData_80102F48[];
+    extern uint8_t SfGcData_801037D0[];
+    extern uint8_t SfGcData_80103ADC[];
+    extern uint8_t SfGcData_80103B10[];
+    extern uint8_t SfGcData_80103B44[];
+    extern int32_t SfGiCos(int32_t a) __asm__("rcos");
+    extern int32_t SfGiSin(int32_t a) __asm__("rsin");
+    extern void SfGiCameraInit(SfGiCam *cam, int32_t a, SfGiVec *pos, SfGiVec *angle, int32_t fov, void *info, int32_t b, int32_t far, void *c, void *d, int32_t e, int32_t f) __asm__("CameraInit");
+    extern void *SfGiMemset(void *p, int32_t v, uint32_t n) __asm__("memset");
+    extern void SfGiMoveInfo(SfGiCam *cam, int32_t a, int32_t b, int32_t c) __asm__("CameraAccessMoveInfo");
+    SfGiVec pos = { 0, 0x180, 0, 0 };
+    SfGiVec angle = { 0, 0x800, 0, 0 };
+    int32_t i;
+    int32_t j;
+    int32_t k;
+    int32_t none;
+    SfGiCam *cam;
+
+    sfGiBusy = 0;
+    SfGiCameraInit(sfGiCam, 0, &pos, &angle, SfGiCos(0x19D) * 192 / SfGiSin(0x19D), SfGcData_80115D88, 0, 2400,
+                   SfGcData_80103B78, SfGcData_80103C80, 0, 0);
+    SfGiMemset(&sfGiCtl, 0, sizeof(SfGiCtl));
+    sfGiCtl.base = sfGiIdentity;
+    sfGiCtl.baseFlag = 0;
+    sfGiCtl.current = sfGiIdentity;
+    sfGiCtl.mode = -1;
+    sfGiCtl.joystickMode = 5;
+    sfGiCtl.views = SfGcData_80102F48;
+    sfGiCtl.modes = (SfGiMode *)SfGcData_801037D0;
+    sfGiCtl.modeData = SfGcData_80103ADC;
+    sfGiCtl.modeJoystick = SfGcData_80103B10;
+    sfGiCtl.joystickModes = SfGcData_80103B44;
+    sfGiCtl.action = 0;
+    sfGiCtl.submode = 0;
+    sfGiCtl.modeMask = 0;
+    sfGiCtl.joystickMask = 0;
+    sfGiCtl.joystickRequests = 0;
+    sfGiCtl.collision = 1;
+    sfGiCtl.locked = 0;
+    sfGiCtl.cut = 1;
+    for (i = 0; i < 13; i++) {
+        sfGiCtl.modes[i].leadFrame = 0;
+        sfGiCtl.modes[i].watchFrame = 0;
+        sfGiCtl.modes[i].scriptType = 0;
+        sfGiCtl.modes[i].primary = 0;
+        sfGiCtl.modes[i].target = 0;
+        sfGiCtl.modes[i].lead[0] = 0;
+        sfGiCtl.modes[i].lead[1] = 0;
+        sfGiCtl.modes[i].lead[2] = 0;
+        sfGiCtl.modes[i].watch[0] = 0;
+        sfGiCtl.modes[i].watch[1] = 0;
+        sfGiCtl.modes[i].watch[2] = 0;
+        sfGiCtl.modes[i].cut = 0;
+    }
+    sfGiCtl.scrimAnim = NULL;
+    for (j = 4 * sizeof(SfGiShake); j >= 0; j -= sizeof(SfGiShake)) {
+        ((SfGiShake *)((uint8_t *)sfGiCtl.shakes + j))->active = 0;
+    }
+    sfGiCtl.shakeList = NULL;
+    sfGiCtl.shakeSign[0] = 1;
+    sfGiCtl.shakeSign[1] = 1;
+    sfGiCtl.shakeSign[2] = 1;
+    sfGiCtl.transitionTime = 0;
+    none = -1;
+    for (k = 3 * sizeof(SfGiSlot); k >= 0; k -= sizeof(SfGiSlot)) {
+        ((SfGiSlot *)((uint8_t *)sfGiCtl.slots + k))->mode = none;
+    }
+    sfGiCtl.slotList = NULL;
+    cam = sfGiCam;
+    cam->moveFlag = 1;
+    cam->moveX = 215;
+    SfGiMoveInfo(sfGiCam, 1, 8, 2);
+    cam = sfGiCam;
+    cam->moveFlag = 1;
+    cam->moveX = 827;
+    SfGiMoveInfo(sfGiCam, 1, 8, 3);
+}
+#endif
