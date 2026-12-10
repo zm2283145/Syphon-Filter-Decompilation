@@ -16150,3 +16150,89 @@ void sub_8002F804(void)
     }
 }
 #endif
+
+/* Retail 0x80017904, 56 bytes. Calls the existing game-over handler only while both message latches are clear. The function name remains authored.
+ * Reconstructed from US retail. */
+#ifdef SF_PS1_MATCHING
+void sub_80017904(void)
+{
+    extern uint8_t SfByte_80115CC8;
+    extern uint8_t SfByte_80115CC9;
+    extern void sub_80017890(void);
+    if (!SfByte_80115CC9 && !SfByte_80115CC8)
+        sub_80017890();
+}
+#endif
+
+/* Retail 0x8001793C, 52 bytes. Timer callback that disables menu input and forwards its argument to the existing restart request. The argument is forwarded unchanged and its original name is unknown.
+ * Reconstructed from US retail. */
+#ifdef SF_PS1_MATCHING
+void sub_8001793C(int32_t argument)
+{
+    extern void sub_80017844(int32_t argument);
+    JoystickDeactivateMenu(1);
+    sub_80017844(argument);
+}
+#endif
+
+/* Retail 0x80017970, 456 bytes. Prototype SIPHON.MAP names LevelMissionFailed. Records the appropriate objective-failure bit, handles XA interruption and level-specific failure speech, displays the message and queues the restart callback. Retail uses track 269 and 200-tick message and timer intervals.
+ * Reconstructed from US retail. MrSapps/UnfilteredSyphon (upstream 8950f27,
+ * used with the author's permission) supplied prototype orientation.
+ * Record fields are authored access views. Original allocation extents remain unknown. */
+#ifdef SF_PS1_MATCHING
+void LevelMissionFailed(int16_t reason, int32_t xa, uint8_t secondary)
+{
+    typedef struct SfMissionHealth { uint8_t pad00[8]; int16_t health; } SfMissionHealth;
+    typedef struct SfMissionPlayer { uint8_t pad00[24]; SfMissionHealth *health; } SfMissionPlayer;
+    typedef struct SfMissionObjectives { uint8_t pad00[20]; uint32_t secondary_failures; uint8_t pad18[8]; uint32_t primary_failures; } SfMissionObjectives;
+    extern SfMissionPlayer *sfMissionPlayer __asm__("gObjPlayer");
+    extern SfMissionObjectives *sfMissionObjectives __asm__("SfNpcObjectiveState");
+    extern uint8_t gMissionFailed __asm__("SfByte_80116B24");
+    extern uint8_t mMissionFailedMsgFlag __asm__("SfByte_80115CC8");
+    extern uint16_t sfMissionLevel __asm__("gSysInfo");
+    extern uint32_t sfMissionTick __asm__("gExeTick");
+    extern uint32_t mNextTickAllowMsgMissionFailed;
+    extern void SysStopXA(void);
+    extern void sfMissionPlayXA(int32_t track, int32_t entity, int32_t force) __asm__("SysPlayXA");
+    extern void StringObjectiveMsg(char *buffer, int16_t reason, uint8_t secondary, int32_t complete);
+    extern int32_t LevelMissionCtrMsg(char *message, int32_t ticks);
+    extern void sub_8001793C(int32_t argument);
+    char message[32];
+
+    if (sfMissionPlayer->health->health <= 0)
+        return;
+    if (!secondary) {
+        if (sfMissionObjectives) {
+            if (sfMissionObjectives->primary_failures & (1u << reason))
+                return;
+            sfMissionObjectives->primary_failures |= 1u << reason;
+        }
+    } else if (sfMissionObjectives) {
+        if (sfMissionObjectives->secondary_failures & (1u << reason))
+            return;
+        sfMissionObjectives->secondary_failures |= 1u << reason;
+    }
+    if (!gMissionFailed)
+        gMissionFailed = 1;
+    if (!mMissionFailedMsgFlag)
+        mMissionFailedMsgFlag = 1;
+    if (xa != -1) {
+        if ((uint8_t)SysSoundIsXAPlaying())
+            SysStopXA();
+        if (xa == -2) {
+            if (sfMissionLevel == 10 || sfMissionLevel == 11 || sfMissionLevel == 12 || sfMissionLevel == 13)
+                PlayerFailMission();
+            else
+                sfMissionPlayXA(269, 0, 1);
+        } else {
+            sfMissionPlayXA(xa, 0, 1);
+        }
+    }
+    StringObjectiveMsg(message, (int16_t)reason, secondary, 0);
+    if (sfMissionTick > mNextTickAllowMsgMissionFailed) {
+        mNextTickAllowMsgMissionFailed = sfMissionTick + LevelMissionCtrMsg(message, 200) + 16;
+        SetNextTickAllowMsgLongText(mNextTickAllowMsgMissionFailed);
+    }
+    SysExeTickQueueTimer((void *)(uintptr_t)sub_8001793C, 200, 0);
+}
+#endif

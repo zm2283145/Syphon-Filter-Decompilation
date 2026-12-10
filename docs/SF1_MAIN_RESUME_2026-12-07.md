@@ -7,8 +7,8 @@ hints, and no `volatile` on ordinary variables.
 
 ## Last published state
 
-- Last matching batch: round 70 (see "Resumed rounds"). Batch 29 was 270214a.
-- MAIN exact code: 460,440 / 817,844 B.
+- Last matching batch: round 71 (see "Resumed rounds"). Batch 29 was 270214a.
+- MAIN exact code: 461,004 / 817,844 B.
 - Batch integration appends to `src/recovered/demo_map_matches.c`. Routines that used
   MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation
   credit it in their comments and commit messages.
@@ -314,6 +314,8 @@ Check `origin/main` and the claims folder before taking any of these.
 - Round 69 adds sub_8002F5D8 (556 B), the aiming-mode entry helper. The explicit AIM_NONE state from the prototype source retains the original mode dispatch. Retail also loads the texture cache for weapon 13 and restores the player animation for modes outside 0 through 2. Function and local record names remain authored where original symbol names are unavailable. MAIN 459,860.
 
 - Round 70 adds sub_8002F804 (580 B), the companion aiming-mode exit helper. It preserves the original scalar and 16-byte camera-view saves, restores player animation and interface state, and re-enters the remaining mode. Absolute address loads for the block saves use the existing --absolute-la assembler behavior, while scalar stores remain GP-relative. MAIN 460,440.
+
+- Round 71 resolves the former 564-byte span at 0x80017904 into three exact routines: the 56-byte latch check, the 52-byte restart callback and LevelMissionFailed (456 B, prototype MAP name). The mission routine preserves the signed 16-bit reason, retail XA handling and 200-tick delayed restart. Its deadline global uses the prototype name mNextTickAllowMsgMissionFailed. Existing address aliases keep caller bindings. MAIN 461,004.
 
 ## Deferred header batch (do once, at a session end)
 

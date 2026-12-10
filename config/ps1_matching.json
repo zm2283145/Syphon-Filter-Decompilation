@@ -16176,6 +16176,41 @@
         "--absolute-externs=gCurrentWeapon,gCamera,gObjPlayer,gSniperCam,gInterfaceCurrentMode",
         "--absolute-la"
       ]
+    },
+    {
+      "name": "sub_80017904",
+      "address": "0x80017904",
+      "size": 56,
+      "target_sha256": "24bc233848d409b3141405e1d15f565b9501aa38616d4d10098aac61723224db",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_8001793C",
+      "address": "0x8001793C",
+      "size": 52,
+      "target_sha256": "fa06aa54bab73f914ee0d8e2baf91fda3ca432f191302d204834edb1fbbb762d",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "LevelMissionFailed",
+      "address": "0x80017970",
+      "size": 456,
+      "target_sha256": "6d12086f70757c75814f06a0c4621c1b088dc5aa7603fc253cb2a0199a35761a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gObjPlayer,gSysInfo,gExeTick"
+      ],
+      "prototype": "0x800175E8"
     }
   ],
   "external_functions": [
@@ -17756,7 +17791,8 @@
     },
     {
       "name": "sub_80017970",
-      "address": "0x80017970"
+      "address": "0x80017970",
+      "status": "Address alias for reconstructed LevelMissionFailed; preserves existing callers, no separate matching credit"
     },
     {
       "name": "sub_8005DE18",
@@ -18012,12 +18048,6 @@
       "address": "0x800950C4",
       "status": "unverified dependency",
       "identity_evidence": "Authored name; retail address binding only (match-main): called by sub_80096A30 when byte 56 stays set"
-    },
-    {
-      "name": "sub_8001793C",
-      "address": "0x8001793C",
-      "status": "unverified dependency",
-      "identity_evidence": "Authored name; retail address binding only (match-main): tick callback queued by sub_80017890"
     },
     {
       "name": "DamageRadius",
@@ -26477,6 +26507,14 @@
       "size": 4,
       "identity_evidence": "Authored name; overlay code outside the main text called by sub_8002AD54 for message 2, bound as a symbol",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "mNextTickAllowMsgMissionFailed",
+      "address": "0x801168C0",
+      "size": 4,
+      "prototype": "0x80110238",
+      "identity_evidence": "Prototype MAP variable name, paired with LevelMissionFailed deadline comparison and stores. Retail accesses a word at GP+3160. No Data matching credit.",
+      "inferred_type": "32-bit tick value accessed by the reviewed routine. Full original allocation extent unknown."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",
