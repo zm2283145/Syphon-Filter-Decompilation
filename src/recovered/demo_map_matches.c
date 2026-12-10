@@ -12037,3 +12037,355 @@ void InitBxv2(void *bxvArg, void *modelArg, int32_t pad, uint8_t raise)
 #undef model
 }
 #endif
+
+/* 0x8002E6F4: sub_8002E6F4 (prototype counterpart func_8002D328 (object.c, static), unnamed in both MAPs). Object explosion kick: when a two-part breakable object (main object plus its refId-linked part, message type 0x2C selecting which half was hit) blows up, copies the hit half's health to the other half and flags both, hides any fire on the main object, puts both halves in state 3 (sub_8002E390), spawns two ParticleExplosion bursts 0xC0 units either side of the object's forward axis, applies DamageExplosion from the attacker at the object position, hands the main object to MovementAddGobj, flags it, removes and ignores bullet holes on the main, part and linked objects, then adds a random entry from a static eight-entry {upward velocity, spin} table (retail rodata 0x80010F34) to its velocity and rotational velocity and posts message 10 subtype 4. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_8002E6F4(void *gobjArg, int16_t type, int32_t from)
+{
+    typedef struct { int32_t vx, vy, vz, pad; } SfOkVec;
+    typedef struct { int16_t m[3][3]; int16_t pad12; int32_t pos[3]; } SfOkFrame;
+    typedef struct { uint8_t pad00[12]; SfOkFrame *frame; } SfOkAnim;
+    typedef struct { uint8_t pad00[8]; int16_t health; } SfOkHealth;
+    typedef struct { uint8_t pad00[112]; int32_t vel[3]; uint8_t pad7C[116]; int32_t rotVel[3]; } SfOkMove;
+    typedef struct { uint8_t flags0; uint8_t pad01; int16_t id; int32_t state; SfOkAnim *anim; SfOkMove *move; uint8_t pad10[8]; SfOkHealth *healthInfo; } SfOkGobj;
+    typedef struct { uint8_t pad00[48]; int32_t refId; SfOkGobj *runtime; uint8_t pad38[20]; } SfOkInfo;
+    typedef struct { int32_t up; int32_t spin; } SfOkKick;
+    extern SfOkInfo *sfOkInfos __asm__("gameObjectsInfo");
+    extern SfOkVec sfOkExploDir __asm__("gExploDir");
+    extern SfOkGobj *SfOkObjectMatchToRefID(int32_t id, int32_t ref) __asm__("ObjectMatchToRefID");
+    extern void SfOkParticleFireHide(int32_t id) __asm__("ParticleFireHide");
+    extern void SfOkSetState(SfOkGobj *gobj, int32_t state) __asm__("sub_8002E390");
+    extern int32_t EGSMathFIXMul(int32_t a, int32_t b);
+    extern void SfOkParticleExplosion(int32_t id, SfOkVec *at, SfOkVec *dir, int32_t scale, int32_t flags) __asm__("ParticleExplosion");
+    extern void SfOkDamageExplosion(int32_t from, SfOkVec *pos, int32_t flags) __asm__("DamageExplosion");
+    extern void SfOkMovementAddGobj(SfOkGobj *gobj) __asm__("MovementAddGobj");
+    extern void SfOkRemoveHoles(SfOkGobj *gobj) __asm__("ObjectRemoveAndIgnoreBulletHoles");
+    extern int rand(void);
+    extern void SfOkSysPostMessage(int32_t msg, int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f, int32_t g) __asm__("SysPostMessage");
+    static const SfOkKick kicks[8] = {
+        { 0x1EB80, 0x8B000 }, { 0x1EB80, -0x8B000 }, { 0x33320, 0x57000 }, { 0x33320, -0x57000 },
+        { 0x33320, 0xAE000 }, { 0x33320, -0xAE000 }, { 0x33320, 0x105000 }, { 0x33320, -0x105000 },
+    };
+#define gobj ((SfOkGobj *)gobjArg)
+    SfOkVec v;
+    SfOkVec pos;
+    SfOkVec at;
+    SfOkVec dir;
+    SfOkGobj *main;
+    SfOkGobj *part;
+    int32_t i;
+    int16_t ref;
+
+    pos.vx = gobj->anim->frame->pos[0];
+    pos.vy = gobj->anim->frame->pos[1];
+    pos.vz = gobj->anim->frame->pos[2];
+    pos.vy = -pos.vy;
+    if (type == 0x2C) {
+        main = gobj;
+        part = SfOkObjectMatchToRefID(main->id, 0x38);
+        part->healthInfo->health = main->healthInfo->health;
+        part->flags0 |= 0x80;
+    } else {
+        part = gobj;
+        main = sfOkInfos[sfOkInfos[part->id].refId].runtime;
+        main->healthInfo->health = part->healthInfo->health;
+        main->flags0 |= 0x80;
+    }
+    if (main->state != 0)
+        SfOkParticleFireHide(main->id);
+    part->state = 3;
+    SfOkSetState(main, 3);
+    dir.vx = main->anim->frame->m[0][2];
+    dir.vy = main->anim->frame->m[1][2];
+    dir.vz = main->anim->frame->m[2][2];
+    dir.vy = -dir.vy;
+    v.vx = EGSMathFIXMul(dir.vx, 0xC0);
+    v.vy = EGSMathFIXMul(dir.vy, 0xC0);
+    v.vz = EGSMathFIXMul(dir.vz, 0xC0);
+    at.vx = pos.vx + v.vx;
+    at.vy = pos.vy + v.vy;
+    at.vz = pos.vz + v.vz;
+    SfOkParticleExplosion(-1, &at, &sfOkExploDir, 0x1000, 0);
+    at.vx = pos.vx - v.vx;
+    at.vy = pos.vy - v.vy;
+    at.vz = pos.vz - v.vz;
+    SfOkParticleExplosion(-1, &at, &sfOkExploDir, 0x1000, 0);
+    SfOkDamageExplosion(from, &pos, 0);
+    SfOkMovementAddGobj(main);
+    main->flags0 |= 8;
+    SfOkRemoveHoles(main);
+    SfOkRemoveHoles(part);
+    ref = sfOkInfos[main->id].refId;
+    if (ref != -1)
+        SfOkRemoveHoles(sfOkInfos[ref].runtime);
+    i = rand() & 7;
+    v.vz = 0;
+    v.vx = 0;
+    v.vy = kicks[i].up;
+    main->move->vel[0] += v.vx;
+    main->move->vel[1] += v.vy;
+    main->move->vel[2] += v.vz;
+    v.vx = 0;
+    v.vy = 0;
+    v.vz = kicks[i].spin;
+    main->move->rotVel[0] += v.vx;
+    main->move->rotVel[1] += v.vy;
+    main->move->rotVel[2] += v.vz;
+    SfOkSysPostMessage(10, 4, main->id, main->id, 0, 0, 0, 0);
+#undef gobj
+}
+#endif
+
+/* 0x80038AB4: sub_80038AB4 (prototype counterpart func_8003915C (joystick.c, static), unnamed in both MAPs). Joystick controller update: latches button A from the pad bit array, refreshes the pad state (sub_800357CC), clears the four stick outputs, converts the d-pad (and, when analog is present, both analog sticks) into the four direction sources, maps each source's X/Z bit masks onto the stick outputs (a source with both bits set claims both axes), normalises each stick and clamps its length to 0x1000, then runs the six per-controller update passes. Retail drops the prototype's button-B latch. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_80038AB4(void *joyArg, uint8_t *pad)
+{
+    typedef struct { int32_t vx, vy, vz, pad; } SfJpVec;
+    typedef struct { uint32_t xbits; uint32_t zbits; int32_t x; int32_t y; int32_t z; uint8_t pad14[8]; } SfJpDir;
+    typedef struct { SfJpVec dir; SfJpVec unit; int32_t len; int32_t srcX; int32_t srcZ; uint8_t pad2C[16]; } SfJpStick;
+    typedef struct { uint8_t pad00[20]; uint8_t downA; uint8_t pad15[3]; int32_t mode; int32_t bitA; uint8_t pad20[64]; SfJpDir *dirs; SfJpStick sticks[4]; } SfJpJoy;
+    extern void SfJp_sub_800357CC(void *joy, void *pad) __asm__("sub_800357CC");
+    extern void SfJp_sub_800358DC(void *src, int32_t flag, void *dst) __asm__("sub_800358DC");
+    extern void SfJp_sub_80035B24(void *joy) __asm__("sub_80035B24");
+    extern void SfJp_sub_80035C04(void *joy) __asm__("sub_80035C04");
+    extern void SfJp_EGSMath_VectorModulus(SfJpVec *v, int32_t *len) __asm__("EGSMath_VectorModulus");
+    extern void SfJp_GTEMath_VectorNormal(SfJpVec *v, SfJpVec *out) __asm__("GTEMath_VectorNormal");
+    extern void SfJp_sub_80035D58(void *joy) __asm__("sub_80035D58");
+    extern void SfJp_sub_80035F44(void *joy) __asm__("sub_80035F44");
+    extern void SfJp_sub_80038098(void *joy) __asm__("sub_80038098");
+    extern void SfJp_sub_800362C4(void *joy) __asm__("sub_800362C4");
+    extern void SfJp_sub_80036A1C(void *joy) __asm__("sub_80036A1C");
+    extern void SfJp_sub_800382B0(void *joy) __asm__("sub_800382B0");
+#define joy ((SfJpJoy *)joyArg)
+    SfJpDir *dirs = joy->dirs;
+    SfJpStick *sticks = joy->sticks;
+    int32_t i;
+    int32_t j;
+    uint32_t xbit;
+    uint32_t zbit;
+    uint8_t both;
+    auto inline uint8_t sfJpTest(uint8_t *bits, int32_t n);
+    auto inline uint32_t sfJpMask(uint8_t *bits, int32_t n);
+    inline uint8_t sfJpTest(uint8_t *bits, int32_t n)
+    {
+        uint32_t misalign = (uint32_t)bits & 3;
+        int32_t word;
+        int32_t bit;
+        if (misalign != 0) {
+            n += misalign * 8;
+            bits = (uint8_t *)((uint32_t)bits & ~3);
+        }
+        word = n >> 5;
+        bit = 1 << (n & 0x1F);
+        return (((uint32_t *)bits)[word] & bit) != 0;
+    }
+    inline uint32_t sfJpMask(uint8_t *bits, int32_t n)
+    {
+        uint32_t misalign = (uint32_t)bits & 3;
+        int32_t word;
+        int32_t bit;
+        if (misalign != 0) {
+            n += misalign * 8;
+            bits = (uint8_t *)((uint32_t)bits & ~3);
+        }
+        word = n >> 5;
+        bit = 1 << (n & 0x1F);
+        return ((uint32_t *)bits)[word] & bit;
+    }
+
+    joy->downA = sfJpTest(pad + 4, joy->bitA);
+    SfJp_sub_800357CC(joy, pad);
+    for (i = 0; i < 4; i++) {
+        sticks[i].dir.vx = 0;
+        sticks[i].dir.vy = 0;
+        sticks[i].dir.vz = 0;
+        sticks[i].srcZ = -1;
+        sticks[i].srcX = -1;
+    }
+    SfJp_sub_800358DC(pad + 0xC, 0, &dirs[2].x);
+    if (joy->mode == 1) {
+        dirs[3].x = 0x1000;
+    } else if (joy->mode == 2) {
+        dirs[3].x = -0x1000;
+    } else {
+        dirs[3].x = 0;
+    }
+    dirs[3].y = 0;
+    dirs[3].z = 0;
+    if (pad[2]) {
+        SfJp_sub_800358DC(pad + 0x1C, 1, &dirs[1].x);
+        SfJp_sub_800358DC(pad + 0x2C, 1, &dirs[0].x);
+    } else {
+        dirs[1].x = 0;
+        dirs[1].y = 0;
+        dirs[1].z = 0;
+        dirs[0].x = 0;
+        dirs[0].y = 0;
+        dirs[0].z = 0;
+    }
+    SfJp_sub_80035B24(joy);
+    SfJp_sub_80035C04(joy);
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 4; j++) {
+            xbit = sfJpMask((uint8_t *)&dirs[i].xbits, j);
+            zbit = sfJpMask((uint8_t *)&dirs[i].zbits, j);
+            both = 0;
+            if (xbit && zbit && (dirs[i].x != 0 || dirs[i].z != 0)) {
+                both = 1;
+            }
+            if (both || (xbit && dirs[i].x != 0)) {
+                sticks[j].dir.vx = dirs[i].x;
+                sticks[j].srcX = i;
+            }
+            if (both || (zbit && dirs[i].z != 0)) {
+                sticks[j].dir.vz = dirs[i].z;
+                sticks[j].srcZ = i;
+            }
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        SfJp_EGSMath_VectorModulus(&sticks[i].dir, &sticks[i].len);
+        if (sticks[i].len != 0) {
+            SfJp_GTEMath_VectorNormal(&sticks[i].dir, &sticks[i].unit);
+        } else {
+            sticks[i].unit.vx = 0;
+            sticks[i].unit.vy = 0;
+            sticks[i].unit.vz = 0;
+        }
+        if (sticks[i].len > 0x1000) {
+            sticks[i].dir = sticks[i].unit;
+        }
+    }
+    SfJp_sub_80035D58(joy);
+    SfJp_sub_80035F44(joy);
+    SfJp_sub_80038098(joy);
+    SfJp_sub_800362C4(joy);
+    SfJp_sub_80036A1C(joy);
+    SfJp_sub_800382B0(joy);
+#undef joy
+}
+#endif
+
+/* 0x80027E50: sub_80027E50 (prototype counterpart func_80029298 (cas.c, static), unnamed in both MAPs). CAS animation event callback: clears the event bit in the action's animation header, runs the start hook on animation start, walks the action's event list for a matching frame event (0x04xxxxxx) or end event, re-arms the next frame event (or the first, when the sequence's terminal entry for the current blend mode is -1) and calls the event handler; then, if the action occupies a pending queue slot whose done-event matches, marks that slot done, records its set/request/sub, and on animation start requests the sequence's next action and queues a deferred start record, requesting CAS action 0x5B (0x5A in the prototype). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_80027E50(int32_t unused, uint32_t event, void *infoArg)
+{
+    typedef struct { uint8_t pad00[4]; uint8_t setId; } SfCeSet;
+    typedef struct { int32_t id; int32_t action; uint8_t req0; uint8_t mode; uint8_t pad0A[2]; int32_t sub; SfCeSet *set; } SfCeInfo;
+    typedef struct { uint8_t pad00[9]; int8_t ends[3]; uint8_t pad0C[3]; uint8_t nextAction; void *onStart; uint8_t startMsg; } SfCeSeq;
+    typedef struct { uint8_t pad00[32]; uint32_t eventMask; uint8_t pad24[4]; int32_t unk28; } SfCeHA;
+    typedef struct { int32_t code; void (*fn)(int32_t id, int32_t set, int32_t i); } SfCeEvent;
+    typedef struct { uint8_t pad00[4]; uint32_t event; } SfCeDone;
+    typedef struct { uint8_t hasEvents; uint8_t pad01[19]; SfCeDone done; SfCeEvent *events; } SfCeAction;
+    typedef struct { int32_t id; uint8_t pad04[4]; uint8_t req0; uint8_t mode; uint8_t pad0A[2]; int32_t sub; SfCeSet *set; } SfCeDeferred;
+    typedef struct { uint8_t pad00[4]; int32_t action[3]; int32_t state[3]; int32_t set[3]; uint8_t req[3][2]; uint8_t pad2E[2]; int32_t sub[3]; uint8_t pad3C[40]; int16_t numDeferred; uint8_t pad66[2]; SfCeDeferred deferred[1]; } SfCeSlots;
+    typedef struct { uint8_t pad00[8]; SfCeSlots slots; } SfCeQueue;
+    typedef struct { uint8_t pad00[12]; SfCeQueue *queue; uint8_t pad10[4]; SfCeAction *actionTable; } SfCeCas;
+    typedef struct { uint8_t pad00[2]; int16_t id; uint8_t pad04[4]; void *anim; uint8_t pad0C[4]; SfCeCas *cas; } SfCeRt;
+    typedef struct { uint8_t pad00[52]; SfCeRt *runtime; uint8_t pad38[20]; } SfCeObjInfo;
+    extern SfCeObjInfo *sfCeInfos __asm__("gameObjectsInfo");
+    extern SfCeHA *SfCeGetHA(void *anim, int32_t action) __asm__("EGSDisplayGetHA");
+    extern void SfCeStart(SfCeRt *rt, int32_t action, int32_t flag) __asm__("sub_80028720");
+    extern SfCeSeq *SfCeGetSeq(SfCeSet *set, int32_t mode, int32_t sub) __asm__("CASGetAnimSequence");
+    extern void SfCeRequest(int32_t id, int32_t action) __asm__("CASRequestAction");
+#define info ((SfCeInfo *)infoArg)
+    int32_t slot;
+    SfCeRt *rt;
+    SfCeHA *ha;
+    SfCeSlots *t;
+    SfCeAction *action;
+    SfCeDone *done;
+    SfCeEvent *events;
+    SfCeSeq *seq;
+    int32_t i;
+    int32_t j;
+    int32_t hit;
+    uint8_t found;
+
+    rt = sfCeInfos[info->id].runtime;
+    ha = SfCeGetHA(rt->anim, info->action);
+    ha->eventMask &= ~event;
+    slot = -1;
+    t = &rt->cas->queue->slots;
+    action = rt->cas->actionTable;
+    if (action == NULL) {
+        return;
+    }
+    action = &action[info->action];
+    done = &action->done;
+    events = action->events;
+    if (action->hasEvents) {
+        if (event == 0x80000000) {
+            SfCeStart(rt, info->action, -1);
+        }
+        if (events != NULL) {
+            i = 0;
+            hit = -1;
+            found = 0;
+            if (events->code != -1) {
+                do {
+                    uint32_t kind = event & 0xFFFF0000;
+                    int32_t code = event & 0xFF;
+
+                    if ((event & 0xFFFF0000) == 0x04000000 && (event & 0xFF) == events[i].code) {
+                        found = 1;
+                        if (events[i + 1].code != -1) {
+                            hit = i + 1;
+                        } else {
+                            SfCeSeq *s = SfCeGetSeq(info->set, info->mode, info->sub);
+                            if ((ha->unk28 == 0x8000 && s->ends[0] == -1)
+                                || (ha->unk28 == 0x4000 && s->ends[1] == -1) || s->ends[2] == -1) {
+                                hit = 0;
+                            }
+                        }
+                        if (hit != -1) {
+                            uint32_t m = ha->eventMask & ~0xFF;
+                            int32_t c = events[hit].code | 0x04000000;
+                            ha->eventMask = m | c;
+                        }
+                    } else if ((event & 0xFFFF0000) == 0x80000000 && events[i].code == -1) {
+                        found = 1;
+                    }
+                    if (found) {
+                        events[i].fn(rt->id, info->set->setId, i);
+                        break;
+                    }
+                    i++;
+                } while (events[i].code != -1);
+            }
+        }
+    }
+    for (j = 0; j < 3; j++) {
+        if (t->action[j] != 0xFF && t->action[j] == info->action) {
+            slot = j;
+            break;
+        }
+    }
+    if (slot != -1 && t->state[slot] == 1 && (event & 0xFFFF0000) == done->event) {
+        t->state[slot] = 2;
+        t->set[slot] = info->set->setId;
+        t->req[slot][0] = info->req0;
+        t->req[slot][1] = info->mode;
+        t->sub[slot] = info->sub;
+        SfCeRequest(rt->id, 0x5B);
+    }
+    if (event == 0x80000000) {
+        seq = SfCeGetSeq(info->set, info->mode, info->sub);
+        if (seq->nextAction != 0) {
+            SfCeRequest(rt->id, seq->nextAction);
+        }
+        if (seq->onStart != NULL || seq->startMsg != 0) {
+            int32_t n = t->numDeferred;
+
+            t->deferred[n].id = info->id;
+            t->deferred[n].req0 = info->req0;
+            t->deferred[n].mode = info->mode;
+            t->deferred[n].sub = info->sub;
+            t->deferred[n].set = info->set;
+            t->numDeferred++;
+            SfCeRequest(rt->id, 0x5B);
+        }
+    }
+#undef info
+}
+#endif

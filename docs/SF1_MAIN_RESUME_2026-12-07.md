@@ -7,8 +7,8 @@ hints, and no `volatile` on ordinary variables.
 
 ## Last published state
 
-- Last matching batch: round 47 (see "Resumed rounds"). Batch 29 was 270214a.
-- MAIN exact code: 423,228 / 817,844 B.
+- Last matching batch: round 48 (see "Resumed rounds"). Batch 29 was 270214a.
+- MAIN exact code: 426,268 / 817,844 B.
 - Batch integration appends to `src/recovered/demo_map_matches.c`. Routines that used
   MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation
   credit it in their comments and commit messages.
@@ -158,6 +158,7 @@ hints, and no `volatile` on ordinary variables.
 - sub_8008836C drops the prototype's face flag-bit test and keeps its dead first `pos` copy
   (retail stores it too). InitBxv2 takes a fourth u8 argument: retail replaces the prototype's
   inner 666 case with an optional 160-unit raise of max Y and picks the Y axis when max Y is 166.
+- Round 48 added sub_8002E6F4 (object explosion kick, 1,028 B, with its 64 B {velocity, spin} rodata table), sub_80038AB4 (joystick controller update, 872 B) and sub_80027E50 (CAS animation event callback, 1,140 B); 3,040 B, all clean first-structure ports from UnfilteredSyphon counterparts.
 
 ## Parked (blockers recorded)
 
