@@ -11846,3 +11846,194 @@ int32_t HotboxCallback(void *eventArg)
 #undef event
 }
 #endif
+
+/* 0x8008836C: sub_8008836C (prototype counterpart func_80087088 (friendly.c, static), unnamed in both MAPs). Friendly ground probe: from the object's position plus its ride box offset (lowered by the box height) walks the animation face list, skips faces whose normal Y is at most 0x800, keeps faces with a vertex at or below 64 units above the probe, tests the probe against each such polygon (sub_80088290) and projects it onto the face along Y; the nearest hit no more than 63 units above becomes the floor (written to the move's floor Y and the out pointers). Returns 1. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_8008836C(void *gobjArg, uint8_t *found, void **face, int32_t *floorY, int32_t *dist)
+{
+    typedef struct { int32_t vx, vy, vz, pad; } SfFgVec;
+    typedef struct { int16_t x, y, z; } SfFgVert;
+    typedef struct { int32_t count; int32_t pad04; int16_t *normal; int32_t pad0C[2]; SfFgVert *verts[4]; } SfFgFace;
+    typedef struct SfFgFaceNode { int32_t pad00; struct SfFgFaceNode *next; SfFgFace face; } SfFgFaceNode;
+    typedef struct { int32_t count; SfFgVec v[4]; int32_t nx, ny, nz; int32_t pad50; } SfFgPoly;
+    typedef struct { uint8_t pad00[20]; int32_t height; uint8_t pad18[36]; int32_t ox, oy, oz; } SfFgBox;
+    typedef struct { uint8_t pad00[44]; SfFgBox *box; } SfFgRide;
+    typedef struct { SfFgVec pos; uint8_t pad10[252]; SfFgVec prev; uint8_t pad11C[16]; int32_t floorY; uint8_t pad130[112]; SfFgRide *ride; } SfFgMove;
+    typedef struct { uint8_t pad00[40]; SfFgFaceNode *faces; } SfFgAnim;
+    typedef struct { uint8_t pad00[8]; SfFgAnim *anim; SfFgMove *move; } SfFgGobj;
+    extern void sub_80088290(SfFgVec *pos, SfFgPoly *poly, uint8_t *near);
+    extern void EGSGeometryINT_PointProjectOnFacePlaneAlongY(SfFgVec *pos, SfFgPoly *poly, uint8_t *hit, int32_t *y);
+#define gobj ((SfFgGobj *)gobjArg)
+    SfFgVec pos;
+    SfFgPoly poly;
+    uint8_t near;
+    uint8_t hit;
+    int32_t y;
+    SfFgFaceNode *f;
+    SfFgFace *cf;
+    int32_t top;
+    int32_t d;
+    int32_t i;
+    SfFgPoly *pp;
+
+    f = gobj->anim->faces;
+    pos = gobj->move->prev;
+    pos.vy -= 9;
+    pos = gobj->move->pos;
+    pos.vx += gobj->move->ride->box->ox;
+    pos.vy += gobj->move->ride->box->oy;
+    pos.vz += gobj->move->ride->box->oz;
+    pos.vy -= gobj->move->ride->box->height;
+    gobj->move->floorY = 0x80000001;
+    top = pos.vy + 0x40;
+    *found = 0;
+    *face = NULL;
+    *dist = 0x7FFFFFFF;
+    for (; f != NULL; f = f->next) {
+        cf = &f->face;
+        if (cf->normal[1] <= 0x800)
+            continue;
+        switch (cf->count) {
+        case 3:
+            near = 0;
+            if (!(top < cf->verts[0]->y && top < cf->verts[1]->y && top < cf->verts[2]->y))
+                near = 1;
+            break;
+        case 4:
+            near = 0;
+            if (!(top < cf->verts[0]->y && top < cf->verts[1]->y && top < cf->verts[2]->y &&
+                  top < cf->verts[3]->y))
+                near = 1;
+            break;
+        default:
+            near = 0;
+            for (i = 0; i < cf->count; i++) {
+                if (top >= cf->verts[i]->y) {
+                    near = 1;
+                    break;
+                }
+            }
+            break;
+        }
+        if (near) {
+            poly.count = cf->count;
+            for (i = 0; i < poly.count; i++) {
+                (&poly.v[i])->vx = cf->verts[i]->x;
+                (&poly.v[i])->vy = cf->verts[i]->y;
+                (&poly.v[i])->vz = cf->verts[i]->z;
+            }
+            pp = &poly;
+            sub_80088290(&pos, pp, &near);
+            if (near) {
+                EGSGeometryINT_PointProjectOnFacePlaneAlongY(&pos, pp, &hit, &y);
+                d = pos.vy - y;
+                if (hit && d >= -0x3F && d < *dist) {
+                    gobj->move->floorY = y;
+                    *found = 1;
+                    *face = cf;
+                    *floorY = y;
+                    *dist = d;
+                }
+            }
+        }
+    }
+    return 1;
+#undef gobj
+}
+#endif
+
+/* 0x80076630: InitBxv2 (prototype SIPHON.MAP name InitBxv2 (cobj.c), at the aligned position). Builds an eight-vertex bounding box from a model's min/max bounds. A positive pad grows every axis; a negative pad grows only the smallest axis (optionally raising max Y by 160 first, and choosing Y when max Y is 166). A zero or 666 pad keeps the bounds and stores a radius (half or all of the largest extent, plus 160) in vertex 0's spare field. Sets the box flags to 0x80 and clears the trailing word. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void InitBxv2(void *bxvArg, void *modelArg, int32_t pad, uint8_t raise)
+{
+    typedef struct { int32_t vx, vy, vz, pad; } SfBxVec;
+    typedef struct { SfBxVec min; SfBxVec max; } SfBxBounds;
+    typedef struct { int32_t vx, vy, vz; } SfBxSize;
+    typedef struct { int16_t vx, vy, vz, pad; } SfBxVert;
+    typedef struct { int32_t unk00; SfBxVert verts[8]; int32_t unk44; } SfBxBxv;
+#define bxv ((SfBxBxv *)bxvArg)
+#define model ((SfBxBounds *)modelArg)
+    SfBxBounds b;
+    SfBxSize size;
+    SfBxVert *v = bxv->verts;
+    int32_t small;
+    uint8_t all;
+    int32_t m;
+
+    b = *model;
+    small = 0;
+    if (pad != 0 && pad != 666) {
+        all = pad > 0;
+        if (!all) {
+            size.vx = b.max.vx - b.min.vx;
+            size.vy = b.max.vy - b.min.vy;
+            size.vz = b.max.vz - b.min.vz;
+            pad = -pad;
+            if (raise)
+                b.max.vy += 0xA0;
+            if (b.max.vy == 166) {
+                small = size.vy;
+            } else {
+                m = size.vy;
+                if (size.vz < m)
+                    m = size.vz;
+                small = size.vx;
+                if (m < size.vx)
+                    small = m;
+            }
+        }
+        if (all || small == size.vx) {
+            b.max.vx += pad;
+            b.min.vx -= pad;
+        }
+        if (all || small == size.vy) {
+            b.max.vy += pad;
+            b.min.vy -= pad;
+        }
+        if (all || small == size.vz) {
+            b.max.vz += pad;
+            b.min.vz -= pad;
+        }
+    } else {
+        size.vx = b.max.vx - b.min.vx;
+        size.vy = b.max.vy - b.min.vy;
+        size.vz = b.max.vz - b.min.vz;
+        if (size.vy >= size.vz ? size.vx < size.vy : size.vx < size.vz)
+            small = size.vy < size.vz ? size.vz : size.vy;
+        else
+            small = size.vx;
+        if (pad == 0)
+            v[0].pad = (small >> 1) + 0xA0;
+        else
+            v[0].pad = small + 0xA0;
+    }
+    bxv->unk00 = 0x80;
+    bxv->unk44 = 0;
+    v[4].vx = b.min.vx;
+    v[4].vy = b.min.vy;
+    v[4].vz = b.min.vz;
+    v[5].vx = b.max.vx;
+    v[5].vy = b.min.vy;
+    v[5].vz = b.min.vz;
+    v[6].vx = b.min.vx;
+    v[6].vy = b.min.vy;
+    v[6].vz = b.max.vz;
+    v[7].vx = b.max.vx;
+    v[7].vy = b.min.vy;
+    v[7].vz = b.max.vz;
+    v[0].vx = b.min.vx;
+    v[0].vy = b.max.vy;
+    v[0].vz = b.min.vz;
+    v[1].vx = b.max.vx;
+    v[1].vy = b.max.vy;
+    v[1].vz = b.min.vz;
+    v[2].vx = b.min.vx;
+    v[2].vy = b.max.vy;
+    v[2].vz = b.max.vz;
+    v[3].vx = b.max.vx;
+    v[3].vy = b.max.vy;
+    v[3].vz = b.max.vz;
+#undef bxv
+#undef model
+}
+#endif

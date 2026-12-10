@@ -7,8 +7,8 @@ hints, and no `volatile` on ordinary variables.
 
 ## Last published state
 
-- Last matching batch: round 46 (see "Resumed rounds"). Batch 29 was 270214a.
-- MAIN exact code: 421,336 / 817,844 B.
+- Last matching batch: round 47 (see "Resumed rounds"). Batch 29 was 270214a.
+- MAIN exact code: 423,228 / 817,844 B.
 - Batch integration appends to `src/recovered/demo_map_matches.c`. Routines that used
   MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation
   credit it in their comments and commit messages.
@@ -151,6 +151,13 @@ hints, and no `volatile` on ordinary variables.
   the box as SysPostMessage's fifth argument; its globals are absolute (`--absolute-externs`)
   through `__asm__` aliases. The batch adds gElectricFenceFlag (0x80116A3C) and the external
   GameCameraSetModeFixed (0x8001CC64).
+
+- Round 47 added sub_8008836C (friendly ground probe, prototype friendly.c func_80087088) and
+  InitBxv2 (0x80076630, converted from a callee binding; its host stand-in moved to
+  tools/host_compat/main_b_calls.c): 2 routines, 1,892 B. MAIN exact code is 423,228 / 817,844 B.
+- sub_8008836C drops the prototype's face flag-bit test and keeps its dead first `pos` copy
+  (retail stores it too). InitBxv2 takes a fourth u8 argument: retail replaces the prototype's
+  inner 666 case with an optional 160-unit raise of max Y and picks the Y axis when max Y is 166.
 
 ## Parked (blockers recorded)
 

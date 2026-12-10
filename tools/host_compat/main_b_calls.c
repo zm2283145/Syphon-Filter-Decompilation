@@ -1202,3 +1202,13 @@ int32_t MovementGobjUpdatePosition(uint8_t *gobj, int32_t first, int32_t second)
     args[2] = (uint32_t)second;
     return (int32_t)sf_draft_call(0x80048F3Cu, 3u, args);
 }
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+void InitBxv2(void *box, uint8_t *faces, int32_t damage, uint32_t flags)
+{
+    uint32_t args[4];
+    args[0] = (uint32_t)(uintptr_t)box;
+    args[1] = (uint32_t)(uintptr_t)faces;
+    args[2] = (uint32_t)damage;
+    args[3] = flags;
+    (void)sf_draft_call(0x80076630u, 4u, args);
+}

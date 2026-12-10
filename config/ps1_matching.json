@@ -15515,6 +15515,30 @@
         "--dont-force-G0",
         "--absolute-externs=gameObjectsInfo,gPlayerOffset,gLevelReady,gSysInfo,gObjPlayer,gPlayerOnFireFlag,gElectricFenceFlag,gSystemTick"
       ]
+    },
+    {
+      "name": "sub_8008836C",
+      "address": "0x8008836C",
+      "size": 1028,
+      "prototype": "0x80087088",
+      "target_sha256": "74547dccd248b28927f3e9f91d21cb6f5b742b5cfd666e1bcba10a81d4a24746",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "InitBxv2",
+      "address": "0x80076630",
+      "size": 864,
+      "prototype": "0x80075FB0",
+      "target_sha256": "5f70286b69d0b0992e6bcb94d7483af82b7bbf686c088b94156c4d3140df6af3",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -16920,11 +16944,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "InitBxv2",
-      "address": "0x80076630",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "LOSRotBoxV",
       "address": "0x80077278",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -17718,6 +17737,10 @@
     {
       "name": "GameCameraSetModeFixed",
       "address": "0x8001CC64"
+    },
+    {
+      "name": "EGSGeometryINT_PointProjectOnFacePlaneAlongY",
+      "address": "0x800E1E64"
     }
   ],
   "global_pointer": "0x80115C68",
