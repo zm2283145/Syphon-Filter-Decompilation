@@ -7,8 +7,8 @@ hints, and no `volatile` on ordinary variables.
 
 ## Last published state
 
-- Last matching batch: round 51 (see "Resumed rounds"). Batch 29 was 270214a.
-- MAIN exact code: 430,988 / 817,844 B.
+- Last matching batch: round 52 (see "Resumed rounds"). Batch 29 was 270214a.
+- MAIN exact code: 432,900 / 817,844 B.
 - Batch integration appends to `src/recovered/demo_map_matches.c`. Routines that used
   MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation
   credit it in their comments and commit messages.
@@ -161,7 +161,8 @@ hints, and no `volatile` on ordinary variables.
 - Round 48 added sub_8002E6F4 (object explosion kick, 1,028 B, with its 64 B {velocity, spin} rodata table), sub_80038AB4 (joystick controller update, 872 B) and sub_80027E50 (CAS animation event callback, 1,140 B); 3,040 B, all clean first-structure ports from UnfilteredSyphon counterparts.
 - Round 49 added GameCameraUpdateLeadAndWatchOffsets (0x8001D5AC, 888 B) and GameCameraInit (0x8001FCC4, 1,084 B, 32 B rodata initialiser), reconstructed with UnfilteredSyphon orientation (1,972 B).
 - Round 50: sub_80088770 (0x80088770, 860 B; friendly ground snap, prototype counterpart func_800874C0) reconstructed from US retail with MrSapps/UnfilteredSyphon as orientation.
-- Round 51: sub_80029048 (cas.c func_8002A4A0 counterpart, CAS layered sequence start, 1,888 B); retail checks the player via gPlayerOffset and installs sub_80027E50 as the event handler. MAIN 430,988.
+- Round 51: sub_80029048 (cas.c func_8002A4A0 counterpart, CAS layered sequence start, 1,888 B); retail checks the player via gPlayerOffset and installs sub_80027E50 as the event handler. MAIN 432,900.
+- Round 52: sub_80044008 (interface.c func_80044AC0 counterpart, sniffer/infrared targeting overlay step, 1,912 B); retail adds an early interface-mode return, cue songs and a below-zero close path. New data global SfSnifferSpareStrings (0x8010DEB0, 12 B). MAIN 432,900.
 
 ## Parked (blockers recorded)
 

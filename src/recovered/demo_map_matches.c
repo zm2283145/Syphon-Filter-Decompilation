@@ -12870,3 +12870,150 @@ void sub_80029048(void *rtArg, void *set, uint8_t *req, int32_t sub)
 #undef rt
 }
 #endif
+
+/* 0x80044008: sub_80044008 (prototype counterpart func_80044AC0 (interface.c), unnamed in both MAPs). Sniffer/infrared targeting overlay step: returns whether the interface mode is 5 when the zoom level (gMultiTextures word 78) is negative and the cursor lines are already linked; otherwise steps the level through sub_80040B50 and, on change, opens or closes the spare text window (three strings from SfSnifferSpareStrings), switches infrared, radar colours and the cue song when entering level 0 or leaving below it, adding or removing the 28 cursor lines, then lays out the cross-hair, bracket and corner lines in SfTargetCursorPolys for the new level; returns 1. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+uint8_t sub_80044008(uint8_t active)
+{
+    typedef struct SfCursorLine { uint32_t tag; uint32_t w4; uint32_t w8; uint32_t w12; uint32_t xy0; uint32_t xy1; } SfCursorLine;
+    extern long gMultiTextures[];
+    extern SfCursorLine SfTargetCursorPolys[];
+    extern char *SfSnifferSpareStrings[];
+    extern uint8_t gSpareTextWindow;
+    extern int32_t SfInterfaceMode;
+    extern void *gInterfaceWindow;
+    extern SfInfraredPacket **sfIfCamera __asm__("gCamera");
+    extern uint8_t sub_80040B50(uint8_t up, long *value);
+    extern void SysPlaySong(int32_t song, int32_t channel, int32_t first, int32_t second);
+    extern void TextRemoveWindowNow(uint8_t index);
+    extern uint16_t TextAddString(uint8_t window, char *text, int32_t time, int32_t flags);
+    extern void InterfaceRadarSetColors(uint32_t a, uint32_t b, uint32_t c);
+    extern int32_t EGSDisplayBuildLineF(uint32_t a1, int32_t a2, int32_t a3, int32_t a4);
+#define SF_MIN(a, b) ((a) < (b) ? (a) : (b))
+#define XY(x, y) (((x) & 0xFFFF) | ((y) << 16))
+    long *level;
+    int32_t lvl, i, y, x, bx, by, by2, ox, oy, ix, iy;
+    inline int32_t sfMax(int32_t a, int32_t b) { return a < b ? b : a; }
+
+    if (gMultiTextures[78] < 0 && SfTargetCursorPolys[0].tag != 0) {
+        return SfInterfaceMode == 5;
+    }
+    level = &gMultiTextures[78];
+    if (!sub_80040B50(active, level)) {
+        return 0;
+    }
+    lvl = *level;
+    if (!active) {
+        if (gSpareTextWindow != 0xFF) {
+            SysPlaySong(2, 36, 0, 0);
+            TextRemoveWindowNow(gSpareTextWindow);
+            gSpareTextWindow = 0xFF;
+        }
+    } else if (lvl >= 9 && gSpareTextWindow == 0xFF) {
+        gSpareTextWindow = TextAddWindow(-132, 36, 100, 100);
+        TextSetWindowMini(gSpareTextWindow, 1);
+        TextSetWindowColor(gSpareTextWindow, 0x7F, 0x52, 0x27);
+        TextSetWindowJustification(gSpareTextWindow, 1);
+        TextAddString(gSpareTextWindow, SfSnifferSpareStrings[0], 45, 0);
+        TextAddString(gSpareTextWindow, SfSnifferSpareStrings[1], 45, 0);
+        TextAddString(gSpareTextWindow, SfSnifferSpareStrings[2], 30, 0);
+    }
+    if (lvl == 0 && active) {
+        EGSDisplayInfraredOn(*sfIfCamera, 1);
+        InterfaceRadarSetColors(0x1E5080, 0x4DAEFF, 0x20D0D0);
+        SysPlaySong(2, 35, 0, 0);
+        for (i = 0; i < 28; i++) {
+            EGSDisplayBuildLineF((uint32_t)&SfTargetCursorPolys[i], 0x4DAEFF, 0, 0);
+            EGSDisplayAddPoly((SfDisplayView *)gInterfaceWindow, (uint32_t *)&SfTargetCursorPolys[i]);
+        }
+        SfTargetCursorPolys[0].xy0 = XY(0, 120);
+        SfTargetCursorPolys[1].xy0 = XY(0, -120);
+        SfTargetCursorPolys[6].xy0 = XY(192, 0);
+        SfTargetCursorPolys[7].xy0 = XY(-192, 0);
+    } else if (lvl < 0 && !active) {
+        EGSDisplayInfraredOff(*sfIfCamera);
+        InterfaceRadarSetColors(0x503028, 0xE77E6B, 0xD0D0D0);
+        for (i = 0; i < 28; i++) {
+            EGSDisplayDeletePoly((SfDisplayView *)gInterfaceWindow, (uint32_t *)&SfTargetCursorPolys[i]);
+        }
+    }
+
+    y = sfMax(120 - lvl * 10, 26);
+    SfTargetCursorPolys[0].xy1 = XY(0, y);
+    SfTargetCursorPolys[1].xy1 = XY(0, -y);
+    SfTargetCursorPolys[2].xy0 = XY(-42, y);
+    SfTargetCursorPolys[2].xy1 = XY(42, y);
+    SfTargetCursorPolys[3].xy0 = XY(-42, -y);
+    SfTargetCursorPolys[3].xy1 = XY(42, -y);
+    SfTargetCursorPolys[4].xy0 = XY(-42, y);
+    SfTargetCursorPolys[4].xy1 = XY(-42, y + 8);
+    SfTargetCursorPolys[5].xy0 = XY(-42, y + 8);
+    SfTargetCursorPolys[5].xy1 = XY(-32, y + 8);
+
+    x = sfMax(192 - lvl * 16, 36);
+    SfTargetCursorPolys[6].xy1 = XY(x, 0);
+    SfTargetCursorPolys[7].xy1 = XY(-x, 0);
+    SfTargetCursorPolys[8].xy0 = XY(x, 10);
+    SfTargetCursorPolys[8].xy1 = XY(x, -10);
+    SfTargetCursorPolys[9].xy0 = XY(-x, 10);
+    SfTargetCursorPolys[9].xy1 = XY(-x, -10);
+
+    bx = lvl * 58 / 12 - 29;
+    if (bx < 0) {
+        bx = 0;
+    }
+    by = lvl * 40 / 12 - 20;
+    if (by < 0) {
+        by = 0;
+    }
+    by2 = by - 7;
+    if (bx != 0 || by != 0) {
+        SfTargetCursorPolys[10].xy0 = XY(-bx, -by2);
+        SfTargetCursorPolys[10].xy1 = SfTargetCursorPolys[11].xy0 = XY(-bx, -by);
+        SfTargetCursorPolys[11].xy1 = SfTargetCursorPolys[12].xy0 = XY(bx, -by);
+        SfTargetCursorPolys[12].xy1 = SfTargetCursorPolys[13].xy0 = XY(bx, by);
+        SfTargetCursorPolys[13].xy1 = SfTargetCursorPolys[14].xy0 = XY(-bx, by);
+        SfTargetCursorPolys[14].xy1 = XY(-bx, by2);
+        SfTargetCursorPolys[15].xy0 = XY(bx, -by2);
+        SfTargetCursorPolys[15].xy1 = SfTargetCursorPolys[16].xy0 = XY(bx, -by);
+        SfTargetCursorPolys[16].xy1 = SfTargetCursorPolys[17].xy0 = XY(-bx, -by);
+        SfTargetCursorPolys[17].xy1 = SfTargetCursorPolys[18].xy0 = XY(-bx, by);
+        SfTargetCursorPolys[18].xy1 = SfTargetCursorPolys[19].xy0 = XY(bx, by);
+        SfTargetCursorPolys[19].xy1 = XY(bx, by2);
+    } else {
+        SfTargetCursorPolys[10].xy0 = SfTargetCursorPolys[10].xy1 = SfTargetCursorPolys[11].xy0 =
+        SfTargetCursorPolys[11].xy1 = SfTargetCursorPolys[12].xy0 = SfTargetCursorPolys[12].xy1 =
+        SfTargetCursorPolys[13].xy0 = SfTargetCursorPolys[13].xy1 = SfTargetCursorPolys[14].xy0 =
+        SfTargetCursorPolys[14].xy1 = SfTargetCursorPolys[15].xy0 = SfTargetCursorPolys[15].xy1 =
+        SfTargetCursorPolys[16].xy0 = SfTargetCursorPolys[16].xy1 = SfTargetCursorPolys[17].xy0 =
+        SfTargetCursorPolys[17].xy1 = SfTargetCursorPolys[18].xy0 = SfTargetCursorPolys[18].xy1 =
+        SfTargetCursorPolys[19].xy0 = SfTargetCursorPolys[19].xy1 = 0x04000400;
+    }
+
+    ox = lvl * 11;
+    oy = lvl * 41 / 12;
+    ix = ox - SF_MIN(lvl * 32 / 12, 16);
+    if (ox - SF_MIN(lvl * 32 / 12, 16) < 0) {
+        ix = 0;
+    }
+    iy = oy - SF_MIN(lvl * 16 / 12, 8);
+    if (oy - SF_MIN(lvl * 16 / 12, 8) < 0) {
+        iy = 0;
+    }
+    SfTargetCursorPolys[20].xy0 = SfTargetCursorPolys[21].xy0 = XY(-ox, -oy);
+    SfTargetCursorPolys[20].xy1 = XY(-ox, -iy);
+    SfTargetCursorPolys[21].xy1 = XY(-ix, -oy);
+    SfTargetCursorPolys[22].xy0 = SfTargetCursorPolys[23].xy0 = XY(ox, -oy);
+    SfTargetCursorPolys[22].xy1 = XY(ox, -iy);
+    SfTargetCursorPolys[23].xy1 = XY(ix, -oy);
+    SfTargetCursorPolys[24].xy0 = SfTargetCursorPolys[25].xy0 = XY(ox, oy);
+    SfTargetCursorPolys[24].xy1 = XY(ox, iy);
+    SfTargetCursorPolys[25].xy1 = XY(ix, oy);
+    SfTargetCursorPolys[26].xy0 = SfTargetCursorPolys[27].xy0 = XY(-ox, oy);
+    SfTargetCursorPolys[26].xy1 = XY(-ox, iy);
+    SfTargetCursorPolys[27].xy1 = XY(-ix, oy);
+    return 1;
+#undef XY
+#undef SF_MIN
+}
+#endif

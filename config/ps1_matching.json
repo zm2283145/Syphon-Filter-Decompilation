@@ -15637,6 +15637,19 @@
         "--dont-force-G0",
         "--absolute-externs=gPlayerOffset"
       ]
+    },
+    {
+      "name": "sub_80044008",
+      "address": "0x80044008",
+      "size": 1912,
+      "prototype": "0x80044AC0",
+      "target_sha256": "ff761c65c786e8080ced5d723951c1937bba0bd9a19d8d38f320ead5e39ea1af",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gCamera"
+      ]
     }
   ],
   "external_functions": [
@@ -25752,6 +25765,14 @@
       "address": "0x80103B44",
       "size": 4,
       "identity_evidence": "Address taken by GameCameraInit (retail 0x8001FCC4); authored placeholder name, extent unknown",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfSnifferSpareStrings",
+      "address": "0x8010DEB0",
+      "size": 12,
+      "access_width": 4,
+      "identity_evidence": "Three string pointers read by sub_80044008 (retail 0x80044008) for the spare text window; authored placeholder name, prototype counterpart gStringSnifferSpareText and its two follow-on strings",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],
