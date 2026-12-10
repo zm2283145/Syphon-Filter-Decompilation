@@ -1,7 +1,7 @@
 {
  "version": "SCES_019.12_MAIN",
  "executable_sha256": "9328d77fb8deb83e0c9995fa27932f1928d460dd64c91df11e351545018c9957",
- "verified_us_commit": "1458c662f01eda4b069e8bc8dccefaf43cdf87c0",
+ "verified_us_commit": "8cca7420a6caf96559f702c7c20f3fc04ae40135",
  "functions": [
   {
    "name": "ReverbOn",
@@ -3616,6 +3616,60 @@
    ],
    "source_path": "src/recovered/demo_map_matches.c",
    "us_address": "0x80048B0C"
+  },
+  {
+   "name": "sub_800284C8",
+   "address": "0x80028D80",
+   "size": 600,
+   "target_sha256": "79571f3cdedb7a0d615fe5537bcfad285d75b3bd668d7e324a8c3b8531efd806",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "source_path": "src/recovered/demo_map_matches.c",
+   "us_address": "0x800284C8"
+  },
+  {
+   "name": "sub_8008A0AC",
+   "address": "0x8008A934",
+   "size": 624,
+   "target_sha256": "2024bc6fc2e3f3b8a00fc20e70c7fe0ae2946b0a0fef0709686b92efd66eb853",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "source_path": "src/recovered/demo_map_matches.c",
+   "us_address": "0x8008A0AC"
+  },
+  {
+   "name": "SavePlayerPreserve",
+   "address": "0x80092BD0",
+   "size": 252,
+   "target_sha256": "6748ed469b2d016f12916ce5dacec53f6776c4aef0d8c70f28e86dfd4c2d2ef7",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gObjPlayer,gCurrentWeapon,gWeaponsAvailable,gWeaponState,gExeTick,gSysInfo,SfSaveGameState,mLevelData"
+   ],
+   "source_path": "src/recovered/demo_map_matches.c",
+   "us_address": "0x80092590"
+  },
+  {
+   "name": "SavePlayerRestore",
+   "address": "0x80092CCC",
+   "size": 380,
+   "target_sha256": "23fcd8fd9cf8d997100e6153a10cf5c1e1b8d50b54d60ce3bb6650800e66a528",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gObjPlayer,gCurrentWeapon,gWeaponsAvailable,gWeaponState,gameObjectsInfo,gPlayerOffset,gWeaponInfo,SfSaveGameState"
+   ],
+   "source_path": "src/recovered/demo_map_matches.c",
+   "us_address": "0x8009268C"
   }
  ],
  "external_functions": [
@@ -4146,6 +4200,42 @@
   {
    "name": "strlen",
    "address": "0x800ED194"
+  },
+  {
+   "name": "CASGetAnimSequence",
+   "address": "0x80028B7C"
+  },
+  {
+   "name": "sub_800356CC",
+   "address": "0x80035F84"
+  },
+  {
+   "name": "sub_80087E74",
+   "address": "0x800886FC"
+  },
+  {
+   "name": "sub_800924D0",
+   "address": "0x80092B10"
+  },
+  {
+   "name": "PlayerCASInit",
+   "address": "0x80023ACC"
+  },
+  {
+   "name": "WeaponReplace",
+   "address": "0x80046568"
+  },
+  {
+   "name": "WeaponSelect",
+   "address": "0x80046788"
+  },
+  {
+   "name": "sub_80040294",
+   "address": "0x80040C64"
+  },
+  {
+   "name": "sub_800923F8",
+   "address": "0x80092A38"
   }
  ],
  "global_symbols": [
@@ -5150,8 +5240,36 @@
    "address": "0x80116B94",
    "size": 1,
    "access_width": 1
+  },
+  {
+   "name": "mLevelData",
+   "address": "0x80121FCC",
+   "size": 4
+  },
+  {
+   "name": "SfSaveGameState",
+   "address": "0x801220D0",
+   "size": 4
+  },
+  {
+   "name": "gWeaponsAvailable",
+   "address": "0x80116874",
+   "size": 8,
+   "access_width": 4
+  },
+  {
+   "name": "gWeaponState",
+   "address": "0x8012F898",
+   "size": 128,
+   "access_width": 4
+  },
+  {
+   "name": "gSysInfo",
+   "address": "0x80131450",
+   "size": 2,
+   "access_width": 2
   }
  ],
- "verified_functions": 354,
- "verified_bytes": 35856
+ "verified_functions": 358,
+ "verified_bytes": 37712
 }

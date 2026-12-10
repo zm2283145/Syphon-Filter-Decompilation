@@ -339,6 +339,13 @@ additional build. The empty-text binding begins with a verified zero byte in
 each executable. Its full allocation extent remains unknown and receives no
 Data credit. Each build gains two routines and 1,176 code bytes.
 
-After this transfer US 1.1 has 367 verified routines / 38,392 code bytes,
-Japan has 359 / 36,156, PAL English has 355 / 35,952, and PAL French, German,
-Italian and Spanish each have 354 / 35,856. These are per-build totals.
+The next transfer reproduces the animation-set flag helper, collision-edge
+wall helper, SavePlayerPreserve and SavePlayerRestore in every additional
+build. Each has the same code size as its reviewed US implementation, with
+that build's own callee and global bindings. The two save routines retain
+their original prototype MAP names and their separate retail boundaries.
+Each build gains four routines and 1,856 code bytes.
+
+After these transfers US 1.1 has 371 verified routines / 40,248 code bytes,
+Japan has 363 / 38,012, PAL English has 359 / 37,808, and PAL French, German,
+Italian and Spanish each have 358 / 37,712. These are per-build totals.
