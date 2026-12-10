@@ -16112,6 +16112,19 @@
         "--dont-force-G0",
         "--absolute-externs=SfScrimState,mPMI"
       ]
+    },
+    {
+      "name": "sub_8008CD00",
+      "address": "0x8008CD00",
+      "size": 228,
+      "prototype": "0x8008B12C",
+      "target_sha256": "2b57b09baaf46999eeaad6cf674672d054f3cff88ca731f6d7cdc2025db3efc0",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfHalf_80121764,SfByte_8012179C"
+      ]
     }
   ],
   "external_functions": [
@@ -17853,12 +17866,6 @@
     {
       "name": "sub_80040548",
       "address": "0x80040548"
-    },
-    {
-      "name": "sub_8008CD00",
-      "address": "0x8008CD00",
-      "status": "unverified dependency",
-      "identity_evidence": "PickupObjectTake calls; shows a taken-pickup message (prototype counterpart iPickupObjectTakenMsg)"
     },
     {
       "name": "sub_8002DE00",

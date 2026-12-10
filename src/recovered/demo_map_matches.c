@@ -15859,3 +15859,34 @@ void sub_80022120(void)
     }
 }
 #endif
+
+/* Retail 0x8008CD00, 228 bytes. Prototype MAP counterpart iPickupObjectTakenMsg at 0x8008B12C. Keep the address name used by existing callers. Reuses an active pickup message when its byte checksum agrees, extends its duration, and replaces it otherwise. The original returns before the separate prologue at 0x8008CDE4. Array names are authored address views. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_8008CD00(char *message, int32_t index)
+{
+    extern uint16_t SfHalf_80121764[];
+    extern uint8_t SfByte_8012179C[];
+    extern int32_t TextIsStringShowing(uint16_t handle);
+    extern void sub_80086540(uint16_t handle, int32_t duration);
+    extern void TextRemoveString(uint16_t handle);
+    extern uint16_t TextStatusMessage(char *text, int32_t mode);
+    extern uint32_t strlen(const char *text);
+    uint8_t show;
+
+    if (TextIsStringShowing(SfHalf_80121764[index])) {
+        if (SfByte_8012179C[index] == (uint8_t)TextComputeChecksum((const uint8_t *)message)) {
+            sub_80086540(SfHalf_80121764[index], strlen(message) * 2 + 24);
+            show = 0;
+        } else {
+            TextRemoveString(SfHalf_80121764[index]);
+            show = 1;
+        }
+    } else {
+        show = 1;
+    }
+    if (show) {
+        SfHalf_80121764[index] = TextStatusMessage(message, 0);
+        SfByte_8012179C[index] = TextComputeChecksum((const uint8_t *)message);
+    }
+}
+#endif
