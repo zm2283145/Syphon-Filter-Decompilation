@@ -1,7 +1,7 @@
 {
  "version": "SCES_019.12_MAIN",
  "executable_sha256": "9328d77fb8deb83e0c9995fa27932f1928d460dd64c91df11e351545018c9957",
- "verified_us_commit": "3d50504784380404db688dd716a46bc4b1630dab",
+ "verified_us_commit": "a5f3cf54fc7121696b7d99e7a3dba676537231ed",
  "functions": [
   {
    "name": "ReverbOn",
@@ -3782,6 +3782,20 @@
    ],
    "source_path": "src/recovered/demo_map_matches.c",
    "us_address": "0x80093540"
+  },
+  {
+   "name": "sub_80030FA4",
+   "address": "0x8003185C",
+   "size": 760,
+   "target_sha256": "b6ed66e6d8e5b11faf1829a34a941be95d4368f8b1b86cef93aa4f30f5a88332",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gPlayerOffset,gameObjectsInfo,gameObjectsModelInfo,gExeTick,gSysInfo,gLevData,SfByte_801168D0,SfByte_801168D1"
+   ],
+   "source_path": "src/recovered/demo_map_matches.c",
+   "us_address": "0x80030FA4"
   }
  ],
  "external_functions": [
@@ -5507,8 +5521,26 @@
    "name": "mShadowTexture",
    "address": "0x8013C958",
    "size": 4
+  },
+  {
+   "name": "gLevData",
+   "address": "0x80117238",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "SfByte_801168D0",
+   "address": "0x801170A8",
+   "size": 1,
+   "access_width": 1
+  },
+  {
+   "name": "SfByte_801168D1",
+   "address": "0x801170A9",
+   "size": 1,
+   "access_width": 1
   }
  ],
- "verified_functions": 366,
- "verified_bytes": 40312
+ "verified_functions": 367,
+ "verified_bytes": 41072
 }

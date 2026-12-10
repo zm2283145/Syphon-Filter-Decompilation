@@ -1,7 +1,7 @@
 {
  "version": "SLPS_022.16_MAIN",
  "executable_sha256": "779c18903711f46795734a33f658ff517ae48eac6197d29ced4c9e703bb155d2",
- "verified_us_commit": "3d50504784380404db688dd716a46bc4b1630dab",
+ "verified_us_commit": "a5f3cf54fc7121696b7d99e7a3dba676537231ed",
  "functions": [
   {
    "name": "ReverbOn",
@@ -3828,6 +3828,33 @@
    ],
    "source_path": "src/recovered/demo_map_matches.c",
    "us_address": "0x80093540"
+  },
+  {
+   "name": "sub_80083B1C",
+   "address": "0x80084178",
+   "size": 732,
+   "target_sha256": "3abc57cb3f0bf76bea5db6d2cf1fb3dca06bff84ad7cd8b353e87c2c38a43577",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "source_path": "src/recovered/demo_map_matches.c",
+   "us_address": "0x80083B1C"
+  },
+  {
+   "name": "sub_80030FA4",
+   "address": "0x80031530",
+   "size": 760,
+   "target_sha256": "c5e753c9c296c08071d3b78400c7e7fc3fafc8b478b0a823122caddabebb0195",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gPlayerOffset,gameObjectsInfo,gameObjectsModelInfo,gExeTick,gSysInfo,gLevData,SfByte_801168D0,SfByte_801168D1"
+   ],
+   "source_path": "src/recovered/demo_map_matches.c",
+   "us_address": "0x80030FA4"
   }
  ],
  "external_functions": [
@@ -4422,6 +4449,14 @@
   {
    "name": "rand",
    "address": "0x800ED104"
+  },
+  {
+   "name": "sub_80083800",
+   "address": "0x80083E5C"
+  },
+  {
+   "name": "sub_8008398C",
+   "address": "0x80083FE8"
   }
  ],
  "global_symbols": [
@@ -5553,8 +5588,26 @@
    "name": "mShadowTexture",
    "address": "0x8013C868",
    "size": 4
+  },
+  {
+   "name": "gLevData",
+   "address": "0x801171A0",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "SfByte_801168D0",
+   "address": "0x80117010",
+   "size": 1,
+   "access_width": 1
+  },
+  {
+   "name": "SfByte_801168D1",
+   "address": "0x80117011",
+   "size": 1,
+   "access_width": 1
   }
  ],
- "verified_functions": 371,
- "verified_bytes": 40612
+ "verified_functions": 373,
+ "verified_bytes": 42104
 }

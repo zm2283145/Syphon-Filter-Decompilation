@@ -382,6 +382,17 @@ complete original allocations remain unknown and receive no Data credit.
 All 2,581 registered regional routines were relinked and verified, including
 one newly compiled routine per build using the checked object cache.
 
-After these transfers US 1.1 has 379 verified routines / 42,848 code bytes,
-Japan has 371 / 40,612, PAL English has 367 / 40,408, and PAL French, German,
-Italian and Spanish each have 366 / 40,312. These are per-build totals.
+The retail targeting movement-penalty update at US 0x80030FA4 (round 79)
+reproduces all 760 code bytes in every additional build, including its
+weighted timing transition and signed 16-bit movement clamp. The 732-byte
+screen-segment clipping coordinator at US 0x80083B1C (round 78) also matches
+in US 1.1 and Japan. The scan found no unique identical instruction-shape
+candidate for that coordinator in PAL; no PAL credit is added for it.
+Both routines keep authored address names where original MAP identities
+are absent. These nine added entries receive code credit only.
+
+All 2,590 registered regional routines were relinked and verified against
+their own executable, and each genuine objdiff report was regenerated and
+verified. US 1.1 has 381 verified routines / 44,340 code bytes, Japan has
+373 / 42,104, PAL English has 368 / 41,168, and PAL French, German, Italian
+and Spanish each have 367 / 41,072. These are per-build totals.
