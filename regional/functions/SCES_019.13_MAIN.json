@@ -1,7 +1,7 @@
 {
  "version": "SCES_019.13_MAIN",
  "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
- "verified_us_commit": "02911bd847a32397bc9f1c7dc51d36af22aeef58",
+ "verified_us_commit": "94e37e35e07790f54342009697f10cbc73b31555",
  "functions": [
   {
    "name": "ReverbOn",
@@ -3836,6 +3836,20 @@
    ],
    "source_path": "src/recovered/demo_map_matches.c",
    "us_address": "0x8002DEB8"
+  },
+  {
+   "name": "sub_8007DFD4",
+   "address": "0x8007E934",
+   "size": 832,
+   "target_sha256": "5c8e57588a9bd2c90c2762adba1dc9757465c10d3cec74f31c3ac6f39cc4dffd",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gameObjectsInfo"
+   ],
+   "source_path": "src/recovered/demo_map_matches.c",
+   "us_address": "0x8007DFD4"
   }
  ],
  "external_functions": [
@@ -5615,6 +5629,6 @@
    "access_width": 4
   }
  ],
- "verified_functions": 370,
- "verified_bytes": 42696
+ "verified_functions": 371,
+ "verified_bytes": 43528
 }

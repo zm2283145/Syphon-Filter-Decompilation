@@ -404,8 +404,15 @@ build-specific callee/global bindings, and the original signed message id.
 The electronic destruction routine uses its prototype MAP name; the second
 routine retains an authored address name. No new Data credit is added.
 
-All 2,611 registered regional routines were relinked and verified against
+The animation aim-mode selector at US 0x8007DFD4 (round 82) reproduces all
+832 code bytes in every additional build. Each uses its own object-info table
+binding and retains the weapon-class fallback, action-8 exclusions, pose
+classification and final flag restriction. The original MAP name is unknown;
+the address name and authored access views remain explicit, with no new Data
+credit.
+
+All 2,618 registered regional routines were relinked and verified against
 their own executable, and each genuine objdiff report was regenerated and
-verified. US 1.1 has 384 verified routines / 45,964 code bytes, Japan has
-376 / 43,728, PAL English has 371 / 42,792, and PAL French, German, Italian
-and Spanish each have 370 / 42,696. These are per-build totals.
+verified. US 1.1 has 385 verified routines / 46,796 code bytes, Japan has
+377 / 44,560, PAL English has 372 / 43,624, and PAL French, German, Italian
+and Spanish each have 371 / 43,528. These are per-build totals.
