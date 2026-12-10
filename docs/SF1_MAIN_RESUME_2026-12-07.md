@@ -7,8 +7,8 @@ hints, and no `volatile` on ordinary variables.
 
 ## Last published state
 
-- Last matching batch: round 72 (see "Resumed rounds"). Batch 29 was 270214a.
-- MAIN exact code: 462,180 / 817,844 B.
+- Last matching batch: round 73 (see "Resumed rounds"). Batch 29 was 270214a.
+- MAIN exact code: 464,036 / 817,844 B.
 - Batch integration appends to `src/recovered/demo_map_matches.c`. Routines that used
   MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation
   credit it in their comments and commit messages.
@@ -318,6 +318,8 @@ Check `origin/main` and the claims folder before taking any of these.
 - Round 71 resolves the former 564-byte span at 0x80017904 into three exact routines: the 56-byte latch check, the 52-byte restart callback and LevelMissionFailed (456 B, prototype MAP name). The mission routine preserves the signed 16-bit reason, retail XA handling and 200-tick delayed restart. Its deadline global uses the prototype name mNextTickAllowMsgMissionFailed. Existing address aliases keep caller bindings. MAIN 461,004.
 
 - Round 72 adds sub_8008C10C (588 B), the extracted use-message helper used by PickupAddUseMsg and UseMsgUpdate4FlashlightChange. It preserves the locked/use callbacks, flashlight conditions, default-text fallback and text-handle assignment. The prototype has the same logic within PickupAddUseMsg. The empty-text prefix has an authored address binding with no Data credit. The batch also adds sub_80048B0C (588 B), the animated-character height helper, with the retail bone exclusions and four-word fallback copies. The SF2 prototype MAP names the related helper iMovementGobjUpdateCollisionLowestFrame (0x800643E0). Its instructions confirm the animation gating, bone-height role and halfword bounds output. SF1's original helper name is unknown. Both helpers add 1,176 B. MAIN 462,180.
+
+- Round 73 adds sub_800284C8 (600 B), corresponding to the unnamed prototype cas.c helper at 0x80029920. It applies sequence action flags or set defaults, copies the optional model header and handles the request-state flag reset. sub_8008A0AC (624 B) constructs collision walls from collected edges and preserves retail's selectable 384/64 height. Its counterpart is the unnamed prototype friendly.c helper at 0x80088BAC. Original helper names remain unknown. The batch also splits the former 632-byte span at 0x80092590 into SavePlayerPreserve (252 B, prototype MAP 0x80090418) and SavePlayerRestore (380 B, prototype MAP 0x8009058C). Preserve clamps retail health, saves the inventory and tick, and invokes the no-argument SOL helper on a level change. Restore preserves retail weapon/CAS and interface refreshes. All four routines use authored access views and add no Data credit. MAIN 464,036.
 
 ## Deferred header batch (do once, at a session end)
 

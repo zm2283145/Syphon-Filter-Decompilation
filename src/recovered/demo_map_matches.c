@@ -16357,3 +16357,219 @@ int32_t sub_80048B0C(void *argument)
     return 1;
 }
 #endif
+
+/* Retail 0x800284C8, 600 bytes. Enters an animation set by applying
+ * each selected sequence action's set/clear flags, falling back to the set's
+ * flags when no action applies, and copying the optional model header.
+ * A state-1 request also clears the pending 0x100000 flag. Corresponds to
+ * the unnamed prototype helper at 0x80029920 in cas.c. The retail function
+ * name and minimum record access views are authored; complete extents of
+ * object, state and animation records remain unknown.
+ * Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27,
+ * used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_800284C8(void *object, void *set, uint8_t *request, int32_t sub)
+{
+    typedef struct SfEnterModel { int32_t words[8]; } SfEnterModel;
+    typedef struct SfEnterAnim { uint8_t pad00[16]; SfEnterModel *model; } SfEnterAnim;
+    typedef struct SfEnterAction { uint32_t events, set_flags, clear_flags, other[5]; } SfEnterAction;
+    typedef struct SfEnterSlots { int32_t current, action[3], state[3]; } SfEnterSlots;
+    typedef struct SfEnterQueue { uint8_t pad00[8]; SfEnterSlots slots; } SfEnterQueue;
+    typedef struct SfEnterCas { uint32_t flags; uint8_t pad04[8]; SfEnterQueue *queue; void *sets; SfEnterAction *actions; } SfEnterCas;
+    typedef struct SfEnterObject { uint8_t pad00[8]; SfEnterAnim *anim; uint8_t pad0c[4]; SfEnterCas *cas; } SfEnterObject;
+    typedef struct SfEnterSet { uint8_t pad00[16]; uint32_t set_flags, clear_flags; uint8_t pad18[12]; SfEnterModel *model; } SfEnterSet;
+    typedef struct SfEnterSequence { uint8_t pad00[6]; uint8_t actions[3]; } SfEnterSequence;
+    extern SfEnterSequence *sfEnterSequence(SfEnterSet *, int32_t, int32_t) __asm__("CASGetAnimSequence");
+    SfEnterSlots *slots;
+    SfEnterSequence *sequence;
+    SfEnterAction *action;
+    uint8_t applied;
+
+    slots = &((SfEnterObject *)object)->cas->queue->slots;
+    action = ((SfEnterObject *)object)->cas->actions;
+    applied = 0;
+    if (action != 0 && slots->current != -1 && slots->state[slots->current] == 2) {
+        sequence = sfEnterSequence((SfEnterSet *)set, request[1], sub);
+        if (sequence->actions[0] != 255) {
+            action = &((SfEnterObject *)object)->cas->actions[sequence->actions[0]];
+            applied = 1;
+            ((SfEnterObject *)object)->cas->flags |= action->set_flags;
+            ((SfEnterObject *)object)->cas->flags &= ~action->clear_flags;
+        }
+        if (sequence->actions[1] != 255) {
+            action = &((SfEnterObject *)object)->cas->actions[sequence->actions[1]];
+            applied = 1;
+            ((SfEnterObject *)object)->cas->flags |= action->set_flags;
+            ((SfEnterObject *)object)->cas->flags &= ~action->clear_flags;
+        }
+        if (sequence->actions[2] != 255) {
+            action = &((SfEnterObject *)object)->cas->actions[sequence->actions[2]];
+            applied = 1;
+            ((SfEnterObject *)object)->cas->flags |= action->set_flags;
+            ((SfEnterObject *)object)->cas->flags &= ~action->clear_flags;
+        }
+    }
+    if (!applied) {
+        ((SfEnterObject *)object)->cas->flags |= ((SfEnterSet *)set)->set_flags;
+        ((SfEnterObject *)object)->cas->flags &= ~((SfEnterSet *)set)->clear_flags;
+    }
+    if (((SfEnterSet *)set)->model != 0)
+        *((SfEnterObject *)object)->anim->model = *((SfEnterSet *)set)->model;
+    if (request[0] == 1 && (((SfEnterObject *)object)->cas->flags & 0x100000))
+        ((SfEnterObject *)object)->cas->flags &= ~0x100000;
+}
+#endif
+
+/* Retail 0x8008A0AC, 624 bytes. Builds four-vertex collision walls
+ * from collected edges, offsetting each endpoint eight fixed-point units
+ * along its normal. Retail selects a 384- or 64-unit wall height from the
+ * third argument. Corresponds to prototype friendly.c's unnamed 0x80088BAC
+ * helper, whose height is always 64. The collector's retail count and face
+ * array are at +36/+40. The 84-byte polygon follows the prototype access
+ * layout, including its unknown final word; no independent Data credit.
+ * Original helper and local field names remain unknown.
+ * Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27,
+ * used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_8008A0AC(void *object, void *collector, uint8_t high)
+{
+    typedef struct SfEdgeVector { int32_t x, y, z, pad; } SfEdgeVector;
+    typedef struct SfEdgeFace { SfEdgeVector a, b, unknown20, normal; } SfEdgeFace;
+    typedef struct SfEdgeCollector { uint8_t pad00[36]; int32_t count; SfEdgeFace *faces[16]; } SfEdgeCollector;
+    typedef struct SfEdgePolygon { int32_t count; SfEdgeVector vertices[4]; int32_t nx, ny, nz, unknown50; } SfEdgePolygon;
+    extern uint8_t sub_800356CC(void *object);
+    extern void sub_80087E74(uint8_t *, uint8_t *, uint8_t);
+    SfEdgePolygon polygon;
+    SfEdgeVector a, b, normal, offset;
+    SfEdgeFace **edges;
+    int32_t i, count;
+
+    if (sub_800356CC(object)) {
+        count = ((SfEdgeCollector *)collector)->count;
+        polygon.count = 4;
+        edges = ((SfEdgeCollector *)collector)->faces;
+        for (i = 0; i < count; i++) {
+            a = edges[i]->a;
+            b = edges[i]->b;
+            normal = edges[i]->normal;
+            offset.x = EGSMathFIXMul(normal.x, 8);
+            offset.y = EGSMathFIXMul(normal.y, 8);
+            offset.z = EGSMathFIXMul(normal.z, 8);
+            a.x += offset.x;
+            a.y += offset.y;
+            a.z += offset.z;
+            b.x += offset.x;
+            b.y += offset.y;
+            b.z += offset.z;
+            polygon.vertices[0] = b;
+            polygon.vertices[1] = a;
+            polygon.vertices[2] = a;
+            polygon.vertices[3] = b;
+            polygon.vertices[2].y += high ? 384 : 64;
+            polygon.vertices[3].y += high ? 384 : 64;
+            polygon.nx = -normal.x;
+            polygon.ny = -normal.y;
+            polygon.nz = -normal.z;
+            sub_80087E74(object, (uint8_t *)&polygon, 0);
+        }
+    }
+}
+#endif
+
+/* Retail 0x80092590, 252 bytes. SavePlayerPreserve (prototype SIPHON.MAP
+ * at 0x80090418, save.c). Retail clamps health to ten, saves health, armor,
+ * weapon availability and all 26 four-byte inventory slots, and records the
+ * current tick. On a level change it updates the saved level and invokes the
+ * no-argument SOL snapshot helper. That helper reads the saved level itself;
+ * the live argument-register value in its caller is incidental to the store.
+ * Access views and local names are authored; no Data matching credit.
+ * Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27,
+ * used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t SavePlayerPreserve(void)
+{
+    typedef struct SfPreserveSlot { uint8_t bytes[4]; } SfPreserveSlot;
+    typedef struct SfPreserveHealth { uint8_t pad00[6]; uint16_t armor; int16_t health; } SfPreserveHealth;
+    typedef struct SfPreserveObject { uint8_t pad00[24]; SfPreserveHealth *health; } SfPreserveObject;
+    typedef struct SfPreserveState { int32_t weapon; uint32_t available; SfPreserveSlot slots[26]; uint8_t pad70[32]; uint32_t tick; uint8_t pad94[32]; uint16_t health, armor; } SfPreserveState;
+    extern SfPreserveObject *sfPreservePlayer __asm__("gObjPlayer");
+    extern SfPreserveState sfPreserveState __asm__("SfSaveGameState");
+    extern SfPreserveSlot sfPreserveSlots[] __asm__("gWeaponState");
+    extern uint8_t sfPreserveLevel[] __asm__("mLevelData");
+    extern int16_t sfPreserveCurrentLevel __asm__("gSysInfo");
+    extern uint32_t sfPreserveTick __asm__("gExeTick");
+    extern void sfPreserveInitLevel(void) __asm__("sub_800924D0");
+    extern int32_t sfPreserveWeapon __asm__("gCurrentWeapon");
+    extern uint32_t sfPreserveAvailable __asm__("gWeaponsAvailable");
+    int32_t i;
+
+    if (sfPreservePlayer->health->health < 10)
+        sfPreservePlayer->health->health = 10;
+    sfPreserveState.health = sfPreservePlayer->health->health;
+    sfPreserveState.armor = sfPreservePlayer->health->armor;
+    sfPreserveState.weapon = sfPreserveWeapon;
+    sfPreserveState.available = sfPreserveAvailable;
+    for (i = 0; i < 26; i++)
+        sfPreserveState.slots[i] = sfPreserveSlots[i];
+    sfPreserveState.tick = sfPreserveTick;
+    if (sfPreserveLevel[0] != sfPreserveCurrentLevel) {
+        sfPreserveLevel[0] = sfPreserveCurrentLevel;
+        sfPreserveInitLevel();
+    }
+    return 1;
+}
+#endif
+
+/* Retail 0x8009268C, 380 bytes. SavePlayerRestore (prototype SIPHON.MAP
+ * at 0x8009058C, save.c). Restores saved health, armor, availability and all
+ * 26 inventory slots, then reselects the weapon and rebuilds player CAS state.
+ * Retail additionally restores the saved-weapon view through sub_800923F8.
+ * The linked object's weapon byte and kind bitfield retain the original
+ * fallback selection. Record fields are authored minimum access views.
+ * This true function start follows SavePlayerPreserve's return and delay
+ * slot, splitting the former combined 632-byte inventory span.
+ * Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27,
+ * used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t SavePlayerRestore(void)
+{
+    typedef struct SfRestoreSlot { uint8_t bytes[4]; } SfRestoreSlot;
+    typedef struct SfRestoreHealth { uint8_t pad00[6]; uint16_t armor, health; } SfRestoreHealth;
+    typedef struct SfRestoreObject { int16_t flags, id; uint8_t pad04[20]; SfRestoreHealth *health; } SfRestoreObject;
+    typedef struct SfRestoreState { int32_t weapon; uint32_t available; SfRestoreSlot slots[26]; uint8_t pad70[68]; uint16_t health, armor; } SfRestoreState;
+    typedef union SfRestoreWeaponBits { uint8_t weapon; struct { uint32_t weapon : 8, unknown : 4, kind : 2, rest : 18; } bits; } SfRestoreWeaponBits;
+    typedef struct SfRestoreInfo { uint8_t pad00[36]; SfRestoreWeaponBits weapon; uint8_t pad28[36]; } SfRestoreInfo;
+    typedef struct SfRestoreWeapon { uint8_t pad00[12]; uint32_t type : 3, cas : 3, rest : 26; uint8_t pad10[16]; } SfRestoreWeapon;
+    extern SfRestoreObject *sfRestorePlayer __asm__("gObjPlayer");
+    extern SfRestoreState sfRestoreState __asm__("SfSaveGameState");
+    extern SfRestoreSlot sfRestoreSlots[] __asm__("gWeaponState");
+    extern SfRestoreInfo *sfRestoreInfo __asm__("gameObjectsInfo");
+    extern SfRestoreWeapon sfRestoreWeapons[] __asm__("gWeaponInfo");
+    extern uint32_t sfRestoreAvailable __asm__("gWeaponsAvailable");
+    extern int32_t sfRestoreWeapon __asm__("gCurrentWeapon");
+    extern int32_t sfRestorePlayerOffset __asm__("gPlayerOffset");
+    extern void sfRestoreSelect(SfRestoreObject *, int32_t, int32_t) __asm__("WeaponSelect");
+    extern void sfRestoreReplace(SfRestoreObject *) __asm__("WeaponReplace");
+    extern void sfRestoreCas(SfRestoreObject *, int32_t) __asm__("PlayerCASInit");
+    extern void sub_800923F8(int32_t weapon);
+    extern void sub_80040294(void);
+    int32_t i;
+
+    sfRestorePlayer->health->health = sfRestoreState.health;
+    sfRestorePlayer->health->armor = sfRestoreState.armor;
+    sfRestoreAvailable = sfRestoreState.available;
+    for (i = 0; i < 26; i++)
+        sfRestoreSlots[i] = sfRestoreState.slots[i];
+    sfRestoreSelect(sfRestorePlayer, sfRestoreState.weapon, 1);
+    sfRestoreReplace(sfRestorePlayer);
+    sfRestoreCas(sfRestorePlayer,
+        sfRestoreWeapons[sfRestorePlayer->id != sfRestorePlayerOffset
+            ? (sfRestoreInfo[sfRestorePlayer->id].weapon.weapon
+                ?: (sfRestoreInfo[sfRestorePlayer->id].weapon.bits.kind == 1 ? 19
+                    : sfRestoreInfo[sfRestorePlayer->id].weapon.bits.kind == 2 ? 20 : 0))
+            : sfRestoreWeapon].cas);
+    sub_800923F8(sfRestoreState.weapon);
+    sub_80040294();
+    return 1;
+}
+#endif

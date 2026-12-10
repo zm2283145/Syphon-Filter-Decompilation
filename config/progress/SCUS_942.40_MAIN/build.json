@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "f1169ddc5495eb3f1669ab155ef76d49a2cd78908c9d22643f3fac5051d555f1",
+  "source_digest": "c0ad93db44b0d281769975ef7c162f643032acf22927e5bd5d8ae74956447950",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -22949,12 +22949,74 @@
       "compiled_size": 588,
       "compiled_sha256": "b38bed94638ca582d0e0e9b13de478b3e2d05da1cfa0817b0773f7dfb95340fe",
       "exact": true
+    },
+    {
+      "name": "sub_800284C8",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800284C8",
+      "target_size": 600,
+      "compiled_size": 600,
+      "compiled_sha256": "2beb35f7723343a13c33958e13ea1f7563cc22176996052ee7f060ee71b7b6a0",
+      "exact": true
+    },
+    {
+      "name": "sub_8008A0AC",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8008A0AC",
+      "target_size": 624,
+      "compiled_size": 624,
+      "compiled_sha256": "bd8cebf78d67429f32c933e5704ef3e9063d6b980883579f3ef2297719a28825",
+      "exact": true
+    },
+    {
+      "name": "SavePlayerPreserve",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gObjPlayer,gCurrentWeapon,gWeaponsAvailable,gWeaponState,gExeTick,gSysInfo,SfSaveGameState,mLevelData"
+      ],
+      "address": "0x80092590",
+      "target_size": 252,
+      "compiled_size": 252,
+      "compiled_sha256": "ce0d8a43a88eaea9135e1b4200cc1f1e28f5389000783af8990110a1998fdb89",
+      "exact": true
+    },
+    {
+      "name": "SavePlayerRestore",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gObjPlayer,gCurrentWeapon,gWeaponsAvailable,gWeaponState,gameObjectsInfo,gPlayerOffset,gWeaponInfo,SfSaveGameState"
+      ],
+      "address": "0x8009268C",
+      "target_size": 380,
+      "compiled_size": 380,
+      "compiled_sha256": "e64fe0d9b289b9425500181836ee3501728f0a5b4c2680bd0f59377635da18c2",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "f1169ddc5495eb3f1669ab155ef76d49a2cd78908c9d22643f3fac5051d555f1",
+    "source_digest": "c0ad93db44b0d281769975ef7c162f643032acf22927e5bd5d8ae74956447950",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
