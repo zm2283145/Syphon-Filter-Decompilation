@@ -7,8 +7,8 @@ hints, and no `volatile` on ordinary variables.
 
 ## Last published state
 
-- Last matching batch: round 61 (see "Resumed rounds"). Batch 29 was 270214a.
-- MAIN exact code: 447,832 / 817,844 B.
+- Last matching batch: round 63 (see "Resumed rounds"). Batch 29 was 270214a.
+- MAIN exact code: 450,852 / 817,844 B.
 - Batch integration appends to `src/recovered/demo_map_matches.c`. Routines that used
   MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation
   credit it in their comments and commit messages.
@@ -172,6 +172,7 @@ hints, and no `volatile` on ordinary variables.
 
 - Round 61: iTextAddStringCommon 0x8008507C (1,816 B, the string builder behind the TextAddString family; demo SIPHON.MAP name at Textstrlen+0x58, unnamed prototype counterpart 0x80083F1C). Retail caps strings at 40, retries the glyph run once from slot 0 with a backward live-node scan, walks the text by pointer and stores the caller glyph set before the allocation loop. The window and glyph parameters stay `void *` and are cast at each use, since a local copy changes the prologue order. sub_8008507C is kept as an address alias. MAIN 447,832.
 - Round 62: MovementAddGobj 0x800489F8 (120 B; returns 1 when added, 0 when null, without a movement block or already linked) and TargetAcquireCAS 0x80032A1C (396 B, `--absolute-externs`; retail posts the no-target status text only when the target id is negative). New access views SfHalf_80115EAA, SfByte_80115EAD and D_80116314. MAIN 448,348.
+- Round 63 (8 routines, 2,504 B): GameSysJoystickInit 0x80034A58 (424), DamageKillAllPeople 0x8006A398 (288), iSndXACB 0x8006C440 (432; retail drops the prototype -3 case and refreshes the volume/pan while still playing), SysPlayXA 0x8006C620 (428; demo MAP name; the direct-play branch shares one id store tail, so the source keeps `source` as `void *` and selects the id with a conditional), UseMsgUpdate4FlashlightChange 0x8008C720 (292), plus unnamed sub_8006A330 (104), sub_8003E6E0 (412) and sub_8008C6A4 (124). sub_8008C10C is now an unverified external dependency. MAIN 450,852.
 
 ## Parked (blockers recorded)
 

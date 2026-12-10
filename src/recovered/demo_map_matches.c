@@ -14634,3 +14634,385 @@ void TargetAcquireCAS(int16_t id, int32_t message)
     }
 }
 #endif
+
+/* 0x80034A58: GameSysJoystickInit (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Initialises the joystick controller block at 0x8010BB3C: enables flight controls on first use, marks it initialised, clears D_80115EB4, runs the six joystick sub-initialisers, selects joystick mode 0, points the button table at mJoyBtnInfo, builds the button-index map from gJoyMap, and resets the movement state, stick records, direction tables (D_8010BF48, D_8010BFB8) and deactivation flags. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void GameSysJoystickInit(void)
+{
+typedef struct SfJoyStickView {
+    int32_t a;
+    int32_t b;
+    int32_t c;
+    uint8_t rest[48];
+} SfJoyStickView;
+
+typedef struct SfJoyMoveView {
+    uint8_t walk;
+    uint8_t b1;
+    uint8_t b2;
+    uint8_t pad03;
+    int32_t w4;
+    int32_t button[9];
+    uint8_t pad2C[0x48 - 0x2C];
+    int32_t w48;
+    void *dirs;
+    uint8_t pad50[0x7C - 0x50];
+    SfJoyStickView sticks[3];
+    uint8_t pad130[0x140 - 0x130];
+    void *dirDefaults;
+    int32_t w144;
+    int32_t w148;
+    int32_t w14C;
+    int32_t w150;
+    int32_t w154;
+    int32_t w158;
+    uint8_t b15C;
+    uint8_t pad15D[3];
+    int32_t w160;
+    int32_t w164;
+    int32_t w168;
+} SfJoyMoveView;
+
+typedef struct SfJoyControllerView {
+    uint8_t initialized;
+    uint8_t pad01[3];
+    int32_t mode;
+    int32_t prevMode;
+    void *btns;
+    uint8_t deactivated;
+    uint8_t menuDeactivated;
+    int16_t h12;
+    SfJoyMoveView move;
+} SfJoyControllerView;
+
+    extern SfJoyControllerView SfJoyController_8010BB3C;
+    extern uint8_t SfJoystickFlightControls;
+    extern int32_t D_80115EB4;
+    extern int32_t gJoyMap[9];
+    extern int32_t D_8010BF48[];
+    extern int32_t D_8010BFB8[];
+    extern void sub_8003477C(void);
+    extern void sub_80034810(void);
+    extern void sub_80034870(void);
+    extern void sub_800348D0(void);
+    extern void sub_80034964(void);
+    extern void sub_800349F8(void);
+    extern int32_t GameSysJoystickSetMode(int32_t mode);
+    SfJoyControllerView *ctl = &SfJoyController_8010BB3C;
+    SfJoyMoveView *move;
+    SfJoyStickView *st;
+    int32_t *btn;
+    int32_t i;
+
+    if (ctl->initialized == 0) {
+        SfJoystickFlightControls = 1;
+    }
+    ctl->initialized = 1;
+    D_80115EB4 = -1;
+    sub_8003477C();
+    sub_80034810();
+    sub_80034870();
+    sub_800348D0();
+    sub_80034964();
+    sub_800349F8();
+    GameSysJoystickSetMode(0);
+    SfJoyController_8010BB3C.btns = mJoyBtnInfo;
+    for (i = 0, btn = ctl->move.button; i < 9; i++) {
+        btn[gJoyMap[i]] = i;
+    }
+    move = &SfJoyController_8010BB3C.move;
+    move->walk = 0;
+    SfJoyController_8010BB3C.move.w48 = 4055;
+    SfJoyController_8010BB3C.move.b1 = 0;
+    SfJoyController_8010BB3C.move.b2 = 0;
+    SfJoyController_8010BB3C.move.w4 = 0;
+    SfJoyController_8010BB3C.move.dirs = D_8010BF48;
+    st = move->sticks;
+    for (i = 0; i < 4; i++) {
+        st[i].a = 0;
+        st[i].b = 0;
+        st[i].c = 0;
+    }
+    SfJoyController_8010BB3C.move.dirDefaults = D_8010BFB8;
+    SfJoyController_8010BB3C.move.w144 = 0;
+    SfJoyController_8010BB3C.move.w148 = 0;
+    SfJoyController_8010BB3C.move.w14C = 0;
+    SfJoyController_8010BB3C.move.w150 = 0;
+    SfJoyController_8010BB3C.move.w154 = 0;
+    SfJoyController_8010BB3C.move.w158 = 0;
+    SfJoyController_8010BB3C.move.b15C = 0;
+    SfJoyController_8010BB3C.deactivated = 0;
+    SfJoyController_8010BB3C.menuDeactivated = 0;
+    SfJoyController_8010BB3C.move.w160 = 0;
+    SfJoyController_8010BB3C.move.w164 = 0;
+    SfJoyController_8010BB3C.move.w168 = 0;
+    SfJoyController_8010BB3C.h12 = 0;
+}
+#endif
+
+/* 0x8006A330: sub_8006A330 (authored name; retail-only helper with no counterpart in either MAP). Retail-only kill helper used by DamageKillAllPeople and other kill paths: stores the damage kind in the object's health block, clears its +4 halfword, records the attacker id, sums the two health halfwords into +12 and requests CAS action 14 through DamageGobjCAS. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void sub_8006A330(void *object, void *by, int16_t kind)
+{
+    typedef struct SfDkHealth { uint8_t pad00[4]; int16_t h04; uint16_t h06; uint16_t h08; uint16_t h0A; uint16_t h0C; int16_t kind; } SfDkHealth;
+    typedef struct SfDkObj { uint8_t pad00[2]; int16_t id; uint8_t pad04[20]; SfDkHealth *health; } SfDkObj;
+    extern void sfDkCas(int32_t id, int32_t action) __asm__("DamageGobjCAS");
+    SfDkObj *obj = object;
+
+    obj->health->kind = kind;
+    obj->health->h04 = -1;
+    obj->health->h0A = ((SfDkObj *)by)->id;
+    obj->health->h0C = obj->health->h06 + obj->health->h08;
+    sfDkCas(obj->id, 14);
+}
+#endif
+
+/* 0x8006A398: DamageKillAllPeople (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Kills every active object in the level: for each game-object runtime in state 1 or 2, destroys it immediately when it is a state-2 object whose NPC byte +77 is -1, otherwise kills it through sub_8006A330 with the attacker runtime and damage kind; then sets NPCEndActivationFlag. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void DamageKillAllPeople(int32_t by, int16_t kind)
+{
+    typedef struct SfDkNpc { uint8_t pad00[77]; int8_t b4D; } SfDkNpc;
+    typedef struct SfDkObj { uint8_t pad00[28]; SfDkNpc *npc; uint8_t pad20[2]; uint8_t state; } SfDkObj;
+    typedef struct SfDkInfo { uint8_t pad00[52]; SfDkObj *runtime; uint8_t pad38[20]; } SfDkInfo;
+    extern SfDkInfo *sfDkInfos __asm__("gameObjectsInfo");
+    extern int32_t sfDkCount __asm__("gLevelGameObjCount");
+    extern uint8_t sfDkEnd __asm__("NPCEndActivationFlag");
+    extern uint32_t DamageDestroyImmediately(int32_t reason, int32_t index);
+    extern void sub_8006A330(void *object, void *by, int16_t kind);
+    SfDkObj *obj;
+    int32_t i;
+
+    for (i = 0; i < sfDkCount; i++) {
+        obj = sfDkInfos[i].runtime;
+        if (obj != 0 && (obj->state == 1 || obj->state == 2)) {
+            if (obj->state == 2 && obj->npc->b4D == -1) {
+                DamageDestroyImmediately(by, i);
+            } else {
+                sub_8006A330(obj, sfDkInfos[by].runtime, kind);
+            }
+        }
+    }
+    sfDkEnd = 1;
+}
+#endif
+
+/* 0x8003E6E0: sub_8003E6E0 (authored name; counterpart unnamed in both MAPs). Builds the target-cursor line polygons once (returns 0 if already built): adds the 36 (large) or 30 (small) line primitives to the camera display list, colours the four line groups green (0x40FF40, 0x1EC01E, 0x19A019, 0x148014) through sub_80040FDC and records the cursor size (1 or 2) in the halfword at 0x801169EE. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_8003E6E0(uint8_t big)
+{
+    typedef struct SfTcAddLine { uint32_t tag; uint32_t rest[5]; } SfTcAddLine;
+    extern SfTcAddLine sfTcAddLines[36] __asm__("SfTargetCursorPolys");
+    extern void **sfTcAddCamera __asm__("gCamera");
+    extern int16_t SfHalf_801169EE;
+    extern uint8_t *sub_80040FDC(uint8_t *lines, int32_t count, uint32_t color, int32_t semi);
+    void *cam = *sfTcAddCamera;
+    SfTcAddLine *line;
+    int32_t i;
+
+    if (sfTcAddLines[0].tag != 0) {
+        return 0;
+    }
+    if (big) {
+        for (i = 0, line = sfTcAddLines; i < 36; i++, line++) {
+            if (line->tag == 0) {
+                EGSDisplayAddPoly(cam, (uint32_t *)line);
+            }
+        }
+        sub_80040FDC((uint8_t *)&sfTcAddLines[0], 12, 0x40FF40, 0);
+        sub_80040FDC((uint8_t *)&sfTcAddLines[12], 8, 0x1EC01E, 0);
+        sub_80040FDC((uint8_t *)&sfTcAddLines[20], 8, 0x19A019, 0);
+        sub_80040FDC((uint8_t *)&sfTcAddLines[28], 8, 0x148014, 0);
+        SfHalf_801169EE = 1;
+    } else {
+        for (i = 0, line = sfTcAddLines; i < 30; i++, line++) {
+            if (line->tag == 0) {
+                EGSDisplayAddPoly(cam, (uint32_t *)line);
+            }
+        }
+        sub_80040FDC((uint8_t *)&sfTcAddLines[0], 12, 0x40FF40, 0);
+        sub_80040FDC((uint8_t *)&sfTcAddLines[12], 6, 0x1EC01E, 0);
+        sub_80040FDC((uint8_t *)&sfTcAddLines[18], 6, 0x19A019, 0);
+        sub_80040FDC((uint8_t *)&sfTcAddLines[24], 6, 0x148014, 0);
+        SfHalf_801169EE = 2;
+    }
+    return 1;
+}
+#endif
+
+/* 0x8008C6A4: sub_8008C6A4 (authored name; unnamed static between PickupRemoveUseMsg and UseMsgUpdate4FlashlightChange). Posts message 18/5 for each pending pickup id in the two-entry table at 0x80116830, stopping at the first -1. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void sub_8008C6A4(void)
+{
+    extern int16_t sfPkPostIds[2] __asm__("SfData_80116830");
+    int32_t i;
+
+    for (i = 0; i < 2; i++) {
+        if (sfPkPostIds[i] == -1) {
+            break;
+        }
+        SysPostMessage(18, 5, sfPkPostIds[i], sfPkPostIds[i], 0, 0, 0, 0);
+    }
+}
+#endif
+
+/* 0x8008C720: UseMsgUpdate4FlashlightChange (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Refreshes the use messages after a flashlight change: for each use-message record (textId, objId, msgId) whose object model type is a flashlight-dependent pickup (79, 87, 120-124; object 666 is treated as type 666), removes its text string when present and re-issues the message through sub_8008C10C. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void UseMsgUpdate4FlashlightChange(void)
+{
+    typedef struct SfUmUse { uint16_t textId; int16_t objId; int16_t msgId; } SfUmUse;
+    typedef struct SfUmInfo { int32_t model; uint8_t pad04[72]; } SfUmInfo;
+    typedef struct SfUmModel { int16_t type; uint8_t pad02[18]; } SfUmModel;
+    extern SfUmUse sfUmUses[] __asm__("SfHalf_80121758");
+    extern int32_t sfUmCount __asm__("SfWord_8011683C");
+    extern SfUmInfo *sfUmInfos __asm__("gameObjectsInfo");
+    extern SfUmModel *sfUmModels __asm__("gameObjectsModelInfo");
+    extern void sfUmRemove(uint16_t id) __asm__("TextRemoveString");
+    extern void sub_8008C10C(int32_t objId, int32_t msgId, int32_t index);
+    int32_t i;
+    int32_t type;
+
+    for (i = 0; i < sfUmCount; i++) {
+        if (sfUmUses[i].objId != 666) {
+            type = sfUmModels[sfUmInfos[sfUmUses[i].objId].model].type;
+        } else {
+            type = 666;
+        }
+        if (type == 79 || type == 120 || type == 87 || type == 121 || type == 122 || type == 123 || type == 124) {
+            if (sfUmUses[i].textId != 0xFFFF) {
+                sfUmRemove(sfUmUses[i].textId);
+            }
+            sub_8008C10C(sfUmUses[i].objId, sfUmUses[i].msgId, i);
+        }
+    }
+}
+#endif
+
+/* 0x8006C440: iSndXACB (prototype SIPHON.MAP name; static, so absent from the demo SIPHON.MAP). XA playback tick callback. While the current XA request is active (-1): when playback has finished, posts the completion message, unprepares XA, resumes the terrain stream and clears the request; while still playing, refreshes the XA volume and pan for the source object and re-arms itself every tick. A pending request (-2) is started through SysPlayXA. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void iSndXACB(void)
+{
+    typedef struct SfXaRequest {
+        int32_t state;
+        int16_t msg;
+        int16_t id;
+        int16_t track;
+    } SfXaRequest;
+    typedef struct SfXqObj {
+        uint8_t pad[52];
+        void *runtime;
+        uint8_t pad2[20];
+    } SfXqObj;
+    extern SfXaRequest SfXaRequest_80128DA0;
+    extern SfXqObj *sfXqObjs __asm__("gameObjectsInfo");
+    extern int32_t SfWord_801167F8;
+    extern void UnprepareXA(void);
+    extern void UnpauseTerrainStream(void);
+    extern void iSndCalcVolPan(int32_t type, int32_t song, void *source, void *position, int16_t *vol, int16_t *pan);
+    extern void sub_800C1234(int32_t handle, int32_t track, int32_t vol, int32_t pan);
+    extern void SysPlayXA(int32_t track, void *source, int32_t queue);
+    SfXaRequest *req = &SfXaRequest_80128DA0;
+    void *src;
+    int16_t vol;
+    int16_t pan;
+
+    if (req->state == -1) {
+        if (!PlayingXA()) {
+            if (SfXaRequest_80128DA0.msg != -1 && SfXaRequest_80128DA0.id != -1) {
+                SysPostMessage((uint8_t)SfXaRequest_80128DA0.msg, 4, 0xFFFF, SfXaRequest_80128DA0.id, 0, 0, 0, 0);
+            }
+            UnprepareXA();
+            UnpauseTerrainStream();
+            req->msg = -1;
+            req->id = -1;
+            req->track = -1;
+        } else {
+            if (SfXaRequest_80128DA0.id != -1 && SfXaRequest_80128DA0.track != -1) {
+                iSndCalcVolPan(4, -1, sfXqObjs[SfXaRequest_80128DA0.id].runtime, 0, &vol, &pan);
+                sub_800C1234(SfWord_801167F8, SfXaRequest_80128DA0.track, vol, pan);
+            }
+            req->state = -1;
+            EGSDisplayQueueInterrupt((uint32_t)(uintptr_t)iSndXACB, 1, 0xE0C00000);
+        }
+    } else if (req->state == -2) {
+        src = 0;
+        if (SfXaRequest_80128DA0.id != -1) {
+            src = sfXqObjs[SfXaRequest_80128DA0.id].runtime;
+        }
+        SysPlayXA(SfXaRequest_80128DA0.track, src, 1);
+    }
+}
+#endif
+
+/* 0x8006C620: SysPlayXA (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Starts an XA track for an optional source object. When the stream is locked, or XA is already playing and queueing is allowed, plays it directly with the computed volume and pan (marking the player as the source when appropriate), records the current request and promotes a waiting queued request (-4); otherwise, if queueing is allowed, records a pending request (-2). Schedules iSndXACB after 5 ticks. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void SysPlayXA(int32_t track, void *source, int32_t queue)
+{
+    typedef struct SfXaRequest {
+        int32_t state;
+        int16_t msg;
+        int16_t id;
+        int16_t track;
+    } SfXaRequest;
+    typedef struct SfXaSource {
+        int16_t kind;
+        int16_t id;
+    } SfXaSource;
+    extern SfXaRequest SfXaRequest_80128DA0;
+    extern int32_t gPlayerOffset;
+    extern int32_t SfWord_801167F8;
+    extern int16_t SfQueuedXaFieldB0;
+    extern int16_t SfQueuedXaFieldB2;
+    extern int16_t SfQueuedXaFieldB4;
+    extern int32_t sfXaQueueState[] __asm__("sf_engine_xa_queue_word");
+    extern uint8_t sfStreamLock(void) __asm__("StreamLock");
+    extern void iSndCalcVolPan(int32_t type, int32_t song, void *source, void *position, int16_t *vol, int16_t *pan);
+    extern int32_t sfPlayXADirect(int32_t handle, int16_t track, int32_t vol, int32_t pan, int32_t a4, int32_t a5, int32_t player) __asm__("PlayXADirect");
+    extern void iSndXACB(void);
+    SfXaRequest *req = &SfXaRequest_80128DA0;
+    int32_t *pending;
+    int16_t msg;
+    int16_t id;
+    int16_t vol;
+    int16_t pan;
+    int32_t player;
+
+    if (sfStreamLock() || (PlayingXA() && queue)) {
+        iSndCalcVolPan(4, -1, source, 0, &vol, &pan);
+        if (source == 0 || ((SfXaSource *)source)->id == gPlayerOffset) {
+            player = 1;
+        } else {
+            player = 0;
+        }
+        if (!sfPlayXADirect(SfWord_801167F8, track, vol, pan, 1, 1, player)) {
+            return;
+        }
+        req->state = -1;
+        req->track = track;
+        req->msg = -1;
+        req->id = (source != 0) ? ((SfXaSource *)source)->id : -1;
+        pending = sfXaQueueState;
+        if (*pending == -4) {
+            *pending = -1;
+            msg = SfQueuedXaFieldB0;
+            id = SfQueuedXaFieldB2;
+            SfQueuedXaFieldB4 = -1;
+            SfQueuedXaFieldB0 = -1;
+            SfQueuedXaFieldB2 = -1;
+            req->msg = msg;
+            req->id = id;
+        }
+    } else {
+        if (!queue) {
+            return;
+        }
+        req->state = -2;
+        SfXaRequest_80128DA0.track = track;
+        SfXaRequest_80128DA0.msg = -1;
+        SfXaRequest_80128DA0.id = -1;
+        if (source != 0) {
+            SfXaRequest_80128DA0.id = ((SfXaSource *)source)->id;
+        }
+    }
+    EGSDisplayQueueInterrupt((uint32_t)(uintptr_t)iSndXACB, 5, 0xE0C00000);
+}
+#endif

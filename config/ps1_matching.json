@@ -15832,9 +15832,115 @@
         "--dont-force-G0",
         "--absolute-externs=gameObjectsInfo,SfByte_80116B7C,gSniperMode,D_80116314"
       ]
+    },
+    {
+      "name": "GameSysJoystickInit",
+      "address": "0x80034A58",
+      "size": 424,
+      "prototype": "0x8003578C",
+      "target_sha256": "94c0109aab77e72ddafac1373977d30ecde946f203b75cd6efc2f123d1040548",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfJoystickFlightControls"
+      ]
+    },
+    {
+      "name": "sub_8006A330",
+      "address": "0x8006A330",
+      "size": 104,
+      "target_sha256": "5bd0c8880563e965c86f9463c67a857c7f52da553afd3a96e816bfc811751e5f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "DamageKillAllPeople",
+      "address": "0x8006A398",
+      "size": 288,
+      "prototype": "0x800694E8",
+      "target_sha256": "25b05d5cfd7f77e9dcd21afac923764a3c5c261f603ad0f309e95f647f39e606",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gLevelGameObjCount,NPCEndActivationFlag"
+      ]
+    },
+    {
+      "name": "sub_8003E6E0",
+      "address": "0x8003E6E0",
+      "size": 412,
+      "target_sha256": "3623a9866d4e7ba370be9d8ef6ffe4b66ab28a164eb8f7dfdb709263454780f3",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gCamera,SfHalf_801169EE"
+      ]
+    },
+    {
+      "name": "sub_8008C6A4",
+      "address": "0x8008C6A4",
+      "size": 124,
+      "target_sha256": "f30a8cb227d62311cb4dbd751073fd255f044f1cfcea8941c5f3009ef7be46f4",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfData_80116830"
+      ]
+    },
+    {
+      "name": "UseMsgUpdate4FlashlightChange",
+      "address": "0x8008C720",
+      "size": 292,
+      "prototype": "0x8008AB94",
+      "target_sha256": "494d4502636849c6530142175ac54ac5a1f1a6942b8f7fe474bbf3dd2d02b1ab",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo"
+      ]
+    },
+    {
+      "name": "iSndXACB",
+      "address": "0x8006C440",
+      "size": 432,
+      "prototype": "0x8006AB3C",
+      "target_sha256": "2610eb7616ec24ae1cc59e0954744715f02568d98c22dff8de548dd7929b0798",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo"
+      ]
+    },
+    {
+      "name": "SysPlayXA",
+      "address": "0x8006C620",
+      "size": 428,
+      "prototype": "0x8006AC84",
+      "target_sha256": "84e1cb0c0556df4d6647b02592e1969c653dbdc7411a593664a9939cefbea0d5",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerOffset,sf_engine_xa_queue_word,SfQueuedXaFieldB0,SfQueuedXaFieldB2,SfQueuedXaFieldB4"
+      ]
     }
   ],
   "external_functions": [
+    {
+      "name": "sub_8008C10C",
+      "address": "0x8008C10C",
+      "status": "unverified dependency",
+      "identity_evidence": "UseMsgUpdate4FlashlightChange call at 0x8008C810. Callee re-issues a use message for (objId, msgId, index)."
+    },
     {
       "name": "ScaleMatrix",
       "address": "0x800EB5D4",
@@ -17522,11 +17628,6 @@
       "address": "0x800FF894"
     },
     {
-      "name": "SysPlayXA",
-      "address": "0x8006C620",
-      "status": "Prototype SIPHON.MAP name of the paired prototype call target (0x8006AC84); reference only, no matching credit."
-    },
-    {
       "name": "sub_8008F964",
       "address": "0x8008F964",
       "status": "Unnamed MAIN callee binding for ELEVATORObjDispatch; reference only, no matching credit."
@@ -17595,12 +17696,6 @@
       "address": "0x8008CD00",
       "status": "unverified dependency",
       "identity_evidence": "PickupObjectTake calls; shows a taken-pickup message (prototype counterpart iPickupObjectTakenMsg)"
-    },
-    {
-      "name": "sub_8008C6A4",
-      "address": "0x8008C6A4",
-      "status": "unverified dependency",
-      "identity_evidence": "CAMERAObjDispatch message 10 call when a scripted camera cut ends; name unconfirmed"
     },
     {
       "name": "sub_8002AD54",
@@ -17689,12 +17784,6 @@
     {
       "name": "sub_8002E6F4",
       "address": "0x8002E6F4",
-      "status": "unverified dependency",
-      "identity_evidence": "Authored name; retail address binding only: call target of TGTObjDispatch"
-    },
-    {
-      "name": "sub_8006A330",
-      "address": "0x8006A330",
       "status": "unverified dependency",
       "identity_evidence": "Authored name; retail address binding only: call target of TGTObjDispatch"
     },
@@ -17901,10 +17990,6 @@
     {
       "name": "sub_8004FD20",
       "address": "0x8004FD20"
-    },
-    {
-      "name": "DamageKillAllPeople",
-      "address": "0x8006A398"
     },
     {
       "name": "sub_8001A7AC",
@@ -26060,6 +26145,50 @@
       "size": 8,
       "access_width": 4,
       "identity_evidence": "main_data.json data symbol name (src/data/data_sdata_801162_c8.c owns the data); retail address binding only for the TargetAcquireCAS no-target message pointer",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfJoyController_8010BB3C",
+      "address": "0x8010BB3C",
+      "size": 384,
+      "identity_evidence": "Joystick controller block initialised by GameSysJoystickInit; authored name, retail address binding only",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "D_80115EB4",
+      "address": "0x80115EB4",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "main_data.json data symbol name (src/data/data_sdata_80115_e8_c.c owns the data); retail address binding only for GameSysJoystickInit",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "D_8010BF48",
+      "address": "0x8010BF48",
+      "size": 112,
+      "identity_evidence": "main_data.json data symbol name (src/data/data_data_8010_bb18.c owns the data); retail address binding only for the GameSysJoystickInit direction table",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "D_8010BFB8",
+      "address": "0x8010BFB8",
+      "size": 160,
+      "identity_evidence": "main_data.json data symbol name (src/data/data_data_8010_bb18.c owns the data); retail address binding only for the GameSysJoystickInit direction defaults",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHalf_801169EE",
+      "address": "0x801169EE",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Target-cursor halfword read by sub_8003E6E0; authored name, retail address binding only",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfXaRequest_80128DA0",
+      "address": "0x80128DA0",
+      "size": 10,
+      "identity_evidence": "Current XA request (state word, message, source id, track) shared by iSndXACB and SysPlayXA; authored name, retail address binding only",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

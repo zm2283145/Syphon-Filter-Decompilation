@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "30de1c080a423361821a58f0f037ca49cd2a872549c840f286ebc4e8f5f117b4",
+  "source_digest": "f556ab6e5577cc961b3862ebb10fd5843ccc2d04e231f442e0afff9f5b6d2291",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -22434,12 +22434,139 @@
       "compiled_size": 396,
       "compiled_sha256": "9af8e65ea0730fb3fd239b2a2757d9540a54623d56d16be198e989a175fad2cf",
       "exact": true
+    },
+    {
+      "name": "GameSysJoystickInit",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfJoystickFlightControls"
+      ],
+      "address": "0x80034A58",
+      "target_size": 424,
+      "compiled_size": 424,
+      "compiled_sha256": "94c0109aab77e72ddafac1373977d30ecde946f203b75cd6efc2f123d1040548",
+      "exact": true
+    },
+    {
+      "name": "sub_8006A330",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8006A330",
+      "target_size": 104,
+      "compiled_size": 104,
+      "compiled_sha256": "5bd0c8880563e965c86f9463c67a857c7f52da553afd3a96e816bfc811751e5f",
+      "exact": true
+    },
+    {
+      "name": "DamageKillAllPeople",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gLevelGameObjCount,NPCEndActivationFlag"
+      ],
+      "address": "0x8006A398",
+      "target_size": 288,
+      "compiled_size": 288,
+      "compiled_sha256": "25b05d5cfd7f77e9dcd21afac923764a3c5c261f603ad0f309e95f647f39e606",
+      "exact": true
+    },
+    {
+      "name": "sub_8003E6E0",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gCamera,SfHalf_801169EE"
+      ],
+      "address": "0x8003E6E0",
+      "target_size": 412,
+      "compiled_size": 412,
+      "compiled_sha256": "3623a9866d4e7ba370be9d8ef6ffe4b66ab28a164eb8f7dfdb709263454780f3",
+      "exact": true
+    },
+    {
+      "name": "sub_8008C6A4",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfData_80116830"
+      ],
+      "address": "0x8008C6A4",
+      "target_size": 124,
+      "compiled_size": 124,
+      "compiled_sha256": "f30a8cb227d62311cb4dbd751073fd255f044f1cfcea8941c5f3009ef7be46f4",
+      "exact": true
+    },
+    {
+      "name": "UseMsgUpdate4FlashlightChange",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo"
+      ],
+      "address": "0x8008C720",
+      "target_size": 292,
+      "compiled_size": 292,
+      "compiled_sha256": "494d4502636849c6530142175ac54ac5a1f1a6942b8f7fe474bbf3dd2d02b1ab",
+      "exact": true
+    },
+    {
+      "name": "iSndXACB",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo"
+      ],
+      "address": "0x8006C440",
+      "target_size": 432,
+      "compiled_size": 432,
+      "compiled_sha256": "2610eb7616ec24ae1cc59e0954744715f02568d98c22dff8de548dd7929b0798",
+      "exact": true
+    },
+    {
+      "name": "SysPlayXA",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerOffset,sf_engine_xa_queue_word,SfQueuedXaFieldB0,SfQueuedXaFieldB2,SfQueuedXaFieldB4"
+      ],
+      "address": "0x8006C620",
+      "target_size": 428,
+      "compiled_size": 428,
+      "compiled_sha256": "84e1cb0c0556df4d6647b02592e1969c653dbdc7411a593664a9939cefbea0d5",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "30de1c080a423361821a58f0f037ca49cd2a872549c840f286ebc4e8f5f117b4",
+    "source_digest": "f556ab6e5577cc961b3862ebb10fd5843ccc2d04e231f442e0afff9f5b6d2291",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
