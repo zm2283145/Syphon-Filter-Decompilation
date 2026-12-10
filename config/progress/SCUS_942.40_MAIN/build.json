@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "36c27e5eb0e8c02d8bab7a1fb8191c603a4c74110fb5a55313aaf5f11a198a0f",
+  "source_digest": "59ebc6daa3763d98c201f6a0e359bc9ddc4d7d67c4812043e1175fab336dc5b9",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -22387,12 +22387,28 @@
       "compiled_size": 868,
       "compiled_sha256": "7ba1b4151d8fb57a99e5f7b543dcd21d680e018bd8958382b95a17f7c9431035",
       "exact": true
+    },
+    {
+      "name": "iTextAddStringCommon",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSystemTick,sf_text_string_records,SfTextSprites"
+      ],
+      "address": "0x8008507C",
+      "target_size": 1816,
+      "compiled_size": 1816,
+      "compiled_sha256": "1d77f3e94dd343037b93409f488035527e21fce65b6cc5c8398d05db7425e3ac",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "36c27e5eb0e8c02d8bab7a1fb8191c603a4c74110fb5a55313aaf5f11a198a0f",
+    "source_digest": "59ebc6daa3763d98c201f6a0e359bc9ddc4d7d67c4812043e1175fab336dc5b9",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

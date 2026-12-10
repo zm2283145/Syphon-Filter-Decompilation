@@ -14338,3 +14338,219 @@ uint16_t TextAddStringMulti(uint8_t window, int32_t count, char **texts, int32_t
     return first;
 }
 #endif
+
+/* 0x8008507C: iTextAddStringCommon (demo SIPHON.MAP name at Textstrlen+0x58, the same offset as in US retail; not in the prototype MAP, whose counterpart 0x80083F1C is unnamed). Common string builder behind TextAddString, TextAddStringMulti and TextAddPersistentString. Rejects zero-sized windows and in-use caller glyph sets, claims the next free string record (40 slots, wrapping) and a run of glyph slots (120, scanning back for live nodes and retrying once from 0), stamps start/end ticks, then lays out each character: spaces, tabs (25-pixel stops), carriage returns and newlines move the pen, `%` escapes go through sub_8008798C, other characters through sub_800876F0 with per-word wrapping against the window width and a height check that drops the string. Records length, line count, checksum-based flags and returns the record index, or 0xFFFF. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+uint16_t iTextAddStringCommon(void *w, char *text, int32_t ticks, void *sprites, int16_t *x, int16_t *y)
+{
+    typedef struct SfTbGlyph {
+        uint32_t attribute; int16_t x, y; uint16_t w, h; uint16_t tpage; uint8_t u, v; int16_t cx, cy;
+        uint8_t r, g, b, pad; uint8_t unknown_18[16]; void *node;
+    } SfTbGlyph;
+    typedef struct SfTbString { SfTbGlyph *chars; uint32_t start, end; uint16_t length; uint16_t xOffset; uint8_t r, g, b; uint8_t lineHeight; uint8_t flags; uint8_t serial; uint16_t speed; struct SfTbString *next; } SfTbString;
+    typedef struct SfTbWindow { uint32_t flags; uint8_t r, g, b; int8_t yAdjust; int16_t x, y, w, h; void *strings; } SfTbWindow;
+    extern uint16_t sfTbStringIndex __asm__("SfHalf_801160D4");
+    extern int32_t sfTbGlyphIndex __asm__("SfWord_801160D0");
+    extern SfTbString sfTbStrings[40] __asm__("sf_text_string_records");
+    extern SfTbGlyph sfTbGlyphs[120] __asm__("SfTextSprites");
+    extern uint32_t sfTbLastTick __asm__("SfWord_80116828");
+    extern uint32_t sfTbTick __asm__("gSystemTick");
+    extern uint8_t *sfTbCamera __asm__("gTextCamera");
+    extern int32_t sfTbStrlen(char *text) __asm__("Textstrlen");
+    extern void *sfTbListAdd(void *list, void *data) __asm__("EGSListAdd");
+    extern int32_t sfTbEscape(char *text, SfTbGlyph *glyph) __asm__("sub_8008798C");
+    extern uint8_t sfTbGlyph(uint8_t c, SfTbGlyph *glyph, uint8_t mini) __asm__("sub_800876F0");
+    extern void sfTbDelete(SfTbString *s) __asm__("iTextDeleteString");
+    SfTbString *s;
+    SfTbGlyph *ch;
+    SfTbGlyph *wordStart;
+    SfTbGlyph *p;
+    int32_t len;
+    int32_t i;
+    int32_t lines;
+    int32_t startX;
+    int32_t sum;
+    int32_t dx;
+    int32_t rows;
+    int32_t dy;
+    uint32_t tick;
+    uint32_t end;
+    int32_t late;
+    int32_t n;
+    int32_t old;
+    int32_t next;
+    int32_t total;
+    int32_t wrapped;
+    uint8_t code;
+
+    wordStart = 0;
+    sum = 0;
+    startX = *x;
+    lines = 1;
+    if ((w != 0 && (((SfTbWindow *)w)->w == 0 || ((SfTbWindow *)w)->h == 0)) || (sprites != 0 && ((SfTbGlyph *)sprites)->node != 0)) {
+        return 0xFFFF;
+    }
+    n = sfTbStringIndex;
+    s = &sfTbStrings[n];
+    while (s->flags & 1) {
+        if (++sfTbStringIndex >= 40) {
+            sfTbStringIndex = 0;
+        }
+        if (n == sfTbStringIndex) {
+            return 0xFFFF;
+        }
+        s = &sfTbStrings[sfTbStringIndex];
+    }
+    len = sfTbStrlen(text);
+    wrapped = 0;
+    n = sfTbGlyphIndex;
+    s->chars = sprites;
+    if (sprites == 0) {
+        old = n;
+        do {
+            if (len + n >= 120) {
+                if (wrapped) {
+                    return 0xFFFF;
+                }
+                wrapped = 1;
+                n = 0;
+            }
+            s->chars = &sfTbGlyphs[n];
+            for (i = len - 1; i >= 0; i--) {
+                if (s->chars[i].node != 0) {
+                    next = n + i + 1;
+                    total = next + len;
+                    if ((n < old && next >= old) || (total >= 120 && old < len)) {
+                        return 0xFFFF;
+                    }
+                    n = next;
+                    s->chars = 0;
+                    break;
+                }
+            }
+        } while (s->chars == 0);
+    }
+    sfTbGlyphIndex = n;
+    if (w != 0) {
+        ((SfTbWindow *)w)->flags |= 3;
+    }
+    late = sfTbLastTick != sfTbTick;
+    tick = sfTbTick;
+    s->start = tick + late;
+    end = tick + ticks;
+    {
+        int16_t xOffset = *x;
+
+        s->end = end;
+        s->xOffset = xOffset;
+    }
+    if (end < tick) {
+        s->end = -1;
+    }
+    ch = s->chars;
+    n = 0;
+    for (; *text != 0; text++) {
+        code = *text;
+        sum += code;
+        switch (code) {
+        case ' ':
+            wordStart = 0;
+            *x += 4;
+            break;
+        case '\r':
+            break;
+        case '\t':
+            if (w != 0) {
+                *x = ((SfTbWindow *)w)->x + ((*x - ((SfTbWindow *)w)->x) / 25 + 1) * 25;
+            } else {
+                *x = ((SfTbGlyph *)sprites)->x + ((*x - ((SfTbGlyph *)sprites)->x) / 25 + 1) * 25;
+            }
+            wordStart = 0;
+            break;
+        case '\n':
+            *x = startX;
+            *y += (w != 0 && (((SfTbWindow *)w)->flags & 0x10)) ? 6 : 8;
+            wordStart = 0;
+            lines++;
+            break;
+        default:
+            if (w != 0 && ((SfTbWindow *)w)->y + ((SfTbWindow *)w)->h < *y) {
+                s->length = n;
+                sfTbDelete(s);
+                return 0xFFFF;
+            }
+            if (w == 0 || *x < ((SfTbWindow *)w)->x + ((SfTbWindow *)w)->w) {
+                if (wordStart == 0) {
+                    wordStart = ch;
+                }
+                ch->x = *x;
+                ch->y = *y;
+                ch->b = 0;
+                ch->g = 0;
+                ch->r = 0;
+                ch->tpage = 13;
+                if (ch->node == 0) {
+                    ch->node = sfTbListAdd(sfTbCamera + 144, ch);
+                }
+                if (*text == '%') {
+                    text++;
+                    *x += sfTbEscape(text, ch);
+                    if (*text == 'r' || *text == 'l' || *text == 's') {
+                        text++;
+                    }
+                } else {
+                    *x += sfTbGlyph(*text, ch, w != 0 && (((SfTbWindow *)w)->flags & 0x10));
+                }
+                ch++;
+                n++;
+            } else {
+                if (wordStart != 0) {
+                    dx = wordStart->x - startX;
+                    for (p = wordStart; p != ch; p++) {
+                        p->x -= dx;
+                        p->y += (w != 0 && (((SfTbWindow *)w)->flags & 0x10)) ? 6 : 8;
+                    }
+                    wordStart = 0;
+                    *x -= dx;
+                } else {
+                    *x = startX;
+                }
+                *y += (w != 0 && (((SfTbWindow *)w)->flags & 0x10)) ? 6 : 8;
+                lines++;
+                text--;
+            }
+            break;
+        }
+    }
+    s->length = n;
+    sum &= 0xFF;
+    s->lineHeight = lines;
+    s->serial = sum;
+    if (s->length != 0) {
+        dy = s->chars[n - 1].y - s->chars[0].y;
+        if (w != 0 && (((SfTbWindow *)w)->flags & 0x10)) {
+            rows = dy / 6;
+        } else {
+            rows = dy / 8;
+        }
+        if (rows < 15) {
+            s->speed = (rows + 1) << 12;
+        } else {
+            s->speed = 0xFFFF;
+        }
+    } else {
+        s->speed = 0x1000;
+    }
+    s->r = ((SfTbWindow *)w)->r;
+    s->g = ((SfTbWindow *)w)->g;
+    s->b = ((SfTbWindow *)w)->b;
+    if (w != 0 && (((SfTbWindow *)w)->flags & 0x10)) {
+        s->flags |= 0x80;
+    }
+    if (sprites == 0) {
+        sfTbGlyphIndex += n;
+    }
+    s->flags |= 1;
+    return sfTbStringIndex | (sum << 8);
+}
+#endif

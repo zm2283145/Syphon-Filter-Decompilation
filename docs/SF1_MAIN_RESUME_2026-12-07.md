@@ -7,8 +7,8 @@ hints, and no `volatile` on ordinary variables.
 
 ## Last published state
 
-- Last matching batch: round 60 (see "Resumed rounds"). Batch 29 was 270214a.
-- MAIN exact code: 446,016 / 817,844 B.
+- Last matching batch: round 61 (see "Resumed rounds"). Batch 29 was 270214a.
+- MAIN exact code: 447,832 / 817,844 B.
 - Batch integration appends to `src/recovered/demo_map_matches.c`. Routines that used
   MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation
   credit it in their comments and commit messages.
@@ -170,8 +170,10 @@ hints, and no `volatile` on ordinary variables.
 - Round 59: TargetAcquire 0x8003320C (740 B; retail adds the 0x1000000 NPC flag, the model-class-55 check and the weapon 18/21 branch), NPCInitSlot 0x800654F4 (1,024 B, `--absolute-la`; retail adds the curPoint-0 facing call) and sub_80075E80 (retail-only hotbox sweep, 280 B). New globals SfNpcTargetSlots 0x8011CF28, SfNpcMoveSlots 0x8011D438, SfNpcPathCtrlSlots 0x8011DE28 and SfNpcSlotTimers 0x8011E638. MAIN 441,476.
 - Round 60: PlayerUseCAS 0x80025204 (1,712 B; two jump tables at 0x80010D20, 196 B, flagged 4-byte unowned alignment pad; the teleport id parameter is 16-bit), SniperShoot 0x80030684 (1,588 B; retail checks weapon 16 first and drops the weapon 6/7 radius damage), TextAddString 0x8008582C (372 B) and TextAddStringMulti 0x800859A0 (868 B). The old sub_8008582C inventory entry covered both text routines; it is now split. sub_80025204 is kept as an address alias. New globals SfData_801193F0, SfWord_8010C398 (field view in gWeaponInfo), SfWord_80116B0C, SfWord_80116938 and SfHalf_80116A20. MAIN 446,016.
 
+- Round 61: iTextAddStringCommon 0x8008507C (1,816 B, the string builder behind the TextAddString family; demo SIPHON.MAP name at Textstrlen+0x58, unnamed prototype counterpart 0x80083F1C). Retail caps strings at 40, retries the glyph run once from slot 0 with a backward live-node scan, walks the text by pointer and stores the caller glyph set before the allocation loop. The window and glyph parameters stay `void *` and are cast at each use, since a local copy changes the prologue order. sub_8008507C is kept as an address alias. MAIN 447,832.
 ## Parked (blockers recorded)
 
+- TargetShoot 0x8003352C (2,944 B): best is size-exact with 3 residual hunks. Retail puts the canHit parameter copy (`move $30,$5`) in the recoil-branch delay slot. Two shared `return 0` paths (victim is the player, and after the NPC-miss damage) cross-jump to the tail at 0xB20 in retail but to 0x570 in every source shape tried, including `goto` to a shared label, if/else recoil, init reorders and chained conditions.
 - sub_8003D100 (2,204 B, radar blip update): best 534/551 (size exact). The remaining
   differences are scheduling only (the scale load hoisted above the prologue saves and the
   row copy order); the prototype C gets them only with `do { } while (0)` barriers and

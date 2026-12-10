@@ -15795,6 +15795,18 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "iTextAddStringCommon",
+      "address": "0x8008507C",
+      "size": 1816,
+      "target_sha256": "1d77f3e94dd343037b93409f488035527e21fce65b6cc5c8398d05db7425e3ac",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSystemTick,sf_text_string_records,SfTextSprites"
+      ]
     }
   ],
   "external_functions": [
@@ -17428,7 +17440,8 @@
     },
     {
       "name": "sub_8008507C",
-      "address": "0x8008507C"
+      "address": "0x8008507C",
+      "identity_evidence": "Existing retail address alias of the matched iTextAddStringCommon; no additional function credit."
     },
     {
       "name": "sub_800924D0",
