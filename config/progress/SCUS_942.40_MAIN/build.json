@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "00b7e7bfac9c5f43fedd3485d3fab9b54692778e5168276bfe66fa146b57ac36",
+  "source_digest": "9fca7007a601213c44edc14ad4f65a21d07276431478b9410ad4040881a78a87",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -23170,12 +23170,27 @@
       "compiled_size": 760,
       "compiled_sha256": "c90eacb3147ad66531d21f0669881e8ee34609175fe304f2b7e105eee5b2c466",
       "exact": true
+    },
+    {
+      "name": "MovementGobjInitCAS",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8004A240",
+      "target_size": 796,
+      "compiled_size": 796,
+      "compiled_sha256": "88f07cda8062ad2f3509f8fe338a9b3c54459e5b60dd8d36d82352c1a0402c35",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "00b7e7bfac9c5f43fedd3485d3fab9b54692778e5168276bfe66fa146b57ac36",
+    "source_digest": "9fca7007a601213c44edc14ad4f65a21d07276431478b9410ad4040881a78a87",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

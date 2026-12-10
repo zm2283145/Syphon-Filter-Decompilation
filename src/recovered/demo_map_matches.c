@@ -17066,3 +17066,101 @@ void sub_80030FA4(void *actor)
     }
 }
 #endif
+
+/* Retail 0x8004A240, 796 bytes. MovementGobjInitCAS (prototype SIPHON.MAP
+ * at 0x8004AD60, movement.c). Reuses or allocates the character movement state
+ * with the observed 344-byte allocation request, writes the two incoming
+ * initial words, clears the selected motion fields and sets the two types to
+ * 5. The word at byte offset 304 is set to 0x80000001 and byte 308 is cleared.
+ * Unwritten vector padding and holes remain untouched, including retail's
+ * additional fields. The typed prefix follows the prototype-oriented input,
+ * velocity and type accesses; unknown fields retain explicit byte offsets.
+ * View/type/member names and the initial-word meanings are authored. No new
+ * Data credit is added. The PS1 body returns success/failure; the existing
+ * void native forwarding ABI is preserved in tools/host_compat/main_b_calls.c.
+ * Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27,
+ * used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t MovementGobjInitCAS(void *actor, int32_t arg1, int32_t arg2, int32_t arg3, int32_t initial00, int32_t initial04, int32_t arg6)
+{
+    typedef struct SfCasVector { int32_t x, y, z, pad; } SfCasVector;
+    typedef struct SfCasState {
+        int32_t initial00, initial04;
+        SfCasVector input, velocity;
+        int32_t word28;
+        SfCasVector vector2C;
+        int32_t type, previousType;
+        uint8_t byte44;
+    } SfCasState;
+    typedef struct SfCasMove { uint8_t opaque00[408]; SfCasState *state; } SfCasMove;
+    typedef struct SfCasActor { uint8_t opaque00[12]; SfCasMove *move; } SfCasActor;
+    extern void *sfCasMalloc(int32_t size) __asm__("EGSMemMalloc");
+    SfCasMove *move;
+    SfCasState **state;
+    if (actor == 0) return 0;
+    move = ((SfCasActor *)actor)->move;
+    if (move == 0) return 0;
+    state = &move->state;
+    if (move->state == 0) {
+        *state = sfCasMalloc(344);
+        if (*state == 0) return 0;
+    }
+    (*state)->initial00 = initial00;
+    (*state)->initial04 = initial04;
+    (*state)->input.x = 0;
+    (*state)->input.y = 0;
+    (*state)->input.z = 0;
+    (*state)->velocity.x = 0;
+    (*state)->velocity.y = 0;
+    (*state)->velocity.z = 0;
+    (*state)->word28 = 0;
+    (*state)->vector2C.x = 0;
+    (*state)->vector2C.y = 0;
+    (*state)->vector2C.z = 0;
+    (*state)->type = 5;
+    (*state)->previousType = 5;
+    (*state)->byte44 = 1;
+    *(uint32_t *)((uint8_t *)*state + 72) = 0;
+    *(uint32_t *)((uint8_t *)*state + 76) = 0;
+    *(uint32_t *)((uint8_t *)*state + 80) = 0;
+    *(uint32_t *)((uint8_t *)*state + 88) = 0;
+    *(uint32_t *)((uint8_t *)*state + 92) = 0;
+    *(uint32_t *)((uint8_t *)*state + 96) = 0;
+    *(uint32_t *)((uint8_t *)*state + 104) = 0;
+    *(uint32_t *)((uint8_t *)*state + 108) = 0;
+    *(uint32_t *)((uint8_t *)*state + 112) = 0;
+    *(uint32_t *)((uint8_t *)*state + 116) = 0;
+    *(uint32_t *)((uint8_t *)*state + 124) = 0;
+    *(uint32_t *)((uint8_t *)*state + 128) = 0;
+    *(uint32_t *)((uint8_t *)*state + 132) = 0;
+    *(uint32_t *)((uint8_t *)*state + 140) = 0;
+    *(uint32_t *)((uint8_t *)*state + 144) = 0;
+    *(uint32_t *)((uint8_t *)*state + 148) = 0;
+    *(uint32_t *)((uint8_t *)*state + 156) = 0;
+    *(uint32_t *)((uint8_t *)*state + 160) = 0;
+    *(uint32_t *)((uint8_t *)*state + 164) = 0;
+    *(uint32_t *)((uint8_t *)*state + 172) = 0;
+    *(uint32_t *)((uint8_t *)*state + 176) = 0;
+    *(uint32_t *)((uint8_t *)*state + 180) = 0;
+    *(uint32_t *)((uint8_t *)*state + 184) = 0;
+    *(uint32_t *)((uint8_t *)*state + 188) = 0;
+    *(uint32_t *)((uint8_t *)*state + 196) = 0;
+    *(uint32_t *)((uint8_t *)*state + 200) = 0;
+    *(uint32_t *)((uint8_t *)*state + 204) = 0;
+    *(uint32_t *)((uint8_t *)*state + 240) = 0;
+    *(uint32_t *)((uint8_t *)*state + 244) = 0;
+    *(uint32_t *)((uint8_t *)*state + 248) = 0;
+    *(uint32_t *)((uint8_t *)*state + 256) = 0;
+    *(uint32_t *)((uint8_t *)*state + 260) = 0;
+    *(uint32_t *)((uint8_t *)*state + 264) = 0;
+    *(uint32_t *)((uint8_t *)*state + 272) = 0;
+    *(uint32_t *)((uint8_t *)*state + 276) = 0;
+    *(uint32_t *)((uint8_t *)*state + 280) = 0;
+    *(uint32_t *)((uint8_t *)*state + 288) = 0;
+    *(uint32_t *)((uint8_t *)*state + 292) = 0;
+    *(uint32_t *)((uint8_t *)*state + 296) = 0;
+    *(uint32_t *)((uint8_t *)*state + 304) = 0x80000001;
+    ((uint8_t *)*state)[308] = 0;
+    return 1;
+}
+#endif

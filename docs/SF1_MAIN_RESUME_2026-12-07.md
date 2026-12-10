@@ -7,8 +7,8 @@ hints, and no `volatile` on ordinary variables.
 
 ## Last published state
 
-- Last matching batch: round 79 (see "Resumed rounds"). Batch 29 was 270214a.
-- MAIN exact code: 468,128 / 817,844 B.
+- Last matching batch: round 80 (see "Resumed rounds"). Batch 29 was 270214a.
+- MAIN exact code: 468,924 / 817,844 B.
 - Batch integration appends to `src/recovered/demo_map_matches.c`. Routines that used
   MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation
   credit it in their comments and commit messages.
@@ -332,6 +332,8 @@ Check `origin/main` and the claims folder before taking any of these.
 - Round 78 adds sub_80083B1C (732 B), the retail-only screen-segment clipping coordinator for the two already matched helpers. It retains the address name because original MAP identity/source attribution is unknown. It preserves ignored helper results, both-helper handling for zero/unhandled shared masks, and x/y-only endpoint collapse. The native draft and shared headers remain unchanged. MAIN 467,368.
 
 - Round 79 adds sub_80030FA4 (760 B), the retail targeting movement-penalty update corresponding to unnamed prototype target.c func_80031C70. Retail adds a 40-tick weighted transition and clamps ramp progress at 128. The stored movement value narrows to signed 16 bits before comparison with the profile maximum. Original MAP identity is unknown; local timing fields are authored views and add no Data credit. Native draft and shared headers remain unchanged. MAIN 468,128.
+
+- Round 80 adds MovementGobjInitCAS (796 B, retail 0x8004A240, prototype MAP 0x8004AD60). It allocates/reuses the observed 344-byte character movement state and preserves selective initialization, unwritten vector padding and retail-only gaps. Input/velocity/type prefix views are authored from prototype-oriented accesses; unknown retail fields retain byte offsets. The existing void native forwarding ABI moves unchanged to host_compat; no shared header changes or Data credit. MAIN 468,924.
 
 ## Deferred header batch (do once, at a session end)
 

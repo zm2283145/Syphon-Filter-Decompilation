@@ -16407,6 +16407,18 @@
         "--dont-force-G0",
         "--absolute-externs=gPlayerOffset,gameObjectsInfo,gameObjectsModelInfo,gExeTick,gSysInfo,gLevData,SfByte_801168D0,SfByte_801168D1"
       ]
+    },
+    {
+      "name": "MovementGobjInitCAS",
+      "address": "0x8004A240",
+      "prototype": "0x8004AD60",
+      "size": 796,
+      "target_sha256": "88f07cda8062ad2f3509f8fe338a9b3c54459e5b60dd8d36d82352c1a0402c35",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -17774,11 +17786,6 @@
       "name": "sub_8008B164",
       "address": "0x8008B164",
       "status": "Unnamed main-b routine (inventory sub_8008B164) called by MovementGobjCrouchCAS; reference only, no matching credit."
-    },
-    {
-      "name": "MovementGobjInitCAS",
-      "address": "0x8004A240",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
       "name": "LOSGeometry_GetIntersectLine2AnimFacePlane",

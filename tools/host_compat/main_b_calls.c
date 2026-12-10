@@ -1274,3 +1274,17 @@ void SetMasterVolume(int32_t a0, int32_t a1)
     args[1] = (uint32_t)(uintptr_t)a1;
     (void)sf_draft_call(0x800C3814u, 2u, args);
 }
+
+/* Preserve the existing void host forwarding ABI for the matched PS1 routine. */
+SF_API void MovementGobjInitCAS(uint8_t *gobj, int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f)
+{
+    uint32_t args[7];
+    args[0] = (uint32_t)(uintptr_t)gobj;
+    args[1] = (uint32_t)a;
+    args[2] = (uint32_t)b;
+    args[3] = (uint32_t)c;
+    args[4] = (uint32_t)d;
+    args[5] = (uint32_t)e;
+    args[6] = (uint32_t)f;
+    (void)sf_draft_call(0x8004A240u, 7u, args);
+}
