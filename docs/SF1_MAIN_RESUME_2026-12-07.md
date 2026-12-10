@@ -7,8 +7,8 @@ hints, and no `volatile` on ordinary variables.
 
 ## Last published state
 
-- Last matching batch: round 73 (see "Resumed rounds"). Batch 29 was 270214a.
-- MAIN exact code: 464,036 / 817,844 B.
+- Last matching batch: round 74 (see "Resumed rounds"). Batch 29 was 270214a.
+- MAIN exact code: 464,684 / 817,844 B.
 - Batch integration appends to `src/recovered/demo_map_matches.c`. Routines that used
   MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation
   credit it in their comments and commit messages.
@@ -320,6 +320,8 @@ Check `origin/main` and the claims folder before taking any of these.
 - Round 72 adds sub_8008C10C (588 B), the extracted use-message helper used by PickupAddUseMsg and UseMsgUpdate4FlashlightChange. It preserves the locked/use callbacks, flashlight conditions, default-text fallback and text-handle assignment. The prototype has the same logic within PickupAddUseMsg. The empty-text prefix has an authored address binding with no Data credit. The batch also adds sub_80048B0C (588 B), the animated-character height helper, with the retail bone exclusions and four-word fallback copies. The SF2 prototype MAP names the related helper iMovementGobjUpdateCollisionLowestFrame (0x800643E0). Its instructions confirm the animation gating, bone-height role and halfword bounds output. SF1's original helper name is unknown. Both helpers add 1,176 B. MAIN 462,180.
 
 - Round 73 adds sub_800284C8 (600 B), corresponding to the unnamed prototype cas.c helper at 0x80029920. It applies sequence action flags or set defaults, copies the optional model header and handles the request-state flag reset. sub_8008A0AC (624 B) constructs collision walls from collected edges and preserves retail's selectable 384/64 height. Its counterpart is the unnamed prototype friendly.c helper at 0x80088BAC. Original helper names remain unknown. The batch also splits the former 632-byte span at 0x80092590 into SavePlayerPreserve (252 B, prototype MAP 0x80090418) and SavePlayerRestore (380 B, prototype MAP 0x8009058C). Preserve clamps retail health, saves the inventory and tick, and invokes the no-argument SOL helper on a level change. Restore preserves retail weapon/CAS and interface refreshes. All four routines use authored access views and add no Data credit. MAIN 464,036.
+
+- Round 74 reconstructs the whole former 648-byte SaveObjectivesNTimersReinit span as five actual routines. SaveObjectivesNTimersReinit is 224 B, SaveInternalTimer is 16 B, sub_800923F8 is a 48-byte retail weapon-21 adjustment, SaveReturnToSOL is 168 B, and sub_800924D0 is a 192-byte highest-level/SOL snapshot helper. Three function names and mSOLState are directly named by prototype SIPHON.MAP. The two helper names remain unknown. Every new boundary follows an original return/delay slot and the next routine's prologue or leaf body. mSOLState is a minimum 116-byte access view with no independent Data credit. MAIN 464,684.
 
 ## Deferred header batch (do once, at a session end)
 

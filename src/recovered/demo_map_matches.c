@@ -16573,3 +16573,122 @@ int32_t SavePlayerRestore(void)
     return 1;
 }
 #endif
+
+/* Retail 0x80092308, 224 bytes. SaveObjectivesNTimersReinit restores six objective words, restores or aborts the saved countdown, and writes the optional internal timer.
+ * Prototype SIPHON.MAP identifies SaveObjectivesNTimersReinit at 0x800902A4.
+ * Counterpart source is save.c. Local record fields are authored access
+ * views with unknown complete allocation extents and no independent Data credit.
+ * Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27,
+ * used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void SaveObjectivesNTimersReinit(void *argument, int32_t *timer)
+{
+    typedef struct SfReinitObjectives { uint8_t pad00[16]; uint32_t bits[6]; } SfReinitObjectives;
+    typedef struct SfReinitSaved { uint8_t pad00[112]; uint32_t bits[6]; int32_t countdown, timer; } SfReinitSaved;
+    extern SfReinitObjectives *sfReinitObjectives __asm__("SfNpcObjectiveState");
+    extern SfReinitSaved sfReinitSaved __asm__("SfSaveGameState");
+    extern void InterfaceCountdownAbort(void);
+    extern void InterfaceCountdownReset(int32_t ticks);
+
+    sfReinitObjectives = argument;
+    if (argument != 0) {
+        ((SfReinitObjectives *)argument)->bits[0] = sfReinitSaved.bits[0];
+        ((SfReinitObjectives *)argument)->bits[1] = sfReinitSaved.bits[1];
+        ((SfReinitObjectives *)argument)->bits[2] = sfReinitSaved.bits[2];
+        ((SfReinitObjectives *)argument)->bits[3] = sfReinitSaved.bits[3];
+        ((SfReinitObjectives *)argument)->bits[4] = sfReinitSaved.bits[4];
+        ((SfReinitObjectives *)argument)->bits[5] = sfReinitSaved.bits[5];
+    }
+    if (sfReinitSaved.countdown == 0)
+        InterfaceCountdownAbort();
+    else if (sfReinitSaved.countdown != 0x7fffffff)
+        InterfaceCountdownReset(sfReinitSaved.countdown);
+    if (timer != 0)
+        *timer = sfReinitSaved.timer;
+}
+#endif
+
+/* Retail 0x800923E8, 16 bytes. SaveInternalTimer writes the saved internal timer word.
+ * Prototype SIPHON.MAP identifies SaveInternalTimer at 0x80090384.
+ * Counterpart source is save.c. Local record fields are authored access
+ * views with unknown complete allocation extents and no independent Data credit.
+ * Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27,
+ * used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void SaveInternalTimer(uint32_t timer)
+{
+    typedef struct SfSavedTimer { uint8_t pad00[140]; uint32_t timer; } SfSavedTimer;
+    extern SfSavedTimer sfSavedTimer __asm__("SfSaveGameState");
+    sfSavedTimer.timer = timer;
+}
+#endif
+
+/* Retail 0x800923F8, 48 bytes. An unnamed retail helper applies PlayerChangeWpnCAS action 37 for weapon 21. Original helper name is unknown.
+ * Counterpart source is save.c. Local record fields are authored access
+ * views with unknown complete allocation extents and no independent Data credit.
+ * Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27,
+ * used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_800923F8(int32_t weapon)
+{
+    extern int16_t sfSolOffset __asm__("gPlayerOffset");
+    extern void sfSolChange(int16_t id, int32_t action) __asm__("PlayerChangeWpnCAS");
+    if (weapon == 21)
+        sfSolChange(sfSolOffset, 37);
+}
+#endif
+
+/* Retail 0x80092428, 168 bytes. SaveReturnToSOL restores saved health, armor, weapon, availability and all 26 inventory slots from mSOLState, preserving the retail weapon-21 adjustment.
+ * Prototype SIPHON.MAP identifies SaveReturnToSOL at 0x80090394.
+ * Counterpart source is save.c. Local record fields are authored access
+ * views with unknown complete allocation extents and no independent Data credit.
+ * Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27,
+ * used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void SaveReturnToSOL(void)
+{
+    typedef struct SfReturnSlot { uint8_t bytes[4]; } SfReturnSlot;
+    typedef struct SfReturnSaved { int32_t weapon; uint32_t available; SfReturnSlot slots[26]; uint8_t pad70[68]; uint16_t health, armor; } SfReturnSaved;
+    typedef struct SfReturnState { int32_t weapon; uint32_t available; SfReturnSlot slots[26]; uint16_t health, armor; } SfReturnState;
+    extern SfReturnSaved sfReturnSaved __asm__("SfSaveGameState");
+    extern SfReturnState mSOLState;
+    extern void sub_800923F8(int32_t weapon);
+    int32_t i;
+
+    sfReturnSaved.health = mSOLState.health;
+    sfReturnSaved.armor = mSOLState.armor;
+    sfReturnSaved.weapon = mSOLState.weapon;
+    sub_800923F8(mSOLState.weapon);
+    sfReturnSaved.available = mSOLState.available;
+    for (i = 0; i < 26; i++)
+        sfReturnSaved.slots[i] = mSOLState.slots[i];
+}
+#endif
+
+/* Retail 0x800924D0, 192 bytes. An unnamed retail helper updates the highest unlocked level and copies saved health, armor, weapon, availability and all 26 slots into mSOLState. The narrow level values use the signed comparison observed in retail. Original helper name is unknown.
+ * Counterpart source is save.c. Local record fields are authored access
+ * views with unknown complete allocation extents and no independent Data credit.
+ * Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27,
+ * used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_800924D0(void)
+{
+    typedef struct SfSolSlot { uint8_t bytes[4]; } SfSolSlot;
+    typedef struct SfSolBits { uint32_t level : 8, weapon : 8, radar : 1, flight : 1, highest : 5, rest : 9; } SfSolBits;
+    typedef struct SfSolSaved { int32_t weapon; uint32_t available; SfSolSlot slots[26]; uint8_t pad70[68]; uint16_t health, armor; } SfSolSaved;
+    typedef struct SfSolState { int32_t weapon; uint32_t available; SfSolSlot slots[26]; uint16_t health, armor; } SfSolState;
+    extern SfSolBits sfSolBits[] __asm__("mLevelData");
+    extern SfSolSaved sfSolSaved __asm__("SfSaveGameState");
+    extern SfSolState mSOLState;
+    int32_t i;
+
+    if ((int32_t)sfSolBits[0].highest < (int32_t)sfSolBits[0].level)
+        sfSolBits[0].highest = sfSolBits[0].level;
+    mSOLState.health = sfSolSaved.health;
+    mSOLState.armor = sfSolSaved.armor;
+    mSOLState.weapon = sfSolSaved.weapon;
+    mSOLState.available = sfSolSaved.available;
+    for (i = 0; i < 26; i++)
+        mSOLState.slots[i] = sfSolSaved.slots[i];
+}
+#endif

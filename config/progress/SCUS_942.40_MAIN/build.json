@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "c0ad93db44b0d281769975ef7c162f643032acf22927e5bd5d8ae74956447950",
+  "source_digest": "c093bcaef5e8d0e8f9b4ff31d2fffb9eac0bc3b95643e3e21c516a37257c98e5",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -23011,12 +23011,92 @@
       "compiled_size": 380,
       "compiled_sha256": "e64fe0d9b289b9425500181836ee3501728f0a5b4c2680bd0f59377635da18c2",
       "exact": true
+    },
+    {
+      "name": "SaveObjectivesNTimersReinit",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfNpcObjectiveState,SfSaveGameState"
+      ],
+      "address": "0x80092308",
+      "target_size": 224,
+      "compiled_size": 224,
+      "compiled_sha256": "bf2dd25942e03d6ad82e10f191729ac7f55e6132185fc8b7f8bf264f075ab08b",
+      "exact": true
+    },
+    {
+      "name": "SaveInternalTimer",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfSaveGameState"
+      ],
+      "address": "0x800923E8",
+      "target_size": 16,
+      "compiled_size": 16,
+      "compiled_sha256": "dec8043015140318719acd49af077f16d514eb4d7764a2be078b9ae60ae679f5",
+      "exact": true
+    },
+    {
+      "name": "sub_800923F8",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerOffset"
+      ],
+      "address": "0x800923F8",
+      "target_size": 48,
+      "compiled_size": 48,
+      "compiled_sha256": "2feb9a0529921024f1da3057027d8208a26c4b1ccbff9b5a2dfd95801e647f0d",
+      "exact": true
+    },
+    {
+      "name": "SaveReturnToSOL",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=mSOLState,SfSaveGameState"
+      ],
+      "address": "0x80092428",
+      "target_size": 168,
+      "compiled_size": 168,
+      "compiled_sha256": "1c41827572842d4ed22159771e1cf8fdcf0e20cb2f372d196af4296f048f3661",
+      "exact": true
+    },
+    {
+      "name": "sub_800924D0",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=mLevelData,SfSaveGameState,mSOLState"
+      ],
+      "address": "0x800924D0",
+      "target_size": 192,
+      "compiled_size": 192,
+      "compiled_sha256": "5271869d602fabc98afecdb1afa0b32b290ea518ee50556a06337158b51527c7",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "c0ad93db44b0d281769975ef7c162f643032acf22927e5bd5d8ae74956447950",
+    "source_digest": "c093bcaef5e8d0e8f9b4ff31d2fffb9eac0bc3b95643e3e21c516a37257c98e5",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

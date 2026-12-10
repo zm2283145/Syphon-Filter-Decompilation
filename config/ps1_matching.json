@@ -16282,6 +16282,69 @@
         "--dont-force-G0",
         "--absolute-externs=gObjPlayer,gCurrentWeapon,gWeaponsAvailable,gWeaponState,gameObjectsInfo,gPlayerOffset,gWeaponInfo,SfSaveGameState"
       ]
+    },
+    {
+      "name": "SaveObjectivesNTimersReinit",
+      "address": "0x80092308",
+      "size": 224,
+      "target_sha256": "bf2dd25942e03d6ad82e10f191729ac7f55e6132185fc8b7f8bf264f075ab08b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfNpcObjectiveState,SfSaveGameState"
+      ],
+      "prototype": "0x800902A4"
+    },
+    {
+      "name": "SaveInternalTimer",
+      "address": "0x800923E8",
+      "size": 16,
+      "target_sha256": "dec8043015140318719acd49af077f16d514eb4d7764a2be078b9ae60ae679f5",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfSaveGameState"
+      ],
+      "prototype": "0x80090384"
+    },
+    {
+      "name": "sub_800923F8",
+      "address": "0x800923F8",
+      "size": 48,
+      "target_sha256": "2feb9a0529921024f1da3057027d8208a26c4b1ccbff9b5a2dfd95801e647f0d",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerOffset"
+      ]
+    },
+    {
+      "name": "SaveReturnToSOL",
+      "address": "0x80092428",
+      "size": 168,
+      "target_sha256": "1c41827572842d4ed22159771e1cf8fdcf0e20cb2f372d196af4296f048f3661",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=mSOLState,SfSaveGameState"
+      ],
+      "prototype": "0x80090394"
+    },
+    {
+      "name": "sub_800924D0",
+      "address": "0x800924D0",
+      "size": 192,
+      "target_sha256": "5271869d602fabc98afecdb1afa0b32b290ea518ee50556a06337158b51527c7",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=mLevelData,SfSaveGameState,mSOLState"
+      ]
     }
   ],
   "external_functions": [
@@ -17884,10 +17947,6 @@
       "identity_evidence": "Existing retail address alias of the matched iTextAddStringCommon; no additional function credit."
     },
     {
-      "name": "sub_800924D0",
-      "address": "0x800924D0"
-    },
-    {
       "name": "sub_800CB250",
       "address": "0x800CB250"
     },
@@ -18403,11 +18462,6 @@
       "address": "0x8006ED44",
       "status": "unverified dependency",
       "identity_evidence": "Authored name; retail address binding only: mode-1 physics integrator called by sub_80071384"
-    },
-    {
-      "name": "sub_800923F8",
-      "address": "0x800923F8",
-      "status": "Unverified retail dependency. Called by SavePlayerRestore with the saved weapon. Address binding only; no code credit."
     }
   ],
   "global_pointer": "0x80115C68",
@@ -26584,6 +26638,14 @@
       "access_width": 1,
       "identity_evidence": "Authored name. Two branches of sub_8008C10C take this address before testing the string length. The executable begins this view with a zero byte. No Data matching credit.",
       "inferred_type": "Minimum char-array access view. Original variable name and full allocation extent unknown."
+    },
+    {
+      "name": "mSOLState",
+      "address": "0x80130F60",
+      "prototype": "0x80131578",
+      "size": 116,
+      "identity_evidence": "Prototype SIPHON.MAP name at 0x80131578. Retail save helpers copy the same start-of-level player state. This is a minimum observed access view; no independent Data credit.",
+      "inferred_type": "Weapon, availability, 26 four-byte inventory slots, and health/armor halfwords. Full original allocation extent unknown."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",
