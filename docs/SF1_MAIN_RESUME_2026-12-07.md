@@ -61,8 +61,20 @@ hints, and no `volatile` on ordinary variables.
   matcher compiles only the routine body, so a file-scope helper is not visible. An inner block
   that takes the helper's two pointer parameters as locals matches. A nested auto inline function
   adds an 8-byte frame shift.
+- Round 36 added sub_8001E8A4 (game camera cut) and sub_8003E984 (target cursor line layout)
+  (2 routines, 2,580 B). MAIN exact code is 396,800 / 817,844 B.
+- sub_8001E8A4 calls sub_80020258 on the scratchpad stack through SF_SPAD_CALL0.
+- sub_8003E984 reads gCamera absolutely (`--absolute-externs=gCamera`, `--expand-div`). Its
+  depth clamp only allocates like retail when the depth has its own named local.
 
 ## Parked (blockers recorded)
+
+- 0x80072274 (collision momentum exchange, prototype func_80071E04): retail keeps the
+  EGSMathFIXDiv ratio in a caller-saved register and spills it in a 192-byte frame. The
+  prototype C only matched by taking the ratio's address, which is a forcing construct.
+- 0x8003EE3C (target cursor sibling, prototype func_8003EF48 family): best 204/301
+  instructions. Retail copies the bracket half-width into a second register for the last
+  bracket line and the a/8 tick, and swaps $4/$5 for the a*2 and scale product temporaries.
 
 - sub_8003CED0: retail frame is 40 B; reaching it needs an unused 8-byte block.
 - sub_80087528: retail re-applies `andi 0xff` to a CSE'd target value before the compare.

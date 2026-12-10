@@ -9137,3 +9137,226 @@ int32_t sub_8001E350(void)
     return 1;
 }
 #endif
+
+/* 0x8001E8A4: sub_8001E8A4 (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_8001E76C (gamecam.c) is unnamed in the prototype SIPHON.MAP). Game camera cut: fetches the camera move info, snaps every camera parameter (position, look, eye, distance, angle, roll and field of view) straight to its target, refreshes the watch point and orbit placement, resets the move target and scale, then rebuilds the view on the scratchpad stack. Keeps the retail 16-byte copies into the 4-byte distance and field-of-view slots. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_8001E8A4(void)
+{
+    typedef struct SfCcVec { int32_t vx, vy, vz, pad; } SfCcVec;
+    typedef struct SfCcParam { int32_t mode; uint8_t pad4[52]; SfCcVec target; } SfCcParam;
+    typedef struct SfCcCamera {
+        uint8_t pad0[436];
+        SfCcParam pos;
+        uint8_t pad508[252];
+        SfCcParam look;
+        uint8_t pad832[576];
+        SfCcParam eye;
+        uint8_t pad1480[576];
+        SfCcParam dist;
+        uint8_t pad2128[252];
+        SfCcParam angle;
+        uint8_t pad2452[252];
+        SfCcParam roll;
+        uint8_t pad2776[252];
+        SfCcParam fov;
+        uint8_t pad3100[256];
+        SfCcVec moveTarget;
+        uint8_t pad3372[4];
+        SfCcVec moveScale;
+        uint8_t moveReset;
+    } SfCcCamera;
+    extern SfCcCamera *sfCcCamera __asm__("gCamera");
+    extern void sfCcMoveInfo(SfCcCamera *, int32_t, int32_t, int32_t) __asm__("CameraAccessMoveInfo");
+    extern int32_t sfCcOrbit(int32_t) __asm__("sub_8001E350");
+    extern void sfCcWatch(SfCcVec *) __asm__("sub_8001E710");
+    extern void sub_8001D9A4(void);
+    extern void sub_8001E314(void);
+    extern void sub_8001B51C(void);
+    extern void sub_80020258(void);
+    SfCcVec pos;
+    SfCcVec look;
+    SfCcVec angle;
+    SfCcVec roll;
+    SfCcVec watch;
+    SfCcVec eye;
+    SfCcVec ones;
+    int32_t dist;
+    int32_t fov;
+
+    if (sfCcCamera->dist.mode == 0) {
+        dist = sfCcCamera->dist.target.vx;
+    } else {
+        *(SfCcVec *)&dist = sfCcCamera->dist.target;
+    }
+    sfCcCamera->moveTarget.vx = dist;
+    sfCcMoveInfo(sfCcCamera, 1, 5, 0);
+    ones.vx = 1;
+    ones.vy = 1;
+    ones.vz = 1;
+    if (sfCcCamera->roll.mode == 0) {
+        roll.vx = sfCcCamera->roll.target.vx;
+    } else {
+        roll = sfCcCamera->roll.target;
+    }
+    sfCcCamera->moveTarget = roll;
+    sfCcCamera->moveScale = ones;
+    sfCcMoveInfo(sfCcCamera, 1, 7, 0);
+    sub_8001D9A4();
+    if (sfCcCamera->angle.mode == 0) {
+        angle.vx = sfCcCamera->angle.target.vx;
+    } else {
+        angle = sfCcCamera->angle.target;
+    }
+    ones.vx = 1;
+    ones.vy = 1;
+    ones.vz = 1;
+    sfCcCamera->moveTarget = angle;
+    sfCcCamera->moveScale = ones;
+    sfCcMoveInfo(sfCcCamera, 1, 6, 0);
+    sub_8001E314();
+    if (sfCcCamera->look.mode == 0) {
+        look.vx = sfCcCamera->look.target.vx;
+    } else {
+        look = sfCcCamera->look.target;
+    }
+    ones.vx = 1;
+    ones.vy = 1;
+    ones.vz = 1;
+    sfCcCamera->moveTarget = look;
+    sfCcCamera->moveScale = ones;
+    sfCcMoveInfo(sfCcCamera, 1, 1, 0);
+    sub_8001B51C();
+    sfCcOrbit(0);
+    if (sfCcCamera->pos.mode == 0) {
+        pos.vx = sfCcCamera->pos.target.vx;
+    } else {
+        pos = sfCcCamera->pos.target;
+    }
+    ones.vx = 1;
+    ones.vy = 1;
+    ones.vz = 1;
+    sfCcCamera->moveTarget = pos;
+    sfCcCamera->moveScale = ones;
+    sfCcMoveInfo(sfCcCamera, 1, 0, 0);
+    sfCcWatch(&watch);
+    ones.vx = 1;
+    ones.vy = 1;
+    ones.vz = 1;
+    sfCcCamera->moveTarget = watch;
+    sfCcCamera->moveScale = ones;
+    sfCcCamera->moveReset = 0;
+    sfCcMoveInfo(sfCcCamera, 1, 2, 1);
+    sfCcCamera->moveTarget = watch;
+    sfCcCamera->moveScale = ones;
+    sfCcMoveInfo(sfCcCamera, 1, 2, 0);
+    SF_SPAD_CALL0(sub_80020258);
+    if (sfCcCamera->eye.mode == 0) {
+        eye.vx = sfCcCamera->eye.target.vx;
+    } else {
+        eye = sfCcCamera->eye.target;
+    }
+    ones.vx = 1;
+    ones.vy = 1;
+    ones.vz = 1;
+    sfCcCamera->moveTarget = eye;
+    sfCcCamera->moveScale = ones;
+    sfCcMoveInfo(sfCcCamera, 1, 3, 0);
+    if (sfCcCamera->fov.mode == 0) {
+        fov = sfCcCamera->fov.target.vx;
+    } else {
+        *(SfCcVec *)&fov = sfCcCamera->fov.target;
+    }
+    sfCcCamera->moveTarget.vx = fov;
+    sfCcMoveInfo(sfCcCamera, 1, 8, 0);
+}
+#endif
+
+/* 0x8003E984: sub_8003E984 (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_8003EF48 (interface.c) is unnamed in the prototype SIPHON.MAP). Target cursor line layout: ages the trailing cursor lines (or clears the middle trail when not fresh), then sizes the reticle from the camera height over the target depth and the cursor scale and lays out the twelve crosshair and bracket lines around the screen point, setting their depth from the target depth clamped to at least 1. Hides the lines when the target is behind the view. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_8003E984(int32_t *scr, int32_t fresh)
+{
+    typedef struct SfTcLine { int32_t link; int32_t depth; uint32_t tag; int32_t color; int32_t xy0; int32_t xy1; } SfTcLine;
+    typedef struct SfTcView { int32_t pad0; uint16_t h; } SfTcView;
+    extern SfTcLine sfTcLines[36] __asm__("SfTargetCursorPolys");
+    extern int32_t sfTcScale __asm__("SfTargetCursorActive");
+    extern SfTcView **sfTcCamera __asm__("gCamera");
+#define SF_TC_XY(x, y) ((uint16_t)(x) | ((uint16_t)(y) << 16))
+    SfTcLine *lines = sfTcLines;
+    int32_t i;
+    int32_t size;
+    int32_t len;
+    int32_t half;
+    int32_t prod;
+    int32_t w;
+    int32_t t;
+    int32_t depth;
+
+    for (i = 35; i >= 20; i--) {
+        lines[i].xy0 = lines[i - 8].xy0;
+        lines[i].xy1 = lines[i - 8].xy1;
+        lines[i].depth = lines[i - 8].depth + 4;
+    }
+    if (fresh) {
+        for (i = 20; i >= 12; i--) {
+            lines[i].xy0 = lines[i - 8].xy0;
+            lines[i].xy1 = lines[i - 8].xy1;
+            lines[i].depth = lines[i - 8].depth + 4;
+        }
+    } else {
+        for (i = 20; i >= 12; i--) {
+            lines[i].xy1 = 0x04000400;
+            lines[i].xy0 = 0x04000400;
+        }
+    }
+    if (scr[2] > 0) {
+        w = (*sfTcCamera)->h * 60 / scr[2];
+        size = 4;
+        if (w >= 4) {
+            size = w;
+        }
+        w = size * sfTcScale / 4;
+        half = w / 2;
+        prod = w * sfTcScale;
+        len = w;
+        w = prod / 4;
+        t = w / 3;
+        lines[0].xy0 = SF_TC_XY(scr[0] - w * 2, scr[1]);
+        lines[0].xy1 = SF_TC_XY(scr[0] - w, scr[1]);
+        lines[1].xy0 = SF_TC_XY(scr[0] + w, scr[1]);
+        lines[1].xy1 = SF_TC_XY(scr[0] + w * 2, scr[1]);
+        lines[2].xy0 = SF_TC_XY(scr[0], scr[1] - len);
+        lines[2].xy1 = SF_TC_XY(scr[0], scr[1] - half);
+        lines[3].xy0 = SF_TC_XY(scr[0], scr[1] + half);
+        lines[3].xy1 = SF_TC_XY(scr[0], scr[1] + len);
+        lines[4].xy0 = SF_TC_XY(scr[0] - t, scr[1] - half);
+        lines[4].xy1 = SF_TC_XY(scr[0] + t, scr[1] - half);
+        lines[5].xy0 = SF_TC_XY(scr[0] - t, scr[1] + half);
+        lines[5].xy1 = SF_TC_XY(scr[0] + t, scr[1] + half);
+        lines[6].xy0 = SF_TC_XY(scr[0] - w, scr[1] - half);
+        lines[6].xy1 = SF_TC_XY(scr[0] - w, scr[1] + half);
+        lines[7].xy0 = SF_TC_XY(scr[0] + w, scr[1] - half);
+        lines[7].xy1 = SF_TC_XY(scr[0] + w, scr[1] + half);
+        lines[8].xy0 = SF_TC_XY(scr[0] - w, scr[1] - half);
+        lines[8].xy1 = SF_TC_XY(scr[0] - (w - t), scr[1] - half);
+        lines[9].xy0 = SF_TC_XY(scr[0] - w, scr[1] + half);
+        lines[9].xy1 = SF_TC_XY(scr[0] - (w - t), scr[1] + half);
+        lines[10].xy0 = SF_TC_XY(scr[0] + w, scr[1] - half);
+        lines[10].xy1 = SF_TC_XY(scr[0] + (w - t), scr[1] - half);
+        lines[11].xy0 = SF_TC_XY(scr[0] + w, scr[1] + half);
+        lines[11].xy1 = SF_TC_XY(scr[0] + (w - t), scr[1] + half);
+        depth = (scr[2] >> 3) - 10;
+        if (depth <= 0) {
+            depth = 1;
+        }
+        for (i = 11; i >= 0; i--) {
+            lines[i].depth = depth;
+        }
+        return;
+    }
+    for (i = 0; i < 12; i++) {
+        lines[i].xy1 = 0x04000400;
+        lines[i].xy0 = 0x04000400;
+    }
+#undef SF_TC_XY
+}
+#endif
