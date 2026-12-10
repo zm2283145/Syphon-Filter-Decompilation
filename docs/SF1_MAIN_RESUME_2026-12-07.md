@@ -7,8 +7,8 @@ hints, and no `volatile` on ordinary variables.
 
 ## Last published state
 
-- Last matching batch: round 38 (see "Resumed rounds"). Batch 29 was 270214a.
-- MAIN exact code: 403,196 / 817,844 B.
+- Last matching batch: round 39 (see "Resumed rounds"). Batch 29 was 270214a.
+- MAIN exact code: 408,452 / 817,844 B.
 - Batch integration appends to `src/recovered/demo_map_matches.c`. Routines that used
   MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation
   credit it in their comments and commit messages.
@@ -75,8 +75,8 @@ hints, and no `volatile` on ordinary variables.
   parameters are typed as vector structs rather than int pointers (gcc 2.7 struct/scalar
   aliasing).
 - `local/proto/cand_scan.py` style queue: unmatched MAIN routines with a same-size prototype
-  counterpart between ledger anchors. Untried: 0x8001A0A4 (camera.c func_80019B20),
-  0x800D0F08 EGSDisplayHAnimate, 0x8007EFD0 AnimateGobjElectrocute.
+  counterpart between ledger anchors. All three listed in round 38 were matched in round 39;
+  rerun the scan to replenish.
 - Round 38 added SfCASNotify_80029924 (CAS queue notify, cas.c func_8002AD98), FriendlyInit,
   sub_800520B0 (prototype ParticleBuildGlass) and sub_8009498C (prototype
   ShadowCalculateProjectionMatrix) (4 routines, 3,580 B). MAIN exact code is
@@ -88,6 +88,16 @@ hints, and no `volatile` on ordinary variables.
 - Converting a routine that has a host draft stand-in in src/recovered (main_a_retail_state.c)
   needs the stand-in moved to tools/host_compat/main_b_calls.c, otherwise matching.py stops
   with "Duplicate C function".
+- Round 39 added sub_8007EFD0 (prototype AnimateGobjElectrocute), EGSDisplayHAnimate and
+  sub_8001A0A4 (camera.c func_80019B20) (3 routines, 5,256 B). MAIN exact code is
+  408,452 / 817,844 B.
+- sub_8007EFD0's six saved/working frame matrices are separate 32-B symbols in retail; an
+  array global lets gcc CSE the element addresses (54/416 words).
+- EGSDisplayHAnimate is exact only when the body uses the object parameter through a cast
+  (a scoped SF_HA_OBJ macro), not a typed local copy; the copy moves `li $7,32767` ahead of
+  the `$21` parameter move (445/448 words).
+- The probe harness keeps only the function text, so file-scope macros vanish; expand them
+  into the body (sub_8001A0A4's spring copies) or define them inside the function.
 
 ## Parked (blockers recorded)
 

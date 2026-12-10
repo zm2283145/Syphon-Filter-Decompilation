@@ -15312,6 +15312,42 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "sub_8007EFD0",
+      "address": "0x8007EFD0",
+      "size": 1664,
+      "prototype": "0x8007DFD0",
+      "target_sha256": "2964a270a6d183c2919edb07009d1b19f69082c6af2e82dbff5038c04c080481",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSDisplayHAnimate",
+      "address": "0x800D0F08",
+      "size": 1792,
+      "prototype": "0x800CB1D8",
+      "target_sha256": "4ee9d10c0f722317f165288c06ec0c2d8830be4a71a167eb51113eda4eeea5bf",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_8001A0A4",
+      "address": "0x8001A0A4",
+      "size": 1800,
+      "prototype": "0x80019B20",
+      "target_sha256": "52a9035d5e1c8936705eca274781e7c347e79e98e12928b81894e32eec4dcb11",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -15582,12 +15618,6 @@
     {
       "name": "LoadImage",
       "address": "0x800E52AC",
-      "status": "unverified dependency",
-      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
-    },
-    {
-      "name": "EGSDisplayHAnimate",
-      "address": "0x800D0F08",
       "status": "unverified dependency",
       "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
     },
@@ -17129,10 +17159,6 @@
       "address": "0x8006090C"
     },
     {
-      "name": "sub_8007EFD0",
-      "address": "0x8007EFD0"
-    },
-    {
       "name": "sub_80040548",
       "address": "0x80040548"
     },
@@ -17459,10 +17485,6 @@
     {
       "name": "sub_800284C8",
       "address": "0x800284C8"
-    },
-    {
-      "name": "sub_8001A0A4",
-      "address": "0x8001A0A4"
     },
     {
       "name": "sub_8001F1B8",
@@ -25274,6 +25296,62 @@
       "address": "0x80013594",
       "size": 48,
       "identity_evidence": "Existing .rdata object D_80013594 (src/data/data_rdata_80010000.c owns the data): its first 32 bytes are the zero ground plane (point and normal) that sub_8009498C copies with eight lw/sw from lui/addiu 0x80013594 (gcc aggregate constant in the shadow.c .rdata)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfAnimateElecSaved0",
+      "address": "0x8011F298",
+      "size": 32,
+      "identity_evidence": "Authored name; retail address binding only: first saved electrocution frame matrix (32 B MATRIX) that sub_8007EFD0 accesses as its own lui/addiu symbol (animate.c .bss)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfAnimateElecSaved1",
+      "address": "0x8011F2B8",
+      "size": 32,
+      "identity_evidence": "Authored name; retail address binding only: second saved electrocution frame matrix (32 B MATRIX) that sub_8007EFD0 accesses as its own lui/addiu symbol (animate.c .bss)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfAnimateElecSaved2",
+      "address": "0x8011F2D8",
+      "size": 32,
+      "identity_evidence": "Authored name; retail address binding only: third saved electrocution frame matrix (32 B MATRIX) that sub_8007EFD0 accesses as its own lui/addiu symbol (animate.c .bss)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfAnimateElecCurrent0",
+      "address": "0x8011F2F8",
+      "size": 32,
+      "identity_evidence": "Authored name; retail address binding only: first working electrocution frame matrix (32 B MATRIX) that sub_8007EFD0 accesses as its own lui/addiu symbol (animate.c .bss)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfAnimateElecCurrent1",
+      "address": "0x8011F318",
+      "size": 32,
+      "identity_evidence": "Authored name; retail address binding only: second working electrocution frame matrix (32 B MATRIX) that sub_8007EFD0 accesses as its own lui/addiu symbol (animate.c .bss)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfAnimateElecCurrent2",
+      "address": "0x8011F338",
+      "size": 32,
+      "identity_evidence": "Authored name; retail address binding only: third working electrocution frame matrix (32 B MATRIX) that sub_8007EFD0 accesses as its own lui/addiu symbol (animate.c .bss)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfCamSpringScalar",
+      "address": "0x801183A8",
+      "size": 36,
+      "identity_evidence": "Authored name; retail address binding only: the 9-word scalar spring scratch block that sub_8001A0A4 fills before calling sub_8001A7AC (camera.c .bss)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfCamSpringVector",
+      "address": "0x801183CC",
+      "size": 108,
+      "identity_evidence": "Authored name; retail address binding only: the 108-byte vector spring scratch block that sub_8001A0A4 fills before calling sub_8001ABE4 or sub_8001A924 (camera.c .bss)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

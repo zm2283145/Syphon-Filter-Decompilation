@@ -10004,3 +10004,447 @@ uint8_t sub_8009498C(void *normalArg, void *outArg)
     return ok;
 }
 #endif
+
+/* 0x8007EFD0: sub_8007EFD0 (placeholder name kept because existing drafts bind it by this name; the prototype SIPHON.MAP names the counterpart AnimateGobjElectrocute (animate.c)). Electrocution animation: on first use saves the local matrices of three body frames, then each tick restores them, applies small random X/Y/Z rotation jitter to each frame (scaled by the effect intensity), rebuilds the frame matrices and updates the hierarchy; when the effect ends it restores the saved matrices and clears the active state. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_8007EFD0(void *gobjArg)
+{
+    typedef struct SfAeMat { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfAeMat;
+    typedef struct SfAeVec { int32_t vx, vy, vz, pad; } SfAeVec;
+    typedef struct SfAeMaster { uint8_t pad00[40]; int32_t flags; } SfAeMaster;
+    typedef struct SfAeAnim {
+        uint8_t pad00[8];
+        uint8_t flags;
+        uint8_t pad09[3];
+        void *frame;
+        SfAeMaster *master;
+        uint8_t pad14[4];
+        SfAeMat **bones;
+        uint8_t pad1c[8];
+        int16_t (*restRot)[4];
+    } SfAeAnim;
+    typedef struct SfAeGobj {
+        uint8_t pad00[8];
+        SfAeAnim *anim;
+        void *runtime;
+        uint8_t pad10[18];
+        uint8_t state;
+    } SfAeGobj;
+    extern SfAeMat SfAnimateElecSaved0;
+    extern SfAeMat SfAnimateElecSaved1;
+    extern SfAeMat SfAnimateElecSaved2;
+    extern SfAeMat SfAnimateElecCurrent0;
+    extern SfAeMat SfAnimateElecCurrent1;
+    extern SfAeMat SfAnimateElecCurrent2;
+    SfAeGobj *gobj = gobjArg;
+    SfAeVec rot;
+    SfAeVec jitter;
+    SfAeMat m1;
+    SfAeMat m2;
+    int32_t i;
+    SfAeMat *bone;
+
+    if ((gobj->state == 1 || gobj->state == 2) && (gobj->anim->master->flags & 0x400000) &&
+        !(gobj->anim->flags & 0x10) && gobj->runtime) {
+        i = 0;
+        iAnimateFrameRestoreLocalMatrix((void *)gobj->anim->bones[14], (void *)&SfAnimateElecSaved0, (void *)&SfAnimateElecCurrent0);
+        iAnimateFrameRestoreLocalMatrix((void *)gobj->anim->bones[6], (void *)&SfAnimateElecSaved1, (void *)&SfAnimateElecCurrent1);
+        iAnimateFrameRestoreLocalMatrix((void *)gobj->anim->bones[12], (void *)&SfAnimateElecSaved2, (void *)&SfAnimateElecCurrent2);
+        EGSFrameUpdateHierarchy(gobj->anim->frame);
+        m1.m[0][0] = gobj->anim->bones[6]->m[0][0];
+        m1.m[0][1] = -gobj->anim->bones[6]->m[0][1];
+        m1.m[0][2] = gobj->anim->bones[6]->m[0][2];
+        m1.m[1][0] = -gobj->anim->bones[6]->m[1][0];
+        m1.m[1][1] = gobj->anim->bones[6]->m[1][1];
+        m1.m[1][2] = -gobj->anim->bones[6]->m[1][2];
+        m1.m[2][0] = gobj->anim->bones[6]->m[2][0];
+        m1.m[2][1] = -gobj->anim->bones[6]->m[2][1];
+        m1.m[2][2] = gobj->anim->bones[6]->m[2][2];
+        m1.t[0] = gobj->anim->bones[6]->t[0];
+        m1.t[1] = -gobj->anim->bones[6]->t[1];
+        m1.t[2] = gobj->anim->bones[6]->t[2];
+        m2.m[0][0] = gobj->anim->bones[12]->m[0][0];
+        m2.m[0][1] = -gobj->anim->bones[12]->m[0][1];
+        m2.m[0][2] = gobj->anim->bones[12]->m[0][2];
+        m2.m[1][0] = -gobj->anim->bones[12]->m[1][0];
+        m2.m[1][1] = gobj->anim->bones[12]->m[1][1];
+        m2.m[1][2] = -gobj->anim->bones[12]->m[1][2];
+        m2.m[2][0] = gobj->anim->bones[12]->m[2][0];
+        m2.m[2][1] = -gobj->anim->bones[12]->m[2][1];
+        m2.m[2][2] = gobj->anim->bones[12]->m[2][2];
+        m2.t[0] = gobj->anim->bones[12]->t[0];
+        m2.t[1] = -gobj->anim->bones[12]->t[1];
+        m2.t[2] = gobj->anim->bones[12]->t[2];
+        for (; i < 15; i++) {
+            bone = gobj->anim->bones[i];
+            jitter.vx = (rand() & 0xFF) - 0x80;
+            jitter.vy = (rand() & 0xFF) - 0x80;
+            jitter.vz = (rand() & 0xFF) - 0x80;
+            if (i == 1 || i == 7 || i == 4 || i == 10 || i == 6 || i == 12) {
+                continue;
+            }
+            rot.vx = -gobj->anim->restRot[i][0];
+            rot.vy = gobj->anim->restRot[i][1];
+            rot.vz = -gobj->anim->restRot[i][2];
+            rot.vx += jitter.vx;
+            rot.vy += jitter.vy;
+            rot.vz += jitter.vz;
+            EGSFrameSetRotationParentYXZ((void *)bone, &rot);
+        }
+        EGSFrameUpdateHierarchy(gobj->anim->frame);
+        EGSFrameSetMatrix((void *)gobj->anim->bones[6], 0, (void *)&m1);
+        EGSFrameSetMatrix((void *)gobj->anim->bones[12], 0, (void *)&m2);
+        EGSFrameUpdateHierarchy(gobj->anim->frame);
+        iAnimateFrameSaveOffLocalMatrix((void *)gobj->anim->bones[14], (void *)&SfAnimateElecSaved0);
+        iAnimateFrameSaveOffLocalMatrix((void *)gobj->anim->bones[6], (void *)&SfAnimateElecSaved1);
+        iAnimateFrameSaveOffLocalMatrix((void *)gobj->anim->bones[12], (void *)&SfAnimateElecSaved2);
+    }
+}
+#endif
+
+/* 0x800D0F08: EGSDisplayHAnimate (prototype SIPHON.MAP name (egshmd.c), at the aligned position). Hierarchical display animation step: reads the next packed keyframe record of the animation script (handling the 0xFC loop marker and the start callback), decodes per-bone rotation deltas in 2/3/4/6-byte forms and optional translation bytes, rebuilds each changed frame's local matrix with EGSRotMatYXZ, or in blend mode eases the rotations toward the target pose with Fooble; at script end it either loops (with loop callback) or stops the animation. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void EGSDisplayHAnimate(uint8_t *hmd, uint8_t *objArg, int32_t a2)
+{
+    typedef struct SfHaMat { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfHaMat;
+    typedef struct SfHaRot { int16_t vx, vy, vz, pad; } SfHaRot;
+    typedef struct SfHaNode { SfHaMat local; uint8_t pad20[12]; uint8_t dirty; } SfHaNode;
+    typedef struct SfHaFrame { uint8_t pad00[32]; SfHaNode *node; } SfHaFrame;
+    typedef struct SfHaSkel { uint8_t pad00[4]; int32_t boneCount; } SfHaSkel;
+    typedef struct SfHaDamage { uint8_t pad00[32]; SfHaSkel *skeleton; } SfHaDamage;
+    typedef struct SfHaHmd {
+        uint8_t pad00[16];
+        SfHaDamage *damage;
+        uint8_t pad14[4];
+        SfHaFrame **frames;
+        uint8_t pad1c[8];
+        SfHaRot *rotations;
+    } SfHaHmd;
+    typedef void (*SfHaCallback)(void *, int32_t, int32_t);
+    typedef struct SfHaObj {
+        uint8_t pad00[4];
+        int16_t id;
+        uint8_t pad06[2];
+        union { uint32_t all; uint8_t steps; } flags;
+        uint8_t *start;
+        uint8_t *cur;
+        int32_t code;
+        uint8_t pad18[4];
+        SfHaCallback callback;
+        uint32_t callbackFlags;
+        int32_t callbackArg;
+        int32_t type;
+        int32_t loops;
+        uint8_t pad30[4];
+        SfHaRot targets[1];
+    } SfHaObj;
+    extern int16_t sfHaFooble(int32_t, int32_t) __asm__("Fooble");
+    extern void sfHaRotMat(SfHaRot *, SfHaMat *) __asm__("EGSRotMatYXZ");
+    extern void sfHaStop(void *, int32_t) __asm__("EGSDisplayHAStop");
+    uint8_t apply = a2;
+#define SF_HA_OBJ ((SfHaObj *)objArg)
+    SfHaMat mat;
+    SfHaHmd *h;
+    SfHaSkel *skel;
+    uint8_t blend;
+    int32_t code;
+    uint16_t mask;
+    uint16_t weight;
+    SfHaFrame **frames;
+    uint8_t *data;
+    uint8_t *start;
+    SfHaRot *rot;
+    SfHaFrame *frame;
+    SfHaNode *node;
+    SfHaNode *cur;
+    int32_t b;
+    int32_t n;
+    int32_t i;
+
+    weight = 0x7FFF;
+    data = SF_HA_OBJ->cur;
+    blend = (SF_HA_OBJ->flags.all >> 29) & 1;
+    h = (SfHaHmd *)hmd;
+    frames = h->frames;
+    skel = h->damage->skeleton;
+    if ((data[0] & 0xF0) != 0xF0) {
+        return;
+    }
+    code = data[1];
+    SF_HA_OBJ->code = code;
+    if (!blend) {
+        if (code == 0xFC && (SF_HA_OBJ->flags.all & 0x10000000)) {
+            data = SF_HA_OBJ->cur = SF_HA_OBJ->start;
+            code = data[1];
+            SF_HA_OBJ->code = code;
+        }
+        if ((SF_HA_OBJ->callbackFlags & 0x04000000) && (SF_HA_OBJ->callbackFlags & 0xFF) == code && SF_HA_OBJ->callback != 0) {
+            start = SF_HA_OBJ->start;
+            SF_HA_OBJ->callback(hmd, code | 0x04000000, SF_HA_OBJ->callbackArg);
+            if (SF_HA_OBJ->start != start) {
+                return;
+            }
+        }
+    } else {
+        n = SF_HA_OBJ->flags.steps;
+        if (code == 0xFC) {
+            data = SF_HA_OBJ->cur = SF_HA_OBJ->start;
+            code = data[1];
+        }
+        if (SF_HA_OBJ->type == 0x8000) {
+            weight = 0x2B2D;
+        } else if (SF_HA_OBJ->type == 0x4000) {
+            weight = 0x54D2;
+        }
+        if (--n == 0) {
+            SF_HA_OBJ->flags.all &= 0xDFFFFF00;
+        } else {
+            SF_HA_OBJ->flags.all = (SF_HA_OBJ->flags.all & ~0xFF) | n;
+        }
+    }
+    data += 2;
+    mask = (data[0] << 8) | data[1];
+    data += 2;
+    for (i = 0; i < skel->boneCount; i++, mask >>= 1) {
+        b = data[0];
+        rot = &h->rotations[i];
+        frame = frames[i];
+        if (blend) {
+            node = frame->node;
+            if (weight & 1) {
+                rot->vx = sfHaFooble(rot->vx, SF_HA_OBJ->targets[i].vx);
+                rot->vy = sfHaFooble(rot->vy, SF_HA_OBJ->targets[i].vy);
+                rot->vz = sfHaFooble(rot->vz, SF_HA_OBJ->targets[i].vz);
+                sfHaRotMat(rot, &mat);
+                mat.t[0] = node->local.t[0];
+                mat.t[1] = node->local.t[1];
+                mat.t[2] = node->local.t[2];
+                frame->node->local = mat;
+                frame->node->dirty = 1;
+            }
+            weight >>= 1;
+        }
+        if (mask & 1) {
+            if (blend) {
+                if (!(b & 0x80)) {
+                    data += 2;
+                } else if (b & 0x40) {
+                    data += 4;
+                } else if (!(b & 0x20)) {
+                    data += 3;
+                } else {
+                    data += 6;
+                }
+                if (code == 1 || i == 0) {
+                    data += 3;
+                }
+            } else {
+                if (!(b & 0x80)) {
+                    uint8_t b1 = data[1];
+                    data += 2;
+                    rot->vx += (int32_t)(b << 25) >> 27;
+                    rot->vy += (int32_t)((b << 30) | ((b1 & 0xE0) << 22)) >> 27;
+                    rot->vz += (int32_t)(b1 << 27) >> 27;
+                } else if (b & 0x40) {
+                    uint8_t b1 = data[1];
+                    uint8_t b2 = data[2];
+                    int32_t b3 = data[3];
+                    data += 4;
+                    rot->vx += (int32_t)((b << 26) | ((b1 & 0xF0) << 18)) >> 22;
+                    rot->vy += (int32_t)((b1 << 28) | ((b2 & 0xFC) << 20)) >> 22;
+                    rot->vz += ((int32_t)(b2 << 30) >> 22) | b3;
+                } else if (!(b & 0x20)) {
+                    uint8_t b1 = data[1];
+                    uint8_t b2 = data[2];
+                    data += 3;
+                    rot->vx += (int32_t)((b << 27) | ((b1 & 0xC0) << 19)) >> 25;
+                    rot->vy += (int32_t)((b1 << 26) | ((b2 & 0x80) << 18)) >> 25;
+                    rot->vz += (int32_t)(b2 << 25) >> 25;
+                } else {
+                    if (b & 0x10) {
+                        b |= 0xE0;
+                    } else {
+                        b &= 0x1F;
+                    }
+                    { int32_t t = ((uint8_t)b << 8) + data[1]; rot->vx = t; }
+                    { int32_t t = (data[2] << 8) + data[3]; rot->vy = t; }
+                    { int32_t t = (data[4] << 8) + data[5]; rot->vz = t; }
+                    data += 6;
+                }
+                if (code == 1) {
+                    mat.t[0] = (int8_t)data[0];
+                    mat.t[1] = -(data[1] << 24) >> 24;
+                    mat.t[2] = (int8_t)data[2];
+                    data += 3;
+                } else {
+                    cur = frame->node;
+                    if (i == 0) {
+                        data += 3;
+                    }
+                    mat.t[0] = cur->local.t[0];
+                    mat.t[1] = cur->local.t[1];
+                    mat.t[2] = cur->local.t[2];
+                }
+                if (apply) {
+                    sfHaRotMat(rot, &mat);
+                    frame->node->local = mat;
+                    frame->node->dirty = 1;
+                }
+            }
+        }
+    }
+    SF_HA_OBJ->cur = data;
+    if (!blend && data[1] == 0xFC) {
+        if ((SF_HA_OBJ->flags.all & 0x10000000) && --SF_HA_OBJ->loops != 0) {
+            if ((SF_HA_OBJ->callbackFlags & 0x10000000) && SF_HA_OBJ->callback != 0) {
+                SF_HA_OBJ->callback(hmd, 0x10000000, SF_HA_OBJ->callbackArg);
+            }
+        } else {
+            sfHaStop(hmd, SF_HA_OBJ->id);
+        }
+    }
+#undef SF_HA_OBJ
+}
+#endif
+
+/* 0x8001A0A4: sub_8001A0A4 (placeholder name kept; the prototype counterpart func_80019B20 (camera.c) is unnamed in the prototype SIPHON.MAP). Camera move step: when the move is active, runs the per-component spring integrator (sub_8001A7AC) on X only, on all three vector components through sub_8001ABE4 or sub_8001A924 (the latter followed by a Y spring), or on X/Y/Z separately, depending on the move mode, copying value/velocity/acceleration through the shared spring scratch blocks. Returns 0 for an unknown mode. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+uint8_t sub_8001A0A4(void *moveArg)
+{
+    typedef struct SfCamVec4 { int32_t vx, vy, vz, pad; } SfCamVec4;
+    typedef struct SfCamSpringScalarT {
+        int32_t value, vel, accel, target, targetVel, targetAccel, maxVel, maxAccel, gain;
+    } SfCamSpringScalarT;
+    typedef struct SfCamSpringVectorT {
+        SfCamVec4 value, vel, accel, target, targetVel, targetAccel;
+        int32_t maxVel, maxAccel, gain;
+    } SfCamSpringVectorT;
+    typedef struct SfCamMoveInfo {
+        uint8_t active;
+        uint8_t pad01[3];
+        int32_t type;
+        int32_t mode;
+        SfCamVec4 value, vel, accel;
+        uint8_t pad3c[32];
+        SfCamVec4 motionValue, motionVel, motionAccel;
+        uint8_t pad8c[80];
+        SfCamVec4 limit[3];
+    } SfCamMoveInfo;
+    extern SfCamSpringScalarT SfCamSpringScalar;
+    extern SfCamSpringVectorT SfCamSpringVector;
+    void sub_8001A7AC(SfCamSpringScalarT *);
+    void sub_8001ABE4(SfCamSpringVectorT *);
+    void sub_8001A924(SfCamSpringVectorT *);
+    SfCamMoveInfo *move = moveArg;
+    uint8_t ret = 1;
+
+    if (move->active == 1) {
+        if (move->type == 0) {
+            SfCamSpringScalar.value = move->value.vx;
+            SfCamSpringScalar.vel = move->vel.vx;
+            SfCamSpringScalar.accel = move->accel.vx;
+            SfCamSpringScalar.target = move->motionValue.vx;
+            SfCamSpringScalar.targetVel = move->motionVel.vx;
+            SfCamSpringScalar.targetAccel = move->motionAccel.vx;
+            SfCamSpringScalar.maxVel = move->limit[0].vx;
+            SfCamSpringScalar.maxAccel = move->limit[1].vx;
+            SfCamSpringScalar.gain = move->limit[2].vx;
+            sub_8001A7AC(&SfCamSpringScalar);
+            move->value.vx = SfCamSpringScalar.value;
+            move->vel.vx = SfCamSpringScalar.vel;
+            move->accel.vx = SfCamSpringScalar.accel;
+        } else {
+            switch (move->mode) {
+            case 0:
+                SfCamSpringVector.value = move->value;
+                SfCamSpringVector.vel = move->vel;
+                SfCamSpringVector.accel = move->accel;
+                SfCamSpringVector.target = move->motionValue;
+                SfCamSpringVector.targetVel = move->motionVel;
+                SfCamSpringVector.targetAccel = move->motionAccel;
+                SfCamSpringVector.maxVel = move->limit[0].vx;
+                SfCamSpringVector.maxAccel = move->limit[1].vx;
+                SfCamSpringVector.gain = move->limit[2].vx;
+                sub_8001ABE4(&SfCamSpringVector);
+                move->value = SfCamSpringVector.value;
+                move->vel = SfCamSpringVector.vel;
+                move->accel = SfCamSpringVector.accel;
+                break;
+            case 1:
+                SfCamSpringVector.value = move->value;
+                SfCamSpringVector.vel = move->vel;
+                SfCamSpringVector.accel = move->accel;
+                SfCamSpringVector.target = move->motionValue;
+                SfCamSpringVector.targetVel = move->motionVel;
+                SfCamSpringVector.targetAccel = move->motionAccel;
+                SfCamSpringVector.maxVel = move->limit[0].vx;
+                SfCamSpringVector.maxAccel = move->limit[1].vx;
+                SfCamSpringVector.gain = move->limit[2].vx;
+                sub_8001A924(&SfCamSpringVector);
+                move->value = SfCamSpringVector.value;
+                move->vel = SfCamSpringVector.vel;
+                move->accel = SfCamSpringVector.accel;
+                SfCamSpringScalar.value = move->value.vy;
+                SfCamSpringScalar.vel = move->vel.vy;
+                SfCamSpringScalar.accel = move->accel.vy;
+                SfCamSpringScalar.target = move->motionValue.vy;
+                SfCamSpringScalar.targetVel = move->motionVel.vy;
+                SfCamSpringScalar.targetAccel = move->motionAccel.vy;
+                SfCamSpringScalar.maxVel = move->limit[0].vy;
+                SfCamSpringScalar.maxAccel = move->limit[1].vy;
+                SfCamSpringScalar.gain = move->limit[2].vy;
+                sub_8001A7AC(&SfCamSpringScalar);
+                move->value.vy = SfCamSpringScalar.value;
+                move->vel.vy = SfCamSpringScalar.vel;
+                move->accel.vy = SfCamSpringScalar.accel;
+                break;
+            case 2:
+                SfCamSpringScalar.value = move->value.vx;
+                SfCamSpringScalar.vel = move->vel.vx;
+                SfCamSpringScalar.accel = move->accel.vx;
+                SfCamSpringScalar.target = move->motionValue.vx;
+                SfCamSpringScalar.targetVel = move->motionVel.vx;
+                SfCamSpringScalar.targetAccel = move->motionAccel.vx;
+                SfCamSpringScalar.maxVel = move->limit[0].vx;
+                SfCamSpringScalar.maxAccel = move->limit[1].vx;
+                SfCamSpringScalar.gain = move->limit[2].vx;
+                sub_8001A7AC(&SfCamSpringScalar);
+                move->value.vx = SfCamSpringScalar.value;
+                move->vel.vx = SfCamSpringScalar.vel;
+                move->accel.vx = SfCamSpringScalar.accel;
+                SfCamSpringScalar.value = move->value.vy;
+                SfCamSpringScalar.vel = move->vel.vy;
+                SfCamSpringScalar.accel = move->accel.vy;
+                SfCamSpringScalar.target = move->motionValue.vy;
+                SfCamSpringScalar.targetVel = move->motionVel.vy;
+                SfCamSpringScalar.targetAccel = move->motionAccel.vy;
+                SfCamSpringScalar.maxVel = move->limit[0].vy;
+                SfCamSpringScalar.maxAccel = move->limit[1].vy;
+                SfCamSpringScalar.gain = move->limit[2].vy;
+                sub_8001A7AC(&SfCamSpringScalar);
+                move->value.vy = SfCamSpringScalar.value;
+                move->vel.vy = SfCamSpringScalar.vel;
+                move->accel.vy = SfCamSpringScalar.accel;
+                SfCamSpringScalar.value = move->value.vz;
+                SfCamSpringScalar.vel = move->vel.vz;
+                SfCamSpringScalar.accel = move->accel.vz;
+                SfCamSpringScalar.target = move->motionValue.vz;
+                SfCamSpringScalar.targetVel = move->motionVel.vz;
+                SfCamSpringScalar.targetAccel = move->motionAccel.vz;
+                SfCamSpringScalar.maxVel = move->limit[0].vz;
+                SfCamSpringScalar.maxAccel = move->limit[1].vz;
+                SfCamSpringScalar.gain = move->limit[2].vz;
+                sub_8001A7AC(&SfCamSpringScalar);
+                move->value.vz = SfCamSpringScalar.value;
+                move->vel.vz = SfCamSpringScalar.vel;
+                move->accel.vz = SfCamSpringScalar.accel;
+                break;
+            default:
+                ret = 0;
+                break;
+            }
+        }
+    }
+    return ret;
+}
+#endif
