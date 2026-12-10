@@ -1,7 +1,7 @@
 {
  "version": "SCES_019.10_MAIN",
  "executable_sha256": "fea24ce00b8984317bc498fb1ec805d46f3216e2cee0774744a4c2e00bd3bd6b",
- "verified_us_commit": "49524d293fd358ee23e59b5823f6f734c9420e27",
+ "verified_us_commit": "f0a895bade3744625d2b3efb9afd499799323f7d",
  "functions": [
   {
    "name": "ReverbOn",
@@ -3544,6 +3544,20 @@
    ],
    "source_path": "src/recovered/demo_map_matches.c",
    "us_address": "0x8004B57C"
+  },
+  {
+   "name": "sub_8002F5D8",
+   "address": "0x8002FB60",
+   "size": 556,
+   "target_sha256": "7b539d7c69aeaad75b0428404bc49f9042f2e313bb9eef1f696397529ec4deb6",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gCurrentWeapon,sf_ui_weapon_view,gCamera,gObjPlayer,gSniperCam"
+   ],
+   "source_path": "src/recovered/demo_map_matches.c",
+   "us_address": "0x8002F5D8"
   }
  ],
  "external_functions": [
@@ -4026,6 +4040,30 @@
   {
    "name": "sub_8004B20C",
    "address": "0x8004B868"
+  },
+  {
+   "name": "EGSDisplayDeleteAnim",
+   "address": "0x800C87C8"
+  },
+  {
+   "name": "SysLoadTextureCacheOverlay",
+   "address": "0x800160E4"
+  },
+  {
+   "name": "GameCameraSetModeStrafe",
+   "address": "0x8001D50C"
+  },
+  {
+   "name": "GameCameraSetModeTarget",
+   "address": "0x8001D5A0"
+  },
+  {
+   "name": "InterfaceSetMode",
+   "address": "0x80044EA4"
+  },
+  {
+   "name": "sub_8002F598",
+   "address": "0x8002FB20"
   }
  ],
  "global_symbols": [
@@ -4974,8 +5012,25 @@
    "address": "0x80119E14",
    "size": 12,
    "access_width": 4
+  },
+  {
+   "name": "SfSniperViewFov",
+   "address": "0x80116B0C",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "SfSniperViewFovTarget",
+   "address": "0x80116B10",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "SfWord_80116654",
+   "address": "0x80117254",
+   "size": 4
   }
  ],
- "verified_functions": 349,
- "verified_bytes": 33532
+ "verified_functions": 350,
+ "verified_bytes": 34088
 }

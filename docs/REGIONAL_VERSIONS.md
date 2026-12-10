@@ -309,3 +309,11 @@ All apparent direct JAL references to that address occur inside the embedded
 HOG animation archive. The inventories retain those rejected candidate records
 and their asset-word addresses. The complete rebuilt routines establish the
 code boundaries used by the reports.
+
+
+The aiming-mode helper at US 0x8002F5D8 also reproduces all 556 bytes in each
+additional retail build. Each entry uses the corresponding camera object,
+weapon table and saved-view bindings recovered from that executable. The
+sniper-camera binding follows the original pointer adjustment from its saved
+view at offset 3356. This establishes the address used by the code and leaves
+the full original camera allocation extent unknown.

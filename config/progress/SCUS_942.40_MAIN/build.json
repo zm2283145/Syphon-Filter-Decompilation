@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "3ba68c3c779b93e11d4305f1906d1b05b726237894d40fa6f3f00f2b550143c3",
+  "source_digest": "fc84d488bd0757142b4fe9b3f3cfaabec0c8fb498d53ed3507d7d9c289d87c6d",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -22855,12 +22855,29 @@
       "compiled_size": 556,
       "compiled_sha256": "e7a0a26804d7e0d0e302d845076ba93550d6834192fe5b0b5159c494c65a2596",
       "exact": true
+    },
+    {
+      "name": "sub_8002F804",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gCurrentWeapon,gCamera,gObjPlayer,gSniperCam,gInterfaceCurrentMode",
+        "--absolute-la"
+      ],
+      "address": "0x8002F804",
+      "target_size": 580,
+      "compiled_size": 580,
+      "compiled_sha256": "4cbf46182a609daaec961a89eb2a36442c21a633137704285fbf5adf0ce987f4",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "3ba68c3c779b93e11d4305f1906d1b05b726237894d40fa6f3f00f2b550143c3",
+    "source_digest": "fc84d488bd0757142b4fe9b3f3cfaabec0c8fb498d53ed3507d7d9c289d87c6d",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

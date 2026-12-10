@@ -16163,6 +16163,19 @@
         "--dont-force-G0",
         "--absolute-externs=gCurrentWeapon,sf_ui_weapon_view,gCamera,gObjPlayer,gSniperCam"
       ]
+    },
+    {
+      "name": "sub_8002F804",
+      "address": "0x8002F804",
+      "size": 580,
+      "target_sha256": "4cbf46182a609daaec961a89eb2a36442c21a633137704285fbf5adf0ce987f4",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gCurrentWeapon,gCamera,gObjPlayer,gSniperCam,gInterfaceCurrentMode",
+        "--absolute-la"
+      ]
     }
   ],
   "external_functions": [
@@ -17768,10 +17781,6 @@
     {
       "name": "sub_8003B030",
       "address": "0x8003B030"
-    },
-    {
-      "name": "sub_8002F804",
-      "address": "0x8002F804"
     },
     {
       "name": "sub_8008507C",
