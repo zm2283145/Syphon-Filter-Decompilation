@@ -14853,6 +14853,112 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "sub_80090490",
+      "address": "0x80090490",
+      "size": 388,
+      "target_sha256": "35dac216ce5cb64b48615a8b6fdcc05fad3d7bcf80ad082aae3380f1dd2c8c2e",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gObjPlayer,gameObjectsInfo,gameObjectsModelInfo,gCurrentWeapon"
+      ]
+    },
+    {
+      "name": "SndSysCheckXADoneCallback",
+      "address": "0x8006C1A0",
+      "size": 100,
+      "prototype": "0x8006AAE0",
+      "target_sha256": "75707ba3b19c02047057892b96fb04d706bbe21aa86f93bfefdf28135fcae93a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_8006C204",
+      "address": "0x8006C204",
+      "size": 124,
+      "target_sha256": "6caa3f8b8c849215a03162d81d48c6fa82c80e15b13c8287fbc4298f576f3c21",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_8006C280",
+      "address": "0x8006C280",
+      "size": 100,
+      "target_sha256": "9818397062a58938313c69118129b3be78f5b62188658e640bc0dd376f8abdc7",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_8006C2E4",
+      "address": "0x8006C2E4",
+      "size": 68,
+      "target_sha256": "19b236e2424a2d3bf4b8f0948e66deb716ac8db64219874c1fc63664eb5b74e3",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "ParticleSparkFence",
+      "address": "0x80051684",
+      "size": 228,
+      "prototype": "0x800520CC",
+      "target_sha256": "5f2b644a0c8b4c3d992c519162838527648c38e633f6421bda69ef3cfb91cfad",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gObjPlayer"
+      ]
+    },
+    {
+      "name": "ParticleElectricalSparkShow",
+      "address": "0x80051768",
+      "size": 8,
+      "prototype": "0x800521DC",
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "ParticleElectricalSparkHide",
+      "address": "0x80051770",
+      "size": 8,
+      "prototype": "0x800521E4",
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "ParticleElectricalSpark",
+      "address": "0x80051778",
+      "size": 256,
+      "prototype": "0x800521EC",
+      "target_sha256": "45b641c0dd8b66da99594e79de023cbeaa3d2b68f7bd799223ec3e3fd5668ab1",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -24670,6 +24776,13 @@
       "size": 16,
       "access_width": 4,
       "identity_evidence": "Authored name; the 16-byte vector sub_8001E710 copies into the camera with its look target. Authored access view only; no original declaration, allocation or data matching claim",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfData_80011F60",
+      "address": "0x80011F60",
+      "size": 16,
+      "identity_evidence": "Read-only 16-byte vector copied by ParticleElectricalSpark (lui/addiu 0x80011F60 then four word loads in US retail).",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

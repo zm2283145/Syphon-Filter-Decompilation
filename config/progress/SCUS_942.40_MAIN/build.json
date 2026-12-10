@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "960fe262af0c755b6a09ce44f1d31c722c839895bef6fe908127fce9592bd038",
+  "source_digest": "fbbf209da27f4148b9f204eb086042da3806f5b9378b7814540c8877e48749de",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -21206,12 +21206,149 @@
       "compiled_size": 8,
       "compiled_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
       "exact": true
+    },
+    {
+      "name": "sub_80090490",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gObjPlayer,gameObjectsInfo,gameObjectsModelInfo,gCurrentWeapon"
+      ],
+      "address": "0x80090490",
+      "target_size": 388,
+      "compiled_size": 388,
+      "compiled_sha256": "35dac216ce5cb64b48615a8b6fdcc05fad3d7bcf80ad082aae3380f1dd2c8c2e",
+      "exact": true
+    },
+    {
+      "name": "SndSysCheckXADoneCallback",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8006C1A0",
+      "target_size": 100,
+      "compiled_size": 100,
+      "compiled_sha256": "75707ba3b19c02047057892b96fb04d706bbe21aa86f93bfefdf28135fcae93a",
+      "exact": true
+    },
+    {
+      "name": "sub_8006C204",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8006C204",
+      "target_size": 124,
+      "compiled_size": 124,
+      "compiled_sha256": "6caa3f8b8c849215a03162d81d48c6fa82c80e15b13c8287fbc4298f576f3c21",
+      "exact": true
+    },
+    {
+      "name": "sub_8006C280",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8006C280",
+      "target_size": 100,
+      "compiled_size": 100,
+      "compiled_sha256": "9818397062a58938313c69118129b3be78f5b62188658e640bc0dd376f8abdc7",
+      "exact": true
+    },
+    {
+      "name": "sub_8006C2E4",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8006C2E4",
+      "target_size": 68,
+      "compiled_size": 68,
+      "compiled_sha256": "19b236e2424a2d3bf4b8f0948e66deb716ac8db64219874c1fc63664eb5b74e3",
+      "exact": true
+    },
+    {
+      "name": "ParticleSparkFence",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gObjPlayer"
+      ],
+      "address": "0x80051684",
+      "target_size": 228,
+      "compiled_size": 228,
+      "compiled_sha256": "5f2b644a0c8b4c3d992c519162838527648c38e633f6421bda69ef3cfb91cfad",
+      "exact": true
+    },
+    {
+      "name": "ParticleElectricalSparkShow",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80051768",
+      "target_size": 8,
+      "compiled_size": 8,
+      "compiled_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "exact": true
+    },
+    {
+      "name": "ParticleElectricalSparkHide",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80051770",
+      "target_size": 8,
+      "compiled_size": 8,
+      "compiled_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "exact": true
+    },
+    {
+      "name": "ParticleElectricalSpark",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80051778",
+      "target_size": 256,
+      "compiled_size": 256,
+      "compiled_sha256": "45b641c0dd8b66da99594e79de023cbeaa3d2b68f7bd799223ec3e3fd5668ab1",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "960fe262af0c755b6a09ce44f1d31c722c839895bef6fe908127fce9592bd038",
+    "source_digest": "fbbf209da27f4148b9f204eb086042da3806f5b9378b7814540c8877e48749de",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

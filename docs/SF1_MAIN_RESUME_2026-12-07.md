@@ -23,6 +23,13 @@ hints, and no `volatile` on ordinary variables.
   uses. A typed local copy of the parameter costs one extra `move`.
 - The former 348-B "sub_800669B4" inventory span and the 412-B "sub_80016B98" span each cover
   several functions. Both are now split at their real starts.
+- Round 31 added sub_80090490, SndSysCheckXADoneCallback, sub_8006C204, sub_8006C280,
+  sub_8006C2E4, ParticleSparkFence, ParticleElectricalSparkShow, ParticleElectricalSparkHide and
+  ParticleElectricalSpark (9 routines, 1,280 B). MAIN exact code is 383,656 / 817,844 B.
+  The 0x8006C1A0 and 0x80051684 inventory spans were each four functions.
+- sub_80017D78 (92 B) and sub_8003FB0C (312 B) compile exact but are not integrated: their spans
+  absorb inventory entries 0x80017D7C and 0x8003FB14, which carry source definitions from xport
+  drafts. Merging those entries needs a separate decision.
 
 ## Parked (blockers recorded)
 

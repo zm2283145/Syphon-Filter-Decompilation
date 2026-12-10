@@ -7621,3 +7621,227 @@ void GameSysRestartLevel(void)
 {
 }
 #endif
+
+/* 0x80090490: sub_80090490 (authored name; pickup-area sibling of UseKey). Checks whether the player can use a pickup area with the current weapon. The weapon comes from gCurrentWeapon for the player object, otherwise from the object record byte at +36 or its 0x3000 flags (19 or 20). It scans the active use records for kind 3 and, if weapon 25 meets model class 92 or weapon 24 meets class 88, sends message 34 to the player (sub_80025204) and returns 1. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_80090490(void)
+{
+    typedef struct SfUseRecord {
+        int16_t ref_id;
+        int16_t kind;
+        int16_t unknown_04;
+    } SfUseRecord;
+    extern void sub_80025204(int16_t player, int32_t message);
+    extern int32_t gPlayerOffsetWords[];
+    extern int32_t gCurrentWeapon;
+    extern int32_t SfWord_8011683C;
+    extern SfUseRecord SfHalf_8012175A[];
+    int32_t id = *(int16_t *)(gObjPlayer + 2);
+    int32_t weapon;
+    int32_t model;
+    int32_t flags;
+    int32_t i;
+
+    if (id != gPlayerOffsetWords[0]) {
+        if (gameObjectsInfo[id].opaque24[0] != 0) {
+            weapon = gameObjectsInfo[id].opaque24[0];
+        } else {
+            flags = *(uint32_t *)gameObjectsInfo[id].opaque24 & 0x3000;
+            if (flags != 0x1000) {
+                weapon = (flags == 0x2000) ? 20 : 0;
+            } else {
+                weapon = 19;
+            }
+        }
+    } else {
+        weapon = gCurrentWeapon;
+    }
+    for (i = 0; i < SfWord_8011683C; i++) {
+        if (SfHalf_8012175A[i].kind == 3) {
+            if (SfHalf_8012175A[i].ref_id != 666) {
+                model = gameObjectsModelInfo[gameObjectsInfo[SfHalf_8012175A[i].ref_id].definition_00].class_00;
+            } else {
+                model = 666;
+            }
+            if ((weapon == 25 && model == 92) || (weapon == 24 && model == 88)) {
+                sub_80025204((int16_t)gPlayerOffsetWords[0], 34);
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+#endif
+
+/* 0x8006C1A0: SndSysCheckXADoneCallback (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position (demo 0x8006CCE4)). While an XA stream is playing, re-queues itself for the next tick through SysExeTickQueueTimer. Once it stops, calls the player's callback with the player. Retail passes a player record where the prototype passes a bare callback. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void SndSysCheckXADoneCallback(void *player)
+{
+    typedef struct SfXaSequence {
+        uint8_t (*ready)(void);
+        int32_t *tracks;
+        int32_t count;
+        int32_t index;
+    } SfXaSequence;
+    typedef struct SfXaPlayer {
+        void (*callback)(void *player);
+        SfXaSequence *sequence;
+    } SfXaPlayer;
+
+    if ((uint8_t)SysSoundIsXAPlaying()) {
+        SysExeTickQueueTimer(SndSysCheckXADoneCallback, 1, (int32_t)player);
+    } else if (player != NULL) {
+        ((SfXaPlayer *)player)->callback(player);
+    }
+}
+#endif
+
+/* 0x8006C204: sub_8006C204 (authored name; unnamed static inside the demo SIPHON.MAP SndSysCheckXADoneCallback span). Plays the next XA track of a player's sequence through SysPlayXA, advances the sequence index and, while tracks remain, queues SndSysCheckXADoneCallback after 20 ticks. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void sub_8006C204(void *player)
+{
+    typedef struct SfXaSequence {
+        uint8_t (*ready)(void);
+        int32_t *tracks;
+        int32_t count;
+        int32_t index;
+    } SfXaSequence;
+    typedef struct SfXaPlayer {
+        void (*callback)(void *player);
+        SfXaSequence *sequence;
+    } SfXaPlayer;
+    extern void SndSysCheckXADoneCallback(void *player);
+    extern void SysPlayXA(int32_t track, void *entity, int32_t force);
+    SfXaSequence *sequence = ((SfXaPlayer *)player)->sequence;
+
+    SysPlayXA(sequence->tracks[sequence->index], 0, 1);
+    if (++sequence->index < sequence->count) {
+        SysExeTickQueueTimer(SndSysCheckXADoneCallback, 20, (int32_t)player);
+    }
+}
+#endif
+
+/* 0x8006C280: sub_8006C280 (authored name; unnamed static inside the demo SIPHON.MAP SndSysCheckXADoneCallback span). Waits for an XA sequence's optional ready callback and then queues sub_8006C204 for the next tick. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void sub_8006C280(void *player)
+{
+    typedef struct SfXaSequence {
+        uint8_t (*ready)(void);
+        int32_t *tracks;
+        int32_t count;
+        int32_t index;
+    } SfXaSequence;
+    typedef struct SfXaPlayer {
+        void (*callback)(void *player);
+        SfXaSequence *sequence;
+    } SfXaPlayer;
+    extern void sub_8006C204(void *player);
+    uint8_t (*ready)(void) = ((SfXaPlayer *)player)->sequence->ready;
+
+    if (ready == NULL || ready()) {
+        SysExeTickQueueTimer(sub_8006C204, 1, (int32_t)player);
+    }
+}
+#endif
+
+/* 0x8006C2E4: sub_8006C2E4 (authored name kept because overlay bindings already call it; the demo SIPHON.MAP names the aligned routine SysSoundStartXAString (demo 0x8006CE28), uncertain). Starts an XA sequence: stops current XA, sets the player's callback to sub_8006C280, rewinds the sequence index and runs sub_8006C280. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void sub_8006C2E4(void *player)
+{
+    typedef struct SfXaSequence {
+        uint8_t (*ready)(void);
+        int32_t *tracks;
+        int32_t count;
+        int32_t index;
+    } SfXaSequence;
+    typedef struct SfXaPlayer {
+        void (*callback)(void *player);
+        SfXaSequence *sequence;
+    } SfXaPlayer;
+    extern void SysStopXA(void);
+    extern void sub_8006C280(void *player);
+
+    SysStopXA();
+    ((SfXaPlayer *)player)->callback = sub_8006C280;
+    ((SfXaPlayer *)player)->sequence->index = 0;
+    sub_8006C280(player);
+}
+#endif
+
+/* 0x80051684: ParticleSparkFence (prototype SIPHON.MAP name at the aligned position (prototype 0x800520CC); retail derives the kind from sub_800D0028). Spawns fence sparks toward the player: normalises the horizontal vector from the hit point to the player, emits ParticleHitWall with colour 0xFFC8C8 and stores the player-animation-derived kind (sub_800D0028 + 28) in the group byte at +38. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void ParticleSparkFence(int32_t *pos)
+{
+    typedef struct SfSparkVector {
+        int32_t vx;
+        int32_t vy;
+        int32_t vz;
+        int32_t pad;
+    } SfSparkVector;
+    extern uint8_t *ParticleHitWall(int32_t unused, SfOffset4 *pos, uint8_t *normal, uint32_t color);
+    SfSparkVector dir;
+    SfSparkVector target;
+    int32_t kind;
+    uint8_t *particle;
+
+    kind = (int16_t)sub_800D0028(*(uint8_t **)(gObjPlayer + 8)) + 28;
+    target = **(SfSparkVector **)(gObjPlayer + 12);
+    target.vy = pos[1];
+    dir.vx = target.vx - pos[0];
+    dir.vy = target.vy - pos[1];
+    dir.vz = target.vz - pos[2];
+    GTEMath_VectorNormal((uint32_t)(uintptr_t)&dir, (uint32_t)(uintptr_t)&dir);
+    particle = ParticleHitWall(-1, (SfOffset4 *)pos, (uint8_t *)&dir, 0xFFC8C8);
+    if (particle != NULL) {
+        particle[38] = kind;
+    }
+}
+#endif
+
+/* 0x80051768: ParticleElectricalSparkShow (prototype SIPHON.MAP name at the aligned position (prototype 0x800521DC)). Empty routine. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void ParticleElectricalSparkShow(void)
+{
+}
+#endif
+
+/* 0x80051770: ParticleElectricalSparkHide (prototype SIPHON.MAP name at the aligned position (prototype 0x800521E4)). Empty routine. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void ParticleElectricalSparkHide(void)
+{
+}
+#endif
+
+/* 0x80051778: ParticleElectricalSpark (prototype SIPHON.MAP name at the aligned position (prototype 0x800521EC)). Emits an electrical spark burst at a point: 1-8 particles with a life of 5-12, a fixed upward direction from rodata, smoke size 32, and wind -0x2000. Returns the particle group. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+uint8_t *ParticleElectricalSpark(int32_t unused, const SfOffset4 *pos, uint32_t color)
+{
+    extern SfOffset4 SfData_80011F60;
+    extern int32_t gParticleSmokeSize;
+    extern uint8_t *ParticlePoolAllocate(int32_t count, int32_t flags);
+    extern void ParticleStart(uint8_t *particle, int32_t count);
+    extern int rand(void);
+    SfOffset4 dir = SfData_80011F60;
+    int32_t count;
+    int32_t life;
+    uint8_t *particle;
+
+    ParticleInitEmitterPoint(pos);
+    count = (rand() & 7) + 1;
+    life = (rand() & 7) + 5;
+    ParticleInitAngle(1365, 0, 255);
+    ParticleInitLifeColorFade(life, color);
+    gParticleSmokeSize = 32;
+    ParticleInitDirection((const SfVector3 *)&dir, 2047, 0);
+    particle = ParticlePoolAllocate(count, 0);
+    if (particle != 0) {
+        particle[35] = 8;
+        *(int16_t *)(particle + 26) = -8192;
+        *(int32_t *)(particle + 44) = 7;
+        *(int16_t *)(particle + 28) = 0;
+        *(int32_t *)(particle + 48) = 3;
+        ParticleStart(particle, count);
+    }
+    return particle;
+}
+#endif
