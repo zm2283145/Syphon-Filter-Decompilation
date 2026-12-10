@@ -15633,3 +15633,229 @@ int32_t sub_80071384(void *arg)
     return 1;
 }
 #endif
+
+/* 0x80066F90: sub_80066F90 (authored name; the prototype counterpart func_800664F8 (npc.c) is unnamed in the prototype SIPHON.MAP). NPC use-message proximity update: for an NPC with a use message, compares the fuzzy distance to the player with the message range, adds or removes the pickup use message, toggles the in-range flag bit and posts the entered, exited or other callback message. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_80066F90(void *arg)
+{
+    typedef struct SfNpVec { int32_t x, y, z, pad; } SfNpVec;
+    typedef struct SfNpFrame { uint8_t pad00[20]; int32_t x, y, z; } SfNpFrame;
+    typedef struct SfNpAnim { uint8_t pad00[12]; SfNpFrame *frame; } SfNpAnim;
+    typedef struct SfNpMove { uint8_t pad00[268]; SfNpVec pos; } SfNpMove;
+    typedef struct SfNpPlayer { uint8_t pad00[12]; SfNpMove *move; } SfNpPlayer;
+    typedef struct SfNpState { uint8_t pad00[32]; uint32_t flags; uint8_t pad24[41]; int8_t slot; } SfNpState;
+    typedef struct SfNpObj { uint8_t flags0; uint8_t pad01; int16_t id; uint8_t pad04[4]; SfNpAnim *anim; uint8_t pad0C[16]; SfNpState *npc; } SfNpObj;
+    extern SfNpPlayer *sfNpPlayer __asm__("gObjPlayer");
+    extern uint8_t SfBytes_8011678C[];
+    extern void (*sfNpEntered)(int32_t id) __asm__("sf_npc_entered_callback_word");
+    extern void (*sfNpExited)(int32_t id) __asm__("sf_npc_exited_callback_word");
+    extern void (*sfNpOther)(int32_t id) __asm__("sf_npc_other_callback_word");
+    extern void PickupRemoveUseMsg(int32_t id);
+    SfNpObj *obj = (SfNpObj *)arg;
+    SfNpVec pos;
+    SfNpVec pc;
+    int32_t dist;
+    uint8_t was;
+
+    if (!(obj->flags0 & 0x20)) {
+        pc = sfNpPlayer->move->pos;
+        pos.x = obj->anim->frame->x;
+        pos.y = obj->anim->frame->y;
+        pos.z = obj->anim->frame->z;
+        pos.y = -pos.y;
+        EGSGeometry_GetFuzzyDistancePoint2Point((uint32_t)&pos, (uint32_t)&pc, (uint32_t)&dist);
+        was = SfBytes_8011678C[obj->npc->slot];
+        SfBytes_8011678C[obj->npc->slot] = dist < 160;
+        if (dist < 320) {
+            obj->npc->flags |= 0x80000;
+        } else {
+            obj->npc->flags &= ~0x80000;
+        }
+        if (was != SfBytes_8011678C[obj->npc->slot]) {
+            if (was) {
+                if (sfNpExited != 0) {
+                    sfNpExited(obj->id);
+                }
+                PickupRemoveUseMsg(obj->id);
+                SysPostMessage(25, 3, obj->id, gPlayerOffset, 0, 0, 0, 0);
+            } else {
+                if (sfNpEntered != 0) {
+                    sfNpEntered(obj->id);
+                }
+                PickupAddUseMsg(obj->id, 3);
+                SysPostMessage(20, 4, obj->id, gPlayerOffset, 0, 0, 0, 0);
+            }
+        } else if (sfNpOther != 0) {
+            sfNpOther(obj->id);
+        }
+    }
+}
+#endif
+
+/* 0x8004AC64: MovementCharacterRelative (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Character-relative movement input: maps the directional request onto the object's facing and edge state (retail queries the edge bits through sub_8008B164) and requests the matching walk, turn or step action through CASRequestAction. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t MovementCharacterRelative(int16_t id, int32_t arg1)
+{
+    typedef struct SfMcVec { int32_t x, y, z, pad; } SfMcVec;
+    typedef struct SfMcChar { uint8_t pad00[8]; SfMcVec input; uint8_t pad18[36]; int32_t type; } SfMcChar;
+    typedef struct SfMcMove { uint8_t pad00[408]; SfMcChar *charMove; } SfMcMove;
+    typedef struct SfMcCas { uint32_t flags; uint8_t pad04[4]; uint8_t active; } SfMcCas;
+    typedef struct SfMcObj { uint8_t pad00[2]; int16_t id; uint8_t pad04[8]; SfMcMove *move; SfMcCas *cas; } SfMcObj;
+    typedef struct SfMcInfo { uint8_t pad00[52]; SfMcObj *runtime; uint8_t pad38[20]; } SfMcInfo;
+    extern SfMcInfo *sfMcInfo __asm__("gameObjectsInfo");
+    extern uint8_t sub_8008B164(SfMcObj *gobj, int32_t a, int32_t b);
+    SfMcObj *gobj = sfMcInfo[id].runtime;
+    SfMcChar *cm;
+    SfMcVec input;
+
+    if (gobj == 0 || gobj->move == 0 || gobj->move->charMove == 0) {
+        return 0;
+    }
+    cm = gobj->move->charMove;
+    input = cm->input;
+    if (input.x == 0 && input.y == 0 && input.z == 0) {
+        if (gobj->cas->active == 8) {
+            CASRequestAction(gobj->id, 31);
+        }
+    } else if (cm->type == 5 || cm->type == 8 || cm->type == 9) {
+        if (input.z > 0) {
+            if (!(gobj->cas->flags & 0x200000)) {
+                CASRequestAction(gobj->id, 26);
+            }
+        } else if (input.z < 0) {
+            if (!(gobj->cas->flags & 0x400000)) {
+                CASRequestAction(gobj->id, 69);
+            }
+        }
+    } else if (input.x < 0) {
+        if (gobj->cas->active == 8) {
+            if (sub_8008B164(gobj, 15, 1)) {
+                CASRequestAction(gobj->id, 29);
+            } else {
+                CASRequestAction(gobj->id, 31);
+            }
+        }
+    } else if (input.x > 0) {
+        if (gobj->cas->active == 8) {
+            if (sub_8008B164(gobj, 14, 1)) {
+                CASRequestAction(gobj->id, 30);
+            } else {
+                CASRequestAction(gobj->id, 31);
+            }
+        }
+    }
+    return 1;
+}
+#endif
+
+/* 0x8002AD54: sub_8002AD54 (authored name kept because the routine is referenced from the object dispatch data table; its prototype and demo SIPHON.MAP counterpart at the aligned position is EFFECTS2ObjDispatch). Effects object message dispatcher (switch on the message id through a 41-entry jump table): spark shower with a random colour from the spark table, start and stop of the object song, get and set of the object value and the overlay call for message 2. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_8002AD54(void *arg)
+{
+    typedef struct SfE2Vec { int32_t x, y, z, pad; } SfE2Vec;
+    typedef struct SfE2Frame { uint8_t pad00[20]; int32_t x, y, z; } SfE2Frame;
+    typedef struct SfE2Anim { uint8_t pad00[12]; SfE2Frame *frame; } SfE2Anim;
+    typedef struct SfE2Obj { uint8_t flags0; uint8_t flags1; int16_t id; int32_t value; SfE2Anim *anim; } SfE2Obj;
+    typedef struct SfE2Info { int32_t type; uint8_t pad04[48]; SfE2Obj *runtime; uint8_t pad38[20]; } SfE2Info;
+    typedef struct SfE2Model { int16_t kind; uint8_t pad02[18]; } SfE2Model;
+    typedef struct SfE2Msg { uint16_t id; uint8_t pad02[6]; int32_t to; int32_t *data; } SfE2Msg;
+    extern SfE2Info *sfE2Infos __asm__("gameObjectsInfo");
+    extern SfE2Model *sfE2Models __asm__("gameObjectsModelInfo");
+    extern uint32_t gExeTick;
+    extern int32_t SfData_8010B754[2];
+    extern void ParticleSparkShower(SfE2Vec *pos, int32_t count, int32_t color);
+    extern void sfE2Ovl(SfE2Obj *gobj) __asm__("SfOvlEntry_8014F400");
+    SfE2Msg *msg = (SfE2Msg *)arg;
+    SfE2Obj *gobj = sfE2Infos[msg->to].runtime;
+    int32_t type = gobj->id == 666 ? 666 : sfE2Models[sfE2Infos[gobj->id].type].kind;
+    SfE2Vec pos;
+
+    switch (msg->id) {
+    case 10:
+        if (gobj->flags0 & 0x40) {
+            pos.x = gobj->anim->frame->x;
+            pos.y = gobj->anim->frame->y;
+            pos.z = gobj->anim->frame->z;
+            pos.y = -pos.y;
+            if (rand() & 1) {
+                ParticleSparkShower(&pos, 16, SfData_8010B754[(gExeTick ^ 1) & 1]);
+            }
+            SysPostMessage(10, 4, gobj->id, gobj->id, 0, 0, 0, 0);
+        }
+        break;
+    case 6:
+        gobj->flags0 |= 0x40;
+        SfObjectStartSong(1, type == 47 ? 38 : 24, (uint8_t *)gobj);
+        SysPostMessage(10, 4, gobj->id, gobj->id, 0, 0, 0, 0);
+        break;
+    case 5:
+        gobj->flags0 &= ~0x40;
+        SfObjectStopSong(1, (uint8_t *)gobj);
+        break;
+    case 41:
+        *msg->data = gobj->value;
+        break;
+    case 42:
+        gobj->value = *msg->data;
+        break;
+    case 2:
+        sfE2Ovl(gobj);
+        break;
+    }
+}
+#endif
+
+/* 0x80022120: sub_80022120 (authored name; the prototype counterpart func_80023D70 (gamecam.c) is unnamed in the prototype SIPHON.MAP and the demo MAP has no symbol at the aligned position). Scrim update: while the scrim is on, places the scrim frame 32 units along the camera's view axis from the camera position; when a scroll rate is pending, adds (negative rate) or deletes (positive rate) the 13 scrim polys on the camera display and flips the rate sign. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_80022120(void)
+{
+    typedef struct SfScAnim { uint8_t pad00[12]; uint32_t frame; } SfScAnim;
+    typedef struct SfScView { SfScAnim *anim; int32_t rate; uint8_t on; } SfScView;
+    typedef struct SfScFrame { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfScFrame;
+    typedef struct SfScPoly { uint32_t w[8]; } SfScPoly;
+    extern SfScView SfScrimState;
+    extern SfScPoly mPMI[13];
+    extern SfScFrame ***sfScCamera __asm__("gCamera");
+    extern int32_t EGSMathFIXMul(int32_t first, int32_t second);
+    extern int32_t sfScFrameSetPosition(uint32_t frame, uint32_t relative, int32_t *position) __asm__("EGSFrameSetPosition");
+    extern int32_t sfScGetDisplay(void *camera, uint32_t *display) __asm__("CameraGetDisplay");
+    extern int32_t sfScAddPoly(uint32_t view, SfScPoly *poly) __asm__("EGSDisplayAddPoly");
+    extern int32_t sfScDeletePoly(uint32_t view, SfScPoly *poly) __asm__("EGSDisplayDeletePoly");
+    int32_t pos[3];
+    int32_t dir[3];
+    uint32_t display;
+    int32_t i;
+
+    if ((uint8_t)(SfScrimState.on + 1) >= 2) {
+        pos[0] = (**sfScCamera)->t[0];
+        pos[1] = (**sfScCamera)->t[1];
+        pos[2] = (**sfScCamera)->t[2];
+        pos[1] = -pos[1];
+        dir[0] = (**sfScCamera)->m[0][2];
+        dir[1] = (**sfScCamera)->m[1][2];
+        dir[2] = (**sfScCamera)->m[2][2];
+        dir[1] = -dir[1];
+        dir[0] = EGSMathFIXMul(dir[0], 32);
+        dir[1] = EGSMathFIXMul(dir[1], 32);
+        dir[2] = EGSMathFIXMul(dir[2], 32);
+        pos[0] += dir[0];
+        pos[1] += dir[1];
+        pos[2] += dir[2];
+        sfScFrameSetPosition(SfScrimState.anim->frame, 0, pos);
+    }
+    if (SfScrimState.rate != 0) {
+        sfScGetDisplay(sfScCamera, &display);
+        if (SfScrimState.rate < 0) {
+            for (i = 0; i < 13; i++) {
+                sfScAddPoly(display, &mPMI[i]);
+            }
+            SfScrimState.rate = SfScrimState.rate >= 0 ? SfScrimState.rate : -SfScrimState.rate;
+        } else if (SfScrimState.rate > 0) {
+            for (i = 0; i < 13; i++) {
+                sfScDeletePoly(display, &mPMI[i]);
+            }
+            SfScrimState.rate = -SfScrimState.rate;
+        }
+    }
+}
+#endif

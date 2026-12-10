@@ -1240,3 +1240,11 @@ void MovementAddGobj(uint8_t *gobj)
     args[0] = (uint32_t)(uintptr_t)gobj;
     (void)sf_draft_call(0x800489F8u, 1u, args);
 }
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+void MovementCharacterRelative(int16_t id, void *arg)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)id;
+    args[1] = (uint32_t)(uintptr_t)arg;
+    (void)sf_draft_call(0x8004AC64u, 2u, args);
+}

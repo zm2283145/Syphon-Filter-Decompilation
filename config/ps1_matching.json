@@ -16053,6 +16053,65 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "sub_80066F90",
+      "address": "0x80066F90",
+      "size": 540,
+      "target_sha256": "85c8d5d5e03b5c071ff7daa1d4308ea144a011d363099769fa6baaf2d45a4bfb",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gObjPlayer,SfBytes_8011678C,gPlayerOffset"
+      ]
+    },
+    {
+      "name": "MovementCharacterRelative",
+      "address": "0x8004AC64",
+      "size": 544,
+      "prototype": "0x8004B6D0",
+      "target_sha256": "61450825c56b2fc2826d768a84fb2738269c4384470433d2024b444fff3f442d",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo"
+      ]
+    },
+    {
+      "name": "sub_8002AD54",
+      "address": "0x8002AD54",
+      "size": 548,
+      "prototype": "0x8002D9F8",
+      "target_sha256": "112e62f5deb8e6a0f521fd439ac876e6a9583a2812238780b256ca863293c446",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gExeTick,SfData_8010B754"
+      ],
+      "rodata": {
+        "address": "0x80010F78",
+        "size": 164,
+        "target_sha256": "dfb9903aaf1314a3f92c5a19dbd52497a945ae9bc807aef234009e63e829afcc",
+        "unowned_alignment_pad": {
+          "bytes": 4,
+          "reason": "gcc 2.7.2 pads the 41-entry jump table (164 bytes) to 8-byte alignment; retail leaves the following zero word at 0x8001101C unowned (checker f07e6374 accepts flagged unowned alignment padding after odd-length jump tables), credit stays at 164"
+        }
+      }
+    },
+    {
+      "name": "sub_80022120",
+      "address": "0x80022120",
+      "size": 556,
+      "target_sha256": "37a69e07b1e528a75ec33adc278993eac5c86f4d48bf4d156d00c7faaf729507",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfScrimState,mPMI"
+      ]
     }
   ],
   "external_functions": [
@@ -17318,11 +17377,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "MovementCharacterRelative",
-      "address": "0x8004AC64",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "MovementWorldRelative",
       "address": "0x8004B57C",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -17654,10 +17708,6 @@
       "address": "0x80062220"
     },
     {
-      "name": "sub_80066F90",
-      "address": "0x80066F90"
-    },
-    {
       "name": "sub_80058BC0",
       "address": "0x80058BC0"
     },
@@ -17809,12 +17859,6 @@
       "address": "0x8008CD00",
       "status": "unverified dependency",
       "identity_evidence": "PickupObjectTake calls; shows a taken-pickup message (prototype counterpart iPickupObjectTakenMsg)"
-    },
-    {
-      "name": "sub_8002AD54",
-      "address": "0x8002AD54",
-      "status": "unverified dependency",
-      "identity_evidence": "SWITCHObjDispatch messages 6 and 10 for switch type 65, passed the message; name unconfirmed"
     },
     {
       "name": "sub_8002DE00",
@@ -18105,10 +18149,6 @@
     {
       "name": "sub_8001F1B8",
       "address": "0x8001F1B8"
-    },
-    {
-      "name": "sub_80022120",
-      "address": "0x80022120"
     },
     {
       "name": "sub_80030FA4",
@@ -26375,6 +26415,21 @@
       "address": "0x8013E8F4",
       "size": 4,
       "identity_evidence": "Authored name; MOVIE overlay code outside the main text (movie close) called by SysStopMovie, bound as a symbol",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfData_8010B754",
+      "address": "0x8010B754",
+      "size": 8,
+      "access_width": 4,
+      "identity_evidence": "Spark colour pair table read by sub_8002AD54; authored name, retail address binding only",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfOvlEntry_8014F400",
+      "address": "0x8014F400",
+      "size": 4,
+      "identity_evidence": "Authored name; overlay code outside the main text called by sub_8002AD54 for message 2, bound as a symbol",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

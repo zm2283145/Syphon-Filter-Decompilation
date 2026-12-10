@@ -426,13 +426,6 @@ int sf_host_sprintf6(char *out, const char *format, uint32_t a, uint32_t b, uint
     args[5] = d;
     return (int)sf_draft_call(0x800EC924u, 6u, args);
 }
-void MovementCharacterRelative(int16_t id, void *arg)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)id;
-    args[1] = (uint32_t)(uintptr_t)arg;
-    (void)sf_draft_call(0x8004AC64u, 2u, args);
-}
 void MovementWorldRelative(int16_t id, void *arg)
 {
     uint32_t args[2];
