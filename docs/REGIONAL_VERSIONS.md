@@ -346,6 +346,16 @@ that build's own callee and global bindings. The two save routines retain
 their original prototype MAP names and their separate retail boundaries.
 Each build gains four routines and 1,856 code bytes.
 
-After these transfers US 1.1 has 371 verified routines / 40,248 code bytes,
-Japan has 363 / 38,012, PAL English has 359 / 37,808, and PAL French, German,
-Italian and Spanish each have 358 / 37,712. These are per-build totals.
+The five objective, timer and start-of-level save routines from US round 74
+also compile exactly in every additional build, adding 648 code bytes per
+version. They preserve the separate retail function boundaries and the MAP
+names SaveObjectivesNTimersReinit, SaveInternalTimer and SaveReturnToSOL.
+The two unnamed helpers retain their authored address names. The 16-byte
+timer setter is located between independently matched neighboring routines
+before its complete compiled code is compared against that executable.
+The mSOLState binding follows the observed start-of-level state accesses;
+its complete allocation extent remains unknown and receives no Data credit.
+
+After these transfers US 1.1 has 376 verified routines / 40,896 code bytes,
+Japan has 368 / 38,660, PAL English has 364 / 38,456, and PAL French, German,
+Italian and Spanish each have 363 / 38,360. These are per-build totals.

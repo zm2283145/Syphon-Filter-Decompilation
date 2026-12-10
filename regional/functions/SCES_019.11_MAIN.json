@@ -1,7 +1,7 @@
 {
  "version": "SCES_019.11_MAIN",
  "executable_sha256": "059c6cbfabe686555b4bb45c61c3116b42eadbf1ac9c94b10ae4416891c38a95",
- "verified_us_commit": "8cca7420a6caf96559f702c7c20f3fc04ae40135",
+ "verified_us_commit": "eb8403ddfb5fee774024cc379209299595b34c89",
  "functions": [
   {
    "name": "ReverbOn",
@@ -3670,6 +3670,76 @@
    ],
    "source_path": "src/recovered/demo_map_matches.c",
    "us_address": "0x8009268C"
+  },
+  {
+   "name": "SaveObjectivesNTimersReinit",
+   "address": "0x800928D8",
+   "size": 224,
+   "target_sha256": "a01961deea35e96dd71c2767613c607837b12e642b283f3de40bd7a7c419a344",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=SfNpcObjectiveState,SfSaveGameState"
+   ],
+   "source_path": "src/recovered/demo_map_matches.c",
+   "us_address": "0x80092308"
+  },
+  {
+   "name": "SaveInternalTimer",
+   "address": "0x800929B8",
+   "size": 16,
+   "target_sha256": "cb00283e01f2994fe679a3837cd65cb0828747808b86ddf92b71cf3e567aa78f",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=SfSaveGameState"
+   ],
+   "source_path": "src/recovered/demo_map_matches.c",
+   "us_address": "0x800923E8"
+  },
+  {
+   "name": "sub_800923F8",
+   "address": "0x800929C8",
+   "size": 48,
+   "target_sha256": "de4a79fc9956089e834a5bea7badbc53bba6608f12c177dab9fddb819d537238",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gPlayerOffset"
+   ],
+   "source_path": "src/recovered/demo_map_matches.c",
+   "us_address": "0x800923F8"
+  },
+  {
+   "name": "SaveReturnToSOL",
+   "address": "0x800929F8",
+   "size": 168,
+   "target_sha256": "48d5d7cc5167f0a72ea79b87bc68c2abd676e670ef3f31fdd4b947ba67cfaa5c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=mSOLState,SfSaveGameState"
+   ],
+   "source_path": "src/recovered/demo_map_matches.c",
+   "us_address": "0x80092428"
+  },
+  {
+   "name": "sub_800924D0",
+   "address": "0x80092AA0",
+   "size": 192,
+   "target_sha256": "a3e6a81c3e9af33caba287519abbb7c310b20e9a0ab284a12d62de350096f783",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=mLevelData,SfSaveGameState,mSOLState"
+   ],
+   "source_path": "src/recovered/demo_map_matches.c",
+   "us_address": "0x800924D0"
   }
  ],
  "external_functions": [
@@ -4214,10 +4284,6 @@
    "address": "0x8008868C"
   },
   {
-   "name": "sub_800924D0",
-   "address": "0x80092AA0"
-  },
-  {
    "name": "PlayerCASInit",
    "address": "0x80023A40"
   },
@@ -4234,8 +4300,12 @@
    "address": "0x80040BD8"
   },
   {
-   "name": "sub_800923F8",
-   "address": "0x800929C8"
+   "name": "InterfaceCountdownReset",
+   "address": "0x80040BC0"
+  },
+  {
+   "name": "PlayerChangeWpnCAS",
+   "address": "0x800260E0"
   }
  ],
  "global_symbols": [
@@ -5268,8 +5338,18 @@
    "address": "0x80131368",
    "size": 2,
    "access_width": 2
+  },
+  {
+   "name": "SfNpcObjectiveState",
+   "address": "0x80117114",
+   "size": 4
+  },
+  {
+   "name": "mSOLState",
+   "address": "0x80131640",
+   "size": 116
   }
  ],
- "verified_functions": 358,
- "verified_bytes": 37712
+ "verified_functions": 363,
+ "verified_bytes": 38360
 }
