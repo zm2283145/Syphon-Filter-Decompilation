@@ -15890,3 +15890,101 @@ void sub_8008CD00(char *message, int32_t index)
     }
 }
 #endif
+
+/* Retail 0x8008CDE4. Prototype SIPHON.MAP names PickupObjectIsNotMaxed at 0x8008B210. Tests player health, ammunition capacity and armor capacity, showing the existing maximum-capacity messages. The local record types describe reviewed offsets, with authored field names. Existing callers retain the sub_8008CDE4 address alias and byte return view. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t PickupObjectIsNotMaxed(int32_t object_id)
+{
+    typedef struct SfPickupHealth { uint8_t pad00[6]; int16_t armor; int16_t health; } SfPickupHealth;
+    typedef struct SfPickupObject { uint8_t flags0, flags1; uint8_t pad02[22]; SfPickupHealth *health; } SfPickupObject;
+    typedef struct SfPickupInfo { uint8_t pad00[52]; SfPickupObject *runtime; uint8_t pad38[20]; } SfPickupInfo;
+    typedef struct SfPickupWeapon { uint8_t pad00[24]; int16_t description; uint8_t pad1a[6]; } SfPickupWeapon;
+    extern SfPickupInfo *sfPickupInfo __asm__("gameObjectsInfo");
+    extern SfPickupObject *sfPickupPlayer __asm__("gObjPlayer");
+    extern SfPickupWeapon sfPickupWeapons[] __asm__("gWeaponInfo");
+    extern uint8_t sub_800454C4(int32_t ammo_type);
+    extern void StringMaxedAmmoMsg(char *out, int32_t description, int32_t plural, int32_t bullets);
+    extern void sub_8008B8B0(char *out);
+    extern void sub_8008CD00(char *text, int32_t index);
+    char armor_message[64];
+    char ammo_message[64];
+    int16_t armor;
+    int16_t weapon;
+    int32_t ammo_type;
+    int32_t not_maxed = 1;
+    SfPickupObject *object = sfPickupInfo[object_id].runtime;
+
+    if (sfPickupPlayer->health->health <= 0)
+        return 0;
+    PickupSetDataIDs(object->flags1, (uint16_t *)&armor, (uint16_t *)&weapon);
+    ammo_type = 1;
+    if (weapon != 2)
+        ammo_type = weapon;
+    if (ammo_type != 0 && sub_800454C4(ammo_type)) {
+        StringMaxedAmmoMsg(ammo_message, sfPickupWeapons[weapon].description,
+                          ammo_type != 19 && ammo_type != 20,
+                          ammo_type != 6 && ammo_type != 7);
+        not_maxed = 0;
+        sub_8008CD00(ammo_message, weapon);
+    }
+    if (armor == 1 && sfPickupPlayer->health->armor >= 600) {
+        sub_8008B8B0(armor_message);
+        sub_8008CD00(armor_message, 26);
+        not_maxed = 0;
+    }
+    return not_maxed;
+}
+#endif
+
+/* Retail 0x8004B57C. Prototype SIPHON.MAP names MovementWorldRelative at 0x8004BFE0. Updates facing through sub_8004B20C, handles transitions between moving and stationary character states, and requests the resulting CAS actions. The retail secondary CAS flags and player forward-input check are recovered from retail instructions. Local record types describe reviewed offsets with authored field names. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t MovementWorldRelative(int16_t id, int32_t argument)
+{
+    typedef struct SfMwVec { int32_t x, y, z, pad; } SfMwVec;
+    typedef struct SfMwChar { uint8_t pad00[8]; SfMwVec input; uint8_t pad18[36]; int32_t type, previous_type; } SfMwChar;
+    typedef struct SfMwMove { uint8_t pad00[408]; SfMwChar *character; } SfMwMove;
+    typedef struct SfMwCas { uint32_t flags, secondary_flags; } SfMwCas;
+    typedef struct SfMwObject { uint8_t pad00[2]; int16_t id; uint8_t pad04[8]; SfMwMove *move; SfMwCas *cas; } SfMwObject;
+    typedef struct SfMwInfo { uint8_t pad00[52]; SfMwObject *runtime; uint8_t pad38[20]; } SfMwInfo;
+    extern SfMwInfo *sfMwInfo __asm__("gameObjectsInfo");
+    extern int32_t sfMwPlayer __asm__("gPlayerOffset");
+    extern int32_t sfMwJoystick __asm__("gCASJoystickGobjID");
+    extern void sfMwTurn(SfMwObject *object, SfMwVec *direction) __asm__("sub_8004B20C");
+    SfMwObject *object = sfMwInfo[id].runtime;
+    SfMwChar *character;
+    SfMwVec direction;
+
+    if (object == 0)
+        return 0;
+    if (object->move == 0 || object->move->character == 0)
+        return 0;
+    character = object->move->character;
+    sfMwTurn(object, &direction);
+    if ((character->previous_type == 6 || character->previous_type == 7) &&
+        (character->type == 5 || character->type == 8 || character->type == 9)) {
+        if (object->cas->flags & 0x100000)
+            CASRequestAction(object->id, 57);
+        if (object->cas->secondary_flags & 0x30) {
+            CASRequestAction(object->id, character->type);
+            CASRequestAction(object->id, 5);
+            CASRequestAction(object->id, 100);
+        }
+    } else if ((character->previous_type == 5 || character->previous_type == 8 || character->previous_type == 9) &&
+               (character->type == 6 || character->type == 7)) {
+        if ((object->cas->flags & 0x100000) &&
+            (object->id != sfMwPlayer || character->input.z >= 0))
+            CASRequestAction(object->id, 58);
+        if (object->cas->secondary_flags & 0x30) {
+            CASRequestAction(object->id, character->type);
+            CASRequestAction(object->id, 7);
+            CASRequestAction(object->id, 100);
+        }
+    } else if ((character->type == 5 || character->type == 8 || character->type == 9) &&
+               object->id != sfMwJoystick) {
+        CASRequestAction(object->id, 5);
+    } else {
+        CASRequestAction(object->id, character->type);
+    }
+    return 1;
+}
+#endif

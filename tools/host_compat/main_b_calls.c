@@ -1248,3 +1248,12 @@ void MovementCharacterRelative(int16_t id, void *arg)
     args[1] = (uint32_t)(uintptr_t)arg;
     (void)sf_draft_call(0x8004AC64u, 2u, args);
 }
+
+/* Existing host forwarding contract for the PS1-only matched routine. */
+void MovementWorldRelative(int16_t id, void *arg)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)id;
+    args[1] = (uint32_t)(uintptr_t)arg;
+    (void)sf_draft_call(0x8004B57Cu, 2u, args);
+}

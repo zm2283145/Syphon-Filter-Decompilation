@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "c476df056d73d9a6ae630f4301f95dc6f41105c9c45018a905736130ef0983e8",
+  "source_digest": "61464fb0d97eb04e7fbf90408f8b7eeac9f27db1f7c5707a74fcbd20d9b666c6",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -22807,12 +22807,44 @@
       "compiled_size": 228,
       "compiled_sha256": "2b57b09baaf46999eeaad6cf674672d054f3cff88ca731f6d7cdc2025db3efc0",
       "exact": true
+    },
+    {
+      "name": "PickupObjectIsNotMaxed",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gObjPlayer,gWeaponInfo"
+      ],
+      "address": "0x8008CDE4",
+      "target_size": 336,
+      "compiled_size": 336,
+      "compiled_sha256": "90c818263219e583f7ff04566178d4f4baffef0978eba929c32cf4c4a45cd608",
+      "exact": true
+    },
+    {
+      "name": "MovementWorldRelative",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerOffset,gCASJoystickGobjID"
+      ],
+      "address": "0x8004B57C",
+      "target_size": 584,
+      "compiled_size": 584,
+      "compiled_sha256": "c07c41f8efb194da060f41c0e50226e3d0656ffa8acaba08b3f48b42b0697671",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "c476df056d73d9a6ae630f4301f95dc6f41105c9c45018a905736130ef0983e8",
+    "source_digest": "61464fb0d97eb04e7fbf90408f8b7eeac9f27db1f7c5707a74fcbd20d9b666c6",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

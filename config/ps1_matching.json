@@ -16125,6 +16125,32 @@
         "--dont-force-G0",
         "--absolute-externs=SfHalf_80121764,SfByte_8012179C"
       ]
+    },
+    {
+      "name": "PickupObjectIsNotMaxed",
+      "address": "0x8008CDE4",
+      "size": 336,
+      "prototype": "0x8008B210",
+      "target_sha256": "90c818263219e583f7ff04566178d4f4baffef0978eba929c32cf4c4a45cd608",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gObjPlayer,gWeaponInfo"
+      ]
+    },
+    {
+      "name": "MovementWorldRelative",
+      "address": "0x8004B57C",
+      "size": 584,
+      "prototype": "0x8004BFE0",
+      "target_sha256": "c07c41f8efb194da060f41c0e50226e3d0656ffa8acaba08b3f48b42b0697671",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerOffset,gCASJoystickGobjID"
+      ]
     }
   ],
   "external_functions": [
@@ -17390,11 +17416,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "MovementWorldRelative",
-      "address": "0x8004B57C",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "GetSoundNote",
       "address": "0x800C277C",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -18259,7 +18280,8 @@
     },
     {
       "name": "sub_8008CDE4",
-      "address": "0x8008CDE4"
+      "address": "0x8008CDE4",
+      "status": "Address alias for reconstructed PickupObjectIsNotMaxed; retained for existing byte-return caller declarations; no separate matching credit"
     },
     {
       "name": "sub_800865EC",

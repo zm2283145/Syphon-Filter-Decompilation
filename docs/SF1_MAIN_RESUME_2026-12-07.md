@@ -7,8 +7,8 @@ hints, and no `volatile` on ordinary variables.
 
 ## Last published state
 
-- Last matching batch: round 67 (see "Resumed rounds"). Batch 29 was 270214a.
-- MAIN exact code: 458,384 / 817,844 B.
+- Last matching batch: round 68 (see "Resumed rounds"). Batch 29 was 270214a.
+- MAIN exact code: 459,304 / 817,844 B.
 - Batch integration appends to `src/recovered/demo_map_matches.c`. Routines that used
   MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation
   credit it in their comments and commit messages.
@@ -308,6 +308,8 @@ Check `origin/main` and the claims folder before taking any of these.
 - Round 66 (4 routines, 2,188 B): sub_80066F90 (540, NPC use-message proximity), MovementCharacterRelative (544, prototype MAP name), sub_8002AD54 (548, EFFECTS2ObjDispatch counterpart) and sub_80022120 (556, camera scrim update). The effects dispatcher also matches its 164-byte jump table. Its four-byte unowned alignment pad receives no credit. MovementCharacterRelative keeps the existing host forwarding contract in host_compat. MAIN 458,156. Resumed from the December 10 Copilot checkpoint.
 
 - Round 67 adds sub_8008CD00 (228 B), the prototype iPickupObjectTakenMsg counterpart. The preceding inventory span included a separate 336-byte routine starting at 0x8008CDE4. The new boundary follows the original return and delay slot and a new stack-frame prologue. The checksum comparison explicitly narrows to the original byte result. MAIN 458,384.
+
+- Round 68 adds PickupObjectIsNotMaxed (336 B), named directly by prototype SIPHON.MAP. Uses the existing gWeaponInfo access view and retains the sub_8008CDE4 address alias for byte-return callers. Both pickup routines in the former combined span are now reconstructed. MovementWorldRelative adds another 584 B with the retail transition handling and original prototype name, preserving the host forwarding contract. The two routines add 920 B. MAIN 459,304.
 
 ## Deferred header batch (do once, at a session end)
 
