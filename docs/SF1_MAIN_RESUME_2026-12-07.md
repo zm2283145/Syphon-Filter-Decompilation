@@ -38,6 +38,13 @@ hints, and no `volatile` on ordinary variables.
 - EGSDebugPrinter (0x800DDB94) stays parked: its dev-kit `bgez $29` test needs a `$29` register
   variable plus an empty asm barrier. EGSDebugAssertCallback (12 B at 0x800DDBDC) shares its
   inventory span.
+- Round 33 added sub_80024FFC, sub_800732D8, sub_80032784 (prototype TargetInitGobj) and
+  sub_800358DC (4 routines, 2,172 B). MAIN exact code is 388,340 / 817,844 B.
+- sub_80024FFC returns 1 from its activity check when the runtime pointer is null. A
+  branch-normalized compare hid this, so check raw branch targets as well.
+- sub_8003BE84 (556 B, radar blip colour) is parked. Everything matches except an unexplained
+  unused 8-byte slot at sp+24..31 in retail's 48-byte frame. sub_800938CC is parked for the same
+  reason, with a 16-byte slot.
 
 ## Parked (blockers recorded)
 

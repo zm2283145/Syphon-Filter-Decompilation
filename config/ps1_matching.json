@@ -15033,6 +15033,63 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "sub_80024FFC",
+      "address": "0x80024FFC",
+      "size": 520,
+      "prototype": "0x80026B84",
+      "target_sha256": "5334e334ca059a78e12458809f8dcc5616d530c614be40f0d905d1a84ee884af",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,SfUseInfoTarget"
+      ]
+    },
+    {
+      "name": "sub_800732D8",
+      "address": "0x800732D8",
+      "size": 524,
+      "prototype": "0x80072E34",
+      "target_sha256": "b738c487fabf661da14abc6fe868dc068c283b2a112afae527db9d5b946a19aa",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "rodata": {
+        "address": "0x800122D4",
+        "size": 16,
+        "target_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+      }
+    },
+    {
+      "name": "sub_80032784",
+      "address": "0x80032784",
+      "size": 544,
+      "prototype": "0x800331DC",
+      "target_sha256": "c69dfd40c2d7f56756461bf119d6d46ab91cfdd758efae3ee70d606cce0a4c6d",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gExeTick"
+      ]
+    },
+    {
+      "name": "sub_800358DC",
+      "address": "0x800358DC",
+      "size": 584,
+      "prototype": "0x80036520",
+      "target_sha256": "83a48ab301739bb447d000b7192cdbd4dc6c9367e71731911a4c5c84d958b223",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ]
     }
   ],
   "external_functions": [
@@ -17234,6 +17291,22 @@
     {
       "name": "sub_80022120",
       "address": "0x80022120"
+    },
+    {
+      "name": "sub_80030FA4",
+      "address": "0x80030FA4"
+    },
+    {
+      "name": "sub_8003129C",
+      "address": "0x8003129C"
+    },
+    {
+      "name": "sub_80031488",
+      "address": "0x80031488"
+    },
+    {
+      "name": "sub_80031858",
+      "address": "0x80031858"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -24872,6 +24945,22 @@
       "address": "0x80011B7C",
       "size": 16,
       "identity_evidence": "Read-only table of four int16 x,y radar line points indexed by sub_8003D99C (lui/addiu 0x80011B7C in US retail).",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfTargetSourceFile",
+      "address": "0x80011434",
+      "size": 12,
+      "access_width": 1,
+      "identity_evidence": "Authored name; the s/target.c source-file string passed to EGSDebugAssert by sub_80032784 (lui/addiu 0x80011434 in US retail).",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfTargetProfiles",
+      "address": "0x8010BA1A",
+      "size": 216,
+      "access_width": 1,
+      "identity_evidence": "Authored name; per-kind 54-byte target profile table indexed by sub_80032784 (lui/addiu 0x8010BA1A in US retail).",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

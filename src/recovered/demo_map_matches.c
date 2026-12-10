@@ -8138,3 +8138,258 @@ void sub_80089440(void *context, void *collect, void *found)
     }
 }
 #endif
+
+/* 0x80024FFC: sub_80024FFC (authored name; the prototype counterpart func_80026B84 (player.c) is unnamed in the prototype SIPHON.MAP). Player use-object fix-up: when the camera reference is a model type 119 object it snaps the game camera to that object's position, then looks the player at the use target (or at its animation frame position with y negated while the target's runtime is still animating) unless the player's NPC state is 9. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_80024FFC(void *object, void *used, int32_t slot, int32_t camera)
+{
+    typedef struct SfPuV3 { int32_t x, y, z; } SfPuV3;
+    typedef struct SfPuFrame { uint8_t unknown_00[20]; SfPuV3 pos; } SfPuFrame;
+    typedef struct SfPuAnim { uint8_t unknown_00[12]; SfPuFrame *frame; } SfPuAnim;
+    typedef struct SfPuObj { uint8_t unknown_00[8]; SfPuAnim *anim; uint8_t unknown_0C[22]; uint8_t npcState; } SfPuObj;
+    typedef struct SfPuInfo { int32_t model; uint8_t unknown_04[20]; SfPuV3 t; uint8_t unknown_24[16]; SfPuObj *runtime; uint8_t unknown_38[20]; } SfPuInfo;
+    typedef struct SfPuModel { int16_t type; uint8_t unknown_02[18]; } SfPuModel;
+    extern SfPuInfo *sfPuInfos __asm__("gameObjectsInfo");
+    extern SfPuModel *sfPuModels __asm__("gameObjectsModelInfo");
+    extern int16_t sfPuTarget __asm__("SfUseInfoTarget");
+    extern int32_t sfPuSnap(int32_t enabled, int32_t object, SfPuV3 *position, int32_t extra, int32_t option) __asm__("GameCameraSetModeSnapToWall");
+    extern void sfPuTeleport(void *gobj, void *position, SfPuV3 *lookAt, int32_t roll) __asm__("MovementGobjTeleport_ByXZLookAtPoint");
+    SfPuV3 pos;
+    auto inline void sfPuInfoPos(int16_t id, SfPuV3 *out)
+    {
+        out->x = sfPuInfos[id].t.x;
+        out->y = sfPuInfos[id].t.y;
+        out->z = sfPuInfos[id].t.z;
+    }
+    auto inline void sfPuFixOn(int16_t id, int32_t extra, SfPuV3 *out)
+    {
+        out->x = sfPuInfos[id].t.x;
+        out->y = sfPuInfos[id].t.y;
+        out->z = sfPuInfos[id].t.z;
+        sfPuSnap(1, 0, out, extra, 1);
+    }
+    auto inline int32_t sfPuInactive(int16_t id)
+    {
+        SfPuObj *runtime = sfPuInfos[id].runtime;
+        int16_t result = 0;
+        if (runtime == 0 || runtime->anim == 0) {
+            result = 1;
+        }
+        return result;
+    }
+
+    if (camera != -1 && camera != 666 && sfPuModels[sfPuInfos[camera].model].type == 119) {
+        sfPuFixOn(camera, slot, &pos);
+    }
+    if (sfPuInactive(sfPuTarget)) {
+        sfPuInfoPos(sfPuTarget, &pos);
+    } else {
+        pos.x = ((SfPuObj *)used)->anim->frame->pos.x;
+        pos.y = ((SfPuObj *)used)->anim->frame->pos.y;
+        pos.z = ((SfPuObj *)used)->anim->frame->pos.z;
+        pos.y = -pos.y;
+    }
+    if (((SfPuObj *)used)->npcState != 9) {
+        sfPuTeleport(object, 0, &pos, 0);
+    }
+}
+#endif
+
+/* 0x800732D8: sub_800732D8 (authored name; the prototype counterpart func_80072E34 (cobj.c) is unnamed in the prototype SIPHON.MAP). Collision push-out: sums the contact normals whose Y is at least the physics minimum, then adds each qualifying normal scaled by -0xCCCC (or by 0x0CCCC000 / |sum| when there are several) to the output vector. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_800732D8(void *physics, void **contacts, int32_t count, void *out)
+{
+    typedef struct SfCcV4 { int32_t x, y, z, pad; } SfCcV4;
+    typedef struct SfCcV3 { int32_t x, y, z; } SfCcV3;
+    typedef struct SfCcContact { uint8_t unknown_00[68]; SfCcV3 normal; } SfCcContact;
+    typedef struct SfCcPhys { uint8_t unknown_00[36]; int32_t minNormalY; } SfCcPhys;
+    extern void sfCcModulus(SfCcV4 *v, int32_t *len) __asm__("EGSMath_VectorModulus");
+    extern int32_t sfCcMul(int32_t a, int32_t b) __asm__("EGSMathFIXMul");
+    SfCcV4 sum = { 0, 0, 0, 0 };
+    SfCcV4 push;
+    int32_t len;
+    int32_t i;
+    int32_t n = 0;
+    int32_t scale;
+    int32_t *v;
+
+    for (i = 0; i < count; i++) {
+        if (((SfCcContact *)contacts[i])->normal.y >= ((SfCcPhys *)physics)->minNormalY) {
+            sum.x += ((SfCcContact *)contacts[i])->normal.x;
+            sum.y += ((SfCcContact *)contacts[i])->normal.y;
+            n++;
+            sum.z += ((SfCcContact *)contacts[i])->normal.z;
+        }
+    }
+    if (n > 0) {
+        scale = 0xCCCC;
+        if (n >= 2) {
+            sfCcModulus(&sum, &len);
+            scale = 0x0CCCC000 / len;
+        }
+        for (i = 0; i < count; i++) {
+            if (((SfCcContact *)contacts[i])->normal.y >= ((SfCcPhys *)physics)->minNormalY) {
+                v = &push.x;
+                v[0] = sfCcMul(((SfCcContact *)contacts[i])->normal.x, -scale);
+                v[1] = sfCcMul(((SfCcContact *)contacts[i])->normal.y, -scale);
+                v[2] = sfCcMul(((SfCcContact *)contacts[i])->normal.z, -scale);
+                ((SfCcV3 *)out)->x += push.x;
+                ((SfCcV3 *)out)->y += push.y;
+                ((SfCcV3 *)out)->z += push.z;
+            }
+        }
+    }
+}
+#endif
+
+/* 0x80032784: sub_80032784 (placeholder name kept because src/xport host callers reference sub_80032784; the prototype counterpart is TargetInitGobj (target.c) in the prototype SIPHON.MAP). Initialises a game object's target record (allocating 216 bytes when none is supplied): clears the 15-entry history, selects the 54-byte profile for the target kind, installs the kind's five action handlers and resets the target ids, timers and flags. Retail stores 0x80000000 at +168 and also resets the id at +92, unlike the prototype. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_80032784(void *object, void *info, int32_t kind, uint8_t reaction)
+{
+    typedef void (*SfTgAction)(void);
+    typedef struct SfTgInfo {
+        int16_t targetId;
+        int16_t unknown_02;
+        uint32_t flags;
+        SfTgAction actions[5];
+        SfTgAction extra;
+        uint8_t unknown_20[16];
+        uint8_t *profile;
+        int16_t history[15];
+        int16_t unknown_52;
+        int16_t unknown_54;
+        int16_t unknown_56;
+        uint8_t unknown_58[2];
+        int16_t unknown_5A;
+        int16_t unknown_5C;
+        int16_t unknown_5E;
+        int16_t unknown_60;
+        uint8_t unknown_62[66];
+        int32_t unknown_A4;
+        int32_t unknown_A8;
+        int32_t reactionA;
+        int32_t reactionB;
+        uint8_t unknown_B4[8];
+        int16_t unknown_BC;
+        uint8_t unknown_BE[2];
+        int32_t unknown_C0;
+        uint8_t unknown_C4[8];
+        int32_t startTick;
+        int32_t lastTick;
+        int32_t threat;
+    } SfTgInfo;
+    typedef struct SfTgObj { uint8_t unknown_00[20]; SfTgInfo *target; } SfTgObj;
+    extern char SfTargetSourceFile[];
+    extern uint8_t SfTargetProfiles[];
+    extern int32_t sfTgTick __asm__("gExeTick");
+    extern void *sfTgAlloc(int32_t size) __asm__("EGSMemMalloc");
+    extern void sfTgAssert(int32_t enabled, int32_t code, char *file, int32_t line) __asm__("EGSDebugAssert");
+    extern void sfTgA(void) __asm__("sub_80030DA8");
+    extern void sfTgB(void) __asm__("sub_80030EEC");
+    extern void sfTgC(void) __asm__("sub_80030FA4");
+    extern void sfTgD(void) __asm__("sub_8003129C");
+    extern void sfTgE(void) __asm__("sub_80031488");
+    extern void sfTgF(void) __asm__("sub_80031858");
+    SfTgInfo *target = info;
+    int32_t i;
+
+    if (target == 0) {
+        target = sfTgAlloc(sizeof(SfTgInfo));
+        if (target == 0) {
+            sfTgAssert(1, 0, SfTargetSourceFile, 1345);
+        }
+    }
+    ((SfTgObj *)object)->target = target;
+    for (i = 0; i < 15; i++) {
+        target->history[i] = 0;
+    }
+    target->profile = &SfTargetProfiles[kind * 54];
+    if (kind == 1) {
+        target->actions[0] = sfTgA;
+        target->actions[1] = sfTgB;
+        target->actions[2] = sfTgC;
+        target->actions[3] = sfTgD;
+        target->actions[4] = sfTgE;
+        target->extra = 0;
+    } else if (kind == 2) {
+        target->actions[0] = sfTgA;
+        target->actions[1] = sfTgB;
+        target->actions[2] = sfTgC;
+        target->actions[3] = sfTgD;
+        target->actions[4] = sfTgE;
+        target->extra = 0;
+    } else if (kind == 3) {
+        target->actions[0] = sfTgA;
+        target->actions[1] = sfTgC;
+        target->actions[2] = sfTgD;
+        target->actions[3] = sfTgE;
+        target->actions[4] = sfTgF;
+        target->extra = 0;
+    } else if (kind == 0) {
+        target->actions[0] = 0;
+    }
+    target->reactionA = reaction;
+    target->reactionB = reaction;
+    target->unknown_A8 = 0x80000000;
+    target->unknown_52 = 0;
+    target->unknown_54 = 0;
+    target->unknown_56 = 0;
+    target->unknown_A4 = 0;
+    target->unknown_60 = 0;
+    target->unknown_02 = 0;
+    target->threat = 0;
+    target->unknown_C0 = 0;
+    target->flags &= ~8;
+    target->flags &= ~2;
+    target->targetId = -1;
+    target->unknown_BC = -1;
+    target->unknown_5A = -1;
+    target->unknown_5E = -1;
+    target->unknown_5C = -1;
+    target->startTick = sfTgTick;
+    target->lastTick = sfTgTick;
+    target->flags |= 1;
+}
+#endif
+
+/* 0x800358DC: sub_800358DC (authored name; the prototype counterpart func_80036520 (joystick.c) is unnamed in the prototype SIPHON.MAP). Converts a stick vector to an XZ direction: analog input gets a dead zone below 56, normalisation at 127 and linear scaling in between; digital input yields 8-way unit components (2896 on diagonals, 4096 otherwise). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_800358DC(void *stick, uint8_t analog, void *direction)
+{
+    typedef struct SfJsV4 { int32_t x, y, z, pad; } SfJsV4;
+    extern void sfJsModulus(SfJsV4 *v, int32_t *len) __asm__("EGSMath_VectorModulus");
+    extern void sfJsNormal(SfJsV4 *in, SfJsV4 *out) __asm__("GTEMath_VectorNormal");
+    SfJsV4 *in = stick;
+    SfJsV4 *out = direction;
+    int32_t len;
+
+    if (analog) {
+        *out = *in;
+        out->y = 0;
+        sfJsModulus(out, &len);
+        if (len < 56) {
+            out->x = 0;
+            out->y = 0;
+            out->z = 0;
+        } else if (len >= 127) {
+            sfJsNormal(out, out);
+        } else {
+            out->x = (out->x << 12) * (len - 55);
+            out->y = (out->y << 12) * (len - 55);
+            out->z = (out->z << 12) * (len - 55);
+            out->x = out->x / (len * 72);
+            out->y = out->y / (len * 72);
+            out->z = out->z / (len * 72);
+        }
+        return;
+    }
+    out->y = 0;
+    if (in->x != 0 && in->z != 0) {
+        out->x = in->x > 0 ? 2896 : in->x < 0 ? -2896 : 0;
+        out->z = in->z > 0 ? 2896 : in->z < 0 ? -2896 : 0;
+    } else {
+        out->x = in->x > 0 ? 4096 : in->x < 0 ? -4096 : 0;
+        out->z = in->z > 0 ? 4096 : in->z < 0 ? -4096 : 0;
+    }
+}
+#endif
