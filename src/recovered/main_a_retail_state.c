@@ -493,12 +493,6 @@ void TerrainUpdateActivation(int32_t flag)
     args[0] = (uint32_t)flag;
     (void)sf_draft_call(0x80080930u, 1u, args);
 }
-void MovementAddGobj(uint8_t *gobj)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)(uintptr_t)gobj;
-    (void)sf_draft_call(0x800489F8u, 1u, args);
-}
 void sub_8004A55C(uint8_t *gobj, uint8_t *cm)
 {
     uint32_t args[2];

@@ -15807,6 +15807,31 @@
         "--dont-force-G0",
         "--absolute-externs=gSystemTick,sf_text_string_records,SfTextSprites"
       ]
+    },
+    {
+      "name": "MovementAddGobj",
+      "address": "0x800489F8",
+      "size": 120,
+      "prototype": "0x80049558",
+      "target_sha256": "1fa7450ac3574f4ef2d352d512590a00a65cbef4af4e12b168baffbd13984b60",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "TargetAcquireCAS",
+      "address": "0x80032A1C",
+      "size": 396,
+      "prototype": "0x80033820",
+      "target_sha256": "9af8e65ea0730fb3fd239b2a2757d9540a54623d56d16be198e989a175fad2cf",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,SfByte_80116B7C,gSniperMode,D_80116314"
+      ]
     }
   ],
   "external_functions": [
@@ -17153,11 +17178,6 @@
     {
       "name": "MovementGobjReset",
       "address": "0x80048628",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "MovementAddGobj",
-      "address": "0x800489F8",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
@@ -26016,6 +26036,30 @@
       "size": 2,
       "access_width": 2,
       "identity_evidence": "US retail default terrain impact effect id that SniperShoot uses when no surface effect is recorded; authored view",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHalf_80115EAA",
+      "address": "0x80115EAA",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Status-text handle written and read by TargetAcquireCAS; authored name, retail address binding only",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_80115EAD",
+      "address": "0x80115EAD",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Re-acquire pending flag set and cleared by TargetAcquireCAS; authored name, retail address binding only",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "D_80116314",
+      "address": "0x80116314",
+      "size": 8,
+      "access_width": 4,
+      "identity_evidence": "main_data.json data symbol name (src/data/data_sdata_801162_c8.c owns the data); retail address binding only for the TargetAcquireCAS no-target message pointer",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

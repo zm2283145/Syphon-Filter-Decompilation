@@ -1233,3 +1233,10 @@ void sub_80075E80(void)
 {
     (void)sf_draft_call(0x80075E80u, 0u, NULL);
 }
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+void MovementAddGobj(uint8_t *gobj)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)(uintptr_t)gobj;
+    (void)sf_draft_call(0x800489F8u, 1u, args);
+}

@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "59ebc6daa3763d98c201f6a0e359bc9ddc4d7d67c4812043e1175fab336dc5b9",
+  "source_digest": "30de1c080a423361821a58f0f037ca49cd2a872549c840f286ebc4e8f5f117b4",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -22403,12 +22403,43 @@
       "compiled_size": 1816,
       "compiled_sha256": "1d77f3e94dd343037b93409f488035527e21fce65b6cc5c8398d05db7425e3ac",
       "exact": true
+    },
+    {
+      "name": "MovementAddGobj",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800489F8",
+      "target_size": 120,
+      "compiled_size": 120,
+      "compiled_sha256": "1fa7450ac3574f4ef2d352d512590a00a65cbef4af4e12b168baffbd13984b60",
+      "exact": true
+    },
+    {
+      "name": "TargetAcquireCAS",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,SfByte_80116B7C,gSniperMode,D_80116314"
+      ],
+      "address": "0x80032A1C",
+      "target_size": 396,
+      "compiled_size": 396,
+      "compiled_sha256": "9af8e65ea0730fb3fd239b2a2757d9540a54623d56d16be198e989a175fad2cf",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "59ebc6daa3763d98c201f6a0e359bc9ddc4d7d67c4812043e1175fab336dc5b9",
+    "source_digest": "30de1c080a423361821a58f0f037ca49cd2a872549c840f286ebc4e8f5f117b4",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

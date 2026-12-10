@@ -14554,3 +14554,83 @@ uint16_t iTextAddStringCommon(void *w, char *text, int32_t ticks, void *sprites,
     return sfTbStringIndex | (sum << 8);
 }
 #endif
+
+/* 0x800489F8: MovementAddGobj (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Adds a game object to the movement list headed by SfMovementInitWord: rejects a null object or one without a movement block (+12), starts the list when it is empty, otherwise returns 0 if the object is already linked (walking the next pointers at movement block +420) and pushes it on the head. Returns 1 when added. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t MovementAddGobj(uint8_t *gobj)
+{
+    extern uint8_t *SfMovementInitWord;
+    uint8_t *walk;
+    uint8_t *old;
+    uint8_t *move;
+    if (gobj == 0 || *(uint8_t **)(gobj + 12) == 0)
+        return 0;
+    if (SfMovementInitWord == 0) {
+        SfMovementInitWord = gobj;
+    } else {
+        for (walk = SfMovementInitWord; walk != 0; walk = *(uint8_t **)(*(uint8_t **)(walk + 12) + 420)) {
+            if (walk == gobj)
+                return 0;
+        }
+        move = *(uint8_t **)(gobj + 12);
+        old = SfMovementInitWord;
+        SfMovementInitWord = gobj;
+        *(uint8_t **)(move + 420) = old;
+    }
+    return 1;
+}
+#endif
+
+/* 0x80032A1C: TargetAcquireCAS (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). CAS sequence callback for auto-target acquisition. Message 2: if a re-acquire is pending, reacquires (TargetAcquire mode 1) and clears the request; otherwise releases the target (mode 0) and, if targeting was active, extends or removes the showing status text depending on whether the target id is negative, or posts the no-target status message when it is not showing and no target is held. Message 3: clears the none-pending flag, defers to a pending re-acquire if targeting is already active, requests CAS action 13 in sniper mode, then enables targeting and clears the target id. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void TargetAcquireCAS(int16_t id, int32_t message)
+{
+    extern uint8_t SfTargetAcquireNonePending;
+    extern uint8_t SfByte_80115EAD;
+    extern uint16_t SfHalf_80115EAA;
+    extern uint8_t SfByte_80116B7C;
+    extern uint32_t gSniperMode;
+    extern char *D_80116314[2];
+    extern void TargetAcquire(void *gobj, int32_t mode);
+    extern int32_t TextIsStringShowing(uint16_t id);
+    extern uint32_t sub_80086540(uint16_t marker, int32_t ticks);
+    extern void TextRemoveString(int32_t id);
+    extern uint16_t TextStatusMessage(char *text, int32_t mode);
+    extern void CASRequestAction(int32_t id, int32_t action);
+    struct SfAcqTarget { int16_t id; };
+    struct SfAcqGobj { uint8_t pad[20]; struct SfAcqTarget *target; } *gobj;
+    uint8_t wasTargeting;
+
+    gobj = *(struct SfAcqGobj **)((uint8_t *)&gameObjectsInfo[id] + 52);
+    if (message == 2) {
+        if (SfByte_80115EAD) {
+            SfByte_80116B7C = 1;
+            TargetAcquire(gobj, 1);
+            SfByte_80115EAD = 0;
+            return;
+        }
+        wasTargeting = SfByte_80116B7C;
+        TargetAcquire(gobj, 0);
+        if (wasTargeting) {
+            if (TextIsStringShowing(SfHalf_80115EAA)) {
+                if (gobj->target->id < 0)
+                    sub_80086540(SfHalf_80115EAA, 40);
+                else
+                    TextRemoveString(SfHalf_80115EAA);
+            } else if (gobj->target->id < 0) {
+                SfHalf_80115EAA = TextStatusMessage(D_80116314[0], 0);
+            }
+        }
+    } else if (message == 3) {
+        SfTargetAcquireNonePending = 0;
+        if (SfByte_80116B7C) {
+            SfByte_80115EAD = 1;
+            return;
+        }
+        if (gSniperMode)
+            CASRequestAction(id, 13);
+        SfByte_80116B7C = 1;
+        gobj->target->id = -1;
+    }
+}
+#endif
