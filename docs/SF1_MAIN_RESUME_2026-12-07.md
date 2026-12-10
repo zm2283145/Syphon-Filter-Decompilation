@@ -52,6 +52,15 @@ hints, and no `volatile` on ordinary variables.
   typed as 16-byte vector structs rather than cast from untyped pointers.
 - The new SfTextGlyphsUpper access view overlaps the tail of the older 44-byte
   SfStreamSourceFile view (string plus a 16-byte word block). Neither view claims data bytes.
+- Round 35 added sub_80087208 (typewriter text reveal), sub_8006DAE0 (collision detector follow
+  update) and sub_8001E350 (game camera orbit placement) (3 routines, 2,540 B). MAIN exact code
+  is 394,220 / 817,844 B.
+- sub_80087208 only lays out its reveal blip like retail with separate SysPlaySong calls in
+  if/else arms; a ternary channel argument does not match.
+- sub_8001E350: retail inlines the prototype's angle-to-direction helper. The per-function
+  matcher compiles only the routine body, so a file-scope helper is not visible. An inner block
+  that takes the helper's two pointer parameters as locals matches. A nested auto inline function
+  adds an 8-byte frame shift.
 
 ## Parked (blockers recorded)
 

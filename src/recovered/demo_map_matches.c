@@ -8811,3 +8811,329 @@ void sub_80035F4C(SfTransformVector4 *local, SfTransformVector4 *world, uint8_t 
     }
 }
 #endif
+
+/* 0x80087208: sub_80087208 (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_80085F98 (text.c) is unnamed in the prototype SIPHON.MAP). Typewriter text reveal: advances the visible character count from the start tick and speed, plays the reveal blip (SysPlaySong 5 with channel 3 in system state 7, otherwise 4) once per tick, flashes the leading characters white and fades every shown character toward the string colour. Returns 1 while the string is still changing. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_80087208(void *arg)
+{
+    typedef struct SfTextChar { uint8_t pad0[20]; uint8_t r, g, b; uint8_t pad23[21]; } SfTextChar;
+    typedef struct SfTextStr {
+        SfTextChar *chars;
+        int32_t startTick;
+        int32_t pad8;
+        uint16_t length;
+        uint16_t pad14;
+        uint8_t r, g, b, pad19;
+        uint8_t flags;
+        uint8_t pad21;
+        uint16_t speed;
+    } SfTextStr;
+    extern int32_t sfTxTick __asm__("gSystemTick");
+    extern int32_t sfTxState __asm__("gSystemState");
+    extern int32_t SfTextRevealSoundTick;
+    extern void sfTxPlaySong(int32_t, int32_t, int32_t, int32_t) __asm__("SysPlaySong");
+    SfTextStr *s = (SfTextStr *)arg;
+    int32_t t;
+    int32_t shown;
+    int32_t lead;
+    int32_t count;
+    int32_t i;
+    int32_t j;
+    uint8_t dr;
+    uint8_t dg;
+    uint8_t db;
+    SfTextChar *ch;
+
+    t = sfTxTick;
+    t -= s->startTick;
+    if (!(s->flags & 2)) {
+        t = t * s->speed;
+        t = (t >= 0) ? t >> 12 : -(-t >> 12);
+    }
+    if (s->length < t) {
+        shown = s->length;
+    } else {
+        if (s->length != 0 && sfTxTick != SfTextRevealSoundTick &&
+            ((s->flags & 4) || sfTxState == 4)) {
+            SfTextRevealSoundTick = sfTxTick;
+            if (sfTxState == 7) {
+                sfTxPlaySong(5, 3, 0, 0);
+            } else {
+                sfTxPlaySong(5, 4, 0, 0);
+            }
+        }
+        shown = t;
+    }
+    lead = s->speed >> 12;
+    if (shown + lead >= 0 && shown < s->length) {
+        count = (s->flags & 2) ? 1 : lead;
+        for (i = 0; i < count; i++) {
+            j = shown + i;
+            if (j >= s->length) {
+                break;
+            }
+            if (j >= 0) {
+                ch = &s->chars[j];
+                ch->r = 0xFF;
+                ch->g = 0xFF;
+                ch->b = 0xFF;
+            }
+        }
+    }
+    ch = s->chars;
+    for (i = 0; i < shown; i++, ch++) {
+        dr = (s->r - ch->r) / 4;
+        dg = (s->g - ch->g) / 4;
+        db = (s->b - ch->b) / 4;
+        if (dr) {
+            ch->r += dr;
+        } else if (ch->r < s->r) {
+            ch->r++;
+        } else if (ch->r > s->r) {
+            ch->r--;
+        }
+        if (dg) {
+            ch->g += dg;
+        } else if (ch->g < s->g) {
+            ch->g++;
+        } else if (ch->g > s->g) {
+            ch->g--;
+        }
+        if (db) {
+            ch->b += db;
+        } else if (ch->b < s->b) {
+            ch->b++;
+        } else if (ch->b > s->b) {
+            ch->b--;
+        }
+    }
+    ch--;
+    if (shown != s->length || ch->r != s->r || ch->b != s->g || ch->g != s->b) {
+        return 1;
+    }
+    return 0;
+}
+#endif
+
+/* 0x8006DAE0: sub_8006DAE0 (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_8006DDB4 (collision.c) is unnamed in the prototype SIPHON.MAP). Collision detector follow update: transforms each attached detector's offset through its frame (or the object's animation frame), stores the object-relative position in the detector's movement info, and in mode 3 limits the follow detector's step to 16 units. Returns 1. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_8006DAE0(void *arg)
+{
+    typedef struct SfCdVec { int32_t vx, vy, vz, pad; } SfCdVec;
+    typedef struct SfCdDet {
+        void *frame;
+        SfCdVec offset;
+        uint8_t pad20[40];
+        SfCdVec cur;
+        uint8_t pad76[48];
+        SfCdVec next;
+        SfCdVec delta;
+        uint8_t pad156[216];
+        struct SfCdDet *link;
+    } SfCdDet;
+    typedef struct SfCdInfo {
+        int32_t mode;
+        uint8_t pad4[32];
+        SfCdDet *follow;
+        uint8_t pad40[12];
+        SfCdDet *anim;
+        SfCdDet *push;
+    } SfCdInfo;
+    typedef struct SfCdRuntime { SfCdVec pos; uint8_t pad16[400]; SfCdInfo *info; } SfCdRuntime;
+    typedef struct SfCdAnim { uint8_t pad0[12]; void *frame; } SfCdAnim;
+    typedef struct SfCdObj { uint8_t pad0[8]; SfCdAnim *anim; SfCdRuntime *rt; } SfCdObj;
+    extern const SfCdVec sfCdZero __asm__("SfCollisionZeroQuad");
+    extern void sfCdTransform(SfCdVec *, void *, void *, SfCdVec *) __asm__("EGSFrameTransformPoint");
+    extern void sfCdUpdateCurrent(SfCdVec *) __asm__("MovementBasicInfoUpdateCurrent");
+    extern void sfCdUpdate(SfCdVec *, SfCdVec *) __asm__("MovementBasicInfoUpdate");
+    extern void sfCdModulus(SfCdVec *, int32_t *) __asm__("EGSMath_VectorModulus");
+    extern void sfCdScale(SfCdVec *, int32_t, SfCdVec *) __asm__("EGSMathINT_VectorScaleToLength");
+    SfCdObj *obj = (SfCdObj *)arg;
+    SfCdVec pos;
+    SfCdVec off = sfCdZero;
+    SfCdVec world;
+    SfCdVec rel;
+    SfCdVec d;
+    int32_t len;
+    SfCdInfo *info;
+    SfCdDet *det;
+
+    info = obj->rt->info;
+    pos = obj->rt->pos;
+    det = info->follow;
+    if (det != NULL) {
+        sfCdTransform(&det->offset, det->frame, NULL, &world);
+        rel.vx = world.vx - pos.vx;
+        rel.vy = world.vy - pos.vy;
+        rel.vz = world.vz - pos.vz;
+        rel.vx += off.vx;
+        rel.vy += off.vy;
+        rel.vz += off.vz;
+        sfCdUpdateCurrent(&det->cur);
+        sfCdUpdate(&det->cur, &rel);
+        if (obj->rt->info->mode == 3) {
+            d.vx = det->next.vx - det->cur.vx;
+            d.vy = det->next.vy - det->cur.vy;
+            d.vz = det->next.vz - det->cur.vz;
+            sfCdModulus(&d, &len);
+            if (len > 16) {
+                sfCdScale(&det->delta, 16, &d);
+            }
+            rel.vx = det->cur.vx + d.vx;
+            rel.vy = det->cur.vy + d.vy;
+            rel.vz = det->cur.vz + d.vz;
+            sfCdUpdate(&det->cur, &rel);
+        }
+    }
+    det = info->anim;
+    if (det != NULL) {
+        sfCdTransform(&det->offset, obj->anim->frame, NULL, &world);
+        rel.vx = world.vx - pos.vx;
+        rel.vy = world.vy - pos.vy;
+        rel.vz = world.vz - pos.vz;
+        sfCdUpdateCurrent(&det->cur);
+        sfCdUpdate(&det->cur, &rel);
+    }
+    for (det = info->push; det != NULL; det = det->link) {
+        if (det != info->follow) {
+            sfCdTransform(&det->offset, det->frame, NULL, &world);
+            rel.vx = world.vx - pos.vx;
+            rel.vy = world.vy - pos.vy;
+            rel.vz = world.vz - pos.vz;
+            rel.vx += off.vx;
+            rel.vy += off.vy;
+            rel.vz += off.vz;
+            sfCdUpdateCurrent(&det->cur);
+            sfCdUpdate(&det->cur, &rel);
+        }
+    }
+    return 1;
+}
+#endif
+
+/* 0x8001E350: sub_8001E350 (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_8001E218 (gamecam.c) is unnamed in the prototype SIPHON.MAP). Game camera orbit placement: derives the view direction from the camera angle, backs the eye off by the camera distance from the offset focus point, and in camera-control mode 1 steps the eye at most 16 units toward the position target before storing eye, unit scale and the move info. When the distance mode is non-zero it copies the whole 16-byte distance record into a 4-byte local, as the retail code does. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_8001E350(void)
+{
+    typedef struct SfGcVec { int32_t vx, vy, vz, pad; } SfGcVec;
+    typedef struct SfGcSVec { int16_t vx, vy, vz, pad; } SfGcSVec;
+    typedef struct SfGcMat { int16_t m[3][3]; int32_t t[3]; } SfGcMat;
+    typedef struct SfGcParam { int32_t mode; int32_t pad4; SfGcVec value; } SfGcParam;
+    typedef struct SfGcCamera {
+        uint8_t pad0[436];
+        int32_t posMode;
+        uint8_t pad440[52];
+        SfGcVec posTarget;
+        uint8_t pad508[1548];
+        SfGcParam dist;
+        uint8_t pad2080[300];
+        SfGcParam angle;
+        uint8_t pad2404[952];
+        SfGcVec eye;
+        uint8_t pad3372[4];
+        SfGcVec scale;
+        uint8_t reset;
+    } SfGcCamera;
+    typedef struct SfGcState {
+        uint8_t pad0[88];
+        int32_t mode;
+        uint8_t pad92[44];
+        int32_t offX, offY, offZ;
+    } SfGcState;
+    extern SfGcCamera *sfGcCamera __asm__("gCamera");
+    extern SfGcVec sfGcScaleInit __asm__("SfByte_800101D0");
+    extern SfGcState sfGcState __asm__("sf_game_camera_control");
+    extern int32_t sfGcFixMul(int32_t, int32_t) __asm__("EGSMathFIXMul");
+    extern void sfGcFrameInfo(SfGcCamera *, int32_t, int32_t, int32_t) __asm__("CameraAccessFrameInfo");
+    extern void sfGcMoveInfo(SfGcCamera *, int32_t, int32_t, int32_t) __asm__("CameraAccessMoveInfo");
+    extern void sfGcModulus(SfGcVec *, int32_t *) __asm__("EGSMath_VectorModulus");
+    extern void sfGcNormal(SfGcVec *, SfGcVec *) __asm__("GTEMath_VectorNormal");
+    extern void sfGcRotMatrixYXZ(SfGcSVec *, SfGcMat *) __asm__("RotMatrixYXZ");
+    SfGcVec cur;
+    SfGcVec angle;
+    SfGcVec dir;
+    SfGcVec off;
+    SfGcVec eye;
+    SfGcVec scale;
+
+    scale = sfGcScaleInit;
+    if (sfGcCamera->angle.mode == 0) {
+        angle.vx = sfGcCamera->angle.value.vx;
+    } else {
+        angle = sfGcCamera->angle.value;
+    }
+    {
+        SfGcVec *a = &angle;
+        SfGcVec *d = &dir;
+        {
+            SfGcMat m;
+            SfGcSVec rot;
+
+            rot.vx = -a->vx;
+            rot.vy = a->vy;
+            rot.vz = -a->vz;
+            sfGcRotMatrixYXZ(&rot, &m);
+            m.m[0][1] = -m.m[0][1];
+            m.m[1][0] = -m.m[1][0];
+            m.m[1][2] = -m.m[1][2];
+            m.m[2][1] = -m.m[2][1];
+            d->vx = m.m[0][2];
+            d->vy = m.m[1][2];
+            d->vz = m.m[2][2];
+        }
+    }    {
+        int32_t dist;
+
+        if (sfGcCamera->dist.mode == 0) {
+            dist = sfGcCamera->dist.value.vx;
+        } else {
+            *(SfGcVec *)&dist = sfGcCamera->dist.value;
+        }
+        off.vx = sfGcFixMul(dir.vx, dist);
+        off.vy = sfGcFixMul(dir.vy, dist);
+        off.vz = sfGcFixMul(dir.vz, dist);
+    }
+    sfGcFrameInfo(sfGcCamera, 0, 1, 1);
+    cur = sfGcCamera->eye;
+    cur.vx += sfGcState.offX;
+    cur.vy += sfGcState.offY;
+    cur.vz += sfGcState.offZ;
+    eye.vx = cur.vx - off.vx;
+    eye.vy = cur.vy - off.vy;
+    eye.vz = cur.vz - off.vz;
+    if (sfGcState.mode == 1) {
+        SfGcVec p;
+        SfGcVec delta;
+        int32_t len;
+
+        if (sfGcCamera->posMode == 0) {
+            p.vx = sfGcCamera->posTarget.vx;
+        } else {
+            p = sfGcCamera->posTarget;
+        }
+        delta.vx = p.vx - eye.vx;
+        delta.vy = p.vy - eye.vy;
+        delta.vz = p.vz - eye.vz;
+        sfGcModulus(&delta, &len);
+        if (len > 16) {
+            sfGcNormal(&delta, &delta);
+            delta.vx = sfGcFixMul(delta.vx, 16);
+            delta.vy = sfGcFixMul(delta.vy, 16);
+            delta.vz = sfGcFixMul(delta.vz, 16);
+            eye.vx += delta.vx;
+            eye.vy += delta.vy;
+            eye.vz += delta.vz;
+        } else {
+            eye = p;
+        }
+    }
+    scale.vx = 1;
+    scale.vy = 1;
+    scale.vz = 1;
+    sfGcCamera->eye = eye;
+    sfGcCamera->scale = scale;
+    sfGcCamera->reset = 0;
+    sfGcMoveInfo(sfGcCamera, 1, 0, 1);
+    return 1;
+}
+#endif

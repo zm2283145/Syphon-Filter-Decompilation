@@ -15150,6 +15150,43 @@
         "--dont-force-G0",
         "--absolute-externs=gCamera"
       ]
+    },
+    {
+      "name": "sub_80087208",
+      "address": "0x80087208",
+      "size": 800,
+      "prototype": "0x80085F98",
+      "target_sha256": "8457d5a899186627c5aa9b83aa3e08040ead891e7deca7cd1e63d7a7de70a08b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSystemTick,gSystemState"
+      ]
+    },
+    {
+      "name": "sub_8006DAE0",
+      "address": "0x8006DAE0",
+      "size": 780,
+      "prototype": "0x8006DDB4",
+      "target_sha256": "f381ece227aa670358d5be66e4b48ca01898b5f6d7a929b2972b1014393ac9b5",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_8001E350",
+      "address": "0x8001E350",
+      "size": 960,
+      "prototype": "0x8001E218",
+      "target_sha256": "a87d98109763b615df407701afa7000a47588cd5ddc885a33fa75d70d362c802",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -25073,6 +25110,13 @@
       "size": 76,
       "access_width": 1,
       "identity_evidence": "Authored name; byte glyph-index table read by sub_800876F0 (lui/addiu 0x801160DC in US retail).",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfTextRevealSoundTick",
+      "address": "0x80116134",
+      "size": 4,
+      "identity_evidence": "Authored name; gp-relative word (gp+1228) holding the system tick of the last text reveal blip, read and written by sub_80087208 in US retail.",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],
