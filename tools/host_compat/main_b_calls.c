@@ -1265,3 +1265,12 @@ void sub_80048B0C(uint8_t *gobj)
     args[0] = (uint32_t)(uintptr_t)gobj;
     (void)sf_draft_call(0x80048B0Cu, 1u, args);
 }
+
+/* Preserve the existing host forwarding contract for the matched PS1 routine. */
+void SetMasterVolume(int32_t a0, int32_t a1)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    (void)sf_draft_call(0x800C3814u, 2u, args);
+}

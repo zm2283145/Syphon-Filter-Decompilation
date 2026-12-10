@@ -16692,3 +16692,64 @@ void sub_800924D0(void)
         mSOLState.slots[i] = sfSolSaved.slots[i];
 }
 #endif
+
+/* Retail 0x800C3814, 632 bytes. SetMasterVolume (prototype SIPHON.MAP
+ * at 0x800BECEC, snddrv.c). Retail restores pre-duck SFX/music levels for
+ * direct volume changes, clamps the selected master level to 127, adjusts
+ * running music and scales XA volume to sixty percent before panning.
+ * Every loaded bank updates active type-1/type-3 entries and all type-2
+ * entries. The signed 16-bit entry type preserves the observed comparisons.
+ * Sound/underscore records and local names are authored minimum access views;
+ * complete allocation extents are unknown and no Data credit is added.
+ * Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27,
+ * used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void SetMasterVolume(int32_t which, int16_t volume)
+{
+    typedef struct SfMasterSound { uint16_t flags; uint8_t pad02[7]; uint8_t volume; uint8_t pad0a[6]; int8_t voices; uint8_t pad11[7]; } SfMasterSound;
+    typedef struct SfMasterBlock { uint32_t unknown00; SfMasterSound *sounds; uint8_t pad08[4]; uint8_t count; } SfMasterBlock;
+    typedef struct SfMasterUnderscore { uint8_t pad00[18]; uint8_t channel; uint8_t pad13[5]; } SfMasterUnderscore;
+    extern int32_t gDucking;
+    extern int16_t gPreDuckSFXVol, gPreDuckMusicVol, gLastXAVol, gLastXAPan, gUnderscoreID;
+    extern SfMasterUnderscore *sfMasterUnderscore __asm__("gPlayingMIDIUnderscore");
+    extern SfMasterBlock *sfMasterBanks[16] __asm__("gVabBlock");
+    extern int16_t sfMasterLevels[] __asm__("SfHalf_80116858");
+    extern void sub_800C4AC4(void);
+    extern void AdjustRunningMusicVol(void);
+    extern void sfMasterSetSound(SfMasterBlock *, int16_t, int16_t, int16_t, int16_t) __asm__("SetSoundVol");
+    int16_t left, right, xa_volume;
+    int32_t i;
+    int16_t j;
+
+    if (gDucking != 0 && gDucking != 3 && which != 2) {
+        if (gDucking == 2)
+            sub_800C4AC4();
+        gDucking = 0;
+        SetMasterVolume(0, gPreDuckSFXVol);
+        SetMasterVolume(1, gPreDuckMusicVol);
+    }
+    sfMasterLevels[which] = volume;
+    if (volume >= 128)
+        sfMasterLevels[which] = 127;
+    if (sfMasterUnderscore != 0 && which == sfMasterUnderscore[gUnderscoreID].channel)
+        AdjustRunningMusicVol();
+    if (which == 2) {
+        xa_volume = gLastXAVol * 60 / 100;
+        if (xa_volume >= 128)
+            xa_volume = 127;
+        sub_800C34C0(xa_volume, gLastXAPan, &left, &right, which);
+        SsSetSerialVol(0, left, right);
+    }
+    for (i = 0; i < 16; i++) {
+        if (sfMasterBanks[i] != 0) {
+            int16_t count = sfMasterBanks[i]->count;
+            SfMasterSound *sounds = sfMasterBanks[i]->sounds;
+            for (j = 0; j < count; j++) {
+                int16_t type = sounds[j].flags & 31;
+                if (((type == 1 || type == 3) && sounds[j].voices != -1) || type == 2)
+                    sfMasterSetSound(sfMasterBanks[i], j, sounds[j].volume, 0, 2);
+            }
+        }
+    }
+}
+#endif

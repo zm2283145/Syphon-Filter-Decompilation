@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "c093bcaef5e8d0e8f9b4ff31d2fffb9eac0bc3b95643e3e21c516a37257c98e5",
+  "source_digest": "a137c1d899a829aef101b1db6ee8712694c2bca8ab0c896886d08d27c3a94c8c",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -23091,12 +23091,28 @@
       "compiled_size": 192,
       "compiled_sha256": "5271869d602fabc98afecdb1afa0b32b290ea518ee50556a06337158b51527c7",
       "exact": true
+    },
+    {
+      "name": "SetMasterVolume",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfHalf_80116858,gVabBlock"
+      ],
+      "address": "0x800C3814",
+      "target_size": 632,
+      "compiled_size": 632,
+      "compiled_sha256": "404f486362623934674b42bdbe6c666ce86f0084fba8956b2d41e0d4b0e38005",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "c093bcaef5e8d0e8f9b4ff31d2fffb9eac0bc3b95643e3e21c516a37257c98e5",
+    "source_digest": "a137c1d899a829aef101b1db6ee8712694c2bca8ab0c896886d08d27c3a94c8c",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

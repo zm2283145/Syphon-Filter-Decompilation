@@ -16345,6 +16345,19 @@
         "--dont-force-G0",
         "--absolute-externs=mLevelData,SfSaveGameState,mSOLState"
       ]
+    },
+    {
+      "name": "SetMasterVolume",
+      "address": "0x800C3814",
+      "prototype": "0x800BECEC",
+      "size": 632,
+      "target_sha256": "404f486362623934674b42bdbe6c666ce86f0084fba8956b2d41e0d4b0e38005",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfHalf_80116858,gVabBlock"
+      ]
     }
   ],
   "external_functions": [
@@ -17346,11 +17359,6 @@
     {
       "name": "StringReplaceContactMeiXingMsg",
       "address": "0x8008BCAC",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "SetMasterVolume",
-      "address": "0x800C3814",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {

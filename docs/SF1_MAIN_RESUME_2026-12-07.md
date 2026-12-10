@@ -1,14 +1,14 @@
 # SF1 MAIN matching: resume notes, 2026-12-07
 
-This is where the SF1 US-retail MAIN matching rounds stopped, when the user asked all agents to stop.
+These notes track resumed SF1 US-retail MAIN matching rounds and preserve the earlier stopped-session history.
 Acceptance is still exact US retail bytes only. ByteMatch metadata must stay honest, and no forcing
 constructs are allowed: no empty asm barriers, no dummy, steering or padding locals, no register
 hints, and no `volatile` on ordinary variables.
 
 ## Last published state
 
-- Last matching batch: round 74 (see "Resumed rounds"). Batch 29 was 270214a.
-- MAIN exact code: 464,684 / 817,844 B.
+- Last matching batch: round 75 (see "Resumed rounds"). Batch 29 was 270214a.
+- MAIN exact code: 465,316 / 817,844 B.
 - Batch integration appends to `src/recovered/demo_map_matches.c`. Routines that used
   MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation
   credit it in their comments and commit messages.
@@ -322,6 +322,8 @@ Check `origin/main` and the claims folder before taking any of these.
 - Round 73 adds sub_800284C8 (600 B), corresponding to the unnamed prototype cas.c helper at 0x80029920. It applies sequence action flags or set defaults, copies the optional model header and handles the request-state flag reset. sub_8008A0AC (624 B) constructs collision walls from collected edges and preserves retail's selectable 384/64 height. Its counterpart is the unnamed prototype friendly.c helper at 0x80088BAC. Original helper names remain unknown. The batch also splits the former 632-byte span at 0x80092590 into SavePlayerPreserve (252 B, prototype MAP 0x80090418) and SavePlayerRestore (380 B, prototype MAP 0x8009058C). Preserve clamps retail health, saves the inventory and tick, and invokes the no-argument SOL helper on a level change. Restore preserves retail weapon/CAS and interface refreshes. All four routines use authored access views and add no Data credit. MAIN 464,036.
 
 - Round 74 reconstructs the whole former 648-byte SaveObjectivesNTimersReinit span as five actual routines. SaveObjectivesNTimersReinit is 224 B, SaveInternalTimer is 16 B, sub_800923F8 is a 48-byte retail weapon-21 adjustment, SaveReturnToSOL is 168 B, and sub_800924D0 is a 192-byte highest-level/SOL snapshot helper. Three function names and mSOLState are directly named by prototype SIPHON.MAP. The two helper names remain unknown. Every new boundary follows an original return/delay slot and the next routine's prologue or leaf body. mSOLState is a minimum 116-byte access view with no independent Data credit. MAIN 464,684.
+
+- Round 75 adds SetMasterVolume (632 B, retail 0x800C3814, prototype MAP 0x800BECEC). The retail routine preserves volume ducking restoration, music updates, XA scaling/panning and loaded-bank sound updates including type 2. The PS1 source takes the prototype's signed 16-bit volume and retains an observed signed 16-bit type local. The unchanged native forwarding body moved to host_compat, preserving its existing two-word signature and draft call. No shared header changed and no Data credit is added. MAIN 465,316.
 
 ## Deferred header batch (do once, at a session end)
 
