@@ -391,8 +391,14 @@ candidate for that coordinator in PAL; no PAL credit is added for it.
 Both routines keep authored address names where original MAP identities
 are absent. These nine added entries receive code credit only.
 
-All 2,590 registered regional routines were relinked and verified against
+MovementGobjInitCAS from US round 80 reproduces all 796 code bytes in every
+additional build. The original prototype MAP name is retained. Each target
+preserves the 344-byte allocation request, selected initialization stores,
+untouched gaps and padding, and its own allocator binding. Access views add
+no independent Data credit.
+
+All 2,597 registered regional routines were relinked and verified against
 their own executable, and each genuine objdiff report was regenerated and
-verified. US 1.1 has 381 verified routines / 44,340 code bytes, Japan has
-373 / 42,104, PAL English has 368 / 41,168, and PAL French, German, Italian
-and Spanish each have 367 / 41,072. These are per-build totals.
+verified. US 1.1 has 382 verified routines / 45,136 code bytes, Japan has
+374 / 42,900, PAL English has 369 / 41,964, and PAL French, German, Italian
+and Spanish each have 368 / 41,868. These are per-build totals.

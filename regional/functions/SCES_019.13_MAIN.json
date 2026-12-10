@@ -1,7 +1,7 @@
 {
  "version": "SCES_019.13_MAIN",
  "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
- "verified_us_commit": "a5f3cf54fc7121696b7d99e7a3dba676537231ed",
+ "verified_us_commit": "7231af6c6b258123523d6d12030e9f354e37f51f",
  "functions": [
   {
    "name": "ReverbOn",
@@ -3796,6 +3796,19 @@
    ],
    "source_path": "src/recovered/demo_map_matches.c",
    "us_address": "0x80030FA4"
+  },
+  {
+   "name": "MovementGobjInitCAS",
+   "address": "0x8004AB98",
+   "size": 796,
+   "target_sha256": "3732ef69d37a5d8caeff8ddb0a87b178ddf11129407c346d3e1bf0e08ef36705",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "source_path": "src/recovered/demo_map_matches.c",
+   "us_address": "0x8004A240"
   }
  ],
  "external_functions": [
@@ -4390,6 +4403,10 @@
   {
    "name": "rand",
    "address": "0x800ED5C4"
+  },
+  {
+   "name": "EGSMemMalloc",
+   "address": "0x800DEF34"
   }
  ],
  "global_symbols": [
@@ -5541,6 +5558,6 @@
    "access_width": 1
   }
  ],
- "verified_functions": 367,
- "verified_bytes": 41072
+ "verified_functions": 368,
+ "verified_bytes": 41868
 }

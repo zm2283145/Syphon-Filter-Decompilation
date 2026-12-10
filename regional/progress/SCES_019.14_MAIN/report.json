@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 5.0171995,
+    "fuzzy_match_percent": 5.114436,
     "total_code": "818624",
-    "matched_code": "41072",
-    "matched_code_percent": 5.0171995,
+    "matched_code": "41868",
+    "matched_code_percent": 5.1144357,
     "matched_data_percent": 100.0,
     "total_functions": 1857,
-    "matched_functions": 367,
-    "matched_functions_percent": 19.763058,
+    "matched_functions": 368,
+    "matched_functions_percent": 19.81691,
     "complete_data_percent": 100.0,
-    "total_units": 553
+    "total_units": 555
   },
   "units": [
     {
@@ -9614,16 +9614,16 @@
     {
       "name": "core/__unrecovered_range_8004A1C4",
       "measures": {
-        "total_code": "5360",
+        "total_code": "2764",
         "matched_data_percent": 100.0,
-        "total_functions": 15,
+        "total_functions": 11,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "5360",
+          "size": "2764",
           "metadata": {}
         }
       ],
@@ -9693,30 +9693,89 @@
           "size": "180",
           "metadata": {},
           "address": "2584"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/MovementGobjInitCAS",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "796",
+        "matched_code": "796",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_8004AC90",
+          "name": ".text",
           "size": "796",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "MovementGobjInitCAS",
+          "size": "796",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "2764"
-        },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/demo_map_matches.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_8004AFAC",
+      "measures": {
+        "total_code": "1800",
+        "matched_data_percent": 100.0,
+        "total_functions": 3,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1800",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_8004AFAC",
           "size": "1456",
           "metadata": {},
-          "address": "3560"
+          "address": "0"
         },
         {
           "name": "sub_8004B55C",
           "size": "168",
           "metadata": {},
-          "address": "5016"
+          "address": "1456"
         },
         {
           "name": "sub_8004B604",
           "size": "176",
           "metadata": {},
-          "address": "5184"
+          "address": "1624"
         }
       ],
       "metadata": {
@@ -28108,16 +28167,16 @@
       "id": "core",
       "name": "Main executable",
       "measures": {
-        "fuzzy_match_percent": 5.0171995,
+        "fuzzy_match_percent": 5.114436,
         "total_code": "818624",
-        "matched_code": "41072",
-        "matched_code_percent": 5.0171995,
+        "matched_code": "41868",
+        "matched_code_percent": 5.1144357,
         "matched_data_percent": 100.0,
         "total_functions": 1857,
-        "matched_functions": 367,
-        "matched_functions_percent": 19.763058,
+        "matched_functions": 368,
+        "matched_functions_percent": 19.81691,
         "complete_data_percent": 100.0,
-        "total_units": 553
+        "total_units": 555
       }
     }
   ]
