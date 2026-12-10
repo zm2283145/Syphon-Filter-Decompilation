@@ -14959,6 +14959,80 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "sub_8003F2F0",
+      "address": "0x8003F2F0",
+      "size": 448,
+      "prototype": "0x8003F8A0",
+      "target_sha256": "7db10edbce0a0eec84168f94fdfc9203f3013adae69e7d3f2d154180944aefa0",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gObjPlayer,gameObjectsInfo"
+      ]
+    },
+    {
+      "name": "sub_8003D99C",
+      "address": "0x8003D99C",
+      "size": 456,
+      "prototype": "0x8003DF74",
+      "target_sha256": "7ec72a016f67f989ac4c645e3f0c3b451539ace7a1fe8ec59912f4fb66aaa328",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_8002E390",
+      "address": "0x8002E390",
+      "size": 460,
+      "prototype": "0x8002CFC4",
+      "target_sha256": "446fcb1f196feeb2901fac0c81a8e5653fc07ffb3a84b22454b2a240d1aa6d72",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo"
+      ]
+    },
+    {
+      "name": "sub_8001FB0C",
+      "address": "0x8001FB0C",
+      "size": 440,
+      "prototype": "0x8001F864",
+      "target_sha256": "fd4e2b7c03d8b92107b8a74cee3fa77670c320523564496a61965f9c12651189",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_80030CC8",
+      "address": "0x80030CC8",
+      "size": 224,
+      "prototype": "0x80031A0C",
+      "target_sha256": "5f1619b96505ead4105da0d3c9b2ef80fd89d8d1a895812bdd5c8fc533e4d764",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_80089440",
+      "address": "0x80089440",
+      "size": 484,
+      "prototype": "0x80087C28",
+      "target_sha256": "29ca326b07cb8ed877715b29ba8da6bc835aaac9ca2538577852ee29fbb0cdb4",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -17152,6 +17226,14 @@
     {
       "name": "sub_8001A0A4",
       "address": "0x8001A0A4"
+    },
+    {
+      "name": "sub_8001F1B8",
+      "address": "0x8001F1B8"
+    },
+    {
+      "name": "sub_80022120",
+      "address": "0x80022120"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -24783,6 +24865,13 @@
       "address": "0x80011F60",
       "size": 16,
       "identity_evidence": "Read-only 16-byte vector copied by ParticleElectricalSpark (lui/addiu 0x80011F60 then four word loads in US retail).",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfData_80011B7C",
+      "address": "0x80011B7C",
+      "size": 16,
+      "identity_evidence": "Read-only table of four int16 x,y radar line points indexed by sub_8003D99C (lui/addiu 0x80011B7C in US retail).",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

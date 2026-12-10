@@ -7845,3 +7845,296 @@ uint8_t *ParticleElectricalSpark(int32_t unused, const SfOffset4 *pos, uint32_t 
     return particle;
 }
 #endif
+
+/* 0x8003F2F0: sub_8003F2F0 (authored name; the prototype counterpart func_8003F8A0 (interface.c) is unnamed in the prototype SIPHON.MAP). Computes the target-cursor anchor for the object held in the player's record (runtime pointer at record offset 52): in states 1 and 2 it blends animation frames 0 and 13 3:1 with y negated, otherwise it copies the object's move position. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_8003F2F0(void *output)
+{
+    typedef struct SfVec32 { int32_t vx, vy, vz, pad; } SfVec32;
+    typedef struct SfFrame { uint8_t unknown_00[20]; int32_t vx, vy, vz; } SfFrame;
+    typedef struct SfAnim { uint8_t unknown_00[24]; SfFrame **frames; } SfAnim;
+    typedef struct SfObj { uint8_t unknown_00[8]; SfAnim *anim; SfVec32 *move; uint8_t unknown_10[18]; uint8_t state; } SfObj;
+    SfObj *obj = *(SfObj **)&gameObjectsInfo[**(int16_t **)(gObjPlayer + 20)].opaque24[16];
+    SfVec32 a;
+    SfVec32 b;
+
+    if (obj->state == 1 || obj->state == 2) {
+        a.vx = obj->anim->frames[0]->vx;
+        a.vy = obj->anim->frames[0]->vy;
+        a.vz = obj->anim->frames[0]->vz;
+        a.vy = -a.vy;
+        b.vx = obj->anim->frames[13]->vx;
+        b.vy = obj->anim->frames[13]->vy;
+        b.vz = obj->anim->frames[13]->vz;
+        b.vy = -b.vy;
+        ((SfVec32 *)output)->vx = (a.vx * 3 + b.vx) >> 2;
+        ((SfVec32 *)output)->vy = (a.vy * 3 + b.vy) >> 2;
+        ((SfVec32 *)output)->vz = (a.vz * 3 + b.vz) >> 2;
+    } else {
+        *(SfVec32 *)output = *obj->move;
+    }
+}
+#endif
+
+/* 0x8003D99C: sub_8003D99C (authored name; the prototype counterpart func_8003DF74 (interface.c) is unnamed in the prototype SIPHON.MAP). Grows or shrinks one radar line polygon pair (SfRadarLinePolysC) toward its target width from the point table at 0x80011B7C, resetting both lines to 0x04000400 when done. Returns 1 once the line has finished. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_8003D99C(int32_t index, uint8_t grow)
+{
+    typedef struct SfIfacePoint { int16_t x; int16_t y; } SfIfacePoint;
+    typedef struct SfIfaceLinePoly { uint32_t pad_0[4]; uint32_t xy0; uint32_t xy1; } SfIfaceLinePoly;
+    extern const SfIfacePoint SfData_80011B7C[];
+    extern SfIfaceLinePoly SfRadarLinePolysC[];
+    const SfIfacePoint *point = &SfData_80011B7C[index];
+    int32_t width;
+    int32_t next;
+    int32_t done;
+    int32_t x;
+
+    index *= 2;
+    if (grow || SfRadarLinePolysC[index].xy0 != SfRadarLinePolysC[index].xy1) {
+        width = (int16_t)SfRadarLinePolysC[index].xy1 - (int16_t)SfRadarLinePolysC[index].xy0;
+        if (grow) {
+            if (SfRadarLinePolysC[index].xy0 == SfRadarLinePolysC[index].xy1) {
+                x = (point->x - 3) & 0xFFFF;
+                SfRadarLinePolysC[index + 1].xy0 = x | (point->y << 16);
+                SfRadarLinePolysC[index + 1].xy1 = x | ((point->y + 4) << 16);
+                SfRadarLinePolysC[index].xy0 = x | ((point->y + 5) << 16);
+            }
+            next = width + 8;
+            if (next > 52) {
+                width = 53;
+                done = 1;
+            } else {
+                width = next;
+                done = 0;
+            }
+        } else {
+            width -= 8;
+            if (width < 0) {
+                width = 0;
+            }
+            done = 0;
+        }
+        {
+            int32_t px = point->x;
+            SfRadarLinePolysC[index].xy1 = (uint16_t)(px + (width - 3)) | ((point->y + 5) << 16);
+        }
+        return done;
+    }
+    {
+        SfIfaceLinePoly *p = SfRadarLinePolysC;
+        int32_t line = index + 1;
+        p[line].xy1 = 0x04000400;
+        p[line].xy0 = 0x04000400;
+        p[index].xy1 = 0x04000400;
+        SfRadarLinePolysC[index].xy0 = 0x04000400;
+        return 1;
+    }
+}
+#endif
+
+/* 0x8002E390: sub_8002E390 (authored name; the prototype counterpart func_8002CFC4 (object.c) is unnamed in the prototype SIPHON.MAP). Sets an object's state and propagates it to the linked reference object: posts message 20/5 when the reference is flagged, and when the new state is higher marks the reference, kills model type 52 references for state 0, records the attacker and applies DamageGOBJ type 15. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_8002E390(void *object, uint32_t state)
+{
+    typedef struct SfLsHealth { uint8_t unknown_00[4]; int16_t lastAttacker; uint8_t unknown_06[2]; int16_t health; uint8_t unknown_0A[2]; int16_t unknown_0C; } SfLsHealth;
+    typedef struct SfLsAnim { uint8_t unknown_00[10]; uint8_t flags; } SfLsAnim;
+    typedef struct SfLsObj { uint8_t flags0; uint8_t unknown_01; int16_t id; uint32_t state; SfLsAnim *anim; uint8_t unknown_0C[12]; SfLsHealth *health; } SfLsObj;
+    typedef struct SfLsInfo { int32_t model; uint8_t unknown_04[44]; int32_t ref; SfLsObj *runtime; uint8_t unknown_38[20]; } SfLsInfo;
+    typedef struct SfLsModel { int16_t type; uint8_t unknown_02[18]; } SfLsModel;
+    extern SfLsInfo *sfLsInfos __asm__("gameObjectsInfo");
+    extern SfLsModel *sfLsModels __asm__("gameObjectsModelInfo");
+    extern void sfLsShowDetail(void *anim) __asm__("EGSAnimShowDetailDef");
+    extern void sfLsPost(int32_t id, int32_t kind, int32_t from, int32_t to, int32_t a, int32_t b, int32_t c, int32_t d) __asm__("SysPostMessage");
+    extern void sfLsDamage(int16_t from, int16_t by, int16_t to, int16_t amount, int16_t type) __asm__("DamageGOBJ");
+    SfLsObj *gobj = object;
+    SfLsAnim *anim = gobj->anim;
+    int32_t ref = sfLsInfos[gobj->id].ref;
+    SfLsObj *target;
+
+    gobj->state = state;
+    if (anim->flags & 8) {
+        sfLsShowDetail(anim);
+    }
+    if (ref != -1) {
+        target = sfLsInfos[ref].runtime;
+        if (target->flags0 & 2) {
+            sfLsPost(20, 5, gobj->id, ref, 0, 0, 0, 0);
+        }
+        if (target->state < state) {
+            target->state = state;
+            if (ref != 666 && sfLsModels[sfLsInfos[ref].model].type == 52 && state == 0) {
+                if (target->anim->flags & 8) {
+                    sfLsShowDetail(target->anim);
+                }
+                target->flags0 |= 0x80;
+                target->health->health = 0;
+            }
+            target->health->unknown_0C = 0;
+            target->health->lastAttacker = gobj->id;
+            sfLsDamage(-1, gobj->id, target->id, target->health->health, 15);
+        }
+    }
+}
+#endif
+
+/* 0x8001FB0C: sub_8001FB0C (authored name; the prototype counterpart func_8001F864 (gamecam.c) is unnamed in the prototype SIPHON.MAP). Applies a game-camera setup: projection angle, frame position from the eye vector and orientation toward the watch point, then runs sub_8001F1B8 and sub_80022120. Like the original, the non-scalar field-of-view path stores a 16-byte block into the 4-byte local, overrunning the saved-register slots. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_8001FB0C(void *camera)
+{
+    typedef struct SfGcV4 { int32_t vx, vy, vz, pad; } SfGcV4;
+    typedef struct SfGcCam {
+        uint8_t **display;
+        uint8_t unknown_004[432];
+        int32_t posMode; int32_t unknown_1B8; SfGcV4 pos;
+        uint8_t unknown_1CC[624];
+        int32_t watchMode; int32_t unknown_440; SfGcV4 watch;
+        uint8_t unknown_454[300];
+        int32_t eyeMode; int32_t unknown_584; SfGcV4 eye;
+        uint8_t unknown_598[1596];
+        int32_t fovMode; int32_t unknown_BD8; SfGcV4 fov;
+    } SfGcCam;
+    extern int32_t sfGcSetAngle(uint8_t **display, int32_t angle) __asm__("EGSCameraSetProjectionAngle");
+    extern int32_t sfGcSetPos(uint8_t *frame, int32_t relative, SfGcV4 *pos) __asm__("EGSFrameSetPosition");
+    extern int32_t sfGcSetDir(uint8_t *frame, int32_t relative, SfGcV4 *dir, int32_t up) __asm__("EGSFrameSetOrientation");
+    extern void sfGcA(void) __asm__("sub_8001F1B8");
+    extern void sfGcB(void) __asm__("sub_80022120");
+    SfGcCam *cam = camera;
+    SfGcV4 pos;
+    SfGcV4 eye;
+    SfGcV4 at;
+    SfGcV4 watch;
+    SfGcV4 dir;
+    int32_t fov;
+    uint8_t *frame;
+
+    if (cam->fovMode == 0) {
+        fov = cam->fov.vx;
+    } else {
+        *(SfGcV4 *)&fov = cam->fov;
+    }
+    sfGcSetAngle(cam->display, fov);
+    frame = *cam->display;
+    if (cam->posMode == 0) {
+        pos.vx = cam->pos.vx;
+    } else {
+        pos = cam->pos;
+    }
+    if (cam->eyeMode == 0) {
+        eye.vx = cam->eye.vx;
+    } else {
+        eye = cam->eye;
+    }
+    at = eye;
+    sfGcSetPos(frame, 0, &at);
+    if (cam->watchMode == 0) {
+        watch.vx = cam->watch.vx;
+    } else {
+        watch = cam->watch;
+    }
+    dir.vx = watch.vx - pos.vx;
+    dir.vy = watch.vy - pos.vy;
+    dir.vz = watch.vz - pos.vz;
+    sfGcSetDir(frame, 0, &dir, 0);
+    sfGcA();
+    sfGcB();
+    return 1;
+}
+#endif
+
+/* 0x80030CC8: sub_80030CC8 (authored name; the prototype counterpart func_80031A0C (sniper.c) is unnamed in the prototype SIPHON.MAP). Sniper-camera setup: sets the projection angle, refreshes the frame info through CameraAccessFrameInfo and copies the optional 36-byte view matrix into the display frame. Like the original, the non-scalar projection path stores a 16-byte block into the 8-byte local, overrunning the saved-register slots. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_80030CC8(void *camera)
+{
+    typedef struct SfSnQuad { int32_t w[4]; } SfSnQuad;
+    typedef struct SfSnMatrix { int32_t w[9]; } SfSnMatrix;
+    typedef struct SfSnCam {
+        SfSnMatrix **display;
+        uint8_t unknown_004[3024];
+        int32_t projMode; int32_t unknown_BD8; SfSnQuad proj;
+        uint8_t unknown_BEC[296];
+        SfSnMatrix *view;
+    } SfSnCam;
+    extern int32_t sfSnSetAngle(SfSnMatrix **display, int32_t angle) __asm__("EGSCameraSetProjectionAngle");
+    extern void sfSnAccess(void *camera, int32_t a, int32_t b, int32_t c) __asm__("CameraAccessFrameInfo");
+    SfSnCam *cam = camera;
+    int32_t proj[2];
+
+    if (cam->projMode == 0) {
+        proj[0] = cam->proj.w[0];
+    } else {
+        *(SfSnQuad *)proj = cam->proj;
+    }
+    sfSnSetAngle(cam->display, proj[0]);
+    sfSnAccess(cam, 0, 0, 9);
+    proj[1] = (int32_t)cam->view;
+    if (proj[1]) {
+        **cam->display = *(SfSnMatrix *)proj[1];
+    }
+    return 1;
+}
+#endif
+
+/* 0x80089440: sub_80089440 (authored name; the prototype counterpart func_80087C28 (friendly.c) is unnamed in the prototype SIPHON.MAP). Classifies a found collision face by its height span relative to the reference Y and the vertical velocity, adding it to one of five 16-entry face groups and recording its mid height; returns when the target group is full. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_80089440(void *context, void *collect, void *found)
+{
+    typedef struct SfFcFace { int32_t unknown_00; int32_t y0; uint8_t unknown_08[12]; int32_t y1; uint8_t unknown_18[40]; int32_t mid; uint8_t unknown_44[8]; uint32_t kind; } SfFcFace;
+    typedef struct SfFcGroup { int32_t count; SfFcFace *faces[16]; uint8_t unknown_44[40]; } SfFcGroup;
+    typedef struct SfFcCollect { uint8_t unknown_000[36]; SfFcGroup groups[5]; uint8_t unknown_240[4]; int32_t vy; uint8_t unknown_248[12]; int32_t refY; } SfFcCollect;
+    SfFcCollect *c = collect;
+    SfFcFace *face = found;
+    int32_t ref;
+    int32_t mid;
+    int32_t sum;
+    int32_t lo;
+    int32_t hi;
+
+    ref = c->refY;
+    sum = face->y0 + face->y1;
+    if (sum >= 0) {
+        mid = (sum >> 1) - ref;
+    } else {
+        mid = -(-sum >> 1) - ref;
+    }
+    if (face->y0 < face->y1) {
+        lo = face->y0 - ref;
+        hi = face->y1 - ref;
+    } else {
+        lo = face->y1 - ref;
+        hi = face->y0 - ref;
+    }
+    if (face->kind >= 3 && ((c->vy >= 0 && hi >= 200 && lo <= c->vy + 224) || (hi >= c->vy + 200 && lo <= 224))) {
+        if (c->groups[3].count >= 16) {
+            return;
+        }
+        c->groups[3].faces[c->groups[3].count++] = face;
+        face->mid = mid;
+    } else if (face->kind >= 2 && lo < 80) {
+        if (lo <= 32 && hi >= -48) {
+            if (c->groups[0].count >= 16) {
+                return;
+            }
+            c->groups[0].faces[c->groups[0].count++] = face;
+            face->mid = mid;
+        }
+        if (c->groups[1].count >= 16) {
+            return;
+        }
+        c->groups[1].faces[c->groups[1].count++] = face;
+        face->mid = mid;
+    } else if (face->kind >= 2 && hi >= 80 && lo <= 200) {
+        if (c->groups[2].count >= 16) {
+            return;
+        }
+        c->groups[2].faces[c->groups[2].count++] = face;
+        face->mid = mid;
+    } else if (face->kind >= 3 && hi >= 224 && lo <= 416) {
+        if (c->groups[4].count >= 16) {
+            return;
+        }
+        c->groups[4].faces[c->groups[4].count++] = face;
+        face->mid = mid;
+    }
+}
+#endif

@@ -30,6 +30,14 @@ hints, and no `volatile` on ordinary variables.
 - sub_80017D78 (92 B) and sub_8003FB0C (312 B) compile exact but are not integrated: their spans
   absorb inventory entries 0x80017D7C and 0x8003FB14, which carry source definitions from xport
   drafts. Merging those entries needs a separate decision.
+- Round 32 added sub_8003F2F0, sub_8003D99C, sub_8002E390, sub_8001FB0C, sub_80030CC8 and
+  sub_80089440 (6 routines, 2,512 B). MAIN exact code is 386,168 / 817,844 B. All six have
+  same-size prototype counterparts, which makes size-matched MAP neighbours a good next queue.
+- sub_8001FB0C and sub_80030CC8 store a 16-byte block into a smaller scalar local, as the
+  original does, overrunning the saved-register slots. That unparks sub_80030CC8.
+- EGSDebugPrinter (0x800DDB94) stays parked: its dev-kit `bgez $29` test needs a `$29` register
+  variable plus an empty asm barrier. EGSDebugAssertCallback (12 B at 0x800DDBDC) shares its
+  inventory span.
 
 ## Parked (blockers recorded)
 
