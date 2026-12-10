@@ -16858,3 +16858,56 @@ void npcGrenadeLanded(int32_t which)
     }
 }
 #endif
+
+/* Retail 0x80093540, 668 bytes. ShadowInit (prototype SIPHON.MAP at
+ * 0x80091344, shadow.c). Resets the shadow request head and all four polygon
+ * data fields in each of six pool entries, then generates the 16x32 grayscale
+ * shadow texture. Retail divides the radial fade term by three, as confirmed
+ * by its signed constant-division sequence. Fixed-point conversion truncates
+ * negative values toward zero, and the channel intensity is clamped to 0..31
+ * before packing the three 5-bit channels and texture high bit.
+ * The vector and polygon records are authored access views. Texture dimensions
+ * describe the observed writes; full allocation extents remain unknown and
+ * no independent Data credit is added. The existing host stub is preserved.
+ * Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27,
+ * used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void ShadowInit(void)
+{
+#define SF_SHADOW_FIX(x) ((x) >= 0 ? (x) >> 12 : -(-(x) >> 12))
+#define SF_SHADOW_MAX(a, b) ((a) > (b) ? (a) : (b))
+#define SF_SHADOW_MIN(a, b) ((a) > (b) ? (b) : (a))
+    typedef struct SfShadowVector { int32_t x, y, z, pad; } SfShadowVector;
+    typedef struct SfShadowPolygon { int32_t data; uint8_t pad04[44]; } SfShadowPolygon;
+    typedef struct SfShadowEntry { SfShadowPolygon polygons[4]; } SfShadowEntry;
+    extern SfShadowEntry sfShadowPool[6] __asm__("mShadowPool");
+    extern uint16_t sfShadowTexture[32][16] __asm__("mShadowTexture");
+    extern uint32_t mShadowRequestList;
+    extern void sfShadowModulus(SfShadowVector *, int32_t *) __asm__("EGSMath_VectorModulus");
+    SfShadowVector point;
+    int32_t length;
+    int32_t i, j, intensity;
+
+    mShadowRequestList = 0;
+    for (i = 0; i < 6; i++) {
+        for (j = 3; j >= 0; j--)
+            sfShadowPool[i].polygons[j].data = 0;
+    }
+    for (i = 0; i < 32; i++) {
+        for (j = 0; j < 16; j++) {
+            point.x = (j - 7) << 9;
+            point.y = (i - 15) << 8;
+            point.z = 0;
+            sfShadowModulus(&point, &length);
+            intensity = SF_SHADOW_FIX((4096 - length) * 155 / 3);
+            intensity = SF_SHADOW_FIX(intensity * (4096 - (__builtin_abs(point.x) < __builtin_abs(point.y)
+                ? (int32_t)__builtin_abs(point.y) : (int32_t)__builtin_abs(point.x)) / 4));
+            intensity = SF_SHADOW_MIN(SF_SHADOW_MAX(intensity, 0), 31);
+            sfShadowTexture[i][j] = 0x8000 | intensity << 10 | intensity << 5 | intensity;
+        }
+    }
+#undef SF_SHADOW_MIN
+#undef SF_SHADOW_MAX
+#undef SF_SHADOW_FIX
+}
+#endif

@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "dde35b43617dd3291df1b6743704e7afdc0a077ada67d2fbdce7207a5f6a3645",
+  "source_digest": "c7e5f0e9e61a198461fb57af46b266054991240a46a6596cd653eb8a3fbac5bf",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -23123,12 +23123,28 @@
       "compiled_size": 652,
       "compiled_sha256": "cd7ed88e9733ef42cef4cae4f18668d7acd2cd4e5a26565ba49102c62af5f818",
       "exact": true
+    },
+    {
+      "name": "ShadowInit",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=mShadowPool,mShadowTexture"
+      ],
+      "address": "0x80093540",
+      "target_size": 668,
+      "compiled_size": 668,
+      "compiled_sha256": "7e887027e12d41ae55f75fa7ac384bbb5238ae762b1ccfe5aa15fcee8ba9185b",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "dde35b43617dd3291df1b6743704e7afdc0a077ada67d2fbdce7207a5f6a3645",
+    "source_digest": "c7e5f0e9e61a198461fb57af46b266054991240a46a6596cd653eb8a3fbac5bf",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

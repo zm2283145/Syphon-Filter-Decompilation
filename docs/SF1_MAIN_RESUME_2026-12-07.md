@@ -7,8 +7,8 @@ hints, and no `volatile` on ordinary variables.
 
 ## Last published state
 
-- Last matching batch: round 76 (see "Resumed rounds"). Batch 29 was 270214a.
-- MAIN exact code: 465,968 / 817,844 B.
+- Last matching batch: round 77 (see "Resumed rounds"). Batch 29 was 270214a.
+- MAIN exact code: 466,636 / 817,844 B.
 - Batch integration appends to `src/recovered/demo_map_matches.c`. Routines that used
   MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation
   credit it in their comments and commit messages.
@@ -326,6 +326,8 @@ Check `origin/main` and the claims folder before taking any of these.
 - Round 75 adds SetMasterVolume (632 B, retail 0x800C3814, prototype MAP 0x800BECEC). The retail routine preserves volume ducking restoration, music updates, XA scaling/panning and loaded-bank sound updates including type 2. The PS1 source takes the prototype's signed 16-bit volume and retains an observed signed 16-bit type local. The unchanged native forwarding body moved to host_compat, preserving its existing two-word signature and draft call. No shared header changed and no Data credit is added. MAIN 465,316.
 
 - Round 76 adds npcGrenadeLanded (652 B, retail 0x800591FC, prototype MAP 0x8005A5DC). Retail expands the grenade-response and warning-voice logic. Preserve its last-iterated-object id parity even when the retained close NPC differs. The special voice case uses a normal switch, and the first NPC scan has the prototype inline helper's separate local index. Original MAP global aliases npcGrenadeLandedCheck, npcAlertByScream and mGrenadeGobj use minimum access views alongside the existing authored aliases. state45 remains an unknown field; no Data credit. MAIN 465,968.
+
+- Round 77 adds ShadowInit (668 B, retail 0x80093540, prototype MAP 0x80091344). It resets the six shadow packets and request head, then builds the 16x32 grayscale texture. Retail's radial fade divides by three; fixed-point conversion truncates negative values toward zero and the channel clamp is 0..31. Plain arithmetic/min/max macros preserve the original expression structure. Existing native host stub and shared headers remain unchanged. Texture and record access views add no independent Data credit. MAIN 466,636.
 
 ## Deferred header batch (do once, at a session end)
 

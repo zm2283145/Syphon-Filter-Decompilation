@@ -16371,6 +16371,19 @@
         "--dont-force-G0",
         "--absolute-externs=mGrenadeGobj,npcList,gameObjectsInfo"
       ]
+    },
+    {
+      "name": "ShadowInit",
+      "address": "0x80093540",
+      "prototype": "0x80091344",
+      "size": 668,
+      "target_sha256": "7e887027e12d41ae55f75fa7ac384bbb5238ae762b1ccfe5aa15fcee8ba9185b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=mShadowPool,mShadowTexture"
+      ]
     }
   ],
   "external_functions": [
@@ -17953,10 +17966,6 @@
     {
       "name": "BreakDraw",
       "address": "0x800E7CA4"
-    },
-    {
-      "name": "ShadowInit",
-      "address": "0x80093540"
     },
     {
       "name": "sub_8003B030",
