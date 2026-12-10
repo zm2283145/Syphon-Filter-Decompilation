@@ -15992,6 +15992,67 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "sub_8003129C",
+      "address": "0x8003129C",
+      "size": 492,
+      "target_sha256": "00dd672f44f2358a297293fe996493b667b23f8b88cca9901aabfca6763cbe38",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerOffset,gExeTick,gLevData"
+      ]
+    },
+    {
+      "name": "sub_8006D408",
+      "address": "0x8006D408",
+      "size": 520,
+      "target_sha256": "90b51801ea25798cbcf4dbaf0c47e5a2d637bd5a81a1acd82660f3053330bde9",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfSoundExciteRequest,gSysInfo,gExeTick,gSystemTick"
+      ]
+    },
+    {
+      "name": "TextActivateAllWindows",
+      "address": "0x80084E18",
+      "size": 524,
+      "prototype": "0x80083D30",
+      "target_sha256": "c2b3dc28681b517c1f7006fa06f23c2c5180ac35f78421fc2fd47b34a233a009",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfTextWindows,SfTextLines"
+      ]
+    },
+    {
+      "name": "SysStopMovie",
+      "address": "0x8001629C",
+      "size": 528,
+      "prototype": "0x80015E28",
+      "target_sha256": "d92a270cfa4eb46cf6aea6c881e66545d73179fb9cfb8905bda128135814eefb",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gCamera,gLevelReady,SfMovieStatus,gMovieInfo,SfData_80102AE8,gTexturePageMap,SfOvlEntry_8013E8F4"
+      ]
+    },
+    {
+      "name": "sub_80071384",
+      "address": "0x80071384",
+      "size": 536,
+      "target_sha256": "dc00b0265b3a0558c1ac7b526efd3afcbcfb210b0e201282e969e22905782e2e",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -17585,10 +17646,6 @@
       "address": "0x80017970"
     },
     {
-      "name": "sub_80071384",
-      "address": "0x80071384"
-    },
-    {
       "name": "sub_8005DE18",
       "address": "0x8005DE18"
     },
@@ -17653,10 +17710,6 @@
       "name": "sub_800501F8",
       "address": "0x800501F8",
       "status": "Existing retail address alias of the matched ParticleIsNPCOnFire; no additional function credit."
-    },
-    {
-      "name": "sub_8001629C",
-      "address": "0x8001629C"
     },
     {
       "name": "sub_80046A74",
@@ -17926,12 +17979,6 @@
       "identity_evidence": "PsyQ 4.3 LIBGS MATRIX GsInitCoordinate2: the retail body links from that library object (tools/sdk_functions.py); prototype SIPHON.MAP names it inside the PsyQ block."
     },
     {
-      "name": "sub_8006D408",
-      "address": "0x8006D408",
-      "status": "unverified dependency",
-      "identity_evidence": "Authored name; retail address binding only (match-main): callee of sub_8006D610"
-    },
-    {
       "name": "strcat",
       "address": "0x800EC874",
       "status": "unverified dependency",
@@ -18068,10 +18115,6 @@
       "address": "0x80030FA4"
     },
     {
-      "name": "sub_8003129C",
-      "address": "0x8003129C"
-    },
-    {
       "name": "sub_80031488",
       "address": "0x80031488"
     },
@@ -18182,6 +18225,12 @@
       "address": "0x800869EC",
       "status": "unverified dependency",
       "identity_evidence": "Authored name; retail address binding only (match-main): per-window text update called by TextUpdate"
+    },
+    {
+      "name": "sub_8006ED44",
+      "address": "0x8006ED44",
+      "status": "unverified dependency",
+      "identity_evidence": "Authored name; retail address binding only: mode-1 physics integrator called by sub_80071384"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -26295,6 +26344,37 @@
       "size": 4,
       "access_width": 4,
       "identity_evidence": "Last text-update tick read and written by TextUpdate; authored name, retail address binding only",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_80116668",
+      "address": "0x80116668",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Aim mode bit remembered by sub_8003129C; authored name, retail address binding only",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfData_80102AE8",
+      "address": "0x80102AE8",
+      "size": 12,
+      "access_width": 1,
+      "identity_evidence": "Movie VRAM page table streamed back by SysStopMovie; authored name, retail address binding only",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_80115C80",
+      "address": "0x80115C80",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Movie-done callback cleared and called by SysStopMovie; authored name, retail address binding only",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfOvlEntry_8013E8F4",
+      "address": "0x8013E8F4",
+      "size": 4,
+      "identity_evidence": "Authored name; MOVIE overlay code outside the main text (movie close) called by SysStopMovie, bound as a symbol",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

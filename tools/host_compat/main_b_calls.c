@@ -640,7 +640,7 @@ uint16_t SfHalf_80115F8A;
 char *SfWord_80116370[1];
 void sub_8005898C(int32_t id) { (void)id; main_b_calls++; }
 int32_t sub_800501F8(int16_t id) { (void)id; main_b_calls++; return 0; }
-void sub_8001629C(void) { main_b_calls++; }
+void SysStopMovie(void) { main_b_calls++; }
 int32_t MovieOpen(char *path, int32_t channel, int32_t halfSize, int32_t a3, void (*done)(void), uint8_t *buf, int32_t size) { (void)path; (void)channel; (void)halfSize; (void)a3; (void)done; (void)buf; (void)size; main_b_calls++; return 0; }
 /* Round 34 stand-ins */
 int16_t gSniperGobjBoxHit;

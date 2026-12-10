@@ -7,8 +7,8 @@ hints, and no `volatile` on ordinary variables.
 
 ## Last published state
 
-- Last matching batch: round 64 (see "Resumed rounds"). Batch 29 was 270214a.
-- MAIN exact code: 453,368 / 817,844 B.
+- Last matching batch: round 65 (see "Resumed rounds"). Batch 29 was 270214a.
+- MAIN exact code: 455,968 / 817,844 B.
 - Batch integration appends to `src/recovered/demo_map_matches.c`. Routines that used
   MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation
   credit it in their comments and commit messages.
@@ -174,6 +174,7 @@ hints, and no `volatile` on ordinary variables.
 - Round 62: MovementAddGobj 0x800489F8 (120 B; returns 1 when added, 0 when null, without a movement block or already linked) and TargetAcquireCAS 0x80032A1C (396 B, `--absolute-externs`; retail posts the no-target status text only when the target id is negative). New access views SfHalf_80115EAA, SfByte_80115EAD and D_80116314. MAIN 448,348.
 - Round 63 (8 routines, 2,504 B): GameSysJoystickInit 0x80034A58 (424), DamageKillAllPeople 0x8006A398 (288), iSndXACB 0x8006C440 (432; retail drops the prototype -3 case and refreshes the volume/pan while still playing), SysPlayXA 0x8006C620 (428; demo MAP name; the direct-play branch shares one id store tail, so the source keeps `source` as `void *` and selects the id with a conditional), UseMsgUpdate4FlashlightChange 0x8008C720 (292), plus unnamed sub_8006A330 (104), sub_8003E6E0 (412) and sub_8008C6A4 (124). sub_8008C10C is now an unverified external dependency. MAIN 450,852.
 - Round 64 (5 routines, 2,516 B): iSysDisplayWindows 0x80014B3C (436; demo MAP name), TextUpdate 0x80086830 (444), NPCPickHostageTarget 0x80056D40 (460; the hostage-info base is reloaded into a local after the CAS call), plus retail-only sub_800952A4 (448, polygon edge test) and sub_80094DEC (728, movement bounding box). sub_800865EC and sub_800869EC are new unverified external dependencies. MAIN 453,368.
+- Round 65 (5 routines, 2,600 B): SysStopMovie 0x8001629C (528; previously parked on overlay binding, now solved by binding the MOVIE close entry as SfOvlEntry_8013E8F4; callers and the host stub renamed from sub_8001629C), TextActivateAllWindows 0x80084E18 (524), plus retail-only sub_8003129C (492, aim/sway timer; the mode bit must be computed as a `!= 0` comparison), sub_8006D408 (520, excite-song scheduler) and sub_80071384 (536, object physics step). sub_8006ED44 is a new unverified external dependency. Deferred: sub_80035D58 (stack struct copy with bitfield clears), sub_80038098 (soft-float compare with tangled branches). MAIN 455,968.
 
 ## Parked (blockers recorded)
 

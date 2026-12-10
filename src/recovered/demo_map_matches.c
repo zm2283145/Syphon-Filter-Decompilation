@@ -15276,3 +15276,360 @@ void sub_80094DEC(int32_t *pos, int32_t radius, int32_t low_y, int32_t high_y,
     box[6] = pos[2] + SF_BOX_FIX12(SF_BOX_MAX0(move[2]) + spread_xz) + radius;
 }
 #endif
+
+/* 0x8003129C: sub_8003129C (authored name; retail-only routine with no counterpart in either MAP). Retail-only aim/sway timer update: for the player, re-arms the start tick when the aim mode bit changes and ramps the aim by rate times elapsed ticks (capped); for other objects, sets the sway from the runtime flags or decays it with the level sway rate. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void sub_8003129C(void *arg)
+{
+    typedef struct SfAmLimits { uint8_t pad00[20]; int16_t rate; int16_t max; uint8_t pad18[8]; int16_t low; int16_t high; } SfAmLimits;
+    typedef struct SfAmMove {
+        int16_t id;
+        uint8_t pad02[46];
+        SfAmLimits *limits;
+        uint8_t pad34[12];
+        int16_t aim;
+        uint8_t pad42[2];
+        int16_t sway;
+        uint8_t pad46[134];
+        int32_t start;
+    } SfAmMove;
+    typedef struct SfAmRt { uint8_t pad00[16]; uint32_t *flags; } SfAmRt;
+    typedef struct SfAmInfo { uint8_t pad00[52]; SfAmRt *runtime; uint8_t pad38[20]; } SfAmInfo;
+    typedef struct SfAmObj { uint8_t pad00[2]; int16_t id; uint8_t pad04[12]; uint32_t *flags; SfAmMove *move; } SfAmObj;
+    typedef struct SfAmLev { uint8_t pad00[76]; int16_t sway; } SfAmLev;
+    extern SfAmInfo *sfAmInfos __asm__("gameObjectsInfo");
+    extern int32_t sfAmPlayer __asm__("gPlayerOffset");
+    extern uint32_t sfAmTick __asm__("gExeTick");
+    extern SfAmLev *sfAmLev __asm__("gLevData");
+    extern uint32_t sfAmMode __asm__("SfWord_80116668");
+    SfAmObj *obj = (SfAmObj *)arg;
+    SfAmMove *move = obj->move;
+    SfAmRt *rt = sfAmInfos[move->id].runtime;
+
+    if (obj->id == sfAmPlayer) {
+        uint32_t flags = *obj->flags;
+        uint32_t mode = (flags & 0x100000) != 0;
+        uint32_t elapsed;
+
+        if (!(flags & 2) || mode != sfAmMode || (flags & 0x1001400)) {
+            sfAmMode = mode;
+            move->start = sfAmTick;
+        }
+        elapsed = (sfAmTick - move->start) >> 2;
+        if (elapsed > 100) {
+            elapsed = 100;
+        }
+        move->aim = move->limits->rate * elapsed;
+        if (move->limits->max < move->aim) {
+            move->aim = move->limits->max;
+        }
+    } else if (rt->flags != 0) {
+        uint32_t flags = *rt->flags;
+
+        if (flags & 0x400) {
+            move->start = -sfAmTick;
+            move->sway = move->limits->high;
+        } else if (flags & 8) {
+            move->start = sfAmTick;
+            move->sway = move->limits->low;
+        } else {
+            int32_t start = move->start;
+            int32_t limit = move->limits->low;
+            int32_t elapsed;
+
+            if (start < 0) {
+                start = -start;
+                limit = move->limits->high;
+            }
+            elapsed = (sfAmTick - start) >> 2;
+            if (elapsed > 100) {
+                elapsed = 100;
+            }
+            elapsed = -elapsed * sfAmLev->sway;
+            if (limit < elapsed) {
+                move->sway = limit - elapsed;
+            }
+        }
+    } else {
+        move->sway = 0;
+    }
+}
+#endif
+
+/* 0x8006D408: sub_8006D408 (authored name; retail-only routine with no counterpart in either MAP). Retail-only excite-song random scheduler: stops or plays the excite song, may queue SfSoundPlayExciteSong in the title state after tick 150, then picks the next random delay and toggles the scheduler state byte. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void sub_8006D408(void)
+{
+    extern uint8_t SfByte_80116818;
+    extern int32_t SfSoundExciteSongChannel;
+    extern int32_t SfSoundExciteSongId;
+    extern int32_t SfWord_8011680C;
+    extern int32_t SfWord_80116808;
+    extern uint8_t SfSoundExciteRequest;
+    extern int16_t gSysInfo;
+    extern uint32_t gExeTick;
+    extern int32_t gSystemTick;
+    extern int rand(void);
+    extern uint32_t sf_lower_stop_song_request(uint32_t kind, uint32_t channel);
+    extern int32_t SysPlaySong(int32_t channel, int32_t song, void *gobj, int32_t flags);
+    extern void EGSDisplayQueueInterrupt(uint32_t callback, int32_t delay, uint32_t argument);
+    extern void SfSoundPlayExciteSong(void);
+    int32_t delay;
+    int32_t extra;
+
+    if (SfByte_80116818) {
+        extra = rand() % 360;
+    } else {
+        extra = rand() % 40;
+    }
+    if (SfByte_80116818) {
+        delay = extra + 180;
+    } else {
+        delay = extra + 60;
+    }
+    if (SfByte_80116818 == 1) {
+        sf_lower_stop_song_request(SfSoundExciteSongChannel, SfSoundExciteSongId);
+    } else {
+        if (gSysInfo == 3 && gExeTick > 150) {
+            SfSoundExciteRequest = 1;
+            rand();
+            EGSDisplayQueueInterrupt((uint32_t)SfSoundPlayExciteSong, rand() % 40 + 2, 0);
+        } else {
+            SysPlaySong(SfSoundExciteSongChannel, SfSoundExciteSongId, 0, 0);
+        }
+        if (rand() % 10 >= 6) {
+            delay = rand() % 20 + 5;
+            SfByte_80116818 = 1;
+        }
+    }
+    SfWord_8011680C = delay;
+    SfWord_80116808 = gSystemTick;
+    SfByte_80116818 ^= 1;
+}
+#endif
+
+/* 0x80084E18: TextActivateAllWindows (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Shows or hides the sprites of all text windows and the marker list, then either resets the ten line endpoints or, when activating, calls sub_800834D8. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void TextActivateAllWindows(uint8_t active)
+{
+    typedef struct SfTaChar { uint8_t pad00[40]; uint32_t attr; } SfTaChar;
+    typedef struct SfTaString { SfTaChar *chars; uint8_t pad04[8]; uint16_t length; uint8_t pad0E[6]; uint8_t flags; } SfTaString;
+    typedef struct SfTaNode { SfTaString *data; uint8_t pad04[4]; struct SfTaNode *next; } SfTaNode;
+    typedef struct SfTaWindow { uint32_t flags; uint8_t pad04[12]; SfTaNode *strings; } SfTaWindow;
+    typedef struct SfTaLine { uint8_t pad00[16]; int32_t xy0; int32_t xy1; } SfTaLine;
+    extern SfTaWindow SfTextWindows[7];
+    extern SfTaNode *SfTextMarkerListAddr;
+    extern SfDisplayView *gTextCamera;
+    extern SfTaLine SfTextLines[10];
+    extern void sub_800834D8(void);
+    SfTaWindow *w;
+    SfTaNode *node;
+    SfTaString *s;
+    SfTaChar *ch;
+    SfTaLine *line;
+    int32_t i;
+
+    for (w = SfTextWindows, i = 0; i < 8; i++, w++) {
+        if (i < 7) {
+            if (!(w->flags & 1)) {
+                continue;
+            }
+            node = w->strings;
+            if (active) {
+                w->flags |= 2;
+            } else {
+                w->flags &= ~2;
+            }
+        } else {
+            node = SfTextMarkerListAddr;
+        }
+        for (; node != 0; node = node->next) {
+            s = node->data;
+            ch = &s->chars[s->length];
+            if (active) {
+                s->flags &= ~0x10;
+                while (s->chars < ch--) {
+                    EGSDisplayAddSprite(gTextCamera, (SfDisplaySprite *)ch);
+                }
+            } else {
+                s->flags |= 0x10;
+                while (s->chars < ch--) {
+                    EGSDisplayDeleteSprite(gTextCamera, (SfDisplaySprite *)ch);
+                    ch->attr = 0x80000000;
+                }
+            }
+        }
+    }
+    if (!active) {
+        for (i = 0; i < 10; i++) {
+            line = &SfTextLines[i];
+            line->xy1 = 0x4000400;
+            SfTextLines[i].xy0 = 0x4000400;
+        }
+    } else {
+        sub_800834D8();
+    }
+}
+#endif
+
+/* 0x8001629C: SysStopMovie (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Shuts down movie playback: closes the movie through the MOVIE overlay entry, restores the saved volume and video mode, streams the VRAM pages back, fades, dispatches the done message and runs the cleared done callback. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void SysStopMovie(void)
+{
+    typedef struct SfSmInfo { uint8_t pad00[9]; uint8_t doneMsg; uint8_t pad0A[2]; int32_t doneFrom; int32_t doneTo; } SfSmInfo;
+    extern int32_t *sfSmCamera __asm__("gCamera");
+    extern uint8_t gLevelReady;
+    extern int32_t gSystemState;
+    extern uint8_t SfMovieStatus;
+    extern SfSmInfo sfSmInfo __asm__("gMovieInfo");
+    extern uint8_t sfSmPages[] __asm__("SfData_80102AE8");
+    extern uint8_t sfSmPageMap[] __asm__("gTexturePageMap");
+    extern void (*sfSmDoneCallback)(void) __asm__("SfWord_80115C80");
+    extern void SfOvlEntry_8013E8F4(void);
+    extern int32_t SysSoundGetMasterVolume(int32_t channel);
+    extern void SysSoundSetMasterVolume(int32_t channel, int32_t volume);
+    extern void SysStatePop(void);
+    extern void sub_800CA618(void);
+    extern void StreamVramPage(int32_t page, int32_t mode);
+    extern void sub_80082724(void);
+    extern void GameSysSetLetterBoxMode(int32_t mode);
+    extern void EGSDisplayFadeFull(void);
+    extern void sub_800CA780(int32_t a, int32_t b, void (*cb)(void));
+    extern void sub_8001625C(void);
+    extern void GameSysEOL(void);
+    int32_t volume;
+    int32_t i;
+    int32_t camera;
+
+    volume = SysSoundGetMasterVolume(2);
+    SysSoundSetMasterVolume(2, 0);
+    camera = *sfSmCamera;
+    gLevelReady = 1;
+    EGSDisplayDeleteMovie(camera);
+    EGSDeviceGraphicsSetResolution(384, 240);
+    EGSDeviceGraphicsSetColorMode(0);
+    EGSDisplayMovieMalloc(0, 0);
+    SfOvlEntry_8013E8F4();
+    UnpauseTerrainStream();
+    UnpauseTerrainStream();
+    if (gSystemState == 3) {
+        SysStatePop();
+    }
+    if (SfMovieStatus) {
+        sub_800CA618();
+        if (gSystemState != 4 && sfSmInfo.doneMsg != 33) {
+            for (i = 0; i < 12; i++) {
+                if (sfSmPageMap[sfSmPages[i]]) {
+                    StreamVramPage(sfSmPages[i], 0);
+                }
+            }
+            sub_80082724();
+        }
+    }
+    if (gSystemState != 4) {
+        GameSysSetLetterBoxMode(2);
+        DrawSync(0);
+        EGSDisplayFadeFull();
+        DrawSync(0);
+        sub_800CA780(-1, 7, sub_8001625C);
+    }
+    SfMovieStatus = 0;
+    if (sfSmInfo.doneMsg != 0) {
+        if (sfSmInfo.doneMsg == 33) {
+            EGSDisplayQueueInterrupt((uint32_t)GameSysEOL, 2, 0);
+        } else {
+            SysPostMessage(sfSmInfo.doneMsg, 3, sfSmInfo.doneFrom, sfSmInfo.doneTo, 0, 0, 0, 0);
+        }
+    }
+    SysSoundSetMasterVolume(2, volume);
+    sub_800CA618();
+    if (sfSmDoneCallback != 0) {
+        void (*cb)(void) = sfSmDoneCallback;
+
+        sfSmDoneCallback = 0;
+        cb();
+    }
+}
+#endif
+
+/* 0x80071384: sub_80071384 (authored name; retail-only routine with no counterpart in either MAP). Retail-only physics step for a moving object: clears the transient move flags, runs the mode-1 or mode-3 integrator, resets the state accumulators, applies any pending push vector (12-bit scaled) to the position, then updates movement and collision. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_80071384(void *arg)
+{
+    typedef struct SfPhState {
+        int32_t mode;
+        uint8_t pad04[8];
+        int32_t a;
+        int32_t b;
+        int32_t c;
+        uint8_t pad18[4];
+        uint8_t on0;
+        uint8_t on1;
+        uint8_t on2;
+        uint8_t on3;
+    } SfPhState;
+    typedef struct SfPhMove {
+        uint8_t pad00[80];
+        int32_t pos[3];
+        uint8_t pad5C[296];
+        int32_t push[3];
+        uint8_t pad190[4];
+        uint32_t flags;
+        uint8_t pad198[8];
+        SfPhState *state;
+    } SfPhMove;
+    typedef struct SfPhInfo { uint8_t pad00[10]; uint8_t flags; } SfPhInfo;
+    typedef struct SfPhObj { uint8_t pad00[8]; SfPhInfo *info; SfPhMove *move; } SfPhObj;
+    extern void sub_8006ED44(SfPhObj *obj);
+    extern void sub_8006F8A0(SfPhObj *obj);
+    extern void sub_8006F8C0(SfPhObj *obj);
+    extern int32_t MovementGobjUpdatePosition(SfPhObj *obj, int32_t a, int32_t b);
+    extern void sub_8006FC48(SfPhObj *obj);
+    SfPhObj *obj = (SfPhObj *)arg;
+    SfPhState *state;
+    int32_t *push;
+
+    if (obj == 0 || obj->move == 0 || obj->move->state == 0) {
+        return 0;
+    }
+    obj->move->flags &= ~0x100000;
+    obj->move->flags &= ~4;
+    obj->move->flags &= ~2;
+    switch (obj->move->state->mode) {
+    case 1:
+        sub_8006ED44(obj);
+        break;
+    case 3:
+        sub_8006F8A0(obj);
+        break;
+    default:
+        return 0;
+    }
+    sub_8006F8C0(obj);
+    state = obj->move->state;
+    state->a = 0;
+    state->b = 0;
+    state->c = 0;
+    state->on0 = 1;
+    state->on1 = 1;
+    state->on2 = 1;
+    state->on3 = 1;
+    push = obj->move->push;
+    if (push[0] != 0 || push[1] != 0 || push[2] != 0) {
+        push[0] <<= 12;
+        push[1] <<= 12;
+        push[2] <<= 12;
+        obj->move->pos[0] += push[0];
+        obj->move->pos[1] += push[1];
+        obj->move->pos[2] += push[2];
+        push[0] = 0;
+        push[1] = 0;
+        push[2] = 0;
+    }
+    if ((obj->info->flags & 2) || obj->move->state->mode == 1) {
+        MovementGobjUpdatePosition(obj, 1, 0);
+    }
+    sub_8006FC48(obj);
+    return 1;
+}
+#endif

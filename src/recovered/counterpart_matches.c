@@ -8016,7 +8016,7 @@ void SysPlayMovie(uint8_t *info)
     extern int32_t EGSDeviceGraphicsSetColorMode(int32_t mode);
     extern void SysStatePop(void);
     extern int32_t MovieSetStreamBufferNumSectors(int32_t sectors);
-    extern void sub_8001629C(void);
+    extern void SysStopMovie(void);
     extern int32_t EGSFileSearchCD(int32_t *pos, char *path);
     extern uint32_t MovieSetDoubleDecodeBuffers(uint8_t enable);
     extern int32_t MovieOpen(char *path, int32_t channel, int32_t halfSize, int32_t a3, void (*done)(void), uint8_t *buf, int32_t size);
@@ -8049,7 +8049,7 @@ void SysPlayMovie(uint8_t *info)
     SysLoadTextureCacheOverlay(SfData_80010050, 0);
     MovieSetStreamBufferNumSectors(25);
     if (SfData_8013D4C0.playing) {
-        sub_8001629C();
+        SysStopMovie();
         SfData_8013D4C0.playing = 0;
     }
     SF_MOVIE_SPRINTF(path, SfData_800100A8, (req->name[0] != '\\' && req->name[0] != '/') ? SfData_800100B4 : SfData_80115C70, req);
@@ -8066,7 +8066,7 @@ void SysPlayMovie(uint8_t *info)
         } else {
             SfData_8013D4C0.bufferSize = 0x25D78;
         }
-        err = MovieOpen(path, req->channel, req->halfSize, -1, sub_8001629C, buf, SfData_8013D4C0.bufferSize);
+        err = MovieOpen(path, req->channel, req->halfSize, -1, SysStopMovie, buf, SfData_8013D4C0.bufferSize);
     }
     if (err == 0) {
         if (sfPlayState != 4) {
@@ -8082,7 +8082,7 @@ void SysPlayMovie(uint8_t *info)
     if (sfPlayState == 3) {
         SysStatePop();
     }
-    sub_8001629C();
+    SysStopMovie();
 }
 
 /* 0x800167EC: SysExeTickQueueInit (prototype and demo MAP name). Clears the exe-tick timer list and all 16 timer slots (callback, ticks and argument). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
