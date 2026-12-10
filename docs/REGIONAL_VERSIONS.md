@@ -325,3 +325,10 @@ address loads, while scalar saves use GP-relative stores. The regional driver
 accepts the primary builder's existing --absolute-la ASPSX setting for this
 original encoding. Reports credit the code bytes per build and leave original
 saved-view allocation extents unknown.
+
+
+The mission/restart transfer adds the 56-byte latch check and 52-byte restart
+callback to every additional build. US 1.1 also reproduces all 456 bytes of
+LevelMissionFailed. Japan and PAL have different mission-failure instruction
+sequences and a 40-byte stack frame. Those implementations require further
+reconstruction before they can enter the shared-source reports.

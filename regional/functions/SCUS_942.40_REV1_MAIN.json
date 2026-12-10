@@ -1,7 +1,7 @@
 {
  "version": "SCUS_942.40_REV1_MAIN",
  "executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
- "verified_us_commit": "9c0426b3d4aab9f90f241d37a13a2638fc94afba",
+ "verified_us_commit": "905424ea585d75a42f6139d6c2df920912473d9f",
  "functions": [
   {
    "name": "ReverbOn",
@@ -3708,6 +3708,46 @@
    ],
    "us_address": "0x8002F804",
    "source_path": "src/recovered/demo_map_matches.c"
+  },
+  {
+   "name": "sub_80017904",
+   "address": "0x80017904",
+   "size": 56,
+   "target_sha256": "24bc233848d409b3141405e1d15f565b9501aa38616d4d10098aac61723224db",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "us_address": "0x80017904",
+   "source_path": "src/recovered/demo_map_matches.c"
+  },
+  {
+   "name": "sub_8001793C",
+   "address": "0x8001793C",
+   "size": 52,
+   "target_sha256": "fa06aa54bab73f914ee0d8e2baf91fda3ca432f191302d204834edb1fbbb762d",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "us_address": "0x8001793C",
+   "source_path": "src/recovered/demo_map_matches.c"
+  },
+  {
+   "name": "LevelMissionFailed",
+   "address": "0x80017970",
+   "size": 456,
+   "target_sha256": "6d12086f70757c75814f06a0c4621c1b088dc5aa7603fc253cb2a0199a35761a",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gObjPlayer,gSysInfo,gExeTick"
+   ],
+   "us_address": "0x80017970",
+   "source_path": "src/recovered/demo_map_matches.c"
   }
  ],
  "external_functions": [
@@ -4302,6 +4342,34 @@
   {
    "name": "GameCameraCheckMode",
    "address": "0x8001C960"
+  },
+  {
+   "name": "sub_80017890",
+   "address": "0x80017890"
+  },
+  {
+   "name": "sub_80017844",
+   "address": "0x80017844"
+  },
+  {
+   "name": "PlayerFailMission",
+   "address": "0x80027DA4"
+  },
+  {
+   "name": "StringObjectiveMsg",
+   "address": "0x8008B8DC"
+  },
+  {
+   "name": "LevelMissionCtrMsg",
+   "address": "0x80017530"
+  },
+  {
+   "name": "SysStopXA",
+   "address": "0x8006C7CC"
+  },
+  {
+   "name": "SysPlayXA",
+   "address": "0x8006C620"
   }
  ],
  "global_symbols": [
@@ -5364,8 +5432,42 @@
    "name": "SfWord_80116654",
    "address": "0x80116654",
    "size": 4
+  },
+  {
+   "name": "SfByte_80115CC8",
+   "address": "0x80115CC8",
+   "size": 1,
+   "access_width": 1
+  },
+  {
+   "name": "SfByte_80115CC9",
+   "address": "0x80115CC9",
+   "size": 1,
+   "access_width": 1
+  },
+  {
+   "name": "gSysInfo",
+   "address": "0x80130C88",
+   "size": 2,
+   "access_width": 2
+  },
+  {
+   "name": "SfNpcObjectiveState",
+   "address": "0x8011699C",
+   "size": 4
+  },
+  {
+   "name": "SfByte_80116B24",
+   "address": "0x80116B24",
+   "size": 1,
+   "access_width": 1
+  },
+  {
+   "name": "mNextTickAllowMsgMissionFailed",
+   "address": "0x801168C0",
+   "size": 4
   }
  ],
- "verified_functions": 362,
- "verified_bytes": 36652
+ "verified_functions": 365,
+ "verified_bytes": 37216
 }

@@ -1,7 +1,7 @@
 {
  "version": "SCES_019.14_MAIN",
  "executable_sha256": "033855451bee8b18dc00d99e0ec8586be880f00f644b687bcd01dbbc11edd45e",
- "verified_us_commit": "9c0426b3d4aab9f90f241d37a13a2638fc94afba",
+ "verified_us_commit": "905424ea585d75a42f6139d6c2df920912473d9f",
  "functions": [
   {
    "name": "ReverbOn",
@@ -3563,6 +3563,32 @@
    ],
    "source_path": "src/recovered/demo_map_matches.c",
    "us_address": "0x8002F804"
+  },
+  {
+   "name": "sub_80017904",
+   "address": "0x80018274",
+   "size": 56,
+   "target_sha256": "6c654615ac0786eba21c8b0b2bf2dcae729ecfaf8e27f6aed2d9ad264d9cbd32",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "source_path": "src/recovered/demo_map_matches.c",
+   "us_address": "0x80017904"
+  },
+  {
+   "name": "sub_8001793C",
+   "address": "0x800182AC",
+   "size": 52,
+   "target_sha256": "1631d77e415b15af22bd936743426768f763918989ea84a6e8b7fa8efa0d2874",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "source_path": "src/recovered/demo_map_matches.c",
+   "us_address": "0x8001793C"
   }
  ],
  "external_functions": [
@@ -4073,6 +4099,14 @@
   {
    "name": "GameCameraCheckMode",
    "address": "0x8001D2DC"
+  },
+  {
+   "name": "sub_80017890",
+   "address": "0x80018200"
+  },
+  {
+   "name": "sub_80017844",
+   "address": "0x800181B4"
   }
  ],
  "global_symbols": [
@@ -5038,8 +5072,20 @@
    "name": "SfWord_80116654",
    "address": "0x8011734C",
    "size": 4
+  },
+  {
+   "name": "SfByte_80115CC8",
+   "address": "0x80116A98",
+   "size": 1,
+   "access_width": 1
+  },
+  {
+   "name": "SfByte_80115CC9",
+   "address": "0x80116A99",
+   "size": 1,
+   "access_width": 1
   }
  ],
- "verified_functions": 350,
- "verified_bytes": 34572
+ "verified_functions": 352,
+ "verified_bytes": 34680
 }
