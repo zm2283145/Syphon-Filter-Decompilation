@@ -14753,6 +14753,106 @@
         "--dont-force-G0",
         "--absolute-externs=gameObjectsInfo,gSniperMode,gPlayerOffset"
       ]
+    },
+    {
+      "name": "sub_8002E55C",
+      "address": "0x8002E55C",
+      "size": 408,
+      "prototype": "0x8002D190",
+      "target_sha256": "93e39e730e9f424f75a252b2cc0800e41791558e8d6362caae86f68243db7ab7",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo"
+      ]
+    },
+    {
+      "name": "sub_800669B4",
+      "address": "0x800669B4",
+      "size": 64,
+      "prototype": "0x80065F00",
+      "target_sha256": "606cf8a7328c85d71ba143be3d3aa4513df90536baa577c485c56641126aa2f0",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo"
+      ]
+    },
+    {
+      "name": "sub_800669F4",
+      "address": "0x800669F4",
+      "size": 128,
+      "prototype": "0x80065F5C",
+      "target_sha256": "5a7e1f64f12f7c451e4978f130c6da7ff2626e7a96a360a01de0e5d539af8d56",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo"
+      ]
+    },
+    {
+      "name": "sub_80016B98",
+      "address": "0x80016B98",
+      "size": 100,
+      "prototype": "0x80016690",
+      "target_sha256": "0e5bc7ae768d828707df4800a56fc448ee4fc1296110ee1c2c219531a73834fb",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "GameSysEOL",
+      "address": "0x80016BFC",
+      "size": 232,
+      "prototype": "0x800166EC",
+      "target_sha256": "81d552ac6c04446ac9e2838d42cc8e194811d995d9fdcfffa6681e917813fdf4",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gObjPlayer,SfWord_801169CC,SfWord_80116A0C"
+      ]
+    },
+    {
+      "name": "sub_80016CE4",
+      "address": "0x80016CE4",
+      "size": 8,
+      "prototype": "0x80016840",
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "GameSysGetYRotationFromZ",
+      "address": "0x80016CEC",
+      "size": 64,
+      "prototype": "0x80016848",
+      "target_sha256": "bc7f0d78c9cc786ff84b7a7f50d204500a01d1b6e7a8dba64d96fab08859edd2",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "GameSysRestartLevel",
+      "address": "0x80016D2C",
+      "size": 8,
+      "prototype": "0x80016888",
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -16401,10 +16501,6 @@
       "address": "0x800CBF44"
     },
     {
-      "name": "sub_800669F4",
-      "address": "0x800669F4"
-    },
-    {
       "name": "sub_80017970",
       "address": "0x80017970"
     },
@@ -16706,12 +16802,6 @@
     {
       "name": "sub_8002DEB8",
       "address": "0x8002DEB8",
-      "status": "unverified dependency",
-      "identity_evidence": "Authored name; retail address binding only: call target of TGTObjDispatch"
-    },
-    {
-      "name": "sub_8002E55C",
-      "address": "0x8002E55C",
       "status": "unverified dependency",
       "identity_evidence": "Authored name; retail address binding only: call target of TGTObjDispatch"
     },

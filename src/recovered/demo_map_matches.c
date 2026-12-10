@@ -7432,3 +7432,192 @@ void sub_80027AB8(int16_t id, int32_t mode)
     }
 }
 #endif
+
+/* 0x8002E55C: sub_8002E55C (authored name already used by existing callers; counterpart is an unnamed static in the prototype (UnfilteredSyphon object.c func_8002D190)). Updates a two-part object's damage state from its armor: state 2 below a third, 1 below two thirds, else 0. It copies the health between the type-0x2C main part and its 0x38 part (ObjectMatchToRefID or the linked record), stores a changed state in both parts and, on leaving state 0, starts the damage effect (sub_8002E13C). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_8002E55C(void *gobj, int16_t type)
+{
+    typedef struct SfDsHealth {
+        uint8_t opaque00[6];
+        int16_t armor;
+        int16_t health;
+    } SfDsHealth;
+    typedef struct SfDsFrame {
+        int16_t opaque00[2];
+        int16_t m2;
+        int16_t opaque06[2];
+        int16_t m5;
+        int16_t opaque0C[2];
+        int16_t m8;
+        int16_t opaque12;
+        int32_t pos[3];
+    } SfDsFrame;
+    typedef struct SfDsAnim {
+        uint8_t opaque00[12];
+        SfDsFrame *frame;
+    } SfDsAnim;
+    typedef struct SfDsGobj {
+        uint8_t opaque00[2];
+        int16_t id;
+        int32_t state;
+        SfDsAnim *anim;
+        uint8_t opaque0C[12];
+        SfDsHealth *health;
+    } SfDsGobj;
+    extern void sub_8002E13C(SfDsGobj *gobj);
+    SfDsHealth *armor = ((SfDsGobj *)gobj)->health;
+    int32_t state;
+    int32_t old;
+    SfDsGobj *main;
+    SfDsGobj *part;
+    SfDsFrame *frame;
+    int32_t dir[3];
+    int32_t pos[3];
+    int32_t hp = armor->armor;
+    int32_t third = hp / 3;
+    int32_t twoThirds = hp * 2 / 3;
+
+    if (armor->health < third) {
+        state = 2;
+    } else if (armor->health < twoThirds) {
+        state = 1;
+    } else {
+        state = 0;
+    }
+    if (type == 0x2C) {
+        main = gobj;
+        part = (SfDsGobj *)ObjectMatchToRefID(main->id, 0x38);
+        part->health->health = main->health->health;
+    } else {
+        main = *(SfDsGobj **)((uint8_t *)&gameObjectsInfo[*(int32_t *)((uint8_t *)&gameObjectsInfo[((SfDsGobj *)gobj)->id] + 0x30)] + 0x34);
+        part = gobj;
+        main->health->health = part->health->health;
+    }
+    old = main->state;
+    if (state != old) {
+        frame = main->anim->frame;
+        part->state = state;
+        main->state = state;
+        pos[0] = frame->pos[0];
+        pos[1] = frame->pos[1];
+        pos[2] = frame->pos[2];
+        pos[1] = -pos[1];
+        dir[0] = frame->m2;
+        dir[1] = frame->m5;
+        dir[2] = frame->m8;
+        dir[1] = -dir[1];
+        if (old == 0) {
+            sub_8002E13C(main);
+        }
+    }
+}
+#endif
+
+/* 0x800669B4: sub_800669B4 (authored name; address-order counterpart of the prototype NPCHazmatStop (demo 0x80067754), which retail reduces to the flag update). Stops a hazmat NPC: clears its flag bit 0 and sets bit 3 in the object's flag byte at +35. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_800669B4(int32_t id)
+{
+    uint8_t *obj = *(uint8_t **)((uint8_t *)&gameObjectsInfo[id] + 0x34);
+
+    obj[35] = (obj[35] & ~1) | 8;
+}
+#endif
+
+/* 0x800669F4: sub_800669F4 (authored name already used by existing callers; counterpart is an unnamed static in the prototype (UnfilteredSyphon npc.c func_80065F5C)). Stops a hazmat NPC (sub_800669B4) and, if it still has health, destroys it immediately (DamageDestroyImmediately). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_800669F4(int32_t id, int32_t by)
+{
+    typedef struct SfHzHealth {
+        uint8_t opaque00[8];
+        int16_t health;
+    } SfHzHealth;
+    typedef struct SfHzObj {
+        uint8_t opaque00[24];
+        SfHzHealth *health;
+    } SfHzObj;
+    extern void sub_800669B4(int32_t id);
+    SfHzObj *obj = *(SfHzObj **)((uint8_t *)&gameObjectsInfo[id] + 0x34);
+
+    sub_800669B4(id);
+    if (obj->health->health > 0) {
+        DamageDestroyImmediately(id, by);
+    }
+}
+#endif
+
+/* 0x80016B98: sub_80016B98 (authored name; counterpart is an unnamed static in the prototype (UnfilteredSyphon game.c func_80016690)). Re-activates the level terrain on the scratchpad stack (TerrainUpdateActivation), services stream requests and posts level message 17. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_80016B98(void)
+{
+    SF_SPAD_STACK_ENTER();
+    TerrainUpdateActivation(0);
+    SF_SPAD_STACK_LEAVE();
+    CheckStreamRequests(0);
+    SysPostMessage(17, 0, 0xFFFE, 0xFFFE, 0, 0, 0, 0);
+}
+#endif
+
+/* 0x80016BFC: GameSysEOL (prototype SIPHON.MAP name at the aligned position (prototype 0x800166EC); retail extends the body). End of level: stops controller vibration and resets text. Below level 19 it refills a dead player's health and armor, advances to the next level, and saves the screen. Otherwise it letterboxes the display, forces the interface off, stops the display and halts with code 5. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void GameSysEOL(void)
+{
+    typedef struct SfEolHealth {
+        uint8_t opaque00[6];
+        int16_t armor;
+        int16_t health;
+    } SfEolHealth;
+    typedef struct SfEolPlayer {
+        uint8_t opaque00[24];
+        SfEolHealth *health;
+    } SfEolPlayer;
+    extern int16_t sfEolLevel[] __asm__("gSysInfo");
+    extern SfEolPlayer *sfEolPlayer __asm__("gObjPlayer");
+    extern int32_t SfWord_801169CC;
+    extern int32_t SfWord_80116A0C;
+    extern void sub_80014D24(int32_t level);
+    extern void sub_80092590(void);
+    extern void InterfaceForceOff(void);
+    extern void EGSDisplayStopLevel(void);
+
+    EGSDeviceControllerVibrate(2, 0, 0);
+    TextInitialize(0);
+    if (sfEolLevel[0] < 19) {
+        if (sfEolPlayer->health->health <= 0) {
+            sfEolPlayer->health->health = SfWord_801169CC;
+            sfEolPlayer->health->armor = SfWord_80116A0C;
+        }
+        sfEolLevel[0]++;
+        sub_80014D24(sfEolLevel[0]);
+        sub_80092590();
+        SysSaveScreen();
+        return;
+    }
+    GameSysSetLetterBoxMode(3);
+    InterfaceForceOff();
+    EGSDisplayStopLevel();
+    SysHalt(5);
+}
+#endif
+
+/* 0x80016CE4: sub_80016CE4 (authored name; counterpart is an unnamed empty static in the prototype (UnfilteredSyphon game.c func_80016840)). Empty routine. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_80016CE4(void)
+{
+}
+#endif
+
+/* 0x80016CEC: GameSysGetYRotationFromZ (prototype SIPHON.MAP name at the aligned position (prototype 0x80016848)). Stores the Y rotation of a direction vector (ratan2 of its x and z) and returns 0. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t GameSysGetYRotationFromZ(int32_t *dir, int32_t *rotY)
+{
+    *rotY = ratan2(dir[0], dir[2]);
+    return 0;
+}
+#endif
+
+/* 0x80016D2C: GameSysRestartLevel (prototype SIPHON.MAP name at the aligned position (prototype 0x80016888)). Empty routine. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void GameSysRestartLevel(void)
+{
+}
+#endif

@@ -14,19 +14,15 @@ hints, and no `volatile` on ordinary variables.
   MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation
   credit it in their comments and commit messages.
 
-## Unpublished near miss
+## Resumed rounds
 
-- sub_8002E55C (408 B): object damage-state update; its prototype counterpart is the object.c
-  static at 0x8002D190 (UnfilteredSyphon func_8002D190).
-  - The probe is natural C: an int16 `type`, an armor/health third and two-thirds split, the
-    0x2C/0x38 part pairing, and a state change that writes two unused position/direction vectors.
-    Those dead vector stores are present in retail as well.
-  - Flags: `-G8 --dont-force-G0 --absolute-externs=gameObjectsInfo`.
-  - Every instruction matches except one. Our build copies the `type` argument to `$8` (one extra
-    `move`, 412 B), while retail keeps it in `$5` and puts the health-record pointer in `$6`.
-  - Tried without effect: dropping the separate health-record local, and an int32 parameter with
-    an `(int16_t)` compare.
-  - Next idea: pass the object as a typed pointer parameter. This needs the typedefs at file scope.
+- Round 30 added sub_8002E55C (the former near miss), sub_800669B4, sub_800669F4, sub_80016B98,
+  GameSysEOL, sub_80016CE4, GameSysGetYRotationFromZ and GameSysRestartLevel (8 routines,
+  1,012 B). MAIN exact code is 382,376 / 817,844 B.
+- sub_8002E55C matched once the object parameter carried the record view, through casts at its
+  uses. A typed local copy of the parameter costs one extra `move`.
+- The former 348-B "sub_800669B4" inventory span and the 412-B "sub_80016B98" span each cover
+  several functions. Both are now split at their real starts.
 
 ## Parked (blockers recorded)
 
@@ -43,12 +39,16 @@ hints, and no `volatile` on ordinary variables.
   - sub_8006CB74
   - sub_8008BFEC
 - EGSDebugAssert needs an authored-ASM scope.
+- sub_80066A74 (148 B, ends at 0x80066B08): retail NPCCopDamagedCallback without the XA call.
+  Retail loads the gameObjectsInfo base before scaling the index. The best natural C reaches 30/37
+  instructions; only a steering base-copy local gets closer, so it is parked.
+- 0x80066B08 is a five-argument call target from SUBWAY2 and appears to be the true start of
+  NPCCopKilledWashington. The ledger entry starts at 0x80066B10 (612 B). Unresolved.
 
 ## Next fresh candidates (best-first)
 
-- sub_800669B4 (348 B, npc.c area)
-- sub_80016B98 (412 B, game.c area)
-- Then the next unmatched MAIN routines by size.
+- The next unmatched MAIN routines by size. Split multi-function inventory spans at their real
+  starts first.
 
 Check `origin/main` and the claims folder before taking any of these.
 
