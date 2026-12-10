@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "5ea5da45e8f41a2ed55ba7b70a5e5ecb1624d5f7c49ed6acfca61f67a9213b45",
+  "source_digest": "612ff8c3b6ad29ec0628cda5d2be7bf75ea6c7a8b8fa8204ecc60ba31b84352d",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -21663,12 +21663,75 @@
       "compiled_size": 1208,
       "compiled_sha256": "94075a1ae9ed1eea74ae8425ee073670f75cae88dbd1dfe2498e2122aaf1f9e4",
       "exact": true
+    },
+    {
+      "name": "sub_80020A8C",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80020A8C",
+      "target_size": 228,
+      "compiled_size": 228,
+      "compiled_sha256": "c56b6d7ab4107f2beb95c09e138c656cbb173cc6dcfc49bdc464de869b47a7fd",
+      "exact": true
+    },
+    {
+      "name": "sub_80020BC0",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gCASJoystickGobjID,SfGameCamViews"
+      ],
+      "address": "0x80020BC0",
+      "target_size": 904,
+      "compiled_size": 904,
+      "compiled_sha256": "e1f3b4dacb96ba4875b1142be0942aa05d482e3d7d4705e7c51fc826d6468ecd",
+      "exact": true
+    },
+    {
+      "name": "sub_80020F48",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "address": "0x80020F48",
+      "target_size": 924,
+      "compiled_size": 924,
+      "compiled_sha256": "10fd17b200900398a1b040806800f84f42eee0cfdc76174c89f8bb9916027a8a",
+      "exact": true
+    },
+    {
+      "name": "sub_8001B224",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfByte_8011921A"
+      ],
+      "address": "0x8001B224",
+      "target_size": 760,
+      "compiled_size": 760,
+      "compiled_sha256": "3a04636a6b299729cda837a86d8c397483bdd02ec5e4838805d9622b89d055af",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "5ea5da45e8f41a2ed55ba7b70a5e5ecb1624d5f7c49ed6acfca61f67a9213b45",
+    "source_digest": "612ff8c3b6ad29ec0628cda5d2be7bf75ea6c7a8b8fa8204ecc60ba31b84352d",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

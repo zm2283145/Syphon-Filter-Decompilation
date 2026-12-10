@@ -9360,3 +9360,333 @@ void sub_8003E984(int32_t *scr, int32_t fresh)
 #undef SF_TC_XY
 }
 #endif
+
+/* 0x80020A8C: sub_80020A8C (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_80022414 (gamecam.c) is unnamed in the prototype SIPHON.MAP). Game camera request add: looks for an existing request with the same mode in the camera request table; when none is found it takes the first free slot, copies the mode and the four-word position into it and links it into the request list. Returns whether a slot was used. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+uint8_t sub_80020A8C(int32_t mode, int32_t *pos, void *slot)
+{
+    typedef struct SfInvPos { int32_t w[4]; } SfInvPos;
+    typedef struct SfInvSlot { int32_t mode; SfInvPos pos; } SfInvSlot;
+    typedef struct SfInvTable { void *list; SfInvSlot slots[4]; } SfInvTable;
+    extern SfInvTable sfInvTable __asm__("SfData_80119398");
+    extern void *sfInvFind(int32_t, int32_t *, void *) __asm__("sub_800208F4");
+    extern void *sfInvListAdd(void *, void *) __asm__("EGSListAdd");
+    SfInvSlot *use = 0;
+    SfInvSlot *s;
+    int32_t i;
+    int32_t free;
+
+    if (pos != 0) {
+        if (slot != 0) {
+            use = slot;
+        } else {
+            i = 0;
+            free = -1;
+            s = sfInvTable.slots;
+            for (; i < 4; i++, s++) {
+                if (s->mode == free) {
+                    use = s;
+                    break;
+                }
+            }
+        }
+        if (use != 0 && sfInvFind(mode, pos, slot) == 0) {
+            use->mode = mode;
+            use->pos = *(SfInvPos *)pos;
+            sfInvTable.list = sfInvListAdd(&sfInvTable.list, use);
+            return 1;
+        }
+    }
+    return 0;
+}
+#endif
+
+/* 0x80020BC0: sub_80020BC0 (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_80022548 (gamecam.c) is unnamed in the prototype SIPHON.MAP). Game camera path follow: places the camera behind the joystick player from the active view (lead, offset, angle and distance), rotating the offset by the view angle plus the player's heading, clips the back vector against the level, and snaps the camera to the nearest point of the player's level path when the player has one. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_80020BC0(void *camArg)
+{
+    typedef struct SfGcVec { int32_t vx, vy, vz, pad; } SfGcVec;
+    typedef struct SfGcSVec { int16_t vx, vy, vz, pad; } SfGcSVec;
+    typedef struct SfGcMat { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfGcMat;
+    typedef struct SfGcPoint { int16_t vx, vy, vz, pad; } SfGcPoint;
+    typedef struct SfGcPath { int32_t count; SfGcPoint *points; } SfGcPath;
+    typedef struct SfGcView { SfGcVec lead; int32_t pad10[4]; SfGcVec offset; SfGcVec angle; int32_t distance; } SfGcView;
+    typedef struct SfGcFrame { int32_t pad00[5]; int32_t pos[3]; } SfGcFrame;
+    typedef struct SfGcAnim { int32_t pad00[3]; SfGcFrame *frame; } SfGcAnim;
+    typedef struct SfGcMove { int32_t pad00[32]; SfGcVec rot; } SfGcMove;
+    typedef struct SfGcObj { int16_t pad00; int16_t id; int32_t pad04; SfGcAnim *anim; SfGcMove *move; } SfGcObj;
+    typedef struct SfGcInfo { int32_t pad00[12]; int32_t refId; SfGcObj *runtime; int32_t pad38[5]; } SfGcInfo;
+    extern SfGcInfo *sfGcInfo __asm__("gameObjectsInfo");
+    extern int32_t sfGcJoystick __asm__("gCASJoystickGobjID");
+    extern SfGcView *sfGcViews __asm__("SfGameCamViews");
+    extern void sfGcFrameXform(SfGcVec *, SfGcFrame *, void *, SfGcVec *) __asm__("EGSFrameTransformVector");
+    extern void sfGcRotYXZ(SfGcSVec *, SfGcMat *) __asm__("RotMatrixYXZ");
+    extern void sfGcApply(SfGcMat *, SfGcVec *, SfGcVec *) __asm__("ApplyMatrixLV");
+    extern void sfGcNormal(SfGcVec *, SfGcVec *) __asm__("GTEMath_VectorNormal");
+    extern void sfGcClip(SfGcVec *, SfGcVec *, SfGcVec *, SfGcVec *) __asm__("sub_800959EC");
+    extern void sfGcPathInfo(int32_t, int32_t *, SfGcPath **) __asm__("LevelGetPathInfo");
+    auto inline void angleMatrix(SfGcSVec *sv, SfGcVec *a, SfGcMat *mm);
+    auto inline void angleMatrix(SfGcSVec *sv, SfGcVec *a, SfGcMat *mm)
+    {
+        sv->vx = -a->vx;
+        sv->vy = a->vy;
+        sv->vz = -a->vz;
+        sfGcRotYXZ(sv, mm);
+        mm->m[0][1] = -mm->m[0][1];
+        mm->m[1][0] = -mm->m[1][0];
+        mm->m[1][2] = -mm->m[1][2];
+        mm->m[2][1] = -mm->m[2][1];
+    }
+    SfGcObj *cam = camArg;
+    SfGcVec eye;
+    SfGcVec watch;
+    SfGcVec pos;
+    SfGcVec lead;
+    SfGcVec rot;
+    SfGcVec angle;
+    SfGcVec offset;
+    SfGcVec back;
+    SfGcVec base;
+    SfGcMat m;
+    SfGcSVec svec;
+    SfGcVec d;
+    SfGcVec dir;
+    int32_t start;
+    SfGcPath *path;
+    SfGcView *view;
+    SfGcObj *player = sfGcInfo[sfGcJoystick].runtime;
+    SfGcFrame *frame;
+    int32_t ref;
+    SfGcObj *obj;
+
+    if (player != 0) {
+        frame = player->anim->frame;
+        view = sfGcViews;
+        pos.vx = frame->pos[0];
+        pos.vy = frame->pos[1];
+        pos.vz = frame->pos[2];
+        pos.vy = -pos.vy;
+        sfGcFrameXform(&view->lead, frame, 0, &lead);
+        rot = player->move->rot;
+        angle = view->angle;
+        angle.vy += rot.vy;
+        angleMatrix(&svec, &angle, &m);
+        sfGcApply(&m, &view->offset, &offset);
+        back.vx = 0;
+        back.vy = 0;
+        back.vz = -view->distance;
+        sfGcApply(&m, &back, &back);
+        base.vx = pos.vx + lead.vx;
+        base.vy = pos.vy + lead.vy;
+        base.vz = pos.vz + lead.vz;
+        watch.vx = base.vx + offset.vx;
+        watch.vy = base.vy + offset.vy;
+        watch.vz = base.vz + offset.vz;
+        eye.vx = watch.vx + back.vx;
+        eye.vy = watch.vy + back.vy;
+        eye.vz = watch.vz + back.vz;
+        {
+            d.vx = eye.vx - base.vx;
+            d.vy = eye.vy - base.vy;
+            d.vz = eye.vz - base.vz;
+            dir.vx = watch.vx - eye.vx;
+            dir.vy = watch.vy - eye.vy;
+            dir.vz = watch.vz - eye.vz;
+            sfGcNormal(&dir, &dir);
+            sfGcClip(&base, &d, &dir, &eye);
+        }
+        path = 0;
+        sfGcPathInfo(cam->id, &start, &path);
+        if (path != 0) {
+            int32_t last = path->count - 1;
+
+            if (last >= 0) {
+                path->points[last].vx = eye.vx;
+                path->points[last].vy = eye.vy;
+                path->points[last].vz = eye.vz;
+            }
+        }
+        ref = sfGcInfo[cam->id].refId;
+        if (ref != -1) {
+            obj = sfGcInfo[ref].runtime;
+            if (obj != 0 && obj->move != 0) {
+                sfGcPathInfo(obj->id, &start, &path);
+                if (path != 0) {
+                    int32_t last = path->count - 1;
+
+                    if (last >= 0) {
+                        path->points[last].vx = watch.vx;
+                        path->points[last].vy = watch.vy;
+                        path->points[last].vz = watch.vz;
+                    }
+                }
+            }
+        }
+    }
+}
+#endif
+
+/* 0x80020F48: sub_80020F48 (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_800228D0 (gamecam.c) is unnamed in the prototype SIPHON.MAP). Game camera path track: finds the eye object's current path segment, measures how far the eye has moved along it, and moves the watch object to the same fraction of its matching path segment through a pending move request. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_80020F48(void *eyeArg, void *watchArg)
+{
+    typedef struct SfGpVec { int32_t vx, vy, vz, pad; } SfGpVec;
+    typedef struct SfGpFrame { int32_t pad00[5]; int32_t pos[3]; } SfGpFrame;
+    typedef struct SfGpAnim { int32_t pad00[3]; SfGpFrame *frame; } SfGpAnim;
+    typedef struct SfGpMove { uint8_t pad000[356]; int32_t point; int32_t pad168; int32_t reverse; uint8_t pad170[20]; SfGpVec pending; } SfGpMove;
+    typedef struct SfGpObj { int32_t pad00[2]; SfGpAnim *anim; SfGpMove *move; } SfGpObj;
+    extern int32_t sfGpNumPoints(SfGpObj *) __asm__("PathGetNumPoints");
+    extern void sfGpPoint(SfGpObj *, int32_t, SfGpVec *) __asm__("PathGetPoint");
+    extern int32_t sfGpDistance(SfGpVec *, SfGpVec *, int32_t *) __asm__("EGSGeometryINT_GetDistancePointToPoint");
+    extern void sfGpRequestMove(SfGpObj *) __asm__("GameSysRequestMove");
+    auto inline void pathSegment(SfGpObj *obj, int32_t *prev, int32_t *cur);
+    auto inline void pathSegment(SfGpObj *obj, int32_t *prev, int32_t *cur)
+    {
+        SfGpMove *move;
+
+        if (obj != 0 && (move = obj->move) != 0) {
+            *cur = move->point;
+            if (move->reverse == 0) {
+                *prev = *cur - 1 >= 0 ? *cur - 1 : 0;
+            } else {
+                *prev = *cur + 1 < sfGpNumPoints(obj) - 1 ? *cur + 1 : sfGpNumPoints(obj) - 1;
+            }
+        } else {
+            *cur = 0;
+            *prev = 0;
+        }
+    }
+    auto inline void objPos(SfGpObj *obj, SfGpVec *out);
+    auto inline void objPos(SfGpObj *obj, SfGpVec *out)
+    {
+        out->vx = obj->anim->frame->pos[0];
+        out->vy = obj->anim->frame->pos[1];
+        out->vz = obj->anim->frame->pos[2];
+        out->vy = -out->vy;
+    }
+    SfGpObj *eye = eyeArg;
+    SfGpObj *watch = watchArg;
+    SfGpVec a;
+    SfGpVec b;
+    SfGpVec pos;
+    SfGpVec delta;
+    SfGpVec diff;
+    SfGpVec target;
+    int32_t prev;
+    int32_t cur;
+    int32_t dist;
+    int32_t length;
+
+    pathSegment(eye, &prev, &cur);
+    sfGpPoint(eye, prev, &a);
+    sfGpPoint(eye, cur, &b);
+    objPos(eye, &pos);
+    pos.vx += eye->move->pending.vx;
+    pos.vy += eye->move->pending.vy;
+    pos.vz += eye->move->pending.vz;
+    sfGpDistance(&a, &pos, &dist);
+    sfGpDistance(&a, &b, &length);
+    sfGpPoint(watch, prev, &a);
+    sfGpPoint(watch, cur, &b);
+    if (length != 0) {
+        diff.vx = b.vx - a.vx;
+        delta.vx = diff.vx * dist;
+        diff.vy = b.vy - a.vy;
+        delta.vy = diff.vy * dist;
+        diff.vz = b.vz - a.vz;
+        delta.vz = diff.vz * dist;
+        delta.vx /= length;
+        delta.vy /= length;
+        delta.vz /= length;
+    } else {
+        delta.vx = 0;
+        delta.vy = 0;
+        delta.vz = 0;
+    }
+    target.vx = a.vx + delta.vx;
+    target.vy = a.vy + delta.vy;
+    target.vz = a.vz + delta.vz;
+    objPos(watch, &pos);
+    watch->move->pending.vx = target.vx - pos.vx;
+    watch->move->pending.vy = target.vy - pos.vy;
+    watch->move->pending.vz = target.vz - pos.vz;
+    sfGpRequestMove(watch);
+}
+#endif
+
+/* 0x8001B224: sub_8001B224 (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_8001ACA0 (gamecam.c) is unnamed in the prototype SIPHON.MAP). Game camera relative move: builds the camera's level forward vector (from the view matrix, or from the target angle while a cut is pending), derives the side vector and maps the input x/y/z move onto side, up and forward axes. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_8001B224(void *vArg, void *outArg)
+{
+    typedef struct SfGcrVec { int32_t vx, vy, vz, pad; } SfGcrVec;
+    typedef struct SfGcrMat { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfGcrMat;
+    typedef struct SfGcrFrame { SfGcrMat *matrix; } SfGcrFrame;
+    typedef struct SfGcrCam { SfGcrFrame *frame; uint8_t pad004[2376]; int32_t angleMode; uint8_t pad950[52]; SfGcrVec angleTarget; } SfGcrCam;
+    extern uint8_t sfGcrCut __asm__("SfByte_8011921A");
+    extern SfGcrCam *sfGcrCamera __asm__("gCamera");
+    extern void sfGcrAngleToVector(SfGcrVec *, SfGcrVec *) __asm__("EGSGeometry_AngleToVectorYX");
+    extern void sfGcrNormal(SfGcrVec *, SfGcrVec *) __asm__("GTEMath_VectorNormal");
+    extern int32_t sfGcrFixMul(int32_t, int32_t) __asm__("EGSMathFIXMul");
+    SfGcrVec *v = vArg;
+    SfGcrVec *out = outArg;
+    SfGcrVec angle;
+    SfGcrVec side;
+    SfGcrVec fwd;
+    SfGcrVec x;
+    SfGcrMat m;
+    int32_t *ps;
+    int32_t *pf;
+    int32_t up;
+
+    if (sfGcrCut == 0) {
+        m.m[0][0] = sfGcrCamera->frame->matrix->m[0][0];
+        m.m[0][1] = -sfGcrCamera->frame->matrix->m[0][1];
+        m.m[0][2] = sfGcrCamera->frame->matrix->m[0][2];
+        m.m[1][0] = -sfGcrCamera->frame->matrix->m[1][0];
+        m.m[1][1] = sfGcrCamera->frame->matrix->m[1][1];
+        m.m[1][2] = -sfGcrCamera->frame->matrix->m[1][2];
+        m.m[2][0] = sfGcrCamera->frame->matrix->m[2][0];
+        m.m[2][1] = -sfGcrCamera->frame->matrix->m[2][1];
+        m.m[2][2] = sfGcrCamera->frame->matrix->m[2][2];
+        x.vx = m.m[0][0];
+        x.vy = m.m[1][0];
+        x.vz = m.m[2][0];
+        fwd.vx = -x.vz;
+        fwd.vy = 0;
+        fwd.vz = x.vx;
+    } else {
+        if (sfGcrCamera->angleMode == 0) {
+            angle.vx = sfGcrCamera->angleTarget.vx;
+        } else {
+            angle = sfGcrCamera->angleTarget;
+        }
+        sfGcrAngleToVector(&angle, &fwd);
+    }
+    if (fwd.vy != 0) {
+        fwd.vy = 0;
+        sfGcrNormal(&fwd, &fwd);
+    }
+    side.vx = fwd.vz;
+    side.vy = 0;
+    side.vz = -fwd.vx;
+    ps = &side.vx;
+    ps[0] = sfGcrFixMul(side.vx, v->vx);
+    ps[1] = sfGcrFixMul(side.vy, v->vx);
+    ps[2] = sfGcrFixMul(side.vz, v->vx);
+    up = v->vy;
+    pf = &fwd.vx;
+    pf[0] = sfGcrFixMul(fwd.vx, v->vz);
+    pf[1] = sfGcrFixMul(fwd.vy, v->vz);
+    pf[2] = sfGcrFixMul(fwd.vz, v->vz);
+    out->vx = 0;
+    out->vy = 0;
+    out->vz = 0;
+    out->vx += side.vx;
+    out->vy += side.vy;
+    out->vz += side.vz;
+    out->vy += up;
+    out->vx += fwd.vx;
+    out->vy += fwd.vy;
+    out->vz += fwd.vz;
+}
+#endif

@@ -7,9 +7,8 @@ hints, and no `volatile` on ordinary variables.
 
 ## Last published state
 
-- Last matching batch: 270214a (batch 29). It added sub_80083800, sub_8008398C, sub_80066D74 and
-  sub_80027AB8 (4 routines, 1,592 B).
-- MAIN exact code: 381,364 / 817,844 B.
+- Last matching batch: round 37 (see "Resumed rounds"). Batch 29 was 270214a.
+- MAIN exact code: 399,616 / 817,844 B.
 - Batch integration appends to `src/recovered/demo_map_matches.c`. Routines that used
   MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation
   credit it in their comments and commit messages.
@@ -66,6 +65,20 @@ hints, and no `volatile` on ordinary variables.
 - sub_8001E8A4 calls sub_80020258 on the scratchpad stack through SF_SPAD_CALL0.
 - sub_8003E984 reads gCamera absolutely (`--absolute-externs=gCamera`, `--expand-div`). Its
   depth clamp only allocates like retail when the depth has its own named local.
+- Round 37 added sub_80020A8C (camera request add), sub_80020BC0 (camera path follow),
+  sub_80020F48 (camera path track) and sub_8001B224 (camera relative move), all gamecam.c
+  (4 routines, 2,816 B). MAIN exact code is 399,616 / 817,844 B.
+- sub_80020BC0 only allocates like retail (view in $16, player in $17, &m recomputed for
+  RotMatrixYXZ) when the angle-to-matrix step is a nested auto inline helper. The helper must
+  take svec from the caller, and svec/d/dir must be outer locals, so it adds no inline frame.
+- sub_8001B224 only schedules its first side multiply like retail once its input and output
+  parameters are typed as vector structs rather than int pointers (gcc 2.7 struct/scalar
+  aliasing).
+- `local/proto/cand_scan.py` style queue: unmatched MAIN routines with a same-size prototype
+  counterpart between ledger anchors. Untried: 0x8001A0A4 (camera.c func_80019B20),
+  0x800D0F08 EGSDisplayHAnimate, 0x8007EFD0 AnimateGobjElectrocute, 0x8009498C
+  ShadowCalculateProjectionMatrix, 0x80029924 (cas.c func_8002AD98), 0x800520B0
+  ParticleBuildGlass, 0x80087B10 FriendlyInit.
 
 ## Parked (blockers recorded)
 
@@ -76,6 +89,14 @@ hints, and no `volatile` on ordinary variables.
   instructions. Retail copies the bracket half-width into a second register for the last
   bracket line and the a/8 tick, and swaps $4/$5 for the a*2 and scale product temporaries.
 
+- 0x8003C0B0 (1,640 B, radar blip/arrow layout, prototype func_8003C724) and 0x800410D0
+  (1,888 B, prototype func_8004146C): retail inlines a radar point helper whose 16-byte inline
+  frame (point, centre and 8 spare bytes) is reused by every expansion. Best 365/410 (a nested
+  auto inline helper puts each expansion's slots 4 bytes high because of its static-chain slot).
+  By-value helper parameters give the right offsets but a 160-byte frame instead of 120. The
+  prototype C reaches the layout with a file-scope static inline helper and an unused 8-byte
+  array, which is a forcing construct, and the per-function matcher cannot see file-scope
+  helpers.
 - sub_8003CED0: retail frame is 40 B; reaching it needs an unused 8-byte block.
 - sub_80087528: retail re-applies `andi 0xff` to a CSE'd target value before the compare.
 - TerrainStreamCallback: retail reloads `-1` on every loop iteration; our build and the prototype

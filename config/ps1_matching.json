@@ -15213,6 +15213,57 @@
         "--absolute-externs=gCamera",
         "--expand-div"
       ]
+    },
+    {
+      "name": "sub_80020A8C",
+      "address": "0x80020A8C",
+      "size": 228,
+      "prototype": "0x80022414",
+      "target_sha256": "c56b6d7ab4107f2beb95c09e138c656cbb173cc6dcfc49bdc464de869b47a7fd",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_80020BC0",
+      "address": "0x80020BC0",
+      "size": 904,
+      "prototype": "0x80022548",
+      "target_sha256": "e1f3b4dacb96ba4875b1142be0942aa05d482e3d7d4705e7c51fc826d6468ecd",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gCASJoystickGobjID,SfGameCamViews"
+      ]
+    },
+    {
+      "name": "sub_80020F48",
+      "address": "0x80020F48",
+      "size": 924,
+      "prototype": "0x800228D0",
+      "target_sha256": "10fd17b200900398a1b040806800f84f42eee0cfdc76174c89f8bb9916027a8a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ]
+    },
+    {
+      "name": "sub_8001B224",
+      "address": "0x8001B224",
+      "size": 760,
+      "prototype": "0x8001ACA0",
+      "target_sha256": "3a04636a6b299729cda837a86d8c397483bdd02ec5e4838805d9622b89d055af",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfByte_8011921A"
+      ]
     }
   ],
   "external_functions": [
@@ -17058,18 +17109,6 @@
       "identity_evidence": "PickupObjectTake calls; shows a taken-pickup message (prototype counterpart iPickupObjectTakenMsg)"
     },
     {
-      "name": "sub_80020BC0",
-      "address": "0x80020BC0",
-      "status": "unverified dependency",
-      "identity_evidence": "CAMERAObjDispatch message 10 scratch-stack call before the path step (prototype counterpart in gamecam); name unconfirmed"
-    },
-    {
-      "name": "sub_80020F48",
-      "address": "0x80020F48",
-      "status": "unverified dependency",
-      "identity_evidence": "CAMERAObjDispatch message 10 call with the object and its referenced target when the target moves; name unconfirmed"
-    },
-    {
       "name": "sub_8008C6A4",
       "address": "0x8008C6A4",
       "status": "unverified dependency",
@@ -17200,12 +17239,6 @@
       "address": "0x800950C4",
       "status": "unverified dependency",
       "identity_evidence": "Authored name; retail address binding only (match-main): called by sub_80096A30 when byte 56 stays set"
-    },
-    {
-      "name": "sub_8001B224",
-      "address": "0x8001B224",
-      "status": "unverified dependency",
-      "identity_evidence": "Authored name; retail address binding only (match-main): called by sub_8001B51C with a camera point and the record at 0x8011921C"
     },
     {
       "name": "sub_8001793C",
@@ -17384,10 +17417,6 @@
       "address": "0x80015BEC"
     },
     {
-      "name": "sub_80020A8C",
-      "address": "0x80020A8C"
-    },
-    {
       "name": "sub_8004FD20",
       "address": "0x8004FD20"
     },
@@ -17442,6 +17471,10 @@
     {
       "name": "sub_80020258",
       "address": "0x80020258"
+    },
+    {
+      "name": "sub_800959EC",
+      "address": "0x800959EC"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -25151,6 +25184,21 @@
       "address": "0x80116134",
       "size": 4,
       "identity_evidence": "Authored name; gp-relative word (gp+1228) holding the system tick of the last text reveal blip, read and written by sub_80087208 in US retail.",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfGameCamViews",
+      "address": "0x80119204",
+      "size": 4,
+      "identity_evidence": "Game camera view table pointer read by sub_80020BC0 (US retail lw at 0x80119204).",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_8011921A",
+      "address": "0x8011921A",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Game camera cut-pending byte read by sub_8001B224 (US retail lbu at 0x8011921A).",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],
