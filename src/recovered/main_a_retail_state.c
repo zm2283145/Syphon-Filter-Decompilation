@@ -309,10 +309,6 @@ void SetMasterVolume(int32_t a0, int32_t a1)
     args[1] = (uint32_t)(uintptr_t)a1;
     (void)sf_draft_call(0x800C3814u, 2u, args);
 }
-void FriendlyInit(void)
-{
-    (void)sf_draft_call(0x80087B10u, 0u, 0);
-}
 void SysPostMessage(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6, int32_t a7)
 {
     uint32_t args[8];
@@ -349,13 +345,6 @@ void SfGameSysProcessMoveRequest(uint32_t a0)
 void SfInterfaceUpdate(void)
 {
     (void)sf_draft_call(0x8003DB64u, 0u, 0);
-}
-void SfCASNotify_80029924(void * a0, void * a1)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    (void)sf_draft_call(0x80029924u, 2u, args);
 }
 int32_t EGSMathFIXDiv(int32_t a0, int32_t a1)
 {

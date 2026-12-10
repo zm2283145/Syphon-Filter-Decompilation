@@ -15264,6 +15264,54 @@
         "--dont-force-G0",
         "--absolute-externs=SfByte_8011921A"
       ]
+    },
+    {
+      "name": "SfCASNotify_80029924",
+      "address": "0x80029924",
+      "size": 928,
+      "prototype": "0x8002AD98",
+      "target_sha256": "900565ccd2b30a3c6ae99f1849ec6bd3dc930a143eff000e267f9a431210190f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "FriendlyInit",
+      "address": "0x80087B10",
+      "size": 656,
+      "prototype": "0x80086894",
+      "target_sha256": "f9f5ed70406625e15f575397d4151ea53f18ccd75f115efc28e06cb4ef459117",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_800520B0",
+      "address": "0x800520B0",
+      "size": 920,
+      "prototype": "0x800529F8",
+      "target_sha256": "24e54de3db7909d1dda75b8f061cdc16723942533fa327eeddd286dfa97cafda",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_8009498C",
+      "address": "0x8009498C",
+      "size": 1076,
+      "prototype": "0x8009278C",
+      "target_sha256": "6073731b771c2bb4edd92b92820d93cfab13c82554d715b9aa89f0e0494a9fba",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -16285,11 +16333,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "FriendlyInit",
-      "address": "0x80087B10",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "ObjectInvisibleMatchToRefID",
       "address": "0x8002A528",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -16372,11 +16415,6 @@
     {
       "name": "SfInterfaceUpdate",
       "address": "0x8003DB64",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "SfCASNotify_80029924",
-      "address": "0x80029924",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
@@ -17006,10 +17044,6 @@
       "address": "0x800EBAD0"
     },
     {
-      "name": "sub_8009498C",
-      "address": "0x8009498C"
-    },
-    {
       "name": "sub_8006F8C0",
       "address": "0x8006F8C0"
     },
@@ -17125,12 +17159,6 @@
       "address": "0x8002DE00",
       "status": "unverified dependency",
       "identity_evidence": "SWITCHObjDispatch press path for shot activation (message 13) of kind-4 switches, passed the switch and sender; name unconfirmed"
-    },
-    {
-      "name": "sub_800520B0",
-      "address": "0x800520B0",
-      "status": "unverified dependency",
-      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction): glass shard builder called by ParticleGlassPaneWall"
     },
     {
       "name": "sub_80052448",
@@ -17475,6 +17503,18 @@
     {
       "name": "sub_800959EC",
       "address": "0x800959EC"
+    },
+    {
+      "name": "sub_800283E0",
+      "address": "0x800283E0"
+    },
+    {
+      "name": "sub_80029048",
+      "address": "0x80029048"
+    },
+    {
+      "name": "EGSGeometryINT_PointProjectOnPlaneAlongY",
+      "address": "0x800E2004"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -25199,6 +25239,41 @@
       "size": 1,
       "access_width": 1,
       "identity_evidence": "Game camera cut-pending byte read by sub_8001B224 (US retail lbu at 0x8011921A).",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "D_80013554",
+      "address": "0x80013554",
+      "size": 16,
+      "identity_evidence": "Existing .rdata object D_80013554 (src/data/data_rdata_80010000.c owns the data): the unit Y axis vector that sub_8009498C copies with four lw/sw from lui/addiu 0x80013554 (gcc aggregate initializer constant in the shadow.c .rdata)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "D_80013564",
+      "address": "0x80013564",
+      "size": 16,
+      "identity_evidence": "Existing .rdata object D_80013564 (src/data/data_rdata_80010000.c owns the data): the unit X axis vector that sub_8009498C copies with four lw/sw from lui/addiu 0x80013564 (gcc aggregate initializer constant in the shadow.c .rdata)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "D_80013574",
+      "address": "0x80013574",
+      "size": 16,
+      "identity_evidence": "Existing .rdata object D_80013574 (src/data/data_rdata_80010000.c owns the data): the unit Z axis vector that sub_8009498C copies with four lw/sw from lui/addiu 0x80013574 (gcc aggregate initializer constant in the shadow.c .rdata)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "D_80013584",
+      "address": "0x80013584",
+      "size": 16,
+      "identity_evidence": "Existing .rdata object D_80013584 (src/data/data_rdata_80010000.c owns the data): the zero translation vector that sub_8009498C copies with four lw/sw from lui/addiu 0x80013584 (gcc aggregate initializer constant in the shadow.c .rdata)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "D_80013594",
+      "address": "0x80013594",
+      "size": 48,
+      "identity_evidence": "Existing .rdata object D_80013594 (src/data/data_rdata_80010000.c owns the data): its first 32 bytes are the zero ground plane (point and normal) that sub_8009498C copies with eight lw/sw from lui/addiu 0x80013594 (gcc aggregate constant in the shadow.c .rdata)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ],

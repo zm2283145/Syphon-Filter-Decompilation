@@ -7,8 +7,8 @@ hints, and no `volatile` on ordinary variables.
 
 ## Last published state
 
-- Last matching batch: round 37 (see "Resumed rounds"). Batch 29 was 270214a.
-- MAIN exact code: 399,616 / 817,844 B.
+- Last matching batch: round 38 (see "Resumed rounds"). Batch 29 was 270214a.
+- MAIN exact code: 403,196 / 817,844 B.
 - Batch integration appends to `src/recovered/demo_map_matches.c`. Routines that used
   MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation
   credit it in their comments and commit messages.
@@ -76,9 +76,18 @@ hints, and no `volatile` on ordinary variables.
   aliasing).
 - `local/proto/cand_scan.py` style queue: unmatched MAIN routines with a same-size prototype
   counterpart between ledger anchors. Untried: 0x8001A0A4 (camera.c func_80019B20),
-  0x800D0F08 EGSDisplayHAnimate, 0x8007EFD0 AnimateGobjElectrocute, 0x8009498C
-  ShadowCalculateProjectionMatrix, 0x80029924 (cas.c func_8002AD98), 0x800520B0
-  ParticleBuildGlass, 0x80087B10 FriendlyInit.
+  0x800D0F08 EGSDisplayHAnimate, 0x8007EFD0 AnimateGobjElectrocute.
+- Round 38 added SfCASNotify_80029924 (CAS queue notify, cas.c func_8002AD98), FriendlyInit,
+  sub_800520B0 (prototype ParticleBuildGlass) and sub_8009498C (prototype
+  ShadowCalculateProjectionMatrix) (4 routines, 3,580 B). MAIN exact code is
+  403,196 / 817,844 B.
+- SfCASNotify_80029924 only spills its list parameter first when the body uses the parameter
+  through casts instead of a typed local copy. The same holds for sub_8009498C's output matrix.
+- sub_8009498C's axis/plane constants are existing .rdata objects (D_80013554..D_80013594)
+  owned by src/data; bind them as access views (extern __asm__ names), not as function rodata.
+- Converting a routine that has a host draft stand-in in src/recovered (main_a_retail_state.c)
+  needs the stand-in moved to tools/host_compat/main_b_calls.c, otherwise matching.py stops
+  with "Duplicate C function".
 
 ## Parked (blockers recorded)
 

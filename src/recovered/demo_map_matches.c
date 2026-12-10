@@ -9690,3 +9690,317 @@ void sub_8001B224(void *vArg, void *outArg)
     out->vz += fwd.vz;
 }
 #endif
+
+/* 0x80029924: SfCASNotify_80029924 (authored ledger name kept because main_a_retail.c binds it; the prototype counterpart func_8002AD98 (cas.c) is unnamed in the prototype SIPHON.MAP). CAS queue notify: when the object's action queue holds a current action, posts the finished sequence's done message (or runs its completion callback), advances to the next action of the set, starts the next sequence (posting its start message or running its start callback) and, when the set is exhausted, replays the first deferred request and clears the per-action pending flags of the queue list. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void SfCASNotify_80029924(void *rtArg, void *list)
+{
+    typedef struct SfCqSeq { uint8_t pad00[6]; uint8_t actions[3]; uint8_t pad09[7]; void (*onStart)(int32_t, int32_t); uint8_t startMsg; } SfCqSeq;
+    typedef struct SfCqSet { uint8_t pad00[4]; uint8_t unk04; uint8_t pad05[19]; void *sequences; void (*onDone)(int32_t, int32_t); int32_t doneMsg; uint8_t pad24[8]; } SfCqSet;
+    typedef struct SfCqDeferred { int16_t id; uint8_t pad02[7]; uint8_t mode; uint8_t pad0a[2]; int32_t sub; SfCqSet *set; } SfCqDeferred;
+    typedef struct SfCqSlots { int32_t current; int32_t action[3]; int32_t state[3]; uint8_t pad1c[72]; int16_t numDeferred; int16_t pad66; SfCqDeferred deferred[1]; } SfCqSlots;
+    typedef struct SfCqQueue { uint8_t pad00[8]; SfCqSlots slots; } SfCqQueue;
+    typedef struct SfCqCas { uint8_t pad00[8]; uint8_t active[4]; SfCqQueue *queue; SfCqSet *animSets; void *actionTable; } SfCqCas;
+    typedef struct SfCqRt { int16_t pad00; int16_t id; uint8_t pad04[12]; SfCqCas *cas; } SfCqRt;
+    typedef struct SfCqList { uint8_t count; uint8_t pad01[3]; int32_t *items; } SfCqList;
+    extern uint8_t sfCqPending[] __asm__("SfByte_80119440");
+    extern int32_t sfCqSelect(SfCqRt *, SfCqSet *, uint8_t *) __asm__("sub_800287AC");
+    extern SfCqSeq *sfCqSequence(SfCqSet *, int32_t, int32_t) __asm__("CASGetAnimSequence");
+    extern uint8_t sfCqReady(SfCqRt *, SfCqSet *, uint8_t *) __asm__("sub_800283E0");
+    extern void sfCqStop(SfCqRt *, SfCqSet *, uint8_t *, int32_t) __asm__("sub_80029048");
+    extern void sfCqStart(SfCqRt *, SfCqSet *, uint8_t *, int32_t) __asm__("sub_800284C8");
+    extern void sfCqPost(uint8_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t) __asm__("SysPostMessage");
+    SfCqRt *rt = rtArg;
+    int32_t i;
+    void *table;
+    uint8_t again;
+    SfCqSlots *t;
+    SfCqSet *set;
+    SfCqSeq *seq;
+    SfCqDeferred *e;
+    uint8_t *req;
+    int32_t action;
+    int32_t sub;
+    int32_t j;
+
+    t = &rt->cas->queue->slots;
+    table = rt->cas->actionTable;
+    do {
+        again = 0;
+        for (i = 0; i < ((SfCqList *)list)->count; i++) {
+            uint8_t post;
+            uint8_t call;
+
+            call = 0;
+            action = ((SfCqList *)list)->items[i];
+            post = 0;
+            if (action != 0) {
+                sub = 0;
+                set = &rt->cas->animSets[action];
+                req = rt->cas->active;
+                sfCqPending[action] = 0;
+                if (set->sequences != 0) {
+                    sub = sfCqSelect(rt, set, req);
+                }
+                t->current = -1;
+                for (j = 0; j < 3; j++) {
+                    if (t->action[j] != 0xFF
+                        && (t->action[j] == sfCqSequence(set, req[1], sub)->actions[0]
+                            || t->action[j] == sfCqSequence(set, req[1], sub)->actions[1]
+                            || t->action[j] == sfCqSequence(set, req[1], sub)->actions[2])) {
+                        t->current = j;
+                        break;
+                    }
+                }
+                if (sfCqReady(rt, set, req)) {
+                    sfCqStop(rt, set, req, sub);
+                    sfCqStart(rt, set, req, sub);
+                    if (table == 0) {
+                        call = 1;
+                        post = 1;
+                    } else if (t->current == -1) {
+                        call = 1;
+                        post = 1;
+                    } else if (t->state[t->current] != 1) {
+                        call = 1;
+                        post = 1;
+                    }
+                    if (call && set->onDone != 0) {
+                        set->onDone(rt->id, action);
+                    }
+                    if (post && set->doneMsg != 0) {
+                        sfCqPost(set->doneMsg, 2, rt->id, rt->id, 0, 0, 0, 0);
+                    }
+                    again = 1;
+                    ((SfCqList *)list)->items[i] = 0;
+                }
+                if (t->numDeferred != 0) {
+                    for (j = 0; j < t->numDeferred; j++) {
+                        e = &t->deferred[j];
+                        seq = sfCqSequence(e->set, e->mode, e->sub);
+                        if (seq->onStart != 0) {
+                            seq->onStart(e->id, e->set->unk04);
+                        }
+                        if (seq->startMsg != 0) {
+                            sfCqPost(seq->startMsg, 5, rt->id, rt->id, 0, 0, 0, 0);
+                        }
+                    }
+                    t->numDeferred = 0;
+                }
+            }
+        }
+    } while (again);
+    ((SfCqList *)list)->count = 0;
+}
+#endif
+
+/* 0x80087B10: FriendlyInit (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Friendly collision box setup: builds the eight box corner vertices and the six box faces (vertex indices, face flags and face normals) used for friendly-fire tests, then hands the box to sub_80087DA0. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void FriendlyInit(void)
+{
+    typedef struct SfFiVertex { int16_t x, y, z, pad; } SfFiVertex;
+    typedef struct SfFiFace {
+        uint8_t head[8];
+        int32_t count;
+        uint8_t *flags;
+        SfFiVertex *normalPtr;
+        SfFiVertex normal;
+        SfFiVertex *verts[4];
+    } SfFiFace;
+    extern SfFiVertex sfFiVerts[][2][2][2] __asm__("mCollisionBoxVertices");
+    extern uint8_t sfFiFlags[][3][2] __asm__("mCollisionBoxFaceFlags");
+    extern SfFiFace sfFiFaces[][3][2] __asm__("mCollisionBoxFaces");
+    extern void sfFiFinish(void) __asm__("sub_80087DA0");
+    SfFiVertex *quad[4];
+    int32_t box;
+    int32_t axis;
+    int32_t side;
+
+    for (box = 0; box < 10; box++) {
+        for (axis = 0; axis < 3; axis++) {
+            for (side = 0; side < 2; side++) {
+                switch (axis) {
+                case 0:
+                    quad[0] = &sfFiVerts[box][side][0][0];
+                    quad[1] = &sfFiVerts[box][side][0][1];
+                    quad[2] = &sfFiVerts[box][side][1][1];
+                    quad[3] = &sfFiVerts[box][side][1][0];
+                    break;
+                case 1:
+                    quad[0] = &sfFiVerts[box][0][side][0];
+                    quad[1] = &sfFiVerts[box][1][side][0];
+                    quad[2] = &sfFiVerts[box][1][side][1];
+                    quad[3] = &sfFiVerts[box][0][side][1];
+                    break;
+                case 2:
+                    quad[0] = &sfFiVerts[box][0][0][side];
+                    quad[1] = &sfFiVerts[box][0][1][side];
+                    quad[2] = &sfFiVerts[box][1][1][side];
+                    quad[3] = &sfFiVerts[box][1][0][side];
+                    break;
+                }
+                sfFiFaces[box][axis][side].count = 4;
+                switch (side) {
+                case 0:
+                    sfFiFaces[box][axis][side].verts[0] = quad[0];
+                    sfFiFaces[box][axis][side].verts[1] = quad[1];
+                    sfFiFaces[box][axis][side].verts[2] = quad[2];
+                    sfFiFaces[box][axis][side].verts[3] = quad[3];
+                    break;
+                case 1:
+                    sfFiFaces[box][axis][side].verts[0] = quad[0];
+                    sfFiFaces[box][axis][side].verts[1] = quad[3];
+                    sfFiFaces[box][axis][side].verts[2] = quad[2];
+                    sfFiFaces[box][axis][side].verts[3] = quad[1];
+                    break;
+                }
+                sfFiFaces[box][axis][side].flags = &sfFiFlags[box][axis][side];
+                sfFiFaces[box][axis][side].normalPtr = &sfFiFaces[box][axis][side].normal;
+            }
+        }
+    }
+    sfFiFinish();
+}
+#endif
+
+/* 0x800520B0: sub_800520B0 (placeholder name kept because ParticleGlassPaneWall and ParticleGlassPaneCeiling bind it by this name; the prototype SIPHON.MAP names the counterpart ParticleBuildGlass (particle.c)). Glass shard build: places a shard at the centroid-weighted point of the pane corner, edge and centre vectors, scales the third corner by a random 8..23/8 factor, optionally textures the shard polygon (particleGlassTexture), and stores each corner as angle (ratan2), radius (SquareRoot0) and depth in the XY plane (type 3) or ZY plane (type 6), clearing the spin. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_800520B0(void *shardArg, void *aArg, void *bArg, void *cArg, int32_t plane, int32_t textured)
+{
+    typedef struct SfPbgVec { int32_t vx, vy, vz, pad; } SfPbgVec;
+    typedef struct SfPbgShard { int32_t pos[3]; uint8_t pad0c[28]; uint8_t poly[40]; int16_t corner[3][3]; int16_t spin; } SfPbgShard;
+    extern int32_t sfPbgRand(void) __asm__("rand");
+    extern void sfPbgTexture(void *, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t) __asm__("particleGlassTexture");
+    extern int32_t sfPbgAtan2(int32_t, int32_t) __asm__("ratan2");
+    extern int32_t sfPbgSqrt(int32_t) __asm__("SquareRoot0");
+    SfPbgShard *shard = shardArg;
+    SfPbgVec *a = aArg;
+    SfPbgVec *b = bArg;
+    SfPbgVec *c = cArg;
+    int32_t tx, ty, tz;
+    int32_t cx, cy, cz;
+    int32_t x0, y0, z0;
+    int32_t x1, y1, z1;
+    int32_t x2, y2, z2;
+    int32_t scale;
+
+    tx = (a->vx + (b->vx >> 1) + c->vx) >> 1;
+    ty = (a->vy + (b->vy >> 1) + c->vy) >> 1;
+    tz = (a->vz + (b->vz >> 1) + c->vz) >> 1;
+    shard->pos[0] = cx = (a->vx + (b->vx >> 1) + tx) >> 1;
+    shard->pos[1] = cy = (a->vy + (b->vy >> 1) + ty) >> 1;
+    shard->pos[2] = cz = (a->vz + (b->vz >> 1) + tz) >> 1;
+    x0 = a->vx - cx;
+    y0 = a->vy - cy;
+    z0 = a->vz - cz;
+    x1 = x0 + b->vx;
+    y1 = y0 + b->vy;
+    z1 = z0 + b->vz;
+    scale = (sfPbgRand() & 0xF) + 8;
+    x2 = (tx - cx) * scale >> 3;
+    y2 = (ty - cy) * scale >> 3;
+    z2 = (tz - cz) * scale >> 3;
+    if (plane == 3) {
+        if (textured) {
+            sfPbgTexture(shard->poly, cx + x0, cy + y0, cx + x1, cy + y1, cx + x2, cy + y2);
+        }
+        shard->corner[0][0] = sfPbgAtan2(y0, x0);
+        shard->corner[0][1] = sfPbgSqrt(y0 * y0 + x0 * x0);
+        shard->corner[0][2] = z0;
+        shard->corner[1][0] = sfPbgAtan2(y1, x1);
+        shard->corner[1][1] = sfPbgSqrt(y1 * y1 + x1 * x1);
+        shard->corner[1][2] = z1;
+        shard->corner[2][0] = sfPbgAtan2(y2, x2);
+        shard->corner[2][1] = sfPbgSqrt(y2 * y2 + x2 * x2);
+        shard->corner[2][2] = z2;
+    } else if (plane == 6) {
+        if (textured) {
+            sfPbgTexture(shard->poly, cz + z0, cy + y0, cz + z1, cy + y1, cz + z2, cy + y2);
+        }
+        shard->corner[0][0] = sfPbgAtan2(y0, z0);
+        shard->corner[0][1] = sfPbgSqrt(y0 * y0 + z0 * z0);
+        shard->corner[0][2] = x0;
+        shard->corner[1][0] = sfPbgAtan2(y1, z1);
+        shard->corner[1][1] = sfPbgSqrt(y1 * y1 + z1 * z1);
+        shard->corner[1][2] = x1;
+        shard->corner[2][0] = sfPbgAtan2(y2, z2);
+        shard->corner[2][1] = sfPbgSqrt(y2 * y2 + z2 * z2);
+        shard->corner[2][2] = x2;
+    }
+    shard->spin = 0;
+}
+#endif
+
+/* 0x8009498C: sub_8009498C (placeholder name kept because CollisionGobjBasicUpdate_Human binds it by this name; the prototype SIPHON.MAP names the counterpart ShadowCalculateProjectionMatrix (shadow.c)). Shadow projection matrix: projects the X and Z unit axes (scaled down by 32) onto the ground plane through the given normal along Y, scales them back up, clamps each to length 0x7E66 when a component is out of range, and writes the X/Y/Z axes and a zero translation into the output matrix. Returns whether both projections succeeded. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+uint8_t sub_8009498C(void *normalArg, void *outArg)
+{
+    typedef struct SfScpVec { int32_t vx, vy, vz, pad; } SfScpVec;
+    typedef struct SfScpPlane { SfScpVec point; SfScpVec normal; } SfScpPlane;
+    typedef struct SfScpMatrix { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfScpMatrix;
+    extern const SfScpVec sfScpAxisY __asm__("D_80013554");
+    extern const SfScpVec sfScpAxisX __asm__("D_80013564");
+    extern const SfScpVec sfScpAxisZ __asm__("D_80013574");
+    extern const SfScpVec sfScpOrigin __asm__("D_80013584");
+    extern const SfScpPlane sfScpGround __asm__("D_80013594");
+    extern void EGSGeometryINT_PointProjectOnPlaneAlongY(SfScpVec *, SfScpPlane *, uint8_t *, int32_t *);
+    SfScpVec *normal = normalArg;
+    SfScpMatrix *out = outArg;
+    SfScpVec ax = sfScpAxisX;
+    SfScpVec ay = sfScpAxisY;
+    SfScpVec az = sfScpAxisZ;
+    SfScpVec t = sfScpOrigin;
+    SfScpPlane plane;
+    uint8_t ok;
+    int32_t y0;
+    int32_t y1;
+
+    ax.vx /= 32;
+    ax.vy /= 32;
+    ax.vz /= 32;
+    plane = sfScpGround;
+    plane.normal = *normal;
+    EGSGeometryINT_PointProjectOnPlaneAlongY(&ax, &plane, &ok, &y0);
+    ax.vx = ax.vx;
+    ax.vy = y0;
+    ax.vz = ax.vz;
+    ax.vx <<= 5;
+    ax.vy <<= 5;
+    ax.vz <<= 5;
+    if (ok) {
+        az.vx /= 32;
+        az.vy /= 32;
+        az.vz /= 32;
+        plane = sfScpGround;
+        plane.normal = *normal;
+        EGSGeometryINT_PointProjectOnPlaneAlongY(&az, &plane, &ok, &y1);
+        az.vx = az.vx;
+        az.vy = y1;
+        az.vz = az.vz;
+        az.vx <<= 5;
+        az.vy <<= 5;
+        az.vz <<= 5;
+        if (ok) {
+            if (ax.vx < -0x7E66 || ax.vx > 0x7E66 || ax.vy < -0x7E66 || ax.vy > 0x7E66 || ax.vz < -0x7E66 || ax.vz > 0x7E66) {
+                EGSMathFIX_VectorScaleToLength(&ax.vx, 0x7E66, &ax.vx);
+            }
+            if (az.vx < -0x7E66 || az.vx > 0x7E66 || az.vy < -0x7E66 || az.vy > 0x7E66 || az.vz < -0x7E66 || az.vz > 0x7E66) {
+                EGSMathFIX_VectorScaleToLength(&az.vx, 0x7E66, &az.vx);
+            }
+            ((SfScpMatrix *)outArg)->m[0][0] = ax.vx;
+            ((SfScpMatrix *)outArg)->m[1][0] = ax.vy;
+            ((SfScpMatrix *)outArg)->m[2][0] = ax.vz;
+            ((SfScpMatrix *)outArg)->m[0][1] = ay.vx;
+            ((SfScpMatrix *)outArg)->m[1][1] = ay.vy;
+            ((SfScpMatrix *)outArg)->m[2][1] = ay.vz;
+            ((SfScpMatrix *)outArg)->m[0][2] = az.vx;
+            ((SfScpMatrix *)outArg)->m[1][2] = az.vy;
+            ((SfScpMatrix *)outArg)->m[2][2] = az.vz;
+            ((SfScpMatrix *)outArg)->t[0] = t.vx;
+            ((SfScpMatrix *)outArg)->t[1] = t.vy;
+            ((SfScpMatrix *)outArg)->t[2] = t.vz;
+        }
+    }
+    return ok;
+}
+#endif

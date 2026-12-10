@@ -1176,6 +1176,17 @@ int32_t SfAnimateGobjRecoilSlot(void * a0, uint8_t * a1)
     args[1] = (uint32_t)(uintptr_t)a1;
     return (int32_t)(uintptr_t)sf_draft_call(0x8007E6CCu, 2u, args);
 }
+void FriendlyInit(void)
+{
+    (void)sf_draft_call(0x80087B10u, 0u, 0);
+}
+void SfCASNotify_80029924(void * a0, void * a1)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    (void)sf_draft_call(0x80029924u, 2u, args);
+}
 void SfCASApply_800297A8(void * a0, void * a1)
 {
     uint32_t args[2];
