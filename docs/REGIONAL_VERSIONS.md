@@ -332,3 +332,13 @@ callback to every additional build. US 1.1 also reproduces all 456 bytes of
 LevelMissionFailed. Japan and PAL have different mission-failure instruction
 sequences and a 40-byte stack frame. Those implementations require further
 reconstruction before they can enter the shared-source reports.
+
+The 588-byte use-message helper at US 0x8008C10C and the 588-byte animated
+character height helper at US 0x80048B0C reproduce all their code in every
+additional build. The empty-text binding begins with a verified zero byte in
+each executable. Its full allocation extent remains unknown and receives no
+Data credit. Each build gains two routines and 1,176 code bytes.
+
+After this transfer US 1.1 has 367 verified routines / 38,392 code bytes,
+Japan has 359 / 36,156, PAL English has 355 / 35,952, and PAL French, German,
+Italian and Spanish each have 354 / 35,856. These are per-build totals.

@@ -1,7 +1,7 @@
 {
  "version": "SCES_019.13_MAIN",
  "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
- "verified_us_commit": "905424ea585d75a42f6139d6c2df920912473d9f",
+ "verified_us_commit": "1458c662f01eda4b069e8bc8dccefaf43cdf87c0",
  "functions": [
   {
    "name": "ReverbOn",
@@ -3589,6 +3589,33 @@
    ],
    "source_path": "src/recovered/demo_map_matches.c",
    "us_address": "0x8001793C"
+  },
+  {
+   "name": "sub_8008C10C",
+   "address": "0x8008C744",
+   "size": 588,
+   "target_sha256": "6925115185daa40f043492a36cb81a8a5e3f9e50aa6a9e46d55e1498906b11c0",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerFlashlight,SfPickupEmptyUseText,SfHalf_80121758"
+   ],
+   "source_path": "src/recovered/demo_map_matches.c",
+   "us_address": "0x8008C10C"
+  },
+  {
+   "name": "sub_80048B0C",
+   "address": "0x80049464",
+   "size": 588,
+   "target_sha256": "17563c22319799d5ae6769e4b7352f7ad752d08435f71c2a5a4447323b952037",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "source_path": "src/recovered/demo_map_matches.c",
+   "us_address": "0x80048B0C"
   }
  ],
  "external_functions": [
@@ -4107,6 +4134,18 @@
   {
    "name": "sub_80017844",
    "address": "0x800180BC"
+  },
+  {
+   "name": "TextAddMarker",
+   "address": "0x80086860"
+  },
+  {
+   "name": "sub_8008B5BC",
+   "address": "0x8008BE38"
+  },
+  {
+   "name": "strlen",
+   "address": "0x800ED574"
   }
  ],
  "global_symbols": [
@@ -5084,8 +5123,35 @@
    "address": "0x801169A1",
    "size": 1,
    "access_width": 1
+  },
+  {
+   "name": "SfUseStringCallback",
+   "address": "0x80116F50",
+   "size": 4
+  },
+  {
+   "name": "SfLockedStringCallback",
+   "address": "0x80116F4C",
+   "size": 4
+  },
+  {
+   "name": "SfHalf_80121758",
+   "address": "0x80122440",
+   "size": 6,
+   "access_width": 2
+  },
+  {
+   "name": "gPlayerFlashlight",
+   "address": "0x80130680",
+   "size": 4
+  },
+  {
+   "name": "SfPickupEmptyUseText",
+   "address": "0x80116F70",
+   "size": 1,
+   "access_width": 1
   }
  ],
- "verified_functions": 352,
- "verified_bytes": 34680
+ "verified_functions": 354,
+ "verified_bytes": 35856
 }

@@ -1,7 +1,7 @@
 {
  "version": "SCUS_942.40_REV1_MAIN",
  "executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
- "verified_us_commit": "905424ea585d75a42f6139d6c2df920912473d9f",
+ "verified_us_commit": "1458c662f01eda4b069e8bc8dccefaf43cdf87c0",
  "functions": [
   {
    "name": "ReverbOn",
@@ -3748,6 +3748,33 @@
    ],
    "us_address": "0x80017970",
    "source_path": "src/recovered/demo_map_matches.c"
+  },
+  {
+   "name": "sub_8008C10C",
+   "address": "0x8008C10C",
+   "size": 588,
+   "target_sha256": "73bd4e22caea571eb898be25b54868fa367bc266a524d1b4f08e87ef5a9f15f4",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerFlashlight,SfPickupEmptyUseText,SfHalf_80121758"
+   ],
+   "us_address": "0x8008C10C",
+   "source_path": "src/recovered/demo_map_matches.c"
+  },
+  {
+   "name": "sub_80048B0C",
+   "address": "0x80048B0C",
+   "size": 588,
+   "target_sha256": "b38bed94638ca582d0e0e9b13de478b3e2d05da1cfa0817b0773f7dfb95340fe",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "us_address": "0x80048B0C",
+   "source_path": "src/recovered/demo_map_matches.c"
   }
  ],
  "external_functions": [
@@ -4370,6 +4397,10 @@
   {
    "name": "SysPlayXA",
    "address": "0x8006C620"
+  },
+  {
+   "name": "sub_8008B5BC",
+   "address": "0x8008B5BC"
   }
  ],
  "global_symbols": [
@@ -5466,8 +5497,35 @@
    "name": "mNextTickAllowMsgMissionFailed",
    "address": "0x801168C0",
    "size": 4
+  },
+  {
+   "name": "SfUseStringCallback",
+   "address": "0x80116390",
+   "size": 4
+  },
+  {
+   "name": "SfLockedStringCallback",
+   "address": "0x8011638C",
+   "size": 4
+  },
+  {
+   "name": "SfHalf_80121758",
+   "address": "0x80121758",
+   "size": 6,
+   "access_width": 2
+  },
+  {
+   "name": "gPlayerFlashlight",
+   "address": "0x8012F9B8",
+   "size": 4
+  },
+  {
+   "name": "SfPickupEmptyUseText",
+   "address": "0x80116380",
+   "size": 1,
+   "access_width": 1
   }
  ],
- "verified_functions": 365,
- "verified_bytes": 37216
+ "verified_functions": 367,
+ "verified_bytes": 38392
 }
