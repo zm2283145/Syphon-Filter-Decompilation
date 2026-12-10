@@ -15348,6 +15348,30 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "MovementGobjUpdatePosition",
+      "address": "0x80048F3C",
+      "size": 1204,
+      "prototype": "0x80049A88",
+      "target_sha256": "e804121b772c99c2af45c0e0687c05fa8fca11202c6524c287aa5c5381640695",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "FriendlyGobjGetReferenceY",
+      "address": "0x80088ACC",
+      "size": 908,
+      "prototype": "0x80087800",
+      "target_sha256": "7149c8ea1d5f5e877a81945c14b44ebeed67a85dc73ed678091a2b48ed736b11",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -16611,11 +16635,6 @@
       "name": "sub_80048B0C",
       "address": "0x80048B0C",
       "status": "AUTHORED name: the prototype calls this routine but SIPHON.MAP has no symbol for it; reference only, no matching credit."
-    },
-    {
-      "name": "MovementGobjUpdatePosition",
-      "address": "0x80048F3C",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
       "name": "TargetAcquire",

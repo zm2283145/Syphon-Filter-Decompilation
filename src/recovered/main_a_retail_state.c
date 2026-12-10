@@ -472,14 +472,6 @@ void sub_80048B0C(uint8_t *gobj)
     args[0] = (uint32_t)(uintptr_t)gobj;
     (void)sf_draft_call(0x80048B0Cu, 1u, args);
 }
-int32_t MovementGobjUpdatePosition(uint8_t *gobj, int32_t first, int32_t second)
-{
-    uint32_t args[3];
-    args[0] = (uint32_t)(uintptr_t)gobj;
-    args[1] = (uint32_t)first;
-    args[2] = (uint32_t)second;
-    return (int32_t)sf_draft_call(0x80048F3Cu, 3u, args);
-}
 void SfSysStateApply(int32_t state, int32_t push)
 {
     uint32_t args[2];

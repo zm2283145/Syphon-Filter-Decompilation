@@ -10448,3 +10448,177 @@ uint8_t sub_8001A0A4(void *moveArg)
     return ret;
 }
 #endif
+
+/* 0x80048F3C: MovementGobjUpdatePosition (prototype SIPHON.MAP name (movement.c), at the aligned position). Movement position commit: for translation and/or rotation, copies the pending delta into the current delta, adds the delta (12-bit fixed point, rounded toward zero) to the pending position (rotation components wrapped to -2048..2048), pushes a changed position or rotation to the object's root frame with EGSFrameSetPosition or EGSFrameSetRotationYXZ, then clears the pending delta from the zero template. Returns 1. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t MovementGobjUpdatePosition(uint8_t *gobj, uint8_t translation, uint8_t rotation)
+{
+    typedef struct SfMvVec { int32_t vx, vy, vz, pad; } SfMvVec;
+    typedef struct SfMvAxis {
+        SfMvVec pos;
+        SfMvVec delta;
+        uint8_t pad20[32];
+        SfMvVec nextPos;
+        SfMvVec nextDelta;
+        uint8_t pad60[32];
+    } SfMvAxis;
+    typedef struct SfMvState { SfMvAxis move; SfMvAxis turn; } SfMvState;
+    extern const SfMvVec sfMvZero __asm__("SfVelocityResetTemplate");
+    extern int32_t EGSFrameSetRotationYXZ(void *frame, void *reference, void *angles);
+#define SF_MV (*(SfMvState **)(gobj + 12))
+#define SF_FRAME (*(void **)(*(uint8_t **)(gobj + 8) + 12))
+    SfMvState *mv = SF_MV;
+    SfMvVec delta;
+    SfMvVec pos;
+    SfMvVec zero = sfMvZero;
+
+    if (translation) {
+        pos = mv->move.nextPos;
+        delta = mv->move.nextDelta;
+        mv->move.delta = delta;
+        if (delta.vx != 0 || delta.vy != 0 || delta.vz != 0) {
+            delta.vx = delta.vx < 0 ? -(-delta.vx >> 12) : delta.vx >> 12;
+            delta.vy = delta.vy >= 0 ? delta.vy >> 12 : -(-delta.vy >> 12);
+            delta.vz = delta.vz >= 0 ? delta.vz >> 12 : -(-delta.vz >> 12);
+            pos.vx += delta.vx;
+            pos.vy += delta.vy;
+            pos.vz += delta.vz;
+            mv->move.nextPos = pos;
+        }
+        if (pos.vx != mv->move.pos.vx || pos.vy != mv->move.pos.vy || pos.vz != mv->move.pos.vz) {
+            EGSFrameSetPosition(SF_FRAME, 0, (const SfVector3 *)&pos);
+            mv->move.pos = pos;
+        }
+        mv->move.nextDelta = zero;
+    }
+    if (rotation) {
+        pos = mv->turn.nextPos;
+        delta = mv->turn.nextDelta;
+        mv->turn.delta = delta;
+        if (delta.vx != 0 || delta.vy != 0 || delta.vz != 0) {
+            delta.vx = delta.vx < 0 ? -(-delta.vx >> 12) : delta.vx >> 12;
+            delta.vy = delta.vy >= 0 ? delta.vy >> 12 : -(-delta.vy >> 12);
+            delta.vz = delta.vz >= 0 ? delta.vz >> 12 : -(-delta.vz >> 12);
+            pos.vx += delta.vx;
+            if (pos.vx > 2048) {
+                pos.vx -= 4096;
+            } else if (pos.vx < -2048) {
+                pos.vx += 4096;
+            }
+            pos.vy += delta.vy;
+            if (pos.vy > 2048) {
+                pos.vy -= 4096;
+            } else if (pos.vy < -2048) {
+                pos.vy += 4096;
+            }
+            pos.vz += delta.vz;
+            if (pos.vz > 2048) {
+                pos.vz -= 4096;
+            } else if (pos.vz < -2048) {
+                pos.vz += 4096;
+            }
+            mv->turn.nextPos = pos;
+        }
+        pos = mv->turn.nextPos;
+        if (pos.vx != mv->turn.pos.vx || pos.vy != mv->turn.pos.vy || pos.vz != mv->turn.pos.vz) {
+            EGSFrameSetRotationYXZ(SF_FRAME, 0, &pos);
+            mv->turn.pos = pos;
+        }
+        mv->turn.nextDelta = zero;
+    }
+    return 1;
+#undef SF_MV
+#undef SF_FRAME
+}
+#endif
+
+/* 0x80088ACC: FriendlyGobjGetReferenceY (prototype SIPHON.MAP name (friendly.c), at the aligned position). Friendly reference height: for an object in CAS state 8 returns the negated Y of the ridden target bone (bone 8 or 2, when riding type 1 with the 0x400000 model flag) or of bone 8, less 212; otherwise returns the movement floor Y, or the stored reference Y less 9 (or the position Y less 105) when the object is jumping, climbing, off the floor by more than 64 or riding. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t FriendlyGobjGetReferenceY(uint8_t *gobj, uint8_t useMove)
+{
+    typedef struct SfFrVec { int32_t vx, vy, vz, pad; } SfFrVec;
+    typedef struct SfFrFrame { uint8_t pad00[20]; int32_t t[3]; } SfFrFrame;
+    typedef struct SfFrModel { uint8_t pad00[40]; uint32_t flags; } SfFrModel;
+    typedef struct SfFrAnim {
+        uint8_t pad00[8];
+        uint8_t flags;
+        uint8_t pad09[7];
+        SfFrModel *model;
+        uint8_t pad14[4];
+        SfFrFrame **frames;
+    } SfFrAnim;
+    typedef struct SfFrTarget { uint8_t pad00[60]; int32_t bone; } SfFrTarget;
+    typedef struct SfFrRide { int32_t type; uint8_t pad04[4]; SfFrTarget *target; } SfFrRide;
+    typedef struct SfFrMove {
+        SfFrVec pos;
+        uint8_t pad10[252];
+        SfFrVec ref;
+        uint8_t pad11c[16];
+        int32_t floorY;
+        uint8_t pad130[100];
+        uint32_t flags;
+        uint8_t pad198[8];
+        SfFrRide *ride;
+    } SfFrMove;
+    typedef struct SfFrCas { uint32_t flags; uint8_t pad04[4]; uint8_t active; } SfFrCas;
+    typedef struct SfFrGobj {
+        uint8_t pad00[8];
+        SfFrAnim *anim;
+        SfFrMove *move;
+        SfFrCas *cas;
+        uint8_t pad14[14];
+        uint8_t npcState;
+    } SfFrGobj;
+#define SF_G ((SfFrGobj *)gobj)
+    SfFrVec a;
+    SfFrVec b;
+    SfFrVec c;
+    SfFrRide *ride;
+    SfFrAnim *anim;
+    int32_t floorY;
+
+    ride = 0;
+    if (SF_G != 0 && SF_G->move != 0) {
+        if (SF_G->move->ride != 0) {
+            ride = SF_G->move->ride;
+        }
+    }
+    if (SF_G->cas->active == 8) {
+        if ((uint8_t)(SF_G->npcState - 1) < 2 && ((anim = SF_G->anim)->model->flags & 0x400000) &&
+            !(anim->flags & 0x10) && SF_G->move != 0 && ride != 0 && ride->type == 1 &&
+            ride->target != 0 && (ride->target->bone == 8 || ride->target->bone == 2)) {
+            a.vx = anim->frames[ride->target->bone]->t[0];
+            a.vy = SF_G->anim->frames[ride->target->bone]->t[1];
+            a.vz = SF_G->anim->frames[ride->target->bone]->t[2];
+            a.vy = -a.vy;
+            return a.vy - 212;
+        }
+        b.vx = SF_G->anim->frames[8]->t[0];
+        b.vy = SF_G->anim->frames[8]->t[1];
+        b.vz = SF_G->anim->frames[8]->t[2];
+        b.vy = -b.vy;
+        c.vx = SF_G->anim->frames[8]->t[0];
+        c.vy = SF_G->anim->frames[8]->t[1];
+        c.vz = SF_G->anim->frames[8]->t[2];
+        c.vy = -c.vy;
+        if (b.vy < c.vy) {
+            return c.vy - 212;
+        }
+        return b.vy - 212;
+    }
+    floorY = SF_G->move->floorY;
+    a = SF_G->move->ref;
+    a.vy -= 9;
+    if ((SF_G->cas->flags & 0x9000) || SF_G->cas->active == 4 || SF_G->cas->active == 10 ||
+        (SF_G->cas->flags & 0x800000) || (SF_G->move->flags & 0x100) ||
+        floorY == (int32_t)0x80000001 || a.vy - floorY > 64 || (ride != 0 && ride->type == 1)) {
+        if (useMove) {
+            return a.vy;
+        }
+        b = SF_G->move->pos;
+        return b.vy - 105;
+    }
+    return floorY;
+#undef SF_G
+}
+#endif

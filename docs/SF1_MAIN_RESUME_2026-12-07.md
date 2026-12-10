@@ -7,8 +7,8 @@ hints, and no `volatile` on ordinary variables.
 
 ## Last published state
 
-- Last matching batch: round 39 (see "Resumed rounds"). Batch 29 was 270214a.
-- MAIN exact code: 408,452 / 817,844 B.
+- Last matching batch: round 40 (see "Resumed rounds"). Batch 29 was 270214a.
+- MAIN exact code: 410,564 / 817,844 B.
 - Batch integration appends to `src/recovered/demo_map_matches.c`. Routines that used
   MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation
   credit it in their comments and commit messages.
@@ -96,6 +96,12 @@ hints, and no `volatile` on ordinary variables.
 - EGSDisplayHAnimate is exact only when the body uses the object parameter through a cast
   (a scoped SF_HA_OBJ macro), not a typed local copy; the copy moves `li $7,32767` ahead of
   the `$21` parameter move (445/448 words).
+- Round 40 added MovementGobjUpdatePosition and FriendlyGobjGetReferenceY (prototype
+  movement.c and friendly.c names; 2 routines, 2,112 B). MAIN exact code is 410,564 / 817,844 B.
+- MovementGobjUpdatePosition's fixed-point-to-int conversions differ in polarity: the X term is
+  written `x < 0 ? -(-x >> 12) : x >> 12` and Y/Z as `x >= 0 ? ... : ...`; the zero vector is the
+  0x80011F30 template. Its host stand-in moved to tools/host_compat/main_b_calls.c.
+- FriendlyGobjGetReferenceY uses -212 in retail, where the prototype used -0xD0.
 - The probe harness keeps only the function text, so file-scope macros vanish; expand them
   into the body (sub_8001A0A4's spring copies) or define them inside the function.
 
@@ -121,6 +127,13 @@ hints, and no `volatile` on ordinary variables.
 - TerrainStreamCallback: retail reloads `-1` on every loop iteration; our build and the prototype
   hoist it.
 - sub_8001A7AC: retail frame is 16 B, against our 8 B.
+- 0x80050AB0 (620 B, prototype ParticleFireWaveDeath): best 142/155 after about 65 statement
+  orders of the view-matrix copy. Retail reuses $6 for the last matrix-pointer reload while the
+  floor value stays live in $2, and it places the `pos.vx` add earlier.
+- ParticleUpdateMovement 0x80054FBC (732 B, needs `--absolute-externs=gameObjectsInfo` and the
+  16-B wind vector at 0x8012FA20): best 181/183. Retail schedules the `sra` of the halved
+  random term before the `lw` of vel.vx; the prototype C reaches it only with an empty loop
+  barrier, which is a forcing construct.
 - sub_8003F4B0: aspsx's `.comm` rule. The original interface.c defines mTargetCursorPosition at
   file scope, so this needs file-scope definition support plus a bss ownership decision.
 - Older register-allocation-only residuals:
@@ -150,3 +163,7 @@ These need shared-header edits, so they were held back from the per-round batche
 - SysPostMessage takes a `uint8_t` first parameter.
 - An access view for D_80102ADC.
 - The SfGameCameraModeConfigure signature.
+- GetVoiceVolume (0x800C31E8, 648 B) takes an `int16_t program` second parameter. Its C
+  (prototype snddrv.c, UnfilteredSyphon draft) is exact under `-G8 --dont-force-G0 --expand-div`
+  with that signature. The current `int32_t` declaration gives 652 B. Recheck the callers in
+  sound_b.c and counterpart_matches.c after the edit.

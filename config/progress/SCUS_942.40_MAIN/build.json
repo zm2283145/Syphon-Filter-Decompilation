@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "62102bba6835c7d6292c119c1d4680ffb9bc45171f2f5ce5a870c8d229e8e317",
+  "source_digest": "048f04f98404aa6115155af947ca7d70591915df425f9f9bd050160661704f20",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -21831,12 +21831,42 @@
       "compiled_size": 1800,
       "compiled_sha256": "52a9035d5e1c8936705eca274781e7c347e79e98e12928b81894e32eec4dcb11",
       "exact": true
+    },
+    {
+      "name": "MovementGobjUpdatePosition",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80048F3C",
+      "target_size": 1204,
+      "compiled_size": 1204,
+      "compiled_sha256": "e804121b772c99c2af45c0e0687c05fa8fca11202c6524c287aa5c5381640695",
+      "exact": true
+    },
+    {
+      "name": "FriendlyGobjGetReferenceY",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80088ACC",
+      "target_size": 908,
+      "compiled_size": 908,
+      "compiled_sha256": "7149c8ea1d5f5e877a81945c14b44ebeed67a85dc73ed678091a2b48ed736b11",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "62102bba6835c7d6292c119c1d4680ffb9bc45171f2f5ce5a870c8d229e8e317",
+    "source_digest": "048f04f98404aa6115155af947ca7d70591915df425f9f9bd050160661704f20",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
