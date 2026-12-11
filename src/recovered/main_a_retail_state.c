@@ -446,15 +446,6 @@ void TerrainStreamCallback(uint8_t *request)
     args[0] = (uint32_t)(uintptr_t)request;
     (void)sf_draft_call(0x80080758u, 1u, args);
 }
-void JoystickGobjTeleport(void *gobj, int32_t *position, void *orientation, int32_t flags)
-{
-    uint32_t args[4];
-    args[0] = (uint32_t)(uintptr_t)gobj;
-    args[1] = (uint32_t)(uintptr_t)position;
-    args[2] = (uint32_t)(uintptr_t)orientation;
-    args[3] = (uint32_t)flags;
-    (void)sf_draft_call(0x80039600u, 4u, args);
-}
 void TerrainUpdateActivation(int32_t flag)
 {
     uint32_t args[1];

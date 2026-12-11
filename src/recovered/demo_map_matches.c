@@ -17791,4 +17791,18 @@ void CollisionGobjReleaseModeGrabCAS(int16_t id, int32_t message)
     (void)message;
     sub_8006EC64(*(uint8_t **)((uint8_t *)&gameObjectsInfo[id] + 52), 0);
 }
+
+/* Retail 0x80039600, prototype MAP 0x80039CD4. */
+void JoystickGobjTeleport(void *gobj, int32_t *position, void *orientation, int32_t flags)
+{
+    extern int32_t gCASJoystickGobjID;
+    extern void MovementGobjTeleport(uint8_t *gobj, void *position, void *direction, int32_t roll);
+    extern void JoystickDirInputDeactivate(uint32_t value, int8_t flag);
+
+    if (gobj == *(void **)((uint8_t *)&gameObjectsInfo[gCASJoystickGobjID] + 52)) {
+        MovementGobjTeleport(gobj, position, orientation, flags);
+        GameCameraRequestGetBehind();
+        JoystickDirInputDeactivate(5, 0);
+    }
+}
 #endif
