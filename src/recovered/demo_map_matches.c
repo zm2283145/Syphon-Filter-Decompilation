@@ -17939,4 +17939,38 @@ uint8_t sub_8006EB60(uint8_t *object, void *probe_arg)
     return result;
 #undef SF_PROBE_MODE
 }
+
+/* Retail 0x8008BFEC: compacts the pending pickup table after removing a slot. */
+void sub_8008BFEC(int32_t index)
+{
+    typedef struct {
+        int16_t object_id;
+        uint8_t armor;
+        uint8_t weapon;
+        int16_t amount;
+        int16_t show_message;
+    } SfPickupSlot;
+    extern SfPickupSlot SfHalf_80121738[];
+    extern int32_t SfWord_80116840;
+    int32_t last;
+
+    if (index < --SfWord_80116840) {
+        int32_t next = index + 1;
+        do {
+            SfHalf_80121738[index].object_id = SfHalf_80121738[next].object_id;
+            SfHalf_80121738[index].armor = SfHalf_80121738[next].armor;
+            SfHalf_80121738[index].weapon = SfHalf_80121738[next].weapon;
+            SfHalf_80121738[index].amount = SfHalf_80121738[next].amount;
+            SfHalf_80121738[index].show_message = SfHalf_80121738[next].show_message;
+            ++index;
+            ++next;
+        } while (index < SfWord_80116840);
+    }
+    last = SfWord_80116840;
+    SfHalf_80121738[last].armor = 0;
+    SfHalf_80121738[last].object_id = -1;
+    SfHalf_80121738[SfWord_80116840].weapon = 0;
+    SfHalf_80121738[SfWord_80116840].amount = 0;
+    SfHalf_80121738[SfWord_80116840].show_message = 0;
+}
 #endif

@@ -280,7 +280,6 @@ hints, and no `volatile` on ordinary variables.
 - Older register-allocation-only residuals:
   - sub_800E1C18
   - sub_8006CB74
-  - sub_8008BFEC
 - EGSDebugAssert needs an authored-ASM scope.
 - sub_80066A74 (148 B, ends at 0x80066B08): retail NPCCopDamagedCallback without the XA call.
   Retail loads the gameObjectsInfo base before scaling the index. The best natural C reaches 30/37
@@ -365,6 +364,8 @@ Check `origin/main` and the claims folder before taking any of these.
 - Round 95 adds sub_8006EC64 (224 B), the grab-mode installer used by both round 92 wrappers. It changes mode only after validating the object and installing or removing the probe. Installing from outside mode 1 saves the previous mode; removing from mode 1 restores it. Block-local mode views in the two paths reproduce retail. The called helper at 0x8006EB60 is address-only; no Data or regional changes. MAIN 474,964.
 
 - Round 96 adds sub_8006EB60 (260 B), the probe attachment helper. It rejects slots outside 0 through 14, copies active state and two four-word vectors only when replacing the same slot, and clears the installed pointer for an invalid slot or null probe. The two vector assignments preserve retail's four-load/four-store copies without scratch padding. No Data or regional changes. MAIN 475,224.
+
+- Round 97 adds sub_8008BFEC (288 B), which decrements the pending pickup count, shifts later records field by field, and clears the new tail. A guarded do-while reproduces the source-index register and capturing the tail for the first two fields preserves retail's reloads. The PS1 caller uses one argument without changing its exact bytes; the host shim retains its existing interface. No Data or regional changes. MAIN 475,512.
 
 ## Deferred header batch (do once, at a session end)
 

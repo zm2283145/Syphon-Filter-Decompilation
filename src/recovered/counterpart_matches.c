@@ -474,7 +474,11 @@ void PickupRemoveUseMsg(int16_t id)
     extern uint32_t gameObjectsModelInfoWords[];
     extern void TextRemoveString(int32_t message);
     extern void sub_8008BF10(int32_t index);
+#ifdef SF_PS1_MATCHING
+    extern void sub_8008BFEC(int32_t index);
+#else
     extern void sub_8008BFEC(int32_t index, int16_t id);
+#endif
     int32_t i;
     int16_t kind;
 
@@ -495,7 +499,11 @@ void PickupRemoveUseMsg(int16_t id)
     if (kind == 79 || kind == 80 || kind == 44) {
         for (i = 0; i < SfWord_80116840; i++) {
             if (id == SfHalf_80121738[i].ref_id) {
+#ifdef SF_PS1_MATCHING
+                sub_8008BFEC(i);
+#else
                 sub_8008BFEC(i, id);
+#endif
                 break;
             }
         }
