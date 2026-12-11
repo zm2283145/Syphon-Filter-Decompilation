@@ -311,6 +311,78 @@ void ContinueXA(void)
         iXAPlayAt(6, gXAPos);
 }
 
+#ifdef SF_PS1_MATCHING
+/* US retail 0x800C6298: the XA CD-ready callback installed by PrepareXA. */
+void SfXAReadyCallback(int32_t status)
+{
+    extern uint32_t gEndOfMemory;
+    extern int32_t SfWord_80116434;
+    extern int32_t SfWord_8011643C;
+    extern int32_t SfWord_8011687C;
+    extern int32_t SfXAStartPosition;
+    extern int32_t SfXAChannel;
+    extern int16_t SfXASectorHeader_80122388[];
+    extern const char SfXAQueueWarning_8001388C[];
+    extern int32_t sfXACanStartRequest(int32_t position, int16_t channel, int32_t argument)
+        __asm__("CanIHaveTheCDPlease");
+    extern int32_t CdGetSector(void *out, int32_t words);
+    extern int32_t printf(const char *fmt, ...);
+    uint8_t params[2];
+
+    if (status == 1) {
+        if (gXAPlaying) {
+            gXAPos += 32;
+            if ((uint32_t)gXAPos > (uint32_t)SfWord_8011687C) {
+                uint32_t limit = gEndOfMemory & 0xffffff;
+                uint32_t address = (uint32_t)(uintptr_t)SfWord_80116870 & 0xffffff;
+                if (address <= 0xffff || address > limit || ((uintptr_t)SfWord_80116870 & 3)) {
+                    printf(SfXAQueueWarning_8001388C);
+                    SfWord_80116870 = SfRecords_80122328;
+                }
+                if (SfWord_80116870->word0) {
+                    if (!sfXACanStartRequest(SfWord_80116870->word0,
+                                             (int16_t)SfWord_80116870->word4,
+                                             SfWord_80116870->word8)) {
+                        sf_stream_cd_control(9, 0);
+                        gXAPlaying = 0;
+                        sub_800C6264();
+                    } else {
+                        SfRecord12 *request = SfWord_80116870;
+                        SfWord_8011687C = 64;
+                        SfXAStartPosition = request->word0;
+                        gXAPos = 0;
+                        SfWord_80116434 = 0;
+                        params[0] = 1;
+                        SfXAChannel = params[1] = (uint8_t)request->word4;
+                        sf_stream_cd_control(13, (uint32_t)(uintptr_t)params);
+                        iXAPlayAt(6, SfXAStartPosition);
+                        SfWord_80116870->word0 = 0;
+                        SfWord_80116870++;
+                        if (SfWord_80116870 > &SfRecords_80122328[7])
+                            SfWord_80116870 = SfRecords_80122328;
+                    }
+                } else {
+                    sf_stream_cd_control(9, 0);
+                    gXAPlaying = 0;
+                    SfWord_8011643C = 1;
+                }
+            } else if (!SfWord_80116434) {
+                SfWord_80116434 = status;
+                CdGetSector(SfXASectorHeader_80122388, 16);
+                SfWord_8011687C = SfXASectorHeader_80122388[SfXAChannel];
+            }
+        }
+    } else if (status == 5) {
+        if (++gXAStopFrame >= 6) {
+            sf_stream_cd_control(9, 0);
+            gXAPlaying = 0;
+            sub_800C6264();
+            gXAStopFrame = 0;
+        }
+    }
+}
+#endif
+
 /* PrepareXA / UnprepareXA / PauseXA / StopXA (SIPHON.MAP): XA streaming control. PrepareXA installs the XA CD
  * ready callback (keeping the previous one in oldreadycallback), sets CD mode 0xC8 and resets the XA state;
  * UnprepareXA stops a playing stream and clears the ready callback; PauseXA/StopXA pause the CD (CdlPause) and

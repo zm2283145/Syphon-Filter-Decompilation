@@ -16782,9 +16782,26 @@
         "--dont-force-G0",
         "--absolute-externs=gObjPlayer,gExeTick,SfWord_801162E0"
       ]
+    },
+    {
+      "name": "SfXAReadyCallback",
+      "address": "0x800C6298",
+      "size": 552,
+      "target_sha256": "8b3260f36f3413b9df61bc6329328e4bfa14b9ae9d48b10655e87678bbb6fd76",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gEndOfMemory"
+      ]
     }
   ],
   "external_functions": [
+    {
+      "name": "CdGetSector",
+      "address": "0x800ED99C",
+      "status": "PsyQ entry called by SfXAReadyCallback; reference only, no matching credit."
+    },
     {
       "name": "ScaleMatrix",
       "address": "0x800EB5D4",
@@ -16824,7 +16841,7 @@
     {
       "name": "sub_800C6298",
       "address": "0x800C6298",
-      "status": "unverified dependency",
+      "status": "Existing PrepareXA registration alias of the matched SfXAReadyCallback; no separate matching credit.",
       "identity_evidence": "XA CD ready callback installed by PrepareXA (prototype static 0x800C13B4, no map entry)"
     },
     {
@@ -18827,6 +18844,20 @@
   "global_pointer": "0x80115C68",
   "prototype_global_pointer": "0x8010F600",
   "global_symbols": [
+    {
+      "name": "SfXASectorHeader_80122388",
+      "address": "0x80122388",
+      "size": 64,
+      "access_width": 2,
+      "identity_evidence": "Minimum span for the sixteen words read by CdGetSector for the XA callback. Address view only; no Data credit."
+    },
+    {
+      "name": "SfXAQueueWarning_8001388C",
+      "address": "0x8001388C",
+      "size": 24,
+      "access_width": 1,
+      "identity_evidence": "Terminated diagnostic string passed to printf when the XA queue pointer is invalid. Address view only; no Data credit."
+    },
     {
       "name": "SfMissionFailureMessage_801162EC",
       "address": "0x801162EC",

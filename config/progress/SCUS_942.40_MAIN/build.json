@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "092bcd39186f281f7cc929587332e5c2f114b48f3fedd0daae5e0ffe71f7ebfb",
+  "source_digest": "047694565cff5319c555edbb2a8be5b414c00c50cae1e3822caa537511662e28",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -23684,12 +23684,28 @@
       "compiled_size": 340,
       "compiled_sha256": "59a72fc0aa1800dc5c9b3ae728fc1ae57396f45dc21da8df13a080b23c7a3cde",
       "exact": true
+    },
+    {
+      "name": "SfXAReadyCallback",
+      "source_path": "src/recovered/sound_b.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gEndOfMemory"
+      ],
+      "address": "0x800C6298",
+      "target_size": 552,
+      "compiled_size": 552,
+      "compiled_sha256": "8b3260f36f3413b9df61bc6329328e4bfa14b9ae9d48b10655e87678bbb6fd76",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "092bcd39186f281f7cc929587332e5c2f114b48f3fedd0daae5e0ffe71f7ebfb",
+    "source_digest": "047694565cff5319c555edbb2a8be5b414c00c50cae1e3822caa537511662e28",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
