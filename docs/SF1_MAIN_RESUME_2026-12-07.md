@@ -399,6 +399,8 @@ Check `origin/main` and the claims folder before taking any of these.
 
 - Round 165 adds sub_80090D88 (1,176 B), the pickup object dispatcher. The 41-entry table matches independently; its alignment word and existing Data proof remain unchanged. Message 2 uses the existing INIT overlay PICKUPObjInit entry. MAIN 488,736.
 
+- Round 173 adds iSndCalcVolPan (908 B at 0x8006B90C), the positional volume and pan helper. The camera-relative angle is scaled and shifted unsigned before the negative-angle correction and wrap to 360 degrees. The host forwarding path and existing Data proofs are unchanged. MAIN 489,644.
+
 ## Deferred header batch (do once, at a session end)
 
 These need shared-header edits, so they were held back from the per-round batches:

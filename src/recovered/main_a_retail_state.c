@@ -346,6 +346,115 @@ int32_t EGSMathFIXDiv(int32_t a0, int32_t a1)
     args[1] = (uint32_t)(uintptr_t)a1;
     return (int32_t)(uintptr_t)sf_draft_call(0x800C6D90u, 2u, args);
 }
+/* US 0x8006B90C: attenuates positional sound and computes camera-relative pan. */
+#ifdef SF_PS1_MATCHING
+void sub_8006B90C(int32_t type, int32_t song, int32_t source, int32_t position,
+                  int16_t *outVolume, int16_t *outPan)
+{
+    typedef struct { int32_t x, y, z, pad; } Vec;
+    typedef struct {
+        uint8_t reserved00[20];
+        Vec position;
+    } Frame;
+    typedef struct {
+        uint8_t reserved00[12];
+        Frame *frame;
+    } Anim;
+    typedef struct {
+        uint8_t reserved00[2];
+        int16_t id;
+        uint32_t reserved04;
+        Anim *anim;
+    } Object;
+    typedef struct {
+        uint8_t reserved00[24];
+        Vec position;
+        uint8_t reserved28[36];
+    } ObjectRecord;
+    typedef struct { Frame *frame; } DisplayCamera;
+    typedef struct { DisplayCamera *view; } Camera;
+    extern Camera *soundCamera __asm__("gCamera");
+    extern ObjectRecord *soundRecords __asm__("gameObjectsInfo");
+    extern int16_t currentLevel __asm__("gSysInfo");
+    extern int32_t soundHandles[] __asm__("SfSongHandles");
+    extern int8_t SfByte_80116022;
+    extern int32_t soundVolume(int32_t, int16_t, int32_t) __asm__("GetSoundVol");
+    extern void soundTransform(Vec *, void *, Frame *, Vec *) __asm__("EGSFrameTransformPoint");
+    extern int32_t ratan2(int32_t, int32_t);
+    Object *object = (Object *)(uintptr_t)source;
+    Vec *fallback = (Vec *)(uintptr_t)position;
+    int16_t volume, pan;
+
+    if ((object && object->id != gPlayerOffset) || fallback) {
+        Vec listener, point, relative;
+        int32_t distance, baseVolume, attenuation, angle;
+
+        if (object) {
+            if (!object->anim) {
+                ObjectRecord *record = (ObjectRecord *)((uint32_t)object->id * sizeof(ObjectRecord)
+                                                        + (uintptr_t)soundRecords);
+                point.x = record->position.x;
+                point.y = record->position.y;
+                point.z = record->position.z;
+            } else {
+                point.x = object->anim->frame->position.x;
+                point.y = object->anim->frame->position.y;
+                point.z = object->anim->frame->position.z;
+                point.y = -point.y;
+            }
+        } else {
+            point.x = fallback->x;
+            point.y = fallback->y;
+            point.z = fallback->z;
+        }
+        listener.x = soundCamera->view->frame->position.x;
+        listener.y = soundCamera->view->frame->position.y;
+        listener.z = soundCamera->view->frame->position.z;
+        listener.y = -listener.y;
+        EGSGeometryINT_GetDistancePointToPoint(&listener.x, &point.x, &distance);
+        if (type == 4)
+            baseVolume = 127;
+        else
+            baseVolume = soundVolume(soundHandles[type], (int16_t)song, -1);
+        distance -= 640;
+        if (distance < 0)
+            distance = 0;
+        if ((type == 2 && (uint32_t)(song - 29) < 4 && currentLevel != 18)
+            || (type == 1 && (uint32_t)(song - 38) < 4 && currentLevel == 0)
+            || (type == 0 && song == 11))
+            attenuation = 1600;
+        else if (type == 4)
+            attenuation = 1920;
+        else
+            attenuation = 3840;
+        volume = baseVolume - (int16_t)baseVolume * distance / attenuation;
+        if (volume <= 0) {
+            if (type == 0 && (uint32_t)song < 2)
+                volume = 30;
+            else
+                volume = 0;
+        }
+        soundTransform(&point, 0, soundCamera->view->frame, &relative);
+        angle = ratan2(relative.x, relative.z) * 360;
+        pan = (uint32_t)angle >> 12;
+        if (angle < 0)
+            pan = -(-angle >> 12);
+        if (pan < 0)
+            pan += 360;
+    } else {
+        if (type == 4) {
+            uint8_t rawVolume = SfByte_80116022;
+            pan = -1;
+            volume = (int8_t)rawVolume;
+        } else {
+            volume = -1;
+            pan = -1;
+        }
+    }
+    *outVolume = volume;
+    *outPan = pan;
+}
+#else
 void iSndCalcVolPan(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int16_t * a4, int16_t * a5)
 {
     uint32_t args[6];
@@ -357,6 +466,7 @@ void iSndCalcVolPan(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int16_t * a4
     args[5] = (uint32_t)(uintptr_t)a5;
     (void)sf_draft_call(0x8006B90Cu, 6u, args);
 }
+#endif
 void SetSoundVol(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4)
 {
     uint32_t args[5];

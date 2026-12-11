@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "fff0bfa48aa32f855cbd9f28ca01f2af9010a900c92868c5134fafc7d23fd1fc",
+  "source_digest": "05e530dc5b7ab24845850c6ded94414272867cc534be42918bf315b0db0973c5",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -24043,12 +24043,29 @@
         "exact": true,
         "unowned_alignment_pad": 4
       }
+    },
+    {
+      "name": "sub_8006B90C",
+      "source_path": "src/recovered/main_a_retail_state.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gCamera,gameObjectsInfo,gPlayerOffset,gSysInfo"
+      ],
+      "address": "0x8006B90C",
+      "target_size": 908,
+      "compiled_size": 908,
+      "compiled_sha256": "45b19ceda2078adebd2e3f58613bd544d5f269032f85e3eba14c7a973e6b4191",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "fff0bfa48aa32f855cbd9f28ca01f2af9010a900c92868c5134fafc7d23fd1fc",
+    "source_digest": "05e530dc5b7ab24845850c6ded94414272867cc534be42918bf315b0db0973c5",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

@@ -17043,6 +17043,19 @@
           "reason": "The function's 41-entry selector ends after 164 bytes. Leave the existing 168-byte D_80013290 Data proof unchanged."
         }
       }
+    },
+    {
+      "name": "sub_8006B90C",
+      "address": "0x8006B90C",
+      "size": 908,
+      "target_sha256": "45b19ceda2078adebd2e3f58613bd544d5f269032f85e3eba14c7a973e6b4191",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gCamera,gameObjectsInfo,gPlayerOffset,gSysInfo"
+      ]
     }
   ],
   "external_functions": [
