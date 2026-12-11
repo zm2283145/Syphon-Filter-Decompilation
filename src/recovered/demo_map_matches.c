@@ -3559,7 +3559,7 @@ void GLASSObjDispatch(void *message)
     extern int32_t CobjAddBulletCollisionBoxGobj(void *gobj, uint8_t kind, int32_t box, uint8_t enabled);
     extern int32_t CobjRemoveBulletCollisionBoxGobj(void *gobj);
     extern void DamageGOBJ(int16_t from, int16_t by, int16_t to, int16_t amount, int16_t type);
-    extern void sub_8006AE14(int32_t from, SfGlassVec *pos, int32_t arg);
+    extern void sub_8006AE14(int32_t from, void *pos, uint8_t arg);
     extern void SfOvlEntry_8014F818(SfGlassObj *obj, int32_t type);
 #define msg ((SfGlassMsg *)message)
     SfGlassObj *obj = sfGlassInfos[msg->to].runtime;
@@ -14074,7 +14074,7 @@ void SniperShoot(void)
     extern void sfSsGrenade(int32_t id, SfSsVec *at) __asm__("ParticleGrenadeLauncher");
     extern void sfSsTracer(void *gobj, SfSsVec *at, int32_t mode) __asm__("ParticleTracer");
     extern void sfSsExplode(int32_t id, SfSsVec *at, int32_t mode) __asm__("DamageExplosion");
-    extern void sfSsGas(int32_t id, SfSsVec *at, int32_t mode) __asm__("sub_8006AE14");
+    extern void sfSsGas(int32_t id, void *at, uint8_t mode) __asm__("sub_8006AE14");
     extern void sfSsHitWall(int32_t id, SfSsVec *at, SfSsVec *normal, int32_t color) __asm__("ParticleHitWall");
     extern void sfSsSound(int32_t kind, int32_t id, void *move, int32_t range) __asm__("NPCSoundGobj");
     extern void sfSsDistance(SfSsVec *a, SfSsVec *b, int32_t *out) __asm__("EGSGeometry_GetFuzzyDistancePoint2Point");
@@ -17972,5 +17972,92 @@ void sub_8008BFEC(int32_t index)
     SfHalf_80121738[SfWord_80116840].weapon = 0;
     SfHalf_80121738[SfWord_80116840].amount = 0;
     SfHalf_80121738[SfWord_80116840].show_message = 0;
+}
+
+/* Retail 0x8006ACEC: advances the timed gas effect and clears its flag at expiry. */
+void sub_8006ACEC(void *argument)
+{
+    typedef struct {
+        int32_t position[4];
+        int32_t object_id;
+        uint32_t remaining;
+        uint8_t variant;
+    } SfTimedEffect;
+    extern uint32_t SfEffectConfig_8010C618;
+    extern int32_t gPlayerOffset;
+    extern uint8_t npcGrenadeLandedCheck;
+    extern int32_t rand(void);
+    extern int32_t sfEffectRadius(int32_t id, void *position, int32_t damage,
+                                  int32_t inner, int32_t outer, int32_t kind,
+                                  int32_t self) __asm__("DamageRadius");
+    extern void SysExeTickQueueTimer(void *callback, int32_t delay, int32_t data);
+    SfTimedEffect *effect = argument;
+
+    if (effect->remaining != 0) {
+        int32_t radius = 384 - (((200 - effect->remaining) * 3) >> 1);
+        uint32_t delay;
+        sfEffectRadius((int16_t)effect->object_id, effect, (SfEffectConfig_8010C618 >> 6) & 0x3ff,
+                       radius, radius, 18, 1);
+        delay = rand() % 3 + 2;
+        if (effect->remaining >= delay) {
+            effect->remaining -= delay;
+        } else {
+            delay = effect->remaining;
+            effect->remaining = 0;
+        }
+        SysExeTickQueueTimer((void *)sub_8006ACEC, delay, (int32_t)(uintptr_t)effect);
+    } else if (effect->variant) {
+        int32_t id = effect->object_id;
+        int32_t player = gPlayerOffset;
+        uint8_t flags = npcGrenadeLandedCheck;
+        npcGrenadeLandedCheck = id == player ? flags & ~1 : flags & ~2;
+    }
+}
+
+/* Retail 0x8006AE14: starts the gas effect and schedules its first tick. */
+void sub_8006AE14(int32_t object_id, void *position, uint8_t variant)
+{
+    typedef struct {
+        int32_t x, y, z, w;
+    } SfEffectVector;
+    typedef struct {
+        SfEffectVector position;
+        int32_t object_id;
+        uint32_t remaining;
+        uint8_t variant;
+    } SfTimedEffect;
+    extern const SfEffectVector SfEffectTemplate_800120B4;
+    extern SfTimedEffect SfEffectState_8011E880;
+    extern uint32_t SfEffectConfig_8010C618;
+    extern int32_t sfEffectRadius(int32_t id, void *position, int32_t damage,
+                                  int32_t inner, int32_t outer, int32_t kind,
+                                  int32_t self) __asm__("DamageRadius");
+    extern int16_t sfEffectSong(int32_t type, int32_t song, int32_t source,
+                                 int32_t position) __asm__("SysPlaySong");
+    extern void NPCSoundGobj(int32_t type, int32_t id, void *position, int32_t value);
+    extern uint8_t *sfEffectExplosion(int32_t id, void *position, int32_t vector,
+                                       int32_t size, int32_t big) __asm__("ParticleExplosion");
+    extern uint8_t *sfEffectFire(int32_t owner, void *position, int32_t radius,
+                                  int32_t color, int32_t red, int32_t green,
+                                  int32_t blue) __asm__("sub_8004FBA0");
+    extern void SysExeTickQueueTimer(void *callback, int32_t delay, int32_t data);
+    extern void sub_8006ACEC(void *argument);
+    SfEffectVector initial;
+    SfEffectVector *location = position;
+
+    initial = SfEffectTemplate_800120B4;
+    sfEffectRadius((int16_t)object_id, position, (SfEffectConfig_8010C618 >> 6) & 0x3ff,
+                   384, 384, 18, 1);
+    sfEffectSong(1, 29, 0, (int32_t)(uintptr_t)position);
+    NPCSoundGobj(1, object_id, position, 960);
+    sfEffectExplosion(-1, position, (int32_t)(uintptr_t)&initial, 1024, 0);
+    sfEffectFire(-1, position, 5120, 0x203c5a14, 100, 0, 100);
+    SfEffectState_8011E880.position.x = location->x;
+    SfEffectState_8011E880.position.y = location->y;
+    SfEffectState_8011E880.position.z = location->z;
+    SfEffectState_8011E880.object_id = object_id;
+    SfEffectState_8011E880.remaining = 195;
+    SfEffectState_8011E880.variant = variant;
+    SysExeTickQueueTimer((void *)sub_8006ACEC, 5, (int32_t)(uintptr_t)&SfEffectState_8011E880);
 }
 #endif

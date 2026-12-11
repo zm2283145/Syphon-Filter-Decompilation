@@ -367,6 +367,8 @@ Check `origin/main` and the claims folder before taking any of these.
 
 - Round 97 adds sub_8008BFEC (288 B), which decrements the pending pickup count, shifts later records field by field, and clears the new tail. A guarded do-while reproduces the source-index register and capturing the tail for the first two fields preserves retail's reloads. The PS1 caller uses one argument without changing its exact bytes; the host shim retains its existing interface. No Data or regional changes. MAIN 475,512.
 
+- Round 98 adds the timed gas-effect starter sub_8006AE14 (352 B) and its tick sub_8006ACEC (296 B). The starter keeps the byte-wide variant and a local copy of the four-word particle template. The tick caps each reschedule delay to the remaining duration and merges its flag-clear paths into one write. Three authored views bind existing addresses; no Data or regional credit changes. MAIN 476,160.
+
 ## Deferred header batch (do once, at a session end)
 
 These need shared-header edits, so they were held back from the per-round batches:
