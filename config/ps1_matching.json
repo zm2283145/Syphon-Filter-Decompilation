@@ -16822,6 +16822,23 @@
           "reason": "Only the 41 dispatch entries belong to this function. The existing D_80011020 Data record remains unchanged."
         }
       }
+    },
+    {
+      "name": "sub_8008DE28",
+      "address": "0x8008DE28",
+      "size": 1028,
+      "target_sha256": "35b4cff66f83bf9a57c9838fea453f563ac7a0339e6df48629ce436c4c4631be",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerOffset,gSysInfo,gObjectMovieDoneCallback,SfInitComputerObject_8014EE38"
+      ],
+      "rodata": {
+        "address": "0x80012E00",
+        "size": 176,
+        "target_sha256": "8f404c9ad0adc3c2d0de41d5b26889c98c214b509a461f236bfb8e0ffb9d8cf0"
+      }
     }
   ],
   "external_functions": [
@@ -18872,6 +18889,12 @@
   "global_pointer": "0x80115C68",
   "prototype_global_pointer": "0x8010F600",
   "global_symbols": [
+    {
+      "name": "SfInitComputerObject_8014EE38",
+      "address": "0x8014EE38",
+      "size": 4,
+      "identity_evidence": "US INIT overlay COMPUTERObjInit entry called by sub_8008DE28 with the object and its class. Authored MAIN address binding only; no Data or overlay code credit."
+    },
     {
       "name": "SfInitFireObject_8014F5CC",
       "address": "0x8014F5CC",

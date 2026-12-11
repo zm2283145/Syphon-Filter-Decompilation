@@ -18562,3 +18562,138 @@ void sub_8002AFF0(void *event)
     }
 }
 #endif
+
+/* US retail 0x8008DE28: dispatches computer-object events. */
+#ifdef SF_PS1_MATCHING
+void sub_8008DE28(void *event_ptr)
+{
+    typedef struct {
+        uint16_t id;
+        uint16_t pad02;
+        int32_t source;
+        int32_t object;
+        uint32_t *saved_flags;
+    } SfComputerEvent;
+    typedef struct {
+        uint8_t flags;
+        uint8_t pad01;
+        int16_t id;
+        uint8_t pad04[4];
+        uint8_t *runtime;
+        uint8_t pad0c[12];
+        uint8_t *health;
+    } SfComputerObject;
+    typedef struct {
+        int32_t model;
+        uint8_t pad04[48];
+        SfComputerObject *object;
+        uint8_t pad38[20];
+    } SfComputerLevelObject;
+    typedef struct {
+        int16_t class_id;
+        uint8_t pad02[18];
+    } SfComputerModel;
+    extern SfComputerLevelObject *sfComputerObjects __asm__("gameObjectsInfo");
+    extern SfComputerModel *sfComputerModels __asm__("gameObjectsModelInfo");
+    extern int16_t gSysInfo;
+    extern uint8_t (*sfComputerBomb)(int16_t) __asm__("SfBombCallback");
+    extern char *(*sfComputerLockedText)(int16_t) __asm__("SfLockedStringCallback");
+    extern void (*sfComputerMovieDone)(int16_t) __asm__("gObjectMovieDoneCallback");
+    extern void PickupRemoveUseMsg(int16_t);
+    extern void sfComputerDestroy(void *, int32_t) __asm__("ObjectElectronicDestruction");
+    extern int32_t sub_8008BEA0(int16_t);
+    extern int32_t rand(void);
+    extern int16_t SysPlaySong(int32_t, int32_t, int32_t, int32_t);
+    extern void UseObject(int16_t);
+    extern uint16_t TextStatusMessage(char *, int32_t);
+    extern void SfInitComputerObject_8014EE38(void *, int32_t);
+    SfComputerEvent *event = event_ptr;
+    SfComputerObject *obj = sfComputerObjects[event->object].object;
+    int32_t class_id = obj->id == 666 ? 666 :
+        sfComputerModels[sfComputerObjects[obj->id].model].class_id;
+
+    switch (event->id) {
+    case 6:
+        obj->flags |= 0x40;
+        CobjAddBulletCollisionBoxGobj(obj, 1, 0, 0);
+        if (!(obj->flags & 1))
+            CobjAddCollisionBoxGobj((SfCollisionBoxOwner12 *)obj, 1, 0, 1, 1);
+        break;
+    case 5:
+        obj->flags &= ~0x40;
+        CobjRemoveBulletCollisionBoxGobj(obj);
+        if (!(obj->flags & 1))
+            CobjRemoveCollisionBoxGobj((SfCollisionBoxOwner12 *)obj);
+        break;
+    case 18:
+        if (!(*(uint32_t *)obj & 0xa0)) {
+            PickupAddUseMsg(obj->id, 1);
+            if (!(obj->flags & 8))
+                SysPostMessage(21, 4, obj->id, gPlayerOffset, 0, 0, 0, 0);
+        }
+        break;
+    case 19:
+        if (!(obj->flags & 0x20))
+            goto remove_pickup;
+        break;
+    case 41:
+        *event->saved_flags = obj->flags;
+        break;
+    case 42:
+        obj->flags = *event->saved_flags;
+        /* Restored objects still run the health-dependent path. */
+    case 13:
+        if (*(int16_t *)(obj->health + 8) > 0)
+            break;
+        if (!(obj->flags & 0x80)) {
+            obj->flags |= 0x80;
+            sfComputerDestroy(obj, event->source);
+            if (!(uint8_t)sub_8008BEA0(obj->id))
+                break;
+remove_pickup:
+            PickupRemoveUseMsg(obj->id);
+            if (!(obj->flags & 8))
+                SysPostMessage(25, 3, obj->id, gPlayerOffset, 0, 0, 0, 0);
+        } else if (obj->runtime[10] & 8) {
+            EGSAnimShowDetailDef((SfAnimDetail *)obj->runtime);
+        }
+        break;
+    case 20:
+    case 27:
+        if (obj->flags & 0x10)
+            obj->flags &= ~0x10;
+        break;
+    case 21:
+    case 39:
+        if (!(obj->flags & 0x10)) {
+            uint8_t use;
+            if (obj->flags & 0x20)
+                break;
+            if ((obj->flags & 0x80) && gSysInfo == 8)
+                break;
+            obj->flags |= 0x20;
+            use = 1;
+            if (sfComputerBomb)
+                use = sfComputerBomb(obj->id);
+            SysPlaySong(2, rand() & 1 ? 33 : 34, (int32_t)(uintptr_t)obj, 0);
+            if (use == 1)
+                ObjectRefMultiSYSPOSTMSG0(obj->id, 21, 3);
+            UseObject(obj->id);
+        } else if (sfComputerLockedText) {
+            char *message = sfComputerLockedText(obj->id);
+            if (message)
+                TextStatusMessage(message, 0);
+        }
+        break;
+    case 45:
+        if (sfComputerMovieDone && (obj->flags & 0x20))
+            sfComputerMovieDone(obj->id);
+        break;
+    case 2:
+        SfInitComputerObject_8014EE38(obj, class_id);
+        break;
+    default:
+        break;
+    }
+}
+#endif
