@@ -7,8 +7,8 @@ hints, and no `volatile` on ordinary variables.
 
 ## Last published state
 
-- Last matching batch: round 89 (see "Resumed rounds"). Batch 29 was 270214a.
-- MAIN exact code: 473,864 / 817,844 B.
+- Last matching batch: round 90 (see "Resumed rounds"). Batch 29 was 270214a.
+- MAIN exact code: 474,036 / 817,844 B.
 - Batch integration appends to `src/recovered/demo_map_matches.c`. Routines that used
   MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation
   credit it in their comments and commit messages.
@@ -352,6 +352,8 @@ Check `origin/main` and the claims folder before taking any of these.
 - Round 88 adds two adjacent object sound routines, sub_8008E3F0 (300 B) and sub_8008E51C (184 B). They preserve the retail level-8 cue handling and the level-5 selection (27 rather than 19) on the single-cue flag path. Two independent return/prologue boundaries define the complete bodies; 0x8008E5D4 remains unmatched. No original names, Data credit, or regional matches are claimed. MAIN 473,812.
 
 - Round 89 adds sub_800C9714 (40 B), the queued flashlight-off interrupt, and sub_800DDBDC (12 B), the independent assert callback setter. The setter is bounded by its own store/return and the previous routine's return delay slot; EGSDebugPrinter remains held and uncredited. EGSDebugAssert loads the same existing GP-relative word and calls it when nonzero. The flashlight storage binding is address-only; no new Data or regional matches are claimed. The 400-byte chain helper at 0x8008E5D4 remains uncredited: a same-size probe does not reproduce its table reload and register allocation. MAIN 473,864.
+
+- Round 90 adds sub_80040548 (172 B), the weapon-strip selection step. It destroys the old strip, rebuilds around the next weapon for positive direction or the previous weapon otherwise, and places seven groups at y = -80 with 98-pixel spacing. A named centered slot followed by addition in retail operand order matches; a same-size version with the operands reversed misses one instruction. No new Data or regional matches are claimed. MAIN 474,036.
 
 ## Deferred header batch (do once, at a session end)
 

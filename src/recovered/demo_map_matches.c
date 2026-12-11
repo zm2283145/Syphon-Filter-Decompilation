@@ -17705,4 +17705,26 @@ void sub_800DDBDC(void (*callback)(void))
 
     sfAssertCallback = callback;
 }
+
+/* Retail 0x80040548: rebuild the seven-group weapon strip for a selection step. */
+void sub_80040548(int32_t weapon, int32_t direction)
+{
+    extern void sub_800404D0(void);
+    extern int32_t WeaponGetNextID(int32_t weapon);
+    extern int32_t WeaponGetPreviousID(int32_t weapon);
+    extern SfSpriteMulti SfWeaponStripMultis[];
+    SfSpriteMulti *group;
+    int32_t i;
+
+    sub_800404D0();
+    if (direction > 0)
+        weapon = WeaponGetNextID(weapon);
+    else
+        weapon = WeaponGetPreviousID(weapon);
+    sub_80040328(weapon);
+    for (i = 0, group = SfWeaponStripMultis; i < 7; i++, group++) {
+        int32_t strip_slot = i - 3;
+        SpriteSetMultiXY(group, (strip_slot + direction) * 98, -80);
+    }
+}
 #endif
