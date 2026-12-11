@@ -17597,3 +17597,40 @@ void sub_8005653C(int32_t value, int32_t byte)
     SfByte_80116ACE = (uint8_t)byte;
 }
 #endif
+
+/* Retail 0x80040B50: report 0 at the upper limit even when the step stores 13. */
+#ifdef SF_PS1_MATCHING
+uint8_t sub_80040B50(uint8_t up, long *value)
+{
+    if (up) {
+        if (*value >= 13)
+            goto at_limit;
+        ++*value;
+        if (*value < 13)
+            return 1;
+at_limit:
+        return 0;
+    }
+    if (*value < 0)
+        goto at_limit;
+    --*value;
+    return 1;
+}
+
+/* Retail 0x8008E3BC. Both record views cover only the fields accessed here. */
+void sub_8008E3BC(void *object)
+{
+    typedef struct {
+        uint8_t fields[8];
+        uint8_t flags;
+    } Frame;
+    typedef struct {
+        uint8_t flags;
+        uint8_t fields[7];
+        Frame *frame;
+    } Object;
+
+    if (((Object *)object)->flags & 1)
+        ((Object *)object)->frame->flags &= (uint8_t)~8;
+}
+#endif

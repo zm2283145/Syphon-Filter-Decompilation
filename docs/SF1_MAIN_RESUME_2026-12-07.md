@@ -7,8 +7,8 @@ hints, and no `volatile` on ordinary variables.
 
 ## Last published state
 
-- Last matching batch: round 86 (see "Resumed rounds"). Batch 29 was 270214a.
-- MAIN exact code: 473,188 / 817,844 B.
+- Last matching batch: round 87 (see "Resumed rounds"). Batch 29 was 270214a.
+- MAIN exact code: 473,328 / 817,844 B.
 - Batch integration appends to `src/recovered/demo_map_matches.c`. Routines that used
   MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation
   credit it in their comments and commit messages.
@@ -346,6 +346,8 @@ Check `origin/main` and the claims folder before taking any of these.
 - Round 85 adds SysPostMessage (888 B, retail 0x80015364, prototype MAP 0x80015048), compiled as sub_80015364 to preserve the legacy native interface's widened arguments. Original-name linker alias and inventory identity are retained. The complete retail sender-hook, immediate-dispatch, duplicate-filter and queue paths are exact, including byte inputs/halfword fields, the partially initialized 65533 header, unchecked global/level handlers and the retail queued d0 store. Three handler-table access bindings add no Data credit. Native code/headers unchanged. MAIN 473,176.
 
 - Round 86 adds the independent 12-byte setter sub_8005653C immediately after ParticleUpdate. BASEEXT and PARK forward two words to it; the setter ignores the first and stores the low byte of the second in the existing SfByte_80116ACE view. No original name, new Data credit, or regional match is claimed. MAIN 473,188.
+
+- Round 87 adds sub_80040B50 (88 B), the signed interface level step, and sub_8008E3BC (52 B), the guarded child flag clear. The level step stores 13 on the upward 12-to-13 transition but returns 0; downward 0-to-minus-1 returns 1. Direct retail calls and adjacent return/prologue boundaries split the flag clear from a larger unmatched span. The 0x8008E3F0 neighbor remains uncredited. No original names, Data credit, or regional matches are claimed. MAIN 473,328.
 
 ## Deferred header batch (do once, at a session end)
 
