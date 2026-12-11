@@ -17096,6 +17096,18 @@
         "--dont-force-G0",
         "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gNPCLevelAlertFlag,gLevelSpecificNpcID,gLevelSpecificNpcID2,gPlayerOffset"
       ]
+    },
+    {
+      "name": "sub_80031F2C",
+      "address": "0x80031F2C",
+      "size": 1044,
+      "target_sha256": "a9abab12d3bb76071e67af62702f763eeda667f386353b217aca0ae0903ed75f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gCamera,gPlayerOffset,SfByte_80116B7C"
+      ]
     }
   ],
   "external_functions": [
@@ -19122,7 +19134,8 @@
     },
     {
       "name": "sub_80031F2C",
-      "address": "0x80031F2C"
+      "address": "0x80031F2C",
+      "status": "Exact US retail implementation; existing link binding retained."
     },
     {
       "name": "sub_8008CDE4",

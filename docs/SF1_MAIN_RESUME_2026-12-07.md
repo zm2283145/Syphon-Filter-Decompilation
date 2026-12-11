@@ -407,6 +407,8 @@ Check `origin/main` and the claims folder before taking any of these.
 
 - Round 191 adds NPCActivate (1,512 B), which registers the object and applies its level-specific activation behavior. Writing the two special activation flags separately preserves the original instruction sequence. The scratchpad call and the separate NPCDeactivate hold are unchanged. MAIN 493,744.
 
+- Round 192 adds sub_80031F2C (1,044 B), the player target-retention and view-cone check used by TargetAcquire. The full camera matrix and basis are distinct stack locals; narrowing the mode into a local byte preserves the prologue's two saved-register moves. The host draft and the separate sub_80032340 hold are unchanged. MAIN 494,788.
+
 ## Deferred header batch (do once, at a session end)
 
 These need shared-header edits, so they were held back from the per-round batches:
