@@ -1275,6 +1275,14 @@ void SetMasterVolume(int32_t a0, int32_t a1)
     (void)sf_draft_call(0x800C3814u, 2u, args);
 }
 
+void CollisionGobjReleaseModeGrabCAS(int16_t id, int32_t message)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)id;
+    args[1] = (uint32_t)message;
+    (void)sf_draft_call(0x8006F854u, 2u, args);
+}
+
 /* Preserve the existing void host forwarding ABI for the matched PS1 routine. */
 SF_API void MovementGobjInitCAS(uint8_t *gobj, int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f)
 {

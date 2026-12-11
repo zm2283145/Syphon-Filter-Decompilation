@@ -479,7 +479,7 @@ void NPCGenDispatch(uint8_t *msg)
 void PlayerEdgeGrabWithLeftHand(uint8_t *gobj)
 {
     typedef struct SfEdgeGrabProbe { int32_t w[27]; } SfEdgeGrabProbe;
-    extern void CollisionGobjSetModeEdgeGrab(uint8_t *gobj, SfEdgeGrabProbe *probe);
+    extern int32_t CollisionGobjSetModeEdgeGrab(uint8_t *gobj, void *probe);
     extern SfEdgeGrabProbe SfEdgeGrabLeftHandProbe;
     uint8_t *move;
 
@@ -503,7 +503,7 @@ void PlayerEdgeGrabCASAnimCB(int16_t id, int32_t action, int32_t frame)
         int32_t opaque38[5];
     } SfEdgeGrabRecord;
     extern SfEdgeGrabRecord *sfEdgeObjInfo __asm__("gameObjectsInfo");
-    extern void CollisionGobjSetModeEdgeGrab(uint8_t *gobj, SfEdgeGrabProbe *probe);
+    extern int32_t CollisionGobjSetModeEdgeGrab(uint8_t *gobj, void *probe);
     extern void SysPlaySong(int32_t song, int32_t channel, void *gobj, int32_t second);
     extern SfEdgeGrabProbe SfEdgeGrabProbes19[];
     extern SfEdgeGrabProbe SfEdgeGrabProbes1A[];
@@ -17769,5 +17769,26 @@ int16_t GetMasterVolume(int32_t channel)
     extern int16_t SfHalf_80116858[];
 
     return SfHalf_80116858[channel];
+}
+
+/* Retail 0x8006F818, prototype MAP 0x8006EECC. */
+int32_t CollisionGobjSetModeEdgeGrab(uint8_t *object, void *probe)
+{
+    extern uint8_t sub_8006EC64(uint8_t *object, void *probe);
+    extern void sub_8006F288(uint8_t *object, void *probe);
+
+    sub_8006EC64(object, probe);
+    *(uint32_t *)((uint8_t *)probe + 32) = (uint32_t)(uintptr_t)sub_8006F288;
+    *(void **)((uint8_t *)probe + 36) = probe;
+    return 1;
+}
+
+/* Retail 0x8006F854, prototype MAP 0x8006F450. */
+void CollisionGobjReleaseModeGrabCAS(int16_t id, int32_t message)
+{
+    extern uint8_t sub_8006EC64(uint8_t *object, void *probe);
+
+    (void)message;
+    sub_8006EC64(*(uint8_t **)((uint8_t *)&gameObjectsInfo[id] + 52), 0);
 }
 #endif

@@ -446,13 +446,6 @@ void TerrainStreamCallback(uint8_t *request)
     args[0] = (uint32_t)(uintptr_t)request;
     (void)sf_draft_call(0x80080758u, 1u, args);
 }
-void CollisionGobjReleaseModeGrabCAS(int16_t id, int32_t message)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)id;
-    args[1] = (uint32_t)message;
-    (void)sf_draft_call(0x8006F854u, 2u, args);
-}
 void JoystickGobjTeleport(void *gobj, int32_t *position, void *orientation, int32_t flags)
 {
     uint32_t args[4];

@@ -16621,6 +16621,22 @@
       "assembler_flags": [
         "--absolute-externs=SfHalf_80116858"
       ]
+    },
+    {
+      "name": "CollisionGobjSetModeEdgeGrab",
+      "address": "0x8006F818",
+      "prototype": "0x8006EECC",
+      "size": 60,
+      "target_sha256": "d1cdcdec2b3d3da7c013f094a80f170fbfba8afbcc1f6816739c0e2821675bd6",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "CollisionGobjReleaseModeGrabCAS",
+      "address": "0x8006F854",
+      "prototype": "0x8006F450",
+      "size": 76,
+      "target_sha256": "9cd7340bbff517efebee571d73f0753cb6a96b61248506cd0d2fd3ae12e97af1",
+      "compiler": "gcc-2.7.2-psx"
     }
   ],
   "external_functions": [
@@ -17921,11 +17937,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "CollisionGobjReleaseModeGrabCAS",
-      "address": "0x8006F854",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "OuterProduct12",
       "address": "0x800EBA78",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -18522,8 +18533,14 @@
       "address": "0x800E5598"
     },
     {
-      "name": "CollisionGobjSetModeEdgeGrab",
-      "address": "0x8006F818"
+      "name": "sub_8006EC64",
+      "address": "0x8006EC64",
+      "status": "Unverified dependency; direct call from the matched grab-mode wrappers"
+    },
+    {
+      "name": "sub_8006F288",
+      "address": "0x8006F288",
+      "status": "Unverified dependency; callback address installed by CollisionGobjSetModeEdgeGrab"
     },
     {
       "name": "PlayXADirect",
