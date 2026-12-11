@@ -165,7 +165,76 @@ and every PAL release differ from US in all 18 overlay files; each Japanese/PAL
 pair also differs in all 18. The supplied prototype has 15 overlays, all differing
 from US, and lacks `CATACOMB.OVL`, `MUSEUM2.OVL` and `SUBWAY3.OVL` in its inventory.
 Whole-file hashes include data and padding; they do not measure code changes,
-source similarity or decompilation progress. Overlay matching remains future work.
+source similarity or decompilation progress. Regional overlay matching remains
+unqualified; published US overlay matching is tracked separately.
+
+`regional/overlays/tracking.json` expands that existing inventory into a
+per-region, per-bank comparison against US 1.0. It records file aliases, changed
+files and size deltas separately. Authenticated raw same-offset equal/different
+byte counts, unequal-length tails and observed trailing-zero lengths remain
+file observations, not semantic or padding classifications.
+
+The bounded first native scope is the already-published INIT
+`InitClearRecords` body: 68 bytes independently authenticated in each of the
+six regions. `regional/overlays/evidence.json` records each original EXE/core/GP,
+its unique INIT filename-to-load setup, the complete 360-byte native loader
+reference, actual destination, closed preceding return, unique whole body and
+genuine following caller. Only real RAM address pairs and direct MAIN transfer
+fields relocate in the loader reference; branches, scalar constants and other
+instructions must remain unchanged. Two original-loader executions per region
+check the unbuffered destination using opaque file-call hooks. Seven original
+record-memory cases per region retain padding and the unmodified word at +20.
+These reference/model checks are not additional C or callee-implementation credit.
+
+Both tracked native and guest C bodies are freshly compiled with the existing
+pinned PSX profile, cache disabled, and linked at each independently established
+regional entry. Each complete 68-byte result must equal its original. These six
+counterparts verify 408 regional bytes of one existing C body, **zero new unique
+C**. The canonical `report_regional.py` generator now emits a genuine objdiff
+unit for that supported subset: each region gains a 68-byte overlay Code
+denominator and 68 matched bytes, independently of unchanged core measures.
+The `overlays` and `overlay_init` category names explicitly label known code
+only, with the remaining file bytes unmapped. No empty categories are invented
+for the other 17 banks or unknown Data/Padding.
+All other Japanese/PAL file bytes remain
+explicitly unmapped; data/padding differences are `null` (unknown, not zero).
+No whole INIT partition or complete overlay code census is inferred.
+The three supplied US file sets form
+18 alias groups, not three independent reconstructions. Prototype file metadata
+remains in the original inventory.
+
+```sh
+python regional/overlays/track.py --verify
+python regional/overlays/track.py --verify --authenticate ntsc-j=analysis/ntsc-j/extracted
+python regional/overlays/prove_init.py verify-originals
+```
+
+The first command needs no game inputs and rechecks file classes, pairwise
+counts and the committed tracking snapshot. The optional second command
+authenticates every original overlay in that input set; missing or changed
+files fail rather than becoming an empty successful comparison. Use
+`--generate` to refresh metadata after a reviewed inventory/registry change.
+Neither command transfers US code ranges, load addresses, data/BSS labels,
+bindings or compiler credit to another release. Distinct regional native scopes
+need independent loader and disjoint range evidence before any source matching.
+The third command reauthenticates all originals and reruns the bounded native
+proof without compiling. `prove_init.py compile` repeats both complete C builds
+per region with the existing Linux toolchain; `export` checks that the original
+proof is unchanged before writing the source-only evidence snapshot. All inputs,
+ELFs, raw instructions and intermediate receipts stay under ignored local paths.
+The tracker and proofs live outside the US digest. Regional provenance includes
+these overlay records and their reporting code; US retail acceptance and totals
+are unchanged. Existing first-C receipts retain their original proposal/zero-
+report-credit status as history; current report summaries distinguish actual
+supported scope and explicit unmapped file bytes.
+
+The existing regional CI publication step runs
+`python regional/tools/report_regional.py --verify` after the core rebuild.
+That verifier freshly compiles both complete native and guest overlay bodies,
+checks the actual ELF artifacts, and includes only the verified entry in
+`functional.json`. Missing/changed compiler artifacts, scope, source or report
+credit fail instead of silently publishing a core-only or successful empty
+overlay result. No regional overlay job becomes a US retail gate.
 
 ## Build and inspect a version
 
@@ -208,9 +277,10 @@ across builds; its actual address in each executable is in that configuration.
 
 ## Scope and reporting
 
-Each current version covers its main executable core, from startup's call to
-`main` through the reviewed final SDK code boundary. Prefix code, data and all
-18 overlays are excluded from matching percentages. Unknown scoped code stays
+Each Japanese/PAL version covers its main executable core, from startup's call
+to `main` through the reviewed final SDK code boundary. Prefix code, data and all
+18 regional overlays are excluded from those matching percentages; US overlay
+categories are separate supported scopes. Unknown scoped code stays
 in the denominator. Entry-to-entry spans are provisional; unit and function
 counters are not a final whole-game census or a count of original source files.
 
@@ -247,9 +317,13 @@ Region-specific code is concentrated in a few areas:
   `__LINE__` value passed to their assertion helper. Shared C selects these
   through `include/sf/regional_source_lines.h`.
 - Japan keeps a different SDK tail plus extra BIOS file-I/O thunks.
-- Overlays: all 18 retail overlays exist in every region. PAL overlay code is
-  about 99% the same as US; Japan adds about 6 KB of new code to `MOVIE.OVL`
-  (the extra 20 KB in Japanese `INIT.OVL` is zero fill).
+- Overlays: all 18 retail overlays exist in every region and every Japanese/PAL
+  whole-file fingerprint differs from US. The first six independently exact
+  INIT/68 counterparts are recorded above. Earlier approximate code-similarity,
+  Japanese MOVIE code-growth and INIT zero-fill observations are unqualified
+  survey leads, not authenticated regional code/data/padding partitions or
+  compiler proofs. The per-bank tracker leaves these classifications unknown
+  outside that bounded INIT scope until native loading/range evidence is reviewed.
 
 Regional core denominators already include every region-only byte. Published
 US matches are reused in a region only after the same C is linked at that

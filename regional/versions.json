@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "reference_version": "SCUS_942.40_MAIN",
- "scope": "Main executable core .text per build (startup main call through the reviewed final SDK code boundary); overlays and data are not tracked for regional builds yet.",
+ "scope": "Main executable core .text per build (startup main call through the reviewed final SDK code boundary), plus independently qualified overlay subsets in regional/overlays/. Other overlay bytes and regional data/padding remain explicitly unmapped.",
  "credit_rule": "Only tracked C that rebuilds byte-for-byte at the regional address with that build's preprocessor switch earns credit; relocation-masked similarity earns none.",
  "versions": [
   {

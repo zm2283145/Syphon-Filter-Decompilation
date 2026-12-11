@@ -4,8 +4,8 @@
   python regional/tools/report_regional.py --verify [--version V]   ROM-free; after match_regional --verify
 
 Reports live in regional/progress/<VERSION>/ with a provenance digest over the
-regional inputs only (versions.json, the build's ledger and inventory, and
-these tools). US source work therefore never stales a regional report; the
+regional inputs only (versions.json, the build's ledger/inventory, scoped
+overlay evidence and these tools). US source work never stales a regional report; the
 CI rebuild by match_regional.py is what proves the recorded C still matches.
 """
 import argparse
@@ -21,6 +21,8 @@ from bytematch import validate_report
 from compare_builds import exe_info
 from elf32 import write_text_elf
 from matching import coverage, function_spans
+sys.path.insert(0, str(ROOT / 'regional/overlays'))
+import reporting as overlays
 
 
 def relative(path):
@@ -28,16 +30,27 @@ def relative(path):
 
 
 def summary(version, report, ledger):
-    measures = report['measures']
+    categories = [c for c in report.get('categories', []) if c['id'] == 'core']
+    if len(categories) != 1:
+        raise ValueError('Regional report must retain exactly one independent core category')
+    measures = categories[0]['measures']
     exact = {f['name'] for f in ledger['functions']}
     matched = int(measures.get('matched_code', 0))
     if matched != sum(f['size'] for f in ledger['functions']):
         raise ValueError(version['version'] + ': objdiff matched bytes differ from the regional ledger')
     if int(measures['total_code']) != version['text_size'] - sum(a['size'] for a in version.get('embedded_assets', [])):
         raise ValueError(version['version'] + ': objdiff denominator differs from the regional code scope')
-    return dict(version=version['version'], verified_us_commit=ledger.get('verified_us_commit'),
+    result = dict(version=version['version'], verified_us_commit=ledger.get('verified_us_commit'),
                 main_code_bytes=int(measures['total_code']), main_matched_bytes=matched,
                 matched_functions=len(exact), provisional_functions=int(measures.get('total_functions', 0)))
+    overlay = overlays.check(version, report)
+    if (int(report['measures']['total_code']) != int(measures['total_code']) + (overlay or {}).get('overlay_code_bytes', 0)
+            or int(report['measures'].get('matched_code', 0)) != matched + (overlay or {}).get('overlay_matched_bytes', 0)
+            or int(report['measures'].get('total_data', 0)) or int(report['measures'].get('matched_data', 0))):
+        raise ValueError('Regional global totals do not equal the independent core and overlay categories')
+    if overlay:
+        result.update(overlay)
+    return result
 
 
 def generate(version, executable):
@@ -79,8 +92,10 @@ def generate(version, executable):
         if slot['recovered']:
             unit['base_path'] = str((build / name / 'base.elf').resolve())
         units.append(unit)
+    overlays.rebuild(version, build)
+    units.extend(overlays.units(version, build))
     project = dict(build_target=False, build_base=False, units=units,
-                   progress_categories=[dict(id='core', name='Main executable')])
+                   progress_categories=[dict(id='core', name='Main executable')] + overlays.categories(overlays.scope(version)))
     write_json(build / 'objdiff.json', project)
     report_path = build / 'report.json'
     subprocess.run([str(bootstrap()), 'report', 'generate', '-p', str(build), '-o', str(report_path),
@@ -119,10 +134,15 @@ def verify(version):
     if sorted((r['name'], r['compiled_sha256']) for r in built['functions'] if r['exact']) != sorted(
             (f['name'], f['target_sha256']) for f in ledger['functions']):
         raise ValueError(version['version'] + ': rebuilt code differs from the regional ledger')
+    overlays.rebuild(version, BUILD / version['version'])
+    overlays.rebuilt(version, BUILD / version['version'])
     out = ROOT / 'local/build/bytematch' / version['version']
     out.mkdir(parents=True, exist_ok=True)
     (out / 'report.json').write_bytes(raw)
     functional = [dict(name=f['name'], confidence='high') for f in ledger['functions'] if f['name'] in available]
+    spec = overlays.scope(version)
+    if spec is not None and spec['row']['name'] in available:
+        functional.append(dict(name=spec['row']['name'], confidence='high'))
     write_json(out / 'functional.json', dict(functions=functional))
     print(f'{version["version"]}: verified regional report, {result["main_matched_bytes"]} / '
           f'{result["main_code_bytes"]} exact bytes', flush=True)
@@ -135,7 +155,15 @@ def main(argv=None):
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument('--generate', action='store_true')
     mode.add_argument('--verify', action='store_true')
+    parser.add_argument('--worker', action='store_true', help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
+    if os.name == 'nt' and not args.worker:
+        from bootstrap_matching import linux_run
+        command = ['python3', 'regional/tools/report_regional.py', '--worker',
+                   '--generate' if args.generate else '--verify']
+        command += [a for v in args.version or [] for a in ('--version', v)]
+        linux_run(command)
+        return
     for version in load_versions(args.version):
         if args.generate:
             generate(version, ROOT / version['executable'])

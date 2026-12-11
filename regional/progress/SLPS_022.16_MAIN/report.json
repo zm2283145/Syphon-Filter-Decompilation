@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 5.6545844,
-    "total_code": "818168",
-    "matched_code": "46264",
-    "matched_code_percent": 5.6545844,
+    "fuzzy_match_percent": 5.662425,
+    "total_code": "818236",
+    "matched_code": "46332",
+    "matched_code_percent": 5.662425,
     "matched_data_percent": 100.0,
-    "total_functions": 1858,
-    "matched_functions": 381,
-    "matched_functions_percent": 20.50592,
+    "total_functions": 1859,
+    "matched_functions": 382,
+    "matched_functions_percent": 20.548681,
     "complete_data_percent": 100.0,
-    "total_units": 574
+    "total_units": 575
   },
   "units": [
     {
@@ -28750,6 +28750,46 @@
           "core"
         ]
       }
+    },
+    {
+      "name": "overlays/INIT/InitClearRecords",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "68",
+        "matched_code": "68",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "68",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "InitClearRecords",
+          "size": "68",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/overlay_init.c",
+        "progress_categories": [
+          "overlays",
+          "overlay_init"
+        ]
+      }
     }
   ],
   "version": 2,
@@ -28768,6 +28808,38 @@
         "matched_functions_percent": 20.50592,
         "complete_data_percent": 100.0,
         "total_units": 574
+      }
+    },
+    {
+      "id": "overlays",
+      "name": "Overlays: known code only; other bytes unmapped",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "68",
+        "matched_code": "68",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      }
+    },
+    {
+      "id": "overlay_init",
+      "name": "INIT: 68-byte native subset; rest unmapped",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "68",
+        "matched_code": "68",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
       }
     }
   ]

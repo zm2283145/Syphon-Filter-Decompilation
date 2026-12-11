@@ -80,7 +80,8 @@ def matching_config(version, ledger):
 
 def digest_inputs(version_id):
     paths = [VERSIONS, FUNCTIONS / (version_id + '.json'), INVENTORY / (version_id + '.json')]
-    return paths + sorted((REGIONAL / 'tools').glob('*.py'))
+    return paths + sorted((REGIONAL / 'tools').glob('*.py')) + sorted(
+        p for p in (REGIONAL / 'overlays').iterdir() if p.suffix in {'.py', '.json'} and p.is_file())
 
 
 def digest(version_id):

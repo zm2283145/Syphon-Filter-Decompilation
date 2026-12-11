@@ -156,6 +156,17 @@ Both supplied US builds independently authenticate these identical overlay files
 Code/Data values below are supported bytes. MOVIE has 84 matched Code bytes;
 the other banks and all Data remain unmatched. Mission scopes are minima, not complete bank inventories.
 The other retail versions retain their independent main-executable category.
+Regional whole-file differences and aliases are tracked separately in
+`regional/overlays/tracking.json` (see [regional versions](REGIONAL_VERSIONS.md)).
+All 18 Japanese files and all 18 in each PAL release differ from US. The bounded
+first regional native scope is the already-published INIT `InitClearRecords`
+body (68 bytes per image), with independent loader/entry and complete native/guest
+C proofs in `regional/overlays/evidence.json`. Remaining bytes and all regional
+data/padding scopes stay unmapped. The canonical regional generator/verifier
+adds only this independently qualified 68-byte Code denominator and its exact
+68-byte native/guest counterpart per build. Partial-scope category labels and
+summary metadata retain the unknown remainder explicitly; no regional scope
+or compiled-C credit follows from whole-file differences or US scope boundaries.
 
 | Overlay | Scope | Code bytes | Data bytes | Unclassified bytes |
 | --- | --- | ---: | ---: | ---: |
