@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "e27d82ae9dae32a50840ac38dade3ae2965874e86a8508b637bca1cc03b27e9a",
+  "source_digest": "2a96729fad226a443bb5fd83281f0d2f5c2295b5d10c56d9e3a540c27bb4e211",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -23422,12 +23422,50 @@
       "compiled_size": 172,
       "compiled_sha256": "bb898a2568e4aa933daeb8bff6e4fc3fabb9d5969cac9c6a6adb7f79ab578713",
       "exact": true
+    },
+    {
+      "name": "GetPanChange",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800C3754",
+      "target_size": 112,
+      "compiled_size": 112,
+      "compiled_sha256": "2d11ee50967947ce01e430c9ead92cee226b138989a104fa1298a157f6d4545e",
+      "exact": true
+    },
+    {
+      "name": "AddPan",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "address": "0x800C37C4",
+      "target_size": 56,
+      "compiled_size": 56,
+      "compiled_sha256": "9a9b9435782d3947228d25ecd8af4586f744ac019a80c4261757a8f4058f41dc",
+      "exact": true
+    },
+    {
+      "name": "GetMasterVolume",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "--absolute-externs=SfHalf_80116858"
+      ],
+      "address": "0x800C37FC",
+      "target_size": 24,
+      "compiled_size": 24,
+      "compiled_sha256": "af5cfa462c2a0c4d04c8202d1a17d20f2881885be2741e080b854f85bf13271a",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "e27d82ae9dae32a50840ac38dade3ae2965874e86a8508b637bca1cc03b27e9a",
+    "source_digest": "2a96729fad226a443bb5fd83281f0d2f5c2295b5d10c56d9e3a540c27bb4e211",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

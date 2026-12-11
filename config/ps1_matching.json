@@ -16594,6 +16594,33 @@
       "size": 172,
       "target_sha256": "bb898a2568e4aa933daeb8bff6e4fc3fabb9d5969cac9c6a6adb7f79ab578713",
       "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "GetPanChange",
+      "address": "0x800C3754",
+      "prototype": "0x800BEC50",
+      "size": 112,
+      "target_sha256": "2d11ee50967947ce01e430c9ead92cee226b138989a104fa1298a157f6d4545e",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "AddPan",
+      "address": "0x800C37C4",
+      "prototype": "0x800BECC0",
+      "size": 56,
+      "target_sha256": "9a9b9435782d3947228d25ecd8af4586f744ac019a80c4261757a8f4058f41dc",
+      "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "GetMasterVolume",
+      "address": "0x800C37FC",
+      "prototype": "0x800BECD4",
+      "size": 24,
+      "target_sha256": "af5cfa462c2a0c4d04c8202d1a17d20f2881885be2741e080b854f85bf13271a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--absolute-externs=SfHalf_80116858"
+      ]
     }
   ],
   "external_functions": [
@@ -18315,12 +18342,6 @@
       "address": "0x800F27A4",
       "status": "unverified dependency",
       "identity_evidence": "Call target of SoundSeqCallback (PsyQ/prototype MAP name), address binding only"
-    },
-    {
-      "name": "GetPanChange",
-      "address": "0x800C3754",
-      "status": "unverified dependency",
-      "identity_evidence": "Call target of SetSoundPan (PsyQ/prototype MAP name), address binding only"
     },
     {
       "name": "GsSwapDispBuff",

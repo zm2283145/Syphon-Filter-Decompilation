@@ -17727,4 +17727,47 @@ void sub_80040548(int32_t weapon, int32_t direction)
         SpriteSetMultiXY(group, (strip_slot + direction) * 98, -80);
     }
 }
+
+/* Retail 0x800C3754, prototype MAP 0x800BEC50. */
+int16_t GetPanChange(int16_t direction, int16_t from, int16_t to)
+{
+    int16_t change;
+
+    if (direction < 0) {
+        int32_t target = to;
+        int32_t start = from;
+        if (start < target) {
+            int16_t wrapped = start + 360;
+            return target - wrapped;
+        }
+        return target - start;
+    }
+    if (to < from) {
+        int16_t wrapped = to + 360;
+        change = wrapped - from;
+    } else {
+        change = to - from;
+    }
+    return change;
+}
+
+/* Retail 0x800C37C4, prototype MAP 0x800BECC0. */
+int16_t AddPan(int16_t pan, int16_t step)
+{
+    int16_t sum = pan + step;
+
+    if (sum < 0)
+        sum += 360;
+    else if (sum > 360)
+        sum -= 360;
+    return sum;
+}
+
+/* Retail 0x800C37FC, prototype MAP 0x800BECD4. */
+int16_t GetMasterVolume(int32_t channel)
+{
+    extern int16_t SfHalf_80116858[];
+
+    return SfHalf_80116858[channel];
+}
 #endif
