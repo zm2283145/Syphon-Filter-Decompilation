@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "0d40a93a1618ac31436d94a1db3644de9f443d4d7dd4f8921a5763681b9b1b14",
+  "source_digest": "20ab99d0db7d4fc9ed3e3a8054f321d8f02a90c99437be470f5d46f39373077e",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -24003,12 +24003,27 @@
       "compiled_size": 960,
       "compiled_sha256": "ce58a8ebf50074b298ad93cab52be279d156e0e8614c661174cfcf7dfa2298d1",
       "exact": true
+    },
+    {
+      "name": "ReleaseAllSoundBlocks",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800BF814",
+      "target_size": 464,
+      "compiled_size": 464,
+      "compiled_sha256": "f11170693df88cd1e04c2f0c935778c661d6f4e8c821e019c1486755b074b456",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "0d40a93a1618ac31436d94a1db3644de9f443d4d7dd4f8921a5763681b9b1b14",
+    "source_digest": "20ab99d0db7d4fc9ed3e3a8054f321d8f02a90c99437be470f5d46f39373077e",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

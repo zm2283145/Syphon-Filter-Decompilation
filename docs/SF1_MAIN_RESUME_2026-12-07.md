@@ -395,6 +395,8 @@ Check `origin/main` and the claims folder before taking any of these.
 
 - Round 144 adds NPCRestore (960 B at 0x800663A8), which restores the saved NPC placement and resumes its assigned path or route. Separate waypoint loads and object position stores preserve the retail schedule; an aggregate assignment was 12 bytes short. Existing callers and the separate slot claim and release proofs are unchanged. No new Data credit. MAIN 487,096.
 
+- Round 160 adds ReleaseAllSoundBlocks (464 B at 0x800BF814). The shutdown path closes the first MIDI descriptor without advancing its index, then closes the VAB banks. Keeping the self-clearing MIDI slot loop and ordered VAB loop initialization preserves the retail schedule. The function is bounded by the preceding setup routine and the existing ReleaseOneSoundBlock proof. No new Data credit. MAIN 487,560.
+
 ## Deferred header batch (do once, at a session end)
 
 These need shared-header edits, so they were held back from the per-round batches:

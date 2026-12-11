@@ -19397,3 +19397,61 @@ void NPCRestore(int32_t id, uint8_t resumeMode, int32_t savedFlags, uint8_t path
     npc->tick = gExeTick;
 }
 #endif
+
+/* US 0x800BF814: stop playback, clear the first MIDI descriptor, and release the VAB banks. */
+#ifdef SF_PS1_MATCHING
+void ReleaseAllSoundBlocks(void)
+{
+    typedef struct {
+        uint8_t reserved_00[4];
+        int16_t is_sep;
+        int16_t sep_count;
+        uint8_t reserved_08[4];
+        int16_t access;
+    } MidiDescriptor;
+    extern void SsSeqStop(int16_t);
+    extern void SsSetMarkCallback(int16_t, int16_t, void *);
+    extern void SsSeqClose(int16_t);
+    extern void SsSepStop(int16_t, int16_t);
+    extern void SsSepClose(int16_t);
+    extern void SsUtAllKeyOff(int32_t);
+    extern void SsEnd(void);
+    extern void sub_800F6324(void);
+    uint32_t *bank;
+    int16_t j;
+    int32_t i;
+
+    if (gPlayingMIDIUnderscore != 0)
+        StopMusicUnderscore();
+
+    for (i = 0, bank = gVabBlock; i < 16; ++i, ++bank) {
+        if (*bank != 0)
+            StopAllSoundsInBlock((SfSoundBlock *)(uintptr_t)*bank);
+    }
+
+    /* Clearing the current slot ends this loop; retail never advances its index. */
+    for (i = 0; gMIDIDesc[i] != 0;) {
+        if (((MidiDescriptor *)(uintptr_t)gMIDIDesc[i])->is_sep == 0) {
+            SsSeqStop(((MidiDescriptor *)(uintptr_t)gMIDIDesc[i])->access);
+            SsSetMarkCallback(((MidiDescriptor *)(uintptr_t)gMIDIDesc[i])->access, 0, 0);
+            SsSeqClose(((MidiDescriptor *)(uintptr_t)gMIDIDesc[i])->access);
+        } else {
+            for (j = 0; j < ((MidiDescriptor *)(uintptr_t)gMIDIDesc[i])->sep_count; ++j) {
+                SsSepStop(((MidiDescriptor *)(uintptr_t)gMIDIDesc[i])->access, j);
+                SsSetMarkCallback(((MidiDescriptor *)(uintptr_t)gMIDIDesc[i])->access, j, 0);
+            }
+            SsSepClose(((MidiDescriptor *)(uintptr_t)gMIDIDesc[i])->access);
+        }
+        gMIDIDesc[i] = 0;
+    }
+    SsUtAllKeyOff(0);
+    for (i = 0, bank = gVabBlock; i < 16; ++i, ++bank) {
+        if (*bank != 0) {
+            SsVabClose(((SfSoundBlock *)(uintptr_t)*bank)->vab_08);
+            *bank = 0;
+        }
+    }
+    SsEnd();
+    sub_800F6324();
+}
+#endif

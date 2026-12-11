@@ -17011,6 +17011,17 @@
        "--absolute-la",
        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gObjPlayer,gExeTick,generatorInfo,gSysInfo"
       ]
+    },
+    {
+      "name": "ReleaseAllSoundBlocks",
+      "address": "0x800BF814",
+      "size": 464,
+      "target_sha256": "f11170693df88cd1e04c2f0c935778c661d6f4e8c821e019c1486755b074b456",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -17408,10 +17419,9 @@
       "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
     },
     {
-      "name": "ReleaseAllSoundBlocks",
-      "address": "0x800BF814",
-      "status": "unverified dependency",
-      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+      "name": "SsUtAllKeyOff",
+      "address": "0x800F7E54",
+      "identity_evidence": "Existing US PsyQ library boundary; direct call from ReleaseAllSoundBlocks."
     },
     {
       "name": "SpuClearReverbWorkArea",
