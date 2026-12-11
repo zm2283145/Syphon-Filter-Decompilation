@@ -17633,4 +17633,59 @@ void sub_8008E3BC(void *object)
     if (((Object *)object)->flags & 1)
         ((Object *)object)->frame->flags &= (uint8_t)~8;
 }
+
+/* Retail 0x8008E3F0: select object sound cues from two flag bytes and the level. */
+void sub_8008E3F0(uint8_t *object)
+{
+    extern int16_t gSysInfo;
+    extern int16_t SysPlaySong(int32_t type, int32_t song, int32_t source, int32_t position);
+
+    if (object[0] & 0x40) {
+        if (object[1] & 0x80) {
+            if (gSysInfo != 8) {
+                SysPlaySong(0, 8, (int32_t)(uintptr_t)object, 0);
+                SysPlaySong(0, 9, (int32_t)(uintptr_t)object, 0);
+            } else {
+                SysPlaySong(0, 19, (int32_t)(uintptr_t)object, 0);
+                SysPlaySong(0, 21, (int32_t)(uintptr_t)object, 0);
+            }
+        } else {
+            if (gSysInfo != 8) {
+                SysPlaySong(0, 27, (int32_t)(uintptr_t)object, 0);
+                SysPlaySong(0, 28, (int32_t)(uintptr_t)object, 0);
+            } else {
+                SysPlaySong(0, 30, (int32_t)(uintptr_t)object, 0);
+                SysPlaySong(0, 21, (int32_t)(uintptr_t)object, 0);
+            }
+        }
+    } else if (object[1] & 0x80) {
+        SysPlaySong(0, gSysInfo != 5 ? 19 : 27, (int32_t)(uintptr_t)object, 0);
+    } else {
+        SysPlaySong(0, 30, (int32_t)(uintptr_t)object, 0);
+    }
+}
+
+/* Retail 0x8008E51C: stop or replace the active cue; level 8 only stops it. */
+void sub_8008E51C(uint8_t *object)
+{
+    extern int16_t gSysInfo;
+    extern void SysStopSong(int32_t type, int32_t song);
+    extern int16_t SysPlaySong(int32_t type, int32_t song, int32_t source, int32_t position);
+
+    if (object[0] & 0x40) {
+        if (object[1] & 0x80) {
+            if (gSysInfo != 8) {
+                SysStopSong(0, 9);
+                SysPlaySong(0, 6, (int32_t)(uintptr_t)object, 0);
+            } else {
+                SysStopSong(0, 21);
+            }
+        } else if (gSysInfo != 8) {
+            SysStopSong(0, 28);
+            SysPlaySong(0, 29, (int32_t)(uintptr_t)object, 0);
+        } else {
+            SysStopSong(0, 21);
+        }
+    }
+}
 #endif

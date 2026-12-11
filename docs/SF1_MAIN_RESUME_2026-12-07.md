@@ -7,8 +7,8 @@ hints, and no `volatile` on ordinary variables.
 
 ## Last published state
 
-- Last matching batch: round 87 (see "Resumed rounds"). Batch 29 was 270214a.
-- MAIN exact code: 473,328 / 817,844 B.
+- Last matching batch: round 88 (see "Resumed rounds"). Batch 29 was 270214a.
+- MAIN exact code: 473,812 / 817,844 B.
 - Batch integration appends to `src/recovered/demo_map_matches.c`. Routines that used
   MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation
   credit it in their comments and commit messages.
@@ -348,6 +348,8 @@ Check `origin/main` and the claims folder before taking any of these.
 - Round 86 adds the independent 12-byte setter sub_8005653C immediately after ParticleUpdate. BASEEXT and PARK forward two words to it; the setter ignores the first and stores the low byte of the second in the existing SfByte_80116ACE view. No original name, new Data credit, or regional match is claimed. MAIN 473,188.
 
 - Round 87 adds sub_80040B50 (88 B), the signed interface level step, and sub_8008E3BC (52 B), the guarded child flag clear. The level step stores 13 on the upward 12-to-13 transition but returns 0; downward 0-to-minus-1 returns 1. Direct retail calls and adjacent return/prologue boundaries split the flag clear from a larger unmatched span. The 0x8008E3F0 neighbor remains uncredited. No original names, Data credit, or regional matches are claimed. MAIN 473,328.
+
+- Round 88 adds two adjacent object sound routines, sub_8008E3F0 (300 B) and sub_8008E51C (184 B). They preserve the retail level-8 cue handling and the level-5 selection (27 rather than 19) on the single-cue flag path. Two independent return/prologue boundaries define the complete bodies; 0x8008E5D4 remains unmatched. No original names, Data credit, or regional matches are claimed. MAIN 473,812.
 
 ## Deferred header batch (do once, at a session end)
 
