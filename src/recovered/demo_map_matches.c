@@ -17805,4 +17805,40 @@ void JoystickGobjTeleport(void *gobj, int32_t *position, void *orientation, int3
         JoystickDirInputDeactivate(5, 0);
     }
 }
+
+/* Retail 0x8008C358; prototype SIPHON.MAP identifies the paired call target. */
+void PickupAddUseMsg(int16_t object_id, int32_t message_id)
+{
+    typedef struct {
+        int16_t object_id, message_id, next_text_id;
+    } SfUseSlotView;
+    extern int32_t SfScriptCamBusy;
+    extern int16_t SfData_80116830[];
+    extern int32_t SfWord_8011683C;
+    extern SfUseSlotView SfHalf_8012175A[];
+    extern void sub_8008C10C(int32_t object_id, int32_t message_id, int32_t index);
+
+    if (SfScriptCamBusy) {
+        int32_t queued;
+
+        for (queued = 0; queued < 2; ++queued)
+            if (SfData_80116830[queued] == -1)
+                break;
+        if (queued < 2)
+            SfData_80116830[queued] = object_id;
+    } else {
+        int32_t i;
+
+        for (i = 0; i < SfWord_8011683C; ++i)
+            if (object_id == SfHalf_8012175A[i].object_id)
+                return;
+        if (SfWord_8011683C < 2) {
+            int32_t slot = SfWord_8011683C;
+            SfHalf_8012175A[slot].message_id = message_id;
+            SfHalf_8012175A[slot].object_id = object_id;
+            sub_8008C10C(object_id, (int16_t)message_id, slot);
+            SfWord_8011683C++;
+        }
+    }
+}
 #endif

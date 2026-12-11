@@ -16645,6 +16645,17 @@
       "size": 108,
       "target_sha256": "379e3f8614b15df9ba547478ce4f941d752ab7bc062d09fc902e12e2796b6ca4",
       "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "PickupAddUseMsg",
+      "address": "0x8008C358",
+      "size": 268,
+      "target_sha256": "ef607951f9d0c9c20cfbee4af7222899ad054b254ed36a85bd04a94c1a42a7ab",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=SfScriptCamBusy,SfData_80116830,SfHalf_8012175A"
+      ]
     }
   ],
   "external_functions": [
@@ -17001,12 +17012,6 @@
       "address": "0x80015364",
       "status": "Original MAP name; linked address alias of exact PS1 C sub_80015364. Legacy host declaration retains widened first two arguments; no separate code credit.",
       "identity_evidence": "Prototype SIPHON.MAP 0x80015048; complete retail 888-byte C comparison at 0x80015364."
-    },
-    {
-      "name": "PickupAddUseMsg",
-      "address": "0x8008C358",
-      "status": "unverified dependency",
-      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
     },
     {
       "name": "StopSound",
