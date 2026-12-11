@@ -19159,4 +19159,27 @@ void sub_80091D08(void *input)
         break;
     }
 }
+
+/* US retail target-state reset at 0x80032730. */
+void sub_80032730(void)
+{
+    typedef struct { int16_t id; uint16_t pad; uint32_t tick; } ResetTargetSlot;
+    typedef struct { uint8_t gap[76]; uint16_t targetSetting; } ResetTargetLevel;
+    extern ResetTargetSlot resetTargetSlots[8] __asm__("SfTargetCasSlots");
+    extern const ResetTargetLevel *resetTargetLevel __asm__("gLevData");
+    extern uint16_t SfHalf_80115EAA;
+    extern uint8_t SfTargetAcquireNonePending;
+    extern uint32_t SfWord_801169BC;
+    extern uint8_t SfTargetProfiles[];
+    int32_t i;
+    uint16_t setting;
+
+    SfHalf_80115EAA = (uint16_t)-1;
+    SfTargetAcquireNonePending = 0;
+    for (i = 7; i >= 0; --i)
+        resetTargetSlots[i].id = -1;
+    setting = resetTargetLevel->targetSetting;
+    SfWord_801169BC = 0;
+    *(uint16_t *)&SfTargetProfiles[2 * 54 + 24] = setting;
+}
 #endif

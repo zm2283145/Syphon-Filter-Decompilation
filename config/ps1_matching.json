@@ -16938,6 +16938,18 @@
          "reason": "Only the 41 dispatch entries belong to this function. The existing D_800133E0 Data record remains unchanged."
        }
       }
+    },
+    {
+      "name": "sub_80032730",
+      "address": "0x80032730",
+      "size": 84,
+      "target_sha256": "dd39de99f5cb9723cc6e3bb5cfe0bb223fe1a9ad0c4e79743edeaa60d1745d0c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+       "-G8",
+       "--dont-force-G0",
+       "--absolute-externs=SfTargetCasSlots,gLevData,SfWord_801169BC"
+      ]
     }
   ],
   "external_functions": [
@@ -26761,6 +26773,13 @@
       "access_width": 1,
       "identity_evidence": "Authored name; the s/target.c source-file string passed to EGSDebugAssert by sub_80032784 (lui/addiu 0x80011434 in US retail).",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_801169BC",
+      "address": "0x801169BC",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Word cleared by the US target-state reset at 0x80032730; address binding only, no Data credit."
     },
     {
       "name": "SfTargetProfiles",
