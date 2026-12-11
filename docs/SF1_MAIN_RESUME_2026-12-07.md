@@ -415,6 +415,8 @@ Check `origin/main` and the claims folder before taking any of these.
 
 - Round 195 adds sub_80076380 (688 B), the LOS height adjustment read by GetSortOrder. Isolating the exceptional `-3` result for a narrow descending gap leaves a shared signed-step path and preserves both register allocation and instruction order. The other LOS and text drafts remain uncredited. MAIN 496,816.
 
+- Round 196 adds sub_8008E764 (1,672 B), the pickup path, rotation, and motion event helper. Sharing the real velocity temporary across two event paths preserves the frame layout; decrementing the unsigned seven-bit count in its nonzero arm preserves its delay-slot schedule. Two retail calls and adjacent returns corroborate the new inventory entry. The 400-byte chain helper at 0x8008E5D4 remains uncredited; no Data bytes are claimed. MAIN 498,488.
+
 ## Deferred header batch (do once, at a session end)
 
 These need shared-header edits, so they were held back from the per-round batches:

@@ -17139,6 +17139,13 @@
         "--dont-force-G0",
         "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo"
       ]
+    },
+    {
+      "name": "sub_8008E764",
+      "address": "0x8008E764",
+      "size": 1672,
+      "target_sha256": "843b322259cfe84eb9e9947618f9ee29573ae55eb6c4838e95df70a790ef6597",
+      "compiler": "gcc-2.7.2-psx"
     }
   ],
   "external_functions": [
@@ -18773,6 +18780,11 @@
       "name": "sub_8008F964",
       "address": "0x8008F964",
       "status": "Exact US retail implementation; existing link binding for ELEVATORObjDispatch retained."
+    },
+    {
+      "name": "sub_8008E5D4",
+      "address": "0x8008E5D4",
+      "status": "US retail pickup chain callee binding for sub_8008E764; reference only, no matching credit."
     },
     {
       "name": "sub_8008F8B0",
@@ -25024,6 +25036,14 @@
       "access_width": 1,
       "identity_evidence": "US retail address passed as the unused second argument to PathHandleEx by sub_8008F964",
       "inferred_type": "Address-only binding; no original declaration, allocation or Data matching claim"
+    },
+    {
+      "name": "SfPickupLaunchTarget",
+      "address": "0x8010DEBC",
+      "size": 16,
+      "access_width": 4,
+      "identity_evidence": "Four aligned words copied by the US retail pickup motion event at sub_8008E764",
+      "inferred_type": "Access view only; no original declaration, allocation or Data matching claim"
     },
     {
       "name": "SfNpcIqMidGoal",
