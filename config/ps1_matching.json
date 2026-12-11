@@ -16721,6 +16721,22 @@
           "reason": "Eleven retail entries occupy 44 bytes; the following retail word is outside the table. GCC emits four zero fill bytes to complete alignment."
         }
       }
+    },
+    {
+      "name": "sub_8008B164",
+      "address": "0x8008B164",
+      "size": 532,
+      "target_sha256": "348ab00d0ab332c995a064608208e74e7fe2ae148bebc07069975a64f53cf94d",
+      "compiler": "gcc-2.7.2-psx",
+      "rodata": {
+        "address": "0x80012838",
+        "size": 20,
+        "target_sha256": "de31d27f1eeb2668474b53363b234ba8122e9a4e2ba19c807fecd8ef4803124f",
+        "unowned_alignment_pad": {
+          "bytes": 4,
+          "reason": "Five retail entries occupy 20 bytes; GCC emits four zero fill bytes to complete alignment outside the table."
+        }
+      }
     }
   ],
   "external_functions": [
@@ -18065,9 +18081,9 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "sub_8008B164",
-      "address": "0x8008B164",
-      "status": "Unnamed main-b routine (inventory sub_8008B164) called by MovementGobjCrouchCAS; reference only, no matching credit."
+      "name": "sub_8008AD30",
+      "address": "0x8008AD30",
+      "status": "US retail call target of sub_8008B164; reference only, no matching credit."
     },
     {
       "name": "LOSGeometry_GetIntersectLine2AnimFacePlane",
@@ -18770,6 +18786,13 @@
   "global_pointer": "0x80115C68",
   "prototype_global_pointer": "0x8010F600",
   "global_symbols": [
+    {
+      "name": "SfFriendlyEdges_8010D038",
+      "address": "0x8010D038",
+      "size": 540,
+      "access_width": 4,
+      "identity_evidence": "Minimum span for five 108-byte slots read by sub_8008B164; address view only, no Data credit."
+    },
     {
       "name": "SfWord_80115CD4",
       "address": "0x80115CD4",

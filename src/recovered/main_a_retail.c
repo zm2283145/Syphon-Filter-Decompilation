@@ -7070,7 +7070,11 @@ void ParticleUpdateFireLight(void)
 /* MovementGobjCrouchCAS: retail 0x8004BAA8, 256 bytes; prototype 0x8004C3A8 (SIPHON.MAP). */
 void MovementGobjCrouchCAS(int16_t id, int32_t action)
 {
+#ifdef SF_PS1_MATCHING
+    extern uint8_t sub_8008B164(void *gobj, int32_t edge, uint8_t take);
+#else
     extern uint8_t sub_8008B164(uint8_t *gobj, int32_t a, int32_t b);
+#endif
     uint8_t *gobj = *(uint8_t **)((uint8_t *)&gameObjectsInfo[id] + 52);
     int32_t state;
 

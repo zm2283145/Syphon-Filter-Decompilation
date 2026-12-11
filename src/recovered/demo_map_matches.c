@@ -2121,7 +2121,7 @@ void MovementGobjJumpCAS(int32_t id)
 {
     typedef struct SfMjcVec { int32_t x; int32_t y; int32_t z; int32_t w; } SfMjcVec;
     extern uint8_t *sfMjcInfos __asm__("gameObjectsInfo");
-    extern int32_t sfMjcFoundEdge(void *gobj, int32_t edge, int32_t take) __asm__("sub_8008B164");
+    extern uint8_t sfMjcFoundEdge(void *gobj, int32_t edge, uint8_t take) __asm__("sub_8008B164");
     extern void sfMjcRequest(int32_t id, int32_t action) __asm__("CASRequestAction");
     uint8_t *gobj = *(uint8_t **)(sfMjcInfos + (int16_t)id * 76 + 52);
     uint32_t action = 0;
@@ -13885,7 +13885,7 @@ void PlayerUseCAS(int16_t id, int32_t action)
     extern uint8_t sub_8008CDE4(int32_t id);
     extern uint8_t sfUcTake(int32_t mode) __asm__("PickupObjectTake");
     extern void sub_80090CDC(int32_t action);
-    extern uint8_t sfUcEdge(void *gobj, int32_t edge, int32_t take) __asm__("sub_8008B164");
+    extern uint8_t sfUcEdge(void *gobj, int32_t edge, uint8_t take) __asm__("sub_8008B164");
     extern void sfUcTeleport(int16_t id, int32_t mode) __asm__("ObjectTeleportPlayer");
     extern int32_t sfUcMatchRef(int32_t id, int32_t type) __asm__("ObjectInvisibleMatchToRefID");
     extern void sub_80024FFC(void *object, void *used, void *slot, int32_t camera);
@@ -15703,7 +15703,7 @@ int32_t MovementCharacterRelative(int16_t id, int32_t arg1)
     typedef struct SfMcObj { uint8_t pad00[2]; int16_t id; uint8_t pad04[8]; SfMcMove *move; SfMcCas *cas; } SfMcObj;
     typedef struct SfMcInfo { uint8_t pad00[52]; SfMcObj *runtime; uint8_t pad38[20]; } SfMcInfo;
     extern SfMcInfo *sfMcInfo __asm__("gameObjectsInfo");
-    extern uint8_t sub_8008B164(SfMcObj *gobj, int32_t a, int32_t b);
+    extern uint8_t sub_8008B164(void *gobj, int32_t edge, uint8_t take);
     SfMcObj *gobj = sfMcInfo[id].runtime;
     SfMcChar *cm;
     SfMcVec input;
@@ -18145,5 +18145,90 @@ void SfSysStateApply(int32_t state, int32_t push)
         EGSDebugAssert(1, 0, SfSystemSourceFile, 1467);
         break;
     }
+}
+
+/* US retail 0x8008B164: queries the found edge and optionally copies its vectors. */
+uint8_t sub_8008B164(void *object, int32_t edge, uint8_t take)
+{
+    typedef struct {
+        int32_t components[4];
+    } SfEdgeVector;
+    typedef struct {
+        SfEdgeVector position, unused_10, normal, direction;
+    } SfFoundEdge;
+    typedef struct {
+        uint8_t pad00[104];
+        SfFoundEdge *found;
+    } SfEdgeSlot;
+    typedef struct {
+        uint8_t pad00[124];
+        SfEdgeVector position, normal, direction;
+    } SfEdgeOutput;
+    typedef struct {
+        uint8_t pad00[404];
+        uint32_t edges;
+        SfEdgeOutput *output;
+    } SfEdgeMovement;
+    extern SfEdgeSlot SfFriendlyEdges_8010D038[];
+    extern void sub_8008AD30(void *object, int32_t edge);
+#define SF_EDGE_MOVEMENT (*(SfEdgeMovement **)((uint8_t *)object + 12))
+    SfFoundEdge *found = 0;
+    int32_t mode = 0;
+    SfEdgeSlot *slots = SfFriendlyEdges_8010D038;
+    SfEdgeMovement *movement;
+    SfEdgeOutput *output;
+
+    if (edge == 15) {
+        mode = 1;
+        edge = 6;
+    } else if (edge == 14) {
+        mode = 2;
+        edge = 6;
+    } else if (edge == 6) {
+        mode = 3;
+    }
+    sub_8008AD30(object, edge);
+    /* The retail caller contract requires a live object and movement state here. */
+    movement = SF_EDGE_MOVEMENT;
+    if (!(movement->edges & (1U << edge)))
+        goto no_edge;
+    if (!object)
+        goto no_edge;
+    if (movement) {
+        if (!movement->output)
+            goto no_edge;
+        output = movement->output;
+
+        switch (edge) {
+        case 3:
+            found = slots[0].found;
+            break;
+        case 4:
+            found = slots[1].found;
+            break;
+        case 5:
+            found = slots[2].found;
+            break;
+        case 6:
+            if ((mode == 1 && (SF_EDGE_MOVEMENT->edges & 0x8000)) ||
+                (mode == 2 && (SF_EDGE_MOVEMENT->edges & 0x4000)) || mode == 3)
+                found = slots[3].found;
+            break;
+        case 7:
+            found = slots[4].found;
+            break;
+        }
+        if (!found)
+            goto no_edge;
+        if (!take)
+            return 1;
+        output->position = found->position;
+        output->normal = found->normal;
+        output->direction = found->direction;
+        return 1;
+    }
+no_edge:
+    return 0;
+#undef SF_EDGE_MOVEMENT
 }
 #endif

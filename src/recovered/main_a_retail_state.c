@@ -494,15 +494,6 @@ int32_t LOSRotBoxV(void *box, int32_t dist, void *out, void *result)
     return (int32_t)sf_draft_call(0x80077278u, 4u, args);
 }
 
-uint8_t sub_8008B164(uint8_t *gobj, int32_t a, int32_t b)
-{
-    uint32_t args[3];
-    args[0] = (uint32_t)(uintptr_t)gobj;
-    args[1] = (uint32_t)a;
-    args[2] = (uint32_t)b;
-    return (uint8_t)sf_draft_call(0x8008B164u, 3u, args);
-}
-
 int32_t rcos(int32_t angle)
 {
     uint32_t args[1];

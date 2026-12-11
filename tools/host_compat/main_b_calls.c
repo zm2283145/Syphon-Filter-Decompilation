@@ -1301,6 +1301,15 @@ void SfSysStateApply(int32_t state, int32_t push)
     (void)sf_draft_call(0x80015E80u, 2u, args);
 }
 
+uint8_t sub_8008B164(uint8_t *gobj, int32_t a, int32_t b)
+{
+    uint32_t args[3];
+    args[0] = (uint32_t)(uintptr_t)gobj;
+    args[1] = (uint32_t)a;
+    args[2] = (uint32_t)b;
+    return (uint8_t)sf_draft_call(0x8008B164u, 3u, args);
+}
+
 /* Preserve the existing void host forwarding ABI for the matched PS1 routine. */
 SF_API void MovementGobjInitCAS(uint8_t *gobj, int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f)
 {
