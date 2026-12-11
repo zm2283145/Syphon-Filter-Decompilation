@@ -282,9 +282,6 @@ hints, and no `volatile` on ordinary variables.
   - sub_800E1C18
   - sub_8006CB74
 - EGSDebugAssert needs an authored-ASM scope.
-- sub_80066A74 (148 B, ends at 0x80066B08): retail NPCCopDamagedCallback without the XA call.
-  Retail loads the gameObjectsInfo base before scaling the index. The best natural C reaches 30/37
-  instructions; only a steering base-copy local gets closer, so it is parked.
 - 0x80066B08 is a five-argument call target from SUBWAY2 and appears to be the true start of
   NPCCopKilledWashington. The ledger entry starts at 0x80066B10 (612 B). Unresolved.
 - sub_800382B0 (513 instructions): best 498/513. The remaining difference is a register-allocation
@@ -385,6 +382,8 @@ Check `origin/main` and the claims folder before taking any of these.
 - Round 119 adds sub_80024654 (108 B), a shared animation callback that clears three bytes only when each object, animation, and state view exists. Thirteen retail table entries point to it. The old boundary name remains an address alias for the existing Data relocations; the next routine starts separately at 0x800246C0. No original name or separate Data credit is claimed. MAIN 482,868.
 - Round 120 adds sub_800932AC (48 B), which outputs the existing 256-byte save block, its size, and optionally the word at offset 0x80. Its return delay slot ends before SaveMemoryCardLoaded. No storage ownership, original name, or separate Data credit is claimed. MAIN 482,916.
 - Round 121 adds sub_80092FF8 (692 B), which packs the current controls, continue state, audio and display settings, and computes both checksums over the save payload. The byte-returning getters retain the retail masks, and signed integer promotion reproduces the level comparison. The checksum walk uses a word-array view of the same existing save block. No original name or separate Data credit is claimed. MAIN 483,608.
+
+- Round 125 adds sub_80066A74 (148 B), a US SUBWAY2-called MAIN helper that latches NPC state for model classes 53 and 76. It skips the model lookup for entity 666. The object byte offset is calculated before adding the table address, preserving the retail operand order. The two words at 0x80066B08 and the neighboring credited routine are left unchanged. MAIN 483,756.
 
 ## Deferred header batch (do once, at a session end)
 

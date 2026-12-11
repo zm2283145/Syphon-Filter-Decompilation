@@ -18969,4 +18969,23 @@ void sub_80092FF8(void)
     sfSaveView.fields.xorSum = xorSum;
     sfSaveView.fields.sum = sum;
 }
+
+/* US retail NPC latch at 0x80066A74. */
+void sub_80066A74(int16_t entity, int16_t id)
+{
+    extern uint8_t SfByte_801167C0;
+    int32_t index = entity;
+    const SfLevelObjectRecord76 *objects = gameObjectsInfo;
+    const SfLevelObjectRecord76 *object =
+        (const SfLevelObjectRecord76 *)((uintptr_t)(index * (int32_t)sizeof(*objects)) + (uintptr_t)objects);
+    int32_t kind;
+
+    if (index != 666)
+        kind = (int16_t)gameObjectsModelInfo[object->definition_00].class_00;
+    else
+        kind = 666;
+
+    if (!SfByte_801167C0 && (kind == 53 || kind == 76))
+        SfByte_801167C0 = 1;
+}
 #endif
