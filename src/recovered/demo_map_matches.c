@@ -19233,4 +19233,58 @@ void sub_8006682C(int32_t id, int32_t slot)
 
     npcList[slot] = -1;
 }
+
+void sub_800865EC(uint32_t panel)
+{
+    typedef struct {
+        uint8_t *text;
+        uint32_t reserved;
+        void *next;
+    } TextPanel;
+    typedef struct { int16_t x, y, w, h; } TextRect;
+    extern TextRect *textPanelRect(uint8_t *, int32_t) __asm__("SfTextStringRectOf");
+    extern SfDisplayView *gTextCamera;
+    extern uint32_t SfTextBackdropPoly[];
+    extern uint32_t SfRadarPolyColor;
+    TextPanel *line = (TextPanel *)(uintptr_t)panel;
+    TextRect rect;
+    TextRect *child = textPanelRect(line->text, 1);
+    int32_t x0, y0, x1, y1;
+    uint32_t left;
+
+    rect.x = child->x;
+    rect.y = child->y;
+    rect.w = child->w;
+    rect.h = child->h;
+    while ((line = line->next) != 0) {
+        child = textPanelRect(line->text, 1);
+        if (child->x < rect.x) {
+            rect.w += rect.x - child->x;
+            rect.x = child->x;
+        }
+        if (child->y < rect.y) {
+            rect.h += rect.y - child->y;
+            rect.y = child->y;
+        }
+        if (child->x + child->w > rect.x + rect.w)
+            rect.w = child->x + child->w - rect.x;
+        if (child->y + child->h > rect.y + rect.h)
+            rect.h = child->y + child->h - rect.y;
+    }
+    x0 = (rect.x -= 3);
+    left = (uint32_t)x0 & 0xFFFFu;
+    y0 = (rect.y -= 2);
+    rect.w += 7;
+    rect.h += 4;
+    x1 = rect.x + rect.w;
+    y1 = rect.y + rect.h;
+    SfTextBackdropPoly[4] = left | ((uint32_t)y0 << 16);
+    SfTextBackdropPoly[5] = left | ((uint32_t)y1 << 16);
+    SfTextBackdropPoly[6] = (uint16_t)x1 | ((uint32_t)y0 << 16);
+    SfTextBackdropPoly[7] = (uint16_t)x1 | ((uint32_t)y1 << 16);
+    if (SfTextBackdropPoly[0] == 0)
+        EGSDisplayAddPoly(gTextCamera, SfTextBackdropPoly);
+    SfTextBackdropPoly[3] = SfRadarPolyColor | 0x28000000;
+    ((uint8_t *)SfTextBackdropPoly)[15] |= 2;
+}
 #endif

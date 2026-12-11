@@ -16986,6 +16986,18 @@
        "--dont-force-G0",
        "--absolute-externs=npcList"
       ]
+    },
+    {
+      "name": "sub_800865EC",
+      "address": "0x800865EC",
+      "size": 580,
+      "target_sha256": "c8cb824bf984fe34605be009fcda2498315bb88377de9d30fc3867673b020507",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+       "-G8",
+       "--dont-force-G0",
+       "--absolute-externs=SfTextBackdropPoly,SfRadarPolyColor"
+      ]
     }
   ],
   "external_functions": [
@@ -19017,12 +19029,6 @@
       "name": "sub_8008CDE4",
       "address": "0x8008CDE4",
       "status": "Address alias for reconstructed PickupObjectIsNotMaxed; retained for existing byte-return caller declarations; no separate matching credit"
-    },
-    {
-      "name": "sub_800865EC",
-      "address": "0x800865EC",
-      "status": "unverified dependency",
-      "identity_evidence": "Authored name; retail address binding only (match-main): text panel close helper called by TextUpdate"
     },
     {
       "name": "sub_800869EC",

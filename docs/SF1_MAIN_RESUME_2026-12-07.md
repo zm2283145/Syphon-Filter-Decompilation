@@ -391,6 +391,8 @@ Check `origin/main` and the claims folder before taking any of these.
 
 - Rounds 139-140 add sub_8007E6A8 (36 B, animation-slot reset) and sub_80066768 / sub_8006682C (196 B / 28 B, NPC slot claim and release). All three are separate leaves after the preceding return and delay slot. A byte-stride loop preserves the original animation slot addressing, while the NPC helpers reuse the existing list, target-bank and movement-bank bindings. No new Data credit. MAIN 485,556.
 
+- Round 142 adds sub_800865EC (580 B), the text panel backdrop helper called by TextUpdate. It merges line rectangles and updates the existing backdrop polygon. Copying each halfword and masking the signed left edge in a word before packing preserves the retail schedule. No new Data credit. MAIN 486,136.
+
 ## Deferred header batch (do once, at a session end)
 
 These need shared-header edits, so they were held back from the per-round batches:
