@@ -17585,3 +17585,15 @@ void sub_80015364(uint8_t id,uint8_t priority,int32_t from,int32_t to,int32_t d0
     SfSysMessageQueue.count++;
 }
 #endif
+
+/* Retail 0x8005653C: BASEEXT and PARK forward two words to this entry.
+ * Only the low byte of the second word reaches the particle state byte. */
+#ifdef SF_PS1_MATCHING
+void sub_8005653C(int32_t value, int32_t byte)
+{
+    extern uint8_t SfByte_80116ACE;
+
+    (void)value;
+    SfByte_80116ACE = (uint8_t)byte;
+}
+#endif
