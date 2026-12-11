@@ -16893,6 +16893,18 @@
       "size": 48,
       "target_sha256": "c447369a0a7198e615147a373440b85528190d24fbc87639ed4b7fe45b217b8c",
       "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "sub_80092FF8",
+      "address": "0x80092FF8",
+      "size": 692,
+      "target_sha256": "c16b00a9be2ba709181a3fd7792998fb87680a513025c546d2307b5ee1446b3a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfByte_801168D0,SfScreenOffset,gAmbientLight,SfSaveGameState,mLevelData,gJoyMap,gSysInfo"
+      ]
     }
   ],
   "external_functions": [

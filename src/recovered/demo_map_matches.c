@@ -18893,4 +18893,80 @@ void sub_800932AC(uint32_t **block, uint32_t *size, uint32_t *word)
     if (word)
         *word = SfSaveBlockView[32];
 }
+
+/* US retail save-block writer at 0x80092FF8. */
+void sub_80092FF8(void)
+{
+    typedef struct { uint8_t b[4]; } SaveSlot;
+    typedef struct {
+        uint32_t level : 8, weapon : 8, radar : 1, flight : 1, highest : 5;
+        uint32_t stereo : 1, ambient : 6, systemFlag : 1, unused : 1;
+    } SaveBits;
+    typedef struct {
+        uint16_t health, armor;
+        SaveBits bits;
+        uint8_t volume[3], joyMap[8], unused;
+        uint32_t weaponsAvailable;
+        SaveSlot weapons[25];
+        uint16_t screen[2];
+        uint32_t savedWord;
+        uint8_t tail[0x74];
+        uint32_t xorSum, sum;
+    } SaveBlock;
+    typedef union {
+        SaveBlock fields;
+        uint32_t words[64];
+    } SaveView;
+    typedef struct {
+        int32_t weapon;
+        uint32_t weaponsAvailable;
+        SaveSlot weapons[26];
+        uint8_t tail[0x44];
+        uint16_t health, armor;
+    } ContinueState;
+    extern SaveView sfSaveView __asm__("SfSaveBlockView");
+    extern SaveBits sfSaveBits __asm__("mLevelData");
+    extern ContinueState sfContinueState __asm__("SfSaveGameState");
+    extern int32_t gJoyMap[];
+    extern uint16_t sfCurrentLevel __asm__("gSysInfo");
+    extern uint8_t SfByte_801168D0;
+    extern int32_t SfWord_801163B4;
+    extern uint8_t JoystickGetFlightControls(void);
+    extern uint8_t InterfaceRadarIsOn(void);
+    extern int32_t SysSoundGetMasterVolume(int32_t);
+    extern uint8_t SysSoundGetStereoFlag(void);
+    uint32_t xorSum = 0, sum = 0;
+    uint32_t *word;
+    int32_t i;
+
+    for (i = 0; i < 8; ++i)
+        sfSaveView.fields.joyMap[i] = gJoyMap[i];
+    sfSaveView.fields.weaponsAvailable = sfContinueState.weaponsAvailable;
+    for (i = 0; i < 25; ++i)
+        sfSaveView.fields.weapons[i] = sfContinueState.weapons[i + 1];
+    sfSaveView.fields.health = sfContinueState.health;
+    sfSaveView.fields.armor = sfContinueState.armor;
+    sfSaveBits.weapon = sfContinueState.weapon;
+    sfSaveBits.flight = JoystickGetFlightControls() != 0;
+    sfSaveBits.radar = InterfaceRadarIsOn() != 0;
+    sfSaveBits.ambient = gAmbientLight;
+    sfSaveView.fields.volume[0] = SysSoundGetMasterVolume(0);
+    sfSaveView.fields.volume[1] = SysSoundGetMasterVolume(1);
+    sfSaveView.fields.volume[2] = SysSoundGetMasterVolume(2);
+    sfSaveBits.stereo = SysSoundGetStereoFlag();
+    sfSaveBits.systemFlag = SfByte_801168D0;
+    sfSaveBits.level = sfCurrentLevel;
+    if ((int32_t)sfSaveBits.highest < (int32_t)sfSaveBits.level)
+        sfSaveBits.highest = sfSaveBits.level;
+    sfSaveView.fields.screen[0] = SfScreenOffset.x;
+    sfSaveView.fields.screen[1] = SfScreenOffset.y;
+    sfSaveView.fields.savedWord = SfWord_801163B4;
+    for (word = sfSaveView.words; word < sfSaveView.words + 62; ++word) {
+        uint32_t value = *word;
+        sum += value;
+        xorSum ^= value;
+    }
+    sfSaveView.fields.xorSum = xorSum;
+    sfSaveView.fields.sum = sum;
+}
 #endif
