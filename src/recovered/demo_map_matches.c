@@ -18060,4 +18060,90 @@ void sub_8006AE14(int32_t object_id, void *position, uint8_t variant)
     SfEffectState_8011E880.variant = variant;
     SysExeTickQueueTimer((void *)sub_8006ACEC, 5, (int32_t)(uintptr_t)&SfEffectState_8011E880);
 }
+
+/* Retail 0x80015E80: applies a system state and its transition-side effects. */
+void SfSysStateApply(int32_t state, int32_t push)
+{
+    extern int32_t gSystemState;
+    extern int32_t SfWord_80115C80;
+    extern uint32_t SfWord_80115CD4;
+    extern uint8_t *gObjPlayer;
+    extern uint16_t SfStreamFlags;
+    extern char SfStateStallOverlay_80115CA8[];
+    extern const char SfStateOverlayName_80010090[];
+    extern const char SfData_80010050[];
+    extern const char SfSystemSourceFile[];
+    extern uint8_t SfStateOverlayBase_80146630[];
+    extern void sub_8006C12C(int32_t channel);
+    extern void UnpauseTerrainStream(void);
+    extern void PauseTerrainStream(void);
+    extern void SysStopXA(void);
+    extern void sub_80082724(void);
+    extern void EGSDisplayStopLevel(void);
+    extern void sub_800CA618(void);
+    extern int32_t DrawSync(int32_t mode);
+    extern int32_t SysLoadOverlay(const char *name, void *base, uint8_t flags);
+    extern void SysLoadTextureCacheOverlay(const char *name, uint32_t flags);
+    extern void EGSMemSetHeap(uint32_t address);
+    extern void EGSDisplayResetOTs(void);
+    extern uint32_t EGSMemAvail(void);
+    extern int32_t EGSDisplayMalloc(int32_t size);
+    extern void SysStall(char *overlay, int32_t mode, void (*callback)(void));
+    extern void sub_80015CA0(void);
+    extern void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
+
+    gSystemState = state;
+    switch (state) {
+    case 0:
+        sub_8006C12C(0);
+        UnpauseTerrainStream();
+        break;
+    case 1:
+    case 2:
+        break;
+    case 3:
+        PauseTerrainStream();
+        break;
+    case 4:
+        if (push) {
+            SysStopXA();
+            sub_80082724();
+            SfWord_80115C80 = 0;
+            if (SfWord_80115CD4) {
+                gObjPlayer = 0;
+                EGSDisplayStopLevel();
+                sub_800CA618();
+                DrawSync(0);
+            }
+            SysLoadOverlay(SfStateOverlayName_80010090, SfStateOverlayBase_80146630, 1);
+            SysLoadTextureCacheOverlay(SfData_80010050, 0);
+            if (SfWord_80115CD4) {
+                sub_800CA618();
+                EGSMemSetHeap(SfWord_80115CD4);
+                EGSDisplayResetOTs();
+                EGSDisplayMalloc(EGSMemAvail());
+            }
+        }
+        break;
+    case 5:
+    case 6:
+        break;
+    case 7:
+        if (push) {
+            SfStreamFlags &= ~1;
+            SysStall(SfStateStallOverlay_80115CA8, 14, sub_80015CA0);
+        }
+        break;
+    case 8:
+    case 9:
+        break;
+    case 10:
+        if ((uint32_t)state >= 10)
+            EGSDebugAssert(1, 0, SfSystemSourceFile, 1462);
+        break;
+    default:
+        EGSDebugAssert(1, 0, SfSystemSourceFile, 1467);
+        break;
+    }
+}
 #endif

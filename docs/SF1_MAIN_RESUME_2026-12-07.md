@@ -369,6 +369,8 @@ Check `origin/main` and the claims folder before taking any of these.
 
 - Round 98 adds the timed gas-effect starter sub_8006AE14 (352 B) and its tick sub_8006ACEC (296 B). The starter keeps the byte-wide variant and a local copy of the four-word particle template. The tick caps each reschedule delay to the remaining duration and merges its flag-clear paths into one write. Three authored views bind existing addresses; no Data or regional credit changes. MAIN 476,160.
 
+- Round 99 adds SfSysStateApply (416 B, authored name; unnamed prototype counterpart at 0x80015A64). The compiler-generated dispatch table matches all eleven retail entries (44 B); the four zero fill bytes in the local linked section are unowned. The native forwarding body is unchanged and the hardware and overlay addresses are binding-only. No separate Data or regional credit changes. MAIN 476,576.
+
 ## Deferred header batch (do once, at a session end)
 
 These need shared-header edits, so they were held back from the per-round batches:

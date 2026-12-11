@@ -433,13 +433,6 @@ int sf_host_printf_s(const char *format, const char *text)
     return 0;
 }
 
-void SfSysStateApply(int32_t state, int32_t push)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)state;
-    args[1] = (uint32_t)push;
-    (void)sf_draft_call(0x80015E80u, 2u, args);
-}
 void TerrainStreamCallback(uint8_t *request)
 {
     uint32_t args[1];

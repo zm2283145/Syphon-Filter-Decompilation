@@ -16701,6 +16701,26 @@
       "assembler_flags": [
         "--absolute-externs=SfEffectState_8011E880,SfEffectConfig_8010C618"
       ]
+    },
+    {
+      "name": "SfSysStateApply",
+      "address": "0x80015E80",
+      "size": 416,
+      "target_sha256": "db22bb1524cf1ab5e6b15a33b54a05190ae6d21155c6ea5279f0af0f9a49102e",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=SfWord_80115CD4,gObjPlayer,SfStreamFlags"
+      ],
+      "rodata": {
+        "address": "0x800100C0",
+        "size": 44,
+        "target_sha256": "cb0bae81f341ba7b29a864d3ee1ee668f42f945666c94061d4eb18f987235c1a",
+        "unowned_alignment_pad": {
+          "bytes": 4,
+          "reason": "Eleven retail entries occupy 44 bytes; the following retail word is outside the table. GCC emits four zero fill bytes to complete alignment."
+        }
+      }
     }
   ],
   "external_functions": [
@@ -17960,11 +17980,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "SfSysStateApply",
-      "address": "0x80015E80",
-      "status": "AUTHORED name: static state-change routine (prototype 0x80015A64 has no SIPHON.MAP symbol); called by SysStatePush/SysStatePop/SysSetState. Reference only, no matching credit."
-    },
-    {
       "name": "NPCSetAwarenessLevel",
       "address": "0x80059FCC",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -18755,6 +18770,31 @@
   "global_pointer": "0x80115C68",
   "prototype_global_pointer": "0x8010F600",
   "global_symbols": [
+    {
+      "name": "SfWord_80115CD4",
+      "address": "0x80115CD4",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored heap address access view used by SfSysStateApply. No Data credit."
+    },
+    {
+      "name": "SfStateStallOverlay_80115CA8",
+      "address": "0x80115CA8",
+      "size": 1,
+      "identity_evidence": "Authored address view for the overlay name passed to SysStall. Allocation extent unknown; no Data credit."
+    },
+    {
+      "name": "SfStateOverlayName_80010090",
+      "address": "0x80010090",
+      "size": 1,
+      "identity_evidence": "Authored address view for the first argument to SysLoadOverlay. Allocation extent unknown; no Data credit."
+    },
+    {
+      "name": "SfStateOverlayBase_80146630",
+      "address": "0x80146630",
+      "size": 1,
+      "identity_evidence": "Authored address view for the load destination passed to SysLoadOverlay. Allocation extent unknown; no Data credit."
+    },
     {
       "name": "SfEffectTemplate_800120B4",
       "address": "0x800120B4",

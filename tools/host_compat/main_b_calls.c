@@ -1293,6 +1293,14 @@ void JoystickGobjTeleport(void *gobj, int32_t *position, void *orientation, int3
     (void)sf_draft_call(0x80039600u, 4u, args);
 }
 
+void SfSysStateApply(int32_t state, int32_t push)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)state;
+    args[1] = (uint32_t)push;
+    (void)sf_draft_call(0x80015E80u, 2u, args);
+}
+
 /* Preserve the existing void host forwarding ABI for the matched PS1 routine. */
 SF_API void MovementGobjInitCAS(uint8_t *gobj, int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f)
 {
