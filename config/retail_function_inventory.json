@@ -5278,8 +5278,10 @@
       "address": "0x8005B238",
       "name": "sub_8005B238",
       "evidence": [
-        "prototype_relocation_unique_candidate"
-      ]
+        "prototype_relocation_unique_candidate",
+        "exact_reconstructed_C_match"
+      ],
+      "identity_evidence": "Independent US routine between NPCShoot's return and getPointActionLink. The indexed link bytes and action flags use the same offsets and 12-byte stride as getPointActionLink; the routine writes and returns a three-word coordinate view. No direct caller identified."
     },
     {
       "address": "0x8005B3A4",

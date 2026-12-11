@@ -106,6 +106,51 @@ void SysStopSong(int32_t type, int32_t song)
         }
     }
 }
+
+#endif
+
+/* US retail 0x8005B238: selects an action neighbor or the first link. */
+#ifdef SF_PS1_MATCHING
+int32_t *sub_8005B238(void *points, void *object)
+{
+    typedef struct {
+        int16_t x, y, z;
+        uint16_t flags;
+        int8_t edges[4];
+    } SfRoutePoint;
+    typedef struct {
+        uint8_t pad00[67];
+        uint8_t current;
+    } SfRouteState;
+    extern int32_t SfRouteDestination_8011CED8[3];
+    SfRoutePoint *table = points;
+    int32_t *result = 0;
+    SfRouteState *state = *(SfRouteState **)((uint8_t *)object + 28);
+    int32_t i = 0;
+    int32_t preferred = 1;
+    int32_t *destination = SfRouteDestination_8011CED8;
+
+    for (; i < 3; i++) {
+        int32_t index = *(i + table[state->current].edges);
+        if (index >= 0) {
+            SfRoutePoint *point = (SfRoutePoint *)((uintptr_t)(index * sizeof(*table)) + (uintptr_t)table);
+            if (((point->flags & 0xf00) >> 8) == preferred) {
+                destination[0] = point->x;
+                destination[1] = point->y;
+                result = destination;
+                result[2] = point->z;
+                break;
+            }
+        }
+    }
+    if (!result) {
+        SfRouteDestination_8011CED8[0] = table[table[state->current].edges[0]].x;
+        SfRouteDestination_8011CED8[1] = table[table[state->current].edges[0]].y;
+        SfRouteDestination_8011CED8[2] = table[table[state->current].edges[0]].z;
+        result = SfRouteDestination_8011CED8;
+    }
+    return result;
+}
 #endif
 
 /* 0x8006BC98: SysPlaySong (prototype MAP name; counterpart 0x8006A7F8). Plays a song: type 3 starts the music underscore at default volume/pan; otherwise computes volume and pan from the source (iSndCalcVolPan), starts the sound through PlaySoundVolPan (falling back to the song id as handle) and, for looping songs with a source, records {type, handle, source} in the first free looping-song table entry. Returns the handle (-1 for the underscore). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */

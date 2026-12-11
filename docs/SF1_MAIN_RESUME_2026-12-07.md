@@ -375,6 +375,7 @@ Check `origin/main` and the claims folder before taking any of these.
 - Round 102 adds DamageExplosion (508 B), which applies radial damage and the associated particle and camera effects. The shared effect argument starts after radius selection, allowing GCC to reuse the dead outer-radius register without another save. Its shake-vector address binding carries no separate Data credit. MAIN 477,856.
 - Round 103 splits the former 456-byte unidentified inventory span into the mission-failure reporter at 0x80017BB0 (116 B) and LevelObjectiveComplete at 0x80017C24 (340 B). Reviewed US overlay calls corroborate both entries. The halfword objective parameter reproduces the index conversion without an extra move. No overlay or Data credit changes. MAIN 478,312.
 - Round 104 adds SfXAReadyCallback (552 B at 0x800C6298, authored name). It reads the sector header, advances queued XA playback, and stops after repeated CD errors. Capturing the pending record before resetting playback bookkeeping reproduced the final six instruction differences. PrepareXA retains its existing binding and host fallback; no SDK or Data credit changes. MAIN 478,864.
+- Round 105 adds sub_8005B238 (364 B), an independent route-neighbor selector using the same 12-byte point layout as getPointActionLink. It prefers the first valid action neighbor and falls back to link zero. The three-coordinate result is an access view only; no original symbol, direct caller, or Data credit is claimed. MAIN 479,228.
 
 ## Deferred header batch (do once, at a session end)
 
