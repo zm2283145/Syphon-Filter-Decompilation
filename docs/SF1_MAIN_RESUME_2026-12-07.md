@@ -413,6 +413,8 @@ Check `origin/main` and the claims folder before taking any of these.
 
 - Round 194 adds sub_8008E280 (316 B), the pickup-facing flag helper called twice by the pickup dispatcher. Loading all three components before inverting the vertical component preserves the CDK schedule. The chain helper at 0x8008E5D4 remains uncredited. MAIN 496,128.
 
+- Round 195 adds sub_80076380 (688 B), the LOS height adjustment read by GetSortOrder. Isolating the exceptional `-3` result for a narrow descending gap leaves a shared signed-step path and preserves both register allocation and instruction order. The other LOS and text drafts remain uncredited. MAIN 496,816.
+
 ## Deferred header batch (do once, at a session end)
 
 These need shared-header edits, so they were held back from the per-round batches:

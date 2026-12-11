@@ -17125,6 +17125,20 @@
       "assembler_flags": [
         "--absolute-externs=gameObjectsInfo,gObjPlayer"
       ]
+    },
+    {
+      "name": "sub_80076380",
+      "address": "0x80076380",
+      "size": 688,
+      "target_sha256": "0ad6cb702db172125b6479c17517f4e28e7c3b988720f7f64b06c707e75da317",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [
+        "-G8"
+      ],
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo"
+      ]
     }
   ],
   "external_functions": [
@@ -19043,7 +19057,8 @@
     },
     {
       "name": "sub_80076380",
-      "address": "0x80076380"
+      "address": "0x80076380",
+      "status": "Exact US retail implementation; existing link binding for GetSortOrder retained."
     },
     {
       "name": "SysStreamTextureCacheOverlay",
