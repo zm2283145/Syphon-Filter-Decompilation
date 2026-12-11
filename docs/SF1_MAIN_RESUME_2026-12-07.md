@@ -287,12 +287,8 @@ hints, and no `volatile` on ordinary variables.
 - sub_800382B0 (513 instructions): best 498/513. The remaining difference is a register-allocation
   tie between the joystick and strafe values.
 - sub_80038098: retail keeps a dead `still` computation that gcc 2.7.2 always removes from natural C.
-- sub_80080758 (364 B, retail TerrainStreamCallback without the prototype's unk9C fix-up; needs
-  `--expand-div`, assert line 486): with the UnfilteredSyphon structure, loop.c hoists the `-1`
-  compare constant into $23. The loop is 29 real insns, which is below the threshold, so this adds a
-  $23 save and a 56-byte frame (2/93). Writing `off %= gSectorsPerBlock << 11;` before the store adds
-  one insn and gives the right size, at 89/91. What remains is that `mfhi` lands in $16 (off)
-  instead of $3.
+- `TerrainStreamCallback` is resolved in round 230. Using a separate remainder scalar closed
+  the two-word register difference in the earlier same-size draft (UnfilteredSyphon orientation).
 
 ## Next fresh candidates (best-first)
 
@@ -418,6 +414,7 @@ Check `origin/main` and the claims folder before taking any of these.
 - Round 196 adds sub_8008E764 (1,672 B), the pickup path, rotation, and motion event helper. Sharing the real velocity temporary across two event paths preserves the frame layout; decrementing the unsigned seven-bit count in its nonzero arm preserves its delay-slot schedule. Two retail calls and adjacent returns corroborate the new inventory entry. The 400-byte chain helper at 0x8008E5D4 remains uncredited; no Data bytes are claimed. MAIN 498,488.
 
 - Round 200 adds sub_8008AD30 (1,076 B), the friendly-edge cache initializer and five-way selector. Casting the original object parameter at its field accesses rather than copying it into a typed local preserves the prologue save order. The five table entries match the existing 20-byte Data proof at 0x80012820; the compiler's four zero alignment bytes remain unowned. The host forwarding path and the independent sub_80088EFC hold are unchanged. MAIN 499,564.
+- Round 230 adds `TerrainStreamCallback` (364 B at `0x80080758`). `ActivateSector` passes its address to `StreamRequest`. Keeping the serialized offset and reduced remainder as distinct scalars matches the `mfhi` destination and final address addition without register forcing. The existing caller, host forwarding body, and Data proofs are unchanged. MAIN 499,928.
 
 ## Deferred header batch (do once, at a session end)
 

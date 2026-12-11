@@ -7203,10 +7203,12 @@
     },
     {
       "address": "0x80080758",
-      "name": "sub_80080758",
+      "name": "TerrainStreamCallback",
       "evidence": [
-        "source_definition"
-      ]
+        "source_definition",
+        "exact_reconstructed_C_match"
+      ],
+      "identity_evidence": "ActivateSector materializes this callback at 0x80081C10 and passes it to StreamRequest at 0x80081C28. The preceding return at 0x80080750 and the callback's return delay slot at 0x800808C0 bound the 364-byte retail function."
     },
     {
       "address": "0x800808C4",

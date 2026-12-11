@@ -543,11 +543,67 @@ int sf_host_printf_s(const char *format, const char *text)
     return 0;
 }
 
+/* US retail 0x80080758: relocates streamed sector offsets and initializes the loaded sector. */
 void TerrainStreamCallback(uint8_t *request)
 {
+#ifdef SF_PS1_MATCHING
+    typedef struct {
+        uint8_t reserved[16];
+        SfAddress box;
+    } TerrainGeometry;
+    typedef struct {
+        TerrainGeometry *geometry;
+        uint32_t pages[4];
+        uint8_t reserved[40];
+    } TerrainSector;
+    typedef struct {
+        uint32_t header;
+        uint32_t offsets[33];
+        uint32_t reserved;
+        uint32_t pages[4];
+    } TerrainDefinition;
+    extern TerrainSector *sectors __asm__("gTerrSector");
+    extern int32_t gSectorsPerBlock;
+    extern const char SfTerrainSourceFile[];
+    extern void SectorActivated(int32_t), HotboxInit(void *), InitBxv(SfAddress);
+    extern void ClearTerrainCachePending(int32_t);
+    extern int32_t ObjectSetSectorLighting(int32_t);
+    int32_t sector = *(int32_t *)(request + 24);
+    TerrainSector *entry = &sectors[sector];
+    TerrainDefinition *definition = (TerrainDefinition *)(uintptr_t)entry->pages[0];
+    TerrainGeometry *geometry = entry->geometry;
+    int32_t i;
+
+    for (i = 0; i < 4; ++i) {
+        definition->pages[i] = entry->pages[i];
+    }
+
+    for (i = 0; i < 33; ++i) {
+        uint32_t offset = definition->offsets[i];
+        int32_t page = offset / ((uint32_t)gSectorsPerBlock << 11);
+
+        if (offset != (uint32_t)-1 && offset != 0) {
+            uint32_t remainder = offset;
+
+            if (page >= 4) {
+                EGSDebugAssert(1, 0, SfTerrainSourceFile, 486);
+            }
+            remainder %= (uint32_t)gSectorsPerBlock << 11;
+            definition->offsets[i] = definition->pages[page] + remainder;
+        }
+    }
+
+    SectorActivated(sector);
+    HotboxInit(geometry);
+    EGSDisplayGetSectorBox((int16_t *)definition, (int32_t *)(uintptr_t)geometry->box);
+    InitBxv(geometry->box);
+    ObjectSetSectorLighting(sector);
+    ClearTerrainCachePending(sector);
+#else
     uint32_t args[1];
     args[0] = (uint32_t)(uintptr_t)request;
     (void)sf_draft_call(0x80080758u, 1u, args);
+#endif
 }
 void TerrainUpdateActivation(int32_t flag)
 {

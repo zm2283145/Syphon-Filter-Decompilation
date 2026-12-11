@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "ec82abff018e9d959d9d243bbc24cf9459714eebb26e2a3f718f9a228340ad4c",
+  "source_digest": "2052c8d0c014faa8b2f830d8f0d986494f93a11e873ddc3a2ec198c2025880d7",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -23604,6 +23604,22 @@
       }
     },
     {
+      "name": "TerrainStreamCallback",
+      "source_path": "src/recovered/main_a_retail_state.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "address": "0x80080758",
+      "target_size": 364,
+      "compiled_size": 364,
+      "compiled_sha256": "5cb8ba9acbce160035c34f573726f0a1b558553eea162e02cfd4599fbfe0d444",
+      "exact": true
+    },
+    {
       "name": "sub_8008AD30",
       "source_path": "src/recovered/demo_map_matches.c",
       "compiler": "gcc-2.7.2-psx",
@@ -24216,7 +24232,7 @@
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "ec82abff018e9d959d9d243bbc24cf9459714eebb26e2a3f718f9a228340ad4c",
+    "source_digest": "2052c8d0c014faa8b2f830d8f0d986494f93a11e873ddc3a2ec198c2025880d7",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
