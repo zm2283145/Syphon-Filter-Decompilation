@@ -18287,6 +18287,150 @@ void sub_80088FB4(void *context)
 }
 #endif
 
+#ifdef SF_PS1_MATCHING
+/* US retail 0x8008AD30: initializes the friendly-edge cache and runs the requested group once. */
+void sub_8008AD30(void *object, int32_t edge)
+{
+    typedef struct Vec { int32_t x, y, z, pad; } Vec;
+    typedef struct ShortExtent {
+        uint8_t pad_00[4];
+        int16_t x;
+        uint8_t pad_06[4];
+        int16_t y;
+        uint8_t pad_0c[4];
+        int16_t z;
+    } ShortExtent;
+    typedef struct ModelPoint {
+        uint8_t pad_00[20];
+        Vec position;
+    } ModelPoint;
+    typedef struct Pose {
+        uint8_t pad_00[8];
+        const ModelPoint *secondary;
+        uint8_t pad_0c[20];
+        const ModelPoint *primary;
+    } Pose;
+    typedef struct RenderInfo {
+        uint8_t pad_00[12];
+        const ShortExtent *extent;
+        uint8_t pad_10[8];
+        const Pose *pose;
+    } RenderInfo;
+    typedef struct Motion {
+        Vec position;
+        uint8_t pad_10[80];
+        Vec offset, velocity;
+    } Motion;
+    typedef struct Actor {
+        uint8_t pad_00[8];
+        const RenderInfo *render;
+        const Motion *motion;
+    } Actor;
+    typedef struct Slot {
+        uint8_t pad_00[32];
+        uint8_t ready;
+        uint8_t pad_21[3];
+        int32_t count;
+        uint8_t pad_28[68];
+    } Slot;
+    typedef struct FoundFace { uint8_t bytes[88]; } FoundFace;
+    typedef struct Scratch {
+        Slot slots[5];
+        uint8_t collected;
+        uint8_t pad_21d[3];
+        Vec origin, extent, travel, reference, primary, secondary;
+        FoundFace faces[32];
+        int32_t face_count;
+    } Scratch;
+    extern Scratch sf_edge_scratch __asm__("SfFriendlyEdges_8010D038");
+    extern int32_t FriendlyGobjGetReferenceY(uint8_t *, uint8_t);
+    extern void sub_80088FB4(void *);
+    extern void sub_80089440(void *, void *, void *);
+    extern int32_t sf_edge_case_3(Actor *, Scratch *) __asm__("sub_8008A31C");
+    extern void sf_edge_case_4(Actor *, Scratch *) __asm__("nullsub_9");
+    extern void sf_edge_case_5(Actor *, Scratch *) __asm__("sub_8008A3BC");
+    extern void sf_edge_case_6(Actor *, Scratch *) __asm__("sub_8008A3DC");
+    extern void sf_edge_case_7(Actor *, Scratch *) __asm__("sub_8008A3FC");
+    Scratch *scratch = &sf_edge_scratch;
+#define SF_EDGE_ACTOR ((Actor *)object)
+
+    if (!scratch->collected) {
+        int32_t i;
+        scratch->collected = 1;
+        scratch->origin = SF_EDGE_ACTOR->motion->position;
+        scratch->primary.x = SF_EDGE_ACTOR->render->pose->primary->position.x;
+        scratch->primary.y = SF_EDGE_ACTOR->render->pose->primary->position.y;
+        scratch->primary.z = SF_EDGE_ACTOR->render->pose->primary->position.z;
+        scratch->primary.y = -scratch->primary.y;
+        scratch->secondary.x = SF_EDGE_ACTOR->render->pose->secondary->position.x;
+        scratch->secondary.y = SF_EDGE_ACTOR->render->pose->secondary->position.y;
+        scratch->secondary.z = SF_EDGE_ACTOR->render->pose->secondary->position.z;
+        scratch->secondary.y = -scratch->secondary.y;
+        scratch->reference = scratch->origin;
+        scratch->reference.y = FriendlyGobjGetReferenceY((uint8_t *)object, 0);
+        scratch->extent.x = SF_EDGE_ACTOR->render->extent->x;
+        scratch->extent.y = SF_EDGE_ACTOR->render->extent->y;
+        scratch->extent.z = SF_EDGE_ACTOR->render->extent->z;
+        scratch->extent.y = -scratch->extent.y;
+        scratch->travel.x = SF_EDGE_ACTOR->motion->offset.x + SF_EDGE_ACTOR->motion->velocity.x;
+        scratch->travel.y = SF_EDGE_ACTOR->motion->offset.y + SF_EDGE_ACTOR->motion->velocity.y;
+        scratch->travel.z = SF_EDGE_ACTOR->motion->offset.z + SF_EDGE_ACTOR->motion->velocity.z;
+#define SF_TRUNCATE_TRAVEL(n) ((n) >= 0 ? (n) >> 12 : -(-(n) >> 12))
+        scratch->travel.x = SF_TRUNCATE_TRAVEL(scratch->travel.x);
+        scratch->travel.y = SF_TRUNCATE_TRAVEL(scratch->travel.y);
+        scratch->travel.z = SF_TRUNCATE_TRAVEL(scratch->travel.z);
+#undef SF_TRUNCATE_TRAVEL
+        sub_80088FB4(scratch);
+        scratch->slots[0].ready = 0;
+        scratch->slots[1].ready = 0;
+        scratch->slots[2].ready = 0;
+        scratch->slots[3].ready = 0;
+        scratch->slots[4].ready = 0;
+        scratch->slots[0].count = 0;
+        scratch->slots[1].count = 0;
+        scratch->slots[2].count = 0;
+        scratch->slots[3].count = 0;
+        scratch->slots[4].count = 0;
+        for (i = 0; i < scratch->face_count; ++i)
+            sub_80089440(object, scratch, &scratch->faces[i]);
+    }
+
+    switch (edge) {
+    case 3:
+        if (!scratch->slots[0].ready) {
+            scratch->slots[0].ready = 1;
+            sf_edge_case_3(object, scratch);
+        }
+        break;
+    case 4:
+        if (!scratch->slots[1].ready) {
+            scratch->slots[1].ready = 1;
+            sf_edge_case_4(object, scratch);
+        }
+        break;
+    case 5:
+        if (!scratch->slots[2].ready) {
+            scratch->slots[2].ready = 1;
+            sf_edge_case_5(object, scratch);
+        }
+        break;
+    case 6:
+        if (!scratch->slots[3].ready) {
+            scratch->slots[3].ready = 1;
+            sf_edge_case_6(object, scratch);
+        }
+        break;
+    case 7:
+        if (!scratch->slots[4].ready) {
+            scratch->slots[4].ready = 1;
+            sf_edge_case_7(object, scratch);
+        }
+        break;
+    }
+#undef SF_EDGE_ACTOR
+}
+#endif
+
 /* US retail 0x8008B164: queries the found edge and optionally copies its vectors. */
 uint8_t sub_8008B164(void *object, int32_t edge, uint8_t take)
 {

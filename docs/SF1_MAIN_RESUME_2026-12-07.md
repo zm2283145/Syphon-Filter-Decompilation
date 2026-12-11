@@ -417,6 +417,8 @@ Check `origin/main` and the claims folder before taking any of these.
 
 - Round 196 adds sub_8008E764 (1,672 B), the pickup path, rotation, and motion event helper. Sharing the real velocity temporary across two event paths preserves the frame layout; decrementing the unsigned seven-bit count in its nonzero arm preserves its delay-slot schedule. Two retail calls and adjacent returns corroborate the new inventory entry. The 400-byte chain helper at 0x8008E5D4 remains uncredited; no Data bytes are claimed. MAIN 498,488.
 
+- Round 200 adds sub_8008AD30 (1,076 B), the friendly-edge cache initializer and five-way selector. Casting the original object parameter at its field accesses rather than copying it into a typed local preserves the prologue save order. The five table entries match the existing 20-byte Data proof at 0x80012820; the compiler's four zero alignment bytes remain unowned. The host forwarding path and the independent sub_80088EFC hold are unchanged. MAIN 499,564.
+
 ## Deferred header batch (do once, at a session end)
 
 These need shared-header edits, so they were held back from the per-round batches:

@@ -16723,6 +16723,27 @@
       }
     },
     {
+      "name": "sub_8008AD30",
+      "address": "0x8008AD30",
+      "size": 1076,
+      "target_sha256": "56e7170ecaf20d6118973798af0ca59bdaa01edfad28bc2d7c38d65d95dc57dc",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfFriendlyEdges_8010D038"
+      ],
+      "rodata": {
+        "address": "0x80012820",
+        "size": 20,
+        "target_sha256": "fe5cd923ba510fabb2e81132a290bab1edc8dfabb24fc0666540d9306b5811eb",
+        "unowned_alignment_pad": {
+          "bytes": 4,
+          "reason": "Five retail table entries occupy 20 bytes; the assembler emits four zero bytes outside the table to complete alignment."
+        }
+      }
+    },
+    {
       "name": "sub_8008B164",
       "address": "0x8008B164",
       "size": 532,
@@ -18502,11 +18523,6 @@
       "name": "LOSRotBoxV",
       "address": "0x80077278",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "sub_8008AD30",
-      "address": "0x8008AD30",
-      "status": "US retail call target of sub_8008B164; reference only, no matching credit."
     },
     {
       "name": "sub_80088EFC",
