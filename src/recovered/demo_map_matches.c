@@ -18883,4 +18883,14 @@ void sub_80024654(int16_t id)
         }
     }
 }
+
+/* US retail save-block accessor at 0x800932AC. */
+void sub_800932AC(uint32_t **block, uint32_t *size, uint32_t *word)
+{
+    extern uint32_t SfSaveBlockView[64];
+    *block = SfSaveBlockView;
+    *size = sizeof(SfSaveBlockView);
+    if (word)
+        *word = SfSaveBlockView[32];
+}
 #endif
