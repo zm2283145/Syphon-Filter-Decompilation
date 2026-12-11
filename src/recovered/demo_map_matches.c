@@ -18848,4 +18848,39 @@ void sub_80096708(uint8_t *record)
     context->contact.z = offset.z + contact.z;
 #undef SF_WHOLE_FIXED
 }
+
+/* US retail animation callback at 0x80024654. Its table entries share one guarded three-byte reset. */
+void sub_80024654(int16_t id)
+{
+    typedef struct {
+        uint8_t unused[29];
+        uint8_t state[3];
+    } ResetState;
+    typedef struct {
+        uint8_t unused[416];
+        ResetState *state;
+    } ResetAnimation;
+    typedef struct {
+        uint8_t unused[12];
+        ResetAnimation *animation;
+    } ResetRuntime;
+    typedef struct {
+        uint8_t unused[52];
+        ResetRuntime *runtime;
+        uint8_t tail[20];
+    } ResetObject;
+    extern ResetObject *sfResetObjects __asm__("gameObjectsInfo");
+    ResetRuntime *runtime = sfResetObjects[id].runtime;
+    if (runtime) {
+        ResetAnimation *animation = runtime->animation;
+        if (animation) {
+            ResetState *state = animation->state;
+            if (state) {
+                state->state[0] = 0;
+                state->state[1] = 0;
+                state->state[2] = 0;
+            }
+        }
+    }
+}
 #endif
