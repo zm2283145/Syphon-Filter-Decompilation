@@ -16998,6 +16998,19 @@
        "--dont-force-G0",
        "--absolute-externs=SfTextBackdropPoly,SfRadarPolyColor"
       ]
+    },
+    {
+      "name": "NPCRestore",
+      "address": "0x800663A8",
+      "size": 960,
+      "target_sha256": "ce58a8ebf50074b298ad93cab52be279d156e0e8614c661174cfcf7dfa2298d1",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+       "-G8",
+       "--dont-force-G0",
+       "--absolute-la",
+       "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gObjPlayer,gExeTick,generatorInfo,gSysInfo"
+      ]
     }
   ],
   "external_functions": [
@@ -18904,10 +18917,6 @@
     {
       "name": "NPCDeactivate",
       "address": "0x80065FA0"
-    },
-    {
-      "name": "NPCRestore",
-      "address": "0x800663A8"
     },
     {
       "name": "sub_80027094",

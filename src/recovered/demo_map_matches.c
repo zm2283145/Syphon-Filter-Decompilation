@@ -19287,4 +19287,113 @@ void sub_800865EC(uint32_t panel)
     SfTextBackdropPoly[3] = SfRadarPolyColor | 0x28000000;
     ((uint8_t *)SfTextBackdropPoly)[15] |= 2;
 }
+
+void NPCRestore(int32_t id, uint8_t resumeMode, int32_t savedFlags, uint8_t pathPoint)
+{
+    typedef struct {
+        uint8_t reserved_00[16];
+        uint32_t originX, originY, originZ;
+        uint8_t reserved_1c[4];
+        uint32_t flags;
+        uint32_t tick;
+        uint8_t reserved_28[27];
+        uint8_t currentPoint, nextPoint;
+        uint8_t reserved_45[3];
+        uint8_t resumeMode;
+    } RestoreNpc;
+    typedef struct { uint8_t reserved[12]; SfFrame *frame; } RestoreAnim;
+    typedef struct {
+        uint8_t flags0, flags1;
+        int16_t id;
+        uint32_t reserved_04;
+        RestoreAnim *anim;
+        uint8_t reserved_0c[16];
+        RestoreNpc *npc;
+        uint8_t reserved_20[3];
+        uint8_t stateFlags;
+    } RestoreObject;
+    typedef struct {
+        int32_t model;
+        uint8_t reserved_04[20];
+        SfVector3 position;
+        uint8_t reserved_24[12];
+        int32_t refId;
+        RestoreObject *object;
+        uint8_t reserved_38[20];
+    } RestoreObjectInfo;
+    typedef struct { int16_t type; uint8_t reserved[18]; } RestoreModel;
+    typedef struct { int16_t x, y, z; uint8_t reserved[6]; } RestorePathPoint;
+    typedef struct { uint8_t data[16]; } RestoreGenerator;
+    extern RestoreObjectInfo *restoreObjects __asm__("gameObjectsInfo");
+    extern RestoreModel *restoreModels __asm__("gameObjectsModelInfo");
+    extern RestoreObject *restorePlayer __asm__("gObjPlayer");
+    extern RestoreGenerator *restoreGeneratorInfo __asm__("generatorInfo");
+    extern RestorePathPoint *restorePathInfo __asm__("pathInfo");
+    extern uint16_t restoreLevel __asm__("gSysInfo");
+    extern uint32_t gExeTick;
+    extern int32_t NPCCreateGenerator(uint8_t *, int32_t, int32_t, int32_t);
+    RestoreObject *object = restoreObjects[id].object;
+    RestoreNpc *npc = object->npc;
+    int32_t ref;
+    int32_t refType;
+    int32_t generator;
+    int32_t start;
+    SfVector3 position;
+    RestoreObject *linked;
+
+    if (!(savedFlags & 0x40)) {
+        object->stateFlags |= 2;
+        if (object->id != 666 && restoreModels[restoreObjects[object->id].model].type == 92 &&
+            (uint32_t)(restoreLevel - 11) < 2 && (savedFlags & 0x80)) {
+            object->flags0 |= 0x20;
+        }
+        return;
+    }
+    ref = restoreObjects[object->id].refId;
+    if (ref >= 0 && (linked = restoreObjects[ref].object) != 0) {
+        if (ref != 666)
+            refType = restoreModels[restoreObjects[ref].model].type;
+        else
+            refType = 666;
+        if (refType == 46 && (linked->flags1 & 0x80)) {
+            object->stateFlags |= 2;
+            return;
+        }
+    }
+    object->stateFlags &= ~2;
+    if (savedFlags & 0x80)
+        object->flags0 |= 0x20;
+    else
+        object->flags0 &= ~0x20;
+    if ((savedFlags & 0x20) && id >= 0) {
+        generator = (savedFlags >> 8) & 0xFF;
+        if (generator != 0xFF) {
+            NPCCreateGenerator(restoreGeneratorInfo[generator].data, id,
+                               (savedFlags >> 16) & 0xFF, (uint32_t)savedFlags >> 24);
+        }
+    }
+    LevelGetPathInfo(id, &start, (int32_t *)&restorePathInfo);
+    if (pathPoint != 0) {
+        position.word[0] = restorePathInfo[pathPoint].x;
+        position.word[1] = restorePathInfo[pathPoint].y;
+        position.word[2] = restorePathInfo[pathPoint].z;
+        restoreObjects[id].position.word[0] = position.word[0];
+        restoreObjects[id].position.word[1] = position.word[1];
+        restoreObjects[id].position.word[2] = position.word[2];
+        EGSFrameSetPosition(object->anim->frame, 0, &position);
+        EGSFrameUpdateHierarchy(object->anim->frame);
+    }
+    npc->resumeMode = resumeMode;
+    npc->currentPoint = pathPoint;
+    npc->nextPoint = pathPoint;
+    npc->flags = (npc->flags & ~0x3Fu) | (savedFlags & 0x3Fu);
+    if (resumeMode != 0) {
+        npc->originX = restorePlayer->anim->frame->x_14;
+        npc->originY = restorePlayer->anim->frame->y_18;
+        npc->originZ = restorePlayer->anim->frame->z_1c;
+        npc->originY = -npc->originY;
+        npc->resumeMode = 2;
+    }
+    npc->tick = gExeTick;
+}
 #endif

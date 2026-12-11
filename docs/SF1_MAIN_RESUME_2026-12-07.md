@@ -393,6 +393,8 @@ Check `origin/main` and the claims folder before taking any of these.
 
 - Round 142 adds sub_800865EC (580 B), the text panel backdrop helper called by TextUpdate. It merges line rectangles and updates the existing backdrop polygon. Copying each halfword and masking the signed left edge in a word before packing preserves the retail schedule. No new Data credit. MAIN 486,136.
 
+- Round 144 adds NPCRestore (960 B at 0x800663A8), which restores the saved NPC placement and resumes its assigned path or route. Separate waypoint loads and object position stores preserve the retail schedule; an aggregate assignment was 12 bytes short. Existing callers and the separate slot claim and release proofs are unchanged. No new Data credit. MAIN 487,096.
+
 ## Deferred header batch (do once, at a session end)
 
 These need shared-header edits, so they were held back from the per-round batches:
