@@ -17841,4 +17841,38 @@ void PickupAddUseMsg(int16_t object_id, int32_t message_id)
         }
     }
 }
+
+/* Retail 0x8006EC64: installs or releases grab movement mode 1. */
+uint8_t sub_8006EC64(uint8_t *object, void *probe)
+{
+    typedef struct {
+        int32_t current;
+        int32_t previous;
+    } SfGrabMode;
+    typedef struct {
+        uint8_t reserved[416];
+        SfGrabMode *grab_mode;
+    } SfGrabMovement;
+    extern uint8_t sub_8006EB60(uint8_t *object, void *probe);
+#define SF_GRAB_MOVEMENT (*(SfGrabMovement **)(object + 12))
+
+    if (!object || !SF_GRAB_MOVEMENT || !SF_GRAB_MOVEMENT->grab_mode)
+        return 0;
+    if (sub_8006EB60(object, probe) == 0)
+        return 0;
+
+    if (probe == 0) {
+        SfGrabMode *mode = SF_GRAB_MOVEMENT->grab_mode;
+        if (mode->current == 1)
+            mode->current = mode->previous;
+    } else {
+        SfGrabMode *mode = SF_GRAB_MOVEMENT->grab_mode;
+        int32_t current = mode->current;
+        if (current != 1)
+            mode->previous = current;
+        SF_GRAB_MOVEMENT->grab_mode->current = 1;
+    }
+    return 1;
+#undef SF_GRAB_MOVEMENT
+}
 #endif

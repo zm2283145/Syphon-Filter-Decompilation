@@ -279,7 +279,6 @@ hints, and no `volatile` on ordinary variables.
   file scope, so this needs file-scope definition support plus a bss ownership decision.
 - Older register-allocation-only residuals:
   - sub_800E1C18
-  - PickupAddUseMsg
   - sub_8006CB74
   - sub_8008BFEC
 - EGSDebugAssert needs an authored-ASM scope.
@@ -362,6 +361,8 @@ Check `origin/main` and the claims folder before taking any of these.
 - Round 93 adds JoystickGobjTeleport (108 B, prototype MAP 0x80039CD4). It checks the active joystick object's runtime pointer before forwarding all four arguments, requesting the behind-camera view, and deactivating directional input. The sibling look-at wrapper was already matched; the earlier held turn routine is unchanged. The existing host forwarding body is preserved. No Data or regional changes. MAIN 474,472.
 
 - Round 94 adds PickupAddUseMsg (268 B, prototype MAP name). While the scripted camera is busy it queues the object ID in the first free slot; otherwise it suppresses duplicates and adds the message when the two-entry table has space. Separate queue, search, and insertion indices reproduce the retail register allocation. The native stub is unchanged; no Data or regional changes. MAIN 474,740.
+
+- Round 95 adds sub_8006EC64 (224 B), the grab-mode installer used by both round 92 wrappers. It changes mode only after validating the object and installing or removing the probe. Installing from outside mode 1 saves the previous mode; removing from mode 1 restores it. Block-local mode views in the two paths reproduce retail. The called helper at 0x8006EB60 is address-only; no Data or regional changes. MAIN 474,964.
 
 ## Deferred header batch (do once, at a session end)
 
