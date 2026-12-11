@@ -18988,4 +18988,175 @@ void sub_80066A74(int16_t entity, int16_t id)
     if (!SfByte_801167C0 && (kind == 53 || kind == 76))
         SfByte_801167C0 = 1;
 }
+
+/* US retail object-message dispatcher at 0x80091D08. */
+void sub_80091D08(void *input)
+{
+    typedef struct { uint8_t gap[20]; int32_t x, y, z; } SwitchPose;
+    typedef struct {
+        uint8_t gap[10];
+        uint8_t flags, unused;
+        const SwitchPose *pose;
+    } SwitchAnim;
+    typedef struct { uint8_t gap[8]; int16_t active; } SwitchPhysics;
+    typedef struct {
+        uint8_t flags, state;
+        int16_t id;
+        uint8_t gap4[4];
+        SwitchAnim *anim;
+        uint8_t gap12[12];
+        const SwitchPhysics *physics;
+        uint8_t gap28[7];
+        uint8_t event;
+    } SwitchObject;
+    typedef struct {
+        uint32_t definition;
+        uint8_t gap[44];
+        int16_t link;
+        uint8_t gap50[2];
+        SwitchObject *object;
+        uint8_t tail[20];
+    } SwitchRecord;
+    typedef struct {
+        uint16_t type;
+        uint16_t unused;
+        int32_t sender, receiver;
+        uint32_t *event;
+        uint16_t *state;
+    } SwitchMessage;
+    typedef struct { int32_t x, y, z, pad; } SwitchPosition;
+    extern SwitchRecord *sfSwitchRecords __asm__("gameObjectsInfo");
+    extern int32_t gPlayerOffset;
+    extern void InterfaceAddBomb(int32_t);
+    extern void InterfaceDeleteBomb(void);
+    extern void ObjectDetonateBomb(uint8_t *);
+    extern void PickupRemoveUseMsg(int16_t);
+    extern void UseObject(int16_t);
+    extern void sub_8002C378(SwitchObject *);
+    extern void sub_800669B4(int32_t);
+    extern int16_t SysPlaySong(int32_t, int32_t, int32_t, int32_t);
+    extern void (*sfSwitchNotify)(int16_t, int16_t) __asm__("SfSwitchCallback");
+    extern void SfOvlEntry_80150E9C(SwitchObject *, int32_t);
+    const SwitchMessage *msg = input;
+    SwitchRecord *records = sfSwitchRecords;
+    SwitchObject *object = ((SwitchRecord *)
+        ((uintptr_t)(msg->receiver * (int32_t)sizeof(*records)) + (uintptr_t)records))->object;
+    int32_t id = object->id;
+    int32_t kind;
+
+    if (id != 666) {
+        const SwitchRecord *record = (const SwitchRecord *)
+            ((uintptr_t)(id * (int32_t)sizeof(*records)) + (uintptr_t)records);
+        kind = gameObjectsModelInfo[record->definition].class_00;
+    } else {
+        kind = 666;
+    }
+    switch (msg->type) {
+    case 6:
+        object->flags |= 0x40;
+        if (kind == 46) {
+            CobjAddBulletCollisionBoxGobj(object, 1, 0, 0);
+            CobjAddCollisionBoxGobj((SfCollisionBoxOwner12 *)object, 1, 0, 1, 0);
+            if ((object->state & 0x80) || object->physics->active <= 0)
+                break;
+        } else if (object->flags & 0x20) {
+            break;
+        }
+        InterfaceAddBomb(object->id);
+        break;
+    case 5:
+        object->flags &= ~0x40;
+        if (kind == 46) {
+            CobjRemoveBulletCollisionBoxGobj(object);
+            CobjRemoveCollisionBoxGobj((SfCollisionBoxOwner12 *)object);
+            if (!(object->state & 0x80) && object->physics->active > 0)
+                InterfaceDeleteBomb();
+        } else if (!(object->flags & 0x20)) {
+            InterfaceDeleteBomb();
+        }
+        break;
+    case 18:
+        if (!(object->flags & 0x20) && object->physics->active > 0) {
+            PickupAddUseMsg(object->id, 0);
+            SysPostMessage(36, 4, object->id, gPlayerOffset, 0, 0, 0, 0);
+        }
+        break;
+    case 19:
+        if (!(object->flags & 0x20)) {
+            PickupRemoveUseMsg(object->id);
+            SysPostMessage(25, 3, object->id, gPlayerOffset, 0, 0, 0, 0);
+        }
+        break;
+    case 13:
+        if (!(object->state & 0x80) && object->physics->active <= 0 && kind == 46)
+            ObjectDetonateBomb((uint8_t *)object);
+        break;
+    case 20:
+        if (kind == 46) {
+            if (!(object->state & 0x80)) {
+                SwitchRecord *entries = sfSwitchRecords;
+                int32_t link = ((SwitchRecord *)
+                    ((uintptr_t)(object->id * (int32_t)sizeof(*entries)) + (uintptr_t)entries))->link;
+                if (link != -1) {
+                    SwitchObject *linked = ((SwitchRecord *)
+                        ((uintptr_t)(link * (int32_t)sizeof(*entries)) + (uintptr_t)entries))->object;
+                    linked->event &= ~1;
+                    NPCEnableGenerator(link);
+                }
+            }
+            break;
+        }
+        /* Fall through. */
+    case 36:
+    case 39: {
+        uint8_t byPlayer = msg->sender == gPlayerOffset;
+        uint8_t canUse = byPlayer ? !(object->flags & 0x20) : !(object->state & 0x80);
+        SwitchPosition position;
+
+        if (!canUse)
+            break;
+        if (byPlayer) {
+            object->flags |= 0x20;
+            sub_8002C378(object);
+            UseObject(object->id);
+            if (kind != 46)
+                InterfaceDeleteBomb();
+        } else {
+            uint8_t state = object->state | 0x80;
+            uint8_t event = object->event | 8;
+            object->state = state;
+            object->event = event;
+            sub_8002C378(object);
+            sub_800669B4(msg->sender);
+            InterfaceDeleteBomb();
+            if (object->anim->flags & 8)
+                EGSAnimShowDetailDef((SfAnimDetail *)object->anim);
+        }
+        position.x = object->anim->pose->x;
+        position.y = object->anim->pose->y;
+        position.z = object->anim->pose->z;
+        position.y = -position.y;
+        SysPlaySong(1, 20, 0, (int32_t)(uintptr_t)&position);
+        if (object->physics->active > 0 && sfSwitchNotify)
+            sfSwitchNotify(object->id, (int16_t)msg->sender);
+        break;
+    }
+    case 41:
+        *msg->event = (object->event >> 1) & 1;
+        *msg->state = object->flags | (object->state << 8);
+        break;
+    case 42:
+        object->flags = ((const uint8_t *)msg->state)[0];
+        object->state = ((const uint8_t *)msg->state)[1];
+        if (object->state & 0x80) {
+            object->event |= 2;
+            if ((object->state & 0x80) && (object->anim->flags & 8))
+                EGSAnimShowDetailDef((SfAnimDetail *)object->anim);
+        }
+        break;
+    case 2:
+        SfOvlEntry_80150E9C(object, kind);
+        break;
+    }
+}
 #endif

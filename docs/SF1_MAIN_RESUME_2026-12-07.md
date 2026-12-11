@@ -385,6 +385,8 @@ Check `origin/main` and the claims folder before taking any of these.
 
 - Round 125 adds sub_80066A74 (148 B), a US SUBWAY2-called MAIN helper that latches NPC state for model classes 53 and 76. It skips the model lookup for entity 666. The object byte offset is calculated before adding the table address, preserving the retail operand order. The two words at 0x80066B08 and the neighboring credited routine are left unchanged. MAIN 483,756.
 
+- Round 130 adds sub_80091D08 (1,456 B), an object-message dispatcher referenced twice in D_801028A4. Reading each state byte through the message again preserves the original reload between object flag stores. All 41 dispatch entries match; the compiler's four extra alignment bytes are excluded, and the existing D_800133E0 Data proof and INIT ownership are unchanged. sub_8002C378 remains an uncredited call dependency. MAIN 485,212.
+
 ## Deferred header batch (do once, at a session end)
 
 These need shared-header edits, so they were held back from the per-round batches:
