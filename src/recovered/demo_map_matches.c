@@ -18346,4 +18346,80 @@ void DamageExplosion(int32_t id, void *position, uint8_t fired)
         npcGrenadeLandedCheck = id == player ? flags & ~1 : flags & ~2;
     }
 }
+
+/* US retail 0x80017BB0: reports a mission failure, with a level-specific voice cue. */
+void sub_80017BB0(void)
+{
+    extern uint8_t SfByte_80116B24;
+    extern uint16_t sfMissionLevel __asm__("gSysInfo");
+    extern const char *SfMissionFailureMessage_801162EC;
+    extern void StringMissionFailedMsg(void);
+    extern void LevelObjectivesIncomplete(const char *message);
+    extern void SysPlayXA(int32_t track, void *entity, int32_t force);
+    uint16_t level;
+
+    if (SfByte_80116B24) {
+        StringMissionFailedMsg();
+    } else {
+        level = sfMissionLevel;
+        if ((uint32_t)(level - 10) >= 2 && (uint32_t)(level - 12) >= 2)
+            SysPlayXA(76, 0, 1);
+        LevelObjectivesIncomplete(SfMissionFailureMessage_801162EC);
+    }
+}
+
+/* US retail 0x80017C24: records an objective completion and shows its notification. */
+void LevelObjectiveComplete(int16_t objective)
+{
+    typedef struct {
+        uint8_t pad00[8];
+        uint8_t mode;
+    } SfObjectiveAction;
+    typedef struct {
+        uint8_t pad00[8];
+        int16_t count;
+    } SfObjectiveList;
+    typedef struct {
+        uint8_t pad00[16];
+        SfObjectiveAction *action;
+        uint8_t pad14[4];
+        SfObjectiveList *list;
+    } SfObjectivePlayer;
+    typedef struct {
+        uint8_t pad00[16];
+        uint32_t notified;
+        uint8_t pad14[4];
+        uint32_t reported;
+    } SfObjectiveStatus;
+    extern SfObjectivePlayer *sfObjectivePlayer __asm__("gObjPlayer");
+    extern SfObjectiveStatus *sfObjectiveStatus __asm__("SfNpcObjectiveState");
+    extern char *sfObjectiveReminder __asm__("SfWord_801162E0");
+    extern uint8_t SfByte_80116B24;
+    extern uint32_t gExeTick;
+    extern void sub_80017ED8(int32_t objective, int32_t source);
+    extern void StringObjectiveMsg(char *msg, int32_t objective, uint32_t primary, uint32_t secondary);
+    extern uint32_t TextStatusMessage(const char *msg, int32_t ticks);
+    extern int32_t LevelMissionCtrMsg(char *msg, int32_t ticks);
+    extern size_t strlen(const char *msg);
+    char message[32];
+    int32_t duration;
+
+    if (sfObjectivePlayer->list->count > 0) {
+        if (sfObjectiveStatus) {
+            uint32_t mask = 1U << objective;
+            if (!(sfObjectiveStatus->reported & mask))
+                sub_80017ED8(objective, -1);
+            sfObjectiveStatus->notified |= mask;
+        }
+        StringObjectiveMsg(message, objective, 1, 1);
+        duration = strlen(message) * 2 + 24;
+        SetNextTickAllowMsgLongText(gExeTick + duration + 16);
+        TextStatusMessage(message, duration);
+        if (!SfByte_80116B24 && sfObjectivePlayer->list->count > 0 &&
+            sfObjectivePlayer->action->mode != 6) {
+            LevelMissionCtrMsg(sfObjectiveReminder, strlen(sfObjectiveReminder) * 2 + 24);
+            SaveCreateContinue();
+        }
+    }
+}
 #endif

@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "73d66ed06deb0953baef9e7d0ca7e0c58cad3427daf00ea6c15860fe9aa9db3a",
+  "source_digest": "092bcd39186f281f7cc929587332e5c2f114b48f3fedd0daae5e0ffe71f7ebfb",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -23652,12 +23652,44 @@
       "compiled_size": 508,
       "compiled_sha256": "b349cc41e318b3a128e85225034a31e58248f2558c9b4d2e57b1b7013d4da22a",
       "exact": true
+    },
+    {
+      "name": "sub_80017BB0",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSysInfo,SfMissionFailureMessage_801162EC"
+      ],
+      "address": "0x80017BB0",
+      "target_size": 116,
+      "compiled_size": 116,
+      "compiled_sha256": "55b684a70b8d388362a3fe65326f44db46148248695be2bf24424c4f02612010",
+      "exact": true
+    },
+    {
+      "name": "LevelObjectiveComplete",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gObjPlayer,gExeTick,SfWord_801162E0"
+      ],
+      "address": "0x80017C24",
+      "target_size": 340,
+      "compiled_size": 340,
+      "compiled_sha256": "59a72fc0aa1800dc5c9b3ae728fc1ae57396f45dc21da8df13a080b23c7a3cde",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "73d66ed06deb0953baef9e7d0ca7e0c58cad3427daf00ea6c15860fe9aa9db3a",
+    "source_digest": "092bcd39186f281f7cc929587332e5c2f114b48f3fedd0daae5e0ffe71f7ebfb",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
