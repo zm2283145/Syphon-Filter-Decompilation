@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "ce48d8e5872e904b5ea98d95cb4d0c596046b72739bc13e087667ef49ed66e8c",
+  "source_digest": "3e89eba666d406e3235fa8a66f35bbda71344fc11d1c5d7f853a85d0595096fa",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -24143,12 +24143,26 @@
       "compiled_size": 1024,
       "compiled_sha256": "51a6fa22f1505a15eeba9aed27cdff573ee39e3da82721c578158f9c272fce4e",
       "exact": true
+    },
+    {
+      "name": "sub_8008E280",
+      "source_path": "src/recovered/pickup_facing.c",
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "--absolute-externs=gameObjectsInfo,gObjPlayer"
+      ],
+      "address": "0x8008E280",
+      "target_size": 316,
+      "compiled_size": 316,
+      "compiled_sha256": "38e92294f33bd17963a587637d9597c5170f58aa85e65e95f096991549712abb",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "ce48d8e5872e904b5ea98d95cb4d0c596046b72739bc13e087667ef49ed66e8c",
+    "source_digest": "3e89eba666d406e3235fa8a66f35bbda71344fc11d1c5d7f853a85d0595096fa",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
