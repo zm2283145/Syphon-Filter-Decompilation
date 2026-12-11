@@ -7,8 +7,8 @@ hints, and no `volatile` on ordinary variables.
 
 ## Last published state
 
-- Last matching batch: round 84 (see "Resumed rounds"). Batch 29 was 270214a.
-- MAIN exact code: 472,288 / 817,844 B.
+- Last matching batch: round 85 (see "Resumed rounds"). Batch 29 was 270214a.
+- MAIN exact code: 473,176 / 817,844 B.
 - Batch integration appends to `src/recovered/demo_map_matches.c`. Routines that used
   MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation
   credit it in their comments and commit messages.
@@ -343,12 +343,14 @@ Check `origin/main` and the claims folder before taking any of these.
 
 - Round 84 adds ParticleFireShow (856 B, retail 0x8004FD20, prototype MAP 0x80050878). It preserves retail level 19, path-linked particle setup/division traps, fallback constructor flags and y adjustment, group byte 0x26 for type 3, and the returned group pointer. The fallback input/global write order follows the actual code. Two matched callers now use the original callee name, and their older orientation/sector descriptions are corrected to fire/object-id semantics. Local access views add no Data credit; native code/headers unchanged. MAIN 472,288.
 
+- Round 85 adds SysPostMessage (888 B, retail 0x80015364, prototype MAP 0x80015048), compiled as sub_80015364 to preserve the legacy native interface's widened arguments. Original-name linker alias and inventory identity are retained. The complete retail sender-hook, immediate-dispatch, duplicate-filter and queue paths are exact, including byte inputs/halfword fields, the partially initialized 65533 header, unchecked global/level handlers and the retail queued d0 store. Three handler-table access bindings add no Data credit. Native code/headers unchanged. MAIN 473,176.
+
 ## Deferred header batch (do once, at a session end)
 
 These need shared-header edits, so they were held back from the per-round batches:
 
 - sub_80088154 returns `int32_t`.
-- SysPostMessage takes a `uint8_t` first parameter.
+- SysPostMessage takes `uint8_t` id and priority parameters on PS1. Its exact 888-B PS1 body is currently sub_80015364, with the original-name linker alias retained. Unifying that C definition name needs a coordinated caller/header edit that preserves the widened native forwarding interface.
 - An access view for D_80102ADC.
 - The SfGameCameraModeConfigure signature.
 - GetVoiceVolume (0x800C31E8, 648 B) takes an `int16_t program` second parameter. Its C

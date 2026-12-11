@@ -16508,6 +16508,20 @@
         "--absolute-externs=gLevelGameObjCount,gSysInfo,SfParticlePool",
         "--expand-div"
       ]
+    },
+    {
+      "name": "sub_80015364",
+      "address": "0x80015364",
+      "prototype": "0x80015048",
+      "size": 888,
+      "target_sha256": "8bab5ad486a70f357810633435c44d489505451337641943eb37b080065b18a9",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfSysMessageQueue,gDispatchFunctions,SfSysGlobalMessageHandlers,SfSysLevelMessageTable,gameObjectsInfo,gameObjectsModelInfo",
+        "--absolute-la"
+      ]
     }
   ],
   "external_functions": [
@@ -16862,8 +16876,8 @@
     {
       "name": "SysPostMessage",
       "address": "0x80015364",
-      "status": "unverified dependency",
-      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
+      "status": "Original MAP name; linked address alias of exact PS1 C sub_80015364. Legacy host declaration retains widened first two arguments; no separate code credit.",
+      "identity_evidence": "Prototype SIPHON.MAP 0x80015048; complete retail 888-byte C comparison at 0x80015364."
     },
     {
       "name": "PickupAddUseMsg",
@@ -17524,7 +17538,8 @@
     {
       "name": "SysPostMessage",
       "address": "0x80015364",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+      "status": "Original MAP name; linked address alias of exact PS1 C sub_80015364. Legacy host declaration retains widened first two arguments; no separate code credit.",
+      "identity_evidence": "Prototype SIPHON.MAP 0x80015048; complete retail 888-byte C comparison at 0x80015364."
     },
     {
       "name": "ParticleHitWall",
@@ -26834,6 +26849,28 @@
       "size": 11,
       "access_width": 1,
       "status": "AUTHORED name for a verified NUL-terminated retail string prefix. Original allocation extent/ownership unknown; no Data matching credit."
+    },
+    {
+      "name": "gDispatchFunctions",
+      "address": "0x801028A4",
+      "prototype": "0x800FC8E4",
+      "size": 4,
+      "access_width": 4,
+      "status": "Prototype SIPHON.MAP name, observed pointer-table prefix only; complete allocation unknown, no Data credit."
+    },
+    {
+      "name": "SfSysGlobalMessageHandlers",
+      "address": "0x80102AE0",
+      "size": 12,
+      "access_width": 4,
+      "status": "AUTHORED name: observed handler-table prefix or pointer access only; no original global name/allocation claim and no Data credit."
+    },
+    {
+      "name": "SfSysLevelMessageTable",
+      "address": "0x80130C8C",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: observed handler-table prefix or pointer access only; no original global name/allocation claim and no Data credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "913b92f0ffe6acfce632d488461fa8199ae60fa000c88c944768237927ec2821",
+  "source_digest": "858c8395e18158ee3976931212707cc5122b21f3486770b36e46ca7e631dc64b",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -23298,12 +23298,29 @@
       "compiled_size": 856,
       "compiled_sha256": "0087db74a249309d97ea798c58b3b8c0e8b7d8cbb9511ddceb5b950063f8a0ea",
       "exact": true
+    },
+    {
+      "name": "sub_80015364",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfSysMessageQueue,gDispatchFunctions,SfSysGlobalMessageHandlers,SfSysLevelMessageTable,gameObjectsInfo,gameObjectsModelInfo",
+        "--absolute-la"
+      ],
+      "address": "0x80015364",
+      "target_size": 888,
+      "compiled_size": 888,
+      "compiled_sha256": "8bab5ad486a70f357810633435c44d489505451337641943eb37b080065b18a9",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "913b92f0ffe6acfce632d488461fa8199ae60fa000c88c944768237927ec2821",
+    "source_digest": "858c8395e18158ee3976931212707cc5122b21f3486770b36e46ca7e631dc64b",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

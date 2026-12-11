@@ -17511,3 +17511,77 @@ void *ParticleFireShow(int16_t id,void *position,int32_t size,int32_t type)
     return group;
 }
 #endif
+
+/* Retail 0x80015364, 888 bytes. SysPostMessage (prototype SIPHON.MAP
+ * 0x80015048; counterpart system.c). The PS1 definition uses its address alias
+ * because the legacy native SysPostMessage interface widens id and priority
+ * to 32 bits; native forwarding and declarations remain unchanged. Retail
+ * masks both inputs to bytes, stores each into a halfword message field,
+ * invokes optional sender hooks, then dispatches immediate messages or queues
+ * nonduplicates. Global and level descriptors have distinct handler offsets.
+ * The 65533 immediate path initializes only the local message header, leaving
+ * its payload unwritten; regular object dispatch initializes all four words.
+ * Retail also stores d0 into a queued message, unlike the prototype-oriented
+ * counterpart. The immediate global/level handlers have no null check; only
+ * sender hooks and object handlers are checked. The 100-entry capacity guard
+ * precedes sender hooks and queue count is reread after callbacks. Type/member
+ * and non-MAP global names are authored access views, with no Data credit or
+ * full dispatch-table allocation claim (including the special index 666).
+ * Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream
+ * 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void sub_80015364(uint8_t id,uint8_t priority,int32_t from,int32_t to,int32_t d0,int32_t d1,int32_t d2,int32_t d3)
+{
+    typedef struct SfPostMsg { uint16_t id,priority; int32_t from,to,data[4]; } SfPostMsg;
+    typedef void (*SfPostHandler)(SfPostMsg *);
+    typedef void (*SfPostInit)(SfPostMsg *,int32_t,int32_t,int32_t,int32_t);
+    typedef struct SfPostGlobalEntry { SfPostHandler handle; SfPostInit onPost; uint32_t word08; } SfPostGlobalEntry;
+    typedef struct SfPostLevelEntry { uint32_t word00; SfPostHandler handle; SfPostInit onPost; } SfPostLevelEntry;
+    typedef struct SfPostQueue { int32_t count; SfPostMsg messages[100]; } SfPostQueue;
+    extern SfPostQueue SfSysMessageQueue;
+    extern SfPostHandler gDispatchFunctions[];
+    extern SfPostGlobalEntry SfSysGlobalMessageHandlers[];
+    extern SfPostLevelEntry *SfSysLevelMessageTable;
+    SfPostMsg *msg,local;
+    SfPostHandler fn,*dispatch,*table;
+    int32_t i;
+    if(id==0 || SfSysMessageQueue.count>=100) return;
+    msg=&SfSysMessageQueue.messages[SfSysMessageQueue.count];
+    if(from==65535) {
+        if(SfSysGlobalMessageHandlers[id].onPost!=0)
+            SfSysGlobalMessageHandlers[id].onPost(msg,d0,d1,d2,d3);
+    } else if(from==65534) {
+        if(SfSysLevelMessageTable[id].onPost!=0)
+            SfSysLevelMessageTable[id].onPost(msg,d0,d1,d2,d3);
+    }
+    if(priority==5) {
+        if(to==65535) {
+            msg->data[0]=d0;
+            SfSysGlobalMessageHandlers[id].handle(msg);
+        } else if(to==65534) SfSysLevelMessageTable[id].handle(msg);
+        else if(to==65533) {
+            local.id=id; local.priority=priority;
+            local.from=from; local.to=to;
+            SfSysLevelMessageTable[id].handle(&local);
+        } else {
+            table=gDispatchFunctions;
+            if(to!=666) dispatch=&table[gameObjectsModelInfo[gameObjectsInfo[to].definition_00].class_00];
+            else dispatch=&table[666];
+            fn=*dispatch;
+            local.id=id; local.priority=priority;
+            local.from=from; local.to=to;
+            local.data[0]=d0; local.data[1]=d1; local.data[2]=d2; local.data[3]=d3;
+            if(fn!=0) fn(&local);
+        }
+        return;
+    }
+    for(i=0;i<SfSysMessageQueue.count;i++) {
+        if(SfSysMessageQueue.messages[i].id==id &&
+           SfSysMessageQueue.messages[i].from==from &&
+           SfSysMessageQueue.messages[i].to==to && to!=65534) return;
+    }
+    msg->id=id; msg->priority=priority;
+    msg->from=from; msg->to=to; msg->data[0]=d0;
+    SfSysMessageQueue.count++;
+}
+#endif
