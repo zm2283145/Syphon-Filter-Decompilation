@@ -17108,6 +17108,13 @@
         "--dont-force-G0",
         "--absolute-externs=gameObjectsInfo,gCamera,gPlayerOffset,SfByte_80116B7C"
       ]
+    },
+    {
+      "name": "sub_8008F964",
+      "address": "0x8008F964",
+      "size": 1024,
+      "target_sha256": "51a6fa22f1505a15eeba9aed27cdff573ee39e3da82721c578158f9c272fce4e",
+      "compiler": "gcc-2.7.2-psx"
     }
   ],
   "external_functions": [
@@ -18741,7 +18748,7 @@
     {
       "name": "sub_8008F964",
       "address": "0x8008F964",
-      "status": "Unnamed MAIN callee binding for ELEVATORObjDispatch; reference only, no matching credit."
+      "status": "Exact US retail implementation; existing link binding for ELEVATORObjDispatch retained."
     },
     {
       "name": "sub_8008F8B0",
@@ -24984,6 +24991,14 @@
       "access_width": 1,
       "identity_evidence": "Authored name; retail bytes are the assert source filename \"s/pickup.c\" used by PickupObjectTake",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfElevatorPathContext",
+      "address": "0x8010B760",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "US retail address passed as the unused second argument to PathHandleEx by sub_8008F964",
+      "inferred_type": "Address-only binding; no original declaration, allocation or Data matching claim"
     },
     {
       "name": "SfNpcIqMidGoal",

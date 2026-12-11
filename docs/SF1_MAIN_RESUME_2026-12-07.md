@@ -409,6 +409,8 @@ Check `origin/main` and the claims folder before taking any of these.
 
 - Round 192 adds sub_80031F2C (1,044 B), the player target-retention and view-cone check used by TargetAcquire. The full camera matrix and basis are distinct stack locals; narrowing the mode into a local byte preserves the prologue's two saved-register moves. The host draft and the separate sub_80032340 hold are unchanged. MAIN 494,788.
 
+- Round 193 adds sub_8008F964 (1,024 B), the lift path update used by ELEVATORObjDispatch. Keeping the last waypoint expression in the call preserves the distinct path-argument schedules, and keeping the unsigned timer comparison in a byte preserves its inversion. The adjacent sub_8008F8B0 hold and existing Data proofs are unchanged. MAIN 495,812.
+
 ## Deferred header batch (do once, at a session end)
 
 These need shared-header edits, so they were held back from the per-round batches:
