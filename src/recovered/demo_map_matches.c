@@ -17688,4 +17688,21 @@ void sub_8008E51C(uint8_t *object)
         }
     }
 }
+
+/* Retail 0x800C9714: display interrupt that turns off the scheduled flashlight. */
+void sub_800C9714(void)
+{
+    extern uint8_t SfInterruptFlashlight[];
+    extern uint32_t sfInterruptFlashlightOff(uint32_t slot) __asm__("EGSDisplayFlashlightOff");
+
+    sfInterruptFlashlightOff((uint32_t)(uintptr_t)SfInterruptFlashlight);
+}
+
+/* Retail 0x800DDBDC: install the callback used by EGSDebugAssert. */
+void sub_800DDBDC(void (*callback)(void))
+{
+    extern void (*sfAssertCallback)(void) __asm__("D_801165D4");
+
+    sfAssertCallback = callback;
+}
 #endif

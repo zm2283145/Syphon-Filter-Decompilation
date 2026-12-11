@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "7d6dad43fc998e7549bfbcab9d2e0d3b8f753df966d3071c7e85e9489181aee1",
+  "source_digest": "1243f79d851504d55ccba942f5c6856321a62980c04e549745230a0ee4170d8b",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -23382,12 +23382,40 @@
       "compiled_size": 184,
       "compiled_sha256": "bf8981604bf04045bf740bb9e68db752b70845b8aa55090156948bcebff5e3dc",
       "exact": true
+    },
+    {
+      "name": "sub_800C9714",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "--absolute-externs=SfInterruptFlashlight"
+      ],
+      "address": "0x800C9714",
+      "target_size": 40,
+      "compiled_size": 40,
+      "compiled_sha256": "1eaaa08bbf8a606bc17469dbdc35597dc0a963cd3651d41d433e25629e7b8354",
+      "exact": true
+    },
+    {
+      "name": "sub_800DDBDC",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "--dont-force-G0"
+      ],
+      "address": "0x800DDBDC",
+      "target_size": 12,
+      "compiled_size": 12,
+      "compiled_sha256": "6bf71f9502d886f05950bfff498beec72e1df8aa6c5b21a875e1d934c5906d33",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "7d6dad43fc998e7549bfbcab9d2e0d3b8f753df966d3071c7e85e9489181aee1",
+    "source_digest": "1243f79d851504d55ccba942f5c6856321a62980c04e549745230a0ee4170d8b",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

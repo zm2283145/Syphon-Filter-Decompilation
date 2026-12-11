@@ -16567,6 +16567,26 @@
       "assembler_flags": [
         "--absolute-externs=gSysInfo"
       ]
+    },
+    {
+      "name": "sub_800C9714",
+      "address": "0x800C9714",
+      "size": 40,
+      "target_sha256": "1eaaa08bbf8a606bc17469dbdc35597dc0a963cd3651d41d433e25629e7b8354",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--absolute-externs=SfInterruptFlashlight"
+      ]
+    },
+    {
+      "name": "sub_800DDBDC",
+      "address": "0x800DDBDC",
+      "size": 12,
+      "target_sha256": "6bf71f9502d886f05950bfff498beec72e1df8aa6c5b21a875e1d934c5906d33",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -24189,6 +24209,20 @@
       "size": 16,
       "identity_evidence": "Authored name; explosion origin vector DamageGobjCAS2 pushes killed bodies away from",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfInterruptFlashlight",
+      "address": "0x80135DB8",
+      "size": 4,
+      "identity_evidence": "Authored name; flashlight storage passed to EGSDisplayFlashlightOff by the display interrupt callback",
+      "inferred_type": "Authored address view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "D_801165D4",
+      "address": "0x801165D4",
+      "size": 4,
+      "identity_evidence": "Existing main_data.json word; retail callback setter stores to GP+0x96C",
+      "inferred_type": "Authored access view only; no additional data matching claim"
     },
     {
       "name": "SfByte_801168D1",
