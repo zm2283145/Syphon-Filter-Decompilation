@@ -17875,4 +17875,68 @@ uint8_t sub_8006EC64(uint8_t *object, void *probe)
     return 1;
 #undef SF_GRAB_MOVEMENT
 }
+
+/* Retail 0x8006EB60: attaches a grab probe, preserving state for the same slot. */
+uint8_t sub_8006EB60(uint8_t *object, void *probe_arg)
+{
+    typedef struct {
+        int32_t words[4];
+    } SfGrabVector;
+    typedef struct SfGrabProbe {
+        int32_t requested_slot;
+        uint8_t use_previous_slot;
+        uint8_t reserved05[27];
+        void *callback;
+        void *callback_arg;
+        uint8_t active;
+        uint8_t reserved41[3];
+        SfGrabVector point;
+        int32_t slot;
+        SfGrabVector direction;
+        int32_t timer;
+    } SfGrabProbe;
+    typedef struct {
+        int32_t current;
+        int32_t previous;
+        SfGrabProbe *probe;
+    } SfGrabMode;
+    typedef struct {
+        uint8_t reserved[416];
+        SfGrabMode *grab_mode;
+    } SfGrabMovement;
+#define SF_PROBE_MODE ((*(SfGrabMovement **)(object + 12))->grab_mode)
+    SfGrabProbe *probe = probe_arg;
+    uint8_t result = 1;
+
+    if (probe) {
+        SfGrabProbe *previous = SF_PROBE_MODE->probe;
+        int32_t previous_slot = -1;
+
+        probe->timer = 0;
+        if (previous)
+            previous_slot = previous->slot;
+        if (probe->use_previous_slot && previous_slot >= 0)
+            probe->slot = previous_slot;
+        else
+            probe->slot = probe->requested_slot;
+
+        if ((uint32_t)probe->slot < 15) {
+            probe->callback = 0;
+            probe->callback_arg = 0;
+            if (probe->slot == previous_slot) {
+                probe->active = previous->active;
+                probe->point = previous->point;
+                probe->direction = previous->direction;
+            } else {
+                probe->active = 0;
+            }
+        } else {
+            probe = 0;
+            result = 0;
+        }
+    }
+    SF_PROBE_MODE->probe = probe;
+    return result;
+#undef SF_PROBE_MODE
+}
 #endif
