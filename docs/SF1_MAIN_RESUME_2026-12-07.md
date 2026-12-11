@@ -403,6 +403,8 @@ Check `origin/main` and the claims folder before taking any of these.
 
 - Round 181 adds sub_80088FB4 (1,164 B), which groups nearby friendly-edge rows after approximate and exact distance checks and a fixed-point normal comparison. One four-word measure array preserves the stack layout for the three distance outputs and the normal sum. The separate sub_80088EFC hold remains address-only; host code and Data proofs are unchanged. MAIN 490,808.
 
+- Round 190 adds ParticleGlassPoint (1,424 B), with model-specific particle emitters and a shared initializer for the two blue bursts. Its read-only proof reuses the up vector already proved by ParticleSparkShower, without new Data credit. MAIN 492,232.
+
 ## Deferred header batch (do once, at a session end)
 
 These need shared-header edits, so they were held back from the per-round batches:

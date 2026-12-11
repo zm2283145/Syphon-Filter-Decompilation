@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "dcf6965013195c47a56ab22530d2e8f757b002329a5e25c3eeb0507d8471f938",
+  "source_digest": "3936fea54987e68e0a93f374cc79a6eb8cb132db37653121369108c7ddc0e4a1",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -24075,12 +24075,36 @@
       "compiled_size": 1164,
       "compiled_sha256": "7c8e30256d35c320dd1995f123bdc3e78e7e3fe421b8d946ad8329741a19412e",
       "exact": true
+    },
+    {
+      "name": "ParticleGlassPoint",
+      "source_path": "src/recovered/particle_glass.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,glassColors"
+      ],
+      "address": "0x80051878",
+      "target_size": 1424,
+      "compiled_size": 1424,
+      "compiled_sha256": "8be8be9b8a96e831472132e46cae92ce50f49b3a65fb220771b9d1b74df33c59",
+      "exact": true,
+      "rodata": {
+        "address": "0x80011F80",
+        "target_size": 48,
+        "compiled_address": "0x80011F80",
+        "compiled_size": 48,
+        "compiled_sha256": "4ed681838914948a93b7277bf3b421878280bc98f07a2efb9cdeb8e00de1cbbc",
+        "exact": true
+      }
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "dcf6965013195c47a56ab22530d2e8f757b002329a5e25c3eeb0507d8471f938",
+    "source_digest": "3936fea54987e68e0a93f374cc79a6eb8cb132db37653121369108c7ddc0e4a1",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

@@ -17067,6 +17067,23 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "ParticleGlassPoint",
+      "address": "0x80051878",
+      "size": 1424,
+      "target_sha256": "8be8be9b8a96e831472132e46cae92ce50f49b3a65fb220771b9d1b74df33c59",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,glassColors"
+      ],
+      "rodata": {
+        "address": "0x80011F80",
+        "size": 48,
+        "target_sha256": "4ed681838914948a93b7277bf3b421878280bc98f07a2efb9cdeb8e00de1cbbc"
+      }
     }
   ],
   "external_functions": [
@@ -18772,8 +18789,8 @@
     {
       "name": "ParticleGlassPoint",
       "address": "0x80051878",
-      "status": "unverified dependency",
-      "identity_evidence": "Prototype MAP name ParticleGlassPoint (prototype 0x800522F4); retail address binding only: the callee at the same call site of iDamageShowParticle kind 10, same arguments as the prototype call"
+      "status": "Exact US retail implementation; existing link binding retained.",
+      "identity_evidence": "Prototype MAP name ParticleGlassPoint (prototype 0x800522F4); the retail call at the same iDamageShowParticle kind 10 site uses the same arguments."
     },
     {
       "name": "SsChannelMute",
@@ -21649,6 +21666,13 @@
       "size": 4,
       "access_width": 4,
       "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+    },
+    {
+      "name": "glassColors",
+      "address": "0x8010C868",
+      "size": 4,
+      "access_width": 4,
+      "status": "Authored base view for the word-stride model color lookup in ParticleGlassPoint. No table extent or Data matching credit."
     },
     {
       "name": "NPCActionData",
