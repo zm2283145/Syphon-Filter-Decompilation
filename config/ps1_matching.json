@@ -16839,6 +16839,18 @@
         "size": 176,
         "target_sha256": "8f404c9ad0adc3c2d0de41d5b26889c98c214b509a461f236bfb8e0ffb9d8cf0"
       }
+    },
+    {
+      "name": "sub_80039410",
+      "address": "0x80039410",
+      "size": 496,
+      "target_sha256": "4b8a2601b473afcf0d25a992c0065f1b4756fc93458d9c5548450a7981d2188a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gJoyMap"
+      ]
     }
   ],
   "external_functions": [
@@ -18889,6 +18901,13 @@
   "global_pointer": "0x80115C68",
   "prototype_global_pointer": "0x8010F600",
   "global_symbols": [
+    {
+      "name": "SfHalf_80115EDE",
+      "address": "0x80115EDE",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Previous controller button halfword sampled by the retail weapon-strip input helper. Authored access view only; no Data credit."
+    },
     {
       "name": "SfInitComputerObject_8014EE38",
       "address": "0x8014EE38",

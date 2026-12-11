@@ -18697,3 +18697,69 @@ remove_pickup:
     }
 }
 #endif
+
+/* US retail 0x80039410: samples the weapon-select buttons and passes the held state and direction to InterfaceWeaponSelect. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_80039410(const uint8_t *input)
+{
+    typedef struct {
+        uint8_t unused[40];
+        int32_t previous_bit, next_bit;
+    } SfWeaponPadBinding;
+    extern int32_t EGSDeviceControllerRead(void *out, uint32_t port);
+    extern void InterfaceWeaponSelect(uint8_t held, int32_t direction);
+    extern uint16_t SfHalf_80115EDE;
+    extern int32_t gJoyMap[9];
+#define SF_PAD_MASK(base, index) ({ \
+        uint8_t *bits = (base); \
+        int32_t n = (index); \
+        uint32_t offset = (uintptr_t)bits & 3; \
+        int32_t word; \
+        uint32_t mask; \
+        if (offset != 0) { \
+            n += offset * 8; \
+            bits = (uint8_t *)((uintptr_t)bits & ~(uintptr_t)3); \
+        } \
+        word = n >> 5; \
+        mask = 1u << (n & 31); \
+        ((uint32_t *)bits)[word] & mask; \
+    })
+    uint8_t *pad;
+    int32_t direction = 0;
+    uint32_t slot;
+    uint8_t held;
+
+    EGSDeviceControllerRead(&pad, 0);
+    if (SfHalf_80115EDE != *(uint16_t *)(pad + 4)) {
+        uint8_t *buttons = pad + 4;
+        uint8_t previous = SF_PAD_MASK(buttons, ((const SfWeaponPadBinding *)input)->previous_bit);
+        uint8_t next = SF_PAD_MASK(buttons, ((const SfWeaponPadBinding *)input)->next_bit);
+        if (previous) {
+            if (!next)
+                direction = -1;
+        } else if (next) {
+            direction = 1;
+        }
+        SfHalf_80115EDE = *(uint16_t *)(pad + 4);
+    }
+
+    for (slot = 0; slot < 9; ++slot) {
+        if (gJoyMap[slot] == 8)
+            break;
+    }
+    held = 0;
+    if (slot < 9) {
+        uint8_t *buttons = pad + 4;
+        if (SF_PAD_MASK(buttons, slot) && !SF_PAD_MASK(buttons, 11)) {
+            held = 1;
+            if (pad[0] != 255)
+                goto select;
+        }
+        held = 0;
+    }
+select:
+    InterfaceWeaponSelect(held, direction);
+    return 1;
+#undef SF_PAD_MASK
+}
+#endif
