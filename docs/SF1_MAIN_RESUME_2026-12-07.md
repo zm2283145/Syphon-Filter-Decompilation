@@ -415,6 +415,7 @@ Check `origin/main` and the claims folder before taking any of these.
 
 - Round 200 adds sub_8008AD30 (1,076 B), the friendly-edge cache initializer and five-way selector. Casting the original object parameter at its field accesses rather than copying it into a typed local preserves the prologue save order. The five table entries match the existing 20-byte Data proof at 0x80012820; the compiler's four zero alignment bytes remain unowned. The host forwarding path and the independent sub_80088EFC hold are unchanged. MAIN 499,564.
 - Round 230 adds `TerrainStreamCallback` (364 B at `0x80080758`). `ActivateSector` passes its address to `StreamRequest`. Keeping the serialized offset and reduced remainder as distinct scalars matches the `mfhi` destination and final address addition without register forcing. The existing caller, host forwarding body, and Data proofs are unchanged. MAIN 499,928.
+- Round 232 adds `sub_80026608` (512 B), a callback referenced five times by the existing `D_80103F94` table. Computing the lower-clamp comparison and the selected strength separately from the same signed scaled elapsed value matches the PSX compiler's quotient schedule. The preceding and following code remain uncredited, and the direct callee `0x80027584` is address-only. MAIN 500,440.
 
 ## Deferred header batch (do once, at a session end)
 

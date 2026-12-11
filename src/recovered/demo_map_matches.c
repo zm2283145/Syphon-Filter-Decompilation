@@ -19818,3 +19818,81 @@ void sub_80090D88(void *event)
 #undef PICKUP_HAS_MODEL
 }
 #endif
+
+#ifdef SF_PS1_MATCHING
+/* US retail 0x80026608: table callback that selects the target, lift and charge. */
+void sub_80026608(int16_t id)
+{
+    typedef struct {
+        int16_t target;
+        uint8_t reserved_02[86];
+        int16_t charge;
+    } ThrowControl;
+    typedef struct {
+        uint8_t reserved_00[20];
+        ThrowControl *control;
+    } ThrowObject;
+    typedef struct {
+        uint8_t reserved_00[52];
+        ThrowObject *object;
+        uint8_t reserved_38[20];
+    } ThrowRecord;
+    extern ThrowRecord *throwRecords __asm__("gameObjectsInfo");
+    extern uint8_t *SfNpcGrenadeGobjs[2];
+    extern uint32_t gExeTick;
+    extern uint32_t SfWord_80127DA0;
+    extern uint32_t gSniperMode;
+    extern int32_t grenadePos[];
+    extern void *SniperGetTarget(int32_t *);
+    extern void sub_80027584(ThrowObject *, ThrowObject *, int32_t, int32_t, void *);
+    ThrowObject *target = 0;
+    int32_t strength = 1351;
+    int32_t lift = 0;
+    void *position = 0;
+    ThrowObject *thrower = throwRecords[id].object;
+    uint32_t tick = gExeTick;
+    uint8_t shouldThrow = 0;
+
+    if (id == gPlayerOffset) {
+        if (*SfNpcGrenadeGobjs[0]) {
+            ThrowControl *control = thrower->control;
+            int16_t targetId = control->target;
+            int32_t scaledElapsed;
+            int32_t minimumCharge;
+            int32_t sniper;
+            if (targetId >= 0) {
+                int32_t charge = control->charge > 100 ? 100 : control->charge;
+                lift = ((100 - charge) / 10) * 32;
+                target = throwRecords[targetId].object;
+            } else {
+                uint32_t sinceThrow = tick - SfWord_80127DA0;
+                if (sinceThrow < 20)
+                    sinceThrow = 20;
+                if (sinceThrow > 80)
+                    sinceThrow = 80;
+                lift = (int32_t)(sinceThrow << 5);
+            }
+            if (gSniperMode)
+                position = SniperGetTarget(&sniper);
+            scaledElapsed = (int32_t)((tick - SfWord_80127DA0) << 12);
+            minimumCharge = scaledElapsed / 120;
+            if (minimumCharge < 655)
+                minimumCharge = 655;
+            if (minimumCharge < 3277) {
+                strength = scaledElapsed / 120;
+                if (strength < 655)
+                    strength = 655;
+                shouldThrow = 1;
+            } else {
+                strength = 3276;
+                shouldThrow = 1;
+            }
+        }
+    } else {
+        position = grenadePos;
+        shouldThrow = 1;
+    }
+    if (shouldThrow)
+        sub_80027584(thrower, target, strength, lift, position);
+}
+#endif

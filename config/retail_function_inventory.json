@@ -1890,6 +1890,23 @@
       ]
     },
     {
+      "address": "0x80026608",
+      "name": "sub_80026608",
+      "evidence": [
+        "reconstructed_function_start",
+        "exact_reconstructed_C_match"
+      ],
+      "identity_evidence": "The existing D_80103F94 Data table stores this entry at 0x801040B8, 0x801040C8, 0x801040D8, 0x801040E8 and 0x801040F8. The preceding return and delay slot are at 0x80026600 and 0x80026604."
+    },
+    {
+      "address": "0x80026808",
+      "name": "sub_80026808",
+      "evidence": [
+        "reconstructed_function_start"
+      ],
+      "identity_evidence": "Separate entry after the callback's return at 0x80026800 and delay slot at 0x80026804; its initial global load precedes a new 296-byte stack frame. No C credit."
+    },
+    {
       "address": "0x80027094",
       "name": "sub_80027094",
       "evidence": [
