@@ -19455,3 +19455,127 @@ void ReleaseAllSoundBlocks(void)
     sub_800F6324();
 }
 #endif
+
+/* US 0x80090D88: pickup object message dispatcher; message 2 calls the INIT overlay. */
+#ifdef SF_PS1_MATCHING
+void sub_80090D88(void *event)
+{
+    typedef struct {
+        uint8_t reserved_00[20];
+        int32_t x, y, z;
+    } PickupFrame;
+    typedef struct {
+        uint8_t reserved_00[10];
+        uint8_t flags;
+        uint8_t reserved_0b;
+        PickupFrame *frame;
+    } PickupAnimation;
+    typedef struct {
+        uint8_t reserved_00[268];
+        SfOffset4 position;
+    } PickupMovement;
+    typedef struct {
+        uint8_t flags;
+        uint8_t use;
+        int16_t id;
+        uint32_t reserved_04;
+        PickupAnimation *animation;
+        PickupMovement *movement;
+    } Pickup;
+    typedef struct {
+        int32_t model;
+        uint8_t reserved_04[20];
+        int32_t x, y, z;
+        uint8_t reserved_24[16];
+        Pickup *object;
+        uint8_t reserved_38[20];
+    } PickupRecord;
+    typedef struct {
+        uint8_t reserved_00[4];
+        uint8_t *modelInfo;
+        uint8_t reserved_08[12];
+    } PickupModel;
+    typedef struct {
+        uint16_t type;
+        uint16_t reserved_02;
+        int32_t from;
+        int32_t to;
+        uint32_t *state;
+    } PickupEvent;
+    extern PickupRecord *pickupRecords __asm__("gameObjectsInfo");
+    extern PickupModel *pickupModels __asm__("gameObjectsModelInfo");
+    extern Pickup *pickupPlayer __asm__("gObjPlayer");
+    extern int32_t CobjAddBulletCollisionBoxGobj(void *, uint8_t, int32_t, uint8_t);
+    extern int32_t CobjRemoveBulletCollisionBoxGobj(void *);
+    extern void PickupObjectAddUseMsgs(uint8_t *, uint32_t);
+    extern void PickupRemoveUseMsg(int16_t);
+    extern uint8_t PickupObjectTake(uint8_t);
+    extern void sub_80090CDC(int32_t);
+    extern void SfOvlEntry_80150148(Pickup *);
+    PickupEvent *message = event;
+    Pickup *object = pickupRecords[message->to].object;
+#define PICKUP_HAS_MODEL (*pickupModels[pickupRecords[message->to].model].modelInfo != 0)
+
+    switch (message->type) {
+    case 6:
+        if (PICKUP_HAS_MODEL) {
+            CobjAddBulletCollisionBoxGobj(object, 1, 0, 0);
+            CobjAddCollisionBoxGobj((SfCollisionBoxOwner12 *)object, 1, 0, 1, 0);
+        }
+        break;
+    case 5:
+        if (PICKUP_HAS_MODEL) {
+            CobjRemoveBulletCollisionBoxGobj(object);
+            CobjRemoveCollisionBoxGobj((SfCollisionBoxOwner12 *)object);
+        }
+        break;
+    case 18:
+        if (!(object->flags & 0x20)) {
+            struct { int32_t x, y, z; } position;
+            SfOffset4 playerPosition;
+            if (PICKUP_HAS_MODEL) {
+                position.x = object->animation->frame->x;
+                position.y = object->animation->frame->y;
+                position.z = object->animation->frame->z;
+                position.y = -position.y;
+            } else {
+                PickupRecord *record = (PickupRecord *)((uint32_t)object->id * sizeof(PickupRecord)
+                                                       + (uintptr_t)pickupRecords);
+                position.x = record->x;
+                position.y = record->y;
+                position.z = record->z;
+            }
+            playerPosition = pickupPlayer->movement->position;
+            SysPostMessage(position.y < (int32_t)playerPosition.word[1] + 105 ? 22 : 23,
+                           4, object->id, gPlayerOffset, 0, 0, 0, 0);
+            PickupObjectAddUseMsgs((uint8_t *)object, object->use);
+        }
+        break;
+    case 19:
+        if (!(object->flags & 0x20)) {
+            PickupRemoveUseMsg(object->id);
+            SysPostMessage(25, 4, object->id, gPlayerOffset, 0, 0, 0, 0);
+        }
+        break;
+    case 22:
+    case 23:
+    case 39:
+        if (!(object->flags & 0x20) && message->from == gPlayerOffset && PickupObjectTake(1)) {
+            sub_80090CDC(message->type != 23 ? 36 : 65);
+        }
+        break;
+    case 41:
+        *message->state = object->flags;
+        break;
+    case 42:
+        object->flags = *message->state;
+        if ((object->flags & 0x20) && PICKUP_HAS_MODEL && (object->animation->flags & 8))
+            EGSAnimShowDetailDef((SfAnimDetail *)object->animation);
+        break;
+    case 2:
+        SfOvlEntry_80150148(object);
+        break;
+    }
+#undef PICKUP_HAS_MODEL
+}
+#endif

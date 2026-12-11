@@ -397,6 +397,8 @@ Check `origin/main` and the claims folder before taking any of these.
 
 - Round 160 adds ReleaseAllSoundBlocks (464 B at 0x800BF814). The shutdown path closes the first MIDI descriptor without advancing its index, then closes the VAB banks. Keeping the self-clearing MIDI slot loop and ordered VAB loop initialization preserves the retail schedule. The function is bounded by the preceding setup routine and the existing ReleaseOneSoundBlock proof. No new Data credit. MAIN 487,560.
 
+- Round 165 adds sub_80090D88 (1,176 B), the pickup object dispatcher. The 41-entry table matches independently; its alignment word and existing Data proof remain unchanged. Message 2 uses the existing INIT overlay PICKUPObjInit entry. MAIN 488,736.
+
 ## Deferred header batch (do once, at a session end)
 
 These need shared-header edits, so they were held back from the per-round batches:

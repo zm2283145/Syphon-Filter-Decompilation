@@ -17022,6 +17022,27 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "sub_80090D88",
+      "address": "0x80090D88",
+      "size": 1176,
+      "target_sha256": "9fd0da64aa631c7c11c21ee3290d9ba7277cc3c6bccc4b53ca7d231d9f4674f8",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gObjPlayer,gPlayerOffset,SfOvlEntry_80150148"
+      ],
+      "rodata": {
+        "address": "0x80013290",
+        "size": 164,
+        "target_sha256": "2cbbd88a40f8e84e5fcf5d1c85833b072181c8f1a8dac8a8285b8437b3cbcdc9",
+        "unowned_alignment_pad": {
+          "bytes": 4,
+          "reason": "The function's 41-entry selector ends after 164 bytes. Leave the existing 168-byte D_80013290 Data proof unchanged."
+        }
+      }
     }
   ],
   "external_functions": [
@@ -26030,6 +26051,12 @@
       "size": 4,
       "identity_evidence": "Authored name; INIT overlay code outside the main text called by LASERObjDispatch message 2 with the object (prototype LASERObjInit), bound as a symbol (as SfOvlEntry_801502F0)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfOvlEntry_80150148",
+      "address": "0x80150148",
+      "size": 4,
+      "identity_evidence": "US INIT overlay PICKUPObjInit entry called by sub_80090D88 message 2; existing overlay proof, address binding only."
     },
     {
       "name": "gLastXAVol",
