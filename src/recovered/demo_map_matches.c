@@ -18192,6 +18192,101 @@ void SfSysStateApply(int32_t state, int32_t push)
     }
 }
 
+/* US retail 0x80088FB4: joins nearby friendly-edge rows with aligned normals. */
+#ifdef SF_PS1_MATCHING
+void sub_80088FB4(void *context)
+{
+    typedef struct { int32_t x, y, z, pad; } Vec;
+    typedef struct Row {
+        Vec end[2];
+        uint8_t reserved20[16];
+        Vec facing;
+        uint8_t reserved40[12];
+        int32_t group;
+        struct Row *root, *next;
+    } Row;
+    typedef struct {
+        uint8_t reserved00[640];
+        Row rows[32];
+        int32_t rowsUsed;
+    } EdgeState;
+    extern int32_t approxDistance(const Vec *, const Vec *) __asm__("sub_80088EFC");
+    extern void exactDistance(const Vec *, const Vec *, int32_t *)
+        __asm__("EGSGeometryINT_GetDistancePointToPoint");
+    EdgeState *state = context;
+    Row *rows = state->rows;
+    int32_t count = state->rowsUsed;
+    int32_t i, j;
+
+#define SF_EDGE_NEAR(a, b) ((uint32_t)(a) - (uint32_t)(b) + 8u < 17u)
+#define SF_EDGE_SAME(a, b) (SF_EDGE_NEAR((a).x, (b).x) && \
+                            SF_EDGE_NEAR((a).y, (b).y) && \
+                            SF_EDGE_NEAR((a).z, (b).z))
+    for (i = 0; i < count; ++i) {
+        rows[i].root = &rows[i];
+        rows[i].next = 0;
+    }
+    for (i = 0; i < count; ++i) {
+        Row *left = &rows[i];
+        for (j = i + 1; j < count; ++j) {
+            Row *right = &rows[j];
+            int32_t measures[4];
+            uint8_t connects;
+            if (left->root == right->root || left->group != right->group)
+                continue;
+            if (SF_EDGE_SAME(left->end[0], right->end[0]) ||
+                SF_EDGE_SAME(left->end[0], right->end[1]) ||
+                SF_EDGE_SAME(left->end[1], right->end[0]) ||
+                SF_EDGE_SAME(left->end[1], right->end[1])) {
+                connects = 1;
+            } else {
+                measures[0] = approxDistance(&right->end[0], &right->end[1]);
+                measures[1] = approxDistance(&left->end[0], &right->end[0]);
+                measures[2] = approxDistance(&left->end[0], &right->end[1]);
+                connects = 0;
+                if (measures[1] + measures[2] > measures[0] + 40) {
+                    measures[1] = approxDistance(&left->end[1], &right->end[0]);
+                    measures[2] = approxDistance(&left->end[1], &right->end[1]);
+                }
+                if (measures[1] + measures[2] <= measures[0] + 40)
+                    connects = 1;
+                if (!connects)
+                    continue;
+
+                connects = 0;
+                exactDistance(&right->end[0], &right->end[1], &measures[0]);
+                exactDistance(&left->end[0], &right->end[0], &measures[1]);
+                exactDistance(&left->end[0], &right->end[1], &measures[2]);
+                if (measures[1] + measures[2] > measures[0] + 8) {
+                    exactDistance(&left->end[1], &right->end[0], &measures[1]);
+                    exactDistance(&left->end[1], &right->end[1], &measures[2]);
+                }
+                if (measures[1] + measures[2] <= measures[0] + 8)
+                    connects = 1;
+            }
+            if (connects) {
+                int32_t x = EGSMathFIXMul(left->facing.x, right->facing.x);
+                int32_t y = EGSMathFIXMul(left->facing.y, right->facing.y);
+                int32_t z = EGSMathFIXMul(left->facing.z, right->facing.z);
+                measures[3] = x + y + z;
+                connects = measures[3] >= 3974;
+                if (connects) {
+                    Row *tail = left->root;
+                    Row *row;
+                    while (tail->next)
+                        tail = tail->next;
+                    tail->next = right->root;
+                    for (row = right->root; row; row = row->next)
+                        row->root = left->root;
+                }
+            }
+        }
+    }
+#undef SF_EDGE_SAME
+#undef SF_EDGE_NEAR
+}
+#endif
+
 /* US retail 0x8008B164: queries the found edge and optionally copies its vectors. */
 uint8_t sub_8008B164(void *object, int32_t edge, uint8_t take)
 {

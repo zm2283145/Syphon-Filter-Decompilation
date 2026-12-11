@@ -17056,6 +17056,17 @@
         "--expand-div",
         "--absolute-externs=gCamera,gameObjectsInfo,gPlayerOffset,gSysInfo"
       ]
+    },
+    {
+      "name": "sub_80088FB4",
+      "address": "0x80088FB4",
+      "size": 1164,
+      "target_sha256": "7c8e30256d35c320dd1995f123bdc3e78e7e3fe421b8d946ad8329741a19412e",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -18417,6 +18428,11 @@
       "name": "sub_8008AD30",
       "address": "0x8008AD30",
       "status": "US retail call target of sub_8008B164; reference only, no matching credit."
+    },
+    {
+      "name": "sub_80088EFC",
+      "address": "0x80088EFC",
+      "status": "US retail approximate-distance call target of sub_80088FB4; address binding only, independent C matching hold unchanged."
     },
     {
       "name": "LOSGeometry_GetIntersectLine2AnimFacePlane",

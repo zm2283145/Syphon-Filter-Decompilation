@@ -401,6 +401,8 @@ Check `origin/main` and the claims folder before taking any of these.
 
 - Round 173 adds iSndCalcVolPan (908 B at 0x8006B90C), the positional volume and pan helper. The camera-relative angle is scaled and shifted unsigned before the negative-angle correction and wrap to 360 degrees. The host forwarding path and existing Data proofs are unchanged. MAIN 489,644.
 
+- Round 181 adds sub_80088FB4 (1,164 B), which groups nearby friendly-edge rows after approximate and exact distance checks and a fixed-point normal comparison. One four-word measure array preserves the stack layout for the three distance outputs and the normal sum. The separate sub_80088EFC hold remains address-only; host code and Data proofs are unchanged. MAIN 490,808.
+
 ## Deferred header batch (do once, at a session end)
 
 These need shared-header edits, so they were held back from the per-round batches:
