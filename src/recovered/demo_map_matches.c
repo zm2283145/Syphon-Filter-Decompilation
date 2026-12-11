@@ -18231,4 +18231,51 @@ no_edge:
     return 0;
 #undef SF_EDGE_MOVEMENT
 }
+
+/* US retail 0x80088154: dispatches proximity and hit queries for a friendly object. */
+int32_t sub_80088154(void *gobj)
+{
+    typedef struct {
+        int32_t x, y, z, w;
+    } SfHotboxPoint;
+    typedef struct {
+        union {
+            int32_t (*xz)(uint8_t **node, void *query, uint8_t *hit);
+            int32_t (*box)(void *node, void *query, uint8_t *hit);
+        } test;
+        uint8_t opaque04[4];
+        SfHotboxPoint point;
+        void *self;
+        int32_t radius;
+        uint8_t opaque20[108];
+    } SfHotboxQuery;
+    typedef struct {
+        int16_t sector;
+        int32_t type;
+        uint8_t flags;
+        SfHotboxQuery proximity, hit;
+    } SfHotboxRequest;
+    extern int16_t gGabeSector;
+    extern int32_t FriendlyGobjGetReferenceY(uint8_t *gobj, uint8_t use_move);
+    extern int32_t CobjHandleHotBoxXZ(uint8_t **node, void *query, uint8_t *hit);
+    extern int32_t CobjHandleHotBox(void *node, void *query, uint8_t *hit);
+    extern int32_t sub_80075B08(SfHotboxRequest *request);
+    SfHotboxPoint point = **(SfHotboxPoint **)((uint8_t *)gobj + 12);
+    SfHotboxRequest request;
+
+    point.y = FriendlyGobjGetReferenceY(gobj, 1) + 105;
+    request.sector = gGabeSector;
+    request.type = 4;
+    request.flags = 0;
+    request.proximity.test.xz = CobjHandleHotBoxXZ;
+    request.proximity.point = point;
+    request.proximity.self = gobj;
+    request.proximity.radius = 9600;
+    request.hit.test.box = CobjHandleHotBox;
+    request.hit.point = point;
+    request.hit.self = gobj;
+    request.hit.radius = 2560;
+    sub_80075B08(&request);
+    return 0;
+}
 #endif

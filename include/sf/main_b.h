@@ -384,7 +384,11 @@ int32_t EGSFrameLookAt(void *frame, void *target, void *a2);
 typedef void (*SfMainBCallback)(void);
 int32_t sub_80089684(int32_t a0, int32_t a1, int32_t a2);
 int32_t sub_80088244(); /* unprototyped: FriendlyGobjCollectGameObjectBoxFaces passes its a0 through */
+#ifdef SF_PS1_MATCHING
+int32_t sub_80088154(void *gobj);
+#else
 void sub_80088154(void *gobj);
+#endif
 void sub_80088770(void *gobj); /* called only from scratchpad call macros */
 void sub_80087E64(void);
 void sub_80079AFC(void *gobj);

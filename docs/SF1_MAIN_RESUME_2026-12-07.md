@@ -371,12 +371,12 @@ Check `origin/main` and the claims folder before taking any of these.
 
 - Round 99 adds SfSysStateApply (416 B, authored name; unnamed prototype counterpart at 0x80015A64). The compiler-generated dispatch table matches all eleven retail entries (44 B); the four zero fill bytes in the local linked section are unowned. The native forwarding body is unchanged and the hardware and overlay addresses are binding-only. No separate Data or regional credit changes. MAIN 476,576.
 - Round 100 adds sub_8008B164 (532 B), the US retail counterpart of the prototype FriendlyGobjGetFoundEdge. It remaps selectors 14 and 15, tests the edge flags, and optionally copies three vectors. The exact five-entry dispatch table (20 B) excludes four compiler fill bytes. Checking the output field before assigning the local output pointer reproduced the retail branch delay slot. The host keeps its existing forwarding ABI. MAIN 477,108.
+- Round 101 adds sub_80088154 (240 B), which dispatches proximity and hit hotbox queries from an adjusted object position. The retail traversal passes the queries at offsets 12 and 152, establishing the 140-byte record stride. Typed vector assignments reproduce the copies; the native void stub is unchanged. MAIN 477,348.
 
 ## Deferred header batch (do once, at a session end)
 
 These need shared-header edits, so they were held back from the per-round batches:
 
-- sub_80088154 returns `int32_t`.
 - SysPostMessage takes `uint8_t` id and priority parameters on PS1. Its exact 888-B PS1 body is currently sub_80015364, with the original-name linker alias retained. Unifying that C definition name needs a coordinated caller/header edit that preserves the widened native forwarding interface.
 - An access view for D_80102ADC.
 - The SfGameCameraModeConfigure signature.

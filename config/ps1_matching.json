@@ -16737,6 +16737,16 @@
           "reason": "Five retail entries occupy 20 bytes; GCC emits four zero fill bytes to complete alignment outside the table."
         }
       }
+    },
+    {
+      "name": "sub_80088154",
+      "address": "0x80088154",
+      "size": 240,
+      "target_sha256": "22b1816f9277392c552e6b74d4ab3c4a76597acafa07fea29bddb3603f89e1ec",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--absolute-externs=gGabeSector"
+      ]
     }
   ],
   "external_functions": [
@@ -17041,9 +17051,9 @@
       "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)"
     },
     {
-      "name": "sub_80088154",
-      "address": "0x80088154",
-      "status": "unverified dependency",
+      "name": "sub_80075B08",
+      "address": "0x80075B08",
+      "status": "US retail hotbox traversal call target of sub_80088154; reference only, no matching credit.",
       "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)"
     },
     {
