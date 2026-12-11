@@ -19182,4 +19182,55 @@ void sub_80032730(void)
     SfWord_801169BC = 0;
     *(uint16_t *)&SfTargetProfiles[2 * 54 + 24] = setting;
 }
+
+void sub_8007E6A8(void)
+{
+    extern uint8_t SfAnimateSlots[7 * 96];
+    int32_t offset;
+
+    for (offset = 6 * 96; offset >= 0; offset -= 96)
+        SfAnimateSlots[offset + 1] = 0;
+}
+
+int32_t sub_80066768(int32_t id)
+{
+    typedef struct { uint8_t bytes[216]; } NpcTargetSlot;
+    typedef struct { uint8_t bytes[424]; } NpcMoveSlot;
+    typedef struct {
+        uint8_t reserved_00[12];
+        NpcMoveSlot *move;
+        uint8_t reserved_10[4];
+        NpcTargetSlot *target;
+    } NpcSlotState;
+    typedef struct {
+        uint8_t reserved_00[52];
+        NpcSlotState *state;
+        uint8_t reserved_38[20];
+    } NpcSlotInfo;
+    extern NpcSlotInfo *npcSlotInfo __asm__("gameObjectsInfo");
+    extern NpcTargetSlot SfNpcTargetSlots[];
+    extern NpcMoveSlot SfNpcMoveSlots[];
+    extern int32_t npcList[];
+    int32_t slot = -1;
+    int32_t i;
+    NpcSlotState *state = npcSlotInfo[id].state;
+
+    for (i = 0; i < 6; ++i) {
+        if (npcList[i] < 0) {
+            slot = i;
+            break;
+        }
+    }
+    npcList[slot] = id;
+    state->target = &SfNpcTargetSlots[slot];
+    state->move = &SfNpcMoveSlots[slot];
+    return slot;
+}
+
+void sub_8006682C(int32_t id, int32_t slot)
+{
+    extern int32_t npcList[];
+
+    npcList[slot] = -1;
+}
 #endif

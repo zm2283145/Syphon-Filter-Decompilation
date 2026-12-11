@@ -389,6 +389,8 @@ Check `origin/main` and the claims folder before taking any of these.
 
 - Round 138 adds sub_80032730 (84 B), a target-state reset split from the preceding uncredited picker after its return and delay slot. It clears the eight CAS slot IDs and copies the level's halfword into the existing target-profile record for kind 2. The profile access uses the existing table binding, with no new Data credit. MAIN 485,296.
 
+- Rounds 139-140 add sub_8007E6A8 (36 B, animation-slot reset) and sub_80066768 / sub_8006682C (196 B / 28 B, NPC slot claim and release). All three are separate leaves after the preceding return and delay slot. A byte-stride loop preserves the original animation slot addressing, while the NPC helpers reuse the existing list, target-bank and movement-bank bindings. No new Data credit. MAIN 485,556.
+
 ## Deferred header batch (do once, at a session end)
 
 These need shared-header edits, so they were held back from the per-round batches:
