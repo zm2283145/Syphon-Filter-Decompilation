@@ -892,6 +892,24 @@ int32_t EGSFrameSetMatrix(SfFrame *frame, SfMatrix32 *parent_matrix, SfMatrix32 
     m->translation[1] = 0u - m->translation[1];
     return ret;
 }
+
+#ifdef SF_PS1_MATCHING
+/* The three independent US entries have identical bodies; their original names are unverified. */
+int32_t sub_800DD9A8(const uint8_t *input, SfAddress frame, SfAddress relative, uint8_t *output)
+{
+#include "sf/frame_pair_match.h"
+}
+
+int32_t sub_800DDA48(const uint8_t *input, SfAddress frame, SfAddress relative, uint8_t *output)
+{
+#include "sf/frame_pair_match.h"
+}
+
+int32_t sub_800DDAE8(const uint8_t *input, SfAddress frame, SfAddress relative, uint8_t *output)
+{
+#include "sf/frame_pair_match.h"
+}
+#endif
 int32_t EGSFrameSetRotationMatrix(SfFrame *frame, SfMatrix32 *parent, SfMatrix32 *m)
 {
     SfMatrix32 inv;
