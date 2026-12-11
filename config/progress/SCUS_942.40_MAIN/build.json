@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "7a1b97406c493341c89eb2dab44113974710899891655bff997dbd821d18aa37",
+  "source_digest": "73d66ed06deb0953baef9e7d0ca7e0c58cad3427daf00ea6c15860fe9aa9db3a",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -23637,12 +23637,27 @@
       "compiled_size": 240,
       "compiled_sha256": "22b1816f9277392c552e6b74d4ab3c4a76597acafa07fea29bddb3603f89e1ec",
       "exact": true
+    },
+    {
+      "name": "DamageExplosion",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=SfWord_8010C5F8,gPlayerOffset,npcGrenadeLandedCheck,gameObjectsInfo"
+      ],
+      "address": "0x8006AAF0",
+      "target_size": 508,
+      "compiled_size": 508,
+      "compiled_sha256": "b349cc41e318b3a128e85225034a31e58248f2558c9b4d2e57b1b7013d4da22a",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "7a1b97406c493341c89eb2dab44113974710899891655bff997dbd821d18aa37",
+    "source_digest": "73d66ed06deb0953baef9e7d0ca7e0c58cad3427daf00ea6c15860fe9aa9db3a",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

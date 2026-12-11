@@ -11072,7 +11072,7 @@ void ParticleUpdate(void)
     extern void SfPuFireLight(void) __asm__("ParticleUpdateFireLight");
     extern void SfPuFree(SfPuGroup *g, SfPuParticle *p, int32_t flag, int32_t index) __asm__("ParticleFree");
     extern void SfPuLightOff(SfPuLight *light) __asm__("EGSDisplayPointSourceOff");
-    extern void SfPuExplode(int32_t id, SfPuVec *pos, int32_t kind) __asm__("DamageExplosion");
+    extern void SfPuExplode(int32_t id, void *pos, uint8_t kind) __asm__("DamageExplosion");
     extern void SfPuGrenade(SfPuGroup *g) __asm__("ParticleUpdateGrenadeLauncher");
     extern void SfPuTip(SfPuPlayer *player, SfPuVec *tip) __asm__("WeaponGetTip");
     extern void SfPuFramePos(void *frame, int32_t mode, SfPuVec *pos) __asm__("EGSFrameSetPosition");
@@ -12057,7 +12057,7 @@ void sub_8002E6F4(void *gobjArg, int16_t type, int32_t from)
     extern void SfOkSetState(SfOkGobj *gobj, int32_t state) __asm__("sub_8002E390");
     extern int32_t EGSMathFIXMul(int32_t a, int32_t b);
     extern void SfOkParticleExplosion(int32_t id, SfOkVec *at, SfOkVec *dir, int32_t scale, int32_t flags) __asm__("ParticleExplosion");
-    extern void SfOkDamageExplosion(int32_t from, SfOkVec *pos, int32_t flags) __asm__("DamageExplosion");
+    extern void SfOkDamageExplosion(int32_t from, void *pos, uint8_t flags) __asm__("DamageExplosion");
     extern void SfOkMovementAddGobj(SfOkGobj *gobj) __asm__("MovementAddGobj");
     extern void SfOkRemoveHoles(SfOkGobj *gobj) __asm__("ObjectRemoveAndIgnoreBulletHoles");
     extern int rand(void);
@@ -14073,7 +14073,7 @@ void SniperShoot(void)
     extern void sfSsDamageGobj(int16_t from, int16_t owner, int16_t id, int16_t damage, int16_t action) __asm__("DamageGOBJ");
     extern void sfSsGrenade(int32_t id, SfSsVec *at) __asm__("ParticleGrenadeLauncher");
     extern void sfSsTracer(void *gobj, SfSsVec *at, int32_t mode) __asm__("ParticleTracer");
-    extern void sfSsExplode(int32_t id, SfSsVec *at, int32_t mode) __asm__("DamageExplosion");
+    extern void sfSsExplode(int32_t id, void *at, uint8_t mode) __asm__("DamageExplosion");
     extern void sfSsGas(int32_t id, void *at, uint8_t mode) __asm__("sub_8006AE14");
     extern void sfSsHitWall(int32_t id, SfSsVec *at, SfSsVec *normal, int32_t color) __asm__("ParticleHitWall");
     extern void sfSsSound(int32_t kind, int32_t id, void *move, int32_t range) __asm__("NPCSoundGobj");
@@ -17213,7 +17213,7 @@ void sub_8002DEB8(void *object,int16_t type,int32_t from,uint8_t *intact)
     typedef struct SfExplodeAnim { uint8_t opaque00[12]; SfExplodeFrame *frame; } SfExplodeAnim;
     typedef struct SfExplodeMove { uint8_t opaque00[112]; SfExplodeVector velocity; uint8_t opaque80[112]; SfExplodeVector rotationVelocity; } SfExplodeMove;
     typedef struct SfExplodeObject { uint8_t flags,byte01; int16_t id; uint8_t opaque04[4]; SfExplodeAnim *anim; SfExplodeMove *move; } SfExplodeObject;
-    extern void sfExplodeDamage(int32_t,SfExplodeVector *,int32_t) __asm__("DamageExplosion");
+    extern void sfExplodeDamage(int32_t id, void *position, uint8_t fired) __asm__("DamageExplosion");
     extern void sfExplodeMove(void *) __asm__("MovementAddGobj");
     extern void sfExplodeRemove(void *) __asm__("ObjectRemoveAndIgnoreBulletHoles");
     extern void sfExplodePost(int32_t,int32_t,int32_t,int32_t,int32_t,int32_t,int32_t,int32_t) __asm__("SysPostMessage");
@@ -18277,5 +18277,73 @@ int32_t sub_80088154(void *gobj)
     request.hit.radius = 2560;
     sub_80075B08(&request);
     return 0;
+}
+
+/* US retail 0x8006AAF0: applies explosion damage, particles, sound flags and camera shake. */
+void DamageExplosion(int32_t id, void *position, uint8_t fired)
+{
+    typedef struct {
+        int32_t x, y, z, w;
+    } SfExplosionVec;
+    typedef struct {
+        uint8_t pad00[82];
+        uint8_t effect_mode;
+    } SfDamageAnim;
+    typedef struct {
+        uint8_t pad00[28];
+        SfDamageAnim *anim;
+    } SfDamageRuntime;
+    typedef struct {
+        uint8_t pad00[52];
+        SfDamageRuntime *runtime;
+        uint8_t pad38[20];
+    } SfDamageObject;
+    extern SfDamageObject *sfExplosionObjects __asm__("gameObjectsInfo");
+    extern const SfExplosionVec sfExplosionDir __asm__("SfEffectTemplate_800120B4");
+    extern const SfExplosionVec SfExplosionShake_800120C4;
+    extern uint32_t SfWord_8010C5F8;
+    extern int32_t gPlayerOffset;
+    extern uint8_t npcGrenadeLandedCheck;
+    extern void sfExplosionWeaponFired(int32_t id, int32_t weapon) __asm__("WeaponDoFiredCallback");
+    extern int32_t DamageRadius(int32_t id, int32_t *position, int32_t damage,
+                               int32_t inner, int32_t outer, int32_t kind, int32_t self);
+    extern void ParticleExplosion(int32_t id, int32_t *position, int32_t *direction,
+                                  int32_t size, int32_t count);
+    extern void sub_8004FBA0(int32_t id, int32_t *position, int32_t radius, uint32_t color,
+                            int32_t a4, int32_t a5, int32_t a6);
+    extern void GameCameraShakeStart(uint8_t *shake, int32_t magnitude, int32_t duration,
+                                    int32_t *amplitude, uint8_t *frame, int32_t *position);
+    SfExplosionVec direction = sfExplosionDir;
+    SfExplosionVec shake = SfExplosionShake_800120C4;
+    int32_t inner = 640;
+    int32_t outer = 640;
+    int32_t apply;
+    int32_t damaged;
+
+    if (fired) {
+        sfExplosionWeaponFired(id, 19);
+        if (id != -1) {
+            SfDamageAnim *anim = sfExplosionObjects[id].runtime->anim;
+            if (anim && anim->effect_mode == 9) {
+                inner = 320;
+                outer = 320;
+            }
+        }
+    }
+    apply = 1;
+    damaged = DamageRadius((int16_t)id, position, (SfWord_8010C5F8 >> 6) & 0x3ff,
+                           inner, outer, 17, apply);
+    if (damaged > 0 || !fired)
+        ParticleExplosion(666, position, &direction.x, 4096, apply);
+    else
+        ParticleExplosion(-1, position, &direction.x, 4096, apply);
+    if (damaged > 0)
+        sub_8004FBA0(-1, position, 4096, (uint32_t)-1, 0, 50, 75);
+    GameCameraShakeStart(0, 5, 1, &shake.x, 0, position);
+    if (fired) {
+        int32_t player = gPlayerOffset;
+        uint8_t flags = npcGrenadeLandedCheck;
+        npcGrenadeLandedCheck = id == player ? flags & ~1 : flags & ~2;
+    }
 }
 #endif

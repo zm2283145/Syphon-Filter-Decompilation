@@ -16747,6 +16747,17 @@
       "assembler_flags": [
         "--absolute-externs=gGabeSector"
       ]
+    },
+    {
+      "name": "DamageExplosion",
+      "address": "0x8006AAF0",
+      "size": 508,
+      "target_sha256": "b349cc41e318b3a128e85225034a31e58248f2558c9b4d2e57b1b7013d4da22a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "--dont-force-G0",
+        "--absolute-externs=SfWord_8010C5F8,gPlayerOffset,npcGrenadeLandedCheck,gameObjectsInfo"
+      ]
     }
   ],
   "external_functions": [
@@ -18706,10 +18717,6 @@
       "address": "0x800937DC"
     },
     {
-      "name": "DamageExplosion",
-      "address": "0x8006AAF0"
-    },
-    {
       "name": "SetRotMatrix",
       "address": "0x800EB714"
     },
@@ -18796,6 +18803,13 @@
   "global_pointer": "0x80115C68",
   "prototype_global_pointer": "0x8010F600",
   "global_symbols": [
+    {
+      "name": "SfExplosionShake_800120C4",
+      "address": "0x800120C4",
+      "size": 16,
+      "access_width": 4,
+      "identity_evidence": "Four-word camera shake vector copied by DamageExplosion. Address view only; no Data credit."
+    },
     {
       "name": "SfFriendlyEdges_8010D038",
       "address": "0x8010D038",
