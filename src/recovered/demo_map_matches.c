@@ -18763,3 +18763,89 @@ select:
 #undef SF_PAD_MASK
 }
 #endif
+
+/* US retail 0x80096708: checks a movement segment against a plane and records the corrected contact offset. */
+#ifdef SF_PS1_MATCHING
+void sub_80096708(uint8_t *record)
+{
+    typedef struct { int32_t x, y, z, pad; } SfPlaneVector;
+    typedef struct {
+        uint8_t unused00[8];
+        const int16_t *normal;
+        uint8_t unused0c[8];
+        const int16_t *origin;
+    } SfContactPlane;
+    typedef struct {
+        SfPlaneVector origin;
+        int32_t clearance;
+        SfPlaneVector travel;
+        const SfContactPlane *plane;
+        int32_t upper_limit, lower_limit, unused30, correction_limit;
+        uint8_t hit;
+        int32_t offset_dot, approach_dot;
+        SfPlaneVector contact;
+    } SfPlaneContact;
+    extern int32_t EGSMathFIXDiv(int32_t numerator, int32_t denominator);
+    SfPlaneContact *context = (SfPlaneContact *)record;
+    SfPlaneVector normal, travel, offset, correction, contact;
+    struct { int32_t approach, depth, fraction; } projection;
+    int32_t clearance, approach, limit, depth, depth_xy, depth_z;
+
+#define SF_WHOLE_FIXED(value) ((value) >= 0 ? (value) >> 12 : -(-(value) >> 12))
+    context->hit = 0;
+    normal.x = context->plane->normal[0];
+    normal.y = context->plane->normal[1];
+    normal.z = context->plane->normal[2];
+    travel.x = SF_WHOLE_FIXED(context->travel.x);
+    travel.y = SF_WHOLE_FIXED(context->travel.y);
+    travel.z = SF_WHOLE_FIXED(context->travel.z);
+    projection.approach = -(travel.x * normal.x + travel.y * normal.y + travel.z * normal.z);
+    if (projection.approach < -21696)
+        return;
+
+    offset.x = context->origin.x - context->plane->origin[0];
+    offset.y = context->origin.y - context->plane->origin[1];
+    offset.z = context->origin.z - context->plane->origin[2];
+    depth_xy = offset.x * normal.x + offset.y * normal.y;
+    depth_z = offset.z * normal.z;
+    offset.x = (int32_t)((uint32_t)offset.x << 12);
+    offset.y = (int32_t)((uint32_t)offset.y << 12);
+    offset.z = (int32_t)((uint32_t)offset.z << 12);
+    clearance = (int32_t)((uint32_t)context->clearance << 12);
+    projection.depth = depth_xy + depth_z;
+    if (context->upper_limit < projection.depth - projection.approach - clearance)
+        return;
+    if (projection.depth < -context->lower_limit)
+        return;
+
+    context->hit = 1;
+    approach = projection.approach;
+    limit = context->correction_limit;
+    depth = projection.depth;
+    context->offset_dot = depth;
+    context->approach_dot = approach;
+    if (limit >= approach) {
+        correction.x = EGSMathFIXMul(normal.x, approach - depth);
+        correction.y = EGSMathFIXMul(normal.y, projection.approach - projection.depth);
+        correction.z = EGSMathFIXMul(normal.z, projection.approach - projection.depth);
+        contact.x = context->travel.x + correction.x;
+        contact.y = context->travel.y + correction.y;
+        contact.z = context->travel.z + correction.z;
+    } else {
+        int32_t fraction = EGSMathFIXDiv(depth, approach);
+        int32_t x = context->travel.x;
+        int32_t y, fraction_y, contact_x;
+        projection.fraction = fraction;
+        contact_x = EGSMathFIXMul(x, fraction);
+        y = context->travel.y;
+        fraction_y = projection.fraction;
+        contact.x = contact_x;
+        contact.y = EGSMathFIXMul(y, fraction_y);
+        contact.z = EGSMathFIXMul(context->travel.z, projection.fraction);
+    }
+    context->contact.x = offset.x + contact.x;
+    context->contact.y = offset.y + contact.y;
+    context->contact.z = offset.z + contact.z;
+#undef SF_WHOLE_FIXED
+}
+#endif
