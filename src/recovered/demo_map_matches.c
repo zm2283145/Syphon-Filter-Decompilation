@@ -18468,3 +18468,97 @@ void LevelObjectiveComplete(int16_t objective)
     }
 }
 #endif
+
+/* US retail 0x8002AFF0: dispatches events for fire-effect objects. */
+#ifdef SF_PS1_MATCHING
+void sub_8002AFF0(void *event)
+{
+    typedef struct {
+        int32_t x, y, z, pad;
+    } SfEffectVector;
+    typedef struct {
+        uint8_t flags;
+        uint8_t pad01;
+        int16_t id;
+        uint8_t pad04[4];
+        uint8_t *runtime;
+        uint8_t pad0c[12];
+        uint8_t *health;
+        uint8_t pad1c[7];
+        uint8_t effect_flags;
+    } SfEffectObject;
+    typedef struct {
+        int32_t model;
+        uint8_t pad04[48];
+        SfEffectObject *object;
+        uint8_t pad38[20];
+    } SfEffectLevelObject;
+    typedef struct {
+        int16_t class_id;
+        uint8_t pad02[18];
+    } SfEffectModel;
+    extern SfEffectLevelObject *sfEffectObjects __asm__("gameObjectsInfo");
+    extern SfEffectModel *sfEffectModels __asm__("gameObjectsModelInfo");
+    extern SfEffectObject *sfEffectPlayer __asm__("gObjPlayer");
+    extern uint8_t gPlayerOnFireFlag;
+    extern uint32_t sfEffectPlayerOffset __asm__("gPlayerOffset");
+    extern void *ParticleFireShow(int16_t, void *, int32_t, int32_t);
+    extern void ParticleFireHide(int16_t);
+    extern void sub_8002AF78(void *);
+    extern void sub_8002AFB4(void *);
+    extern void SfInitFireObject_8014F5CC(void *, int32_t);
+    extern void SysPostMessage(int32_t, int32_t, int32_t, int32_t,
+                               int32_t, int32_t, int32_t, int32_t);
+    SfEffectObject *obj = sfEffectObjects[*(int32_t *)((uint8_t *)event + 8)].object;
+    int32_t class_id = obj->id == 666 ? 666 :
+        sfEffectModels[sfEffectObjects[obj->id].model].class_id;
+    SfEffectVector pos;
+    int32_t size, type;
+
+    switch (*(uint16_t *)event) {
+    case 6:
+        CobjAddCollisionBoxGobj((SfCollisionBoxOwner12 *)obj, 1, 0, 0, 1);
+        pos.x = *(int32_t *)(*(uint8_t **)(obj->runtime + 12) + 20);
+        pos.y = *(int32_t *)(*(uint8_t **)(obj->runtime + 12) + 24);
+        pos.z = *(int32_t *)(*(uint8_t **)(obj->runtime + 12) + 28);
+        pos.y = -pos.y;
+        obj->flags = (obj->flags & 0x7f) | 0x40;
+        type = 0;
+        switch (class_id) {
+        case 48: size = 2457; break;
+        case 37: size = 2048; break;
+        case 90: size = 300; type = 3; break;
+        case 39: size = 1228; break;
+        default: return;
+        }
+        ParticleFireShow(obj->id, &pos, size, type);
+        sub_8002AF78(obj);
+        break;
+    case 5:
+        CobjRemoveCollisionBoxGobj((SfCollisionBoxOwner12 *)obj);
+        obj->flags &= ~0x40;
+        if (class_id == 48 || class_id == 37 || class_id == 39 || class_id == 90) {
+            ParticleFireHide(obj->id);
+            sub_8002AFB4(obj);
+        }
+        break;
+    case 26:
+        if (*(int16_t *)(sfEffectPlayer->health + 8) > 0 && !gPlayerOnFireFlag)
+            SysPostMessage(13, 4, 666, sfEffectPlayerOffset, 0, 0, 0, 0);
+        break;
+    case 42:
+        if (*(int16_t *)(obj->health + 8) > 0)
+            break;
+        /* Fall through when the object is already out of health. */
+    case 20:
+        obj->effect_flags |= 2;
+        *(int16_t *)(obj->health + 8) = -1;
+        break;
+    case 2:
+        SfInitFireObject_8014F5CC(obj, class_id);
+        break;
+    default:
+        break;
+    }
+}
+#endif

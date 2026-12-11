@@ -16801,6 +16801,27 @@
       "size": 364,
       "target_sha256": "7c62962c5bc05752062f09fe39fbef959a84ffa05fbaa3d1971bce11e15105af",
       "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "sub_8002AFF0",
+      "address": "0x8002AFF0",
+      "size": 720,
+      "target_sha256": "3f9125d595837977ee44249eb2946698767eb277adefd4e1522d72f3119e74d7",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gObjPlayer,gPlayerOnFireFlag,gPlayerOffset,SfInitFireObject_8014F5CC"
+      ],
+      "rodata": {
+        "address": "0x80011020",
+        "size": 164,
+        "target_sha256": "d7ad6508cdfd13d51b1f885a1b1053fb3991d8c29c513ee504893286ff0f1f83",
+        "unowned_alignment_pad": {
+          "bytes": 4,
+          "reason": "Only the 41 dispatch entries belong to this function. The existing D_80011020 Data record remains unchanged."
+        }
+      }
     }
   ],
   "external_functions": [
@@ -18851,6 +18872,12 @@
   "global_pointer": "0x80115C68",
   "prototype_global_pointer": "0x8010F600",
   "global_symbols": [
+    {
+      "name": "SfInitFireObject_8014F5CC",
+      "address": "0x8014F5CC",
+      "size": 4,
+      "identity_evidence": "US INIT overlay FIREObjInit entry called by sub_8002AFF0. Authored MAIN address binding only; no Data or overlay code credit."
+    },
     {
       "name": "SfRouteDestination_8011CED8",
       "address": "0x8011CED8",
