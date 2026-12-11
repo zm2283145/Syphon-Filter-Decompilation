@@ -405,6 +405,8 @@ Check `origin/main` and the claims folder before taking any of these.
 
 - Round 190 adds ParticleGlassPoint (1,424 B), with model-specific particle emitters and a shared initializer for the two blue bursts. Its read-only proof reuses the up vector already proved by ParticleSparkShower, without new Data credit. MAIN 492,232.
 
+- Round 191 adds NPCActivate (1,512 B), which registers the object and applies its level-specific activation behavior. Writing the two special activation flags separately preserves the original instruction sequence. The scratchpad call and the separate NPCDeactivate hold are unchanged. MAIN 493,744.
+
 ## Deferred header batch (do once, at a session end)
 
 These need shared-header edits, so they were held back from the per-round batches:

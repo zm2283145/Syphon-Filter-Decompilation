@@ -17084,6 +17084,18 @@
         "size": 48,
         "target_sha256": "4ed681838914948a93b7277bf3b421878280bc98f07a2efb9cdeb8e00de1cbbc"
       }
+    },
+    {
+      "name": "NPCActivate",
+      "address": "0x800659B8",
+      "size": 1512,
+      "target_sha256": "8b6c0c4efa26f79fd382bc0b8bb51b464805c1bff5f1b876e5083f5e00879b82",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gNPCLevelAlertFlag,gLevelSpecificNpcID,gLevelSpecificNpcID2,gPlayerOffset"
+      ]
     }
   ],
   "external_functions": [
@@ -18989,7 +19001,8 @@
     },
     {
       "name": "NPCActivate",
-      "address": "0x800659B8"
+      "address": "0x800659B8",
+      "status": "Exact US retail implementation; existing link binding retained."
     },
     {
       "name": "NPCDeactivate",
