@@ -449,6 +449,8 @@ Check `origin/main` and the claims folder before taking any of these.
 
 The locator names follow MrSapps/UnfilteredSyphon `8950f27`, `src/menu/menu.c`. Prototype slots 0 and 1 point to `0x8013825C`. Slot 2 is null there, correcting the previous attribution for retail `0x8013E180`. No change to its body, MAIN C, Data, or regional credit.
 
+- Round 292 adds MAIN `SysStreamTextureCacheOverlay` (`0x80015BEC–0x80015CA0`, 180 B), called by `SysStall` at `0x80015D94`. Prototype SIPHON.MAP places it at `0x8001588C`, with MrSapps/UnfilteredSyphon `8950f27` (`src/main/system.c`) as orientation. The prototype's `_tcache_size` is 0x9800. In retail the linker computes 0x9000 from the verified overlay load addresses 0x80146630 and 0x8013D630. This absolute size has no storage. The cached path passes zero to the completion callback. The stream path passes the context word through `DataStreamCallback`, which restores the first filename byte. The stall callback ignores that argument. MAIN C 500,620 B. No Data, overlay or regional credit changes.
+
 ## Deferred header batch (do once, at a session end)
 
 These need shared-header edits, so they were held back from the per-round batches:

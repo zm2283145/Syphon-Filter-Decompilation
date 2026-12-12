@@ -603,12 +603,46 @@ void sub_80015CA0(void)
 }
 #endif
 
+/* 0x80015BEC. SysStreamTextureCacheOverlay in the prototype SIPHON.MAP
+ * (0x8001588C). See MrSapps/UnfilteredSyphon 8950f27, src/main/system.c.
+ * DataStreamCallback restores the first byte of the cache key on completion.
+ * The linker supplies the span between the cache and level overlay bases. */
+#ifdef SF_PS1_MATCHING
+void SysStreamTextureCacheOverlay(char *name, void (*callback)(uint32_t))
+{
+    extern int32_t DrawSync(int32_t mode);
+    extern int sprintf(char *buffer, const char *format, ...);
+    extern int strcmp(const char *left, const char *right);
+    extern char *strcpy(char *destination, const char *source);
+    extern int32_t StreamOverlay(const char *name, uint32_t destination, uint32_t capacity,
+                                 uint32_t context, uint32_t completion);
+    extern const char SfOverlayPathFormat[12];
+    extern uint8_t SfOverlayLoadBase[];
+    extern char tcOverlay[];
+    extern char _tcache_size[];
+    char path[56];
+
+    DrawSync(0);
+    sprintf(path, SfOverlayPathFormat, name);
+    if (strcmp(name, tcOverlay) == 0) {
+        callback(0);
+        return;
+    }
+
+    StreamOverlay(path, (uint32_t)(uintptr_t)SfOverlayLoadBase, (uint32_t)(uintptr_t)_tcache_size,
+                  (uint8_t)name[0] | 0xff000000u, (uint32_t)(uintptr_t)callback);
+    strcpy(tcOverlay + 1, name + 1);
+    tcOverlay[0] = 0;
+}
+#endif
+
 /* 0x80015CD0: StallOverlayCallback (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Stall overlay-load completion callback: sets the loaded flag (SfByte_801169F0). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void StallOverlayCallback(void)
+void StallOverlayCallback(uint32_t context)
 {
     extern uint8_t gStallLoaded __asm__("SfByte_801169F0");
 
+    (void)context;
     gStallLoaded = 1;
 }
 #endif
@@ -5376,8 +5410,8 @@ void SysStall(char *overlay, int32_t mode, void (*callback)(void))
     extern void sub_800CA780(int32_t a, int32_t b, void (*callback)(void));
     extern int sprintf(char *buf, const char *fmt, ...);
     extern char *strcpy(char *dst, const char *src);
-    extern void SysStreamTextureCacheOverlay(char *name, void (*callback)(void));
-    extern void StallOverlayCallback(void);
+    extern void SysStreamTextureCacheOverlay(char *name, void (*callback)(uint32_t));
+    extern void StallOverlayCallback(uint32_t context);
     extern void StallFadeCallback(void);
     char buf[24];
 

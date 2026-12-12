@@ -208,6 +208,25 @@ def linker_script(config, address):
             raise ValueError('Invalid original global pointer')
         assignments += f'\n_gp = 0x{gp:08X};'
     function = next((fn for fn in config['functions'] if int(fn['address'], 16) == address), {})
+    # A linker-defined size is the distance between two validated RAM labels.
+    # It has no storage and must never be treated as a global access or a Data slot.
+    if 'linker_sizes' in function:
+        global_names = {s['name'] for s in config.get('global_symbols', [])}
+        sizes = function['linker_sizes']
+        if not isinstance(sizes, list):
+            raise ValueError('Expected a list of linker sizes')
+        for span in sizes:
+            if not isinstance(span, dict) or set(span) != {'name', 'start', 'end'}:
+                raise ValueError('Invalid linker size binding')
+            name, first, limit = span['name'], span['start'], span['end']
+            if (not all(isinstance(item, str) for item in (name, first, limit))
+                    or not re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]*', name)
+                    or name == '_gp' or name in bindings
+                    or first not in global_names or limit not in global_names
+                    or bindings[first] >= bindings[limit]):
+                raise ValueError('Invalid linker size binding')
+            bindings[name] = bindings[limit] - bindings[first]
+            assignments += f'\nPROVIDE({name} = {limit} - {first});'
     rodata = function.get('rodata')
     section = ''
     if rodata:

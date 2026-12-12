@@ -67,6 +67,19 @@ def arguments(*extra):
     return p.parser().parse_args(['Fixture', *extra])
 
 
+def test_probe_preserves_derived_size_and_requires_mapped_endpoints(authored):
+    config = authored['config']
+    config['functions'][0]['linker_sizes'] = [
+        dict(name='_buffer_size', start='gFixture', end='gLimit')]
+    config['global_symbols'].append(dict(name='gLimit', address='0x8010A000', size=4))
+    root = authored['root']
+    (root/'config/ps1_matching.json').write_text(json.dumps(config))
+    request = p.prepare(arguments(), root)
+    assert 'PROVIDE(_buffer_size = gLimit - gFixture);' in request['script']
+    with pytest.raises(ValueError, match='linker size'):
+        p.prepare(arguments('--build', 'prototype-1998-11-11'), root)
+
+
 class MockPipeline:
     def __init__(self, target, compiled=None, failures=None):
         self.target, self.compiled, self.failures = target, compiled or {}, failures or {}

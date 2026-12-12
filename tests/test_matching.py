@@ -78,6 +78,26 @@ def test_global_bindings_cannot_replace_functions_or_leave_ps1_ram():
         linker_script(config, 0x80010100)
 
 
+def test_linker_sizes_are_function_local_and_derived_from_ram_labels():
+    size = dict(name='_tcache_size', start='Base', end='Next')
+    fn = dict(name='Caller', address='0x80010100', linker_sizes=[size])
+    config = dict(text_start='0x80010000', text_end_exclusive='0x80020000',
+                  functions=[fn, dict(name='Other', address='0x80010200')],
+                  global_symbols=[dict(name='Base', address='0x8013D630', size=4),
+                                  dict(name='Next', address='0x80146630', size=4)])
+    assert 'PROVIDE(_tcache_size = Next - Base);' in linker_script(config, 0x80010100)
+    assert '_tcache_size' not in linker_script(config, 0x80010200)
+    for bad in [dict(name='Caller'), dict(name='Base'), dict(name='_gp'), dict(name='!'),
+                dict(start='Other'), dict(end='Unknown'), dict(end='Base'),
+                dict(start='Next', end='Base'), dict(value=0x9000)]:
+        fn['linker_sizes'] = [dict(size, **bad)]
+        with pytest.raises(ValueError, match='linker size'):
+            linker_script(config, 0x80010100)
+    fn['linker_sizes'] = [size, size]
+    with pytest.raises(ValueError, match='linker size'):
+        linker_script(config, 0x80010100)
+
+
 def test_explicit_narrow_global_views_remain_separate_and_do_not_mutate_config():
     config = dict(text_start='0x80010000', text_end_exclusive='0x80020000',
                   functions=[dict(name='Caller', address='0x80010100')],

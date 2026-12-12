@@ -6722,6 +6722,22 @@
       "prototype": "0x80015808"
     },
     {
+      "name": "SysStreamTextureCacheOverlay",
+      "address": "0x80015BEC",
+      "size": 180,
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [],
+      "target_sha256": "6c5f5b20a3e34551e220480b56f7c651eed486d9d6fe09d7efe09fb1b4f8c872",
+      "prototype": "0x8001588C",
+      "linker_sizes": [
+        {
+          "name": "_tcache_size",
+          "start": "SfOverlayLoadBase",
+          "end": "SfStateOverlayBase_80146630"
+        }
+      ]
+    },
+    {
       "name": "NPCSwitch",
       "address": "0x8005B4F4",
       "size": 332,
@@ -19113,10 +19129,6 @@
       "status": "Exact US retail implementation; existing link binding for GetSortOrder retained."
     },
     {
-      "name": "SysStreamTextureCacheOverlay",
-      "address": "0x80015BEC"
-    },
-    {
       "name": "sub_8004FD20",
       "address": "0x8004FD20"
     },
@@ -19331,6 +19343,7 @@
     {
       "name": "SfStateOverlayBase_80146630",
       "address": "0x80146630",
+      "prototype": "0x80140FE0",
       "size": 1,
       "identity_evidence": "Authored address view for the load destination passed to SysLoadOverlay. Allocation extent unknown; no Data credit."
     },
@@ -24285,6 +24298,7 @@
     {
       "name": "SfOverlayPathFormat",
       "address": "0x80010084",
+      "prototype": "0x80010078",
       "size": 12,
       "access_width": 1,
       "status": "AUTHORED name: no SIPHON.MAP symbol; the \\BIN\\%s;1 overlay path format used by SysLoadOverlay. Access view only; no Data matching credit."
