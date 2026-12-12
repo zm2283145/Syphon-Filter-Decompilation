@@ -289,7 +289,7 @@ uint32 sub_80017D7C(uint32 callback)
 {
     uint32 result = 0u;
     uint16 item;
-    FUNCTION_MARKER(0x80017D7Cu, "SCUS_942.40");
+    /* Host continuation after LevelAddingObjectiveInstruction loads the provider. */
     /* TODO Bind the entry callback input at integration dispatch */
     if (callback)
         result = sf_draft_call(callback, 0u, NULL);

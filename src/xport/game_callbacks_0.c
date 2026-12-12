@@ -52,7 +52,7 @@ sint32 sub_80017778(void);
 sint32 sub_80017844(void);
 void sub_80017890(void);
 void sub_80017904(void);
-sint32 sub_80017D78(void);
+sint32 sf_LevelAddingObjectiveInstruction(void);
 uint32 sub_80017D7C(uint32 callback);
 uint32 sub_80017EA4(void);
 void sub_80017ED8(uint32 a1, uint32 a2);
@@ -358,7 +358,7 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         sub_80017904(); *result = 0;
         return 1;
     case 0x80017D78u:
-        *result = (uint32)sub_80017D78();
+        *result = (uint32)sf_LevelAddingObjectiveInstruction();
         return 1;
     case 0x80017D7Cu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);

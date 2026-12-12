@@ -464,6 +464,71 @@ void sf_MenuMoveJoyMapCursor(sint32 cursor)
     }
 }
 
+/* MENU 0x80142790. The four input records at 0x801463BC select
+ * level access, ammo, the flag checked by DamageGobjCAS2, or the
+ * level-zero zoom. SUBWAY initializes its object index to -1.
+ * A missing object also takes the near branch. */
+void sf_MenuApplyCheatCode(sint32 action)
+{
+    struct Point { sint32 coord[4]; };
+    struct Player { uint8 prefix[12]; const struct Point *position; };
+    extern uint8 sf_menu_level_count_801462AA;
+    extern uint8 SfByte_801168D1;
+    extern sint16 sf_menu_sprite_page_80145DA8;
+    extern sint32 sf_subway_zoom_object_80149B04;
+    extern void WeaponUnlimitedAmmo(void);
+    extern void sf_MenuSwitchTo(sint32 menu);
+    extern void SysPlayXA(sint32 track, void *source, sint32 queue);
+    extern sint32 sub_800177CC(sint32 index);
+
+    switch (action) {
+    case 0:
+        sf_menu_level_count_801462AA = 20;
+        break;
+    case 1:
+        WeaponUnlimitedAmmo();
+        sf_menu_sprite_page_80145DA8 = -1;
+        sf_MenuSwitchTo(6);
+        break;
+    case 2:
+        if (SfByte_801168D1) {
+            SysPlayXA(175, 0, 0);
+            SfByte_801168D1 = 0;
+        } else {
+            SysPlayXA(171, 0, 0);
+            SfByte_801168D1 = 1;
+        }
+        break;
+    case 3: {
+        sint32 cue, index, distance;
+
+        if (gSysInfo != 0)
+            goto default_cue;
+        index = sf_subway_zoom_object_80149B04;
+        if (index != -1) {
+            struct Point target, origin;
+            target.coord[0] = gameObjectsInfo[(sint16)index].matrix_04.translation[0];
+            target.coord[1] = gameObjectsInfo[(sint16)index].matrix_04.translation[1];
+            target.coord[2] = gameObjectsInfo[(sint16)index].matrix_04.translation[2];
+            origin = *((struct Player *)gObjPlayer)->position;
+            EGSGeometry_GetFuzzyDistancePoint2Point((uint32)(uintptr_t)&origin,
+                (uint32)(uintptr_t)&target, (uint32)(uintptr_t)&distance);
+        } else {
+            distance = 0;
+        }
+        if (distance < 160) {
+            sub_800177CC(0);
+            cue = 169;
+        } else {
+default_cue:
+            cue = 184;
+        }
+        SysPlayXA(cue, 0, 0);
+        break;
+    }
+    }
+}
+
 /* MENU 0x80141DE0; authored name; prototype counterpart func_8013BB3C. */
 uint32 sf_MenuMatchCheatCode(void)
 {

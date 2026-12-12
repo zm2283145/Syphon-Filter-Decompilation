@@ -27,9 +27,8 @@ hints, and no `volatile` on ordinary variables.
   sub_8006C2E4, ParticleSparkFence, ParticleElectricalSparkShow, ParticleElectricalSparkHide and
   ParticleElectricalSpark (9 routines, 1,280 B). MAIN exact code is 383,656 / 817,844 B.
   The 0x8006C1A0 and 0x80051684 inventory spans were each four functions.
-- sub_80017D78 (92 B) and sub_8003FB0C (312 B) compile exact but are not integrated: their spans
-  absorb inventory entries 0x80017D7C and 0x8003FB14, which carry source definitions from xport
-  drafts. Merging those entries needs a separate decision.
+- Rounds 312 and 313 resolve the former host splits inside InterfaceUpdate and
+  LevelAddingObjectiveInstruction using the dispatch table and SUBWAY timer.
 - Round 32 added sub_8003F2F0, sub_8003D99C, sub_8002E390, sub_8001FB0C, sub_80030CC8 and
   sub_80089440 (6 routines, 2,512 B). MAIN exact code is 386,168 / 817,844 B. All six have
   same-size prototype counterparts, which makes size-matched MAP neighbours a good next queue.
@@ -477,6 +476,16 @@ Prototype orientation for rounds 302–304 comes from MrSapps/UnfilteredSyphon `
 
 - Round 310 corrects `PlayerReinit` to `0x80027C4C–0x80027D3C` (240 B). INIT at `0x801537F4` and MENU at `0x8013F92C` both call the load of `gObjPlayer` before the prologue. The prototype at `0x80029128` confirms the no-argument signature. The old 232-byte match omitted this load.
 - Round 311 corrects `NPCCopKilledWashington` to `0x80066B08–0x80066D74` (620 B). SUBWAY2 at `0x80146B70`, PARK at `0x80146F40` and SUBWAY at `0x801482B0` each supply five arguments. The SUBWAY selector returns 0, 1 or 3. The entry loads `gPlayerOffset` itself, also seen at prototype `0x800660B8`. The two objective-related globals use their MAP names and remain access views. The old 612-byte match compared against an uninitialized local. The host dispatcher now accepts the original five-argument entry and retains the six-argument helper. See MrSapps/UnfilteredSyphon `8950f27`, `src/main/player.c` and `src/main/npc.c`. Together these two corrections add 16 MAIN C bytes and remove two provisional boundaries. No additional matched functions, overlay, Data or regional credit.
+
+- Round 312 recovers `InterfaceUpdate` (`0x8003FB0C–0x8003FC44`, 312 MAIN C bytes). Dispatch slot 14 at `0x80102BA0` and its prototype counterpart at `0x800FCBE0` both point to the initial load of `gInEOLState`. The prototype MAP identifies the routine at `0x8003FF00` and flag at `0x80110248`. The two skipped calls correspond to `NPCLosCheck` and `NPCAim`. The host continuation at `0x8003FB14` receives the flag and remains callable. Its inventory start is removed. The ten switch targets match the existing 40-byte `D_80011CF8` Data object. No new Data, overlay or regional credit. See MrSapps/UnfilteredSyphon `8950f27`, `src/main/interface.c`.
+
+- Round 313 adds `LevelAddingObjectiveInstruction` (`0x80017D78–0x80017DD4`, 92 MAIN C bytes). SUBWAY constructs `0x80017D78` in the third argument at `0x80149084–0x80149088` and calls `SysExeTickQueueTimer` at `0x8014908C`. After 20 ticks, `GameCamCheckScriptCamDoneCallback` retries or calls this entry with no arguments. The provider at `0x80148590` clears itself through the setter at `0x8001747C`. The old host continuation at `0x80017D7C` takes the loaded provider and is excluded from function counts.
+- The November MAP pair `0x800171C8` and `0x800178EC` shares the provider at `0x8010F658`. Both retail operations use `0x80115CC4`. The legacy MAIN API called `LevelSetObjectiveInstructionsCallback` at `0x8001746C` instead writes the adjacent movie callback at `0x80115CC0`. Its public name and address remain for compatibility. The SUBWAY PS1 binding already targets `0x8001747C`. See MrSapps/UnfilteredSyphon `8950f27`, `src/main/level.c`. No Data, overlay or regional change.
+
+- Round 314 adds the CAS sequence check `sub_8002833C` (164 MAIN C bytes). Its only direct caller at `0x800291D8` passes the request on the stack and consumes the low result byte. The corresponding prototype call at `0x8002A630` targets an unnamed static routine. The two 41-word bodies differ only in the jump to the return path and the call to `CASGetAnimSequence`. The adjacent rule check now declares all three slot states, consistent with the sequence starter. Its bytes are unchanged. See MrSapps/UnfilteredSyphon `8950f27`, `src/main/cas.c`, `func_80029794`. The name remains numeric because the MAP supplies no function name. No Data, overlay or regional change.
+
+- Round 317 adds the US MENU handler `MenuApplyCheatCode` (`0x80142790–0x80142950`, 448 B). Authored name. The four input records at `0x801463BC` supply the loop index passed at `0x801432C0`. The handler sets the level count, enables unlimited ammo, toggles the flag checked by `DamageGobjCAS2`, or selects the zoom and XA cue. The prototype debug actions in MrSapps/UnfilteredSyphon `8950f27`, `src/menu/menu.c`, share some calls. No direct prototype identity is claimed.
+- Action 3 reads the SUBWAY object index only on level zero. SUBWAY writes -1 at `0x80148F88` and the object loop index at `0x801494B8` to `0x80149B04`. A missing object takes the same path as distance below 160. The fuzzy distance helper reads three coordinates per point. Only the MENU handler earns Code credit. No MAIN, Data or regional change. Splitting the enclosing unknown range adds two units to the function denominator.
 
 ## Deferred header batch (do once, at a session end)
 

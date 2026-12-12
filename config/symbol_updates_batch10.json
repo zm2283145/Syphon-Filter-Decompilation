@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "scope": "Three US adapters named from the November 1998 SIPHON.MAP. Host signatures are preserved. No matching credit from renaming.",
-  "renamed_unique_addresses": 3,
-  "renamed_definition_count": 3,
+  "scope": "Five US adapters named from the November 1998 SIPHON.MAP. Host signatures are preserved. No matching credit from renaming.",
+  "renamed_unique_addresses": 5,
+  "renamed_definition_count": 5,
   "function_definitions_preserved": true,
   "entries": [
     {
@@ -42,6 +42,32 @@
       ],
       "identity_evidence": "MENU and INIT call the entry that loads gObjPlayer. The prototype has the same load before stack setup. The 240-byte retail body matches independently.",
       "source_reference": "MrSapps/UnfilteredSyphon 8950f27 src/main/player.c",
+      "implementation_status": "Existing host adapter."
+    },
+    {
+      "old_name": "sub_8003FB0C",
+      "new_name": "sf_InterfaceUpdate",
+      "original_symbol": "InterfaceUpdate",
+      "retail_address": "0x8003fb0c",
+      "prototype_address": "0x8003ff00",
+      "origin_files": [
+        "game_batch71.c"
+      ],
+      "identity_evidence": "Slot 14 points to the load of gInEOLState in both images. The ordered calls, scratchpad switch, mode table and message agree. The complete retail body and its table match.",
+      "source_reference": "MrSapps/UnfilteredSyphon 8950f27 src/main/interface.c",
+      "implementation_status": "Existing host adapter."
+    },
+    {
+      "old_name": "sub_80017D78",
+      "new_name": "sf_LevelAddingObjectiveInstruction",
+      "original_symbol": "LevelAddingObjectiveInstruction",
+      "retail_address": "0x80017d78",
+      "prototype_address": "0x800178ec",
+      "origin_files": [
+        "game_batch147.c"
+      ],
+      "identity_evidence": "The SUBWAY timer passes 0x80017D78 to GameCamCheckScriptCamDoneCallback. The load, optional provider and 100-tick status message agree with the November MAP entry. The 92-byte US function matches.",
+      "source_reference": "MrSapps/UnfilteredSyphon 8950f27 src/main/level.c",
       "implementation_status": "Existing host adapter."
     }
   ]

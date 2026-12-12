@@ -1,6 +1,6 @@
 {
-  "report_sha256": "78a7bf8b97589e406e7e89135e8fe71a303aa2770b23190e5fb98218e23a6533",
-  "source_digest": "d5a3c05092bc98dea24efed690266cd9d1ab759c0c86d10e404ffbdf954698fc",
+  "report_sha256": "76c95dee23252d1226b1c883056dc1285a564ba5ce102233bf0a2b081a17c149",
+  "source_digest": "adbaec116ee01379b6390a7fc2ca60c18531afa6baadf82b2a3aff11e6ccb7af",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "d4f571d5b9c9eda8336d81dcfa6b8bfd4bb56af2f2569fc439445dacae178c12",
+      "inventory_sha256": "4583d28d60d6f188cb413611095c81964effe74486912c7238899b45133e9052",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -22848,6 +22848,90 @@
               "guest_body_sha256": "d458306d840544a9858a5bfc4a7bfbd1f8af1b21a7aa206791af474d6287ad12"
             },
             {
+              "name": "MenuApplyCheatCode",
+              "guest_name": "sf_MenuApplyCheatCode",
+              "address": "0x80142790",
+              "size": 448,
+              "target_sha256": "4ecb9ad22260ae2a77b6802c48f8b3f7431ddd1bac3418ab2c71d88eed593282",
+              "native_source": "src/recovered/overlay_menu_counterparts.c",
+              "guest_source": "src/xport/overlays/menu/counterparts.c",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_menu_level_count_801462AA",
+                  "address": "0x801462aa",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "SfByte_801168D1",
+                  "address": "0x801168d1",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_menu_sprite_page_80145DA8",
+                  "address": "0x80145da8",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "gSysInfo",
+                  "address": "0x80130c88",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_subway_zoom_object_80149B04",
+                  "address": "0x80149b04",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "gameObjectsInfo",
+                  "address": "0x80115ccc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "gObjPlayer",
+                  "address": "0x80116b9c",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "WeaponUnlimitedAmmo",
+                  "address": "0x80047c0c"
+                },
+                {
+                  "name": "MenuSwitchTo",
+                  "address": "0x8013ec60"
+                },
+                {
+                  "name": "SysPlayXA",
+                  "address": "0x8006c620"
+                },
+                {
+                  "name": "EGSGeometry_GetFuzzyDistancePoint2Point",
+                  "address": "0x800e0364"
+                },
+                {
+                  "name": "sub_800177CC",
+                  "address": "0x800177cc"
+                },
+                {
+                  "name": "sf_MenuSwitchTo",
+                  "address": "0x8013ec60"
+                }
+              ],
+              "native_body_sha256": "0473e2d4efb1b8132b49d6af9cb36cb8b275cd2d596f9f1173c677697e1d5645",
+              "guest_body_sha256": "0cdcd8f9cec66418129122533ea0c859d4b65922c5aeef4b98e090fffa0c0025"
+            },
+            {
               "name": "MenuMatchCheatCode",
               "guest_name": "sf_MenuMatchCheatCode",
               "address": "0x80141de0",
@@ -23749,6 +23833,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "dd0c08cf511ff450e119707917e2eb6445f24138fe326b6de1c95175dc0f5026"
+    "compiler_ledger_sha256": "c6da325d012c7d70081d25c0eb0d6690cd11317ffdd4e9282ae80ba321404fd4"
   }
 }

@@ -1536,7 +1536,7 @@ void sub_800156DC(void *src, void *dst)
 {
     typedef struct SfSmqMsg { uint16_t id; uint16_t priority; uint32_t data[6]; } SfSmqMsg;
     typedef struct SfSmqQueue { int32_t count; SfSmqMsg msgs[100]; } SfSmqQueue;
-    extern uint8_t SfByte_801168D8;
+    extern uint8_t gInEOLState __asm__("SfByte_801168D8");
     extern void EGSMiscMemcpy(void *dst, void *src, int32_t words);
     int32_t count;
     int32_t priority;
@@ -1553,7 +1553,7 @@ void sub_800156DC(void *src, void *dst)
         for (i = 0; i < n; i++) {
             if (((SfSmqQueue *)src)->msgs[i].priority == priority) {
                 id = ((SfSmqQueue *)src)->msgs[i].id;
-                if (id != 0 && (SfByte_801168D8 == 0 || (id != 10 && id != 17))) {
+                if (id != 0 && (gInEOLState == 0 || (id != 10 && id != 17))) {
                     EGSMiscMemcpy(&((SfSmqQueue *)dst)->msgs[count++], &((SfSmqQueue *)src)->msgs[i], sizeof(SfSmqMsg) / 4);
                     ((SfSmqQueue *)src)->msgs[i].id = 0;
                 }
@@ -10702,11 +10702,39 @@ int32_t FriendlyGobjGetReferenceY(uint8_t *gobj, uint8_t useMove)
 }
 #endif
 
+/* US 0x8002833C. CAS sequence eligibility, called by sub_80029048.
+ * The November routine at 0x80029794 is unnamed in the MAP. See
+ * func_80029794 in MrSapps/UnfilteredSyphon 8950f27, src/main/cas.c.
+ * A completed slot blocks lookup. The sequence's block mask applies
+ * only when at least one bit of its required mask is present. */
+#ifdef SF_PS1_MATCHING
+uint8_t sub_8002833C(void *context, void *setArg, const uint8_t *req, int32_t sub)
+{
+    typedef struct { int32_t current; int32_t action[3]; int32_t state[3]; } Slots;
+    typedef struct { int32_t pad00[2]; Slots slots; } Queue;
+    typedef struct { uint32_t flags; uint32_t flags2; uint8_t pad08[4]; Queue *queue; } Cas;
+    typedef struct { uint8_t pad00[16]; Cas *cas; } Runtime;
+    typedef struct { int16_t action; int16_t sub; uint8_t needFlags2; uint8_t blockFlags2; } Seq;
+    extern Seq *sfCasFindSequence(uint8_t *, int32_t, int32_t) __asm__("CASGetAnimSequence");
+    Runtime *rt = context;
+    Slots *slots = &rt->cas->queue->slots;
+    uint8_t *set = setArg;
+    Seq *seq;
+
+    if (slots->current != -1 && slots->state[slots->current] == 2)
+        return 0;
+    seq = sfCasFindSequence(set, req[1], sub);
+    if ((rt->cas->flags2 & seq->needFlags2) && (rt->cas->flags2 & seq->blockFlags2))
+        return 0;
+    return 1;
+}
+#endif
+
 /* 0x800283E0: sub_800283E0 (prototype counterpart func_80029838 (cas.c), unnamed in both MAPs). CAS rule gate: returns 1 when the queue's current slot is already in state 2; otherwise returns 0 when the rule's state mask excludes the requested state, when the rule forbids every flag (-1) and any CAS flag is set, when a required flag is missing, or when a forbidden flag is set, and 1 otherwise. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
 uint8_t sub_800283E0(uint8_t *gobj, uint8_t *rule, uint8_t *req)
 {
-    typedef struct SfCrSlots { int32_t current; int32_t pad04[3]; int32_t state[1]; } SfCrSlots;
+    typedef struct SfCrSlots { int32_t current; int32_t action[3]; int32_t state[3]; } SfCrSlots;
     typedef struct SfCrQueue { int32_t pad00[2]; SfCrSlots slots; } SfCrQueue;
     typedef struct SfCrCas { uint32_t flags; int32_t pad04[2]; SfCrQueue *queue; } SfCrCas;
     typedef struct SfCrRule { uint32_t stateMask; int32_t pad04; uint32_t require; int32_t forbid; } SfCrRule;
@@ -11540,6 +11568,69 @@ uint8_t sub_80093AC0(void *objArg, void *centerArg, void *pointsArg, int32_t cou
 #undef obj
 #undef center
 #undef points
+}
+#endif
+
+/* US 0x8003FB0C. Dispatch slot 14 corresponds to InterfaceUpdate at
+ * 0x8003FF00 in the November MAP. See MrSapps/UnfilteredSyphon 8950f27,
+ * src/main/interface.c. Retail drops the prototype's extra interface
+ * check before drawing the radar. The mode can change during the update. */
+#ifdef SF_PS1_MATCHING
+void InterfaceUpdate(void)
+{
+    extern uint8_t gInEOLState __asm__("SfByte_801168D8");
+    extern uint8_t sf_lower_radar_enabled_byte;
+    extern int32_t SfInterfaceMode;
+    extern uint32_t SfRadarFramePolys[2][9];
+    extern uint8_t SfInterfaceAnimating;
+    extern void NPCLosCheck(void);
+    extern void NPCAim(void);
+    extern void SniperUpdate(void);
+    extern void sub_8003F634(void);
+    extern void sub_8003D100(void);
+    extern void WeaponUpdate(void);
+    extern uint8_t InterfaceAnimate(void);
+    extern void sub_80044870(void);
+    extern void iInterfaceDoSniffer(void);
+    extern void sub_80044900(void);
+    extern void sub_8003DB64(void);
+    extern void SysPostMessage(int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t);
+
+    if (!gInEOLState) {
+        NPCLosCheck();
+        NPCAim();
+    }
+    SniperUpdate();
+    if (SfInterfaceMode == 1) {
+        SF_SPAD_CALL0(sub_8003F634);
+    }
+    if (sf_lower_radar_enabled_byte && SfRadarFramePolys[0][0])
+        sub_8003D100();
+    WeaponUpdate();
+    if (SfInterfaceAnimating) {
+        InterfaceAnimate();
+    } else {
+        switch (SfInterfaceMode) {
+        case 0:
+        case 1:
+        case 4:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+            break;
+        case 2:
+        case 3:
+            sub_80044870();
+            break;
+        case 5:
+            iInterfaceDoSniffer();
+            sub_80044900();
+            break;
+        }
+        sub_8003DB64();
+    }
+    SysPostMessage(14, 4, 0xFFFE, 0xFFFE, 0, 0, 0, 0);
 }
 #endif
 

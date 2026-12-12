@@ -1196,7 +1196,30 @@ int32_t WeaponAddAmmo(int32_t weapon, int32_t rounds)
 }
 #endif
 
-/* 0x8001747C: sub_8001747C (retail inventory name). Stores a new value in the sdata word D_80115CC4 and returns the previous one. Its 180-byte inventory span also held sub_8001748C (new inventory entry). */
+/* US 0x80017D78, prototype MAP 0x800178EC. See MrSapps/UnfilteredSyphon
+ * 8950f27, src/main/level.c. SUBWAY schedules this entry through the
+ * script camera timer. The provider can clear itself during the call.
+ * Retail checks the returned text and enables noise for valid handles. */
+#ifdef SF_PS1_MATCHING
+void LevelAddingObjectiveInstruction(void)
+{
+    extern char *(*objectiveInstructions)(void) __asm__("D_80115CC4");
+    extern uint16_t TextStatusMessage(char *message, int32_t ticks);
+    extern uint32_t TextStringMakeNoise(uint16_t handle, uint8_t enabled);
+    char *message = objectiveInstructions ? objectiveInstructions() : 0;
+    uint16_t item;
+
+    if (message != 0) {
+        item = TextStatusMessage(message, 100);
+        if (item != 0xFFFF)
+            TextStringMakeNoise(item, 1);
+    }
+}
+#endif
+
+/* US 0x8001747C. LevelSetObjectiveInstructionsCallback in the prototype
+ * MAP (0x800171C8). Retain the numeric binding to distinguish the existing
+ * host API at 0x8001746C, which swaps the adjacent movie callback. */
 #ifdef SF_PS1_MATCHING
 int32_t sub_8001747C(int32_t value)
 {

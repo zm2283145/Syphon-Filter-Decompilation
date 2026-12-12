@@ -5305,8 +5305,7 @@
         "-G8",
         "--dont-force-G0"
       ],
-      "target_sha256": "4c2b65189a3c59710bbaae9853253ef7f8df5f9e2b5a41e4e8618a1d0e160441",
-      "prototype": "0x800171C8"
+      "target_sha256": "4c2b65189a3c59710bbaae9853253ef7f8df5f9e2b5a41e4e8618a1d0e160441"
     },
     {
       "name": "ObjectSetMovieDoneCallback",
@@ -12429,6 +12428,19 @@
       "assembler_flags": [
         "-G8",
         "--dont-force-G0"
+      ],
+      "prototype": "0x800171C8"
+    },
+    {
+      "name": "LevelAddingObjectiveInstruction",
+      "address": "0x80017D78",
+      "size": 92,
+      "prototype": "0x800178EC",
+      "target_sha256": "443bcff299b9ffd20e7795adb7703f108bd856e2c23bd4b471c3cdcfed78af58",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
       ]
     },
     {
@@ -15391,6 +15403,18 @@
       ]
     },
     {
+      "name": "sub_8002833C",
+      "address": "0x8002833C",
+      "size": 164,
+      "prototype": "0x80029794",
+      "target_sha256": "01e75a896623e465cb325650329c3ec64cf884646cea05169be60aa272c44721",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
       "name": "sub_800283E0",
       "address": "0x800283E0",
       "size": 232,
@@ -15481,6 +15505,24 @@
         "address": "0x800134B0",
         "size": 164,
         "target_sha256": "292ece4d1e42f3e65912afd87debca67331b91f5828e4b67db6e737ae416d1f4"
+      }
+    },
+    {
+      "name": "InterfaceUpdate",
+      "address": "0x8003FB0C",
+      "size": 312,
+      "prototype": "0x8003FF00",
+      "target_sha256": "c60fc52fa7d05422025239e5528fba0856e432608e80d4d3a153771bae7b46ba",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfByte_801168D8"
+      ],
+      "rodata": {
+        "address": "0x80011CF8",
+        "size": 40,
+        "target_sha256": "3567437d1b8e5d9a44edfe4e78bb8dc3219ec73a8689da8bf965a53513fd3957"
       }
     },
     {
@@ -18301,9 +18343,29 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
+      "name": "NPCLosCheck",
+      "address": "0x80063B5C",
+      "status": "Prototype MAP 0x80063A9C. First call in the InterfaceUpdate pair skipped at end of level. Reference only, no extra matching credit."
+    },
+    {
+      "name": "NPCAim",
+      "address": "0x80062218",
+      "status": "Prototype MAP 0x800626F0. Second call in the same pair. Both entries return immediately. Alias of nullsub_15. Reference only, no extra matching credit."
+    },
+    {
+      "name": "sub_8003F634",
+      "address": "0x8003F634",
+      "status": "InterfaceUpdate calls this entry on the scratchpad stack for mode 1. Reference only, no extra matching credit."
+    },
+    {
+      "name": "sub_8003DB64",
+      "address": "0x8003DB64",
+      "status": "Final non-animating helper before SysPostMessage. Alias of the host binding SfInterfaceUpdate. Reference only, no extra matching credit."
+    },
+    {
       "name": "SfInterfaceUpdate",
       "address": "0x8003DB64",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+      "status": "Authored host alias for the helper called by InterfaceUpdate. The MAP name InterfaceUpdate belongs to the caller. Reference only."
     },
     {
       "name": "ParticleNPCFireHide",
@@ -19220,10 +19282,6 @@
     {
       "name": "sub_800382B0",
       "address": "0x800382B0"
-    },
-    {
-      "name": "sub_8002833C",
-      "address": "0x8002833C"
     },
     {
       "name": "sub_8003D100",
@@ -21120,10 +21178,9 @@
     {
       "name": "SfLevelObjectiveInstructionsCallback",
       "address": "0x80115CC0",
-      "prototype": "0x8010F658",
       "size": 4,
       "access_width": 4,
-      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
+      "status": "Legacy host name. US movie callback read by sub_8001748C. Access view only, no Data credit."
     },
     {
       "name": "gObjectMovieDoneCallback",
@@ -24283,7 +24340,8 @@
       "address": "0x801168D8",
       "size": 1,
       "access_width": 1,
-      "status": "AUTHORED name: no SIPHON.MAP symbol; end-of-level flag raised by sub_80017630. Access view only; no Data matching credit."
+      "status": "MAP name gInEOLState. Retain the shared linker binding. InterfaceUpdate tests the flag before NPCLosCheck and NPCAim. Retail sub_80017630 sets it before pushing state 5. Access view only, no Data credit.",
+      "prototype": "0x80110248"
     },
     {
       "name": "SfTextSourceFile",
@@ -25900,10 +25958,11 @@
     },
     {
       "size": 4,
-      "identity_evidence": "Existing .sdata object D_80115CC4 (src/data owns the data): word swapped by sub_8001747C (gp+92)",
+      "identity_evidence": "The objective provider is read by LevelAddingObjectiveInstruction and exchanged by sub_8001747C. The prototype pair uses GP + 0x58 and the retail pair uses GP + 0x5C. Existing .sdata object.",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
       "address": "0x80115CC4",
-      "name": "D_80115CC4"
+      "name": "D_80115CC4",
+      "prototype": "0x8010F658"
     },
     {
       "size": 4,

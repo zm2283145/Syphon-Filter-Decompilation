@@ -1839,7 +1839,7 @@ uint32 sf_subway_80146DA0(uint32 entity)
 
 uint32 sub_800861AC(uint16 item, uint8 enabled);
 
-sint32 sub_80017D78(void)
+sint32 sf_LevelAddingObjectiveInstruction(void)
 {
     uint32 callback, text, handle;
     FUNCTION_MARKER(0x80017D78u, "SCUS_942.40");

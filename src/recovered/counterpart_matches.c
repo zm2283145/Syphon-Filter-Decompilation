@@ -6436,14 +6436,14 @@ void sub_800175C8(void)
 void sub_80017630(void)
 {
     extern uint8_t *gObjPlayer;
-    extern uint8_t SfByte_801168D8;
+    extern uint8_t gInEOLState __asm__("SfByte_801168D8");
     extern void SysStatePush(int32_t state);
     extern void EGSDisplayQueueInterrupt(uint32_t callback, int32_t delay, uint32_t argument);
     extern void sub_800175C8(void);
     extern void LevelDoRestart(void);
 
     if (*(int16_t *)(*(uint8_t **)(gObjPlayer + 24) + 8) > 0) {
-        SfByte_801168D8 = 1;
+        gInEOLState = 1;
         SysStatePush(5);
         EGSDisplayQueueInterrupt((uint32_t)(uintptr_t)sub_800175C8, 1, 0xE0C00000u);
     } else {

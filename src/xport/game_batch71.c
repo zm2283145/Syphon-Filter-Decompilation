@@ -47,7 +47,7 @@ uint32 sf_InterfaceCountdownUpdate(void)
 uint32 sub_8003FB14(uint32 incoming_v0)
 {
     uint32 phase;
-    FUNCTION_MARKER(0x8003FB14u, "SCUS_942.40");
+    /* Host continuation after the end-of-level check has loaded its flag. */
     if (incoming_v0 == 0u)
     {
         sub_80063B5C();
@@ -76,10 +76,11 @@ uint32 sub_8003FB14(uint32 incoming_v0)
     return sub_80015364(14u, 4u, 0xFFFE, 0xFFFE, 0, 0, 0, 0);
 }
 
-uint32 sub_8003FB0C(void)
+/* Dispatch slot 14. The host returns the message result for compatibility. */
+uint32 sf_InterfaceUpdate(void)
 {
     FUNCTION_MARKER(0x8003FB0Cu, "SCUS_942.40");
-    return sub_8003FB14(r_u8(0x801168D8u));
+    return sub_8003FB14(r_u8(0x801168D8u)); /* gInEOLState */
 }
 
 static void sf_matrix_columns_71(uint32 matrix, uint32 words[5])

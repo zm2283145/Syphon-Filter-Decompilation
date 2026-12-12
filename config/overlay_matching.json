@@ -21675,6 +21675,90 @@
             "guest_body_sha256": "d458306d840544a9858a5bfc4a7bfbd1f8af1b21a7aa206791af474d6287ad12"
           },
           {
+            "name": "MenuApplyCheatCode",
+            "guest_name": "sf_MenuApplyCheatCode",
+            "address": "0x80142790",
+            "size": 448,
+            "target_sha256": "4ecb9ad22260ae2a77b6802c48f8b3f7431ddd1bac3418ab2c71d88eed593282",
+            "native_source": "src/recovered/overlay_menu_counterparts.c",
+            "guest_source": "src/xport/overlays/menu/counterparts.c",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "sf_menu_level_count_801462AA",
+                "address": "0x801462aa",
+                "size": 1,
+                "access_width": 1
+              },
+              {
+                "name": "SfByte_801168D1",
+                "address": "0x801168d1",
+                "size": 1,
+                "access_width": 1
+              },
+              {
+                "name": "sf_menu_sprite_page_80145DA8",
+                "address": "0x80145da8",
+                "size": 2,
+                "access_width": 2
+              },
+              {
+                "name": "gSysInfo",
+                "address": "0x80130c88",
+                "size": 2,
+                "access_width": 2
+              },
+              {
+                "name": "sf_subway_zoom_object_80149B04",
+                "address": "0x80149b04",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "gameObjectsInfo",
+                "address": "0x80115ccc",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "gObjPlayer",
+                "address": "0x80116b9c",
+                "size": 4,
+                "access_width": 4
+              }
+            ],
+            "external_functions": [
+              {
+                "name": "WeaponUnlimitedAmmo",
+                "address": "0x80047c0c"
+              },
+              {
+                "name": "MenuSwitchTo",
+                "address": "0x8013ec60"
+              },
+              {
+                "name": "SysPlayXA",
+                "address": "0x8006c620"
+              },
+              {
+                "name": "EGSGeometry_GetFuzzyDistancePoint2Point",
+                "address": "0x800e0364"
+              },
+              {
+                "name": "sub_800177CC",
+                "address": "0x800177cc"
+              },
+              {
+                "name": "sf_MenuSwitchTo",
+                "address": "0x8013ec60"
+              }
+            ],
+            "native_body_sha256": "0473e2d4efb1b8132b49d6af9cb36cb8b275cd2d596f9f1173c677697e1d5645",
+            "guest_body_sha256": "0cdcd8f9cec66418129122533ea0c859d4b65922c5aeef4b98e090fffa0c0025"
+          },
+          {
             "name": "MenuMatchCheatCode",
             "guest_name": "sf_MenuMatchCheatCode",
             "address": "0x80141de0",

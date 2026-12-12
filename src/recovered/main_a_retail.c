@@ -28,7 +28,9 @@ void * LevelSetEOLCallback(void * callback)
     return previous;
 }
 
-/* LevelSetObjectiveInstructionsCallback: retail 0x8001746C, 16 bytes; prototype 0x800171C8 (SIPHON.MAP). */
+/* Legacy API name. This US setter at 0x8001746C changes the movie callback
+ * read by sub_8001748C. The objective provider is one word later and its
+ * setter is sub_8001747C. Keep this API and its address paired. */
 void * LevelSetObjectiveInstructionsCallback(void * callback)
 {
     extern void * SfLevelObjectiveInstructionsCallback;

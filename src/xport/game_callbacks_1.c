@@ -141,7 +141,7 @@ uint32 sub_8003EE3C(const sint32 *position, sint32 changed, sint32 kind);
 sint32 sub_8003F2F0(uint32 a1);
 sint32 sub_8003F4B0(uint32 a1);
 sint32 sub_8003F634(void);
-uint32 sub_8003FB0C(void);
+uint32 sf_InterfaceUpdate(void);
 uint32 sub_8003FB14(uint32 incoming_v0);
 sint32 sf_InterfaceHealthMeterTexture(sint32 a1);
 sint32 sub_8003FDD0(void);
@@ -789,7 +789,7 @@ sint32 sf_callbacks_page_1(uint32 target, uint32 argc, const uint32 *args, uint3
         *result = (uint32)sub_8003F634();
         return 1;
     case 0x8003FB0Cu:
-        *result = (uint32)sub_8003FB0C();
+        *result = (uint32)sf_InterfaceUpdate();
         return 1;
     case 0x8003FB14u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
