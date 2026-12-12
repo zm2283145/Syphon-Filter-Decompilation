@@ -935,6 +935,29 @@ void MenuColorToggleText(void *item, sint32 enabled, sint32 frame)
     }
 }
 
+/* MENU 0x801411F8. Counterpart of prototype func_8013B04C. Retail
+ * removes one quad, restores six labels and adjusts the screen origin. */
+void MenuClosePositionEditor(void)
+{
+    extern uint32 *sf_menu_quad_8014648C;
+    extern SfDisplayView *sf_menu_gInterfaceWindow_80116998;
+    extern uint16 sf_menu_position_text_80146490[6];
+    extern uint16 sf_menu_source_position_8011658C[];
+    extern sint16 sf_menu_screen_origin_8012C7B0[];
+    sint32 i;
+
+    InterfaceSetMode(4);
+    EGSDisplayDeletePoly(sf_menu_gInterfaceWindow_80116998, sf_menu_quad_8014648C);
+    for (i = 0; i < 6; i++)
+        TextSetStringIntensity(sf_menu_position_text_80146490[i], 110, 130, 200);
+
+    sf_menu_screen_origin_8012C7B0[0] -= sf_menu_source_position_8011658C[0] - MenuPositionX;
+    sf_menu_screen_origin_8012C7B0[1] -= sf_menu_source_position_8011658C[1] - MenuPositionY;
+    sf_menu_source_position_8011658C[0] = MenuPositionX;
+    sf_menu_source_position_8011658C[1] = MenuPositionY;
+    MenuFlags &= ~1;
+}
+
 void MenuOpenPositionEditor(void)
 {
     struct SfMoPoly36 { uint32 tag; uint8 bytes[11]; uint8 code; uint8 other[20]; };
@@ -1249,6 +1272,33 @@ void MenuMainSelect(void)
     }
 }
 
+/* MENU 0x8013FA58. Retail shares this check between the two selection
+ * callbacks. Prototype func_80139A50 only tests cas->active against 8.
+ * Keep the redundant comparison that survived the retail mode checks. */
+uint8 MenuPlayerReady(void)
+{
+    struct MenuPlayerState {
+        uint32 flags;
+        uint32 movementFlags;
+        uint8 active;
+    };
+    struct MenuPlayer {
+        uint8 reserved[16];
+        uint32 state;
+    };
+    const struct MenuPlayer *player = (const struct MenuPlayer *)gObjPlayer;
+    const struct MenuPlayerState *state = SF_DRAFT_PTR(struct MenuPlayerState, player->state);
+    uint8 active = state->active;
+
+    if (active == 1 || active == 2) {
+        if (active != 8 && !(state->flags & 0x3800)) {
+            if (!(state->movementFlags & 0x80))
+                return 1;
+        }
+    }
+    return 0;
+}
+
 /* MENU 0x8013FAC0; authored name; prototype func_80139A50 (weapon select confirmed). */
 void MenuWeaponSelectConfirm(sint32 yes)
 {
@@ -1259,7 +1309,7 @@ void MenuWeaponSelectConfirm(sint32 yes)
     extern struct SfMoSprite44 *sf_menu_map_sprites_801464B4;
     extern SfDisplayView *sf_menu_gInterfaceWindow_80116998;
     extern char *sf_menu_text_80145D58;
-    extern uint8 sf_menu_func_8013FA58(void);
+    extern uint8 MenuPlayerReady(void);
     extern sint32 WeaponGetNextID(sint32 weapon);
     extern void sub_80145418(void);
     extern void WeaponSelect(uint8 *player, sint32 weapon, sint32 mode);
@@ -1268,7 +1318,7 @@ void MenuWeaponSelectConfirm(sint32 yes)
     sint32 weapon = 1;
 
     (void)yes;
-    if (sf_menu_func_8013FA58()) {
+    if (MenuPlayerReady()) {
         if (sf_menu_map_sprites_801464B4[n].shown_28 != 0) {
             EGSDisplayDeleteSprite(sf_menu_gInterfaceWindow_80116998, (SfDisplaySprite *)&sf_menu_map_sprites_801464B4[n]);
         }
@@ -1293,7 +1343,7 @@ void MenuWeaponSelectAsk(void)
     extern void sub_80082724(void);
     extern void MenuShowMessage(char *msg, uint32 type, sint32 cursor, void (*done)(sint32 yes));
     extern void MenuWeaponSelectConfirm(sint32 yes);
-    extern uint8 sf_menu_func_8013FA58(void);
+    extern uint8 MenuPlayerReady(void);
     extern void sf_menu_func_8013E9A8(sint32 a, sint32 b);
     sint32 i;
 
@@ -1305,7 +1355,7 @@ void MenuWeaponSelectAsk(void)
         } while (0);
     }
     MenuShowMessage(((char **)sf_menu_strings_80146460)[sf_menu_objective_items_80145DAC[sf_menu_cursor_80145DA4].textIds - sf_menu_objective_ids_80146408], 1, 0, MenuWeaponSelectConfirm);
-    if (sf_menu_func_8013FA58()) {
+    if (MenuPlayerReady()) {
         sf_menu_func_8013E9A8(3, 4);
     } else {
         sf_menu_func_8013E9A8(4, 9);

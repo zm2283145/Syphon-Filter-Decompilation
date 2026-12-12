@@ -451,6 +451,11 @@ The locator names follow MrSapps/UnfilteredSyphon `8950f27`, `src/menu/menu.c`. 
 
 - Round 292 adds MAIN `SysStreamTextureCacheOverlay` (`0x80015BEC–0x80015CA0`, 180 B), called by `SysStall` at `0x80015D94`. Prototype SIPHON.MAP places it at `0x8001588C`, with MrSapps/UnfilteredSyphon `8950f27` (`src/main/system.c`) as orientation. The prototype's `_tcache_size` is 0x9800. In retail the linker computes 0x9000 from the verified overlay load addresses 0x80146630 and 0x8013D630. This absolute size has no storage. The cached path passes zero to the completion callback. The stream path passes the context word through `DataStreamCallback`, which restores the first filename byte. The stall callback ignores that argument. MAIN C 500,620 B. No Data, overlay or regional credit changes.
 
+- Round 294 adds US MENU `MenuPlayerReady` (`0x8013FA58–0x8013FAC0`, 104 B). The callers at `0x8013FAEC` and `0x8013FC70` both mask the result to a byte. Both now use named bindings. Retail adds the active-state and flag checks to the prototype selection logic.
+- Round 296 adds US MENU `MenuClosePositionEditor` (`0x801411F8–0x801412E4`, 236 B). The exit table at `0x801463B8` points to this routine. The six label handles and position fields agree with `MenuOpenPositionEditor`. Retail adjusts the display origin before saving the edited coordinates.
+
+Both names are authored. Prototype orientation comes from MrSapps/UnfilteredSyphon `8950f27`, `src/menu/menu.c` (`func_80139A50` and `func_8013B04C`). Each routine contributes once to MENU Code. No MAIN, Data or regional change.
+
 ## Deferred header batch (do once, at a session end)
 
 These need shared-header edits, so they were held back from the per-round batches:

@@ -19713,15 +19713,38 @@
             ]
           },
           {
+            "name": "MenuPlayerReady",
+            "guest_name": "sf_MenuPlayerReady",
+            "address": "0x8013fa58",
+            "size": 104,
+            "target_sha256": "1470f90c0b8a84d817840eb12c7295d1da169f510b5a1f796d72564d2b424145",
+            "native_source": "src/recovered/overlay_menu_counterparts.c",
+            "native_body_sha256": "cb3e5aaf080a537932d628d684607137b6afc5bee24131230f7f2473107844aa",
+            "guest_source": "src/xport/overlays/menu/counterparts.c",
+            "guest_body_sha256": "ad92e1ff2125ee98ff45d52d9eec52a2c24ab117f49804676673d34a63e0ff3c",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "gObjPlayer",
+                "address": "0x80116b9c",
+                "size": 4,
+                "access_width": 4
+              }
+            ],
+            "external_functions": []
+          },
+          {
             "name": "MenuWeaponSelectConfirm",
             "guest_name": "sf_MenuWeaponSelectConfirm",
             "address": "0x8013fac0",
             "size": 248,
             "target_sha256": "21b269f8b344e162af080c8b1c477880ef12b3d6c9d9223c20c0496454b2f93f",
             "native_source": "src/recovered/overlay_menu_counterparts.c",
-            "native_body_sha256": "8e3231512ec80a8ad2e336f59d228336e2a10a2dcdeec41db0fe5fd73334efdc",
+            "native_body_sha256": "cc574bf8b4a99532a59a99a0171eeed824d7c607f047b03f7084800d022a8119",
             "guest_source": "src/xport/overlays/menu/counterparts.c",
-            "guest_body_sha256": "93992772063d9bd6a81496e3bf42e3589cd0d05ad7e00241c25a553143fa03a0",
+            "guest_body_sha256": "7d5ba6e210ee1e18958281b69c2a2c1857054f86a7effc25b74677d54801a6c0",
             "compiler": "gcc-2.7.2-psx",
             "compiler_extra_flags": [],
             "assembler_flags": [],
@@ -19765,7 +19788,11 @@
             ],
             "external_functions": [
               {
-                "name": "sf_menu_func_8013FA58",
+                "name": "MenuPlayerReady",
+                "address": "0x8013fa58"
+              },
+              {
+                "name": "sf_MenuPlayerReady",
                 "address": "0x8013fa58"
               },
               {
@@ -19797,9 +19824,9 @@
             "size": 252,
             "target_sha256": "763ca8b90c2916faa6a5b52381b7b1e7e47bfef381f876ee7a5812c92aa5b8e5",
             "native_source": "src/recovered/overlay_menu_counterparts.c",
-            "native_body_sha256": "ea594c1ffbd67c1ae446c896b719564f59f5b5448c631678077ebd6fe696276e",
+            "native_body_sha256": "dd336cd28d7615d380df89e896549f4b5ab7395f6d41315c018b2f92f6b74cb4",
             "guest_source": "src/xport/overlays/menu/counterparts.c",
-            "guest_body_sha256": "4905db1e1973ab40178fd5030528bbb165d6cf25a4897c2b6255ceb30911a3da",
+            "guest_body_sha256": "f5a969c9a96c0343acf5b70ffeeb27a18212550b44a15c22ec63730f6bfb348f",
             "compiler": "gcc-2.7.2-psx",
             "compiler_extra_flags": [],
             "assembler_flags": [],
@@ -19843,7 +19870,11 @@
                 "address": "0x8013fac0"
               },
               {
-                "name": "sf_menu_func_8013FA58",
+                "name": "MenuPlayerReady",
+                "address": "0x8013fa58"
+              },
+              {
+                "name": "sf_MenuPlayerReady",
                 "address": "0x8013fa58"
               },
               {
@@ -20478,6 +20509,84 @@
             "external_functions": [
               {"name": "TextRemoveWindowNow", "address": "0x80084c30"},
               {"name": "sf_menu_func_8014573C", "address": "0x8014573c"}
+            ]
+          },
+          {
+            "name": "MenuClosePositionEditor",
+            "guest_name": "sf_MenuClosePositionEditor",
+            "address": "0x801411f8",
+            "size": 236,
+            "target_sha256": "624701ab34d7efd44eb9c78ff3454ba3c476f47a61361609ab6887b48008858c",
+            "native_source": "src/recovered/overlay_menu_counterparts.c",
+            "native_body_sha256": "0744420eafe3cc519941a0040d928f1286eeb18b81e60c455dd8fc11892fbccc",
+            "guest_source": "src/xport/overlays/menu/counterparts.c",
+            "guest_body_sha256": "a7f481ee9f7b29bde738e5019a1e80167cd4f30e0b36b701b23fbb4703468da3",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "sf_menu_quad_8014648C",
+                "address": "0x8014648c",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_menu_gInterfaceWindow_80116998",
+                "address": "0x80116998",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_menu_position_text_80146490",
+                "address": "0x80146490",
+                "size": 12,
+                "access_width": 2
+              },
+              {
+                "name": "sf_menu_source_position_8011658C",
+                "address": "0x8011658c",
+                "size": 4,
+                "access_width": 2
+              },
+              {
+                "name": "MenuPositionX",
+                "address": "0x80145da4",
+                "size": 2,
+                "access_width": 2
+              },
+              {
+                "name": "MenuPositionY",
+                "address": "0x80145da6",
+                "size": 2,
+                "access_width": 2
+              },
+              {
+                "name": "sf_menu_screen_origin_8012C7B0",
+                "address": "0x8012c7b0",
+                "size": 4,
+                "access_width": 2
+              },
+              {
+                "name": "MenuFlags",
+                "address": "0x8012d69e",
+                "size": 2,
+                "access_width": 2
+              }
+            ],
+            "external_functions": [
+              {
+                "name": "InterfaceSetMode",
+                "address": "0x80044848"
+              },
+              {
+                "name": "EGSDisplayDeletePoly",
+                "address": "0x800c7bf8"
+              },
+              {
+                "name": "TextSetStringIntensity",
+                "address": "0x80086e44"
+              }
             ]
           },
           {
