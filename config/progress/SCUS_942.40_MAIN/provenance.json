@@ -1,6 +1,6 @@
 {
-  "report_sha256": "3ccbd51c44146620b58d36abe89bd4ed2bc3b9d889d52a2bc4fbc10415c86349",
-  "source_digest": "2b21e81376d60e2dfeefc23ded42d0b2c4a59923411f524c5eaea83d7dfcc1ed",
+  "report_sha256": "3d92dd6c8d5b01dadd405d72f2693ff0c9c3b63c3e55f3ba2ad050ce7a07a897",
+  "source_digest": "101dec49c82e29e8a57b4fa4b7a4138e02970b683065c98b3e7c9bccda1528ef",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "4c1b8000c4e589a06613f79b1b762857de781085541b47b16b2b352a3bde2333",
+      "inventory_sha256": "33c619c6aee19b463d91fc50eedfc9021e96c5bc8b72c24b9476f1315159acc0",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -21528,6 +21528,78 @@
               ]
             },
             {
+              "name": "MenuMoveAudioOptionCursor",
+              "guest_name": "sf_MenuMoveAudioOptionCursor",
+              "address": "0x8014167c",
+              "size": 476,
+              "target_sha256": "1b4fc13eaa3f70010d7ad7ab4931f1983d3b8ff6dc5efd9346ed4c53f8814023",
+              "native_source": "src/recovered/overlay_menu_counterparts.c",
+              "native_body_sha256": "69d57920f7085aecd4bd327b156b40d3a1325c26693fcaa70fc38530b4377026",
+              "guest_source": "src/xport/overlays/menu/counterparts.c",
+              "guest_body_sha256": "d4841c4d7131cbe034e7313e0ee9ecfa61cbbcbfe77a0a501d8fba04dcf9c8ec",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_menu_cursor_80145DA4",
+                  "address": "0x80145da4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_menu_audio_options_80146028",
+                  "address": "0x80146028",
+                  "size": 132,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_menu_boxes_80146460",
+                  "address": "0x80146460",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "MenuBoxHighlight",
+                  "address": "0x8013f558"
+                },
+                {
+                  "name": "GetGlobalExcite",
+                  "address": "0x800c5d28"
+                },
+                {
+                  "name": "SysSetMusicExciteLevel",
+                  "address": "0x8006cf48"
+                },
+                {
+                  "name": "SysSoundGetStereoFlag",
+                  "address": "0x8006b818"
+                },
+                {
+                  "name": "MenuColorToggleText",
+                  "address": "0x8013f298"
+                },
+                {
+                  "name": "MenuMoveSubmenuCursor",
+                  "address": "0x8013fe80"
+                },
+                {
+                  "name": "sf_menu_func_8013E9A8",
+                  "address": "0x8013e9a8"
+                },
+                {
+                  "name": "iMenuVolumeMusicStop",
+                  "address": "0x8013df54"
+                },
+                {
+                  "name": "SysPauseSound",
+                  "address": "0x8006c12c"
+                }
+              ]
+            },
+            {
               "name": "MenuPreviewPositionalSound",
               "guest_name": "sf_MenuPreviewPositionalSound",
               "address": "0x80141858",
@@ -22659,6 +22731,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "aefabcab98e79d007cbc4001e9925dbe73b35419e7939178534d816fa4553613"
+    "compiler_ledger_sha256": "68767f145e6249fb7a0d4a64fbdd31e20470f3e68ff63973da50654485e29c6f"
   }
 }

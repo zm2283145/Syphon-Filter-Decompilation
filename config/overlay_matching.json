@@ -20535,6 +20535,36 @@
             ]
           },
           {
+            "name": "MenuMoveAudioOptionCursor",
+            "guest_name": "sf_MenuMoveAudioOptionCursor",
+            "address": "0x8014167c",
+            "size": 476,
+            "target_sha256": "1b4fc13eaa3f70010d7ad7ab4931f1983d3b8ff6dc5efd9346ed4c53f8814023",
+            "native_source": "src/recovered/overlay_menu_counterparts.c",
+            "native_body_sha256": "69d57920f7085aecd4bd327b156b40d3a1325c26693fcaa70fc38530b4377026",
+            "guest_source": "src/xport/overlays/menu/counterparts.c",
+            "guest_body_sha256": "d4841c4d7131cbe034e7313e0ee9ecfa61cbbcbfe77a0a501d8fba04dcf9c8ec",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {"name": "sf_menu_cursor_80145DA4", "address": "0x80145da4", "size": 4, "access_width": 4},
+              {"name": "sf_menu_audio_options_80146028", "address": "0x80146028", "size": 132, "access_width": 4},
+              {"name": "sf_menu_boxes_80146460", "address": "0x80146460", "size": 4, "access_width": 4}
+            ],
+            "external_functions": [
+              {"name": "MenuBoxHighlight", "address": "0x8013f558"},
+              {"name": "GetGlobalExcite", "address": "0x800c5d28"},
+              {"name": "SysSetMusicExciteLevel", "address": "0x8006cf48"},
+              {"name": "SysSoundGetStereoFlag", "address": "0x8006b818"},
+              {"name": "MenuColorToggleText", "address": "0x8013f298"},
+              {"name": "MenuMoveSubmenuCursor", "address": "0x8013fe80"},
+              {"name": "sf_menu_func_8013E9A8", "address": "0x8013e9a8"},
+              {"name": "iMenuVolumeMusicStop", "address": "0x8013df54"},
+              {"name": "SysPauseSound", "address": "0x8006c12c"}
+            ]
+          },
+          {
             "name": "MenuPreviewPositionalSound",
             "guest_name": "sf_MenuPreviewPositionalSound",
             "address": "0x80141858",

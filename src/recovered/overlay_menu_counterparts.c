@@ -8,6 +8,79 @@
 #include "sf/overlay_menu.h"
 
 #ifdef SF_PS1_MATCHING
+/* MENU 0x8014167C: audio page cursor callback. */
+void MenuMoveAudioOptionCursor(sint32 cursor)
+{
+    struct SfMoAudioItem { sint32 count; void *strings; uint16 *text_ids; };
+    struct SfMoVolumeBox { uint8 bytes[120]; };
+    extern sint32 sf_menu_cursor_80145DA4;
+    extern struct SfMoAudioItem sf_menu_audio_options_80146028[11];
+    extern struct SfMoVolumeBox *sf_menu_boxes_80146460;
+    extern void MenuBoxHighlight(void *, sint32);
+    extern sint32 GetGlobalExcite(void);
+    extern sint32 SysSetMusicExciteLevel(uint8);
+    extern uint8 SysSoundGetStereoFlag(void);
+    extern void MenuColorToggleText(void *, sint32, sint32);
+    extern void MenuMoveSubmenuCursor(sint32);
+    extern void sf_menu_func_8013E9A8(sint32, sint32);
+    extern void iMenuVolumeMusicStop(void);
+    sint32 old = sf_menu_cursor_80145DA4;
+    struct SfMoAudioItem *item = &sf_menu_audio_options_80146028[old];
+    uint8 stop_music = 1;
+
+    if (old < 4)
+        goto move_cursor;
+    if (old < 7)
+        goto clear_old_volume;
+    if (old == 7)
+        goto clear_old_stereo;
+    goto move_cursor;
+clear_old_volume:
+    {
+        uint32 channel = (uint32)old - 4u;
+        uint32 offset = ((channel << 4) - channel) << 3;
+        MenuBoxHighlight((uint8 *)sf_menu_boxes_80146460 + offset, 0);
+    }
+    if ((uint8)GetGlobalExcite() < 10)
+        SysSetMusicExciteLevel(10);
+    goto move_cursor;
+clear_old_stereo:
+    MenuColorToggleText(item, SysSoundGetStereoFlag(), 0);
+move_cursor:
+    MenuMoveSubmenuCursor(cursor);
+    if (cursor != 127) {
+        if ((uint32)sf_menu_cursor_80145DA4 - 4u >= 4u)
+            sf_menu_func_8013E9A8(0, 4);
+        else
+            sf_menu_func_8013E9A8(4, 9);
+        old = sf_menu_cursor_80145DA4;
+        item = &sf_menu_audio_options_80146028[old];
+        if (old < 4)
+            goto update_music;
+        if (old < 7)
+            goto highlight_volume;
+        if (old == 7)
+            goto highlight_stereo;
+        goto update_music;
+highlight_volume:
+        {
+            uint32 channel = (uint32)old - 4u;
+            uint32 offset = ((channel << 4) - channel) << 3;
+            stop_music = 0;
+            MenuBoxHighlight((uint8 *)sf_menu_boxes_80146460 + offset, 1);
+        }
+        goto update_music;
+highlight_stereo:
+        stop_music = 0;
+        MenuColorToggleText(item, SysSoundGetStereoFlag(), 1);
+update_music:
+        if (stop_music)
+            iMenuVolumeMusicStop();
+        else
+            SysPauseSound(0);
+    }
+}
+
 /* MENU 0x8013DF54; prototype name iMenuVolumeMusicStop. */
 void iMenuVolumeMusicStop(void)
 {
