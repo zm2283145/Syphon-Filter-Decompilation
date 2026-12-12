@@ -834,6 +834,82 @@ void MenuOpenPositionEditor(void)
     MenuFlags |= 1;
 }
 
+void MenuMoveBrightnessCursor(sint32 cursor)
+{
+    struct SfMoLine { uint32 header[4]; uint32 left, right; };
+    extern struct SfMoLine *sf_menu_brightness_line_80146460;
+    extern sint32 sf_menu_cursor_80145DA4;
+    extern sint16 SysPlaySong(sint32 type, sint32 song, sint32 source, sint32 position);
+    struct SfMoLine *line = sf_menu_brightness_line_80146460;
+    uint32 y;
+
+    if ((uint32)cursor < 31) {
+        SysPlaySong(5, 2, 0, 0);
+        sf_menu_cursor_80145DA4 = cursor;
+        y = (uint32)(cursor * 5 - 85) << 16;
+        line->left = y | 0xFF6F;
+        line->right = y | 31;
+    }
+}
+
+void MenuPreviewPositionalSound(void)
+{
+    struct SoundPosition { sint32 coords[4]; };
+    struct SoundActor { uint8 before[12]; struct SoundPosition *position; };
+    extern sint16 SysPlaySong(sint32 type, sint32 song, sint32 source, sint32 position);
+    extern uint32 gSystemTick;
+    extern sint32 sf_menu_word_801464B0;
+    extern uint32 sf_menu_direction_input_state_8010C3B8;
+    struct SoundPosition position;
+
+    SysPauseSound(0);
+    if ((uint32)sf_menu_word_801464B0 <= gSystemTick) {
+        position = *((struct SoundActor *)gObjPlayer)->position;
+        SysPlaySong(1, 0, 0, (sint32)(uintptr_t)&position);
+        sf_menu_word_801464B0 = (sint32)(gSystemTick + ((sf_menu_direction_input_state_8010C3B8 >> 26) & 31));
+    }
+    if ((uint8)SysSoundIsXAPlaying())
+        SysStopXA();
+}
+
+sint32 MenuAdjustAudioOption(sint32 delta)
+{
+    struct SfMoMenuItem { sint32 count; void *strings; uint16 *textIds; };
+    extern sint32 sf_menu_cursor_80145DA4;
+    extern struct SfMoMenuItem sf_menu_audio_options_80146028[8];
+    extern void MenuVolumeChange(sint32 delta);
+    extern void MenuStopAudio(void);
+    extern void MenuPreviewPositionalSound(void);
+    extern void MenuPreviewSpeech(void);
+    extern void MenuColorToggleText(void *item, sint32 enabled, sint32 frame);
+    extern sint16 SysPlaySong(sint32 type, sint32 song, sint32 source, sint32 position);
+    extern void SysSoundSetStereoFlag(uint8 stereo);
+    struct SfMoMenuItem *item = &sf_menu_audio_options_80146028[sf_menu_cursor_80145DA4];
+
+    switch (sf_menu_cursor_80145DA4) {
+    case 4:
+        MenuVolumeChange(delta);
+        MenuPreviewPositionalSound();
+        return 1;
+    case 5:
+        MenuVolumeChange(delta);
+        MenuStopAudio();
+        return 1;
+    case 6:
+        MenuVolumeChange(delta);
+        MenuPreviewSpeech();
+        return 1;
+    case 7:
+        SysPlaySong(5, 2, 0, 0);
+        delta = (uint32)delta >> 31;
+        SysSoundSetStereoFlag(delta);
+        MenuColorToggleText(item, delta, 1);
+        return 1;
+    default:
+        return 0;
+    }
+}
+
 /* MENU 0x801419F4; authored name; prototype func_8013B780 (volume change for the sound page). */
 void MenuVolumeChange(sint32 delta)
 {

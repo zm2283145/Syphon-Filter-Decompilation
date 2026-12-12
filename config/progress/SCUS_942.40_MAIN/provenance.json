@@ -1,6 +1,6 @@
 {
-  "report_sha256": "498547c4f41d8b0b489861908667bd748a277290ba3aaf974a79cb21e3d1020c",
-  "source_digest": "1a18ccefe85cecf1cde2105bafac5759fa9876d23e51a3747f716c6fee64dd56",
+  "report_sha256": "0ce6dc1866c6ee653a2b882941770ee9efb1677ba15bd24c4323458dedfd9f0e",
+  "source_digest": "c1f91c4408b66b05e2e28255ee3d511ddb5ad8cce476ee7b0ac90af03b12b67c",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "c004cf86a230a73234eb5517bfd28b28d7be03ceb3951b9020de1801f17de8e4",
+      "inventory_sha256": "a5a5f634337c715110e235e7ab4c0eaf4e12a19997525e58986b4bb9ca9bbe47",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -20248,6 +20248,176 @@
               ]
             },
             {
+              "name": "MenuMoveBrightnessCursor",
+              "guest_name": "sf_MenuMoveBrightnessCursor",
+              "address": "0x80140db4",
+              "size": 120,
+              "target_sha256": "9f7ca705cf28e5bcac0c492fce2455f7defa2955c41137088448d30aa2566782",
+              "native_source": "src/recovered/overlay_menu_counterparts.c",
+              "native_body_sha256": "9bf72d6194f65852e3e8857a0088c8f8a92ecf772da5030048fb34166fe675ae",
+              "guest_source": "src/xport/overlays/menu/counterparts.c",
+              "guest_body_sha256": "cd138da0d8ea3683de6523596168b9c42e494403c4dc42aa267ceafb907941b8",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_menu_brightness_line_80146460",
+                  "address": "0x80146460",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_menu_cursor_80145DA4",
+                  "address": "0x80145da4",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "SysPlaySong",
+                  "address": "0x8006bc98"
+                }
+              ]
+            },
+            {
+              "name": "MenuPreviewPositionalSound",
+              "guest_name": "sf_MenuPreviewPositionalSound",
+              "address": "0x80141858",
+              "size": 196,
+              "target_sha256": "93542399462bf40dd4fa462ebc2a560360a4356674e1be6b191ef267414c3cc2",
+              "native_source": "src/recovered/overlay_menu_counterparts.c",
+              "native_body_sha256": "1c591996b60ba5ee8335673fa907afe922451c052c42c2c8ef9385687eaac95c",
+              "guest_source": "src/xport/overlays/menu/counterparts.c",
+              "guest_body_sha256": "e15ecb79f0a033029c6f8bd2cec9a086f241915cca04e37a1263e93a149c6a97",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "gObjPlayer",
+                  "address": "0x80116b9c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "gSystemTick",
+                  "address": "0x801169a4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_menu_word_801464B0",
+                  "address": "0x801464b0",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_menu_direction_input_state_8010C3B8",
+                  "address": "0x8010c3b8",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "SysPauseSound",
+                  "address": "0x8006c12c"
+                },
+                {
+                  "name": "SysPlaySong",
+                  "address": "0x8006bc98"
+                },
+                {
+                  "name": "SysSoundIsXAPlaying",
+                  "address": "0x8006c180"
+                },
+                {
+                  "name": "SysStopXA",
+                  "address": "0x8006c7cc"
+                }
+              ]
+            },
+            {
+              "name": "MenuAdjustAudioOption",
+              "guest_name": "sf_MenuAdjustAudioOption",
+              "address": "0x80141a98",
+              "size": 260,
+              "target_sha256": "54a3132ed8547de3442be1ae0ae5d94d50f069759b564bc9932f4ef529925cb3",
+              "native_source": "src/recovered/overlay_menu_counterparts.c",
+              "native_body_sha256": "266e7218ce85f45cb57bcff3eab5b0b396df7b8222856ee19a5d1f996df39d2c",
+              "guest_source": "src/xport/overlays/menu/counterparts.c",
+              "guest_body_sha256": "c63b4cbe77865cfb7f09d01c919b730dd2af9723d3723a8c50fa85acd2f2a651",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_menu_cursor_80145DA4",
+                  "address": "0x80145da4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_menu_audio_options_80146028",
+                  "address": "0x80146028",
+                  "size": 96,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "MenuVolumeChange",
+                  "address": "0x801419f4"
+                },
+                {
+                  "name": "sf_MenuVolumeChange",
+                  "address": "0x801419f4"
+                },
+                {
+                  "name": "MenuPreviewPositionalSound",
+                  "address": "0x80141858"
+                },
+                {
+                  "name": "sf_MenuPreviewPositionalSound",
+                  "address": "0x80141858"
+                },
+                {
+                  "name": "MenuStopAudio",
+                  "address": "0x8014191c"
+                },
+                {
+                  "name": "sf_MenuStopAudio",
+                  "address": "0x8014191c"
+                },
+                {
+                  "name": "MenuPreviewSpeech",
+                  "address": "0x80141964"
+                },
+                {
+                  "name": "sf_MenuPreviewSpeech",
+                  "address": "0x80141964"
+                },
+                {
+                  "name": "SysPlaySong",
+                  "address": "0x8006bc98"
+                },
+                {
+                  "name": "SysSoundSetStereoFlag",
+                  "address": "0x8006b7ec"
+                },
+                {
+                  "name": "MenuColorToggleText",
+                  "address": "0x8013f298"
+                },
+                {
+                  "name": "sf_MenuColorToggleText",
+                  "address": "0x8013f298"
+                }
+              ]
+            },
+            {
               "name": "MenuPreviewSpeech",
               "guest_name": "sf_MenuPreviewSpeech",
               "address": "0x80141964",
@@ -21243,6 +21413,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "5a67de34f487c77794691221b0548d679c728a57742b8664d29a9da6247bfe94"
+    "compiler_ledger_sha256": "704e09d42161495895134e53ca380956f70f08692dfd765cf4d8d71dbfda2019"
   }
 }
