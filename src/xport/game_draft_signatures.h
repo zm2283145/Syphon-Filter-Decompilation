@@ -942,7 +942,7 @@ sint32 sf_EGSHogOpen(uint32 a1, sint32 a2, uint32 a3);
 uint32 sf_FindFreeFile(void);
 sint32 sub_80029E70(void);
 sint32 sf_WeaponAdd(sint32 a1, sint32 a2);
-sint32 sub_8002C378(sint32 a1);
+sint32 sf_UseBeaconUpdate(sint32 a1);
 sint32 sf_PrepareXA(void);
 void sub_80087194(sint32 a1);
 uint32 sub_80077B84(sint32 a1, sint32 a2);

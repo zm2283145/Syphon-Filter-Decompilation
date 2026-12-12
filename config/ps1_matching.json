@@ -11918,6 +11918,18 @@
       ]
     },
     {
+      "name": "UseBeaconUpdate",
+      "address": "0x8002C378",
+      "size": 112,
+      "prototype": "0x8008BCF0",
+      "target_sha256": "af2f026374b1e0e42bfe103b8d78891c74868c26e6cfd667e09ba6131a00bfbd",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
       "name": "sub_8002C2E8",
       "address": "0x8002C2E8",
       "size": 144,
@@ -12800,6 +12812,18 @@
         "-G8",
         "--dont-force-G0",
         "--absolute-externs=gObjPlayer,gPlayerFlashlight"
+      ]
+    },
+    {
+      "name": "iSubdivideLoop",
+      "address": "0x800C956C",
+      "size": 224,
+      "target_sha256": "0957709bb70076ccb527dd3661798340531c217ac08cad0a3b2442282dc1b410",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=GsOUT_PACKET_P"
       ]
     },
     {
@@ -17254,11 +17278,6 @@
   ],
   "external_functions": [
     {
-      "name": "sub_8002C378",
-      "address": "0x8002C378",
-      "identity_evidence": "US direct call from sub_80091D08; address binding only, no implementation credit."
-    },
-    {
       "name": "unidentified_code_80024654",
       "address": "0x80024654",
       "status": "Address alias for the existing retail animation callback table relocations; no separate matching credit."
@@ -19142,10 +19161,6 @@
     {
       "name": "sub_8008C720",
       "address": "0x8008C720"
-    },
-    {
-      "name": "iSubdivideLoop",
-      "address": "0x800C956C"
     },
     {
       "name": "DrawPrim",
@@ -26130,20 +26145,40 @@
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
-      "name": "SfWord_8011649C",
+      "name": "gSubdivideCount",
+      "address": "0x80116908",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "November SIPHON.MAP loop count. US setup clears this word at 0x800C98A0. The producer at 0x800D4FEC reads it and 0x800D5044 stores the increment.",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "prototype": "0x80110268"
+    },
+    {
+      "name": "gSubdividePolys",
+      "address": "0x80128058",
+      "size": 20,
+      "access_width": 4,
+      "identity_evidence": "November SIPHON.MAP subdivision array. US producer 0x800D4FF4 and iSubdivideLoop agree on base and 20-byte stride. First-entry view only. The prototype stride is 16.",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "prototype": "0x80127F98"
+    },
+    {
+      "name": "gPacketAreaFull",
       "address": "0x8011649C",
       "size": 4,
       "access_width": 4,
-      "identity_evidence": "Authored address view; overflow flag tested by EGSDisplaySubdividePolys before reporting through sprintf",
-      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+      "identity_evidence": "November SIPHON.MAP overflow word adjacent to gPacketAreaEnd. US frame setup clears it at 0x800C98A8. The renderer sets it, and iSubdivideLoop breaks on it.",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "prototype": "0x8010FDF4"
     },
     {
-      "name": "SfWord_801164A0",
+      "name": "gPacketAreaEnd",
       "address": "0x801164A0",
       "size": 4,
       "access_width": 4,
-      "identity_evidence": "Authored address view; subdivision packet end written by EGSDisplaySubdividePolys",
-      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+      "identity_evidence": "November SIPHON.MAP packet bound. US EGSDisplaySubdividePolys writes the alternate packet buffer plus 18224 at 0x800C96A4. The rendering paths compare the packet cursor against it.",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "prototype": "0x8010FDF8"
     },
     {
       "name": "SfOvlEntry_8014C94C",

@@ -15,22 +15,23 @@ extern sint32 sf_SsVabTransCompleted(sint16 mode);
 /* sf_WeaponAdd moved to s/weapon.c. */
 
 // FUNCTION_MARKER 0x8002C378u 0x8002c378
-/* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_8002C378(sint32 a1)
+/* Keep the guest result for the existing dispatch API. Both retail callers
+ * ignore it. The PS1 implementation is in demo_map_matches.c. */
+sint32 sf_UseBeaconUpdate(sint32 object)
 {
     FUNCTION_MARKER(0x8002C378u, "SCUS_942.40");
-    int result;
-    bool v4;
+    int light;
+    bool on;
 
-    result = sf_iObjectFindNearbyLight(a1, 111);
-    if (result)
+    light = sf_iObjectFindNearbyLight(object, 111);
+    if (light)
     {
-        v4 = 0;
-        if ((*SF_DRAFT_PTR(_DWORD, (a1 + 32)) & 0xA000000) == 0)
-            v4 = (*SF_DRAFT_PTR(_BYTE, a1) & 0x20) != 0;
-        return sub_8002C2E8(result, a1, v4);
+        on = 0;
+        if ((*SF_DRAFT_PTR(_DWORD, (object + 32)) & 0xA000000) == 0)
+            on = (*SF_DRAFT_PTR(_BYTE, object) & 0x20) != 0;
+        return sub_8002C2E8(light, object, on);
     }
-    return result;
+    return light;
 }
 
 // FUNCTION_MARKER 0x800C5E64u 0x800c5e64

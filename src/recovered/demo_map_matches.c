@@ -260,15 +260,52 @@ void iPlayerFlashlightChangeState(uint8_t on)
 }
 #endif
 
-/* 0x800C964C: EGSDisplaySubdividePolys (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). When stream flag bit 0 is set, redirects GsOUT_PACKET_P to the subdivision packet buffer for the current display buffer (SfOverlayLoadBase or SfSubdividePacketsB, end at +18224) and runs iSubdivideLoop(1) only, restoring the packet pointer afterwards; otherwise runs iSubdivideLoop(1) and iSubdivideLoop(0). Reports an overflow through sprintf(gErrorString, SfSubdividePacketTag) when SfWord_8011649C is set. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* US 0x800C956C, authored name. The retail caller runs pass 1 for
+ * type 3, then pass 0 for the other types unless it switched buffers.
+ * The November queue uses a 16-byte stride. Retail stores the ordering
+ * table in each entry and advances by 20. Recheck capacity each time. */
+#ifdef SF_PS1_MATCHING
+uint16_t iSubdivideLoop(uint8_t pass)
+{
+    typedef struct {
+        uint32_t polygon;
+        uint8_t kind;
+        uint8_t parameters[11];
+        uint32_t orderingTable;
+    } Entry;
+    extern uint32_t gSubdivideCount;
+    extern int32_t gPacketAreaFull;
+    extern uint8_t *GsOUT_PACKET_P;
+    extern Entry gSubdividePolys[];
+    extern void iegsDisplay_800D59CC(Entry *entry, uint32_t orderingTable);
+    uint32_t start = (uint32_t)(uintptr_t)GsOUT_PACKET_P;
+    uint32_t i;
+
+    for (i = 0; i < gSubdivideCount; i++) {
+        Entry *entry = &gSubdividePolys[i];
+        uint32_t kind = entry->kind;
+
+        if (gPacketAreaFull)
+            break;
+        if (kind != 3 && (pass % 2))
+            continue;
+        if ((pass == 0) & (kind == 3))
+            continue;
+        iegsDisplay_800D59CC(entry, entry->orderingTable);
+    }
+    return (uint16_t)(((uint32_t)(uintptr_t)GsOUT_PACKET_P - start) / 40);
+}
+#endif
+
+/* 0x800C964C: EGSDisplaySubdividePolys (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). When stream flag bit 0 is set, redirects GsOUT_PACKET_P to the subdivision packet buffer for the current display buffer (SfOverlayLoadBase or SfSubdividePacketsB, end at +18224) and runs iSubdivideLoop(1) only, restoring the packet pointer afterwards; otherwise runs iSubdivideLoop(1) and iSubdivideLoop(0). Reports an overflow through sprintf(gErrorString, SfSubdividePacketTag) when gPacketAreaFull is set. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
 void EGSDisplaySubdividePolys(void)
 {
     extern uint8_t sfSubdivideStreamFlags __asm__("SfStreamFlags");
     extern int16_t SfDisplayBufferIndex;
     extern uint8_t *GsOUT_PACKET_P;
-    extern uint8_t *SfWord_801164A0;
-    extern int32_t SfWord_8011649C;
+    extern uint8_t *gPacketAreaEnd;
+    extern int32_t gPacketAreaFull;
     extern char gErrorString[];
     extern char SfSubdividePacketTag[];
     extern uint8_t SfOverlayLoadBase[];
@@ -283,14 +320,14 @@ void EGSDisplaySubdividePolys(void)
         if (SfDisplayBufferIndex == 0)
             buf = SfSubdividePacketsB;
         GsOUT_PACKET_P = buf;
-        SfWord_801164A0 = buf + 18224;
+        gPacketAreaEnd = buf + 18224;
     }
     iSubdivideLoop(1);
     if (!split)
         iSubdivideLoop(0);
     else
         GsOUT_PACKET_P = saved;
-    if (SfWord_8011649C)
+    if (gPacketAreaFull)
         sprintf(gErrorString, SfSubdividePacketTag);
 }
 #endif
@@ -19353,7 +19390,33 @@ void sub_80066A74(int16_t entity, int16_t id)
         SfByte_801167C0 = 1;
 }
 
-/* US retail object-message dispatcher at 0x80091D08. */
+/* US 0x8002C378. UseBeaconUpdate, November MAP 0x8008BCF0.
+ * See MrSapps/UnfilteredSyphon 8950f27, src/main/pickup.c. Retail
+ * delegates the light state change to sub_8002C2E8. */
+#ifdef SF_PS1_MATCHING
+void UseBeaconUpdate(uint8_t *object)
+{
+    typedef struct { uint8_t flags; uint8_t pad01[31]; uint32_t options; } BeaconSource;
+    extern uint8_t *iObjectFindNearbyLight(uint8_t *, int32_t);
+    extern void sub_8002C2E8(uint8_t *, uint8_t *, uint8_t);
+    BeaconSource *source = (BeaconSource *)object;
+    uint8_t *light = iObjectFindNearbyLight(object, 111);
+
+    if (light != 0) {
+        int32_t on = 0;
+
+        if (!(source->options & 0x0A000000)) {
+            uint32_t active = source->flags & 0x20;
+            on = active != 0;
+        }
+        sub_8002C2E8(light, (uint8_t *)source, on);
+    }
+}
+#endif
+
+/* US 0x80091D08 handles slots 46 and 89. In the November image these
+ * belong to BOMBObjDispatch and INTERACTObjDispatch respectively.
+ * Both beacon calls here correspond to the prototype bomb paths. */
 void sub_80091D08(void *input)
 {
     typedef struct { uint8_t gap[20]; int32_t x, y, z; } SwitchPose;
@@ -19396,7 +19459,7 @@ void sub_80091D08(void *input)
     extern void ObjectDetonateBomb(uint8_t *);
     extern void PickupRemoveUseMsg(int16_t);
     extern void UseObject(int16_t);
-    extern void sub_8002C378(SwitchObject *);
+    extern void UseBeaconUpdate(uint8_t *);
     extern void sub_800669B4(int32_t);
     extern int16_t SysPlaySong(int32_t, int32_t, int32_t, int32_t);
     extern void (*sfSwitchNotify)(int16_t, int16_t) __asm__("SfSwitchCallback");
@@ -19481,7 +19544,7 @@ void sub_80091D08(void *input)
             break;
         if (byPlayer) {
             object->flags |= 0x20;
-            sub_8002C378(object);
+            UseBeaconUpdate((uint8_t *)object);
             UseObject(object->id);
             if (kind != 46)
                 InterfaceDeleteBomb();
@@ -19490,7 +19553,7 @@ void sub_80091D08(void *input)
             uint8_t event = object->event | 8;
             object->state = state;
             object->event = event;
-            sub_8002C378(object);
+            UseBeaconUpdate((uint8_t *)object);
             sub_800669B4(msg->sender);
             InterfaceDeleteBomb();
             if (object->anim->flags & 8)

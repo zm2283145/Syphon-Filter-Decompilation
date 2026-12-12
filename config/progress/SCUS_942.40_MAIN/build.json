@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "adbaec116ee01379b6390a7fc2ca60c18531afa6baadf82b2a3aff11e6ccb7af",
+  "source_digest": "b99f1ebfedca75bf92de2c353e999786bf78d7f7638a470da12deb4c9ace9131",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -17454,6 +17454,21 @@
       "exact": true
     },
     {
+      "name": "UseBeaconUpdate",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8002C378",
+      "target_size": 112,
+      "compiled_size": 112,
+      "compiled_sha256": "af2f026374b1e0e42bfe103b8d78891c74868c26e6cfd667e09ba6131a00bfbd",
+      "exact": true
+    },
+    {
       "name": "sub_8002C2E8",
       "source_path": "src/recovered/claude_main_r3.c",
       "compiler": "gcc-2.7.2-psx",
@@ -18593,6 +18608,22 @@
       "target_size": 232,
       "compiled_size": 232,
       "compiled_sha256": "76db3dd8230b741bef120e8e0cb38f7dc72ab911cd6e4063558512501e90cad8",
+      "exact": true
+    },
+    {
+      "name": "iSubdivideLoop",
+      "source_path": "src/recovered/demo_map_matches.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=GsOUT_PACKET_P"
+      ],
+      "address": "0x800C956C",
+      "target_size": 224,
+      "compiled_size": 224,
+      "compiled_sha256": "0957709bb70076ccb527dd3661798340531c217ac08cad0a3b2442282dc1b410",
       "exact": true
     },
     {
@@ -24314,7 +24345,7 @@
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "adbaec116ee01379b6390a7fc2ca60c18531afa6baadf82b2a3aff11e6ccb7af",
+    "source_digest": "b99f1ebfedca75bf92de2c353e999786bf78d7f7638a470da12deb4c9ace9131",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

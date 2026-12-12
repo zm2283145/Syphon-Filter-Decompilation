@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "scope": "Five US adapters named from the November 1998 SIPHON.MAP. Host signatures are preserved. No matching credit from renaming.",
-  "renamed_unique_addresses": 5,
-  "renamed_definition_count": 5,
+  "scope": "Six US adapters named from the November 1998 SIPHON.MAP. Host signatures are preserved. No matching credit from renaming.",
+  "renamed_unique_addresses": 6,
+  "renamed_definition_count": 6,
   "function_definitions_preserved": true,
   "entries": [
     {
@@ -68,6 +68,19 @@
       ],
       "identity_evidence": "The SUBWAY timer passes 0x80017D78 to GameCamCheckScriptCamDoneCallback. The load, optional provider and 100-tick status message agree with the November MAP entry. The 92-byte US function matches.",
       "source_reference": "MrSapps/UnfilteredSyphon 8950f27 src/main/level.c",
+      "implementation_status": "Existing host adapter."
+    },
+    {
+      "old_name": "sub_8002C378",
+      "new_name": "sf_UseBeaconUpdate",
+      "original_symbol": "UseBeaconUpdate",
+      "retail_address": "0x8002c378",
+      "prototype_address": "0x8008bcf0",
+      "origin_files": [
+        "game_batch54.c"
+      ],
+      "identity_evidence": "The November slot-46 calls at 0x8008CF74 and 0x8008CFA4 correspond to 0x800920C8 and 0x8009210C. The callee looks up class 111, checks the same two masks and delegates the light update in retail.",
+      "source_reference": "MrSapps/UnfilteredSyphon 8950f27 src/main/pickup.c",
       "implementation_status": "Existing host adapter."
     }
   ]

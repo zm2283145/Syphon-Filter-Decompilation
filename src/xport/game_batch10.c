@@ -1191,7 +1191,7 @@ void sub_80091D08(sint32 a1)
                     v13 = v2[35] | 8;
                     v2[1] |= 0x80u;
                     v2[35] = v13;
-                    sub_8002C378(sf_draft_guest_address(v2));
+                    sf_UseBeaconUpdate(sf_draft_guest_address(v2));
                     sub_800669B4(*SF_DRAFT_PTR(_DWORD, (a1 + 4)));
                     sf_InterfaceDeleteBomb();
                     v14 = *((_DWORD *)v2 + 2);
@@ -1201,7 +1201,7 @@ void sub_80091D08(sint32 a1)
                 else
                 {
                     *v2 |= 0x20u;
-                    sub_8002C378(sf_draft_guest_address(v2));
+                    sf_UseBeaconUpdate(sf_draft_guest_address(v2));
                     sub_8008CA44(*((_WORD *)v2 + 1));
                     if (v4 != 46)
                         sf_InterfaceDeleteBomb();

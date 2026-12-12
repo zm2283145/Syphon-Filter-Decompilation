@@ -17,7 +17,7 @@ sint32 sub_8002BA08(sint32 a1, sint32 a2);
 sint32 sf_ObjectSetSectorLighting(sint32 a1);
 sint32 sf_iObjectFindNearbyLight(sint32 a1, sint32 a2);
 sint32 sub_8002C2E8(sint32 a1, sint32 a2, sint8 a3);
-sint32 sub_8002C378(sint32 a1);
+sint32 sf_UseBeaconUpdate(sint32 a1);
 void sub_8002C3E8(sint32 a1);
 uint32 sf_ObjectDoQuip(sint32 entity);
 sint32 sub_8002D2C8(sint32 a1);
@@ -273,7 +273,7 @@ sint32 sf_callbacks_page_1(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x8002C378u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_8002C378((sint32)args[0]);
+        *result = (uint32)sf_UseBeaconUpdate((sint32)args[0]);
         return 1;
     case 0x8002C3E8u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
