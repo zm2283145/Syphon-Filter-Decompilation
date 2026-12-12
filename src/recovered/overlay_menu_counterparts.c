@@ -711,6 +711,64 @@ void MenuPreviewSpeech(void)
     }
 }
 
+void MenuRefreshObjectiveSprites(void)
+{
+    extern sint16 sf_menu_sprite_state_80145DAA;
+    extern sint16 sf_menu_sprite_page_80145DA8;
+    extern void sub_80082724(void);
+
+    if (sf_menu_sprite_state_80145DAA == 0) {
+        sf_menu_sprite_page_80145DA8 = -1;
+        sub_80082724();
+        if (sf_menu_sprite_state_80145DAA != 0)
+            sf_menu_sprite_page_80145DA8 = 6;
+    }
+}
+
+void MenuTruncateTextItems(sint32 index)
+{
+    struct SfMoMenuItem { sint32 count; void *strings; uint16 *textIds; };
+    extern void *sf_menu_items_801462A4;
+    extern uint8 sf_menu_window_80145DA0;
+    extern uint8 sf_menu_window_80145DA3;
+    extern void TextRemoveWindowNow(sint32 window);
+    extern void sf_menu_func_8014573C(sint32 count);
+    sint32 remaining;
+
+    while (index >= 0 && *((struct SfMoMenuItem *)sf_menu_items_801462A4)[index].textIds == 0xFFFF)
+        --index;
+    remaining = index + 1;
+    while (index >= 0) {
+        *((struct SfMoMenuItem *)sf_menu_items_801462A4)[index].textIds = 0xFFFF;
+        --index;
+    }
+    TextRemoveWindowNow(sf_menu_window_80145DA0);
+    TextRemoveWindowNow(sf_menu_window_80145DA3);
+    sf_menu_func_8014573C(remaining);
+}
+
+void MenuInitializeVolumeBoxes(void)
+{
+    struct SfMoBox120 { uint8 storage[120]; };
+    struct SfMoMenuItem;
+    extern sint16 sf_menu_sprite_page_80145DA8;
+    extern struct SfMoBox120 *sf_menu_boxes_80146460;
+    extern struct SfMoMenuItem sf_menu_stereo_option;
+    extern sint32 SysSoundGetMasterVolume(sint32 channel);
+    extern uint8 SysSoundGetStereoFlag(void);
+    extern void MenuBuildSliderBox(void *object, sint32 y, sint32 width, sint32 value);
+    extern void sf_menu_func_8013F298(struct SfMoMenuItem *item, sint32 value, sint32 mode);
+    sint32 channel;
+
+    if (sf_menu_sprite_page_80145DA8 == 6)
+        sf_menu_sprite_page_80145DA8 = -1;
+    for (channel = 0; channel < 3; channel++) {
+        sint32 volume = SysSoundGetMasterVolume(channel);
+        MenuBuildSliderBox(&sf_menu_boxes_80146460[channel], (channel * 16) - 31, 128, volume);
+    }
+    sf_menu_func_8013F298(&sf_menu_stereo_option, SysSoundGetStereoFlag(), 0);
+}
+
 /* MENU 0x801419F4; authored name; prototype func_8013B780 (volume change for the sound page). */
 void MenuVolumeChange(sint32 delta)
 {

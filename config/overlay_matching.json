@@ -19815,6 +19815,76 @@
             ]
           },
           {
+            "name": "MenuTruncateTextItems",
+            "guest_name": "sf_MenuTruncateTextItems",
+            "address": "0x8013fdb8",
+            "size": 200,
+            "target_sha256": "01042c195841be0dafd5fdcef958ab6ec64962597056b1eba393958734215029",
+            "native_source": "src/recovered/overlay_menu_counterparts.c",
+            "native_body_sha256": "644442475cf18eb0febe703f4b08048c9b1f0765f49c34b6e7be5aa5846c10bb",
+            "guest_source": "src/xport/overlays/menu/counterparts.c",
+            "guest_body_sha256": "cf8331bbc8ab2ccf76502250bb76e0ed034308cec317fca1f3b4480b363b8b17",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {"name": "sf_menu_items_801462A4", "address": "0x801462a4", "size": 4, "access_width": 4},
+              {"name": "sf_menu_window_80145DA0", "address": "0x80145da0", "size": 1, "access_width": 1},
+              {"name": "sf_menu_window_80145DA3", "address": "0x80145da3", "size": 1, "access_width": 1}
+            ],
+            "external_functions": [
+              {"name": "TextRemoveWindowNow", "address": "0x80084c30"},
+              {"name": "sf_menu_func_8014573C", "address": "0x8014573c"}
+            ]
+          },
+          {
+            "name": "MenuRefreshObjectiveSprites",
+            "guest_name": "sf_MenuRefreshObjectiveSprites",
+            "address": "0x801412e4",
+            "size": 84,
+            "target_sha256": "728b7077d6bea93e186119e47b3c4515e3c323b4e82172dd60db39770126a63f",
+            "native_source": "src/recovered/overlay_menu_counterparts.c",
+            "native_body_sha256": "19d7781192e78565802f331dd5538b1561af2b72bd978169bbf5ea29308b5359",
+            "guest_source": "src/xport/overlays/menu/counterparts.c",
+            "guest_body_sha256": "95db6d9e67979901c3f54d6b9bf6ba92b7011abbe0c305900234f747cf159c35",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {"name": "sf_menu_sprite_page_80145DA8", "address": "0x80145da8", "size": 2, "access_width": 2},
+              {"name": "sf_menu_sprite_state_80145DAA", "address": "0x80145daa", "size": 2, "access_width": 2}
+            ],
+            "external_functions": [
+              {"name": "sub_80082724", "address": "0x80082724"}
+            ]
+          },
+          {
+            "name": "MenuInitializeVolumeBoxes",
+            "guest_name": "sf_MenuInitializeVolumeBoxes",
+            "address": "0x801448d0",
+            "size": 172,
+            "target_sha256": "b5b17a13bd6221d6f09662fd13d7d6410239461829e2950892aa03eb6bf3713e",
+            "native_source": "src/recovered/overlay_menu_counterparts.c",
+            "native_body_sha256": "2cef27b4df0dd1584d79fc63278ffa623bf77df8f712f9cba1793e331c409dd7",
+            "guest_source": "src/xport/overlays/menu/counterparts.c",
+            "guest_body_sha256": "ad2056a65dcd7bfa4432a87afe5d5ca7ab9c6e53da193ed1716c8a264c90760e",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {"name": "sf_menu_sprite_page_80145DA8", "address": "0x80145da8", "size": 2, "access_width": 2},
+              {"name": "sf_menu_stereo_option", "address": "0x8014607c", "size": 4, "access_width": 4},
+              {"name": "sf_menu_boxes_80146460", "address": "0x80146460", "size": 4, "access_width": 4}
+            ],
+            "external_functions": [
+              {"name": "SysSoundGetMasterVolume", "address": "0x8006b854"},
+              {"name": "SysSoundGetStereoFlag", "address": "0x8006b818"},
+              {"name": "MenuBuildSliderBox", "address": "0x8013f3c4"},
+              {"name": "sf_MenuBuildSliderBox", "address": "0x8013f3c4"},
+              {"name": "sf_menu_func_8013F298", "address": "0x8013f298"}
+            ]
+          },
+          {
             "name": "MenuPreviewSpeech",
             "guest_name": "sf_MenuPreviewSpeech",
             "address": "0x80141964",
