@@ -1,6 +1,71 @@
 /* Guest twins of the BASEEXT.OVL counterpart routines in src/recovered/overlay_baseext_counterparts.c. */
 #include "sf/overlay_baseext.h"
 
+void sf_BaseextProcessObjects(sint32 mode)
+{
+    struct Health { uint8 pad[8]; sint16 current; };
+    struct Runtime {
+        uint8 flags, pad[7];
+        void *anim;
+        uint8 tail[12];
+        struct Health *health;
+    };
+    struct Object { sint32 definition; uint8 pad[48]; struct Runtime *runtime; uint8 tail[20]; };
+    struct Model { sint16 type; uint8 pad[18]; };
+    extern const char *sf_baseext_alert_text_801162F0;
+    extern uint8 sf_baseext_alert_ready_8014BAD0, sf_baseext_level_alerted_80116A95;
+    extern uint32 sf_baseext_alert_tick_8014BAAC;
+    extern sint32 gPlayerOffset, sf_baseext_object_count_80116A5C;
+    extern struct Object *sf_baseext_alert_objects_80115CCC;
+    extern struct Model *sf_baseext_alert_models_80116B98;
+    extern void (*sf_baseext_alert_callback_80115C80)(void);
+    extern uint16 sf_baseext_TextStatusMessage(const char *text, sint32 flags);
+    extern void sf_baseext_TextStringMakeNoise(uint16 id, sint32 active);
+    extern void sf_baseext_alert_song(sint32 type, sint32 song, sint32 id, sint32 repeat);
+    extern void sf_baseext_alert_post(sint32 what, sint32 mode, sint32 source, sint32 target,
+                                     sint32 a, sint32 b, sint32 c, sint32 d);
+    extern void sf_baseext_alert_timer(void (*fn)(sint32), sint32 delay, sint32 arg);
+    extern void sf_baseext_alert_interrupt(void (*fn)(void *), sint32 delay, void *arg);
+    extern void sf_BaseextLightCheck(void *arg);
+    extern void sf_baseext_npcSetLevelAlert(void);
+    struct Runtime *runtime;
+    struct Object *object;
+    sint32 i, type;
+    uint16 text;
+
+    if (!mode) {
+        text = sf_baseext_TextStatusMessage(sf_baseext_alert_text_801162F0, 0);
+        if (text != 0xFFFF)
+            sf_baseext_TextStringMakeNoise(text, 1);
+    }
+    if (sf_baseext_alert_ready_8014BAD0)
+        sf_BaseextPlaySong15();
+    else
+        sf_baseext_alert_callback_80115C80 = sf_BaseextPlaySong15;
+    for (i = 0; i < sf_baseext_object_count_80116A5C; ++i) {
+        object = (struct Object *)(i * sizeof(*object) + (uintptr_t)sf_baseext_alert_objects_80115CCC);
+        runtime = object->runtime;
+        type = i == 666 ? 666 : sf_baseext_alert_models_80116B98[object->definition].type;
+        if (runtime && runtime->health->current > 0) {
+            if (type == 22) {
+                if (!mode && (runtime->flags & 0x40))
+                    sf_baseext_alert_song(0, 20, 0, 0);
+                goto post;
+            }
+            if (type == 110 && !(runtime->flags & 2)) {
+post:
+                sf_baseext_alert_post(20, 2, 0xFFFE, i, 0, 0, 0, 0);
+            }
+        }
+    }
+    sf_baseext_alert_timer(sf_BaseextProcessObjects, 0, 0);
+    sf_baseext_alert_interrupt(sf_BaseextLightCheck, 0,
+                               sf_baseext_alert_objects_80115CCC[gPlayerOffset].runtime->anim);
+    sf_baseext_level_alerted_80116A95 = 1;
+    sf_baseext_alert_tick_8014BAAC = 1;
+    sf_baseext_npcSetLevelAlert();
+}
+
 void sf_BaseExtInitializeSmoke(void)
 {
     struct SfBeVec { sint32 x, y, z, pad; };

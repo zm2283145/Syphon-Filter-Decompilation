@@ -7813,6 +7813,44 @@
         "header_sha256": "55f40c359d021fc597f2758cd570ffbac020e797b4afb7351c07ef11e5f0b215",
         "functions": [
           {
+            "name": "BaseextProcessObjects",
+            "guest_name": "sf_BaseextProcessObjects",
+            "address": "0x801477e4",
+            "size": 556,
+            "target_sha256": "d477c2360f4f902409cfb25658cf744764e7d5aa722dfc26e8642aa45a9961e5",
+            "native_source": "src/recovered/overlay_baseext_counterparts.c",
+            "native_body_sha256": "3eca40cdadc438dd302b89fe16ee50077a5f9afd0e9b85c83cdea7af5395a699",
+            "guest_source": "src/xport/overlays/baseext/counterparts.c",
+            "guest_body_sha256": "6d22cd7dbc6308b2596f4b2147f01dd5cc1b6d004078e3c5b296d5866722cd3b",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {"name": "sf_baseext_alert_text_801162F0", "address": "0x801162f0", "size": 4, "access_width": 4},
+              {"name": "sf_baseext_alert_ready_8014BAD0", "address": "0x8014bad0", "size": 1, "access_width": 1},
+              {"name": "sf_baseext_level_alerted_80116A95", "address": "0x80116a95", "size": 1, "access_width": 1},
+              {"name": "sf_baseext_alert_tick_8014BAAC", "address": "0x8014baac", "size": 4, "access_width": 4},
+              {"name": "gPlayerOffset", "address": "0x80116ab0", "size": 4, "access_width": 4},
+              {"name": "sf_baseext_object_count_80116A5C", "address": "0x80116a5c", "size": 4, "access_width": 4},
+              {"name": "sf_baseext_alert_objects_80115CCC", "address": "0x80115ccc", "size": 4, "access_width": 4},
+              {"name": "sf_baseext_alert_models_80116B98", "address": "0x80116b98", "size": 4, "access_width": 4},
+              {"name": "sf_baseext_alert_callback_80115C80", "address": "0x80115c80", "size": 4, "access_width": 4}
+            ],
+            "external_functions": [
+              {"name": "sf_baseext_TextStatusMessage", "address": "0x80085d04"},
+              {"name": "sf_baseext_TextStringMakeNoise", "address": "0x800861ac"},
+              {"name": "BaseextPlaySong15", "address": "0x801477b8"},
+              {"name": "sf_BaseextPlaySong15", "address": "0x801477b8"},
+              {"name": "sf_baseext_alert_song", "address": "0x8006bc98"},
+              {"name": "sf_baseext_alert_post", "address": "0x80015364"},
+              {"name": "sf_baseext_alert_timer", "address": "0x80016834"},
+              {"name": "sf_baseext_alert_interrupt", "address": "0x800c8a9c"},
+              {"name": "BaseextLightCheck", "address": "0x801476cc"},
+              {"name": "sf_BaseextLightCheck", "address": "0x801476cc"},
+              {"name": "sf_baseext_npcSetLevelAlert", "address": "0x8005a17c"}
+            ]
+          },
+          {
             "name": "BaseExtInitializeSmoke",
             "guest_name": "sf_BaseExtInitializeSmoke",
             "address": "0x8014a424",
