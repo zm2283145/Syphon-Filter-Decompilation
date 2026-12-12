@@ -1,6 +1,6 @@
 {
-  "report_sha256": "3878710c1b2de1c9dfcb02a92c2d494ec77911ceeca61f589d51010e272bd19a",
-  "source_digest": "b76cbf334acb1df5e9d6b87424ba06b3861dfffb4d06743595390632568928c3",
+  "report_sha256": "f5920b8033a095f0459b85544d8b2b1095855c9344f1cba80f157cf2a3089af2",
+  "source_digest": "801cde69849007e18eedb1c1a7594bfba39c8a6c833523c25275267c71757bb5",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "8e71509e8d84329d1cb3c35f5aaeb1105f542a1aa9bb78d772567c97fcbb7a64",
+      "inventory_sha256": "3f8038f98a3b7190a6801ac996717a830d1531680b67d7623b5526208a148071",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -15730,6 +15730,94 @@
           "header_sha256": "842ee9d088b905c0f5bc95c6a1f6a2091ccb9b073aab865674500166a80b919f",
           "functions": [
             {
+              "name": "TitlePlayIntro",
+              "guest_name": "sf_TitlePlayIntro",
+              "address": "0x80148f78",
+              "size": 208,
+              "target_sha256": "7a33256530ef68ec7e07e5a1ca8e9e500d84b09c011394a7b42d383496c98442",
+              "native_source": "src/recovered/overlay_title_counterparts.c",
+              "native_body_sha256": "265cbb5268c56b443df398eb6410349bf71faa7a68b452147fd570c6f2a4583a",
+              "guest_source": "src/xport/overlays/title/counterparts.c",
+              "guest_body_sha256": "6fa4223c67a1b8d7db7921fa7055a346e976afdfe66293193aa028cddc4d4dd0",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_title_selection_8014B240",
+                  "address": "0x8014b240",
+                  "size": 24,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_title_first_sprite_used_8014B518",
+                  "address": "0x8014b518",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_title_movie_sprites_8014B4F0",
+                  "address": "0x8014b4f0",
+                  "size": 176,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_title_gTextCamera",
+                  "address": "0x80116964",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_title_intro_movie_8014A6CC",
+                  "address": "0x8014a6cc",
+                  "size": 156,
+                  "access_width": 4
+                },
+                {
+                  "name": "SfByte_801168D0",
+                  "address": "0x801168d0",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "SfByte_801168D1",
+                  "address": "0x801168d1",
+                  "size": 1,
+                  "access_width": 1
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sf_title_InterfaceSetMode",
+                  "address": "0x80044848"
+                },
+                {
+                  "name": "sf_title_InterfaceForceOff",
+                  "address": "0x8003b030"
+                },
+                {
+                  "name": "InterfaceAnimate",
+                  "address": "0x8003b1fc"
+                },
+                {
+                  "name": "sf_title_EGSDisplayAddSprite",
+                  "address": "0x800c7b20"
+                },
+                {
+                  "name": "sf_title_SysPlayIntroMovie",
+                  "address": "0x80016568"
+                },
+                {
+                  "name": "EGSDisplayTextOverMovies",
+                  "address": "0x800cda74"
+                },
+                {
+                  "name": "EGSDeviceControllerVibrate",
+                  "address": "0x800d85bc"
+                }
+              ]
+            },
+            {
               "name": "TitleSelectCardAction",
               "guest_name": "sf_TitleSelectCardAction",
               "address": "0x80148a54",
@@ -21965,6 +22053,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "f7a2ad4f9d3ca922b3796ebfd5f9d886866068f478d62c052d7da87ee449fd71"
+    "compiler_ledger_sha256": "c65e3b53b1be0f575e472c8102bc12e3fa9df8cd627b9585cfb574433f185975"
   }
 }

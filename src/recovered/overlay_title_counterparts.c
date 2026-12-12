@@ -8,6 +8,52 @@
 #include "sf/overlay_title.h"
 
 #ifdef SF_PS1_MATCHING
+void TitlePlayIntro(void)
+{
+    struct SfTiSprite { uint8 bytes[44]; };
+    struct SfTiMovie { uint8 bytes[156]; };
+    extern sint32 sf_title_InterfaceSetMode(sint32 mode);
+    extern void sf_title_InterfaceForceOff(void);
+    extern uint8 InterfaceAnimate(void);
+    extern sint32 sf_title_EGSDisplayAddSprite(uint32 camera, struct SfTiSprite *sprite);
+    extern void sf_title_SysPlayIntroMovie(struct SfTiMovie *movie);
+    extern void EGSDisplayTextOverMovies(uint8 on);
+    extern void EGSDeviceControllerVibrate(sint32 port, sint32 small, sint32 large);
+    extern sint32 sf_title_selection_8014B240[6];
+    /* This is the first sprite's used_28 member, accessed as an absolute word. */
+    extern sint32 sf_title_first_sprite_used_8014B518;
+    extern struct SfTiSprite sf_title_movie_sprites_8014B4F0[4];
+    extern uint32 sf_title_gTextCamera;
+    extern struct SfTiMovie sf_title_intro_movie_8014A6CC;
+    extern uint8 SfByte_801168D0;
+    extern uint8 SfByte_801168D1;
+    struct SfTiSprite *sprite;
+    sint32 i;
+    sint32 *selection;
+
+    sf_title_InterfaceSetMode(0);
+    sf_title_InterfaceForceOff();
+    InterfaceAnimate();
+    selection = sf_title_selection_8014B240;
+    selection[1] = 0;
+    selection[0] = 0;
+    *(sint16 *)selection = 1;
+    if (sf_title_first_sprite_used_8014B518 == 0) {
+        i = 0;
+        sprite = sf_title_movie_sprites_8014B4F0;
+        do {
+            sf_title_EGSDisplayAddSprite(sf_title_gTextCamera, sprite);
+            sprite++;
+            i++;
+        } while (i < 4);
+    }
+    sf_title_SysPlayIntroMovie(&sf_title_intro_movie_8014A6CC);
+    EGSDisplayTextOverMovies(1);
+    SfByte_801168D0 = 0;
+    SfByte_801168D1 = 0;
+    EGSDeviceControllerVibrate(3, 0, 0);
+}
+
 void TitleSelectCardAction(void)
 {
     extern sint32 sf_title_cur_item_8014A8F0;

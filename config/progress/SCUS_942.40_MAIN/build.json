@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "b76cbf334acb1df5e9d6b87424ba06b3861dfffb4d06743595390632568928c3",
+  "source_digest": "801cde69849007e18eedb1c1a7594bfba39c8a6c833523c25275267c71757bb5",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -24248,12 +24248,12 @@
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "b76cbf334acb1df5e9d6b87424ba06b3861dfffb4d06743595390632568928c3",
+    "source_digest": "801cde69849007e18eedb1c1a7594bfba39c8a6c833523c25275267c71757bb5",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "8e71509e8d84329d1cb3c35f5aaeb1105f542a1aa9bb78d772567c97fcbb7a64",
+      "inventory_sha256": "3f8038f98a3b7190a6801ac996717a830d1531680b67d7623b5526208a148071",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -39844,6 +39844,94 @@
           "header": "include/sf/overlay_title.h",
           "header_sha256": "842ee9d088b905c0f5bc95c6a1f6a2091ccb9b073aab865674500166a80b919f",
           "functions": [
+            {
+              "name": "TitlePlayIntro",
+              "guest_name": "sf_TitlePlayIntro",
+              "address": "0x80148f78",
+              "size": 208,
+              "target_sha256": "7a33256530ef68ec7e07e5a1ca8e9e500d84b09c011394a7b42d383496c98442",
+              "native_source": "src/recovered/overlay_title_counterparts.c",
+              "native_body_sha256": "265cbb5268c56b443df398eb6410349bf71faa7a68b452147fd570c6f2a4583a",
+              "guest_source": "src/xport/overlays/title/counterparts.c",
+              "guest_body_sha256": "6fa4223c67a1b8d7db7921fa7055a346e976afdfe66293193aa028cddc4d4dd0",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_title_selection_8014B240",
+                  "address": "0x8014b240",
+                  "size": 24,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_title_first_sprite_used_8014B518",
+                  "address": "0x8014b518",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_title_movie_sprites_8014B4F0",
+                  "address": "0x8014b4f0",
+                  "size": 176,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_title_gTextCamera",
+                  "address": "0x80116964",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_title_intro_movie_8014A6CC",
+                  "address": "0x8014a6cc",
+                  "size": 156,
+                  "access_width": 4
+                },
+                {
+                  "name": "SfByte_801168D0",
+                  "address": "0x801168d0",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "SfByte_801168D1",
+                  "address": "0x801168d1",
+                  "size": 1,
+                  "access_width": 1
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sf_title_InterfaceSetMode",
+                  "address": "0x80044848"
+                },
+                {
+                  "name": "sf_title_InterfaceForceOff",
+                  "address": "0x8003b030"
+                },
+                {
+                  "name": "InterfaceAnimate",
+                  "address": "0x8003b1fc"
+                },
+                {
+                  "name": "sf_title_EGSDisplayAddSprite",
+                  "address": "0x800c7b20"
+                },
+                {
+                  "name": "sf_title_SysPlayIntroMovie",
+                  "address": "0x80016568"
+                },
+                {
+                  "name": "EGSDisplayTextOverMovies",
+                  "address": "0x800cda74"
+                },
+                {
+                  "name": "EGSDeviceControllerVibrate",
+                  "address": "0x800d85bc"
+                }
+              ]
+            },
             {
               "name": "TitleSelectCardAction",
               "guest_name": "sf_TitleSelectCardAction",
@@ -66473,6 +66561,78 @@
           "linked_artifact_sha256": "0b53759066fd24125a0113a844e90faef58187d8d29dc7c196d85a3578592125",
           "base_artifact": "local/build/ps1/overlay-matching/SUBWAY3/Subway3StopSong24/guest/base.elf",
           "base_artifact_sha256": "8fa833492a3f44c5013b12112c20d702e32eb91450825694dbc6ad39dc0081bb"
+        },
+        "exact": true
+      },
+      {
+        "unit": "TITLE",
+        "name": "TitlePlayIntro",
+        "address": "0x80148f78",
+        "size": 208,
+        "target_sha256": "7a33256530ef68ec7e07e5a1ca8e9e500d84b09c011394a7b42d383496c98442",
+        "native": {
+          "symbol": "TitlePlayIntro",
+          "source": "src/recovered/overlay_title_counterparts.c",
+          "body_sha256": "265cbb5268c56b443df398eb6410349bf71faa7a68b452147fd570c6f2a4583a",
+          "header": "include/sf/overlay_title.h",
+          "header_sha256": "842ee9d088b905c0f5bc95c6a1f6a2091ccb9b073aab865674500166a80b919f",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 208,
+          "compiled_sha256": "7a33256530ef68ec7e07e5a1ca8e9e500d84b09c011394a7b42d383496c98442",
+          "exact": true,
+          "preprocessed_sha256": "e2104a12d499bd9fa9942f374746c53c3dceb8fee3f680356231f8523701738a",
+          "linker_sha256": "02351ae8f7d83e2df7d074dfdb4b2067851968ac686c95ce0016b56ce080fee9",
+          "linked_artifact": "local/build/ps1/overlay-matching/TITLE/TitlePlayIntro/native/function.elf",
+          "linked_artifact_sha256": "46eb56d772fbcb0050a0a721d156a85f83df1a3fde2bff5476b6cf77b6d2c84d",
+          "base_artifact": "local/build/ps1/overlay-matching/TITLE/TitlePlayIntro/native/base.elf",
+          "base_artifact_sha256": "58c6339a0ec341404de04d79e77538264b599420b717fedaccb7f470ed69137b"
+        },
+        "guest": {
+          "symbol": "sf_TitlePlayIntro",
+          "source": "src/xport/overlays/title/counterparts.c",
+          "body_sha256": "6fa4223c67a1b8d7db7921fa7055a346e976afdfe66293193aa028cddc4d4dd0",
+          "header": "include/sf/overlay_title.h",
+          "header_sha256": "842ee9d088b905c0f5bc95c6a1f6a2091ccb9b073aab865674500166a80b919f",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 208,
+          "compiled_sha256": "7a33256530ef68ec7e07e5a1ca8e9e500d84b09c011394a7b42d383496c98442",
+          "exact": true,
+          "preprocessed_sha256": "c9008f50eea0138d72051effc15e303bd883bedb3d2bb7d7b3438ba7288b49de",
+          "linker_sha256": "02351ae8f7d83e2df7d074dfdb4b2067851968ac686c95ce0016b56ce080fee9",
+          "linked_artifact": "local/build/ps1/overlay-matching/TITLE/TitlePlayIntro/guest/function.elf",
+          "linked_artifact_sha256": "fb3f3da26419b3851ddb40b8aa1deb96a3012ac0fccb90f5fa905d43bd6b10c6",
+          "base_artifact": "local/build/ps1/overlay-matching/TITLE/TitlePlayIntro/guest/base.elf",
+          "base_artifact_sha256": "37dc31aa7ff1584878c8181f8dbc76b69b46c691d7c940d684298f271f983c76"
         },
         "exact": true
       },

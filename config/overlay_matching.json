@@ -15540,6 +15540,38 @@
         "header_sha256": "842ee9d088b905c0f5bc95c6a1f6a2091ccb9b073aab865674500166a80b919f",
         "functions": [
           {
+            "name": "TitlePlayIntro",
+            "guest_name": "sf_TitlePlayIntro",
+            "address": "0x80148f78",
+            "size": 208,
+            "target_sha256": "7a33256530ef68ec7e07e5a1ca8e9e500d84b09c011394a7b42d383496c98442",
+            "native_source": "src/recovered/overlay_title_counterparts.c",
+            "native_body_sha256": "265cbb5268c56b443df398eb6410349bf71faa7a68b452147fd570c6f2a4583a",
+            "guest_source": "src/xport/overlays/title/counterparts.c",
+            "guest_body_sha256": "6fa4223c67a1b8d7db7921fa7055a346e976afdfe66293193aa028cddc4d4dd0",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {"name": "sf_title_selection_8014B240", "address": "0x8014b240", "size": 24, "access_width": 2},
+              {"name": "sf_title_first_sprite_used_8014B518", "address": "0x8014b518", "size": 4, "access_width": 4},
+              {"name": "sf_title_movie_sprites_8014B4F0", "address": "0x8014b4f0", "size": 176, "access_width": 4},
+              {"name": "sf_title_gTextCamera", "address": "0x80116964", "size": 4, "access_width": 4},
+              {"name": "sf_title_intro_movie_8014A6CC", "address": "0x8014a6cc", "size": 156, "access_width": 4},
+              {"name": "SfByte_801168D0", "address": "0x801168d0", "size": 1, "access_width": 1},
+              {"name": "SfByte_801168D1", "address": "0x801168d1", "size": 1, "access_width": 1}
+            ],
+            "external_functions": [
+              {"name": "sf_title_InterfaceSetMode", "address": "0x80044848"},
+              {"name": "sf_title_InterfaceForceOff", "address": "0x8003b030"},
+              {"name": "InterfaceAnimate", "address": "0x8003b1fc"},
+              {"name": "sf_title_EGSDisplayAddSprite", "address": "0x800c7b20"},
+              {"name": "sf_title_SysPlayIntroMovie", "address": "0x80016568"},
+              {"name": "EGSDisplayTextOverMovies", "address": "0x800cda74"},
+              {"name": "EGSDeviceControllerVibrate", "address": "0x800d85bc"}
+            ]
+          },
+          {
             "name": "TitleSelectCardAction",
             "guest_name": "sf_TitleSelectCardAction",
             "address": "0x80148a54",
