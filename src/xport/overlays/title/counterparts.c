@@ -1,6 +1,58 @@
 /* Guest twins of the TITLE.OVL counterpart routines in src/recovered/overlay_title_counterparts.c. */
 #include "sf/overlay_title.h"
 
+void sf_TitleSetupCardScreen(void)
+{
+    struct SfTiQuad { uint8 bytes[36]; };
+    extern void sf_title_InterfaceForceOff(void);
+    extern uint8 sf_title_TextAddWindow(sint32 x, sint32 y, sint32 w, sint32 h);
+    extern void sf_title_EGSDisplayFadeFull(void);
+    extern void sf_title_EGSDisplayFade(sint32 start, sint32 end, sint32 step);
+    extern void sf_title_movie_func_8013F52C(void);
+    extern void sf_TitleQueueCardOp(sint32 op);
+    extern void *sf_title_EGSDisplayPacketAreaMalloc(uint32 bytes);
+    extern void sf_title_TextSpriteInitialize(void *sprites, sint32 count);
+    extern void sf_title_EGSDisplayBuildPoly4F(struct SfTiQuad *poly, uint32 color, sint32 a, sint32 b, sint32 c, sint32 d);
+    extern void sf_title_EGSDisplayAddPoly(uint32 camera, struct SfTiQuad *poly);
+    extern uint8 sf_title_window_8014A810, sf_title_window_8014A811;
+    extern sint32 sf_title_mode_depth_8014A8EC, sf_title_card_state_8014A818;
+    extern void *sf_title_sprites_8014B5A0;
+    extern uint8 sf_title_static_sprites_8014B088[];
+    extern struct SfTiQuad sf_title_poly_8014B064;
+    extern uint32 sf_title_poly_depth_8014B068;
+    extern uint8 sf_title_poly_flags_8014B073;
+    extern uint32 sf_title_gTextCamera;
+    extern sint32 sf_title_selection_8014B240[6];
+    struct SfTiQuad *poly;
+    sint32 *first;
+    sint32 *second;
+    sint32 i;
+
+    sf_title_InterfaceForceOff();
+    sf_title_window_8014A810 = sf_title_TextAddWindow(-106, -38, 204, 79);
+    sf_title_window_8014A811 = sf_title_TextAddWindow(0, -22, 98, 63);
+    sf_title_EGSDisplayFadeFull();
+    sf_title_EGSDisplayFade(-1, 51, 0);
+    sf_title_mode_depth_8014A8EC = 0;
+    sf_title_movie_func_8013F52C();
+    sf_title_card_state_8014A818 = 7;
+    sf_TitleQueueCardOp(1);
+    sf_title_sprites_8014B5A0 = sf_title_EGSDisplayPacketAreaMalloc(0xF000);
+    sf_title_TextSpriteInitialize(sf_title_sprites_8014B5A0, 210);
+    sf_title_TextSpriteInitialize(sf_title_static_sprites_8014B088, 10);
+    poly = &sf_title_poly_8014B064;
+    sf_title_EGSDisplayBuildPoly4F(poly, 0xB46450, 0, 0, 0, 0);
+    sf_title_poly_depth_8014B068 = 1;
+    sf_title_poly_flags_8014B073 |= 2;
+    sf_title_EGSDisplayAddPoly(sf_title_gTextCamera, poly);
+    first = sf_title_selection_8014B240;
+    second = first + 1;
+    for (i = 0; i < 3; i++) {
+        second[i * 2] = 0;
+        first[i * 2] = 0;
+    }
+}
+
 void sf_TitlePlayIntro(void)
 {
     struct SfTiSprite { uint8 bytes[44]; };

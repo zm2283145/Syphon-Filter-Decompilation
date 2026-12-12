@@ -15540,6 +15540,51 @@
         "header_sha256": "842ee9d088b905c0f5bc95c6a1f6a2091ccb9b073aab865674500166a80b919f",
         "functions": [
           {
+            "name": "TitleSetupCardScreen",
+            "guest_name": "sf_TitleSetupCardScreen",
+            "address": "0x80147924",
+            "size": 332,
+            "target_sha256": "7ee395dbf8e74336eaadb02534aa4e1bb6036f35e4cb9476b4f7e96fb315cee1",
+            "native_source": "src/recovered/overlay_title_counterparts.c",
+            "native_body_sha256": "1790aab3a77af2f9c8e276c064b50e27fddd361c530ad1a196db7fb6d5bde227",
+            "guest_source": "src/xport/overlays/title/counterparts.c",
+            "guest_body_sha256": "45af463ccf77593155bb3f53d58949fb990c8bd297afd4dce1b23aa1a7f9e5f6",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {"name": "sf_title_window_8014A810", "address": "0x8014a810", "size": 1, "access_width": 1},
+              {"name": "sf_title_window_8014A811", "address": "0x8014a811", "size": 1, "access_width": 1},
+              {"name": "sf_title_mode_depth_8014A8EC", "address": "0x8014a8ec", "size": 4, "access_width": 4},
+              {"name": "sf_title_card_state_8014A818", "address": "0x8014a818", "size": 4, "access_width": 4},
+              {"name": "sf_title_sprites_8014B5A0", "address": "0x8014b5a0", "size": 4, "access_width": 4},
+              {"name": "sf_title_static_sprites_8014B088", "address": "0x8014b088", "size": 440, "access_width": 4},
+              {"name": "sf_title_poly_8014B064", "address": "0x8014b064", "size": 36, "access_width": 4},
+              {"name": "sf_title_poly_depth_8014B068", "address": "0x8014b068", "size": 4, "access_width": 4},
+              {"name": "sf_title_poly_flags_8014B073", "address": "0x8014b073", "size": 1, "access_width": 1},
+              {"name": "sf_title_gTextCamera", "address": "0x80116964", "size": 4, "access_width": 4},
+              {"name": "sf_title_selection_8014B240", "address": "0x8014b240", "size": 24, "access_width": 4}
+            ],
+            "external_functions": [
+              {"name": "sf_title_InterfaceForceOff", "address": "0x8003b030"},
+              {"name": "sf_title_TextAddWindow", "address": "0x80084998"},
+              {"name": "sf_title_EGSDisplayFadeFull", "address": "0x800ca718"},
+              {"name": "sf_title_EGSDisplayFade", "address": "0x800ca780"},
+              {
+                "name": "sf_title_movie_func_8013F52C",
+                "address": "0x8013f52c",
+                "bank": "MOVIE",
+                "identity_evidence": "Authenticated TITLE JAL at 0x8014798C targets a new frame at 0x8013F52C immediately after the MOVIE return at 0x8013F524. TITLE and the resident MOVIE ranges do not overlap. Address-only; no MOVIE code credit."
+              },
+              {"name": "TitleQueueCardOp", "address": "0x80147b0c"},
+              {"name": "sf_TitleQueueCardOp", "address": "0x80147b0c"},
+              {"name": "sf_title_EGSDisplayPacketAreaMalloc", "address": "0x800cb118"},
+              {"name": "sf_title_TextSpriteInitialize", "address": "0x800848d4"},
+              {"name": "sf_title_EGSDisplayBuildPoly4F", "address": "0x800c7cec"},
+              {"name": "sf_title_EGSDisplayAddPoly", "address": "0x800c7bb0"}
+            ]
+          },
+          {
             "name": "TitlePlayIntro",
             "guest_name": "sf_TitlePlayIntro",
             "address": "0x80148f78",
