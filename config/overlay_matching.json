@@ -20529,6 +20529,80 @@
             ]
           },
           {
+            "name": "MenuSelectBriefingObjective",
+            "guest_name": "sf_MenuSelectBriefingObjective",
+            "address": "0x8014057c",
+            "size": 336,
+            "target_sha256": "a1491d72c4fae17b993f53c32fece434fb6f9ce895d5ba99ca301c7ba945d748",
+            "native_source": "src/recovered/overlay_menu_counterparts.c",
+            "native_body_sha256": "7048848dea9ddc4e9d283e01259e3b377495af62b7e31100f3f407198aa33b0f",
+            "guest_source": "src/xport/overlays/menu/counterparts.c",
+            "guest_body_sha256": "678d37384ef5b2ec4a2109319e21360adbdbb9162d15d6df8969a3913983b901",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "sf_menu_gBriefings_801168D4",
+                "address": "0x801168d4",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_menu_cursor_80145DA4",
+                "address": "0x80145da4",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_menu_wait_80146290",
+                "address": "0x80146290",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "gSystemTick",
+                "address": "0x801169a4",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_menu_item_counts_801462A7",
+                "address": "0x801462a7",
+                "size": 13,
+                "access_width": 1
+              },
+              {
+                "name": "sf_menu_objective_items_80145DAC",
+                "address": "0x80145dac",
+                "size": 156,
+                "access_width": 4
+              }
+            ],
+            "external_functions": [
+              {
+                "name": "MenuPopMenu",
+                "address": "0x8013f020"
+              },
+              {
+                "name": "sf_MenuPopMenu",
+                "address": "0x8013f020"
+              },
+              {
+                "name": "sf_menu_func_8013E9A8",
+                "address": "0x8013e9a8"
+              },
+              {
+                "name": "TextRemoveString",
+                "address": "0x80086018"
+              },
+              {
+                "name": "SysPlaySong",
+                "address": "0x8006bc98"
+              }
+            ]
+          },
+          {
             "name": "MenuSetListCursor",
             "guest_name": "sf_MenuSetListCursor",
             "address": "0x801406cc",

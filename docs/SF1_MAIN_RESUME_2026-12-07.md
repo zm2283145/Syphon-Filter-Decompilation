@@ -442,6 +442,8 @@ Check `origin/main` and the claims folder before taking any of these.
 
 - Round 288 adds two US retail wind-vector routines, `BaseExtUpdatePhaseVector` (`0x8014A2C4–0x8014A394`, called at `0x8014A404`) and `ParkUpdatePhaseVector` (`0x80147E2C–0x80147EFC`, called at `0x80147F6C`): 416 unique overlay Code bytes. Each uses its own two already-qualified zero-initialized phase counters and the resident SDK sine/cosine, then writes only the X and Z components of the shared wind vector. Keeping the biased modulation separate from the derived radius preserves the retail argument and shift scheduling. No MAIN C, Data, or regional credit changes.
 
+- Round 289 adds US retail MENU `MenuSelectBriefingObjective` (`0x8014057C–0x801406CC`, 336 B). The callback at `0x8013DD70` also has direct calls at `0x8013F788` and `0x80142FE8`. Its November 11 prototype counterpart starts at `0x8013A4F8`. Retail pops the menu on a negative cursor and then selects objective zero. Using element 12 of the same item-count array as `MenuBuildBriefingList` preserves the address load after the cursor paths join. No MAIN C, Data, or regional credit changes.
+
 ## Deferred header batch (do once, at a session end)
 
 These need shared-header edits, so they were held back from the per-round batches:

@@ -1,6 +1,6 @@
 {
-  "report_sha256": "e1e6a075cc86399c5e210c448852090c87e88f994a0fb44e90dc967f1947472a",
-  "source_digest": "492d64469541ebc251632f4f6c165fa2956e0bfe69b6071d0e6fe200de44fb1e",
+  "report_sha256": "c1043745e0b923503697c547e6985003eff3f5afd4669868f4c2326417b82d2d",
+  "source_digest": "5d8682f25475af893444a3c7fd8ad541afd045d1790674f8fa6f186022af10d9",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "b42b4dc47423e090fbd621f5e62705d6b5dacd2dac7ea3c5a7adccdace521285",
+      "inventory_sha256": "58f936f8d7569bda7e9d10c6fe3ea09948a9676f2b6945e1079c4d5600a169a9",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -21508,6 +21508,80 @@
               ]
             },
             {
+              "name": "MenuSelectBriefingObjective",
+              "guest_name": "sf_MenuSelectBriefingObjective",
+              "address": "0x8014057c",
+              "size": 336,
+              "target_sha256": "a1491d72c4fae17b993f53c32fece434fb6f9ce895d5ba99ca301c7ba945d748",
+              "native_source": "src/recovered/overlay_menu_counterparts.c",
+              "native_body_sha256": "7048848dea9ddc4e9d283e01259e3b377495af62b7e31100f3f407198aa33b0f",
+              "guest_source": "src/xport/overlays/menu/counterparts.c",
+              "guest_body_sha256": "678d37384ef5b2ec4a2109319e21360adbdbb9162d15d6df8969a3913983b901",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_menu_gBriefings_801168D4",
+                  "address": "0x801168d4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_menu_cursor_80145DA4",
+                  "address": "0x80145da4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_menu_wait_80146290",
+                  "address": "0x80146290",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "gSystemTick",
+                  "address": "0x801169a4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_menu_item_counts_801462A7",
+                  "address": "0x801462a7",
+                  "size": 13,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_menu_objective_items_80145DAC",
+                  "address": "0x80145dac",
+                  "size": 156,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "MenuPopMenu",
+                  "address": "0x8013f020"
+                },
+                {
+                  "name": "sf_MenuPopMenu",
+                  "address": "0x8013f020"
+                },
+                {
+                  "name": "sf_menu_func_8013E9A8",
+                  "address": "0x8013e9a8"
+                },
+                {
+                  "name": "TextRemoveString",
+                  "address": "0x80086018"
+                },
+                {
+                  "name": "SysPlaySong",
+                  "address": "0x8006bc98"
+                }
+              ]
+            },
+            {
               "name": "MenuSetListCursor",
               "guest_name": "sf_MenuSetListCursor",
               "address": "0x801406cc",
@@ -22859,6 +22933,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "1e795dfb49800c6fd15b10003606fc18b80850547c49b7bafc05bcede1d4542e"
+    "compiler_ledger_sha256": "24c62eda1206963d0e1bd30a673d00cf1614e3261c3b9bb9c52dab893f13572d"
   }
 }

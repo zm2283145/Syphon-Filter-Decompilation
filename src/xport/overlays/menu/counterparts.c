@@ -1167,6 +1167,65 @@ void sf_MenuMoveSubmenuCursor(sint32 cursor)
     }
 }
 
+/* MENU 0x8014057C. Authored name, Nov 11 prototype MENU counterpart at 0x8013A4F8.
+ * Retail reserves objective zero for the return from the first page. */
+void sf_MenuSelectBriefingObjective(sint32 cursor)
+{
+    struct SfMoBriefing {
+        char *lines[3];
+        sint32 count;
+        char **objectives;
+    };
+    struct SfMoMenuItem {
+        sint32 count;
+        char **strings;
+        uint16 *textIds;
+    };
+    extern struct SfMoBriefing *sf_menu_gBriefings_801168D4;
+    extern sint32 sf_menu_cursor_80145DA4;
+    extern uint32 sf_menu_wait_80146290;
+    extern uint32 gSystemTick;
+    extern uint8 sf_menu_item_counts_801462A7[13];
+    extern struct SfMoMenuItem sf_menu_objective_items_80145DAC[13];
+    extern void sf_MenuPopMenu(void);
+    extern void sf_menu_func_8013E9A8(sint32 row, sint32 menu);
+    extern void TextRemoveString(uint16 id);
+    char **objectives;
+    sint32 row, menu;
+    sint32 lastItem;
+
+    if (cursor >= sf_menu_gBriefings_801168D4->count - 1)
+        return;
+    if (sf_menu_wait_80146290 >= gSystemTick)
+        return;
+
+    if (cursor < 0) {
+        cursor = -1;
+        sf_MenuPopMenu();
+    } else {
+        sf_menu_cursor_80145DA4 = cursor;
+    }
+
+    lastItem = sf_menu_item_counts_801462A7[12] - 1;
+    TextRemoveString(*sf_menu_objective_items_80145DAC[lastItem].textIds);
+    sf_menu_item_counts_801462A7[12] = 1;
+    if (cursor + 2 == sf_menu_gBriefings_801168D4->count) {
+        row = 4;
+        menu = 9;
+    } else if (cursor <= 0) {
+        row = 1;
+        menu = 6;
+    } else {
+        row = 1;
+        menu = 4;
+    }
+    sf_menu_func_8013E9A8(row, menu);
+    sf_menu_wait_80146290 = gSystemTick + 10;
+    objectives = sf_menu_gBriefings_801168D4->objectives;
+    sf_menu_objective_items_80145DAC[0].strings = &objectives[cursor + 1];
+    SysPlaySong(5, 2, 0, 0);
+}
+
 void sf_MenuSetListCursor(sint32 cursor)
 {
     extern sint32 sf_menu_item_count_80146278;
