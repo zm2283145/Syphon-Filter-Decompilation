@@ -1,6 +1,33 @@
 /* Guest twins of the BASEEXT.OVL counterpart routines in src/recovered/overlay_baseext_counterparts.c. */
 #include "sf/overlay_baseext.h"
 
+void sf_BaseExtReleaseParticleGroup(void)
+{
+    extern void *sf_baseext_particle_group_80116B80;
+    extern void sf_baseext_ParticleGroupFree(void *group);
+
+    if (sf_baseext_particle_group_80116B80 != 0) {
+        sf_baseext_ParticleGroupFree(sf_baseext_particle_group_80116B80);
+        sf_baseext_particle_group_80116B80 = 0;
+    }
+}
+
+void sf_BaseExtUpdateSineOffset(void *object)
+{
+    struct OffsetObject { uint8 header[26]; sint16 offset; };
+    extern uint32 sf_baseext_angle_8014B94C, sf_baseext_angle_8014B950;
+    extern sint32 sf_baseext_sine(sint32 angle);
+    extern void sf_baseext_func_8014A2C4(void *object);
+    struct OffsetObject *state = object;
+    sint32 first = sf_baseext_sine(sf_baseext_angle_8014B94C);
+    sint32 second = sf_baseext_sine(sf_baseext_angle_8014B950);
+
+    state->offset = (first >> 3) + (sint16)((second >> 3) - 24576);
+    sf_baseext_angle_8014B94C += 192;
+    sf_baseext_angle_8014B950 += 256;
+    sf_baseext_func_8014A2C4(object);
+}
+
 /* BASEEXT 0x8014731C; authored name (header BaseextObjectAction); prototype func_80141C0C (charge / fuel tank damage link). */
 uint8 sf_BaseextObjectAction(sint16 id, sint16 by, sint16 reason)
 {

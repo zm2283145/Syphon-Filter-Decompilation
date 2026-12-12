@@ -1,6 +1,22 @@
 /* Guest twins of the PARK.OVL counterpart routines in src/recovered/overlay_park_counterparts.c. */
 #include "sf/overlay_park.h"
 
+void sf_ParkUpdateSineOffset(void *object)
+{
+    struct OffsetObject { uint8 header[26]; sint16 offset; };
+    extern uint32 sf_park_angle_80149D98, sf_park_angle_80149D9C;
+    extern sint32 sf_park_sine(sint32 angle);
+    extern void sf_park_func_80147E2C(void *object);
+    struct OffsetObject *state = object;
+    sint32 first = sf_park_sine(sf_park_angle_80149D98);
+    sint32 second = sf_park_sine(sf_park_angle_80149D9C);
+
+    state->offset = (first >> 3) + (sint16)((second >> 3) - 24576);
+    sf_park_angle_80149D98 += 192;
+    sf_park_angle_80149D9C += 256;
+    sf_park_func_80147E2C(object);
+}
+
 /* PARK 0x801469E8; authored name; prototype func_801413B8 (objectives-remaining message). */
 void sf_ParkObjectivesRemaining(void)
 {

@@ -7813,6 +7813,48 @@
         "header_sha256": "55f40c359d021fc597f2758cd570ffbac020e797b4afb7351c07ef11e5f0b215",
         "functions": [
           {
+            "name": "BaseExtReleaseParticleGroup",
+            "guest_name": "sf_BaseExtReleaseParticleGroup",
+            "address": "0x8014a59c",
+            "size": 52,
+            "target_sha256": "30134191ed289dbde34565c3182e5e09097878c8741c0c57eb90d28da84caa46",
+            "native_source": "src/recovered/overlay_baseext_counterparts.c",
+            "native_body_sha256": "3751c5d5868e3c67fc5aa3ed0278c587fe90c8a560746d06ed3474f1c3b17bba",
+            "guest_source": "src/xport/overlays/baseext/counterparts.c",
+            "guest_body_sha256": "477d0d70d18367de5c9d0a66d0dcb28d8b830bccac24cf620f39250b16d5e8c7",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {"name": "sf_baseext_particle_group_80116B80", "address": "0x80116b80", "size": 4, "access_width": 4}
+            ],
+            "external_functions": [
+              {"name": "sf_baseext_ParticleGroupFree", "address": "0x8004c06c"}
+            ]
+          },
+          {
+            "name": "BaseExtUpdateSineOffset",
+            "guest_name": "sf_BaseExtUpdateSineOffset",
+            "address": "0x8014a394",
+            "size": 144,
+            "target_sha256": "82cd82753d27d974f1bd2cebb5b8cb978e064186a45bcc2563ba5adc4a867d9c",
+            "native_source": "src/recovered/overlay_baseext_counterparts.c",
+            "native_body_sha256": "3ba8f0b96eb7224ccd8b1a6d0de7be969199fe5f2cdf6483f8a36230ba89e1fe",
+            "guest_source": "src/xport/overlays/baseext/counterparts.c",
+            "guest_body_sha256": "52316348b64ca91932f3222d2b2d01471e3ffc7b5c12c3f3d7c74a98203a6097",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {"name": "sf_baseext_angle_8014B94C", "address": "0x8014b94c", "size": 4, "access_width": 4},
+              {"name": "sf_baseext_angle_8014B950", "address": "0x8014b950", "size": 4, "access_width": 4}
+            ],
+            "external_functions": [
+              {"name": "sf_baseext_sine", "address": "0x800ea3a4"},
+              {"name": "sf_baseext_func_8014A2C4", "address": "0x8014a2c4"}
+            ]
+          },
+          {
             "name": "BaseextObjectivesRemainingA",
             "guest_name": "sf_BaseextObjectivesRemainingA",
             "address": "0x801470a0",
@@ -12969,6 +13011,28 @@
         "header": "include/sf/overlay_park.h",
         "header_sha256": "83d3f1e50f2c389c0bfbb973780950bdf2b74c2b08b487358b3cfe633d88b1c2",
         "functions": [
+          {
+            "name": "ParkUpdateSineOffset",
+            "guest_name": "sf_ParkUpdateSineOffset",
+            "address": "0x80147efc",
+            "size": 144,
+            "target_sha256": "34939736a69c78757f7fe59bd9c3debae283775e8826c03c17781955f292a9f4",
+            "native_source": "src/recovered/overlay_park_counterparts.c",
+            "native_body_sha256": "5aa0b5a2f9cae2fdc5b1bed09a5723efc29e0c7055a35612ef2bd4e42c15f724",
+            "guest_source": "src/xport/overlays/park/counterparts.c",
+            "guest_body_sha256": "6abc15a817ea3246a62deaba1f864991da60e15b6c69537495c93be5b16642e9",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {"name": "sf_park_angle_80149D98", "address": "0x80149d98", "size": 4, "access_width": 4},
+              {"name": "sf_park_angle_80149D9C", "address": "0x80149d9c", "size": 4, "access_width": 4}
+            ],
+            "external_functions": [
+              {"name": "sf_park_sine", "address": "0x800ea3a4"},
+              {"name": "sf_park_func_80147E2C", "address": "0x80147e2c"}
+            ]
+          },
           {
             "name": "ParkObjectivesRemaining",
             "guest_name": "sf_ParkObjectivesRemaining",
