@@ -911,6 +911,52 @@ sint32 MenuAdjustAudioOption(sint32 delta)
 }
 
 /* MENU 0x801419F4; authored name; prototype func_8013B780 (volume change for the sound page). */
+void MenuMoveSubmenuCursor(sint32 cursor)
+{
+    struct MenuTextItem { sint32 count; void *strings; uint16 *textIds; };
+    extern sint32 sf_menu_current_8014629C;
+    extern sint32 sf_menu_cursor_80145DA4;
+    extern void (*sf_menu_handlers_8013DD44[])(sint32);
+    extern uint8 sf_menu_submenu_counts_801462A8[];
+    extern void *sf_menu_items_801462A4;
+    extern uint32 sf_menu_wait_80146290;
+    extern uint32 gSystemTick;
+    extern void sf_menu_func_8013E9A8(sint32 a, sint32 b);
+    extern sint16 *TextStringRect(uint16 text, sint32 all);
+    struct MenuTextItem *item;
+    uint16 text;
+
+    SysPlaySong(5, 2, 0, 0);
+    if (sf_menu_handlers_8013DD44[sf_menu_current_8014629C] == MenuMoveSubmenuCursor)
+        sf_menu_func_8013E9A8(0, 4);
+    if (gSystemTick >= sf_menu_wait_80146290 &&
+        sf_menu_cursor_80145DA4 < sf_menu_submenu_counts_801462A8[sf_menu_current_8014629C]) {
+        sint32 offset = sf_menu_cursor_80145DA4 * (sint32)sizeof(struct MenuTextItem);
+        const uint8 *base = sf_menu_items_801462A4;
+        const struct MenuTextItem *previous = (const struct MenuTextItem *)(base + offset);
+        text = *previous->textIds;
+        if (text != 0xFFFF)
+            TextSetStringIntensity(text, 110, 130, 200);
+    }
+    if (cursor != 127) {
+        if (cursor < 0)
+            cursor = sf_menu_submenu_counts_801462A8[sf_menu_current_8014629C] - 1;
+        else if (cursor >= sf_menu_submenu_counts_801462A8[sf_menu_current_8014629C])
+            cursor = 0;
+        sf_menu_cursor_80145DA4 = cursor;
+        if (gSystemTick >= sf_menu_wait_80146290) {
+            item = &((struct MenuTextItem *)sf_menu_items_801462A4)[cursor];
+            text = *item->textIds;
+            if (text != 0xFFFF) {
+                MenuDrawFrame(TextStringRect(text, 0));
+                TextSetStringIntensity(*item->textIds, 180, 180, 240);
+            } else {
+                MenuTruncateTextItems(cursor);
+            }
+        }
+    }
+}
+
 void MenuSetListCursor(sint32 cursor)
 {
     extern sint32 sf_menu_item_count_80146278;

@@ -19943,6 +19943,39 @@
             ]
           },
           {
+            "name": "MenuMoveSubmenuCursor",
+            "guest_name": "sf_MenuMoveSubmenuCursor",
+            "address": "0x8013fe80",
+            "size": 472,
+            "target_sha256": "bfa07a4a1c1f3feae139c45cb64c9bfa67dc412c1f8b6ed8378420a3e96269df",
+            "native_source": "src/recovered/overlay_menu_counterparts.c",
+            "native_body_sha256": "2691b737b941aada0dc34bfe2112054706915b72f34d6cba445d257de68f758a",
+            "guest_source": "src/xport/overlays/menu/counterparts.c",
+            "guest_body_sha256": "ba383afe75cbd4c32d61b94d0358065c0d0644a04ce10ed62f23e58ed8b485be",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {"name": "sf_menu_current_8014629C", "address": "0x8014629c", "size": 4, "access_width": 4},
+              {"name": "sf_menu_cursor_80145DA4", "address": "0x80145da4", "size": 4, "access_width": 4},
+              {"name": "sf_menu_handlers_8013DD44", "address": "0x8013dd44", "size": 52, "access_width": 4},
+              {"name": "sf_menu_submenu_counts_801462A8", "address": "0x801462a8", "size": 13, "access_width": 1},
+              {"name": "sf_menu_items_801462A4", "address": "0x801462a4", "size": 4, "access_width": 4},
+              {"name": "sf_menu_wait_80146290", "address": "0x80146290", "size": 4, "access_width": 4},
+              {"name": "gSystemTick", "address": "0x801169a4", "size": 4, "access_width": 4}
+            ],
+            "external_functions": [
+              {"name": "SysPlaySong", "address": "0x8006bc98"},
+              {"name": "sf_menu_func_8013E9A8", "address": "0x8013e9a8"},
+              {"name": "TextSetStringIntensity", "address": "0x80086e44"},
+              {"name": "TextStringRect", "address": "0x800864f8"},
+              {"name": "MenuDrawFrame", "address": "0x8013ec20"},
+              {"name": "sf_MenuDrawFrame", "address": "0x8013ec20"},
+              {"name": "MenuTruncateTextItems", "address": "0x8013fdb8"},
+              {"name": "sf_MenuTruncateTextItems", "address": "0x8013fdb8"}
+            ]
+          },
+          {
             "name": "MenuSetListCursor",
             "guest_name": "sf_MenuSetListCursor",
             "address": "0x801406cc",

@@ -1,6 +1,6 @@
 {
-  "report_sha256": "37d3f552762d757ed19597c5b87ac378c9d76c10b0a867c1691d00476ad0f2b7",
-  "source_digest": "407fb66858f2fa11d8311958e8836f769bc3182c1f7d9b8b9cdcc67c1e0183c9",
+  "report_sha256": "a40cd7eae0723d66d34e8079c607bf10ca825c33f10ceabac4ae74236ac3f1f2",
+  "source_digest": "314764d25d94aad4b0a8f4e68c19468e52faaec53473265f4bfff1ef5654f92c",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "0eb7849bc52153272b23572a51f05edb23df02a5ee12fde4719213dc6e6f1992",
+      "inventory_sha256": "f1160001e756fd084020f6a65a964f65ce25a59bc99d554f9aa45c1d8add3cef",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -20248,6 +20248,98 @@
               ]
             },
             {
+              "name": "MenuMoveSubmenuCursor",
+              "guest_name": "sf_MenuMoveSubmenuCursor",
+              "address": "0x8013fe80",
+              "size": 472,
+              "target_sha256": "bfa07a4a1c1f3feae139c45cb64c9bfa67dc412c1f8b6ed8378420a3e96269df",
+              "native_source": "src/recovered/overlay_menu_counterparts.c",
+              "native_body_sha256": "2691b737b941aada0dc34bfe2112054706915b72f34d6cba445d257de68f758a",
+              "guest_source": "src/xport/overlays/menu/counterparts.c",
+              "guest_body_sha256": "ba383afe75cbd4c32d61b94d0358065c0d0644a04ce10ed62f23e58ed8b485be",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_menu_current_8014629C",
+                  "address": "0x8014629c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_menu_cursor_80145DA4",
+                  "address": "0x80145da4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_menu_handlers_8013DD44",
+                  "address": "0x8013dd44",
+                  "size": 52,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_menu_submenu_counts_801462A8",
+                  "address": "0x801462a8",
+                  "size": 13,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_menu_items_801462A4",
+                  "address": "0x801462a4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_menu_wait_80146290",
+                  "address": "0x80146290",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "gSystemTick",
+                  "address": "0x801169a4",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "SysPlaySong",
+                  "address": "0x8006bc98"
+                },
+                {
+                  "name": "sf_menu_func_8013E9A8",
+                  "address": "0x8013e9a8"
+                },
+                {
+                  "name": "TextSetStringIntensity",
+                  "address": "0x80086e44"
+                },
+                {
+                  "name": "TextStringRect",
+                  "address": "0x800864f8"
+                },
+                {
+                  "name": "MenuDrawFrame",
+                  "address": "0x8013ec20"
+                },
+                {
+                  "name": "sf_MenuDrawFrame",
+                  "address": "0x8013ec20"
+                },
+                {
+                  "name": "MenuTruncateTextItems",
+                  "address": "0x8013fdb8"
+                },
+                {
+                  "name": "sf_MenuTruncateTextItems",
+                  "address": "0x8013fdb8"
+                }
+              ]
+            },
+            {
               "name": "MenuSetListCursor",
               "guest_name": "sf_MenuSetListCursor",
               "address": "0x801406cc",
@@ -21527,6 +21619,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "b70b6b63d8ebc050513cf9b73cdcbdd69448672646cdae83e1d7027de1c15fa0"
+    "compiler_ledger_sha256": "975d20c0033d1aa2ca4e6a93f3b4966de6dbc8fabe072118c67bb8e759a3d0f7"
   }
 }
