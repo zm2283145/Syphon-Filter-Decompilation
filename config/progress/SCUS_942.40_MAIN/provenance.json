@@ -1,6 +1,6 @@
 {
-  "report_sha256": "bc265de6eb831480bca0ec8dc099626ccf743178f05b89177f5d4abb44400847",
-  "source_digest": "489986e4c5539d1dbf887ba72a7bd3d0e7cd4baef4bc120206302ca2f5395f81",
+  "report_sha256": "79eea6eac98a18f4fd6c95e265cf6923000be1c5897660277097051774c957df",
+  "source_digest": "5e99709c5f739707169f59cb0672bc0aa2f5c097f6b45b4de58dd65d4fa70c9c",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "53e27593fb9a9ba0e9046ca601d063bb7a0f2eb75afd15ba43cdbb5e24e1b904",
+      "inventory_sha256": "df1fdc810eb7a52102fea0025f680f21bdfe843a50364a35d439e750a8a4aac8",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -15179,6 +15179,66 @@
               ]
             },
             {
+              "name": "SubwayExitCallback",
+              "guest_name": "sf_SubwayExitCallback",
+              "address": "0x80148ac0",
+              "size": 156,
+              "target_sha256": "4dbbdfffb6dd0ab12eaa0ee7242f9a003a052c2d680d103a00fe8b5e7d7f7bc8",
+              "native_source": "src/recovered/overlay_subway_counterparts.c",
+              "native_body_sha256": "111b149e2c5b56a1efb515de11f1a9b6d63378cd930dc6664268d2035476f98a",
+              "guest_source": "src/xport/overlays/subway/counterparts.c",
+              "guest_body_sha256": "47919fa7b8e78ecd68126861b8b2e992818cab167575af9b01e4c06e01ba6960",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "SubwayExitHook",
+                  "address": "0x80115c80",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "SubwayExitWindow",
+                  "address": "0x80149914",
+                  "size": 92,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_subway_exit_movie_request",
+                  "address": "0x80149914",
+                  "size": 156,
+                  "access_width": 4
+                },
+                {
+                  "name": "D_SUBWAY_80149858",
+                  "address": "0x80149858",
+                  "size": 132,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_subway_exit_index_801499B0",
+                  "address": "0x801499b0",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "EGSDeviceControllerRead",
+                  "address": "0x800d84e8"
+                },
+                {
+                  "name": "strcpy",
+                  "address": "0x800ec894"
+                },
+                {
+                  "name": "SysPlayMovie",
+                  "address": "0x80016568"
+                }
+              ]
+            },
+            {
               "name": "SubwayShutdown",
               "guest_name": "sf_SubwayShutdown",
               "address": "0x80148b5c",
@@ -15334,6 +15394,70 @@
                 }
               ],
               "external_functions": []
+            },
+            {
+              "name": "SubwayHandleUseMessage",
+              "guest_name": "sf_SubwayHandleUseMessage",
+              "address": "0x80148db4",
+              "size": 284,
+              "target_sha256": "881dee4b9ec1f4d3b405890797e455294c7bef83ef50b998216a5f68ae5f12d0",
+              "native_source": "src/recovered/overlay_subway_counterparts.c",
+              "native_body_sha256": "8e7bac628e3076da365207523cb1471158afe463eca1b7102118642c70c52271",
+              "guest_source": "src/xport/overlays/subway/counterparts.c",
+              "guest_body_sha256": "62720e552f5ef58b124a61c6040c489f4b83ca5087e089ffbb75113812a2509b",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_subway_use_records",
+                  "address": "0x80115ccc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_subway_use_definitions",
+                  "address": "0x80116b98",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_subway_use_player",
+                  "address": "0x80116b9c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_subway_use_runtime",
+                  "address": "0x8014990c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_subway_use_message_a",
+                  "address": "0x80116308",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_subway_use_message_b",
+                  "address": "0x8011630c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_subway_use_label",
+                  "address": "0x80146634",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sf_subway_func_80148CBC",
+                  "address": "0x80148cbc"
+                }
+              ]
             }
           ]
         },
@@ -22467,6 +22591,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "095e111cb491f1fbe11044ba6e1a10861c34e854c49a76b08e52acb1680f9f0f"
+    "compiler_ledger_sha256": "c5ecf07044b733134369c8e24543a9666e780ced46c325cf7b7e16adde0d12bb"
   }
 }

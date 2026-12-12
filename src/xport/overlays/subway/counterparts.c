@@ -1,6 +1,75 @@
 /* Guest twins of the SUBWAY.OVL counterpart routines in src/recovered/overlay_subway_counterparts.c. */
 #include "sf/overlay_subway.h"
 
+#ifdef SF_PS1_MATCHING
+/* SUBWAY 0x80148AC0; movie-end callback installed by SubwayShutdown. */
+void sf_SubwayExitCallback(void)
+{
+    typedef struct {
+        uint8 opaque00[4];
+        uint16 buttons;
+    } Controller;
+    extern sint32 EGSDeviceControllerRead(void *, uint32);
+    extern char *strcpy(char *, const char *);
+    extern void SysPlayMovie(uint8 *);
+    extern uint8 sf_subway_exit_movie_request[156];
+    extern const char *D_SUBWAY_80149858[33];
+    extern sint32 sf_subway_exit_index_801499B0;
+    Controller *controller;
+
+    EGSDeviceControllerRead(&controller, 0);
+    if (controller->buttons != 2048) {
+        if (++sf_subway_exit_index_801499B0 < 33) {
+            strcpy((char *)SubwayExitWindow, D_SUBWAY_80149858[sf_subway_exit_index_801499B0]);
+            SysPlayMovie(sf_subway_exit_movie_request);
+            SubwayExitHook = (void *)sf_SubwayExitCallback;
+        }
+    }
+}
+
+/* SUBWAY 0x80148DB4; authored name. */
+uintptr_t sf_SubwayHandleUseMessage(sint16 id, sint16 type)
+{
+    typedef struct {
+        sint32 x, y, z, pad;
+    } Position;
+    typedef struct {
+        uint8 opaque00[12];
+        Position *position;
+    } Player;
+    typedef struct {
+        sint32 definition;
+        uint8 opaque04[44];
+        sint32 linked_id;
+        uint8 opaque34[24];
+    } Record;
+    typedef struct {
+        sint16 type;
+        uint8 opaque02[18];
+    } Definition;
+    extern Record *sf_subway_use_records;
+    extern Definition *sf_subway_use_definitions;
+    extern Player *sf_subway_use_player;
+    extern void *sf_subway_use_runtime;
+    extern uintptr_t sf_subway_use_message_a, sf_subway_use_message_b;
+    extern uint8 sf_subway_use_label[];
+    extern void sf_subway_func_80148CBC(void *, Position *);
+
+    if (type == 4) {
+        sint32 linked = sf_subway_use_records[id].linked_id;
+        if (linked != 666 && sf_subway_use_definitions[sf_subway_use_records[linked].definition].type == 11)
+            return sf_subway_use_message_a;
+        return sf_subway_use_message_b;
+    }
+    if (type == 1) {
+        Position position = *sf_subway_use_player->position;
+        sf_subway_func_80148CBC(sf_subway_use_runtime, &position);
+        return (uintptr_t)sf_subway_use_label;
+    }
+    return 0;
+}
+#endif
+
 /* SUBWAY 0x80146C18; authored name; prototype func_80141648 (start the two texture animations once). */
 void sf_SubwayStartTextureAnimations(void)
 {

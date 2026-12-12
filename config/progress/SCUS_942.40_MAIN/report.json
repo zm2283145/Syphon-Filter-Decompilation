@@ -1,16 +1,16 @@
 {
   "measures": {
-    "fuzzy_match_percent": 68.542854,
+    "fuzzy_match_percent": 68.58593,
     "total_code": "1021504",
-    "matched_code": "700168",
-    "matched_code_percent": 68.542854,
+    "matched_code": "700608",
+    "matched_code_percent": 68.58593,
     "total_data": "153548",
     "matched_data": "153536",
     "matched_data_percent": 99.99219,
-    "total_functions": 2819,
-    "matched_functions": 2556,
-    "matched_functions_percent": 90.67045,
-    "total_units": 2913
+    "total_functions": 2822,
+    "matched_functions": 2558,
+    "matched_functions_percent": 90.64493,
+    "total_units": 2916
   },
   "units": [
     {
@@ -106354,7 +106354,7 @@
     {
       "name": "overlays/SUBWAY/code_0/unknown_801488C8",
       "measures": {
-        "total_code": "660",
+        "total_code": "504",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -106363,14 +106363,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "660",
+          "size": "504",
           "metadata": {}
         }
       ],
       "functions": [
         {
           "name": "__unrecovered_code_range_SUBWAY_801488C8",
-          "size": "660",
+          "size": "504",
           "metadata": {},
           "address": "0"
         }
@@ -106378,6 +106378,46 @@
       "metadata": {
         "complete": false,
         "source_path": "src/xport",
+        "progress_categories": [
+          "overlays",
+          "overlay_subway"
+        ]
+      }
+    },
+    {
+      "name": "overlays/SUBWAY/code_0/SubwayExitCallback",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "156",
+        "matched_code": "156",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "156",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SubwayExitCallback",
+          "size": "156",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/overlay_subway_counterparts.c",
         "progress_categories": [
           "overlays",
           "overlay_subway"
@@ -106507,7 +106547,7 @@
     {
       "name": "overlays/SUBWAY/code_0/unknown_80148CBC",
       "measures": {
-        "total_code": "2832",
+        "total_code": "248",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -106516,14 +106556,87 @@
       "sections": [
         {
           "name": ".text",
-          "size": "2832",
+          "size": "248",
           "metadata": {}
         }
       ],
       "functions": [
         {
           "name": "__unrecovered_code_range_SUBWAY_80148CBC",
-          "size": "2832",
+          "size": "248",
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport",
+        "progress_categories": [
+          "overlays",
+          "overlay_subway"
+        ]
+      }
+    },
+    {
+      "name": "overlays/SUBWAY/code_0/SubwayHandleUseMessage",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "284",
+        "matched_code": "284",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "284",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SubwayHandleUseMessage",
+          "size": "284",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/overlay_subway_counterparts.c",
+        "progress_categories": [
+          "overlays",
+          "overlay_subway"
+        ]
+      }
+    },
+    {
+      "name": "overlays/SUBWAY/code_0/unknown_80148ED0",
+      "measures": {
+        "total_code": "2300",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "2300",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "__unrecovered_code_range_SUBWAY_80148ED0",
+          "size": "2300",
           "metadata": {},
           "address": "0"
         }
@@ -111954,17 +112067,17 @@
       "id": "overlays",
       "name": "Supported overlays",
       "measures": {
-        "fuzzy_match_percent": 44.974957,
+        "fuzzy_match_percent": 45.191006,
         "total_code": "203660",
-        "matched_code": "91596",
-        "matched_code_percent": 44.97496,
+        "matched_code": "92036",
+        "matched_code_percent": 45.191006,
         "total_data": "54464",
         "matched_data": "54464",
         "matched_data_percent": 100.0,
-        "total_functions": 472,
-        "matched_functions": 413,
-        "matched_functions_percent": 87.5,
-        "total_units": 507
+        "total_functions": 475,
+        "matched_functions": 415,
+        "matched_functions_percent": 87.36842,
+        "total_units": 510
       }
     },
     {
@@ -112206,17 +112319,17 @@
       "id": "overlay_subway",
       "name": "SUBWAY.OVL",
       "measures": {
-        "fuzzy_match_percent": 40.82946,
+        "fuzzy_match_percent": 44.762245,
         "total_code": "11188",
-        "matched_code": "4568",
-        "matched_code_percent": 40.82946,
+        "matched_code": "5008",
+        "matched_code_percent": 44.762245,
         "total_data": "1932",
         "matched_data": "1932",
         "matched_data_percent": 100.0,
-        "total_functions": 25,
-        "matched_functions": 21,
-        "matched_functions_percent": 84.0,
-        "total_units": 27
+        "total_functions": 28,
+        "matched_functions": 23,
+        "matched_functions_percent": 82.14286,
+        "total_units": 30
       }
     },
     {
