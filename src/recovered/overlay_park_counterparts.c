@@ -8,6 +8,33 @@
 #include "sf/overlay_park.h"
 
 #ifdef SF_PS1_MATCHING
+/* PARK 0x80147E2C: updates the X and Z components of the resident wind vector. */
+void ParkUpdatePhaseVector(void)
+{
+    extern uint32 D_PARK_80149D90, D_PARK_80149D94;
+    extern sint32 sf_phase_x_8012FA20, sf_phase_z_8012FA28;
+    extern sint32 sf_phase_cos(sint32 angle);
+    extern sint32 sf_phase_sin(sint32 angle);
+    sint32 modulation = sf_phase_cos((sint32)D_PARK_80149D90);
+    sint32 wave = sf_phase_sin((sint32)D_PARK_80149D94);
+    sint32 angle, sine, radius, x, z;
+    uint32 phase_y, phase_x;
+
+    angle = 512 + (wave >> 5);
+    sine = modulation + 16384;
+    radius = (wave + sine) >> 6;
+    modulation = sf_phase_cos(angle);
+    sine = sf_phase_sin(angle);
+    x = radius * modulation;
+    z = radius * sine;
+    phase_x = D_PARK_80149D90;
+    phase_y = D_PARK_80149D94;
+    D_PARK_80149D90 = phase_x + 3;
+    D_PARK_80149D94 = phase_y + 4;
+    sf_phase_x_8012FA20 = x >> 12;
+    sf_phase_z_8012FA28 = z >> 12;
+}
+
 void ParkUpdateSineOffset(void *object)
 {
     struct OffsetObject { uint8 header[26]; sint16 offset; };

@@ -440,6 +440,8 @@ Check `origin/main` and the claims folder before taking any of these.
 - Round 274 adds `MenuMoveAudioOptionCursor` (`0x8014167C–0x80141858`, audio-page callback table slot at `0x8013DD50`), 476 B of US retail MENU Code. The audio page has 11 items across two adjacent verified data blocks. Only options 4–6 address the three 120-byte slider boxes; option 7 updates stereo text. The callback preserves the 127 sentinel and the distinction between stopping the preview and unpausing sound. No MAIN Code, Data, or regional credit is claimed.
 - Round 275 adds `MenuDeleteSliderPolys` (`0x8013F670–0x8013F714`), 164 B of US retail MENU Code. The audio-page cleanup calls it for each of the three 120-byte slider boxes. It unlinks only nonzero primitive tags at offsets 0, 24, 48, and 84, matching the two line and two quad records initialized by `MenuBuildSliderBox`. No MAIN Code, Data, or regional credit is claimed.
 
+- Round 288 adds two US retail wind-vector routines, `BaseExtUpdatePhaseVector` (`0x8014A2C4–0x8014A394`, called at `0x8014A404`) and `ParkUpdatePhaseVector` (`0x80147E2C–0x80147EFC`, called at `0x80147F6C`): 416 unique overlay Code bytes. Each uses its own two already-qualified zero-initialized phase counters and the resident SDK sine/cosine, then writes only the X and Z components of the shared wind vector. Keeping the biased modulation separate from the derived radius preserves the retail argument and shift scheduling. No MAIN C, Data, or regional credit changes.
+
 ## Deferred header batch (do once, at a session end)
 
 These need shared-header edits, so they were held back from the per-round batches:

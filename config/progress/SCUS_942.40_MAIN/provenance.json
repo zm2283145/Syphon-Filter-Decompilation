@@ -1,6 +1,6 @@
 {
-  "report_sha256": "49677db7fb3026cbe35d2686d541979413fa46869fd6ba5a4ac1d0ea8bdb3c3a",
-  "source_digest": "d98616f09bc7dce664199b3ca5394b23997fb2e89712093a8f152dae15cb3916",
+  "report_sha256": "e1e6a075cc86399c5e210c448852090c87e88f994a0fb44e90dc967f1947472a",
+  "source_digest": "492d64469541ebc251632f4f6c165fa2956e0bfe69b6071d0e6fe200de44fb1e",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "52e2604b1ca8b2032ea4c8c60580eb3f341ce5e2c621fb9d7ecc86a91f0d9657",
+      "inventory_sha256": "b42b4dc47423e090fbd621f5e62705d6b5dacd2dac7ea3c5a7adccdace521285",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -8121,6 +8121,56 @@
           "header_sha256": "55f40c359d021fc597f2758cd570ffbac020e797b4afb7351c07ef11e5f0b215",
           "functions": [
             {
+              "name": "BaseExtUpdatePhaseVector",
+              "guest_name": "sf_BaseExtUpdatePhaseVector",
+              "address": "0x8014a2c4",
+              "size": 208,
+              "target_sha256": "6e58c73fc42f3cedd9629f6cac76fd9685086eb52667a9ab9b7d4d1b71e868d4",
+              "native_source": "src/recovered/overlay_baseext_counterparts.c",
+              "native_body_sha256": "5c4874ba32ebff2eef91dffbf684e626cb52829ee62ccb8c36f732a32e93fa73",
+              "guest_source": "src/xport/overlays/baseext/counterparts.c",
+              "guest_body_sha256": "ebcc27e7208c2075066ec069ab0e208a419309dd803c92e7e9cd7c5202476667",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "D_BASEEXT_8014B944",
+                  "address": "0x8014b944",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "D_BASEEXT_8014B948",
+                  "address": "0x8014b948",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_phase_x_8012FA20",
+                  "address": "0x8012fa20",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_phase_z_8012FA28",
+                  "address": "0x8012fa28",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sf_phase_cos",
+                  "address": "0x800ea474"
+                },
+                {
+                  "name": "sf_phase_sin",
+                  "address": "0x800ea3a4"
+                }
+              ]
+            },
+            {
               "name": "BaseextProcessObjects",
               "guest_name": "sf_BaseextProcessObjects",
               "address": "0x801477e4",
@@ -13537,6 +13587,56 @@
           "header": "include/sf/overlay_park.h",
           "header_sha256": "83d3f1e50f2c389c0bfbb973780950bdf2b74c2b08b487358b3cfe633d88b1c2",
           "functions": [
+            {
+              "name": "ParkUpdatePhaseVector",
+              "guest_name": "sf_ParkUpdatePhaseVector",
+              "address": "0x80147e2c",
+              "size": 208,
+              "target_sha256": "1cfe043df44e47a4ef00289422882e0a3e9f21905a272845ee35a81fbae52930",
+              "native_source": "src/recovered/overlay_park_counterparts.c",
+              "native_body_sha256": "872033d9a676e20eab92de2379b91698a31a5d594c61355c13e3e32cca846443",
+              "guest_source": "src/xport/overlays/park/counterparts.c",
+              "guest_body_sha256": "8854e8e1937b67cf402ad3c0d4ba3729c91d97bdcd83d400d44bd6c050fc8668",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "D_PARK_80149D90",
+                  "address": "0x80149d90",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "D_PARK_80149D94",
+                  "address": "0x80149d94",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_phase_x_8012FA20",
+                  "address": "0x8012fa20",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_phase_z_8012FA28",
+                  "address": "0x8012fa28",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sf_phase_cos",
+                  "address": "0x800ea474"
+                },
+                {
+                  "name": "sf_phase_sin",
+                  "address": "0x800ea3a4"
+                }
+              ]
+            },
             {
               "name": "ParkUpdateSineOffset",
               "guest_name": "sf_ParkUpdateSineOffset",
@@ -22759,6 +22859,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "84c45b62845bcf40a0f86084a8a3e814e1e9fa17f9f15b896bae51c24ae9c755"
+    "compiler_ledger_sha256": "1e795dfb49800c6fd15b10003606fc18b80850547c49b7bafc05bcede1d4542e"
   }
 }

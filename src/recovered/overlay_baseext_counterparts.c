@@ -8,6 +8,33 @@
 #include "sf/overlay_baseext.h"
 
 #ifdef SF_PS1_MATCHING
+/* BASEEXT 0x8014A2C4: updates the X and Z components of the resident wind vector. */
+void BaseExtUpdatePhaseVector(void)
+{
+    extern uint32 D_BASEEXT_8014B944, D_BASEEXT_8014B948;
+    extern sint32 sf_phase_x_8012FA20, sf_phase_z_8012FA28;
+    extern sint32 sf_phase_cos(sint32 angle);
+    extern sint32 sf_phase_sin(sint32 angle);
+    sint32 modulation = sf_phase_cos((sint32)D_BASEEXT_8014B944);
+    sint32 wave = sf_phase_sin((sint32)D_BASEEXT_8014B948);
+    sint32 angle, sine, radius, x, z;
+    uint32 phase_y, phase_x;
+
+    angle = 512 + (wave >> 5);
+    sine = modulation + 16384;
+    radius = (wave + sine) >> 6;
+    modulation = sf_phase_cos(angle);
+    sine = sf_phase_sin(angle);
+    x = radius * modulation;
+    z = radius * sine;
+    phase_x = D_BASEEXT_8014B944;
+    phase_y = D_BASEEXT_8014B948;
+    D_BASEEXT_8014B944 = phase_x + 3;
+    D_BASEEXT_8014B948 = phase_y + 4;
+    sf_phase_x_8012FA20 = x >> 12;
+    sf_phase_z_8012FA28 = z >> 12;
+}
+
 void BaseextProcessObjects(sint32 mode)
 {
     struct Health { uint8 pad[8]; sint16 current; };

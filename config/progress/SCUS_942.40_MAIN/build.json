@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "d98616f09bc7dce664199b3ca5394b23997fb2e89712093a8f152dae15cb3916",
+  "source_digest": "492d64469541ebc251632f4f6c165fa2956e0bfe69b6071d0e6fe200de44fb1e",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -24248,12 +24248,12 @@
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "d98616f09bc7dce664199b3ca5394b23997fb2e89712093a8f152dae15cb3916",
+    "source_digest": "492d64469541ebc251632f4f6c165fa2956e0bfe69b6071d0e6fe200de44fb1e",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "52e2604b1ca8b2032ea4c8c60580eb3f341ce5e2c621fb9d7ecc86a91f0d9657",
+      "inventory_sha256": "b42b4dc47423e090fbd621f5e62705d6b5dacd2dac7ea3c5a7adccdace521285",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -32236,6 +32236,56 @@
           "header_sha256": "55f40c359d021fc597f2758cd570ffbac020e797b4afb7351c07ef11e5f0b215",
           "functions": [
             {
+              "name": "BaseExtUpdatePhaseVector",
+              "guest_name": "sf_BaseExtUpdatePhaseVector",
+              "address": "0x8014a2c4",
+              "size": 208,
+              "target_sha256": "6e58c73fc42f3cedd9629f6cac76fd9685086eb52667a9ab9b7d4d1b71e868d4",
+              "native_source": "src/recovered/overlay_baseext_counterparts.c",
+              "native_body_sha256": "5c4874ba32ebff2eef91dffbf684e626cb52829ee62ccb8c36f732a32e93fa73",
+              "guest_source": "src/xport/overlays/baseext/counterparts.c",
+              "guest_body_sha256": "ebcc27e7208c2075066ec069ab0e208a419309dd803c92e7e9cd7c5202476667",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "D_BASEEXT_8014B944",
+                  "address": "0x8014b944",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "D_BASEEXT_8014B948",
+                  "address": "0x8014b948",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_phase_x_8012FA20",
+                  "address": "0x8012fa20",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_phase_z_8012FA28",
+                  "address": "0x8012fa28",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sf_phase_cos",
+                  "address": "0x800ea474"
+                },
+                {
+                  "name": "sf_phase_sin",
+                  "address": "0x800ea3a4"
+                }
+              ]
+            },
+            {
               "name": "BaseextProcessObjects",
               "guest_name": "sf_BaseextProcessObjects",
               "address": "0x801477e4",
@@ -37652,6 +37702,56 @@
           "header": "include/sf/overlay_park.h",
           "header_sha256": "83d3f1e50f2c389c0bfbb973780950bdf2b74c2b08b487358b3cfe633d88b1c2",
           "functions": [
+            {
+              "name": "ParkUpdatePhaseVector",
+              "guest_name": "sf_ParkUpdatePhaseVector",
+              "address": "0x80147e2c",
+              "size": 208,
+              "target_sha256": "1cfe043df44e47a4ef00289422882e0a3e9f21905a272845ee35a81fbae52930",
+              "native_source": "src/recovered/overlay_park_counterparts.c",
+              "native_body_sha256": "872033d9a676e20eab92de2379b91698a31a5d594c61355c13e3e32cca846443",
+              "guest_source": "src/xport/overlays/park/counterparts.c",
+              "guest_body_sha256": "8854e8e1937b67cf402ad3c0d4ba3729c91d97bdcd83d400d44bd6c050fc8668",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "D_PARK_80149D90",
+                  "address": "0x80149d90",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "D_PARK_80149D94",
+                  "address": "0x80149d94",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_phase_x_8012FA20",
+                  "address": "0x8012fa20",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_phase_z_8012FA28",
+                  "address": "0x8012fa28",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sf_phase_cos",
+                  "address": "0x800ea474"
+                },
+                {
+                  "name": "sf_phase_sin",
+                  "address": "0x800ea3a4"
+                }
+              ]
+            },
             {
               "name": "ParkUpdateSineOffset",
               "guest_name": "sf_ParkUpdateSineOffset",
@@ -56544,6 +56644,78 @@
       },
       {
         "unit": "BASEEXT",
+        "name": "BaseExtUpdatePhaseVector",
+        "address": "0x8014a2c4",
+        "size": 208,
+        "target_sha256": "6e58c73fc42f3cedd9629f6cac76fd9685086eb52667a9ab9b7d4d1b71e868d4",
+        "native": {
+          "symbol": "BaseExtUpdatePhaseVector",
+          "source": "src/recovered/overlay_baseext_counterparts.c",
+          "body_sha256": "5c4874ba32ebff2eef91dffbf684e626cb52829ee62ccb8c36f732a32e93fa73",
+          "header": "include/sf/overlay_baseext.h",
+          "header_sha256": "55f40c359d021fc597f2758cd570ffbac020e797b4afb7351c07ef11e5f0b215",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 208,
+          "compiled_sha256": "6e58c73fc42f3cedd9629f6cac76fd9685086eb52667a9ab9b7d4d1b71e868d4",
+          "exact": true,
+          "preprocessed_sha256": "319af9f5053a180a82e8a33918f87e2a49b8535bb89df8ac1dac91c2289da16d",
+          "linker_sha256": "1a3d9d0f5c627749616c5d6bc6da0de7ae184340b45e77648db518851fffe0ca",
+          "linked_artifact": "local/build/ps1/overlay-matching/BASEEXT/BaseExtUpdatePhaseVector/native/function.elf",
+          "linked_artifact_sha256": "43cffc01eaa3dd399972516aa872089722ab07371492ee29b2b5f2d60486e63b",
+          "base_artifact": "local/build/ps1/overlay-matching/BASEEXT/BaseExtUpdatePhaseVector/native/base.elf",
+          "base_artifact_sha256": "18838c5634cb9653b7c06dba51bb7d3bd5917ac41c7f08595bd274f4349b88ee"
+        },
+        "guest": {
+          "symbol": "sf_BaseExtUpdatePhaseVector",
+          "source": "src/xport/overlays/baseext/counterparts.c",
+          "body_sha256": "ebcc27e7208c2075066ec069ab0e208a419309dd803c92e7e9cd7c5202476667",
+          "header": "include/sf/overlay_baseext.h",
+          "header_sha256": "55f40c359d021fc597f2758cd570ffbac020e797b4afb7351c07ef11e5f0b215",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 208,
+          "compiled_sha256": "6e58c73fc42f3cedd9629f6cac76fd9685086eb52667a9ab9b7d4d1b71e868d4",
+          "exact": true,
+          "preprocessed_sha256": "628c180107e128f5c65cf420c85d2fc164d4f52c9c2cf3751091f79100d708a0",
+          "linker_sha256": "1a3d9d0f5c627749616c5d6bc6da0de7ae184340b45e77648db518851fffe0ca",
+          "linked_artifact": "local/build/ps1/overlay-matching/BASEEXT/BaseExtUpdatePhaseVector/guest/function.elf",
+          "linked_artifact_sha256": "a2b4562de895f9f92de7496948ab5fc91a678c10022683d6013245504b58dcc0",
+          "base_artifact": "local/build/ps1/overlay-matching/BASEEXT/BaseExtUpdatePhaseVector/guest/base.elf",
+          "base_artifact_sha256": "26eaa49fa4c4e52a2d968fa5ad033531d78b7ad2c7577f5972f8c5c80870759a"
+        },
+        "exact": true
+      },
+      {
+        "unit": "BASEEXT",
         "name": "BaseextProcessObjects",
         "address": "0x801477e4",
         "size": 556,
@@ -63883,6 +64055,78 @@
           "linked_artifact_sha256": "dc0cc41dad0483a5b8c325e260979228ba2f572a46ca40ae531d95fb89160bbc",
           "base_artifact": "local/build/ps1/overlay-matching/MUSEUM/MuseumNoOp/guest/base.elf",
           "base_artifact_sha256": "6ce112f8dd4a663cc1baed422eecf81c6175e2a902d9eb94a99efe78b2635372"
+        },
+        "exact": true
+      },
+      {
+        "unit": "PARK",
+        "name": "ParkUpdatePhaseVector",
+        "address": "0x80147e2c",
+        "size": 208,
+        "target_sha256": "1cfe043df44e47a4ef00289422882e0a3e9f21905a272845ee35a81fbae52930",
+        "native": {
+          "symbol": "ParkUpdatePhaseVector",
+          "source": "src/recovered/overlay_park_counterparts.c",
+          "body_sha256": "872033d9a676e20eab92de2379b91698a31a5d594c61355c13e3e32cca846443",
+          "header": "include/sf/overlay_park.h",
+          "header_sha256": "83d3f1e50f2c389c0bfbb973780950bdf2b74c2b08b487358b3cfe633d88b1c2",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 208,
+          "compiled_sha256": "1cfe043df44e47a4ef00289422882e0a3e9f21905a272845ee35a81fbae52930",
+          "exact": true,
+          "preprocessed_sha256": "2fdeaa9e5235c37ae6ff68f8b2fe7cf5a4cffaf72f0e31385f3897652c00860f",
+          "linker_sha256": "e6118daf61557ab42e09ca2606f740585b19fe9c8b3875b0fc58208d13bb3053",
+          "linked_artifact": "local/build/ps1/overlay-matching/PARK/ParkUpdatePhaseVector/native/function.elf",
+          "linked_artifact_sha256": "2a83427adaccb0858bd962f46eacf04fb1218211d1b8e3113052c79db92d17be",
+          "base_artifact": "local/build/ps1/overlay-matching/PARK/ParkUpdatePhaseVector/native/base.elf",
+          "base_artifact_sha256": "a7e430ce45f30ef7b4760686ae269f1270e74522e7a7b5e4153e09a299459871"
+        },
+        "guest": {
+          "symbol": "sf_ParkUpdatePhaseVector",
+          "source": "src/xport/overlays/park/counterparts.c",
+          "body_sha256": "8854e8e1937b67cf402ad3c0d4ba3729c91d97bdcd83d400d44bd6c050fc8668",
+          "header": "include/sf/overlay_park.h",
+          "header_sha256": "83d3f1e50f2c389c0bfbb973780950bdf2b74c2b08b487358b3cfe633d88b1c2",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 208,
+          "compiled_sha256": "1cfe043df44e47a4ef00289422882e0a3e9f21905a272845ee35a81fbae52930",
+          "exact": true,
+          "preprocessed_sha256": "e25a6d1a1f9821885b03b89321baea4563b799ebbc175aefe73b9d4e62ef32ea",
+          "linker_sha256": "e6118daf61557ab42e09ca2606f740585b19fe9c8b3875b0fc58208d13bb3053",
+          "linked_artifact": "local/build/ps1/overlay-matching/PARK/ParkUpdatePhaseVector/guest/function.elf",
+          "linked_artifact_sha256": "6f08de5bebe21e0e56341f6edeffe00feef1ecabc432808b9170438491823081",
+          "base_artifact": "local/build/ps1/overlay-matching/PARK/ParkUpdatePhaseVector/guest/base.elf",
+          "base_artifact_sha256": "b6d43d965c73e04478a89ba46a697faeee682db0f5c90857587a28e6bfaff642"
         },
         "exact": true
       },
