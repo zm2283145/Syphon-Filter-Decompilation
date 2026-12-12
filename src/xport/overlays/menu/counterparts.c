@@ -1027,6 +1027,51 @@ sint32 sf_MenuAdjustAudioOption(sint32 delta)
 }
 
 /* MENU 0x801419F4; authored name; prototype func_8013B780 (volume change for the sound page). */
+void sf_MenuSetListCursor(sint32 cursor)
+{
+    extern sint32 sf_menu_item_count_80146278;
+    extern uint32 sf_menu_context_80146284;
+    extern uint16 *sf_menu_text_ids_80146280;
+    extern sint32 sf_menu_cursor_80145DA4;
+    extern void MenuSetScaledFrameBounds(sint32 left, sint32 top, sint32 right, sint32 bottom);
+    extern sint16 *TextStringRect(uint16 text, sint32 all);
+    uint16 *ids;
+
+    if (sf_menu_context_80146284 < 2) {
+        MenuSetScaledFrameBounds(0, 0, 0, 0);
+    } else {
+        sint32 count;
+
+        SysPlaySong(5, 2, 0, 0);
+        count = sf_menu_item_count_80146278;
+        ids = sf_menu_text_ids_80146280;
+        if (cursor >= count)
+            cursor = 0;
+        else if (cursor < 0)
+            cursor = count - 1;
+        TextSetStringIntensity(ids[sf_menu_cursor_80145DA4], 110, 130, 200);
+        sf_menu_cursor_80145DA4 = cursor;
+        TextSetStringIntensity(ids[cursor], 180, 180, 240);
+        sf_MenuDrawFrame((uint32)(uintptr_t)TextStringRect(ids[sf_menu_cursor_80145DA4], 0));
+    }
+}
+
+void sf_MenuStartSelectedLevel(void)
+{
+    extern sint32 sf_menu_cursor_80145DA4;
+    extern void sf_MenuClose(void);
+    extern void WeaponRemove(sint32 weapon);
+    extern void sf_menu_reinit_player_at_entry(void);
+    sint32 weapon;
+
+    sf_MenuClose();
+    SysChangeLevel(sf_menu_cursor_80145DA4);
+    InterfaceSetMode(0);
+    for (weapon = 0; weapon < 26; weapon++)
+        WeaponRemove(weapon);
+    sf_menu_reinit_player_at_entry();
+}
+
 void sf_MenuVolumeChange(sint32 delta)
 {
     struct SfMoBox120 { uint8 opaque00[120]; };
