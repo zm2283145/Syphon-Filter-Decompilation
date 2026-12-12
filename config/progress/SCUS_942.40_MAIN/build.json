@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "a2cd7ce926727dedab62161a1013a7bc3bcba47017ff904197c43a4d59385c26",
+  "source_digest": "fb71fbd38773d2f3a87e47a1d4150f47919d9fe809ec7abac7a993f0f8e0a245",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -24248,12 +24248,12 @@
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "a2cd7ce926727dedab62161a1013a7bc3bcba47017ff904197c43a4d59385c26",
+    "source_digest": "fb71fbd38773d2f3a87e47a1d4150f47919d9fe809ec7abac7a993f0f8e0a245",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "d8e761ecd20c4a28c83f9bdc3d429b8423647261d30b51daba91bd702cd1dd37",
+      "inventory_sha256": "79e85f683fd4a6b405acbb945fc9af8edb9f68804bfdedbadf4afec058f4f5c1",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -32077,6 +32077,84 @@
           "header": "include/sf/overlay_baseext.h",
           "header_sha256": "55f40c359d021fc597f2758cd570ffbac020e797b4afb7351c07ef11e5f0b215",
           "functions": [
+            {
+              "name": "BaseExtInitializeSmoke",
+              "guest_name": "sf_BaseExtInitializeSmoke",
+              "address": "0x8014a424",
+              "size": 376,
+              "target_sha256": "7c46e68856445a40a1b35ce2251e4cef343625263c47117437d207692cbb25a3",
+              "native_source": "src/recovered/overlay_baseext_counterparts.c",
+              "native_body_sha256": "9c5cbe467d4b86c531c09f72a85c51c5ef1b7955cc18e5ef2b51a367e331c39c",
+              "guest_source": "src/xport/overlays/baseext/counterparts.c",
+              "guest_body_sha256": "d2464ec69857b38400820c1f614e042999ab4184a57ff6f949456f311298f0a3",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "gPlayerOffset",
+                  "address": "0x80116ab0",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "gParticleSmokeSize",
+                  "address": "0x8011697c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_smoke_gameObjectsInfo",
+                  "address": "0x80115ccc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_baseext_particle_group_80116B80",
+                  "address": "0x80116b80",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_baseext_smoke_mask_80147080",
+                  "address": "0x80147080",
+                  "size": 16,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_baseext_smoke_direction_80147090",
+                  "address": "0x80147090",
+                  "size": 16,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sf_smoke_EmitterMask",
+                  "address": "0x8004c38c"
+                },
+                {
+                  "name": "sf_smoke_Angle",
+                  "address": "0x8004c5c8"
+                },
+                {
+                  "name": "sf_smoke_LifeColor",
+                  "address": "0x8004c5f0"
+                },
+                {
+                  "name": "sf_smoke_Direction",
+                  "address": "0x8004c70c"
+                },
+                {
+                  "name": "sf_smoke_Allocate",
+                  "address": "0x8004c0e8"
+                },
+                {
+                  "name": "sf_smoke_Start",
+                  "address": "0x8004c7b0"
+                }
+              ]
+            },
             {
               "name": "BaseExtReleaseParticleGroup",
               "guest_name": "sf_BaseExtReleaseParticleGroup",
@@ -55675,6 +55753,78 @@
           "linked_artifact_sha256": "6c1cde603e365f2ceaa999f4cefa10bc7e84ee389b59ebf8e7fd5d17b132bc13",
           "base_artifact": "local/build/ps1/overlay-matching/CHOPPER/ChopperGetWord/guest/base.elf",
           "base_artifact_sha256": "9f05e1dddf5082595b5872a5dac8d053d5e9d85e8c8af17ef10b28bb28a8665d"
+        },
+        "exact": true
+      },
+      {
+        "unit": "BASEEXT",
+        "name": "BaseExtInitializeSmoke",
+        "address": "0x8014a424",
+        "size": 376,
+        "target_sha256": "7c46e68856445a40a1b35ce2251e4cef343625263c47117437d207692cbb25a3",
+        "native": {
+          "symbol": "BaseExtInitializeSmoke",
+          "source": "src/recovered/overlay_baseext_counterparts.c",
+          "body_sha256": "9c5cbe467d4b86c531c09f72a85c51c5ef1b7955cc18e5ef2b51a367e331c39c",
+          "header": "include/sf/overlay_baseext.h",
+          "header_sha256": "55f40c359d021fc597f2758cd570ffbac020e797b4afb7351c07ef11e5f0b215",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 376,
+          "compiled_sha256": "7c46e68856445a40a1b35ce2251e4cef343625263c47117437d207692cbb25a3",
+          "exact": true,
+          "preprocessed_sha256": "804c540b3cb6fca9689c34493f18bc1a26e4015d06bd64e587cc66205408b010",
+          "linker_sha256": "58242bca55fe4288ec0417f4f9cce34b82e9d191d3c0abd0a88e5864ffeef11f",
+          "linked_artifact": "local/build/ps1/overlay-matching/BASEEXT/BaseExtInitializeSmoke/native/function.elf",
+          "linked_artifact_sha256": "a7baed207890802f23987d5a694c0e51b35f49341c69194193982be8ef33cc27",
+          "base_artifact": "local/build/ps1/overlay-matching/BASEEXT/BaseExtInitializeSmoke/native/base.elf",
+          "base_artifact_sha256": "5dba5017acaab895c85b04ba69e050b3ae05ec42dacaab56fb34854299a9ec7d"
+        },
+        "guest": {
+          "symbol": "sf_BaseExtInitializeSmoke",
+          "source": "src/xport/overlays/baseext/counterparts.c",
+          "body_sha256": "d2464ec69857b38400820c1f614e042999ab4184a57ff6f949456f311298f0a3",
+          "header": "include/sf/overlay_baseext.h",
+          "header_sha256": "55f40c359d021fc597f2758cd570ffbac020e797b4afb7351c07ef11e5f0b215",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 376,
+          "compiled_sha256": "7c46e68856445a40a1b35ce2251e4cef343625263c47117437d207692cbb25a3",
+          "exact": true,
+          "preprocessed_sha256": "2a72951a2525c91e1216393c603fb4c0ab8942ee2964a502bda0758a0a00de89",
+          "linker_sha256": "58242bca55fe4288ec0417f4f9cce34b82e9d191d3c0abd0a88e5864ffeef11f",
+          "linked_artifact": "local/build/ps1/overlay-matching/BASEEXT/BaseExtInitializeSmoke/guest/function.elf",
+          "linked_artifact_sha256": "bc633b7de665161222306a6847db0f48c79fe659792a03b651de52023433089c",
+          "base_artifact": "local/build/ps1/overlay-matching/BASEEXT/BaseExtInitializeSmoke/guest/base.elf",
+          "base_artifact_sha256": "9b504978cc0c5a4c76cb31fe129c1bbdd29ab89c40730d6c7e67e4a7b699d5a9"
         },
         "exact": true
       },

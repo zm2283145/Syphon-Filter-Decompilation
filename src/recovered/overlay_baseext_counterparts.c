@@ -8,6 +8,56 @@
 #include "sf/overlay_baseext.h"
 
 #ifdef SF_PS1_MATCHING
+void BaseExtInitializeSmoke(void)
+{
+    struct SfBeVec { sint32 x, y, z, pad; };
+    struct SfBeMove { struct SfBeVec position; };
+    struct SfBeRuntime { uint8 pad[12]; struct SfBeMove *move; };
+    struct SfBeObject { uint8 pad[52]; struct SfBeRuntime *runtime; uint8 tail[20]; };
+    struct SfBeGroup {
+        uint8 pad[26];
+        sint16 gravity, floor;
+        uint8 gap[5], size, tail[8];
+        sint32 renderMode, extra;
+    };
+    extern sint32 gPlayerOffset, gParticleSmokeSize;
+    extern struct SfBeObject *sf_smoke_gameObjectsInfo;
+    extern void *sf_baseext_particle_group_80116B80;
+    extern const struct SfBeVec sf_baseext_smoke_mask_80147080;
+    extern const struct SfBeVec sf_baseext_smoke_direction_80147090;
+    extern void sf_smoke_EmitterMask(struct SfBeVec *origin, struct SfBeVec *mask);
+    extern void sf_smoke_Angle(sint32 angle, sint32 spread, sint32 offset);
+    extern void sf_smoke_LifeColor(sint32 life, sint32 color);
+    extern void sf_smoke_Direction(struct SfBeVec *direction, sint32 spread, sint32 mode);
+    extern struct SfBeGroup *sf_smoke_Allocate(sint32 count, void *owner);
+    extern void sf_smoke_Start(struct SfBeGroup *group, sint32 count);
+    struct SfBeVec mask, origin, direction;
+    struct SfBeGroup *group;
+
+    if (sf_baseext_particle_group_80116B80)
+        return;
+    mask = sf_baseext_smoke_mask_80147080;
+    direction = sf_baseext_smoke_direction_80147090;
+    origin = sf_smoke_gameObjectsInfo[gPlayerOffset].runtime->move->position;
+    origin.y = 755;
+    gParticleSmokeSize = 512;
+    sf_smoke_EmitterMask(&origin, &mask);
+    sf_smoke_Angle(1365, 1023, 255);
+    sf_smoke_LifeColor(3, 0xFFFFFF);
+    sf_smoke_Direction(&direction, 0, 0);
+    group = sf_smoke_Allocate(80, 0);
+    if (group) {
+        group->size = 8;
+        group->gravity = -2630;
+        group->floor = 0;
+        group->renderMode = 2;
+        group->extra = 0;
+        sf_smoke_Start(group, 80);
+        group->extra = 5;
+        sf_baseext_particle_group_80116B80 = group;
+    }
+}
+
 void BaseExtReleaseParticleGroup(void)
 {
     extern void *sf_baseext_particle_group_80116B80;

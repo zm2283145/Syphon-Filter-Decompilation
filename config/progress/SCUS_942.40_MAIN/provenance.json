@@ -1,6 +1,6 @@
 {
-  "report_sha256": "038d71c8a8215cce754ec5bfd444360c7fe9f0fbad35c57267b3ea1381d077cd",
-  "source_digest": "a2cd7ce926727dedab62161a1013a7bc3bcba47017ff904197c43a4d59385c26",
+  "report_sha256": "ef345e1564586575faeca3b5505123200527db25300d9b76340d5affddcdcaeb",
+  "source_digest": "fb71fbd38773d2f3a87e47a1d4150f47919d9fe809ec7abac7a993f0f8e0a245",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "d8e761ecd20c4a28c83f9bdc3d429b8423647261d30b51daba91bd702cd1dd37",
+      "inventory_sha256": "79e85f683fd4a6b405acbb945fc9af8edb9f68804bfdedbadf4afec058f4f5c1",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -7962,6 +7962,84 @@
           "header": "include/sf/overlay_baseext.h",
           "header_sha256": "55f40c359d021fc597f2758cd570ffbac020e797b4afb7351c07ef11e5f0b215",
           "functions": [
+            {
+              "name": "BaseExtInitializeSmoke",
+              "guest_name": "sf_BaseExtInitializeSmoke",
+              "address": "0x8014a424",
+              "size": 376,
+              "target_sha256": "7c46e68856445a40a1b35ce2251e4cef343625263c47117437d207692cbb25a3",
+              "native_source": "src/recovered/overlay_baseext_counterparts.c",
+              "native_body_sha256": "9c5cbe467d4b86c531c09f72a85c51c5ef1b7955cc18e5ef2b51a367e331c39c",
+              "guest_source": "src/xport/overlays/baseext/counterparts.c",
+              "guest_body_sha256": "d2464ec69857b38400820c1f614e042999ab4184a57ff6f949456f311298f0a3",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "gPlayerOffset",
+                  "address": "0x80116ab0",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "gParticleSmokeSize",
+                  "address": "0x8011697c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_smoke_gameObjectsInfo",
+                  "address": "0x80115ccc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_baseext_particle_group_80116B80",
+                  "address": "0x80116b80",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_baseext_smoke_mask_80147080",
+                  "address": "0x80147080",
+                  "size": 16,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_baseext_smoke_direction_80147090",
+                  "address": "0x80147090",
+                  "size": 16,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sf_smoke_EmitterMask",
+                  "address": "0x8004c38c"
+                },
+                {
+                  "name": "sf_smoke_Angle",
+                  "address": "0x8004c5c8"
+                },
+                {
+                  "name": "sf_smoke_LifeColor",
+                  "address": "0x8004c5f0"
+                },
+                {
+                  "name": "sf_smoke_Direction",
+                  "address": "0x8004c70c"
+                },
+                {
+                  "name": "sf_smoke_Allocate",
+                  "address": "0x8004c0e8"
+                },
+                {
+                  "name": "sf_smoke_Start",
+                  "address": "0x8004c7b0"
+                }
+              ]
+            },
             {
               "name": "BaseExtReleaseParticleGroup",
               "guest_name": "sf_BaseExtReleaseParticleGroup",
@@ -22183,6 +22261,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "26ed24c564f49cccb5779372f354b9939279a9ff2a2eafe92e9dfa3ca7fa3e14"
+    "compiler_ledger_sha256": "74ceffde2eca25a68137a42bbc0cca85f764fc93c70d082eb977bc07ccf00cf7"
   }
 }
