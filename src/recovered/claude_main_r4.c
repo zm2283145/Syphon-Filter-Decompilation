@@ -1077,9 +1077,9 @@ void sub_80082724(void)
 }
 #endif
 
-/* 0x80027C54: PlayerReinit (prototype MAP name; UnfilteredSyphon player.c). Restores the player's health 150 and armour 600, re-adds the start weapons (pistol ammo x3, weapon 13, taser 99, weapon 21; weapon 18 from level 15 on), re-inits the CAS, selects and re-attaches the pistol, updates the weapon icon (sub_80040294) and, unless SfByte_80116AF0 is set, preserves the player state (sub_80092590). Retail takes the player object as its argument for the health record. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching; host builds keep their existing stand-in, if any. */
+/* 0x80027C4C: PlayerReinit (prototype MAP name; UnfilteredSyphon player.c). Restores the player's health 150 and armour 600, re-adds the start weapons (pistol ammo x3, weapon 13, taser 99, weapon 21; weapon 18 from level 15 on), re-inits the CAS, selects and re-attaches the pistol, updates the weapon icon (sub_80040294) and, unless SfByte_80116AF0 is set, preserves the player state (sub_80092590). Retail loads gObjPlayer before the stack prologue. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching; host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING
-void PlayerReinit(uint8_t *player)
+void PlayerReinit(void)
 {
     typedef struct SfPrHealth {
         uint8_t pad00[6];
@@ -1105,8 +1105,8 @@ void PlayerReinit(uint8_t *player)
     extern void sub_80040294(void);
     extern void sub_80092590(void);
 
-    ((SfPrObj *)player)->healthInfo->health = 150;
-    ((SfPrObj *)player)->healthInfo->armor = 600;
+    ((SfPrObj *)gObjPlayer)->healthInfo->health = 150;
+    ((SfPrObj *)gObjPlayer)->healthInfo->armor = 600;
     WeaponAdd(1, sfPrWeapons[1].startAmmo * 3);
     WeaponAdd(13, sfPrWeapons[13].startAmmo);
     WeaponAdd(14, 99);

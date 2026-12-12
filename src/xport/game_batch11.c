@@ -241,7 +241,7 @@ BOOL sub_8003D100(void)
 
 sint32 sub_80034C30(sint32 entity_index)
 {
-    FUNCTION_MARKER(0x80034C30u, "SCUS_942.40");
+    /* Host continuation. GameSysJoystick loads the object ID before setting up the stack. */
     uint32 result = r_u32(SF_ADDR_gameObjectsInfo) + 76u * (uint32)entity_index;
     uint32 actor = r_u32(result + 52u);
     uint32 pad, record, cursor, index, offset, count, delay, old;

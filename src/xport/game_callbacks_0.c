@@ -153,7 +153,7 @@ sint32 sf_PlayerShootCASAnimCB(uint32 a1);
 void sub_80025DFC(sint32 a1, sint32 a2, sint32 a3);
 sint32 sf_PlayerChangeSniperWpnCAS(sint16 identity);
 sint32 sub_80027AB8(sint16 a1, sint32 a2);
-void sub_80027C4C(void);
+void sf_PlayerReinit(void);
 sint32 sub_80027C54(sint32 a1);
 sint32 sf_PlayerConfirmOrders(void);
 sint32 sub_80027DCC(void);
@@ -861,7 +861,7 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         *result = (uint32)sub_80027AB8((sint16)args[0], (sint32)args[1]);
         return 1;
     case 0x80027C4Cu:
-        sub_80027C4C(); *result = 0;
+        sf_PlayerReinit(); *result = 0;
         return 1;
     case 0x80027C54u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);

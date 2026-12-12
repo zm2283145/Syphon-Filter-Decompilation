@@ -232,6 +232,25 @@ def test_multiple_elf_symbols_preserve_unmatched_entry_offsets(tmp_path):
         write_text_elf(path, code, 0x8001000c, functions=[('First', 0, 12), ('Second', 8, 8)])
 
 
+def test_dispatch_loads_and_stack_prologues_share_one_entry():
+    config = json.loads((ROOT / 'config/ps1_matching.json').read_text())
+    entries = imported_entries(ROOT, 0x80027C4C, 0x80066D74)
+    spans = function_spans(config)
+    for start, end, name in [
+        (0x80027C4C, 0x80027D3C, 'PlayerReinit'),
+        (0x80034C28, 0x8003545C, 'GameSysJoystick'),
+        (0x80055F5C, 0x8005653C, 'ParticleUpdate'),
+        (0x80066B08, 0x80066D74, 'NPCCopKilledWashington'),
+    ]:
+        assert [a for a in entries if start <= a < end] == [start]
+        assert entries[start]['names'] == {name}
+        actual = [row for row in spans if start <= row['address'] < end]
+        assert [(r['name'], r['address'], r['size']) for r in actual] == [(name, start, end - start)]
+    flag = next(g for g in config['global_symbols'] if g['name'] == 'particleBreathFlag')
+    assert int(flag['address'], 16) == int(config['global_pointer'], 16) + 0xE34
+    assert flag['access_width'] == 2
+
+
 def test_inventory_deduplicates_entries_and_excludes_overlays_and_comments(tmp_path):
     folder = tmp_path / 'src/xport'
     folder.mkdir(parents=True)

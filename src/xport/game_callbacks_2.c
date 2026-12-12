@@ -65,7 +65,7 @@ sint32 sub_8005554C(sint32 a1);
 sint32 sf_ParticleUpdateTracer(sint32 a1);
 uint32 sub_80055D14(uint32 a1);
 sint32 sub_80055D90(void);
-sint32 sub_80055F5C(void);
+sint32 sf_ParticleUpdate(void);
 sint32 sub_80055F60(uint32 entry_flag);
 sint32 sf_NPCInitData(void);
 sint32 sub_80056588(void);
@@ -148,6 +148,7 @@ sint32 sub_80065978(uint32 object);
 sint32 sub_800659B8(sint32 a1);
 uint32 sub_80065FA0(sint32 identity);
 uint32 sub_80066848(sint16 identity);
+void sf_NPCCopKilledWashington(sint16 id, sint16 by, sint32 ref, sint32 objective, sint32 objective2);
 void sub_80066B10(sint32 identity, sint16 partner, sint32 entity_index, sint32 first_flag, sint16 second_flag, sint32 selector);
 sint32 sub_80066D74(sint32 a1);
 sint32 sf_NPCCombatModeCallback(sint32 a1);
@@ -481,7 +482,7 @@ sint32 sf_callbacks_page_2(uint32 target, uint32 argc, const uint32 *args, uint3
         *result = (uint32)sub_80055D90();
         return 1;
     case 0x80055F5Cu:
-        *result = (uint32)sub_80055F5C();
+        *result = (uint32)sf_ParticleUpdate();
         return 1;
     case 0x80055F60u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
@@ -783,6 +784,12 @@ sint32 sf_callbacks_page_2(uint32 target, uint32 argc, const uint32 *args, uint3
     case 0x80066848u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
         *result = (uint32)sub_80066848((sint16)args[0]);
+        return 1;
+    case 0x80066B08u:
+        if (argc < 5u) sf_callback_arity_error(target, 5u, argc);
+        sf_NPCCopKilledWashington((sint16)args[0], (sint16)args[1], (sint32)args[2],
+                                  (sint32)args[3], (sint32)args[4]);
+        *result = 0;
         return 1;
     case 0x80066B10u:
         if (argc < 6u) sf_callback_arity_error(target, 6u, argc);

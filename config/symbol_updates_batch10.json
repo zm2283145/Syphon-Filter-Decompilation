@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "scope": "Three US adapters named from the November 1998 SIPHON.MAP. Host signatures are preserved. No matching credit from renaming.",
+  "renamed_unique_addresses": 3,
+  "renamed_definition_count": 3,
+  "function_definitions_preserved": true,
+  "entries": [
+    {
+      "old_name": "sub_80034C28",
+      "new_name": "sf_GameSysJoystick",
+      "original_symbol": "GameSysJoystick",
+      "retail_address": "0x80034c28",
+      "prototype_address": "0x80035978",
+      "origin_files": [
+        "game_batch66.c"
+      ],
+      "identity_evidence": "Dispatch slot 4 at 0x80102B28 agrees with 0x800FCB68 in the prototype. Both begin with the joystick object ID load. Controller read, movie stop, order confirmation and state push calls agree in order. Both return immediately before GameSysJoystickSetMode.",
+      "source_reference": "MrSapps/UnfilteredSyphon 8950f27 src/main/joystick.c",
+      "implementation_status": "Existing host adapter. The MAP establishes the function name only."
+    },
+    {
+      "old_name": "sub_80055F5C",
+      "new_name": "sf_ParticleUpdate",
+      "original_symbol": "ParticleUpdate",
+      "retail_address": "0x80055f5c",
+      "prototype_address": "0x80057a90",
+      "origin_files": [
+        "game_batch13.c"
+      ],
+      "identity_evidence": "Dispatch slot 16 at 0x80102BB8 agrees with 0x800FCBF8 in the prototype. Both entries read particleBreathFlag before stack setup. The complete US function matches independently from 0x80055F5C to 0x8005653C.",
+      "source_reference": "MrSapps/UnfilteredSyphon 8950f27 src/main/particle.c",
+      "implementation_status": "Existing host adapter. The MAP establishes the function name only."
+    },
+    {
+      "old_name": "sub_80027C4C",
+      "new_name": "sf_PlayerReinit",
+      "original_symbol": "PlayerReinit",
+      "retail_address": "0x80027c4c",
+      "prototype_address": "0x80029128",
+      "origin_files": [
+        "game_batch146.c"
+      ],
+      "identity_evidence": "MENU and INIT call the entry that loads gObjPlayer. The prototype has the same load before stack setup. The 240-byte retail body matches independently.",
+      "source_reference": "MrSapps/UnfilteredSyphon 8950f27 src/main/player.c",
+      "implementation_status": "Existing host adapter."
+    }
+  ]
+}

@@ -205,7 +205,8 @@ extern void sf_subway2_func_80146930(void);
 #define SF_SUBWAY2_FUNC_80146930 0x80146930u
 #endif
 
-/* Call boundaries: sub_80066B08/sub_80091B9C and SUBWAY2 0x80146930 have no prototype MAP counterpart. */
+/* The five-argument MAIN call at 0x80066B08 is NPCCopKilledWashington.
+ * Its local binding keeps the narrower link value supplied here. */
 #ifdef SF_PS1_MATCHING
 extern void sub_80066B08(sint16 index, sint16 other, sint16 link, sint32 d, sint32 e);
 extern void sub_80091B9C(sint32 a, sint32 b, sint32 c);

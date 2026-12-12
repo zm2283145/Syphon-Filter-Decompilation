@@ -143,7 +143,7 @@ sint32 sub_8008005C(void)
 
 sint32 sub_80027C54(sint32 a1)
 {
-    FUNCTION_MARKER(0x80027C54u, "SCUS_942.40");
+    /* Alternate host adapter after PlayerReinit has loaded gObjPlayer. */
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
     int result;
     *SF_DRAFT_PTR(_WORD, (*SF_DRAFT_PTR(_DWORD, (a1 + 24)) + 8)) = 150;

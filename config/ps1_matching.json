@@ -9903,11 +9903,12 @@
     },
     {
       "name": "NPCCopKilledWashington",
-      "address": "0x80066B10",
-      "size": 612,
-      "target_sha256": "8a895b3fcead5e1ebe71460c03690a71eaa59a9e92defb57adf973a9b31eca8d",
+      "address": "0x80066B08",
+      "size": 620,
+      "target_sha256": "1ba9fdd55709d740dd0d2d5dfca621919e9e52d34132bd38bdcda25093decbba",
       "compiler": "gcc-2.7.2-psx",
-      "assembler_flags": []
+      "assembler_flags": [],
+      "prototype": "0x800660B8"
     },
     {
       "name": "ObjectTeleportPlayer",
@@ -12396,9 +12397,9 @@
     },
     {
       "name": "PlayerReinit",
-      "address": "0x80027C54",
-      "size": 232,
-      "target_sha256": "0739cc692486b2ad80bccdbdf6645c47abc289a28586aafb793baafb3c4bcb26",
+      "address": "0x80027C4C",
+      "size": 240,
+      "target_sha256": "5194f7fc907a2eaaeb752a53e77fac3ca5084c5b9f0735c334c1b7db45571539",
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": [
         "-G8",
@@ -15453,10 +15454,10 @@
     },
     {
       "name": "ParticleUpdate",
-      "address": "0x80055F60",
-      "size": 1500,
+      "address": "0x80055F5C",
+      "size": 1504,
       "prototype": "0x80057A90",
-      "target_sha256": "26f3536683932d2ea55e54767197582b9d4d153b1fb535370ba6005270dad6a9",
+      "target_sha256": "024bb77f7b9a8655c40ae188b2e1d2d7be33b922eb8177d8b9dc5aaa9d3fe06d",
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": [
         "-G8",
@@ -16308,7 +16309,7 @@
       "assembler_flags": [
         "-G8",
         "--dont-force-G0",
-        "--absolute-externs=SfNpcObjectiveState,SfSaveGameState"
+        "--absolute-externs=gObjectives,SfSaveGameState"
       ],
       "prototype": "0x800902A4"
     },
@@ -23724,18 +23725,20 @@
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
-      "name": "SfNpcObjectiveState",
+      "name": "gObjectives",
       "address": "0x8011699C",
       "size": 4,
-      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
-      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+      "identity_evidence": "November SIPHON.MAP and corresponding NPCCopKilledWashington accesses. See MrSapps/UnfilteredSyphon 8950f27 src/main/npc.c.",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "prototype": "0x801102E0"
     },
     {
-      "name": "SfNpcInnocentKills",
+      "name": "gLevelInnocentsKilled",
       "address": "0x8011698C",
       "size": 4,
-      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)",
-      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+      "identity_evidence": "November SIPHON.MAP and corresponding NPCCopKilledWashington accesses. See MrSapps/UnfilteredSyphon 8950f27 src/main/npc.c.",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "prototype": "0x801102D0"
     },
     {
       "name": "losHitCount",

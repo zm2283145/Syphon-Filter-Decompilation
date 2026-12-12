@@ -1555,7 +1555,7 @@ sint32 sub_8014E0CC(sint32 phase)
     return (sint32)sf_draft_call(target, 1u, (uint32[]){(uint32)phase});
 }
 
-void sub_80027C4C(void)
+void sf_PlayerReinit(void)
 {
     uint32 player = r_u32(SF_ADDR_gObjPlayer);
     uint32 parameter;

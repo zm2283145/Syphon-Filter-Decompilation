@@ -209,11 +209,17 @@ void sub_8002E6F4(uint32 entity, sint16 type, sint32 source)
     sub_80015364(10u, 4u, identity, identity, 0, 0, 0, 0);
 }
 
+/* Retail reads the player ID before setting up the stack. */
+void sf_NPCCopKilledWashington(sint16 id, sint16 by, sint32 ref, sint32 objective, sint32 objective2)
+{
+    FUNCTION_MARKER(0x80066B08u, "SCUS_942.40");
+    sub_80066B10(id, by, ref, objective, (sint16)objective2, (sint32)r_u32(SF_ADDR_gPlayerOffset));
+}
+
 void sub_80066B10(sint32 identity, sint16 partner, sint32 entity_index, sint32 first_flag, sint16 second_flag, sint32 selector)
 {
     uint32 state, count, table, record, entity, type_index, types, flags, args[3];
-    FUNCTION_MARKER(0x80066B10u, "SCUS_942.40");
-    /* TODO Bind the semantic selector input at integration dispatch */
+    /* The host continuation receives the player ID read by the entry above. */
     if (partner == selector)
     {
         state = r_u32(0x8011699Cu);

@@ -1,8 +1,11 @@
 #include "symbol_addresses.h"
 #include "game_draft.h"
 
-sint32 sub_80034C28(void)
+/* Prototype GameSysJoystick at 0x80035978. See MrSapps/UnfilteredSyphon
+ * 8950f27, src/main/joystick.c. The return value belongs to the host adapter. */
+sint32 sf_GameSysJoystick(void)
 {
+    FUNCTION_MARKER(0x80034C28u, "SCUS_942.40");
     return sub_80034C30((sint32)r_u32(SF_ADDR_gCASJoystickGobjID));
 }
 

@@ -5910,7 +5910,7 @@ int32_t sub_800E154C(int32_t *vector, SfFixVector3 *unit, SfFixVector3 *along, S
 #ifdef SF_PS1_MATCHING
 void sub_80017ED8(int32_t objective, int32_t quipFrom)
 {
-    extern uint32_t *SfNpcObjectiveState;
+    extern uint32_t *gObjectives;
     extern uint32_t mLastTickAddedObjectives;
     extern uint32_t gExeTick;
     extern uint8_t gAddingObjectiveViaQuip;
@@ -5920,7 +5920,7 @@ void sub_80017ED8(int32_t objective, int32_t quipFrom)
     extern void SysExeTickQueueTimer(void *callback, int32_t ticks, int32_t data);
     extern void SfLevelContactDelayedCallback(int32_t argument);
     extern void iLevelAddingObjectiveMsgDelayed(int32_t argument);
-    uint32_t *state = SfNpcObjectiveState;
+    uint32_t *state = gObjectives;
     uint32_t bit;
     uint16_t quip;
 
@@ -11070,7 +11070,7 @@ uint8_t sub_80094668(uint32_t object, SfShadowPacket *packet, int32_t mode)
 }
 #endif
 
-/* 0x80055F60: ParticleUpdate (prototype SIPHON.MAP name ParticleUpdate at 0x80057A90 (particle.c); retail adds the overlay breath puff, the taser sniper-mode tip and the camera-height tracking). Per-frame particle manager update: clears the pending song request, triggers the player's breath puff overlay effect every 32 ticks (the retail gate tests a value it never loads, reproduced here as an uninitialised local), updates damage packets and fire lights, detonates pending grenade-launcher groups and advances in-flight ones, positions the taser tip light, refreshes the default particle floor from the player's ground height, sets up the world-to-screen transform from the active camera, runs every live group's update and draw on the scratchpad stack, plays any requested song and finally posts message 16. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80055F5C: ParticleUpdate (prototype SIPHON.MAP name ParticleUpdate at 0x80057A90 (particle.c); retail adds the overlay breath puff, the taser sniper-mode tip and the camera-height tracking). Per-frame particle manager update: clears the pending song request, triggers the player's breath puff overlay effect every 32 ticks when particleBreathFlag is set and the player is eligible, updates damage packets and fire lights, detonates pending grenade-launcher groups and advances in-flight ones, positions the taser tip light, refreshes the default particle floor from the player's ground height, sets up the world-to-screen transform from the active camera, runs every live group's update and draw on the scratchpad stack, plays any requested song and finally posts message 16. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
 void ParticleUpdate(void)
 {
@@ -11182,7 +11182,7 @@ void ParticleUpdate(void)
     extern SfPuVec SfPuTaserStart __asm__("SfTaserTipStart");
     SfPuVec pos;
     SfPuVec base;
-    int32_t breath;
+    extern int16_t particleBreathFlag;
     int32_t i;
     int32_t index;
     int32_t id;
@@ -11192,7 +11192,7 @@ void ParticleUpdate(void)
     SfPuFrame *frame;
 
     SfPuSongArg = 0;
-    if (breath && SfPuObjPlayer->health->health > 0 &&
+    if (particleBreathFlag && SfPuObjPlayer->health->health > 0 &&
         (!SfPuSniperMode || (SfPuWeapon != 12 && SfPuWeapon != 13 && SfPuWeapon != 18)) &&
         !((SfPuExeTick + SfPuPlayerOffset * 4) & 0x1F)) {
         if (SfPuSysInfo != 9) {
@@ -16265,7 +16265,7 @@ void LevelMissionFailed(int16_t reason, int32_t xa, uint8_t secondary)
     typedef struct SfMissionPlayer { uint8_t pad00[24]; SfMissionHealth *health; } SfMissionPlayer;
     typedef struct SfMissionObjectives { uint8_t pad00[20]; uint32_t secondary_failures; uint8_t pad18[8]; uint32_t primary_failures; } SfMissionObjectives;
     extern SfMissionPlayer *sfMissionPlayer __asm__("gObjPlayer");
-    extern SfMissionObjectives *sfMissionObjectives __asm__("SfNpcObjectiveState");
+    extern SfMissionObjectives *sfMissionObjectives __asm__("gObjectives");
     extern uint8_t gMissionFailed __asm__("SfByte_80116B24");
     extern uint8_t mMissionFailedMsgFlag __asm__("SfByte_80115CC8");
     extern uint16_t sfMissionLevel __asm__("gSysInfo");
@@ -16664,7 +16664,7 @@ void SaveObjectivesNTimersReinit(void *argument, int32_t *timer)
 {
     typedef struct SfReinitObjectives { uint8_t pad00[16]; uint32_t bits[6]; } SfReinitObjectives;
     typedef struct SfReinitSaved { uint8_t pad00[112]; uint32_t bits[6]; int32_t countdown, timer; } SfReinitSaved;
-    extern SfReinitObjectives *sfReinitObjectives __asm__("SfNpcObjectiveState");
+    extern SfReinitObjectives *sfReinitObjectives __asm__("gObjectives");
     extern SfReinitSaved sfReinitSaved __asm__("SfSaveGameState");
     extern void InterfaceCountdownAbort(void);
     extern void InterfaceCountdownReset(int32_t ticks);
@@ -18710,7 +18710,7 @@ void LevelObjectiveComplete(int16_t objective)
         uint32_t reported;
     } SfObjectiveStatus;
     extern SfObjectivePlayer *sfObjectivePlayer __asm__("gObjPlayer");
-    extern SfObjectiveStatus *sfObjectiveStatus __asm__("SfNpcObjectiveState");
+    extern SfObjectiveStatus *sfObjectiveStatus __asm__("gObjectives");
     extern char *sfObjectiveReminder __asm__("SfWord_801162E0");
     extern uint8_t SfByte_80116B24;
     extern uint32_t gExeTick;

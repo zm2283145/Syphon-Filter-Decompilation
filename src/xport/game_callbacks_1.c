@@ -81,7 +81,7 @@ sint32 sub_800348D0(void);
 uint32 sub_80034964(void);
 BOOL sub_800349F8(void);
 uint32 sub_80034A58(void);
-sint32 sub_80034C28(void);
+sint32 sf_GameSysJoystick(void);
 sint32 sub_80034C30(sint32 entity_index);
 void sf_JoystickActivate(void);
 void sf_JoystickDirInputDeactivate(uint32 value, sint8 flag);
@@ -509,7 +509,7 @@ sint32 sf_callbacks_page_1(uint32 target, uint32 argc, const uint32 *args, uint3
         *result = (uint32)sub_80034A58();
         return 1;
     case 0x80034C28u:
-        *result = (uint32)sub_80034C28();
+        *result = (uint32)sf_GameSysJoystick();
         return 1;
     case 0x80034C30u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);

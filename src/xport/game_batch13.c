@@ -35,7 +35,9 @@ static uint32 sf_1e8a4_snapshot(uint32 flag_offset, uint32 source_offset, uint32
     return complete;
 }
 
-sint32 sub_80055F5C(void)
+/* Prototype ParticleUpdate at 0x80057A90. See MrSapps/UnfilteredSyphon
+ * 8950f27, src/main/particle.c. Keep the host adapter's return convention. */
+sint32 sf_ParticleUpdate(void)
 {
     FUNCTION_MARKER(0x80055F5Cu, "SCUS_942.40");
     return sub_80055F60((uint32)(sint32)r_s16(0x80116A9Cu));
@@ -473,7 +475,7 @@ sint32 sub_8004C7B0(sint32 a1, sint32 a2)
 
 sint32 sub_80055F60(uint32 entry_flag)
 {
-    FUNCTION_MARKER(0x80055F60u, "SCUS_942.40");
+    /* Host continuation of sf_ParticleUpdate. The retail entry loads entry_flag before the prologue. */
     uint32 base, index, object, type, transform, position[4] = {0};
     w_u32(0x801166F4u, 0);
     if (entry_flag && r_s16(r_u32(r_u32(SF_ADDR_gObjPlayer) + 24u) + 8u) > 0)

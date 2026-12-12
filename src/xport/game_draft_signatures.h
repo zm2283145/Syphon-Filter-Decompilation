@@ -1226,7 +1226,7 @@ uint32 sub_8008B668(sint16 item, uint8 flag, uint8 flag2);
 uint32 sf_strchr(uint32 string, sint32 character);
 uint32 sf_strrchr(uint32 string, sint32 character);
 uint32 sub_8006E6A8(uint32 a0, sint32 a1, sint32 a2, uint32 a3, uint32 extra0, uint32 extra1, uint32 extra2, uint32 extra3, uint32 extra4);
-sint32 sub_80034C28(void);
+sint32 sf_GameSysJoystick(void);
 sint32 sub_80091AEC(sint16 entity);
 uint32 sf_VSync(sint32 mode);
 uint32 sf_memcpy(uint32 destination, uint32 source, uint32 size);
@@ -1608,7 +1608,7 @@ sint32 sub_801537AC(void);
 void sub_80153578(void);
 uint32 sub_80093530(void);
 void sf_SaveObjectivesNTimersClear(void);
-void sub_80027C4C(void);
+void sf_PlayerReinit(void);
 
 uint32 sub_8001745C(uint32 value);
 uint32 sub_8001746C(uint32 value);
@@ -1762,6 +1762,7 @@ uint32 sf_ParticleBuildGlass(uint32 packet, uint32 start, uint32 delta, uint32 e
 uint32 sub_80070F74(uint32 entity);
 uint32 sub_80083B1C(uint32 first, uint32 second);
 uint32 sub_80017D7C(uint32 callback);
+void sf_NPCCopKilledWashington(sint16 id, sint16 by, sint32 ref, sint32 objective, sint32 objective2);
 void sub_80066B10(sint32 identity, sint16 partner, sint32 entity_index, sint32 first_flag, sint16 second_flag, sint32 selector);
 sint32 sub_800818D8(void);
 sint32 sf__LOSPointAlongAngleDirectionYXZ(sint32 request);

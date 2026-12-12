@@ -3090,35 +3090,36 @@ int32_t EGSAnimHMDCreate(void *model, int32_t animations, int32_t unused, uint8_
     return 0;
 }
 
-/* 0x80066B10: NPCCopKilledWashington (prototype MAP name). Handles a police/innocent kill on the Washington levels: the first player
+/* 0x80066B08: NPCCopKilledWashington (prototype MAP 0x800660B8).
+   See MrSapps/UnfilteredSyphon 8950f27, src/main/npc.c. Retail reads
+   gPlayerOffset before stack setup. The three callers pass objective
+   zero and a second index of zero, one or three. Handles a police/innocent kill on the Washington levels: the first player
    kill of an innocent fails the objective, and NPC kills of model-46 targets
    trigger the second objective message. */
 void NPCCopKilledWashington(int16_t id, int16_t by, int32_t ref, int32_t objective, int32_t objective2)
 {
-    extern uint32_t *SfNpcObjectiveState;
-    extern int32_t SfNpcInnocentKills;
+    extern uint32_t *gObjectives;
+    extern int32_t gLevelInnocentsKilled;
     extern uint32_t gameObjectsModelInfoWords[];
     extern void sub_800669F4(int16_t id, int16_t by);
     extern int32_t SysSoundIsXAPlaying(void);
     extern void SysStopXA(void);
     extern void sub_80017970(int16_t objective, int32_t message, int32_t mode);
-#ifdef SF_PS1_MATCHING
-    /* Retail compares by against an unset register here; keep that shape. */
-    int32_t player;
-#else
+    extern int32_t gPlayerOffset;
+#ifndef SF_PS1_MATCHING
     extern SfLevelObjectRecord76 *gameObjectsInfo;
-    int32_t player = 0;
 #endif
 
-    if (by == player) {
-        if (SfNpcObjectiveState == 0 || !(SfNpcObjectiveState[8] & (1 << objective))) {
-            if (++SfNpcInnocentKills == 1) {
+
+    if (by == gPlayerOffset) {
+        if (gObjectives == 0 || !(gObjectives[8] & (1 << objective))) {
+            if (++gLevelInnocentsKilled == 1) {
                 if (ref != -1) {
                     if (!(((uint8_t *)(uintptr_t)*(uint32_t *)((uint8_t *)&gameObjectsInfo[ref] + 52))[1] & 0x80) && ref != 666
                         && *(int16_t *)((uint8_t *)(uintptr_t)gameObjectsModelInfoWords[0] + gameObjectsInfo[ref].definition_00 * 20) == 46) {
                         sub_800669F4(id, by);
-                        if (SfNpcObjectiveState != 0)
-                            SfNpcObjectiveState[5] |= 1 << objective2;
+                        if (gObjectives != 0)
+                            gObjectives[5] |= 1 << objective2;
                     }
                 }
                 if ((uint8_t)SysSoundIsXAPlaying())
@@ -3129,7 +3130,7 @@ void NPCCopKilledWashington(int16_t id, int16_t by, int32_t ref, int32_t objecti
     } else if (ref != -1) {
         if (!(((uint8_t *)(uintptr_t)*(uint32_t *)((uint8_t *)&gameObjectsInfo[ref] + 52))[1] & 0x80) && ref != 666
             && *(int16_t *)((uint8_t *)(uintptr_t)gameObjectsModelInfoWords[0] + gameObjectsInfo[ref].definition_00 * 20) == 46
-            && (SfNpcObjectiveState == 0 || !(SfNpcObjectiveState[5] & (1 << objective2)))) {
+            && (gObjectives == 0 || !(gObjectives[5] & (1 << objective2)))) {
             if ((uint8_t)SysSoundIsXAPlaying())
                 SysStopXA();
             sub_800669F4(id, by);

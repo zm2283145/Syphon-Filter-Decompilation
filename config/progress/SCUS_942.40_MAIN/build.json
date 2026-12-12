@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "c54048785aded5241839bb6c9c788c23a41a14771b35edcbeaf86b6092de05a4",
+  "source_digest": "a7a06012caae9bcf53d5dab5b83e5c71c20fc31ccf13ac801af472719c002eca",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -14687,10 +14687,10 @@
       "compiler": "gcc-2.7.2-psx",
       "compiler_extra_flags": [],
       "assembler_flags": [],
-      "address": "0x80066B10",
-      "target_size": 612,
-      "compiled_size": 612,
-      "compiled_sha256": "8a895b3fcead5e1ebe71460c03690a71eaa59a9e92defb57adf973a9b31eca8d",
+      "address": "0x80066B08",
+      "target_size": 620,
+      "compiled_size": 620,
+      "compiled_sha256": "1ba9fdd55709d740dd0d2d5dfca621919e9e52d34132bd38bdcda25093decbba",
       "exact": true
     },
     {
@@ -18087,10 +18087,10 @@
         "--dont-force-G0",
         "--absolute-externs=gObjPlayer,gSysInfo,SfByte_80116AF0"
       ],
-      "address": "0x80027C54",
-      "target_size": 232,
-      "compiled_size": 232,
-      "compiled_sha256": "0739cc692486b2ad80bccdbdf6645c47abc289a28586aafb793baafb3c4bcb26",
+      "address": "0x80027C4C",
+      "target_size": 240,
+      "compiled_size": 240,
+      "compiled_sha256": "5194f7fc907a2eaaeb752a53e77fac3ca5084c5b9f0735c334c1b7db45571539",
       "exact": true
     },
     {
@@ -21962,10 +21962,10 @@
         "--absolute-la",
         "--absolute-externs=gObjPlayer,gSniperMode,gCurrentWeapon,gPlayerOffset,gExeTick,gSysInfo,gameObjectsInfo,gSniperCam,gCamera"
       ],
-      "address": "0x80055F60",
-      "target_size": 1500,
-      "compiled_size": 1500,
-      "compiled_sha256": "26f3536683932d2ea55e54767197582b9d4d153b1fb535370ba6005270dad6a9",
+      "address": "0x80055F5C",
+      "target_size": 1504,
+      "compiled_size": 1504,
+      "compiled_sha256": "024bb77f7b9a8655c40ae188b2e1d2d7be33b922eb8177d8b9dc5aaa9d3fe06d",
       "exact": true
     },
     {
@@ -23032,7 +23032,7 @@
       "assembler_flags": [
         "-G8",
         "--dont-force-G0",
-        "--absolute-externs=SfNpcObjectiveState,SfSaveGameState"
+        "--absolute-externs=gObjectives,SfSaveGameState"
       ],
       "address": "0x80092308",
       "target_size": 224,
@@ -24260,12 +24260,12 @@
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "c54048785aded5241839bb6c9c788c23a41a14771b35edcbeaf86b6092de05a4",
+    "source_digest": "a7a06012caae9bcf53d5dab5b83e5c71c20fc31ccf13ac801af472719c002eca",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "a4ed8e21caa06a8b279f1376366612491ec3c797d16943c1a7e4050c116383df",
+      "inventory_sha256": "d4f571d5b9c9eda8336d81dcfa6b8bfd4bb56af2f2569fc439445dacae178c12",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -26777,7 +26777,7 @@
           "file_sha256": "1f5f4fc950f8b6cf1868bca0fb69488228131055effc7dc5eb64aead37d3ff33",
           "load_address": "0x80146630",
           "header": "include/sf/overlay_subway2.h",
-          "header_sha256": "4dc856e6e6b3c01425d760b82f5058343b6f3886e6c265e25c2b843ea904a791",
+          "header_sha256": "620c8f5a66098365a85a555f384add7e6d5d160274a49a168e2ea664aecdfcb3",
           "functions": [
             {
               "name": "Subway2BombDamaged",
@@ -50139,7 +50139,7 @@
           "source": "src/recovered/overlay_subway2.c",
           "body_sha256": "9084ae4d5f674e07780383eff07be65187fbf47f44d178bace959dce25e9bce1",
           "header": "include/sf/overlay_subway2.h",
-          "header_sha256": "4dc856e6e6b3c01425d760b82f5058343b6f3886e6c265e25c2b843ea904a791",
+          "header_sha256": "620c8f5a66098365a85a555f384add7e6d5d160274a49a168e2ea664aecdfcb3",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -50171,7 +50171,7 @@
           "source": "src/xport/overlays/subway2/leaves.c",
           "body_sha256": "df53e8006c048aaa7ec3170b2a27eaf39b29c007f394171b14346cb2d89e13b5",
           "header": "include/sf/overlay_subway2.h",
-          "header_sha256": "4dc856e6e6b3c01425d760b82f5058343b6f3886e6c265e25c2b843ea904a791",
+          "header_sha256": "620c8f5a66098365a85a555f384add7e6d5d160274a49a168e2ea664aecdfcb3",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -50211,7 +50211,7 @@
           "source": "src/recovered/overlay_subway2.c",
           "body_sha256": "75011e5e7e7179d0869ccd686ed4678f299adcba25748a52016db79bcebb8d44",
           "header": "include/sf/overlay_subway2.h",
-          "header_sha256": "4dc856e6e6b3c01425d760b82f5058343b6f3886e6c265e25c2b843ea904a791",
+          "header_sha256": "620c8f5a66098365a85a555f384add7e6d5d160274a49a168e2ea664aecdfcb3",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -50243,7 +50243,7 @@
           "source": "src/xport/overlays/subway2/leaves.c",
           "body_sha256": "551c3f809b5adae6f3360d56cc360653b3239961745b0acdb43447076488033d",
           "header": "include/sf/overlay_subway2.h",
-          "header_sha256": "4dc856e6e6b3c01425d760b82f5058343b6f3886e6c265e25c2b843ea904a791",
+          "header_sha256": "620c8f5a66098365a85a555f384add7e6d5d160274a49a168e2ea664aecdfcb3",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -50283,7 +50283,7 @@
           "source": "src/recovered/overlay_subway2.c",
           "body_sha256": "81de1c51a8bb11d49b88ff5a5ba317f664600c99d6b00665c9b28655de84e254",
           "header": "include/sf/overlay_subway2.h",
-          "header_sha256": "4dc856e6e6b3c01425d760b82f5058343b6f3886e6c265e25c2b843ea904a791",
+          "header_sha256": "620c8f5a66098365a85a555f384add7e6d5d160274a49a168e2ea664aecdfcb3",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -50315,7 +50315,7 @@
           "source": "src/xport/overlays/subway2/leaves.c",
           "body_sha256": "fd4438ac3693016a7e41a1b651591cbe6cbc0455d405ab4dfac939dbf92ebde6",
           "header": "include/sf/overlay_subway2.h",
-          "header_sha256": "4dc856e6e6b3c01425d760b82f5058343b6f3886e6c265e25c2b843ea904a791",
+          "header_sha256": "620c8f5a66098365a85a555f384add7e6d5d160274a49a168e2ea664aecdfcb3",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -50355,7 +50355,7 @@
           "source": "src/recovered/overlay_subway2.c",
           "body_sha256": "862cb3b42658d90a4b647872c78d86b31c757e7adac4ee9a544d065abbb493e4",
           "header": "include/sf/overlay_subway2.h",
-          "header_sha256": "4dc856e6e6b3c01425d760b82f5058343b6f3886e6c265e25c2b843ea904a791",
+          "header_sha256": "620c8f5a66098365a85a555f384add7e6d5d160274a49a168e2ea664aecdfcb3",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -50387,7 +50387,7 @@
           "source": "src/xport/overlays/subway2/leaves.c",
           "body_sha256": "e81071f2818b6a73ac28e9476c73c44d8e0403c97826ac7dcd84d762389d1285",
           "header": "include/sf/overlay_subway2.h",
-          "header_sha256": "4dc856e6e6b3c01425d760b82f5058343b6f3886e6c265e25c2b843ea904a791",
+          "header_sha256": "620c8f5a66098365a85a555f384add7e6d5d160274a49a168e2ea664aecdfcb3",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -50427,7 +50427,7 @@
           "source": "src/recovered/overlay_subway2_counterparts.c",
           "body_sha256": "2a79e909e608a12b2c51d347123a61763bd0804426624d52c93f3671ce5ab705",
           "header": "include/sf/overlay_subway2.h",
-          "header_sha256": "4dc856e6e6b3c01425d760b82f5058343b6f3886e6c265e25c2b843ea904a791",
+          "header_sha256": "620c8f5a66098365a85a555f384add7e6d5d160274a49a168e2ea664aecdfcb3",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -50459,7 +50459,7 @@
           "source": "src/xport/overlays/subway2/counterparts.c",
           "body_sha256": "c07e3c46c8313294a9eeda3cd154989a9c5bf985aa3d49de13c5d14e998dbb41",
           "header": "include/sf/overlay_subway2.h",
-          "header_sha256": "4dc856e6e6b3c01425d760b82f5058343b6f3886e6c265e25c2b843ea904a791",
+          "header_sha256": "620c8f5a66098365a85a555f384add7e6d5d160274a49a168e2ea664aecdfcb3",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -50499,7 +50499,7 @@
           "source": "src/recovered/overlay_subway2.c",
           "body_sha256": "f0532723c86971ea9a99f25e4194854556123a8e8bfe270a1e5dc71c72685da7",
           "header": "include/sf/overlay_subway2.h",
-          "header_sha256": "4dc856e6e6b3c01425d760b82f5058343b6f3886e6c265e25c2b843ea904a791",
+          "header_sha256": "620c8f5a66098365a85a555f384add7e6d5d160274a49a168e2ea664aecdfcb3",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -50531,7 +50531,7 @@
           "source": "src/xport/overlays/subway2/leaves.c",
           "body_sha256": "9b177095f10331202c2bc504397e2a64d3c527f1047fc1b836778220eb95ad99",
           "header": "include/sf/overlay_subway2.h",
-          "header_sha256": "4dc856e6e6b3c01425d760b82f5058343b6f3886e6c265e25c2b843ea904a791",
+          "header_sha256": "620c8f5a66098365a85a555f384add7e6d5d160274a49a168e2ea664aecdfcb3",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -50571,7 +50571,7 @@
           "source": "src/recovered/overlay_subway2.c",
           "body_sha256": "1bc43d890472ed6af774e5dd665c16261e8fbd9266eac2fed57c8466d9d84d2b",
           "header": "include/sf/overlay_subway2.h",
-          "header_sha256": "4dc856e6e6b3c01425d760b82f5058343b6f3886e6c265e25c2b843ea904a791",
+          "header_sha256": "620c8f5a66098365a85a555f384add7e6d5d160274a49a168e2ea664aecdfcb3",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -50603,7 +50603,7 @@
           "source": "src/xport/overlays/subway2/leaves.c",
           "body_sha256": "18a610ee80fa16c17ccf5271109c277dd93d6d3d366af8914bf39baa7d231841",
           "header": "include/sf/overlay_subway2.h",
-          "header_sha256": "4dc856e6e6b3c01425d760b82f5058343b6f3886e6c265e25c2b843ea904a791",
+          "header_sha256": "620c8f5a66098365a85a555f384add7e6d5d160274a49a168e2ea664aecdfcb3",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -50643,7 +50643,7 @@
           "source": "src/recovered/overlay_subway2.c",
           "body_sha256": "b27c81d21f29ce5133ca6c0ffcb371d96138b9de9a312ca58bacc2139d7966dd",
           "header": "include/sf/overlay_subway2.h",
-          "header_sha256": "4dc856e6e6b3c01425d760b82f5058343b6f3886e6c265e25c2b843ea904a791",
+          "header_sha256": "620c8f5a66098365a85a555f384add7e6d5d160274a49a168e2ea664aecdfcb3",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -50675,7 +50675,7 @@
           "source": "src/xport/overlays/subway2/leaves.c",
           "body_sha256": "b3f60d6511371bc0d74350d4c55b97aadc9845efcb6c4785ab7c14acc95773a7",
           "header": "include/sf/overlay_subway2.h",
-          "header_sha256": "4dc856e6e6b3c01425d760b82f5058343b6f3886e6c265e25c2b843ea904a791",
+          "header_sha256": "620c8f5a66098365a85a555f384add7e6d5d160274a49a168e2ea664aecdfcb3",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -50715,7 +50715,7 @@
           "source": "src/recovered/overlay_subway2_counterparts.c",
           "body_sha256": "53611a7868a0b59d7e1d894c60a78f3cb660e1e79bde73fdfea649f431531462",
           "header": "include/sf/overlay_subway2.h",
-          "header_sha256": "4dc856e6e6b3c01425d760b82f5058343b6f3886e6c265e25c2b843ea904a791",
+          "header_sha256": "620c8f5a66098365a85a555f384add7e6d5d160274a49a168e2ea664aecdfcb3",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -50747,7 +50747,7 @@
           "source": "src/xport/overlays/subway2/counterparts.c",
           "body_sha256": "8995a7c63bc15ee2c3b11f2a544c8120bcc8c2d380a57b2b7743f724a9243c57",
           "header": "include/sf/overlay_subway2.h",
-          "header_sha256": "4dc856e6e6b3c01425d760b82f5058343b6f3886e6c265e25c2b843ea904a791",
+          "header_sha256": "620c8f5a66098365a85a555f384add7e6d5d160274a49a168e2ea664aecdfcb3",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -50787,7 +50787,7 @@
           "source": "src/recovered/overlay_subway2_counterparts.c",
           "body_sha256": "004f7e89354be3785cc1bbfc9b0b97661dd67e6639d66257d4b11770cdda5f7b",
           "header": "include/sf/overlay_subway2.h",
-          "header_sha256": "4dc856e6e6b3c01425d760b82f5058343b6f3886e6c265e25c2b843ea904a791",
+          "header_sha256": "620c8f5a66098365a85a555f384add7e6d5d160274a49a168e2ea664aecdfcb3",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -50819,7 +50819,7 @@
           "source": "src/xport/overlays/subway2/counterparts.c",
           "body_sha256": "89f23398d158e3424dca1c0db482a814bad50781c2ebe325a8947f10695032ff",
           "header": "include/sf/overlay_subway2.h",
-          "header_sha256": "4dc856e6e6b3c01425d760b82f5058343b6f3886e6c265e25c2b843ea904a791",
+          "header_sha256": "620c8f5a66098365a85a555f384add7e6d5d160274a49a168e2ea664aecdfcb3",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -50859,7 +50859,7 @@
           "source": "src/recovered/overlay_subway2.c",
           "body_sha256": "90984af28377d2aa6b891ce7b2a569b52187462bb55b7ba5e5ed0598759705c9",
           "header": "include/sf/overlay_subway2.h",
-          "header_sha256": "4dc856e6e6b3c01425d760b82f5058343b6f3886e6c265e25c2b843ea904a791",
+          "header_sha256": "620c8f5a66098365a85a555f384add7e6d5d160274a49a168e2ea664aecdfcb3",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -50891,7 +50891,7 @@
           "source": "src/xport/overlays/subway2/leaves.c",
           "body_sha256": "7d8ab49f3c46dfc0b1057fe5cea17ecc85c9ab8c257f3de04169a3918b479d39",
           "header": "include/sf/overlay_subway2.h",
-          "header_sha256": "4dc856e6e6b3c01425d760b82f5058343b6f3886e6c265e25c2b843ea904a791",
+          "header_sha256": "620c8f5a66098365a85a555f384add7e6d5d160274a49a168e2ea664aecdfcb3",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -50931,7 +50931,7 @@
           "source": "src/recovered/overlay_subway2.c",
           "body_sha256": "fc10f507d3fa3f97ffa135260409d50b76c7d75a74756ed4f77e57258ae13159",
           "header": "include/sf/overlay_subway2.h",
-          "header_sha256": "4dc856e6e6b3c01425d760b82f5058343b6f3886e6c265e25c2b843ea904a791",
+          "header_sha256": "620c8f5a66098365a85a555f384add7e6d5d160274a49a168e2ea664aecdfcb3",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -50963,7 +50963,7 @@
           "source": "src/xport/overlays/subway2/leaves.c",
           "body_sha256": "30146f9f8c87f458698440943b4fd22764cdfb2a490b0c9566aaf5fe45d0cf7c",
           "header": "include/sf/overlay_subway2.h",
-          "header_sha256": "4dc856e6e6b3c01425d760b82f5058343b6f3886e6c265e25c2b843ea904a791",
+          "header_sha256": "620c8f5a66098365a85a555f384add7e6d5d160274a49a168e2ea664aecdfcb3",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
