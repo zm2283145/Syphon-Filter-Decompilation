@@ -696,6 +696,21 @@ void MenuResetState(void)
     sf_menu_open_tick_8014628C = gSystemTick;
 }
 
+void MenuPreviewSpeech(void)
+{
+    extern void SysPlayXA(sint32 track, void *source, sint32 queue);
+    extern uint32 gSystemTick;
+    extern sint32 sf_menu_word_801464B0;
+    extern uint32 sf_menu_direction_input_state_8010C3B8;
+
+    SysPauseSound(0);
+    if ((uint32)sf_menu_word_801464B0 <= gSystemTick && !(uint8)SysSoundIsXAPlaying()) {
+        SysStopSong(1, 0);
+        SysPlayXA(166, 0, 0);
+        sf_menu_word_801464B0 = (sint32)(gSystemTick + ((sf_menu_direction_input_state_8010C3B8 >> 26) & 31));
+    }
+}
+
 /* MENU 0x801419F4; authored name; prototype func_8013B780 (volume change for the sound page). */
 void MenuVolumeChange(sint32 delta)
 {

@@ -19815,6 +19815,58 @@
             ]
           },
           {
+            "name": "MenuPreviewSpeech",
+            "guest_name": "sf_MenuPreviewSpeech",
+            "address": "0x80141964",
+            "size": 144,
+            "target_sha256": "2725aa49cfc995b05b3cba66d180b36230cd699205688afb769963b91109ef12",
+            "native_source": "src/recovered/overlay_menu_counterparts.c",
+            "native_body_sha256": "126b0035b02729390c90013d50bb2955d202e2947f0975fa747ea91685c9c032",
+            "guest_source": "src/xport/overlays/menu/counterparts.c",
+            "guest_body_sha256": "63d7facd6cacac539a5910ae45a5d61e51552208155106276748c0468c9a0c2d",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "gSystemTick",
+                "address": "0x801169a4",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_menu_word_801464B0",
+                "address": "0x801464b0",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_menu_direction_input_state_8010C3B8",
+                "address": "0x8010c3b8",
+                "size": 4,
+                "access_width": 4
+              }
+            ],
+            "external_functions": [
+              {
+                "name": "SysPauseSound",
+                "address": "0x8006c12c"
+              },
+              {
+                "name": "SysSoundIsXAPlaying",
+                "address": "0x8006c180"
+              },
+              {
+                "name": "SysStopSong",
+                "address": "0x8006be10"
+              },
+              {
+                "name": "SysPlayXA",
+                "address": "0x8006c620"
+              }
+            ]
+          },
+          {
             "name": "MenuVolumeChange",
             "guest_name": "sf_MenuVolumeChange",
             "address": "0x801419f4",
