@@ -27703,6 +27703,55 @@
       "size": 4,
       "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
       "evidence": "SIPHON.MAP label. LOSRotBoxV stores its ray pointer at 0x800772AC. The box-face helper loads it at 0x80077234 for the face-plane intersection call. This slot precedes the separate LOSRotBoxV entry at 0x80077278."
+    },
+    {
+      "name": "lowColor",
+      "address": "0x800D37A8",
+      "size": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "evidence": "Prototype SIPHON.MAP 0x800CDAAC. Start of an identical 84-byte display data block after jr ra and its delay slot at 0x800D37A0."
+    },
+    {
+      "name": "SfEgsEmdaStrings",
+      "address": "0x800D37AC",
+      "size": 60,
+      "sha256": "dd0b334bc5baa06eefb0a99b00dbf82058000e04267a8db265e6ffab50a3edfd",
+      "evidence": "Authored group name. Three NUL-terminated diagnostic and file strings between lowColor and gFlashlightShift, identical to prototype 0x800CDAB0."
+    },
+    {
+      "name": "gFlashlightShift",
+      "address": "0x800D37E8",
+      "size": 4,
+      "sha256": "07ff8009033955c773aa19ed65ad883cd83f896d1cf9a628f5f1a1109f85eae8",
+      "evidence": "Prototype SIPHON.MAP 0x800CDAEC. EGSDisplaySetFlashlightParameters writes the packed shifts at 0x800CC784."
+    },
+    {
+      "name": "gFlashlightIntensity",
+      "address": "0x800D37EC",
+      "size": 4,
+      "sha256": "29374cfdd45d8433713bb3252954e48841401c4ee254a651cfffd2287f5360de",
+      "evidence": "Prototype SIPHON.MAP 0x800CDAF0. EGSDisplaySetFlashlightParameters writes the clamped value at 0x800CC77C."
+    },
+    {
+      "name": "gFlashIntensity",
+      "address": "0x800D37F0",
+      "size": 4,
+      "sha256": "3f56473d402a3176f3cb8bbe1a85ae9805d876cb1a8398188774c6afc929cb8b",
+      "evidence": "Prototype SIPHON.MAP 0x800CDAF4. Stores at 0x800CC79C and 0x800CC7B0, load at 0x800D4968."
+    },
+    {
+      "name": "gAmbientLight",
+      "address": "0x800D37F4",
+      "size": 4,
+      "sha256": "f62a189bbc9901b9bfe27e2299e8edb014560cdd50c0b2095f9b2608414736b5",
+      "evidence": "Prototype SIPHON.MAP 0x800CDAF8. EGSDisplaySetAmbientLight writes the packed word at 0x800CD7FC. MENU reads its high byte at 0x801411C4."
+    },
+    {
+      "name": "gCollidePolys",
+      "address": "0x800D37F8",
+      "size": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "evidence": "Prototype SIPHON.MAP 0x800CDAFC. Last word before the display setup prologue at 0x800D37FC, aligned with prototype 0x800CDB00."
     }
   ]
 }

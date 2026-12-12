@@ -15,7 +15,7 @@ its published history is preserved.
 
 The `core` category of `SCUS_942.40_MAIN` covers the supplied retail executable's main core
 `.text`, from `0x8001457C` to `0x801028A4` exclusive (975,656 bytes), minus
-the embedded HOG archive and three writable words, leaving 817,844 code bytes. Unknown code ranges remain in this
+the embedded HOG archive and 96 bytes of inline data, leaving 817,760 code bytes. Unknown code ranges remain in this
 category's denominator. Startup before this core
 and main-executable data remain outside it. This is not whole-game completion.
 Boundary evidence and hashes are in `config/ps1_matching.json`.
@@ -124,6 +124,16 @@ the face helper reads. The 376 bytes between the slots, starting at `0x800770F8`
 are hand-written assembly. Each word has zero matched data bytes. The regional
 builds retain their own scope definitions.
 
+An additional 84 bytes at `0x800D37A8–0x800D37FC` match the prototype display
+data block at `0x800CDAAC–0x800CDB00`. The old provisional function label
+came from that exact byte match. The retail routine ends with a return and
+delay slot at `0x800D37A0` and `0x800D37A4`. Code resumes at `0x800D37FC`.
+The map identifies `lowColor`, then 60 bytes contain three terminated strings.
+Five words follow, ending with `gAmbientLight` and `gCollidePolys`. The
+flashlight and ambient setters write into this block. The inventory tracks
+all seven slots as unmatched MAIN Data. Overlay references require an exact
+slot name and extent, and call bindings exclude both Data and embedded assets.
+
 ## Main executable data and SDK categories
 
 `config/main_data.json` (registered by `main_data_inventory` in
@@ -132,7 +142,7 @@ builds retain their own scope definitions.
 * `main_data` - the retail executable's initialized data: `.rdata`
   `0x80010000`-`0x8001457C` (17,788 bytes: strings, switch tables, constants),
   `.data` `0x801028A4`-`0x80115C68` (78,788 bytes) and `.sdata`
-  `0x80115C68`-`0x80116628` (2,496 bytes), 99,072 section bytes, plus the 12 writable text-section bytes above. Boundaries come
+  `0x80115C68`-`0x80116628` (2,496 bytes), 99,072 section bytes, plus the 96 text-section bytes above. Boundaries come
   from the core code end, the startup `gp` and the range `__SN_ENTRY_POINT`
   clears, cross-checked against the prototype map's section table. `.sbss`/`.bss`
   (zero-filled) and the overlay/asset-hog area after `0x8013D630` are listed as

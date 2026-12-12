@@ -54,6 +54,28 @@ def noncode_ranges(config):
     return merged
 
 
+def main_code_ranges(config):
+    """MAIN call domains exclude both embedded assets and tracked inline Data."""
+    cursor = _int(config['text_start'])
+    spans = []
+    for first, limit in noncode_ranges(config):
+        if cursor < first:
+            spans.append((cursor, first))
+        cursor = limit
+    end = _int(config['text_end_exclusive'])
+    if cursor < end:
+        spans.append((cursor, end))
+    return spans
+
+
+def main_data_view(config, name, start, size):
+    """Inside MAIN text, require the exact name and extent of a tracked Data slot."""
+    if start + size <= _int(config['text_start']) or start >= _int(config['text_end_exclusive']):
+        return True
+    return any(row['name'] == name and _int(row['address']) == start and _int(row['size']) == size
+               for row in config.get('text_data', []))
+
+
 def core_code_size(config):
     """Main code denominator: the code scope minus assets and tracked inline data."""
     return config['text_size'] - sum(b - a for a, b in noncode_ranges(config))

@@ -72,3 +72,29 @@ def test_generic_runner_builds_complete_report_metadata_before_compiler(fixture)
 ])
 def test_bad_authentication_scope_or_context_fails_before_compiler(fixture,mutation,reason):
     with pytest.raises(ValueError,match=reason):prepare(fixture,mutation)
+
+
+def test_probe_authenticates_inline_main_data_and_rejects_calls(fixture):
+    root, m = fixture
+    path = root / 'config/ps1_matching.json'
+    core = json.loads(path.read_text())
+    core['main_data_inventory'] = 'config/main_data.json'
+    data = (root / 'analysis/retail-1.0/extracted/SCUS_942.40').read_bytes()[4:8]
+    core['text_data'] = [dict(name='Color', address='0x80010004', size=4,
+                              sha256=sha(data), evidence='authored fixture')]
+    path.write_text(json.dumps(core))
+    m['global_symbols'] = [dict(name='Color', address='0x80010004', size=4, access_width=1)]
+    request, _ = prepare(fixture)
+    assert 'PROVIDE(Color = 0x80010004)' in request['script']
+    m['global_symbols'][0]['name'] = 'Other'
+    with pytest.raises(ValueError, match='Data view'):
+        prepare(fixture)
+    m['global_symbols'] = []
+    m['external_functions'] = [dict(name='Callee', address='0x80010004', size=4, unit='MAIN',
+                                    entry_verified=True, extent_kind='whole_function', sha256=sha(data))]
+    with pytest.raises(ValueError, match='Dependency outside'):
+        prepare(fixture)
+    core['text_data'][0]['sha256'] = '0' * 64
+    path.write_text(json.dumps(core))
+    with pytest.raises(ValueError, match='Inline MAIN data'):
+        prepare(fixture)

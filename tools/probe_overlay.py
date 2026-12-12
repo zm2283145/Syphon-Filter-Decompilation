@@ -13,6 +13,7 @@ import sys
 
 ROOT=next(p for p in Path(__file__).resolve().parents if(p/'config/ps1_matching.json').is_file())
 sys.path.insert(0,str(ROOT/'tools'))
+from embedded_assets import main_code_ranges, main_data_view
 from compare_builds import exe_info
 from matching import linker_script
 from probe_matching import choose_body,parse_trials,probe,file_sha,format_report
@@ -45,7 +46,10 @@ def prepare(manifest_path,root=ROOT):
         raise ValueError('Canonical main image/startup GP mismatch')
     start,end=integer(core['text_start']),integer(core['text_end_exclusive'])
     require_hash(main['data'][start-main['load']:end-main['load']],core['text_sha256'],'Main core')
-    units={'MAIN':dict(load=main['load'],data=main['data'],sha256=main['sha256'],code=[(start,end)],path=root/'analysis/retail-1.0/extracted/SCUS_942.40')}
+    units={'MAIN':dict(load=main['load'],data=main['data'],sha256=main['sha256'],code=main_code_ranges(core),path=root/'analysis/retail-1.0/extracted/SCUS_942.40')}
+    for row in core.get('text_data', []):
+        offset = integer(row['address']) - main['load']
+        require_hash(main['data'][offset:offset + integer(row['size'])], row['sha256'], 'Inline MAIN data')
     claims=[]
     for record in m['overlay_units']:
         unit=record['id']
@@ -86,7 +90,8 @@ def prepare(manifest_path,root=ROOT):
         a=integer(symbol['address']);n=integer(symbol['size']);label=symbol['name']
         if label in names:raise ValueError('Code/data symbol collision')
         names[label]=a
-        if any(a<b and x<a+n for x,b in all_code):raise ValueError('Data view intersects qualified code')
+        if any(a < b and x < a + n for x, b in all_code) or not main_data_view(core, label, a, n):
+            raise ValueError('Data view intersects qualified code or untracked MAIN storage')
     # Reuse the existing guard in EACH disjoint domain. Do not widen a domain
     # across intervening data or another bank. Merge only validated PROVIDEs.
     assignments=[];sections=None

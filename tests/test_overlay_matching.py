@@ -451,3 +451,27 @@ def test_real_compiler_authentication_rejects_modified_cc1_without_running_it(fi
     (folder / 'cc1').write_bytes(b'changed compiler fixture')
     with pytest.raises(ValueError, match='pinned archive'):
         om._authenticate_tools(root, pins)
+
+
+def test_overlay_inline_main_data_requires_one_exact_slot(fixture):
+    root, config, manifest, _, _ = fixture
+    config['main_data_inventory'] = 'config/main_data.json'
+    config['functions'][0]['size'] = 8
+    config['text_data'] = [dict(name='Color', address='0x80010008', size=4,
+                                sha256='e' * 64, evidence='authored fixture')]
+    fn = manifest['versions']['Fixture'][0]['functions'][0]
+    slot = dict(name='Color', address='0x80010008', size=4, access_width=1)
+    fn['global_symbols'] = [slot]
+    path = root / 'config/overlay_matching.json'
+    save(path, manifest)
+    assert om.load_matching(config, root)
+    for change in (dict(size=5), dict(name='Other'), dict(address='0x80010009', size=1)):
+        fn['global_symbols'] = [dict(slot, **change)]
+        save(path, manifest)
+        with pytest.raises(ValueError, match='intersects qualified code'):
+            om.load_matching(config, root)
+    fn['global_symbols'] = []
+    fn['external_functions'] = [dict(name='Callee', address='0x80010008')]
+    save(path, manifest)
+    with pytest.raises(ValueError, match='outside MAIN'):
+        om.load_matching(config, root)

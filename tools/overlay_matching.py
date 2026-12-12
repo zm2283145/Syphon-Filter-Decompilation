@@ -12,6 +12,7 @@ import re
 import subprocess
 import tarfile
 
+from embedded_assets import main_code_ranges, main_data_view
 from elf32 import function_bytes, read_elf, write_text_elf
 from organize_xport import functions
 from overlay_scopes import load_scopes, integer
@@ -122,6 +123,7 @@ def _load_matching_with_scopes(config, root, authenticate):
     gp = integer(config.get('global_pointer'))
     if gp % 4 or not 0x80000000 <= gp < 0x80200000:
         raise ValueError('Overlay matching needs the canonical MAIN GP')
+    main_code = main_code_ranges(config)
     seen_units = set()
     seen_names = {n for f in config.get('functions', []) for n in [f['name'], 'sf_' + f['name']]}
     seen_guest = set()
@@ -186,13 +188,12 @@ def _load_matching_with_scopes(config, root, authenticate):
                 a, n, width = integer(symbol['address']), integer(symbol['size']), symbol.get('access_width')
                 if type(width) is not int or width not in (1, 2, 4) or a % width or n < width or not 0x80000000 <= a < a + n <= 0x80200000:
                     raise ValueError('Invalid overlay minimum RAM access view')
-                domains = ranges + [(integer(config['text_start']), integer(config['text_end_exclusive']))]
-                if any(a < end and start < a + n for start, end in domains):
+                if (any(a < end and start < a + n for start, end in ranges)
+                        or not main_data_view(config, label, a, n)):
                     raise ValueError('Overlay RAM view intersects qualified code')
             externals = fn.get('external_functions', [])
             if not isinstance(externals, list):
                 raise ValueError('Need explicit overlay external function list')
-            main_text = (integer(config['text_start']), integer(config['text_end_exclusive']))
             for call in externals:
                 label, target = call.get('name'), integer(call.get('address'))
                 self_binding = label == name and target == address  # guest body naming its native twin
@@ -208,7 +209,7 @@ def _load_matching_with_scopes(config, root, authenticate):
                 peer = call.get('bank')
                 if peer is not None:
                     _check_cross_bank_call(call, target, unit['id'], bank, scopes, root, authenticate)
-                elif target % 4 or (target == address and not self_binding) or not any(a <= target < b for a, b in [bank, main_text]):
+                elif target % 4 or (target == address and not self_binding) or not any(a <= target < b for a, b in [bank, *main_code]):
                     raise ValueError('Overlay external function outside MAIN/same-bank code')
             absolutes = fn.get('absolute_symbols', [])
             if not isinstance(absolutes, list) or len(absolutes) > 4:

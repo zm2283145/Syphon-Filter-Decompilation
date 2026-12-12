@@ -456,6 +456,8 @@ The locator names follow MrSapps/UnfilteredSyphon `8950f27`, `src/menu/menu.c`. 
 
 Both names are authored. Prototype orientation comes from MrSapps/UnfilteredSyphon `8950f27`, `src/menu/menu.c` (`func_80139A50` and `func_8013B04C`). Each routine contributes once to MENU Code. No MAIN, Data or regional change.
 
+- Round 299 corrects a US MAIN inventory error. The prototype match at `0x800D37A8` identifies display data, including `gAmbientLight`, between two routines. The 84 bytes move from unmatched Code to unmatched Data. This removes one provisional function with no gain in matched bytes or functions. The overlay loader and private probe now distinguish named inline Data from call targets. See `docs/BYTEMATCH.md`.
+
 ## Deferred header batch (do once, at a session end)
 
 These need shared-header edits, so they were held back from the per-round batches:

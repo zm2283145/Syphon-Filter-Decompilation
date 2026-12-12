@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 import re
 
+from embedded_assets import noncode_ranges
 from organize_xport import TOKEN, functions, masked_c
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -92,6 +93,13 @@ def main():
     if summary['retail_exe_sha256'] != canonical or hashlib.sha256(args.exe.read_bytes()).hexdigest() != canonical:
         raise ValueError('Inventory requires the canonical retail executable and matching research')
     entries = imported_entries(ROOT, start, end)
+    excluded = noncode_ranges(config)
+
+    def in_data(address):
+        return any(a <= address < b for a, b in excluded)
+
+    if any(in_data(a) for a in entries):
+        raise ValueError('Imported function lies in documented non-code data')
     imported_count = len(entries)
     accepted = {'exact_unique', 'relocation_unique_candidate', 'relocation_edge_corroborated_candidate',
                 'short_span_multi_caller_candidate', 'short_span_callee_corroborated_candidate'}
@@ -101,6 +109,9 @@ def main():
         address = int(row['retail_address'], 16)
         if not start <= address < end or address % 4:
             raise ValueError('Research entry lies outside main-core code')
+        # A byte-identical prototype data label can look like a matching function.
+        if in_data(address):
+            continue
         entry = entries.setdefault(address, dict(names=set(), evidence=set()))
         entry['evidence'].add('prototype_' + row['status'])
     # Native/runtime definitions can lack a FUNCTION_MARKER. Reviewed naming
@@ -119,7 +130,7 @@ def main():
     for fn in config['functions']:
         address = int(fn['address'], 16)
         after = address + fn['size']
-        if after < end and after not in entries:
+        if after < end and after not in entries and not in_data(after):
             entries[after] = dict(names={f'unidentified_code_{after:08X}'}, evidence={'unidentified_code_after_reconstructed_function'})
             boundaries.add(after)
     result, names = [], set()
