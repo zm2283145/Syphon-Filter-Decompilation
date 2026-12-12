@@ -1,6 +1,6 @@
 {
-  "report_sha256": "79eea6eac98a18f4fd6c95e265cf6923000be1c5897660277097051774c957df",
-  "source_digest": "5e99709c5f739707169f59cb0672bc0aa2f5c097f6b45b4de58dd65d4fa70c9c",
+  "report_sha256": "3ccbd51c44146620b58d36abe89bd4ed2bc3b9d889d52a2bc4fbc10415c86349",
+  "source_digest": "2b21e81376d60e2dfeefc23ded42d0b2c4a59923411f524c5eaea83d7dfcc1ed",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "df1fdc810eb7a52102fea0025f680f21bdfe843a50364a35d439e750a8a4aac8",
+      "inventory_sha256": "4c1b8000c4e589a06613f79b1b762857de781085541b47b16b2b352a3bde2333",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -3182,6 +3182,74 @@
           "header": "include/sf/overlay_whouse.h",
           "header_sha256": "ac1aaf43fb785efd937532ae6a7103c557688648189d1bec0a4b4c9c6dbd363f",
           "functions": [
+            {
+              "name": "WhouseCountdownExpired",
+              "guest_name": "sf_WhouseCountdownExpired",
+              "address": "0x80146eb0",
+              "size": 164,
+              "target_sha256": "d6ab168b4e02e58c1f77e9896e2216508a88694c51104d5d7dd3c187fef30fca",
+              "native_source": "src/recovered/overlay_whouse_counterparts.c",
+              "native_body_sha256": "694e2067af9cc474536e21eaef4745bc052d9190fe36457153238c6b468343a9",
+              "guest_source": "src/xport/overlays/whouse/counterparts.c",
+              "guest_body_sha256": "c55ae66d65ed3bbae1feda7349740a1b30aa7ef8723910b34ac76afba6cc2f47",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_whouse_countdown_player",
+                  "address": "0x80116b9c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_whouse_countdown_death_line",
+                  "address": "0x80116b4c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_whouse_countdown_failed",
+                  "address": "0x80116b24",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "gExploShakeVector",
+                  "address": "0x8010b770",
+                  "size": 16,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_whouse_countdown_player_id",
+                  "address": "0x80116ab0",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "LevelMissionFailed",
+                  "address": "0x80017970"
+                },
+                {
+                  "name": "GameCameraShakeStart",
+                  "address": "0x80020724"
+                },
+                {
+                  "name": "EGSDisplaySetFlashTime",
+                  "address": "0x800cc790"
+                },
+                {
+                  "name": "sf_whouse_sub_80050AB0",
+                  "address": "0x80050ab0"
+                },
+                {
+                  "name": "DamageKillAllPeople",
+                  "address": "0x8006a398"
+                }
+              ]
+            },
             {
               "name": "WhouseStartGenerators",
               "guest_name": "sf_WhouseStartGenerators",
@@ -22591,6 +22659,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "c5ecf07044b733134369c8e24543a9666e780ced46c325cf7b7e16adde0d12bb"
+    "compiler_ledger_sha256": "aefabcab98e79d007cbc4001e9925dbe73b35419e7939178534d816fa4553613"
   }
 }

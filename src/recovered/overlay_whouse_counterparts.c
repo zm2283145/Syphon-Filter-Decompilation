@@ -8,6 +8,33 @@
 #include "sf/overlay_whouse.h"
 
 #ifdef SF_PS1_MATCHING
+/* WHOUSE 0x80146EB0: expiry callback registered by WhouseLevelAlert. */
+void WhouseCountdownExpired(void)
+{
+    struct SfWhCountdownHealth { uint8 opaque00[8]; sint16 health_08; };
+    struct SfWhCountdownPlayer { uint8 opaque00[24]; struct SfWhCountdownHealth *health_18; };
+    extern struct SfWhCountdownPlayer *sf_whouse_countdown_player;
+    extern sint32 sf_whouse_countdown_death_line;
+    extern uint8 sf_whouse_countdown_failed;
+    extern sint32 gExploShakeVector[4];
+    extern sint32 sf_whouse_countdown_player_id;
+    extern void LevelMissionFailed(sint16 reason, sint32 xa, uint8 secondary);
+    extern void GameCameraShakeStart(uint8 *shake, sint32 magnitude, sint32 duration,
+                                     sint32 *amplitude, uint8 *frame, sint32 *position);
+    extern void EGSDisplaySetFlashTime(sint32 time);
+    extern void sf_whouse_sub_80050AB0(void);
+    extern void DamageKillAllPeople(sint32 by, sint16 kind);
+
+    if (sf_whouse_countdown_player->health_18->health_08 > 0)
+        sf_whouse_countdown_death_line = 273;
+    if (!sf_whouse_countdown_failed)
+        LevelMissionFailed(0, -1, 0);
+    GameCameraShakeStart(0, 5, 1, gExploShakeVector, 0, 0);
+    EGSDisplaySetFlashTime(10);
+    sf_whouse_sub_80050AB0();
+    DamageKillAllPeople(sf_whouse_countdown_player_id, 17);
+}
+
 /* WHOUSE 0x80147848; iWhouseInit (prototype name); prototype iWhouseInit (level init: alert state, objectives, callbacks, sniffer and crate scan, NPC name). */
 void iWhouseInit(void)
 {

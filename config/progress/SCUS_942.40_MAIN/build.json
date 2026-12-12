@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "5e99709c5f739707169f59cb0672bc0aa2f5c097f6b45b4de58dd65d4fa70c9c",
+  "source_digest": "2b21e81376d60e2dfeefc23ded42d0b2c4a59923411f524c5eaea83d7dfcc1ed",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -24248,12 +24248,12 @@
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "5e99709c5f739707169f59cb0672bc0aa2f5c097f6b45b4de58dd65d4fa70c9c",
+    "source_digest": "2b21e81376d60e2dfeefc23ded42d0b2c4a59923411f524c5eaea83d7dfcc1ed",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "df1fdc810eb7a52102fea0025f680f21bdfe843a50364a35d439e750a8a4aac8",
+      "inventory_sha256": "4c1b8000c4e589a06613f79b1b762857de781085541b47b16b2b352a3bde2333",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -27297,6 +27297,74 @@
           "header": "include/sf/overlay_whouse.h",
           "header_sha256": "ac1aaf43fb785efd937532ae6a7103c557688648189d1bec0a4b4c9c6dbd363f",
           "functions": [
+            {
+              "name": "WhouseCountdownExpired",
+              "guest_name": "sf_WhouseCountdownExpired",
+              "address": "0x80146eb0",
+              "size": 164,
+              "target_sha256": "d6ab168b4e02e58c1f77e9896e2216508a88694c51104d5d7dd3c187fef30fca",
+              "native_source": "src/recovered/overlay_whouse_counterparts.c",
+              "native_body_sha256": "694e2067af9cc474536e21eaef4745bc052d9190fe36457153238c6b468343a9",
+              "guest_source": "src/xport/overlays/whouse/counterparts.c",
+              "guest_body_sha256": "c55ae66d65ed3bbae1feda7349740a1b30aa7ef8723910b34ac76afba6cc2f47",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_whouse_countdown_player",
+                  "address": "0x80116b9c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_whouse_countdown_death_line",
+                  "address": "0x80116b4c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_whouse_countdown_failed",
+                  "address": "0x80116b24",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "gExploShakeVector",
+                  "address": "0x8010b770",
+                  "size": 16,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_whouse_countdown_player_id",
+                  "address": "0x80116ab0",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "LevelMissionFailed",
+                  "address": "0x80017970"
+                },
+                {
+                  "name": "GameCameraShakeStart",
+                  "address": "0x80020724"
+                },
+                {
+                  "name": "EGSDisplaySetFlashTime",
+                  "address": "0x800cc790"
+                },
+                {
+                  "name": "sf_whouse_sub_80050AB0",
+                  "address": "0x80050ab0"
+                },
+                {
+                  "name": "DamageKillAllPeople",
+                  "address": "0x8006a398"
+                }
+              ]
+            },
             {
               "name": "WhouseStartGenerators",
               "guest_name": "sf_WhouseStartGenerators",
@@ -49819,6 +49887,78 @@
           "linked_artifact_sha256": "b99893d944a7f8070b38bffc0f4afadb7f295cbf8e2dd5ccc87a202833279f32",
           "base_artifact": "local/build/ps1/overlay-matching/SUBWAY2/Subway2SelectMessage/guest/base.elf",
           "base_artifact_sha256": "66e582fdb72f5012dbfa17cdaea6a5b5f9506a68a602360d519c76ee592a8ea0"
+        },
+        "exact": true
+      },
+      {
+        "unit": "WHOUSE",
+        "name": "WhouseCountdownExpired",
+        "address": "0x80146eb0",
+        "size": 164,
+        "target_sha256": "d6ab168b4e02e58c1f77e9896e2216508a88694c51104d5d7dd3c187fef30fca",
+        "native": {
+          "symbol": "WhouseCountdownExpired",
+          "source": "src/recovered/overlay_whouse_counterparts.c",
+          "body_sha256": "694e2067af9cc474536e21eaef4745bc052d9190fe36457153238c6b468343a9",
+          "header": "include/sf/overlay_whouse.h",
+          "header_sha256": "ac1aaf43fb785efd937532ae6a7103c557688648189d1bec0a4b4c9c6dbd363f",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 164,
+          "compiled_sha256": "d6ab168b4e02e58c1f77e9896e2216508a88694c51104d5d7dd3c187fef30fca",
+          "exact": true,
+          "preprocessed_sha256": "c6a52220e73c41206b963b64363edfd5b80f721393e0f4284fcea1ffd75c03ac",
+          "linker_sha256": "9d66a1868431492c595ef8f591049206f3fce38c08c6382190cdd0b07d76cebc",
+          "linked_artifact": "local/build/ps1/overlay-matching/WHOUSE/WhouseCountdownExpired/native/function.elf",
+          "linked_artifact_sha256": "b367e00ab09b3acbe999ff11a90692fdb8ccbbde89ad8174e8330586d44a239a",
+          "base_artifact": "local/build/ps1/overlay-matching/WHOUSE/WhouseCountdownExpired/native/base.elf",
+          "base_artifact_sha256": "184b0ab3cf4aa2767fc841a68d67a4726fd234dc8465d678749af6c042479ffc"
+        },
+        "guest": {
+          "symbol": "sf_WhouseCountdownExpired",
+          "source": "src/xport/overlays/whouse/counterparts.c",
+          "body_sha256": "c55ae66d65ed3bbae1feda7349740a1b30aa7ef8723910b34ac76afba6cc2f47",
+          "header": "include/sf/overlay_whouse.h",
+          "header_sha256": "ac1aaf43fb785efd937532ae6a7103c557688648189d1bec0a4b4c9c6dbd363f",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 164,
+          "compiled_sha256": "d6ab168b4e02e58c1f77e9896e2216508a88694c51104d5d7dd3c187fef30fca",
+          "exact": true,
+          "preprocessed_sha256": "c1b79334781eb96de2a5abcf13d91068ddd284e6580899f6f2215b02200c7e32",
+          "linker_sha256": "9d66a1868431492c595ef8f591049206f3fce38c08c6382190cdd0b07d76cebc",
+          "linked_artifact": "local/build/ps1/overlay-matching/WHOUSE/WhouseCountdownExpired/guest/function.elf",
+          "linked_artifact_sha256": "4707458a51d6aa1af2d2527c7b63a1396d4bb9ee84adaf9d0b761c9400f7e02e",
+          "base_artifact": "local/build/ps1/overlay-matching/WHOUSE/WhouseCountdownExpired/guest/base.elf",
+          "base_artifact_sha256": "064fb17894a311ce073e84568efc3128eee32ac5c1f2931fdcf4b5d7bf1e59a2"
         },
         "exact": true
       },

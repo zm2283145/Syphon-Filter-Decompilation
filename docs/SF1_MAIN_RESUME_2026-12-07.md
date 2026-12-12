@@ -436,6 +436,8 @@ Check `origin/main` and the claims folder before taking any of these.
 - Round 270 adds `Museum2InitTextureAnimation0` (`0x801468E8–0x80146924`, callback queued at `0x8014749C`), 60 B of US retail MUSEUM2 Code. The entry begins at the Code boundary and invokes the existing MAIN texture-animation initializer before setting the height to 32. The frame and animation tables at `0x80147B24` and `0x80147B3C` have existing Data proofs; no new Data, MAIN Code, or regional credit is claimed.
 - Round 271 adds two US retail SUBWAY callbacks (440 B of Code): `SubwayExitCallback` (`0x80148AC0–0x80148B5C`, installed at `0x80148B98` and reinstalled at `0x80148B48`) and `SubwayHandleUseMessage` (`0x80148DB4–0x80148ED0`, registered at `0x801491B0`). The exit callback preserves the exact button comparison, pre-incremented movie index and shared filename/request address. The index starts at zero and the longest table filename is 13 bytes before its terminator. The use callback preserves the linked-object class check and copies all four position words when dispatching mode 1. No Data, MAIN Code, or regional credit is claimed.
 
+- Round 273 adds `WhouseCountdownExpired` (`0x80146EB0–0x80146F54`), 164 B of US retail WHOUSE Code. Both countdown-start paths in `WhouseLevelAlert` register this callback. It checks signed player health and the mission-failure latch before shaking and flashing the view. The MAIN particle helper at `0x80050AB0` is address-only; no MAIN Code, Data, or regional credit is claimed.
+
 ## Deferred header batch (do once, at a session end)
 
 These need shared-header edits, so they were held back from the per-round batches:

@@ -3033,6 +3033,34 @@
         "header_sha256": "ac1aaf43fb785efd937532ae6a7103c557688648189d1bec0a4b4c9c6dbd363f",
         "functions": [
           {
+            "name": "WhouseCountdownExpired",
+            "guest_name": "sf_WhouseCountdownExpired",
+            "address": "0x80146eb0",
+            "size": 164,
+            "target_sha256": "d6ab168b4e02e58c1f77e9896e2216508a88694c51104d5d7dd3c187fef30fca",
+            "native_source": "src/recovered/overlay_whouse_counterparts.c",
+            "native_body_sha256": "694e2067af9cc474536e21eaef4745bc052d9190fe36457153238c6b468343a9",
+            "guest_source": "src/xport/overlays/whouse/counterparts.c",
+            "guest_body_sha256": "c55ae66d65ed3bbae1feda7349740a1b30aa7ef8723910b34ac76afba6cc2f47",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {"name": "sf_whouse_countdown_player", "address": "0x80116b9c", "size": 4, "access_width": 4},
+              {"name": "sf_whouse_countdown_death_line", "address": "0x80116b4c", "size": 4, "access_width": 4},
+              {"name": "sf_whouse_countdown_failed", "address": "0x80116b24", "size": 1, "access_width": 1},
+              {"name": "gExploShakeVector", "address": "0x8010b770", "size": 16, "access_width": 4},
+              {"name": "sf_whouse_countdown_player_id", "address": "0x80116ab0", "size": 4, "access_width": 4}
+            ],
+            "external_functions": [
+              {"name": "LevelMissionFailed", "address": "0x80017970"},
+              {"name": "GameCameraShakeStart", "address": "0x80020724"},
+              {"name": "EGSDisplaySetFlashTime", "address": "0x800cc790"},
+              {"name": "sf_whouse_sub_80050AB0", "address": "0x80050ab0"},
+              {"name": "DamageKillAllPeople", "address": "0x8006a398"}
+            ]
+          },
+          {
             "name": "WhouseStartGenerators",
             "guest_name": "sf_WhouseStartGenerators",
             "address": "0x80146f54",
