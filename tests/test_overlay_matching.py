@@ -475,3 +475,32 @@ def test_overlay_inline_main_data_requires_one_exact_slot(fixture):
     save(path, manifest)
     with pytest.raises(ValueError, match='outside MAIN'):
         om.load_matching(config, root)
+
+
+def test_overlay_jump_table_is_verified_without_data_credit():
+    table = struct.pack('<III', 0x80140000, 0x80140008, 0x80140004)
+    data = dict(objects=[dict(bank='Fixture', address='0x80140020', size=16, section='.rdata')])
+    slot = dict(address='0x80140024', size=12, target_sha256=sha(table),
+                unowned_alignment_pad=dict(bytes=4, reason='Odd entry count'))
+    fn = dict(address='0x80140000', size=16, rodata=slot)
+    assert om.check_jump_table(slot, 'Fixture', 0x80140000, 0x80140000, 16, data,
+                               bytes(36) + table) == (0x80140024, 0x80140030)
+    section = dict(name='.rodata', address=0x80140024, size=16, flags=2, data=table + bytes(4))
+    proof = om.compiled_table(fn, [section])
+    assert proof['exact'] and proof['compiled_sha256'] == sha(table)
+    assert proof['target_size'] == 12 and proof['compiled_size'] == 16
+    with pytest.raises(ValueError, match='outside its function'):
+        om.check_jump_table(slot, 'Fixture', 0x80140000, 0x80140000, 8, data, bytes(36) + table)
+    with pytest.raises(ValueError, match='fingerprint'):
+        om.check_jump_table(slot, 'Fixture', 0x80140000, 0x80140000, 16, data, bytes(48))
+    for wrong in (dict(address='0x80140028'), dict(address='0x80140025'), dict(size=0)):
+        with pytest.raises(ValueError):
+            om.check_jump_table(dict(slot, **wrong), 'Fixture', 0x80140000, 0x80140000, 16, data)
+    with pytest.raises(ValueError, match='single tracked'):
+        om.check_jump_table(slot, 'Other', 0x80140000, 0x80140000, 16, data)
+    for sections in ([], [section, section], [dict(section, flags=3)], [dict(section, address=0x80140020)],
+                     [dict(section, data=table + b'fail')], [dict(section, data=bytes(16))]):
+        with pytest.raises(ValueError):
+            om.compiled_table(fn, sections)
+    with pytest.raises(ValueError, match='silently omit'):
+        om.compiled_table({}, [section])

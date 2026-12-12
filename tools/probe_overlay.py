@@ -75,7 +75,20 @@ def prepare(manifest_path,root=ROOT):
     if not re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]*',name)or address%4 or size%4 or not inside(address,size,unit['code']):raise ValueError('Target outside qualified overlay code')
     if target['unit']=='MAIN':raise ValueError('Use the existing main-executable probe for MAIN')
     data=unit['data'][address-unit['load']:address-unit['load']+size];require_hash(data,target['sha256'],'Target whole body')
+    if 'rodata' in m:
+        from overlay_matching import check_jump_table
+        from overlay_scopes import load_scopes
+        from overlay_data import load_overlay_data
+        scopes = load_scopes(core, root)
+        scope = next((s for s in scopes if s['id'] == target['unit']), None)
+        if (not scope or scope['file_sha256'] != unit['sha256']
+                or integer(scope['load_address']) != unit['load']):
+            raise ValueError('Jump table needs a registered overlay image')
+        inventory = load_overlay_data(core, scopes, root)
+        check_jump_table(m['rodata'], target['unit'], unit['load'], address, size, inventory, unit['data'])
     names={name:address};bindings={k:[] for k in units};bindings[target['unit']].append(dict(name=name,address=hex(address),size=size))
+    if 'rodata' in m:
+        bindings[target['unit']][0]['rodata'] = m['rodata']
     for dependency in m.get('external_functions',[]):
         u=units[dependency['unit']];a=integer(dependency['address']);n=integer(dependency['size']);label=dependency['name']
         if dependency.get('entry_verified')is not True:raise ValueError('Dependency entry needs independent review')
@@ -112,7 +125,7 @@ def prepare(manifest_path,root=ROOT):
     source_path,body=choose_body(root,name,candidate)
     if any(c in header.as_posix()for c in ['"','\n','\r']):raise ValueError('Unsafe context include')
     scope_start,scope_end=next((a,b)for a,b in unit['code']if a<=address<address+size<=b)
-    request=dict(root=root,name=name,build=m['build']+':'+target['unit'],config_path=manifest_path,config_sha256=digest(raw),manifest_sha256=digest(config_bytes),config=core,linker_config=dict(text_start=hex(scope_start),text_end_exclusive=hex(scope_end)),script=script,image=dict(sha256=unit['sha256'],load=unit['load'],gp=main['gp']),executable=unit['path'],target=data,target_address=address,rodata=None,source_path=source_path,source_body=body,header_path=header,header_bytes=header.read_bytes(),baseline=core['compiler_flags'],assembler_version=core['assembler_version'],trials=parse_trials(None,['gcc-2.7.2-cdk'],None,[],[],[]),omitted=[],out=m['out'],defines=['SF_PS1_MATCHING'])
+    request=dict(root=root,name=name,build=m['build']+':'+target['unit'],config_path=manifest_path,config_sha256=digest(raw),manifest_sha256=digest(config_bytes),config=core,linker_config=dict(text_start=hex(scope_start),text_end_exclusive=hex(scope_end)),script=script,image=dict(sha256=unit['sha256'],load=unit['load'],gp=main['gp']),executable=unit['path'],target=data,target_address=address,rodata=m.get('rodata'),source_path=source_path,source_body=body,header_path=header,header_bytes=header.read_bytes(),baseline=core['compiler_flags'],assembler_version=core['assembler_version'],trials=parse_trials(None,['gcc-2.7.2-cdk'],None,[],[],[]),omitted=[],out=m['out'],defines=['SF_PS1_MATCHING'])
     provenance=dict(kind='authenticated_raw_overlay',unit=target['unit'],whole_overlay_sha256=unit['sha256'],original_file_offset=address-unit['load'],real_load_address=hex(unit['load']),main_executable_sha256=main['sha256'],main_startup_GP=hex(main['gp']),manifest_sha256=digest(raw),code_namespaces=[dict(id=k,ranges=[dict(start=hex(a),end_exclusive=hex(b))for a,b in u['code']],original_sha256=u['sha256'])for k,u in units.items()],limitations=['Clearance metadata is a main/worker review certificate, not automatic semantic proof.','No original header fabricated; raw overlay bytes are authenticated directly.','One ordinary pinned CDK/G8/G0 trial; no flag/type/source variations or matching credit.'])
     return request,provenance
 

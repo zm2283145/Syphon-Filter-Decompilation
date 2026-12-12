@@ -66,9 +66,9 @@ void sf_SysStopXA(void);
 
 #ifndef SF_PROTOTYPE_19981111
 SF_API void MenuDrawFrame(sint16 *rect);
-SF_API void MenuHaltGame(void);
-SF_API void MenuRestartLevel(void);
-SF_API void MenuReturnToLevelStart(void);
+SF_API void MenuHaltGame(sint32 yes);
+SF_API void MenuRestartLevel(sint32 yes);
+SF_API void MenuReturnToLevelStart(sint32 yes);
 SF_API void MenuSelectNext(void);
 SF_API void MenuCopyPosition(void);
 SF_API void MenuNoOp(void);
@@ -76,9 +76,9 @@ SF_API void MenuStopAudio(void);
 SF_API sint32 MenuJoyMapChanged(void);
 SF_API void MenuSelectCurrentLevel(void);
 SF_API void sf_MenuDrawFrame(uint32 rect);
-SF_API void sf_MenuHaltGame(void);
-SF_API void sf_MenuRestartLevel(void);
-SF_API void sf_MenuReturnToLevelStart(void);
+SF_API void sf_MenuHaltGame(sint32 yes);
+SF_API void sf_MenuRestartLevel(sint32 yes);
+SF_API void sf_MenuReturnToLevelStart(sint32 yes);
 SF_API void sf_MenuSelectNext(void);
 SF_API void sf_MenuCopyPosition(void);
 SF_API void sf_MenuNoOp(void);

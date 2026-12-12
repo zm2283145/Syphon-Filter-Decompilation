@@ -98,3 +98,10 @@ def test_probe_authenticates_inline_main_data_and_rejects_calls(fixture):
     path.write_text(json.dumps(core))
     with pytest.raises(ValueError, match='Inline MAIN data'):
         prepare(fixture)
+
+
+def test_probe_jump_table_requires_a_registered_bank(fixture):
+    root, m = fixture
+    m['rodata'] = dict(address='0x80140008', size=4, target_sha256=sha(b'test'))
+    with pytest.raises(ValueError, match='registered overlay'):
+        prepare((root, m))

@@ -99,6 +99,55 @@ def source_body(root, path, name, folder):
     return text[f['start']:f['end']]
 
 
+def check_jump_table(slot, bank, load, address, size, data, original=None):
+    """Validate a switch table view inside one already tracked overlay Data object."""
+    from matching import unowned_alignment_pad
+    keys = {'address', 'size', 'target_sha256'}
+    if (not isinstance(slot, dict) or set(slot) not in (keys, keys | {'unowned_alignment_pad'})
+            or not isinstance(slot['address'], str) or type(slot['size']) is not int):
+        raise ValueError('Invalid overlay jump table declaration')
+    start, count = integer(slot['address']), slot['size']
+    _hash(slot['target_sha256'])
+    pad = unowned_alignment_pad(slot)
+    if start % 4 or count < 4 or count % 4 or pad not in (0, 4):
+        raise ValueError('Unaligned overlay jump table')
+    owners = [item for item in (data or {}).get('objects', [])
+              if item['bank'] == bank and item['section'] == '.rdata'
+              and integer(item['address']) <= start < start + count <= integer(item['address']) + integer(item['size'])]
+    if len(owners) != 1:
+        raise ValueError('Overlay jump table needs a single tracked read-only Data owner')
+    if original is not None:
+        off = start - load
+        if off < 0 or off + count > len(original) or digest(original[off:off + count]) != slot['target_sha256']:
+            raise ValueError('Original overlay jump table fingerprint mismatch')
+        check_destinations(original[off:off + count], address, size)
+    return start, start + count
+
+
+def check_destinations(table, address, size):
+    for offset in range(0, len(table), 4):
+        target = int.from_bytes(table[offset:offset + 4], 'little')
+        if target % 4 or not address <= target < address + size:
+            raise ValueError('Overlay jump target outside its function')
+
+
+def compiled_table(fn, sections):
+    """Prove every allocated non-code byte in the linked function, including any padding."""
+    from matching import rodata_status
+    allocated = [s for s in sections if s['size'] and s.get('flags', 0) & 2 and not s['flags'] & 4]
+    if 'rodata' not in fn:
+        if allocated:
+            raise ValueError('Overlay matching cannot silently omit allocated data')
+        return None
+    if len(allocated) != 1 or allocated[0]['name'] != '.rodata' or allocated[0]['flags'] & 1:
+        raise ValueError('Overlay jump table must be the sole allocated read-only section')
+    status = rodata_status(fn, sections)
+    if not status['exact']:
+        raise ValueError('Compiled overlay jump table differs from original')
+    check_destinations(allocated[0]['data'][:status['target_size']], integer(fn['address']), fn['size'])
+    return status
+
+
 def load_matching(config, root=ROOT, authenticate=False):
     """Load explicit C slots without promoting any normalized/native lead."""
     units, _ = _load_matching_with_scopes(config, root, authenticate)
@@ -124,6 +173,7 @@ def _load_matching_with_scopes(config, root, authenticate):
     if gp % 4 or not 0x80000000 <= gp < 0x80200000:
         raise ValueError('Overlay matching needs the canonical MAIN GP')
     main_code = main_code_ranges(config)
+    data = None
     seen_units = set()
     seen_names = {n for f in config.get('functions', []) for n in [f['name'], 'sf_' + f['name']]}
     seen_guest = set()
@@ -148,6 +198,7 @@ def _load_matching_with_scopes(config, root, authenticate):
         ranges = [(load + integer(r['file_offset']), load + integer(r['file_offset']) + integer(r['size']))
                   for r in scope['code']]
         claims = []
+        tables = []
         original = (root / scope['input']).read_bytes() if authenticate else None
         for fn in rows:
             if not isinstance(fn, dict):
@@ -166,6 +217,14 @@ def _load_matching_with_scopes(config, root, authenticate):
             if any(address < end and start < address + size for start, end in claims):
                 raise ValueError('Overlapping overlay matching functions')
             claims.append((address, address + size))
+            if 'rodata' in fn:
+                if data is None:
+                    from overlay_data import load_overlay_data
+                    data = load_overlay_data(config, list(scopes.values()), root, authenticate=authenticate)
+                start, stop = check_jump_table(fn['rodata'], unit['id'], load, address, size, data, original)
+                if any(a < stop and start < b for a, b in tables):
+                    raise ValueError('Overlapping overlay jump tables')
+                tables.append((start, stop))
             for field in ['target_sha256', 'native_body_sha256', 'guest_body_sha256']:
                 _hash(fn.get(field))
             for variant, symbol, folder in [('native', name, 'src/recovered'), ('guest', guest, 'src/xport')]:
@@ -341,6 +400,8 @@ def _compile_variant(config, unit, fn, variant, build, root, tools, use_cache, s
     linker_config = dict(text_start=hex(start), text_end_exclusive=hex(end),
                          functions=[dict(name=symbol, address=fn['address'], size=fn['size'])],
                          global_symbols=fn['global_symbols'], global_pointer=config['global_pointer'])
+    if 'rodata' in fn:
+        linker_config['functions'][0]['rodata'] = fn['rodata']
     linker = ''.join(f'PROVIDE({c["name"]} = 0x{integer(c["address"]):08X});\n'
                      for c in fn.get('external_functions', []) if c['name'] != symbol)
     linker += ''.join(f'PROVIDE({c["name"]} = 0x{integer(c["value"]):08X});\n' for c in fn.get('absolute_symbols', []))
@@ -368,11 +429,7 @@ def _compile_variant(config, unit, fn, variant, build, root, tools, use_cache, s
     symbols = [s for s in linked['symbols'] if s['name'] == symbol and s['type'] == 2]
     if len(symbols) != 1 or symbols[0]['value'] != address:
         raise ValueError('Overlay linker moved the whole function: ' + symbol)
-    # Initial accepted leaves have no compiled constants/data or dependencies.
-    # A future function needing rodata gets a separate reviewed slot adapter.
-    if any(s['size'] and s.get('flags', 0) & 2 and not s['flags'] & 4
-           for s in linked['sections']):
-        raise ValueError('Overlay matching cannot silently omit allocated data')
+    table = compiled_table(fn, linked['sections'])
     code = function_bytes(elf, symbol)
     if not code:
         raise ValueError('Empty overlay compiled function')
@@ -380,13 +437,16 @@ def _compile_variant(config, unit, fn, variant, build, root, tools, use_cache, s
         remember(directory, key)
     base = directory / 'base.elf'
     write_text_elf(base, code, address, symbol)
-    return dict(symbol=symbol, source=path, body_sha256=digest(body.encode()),
-                header=unit['header'], header_sha256=unit['header_sha256'], profile=profile,
-                compiled_size=len(code), compiled_sha256=digest(code),
-                exact=len(code) == fn['size'] and digest(code) == fn['target_sha256'],
-                preprocessed_sha256=file_hash(pp), linker_sha256=file_hash(script),
-                linked_artifact=relative(elf), linked_artifact_sha256=file_hash(elf),
-                base_artifact=relative(base), base_artifact_sha256=file_hash(base))
+    result = dict(symbol=symbol, source=path, body_sha256=digest(body.encode()),
+                  header=unit['header'], header_sha256=unit['header_sha256'], profile=profile,
+                  compiled_size=len(code), compiled_sha256=digest(code),
+                  exact=len(code) == fn['size'] and digest(code) == fn['target_sha256'],
+                  preprocessed_sha256=file_hash(pp), linker_sha256=file_hash(script),
+                  linked_artifact=relative(elf), linked_artifact_sha256=file_hash(elf),
+                  base_artifact=relative(base), base_artifact_sha256=file_hash(base))
+    if table is not None:
+        result['rodata'] = table
+    return result
 
 
 def compile_matching(config, build, root=ROOT, use_cache=True):
@@ -487,6 +547,19 @@ def load_ledger(config, root=ROOT, ledger=None, authenticate_artifacts=False):
                 raise ValueError('Overlay native/guest compiled hash or source/profile differs')
             for field in ['preprocessed_sha256', 'linker_sha256', 'linked_artifact_sha256', 'base_artifact_sha256']:
                 _hash(v.get(field))
+            if 'rodata' in fn:
+                from matching import unowned_alignment_pad
+                slot = fn['rodata']
+                pad = unowned_alignment_pad(slot)
+                table = dict(address=slot['address'], target_size=slot['size'],
+                             compiled_address=f"0x{integer(slot['address']):08X}",
+                             compiled_size=slot['size'] + pad, compiled_sha256=slot['target_sha256'], exact=True)
+                if pad:
+                    table['unowned_alignment_pad'] = pad
+                if v.get('rodata') != table:
+                    raise ValueError('Overlay jump table proof differs from manifest')
+            elif 'rodata' in v:
+                raise ValueError('Undeclared overlay jump table proof')
             linked = _path(root, v.get('linked_artifact'), 'local', '.elf')
             base = _path(root, v.get('base_artifact'), 'local', '.elf')
             expected_directory = build / 'overlay-matching' / unit['id'] / fn['name'] / kind
@@ -501,6 +574,8 @@ def load_ledger(config, root=ROOT, ledger=None, authenticate_artifacts=False):
                     raise ValueError('Overlay compiler artifact changed')
                 for p in [linked, base]:
                     e = read_elf(p)
+                    if p == linked and compiled_table(fn, e['sections']) != v.get('rodata'):
+                        raise ValueError('Overlay artifact jump table differs')
                     symbols = [s for s in e['symbols'] if s['name'] == symbol and s['type'] == 2]
                     if len(symbols) != 1 or symbols[0]['value'] != integer(fn['address']):
                         raise ValueError('Overlay artifact symbol moved')

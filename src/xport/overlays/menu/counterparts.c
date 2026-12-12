@@ -21,6 +21,85 @@ void sf_MenuDeleteSliderPolys(uint32 *box)
         EGSDisplayDeletePoly(sf_menu_gInterfaceWindow_80116998, poly);
 }
 
+/* MENU 0x801414A0. Prototype func_8013B2B0. Retail plays a confirmation
+ * sound and indexes the toggle actions from item 4. */
+sint32 sf_MenuEnableCheat(void)
+{
+    struct MenuItem { sint32 count; char **strings; uint16 *textIds; };
+    extern sint32 sf_menu_cursor_80145DA4;
+    extern struct MenuItem sf_menu_cheat_items_80145E9C[13];
+    extern uint8 gSystemStopDebugDisplay;
+    extern sint32 gColorCollisionFaces;
+    extern sint32 npcPCInvisibleFlag;
+    extern void sf_MenuColorToggleText(void *item, sint32 enabled, sint32 frame);
+    extern sint16 SysPlaySong(sint32 type, sint32 song, sint32 source, sint32 position);
+    extern void sub_8005A67C(sint32 value);
+    extern void NPCPutAllOnRadar(sint32 on);
+    struct MenuItem *item = &sf_menu_cheat_items_80145E9C[sf_menu_cursor_80145DA4];
+
+    if (item->count != 3)
+        return 0;
+    sf_MenuColorToggleText(item, 1, 1);
+    SysPlaySong(5, 2, 0, 0);
+    switch (sf_menu_cursor_80145DA4) {
+    case 4:
+        sub_8005A67C(0);
+        break;
+    case 10:
+        NPCPutAllOnRadar(1);
+        break;
+    case 7:
+        gSystemStopDebugDisplay = 0;
+        break;
+    case 9:
+        gColorCollisionFaces = 1;
+        break;
+    case 11:
+        npcPCInvisibleFlag = 1;
+        break;
+    }
+    return 1;
+}
+
+/* MENU 0x80141590. Prototype func_8013B38C. Disable the selected toggle. */
+sint32 sf_MenuDisableCheat(void)
+{
+    struct MenuItem { sint32 count; char **strings; uint16 *textIds; };
+    extern sint32 sf_menu_cursor_80145DA4;
+    extern struct MenuItem sf_menu_cheat_items_80145E9C[13];
+    extern uint8 gSystemStopDebugDisplay;
+    extern sint32 gColorCollisionFaces;
+    extern sint32 npcPCInvisibleFlag;
+    extern void sf_MenuColorToggleText(void *item, sint32 enabled, sint32 frame);
+    extern sint16 SysPlaySong(sint32 type, sint32 song, sint32 source, sint32 position);
+    extern void sub_8005A67C(sint32 value);
+    extern void NPCPutAllOnRadar(sint32 on);
+    struct MenuItem *item = &sf_menu_cheat_items_80145E9C[sf_menu_cursor_80145DA4];
+
+    if (item->count != 3)
+        return 0;
+    sf_MenuColorToggleText(item, 0, 1);
+    SysPlaySong(5, 2, 0, 0);
+    switch (sf_menu_cursor_80145DA4) {
+    case 4:
+        sub_8005A67C(1);
+        break;
+    case 10:
+        NPCPutAllOnRadar(0);
+        break;
+    case 7:
+        gSystemStopDebugDisplay = 1;
+        break;
+    case 9:
+        gColorCollisionFaces = 0;
+        break;
+    case 11:
+        npcPCInvisibleFlag = 0;
+        break;
+    }
+    return 1;
+}
+
 /* MENU 0x8014167C: audio page cursor callback. */
 void sf_MenuMoveAudioOptionCursor(sint32 cursor)
 {
@@ -289,25 +368,100 @@ void sf_MenuPushMenu(sint32 menu)
 sint32 sf_MenuGetCheatFlags(void)
 {
     extern sint32 NPCDebugGetNoDamageFlag(void);
-    extern sint32 sf_menu_word_80115FE8;
-    extern uint8 sf_menu_byte_80115C8A;
-    extern sint32 sf_menu_word_801164B4;
-    extern sint32 sf_menu_word_80115FF0;
+    extern sint32 gNpcAllOnRadarFlag;
+    extern uint8 gSystemStopDebugDisplay;
+    extern sint32 gColorCollisionFaces;
+    extern sint32 npcPCInvisibleFlag;
     sint32 flags = (NPCDebugGetNoDamageFlag() != 0) << 4;
 
-    if (sf_menu_word_80115FE8) {
+    if (gNpcAllOnRadarFlag) {
         flags |= 0x400;
     }
-    if (!sf_menu_byte_80115C8A) {
+    if (!gSystemStopDebugDisplay) {
         flags |= 0x80;
     }
-    if (sf_menu_word_801164B4) {
+    if (gColorCollisionFaces) {
         flags |= 0x200;
     }
-    if (sf_menu_word_80115FF0) {
+    if (npcPCInvisibleFlag) {
         flags |= 0x800;
     }
     return flags;
+}
+
+/* MENU 0x80141B9C. Prototype func_8013B8F8. Update both the previous
+ * and new labels, skipping separators when moving between bindings. */
+void sf_MenuMoveJoyMapCursor(sint32 cursor)
+{
+    struct MenuItem { sint32 count; char **strings; uint16 *textIds; };
+    extern sint32 sf_menu_cursor_80145DA4;
+    extern struct MenuItem sf_menu_joy_items_801461C0[14];
+    extern sint32 EGSDeviceControllerVibrate(sint32 mode, sint32 a, sint32 b);
+    extern uint8 JoystickGetFlightControls(void);
+    extern void sf_MenuColorToggleText(void *item, sint32 enabled, sint32 frame);
+    extern void sf_MenuMoveSubmenuCursor(sint32 cursor);
+    extern void sf_menu_func_8013E9A8(sint32 first, sint32 second);
+    extern void TextSetStringIntensity(uint16 text, sint32 r, sint32 g, sint32 b);
+    struct MenuItem *item = &sf_menu_joy_items_801461C0[sf_menu_cursor_80145DA4];
+    sint32 help;
+
+    switch (sf_menu_cursor_80145DA4) {
+    case 0:
+        sf_MenuColorToggleText(item, EGSDeviceControllerVibrate(5, 0, 0) == 7, 0);
+        break;
+    case 1:
+        sf_MenuColorToggleText(item, JoystickGetFlightControls(), 0);
+        break;
+    case 13:
+        TextSetStringIntensity(item->textIds[2], 110, 130, 200);
+        /* fall through */
+    default:
+        TextSetStringIntensity(item->textIds[1], 110, 130, 200);
+        break;
+    }
+    if (cursor == 12) {
+        cursor = 24 - sf_menu_cursor_80145DA4;
+    } else if (sf_MenuJoyMapChanged()) {
+        if (cursor < 4)
+            cursor = 13;
+        else if (cursor >= 14)
+            cursor = 4;
+    } else if (cursor == 3) {
+        cursor = 6 - sf_menu_cursor_80145DA4;
+    }
+    sf_MenuMoveSubmenuCursor(cursor);
+    if (sf_menu_cursor_80145DA4 == 13) {
+        help = 0;
+    } else {
+        help = 4;
+        if (sf_menu_cursor_80145DA4 >= 4)
+            help = 7;
+    }
+    sf_menu_func_8013E9A8(help, 9);
+    item = &sf_menu_joy_items_801461C0[sf_menu_cursor_80145DA4];
+    switch (sf_menu_cursor_80145DA4) {
+    case 0:
+        sf_MenuColorToggleText(item, EGSDeviceControllerVibrate(5, 0, 0) == 7, 1);
+        break;
+    case 1:
+        sf_MenuColorToggleText(item, JoystickGetFlightControls(), 1);
+        break;
+    case 13:
+        TextSetStringIntensity(item->textIds[0], 240, 140, 140);
+        break;
+    case 2:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+    case 11:
+    case 12:
+        TextSetStringIntensity(item->textIds[1], 180, 180, 240);
+        break;
+    }
 }
 
 /* MENU 0x80141DE0; authored name; prototype counterpart func_8013BB3C. */
@@ -374,7 +528,7 @@ void sf_MenuSetupJoyMapItems(void)
     struct SfMoMenuItem { sint32 count; char **strings; uint16 *textIds; };
     extern uint8 sf_menu_code_801463D4[9];
     extern sint32 sf_menu_gJoyMap_8010BAF4[9];
-    extern struct SfMoMenuItem sf_menu_joy_items_801461C0[13];
+    extern struct SfMoMenuItem sf_menu_joy_items_801461C0[14];
     extern char *sf_menu_code_names_80145D8C[3];
     extern char *sf_menu_gButtonStrings_8010BB18[9];
     extern uint16 TextReplaceString(uint16 text, char *string);
@@ -817,15 +971,15 @@ void sf_MenuSwitchTo(sint32 menu)
 {
     struct SfMoMenuStack { uint8 menu; uint8 cursor; };
     extern sint32 sf_menu_current_8014629C;
-    extern void (*sf_menu_exit_handlers_80146388[8])(void);
+    extern void (*sf_menu_exit_handlers_80146388[13])(void);
     extern uint8 sf_menu_ids_80146294[8];
     extern struct SfMoMenuStack sf_menu_stack_8014649C[8];
     extern uint8 sf_menu_stack_depth_801462A0;
     extern sint32 sf_menu_cursor_80145DA4;
     extern uint16 sf_menu_objective_ids_80146408[36];
     extern void *sf_menu_items_801462A4;
-    extern void *sf_menu_item_tables_801462B8[8];
-    extern void (*sf_menu_handlers_8013DD44[8])(sint32 delta);
+    extern void *sf_menu_item_tables_801462B8[13];
+    extern void (*sf_menu_handlers_8013DD44[13])(sint32 delta);
     extern uint8 sf_menu_window_80145DA0;
     extern uint8 sf_menu_window_80145DA3;
     extern uint32 sf_menu_wait_80146290;
@@ -1057,6 +1211,23 @@ void sf_MenuColorToggleText(void *item, sint32 enabled, sint32 frame)
     }
 }
 
+/* MENU 0x8014118C. Prototype func_8013AFC8 uses the cursor directly.
+ * Retail restores all three channels from the signed high byte. */
+void sf_MenuCloseBrightnessEditor(void)
+{
+    struct MenuBrightnessBox { uint32 line[6]; uint32 quad[12]; };
+    extern struct MenuBrightnessBox *sf_menu_brightness_box_80146460;
+    extern SfDisplayView *sf_menu_gInterfaceWindow_80116998;
+    struct MenuBrightnessBox *box = sf_menu_brightness_box_80146460;
+    uint32 *quad = box->quad;
+    uint32 level;
+
+    EGSDisplayDeletePoly(sf_menu_gInterfaceWindow_80116998, box->line);
+    EGSDisplayDeletePoly(sf_menu_gInterfaceWindow_80116998, quad);
+    level = ((const sint8 *)&gAmbientLight)[3];
+    gAmbientLight = (level << 16) + (level << 8) + level;
+}
+
 /* MENU 0x801411F8. Counterpart of prototype func_8013B04C. Retail
  * removes one quad, restores six labels and adjusts the screen origin. */
 void sf_MenuClosePositionEditor(void)
@@ -1078,6 +1249,39 @@ void sf_MenuClosePositionEditor(void)
     sf_menu_source_position_8011658C[0] = MenuPositionX;
     sf_menu_source_position_8011658C[1] = MenuPositionY;
     MenuFlags &= ~1;
+}
+
+/* MENU 0x80144AF0. Prototype func_8013E480. Save the previous
+ * brightness in the high byte so exiting without accepting restores it. */
+void sf_MenuOpenBrightnessEditor(void)
+{
+    struct MenuBrightnessBox { uint32 line[6]; uint32 quad[12]; };
+    extern struct MenuBrightnessBox *sf_menu_brightness_box_80146460;
+    extern SfDisplayView *sf_menu_gInterfaceWindow_80116998;
+    extern uint16 *sf_menu_brightness_label_80145E98;
+    extern sint32 sf_menu_cursor_80145DA4;
+    extern sint16 sf_menu_sprite_page_80145DA8;
+    extern void sf_MenuMoveSubmenuCursor(sint32 cursor);
+    extern void sf_menu_func_8013E9A8(sint32 first, sint32 second);
+    struct MenuBrightnessBox *box = sf_menu_brightness_box_80146460;
+    uint32 *quad;
+    uint32 level;
+
+    sf_MenuMoveSubmenuCursor(0);
+    sf_menu_func_8013E9A8(2, 5);
+    sf_menu_sprite_page_80145DA8 = -1;
+    level = gAmbientLight;
+    sf_menu_cursor_80145DA4 = level & 0xFF;
+    gAmbientLight = level << 24;
+    EGSDisplayBuildLineF((uint32)(uintptr_t)box->line, 0xFF5C00, 0, 0);
+    quad = box->quad;
+    EGSDisplayBuildPoly4G((uint32)(uintptr_t)quad, 0x5A1E1E,
+                         0xFFABFF77, 0xFFAB0017, 0x0041FF77, 0x00410017, 0x5A1E1E, 0, 0);
+    box->line[1] = 1;
+    quad[1] = 2;
+    EGSDisplayAddPoly(sf_menu_gInterfaceWindow_80116998, box->line);
+    EGSDisplayAddPoly(sf_menu_gInterfaceWindow_80116998, quad);
+    TextSetStringIntensity(*sf_menu_brightness_label_80145E98, 180, 180, 240);
 }
 
 void sf_MenuOpenPositionEditor(void)
@@ -1116,6 +1320,17 @@ void sf_MenuOpenPositionEditor(void)
     MenuPositionX = MenuSourceX;
     MenuPositionY = MenuSourceY;
     MenuFlags |= 1;
+}
+
+/* MENU 0x8013FD44. Prototype func_80139CE4 sets all three channels here.
+ * Retail saves just the high byte for the exit callback. */
+void sf_MenuAcceptBrightness(void)
+{
+    extern sint32 sf_menu_cursor_80145DA4;
+    extern void sf_MenuPopMenu(void);
+
+    gAmbientLight = (uint32)sf_menu_cursor_80145DA4 << 24;
+    sf_MenuPopMenu();
 }
 
 void sf_MenuMoveBrightnessCursor(sint32 cursor)
@@ -1241,6 +1456,70 @@ void sf_MenuMoveSubmenuCursor(sint32 cursor)
     }
 }
 
+/* MENU 0x801402CC. Prototype func_8013A220. The map supplies paired
+ * rows. Skip single-label headings when moving through a mixed list.
+ * A request of 0x7F clears the old highlight without selecting a row. */
+void sf_MenuMovePairedItemCursor(sint32 cursor)
+{
+    struct MenuItem { sint32 count; char **strings; uint16 *textIds; };
+    extern sint32 sf_menu_cursor_80145DA4;
+    extern sint32 sf_menu_current_8014629C;
+    extern uint8 sf_menu_submenu_counts_801462A8[];
+    extern void *sf_menu_items_801462A4;
+    extern struct MenuItem sf_menu_objective_items_80145DAC[13];
+    extern const char sf_menu_heading_file_8013DD84[];
+    extern sint16 SysPlaySong(sint32 type, sint32 song, sint32 source, sint32 position);
+    extern void sf_menu_func_8013E9A8(sint32 first, sint32 second);
+    extern void TextSetStringIntensity(uint16 text, sint32 r, sint32 g, sint32 b);
+    extern void EGSDebugAssert(sint32 condition, sint32 unused, const char *file, sint32 line);
+    extern sint16 *TextStringRect(uint16 text, sint32 all);
+    extern void sf_MenuTruncateTextItems(sint32 index);
+    sint32 dir = cursor - sf_menu_cursor_80145DA4;
+    struct MenuItem *item;
+
+    if (sf_menu_current_8014629C != 0) {
+        SysPlaySong(5, 2, 0, 0);
+        sf_menu_func_8013E9A8(4, 9);
+    }
+    if (dir != 0) {
+        if (sf_menu_cursor_80145DA4 < sf_menu_submenu_counts_801462A8[sf_menu_current_8014629C]) {
+            item = &((struct MenuItem *)sf_menu_items_801462A4)[sf_menu_cursor_80145DA4];
+            if (item->textIds[0] != 0xFFFF)
+                TextSetStringIntensity(item->textIds[0], 110, 130, 200);
+            if (item->textIds[1] != 0xFFFF)
+                TextSetStringIntensity(item->textIds[1], 110, 130, 200);
+        }
+    } else {
+        dir = 1;
+    }
+    if (cursor == 0x7F)
+        return;
+    if (cursor < 0)
+        cursor = sf_menu_submenu_counts_801462A8[sf_menu_current_8014629C] - 1;
+    else if (cursor >= sf_menu_submenu_counts_801462A8[sf_menu_current_8014629C])
+        cursor = 0;
+    if (sf_menu_objective_items_80145DAC[cursor].count == 1) {
+        do {
+            cursor += dir;
+            if (cursor <= 0)
+                cursor = sf_menu_submenu_counts_801462A8[sf_menu_current_8014629C] - 1;
+            else if (cursor >= sf_menu_submenu_counts_801462A8[sf_menu_current_8014629C])
+                cursor = 0;
+        } while (sf_menu_objective_items_80145DAC[cursor].count == 1);
+    }
+    item = &((struct MenuItem *)sf_menu_items_801462A4)[cursor];
+    sf_menu_cursor_80145DA4 = cursor;
+    if (item->textIds[0] != 0xFFFF) {
+        if (item->textIds[1] == 0xFFFF)
+            EGSDebugAssert(1, 0, sf_menu_heading_file_8013DD84, 2059);
+        sf_MenuDrawFrame((uint32)(uintptr_t)TextStringRect(item->textIds[1], 0));
+        TextSetStringIntensity(item->textIds[0], 180, 180, 240);
+        TextSetStringIntensity(item->textIds[1], 180, 180, 240);
+    } else {
+        sf_MenuTruncateTextItems(cursor);
+    }
+}
+
 /* MENU 0x8014057C. Authored name, Nov 11 prototype MENU counterpart at 0x8013A4F8.
  * Retail reserves objective zero for the return from the first page. */
 void sf_MenuSelectBriefingObjective(sint32 cursor)
@@ -1326,6 +1605,116 @@ void sf_MenuSetListCursor(sint32 cursor)
         sf_menu_cursor_80145DA4 = cursor;
         TextSetStringIntensity(ids[cursor], 180, 180, 240);
         sf_MenuDrawFrame((uint32)(uintptr_t)TextStringRect(ids[sf_menu_cursor_80145DA4], 0));
+    }
+}
+
+/* MENU 0x8013F7A0. Prototype func_80139738. Retail separates the two
+ * zoom entries from the objective updates and shifts the last options. */
+void sf_MenuSelectDebugOption(void)
+{
+    struct MenuObjectives {
+        uint32 reserved[4];
+        uint32 completed, field14, field18, field1C, field20, field24;
+    };
+    struct MenuHealth { uint8 reserved[6]; sint16 armor, health; };
+    struct MenuState { uint32 flags[2]; uint8 active; };
+    struct MenuPlayer {
+        sint16 reserved, id;
+        uint8 opaque04[12];
+        struct MenuState *state;
+        uint32 opaque14;
+        struct MenuHealth *health;
+    };
+    extern sint32 sf_menu_cursor_80145DA4;
+    extern uint8 sf_menu_level_count_801462AA;
+    extern struct MenuObjectives *gObjectives;
+    extern uint8 gMissionFailed;
+    extern sint32 gPlayerOffset;
+    extern void sf_MenuPushMenu(sint32 menu);
+    extern sint32 sub_800177CC(sint32 index);
+    extern void CASReset(sint32 index);
+    extern void WeaponUnlimitedAmmo(void);
+    extern sint32 sub_80017698(uint8 force);
+    struct MenuPlayer *player;
+
+    switch (sf_menu_cursor_80145DA4) {
+    case 0:
+        sf_menu_level_count_801462AA = 20;
+        sf_MenuPushMenu(2);
+        break;
+    case 1:
+        sub_800177CC(0);
+        sf_sub_80145418();
+        break;
+    case 2:
+        sub_800177CC(1);
+        sf_sub_80145418();
+        break;
+    case 3:
+        gObjectives->completed = gObjectives->field18 = gObjectives->field1C = 255;
+        gObjectives->field14 = gMissionFailed = 0;
+        gObjectives->field24 = 255;
+        gObjectives->field20 = 0;
+        sf_sub_80145418();
+        break;
+    case 6:
+        player = SF_DRAFT_PTR(struct MenuPlayer, SF_CAS_OBJECT_STATE(gPlayerOffset));
+        player->health->health = 150;
+        player->health->armor = 600;
+        if (player->state->active == 6)
+            CASReset(player->id);
+        sf_sub_80145418();
+        break;
+    case 8:
+        WeaponUnlimitedAmmo();
+        /* fall through */
+    case 5:
+        sf_sub_80145418();
+        break;
+    case 12:
+        sf_sub_80145418();
+        sub_80017698(1);
+        break;
+    }
+}
+
+/* MENU 0x8013F948. Retail expands the prototype func_801399C4 callback
+ * to 11 switch destinations. The four unused choices return immediately. */
+void sf_MenuOpenLevelOption(void)
+{
+    extern sint32 sf_menu_cursor_80145DA4;
+    extern char *sf_menu_text_80145D60;
+    extern char *sf_menu_text_80145D64;
+    extern char *sf_menu_text_80145D68;
+    extern uint8 sf_menu_level_count_801462AA;
+    extern void sf_MenuShowMessage(char *msg, uint32 type, sint32 cursor, void (*done)(sint32 yes));
+    extern void sf_MenuPushMenu(sint32 menu);
+    extern uint32 SaveGetHighestLevel(void);
+
+    switch (sf_menu_cursor_80145DA4) {
+    case 0:
+        sf_MenuShowMessage(sf_menu_text_80145D64, 2, 0, sf_MenuReturnToLevelStart);
+        break;
+    case 1:
+        sf_MenuShowMessage(sf_menu_text_80145D68, 2, 0, sf_MenuRestartLevel);
+        break;
+    case 3:
+        sf_MenuShowMessage(sf_menu_text_80145D60, 2, 0, sf_MenuHaltGame);
+        break;
+    case 2:
+        sf_menu_level_count_801462AA = SaveGetHighestLevel() + 1;
+        sf_MenuPushMenu(2);
+        break;
+    case 10:
+        sf_MenuPushMenu(4);
+        break;
+    case 8:
+        sf_MenuPushMenu(8);
+        break;
+    case 9:
+        sf_MenuPushMenu(12);
+        sf_sub_8013EB30(0, 0, 0, 0);
+        break;
     }
 }
 
@@ -1593,7 +1982,7 @@ void sf_MenuClose(void)
     extern uint32 gSystemTick;
     extern uint32 sf_menu_wait_80146290;
     extern sint32 sf_menu_current_8014629C;
-    extern void (*sf_menu_exit_handlers_80146388[8])(void);
+    extern void (*sf_menu_exit_handlers_80146388[13])(void);
     extern sint32 sf_menu_cursor_80145DA4;
     extern uint8 sf_menu_ids_80146294[8];
     extern struct SfMoPoly36 *gMenuPolys;
@@ -1684,7 +2073,7 @@ void sf_MenuMainMoveCursor(sint32 cursor)
     extern struct SfMoSprite44 *sf_menu_map_sprites_801464B4;
     extern sint32 sf_menu_cursor_80145DA4;
     extern uint8 sf_menu_ids_80146294[8];
-    extern void (*sf_menu_exit_handlers_80146388[8])(void);
+    extern void (*sf_menu_exit_handlers_80146388[13])(void);
     extern struct SfMoMenuItem sf_menu_main_items_80145E48[5];
     extern struct SfMoLine24 *gMenuLines;
     extern uint8 sf_menu_window_80145DA0;
@@ -1747,7 +2136,7 @@ void sf_MenuPopMenu(void)
     extern struct SfMoMenuStack sf_menu_stack_8014649C[11];
     extern sint32 sf_menu_current_8014629C;
     extern sint32 sf_menu_cursor_80145DA4;
-    extern void (*sf_menu_handlers_8013DD44[8])(sint32 delta);
+    extern void (*sf_menu_handlers_8013DD44[13])(sint32 delta);
     extern void iMenuVolumeMusicStop(void);
     extern void sf_menu_func_8013EC60(sint32 menu);
     extern void sf_menu_MenuClose(void);

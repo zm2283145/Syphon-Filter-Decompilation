@@ -7,23 +7,26 @@ void sf_MenuDrawFrame(uint32 rect)
     sf_sub_8013EB30(view[0] - 3, view[1] - 2, view[2] + 6, view[3] + 4);
 }
 
-void sf_MenuHaltGame(void)
+void sf_MenuHaltGame(sint32 yes)
 {
+    (void)yes;
     sf_sub_80145418();
     sf_InterfaceSetMode(0);
     SF_MENU_FLAGS_VIEW &= ~1;
     sf_SysHalt(5);
 }
 
-void sf_MenuRestartLevel(void)
+void sf_MenuRestartLevel(sint32 yes)
 {
+    (void)yes;
     sf_sub_80145418();
     sf_InterfaceSetMode(0);
     sf_LevelDoRestart();
 }
 
-void sf_MenuReturnToLevelStart(void)
+void sf_MenuReturnToLevelStart(sint32 yes)
 {
+    (void)yes;
     sf_SaveReturnToSOL();
     sf_sub_80145418();
     sf_InterfaceSetMode(0);

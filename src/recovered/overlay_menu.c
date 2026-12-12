@@ -8,23 +8,26 @@ void MenuDrawFrame(sint16 *rect)
     sub_8013EB30(rect[0] - 3, rect[1] - 2, rect[2] + 6, rect[3] + 4);
 }
 
-void MenuHaltGame(void)
+void MenuHaltGame(sint32 yes)
 {
+    (void)yes;
     sub_80145418();
     InterfaceSetMode(0);
     MenuFlags &= ~1;
     SysHalt(5);
 }
 
-void MenuRestartLevel(void)
+void MenuRestartLevel(sint32 yes)
 {
+    (void)yes;
     sub_80145418();
     InterfaceSetMode(0);
     LevelDoRestart();
 }
 
-void MenuReturnToLevelStart(void)
+void MenuReturnToLevelStart(sint32 yes)
 {
+    (void)yes;
     SaveReturnToSOL();
     sub_80145418();
     InterfaceSetMode(0);

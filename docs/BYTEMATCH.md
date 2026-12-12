@@ -134,6 +134,16 @@ flashlight and ambient setters write into this block. The inventory tracks
 all seven slots as unmatched MAIN Data. Overlay references require an exact
 slot name and extent, and call bindings exclude both Data and embedded assets.
 
+## Overlay switch tables
+
+An overlay C routine can reference a jump table within a tracked read-only Data
+object in the same bank. Both compiled versions must reproduce its original
+address, size and SHA-256. All destinations must land inside that function.
+For an odd entry count, an explicit alignment record can account for four
+trailing zero bytes emitted by the compiler. Those bytes stay outside the
+table. Only the existing Data object can earn Data credit. The first such
+table is the eleven-entry MENU switch at `0x8013DDCC` in `D_MENU_8013DD90`.
+
 ## Main executable data and SDK categories
 
 `config/main_data.json` (registered by `main_data_inventory` in
