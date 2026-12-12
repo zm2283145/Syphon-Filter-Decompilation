@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "5d8682f25475af893444a3c7fd8ad541afd045d1790674f8fa6f186022af10d9",
+  "source_digest": "7534c7404394079cfe62573554162953886aef85200f207e15121700d4366b98",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -24248,12 +24248,12 @@
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "5d8682f25475af893444a3c7fd8ad541afd045d1790674f8fa6f186022af10d9",
+    "source_digest": "7534c7404394079cfe62573554162953886aef85200f207e15121700d4366b98",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "58f936f8d7569bda7e9d10c6fe3ea09948a9676f2b6945e1079c4d5600a169a9",
+      "inventory_sha256": "d05469cf791e6022d947998ae1392e143fc7e12f86bf8287bb9d314736806d49",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -43736,6 +43736,22 @@
               ]
             },
             {
+              "name": "MapLocateSubway",
+              "guest_name": "sf_MapLocateSubway",
+              "address": "0x8013df9c",
+              "size": 484,
+              "target_sha256": "a0ea8e02ab29736fe4af4f5e315adaf5f6d3b6d9fff9242c8f1532e48753181f",
+              "native_source": "src/recovered/overlay_menu_counterparts.c",
+              "native_body_sha256": "cae6be4a0a06c07c12131d827adf3794a62b218b6780ecce6166a1ad8f145ab0",
+              "guest_source": "src/xport/overlays/menu/counterparts.c",
+              "guest_body_sha256": "5c57ad15040725dadc47cd9ce7566f775bc0f4eba3355d3eab9e645f90f75d48",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [],
+              "external_functions": []
+            },
+            {
               "name": "MenuMapLocate_8013E180",
               "guest_name": "sf_MenuMapLocate_8013E180",
               "address": "0x8013e180",
@@ -43889,6 +43905,22 @@
               "native_body_sha256": "dc743c857eb18de97c2350834c83aff4f4336a3ebf80f0294f94546535729d18",
               "guest_source": "src/xport/overlays/menu/counterparts.c",
               "guest_body_sha256": "0340755c5f78154301a7944d66e9a1d9dd3f87a90d3d159317976edf41fa0d25",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [],
+              "external_functions": []
+            },
+            {
+              "name": "MapLocateSilo",
+              "guest_name": "sf_MapLocateSilo",
+              "address": "0x8013e570",
+              "size": 244,
+              "target_sha256": "3e31f47973bea8cf07e118f91c41fe9777606d2e536ec9c5fdfa5836affd4afb",
+              "native_source": "src/recovered/overlay_menu_counterparts.c",
+              "native_body_sha256": "9267d7a6928c0e3c9a2331ee4f328b8776dc96e9adf3c97ecbbbe4a719fbaf43",
+              "guest_source": "src/xport/overlays/menu/counterparts.c",
+              "guest_body_sha256": "5d322f212142fcd3830674a5b02f8a6da0ef2e68953b60d94a148b2684ee3859",
               "compiler": "gcc-2.7.2-cdk",
               "compiler_extra_flags": [],
               "assembler_flags": [],
@@ -72846,6 +72878,78 @@
       },
       {
         "unit": "MENU",
+        "name": "MapLocateSubway",
+        "address": "0x8013df9c",
+        "size": 484,
+        "target_sha256": "a0ea8e02ab29736fe4af4f5e315adaf5f6d3b6d9fff9242c8f1532e48753181f",
+        "native": {
+          "symbol": "MapLocateSubway",
+          "source": "src/recovered/overlay_menu_counterparts.c",
+          "body_sha256": "cae6be4a0a06c07c12131d827adf3794a62b218b6780ecce6166a1ad8f145ab0",
+          "header": "include/sf/overlay_menu.h",
+          "header_sha256": "d1e105dc799fef2b19f1b245400190d7e4c9cdeb65cd7ea3973b3f358a97f79e",
+          "profile": {
+            "compiler": "gcc-2.7.2-cdk",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 484,
+          "compiled_sha256": "a0ea8e02ab29736fe4af4f5e315adaf5f6d3b6d9fff9242c8f1532e48753181f",
+          "exact": true,
+          "preprocessed_sha256": "14f2e2c724c232f3279cace95db1e12a1b1415ea6521fa7a721a6e128dac43a0",
+          "linker_sha256": "20124e44b66a2480bd404be44a20ccc8ff38a022bb201978535ef340c7e30fe4",
+          "linked_artifact": "local/build/ps1/overlay-matching/MENU/MapLocateSubway/native/function.elf",
+          "linked_artifact_sha256": "d3c22943d83474f37c7dc73376f17c3667c22b4379204ea273082571f0522f40",
+          "base_artifact": "local/build/ps1/overlay-matching/MENU/MapLocateSubway/native/base.elf",
+          "base_artifact_sha256": "bfc06e85221794cf5788eb2ba76c87727a21dfd2699363b67266fb08488a52da"
+        },
+        "guest": {
+          "symbol": "sf_MapLocateSubway",
+          "source": "src/xport/overlays/menu/counterparts.c",
+          "body_sha256": "5c57ad15040725dadc47cd9ce7566f775bc0f4eba3355d3eab9e645f90f75d48",
+          "header": "include/sf/overlay_menu.h",
+          "header_sha256": "d1e105dc799fef2b19f1b245400190d7e4c9cdeb65cd7ea3973b3f358a97f79e",
+          "profile": {
+            "compiler": "gcc-2.7.2-cdk",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 484,
+          "compiled_sha256": "a0ea8e02ab29736fe4af4f5e315adaf5f6d3b6d9fff9242c8f1532e48753181f",
+          "exact": true,
+          "preprocessed_sha256": "10e163b3f9d1fffc187ac52962429b5a24167732371202ab07e37b5221dc1697",
+          "linker_sha256": "20124e44b66a2480bd404be44a20ccc8ff38a022bb201978535ef340c7e30fe4",
+          "linked_artifact": "local/build/ps1/overlay-matching/MENU/MapLocateSubway/guest/function.elf",
+          "linked_artifact_sha256": "2f39f0b79aebe95345a4ab2c25efaa6e2c7cf4d43c949de54838fe4113991201",
+          "base_artifact": "local/build/ps1/overlay-matching/MENU/MapLocateSubway/guest/base.elf",
+          "base_artifact_sha256": "88ca200201888cc5e6ca22dc3a107f574aa23cc7b9c48f590bd7269697abe455"
+        },
+        "exact": true
+      },
+      {
+        "unit": "MENU",
         "name": "MenuMapLocate_8013E180",
         "address": "0x8013e180",
         "size": 96,
@@ -73561,6 +73665,78 @@
           "linked_artifact_sha256": "11688acc75c4cfb9ef6a837bae933ef3e44d8103af58f5c82ba5bca56c1cf617",
           "base_artifact": "local/build/ps1/overlay-matching/MENU/MapLocateInWhouse/guest/base.elf",
           "base_artifact_sha256": "010324658e9460164b8b41e2da6212052e6439fd989bb51f739b2f264803178a"
+        },
+        "exact": true
+      },
+      {
+        "unit": "MENU",
+        "name": "MapLocateSilo",
+        "address": "0x8013e570",
+        "size": 244,
+        "target_sha256": "3e31f47973bea8cf07e118f91c41fe9777606d2e536ec9c5fdfa5836affd4afb",
+        "native": {
+          "symbol": "MapLocateSilo",
+          "source": "src/recovered/overlay_menu_counterparts.c",
+          "body_sha256": "9267d7a6928c0e3c9a2331ee4f328b8776dc96e9adf3c97ecbbbe4a719fbaf43",
+          "header": "include/sf/overlay_menu.h",
+          "header_sha256": "d1e105dc799fef2b19f1b245400190d7e4c9cdeb65cd7ea3973b3f358a97f79e",
+          "profile": {
+            "compiler": "gcc-2.7.2-cdk",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 244,
+          "compiled_sha256": "3e31f47973bea8cf07e118f91c41fe9777606d2e536ec9c5fdfa5836affd4afb",
+          "exact": true,
+          "preprocessed_sha256": "9da758a8d8083f4ff96500460e91005152045cdbd7f2fca8852568943e37cfe4",
+          "linker_sha256": "2e20b973a34bc234f82aaa00f78914934b3cb4dac4e6ecb3810c5467e1057c93",
+          "linked_artifact": "local/build/ps1/overlay-matching/MENU/MapLocateSilo/native/function.elf",
+          "linked_artifact_sha256": "823570ace92ca29ddc6f508a0425423cdce94bd5b511667c308462ddb535d3ff",
+          "base_artifact": "local/build/ps1/overlay-matching/MENU/MapLocateSilo/native/base.elf",
+          "base_artifact_sha256": "1fac35905dfed774aef93ccc3b0a34e5644b92a870880a1e9438dbcbc105812d"
+        },
+        "guest": {
+          "symbol": "sf_MapLocateSilo",
+          "source": "src/xport/overlays/menu/counterparts.c",
+          "body_sha256": "5d322f212142fcd3830674a5b02f8a6da0ef2e68953b60d94a148b2684ee3859",
+          "header": "include/sf/overlay_menu.h",
+          "header_sha256": "d1e105dc799fef2b19f1b245400190d7e4c9cdeb65cd7ea3973b3f358a97f79e",
+          "profile": {
+            "compiler": "gcc-2.7.2-cdk",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 244,
+          "compiled_sha256": "3e31f47973bea8cf07e118f91c41fe9777606d2e536ec9c5fdfa5836affd4afb",
+          "exact": true,
+          "preprocessed_sha256": "a6bd9ce612d33ca91ce057b0bb996e47861abdaabab87dd53a2665c6b873d493",
+          "linker_sha256": "2e20b973a34bc234f82aaa00f78914934b3cb4dac4e6ecb3810c5467e1057c93",
+          "linked_artifact": "local/build/ps1/overlay-matching/MENU/MapLocateSilo/guest/function.elf",
+          "linked_artifact_sha256": "9b16a20c19649b5d01f6545ba4b93082664e70a3bc999e1af78b6fe767ca950e",
+          "base_artifact": "local/build/ps1/overlay-matching/MENU/MapLocateSilo/guest/base.elf",
+          "base_artifact_sha256": "71476c4aa1bfbc04f94612aa29ce110da5fbc8d78f467c03eb3e263fceb11be7"
         },
         "exact": true
       },

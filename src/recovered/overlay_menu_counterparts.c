@@ -115,7 +115,32 @@ void iMenuVolumeMusicStop(void)
     }
 }
 
-/* MENU 0x8013E180; authored name; map-locate routine in the prototype MapLocateSubway slot, retail single-map form with recalibrated constants. Negative divisors reproduce the retail subtract-then-add order. */
+/* MENU 0x8013DF9C. Prototype MapLocateSubway (0x8013825C), slots 0 and 1.
+ * Retail projects even when the player is outside the selected map. */
+sint32 MapLocateSubway(sint32 section, const sint32 *position, uint32 *point)
+{
+    sint32 visible = 0;
+
+    if (section == 0) {
+        *point = (uint16)(position[2] / 111 - 61) | ((uint32)(position[0] / 111 - 53) << 16);
+        if (position[1] >= 1951)
+            visible = position[0] >= -2849;
+    } else if (section == 2) {
+        *point = (uint16)(position[0] / 33 - 37) | ((uint32)(position[2] / -34 + 107) << 16);
+        if ((uint32)position[1] - 1031u < 920u)
+            visible = 1;
+    } else {
+        if (position[1] > 0)
+            *point = (uint16)(position[0] / 110 - 23) | ((uint32)(position[2] / -138 - 4) << 16);
+        else
+            *point = (uint16)(position[0] / 118 + 31) | ((uint32)(position[2] / -140 - 6) << 16);
+        if (position[1] < 1031)
+            visible = 1;
+    }
+    return visible;
+}
+
+/* MENU 0x8013E180. Authored name. Retail uses slot 2, which is null in the prototype. */
 sint32 MenuMapLocate_8013E180(void *map, sint32 *position, uint32 *out)
 {
     *out = (uint16)(position[0] / 1057 + 12) | ((position[2] / -1094 + 37) << 16);
@@ -183,6 +208,28 @@ sint32 MapLocateInWhouse(void *map, sint32 *position, uint32 *out)
 {
     *out = (uint16)(position[0] / 79 + -25) | ((position[2] / -95 + 47) << 16);
     return 1;
+}
+
+/* MENU 0x8013E570. Prototype MapLocateSilo (0x80138750), last locator slot.
+ * Retail switches between two projections at world X = 4937. */
+sint32 MapLocateSilo(sint32 section, const sint32 *position, uint32 *point)
+{
+    sint32 visible;
+
+    if (section == 0) {
+        *point = (uint16)(position[0] / 29 - 244) | ((uint32)(position[1] / -29 + 41) << 16);
+        visible = 0;
+        if (position[0] < 4937)
+            return visible;
+        visible = 1;
+    } else {
+        *point = (uint16)(position[2] / -84 - 124) | ((uint32)(position[0] / -83 - 19) << 16);
+        visible = 1;
+        if (position[0] < 4937)
+            return visible;
+        visible = 0;
+    }
+    return visible;
 }
 
 /* MENU 0x8013EF1C; authored name; prototype counterpart func_80138DE0 (menu stack push). */

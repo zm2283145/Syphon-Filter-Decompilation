@@ -444,6 +444,11 @@ Check `origin/main` and the claims folder before taking any of these.
 
 - Round 289 adds US retail MENU `MenuSelectBriefingObjective` (`0x8014057C–0x801406CC`, 336 B). The callback at `0x8013DD70` also has direct calls at `0x8013F788` and `0x80142FE8`. Its November 11 prototype counterpart starts at `0x8013A4F8`. Retail pops the menu on a negative cursor and then selects objective zero. Using element 12 of the same item-count array as `MenuBuildBriefingList` preserves the address load after the cursor paths join. No MAIN C, Data, or regional credit changes.
 
+- Round 290 adds US MENU `MapLocateSilo` (`0x8013E570–0x8013E664`, 244 B), the final map callback at `0x8014617C`. Retail chooses between two projections at X = 4937. The prototype uses one projection at `0x80138750`.
+- Round 291 adds US MENU `MapLocateSubway` (`0x8013DF9C–0x8013E180`, 484 B). Slots 0 and 1 at `0x80146130` and `0x80146134` share this one body. Retail writes the projected coordinates before returning visibility.
+
+The locator names follow MrSapps/UnfilteredSyphon `8950f27`, `src/menu/menu.c`. Prototype slots 0 and 1 point to `0x8013825C`. Slot 2 is null there, correcting the previous attribution for retail `0x8013E180`. No change to its body, MAIN C, Data, or regional credit.
+
 ## Deferred header batch (do once, at a session end)
 
 These need shared-header edits, so they were held back from the per-round batches:

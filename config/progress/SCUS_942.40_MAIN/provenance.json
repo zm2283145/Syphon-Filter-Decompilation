@@ -1,6 +1,6 @@
 {
-  "report_sha256": "c1043745e0b923503697c547e6985003eff3f5afd4669868f4c2326417b82d2d",
-  "source_digest": "5d8682f25475af893444a3c7fd8ad541afd045d1790674f8fa6f186022af10d9",
+  "report_sha256": "411c760aa24ca8ba18c13b0613200666e1daf147a82874dde118f77179adb97e",
+  "source_digest": "7534c7404394079cfe62573554162953886aef85200f207e15121700d4366b98",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "58f936f8d7569bda7e9d10c6fe3ea09948a9676f2b6945e1079c4d5600a169a9",
+      "inventory_sha256": "d05469cf791e6022d947998ae1392e143fc7e12f86bf8287bb9d314736806d49",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -19621,6 +19621,22 @@
               ]
             },
             {
+              "name": "MapLocateSubway",
+              "guest_name": "sf_MapLocateSubway",
+              "address": "0x8013df9c",
+              "size": 484,
+              "target_sha256": "a0ea8e02ab29736fe4af4f5e315adaf5f6d3b6d9fff9242c8f1532e48753181f",
+              "native_source": "src/recovered/overlay_menu_counterparts.c",
+              "native_body_sha256": "cae6be4a0a06c07c12131d827adf3794a62b218b6780ecce6166a1ad8f145ab0",
+              "guest_source": "src/xport/overlays/menu/counterparts.c",
+              "guest_body_sha256": "5c57ad15040725dadc47cd9ce7566f775bc0f4eba3355d3eab9e645f90f75d48",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [],
+              "external_functions": []
+            },
+            {
               "name": "MenuMapLocate_8013E180",
               "guest_name": "sf_MenuMapLocate_8013E180",
               "address": "0x8013e180",
@@ -19774,6 +19790,22 @@
               "native_body_sha256": "dc743c857eb18de97c2350834c83aff4f4336a3ebf80f0294f94546535729d18",
               "guest_source": "src/xport/overlays/menu/counterparts.c",
               "guest_body_sha256": "0340755c5f78154301a7944d66e9a1d9dd3f87a90d3d159317976edf41fa0d25",
+              "compiler": "gcc-2.7.2-cdk",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [],
+              "external_functions": []
+            },
+            {
+              "name": "MapLocateSilo",
+              "guest_name": "sf_MapLocateSilo",
+              "address": "0x8013e570",
+              "size": 244,
+              "target_sha256": "3e31f47973bea8cf07e118f91c41fe9777606d2e536ec9c5fdfa5836affd4afb",
+              "native_source": "src/recovered/overlay_menu_counterparts.c",
+              "native_body_sha256": "9267d7a6928c0e3c9a2331ee4f328b8776dc96e9adf3c97ecbbbe4a719fbaf43",
+              "guest_source": "src/xport/overlays/menu/counterparts.c",
+              "guest_body_sha256": "5d322f212142fcd3830674a5b02f8a6da0ef2e68953b60d94a148b2684ee3859",
               "compiler": "gcc-2.7.2-cdk",
               "compiler_extra_flags": [],
               "assembler_flags": [],
@@ -22933,6 +22965,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "24c62eda1206963d0e1bd30a673d00cf1614e3261c3b9bb9c52dab893f13572d"
+    "compiler_ledger_sha256": "db742a377fa93c0976fe30128c38e5383a55376c2464d025bc45a2e1e493b971"
   }
 }
